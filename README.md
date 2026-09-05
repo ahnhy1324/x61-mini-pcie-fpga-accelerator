@@ -6,7 +6,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[통합 설계 검토 화면](review/index.html)**, [현재 배선 후보·수정 전후](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 기본 PCB의 CAM 수치는 [제조 출력 감사](review/data/fabrication.json), 진행 중인 후보 수치는 [별도 배선 기록](docs/data/card-routing-current.json)을 기준으로 읽습니다.
 
-카드 기본 KiCad PCB와 통합 화면의 제조 출력은 현재 배치본에 대응합니다. 2026-09-06 전원·접지 통합 [배선 후보](hardware/x61_accel/x61_accel-routing-review.kicad_pcb)는 1,367 tracks / 368 vias / **미연결 223개**, DRC 오류0·dangling 경고77입니다. GND340개, FPGA 전원·접지136개 인출과 VIN 공급망을 검토하고 고속 신호 아래의 기준면 공백을 수정했습니다. [현재 후보의 검토 기록](docs/card-routing-current.md)과 [1차 배선 후 직접 검토 절차](docs/routing-review-process.md)를 확인합니다. 기존 미연결216개의 일반 배선 시험은 [이전 후보](docs/data/card-routing-20260906.json)이며, 우선 전원 배선 후 새로 진행하는 일반 배선과 단계가 다릅니다. 어느 후보도 제작용 완성본이 아닙니다.
+카드 기본 KiCad PCB와 통합 화면의 제조 출력은 현재 배치본에 대응합니다. 2026-09-06 전원·접지 통합 [배선 후보](hardware/x61_accel/x61_accel-routing-review.kicad_pcb)는 1,756 tracks / 375 vias / **미연결 150개**, DRC 오류0·dangling 경고32입니다. GND340개와 CORE51/IO88개 패드의 실제 공급원 연결을 확인했습니다. 자동배선이 끊은 전원면을 복구했고 로컬 전원 일부와 일반 연결은 남아 있습니다. [입력 전압·부하 계산](docs/card-input-margin-20260906.md)의 현 부품값·부하 가정 문제도 미해결입니다. [현재 후보의 검토 기록](docs/card-routing-current.md)과 [1차 배선 후 직접 검토 절차](docs/routing-review-process.md)를 확인합니다. 기존 미연결216개의 일반 배선 시험은 [이전 후보](docs/data/card-routing-20260906.json)이며, 우선 전원 배선 후 새로 진행하는 일반 배선과 단계가 다릅니다. 어느 후보도 제작용 완성본이 아닙니다.
 
 ## 현재 구현
 

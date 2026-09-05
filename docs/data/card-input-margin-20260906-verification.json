@@ -1,0 +1,70 @@
+{
+  "source_SHA_at_start": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+  "source_SHA_at_end": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+  "canonical_LF_input_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+  "canonical_LF_reconstructs_exact_original_CRLF": true,
+  "CAD_BOM_mutations": false,
+  "source_bytes_unchanged": true,
+  "checks": {
+    "basic": {
+      "SOURCE_KCL_and_energy_pass": true,
+      "contact_resistance_monotonic_pass": true,
+      "VIN_KCL_residual_A": 2.491775740101875e-13,
+      "VIN_transfer_max_asymmetry_mohm": 2.842170943040401e-14,
+      "deduplicated_SOURCE_overlap_mm": 0.375,
+      "missing_reduced_model_pads_not_native_connectivity_failures": []
+    },
+    "reduced": {
+      "SOURCE_KCL_and_energy_pass": true,
+      "contact_resistance_monotonic_pass": true,
+      "VIN_KCL_residual_A": 3.5999667524466116e-13,
+      "VIN_transfer_max_asymmetry_mohm": 1.4210854715202004e-13,
+      "deduplicated_SOURCE_overlap_mm": 0.375,
+      "missing_reduced_model_pads_not_native_connectivity_failures": [
+        [
+          "NT8",
+          "1"
+        ],
+        [
+          "C149",
+          "1"
+        ],
+        [
+          "U21",
+          "1"
+        ],
+        [
+          "U21",
+          "14"
+        ]
+      ]
+    }
+  },
+  "constant_power_max_residual_V": 7.327471962526033e-14,
+  "loaded_release_boundary_never_exceeds_hold": true,
+  "VIN_no_collinear_duplicate_copper": true,
+  "source_stackup_layer_depths_compared_to_PCB_stackup": true,
+  "verification_limits": [
+    "Nominal Cu/plating assumptions remain",
+    "No GND return/offset model",
+    "No transient/thermal/host measurement",
+    "No fabrication approval"
+  ],
+  "files_sha256": {
+    "input.kicad_pcb": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+    "calculate.py": "953d96c8f1fd3323aec10f3ef4814d2966aa56d8c96a55b55cf49abc2ae4bd6d",
+    "calculate_budget.py": "3a9299995032088ed5c9c0ace70e753ae3380af6c532ce80e621dc00d9964f19",
+    "verify.py": "6b15a963b90f9507119e3405a7894624603e7d949b40874ba52652d2bf5bab79",
+    "shared_vin_network.py": "56b0660837d75988771a5e9759cdf0219450ba71c1a99129779a5ecf236fbe20",
+    "make_summary.py": "bd584ff4c14341657addf09dbfe7542f8efa9de49ba6241ca4ccd58c5e856fb1",
+    "repro-manifest.json": "3f1ee0e20d96cd69baed05e96780537b4eb75b607785714d289fc1703b3e60a6",
+    "network.json": "403a217d1e4e89c132898f900a47c484a50c0cfedf84bd6ccf0bd73fa1fee260",
+    "budget.json": "2a02f4a49025cfed90e0e38e4906e7d76500851851837ff1c36fe00987f82978",
+    "README.md": "b1197708980ebf7a029ad44342ed9bc8d87ed96c3f57e80271772bd5b360c0ea",
+    "overlap-audit.json": "a4050f919f3469a3284fcb992e8db60becd23d8b2a54f954b0fa3435c932f0b0",
+    "reviewed-component-bindings.json": "ad7342629f3eae082c09add7f8ccb305a4ef178eab468a527deaff44d6393b45"
+  },
+  "historical_git_commit": "0bf6eee5c122453578084bdfa74805503b09c0d0",
+  "generated_outputs_directory": "build/card-input-margin-reproduced",
+  "all_scientific_summary_values_identical_to_independent_study": true
+}

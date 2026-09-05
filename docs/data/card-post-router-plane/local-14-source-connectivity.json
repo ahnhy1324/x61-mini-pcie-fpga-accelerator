@@ -1,0 +1,5324 @@
+{
+  "source_definition": "Actual buck output inductor, downstream bead pad, load-switch output or FT232H local regulator-output pin. Upstream power, device internal connectivity, enables and software state are not inferred.",
+  "source_map": {
+    "RAW_2V5": [
+      "L3",
+      "2"
+    ],
+    "AUX_2V5": [
+      "FB1",
+      "2"
+    ],
+    "SERDES_1V1": [
+      "FB3",
+      "2"
+    ],
+    "RX_1V1": [
+      "FB4",
+      "2"
+    ],
+    "TX_1V1": [
+      "FB5",
+      "2"
+    ],
+    "SERDES_2V5": [
+      "FB2",
+      "2"
+    ],
+    "USB_AUX3V3": [
+      "U13",
+      "1"
+    ],
+    "USB_BRIDGE_5V": [
+      "U40",
+      "6"
+    ],
+    "USB_FT3V3": [
+      "U11",
+      "39"
+    ],
+    "USB_VPHY3V3": [
+      "FB20",
+      "2"
+    ],
+    "USB_VPLL3V3": [
+      "FB21",
+      "2"
+    ],
+    "USB_FT_VCCA1V8": [
+      "U11",
+      "37"
+    ],
+    "USB_FT_CORE1V8": [
+      "U11",
+      "38"
+    ],
+    "USB_MAIN_3V3": [
+      "L4",
+      "2"
+    ]
+  },
+  "boards": [
+    {
+      "path": "build/card-routing-current/prerouted.kicad_pcb",
+      "sha256": "73ac65374c18aa88a13b2f676bd8d3c547ca979af4eb61bf07af729b366c8d16",
+      "rails": [
+        {
+          "net": "RAW_2V5",
+          "source_pad": [
+            "L3",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C15",
+              "1"
+            ],
+            [
+              "C17",
+              "1"
+            ],
+            [
+              "C18",
+              "1"
+            ],
+            [
+              "L3",
+              "2"
+            ],
+            [
+              "R11",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "FB1",
+              "1"
+            ],
+            [
+              "FB2",
+              "1"
+            ],
+            [
+              "TP10",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C15",
+                  "1"
+                ],
+                [
+                  "C17",
+                  "1"
+                ],
+                [
+                  "C18",
+                  "1"
+                ],
+                [
+                  "L3",
+                  "2"
+                ],
+                [
+                  "R11",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "002560fa-77ad-4b95-82c7-341895b99187",
+                "1aad487b-f947-4fb5-96cd-da2b3f60d0e7",
+                "8236f982-352f-485f-a6c2-7decf5c03a58",
+                "915fe103-a043-409d-84d0-c33ed3d4c85f",
+                "c9d59571-057b-4902-8540-53781d905118",
+                "eae9be78-eda1-4ba9-95ef-a271304349c7",
+                "f286270f-4229-43b2-a2ab-e76cbe96dad7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "TP10",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB1",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB2",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "AUX_2V5",
+          "source_pad": [
+            "FB1",
+            "2"
+          ],
+          "total_pads": 11,
+          "source_connected_pads": [
+            [
+              "FB1",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C23",
+              "1"
+            ],
+            [
+              "C35",
+              "1"
+            ],
+            [
+              "C40",
+              "1"
+            ],
+            [
+              "C73",
+              "1"
+            ],
+            [
+              "C76",
+              "1"
+            ],
+            [
+              "NT4",
+              "1"
+            ],
+            [
+              "U1",
+              "F15"
+            ],
+            [
+              "U1",
+              "F6"
+            ],
+            [
+              "U1",
+              "P15"
+            ],
+            [
+              "U1",
+              "P6"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C76",
+                  "1"
+                ],
+                [
+                  "NT4",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "P15"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "96af2ee2-2256-4ac1-b75e-345f63885713"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C35",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "F6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "86c1ea38-29b8-494b-9778-98c1fe36d50d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C40",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "F15"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "21d4154b-fc6b-4691-b690-294de5c09408"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C73",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "P6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2d479764-8f92-4cab-a475-26ad56b2494d",
+                "9a852dee-046a-4342-8ac1-312761c505e5",
+                "70910b67-e415-47d9-84ba-0f342ac6af83",
+                "2cda5403-21bc-44c2-9d77-4c34d64ddcf1",
+                "3b36b648-fb6c-44ce-a108-9939c36567f0",
+                "e3753877-ec42-4892-a59a-cdc25faeae43"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB1",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "e60d3ad6-c1dc-4cc1-9eca-2b6827e35f6b",
+                "ef51f488-6fab-4e84-816c-0f9014636f5b"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C23",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "b72c11f3-ce11-4f9d-9989-65911a0076f8",
+                "51dbe8c6-3299-4802-9d23-d722a8cc4cd4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_1V1",
+          "source_pad": [
+            "FB3",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "FB3",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C25",
+              "1"
+            ],
+            [
+              "C77",
+              "1"
+            ],
+            [
+              "C81",
+              "1"
+            ],
+            [
+              "NT3",
+              "1"
+            ],
+            [
+              "U1",
+              "T6"
+            ],
+            [
+              "U1",
+              "U6"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C77",
+                  "1"
+                ],
+                [
+                  "C81",
+                  "1"
+                ],
+                [
+                  "NT3",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T6"
+                ],
+                [
+                  "U1",
+                  "U6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "9713df82-8e9c-4adb-b635-8df244638994",
+                "19845d3c-c7f8-49b9-bd62-a8b8c56888f9",
+                "228f7a8f-4400-401a-bf10-42e3abc0b577",
+                "58f90939-0724-49a1-b084-4b1ce4fec7af"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB3",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "f576424d-2934-41cb-88f2-4a8e9dbfdf6a",
+                "09171cb0-470d-4f5a-a89c-486209d37248"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C25",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "a9fab3b3-d9fb-40d1-bb91-ae5460eb620a",
+                "10de7b7c-303a-4be6-96c4-e460c28d4da5"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "RX_1V1",
+          "source_pad": [
+            "FB4",
+            "2"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "FB4",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C26",
+              "1"
+            ],
+            [
+              "C79",
+              "1"
+            ],
+            [
+              "NT5",
+              "1"
+            ],
+            [
+              "U1",
+              "T8"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "NT5",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "15bc576e-66dc-4997-b900-b7cb5c345a8d",
+                "f829eb2c-80bc-44a6-8e12-c4cca4b20d19"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB4",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "556ea535-1e54-46fd-9aae-22abcf82a624",
+                "e0373dc8-3009-4bac-adc7-4e71882adbae"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C26",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "f110b4eb-38b4-4032-bdd2-a921e2331549",
+                "91f2401e-ff24-4236-b6e2-8032c4e3b008"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C79",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "921feeae-f0f6-4a40-8f39-32df17727336",
+                "4f23a471-c5c6-42b2-9fd5-ae94bd6315a4",
+                "71ce8a3b-aa72-4844-89b6-b45d2a3ee19b",
+                "81a5a177-b80f-45dc-83ef-8859a9c551de",
+                "ad16937b-e310-4170-b91d-55ee9c153a4f"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "TX_1V1",
+          "source_pad": [
+            "FB5",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "FB5",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C27",
+              "1"
+            ],
+            [
+              "C78",
+              "1"
+            ],
+            [
+              "C80",
+              "1"
+            ],
+            [
+              "NT6",
+              "1"
+            ],
+            [
+              "U1",
+              "T10"
+            ],
+            [
+              "U1",
+              "T7"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C78",
+                  "1"
+                ],
+                [
+                  "NT6",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T10"
+                ],
+                [
+                  "U1",
+                  "T7"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "acea272a-26e8-40f6-99bc-20aa62d8ec2a",
+                "d4dca87a-ccf3-410f-bb1e-21f906a51eea",
+                "e058662f-4a2d-4ab3-841b-a0cddaec8e68",
+                "35ce3f3f-8b51-4d8f-a86f-d6b212289f9b",
+                "7f1939bd-4c07-417b-8380-40e4e8f49a17"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB5",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "ffe3ec92-dfe7-455c-a062-29b40ff16f10",
+                "adb982cf-f09c-4d04-8a9f-c926401da44d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C80",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "7cdfdf3f-c049-47a0-8962-a2505ccc6c2f",
+                "ae1e5dbd-5974-4454-b90b-7e9c0b6555c6"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C27",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2b27ed90-cc8a-4496-aee0-1fd08c951c54",
+                "f7a61ba1-d671-4b15-9b45-425dab458ef7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_2V5",
+          "source_pad": [
+            "FB2",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "FB2",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C24",
+              "1"
+            ],
+            [
+              "C82",
+              "1"
+            ],
+            [
+              "C83",
+              "1"
+            ],
+            [
+              "NT7",
+              "1"
+            ],
+            [
+              "U1",
+              "V10"
+            ],
+            [
+              "U1",
+              "V11"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C82",
+                  "1"
+                ],
+                [
+                  "C83",
+                  "1"
+                ],
+                [
+                  "NT7",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "V10"
+                ],
+                [
+                  "U1",
+                  "V11"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6fc2b148-39e3-4b74-a3df-58132bce7919",
+                "8e45c494-bce8-4e9c-a71c-dad92de06ba7",
+                "d3c785b1-8700-463e-8b2b-92f959ecbfbc",
+                "db4b9fbb-3946-4cb9-8ae5-687082d796ac",
+                "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
+                "eaf61876-ca41-4649-b612-49574f62e1d2",
+                "fb5bd6ed-64ad-4b36-b432-f2b42736b668"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB2",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "cd15551c-f16e-44d6-8e13-a86f37a09b5b",
+                "fcf43435-60d3-4a77-a752-1d367e5fa496"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C24",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "afc53105-4f38-42db-89bf-6cedb7cbabd1",
+                "5b78e587-c95d-4be9-a8c5-7f18f4921a28"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_AUX3V3",
+          "source_pad": [
+            "U13",
+            "1"
+          ],
+          "total_pads": 17,
+          "source_connected_pads": [
+            [
+              "U13",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C110",
+              "1"
+            ],
+            [
+              "C113",
+              "1"
+            ],
+            [
+              "C130",
+              "1"
+            ],
+            [
+              "C91",
+              "1"
+            ],
+            [
+              "C92",
+              "1"
+            ],
+            [
+              "R132",
+              "1"
+            ],
+            [
+              "R133",
+              "1"
+            ],
+            [
+              "R41",
+              "1"
+            ],
+            [
+              "R42",
+              "1"
+            ],
+            [
+              "R55",
+              "1"
+            ],
+            [
+              "TP13",
+              "1"
+            ],
+            [
+              "U12",
+              "12"
+            ],
+            [
+              "U15",
+              "13"
+            ],
+            [
+              "U17",
+              "5"
+            ],
+            [
+              "U30",
+              "3"
+            ],
+            [
+              "U30",
+              "5"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "R132",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c51b2fa0-87f3-48b1-8bc9-b5006b0566f8",
+                "35dee89c-ff71-4081-bfdb-541a6cb9ddc4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C113",
+                  "1"
+                ],
+                [
+                  "U17",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "1432b105-b4ba-4346-82b9-5e2c7f84c807",
+                "b4e8fe65-f2fa-4db1-ae78-761807c76d6f",
+                "020d20d0-4c57-4ef6-b897-c0dccbecbf9e",
+                "16888394-e538-451e-bad5-0faee99365e2"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R42",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6a8c873e-1f3e-487f-8ed0-6db485e07871",
+                "60da2c1e-1636-4939-b7b5-039ad65fe0d6"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U30",
+                  "3"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "9b7993f9-d0d6-4506-82a5-9c3dd66f8c60",
+                "4e58f848-2aa8-44b3-b586-347bc64e26c3"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C130",
+                  "1"
+                ],
+                [
+                  "U30",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "399c4661-4fc7-49c2-a141-9bc2fbf0b4ae",
+                "42028a22-60dc-4e1c-9bd2-da72e19d8758",
+                "c30d15ca-23bb-47ad-a615-3fd5100b3824",
+                "d68d3f70-1456-47b5-9c98-9d5caa6d2801"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "TP13",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "41103257-72e3-43b0-9498-73a7943153fb",
+                "f4ab3ef8-3238-457f-bc9f-0fe198d72ba7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U13",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5346defb-dd30-412e-b974-96ddfcebc530",
+                "59bf4644-958f-4b63-ad8a-3d0926d00f0d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C91",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c4e97726-4d03-4e64-9ed4-df2b94e73899",
+                "1846f452-5504-4b58-86b5-269ed2cbd94c"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R41",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "da1284f8-f306-435d-8d33-b199579f5a02",
+                "c50e12e3-63be-4863-a49e-98f85c5a9796"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C92",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "e1b2c247-8ca0-4a5a-bdc7-b12b67023d94",
+                "d5bca8f7-9b34-49f4-b245-5886ae72c41d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R133",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "097040ea-cd9d-4ba4-9166-1b6d943d18cb"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U12",
+                  "12"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "46aa106a-06b5-417d-81d1-dbbb47019f5a",
+                "7bfdb09c-c377-4572-8bca-01b30f4c62ea"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C110",
+                  "1"
+                ],
+                [
+                  "U15",
+                  "13"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "e48c9eae-f295-40fe-96b0-3a151d91c7c7",
+                "4a14c2cb-354c-4ad3-bb6f-30137a5b6dc0",
+                "c619fa2d-877d-4371-b5ed-15b45c2ca1c9"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R55",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "626ce98b-e833-4c08-bf9d-03056b6b85fe",
+                "b657ed4f-9c1a-4895-9371-04b5ccae5230"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_BRIDGE_5V",
+          "source_pad": [
+            "U40",
+            "6"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "U40",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C94",
+              "1"
+            ],
+            [
+              "C95",
+              "1"
+            ],
+            [
+              "R43",
+              "1"
+            ],
+            [
+              "U11",
+              "40"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "R43",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "635a5fa8-dc36-42fe-a3da-54995d127af2",
+                "fd5721d6-7be8-49f0-85b5-dad845615862"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U11",
+                  "40"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "3a4c459b-9b7b-47e0-a933-066ee96c115a",
+                "681c35f1-8430-4e8d-bd7c-161b8971af63"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C94",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "a1d8d239-ff96-4f01-96f2-9dbe4bdbf78a",
+                "0c534fba-8338-4fe7-a926-450930a6ff99"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U40",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "219838e6-b958-47cf-a709-2983f20afbac",
+                "aa50b22a-d94a-4f1e-9914-eff4c211ec94"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C95",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6434f7dc-47c5-4747-a140-ad926e97a07f",
+                "0c5140d8-48d0-4f22-9ce7-11982b059a07"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT3V3",
+          "source_pad": [
+            "U11",
+            "39"
+          ],
+          "total_pads": 20,
+          "source_connected_pads": [
+            [
+              "U11",
+              "39"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C102",
+              "1"
+            ],
+            [
+              "C103",
+              "1"
+            ],
+            [
+              "C104",
+              "1"
+            ],
+            [
+              "C105",
+              "1"
+            ],
+            [
+              "C109",
+              "1"
+            ],
+            [
+              "C96",
+              "1"
+            ],
+            [
+              "C97",
+              "1"
+            ],
+            [
+              "FB20",
+              "1"
+            ],
+            [
+              "FB21",
+              "1"
+            ],
+            [
+              "R47",
+              "1"
+            ],
+            [
+              "R49",
+              "1"
+            ],
+            [
+              "R50",
+              "1"
+            ],
+            [
+              "R51",
+              "1"
+            ],
+            [
+              "R52",
+              "1"
+            ],
+            [
+              "U11",
+              "12"
+            ],
+            [
+              "U11",
+              "24"
+            ],
+            [
+              "U11",
+              "46"
+            ],
+            [
+              "U14",
+              "6"
+            ],
+            [
+              "U41",
+              "5"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C97",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6bc7945e-691f-4d8c-9975-ebd82aa8f2d2",
+                "1d51314f-7d42-418f-92fe-6609be7e8a65"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C102",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "12"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "4a9ca61f-44f8-4bab-a7b7-eee8acccd29d",
+                "cce711f5-9b47-4dd1-b595-6b6463a92d98",
+                "fc1daf67-34c4-4bcd-a423-61c758fb3fa6"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U11",
+                  "24"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "cc91bf6f-e371-4435-b59a-02b3fae801dc",
+                "3e2a59c2-9f0e-40d9-adc4-3ece8999ca71"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "U11",
+                  "39"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "ce7305e5-a270-46e6-8f02-d3e527986c74",
+                "9ec69dab-f660-4f54-a249-5e30bb8004c7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "U11",
+                  "46"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "a883a321-1468-4434-874d-58dd6c74c1e4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R51",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "192d0aac-38a4-4855-9f67-8d4132e21169",
+                "a28c7f89-0600-4aca-93cb-604f57478a3e"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C109",
+                  "1"
+                ],
+                [
+                  "U41",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "280ea14a-49e6-49d4-8009-3b727e1b1898",
+                "74be5232-6ce4-491c-b3e2-de917e3162dc",
+                "dd407bdc-56de-46bd-acfe-3c76c2616e01"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R49",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "da27fb81-ae88-4719-99f4-61bf0ae0bccd",
+                "274925ab-79ab-4794-bfd1-97ea44f71972"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB20",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "b10e0861-f37f-43b9-a912-a65feea176c9",
+                "2a592438-1c48-42e4-8a4a-d629cd533fd7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R52",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "bfc0ca88-a5e4-4f9c-b977-f1316457ffd5",
+                "36cdc054-765b-436a-9da5-1e17942cf586"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C105",
+                  "1"
+                ],
+                [
+                  "U14",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5c4e1fe8-c618-4c93-ba7f-cb1332fcf943",
+                "1b6f77c6-b598-4eed-9df1-d3149a8e261d",
+                "8ad047c1-f397-4026-a721-fc8c96128275"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB21",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "fb02d7b3-24ef-4223-985b-624291767e33",
+                "e772009a-089a-4bc9-9e70-169a3e1cfddc"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C96",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "7ed24ae7-0627-4fe0-9026-e922ffd9db65",
+                "1b920cca-6251-4a94-80fe-30cfc43c82b5"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R47",
+                  "1"
+                ],
+                [
+                  "R50",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c4748be9-dc4c-44a2-8832-2cc1b37a25b0",
+                "689a8be5-49ed-47a9-9556-a76aae1dc8f6",
+                "a448a0d5-2437-496d-8419-2387acbbe357"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C104",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "00a01a69-df1a-45a1-b7f7-84ca3674417a",
+                "7f925bd0-c637-4959-b0d4-047adeca4bf3"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C103",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "841da786-c391-4fd7-a626-1e6c693cab4f",
+                "b6231611-b9de-4436-9070-0193f2a773d7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPHY3V3",
+          "source_pad": [
+            "FB20",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "FB20",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C100",
+              "1"
+            ],
+            [
+              "U11",
+              "3"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "U11",
+                  "3"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "dba1dfb7-bd85-4aae-ab41-e3e9c6d49a2c"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB20",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "b8fc1d89-6093-41ea-9032-5e657fad0dc3",
+                "48b1e416-3625-4269-865f-347c40e2178e"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C100",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "67c2f8e6-7ff8-4bc2-ace1-4986448411c2",
+                "02ace53b-904d-4205-a834-b78f31676e1c"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPLL3V3",
+          "source_pad": [
+            "FB21",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "FB21",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C101",
+              "1"
+            ],
+            [
+              "U11",
+              "8"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "U11",
+                  "8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "a2b1c59a-bfdf-43d6-9b02-a4a2747f75a0"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C101",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "726e3bed-c4b5-44b7-99b6-18d2bf8efd56",
+                "a4758090-0279-423a-973b-49890c632c02"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB21",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "16f193ff-9eaa-479c-b484-0e8b76b80edf",
+                "35406bb2-75ae-4d55-8a07-375e8e2daea1"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_VCCA1V8",
+          "source_pad": [
+            "U11",
+            "37"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "U11",
+              "37"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C98",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "U11",
+                  "37"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c12c3123-e2bb-421a-8495-37b8e34dd534",
+                "1c9c56ff-f4e4-41b3-9da0-3464fa499423",
+                "d2a181f6-b382-406d-8d18-9ce977627305"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C98",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "f4d3b8e7-22ef-4f13-9121-525ad414e699",
+                "dc9cfde8-594a-4bec-adf4-1153a3e4cbe2"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_CORE1V8",
+          "source_pad": [
+            "U11",
+            "38"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "U11",
+              "38"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C99",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "U11",
+                  "38"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "0351fc5f-3ff4-45af-9812-6e8f54a6f074"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C99",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "49d30b7e-40b7-4d75-9557-a9e5c14ddb2e",
+                "665f068b-59f5-4f00-9566-fa83b73fba2c"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_MAIN_3V3",
+          "source_pad": [
+            "L4",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C133",
+              "1"
+            ],
+            [
+              "C138",
+              "1"
+            ],
+            [
+              "L4",
+              "2"
+            ],
+            [
+              "U32",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C135",
+              "1"
+            ],
+            [
+              "R137",
+              "1"
+            ],
+            [
+              "TP32",
+              "1"
+            ],
+            [
+              "U33",
+              "6"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "TP32",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C133",
+                  "1"
+                ],
+                [
+                  "C138",
+                  "1"
+                ],
+                [
+                  "L4",
+                  "2"
+                ],
+                [
+                  "U32",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6dc6a94e-1d72-4996-9851-91e8a94913b2",
+                "7b1becd0-5428-4a78-b84b-5b315c701721",
+                "7b5473ea-73d2-4e2c-92b4-611ffb080ea1",
+                "aefa2771-ad8e-467b-ad11-eef93de17e39",
+                "b6d6dd86-04ba-45d4-be34-cf596b3509ca",
+                "e4c3aeff-1e7e-44e9-a41b-8cb369122a4a",
+                "f0f69478-b711-43f2-84cb-b11a704e7b4d",
+                "f3f9c60b-c5ef-4d21-8ff6-56528c2d88fa",
+                "f4cfe206-10ee-49ab-82b6-c07aaad22f16"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "U33",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R137",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C135",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        }
+      ]
+    },
+    {
+      "path": "build/card-routing-current/routed-candidate.kicad_pcb",
+      "sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+      "rails": [
+        {
+          "net": "RAW_2V5",
+          "source_pad": [
+            "L3",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C15",
+              "1"
+            ],
+            [
+              "C17",
+              "1"
+            ],
+            [
+              "C18",
+              "1"
+            ],
+            [
+              "L3",
+              "2"
+            ],
+            [
+              "R11",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "FB1",
+              "1"
+            ],
+            [
+              "FB2",
+              "1"
+            ],
+            [
+              "TP10",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C15",
+                  "1"
+                ],
+                [
+                  "C17",
+                  "1"
+                ],
+                [
+                  "C18",
+                  "1"
+                ],
+                [
+                  "L3",
+                  "2"
+                ],
+                [
+                  "R11",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "002560fa-77ad-4b95-82c7-341895b99187",
+                "1aad487b-f947-4fb5-96cd-da2b3f60d0e7",
+                "8236f982-352f-485f-a6c2-7decf5c03a58",
+                "915fe103-a043-409d-84d0-c33ed3d4c85f",
+                "c9d59571-057b-4902-8540-53781d905118",
+                "eae9be78-eda1-4ba9-95ef-a271304349c7",
+                "f286270f-4229-43b2-a2ab-e76cbe96dad7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "TP10",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB1",
+                  "1"
+                ],
+                [
+                  "FB2",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6a881f1c-419d-4363-bb8d-0c6f5e4377f0",
+                "9c350752-9c2c-4b8e-b0d0-f562a8f01b97",
+                "f798f5f8-2870-41aa-a5c2-79dfe3e0540a"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "AUX_2V5",
+          "source_pad": [
+            "FB1",
+            "2"
+          ],
+          "total_pads": 11,
+          "source_connected_pads": [
+            [
+              "C23",
+              "1"
+            ],
+            [
+              "C35",
+              "1"
+            ],
+            [
+              "C40",
+              "1"
+            ],
+            [
+              "C73",
+              "1"
+            ],
+            [
+              "C76",
+              "1"
+            ],
+            [
+              "FB1",
+              "2"
+            ],
+            [
+              "NT4",
+              "1"
+            ],
+            [
+              "U1",
+              "F15"
+            ],
+            [
+              "U1",
+              "F6"
+            ],
+            [
+              "U1",
+              "P15"
+            ],
+            [
+              "U1",
+              "P6"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C23",
+                  "1"
+                ],
+                [
+                  "C35",
+                  "1"
+                ],
+                [
+                  "C40",
+                  "1"
+                ],
+                [
+                  "C73",
+                  "1"
+                ],
+                [
+                  "C76",
+                  "1"
+                ],
+                [
+                  "FB1",
+                  "2"
+                ],
+                [
+                  "NT4",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "F15"
+                ],
+                [
+                  "U1",
+                  "F6"
+                ],
+                [
+                  "U1",
+                  "P15"
+                ],
+                [
+                  "U1",
+                  "P6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2d479764-8f92-4cab-a475-26ad56b2494d",
+                "9a852dee-046a-4342-8ac1-312761c505e5",
+                "ec6e4f13-d67a-452d-9a05-49663d90b463",
+                "21d4154b-fc6b-4691-b690-294de5c09408",
+                "70910b67-e415-47d9-84ba-0f342ac6af83",
+                "86c1ea38-29b8-494b-9778-98c1fe36d50d",
+                "96af2ee2-2256-4ac1-b75e-345f63885713",
+                "b72c11f3-ce11-4f9d-9989-65911a0076f8",
+                "e60d3ad6-c1dc-4cc1-9eca-2b6827e35f6b",
+                "ec18fd72-c235-4a52-992c-3b6a12e15e4f",
+                "2cda5403-21bc-44c2-9d77-4c34d64ddcf1",
+                "3b36b648-fb6c-44ce-a108-9939c36567f0",
+                "51dbe8c6-3299-4802-9d23-d722a8cc4cd4",
+                "e3753877-ec42-4892-a59a-cdc25faeae43",
+                "ea0a9843-eebb-4305-815a-a1077e379bd5",
+                "ef51f488-6fab-4e84-816c-0f9014636f5b",
+                "38d991d7-9930-404a-8df7-82ac147e00e9",
+                "589a20b7-5429-4137-81db-7300676460e2",
+                "5ed70172-4c51-4f7b-b191-3489c1b3f7f6",
+                "63ca65db-5486-4eb7-b70d-fb9063776b1e",
+                "64c1e0f7-bd85-40e8-a8a5-a4efbb22e574",
+                "75d2841a-644d-43dd-9360-29634afa3f33",
+                "986bf80a-ca62-457e-b14b-8e999b5abdc0",
+                "bb94b8a3-dd7a-43d1-9715-7317c889e17d",
+                "dd9b0ca1-a109-4a0f-a36c-4ef96775f97b",
+                "0024657f-5deb-46cf-a509-f969008d9e7e",
+                "1705bdb7-f0d2-467e-aff3-86c7c90b13ac",
+                "253b5867-7b09-4cba-8bc6-7eb9823f9592",
+                "48e7938e-79e8-48f2-9410-48292b3f7c11",
+                "541dfe8f-9a34-4421-b2cd-239826c725e5",
+                "5495a51f-4d19-4b41-8478-b178c4072665",
+                "6a5e82bd-1e2a-47fa-892b-401bda70bbb0",
+                "6c1472f9-32d8-4d0e-bbf7-66c45719a0b3",
+                "7487d494-9938-4123-9eb4-cf52c4d4f008",
+                "76daaaeb-f32e-40e2-abe1-fd635af6aa8e",
+                "7f387d4d-50cc-480f-a13a-68d015c98942",
+                "8b6434d6-36ff-4cde-bde3-005aac43d76f",
+                "8c241e80-0c19-4649-a5e7-69bde78d1f5c",
+                "a0bf75a3-58be-4139-803f-eadce60321b8",
+                "d02ab864-c94d-473f-a3d9-232e0b2cedae",
+                "e2151e80-415e-41e8-9f61-4be016970657",
+                "eee2e3f5-1870-44e6-9310-055b85af7b35",
+                "efe8b8c4-4bc9-4f6f-ba8d-74a538d31b97"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_1V1",
+          "source_pad": [
+            "FB3",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "C25",
+              "1"
+            ],
+            [
+              "C77",
+              "1"
+            ],
+            [
+              "C81",
+              "1"
+            ],
+            [
+              "FB3",
+              "2"
+            ],
+            [
+              "NT3",
+              "1"
+            ],
+            [
+              "U1",
+              "T6"
+            ],
+            [
+              "U1",
+              "U6"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C25",
+                  "1"
+                ],
+                [
+                  "C77",
+                  "1"
+                ],
+                [
+                  "C81",
+                  "1"
+                ],
+                [
+                  "FB3",
+                  "2"
+                ],
+                [
+                  "NT3",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T6"
+                ],
+                [
+                  "U1",
+                  "U6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "9713df82-8e9c-4adb-b635-8df244638994",
+                "19845d3c-c7f8-49b9-bd62-a8b8c56888f9",
+                "a9fab3b3-d9fb-40d1-bb91-ae5460eb620a",
+                "f576424d-2934-41cb-88f2-4a8e9dbfdf6a",
+                "09171cb0-470d-4f5a-a89c-486209d37248",
+                "10de7b7c-303a-4be6-96c4-e460c28d4da5",
+                "228f7a8f-4400-401a-bf10-42e3abc0b577",
+                "58f90939-0724-49a1-b084-4b1ce4fec7af",
+                "00831b50-caea-4ab9-8fbb-c6024631d4e0",
+                "04021ea8-3fea-442c-a6c5-e63e69cde71e",
+                "25037d63-adeb-4e3e-91b2-d77ed71e9bbf",
+                "388ed339-e1c3-4af4-bfe0-8911cbb471ec",
+                "45da0975-fc21-43b7-bb10-71ea7d9efe6a",
+                "562e824e-918a-4fe5-98af-4166c8679411",
+                "5e49030e-e3bb-4239-98dd-c328e21e9737",
+                "8ccc28f4-4e0e-4b37-ad8e-85d6b5f7d78e",
+                "9deccb40-ec96-4942-96a9-a0bc1379b7f5",
+                "a629581f-1fcc-4d59-8f29-4f2a959e4ce2",
+                "afd66033-b69c-4bdc-bd7e-bf699974201e",
+                "c7989363-06bf-436c-aefe-bfba11e640f4",
+                "e44a6fbc-bf03-46f3-8d1c-0491f53387f2",
+                "ea99a822-480a-4c3a-b5c4-c647e0342a50",
+                "ed40b5e6-0fe7-4cea-be55-dae956caa587",
+                "fda7ef3c-9c98-4673-a135-40dbc4968b58"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "RX_1V1",
+          "source_pad": [
+            "FB4",
+            "2"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "FB4",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C26",
+              "1"
+            ],
+            [
+              "C79",
+              "1"
+            ],
+            [
+              "NT5",
+              "1"
+            ],
+            [
+              "U1",
+              "T8"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C26",
+                  "1"
+                ],
+                [
+                  "C79",
+                  "1"
+                ],
+                [
+                  "NT5",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "15bc576e-66dc-4997-b900-b7cb5c345a8d",
+                "17c1135f-3214-4565-8256-731fe75d6fba",
+                "7b215de2-0474-47d4-9f03-69db3fee1493",
+                "921feeae-f0f6-4a40-8f39-32df17727336",
+                "f110b4eb-38b4-4032-bdd2-a921e2331549",
+                "f829eb2c-80bc-44a6-8e12-c4cca4b20d19",
+                "4f23a471-c5c6-42b2-9fd5-ae94bd6315a4",
+                "71ce8a3b-aa72-4844-89b6-b45d2a3ee19b",
+                "81a5a177-b80f-45dc-83ef-8859a9c551de",
+                "91f2401e-ff24-4236-b6e2-8032c4e3b008",
+                "ad16937b-e310-4170-b91d-55ee9c153a4f",
+                "01bfc8b9-8ea7-45dc-b91d-35d029777473",
+                "205a6447-5b3e-4bd6-bd10-0e45ea3da524",
+                "396f1526-9c35-4600-acc5-0689360f5837",
+                "4714db4b-fe2f-463f-a49a-b31a6a56a35c",
+                "47b484ba-3669-4b4a-8436-defac88ea698",
+                "4aa3ae20-3b21-499f-9a52-a0ffb010fbe0",
+                "4ae5f47d-6306-43dc-a0c4-2d2f76402a2c",
+                "6c641507-fe3b-499b-a70d-43585c7da45c",
+                "7746d3cb-eb28-409a-9d18-ad62a944f547",
+                "91f5aac7-c9c5-4bc8-af73-a543caf8b821",
+                "cf6210da-64fa-4b1d-a160-cfd169c6a540",
+                "e08ef156-64cd-4575-b951-56e4f393ac09",
+                "e64e7859-519e-483b-a971-fc3c06892cff",
+                "e6a3b6a5-ce62-43e0-bc5f-9487f85f5309",
+                "e91ff716-04b3-406c-b812-be8617a55251",
+                "1262e3e1-c961-4d2c-a19c-70b06b61f365",
+                "3d7c968f-3865-40de-964b-1cfd0412baaf",
+                "7e88aa14-aa7e-4a85-94d4-5ccf57bd7179",
+                "d54412b0-45c1-458f-a815-cadfe14126b4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB4",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "556ea535-1e54-46fd-9aae-22abcf82a624",
+                "e0373dc8-3009-4bac-adc7-4e71882adbae"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "TX_1V1",
+          "source_pad": [
+            "FB5",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "C27",
+              "1"
+            ],
+            [
+              "FB5",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C78",
+              "1"
+            ],
+            [
+              "C80",
+              "1"
+            ],
+            [
+              "NT6",
+              "1"
+            ],
+            [
+              "U1",
+              "T10"
+            ],
+            [
+              "U1",
+              "T7"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C78",
+                  "1"
+                ],
+                [
+                  "C80",
+                  "1"
+                ],
+                [
+                  "NT6",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T10"
+                ],
+                [
+                  "U1",
+                  "T7"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "acea272a-26e8-40f6-99bc-20aa62d8ec2a",
+                "d4dca87a-ccf3-410f-bb1e-21f906a51eea",
+                "e058662f-4a2d-4ab3-841b-a0cddaec8e68",
+                "35ce3f3f-8b51-4d8f-a86f-d6b212289f9b",
+                "7cdfdf3f-c049-47a0-8962-a2505ccc6c2f",
+                "7f1939bd-4c07-417b-8380-40e4e8f49a17",
+                "ae1e5dbd-5974-4454-b90b-7e9c0b6555c6",
+                "395f1609-76aa-4f3e-acd8-8fb12687e58b",
+                "97383790-7bbe-4745-9f10-8041fce099dd",
+                "c239f84b-f431-479e-87b3-e40c6b250215"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C27",
+                  "1"
+                ],
+                [
+                  "FB5",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2b27ed90-cc8a-4496-aee0-1fd08c951c54",
+                "ffe3ec92-dfe7-455c-a062-29b40ff16f10",
+                "adb982cf-f09c-4d04-8a9f-c926401da44d",
+                "f7a61ba1-d671-4b15-9b45-425dab458ef7",
+                "30a9c7fd-e259-4bd1-b7e0-f38cf77f4710",
+                "b006738e-6a51-4af2-bd5d-b7462d951dfe"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_2V5",
+          "source_pad": [
+            "FB2",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "C24",
+              "1"
+            ],
+            [
+              "C82",
+              "1"
+            ],
+            [
+              "C83",
+              "1"
+            ],
+            [
+              "FB2",
+              "2"
+            ],
+            [
+              "NT7",
+              "1"
+            ],
+            [
+              "U1",
+              "V10"
+            ],
+            [
+              "U1",
+              "V11"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C24",
+                  "1"
+                ],
+                [
+                  "C82",
+                  "1"
+                ],
+                [
+                  "C83",
+                  "1"
+                ],
+                [
+                  "FB2",
+                  "2"
+                ],
+                [
+                  "NT7",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "V10"
+                ],
+                [
+                  "U1",
+                  "V11"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6fc2b148-39e3-4b74-a3df-58132bce7919",
+                "8e45c494-bce8-4e9c-a71c-dad92de06ba7",
+                "d3c785b1-8700-463e-8b2b-92f959ecbfbc",
+                "db4b9fbb-3946-4cb9-8ae5-687082d796ac",
+                "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
+                "afc53105-4f38-42db-89bf-6cedb7cbabd1",
+                "cd15551c-f16e-44d6-8e13-a86f37a09b5b",
+                "eaf61876-ca41-4649-b612-49574f62e1d2",
+                "5b78e587-c95d-4be9-a8c5-7f18f4921a28",
+                "fb5bd6ed-64ad-4b36-b432-f2b42736b668",
+                "fcf43435-60d3-4a77-a752-1d367e5fa496",
+                "65916813-9721-4098-9d98-9ece6de1a7bc",
+                "7e3e5c7b-8439-4ae4-8930-b5f644eda239",
+                "9c9f7a75-d7ed-4c6f-8e03-6b8c2204b737",
+                "b34b9a70-d77e-4f03-aea9-efa855be54c9",
+                "d5991a8a-2ea3-45c3-a3d6-fa7044589220",
+                "d6a0920f-4e6e-464c-845c-817c8a8733b2",
+                "158dc8d6-078d-4ee0-a29c-7335499b70bc",
+                "1fced10e-f6e9-4d18-9332-d2718f201e07",
+                "22f09587-c65f-4c38-ae31-d4be2f650ca6",
+                "77d0e430-cf58-4fb1-a36d-988b37cc55ed",
+                "796e9511-cc5e-402d-ab96-6bd48c23b733",
+                "b966fb6f-2b92-4667-8957-4d5f64d00e7f",
+                "cbf2d7b1-1697-4670-8d70-e70a3b3f8c78",
+                "d637e9a6-19b4-4329-a2fa-60a8ab88eea8",
+                "fec631fe-a97d-4951-b0aa-a7da0c69458c"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_AUX3V3",
+          "source_pad": [
+            "U13",
+            "1"
+          ],
+          "total_pads": 17,
+          "source_connected_pads": [
+            [
+              "C91",
+              "1"
+            ],
+            [
+              "R132",
+              "1"
+            ],
+            [
+              "R41",
+              "1"
+            ],
+            [
+              "R42",
+              "1"
+            ],
+            [
+              "U13",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C110",
+              "1"
+            ],
+            [
+              "C113",
+              "1"
+            ],
+            [
+              "C130",
+              "1"
+            ],
+            [
+              "C92",
+              "1"
+            ],
+            [
+              "R133",
+              "1"
+            ],
+            [
+              "R55",
+              "1"
+            ],
+            [
+              "TP13",
+              "1"
+            ],
+            [
+              "U12",
+              "12"
+            ],
+            [
+              "U15",
+              "13"
+            ],
+            [
+              "U17",
+              "5"
+            ],
+            [
+              "U30",
+              "3"
+            ],
+            [
+              "U30",
+              "5"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C91",
+                  "1"
+                ],
+                [
+                  "R132",
+                  "1"
+                ],
+                [
+                  "R41",
+                  "1"
+                ],
+                [
+                  "R42",
+                  "1"
+                ],
+                [
+                  "U13",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5346defb-dd30-412e-b974-96ddfcebc530",
+                "6a8c873e-1f3e-487f-8ed0-6db485e07871",
+                "c4e97726-4d03-4e64-9ed4-df2b94e73899",
+                "c51b2fa0-87f3-48b1-8bc9-b5006b0566f8",
+                "da1284f8-f306-435d-8d33-b199579f5a02",
+                "1846f452-5504-4b58-86b5-269ed2cbd94c",
+                "35dee89c-ff71-4081-bfdb-541a6cb9ddc4",
+                "59bf4644-958f-4b63-ad8a-3d0926d00f0d",
+                "60da2c1e-1636-4939-b7b5-039ad65fe0d6",
+                "c50e12e3-63be-4863-a49e-98f85c5a9796",
+                "0768e3fc-f44c-4570-98a7-48311e918c75",
+                "0a1afee7-e3be-4a37-9e60-3c026e1f9c83",
+                "0bb15c08-8a72-45a4-bc76-ab1dea339340",
+                "0f26f8ee-3673-4e92-a835-7b03c752a2b2",
+                "0f6c7dd7-bbcc-4967-9945-32a844018555",
+                "217317af-7e80-49b8-9a51-2289cb8a9903",
+                "28189018-0137-48d8-8477-a9a4a9a573b3",
+                "459c0fab-bcc7-4dcb-83d3-ad82a916dd12",
+                "4c52599d-0f63-4a90-8d63-018b92f600db",
+                "5233f0f1-ad25-4e11-965d-00b71287b032",
+                "5d6daf5c-dc40-4b77-8c65-a5b690073cb5",
+                "97b5b86a-f9b2-43d7-b82d-7f28de033f4f",
+                "c30646b6-1862-4bfa-9b35-40601fde14fe",
+                "e07d2f5b-57ef-4354-9750-149a6c03713f",
+                "f8a28651-0b58-45fa-92a4-4ac6130d8f98",
+                "fbeca0c7-6e8a-47c9-aea7-b57e3dba6f03",
+                "1996dbef-c367-46d5-88db-269d4cac1d6c",
+                "1dfdfc44-d40d-49a0-bd73-8783b686c298",
+                "56c54727-9791-407f-9642-3494dde1fe01",
+                "6a787865-65ed-4a98-8863-250952116f62",
+                "6bffb031-191e-4cfd-8b35-c9a2edc7cbfa",
+                "7b987a24-ef6c-49ce-bd05-492446ed6ff7",
+                "8ebace86-c5bb-4923-b352-cd82c6b1f281",
+                "9a968ceb-6fcb-408c-8f7e-847365eb0c67",
+                "aaf7b24b-5c79-4343-87e8-55a48bb697f1",
+                "e20fd8b6-a4b7-493d-bf81-79538f317935",
+                "f6e2e584-508b-4c3e-b364-7389d28a9428"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C113",
+                  "1"
+                ],
+                [
+                  "R133",
+                  "1"
+                ],
+                [
+                  "TP13",
+                  "1"
+                ],
+                [
+                  "U17",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "1432b105-b4ba-4346-82b9-5e2c7f84c807",
+                "41103257-72e3-43b0-9498-73a7943153fb",
+                "b4e8fe65-f2fa-4db1-ae78-761807c76d6f",
+                "020d20d0-4c57-4ef6-b897-c0dccbecbf9e",
+                "097040ea-cd9d-4ba4-9166-1b6d943d18cb",
+                "16888394-e538-451e-bad5-0faee99365e2",
+                "f4ab3ef8-3238-457f-bc9f-0fe198d72ba7",
+                "26b07d40-ea42-4c49-9b9c-f58a2b88d5e1",
+                "aa8f8c21-5202-4f8b-a97b-61b39d9a62d2",
+                "10d518ee-fb84-4bcb-8098-d2c7d462bf2a",
+                "3c821ec5-02eb-48b9-8a98-5c7eb92011ff",
+                "4092b7e3-b72b-462c-bd53-21b8b105b89b",
+                "58958849-0364-4b72-a409-c6aea37be455",
+                "602e86ee-b6c5-41f6-9513-4c4405326e7e",
+                "7bd0e6d9-222a-48f5-be31-50070717333a",
+                "94d981c7-db5e-4e2b-a323-6aabb228d25f",
+                "b3aabb8d-5e11-488b-ae35-044fa14c3d4f",
+                "cfb0b877-a96f-407d-a21f-d810e27275dd",
+                "d03ab38e-1adb-4682-a521-3a9356abd55a",
+                "dd72b223-7ffb-4437-8bbc-816c7c275553",
+                "e82ac492-23fc-4e1c-8a27-d61a84e76eda",
+                "ff2405f4-77c2-43d8-976d-be7929427061"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C110",
+                  "1"
+                ],
+                [
+                  "C130",
+                  "1"
+                ],
+                [
+                  "C92",
+                  "1"
+                ],
+                [
+                  "R55",
+                  "1"
+                ],
+                [
+                  "U12",
+                  "12"
+                ],
+                [
+                  "U15",
+                  "13"
+                ],
+                [
+                  "U30",
+                  "3"
+                ],
+                [
+                  "U30",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "399c4661-4fc7-49c2-a141-9bc2fbf0b4ae",
+                "42028a22-60dc-4e1c-9bd2-da72e19d8758",
+                "9b7993f9-d0d6-4506-82a5-9c3dd66f8c60",
+                "46aa106a-06b5-417d-81d1-dbbb47019f5a",
+                "4e58f848-2aa8-44b3-b586-347bc64e26c3",
+                "626ce98b-e833-4c08-bf9d-03056b6b85fe",
+                "c30d15ca-23bb-47ad-a615-3fd5100b3824",
+                "d68d3f70-1456-47b5-9c98-9d5caa6d2801",
+                "e1b2c247-8ca0-4a5a-bdc7-b12b67023d94",
+                "e48c9eae-f295-40fe-96b0-3a151d91c7c7",
+                "4a14c2cb-354c-4ad3-bb6f-30137a5b6dc0",
+                "7bfdb09c-c377-4572-8bca-01b30f4c62ea",
+                "b657ed4f-9c1a-4895-9371-04b5ccae5230",
+                "c619fa2d-877d-4371-b5ed-15b45c2ca1c9",
+                "d5bca8f7-9b34-49f4-b245-5886ae72c41d",
+                "11a3bb59-934b-4c65-946a-8f01aed9e71a",
+                "1aeca46f-7408-45e0-bdfa-47b86f4ce446",
+                "69408403-e583-4f4f-ae71-4012f91c2066",
+                "73f2ab5c-3e84-46c9-bcaf-640b23ab6aae",
+                "ebbbfe89-b118-4af8-b271-7c7f2a49b05d",
+                "0d1b1255-4011-4700-ab09-23ee8137b6bf",
+                "266ac79b-1577-41e6-8246-c7da7a28475e",
+                "28e2042a-d7e1-4d97-b08f-57ca5b0d737d",
+                "293c0d73-7a42-434b-bea0-c34a4853bc20",
+                "623d165e-1715-477e-ae7a-ee0236639f6c",
+                "62944f4d-b280-41a6-88e6-cd9ea7197f4a",
+                "62a99a99-891d-44da-b0c4-203cf8d2d8ef",
+                "637d1d3f-acad-403d-ab71-87e37b9634cc",
+                "7e5c426e-17bc-4912-9678-b76b874d201c",
+                "7f71c333-195b-43de-8c50-4dca18852e7d",
+                "a961904b-fa78-423c-adb9-755f47cf4d43",
+                "ad783e64-7b80-4b92-8fd2-074c5201c1c8",
+                "b0a90dec-8cce-4b7e-9392-e5c4f5cb4870",
+                "b95dac12-6be6-4c5c-9116-4e96fa104bd7",
+                "e6f7515c-c1b8-4027-a5a1-467562dd5e3d",
+                "fce76c71-95d4-49f2-9291-f6ce393453a5"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_BRIDGE_5V",
+          "source_pad": [
+            "U40",
+            "6"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "R43",
+              "1"
+            ],
+            [
+              "U40",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C94",
+              "1"
+            ],
+            [
+              "C95",
+              "1"
+            ],
+            [
+              "U11",
+              "40"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "R43",
+                  "1"
+                ],
+                [
+                  "U40",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "219838e6-b958-47cf-a709-2983f20afbac",
+                "635a5fa8-dc36-42fe-a3da-54995d127af2",
+                "aa50b22a-d94a-4f1e-9914-eff4c211ec94",
+                "fd5721d6-7be8-49f0-85b5-dad845615862",
+                "94fa90e6-1086-48a4-9539-374325fbf6fe",
+                "af7c0f1a-31a8-4648-bf01-4876558a7ef0"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C94",
+                  "1"
+                ],
+                [
+                  "C95",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "40"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "3a4c459b-9b7b-47e0-a933-066ee96c115a",
+                "6434f7dc-47c5-4747-a140-ad926e97a07f",
+                "a1d8d239-ff96-4f01-96f2-9dbe4bdbf78a",
+                "0c5140d8-48d0-4f22-9ce7-11982b059a07",
+                "0c534fba-8338-4fe7-a926-450930a6ff99",
+                "137cfd92-ba4b-4c02-836a-fa851cdf8dea",
+                "1f0192e9-3d40-49ef-af61-4bd55c273e08",
+                "67db71c5-c592-4785-8dd6-a7ca1e15d955",
+                "681c35f1-8430-4e8d-bd7c-161b8971af63",
+                "191d798b-f76d-469a-bb19-d1caf2e5b6a5",
+                "820d94a9-515c-46e6-8da8-8cde4ee34f49",
+                "c2c56530-fa7c-4b90-be86-20cbf8ffdc72",
+                "c7a269f3-1ec0-42d2-83bf-8665bf4351b9"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT3V3",
+          "source_pad": [
+            "U11",
+            "39"
+          ],
+          "total_pads": 20,
+          "source_connected_pads": [
+            [
+              "C102",
+              "1"
+            ],
+            [
+              "C103",
+              "1"
+            ],
+            [
+              "C104",
+              "1"
+            ],
+            [
+              "C105",
+              "1"
+            ],
+            [
+              "C109",
+              "1"
+            ],
+            [
+              "C96",
+              "1"
+            ],
+            [
+              "C97",
+              "1"
+            ],
+            [
+              "FB20",
+              "1"
+            ],
+            [
+              "FB21",
+              "1"
+            ],
+            [
+              "R47",
+              "1"
+            ],
+            [
+              "R49",
+              "1"
+            ],
+            [
+              "R50",
+              "1"
+            ],
+            [
+              "R51",
+              "1"
+            ],
+            [
+              "R52",
+              "1"
+            ],
+            [
+              "U11",
+              "12"
+            ],
+            [
+              "U11",
+              "24"
+            ],
+            [
+              "U11",
+              "39"
+            ],
+            [
+              "U11",
+              "46"
+            ],
+            [
+              "U14",
+              "6"
+            ],
+            [
+              "U41",
+              "5"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C102",
+                  "1"
+                ],
+                [
+                  "C103",
+                  "1"
+                ],
+                [
+                  "C104",
+                  "1"
+                ],
+                [
+                  "C105",
+                  "1"
+                ],
+                [
+                  "C109",
+                  "1"
+                ],
+                [
+                  "C96",
+                  "1"
+                ],
+                [
+                  "C97",
+                  "1"
+                ],
+                [
+                  "FB20",
+                  "1"
+                ],
+                [
+                  "FB21",
+                  "1"
+                ],
+                [
+                  "R47",
+                  "1"
+                ],
+                [
+                  "R49",
+                  "1"
+                ],
+                [
+                  "R50",
+                  "1"
+                ],
+                [
+                  "R51",
+                  "1"
+                ],
+                [
+                  "R52",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "12"
+                ],
+                [
+                  "U11",
+                  "24"
+                ],
+                [
+                  "U11",
+                  "39"
+                ],
+                [
+                  "U11",
+                  "46"
+                ],
+                [
+                  "U14",
+                  "6"
+                ],
+                [
+                  "U41",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "18844972-92c3-4362-8b70-0e65a131fa1f",
+                "4c9c1c3f-4883-4bc3-9bd4-4cdd98a0f0e3",
+                "8ae5b547-e764-421d-a4d2-e12f7516fbd3",
+                "cb3e8eb8-aaac-4f67-8f61-bc359d53bdd4",
+                "ea4a25b7-2774-48ed-8638-ffb882706e0a",
+                "f2deb4e4-08f6-4538-b12e-cb7585dccfb3",
+                "f88e9a00-f81a-4559-b5a1-113f7f2de96e",
+                "ffccd49b-a0c5-43a8-9e84-797a7a61f641",
+                "00a01a69-df1a-45a1-b7f7-84ca3674417a",
+                "192d0aac-38a4-4855-9f67-8d4132e21169",
+                "280ea14a-49e6-49d4-8009-3b727e1b1898",
+                "4a9ca61f-44f8-4bab-a7b7-eee8acccd29d",
+                "5c4e1fe8-c618-4c93-ba7f-cb1332fcf943",
+                "6bc7945e-691f-4d8c-9975-ebd82aa8f2d2",
+                "7ed24ae7-0627-4fe0-9026-e922ffd9db65",
+                "841da786-c391-4fd7-a626-1e6c693cab4f",
+                "a883a321-1468-4434-874d-58dd6c74c1e4",
+                "b10e0861-f37f-43b9-a912-a65feea176c9",
+                "bfc0ca88-a5e4-4f9c-b977-f1316457ffd5",
+                "c4748be9-dc4c-44a2-8832-2cc1b37a25b0",
+                "cc91bf6f-e371-4435-b59a-02b3fae801dc",
+                "ce7305e5-a270-46e6-8f02-d3e527986c74",
+                "da27fb81-ae88-4719-99f4-61bf0ae0bccd",
+                "fb02d7b3-24ef-4223-985b-624291767e33",
+                "18d4ea4f-3ded-4282-ac15-fad45b96d816",
+                "1b6f77c6-b598-4eed-9df1-d3149a8e261d",
+                "1b920cca-6251-4a94-80fe-30cfc43c82b5",
+                "1d51314f-7d42-418f-92fe-6609be7e8a65",
+                "274925ab-79ab-4794-bfd1-97ea44f71972",
+                "2a592438-1c48-42e4-8a4a-d629cd533fd7",
+                "36cdc054-765b-436a-9da5-1e17942cf586",
+                "3e2a59c2-9f0e-40d9-adc4-3ece8999ca71",
+                "51093a0f-25ae-4e98-a782-19980680525d",
+                "689a8be5-49ed-47a9-9556-a76aae1dc8f6",
+                "74be5232-6ce4-491c-b3e2-de917e3162dc",
+                "7f925bd0-c637-4959-b0d4-047adeca4bf3",
+                "8ad047c1-f397-4026-a721-fc8c96128275",
+                "9ec69dab-f660-4f54-a249-5e30bb8004c7",
+                "a28c7f89-0600-4aca-93cb-604f57478a3e",
+                "a448a0d5-2437-496d-8419-2387acbbe357",
+                "b6231611-b9de-4436-9070-0193f2a773d7",
+                "cce711f5-9b47-4dd1-b595-6b6463a92d98",
+                "dd407bdc-56de-46bd-acfe-3c76c2616e01",
+                "e772009a-089a-4bc9-9e70-169a3e1cfddc",
+                "fc1daf67-34c4-4bcd-a423-61c758fb3fa6",
+                "0c93516f-19e8-4d19-a6dc-8804c0c7ccdd",
+                "1dcaaa6e-c365-43ef-bea7-613f509eba5b",
+                "29f1f4a4-f50a-442b-b7f3-079ba953b266",
+                "3f628578-0840-4987-8195-68f4ea0d2418",
+                "68494d46-e05e-4cc3-a199-11882639a62b",
+                "7742fd5f-f485-4122-9cef-9e448bf832fb",
+                "7bb22d9f-530e-446a-8091-d0293177739b",
+                "88f90ef2-d026-4202-8c13-af6df55d15a3",
+                "8a0fd592-bb1d-4af7-9c64-ecefdbc58f55",
+                "9e51ef14-8d1a-4c27-ab81-b5cc284ec143",
+                "9e86eb2d-09a5-4143-9c55-70cd97d9ff48",
+                "a3c2da42-ed55-4d61-a1bb-9dbcc62779eb",
+                "e77a696d-2a27-427b-a1ab-16b9698dc555",
+                "021d0056-dc7a-40fa-bb52-18be86ba21d1",
+                "0c593462-2e6f-4cfe-b97b-70b54d229caf",
+                "15f80d98-c8e5-4d49-8bed-931dcd28ab6d",
+                "18100e9d-3063-47e6-a53a-f66fe40b4e48",
+                "1e9ded23-8868-44c2-9c57-0658ef9ea6ef",
+                "2d8c108c-4c7e-4f4c-ab96-8056ae5249fe",
+                "309484ac-a9b7-45fe-8c09-956e1a527170",
+                "42c53d91-4c8d-47aa-adc7-532300f049f4",
+                "45ed32c3-c974-491a-adef-a3ff6f37c598",
+                "5523417f-d6d7-467f-ac8e-9832f82580db",
+                "5c581c17-9794-450b-bdd4-20650ef87aa6",
+                "60afce0f-b64d-4bdb-9342-1b014e10c945",
+                "6f0de7f6-b651-4209-a79d-adbec728bef4",
+                "6ff6e268-c816-45eb-8d6f-c8f71d5080a1",
+                "8cfa357a-134b-4ad4-b236-cd9795a6eb72",
+                "8f1fc5de-dee9-4f02-abd7-083a2c2a29d4",
+                "98b41a7d-410c-4b00-9fe8-a227141b3edd",
+                "a6346925-f127-45c7-9bc5-869f9106367f",
+                "b53e6697-cd23-42ba-b673-10beba96f3c9",
+                "ba75fc36-90ae-4cb2-b8a3-1929aebcb62d",
+                "bd18c7cc-c138-4e4f-859b-f8806d03b27e",
+                "d32c9d3c-72b3-4dfe-8422-18001737724b",
+                "d51fd8d5-a2b2-48ce-999b-9a281221f29c",
+                "d659cd37-2e50-486f-80c2-ee5b4ff6faa6",
+                "d734549f-8f14-4bac-9b68-2a25a45e3fe8",
+                "d83797d8-13f7-405a-a5d4-d41a8e43ec23",
+                "e110b3fe-0489-4059-ae38-af15d67775a8",
+                "e749dcd2-b4ca-4266-b51b-f3da288d6077",
+                "e8d8d17b-d370-490a-84dc-4fffeffec6da",
+                "eeff62b6-4384-4719-b56a-66cb0909b013",
+                "f573216e-0de5-4d1c-8874-2494f22597af"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPHY3V3",
+          "source_pad": [
+            "FB20",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "C100",
+              "1"
+            ],
+            [
+              "FB20",
+              "2"
+            ],
+            [
+              "U11",
+              "3"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C100",
+                  "1"
+                ],
+                [
+                  "FB20",
+                  "2"
+                ],
+                [
+                  "U11",
+                  "3"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5ed138b5-c2bc-42e7-b2ef-5925de45598b",
+                "67c2f8e6-7ff8-4bc2-ace1-4986448411c2",
+                "b8fc1d89-6093-41ea-9032-5e657fad0dc3",
+                "dba1dfb7-bd85-4aae-ab41-e3e9c6d49a2c",
+                "02ace53b-904d-4205-a834-b78f31676e1c",
+                "48b1e416-3625-4269-865f-347c40e2178e",
+                "a74261d9-eb18-4b0c-bee2-3c4dd76d252d",
+                "0d18c761-758f-4174-8035-62b13d656408",
+                "1dfe6cb7-ac91-4cb9-ab4e-2a336c8cfbee",
+                "49c1f6ec-e336-4e46-8beb-0290e6d7a90f",
+                "96c6a9c2-f7b3-4705-8ef6-ac7de7a717be",
+                "c346a316-91eb-48a1-9cac-ef12109a492a",
+                "d351eb07-4eec-4b23-be76-27ee8bbb1642",
+                "f0a8ebfe-81ce-494c-aefa-7216ee3b35f9",
+                "94efaea1-0a05-4121-b502-db7d83e6d4f3",
+                "c9395756-6897-4195-9337-23d41e1ce6a6"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPLL3V3",
+          "source_pad": [
+            "FB21",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "C101",
+              "1"
+            ],
+            [
+              "FB21",
+              "2"
+            ],
+            [
+              "U11",
+              "8"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C101",
+                  "1"
+                ],
+                [
+                  "FB21",
+                  "2"
+                ],
+                [
+                  "U11",
+                  "8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "16f193ff-9eaa-479c-b484-0e8b76b80edf",
+                "726e3bed-c4b5-44b7-99b6-18d2bf8efd56",
+                "a2b1c59a-bfdf-43d6-9b02-a4a2747f75a0",
+                "0992c5f9-68b1-4e00-aff2-698a235da709",
+                "35406bb2-75ae-4d55-8a07-375e8e2daea1",
+                "a4758090-0279-423a-973b-49890c632c02",
+                "20d6a51b-f6a1-4b45-823b-0fa2a18fb618",
+                "3594c72f-d85e-4586-9920-ee09d7a547a2",
+                "380e5321-90bc-4eb1-8ad3-bb7ea3f087fa",
+                "38c7659d-d78a-4df2-9f0c-6e92334f8586",
+                "5196551a-29d8-4294-87f2-229d084f8967",
+                "9ddc4257-6d94-48ec-904c-b98efbe178ae",
+                "b4a83893-c8ff-41f6-b15c-fb3db255f75f",
+                "bbb1ac4e-ceb2-425a-84c6-adbb7b30b53e",
+                "bbe4c74a-20f3-4f83-bc39-f8a3e9f34ece",
+                "f9f53c41-c97f-43ab-b1e4-c00e5be932a0"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_VCCA1V8",
+          "source_pad": [
+            "U11",
+            "37"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "C98",
+              "1"
+            ],
+            [
+              "U11",
+              "37"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C98",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "37"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c12c3123-e2bb-421a-8495-37b8e34dd534",
+                "f4d3b8e7-22ef-4f13-9121-525ad414e699",
+                "1c9c56ff-f4e4-41b3-9da0-3464fa499423",
+                "d2a181f6-b382-406d-8d18-9ce977627305",
+                "dc9cfde8-594a-4bec-adf4-1153a3e4cbe2",
+                "1cbd59c1-92ae-4182-8f8a-3de8f4e556ed",
+                "56af4f72-8bf6-4ebe-a88a-ab1326e882d4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_CORE1V8",
+          "source_pad": [
+            "U11",
+            "38"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "C99",
+              "1"
+            ],
+            [
+              "U11",
+              "38"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C99",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "38"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "0351fc5f-3ff4-45af-9812-6e8f54a6f074",
+                "49d30b7e-40b7-4d75-9557-a9e5c14ddb2e",
+                "665f068b-59f5-4f00-9566-fa83b73fba2c",
+                "8bdeefaf-02a8-4040-833f-c24e2a67b7d5",
+                "1e2f470b-cbf5-468e-9291-533e186c15a8",
+                "3e1ce663-c33a-44d1-a9e2-6686486b0d9f",
+                "c5a816f9-6c4b-4ab5-b44a-d51fc1b1192d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_MAIN_3V3",
+          "source_pad": [
+            "L4",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C133",
+              "1"
+            ],
+            [
+              "C138",
+              "1"
+            ],
+            [
+              "L4",
+              "2"
+            ],
+            [
+              "U32",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C135",
+              "1"
+            ],
+            [
+              "R137",
+              "1"
+            ],
+            [
+              "TP32",
+              "1"
+            ],
+            [
+              "U33",
+              "6"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "TP32",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C133",
+                  "1"
+                ],
+                [
+                  "C138",
+                  "1"
+                ],
+                [
+                  "L4",
+                  "2"
+                ],
+                [
+                  "U32",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6dc6a94e-1d72-4996-9851-91e8a94913b2",
+                "7b1becd0-5428-4a78-b84b-5b315c701721",
+                "7b5473ea-73d2-4e2c-92b4-611ffb080ea1",
+                "aefa2771-ad8e-467b-ad11-eef93de17e39",
+                "b6d6dd86-04ba-45d4-be34-cf596b3509ca",
+                "e4c3aeff-1e7e-44e9-a41b-8cb369122a4a",
+                "f0f69478-b711-43f2-84cb-b11a704e7b4d",
+                "f3f9c60b-c5ef-4d21-8ff6-56528c2d88fa",
+                "f4cfe206-10ee-49ab-82b6-c07aaad22f16"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C135",
+                  "1"
+                ],
+                [
+                  "U33",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "13821e08-fb80-4d43-8833-8ad9fd527eca",
+                "8cafefb6-ed2a-420e-870f-68272eee6b96"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R137",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        }
+      ]
+    },
+    {
+      "path": "build/card-post-router-plane/restored-planes-open.kicad_pcb",
+      "sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
+      "rails": [
+        {
+          "net": "RAW_2V5",
+          "source_pad": [
+            "L3",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C15",
+              "1"
+            ],
+            [
+              "C17",
+              "1"
+            ],
+            [
+              "C18",
+              "1"
+            ],
+            [
+              "L3",
+              "2"
+            ],
+            [
+              "R11",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "FB1",
+              "1"
+            ],
+            [
+              "FB2",
+              "1"
+            ],
+            [
+              "TP10",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C15",
+                  "1"
+                ],
+                [
+                  "C17",
+                  "1"
+                ],
+                [
+                  "C18",
+                  "1"
+                ],
+                [
+                  "L3",
+                  "2"
+                ],
+                [
+                  "R11",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "002560fa-77ad-4b95-82c7-341895b99187",
+                "1aad487b-f947-4fb5-96cd-da2b3f60d0e7",
+                "8236f982-352f-485f-a6c2-7decf5c03a58",
+                "915fe103-a043-409d-84d0-c33ed3d4c85f",
+                "c9d59571-057b-4902-8540-53781d905118",
+                "eae9be78-eda1-4ba9-95ef-a271304349c7",
+                "f286270f-4229-43b2-a2ab-e76cbe96dad7"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "TP10",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB1",
+                  "1"
+                ],
+                [
+                  "FB2",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6a881f1c-419d-4363-bb8d-0c6f5e4377f0",
+                "9c350752-9c2c-4b8e-b0d0-f562a8f01b97",
+                "f798f5f8-2870-41aa-a5c2-79dfe3e0540a"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "AUX_2V5",
+          "source_pad": [
+            "FB1",
+            "2"
+          ],
+          "total_pads": 11,
+          "source_connected_pads": [
+            [
+              "C23",
+              "1"
+            ],
+            [
+              "C35",
+              "1"
+            ],
+            [
+              "C40",
+              "1"
+            ],
+            [
+              "C73",
+              "1"
+            ],
+            [
+              "C76",
+              "1"
+            ],
+            [
+              "FB1",
+              "2"
+            ],
+            [
+              "NT4",
+              "1"
+            ],
+            [
+              "U1",
+              "F15"
+            ],
+            [
+              "U1",
+              "F6"
+            ],
+            [
+              "U1",
+              "P15"
+            ],
+            [
+              "U1",
+              "P6"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C23",
+                  "1"
+                ],
+                [
+                  "C35",
+                  "1"
+                ],
+                [
+                  "C40",
+                  "1"
+                ],
+                [
+                  "C73",
+                  "1"
+                ],
+                [
+                  "C76",
+                  "1"
+                ],
+                [
+                  "FB1",
+                  "2"
+                ],
+                [
+                  "NT4",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "F15"
+                ],
+                [
+                  "U1",
+                  "F6"
+                ],
+                [
+                  "U1",
+                  "P15"
+                ],
+                [
+                  "U1",
+                  "P6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2d479764-8f92-4cab-a475-26ad56b2494d",
+                "9a852dee-046a-4342-8ac1-312761c505e5",
+                "ec6e4f13-d67a-452d-9a05-49663d90b463",
+                "21d4154b-fc6b-4691-b690-294de5c09408",
+                "70910b67-e415-47d9-84ba-0f342ac6af83",
+                "86c1ea38-29b8-494b-9778-98c1fe36d50d",
+                "96af2ee2-2256-4ac1-b75e-345f63885713",
+                "b72c11f3-ce11-4f9d-9989-65911a0076f8",
+                "e60d3ad6-c1dc-4cc1-9eca-2b6827e35f6b",
+                "ec18fd72-c235-4a52-992c-3b6a12e15e4f",
+                "2cda5403-21bc-44c2-9d77-4c34d64ddcf1",
+                "3b36b648-fb6c-44ce-a108-9939c36567f0",
+                "51dbe8c6-3299-4802-9d23-d722a8cc4cd4",
+                "e3753877-ec42-4892-a59a-cdc25faeae43",
+                "ea0a9843-eebb-4305-815a-a1077e379bd5",
+                "ef51f488-6fab-4e84-816c-0f9014636f5b",
+                "38d991d7-9930-404a-8df7-82ac147e00e9",
+                "589a20b7-5429-4137-81db-7300676460e2",
+                "5ed70172-4c51-4f7b-b191-3489c1b3f7f6",
+                "63ca65db-5486-4eb7-b70d-fb9063776b1e",
+                "64c1e0f7-bd85-40e8-a8a5-a4efbb22e574",
+                "75d2841a-644d-43dd-9360-29634afa3f33",
+                "986bf80a-ca62-457e-b14b-8e999b5abdc0",
+                "bb94b8a3-dd7a-43d1-9715-7317c889e17d",
+                "dd9b0ca1-a109-4a0f-a36c-4ef96775f97b",
+                "0024657f-5deb-46cf-a509-f969008d9e7e",
+                "1705bdb7-f0d2-467e-aff3-86c7c90b13ac",
+                "253b5867-7b09-4cba-8bc6-7eb9823f9592",
+                "48e7938e-79e8-48f2-9410-48292b3f7c11",
+                "541dfe8f-9a34-4421-b2cd-239826c725e5",
+                "5495a51f-4d19-4b41-8478-b178c4072665",
+                "6a5e82bd-1e2a-47fa-892b-401bda70bbb0",
+                "6c1472f9-32d8-4d0e-bbf7-66c45719a0b3",
+                "7487d494-9938-4123-9eb4-cf52c4d4f008",
+                "76daaaeb-f32e-40e2-abe1-fd635af6aa8e",
+                "7f387d4d-50cc-480f-a13a-68d015c98942",
+                "8b6434d6-36ff-4cde-bde3-005aac43d76f",
+                "8c241e80-0c19-4649-a5e7-69bde78d1f5c",
+                "a0bf75a3-58be-4139-803f-eadce60321b8",
+                "d02ab864-c94d-473f-a3d9-232e0b2cedae",
+                "e2151e80-415e-41e8-9f61-4be016970657",
+                "eee2e3f5-1870-44e6-9310-055b85af7b35",
+                "efe8b8c4-4bc9-4f6f-ba8d-74a538d31b97"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_1V1",
+          "source_pad": [
+            "FB3",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "C25",
+              "1"
+            ],
+            [
+              "C77",
+              "1"
+            ],
+            [
+              "C81",
+              "1"
+            ],
+            [
+              "FB3",
+              "2"
+            ],
+            [
+              "NT3",
+              "1"
+            ],
+            [
+              "U1",
+              "T6"
+            ],
+            [
+              "U1",
+              "U6"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C25",
+                  "1"
+                ],
+                [
+                  "C77",
+                  "1"
+                ],
+                [
+                  "C81",
+                  "1"
+                ],
+                [
+                  "FB3",
+                  "2"
+                ],
+                [
+                  "NT3",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T6"
+                ],
+                [
+                  "U1",
+                  "U6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "9713df82-8e9c-4adb-b635-8df244638994",
+                "19845d3c-c7f8-49b9-bd62-a8b8c56888f9",
+                "a9fab3b3-d9fb-40d1-bb91-ae5460eb620a",
+                "f576424d-2934-41cb-88f2-4a8e9dbfdf6a",
+                "09171cb0-470d-4f5a-a89c-486209d37248",
+                "10de7b7c-303a-4be6-96c4-e460c28d4da5",
+                "228f7a8f-4400-401a-bf10-42e3abc0b577",
+                "58f90939-0724-49a1-b084-4b1ce4fec7af",
+                "00831b50-caea-4ab9-8fbb-c6024631d4e0",
+                "04021ea8-3fea-442c-a6c5-e63e69cde71e",
+                "25037d63-adeb-4e3e-91b2-d77ed71e9bbf",
+                "388ed339-e1c3-4af4-bfe0-8911cbb471ec",
+                "45da0975-fc21-43b7-bb10-71ea7d9efe6a",
+                "562e824e-918a-4fe5-98af-4166c8679411",
+                "5e49030e-e3bb-4239-98dd-c328e21e9737",
+                "8ccc28f4-4e0e-4b37-ad8e-85d6b5f7d78e",
+                "9deccb40-ec96-4942-96a9-a0bc1379b7f5",
+                "a629581f-1fcc-4d59-8f29-4f2a959e4ce2",
+                "afd66033-b69c-4bdc-bd7e-bf699974201e",
+                "c7989363-06bf-436c-aefe-bfba11e640f4",
+                "e44a6fbc-bf03-46f3-8d1c-0491f53387f2",
+                "ea99a822-480a-4c3a-b5c4-c647e0342a50",
+                "ed40b5e6-0fe7-4cea-be55-dae956caa587",
+                "fda7ef3c-9c98-4673-a135-40dbc4968b58"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "RX_1V1",
+          "source_pad": [
+            "FB4",
+            "2"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "FB4",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C26",
+              "1"
+            ],
+            [
+              "C79",
+              "1"
+            ],
+            [
+              "NT5",
+              "1"
+            ],
+            [
+              "U1",
+              "T8"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C79",
+                  "1"
+                ],
+                [
+                  "NT5",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "15bc576e-66dc-4997-b900-b7cb5c345a8d",
+                "7b215de2-0474-47d4-9f03-69db3fee1493",
+                "921feeae-f0f6-4a40-8f39-32df17727336",
+                "f829eb2c-80bc-44a6-8e12-c4cca4b20d19",
+                "4f23a471-c5c6-42b2-9fd5-ae94bd6315a4",
+                "71ce8a3b-aa72-4844-89b6-b45d2a3ee19b",
+                "81a5a177-b80f-45dc-83ef-8859a9c551de",
+                "ad16937b-e310-4170-b91d-55ee9c153a4f",
+                "01bfc8b9-8ea7-45dc-b91d-35d029777473",
+                "396f1526-9c35-4600-acc5-0689360f5837",
+                "4714db4b-fe2f-463f-a49a-b31a6a56a35c",
+                "4aa3ae20-3b21-499f-9a52-a0ffb010fbe0",
+                "4ae5f47d-6306-43dc-a0c4-2d2f76402a2c",
+                "91f5aac7-c9c5-4bc8-af73-a543caf8b821",
+                "e64e7859-519e-483b-a971-fc3c06892cff",
+                "e6a3b6a5-ce62-43e0-bc5f-9487f85f5309",
+                "1262e3e1-c961-4d2c-a19c-70b06b61f365",
+                "3d7c968f-3865-40de-964b-1cfd0412baaf"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB4",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "556ea535-1e54-46fd-9aae-22abcf82a624",
+                "e0373dc8-3009-4bac-adc7-4e71882adbae"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C26",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "17c1135f-3214-4565-8256-731fe75d6fba",
+                "f110b4eb-38b4-4032-bdd2-a921e2331549",
+                "91f2401e-ff24-4236-b6e2-8032c4e3b008",
+                "205a6447-5b3e-4bd6-bd10-0e45ea3da524",
+                "6c641507-fe3b-499b-a70d-43585c7da45c",
+                "7746d3cb-eb28-409a-9d18-ad62a944f547",
+                "cf6210da-64fa-4b1d-a160-cfd169c6a540",
+                "e08ef156-64cd-4575-b951-56e4f393ac09",
+                "e91ff716-04b3-406c-b812-be8617a55251",
+                "7e88aa14-aa7e-4a85-94d4-5ccf57bd7179",
+                "d54412b0-45c1-458f-a815-cadfe14126b4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "TX_1V1",
+          "source_pad": [
+            "FB5",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "C27",
+              "1"
+            ],
+            [
+              "FB5",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C78",
+              "1"
+            ],
+            [
+              "C80",
+              "1"
+            ],
+            [
+              "NT6",
+              "1"
+            ],
+            [
+              "U1",
+              "T10"
+            ],
+            [
+              "U1",
+              "T7"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C78",
+                  "1"
+                ],
+                [
+                  "C80",
+                  "1"
+                ],
+                [
+                  "NT6",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "T10"
+                ],
+                [
+                  "U1",
+                  "T7"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "acea272a-26e8-40f6-99bc-20aa62d8ec2a",
+                "d4dca87a-ccf3-410f-bb1e-21f906a51eea",
+                "e058662f-4a2d-4ab3-841b-a0cddaec8e68",
+                "35ce3f3f-8b51-4d8f-a86f-d6b212289f9b",
+                "7cdfdf3f-c049-47a0-8962-a2505ccc6c2f",
+                "7f1939bd-4c07-417b-8380-40e4e8f49a17",
+                "ae1e5dbd-5974-4454-b90b-7e9c0b6555c6",
+                "395f1609-76aa-4f3e-acd8-8fb12687e58b",
+                "97383790-7bbe-4745-9f10-8041fce099dd",
+                "c239f84b-f431-479e-87b3-e40c6b250215"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C27",
+                  "1"
+                ],
+                [
+                  "FB5",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "2b27ed90-cc8a-4496-aee0-1fd08c951c54",
+                "ffe3ec92-dfe7-455c-a062-29b40ff16f10",
+                "adb982cf-f09c-4d04-8a9f-c926401da44d",
+                "f7a61ba1-d671-4b15-9b45-425dab458ef7",
+                "30a9c7fd-e259-4bd1-b7e0-f38cf77f4710",
+                "b006738e-6a51-4af2-bd5d-b7462d951dfe"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "SERDES_2V5",
+          "source_pad": [
+            "FB2",
+            "2"
+          ],
+          "total_pads": 7,
+          "source_connected_pads": [
+            [
+              "FB2",
+              "2"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C24",
+              "1"
+            ],
+            [
+              "C82",
+              "1"
+            ],
+            [
+              "C83",
+              "1"
+            ],
+            [
+              "NT7",
+              "1"
+            ],
+            [
+              "U1",
+              "V10"
+            ],
+            [
+              "U1",
+              "V11"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C82",
+                  "1"
+                ],
+                [
+                  "C83",
+                  "1"
+                ],
+                [
+                  "NT7",
+                  "1"
+                ],
+                [
+                  "U1",
+                  "V10"
+                ],
+                [
+                  "U1",
+                  "V11"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6fc2b148-39e3-4b74-a3df-58132bce7919",
+                "8e45c494-bce8-4e9c-a71c-dad92de06ba7",
+                "d3c785b1-8700-463e-8b2b-92f959ecbfbc",
+                "db4b9fbb-3946-4cb9-8ae5-687082d796ac",
+                "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
+                "eaf61876-ca41-4649-b612-49574f62e1d2",
+                "fb5bd6ed-64ad-4b36-b432-f2b42736b668",
+                "796e9511-cc5e-402d-ab96-6bd48c23b733",
+                "cbf2d7b1-1697-4670-8d70-e70a3b3f8c78"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "FB2",
+                  "2"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "cd15551c-f16e-44d6-8e13-a86f37a09b5b",
+                "fcf43435-60d3-4a77-a752-1d367e5fa496",
+                "65916813-9721-4098-9d98-9ece6de1a7bc",
+                "9c9f7a75-d7ed-4c6f-8e03-6b8c2204b737",
+                "d6a0920f-4e6e-464c-845c-817c8a8733b2",
+                "b966fb6f-2b92-4667-8957-4d5f64d00e7f"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C24",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "afc53105-4f38-42db-89bf-6cedb7cbabd1",
+                "5b78e587-c95d-4be9-a8c5-7f18f4921a28",
+                "7e3e5c7b-8439-4ae4-8930-b5f644eda239",
+                "b34b9a70-d77e-4f03-aea9-efa855be54c9"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [],
+              "regions": [],
+              "objects": [
+                "1fced10e-f6e9-4d18-9332-d2718f201e07",
+                "22f09587-c65f-4c38-ae31-d4be2f650ca6",
+                "d637e9a6-19b4-4329-a2fa-60a8ab88eea8"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_AUX3V3",
+          "source_pad": [
+            "U13",
+            "1"
+          ],
+          "total_pads": 17,
+          "source_connected_pads": [
+            [
+              "C91",
+              "1"
+            ],
+            [
+              "R132",
+              "1"
+            ],
+            [
+              "R41",
+              "1"
+            ],
+            [
+              "R42",
+              "1"
+            ],
+            [
+              "U13",
+              "1"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C110",
+              "1"
+            ],
+            [
+              "C113",
+              "1"
+            ],
+            [
+              "C130",
+              "1"
+            ],
+            [
+              "C92",
+              "1"
+            ],
+            [
+              "R133",
+              "1"
+            ],
+            [
+              "R55",
+              "1"
+            ],
+            [
+              "TP13",
+              "1"
+            ],
+            [
+              "U12",
+              "12"
+            ],
+            [
+              "U15",
+              "13"
+            ],
+            [
+              "U17",
+              "5"
+            ],
+            [
+              "U30",
+              "3"
+            ],
+            [
+              "U30",
+              "5"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C91",
+                  "1"
+                ],
+                [
+                  "R132",
+                  "1"
+                ],
+                [
+                  "R41",
+                  "1"
+                ],
+                [
+                  "R42",
+                  "1"
+                ],
+                [
+                  "U13",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5346defb-dd30-412e-b974-96ddfcebc530",
+                "6a8c873e-1f3e-487f-8ed0-6db485e07871",
+                "c4e97726-4d03-4e64-9ed4-df2b94e73899",
+                "c51b2fa0-87f3-48b1-8bc9-b5006b0566f8",
+                "da1284f8-f306-435d-8d33-b199579f5a02",
+                "1846f452-5504-4b58-86b5-269ed2cbd94c",
+                "35dee89c-ff71-4081-bfdb-541a6cb9ddc4",
+                "59bf4644-958f-4b63-ad8a-3d0926d00f0d",
+                "60da2c1e-1636-4939-b7b5-039ad65fe0d6",
+                "c50e12e3-63be-4863-a49e-98f85c5a9796",
+                "0768e3fc-f44c-4570-98a7-48311e918c75",
+                "0a1afee7-e3be-4a37-9e60-3c026e1f9c83",
+                "0bb15c08-8a72-45a4-bc76-ab1dea339340",
+                "0f26f8ee-3673-4e92-a835-7b03c752a2b2",
+                "0f6c7dd7-bbcc-4967-9945-32a844018555",
+                "217317af-7e80-49b8-9a51-2289cb8a9903",
+                "28189018-0137-48d8-8477-a9a4a9a573b3",
+                "459c0fab-bcc7-4dcb-83d3-ad82a916dd12",
+                "4c52599d-0f63-4a90-8d63-018b92f600db",
+                "5233f0f1-ad25-4e11-965d-00b71287b032",
+                "5d6daf5c-dc40-4b77-8c65-a5b690073cb5",
+                "97b5b86a-f9b2-43d7-b82d-7f28de033f4f",
+                "c30646b6-1862-4bfa-9b35-40601fde14fe",
+                "e07d2f5b-57ef-4354-9750-149a6c03713f",
+                "f8a28651-0b58-45fa-92a4-4ac6130d8f98",
+                "fbeca0c7-6e8a-47c9-aea7-b57e3dba6f03",
+                "1996dbef-c367-46d5-88db-269d4cac1d6c",
+                "1dfdfc44-d40d-49a0-bd73-8783b686c298",
+                "56c54727-9791-407f-9642-3494dde1fe01",
+                "6a787865-65ed-4a98-8863-250952116f62",
+                "6bffb031-191e-4cfd-8b35-c9a2edc7cbfa",
+                "7b987a24-ef6c-49ce-bd05-492446ed6ff7",
+                "8ebace86-c5bb-4923-b352-cd82c6b1f281",
+                "9a968ceb-6fcb-408c-8f7e-847365eb0c67",
+                "aaf7b24b-5c79-4343-87e8-55a48bb697f1",
+                "e20fd8b6-a4b7-493d-bf81-79538f317935",
+                "f6e2e584-508b-4c3e-b364-7389d28a9428"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C113",
+                  "1"
+                ],
+                [
+                  "R133",
+                  "1"
+                ],
+                [
+                  "TP13",
+                  "1"
+                ],
+                [
+                  "U17",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "1432b105-b4ba-4346-82b9-5e2c7f84c807",
+                "41103257-72e3-43b0-9498-73a7943153fb",
+                "b4e8fe65-f2fa-4db1-ae78-761807c76d6f",
+                "020d20d0-4c57-4ef6-b897-c0dccbecbf9e",
+                "097040ea-cd9d-4ba4-9166-1b6d943d18cb",
+                "16888394-e538-451e-bad5-0faee99365e2",
+                "f4ab3ef8-3238-457f-bc9f-0fe198d72ba7",
+                "26b07d40-ea42-4c49-9b9c-f58a2b88d5e1",
+                "aa8f8c21-5202-4f8b-a97b-61b39d9a62d2",
+                "10d518ee-fb84-4bcb-8098-d2c7d462bf2a",
+                "3c821ec5-02eb-48b9-8a98-5c7eb92011ff",
+                "4092b7e3-b72b-462c-bd53-21b8b105b89b",
+                "58958849-0364-4b72-a409-c6aea37be455",
+                "602e86ee-b6c5-41f6-9513-4c4405326e7e",
+                "7bd0e6d9-222a-48f5-be31-50070717333a",
+                "94d981c7-db5e-4e2b-a323-6aabb228d25f",
+                "b3aabb8d-5e11-488b-ae35-044fa14c3d4f",
+                "cfb0b877-a96f-407d-a21f-d810e27275dd",
+                "d03ab38e-1adb-4682-a521-3a9356abd55a",
+                "dd72b223-7ffb-4437-8bbc-816c7c275553",
+                "e82ac492-23fc-4e1c-8a27-d61a84e76eda",
+                "ff2405f4-77c2-43d8-976d-be7929427061"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C110",
+                  "1"
+                ],
+                [
+                  "C130",
+                  "1"
+                ],
+                [
+                  "C92",
+                  "1"
+                ],
+                [
+                  "R55",
+                  "1"
+                ],
+                [
+                  "U12",
+                  "12"
+                ],
+                [
+                  "U15",
+                  "13"
+                ],
+                [
+                  "U30",
+                  "3"
+                ],
+                [
+                  "U30",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "399c4661-4fc7-49c2-a141-9bc2fbf0b4ae",
+                "42028a22-60dc-4e1c-9bd2-da72e19d8758",
+                "9b7993f9-d0d6-4506-82a5-9c3dd66f8c60",
+                "46aa106a-06b5-417d-81d1-dbbb47019f5a",
+                "4e58f848-2aa8-44b3-b586-347bc64e26c3",
+                "626ce98b-e833-4c08-bf9d-03056b6b85fe",
+                "c30d15ca-23bb-47ad-a615-3fd5100b3824",
+                "d68d3f70-1456-47b5-9c98-9d5caa6d2801",
+                "e1b2c247-8ca0-4a5a-bdc7-b12b67023d94",
+                "e48c9eae-f295-40fe-96b0-3a151d91c7c7",
+                "4a14c2cb-354c-4ad3-bb6f-30137a5b6dc0",
+                "7bfdb09c-c377-4572-8bca-01b30f4c62ea",
+                "b657ed4f-9c1a-4895-9371-04b5ccae5230",
+                "c619fa2d-877d-4371-b5ed-15b45c2ca1c9",
+                "d5bca8f7-9b34-49f4-b245-5886ae72c41d",
+                "11a3bb59-934b-4c65-946a-8f01aed9e71a",
+                "1aeca46f-7408-45e0-bdfa-47b86f4ce446",
+                "69408403-e583-4f4f-ae71-4012f91c2066",
+                "73f2ab5c-3e84-46c9-bcaf-640b23ab6aae",
+                "ebbbfe89-b118-4af8-b271-7c7f2a49b05d",
+                "0d1b1255-4011-4700-ab09-23ee8137b6bf",
+                "266ac79b-1577-41e6-8246-c7da7a28475e",
+                "28e2042a-d7e1-4d97-b08f-57ca5b0d737d",
+                "293c0d73-7a42-434b-bea0-c34a4853bc20",
+                "623d165e-1715-477e-ae7a-ee0236639f6c",
+                "62944f4d-b280-41a6-88e6-cd9ea7197f4a",
+                "62a99a99-891d-44da-b0c4-203cf8d2d8ef",
+                "637d1d3f-acad-403d-ab71-87e37b9634cc",
+                "7e5c426e-17bc-4912-9678-b76b874d201c",
+                "7f71c333-195b-43de-8c50-4dca18852e7d",
+                "a961904b-fa78-423c-adb9-755f47cf4d43",
+                "ad783e64-7b80-4b92-8fd2-074c5201c1c8",
+                "b0a90dec-8cce-4b7e-9392-e5c4f5cb4870",
+                "b95dac12-6be6-4c5c-9116-4e96fa104bd7",
+                "e6f7515c-c1b8-4027-a5a1-467562dd5e3d",
+                "fce76c71-95d4-49f2-9291-f6ce393453a5"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_BRIDGE_5V",
+          "source_pad": [
+            "U40",
+            "6"
+          ],
+          "total_pads": 5,
+          "source_connected_pads": [
+            [
+              "R43",
+              "1"
+            ],
+            [
+              "U40",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C94",
+              "1"
+            ],
+            [
+              "C95",
+              "1"
+            ],
+            [
+              "U11",
+              "40"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "R43",
+                  "1"
+                ],
+                [
+                  "U40",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "219838e6-b958-47cf-a709-2983f20afbac",
+                "635a5fa8-dc36-42fe-a3da-54995d127af2",
+                "aa50b22a-d94a-4f1e-9914-eff4c211ec94",
+                "fd5721d6-7be8-49f0-85b5-dad845615862",
+                "94fa90e6-1086-48a4-9539-374325fbf6fe",
+                "af7c0f1a-31a8-4648-bf01-4876558a7ef0"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C94",
+                  "1"
+                ],
+                [
+                  "C95",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "40"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "3a4c459b-9b7b-47e0-a933-066ee96c115a",
+                "6434f7dc-47c5-4747-a140-ad926e97a07f",
+                "a1d8d239-ff96-4f01-96f2-9dbe4bdbf78a",
+                "0c5140d8-48d0-4f22-9ce7-11982b059a07",
+                "0c534fba-8338-4fe7-a926-450930a6ff99",
+                "137cfd92-ba4b-4c02-836a-fa851cdf8dea",
+                "1f0192e9-3d40-49ef-af61-4bd55c273e08",
+                "67db71c5-c592-4785-8dd6-a7ca1e15d955",
+                "681c35f1-8430-4e8d-bd7c-161b8971af63",
+                "191d798b-f76d-469a-bb19-d1caf2e5b6a5",
+                "820d94a9-515c-46e6-8da8-8cde4ee34f49",
+                "c2c56530-fa7c-4b90-be86-20cbf8ffdc72",
+                "c7a269f3-1ec0-42d2-83bf-8665bf4351b9"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT3V3",
+          "source_pad": [
+            "U11",
+            "39"
+          ],
+          "total_pads": 20,
+          "source_connected_pads": [
+            [
+              "C102",
+              "1"
+            ],
+            [
+              "C103",
+              "1"
+            ],
+            [
+              "C104",
+              "1"
+            ],
+            [
+              "C105",
+              "1"
+            ],
+            [
+              "C109",
+              "1"
+            ],
+            [
+              "C96",
+              "1"
+            ],
+            [
+              "C97",
+              "1"
+            ],
+            [
+              "FB20",
+              "1"
+            ],
+            [
+              "FB21",
+              "1"
+            ],
+            [
+              "R47",
+              "1"
+            ],
+            [
+              "R49",
+              "1"
+            ],
+            [
+              "R50",
+              "1"
+            ],
+            [
+              "R52",
+              "1"
+            ],
+            [
+              "U11",
+              "12"
+            ],
+            [
+              "U11",
+              "24"
+            ],
+            [
+              "U11",
+              "39"
+            ],
+            [
+              "U11",
+              "46"
+            ],
+            [
+              "U14",
+              "6"
+            ],
+            [
+              "U41",
+              "5"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "R51",
+              "1"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C102",
+                  "1"
+                ],
+                [
+                  "C103",
+                  "1"
+                ],
+                [
+                  "C104",
+                  "1"
+                ],
+                [
+                  "C105",
+                  "1"
+                ],
+                [
+                  "C109",
+                  "1"
+                ],
+                [
+                  "C96",
+                  "1"
+                ],
+                [
+                  "C97",
+                  "1"
+                ],
+                [
+                  "FB20",
+                  "1"
+                ],
+                [
+                  "FB21",
+                  "1"
+                ],
+                [
+                  "R47",
+                  "1"
+                ],
+                [
+                  "R49",
+                  "1"
+                ],
+                [
+                  "R50",
+                  "1"
+                ],
+                [
+                  "R52",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "12"
+                ],
+                [
+                  "U11",
+                  "24"
+                ],
+                [
+                  "U11",
+                  "39"
+                ],
+                [
+                  "U11",
+                  "46"
+                ],
+                [
+                  "U14",
+                  "6"
+                ],
+                [
+                  "U41",
+                  "5"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "18844972-92c3-4362-8b70-0e65a131fa1f",
+                "4c9c1c3f-4883-4bc3-9bd4-4cdd98a0f0e3",
+                "8ae5b547-e764-421d-a4d2-e12f7516fbd3",
+                "cb3e8eb8-aaac-4f67-8f61-bc359d53bdd4",
+                "ea4a25b7-2774-48ed-8638-ffb882706e0a",
+                "f2deb4e4-08f6-4538-b12e-cb7585dccfb3",
+                "f88e9a00-f81a-4559-b5a1-113f7f2de96e",
+                "ffccd49b-a0c5-43a8-9e84-797a7a61f641",
+                "00a01a69-df1a-45a1-b7f7-84ca3674417a",
+                "280ea14a-49e6-49d4-8009-3b727e1b1898",
+                "4a9ca61f-44f8-4bab-a7b7-eee8acccd29d",
+                "5c4e1fe8-c618-4c93-ba7f-cb1332fcf943",
+                "6bc7945e-691f-4d8c-9975-ebd82aa8f2d2",
+                "7ed24ae7-0627-4fe0-9026-e922ffd9db65",
+                "841da786-c391-4fd7-a626-1e6c693cab4f",
+                "a883a321-1468-4434-874d-58dd6c74c1e4",
+                "b10e0861-f37f-43b9-a912-a65feea176c9",
+                "bfc0ca88-a5e4-4f9c-b977-f1316457ffd5",
+                "c4748be9-dc4c-44a2-8832-2cc1b37a25b0",
+                "cc91bf6f-e371-4435-b59a-02b3fae801dc",
+                "ce7305e5-a270-46e6-8f02-d3e527986c74",
+                "da27fb81-ae88-4719-99f4-61bf0ae0bccd",
+                "fb02d7b3-24ef-4223-985b-624291767e33",
+                "18d4ea4f-3ded-4282-ac15-fad45b96d816",
+                "1b6f77c6-b598-4eed-9df1-d3149a8e261d",
+                "1b920cca-6251-4a94-80fe-30cfc43c82b5",
+                "1d51314f-7d42-418f-92fe-6609be7e8a65",
+                "274925ab-79ab-4794-bfd1-97ea44f71972",
+                "2a592438-1c48-42e4-8a4a-d629cd533fd7",
+                "36cdc054-765b-436a-9da5-1e17942cf586",
+                "3e2a59c2-9f0e-40d9-adc4-3ece8999ca71",
+                "51093a0f-25ae-4e98-a782-19980680525d",
+                "689a8be5-49ed-47a9-9556-a76aae1dc8f6",
+                "74be5232-6ce4-491c-b3e2-de917e3162dc",
+                "7f925bd0-c637-4959-b0d4-047adeca4bf3",
+                "8ad047c1-f397-4026-a721-fc8c96128275",
+                "9ec69dab-f660-4f54-a249-5e30bb8004c7",
+                "a448a0d5-2437-496d-8419-2387acbbe357",
+                "b6231611-b9de-4436-9070-0193f2a773d7",
+                "cce711f5-9b47-4dd1-b595-6b6463a92d98",
+                "dd407bdc-56de-46bd-acfe-3c76c2616e01",
+                "e772009a-089a-4bc9-9e70-169a3e1cfddc",
+                "fc1daf67-34c4-4bcd-a423-61c758fb3fa6",
+                "0c93516f-19e8-4d19-a6dc-8804c0c7ccdd",
+                "1dcaaa6e-c365-43ef-bea7-613f509eba5b",
+                "29f1f4a4-f50a-442b-b7f3-079ba953b266",
+                "3f628578-0840-4987-8195-68f4ea0d2418",
+                "68494d46-e05e-4cc3-a199-11882639a62b",
+                "7742fd5f-f485-4122-9cef-9e448bf832fb",
+                "7bb22d9f-530e-446a-8091-d0293177739b",
+                "88f90ef2-d026-4202-8c13-af6df55d15a3",
+                "8a0fd592-bb1d-4af7-9c64-ecefdbc58f55",
+                "9e51ef14-8d1a-4c27-ab81-b5cc284ec143",
+                "9e86eb2d-09a5-4143-9c55-70cd97d9ff48",
+                "a3c2da42-ed55-4d61-a1bb-9dbcc62779eb",
+                "e77a696d-2a27-427b-a1ab-16b9698dc555",
+                "021d0056-dc7a-40fa-bb52-18be86ba21d1",
+                "0c593462-2e6f-4cfe-b97b-70b54d229caf",
+                "15f80d98-c8e5-4d49-8bed-931dcd28ab6d",
+                "18100e9d-3063-47e6-a53a-f66fe40b4e48",
+                "1e9ded23-8868-44c2-9c57-0658ef9ea6ef",
+                "2d8c108c-4c7e-4f4c-ab96-8056ae5249fe",
+                "309484ac-a9b7-45fe-8c09-956e1a527170",
+                "42c53d91-4c8d-47aa-adc7-532300f049f4",
+                "45ed32c3-c974-491a-adef-a3ff6f37c598",
+                "5523417f-d6d7-467f-ac8e-9832f82580db",
+                "5c581c17-9794-450b-bdd4-20650ef87aa6",
+                "60afce0f-b64d-4bdb-9342-1b014e10c945",
+                "6f0de7f6-b651-4209-a79d-adbec728bef4",
+                "8cfa357a-134b-4ad4-b236-cd9795a6eb72",
+                "8f1fc5de-dee9-4f02-abd7-083a2c2a29d4",
+                "98b41a7d-410c-4b00-9fe8-a227141b3edd",
+                "b53e6697-cd23-42ba-b673-10beba96f3c9",
+                "bd18c7cc-c138-4e4f-859b-f8806d03b27e",
+                "d32c9d3c-72b3-4dfe-8422-18001737724b",
+                "d51fd8d5-a2b2-48ce-999b-9a281221f29c",
+                "d659cd37-2e50-486f-80c2-ee5b4ff6faa6",
+                "d734549f-8f14-4bac-9b68-2a25a45e3fe8",
+                "e110b3fe-0489-4059-ae38-af15d67775a8",
+                "e749dcd2-b4ca-4266-b51b-f3da288d6077",
+                "e8d8d17b-d370-490a-84dc-4fffeffec6da"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "R51",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "192d0aac-38a4-4855-9f67-8d4132e21169",
+                "a28c7f89-0600-4aca-93cb-604f57478a3e",
+                "6ff6e268-c816-45eb-8d6f-c8f71d5080a1",
+                "d83797d8-13f7-405a-a5d4-d41a8e43ec23"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPHY3V3",
+          "source_pad": [
+            "FB20",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "C100",
+              "1"
+            ],
+            [
+              "FB20",
+              "2"
+            ],
+            [
+              "U11",
+              "3"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C100",
+                  "1"
+                ],
+                [
+                  "FB20",
+                  "2"
+                ],
+                [
+                  "U11",
+                  "3"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "5ed138b5-c2bc-42e7-b2ef-5925de45598b",
+                "67c2f8e6-7ff8-4bc2-ace1-4986448411c2",
+                "b8fc1d89-6093-41ea-9032-5e657fad0dc3",
+                "dba1dfb7-bd85-4aae-ab41-e3e9c6d49a2c",
+                "02ace53b-904d-4205-a834-b78f31676e1c",
+                "48b1e416-3625-4269-865f-347c40e2178e",
+                "a74261d9-eb18-4b0c-bee2-3c4dd76d252d",
+                "0d18c761-758f-4174-8035-62b13d656408",
+                "1dfe6cb7-ac91-4cb9-ab4e-2a336c8cfbee",
+                "49c1f6ec-e336-4e46-8beb-0290e6d7a90f",
+                "96c6a9c2-f7b3-4705-8ef6-ac7de7a717be",
+                "c346a316-91eb-48a1-9cac-ef12109a492a",
+                "d351eb07-4eec-4b23-be76-27ee8bbb1642",
+                "f0a8ebfe-81ce-494c-aefa-7216ee3b35f9",
+                "94efaea1-0a05-4121-b502-db7d83e6d4f3",
+                "c9395756-6897-4195-9337-23d41e1ce6a6"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_VPLL3V3",
+          "source_pad": [
+            "FB21",
+            "2"
+          ],
+          "total_pads": 3,
+          "source_connected_pads": [
+            [
+              "C101",
+              "1"
+            ],
+            [
+              "FB21",
+              "2"
+            ],
+            [
+              "U11",
+              "8"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C101",
+                  "1"
+                ],
+                [
+                  "FB21",
+                  "2"
+                ],
+                [
+                  "U11",
+                  "8"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "16f193ff-9eaa-479c-b484-0e8b76b80edf",
+                "726e3bed-c4b5-44b7-99b6-18d2bf8efd56",
+                "a2b1c59a-bfdf-43d6-9b02-a4a2747f75a0",
+                "0992c5f9-68b1-4e00-aff2-698a235da709",
+                "35406bb2-75ae-4d55-8a07-375e8e2daea1",
+                "a4758090-0279-423a-973b-49890c632c02",
+                "20d6a51b-f6a1-4b45-823b-0fa2a18fb618",
+                "3594c72f-d85e-4586-9920-ee09d7a547a2",
+                "380e5321-90bc-4eb1-8ad3-bb7ea3f087fa",
+                "38c7659d-d78a-4df2-9f0c-6e92334f8586",
+                "5196551a-29d8-4294-87f2-229d084f8967",
+                "9ddc4257-6d94-48ec-904c-b98efbe178ae",
+                "b4a83893-c8ff-41f6-b15c-fb3db255f75f",
+                "bbb1ac4e-ceb2-425a-84c6-adbb7b30b53e",
+                "bbe4c74a-20f3-4f83-bc39-f8a3e9f34ece",
+                "f9f53c41-c97f-43ab-b1e4-c00e5be932a0"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_VCCA1V8",
+          "source_pad": [
+            "U11",
+            "37"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "C98",
+              "1"
+            ],
+            [
+              "U11",
+              "37"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C98",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "37"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "c12c3123-e2bb-421a-8495-37b8e34dd534",
+                "f4d3b8e7-22ef-4f13-9121-525ad414e699",
+                "1c9c56ff-f4e4-41b3-9da0-3464fa499423",
+                "d2a181f6-b382-406d-8d18-9ce977627305",
+                "dc9cfde8-594a-4bec-adf4-1153a3e4cbe2",
+                "1cbd59c1-92ae-4182-8f8a-3de8f4e556ed",
+                "56af4f72-8bf6-4ebe-a88a-ab1326e882d4"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_FT_CORE1V8",
+          "source_pad": [
+            "U11",
+            "38"
+          ],
+          "total_pads": 2,
+          "source_connected_pads": [
+            [
+              "C99",
+              "1"
+            ],
+            [
+              "U11",
+              "38"
+            ]
+          ],
+          "disconnected_pads": [],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "C99",
+                  "1"
+                ],
+                [
+                  "U11",
+                  "38"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "0351fc5f-3ff4-45af-9812-6e8f54a6f074",
+                "49d30b7e-40b7-4d75-9557-a9e5c14ddb2e",
+                "665f068b-59f5-4f00-9566-fa83b73fba2c",
+                "8bdeefaf-02a8-4040-833f-c24e2a67b7d5",
+                "1e2f470b-cbf5-468e-9291-533e186c15a8",
+                "3e1ce663-c33a-44d1-a9e2-6686486b0d9f",
+                "c5a816f9-6c4b-4ab5-b44a-d51fc1b1192d"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        },
+        {
+          "net": "USB_MAIN_3V3",
+          "source_pad": [
+            "L4",
+            "2"
+          ],
+          "total_pads": 8,
+          "source_connected_pads": [
+            [
+              "C133",
+              "1"
+            ],
+            [
+              "C138",
+              "1"
+            ],
+            [
+              "L4",
+              "2"
+            ],
+            [
+              "U32",
+              "6"
+            ]
+          ],
+          "disconnected_pads": [
+            [
+              "C135",
+              "1"
+            ],
+            [
+              "R137",
+              "1"
+            ],
+            [
+              "TP32",
+              "1"
+            ],
+            [
+              "U33",
+              "6"
+            ]
+          ],
+          "groups": [
+            {
+              "pads": [
+                [
+                  "TP32",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "C133",
+                  "1"
+                ],
+                [
+                  "C138",
+                  "1"
+                ],
+                [
+                  "L4",
+                  "2"
+                ],
+                [
+                  "U32",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "6dc6a94e-1d72-4996-9851-91e8a94913b2",
+                "7b1becd0-5428-4a78-b84b-5b315c701721",
+                "7b5473ea-73d2-4e2c-92b4-611ffb080ea1",
+                "aefa2771-ad8e-467b-ad11-eef93de17e39",
+                "b6d6dd86-04ba-45d4-be34-cf596b3509ca",
+                "e4c3aeff-1e7e-44e9-a41b-8cb369122a4a",
+                "f0f69478-b711-43f2-84cb-b11a704e7b4d",
+                "f3f9c60b-c5ef-4d21-8ff6-56528c2d88fa",
+                "f4cfe206-10ee-49ab-82b6-c07aaad22f16"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": true
+            },
+            {
+              "pads": [
+                [
+                  "C135",
+                  "1"
+                ],
+                [
+                  "U33",
+                  "6"
+                ]
+              ],
+              "regions": [],
+              "objects": [
+                "13821e08-fb80-4d43-8833-8ad9fd527eca",
+                "8cafefb6-ed2a-420e-870f-68272eee6b96"
+              ],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            },
+            {
+              "pads": [
+                [
+                  "R137",
+                  "1"
+                ]
+              ],
+              "regions": [],
+              "objects": [],
+              "plane_area_mm2": 0,
+              "source_connected": false
+            }
+          ],
+          "method": "Native same-net track/pad adjacency plus positive same-layer conductor overlap and positive saved filled-zone polygon contact. Source component is selected by regulator output pad, not largest area."
+        }
+      ]
+    }
+  ]
+}

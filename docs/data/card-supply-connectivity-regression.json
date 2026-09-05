@@ -1,0 +1,74 @@
+{
+  "helper": "scripts/pcb_supply_connectivity.py",
+  "helper_sha256": "0310295c49f001d82d7cc3089357dea1ad6e60d55791e2f3bf4fcd8f5351b6b3",
+  "scope": "Three actual historical PCB regression fixtures; saved copper/source connectivity, no electrical performance qualification",
+  "fixtures": [
+    {
+      "fixture": "tracked223",
+      "pcb": "hardware/x61_accel/x61_accel-routing-review.kicad_pcb",
+      "sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+      "expected_connected": {
+        "CORE_1V1": 51,
+        "IO_1V8": 88
+      },
+      "pass": true,
+      "in_memory_copper_pads_placements_locks_nets_saved_fill_unchanged": true,
+      "file_sha_unchanged": true,
+      "observed_source_counts": {
+        "CORE_1V1": [
+          51,
+          51
+        ],
+        "IO_1V8": [
+          88,
+          88
+        ]
+      },
+      "historical_git_commit": "0bf6eee5c122453578084bdfa74805503b09c0d0"
+    },
+    {
+      "fixture": "postFR151",
+      "pcb": "build/card-routing-current/routed-candidate.kicad_pcb",
+      "sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+      "expected_connected": {
+        "CORE_1V1": 9,
+        "IO_1V8": 78
+      },
+      "pass": true,
+      "in_memory_copper_pads_placements_locks_nets_saved_fill_unchanged": true,
+      "file_sha_unchanged": true,
+      "observed_source_counts": {
+        "CORE_1V1": [
+          9,
+          51
+        ],
+        "IO_1V8": [
+          78,
+          88
+        ]
+      }
+    },
+    {
+      "fixture": "restored",
+      "pcb": "build/card-post-router-plane/restored-planes-open.kicad_pcb",
+      "sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
+      "expected_connected": {
+        "CORE_1V1": 51,
+        "IO_1V8": 88
+      },
+      "pass": true,
+      "in_memory_copper_pads_placements_locks_nets_saved_fill_unchanged": true,
+      "file_sha_unchanged": true,
+      "observed_source_counts": {
+        "CORE_1V1": [
+          51,
+          51
+        ],
+        "IO_1V8": [
+          88,
+          88
+        ]
+      }
+    }
+  ]
+}

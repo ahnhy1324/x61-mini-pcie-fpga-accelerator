@@ -1,0 +1,610 @@
+{
+  "schema_version": 1,
+  "status": "MANUFACTURING_BLOCKED_CURRENT_60p4k_AND_0p90A_PROFILE",
+  "CAD_or_BOM_changed": false,
+  "input": {
+    "review_source_sha256": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+    "canonical_Git_path": "hardware/x61_accel/x61_accel-routing-review.kicad_pcb",
+    "canonical_LF_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+    "only_CRLF_to_LF_difference_verified": true
+  },
+  "conditions": {
+    "host_slot_voltage_V": 3.003,
+    "geometry_model": "reduced explicit-centreline network; no pad/annulus shortcut conductance",
+    "copper_temperature_C": 85,
+    "nominal_copper_um": {
+      "outer": 35,
+      "inner": 15.2
+    },
+    "assumed_via_wall_um": 20,
+    "assumed_efficiency": 0.8,
+    "regulator_output_corner": "maximum DC",
+    "IO_output_A": 0.1,
+    "AUX_output_A": 0.12,
+    "main_input_current_allocation_A": 0.7,
+    "constant_power_overhead_W": 0.1188,
+    "contact_resistance_in_main_table_ohm": 0,
+    "extra_loss_rows_V": [
+      0,
+      0.02,
+      0.04
+    ],
+    "extra_loss_rows_are_unallocated_sensitivity_not_approved_budget": true,
+    "loaded_release_keeps_loads_present_not_actual_coldboot": true
+  },
+  "physical_network": {
+    "SLOT_5contacts_drop_mV_at_0p7A": 16.342141233936605,
+    "SELECTED_drop_mV_at_0p7A": 15.797526463998812,
+    "slot_terminal_current_fractions": {
+      "J1.2": 0.002274136972663025,
+      "J1.24": 0.020184435469547554,
+      "J1.39": 0.10998890701256457,
+      "J1.41": 0.17552405311338545,
+      "J1.52": 0.6920284674318147
+    },
+    "C11_transfer_mohm_per_VIN_input_load": {
+      "U3.6": 29.174120214748633,
+      "U4.6": 27.662159895558972,
+      "U5.6": 26.776110713077035,
+      "C11.1": 29.174120214748633,
+      "U20.14": 12.06922606038618,
+      "U22.14": 0.0,
+      "U8.6": 12.069226060383524,
+      "U42.5": 12.069226060387932
+    },
+    "shared_via_barrels_modeled_as_serial_depth_segments": true,
+    "overlapping_SELECTED_copper_counted_once_mm": 0.375001
+  },
+  "thresholds": {
+    "60400": {
+      "nominal_fall": 2.8160000000000003,
+      "minimum_fall": 2.774396848441397,
+      "maximum_fall": 2.8579051534461155,
+      "maximum_release": 2.9286079103383456
+    },
+    "57600": {
+      "nominal_fall": 2.704,
+      "minimum_fall": 2.664140040897756,
+      "maximum_fall": 2.7441479609022554,
+      "maximum_release": 2.8120366827067667
+    },
+    "56200": {
+      "nominal_fall": 2.648,
+      "minimum_fall": 2.6090116371259353,
+      "maximum_fall": 2.687269364630326,
+      "maximum_release": 2.753751068890977
+    }
+  },
+  "U2_model": {
+    "MPN": "TPS2553DBVR",
+    "max_Ron_ohm": 0.135,
+    "basis": "DBV package; TJ -40..125C; TI §7.5"
+  },
+  "budget_comparisons": [
+    {
+      "mux_case": "TPS2116_3p3V_200mA_85C_max",
+      "mux_model_ohm": 0.055,
+      "common_SOURCE_R_with_U2_ohm": 0.2359138109970506,
+      "CORE_boundaries": [
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8567097049345875,
+          "CORE_loaded_release_max_A": 0.8567097049345875,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8469417732068649,
+          "CORE_loaded_release_max_A": 0.7495164680262434,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8371737756818334,
+          "CORE_loaded_release_max_A": 0.601561018348491,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8567097049345875,
+          "CORE_loaded_release_max_A": 0.8567097049345875,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8469417732068649,
+          "CORE_loaded_release_max_A": 0.8469417732068649,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8371737756818334,
+          "CORE_loaded_release_max_A": 0.8371737756818334,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        }
+      ],
+      "conditional_profile_examples": []
+    },
+    {
+      "mux_case": "TPS2116_1p6V_200mA_85C_sensitivity",
+      "mux_model_ohm": 0.068,
+      "common_SOURCE_R_with_U2_ohm": 0.2489138109970506,
+      "CORE_boundaries": [
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8522653039862433,
+          "CORE_loaded_release_max_A": 0.8312514276383496,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8424973426531039,
+          "CORE_loaded_release_max_A": 0.6902229807072331,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.832729314290404,
+          "CORE_loaded_release_max_A": 0.5491772851385264,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8522653039862433,
+          "CORE_loaded_release_max_A": 0.8522653039862433,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8424973426531039,
+          "CORE_loaded_release_max_A": 0.8424973426531039,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.832729314290404,
+          "CORE_loaded_release_max_A": 0.832729314290404,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        }
+      ],
+      "conditional_profile_examples": [
+        {
+          "CORE_A": 0.9,
+          "extra_V": 0.0,
+          "input_A": 0.7262628499666095,
+          "C11_V": 2.801533052069313,
+          "U5_VIN_V": 2.8002702250811446,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -56.3721013768026,
+              "loaded_release_margin_mV": -127.07485826903265
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 57.38509116705748,
+              "loaded_release_margin_mV": -10.503630637453742
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 114.26368743898685,
+              "loaded_release_margin_mV": 47.78198317833571
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.65,
+          "extra_V": 0.02,
+          "input_A": 0.5947723943963674,
+          "C11_V": 2.818096079440383,
+          "U5_VIN_V": 2.8165352927198826,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -39.80907400573264,
+              "loaded_release_margin_mV": -110.51183089796268
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 73.94811853812743,
+              "loaded_release_margin_mV": 6.059396733616218
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 130.8267148100568,
+              "loaded_release_margin_mV": 64.34501054940567
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.8,
+          "extra_V": 0.02,
+          "input_A": 0.6765641724379554,
+          "C11_V": 2.7953547758285664,
+          "U5_VIN_V": 2.7939659941632895,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -62.55037761754912,
+              "loaded_release_margin_mV": -133.25313450977916
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 51.20681492631096,
+              "loaded_release_margin_mV": -16.68190687820026
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 108.08541119824034,
+              "loaded_release_margin_mV": 41.603706937589195
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.5,
+          "extra_V": 0.04,
+          "input_A": 0.5182173049518675,
+          "C11_V": 2.819384928114072,
+          "U5_VIN_V": 2.8176417378872793,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -38.52022533204335,
+              "loaded_release_margin_mV": -109.22298222427341
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 75.23696721181672,
+              "loaded_release_margin_mV": 7.348245407305498
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 132.1155634837461,
+              "loaded_release_margin_mV": 65.63385922309494
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mux_case": "TPS2117_3p3V_200mA_85C_max",
+      "mux_model_ohm": 0.031,
+      "common_SOURCE_R_with_U2_ohm": 0.2119138109970506,
+      "CORE_boundaries": [
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8649147186623622,
+          "CORE_loaded_release_max_A": 0.8649147186623622,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8551468401701356,
+          "CORE_loaded_release_max_A": 0.8551468401701356,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8453788980942534,
+          "CORE_loaded_release_max_A": 0.713103435649856,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8649147186623622,
+          "CORE_loaded_release_max_A": 0.8649147186623622,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8551468401701356,
+          "CORE_loaded_release_max_A": 0.8551468401701356,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8453788980942534,
+          "CORE_loaded_release_max_A": 0.8453788980942534,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        }
+      ],
+      "conditional_profile_examples": []
+    },
+    {
+      "mux_case": "TPS2117_1p6V_200mA_85C_sensitivity",
+      "mux_model_ohm": 0.037,
+      "common_SOURCE_R_with_U2_ohm": 0.2179138109970506,
+      "CORE_boundaries": [
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8628634693261716,
+          "CORE_loaded_release_max_A": 0.8628634693261716,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8530955776952709,
+          "CORE_loaded_release_max_A": 0.8419092650645155,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 57600,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8433276219345913,
+          "CORE_loaded_release_max_A": 0.683187467033207,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "INPUT monitor threshold"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.0,
+          "CORE_hold_max_A": 0.8628634693261716,
+          "CORE_loaded_release_max_A": 0.8628634693261716,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.02,
+          "CORE_hold_max_A": 0.8530955776952709,
+          "CORE_loaded_release_max_A": 0.8530955776952709,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        },
+        {
+          "R114_ohm": 56200,
+          "unallocated_loss_sensitivity_V": 0.04,
+          "CORE_hold_max_A": 0.8433276219345913,
+          "CORE_loaded_release_max_A": 0.8433276219345913,
+          "hold_limiting_condition": "0.7A current allocation",
+          "release_limiting_condition": "0.7A current allocation"
+        }
+      ],
+      "conditional_profile_examples": [
+        {
+          "CORE_A": 0.9,
+          "extra_V": 0.0,
+          "input_A": 0.7200793709414125,
+          "C11_V": 2.8255708232164274,
+          "U5_VIN_V": 2.824318750164469,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -32.33433022968812,
+              "loaded_release_margin_mV": -103.03708712191818
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 81.42286231417195,
+              "loaded_release_margin_mV": 13.53414050966073
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 138.30145858610132,
+              "loaded_release_margin_mV": 71.81975432545018
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.65,
+          "extra_V": 0.02,
+          "input_A": 0.5906940443920284,
+          "C11_V": 2.837538338733922,
+          "U5_VIN_V": 2.835988261203982,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -20.36681471219337,
+              "loaded_release_margin_mV": -91.06957160442342
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 93.39037783166671,
+              "loaded_release_margin_mV": 25.501656027155484
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 150.26897410359607,
+              "loaded_release_margin_mV": 83.78726984294494
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.8,
+          "extra_V": 0.02,
+          "input_A": 0.6712069818319076,
+          "C11_V": 2.8176480095460987,
+          "U5_VIN_V": 2.816270229191444,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -40.25714390001678,
+              "loaded_release_margin_mV": -110.95990079224683
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 73.5000486438433,
+              "loaded_release_margin_mV": 5.611326839332076
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 130.37864491577267,
+              "loaded_release_margin_mV": 63.896940655121526
+            }
+          ]
+        },
+        {
+          "CORE_A": 0.5,
+          "extra_V": 0.04,
+          "input_A": 0.5151413350291714,
+          "C11_V": 2.8362067607805743,
+          "U5_VIN_V": 2.8344739255336675,
+          "threshold_margins": [
+            {
+              "R114_ohm": 60400,
+              "normal_hold_margin_mV": -21.69839266554119,
+              "loaded_release_margin_mV": -92.40114955777123
+            },
+            {
+              "R114_ohm": 57600,
+              "normal_hold_margin_mV": 92.0587998783189,
+              "loaded_release_margin_mV": 24.170078073807666
+            },
+            {
+              "R114_ohm": 56200,
+              "normal_hold_margin_mV": 148.93739615024825,
+              "loaded_release_margin_mV": 82.45569188959712
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "AUX_pre_dropout_screen": {
+    "C11_minus_U5_coefficients_mohm": {
+      "U3.6": -2.3980095016716128,
+      "U4.6": -0.8860491824809813,
+      "U5.6": 16.82355673673742,
+      "C11.1": -2.3980095016716128,
+      "U20.14": 0.29512469652184414,
+      "U22.14": 0.0,
+      "U8.6": 0.29512469652177487,
+      "U42.5": 0.2951246965218761
+    },
+    "max_C11_minus_U5_V_at_total_0p7A_envelope": 0.011776489715716194,
+    "meaning": "Nonnegative VIN current envelope, not an equal split or a physical 0.7A AUX load. Actual computed profile offsets are separately recorded.",
+    "scenarios": [
+      {
+        "R_HS_ohm": 0.026,
+        "R_HS_max_not_guaranteed": true,
+        "required_U5_VIN_screen_V": 2.6224335682706768,
+        "L3_R_85C_screen_ohm": 0.050218,
+        "input_threshold_screen": [
+          {
+            "R114_ohm": 57600,
+            "minimum_fall_V": 2.664140040897756,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": 29.929982911363062
+          },
+          {
+            "R114_ohm": 56200,
+            "minimum_fall_V": 2.6090116371259353,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": -25.19842086045765
+          }
+        ]
+      },
+      {
+        "R_HS_ohm": 0.05,
+        "R_HS_max_not_guaranteed": true,
+        "required_U5_VIN_screen_V": 2.625313568270677,
+        "L3_R_85C_screen_ohm": 0.050218,
+        "input_threshold_screen": [
+          {
+            "R114_ohm": 57600,
+            "minimum_fall_V": 2.664140040897756,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": 27.049982911362846
+          },
+          {
+            "R114_ohm": 56200,
+            "minimum_fall_V": 2.6090116371259353,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": -28.078420860457864
+          }
+        ]
+      },
+      {
+        "R_HS_ohm": 0.1,
+        "R_HS_max_not_guaranteed": true,
+        "required_U5_VIN_screen_V": 2.6313135682706768,
+        "L3_R_85C_screen_ohm": 0.050218,
+        "input_threshold_screen": [
+          {
+            "R114_ohm": 57600,
+            "minimum_fall_V": 2.664140040897756,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": 21.049982911363063
+          },
+          {
+            "R114_ohm": 56200,
+            "minimum_fall_V": 2.6090116371259353,
+            "remaining_extra_C11_to_U5_GND_and_other_loss_mV": -34.07842086045765
+          }
+        ]
+      }
+    ]
+  },
+  "decisions": [
+    "Current R11460.4k + CORE0.90A is a fabrication approval blocker at the existing low-source planning condition.",
+    "R11457.6k is a candidate when retaining INPUT pre-dropout margin; pair with qualified load reduction.",
+    "R11456.2k improves loaded release but does not guarantee INPUT fault precedes AUX dropout. Keep output monitors.",
+    "TPS2117DRLR has compatible pins/package and lower modeled RON; switchover/RCB still require review; no part change made.",
+    "CORE0.65A/extra20mV or CORE0.50A/extra40mV are conditional initial profiles for current mux/57.6k, not product ratings."
+  ],
+  "open_conditions": [
+    "Actual contact resistance/current distribution",
+    "GND return and local sense offset",
+    "Input and output ripple/transients",
+    "Fabrication minimum copper/plating",
+    "Conversion efficiency and actual FPGA load",
+    "Mux RON at actual voltage/current/temperature",
+    "Startup and reverse-current dynamics"
+  ],
+  "verification": {
+    "original_source_unchanged": true,
+    "KCL_and_energy_pass": true,
+    "VIN_transfer_symmetry_pass": true,
+    "nonlinear_solver_max_residual_V": 7.327471962526033e-14,
+    "native_DRC_does_not_close_power_budget": true
+  },
+  "sources": {
+    "TPS2553": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+    "TPS2116": "https://www.ti.com/lit/ds/symlink/tps2116.pdf",
+    "TPS2117": "https://www.ti.com/lit/ds/symlink/tps2117.pdf",
+    "TPS386000": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
+    "TPS62825A": "https://www.ti.com/lit/ds/symlink/tps62825a.pdf"
+  },
+  "reproduction_manifest": "../../scripts/card_input_margin_20260906/repro-manifest.json",
+  "full_sweep_build_artifact": {
+    "path": "build/card-input-margin-reproduced/budget.json",
+    "sha256": "2a02f4a49025cfed90e0e38e4906e7d76500851851837ff1c36fe00987f82978"
+  },
+  "historical_git_commit": "0bf6eee5c122453578084bdfa74805503b09c0d0",
+  "reproduction_verification": "card-input-margin-20260906-verification.json"
+}

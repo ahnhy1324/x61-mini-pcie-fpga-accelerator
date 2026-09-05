@@ -3,16 +3,16 @@
   "date": "2026-09-06",
   "status": "PARTIAL_ROUTING_NOT_FOR_FABRICATION",
   "pcb": "hardware/x61_accel/x61_accel-routing-review.kicad_pcb",
-  "pcb_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+  "pcb_sha256": "6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799",
   "audit": "docs/data/card-routing-current-audit.json",
   "environment_audit": "docs/data/card-routing-current-environment.json",
   "counts": {
-    "unconnected": 223,
-    "tracks": 1367,
-    "vias": 368
+    "unconnected": 150,
+    "tracks": 1756,
+    "vias": 375
   },
   "drc_errors": 0,
-  "drc_warnings": 77,
+  "drc_warnings": 32,
   "board_bounds_mm": [
     100.0,
     70.0,
@@ -31,7 +31,7 @@
     ],
     [
       "FPGA 전원·접지",
-      "U1 136개 핀의 같은 net 비아 인출 확인. CORE/IO는 regulator가 연결된 실제 전원면에 접속"
+      "U1 136개 핀의 같은 net 비아 인출 확인. CORE/IO의 실제 공급원 연결은 아래 별도 그래프 검사로 확인"
     ],
     [
       "전원 입력 간선",
@@ -47,16 +47,24 @@
     ],
     [
       "Native DRC",
-      "오류 0 · via_dangling 경고 77 · 미연결 223"
+      "오류 0 · via_dangling 21 + track_dangling 11 · 미연결 150"
     ],
     [
       "전체 직접 검토",
       "부분 확대 검토만 진행. 1차 전체 배선 후 KiCad 각 층·재읽은 거버·드릴·3D 대조는 미완료"
+    ],
+    [
+      "실제 regulator 공급원 연결",
+      "CORE_1V1 51/51패드, IO_1V8 88/88패드 · pad/track/via와 실제 filled island를 합쳐 공급원부터 검사"
+    ],
+    [
+      "로컬 전원 가지의 공급원 연결",
+      "6/14개 net의 전체 패드 연결. 미완료: RX_1V1, TX_1V1, SERDES_2V5, RAW_2V5, USB_MAIN_3V3, USB_AUX3V3, USB_BRIDGE_5V, USB_FT3V3 · 비아 인출 확인과 공급원까지의 연결은 별도 검사"
     ]
   ],
   "open_items": [
-    "일반 배선이 아직 끝나지 않았습니다. 새 자동배선 실행 결과는 고정 구리 보존·native 연결·DRC·기준면을 다시 검사한 뒤 반영합니다.",
-    "현재 R114 60.4 kΩ의 입력 저전압 임계값과 0.7 A 입력/CORE 0.9 A 부하 가정은 최소 슬롯 전압의 전압 강하 예산과 맞지 않습니다. 임계값·부하·AUX dropout 여유를 함께 재설계 중입니다.",
+    "자동배선이 끊은 CORE/IO 전원면은 신규 배선 9개 구간을 제거해 복구했습니다. 현재 미연결 150개이며 RX/TX·SERDES·USB 전원 일부와 일반 연결이 남아 있습니다. 삭제한 전원 가지의 재배선도 완료 항목에 포함하지 않습니다.",
+    "고정된 우선 배선본의 입력 전압 계산을 재현했습니다. 현재 R114 60.4 kΩ와 CORE 0.9 A 가정은 최저 슬롯 전압에서 유지 여유 −56.372 mV, 입력 0.726263 A로 기존 0.7 A 할당을 넘는 조건이 있습니다. 문서의 저항·부하 대안은 미적용이며, 새 배선의 전기적 동등성도 별도 확인해야 합니다.",
     "U32 VOS–SW 구리 간격 0.275 mm는 프로젝트 검토 트리거에 해당합니다. 부품 핀의 불가피한 인출과 외부 감시 경로를 구별해 확대 검토해야 합니다.",
     "카드 제작 견적은 PCBWay 기준이지만 CAD 적층·임피던스 계산은 JLC 기준입니다. 실제 유전체·내층 동박·완성 두께를 확정한 뒤 폭·간격과 전압 강하를 다시 계산해야 합니다.",
     "조립 후 리플·부하 전이·기동 파형, X61 내부 온도, PCIe/USB 링크와 EMI·ESD 시험이 남아 있습니다."
@@ -130,44 +138,108 @@
         "docs/data/card-tdo-reference/delta.json",
         "docs/data/card-tdo-reference/audit.json"
       ]
+    },
+    {
+      "title": "CORE 전원면을 끊은 자동배선 수정",
+      "finding": "고정 경로는 보존됐지만 새로운 배선이 전원면을 가르면서 CORE 공급원 연결이 9/51패드로 줄었습니다. Native DRC 오류는 0이었습니다.",
+      "change": "CORE/IO를 끊은 신규 배선 총 9개 구간을 제거하고 다시 채웠습니다. CORE는 51/51패드가 실제 공급원에 복구됐습니다. 제거된 RX/SERDES/USB 전원 가지는 재배선이 남아 있습니다.",
+      "scope": "부분 검토 좌표 x100.3–129.7 / y75.0–110.6 mm. 같은 좌표·축척의 native 출력 전후를 직접 확인했고, 공급원 그래프와 대조했습니다. 보라 점선은 제거 위치 주석이며 구리가 아닙니다.",
+      "view": "In2.Cu · 위에서 본 좌표 · 같은 층의 다른 net 구리도 같은 색으로 표시됨",
+      "before_sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+      "after_sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
+      "images": {
+        "before": "docs/data/card-post-router-plane/visual/before-CORE-zoom.png",
+        "after": "docs/data/card-post-router-plane/visual/after-CORE-zoom.png"
+      },
+      "evidence": [
+        "docs/data/card-post-router-plane/final-delta.json",
+        "docs/data/card-post-router-plane/final-audit.json",
+        "docs/data/card-post-router-plane/local-14-source-connectivity.json"
+      ],
+      "image_receipt": "docs/data/card-post-router-plane/visual/manifest.json"
+    },
+    {
+      "title": "IO 전원면을 끊은 자동배선 수정",
+      "finding": "고정 경로는 보존됐지만 새로운 배선이 전원면을 가르면서 IO 공급원 연결이 78/88패드로 줄었습니다. Native DRC 오류는 0이었습니다.",
+      "change": "CORE/IO를 끊은 신규 배선 총 9개 구간을 제거하고 다시 채웠습니다. IO는 88/88패드가 실제 공급원에 복구됐습니다. 제거된 RX/SERDES/USB 전원 가지는 재배선이 남아 있습니다.",
+      "scope": "부분 검토 좌표 x100.3–123.6 / y73.3–106.2 mm. 같은 좌표·축척의 native 출력 전후를 직접 확인했고, 공급원 그래프와 대조했습니다. 보라 점선은 제거 위치 주석이며 구리가 아닙니다.",
+      "view": "In3.Cu · 위에서 본 좌표 · 같은 층의 다른 net 구리도 같은 색으로 표시됨",
+      "before_sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+      "after_sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
+      "images": {
+        "before": "docs/data/card-post-router-plane/visual/before-IO-zoom.png",
+        "after": "docs/data/card-post-router-plane/visual/after-IO-zoom.png"
+      },
+      "evidence": [
+        "docs/data/card-post-router-plane/final-delta.json",
+        "docs/data/card-post-router-plane/final-audit.json",
+        "docs/data/card-post-router-plane/local-14-source-connectivity.json"
+      ],
+      "image_receipt": "docs/data/card-post-router-plane/visual/manifest.json"
     }
   ],
   "native_working_source_sha256_before_line_ending_normalization": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
   "canonicalization": "CRLF to LF only, per .gitattributes; no parsed KiCad object changes",
+  "latest_general_routing_trial": {
+    "counts": {
+      "unconnected": 151,
+      "tracks": 1765,
+      "vias": 375
+    },
+    "candidate_sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+    "status": "NOT_ADOPTED_POWER_PLANE_REVIEW_FAILED",
+    "report": "docs/data/card-routing-autopass-20260906.json",
+    "repair": {
+      "status": "POWER_PLANES_RESTORED_OTHER_BRANCHES_OPEN",
+      "candidate_sha256": "6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799",
+      "report": "docs/data/card-post-router-plane/final-delta.json"
+    }
+  },
+  "input_margin_review": {
+    "document": "docs/card-input-margin-20260906.md",
+    "data": "docs/data/card-input-margin-20260906.json",
+    "historical_source_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+    "scope": "Frozen priority-routing input; conditional DC analysis, no CAD or BOM changes"
+  },
+  "source_normalization": {
+    "raw_pcb_sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
+    "canonical_LF_pcb_sha256": "6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799",
+    "exact_CRLF_to_LF_only": true
+  },
   "layers": [
     {
       "label": "F.Cu",
       "path": "assets/routing/current/F_Cu.svg",
-      "sha256": "5e487828f58ce29e037396736abd455eb4af2289c7c0f938cdc12df101d5e287"
+      "sha256": "eed417b54f2ce517b411c959faa13c131a54734c49f7eb381010b4f558904f77"
     },
     {
       "label": "In1.Cu",
       "path": "assets/routing/current/In1_Cu.svg",
-      "sha256": "647f7e2fafe24cc9946531fe94b152a28de38cedc3be15023edc036aade6fc3c"
+      "sha256": "be5a00faa1af09c4903eb95b0dbeb42a35d4fd57a4142208e4087210d1ea822d"
     },
     {
       "label": "In2.Cu",
       "path": "assets/routing/current/In2_Cu.svg",
-      "sha256": "800cf4d9bd81583003554771f3b1548291134fbafd987b7249f62d091a72fbaa"
+      "sha256": "d6210195ed18347e796622d16f56541c8e71fc0fec4f1dc670ff0c747132e526"
     },
     {
       "label": "In3.Cu",
       "path": "assets/routing/current/In3_Cu.svg",
-      "sha256": "beec969f315092a36306379d72d66c520f56503d2f5dc8c355e229b2a86737da"
+      "sha256": "5b6625dd8e7b72eaa233f25e5b0818aef613775ebc181583313adcafaa27d5aa"
     },
     {
       "label": "In4.Cu",
       "path": "assets/routing/current/In4_Cu.svg",
-      "sha256": "32a064ef7f33f8a5353715a5cfea77dfb4f92264b6cae61c374a84c1692b7fa0"
+      "sha256": "4976aa8cef9d9db59651ea26a1deb91bb06e482b4db02e5a9fef347383c559e2"
     },
     {
       "label": "B.Cu",
       "path": "assets/routing/current/B_Cu.svg",
-      "sha256": "a599dc2b1a54c1c00bc645d309b8daba37ab5abaae49d1f32cb1928e3d699e7b"
+      "sha256": "f6291dd761badb8841d8b76e2d653dd14e96f7840b9c4188f764515ecad23672"
     }
   ],
   "asset_check": {
-    "checked": 26,
+    "checked": 41,
     "missing": []
   }
 }

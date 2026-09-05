@@ -18,6 +18,7 @@ from route_card_monitor_sense import audit as pickup_audit,CHANNELS
 from route_card_reset_ct import audit as reset_audit
 from route_card_usb import verify as usb_audit
 from audit_card_environment import Measurements,polyset,copper,REFERENCE
+from pcb_supply_connectivity import audit_supplies
 from shapely.geometry import Point,LineString
 from shapely import union_all
 W=Path('build/card-integrated-next');src=Path(sys.argv[1]) if len(sys.argv)>1 else Path('hardware/x61_accel/x61_accel-routing-review.kicad_pcb');b=p.LoadBoard(str(src));orig=p.LoadBoard('hardware/x61_accel/x61_accel.kicad_pcb');pad_objects=[d for f in b.GetFootprints() for d in f.Pads() if d.GetNumber()];pads={(d.GetParentFootprint().GetReference(),d.GetNumber()):d for d in pad_objects};m=Measurements(b)
@@ -38,6 +39,8 @@ before_nets={t.m_Uuid.AsString():t.GetNetname() for t in b.GetTracks()}
 b.BuildConnectivity()
 assert before_nets=={t.m_Uuid.AsString():t.GetNetname() for t in b.GetTracks()},'Native connectivity changed a copper net'
 native=b.GetConnectivity()
+r['regulator_source_connectivity']=audit_supplies(b,include_groups=False)
+source_pad_uids={net:{q['uuid'] for q in row['source_connected_pad_objects']} for net,row in r['regulator_source_connectivity'].items()}
 def connected_objects(seed):
  pending=[seed];seen=set();found_pads=[];vias=[]
  while pending:
@@ -61,6 +64,7 @@ for key,pad in pads.items():
  if key[0]!='U1' or net not in ('GND','CORE_1V1','IO_1V8')+LOCAL_SUPPLY_NETS:continue
  _,vias=_connected(b,pad);row={'pad':key[1],'net':net,'same_net_via_reachable':bool(vias)}
  if net in ('GND','CORE_1V1','IO_1V8'):row['largest_plane_contact']=any(main_contact(v,net) for v in vias)
+ if net in source_pad_uids:row['actual_regulator_source_connected']=pad.m_Uuid.AsString() in source_pad_uids[net]
  r['U1_power_and_GND'].append(row)
 r['source_network_connectivity']={}
 for key,net in [(('U33','3'),'SLOT_3V3'),(('U2','1'),'SELECTED_3V3'),(('U2','6'),'VIN_PROTECTED')]:
@@ -69,6 +73,15 @@ for key,net in [(('U33','3'),'SLOT_3V3'),(('U2','1'),'SELECTED_3V3'),(('U2','6')
 r['regulator_source_plane_contact']={}
 for key,net in [(('L2','2'),'CORE_1V1'),(('L1','2'),'IO_1V8')]:
  _,vias=_connected(b,pads[key]);r['regulator_source_plane_contact'][net]=any(main_contact(v,net) for v in vias)
+r['local_rail_source_connectivity']={}
+sources={'AUX_2V5':('FB1','2'),'SERDES_1V1':('FB3','2'),'RX_1V1':('FB4','2'),'TX_1V1':('FB5','2'),'SERDES_2V5':('FB2','2'),
+ 'RAW_2V5':('L3','2'),'USB_MAIN_3V3':('L4','2'),'USB_AUX3V3':('U13','1'),'USB_BRIDGE_5V':('U40','6'),
+ 'USB_FT3V3':('U11','39'),'USB_VPHY3V3':('FB20','2'),'USB_VPLL3V3':('FB21','2'),'USB_FT_VCCA1V8':('U11','37'),'USB_FT_CORE1V8':('U11','38')}
+for net,key in sources.items():
+ assert name(pads[key])==net,('Local supply source pin changed',key,net)
+ assert not any(name(z)==net for z in b.Zones()),('Local supply audit requires a composite zone graph for this net',net)
+ reached,_=connected_objects(pads[key]);uids={d.m_Uuid.AsString() for d in reached};expected=[d for d in pad_objects if name(d)==net];missing=[(d.GetParentFootprint().GetReference(),d.GetNumber()) for d in expected if d.m_Uuid.AsString() not in uids]
+ r['local_rail_source_connectivity'][net]={'source_pad':key,'expected_pad_objects':len(expected),'connected_pad_objects':len(expected)-len(missing),'failed':missing,'pass':not missing,'scope':'Same-net tracks/vias/pads only; bead/regulator transfer and operating voltage are not inferred across nets'}
 base=json.loads(Path('docs/data/card-routing-audit-inputs.json').read_text(encoding='utf8'));local=base['local_sense']
 r['protected']={'regulator_kelvin':audit_kelvin(b,base['power']),'local_16':local_audit(b,local),'pickups_8':pickup_audit(b),'reset_CT':reset_audit(b),'USB':usb_audit(b)}
 r['kelvin_channels']=[]
@@ -91,4 +104,5 @@ assert sha(src)==r['source_sha256'],'Input PCB changed during audit'
 out=Path(sys.argv[2]) if len(sys.argv)>2 else Path('build/card-routing-current/integrated-audit.json')
 out.parent.mkdir(parents=True,exist_ok=True);out.write_text(json.dumps(r,indent=2),encoding='utf8')
 print({k:r[k] for k in ['source_sha256','counts','pad_net_parity','GND','regulator_source_plane_contact','native_DRC_counts']},flush=True)
-print('U1 failed',[x for x in r['U1_power_and_GND'] if not x['same_net_via_reachable'] or x.get('largest_plane_contact') is False],flush=True)
+print('Source connected',{net:(row['source_connected_pad_count'],row['total_pads']) for net,row in r['regulator_source_connectivity'].items()},flush=True)
+print('U1 failed',[x for x in r['U1_power_and_GND'] if not x['same_net_via_reachable'] or x.get('actual_regulator_source_connected') is False],flush=True)

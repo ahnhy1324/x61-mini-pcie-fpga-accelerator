@@ -1,0 +1,59 @@
+{
+  "python_version": "3.11.5 (main, Nov  6 2025, 07:48:09) [MSC v.1944 64 bit (AMD64)]",
+  "kicad_pcbnew_build": "9.0.7",
+  "numpy_version": "2.4.6",
+  "shapely_version": "2.1.2",
+  "third_party_dependencies": [
+    "KiCad pcbnew Python bindings",
+    "NumPy",
+    "Shapely"
+  ],
+  "repository_dependencies": [
+    {
+      "path": "scripts/card_power_design.py",
+      "sha256": "f7478283cd672373ec3daf31aea00d50d724c95fcf0b9f2729934887e5a139f0"
+    },
+    {
+      "path": "scripts/route_card_support.py",
+      "sha256": "c4436f1f88c2a8ef5b9d4321777084c2af284f72b55f7a32e0aa842adbd5a4e2"
+    },
+    {
+      "path": "scripts/pcb_drill_geometry.py",
+      "sha256": "67070cf588818ade5a5fa3d1dd74f8e16e52cc468670ca3eaad60b2a5e5d25ab"
+    }
+  ],
+  "copied_VIN_helper_origin": {
+    "path": "build/card-vin-trunk-priority/calculate_network.py",
+    "sha256": "944746c86058b3de525bb14de3e132824572219fd6a464f32baf33b0648a4c64",
+    "copy": "shared_vin_network.py",
+    "change": "Root path discovery only; solve() algorithm is preserved"
+  },
+  "package_files": [
+    "calculate.py",
+    "calculate_budget.py",
+    "shared_vin_network.py",
+    "verify.py",
+    "make_summary.py",
+    "reproduce.py",
+    "repro-manifest.json"
+  ],
+  "canonical_input": {
+    "path": "hardware/x61_accel/x61_accel-routing-review.kicad_pcb",
+    "sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+    "restore_exact_original": "Replace LF bytes with CRLF when writing build package input.kicad_pcb; no other conversion",
+    "expected_restored_sha256": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+    "git_commit": "0bf6eee5c122453578084bdfa74805503b09c0d0",
+    "scope": "Historical audited priority-routing snapshot; never silently substitute the current PCB"
+  },
+  "outputs_to_keep_in_build": [
+    "input.kicad_pcb",
+    "network.json",
+    "budget.json",
+    "vin-network.json",
+    "budget-console.txt"
+  ],
+  "commands": [
+    "KiCad Python scripts/card_input_margin_20260906/reproduce.py"
+  ],
+  "runner_note": "Reconstructs exact historical input from local Git; copies the package into build/card-input-margin-reproduced; does not change CAD or fetch anything."
+}

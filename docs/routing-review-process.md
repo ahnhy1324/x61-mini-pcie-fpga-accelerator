@@ -20,6 +20,8 @@
 
 발견 사항은 보드 SHA, 층, 좌표와 부품/net 이름을 붙여 기록한다. 수정이 필요하면 수정 전후 그림과 이유를 남기고, 해당 검사 및 최종 연결망·DRC·제조 출력 검사를 다시 수행한다. 문제가 남은 후보를 제작 승인본으로 표시하지 않는다.
 
+실제로 후속 자동배선에서 DRC 오류0이었지만 CORE/IO 공급원이 끊긴 사례를 발견했다. 새 트랙9개 구간을 제거해 전원면을 복구했고, 실제 공급원에서 pad·track·via·filled island를 따라가는 검사를 추가했다. [전후 그림과 연결 검증](card-routing-current.md#후속-자동배선-시험의-미채택-사유)을 남겼다. 이 수정본도 미연결150개로 전체 검토 전 단계다.
+
 시각·CAD 검토와 실제 조립 시험은 구분한다. 온도 분포, 전원 리플·부하 전이, PCIe/USB eye·jitter, ESD 및 전도·방사 EMI는 조립 후 명시한 조건에서 확인해야 한다. FPGA 소프트웨어 개발은 이번 PCB 설계 범위에 넣지 않는다.
 
 관련 자료: [통합 검토](../review/index.html), [환경·노이즈](emi-noise-layout.md), [전원 볼별 여유](card-rail-drop-budget.md), [열 설계](thermal-environment-design.md), [거버 점검](artwork-review.md).

@@ -1,0 +1,123 @@
+{
+  "date": "2026-09-06",
+  "status": "NOT_ADOPTED_POWER_PLANE_REVIEW_FAILED",
+  "native_candidate": "build/card-routing-current/routed-candidate.kicad_pcb",
+  "candidate_sha256": "cdcca0af056ed95dec4147f0c4e1a5cb831d2bdaec3e074918e996e87ffb7317",
+  "counts": {
+    "unconnected": 151,
+    "tracks": 1765,
+    "vias": 375
+  },
+  "fixed_objects_retained": 1735,
+  "pads_unchanged": true,
+  "native_DRC": {
+    "warning:via_dangling": 21,
+    "warning:track_dangling": 1
+  },
+  "U1_plane_failures": [
+    {
+      "pad": "H8",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "H9",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "H10",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "H11",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "H12",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "J8",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "K8",
+      "net": "CORE_1V1",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "L6",
+      "net": "IO_1V8",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "L7",
+      "net": "IO_1V8",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "P9",
+      "net": "IO_1V8",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    },
+    {
+      "pad": "P10",
+      "net": "IO_1V8",
+      "same_net_via_reachable": true,
+      "largest_plane_contact": false
+    }
+  ],
+  "regulator_source_plane_contact": {
+    "CORE_1V1": false,
+    "IO_1V8": true
+  },
+  "GND": {
+    "total": 340,
+    "main_both_planes": 340,
+    "failed": []
+  },
+  "run_receipt": {
+    "pass": true,
+    "receipt": "build/card-routing-current/router-power-4pass.ses.receipt.json",
+    "receipt_sha256": "177cc23dd13e479eefb4fc5b69c6eaa58a8ca6e2c458dde866bd46928d159691",
+    "router_input_sha256": "c14b4deea5a7439d6e2220475ed1b49ec85d9e505f42c710cbc76c55b0ed5dce",
+    "dsn_sha256": "28d62291c9573e93f91dd936fe5627b694a67aa75ff710096e0b3ecd6a0e9576",
+    "start_candidate_sha256": "73ac65374c18aa88a13b2f676bd8d3c547ca979af4eb61bf07af729b366c8d16",
+    "ses_sha256": "cc0e7aa81893dd6814921889f293ddccbc1da1f19fecf109f1bac84ae0c7ebe5",
+    "router_jar_sha256": "251101c3eeac22d7e7dfcf6796603279e5d1000283eb82d8f093780f7afc6aa9",
+    "invocation_sha256": "3992ff4488d9c01e67be31240e126b0310a0f3498af787941792902ac71d81c6",
+    "exit_code": 0
+  },
+  "basis": "Saved/refilled/reloaded native PCB. Composite actual pad/track/via/filled-polygon graph confirms CORE 9/51 and IO 78/88 pads connected to their regulator source.",
+  "next_action": "Find new autorouter copper that cuts CORE/IO pours; repair it and refill/recheck before adopting.",
+  "full_routing_complete": false,
+  "final_whole_board_visual_review_complete": false,
+  "composite_source_connectivity_report": "docs/data/card-routing-autopass-supply-graph.json",
+  "regulator_source_connected_pads": {
+    "CORE_1V1": {
+      "connected": 9,
+      "total": 51,
+      "disconnected": 42
+    },
+    "IO_1V8": {
+      "connected": 78,
+      "total": 88,
+      "disconnected": 10
+    }
+  }
+}
