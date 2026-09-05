@@ -2,13 +2,15 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 이용하는 FPGA 연산·데이터 처리 시험카드 개발 프로젝트입니다.
 
-**상태: Rev A1 기구·시험 로직 개발 / 제작 불가.** KiCad 카드 접점·키 홈·고정홀, FPGA 검토용 심볼과 381볼 매핑을 추가했습니다. 레지스터·4 KiB RAM·CRC32 로직의 시뮬레이션 및 ECP5 합성은 통과했습니다. FPGA 전기회로·전원·배선·PCIe endpoint 통합은 아직 없으며 X61 실기기 호환성도 미검증입니다.
+**상태: Rev A2 PCB 회로·배치 및 초기 배선 / 제작 전.** 일반 X61, WWAN 추정 슬롯, 64비트 Linux를 대상으로 합니다. 8장 회로도, FPGA 전체 381볼 및 전원·플래시·JTAG를 포함한 142개 부품을 배치했습니다. ERC 0, 현재 copper/배치 DRC 0, 회로도–PCB parity 0이며 **미배선 연결은 434건**입니다. 현재 작업 범위는 PCB이며 FPGA 소프트웨어 개발은 중단했습니다.
 
 ## 시작
 
 KiCad 9에서 `hardware/x61_accel/x61_accel.kicad_pro`를 엽니다.
 
 - [설계문서](docs/design.md): 요구사항, FPGA 후보, 전원·클록·PCB 설계 방향
+- [A2 PCB 설계](docs/a2-pcb-design.md): 구현한 회로, 부품 선정, 전원 계산, 배치와 남은 배선
+- [A2 검토 BOM](hardware/x61_accel/bom-a2.csv): 142개 부품과 풋프린트, 발주 전 검토용
 - [호스트 검증](docs/host-validation.md): X61 슬롯, BIOS, 전원, 기구 확인 절차
 - [인터페이스](docs/interface.md): 핀 매핑과 신호 방향
 - [FPGA/소프트웨어](docs/fpga-software.md): 시험 기능과 레지스터 계약 초안
@@ -29,6 +31,6 @@ KiCad 9에서 `hardware/x61_accel/x61_accel.kicad_pro`를 엽니다.
 
 ## 로컬 검증
 
-PowerShell에서 `./scripts/validate.ps1`을 실행하면 KiCad CLI로 SVG, 넷리스트, ERC/DRC 보고서와 카드 치수 검증을 실행합니다. FPGA 환경 설치 후 `./scripts/validate_fpga.ps1`로 시뮬레이션과 합성을 실행합니다. 보고서는 초기 설계의 미완성 항목을 포함하며 제작 승인으로 사용하지 않습니다. `build/`는 Git에 포함하지 않습니다.
+PowerShell에서 `./scripts/validate.ps1`을 실행하면 KiCad CLI로 SVG, 넷리스트, ERC/DRC/parity 보고서, 카드 치수 및 742개 pad 연결 검사를 실행합니다. FPGA 소프트웨어는 이 검사에서 실행하지 않습니다. 보고서는 제작 승인으로 사용하지 않습니다. `build/`는 Git에 포함하지 않습니다. 기존 FPGA 검증 경로는 보존하며 PCB 변경에는 해당 CI가 실행되지 않도록 범위를 제한했습니다.
 
 원본 작업의 배포 라이선스는 아직 정하지 않았습니다. 내장된 KiCad 심볼의 출처와 라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)를 참고합니다.

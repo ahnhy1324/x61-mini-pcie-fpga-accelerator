@@ -1,7 +1,13 @@
 name: FPGA backend verification
 on:
   push:
+    paths:
+      - 'fpga/**'
+      - 'scripts/validate_fpga.ps1'
   pull_request:
+    paths:
+      - 'fpga/**'
+      - 'scripts/validate_fpga.ps1'
   workflow_dispatch:
 permissions:
   contents: read

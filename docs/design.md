@@ -1,6 +1,6 @@
-# 설계문서 — A1 갱신
+# 설계문서 — A2 PCB 갱신
 
-작성/갱신: 2026-09-05. 사용자가 확정한 용도: **FPGA 연산·데이터 처리 시험**. 현재 구현과 추가 근거는 [A1 검토](a1-design-review.md), [검증 결과](validation-results.md)를 참조합니다.
+작성/갱신: 2026-09-05. 용도: **FPGA 연산·데이터 처리 시험**. 대상: 일반 X61 / WWAN 추정 슬롯 / SATA2 unlock BIOS / 64비트 Linux. 현재는 PCB만 진행합니다. 구체적인 연결·MPN·전원값·배치는 [A2 PCB 설계](a2-pcb-design.md), 결과는 [검증 결과](validation-results.md)를 참조합니다. A1 문서는 이전 단계의 기록입니다.
 
 ## 1. 목표와 요구사항
 
@@ -38,7 +38,7 @@ flowchart LR
   D[JTAG debug] --> P
 ```
 
-이는 계획 구조이며 현재 회로도에 FPGA나 전원회로가 구현되었다는 뜻은 아닙니다. BAR register/RAM/CRC32 backend는 Amaranth로 구현하고 시뮬레이션·ECP5 합성을 수행했습니다. PCIe endpoint 연결은 미구현입니다.
+FPGA·전원·구성 메모리·JTAG의 하드웨어 연결은 A2 회로도에 구현했습니다. 전체 PCB 배선은 진행 중입니다. BAR backend는 이전 작업이며 이번 단계에서 수정하지 않았습니다. PCIe endpoint 논리 통합도 이번 PCB 작업 범위 밖입니다.
 
 ## 4. FPGA 선정
 
@@ -67,17 +67,17 @@ Lattice 공식 PCIe endpoint를 우선 검토하되, IP 라이선스와 사용 �
 
 최신 체크리스트는 VCCIO를 VCC/VCCAUX보다 먼저 또는 함께 기동하도록 안내합니다[S4]. 정확한 rail 조건과 미사용 SERDES 핀 처리는 선택 부품의 데이터시트와 함께 확정합니다. 구형 평가보드 회로를 그대로 복사하지 않습니다.
 
-예산 계산은 `P_in = Σ(V_rail × I_rail / 효율) + 기타부하`, `I_in = P_in / 최소입력전압`으로 작성합니다. 각 rail의 idle, configuration, active, peak 전류와 효율·열 여유를 기록해야 합니다. 현재 전류값은 모두 미정입니다.
+예산 계산은 `P_in = Σ(V_rail × I_rail / 효율) + 기타부하`, `I_in = P_in / 최소입력전압`으로 작성합니다. 초기 시험 할당량과 전류 제한 계산은 A2 문서에 있습니다. 실제 idle/configuration/active/peak 전류와 열 측정 결과는 아직 없습니다.
 
 외부 전원은 호환성 시험용 별도 fixture에만 검토합니다. 호스트 3.3V와 외부 3.3V를 직접 병렬 연결하지 않으며, 전원 차단 시 신호 핀 역급전도 검토합니다. 슬롯 1.5V는 A0에서 사용하지 않습니다.
 
 ## 6. 클록·reset·신호 무결성
 
-호스트 REFCLK 입력은 PCIe용 차동 클록으로 취급합니다. FPGA 입력 허용 전압, common mode, 종단, AC coupling 및 SSC 추종을 확인한 뒤 회로를 정합니다. 일반 LVDS 핀에 직접 연결하는 것으로 설계를 확정하지 않습니다. ECP5와 ECP5-5G 클록 요구사항은 별도 검토 대상입니다.
+호스트 REFCLK는 전용 SERDES reference 입력으로 연결합니다. A2는 HCSL shunt 종단과 AC coupling, 내부 DC bias를 조건으로 하는 회로입니다. 상세 회로와 검증 조건은 A2 문서에 명시했습니다. ECP5와 ECP5-5G의 조건을 혼용하지 않습니다.
 
-PERST#는 호스트 입력으로 받고, FPGA 구성 미완료 동안 endpoint reset을 유지합니다. CLKREQ#는 구현 시 open-drain 방식과 power-domain 적합성을 검토합니다. RESET, reference clock, SPI configuration의 전체 기동 타이밍을 기록해야 합니다.
+PERST#는 U7에서 1.8V로 변환해 FPGA에 입력합니다. 구성 미완료 동안의 endpoint reset은 별도 논리 조건입니다. A2 CLKREQ#는 시험용 상시 요청 strap이며 동적 clock 전원 관리 회로는 아닙니다. 전체 기동 타이밍은 후속 검증 항목입니다.
 
-PCIe TX AC coupling은 송신측에 한 번 배치하는 원칙으로 경로를 검토합니다. 수신측에 중복 커패시터를 임의 추가하지 않습니다. 커패시터 값, 종단, 극성은 선택 PHY와 해당 PCIe 규격 확인 전 미정입니다.
+PCIe TX에 C1/C2 100nF를 배치했습니다. 호스트 송신 방향에는 카드에서 중복 coupling capacitor를 넣지 않았습니다. 극성·볼 번호를 독립 검사합니다.
 
 ## 7. PCB·기구
 
@@ -89,6 +89,6 @@ Full-Mini 규격 Rev1.2 원문의 도면을 확보하여 30 × 50.95 mm nominal 
 
 ## 8. 제작으로 넘어가기 위한 조건
 
-호스트 호환성 → FPGA/IP 예제 빌드 → 부품/전원/기구 확정 → 전체 회로 ERC → 배치·배선/DRC → 전원·SI·제조 검토 순으로 진행합니다. A0 파일에서는 Gerber 및 발주 BOM을 배포하지 않습니다. 현재 목표는 설계 준비이며 동작 카드 완성이 아닙니다.
+표준/제조사 자료에 따른 회로·배선을 계속 진행하면서 호스트 적합성 확인을 병행합니다. 호스트 미실측이나 FPGA 소프트웨어 작업 보류를 PCB 설계 중단 조건으로 두지 않습니다. 제작 전에는 부품·stackup·전원·기구 확정, 미연결 0, SI/PI/DFM 검토가 필요합니다. A2 BOM은 검토용이며 Gerber 발주는 아직 진행하지 않습니다.
 
 출처 ID는 [sources.md](sources.md)를 참조합니다.

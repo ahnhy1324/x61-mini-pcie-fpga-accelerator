@@ -19,6 +19,16 @@
 | S12 | [ECP5UM-25 Pinout](https://www.latticesemi.com/view_document?document_id=50490) | CSV 직접 확보. 381볼과 KiCad 패드 번호 대조 |
 | S13 | [PCI-SIG Mini Card CEM Rev1.2, TI 게시본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf) | A1 원문·기구도면 이미지·Table3-6/3-9 확인. X61 host fit은 별도 검증 |
 | S14 | [Amaranth 0.5.8 Memory](https://amaranth-lang.org/docs/amaranth/v0.5.8/stdlib/memory.html), [Simulator](https://amaranth-lang.org/docs/amaranth/v0.5.8/simulator.html) | 구현·시뮬레이터 API 확인 |
+| S15 | [ECP5 SerDes/PCS User Guide 1.8](https://www.latticesemi.com/view_document?document_id=50463) | PCIe termination, EXTREF termination/DC-bias 설정과 전용 clock input 확인 |
+| S16 | [Electrical Recommendations for Lattice SERDES 3.3](https://www.latticesemi.com/view_document?document_id=20815) | ECP5 reference clock 입력 회로 및 외부 AC coupling/bias 조건 확인 |
+| S17 | [TI TPS6282x datasheet Rev C](https://www.ti.com/lit/ds/symlink/tps62822.pdf) | 핀 도면 이미지, 0.6V FB 식, LC 범위, PG 및 기동 조건 확인 |
+| S18 | [TI TPS2553 datasheet Rev F](https://www.ti.com/lit/ds/symlink/tps2553.pdf) | SOT-23 핀 도면 및 전류 제한 상하한 식 이미지 확인 |
+| S19 | [TI SN74LVC1G07 Rev AG](https://www.ti.com/lit/gpn/sn74lvc1g07) | open-drain 변환, DBV 핀 번호 및 입력/전원 조건 확인 |
+| S20 | [TI TPS3808 Rev N](https://www.ti.com/lit/ds/symlink/tps3808.pdf) | MR/RESET 및 CT 개방 지연, pull-up 권고 확인 |
+| S21 | [Winbond W25Q32JW Rev H, MikroElektronika 게시본](https://download.mikroe.com/documents/datasheets/W25Q32JW%20Datasheet.pdf) | Winbond 작성 원문. 1.8V 32Mbit, SPI 핀, WSON-ZP/EP 및 높이 확인 |
+| S22 | [Murata DFE201610P](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx) | P-R47M=P2, 470nH, DCR 및 패키지 후보 확인 |
+| S23 | [Murata ferrite component list 2602](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-fb-s-2602.ashx?cvid=20260515010000000000&la=en-sg) | BLM18PG121SN1, 120Ω@100MHz, DCR 0.05Ω, 0603 후보 확인 |
+| S24 | [Lattice Package Diagrams 8.8](https://www.latticesemi.com/view_document?document_id=213) | p121 caBGA381 도면 이미지: A max 1.76mm, 17×17mm. Mini Card 앞면 높이 검토 |
 
 S4 구버전 검색 결과 URL은 실패했지만 제품 페이지의 `view_document?document_id=50482` 링크로 최신 문서를 읽었습니다. 다른 실패 링크는 검증 완료로 표시하지 않았습니다.
 

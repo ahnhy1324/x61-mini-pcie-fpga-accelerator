@@ -1,0 +1,99 @@
+from pathlib import Path
+import json
+import subprocess
+import re
+import xml.etree.ElementTree as ET
+import pcbnew as pcb
+ROOT=Path(__file__).resolve().parents[1]
+CAD=ROOT/'hardware/x61_accel'
+BUILD=ROOT/'build/a2'
+LIB=Path('C:/Program Files/KiCad/9.0/share/kicad')
+parts=json.loads((BUILD/'parts.json').read_text())
+def base_file(name):
+    return subprocess.check_output(['git','show','e7494a8:hardware/x61_accel/'+name],cwd=ROOT)
+# Actual PCB footprint population; retain A1 edge geometry and rule areas.
+basepath=BUILD/'a1.kicad_pcb'
+base_text=base_file('x61_accel.kicad_pcb').decode()
+# Avoid BOARD.Remove on this KiCad build: removing drawings corrupts SWIG wrappers.
+for m in list(re.finditer(r'\t\(gr_(?:text|line|rect)\b.*?\n\t\)',base_text,re.S))[::-1]:
+    if '(layer "Dwgs.User")' in m.group():
+        base_text=base_text[:m.start()]+base_text[m.end():]
+basepath.write_text(base_text)
+b=pcb.LoadBoard(str(basepath))
+print('Board loaded',len(list(b.GetFootprints())),flush=True)
+def pos(x,y): return pcb.VECTOR2I(pcb.FromMM(x),pcb.FromMM(y))
+jtag_text = '(footprint "JTAG_Pogo_2x03_P1.27_A2" (version 20241229) (generator "pcbnew") (layer "F.Cu") (attr smd)\n'
+for i in range(6):
+    x,y=(i%2)*1.27-0.635,(i//2)*1.27-1.27
+    jtag_text += f'(pad "{i+1}" smd roundrect (at {x} {y}) (size 0.8 0.8) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.2))\n'
+jtag_text += '(fp_rect (start -1.2 -1.9) (end 1.2 1.9) (stroke (width 0.05) (type default)) (fill none) (layer "F.CrtYd")))'
+custom_folder=BUILD/'custom.pretty'; custom_folder.mkdir(exist_ok=True)
+(custom_folder/'JTAG_Pogo_2x03_P1.27_A2.kicad_mod').write_text(jtag_text)
+# Consume KiCad's netlist, including its unique no-connect net names.
+netlist=ET.parse(BUILD/'net.xml')
+for net in netlist.findall('.//nets/net'):
+    for node in net.findall('node'):
+        ref,pin=node.get('ref'),node.get('pin')
+        if ref in parts and pin in parts[ref]['pins']:
+            expected=parts[ref]['pins'][pin]
+            assert expected is None or expected==net.get('name'),(ref,pin,expected,net.get('name'))
+            parts[ref]['pins'][pin]=net.get('name')
+netobjects={}
+for p in parts.values():
+    for net in p['pins'].values():
+        if net and net not in netobjects:
+            obj=pcb.NETINFO_ITEM(b,net); b.Add(obj); netobjects[net]=obj
+print('Nets added',len(netobjects),len(list(b.GetFootprints())),flush=True)
+for ref,p in parts.items():
+    if ref.startswith('#'): continue
+    if ref=='J1': f=next(f for f in b.GetFootprints() if f.GetReference()=='J1')
+    else:
+        lib,name=p['footprint'].split(':')
+        folder=custom_folder if lib=='x61' else LIB/'footprints'/(lib+'.pretty')
+        f=pcb.FootprintLoad(str(folder),name)
+        if not f: raise RuntimeError(p['footprint'])
+        f.SetFPID(pcb.LIB_ID(lib,name))
+        f.SetReference(ref); f.SetValue(p['value'])
+        x,y,angle,side=p['place']
+        f.SetPosition(pos(x,y)); f.SetOrientationDegrees(angle)
+        b.Add(f)
+        if side=='B': f.Flip(f.GetPosition(),False)
+    f.SetValue(p['value'])
+    path=pcb.KIID_PATH()
+    for item in p['path'].strip('/').split('/'): path.push_back(pcb.KIID(item))
+    f.SetPath(path)
+    for pad in f.Pads():
+        n=pad.GetNumber()
+        if n and n not in p['pins']: raise RuntimeError((ref,'unexpected pad',n))
+        net=p['pins'].get(n)
+        pad.SetNet(netobjects[net] if net else b.FindNet(0))
+    f.SetAttributes(f.GetAttributes() & ~pcb.FP_EXCLUDE_FROM_BOM)
+    f.Reference().SetVisible(False); f.Value().SetVisible(False)
+footprints={f.GetReference():f for f in b.GetFootprints()}
+def pad_at(ref,number): return next(p for p in footprints[ref].Pads() if p.GetNumber()==number)
+def track(a,z,net,layer,width=0.2):
+    t=pcb.PCB_TRACK(b); t.SetStart(a); t.SetEnd(z); t.SetNet(net); t.SetLayer(layer); t.SetWidth(pcb.FromMM(width)); b.Add(t)
+for u,l in [('U4','L1'),('U3','L2'),('U5','L3')]:
+    a,z=pad_at(u,'6'),pad_at(l,'1')
+    mid=pos(pcb.ToMM(z.GetPosition().x)-0.25,pcb.ToMM(a.GetPosition().y))
+    track(a.GetPosition(),mid,a.GetNet(),pcb.F_Cu)
+    track(mid,z.GetPosition(),a.GetNet(),pcb.F_Cu)
+for ref in ('C7','C11','C16'):
+    pad=pad_at(ref,'2'); origin=pad.GetPosition()
+    end=pos(pcb.ToMM(origin.x)+1.0,pcb.ToMM(origin.y))
+    via=pcb.PCB_VIA(b); via.SetPosition(end); via.SetWidth(pcb.FromMM(0.5)); via.SetDrill(pcb.FromMM(0.3)); via.SetViaType(pcb.VIATYPE_THROUGH)
+    via.SetLayerPair(pcb.F_Cu,pcb.B_Cu); via.SetNet(pad.GetNet()); b.Add(via)
+    track(origin,end,pad.GetNet(),pcb.F_Cu)
+for layer in (pcb.In1_Cu,pcb.In4_Cu):
+    zone=pcb.ZONE(b); zone.SetLayer(layer); zone.SetNet(netobjects['GND'])
+    zone.SetLocalClearance(pcb.FromMM(0.2)); zone.SetMinThickness(pcb.FromMM(0.15)); zone.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
+    outline=zone.Outline(); outline.NewOutline()
+    for x,y in [(100.4,70.4),(129.6,70.4),(129.6,116.3),(100.4,116.3)]: outline.Append(pcb.FromMM(x),pcb.FromMM(y))
+    b.Add(zone)
+b.BuildConnectivity()
+pcb.ZONE_FILLER(b).Fill(b.Zones())
+title=b.GetTitleBlock(); title.SetRevision('A2'); title.SetTitle('X61 FPGA - hardware placement review')
+title.SetComment(0,'NOT FOR FABRICATION - initial GND/SW routing only; remaining routing pending')
+txt=pcb.PCB_TEXT(b); txt.SetText('A2 PCB HARDWARE REVIEW\nNOT FOR FABRICATION'); txt.SetPosition(pos(115,65)); txt.SetLayer(pcb.Dwgs_User); txt.SetTextSize(pos(1,1)); b.Add(txt)
+pcb.SaveBoard(str(BUILD/'x61_accel.kicad_pcb'),b)
+

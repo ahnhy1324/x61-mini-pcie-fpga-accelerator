@@ -50,6 +50,6 @@ key=next(x for x in edge if x.GetShape()==pcbnew.SHAPE_T_ARC and
 close(pcbnew.ToMM(key.GetRadius()),0.75)
 close(pcbnew.ToMM(key.GetCenter().y),117.7)
 assert f.GetPath().AsString().count('/')==2,'Missing schematic association'
-assert pads['33'].GetNetname()=='/HOST_TX_P'
-assert pads['25'].GetNetname()=='/HOST_RX_P'
+assert pads['33'].GetNetname().lstrip('/')=='HOST_TX_P'
+assert pads['25'].GetNetname().lstrip('/')=='HOST_RX_P'
 print('PASS: 52 contacts, 26 per face, 0.8 pitch / 0.4 face offset, 2 NPTH, closed keyed outline, nets and schematic UUID.')

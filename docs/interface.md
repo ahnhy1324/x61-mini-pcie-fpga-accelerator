@@ -16,7 +16,7 @@
 
 1 WAKE#, 6/28/48 1.5V, 20 W_DISABLE#, 30/32 SMBus, 36/38 USB, SIM/UIM, LED, reserved 핀은 이 초안에서 NC입니다. NC는 카드에서 사용하지 않겠다는 의미이며, 호스트 핀에 신호가 없다는 뜻은 아닙니다. 향후 WAKE/전력관리 추가 시 재검토합니다.
 
-회로도에는 J1에서 신호별 net label까지만 존재합니다. FPGA 쪽 연결, TX coupling, 클록 conditioning, reset supervisor, open-drain 회로는 아직 없습니다. 따라서 연결명이 존재해도 전기적으로 완성된 인터페이스가 아닙니다.
+A2에는 FPGA 연결, TX coupling, clock AC coupling/종단, reset supervisor 및 PERST level 변환이 구현되었습니다. CLKREQ#는 시험용 상시 요청 strap입니다. [A2 상세](a2-pcb-design.md)를 참조합니다. 전체 PCB 배선과 동적 전원 관리는 아직 완료하지 않았습니다.
 
 ## 검토 순서
 
@@ -26,4 +26,4 @@
 4. 전원/접지 모든 접점과 금도금 형상을 확인.
 5. FPGA bank 전압, clock 입력 규격, PERST/CLKREQ의 전원 차단 상태 검토.
 
-52핀 검토표는 `hardware/x61_accel/pin-map.csv`에 있습니다. MP 행은 KiCad 심볼의 추가 기계 핀이며 52개 전기접점에 포함되지 않습니다. PCB의 2개 NPTH는 번호 없는 기계 홀입니다.
+52핀 검토표는 `hardware/x61_accel/pin-map.csv`에 있습니다. 원본 검토표의 MP 행은 KiCad 소켓 심볼의 기계 핀이며 52개 전기접점에 포함되지 않습니다. A2 카드 심볼에서는 MP를 제거했습니다. PCB의 2개 NPTH는 번호 없는 기계 홀입니다. J1의 전기적 핀 타입은 카드가 바라보는 호스트 구동 방향으로 정정했습니다.
