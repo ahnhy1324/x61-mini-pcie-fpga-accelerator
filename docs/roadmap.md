@@ -7,7 +7,8 @@
 - [x] 규격 원문 기반 카드 접점·키 홈·장착홀 및 기구 자동검사
 - [x] LFE5UM-25F-8BG381C 381볼 매핑과 검토용 KiCad 심볼 생성
 - [x] BAR backend / RAM / CRC32 구현, 독립 기준 시뮬레이션 및 ECP5 합성
-- [ ] X61 machine type, BIOS, OS, 슬롯, 전원, 기구 실측 확보 — G1
+- [x] 일반 X61 대상 확인; WWAN 추정 슬롯 및 SATA2 unlock BIOS라는 사용자 정보 기록
+- [ ] X61 machine type, BIOS 배포/버전, OS, 목표 슬롯 PCIe 연결, 전원, 기구 실측 확보 — G1
 - [ ] FPGA MPN 및 PCIe IP 도구/라이선스 선정, 예제 빌드 — G2
 - [ ] FPGA 심볼 전기적 속성·기능/전원 연결 검토, 카드 edge 제조 공차·host fit 검토
 - [ ] 입력 보호/전원/SPI flash/JTAG/clock/reset 전체 회로 구현 — G3
@@ -18,4 +19,4 @@
 - [ ] BRAM/CRC32 기능 및 성능시험 — G7/G8
 - [ ] 후속 DMA 개발 필요성 결정
 
-최우선 입력은 **정확한 X61 모델/BIOS와 사용할 슬롯**입니다. 상세 부품 후보와 내부 연산 로직은 준비했지만 endpoint IP 예제 빌드 및 호스트 호환성은 여전히 G1/G2의 미통과 항목입니다. 부품 구매, PCB 주문 또는 BIOS 변경은 아직 수행하지 않았습니다.
+일반 X61이라는 모델 정보는 확보했습니다. 다음 호스트 검증은 **WLAN 옆 WWAN 추정 슬롯의 PCIe 열거와 개조 BIOS에서의 POST 통과 여부**입니다. BIOS는 SATA2 unlock용이라는 사용자 설명까지 확보했으며 정확한 배포명과 패치 범위는 미확인입니다. 상세 부품 후보와 내부 연산 로직은 준비했지만 endpoint IP 예제 빌드 및 호스트 호환성은 여전히 G1/G2의 미통과 항목입니다. 부품 구매, PCB 주문 또는 BIOS 변경은 아직 수행하지 않았습니다.

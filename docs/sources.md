@@ -22,6 +22,8 @@
 
 S4 구버전 검색 결과 URL은 실패했지만 제품 페이지의 `view_document?document_id=50482` 링크로 최신 문서를 읽었습니다. 다른 실패 링크는 검증 완료로 표시하지 않았습니다.
 
+2026-09-05 추가 확인: S1의 [ThinkPads 미러](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf)도 HTTP 403으로 원문 확보에 실패했습니다. 검색 색인의 WWAN/Turbo Memory 슬롯 공유 설명을 사용자 기기의 배선 확정 근거로 승격하지 않았습니다. 사용자 제공 정보(일반 X61, WLAN 옆 WWAN 추정 슬롯, SATA2 unlock BIOS)는 `host-validation.md`에 별도로 기록했습니다.
+
 ## 반드시 추가 확보할 자료
 
 1. 사용자 X61 정확한 machine type, BIOS, 메인보드 FRU 및 슬롯 연결 증거.
