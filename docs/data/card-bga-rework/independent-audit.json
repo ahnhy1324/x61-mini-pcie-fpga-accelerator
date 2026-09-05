@@ -1,0 +1,1590 @@
+{
+  "status": "INDEPENDENT_LOCAL_POWER_LAYOUT_AUDIT",
+  "source_sha256": "a7954e3999997e3923dddedcadea44f6f1d20b8116a75a45c883a8b11d8c8aa9",
+  "candidate_sha256": "cc2fa51815b448a5d5b805e3ad20b951ed5655551f92bca820fa62ba28f69185",
+  "netlist_sha256": "0a412d5a1a82d4b5ebc2bfad88e873cea3b5849c1892d6c0e4f2327cffd03e98",
+  "counts": {
+    "unconnected": 346,
+    "tracks": 841,
+    "vias": 308
+  },
+  "native_DRC": {
+    "errors": 0,
+    "slivers": 0,
+    "via_dangling_warnings": 64,
+    "unconnected": 346
+  },
+  "parity": {
+    "checked_physical_pads": 1273,
+    "errors": 0
+  },
+  "unchanged_whole_FP_tokens": 304,
+  "explicit_placements": [
+    {
+      "ref": "C42",
+      "old_xy_mm": [
+        112.68,
+        99.25
+      ],
+      "new_xy_mm": [
+        111.52,
+        100.4
+      ],
+      "old_angle_deg": 0.0,
+      "new_angle_deg": 180.0,
+      "side": "B.Cu"
+    },
+    {
+      "ref": "C59",
+      "old_xy_mm": [
+        111.52,
+        100.4
+      ],
+      "new_xy_mm": [
+        112.68,
+        99.25
+      ],
+      "old_angle_deg": 180.0,
+      "new_angle_deg": 0.0,
+      "side": "B.Cu"
+    },
+    {
+      "ref": "C64",
+      "old_xy_mm": [
+        113.0,
+        100.72
+      ],
+      "new_xy_mm": [
+        113.0,
+        100.72
+      ],
+      "old_angle_deg": 90.0,
+      "new_angle_deg": -90.0,
+      "side": "B.Cu"
+    }
+  ],
+  "placement_guard_other_properties": {
+    "pass": true,
+    "position_tolerance_nm": 0,
+    "angle_tolerance_degrees": 1e-06,
+    "footprints": 307,
+    "pads": 1322,
+    "side_and_identity_exact": true,
+    "rounding_footprints": [],
+    "rounding_pads": [],
+    "maximum_FP_position_error_nm": 0,
+    "maximum_pad_position_error_nm": 0,
+    "output_policy": "Keep the exact original footprint objects. None of the imported placement changes are applied."
+  },
+  "removed_original_copper": [
+    {
+      "uuid": "3249497e-56a4-454f-a045-4c11bddc1bf9",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        125000,
+        106210000,
+        100800000,
+        113160000,
+        100800000
+      ]
+    },
+    {
+      "uuid": "ddd9d7df-3e54-4374-a807-ba636e61fff4",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        125000,
+        108820000,
+        100000000,
+        113960000,
+        100000000
+      ]
+    },
+    {
+      "uuid": "98b58dff-6101-4a54-85ab-527b800b50a7",
+      "geometry": [
+        "track",
+        "CORE_1V1",
+        2,
+        180000,
+        113000000,
+        101200000,
+        113000000,
+        102000000
+      ]
+    },
+    {
+      "uuid": "01e3518a-e31d-4008-8faa-e3a6f3bc906d",
+      "geometry": [
+        "track",
+        "IO_1V8",
+        2,
+        180000,
+        111400000,
+        98000000,
+        112200000,
+        99250000
+      ]
+    }
+  ],
+  "all_other_original_copper_UUID_geometry_exact": true,
+  "Kelvin_eight_topology": [
+    {
+      "net": "KELVIN_AUX_2V5",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT4",
+          "2"
+        ],
+        [
+          "R106",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_CORE_1V1",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT2",
+          "2"
+        ],
+        [
+          "R102",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_IO_1V8",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT1",
+          "2"
+        ],
+        [
+          "R100",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_RX_1V1",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT5",
+          "2"
+        ],
+        [
+          "R108",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_SERDES_1V1",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT3",
+          "2"
+        ],
+        [
+          "R104",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_SERDES_2V5",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT7",
+          "2"
+        ],
+        [
+          "R112",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_TX_1V1",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT6",
+          "2"
+        ],
+        [
+          "R110",
+          "1"
+        ]
+      ]
+    },
+    {
+      "net": "KELVIN_VIN_PROTECTED",
+      "all_pad_track_via_one_native_component": true,
+      "degree_histogram_excluding_degree2": {
+        "1": 2
+      },
+      "pad_members": [
+        [
+          "NT8",
+          "2"
+        ],
+        [
+          "R114",
+          "1"
+        ]
+      ]
+    }
+  ],
+  "local_protection_audits": {
+    "output_kelvin": [
+      {
+        "net": "IO_1V8",
+        "kind": "output-capacitor Kelvin sense",
+        "attachment": [
+          "C8",
+          "1"
+        ],
+        "sense_endpoint_pads": [
+          [
+            "R6",
+            "1"
+          ],
+          [
+            "C6",
+            "1"
+          ]
+        ],
+        "copper_overlap_outside_selected_cap_land_mm2": 0.0,
+        "pass": true
+      },
+      {
+        "net": "CORE_1V1",
+        "kind": "output-capacitor Kelvin sense",
+        "attachment": [
+          "C12",
+          "1"
+        ],
+        "sense_endpoint_pads": [
+          [
+            "R9",
+            "1"
+          ],
+          [
+            "C10",
+            "1"
+          ]
+        ],
+        "copper_overlap_outside_selected_cap_land_mm2": 0.0,
+        "pass": true
+      },
+      {
+        "net": "RAW_2V5",
+        "kind": "output-capacitor Kelvin sense",
+        "attachment": [
+          "C17",
+          "1"
+        ],
+        "sense_endpoint_pads": [
+          [
+            "R11",
+            "1"
+          ],
+          [
+            "C15",
+            "1"
+          ]
+        ],
+        "copper_overlap_outside_selected_cap_land_mm2": 0.0,
+        "pass": true
+      },
+      {
+        "net": "USB_MAIN_3V3",
+        "kind": "VOS Kelvin sense",
+        "attachment": [
+          "C138",
+          "1"
+        ],
+        "sense_endpoint_pads": [
+          [
+            "U32",
+            "6"
+          ]
+        ],
+        "copper_overlap_outside_selected_cap_land_mm2": 0.0,
+        "pass": true
+      }
+    ],
+    "local_16": {
+      "pass": true,
+      "nets": [
+        {
+          "net": "SENSE_AUX_2V5",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R106",
+              "2"
+            ],
+            [
+              "R107",
+              "1"
+            ],
+            [
+              "U20",
+              "7"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U20_4",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C143",
+              "1"
+            ],
+            [
+              "U20",
+              "2"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_SERDES_1V1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R104",
+              "2"
+            ],
+            [
+              "R105",
+              "1"
+            ],
+            [
+              "U20",
+              "8"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U20_3",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C142",
+              "1"
+            ],
+            [
+              "U20",
+              "3"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_CORE_1V1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R102",
+              "2"
+            ],
+            [
+              "R103",
+              "1"
+            ],
+            [
+              "U20",
+              "9"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U20_2",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C141",
+              "1"
+            ],
+            [
+              "U20",
+              "4"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_IO_1V8",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R100",
+              "2"
+            ],
+            [
+              "R101",
+              "1"
+            ],
+            [
+              "U20",
+              "10"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U20_1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C140",
+              "1"
+            ],
+            [
+              "U20",
+              "5"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_VIN_PROTECTED",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R114",
+              "2"
+            ],
+            [
+              "R115",
+              "1"
+            ],
+            [
+              "U21",
+              "7"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U21_4",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C147",
+              "1"
+            ],
+            [
+              "U21",
+              "2"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_SERDES_2V5",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R112",
+              "2"
+            ],
+            [
+              "R113",
+              "1"
+            ],
+            [
+              "U21",
+              "8"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U21_3",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C146",
+              "1"
+            ],
+            [
+              "U21",
+              "3"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_TX_1V1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R110",
+              "2"
+            ],
+            [
+              "R111",
+              "1"
+            ],
+            [
+              "U21",
+              "9"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U21_2",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C145",
+              "1"
+            ],
+            [
+              "U21",
+              "4"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "CT_U21_1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "C144",
+              "1"
+            ],
+            [
+              "U21",
+              "5"
+            ]
+          ],
+          "pass": true
+        },
+        {
+          "net": "SENSE_RX_1V1",
+          "membership_pass": true,
+          "single_B_Cu_face_pass": true,
+          "native_pad_connectivity_pass": true,
+          "connected_pad_members": [
+            [
+              "R108",
+              "2"
+            ],
+            [
+              "R109",
+              "1"
+            ],
+            [
+              "U21",
+              "10"
+            ]
+          ],
+          "pass": true
+        }
+      ],
+      "requires_native_DRC": true
+    },
+    "U8_CT": {
+      "pass": true,
+      "net": "CT_U8_RESET",
+      "expected_pad_members": [
+        [
+          "U8",
+          "4"
+        ],
+        [
+          "C152",
+          "1"
+        ]
+      ],
+      "connected_pad_members": [
+        [
+          "C152",
+          "1"
+        ],
+        [
+          "U8",
+          "4"
+        ]
+      ],
+      "all_net_copper_native_connected": true,
+      "simple_unbranched_path": true,
+      "single_B_Cu_face": true,
+      "width_mm": 0.125,
+      "width_pass": true,
+      "via_count": 0,
+      "segment_count": 2,
+      "trace_length_mm": 1.78492424049175,
+      "minimum_obstacle_edge_clearance_mm": 0.2814880187013494,
+      "octilinear_pass": true,
+      "saved_In4_GND_centerline_gap_mm": 0.0,
+      "saved_plane_continuity_pass": true,
+      "same_layer_noise_source_clearances": [
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "USB_BUCK_SW",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 27.770291,
+          "nearest_points_mm": [
+            [
+              105.615169,
+              108.808288
+            ],
+            [
+              102.627066,
+              81.199226
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "USB_XI",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 26.2458088,
+          "nearest_points_mm": [
+            [
+              105.984831,
+              108.808288
+            ],
+            [
+              109.575169,
+              82.809212
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "USB_XO",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 26.5160685,
+          "nearest_points_mm": [
+            [
+              106.008145,
+              108.812797
+            ],
+            [
+              112.677723,
+              83.149231
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "USB_DP_PORT",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 29.9927055,
+          "nearest_points_mm": [
+            [
+              106.008145,
+              108.812797
+            ],
+            [
+              115.318827,
+              80.301859
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "USB_DM_PORT",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 29.6696627,
+          "nearest_points_mm": [
+            [
+              106.008145,
+              108.812797
+            ],
+            [
+              114.218827,
+              80.301859
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "REFCLK_P",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 5.7379568,
+          "nearest_points_mm": [
+            [
+              104.687162,
+              110.772077
+            ],
+            [
+              107.88888595339608,
+              115.53370607753949
+            ]
+          ]
+        },
+        {
+          "net1": "CT_U8_RESET",
+          "net2": "REFCLK_N",
+          "layer": "B.Cu",
+          "edge_clearance_mm": 5.3300648,
+          "nearest_points_mm": [
+            [
+              104.665879,
+              110.784759
+            ],
+            [
+              107.1057206526348,
+              115.52361574713034
+            ]
+          ]
+        }
+      ],
+      "capacitance_allocation": {
+        "C152_nominal_pf": 130,
+        "C152_tolerance_fraction": 0.01,
+        "C0G_60K_temperature_fraction": 0.0018,
+        "C152_screen_upper_pf": 131.53634000000002,
+        "external_CT_total_project_allocation_pf": 140,
+        "pad_trace_and_other_parasitic_remaining_pf": 8.463659999999976,
+        "actual_parasitic_pf": null,
+        "meaning": "Existing engineering allocation only. Geometry does not guarantee capacitance or reset delay; include pad/trace, leakage and probe loading in measurement or extraction."
+      },
+      "requires_native_DRC_and_final_refill_audit": true,
+      "limitations": [
+        "No noise-voltage, EMI or timing measurement.",
+        "Saved ground fill is inspected without refilling here.",
+        "Different-layer aggressor coupling is not computed."
+      ]
+    },
+    "pickup_membership": {
+      "status": "NETLIST_AND_PICKUP_AUDIT_ONLY",
+      "channels": [
+        {
+          "net": "KELVIN_IO_1V8",
+          "expected_pad_members": [
+            [
+              "NT1",
+              "2"
+            ],
+            [
+              "R100",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT1",
+              "2"
+            ],
+            [
+              "R100",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_CORE_1V1",
+          "expected_pad_members": [
+            [
+              "NT2",
+              "2"
+            ],
+            [
+              "R102",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT2",
+              "2"
+            ],
+            [
+              "R102",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_SERDES_1V1",
+          "expected_pad_members": [
+            [
+              "NT3",
+              "2"
+            ],
+            [
+              "R104",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT3",
+              "2"
+            ],
+            [
+              "R104",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_AUX_2V5",
+          "expected_pad_members": [
+            [
+              "NT4",
+              "2"
+            ],
+            [
+              "R106",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT4",
+              "2"
+            ],
+            [
+              "R106",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_RX_1V1",
+          "expected_pad_members": [
+            [
+              "NT5",
+              "2"
+            ],
+            [
+              "R108",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT5",
+              "2"
+            ],
+            [
+              "R108",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_TX_1V1",
+          "expected_pad_members": [
+            [
+              "NT6",
+              "2"
+            ],
+            [
+              "R110",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT6",
+              "2"
+            ],
+            [
+              "R110",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_SERDES_2V5",
+          "expected_pad_members": [
+            [
+              "NT7",
+              "2"
+            ],
+            [
+              "R112",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT7",
+              "2"
+            ],
+            [
+              "R112",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        },
+        {
+          "net": "KELVIN_VIN_PROTECTED",
+          "expected_pad_members": [
+            [
+              "NT8",
+              "2"
+            ],
+            [
+              "R114",
+              "1"
+            ]
+          ],
+          "actual_pad_members": [
+            [
+              "NT8",
+              "2"
+            ],
+            [
+              "R114",
+              "1"
+            ]
+          ],
+          "membership_pass": true,
+          "load_pickup_overlap_pass": true,
+          "forbidden_zone_uuids": [],
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "required_followup": [
+        "Native ERC and complete schematic/PCB parity",
+        "Native all-severity DRC after routing and zone fill",
+        "Check no unintended KELVIN zones/net ties",
+        "Sense path continuity and ground-reference IR bound"
+      ]
+    }
+  },
+  "three_U1_and_cap_terminals": [
+    {
+      "pad": [
+        "U1",
+        "L6"
+      ],
+      "net": "IO_1V8",
+      "pad_xy_mm": [
+        111.4,
+        100.4
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        112.2,
+        100.4
+      ]
+    },
+    {
+      "pad": [
+        "U1",
+        "L7"
+      ],
+      "net": "IO_1V8",
+      "pad_xy_mm": [
+        112.2,
+        100.4
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        112.2,
+        100.4
+      ]
+    },
+    {
+      "pad": [
+        "U1",
+        "L8"
+      ],
+      "net": "CORE_1V1",
+      "pad_xy_mm": [
+        113.0,
+        100.4
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        113.0,
+        100.4
+      ]
+    },
+    {
+      "pad": [
+        "C42",
+        "1"
+      ],
+      "net": "IO_1V8",
+      "pad_xy_mm": [
+        112.0,
+        100.4
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        112.2,
+        100.4
+      ],
+      "assigned_ball": "H7",
+      "ball_to_signal_pad_xy_mm": 2.408318915758465,
+      "same_footprint_height_value_net": true
+    },
+    {
+      "pad": [
+        "C42",
+        "2"
+      ],
+      "net": "GND",
+      "pad_xy_mm": [
+        111.04,
+        100.4
+      ],
+      "same_net_native_via_reachable": false,
+      "group_via_count": 0,
+      "nearest_connected_via_mm": null
+    },
+    {
+      "pad": [
+        "C59",
+        "1"
+      ],
+      "net": "CORE_1V1",
+      "pad_xy_mm": [
+        112.2,
+        99.25
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        113.0,
+        100.4
+      ],
+      "assigned_ball": "L8",
+      "ball_to_signal_pad_xy_mm": 1.400892572612193,
+      "same_footprint_height_value_net": true
+    },
+    {
+      "pad": [
+        "C59",
+        "2"
+      ],
+      "net": "GND",
+      "pad_xy_mm": [
+        113.16,
+        99.25
+      ],
+      "same_net_native_via_reachable": false,
+      "group_via_count": 0,
+      "nearest_connected_via_mm": null
+    },
+    {
+      "pad": [
+        "C64",
+        "1"
+      ],
+      "net": "CORE_1V1",
+      "pad_xy_mm": [
+        113.0,
+        100.24
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        113.0,
+        100.4
+      ],
+      "assigned_ball": "M8",
+      "ball_to_signal_pad_xy_mm": 0.960000000000008,
+      "same_footprint_height_value_net": true
+    },
+    {
+      "pad": [
+        "C64",
+        "2"
+      ],
+      "net": "GND",
+      "pad_xy_mm": [
+        113.0,
+        101.2
+      ],
+      "same_net_native_via_reachable": true,
+      "group_via_count": 1,
+      "nearest_connected_via_mm": [
+        114.25922,
+        101.508655
+      ]
+    }
+  ],
+  "four_reserved_CORE_vias": [
+    {
+      "ball": "N8",
+      "xy_mm": [
+        113.0,
+        102.0
+      ],
+      "existing_exact": true
+    },
+    {
+      "ball": "N9",
+      "xy_mm": [
+        113.8,
+        102.0
+      ],
+      "existing_exact": true
+    },
+    {
+      "ball": "N10",
+      "xy_mm": [
+        114.6,
+        102.0
+      ],
+      "existing_exact": true
+    },
+    {
+      "ball": "M13",
+      "xy_mm": [
+        117.0,
+        101.2
+      ],
+      "existing_exact": true
+    }
+  ],
+  "reference_plane_centerline_comparison": [
+    {
+      "net": "/CLK_AC_N",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/CLK_AC_P",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/FPGA_TX_N",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.8036687047492121,
+      "after_gap_mm": 0.8036687047492121,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/FPGA_TX_N",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8312360089312844,
+      "after_gap_mm": 0.8312360089312844,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/FPGA_TX_P",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.9688538193434603,
+      "after_gap_mm": 0.9688538193434603,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/FPGA_TX_P",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8312360089312844,
+      "after_gap_mm": 0.8312360089312844,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_RX_N",
+      "layer": "F.Cu",
+      "before_gap_mm": 1.9531693683917535,
+      "after_gap_mm": 1.9531693683917535,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_RX_N",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8220155662952605,
+      "after_gap_mm": 0.8220155662952605,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_RX_P",
+      "layer": "F.Cu",
+      "before_gap_mm": 2.45731971918608,
+      "after_gap_mm": 2.45731971918608,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_RX_P",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.599999000000011,
+      "after_gap_mm": 0.599999000000011,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_TX_N",
+      "layer": "F.Cu",
+      "before_gap_mm": 2.3645955029095944,
+      "after_gap_mm": 2.3645955029095944,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_TX_N",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8326620409199219,
+      "after_gap_mm": 0.8326620409199219,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_TX_P",
+      "layer": "F.Cu",
+      "before_gap_mm": 2.364490999879744,
+      "after_gap_mm": 2.364490999879744,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/HOST_TX_P",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8326620409199219,
+      "after_gap_mm": 0.8326620409199219,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/REFCLK_N",
+      "layer": "F.Cu",
+      "before_gap_mm": 2.352544235101553,
+      "after_gap_mm": 2.352544235101553,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/REFCLK_N",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8579139752522782,
+      "after_gap_mm": 0.8579139752522782,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/REFCLK_P",
+      "layer": "F.Cu",
+      "before_gap_mm": 2.3537085399300492,
+      "after_gap_mm": 2.3537085399300492,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "/REFCLK_P",
+      "layer": "B.Cu",
+      "before_gap_mm": 1.2042449444187657,
+      "after_gap_mm": 1.2042449444187657,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DM",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DM_PORT",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.8009999999999877,
+      "after_gap_mm": 0.8009999999999877,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DM_PORT",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.8602842773232835,
+      "after_gap_mm": 0.8602842773232835,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DP",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DP_PORT",
+      "layer": "F.Cu",
+      "before_gap_mm": 0.8602845539063496,
+      "after_gap_mm": 0.8602845539063496,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_DP_PORT",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.40049999999999386,
+      "after_gap_mm": 0.40049999999999386,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_XI",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    },
+    {
+      "net": "USB_XO",
+      "layer": "B.Cu",
+      "before_gap_mm": 0.0,
+      "after_gap_mm": 0.0,
+      "unchanged_geometry": true
+    }
+  ],
+  "HS_audit": [
+    {
+      "board": "baseline",
+      "result": {
+        "failure": "('FPGA_TX_P', 'Reference gap outside launch', [{'length_mm': 0.015685424949249654, 'geometry': 'LINESTRING (109.8 106.8, 109.78890872965259 106.8110912703474)'}])"
+      }
+    },
+    {
+      "board": "candidate",
+      "result": {
+        "failure": "('FPGA_TX_P', 'Reference gap outside launch', [{'length_mm': 0.015685424949249654, 'geometry': 'LINESTRING (109.8 106.8, 109.78890872965259 106.8110912703474)'}])"
+      }
+    }
+  ],
+  "USB_audit": {
+    "method": "Independent graph from loaded PCB tracks/vias and pad coordinates",
+    "measurement": "Pad-center copper centerline, nominal via traversal and zero-ohm component span; no connector internal lengths",
+    "board_thickness_mm": 1.0,
+    "orientations": {
+      "A": {
+        "DP_mm": 7.919987299076883,
+        "DM_mm": 7.919987299076883,
+        "skew_mm": 0.0,
+        "DP_vias": 1,
+        "DM_vias": 1
+      },
+      "B": {
+        "DP_mm": 7.919987299076883,
+        "DM_mm": 7.919987299076883,
+        "skew_mm": 0.0,
+        "DP_vias": 1,
+        "DM_vias": 1
+      }
+    },
+    "inactive_stubs_mm": {
+      "A6": 1.5249747468305865,
+      "B6": 1.5249747468305865,
+      "A7": 2.3049747468305877,
+      "B7": 2.3049747468305877
+    },
+    "status": "USB_CENTRELINE_GRAPH_PASS"
+  },
+  "100um_Kelvin_neck_DC_screening": [
+    {
+      "net": "KELVIN_CORE_1V1",
+      "width_mm": 0.1,
+      "new_100um_neck_length_mm": 1.5103921566890897,
+      "copper_thickness_um_assumed": 35,
+      "temperature_C": 85,
+      "copper_resistivity_ohm_m": 2.1643958e-08,
+      "neck_resistance_ohm": 0.00934024697225945,
+      "nominal_rail_V": 1.1,
+      "top_ohm": 16700,
+      "bottom_ohm": 10000,
+      "nominal_divider_current_uA": 41.19850187265918,
+      "neck_DC_drop_uV": 0.3848041823777302,
+      "extra_drop_versus_same_length_125um_uV": 0.07696083647554604,
+      "not_a_supply_current_path": true,
+      "limitations": "Nominal DC divider load, excludes input leakage/copper manufacturing variation/induced noise; no new ripple/GND-offset budget is assumed."
+    },
+    {
+      "net": "KELVIN_AUX_2V5",
+      "width_mm": 0.1,
+      "new_100um_neck_length_mm": 2.3102657066903305,
+      "copper_thickness_um_assumed": 35,
+      "temperature_C": 85,
+      "copper_resistivity_ohm_m": 2.1643958e-08,
+      "neck_resistance_ohm": 0.014286655406984525,
+      "nominal_rail_V": 2.5,
+      "top_ohm": 50500,
+      "bottom_ohm": 10000,
+      "nominal_divider_current_uA": 41.32231404958678,
+      "neck_DC_drop_uV": 0.5903576614456415,
+      "extra_drop_versus_same_length_125um_uV": 0.11807153228912831,
+      "not_a_supply_current_path": true,
+      "limitations": "Nominal DC divider load, excludes input leakage/copper manufacturing variation/induced noise; no new ripple/GND-offset budget is assumed."
+    }
+  ],
+  "limits": [
+    "Local fanouts and saved plane islands, not full board routing or measured PI qualification.",
+    "Inherited HS launch/reference-gap exception is unchanged and remains open.",
+    "Local capacitor pad-to-ball XY distance is not a loop inductance guarantee.",
+    "346 global unconnected items and64 dangling vias remain."
+  ],
+  "selected_supply_source_continuity": [
+    {
+      "net": "CORE_1V1",
+      "selected_pads": [
+        [
+          "U1",
+          "L8"
+        ],
+        [
+          "C59",
+          "1"
+        ],
+        [
+          "C64",
+          "1"
+        ]
+      ],
+      "same_component_as_regulator_output": true,
+      "source_component_pad_count": 37,
+      "source_component_plane_islands": 1,
+      "other_physical_components_not_complete": 14
+    },
+    {
+      "net": "IO_1V8",
+      "selected_pads": [
+        [
+          "U1",
+          "L6"
+        ],
+        [
+          "U1",
+          "L7"
+        ],
+        [
+          "C42",
+          "1"
+        ]
+      ],
+      "same_component_as_regulator_output": true,
+      "source_component_pad_count": 75,
+      "source_component_plane_islands": 1,
+      "other_physical_components_not_complete": 13
+    }
+  ],
+  "findings": [
+    {
+      "severity": "incomplete_local_bypass",
+      "pads": [
+        [
+          "C42",
+          "2"
+        ],
+        [
+          "C59",
+          "2"
+        ]
+      ],
+      "coordinates_mm": [
+        [
+          111.04,
+          100.4
+        ],
+        [
+          113.16,
+          99.25
+        ]
+      ],
+      "detail": "Two GND world sites were unconnected in baseline and remain unconnected after the capacitor swap. Merge explicit ground fanout before claiming these capacitor loops complete."
+    },
+    {
+      "severity": "inherited_reference_gap",
+      "detail": "FPGA_TX_P 0.0156854mm reference void outside launch allowance is present unchanged in input and candidate. Native DRC0 does not close this HS audit."
+    }
+  ]
+}

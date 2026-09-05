@@ -1,0 +1,121 @@
+[
+  {
+    "test": "exact reviewed geometry + idempotence",
+    "pass": true,
+    "counts": {
+      "unconnected": 346,
+      "tracks": 841,
+      "vias": 308
+    },
+    "sha": "1e88a1cb3415a485b697557d325a0c62267a07fa15d33efd4b407ccf919e4dcf",
+    "precheck": [
+      {
+        "type": "track",
+        "net": "GND",
+        "layer": "B.Cu",
+        "width_mm": 0.15,
+        "minimum_foreign_obstacle_clearance_mm": 0.28459594397463606
+      },
+      {
+        "type": "track",
+        "net": "IO_1V8",
+        "layer": "F.Cu",
+        "width_mm": 0.125,
+        "minimum_foreign_obstacle_clearance_mm": 0.2749999999999915
+      },
+      {
+        "type": "via",
+        "net": "IO_1V8",
+        "xy_mm": [
+          112.2,
+          100.4
+        ],
+        "minimum_foreign_obstacle_distance_mm": 0.35999999999999943
+      },
+      {
+        "type": "via",
+        "net": "CORE_1V1",
+        "xy_mm": [
+          113.0,
+          100.4
+        ],
+        "minimum_foreign_obstacle_distance_mm": 0.35585376938871566
+      },
+      {
+        "type": "track",
+        "net": "CORE_1V1",
+        "layer": "B.Cu",
+        "width_mm": 0.18,
+        "minimum_foreign_obstacle_clearance_mm": 0.33976407696232
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_CORE_1V1",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.2214314346294527
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_CORE_1V1",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.13299999999999274
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_CORE_1V1",
+        "layer": "F.Cu",
+        "width_mm": 0.125,
+        "minimum_foreign_obstacle_clearance_mm": 0.13750000000000281
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_CORE_1V1",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.12893655034057905
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_AUX_2V5",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.2214314346294527
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_AUX_2V5",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.14770513637639232
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_AUX_2V5",
+        "layer": "F.Cu",
+        "width_mm": 0.1,
+        "minimum_foreign_obstacle_clearance_mm": 0.13300000000000695
+      },
+      {
+        "type": "track",
+        "net": "KELVIN_AUX_2V5",
+        "layer": "F.Cu",
+        "width_mm": 0.125,
+        "minimum_foreign_obstacle_clearance_mm": 0.13750000000000281
+      }
+    ]
+  },
+  {
+    "test": "foreign_via_site_copper",
+    "pass": true,
+    "expected_rejection": "('Rework via hits foreign copper/hole clearance', (113.0, 100.4), 'CORE_1V1', 0.0, 0.35)",
+    "all_input_pad_copper_UUID_geometry_preserved": true
+  },
+  {
+    "test": "already_routed_C64_old_GND",
+    "pass": true,
+    "expected_rejection": "C64 old GND pad already has a route; coordinate that ground delta before rotating",
+    "all_input_pad_copper_UUID_geometry_preserved": true
+  }
+]

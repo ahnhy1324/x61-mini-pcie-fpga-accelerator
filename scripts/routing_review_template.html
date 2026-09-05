@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X61 카드 · 진행 중인 배선 검토</title>
+<style>
+:root{color-scheme:light;--ink:#142d40;--muted:#577083;--line:#ccd8df;--bg:#edf2f5;--blue:#176b91;--nav:#102e43}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,"Malgun Gothic",sans-serif}a{color:var(--blue)}button,select{font:inherit;cursor:pointer;padding:6px 11px;border:1px solid var(--line);border-radius:4px;background:white;color:var(--ink)}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #0b9fc4;outline-offset:3px}header{background:var(--nav);color:white;padding:24px max(24px,calc((100vw - 1380px)/2));border-bottom:5px solid #25a6ad}header p{color:#d3e1e9;margin:6px 0}h1{font-size:27px;margin:0}h2{font-size:21px;margin:0 0 12px}h3{font-size:17px;margin:0}nav{display:flex;gap:24px;flex-wrap:wrap;background:white;padding:12px max(24px,calc((100vw - 1380px)/2));border-bottom:1px solid var(--line)}main{max-width:1428px;margin:auto;padding:24px}section{margin-bottom:28px}.notice{padding:14px 18px;background:#fff0e9;border-left:4px solid #a23527}.notice strong{color:#923023}.facts{display:flex;gap:24px;flex-wrap:wrap;background:white;border:1px solid var(--line);padding:18px;margin:16px 0}.fact b{display:block;font-size:24px}.fact span{font-size:13px;color:var(--muted)}.fact.open b{color:#a23527}code{font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere}.meta{font-size:13px;color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.viewer,.case{background:white;border:1px solid var(--line);border-radius:6px;overflow:hidden}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line)}.bar h3{margin-right:auto}.viewport{height:690px;overflow:auto;background:#fafcfd;display:grid;place-items:safe center;padding:12px}.viewport img{display:block;max-width:none;height:660px;width:auto;background:white}.caption{margin:0;padding:10px 16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}.case{margin-top:18px;padding:18px}.case p{margin:8px 0}.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.compare figure{margin:0}.compare img{width:100%;height:330px;object-fit:contain;background:#fff;display:block;border:1px solid var(--line)}figcaption{font-size:13px;margin-top:5px;color:var(--muted)}table{width:100%;border-collapse:collapse;background:white;font-size:14px}th,td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#e2ecf2}li{margin:7px 0}.links{display:flex;gap:18px;flex-wrap:wrap}.small{font-size:13px;color:var(--muted)}.badge{display:inline-block;background:#ffd7a1;color:#653800;font-size:13px;padding:3px 10px;border-radius:4px;margin-top:10px}footer{padding:18px 24px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13px}@media(max-width:800px){.grid{grid-template-columns:1fr}.viewport{height:560px}.viewport img{height:530px}.compare img{height:230px}main{padding:16px}.facts{gap:16px}}@media(max-width:480px){.compare{grid-template-columns:1fr}h1{font-size:23px}.bar{gap:7px}.compare img{height:280px}}
+</style>
+</head>
+<body>
+<header><h1>X61 카드 · 진행 중인 배선 검토</h1><p>실제 KiCad 후보의 구리층과 수정 전후를 확인합니다.</p><span class="badge">1차 전체 배선 미완료 · 제작용 사용 불가</span></header>
+<nav><a href="index.html">통합 검토</a><a href="#layers">후보 구리층</a><a href="#changes">수정 전후</a><a href="#remaining">남은 검토</a><a href="environment.html">기존 환경 검토</a><a href="manufacturing.html">제작 견적</a></nav>
+<main>
+<section><div class="notice"><strong>배선 후보의 중간 점검입니다.</strong> 기본 PCB·기존 3D·거버는 배치본에 대응합니다. 여기의 새 구리층은 아래 별도 후보에서 생성했으며, 전체 배선 후의 거버 재읽기·층별 직접 검토는 아직 완료되지 않았습니다.</div><div class="facts" id="facts"></div><p class="meta" id="source"></p><div class="links" id="downloads"></div></section>
+<section id="layers"><h2>같은 후보의 구리층 비교</h2><p class="small">좌우에서 층을 고르고 확대합니다. 모든 층은 위에서 내려다본 동일 좌표계입니다. 하면도 반전하지 않았습니다. 구리는 native KiCad 출력이며, 부품 외형·래츠네스트는 표시하지 않습니다.</p><div class="grid" id="viewers"></div></section>
+<section id="changes"><h2>직접 확인한 수정 전후</h2><p class="small">아래 이미지는 문제별 당시 고정본입니다. 최신 후보 전체 화면과 원본 SHA를 구분합니다.</p><div id="cases"></div></section>
+<section id="remaining"><h2>검사 결과와 남은 조건</h2><table><thead><tr><th>검사</th><th>이 후보의 결과</th></tr></thead><tbody id="checks"></tbody></table><ul id="open"></ul><p><a href="../docs/routing-review-process.md">1차 배선 완료 후 직접 검토 절차</a> · <a href="../docs/card-routing-current.md">현재 후보의 상세 기록</a></p></section>
+</main><footer>DRC는 기하 규칙 검사입니다. 실제 전압·파형·열·EMI 검증과 최종 제조 적합성을 보증하지 않습니다.</footer>
+<script>
+const data=__ROUTING_DATA__;
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+const facts=document.getElementById('facts');
+for(const [n,label,open] of [[data.counts.tracks,'트랙',false],[data.counts.vias,'비아',false],[data.counts.unconnected,'미연결',true],[data.drc_errors,'DRC 오류',false],[data.drc_warnings,'DRC 경고',true]]){const f=el('div',undefined,'fact'+(open?' open':''));f.append(el('b',n.toLocaleString()),el('span',label));facts.append(f);}
+document.getElementById('source').append(el('span',data.date+' · '+data.pcb+' · SHA256 '),el('code',data.pcb_sha256));
+for(const [label,path] of [['KiCad 배선 후보',data.pcb],['연결·규칙 감사',data.audit],['기준면·환경 감사',data.environment_audit]]){const a=el('a',label);a.href='../'+path;document.getElementById('downloads').append(a);}
+for(let i=0;i<2;i++){
+ const v=el('article',undefined,'viewer'),bar=el('div',undefined,'bar'),sel=el('select'),zoom=el('select'),port=el('div',undefined,'viewport'),img=el('img');
+ sel.setAttribute('aria-label',(i?'오른쪽':'왼쪽')+' 구리층');zoom.setAttribute('aria-label',(i?'오른쪽':'왼쪽')+' 확대 배율');
+ data.layers.forEach((l,j)=>{const o=el('option',l.label);o.value=j;sel.append(o);});sel.value=i?1:0;
+ for(const [value,label] of [[1,'맞춤'],[2,'2배'],[4,'4배']]){const o=el('option',label);o.value=value;zoom.append(o);}
+ const link=el('a','원본 SVG');link.target='_blank';link.rel='noopener';
+ function update(){const l=data.layers[+sel.value];img.src=l.path;img.alt='현재 배선 후보 '+l.label;link.href=l.path;img.style.height=((window.innerWidth<=800?530:660)*+zoom.value)+'px';}
+ sel.addEventListener('change',update);zoom.addEventListener('change',update);window.addEventListener('resize',update);
+ bar.append(el('h3',i?'기준면·비교층':'신호·전원층'),sel,zoom,link);port.append(img);v.append(bar,port,el('p','원본을 새 탭에서 열어 더 확대할 수 있습니다.','caption'));document.getElementById('viewers').append(v);update();
+}
+for(const c of data.cases){
+ const box=el('article',undefined,'case');box.append(el('h3',c.title),el('p',c.finding),el('p',c.change),el('p',c.scope,'small'));
+ const compare=el('div',undefined,'compare');
+ for(const [label,key] of [['수정 전','before'],['수정 후','after']]){const fig=el('figure'),a=el('a'),img=el('img');a.href='../'+c.images[key];a.target='_blank';a.rel='noopener';img.src=a.href;img.alt=c.title+' '+label;a.append(img);fig.append(a,el('figcaption',label+' · '+c.view));compare.append(fig);}
+ box.append(compare);const p=el('p',undefined,'small');p.append(el('span','전 SHA '),el('code',c.before_sha256),el('span',' / 후 SHA '),el('code',c.after_sha256));box.append(p);
+ const links=el('div',undefined,'links');for(const path of c.evidence||[]){const a=el('a',path.split('/').pop());a.href='../'+path;links.append(a);}box.append(links);document.getElementById('cases').append(box);
+}
+for(const row of data.checks){const tr=el('tr');tr.append(el('td',row[0]),el('td',row[1]));document.getElementById('checks').append(tr);}
+for(const text of data.open_items)document.getElementById('open').append(el('li',text));
+</script>
+</body></html>

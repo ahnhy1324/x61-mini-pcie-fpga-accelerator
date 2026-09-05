@@ -66,7 +66,7 @@ for key,fb in fabrication['boards'].items():
          'drc':checks['drc_violations'],'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
          'pads':stats['pads_numbered'],'erc':None},
        'copperLayers':stats['copper_layers'],'views':[],'models':[],'artwork':[],'issues':[],'files':[],
-       'stackNote':('JLC06101H-3313 / 6층. 명목 완성 1.03 mm ±10%: Mini Card에 필요한 0.9–1.1 mm 보증을 별도 요청해야 합니다. 외층 100Ω: 폭 0.125 / 간격 0.200 mm, USB 90Ω: 0.143 / 0.150 mm. 제조사 계산 원본을 보관했습니다.' if card else 'JLC04161H-3313 / 4층 1.6 mm. Mini PCIe·REFCLK 100Ω, CEM 데이터·FFC·USB 90Ω 기준 배선입니다. 제조사 계산과 경로별 길이·비아 검사를 별도 보고서에 기록했습니다.'),
+       'stackNote':('CAD 계산 기준은 JLC06101H-3313 / 6층입니다. 카드 견적 업체는 PCBWay이며 실제 유전체·내층 동박·0.9–1.1 mm 완성 두께는 아직 합의 전입니다. 기존 기준의 외층 100Ω 폭 0.125 / 간격 0.200 mm, USB 90Ω 폭 0.143 / 간격 0.150 mm는 PCBWay 적층 확정 후 다시 계산해야 합니다.' if card else 'JLC04161H-3313 / 4층 1.6 mm. Mini PCIe·REFCLK 100Ω, CEM 데이터·FFC·USB 90Ω 기준 배선입니다. 제조사 계산과 경로별 길이·비아 검사를 별도 보고서에 기록했습니다.'),
        'assemblyNote':('FPGA는 동일 caBGA381 패키지 라이브러리, J3는 공식 Hirose 모델입니다. DNP R1/R2는 조립 3D에서 제외합니다. 새 IC별 모델 확보 상태와 X61 섀시 간섭 검토는 아래 목록에서 확인할 수 있습니다.' if card else '현재 캐리어와 Pi 5·베이스·지지대·브래킷의 명목 조립 모델을 함께 제공합니다. 파란 FFC는 배선 공간 형상입니다. 실제 케이블·체결부 공차와 하중 시험은 남아 있습니다.'),
        'downloadNote':'REVIEW_ONLY 출력입니다. '+('미배선이 남아 있습니다. ' if checks['unconnected_items'] else '배선 검사를 통과했으며 실물 전기·기구 검증이 남아 있습니다. ')+'제작 승인 전 검토 데이터입니다.',
        'routingStatus':'배선 진행 · 제작 보류' if checks['unconnected_items'] else '배선 검사 통과 · 실물 검증 전',
@@ -125,6 +125,7 @@ for key,fb in fabrication['boards'].items():
         p['artwork'].append({'label':label+' 부품 위치·전체 참조','path':f'assets/assembly/{key}/{key}-{side}-assembly.svg','note':'실제 KiCad 좌표와 패드로 만든 조립 지도. 실크에서 생략한 부품 번호도 표시합니다.'})
     p['reportLinks'].append({'label':'클릭으로 부품·핀·네트 검사','path':'assembly.html'})
     p['reportLinks'].append({'label':'배선 방식과 1차 배선 후 직접 검토','path':'../docs/routing-review-process.md'})
+    if card:p['reportLinks'].append({'label':'진행 중인 배선 후보와 수정 전후','path':'routing.html'})
     layer_order=stats['copper_layers']+['F.Mask','B.Mask','F.Silkscreen','B.Silkscreen','F.Paste','B.Paste','Edge.Cuts']
     def layer_name(layer):return Path(layer['file']).stem.rsplit('-',1)[-1].replace('_','.')
     for layer in sorted(fb['cam']['layers'],key=lambda a:layer_order.index(layer_name(a))):

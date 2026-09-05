@@ -28,10 +28,22 @@ LOCAL_SUPPLY_NETS=('AUX_2V5','SERDES_1V1','RX_1V1','TX_1V1','SERDES_2V5',
 FANOUT_ORDER=('CORE_1V1','IO_1V8')+LOCAL_SUPPLY_NETS+('GND',)
 
 def pad_geometry(pad):
-    b=pad.GetBoundingBox()
-    if pad.GetShape()==p.PAD_SHAPE_CIRCLE:
-        return Point(*xy(pad.GetPosition())).buffer(mm(pad.GetSize().x)/2,quad_segs=16)
-    return box(mm(b.GetLeft()),mm(b.GetTop()),mm(b.GetRight()),mm(b.GetBottom()))
+    """Native pad copper in board coordinates, including custom/rotated lands.
+
+    Bounding boxes can close real escape channels around the DQN custom
+    ground pad. ERROR_OUTSIDE keeps the 0.5um polygon approximation on the
+    conservative side. NPTH pads contribute their actual mechanical hole.
+    """
+    shape=p.SHAPE_POLY_SET()
+    if pad.GetAttribute()==p.PAD_ATTRIB_NPTH:
+        assert pad.TransformHoleToPolygon(shape,0,p.FromMM(.0005),p.ERROR_OUTSIDE)
+    else:
+        pad.TransformShapeToPolygon(shape,pad_layer(pad),0,p.FromMM(.0005),p.ERROR_OUTSIDE)
+    def points(chain):return [xy(chain.CPoint(i)) for i in range(chain.PointCount())]
+    regions=[Polygon(points(shape.COutline(i)),[points(shape.CHole(i,j)) for j in range(shape.HoleCount(i))]) for i in range(shape.OutlineCount())]
+    result=union_all(regions)
+    assert not result.is_empty and result.is_valid,('Invalid native pad geometry',pad.GetParentFootprint().GetReference(),pad.GetNumber())
+    return result
 
 def one_bend_paths(a,z):
     """Straight/one-bend routes, plus adjacent BGA channel doglegs."""
@@ -60,7 +72,7 @@ class Support:
         # pickup. A second via/branch here would change that sensing geometry.
         self.skip_pads.update((f.GetReference(),d.GetNumber()) for f in b.GetFootprints() if f.GetReference().startswith('NT') for d in f.Pads())
         self.report={'connections':[],'failed':[],'filled_capped_via_in_pad':[],'managed_pads_excluded':sorted(self.skip_pads)}
-        self.pad_shapes=[(pad,pad_geometry(pad)) for pad in b.GetPads() if pad.IsOnCopperLayer()]
+        self.pad_shapes=[(pad,pad_geometry(pad)) for pad in b.GetPads() if pad.IsOnCopperLayer() or has_drilled_hole(pad)]
         self.footprint_copper=[]
         for f in b.GetFootprints():
             nets={name(d) for d in f.Pads() if d.GetNumber()}
@@ -91,6 +103,10 @@ class Support:
             if net not in nets:out[layer].append(shape)
         for pad,s in self.pad_shapes:
             if name(pad)==net:continue
+            if pad.GetAttribute()==p.PAD_ATTRIB_NPTH:
+                # Track clearance is subsequently added as .128mm. Retain
+                # .255mm to the actual NPTH hole rather than only .128mm.
+                s=s.buffer(.255-.128)
             for layer in out:
                 if pad.IsOnLayer(layer) or pad.GetAttribute()==p.PAD_ATTRIB_NPTH:out[layer].append(s)
         for t in self.b.GetTracks():
@@ -140,17 +156,25 @@ class Support:
         finished hole/plating and the actual plane drop still need review.
         """
         pads={(f.GetReference(),d.GetNumber()):d for f in self.b.GetFootprints() for d in f.Pads()}
-        obs=self.obstacles('CORE_1V1');other=union_all(list(obs.values()))
+        from route_card_u1_escape import ViaGeometry
         for number in ('N8','N9','N10','M13'):
             key=('U1',number);pad=pads[key];dst=xy(pad.GetPosition());pt=Point(*dst)
             assert name(pad)=='CORE_1V1'
             assert pad_geometry(pad).covers(pt.buffer(.101)) and self.region.covers(pt.buffer(.2))
-            assert pt.distance(other)>=.355,('Reserved CORE via blocked by foreign copper',key,pt.distance(other))
             vias=[v for v in self.b.GetTracks() if isinstance(v,p.PCB_VIA)]
-            assert all(math.dist(dst,xy(v.GetPosition()))>=.455 for v in vias),('Reserved CORE via drill conflict',key)
-            self.via(pad.GetNet(),dst)
+            existing=[v for v in vias if math.dist(dst,xy(v.GetPosition()))<.000001]
+            assert len(existing)<=1,('Multiple vias at reserved CORE site',key)
+            if existing:
+                v=existing[0]
+                assert name(v)=='CORE_1V1' and v.GetWidth(p.F_Cu)==p.FromMM(.4) and v.GetDrillValue()==p.FromMM(.2) and v.TopLayer()==p.F_Cu and v.BottomLayer()==p.B_Cu,('Incompatible via at reserved CORE site',key)
+            check=ViaGeometry(self.b,self,'CORE_1V1')
+            # The retained via is not an obstacle to itself. All other
+            # copper and hole envelopes retain their ordinary checks.
+            if existing:check.holes=[item for item in check.holes if math.dist(dst,item[0])>=.000001]
+            assert check.legal(dst),('Reserved CORE via site blocked',key,pt.distance(check.foreign))
+            if not existing:self.via(pad.GetNet(),dst)
             self.report['filled_capped_via_in_pad'].append({'ref':'U1','pad':number,'net':'CORE_1V1','xy_mm':dst,'drill_mm':.2,'copper_diameter_mm':.4,'offset_from_pad_mm':[0,0],'reason':'Reserved direct CORE plane entry; replaces high-resistance surface neck.'})
-            self.report['connections'].append({'ref':'U1','pad':number,'net':'CORE_1V1','kind':'reserved filled capped via-in-pad','pad_mm':dst,'via_mm':dst,'lead_mm':0.,'width_mm':0.,'waypoints_mm':[dst]})
+            self.report['connections'].append({'ref':'U1','pad':number,'net':'CORE_1V1','kind':'reserved filled capped via-in-pad','existing_via_retained':bool(existing),'pad_mm':dst,'via_mm':dst,'lead_mm':0.,'width_mm':0.,'waypoints_mm':[dst]})
             self.skip_pads.add(key)
         self.report['managed_pads_excluded']=sorted(self.skip_pads)
     def fanout(self,net,only_pads=None):

@@ -1,0 +1,88 @@
+{
+  "source_sha256": "8fa64136d712874b60d7b1acb376a70f2b5c4f0cf52550c2bb47dc1693c12f63",
+  "candidate_sha256": "14326524f0b279304f06aac3286eff83b76309204fecf2c9110affde534cacf5",
+  "counts_before": {
+    "unconnected": 242,
+    "tracks": 1082,
+    "vias": 363
+  },
+  "counts_after": {
+    "unconnected": 241,
+    "tracks": 1082,
+    "vias": 363
+  },
+  "source_path": "build/card-rx-reference/s6.kicad_pcb",
+  "candidate_path": "build/card-cfg0-reference/tdo-candidate-0.kicad_pcb",
+  "all_pad_geometry_net_exact_preserved": true,
+  "existing_uuid_changed": [],
+  "removed": [
+    {
+      "uuid": "3c01802f-33fd-4d61-86b7-09d0a5b431e2",
+      "net": "JTAG_TDO",
+      "netcode": 54,
+      "width_nm": 125000,
+      "kind": "track",
+      "start_nm": [
+        109800000,
+        106000000
+      ],
+      "end_nm": [
+        109780000,
+        105990000
+      ],
+      "layer": "F.Cu"
+    },
+    {
+      "uuid": "fc002f77-daae-4801-b6c2-46ffc89c83b5",
+      "net": "JTAG_TDO",
+      "netcode": 54,
+      "width_nm": 400000,
+      "kind": "via",
+      "position_nm": [
+        109780000,
+        105990000
+      ],
+      "drill_nm": 200000,
+      "top": "F.Cu",
+      "bottom": "B.Cu"
+    }
+  ],
+  "added": [
+    {
+      "uuid": "45efcc7a-77be-42f0-a83b-36c72a5d12ea",
+      "net": "JTAG_TDO",
+      "netcode": 54,
+      "width_nm": 125000,
+      "kind": "track",
+      "start_nm": [
+        109800000,
+        106000000
+      ],
+      "end_nm": [
+        109490000,
+        105730000
+      ],
+      "layer": "F.Cu"
+    },
+    {
+      "uuid": "a37ebf24-7122-4263-8a70-137ea1e348ad",
+      "net": "JTAG_TDO",
+      "netcode": 54,
+      "width_nm": 400000,
+      "kind": "via",
+      "position_nm": [
+        109490000,
+        105730000
+      ],
+      "drill_nm": 200000,
+      "top": "F.Cu",
+      "bottom": "B.Cu"
+    }
+  ],
+  "notes": [
+    "Replace only one JTAG_TDO source track and one JTAG_TDO via. All other retained UUID geometry is exact.",
+    "New off-pad via (109.49,105.73) mm has no overlapping SMT pad; 0.4/0.2 mm through via and 0.125 mm F.Cu lead remain the original technology.",
+    "The former 0.015685425 mm FPGA_TX_P reference gap is removed without changing any HS copper, zone parameters, launch exclusions, footprints or pads.",
+    "An existing GND stitch at (109.4,106.4) regains positive contact to both reference planes; its dangling warning disappears and actual unconnected decreases by one."
+  ]
+}

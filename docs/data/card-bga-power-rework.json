@@ -1,0 +1,372 @@
+{
+  "format_version": 1,
+  "baseline": "build/card-integrated-early-core/03-u1-post.kicad_pcb",
+  "baseline_sha256": "a7954e3999997e3923dddedcadea44f6f1d20b8116a75a45c883a8b11d8c8aa9",
+  "reviewed_candidate": "build/card-u1-priority/cap-swap-candidate.kicad_pcb",
+  "reviewed_candidate_sha256": "cc2fa51815b448a5d5b805e3ad20b951ed5655551f92bca820fa62ba28f69185",
+  "geometry_units": "integer nm",
+  "footprint_moves": [
+    {
+      "ref": "C42",
+      "old_position_mm": [
+        112.68,
+        99.25
+      ],
+      "new_position_mm": [
+        111.52,
+        100.4
+      ],
+      "old_angle_deg": 0.0,
+      "new_angle_deg": 180.0,
+      "layer": "B.Cu",
+      "value": "100n 10V X7R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pads": [
+        {
+          "number": "1",
+          "net": "IO_1V8",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "net": "GND",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C59",
+      "old_position_mm": [
+        111.52,
+        100.4
+      ],
+      "new_position_mm": [
+        112.68,
+        99.25
+      ],
+      "old_angle_deg": 180.0,
+      "new_angle_deg": 0.0,
+      "layer": "B.Cu",
+      "value": "100n 10V X7R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pads": [
+        {
+          "number": "1",
+          "net": "CORE_1V1",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "net": "GND",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C64",
+      "old_position_mm": [
+        113.0,
+        100.72
+      ],
+      "new_position_mm": [
+        113.0,
+        100.72
+      ],
+      "old_angle_deg": 90.0,
+      "new_angle_deg": -90.0,
+      "layer": "B.Cu",
+      "value": "100n 10V X7R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pads": [
+        {
+          "number": "1",
+          "net": "CORE_1V1",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        },
+        {
+          "number": "2",
+          "net": "GND",
+          "size_nm": [
+            560000,
+            620000
+          ],
+          "drill_nm": [
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "remove": [
+    {
+      "source_uuid": "01e3518a-e31d-4008-8faa-e3a6f3bc906d",
+      "geometry": [
+        "track",
+        "IO_1V8",
+        2,
+        180000,
+        111400000,
+        98000000,
+        112200000,
+        99250000
+      ]
+    },
+    {
+      "source_uuid": "98b58dff-6101-4a54-85ab-527b800b50a7",
+      "geometry": [
+        "track",
+        "CORE_1V1",
+        2,
+        180000,
+        113000000,
+        101200000,
+        113000000,
+        102000000
+      ]
+    },
+    {
+      "source_uuid": "3249497e-56a4-454f-a045-4c11bddc1bf9",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        125000,
+        106210000,
+        100800000,
+        113160000,
+        100800000
+      ]
+    },
+    {
+      "source_uuid": "ddd9d7df-3e54-4374-a807-ba636e61fff4",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        125000,
+        108820000,
+        100000000,
+        113960000,
+        100000000
+      ]
+    }
+  ],
+  "add": [
+    {
+      "candidate_uuid": "2e082aea-599b-4256-8ee6-51a5f931af27",
+      "geometry": [
+        "track",
+        "GND",
+        2,
+        150000,
+        113000000,
+        101200000,
+        114259220,
+        101508655
+      ]
+    },
+    {
+      "candidate_uuid": "c560467a-6739-4f53-9d01-481b4df9818c",
+      "geometry": [
+        "track",
+        "IO_1V8",
+        0,
+        125000,
+        111400000,
+        100400000,
+        112200000,
+        100400000
+      ]
+    },
+    {
+      "candidate_uuid": "31022984-5c57-4813-9a7b-7502f3d40acc",
+      "geometry": [
+        "via",
+        "IO_1V8",
+        112200000,
+        100400000,
+        400000,
+        200000,
+        0,
+        2
+      ]
+    },
+    {
+      "candidate_uuid": "ca1e4e36-d118-4f66-b7da-0cbdd14e21b6",
+      "geometry": [
+        "via",
+        "CORE_1V1",
+        113000000,
+        100400000,
+        400000,
+        200000,
+        0,
+        2
+      ]
+    },
+    {
+      "candidate_uuid": "03a4b2dc-64d6-4973-a19a-d7225d4b0330",
+      "geometry": [
+        "track",
+        "CORE_1V1",
+        2,
+        180000,
+        112200000,
+        99250000,
+        113000000,
+        100400000
+      ]
+    },
+    {
+      "candidate_uuid": "01585c52-9162-446b-88f7-64d6ba587c89",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        100000,
+        111650000,
+        100800000,
+        111900000,
+        100810000
+      ]
+    },
+    {
+      "candidate_uuid": "1a447537-eb1a-4034-80c1-2d4790145688",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        100000,
+        111900000,
+        100810000,
+        112900000,
+        100810000
+      ]
+    },
+    {
+      "candidate_uuid": "e412df23-94d0-4352-825c-059a92c35020",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        125000,
+        106210000,
+        100800000,
+        111650000,
+        100800000
+      ]
+    },
+    {
+      "candidate_uuid": "e749e8d3-2ddc-4f68-bc4f-839f375d9fba",
+      "geometry": [
+        "track",
+        "KELVIN_CORE_1V1",
+        0,
+        100000,
+        112900000,
+        100810000,
+        113160000,
+        100800000
+      ]
+    },
+    {
+      "candidate_uuid": "86a421f4-e43b-44d6-8e43-80ddbada12f4",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        100000,
+        111650000,
+        100000000,
+        111900000,
+        99990000
+      ]
+    },
+    {
+      "candidate_uuid": "9291edf0-95be-4cce-8ba3-d493099b72bc",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        100000,
+        113200000,
+        99990000,
+        113960000,
+        100000000
+      ]
+    },
+    {
+      "candidate_uuid": "a0170e2e-3497-4fcc-a42b-9d402f17a7d3",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        100000,
+        111900000,
+        99990000,
+        113200000,
+        99990000
+      ]
+    },
+    {
+      "candidate_uuid": "b922f0fb-f63e-4295-93eb-8a78cfbd93dc",
+      "geometry": [
+        "track",
+        "KELVIN_AUX_2V5",
+        0,
+        125000,
+        108820000,
+        100000000,
+        111650000,
+        100000000
+      ]
+    }
+  ],
+  "known_pending_ground_pads": [
+    [
+      "C42",
+      "2"
+    ],
+    [
+      "C59",
+      "2"
+    ]
+  ],
+  "audit": "build/card-u1-priority/independent-audit.json"
+}

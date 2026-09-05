@@ -1,0 +1,38 @@
+# 카드 배선 후보의 통합 검토
+
+2026-09-06 고정본은 [x61_accel-routing-review.kicad_pcb](../hardware/x61_accel/x61_accel-routing-review.kicad_pcb), SHA256 `07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b`다. **1,367 tracks / 368 vias / 미연결 223개로, 1차 전체 배선은 미완료다.** Native DRC는 오류0·via_dangling 경고77이다.
+
+[현재 구리층과 수정 전후](../review/routing.html), [연결 감사](data/card-routing-current-audit.json), [native DRC](data/card-routing-current-drc.json), [실제 기준면·환경 기하](data/card-routing-current-environment.json)를 같은 SHA로 읽는다. 기본 `x61_accel.kicad_pcb` 및 기존 통합 화면의 3D·CAM은 배치본이다. 새 후보 파일은 모델의 `${KIPRJMOD}` 상대 경로가 유지되도록 기본 PCB와 같은 폴더에 보관했다. 함께 둔 `.kicad_pro/.kicad_dru`는 후보 PCB의 규칙을 위한 파일이며 별도의 새 회로도를 만들었다는 뜻은 아니다.
+
+## 이번에 연결하고 수정한 부분
+
+- BGA CORE·IO 인출 공간을 확보하도록 C42/C59를 교환하고 C64를 회전했다. C66/C76도 IO/AUX 인출에 맞춰 교환했다. R41은 USB 전원·FB 인출 공간을 위해 이동했다. 원래 1,273개 번호 있는 패드의 net은 모두 같다.
+- **GND 340/340개**가 공통 In1/In4 filled plane에 도달한다. 반복 번호를 가진 USB-C 셸 패드4개를 각각 집계하고, 직접 도금홀 접촉 및 pad-to-pad 접속도 확인했다.
+- **U1 전원·GND 136개**에서 같은 net 비아까지 연결된다. CORE/IO는 해당 regulator 출력이 붙은 가장 큰 실제 전원면에 도달한다. 분리된 작은 구리 섬에 닿았다는 이유로 연결 완료라고 판정하지 않았다.
+- U42 열 센서 전원 핀에 충전·캡핑이 필요한 비아를 놓고 인접 FPGA GND 인출2개를 우회했다. U42.4/.5/.6·C151.1 전원 및 센서/커패시터의 GND 귀환을 확인했다. U42.3 INPUT_OK 등 일반 신호는 아직 미완료다.
+- SLOT 입력 주경로, U33 선택 출력→U2 보호 입력, **U2.6→VIN_PROTECTED 30개 패드**를 연결했다. VIN은 두 내층의 병렬 주간선으로 전압 강하를 줄였다. SELECTED의 LED 저항 R31.1과 시험점 TP33.1은 아직 미연결이다.
+- RX Kelvin의 되돌아가는 중복 가지를 없앴고, IO Kelvin 일부는 In3에서 In4 GND를 기준으로 배선했다. 8개 원격 감지 경로,16개 local SENSE/CT, regulator4개 Kelvin, U8 CT 및 기존 USB 구리를 검사했다.
+
+## 직접 확대해 확인한 발견 사항
+
+**커패시터·BGA 인출:** 같은 좌표의 native F/B 출력으로 새 CORE/IO 비아와 C42/C59/C64 연결을 확인했다. [수정 근거와 전후 그림](card-bga-power-rework.md). 이 부분 고정본에서 남아 있던 C42/C59 접지는 최신 통합본에서 연결했다.
+
+**Mini PCIe 수신선의 기준면:** 전원 경로 통합 이후 `HOST_RX_P` F.Cu에0.298529mm, `HOST_RX_N` B.Cu에0.393287mm의 중심선 공백이 생겼다. SLOT 비아를 `(116.1,117.75)`에서 `(116.3,117.75)`로 이동하고 J1.26은 기존 GND 비아 `(117.6,117.6)`에 연결해 두 공백을 없앴다. native F.Cu·In1.Cu 전후 확대를 직접 보았으며, 전체 HS 구리121개는 exact 보존했다. [전후 비교](data/card-rx-reference/comparison.json), [변경 기하](data/card-rx-reference/delta.json), [독립 감사](data/card-rx-reference/audit.json).
+
+**FPGA 송신 시작점의 접지:** 인접 제어 비아들의 개구부가 폐곡선을 만들어 `(109.4,106.4)` 접지 비아와 U1.W4 아래 접지가 고립됐다. JTAG_TDO 비아를 `(109.78,105.99)`→`(109.49,105.73)`으로 옮기고 U1.V4에서 F.Cu .125mm·.411096mm 인출선을 연결했다. 실제 In1 확대 전후에서 접지 복구를 직접 확인했다. 해당 비아의 In1/In4 접촉은 각각0→.084771553mm², `FPGA_TX_P` 중심선 공백은.015685425→0mm다. [전후 그림](data/card-tdo-reference/after-ground.png), [변경 기하](data/card-tdo-reference/delta.json), [독립 감사](data/card-tdo-reference/audit.json).
+
+기준면 공백 검사는 기존 각 신호 비아 반경.55mm와 MiniCard 접점 launch `y≥118.05mm`만 제외한다. 전원 비아 주변을 새로 제외하거나 규칙을 완화하지 않았다. **중심선 공백0은 차동 임피던스·반사·EMI 적합 보장이 아니다.** native 층 그림의 녹색에는 신호 비아 환형 구리도 있으므로 색만으로 GND 연결을 판정하지 않았다.
+
+## 남은 전기·제조 조건
+
+현재 R114 **60.4kΩ**는 최소 슬롯 전압에서의 입력 저항·부하 모델과 맞지 않는다. 56.2/57.6kΩ의 조건별 유지·복귀, AUX dropout, CORE 부하와 U33 대안을 함께 계산 중이다. 0.7A 입력 한도와 CORE0.9A 기존 프로파일도 일관성이 확인되지 않았다. PCB 기하 검사가 통과했다는 이유로 기존 값을 제작 확정하지 않는다. 접촉 저항·귀환 GND·ripple·공정 최소 동박은 미할당 예산이다.
+
+U32 VOS–SW 구리 간격.275mm는 프로젝트의 검토 트리거다. 제조사 pass/fail 숫자가 아니며 핀 인출의 불가피한 간격과 더 긴 외부 경로를 구별해 본다. 카드 제작 견적은 PCBWay지만 CAD는 기존 JLC 적층 기준이므로 실제 유전체·내층 동박·0.9–1.1mm 완성 두께와 임피던스 계산을 다시 확정해야 한다.
+
+전원·GND·고속 고정 경로 이후 남은 일반 연결을 새 DSN으로 자동배선하며, 이전98f 후보의 SES를 재사용하지 않는다. 자동배선 후 실제 pad/copper 보존, refill, 전체 연결 및 모든 심각도의 DRC를 다시 검사한다. **1차 전체 배선이 끝나면 [직접 검토 절차](routing-review-process.md)에 따라 전체 KiCad 층·재읽은 Gerber·드릴·3D·실크를 확인하고 수정 전후를 추가한다.** 위의 부분 검토가 이를 대신하지 않는다.
+
+## 재생성
+
+저장소 루트에서 KiCad Python과 Shapely를 사용해 `scripts/audit_card_routing_candidate.py <PCB> <출력 JSON> <native DRC JSON>`을 실행한다. 기본 대조 대상은 원래 회로도와 연결된 배치 PCB이며 검토 입력은 [card-routing-audit-inputs.json](data/card-routing-audit-inputs.json)이다. PCB 파일을 쓰지 않으며 KiCad 연결 갱신에 따른 net 변경이 있으면 실패한다.
+
+`scripts/build_routing_review.py --export`는 [고정본 기록](data/card-routing-current.json)의 PCB·감사 SHA를 대조한 뒤6개 native 구리층을 내보내고 화면을 만든다. 새 후보로 바꿀 때는 검사와 기록을 먼저 갱신한다. 최종 전체 CAM 검사는 [기존 제조 출력 절차](review-guide.md#재생성)를 따른다.

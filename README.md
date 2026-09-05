@@ -4,9 +4,9 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** 카드는 17장 회로도, 299개 부품과 8개 구리 net-tie, 1,273개 번호 있는 패드를 포함하며 배선 작업이 진행 중입니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
 
-**[통합 설계 검토 화면](review/index.html)**, [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 변동 중인 배선 수치는 [최종 CAM 감사 JSON](review/data/fabrication.json)을 기준으로 읽습니다.
+**[통합 설계 검토 화면](review/index.html)**, [현재 배선 후보·수정 전후](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 기본 PCB의 CAM 수치는 [제조 출력 감사](review/data/fabrication.json), 진행 중인 후보 수치는 [별도 배선 기록](docs/data/card-routing-current.json)을 기준으로 읽습니다.
 
-카드 기본 KiCad PCB와 통합 화면의 제조 출력은 현재 배치본에 대응합니다. 별도 일반 배선 후보는 2026-09-06 기준 1,280 tracks / 308 vias / **미연결 216개**이며 아직 기본 PCB에 반영하지 않았습니다. [후보 검사 결과](docs/data/card-routing-20260906.json)와 [1차 배선 후 직접 검토 절차](docs/routing-review-process.md)를 함께 확인합니다. 이 후보는 제작용 완성본이 아닙니다.
+카드 기본 KiCad PCB와 통합 화면의 제조 출력은 현재 배치본에 대응합니다. 2026-09-06 전원·접지 통합 [배선 후보](hardware/x61_accel/x61_accel-routing-review.kicad_pcb)는 1,367 tracks / 368 vias / **미연결 223개**, DRC 오류0·dangling 경고77입니다. GND340개, FPGA 전원·접지136개 인출과 VIN 공급망을 검토하고 고속 신호 아래의 기준면 공백을 수정했습니다. [현재 후보의 검토 기록](docs/card-routing-current.md)과 [1차 배선 후 직접 검토 절차](docs/routing-review-process.md)를 확인합니다. 기존 미연결216개의 일반 배선 시험은 [이전 후보](docs/data/card-routing-20260906.json)이며, 우선 전원 배선 후 새로 진행하는 일반 배선과 단계가 다릅니다. 어느 후보도 제작용 완성본이 아닙니다.
 
 ## 현재 구현
 
@@ -38,7 +38,7 @@ KiCad 9에서 [가속카드 프로젝트](hardware/x61_accel/x61_accel.kicad_pro
 
 ## 검증과 남은 범위
 
-카드의 공급업체 기준은 [JLC06101H-3313, 6층 nominal 1.0 mm](hardware/x61_accel/jlc-primary-sources/card-stackup-selected.json), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)입니다. 이 기준과 계산값은 최종 제조사의 공정·쿠폰 승인과 구분합니다.
+카드의 CAD 계산 기준은 [JLC06101H-3313, 6층 nominal 1.0 mm](hardware/x61_accel/jlc-primary-sources/card-stackup-selected.json), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)입니다. 카드 견적은 PCBWay로 선정했으며 실제 적층·내층 동박·완성 두께를 합의한 뒤 임피던스·전압 강하를 재계산해야 합니다. 기존 JLC 계산값은 PCBWay 제작 승인값이 아닙니다.
 
 카드 배선 완료 및 최종 DRC/CAM 갱신, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 

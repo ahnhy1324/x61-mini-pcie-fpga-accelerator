@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-09-06T00:09:11+09:00",
+  "generatedAt": "2026-09-06T02:52:37+09:00",
   "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
   "draft": false,
   "kicadVersion": "9.0.7",
@@ -4071,11 +4071,11 @@
           "path": "card-REVIEW_ONLY-gerber-drill.zip",
           "kind": "검토용 CAM ZIP",
           "label": "card-REVIEW_ONLY-gerber-drill.zip",
-          "sha256": "328c9dacc8f52a1234102b2d82ae42494534f29f481e3b85df6f361c7004fe25",
+          "sha256": "ce3d63b92324f47de785e236586833d063f906dda1a05ab6c12920c290104f36",
           "bytes": 98493
         }
       ],
-      "stackNote": "JLC06101H-3313 / 6층. 명목 완성 1.03 mm ±10%: Mini Card에 필요한 0.9–1.1 mm 보증을 별도 요청해야 합니다. 외층 100Ω: 폭 0.125 / 간격 0.200 mm, USB 90Ω: 0.143 / 0.150 mm. 제조사 계산 원본을 보관했습니다.",
+      "stackNote": "CAD 계산 기준은 JLC06101H-3313 / 6층입니다. 카드 견적 업체는 PCBWay이며 실제 유전체·내층 동박·0.9–1.1 mm 완성 두께는 아직 합의 전입니다. 기존 기준의 외층 100Ω 폭 0.125 / 간격 0.200 mm, USB 90Ω 폭 0.143 / 간격 0.150 mm는 PCBWay 적층 확정 후 다시 계산해야 합니다.",
       "assemblyNote": "FPGA는 동일 caBGA381 패키지 라이브러리, J3는 공식 Hirose 모델입니다. DNP R1/R2는 조립 3D에서 제외합니다. 새 IC별 모델 확보 상태와 X61 섀시 간섭 검토는 아래 목록에서 확인할 수 있습니다.",
       "downloadNote": "REVIEW_ONLY 출력입니다. 미배선이 남아 있습니다. 제작 승인 전 검토 데이터입니다.",
       "routingStatus": "배선 진행 · 제작 보류",
@@ -4115,6 +4115,10 @@
         {
           "label": "배선 방식과 1차 배선 후 직접 검토",
           "path": "../docs/routing-review-process.md"
+        },
+        {
+          "label": "진행 중인 배선 후보와 수정 전후",
+          "path": "routing.html"
         }
       ],
       "overview3d": "assets/3d/card-oblique.png",
@@ -5567,7 +5571,7 @@
           "path": "bench-REVIEW_ONLY-gerber-drill.zip",
           "kind": "검토용 CAM ZIP",
           "label": "bench-REVIEW_ONLY-gerber-drill.zip",
-          "sha256": "4d4e78c5c8d9dce3086c511e8975ac253e417672c846e22d1b39022386e61add",
+          "sha256": "ef0623f684aca45751bd0302311d472eee01b2452f0e723bb59834216580db88",
           "bytes": 202023
         }
       ],
@@ -5643,7 +5647,7 @@
     "schematicsSha256": "8e277d98b218ac327e76ce2a76d331e731d17ec03ba0eef1cb391a5130273dd3"
   },
   "assetCheck": {
-    "pathsChecked": 148,
+    "pathsChecked": 149,
     "missing": []
   }
 }

@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-06",
+  "status": "PARTIAL_ROUTING_NOT_FOR_FABRICATION",
+  "pcb": "hardware/x61_accel/x61_accel-routing-review.kicad_pcb",
+  "pcb_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+  "audit": "docs/data/card-routing-current-audit.json",
+  "environment_audit": "docs/data/card-routing-current-environment.json",
+  "counts": {
+    "unconnected": 223,
+    "tracks": 1367,
+    "vias": 368
+  },
+  "drc_errors": 0,
+  "drc_warnings": 77,
+  "board_bounds_mm": [
+    100.0,
+    70.0,
+    130.0,
+    120.95
+  ],
+  "kicad_cli": "C:/Program Files/KiCad/9.0/bin/kicad-cli.exe",
+  "checks": [
+    [
+      "번호 있는 패드의 net 대조",
+      "1,273개 실제 패드 객체 · 오류 0"
+    ],
+    [
+      "접지 연결",
+      "GND 340/340개가 공통 In1/In4 접지면에 연결"
+    ],
+    [
+      "FPGA 전원·접지",
+      "U1 136개 핀의 같은 net 비아 인출 확인. CORE/IO는 regulator가 연결된 실제 전원면에 접속"
+    ],
+    [
+      "전원 입력 간선",
+      "SLOT 9/9, VIN_PROTECTED 30/30 연결. SELECTED 7/9이며 R31.1·TP33.1은 미완료"
+    ],
+    [
+      "고속 신호 기준면",
+      "PCIe·클록 10개 net의 기존 launch 허용구역 밖 중심선 공백 0. 전자기장·eye 검증은 아님"
+    ],
+    [
+      "보호된 감시·USB 경로",
+      "8개 원격 Kelvin, 16개 local SENSE/CT, regulator 4개 Kelvin, U8 CT, USB 연결 검사 통과"
+    ],
+    [
+      "Native DRC",
+      "오류 0 · via_dangling 경고 77 · 미연결 223"
+    ],
+    [
+      "전체 직접 검토",
+      "부분 확대 검토만 진행. 1차 전체 배선 후 KiCad 각 층·재읽은 거버·드릴·3D 대조는 미완료"
+    ]
+  ],
+  "open_items": [
+    "일반 배선이 아직 끝나지 않았습니다. 새 자동배선 실행 결과는 고정 구리 보존·native 연결·DRC·기준면을 다시 검사한 뒤 반영합니다.",
+    "현재 R114 60.4 kΩ의 입력 저전압 임계값과 0.7 A 입력/CORE 0.9 A 부하 가정은 최소 슬롯 전압의 전압 강하 예산과 맞지 않습니다. 임계값·부하·AUX dropout 여유를 함께 재설계 중입니다.",
+    "U32 VOS–SW 구리 간격 0.275 mm는 프로젝트 검토 트리거에 해당합니다. 부품 핀의 불가피한 인출과 외부 감시 경로를 구별해 확대 검토해야 합니다.",
+    "카드 제작 견적은 PCBWay 기준이지만 CAD 적층·임피던스 계산은 JLC 기준입니다. 실제 유전체·내층 동박·완성 두께를 확정한 뒤 폭·간격과 전압 강하를 다시 계산해야 합니다.",
+    "조립 후 리플·부하 전이·기동 파형, X61 내부 온도, PCIe/USB 링크와 EMI·ESD 시험이 남아 있습니다."
+  ],
+  "cases": [
+    {
+      "title": "BGA CORE·IO 인출과 커패시터 재배치 · front",
+      "finding": "L8 CORE와 L6/L7 IO 전원 볼의 인출 공간이 부족했습니다.",
+      "change": "C42/C59를 교환하고 C64를 회전했습니다. CORE/AUX Kelvin의 짧은 감시 구간은 100 µm로 조정해 새 전원 비아의 공간을 확보했습니다.",
+      "scope": "부분 검토 좌표 x108.5–115.5 / y98.3–103.0 mm. 이 당시 C42/C59 GND 미연결은 최신 통합본에서 해결했습니다.",
+      "view": "F.Cu · 전원 볼 인출 · 위에서 본 좌표",
+      "before_sha256": "a7954e3999997e3923dddedcadea44f6f1d20b8116a75a45c883a8b11d8c8aa9",
+      "after_sha256": "cc2fa51815b448a5d5b805e3ad20b951ed5655551f92bca820fa62ba28f69185",
+      "images": {
+        "before": "docs/data/card-bga-rework/before-front.png",
+        "after": "docs/data/card-bga-rework/after-front.png"
+      },
+      "evidence": [
+        "docs/card-bga-power-rework.md",
+        "docs/data/card-bga-rework/independent-audit.json"
+      ]
+    },
+    {
+      "title": "BGA CORE·IO 인출과 커패시터 재배치 · back",
+      "finding": "L8 CORE와 L6/L7 IO 전원 볼의 인출 공간이 부족했습니다.",
+      "change": "C42/C59를 교환하고 C64를 회전했습니다. CORE/AUX Kelvin의 짧은 감시 구간은 100 µm로 조정해 새 전원 비아의 공간을 확보했습니다.",
+      "scope": "부분 검토 좌표 x108.5–115.5 / y98.3–103.0 mm. 이 당시 C42/C59 GND 미연결은 최신 통합본에서 해결했습니다.",
+      "view": "B.Cu · 바이패스 재배치 · 위에서 본 좌표",
+      "before_sha256": "a7954e3999997e3923dddedcadea44f6f1d20b8116a75a45c883a8b11d8c8aa9",
+      "after_sha256": "cc2fa51815b448a5d5b805e3ad20b951ed5655551f92bca820fa62ba28f69185",
+      "images": {
+        "before": "docs/data/card-bga-rework/before-back.png",
+        "after": "docs/data/card-bga-rework/after-back.png"
+      },
+      "evidence": [
+        "docs/card-bga-power-rework.md",
+        "docs/data/card-bga-rework/independent-audit.json"
+      ]
+    },
+    {
+      "title": "Mini PCIe 수신선 아래 접지면 공백 복구",
+      "finding": "전원 입력 배선을 합친 뒤 HOST_RX_P F.Cu 0.298529 mm, HOST_RX_N B.Cu 0.393287 mm의 중심선이 접지면 밖에 놓였습니다.",
+      "change": "SLOT 비아를 x116.1→116.3 mm로 옮기고 J1.26 GND는 기존 (117.6,117.6) 비아로 연결했습니다. 수신선 자체의 경로는 유지하면서 두 공백이 0으로 줄었습니다.",
+      "scope": "부분 검토 좌표 x114.4–118.6 / y116.2–119.6 mm. 각 신호 자체 비아 반경0.55 mm와 y≥118.05 edge launch만 기존대로 제외했습니다.",
+      "view": "In1.Cu · 녹색은 해당 층의 구리, 흰색은 개구부/구리 없음",
+      "before_sha256": "7586dd12bdfd50e7f2cec94844c46e4fa4c448d20a9c483872bfbb86b5b8f4af",
+      "after_sha256": "8fa64136d712874b60d7b1acb376a70f2b5c4f0cf52550c2bb47dc1693c12f63",
+      "images": {
+        "before": "docs/data/card-rx-reference/before-ground.png",
+        "after": "docs/data/card-rx-reference/after-ground.png"
+      },
+      "evidence": [
+        "docs/data/card-rx-reference/comparison.json",
+        "docs/data/card-rx-reference/delta.json",
+        "docs/data/card-rx-reference/audit.json"
+      ]
+    },
+    {
+      "title": "FPGA 송신 시작점의 고립된 접지면 복구",
+      "finding": "인접 제어 비아의 개구부가 고리를 만들어 FPGA_TX_P 아래의 접지면과 기존 접지 스티칭 비아가 고립되었습니다.",
+      "change": "JTAG_TDO 비아를 (109.78,105.99)→(109.49,105.73) mm로 이동해 고리를 열었습니다. 스티칭 비아의 접지면 접촉이 복구되고 FPGA_TX_P 중심선의 기존 0.015685 mm 공백도 사라졌습니다.",
+      "scope": "부분 검토 좌표 x108.4–111.1 / y104.8–107.2 mm. FPGA 송신선·CFG0의 구리는 그대로입니다. 그림은 정밀 길이 계측을 대신하지 않습니다.",
+      "view": "In1.Cu · 신호 비아의 환형 구리도 녹색이므로 전체 녹색을 GND로 해석하지 않습니다.",
+      "before_sha256": "8fa64136d712874b60d7b1acb376a70f2b5c4f0cf52550c2bb47dc1693c12f63",
+      "after_sha256": "14326524f0b279304f06aac3286eff83b76309204fecf2c9110affde534cacf5",
+      "images": {
+        "before": "docs/data/card-tdo-reference/before-ground.png",
+        "after": "docs/data/card-tdo-reference/after-ground.png"
+      },
+      "evidence": [
+        "docs/data/card-tdo-reference/delta.json",
+        "docs/data/card-tdo-reference/audit.json"
+      ]
+    }
+  ],
+  "native_working_source_sha256_before_line_ending_normalization": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+  "canonicalization": "CRLF to LF only, per .gitattributes; no parsed KiCad object changes"
+}
