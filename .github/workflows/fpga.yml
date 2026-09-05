@@ -1,0 +1,27 @@
+name: FPGA backend verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulate-and-synthesize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r fpga/requirements.txt
+      - name: Simulate BAR backend against zlib
+        run: python -m pytest fpga/tests -q
+      - name: Export RTL
+        run: python -m fpga.build
+      - name: Map backend to ECP5 (no endpoint or timing sign-off)
+        run: >-
+          yowasp-yosys -Q -p
+          'read_rtlil build/fpga/x61_accel.il;
+          synth_ecp5 -top x61_accel -json build/fpga/x61_accel_ecp5.json;
+          check -assert; stat'

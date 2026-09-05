@@ -11,19 +11,23 @@
 | S4 | [ECP5 Hardware Checklist, FPGA-TN-02038-2.1](https://www.latticesemi.com/view_document?document_id=50482) | 원문 열람. 전원/구성/PCB 검토의 기준. §4 전원 순서, §5 전력 추정, §15/16 layout/checklist |
 | S5 | [PCIe Soft IP Ease of Use, FPGA-TN-02045-1.2](https://www.latticesemi.com/view_document?document_id=51965) | 원문 열람. §2/3 도구 및 IP 라이선스 조건, Gen1 ECP5 지원. 현재 도구 조합은 별도 확인 |
 | S6 | [LFE5UM SERDES reset workaround, FPGA-PB-02001](https://www.latticesemi.com/view_document?document_id=53318) | 제조사 공지 원문 접근 확인. 구현 전 전체 workaround와 적용 대상 확인 필요 |
-| S7 | [PCI-SIG specifications](https://pcisig.com/specifications) | Mini Card Electromechanical Specification 항목 확인. 규격 전문 미확보; 기구·전기 규격 확정 근거로 아직 부족 |
+| S7 | [PCI-SIG specifications](https://pcisig.com/specifications) | 최신 규격 목록. A1에서는 별도 S13의 Rev1.2 원문을 확보 |
 | S8 | [Coral Mini PCIe datasheet](https://coral.ai/static/files/Coral-Mini-PCIe-datasheet.pdf) | 공식 PDF 검색 색인의 핀 명칭 교차 확인용. 타사 카드이며 X61 공급 능력의 근거 아님 |
 | S9 | [Lattice ECP5 PCI Express Development Kit](https://www.latticesemi.com/ecp5pciekit) | 제조사 예제 보드 조사. Mini PCIe/X61 호환성 보증 아님 |
 | S10 | [KiCad symbols](https://gitlab.com/kicad/libraries/kicad-symbols) | 로컬 KiCad 9.0.7 Connector 심볼 사용. 별도 THIRD_PARTY.md 참조 |
+| S11 | [ECP5 Family Datasheet 3.4](https://www.latticesemi.com/view_document?document_id=50461) | A1 원문 확보. Table3.2 전압 범위 및 주문코드 확인 |
+| S12 | [ECP5UM-25 Pinout](https://www.latticesemi.com/view_document?document_id=50490) | CSV 직접 확보. 381볼과 KiCad 패드 번호 대조 |
+| S13 | [PCI-SIG Mini Card CEM Rev1.2, TI 게시본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf) | A1 원문·기구도면 이미지·Table3-6/3-9 확인. X61 host fit은 별도 검증 |
+| S14 | [Amaranth 0.5.8 Memory](https://amaranth-lang.org/docs/amaranth/v0.5.8/stdlib/memory.html), [Simulator](https://amaranth-lang.org/docs/amaranth/v0.5.8/simulator.html) | 구현·시뮬레이터 API 확인 |
 
 S4 구버전 검색 결과 URL은 실패했지만 제품 페이지의 `view_document?document_id=50482` 링크로 최신 문서를 읽었습니다. 다른 실패 링크는 검증 완료로 표시하지 않았습니다.
 
 ## 반드시 추가 확보할 자료
 
 1. 사용자 X61 정확한 machine type, BIOS, 메인보드 FRU 및 슬롯 연결 증거.
-2. 선택 FPGA의 최신 Family Data Sheet, 해당 package pinout, SERDES/PCS 및 sysCONFIG 가이드. S3의 공식 문서 목록에서 확보.
+2. SERDES/PCS 및 sysCONFIG 가이드의 실제 연결/제약 검토. Family Data Sheet와 package pinout은 A1에서 확보.
 3. 사용 endpoint IP user guide, 지원 버전, 라이선스, 생성 예제 및 제약 파일.
-4. 실제 Mini Card 규격 도면과 X61 소켓 drawing, 핀 전류 정격 및 호스트 rail 공급능력.
+4. X61 소켓 drawing, 핀 전류 정격 및 호스트 rail 공급능력. Mini Card Rev1.2 규격 도면은 A1에서 확보.
 5. regulator/flash/clock 부품 데이터시트와 조립업체 stackup/설계 규칙.
 
 일반적인 Gen1 상한 계산은 설계문서의 산식이며 실기기 성능 자료가 아닙니다. BIOS whitelist 및 WWAN PCIe 배선은 조사만으로 확정하지 않았습니다.

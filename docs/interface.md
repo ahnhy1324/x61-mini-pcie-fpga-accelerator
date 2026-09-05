@@ -1,8 +1,8 @@
 # Mini PCIe 인터페이스 초안
 
-현재 J1은 KiCad `Connector:Bus_PCI_Express_Mini` 심볼을 사용합니다. **소켓 footprint를 카드의 금도금 접점으로 사용하면 안 됩니다.** 설치 라이브러리의 `BUS_PCI_Express_Mini*` footprint는 소켓 형상임을 확인했으므로 J1 footprint를 비워 두었습니다.
+현재 J1은 KiCad `Connector:Bus_PCI_Express_Mini` 심볼을 사용합니다. 설치 라이브러리의 `BUS_PCI_Express_Mini*`는 소켓이므로 A1에서 규격 도면 기반 전용 `x61:Mini_PCIe_Full_CardEdge_A1` footprint를 만들고 연결했습니다. [기구 검토](a1-design-review.md)를 참고합니다.
 
-아래 번호는 심볼 및 공개 카드 자료[S8]의 핀 이름을 교차 확인한 설계 입력입니다. 규격 원문과 실물 접점 면/번호를 검증하기 전 제조용 매핑으로 승인하지 않습니다. PET/PER는 호스트 기준 이름입니다.
+아래 번호는 심볼 및 규격 Rev1.2 Table 3-6[S13]의 핀 이름을 대조한 설계 입력입니다. 실물 소켓/장착 방향 확인 전 제조용 매핑으로 승인하지 않습니다. PET/PER는 호스트 기준 이름입니다.
 
 | 핀 | 표준 신호 | 이 프로젝트의 net | 카드에서의 방향 |
 |---|---|---|---|
@@ -26,4 +26,4 @@
 4. 전원/접지 모든 접점과 금도금 형상을 확인.
 5. FPGA bank 전압, clock 입력 규격, PERST/CLKREQ의 전원 차단 상태 검토.
 
-정식 52핀 검토표는 생성 스크립트가 만든 `hardware/x61_accel/pin-map.csv`에 있습니다.
+52핀 검토표는 `hardware/x61_accel/pin-map.csv`에 있습니다. MP 행은 KiCad 심볼의 추가 기계 핀이며 52개 전기접점에 포함되지 않습니다. PCB의 2개 NPTH는 번호 없는 기계 홀입니다.
