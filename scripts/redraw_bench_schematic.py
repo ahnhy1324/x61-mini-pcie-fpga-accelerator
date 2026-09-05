@@ -14,6 +14,7 @@ stamp=CAD/'generated-sha256.json';hashes=json.loads(stamp.read_text())
 def uid(k):return str(uuid.uuid5(uuid.NAMESPACE_URL,'bench-schematic-b1/'+k))
 def snap(x):return round(round(x/1.27)*1.27,4)
 def save(name,text):
+    if isinstance(text,str) and name.endswith('.kicad_sch'):text=re.sub(r'(?m)[ \t]+$','',text)
     data=text.encode() if isinstance(text,str) else text;p=CAD/name
     if p.exists():
         current=p.read_bytes();lf=current.replace(b'\r\n',b'\n')
