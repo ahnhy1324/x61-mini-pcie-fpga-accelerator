@@ -92,6 +92,7 @@ def box(name, pins, footprint):
     symbols[key] = '\n'.join(s)
     return key
 
+LED = stock('Device', 'LED')
 RES = stock('Device', 'R')
 CAP = stock('Device', 'C')
 IND = stock('Device', 'L')
@@ -115,6 +116,8 @@ SWITCH = box('TPS2553DBVR', [('1','IN','power_in'),('2','GND','power_in'),('3','
 SUPERVISOR = box('TPS3808G18DBVR', [('1','RESET_N','open_collector'),('2','GND','power_in'),('3','MR_N','input'),('4','CT','passive'),('5','SENSE','input'),('6','VDD','power_in')], 'Package_TO_SOT_SMD:SOT-23-6')
 BUFFER = box('SN74LVC1G07DBVR', [('1','NC','no_connect'),('2','A','input'),('3','GND','power_in'),('4','Y','open_collector'),('5','VCC','power_in')], 'Package_TO_SOT_SMD:SOT-23-5')
 FLASH = box('W25Q32JWZPIQ', [('1','CS_N','input'),('2','IO1_DO','bidirectional'),('3','IO2_WP_N','bidirectional'),('4','GND','power_in'),('5','IO0_DI','bidirectional'),('6','CLK','input'),('7','IO3_HOLD_N','bidirectional'),('8','VCC','power_in'),('9','EP','power_in')], 'Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm')
+LEDBUF = box('SN74LVC2G06DCKR', [('1','1A','input'),('2','GND','power_in'),('3','2A','input'),('4','2Y','open_collector'),('5','VCC','power_in'),('6','1Y','open_collector')], 'Package_TO_SOT_SMD:SOT-363_SC-70-6')
+SCHMITT = box('SN74LVC2G17DCKR', [('1','1A','input'),('2','GND','power_in'),('3','2A','input'),('4','2Y','output'),('5','VCC','power_in'),('6','1Y','output')], 'Package_TO_SOT_SMD:SOT-363_SC-70-6')
 JTAG = box('JTAG_1V8_POGO', [(str(i), n, 'passive') for i,n in enumerate(['VTREF','GND','TCK','TMS','TDI','TDO'],1)], 'x61:JTAG_Pogo_2x03_P1.27_A2')
 FPGA_NAME = 'LFE5UM-25F-8BG381C'
 FPGA = 'x61_hw:' + FPGA_NAME
@@ -217,6 +220,7 @@ filters=page('filters','Analog filters and bank bulk capacitors')
 decap=page('decoupling','Per-ball FPGA decoupling')
 io=page('unused_io','Unused FPGA IO banks')
 io2=page('unused_io_2','Unused IO and reserved balls')
+debug=page('debug','Hardware status LEDs - no FPGA application required')
 for pg in pages:
     note(pg,'A2 HARDWARE REVIEW - NOT FOR FABRICATION',20,17,2)
     note(pg,pages[pg]['title'],20,24,1.5)
@@ -337,6 +341,21 @@ for i,net in enumerate(['PROGRAM_N','INIT_N','DONE','PG_IO','PG_CORE_AUX','INPUT
 parts['TP1']['place']=(106.5,73,0,'B')
 parts['TP6']['place']=(122,74,0,'B')
 
+# Buffered status indication: never draw LED current from DONE or PG pull-ups.
+add(debug,SCHMITT,'U10',{'1':'DONE','2':'GND','3':'PG_CORE_AUX','4':'PG_BUF','5':'IO_1V8','6':'DONE_BUF'},75,55,place=(104,88.5,0,'F'),purpose='Schmitt inputs for slow open-drain PG/DONE edges')
+passive(debug,'C','100n 10V X7R','IO_1V8','GND',135,75,(101.5,88.5,90,'F'),'U10 local bypass')
+add(debug,LEDBUF,'U9',{'1':'DONE_BUF','2':'GND','3':'PG_BUF','4':'LED_PG_K','5':'IO_1V8','6':'LED_DONE_K'},210,55,place=(110,88.5,0,'F'),purpose='1.8V inputs, open-drain LED sinks, Ioff protection')
+passive(debug,'C','100n 10V X7R','IO_1V8','GND',280,75,(112.5,88.5,90,'F'),'U9 local bypass')
+for i,(name,src,cathode,bx) in enumerate([('PWR','SLOT_3V3','GND',108),('PG','VIN_PROTECTED','LED_PG_K',111),('DONE','VIN_PROTECTED','LED_DONE_K',119)],1):
+    sx=70+(i-1)*120
+    passive(debug,'R','1k 1%',src,'LED_'+name+'_A',sx,135,(bx,74.5,90,'F'),'LED current limit; low-current red LED engineering candidate')
+    add(debug,LED,'D'+str(i),{'1':cathode,'2':'LED_'+name+'_A'},sx,180,value='RED_0603_LOW_CURRENT',fp='LED_SMD:LED_0603_1608Metric',place=(bx,71.5,0,'F'),purpose=name+' hardware indicator; final LED MPN/brightness review')
+    note(debug,name+': '+('slot input present' if i==1 else 'core/aux PG released (IO enabled)' if i==2 else 'DONE released; NOT PCIe link status'),sx-35,205)
+note(debug,'U10 Schmitt + U9 isolate open-drain DONE/PG pull-ups from LED current. LEDs use 3.3V, logic uses 1.8V.',20,235)
+note(debug,'PWR/PG are independent of FPGA configuration. DONE is not proof of working PCIe or user logic.',20,243)
+note(debug,'J2: 1 VTREF (sense only), 2 GND, 3 TCK, 4 TMS, 5 TDI, 6 TDO. One 1.8V programmer at a time.',20,251)
+note(debug,'NC crosses are in unused_io/unused_io_2 and local sheets; see nc-audit.csv for every intentionally open pin.',20,259)
+
 # Hierarchy references; global labels intentionally connect between pages.
 for i,(name,p) in enumerate((k,v) for k,v in pages.items() if k!='x61_accel'):
     x=20+(i%3)*39; y=195+(i//3)*23
@@ -368,6 +387,20 @@ with (BUILD/'bom.csv').open('w',newline='',encoding='utf-8') as f:
     for p in parts.values():
         if not p['ref'].startswith('#'): w.writerow([p['ref'],p['value'],p['footprint'],p['purpose'],'ENGINEERING_REVIEW_NOT_RELEASED'])
 save('bom-a2.csv',(BUILD/'bom.csv').read_bytes())
+with (BUILD/'nc.csv').open('w',newline='',encoding='utf-8') as f:
+    w=csv.writer(f); w.writerow(['Reference','Pin','Function','Sheet','Reason'])
+    for p in parts.values():
+        for pin,net in p['pins'].items():
+            if net is not None: continue
+            row=next((r for r in rows if p['ref']=='U1' and r['ball']==pin),None)
+            fn=row['function'] if row else 'See symbol'
+            reason='Unused IO / dedicated pin, intentionally open'
+            if fn in ('NC','RESERVED'): reason='Vendor NC / reserved: leave open'
+            if p['ref']=='U1' and pin=='T9': reason='Unused SERDES RX channel supply: leave open per checklist'
+            if p['ref']=='U8' and pin=='4': reason='CT open selects nominal 20ms reset delay'
+            if p['ref']=='J1': reason='Unused Mini Card function'
+            w.writerow([p['ref'],pin,fn,p['path'],reason])
+save('nc-audit.csv',(BUILD/'nc.csv').read_bytes())
 project=json.loads(base_file('x61_accel.kicad_pro'))
 project['text_variables']['DESIGN_STATUS']='A2_HARDWARE_ROUTING_IN_PROGRESS'
 save('x61_accel.kicad_pro',json.dumps(project,indent=2)+'\n')

@@ -9,8 +9,11 @@
 - [x] BAR backend / RAM / CRC32 구현, 독립 기준 시뮬레이션 및 ECP5 합성
 - [x] 일반 X61 대상 확인; WWAN 추정 슬롯 및 SATA2 unlock BIOS라는 사용자 정보 기록
 - [x] 64비트 Linux 사용 확인
-- [x] A2 8장 회로도 및 142개 부품 배치, 742개 pad 연결 대조
+- [x] A2 9장 회로도 및 152개 부품 배치, 770개 pad 연결 대조
 - [x] 전원·플래시·JTAG·PCIe 회로 초안과 초기 SW/GND 배선, ERC 0 및 parity 0
+- [x] PWR/PG/DONE LED와 버퍼 배치, NC 252핀 목록 및 디버깅 절차
+- [x] 카드 분리 상태의 카드 내 USB-C 전원·JTAG 프로그래밍 구조 검토
+- [ ] USB-C 브리지·레벨 변환·전원 mux 상세 회로 및 PCB 통합
 - [ ] X61 machine type, BIOS 배포/버전, 커널, 목표 슬롯 PCIe 연결, 전원, 기구 실측 확보 — G1, 설계와 병행
 - [ ] FPGA MPN 및 PCIe IP 도구/라이선스 선정, 예제 빌드 — G2, 현재 소프트웨어 작업 보류
 - [ ] FPGA 심볼 전기적 속성·기능/전원 연결 검토, 카드 edge 제조 공차·host fit 검토

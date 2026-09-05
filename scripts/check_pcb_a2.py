@@ -11,7 +11,7 @@ xml=root/'build/x61_accel.xml'
 tree=ET.parse(xml)
 board=pcb.LoadBoard(str(cad/'x61_accel.kicad_pcb'))
 fps={f.GetReference():f for f in board.GetFootprints()}
-assert len(fps)==142
+assert len(fps)==152
 expected={}
 for net in tree.findall('.//nets/net'):
     for node in net.findall('node'):
@@ -48,6 +48,15 @@ assert net('U6','9')=='GND'
 assert fps['U6'].GetValue()=='W25Q32JWZPIQ'
 assert fps['U1'].GetLayer()==pcb.F_Cu and 1.76<=2.4
 assert fps['U6'].GetLayer()==pcb.B_Cu and 0.80<=1.35
+for pin,n in {'1':'DONE_BUF','2':'GND','3':'PG_BUF','4':'LED_PG_K','5':'IO_1V8','6':'LED_DONE_K'}.items():
+    assert net('U9',pin)==n
+for pin,n in {'1':'DONE','2':'GND','3':'PG_CORE_AUX','4':'PG_BUF','5':'IO_1V8','6':'DONE_BUF'}.items():
+    assert net('U10',pin)==n
+for ref,k in [('D1','GND'),('D2','LED_PG_K'),('D3','LED_DONE_K')]:
+    assert net(ref,'1')==k and net(ref,'2').startswith('LED_')
+nc_rows=list(csv.DictReader((cad/'nc-audit.csv').open()))
+for row in nc_rows:
+    assert net(row['Reference'],row['Pin']).startswith('unconnected-')
 planes=[z for z in board.Zones() if not z.GetIsRuleArea()]
 assert len(planes)==2 and all(z.GetNetname()=='GND' for z in planes)
 assert {z.GetLayer() for z in planes}=={pcb.In1_Cu,pcb.In4_Cu}

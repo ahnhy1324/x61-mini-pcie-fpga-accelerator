@@ -2967,6 +2967,184 @@
         "B"
       ],
       "purpose": "Bring-up measurement"
+    },
+    {
+      "ref": "U10",
+      "value": "SN74LVC2G17DCKR",
+      "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+      "pins": {
+        "1": "DONE",
+        "2": "GND",
+        "3": "PG_CORE_AUX",
+        "4": "PG_BUF",
+        "5": "IO_1V8",
+        "6": "DONE_BUF"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/205b323a-aef0-54ec-bf5f-01811715ef38",
+      "place": [
+        104,
+        88.5,
+        0,
+        "F"
+      ],
+      "purpose": "Schmitt inputs for slow open-drain PG/DONE edges"
+    },
+    {
+      "ref": "C84",
+      "value": "100n 10V X7R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "IO_1V8",
+        "2": "GND"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/46accb0c-4aa9-57f4-9077-8ac867474fef",
+      "place": [
+        101.5,
+        88.5,
+        90,
+        "F"
+      ],
+      "purpose": "U10 local bypass"
+    },
+    {
+      "ref": "U9",
+      "value": "SN74LVC2G06DCKR",
+      "footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+      "pins": {
+        "1": "DONE_BUF",
+        "2": "GND",
+        "3": "PG_BUF",
+        "4": "LED_PG_K",
+        "5": "IO_1V8",
+        "6": "LED_DONE_K"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/e1e166d8-2bdd-5331-82bf-354d972bdfe1",
+      "place": [
+        110,
+        88.5,
+        0,
+        "F"
+      ],
+      "purpose": "1.8V inputs, open-drain LED sinks, Ioff protection"
+    },
+    {
+      "ref": "C85",
+      "value": "100n 10V X7R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "pins": {
+        "1": "IO_1V8",
+        "2": "GND"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/62c61d78-bf5d-531b-be25-c018b95d73bd",
+      "place": [
+        112.5,
+        88.5,
+        90,
+        "F"
+      ],
+      "purpose": "U9 local bypass"
+    },
+    {
+      "ref": "R31",
+      "value": "1k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "SLOT_3V3",
+        "2": "LED_PWR_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/775a30e6-d52b-5ac9-b19c-c16726c52c43",
+      "place": [
+        108,
+        74.5,
+        90,
+        "F"
+      ],
+      "purpose": "LED current limit; low-current red LED engineering candidate"
+    },
+    {
+      "ref": "D1",
+      "value": "RED_0603_LOW_CURRENT",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "pins": {
+        "1": "GND",
+        "2": "LED_PWR_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/53962079-737e-5917-a362-e551ed41a9e4",
+      "place": [
+        108,
+        71.5,
+        0,
+        "F"
+      ],
+      "purpose": "PWR hardware indicator; final LED MPN/brightness review"
+    },
+    {
+      "ref": "R32",
+      "value": "1k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "VIN_PROTECTED",
+        "2": "LED_PG_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/57cc87f5-1079-5445-9bc6-6adb1f91c3ec",
+      "place": [
+        111,
+        74.5,
+        90,
+        "F"
+      ],
+      "purpose": "LED current limit; low-current red LED engineering candidate"
+    },
+    {
+      "ref": "D2",
+      "value": "RED_0603_LOW_CURRENT",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "pins": {
+        "1": "LED_PG_K",
+        "2": "LED_PG_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/cacfcf7f-2a8a-5cf7-aebd-2d0d4898376e",
+      "place": [
+        111,
+        71.5,
+        0,
+        "F"
+      ],
+      "purpose": "PG hardware indicator; final LED MPN/brightness review"
+    },
+    {
+      "ref": "R33",
+      "value": "1k 1%",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "VIN_PROTECTED",
+        "2": "LED_DONE_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/55a93751-b292-5a80-a999-1e2177cf898b",
+      "place": [
+        119,
+        74.5,
+        90,
+        "F"
+      ],
+      "purpose": "LED current limit; low-current red LED engineering candidate"
+    },
+    {
+      "ref": "D3",
+      "value": "RED_0603_LOW_CURRENT",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "pins": {
+        "1": "LED_DONE_K",
+        "2": "LED_DONE_A"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff/338cfaaf-7ed6-5421-939c-94002d5fa16d",
+      "place": [
+        119,
+        71.5,
+        0,
+        "F"
+      ],
+      "purpose": "DONE hardware indicator; final LED MPN/brightness review"
     }
   ]
 }

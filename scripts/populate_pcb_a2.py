@@ -90,6 +90,9 @@ for layer in (pcb.In1_Cu,pcb.In4_Cu):
     outline=zone.Outline(); outline.NewOutline()
     for x,y in [(100.4,70.4),(129.6,70.4),(129.6,116.3),(100.4,116.3)]: outline.Append(pcb.FromMM(x),pcb.FromMM(y))
     b.Add(zone)
+for label,x,y in [('PWR',108,76.1),('PG',111,76.1),('DONE',119,76.1),('1',113.25,71.7)]:
+    label_text=pcb.PCB_TEXT(b); label_text.SetText(label); label_text.SetPosition(pos(x,y)); label_text.SetLayer(pcb.F_SilkS)
+    label_text.SetTextSize(pos(0.8,0.8)); label_text.SetTextThickness(pcb.FromMM(0.1)); b.Add(label_text)
 b.BuildConnectivity()
 pcb.ZONE_FILLER(b).Fill(b.Zones())
 title=b.GetTitleBlock(); title.SetRevision('A2'); title.SetTitle('X61 FPGA - hardware placement review')
