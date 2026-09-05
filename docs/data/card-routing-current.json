@@ -55,7 +55,7 @@
     ]
   ],
   "open_items": [
-    "자동배선이 끊은 CORE/IO 전원면은 신규 배선 9개 구간을 제거해 복구했습니다. 현재 미연결 150개이며 RX/TX·SERDES·USB 전원 일부와 일반 연결이 남아 있습니다. 삭제한 전원 가지의 재배선도 완료 항목에 포함하지 않습니다.",
+    "자동배선이 끊은 CORE/IO 전원면은 신규 배선 9개 구간을 제거해 복구했습니다. 현재 미연결 150개이며 RX/TX·SERDES·USB 전원 일부와 일반 연결이 남아 있습니다. 삭제한 전원 가지의 재배선도 완료 항목에 포함하지 않습니다. 추가 RX/TX 시험은 전원면 단절이 재발해 미채택했으며, 인접 저속 배선·팬아웃을 조정해 층 전환 공간을 확보해야 합니다.",
     "고정된 우선 배선본의 입력 전압 계산을 재현했습니다. 현재 R114 60.4 kΩ와 CORE 0.9 A 가정은 최저 슬롯 전압에서 유지 여유 −56.372 mV, 입력 0.726263 A로 기존 0.7 A 할당을 넘는 조건이 있습니다. 문서의 저항·부하 대안은 미적용이며, 새 배선의 전기적 동등성도 별도 확인해야 합니다.",
     "U32 VOS–SW 구리 간격 0.275 mm는 프로젝트 검토 트리거에 해당합니다. 부품 핀의 불가피한 인출과 외부 감시 경로를 구별해 확대 검토해야 합니다.",
     "카드 제작 견적은 PCBWay 기준이지만 CAD 적층·임피던스 계산은 JLC 기준입니다. 실제 유전체·내층 동박·완성 두께를 확정한 뒤 폭·간격과 전압 강하를 다시 계산해야 합니다.",
@@ -197,5 +197,15 @@
     "raw_pcb_sha256": "1bf672207e3c07e7ae5f9e0fa20821e13faa7a3e6e056130bf96ec0346b13e13",
     "canonical_LF_pcb_sha256": "6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799",
     "exact_CRLF_to_LF_only": true
+  },
+  "latest_local_supply_trial": {
+    "report": "docs/data/card-rx-tx-routing-trial.json",
+    "status": "REJECTED_POWER_PLANE_DISCONNECTION_NOT_FOR_FABRICATION_NO_APPROVED_DELTA",
+    "candidate_sha256": "23573a88685b18cec6695ba1d4f84981d2bcf3cd2aaa3ebf015f9d639bd0209f",
+    "counts": {
+      "unconnected": 149,
+      "tracks": 1778,
+      "vias": 376
+    }
   }
 }

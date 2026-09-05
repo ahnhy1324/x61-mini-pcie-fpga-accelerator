@@ -61,6 +61,7 @@ def build(export=False):
         receipt_path.write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf8')
     paths=[data['pcb'],data['audit'],data['environment_audit']]
     if data.get('latest_general_routing_trial'):paths.append(data['latest_general_routing_trial']['report'])
+    if data.get('latest_local_supply_trial'):paths.append(data['latest_local_supply_trial']['report'])
     if data.get('input_margin_review'):
         paths.extend([data['input_margin_review']['document'],data['input_margin_review']['data']])
     for case in data['cases']:

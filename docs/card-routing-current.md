@@ -41,6 +41,12 @@ CORE In2와 IO In3의 같은 좌표 native 확대 그림을 직접 확인해 절
 
 원본 수정본 SHA `1bf67220…b13e13`의 CRLF를 LF로만 변환한 것이 현재 SHA `6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799`이며 바이트 등가를 확인했다. 기존 Freerouting 실행 영수증과 고정 입력은 변경하지 않았다. 새 [공급원 검사기](../scripts/pcb_supply_connectivity.py)는 정상→절단→복구의 실제 3개 후보에서 CORE/IO **51/88→9/78→51/88**을 재현했다. [회귀 검증 기록](data/card-supply-connectivity-regression.json).
 
+## 남은 RX/TX 전원 배선의 추가 검토
+
+복구본에서 기존 구리2131개를 모두 고정한 채 RX/TX만 연결한 시험도 [미채택 기록](data/card-rx-tx-routing-trial.json)에 남겼다. RX5/5·TX7/7과 DRC 오류0을 달성했지만 CORE가51→19, IO가88→50패드로 분리됐다. 미연결149개인 이 시험본은 현재 검토 PCB에 반영하지 않았다.
+
+RX의 In2 `(125.2779,101.6658)→(125.2779,108.294)` 구간은 폭을0.18mm로 줄여도 CORE를 끊는다. TX는 각 선분을 따로 넣으면 통과하지만 연속 In3 경로가 IO 면을 나눈다. 따라서 짧은 선분별 검사와 미연결 총수만으로 배선을 승인하지 않는다. 다음 변경은 인접 저속 배선·팬아웃을 국소 조정해 층 전환 공간을 확보하는 범위다. 이번 유한 격자 탐색 실패가 가능한 모든 배선의 불가능을 증명하는 것은 아니다.
+
 ## 재생성
 
 저장소 루트에서 KiCad Python과 Shapely를 사용해 `scripts/audit_card_routing_candidate.py <PCB> <출력 JSON> <native DRC JSON>`을 실행한다. 기본 대조 대상은 원래 회로도와 연결된 배치 PCB이며 검토 입력은 [card-routing-audit-inputs.json](data/card-routing-audit-inputs.json)이다. PCB 파일을 쓰지 않으며 KiCad 연결 갱신에 따른 net 변경이 있으면 실패한다.

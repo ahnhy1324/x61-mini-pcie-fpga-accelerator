@@ -26,6 +26,7 @@ document.getElementById('source').append(el('span',data.date+' · '+data.pcb+' �
 for(const [label,path] of [['KiCad 배선 후보',data.pcb],['연결·규칙 감사',data.audit],['기준면·환경 감사',data.environment_audit]]){const a=el('a',label);a.href='../'+path;document.getElementById('downloads').append(a);}
 if(data.latest_general_routing_trial){const a=el('a','후속 자동배선 시험 · 미채택 사유');a.href='../'+data.latest_general_routing_trial.report;document.getElementById('downloads').append(a);}
 if(data.input_margin_review){const a=el('a','입력 전압·부하 여유 검토');a.href='../'+data.input_margin_review.document;document.getElementById('downloads').append(a);}
+if(data.latest_local_supply_trial){const a=el('a','RX/TX 추가 배선 · 미채택 사유');a.href='../'+data.latest_local_supply_trial.report;document.getElementById('downloads').append(a);}
 for(let i=0;i<2;i++){
  const v=el('article',undefined,'viewer'),bar=el('div',undefined,'bar'),sel=el('select'),zoom=el('select'),port=el('div',undefined,'viewport'),img=el('img');
  sel.setAttribute('aria-label',(i?'오른쪽':'왼쪽')+' 구리층');zoom.setAttribute('aria-label',(i?'오른쪽':'왼쪽')+' 확대 배율');
