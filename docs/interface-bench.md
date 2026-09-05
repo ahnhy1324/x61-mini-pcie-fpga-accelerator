@@ -1,0 +1,96 @@
+# 독립 PCIe 인터페이스 시험 벤치
+
+## 목적과 기준 호스트
+
+X61 가속카드뿐 아니라 다른 Mini PCIe/PCIe 카드의 전원·리셋·링크·열거·기능을 단계별로 확인한다. 사용자는 새 호스트 보드를 선정하는 조건을 확인했다. **B0 기준은 Raspberry Pi 5 + 64비트 Linux + 이 프로젝트의 DUT 캐리어 + 전류 제한형 벤치 PSU**다. Pi 5가 Linux 및 Root Complex를 담당하고 캐리어가 카드 소켓과 측정 지점을 제공한다. Pi 5의 외부 인터페이스는 PCIe Gen2 x1이다. [공식 제품 사양](https://www.raspberrypi.com/products/raspberry-pi-5/).
+
+초기 X61 카드의 목표는 Gen1 x1이다. 물리 x16 소켓으로 더 긴 카드를 받을 수 있지만 전기 연결은 lane 0뿐이다. x1 협상, AArch64 드라이버와 전원 요구가 맞는 카드를 시험한다. x8/x16 대역폭, 75W 카드, GPU, 모든 PCIe 카드의 동작을 보장하지 않는다. 고속 다중 레인 카드의 본래 성능까지 시험하려면 이후 x86 호스트/다중 레인 인터페이스를 추가한다. 동시 두 카드 시험에는 두 root port 또는 PCIe switch가 필요하다.
+
+```mermaid
+flowchart LR
+  PI[Pi 5 · 64비트 Linux · Root Complex] --> SEL[전원 OFF 후 하나의 FFC 선택]
+  SEL --> HM[JH1 · 독립 x1 경로]
+  SEL --> HC[JH2 · 독립 x1 경로]
+  HM --> MINI[JM1 · Mini PCIe DUT]
+  HC --> CEM[JC1 · 물리 x16 / 전기 x1 DUT]
+  PSU[전류 제한형 외부 PSU] --> P[전원 입력 · 50mΩ 측정 저항]
+  P --> MINI
+  P --> CEM
+  USB[선택적 USB 호스트] --> JU[JU1 · D−/D+/GND]
+  JU --> MINI
+```
+
+선택 블록은 전자 스위치가 아니라 **케이블을 전원 차단 상태에서 옮기는 절차**다. PCB에는 두 FFC 입력을 서로 병렬로 묶지 않았다. 두 DUT를 꽂더라도 실제 시험은 하나씩 하고, 미선택 DUT의 전원도 분리한다.
+
+## GitHub에서 찾은 기존 시험 맥락
+
+| 기록 | 확인한 내용 / 해석 |
+|---|---|
+| [CrystalHD BRINGUP](https://github.com/ahnhy1324/crystalhd/blob/08df603f272c18cf5733c81f0e12be4ae80d5f85/BRINGUP.md#L7) | BCM70015 `14e4:1615`, Ubuntu에서 실제 시험 기록. 추가 비교 DUT 후보지만 ARM 호환성을 입증하지는 않는다. |
+| [ZCU102 설정](https://github.com/ahnhy1324/zynq_host_files/blob/d1941e6817242e5f400d86be3f29c84abe5cb58f/setting.sh#L14) | PetaLinux 2022.2/ZCU102 BSP 기록. 보유·PCIe RC 완료의 증거로 취급하지 않는다. |
+| [Catapult3 README](https://github.com/ahnhy1324/catapult3-llm-accelerator/blob/886a61131bcc73be12f532b36e322f5c0743e3f5/README.md#L9) | Arria 10 기반 카드 가정. 실제 카드 전력·엣지 핀아웃·x1 협상은 확인 전이다. |
+| [TernaryCore 보드 메모](https://github.com/ahnhy1324/ternarycore/blob/df0d30ab736d728f79a4ba82d237805f63f37afd/docs/FPGA-WISHLIST.md#L28) | 다른 시스템의 빈 PCIe 슬롯 기록은 비교 시험 경로일 뿐, 이번 독립 호스트 보유품으로 확정하지 않는다. |
+
+기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
+
+## 현재 CAD
+
+캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 4장과 부품 51개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다.
+
+PCB는 150×108mm, nominal 1.6mm 4층 배치 초안이다. 내부 GND 영역 2개를 두었다. 외곽과 부품 배치는 CAD에 있으나 **전원·PCIe·USB 배선은 아직 없다**. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer가 구현된 상태로 해석하지 않는다.
+
+일반 PCIe 소켓은 164접점 중 lane 0만 쓴다. 나머지 데이터 레인은 NC지만 GND 접점은 모두 GND에 연결했다. PRSNT1 A1은 접지하고 B17/B31/B48/B81은 10kΩ pull-up의 공통 검출 노드로 만든다. 카드가 접점을 연결해야 presence가 low가 된다. B0에서는 일반 소켓 B12를 NC로 남기고, Pi 측 CLKREQ#은 R5=0Ω로 지속 요청한다. Mini CLKREQ#은 실제 카드 핀 7로 연결한다. 동적 PCIe 전원 관리 적합성을 주장하지 않는다.
+
+## FFC 계약과 기구
+
+공식 Pi 5 문서 Figure 1을 **이미지로 직접 읽은 핀 번호**를 적용했다. 검색 OCR의 GND 누락·핀 번호 이동을 사용하지 않았다. [Raspberry Pi PCIe 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
+
+| FFC 핀 | 호스트 기준 신호 | 캐리어 처리 |
+|---|---|---|
+| 1, 2 | Pi의 5V | NC, DUT 전원과 분리 |
+| 3, 6, 9, 12 | GND | 공통 신호 기준 |
+| 4, 5 | REFCLK +/− | 선택한 소켓 clock |
+| 7, 8 | HOST_RX +/− | DUT TX에서 수신 |
+| 10, 11 | HOST_TX +/− | DUT RX로 송신 |
+| 13 | PWR_EN | 100kΩ pulldown + 측정 TP |
+| 14 | DET_WAKE | 외부 상시 3.3V 입력에서 2.2kΩ pull-up, DUT WAKE# |
+| 15 | CLKREQ# | Mini 직결 / CEM 경로는 지속 요청 |
+| 16 | PERST# | 소켓 reset + 측정 TP |
+
+Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방향과 실제 pin 1→pin 1 연속성을 조립 전 대조한다. 반대 면 접촉형, 50mm 이하, GND plane을 가진 90Ω±10% FFC를 기준으로 한다. 카메라용 범용 FFC로 대체하지 않는다. PCB 배선 임피던스는 이 케이블 숫자를 그대로 복사하지 않고 카드 인터페이스와 제조 stackup에 맞춰 정한다.
+
+두 입력은 약 92mm 떨어져 있다. 짧은 FFC를 늘여서 두 곳에 닿게 만들지 않고 **Pi 모듈을 선택된 입력 가까운 베이스 위치로 옮긴다**. 공통 베이스플레이트와 카드 지지대의 상세 도면은 아직 미작성이다. Full-Mini 지지점은 JM1 중심 대비 x=±12.1mm, y=−48.05mm, 지지면 높이 약 4.35mm다. 일반 카드에는 소켓 납땜부에 무게가 실리지 않도록 별도 브래킷이 필요하다.
+
+## 전원·측정 범위
+
+B0는 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V와 DUT rail을 연결하지 않는다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
+
+| rail | 초기 저전력 시험 상한* | 측정 경로 |
+|---|---|---|
+| Mini 3.3V | 1.0A | R7 50mΩ, TP8 입력 / TP9 출력 |
+| Mini 1.5V | 0.375A | R8, TP10 / TP11 |
+| CEM 3.3V | 1.0A | R9, TP12 / TP13 |
+| CEM 12V | 0.5A | R10, TP14 / TP15 |
+| CEM 3.3Vaux | 0.075A | R11, TP16 / TP17 |
+
+*이는 PCB 실측 정격이나 모든 카드의 요구전류가 아니라 **초기 시험에 정한 제한 프로파일**이다. 제조 전 도체·커넥터·온도·PSU 응답을 검증한다. Mini 규격의 3.3V peak 2.75A와 1.5V peak 0.5A까지 수용하는 범용 최대부하 프로파일은 B0에서 승인하지 않았다. 더 큰 카드에는 별도 전원 설계가 필요하다. R7–R11의 0.25W 후보는 1A에서 50mW/50mV다. 정격 여유와 peak를 실제 DUT에 맞춰 검토한다.
+
+TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.05Ω`로 구한다. **shunt는 전류 제한기나 fuse가 아니다.** TP8–17의 배선은 이후 resistor pad로 별도 Kelvin 배선한다. TP18은 GND다. 3.3V LED는 전압 존재 표시이며 정밀 power-good가 아니다. 고속 데이터/clock 네트는 각 경로 두 커넥터만 연결하며 긴 TP 분기를 추가하지 않았다.
+
+B0는 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전원을 자동 제어하지 않는다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 PERST 유지 회로를 추가해야 한다.
+
+## 시험 순서와 완료 기준
+
+1. 배선·조립 검증 후, 모든 전원을 끈 상태에서 DUT 하나를 장착하고 해당 JH 입력에 FFC 하나만 연결한다.
+2. 전압·극성·전류 제한·지원 rail과 FFC pin 1 연속성을 확인한다. 필요한 경우 JU1로 USB D−/D+/GND를 연결한다. JU1 pin 1은 NC라 USB VBUS를 카드에 공급하지 않는다.
+3. 외부 DUT 전원을 안정화한 뒤 Pi를 켠다. TP1/TP4의 PWR_EN, TP2/TP5의 PERST#, CEM의 TP7 presence와 rail을 관찰한다. 전원 기동 파형은 실제 DUT의 요구와 대조한다.
+4. Linux에서 `lspci -nn`, 대상 BDF의 `lspci -vv -s <BDF>`, 커널 로그로 링크 폭·속도·BAR·오류를 기록한다. 링크 없음, 열거 실패, 드라이버 미지원, 기능 실패를 별개로 기록한다. 이번에는 장비나 이 명령을 실제 실행하지 않았다.
+5. 하드웨어 열거가 확인된 뒤 해당 카드의 호환 드라이버/시험 절차를 적용한다. CrystalHD 저장소의 Ubuntu 기록이 Pi 5 ARM에서 그대로 재현된다고 가정하지 않는다. FPGA 구현 작업은 이번 범위에서 제외한다.
+
+배선 완료, 전원 과도/고장 시험, Gen1 x1 링크 반복 시험, 핀 방향·단락 검사, 케이블/소켓 삽입성, 카드 지지와 냉각 검증이 완료돼야 제작·운용 단계로 간다. USB-C 가속카드 단독 프로그래밍 포트는 [별도 검토안](debug-and-usbc.md)이며 이 벤치의 PCIe host 경로를 대신하지 않는다.
+
+## 현재 검사 결과
+
+KiCad 9.0.7: ERC 오류/경고 0, 배치 DRC 위반 0, 회로도 parity 0. 독립 checker는 부품 51개·패드 323개·두 경로의 TX/RX 방향·전원 분리·presence·고속 TP 분기 부재를 확인했다. **track 0개, 미배선 118건**이다. `scripts/validate_interface_bench.ps1`로 재검사한다. 제조 가능한 보드나 실제 동작한 호스트라고 보고하지 않는다.
+
+![B0 캐리어 앞면 배치 — 배선 전](previews/interface-bench-front.png)

@@ -4,6 +4,12 @@ ThinkPad X61의 Mini PCI Express 포트를 이용하는 FPGA 연산·데이터 �
 
 **상태: Rev A2 PCB 회로·배치 및 초기 배선 / 제작 전.** 일반 X61, WWAN 추정 슬롯, 64비트 Linux를 대상으로 합니다. 9장 회로도, FPGA 전체 381볼 및 전원·플래시·JTAG를 포함한 152개 부품을 배치했습니다. ERC 0, 현재 copper/배치 DRC 0, 회로도–PCB parity 0이며 **미배선 연결은 455건**입니다. 현재 작업 범위는 PCB이며 FPGA 소프트웨어 개발은 중단했습니다.
 
+## 추가 테스트 벤치
+
+[독립 PCIe 벤치 B0](docs/interface-bench.md)는 새로 선정한 Pi 5 호스트와 물리 x16/전기 x1 + Mini PCIe 소켓을 사용하는 설계입니다. [별도 KiCad 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 4장 회로도와 51개 부품을 배치했습니다. 현재 미배선 118건이며 제작 전입니다.
+
+가속카드에는 실제 앞뒤 실크로 부품 번호 94개와 기능 표기 22개를 추가했습니다. 밀집한 나머지 58개 부품 번호는 조립도에서 확인합니다.
+
 ## 시작
 
 KiCad 9에서 `hardware/x61_accel/x61_accel.kicad_pro`를 엽니다.

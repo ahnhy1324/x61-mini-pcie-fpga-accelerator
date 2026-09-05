@@ -1,0 +1,1033 @@
+{
+  "status": "B0_UNROUTED",
+  "parts": [
+    {
+      "ref": "JH1",
+      "value": "Pi5_PCIe_FFC_16",
+      "footprint": "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+      "pins": {
+        "1": null,
+        "2": null,
+        "3": "GND",
+        "4": "M_CLK_P",
+        "5": "M_CLK_N",
+        "6": "GND",
+        "7": "M_HOST_RX_P",
+        "8": "M_HOST_RX_N",
+        "9": "GND",
+        "10": "M_HOST_TX_P",
+        "11": "M_HOST_TX_N",
+        "12": "GND",
+        "13": "M_PWR_EN",
+        "14": "M_WAKE_N",
+        "15": "M_CLKREQ_N",
+        "16": "M_PERST_N",
+        "MP": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/f3089a17-55a0-528b-a72d-d53e9977f904",
+      "place": [
+        82,
+        153,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "R1",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_PWR_EN",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/b6c503f6-7865-52da-8bad-ba4f5f592fbf",
+      "place": [
+        112,
+        100,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "R2",
+      "value": "2.2k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_3V3_IN",
+        "2": "M_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/47fb3aa4-736c-520c-a906-1fed57485769",
+      "place": [
+        117,
+        100,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP1",
+      "value": "M_PWR_EN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_PWR_EN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3a113787-8c65-5a36-9fe7-ca38cb45b446",
+      "place": [
+        112,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP2",
+      "value": "M_PERST_N",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_PERST_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/df63d412-81e8-5da9-b2af-04c8401d7ce3",
+      "place": [
+        117,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP3",
+      "value": "M_WAKE_N",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6f73e802-7b58-5e13-b1cf-13147a00d1ca",
+      "place": [
+        122,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "JH2",
+      "value": "Pi5_PCIe_FFC_16",
+      "footprint": "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+      "pins": {
+        "1": null,
+        "2": null,
+        "3": "GND",
+        "4": "C_CLK_P",
+        "5": "C_CLK_N",
+        "6": "GND",
+        "7": "C_HOST_RX_P",
+        "8": "C_HOST_RX_N",
+        "9": "GND",
+        "10": "C_HOST_TX_P",
+        "11": "C_HOST_TX_N",
+        "12": "GND",
+        "13": "C_PWR_EN",
+        "14": "C_WAKE_N",
+        "15": "C_CLKREQ_N",
+        "16": "C_PERST_N",
+        "MP": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/844d53ae-8fd5-5d7d-a32c-9fc94fb0473c",
+      "place": [
+        174,
+        153,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "R3",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_PWR_EN",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/801d07ff-b365-5bbc-a991-1a0bf266dc3d",
+      "place": [
+        157,
+        100,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "R4",
+      "value": "2.2k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_3V3_IN",
+        "2": "C_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3d4e38e5-d2ef-5121-ab89-fed4b4ade1a4",
+      "place": [
+        162,
+        100,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "R5",
+      "value": "0",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_CLKREQ_N",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/846e1500-66f0-5a8d-8d4e-306888d1cefb",
+      "place": [
+        167,
+        100,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP4",
+      "value": "C_PWR_EN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_PWR_EN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3526958b-b993-5d65-8b8e-5e05a7c1916b",
+      "place": [
+        157,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP5",
+      "value": "C_PERST_N",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_PERST_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/0795bfab-b5ef-5737-9f3e-3b73433ff7c2",
+      "place": [
+        162,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "TP6",
+      "value": "C_WAKE_N",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/184376a0-b918-5edb-b557-fec8efbdee19",
+      "place": [
+        167,
+        106,
+        0
+      ],
+      "sheet": "pcie_interface_bench"
+    },
+    {
+      "ref": "JM1",
+      "value": "TE_2041262-1",
+      "footprint": "bench:MiniPCIe_TE_2041262_1_H6_8",
+      "pins": {
+        "38": "M_USB_P",
+        "36": "M_USB_N",
+        "33": "M_HOST_TX_P",
+        "31": "M_HOST_TX_N",
+        "25": "M_HOST_RX_P",
+        "23": "M_HOST_RX_N",
+        "13": "M_CLK_P",
+        "11": "M_CLK_N",
+        "32": null,
+        "30": null,
+        "1": "M_WAKE_N",
+        "7": "M_CLKREQ_N",
+        "20": null,
+        "22": "M_PERST_N",
+        "2": "M_3V3",
+        "24": "M_3V3",
+        "39": "M_3V3",
+        "41": "M_3V3",
+        "52": "M_3V3",
+        "15": "GND",
+        "18": "GND",
+        "21": "GND",
+        "26": "GND",
+        "27": "GND",
+        "29": "GND",
+        "34": "GND",
+        "35": "GND",
+        "37": "GND",
+        "4": "GND",
+        "40": "GND",
+        "43": "GND",
+        "50": "GND",
+        "9": "GND",
+        "MP": "GND",
+        "6": "M_1V5",
+        "28": "M_1V5",
+        "48": "M_1V5",
+        "46": null,
+        "44": null,
+        "42": null,
+        "3": null,
+        "5": null,
+        "45": null,
+        "47": null,
+        "49": null,
+        "51": null,
+        "16": null,
+        "8": null,
+        "10": null,
+        "12": null,
+        "14": null,
+        "19": null,
+        "17": null
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/94600c8e-e5f9-5005-8edc-a2d6d98114f7",
+      "place": [
+        82,
+        132,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "JU1",
+      "value": "USB2_TEST_4PIN",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      "pins": {
+        "1": null,
+        "2": "M_USB_N",
+        "3": "M_USB_P",
+        "4": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/4dedd0a8-4943-5abc-9536-332c75618719",
+      "place": [
+        105,
+        110,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "JC1",
+      "value": "PCIE-164-02-F-D-TH",
+      "footprint": "bench:PCIE_Samtec_164_02_F_D_TH",
+      "pins": {
+        "B5": null,
+        "B6": null,
+        "A13": "C_CLK_P",
+        "A14": "C_CLK_N",
+        "A1": "GND",
+        "B17": "C_PRSNT_N",
+        "B31": "C_PRSNT_N",
+        "B48": "C_PRSNT_N",
+        "B81": "C_PRSNT_N",
+        "B14": "C_HOST_TX_P",
+        "B15": "C_HOST_TX_N",
+        "B19": null,
+        "B20": null,
+        "B23": null,
+        "B24": null,
+        "B27": null,
+        "B28": null,
+        "B33": null,
+        "B34": null,
+        "B37": null,
+        "B38": null,
+        "B41": null,
+        "B42": null,
+        "B45": null,
+        "B46": null,
+        "B50": null,
+        "B51": null,
+        "B54": null,
+        "B55": null,
+        "B58": null,
+        "B59": null,
+        "B62": null,
+        "B63": null,
+        "B66": null,
+        "B67": null,
+        "B70": null,
+        "B71": null,
+        "B74": null,
+        "B75": null,
+        "B78": null,
+        "B79": null,
+        "A2": "C_12V",
+        "A3": "C_12V",
+        "B1": "C_12V",
+        "B2": "C_12V",
+        "B3": "C_12V",
+        "B10": "C_AUX",
+        "A12": "GND",
+        "A15": "GND",
+        "A18": "GND",
+        "A20": "GND",
+        "A23": "GND",
+        "A24": "GND",
+        "A27": "GND",
+        "A28": "GND",
+        "A31": "GND",
+        "A34": "GND",
+        "A37": "GND",
+        "A38": "GND",
+        "A4": "GND",
+        "A41": "GND",
+        "A42": "GND",
+        "A45": "GND",
+        "A46": "GND",
+        "A49": "GND",
+        "A51": "GND",
+        "A54": "GND",
+        "A55": "GND",
+        "A58": "GND",
+        "A59": "GND",
+        "A62": "GND",
+        "A63": "GND",
+        "A66": "GND",
+        "A67": "GND",
+        "A70": "GND",
+        "A71": "GND",
+        "A74": "GND",
+        "A75": "GND",
+        "A78": "GND",
+        "A79": "GND",
+        "A82": "GND",
+        "B13": "GND",
+        "B16": "GND",
+        "B18": "GND",
+        "B21": "GND",
+        "B22": "GND",
+        "B25": "GND",
+        "B26": "GND",
+        "B29": "GND",
+        "B32": "GND",
+        "B35": "GND",
+        "B36": "GND",
+        "B39": "GND",
+        "B4": "GND",
+        "B40": "GND",
+        "B43": "GND",
+        "B44": "GND",
+        "B47": "GND",
+        "B49": "GND",
+        "B52": "GND",
+        "B53": "GND",
+        "B56": "GND",
+        "B57": "GND",
+        "B60": "GND",
+        "B61": "GND",
+        "B64": "GND",
+        "B65": "GND",
+        "B68": "GND",
+        "B69": "GND",
+        "B7": "GND",
+        "B72": "GND",
+        "B73": "GND",
+        "B76": "GND",
+        "B77": "GND",
+        "B80": "GND",
+        "A10": "C_3V3",
+        "A9": "C_3V3",
+        "B8": "C_3V3",
+        "B82": null,
+        "A50": null,
+        "A33": null,
+        "B30": null,
+        "A32": null,
+        "A19": null,
+        "B12": null,
+        "B11": "C_WAKE_N",
+        "A11": "C_PERST_N",
+        "B9": null,
+        "A5": null,
+        "A6": null,
+        "A7": null,
+        "A8": null,
+        "A16": "C_HOST_RX_P",
+        "A17": "C_HOST_RX_N",
+        "A21": null,
+        "A22": null,
+        "A25": null,
+        "A26": null,
+        "A29": null,
+        "A30": null,
+        "A35": null,
+        "A36": null,
+        "A39": null,
+        "A40": null,
+        "A43": null,
+        "A44": null,
+        "A47": null,
+        "A48": null,
+        "A52": null,
+        "A53": null,
+        "A56": null,
+        "A57": null,
+        "A60": null,
+        "A61": null,
+        "A64": null,
+        "A65": null,
+        "A68": null,
+        "A69": null,
+        "A72": null,
+        "A73": null,
+        "A76": null,
+        "A77": null,
+        "A80": null,
+        "A81": null
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/5b0c0ee6-f7a3-5f8e-bc47-1c4dcd6aac1c",
+      "place": [
+        195,
+        137,
+        0
+      ],
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "R6",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_3V3_IN",
+        "2": "C_PRSNT_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/9eeb438b-d625-568f-9df0-15de533cc9e5",
+      "place": [
+        172,
+        100,
+        0
+      ],
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "TP7",
+      "value": "C_PRSNT_N",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_PRSNT_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/d25dfc44-11e9-522f-b6fa-a185ba1536a3",
+      "place": [
+        177,
+        106,
+        0
+      ],
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "JP1",
+      "value": "DC_3PIN",
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+      "pins": {
+        "1": "GND",
+        "2": "M_3V3_IN",
+        "3": "M_1V5_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/fd9d082a-739d-5283-9319-13bc393cb7c3",
+      "place": [
+        115,
+        75,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "JP2",
+      "value": "DC_4PIN",
+      "footprint": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",
+      "pins": {
+        "1": "GND",
+        "2": "C_3V3_IN",
+        "3": "C_12V_IN",
+        "4": "C_AUX_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/41d912df-755e-55ee-b244-54cf41520b7d",
+      "place": [
+        160,
+        75,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R7",
+      "value": "0.05 1% 0.25W",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "M_3V3_IN",
+        "2": "M_3V3"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/1e1154ff-6d68-588f-b5ff-85f7369f2060",
+      "place": [
+        113,
+        87,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP8",
+      "value": "M_3V3_IN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_3V3_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/47a5504b-79a4-5cc6-926e-a4856b4d88cc",
+      "place": [
+        111,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP9",
+      "value": "M_3V3",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_3V3"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/0223f23f-cd99-5a99-910f-1a1e162bc6c5",
+      "place": [
+        116,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "C1",
+      "value": "1u 25V X7R",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/50a43afe-aca7-59b0-b602-fa40f0a0e3f2",
+      "place": [
+        119,
+        87,
+        90
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R8",
+      "value": "0.05 1% 0.25W",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "M_1V5_IN",
+        "2": "M_1V5"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/9fe1ac41-5d77-5c1c-a530-25828f299001",
+      "place": [
+        129,
+        87,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP10",
+      "value": "M_1V5_IN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_1V5_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/6f0987d1-24e6-5885-b67c-94c4346bb5bc",
+      "place": [
+        127,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP11",
+      "value": "M_1V5",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "M_1V5"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/253b891a-4bf6-5eca-885b-77b7eccf0a91",
+      "place": [
+        132,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "C2",
+      "value": "1u 25V X7R",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "M_1V5",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/4ce60fe5-5818-5e2a-a658-f252ccbfd1c8",
+      "place": [
+        135,
+        87,
+        90
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R9",
+      "value": "0.05 1% 0.25W",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "C_3V3_IN",
+        "2": "C_3V3"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/fe5a3d08-d1de-5e91-9ee5-d4f32f29e4a8",
+      "place": [
+        145,
+        87,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP12",
+      "value": "C_3V3_IN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_3V3_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/23624217-b470-5c7c-a4b1-d8df8ff020cb",
+      "place": [
+        143,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP13",
+      "value": "C_3V3",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_3V3"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2f638fdd-3096-59a8-b490-6b7e1421582a",
+      "place": [
+        148,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "C3",
+      "value": "1u 25V X7R",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "C_3V3",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/8331f5ca-594d-5861-8902-2d07052393d5",
+      "place": [
+        151,
+        87,
+        90
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R10",
+      "value": "0.05 1% 0.25W",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "C_12V_IN",
+        "2": "C_12V"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/4fcd7f71-d74c-5d4e-b19b-9e5603f0e995",
+      "place": [
+        161,
+        87,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP14",
+      "value": "C_12V_IN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_12V_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/458c7ce1-066f-5728-a176-a4a820725e2f",
+      "place": [
+        159,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP15",
+      "value": "C_12V",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_12V"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/888204b9-34f6-51dd-af29-952c9eddb6e8",
+      "place": [
+        164,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "C4",
+      "value": "1u 25V X7R",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "C_12V",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2fcce05c-19cc-5cd9-adca-a0b62a7df3e1",
+      "place": [
+        167,
+        87,
+        90
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R11",
+      "value": "0.05 1% 0.25W",
+      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "pins": {
+        "1": "C_AUX_IN",
+        "2": "C_AUX"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/f24230f6-bbc3-594f-a9b3-68bd5dcba6c2",
+      "place": [
+        177,
+        87,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP16",
+      "value": "C_AUX_IN",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_AUX_IN"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/080904ca-253a-503a-b2f4-c79331e2e061",
+      "place": [
+        175,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP17",
+      "value": "C_AUX",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "C_AUX"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/d7837b53-0f98-5aaa-9fb5-58b50b9bab62",
+      "place": [
+        180,
+        94,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "C5",
+      "value": "1u 25V X7R",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "pins": {
+        "1": "C_AUX",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/1e1b6a40-785d-510a-abad-8466f7c4706f",
+      "place": [
+        183,
+        87,
+        90
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R12",
+      "value": "2.2k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_3V3",
+        "2": "LED_M"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/9fd722fc-3151-56cc-b8eb-7680abd8cefe",
+      "place": [
+        150,
+        115,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "D1",
+      "value": "3V3_PRESENT_RED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "pins": {
+        "1": "GND",
+        "2": "LED_M"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/02c64c9b-193e-591f-8b41-4e63089ab2d4",
+      "place": [
+        150,
+        120,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "R13",
+      "value": "2.2k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_3V3",
+        "2": "LED_C"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/d37b7d75-a24e-5b41-b8cc-4246a128d15d",
+      "place": [
+        165,
+        115,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "D2",
+      "value": "3V3_PRESENT_RED",
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "pins": {
+        "1": "GND",
+        "2": "LED_C"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2bcee7dc-97cd-5ce1-9930-fdda49f6b93e",
+      "place": [
+        165,
+        120,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "TP18",
+      "value": "GND",
+      "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
+      "pins": {
+        "1": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/6b6ac862-64aa-51d3-af29-56898edb12f4",
+      "place": [
+        110,
+        120,
+        0
+      ],
+      "sheet": "bench_power"
+    },
+    {
+      "ref": "H1",
+      "value": "M2.5 SUPPORT",
+      "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/cc38a9a8-9e17-56a8-935a-dc3620c20fc5",
+      "place": [
+        69.9,
+        83.95,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "H2",
+      "value": "M2.5 SUPPORT",
+      "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/8e3dd176-5581-5a6b-856a-af915436cd19",
+      "place": [
+        94.1,
+        83.95,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "H3",
+      "value": "M3 BASEPLATE",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/5f14c42e-5faa-5b13-9752-c1899456a0b0",
+      "place": [
+        64,
+        64,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "H4",
+      "value": "M3 BASEPLATE",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/2d535072-97bc-5e78-8caf-a274160ad503",
+      "place": [
+        206,
+        64,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "H5",
+      "value": "M3 BASEPLATE",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/29ed3c7f-6291-5ebb-a8e0-963549ebf695",
+      "place": [
+        64,
+        164,
+        0
+      ],
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "H6",
+      "value": "M3 BASEPLATE",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3",
+      "pins": {},
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/f2503a7e-9c8d-50df-b68b-afd13190fab7",
+      "place": [
+        206,
+        164,
+        0
+      ],
+      "sheet": "mini_socket"
+    }
+  ]
+}

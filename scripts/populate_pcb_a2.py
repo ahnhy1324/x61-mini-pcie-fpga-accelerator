@@ -90,13 +90,82 @@ for layer in (pcb.In1_Cu,pcb.In4_Cu):
     outline=zone.Outline(); outline.NewOutline()
     for x,y in [(100.4,70.4),(129.6,70.4),(129.6,116.3),(100.4,116.3)]: outline.Append(pcb.FromMM(x),pcb.FromMM(y))
     b.Add(zone)
-for label,x,y in [('PWR',108,76.1),('PG',111,76.1),('DONE',119,76.1),('1',113.25,71.7)]:
-    label_text=pcb.PCB_TEXT(b); label_text.SetText(label); label_text.SetPosition(pos(x,y)); label_text.SetLayer(pcb.F_SilkS)
-    label_text.SetTextSize(pos(0.8,0.8)); label_text.SetTextThickness(pcb.FromMM(0.1)); b.Add(label_text)
+# Assembly/debug legends are actual silkscreen, not Fab-layer annotations.
+# Keep text outside pads, package bodies, mounting keepouts and previous text.
+def bounds(item):
+    r=item.GetEffectiveTextShape().BBox() if hasattr(item,'GetEffectiveTextShape') else item.GetBoundingBox()
+    return tuple(pcb.ToMM(v) for v in (r.GetLeft(),r.GetTop(),r.GetRight(),r.GetBottom()))
+
+def overlap(a,z,gap=0.12):
+    return not (a[2]+gap<z[0] or z[2]+gap<a[0] or a[3]+gap<z[1] or z[3]+gap<a[1])
+
+obstacles={pcb.F_SilkS:[],pcb.B_SilkS:[]}
+for f in footprints.values():
+    side=pcb.B_SilkS if f.GetLayer()==pcb.B_Cu else pcb.F_SilkS
+    courtyard=pcb.B_CrtYd if side==pcb.B_SilkS else pcb.F_CrtYd
+    edges=[bounds(g) for g in f.GraphicalItems() if g.GetLayer()==courtyard]
+    if edges and not f.GetReference().startswith('TP'):
+        obstacles[side].append((min(r[0] for r in edges),min(r[1] for r in edges),max(r[2] for r in edges),max(r[3] for r in edges)))
+    for pad in f.Pads():
+        for layer,mask in ((pcb.F_SilkS,pcb.F_Mask),(pcb.B_SilkS,pcb.B_Mask)):
+            if pad.IsOnLayer(mask): obstacles[layer].append(bounds(pad))
+    for g in f.GraphicalItems():
+        if g.GetLayer() in obstacles: obstacles[g.GetLayer()].append(bounds(g))
+
+def silk_fits(text,side):
+    r=bounds(text)
+    if r[0]<100.6 or r[2]>129.4 or r[1]<70.6 or r[3]>116.4: return False
+    for hx in (102.9,127.1):
+        # Mounting head/washer keepout, not merely the drill diameter.
+        x=max(r[0],min(hx,r[2])); y=max(r[1],min(72.9,r[3]))
+        if (x-hx)**2+(y-72.9)**2<2.6**2: return False
+    return not any(overlap(r,o) for o in obstacles[side])
+
+silk_labels=[]
+def silk(label,x,y,side=pcb.F_SilkS,angle=0,size=0.8):
+    t=pcb.PCB_TEXT(b); t.SetText(label); t.SetPosition(pos(x,y)); t.SetLayer(side)
+    t.SetTextSize(pos(size,size)); t.SetTextThickness(pcb.FromMM(0.1)); t.SetTextAngleDegrees(angle)
+    t.SetMirrored(side==pcb.B_SilkS)
+    if not silk_fits(t,side): raise RuntimeError(('silkscreen legend collision',label,bounds(t),[o for o in obstacles[side] if overlap(bounds(t),o)]))
+    b.Add(t); obstacles[side].append(bounds(t)); silk_labels.append(label)
+
+for label,x,y in [('PWR',108,76.1),('PG',111,76.1),('DONE',119,76.1),('1',113.25,71.7)]: silk(label,x,y)
+silk('X61 FPGA A2',127.5,98.5,angle=90,size=1)
+silk('J2 1V8',115,76.1)
+silk('PCIE x1',112,115.4)
+for ref,label in [('TP1','PRG#'),('TP2','INIT#'),('TP3','DONE'),('TP4','PGIO'),('TP5','PGCA'),('TP6','FLT#'),('TP7','VIN'),('TP8','1V1'),('TP9','1V8'),('TP10','2V5'),('TP11','GND')]:
+    x,y,_,_=parts[ref]['place']
+    if ref=='TP1': x,y=109.7,74.4
+    if ref=='TP2': x=107.0
+    if ref=='TP5': x=119.5
+    silk(label,x,y-1.5,pcb.B_SilkS)
+for label,y in [('J2 FRONT 1V8',110.5),('1 VTREF 2 GND',111.8),('3 TCK 4 TMS',113.1),('5 TDI 6 TDO',114.4)]:
+    silk(label,121.2,y,pcb.B_SilkS)
+
+# Reference fields stay linked to their footprints. A dense 0402 array cannot
+# always fit every reference; omitted ones remain on Fab/assembly outputs.
+visible_refs=[]; hidden_refs=[]
+for ref,f in sorted(footprints.items(),key=lambda kv:(not kv[0].startswith(('U','J','TP','D','L','FB')),kv[0])):
+    if ref=='J1': hidden_refs.append(ref); continue
+    side=pcb.B_SilkS if f.GetLayer()==pcb.B_Cu else pcb.F_SilkS
+    t=f.Reference(); t.SetLayer(side); t.SetTextSize(pos(0.8,0.8)); t.SetTextThickness(pcb.FromMM(0.1))
+    t.SetTextAngleDegrees(0); t.SetMirrored(side==pcb.B_SilkS)
+    x,y=pcb.ToMM(f.GetPosition().x),pcb.ToMM(f.GetPosition().y)
+    candidate_offsets=[]
+    distances=(1.15,1.5,1.9,2.3,2.8,3.4) if ref.startswith(('U','J','TP','L','FB')) else (1.15,1.5,1.9,2.3)
+    for d in distances:
+        candidate_offsets.extend([(0,-d),(0,d),(-d,0),(d,0)])
+    if ref=='U1': candidate_offsets=[(-11.8,0),(0,-9.65),(-10,0),(10,0)]
+    for dx,dy in candidate_offsets:
+        t.SetPosition(pos(x+dx,y+dy))
+        if silk_fits(t,side):
+            t.SetVisible(True); obstacles[side].append(bounds(t)); visible_refs.append(ref); break
+    else: t.SetVisible(False); hidden_refs.append(ref)
+(BUILD/'silkscreen-audit.json').write_text(json.dumps({'minimum_text_mm':0.8,'stroke_mm':0.1,'named_legends':silk_labels,'visible_references':visible_refs,'references_only_on_assembly':hidden_refs},indent=2)+'\n')
+print('Silkscreen:',len(silk_labels),'legends,',len(visible_refs),'visible references;',len(hidden_refs),'references retained on assembly only',flush=True)
 b.BuildConnectivity()
 pcb.ZONE_FILLER(b).Fill(b.Zones())
 title=b.GetTitleBlock(); title.SetRevision('A2'); title.SetTitle('X61 FPGA - hardware placement review')
 title.SetComment(0,'NOT FOR FABRICATION - initial GND/SW routing only; remaining routing pending')
 txt=pcb.PCB_TEXT(b); txt.SetText('A2 PCB HARDWARE REVIEW\nNOT FOR FABRICATION'); txt.SetPosition(pos(115,65)); txt.SetLayer(pcb.Dwgs_User); txt.SetTextSize(pos(1,1)); b.Add(txt)
 pcb.SaveBoard(str(BUILD/'x61_accel.kicad_pcb'),b)
-

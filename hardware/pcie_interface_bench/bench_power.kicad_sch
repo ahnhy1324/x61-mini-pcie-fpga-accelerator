@@ -1,0 +1,705 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "43ce1a81-4d18-588d-932e-d704268fd493") (paper "A3")
+     (title_block (title "External current-limited rails, Kelvin shunts and status") (rev "B0") (comment 1 "NOT FOR FABRICATION - HOST MODULE REQUIRED"))
+     (lib_symbols (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "x61_hw:DC_3PIN" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
+(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
+(property "Value" "DC_3PIN" (at 0 2.5 0) (effects (font (size 1 1))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+(symbol "DC_3PIN_1_1" (rectangle (start -12.7 0) (end 12.7 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+(pin passive line (at 15.24 -5.08 180) (length 2.54) (name "3V3" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+(pin passive line (at -15.24 -7.62 0) (length 2.54) (name "1V5" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+))(symbol "x61_hw:DC_4PIN" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
+(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
+(property "Value" "DC_4PIN" (at 0 2.5 0) (effects (font (size 1 1))))
+(property "Footprint" "" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+(symbol "DC_4PIN_1_1" (rectangle (start -12.7 0) (end 12.7 -12.7) (stroke (width 0.254) (type default)) (fill (type background)))
+(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+(pin passive line (at 15.24 -5.08 180) (length 2.54) (name "3V3" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+(pin passive line (at -15.24 -7.62 0) (length 2.54) (name "12V" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+(pin passive line (at 15.24 -10.16 180) (length 2.54) (name "3V3_AUX" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+)))
+     (text "B0 ENGINEERING DRAFT - NOT FOR FABRICATION" (at 20 17 0) (effects (font (size 2 2)) (justify left)) (uuid "d201683c-15e0-5067-ac9e-3d8ae281f4aa"))(text "External current-limited rails, Kelvin shunts and status" (at 20 24 0) (effects (font (size 1.5 1.5)) (justify left)) (uuid "cc21e413-d919-5e01-a30d-7b3217b4ce7e"))(symbol (lib_id "x61_hw:DC_3PIN") (at 59.69 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
+     (property "Reference" "JP1" (at 64.69 46.61 0) (effects (font (size 1 1))))
+     (property "Value" "DC_3PIN" (at 64.69 49.61 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal" (at 59.69 54.61 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "ee4bec1c-1152-54f4-a321-3f4392709e61"))(pin "2" (uuid "7fe71149-3dd2-5077-a32a-d12977e0a892"))(pin "3" (uuid "fe5d52f3-9764-5b17-9a09-acb1e59f38ec"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "JP1") (unit 1)))))(wire (pts (xy 44.45 57.15) (xy 36.83 57.15)) (stroke (width 0) (type default)) (uuid "46dfa110-c845-57d4-a12f-7df56d6cebd5"))(global_label "GND" (shape input) (at 36.83 57.15 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "0f4c3322-8de4-5ce1-94a4-6917b67559b4"))(wire (pts (xy 74.93 59.69) (xy 82.55 59.69)) (stroke (width 0) (type default)) (uuid "861cc17b-6318-5166-b350-6727772e56ad"))(global_label "M_3V3_IN" (shape input) (at 82.55 59.69 0) (effects (font (size 0.9 0.9)) (justify left)) (uuid "fbd3ae49-0a80-52f9-a3a0-d4e41fe6848a"))(wire (pts (xy 44.45 62.23) (xy 36.83 62.23)) (stroke (width 0) (type default)) (uuid "f5059065-afc0-5bd6-bb29-69bcbcf187c9"))(global_label "M_1V5_IN" (shape input) (at 36.83 62.23 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "3ee62f88-6429-57bb-a3ca-69f70de442f7"))(symbol (lib_id "x61_hw:DC_4PIN") (at 240.03 54.61 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "41d912df-755e-55ee-b244-54cf41520b7d")
+     (property "Reference" "JP2" (at 245.03 46.61 0) (effects (font (size 1 1))))
+     (property "Value" "DC_4PIN" (at 245.03 49.61 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal" (at 240.03 54.61 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "72bf8ca2-cec7-549e-808a-32ae7866d74b"))(pin "2" (uuid "1d8b6d27-6141-56c8-856e-8a44f21537a4"))(pin "3" (uuid "d25606e9-831e-548e-af92-cc928968e0c4"))(pin "4" (uuid "7f5e4e1c-2175-5c78-a1cf-8a4ec86e2bcd"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "JP2") (unit 1)))))(wire (pts (xy 224.79 57.15) (xy 217.17 57.15)) (stroke (width 0) (type default)) (uuid "4663c6bc-3141-5030-b71f-f7302625f425"))(global_label "GND" (shape input) (at 217.17 57.15 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "45ff69c1-8e80-5376-9dee-dfca235c2790"))(wire (pts (xy 255.27 59.69) (xy 262.89 59.69)) (stroke (width 0) (type default)) (uuid "e49f1852-08dc-5fc6-bdcb-e9b804bbd73c"))(global_label "C_3V3_IN" (shape input) (at 262.89 59.69 0) (effects (font (size 0.9 0.9)) (justify left)) (uuid "454c1a7f-f8ee-5269-9053-4fee63839403"))(wire (pts (xy 224.79 62.23) (xy 217.17 62.23)) (stroke (width 0) (type default)) (uuid "4bf379c8-1178-50fa-8bb8-24621a5461ff"))(global_label "C_12V_IN" (shape input) (at 217.17 62.23 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "5c89e27c-a0a3-51ce-80fa-b6573bea6a21"))(wire (pts (xy 255.27 64.77) (xy 262.89 64.77)) (stroke (width 0) (type default)) (uuid "0b109a79-3329-5f98-a999-8cae602b94e8"))(global_label "C_AUX_IN" (shape input) (at 262.89 64.77 0) (effects (font (size 0.9 0.9)) (justify left)) (uuid "3423301b-cfb6-5180-80c3-0a4826ab070a"))(symbol (lib_id "Device:R") (at 35.56 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1e1154ff-6d68-588f-b5ff-85f7369f2060")
+     (property "Reference" "R7" (at 41.56 133.12 0) (effects (font (size 1 1))))
+     (property "Value" "0.05 1% 0.25W" (at 43.56 136.12 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 35.56 134.62 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "71ba550b-8561-5fbd-86d0-bd2c4fbbbffb"))(pin "2" (uuid "5abd7d99-a31f-5a98-8054-bb96bf91f622"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R7") (unit 1)))))(wire (pts (xy 35.56 130.81) (xy 35.56 123.19)) (stroke (width 0) (type default)) (uuid "b25b197f-275d-51ea-a561-90d16b50fa62"))(global_label "M_3V3_IN" (shape input) (at 35.56 123.19 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "5e2dcadd-a534-53fa-90ab-05ee8137b28b"))(wire (pts (xy 35.56 138.43) (xy 35.56 146.05)) (stroke (width 0) (type default)) (uuid "d618fa1c-5d75-5268-8769-d640e32e0218"))(global_label "M_3V3" (shape input) (at 35.56 146.05 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "463a4428-2f2c-57e6-8f82-fccfcc0996e3"))(symbol (lib_id "Connector:TestPoint") (at 35.56 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "47a5504b-79a4-5cc6-926e-a4856b4d88cc")
+     (property "Reference" "TP8" (at 40.56 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "M_3V3_IN" (at 40.56 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 35.56 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "d3acc207-2688-53cb-8eb9-5e7b7356d994"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP8") (unit 1)))))(wire (pts (xy 35.56 175.26) (xy 35.56 182.88)) (stroke (width 0) (type default)) (uuid "32947325-44f2-5810-ac95-4b54bf40ba04"))(global_label "M_3V3_IN" (shape input) (at 35.56 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "f9229c9f-cc95-5750-acd5-fb7534e0913a"))(symbol (lib_id "Connector:TestPoint") (at 59.69 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0223f23f-cd99-5a99-910f-1a1e162bc6c5")
+     (property "Reference" "TP9" (at 64.69 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "M_3V3" (at 64.69 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 59.69 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "170d8bd0-7bc9-5084-b2b8-66ed9cdfc1f8"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP9") (unit 1)))))(wire (pts (xy 59.69 175.26) (xy 59.69 182.88)) (stroke (width 0) (type default)) (uuid "cd93199a-0cc0-5849-95f3-c970894ece9e"))(global_label "M_3V3" (shape input) (at 59.69 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "94de2c6b-da31-50e3-98d6-5aaa3123c1d1"))(symbol (lib_id "Device:C") (at 35.56 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "50a43afe-aca7-59b0-b602-fa40f0a0e3f2")
+     (property "Reference" "C1" (at 41.56 213.13 0) (effects (font (size 1 1))))
+     (property "Value" "1u 25V X7R" (at 43.56 216.13 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 35.56 214.63 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "2e53b2e6-2ecc-5899-ac98-2ed7b4e75c2f"))(pin "2" (uuid "ea65d8ad-2002-5f4b-a2d3-f5edd812ed9e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "C1") (unit 1)))))(wire (pts (xy 35.56 210.82) (xy 35.56 203.2)) (stroke (width 0) (type default)) (uuid "f683a378-5bf1-5db1-ad89-0f0287d2bc09"))(global_label "M_3V3" (shape input) (at 35.56 203.2 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "b6fe0042-9f7e-5826-bfbe-f241c462d1e2"))(wire (pts (xy 35.56 218.44) (xy 35.56 226.06)) (stroke (width 0) (type default)) (uuid "47bf24f4-307c-5878-8a1a-802fe8120d28"))(global_label "GND" (shape input) (at 35.56 226.06 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "e2e56f83-99b1-536b-be93-9f9c41d2970d"))(symbol (lib_id "Device:R") (at 111.76 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9fe1ac41-5d77-5c1c-a530-25828f299001")
+     (property "Reference" "R8" (at 117.76 133.12 0) (effects (font (size 1 1))))
+     (property "Value" "0.05 1% 0.25W" (at 119.76 136.12 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 111.76 134.62 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "acfb1691-23ea-58f7-89e6-dea88833c7fd"))(pin "2" (uuid "0475ebb5-d5c8-561c-b22b-d6537c6abc8c"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R8") (unit 1)))))(wire (pts (xy 111.76 130.81) (xy 111.76 123.19)) (stroke (width 0) (type default)) (uuid "ea3a7c72-4251-5da5-8a13-9bd47666b28f"))(global_label "M_1V5_IN" (shape input) (at 111.76 123.19 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "4dcf83c3-867c-580b-8963-a921ea340c7c"))(wire (pts (xy 111.76 138.43) (xy 111.76 146.05)) (stroke (width 0) (type default)) (uuid "8514eb43-b6fa-5558-8346-d6a631141e4d"))(global_label "M_1V5" (shape input) (at 111.76 146.05 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "b6e27f90-0679-5f07-92c4-293f0b823efa"))(symbol (lib_id "Connector:TestPoint") (at 111.76 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6f0987d1-24e6-5885-b67c-94c4346bb5bc")
+     (property "Reference" "TP10" (at 116.76 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "M_1V5_IN" (at 116.76 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 111.76 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "5841c6cb-196f-566f-880d-0746d96bb01e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP10") (unit 1)))))(wire (pts (xy 111.76 175.26) (xy 111.76 182.88)) (stroke (width 0) (type default)) (uuid "ed3fb5d5-e431-5258-a110-470942e246d5"))(global_label "M_1V5_IN" (shape input) (at 111.76 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "37ad278d-9b34-5e89-915c-6e38e6761b45"))(symbol (lib_id "Connector:TestPoint") (at 137.16 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "253b891a-4bf6-5eca-885b-77b7eccf0a91")
+     (property "Reference" "TP11" (at 142.16 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "M_1V5" (at 142.16 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 137.16 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "f1163382-2657-54fa-be96-f39bdd7ecd32"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP11") (unit 1)))))(wire (pts (xy 137.16 175.26) (xy 137.16 182.88)) (stroke (width 0) (type default)) (uuid "98bbe6df-422f-5509-87f5-04edf9916828"))(global_label "M_1V5" (shape input) (at 137.16 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "7302b864-09f9-5dce-867d-61b2bdc4fbfa"))(symbol (lib_id "Device:C") (at 111.76 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "4ce60fe5-5818-5e2a-a658-f252ccbfd1c8")
+     (property "Reference" "C2" (at 117.76 213.13 0) (effects (font (size 1 1))))
+     (property "Value" "1u 25V X7R" (at 119.76 216.13 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 111.76 214.63 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "5a71d070-90a9-5267-92a1-9559c1917126"))(pin "2" (uuid "cfa08e82-1527-57ce-86a8-a97ed9310df4"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "C2") (unit 1)))))(wire (pts (xy 111.76 210.82) (xy 111.76 203.2)) (stroke (width 0) (type default)) (uuid "ed2612e1-b1f6-55e2-8cd4-30ed0995be05"))(global_label "M_1V5" (shape input) (at 111.76 203.2 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "93cf7660-05c3-5b25-888a-d4a0400e1ed0"))(wire (pts (xy 111.76 218.44) (xy 111.76 226.06)) (stroke (width 0) (type default)) (uuid "3cb53598-bf66-5e45-9451-f62811d3cf7e"))(global_label "GND" (shape input) (at 111.76 226.06 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "1f915305-4002-59df-8901-ac81059d71b2"))(symbol (lib_id "Device:R") (at 189.23 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fe5a3d08-d1de-5e91-9ee5-d4f32f29e4a8")
+     (property "Reference" "R9" (at 195.23 133.12 0) (effects (font (size 1 1))))
+     (property "Value" "0.05 1% 0.25W" (at 197.23 136.12 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 189.23 134.62 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "3059a655-f7ce-5499-ad31-e1e560b109e5"))(pin "2" (uuid "f5cb2056-d415-55c9-af3b-8be40ddacd1e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R9") (unit 1)))))(wire (pts (xy 189.23 130.81) (xy 189.23 123.19)) (stroke (width 0) (type default)) (uuid "f72812c2-c988-5a75-a7e0-29098b1b75d8"))(global_label "C_3V3_IN" (shape input) (at 189.23 123.19 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "50e49b46-e424-5cad-9df7-7f53ed0f0495"))(wire (pts (xy 189.23 138.43) (xy 189.23 146.05)) (stroke (width 0) (type default)) (uuid "a2e12292-98a9-5534-8a36-d397d1420b2e"))(global_label "C_3V3" (shape input) (at 189.23 146.05 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "4e0a8431-8bef-5e48-acf5-de403b8cbddf"))(symbol (lib_id "Connector:TestPoint") (at 189.23 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "23624217-b470-5c7c-a4b1-d8df8ff020cb")
+     (property "Reference" "TP12" (at 194.23 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_3V3_IN" (at 194.23 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 189.23 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "e51989c4-ae83-5240-a8a2-374df0f5967b"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP12") (unit 1)))))(wire (pts (xy 189.23 175.26) (xy 189.23 182.88)) (stroke (width 0) (type default)) (uuid "562d2c22-45f7-54f6-bd20-6b9431f022c9"))(global_label "C_3V3_IN" (shape input) (at 189.23 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "7249219a-bb88-58d7-99f2-b30d45226a8c"))(symbol (lib_id "Connector:TestPoint") (at 214.63 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2f638fdd-3096-59a8-b490-6b7e1421582a")
+     (property "Reference" "TP13" (at 219.63 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_3V3" (at 219.63 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 214.63 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "c86be1f7-8620-57c7-90a2-eaf4d02359cb"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP13") (unit 1)))))(wire (pts (xy 214.63 175.26) (xy 214.63 182.88)) (stroke (width 0) (type default)) (uuid "f233f228-f555-58e5-8115-87193b8ebc68"))(global_label "C_3V3" (shape input) (at 214.63 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "e303fb55-a57e-578f-b859-e9f837e2eead"))(symbol (lib_id "Device:C") (at 189.23 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8331f5ca-594d-5861-8902-2d07052393d5")
+     (property "Reference" "C3" (at 195.23 213.13 0) (effects (font (size 1 1))))
+     (property "Value" "1u 25V X7R" (at 197.23 216.13 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 189.23 214.63 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "5587714c-caf7-5d05-8c77-7f567476119f"))(pin "2" (uuid "9cd5fb0b-5a1d-557e-a2b5-2e3344b28813"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "C3") (unit 1)))))(wire (pts (xy 189.23 210.82) (xy 189.23 203.2)) (stroke (width 0) (type default)) (uuid "171060b4-0a5a-5363-96c4-393e96ed469d"))(global_label "C_3V3" (shape input) (at 189.23 203.2 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "844197f3-a2ff-5fd2-be25-4b9205e3301c"))(wire (pts (xy 189.23 218.44) (xy 189.23 226.06)) (stroke (width 0) (type default)) (uuid "650b37d6-dbe0-5bb3-9ea1-5de53203cb8c"))(global_label "GND" (shape input) (at 189.23 226.06 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "4ec197ba-52e9-57aa-8d78-2bf0a5c9b38d"))(symbol (lib_id "Device:R") (at 265.43 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "4fcd7f71-d74c-5d4e-b19b-9e5603f0e995")
+     (property "Reference" "R10" (at 271.43 133.12 0) (effects (font (size 1 1))))
+     (property "Value" "0.05 1% 0.25W" (at 273.43 136.12 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 265.43 134.62 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "9efb3990-36b0-56a6-9262-455987f5bfbc"))(pin "2" (uuid "31bc5c20-307b-58a7-9e76-07935b94c34e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R10") (unit 1)))))(wire (pts (xy 265.43 130.81) (xy 265.43 123.19)) (stroke (width 0) (type default)) (uuid "5f1bcee0-12cb-5a74-b282-55bcec7e6c97"))(global_label "C_12V_IN" (shape input) (at 265.43 123.19 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "e0f3408e-5767-5531-aa71-aecd4d41f5c9"))(wire (pts (xy 265.43 138.43) (xy 265.43 146.05)) (stroke (width 0) (type default)) (uuid "1807b999-41c2-517a-a71e-847766999a05"))(global_label "C_12V" (shape input) (at 265.43 146.05 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "07906e63-abf5-5108-adba-dcc1f2a5ffab"))(symbol (lib_id "Connector:TestPoint") (at 265.43 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "458c7ce1-066f-5728-a176-a4a820725e2f")
+     (property "Reference" "TP14" (at 270.43 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_12V_IN" (at 270.43 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 265.43 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "2c2d62b8-e0a8-5db5-ba13-ce1ebadaeb6c"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP14") (unit 1)))))(wire (pts (xy 265.43 175.26) (xy 265.43 182.88)) (stroke (width 0) (type default)) (uuid "4a80fee8-35fb-552c-89a9-4a6535d837c2"))(global_label "C_12V_IN" (shape input) (at 265.43 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "b94614f7-96a8-5e3d-b071-e6d54033bb36"))(symbol (lib_id "Connector:TestPoint") (at 290.83 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "888204b9-34f6-51dd-af29-952c9eddb6e8")
+     (property "Reference" "TP15" (at 295.83 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_12V" (at 295.83 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 290.83 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "b2727036-c3e6-589c-a3e1-fc1b3264d38f"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP15") (unit 1)))))(wire (pts (xy 290.83 175.26) (xy 290.83 182.88)) (stroke (width 0) (type default)) (uuid "9d0a6ca0-d7b1-5533-94da-0e1479b61ee1"))(global_label "C_12V" (shape input) (at 290.83 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "2900b37f-1f6e-5c18-a8bf-8d2dacd28e40"))(symbol (lib_id "Device:C") (at 265.43 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2fcce05c-19cc-5cd9-adca-a0b62a7df3e1")
+     (property "Reference" "C4" (at 271.43 213.13 0) (effects (font (size 1 1))))
+     (property "Value" "1u 25V X7R" (at 273.43 216.13 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 265.43 214.63 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "ec5903ec-bccb-5e2a-a5cc-aa5f980662ef"))(pin "2" (uuid "e7ee9df5-2d94-5d5e-9c3e-26daf6143006"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "C4") (unit 1)))))(wire (pts (xy 265.43 210.82) (xy 265.43 203.2)) (stroke (width 0) (type default)) (uuid "9d11bfed-fa08-5e5d-b9f8-63363461e13e"))(global_label "C_12V" (shape input) (at 265.43 203.2 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "0543e7d5-7161-5d28-b23f-aceffa922392"))(wire (pts (xy 265.43 218.44) (xy 265.43 226.06)) (stroke (width 0) (type default)) (uuid "48406c1d-e3c8-5ef4-a86a-c5c7a79c9355"))(global_label "GND" (shape input) (at 265.43 226.06 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "fa8349fa-3374-583d-bc57-b63815781e5b"))(symbol (lib_id "Device:R") (at 342.9 134.62 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f24230f6-bbc3-594f-a9b3-68bd5dcba6c2")
+     (property "Reference" "R11" (at 348.9 133.12 0) (effects (font (size 1 1))))
+     (property "Value" "0.05 1% 0.25W" (at 350.9 136.12 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 342.9 134.62 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "33c12dea-ffea-54ee-98fa-abd46c695226"))(pin "2" (uuid "a7c477e4-1e82-5178-93f0-e43453c2fd4d"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R11") (unit 1)))))(wire (pts (xy 342.9 130.81) (xy 342.9 123.19)) (stroke (width 0) (type default)) (uuid "c226f53a-5cf0-528b-9793-a56ec43d954f"))(global_label "C_AUX_IN" (shape input) (at 342.9 123.19 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "07922e7f-3c80-5b7c-a0b0-b23b82240c00"))(wire (pts (xy 342.9 138.43) (xy 342.9 146.05)) (stroke (width 0) (type default)) (uuid "d8adceb5-8c92-5dec-871c-fc501e5b85e8"))(global_label "C_AUX" (shape input) (at 342.9 146.05 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "1f299666-08bb-5ef7-81cb-2969053758f2"))(symbol (lib_id "Connector:TestPoint") (at 342.9 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "080904ca-253a-503a-b2f4-c79331e2e061")
+     (property "Reference" "TP16" (at 347.9 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_AUX_IN" (at 347.9 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 342.9 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "b6904e39-04cb-5a2c-8318-908b4e65e70d"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP16") (unit 1)))))(wire (pts (xy 342.9 175.26) (xy 342.9 182.88)) (stroke (width 0) (type default)) (uuid "89ebffa2-37f3-5b14-8dfa-8bbb4c3a3eda"))(global_label "C_AUX_IN" (shape input) (at 342.9 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "4ea43253-e139-57b0-a979-07cb360fd7da"))(symbol (lib_id "Connector:TestPoint") (at 368.3 175.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d7837b53-0f98-5aaa-9fb5-58b50b9bab62")
+     (property "Reference" "TP17" (at 373.3 167.26 0) (effects (font (size 1 1))))
+     (property "Value" "C_AUX" (at 373.3 170.26 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 368.3 175.26 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "e4cb9670-4859-599a-a024-55235368e659"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP17") (unit 1)))))(wire (pts (xy 368.3 175.26) (xy 368.3 182.88)) (stroke (width 0) (type default)) (uuid "cc9539de-9924-57c0-820b-5736e5ab4592"))(global_label "C_AUX" (shape input) (at 368.3 182.88 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "64255ede-8ee8-573e-b731-f95fab5df78d"))(symbol (lib_id "Device:C") (at 342.9 214.63 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1e1b6a40-785d-510a-abad-8466f7c4706f")
+     (property "Reference" "C5" (at 348.9 213.13 0) (effects (font (size 1 1))))
+     (property "Value" "1u 25V X7R" (at 350.9 216.13 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 342.9 214.63 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "c1505322-2456-5dd8-b47b-d8fb06621e1b"))(pin "2" (uuid "10cc3a31-e1b6-5abc-b67a-56b13ed22e4a"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "C5") (unit 1)))))(wire (pts (xy 342.9 210.82) (xy 342.9 203.2)) (stroke (width 0) (type default)) (uuid "e3b90c5c-0198-517c-b4c8-4eccc4d238c6"))(global_label "C_AUX" (shape input) (at 342.9 203.2 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "33916961-a369-5f9b-9574-b49753179819"))(wire (pts (xy 342.9 218.44) (xy 342.9 226.06)) (stroke (width 0) (type default)) (uuid "563c5e70-42bb-5b8b-818c-6b44f59f57ca"))(global_label "GND" (shape input) (at 342.9 226.06 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "ff63da91-c778-5a3e-84b7-7ccd741e8e09"))(symbol (lib_id "Device:R") (at 180.34 240.03 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9fd722fc-3151-56cc-b8eb-7680abd8cefe")
+     (property "Reference" "R12" (at 186.34 238.53 0) (effects (font (size 1 1))))
+     (property "Value" "2.2k" (at 188.34 241.53 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 180.34 240.03 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "bc3a5dca-c551-50ec-aa13-635aa5071a92"))(pin "2" (uuid "307a0a58-92a4-56e0-bbe5-d3ad1f5aa988"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R12") (unit 1)))))(wire (pts (xy 180.34 236.22) (xy 180.34 228.6)) (stroke (width 0) (type default)) (uuid "3ee73696-6617-54bf-941f-967a3810f4d3"))(global_label "M_3V3" (shape input) (at 180.34 228.6 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "c3cc5998-9695-5ea5-8090-658478029018"))(wire (pts (xy 180.34 243.84) (xy 180.34 251.46)) (stroke (width 0) (type default)) (uuid "85a2528a-6f76-5fdc-996d-8b8d9ab41b14"))(global_label "LED_M" (shape input) (at 180.34 251.46 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "ee91c573-540a-503b-b5fe-80454b5d8c95"))(symbol (lib_id "Device:LED") (at 224.79 240.03 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "02c64c9b-193e-591f-8b41-4e63089ab2d4")
+     (property "Reference" "D1" (at 229.79 232.03 0) (effects (font (size 1 1))))
+     (property "Value" "3V3_PRESENT_RED" (at 229.79 235.03 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 224.79 240.03 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "6ea32769-9275-593f-a86f-f3088a1189b0"))(pin "2" (uuid "f981b4b9-fb5f-598e-b147-c350a5fc5a4b"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "D1") (unit 1)))))(wire (pts (xy 220.98 240.03) (xy 213.36 240.03)) (stroke (width 0) (type default)) (uuid "82f02c07-3e9b-59fc-b9e4-4b2b20e3520d"))(global_label "GND" (shape input) (at 213.36 240.03 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "c370f40f-034b-5c86-9583-09b731750ac2"))(wire (pts (xy 228.6 240.03) (xy 236.22 240.03)) (stroke (width 0) (type default)) (uuid "6e78e340-9c6e-5fd9-9e5e-b735d340e7c4"))(global_label "LED_M" (shape input) (at 236.22 240.03 0) (effects (font (size 0.9 0.9)) (justify left)) (uuid "74da88b0-6563-5285-a419-76363d24b122"))(symbol (lib_id "Device:R") (at 279.4 240.03 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d37b7d75-a24e-5b41-b8cc-4246a128d15d")
+     (property "Reference" "R13" (at 285.4 238.53 0) (effects (font (size 1 1))))
+     (property "Value" "2.2k" (at 287.4 241.53 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 279.4 240.03 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "aa7b299d-2289-5803-8586-60a2fa537df9"))(pin "2" (uuid "84060f36-c11a-5196-99fc-fe0d7f12f64c"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "R13") (unit 1)))))(wire (pts (xy 279.4 236.22) (xy 279.4 228.6)) (stroke (width 0) (type default)) (uuid "88d6edd8-b35c-5937-803a-96a97c29bda7"))(global_label "C_3V3" (shape input) (at 279.4 228.6 270) (effects (font (size 0.9 0.9)) (justify left)) (uuid "7b825c04-1ca6-5199-bd71-8d73f5235bb3"))(wire (pts (xy 279.4 243.84) (xy 279.4 251.46)) (stroke (width 0) (type default)) (uuid "8929b4ee-f214-5dd3-aab6-3442d91b2559"))(global_label "LED_C" (shape input) (at 279.4 251.46 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "82d281b3-9a47-5c82-ade3-2f6110eeebdf"))(symbol (lib_id "Device:LED") (at 325.12 240.03 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2bcee7dc-97cd-5ce1-9930-fdda49f6b93e")
+     (property "Reference" "D2" (at 330.12 232.03 0) (effects (font (size 1 1))))
+     (property "Value" "3V3_PRESENT_RED" (at 330.12 235.03 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 325.12 240.03 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "b1cccfdd-39fd-5e15-9db0-f0f1cf7524af"))(pin "2" (uuid "9a6a57d9-32e2-5e52-9260-0034c595cd8e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "D2") (unit 1)))))(wire (pts (xy 321.31 240.03) (xy 313.69 240.03)) (stroke (width 0) (type default)) (uuid "6e8bb73a-e730-5304-802a-de2a689ff030"))(global_label "GND" (shape input) (at 313.69 240.03 180) (effects (font (size 0.9 0.9)) (justify left)) (uuid "8ca11fdb-bfb7-5bfb-8eda-a2c7a4689f8c"))(wire (pts (xy 328.93 240.03) (xy 336.55 240.03)) (stroke (width 0) (type default)) (uuid "af087c44-4864-54af-be4e-38fc6260f4cc"))(global_label "LED_C" (shape input) (at 336.55 240.03 0) (effects (font (size 0.9 0.9)) (justify left)) (uuid "d91036ba-2755-5eae-9a68-3f97e9c2a43d"))(symbol (lib_id "Connector:TestPoint") (at 35.56 255.27 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6b6ac862-64aa-51d3-af29-56898edb12f4")
+     (property "Reference" "TP18" (at 40.56 247.27 0) (effects (font (size 1 1))))
+     (property "Value" "GND" (at 40.56 250.27 0) (effects (font (size 0.9 0.9))))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 35.56 255.27 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "92976106-5039-517f-b093-cad56ec5d99a"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8" (reference "TP18") (unit 1)))))(wire (pts (xy 35.56 255.27) (xy 35.56 262.89)) (stroke (width 0) (type default)) (uuid "dbad85cc-715b-58ab-915e-cd29ca35710c"))(global_label "GND" (shape input) (at 35.56 262.89 90) (effects (font (size 0.9 0.9)) (justify left)) (uuid "abd27b18-2aba-58b0-ae0f-b816b215f529"))(text "B0 external CURRENT-LIMITED supplies required. Shunts measure current; they are NOT fuses." (at 20 282 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "dcd92de5-8d93-5d83-8f04-1341da06ee4f"))  (embedded_fonts no))
