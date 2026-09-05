@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 이용하는 FPGA 연산·데이터 처리 시험카드 개발 프로젝트입니다.
 
+**[통합 설계 검토 화면](review/index.html)** — 회로도 14장, 실제 KiCad 3D 렌더, Gerber 재읽기·층별 아트워크와 미완료 항목을 함께 확인합니다. 저장소를 로컬에 받은 뒤 `review/index.html`을 브라우저에서 열면 서버 없이 사용할 수 있습니다. [화면 사용법·파일 구성·재생성 절차](docs/review-guide.md).
+
+[![통합 검토 화면](review/overview.png)](review/index.html)
+
 **상태: Rev A2 PCB 회로·배치 및 초기 배선 / 제작 전.** 일반 X61, WWAN 추정 슬롯, 64비트 Linux를 대상으로 합니다. 9장 회로도, FPGA 전체 381볼 및 전원·플래시·JTAG를 포함한 153개 부품을 배치했습니다. ERC 0, 현재 copper/배치 DRC 0, 회로도–PCB parity 0이며 **미배선 연결은 456건**입니다. 현재 작업 범위는 PCB이며 FPGA 소프트웨어 개발은 중단했습니다.
 
 ## 추가 테스트 벤치
@@ -17,6 +21,8 @@ ThinkPad X61의 Mini PCI Express 포트를 이용하는 FPGA 연산·데이터 �
 KiCad 9에서 `hardware/x61_accel/x61_accel.kicad_pro`를 엽니다.
 
 바로 읽는 회로도: [가속카드 A2 PDF](docs/schematics/x61-accelerator-A2-review.pdf) · [벤치 B0.1 PDF](docs/schematics/pcie-interface-bench-B0.1-review.pdf).
+
+가속카드 1페이지의 8개 상자는 **2–9페이지에 있는 실제 하위 회로도 안내**입니다. 상자 안에 페이지 번호와 기능을 넣었습니다. 벤치도 1페이지 안내 뒤에 2페이지 Mini PCIe, 3페이지 일반 PCIe, 4페이지 NC, 5페이지 전원 회로가 있습니다. [페이지·파일 안내](docs/schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 전체 구성을 확인합니다.
 
 - [설계문서](docs/design.md): 요구사항, FPGA 후보, 전원·클록·PCB 설계 방향
 - [디버깅·USB-C 외부 시험](docs/debug-and-usbc.md): LED, NC 목록, 시험 절차 및 카드 내 USB-C 추가 검토
@@ -34,6 +40,9 @@ KiCad 9에서 `hardware/x61_accel/x61_accel.kicad_pro`를 엽니다.
 - [A1 설계 결정](docs/a1-design-review.md): 카드 기구, FPGA 후보, 전압 범위 검토
 - [FPGA 구현](fpga/README.md): BAR backend 계약, 시뮬레이션·합성 실행
 - [현재 검증 결과](docs/validation-results.md): CAD와 FPGA 검증 수치 및 한계
+- [3D 모델 검토](docs/3d-review.md): 제조사·패키지 대응 모델의 출처와 조립 검증 범위
+- [CAD 라이브러리 조사](docs/library-sources.md): Mouser·DigiKey 확인과 FPGA 3D 패키지 대응 근거
+- [Gerber·아트워크 검토](docs/artwork-review.md): 실제 CAM 재읽기, 외곽·드릴 대조와 제조 미확정 항목
 
 ## 개발 기준
 

@@ -4,6 +4,42 @@
 
 검토용 출력은 [가속카드 A2 회로도 PDF](schematics/x61-accelerator-A2-review.pdf)와 [벤치 B0.1 회로도 PDF](schematics/pcie-interface-bench-B0.1-review.pdf)다. 편집 정본은 각 `hardware` 디렉터리의 KiCad 프로젝트다. 이 PDF는 검토용이며 제조 승인 자료가 아니다.
 
+## 첫 페이지와 파일을 읽는 방법
+
+가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담는다. 왼쪽 아래의 8개 상자는 하위 `.kicad_sch`를 가리키는 계층 시트 참조다. 회로 내용이 없는 기능 블록으로 오해할 수 있었으므로 상자 안에 PDF 페이지 번호, 기능과 포함 회로를 적었다. 해당 회로는 2–9페이지에 존재한다. KiCad에서는 계층 탐색기로 이동하고 PDF에서는 안내된 페이지를 연다. 시트 간 같은 global net label이 전기적으로 연결되므로 안내 상자에 선이나 핀이 없다고 전원·신호가 NC인 것은 아니다.
+
+[통합 시각 검토 화면](../review/index.html)의 회로도 항목에는 가속카드 9장과 벤치 5장을 모두 넣었다. 미리보기는 실제 PDF 각 페이지에서 만든 폭 4200px 이미지이며, 페이지 번호·제목·회로 역할과 원본 파일 경로는 [미리보기 목록](../review/data/schematics.json)에 있다. 첫 페이지만 보고 전체 회로의 유무를 판단하지 않도록 모든 시트를 개별 선택한다.
+
+| 가속카드 PDF 페이지 | 회로 파일 | 담긴 내용 |
+|---|---|---|
+| 1 | `x61_accel.kicad_sch` | Mini PCIe lane, REFCLK, PERST와 2–9페이지 안내 |
+| 2 | `power.kicad_sch` | 입력 보호, IO→core→aux buck, PG/reset |
+| 3 | `configuration.kicad_sch` | SPI 플래시, 1.8V JTAG, 구성 strap와 TP |
+| 4 | `fpga_supply.kicad_sch` | FPGA 전원·GND 볼 전체 연결 |
+| 5 | `filters.kicad_sch` | 아날로그 필터와 bank별 bulk capacitor |
+| 6 | `decoupling.kicad_sch` | 전원 볼에 대응하는 49개 100nF |
+| 7 | `unused_io.kicad_sch` | 미사용 I/O와 의도적 NC |
+| 8 | `unused_io_2.kicad_sch` | 나머지 I/O, reserved와 NC |
+| 9 | `debug.kicad_sch` | PWR·PG·DONE LED와 감시 버퍼 |
+
+| 벤치 PDF 페이지 | 회로 파일 | 담긴 내용 |
+|---|---|---|
+| 1 | `pcie_interface_bench.kicad_sch` | Pi 5 호스트 구성과 시트 안내 |
+| 2 | `mini_socket.kicad_sch` | JH1→Mini PCIe lane·clock·제어·검출 |
+| 3 | `pcie_socket.kicad_sch` | JH2→일반 PCIe lane 0·clock·presence |
+| 4 | `unused_connectors.kicad_sch` | 나머지 GND·미사용 lane·NC·기구 |
+| 5 | `bench_power.kicad_sch` | 외부 DC, shunt, 전류 측정점과 LED |
+
+| 파일 종류 | 역할과 현재 데이터 |
+|---|---|
+| `.kicad_pro` | KiCad 프로젝트 설정과 설계 규칙. 회로 전체를 담는 단일 파일은 아님 |
+| `.kicad_sch` | 부품·핀·net의 논리 연결. 위 14개 시트가 실제로 존재함 |
+| `.kicad_pcb` | 보드 외곽·풋프린트·물리 배치·구리 배선. 회로도 연결과 별도로 배선을 완료해야 함 |
+| `bom*.csv`, `*connectivity.json`, `nc-audit.csv` | 검토용 부품, 핀 연결, 의도적 NC 목록. CAD 대조에 사용하며 제작 승인 표시는 아님 |
+| `docs/schematics/*.pdf`, `review/assets/schematic/*.png` | 회로도를 읽기 위한 출력물. 편집 정본은 KiCad 파일 |
+
+시트 안내만 수정한 뒤 다시 내보낸 넷리스트는 이전과 153개 부품·311개 net·772개 핀 연결이 같았고 ERC는 오류·경고 0건이었다. 이 변경은 PCB 배치·3D 모델·구리 배선을 수정하지 않았다. 3D·Gerber·artwork의 실제 검토 결과는 통합 화면의 해당 항목에서 구분해 확인한다. 카드 내 USB-C 상세 회로는 아직 구현 전이며, 위 시트 목록에 USB-C 회로가 있다는 뜻으로 해석하지 않는다.
+
 ## 회로를 읽는 방식 수정
 
 - 첫 시트에서 Mini PCIe 커넥터부터 FPGA까지 TX/RX·REFCLK를 연속 배선으로 그리고 AC 커패시터와 기본 DNP 종단 저항을 같은 경로에 표시했다. PERST 레벨 변환도 실제 연결선으로 표현했다.

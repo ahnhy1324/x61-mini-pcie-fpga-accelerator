@@ -1,5 +1,31 @@
 # 검증 결과
 
+## 통합 시각·CAM·3D 검토
+
+2026-09-05. [통합 검토 화면](../review/index.html)은 실제 CAD에서 출력한 회로도 14장, 3D 렌더 6개·STEP 2개, Gerber·Excellon 재읽기 결과를 모았습니다. [사용법과 재생성 절차](review-guide.md), [3D 근거](3d-review.md), [아트워크 근거](artwork-review.md)에 검사 범위를 구분했습니다.
+
+| 현재 감사 항목 | 가속카드 A2 | 벤치 B0.1 |
+|---|---:|---:|
+| 회로도 페이지 | 9 | 5 |
+| 부품 / 번호 있는 패드 | 153 / 772 | 53 / 327 |
+| 현재 ERC 오류·경고 / DRC 위반 / parity | 0 / 0 / 0 | 0 / 0 / 0 |
+| 미배선 연결 | **456** | **124** |
+| track / via | 9 / 3 | 0 / 0 |
+| PCIe·REFCLK track | **0** | **0** |
+| Gerber X2 층 파일 | 13 | 11 |
+| PTH / NPTH 드릴 | 3 / 2 | 175 / 10 |
+| CAM 외곽 경계와 CAD | 0.01mm 이내 일치 | 0.01mm 이내 일치 |
+| CAM 드릴 개수와 CAD | 일치 | 일치 |
+| 모델 파일 누락 / stock 모델 설정 불일치 | 0 / 0 | 0 / 0 |
+
+가속카드 첫 페이지의 8개 시트 상자에 페이지 번호·기능·포함 회로와 global label 연결 설명을 넣었습니다. 이 표시 변경 전후의 **153개 부품·311개 net·772개 핀 연결이 동일**함을 별도로 확인했고 ERC 오류·경고는 0건이었습니다. PDF 9장과 5장을 렌더한 총 14개 미리보기는 실제 페이지 번호·원본 회로 파일명을 대조했습니다.
+
+3D는 A2 stock 139개·패키지 대응 제3자 모델 1개·비대상 13개, 벤치 stock 27개·제조사 모델 2개(TE JM1, Samtec JC1)·비대상 24개입니다. U1의 3D 파일은 DigiKey/Ultra Librarian의 LFE5U용 동일 BG381 패키지 모델이며 전기 품번 LFE5UM을 대체하지 않습니다. [라이브러리 취득 및 패키지 근거](library-sources.md). JC1의 164개 접점 중심과 PCB 패드의 최대 차이는 0.0054mm, 위치결정 핀은 0.0086mm 이내입니다. 고객 도면과 모델 사이의 일부 외곽 치수 차이는 별도 확인 항목입니다. A2 stock 수에는 DNP R1/R2가 포함되며 조립 렌더·STEP에서는 제외했습니다. 모델별 출처와 적용 범위는 [3D 검토](3d-review.md)에 기록했습니다. PCB와 부품 모델의 장착면·기본 방향·대략적인 위치를 확인했지만 모든 모델 쌍의 정밀 충돌 검사는 수행하지 않았습니다. X61 내부와 Pi 5·FFC·삽입 DUT·지지대·베이스플레이트를 포함한 전체 조립 검증도 남아 있습니다.
+
+Gerber와 Excellon은 Gerbonara로 다시 읽었습니다. 파서 경고는 감사 JSON에 보존했고 외곽·드릴 대조 통과를 전체 aperture·조립·DFM 검증으로 확대하지 않았습니다. 두 보드 모두 **nominal 두께만 있고 제조사 적층 구조와 PCIe 길이·skew·임피던스 배선 제약은 미확정**입니다. Default netclass clearance 0.2mm는 존재합니다. USB-C 상세 회로는 CAD 구현 전이며 PG 사슬의 완전한 brownout 보호도 완료하지 않았습니다.
+
+CAM 파일은 **REVIEW_ONLY / NOT_FOR_FABRICATION**입니다. 최신 정본 여부는 [fabrication.json](../review/data/fabrication.json)과 [models.json](../review/data/models.json)의 PCB SHA-256으로 확인합니다. 통합 화면의 일반 빌드는 원본 및 출력 hash·자산 존재를 검사하며, `--draft`는 이 조건을 완화하는 화면 개발용 옵션입니다. 출력 파일의 존재와 검사 성공은 제작 승인이나 실물 PCIe 동작을 뜻하지 않습니다.
+
 ## B0.1 — 인터페이스 벤치
 
 2026-09-05, KiCad 9.0.7. 회로도 5장 / 53부품 / 327패드 대조 통과, ERC 오류·경고 0, 배치 DRC 위반 0, parity 0. **track 0 / 미배선 124건**. 두 슬롯의 독립 host TX/RX·clock, FFC 5V에서만 공급되는 DET_WAKE 3.6kΩ/6.8kΩ 분압기, DUT 전원 분리, presence, 고속 TP 분기 부재를 검사했습니다. B0 전체 핀 그룹과 비교해 DET_WAKE의 명시적 변경 외 연결이 유지되는지도 확인했습니다. Linux 호스트 실제 동작·드라이버·PCIe 링크·전력은 실물 시험 전입니다.
@@ -25,6 +51,8 @@
 J1은 호스트가 구동하는 방향을 나타내도록 카드용 심볼로 수정했고 소켓용 MP 핀을 제거했습니다. 전원 flag는 외부 슬롯 공급과 실제 buck/필터 출력 노드에만 붙였습니다. ERC/DRC 제외 규칙으로 오류를 숨기지 않았습니다. KiCad가 생성한 개별 NC 네트까지 PCB에 반영했습니다. 실제 동작, 전력, 신호 무결성, 부품 높이 및 제조 공정 검증은 별도입니다.
 
 이번 회로도 재검토에서 A2의 IO→core→aux 기동 사슬과 R34 pull-up을 반영하고 REFCLK R1/R2를 회로도·PCB·BOM의 기본 DNP로 맞췄습니다. 주요 전원·구성·LED 회로와 벤치 고속 경로는 wire를 따라 연결을 읽을 수 있도록 다시 그렸습니다. **ERC 0은 전원 순서, 종단 방식, 기동 조건이 옳다는 증거가 아니므로** 데이터시트 검토를 별도로 수행했습니다. TPS62822 PG만으로 FPGA rail의 전체 brownout 보호를 보장하지 못하는 한계는 [회로도 재검토](schematic-review.md)에 남겼습니다.
+
+![A2 첫 페이지: 실제 PCIe 회로와 2–9페이지 시트 안내](previews/schematic.png)
 
 ## A1 — 이전 기록
 
@@ -55,8 +83,6 @@ FPGA 시험은 빈 입력, 표준 문자열, 1~4096 경계 길이, byte-enable �
 
 재현: `scripts/validate.ps1`, `scripts/validate_fpga.ps1`. 테스트·합성 환경은 `fpga/requirements.txt`로 고정했습니다. GitHub Actions에는 backend 검증 workflow를 추가했으며 실행 상태는 저장소 Actions에서 확인합니다. 기존 A0 결과는 Git commit `6cf3151`에 보존되어 있습니다.
 
-아래 이미지는 문서 작성 시점의 초안이며 최신 CAD는 hardware 디렉터리가 정본입니다.
-
-![A1 connector schematic](previews/schematic.png)
+아래 PCB 이미지는 A1 초안 기록입니다. 최신 CAD는 hardware 디렉터리가 정본이며 현재 A2 첫 페이지는 위에 별도로 표시했습니다.
 
 ![A1 keyed card outline with front and back contacts](previews/pcb.png)

@@ -4040,16 +4040,10 @@
 			(uuid "1ab41d10-d2a5-426d-806f-31c4cfccd496")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_BGA.3dshapes/Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
+		(model "${KIPRJMOD}/../../review/3d/vendor/CABGA381_LAT.step"
+			(offset (xyz 0 0 0))
+			(scale (xyz 1 1 1))
+			(rotate (xyz 0 0 0))
 		)
 	)
 	(footprint "Inductor_SMD:L_Murata_DFE201610P"

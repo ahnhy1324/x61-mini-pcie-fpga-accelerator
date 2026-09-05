@@ -1,0 +1,3828 @@
+{
+  "version": 1,
+  "generatedAt": "2026-09-05T16:57:13+09:00",
+  "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
+  "draft": false,
+  "kicadVersion": "9.0.7",
+  "projects": [
+    {
+      "id": "card",
+      "title": "X61 가속카드 A2",
+      "shortTitle": "가속카드 A2",
+      "description": "30 × 50.95 mm · 1 mm · Mini PCIe Gen1 x1 목표",
+      "project": "../hardware/x61_accel/x61_accel.kicad_pro",
+      "pdf": "../docs/schematics/x61-accelerator-A2-review.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "title": "PCIe 인터페이스와 시트 안내",
+          "role": "Mini PCIe 접점에서 FPGA로 연결되는 lane·REFCLK·PERST 및 2–9페이지 안내",
+          "path": "assets/schematic/card-01.png",
+          "source": "../hardware/x61_accel/x61_accel.kicad_sch"
+        },
+        {
+          "page": 2,
+          "title": "보호 입력과 순차 전원",
+          "role": "입력 전류 제한, IO→core→aux buck, PG 사슬과 구성 reset",
+          "path": "assets/schematic/card-02.png",
+          "source": "../hardware/x61_accel/power.kicad_sch"
+        },
+        {
+          "page": 3,
+          "title": "플래시 구성과 JTAG",
+          "role": "FPGA–SPI 플래시 배선, 1.8V JTAG, strap과 측정 패드",
+          "path": "assets/schematic/card-03.png",
+          "source": "../hardware/x61_accel/configuration.kicad_sch"
+        },
+        {
+          "page": 4,
+          "title": "FPGA 전원·GND 핀",
+          "role": "381볼 패키지의 전원·GND 연결 및 미사용 SERDES 전원 처리",
+          "path": "assets/schematic/card-04.png",
+          "source": "../hardware/x61_accel/fpga_supply.kicad_sch"
+        },
+        {
+          "page": 5,
+          "title": "전원 필터와 bulk 커패시터",
+          "role": "아날로그 ferrite 필터 및 bank 전원별 bulk 커패시터",
+          "path": "assets/schematic/card-05.png",
+          "source": "../hardware/x61_accel/filters.kicad_sch"
+        },
+        {
+          "page": 6,
+          "title": "FPGA 볼별 디커플링",
+          "role": "전원 볼에 대응하는 49개 100nF 커패시터",
+          "path": "assets/schematic/card-06.png",
+          "source": "../hardware/x61_accel/decoupling.kicad_sch"
+        },
+        {
+          "page": 7,
+          "title": "미사용 FPGA I/O 1",
+          "role": "의도적으로 연결하지 않는 I/O와 NC 표시",
+          "path": "assets/schematic/card-07.png",
+          "source": "../hardware/x61_accel/unused_io.kicad_sch"
+        },
+        {
+          "page": 8,
+          "title": "미사용 FPGA I/O 2",
+          "role": "나머지 I/O, reserved와 NC 핀",
+          "path": "assets/schematic/card-08.png",
+          "source": "../hardware/x61_accel/unused_io_2.kicad_sch"
+        },
+        {
+          "page": 9,
+          "title": "PWR·PG·DONE LED",
+          "role": "감시 신호, Schmitt 버퍼와 open-drain LED 구동",
+          "path": "assets/schematic/card-09.png",
+          "source": "../hardware/x61_accel/debug.kicad_sch"
+        }
+      ],
+      "sourceSha256": "eb064d64f6191057454f8bc3d1d6436b7287b4b6e5de3d9068f3ad529a0c0453",
+      "metrics": {
+        "parts": 153,
+        "layers": 6,
+        "unconnected": 456,
+        "drc": 0,
+        "parity": 0,
+        "tracks": 9,
+        "vias": 3,
+        "pads": 772,
+        "erc": 0
+      },
+      "copperLayers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "B.Cu"
+      ],
+      "views": [
+        {
+          "label": "사선 · 현재 PCB",
+          "path": "assets/3d/card-oblique.png",
+          "note": "KiCad 3D 렌더. U1은 디지키의 동일 패키지 라이브러리 모델입니다. DNP R1/R2는 제외했습니다."
+        },
+        {
+          "label": "윗면 · 현재 PCB",
+          "path": "assets/3d/card-top.png",
+          "note": "KiCad 3D 렌더. U1은 디지키의 동일 패키지 라이브러리 모델입니다. DNP R1/R2는 제외했습니다."
+        },
+        {
+          "label": "아랫면 · 현재 PCB",
+          "path": "assets/3d/card-bottom.png",
+          "note": "KiCad 3D 렌더. U1은 디지키의 동일 패키지 라이브러리 모델입니다. DNP R1/R2는 제외했습니다."
+        }
+      ],
+      "models": [
+        {
+          "ref": "C1",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C2",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C3",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C4",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C5",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C6",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C7",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C8",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C9",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C10",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C11",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C12",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C13",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C14",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C15",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C16",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C17",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C18",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C19",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C20",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C21",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C22",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C23",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C24",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C25",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C26",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C27",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C28",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C29",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C30",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C31",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C32",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C33",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C34",
+          "footprint": "C_0603_1608Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C35",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C36",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C37",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C38",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C39",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C40",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C41",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C42",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C43",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C44",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C45",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C46",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C47",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C48",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C49",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C50",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C51",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C52",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C53",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C54",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C55",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C56",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C57",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C58",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C59",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C60",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C61",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C62",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C63",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C64",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C65",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C66",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C67",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C68",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C69",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C70",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C71",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C72",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C73",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C74",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C75",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C76",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C77",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C78",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C79",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C80",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C81",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C82",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C83",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C84",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C85",
+          "footprint": "C_0402_1005Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "D1",
+          "footprint": "LED_0603_1608Metric",
+          "model": "KiCad/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "D2",
+          "footprint": "LED_0603_1608Metric",
+          "model": "KiCad/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "D3",
+          "footprint": "LED_0603_1608Metric",
+          "model": "KiCad/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "FB1",
+          "footprint": "L_0603_1608Metric",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "FB2",
+          "footprint": "L_0603_1608Metric",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "FB3",
+          "footprint": "L_0603_1608Metric",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "FB4",
+          "footprint": "L_0603_1608Metric",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "FB5",
+          "footprint": "L_0603_1608Metric",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "J1",
+          "footprint": "Mini_PCIe_Full_CardEdge_A1",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "J2",
+          "footprint": "JTAG_Pogo_2x03_P1.27_A2",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "L1",
+          "footprint": "L_Murata_DFE201610P",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "L2",
+          "footprint": "L_Murata_DFE201610P",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "L3",
+          "footprint": "L_Murata_DFE201610P",
+          "model": "KiCad/Inductor_SMD.3dshapes/L_Murata_DFE201610P.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R1",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": true,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R2",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": true,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R3",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R4",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R5",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R6",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R7",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R8",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R9",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R10",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R11",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R12",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R13",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R14",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R15",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R16",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R17",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R18",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R19",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R20",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R21",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R22",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R23",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R24",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R25",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R26",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R27",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R28",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R29",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R30",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R31",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R32",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R33",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R34",
+          "footprint": "R_0402_1005Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "TP1",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP2",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP3",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP4",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP5",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP6",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP7",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP8",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP9",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP10",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP11",
+          "footprint": "TestPoint_Pad_D1.0mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "U1",
+          "footprint": "Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
+          "model": "${KIPRJMOD}/../../review/3d/vendor/CABGA381_LAT.step",
+          "status": "package_match",
+          "side": "윗면",
+          "dnp": false,
+          "note": "디지키 / Ultra Librarian의 동일 caBGA381 패키지 모델. 설계의 정확한 FPGA 품번에 대한 제조사 CAD는 아닙니다. 치수·볼 배열 대조 근거는 3D 보고서에 있습니다.",
+          "source": "https://www.digikey.co.il/en/models/5358091"
+        },
+        {
+          "ref": "U2",
+          "footprint": "SOT-23-6",
+          "model": "KiCad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U3",
+          "footprint": "Texas_VSON-HR-8_1.5x2mm_P0.5mm",
+          "model": "KiCad/Package_SON.3dshapes/Texas_VSON-HR-8_1.5x2mm_P0.5mm.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U4",
+          "footprint": "Texas_VSON-HR-8_1.5x2mm_P0.5mm",
+          "model": "KiCad/Package_SON.3dshapes/Texas_VSON-HR-8_1.5x2mm_P0.5mm.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U5",
+          "footprint": "Texas_VSON-HR-8_1.5x2mm_P0.5mm",
+          "model": "KiCad/Package_SON.3dshapes/Texas_VSON-HR-8_1.5x2mm_P0.5mm.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U6",
+          "footprint": "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
+          "model": "KiCad/Package_SON.3dshapes/WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm.step",
+          "status": "stock",
+          "side": "아랫면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U7",
+          "footprint": "SOT-23-5",
+          "model": "KiCad/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U8",
+          "footprint": "SOT-23-6",
+          "model": "KiCad/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U9",
+          "footprint": "SOT-363_SC-70-6",
+          "model": "KiCad/Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "U10",
+          "footprint": "SOT-363_SC-70-6",
+          "model": "KiCad/Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        }
+      ],
+      "artwork": [
+        {
+          "label": "앞면 합성 · 거버",
+          "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.png",
+          "cadPath": "assets/artwork/card/REVIEW_ONLY_front-CAD.svg",
+          "note": "실제 거버를 다시 읽어 구리·솔더마스크·실크를 합성했습니다. 뒷면은 보기 방향을 확인하십시오."
+        },
+        {
+          "label": "뒷면 합성 · 거버",
+          "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.png",
+          "cadPath": "assets/artwork/card/REVIEW_ONLY_back-CAD.svg",
+          "note": "실제 거버를 다시 읽어 구리·솔더마스크·실크를 합성했습니다. 뒷면은 보기 방향을 확인하십시오."
+        },
+        {
+          "label": "F.Cu",
+          "layer": "F.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "note": "실제 F.Cu 거버 · 572개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In1.Cu",
+          "layer": "In1.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "note": "실제 In1.Cu 거버 · 4개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In2.Cu",
+          "layer": "In2.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "note": "실제 In2.Cu 거버 · 3개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In3.Cu",
+          "layer": "In3.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "note": "실제 In3.Cu 거버 · 3개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In4.Cu",
+          "layer": "In4.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "note": "실제 In4.Cu 거버 · 4개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Cu",
+          "layer": "B.Cu",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "note": "실제 B.Cu 거버 · 215개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Mask",
+          "layer": "F.Mask",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Mask.gbr",
+          "note": "실제 F.Mask 거버 · 562개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Mask",
+          "layer": "B.Mask",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Mask.gbr",
+          "note": "실제 B.Mask 거버 · 214개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Silkscreen",
+          "layer": "F.Silkscreen",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+          "note": "실제 F.Silkscreen 거버 · 1481개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Silkscreen",
+          "layer": "B.Silkscreen",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+          "note": "실제 B.Silkscreen 거버 · 2775개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Paste",
+          "layer": "F.Paste",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Paste.gbr",
+          "note": "실제 F.Paste 거버 · 528개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Paste",
+          "layer": "B.Paste",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Paste.gbr",
+          "note": "실제 B.Paste 거버 · 178개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "Edge.Cuts",
+          "layer": "Edge.Cuts",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+          "note": "실제 Edge.Cuts 거버 · 14개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "드릴 맵 · NPTH",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH.drl",
+          "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
+        },
+        {
+          "label": "드릴 맵 · PTH",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-PTH.drl",
+          "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
+        }
+      ],
+      "issues": [
+        {
+          "severity": "blocker",
+          "title": "PCB 연결 배선 미완료",
+          "detail": "미배선 연결 456건이며 PCIe 고속 배선은 0개입니다. 현재 거버의 생성 성공은 배선 완료를 의미하지 않습니다.",
+          "basis": "Fresh KiCad DRC JSON plus pcbnew track census"
+        },
+        {
+          "severity": "blocker",
+          "title": "제조 적층 구조 미확정",
+          "detail": "전체 보드 두께만 정해져 있습니다. 유전체·동박 두께와 재료를 제조사와 확정해야 임피던스를 계산할 수 있습니다.",
+          "basis": "No (stackup ...) in source board; nominal thickness alone is not a transmission-line definition."
+        },
+        {
+          "severity": "blocker",
+          "title": "PCIe 배선 제약 미설정",
+          "detail": "Default netclass만 있으며 인터페이스별 임피던스·길이·쌍내 편차 규칙이 없습니다. 고속 배선 전에 검증된 조건을 입력해야 합니다.",
+          "basis": "Project net_settings and absence of .kicad_dru"
+        },
+        {
+          "severity": "review",
+          "title": "제조 공정 최소값 검토 필요",
+          "detail": "최소 트랙 폭·실크 간격과 마스크 최소 폭이 0입니다. Default netclass의 구리 간격 0.2 mm는 적용됩니다. 제조사 공정에 맞춘 하한 검사가 필요합니다.",
+          "basis": "KiCad project rules and board mask settings"
+        },
+        {
+          "severity": "blocker",
+          "title": "카드 접점 도금·모서리 공정 미확정",
+          "detail": "거버에는 접점 형상이 있지만 최종 도금·베벨·보드 두께 및 외곽 공차를 승인한 제작 사양서가 없습니다.",
+          "basis": "CAD/CAM export contains copper/outline; no approved fabrication drawing/order specification."
+        },
+        {
+          "severity": "review",
+          "title": "표준 패키지 모델의 공차는 미검증",
+          "detail": "모델 경로·표시·회전·위치를 점검했습니다. 표준 패키지 외형만으로 실제 발주 MPN의 높이·세부 형상과 실장 공차를 보증하지 않습니다.",
+          "basis": "모든 footprint의 3D 모델 목록과 변환값 기록"
+        },
+        {
+          "severity": "review",
+          "title": "FPGA U1 라이브러리 모델의 적용 범위",
+          "detail": "LFE5U-25F-8BG381C용 caBGA381 모델을 기구 패키지 대조 후 사용했습니다. 회로의 LFE5UM-25F-8BG381C 품번·전기 핀 연결은 유지했습니다. 실장 공차·최대 높이와 X61 섀시 간섭은 별도 검토 대상입니다.",
+          "basis": "디지키 / Ultra Librarian / Lattice 패키지 도면 — 3D 보고서"
+        },
+        {
+          "severity": "blocker",
+          "title": "USB-C 상세 회로와 저전압 보호 미완료",
+          "detail": "카드 분리 상태의 USB-C 프로그래밍 포트는 검토안이며 CAD에 아직 없습니다. 현재 PG 사슬도 FPGA 전체 정상 동작 범위를 보장하는 저전압 보호는 아닙니다.",
+          "basis": "docs/debug-and-usbc.md / docs/schematic-review.md"
+        }
+      ],
+      "files": [
+        {
+          "path": "../docs/schematics/x61-accelerator-A2-review.pdf",
+          "kind": "회로도 PDF",
+          "label": "x61-accelerator-A2-review.pdf",
+          "sha256": "b0cd0a422ae8103fb16baa30d8d600f228064b3b10b4d1457eaf5e2bd45f9469",
+          "bytes": 1321475
+        },
+        {
+          "path": "3d/card-assembly.step",
+          "kind": "3D STEP",
+          "label": "card-assembly.step",
+          "sha256": "13ad4130112299ca19a777483ff6af50f7f39982d3484e7feacb6b036c71505c",
+          "bytes": 7620762
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_drc.json",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_drc.json",
+          "sha256": "4ef67c74727512ff17ffc0e439220e4f554916c2e011c65da9788239b678148e",
+          "bytes": 368947
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_export-log.json",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_export-log.json",
+          "sha256": "a1f66a0c696387359186543934d57fc4762ca8ffab2750331e6c9a0740815bdf",
+          "bytes": 8395
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
+          "sha256": "0c0484d84a3d5640afaa9f11030fcd363a4ce3ab6e87c889cc8bcce352a97763",
+          "bytes": 234
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "sha256": "c578aa42b2bf99b03cbfd5722ec6c2efba15780a41545faf28c4a3722b7d298d",
+          "bytes": 15791
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Mask.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+          "sha256": "7b19651068d193cccd6af216722fcf79bce4918401725665f4a69e28cfd5b2bd",
+          "bytes": 9705
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Paste.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+          "sha256": "ba0e029d5482c2bafce333247286ea1320bc1f9c535af20457b5ff43a4a997b5",
+          "bytes": 8394
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+          "sha256": "564a0e8aee65792aeb7cf1ed549ac86c77bdcee591fc66a37dd6a7219e8378be",
+          "bytes": 148610
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+          "sha256": "2b3d627ecc2bfb2ed9ce718a328ab51a32b675fc0bc3e8421a2f902024105e44",
+          "bytes": 1405
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "sha256": "4903bf63a6ecd0f24245bd9b7e0d161025d1a62cbf022f3036feb06851f3d4db",
+          "bytes": 41349
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Mask.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.gbr",
+          "sha256": "4fb4fbc24dd5b726aca6d91ad801686411925ca30ac2b055faa4936bb442c6ed",
+          "bytes": 18755
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Paste.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.gbr",
+          "sha256": "8a5cf8b2dc1445b36c2a4621782317362b41f380e85f7fd5bb952e2f97d4d648",
+          "bytes": 17623
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+          "sha256": "037dcabb4ce373e98af25dd55abf6f39a7e1cc8137f101b4857d5a83f8cc0169",
+          "bytes": 79427
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "sha256": "a7ed8d3019094d4538dc820f4f37bbf577c6d3a03b08200a8617d8c051c66144",
+          "bytes": 1366
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "sha256": "b32bed6abc298d50cfa79147a91742928837bfc0322b05fb977652fefd53801d",
+          "bytes": 700
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "sha256": "ac70076289d10f50d32974c7e6d198499a4a30cf966a32e18d7fd84fe3180900",
+          "bytes": 700
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "sha256": "c11a20b1efcf5220dabb519277872e553955abe931051ee949a6f7d8e4529982",
+          "bytes": 1366
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-job.gbrjob",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-job.gbrjob",
+          "sha256": "a3f2631929a683205817c360fe317f9161e6e8534ba9247aaa4be23f4e649da4",
+          "bytes": 4768
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
+          "sha256": "5922fcbfcb62863cf10f2be19094186f30bbd8a12bb818b6ec832b8f751ad0ca",
+          "bytes": 26685
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH.drl",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-NPTH.drl",
+          "sha256": "0229b82def7d39e7472ccb2285df6e592dbff5fd34a16a8015c377eb73bffe81",
+          "bytes": 434
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
+          "sha256": "e56cf7f1db75ed20e20d39d1880d49d3e8141433160b27fcc16f3bfd91cce74e",
+          "bytes": 22368
+        },
+        {
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH.drl",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-PTH.drl",
+          "sha256": "f0224f55841aaed46ec72784e191c2b26368e18b59e511ddd6ba5b06c965c88b",
+          "bytes": 440
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.png",
+          "sha256": "46cb78c3cb763c782f8bc7181c5032d09dae00fdcdd1e4d2c2df8a54b6862254",
+          "bytes": 66967
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.svg",
+          "sha256": "cd19bba0340cfd8b995f976d4436f4505cf6a8502967db4a08d02570a6f0452a",
+          "bytes": 81397
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.png",
+          "sha256": "d107bb75cb9b8d1954bbe93280280e742124f1a81ad5ea79c1f2e4792f7c68ef",
+          "bytes": 62511
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.svg",
+          "sha256": "6ef771176b08cdc675d92cf6474874376485812bef7e36e61811b9f7a4ffc499",
+          "bytes": 80930
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.png",
+          "sha256": "60bed3b54d480bdb699b0973a3aaebaf907a1ae6d5600284d2a50717c9e79c80",
+          "bytes": 60302
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.svg",
+          "sha256": "55b24226c4434517c7aca3aaadb7c430af8854141f73f342920edab78cd79ac3",
+          "bytes": 76774
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.png",
+          "sha256": "5c27b0b951c720d68aae441dc1f082cacd81f93530ee3175035ebc91e529e36a",
+          "bytes": 213844
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
+          "sha256": "c584d6041e0a24563034be8cdaea232d52ede557692d4f31134b52a6182578fb",
+          "bytes": 158666
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.png",
+          "sha256": "52adc7744e74b2018a78ec86e005cccba551481252ce118af759e40624748a49",
+          "bytes": 31757
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
+          "sha256": "bc551491ec2e61a2b2f1f83c51830f032ab204225ece1e3048ee96c22719e85b",
+          "bytes": 1825
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.png",
+          "sha256": "bb51bab1e95a053e03041c62d9874ad0e072e90c42ecb2d5b022612f3217ecc3",
+          "bytes": 136124
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.svg",
+          "sha256": "534b418c48d552559e25356c1317b5b35515388f63dd7b0c79131649a4992340",
+          "bytes": 116014
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.png",
+          "sha256": "3900dc57bfaee394f709659d72290b823c4d4d4eb7c7ceeeee3630fd21316fa3",
+          "bytes": 134468
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.svg",
+          "sha256": "868fca693765fff39d071fe527523e2ed75578e336827c4d7500f1637afb8d3c",
+          "bytes": 114960
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.png",
+          "sha256": "a97e6349d9e13de94a83b5d802c06436c6bbfb7dbc605ba5460be5f736181e01",
+          "bytes": 137212
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.svg",
+          "sha256": "72670471bcb48c18d05e756d906913d4d6d18da6d44f82110cd24e35e8c1590f",
+          "bytes": 108022
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.png",
+          "sha256": "99aa13648f5c73cd5f84b76bd7be12e66ea7242d4c5b08513dd546439e21bae2",
+          "bytes": 125088
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
+          "sha256": "554fb9446af51a578a25e69fc7e5646f1cea99e3764361366ac7ecaeb255a3ee",
+          "bytes": 87155
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.png",
+          "sha256": "634524aac76407d76f180457cbcab7345caba42786a79f2b05296f4db23b2ffd",
+          "bytes": 27005
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.svg",
+          "sha256": "19db174c9a065e9bc8616d4e42424c914da5b4a050eac5fa5dd6e41f72c23ada",
+          "bytes": 2065
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.png",
+          "sha256": "568f31ed598c0d6036573a7746f9895f000871f1859d92a5627eab54374800a6",
+          "bytes": 27777
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.svg",
+          "sha256": "cff2c6296e5cc93ddb84aa1ee996d9b43c878d37a1cad18d8c7d66f89d8dc63c",
+          "bytes": 1631
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.png",
+          "sha256": "114161bb68acb33718bb8229ba871ec323d81f528707027c2bc8258341499675",
+          "bytes": 27550
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.svg",
+          "sha256": "11af4dc3f794206382ea6cdba4af4c264bf90a87c8a519942cda5704828ecd09",
+          "bytes": 1631
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.png",
+          "sha256": "ecf8296ddee07411b8259296396c48c1898abdadaaf79ac9d5b1fc53bf85df5c",
+          "bytes": 27129
+        },
+        {
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.svg",
+          "sha256": "2396147720a19f62d4b8e1da214403a752d2fb18845f97221ab8d8cfb627e54a",
+          "bytes": 2065
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_back-CAD.png",
+          "sha256": "379c3808ac324316017eaf97c4f6f6e76dad3473574f3a15965a7bd5b5d4d6cb",
+          "bytes": 263745
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_back-CAD.svg",
+          "sha256": "7f0c8ce9477471bdf8d75e5ce63fcff99efc6d1beed88a12fd0eeac1f36261f6",
+          "bytes": 318142
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_bottom-comparison.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-comparison.png",
+          "sha256": "76a1e048b208a69c0cffbf6feeda2987e467155a4c5de36ff5028c2d3abaf3c9",
+          "bytes": 439557
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-GERBER.png",
+          "sha256": "00b58e2b6981add59ecbf70e022a158c1fc0ea80b280f3ee5ec0f1e9f1143a46",
+          "bytes": 248773
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-GERBER.svg",
+          "sha256": "21c2d8f61437115f0dc09d0e71ce46aa9aba69b66a1da93d09460c5b609f5ed9",
+          "bytes": 492055
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_front-CAD.png",
+          "sha256": "1297190feb63b96420ba43bcec4a4b4389764bb95206d80e9acd02fc5984e4e7",
+          "bytes": 331662
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_front-CAD.svg",
+          "sha256": "2b6a502e43e9603afa6b5c5923f05517f57eb4672f53d342512024f1b1da65f9",
+          "bytes": 317147
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_top-comparison.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-comparison.png",
+          "sha256": "7718829b41c1a81cd122e2702dbe8c485eee6e54a1fc2a32b271bd56736084a6",
+          "bytes": 573919
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-GERBER.png",
+          "sha256": "67eeac31ecc6039ddd2b8a7654cdeb3426a5cc8611ce722b9ce21ff948cb6640",
+          "bytes": 310010
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-GERBER.svg",
+          "sha256": "a8cfeccd87c7ec105882942f92be10a20242f2ae484c1054370307226b36ef27",
+          "bytes": 471556
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
+          "sha256": "c480fae167b43f5e54e7d0b3213a080555fd9ee5adef88afd2b9d4202cee535e",
+          "bytes": 73530
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
+          "sha256": "7de6d0efa57fbd726cdd3319fc7eccaabb5315d161d3de4e0d487c0b008ff044",
+          "bytes": 143295
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
+          "sha256": "bf326c752a979a1f1833f786c612985868c380f9a9872d2e75e6fb8e8b5f945a",
+          "bytes": 76698
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Mask-GERBER.svg",
+          "sha256": "21f92bb3b5559771fcfb8cf289c6e27fad8dd2a9769d336b2b978f25eeafb29b",
+          "bytes": 143252
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
+          "sha256": "74709c505f23d855273c4e7b4f622ec50d102f8d5c512461410c25c0b2a6ddac",
+          "bytes": 60960
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Paste-GERBER.svg",
+          "sha256": "cdb7bcfb3456e668240174cc300721551fa76b544b7746891607f0d2bdb9826f",
+          "bytes": 143755
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
+          "sha256": "f65d25581713faed845ad9884e22a2cc6090a885b5980f37bade8d09cb6ff01f",
+          "bytes": 190460
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.svg",
+          "sha256": "e65fd8f4d923dbb6f5d296eee6fa44238bd1e5a6eb6d07356dbef54ff9f3f46a",
+          "bytes": 117524
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
+          "sha256": "acaf7683e8f965f6a69f75c793113a600abd8839277ef10532c5525f9b8e9942",
+          "bytes": 25070
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.svg",
+          "sha256": "741e0fb08f636c3116e433ecef7ea730fff714c43796e23964ad028b658f11a0",
+          "bytes": 2321
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
+          "sha256": "60ec4046aad5868f7eed62f9072b1b6f2262a6e24597233a80f0bee432fa36b4",
+          "bytes": 147783
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
+          "sha256": "c57bd304ee209f557bc9436c7db53ce6352544b7424c8e74b229c983566f66d7",
+          "bytes": 151260
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
+          "sha256": "dbf8f2e28d763f7a7c2e7aff721694c03d74e036f2d6a92a86b9e6e67969ffc0",
+          "bytes": 173810
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Mask-GERBER.svg",
+          "sha256": "b776fcc8a066312be1caf2559ed5c4349300dcd3c1168d8de7778c9130aeedc8",
+          "bytes": 150777
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
+          "sha256": "4b1282667845b89f2b2a238caac355009844d130db847c8d3b1b2b4f56624859",
+          "bytes": 141354
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Paste-GERBER.svg",
+          "sha256": "5b2c505ae8936483c235bb248fcc1858a323d2740e1e3c8d69e0ec34339878cb",
+          "bytes": 143137
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
+          "sha256": "12ae8003483c8ca5018750149c9d445d1623aba8e6e9770e6e418ab633ef29ae",
+          "bytes": 100570
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.svg",
+          "sha256": "4b4d70d361d169d67b827affce2ca81d1ef3e84ceeaf44dd3f324992f9b76832",
+          "bytes": 67180
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
+          "sha256": "ed97b4c556f4ab705e006313d377c0580d8d0a527eda79a5f55a4d7bc526d8a8",
+          "bytes": 21427
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu-GERBER.svg",
+          "sha256": "e3e42e814b491c6f2d0dc35a2a34d20fc6146f098b4d82a7cf4b0c9bb2c0c2c7",
+          "bytes": 981
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
+          "sha256": "8175c4a30b3513e9dc5168a98f55d1fb65913daa9d4ee086dd49adf2caf22405",
+          "bytes": 3180
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
+          "sha256": "c2363a362d8a09e81939eab02649d6e0e49fac667e9b0a2a82312e4210b0995f",
+          "bytes": 508
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
+          "sha256": "8175c4a30b3513e9dc5168a98f55d1fb65913daa9d4ee086dd49adf2caf22405",
+          "bytes": 3180
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
+          "sha256": "c2363a362d8a09e81939eab02649d6e0e49fac667e9b0a2a82312e4210b0995f",
+          "bytes": 508
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
+          "sha256": "ed97b4c556f4ab705e006313d377c0580d8d0a527eda79a5f55a4d7bc526d8a8",
+          "bytes": 21427
+        },
+        {
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
+          "sha256": "e3e42e814b491c6f2d0dc35a2a34d20fc6146f098b4d82a7cf4b0c9bb2c0c2c7",
+          "bytes": 981
+        },
+        {
+          "path": "card-REVIEW_ONLY-gerber-drill.zip",
+          "kind": "검토용 CAM ZIP",
+          "label": "card-REVIEW_ONLY-gerber-drill.zip",
+          "sha256": "58b13975c195133af35dc83f8900dba255784b13689a9705f4e2eca9e848ce30",
+          "bytes": 89451
+        }
+      ],
+      "stackNote": "6층 / nominal 1 mm. 층 순서만 표시하며 유전체·동박 두께는 미확정입니다.",
+      "assemblyNote": "표준 패키지 모델 139개에는 DNP R1/R2가 포함됩니다. 3D·STEP에서는 DNP를 제외합니다. X61 섀시 및 실제 슬롯 내부와의 간섭 검증은 남아 있습니다.",
+      "downloadNote": "REVIEW_ONLY 출력입니다. 현재 미배선 상태로 PCB 제작·발주에 사용하지 않습니다.",
+      "reportLinks": [
+        {
+          "label": "아트웍 점검 근거",
+          "path": "../docs/artwork-review.md"
+        },
+        {
+          "label": "3D 모델 점검 근거",
+          "path": "../docs/3d-review.md"
+        },
+        {
+          "label": "유통사 라이브러리 확인",
+          "path": "../docs/library-sources.md"
+        }
+      ],
+      "overview3d": "assets/3d/card-oblique.png",
+      "step": "3d/card-assembly.step",
+      "overviewArtwork": "assets/artwork/card/REVIEW_ONLY_top-GERBER.png",
+      "processFacts": [
+        {
+          "label": "외곽",
+          "value": "30 × 50.95 mm / 폐곡선 검사 확인"
+        },
+        {
+          "label": "홀",
+          "value": "PTH 3개 · NPTH 2개 / 드릴 개수 대조"
+        },
+        {
+          "label": "현재 구리 간격 설정",
+          "value": "Default netclass 0.2 mm"
+        },
+        {
+          "label": "실크 최소 글자",
+          "value": "0.8 mm (제조사 공정 승인 전)"
+        },
+        {
+          "label": "PCIe 배선",
+          "value": "고속 신호 track 0개 / 임피던스·길이 규칙 미확정"
+        }
+      ],
+      "archive": "card-REVIEW_ONLY-gerber-drill.zip"
+    },
+    {
+      "id": "bench",
+      "title": "PCIe 인터페이스 벤치 B0.1",
+      "shortTitle": "벤치 B0.1",
+      "description": "150 × 108 mm · 1.6 mm · Pi 5 외부 호스트 · 두 소켓 / 한 DUT",
+      "project": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro",
+      "pdf": "../docs/schematics/pcie-interface-bench-B0.1-review.pdf",
+      "pages": [
+        {
+          "page": 1,
+          "title": "벤치 구성과 시트 안내",
+          "role": "Pi 5 호스트 역할, FFC 선택 경로 및 2–5페이지 안내",
+          "path": "assets/schematic/bench-01.png",
+          "source": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch"
+        },
+        {
+          "page": 2,
+          "title": "Mini PCIe 시험 경로",
+          "role": "JH1에서 JM1까지 lane·clock·sideband 및 DET_WAKE 분압기",
+          "path": "assets/schematic/bench-02.png",
+          "source": "../hardware/pcie_interface_bench/mini_socket.kicad_sch"
+        },
+        {
+          "page": 3,
+          "title": "일반 PCIe 시험 경로",
+          "role": "JH2에서 JC1까지 lane 0·clock·sideband와 presence 검출",
+          "path": "assets/schematic/bench-03.png",
+          "source": "../hardware/pcie_interface_bench/pcie_socket.kicad_sch"
+        },
+        {
+          "page": 4,
+          "title": "미사용 커넥터 핀과 기구",
+          "role": "미사용 lane의 NC, 나머지 GND 핀, 장착홀",
+          "path": "assets/schematic/bench-04.png",
+          "source": "../hardware/pcie_interface_bench/unused_connectors.kicad_sch"
+        },
+        {
+          "page": 5,
+          "title": "DUT 전원과 전류 측정",
+          "role": "외부 DC 입력, shunt, Kelvin 측정점과 3.3V LED",
+          "path": "assets/schematic/bench-05.png",
+          "source": "../hardware/pcie_interface_bench/bench_power.kicad_sch"
+        }
+      ],
+      "sourceSha256": "791f35daff04d47efbd9eb561aeafdd67b47d52fd9e6aa8a09aeb79a74f39871",
+      "metrics": {
+        "parts": 53,
+        "layers": 4,
+        "unconnected": 124,
+        "drc": 0,
+        "parity": 0,
+        "tracks": 0,
+        "vias": 0,
+        "pads": 327,
+        "erc": 0
+      },
+      "copperLayers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "B.Cu"
+      ],
+      "views": [
+        {
+          "label": "사선 · 현재 PCB",
+          "path": "assets/3d/bench-oblique.png",
+          "note": "KiCad 3D 렌더. 커넥터는 제조사 STEP 모델을 적용했습니다."
+        },
+        {
+          "label": "윗면 · 현재 PCB",
+          "path": "assets/3d/bench-top.png",
+          "note": "KiCad 3D 렌더. 커넥터는 제조사 STEP 모델을 적용했습니다."
+        },
+        {
+          "label": "아랫면 · 현재 PCB",
+          "path": "assets/3d/bench-bottom.png",
+          "note": "KiCad 3D 렌더. 커넥터는 제조사 STEP 모델을 적용했습니다."
+        }
+      ],
+      "models": [
+        {
+          "ref": "C1",
+          "footprint": "C_0805_2012Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C2",
+          "footprint": "C_0805_2012Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C3",
+          "footprint": "C_0805_2012Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C4",
+          "footprint": "C_0805_2012Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "C5",
+          "footprint": "C_0805_2012Metric",
+          "model": "KiCad/Capacitor_SMD.3dshapes/C_0805_2012Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "D1",
+          "footprint": "LED_0603_1608Metric",
+          "model": "KiCad/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "D2",
+          "footprint": "LED_0603_1608Metric",
+          "model": "KiCad/LED_SMD.3dshapes/LED_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "H1",
+          "footprint": "MountingHole_2.7mm_M2.5",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "H2",
+          "footprint": "MountingHole_2.7mm_M2.5",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "H3",
+          "footprint": "MountingHole_3.2mm_M3",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "H4",
+          "footprint": "MountingHole_3.2mm_M3",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "H5",
+          "footprint": "MountingHole_3.2mm_M3",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "H6",
+          "footprint": "MountingHole_3.2mm_M3",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "JC1",
+          "footprint": "PCIE_Samtec_164_02_F_D_TH",
+          "model": "${KIPRJMOD}/../../review/3d/vendor/PCIE-164-02-F-D-TH.stp",
+          "status": "vendor",
+          "side": "윗면",
+          "dnp": false,
+          "note": "제조사 제공 모델. PCB 좌표계에 맞춘 변환값은 모델 보고서에 기록했습니다.",
+          "source": "https://suddendocs.samtec.com/prints/pcie-xxx-02-x-d-th-mkt.pdf"
+        },
+        {
+          "ref": "JH1",
+          "footprint": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+          "model": "KiCad/Connector_FFC-FPC.3dshapes/Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "JH2",
+          "footprint": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+          "model": "KiCad/Connector_FFC-FPC.3dshapes/Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "JM1",
+          "footprint": "MiniPCIe_TE_2041262_1_H6_8",
+          "model": "${KIPRJMOD}/../../review/3d/vendor/c-2041262-1-d-3d.stp",
+          "status": "vendor",
+          "side": "윗면",
+          "dnp": false,
+          "note": "제조사 제공 모델. PCB 좌표계에 맞춘 변환값은 모델 보고서에 기록했습니다.",
+          "source": "https://www.te.com/en/product-2041262-1.html"
+        },
+        {
+          "ref": "JP1",
+          "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
+          "model": "KiCad/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "JP2",
+          "footprint": "TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal",
+          "model": "KiCad/TerminalBlock_Phoenix.3dshapes/TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "JU1",
+          "footprint": "PinHeader_1x04_P2.54mm_Vertical",
+          "model": "KiCad/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R1",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R2",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R3",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R4",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R5",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R6",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R7",
+          "footprint": "R_1206_3216Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R8",
+          "footprint": "R_1206_3216Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R9",
+          "footprint": "R_1206_3216Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R10",
+          "footprint": "R_1206_3216Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R11",
+          "footprint": "R_1206_3216Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_1206_3216Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R12",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R13",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R14",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "R15",
+          "footprint": "R_0603_1608Metric",
+          "model": "KiCad/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+          "status": "stock",
+          "side": "윗면",
+          "dnp": false,
+          "note": "표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.",
+          "source": null
+        },
+        {
+          "ref": "TP1",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP2",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP3",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP4",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP5",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP6",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP7",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP8",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP9",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP10",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP11",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP12",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP13",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP14",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP15",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP16",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP17",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        },
+        {
+          "ref": "TP18",
+          "footprint": "TestPoint_Pad_D1.5mm",
+          "model": "",
+          "status": "not_applicable",
+          "side": "윗면",
+          "dnp": false,
+          "note": "카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.",
+          "source": null
+        }
+      ],
+      "artwork": [
+        {
+          "label": "앞면 합성 · 거버",
+          "path": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.png",
+          "cadPath": "assets/artwork/bench/REVIEW_ONLY_front-CAD.svg",
+          "note": "실제 거버를 다시 읽어 구리·솔더마스크·실크를 합성했습니다. 뒷면은 보기 방향을 확인하십시오."
+        },
+        {
+          "label": "뒷면 합성 · 거버",
+          "path": "assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.png",
+          "cadPath": "assets/artwork/bench/REVIEW_ONLY_back-CAD.svg",
+          "note": "실제 거버를 다시 읽어 구리·솔더마스크·실크를 합성했습니다. 뒷면은 보기 방향을 확인하십시오."
+        },
+        {
+          "label": "F.Cu",
+          "layer": "F.Cu",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
+          "note": "실제 F.Cu 거버 · 327개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In1.Cu",
+          "layer": "In1.Cu",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
+          "note": "실제 In1.Cu 거버 · 176개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "In2.Cu",
+          "layer": "In2.Cu",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
+          "note": "실제 In2.Cu 거버 · 176개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Cu",
+          "layer": "B.Cu",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
+          "note": "실제 B.Cu 거버 · 175개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Mask",
+          "layer": "F.Mask",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
+          "note": "실제 F.Mask 거버 · 337개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Mask",
+          "layer": "B.Mask",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
+          "note": "실제 B.Mask 거버 · 185개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Silkscreen",
+          "layer": "F.Silkscreen",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
+          "note": "실제 F.Silkscreen 거버 · 3241개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Silkscreen",
+          "layer": "B.Silkscreen",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
+          "note": "실제 B.Silkscreen 거버 · 1222개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "F.Paste",
+          "layer": "F.Paste",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
+          "note": "실제 F.Paste 거버 · 134개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "B.Paste",
+          "layer": "B.Paste",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
+          "note": "실제 B.Paste 거버 · 0개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "Edge.Cuts",
+          "layer": "Edge.Cuts",
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.png",
+          "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
+          "note": "실제 Edge.Cuts 거버 · 4개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+        },
+        {
+          "label": "드릴 맵 · NPTH",
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
+          "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
+        },
+        {
+          "label": "드릴 맵 · PTH",
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
+          "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH.drl",
+          "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
+        }
+      ],
+      "issues": [
+        {
+          "severity": "blocker",
+          "title": "PCB 연결 배선 미완료",
+          "detail": "미배선 연결 124건이며 PCIe 고속 배선은 0개입니다. 현재 거버의 생성 성공은 배선 완료를 의미하지 않습니다.",
+          "basis": "Fresh KiCad DRC JSON plus pcbnew track census"
+        },
+        {
+          "severity": "blocker",
+          "title": "제조 적층 구조 미확정",
+          "detail": "전체 보드 두께만 정해져 있습니다. 유전체·동박 두께와 재료를 제조사와 확정해야 임피던스를 계산할 수 있습니다.",
+          "basis": "No (stackup ...) in source board; nominal thickness alone is not a transmission-line definition."
+        },
+        {
+          "severity": "blocker",
+          "title": "PCIe 배선 제약 미설정",
+          "detail": "Default netclass만 있으며 인터페이스별 임피던스·길이·쌍내 편차 규칙이 없습니다. 고속 배선 전에 검증된 조건을 입력해야 합니다.",
+          "basis": "Project net_settings and absence of .kicad_dru"
+        },
+        {
+          "severity": "review",
+          "title": "제조 공정 최소값 검토 필요",
+          "detail": "최소 트랙 폭·실크 간격과 마스크 최소 폭이 0입니다. Default netclass의 구리 간격 0.2 mm는 적용됩니다. 제조사 공정에 맞춘 하한 검사가 필요합니다.",
+          "basis": "KiCad project rules and board mask settings"
+        },
+        {
+          "severity": "review",
+          "title": "표준 패키지 모델의 공차는 미검증",
+          "detail": "모델 경로·표시·회전·위치를 점검했습니다. 표준 패키지 외형만으로 실제 발주 MPN의 높이·세부 형상과 실장 공차를 보증하지 않습니다.",
+          "basis": "모든 footprint의 3D 모델 목록과 변환값 기록"
+        },
+        {
+          "severity": "blocker",
+          "title": "벤치 전체 조립 및 케이블 간섭 미검증",
+          "detail": "Pi 5·FFC·삽입 카드·베이스플레이트·나사·지지대가 포함된 전체 조립 모델은 아직 없습니다. 카드 체결과 케이블 길이·굽힘 공간을 추가 검토해야 합니다.",
+          "basis": "현재 STEP은 캐리어 PCB와 부품 모델 범위"
+        }
+      ],
+      "files": [
+        {
+          "path": "../docs/schematics/pcie-interface-bench-B0.1-review.pdf",
+          "kind": "회로도 PDF",
+          "label": "pcie-interface-bench-B0.1-review.pdf",
+          "sha256": "824821f0b23656275144ca8e824544e4d5b46ff4441fb618eab21b229b283b5c",
+          "bytes": 627866
+        },
+        {
+          "path": "3d/bench-assembly.step",
+          "kind": "3D STEP",
+          "label": "bench-assembly.step",
+          "sha256": "77f7946fc1c9cdbf1adf113df8a12ae7440b859b62b1a0cf27bf82bcc4f681d5",
+          "bytes": 18138657
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_drc.json",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_drc.json",
+          "sha256": "828fbcaf19caa8ecf5643eec76e0973ed3cacd7253b4cfad49fb70b15e888f24",
+          "bytes": 104189
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_export-log.json",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_export-log.json",
+          "sha256": "93739cae63bd78ec7b922c335a55fa3dfaa7535ba22516bcffe591172b2d812a",
+          "bytes": 8279
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
+          "sha256": "7566e46e0c768ca990a5076fa144f611daf7b56bcffc4a774e02a90710fc204b",
+          "bytes": 234
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
+          "sha256": "05fb59d49feb0c07040081a7e0a569c03c324d4bcc9e086b6bee840bfbabcac3",
+          "bytes": 14009
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
+          "sha256": "648eaf3bfcd5e4c4300272c978d562883c71c76bd113cd0111636eae92f258f0",
+          "bytes": 6737
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
+          "sha256": "8fd732e00256d59a1c283d26e91f7d3709434bd68ea50865db4bd107a2665c60",
+          "bytes": 551
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
+          "sha256": "864499bc3ee6cc47725701383879e1c950a0c0aa0a0069434b32a22a3c0c56ca",
+          "bytes": 64410
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
+          "sha256": "e86e725f5cd93f88d2243c07c7a45994161d7368840c78b7291fe78c23da6253",
+          "bytes": 792
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
+          "sha256": "0a30b98b235f845405ae2f98f85608ef12e833e46bb78ebc87c3ed97708761a8",
+          "bytes": 27306
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
+          "sha256": "4d8a268470cbb3a30d67151f666be3ae8e4e2237270cd3918685b5208470515d",
+          "bytes": 12372
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
+          "sha256": "93d9cc39a4021172400b8e961a0eb370528b1a5a1d23b863ee7eec51a7e33044",
+          "bytes": 5802
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
+          "sha256": "9c0cebc032a470f73a55200c49101b8456aa664a2338a5a1053290d8c55fe8d5",
+          "bytes": 173461
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
+          "sha256": "ee047cf800d27469b5e20bf1288fb9acb0f69767c803530920ec1227143fb5b0",
+          "bytes": 267216
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
+          "sha256": "03592b207e7e6d00604d70be4e4f8701b966f9e5bff31cc2b33a5e9f53646ea1",
+          "bytes": 267216
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-job.gbrjob",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-job.gbrjob",
+          "sha256": "d89a5946e8f03f776d8d3edf8e11cbe4e03ae3042149d9720f504ee24faed1df",
+          "bytes": 4022
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
+          "sha256": "f31096690cb1701330f03bd4cd84daf97f3c39c58afbaf7b17d59feed489424b",
+          "bytes": 107835
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
+          "sha256": "3e0aeebb8af58f45ae70f89b08b189e9818de957d6690112fe6816eca249d75e",
+          "bytes": 817
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
+          "sha256": "908fb2650aaa54c6451123ca610a739837d523de07a0a9416e459a3af45319a6",
+          "bytes": 67453
+        },
+        {
+          "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH.drl",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-PTH.drl",
+          "sha256": "fa542fc7c42348878d828ab49c7d017c4bb08239b12201c204f82fc3e521eeae",
+          "bytes": 3309
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu.png",
+          "sha256": "82d2e34e832c9a34a48181a26d075232c76ca2821e269b55022d4f405aa23ca9",
+          "bytes": 29153
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
+          "sha256": "4d1f5dec9015c4014facb4c6e213ff2855c68c1666c67752e6f01c69b7f20de0",
+          "bytes": 43760
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.png",
+          "sha256": "49fb70e91463dac7ef51d1afa0aab2a1b3be70422ff535263aeeb64d1869d177",
+          "bytes": 29552
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
+          "sha256": "3cc847d7366d4593d2e039c76b610f31f2d83a29ab206cecda4a0adbace8ed32",
+          "bytes": 44931
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste.png",
+          "sha256": "e0c3478999c573fa23522959fe6e2b75db785a76d83c8a4a9d31bb86eabaf9b5",
+          "bytes": 20025
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
+          "sha256": "93488ed3d72f3d2bc46b4e3857762f9d4b192e6561dd954291e93ac480a8c27d",
+          "bytes": 22432
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.png",
+          "sha256": "6de2b834f476e8099c57088a40a824476f152ed9a5b08e208c0ab8617d5a5e2d",
+          "bytes": 47516
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
+          "sha256": "1200e5c55dc16da9847838fab83e7cb8cd82de5b076210c022efb7d0cc692d25",
+          "bytes": 90510
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.png",
+          "sha256": "f55f8e86e1a21dc6af443451661992590df502b05744b2745ecdb048b9993bc6",
+          "bytes": 20638
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
+          "sha256": "fef5c112a2b1ddb21e734e55345d4aa8c5a2d763c4c2b2044c500cbcb68df329",
+          "bytes": 22772
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu.png",
+          "sha256": "ee43cb81bd4c94991ea352a4915f510f866cf3aff41c5db5b3cfd76a5bbf2ac6",
+          "bytes": 35451
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
+          "sha256": "d731e0ae736b3de640975d471a4041d2b889c3f914ff4c6ede8c9387d7520c68",
+          "bytes": 80000
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.png",
+          "sha256": "b8c17e2512aa1f67186f4227a8c083d36b5b60a6262af1182a51b31e3a7f7b3e",
+          "bytes": 35409
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
+          "sha256": "020181e2de26ad9df993175148fc90912c8a728e3123405e5fcd4163e034b1ac",
+          "bytes": 81171
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste.png",
+          "sha256": "73560de7ac88bc6e2e4ff737185e9b7093e8b1849fadc85b098c295fe8bc5669",
+          "bytes": 24342
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
+          "sha256": "d08a5c87d47dba92d0344efd2462e70aea74bae779bfe2088db2824b9dd45388",
+          "bytes": 56560
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.png",
+          "sha256": "37992220da525a23f81204a0ba372251ad5269f92979026ceca26723d2c2dee2",
+          "bytes": 79885
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
+          "sha256": "7a3c3c916d1be523e2174381aa05da79d68418252964b538cd278a412c9652f3",
+          "bytes": 205691
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu.png",
+          "sha256": "0a1b55f3176888f2b7bc481845d05cc0798dae8ccae4cc86b814c363e394c44d",
+          "bytes": 50350
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
+          "sha256": "feee981c31d2e7ff4a26a82ecf20aa19c1e76f60aef6543a7bc365fe15aef23b",
+          "bytes": 209407
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu.png",
+          "sha256": "48d5c69f6a68b4dedbd502bc7e2e09a7eeab5d5ea5b9c4eed41bbeb48c95a86a",
+          "bytes": 54336
+        },
+        {
+          "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
+          "sha256": "36a6a2bd89ee1b817a6ede646cf5ab87046d107a64efc539cfc972a6c517fa1b",
+          "bytes": 209407
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_back-CAD.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_back-CAD.png",
+          "sha256": "bab0bc56e50a1ec8c32c65c57f020744aaf602cac4766ba9d9923e0edd3e56aa",
+          "bytes": 62252
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_back-CAD.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_back-CAD.svg",
+          "sha256": "928d0c8c7f788e1f04efc715206f9ae5a375740860936cc6dc7b46ad0bac418a",
+          "bytes": 134381
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-comparison.png",
+          "sha256": "a925d45089181701655b9310d1a754528175991df5465b64a813463899fa82fd",
+          "bytes": 141089
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-GERBER.png",
+          "sha256": "21f16e0f2463e53bbe1ba57fd3ee6dd62ae0329d2a393b99b82a96c0b4ec8d18",
+          "bytes": 73890
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_bottom-GERBER.svg",
+          "sha256": "fa6caf191e1240ab15e937f024fd1069be57c93d55eacfcd81f2ff951fba1ea8",
+          "bytes": 89806
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_front-CAD.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_front-CAD.png",
+          "sha256": "d8eed9803bed7db6de2c220ad038c616e0b5187cbfd741ddb45fc533d1a12735",
+          "bytes": 103025
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_front-CAD.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_front-CAD.svg",
+          "sha256": "238f8007e68fa1a6edc39305577906f7483ac342d95459079060fb64c8ecb696",
+          "bytes": 322316
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.png",
+          "sha256": "326f9d41449d07cd060472c656f5ca5932f4f08513fba485c7df7373c2141ab4",
+          "bytes": 34343
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.svg",
+          "sha256": "f60b87f84c8db8bd2fc1cf59d769e1d7c9e49d5eb713b12f0b0a0b330bf8ce55",
+          "bytes": 12682
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
+          "sha256": "49601c82de3b4c96820d45878e4f870ce0f9e7d04c03858e315e09e18404e3c2",
+          "bytes": 29377
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.svg",
+          "sha256": "3d00e14e63bb9b3fb0bcdeab249c669e316216ac83e34244f84b616f18b0440a",
+          "bytes": 13262
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.png",
+          "sha256": "890f055c1bf9cd9a2bca731114894abec3a4f6b2fcbec012ed9777b3672eb139",
+          "bytes": 13631
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.svg",
+          "sha256": "e9a5667258d70ee4bbd08c78d79b752d67c4858cd99b60dba01d70570f4ed785",
+          "bytes": 281
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
+          "sha256": "eb966543daf3222d0b4f27fc7f5cf0f142d5aa048451385f5cdbed92091d5a80",
+          "bytes": 40244
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.svg",
+          "sha256": "aa1a5474cb20bd77c43b8dbc9a0640574abe7bf18fd2c66fb8eea8887d898d6a",
+          "bytes": 55981
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.png",
+          "sha256": "9c5e556a7c9d34546be8ae54b8149908cff2da81cfb165e7022d88f393a943e7",
+          "bytes": 10360
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.svg",
+          "sha256": "3a35ab01d685f2bc776ea61de47c871975ec63a61cb67b794cfa9ccf10c90e5f",
+          "bytes": 791
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu-GERBER.png",
+          "sha256": "62842a57d77a3e62de3cd8cd4e31598d9719fbd7bcd63daf1a69ef888e9dcf1c",
+          "bytes": 33043
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu-GERBER.svg",
+          "sha256": "149775e141b6167c478e242168d381ece1456dfa0022e05e792e224a2ea1de7d",
+          "bytes": 55989
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
+          "sha256": "2f210258a39aaf484fae77485c4ef720ae221d7cd045a028cfc4f5c24c54d43b",
+          "bytes": 37629
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.svg",
+          "sha256": "270e551bc046c60e28c076d07b2f9bdfcccb8e70124216474e79e31ec0a89c7f",
+          "bytes": 56614
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.png",
+          "sha256": "fe4c0666d07fdc5d5fe504299cbd914037393940b5c34ef024341ab768da06ee",
+          "bytes": 15429
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.svg",
+          "sha256": "9bf207cfee8fe4161a48329f1d87c90d6075ec288e1f032f639297b73888316a",
+          "bytes": 42579
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
+          "sha256": "e2ddcfbdeb9be1b27363daebfe8b8e7388dde087718910bfb8a788b791c960d7",
+          "bytes": 62003
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.svg",
+          "sha256": "031d8dc35f291778ff7682970cdc62c31900584b4f7d89ecd5f843575132d42f",
+          "bytes": 150287
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.png",
+          "sha256": "57c7c862627b10d269b0065916628dd6979047d7bef7b9179289088089c9c1e1",
+          "bytes": 50896
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.svg",
+          "sha256": "f259f50b44056157f66a842b7937b912df840853beb594df7b3c57be77469bde",
+          "bytes": 189732
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu-GERBER.png",
+          "sha256": "57c7c862627b10d269b0065916628dd6979047d7bef7b9179289088089c9c1e1",
+          "bytes": 50896
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu-GERBER.svg",
+          "sha256": "f259f50b44056157f66a842b7937b912df840853beb594df7b3c57be77469bde",
+          "bytes": 189732
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_top-comparison.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-comparison.png",
+          "sha256": "9374e507335fcd405ccc3c5708fc39e2b52e4ad1118287d6257796b105e673c7",
+          "bytes": 216736
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.png",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-GERBER.png",
+          "sha256": "355e9a27bf0d0a4dc06a0a3be5080e36544427563cf5e19f5fe65869e876b6b7",
+          "bytes": 123897
+        },
+        {
+          "path": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.svg",
+          "kind": "CAM / 검사 보고",
+          "label": "REVIEW_ONLY_top-GERBER.svg",
+          "sha256": "4c9e9ffd57e6ce00fa8b5b644290fb02bfdf80e70d35512e7d40383e402bc0f6",
+          "bytes": 292944
+        },
+        {
+          "path": "bench-REVIEW_ONLY-gerber-drill.zip",
+          "kind": "검토용 CAM ZIP",
+          "label": "bench-REVIEW_ONLY-gerber-drill.zip",
+          "sha256": "0f015f190838f8b4f741883586dadf2ca500a594f2038f3d8bb52d0c203aa53f",
+          "bytes": 160382
+        }
+      ],
+      "stackNote": "4층 / nominal 1.6 mm. 층 순서만 표시하며 유전체·동박 두께는 미확정입니다.",
+      "assemblyNote": "캐리어 PCB 기준입니다. Pi 5, FFC, 삽입 카드, 나사·지지대·베이스플레이트는 전체 조립 모델에 포함되지 않았습니다.",
+      "downloadNote": "REVIEW_ONLY 출력입니다. 현재 미배선 상태로 PCB 제작·발주에 사용하지 않습니다.",
+      "reportLinks": [
+        {
+          "label": "아트웍 점검 근거",
+          "path": "../docs/artwork-review.md"
+        },
+        {
+          "label": "3D 모델 점검 근거",
+          "path": "../docs/3d-review.md"
+        },
+        {
+          "label": "유통사 라이브러리 확인",
+          "path": "../docs/library-sources.md"
+        }
+      ],
+      "overview3d": "assets/3d/bench-oblique.png",
+      "step": "3d/bench-assembly.step",
+      "overviewArtwork": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.png",
+      "processFacts": [
+        {
+          "label": "외곽",
+          "value": "150 × 108 mm / 폐곡선 검사 확인"
+        },
+        {
+          "label": "홀",
+          "value": "PTH 175개 · NPTH 10개 / 드릴 개수 대조"
+        },
+        {
+          "label": "현재 구리 간격 설정",
+          "value": "Default netclass 0.2 mm"
+        },
+        {
+          "label": "실크 최소 글자",
+          "value": "0.8 mm (제조사 공정 승인 전)"
+        },
+        {
+          "label": "PCIe 배선",
+          "value": "고속 신호 track 0개 / 임피던스·길이 규칙 미확정"
+        }
+      ],
+      "archive": "bench-REVIEW_ONLY-gerber-drill.zip"
+    }
+  ],
+  "auditSources": {
+    "fabricationSha256": "ab70e40f2dd1dea794db0b818fbfce8d75bd29e84c1dc624fed4c91b0bda0e91",
+    "modelsSha256": "caec008c4c3fc1bd44e02df388dbf24d9e9c5f4abe91a2fbe96d6ac63cc6b6b3",
+    "schematicsSha256": "54ea935618872c61785837bfac4904e227e93e12fdb6db1faff003f836a964e0"
+  },
+  "assetCheck": {
+    "pathsChecked": 121,
+    "missing": []
+  }
+}

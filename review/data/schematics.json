@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "generatedAt": "2026-09-05T16:21:42+09:00",
+  "projects": [
+    {
+      "id": "card",
+      "title": "X61 가속카드 A2",
+      "pdf": "../docs/schematics/x61-accelerator-A2-review.pdf",
+      "schematic": "../hardware/x61_accel/x61_accel.kicad_sch",
+      "pages": [
+        {
+          "page": 1,
+          "title": "PCIe 인터페이스와 시트 안내",
+          "role": "Mini PCIe 접점에서 FPGA로 연결되는 lane·REFCLK·PERST 및 2–9페이지 안내",
+          "path": "assets/schematic/card-01.png",
+          "source": "../hardware/x61_accel/x61_accel.kicad_sch"
+        },
+        {
+          "page": 2,
+          "title": "보호 입력과 순차 전원",
+          "role": "입력 전류 제한, IO→core→aux buck, PG 사슬과 구성 reset",
+          "path": "assets/schematic/card-02.png",
+          "source": "../hardware/x61_accel/power.kicad_sch"
+        },
+        {
+          "page": 3,
+          "title": "플래시 구성과 JTAG",
+          "role": "FPGA–SPI 플래시 배선, 1.8V JTAG, strap과 측정 패드",
+          "path": "assets/schematic/card-03.png",
+          "source": "../hardware/x61_accel/configuration.kicad_sch"
+        },
+        {
+          "page": 4,
+          "title": "FPGA 전원·GND 핀",
+          "role": "381볼 패키지의 전원·GND 연결 및 미사용 SERDES 전원 처리",
+          "path": "assets/schematic/card-04.png",
+          "source": "../hardware/x61_accel/fpga_supply.kicad_sch"
+        },
+        {
+          "page": 5,
+          "title": "전원 필터와 bulk 커패시터",
+          "role": "아날로그 ferrite 필터 및 bank 전원별 bulk 커패시터",
+          "path": "assets/schematic/card-05.png",
+          "source": "../hardware/x61_accel/filters.kicad_sch"
+        },
+        {
+          "page": 6,
+          "title": "FPGA 볼별 디커플링",
+          "role": "전원 볼에 대응하는 49개 100nF 커패시터",
+          "path": "assets/schematic/card-06.png",
+          "source": "../hardware/x61_accel/decoupling.kicad_sch"
+        },
+        {
+          "page": 7,
+          "title": "미사용 FPGA I/O 1",
+          "role": "의도적으로 연결하지 않는 I/O와 NC 표시",
+          "path": "assets/schematic/card-07.png",
+          "source": "../hardware/x61_accel/unused_io.kicad_sch"
+        },
+        {
+          "page": 8,
+          "title": "미사용 FPGA I/O 2",
+          "role": "나머지 I/O, reserved와 NC 핀",
+          "path": "assets/schematic/card-08.png",
+          "source": "../hardware/x61_accel/unused_io_2.kicad_sch"
+        },
+        {
+          "page": 9,
+          "title": "PWR·PG·DONE LED",
+          "role": "감시 신호, Schmitt 버퍼와 open-drain LED 구동",
+          "path": "assets/schematic/card-09.png",
+          "source": "../hardware/x61_accel/debug.kicad_sch"
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "title": "PCIe 인터페이스 벤치 B0.1",
+      "pdf": "../docs/schematics/pcie-interface-bench-B0.1-review.pdf",
+      "schematic": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch",
+      "pages": [
+        {
+          "page": 1,
+          "title": "벤치 구성과 시트 안내",
+          "role": "Pi 5 호스트 역할, FFC 선택 경로 및 2–5페이지 안내",
+          "path": "assets/schematic/bench-01.png",
+          "source": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch"
+        },
+        {
+          "page": 2,
+          "title": "Mini PCIe 시험 경로",
+          "role": "JH1에서 JM1까지 lane·clock·sideband 및 DET_WAKE 분압기",
+          "path": "assets/schematic/bench-02.png",
+          "source": "../hardware/pcie_interface_bench/mini_socket.kicad_sch"
+        },
+        {
+          "page": 3,
+          "title": "일반 PCIe 시험 경로",
+          "role": "JH2에서 JC1까지 lane 0·clock·sideband와 presence 검출",
+          "path": "assets/schematic/bench-03.png",
+          "source": "../hardware/pcie_interface_bench/pcie_socket.kicad_sch"
+        },
+        {
+          "page": 4,
+          "title": "미사용 커넥터 핀과 기구",
+          "role": "미사용 lane의 NC, 나머지 GND 핀, 장착홀",
+          "path": "assets/schematic/bench-04.png",
+          "source": "../hardware/pcie_interface_bench/unused_connectors.kicad_sch"
+        },
+        {
+          "page": 5,
+          "title": "DUT 전원과 전류 측정",
+          "role": "외부 DC 입력, shunt, Kelvin 측정점과 3.3V LED",
+          "path": "assets/schematic/bench-05.png",
+          "source": "../hardware/pcie_interface_bench/bench_power.kicad_sch"
+        }
+      ]
+    }
+  ]
+}

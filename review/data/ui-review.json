@@ -1,0 +1,33 @@
+{
+  "method": "Manual browser interaction through Codex in-app browser",
+  "checked_at_utc": "2026-09-05T07:58:30.840673+00:00",
+  "viewport_px": [
+    1280,
+    720
+  ],
+  "review_html_sha256": "5e1243ce4304fdaa9b69a87c7d9df7eafb068479ce1274c1e7ee003c8825c39f",
+  "source_boards": {
+    "card": "eb064d64f6191057454f8bc3d1d6436b7287b4b6e5de3d9068f3ad529a0c0453",
+    "bench": "791f35daff04d47efbd9eb561aeafdd67b47d52fd9e6aa8a09aeb79a74f39871"
+  },
+  "checks": {
+    "no_horizontal_page_overflow": true,
+    "all_visible_images_loaded": true,
+    "both_project_switches": true,
+    "three_d_view_switch": true,
+    "gerber_cad_mode_switch": true,
+    "copper_layer_and_drill_map_switch": true,
+    "schematic_page_switch": true,
+    "image_zoom_fit_and_scroll": true,
+    "model_search_and_filters": true,
+    "package_match_U1_and_vendor_JC1_JM1_labels": true
+  },
+  "screenshots": [
+    "review/overview.png",
+    "review/comparison.png"
+  ],
+  "limitations": [
+    "Desktop viewport checked; no claim of a full device matrix.",
+    "3D is three fixed KiCad renders per board; STEP files carry the assembly geometry."
+  ]
+}

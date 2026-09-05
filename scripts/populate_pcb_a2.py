@@ -169,4 +169,6 @@ pcb.ZONE_FILLER(b).Fill(b.Zones())
 title=b.GetTitleBlock(); title.SetRevision('A2'); title.SetTitle('X61 FPGA - hardware placement review')
 title.SetComment(0,'NOT FOR FABRICATION - initial GND/SW routing only; remaining routing pending')
 txt=pcb.PCB_TEXT(b); txt.SetText('A2 PCB HARDWARE REVIEW\nNOT FOR FABRICATION'); txt.SetPosition(pos(115,65)); txt.SetLayer(pcb.Dwgs_User); txt.SetTextSize(pos(1,1)); b.Add(txt)
+from audit_3d import attach_models
+attach_models(b,'card')
 pcb.SaveBoard(str(BUILD/'x61_accel.kicad_pcb'),b)

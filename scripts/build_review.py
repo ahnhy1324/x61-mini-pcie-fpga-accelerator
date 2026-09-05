@@ -1,0 +1,176 @@
+"""Build the offline hardware review from real CAD/CAM/3D audit outputs.
+
+Does not run FPGA software. --draft permits stale source hashes only for UI work.
+Normal builds reject stale exports, absent assets and mismatched model counts.
+"""
+from pathlib import Path
+from datetime import datetime, timezone, timedelta
+import argparse
+import hashlib
+import json
+import re
+import zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+REVIEW=ROOT/'review'
+DRAFT=argparse.ArgumentParser()
+DRAFT.add_argument('--draft',action='store_true')
+draft=DRAFT.parse_args().draft
+read=lambda p:json.loads(p.read_text(encoding='utf-8'))
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+
+def relative(path):
+    path=str(path).replace('\\','/')
+    return path[7:] if path.startswith('review/') else path
+
+def file_entry(path,kind,label=None):
+    p=REVIEW/relative(path)
+    if not p.is_file():
+        if draft:return None
+        raise FileNotFoundError(p)
+    return {'path':relative(path),'kind':kind,'label':label or p.name,'sha256':sha(p),'bytes':p.stat().st_size}
+
+fabrication=read(REVIEW/'data/fabrication.json')
+schematics={p['id']:p for p in read(REVIEW/'data/schematics.json')['projects']}
+model_report=read(REVIEW/'data/models.json')
+model_projects={p['id']:p for p in model_report['projects']}
+now=datetime.now(timezone(timedelta(hours=9))).isoformat(timespec='seconds')
+projects=[]
+
+for key,fb in fabrication['boards'].items():
+    m=model_projects[key];s=schematics[key];stats=fb['stats'];checks=fb['checks']
+    if not draft:
+        assert sha(ROOT/fb['source'])==fb['source_sha256'],f'{key}: regenerate fabrication report after board changes'
+        assert sha(ROOT/m['board'])==m['board_sha256'],f'{key}: regenerate model report after board changes'
+        assert len(m['footprints'])==stats['footprints'],f'{key}: incomplete model inventory'
+        assert fb['cam']['outline_extent_agrees_with_cad_within_0_01mm'],f'{key}: CAM outline mismatch'
+        assert fb['cam']['drill_object_total_matches_cad'],f'{key}: CAM drill mismatch'
+        for output in fb['outputs']:
+            assert sha(ROOT/output['path'])==output['sha256'],f"{key}: altered CAM output {output['path']}"
+    dimensions=stats['outline_nominal_bbox_mm'][2:]
+    card=key=='card';short='가속카드 A2' if card else '벤치 B0.1'
+    title='X61 가속카드 A2' if card else 'PCIe 인터페이스 벤치 B0.1'
+    boardpath='../'+m['board']
+    p={'id':key,'title':title,'shortTitle':short,
+       'description':f"{dimensions[0]:g} × {dimensions[1]:g} mm · {stats['nominal_thickness_mm']:g} mm · "+('Mini PCIe Gen1 x1 목표' if card else 'Pi 5 외부 호스트 · 두 소켓 / 한 DUT'),
+       'project':boardpath.replace('.kicad_pcb','.kicad_pro'),'pdf':s['pdf'],'pages':s['pages'],
+       'sourceSha256':fb['source_sha256'],
+       'metrics':{'parts':stats['footprints'],'layers':len(stats['copper_layers']),'unconnected':checks['unconnected_items'],
+         'drc':checks['drc_violations'],'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
+         'pads':stats['pads_numbered'],'erc':None},
+       'copperLayers':stats['copper_layers'],'views':[],'models':[],'artwork':[],'issues':[],'files':[],
+       'stackNote':f"{len(stats['copper_layers'])}층 / nominal {stats['nominal_thickness_mm']:g} mm. 층 순서만 표시하며 유전체·동박 두께는 미확정입니다.",
+       'assemblyNote':('표준 패키지 모델 139개에는 DNP R1/R2가 포함됩니다. 3D·STEP에서는 DNP를 제외합니다. X61 섀시 및 실제 슬롯 내부와의 간섭 검증은 남아 있습니다.' if card else '캐리어 PCB 기준입니다. Pi 5, FFC, 삽입 카드, 나사·지지대·베이스플레이트는 전체 조립 모델에 포함되지 않았습니다.'),
+       'downloadNote':'REVIEW_ONLY 출력입니다. 현재 미배선 상태로 PCB 제작·발주에 사용하지 않습니다.',
+       'reportLinks':[{'label':'아트웍 점검 근거','path':'../docs/artwork-review.md'},{'label':'3D 모델 점검 근거','path':'../docs/3d-review.md'},{'label':'유통사 라이브러리 확인','path':'../docs/library-sources.md'}]}
+    # Read the latest ERC result, not the DRC count or a hard-coded success value.
+    erc_path=ROOT/('build/erc.rpt' if card else 'build/bench/erc.rpt')
+    if erc_path.exists():
+        text=erc_path.read_text(encoding='utf-8')
+        match=re.search(r'ERC.*?(\d+) 오류 (\d+) 경고',text)
+        if match:p['metrics']['erc']=int(match[1])+int(match[2])
+    if p['metrics']['erc'] is None and not draft:raise RuntimeError('ERC report unavailable: '+str(erc_path))
+
+    for v in sorted(m['views'],key=lambda v:'oblique' not in v['path']):
+        angle='사선' if 'oblique' in v['path'] else '윗면' if 'top' in v['path'] else '아랫면'
+        p['views'].append({'label':angle+' · 현재 PCB','path':relative(v['path']),
+          'note':'KiCad 3D 렌더. '+('주황색은 도면 치수로 만든 근사 외형입니다.' if m['counts'].get('approximate',0) else 'U1은 디지키의 동일 패키지 라이브러리 모델입니다.' if card else '커넥터는 제조사 STEP 모델을 적용했습니다.')+(' DNP R1/R2는 제외했습니다.' if card else '')})
+    p['overview3d']=p['views'][0]['path']
+    p['step']=next(relative(e['path']) for e in m['exports'] if str(e['path']).lower().endswith(('.step','.stp')))
+    for ref in m['footprints']:
+        modelnames=[x['path'].replace('${KICAD9_3DMODEL_DIR}/','KiCad/') for x in ref.get('models',[])]
+        notes={'stock':'표준 패키지 형상. 발주 MPN의 높이·공차를 인증한 모델은 아닙니다.',
+          'not_applicable':'카드 접점·노출 패드·고정홀 등 별도 실장 부품 모델 비대상.',
+          'missing':'현재 해석 가능한 3D 모델이 없습니다.',
+          'approximate':'제조사 도면 치수를 사용한 근사 외형. 세부 형상·체결 검증에는 사용할 수 없습니다.',
+          'package_match':'디지키 / Ultra Librarian의 동일 caBGA381 패키지 모델. 설계의 정확한 FPGA 품번에 대한 제조사 CAD는 아닙니다. 치수·볼 배열 대조 근거는 3D 보고서에 있습니다.',
+          'vendor':'제조사 제공 모델. PCB 좌표계에 맞춘 변환값은 모델 보고서에 기록했습니다.'}
+        p['models'].append({'ref':ref['ref'],'footprint':ref['footprint'],'model':' | '.join(modelnames),
+          'status':ref['status'],'side':'윗면' if ref.get('board_side')=='top' else '아랫면',
+          'dnp':ref.get('dnp',False),'note':notes.get(ref['status'],ref.get('note','')),'source':ref.get('source')})
+
+    base=REVIEW/'assets/artwork'/key
+    for side,label in [('top','앞면 합성'),('bottom','뒷면 합성')]:
+        cg='front' if side=='top' else 'back'
+        p['artwork'].append({'label':label+' · 거버','path':f'assets/artwork/{key}/REVIEW_ONLY_{side}-GERBER.png',
+          'cadPath':f'assets/artwork/{key}/REVIEW_ONLY_{cg}-CAD.svg',
+          'note':'실제 거버를 다시 읽어 구리·솔더마스크·실크를 합성했습니다. 뒷면은 보기 방향을 확인하십시오.'})
+    p['overviewArtwork']=p['artwork'][0]['path']
+    layer_order=stats['copper_layers']+['F.Mask','B.Mask','F.Silkscreen','B.Silkscreen','F.Paste','B.Paste','Edge.Cuts']
+    def layer_name(layer):return Path(layer['file']).stem.rsplit('-',1)[-1].replace('_','.')
+    for layer in sorted(fb['cam']['layers'],key=lambda a:layer_order.index(layer_name(a))):
+        name=layer_name(layer);stem=Path(layer['file']).stem
+        p['artwork'].append({'label':name,'layer':name,'path':relative(layer.get('png') or layer['svg']),
+          'cadPath':f'assets/artwork/{key}/cad-layers/{stem}.svg','file':relative(layer['file']),
+          'note':f"실제 {name} 거버 · {layer['objects']}개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."})
+    for drill in fb['cam']['drills']:
+        stem=Path(drill['file']).stem
+        # Drill maps are exported by KiCad; include them when available in the layer picker.
+        candidates=list((REVIEW/'fabrication'/key).glob(stem+'-drl_map.svg'))
+        if candidates:p['artwork'].append({'label':'드릴 맵 · '+drill['plating_from_kicad_filename'],
+          'path':str(candidates[0].relative_to(REVIEW)).replace('\\','/'),'file':relative(drill['file']),
+          'note':'KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다.'})
+    minimum_silk=min((t['height_mm'] for t in stats['silkscreen_text']),default=None)
+    default=next((c for c in stats['net_settings']['classes'] if c['name']=='Default'),{})
+    p['processFacts']=[{'label':'외곽','value':f"{dimensions[0]:g} × {dimensions[1]:g} mm / 폐곡선 검사 확인"},
+       {'label':'홀','value':f"PTH {stats['pth_holes']}개 · NPTH {stats['npth_holes']}개 / 드릴 개수 대조"},
+       {'label':'현재 구리 간격 설정','value':f"Default netclass {default.get('clearance','미정')} mm"},
+       {'label':'실크 최소 글자','value':f'{minimum_silk:g} mm (제조사 공정 승인 전)' if minimum_silk else '미확인'},
+       {'label':'PCIe 배선','value':f"고속 신호 track {stats['high_speed_track_segments']}개 / 임피던스·길이 규칙 미확정"}]
+    for issue in fb['issues']:
+        suffix=issue['id'].replace(key+'-','')
+        translated={
+          'incomplete-routing':('PCB 연결 배선 미완료',f"미배선 연결 {checks['unconnected_items']}건이며 PCIe 고속 배선은 {stats['high_speed_track_segments']}개입니다. 현재 거버의 생성 성공은 배선 완료를 의미하지 않습니다."),
+          'stackup':('제조 적층 구조 미확정','전체 보드 두께만 정해져 있습니다. 유전체·동박 두께와 재료를 제조사와 확정해야 임피던스를 계산할 수 있습니다.'),
+          'constraints':('PCIe 배선 제약 미설정','Default netclass만 있으며 인터페이스별 임피던스·길이·쌍내 편차 규칙이 없습니다. 고속 배선 전에 검증된 조건을 입력해야 합니다.'),
+          'manufacturing-minima':('제조 공정 최소값 검토 필요','최소 트랙 폭·실크 간격과 마스크 최소 폭이 0입니다. Default netclass의 구리 간격 0.2 mm는 적용됩니다. 제조사 공정에 맞춘 하한 검사가 필요합니다.'),
+          'finger-finish':('카드 접점 도금·모서리 공정 미확정','거버에는 접점 형상이 있지만 최종 도금·베벨·보드 두께 및 외곽 공차를 승인한 제작 사양서가 없습니다.')}
+        title,detail=translated.get(suffix,(issue['finding'],issue.get('follow_up','')))
+        p['issues'].append({'severity':'blocker' if issue['severity'] in ('BLOCKER','HIGH') else 'review',
+          'title':title,'detail':detail,'basis':issue['basis']})
+    p['issues'].append({'severity':'review','title':'표준 패키지 모델의 공차는 미검증',
+       'detail':'모델 경로·표시·회전·위치를 점검했습니다. 표준 패키지 외형만으로 실제 발주 MPN의 높이·세부 형상과 실장 공차를 보증하지 않습니다.',
+       'basis':'모든 footprint의 3D 모델 목록과 변환값 기록'})
+    if card:
+        if any(x['ref']=='U1' and x['status']=='approximate' for x in p['models']):
+            p['issues'].append({'severity':'review','title':'FPGA U1은 치수 기반 근사 외형','detail':'17 × 17 × 1.76 mm 외형을 Lattice 패키지 도면 기준으로 표시했습니다. X61 섀시·열전달재·실장 공차를 포함한 실제 간섭 검증은 남아 있습니다.','basis':'Lattice 패키지 도면 / 모델 보고서'})
+        elif any(x['ref']=='U1' and x['status']=='package_match' for x in p['models']):
+            p['issues'].append({'severity':'review','title':'FPGA U1 라이브러리 모델의 적용 범위','detail':'LFE5U-25F-8BG381C용 caBGA381 모델을 기구 패키지 대조 후 사용했습니다. 회로의 LFE5UM-25F-8BG381C 품번·전기 핀 연결은 유지했습니다. 실장 공차·최대 높이와 X61 섀시 간섭은 별도 검토 대상입니다.','basis':'디지키 / Ultra Librarian / Lattice 패키지 도면 — 3D 보고서'})
+        p['issues'] += [
+          {'severity':'blocker','title':'USB-C 상세 회로와 저전압 보호 미완료','detail':'카드 분리 상태의 USB-C 프로그래밍 포트는 검토안이며 CAD에 아직 없습니다. 현재 PG 사슬도 FPGA 전체 정상 동작 범위를 보장하는 저전압 보호는 아닙니다.','basis':'docs/debug-and-usbc.md / docs/schematic-review.md'}]
+    else:
+        if any(x['ref']=='JC1' and x['status']=='approximate' for x in p['models']):
+            p['issues'].append({'severity':'review','title':'PCIe JC1은 치수 기반 근사 외형','detail':'Samtec 도면에 근거한 주황색 외형입니다. 내부 접점·카드 삽입 공간·위치결정 핀의 상세 모델은 아닙니다.','basis':'Samtec 제품 도면 / 모델 보고서'})
+        p['issues'] += [
+          {'severity':'blocker','title':'벤치 전체 조립 및 케이블 간섭 미검증','detail':'Pi 5·FFC·삽입 카드·베이스플레이트·나사·지지대가 포함된 전체 조립 모델은 아직 없습니다. 카드 체결과 케이블 길이·굽힘 공간을 추가 검토해야 합니다.','basis':'현재 STEP은 캐리어 PCB와 부품 모델 범위'}]
+    if any(x['status']=='missing' for x in p['models']):p['issues'].append({'severity':'review','title':'누락된 부품 3D 모델','detail':'부품별 모델 목록의 누락 분류를 확인하십시오.','basis':'모델 파일 경로 검사'})
+    files=[file_entry(s['pdf'],'회로도 PDF'),file_entry(p['step'],'3D STEP')]
+    for f in fb['outputs']:files.append(file_entry(f['path'],'CAM / 검사 보고'))
+    for f in m['exports']:files.append(file_entry(f['path'],'3D STEP'))
+    unique={f['path']:f for f in files if f}
+    p['files']=list(unique.values())
+    outzip=REVIEW/f'{key}-REVIEW_ONLY-gerber-drill.zip'
+    with zipfile.ZipFile(outzip,'w',zipfile.ZIP_DEFLATED) as z:
+        for file in sorted((REVIEW/'fabrication'/key).iterdir()):
+            if file.is_file():z.write(file,'REVIEW_ONLY/'+file.name)
+        z.writestr('REVIEW_ONLY/SOURCE_SHA256.txt',fb['source']+'\n'+fb['source_sha256']+'\n')
+    p['archive']=outzip.name
+    p['files'].append(file_entry(p['archive'],'검토용 CAM ZIP'))
+    projects.append(p)
+
+data={'version':1,'generatedAt':now,'status':'REVIEW_ONLY_NOT_FOR_FABRICATION','draft':draft,'kicadVersion':'9.0.7','projects':projects,
+      'auditSources':{'fabricationSha256':sha(REVIEW/'data/fabrication.json'),'modelsSha256':sha(REVIEW/'data/models.json'),'schematicsSha256':sha(REVIEW/'data/schematics.json')}}
+paths=[]
+paths += ['../docs/review-guide.md','../docs/schematic-review.md']
+for p in projects:
+    paths += [p['project'],p['pdf'],p['step'],p['archive']]
+    paths += [x['path'] for x in p['views']+p['pages']+p['reportLinks']]
+    for a in p['artwork']:paths.extend(a[k] for k in ('path','cadPath','file') if a.get(k))
+missing=sorted({path for path in paths if not (REVIEW/path).is_file()})
+if missing and not draft:raise FileNotFoundError('Review assets missing: '+str(missing))
+data['assetCheck']={'pathsChecked':len(set(paths)),'missing':missing}
+(REVIEW/'data/review.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+template=(ROOT/'scripts/review_template.html').read_text(encoding='utf-8')
+blob=json.dumps(data,ensure_ascii=False).replace('</','<\/')
+(REVIEW/'index.html').write_text(template.replace('__REVIEW_DATA__',blob),encoding='utf-8',newline='\n')
+print(json.dumps({'projects':len(projects),'pages':sum(len(p['pages']) for p in projects),'models':sum(len(p['models']) for p in projects),'assets_checked':len(set(paths)),'missing':missing,'draft':draft},ensure_ascii=False))

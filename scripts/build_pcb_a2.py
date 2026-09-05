@@ -395,12 +395,29 @@ from schematic_layout_a2 import rework
 rework(globals())
 
 # Hierarchy references; global labels intentionally connect between pages.
+sheet_guide = {
+    'power': ('Power sequence', 'Input protection + 3 bucks', 'IO -> core -> auxiliary'),
+    'configuration': ('Flash / JTAG', 'Boot straps + 1.8 V JTAG', 'SPI flash + test points'),
+    'fpga_supply': ('FPGA supplies', 'All power and ground balls', '381-ball package inventory'),
+    'filters': ('Rail filters', 'Analog ferrites + bulk caps', 'Bank supply distribution'),
+    'decoupling': ('Decoupling', '49 local 100 nF capacitors', 'Supply-ball assignments'),
+    'unused_io': ('Unused I/O - 1', 'Intentionally open I/O', 'NC marks retained'),
+    'unused_io_2': ('Unused I/O - 2', 'Other I/O + reserved balls', 'NC marks retained'),
+    'debug': ('Status LEDs', 'PWR / PG / DONE indicators', 'Schmitt + open-drain drive'),
+}
+note(main, 'SHEET GUIDE - open a box in KiCad, or use the PDF page number',20,188,1.1)
 for i,(name,p) in enumerate((k,v) for k,v in pages.items() if k!='x61_accel'):
     x=20+(i%3)*39; y=195+(i//3)*23
     pages[main]['body'].append(f'''(sheet (at {x} {y}) (size 35 15) (stroke (width 0.254) (type default)) (fill (color 0 0 0 0)) (uuid "{p['sheet']}")
      (property "Sheetname" "{name}" (at {x} {y-1} 0) (effects (font (size 1 1)) (justify left bottom)))
      (property "Sheetfile" "{name}.kicad_sch" (at {x} {y+16} 0) (effects (font (size 0.8 0.8)) (justify left top)))
      (instances (project "x61_accel" (path "/{root_id}" (page "{i+2}")))))''')
+    title, line1, line2 = sheet_guide[name]
+    note(main, f'{i+2:02d} - {title}', x+1.5, y+3.5, 1.1)
+    note(main, line1, x+1.5, y+8, 0.9)
+    note(main, line2, x+1.5, y+12, 0.9)
+note(main, 'These boxes link to existing circuit sheets; they are not empty circuit placeholders.',20,267,1.0)
+note(main, 'Sheet references: matching global net labels connect signals between pages.',20,272,1.0)
 for name,p in pages.items():
     text=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{p['id']}") (paper "A3")
     (title_block (title "{p['title']}") (date "2026-09-05") (rev "A2") (comment 1 "PCB HARDWARE REVIEW - NOT FOR FABRICATION"))
