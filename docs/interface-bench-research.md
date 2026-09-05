@@ -63,7 +63,9 @@ KiCad 9 `pcbnew.FootprintLoad`로 세 파일을 다시 읽어 접점 수와 번�
 
 가속카드가 1.5 V를 사용하지 않더라도 범용 Mini PCIe 벤치에서는 별도 문제다. Mini CEM Rev1.2 Table 3-9의 normal/peak 값은 +3.3Vaux 1.1 A/2.75 A, +1.5 V 375 mA/500 mA이며 허용오차는 각각 ±9%, ±5%다. 따라서 1.5 V를 NC로 둔 가속카드 전용 어댑터를 범용 Mini 슬롯이라고 부르지 않는다. [Mini CEM Rev1.2, p55](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf)
 
-초기 벤치의 외부 전원 입력에는 12 V, 3.3 V, 1.5 V의 정격과 극성, GND, 전류 제한값을 실크로 구분한다. 외부 PSU와 호스트 FFC의 5 V를 직접 연결하지 않는다. 대기전원·WAKE·보조전원·hot-plug 기능을 구현하지 않은 초기 cold-boot 시험은 해당 기능의 검증을 대신하지 않는다. 전원과 카드 교체는 호스트까지 꺼진 상태에서 수행한다. 이 절차와 정격은 이번 벤치의 운용 범위이며 표준 인증 주장이 아니다.
+초기 벤치의 외부 전원 입력에는 12 V, 3.3 V, 1.5 V의 정격과 극성, GND, 전류 제한값을 실크로 구분한다. 외부 PSU와 호스트 FFC의 5 V를 직접 연결하지 않는다. B0.1에서는 호스트 FFC 5 V를 DET_WAKE 검출용 3.6kΩ/6.8kΩ 분압기에만 사용한다. 규격의 다른 허용안은 상시 3.3 V에서의 2.2kΩ pull-up이며, 외부 DUT 전원 상태에 검출을 의존시키지 않도록 host 5 V 방식을 선택했다. [Raspberry Pi PCIe 규격 §2.1.2, p6](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
+
+WAKE와 보조전원 접점이 연결되어 있어도 대기·자동 전원 관리·hot-plug 동작이 검증된 것은 아니다. 초기 cold-boot 시험은 해당 기능의 검증을 대신하지 않는다. 전원과 카드 교체는 호스트까지 꺼진 상태에서 수행한다. 이 절차와 정격은 이번 벤치의 운용 범위이며 표준 인증 주장이 아니다.
 
 Mini 소켓의 USB 36/38은 PCIe에서 자동으로 생기지 않는다. USB 전용 WWAN, Bluetooth 복합 카드 등을 시험하려면 별도 USB 호스트 경로가 필요하다. UIM/SIM, RF, SMBus, W_DISABLE#, WWAN/WLAN/WPAN LED는 각각 지원 여부를 기록한다. 처음에는 미지원 기능을 NC로 명시하고 `PCIe ONLY` 등 실크로 범위를 알린다.
 

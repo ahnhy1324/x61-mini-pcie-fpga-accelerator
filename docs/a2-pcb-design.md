@@ -4,7 +4,7 @@
 
 ## 현재 구현
 
-KiCad 프로젝트에 9장 회로도와 152개 부품을 넣었습니다. FPGA 381볼 전체, 카드 접점, 전원, 구성 플래시, JTAG, 리셋, 클록 및 디커플링을 실제 넷으로 연결했습니다. PCB에는 앞뒤 부품 배치, 스위칭 노드 6개 선분, 입력 커패시터 GND 연결 3개 선분·비아 3개, 내부 GND 영역 2개가 있습니다. **나머지 배선은 진행 중이며 제작 데이터가 아닙니다.**
+KiCad 프로젝트에 9장 회로도와 153개 부품을 넣었습니다. FPGA 381볼 전체, 카드 접점, 전원, 구성 플래시, JTAG, 리셋, 클록 및 디커플링을 실제 넷으로 연결했습니다. PCB에는 앞뒤 부품 배치, 스위칭 노드 6개 선분, 입력 커패시터 GND 연결 3개 선분·비아 3개, 내부 GND 영역 2개가 있습니다. **나머지 배선은 진행 중이며 제작 데이터가 아닙니다.**
 
 | 회로도 | 내용 |
 |---|---|
@@ -29,11 +29,13 @@ Mini Card CEM Rev1.2 [S13] 및 ECP5 자료 [S11, S12, S15, S16]를 설계 기준
 |---|---|---|
 | J1.33/31 HOST_TX +/- | U1.Y5/Y6 | FPGA 수신으로 직결하는 넷; 외부 RX capacitor 추가 없음 |
 | J1.25/23 HOST_RX +/- | U1.W4/W5 | C1/C2 100nF를 거쳐 FPGA 송신 연결 |
-| J1.13/11 REFCLK +/- | U1.Y11/Y12 | R1/R2 49.9Ω shunt 후 C3/C4 100nF AC coupling |
+| J1.13/11 REFCLK +/- | U1.Y11/Y12 | C3/C4 100nF AC coupling; R1/R2 49.9Ω shunt는 기본 DNP |
 | J1.22 PERST# | U7 → U1.R1 | SN74LVC1G07, 1.8V pull-up을 사용한 비반전 open-drain 변환 |
 | J1.7 CLKREQ# | R3 0Ω → GND | 초기 시험용 지속 clock request |
 
-클록 회로는 HCSL 입력을 가정한 프로젝트 설계입니다. SERDES reference 입력의 **내부 DC bias 활성화 / 내부 종단 Hi-Z**가 이 외부 종단 구성의 조건입니다. 내부 100Ω까지 함께 켜는 구성을 전제로 하지 않습니다. 이는 하드웨어 연결 조건의 기록이며 이번 단계에서 FPGA 설정 코드를 작성하지 않았습니다. 실제 host 출력에 이미 다른 종단이 있다면 R1/R2 실장 조건을 다시 검토합니다. 데이터 수신기의 PCIe 종단 설정과 reference clock 종단 설정은 별개입니다.
+클록 회로는 PCIe 호스트의 source-terminated REFCLK를 기준으로 하며 **R1/R2는 기본 미실장(DNP)**입니다. 호스트 측 종단에 카드 측 49.9Ω shunt를 무조건 추가하지 않습니다. 두 footprint는 실제 소스가 별도 receiver-side 종단을 요구할 때만 회로와 신호 진폭을 검토해 사용하는 선택지입니다. [PCI-SIG 설계 지침 slide 17, TI 보관본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf).
+
+C3/C4 뒤 SERDES reference 입력은 **내부 DC bias 활성화 / 내부 종단 Hi-Z**가 필요합니다. 이는 하드웨어 연결 조건의 기록이며 이번 단계에서 FPGA 설정 코드를 작성하지 않았습니다. 데이터 수신기의 PCIe 종단 설정과 reference clock 종단 설정은 별개입니다. [회로도 재검토](schematic-review.md)에 수정 근거와 남은 검증을 기록했습니다.
 
 R3은 기동 시 clock 요청을 구성 완료에 의존하지 않도록 한 시험용 strap입니다. 동적 CLKREQ#/저전력 clock 제어를 구현한 회로가 아니므로 전체 전원 관리 적합성을 주장하지 않습니다. 완전한 모바일 전원 관리가 필요하면 이 자리에 기본 asserted 상태를 보장하는 제어 회로를 설계합니다.
 
@@ -49,12 +51,14 @@ R3은 기동 시 clock 요청을 구성 완료에 의존하지 않도록 한 시
 | U4 TPS62822DLCR | I/O 1.800V; 200k/100k 0.1% divider |
 | U3 TPS62822DLCR | 코어 1.101V; 83.5k/100k 0.1% divider |
 | U5 TPS62822DLCR | 보조 원전원 2.496V; 316k/100k 0.1% divider |
-| U8 TPS3808G18DBVR | 1.8V 감시, core/aux PG를 MR#에 연결, CT 개방으로 nominal 20ms 지연 |
+| U8 TPS3808G18DBVR | 1.8V 감시, 마지막 PG_AUX를 MR#에 연결, CT 개방으로 nominal 20ms 지연 |
 | U6 W25Q32JWZPIQ | 1.8V, 32Mbit, WSON-8 6×5mm; IO0–3 및 EP 접지 연결 |
 | L1–L3 DFE201610P-R47M=P2 | 470nH ±20%, 해당 P-series 풋프린트 |
 | FB1–FB5 BLM18PG121SN1D | 120Ω@100MHz, 최대 DCR 0.05Ω 후보 |
 
-U4의 PG가 core/aux buck을 enable합니다. U3/U5의 open-drain PG를 묶어 supervisor MR#로 보내고, supervisor가 PROGRAM#을 유지합니다. PG의 검출 범위가 FPGA 권장 전압 범위의 정밀 검증을 대신하지는 않습니다. 종료·brownout 시 rail 간 방전 순서는 아직 검증하지 않았습니다. 부품값과 후보 MPN은 [BOM](../hardware/x61_accel/bom-a2.csv)에 있습니다.
+기동 순서는 **IO_1V8 → PG_IO → CORE_1V1 → PG_CORE → RAW_2V5 → PG_AUX → U8의 PROGRAM_N 해제**입니다. U4 PG가 U3 EN을, U3 PG가 U5 EN을 각각 제어하도록 분리했습니다. IO PG만으로 core와 aux를 동시에 켜던 연결을 수정해 core/VCCA 계통이 먼저 기동하도록 했습니다. [ECP5 데이터시트 §3.5, p52](https://www.latticesemi.com/view_document?document_id=50461). R34는 PG_CORE의 별도 pull-up입니다. 부품값과 후보 MPN은 [BOM](../hardware/x61_accel/bom-a2.csv)에 있습니다.
+
+**이 PG 연결은 완전한 brownout 보호가 아닙니다.** TPS62822의 falling PG 검출은 목표 전압의 90–94% 범위이며 FPGA의 해당 동작 rail 하한보다 낮아질 수 있습니다. PG가 high인 동안에도 이미 권장 동작 전압을 벗어날 수 있으므로 PG LED와 PROGRAM_N만으로 rail 정상이나 고장 보호를 판정하지 않습니다. 정밀 저전압 검출, rail 간 종료·방전 순서, ferrite 뒤 전압 및 기동 과도 파형은 추가 회로 검토·실측 항목입니다. [TPS62822 전기 특성](https://www.ti.com/lit/ds/symlink/tps62822.pdf), [ECP5 권장 동작 조건](https://www.latticesemi.com/view_document?document_id=50461).
 
 구성 모드는 CFG[2:0]=010입니다. JTAG는 **1.8V VTREF 감지 방식**의 별도 pogo pad 배열이며 표준 케이블 핀아웃을 주장하지 않습니다. J2의 1~6번은 VTREF, GND, TCK, TMS, TDI, TDO입니다. 외부 프로그래머가 VTREF에 전원을 공급하는 사용법은 설계하지 않았습니다. PROGRAM# pull-up은 supervisor 권고 범위에 맞춰 10kΩ로 정했고 상승 시간을 확인해야 합니다. 플래시 구성 시간과 PCIe 열거 준비 시간의 관계는 하드웨어 시험 항목입니다.
 
@@ -80,7 +84,7 @@ X61의 슬롯 연결·전원 공급 능력·BIOS 동작·높이 실측은 실기
 
 ## 검증
 
-KiCad 9.0.7: ERC 오류/경고 0, 배치·현재 copper의 DRC 위반 0, 회로도–PCB parity 문제 0. 별도로 **미배선 연결 455건**이 남아 있습니다. 770개 numbered pad를 KiCad가 직접 내보낸 넷리스트와 대조했습니다. 381볼 집합 및 핵심 인터페이스 연결도 독립 검사했습니다. 이 결과는 기능·SI/PI·제조 통과가 아닙니다.
+KiCad 9.0.7: ERC 오류/경고 0, 배치·현재 copper의 DRC 위반 0, 회로도–PCB parity 문제 0. 별도로 **미배선 연결 456건**이 남아 있습니다. 772개 numbered pad를 KiCad가 직접 내보낸 넷리스트와 대조했습니다. 381볼 집합 및 핵심 인터페이스 연결도 독립 검사했습니다. 이 결과는 기능·SI/PI·제조 통과가 아닙니다.
 
 `scripts/validate.ps1`은 CAD 검사만 실행합니다. 생성 스크립트는 수동 편집한 CAD를 덮어쓰지 않도록 hash를 검사합니다. A2 이후 직접 KiCad에서 편집해도 되며, 수동 편집 후 초기 생성기를 무조건 재실행하지 않습니다.
 

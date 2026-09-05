@@ -29,6 +29,9 @@
 | S22 | [Murata DFE201610P](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx) | P-R47M=P2, 470nH, DCR 및 패키지 후보 확인 |
 | S23 | [Murata ferrite component list 2602](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-fb-s-2602.ashx?cvid=20260515010000000000&la=en-sg) | BLM18PG121SN1, 120Ω@100MHz, DCR 0.05Ω, 0603 후보 확인 |
 | S24 | [Lattice Package Diagrams 8.8](https://www.latticesemi.com/view_document?document_id=213) | p121 caBGA381 도면 이미지: A max 1.76mm, 17×17mm. Mini Card 앞면 높이 검토 |
+| S25 | [PCI-SIG PCIe Design Guides, TI 보관본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf) | slide 17 source-terminated reference clock. A2 REFCLK shunt 기본 DNP 수정 근거 |
+| S26 | [TI PCIe Clocking, SNAA386](https://www.ti.com/lit/an/snaa386/snaa386.pdf) | §4.1 PCIe clock 종단 검토; ECP5 EXTREF 내부 bias/종단 설정은 S15/S16과 함께 적용 |
+| S27 | [Raspberry Pi Connector for PCIe](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) | 16핀 FFC 핀 매핑·케이블. §2.1.2 p6의 DET_WAKE 3k6/6k8 분압기와 상시 3.3V / 2k2 대안 확인 |
 
 S4 구버전 검색 결과 URL은 실패했지만 제품 페이지의 `view_document?document_id=50482` 링크로 최신 문서를 읽었습니다. 다른 실패 링크는 검증 완료로 표시하지 않았습니다.
 

@@ -11,14 +11,14 @@ USB-C는 **카드를 X61에서 분리한 상태에서 카드 자체 포트에 �
 | 표시 | 부품 | 켜짐의 의미 | 꺼졌을 때 확인 |
 |---|---|---|---|
 | PWR | D1 / R31 1kΩ | 현재 슬롯 입력 전압 존재 | 입력 전압과 극성, LED 실장 |
-| PG | D2 / R32 1kΩ | IO 기동 후 core/aux PG가 high | TP4/5, 각 rail, 입력 제한 |
+| PG | D2 / R32 1kΩ | IO→core→aux 기동 사슬의 마지막 PG_AUX가 high | TP4/5, PG_CORE, 각 rail, 입력 제한 |
 | DONE | D3 / R33 1kΩ | 구성 DONE 노드가 high | TP1/2/3, 플래시와 JTAG |
 
 U10 `SN74LVC2G17DCKR`가 DONE/PG의 느린 open-drain 상승을 Schmitt 입력으로 받는다. U9 `SN74LVC2G06DCKR`는 그 출력을 반전하여 LED cathode를 sink한다. 두 IC는 1.8V를 쓰고 C84/C85 100nF로 바이패스한다. LED 전류는 3.3V 계통에서 공급하여 FPGA 구성 핀과 PG pull-up에 LED 부하를 직접 걸지 않는다. [TI Schmitt 버퍼](https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf), [TI open-drain 드라이버](https://www.ti.com/lit/ds/symlink/sn74lvc2g06.pdf).
 
 LED는 저전류 적색 0603 후보로, 최종 MPN과 약 1mA에서의 밝기는 선정 전이다. 3.3V, Vf=2.0V, sink=0.1V 가정 시 약 1.2mA다. 3.6V와 저항 -1%, Vf=0이라는 보수적 상한에서도 채널당 3.64mA로 드라이버의 1.65V/4mA 시험 조건 이내다. 실제 Vf·밝기·온도는 부품 선정 후 확인한다. 슬롯 소비 예산에는 세 LED와 버퍼를 합쳐 12mA를 추가 할당한다.
 
-PWR와 PG는 FPGA 코드 없이 관찰할 수 있다. DONE은 구성 신호 관측이며 PCIe 링크 성공이나 사용자 로직 정상 표시가 아니다. 전원 상승 중 잠깐의 점등, 미실장 FPGA의 pull-up만으로 DONE high가 되는 경우도 있어 LED만으로 합격 판정하지 않는다. USB 전원 회로를 구현할 때 PWR 공급점은 슬롯 입력에서 선택된 공통 3.3V 입력으로 옮긴다.
+PWR와 PG는 FPGA 코드 없이 관찰할 수 있다. PG는 regulator 상태 표시이며 정밀 전압 감시나 완전한 brownout 보호가 아니다. TPS62822의 PG falling threshold보다 FPGA rail의 권장 동작 하한이 높을 수 있으므로 각 rail 전압과 과도 파형을 별도로 확인한다. DONE은 구성 신호 관측이며 PCIe 링크 성공이나 사용자 로직 정상 표시가 아니다. 전원 상승 중 잠깐의 점등, 미실장 FPGA의 pull-up만으로 DONE high가 되는 경우도 있어 LED만으로 합격 판정하지 않는다. USB 전원 회로를 구현할 때 PWR 공급점은 슬롯 입력에서 선택된 공통 3.3V 입력으로 옮긴다.
 
 ## NC 처리
 
@@ -32,7 +32,7 @@ NC와 아직 연결해야 하는 미배선은 다르다. 검사 스크립트는 
 |---|---|---|
 | TP11 | GND | 저속 측정 기준 |
 | TP7 / TP8 / TP9 / TP10 | VIN_PROTECTED / CORE_1V1 / IO_1V8 / RAW_2V5 | 약 3.3 / 1.101 / 1.800 / 2.496V 확인 |
-| TP4 / TP5 | PG_IO / PG_CORE_AUX | 순차 기동 상태 |
+| TP4 / TP5 | PG_IO / PG_AUX | 첫 단계 및 마지막 단계의 PG; 중간 PG_CORE는 U3 PG·R34·U5 EN 노드에서 확인 |
 | TP6 | INPUT_FAULT_N | 입력 제한·고장 상태, low가 active |
 | TP1 / TP2 / TP3 | PROGRAM_N / INIT_N / DONE | 구성 리셋 및 구성 상태 |
 

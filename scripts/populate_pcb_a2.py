@@ -36,7 +36,7 @@ for net in netlist.findall('.//nets/net'):
         ref,pin=node.get('ref'),node.get('pin')
         if ref in parts and pin in parts[ref]['pins']:
             expected=parts[ref]['pins'][pin]
-            assert expected is None or expected==net.get('name'),(ref,pin,expected,net.get('name'))
+            assert expected is None or expected==net.get('name').rsplit('/',1)[-1],(ref,pin,expected,net.get('name'))
             parts[ref]['pins'][pin]=net.get('name')
 netobjects={}
 for p in parts.values():
@@ -68,6 +68,7 @@ for ref,p in parts.items():
         net=p['pins'].get(n)
         pad.SetNet(netobjects[net] if net else b.FindNet(0))
     f.SetAttributes(f.GetAttributes() & ~pcb.FP_EXCLUDE_FROM_BOM)
+    f.SetDNP(bool(p.get('dnp')))
     f.Reference().SetVisible(False); f.Value().SetVisible(False)
 footprints={f.GetReference():f for f in b.GetFootprints()}
 def pad_at(ref,number): return next(p for p in footprints[ref].Pads() if p.GetNumber()==number)
@@ -133,7 +134,7 @@ for label,x,y in [('PWR',108,76.1),('PG',111,76.1),('DONE',119,76.1),('1',113.25
 silk('X61 FPGA A2',127.5,98.5,angle=90,size=1)
 silk('J2 1V8',115,76.1)
 silk('PCIE x1',112,115.4)
-for ref,label in [('TP1','PRG#'),('TP2','INIT#'),('TP3','DONE'),('TP4','PGIO'),('TP5','PGCA'),('TP6','FLT#'),('TP7','VIN'),('TP8','1V1'),('TP9','1V8'),('TP10','2V5'),('TP11','GND')]:
+for ref,label in [('TP1','PRG#'),('TP2','INIT#'),('TP3','DONE'),('TP4','PGIO'),('TP5','PGA'),('TP6','FLT#'),('TP7','VIN'),('TP8','1V1'),('TP9','1V8'),('TP10','2V5'),('TP11','GND')]:
     x,y,_,_=parts[ref]['place']
     if ref=='TP1': x,y=109.7,74.4
     if ref=='TP2': x=107.0

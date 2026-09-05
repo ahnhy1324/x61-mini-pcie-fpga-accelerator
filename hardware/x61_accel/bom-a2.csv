@@ -5,8 +5,8 @@ C1,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,TX AC coupling,ENGINEERING_REVIE
 C2,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,TX AC coupling,ENGINEERING_REVIEW_NOT_RELEASED
 C3,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,Reference AC coupling; internal DC bias required,ENGINEERING_REVIEW_NOT_RELEASED
 C4,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,Reference AC coupling; internal DC bias required,ENGINEERING_REVIEW_NOT_RELEASED
-R1,49.9 1%,Resistor_SMD:R_0402_1005Metric,"HCSL shunt, host clock topology must be verified",ENGINEERING_REVIEW_NOT_RELEASED
-R2,49.9 1%,Resistor_SMD:R_0402_1005Metric,"HCSL shunt, host clock topology must be verified",ENGINEERING_REVIEW_NOT_RELEASED
+R1,49.9 1%,Resistor_SMD:R_0402_1005Metric,DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture,DNP_ENGINEERING_REVIEW_NOT_RELEASED
+R2,49.9 1%,Resistor_SMD:R_0402_1005Metric,DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture,DNP_ENGINEERING_REVIEW_NOT_RELEASED
 R3,0,Resistor_SMD:R_0402_1005Metric,Static clock request for bench; dynamic power management excluded,ENGINEERING_REVIEW_NOT_RELEASED
 U7,SN74LVC1G07DBVR,Package_TO_SOT_SMD:SOT-23-5,,ENGINEERING_REVIEW_NOT_RELEASED
 R4,4.7k,Resistor_SMD:R_0402_1005Metric,,ENGINEERING_REVIEW_NOT_RELEASED
@@ -151,3 +151,4 @@ R32,1k 1%,Resistor_SMD:R_0402_1005Metric,LED current limit; low-current red LED 
 D2,RED_0603_LOW_CURRENT,LED_SMD:LED_0603_1608Metric,PG hardware indicator; final LED MPN/brightness review,ENGINEERING_REVIEW_NOT_RELEASED
 R33,1k 1%,Resistor_SMD:R_0402_1005Metric,LED current limit; low-current red LED engineering candidate,ENGINEERING_REVIEW_NOT_RELEASED
 D3,RED_0603_LOW_CURRENT,LED_SMD:LED_0603_1608Metric,DONE hardware indicator; final LED MPN/brightness review,ENGINEERING_REVIEW_NOT_RELEASED
+R34,100k,Resistor_SMD:R_0402_1005Metric,Core PG pull-up: VCCA before VCCAUXA,ENGINEERING_REVIEW_NOT_RELEASED

@@ -2,7 +2,7 @@
 
 ## 목적과 기준 호스트
 
-X61 가속카드뿐 아니라 다른 Mini PCIe/PCIe 카드의 전원·리셋·링크·열거·기능을 단계별로 확인한다. 사용자는 새 호스트 보드를 선정하는 조건을 확인했다. **B0 기준은 Raspberry Pi 5 + 64비트 Linux + 이 프로젝트의 DUT 캐리어 + 전류 제한형 벤치 PSU**다. Pi 5가 Linux 및 Root Complex를 담당하고 캐리어가 카드 소켓과 측정 지점을 제공한다. Pi 5의 외부 인터페이스는 PCIe Gen2 x1이다. [공식 제품 사양](https://www.raspberrypi.com/products/raspberry-pi-5/).
+X61 가속카드뿐 아니라 다른 Mini PCIe/PCIe 카드의 전원·리셋·링크·열거·기능을 단계별로 확인한다. 사용자는 새 호스트 보드를 선정하는 조건을 확인했다. **B0.1 기준은 Raspberry Pi 5 + 64비트 Linux + 이 프로젝트의 DUT 캐리어 + 전류 제한형 벤치 PSU**다. Pi 5가 Linux 및 Root Complex를 담당하고 캐리어가 카드 소켓과 측정 지점을 제공한다. Pi 5의 외부 인터페이스는 PCIe Gen2 x1이다. [공식 제품 사양](https://www.raspberrypi.com/products/raspberry-pi-5/).
 
 초기 X61 카드의 목표는 Gen1 x1이다. 물리 x16 소켓으로 더 긴 카드를 받을 수 있지만 전기 연결은 lane 0뿐이다. x1 협상, AArch64 드라이버와 전원 요구가 맞는 카드를 시험한다. x8/x16 대역폭, 75W 카드, GPU, 모든 PCIe 카드의 동작을 보장하지 않는다. 고속 다중 레인 카드의 본래 성능까지 시험하려면 이후 x86 호스트/다중 레인 인터페이스를 추가한다. 동시 두 카드 시험에는 두 root port 또는 PCIe switch가 필요하다.
 
@@ -35,7 +35,7 @@ flowchart LR
 
 ## 현재 CAD
 
-캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 4장과 부품 51개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다.
+캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 부품 53개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다. B0.1에서는 DET_WAKE 검출 분압기를 수정하고 미사용 커넥터 핀을 별도 시트로 분리했다. 주요 연결은 연속된 wire로 다시 그렸다. [회로도 재검토](schematic-review.md)를 참조한다.
 
 PCB는 150×108mm, nominal 1.6mm 4층 배치 초안이다. 내부 GND 영역 2개를 두었다. 외곽과 부품 배치는 CAD에 있으나 **전원·PCIe·USB 배선은 아직 없다**. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer가 구현된 상태로 해석하지 않는다.
 
@@ -47,15 +47,17 @@ PCB는 150×108mm, nominal 1.6mm 4층 배치 초안이다. 내부 GND 영역 2�
 
 | FFC 핀 | 호스트 기준 신호 | 캐리어 처리 |
 |---|---|---|
-| 1, 2 | Pi의 5V | NC, DUT 전원과 분리 |
+| 1, 2 | Pi의 5V | 해당 DET_WAKE 분압기 위쪽 R2/R4만 공급; DUT rail과 분리 |
 | 3, 6, 9, 12 | GND | 공통 신호 기준 |
 | 4, 5 | REFCLK +/− | 선택한 소켓 clock |
 | 7, 8 | HOST_RX +/− | DUT TX에서 수신 |
 | 10, 11 | HOST_TX +/− | DUT RX로 송신 |
 | 13 | PWR_EN | 100kΩ pulldown + 측정 TP |
-| 14 | DET_WAKE | 외부 상시 3.3V 입력에서 2.2kΩ pull-up, DUT WAKE# |
+| 14 | DET_WAKE | 호스트 5V에서 3.6kΩ/6.8kΩ 분압, DUT open-drain WAKE# |
 | 15 | CLKREQ# | Mini 직결 / CEM 경로는 지속 요청 |
 | 16 | PERST# | 소켓 reset + 측정 TP |
+
+DET_WAKE는 JH1 경로의 R2=3.6kΩ / R14=6.8kΩ, JH2 경로의 R4=3.6kΩ / R15=6.8kΩ로 만든다. 모두 1%이며 아래쪽 저항은 GND로 연결한다. 5.0V 기준 무부하 nominal 검출 전압은 `5×6.8/(3.6+6.8)≈3.27V`, 출력 저항은 약 2.35kΩ다. R2/R4 위쪽만 해당 FFC 1/2번의 호스트 5V를 사용하고, 외부 DUT 3.3V·3.3Vaux와 묶지 않는다. 따라서 호스트 검출을 외부 DUT 전원에 의존시키지 않으며, 이 분압기가 DUT에 동작 전원을 공급하지도 않는다. 규격이 허용하는 상시 3.3V / 2.2kΩ 대안과 달리 B0.1은 호스트 5V 분압 방식을 선택했다. 실제 DET_WAKE의 부하·입력 임계값·기동 파형은 실물 검증 항목이다. [공식 PCIe 커넥터 규격 §2.1.2, p6](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
 
 Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방향과 실제 pin 1→pin 1 연속성을 조립 전 대조한다. 반대 면 접촉형, 50mm 이하, GND plane을 가진 90Ω±10% FFC를 기준으로 한다. 카메라용 범용 FFC로 대체하지 않는다. PCB 배선 임피던스는 이 케이블 숫자를 그대로 복사하지 않고 카드 인터페이스와 제조 stackup에 맞춰 정한다.
 
@@ -63,7 +65,7 @@ Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방�
 
 ## 전원·측정 범위
 
-B0는 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V와 DUT rail을 연결하지 않는다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
+B0.1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V는 DET_WAKE 검출 분압기에만 사용한다. DUT rail은 외부 전원 입력에서만 공급한다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
 
 | rail | 초기 저전력 시험 상한* | 측정 경로 |
 |---|---|---|
@@ -91,6 +93,6 @@ B0는 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전�
 
 ## 현재 검사 결과
 
-KiCad 9.0.7: ERC 오류/경고 0, 배치 DRC 위반 0, 회로도 parity 0. 독립 checker는 부품 51개·패드 323개·두 경로의 TX/RX 방향·전원 분리·presence·고속 TP 분기 부재를 확인했다. **track 0개, 미배선 118건**이다. `scripts/validate_interface_bench.ps1`로 재검사한다. 제조 가능한 보드나 실제 동작한 호스트라고 보고하지 않는다.
+KiCad 9.0.7: ERC 오류/경고 0, 배치 DRC 위반 0, 회로도 parity 0. 독립 checker는 부품 53개·패드 327개·두 경로의 TX/RX 방향·전원 분리·presence·고속 TP 분기 부재를 확인했다. 변경 전 전체 핀 그룹과도 비교해 DET_WAKE 수정 외 연결이 유지되는지 검사했다. **track 0개, 미배선 124건**이다. `scripts/validate_interface_bench.ps1`로 재검사한다. 제조 가능한 보드나 실제 동작한 호스트라고 보고하지 않는다.
 
-![B0 캐리어 앞면 배치 — 배선 전](previews/interface-bench-front.png)
+![B0.1 캐리어 앞면 배치 — 배선 전](previews/interface-bench-front.png)

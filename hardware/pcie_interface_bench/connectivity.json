@@ -1,13 +1,13 @@
 {
-  "status": "B0_UNROUTED",
+  "status": "B0.1_UNROUTED_REVIEWED_DIVIDER",
   "parts": [
     {
       "ref": "JH1",
       "value": "Pi5_PCIe_FFC_16",
       "footprint": "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
       "pins": {
-        "1": null,
-        "2": null,
+        "1": "PI5V_M",
+        "2": "PI5V_M",
         "3": "GND",
         "4": "M_CLK_P",
         "5": "M_CLK_N",
@@ -24,13 +24,13 @@
         "16": "M_PERST_N",
         "MP": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/f3089a17-55a0-528b-a72d-d53e9977f904",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/f3089a17-55a0-528b-a72d-d53e9977f904",
       "place": [
         82,
         153,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "R1",
@@ -40,29 +40,29 @@
         "1": "M_PWR_EN",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/b6c503f6-7865-52da-8bad-ba4f5f592fbf",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/b6c503f6-7865-52da-8bad-ba4f5f592fbf",
       "place": [
         112,
         100,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "R2",
-      "value": "2.2k",
+      "value": "3.6k 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
-        "1": "M_3V3_IN",
+        "1": "PI5V_M",
         "2": "M_WAKE_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/47fb3aa4-736c-520c-a906-1fed57485769",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/47fb3aa4-736c-520c-a906-1fed57485769",
       "place": [
         117,
         100,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "TP1",
@@ -71,13 +71,13 @@
       "pins": {
         "1": "M_PWR_EN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3a113787-8c65-5a36-9fe7-ca38cb45b446",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/3a113787-8c65-5a36-9fe7-ca38cb45b446",
       "place": [
         112,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "TP2",
@@ -86,13 +86,13 @@
       "pins": {
         "1": "M_PERST_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/df63d412-81e8-5da9-b2af-04c8401d7ce3",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/df63d412-81e8-5da9-b2af-04c8401d7ce3",
       "place": [
         117,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "TP3",
@@ -101,21 +101,21 @@
       "pins": {
         "1": "M_WAKE_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6f73e802-7b58-5e13-b1cf-13147a00d1ca",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/6f73e802-7b58-5e13-b1cf-13147a00d1ca",
       "place": [
         122,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "mini_socket"
     },
     {
       "ref": "JH2",
       "value": "Pi5_PCIe_FFC_16",
       "footprint": "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
       "pins": {
-        "1": null,
-        "2": null,
+        "1": "PI5V_C",
+        "2": "PI5V_C",
         "3": "GND",
         "4": "C_CLK_P",
         "5": "C_CLK_N",
@@ -132,13 +132,13 @@
         "16": "C_PERST_N",
         "MP": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/844d53ae-8fd5-5d7d-a32c-9fc94fb0473c",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/844d53ae-8fd5-5d7d-a32c-9fc94fb0473c",
       "place": [
         174,
         153,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "R3",
@@ -148,29 +148,29 @@
         "1": "C_PWR_EN",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/801d07ff-b365-5bbc-a991-1a0bf266dc3d",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/801d07ff-b365-5bbc-a991-1a0bf266dc3d",
       "place": [
         157,
         100,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "R4",
-      "value": "2.2k",
+      "value": "3.6k 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
-        "1": "C_3V3_IN",
+        "1": "PI5V_C",
         "2": "C_WAKE_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3d4e38e5-d2ef-5121-ab89-fed4b4ade1a4",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/3d4e38e5-d2ef-5121-ab89-fed4b4ade1a4",
       "place": [
         162,
         100,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "R5",
@@ -180,13 +180,13 @@
         "1": "C_CLKREQ_N",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/846e1500-66f0-5a8d-8d4e-306888d1cefb",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/846e1500-66f0-5a8d-8d4e-306888d1cefb",
       "place": [
         167,
         100,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "TP4",
@@ -195,13 +195,13 @@
       "pins": {
         "1": "C_PWR_EN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/3526958b-b993-5d65-8b8e-5e05a7c1916b",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/3526958b-b993-5d65-8b8e-5e05a7c1916b",
       "place": [
         157,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "TP5",
@@ -210,13 +210,13 @@
       "pins": {
         "1": "C_PERST_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/0795bfab-b5ef-5737-9f3e-3b73433ff7c2",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/0795bfab-b5ef-5737-9f3e-3b73433ff7c2",
       "place": [
         162,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "TP6",
@@ -225,13 +225,13 @@
       "pins": {
         "1": "C_WAKE_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/184376a0-b918-5edb-b557-fec8efbdee19",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/184376a0-b918-5edb-b557-fec8efbdee19",
       "place": [
         167,
         106,
         0
       ],
-      "sheet": "pcie_interface_bench"
+      "sheet": "pcie_socket"
     },
     {
       "ref": "JM1",
@@ -292,7 +292,7 @@
         "19": null,
         "17": null
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/94600c8e-e5f9-5005-8edc-a2d6d98114f7",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/94600c8e-e5f9-5005-8edc-a2d6d98114f7",
       "place": [
         82,
         132,
@@ -310,7 +310,7 @@
         "3": "M_USB_P",
         "4": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/4dedd0a8-4943-5abc-9536-332c75618719",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/4dedd0a8-4943-5abc-9536-332c75618719",
       "place": [
         105,
         110,
@@ -488,7 +488,7 @@
         "A80": null,
         "A81": null
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/5b0c0ee6-f7a3-5f8e-bc47-1c4dcd6aac1c",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/5b0c0ee6-f7a3-5f8e-bc47-1c4dcd6aac1c",
       "place": [
         195,
         137,
@@ -504,7 +504,7 @@
         "1": "C_3V3_IN",
         "2": "C_PRSNT_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/9eeb438b-d625-568f-9df0-15de533cc9e5",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/9eeb438b-d625-568f-9df0-15de533cc9e5",
       "place": [
         172,
         100,
@@ -519,7 +519,7 @@
       "pins": {
         "1": "C_PRSNT_N"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/7a88e48b-be5f-58f0-bced-48d7f96f8125/d25dfc44-11e9-522f-b6fa-a185ba1536a3",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/d25dfc44-11e9-522f-b6fa-a185ba1536a3",
       "place": [
         177,
         106,
@@ -536,7 +536,7 @@
         "2": "M_3V3_IN",
         "3": "M_1V5_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/fd9d082a-739d-5283-9319-13bc393cb7c3",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/fd9d082a-739d-5283-9319-13bc393cb7c3",
       "place": [
         115,
         75,
@@ -554,7 +554,7 @@
         "3": "C_12V_IN",
         "4": "C_AUX_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/41d912df-755e-55ee-b244-54cf41520b7d",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/41d912df-755e-55ee-b244-54cf41520b7d",
       "place": [
         160,
         75,
@@ -570,7 +570,7 @@
         "1": "M_3V3_IN",
         "2": "M_3V3"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/1e1154ff-6d68-588f-b5ff-85f7369f2060",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/1e1154ff-6d68-588f-b5ff-85f7369f2060",
       "place": [
         113,
         87,
@@ -585,7 +585,7 @@
       "pins": {
         "1": "M_3V3_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/47a5504b-79a4-5cc6-926e-a4856b4d88cc",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/47a5504b-79a4-5cc6-926e-a4856b4d88cc",
       "place": [
         111,
         94,
@@ -600,7 +600,7 @@
       "pins": {
         "1": "M_3V3"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/0223f23f-cd99-5a99-910f-1a1e162bc6c5",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/0223f23f-cd99-5a99-910f-1a1e162bc6c5",
       "place": [
         116,
         94,
@@ -616,7 +616,7 @@
         "1": "M_3V3",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/50a43afe-aca7-59b0-b602-fa40f0a0e3f2",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/50a43afe-aca7-59b0-b602-fa40f0a0e3f2",
       "place": [
         119,
         87,
@@ -632,7 +632,7 @@
         "1": "M_1V5_IN",
         "2": "M_1V5"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/9fe1ac41-5d77-5c1c-a530-25828f299001",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/9fe1ac41-5d77-5c1c-a530-25828f299001",
       "place": [
         129,
         87,
@@ -647,7 +647,7 @@
       "pins": {
         "1": "M_1V5_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/6f0987d1-24e6-5885-b67c-94c4346bb5bc",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/6f0987d1-24e6-5885-b67c-94c4346bb5bc",
       "place": [
         127,
         94,
@@ -662,7 +662,7 @@
       "pins": {
         "1": "M_1V5"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/253b891a-4bf6-5eca-885b-77b7eccf0a91",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/253b891a-4bf6-5eca-885b-77b7eccf0a91",
       "place": [
         132,
         94,
@@ -678,7 +678,7 @@
         "1": "M_1V5",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/4ce60fe5-5818-5e2a-a658-f252ccbfd1c8",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/4ce60fe5-5818-5e2a-a658-f252ccbfd1c8",
       "place": [
         135,
         87,
@@ -694,7 +694,7 @@
         "1": "C_3V3_IN",
         "2": "C_3V3"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/fe5a3d08-d1de-5e91-9ee5-d4f32f29e4a8",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/fe5a3d08-d1de-5e91-9ee5-d4f32f29e4a8",
       "place": [
         145,
         87,
@@ -709,7 +709,7 @@
       "pins": {
         "1": "C_3V3_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/23624217-b470-5c7c-a4b1-d8df8ff020cb",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/23624217-b470-5c7c-a4b1-d8df8ff020cb",
       "place": [
         143,
         94,
@@ -724,7 +724,7 @@
       "pins": {
         "1": "C_3V3"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2f638fdd-3096-59a8-b490-6b7e1421582a",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/2f638fdd-3096-59a8-b490-6b7e1421582a",
       "place": [
         148,
         94,
@@ -740,7 +740,7 @@
         "1": "C_3V3",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/8331f5ca-594d-5861-8902-2d07052393d5",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/8331f5ca-594d-5861-8902-2d07052393d5",
       "place": [
         151,
         87,
@@ -756,7 +756,7 @@
         "1": "C_12V_IN",
         "2": "C_12V"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/4fcd7f71-d74c-5d4e-b19b-9e5603f0e995",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/4fcd7f71-d74c-5d4e-b19b-9e5603f0e995",
       "place": [
         161,
         87,
@@ -771,7 +771,7 @@
       "pins": {
         "1": "C_12V_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/458c7ce1-066f-5728-a176-a4a820725e2f",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/458c7ce1-066f-5728-a176-a4a820725e2f",
       "place": [
         159,
         94,
@@ -786,7 +786,7 @@
       "pins": {
         "1": "C_12V"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/888204b9-34f6-51dd-af29-952c9eddb6e8",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/888204b9-34f6-51dd-af29-952c9eddb6e8",
       "place": [
         164,
         94,
@@ -802,7 +802,7 @@
         "1": "C_12V",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2fcce05c-19cc-5cd9-adca-a0b62a7df3e1",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/2fcce05c-19cc-5cd9-adca-a0b62a7df3e1",
       "place": [
         167,
         87,
@@ -818,7 +818,7 @@
         "1": "C_AUX_IN",
         "2": "C_AUX"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/f24230f6-bbc3-594f-a9b3-68bd5dcba6c2",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/f24230f6-bbc3-594f-a9b3-68bd5dcba6c2",
       "place": [
         177,
         87,
@@ -833,7 +833,7 @@
       "pins": {
         "1": "C_AUX_IN"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/080904ca-253a-503a-b2f4-c79331e2e061",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/080904ca-253a-503a-b2f4-c79331e2e061",
       "place": [
         175,
         94,
@@ -848,7 +848,7 @@
       "pins": {
         "1": "C_AUX"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/d7837b53-0f98-5aaa-9fb5-58b50b9bab62",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/d7837b53-0f98-5aaa-9fb5-58b50b9bab62",
       "place": [
         180,
         94,
@@ -864,7 +864,7 @@
         "1": "C_AUX",
         "2": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/1e1b6a40-785d-510a-abad-8466f7c4706f",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/1e1b6a40-785d-510a-abad-8466f7c4706f",
       "place": [
         183,
         87,
@@ -880,7 +880,7 @@
         "1": "M_3V3",
         "2": "LED_M"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/9fd722fc-3151-56cc-b8eb-7680abd8cefe",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/9fd722fc-3151-56cc-b8eb-7680abd8cefe",
       "place": [
         150,
         115,
@@ -896,7 +896,7 @@
         "1": "GND",
         "2": "LED_M"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/02c64c9b-193e-591f-8b41-4e63089ab2d4",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/02c64c9b-193e-591f-8b41-4e63089ab2d4",
       "place": [
         150,
         120,
@@ -912,7 +912,7 @@
         "1": "C_3V3",
         "2": "LED_C"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/d37b7d75-a24e-5b41-b8cc-4246a128d15d",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/d37b7d75-a24e-5b41-b8cc-4246a128d15d",
       "place": [
         165,
         115,
@@ -928,7 +928,7 @@
         "1": "GND",
         "2": "LED_C"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/2bcee7dc-97cd-5ce1-9930-fdda49f6b93e",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/2bcee7dc-97cd-5ce1-9930-fdda49f6b93e",
       "place": [
         165,
         120,
@@ -943,7 +943,7 @@
       "pins": {
         "1": "GND"
       },
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/81e34e61-fbc0-5f3d-9162-4de955dfcac8/6b6ac862-64aa-51d3-af29-56898edb12f4",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb/6b6ac862-64aa-51d3-af29-56898edb12f4",
       "place": [
         110,
         120,
@@ -956,78 +956,110 @@
       "value": "M2.5 SUPPORT",
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/cc38a9a8-9e17-56a8-935a-dc3620c20fc5",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/cc38a9a8-9e17-56a8-935a-dc3620c20fc5",
       "place": [
         69.9,
         83.95,
         0
       ],
-      "sheet": "mini_socket"
+      "sheet": "unused_connectors"
     },
     {
       "ref": "H2",
       "value": "M2.5 SUPPORT",
       "footprint": "MountingHole:MountingHole_2.7mm_M2.5",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/8e3dd176-5581-5a6b-856a-af915436cd19",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/8e3dd176-5581-5a6b-856a-af915436cd19",
       "place": [
         94.1,
         83.95,
         0
       ],
-      "sheet": "mini_socket"
+      "sheet": "unused_connectors"
     },
     {
       "ref": "H3",
       "value": "M3 BASEPLATE",
       "footprint": "MountingHole:MountingHole_3.2mm_M3",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/5f14c42e-5faa-5b13-9752-c1899456a0b0",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/5f14c42e-5faa-5b13-9752-c1899456a0b0",
       "place": [
         64,
         64,
         0
       ],
-      "sheet": "mini_socket"
+      "sheet": "unused_connectors"
     },
     {
       "ref": "H4",
       "value": "M3 BASEPLATE",
       "footprint": "MountingHole:MountingHole_3.2mm_M3",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/2d535072-97bc-5e78-8caf-a274160ad503",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/2d535072-97bc-5e78-8caf-a274160ad503",
       "place": [
         206,
         64,
         0
       ],
-      "sheet": "mini_socket"
+      "sheet": "unused_connectors"
     },
     {
       "ref": "H5",
       "value": "M3 BASEPLATE",
       "footprint": "MountingHole:MountingHole_3.2mm_M3",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/29ed3c7f-6291-5ebb-a8e0-963549ebf695",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/29ed3c7f-6291-5ebb-a8e0-963549ebf695",
       "place": [
         64,
         164,
         0
       ],
-      "sheet": "mini_socket"
+      "sheet": "unused_connectors"
     },
     {
       "ref": "H6",
       "value": "M3 BASEPLATE",
       "footprint": "MountingHole:MountingHole_3.2mm_M3",
       "pins": {},
-      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/6288e2bf-c9bc-5fcc-97e4-19297ed9fb86/f2503a7e-9c8d-50df-b68b-afd13190fab7",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/696a82da-4391-587b-ae66-230012bb3168/f2503a7e-9c8d-50df-b68b-afd13190fab7",
       "place": [
         206,
         164,
         0
       ],
+      "sheet": "unused_connectors"
+    },
+    {
+      "ref": "R14",
+      "value": "6.8k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_WAKE_N",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/4d01333b-4113-5e18-8775-1663475916cd",
+      "place": [
+        127,
+        100,
+        0
+      ],
       "sheet": "mini_socket"
+    },
+    {
+      "ref": "R15",
+      "value": "6.8k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_WAKE_N",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/60595137-70ef-5d17-8e19-b9594dee39c7",
+      "place": [
+        182,
+        100,
+        0
+      ],
+      "sheet": "pcie_socket"
     }
   ]
 }

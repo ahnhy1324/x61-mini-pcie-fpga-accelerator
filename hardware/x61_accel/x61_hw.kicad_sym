@@ -1,122 +1,7 @@
 (kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor")
-(symbol "Mini_PCIe_Card_A2"
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "J"
-			(at -16.51 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Bus_PCI_Express_Mini"
-			(at 22.86 31.75 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at -3.81 -29.21 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mini-PCI Express bus connector"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "ki_keywords" "mini pcie"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "ki_fp_filters" "*PCI*Express*Mini*"
-			(at 0 0 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "Mini_PCIe_Card_A2_0_1"
-			(rectangle
-				(start -15.24 30.48)
-				(end 15.24 -27.94)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "Mini_PCIe_Card_A2_1_1"
-			(pin bidirectional line
-				(at -17.78 17.78 0)
-				(length 2.54)
-				(name "USB_D+"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "38"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -17.78 15.24 0)
-				(length 2.54)
-				(name "USB_D-"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "36"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at -17.78 10.16 0)
-				(length 2.54)
+(symbol "Mini_PCIe_Card_A2" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "Mini_PCIe_Card_A2" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "x61:Mini_PCIe_Full_CardEdge_A1" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "Mini_PCIe_Card_A2_1_1" (rectangle (start -15.24 60.96) (end 15.24 -60.96) (stroke (width 0.254) (type default)) (fill (type background)))(pin output line
+				(at 20.32 40.64 180)
+				(length 5.08)
 				(name "PETp0"
 					(effects
 						(font
@@ -131,10 +16,9 @@
 						)
 					)
 				)
-			)
-			(pin output line
-				(at -17.78 7.62 0)
-				(length 2.54)
+			)(pin output line
+				(at 20.32 30.48 180)
+				(length 5.08)
 				(name "PETn0"
 					(effects
 						(font
@@ -149,10 +33,9 @@
 						)
 					)
 				)
-			)
-			(pin input line
-				(at -17.78 5.08 0)
-				(length 2.54)
+			)(pin input line
+				(at 20.32 15.24 180)
+				(length 5.08)
 				(name "PERp0"
 					(effects
 						(font
@@ -167,10 +50,9 @@
 						)
 					)
 				)
-			)
-			(pin input line
-				(at -17.78 2.54 0)
-				(length 2.54)
+			)(pin input line
+				(at 20.32 5.08 180)
+				(length 5.08)
 				(name "PERn0"
 					(effects
 						(font
@@ -185,10 +67,9 @@
 						)
 					)
 				)
-			)
-			(pin output line
-				(at -17.78 -2.54 0)
-				(length 2.54)
+			)(pin output line
+				(at 20.32 -10.16 180)
+				(length 5.08)
 				(name "REFCLK+"
 					(effects
 						(font
@@ -203,10 +84,9 @@
 						)
 					)
 				)
-			)
-			(pin output line
-				(at -17.78 -5.08 0)
-				(length 2.54)
+			)(pin output line
+				(at 20.32 -20.32 180)
+				(length 5.08)
 				(name "REFCLK-"
 					(effects
 						(font
@@ -221,100 +101,9 @@
 						)
 					)
 				)
-			)
-			(pin bidirectional line
-				(at -17.78 -10.16 0)
-				(length 2.54)
-				(name "SMB_DATA"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "32"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -17.78 -12.7 0)
-				(length 2.54)
-				(name "SMB_CLK"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "30"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin open_collector line
-				(at -17.78 -17.78 0)
-				(length 2.54)
-				(name "~{WAKE}"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -17.78 -20.32 0)
-				(length 2.54)
-				(name "~{CLKREQ}"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at -17.78 -22.86 0)
-				(length 2.54)
-				(name "~{W_DISABLE}"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "20"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin output line
-				(at -17.78 -25.4 0)
-				(length 2.54)
+			)(pin output line
+				(at 20.32 -40.64 180)
+				(length 5.08)
 				(name "~{PERST}"
 					(effects
 						(font
@@ -329,10 +118,26 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at -10.16 33.02 270)
-				(length 2.54)
+			)(pin input line
+				(at 20.32 -50.8 180)
+				(length 5.08)
+				(name "~{CLKREQ}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin power_in line
+				(at -10.16 66.04 270)
+				(length 5.08)
 				(name "+3V3AUX"
 					(effects
 						(font
@@ -347,10 +152,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at -7.62 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at -5.08 66.04 270)
+				(length 5.08)
 				(name "+3V3AUX"
 					(effects
 						(font
@@ -365,10 +169,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at -5.08 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at 0 66.04 270)
+				(length 5.08)
 				(name "+3V3AUX"
 					(effects
 						(font
@@ -383,10 +186,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at -2.54 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at 5.08 66.04 270)
+				(length 5.08)
 				(name "+3V3AUX"
 					(effects
 						(font
@@ -401,10 +203,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at 0 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at 10.16 66.04 270)
+				(length 5.08)
 				(name "+3V3AUX"
 					(effects
 						(font
@@ -419,10 +220,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -438,10 +238,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -457,10 +256,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -476,10 +274,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -495,10 +292,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -514,10 +310,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -533,10 +328,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -552,10 +346,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -571,10 +364,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -590,10 +382,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin power_in line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(name "GND"
 					(effects
 						(font
@@ -608,10 +399,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -627,10 +417,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -646,10 +435,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -665,10 +453,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 0 -30.48 90)
-				(length 2.54)
+			)(pin passive line
+				(at 0 -66.04 90)
+				(length 5.08)
 				(hide yes)
 				(name "GND"
 					(effects
@@ -684,11 +471,111 @@
 						)
 					)
 				)
-			)
-			
-			(pin power_in line
-				(at 5.08 33.02 270)
-				(length 2.54)
+			)(pin bidirectional line
+				(at -20.32 43.18 0)
+				(length 5.08)
+				(name "USB_D+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "38"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin bidirectional line
+				(at -20.32 39.37 0)
+				(length 5.08)
+				(name "USB_D-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "36"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin bidirectional line
+				(at -20.32 35.56 0)
+				(length 5.08)
+				(name "SMB_DATA"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "32"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin input line
+				(at -20.32 31.75 0)
+				(length 5.08)
+				(name "SMB_CLK"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "30"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin open_collector line
+				(at -20.32 27.939999999999998 0)
+				(length 5.08)
+				(name "~{WAKE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin input line
+				(at -20.32 24.13 0)
+				(length 5.08)
+				(name "~{W_DISABLE}"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "20"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)(pin power_in line
+				(at -20.32 20.32 0)
+				(length 5.08)
 				(name "+1V5"
 					(effects
 						(font
@@ -703,10 +590,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at 7.62 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at -20.32 16.509999999999998 0)
+				(length 5.08)
 				(name "+1V5"
 					(effects
 						(font
@@ -721,10 +607,9 @@
 						)
 					)
 				)
-			)
-			(pin power_in line
-				(at 10.16 33.02 270)
-				(length 2.54)
+			)(pin power_in line
+				(at -20.32 12.7 0)
+				(length 5.08)
 				(name "+1V5"
 					(effects
 						(font
@@ -739,10 +624,9 @@
 						)
 					)
 				)
-			)
-			(pin open_collector line
-				(at 17.78 20.32 180)
-				(length 2.54)
+			)(pin open_collector line
+				(at -20.32 8.89 0)
+				(length 5.08)
 				(name "~{LED_WPAN}"
 					(effects
 						(font
@@ -757,10 +641,9 @@
 						)
 					)
 				)
-			)
-			(pin open_collector line
-				(at 17.78 17.78 180)
-				(length 2.54)
+			)(pin open_collector line
+				(at -20.32 5.079999999999998 0)
+				(length 5.08)
 				(name "~{LED_WLAN}"
 					(effects
 						(font
@@ -775,10 +658,9 @@
 						)
 					)
 				)
-			)
-			(pin open_collector line
-				(at 17.78 15.24 180)
-				(length 2.54)
+			)(pin open_collector line
+				(at -20.32 1.269999999999996 0)
+				(length 5.08)
 				(name "~{LED_WWAN}"
 					(effects
 						(font
@@ -793,10 +675,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 10.16 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -2.539999999999999 0)
+				(length 5.08)
 				(name "COEX1"
 					(effects
 						(font
@@ -811,10 +692,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 7.62 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -6.350000000000001 0)
+				(length 5.08)
 				(name "COEX2"
 					(effects
 						(font
@@ -829,10 +709,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 2.54 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -10.160000000000004 0)
+				(length 5.08)
 				(name "Reserved"
 					(effects
 						(font
@@ -847,10 +726,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 0 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -13.969999999999999 0)
+				(length 5.08)
 				(name "Reserved"
 					(effects
 						(font
@@ -865,10 +743,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 -2.54 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -17.78 0)
+				(length 5.08)
 				(name "Reserved"
 					(effects
 						(font
@@ -883,10 +760,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 -5.08 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -21.589999999999996 0)
+				(length 5.08)
 				(name "Reserved"
 					(effects
 						(font
@@ -901,10 +777,9 @@
 						)
 					)
 				)
-			)
-			(pin power_out line
-				(at 17.78 -10.16 180)
-				(length 2.54)
+			)(pin power_out line
+				(at -20.32 -25.4 0)
+				(length 5.08)
 				(name "UIM_VPP"
 					(effects
 						(font
@@ -919,10 +794,9 @@
 						)
 					)
 				)
-			)
-			(pin power_out line
-				(at 17.78 -12.7 180)
-				(length 2.54)
+			)(pin power_out line
+				(at -20.32 -29.21 0)
+				(length 5.08)
 				(name "UIM_PWR"
 					(effects
 						(font
@@ -937,10 +811,9 @@
 						)
 					)
 				)
-			)
-			(pin bidirectional line
-				(at 17.78 -15.24 180)
-				(length 2.54)
+			)(pin bidirectional line
+				(at -20.32 -33.02 0)
+				(length 5.08)
 				(name "UIM_DATA"
 					(effects
 						(font
@@ -955,10 +828,9 @@
 						)
 					)
 				)
-			)
-			(pin output line
-				(at 17.78 -17.78 180)
-				(length 2.54)
+			)(pin output line
+				(at -20.32 -36.830000000000005 0)
+				(length 5.08)
 				(name "UIM_CLK"
 					(effects
 						(font
@@ -973,10 +845,9 @@
 						)
 					)
 				)
-			)
-			(pin output line
-				(at 17.78 -20.32 180)
-				(length 2.54)
+			)(pin output line
+				(at -20.32 -40.64000000000001 0)
+				(length 5.08)
 				(name "~{UIM_RESET}"
 					(effects
 						(font
@@ -991,10 +862,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 -22.86 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -44.449999999999996 0)
+				(length 5.08)
 				(name "UIM_C4"
 					(effects
 						(font
@@ -1009,10 +879,9 @@
 						)
 					)
 				)
-			)
-			(pin passive line
-				(at 17.78 -25.4 180)
-				(length 2.54)
+			)(pin passive line
+				(at -20.32 -48.26 0)
+				(length 5.08)
 				(name "UIM_C8"
 					(effects
 						(font
@@ -1027,192 +896,70 @@
 						)
 					)
 				)
-			)
-		)
-		(embedded_fonts no)
-	)
-(symbol "TPS62822DLCR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "TPS62822DLCR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "TPS62822DLCR_1_1" (rectangle (start -12.7 0) (end 12.7 -22.86) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin input line (at -15.24 -2.54 0) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin input line (at 15.24 -5.08 180) (length 2.54) (name "FB" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -7.62 0) (length 2.54) (name "AGND" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin no_connect line (at 15.24 -10.16 180) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -12.7 0) (length 2.54) (name "PGND" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin power_out line (at 15.24 -15.24 180) (length 2.54) (name "SW" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -17.78 0) (length 2.54) (name "VIN" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))
-(pin open_collector line (at 15.24 -20.32 180) (length 2.54) (name "PG" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))
-))
-(symbol "TPS2553DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "TPS2553DBVR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "TPS2553DBVR_1_1" (rectangle (start -12.7 0) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin power_in line (at -15.24 -2.54 0) (length 2.54) (name "IN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -5.08 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin input line (at -15.24 -7.62 0) (length 2.54) (name "EN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin open_collector line (at 15.24 -10.16 180) (length 2.54) (name "FAULT_N" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin passive line (at -15.24 -12.7 0) (length 2.54) (name "ILIM" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin power_out line (at 15.24 -15.24 180) (length 2.54) (name "OUT" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-))
-(symbol "TPS3808G18DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "TPS3808G18DBVR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "TPS3808G18DBVR_1_1" (rectangle (start -12.7 0) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin open_collector line (at -15.24 -2.54 0) (length 2.54) (name "RESET_N" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -5.08 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin input line (at -15.24 -7.62 0) (length 2.54) (name "MR_N" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin passive line (at 15.24 -10.16 180) (length 2.54) (name "CT" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin input line (at -15.24 -12.7 0) (length 2.54) (name "SENSE" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -15.24 180) (length 2.54) (name "VDD" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-))
-(symbol "SN74LVC1G07DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "SN74LVC1G07DBVR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "SN74LVC1G07DBVR_1_1" (rectangle (start -12.7 0) (end 12.7 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin no_connect line (at -15.24 -2.54 0) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin input line (at 15.24 -5.08 180) (length 2.54) (name "A" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -7.62 0) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin open_collector line (at 15.24 -10.16 180) (length 2.54) (name "Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -12.7 0) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-))
-(symbol "W25Q32JWZPIQ" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "W25Q32JWZPIQ" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "W25Q32JWZPIQ_1_1" (rectangle (start -12.7 0) (end 12.7 -25.4) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin input line (at -15.24 -2.54 0) (length 2.54) (name "CS_N" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin bidirectional line (at 15.24 -5.08 180) (length 2.54) (name "IO1_DO" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin bidirectional line (at -15.24 -7.62 0) (length 2.54) (name "IO2_WP_N" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -10.16 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin bidirectional line (at -15.24 -12.7 0) (length 2.54) (name "IO0_DI" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin input line (at 15.24 -15.24 180) (length 2.54) (name "CLK" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-(pin bidirectional line (at -15.24 -17.78 0) (length 2.54) (name "IO3_HOLD_N" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -20.32 180) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -22.86 0) (length 2.54) (name "EP" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))
-))
-(symbol "SN74LVC2G06DCKR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "SN74LVC2G06DCKR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "SN74LVC2G06DCKR_1_1" (rectangle (start -12.7 0) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin input line (at -15.24 -2.54 0) (length 2.54) (name "1A" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -5.08 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin input line (at -15.24 -7.62 0) (length 2.54) (name "2A" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin open_collector line (at 15.24 -10.16 180) (length 2.54) (name "2Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -12.7 0) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin open_collector line (at 15.24 -15.24 180) (length 2.54) (name "1Y" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-))
-(symbol "SN74LVC2G17DCKR" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "SN74LVC2G17DCKR" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "SN74LVC2G17DCKR_1_1" (rectangle (start -12.7 0) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin input line (at -15.24 -2.54 0) (length 2.54) (name "1A" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin power_in line (at 15.24 -5.08 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin input line (at -15.24 -7.62 0) (length 2.54) (name "2A" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin output line (at 15.24 -10.16 180) (length 2.54) (name "2Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin power_in line (at -15.24 -12.7 0) (length 2.54) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin output line (at 15.24 -15.24 180) (length 2.54) (name "1Y" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-))
-(symbol "JTAG_1V8_POGO" (in_bom yes) (on_board yes) (pin_names (offset 0.5))
-(property "Reference" "U" (at 0 5 0) (effects (font (size 1 1))))
-(property "Value" "JTAG_1V8_POGO" (at 0 2.5 0) (effects (font (size 1 1))))
-(property "Footprint" "x61:JTAG_Pogo_2x03_P1.27_A2" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
-(symbol "JTAG_1V8_POGO_1_1" (rectangle (start -12.7 0) (end 12.7 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-(pin passive line (at -15.24 -2.54 0) (length 2.54) (name "VTREF" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
-(pin passive line (at 15.24 -5.08 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
-(pin passive line (at -15.24 -7.62 0) (length 2.54) (name "TCK" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
-(pin passive line (at 15.24 -10.16 180) (length 2.54) (name "TMS" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
-(pin passive line (at -15.24 -12.7 0) (length 2.54) (name "TDI" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
-(pin passive line (at 15.24 -15.24 180) (length 2.54) (name "TDO" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))
-))
+			)))
+(symbol "TPS62822DLCR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "TPS62822DLCR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "TPS62822DLCR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin power_in line (at -15.24 5.08 0) (length 5.08) (name "VIN" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))(pin input line (at -15.24 -5.08 0) (length 5.08) (name "EN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin no_connect line (at -15.24 0 0) (length 5.08) (name "NC" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin power_in line (at -5.08 -15.24 90) (length 5.08) (name "AGND" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin power_in line (at 5.08 -15.24 90) (length 5.08) (name "PGND" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_out line (at 15.24 5.08 180) (length 5.08) (name "SW" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin input line (at 15.24 -5.08 180) (length 5.08) (name "FB" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 0 180) (length 5.08) (name "PG" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))))
+(symbol "TPS2553DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "TPS2553DBVR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "TPS2553DBVR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin power_in line (at -15.24 5.08 0) (length 5.08) (name "IN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin input line (at -15.24 -5.08 0) (length 5.08) (name "EN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin passive line (at -5.08 -15.24 90) (length 5.08) (name "ILIM" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_in line (at 5.08 -15.24 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin power_out line (at 15.24 5.08 180) (length 5.08) (name "OUT" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 -5.08 180) (length 5.08) (name "FAULT_N" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))))
+(symbol "TPS3808G18DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "TPS3808G18DBVR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "TPS3808G18DBVR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -15.24 5.08 0) (length 5.08) (name "SENSE" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin input line (at -15.24 -5.08 0) (length 5.08) (name "MR_N" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin power_in line (at 0 15.24 270) (length 5.08) (name "VDD" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin power_in line (at 0 -15.24 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin passive line (at 5.08 -15.24 90) (length 5.08) (name "CT" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 0 180) (length 5.08) (name "RESET_N" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))))
+(symbol "SN74LVC1G07DBVR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "SN74LVC1G07DBVR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "SN74LVC1G07DBVR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -15.24 0 0) (length 5.08) (name "A" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 0 180) (length 5.08) (name "Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin power_in line (at 0 15.24 270) (length 5.08) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_in line (at 0 -15.24 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin no_connect line (at -15.24 -7.62 0) (length 5.08) (name "NC" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))))
+(symbol "W25Q32JWZPIQ" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "W25Q32JWZPIQ" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "W25Q32JWZPIQ_1_1" (rectangle (start -15.24 17.78) (end 15.24 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -20.32 15.24 0) (length 5.08) (name "CS_N" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin input line (at -20.32 10.16 0) (length 5.08) (name "CLK" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin bidirectional line (at -20.32 5.08 0) (length 5.08) (name "IO0_DI" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin bidirectional line (at -20.32 0 0) (length 5.08) (name "IO1_DO" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))(pin bidirectional line (at -20.32 -5.08 0) (length 5.08) (name "IO2_WP_N" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin bidirectional line (at -20.32 -10.16 0) (length 5.08) (name "IO3_HOLD_N" (effects (font (size 1 1)))) (number "7" (effects (font (size 1 1)))))(pin power_in line (at 0 22.86 270) (length 5.08) (name "VCC" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1)))))(pin power_in line (at 0 -22.86 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin power_in line (at 5.08 -22.86 90) (length 5.08) (name "EP" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))))
+(symbol "SN74LVC2G06DCKR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "SN74LVC2G06DCKR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "SN74LVC2G06DCKR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -15.24 5.08 0) (length 5.08) (name "1A" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin input line (at -15.24 -5.08 0) (length 5.08) (name "2A" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 5.08 180) (length 5.08) (name "1Y" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin open_collector line (at 15.24 -5.08 180) (length 5.08) (name "2Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin power_in line (at 0 15.24 270) (length 5.08) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_in line (at 0 -15.24 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))))
+(symbol "SN74LVC2G17DCKR" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "SN74LVC2G17DCKR" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "SN74LVC2G17DCKR_1_1" (rectangle (start -10.16 10.16) (end 10.16 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -15.24 5.08 0) (length 5.08) (name "1A" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin input line (at -15.24 -5.08 0) (length 5.08) (name "2A" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin output line (at 15.24 5.08 180) (length 5.08) (name "1Y" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin output line (at 15.24 -5.08 180) (length 5.08) (name "2Y" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin power_in line (at 0 15.24 270) (length 5.08) (name "VCC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin power_in line (at 0 -15.24 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))))
+(symbol "JTAG_1V8_POGO" (in_bom yes) (on_board yes) (pin_names (offset 0.75)) (property "Reference" "U" (at 0 0 0) (effects (font (size 1 1)))) (property "Value" "JTAG_1V8_POGO" (at 0 0 0) (effects (font (size 1 1)))) (property "Footprint" "x61:JTAG_Pogo_2x03_P1.27_A2" (at 0 0 0) (effects (font (size 1 1)) (hide yes))) (symbol "JTAG_1V8_POGO_1_1" (rectangle (start -10.16 15.24) (end 10.16 -15.24) (stroke (width 0.254) (type default)) (fill (type background)))(pin passive line (at 15.24 10.16 180) (length 5.08) (name "TCK" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))(pin passive line (at 15.24 5.08 180) (length 5.08) (name "TMS" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))(pin passive line (at 15.24 0 180) (length 5.08) (name "TDI" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))(pin passive line (at 15.24 -5.08 180) (length 5.08) (name "TDO" (effects (font (size 1 1)))) (number "6" (effects (font (size 1 1)))))(pin passive line (at 0 20.32 270) (length 5.08) (name "VTREF" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))(pin passive line (at 0 -20.32 90) (length 5.08) (name "GND" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))))
 (symbol "LFE5UM-25F-8BG381C" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
  (property "Reference" "U" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
  (property "Value" "LFE5UM-25F-8BG381C" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
  (property "Footprint" "Package_BGA:Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (property "Datasheet" "https://www.latticesemi.com/view_document?document_id=50461" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (property "Description" "Draft 381-ball mapping verified against vendor CSV 50490; electrical review pending" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
-(symbol "LFE5UM-25F-8BG381C_1_1"
-      (rectangle (start -22.86 0) (end 22.86 -35.56) (stroke (width 0.254) (type default)) (fill (type background)))
-      (text "CONFIG_JTAG" (at 0 -2.54 0) (effects (font (size 1 1))))
-(pin bidirectional line (at -25.4 -5.08 0) (length 2.54)
-          (name "PB4A" (effects (font (size 0.9 0.9))))
-          (number "R1" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -5.08 180) (length 2.54)
-          (name "PB15A" (effects (font (size 0.9 0.9))))
-          (number "R2" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -7.62 0) (length 2.54)
-          (name "PB15B" (effects (font (size 0.9 0.9))))
-          (number "R3" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -7.62 180) (length 2.54)
-          (name "CFG_2" (effects (font (size 0.9 0.9))))
-          (number "R4" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -10.16 0) (length 2.54)
-          (name "TDI" (effects (font (size 0.9 0.9))))
-          (number "R5" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -10.16 180) (length 2.54)
-          (name "PB4B" (effects (font (size 0.9 0.9))))
-          (number "T1" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -12.7 0) (length 2.54)
-          (name "PB13A" (effects (font (size 0.9 0.9))))
-          (number "T2" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -12.7 180) (length 2.54)
-          (name "PB18A" (effects (font (size 0.9 0.9))))
-          (number "T3" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -15.24 0) (length 2.54)
-          (name "CFG_1" (effects (font (size 0.9 0.9))))
-          (number "T4" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -15.24 180) (length 2.54)
+(symbol "LFE5UM-25F-8BG381C_1_1" (rectangle (start -22.86 55.88) (end 22.86 -55.88) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -27.94 45.72 0) (length 5.08)
           (name "TCK" (effects (font (size 0.9 0.9))))
-          (number "T5" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -17.78 0) (length 2.54)
-          (name "PB6A" (effects (font (size 0.9 0.9))))
-          (number "U1" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -17.78 180) (length 2.54)
-          (name "PB13B" (effects (font (size 0.9 0.9))))
-          (number "U2" (effects (font (size 0.9 0.9)))))
-(pin output line (at -25.4 -20.32 0) (length 2.54)
-          (name "CCLK" (effects (font (size 0.9 0.9))))
-          (number "U3" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -20.32 180) (length 2.54)
-          (name "CFG_0" (effects (font (size 0.9 0.9))))
-          (number "U4" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -22.86 0) (length 2.54)
+          (number "T5" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 40.64 0) (length 5.08)
           (name "TMS" (effects (font (size 0.9 0.9))))
-          (number "U5" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -22.86 180) (length 2.54)
-          (name "PB6B" (effects (font (size 0.9 0.9))))
-          (number "V1" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -25.4 0) (length 2.54)
-          (name "PB11A" (effects (font (size 0.9 0.9))))
-          (number "V2" (effects (font (size 0.9 0.9)))))
-(pin open_collector line (at 25.4 -25.4 180) (length 2.54)
-          (name "INITN" (effects (font (size 0.9 0.9))))
-          (number "V3" (effects (font (size 0.9 0.9)))))
-(pin output line (at -25.4 -27.94 0) (length 2.54)
+          (number "U5" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 35.56 0) (length 5.08)
+          (name "TDI" (effects (font (size 0.9 0.9))))
+          (number "R5" (effects (font (size 0.9 0.9)))))(pin output line (at -27.94 30.479999999999997 0) (length 5.08)
           (name "TDO" (effects (font (size 0.9 0.9))))
-          (number "V4" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at 25.4 -27.94 180) (length 2.54)
-          (name "PB9A" (effects (font (size 0.9 0.9))))
-          (number "W1" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -30.48 0) (length 2.54)
-          (name "PB11B" (effects (font (size 0.9 0.9))))
-          (number "W2" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -30.48 180) (length 2.54)
+          (number "V4" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 15.24 0) (length 5.08)
+          (name "CFG_2" (effects (font (size 0.9 0.9))))
+          (number "R4" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 7.62 0) (length 5.08)
+          (name "CFG_1" (effects (font (size 0.9 0.9))))
+          (number "T4" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 -0.0 0) (length 5.08)
+          (name "CFG_0" (effects (font (size 0.9 0.9))))
+          (number "U4" (effects (font (size 0.9 0.9)))))(pin input line (at -27.94 -7.619999999999999 0) (length 5.08)
           (name "PROGRAMN" (effects (font (size 0.9 0.9))))
-          (number "W3" (effects (font (size 0.9 0.9)))))
-(pin bidirectional line (at -25.4 -33.02 0) (length 2.54)
-          (name "PB9B" (effects (font (size 0.9 0.9))))
-          (number "Y2" (effects (font (size 0.9 0.9)))))
-(pin open_collector line (at 25.4 -33.02 180) (length 2.54)
+          (number "W3" (effects (font (size 0.9 0.9)))))(pin open_collector line (at -27.94 -15.24 0) (length 5.08)
+          (name "INITN" (effects (font (size 0.9 0.9))))
+          (number "V3" (effects (font (size 0.9 0.9)))))(pin open_collector line (at -27.94 -22.86 0) (length 5.08)
           (name "DONE" (effects (font (size 0.9 0.9))))
-          (number "Y3" (effects (font (size 0.9 0.9)))))
-)
+          (number "Y3" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at -27.94 -30.479999999999997 0) (length 5.08)
+          (name "PB4A" (effects (font (size 0.9 0.9))))
+          (number "R1" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 30.48 180) (length 5.08)
+          (name "PB15A" (effects (font (size 0.9 0.9))))
+          (number "R2" (effects (font (size 0.9 0.9)))))(pin output line (at 27.94 25.4 180) (length 5.08)
+          (name "CCLK" (effects (font (size 0.9 0.9))))
+          (number "U3" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 20.32 180) (length 5.08)
+          (name "PB11B" (effects (font (size 0.9 0.9))))
+          (number "W2" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 15.24 180) (length 5.08)
+          (name "PB11A" (effects (font (size 0.9 0.9))))
+          (number "V2" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 10.16 180) (length 5.08)
+          (name "PB9B" (effects (font (size 0.9 0.9))))
+          (number "Y2" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 5.080000000000002 180) (length 5.08)
+          (name "PB9A" (effects (font (size 0.9 0.9))))
+          (number "W1" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -5.08 180) (length 5.08)
+          (name "PB15B" (effects (font (size 0.9 0.9))))
+          (number "R3" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -8.89 180) (length 5.08)
+          (name "PB4B" (effects (font (size 0.9 0.9))))
+          (number "T1" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -12.7 180) (length 5.08)
+          (name "PB13A" (effects (font (size 0.9 0.9))))
+          (number "T2" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -16.509999999999998 180) (length 5.08)
+          (name "PB18A" (effects (font (size 0.9 0.9))))
+          (number "T3" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -20.32 180) (length 5.08)
+          (name "PB6A" (effects (font (size 0.9 0.9))))
+          (number "U1" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -24.130000000000003 180) (length 5.08)
+          (name "PB13B" (effects (font (size 0.9 0.9))))
+          (number "U2" (effects (font (size 0.9 0.9)))))(pin bidirectional line (at 27.94 -27.939999999999998 180) (length 5.08)
+          (name "PB6B" (effects (font (size 0.9 0.9))))
+          (number "V1" (effects (font (size 0.9 0.9))))))
 (symbol "LFE5UM-25F-8BG381C_2_1"
       (rectangle (start -22.86 0) (end 22.86 -66.04) (stroke (width 0.254) (type default)) (fill (type background)))
       (text "GROUND_1" (at 0 -2.54 0) (effects (font (size 1 1))))
@@ -2210,40 +1957,27 @@
           (name "VCCAUXA0" (effects (font (size 0.9 0.9))))
           (number "V11" (effects (font (size 0.9 0.9)))))
 )
-(symbol "LFE5UM-25F-8BG381C_12_1"
-      (rectangle (start -22.86 0) (end 22.86 -17.78) (stroke (width 0.254) (type default)) (fill (type background)))
-      (text "SERDES_DCU0" (at 0 -2.54 0) (effects (font (size 1 1))))
-(pin output line (at -25.4 -5.08 0) (length 2.54)
-          (name "HDTXP0_D0CH0" (effects (font (size 0.9 0.9))))
-          (number "W4" (effects (font (size 0.9 0.9)))))
-(pin output line (at 25.4 -5.08 180) (length 2.54)
-          (name "HDTXN0_D0CH0" (effects (font (size 0.9 0.9))))
-          (number "W5" (effects (font (size 0.9 0.9)))))
-(pin output line (at -25.4 -7.62 0) (length 2.54)
-          (name "HDTXP0_D0CH1" (effects (font (size 0.9 0.9))))
-          (number "W8" (effects (font (size 0.9 0.9)))))
-(pin output line (at 25.4 -7.62 180) (length 2.54)
-          (name "HDTXN0_D0CH1" (effects (font (size 0.9 0.9))))
-          (number "W9" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -10.16 0) (length 2.54)
+(symbol "LFE5UM-25F-8BG381C_12_1" (rectangle (start -20.32 45.72) (end 20.32 -45.72) (stroke (width 0.254) (type default)) (fill (type background)))(pin input line (at -25.4 40.64 0) (length 5.08)
           (name "HDRXP0_D0CH0" (effects (font (size 0.9 0.9))))
-          (number "Y5" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -10.16 180) (length 2.54)
+          (number "Y5" (effects (font (size 0.9 0.9)))))(pin input line (at -25.4 30.48 0) (length 5.08)
           (name "HDRXN0_D0CH0" (effects (font (size 0.9 0.9))))
-          (number "Y6" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -12.7 0) (length 2.54)
-          (name "HDRXP0_D0CH1" (effects (font (size 0.9 0.9))))
-          (number "Y7" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -12.7 180) (length 2.54)
-          (name "HDRXN0_D0CH1" (effects (font (size 0.9 0.9))))
-          (number "Y8" (effects (font (size 0.9 0.9)))))
-(pin input line (at -25.4 -15.24 0) (length 2.54)
+          (number "Y6" (effects (font (size 0.9 0.9)))))(pin output line (at -25.4 15.24 0) (length 5.08)
+          (name "HDTXP0_D0CH0" (effects (font (size 0.9 0.9))))
+          (number "W4" (effects (font (size 0.9 0.9)))))(pin output line (at -25.4 5.08 0) (length 5.08)
+          (name "HDTXN0_D0CH0" (effects (font (size 0.9 0.9))))
+          (number "W5" (effects (font (size 0.9 0.9)))))(pin input line (at -25.4 -10.16 0) (length 5.08)
           (name "REFCLKP_D0" (effects (font (size 0.9 0.9))))
-          (number "Y11" (effects (font (size 0.9 0.9)))))
-(pin input line (at 25.4 -15.24 180) (length 2.54)
+          (number "Y11" (effects (font (size 0.9 0.9)))))(pin input line (at -25.4 -20.32 0) (length 5.08)
           (name "REFCLKN_D0" (effects (font (size 0.9 0.9))))
-          (number "Y12" (effects (font (size 0.9 0.9)))))
-)
+          (number "Y12" (effects (font (size 0.9 0.9)))))(pin output line (at 25.4 15.24 180) (length 5.08)
+          (name "HDTXP0_D0CH1" (effects (font (size 0.9 0.9))))
+          (number "W8" (effects (font (size 0.9 0.9)))))(pin output line (at 25.4 5.08 180) (length 5.08)
+          (name "HDTXN0_D0CH1" (effects (font (size 0.9 0.9))))
+          (number "W9" (effects (font (size 0.9 0.9)))))(pin input line (at 25.4 -15.24 180) (length 5.08)
+          (name "HDRXP0_D0CH1" (effects (font (size 0.9 0.9))))
+          (number "Y7" (effects (font (size 0.9 0.9)))))(pin input line (at 25.4 -25.4 180) (length 5.08)
+          (name "HDRXN0_D0CH1" (effects (font (size 0.9 0.9))))
+          (number "Y8" (effects (font (size 0.9 0.9))))))
 (symbol "LFE5UM-25F-8BG381C_13_1"
       (rectangle (start -22.86 0) (end 22.86 -40.64) (stroke (width 0.254) (type default)) (fill (type background)))
       (text "UNUSED" (at 0 -2.54 0) (effects (font (size 1 1))))

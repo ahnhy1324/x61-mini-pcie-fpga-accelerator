@@ -20,7 +20,8 @@ for ref, f in fps.items():
         checked += 1
 
 def net(ref, pin):
-    return next(p.GetNetname() for p in fps[ref].Pads() if p.GetNumber() == pin)
+    # Local labels are scoped by the functional sheet; the physical net contract is unchanged.
+    return next(p.GetNetname().rsplit('/',1)[-1] for p in fps[ref].Pads() if p.GetNumber() == pin)
 
 def check(ref, mapping):
     for pin, name in mapping.items():
@@ -45,22 +46,42 @@ for ref, prefix in [('JH1','M'), ('JH2','C')]:
                 '10':prefix+'_HOST_TX_P', '11':prefix+'_HOST_TX_N',
                 '13':prefix+'_PWR_EN', '14':prefix+'_WAKE_N',
                 '15':prefix+'_CLKREQ_N', '16':prefix+'_PERST_N'})
-    for pin in ('1','2'):
-        assert net(ref,pin).startswith('unconnected-'), 'Host 5V must remain isolated'
+    check(ref, {'1':'PI5V_'+prefix,'2':'PI5V_'+prefix})
+for top,bottom,prefix in [('R2','R14','M'),('R4','R15','C')]:
+    check(top, {'1':'PI5V_'+prefix,'2':prefix+'_WAKE_N'})
+    check(bottom, {'1':prefix+'_WAKE_N','2':'GND'})
+    assert fps[top].GetValue() == '3.6k 1%'
+    assert fps[bottom].GetValue() == '6.8k 1%'
 assert net('JU1','1').startswith('unconnected-')
 assert net('JC1','B12').startswith('unconnected-'), 'B0 uses explicit static host clock request'
 assert len([p for p in fps['JC1'].Pads() if p.GetNumber()]) == 164
 assert {p.GetNumber() for p in fps['JM1'].Pads() if p.GetNumber()} == {str(n) for n in range(1,53)} | {'MP'}
-assert len(fps) == 51
-assert len(tree.findall('.//design/sheet')) == 4
+assert len(fps) == 53
+assert len(tree.findall('.//design/sheet')) == 5
 assert len(list(board.GetTracks())) == 0, 'B0 has no reviewed routing yet'
 assert len([r for r in fps if r.startswith('H')]) == 6
 for prefix in ('M','C'):
     for signal in ('HOST_TX_P','HOST_TX_N','HOST_RX_P','HOST_RX_N','CLK_P','CLK_N'):
-        nodes = [n for n in tree.findall('.//nets/net') if n.get('name') == prefix+'_'+signal][0].findall('node')
+        nodes = [n for n in tree.findall('.//nets/net') if n.get('name').rsplit('/',1)[-1] == prefix+'_'+signal][0].findall('node')
         assert len(nodes) == 2, 'No raw high-speed testpoint stub or passive fanout'
-report = {'status':'B0_UNROUTED_NOT_FABRICATION_PASS', 'parts':len(fps),
-          'sheets':4, 'pads_compared':checked, 'tracks':0,
+# Compare complete pin membership, including all supply/ground and intended NC pins.
+# Manifest pin contracts were retained from B0, with only the reviewed divider deltas.
+contracts=json.loads((cad/'connectivity.json').read_text())['parts']
+groups={};actual={}
+for part in contracts:
+    for pin,name in part['pins'].items():
+        key=(part['ref'],pin)
+        if name is None:
+            assert expected[key].startswith('unconnected-'), ('NC became connected',key)
+            continue
+        groups.setdefault(name,set()).add(key)
+for key,name in expected.items():
+    if not name.startswith('unconnected-'):actual.setdefault(name,set()).add(key)
+assert {frozenset(v) for v in groups.values()} == {frozenset(v) for v in actual.values()}, 'Physical pin partition changed'
+for prefix,href,top in [('M','JH1','R2'),('C','JH2','R4')]:
+    assert groups['PI5V_'+prefix] == {(href,'1'),(href,'2'),(top,'1')}, 'Host 5V may only feed detector divider'
+report = {'status':'B0.1_UNROUTED_NOT_FABRICATION_PASS', 'parts':len(fps),
+          'sheets':5, 'pads_compared':checked, 'tracks':0,
           'host_links':2, 'simultaneous_duts':1, 'electrical_lanes_per_port':1,
           'high_speed_contract':'six two-node nets per independent socket'}
 (root/'build/bench/check.json').write_text(json.dumps(report,indent=2)+'\n')

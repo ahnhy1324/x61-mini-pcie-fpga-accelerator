@@ -11,6 +11,8 @@ import json
 import re
 import subprocess
 import uuid
+import math
+import sys
 import pcbnew as pcb
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +23,7 @@ BUILD = ROOT / 'build/a2'
 BUILD.mkdir(parents=True, exist_ok=True)
 STAMP = CAD / 'a2-generated-sha256.json'
 old_hashes = json.loads(STAMP.read_text()) if STAMP.exists() else {}
-outputs = {}
+outputs = dict(old_hashes)
 
 def uid(key):
     return str(uuid.uuid5(uuid.NAMESPACE_URL, 'x61-pcb-a2/' + key))
@@ -37,17 +39,22 @@ def save(name, data):
         data = data.encode('utf-8')
     path = CAD / name
     if path.exists():
-        current = sha(path.read_bytes())
+        raw=path.read_bytes()
+        current = sha(raw)
+        lf=raw.replace(b'\r\n',b'\n')
+        equivalent={current,sha(lf),sha(lf.replace(b'\n',b'\r\n'))}
         allowed = old_hashes.get(name)
         if not allowed and name in ('x61_accel.kicad_sch', 'x61_accel.kicad_pcb', 'x61_accel.kicad_pro', 'sym-lib-table'):
             allowed = sha(base_file(name))
             if path.read_bytes().replace(b'\r\n', b'\n') == base_file(name).replace(b'\r\n', b'\n'):
                 allowed = current
-        if current != allowed and current != sha(data):
+        if allowed not in equivalent and current != sha(data):
             raise RuntimeError(f'Manual edits or unknown file: {path}; refusing overwrite')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
     outputs[name] = sha(data)
+    # A later CLI failure must not misclassify our already-written files as edits.
+    STAMP.write_text(json.dumps(outputs,indent=2)+'\n')
 
 def expr(text, start):
     depth = 0
@@ -137,6 +144,7 @@ j1_start = root_text.index('(symbol (lib_id')
 j1_id = re.search(r'\(uuid "([^"]+)"', expr(root_text,j1_start)).group(1)
 pages = {}
 parts = {}
+instances = {}
 
 def page(name, title):
     pages[name] = {'title':title, 'body':[], 'libs':set(), 'id':root_id if name=='x61_accel' else uid(name), 'sheet':uid('sheet/'+name)}
@@ -159,7 +167,7 @@ def getpins(key, unit):
             result.append((n,fn,*xyz))
     return result
 
-def add(pg, key, ref, nets, x, y, value=None, fp=None, unit=1, place=None, purpose=''):
+def add(pg, key, ref, nets, x, y, value=None, fp=None, unit=1, place=None, purpose='', rotation=0, autowire=True, fields=None):
     x,y=round(round(x/1.27)*1.27,4),round(round(y/1.27)*1.27,4)
     p = pages[pg]
     p['libs'].add(key)
@@ -175,17 +183,25 @@ def add(pg, key, ref, nets, x, y, value=None, fp=None, unit=1, place=None, purpo
     if key in (RES,CAP,IND,BEAD,TEST):
         rx,ry,vx,vy=x+3.81,y-1.27,x+3.81,y+1.27
         align='(justify left)'
-    if ref=='J1': rx,ry,vx,vy=110,40,110,43
+    if ref=='J1': rx,ry,vx,vy=85.09,40.64,85.09,43.18
+    if rotation and key in (RES,CAP,IND,BEAD,LED): rx,ry,vx,vy,align=x,y-5.08,x,y-2.54,''
+    if rotation and key==LED: rx,ry,vx,vy,align=x+5.08,y-1.27,x+5.08,y+1.27,'(justify left)'
+    if fields: rx,ry,vx,vy=fields
     hidden='(hide yes)' if ref.startswith(('#','TP')) else ''
-    p['body'].append(f'''(symbol (lib_id "{key}") (at {x} {y} 0) (unit {unit}) (in_bom {'no' if ref.startswith('#') else 'yes'}) (on_board {'no' if ref.startswith('#') else 'yes'}) (dnp no) (uuid "{sid}")
-      (property "Reference" "{ref}" (at {rx} {ry} 0) (effects (font (size 1.0 1.0)) {align} {'(hide yes)' if ref.startswith('#') else ''}))
-      (property "Value" "{value}" (at {vx} {vy} 0) (effects (font (size 0.85 0.85)) {align} {hidden}))
+    if key==LED and rotation: hidden='(hide yes)'
+    p['body'].append(f'''(symbol (lib_id "{key}") (at {x} {y} {rotation}) (unit {unit}) (in_bom {'no' if ref.startswith('#') else 'yes'}) (on_board {'no' if ref.startswith('#') else 'yes'}) (dnp {'yes' if ref in ('R1','R2') else 'no'}) (uuid "{sid}")
+      (property "Reference" "{ref}" (at {rx} {ry} {rotation}) (effects (font (size 1.0 1.0)) {align} {'(hide yes)' if ref.startswith('#') else ''}))
+      (property "Value" "{value}" (at {vx} {vy} {rotation}) (effects (font (size 0.85 0.85)) {align} {hidden}))
       (property "Footprint" "{footprint}" (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))
       {''.join(f'(pin "{n}" (uuid "{uid(ref+str(unit)+n)}"))' for n,*_ in pins)}
       (instances (project "x61_accel" (path "{path}" (reference "{ref}") (unit {unit})))))''')
     seen = {}
+    endpoints={}
     for n,fn,px,py,a in pins:
-        xx, yy = round(x+px,4),round(y-py,4)
+        c,s=math.cos(math.radians(rotation)),math.sin(math.radians(rotation))
+        xx, yy = round(x+px*c-py*s,4),round(y-px*s-py*c,4)
+        a=(a+rotation)%360
+        endpoints[n]=(xx,yy)
         net = nets.get(n)
         if (xx,yy) in seen:
             assert seen[xx,yy]==net
@@ -194,15 +210,22 @@ def add(pg, key, ref, nets, x, y, value=None, fp=None, unit=1, place=None, purpo
         pid = uid(ref+str(unit)+n+'wire')
         if net is None:
             p['body'].append(f'(no_connect (at {xx} {yy}) (uuid "{pid}"))')
-        else:
+        elif autowire:
             dx,dy = {0:(-5.08,0),180:(5.08,0),90:(0,5.08),270:(0,-5.08)}[int(a)]
             ex,ey=round(xx+dx,4),round(yy+dy,4)
-            angle = 0 if dx>0 else 180 if dx<0 else 90 if dy>0 else 270
+            angle = 0 if dx>0 else 180 if dx<0 else 270 if dy>0 else 90
             p['body'].append(f'(wire (pts (xy {xx} {yy}) (xy {ex} {ey})) (stroke (width 0) (type default)) (uuid "{pid}"))')
-            p['body'].append(f'(global_label "{net}" (shape input) (at {ex} {ey} {angle}) (effects (font (size 0.85 0.85)) (justify left)) (uuid "{uid(pid+net)}"))')
+            if dx==0:
+                bx=round(ex+5.08,4)
+                p['body'].append(f'(wire (pts (xy {ex} {ey}) (xy {bx} {ey})) (stroke (width 0) (type default)) (uuid "{uid(pid+"bend")}"))')
+                ex,angle=bx,0
+            justify='right' if angle in (180,270) else 'left'
+            p['body'].append(f'(global_label "{net}" (shape input) (at {ex} {ey} {angle}) (effects (font (size 0.85 0.85)) (justify {justify})) (uuid "{uid(pid+net)}"))')
     if ref not in parts:
         parts[ref]={'ref':ref,'value':value,'footprint':footprint,'pins':{},'path':path+'/'+sid,'place':place,'purpose':purpose}
     parts[ref]['pins'].update({n:nets.get(n) for n,*_ in pins})
+    if ref in ('R1','R2'): parts[ref]['dnp']=True
+    instances[ref,unit]={'page':pg,'key':key,'endpoints':endpoints,'x':x,'y':y,'rotation':rotation}
 
 counts=defaultdict(int)
 def passive(pg,kind,value,a,b,x,y,place=None,purpose='',fp=None):
@@ -356,6 +379,21 @@ note(debug,'PWR/PG are independent of FPGA configuration. DONE is not proof of w
 note(debug,'J2: 1 VTREF (sense only), 2 GND, 3 TCK, 4 TMS, 5 TDI, 6 TDO. One 1.8V programmer at a time.',20,251)
 note(debug,'NC crosses are in unused_io/unused_io_2 and local sheets; see nc-audit.csv for every intentionally open pin.',20,259)
 
+# Datasheet 50461 section 3.5 requires VCCA before VCCAUXA.
+# Split the old tied PG outputs: IO -> core PG -> auxiliary -> reset release.
+for q in parts.values():
+    q['pins']={n:('PG_AUX' if v=='PG_CORE_AUX' else v) for n,v in q['pins'].items()}
+for p in pages.values(): p['body']=[s.replace('PG_CORE_AUX','PG_AUX') for s in p['body']]
+parts['U3']['pins']['8']='PG_CORE'
+parts['U5']['pins']['1']='PG_CORE'
+passive(power,'R','100k','IO_1V8','PG_CORE',368.3,188,(121,80,0,'F'),'Core PG pull-up: VCCA before VCCAUXA')
+parts['R1']['purpose']=parts['R2']['purpose']='DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture'
+pages[main]['body']=[s.replace('Clock: 49R9 shunts BEFORE AC caps; EXTREF DC bias enabled, termination Hi-Z.','Clock: R1/R2 DNP for a standard host. AC caps fitted; EXTREF bias ON, termination Hi-Z.') for s in pages[main]['body']]
+
+# Build readable circuits while retaining every original component/pin identity.
+from schematic_layout_a2 import rework
+rework(globals())
+
 # Hierarchy references; global labels intentionally connect between pages.
 for i,(name,p) in enumerate((k,v) for k,v in pages.items() if k!='x61_accel'):
     x=20+(i%3)*39; y=195+(i//3)*23
@@ -378,14 +416,15 @@ save('sym-lib-table','''(sym_lib_table (version 7)
 # Run pcbnew in a dedicated process so CAD ownership stays isolated.
 (BUILD/'parts.json').write_text(json.dumps(parts))
 subprocess.run([str(LIB.parents[1]/'bin/kicad-cli.exe'),'sch','export','netlist','--format','kicadxml','-o',str(BUILD/'net.xml'),str(CAD/'x61_accel.kicad_sch')],check=True)
-subprocess.run([__import__('sys').executable,str(ROOT/'scripts/populate_pcb_a2.py')],check=True,cwd=ROOT)
-save('x61_accel.kicad_pcb',(BUILD/'x61_accel.kicad_pcb').read_bytes())
-save('x61.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod',(BUILD/'custom.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod').read_bytes())
+if '--schematic-only' not in sys.argv:
+    subprocess.run([sys.executable,str(ROOT/'scripts/populate_pcb_a2.py')],check=True,cwd=ROOT)
+    save('x61_accel.kicad_pcb',(BUILD/'x61_accel.kicad_pcb').read_bytes())
+    save('x61.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod',(BUILD/'custom.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod').read_bytes())
 save('a2-connectivity.json',json.dumps({'revision':'A2','status':'placement and initial ground/power routing review','parts':list(parts.values())},indent=2)+'\n')
 with (BUILD/'bom.csv').open('w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['Reference','Value','Footprint','Purpose','Status'])
     for p in parts.values():
-        if not p['ref'].startswith('#'): w.writerow([p['ref'],p['value'],p['footprint'],p['purpose'],'ENGINEERING_REVIEW_NOT_RELEASED'])
+        if not p['ref'].startswith('#'): w.writerow([p['ref'],p['value'],p['footprint'],p['purpose'],'DNP_ENGINEERING_REVIEW_NOT_RELEASED' if p.get('dnp') else 'ENGINEERING_REVIEW_NOT_RELEASED'])
 save('bom-a2.csv',(BUILD/'bom.csv').read_bytes())
 with (BUILD/'nc.csv').open('w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['Reference','Pin','Function','Sheet','Reason'])

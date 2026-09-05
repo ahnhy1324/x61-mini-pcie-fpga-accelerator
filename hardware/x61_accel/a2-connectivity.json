@@ -543,7 +543,8 @@
         0,
         "F"
       ],
-      "purpose": "HCSL shunt, host clock topology must be verified"
+      "purpose": "DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture",
+      "dnp": true
     },
     {
       "ref": "R2",
@@ -560,7 +561,8 @@
         0,
         "F"
       ],
-      "purpose": "HCSL shunt, host clock topology must be verified"
+      "purpose": "DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture",
+      "dnp": true
     },
     {
       "ref": "R3",
@@ -821,7 +823,7 @@
         "5": "GND",
         "6": "SW_U3",
         "7": "VIN_PROTECTED",
-        "8": "PG_CORE_AUX"
+        "8": "PG_CORE"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/42986a13-7c03-5fbd-b89d-a2d8a49bd204",
       "place": [
@@ -973,14 +975,14 @@
       "value": "TPS62822DLCR",
       "footprint": "Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm",
       "pins": {
-        "1": "PG_IO",
+        "1": "PG_CORE",
         "2": "FB_U5",
         "3": "GND",
         "4": null,
         "5": "GND",
         "6": "SW_U5",
         "7": "VIN_PROTECTED",
-        "8": "PG_CORE_AUX"
+        "8": "PG_AUX"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/b39ec219-a205-533c-b929-51c47e6f1ac4",
       "place": [
@@ -1189,7 +1191,7 @@
       "pins": {
         "1": "PROGRAM_N",
         "2": "GND",
-        "3": "PG_CORE_AUX",
+        "3": "PG_AUX",
         "4": null,
         "5": "IO_1V8",
         "6": "IO_1V8"
@@ -1209,7 +1211,7 @@
       "footprint": "Resistor_SMD:R_0402_1005Metric",
       "pins": {
         "1": "IO_1V8",
-        "2": "PG_CORE_AUX"
+        "2": "PG_AUX"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/f81df7bb-a718-5def-9ce0-5ffc2be4c168",
       "place": [
@@ -2861,7 +2863,7 @@
       "value": "TestPoint",
       "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
       "pins": {
-        "1": "PG_CORE_AUX"
+        "1": "PG_AUX"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/84070daf-e094-5e71-818c-eec9aa257928",
       "place": [
@@ -2975,7 +2977,7 @@
       "pins": {
         "1": "DONE",
         "2": "GND",
-        "3": "PG_CORE_AUX",
+        "3": "PG_AUX",
         "4": "PG_BUF",
         "5": "IO_1V8",
         "6": "DONE_BUF"
@@ -3145,6 +3147,23 @@
         "F"
       ],
       "purpose": "DONE hardware indicator; final LED MPN/brightness review"
+    },
+    {
+      "ref": "R34",
+      "value": "100k",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "pins": {
+        "1": "IO_1V8",
+        "2": "PG_CORE"
+      },
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/637b7336-d664-52d0-a3aa-a55347710662",
+      "place": [
+        121,
+        80,
+        0,
+        "F"
+      ],
+      "purpose": "Core PG pull-up: VCCA before VCCAUXA"
     }
   ]
 }

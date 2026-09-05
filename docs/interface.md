@@ -16,7 +16,7 @@
 
 1 WAKE#, 6/28/48 1.5V, 20 W_DISABLE#, 30/32 SMBus, 36/38 USB, SIM/UIM, LED, reserved 핀은 이 초안에서 NC입니다. NC는 카드에서 사용하지 않겠다는 의미이며, 호스트 핀에 신호가 없다는 뜻은 아닙니다. 향후 WAKE/전력관리 추가 시 재검토합니다.
 
-A2에는 FPGA 연결, TX coupling, clock AC coupling/종단, reset supervisor 및 PERST level 변환이 구현되었습니다. CLKREQ#는 시험용 상시 요청 strap입니다. [A2 상세](a2-pcb-design.md)를 참조합니다. 전체 PCB 배선과 동적 전원 관리는 아직 완료하지 않았습니다.
+A2에는 FPGA 연결, TX coupling, clock AC coupling과 기본 DNP 종단 선택지, reset supervisor 및 PERST level 변환이 구현되었습니다. CLKREQ#는 시험용 상시 요청 strap입니다. [A2 상세](a2-pcb-design.md)를 참조합니다. 전체 PCB 배선과 동적 전원 관리는 아직 완료하지 않았습니다.
 
 ## 검토 순서
 

@@ -7,6 +7,8 @@ import xml.etree.ElementTree as ET
 import pcbnew as pcb
 ROOT=Path(__file__).resolve().parents[1]
 CAD=ROOT/'hardware/pcie_interface_bench';CAD.mkdir(parents=True,exist_ok=True)
+if (CAD/'connectivity.json').exists() and json.loads((CAD/'connectivity.json').read_text()).get('status','').startswith('B0.1'):
+    raise RuntimeError('B0 bootstrap is superseded. Use redraw_bench_schematic.py or KiCad; refusing to regress reviewed B0.1 wiring.')
 BUILD=ROOT/'build/bench';BUILD.mkdir(parents=True,exist_ok=True)
 LIB=Path('C:/Program Files/KiCad/9.0/share/kicad')
 CLI=LIB.parents[1]/'bin/kicad-cli.exe'

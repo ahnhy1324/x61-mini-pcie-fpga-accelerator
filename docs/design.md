@@ -73,7 +73,7 @@ Lattice 공식 PCIe endpoint를 우선 검토하되, IP 라이선스와 사용 �
 
 ## 6. 클록·reset·신호 무결성
 
-호스트 REFCLK는 전용 SERDES reference 입력으로 연결합니다. A2는 HCSL shunt 종단과 AC coupling, 내부 DC bias를 조건으로 하는 회로입니다. 상세 회로와 검증 조건은 A2 문서에 명시했습니다. ECP5와 ECP5-5G의 조건을 혼용하지 않습니다.
+호스트 REFCLK는 AC coupling을 거쳐 전용 SERDES reference 입력으로 연결합니다. A2의 R1/R2 shunt 종단은 source-terminated PCIe 호스트를 기준으로 기본 DNP이며, FPGA EXTREF의 내부 DC bias 활성화와 내부 종단 Hi-Z가 필요합니다. 실제 소스가 receiver-side 종단을 요구할 때만 선택 저항을 검토합니다. 상세 회로와 검증 조건은 A2 문서에 명시했습니다. ECP5와 ECP5-5G의 조건을 혼용하지 않습니다.
 
 PERST#는 U7에서 1.8V로 변환해 FPGA에 입력합니다. 구성 미완료 동안의 endpoint reset은 별도 논리 조건입니다. A2 CLKREQ#는 시험용 상시 요청 strap이며 동적 clock 전원 관리 회로는 아닙니다. 전체 기동 타이밍은 후속 검증 항목입니다.
 
