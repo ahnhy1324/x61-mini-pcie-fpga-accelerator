@@ -1,0 +1,73 @@
+# A3 카드 내 USB-C 하드웨어 설계
+
+2026-09-05. 이 문서는 [card_usb_design.py](../scripts/card_usb_design.py)의 부품·핀·전원 계약을 설명한다. USB-C는 **X61에서 분리한 카드 자체에 케이블을 연결하는 시험·프로그래밍 포트**다. USB 브리지의 열거에는 FPGA bitstream이 필요하지 않으며, 이번 작업은 FPGA 소프트웨어를 포함하지 않는다. USB를 통한 구성 접근과 PCIe 호스트 링크 시험은 별도 시험이다.
+
+## 확정한 회로
+
+| 회로 | 실제 부품 | 연결과 기본 상태 |
+|---|---|---|
+| USB2 Type-C | J3 Hirose CX90M-16P | USB2 D+/D− 양 방향 결합, SBU NC, shield/MID 접지, mid-mount |
+| CC 검출 | U12 TUSB320LAIRWBR | PORT=GND(UFP), ADDR=NC(GPIO), EN_N=GND, 내부 Rd 사용 |
+| 독립 보조전원 | U13 TPS7A2033PDQNR | VBUS→USB_AUX3V3, CC·제어 회로 공급 |
+| 브리지 돌입 완화 | U40 TPS22918DBVR | VBUS→USB_BRIDGE_5V, CT=1nF, QOD–출력 100Ω |
+| USB MPSSE | U11 FT232HQ | USB2 High-Speed, QFN48+EP 8×8mm, 내부 3.3V/1.8V 전원 사용 |
+| 생산 설정 | U14 93LC56BT-I/OT | x16 EEPROM, AC8 PWREN#, AC9 SLEEP#, 100mA descriptor |
+| 클럭 | Y1 ABM8N-12.0000MHZ-8-B1U-T3 | 12MHz, CL8pF, C107/C108 각 12pF C0G 1% |
+| 레벨 변환 | U15 SN74AXC4T774RSVR | A=IO_1V8, B=USB_AUX3V3, TCK/TMS/TDI B→A, TDO A→B |
+| JTAG 선택 | U16 TMUX1574RSVR | A=기존 J2, B=USB; 전원 유효하지 않으면 모두 분리 |
+| 느린 입력 처리 | U17/U19 SN74LVC1G97DCKR, U18 SN74LVC1G98DCKR | Schmitt AND/NAND/inverter; target 전원 차단 시 Ioff |
+| 열거상태 전달 | U41 SN74LVC1G07DCKR | FT 전원의 PWREN#를 AUX pull-up의 open-drain으로 전달 |
+| ESD | D4 TPD4E05U06DQAR, D5 TPD1E10B06DYAR | D+/D−/CC1/CC2 및 VBUS의 ESD 귀환 |
+
+위의 핀 번호와 모든 수동소자 값은 생성 모듈에 명시한다. R44/R45는 **0Ω** 기본값이다. FT232H의 내부 USB 종단을 고려해 임의의 27Ω USB 직렬저항을 추가하지 않았다. PHY/PLL 각각은 BLM15AG601SN1D 및 100nF로 필터링한다. [FT232H 데이터시트 §3·§6·§7](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf), [TUSB320LAI §6·§8](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf).
+
+## 전원 허용 조건과 전류
+
+VBUS는 5V sink 용도이며 USB PD 고전압을 요청하지 않는다. `USB_VBUS_5V`는 D5 ESD 소자 뒤의 공통 입력 이름이다. D5의 ESD clamp 전압은 IC의 5.5V 동작 상한보다 높으므로 이 회로를 지속적인 DC 과전압 보호로 표현하지 않는다. 유효한 USB2 장치 측 VBUS 하한 4.4V에서도 FT232H VREGIN의 3.6V 하한에 여유가 있다. [FT232H §5](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf), [TPD1E10B06](https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf).
+
+CC controller의 OUT1=`USB_CC_HIGH_N`은 기본 전류·분리 상태에서 high, 1.5A 또는 3A 광고에서 low다. R40=887kΩ 1%로 VBUS_DET를 연결한다. 별도 5.1kΩ Rd를 병렬로 달지 않는다. OUT2도 TP15로 관찰한다. USB 보조전원은 FT232H VCCD의 정량적인 외부 부하 한도가 데이터시트에 명시되지 않은 점을 고려하여 독립 LDO로 공급한다. FT VCCD에는 FTDI가 안내한 내부 VCCIO/PHY/PLL와 외부 EEPROM만 직접 연결한다. [TUSB320LAI 전류 검출·GPIO 모드](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf), [TPS7A20](https://www.ti.com/lit/ds/symlink/tps7a20.pdf).
+
+FPGA 주전원 경로는 별도 [card_source_design.py](../scripts/card_source_design.py)가 구현한다. 경계는 다음과 같다.
+
+| CC_HIGH_N | PWREN_N | USB_MAIN_EN | 상태 |
+|---:|---:|---:|---|
+| 1 | 1 | 0 | 분리, 열거 전 또는 기본 전류 |
+| 1 | 0 | 0 | 열거되어도 기본/A-to-C 전류이면 브리지만 동작 |
+| 0 | 1 | 0 | Type-C 고전류 광고가 있어도 미구성·suspend이면 주전원 차단 |
+| 0 | 0 | 1 | Type-C ≥1.5A 광고이며 USB 구성·awake인 경우 주전원 허용 |
+
+주전원은 TPS2553 제한기→TPS62162 3.3V buck→TPS2116 USB 입력으로 연결된다. FPGA rail 예산, TPS2553 한계, 슬롯 우선 및 역류 조건은 해당 전원 문서와 회로를 따른다. 500mA USB 열거 자체를 FPGA 전원 허가로 사용하지 않는다.
+
+케이블 접속에 직접 보이는 명목 커패시턴스는 C90 1µF와 주전원 입력 C131 100nF, 합계 1.1µF다. C90은 U13/U40/주전원 입력에 가까운 공통 bypass다. 브리지의 4.7µF bulk 및 내부 LDO 출력 bulk는 U40 뒤에 있다. CT=1nF일 때 5V에서 10–90% 상승시간은 약 2.54ms의 **전형값**이며 공차·배선·실부하를 포함한 돌입 파형은 제조 후 측정한다. QOD의 100Ω는 출력 방전에 사용하며 U40은 전류 제한기가 아니다. [TPS22918 §7·§8](https://www.ti.com/lit/ds/symlink/tps22918.pdf).
+
+열거 전 예산은 브리지와 CC/EEPROM/제어 회로를 합쳐 100mA 이하, suspend는 USB2 허용 범위 이내로 검증해야 한다. FT232H의 54mA 등 전형 전류를 최대 보증치로 바꾸어 계산하지 않는다. 실제 부품·온도·USB 상태에 따른 최대 입력전류가 아직 측정되지 않았으므로 이 문서의 전원 정책만으로 USB 적합성 시험 통과를 주장하지 않는다. `USB_PWREN_N`은 AUX에서 pull-up하고 U41 Ioff open-drain으로 받으므로, FT 내부 전원 기동 전에 주전원 허가가 잘못 low가 되는 경로를 방지한다.
+
+## EEPROM과 클럭
+
+FT232H는 EEPROM이 없으면 기본 USB descriptor가 **500mA**이며 AC8이 자동으로 PWREN#가 되는 것도 아니다. 따라서 U14는 필수 실장이다. 생산 과정에서 VID 0403/PID 6014, bus-powered, 최대100mA descriptor, 고유 serial, AC8=PWREN#, AC9=SLEEP#, USB suspend 시 I/O pull-down, remote wakeup off, PWRSAV off를 기록하고 전원 재접속 후 read-back한다. EEPROM 이미지의 검증 전 기본 상태는 FPGA USB 주전원 off다. 이는 USB 브리지 생산 설정이며 FPGA 펌웨어가 아니다. FTDI VID/PID는 FTDI 칩과 해당 사용 조건을 따르며 별도 제품 VID를 발급했다고 주장하지 않는다. [FT232H §7·§8](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf).
+
+EEPROM 93LC56B의 DO(1)는 2kΩ를 거쳐 FT EEDATA(43)와 DI(3) 공통 노드에 연결한다. DO·CLK·CS는 각10kΩ로 FT3V3에 pull-up하며 VCC(6)를 100nF로 bypass한다. 칩의 B 형식은 x16 고정 조직이다. [Microchip 93AA56A/B/C·93LC56A/B/C 핀 배치와 조직](https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf).
+
+선택 crystal은 초기 ±10ppm, −20…70°C에서 ±10ppm 등급, 첫해 aging ±2ppm의 조합이다. FTDI의 ±30ppm 요구를 만족하도록 부하 오차까지 확인한다. 12pF 두 개는 기생용량 2pF 가정으로 CL≈8pF가 되는 시작값이며 실제 발진 주파수·기동·drive를 확인해야 한다. 늘 켜진 외부 oscillator를 사용해 suspend 전류를 소모하는 구조는 채택하지 않았다. [ABM8N 데이터시트와 부품번호 옵션](https://abracon.com/datasheets/ABM8N.pdf).
+
+## JTAG 격리와 시험
+
+FT232H 핀은 AD0=TCK, AD1=TDI, AD2=TDO, AD3=TMS, AD7=ARM이다. AD7은 reset 기본 입력 상태에서 4.7kΩ pull-down으로 low다. 표준 호스트 MPSSE 명령으로 신호 방향·초기 출력값을 설정한 뒤 ARM을 high로 해야 USB 경로가 선택된다. 이 작업에서는 호스트 코드나 FPGA bitstream을 작성하지 않는다.
+
+`USB_JTAG_SELECT = ARM AND SLEEP_N`, `USB_JTAG_OE_N = NOT(SELECT AND ALL_RAILS_OK)`, `JTAG_ISOLATE_N = NOT(ALL_RAILS_OK)`다. `ALL_RAILS_OK`는 전체 FPGA rail 정밀 감시 회로의 3.3V push-pull 출력이다. target 쪽 LVC 입력은 이 3.3V를 허용하며 target의 IO_1V8 전원 차단 시 Ioff를 제공한다. IO_1V8는 회로의 1.8V 계열 이름이며 A3 조정 명목값은 약1.848V다. [LVC1G97](https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf), [LVC1G98](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf).
+
+TMUX의 기본 선택 A는 J2다. USB가 선택되면 J2의 네 신호가 FPGA에서 분리된다. 기존 J2 핀3…6은 J2_TCK/TMS/TDI/TDO로 분리하고, FPGA의 JTAG_T* pull-up/down은 그대로 target 측에 둔다. U15의 방향 제어는 DIR1/2/3=GND, DIR4=IO_1V8이다. TCK/TMS/TDI에는 각33Ω, TDO에는 FPGA 출력 직후33Ω를 둔다. TDO는 선택된 한 포트로만 전달한다. [AXC4T774 전원 차단 격리](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf), [TMUX1574 fail-safe control 및 power-off protection](https://www.ti.com/lit/ds/symlink/tmux1574.pdf).
+
+TP12…TP19는 VBUS, AUX3V3, CC_HIGH_N, CC_OUT2, PWREN_N, ARM, SELECT, OE_N 순서다. 하드웨어 시험은 C-to-C 양 방향, A-to-C bridge-only, blank/configured EEPROM, USB suspend/resume, target off 상태에서 JTAG 전압과 누설, 낮은 TCK의 IDCODE 순서로 실시한다. J2 VTREF는 감지 출력이고 전원 입력이 아니다. USB와 J2를 물리적으로 함께 연결해도 mux 선택이 확인되기 전 두 프로그래머의 동시 조작을 시험 조건으로 삼지 않는다.
+
+## 기구·제조 제약
+
+CX90M-16P는 11.00×6.55mm, 전체 높이 약2.96mm의 mid-mount다. 제조사 top-view PCB pattern을 custom KiCad footprint로 구현했다. 좌표 원점은 전방 고정탭 중심이고 +Y가 케이블 방향이다. 패드열 Y=−3.85, 컷아웃 뒤쪽 Y=−3.10, 컷아웃 폭9.35±0.05mm, 고정탭 X=±5.40mm, 후방탭 Y=−3.23이다. 포트 쪽 고정탭 drill은0.50×1.80mm, 후방은0.50×2.05mm의 plated slot이다. 원본 그림의 R0.25/R0.55는 **고정탭 slot/pad의 반경**이며 보드 컷아웃 코너 반경의 지시로 혼동하지 않는다. 컷아웃 코너는 제조 공구와 실제 shell 간섭을 추가 검증한다. [Hirose 설계 지침 rev4.10 §3.3·§4.2](https://www.hirose.com/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=Guideline&lang=en&documentid=CX90M-16P_4800513000_Design%20Guide_En).
+
+표준 추천 PCB는0.8mm이지만 제조사 §4.4는 더 두꺼운 PCB에서 PIP 홀의 solder 부족을 피하도록 stencil opening을 조정하라고 안내한다. 카드 PCB는1.0mm를 유지한다. 신호 SMT paste는 footprint에 있고, PTH paste는 의도적으로 자동 생성하지 않는다. 조립업체가0.1mm stencil 기준의 PIP paste량·개구를1.0mm PCB에 맞춰 승인해야 한다. 포트 몸체는 nominal 높이만으로 Mini Card 상면2.4mm/하면1.35mm와 실제 X61 간섭 검사를 대체할 수 없다. U11은 최대0.9mm로 하면 배치가 가능하고, SOT23-6 EEPROM/U40은1.35mm 하면 제한 때문에 상면에 둔다.
+
+전방 고정탭 copper 폭은 제조사1.10±0.05mm 범위의 하단인 **1.05mm**로 정했다. drill 0.50mm와 중심을 유지하여 slot의 좌우 copper 폭은0.275mm이고, 공칭 보드 컷아웃과 copper 간격은0.20mm다. 이는 선택한 제조 간격을 확보하기 위한 조정이며 stencil 수정과 함께 조립 검토에 기록한다. Y=+2.62는 추천 PCB edge 위치이고, 부품 입구는 전방탭에서+2.45±0.10mm이므로 혼동하지 않는다. [Hirose 2D 도면 EDC-632317](https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=2DDrawing&lang=en&documentid=D174082_en).
+
+공식 STEP은 [vendor/CX90M-16P-official.stp](../review/3d/vendor/CX90M-16P-official.stp)에 원본 그대로 보관했다. KiCad 결합은 offset(0,2.20,−1.18)mm, rotation(0,0,0)이다. Open CASCADE가 원본 STEP 조립 변환을 적용한 뒤 18개 solder flat이 각0.30×0.90mm pad 안에 들어가는 것을 계산했고, 4개 고정탭 및 cable 방향을 확인했다. 1.0mm 시험 PCB의 실제 KiCad 앞사선·뒷면 렌더도 확인했다. 모델상 상면 높이는1.58mm, PCB하면 돌출은0.385mm다. 이 값은 명목 형상이며 공차·solder fillet·실제 X61 bracket 간섭의 합격 판정은 아니다. [기계 검증 수치](../review/3d/vendor/CX90M-model-check.json), [공식 3D 다운로드](https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=3DDrawing_STEP&lang=en&documentid=CX90M-16P_4800513000_3D_STEP).
+
+USB2 배선은 D+/D− 90Ω 차동, 연속 기준면, ESD를 커넥터에 밀착, A/B 접점의 짧은 합류, 불필요한 stub·via 최소화가 목표다. JTAG 직렬저항은 구동원 바로 옆에 둔다. U11 EP의 접지 및 전원 bypass를 우선하며 oscillator 배선과 스위칭 노드를 분리한다. 현재 생성기의 초기 부품 좌표는 배치·배선 완성 검증을 대신하지 않는다.

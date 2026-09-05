@@ -272,8 +272,8 @@ def rework(c):
     stub('U7',5,'IO_1V8',0,-7.62); stub('U7',3,'GND',0,7.62); stub('C5',1,'IO_1V8',0,-7.62); stub('C5',2,'GND',0,7.62)
     put('#FLG8',71.12,30.48)
     put('#FLG9',60.96,180.34)
-    note(active,'Clock / lane validation: Gen1 signal integrity, host HCSL levels and SSC are still measured acceptance items.',147.32,241.3,1.0)
-    note(active,'Unused SERDES CH1: RX grounded, TX open, RX supply T9 open; shared DCU supplies stay powered.',147.32,248.92,1.0)
+    note(active,'Clock / lane validation: Gen1 signal integrity, host HCSL levels and SSC remain prototype acceptance items.',147.32,33.02,1.0)
+    note(active,'Unused CH1: RX grounded, TX open, RX supply T9 open; shared DCU supplies remain powered.',147.32,39.37,1.0)
 
     # KiCad stores separate wire segments at T nodes. Merely drawing a junction
     # over an unsplit line does not establish the intended topology in its netlist.

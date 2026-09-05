@@ -35,7 +35,14 @@ assert sorted(round(pcbnew.ToMM(p.GetPosition().x),3) for p in holes)==[102.9,12
 assert b.GetCopperLayerCount()==6
 close(pcbnew.ToMM(b.GetDesignSettings().GetBoardThickness()),1)
 edge=[x for x in b.GetDrawings() if x.GetLayer()==pcbnew.Edge_Cuts]
-assert len(edge)==14
+is_a3=b.FindFootprintByReference('U30') is not None
+assert len(edge)==(20 if is_a3 else 14)
+if is_a3:
+    # Actual mid-mount USB-C opening; keep the 30 x 50.95 mm card envelope.
+    inner=[e for e in edge if abs(pcbnew.ToMM(e.GetStart().y)-75.72)<.001 and abs(pcbnew.ToMM(e.GetEnd().y)-75.72)<.001]
+    assert len(inner)==1
+    close(pcbnew.ToMM(inner[0].GetStart().x),110.575)
+    close(pcbnew.ToMM(inner[0].GetEnd().x),119.425)
 ends=[]
 for x in edge:
     ends.extend([tuple(x.GetStart()),tuple(x.GetEnd())])

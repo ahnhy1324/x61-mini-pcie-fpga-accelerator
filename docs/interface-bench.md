@@ -2,7 +2,7 @@
 
 ## 목적과 기준 호스트
 
-X61 가속카드뿐 아니라 다른 Mini PCIe/PCIe 카드의 전원·리셋·링크·열거·기능을 단계별로 확인한다. 사용자는 새 호스트 보드를 선정하는 조건을 확인했다. **B0.1 기준은 Raspberry Pi 5 + 64비트 Linux + 이 프로젝트의 DUT 캐리어 + 전류 제한형 벤치 PSU**다. Pi 5가 Linux 및 Root Complex를 담당하고 캐리어가 카드 소켓과 측정 지점을 제공한다. Pi 5의 외부 인터페이스는 PCIe Gen2 x1이다. [공식 제품 사양](https://www.raspberrypi.com/products/raspberry-pi-5/).
+X61 가속카드뿐 아니라 다른 Mini PCIe/PCIe 카드의 전원·리셋·링크·열거·기능을 단계별로 확인한다. 사용자는 새 호스트 보드를 선정하는 조건을 확인했다. **B1 기준은 Raspberry Pi 5 + 64비트 Linux + 이 프로젝트의 DUT 캐리어 + 전류 제한형 벤치 PSU**다. Pi 5가 Linux 및 Root Complex를 담당하고 캐리어가 카드 소켓과 측정 지점을 제공한다. Pi 5의 외부 인터페이스는 PCIe Gen2 x1이다. [공식 제품 사양](https://www.raspberrypi.com/products/raspberry-pi-5/).
 
 초기 X61 카드의 목표는 Gen1 x1이다. 물리 x16 소켓으로 더 긴 카드를 받을 수 있지만 전기 연결은 lane 0뿐이다. x1 협상, AArch64 드라이버와 전원 요구가 맞는 카드를 시험한다. x8/x16 대역폭, 75W 카드, GPU, 모든 PCIe 카드의 동작을 보장하지 않는다. 고속 다중 레인 카드의 본래 성능까지 시험하려면 이후 x86 호스트/다중 레인 인터페이스를 추가한다. 동시 두 카드 시험에는 두 root port 또는 PCIe switch가 필요하다.
 
@@ -13,7 +13,7 @@ flowchart LR
   SEL --> HC[JH2 · 독립 x1 경로]
   HM --> MINI[JM1 · Mini PCIe DUT]
   HC --> CEM[JC1 · 물리 x16 / 전기 x1 DUT]
-  PSU[전류 제한형 외부 PSU] --> P[전원 입력 · 50mΩ 측정 저항]
+  PSU[전류 제한형 외부 PSU] --> P[전원 입력 · 10mΩ 측정 저항]
   P --> MINI
   P --> CEM
   USB[선택적 USB 호스트] --> JU[JU1 · D−/D+/GND]
@@ -37,7 +37,7 @@ flowchart LR
 
 캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 부품 53개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다. B0.1에서는 DET_WAKE 검출 분압기를 수정하고 미사용 커넥터 핀을 별도 시트로 분리했다. 주요 연결은 연속된 wire로 다시 그렸다. [회로도 재검토](schematic-review.md)를 참조한다.
 
-PCB는 150×108mm, nominal 1.6mm 4층 배치 초안이다. 내부 GND 영역 2개를 두었다. 외곽과 부품 배치는 CAD에 있으나 **전원·PCIe·USB 배선은 아직 없다**. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer가 구현된 상태로 해석하지 않는다.
+PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을 추가했다. 상세 배선 규칙, 전압 강하와 최종 검사 수치는 [배선 검토](bench-routing.md)를 기준으로 한다. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer를 이 PCB에 구현한 것으로 해석하지 않는다.
 
 일반 PCIe 소켓은 164접점 중 lane 0만 쓴다. 나머지 데이터 레인은 NC지만 GND 접점은 모두 GND에 연결했다. PRSNT1 A1은 접지하고 B17/B31/B48/B81은 10kΩ pull-up의 공통 검출 노드로 만든다. 카드가 접점을 연결해야 presence가 low가 된다. B0에서는 일반 소켓 B12를 NC로 남기고, Pi 측 CLKREQ#은 R5=0Ω로 지속 요청한다. Mini CLKREQ#은 실제 카드 핀 7로 연결한다. 동적 PCIe 전원 관리 적합성을 주장하지 않는다.
 
@@ -65,21 +65,21 @@ Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방�
 
 ## 전원·측정 범위
 
-B0.1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V는 DET_WAKE 검출 분압기에만 사용한다. DUT rail은 외부 전원 입력에서만 공급한다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
+B1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V는 DET_WAKE 검출 분압기에만 사용한다. DUT rail은 외부 전원 입력에서만 공급한다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
 
 | rail | 초기 저전력 시험 상한* | 측정 경로 |
 |---|---|---|
-| Mini 3.3V | 1.0A | R7 50mΩ, TP8 입력 / TP9 출력 |
+| Mini 3.3V | 1.0A | R7 10mΩ, TP8 입력 / TP9 출력 |
 | Mini 1.5V | 0.375A | R8, TP10 / TP11 |
 | CEM 3.3V | 1.0A | R9, TP12 / TP13 |
 | CEM 12V | 0.5A | R10, TP14 / TP15 |
 | CEM 3.3Vaux | 0.075A | R11, TP16 / TP17 |
 
-*이는 PCB 실측 정격이나 모든 카드의 요구전류가 아니라 **초기 시험에 정한 제한 프로파일**이다. 제조 전 도체·커넥터·온도·PSU 응답을 검증한다. Mini 규격의 3.3V peak 2.75A와 1.5V peak 0.5A까지 수용하는 범용 최대부하 프로파일은 B0에서 승인하지 않았다. 더 큰 카드에는 별도 전원 설계가 필요하다. R7–R11의 0.25W 후보는 1A에서 50mW/50mV다. 정격 여유와 peak를 실제 DUT에 맞춰 검토한다.
+*이는 PCB 실측 정격이나 모든 카드의 요구전류가 아니라 **초기 시험에 정한 제한 프로파일**이다. 도체·커넥터·온도·PSU 응답을 해당 범위에 맞춰 검토한다. Mini 규격의 3.3V peak 2.75A와 1.5V peak 0.5A까지 수용하는 범용 최대부하 프로파일을 승인한 것은 아니다. 더 큰 카드에는 별도 전원 설계가 필요하다. R7–R11은 **Vishay WSLP1206R0100FEA, 10mΩ 1% 1W**이며 1A에서 명목 10mW/10mV다. 제조사 권장 land를 사용하며 source 및 상세 계산은 배선 문서에 기록한다.
 
-TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.05Ω`로 구한다. **shunt는 전류 제한기나 fuse가 아니다.** TP8–17의 배선은 이후 resistor pad로 별도 Kelvin 배선한다. TP18은 GND다. 3.3V LED는 전압 존재 표시이며 정밀 power-good가 아니다. 고속 데이터/clock 네트는 각 경로 두 커넥터만 연결하며 긴 TP 분기를 추가하지 않았다.
+TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.01Ω`로 구한다. 감도는 **10mV/A**다. **shunt는 전류 제한기나 fuse가 아니다.** B1에서 TP8–17을 각 resistor pad로 별도 Kelvin 배선했다. TP18은 GND다. 3.3V LED는 전압 존재 표시이며 정밀 power-good가 아니다. 고속 데이터/clock 네트는 각 경로 두 커넥터만 연결하며 긴 TP 분기를 추가하지 않았다.
 
-B0는 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전원을 자동 제어하지 않는다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 PERST 유지 회로를 추가해야 한다.
+B1은 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전원을 자동 제어하지 않는다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 PERST 유지 회로를 추가해야 한다.
 
 ## 시험 순서와 완료 기준
 
@@ -89,10 +89,10 @@ B0는 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전�
 4. Linux에서 `lspci -nn`, 대상 BDF의 `lspci -vv -s <BDF>`, 커널 로그로 링크 폭·속도·BAR·오류를 기록한다. 링크 없음, 열거 실패, 드라이버 미지원, 기능 실패를 별개로 기록한다. 이번에는 장비나 이 명령을 실제 실행하지 않았다.
 5. 하드웨어 열거가 확인된 뒤 해당 카드의 호환 드라이버/시험 절차를 적용한다. CrystalHD 저장소의 Ubuntu 기록이 Pi 5 ARM에서 그대로 재현된다고 가정하지 않는다. FPGA 구현 작업은 이번 범위에서 제외한다.
 
-배선 완료, 전원 과도/고장 시험, Gen1 x1 링크 반복 시험, 핀 방향·단락 검사, 케이블/소켓 삽입성, 카드 지지와 냉각 검증이 완료돼야 제작·운용 단계로 간다. USB-C 가속카드 단독 프로그래밍 포트는 [별도 검토안](debug-and-usbc.md)이며 이 벤치의 PCIe host 경로를 대신하지 않는다.
+CAD 연결·배선 검사와 함께 실제 전원 과도/고장, Gen1 x1 링크, 케이블/소켓 삽입성, 카드 지지와 냉각을 확인하여 운용 조건을 정한다. 가속카드의 USB-C 단독 프로그래밍 포트는 [카드에 구현한 별도 회로](usb-c-hardware-design.md)이며 이 벤치의 PCIe host 경로를 대신하지 않는다.
 
 ## 현재 검사 결과
 
-KiCad 9.0.7: ERC 오류/경고 0, 배치 DRC 위반 0, 회로도 parity 0. 독립 checker는 부품 53개·패드 327개·두 경로의 TX/RX 방향·전원 분리·presence·고속 TP 분기 부재를 확인했다. 변경 전 전체 핀 그룹과도 비교해 DET_WAKE 수정 외 연결이 유지되는지 검사했다. **track 0개, 미배선 124건**이다. `scripts/validate_interface_bench.ps1`로 재검사한다. 제조 가능한 보드나 실제 동작한 호스트라고 보고하지 않는다.
+이전 B0.1의 배선 0개·미배선 124건은 B1 상태를 나타내지 않는다. B1에는 실제 copper 배선과 Kelvin 측정 경로가 있으며 [배선 검토](bench-routing.md)에 마지막 검사 결과와 검사한 CAD hash를 기록한다. 부품 53개·numbered pad 327개·회로도 5장 구조는 유지한다. `scripts/validate_interface_bench.ps1`로 ERC·DRC·parity·경로 구조를 재검사한다. CAD 검사 통과를 실물 호스트 동작 또는 PCIe 전기 적합성 시험 통과로 표시하지 않는다.
 
-![B0.1 캐리어 앞면 배치 — 배선 전](previews/interface-bench-front.png)
+[실제 보드·Gerber·3D 통합 검토 화면](../review/index.html)에서 최신 결과를 확인한다.

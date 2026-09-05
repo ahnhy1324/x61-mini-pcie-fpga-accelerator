@@ -1,4 +1,4 @@
-"""Create the A2 hardware review from the committed A1 mechanics.
+"""Create the current A3 hardware review from the committed A1 mechanics.
 
 KiCad bundled Python required. Refuses to overwrite manual edits to generated CAD.
 No FPGA software is generated, built or modified by this script.
@@ -17,6 +17,12 @@ import pcbnew as pcb
 
 ROOT = Path(__file__).resolve().parents[1]
 CAD = ROOT / 'hardware/x61_accel'
+if '--legacy-a2' not in sys.argv and '--a3' not in sys.argv:
+    sys.argv.append('--a3')
+if '--schematic-only' not in sys.argv and '--reset-placement' not in sys.argv and (CAD/'x61_accel.kicad_pcb').exists():
+    existing=pcb.LoadBoard(str(CAD/'x61_accel.kicad_pcb'))
+    if len(existing.GetTracks())>12:
+        raise RuntimeError('Routed PCB exists. Use --schematic-only, or explicitly --reset-placement to rebuild and rerun all routing stages.')
 LIB = Path('C:/Program Files/KiCad/9.0/share/kicad')
 BASE = 'e7494a8'
 BUILD = ROOT / 'build/a2'
@@ -37,13 +43,35 @@ def base_file(name):
 def save(name, data):
     if isinstance(data, str):
         data = data.encode('utf-8')
+    # These outputs are text CAD/BOM files. Match .gitattributes so source
+    # checksums remain valid after Git checkout on either Windows or Linux.
+    data=data.replace(b'\r\n',b'\n')
     path = CAD / name
     if path.exists():
         raw=path.read_bytes()
         current = sha(raw)
         lf=raw.replace(b'\r\n',b'\n')
         equivalent={current,sha(lf),sha(lf.replace(b'\n',b'\r\n'))}
+        if name == 'x61_accel.kicad_pro':
+            prior_project=json.loads(raw)
+            prior_project['net_settings']['classes']=sorted(prior_project['net_settings']['classes'],
+                key=lambda item:(item['name']!='Default',item['priority'],item['name']))
+            prior_bytes=(json.dumps(prior_project,indent=2)+'\n').encode('utf-8')
+            equivalent.add(sha(prior_bytes))
+            equivalent.add(sha(prior_bytes.replace(b'\n',b'\r\n')))
         allowed = old_hashes.get(name)
+        # KiCad CLI may alphabetize net-class rows when it saves the project.
+        # Accept only a semantically identical project, ignoring that row order;
+        # all rule values, priorities and other fields must still match exactly.
+        if name == 'x61_accel.kicad_pro':
+            def normalized_project(blob):
+                project = json.loads(blob)
+                classes = project.get('net_settings', {}).get('classes')
+                if classes is not None:
+                    project['net_settings']['classes'] = sorted(classes, key=lambda item:item['name'])
+                return project
+            if normalized_project(raw) == normalized_project(data):
+                allowed = current
         if not allowed and name in ('x61_accel.kicad_sch', 'x61_accel.kicad_pcb', 'x61_accel.kicad_pro', 'sym-lib-table'):
             allowed = sha(base_file(name))
             if path.read_bytes().replace(b'\r\n', b'\n') == base_file(name).replace(b'\r\n', b'\n'):
@@ -54,7 +82,7 @@ def save(name, data):
     path.write_bytes(data)
     outputs[name] = sha(data)
     # A later CLI failure must not misclassify our already-written files as edits.
-    STAMP.write_text(json.dumps(outputs,indent=2)+'\n')
+    STAMP.write_bytes((json.dumps(outputs,indent=2)+'\n').encode('utf-8'))
 
 def expr(text, start):
     depth = 0
@@ -121,7 +149,7 @@ BUCK_FP = 'Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm'
 BUCK = box('TPS62822DLCR', [('1','EN','input'),('2','FB','input'),('3','AGND','power_in'),('4','NC','no_connect'),('5','PGND','power_in'),('6','SW','power_out'),('7','VIN','power_in'),('8','PG','open_collector')], BUCK_FP)
 SWITCH = box('TPS2553DBVR', [('1','IN','power_in'),('2','GND','power_in'),('3','EN','input'),('4','FAULT_N','open_collector'),('5','ILIM','passive'),('6','OUT','power_out')], 'Package_TO_SOT_SMD:SOT-23-6')
 SUPERVISOR = box('TPS3808G18DBVR', [('1','RESET_N','open_collector'),('2','GND','power_in'),('3','MR_N','input'),('4','CT','passive'),('5','SENSE','input'),('6','VDD','power_in')], 'Package_TO_SOT_SMD:SOT-23-6')
-BUFFER = box('SN74LVC1G07DBVR', [('1','NC','no_connect'),('2','A','input'),('3','GND','power_in'),('4','Y','open_collector'),('5','VCC','power_in')], 'Package_TO_SOT_SMD:SOT-23-5')
+BUFFER = box('SN74LVC1G07DCKR_PERST' if '--a3' in sys.argv else 'SN74LVC1G07DBVR', [('1','NC','no_connect'),('2','A','input'),('3','GND','power_in'),('4','Y','open_collector'),('5','VCC','power_in')], 'Package_TO_SOT_SMD:SOT-353_SC-70-5' if '--a3' in sys.argv else 'Package_TO_SOT_SMD:SOT-23-5')
 FLASH = box('W25Q32JWZPIQ', [('1','CS_N','input'),('2','IO1_DO','bidirectional'),('3','IO2_WP_N','bidirectional'),('4','GND','power_in'),('5','IO0_DI','bidirectional'),('6','CLK','input'),('7','IO3_HOLD_N','bidirectional'),('8','VCC','power_in'),('9','EP','power_in')], 'Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm')
 LEDBUF = box('SN74LVC2G06DCKR', [('1','1A','input'),('2','GND','power_in'),('3','2A','input'),('4','2Y','open_collector'),('5','VCC','power_in'),('6','1Y','open_collector')], 'Package_TO_SOT_SMD:SOT-363_SC-70-6')
 SCHMITT = box('SN74LVC2G17DCKR', [('1','1A','input'),('2','GND','power_in'),('3','2A','input'),('4','2Y','output'),('5','VCC','power_in'),('6','1Y','output')], 'Package_TO_SOT_SMD:SOT-363_SC-70-6')
@@ -282,7 +310,7 @@ passive(main,'C','100n 10V X7R','REFCLK_N','CLK_AC_N',310,115,(119.5,112,90,'F')
 passive(main,'R','49.9 1%','REFCLK_P','GND',270,145,(117.5,114,0,'F'),'HCSL shunt, host clock topology must be verified')
 passive(main,'R','49.9 1%','REFCLK_N','GND',310,145,(120,114,0,'F'),'HCSL shunt, host clock topology must be verified')
 passive(main,'R','0','CLKREQ_N','GND',160,150,(105,115,0,'F'),'Static clock request for bench; dynamic power management excluded')
-add(main,BUFFER,'U7',{'2':'PERST_N','3':'GND','4':'PERST_1V8_N','5':'IO_1V8'},220,175,place=(103,109.5,0,'F'))
+add(main,BUFFER,'U7',{'2':'PERST_N','3':'GND','4':'PERST_1V8_N','5':'IO_1V8'},220,175,value='SN74LVC1G07DCKR' if '--a3' in sys.argv else 'SN74LVC1G07DBVR',place=(103,109.5,0,'F'))
 passive(main,'R','4.7k','IO_1V8','PERST_1V8_N',275,185,(103,112.3,0,'F'))
 passive(main,'R','100k','PERST_N','GND',310,185,(101.5,113.8,0,'F'),'Fail-safe reset if host signal absent')
 passive(main,'C','100n 10V X7R','IO_1V8','GND',345,185,(101.3,109.5,90,'F'))
@@ -314,7 +342,7 @@ add(power,SUPERVISOR,'U8',{'1':'PROGRAM_N','2':'GND','3':'PG_CORE_AUX','5':'IO_1
 passive(power,'R','100k','IO_1V8','PG_CORE_AUX',290,225,(123,88.5,90,'F'))
 passive(power,'C','100n 10V X7R','IO_1V8','GND',330,225,(117.8,88.5,90,'F'))
 passive(power,'R','10k','IO_1V8','INPUT_FAULT_N',365,225,(125,109,0,'B'))
-note(power,'U8 CT intentionally open: nominal 20ms release delay. PG thresholds do not prove final rail tolerance.',175,267)
+note(power,'U8 CT timing is set by C152 after all-rail qualification; see power-startup-timing.md.' if '--a3' in sys.argv else 'U8 CT intentionally open: nominal 20ms release delay. PG thresholds do not prove final rail tolerance.',175,267)
 note(power,'0.6V feedback: IO=1.800V, CORE=1.101V, RAW_AUX=2.496V. Host current/thermal validation pending.',20,275)
 
 add(config,FLASH,'U6',{'1':'SPI_CS_N','2':'SPI_IO1','3':'SPI_IO2','4':'GND','5':'SPI_IO0','6':'SPI_CLK','7':'SPI_IO3','8':'IO_1V8','9':'GND'},225,50,place=(110,112,0,'B'))
@@ -372,7 +400,9 @@ passive(debug,'C','100n 10V X7R','IO_1V8','GND',280,75,(112.5,88.5,90,'F'),'U9 l
 for i,(name,src,cathode,bx) in enumerate([('PWR','SLOT_3V3','GND',108),('PG','VIN_PROTECTED','LED_PG_K',111),('DONE','VIN_PROTECTED','LED_DONE_K',119)],1):
     sx=70+(i-1)*120
     passive(debug,'R','1k 1%',src,'LED_'+name+'_A',sx,135,(bx,74.5,90,'F'),'LED current limit; low-current red LED engineering candidate')
-    add(debug,LED,'D'+str(i),{'1':cathode,'2':'LED_'+name+'_A'},sx,180,value='RED_0603_LOW_CURRENT',fp='LED_SMD:LED_0603_1608Metric',place=(bx,71.5,0,'F'),purpose=name+' hardware indicator; final LED MPN/brightness review')
+    add(debug,LED,'D'+str(i),{'1':cathode,'2':'LED_'+name+'_A'},sx,180,value='APT1608LSECK/J3-PRV',fp='LED_SMD:LED_0603_1608Metric',place=(bx,71.5,0,'F'),purpose=name+' hardware indicator; low-current red, characterized at 2mA; actual 1k drive brightness requires bench check')
+    parts['D'+str(i)].update(manufacturer='Kingbright',mpn='APT1608LSECK/J3-PRV',component_height_max_mm=.85,
+        datasheet='https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LSECK-J3-PRV.pdf')
     note(debug,name+': '+('slot input present' if i==1 else 'core/aux PG released (IO enabled)' if i==2 else 'DONE released; NOT PCIe link status'),sx-35,205)
 note(debug,'U10 Schmitt + U9 isolate open-drain DONE/PG pull-ups from LED current. LEDs use 3.3V, logic uses 1.8V.',20,235)
 note(debug,'PWR/PG are independent of FPGA configuration. DONE is not proof of working PCIe or user logic.',20,243)
@@ -394,6 +424,35 @@ pages[main]['body']=[s.replace('Clock: 49R9 shunts BEFORE AC caps; EXTREF DC bia
 from schematic_layout_a2 import rework
 rework(globals())
 
+# A3 hardware additions are applied after the original presentation pass. Each
+# module owns its circuit sheet and updates old pin/net identities explicitly.
+if '--a3' in sys.argv:
+    from card_source_design import add_to_design as add_sources
+    from card_usb_design import add_to_design as add_usb
+    from card_power_design import add_to_design as add_power_supervision
+    from card_capacitor_design import add_to_design as select_capacitors
+    from card_led_design import add_to_design as select_leds
+    from card_thermal_design import add_to_design as add_thermal_inhibit
+    from route_card_monitor_sense import add_to_design as add_load_pickups
+    add_sources(globals())
+    add_usb(globals())
+    add_power_supervision(globals())
+    select_capacitors(globals())
+    select_leds(globals())
+    add_thermal_inhibit(globals())
+    add_load_pickups(globals())
+
+# Preserve selected procurement identities in native KiCad component fields.
+# Circuit helpers may already have emitted these; do not duplicate properties.
+for ref,part in parts.items():
+    metadata=[(name,part[key]) for name,key in [('Manufacturer','manufacturer'),('MPN','mpn'),('Datasheet','datasheet'),('HeightMax','component_height_max_mm')] if key in part]
+    if not metadata:continue
+    for page in pages.values():
+        for i,symbol in enumerate(page['body']):
+            if symbol.lstrip().startswith('(symbol ') and f'(property "Reference" "{ref}"' in symbol:
+                fields=''.join(f'(property {json.dumps(name)} {json.dumps(str(value))} (at 0 0 0) (effects (font (size 1 1)) (hide yes)))\n' for name,value in metadata if f'(property "{name}" ' not in symbol)
+                page['body'][i]=symbol.replace('(instances ',fields+'(instances ',1)
+
 # Hierarchy references; global labels intentionally connect between pages.
 sheet_guide = {
     'power': ('Power sequence', 'Input protection + 3 bucks', 'IO -> core -> auxiliary'),
@@ -405,22 +464,36 @@ sheet_guide = {
     'unused_io_2': ('Unused I/O - 2', 'Other I/O + reserved balls', 'NC marks retained'),
     'debug': ('Status LEDs', 'PWR / PG / DONE indicators', 'Schmitt + open-drain drive'),
 }
-note(main, 'SHEET GUIDE - open a box in KiCad, or use the PDF page number',20,188,1.1)
+is_a3='--a3' in sys.argv
+note(main, 'SHEET GUIDE - open a box in KiCad, or use the PDF page number',430 if is_a3 else 20,30 if is_a3 else 188,1.1)
 for i,(name,p) in enumerate((k,v) for k,v in pages.items() if k!='x61_accel'):
-    x=20+(i%3)*39; y=195+(i//3)*23
-    pages[main]['body'].append(f'''(sheet (at {x} {y}) (size 35 15) (stroke (width 0.254) (type default)) (fill (color 0 0 0 0)) (uuid "{p['sheet']}")
+    if is_a3:
+        x=430+(i%2)*78; y=40+(i//2)*26
+        sheet_width=70
+    elif i < 9:
+        x=20+(i%3)*39; y=195+(i//3)*23
+        sheet_width=35
+    else:
+        x=147+(i-9)%3*43; y=224+(i-9)//3*23
+        sheet_width=35
+    pages[main]['body'].append(f'''(sheet (at {x} {y}) (size {sheet_width} 15) (stroke (width 0.254) (type default)) (fill (color 0 0 0 0)) (uuid "{p['sheet']}")
      (property "Sheetname" "{name}" (at {x} {y-1} 0) (effects (font (size 1 1)) (justify left bottom)))
      (property "Sheetfile" "{name}.kicad_sch" (at {x} {y+16} 0) (effects (font (size 0.8 0.8)) (justify left top)))
      (instances (project "x61_accel" (path "/{root_id}" (page "{i+2}")))))''')
-    title, line1, line2 = sheet_guide[name]
+    title, line1, line2 = sheet_guide.get(name, (p.get('guide_title',name.replace('_',' ')[:22]),
+        p.get('guide_line1','Hardware circuit sheet'),p.get('guide_line2','Open for pin connections')))
     note(main, f'{i+2:02d} - {title}', x+1.5, y+3.5, 1.1)
     note(main, line1, x+1.5, y+8, 0.9)
     note(main, line2, x+1.5, y+12, 0.9)
 note(main, 'These boxes link to existing circuit sheets; they are not empty circuit placeholders.',20,267,1.0)
 note(main, 'Sheet references: matching global net labels connect signals between pages.',20,272,1.0)
 for name,p in pages.items():
-    text=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{p['id']}") (paper "A3")
-    (title_block (title "{p['title']}") (date "2026-09-05") (rev "A2") (comment 1 "PCB HARDWARE REVIEW - NOT FOR FABRICATION"))
+    paper='(paper "User" 594 297)' if is_a3 and name=='x61_accel' else '(paper "A3")'
+    revision='A3' if is_a3 else 'A2'
+    if is_a3:
+        p['body']=[re.sub(r'\bA2\b','A3',s) if s.lstrip().startswith('(text ') else s for s in p['body']]
+    text=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{p['id']}") {paper}
+    (title_block (title "{p['title']}") (date "2026-09-05") (rev "{revision}") (comment 1 "PCB HARDWARE REVIEW - NOT FOR FABRICATION"))
     (lib_symbols {''.join(symbols[k] for k in sorted(p['libs']))})
     {''.join(p['body'])} {'(sheet_instances (path "/" (page "1")))' if name=='x61_accel' else ''} (embedded_fonts no))'''
     save(name+'.kicad_sch',re.sub(r'(?m)^[ \t]+$', '', text))
@@ -432,16 +505,21 @@ save('sym-lib-table','''(sym_lib_table (version 7)
 
 # Run pcbnew in a dedicated process so CAD ownership stays isolated.
 (BUILD/'parts.json').write_text(json.dumps(parts))
+if is_a3:
+    (BUILD/'a3-settings.json').write_text(json.dumps({'connector_notch':USB_CONNECTOR_NOTCH},indent=2)+'\n')
 subprocess.run([str(LIB.parents[1]/'bin/kicad-cli.exe'),'sch','export','netlist','--format','kicadxml','-o',str(BUILD/'net.xml'),str(CAD/'x61_accel.kicad_sch')],check=True)
 if '--schematic-only' not in sys.argv:
     subprocess.run([sys.executable,str(ROOT/'scripts/populate_pcb_a2.py')],check=True,cwd=ROOT)
+    if is_a3:
+        for moved in json.loads((BUILD/'a3-placement.json').read_text())['moves']:
+            parts[moved['ref']]['place']=moved['new']
     save('x61_accel.kicad_pcb',(BUILD/'x61_accel.kicad_pcb').read_bytes())
     save('x61.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod',(BUILD/'custom.pretty/JTAG_Pogo_2x03_P1.27_A2.kicad_mod').read_bytes())
-save('a2-connectivity.json',json.dumps({'revision':'A2','status':'placement and initial ground/power routing review','parts':list(parts.values())},indent=2)+'\n')
+save('a2-connectivity.json',json.dumps({'revision':revision,'status':'schematic and placement snapshot; current routing state comes from PCB and audit reports','parts':list(parts.values())},indent=2)+'\n')
 with (BUILD/'bom.csv').open('w',newline='',encoding='utf-8') as f:
-    w=csv.writer(f); w.writerow(['Reference','Value','Footprint','Purpose','Status'])
+    w=csv.writer(f); w.writerow(['Reference','Value','Footprint','Manufacturer','MPN','Datasheet','HeightMax_mm','Purpose','Status'])
     for p in parts.values():
-        if not p['ref'].startswith('#'): w.writerow([p['ref'],p['value'],p['footprint'],p['purpose'],'DNP_ENGINEERING_REVIEW_NOT_RELEASED' if p.get('dnp') else 'ENGINEERING_REVIEW_NOT_RELEASED'])
+        if not p['ref'].startswith('#') and not p.get('exclude_from_bom'): w.writerow([p['ref'],p['value'],p['footprint'],p.get('manufacturer',''),p.get('mpn',''),p.get('datasheet',''),p.get('component_height_max_mm',''),p['purpose'],'DNP_ENGINEERING_REVIEW_NOT_RELEASED' if p.get('dnp') else 'ENGINEERING_REVIEW_NOT_RELEASED'])
 save('bom-a2.csv',(BUILD/'bom.csv').read_bytes())
 with (BUILD/'nc.csv').open('w',newline='',encoding='utf-8') as f:
     w=csv.writer(f); w.writerow(['Reference','Pin','Function','Sheet','Reason'])
@@ -453,12 +531,19 @@ with (BUILD/'nc.csv').open('w',newline='',encoding='utf-8') as f:
             reason='Unused IO / dedicated pin, intentionally open'
             if fn in ('NC','RESERVED'): reason='Vendor NC / reserved: leave open'
             if p['ref']=='U1' and pin=='T9': reason='Unused SERDES RX channel supply: leave open per checklist'
-            if p['ref']=='U8' and pin=='4': reason='CT open selects nominal 20ms reset delay'
+            if p['ref']=='U8' and pin=='4':
+                assert not is_a3, 'A3 U8.4 must connect to C152, not remain NC'
+                reason='A2-only CT open selects nominal 20ms reset delay'
             if p['ref']=='J1': reason='Unused Mini Card function'
             w.writerow([p['ref'],pin,fn,p['path'],reason])
 save('nc-audit.csv',(BUILD/'nc.csv').read_bytes())
 project=json.loads(base_file('x61_accel.kicad_pro'))
 project['text_variables']['DESIGN_STATUS']='A2_HARDWARE_ROUTING_IN_PROGRESS'
+if is_a3:
+    from card_layout_rules import project_settings, DRU
+    project=project_settings(project)
+    project['text_variables']['DESIGN_STATUS']='A3_HARDWARE_ROUTING_IN_PROGRESS'
+    save('x61_accel.kicad_dru',DRU)
 save('x61_accel.kicad_pro',json.dumps(project,indent=2)+'\n')
-STAMP.write_text(json.dumps(outputs,indent=2)+'\n')
-print(f'A2: {len(pages)} schematic sheets, {sum(not r.startswith("#") for r in parts)} PCB components, {len(power_rows)} per-ball capacitors. Initial power/ground routing only.')
+STAMP.write_bytes((json.dumps(outputs,indent=2)+'\n').encode('utf-8'))
+print(f'{revision}: {len(pages)} schematic sheets, {sum(not r.startswith("#") for r in parts)} PCB components, {len(power_rows)} per-ball capacitors. Check current routing separately.')

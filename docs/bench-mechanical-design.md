@@ -1,0 +1,65 @@
+# B1 인터페이스 벤치 기구 설계 M1
+
+캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
+
+실제 형상은 [기구 생성기](../scripts/build_bench_mechanics.py)가 만들며, KiCad 원본 PCB는 읽기만 한다. [베이스 도면](../review/3d/bench-mechanics/baseplate-drawing.svg), [기구 데이터](../review/3d/bench-mechanics/mechanics.json), [홀 좌표 CSV](../review/3d/bench-mechanics/baseplate-hole-table.csv)를 함께 제공한다.
+
+## 부품과 제조 도면
+
+| 품목 | 설계 | 파일 |
+|---|---|---|
+| M1 베이스플레이트 | 6061-T6,190×235×3mm | [STEP](../review/3d/bench-mechanics/baseplate-M1.step), [DXF](../review/3d/bench-mechanics/baseplate-M1.dxf) |
+| M2 브래킷 지지대 | 5052-H32, 폭30·높이150·발25mm, 판3mm·내측 bend R3 | [STEP](../review/3d/bench-mechanics/upright-M2.step), [도면](../review/3d/bench-mechanics/bracket-drawing.svg) |
+| M3 슬라이딩 jaw | 6061-T6,40×15×30mm 소재,6mm 벽, M4 고정2개·M3 상부 slot | [STEP](../review/3d/bench-mechanics/jaw-M3.step) |
+| 캐리어 지지 | M3 female/female spacer10mm, 외경 또는 대변6mm,4개 | H3…H6 |
+| Pi 지지 | M2.5 spacer10mm, 외경5mm,4개를 선택 위치에 설치 | MINI-P1…P4 또는 CEM-P1…P4 |
+| Full-Mini 지지 | PEEK 또는 절연 spacer, 높이4.35±0.05·OD4.5·ID2.7mm,2개 | H1/H2, M2.5 screw/washer/nut |
+| 바닥 받침 | M4 고정 rubber foot, 명목 높이8·외경12mm,4개 | F1…F4 |
+| 케이블 고정 | M3로 고정하는 strain-relief anchor | T1…T4; FFC stiffener/latch에는 하중을 걸지 않음 |
+
+베이스의 XY 기준은 좌측 아래이며 도면의 수치는 mm다. 홀 중심공차 ±0.10mm, 홀 지름 +0.10/0, 두께3.00±0.15mm, 평탄도0.3mm, 외곽 모서리는0.2–0.4mm deburr를 지정했다. Pi의 각 고정점은2.8×4.8mm 장공으로 x방향±1mm 조절된다. 와셔를 사용해 슬롯을 충분히 덮고, Pi PCB에 spacer가 평평하게 닿은 상태에서 체결한다.
+
+M2는 **성형 후 STEP 형상**이 기준이다. K=0.40 및 Ri3로 계산한 전개 길이169.597mm는 reference이며, 실제 절곡 공구·springback에 맞는 전개 보정은 가공업체의 공정값을 사용한다. 조립물의 높은 수직판을 단지 소켓에 매달지 않고 베이스에 M4 두 점으로 체결한다. M3 jaw의 내부 가공 필렛은 체결면과 상부 slot을 침범하지 않는 범위에서 공구 반경으로 추가할 수 있다.
+
+체결용 기본 BOM은 캐리어용 M3×6 나사 8개, Pi용 M2.5×6 나사 8개, Mini 고정용 M2.5×12 관통 나사·너트 2조, M2 베이스 고정용 M4×16 나사·너트 2조, jaw 고정용 M4×16 나사·너트 2조, DUT flange용 M3 나사·와셔·너트 1조다. Pi와 PCB에는 절연 와셔를 사용하고 제조사 허용 토크를 따른다. 실제 나사 길이는 선택한 와셔·너트 두께와 spacer의 유효 암나사 깊이를 확인해 최종 발주한다. 베이스를 신호 접지에 임의로 연결하지 않는다.
+
+## 실제 PCB와 Pi 기준
+
+캐리어의 현재 외곽은 KiCad 좌표(60,60)–(210,168),150×108mm다. M3 고정홀은(64,64),(206,64),(64,164),(206,164)다. JH1=(82,153), JH2=(174,153), JC1=(195,137), JM1=(82,132)이며 원본을 옮기지 않았다. 베이스 좌표 변환은 `X=x_KiCad−40`, `Y=280−y_KiCad`다. 베이스 상면 z=3, 캐리어 하면 z=13, 상면 z=14.6mm다. 부품 pin·solder tail은10mm spacer 아래 공간으로 빠진다.
+
+Pi의 공식 기구 도면은85×56mm PCB와58×49mm 고정홀 간격을 제공한다. 홀 중심은 Pi 원점에서x=3.5/61.5, y=3.5/52.5mm다. 공식 STEP을 z축−90° 회전시켜 PCIe 포트가 캐리어를 바라보게 했다. 모델의 J20 접점군 중심 y=30.0mm, 측면 x≈3.0mm 및 실제 connector 상면 z=5.286mm를 배치 기준에 사용했다. 모델의 board 하면 z≈0.03mm를10mm spacer 상면에 맞췄다. [Pi 5 공식 기구 도면](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf), [공식 모델 배포 페이지](https://pip.raspberrypi.com/categories/892-raspberry-pi-5).
+
+Pi 원본은 [공식 STEP ZIP](../review/3d/bench-mechanics/vendor/pi5-official-step.zip)으로 보관하며, 제공된 [MIT 라이선스와 정확도 안내](../review/3d/bench-mechanics/vendor/PI5-LICENSE.txt)를 유지한다. 이 문서의 spacer 치수는 프로젝트의 설계값이다. Pi 제조사는 도면·모델을 참고 형상으로 제공하고 생산용 적합성 보증을 하지 않으므로, 고정 슬롯과 실제 보드의 시험 조립으로 그 편차를 흡수한다. 모델 원본을 정확한 치수 공차 보증서로 취급하지 않는다.
+
+STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀을 직접 대조했다. 모두 공식 도면의 좌표와 일치한다. 명목 배치에서 Pi 최저 모델 형상과 베이스 상면 사이 여유는 8.52 mm, 캐리어 최저 모델 형상은 6.3002 mm다. KiCad 기본 STEP은 copper·solder mask를 생략하여 dielectric body가 캐리어 1.4942 mm, 카드 0.9624 mm로 나온다. 이는 완성 PCB 명목 두께 1.6 / 1.0 mm와 구분해야 하며, body 두께를 제조 지시값으로 사용하지 않는다.
+
+## 50mm FFC 경로
+
+[경로 단면 도면](../review/3d/bench-mechanics/ffc-route-drawing.svg)은 Pi의 수직 삽입과 FH12의 수평 삽입 사이에 R6mm 세 곳을 둔다. 현재 명목 모델에서 외부 중심선은 약39.02mm이고 양쪽 삽입용8mm를 합쳐 약47.02mm다.50mm 케이블에서 남는 약2.98mm는 명목 connector datum·슬롯 조절과 곡선 형상 여유다. 측정 없이 케이블을 잡아당겨 남는 길이를 없애지 않는다.
+
+필요 케이블은16극0.5mm pitch, **양 끝 반대 면 접점**, ground plane을 포함한90Ω±10% 제어 임피던스, 길이50mm 이하의 PCIe용 FFC다. 동일 면 접점·카메라용 범용 FFC를 임의 대체하지 않는다. 정확한 삽입 깊이·stiffener 두께·접점 방향과 pin1 연속성은 선택 케이블 도면과 양쪽 커넥터로 확인한다. 경로의 R6는 이 베이스의 설계 목표이며 케이블 제조사의 최소 굽힘 반경 보증을 대신하지 않는다. [Raspberry Pi PCIe 커넥터·FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf), [Hirose FH12-16S-0.5SH(55)](https://www.hirose.com/ko/product/p/CL0586-0531-4-55).
+
+조립 이미지의 파란 ribbon은 이 중심선을 따른 **배선 공간 모델**이며 선정 케이블의 제조사 CAD가 아니다. 두 경로의 cable 계산은 동일하며, 하나의 케이블과 Pi만 설치한다. JH latch 위쪽과 Pi J20 위에는 손가락·플라스틱 공구가 접근할 수 있는 공간을 남긴다. USB/Ethernet/HDMI 케이블은 남쪽·옆쪽으로 나가며 베이스 외곽으로 최소30mm의 추가 서비스 공간을 확보한다. Pi CPU/냉각기 위쪽은 덮지 않고, 높이30mm까지 FFC가 차지하는 좁은 통로에는 팬 케이블·probe를 걸치지 않는다.
+
+## DUT 지지와 접근
+
+Full-Mini 지지는 JM1 대비x=±12.1, y=−48.05mm에 있는 H1/H2를 사용한다. 캐리어 상면에서4.35mm 높은 spacer가 Mini Card 하면을 받치고 M2.5 체결부가 카드를 유지한다. 모델의 카드 삽입 위치는 실제 accelerator의 두 홀과 JM1 datum으로 계산했다. 카드의 USB-C 포트는 위쪽으로 향해 슬롯에서 분리한 뒤 케이블을 연결할 수 있다. Mini 규격의 고정홀 간격과 총 길이는 표준에 따른다. [Mini Card 기구 검토](a2-pcb-design.md), [TE 2041262-1 제품 도면](https://www.te.com/en/product-2041262-1.html).
+
+일반 PCIe 카드는 **자신의 원래 I/O 브래킷** 상단 flange를 M3 jaw에 고정한다. M4 볼트 두 개를12mm 간격으로 수직 슬롯에 조여 높이를 맞추고, jaw 상부3.5×19.5mm 장공으로 flange 위치를 조절한다. 비표준 카드의 나사·탭 위치를 소켓에 맞춰 힘으로 휘지 않는다. 지지대는 소켓 밖에 고정되어 소켓 납땜부에 브래킷 하중이 집중되는 것을 줄인다.
+
+도면은 짧고 가벼운 DUT를 위한 초기 fixture다. 물리 x16 소켓이라는 이유로 full-length GPU나 무거운 방열판을 가진 카드까지 기구 정격을 부여하지 않는다. 실제 카드의 중심과 무게를 선정한 뒤 필요하면 별도 끝단 받침을 추가한다. 초기 검증은 카드 중심 방향으로1N 횡하중을 가하고 체결부 미끄러짐·영구변형·소켓 하중을 확인한다. 알루미늄 탄성계수70GPa, 폭30·두께3·길이150mm의 이상적인 고정단 beam 근사에서는 끝단 처짐 약0.24mm지만, 실제 bracket·bolt·base 결합의 합격 판정은 이 단순 계산만으로 하지 않는다.
+
+CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 참고와 프로젝트가 선택한 길이160mm의 **공간 확인용 외형**이다. 실제 DUT나 카드 bracket을 선정했다고 표시하지 않으며, 물리 조립 STEP에서는 제외한다. PCI-SIG의 상단 고정 영역을 참고하여 지지 부품이 카드 부품면을 누르지 않게 한다. [PCI-SIG Board Design Guidelines, slide25](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf).
+
+## 조립 산출물과 검증 범위
+
+- [MINI 위치 조립 STEP ZIP](../review/3d/bench-mechanics/assembly-mini.step.zip), [앞사선 이미지](../review/3d/bench-mechanics/assembly-mini-oblique.png), [평면 이미지](../review/3d/bench-mechanics/assembly-mini-top.png)
+- [CEM 위치 조립 STEP ZIP](../review/3d/bench-mechanics/assembly-cem.step.zip), [앞사선 이미지](../review/3d/bench-mechanics/assembly-cem-oblique.png), [평면 이미지](../review/3d/bench-mechanics/assembly-cem-top.png)
+
+조립물은 공식 Pi STEP, 생성 시점의 실제 KiCad 캐리어·가속카드 STEP, 프로젝트가 설계한 기구 solid를 사용한다. 이력 JSON에 입력 PCB hash와 모델 hash를 기록한다. spacer·rubber foot은 명목 크기의 단순 형상이고, 나사산·와셔·볼트 머리·solder fillet·능동 냉각기·외부 케이블의 세부 제조 형상은 생략했다. 모델의 시각적 겹침 검사와 간격 계산은 전기 DRC, 인서션 시험, 절연·접지 검토 및 실제 체결·하중 시험을 대체하지 않는다.
+
+조립 순서는 베이스에 받침·10 mm spacer·브래킷 지지대를 체결하고, 캐리어와 선택 위치의 Pi를 얹은 뒤, 전원을 끈 상태에서 FFC를 연결하는 순서다. Mini 카드는 소켓에 먼저 삽입한 다음 두 지지점에 고정한다. 일반 PCIe 카드는 소켓에 수직 삽입한 상태를 유지하면서 jaw 높이를 맞추고 원래 브래킷 flange를 체결한다. 소켓 위치를 맞추기 위해 카드 PCB를 구부리지 않는다. 마지막으로 latch 접근성, 카드 분리 동작, 케이블 pin 1, 나사 끝과 PCB 사이 절연 및 외부 케이블 여유를 확인한다.
+
+생성된 M1/M2/M3와 두 조립 compound는 OpenCascade solid 유효성 검사를 통과했다. 22개 베이스 홀의 외곽 여유, Pi 고정홀 좌표, FFC 길이와 네 조립 이미지의 배치를 검토했다. 전 부품의 공차 누적·자동 전체 간섭 검증이나 특정 DUT의 브래킷 체결 시험이 완료됐다는 뜻은 아니다.
+
+재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.

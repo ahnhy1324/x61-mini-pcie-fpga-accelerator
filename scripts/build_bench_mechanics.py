@@ -1,0 +1,381 @@
+"""Build the B1 bench baseplate, adjustable bracket and two Pi5 dock views.
+
+Run with Python 3.12 and cadquery-ocp 7.9.3.1.1 / vtk 9.6.2.  The local
+build/ocpdeps directory may provide these optional mechanical CAD dependencies.
+No KiCad source file is changed.  Vendor STEP is extracted from its official ZIP
+into ignored build/; raw large assembly STEP is zipped in review output.
+"""
+from pathlib import Path
+import argparse, csv, hashlib, json, math, os, re, subprocess, sys, zipfile
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'build/ocpdeps'))
+from OCP.STEPControl import STEPControl_Reader,STEPControl_Writer,STEPControl_AsIs
+from OCP.BRepTools import BRepTools
+from OCP.BRep import BRep_Builder,BRep_Tool
+from OCP.TopoDS import TopoDS_Shape,TopoDS_Compound,TopoDS
+from OCP.Bnd import Bnd_Box
+from OCP.BRepBndLib import BRepBndLib
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox,BRepPrimAPI_MakeCylinder,BRepPrimAPI_MakePrism
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut,BRepAlgoAPI_Fuse
+from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform,BRepBuilderAPI_MakeEdge,BRepBuilderAPI_MakeWire,BRepBuilderAPI_MakeFace
+from OCP.GC import GC_MakeArcOfCircle
+from OCP.gp import gp_Pnt,gp_Vec,gp_Trsf,gp_Ax1,gp_Ax2,gp_Dir
+from OCP.BRepCheck import BRepCheck_Analyzer
+from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.TopExp import TopExp_Explorer
+from OCP.TopAbs import TopAbs_FACE,TopAbs_SOLID,TopAbs_REVERSED
+from OCP.TopLoc import TopLoc_Location
+from OCP.BRepAdaptor import BRepAdaptor_Surface
+from OCP.GeomAbs import GeomAbs_Cylinder
+import vtk
+
+OUT=ROOT/'review/3d/bench-mechanics'
+TMP=ROOT/'build/bench-mechanics'
+KICAD=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
+KIPY=KICAD.with_name('python.exe')
+PI_ZIP=OUT/'vendor/pi5-official-step.zip'
+PI_NAME='rpi-5b_no_graphics.step'
+PI_SOURCE='https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-010083-CA-1-rpi-5%203D%20STEP%20-%20No%20Graphics%20small%20file.zip'
+PI_DRAWING='https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf'
+PI_PCIE='https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf'
+PLATE_W,PLATE_H,PLATE_T=190.0,235.0,3.0
+PCB_TOP=14.6
+PI_OFFSET_Z=12.97 # source board bottom z=.03 -> 10mm above 3mm plate
+PI_NORTH_Y=100.0
+PI_PCIE_X,PI_PCIE_Y,PI_PCIE_Z=3.0,30.0,5.286
+COLORS={'plate':(.64,.69,.75),'carrier':(.27,.48,.34),'pi':(.72,.75,.72),
+        'card':(.40,.50,.61),'hardware':(.78,.72,.53),'bracket':(.70,.72,.77),
+        'ffc':(.12,.48,.86),'reference':(.25,.58,.78)}
+
+def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+def box(x,y,z,w,h,d):return BRepPrimAPI_MakeBox(gp_Pnt(x,y,z),w,h,d).Shape()
+def cyl(x,y,z,r,h,axis=(0,0,1)):
+    return BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(x,y,z),gp_Dir(*axis)),r,h).Shape()
+def cut(a,b):return BRepAlgoAPI_Cut(a,b).Shape()
+def fuse(a,b):return BRepAlgoAPI_Fuse(a,b).Shape()
+def transform(s,offset=(0,0,0),angle=0):
+    t=gp_Trsf();t.SetRotation(gp_Ax1(gp_Pnt(0,0,0),gp_Dir(0,0,1)),math.radians(angle))
+    t.SetTranslationPart(gp_Vec(*offset));return BRepBuilderAPI_Transform(s,t,True).Shape()
+def bbox(s):
+    b=Bnd_Box();BRepBndLib.AddOptimal_s(s,b);return [round(v,6) for v in b.Get()]
+def compound(shapes):
+    b=BRep_Builder();s=TopoDS_Compound();b.MakeCompound(s)
+    for q in shapes:b.Add(s,q)
+    return s
+def read_step(path):
+    cache=TMP/(Path(path).stem+'-'+sha(path)[:12]+'.brep')
+    if cache.exists():
+        s=TopoDS_Shape();BRepTools.Read_s(s,str(cache),BRep_Builder());return s
+    r=STEPControl_Reader();status=r.ReadFile(str(path));assert int(status)==1,(path,status)
+    r.TransferRoots();s=r.OneShape();BRepTools.Write_s(s,str(cache));return s
+def write_step(path,shape):
+    assert BRepCheck_Analyzer(shape).IsValid(),path
+    w=STEPControl_Writer();w.Transfer(shape,STEPControl_AsIs);w.Write(str(path))
+def slot_z(x,y,z1,z2,width,depth):
+    r=width/2
+    return fuse(fuse(cyl(x,y,z1,r,depth,(1,0,0)),cyl(x,y,z2,r,depth,(1,0,0))),box(x,y-r,z1,depth,width,z2-z1))
+def slot_xy(x1,y1,x2,y2,width,z=-1,depth=6):
+    assert x1==x2 or y1==y2
+    r=width/2;s=fuse(cyl(x1,y1,z,r,depth),cyl(x2,y2,z,r,depth))
+    return fuse(s,box(min(x1,x2)-r if x1==x2 else min(x1,x2),min(y1,y2)-r if y1==y2 else min(y1,y2),z,width if x1==x2 else abs(x2-x1),width if y1==y2 else abs(y2-y1),depth))
+
+def pcb_metadata():
+    code="""import pcbnew as p,json,sys
+b=p.LoadBoard(sys.argv[1]);r={}
+for f in b.GetFootprints():
+ if f.GetReference() in ('H1','H2','H3','H4','H5','H6','JH1','JH2','JM1','JC1'):
+  r[f.GetReference()]={'xy':[p.ToMM(f.GetPosition().x),p.ToMM(f.GetPosition().y)],'angle':f.GetOrientationDegrees(),'footprint':str(f.GetFPID().GetLibItemName())}
+print(json.dumps(r))"""
+    file=ROOT/'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'
+    return json.loads(subprocess.check_output([str(KIPY),'-c',code,str(file)],text=True)),sha(file)
+def to_plate(x,y):return x-40,280-y
+def pi_pose(port):return (port['xy'][0]-40-PI_PCIE_Y,PI_NORTH_Y,PI_OFFSET_Z)
+def pi_holes(pose):
+    return [(pose[0]+y,pose[1]-x) for x,y in [(3.5,3.5),(61.5,3.5),(3.5,52.5),(61.5,52.5)]]
+
+def baseplate(meta):
+    holes=[]
+    for ref in ('H3','H4','H5','H6'):
+        x,y=to_plate(*meta[ref]['xy']);holes.append(dict(id=ref,kind='carrier M3',x=x,y=y,d=3.4))
+    for mode,port in [('MINI','JH1'),('CEM','JH2')]:
+        for n,(x,y) in enumerate(pi_holes(pi_pose(meta[port])),1):
+            holes.append(dict(id=mode+'-P'+str(n),kind='Pi5 M2.5 slot',x=x,y=y,d=2.8,slot=2.0))
+    for n,(x,y) in enumerate([(8,8),(182,8),(8,227),(182,227)],1):
+        holes.append(dict(id='F'+str(n),kind='M4 rubber foot',x=x,y=y,d=4.5))
+    for n,y in enumerate((133,153),1):holes.append(dict(id='B'+str(n),kind='bracket M4',x=173,y=y,d=4.5))
+    # Two strain-relief anchors outside the connector/FFC bending volume.
+    for n,(x,y) in enumerate([(28,108),(56,108),(120,108),(148,108)],1):
+        holes.append(dict(id='T'+str(n),kind='cable tie anchor M3',x=x,y=y,d=3.4))
+    s=box(0,0,0,PLATE_W,PLATE_H,PLATE_T)
+    for h in holes:
+        tool=slot_xy(h['x']-h.get('slot',0)/2,h['y'],h['x']+h.get('slot',0)/2,h['y'],h['d']) if h.get('slot') else cyl(h['x'],h['y'],-1,h['d']/2,5)
+        s=cut(s,tool)
+    # Edge/neighbor clearance check operates on the actual cut envelopes.
+    for h in holes:
+        rx=h['d']/2+h.get('slot',0)/2;ry=h['d']/2
+        assert h['x']-rx>3 and h['x']+rx<PLATE_W-3 and h['y']-ry>3 and h['y']+ry<PLATE_H-3,h
+    return s,holes
+
+def bent_upright():
+    # Final formed geometry: 5052-H32, t3, Ri3, 30 wide, foot25, H150.
+    # XZ section, y=128. Base foot rests on top of the 3mm baseplate.
+    def pt(x,z):return gp_Pnt(x,128,z)
+    wire=BRepBuilderAPI_MakeWire()
+    def line(a,b):wire.Add(BRepBuilderAPI_MakeEdge(pt(*a),pt(*b)).Edge())
+    line((160,3),(179,3))
+    wire.Add(BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(pt(179,3),pt(179+6/math.sqrt(2),9-6/math.sqrt(2)),pt(185,9)).Value()).Edge())
+    line((185,9),(185,153));line((185,153),(182,153));line((182,153),(182,9))
+    wire.Add(BRepBuilderAPI_MakeEdge(GC_MakeArcOfCircle(pt(182,9),pt(179+3/math.sqrt(2),9-3/math.sqrt(2)),pt(179,6)).Value()).Edge())
+    line((179,6),(160,6));line((160,6),(160,3))
+    s=BRepPrimAPI_MakePrism(BRepBuilderAPI_MakeFace(wire.Wire()).Face(),gp_Vec(0,30,0)).Shape()
+    for y in (133,153):s=cut(s,cyl(173,y,2,2.25,5))
+    s=cut(s,slot_z(181,143,58,143,4.5,5))
+    return s
+
+def sliding_jaw(seat_z=134):
+    # CNC 6061-T6 from 40x15x30 stock, 6mm walls. Threads are not represented.
+    # Two M4 bolts 12mm apart engage upright slot. Top M3 slot clamps DUT flange.
+    s=fuse(box(142,135.5,seat_z-6,40,15,6),box(176,135.5,seat_z-30,6,15,24))
+    for z in (seat_z-22,seat_z-10):s=cut(s,cyl(175,143,z,2.25,8,(1,0,0)))
+    s=cut(s,slot_xy(151,143,167,143,3.5,seat_z-7,9))
+    return s
+
+def ring(x,y,z,od,id,height):return cut(cyl(x,y,z,od/2,height),cyl(x,y,z-1,id/2,height+2))
+
+def cable_route(meta,port):
+    pose=pi_pose(meta[port]);x=meta[port]['xy'][0]-40
+    y0=pose[1]-PI_PCIE_X;z0=pose[2]+PI_PCIE_Z
+    # Installed stock FH12 geometry: front mating plane at footprint Y+4.4,
+    # nominal contact height PCB+0.8. Pi entry is vertical at exact model J20.
+    y3=280-(meta[port]['xy'][1]+4.4);z3=PCB_TOP+.8
+    radius=6.0;vertical=z3-z0+radius;horizontal=y3-y0-3*radius
+    assert vertical>0 and horizontal>0
+    pts=[(x,y0,z0),(x,y0,z0+vertical)]
+    z=z0+vertical;y=y0
+    # Up -> toward carrier; clockwise upper turn; down -> toward carrier.
+    for i in range(1,25):
+        a=math.pi-i*math.pi/48;pts.append((x,y+radius+radius*math.cos(a),z+radius*math.sin(a)))
+    y+=radius;z+=radius;pts.append((x,y+horizontal,z));y+=horizontal
+    for i in range(1,25):
+        a=math.pi/2-i*math.pi/48;pts.append((x,y+radius*math.cos(a),z-radius+radius*math.sin(a)))
+    y+=radius;z-=radius
+    for i in range(1,25):
+        a=math.pi+i*math.pi/48;pts.append((x,y+radius+radius*math.cos(a),z+radius*math.sin(a)))
+    length=vertical+horizontal+3*math.pi*radius/2
+    assert abs(pts[-1][1]-y3)<1e-6 and abs(pts[-1][2]-z3)<1e-6
+    assert length+8<=50
+    return pts,dict(port=port,external_centerline_mm=round(length,4),end_insertion_allowance_mm=8.0,total_allocated_mm=round(length+8,4),nominal_cable_length_mm=50,bend_radius_mm=radius,connector_datum_uncertainty='Pi nominal model; FH12 mating datum/contact-height from stock package. Validate exact cable insertion lengths and both connector tolerances before ordering cable.',path_kind='routing envelope, not vendor cable CAD')
+
+def cable_polydata(points,width=8.5):
+    pts=vtk.vtkPoints();polys=vtk.vtkCellArray()
+    for x,y,z in points:
+        pts.InsertNextPoint(x-width/2,y,z);pts.InsertNextPoint(x+width/2,y,z)
+    for i in range(len(points)-1):
+        p=vtk.vtkQuad()
+        for j,n in enumerate((2*i,2*i+1,2*i+3,2*i+2)):p.GetPointIds().SetId(j,n)
+        polys.InsertNextCell(p)
+    out=vtk.vtkPolyData();out.SetPoints(pts);out.SetPolys(polys);return out
+
+def mesh(shape):
+    BRepMesh_IncrementalMesh(shape,.12,False,.25,True)
+    points=vtk.vtkPoints();triangles=vtk.vtkCellArray();exp=TopExp_Explorer(shape,TopAbs_FACE)
+    while exp.More():
+        face=TopoDS.Face_s(exp.Current());loc=TopLoc_Location();tri=BRep_Tool.Triangulation_s(face,loc)
+        if tri:
+            offset=points.GetNumberOfPoints();tr=loc.Transformation()
+            for i in range(1,tri.NbNodes()+1):
+                p=tri.Node(i).Transformed(tr);points.InsertNextPoint(p.X(),p.Y(),p.Z())
+            for i in range(1,tri.NbTriangles()+1):
+                a,b,c=tri.Triangle(i).Get()
+                if face.Orientation()==TopAbs_REVERSED:b,c=c,b
+                t=vtk.vtkTriangle()
+                for j,n in enumerate((a,b,c)):t.GetPointIds().SetId(j,offset+n-1)
+                triangles.InsertNextCell(t)
+        exp.Next()
+    data=vtk.vtkPolyData();data.SetPoints(points);data.SetPolys(triangles)
+    normals=vtk.vtkPolyDataNormals();normals.SetInputData(data);normals.SetFeatureAngle(40);normals.Update();return normals.GetOutput()
+
+def render(items,path,top=False):
+    renderer=vtk.vtkRenderer();renderer.SetBackground(.96,.97,.99)
+    for data,color,opacity in items:
+        mapper=vtk.vtkPolyDataMapper();mapper.SetInputData(data)
+        actor=vtk.vtkActor();actor.SetMapper(mapper);actor.GetProperty().SetColor(*color);actor.GetProperty().SetOpacity(opacity)
+        actor.GetProperty().SetSpecular(.15);actor.GetProperty().SetSpecularPower(25);renderer.AddActor(actor)
+    camera=renderer.GetActiveCamera();camera.SetFocalPoint(95,119,35)
+    if top:camera.SetPosition(95,119,650);camera.SetViewUp(0,1,0)
+    else:camera.SetPosition(425,-300,345);camera.SetViewUp(0,0,1)
+    camera.ParallelProjectionOn();camera.SetParallelScale(155 if not top else 136)
+    renderer.ResetCameraClippingRange()
+    win=vtk.vtkRenderWindow();win.SetOffScreenRendering(1);win.SetSize(1800,1600);win.AddRenderer(renderer);win.Render()
+    capture=vtk.vtkWindowToImageFilter();capture.SetInput(win);capture.SetInputBufferTypeToRGB();capture.ReadFrontBufferOff();capture.Update()
+    writer=vtk.vtkPNGWriter();writer.SetFileName(str(path));writer.SetInputConnection(capture.GetOutputPort());writer.Write();win.Finalize()
+    # Keep the source / envelope distinction visible when an image is shared alone.
+    annotate_render(path)
+
+def annotate_render(path):
+    from PIL import Image,ImageDraw,ImageFont
+    pic=Image.open(path);draw=ImageDraw.Draw(pic)
+    mode='MINI' if '-mini-' in Path(path).name else 'CEM'
+    title=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',34)
+    small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
+    draw.rectangle((55,30,1745,135),fill=(245,247,252))
+    draw.text((75,42),'B1 / '+mode+' DOCK ASSEMBLY',font=title,fill='#23364b')
+    line='Actual Pi5 + KiCad geometry | blue FFC: route envelope | nominal spacer geometry'
+    draw.text((75,87),line,font=small,fill='#42566d')
+    if mode=='CEM':
+        draw.text((75,125),'Transparent card: planning envelope only; actual DUT bracket must be fitted.',font=small,fill='#42566d')
+    pic.save(path)
+
+def dxf(path,outline,holes):
+    pairs=[(0,'SECTION'),(2,'HEADER'),(9,'$INSUNITS'),(70,4),(0,'ENDSEC'),(0,'SECTION'),(2,'ENTITIES')]
+    def add(*p):pairs.extend(p)
+    for a,b in zip(outline,outline[1:]+outline[:1]):add((0,'LINE'),(8,'CUT'),(10,a[0]),(20,a[1]),(11,b[0]),(21,b[1]))
+    for h in holes:
+        x,y,d=h['x'],h['y'],h['d'];l=h.get('slot',0);r=d/2
+        if not l:add((0,'CIRCLE'),(8,'CUT'),(10,x),(20,y),(40,r))
+        else:
+            for yy in (y-r,y+r):add((0,'LINE'),(8,'CUT'),(10,x-l/2),(20,yy),(11,x+l/2),(21,yy))
+            for xx,a,b in [(x-l/2,90,270),(x+l/2,270,90)]:add((0,'ARC'),(8,'CUT'),(10,xx),(20,y),(40,r),(50,a),(51,b))
+    add((0,'ENDSEC'),(0,'EOF'));path.write_text('\n'.join(str(v) for p in pairs for v in p)+'\n')
+
+def drawings(meta,holes,routes):
+    def text(x,y,s,size=3,color='#24344a'):return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}">{s}</text>'
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1220" viewBox="-22 -20 280 305">','<rect x="-22" y="-20" width="280" height="305" fill="white"/>','<g font-family="Arial, sans-serif">',text(0,-10,'B1 INTERFACE BENCH / BASEPLATE M1',6),text(0,-4,'190 x 235 x 3 mm | all coordinates in mm | datum: lower-left')]
+    # Drawing display uses +Y down while coordinate labels remain CAD +Y up.
+    svg.append(f'<rect x="0" y="0" width="190" height="235" fill="#edf1f5" stroke="#24344a" stroke-width=".5"/>')
+    svg.append('<rect x="20" y="15" width="150" height="108" fill="#dcece2" stroke="#4e7c5e" stroke-width=".4"/>')
+    svg.append(text(26,25,'CARRIER 150 x 108 / PCB TOP z=14.6'))
+    for mode,port,color in [('MINI','JH1','#1265bd'),('CEM','JH2','#985b15')]:
+        pose=pi_pose(meta[port]);px=pose[0];py=PLATE_H-pose[1]
+        svg.append(f'<rect x="{px}" y="{py}" width="56" height="85" fill="none" stroke="{color}" stroke-dasharray="2 1" stroke-width=".5"/>')
+        svg.extend([text(px+3,py+45,'Pi5 '+mode+' dock',3,color),text(px+3,py+51,'ONE host moved here',2.4,color)])
+        x=meta[port]['xy'][0]-40;y=PLATE_H-(280-meta[port]['xy'][1]-4.4)
+        svg.append(f'<path d="M{x},{y} L{x},{py+3}" stroke="{color}" stroke-width="8.5" opacity=".25"/>')
+        svg.append(text(px+2,py-4,'50 mm controlled-impedance FFC',2.6,color))
+    svg.append('<rect x="160" y="77" width="25" height="30" fill="#e8ded3" stroke="#8b745b" stroke-width=".4"/>')
+    for h in holes:
+        x,y=h['x'],PLATE_H-h['y'];r=h['d']/2
+        if h.get('slot'):svg.append(f'<rect x="{x-r-1}" y="{y-r}" width="{h["d"]+2}" height="{h["d"]}" rx="{r}" fill="white" stroke="#111" stroke-width=".3"/>')
+        else:svg.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="white" stroke="#111" stroke-width=".3"/>')
+        svg.append(text(x+2.5,y-1.5,h['id'],2.4))
+    svg.append(text(191,90,'B1/B2:',2.8));svg.append(text(191,95,'adjustable CEM',2.8));svg.append(text(191,100,'bracket support',2.8))
+    notes=['Plate: 6061-T6, t=3.00 +/-0.15; flatness 0.3; edge deburr 0.2-0.4.',
+           'XY hole center tolerance +/-0.10 from datum; hole diameter +0.10/0.',
+           'Pi dock: 4 x 2.8 x 4.8 slots each. M2.5 screws, washers, 10 mm spacers.',
+           'Carrier: M3 x 10 mm F/F spacers at H3-H6; USB/PCIe tails clear below.',
+           'Cold reconnect only. Keep both FFC service corridors and Pi heatsink open.',
+           'Rubber feet: 4 x M4, nominal 8 mm high; keep underside fasteners clear.',
+           'Vendor drawings are nominal references; trial-fit hardware before batch production.']
+    for i,n in enumerate(notes):svg.append(text(0,245+i*5,n,2.75))
+    svg.append('</g></svg>');(OUT/'baseplate-drawing.svg').write_text('\n'.join(svg))
+    with (OUT/'baseplate-hole-table.csv').open('w',newline='') as f:
+        w=csv.DictWriter(f,fieldnames=['id','kind','x','y','d','slot']);w.writeheader();w.writerows(holes)
+    # Bracket final geometry drawing, explicitly separate from CEM card vendor CAD.
+    b=['<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 300 212">','<rect width="300" height="212" fill="white"/>','<g font-family="Arial" fill="#22344a">',text(12,15,'M2 / ADJUSTABLE PCIe BRACKET SUPPORT',6),text(12,24,'Project-designed support; clamp the installed DUT original bracket flange.',3.5),'<rect x="20" y="35" width="30" height="150" fill="#e4e9ee" stroke="#222" stroke-width=".4"/>','<rect x="32.75" y="42.75" width="4.5" height="89.5" rx="2.25" fill="white" stroke="#222" stroke-width=".3"/>',text(20,195,'Upright: 30 wide x 150 high, t3 / Ri3',3.1),text(62,54,'Vertical slot: width4.5; end centers z=58 and143',3.1),text(62,63,'Foot: 25 x 30; two diameter4.5 at y=133/153',3.1),text(62,72,'5052-H32 sheet; formed STEP dimensions control',3.1),text(62,81,'Reference flat length =169.597 (K=0.40, Ri=3)',3.1),text(62,90,'Shop to compensate its actual bend tooling/springback',3.1),text(62,112,'Jaw: CNC 6061, 40 x 15 x 30 stock, 6mm walls',3.1),text(62,121,'Two diameter4.5 horizontal holes, 12mm pitch',3.1),text(62,130,'Top slot3.5 x19.5 overall for M3 flange clamp',3.1),text(62,139,'Seat height adjustable approximately80..153mm',3.1),text(62,148,'M4 x16, washers and locknuts lock the jaw',3.1),text(62,166,'CEM card length/mass is DUT-specific.',3.1),text(62,175,'This single-bracket support is for light short cards.',3.1),text(62,184,'Long/heavy cards need an additional end support.',3.1),'</g></svg>']
+    (OUT/'bracket-drawing.svg').write_text('\n'.join(b))
+    cable=['<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 150 85">','<rect width="150" height="85" fill="white"/>','<g font-family="Arial">',text(5,8,'FFC CENTERLINE / BOTH DOCKS',4)]
+    p,info=routes['mini'];x0=min(q[1] for q in p);z0=10
+    path=' '.join(('M' if i==0 else 'L')+f'{15+(y-x0)*2:.3f},{65-(z-z0)*2:.3f}' for i,(_,y,z) in enumerate(p))
+    cable.append(f'<path d="{path}" fill="none" stroke="#1265bd" stroke-width="1"/>')
+    cable.extend([text(8,74,'Pi5 vertical entry',3),text(77,59,'FH12 horizontal entry',3),text(80,20,'3 x R6 bends',3.5),text(80,29,f'External path {info["external_centerline_mm"]:.2f} mm',3.1),text(80,37,'End insertion reserve 8.00 mm',3.1),text(80,45,f'Total {info["total_allocated_mm"]:.2f} / 50 mm',3.1),'</g></svg>'])
+    (OUT/'ffc-route-drawing.svg').write_text('\n'.join(cable))
+
+def find_pcb_z(shape,w,h):
+    e=TopExp_Explorer(shape,TopAbs_SOLID)
+    while e.More():
+        b=bbox(e.Current())
+        if abs(b[3]-b[0]-w)<.02 and abs(b[4]-b[1]-h)<.02 and .5<b[5]-b[2]<2.0:return b[2],b[5]
+        e.Next()
+    raise ValueError('Cannot identify PCB body datum')
+
+def model_geometry_checks(pi,carrier,card):
+    """Check real source datums; do not turn this into a full assembly fit claim."""
+    expected={(3.5,3.5),(61.5,3.5),(3.5,52.5),(61.5,52.5)}
+    actual=set();e=TopExp_Explorer(pi,TopAbs_SOLID)
+    while e.More():
+        b=bbox(e.Current())
+        if abs(b[3]-b[0]-85)<.02 and abs(b[4]-b[1]-56)<.02 and .5<b[5]-b[2]<2:
+            f=TopExp_Explorer(e.Current(),TopAbs_FACE)
+            while f.More():
+                a=BRepAdaptor_Surface(TopoDS.Face_s(f.Current()))
+                if a.GetType()==GeomAbs_Cylinder and abs(a.Cylinder().Radius()-1.35)<1e-5:
+                    p=a.Cylinder().Location();actual.add((round(p.X(),4),round(p.Y(),4)))
+                f.Next()
+        e.Next()
+    assert actual==expected,(actual,expected)
+    carrier_z=find_pcb_z(carrier,150,108)
+    gap=bbox(carrier)[2]+PCB_TOP-carrier_z[1]-PLATE_T
+    assert gap>0
+    return {'pi_mount_holes_step_verified':sorted(actual),'pi_mount_hole_diameter_mm':2.7,
+            'pi_nominal_lowest_model_to_plate_mm':round(bbox(pi)[2]+PI_OFFSET_Z-PLATE_T,4),
+            'carrier_nominal_lowest_model_to_plate_mm':round(gap,4),
+            'carrier_exported_dielectric_body_mm':round(carrier_z[1]-carrier_z[0],4),
+            'card_exported_dielectric_body_mm':round(find_pcb_z(card,30,50.95)[1]-find_pcb_z(card,30,50.95)[0],4),
+            'nominal_finished_pcb_thickness_mm':{'carrier':1.6,'card':1.0},
+            'step_body_note':'Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.',
+            'validation_scope':'OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification.'}
+
+def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--skip-render',action='store_true');parser.add_argument('--skip-assembly-step',action='store_true');args=parser.parse_args()
+    OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
+    assert PI_ZIP.exists(),'Download official Pi5 STEP ZIP into '+str(PI_ZIP)
+    with zipfile.ZipFile(PI_ZIP) as z:
+        pi_file=TMP/PI_NAME
+        if not pi_file.exists():pi_file.write_bytes(z.read(PI_NAME))
+        (OUT/'vendor/PI5-LICENSE.txt').write_bytes(z.read('LICENSE.txt'))
+    meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
+    # Current actual PCB geometry is exported read-only for this assembly.
+    exported={}
+    for name,file in [('carrier','hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'),('card','hardware/x61_accel/x61_accel.kicad_pcb')]:
+        dest=TMP/(name+'-actual.step');log=TMP/(name+'-export.log')
+        with log.open('w',encoding='utf-8') as f:
+            subprocess.run([str(KICAD),'pcb','export','step','--force','--subst-models','--no-dnp','--user-origin','0x0mm','--output',str(dest),str(ROOT/file)],stdout=f,stderr=subprocess.STDOUT,check=True)
+        exported[name]={'pcb':file,'pcb_sha256':sha(ROOT/file),'step_sha256':sha(dest)}
+    plate,holes=baseplate(meta);upright=bent_upright();jaw=sliding_jaw()
+    write_step(OUT/'baseplate-M1.step',plate);write_step(OUT/'upright-M2.step',upright);write_step(OUT/'jaw-M3.step',jaw)
+    dxf(OUT/'baseplate-M1.dxf',[(0,0),(190,0),(190,235),(0,235)],holes)
+    routes={mode:cable_route(meta,port) for mode,port in [('mini','JH1'),('cem','JH2')]};drawings(meta,holes,routes)
+    pi=read_step(pi_file);carrier=read_step(TMP/'carrier-actual.step');card=read_step(TMP/'card-actual.step')
+    geometry_checks=model_geometry_checks(pi,carrier,card)
+    carrier_z=find_pcb_z(carrier,150,108);card_z=find_pcb_z(card,30,50.95)
+    carrier=transform(carrier,(-40,280,PCB_TOP-carrier_z[1]))
+    # Card holes and socket datum establish insertion transform, not visual alignment.
+    card_dz=PCB_TOP+4.35-card_z[0]
+    card=transform(card,(-73,268.95,card_dz))
+    fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
+    hardware=[]
+    for ref in ('H3','H4','H5','H6'):
+        x,y=to_plate(*meta[ref]['xy']);hardware.append(ring(x,y,3,6,3.2,10))
+    for ref in ('H1','H2'):
+        x,y=to_plate(*meta[ref]['xy']);hardware.append(ring(x,y,PCB_TOP,4.5,2.7,4.35))
+    for x,y in [(8,8),(182,8),(8,227),(182,227)]:hardware.append(cyl(x,y,-8,6,8))
+    fixed.append(('hardware',compound(hardware)))
+    shared_mesh=[(mesh(s),COLORS[k],1) for k,s in fixed] if not args.skip_render else []
+    results=[]
+    for mode,port in [('mini','JH1'),('cem','JH2')]:
+        pose=pi_pose(meta[port]);host=transform(pi,pose,-90)
+        spacers=compound([ring(x,y,3,5,2.7,10) for x,y in pi_holes(pose)])
+        shapes=[s for _,s in fixed]+[host,spacers]+([card] if mode=='mini' else [])
+        if not args.skip_assembly_step:
+            full=TMP/('assembly-'+mode+'.step');write_step(full,compound(shapes))
+            with zipfile.ZipFile(OUT/('assembly-'+mode+'.step.zip'),'w',zipfile.ZIP_DEFLATED,6) as z:
+                z.write(full,full.name);z.write(OUT/'vendor/PI5-LICENSE.txt','PI5-LICENSE.txt')
+        if not args.skip_render:
+            items=shared_mesh+[(mesh(host),COLORS['pi'],1),(mesh(spacers),COLORS['hardware'],1),(cable_polydata(routes[mode][0]),COLORS['ffc'],1)]
+            if mode=='mini':items.append((mesh(card),COLORS['card'],1))
+            else:
+                # Separate declared planning envelope, NOT a selected DUT model.
+                reference=box(10,142.2,18,160,1.6,111.15);items.append((mesh(reference),COLORS['reference'],.18))
+                write_step(OUT/'REFERENCE-cem-short-card-envelope.step',reference)
+            render(items,OUT/('assembly-'+mode+'-oblique.png'))
+            render(items,OUT/('assembly-'+mode+'-top.png'),top=True)
+        results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
+    report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':4.35,'mini_support_tolerance':.05,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
+    report['geometry_checks']=geometry_checks
+    report['assembly_step_validity']='OCP BRepCheck_Analyzer passed for both exported assembly compounds' if not args.skip_assembly_step else 'Assembly STEP export/validation not run during this invocation'
+    report['export_notes']='Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling.'
+    (OUT/'mechanics.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps({'output':str(OUT),'holes':len(holes),'ffc_allocated_mm':[r['ffc']['total_allocated_mm'] for r in results],'board_sha256':board_hash},indent=2))
+
+if __name__=='__main__':main()

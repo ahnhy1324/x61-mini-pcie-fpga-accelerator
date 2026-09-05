@@ -1,0 +1,125 @@
+{
+  "status": "ADOPTED_IN_CIRCUIT_HELPER_PCB_AND_STARTUP_VERIFICATION_SEPARATE",
+  "candidates": [
+    {
+      "input_cap_nf": 15,
+      "input_cap_tolerance": 0.05,
+      "u8_ct": "open",
+      "input_delay_ms": {
+        "minimum_ms": 45.98556986301371,
+        "nominal_ms": 61.90000000000002,
+        "maximum_ms": 87.21734744680852
+      },
+      "mask_margin_over35ms": 10.985569863013708,
+      "delay_subtotal_min_ms": 67.18268383561644,
+      "delay_subtotal_nominal_ms": 94.28000000000002,
+      "delay_subtotal_max_calculated_ms": 132.66081693617022
+    },
+    {
+      "input_cap_nf": 15,
+      "input_cap_tolerance": 0.05,
+      "u8_ct": "130pF",
+      "input_delay_ms": {
+        "minimum_ms": 45.98556986301371,
+        "nominal_ms": 61.90000000000002,
+        "maximum_ms": 87.21734744680852
+      },
+      "mask_margin_over35ms": 10.985569863013708,
+      "delay_subtotal_min_ms": 55.932683835616444,
+      "delay_subtotal_nominal_ms": 75.53000000000002,
+      "delay_subtotal_max_calculated_ms": 106.41081693617022
+    },
+    {
+      "input_cap_nf": 12,
+      "input_cap_tolerance": 0.05,
+      "u8_ct": "open",
+      "input_delay_ms": {
+        "minimum_ms": 36.788455890410965,
+        "nominal_ms": 49.52000000000001,
+        "maximum_ms": 69.77387795744681
+      },
+      "mask_margin_over35ms": 1.7884558904109653,
+      "delay_subtotal_min_ms": 57.98556986301371,
+      "delay_subtotal_nominal_ms": 81.9,
+      "delay_subtotal_max_calculated_ms": 115.21734744680852
+    },
+    {
+      "input_cap_nf": 12,
+      "input_cap_tolerance": 0.05,
+      "u8_ct": "130pF",
+      "input_delay_ms": {
+        "minimum_ms": 36.788455890410965,
+        "nominal_ms": 49.52000000000001,
+        "maximum_ms": 69.77387795744681
+      },
+      "mask_margin_over35ms": 1.7884558904109653,
+      "delay_subtotal_min_ms": 46.73556986301371,
+      "delay_subtotal_nominal_ms": 63.15000000000001,
+      "delay_subtotal_max_calculated_ms": 88.96734744680852
+    },
+    {
+      "input_cap_nf": 12,
+      "input_cap_tolerance": 0.01,
+      "u8_ct": "130pF",
+      "input_delay_ms": {
+        "minimum_ms": 38.33744350684932,
+        "nominal_ms": 49.52000000000001,
+        "maximum_ms": 67.1158254638298
+      },
+      "mask_margin_over35ms": 3.3374435068493185,
+      "delay_subtotal_min_ms": 48.28455747945206,
+      "delay_subtotal_nominal_ms": 63.15000000000001,
+      "delay_subtotal_max_calculated_ms": 86.3092949531915
+    },
+    {
+      "input_cap_nf": 10,
+      "input_cap_tolerance": 0.01,
+      "u8_ct": "130pF",
+      "input_delay_ms": {
+        "minimum_ms": 31.94786958904109,
+        "nominal_ms": 41.26666666666667,
+        "maximum_ms": 55.9298545531915
+      },
+      "mask_margin_over35ms": -3.0521304109589096,
+      "delay_subtotal_min_ms": 41.894983561643826,
+      "delay_subtotal_nominal_ms": 54.896666666666675,
+      "delay_subtotal_max_calculated_ms": 75.12332404255321
+    }
+  ],
+  "selected_candidate": {
+    "C147": "KEMET C0603C123F3GACTU / 12nF C0G1% 0603",
+    "C152": "Murata GRT1555C1H131FA02D / 130pF C0G1% 0402",
+    "new_net": "CT_U8_RESET: U8.4 CT to C152.1; C152.2 GND; helper removes old NC",
+    "upper_delay_subtotal_ms": 86.3092949531915,
+    "U8_external_capacitance_budget_pF": 140,
+    "U8_engineering_allocation_ms": 1.9,
+    "subtotal_with_U8_engineering_allocation_ms": 86.4592949531915,
+    "qualification_target_for_rail_ramps_and_other_delays_ms": 3.5,
+    "manufacturer_complete_startup_maximum_is_proven": false
+  },
+  "mini_card_rev1p2_table3p2": {
+    "CLKREQ_assert_after_power_valid_max_us": 100,
+    "PERST_deassert_after_power_valid_min_ms": 1,
+    "REFCLK_stable_before_PERST_min_us": 100,
+    "CEM_functional_cross_reference": "Section3.2.4.3; do not infer X61 timing from a desktop CEM100ms assumption"
+  },
+  "fpga_configuration": {
+    "last_required_rail_to_INITN_max_ms": 33,
+    "uncompressed_Mbit_no_EBR": 4.45,
+    "uncompressed_Mbit_max_EBR": 5.42,
+    "MCLK_initial_nominal_MHz": 2.4,
+    "MCLK_tolerance_fraction": 0.2,
+    "illustrative_payload_only_ms_at62MHz_minus20pct_quad": [
+      22.429435483870968,
+      27.318548387096772
+    ],
+    "real_bitstream_transfer_and_SERDES_init_time_ms": null
+  },
+  "warnings": [
+    "Calculated CT delay uses current-source extrema specified at VCT=.5V; PCB leakage/parasitics and rail ramps require measurements.",
+    "U8 0.75/1.25/1.75ms is the specified130pF point.1.9ms with140pF external budget is an engineering allocation, not a new TI guaranteed maximum.",
+    "FPGA POR33ms can overlap some analog/reset delays; it must neither be omitted nor blindly double counted.",
+    "The selected candidate improves hardware startup but does not prove complete Gen1/Gen2 endpoint timing.",
+    "Host reset measurement or Linux rescan behavior is not a substitute for PCIe compliance."
+  ]
+}

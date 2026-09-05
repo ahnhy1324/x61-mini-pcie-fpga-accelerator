@@ -1,0 +1,520 @@
+{
+  "schema_version": 1,
+  "title": "Major component public price check; partial basket, not full production cost",
+  "checked_at_utc": "2026-09-05 12:03:59 UTC",
+  "basis": {
+    "pcb_lot_quantity": 5,
+    "spares_included": false,
+    "currency_policy": "Preserve source currency; no exchange-rate conversion",
+    "excluded_costs": [
+      "PCB fabrication",
+      "assembly and stencil",
+      "shipping",
+      "Korean VAT/import duties",
+      "re-reeling",
+      "assembly attrition/spares",
+      "custom metalwork",
+      "unpriced BOM parts"
+    ],
+    "sources_are_stock_observations_not_reservations": true,
+    "bom_inputs": [
+      {
+        "path": "hardware/pcie_interface_bench/bom.csv",
+        "sha256": "0f2b18cc8728f024f8e9a2546cd3bed88c094fbae058d73f7c1e760ac27d8101"
+      },
+      {
+        "path": "hardware/x61_accel/bom-a2.csv",
+        "sha256": "368dfb22a4a1f20fe4277b3775fa94837976e32624151b32cf1615e7b3477e30"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "bench_pcie_socket",
+      "group": "bench_selected",
+      "references": [
+        "JC1"
+      ],
+      "mpn": "PCIE-164-02-F-D-TH",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 3.76,
+      "line_price": 18.8,
+      "public_stock_units": 250,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/samtec-inc/PCIE-164-02-F-D-TH/6561619",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Tube; single-piece tier",
+      "status": "public_in_stock"
+    },
+    {
+      "id": "bench_mini_socket",
+      "group": "bench_selected",
+      "references": [
+        "JM1"
+      ],
+      "mpn": "2041262-1",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 1.39,
+      "line_price": 6.95,
+      "public_stock_units": 11871,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/2041262-1/5431235",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape",
+      "status": "public_in_stock"
+    },
+    {
+      "id": "bench_ffc_connectors",
+      "group": "bench_selected",
+      "references": [
+        "JH1",
+        "JH2"
+      ],
+      "mpn": "FH12-16S-0.5SH(55)",
+      "quantity_for_five_boards": 10,
+      "currency": "USD",
+      "unit_price": 0.4278,
+      "line_price": 4.278,
+      "public_stock_units": 11817,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.lcsc.com/product-detail/C596731.html",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "LCSC",
+      "packaging": "Piece; 10+ tier",
+      "status": "public_in_stock",
+      "note": "Mechanical design selects exact (55) suffix; CSV MPN cell is empty. Manufacturer authorization of this retailer was not separately audited."
+    },
+    {
+      "id": "bench_shunts",
+      "group": "bench_selected",
+      "references": [
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11"
+      ],
+      "mpn": "WSLP1206R0100FEA",
+      "quantity_for_five_boards": 25,
+      "currency": "USD",
+      "unit_price": 0.372,
+      "line_price": 9.3,
+      "public_stock_units": 401511,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/vishay-dale/WSLP1206R0100FEA/1883279",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape; 25+ tier",
+      "status": "public_in_stock"
+    },
+    {
+      "id": "card_bucks",
+      "group": "card_selected",
+      "references": [
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "mpn": "TPS62825ADMQR",
+      "quantity_for_five_boards": 15,
+      "currency": "USD",
+      "unit_price": 0.991,
+      "line_price": 14.865,
+      "public_stock_units": 2915,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape; 10+ tier",
+      "status": "public_in_stock",
+      "note": "CSV value TPS62825ADMQ lacks packaging suffix. ADMQR retains required A forced-PWM silicon and DMQ footprint."
+    },
+    {
+      "id": "card_usb_buck",
+      "group": "card_selected",
+      "references": [
+        "U32"
+      ],
+      "mpn": "TPS62162DSGR",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 1.86,
+      "line_price": 9.3,
+      "public_stock_units": 19698,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62162DSGR/2833447",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape",
+      "status": "public_in_stock"
+    },
+    {
+      "id": "card_mux",
+      "group": "card_selected",
+      "references": [
+        "U33"
+      ],
+      "mpn": "TPS2116DRLR",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 1.07,
+      "line_price": 5.35,
+      "public_stock_units": 66675,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2116DRLR/15205127",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape",
+      "status": "public_in_stock"
+    },
+    {
+      "id": "card_fpga",
+      "group": "card_provisional",
+      "references": [
+        "U1"
+      ],
+      "mpn": "LFE5UM-25F-8BG381C",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 34.9,
+      "line_price": 174.5,
+      "public_stock_units": 485,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.mouser.com/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D",
+      "verification": "Public supplier search index crawled about 2 months before access; direct product opens failed, browser unavailable.",
+      "supplier": "Mouser",
+      "packaging": "Tray; single-piece tier",
+      "status": "search_index_only_not_live_confirmed",
+      "minimum_order_basis": "Mouser category table explicitly Min1/Mult1; factory pack90 is not retail MOQ",
+      "minimum_order_source_url": "https://www.mouser.co.il/c/semiconductors/integrated-circuits-ics/embedded-processors-controllers/fpga-field-programmable-gate-array/?tradename=ECP5",
+      "note": "Do not present as guaranteed five-piece immediate availability."
+    },
+    {
+      "id": "card_usb_bridge",
+      "group": "card_unavailable",
+      "references": [
+        "U11"
+      ],
+      "mpn": "FT232HQ-REEL",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 4.09,
+      "line_price": 20.45,
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-REEL/2614626",
+      "verification": "Supplier page search index crawled 4 days before access",
+      "supplier": "DigiKey",
+      "status": "out_of_stock_reference_price",
+      "expected_stock": "1988 on 2027-02-19; 1012 on 2027-03-16; estimates only",
+      "note": "FT232HQ value in CSV. TRAY also out of stock, LCSC fresh page out of stock; no in-stock five-piece offer established.",
+      "other_sources": [
+        "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-TRAY/4006919",
+        "https://www.lcsc.com/product-detail/C82158.html",
+        "https://uk.farnell.com/ftdi/ft232hq-reel/interface-usb-uart-fifo-48qfn/dp/1870925"
+      ]
+    },
+    {
+      "id": "card_switch_selected",
+      "group": "card_unavailable",
+      "references": [
+        "U2",
+        "U31"
+      ],
+      "mpn": "TPS2553DBVR",
+      "quantity_for_five_boards": 10,
+      "currency": "USD",
+      "unit_price": 0.798,
+      "line_price": 7.98,
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS2553DBVR?qs=QZKT0uTfj2LY8QSfRgrLvA%3D%3D",
+      "verification": "Supplier search index crawled 3 days before access; DigiKey search index also out of stock",
+      "supplier": "Mouser",
+      "status": "out_of_stock_reference_price",
+      "expected_stock": "23351 on 2026-09-22; estimate only",
+      "note": "Do not silently replace with -1 variant."
+    },
+    {
+      "id": "card_monitor_selected",
+      "group": "card_unavailable",
+      "references": [
+        "U20",
+        "U21"
+      ],
+      "mpn": "TPS386000RGPR",
+      "quantity_for_five_boards": 10,
+      "currency": "USD",
+      "unit_price": 2.303,
+      "line_price": 23.03,
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPR/5143343",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape",
+      "status": "out_of_stock_reference_price"
+    },
+    {
+      "id": "card_switch_packaging_candidate",
+      "group": "card_packaging_candidate",
+      "references": [
+        "U2",
+        "U31"
+      ],
+      "mpn": "TPS2553DBVT",
+      "quantity_for_five_boards": 10,
+      "currency": "USD",
+      "unit_price": 0.985,
+      "line_price": 9.85,
+      "public_stock_units": 1471,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2553DBVT/1984893",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape from small reel",
+      "status": "public_in_stock_candidate_not_bom_changed",
+      "replaces_mpn": "TPS2553DBVR",
+      "equivalence_basis": "TI TPS2553 datasheet packaging addendum: same TPS2553/DBV6/mark2553, R3000 versus T250 pieces. Not TPS2553-1.",
+      "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+    },
+    {
+      "id": "card_monitor_packaging_candidate",
+      "group": "card_packaging_candidate",
+      "references": [
+        "U20",
+        "U21"
+      ],
+      "mpn": "TPS386000RGPT",
+      "quantity_for_five_boards": 10,
+      "currency": "USD",
+      "unit_price": 2.728,
+      "line_price": 27.28,
+      "public_stock_units": 3329,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPT/2171108",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "packaging": "Cut tape from small reel",
+      "status": "public_in_stock_candidate_not_bom_changed",
+      "replaces_mpn": "TPS386000RGPR",
+      "equivalence_basis": "TI packaging data: same TPS386000/QFN RGP20; R3000 versus T250 pieces.",
+      "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps386000.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS386000%252Fpart-details%252FTPS386000RGPR&ts=1778223929471"
+    },
+    {
+      "id": "host_pi5",
+      "group": "host_candidate",
+      "references": [],
+      "mpn": "Raspberry Pi 5 2GB / SC1110",
+      "quantity_for_five_boards": null,
+      "currency": "USD",
+      "unit_price": 65,
+      "line_price": null,
+      "public_stock_units": null,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.pishop.us/product/raspberry-pi-5-2gb/",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "PiShop US",
+      "quantity_per_station": 1,
+      "quantity_for_five_stations": 5,
+      "five_station_arithmetic_only": 325,
+      "status": "in_stock_quantity_not_published",
+      "note": "2GB chosen only for pricing a Linux test host; inventory for five simultaneous stations not established. Host kit is not needed five times merely because PCB fabrication lot is five."
+    },
+    {
+      "id": "host_official_psu",
+      "group": "host_provisional",
+      "references": [],
+      "mpn": "Raspberry Pi 27W USB-C EU White / SC1152",
+      "quantity_for_five_boards": null,
+      "currency": "USD",
+      "unit_price": 12,
+      "line_price": null,
+      "public_stock_units": 918,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.mouser.com/ProductDetail/Raspberry-Pi/SC1152?qs=HoCaDK9Nz5co1o6bzxkXGQ%3D%3D",
+      "verification": "Supplier search index crawled about 2 months before access. Newark independent index lists1037 and12.80USD, but direct stock/price section timed out.",
+      "supplier": "Mouser",
+      "quantity_per_station": 1,
+      "quantity_for_five_stations": 5,
+      "five_station_arithmetic_only": 60,
+      "status": "search_index_only_not_live_confirmed",
+      "note": "EU plug candidate; Korea-delivery product/version to finalize; public US tariff notice not applied to Korean estimate.",
+      "other_sources": [
+        "https://www.newark.com/raspberry-pi/sc1152/power-supply-usb-c-5-1v-5-a-wht/dp/82AK3954"
+      ]
+    },
+    {
+      "id": "bench_12v_adapter",
+      "group": "host_candidate",
+      "references": [],
+      "mpn": "GST25A12-P1J",
+      "quantity_for_five_boards": 5,
+      "currency": "USD",
+      "unit_price": 13.6,
+      "line_price": 68,
+      "public_stock_units": 862,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/mean-well-usa-inc/GST25A12-P1J/7703648",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "DigiKey",
+      "status": "public_in_stock_candidate_not_bom_changed",
+      "quantity_per_station": 1,
+      "one_station_unit_price": 14.3,
+      "note": "12V2.08A25W candidate only. Requires separately purchased Korea AC-C13 cord and 2.1mm-jack to terminal wiring; carrier has no barrel jack. Does not generate3.3V/1.5V or implement project adjustable current limits."
+    },
+    {
+      "id": "host_cooler",
+      "group": "host_candidate",
+      "references": [],
+      "mpn": "Raspberry Pi Active Cooler / SC1148",
+      "quantity_for_five_boards": null,
+      "currency": "USD",
+      "unit_price": 10.95,
+      "line_price": null,
+      "public_stock_units": null,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.pishop.us/product/raspberry-pi-active-cooler/",
+      "verification": "Supplier search index crawled today",
+      "supplier": "PiShop US",
+      "quantity_per_station": 1,
+      "quantity_for_five_stations": 5,
+      "five_station_arithmetic_only": 54.75,
+      "status": "in_stock_quantity_not_published",
+      "note": "Optional thermal accessory in price selection; final mechanics check needed."
+    },
+    {
+      "id": "host_sd",
+      "group": "host_candidate",
+      "references": [],
+      "mpn": "PiShop1337-1 SanDisk32GB with Raspberry Pi OS64",
+      "quantity_for_five_boards": null,
+      "currency": "USD",
+      "unit_price": 19.95,
+      "line_price": null,
+      "public_stock_units": null,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.pishop.us/product/class-10-microsd-card-with-raspberry-pi-os-bookworm-32gb/",
+      "verification": "Supplier product index lastweek, current category lists add to cart; no exact stock figure",
+      "supplier": "PiShop US",
+      "quantity_per_station": 1,
+      "quantity_for_five_stations": 5,
+      "five_station_arithmetic_only": 99.75,
+      "status": "price_listed_stock_not_established",
+      "note": "Exact SanDisk manufacturer part number not provided; comparable boot media option, not a released MPN."
+    },
+    {
+      "id": "optional_lab_supply",
+      "group": "optional_test_equipment",
+      "references": [],
+      "mpn": "RIGOL DP832",
+      "quantity_for_five_boards": null,
+      "currency": "USD",
+      "unit_price": 449,
+      "line_price": null,
+      "public_stock_units": 2,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "price_basis": "public listed tier for requested quantity; no cart or checkout",
+      "source_url": "https://www.digikey.com/en/products/detail/rigol-technologies/DP832/10468135",
+      "verification": "page opened/find refreshed 2026-09-05",
+      "supplier": "RIGOL Technologies via DigiKey Marketplace",
+      "quantity_per_station": 1,
+      "quantity_for_five_stations": null,
+      "status": "public_in_stock_for_one_station_only",
+      "note": "Excluded from direct bench hardware cost. Public stock2 cannot support an immediate five-unit estimate. 3adjustable outputs; full accuracy/current-limit/cable budget qualification not completed."
+    }
+  ],
+  "partial_subtotals": [
+    {
+      "group": "bench_selected",
+      "currency": "USD",
+      "value": 39.328,
+      "display_rounded": 39.33,
+      "complete_bom": false
+    },
+    {
+      "group": "card_selected",
+      "currency": "USD",
+      "value": 29.515,
+      "display_rounded": 29.52,
+      "complete_bom": false
+    },
+    {
+      "group": "card_packaging_candidate",
+      "currency": "USD",
+      "value": 37.13,
+      "complete_bom": false,
+      "note": "Alternative packaging prices only; existing R-suffix rows not simultaneously charged"
+    }
+  ],
+  "unpriced": [
+    {
+      "id": "qualified_ffc",
+      "required_quantity_per_station": 1,
+      "reason": "16to16,0.5mm,opposite-side contacts,50mm maximum,90ohm±10%controlled impedance; no exact publicly priced qualified MPN established.",
+      "rejected_candidate": {
+        "mpn": "PimoroniPIM702",
+        "reason": "16to18contacts; not current16pinFH12 mating system.",
+        "url": "https://www.adafruit.com/product/5931"
+      }
+    },
+    {
+      "id": "bench_aux_rails",
+      "reason": "B1 accepts separately regulated3.3V,1.5V,and12V inputs. No12V-to3.3V/1.5V regulators/current limiters included in53-part carrier. New standalone power implementation and price remain unspecified."
+    },
+    {
+      "id": "remaining_bom",
+      "reason": "All passives,remainingICs,terminal-block exact procurementMPNs,headers,cables,mechanicalfastenersandcustommetalwork not fully priced."
+    }
+  ],
+  "excluded_offers": [
+    {
+      "mpn": "LFE5UM-25F-8BG381C",
+      "supplier": "DigiKey",
+      "minimum_order": 90,
+      "reason": "Not kept in stock; minimumprice tier90, cannotmultiplyunitpriceby5 as actual procurement total.",
+      "url": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097"
+    }
+  ]
+}

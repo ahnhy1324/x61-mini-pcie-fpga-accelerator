@@ -5,10 +5,11 @@ from pathlib import Path
 import json,re,uuid,hashlib,csv,subprocess
 import xml.etree.ElementTree as ET
 import pcbnew as pcb
+from bench_capacitor_metadata import annotate_output, annotate_parts
 ROOT=Path(__file__).resolve().parents[1]
 CAD=ROOT/'hardware/pcie_interface_bench';CAD.mkdir(parents=True,exist_ok=True)
-if (CAD/'connectivity.json').exists() and json.loads((CAD/'connectivity.json').read_text()).get('status','').startswith('B0.1'):
-    raise RuntimeError('B0 bootstrap is superseded. Use redraw_bench_schematic.py or KiCad; refusing to regress reviewed B0.1 wiring.')
+if (CAD/'connectivity.json').exists() and json.loads((CAD/'connectivity.json').read_text()).get('status','').startswith(('B0.1','B1')):
+    raise RuntimeError('B0 bootstrap is superseded. Use redraw_bench_schematic.py or KiCad; refusing to regress reviewed B0.1/B1 wiring and routing.')
 BUILD=ROOT/'build/bench';BUILD.mkdir(parents=True,exist_ok=True)
 LIB=Path('C:/Program Files/KiCad/9.0/share/kicad')
 CLI=LIB.parents[1]/'bin/kicad-cli.exe'
@@ -16,6 +17,7 @@ symbols={};pages={};parts={}
 root_id=str(uuid.uuid5(uuid.NAMESPACE_URL,'x61-bench-b0'))
 def uid(key): return str(uuid.uuid5(uuid.NAMESPACE_URL,'x61-bench-b0/'+key))
 def save(name,data):
+    data=annotate_output(name,data)
     if isinstance(data,str): data=data.encode()
     p=CAD/name
     if p.exists() and hashlib.sha256(p.read_bytes()).hexdigest()!=old.get(name) and p.read_bytes()!=data:
@@ -202,6 +204,7 @@ for i,(name,p) in enumerate((k,v) for k,v in pages.items() if k!='pcie_interface
     (property "Sheetname" "{name}" (at {x} {y-1} 0) (effects (font (size 1 1)) (justify left bottom)))
     (property "Sheetfile" "{name}.kicad_sch" (at {x} {y+16} 0) (effects (font (size 0.9 0.9)) (justify left top)))
     (instances (project "pcie_interface_bench" (path "/{root_id}" (page "{i+2}")))))''')
+annotate_parts(parts)
 for name,p in pages.items():
     s=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{p['id']}") (paper "{p['paper']}")
      (title_block (title "{p['title']}") (rev "B0") (comment 1 "NOT FOR FABRICATION - HOST MODULE REQUIRED"))
@@ -266,4 +269,3 @@ with (BUILD/'bom.csv').open('w',newline='') as f:
     w=csv.writer(f);w.writerow(['Reference','Value','Footprint']);w.writerows((p['ref'],p['value'],p['footprint']) for p in parts.values())
 save('bom.csv',(BUILD/'bom.csv').read_bytes());stamp.write_text(json.dumps(hashes,indent=2)+'\n')
 print('B0 carrier:',len(parts),'parts,',len(pages),'sheets. Unrouted; external host and PSU required.')
-

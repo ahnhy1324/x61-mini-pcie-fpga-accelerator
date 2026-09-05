@@ -1,0 +1,95 @@
+{
+  "scope": "C1-C5 Value/Manufacturer/MPN/Datasheet/rating/height metadata only",
+  "stamps_updated": true,
+  "reports_refreshed": [
+    "native KiCad ERC",
+    "native KiCad all-severity DRC/unconnected/schematic parity",
+    "bench environment geometry"
+  ],
+  "files": [
+    {
+      "path": "bench_power.kicad_sch",
+      "before_sha256": "859bb62ce5c9fe1ef65a1e397de3b7a22a87d6d8fc10f97c6b87bde675e3a51f",
+      "after_sha256": "8f7b0b876ad68d59ba9c22b6defa2142a94e666af28770fdd6e765b4dc5dc986",
+      "changed": true,
+      "nonmetadata_token_sha256": "c6126ef1a8185cb2a9dbefa9d27cec8b4a0d2fc494f115d175dd11baadfcfb07",
+      "nonmetadata_tokens_identical": true
+    },
+    {
+      "path": "bom.csv",
+      "before_sha256": "0f2b18cc8728f024f8e9a2546cd3bed88c094fbae058d73f7c1e760ac27d8101",
+      "after_sha256": "19cc578524b0f7b136ed9fcf5d034ee14fe4824ec4fd726e5691bbfe48e6756c",
+      "changed": true,
+      "nonmetadata_token_sha256": null,
+      "nonmetadata_tokens_identical": null
+    },
+    {
+      "path": "connectivity.json",
+      "before_sha256": "1192d9605b5acec32055bded49e2f0c642444ea4973a25f029fc0541d9815d27",
+      "after_sha256": "b49027b89e41bdb3faccc5096b1b68f70dbe4f8c12f55009aa97817a06fbd980",
+      "changed": true,
+      "nonmetadata_token_sha256": null,
+      "nonmetadata_tokens_identical": null
+    },
+    {
+      "path": "mini_socket.kicad_sch",
+      "before_sha256": "bbd1d384ae112bc9957eabd1e69a17d57fc280bf6f06b4a626a966a6f264deaf",
+      "after_sha256": "bbd1d384ae112bc9957eabd1e69a17d57fc280bf6f06b4a626a966a6f264deaf",
+      "changed": false,
+      "nonmetadata_token_sha256": "803d1fd3fb395ee0ba50f209256fbcb210afc58c5acf1531f321e9394ae6979c",
+      "nonmetadata_tokens_identical": true
+    },
+    {
+      "path": "pcie_interface_bench.kicad_pcb",
+      "before_sha256": "f82191691c1b502319171362d8304d9c743cbb595db46e2e503ec0e0ba2f2b65",
+      "after_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
+      "changed": true,
+      "nonmetadata_token_sha256": "e179ddf6d3a851cc8e004ed3549160b8328e0693d649e7420c0058682c8ef00d",
+      "nonmetadata_tokens_identical": true
+    },
+    {
+      "path": "pcie_interface_bench.kicad_sch",
+      "before_sha256": "6f4c0199553684bdb9967dc8eb012e18e24d4697684c9ca888c3c84a1a65c5b3",
+      "after_sha256": "6f4c0199553684bdb9967dc8eb012e18e24d4697684c9ca888c3c84a1a65c5b3",
+      "changed": false,
+      "nonmetadata_token_sha256": "1a0d2c2b1441fca14c0ecbbb92b1c965718bcb0e340a0a55299480604989aca2",
+      "nonmetadata_tokens_identical": true
+    },
+    {
+      "path": "pcie_socket.kicad_sch",
+      "before_sha256": "3a5925e281db8b53898d23fe9cbfb17b3d7850f76a2b9a4563c4fa02aac1874a",
+      "after_sha256": "3a5925e281db8b53898d23fe9cbfb17b3d7850f76a2b9a4563c4fa02aac1874a",
+      "changed": false,
+      "nonmetadata_token_sha256": "0188bc11be3c48f3b197feab74dc11b885a366cfe762ea3f63829cccc70cecf3",
+      "nonmetadata_tokens_identical": true
+    },
+    {
+      "path": "unused_connectors.kicad_sch",
+      "before_sha256": "fa975bea167135a743413b4ba561a3efc2c88127312be5ae05eff8a6a4d58794",
+      "after_sha256": "fa975bea167135a743413b4ba561a3efc2c88127312be5ae05eff8a6a4d58794",
+      "changed": false,
+      "nonmetadata_token_sha256": "82d0e2e302d80d71e35bb76f3f927dd3d652287e576955a348c896ec4b35c11c",
+      "nonmetadata_tokens_identical": true
+    }
+  ],
+  "source": "hardware/pcie_interface_bench",
+  "destination": "hardware/pcie_interface_bench",
+  "stamp_changed_entries": [
+    "bench_power.kicad_sch",
+    "bom.csv",
+    "connectivity.json",
+    "pcie_interface_bench.kicad_pcb"
+  ],
+  "native_validation": {
+    "source_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
+    "erc_violations": 0,
+    "drc_violations": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0,
+    "erc_report_sha256": "6035e4af66399aa67b71bda592097dd0c5ba91ce1d614ce50e5812685f6cd013",
+    "drc_report_sha256": "71bdb43a03dd9c96918d63bed9e7beccf0222df5091bb6577c6b98c416c99cf2"
+  },
+  "generator_hooks_idempotent": true,
+  "routing_numeric_results": "Inherited unchanged with explicit old/new SHA and nonmetadata token identity; not recalculated",
+  "CAM_3D_mechanics_refresh": "Root owns final regeneration"
+}

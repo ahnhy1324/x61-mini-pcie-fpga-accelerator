@@ -12,9 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = Path(os.environ.get('KICAD9_3DMODEL_DIR', 'C:/Program Files/KiCad/9.0/share/kicad/3dmodels'))
 CLI = Path(pcb.__file__).parent / 'kicad-cli.exe'
 if not CLI.exists(): CLI = Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
-PROJECTS = [('card', 'X61 accelerator A2', 'hardware/x61_accel/x61_accel.kicad_pcb'),
-            ('bench', 'PCIe interface bench B0.1', 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb')]
+PROJECTS = [('card', 'X61 accelerator A3', 'hardware/x61_accel/x61_accel.kicad_pcb'),
+            ('bench', 'PCIe interface bench B1', 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb')]
 SOURCES = {
+ 'J3': 'https://www.hirose.com/en/product/p/CL0480-0513-0-00',
  'U1': 'https://www.latticesemi.com/view_document?document_id=213',
  'U1_availability': 'https://www.latticesemi.com/support/answerdatabase/7/3/3/7335',
  'U1_package_model': 'https://www.digikey.co.il/en/models/5358091',
@@ -146,7 +147,13 @@ def apply(project=None):
     reports=[]
     for id,_,file in PROJECTS:
         if project is not None and project!=id: continue
-        reports.append(replace_models(ROOT/file,{ref:model_expr(*spec) for ref,spec in MODEL_BINDINGS[id].items()}))
+        updates={ref:model_expr(*spec) for ref,spec in MODEL_BINDINGS[id].items()}
+        if id=='card':
+            from card_vendor_models import MODEL_BINDINGS as reviewed_bindings, attach_models as validate_reviewed_models
+            validate_reviewed_models(pcb.LoadBoard(str(ROOT/file)))
+            updates.update({ref:model_expr('${KIPRJMOD}/../../review/3d/vendor/'+spec['file'],spec['offset_mm'],spec['rotation_deg'])
+                            for ref,spec in reviewed_bindings.items()})
+        reports.append(replace_models(ROOT/file,updates))
     check=ROOT/'review/3d/model-only-change-check.json'
     if check.exists():
         previous={r['board']:r for r in json.loads(check.read_text())}
@@ -246,6 +253,7 @@ def check_samtec_tails(board):
     return {k:v for k,v in report.items() if k!='matches'}
 
 def audit():
+    from card_vendor_models import MODEL_BINDINGS as reviewed_package_bindings
     projects=[]; stock_cache={}; extents_cache={}
     def binding(m):
         return (m.m_Filename,tuple(getattr(m.m_Offset,k) for k in 'xyz'),tuple(getattr(m.m_Rotation,k) for k in 'xyz'),tuple(getattr(m.m_Scale,k) for k in 'xyz'))
@@ -264,33 +272,42 @@ def audit():
                     'scale':[m.m_Scale.x,m.m_Scale.y,m.m_Scale.z],
                     'sha256':hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None,
                     'source_vertex_extent':extents_cache[p]})
-            na=ref.startswith('TP') or (id=='card' and ref in ['J1','J2']) or (id=='bench' and ref.startswith('H'))
-            status='not_applicable' if na else 'missing' if not models or not all(m['exists'] for m in models) else 'approximate' if any('APPROX_' in m['path'] for m in models) else 'package_match' if id=='card' and ref=='U1' else 'vendor' if id=='bench' and ref in ['JM1','JC1'] else 'stock'
+            na=ref.startswith(('TP','NT')) or (id=='card' and ref in ['J1','J2']) or (id=='bench' and ref.startswith('H'))
+            status='not_applicable' if na else 'missing' if not models or not all(m['exists'] for m in models) else 'approximate' if any('APPROX_' in m['path'] for m in models) else 'package_match' if id=='card' and ref=='U1' else 'vendor' if (id=='bench' and ref in ['JM1','JC1']) or (id=='card' and ref=='J3') else 'stock'
+            reviewed_spec=reviewed_package_bindings.get(ref) if id=='card' else None
+            if reviewed_spec and models and all(m['exists'] for m in models):
+                assert len(models)==1 and models[0]['sha256']==reviewed_spec['sha256'], ('Reviewed model binding mismatch',ref)
+                status=reviewed_spec['status']
             stock_match=None
             if status=='stock':
                 key=(str(f.GetFPID().GetLibNickname()),str(f.GetFPID().GetLibItemName()))
                 if key not in stock_cache:
-                    stock=pcb.FootprintLoad(str(MODEL_DIR.parent/'footprints'/(key[0]+'.pretty')),key[1])
+                    local_library=path.parent/(key[0]+'.pretty')
+                    library=local_library if local_library.is_dir() else MODEL_DIR.parent/'footprints'/(key[0]+'.pretty')
+                    stock=pcb.FootprintLoad(str(library),key[1]) if library.is_dir() else None
                     stock_cache[key]=[binding(m) for m in stock.Models()] if stock else None
                 stock_match=stock_cache[key]==[binding(m) for m in f.Models()]
             note={'not_applicable':'Bare board feature: native PCB/pad/hole geometry; no installed component body.',
                   'stock':'Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.',
-                  'vendor':('Official TE customer view model Rev D; footprint alignment inspected using asymmetric pegs and contact rows.' if ref=='JM1' else 'Official Samtec/CADENAS exact-part AP214 STEP; all 164 tail centers and locating pegs compared with footprint. Nominal housing/tail drawing differences remain open.'),
+                  'vendor':('Official Hirose CX90M-16P STEP; 18 SMT contacts and four shell tabs aligned; notch R0.25 nominal model clearance verified separately.' if ref=='J3' else 'Official TE customer view model Rev D; footprint alignment inspected using asymmetric pegs and contact rows.' if ref=='JM1' else 'Official Samtec/CADENAS exact-part AP214 STEP; all 164 tail centers and locating pegs compared with footprint. Nominal housing/tail drawing differences remain open.'),
                   'package_match':'Ultra Librarian via DigiKey LFE5U-25F-8BG381C, same caBGA381 package as selected UM part; 381 ball centers exactly match. Not exact UM manufacturer CAD. Ideal ball diameter/standoff differ from package drawing.',
                   'approximate':'Orange external envelope only. Source dimensions; not vendor CAD; no contacts, pegs, slot or tolerance stack.'}.get(status,'Required installed body unavailable.')
+            if reviewed_spec and status==reviewed_spec['status']:
+                note=reviewed_spec.get('note','DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.')
             footprints.append({'ref':ref,'value':f.GetValue(),'footprint':str(f.GetFPID().GetLibItemName()),'status':status,
                 'dnp':f.IsDNP(),'rendered':not f.IsDNP() and bool(models) and all(m['exists'] and m['show'] for m in models),
                 'stock_model_binding_matches_library':stock_match,
                 'board_side': 'bottom' if f.IsFlipped() else 'top','board_rotation_deg':f.GetOrientationDegrees(),
-                'models':models,'note':note,'source':SOURCES['U1_package_model'] if status=='package_match' else SOURCES.get(ref) if status in ['approximate','vendor'] else None})
-        issues=[{'severity':'warning','title':'Unrouted design / mechanical review only','detail':'3D appearance does not prove electrical completion, fit, assembly clearances or manufacturing readiness.'},
+                'models':models,'note':note,'source':reviewed_spec['source'] if reviewed_spec else SOURCES['U1_package_model'] if status=='package_match' else SOURCES.get(ref) if status in ['approximate','vendor'] else None,
+                'geometry_proof':reviewed_spec['proof'] if reviewed_spec else None})
+        issues=[{'severity':'warning','title':'Engineering model review','detail':'3D appearance does not prove electrical completion, fit, assembly clearances or manufacturing readiness.'},
                 {'severity':'warning','title':'Stock package models have no exact-MPN fit certification','detail':'All model paths, visibility and transforms are audited; nominal package models cannot certify exact purchased-part height or tolerances.'}]
         if id=='card':
             issues += [{'severity':'warning','title':'U1 is a matching-package library model','detail':'Ultra Librarian model for LFE5U-25F-8BG381C:381 ball centers match exactly; body16.992 x16.992 mm, top1.755 mm. Selected electrical MPN remains LFE5UM-25F-8BG381C. Ideal ball diameter0.4572/standoff0.456 differ from drawing limits; not vendor-certified exact-UM CAD.'},
                        {'severity':'warning','title':'Mini Card envelope is not a laptop clearance approval','detail':'Nominal top limit 2.4 mm and bottom limit 1.35 mm. FPGA envelope leaves 0.64 mm nominal top margin. Solder, manufacturing tolerance, thermal materials and X61 chassis/WWAN bay are not modeled.'}]
         else:
             issues += [{'severity':'warning','title':'JC1 vendor CAD does not replace the mechanical drawing','detail':'Official exact-part STEP obtained without email/login. Model top10.0244 mm / tail3.302 mm differ from drawing11 mm / 2.31 mm; pin centers match within0.0054 mm and pegs within0.0086 mm. Source drawing and physical part verification remain required.'},
-                       {'severity':'warning','title':'Full bench assembly is not modeled','detail':'Pi 5, FFC cable bend/length, inserted accelerator/card, supports, screws, baseplate and external programmer are absent. Insertion, standoff and cable clearances remain open.'}]
+                       {'severity':'warning','title':'Bench fixture has a separate assembly model','detail':'See review/3d/bench-mechanics for the Pi 5, baseplate, supports and cable envelope. Source board hashes and nominal clearances are recorded there; actual fastening and cable tolerances remain to be measured.'}]
         projects.append({'id':id,'title':title,'board':file,'board_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
                          'board_thickness_mm':pcb.ToMM(board.GetDesignSettings().GetBoardThickness()),
                          'counts':dict(collections.Counter(f['status'] for f in footprints)),
@@ -308,7 +325,7 @@ def audit():
         } if id=='card' else {
             'JC1_drawing_body_height_mm':11,'JC1_vendor_model_top_mm':10.0244,'JC1_vendor_peg_below_board_bottom_mm':3.7848,'JM1_vendor_model_top_mm':6.75,
             'JP1_JP2_stock_model_top_mm':13.8,'JP1_JP2_stock_tail_below_board_bottom_mm':1.9,
-            'status':'open','note':'Nominal model/drawing extents only. No baseplate, standoffs, Pi5, FFC cable or inserted DUT assembly; no insertion/collision certification.'
+            'status':'open','note':'Carrier extents here; full nominal fixture geometry is in review/3d/bench-mechanics. Actual insertion, cable and mechanical tolerances still require specimen checks.'
         })
     report={'schema_version':1,'tool':'KiCad 9.0.7 pcbnew / kicad-cli','sources':SOURCES,'projects':projects}
     (ROOT/'review/data').mkdir(parents=True,exist_ok=True)

@@ -1,0 +1,477 @@
+{
+  "generated_date": "2026-09-05",
+  "source_pcb": "hardware\\pcie_interface_bench\\pcie_interface_bench.kicad_pcb",
+  "source_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
+  "counts": {
+    "parts": 53,
+    "tracks": 2019,
+    "vias": 107
+  },
+  "selected_part": {
+    "manufacturer": "TDK",
+    "mpn": "C2012X7R1H105K125AB",
+    "status_checked": "Production",
+    "capacitance_uF": 1,
+    "voltage_rating_V": 50,
+    "tolerance_percent": 10,
+    "temperature_characteristic": "X7R",
+    "temperature_change_percent": 15,
+    "temperature_range_C": [
+      -55,
+      125
+    ],
+    "body_nominal_mm": [
+      2,
+      1.25,
+      1.25
+    ],
+    "body_dimension_tolerance_mm": [
+      0.2,
+      0.2,
+      0.2
+    ],
+    "body_max_mm": [
+      2.2,
+      1.45,
+      1.45
+    ]
+  },
+  "sources": [
+    {
+      "id": "product",
+      "url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "accessed": "2026-09-05"
+    },
+    {
+      "id": "characteristics",
+      "url": "https://product.tdk.cn/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c2012x7r1h105k125ab.pdf",
+      "alternate_official_url": "https://product.tdk.com/info/en/documents/chara_sheet/C2012X7R1H105K125AB.pdf",
+      "document_date": "2016-01-03",
+      "sha256": "a78cd3f89d451e7ce0e481a75b0ac161fb1c565353ef774053cd545944320af6",
+      "scope": "Reference characteristic chart, visually checked; not lot-qualified or a guaranteed minimum."
+    },
+    {
+      "id": "delivery_specification",
+      "url": "https://product.tdk.cn/system/files/dam/doc/product/capacitor/ceramic/mlcc/specification/mlccspec_commercial_general_midvoltage_en.pdf",
+      "document": "GC11010029",
+      "document_date": "2026-08",
+      "sha256": "310b3254700f1f1981811451b2124aacac36162977f180062c595a4fd60811f3",
+      "pages": "17-19 (PDF pages): thermal, voltage, PCB land/solder cautions"
+    }
+  ],
+  "reference_curve": {
+    "page": 1,
+    "method": "PDF vector polyline coordinates, top-down, then piecewise linear interpolation",
+    "visual_check_completed": true,
+    "axis_rectangle_pdf_points": [
+      578.75,
+      80.64,
+      800.15,
+      182.04
+    ],
+    "axis_ranges": {
+      "x_V": [
+        0,
+        60
+      ],
+      "y_capacitance_change_percent": [
+        0,
+        -90
+      ]
+    },
+    "extracted_curve_pdf_points": [
+      [
+        578.75,
+        80.64
+      ],
+      [
+        582.47,
+        80.88
+      ],
+      [
+        586.19,
+        81.24
+      ],
+      [
+        590.39,
+        82.08
+      ],
+      [
+        593.51,
+        83.28
+      ],
+      [
+        597.23,
+        84.6
+      ],
+      [
+        602.03,
+        86.88
+      ],
+      [
+        608.27,
+        90.36
+      ],
+      [
+        615.71,
+        95.16
+      ],
+      [
+        624.83,
+        101.88
+      ],
+      [
+        637.79,
+        111.72
+      ],
+      [
+        671.03,
+        134.52
+      ],
+      [
+        689.51,
+        145.56
+      ],
+      [
+        726.35,
+        158.88
+      ],
+      [
+        763.31,
+        167.76
+      ]
+    ],
+    "bias_V_residual_fraction": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        1.00813,
+        0.99787
+      ],
+      [
+        2.01626,
+        0.994675
+      ],
+      [
+        3.154472,
+        0.987219
+      ],
+      [
+        4.0,
+        0.976568
+      ],
+      [
+        5.00813,
+        0.964852
+      ],
+      [
+        6.308943,
+        0.944615
+      ],
+      [
+        8.0,
+        0.913728
+      ],
+      [
+        10.01626,
+        0.871124
+      ],
+      [
+        12.487805,
+        0.811479
+      ],
+      [
+        16.0,
+        0.724142
+      ],
+      [
+        25.00813,
+        0.521775
+      ],
+      [
+        30.01626,
+        0.423787
+      ],
+      [
+        40.0,
+        0.305562
+      ],
+      [
+        50.01626,
+        0.226746
+      ]
+    ],
+    "precision_note": "Approximate chart digitization; values are not SPICE-model or measured-unit accuracy."
+  },
+  "existing_land": {
+    "pad_center_pitch_mm": 1.9,
+    "pad_size_mm": [
+      1,
+      1.45
+    ],
+    "pad_corner_radius_mm": 0.25,
+    "inner_gap_mm": 0.9,
+    "stock_courtyard_local_bounds_mm": [
+      -1.7,
+      -0.98,
+      1.7,
+      0.98
+    ],
+    "body_max_local_bounds_mm": [
+      -1.1,
+      -0.725,
+      1.1,
+      0.725
+    ],
+    "manufacturer_reflow_recommendation_mm": {
+      "inner_gap": [
+        0.9,
+        1.2
+      ],
+      "pad_length": [
+        0.7,
+        0.9
+      ],
+      "pad_width": [
+        0.9,
+        1.2
+      ]
+    },
+    "exceeds_recommended_max_pad_length_mm": 0.1,
+    "exceeds_recommended_max_pad_width_mm": 0.25,
+    "exact_recommended_land_match": false,
+    "decision": "Retain existing IPC land and paste unchanged. Actual terminals fit; assembly stencil/fillet/stress qualification remains required.",
+    "stock_3d_model_is_maximum_height_envelope": false
+  },
+  "parts": [
+    {
+      "ref": "C1",
+      "net": "M_3V3",
+      "xy_mm": [
+        119.0,
+        87.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "F",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "nominal_capacitance_uF": 1,
+      "selected_mpn": "C2012X7R1H105K125AB",
+      "selected_height_max_mm": 1.45,
+      "native_value": "1u 50V X7R",
+      "native_fields": {
+        "Manufacturer": "TDK",
+        "MPN": "C2012X7R1H105K125AB",
+        "HeightMax_mm": "1.45",
+        "VoltageRating_V": "50"
+      },
+      "native_selection_matches": true,
+      "maximum_body_xy_bounds_mm": [
+        118.275,
+        85.9,
+        119.725,
+        88.1
+      ],
+      "mini_card_x_envelope_mm": [
+        67,
+        97
+      ],
+      "minimum_horizontal_separation_from_mini_card_mm": 21.275,
+      "external_supply_assumption_max_V": 3.3835,
+      "at_that_bias_reference_fraction": 0.984334,
+      "screening_bias_V": 4,
+      "screening_bias_reference_fraction": 0.976568,
+      "selected_conservative_bias_factor": 0.97,
+      "tolerance_factor": 0.9,
+      "X7R_temperature_factor": 0.85,
+      "screening_capacitance_uF": 0.74205,
+      "guaranteed_minimum_capacitance_uF": null,
+      "minimum_required_effective_capacitance_uF": null,
+      "screening_note": "Engineering product of independent reference factors; combined DC/temperature/aging/AC/manufacturing minimum is not guaranteed."
+    },
+    {
+      "ref": "C2",
+      "net": "M_1V5",
+      "xy_mm": [
+        135.0,
+        87.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "F",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "nominal_capacitance_uF": 1,
+      "selected_mpn": "C2012X7R1H105K125AB",
+      "selected_height_max_mm": 1.45,
+      "native_value": "1u 50V X7R",
+      "native_fields": {
+        "Manufacturer": "TDK",
+        "MPN": "C2012X7R1H105K125AB",
+        "HeightMax_mm": "1.45",
+        "VoltageRating_V": "50"
+      },
+      "native_selection_matches": true,
+      "maximum_body_xy_bounds_mm": [
+        134.275,
+        85.9,
+        135.725,
+        88.1
+      ],
+      "mini_card_x_envelope_mm": [
+        67,
+        97
+      ],
+      "minimum_horizontal_separation_from_mini_card_mm": 37.275,
+      "external_supply_assumption_max_V": 1.515,
+      "at_that_bias_reference_fraction": 0.996263,
+      "screening_bias_V": 2,
+      "screening_bias_reference_fraction": 0.994726,
+      "selected_conservative_bias_factor": 0.99,
+      "tolerance_factor": 0.9,
+      "X7R_temperature_factor": 0.85,
+      "screening_capacitance_uF": 0.75735,
+      "guaranteed_minimum_capacitance_uF": null,
+      "minimum_required_effective_capacitance_uF": null,
+      "screening_note": "Engineering product of independent reference factors; combined DC/temperature/aging/AC/manufacturing minimum is not guaranteed."
+    },
+    {
+      "ref": "C3",
+      "net": "C_3V3",
+      "xy_mm": [
+        151.0,
+        87.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "F",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "nominal_capacitance_uF": 1,
+      "selected_mpn": "C2012X7R1H105K125AB",
+      "selected_height_max_mm": 1.45,
+      "native_value": "1u 50V X7R",
+      "native_fields": {
+        "Manufacturer": "TDK",
+        "MPN": "C2012X7R1H105K125AB",
+        "HeightMax_mm": "1.45",
+        "VoltageRating_V": "50"
+      },
+      "native_selection_matches": true,
+      "maximum_body_xy_bounds_mm": [
+        150.275,
+        85.9,
+        151.725,
+        88.1
+      ],
+      "mini_card_x_envelope_mm": [
+        67,
+        97
+      ],
+      "minimum_horizontal_separation_from_mini_card_mm": 53.275,
+      "external_supply_assumption_max_V": 3.3835,
+      "at_that_bias_reference_fraction": 0.984334,
+      "screening_bias_V": 4,
+      "screening_bias_reference_fraction": 0.976568,
+      "selected_conservative_bias_factor": 0.97,
+      "tolerance_factor": 0.9,
+      "X7R_temperature_factor": 0.85,
+      "screening_capacitance_uF": 0.74205,
+      "guaranteed_minimum_capacitance_uF": null,
+      "minimum_required_effective_capacitance_uF": null,
+      "screening_note": "Engineering product of independent reference factors; combined DC/temperature/aging/AC/manufacturing minimum is not guaranteed."
+    },
+    {
+      "ref": "C4",
+      "net": "C_12V",
+      "xy_mm": [
+        167.0,
+        87.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "F",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "nominal_capacitance_uF": 1,
+      "selected_mpn": "C2012X7R1H105K125AB",
+      "selected_height_max_mm": 1.45,
+      "native_value": "1u 50V X7R",
+      "native_fields": {
+        "Manufacturer": "TDK",
+        "MPN": "C2012X7R1H105K125AB",
+        "HeightMax_mm": "1.45",
+        "VoltageRating_V": "50"
+      },
+      "native_selection_matches": true,
+      "maximum_body_xy_bounds_mm": [
+        166.275,
+        85.9,
+        167.725,
+        88.1
+      ],
+      "mini_card_x_envelope_mm": [
+        67,
+        97
+      ],
+      "minimum_horizontal_separation_from_mini_card_mm": 69.275,
+      "external_supply_assumption_max_V": 12.12,
+      "at_that_bias_reference_fraction": 0.820355,
+      "screening_bias_V": 15,
+      "screening_bias_reference_fraction": 0.749009,
+      "selected_conservative_bias_factor": 0.7,
+      "tolerance_factor": 0.9,
+      "X7R_temperature_factor": 0.85,
+      "screening_capacitance_uF": 0.5355,
+      "guaranteed_minimum_capacitance_uF": null,
+      "minimum_required_effective_capacitance_uF": null,
+      "screening_note": "Engineering product of independent reference factors; combined DC/temperature/aging/AC/manufacturing minimum is not guaranteed."
+    },
+    {
+      "ref": "C5",
+      "net": "C_AUX",
+      "xy_mm": [
+        183.0,
+        87.0
+      ],
+      "rotation_deg": 90.0,
+      "side": "F",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "nominal_capacitance_uF": 1,
+      "selected_mpn": "C2012X7R1H105K125AB",
+      "selected_height_max_mm": 1.45,
+      "native_value": "1u 50V X7R",
+      "native_fields": {
+        "Manufacturer": "TDK",
+        "MPN": "C2012X7R1H105K125AB",
+        "HeightMax_mm": "1.45",
+        "VoltageRating_V": "50"
+      },
+      "native_selection_matches": true,
+      "maximum_body_xy_bounds_mm": [
+        182.275,
+        85.9,
+        183.725,
+        88.1
+      ],
+      "mini_card_x_envelope_mm": [
+        67,
+        97
+      ],
+      "minimum_horizontal_separation_from_mini_card_mm": 85.275,
+      "external_supply_assumption_max_V": 3.3835,
+      "at_that_bias_reference_fraction": 0.984334,
+      "screening_bias_V": 4,
+      "screening_bias_reference_fraction": 0.976568,
+      "selected_conservative_bias_factor": 0.97,
+      "tolerance_factor": 0.9,
+      "X7R_temperature_factor": 0.85,
+      "screening_capacitance_uF": 0.74205,
+      "guaranteed_minimum_capacitance_uF": null,
+      "minimum_required_effective_capacitance_uF": null,
+      "screening_note": "Engineering product of independent reference factors; combined DC/temperature/aging/AC/manufacturing minimum is not guaranteed."
+    }
+  ],
+  "limitations": [
+    "This is a bench-carrier part, not a Mini Card bottom-side 1.35mm-envelope part.",
+    "50V MLCC rating does not authorize increasing the DUT rail voltage or removing PSU transient protection.",
+    "The 1uF bypass is not a regulator stability network or a qualified substitute for DUT bulk/cable-transient measurements.",
+    "No upper/lower simultaneous DC+temperature+aging production bound is available; no guaranteed effective minimum is claimed.",
+    "Native metadata match is evaluated from the actual input board. Geometry/copper is read-only; root must refresh SHA-bound reports after applying metadata."
+  ]
+}

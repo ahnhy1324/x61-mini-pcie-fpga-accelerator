@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "observedDate": "2026-09-05",
+  "status": "PROVISIONAL_OPTIONS_ONLY_NOT_RELEASE_OR_ORDER",
+  "currency": {
+    "base": "USD",
+    "display": "KRW",
+    "usdKrw": 1350.3527792118398,
+    "fxDate": "2026-09-04",
+    "eurUsd": 1.1622,
+    "eurKrw": 1569.38,
+    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "note": "ECB 교차 기준환율. 결제·세관 과세환율과 다름."
+  },
+  "activity": {
+    "accountCreated": false,
+    "filesUploaded": false,
+    "cartAdded": false,
+    "orderPlaced": false
+  },
+  "boards": [
+    {
+      "id": "card",
+      "name": "X61 FPGA 카드 A3",
+      "sizeMm": [
+        30,
+        50.95
+      ],
+      "layers": 6,
+      "thicknessMm": 1,
+      "preferredVendor": "PCBWay",
+      "selectionBasis": "반복 탈착용 경질 금도금과 모따기 지원을 기준으로 우선 검토.",
+      "designStatus": "카드 배선 통합 진행 중 · 최종 제조 승인 전"
+    },
+    {
+      "id": "bench",
+      "name": "PCIe 인터페이스 벤치 B1",
+      "sizeMm": [
+        150,
+        108
+      ],
+      "layers": 4,
+      "thicknessMm": 1.6,
+      "preferredVendor": "JLCPCB",
+      "selectionBasis": "현재 배선의 JLC04161H-3313 적층을 유지하며 비교.",
+      "designStatus": "배선/DRC/parity 검사 완료 · 제조사 CAM 승인 전"
+    }
+  ],
+  "quotes": [
+    {
+      "id": "pcbway-card",
+      "board": "card",
+      "vendor": "PCBWay",
+      "state": "observed",
+      "sourceKind": "live_ui",
+      "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
+      "evidenceFiles": [],
+      "options": {
+        "sizeMm": [
+          30,
+          50.95
+        ],
+        "layers": 6,
+        "thicknessMm": 1,
+        "minTrackSpacingMil": [
+          3,
+          3
+        ],
+        "minDrillMm": 0.2,
+        "mask": "Green",
+        "silk": "White",
+        "outerCopperOz": 1,
+        "innerCopperOzUi": 1,
+        "innerCopperOzRequired": 0.5,
+        "edgeFinish": "Hard gold Au 30µin / Ni 120µin",
+        "surfaceFinish": "ENIG 1µin",
+        "bevelUi": "Yes (30°)",
+        "customStackup": true,
+        "controlledImpedance": true,
+        "allViasResinFilledCapped": false,
+        "viaInPad": true
+      },
+      "limitations": [
+        "30° bevel 선택 적용 및 계산 완료. 최종 접점 도금/모따기 도면은 CAM 승인 필요.",
+        "내층 UI 1oz와 설계 요구 0.5oz가 다름. 맞춤 적층/두께/임피던스 승인 후 가격 변경 가능.",
+        "Via in pad 선택. 공식 공정 설명의 resin filling + electroplated cap 적용 범위는 최종 VIP 목록으로 승인 필요.",
+        "All vias filled에서 Via in pad로 바꾼 5장 가격 차액은 $0. 부품·실장·세금 제외."
+      ],
+      "quantities": [
+        {
+          "quantity": 5,
+          "pcbUsd": 810.12,
+          "productionDays": "10–11일",
+          "weightKg": null,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            },
+            {
+              "carrier": "DHL",
+              "country": "South Korea",
+              "usd": 21.96,
+              "transitBusinessDays": "3–5"
+            },
+            {
+              "carrier": "FedEx IP",
+              "country": "South Korea",
+              "usd": 16.15,
+              "transitBusinessDays": "4–7"
+            }
+          ],
+          "breakdownUsd": null
+        },
+        {
+          "quantity": 10,
+          "pcbUsd": 815.33,
+          "productionDays": "10–11일",
+          "weightKg": null,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "breakdownUsd": null
+        },
+        {
+          "quantity": 20,
+          "pcbUsd": 825.75,
+          "productionDays": "10–11일",
+          "weightKg": 0.08,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "breakdownUsd": null
+        }
+      ],
+      "optionComparisons": [
+        {
+          "quantity": 5,
+          "change": "All vias filled with resin and capped → Via in pad; bevel 30° applied",
+          "beforeUsd": 810.12,
+          "afterUsd": 810.12,
+          "differenceUsd": 0,
+          "note": "두 옵션 변화가 함께 있으므로 개별 공정 고정비를 분배하지 않음."
+        }
+      ],
+      "verifiedTotalsUsd": {
+        "20_pcb_plus_sf": 835.9
+      },
+      "processComparisons": [
+        {
+          "quantity": 5,
+          "change": "All vias filled → Via in pad",
+          "baselineUsd": 810.12,
+          "changedUsd": 810.12,
+          "differenceUsd": 0,
+          "orderAlternative": false,
+          "note": "표시 가격 차이 없음. 최종 조건은 필요한 VIP 지점의 가공 범위를 승인."
+        },
+        {
+          "quantity": 5,
+          "change": "Custom stackup만 해제",
+          "baselineUsd": 810.12,
+          "changedUsd": 810.12,
+          "differenceUsd": 0,
+          "orderAlternative": false,
+          "note": "다른 조건을 유지한 화면 비교. 실제 내층 0.5oz/임피던스 승인 필요."
+        },
+        {
+          "quantity": 5,
+          "change": "Via in pad만 해제",
+          "baselineUsd": 810.12,
+          "changedUsd": 668.12,
+          "differenceUsd": -142,
+          "orderAlternative": false,
+          "note": "비용 영향 비교만. 현재 설계의 VIP 충전·동도금 요구를 충족하지 않음."
+        },
+        {
+          "quantity": 5,
+          "change": "접점 Hard gold 30µin → ENIG 1µin",
+          "baselineUsd": 810.12,
+          "changedUsd": 478.79,
+          "differenceUsd": -331.33,
+          "orderAlternative": false,
+          "note": "VIP·Custom·30° bevel 유지. 도금 내구 사양이 달라 동일 조건 대안이 아님."
+        }
+      ]
+    },
+    {
+      "id": "jlc-bench",
+      "board": "bench",
+      "vendor": "JLCPCB",
+      "state": "observed",
+      "sourceKind": "live_ui",
+      "sourceUrl": "https://cart.jlcpcb.com/quote",
+      "evidenceFiles": [],
+      "options": {
+        "sizeMm": [
+          150,
+          108
+        ],
+        "layers": 4,
+        "thicknessMm": 1.6,
+        "stackup": "JLC04161H-3313",
+        "outerCopperOz": 1,
+        "innerCopperOz": 0.5,
+        "surfaceFinish": "ENIG 1µin",
+        "impedanceTolerancePercent": 10,
+        "minDrillMm": 0.3,
+        "viaProcess": "Plugged ordinary vias",
+        "actualViaDiameterMm": 0.55,
+        "outlineToleranceMm": 0.1
+      },
+      "limitations": [
+        "한국 배송비 미확인: 국가 선택 목록이 표시되지 않아 계산을 완료하지 못함.",
+        "부품·실장·세금 제외.",
+        "공개 옵션 계산이며 Gerber/CAM 확정 견적 아님."
+      ],
+      "quantities": [
+        {
+          "quantity": 5,
+          "pcbUsd": 87.18,
+          "productionDays": "3–4일",
+          "weightKg": 0.4,
+          "shippingStatus": "ui_country_selector_unavailable",
+          "shipments": [],
+          "breakdownUsd": {
+            "engineering": 25,
+            "surfaceFinish": 18.3,
+            "board": 10,
+            "impedance": 32.84,
+            "confirmProductionFile": 1.04
+          }
+        },
+        {
+          "quantity": 10,
+          "pcbUsd": 98.98,
+          "productionDays": "3–4일",
+          "weightKg": 0.68,
+          "shippingStatus": "ui_country_selector_unavailable",
+          "shipments": [],
+          "breakdownUsd": {
+            "engineering": 25,
+            "surfaceFinish": 20.2,
+            "board": 19.9,
+            "impedance": 32.84,
+            "confirmProductionFile": 1.04
+          }
+        },
+        {
+          "quantity": 20,
+          "pcbUsd": 122.48,
+          "productionDays": "3–4일",
+          "weightKg": 1.25,
+          "shippingStatus": "ui_country_selector_unavailable",
+          "shipments": [],
+          "breakdownUsd": {
+            "engineering": 25,
+            "surfaceFinish": 23.9,
+            "board": 39.7,
+            "impedance": 32.84,
+            "confirmProductionFile": 1.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "jlc-card",
+      "board": "card",
+      "vendor": "JLCPCB",
+      "state": "not_comparable",
+      "sourceKind": "official_capability",
+      "sourceUrl": "https://jlcpcb.com/help/article/jlcpcb-gold-fingers",
+      "options": {
+        "surfaceFinish": "ENIG 대안",
+        "panelRequiredForBevel": true
+      },
+      "limitations": [
+        "경질 금도금 미제공: PCBWay hard-gold 견적과 동일 사양 아님.",
+        "Chamfer는 단일판 또는 패널 양변 ≥50mm 필요. 30mm 카드용 패널 조건 미확정."
+      ],
+      "quantities": []
+    },
+    {
+      "id": "pcbway-bench",
+      "board": "bench",
+      "vendor": "PCBWay",
+      "state": "not_observed",
+      "sourceKind": "none",
+      "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
+      "options": {},
+      "limitations": [
+        "공개 계산 결과 미확인."
+      ],
+      "quantities": []
+    }
+  ],
+  "history": [
+    {
+      "observedDate": "2026-09-05",
+      "quoteId": "pcbway-card",
+      "description": "Initial UI state before bevel selection succeeded and before changing all-filled to VIP-only.",
+      "options": {
+        "sizeMm": [
+          30,
+          50.95
+        ],
+        "layers": 6,
+        "thicknessMm": 1,
+        "minTrackSpacingMil": [
+          3,
+          3
+        ],
+        "minDrillMm": 0.2,
+        "mask": "Green",
+        "silk": "White",
+        "outerCopperOz": 1,
+        "innerCopperOzUi": 1,
+        "innerCopperOzRequired": 0.5,
+        "edgeFinish": "Hard gold Au 30µin / Ni 120µin",
+        "surfaceFinish": "ENIG 1µin",
+        "bevelUi": "No",
+        "customStackup": true,
+        "controlledImpedance": true,
+        "allViasResinFilledCapped": true
+      },
+      "quantities": [
+        {
+          "quantity": 5,
+          "pcbUsd": 810.12,
+          "productionDays": "10–11일",
+          "weightKg": null,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            },
+            {
+              "carrier": "DHL",
+              "country": "South Korea",
+              "usd": 21.96,
+              "transitBusinessDays": "3–5"
+            },
+            {
+              "carrier": "FedEx IP",
+              "country": "South Korea",
+              "usd": 16.15,
+              "transitBusinessDays": "4–7"
+            }
+          ],
+          "breakdownUsd": null
+        },
+        {
+          "quantity": 10,
+          "pcbUsd": 815.33,
+          "productionDays": "10–11일",
+          "weightKg": null,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "breakdownUsd": null
+        },
+        {
+          "quantity": 20,
+          "pcbUsd": 825.75,
+          "productionDays": "10–11일",
+          "weightKg": 0.08,
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "SF Express",
+              "country": "South Korea",
+              "usd": 10.15,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "breakdownUsd": null
+        }
+      ]
+    }
+  ]
+}

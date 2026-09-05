@@ -11,7 +11,9 @@ xml=root/'build/x61_accel.xml'
 tree=ET.parse(xml)
 board=pcb.LoadBoard(str(cad/'x61_accel.kicad_pcb'))
 fps={f.GetReference():f for f in board.GetFootprints()}
-assert len(fps)==153
+is_a3='U30' in fps
+schematic_refs={x.get('ref') for x in tree.findall('.//components/comp')}
+assert set(fps)==schematic_refs,(set(fps)-schematic_refs,schematic_refs-set(fps))
 expected={}
 for net in tree.findall('.//nets/net'):
     for node in net.findall('node'):
@@ -19,6 +21,9 @@ for net in tree.findall('.//nets/net'):
             expected[node.get('ref'),node.get('pin')]=net.get('name')
 checked=0
 for ref,f in fps.items():
+    actual_pins={pad.GetNumber() for pad in f.Pads() if pad.GetNumber()}
+    expected_pins={pin for (r,pin) in expected if r==ref}
+    assert actual_pins==expected_pins,(ref,'missing/extra pad numbers',expected_pins-actual_pins,actual_pins-expected_pins)
     for pad in f.Pads():
         if not pad.GetNumber(): continue
         assert pad.GetNetname()==expected.get((ref,pad.GetNumber()),''),(ref,pad.GetNumber(),pad.GetNetname(),expected.get((ref,pad.GetNumber())))
@@ -39,12 +44,12 @@ for row in rows:
     elif fn in ('NC','RESERVED'): assert actual.startswith('unconnected-') or actual==''
 assert net('U1','T9').startswith('unconnected-')
 assert net('U1','T10')=='TX_1V1'
-assert net('U3','1')=='PG_IO' and net('U3','8')=='PG_CORE'
-assert net('U5','1')=='PG_CORE' and net('U5','8')=='PG_AUX'
+assert net('U3','1')==('CORE_EN' if is_a3 else 'PG_IO') and net('U3','2' if is_a3 else '8')=='PG_CORE'
+assert net('U5','1')==('AUX_EN' if is_a3 else 'PG_CORE') and net('U5','2' if is_a3 else '8')=='PG_AUX'
 assert net('R34','1')=='IO_1V8' and net('R34','2')=='PG_CORE'
 assert fps['R1'].IsDNP() and fps['R2'].IsDNP()
-assert net('U4','8')=='PG_IO' and net('U4','1')=='VIN_PROTECTED'
-assert net('U8','3')=='PG_AUX' and net('U8','1')=='PROGRAM_N'
+assert net('U4','2' if is_a3 else '8')=='PG_IO' and net('U4','1')==('INPUT_OK' if is_a3 else 'VIN_PROTECTED')
+assert net('U8','3')==('ALL_RAILS_OK' if is_a3 else 'PG_AUX') and net('U8','1')=='PROGRAM_N'
 assert net('U7','2')=='PERST_N' and net('U7','4')=='PERST_1V8_N'
 assert net('U6','8')=='IO_1V8'
 assert net('U6','9')=='GND'
@@ -53,7 +58,7 @@ assert fps['U1'].GetLayer()==pcb.F_Cu and 1.76<=2.4
 assert fps['U6'].GetLayer()==pcb.B_Cu and 0.80<=1.35
 for pin,n in {'1':'DONE_BUF','2':'GND','3':'PG_BUF','4':'LED_PG_K','5':'IO_1V8','6':'LED_DONE_K'}.items():
     assert net('U9',pin)==n
-for pin,n in {'1':'DONE','2':'GND','3':'PG_AUX','4':'PG_BUF','5':'IO_1V8','6':'DONE_BUF'}.items():
+for pin,n in {'1':'DONE','2':'GND','3':'ALL_RAILS_OK' if is_a3 else 'PG_AUX','4':'PG_BUF','5':'IO_1V8','6':'DONE_BUF'}.items():
     assert net('U10',pin)==n
 for ref,k in [('D1','GND'),('D2','LED_PG_K'),('D3','LED_DONE_K')]:
     assert net(ref,'1')==k and net(ref,'2').startswith('LED_')
@@ -61,10 +66,45 @@ nc_rows=list(csv.DictReader((cad/'nc-audit.csv').open()))
 for row in nc_rows:
     assert net(row['Reference'],row['Pin']).startswith('unconnected-')
 planes=[z for z in board.Zones() if not z.GetIsRuleArea()]
-assert len(planes)==2 and all(z.GetNetname()=='GND' for z in planes)
-assert {z.GetLayer() for z in planes}=={pcb.In1_Cu,pcb.In4_Cu}
-report={'status':'CAD_CONSISTENCY_ONLY_NOT_FABRICATION_PASS','components':len(fps),'pads_compared_to_kicad_netlist':checked,'fpga_balls':381,'schematic_sheets':len(tree.findall('.//design/sheet')),'tracks':sum(not isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'ground_planes':len(planes),
-        'regulator_nominal_volts':{'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)},
+ground_planes=[z for z in planes if z.GetNetname()=='GND']
+assert len(ground_planes)==2
+assert {z.GetLayer() for z in ground_planes}=={pcb.In1_Cu,pcb.In4_Cu}
+other_planes=[z for z in planes if z.GetNetname()!='GND']
+assert not other_planes or is_a3 and {(z.GetNetname(),z.GetLayer()) for z in other_planes}=={('CORE_1V1',pcb.In2_Cu),('IO_1V8',pcb.In3_Cu)}
+if is_a3:
+    assert all(fps[r].GetValue()=='TPS62825ADMQ' for r in ('U3','U4','U5'))
+    assert net('U2','1')==net('U33','2')==net('U33','7')=='SELECTED_3V3'
+    assert net('U33','3')=='SLOT_3V3' and net('U33','6')=='USB_MAIN_3V3'
+    for p,expected_net in {'1':'USB_CC_HIGH_N','3':'USB_AUX3V3','4':'USB_MAIN_EN','6':'USB_PWREN_N'}.items():assert net('U30',p)==expected_net
+    assert net('U31','3')=='USB_MAIN_EN' and net('U32','3')=='USB_SWITCHED_5V'
+    for pin,ball,signal in [('3','T5','TCK'),('4','U5','TMS'),('5','R5','TDI'),('6','V4','TDO')]:
+        assert net('J2',pin)=='J2_'+signal
+        assert net('U1',ball)=='JTAG_'+signal
+        assert net('J2',pin)!=net('U1',ball),'JTAG mux bypassed by a direct wire'
+    assert net('U16','10')=='JTAG_TDO_MUX' and net('R59','1')=='JTAG_TDO'
+    assert net('J3','A6')==net('J3','B6')=='USB_DP_PORT'
+    assert net('J3','A7')==net('J3','B7')=='USB_DM_PORT'
+    assert net('J3','A5')=='USB_CC1' and net('J3','B5')=='USB_CC2'
+    for a,b,n in [('10','1','USB_DP_PORT'),('9','2','USB_DM_PORT'),('7','4','USB_CC1'),('6','5','USB_CC2')]:
+        assert net('D4',a)==net('D4',b)==n,'D4 external straight-through copper connection missing from circuit'
+    assert net('U11','39')=='USB_FT3V3' and net('U15','14')=='IO_1V8'
+    assert net('U22','8')==net('U8','3')=='ALL_RAILS_OK'
+    assert net('U20','10')=='SENSE_IO_1V8' and net('U21','7')=='SENSE_VIN_PROTECTED'
+selected_parts=0
+if is_a3:
+    definitions=json.loads((cad/'a2-connectivity.json').read_text())['parts']
+    bom={r['Reference']:r for r in csv.DictReader((cad/'bom-a2.csv').open(encoding='utf-8'))}
+    for part in definitions:
+        if not part.get('mpn'):continue
+        ref=part['ref'];f=fps[ref]
+        for field,key in [('Manufacturer','manufacturer'),('MPN','mpn'),('Datasheet','datasheet')]:
+            assert f.GetFieldByName(field) and f.GetFieldByName(field).GetText()==part[key],(ref,field,'PCB procurement field differs')
+            assert bom[ref][field]==part[key],(ref,field,'BOM procurement field differs')
+        assert float(bom[ref]['HeightMax_mm'])==part['component_height_max_mm']
+        assert part['component_height_max_mm']<=(1.35 if f.IsFlipped() else 2.4),(ref,'component body exceeds Mini Card height envelope')
+        selected_parts+=1
+report={'status':'CAD_CONSISTENCY_ONLY_NOT_FABRICATION_PASS','components':len(fps),'pads_compared_to_kicad_netlist':checked,'fpga_balls':381,'schematic_sheets':len(tree.findall('.//design/sheet')),'tracks':sum(not isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'ground_planes':len(ground_planes),'power_planes':len(other_planes),'selected_mpn_fields_checked':selected_parts,
+        'regulator_nominal_volts':({'IO':1.848,'CORE':1.1322,'AUX_RAW':2.568} if is_a3 else {'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)}),
         'current_limit_mA_30k1_1pct':{'min':25230/(30.1*1.01)**1.016,'typ':23950/30.1**0.977,'max':22980/(30.1*0.99)**0.94}}
 (root/'build/a2-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

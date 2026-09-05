@@ -1,0 +1,274 @@
+{
+  "status": "DC_BUDGET_INTERPRETATION_NOT_PI_OR_HARDWARE_PASS",
+  "source_pcb": "build/card-routing/prerouted.kicad_pcb",
+  "source_pcb_sha256": "25da465e06367348a1f3dfb424dd1acbc71f9a46e3c693a10015145a836c36f1",
+  "routing_report": "build/card-routing/prerouted-report.json",
+  "routing_report_sha256": "165f809a3fc749931efbebe92277f56171e46b3a1ff0285ee5466d29136cd4a7",
+  "calculation_source": "scripts/card_power_design.py",
+  "calculation_source_sha256": "f7478283cd672373ec3daf31aea00d50d724c95fcf0b9f2729934887e5a139f0",
+  "rails": [
+    {
+      "rail": "IO_1V8",
+      "pickup": "U1.P9",
+      "project_minimum_v": 1.71,
+      "falling_minimum_v": 1.719081690523691,
+      "falling_maximum_v": 1.7690863105263162,
+      "rising_maximum_v": 1.8128547315789474,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 9.08169052369101,
+      "regulator_minimum_dc_v": 1.8223152054862843,
+      "ripple_peak_allocation_mv": 8.0,
+      "allocated_bead_and_short_path_drop_mv": 0.0,
+      "minimum_before_unbudgeted_interconnect_v": 1.8143152054862843,
+      "pickup_release_budget_mv": 1.4604739073369455,
+      "pickup_already_released_hold_budget_mv": 45.22889495996818,
+      "normal_operating_drop_budget_mv": 104.31520548628437
+    },
+    {
+      "rail": "CORE_1V1",
+      "pickup": "U1.N9",
+      "project_minimum_v": 1.045,
+      "falling_minimum_v": 1.053603102135287,
+      "falling_maximum_v": 1.0824803983865916,
+      "rising_maximum_v": 1.1092641076597745,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 8.603102135287033,
+      "regulator_minimum_dc_v": 1.117805570801122,
+      "ripple_peak_allocation_mv": 4.0,
+      "allocated_bead_and_short_path_drop_mv": 0.0,
+      "minimum_before_unbudgeted_interconnect_v": 1.113805570801122,
+      "pickup_release_budget_mv": 4.541463141347624,
+      "pickup_already_released_hold_budget_mv": 31.325172414530478,
+      "normal_operating_drop_budget_mv": 68.80557080112214
+    },
+    {
+      "rail": "SERDES_1V1",
+      "pickup": "U1.U6",
+      "project_minimum_v": 1.045,
+      "falling_minimum_v": 1.053603102135287,
+      "falling_maximum_v": 1.0824803983865916,
+      "rising_maximum_v": 1.1092641076597745,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 8.603102135287033,
+      "regulator_minimum_dc_v": 1.117805570801122,
+      "ripple_peak_allocation_mv": 4.0,
+      "allocated_bead_and_short_path_drop_mv": 3.1250000000000004,
+      "minimum_before_unbudgeted_interconnect_v": 1.110680570801122,
+      "pickup_release_budget_mv": 1.4164631413475792,
+      "pickup_already_released_hold_budget_mv": 28.200172414530435,
+      "normal_operating_drop_budget_mv": 65.6805708011221
+    },
+    {
+      "rail": "AUX_2V5",
+      "pickup": "U1.P15",
+      "project_minimum_v": 2.375,
+      "falling_minimum_v": 2.3845602789120948,
+      "falling_maximum_v": 2.4556922226660403,
+      "rising_maximum_v": 2.5164453554981203,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 9.560278912094766,
+      "regulator_minimum_dc_v": 2.5309585932668326,
+      "ripple_peak_allocation_mv": 8.0,
+      "allocated_bead_and_short_path_drop_mv": 2.5,
+      "minimum_before_unbudgeted_interconnect_v": 2.5204585932668326,
+      "pickup_release_budget_mv": 4.013237768712319,
+      "pickup_already_released_hold_budget_mv": 64.76637060079238,
+      "normal_operating_drop_budget_mv": 145.45859326683262
+    },
+    {
+      "rail": "RX_1V1",
+      "pickup": "U1.T8",
+      "project_minimum_v": 1.045,
+      "falling_minimum_v": 1.053603102135287,
+      "falling_maximum_v": 1.0824803983865916,
+      "rising_maximum_v": 1.1092641076597745,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 8.603102135287033,
+      "regulator_minimum_dc_v": 1.117805570801122,
+      "ripple_peak_allocation_mv": 4.0,
+      "allocated_bead_and_short_path_drop_mv": 0.9375,
+      "minimum_before_unbudgeted_interconnect_v": 1.112868070801122,
+      "pickup_release_budget_mv": 3.603963141347588,
+      "pickup_already_released_hold_budget_mv": 30.387672414530442,
+      "normal_operating_drop_budget_mv": 67.86807080112212
+    },
+    {
+      "rail": "TX_1V1",
+      "pickup": "U1.T10",
+      "project_minimum_v": 1.045,
+      "falling_minimum_v": 1.053603102135287,
+      "falling_maximum_v": 1.0824803983865916,
+      "rising_maximum_v": 1.1092641076597745,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 8.603102135287033,
+      "regulator_minimum_dc_v": 1.117805570801122,
+      "ripple_peak_allocation_mv": 4.0,
+      "allocated_bead_and_short_path_drop_mv": 1.875,
+      "minimum_before_unbudgeted_interconnect_v": 1.111930570801122,
+      "pickup_release_budget_mv": 2.6664631413475526,
+      "pickup_already_released_hold_budget_mv": 29.450172414530407,
+      "normal_operating_drop_budget_mv": 66.93057080112209
+    },
+    {
+      "rail": "SERDES_2V5",
+      "pickup": "U1.V11",
+      "project_minimum_v": 2.375,
+      "falling_minimum_v": 2.3845602789120948,
+      "falling_maximum_v": 2.4556922226660403,
+      "rising_maximum_v": 2.5164453554981203,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 9.560278912094766,
+      "regulator_minimum_dc_v": 2.5309585932668326,
+      "ripple_peak_allocation_mv": 8.0,
+      "allocated_bead_and_short_path_drop_mv": 1.25,
+      "minimum_before_unbudgeted_interconnect_v": 2.5217085932668324,
+      "pickup_release_budget_mv": 5.26323776871207,
+      "pickup_already_released_hold_budget_mv": 66.01637060079213,
+      "normal_operating_drop_budget_mv": 146.7085932668324
+    },
+    {
+      "rail": "VIN_PROTECTED",
+      "pickup": "C11.1",
+      "project_minimum_v": 2.4,
+      "falling_minimum_v": 2.774396848441397,
+      "falling_maximum_v": 2.8579051534461155,
+      "rising_maximum_v": 2.9286079103383456,
+      "slow_droop_other_ball_gap_budget_before_GND_and_dynamic_mv": 374.3968484413971,
+      "regulator_minimum_dc_v": null,
+      "ripple_peak_allocation_mv": null,
+      "pickup_release_budget_mv": null,
+      "normal_operating_drop_budget_mv": null,
+      "input_note": "Upstream guaranteed source minimum and separate input ripple have not been allocated in existing model. Use Vin_valley - 2.9286079103V for release, Vin_valley - 2.4V for buck operation; do not infer a guaranteed3.0V at this node from a power/current calculation."
+    }
+  ],
+  "core_direct_vias": [
+    {
+      "ref": "U1",
+      "pad": "N8",
+      "net": "CORE_1V1",
+      "kind": "reserved filled capped via-in-pad",
+      "pad_mm": [
+        113.0,
+        102.0
+      ],
+      "via_mm": [
+        113.0,
+        102.0
+      ],
+      "lead_mm": 0.0,
+      "width_mm": 0.0,
+      "waypoints_mm": [
+        [
+          113.0,
+          102.0
+        ]
+      ]
+    },
+    {
+      "ref": "U1",
+      "pad": "N9",
+      "net": "CORE_1V1",
+      "kind": "reserved filled capped via-in-pad",
+      "pad_mm": [
+        113.8,
+        102.0
+      ],
+      "via_mm": [
+        113.8,
+        102.0
+      ],
+      "lead_mm": 0.0,
+      "width_mm": 0.0,
+      "waypoints_mm": [
+        [
+          113.8,
+          102.0
+        ]
+      ]
+    },
+    {
+      "ref": "U1",
+      "pad": "N10",
+      "net": "CORE_1V1",
+      "kind": "reserved filled capped via-in-pad",
+      "pad_mm": [
+        114.6,
+        102.0
+      ],
+      "via_mm": [
+        114.6,
+        102.0
+      ],
+      "lead_mm": 0.0,
+      "width_mm": 0.0,
+      "waypoints_mm": [
+        [
+          114.6,
+          102.0
+        ]
+      ]
+    },
+    {
+      "ref": "U1",
+      "pad": "M13",
+      "net": "CORE_1V1",
+      "kind": "reserved filled capped via-in-pad",
+      "pad_mm": [
+        117.0,
+        101.2
+      ],
+      "via_mm": [
+        117.0,
+        101.2
+      ],
+      "lead_mm": 0.0,
+      "width_mm": 0.0,
+      "waypoints_mm": [
+        [
+          117.0,
+          101.2
+        ]
+      ]
+    }
+  ],
+  "longest_reported_core_neck": {
+    "ref": "U1",
+    "pad": "H12",
+    "net": "CORE_1V1",
+    "kind": "shared via",
+    "pad_mm": [
+      116.2,
+      98.0
+    ],
+    "via_mm": [
+      113.4,
+      97.6
+    ],
+    "lead_mm": 2.828427124746188,
+    "width_mm": 0.125,
+    "waypoints_mm": [
+      [
+        116.2,
+        98.0
+      ],
+      [
+        113.4,
+        97.6
+      ]
+    ]
+  },
+  "core_neck_static_concentration_screen": {
+    "current_a": 0.9,
+    "assumes_equal_ball_current": false,
+    "rho_85C_ohm_m": 2.1643958e-08,
+    "nominal_width_mm": 0.125,
+    "nominal_copper_um": 35,
+    "nominal_resistance_mohm": 13.992767518643946,
+    "nominal_drop_mv": 12.593490766779551,
+    "screen_width_fraction": 0.95,
+    "screen_copper_um": 30,
+    "screen_resistance_mohm": 17.184100461492562,
+    "screen_drop_mv": 15.465690415343307,
+    "not_a_measured_current_or_transient_bound": true
+  },
+  "manufacturer_minimum_distinctions": {
+    "RX_1V1": "VCCHRX Table3.2 minimum0.30V is conditional on note6 HDIN/AC-coupling requirements; project1.045V retained.",
+    "SERDES_2V5": "VCCAUXA Table3.2 says2.374V; existing project2.375V retained conservatively.",
+    "IO_1V8": "1.710V follows selected1.8V I/O standard Table3.11, not generic VCCIO lower limit1.14V."
+  },
+  "GND_offset_allocation_v": null,
+  "whole_current_distribution_is_validated": false
+}

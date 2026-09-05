@@ -1,0 +1,55 @@
+# 과열 보호를 포함한 전원 기동 시간 비교
+
+**C147=12nF C0G 1%와 U8.CT의 새 C152=130pF C0G 1%를 회로 helper에 채택했다.** 입력 센서 기동 대기와 세 rail의 정상 확인을 유지하면서 reset 지연 소계의 계산 상한을 이전 15nF/CT 개방안의 132.661ms에서 **86.309ms**로 줄인다. `card_thermal_design.py`가 부품·실제 CT 연결·NC 제거를 처리한다. 최종 PCB의 배선·ERC/DRC 및 실물 기동 시험은 별도이며, 비교표는 선택 근거로 남긴다. [열 설계 문서](thermal-environment-design.md)
+
+86.309ms는 FPGA가 PCIe에 응답할 때까지의 전체 시간이 아니다. 전압 상승, 실제 rail ramp, PCB 기생, FPGA 내부 초기화와 구성 및 SERDES 기동이 남는다. **90ms 소계 목표를 만족했다는 이유로 X61 cold boot 또는 PCIe 규격 준수를 합격 처리하지 않는다.**
+
+## 기준이 되는 reset 관계
+
+PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림으로 대조했다. 전원 유효 후 CLKREQ# assertion은 최대 100µs, 전원 유효 후 PERST# 입력 해제는 최소 **1ms**, REFCLK 안정 후 PERST# 해제는 최소 100µs다. §3.2.4.3은 PERST#의 추가 기능 요구를 CEM에 참조한다. 이 Mini Card 표와 데스크톱 CEM의 100ms를 한 숫자로 합치거나, 표의 1ms만으로 참조된 모든 기능 요건이 없어졌다고 해석하지 않는다. **이 자료만으로 X61 WWAN 슬롯이 100ms 대기한다고 보장할 수 없다.** [PCI-SIG 원문, TI 보관본 p44·46](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf), [검토한 p44 그림](../build/sources/thermal/mini-startup-p44.png)
+
+별개로 PCIe Fundamental Reset 종료 후 LTSSM Detect 진입의 기존 요구는 20ms다. PCI-SIG의 2021 Relaxed Detect Timing ECN은 **5GT/s보다 빠른** 장치에만 100ms 완화를 설명하므로 이 Gen1/Gen2 대상에 가져오지 않는다. Altera의 Gen1/Gen2 기동 설명 역시 전원 안정 후 reset 구간, reset 뒤 Detect, link 활성화/구성 접근을 구분한다. [PCI-SIG ECN 설명](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming), [Altera FPGA Configuration via Protocol, p2](https://cdrdv2-public.intel.com/650344/wp-01132-stxv-cvpcie.pdf)
+
+보드의 U8 출력은 **PROGRAM_N(구성 제어)**이고, 호스트 J1.22의 **PERST_N은 U7을 거쳐 FPGA R1에 전달되는 PCIe reset**이다. 둘은 다른 신호다. U8을 짧게 하면 구성 시작이 빨라질 수 있지만 호스트가 보낸 PERST#를 늘리지는 않는다. PERST#를 늦게 내부에 전달하는 것만으로 호스트의 탐색 마감이 연장되지도 않는다. Linux rescan으로 나중에 나타나는 결과는 디버깅에 유용하지만 cold-boot 규격 준수의 대체가 아니다.
+
+## 두 커패시터 후보와 비교
+
+TMP302는 전원 유효 후 35ms 준비 시간이 §8.2.3에서 typical, §9에서 기능 설명 문장으로 나온다. 보증 최대 연속 과열 응답 시간이 아니다. 이 35ms를 설계 기준으로 초기 입력 확인 시간을 남긴다. C147은 U21 CT4이므로 IO/CORE/AUX의 다른 일곱 CT 1nF 값을 바꾸지 않는다. [TMP302 §8.2.3·§9](https://www.ti.com/lit/gpn/tmp302)
+
+TPS3808에는 짧은 지연을 만드는 GND 직결 strap이 없다. CT 개방은 12/20/28ms, VDD 설정은 180/300/420ms다. **CT=130pF의 0.75/1.25/1.75ms**는 전기 특성표에 직접 제시된다. 130pF는 CT–GND 커패시터이며 전압 strap이 아니다. [TPS3808 Rev N, §6.6 및 §7.3.2](https://www.ti.com/lit/gpn/tps3808)
+
+| C147 | U8 CT | 입력 지연 계산 최소–최대 | 35ms 기준 최소 여유 | 지연 소계 계산 상한 |
+|---|---|---:|---:|---:|
+| 15nF 5% | 개방, 기존안 | 45.986–87.217ms | 10.986ms | 132.661ms |
+| 15nF 5% | 130pF | 45.986–87.217ms | 10.986ms | 106.411ms |
+| 12nF 5% | 개방 | 36.788–69.774ms | 1.788ms | 115.217ms |
+| 12nF 5% | 130pF | 36.788–69.774ms | 1.788ms | 88.967ms |
+| **12nF 1%** | **130pF** | **38.337–67.116ms** | **3.337ms** | **86.309ms** |
+| 10nF 1% | 130pF | 최소 31.948ms | −3.052ms | 75.123ms, 센서 기동 기준 불충족 |
+
+`t=C×VTH/ICT`에 TPS386000 문턱·충전 전류 한계, capacitor 공차와 C0G 30ppm/K×60K를 적용했다. 세 단계의 1nF CT 상한은 합계 17.443ms다. CT 전류는 VCT=0.5V 시험점 수치이고 PCB 누설/충전 곡선/기생까지 포함한 생산 보증은 아니다. [TPS386000 전기 특성 및 CT 설명](https://www.ti.com/lit/ds/symlink/tps386000.pdf), [재현 계산](power-startup-timing.json)
+
+12nF 5%보다 1%를 추천하는 이유는 더 이른 release를 만드는 최악 공차 여유를 약 1.55ms 늘리고, 늦은 release 상한을 약 2.66ms 줄이기 때문이다. U8을 줄여도 앞의 IO/CORE/AUX 정상 전압 확인은 남는다. U8의 최소 0.75ms는 FPGA PROGRAMN의 최소 accepted pulse 110ns보다 충분히 길지만, 이것만으로 과도 전압·노이즈 면역을 입증하지는 않는다.
+
+| 채택 부품 | 실제 규격 | 확인 상태 |
+|---|---|---|
+| C147 KEMET **C0603C123F3GACTU** | 12nF,25V,C0G,1%,0603,max0.87mm | 제조사 exact specsheet; DigiKey 현재 페이지 5,026개, MOQ1 확인 |
+| 새 C152 Murata **GRT1555C1H131FA02D** | 130pF,50V,C0G,1%,0402,max0.55mm | 제조사 exact reference sheet; 소량 CT 판매 목록 확인 |
+
+[KEMET exact 문서](https://search.kemet.com/download/specsheet/C0603C123F3GACTU), [Murata exact 문서 2026-04-17](https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD), [C147 구매 페이지](https://www.digikey.com/en/products/detail/kemet/C0603C123F3GACTU/8572414), [C152 구매 페이지](https://www.digikey.com/en/products/detail/murata-electronics/GRT1555C1H131FA02D/16033897)
+
+C152를 U8에 근접 배치하고 외부 CT 총량을 140pF 이하로 할당한다. 130pF±1%와 drift 이후 PCB/패드 여유는 약 8.46pF다. U8에 **1.9ms의 engineering 할당**을 잡으면 소계는 86.459ms가 된다. 이 1.9ms는 TI가 새로 보증한 140pF 최대값이 아니다. 다른 실제 rail 상승·전파의 합을 3.5ms 이내로 확인하면 전원/reset 부분의 90ms 측정 목표를 만들 수 있지만, TPS62825A 설명의 ‘EN 후 약 250µs’는 보증 최대 ramp가 아니다. [TPS62825A §7.3.4](https://www.ti.com/lit/gpn/tps62825)
+
+## FPGA 구성 시간은 별도
+
+Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 공급 이후 INITN 상승까지의 항목이다. PROGRAMN을 low로 유지하면 초기화 상태를 떠나지 않으므로 내부 SRAM 초기화와 외부 reset 대기는 일부 겹칠 수 있다. 33ms를 통째로 누락하거나 항상 직렬 합산하는 방식 모두 실제 시점 관계를 확인해야 한다. **INITN 상승→bitstream→DONE/user mode→SERDES/PCIe Detect**도 각각 다르다. [ECP5 DS 표 3.42](https://www.latticesemi.com/view_document?document_id=50461), [sysCONFIG §5.1–5.4](https://www.latticesemi.com/view_document?document_id=50462)
+
+25K 계열의 비압축 구성량은 EBR 사용량에 따라 4.45–5.42Mbit이며, 초기 MCLK는 명목 2.4MHz다. 이후 bitstream 설정이 clock·dual/quad 모드를 바꾸고 MCLK 공차는 ±20%다. 예로 62MHz 설정, −20%, 4bit 전송을 처음부터 적용한다고 단순화해도 데이터량만 **22.43–27.32ms**가 걸린다. 이것은 header·초기 저속 구간·전환·wake-up·CRC 등을 제외한 전송 예시다. 현재 실제 bitstream, 압축 비율, clock 변경점, flash 및 PCB에서 검증한 속도가 없어 전체 시간의 확정값은 만들지 않는다. [sysCONFIG §4.1·4.6.5·6.1.4](https://www.latticesemi.com/view_document?document_id=50462)
+
+따라서 부품 두 개로 아날로그 지연을 줄일 수는 있지만, 이 변경만으로 일반 PCIe endpoint의 cold-boot 적합성을 닫을 수 없다. FPGA 소프트웨어 작업은 이번 범위에 추가하지 않는다.
+
+## 채택한 연결과 남은 검증
+
+채택한 helper는 C147의 value/MPN을 12nF 1%로 바꾸고 0603 footprint를 적용한다. 새 C152.1을 `CT_U8_RESET`으로 U8.4 CT와 연결하고 C152.2는 GND로 연결한다. **U8.4의 기존 실제 NC 마커 하나를 좌표로 확인해 제거하고 ‘CT open20ms’ 주석을 갱신**한다. A3 NC 목록에 U8.4가 다시 나타나면 생성기가 실패하도록 검사한다. 나머지 rail CT와 thermal wired-AND는 유지한다. 최종 netlist parity와 PCB 검증은 통합 재생성 결과로 확인한다. 새 CT net에 test stub을 만들지 않고, CT를 probe해야 할 때 probe capacitance를 총량에 포함한다.
+
+시험은 입력 power-valid, TMP302 VS, INPUT_OK, 각 rail, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST_N, REFCLK 및 link 상태를 동일 시간축으로 관찰한다. 정상/뜨거운 상태 기동, brownout 복귀, thermal-only 복귀를 구분한다. 온도만 낮아지는 경우 U21 입력 CT는 다시 시작하지 않는다는 점도 유지된다. X61 BIOS와 벤치 호스트의 실제 reset 파형을 각각 기록한다. 필요한 시점까지 구성·Detect가 끝나지 않으면 규격 실패/호환 미검증으로 남기며, Linux rescan 성공으로 지우지 않는다.

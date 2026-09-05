@@ -1,92 +1,83 @@
-# 회로도 재검토와 수정
+# 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-2026-09-05. 이전 회로도는 부품 핀마다 이름표를 붙이는 방식에 치우쳐 전원·신호 흐름을 검토하기 어려웠다. ERC가 통과했어도 회로 표현과 전기적 설계가 충분하다고 볼 수 없었다. 이번에는 주요 회로를 다시 그리고 전원 순서, REFCLK 실장 기본값과 벤치의 DET_WAKE 검출 회로를 수정했다.
+현재 편집 정본은 카드 A3 16장과 벤치 B1 5장의 KiCad 회로도입니다. [카드 A3 PDF](schematics/x61-accelerator-A3-review.pdf), [벤치 B1 PDF](schematics/pcie-interface-bench-B1-review.pdf), [페이지·원본 hash 목록](../review/data/schematics.json)을 함께 확인합니다. 출력 SHA가 현재 회로도와 다르면 이전 스냅샷입니다. A2/B0.1 PDF는 변경 이력으로 보존합니다.
 
-검토용 출력은 [가속카드 A2 회로도 PDF](schematics/x61-accelerator-A2-review.pdf)와 [벤치 B0.1 회로도 PDF](schematics/pcie-interface-bench-B0.1-review.pdf)다. 편집 정본은 각 `hardware` 디렉터리의 KiCad 프로젝트다. 이 PDF는 검토용이며 제조 승인 자료가 아니다.
+카드는 296개 부품·1,247개 번호 있는 패드를 포함하며 배선 중입니다. 벤치는 53개 부품·327개 패드이고 배선 완료, ERC·DRC·parity·미연결 0 상태입니다. 정확한 물리 배선 결과는 [B1 배선 보고서](../hardware/pcie_interface_bench/routing-report.json), [CAM 감사](../review/data/fabrication.json)의 원본 SHA에 대응하는 항목으로 읽습니다.
 
 ## 첫 페이지와 파일을 읽는 방법
 
-가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담는다. 왼쪽 아래의 8개 상자는 하위 `.kicad_sch`를 가리키는 계층 시트 참조다. 회로 내용이 없는 기능 블록으로 오해할 수 있었으므로 상자 안에 PDF 페이지 번호, 기능과 포함 회로를 적었다. 해당 회로는 2–9페이지에 존재한다. KiCad에서는 계층 탐색기로 이동하고 PDF에서는 안내된 페이지를 연다. 시트 간 같은 global net label이 전기적으로 연결되므로 안내 상자에 선이나 핀이 없다고 전원·신호가 NC인 것은 아니다.
+가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 15개 상자는 2–16페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
 
-[통합 시각 검토 화면](../review/index.html)의 회로도 항목에는 가속카드 9장과 벤치 5장을 모두 넣었다. 미리보기는 실제 PDF 각 페이지에서 만든 폭 4200px 이미지이며, 페이지 번호·제목·회로 역할과 원본 파일 경로는 [미리보기 목록](../review/data/schematics.json)에 있다. 첫 페이지만 보고 전체 회로의 유무를 판단하지 않도록 모든 시트를 개별 선택한다.
+[통합 검토 화면](../review/index.html)은 카드 16장과 벤치 5장을 개별 선택할 수 있습니다. PNG는 실제 KiCad PDF의 각 페이지를 렌더하며, 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
 
-| 가속카드 PDF 페이지 | 회로 파일 | 담긴 내용 |
+| 카드 PDF | 회로 파일 | 내용 |
 |---|---|---|
-| 1 | `x61_accel.kicad_sch` | Mini PCIe lane, REFCLK, PERST와 2–9페이지 안내 |
-| 2 | `power.kicad_sch` | 입력 보호, IO→core→aux buck, PG/reset |
-| 3 | `configuration.kicad_sch` | SPI 플래시, 1.8V JTAG, 구성 strap와 TP |
-| 4 | `fpga_supply.kicad_sch` | FPGA 전원·GND 볼 전체 연결 |
-| 5 | `filters.kicad_sch` | 아날로그 필터와 bank별 bulk capacitor |
-| 6 | `decoupling.kicad_sch` | 전원 볼에 대응하는 49개 100nF |
-| 7 | `unused_io.kicad_sch` | 미사용 I/O와 의도적 NC |
-| 8 | `unused_io_2.kicad_sch` | 나머지 I/O, reserved와 NC |
-| 9 | `debug.kicad_sch` | PWR·PG·DONE LED와 감시 버퍼 |
+| 1 | `x61_accel.kicad_sch` | Mini PCIe lane·REFCLK·PERST, 2–16페이지 안내 |
+| 2 | `power.kicad_sch` | 입력 보호, IO·core·aux buck, reset |
+| 3 | `configuration.kicad_sch` | SPI 플래시, J2·FPGA JTAG net, strap·TP |
+| 4 | `fpga_supply.kicad_sch` | FPGA 전원·GND 볼 |
+| 5 | `filters.kicad_sch` | ferrite 및 bank bulk capacitor |
+| 6 | `decoupling.kicad_sch` | 전원 볼별 100 nF |
+| 7 | `unused_io.kicad_sch` | 미사용 I/O의 개별 NC |
+| 8 | `unused_io_2.kicad_sch` | 나머지 I/O·reserved·NC |
+| 9 | `debug.kicad_sch` | PWR·PG·DONE LED와 버퍼 |
+| 10 | `source_selection.kicad_sch` | USB 전류 허가, USB 3.3 V, 슬롯 우선 mux |
+| 11 | `usb_port.kicad_sch` | USB-C·CC 감지·ESD·USB 보조 전원 |
+| 12 | `usb_bridge.kicad_sch` | FT232HQ·12 MHz 발진·구성 EEPROM |
+| 13 | `usb_jtag.kicad_sch` | 1.8 V 변환·USB/J2 선택·무전원 격리 |
+| 14 | `power_sense_main.kicad_sch` | IO·core·SERDES core·aux 정밀 감시 |
+| 15 | `power_sense_analog.kicad_sch` | RX·TX·SERDES aux·입력 정밀 감시 |
+| 16 | `power_sequence.kicad_sch` | 단계별 enable·ALL_RAILS_OK·reset 조건 |
 
-| 벤치 PDF 페이지 | 회로 파일 | 담긴 내용 |
+| 벤치 PDF | 회로 파일 | 내용 |
 |---|---|---|
 | 1 | `pcie_interface_bench.kicad_sch` | Pi 5 호스트 구성과 시트 안내 |
-| 2 | `mini_socket.kicad_sch` | JH1→Mini PCIe lane·clock·제어·검출 |
+| 2 | `mini_socket.kicad_sch` | JH1→Mini PCIe lane·clock·sideband·DET_WAKE |
 | 3 | `pcie_socket.kicad_sch` | JH2→일반 PCIe lane 0·clock·presence |
 | 4 | `unused_connectors.kicad_sch` | 나머지 GND·미사용 lane·NC·기구 |
-| 5 | `bench_power.kicad_sch` | 외부 DC, shunt, 전류 측정점과 LED |
+| 5 | `bench_power.kicad_sch` | 외부 DC·shunt·Kelvin 측정·LED |
 
-| 파일 종류 | 역할과 현재 데이터 |
+`.kicad_pro`는 프로젝트 설정, `.kicad_sch`는 논리 연결, `.kicad_pcb`는 실제 배치·구리 배선입니다. PDF·PNG는 읽기용 출력이고 BOM·connectivity·NC 목록은 대조 자료입니다. 파일 이름에 유지된 `a2`를 현재 리비전 판정으로 사용하지 않습니다.
+
+## 회로 표현과 검토
+
+초기 A2 회로도는 핀별 net label에 치우쳐 전원·신호 흐름을 읽기 어려웠습니다. 주요 경로를 다음처럼 다시 그렸고 그 표현을 A3에서 유지합니다.
+
+- 첫 페이지의 TX/RX·REFCLK는 커넥터→AC capacitor→FPGA 경로를 직접 따라갑니다. R1/R2 DNP와 PERST 변환도 표시합니다.
+- 전원 페이지는 입력 보호·인덕터·출력 capacitor·feedback의 실제 wire를 보여줍니다. A3의 enable은 14–16페이지 정밀 감시 논리에서 옵니다.
+- 구성 페이지는 FPGA→SPI 플래시를 연결하고 J2와 FPGA의 JTAG net 이름을 구분합니다. 둘은 13페이지 mux/격리 회로를 통해 연결되므로 J2와 FPGA를 직접 같은 net으로 합치지 않습니다.
+- LED 페이지는 감시 입력·Schmitt 버퍼·open-drain 드라이버·전류 경로를 구분합니다.
+- 벤치는 FFC→DUT의 lane·clock·제어를 경로별로 그리고 미사용 핀을 별도 시트로 분리합니다.
+
+NC를 지워 ERC를 맞추지 않습니다. 부품·핀·net 연결 집합과 PCB pad를 독립 대조하고 일반 DRC와 미연결을 따로 읽습니다. 이번 시각 검토에서는 p10의 TP30–34와 titleblock 겹침, 긴 페이지 제목, p2 EN label과 입력 capacitor 값 겹침을 생성기 좌표·제목 수정으로 정리했습니다. 최종 출력 검증은 해당 수정이 반영된 PDF·PNG와 원본 SHA를 기준으로 합니다.
+
+## A3의 실제 추가 회로
+
+| 항목 | 현재 동작 |
 |---|---|
-| `.kicad_pro` | KiCad 프로젝트 설정과 설계 규칙. 회로 전체를 담는 단일 파일은 아님 |
-| `.kicad_sch` | 부품·핀·net의 논리 연결. 위 14개 시트가 실제로 존재함 |
-| `.kicad_pcb` | 보드 외곽·풋프린트·물리 배치·구리 배선. 회로도 연결과 별도로 배선을 완료해야 함 |
-| `bom*.csv`, `*connectivity.json`, `nc-audit.csv` | 검토용 부품, 핀 연결, 의도적 NC 목록. CAD 대조에 사용하며 제작 승인 표시는 아님 |
-| `docs/schematics/*.pdf`, `review/assets/schematic/*.png` | 회로도를 읽기 위한 출력물. 편집 정본은 KiCad 파일 |
+| USB-C | X61에서 분리한 카드의 외부 시험용 온보드 포트. 별도 외장 프로그래머로 대체한 설계가 아님 |
+| USB 전원 허가 | CC 1.5 A/3 A 광고와 USB configured 상태가 함께 유효할 때 FPGA 주전원 허용. 기본 전류·A-to-C·suspend·미설정 EEPROM은 주전원 OFF |
+| 소스 선택 | TPS2116의 슬롯 우선·역류 차단. 보호된 USB 3.3 V와 슬롯 3.3 V를 직접 병렬 연결하지 않음 |
+| JTAG | FT232HQ MPSSE, 1.8 V 변환과 J2 경로 선택. FPGA rail 무전원·미정상 상태에서 target 출력 격리 |
+| 정밀 전압 감시 | TPS386000 두 개로 FPGA 7개 rail과 입력을 감시. U22 논리로 IO→core→aux를 허용 |
+| 상태·reset | `ALL_RAILS_OK`→U8 MR·PG LED 감시·USB JTAG 허용. PWR는 선택된 입력, DONE은 FPGA 구성 완료 |
 
-시트 안내만 수정한 뒤 다시 내보낸 넷리스트는 이전과 153개 부품·311개 net·772개 핀 연결이 같았고 ERC는 오류·경고 0건이었다. 이 변경은 PCB 배치·3D 모델·구리 배선을 수정하지 않았다. 3D·Gerber·artwork의 실제 검토 결과는 통합 화면의 해당 항목에서 구분해 확인한다. 카드 내 USB-C 상세 회로는 아직 구현 전이며, 위 시트 목록에 USB-C 회로가 있다는 뜻으로 해석하지 않는다.
+[USB-C 설계](usb-c-hardware-design.md), [소스 선택](card-source-selection.md), [전원 감시 설계와 공차 계산](card-power-design.md)에 실제 품번·핀·값·전류 예산과 미검증 조건이 있습니다. USB 브리지의 제조 EEPROM 설정은 FPGA 프로그램과 구분하며 FPGA 소프트웨어는 이번 작업에서 변경·실행하지 않습니다.
 
-## 회로를 읽는 방식 수정
+## 전원 순서와 brownout 범위
 
-- 첫 시트에서 Mini PCIe 커넥터부터 FPGA까지 TX/RX·REFCLK를 연속 배선으로 그리고 AC 커패시터와 기본 DNP 종단 저항을 같은 경로에 표시했다. PERST 레벨 변환도 실제 연결선으로 표현했다.
-- 가속카드 전원 시트에서 입력 보호, 세 buck의 입력·인덕터·출력 커패시터·feedback 경로와 기동 순서를 wire로 따라갈 수 있게 했다.
-- 구성 시트에서 JTAG→FPGA와 FPGA→플래시의 실제 연결을 연속 배선으로 그렸다. 구성 strap, pull-up과 측정 패드의 이름을 함께 표시했다.
-- LED 시트에서 감시 입력→Schmitt 버퍼→open-drain 드라이버→LED 전류 경로를 연결해 PWR/PG/DONE의 의미를 구분했다.
-- 벤치에서 각 FFC→DUT의 TX/RX·REFCLK·제어 신호를 읽을 수 있게 그렸다. 전원·검출 회로도 연결선으로 표현하고 미사용 커넥터 핀은 별도 시트로 분리했다.
+A2의 raw `PG_IO→PG_CORE→PG_AUX` 사슬은 정밀한 FPGA 저전압 보호를 보장하지 못했습니다. **A3는 그 회로에 정밀 감시기와 별도 enable 논리를 추가했습니다.** 현재 논리는 `INPUT_OK→IO`, `INPUT_OK AND IO_OK→CORE_EN`, `CORE_EN AND CORE_GROUP_OK→AUX_EN`, `AUX_EN AND AUX_GROUP_OK→ALL_RAILS_OK`입니다. 감시기는 `VIN_PROTECTED`에서 동작합니다.
 
-시트 간 연결과 공통 전원에는 net label을 유지한다. NC도 삭제하지 않았다. 핀 그룹을 나누거나 심볼을 재배치할 때 핀 번호와 실제 연결 집합이 바뀌지 않았는지 넷리스트로 대조했다.
+TP4의 `PG_IO` 등 raw PG는 진단용으로 남고 TP5와 PG LED는 `ALL_RAILS_OK`를 관찰합니다. LED는 FPGA 계산이나 PCIe 링크 정상의 증명이 아닙니다. DC 임계·저항 오차와 리플 예산을 계산했지만 감시 지연·급격한 단락·부하 급변·종료 시 잔류전압·ferrite 뒤 파형은 실물 시험이 필요합니다. [현재 전원 계산](card-power-design.md), [Lattice 전원 조건 §2.14.2/§3.5](https://www.latticesemi.com/view_document?document_id=50461).
 
-## 전기적으로 바꾼 내용
+## 유지한 인터페이스 수정
 
-| 항목 | 이전 문제 | 현재 연결 |
-|---|---|---|
-| A2 전원 기동 | IO PG가 core와 aux를 함께 enable해 core/VCCA가 먼저 기동하는 순서를 보장하지 못함 | `IO_1V8 → PG_IO → CORE_1V1 → PG_CORE → RAW_2V5 → PG_AUX → U8 → PROGRAM_N` |
-| A2 PG 노드 | core/aux PG를 한 노드로 묶어 단계별 enable에 사용할 수 없었음 | U3 PG_CORE와 U5 PG_AUX 분리; R34=100kΩ로 PG_CORE를 IO_1V8에 pull-up |
-| A2 REFCLK | 호스트 출력 종단을 고려하지 않고 카드의 49.9Ω shunt를 기본 실장으로 둠 | R1/R2 기본 DNP; C3/C4 100nF AC coupling 유지, EXTREF 내부 bias 활성화·내부 종단 Hi-Z 필요 |
-| B0 DET_WAKE | 외부 DUT rail의 2.2kΩ pull-up이라 호스트 검출이 DUT 전원에 의존함 | FFC host 5V에서 R2/R4=3.6kΩ, GND로 R14/R15=6.8kΩ인 1% 분압기 |
+R1/R2 REFCLK shunt는 기본 DNP이며 C3/C4 AC coupling은 유지합니다. source-terminated PCIe 호스트를 기준으로 EXTREF bias 활성화·내부 종단 Hi-Z 조건을 요구합니다. 이를 FPGA 설정 코드 구현 완료로 해석하지 않습니다. 데이터 RX 종단과 REFCLK 종단도 구분합니다. [PCI-SIG slide 17](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf), [ECP5 SERDES 지침](https://www.latticesemi.com/view_document?document_id=50463).
 
-A2의 R1/R2는 회로도·PCB의 DNP 속성과 BOM의 실장 상태를 맞췄다. footprint를 남기는 것은 선택 가능한 종단 위치를 확보하기 위해서다. source-terminated PCIe 호스트가 기준이며, 별도 수신단 종단을 요구하는 소스를 연결할 때만 저항 실장과 신호 진폭을 다시 검토한다. [PCI-SIG 설계 지침 slide 17, TI 보관본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf), [TI PCIe clock 지침 §4.1](https://www.ti.com/lit/an/snaa386/snaa386.pdf).
+벤치 DET_WAKE는 host FFC 5 V의 3.6 kΩ/6.8 kΩ 분압으로 외부 DUT 전원과 독립합니다. host 5 V는 이 검출 회로만 공급하며 DUT rail에 연결하지 않습니다. DUT 전원은 전류 제한형 외부 PSU에서 공급하고 passive shunt로 측정합니다. PWR_EN은 감시 신호이며 전원 스위치가 아닙니다. 두 FFC의 고속 경로는 분리되어 있고 케이블을 전원이 꺼진 상태에서 이동합니다. [Raspberry Pi PCIe 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf), [B1 배선·전력 조건](bench-routing.md).
 
-EXTREF의 bias/종단 조건은 하드웨어 인터페이스 요구사항이며 FPGA 설정 코드는 이번에 작성하지 않았다. 데이터 lane의 RX 종단과 REFCLK 종단은 다른 설정이다. [ECP5 SERDES 지침](https://www.latticesemi.com/view_document?document_id=50463), [ECP5 전기 연결 권고](https://www.latticesemi.com/view_document?document_id=20815).
+## 현재 검증과 출력
 
-전원 수정은 core에서 파생되는 VCCA가 auxiliary에서 파생되는 VCCAUXA보다 먼저 기동하도록 하는 방향이다. 실제 rail은 ferrite와 커패시터를 거치므로 enable 연결만으로 FPGA 볼에서의 모든 기동·종료 조건이 검증된 것은 아니다. [ECP5 데이터시트 §3.5, p52](https://www.latticesemi.com/view_document?document_id=50461).
+카드의 배선 수치·최종 DRC는 진행 중인 원본과 [CAM 감사](../review/data/fabrication.json)에서 확인합니다. 벤치의 연결 그래프·차동·귀환·Kelvin·전압강하와 DRC 통과는 [B1 보고서](../hardware/pcie_interface_bench/routing-report.json)에 기록되어 있습니다. 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
 
-벤치의 FFC 1/2번은 이제 NC가 아니며 해당 DET_WAKE 분압기의 위쪽만 공급한다. 5.0V 기준 무부하 nominal 검출 전압은 약 3.27V, 분압기의 출력 저항은 약 2.35kΩ다. 규격은 상시 3.3V에서의 2.2kΩ pull-up도 허용하므로 저항값 2.2kΩ 자체가 오류였던 것은 아니다. 이번 수정은 검출을 외부 DUT rail에 의존시키던 전원 조건을 없애기 위한 것이다. host 5V를 Mini 3.3V·1.5V 또는 CEM 3.3V·12V·3.3Vaux에 연결하지 않았다. DUT 동작 전원은 여전히 전류 제한형 외부 PSU에서 공급한다. 두 FFC의 고속 경로도 서로 분리된 상태다. [Raspberry Pi PCIe 커넥터 규격 §2.1.2, p6](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
-
-## PG와 brownout의 남은 한계
-
-**현재 PG 사슬은 완전한 FPGA brownout 보호가 아니다.** TPS62822의 falling PG 검출 범위는 목표 전압의 90–94%다. 예를 들어 nominal 1.101V core에서는 약 0.991–1.035V가 되어 ECP5 권장 동작 하한 1.045V보다 낮다. rail이 이미 동작 범위를 벗어나도 PG가 high로 남을 수 있다. [TPS62822 Rev C §6.5 전기 특성](https://www.ti.com/lit/ds/symlink/tps62822.pdf), [ECP5 데이터시트 Table 3.2](https://www.latticesemi.com/view_document?document_id=50461).
-
-따라서 PG LED의 점등은 rail 정밀 검증이나 FPGA 연산 정상의 증거가 아니다. TP4는 PG_IO, TP5와 PG LED는 마지막 PG_AUX를 관찰한다. 중간 PG_CORE는 U3 PG·R34·U5 EN 노드에서 확인한다. 모든 rail의 정밀 저전압 검출, shutdown 방전 순서, 입력 제한 시 동작, ferrite 뒤 전압과 reset 유지 시간은 추가 검토·실측해야 한다.
-
-## 현재 검증 결과
-
-| 검사 | 가속카드 A2 | 벤치 B0.1 |
-|---|---|---|
-| 회로도 / 부품 / numbered pad | 9장 / 153개 / 772개 | 5장 / 53개 / 327개 |
-| ERC 오류 / 경고 | 0 / 0 | 0 / 0 |
-| 현재 배치·copper DRC 위반 / 회로도 parity | 0 / 0 | 0 / 0 |
-| 미배선 연결 | **456건** | **124건** |
-| 배선 | track 9선분, via 3개 | track 0개 |
-
-KiCad가 내보낸 넷리스트와 PCB 패드를 대조했다. 벤치는 수정 후 38개 실제 연결 그룹을 기존 B0 넷리스트와 대조해 DET_WAKE의 명시적 수정 외 연결이 유지되는지 별도 비교했다. 두 호스트 경로의 TX/RX·clock 쌍에는 긴 TP 분기가 없고 각 고속 net은 해당 FFC와 소켓의 두 접점만 갖는다. 이 검사는 실제 링크·전력·SI/PI·제조 동작을 입증하지 않는다.
-
-FPGA 소프트웨어는 이번에 수정·실행하지 않았다. 카드 자체 USB-C 전원·프로그래밍 포트는 [추가 검토안](debug-and-usbc.md) 단계이며 상세 CAD에 아직 구현하지 않았다. 전체 PCB 배선과 실물 검증이 남아 있다.
-
-![A2 전원 회로도 검토](previews/a2-power-schematic.png)
-
-![B0.1 Mini PCIe 경로 회로도 검토](previews/interface-bench-mini-schematic.png)
+`scripts/export_review_schematics.py`가 실제 KiCad PDF·페이지 PNG·시트 목록·원본 SHA를 함께 생성합니다. 예전 9장/5장 범위를 수동 복사하는 절차를 사용하지 않습니다. [전체 재생성 절차](review-guide.md#재생성), [기구 M1](bench-mechanical-design.md), [3D 모델 상태](3d-review.md), [Gerber 검토](artwork-review.md).

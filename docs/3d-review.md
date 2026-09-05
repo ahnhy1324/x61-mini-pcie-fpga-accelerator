@@ -1,24 +1,37 @@
-# 3D 모델 및 기구 검토 — A2 / B0.1
+# 3D 모델 및 기구 검토 — A3 / B1
 
-검토일 2026-09-05. 두 보드 모두 실제 부품 형태를 사용하는 KiCad 9.0.7 렌더와 STEP으로 갱신했다. A2 U1은 DigiKey/Ultra Librarian의 **동일 caBGA381 패키지 모델**, 벤치 JC1/JM1은 **해당 부품 번호의 제조사 제공 모델**이다. 현재 조립 렌더에 단순 주황색 외곽 상자는 없다. 미배선 보드의 형상 검토 자료이며 기구 간섭·실물 조립·제작 승인 결과는 아니다.
+검토일 2026-09-05. 현재 설계는 카드 A3와 벤치 B1입니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 binding의 실제 패드 대응과 방향을 검사했습니다. [현재 추가 모델 상태](card-model-sources.md).
+
+배선 중인 카드와 배선을 완료한 벤치의 형상 검토 자료입니다. 실제 산출물은 각각의 원본 PCB SHA에 대응하며 최신 [models.json](../review/data/models.json)과 비교해야 합니다. PCB 모델 검토와 실제 조립 공차·제조 승인 판정은 구분합니다.
 
 ## 실제 산출물과 모델 범위
 
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
-| X61 가속카드 A2 | [앞면](../review/assets/3d/card-top.png), [뒷면](../review/assets/3d/card-bottom.png), [사시도](../review/assets/3d/card-oblique.png) | [card-assembly.step](../review/3d/card-assembly.step) |
-| 인터페이스 벤치 B0.1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
+| X61 가속카드 A3 | [앞면](../review/assets/3d/card-top.png), [뒷면](../review/assets/3d/card-bottom.png), [사시도](../review/assets/3d/card-oblique.png) | [card-assembly.step](../review/3d/card-assembly.step) |
+| 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
-DNP는 렌더와 STEP에서 제외했다. A2 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 모든 reference의 모델 경로, 파일 SHA256, 표시 상태, 회전, offset, scale, 장착면, DNP, source 좌표의 형상 정점 범위와 분류는 [models.json](../review/data/models.json)에 있다.
+DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 모든 reference의 모델 경로, 파일 SHA256, 표시 상태, 회전, offset, scale, 장착면, DNP, source 좌표의 형상 정점 범위와 분류는 [models.json](../review/data/models.json)에 있다.
 
-| 보드 | 풋프린트 | KiCad stock 패키지 | 동일 패키지 라이브러리 | 제조사 모델 | 근사 외곽 사용 | 모델 불필요 | 파일 누락 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| A2 | 153 | 139 | 1 | 0 | 0 | 13 | 0 |
-| B0.1 | 53 | 27 | 0 | 2 | 0 | 24 | 0 |
+모델 분류별 개수는 변동 중이므로 JSON의 현재 reference 목록을 기준으로 읽습니다. A3는 299개 부품과 8개 구리 net-tie, B1은 53개 부품이며 부품 수와 실제 3D 모델 대상 수는 다릅니다.
 
-A2 stock 139개에는 DNP 2개가 포함되어 기본 조립 렌더 대상은 138개다. B0.1은 29개다. 모델 불필요는 A2 J1 카드 에지/금도금 패드, J2 프로그래밍 접점, TP1–TP11 측정 패드와 벤치 TP1–TP18 및 H1–H6 구멍이다. 설치할 나사·스페이서는 아직 모델링하지 않았다.
+| 분류 | 의미 |
+|---|---|
+| `stock` | 해당 KiCad 풋프린트에 대응하는 패키지 모델. 정확한 구매 MPN 공차를 인증하지 않음 |
+| `package_match` | 동일 패키지의 유통사·제3자 모델. 전기 심볼과 실제 품번은 유지 |
+| `vendor` | 해당 부품 구성의 제조사 제공 모델. 도면과 모델의 차이는 별도 기록 |
+| `drawing_derived` | 공식 기계 도면에서 프로젝트가 작성한 패키지 형상. 제조사 제공 CAD와 구분 |
+| 미확보 | 파일 취득·검증·연결이 끝나지 않은 상태. 모델 존재로 집계하지 않음 |
+| 비대상 | 카드 에지, 개방 측정 패드, 나사가 없는 홀처럼 부품 body가 없는 항목 |
+| DNP | footprint는 유지하되 기본 조립 모델에서 제외하는 실장 상태 |
 
-166개 stock 모델의 경로·scale·offset·rotation은 해당 설치 KiCad 풋프린트 라이브러리 설정과 전부 일치하며, 모든 파일이 존재하고 표시 플래그가 켜져 있다. 이는 해당 풋프린트의 패키지 모델이라는 확인이며 구매 MPN의 제조사 인증 CAD라는 뜻은 아니다. stock 설정은 scale 1, offset 0, rotation 0이고 보드 뒷면 장착은 풋프린트 flip을 따른다.
+회전·offset·scale·장착면·표시 플래그와 실제 파일 존재를 검사합니다. 표준 library 경로가 있다는 사실만으로 STEP가 설치되어 있다고 간주하지 않습니다. 구체적인 신규 IC 모델 검증 조건은 [모델 확보 기록](card-model-sources.md)에 있습니다.
+
+## J3 USB-C — Hirose 공식 모델
+
+카드 A3의 J3는 `CX90M-16P` mid-mount USB-C입니다. [Hirose 공식 STEP](https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=3DDrawing_STEP&lang=en&documentid=CX90M-16P_4800513000_3D_STEP)을 실제로 취득했고 원본 파일은 변형하지 않았습니다. scale 1, offset `(0, 2.20, -1.18)` mm, rotation 0으로 footprint 좌표에 맞춥니다.
+
+접점·shell tab의 평면 접촉 영역, locating 형상, PCB cutout과 상하 돌출을 OpenCascade로 대조했습니다. 명목 상면 돌출 1.58 mm, 1.0 mm PCB 하면 아래 돌출 0.385 mm이며 rear notch의 milling radius 검토는 제조 제안과 공급업체 도면을 구분합니다. [원본·변환 검사 JSON](../review/3d/vendor/CX90M-model-check.json), [USB-C 기구·land 설계](usb-c-hardware-design.md). 이 포트는 X61에서 분리한 카드의 외부 시험용입니다.
 
 ## U1 caBGA381 — 동일 패키지 라이브러리
 
@@ -45,17 +58,21 @@ JC1 모델의 최고점 10.0244 mm와 tail 길이 3.302 mm는 [Samtec 도면 Rev
 
 | 대상 | 값 | 해석 |
 |---|---|---|
-| A2 / B0.1 PCB 두께 | 1.0 / 1.6 mm | KiCad stackup 설정 |
+| A3 / B1 PCB 두께 | 1.0 / 1.6 mm | KiCad stackup 설정 |
 | Mini Card 부품 높이 | 앞 2.4 / 뒤 1.35 mm | [Mini Card CEM Rev1.2 그림2-6, TI 게시본](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf) |
 | U1 최대 패키지 | 1.76 mm | 앞 한도에서 단순 차감 0.64 mm. 라이브러리 명목 최고점은 1.755 mm |
 | U6 WSON-ZP 최대 | 0.80 mm | 뒤 한도에서 단순 차감 0.55 mm. [Winbond 패키지 도면](https://download.mikroe.com/documents/datasheets/W25Q32JW%20Datasheet.pdf); stock 모델 명목은 0.75 mm |
-| A2 뒷면 수동부품 | stock 약 0.35–0.8 mm | 구매 부품의 공차 포함 실장 높이 1.35 mm 이하 조건은 별도 확정 필요 |
+| A3 뒷면 수동부품 | stock 약 0.35–0.8 mm | 구매 부품의 공차 포함 실장 높이 1.35 mm 이하 조건은 별도 확정 필요 |
 | JP1/JP2 단자대 | stock 위 13.8 mm, tail 3.5 mm | 보드 뒷면보다 약 1.9 mm 아래로 돌출 |
 | JC1 locating peg | vendor 모델 보드 위면 아래 5.3848 mm | 1.6 mm 보드 뒷면보다 3.7848 mm 아래. 베이스플레이트 간격에 고려하되 실물/도면 차이 확인 필요 |
 
 모델 치수는 명목 형상이며 제조 공차, solder fillet, 납땜 볼 압축, 방열재/방열판 및 실제 실장 높이를 포함한 최대 외형 인증값이 아니다. JSON의 일반 STEP 정점 범위는 곡면 극값과 내부 placement transform을 모두 반영하는 정밀 BRep bounding box가 아니다. U1 볼 좌표 및 JC1 tail 좌표는 별도 기하 해석으로 검증했다. 전체 부품 쌍의 정밀 collision 검사는 수행하지 않았다.
 
-X61 본체·WWAN 슬롯 주변 구조·케이블은 모델링하지 않았다. 벤치에도 Pi5, FFC 길이/굽힘, 삽입된 DUT, M2.5 지지대, M3 나사, 브래킷, 베이스플레이트 및 외부 프로그래머가 없다. 따라서 이 결과는 각 PCB의 부품 모델 검토이며 전체 벤치 조립 검토 완료가 아니다. DUT 삽입 경로, Mini Card를 기울여 넣는 여유, 카드 고정 높이, FFC 방향과 인장 여유는 미확인 상태다.
+X61 본체·WWAN 슬롯 주변 구조·케이블은 모델링하지 않았습니다. A3의 뒷면에는 FT232HQ와 추가 USB·전원 부품이 있으므로 위 수동부품 높이만으로 전체 하면 여유가 확보됐다고 판단하지 않습니다. 추가 IC의 최대 높이는 패키지 도면을 기준으로 검토하며, 패키지 모델의 명목 높이와 최대 높이·납땜 높이를 구분합니다.
+
+벤치 전체는 별도의 [기구 M1](bench-mechanical-design.md)으로 설계했습니다. [MINI 조립](../review/3d/bench-mechanics/assembly-mini-oblique.png), [CEM 조립](../review/3d/bench-mechanics/assembly-cem-oblique.png)은 공식 Pi 5 STEP·실제 KiCad PCB·베이스·지지대·jaw와 명목 spacer를 사용합니다. FFC 경로는 삽입 여유 포함 약 47.02 mm로 계산했고 Pi 고정홀을 실제 모델에서 확인했습니다. [기구 JSON](../review/3d/bench-mechanics/mechanics.json), [베이스 STEP/DXF](bench-mechanical-design.md#부품과-제조-도면).
+
+파란 FFC는 공간 경로 모델이며 반투명 CEM 판은 미선정 DUT의 참고 외형입니다. 이 둘은 물리 조립 STEP에서 제외됩니다. 나사산·와셔·볼트 머리·냉각기·실제 DUT 브래킷은 전체 제조 형상으로 검증되지 않았습니다. Mini 삽입·retention, 원래 CEM 브래킷 체결, FFC 접점 방향·삽입 깊이·굽힘·하중과 공차는 실제 보드·케이블·DUT로 확인합니다.
 
 ## 재현과 보존
 
@@ -65,8 +82,10 @@ X61 본체·WWAN 슬롯 주변 구조·케이블은 모델링하지 않았다. �
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts\audit_3d.py --render --project bench
 ```
 
-첫 명령은 PCB를 바꾸지 않고 모델 설정/기하 대응을 검사하여 JSON을 갱신한다. `--render`는 실제 PNG와 DNP 제외 STEP을 생성하며 `--project`로 한 보드만 지정할 수 있다. 로그는 `review/3d`에 있다. `--apply-models`는 세 reference의 3D 모델 블록만 바꾸며 모델 이외 PCB 토큰 SHA256 동일성을 확인한다. 두 PCB는 SHA가 Git 체크아웃에서도 같도록 LF로 저장했다. [model-only-change-check.json](../review/3d/model-only-change-check.json)에 기준 commit과 비모델 데이터 동일성, 최종 SHA를 기록했다.
+첫 명령은 PCB를 저장하지 않고 모델 설정과 경로·기하 자료를 검사하여 JSON을 갱신합니다. `--render`는 실제 PNG와 DNP 제외 STEP을 출력하며 `--project`로 보드를 선택합니다. `--apply-models`는 설정된 reference의 모델 블록을 수정하는 별도 작업이므로 단순 출력 갱신과 구분합니다.
 
-트랙·비아·패드·net·실크·외곽·풋프린트 위치·전기 MPN을 바꾸지 않았다. A2 재생성기는 같은 `attach_models()`를 호출하여 U1 모델 연결을 유지한다. 추가 모델은 `${KIPRJMOD}/../../review/3d/...`로 저장소 안을 참조한다. `review/3d/models/APPROX_*.step` 두 파일은 초기 치수 참고용 fallback 기록으로만 남겨 두었고 PCB나 조립 STEP에 연결되어 있지 않다. 일반 KiCad 모델 라이브러리는 이미 설치되어 있으며 이 프로젝트를 위해 추가 설치가 필요하지 않다.
+[model-only-change-check.json](../review/3d/model-only-change-check.json)은 과거 모델 교체 당시 비모델 토큰 동일성을 기록한 자료입니다. 이후 A3 배선·회로·부품 추가가 없었다는 증거가 아닙니다. 현재 대응은 각 보고서의 원본 SHA로 확인합니다. 생성기는 공통 모델 binding을 적용하고 추가 모델은 저장소 상대 경로를 사용합니다. `APPROX_*.step` 초기 외곽 파일은 미사용 이력으로 보존하며 실제 채택 모델로 집계하지 않습니다.
+
+일반 KiCad 모델 라이브러리는 설치되어 있습니다. 추가 IC는 유통사 CAD와 공식 도면 기반 패키지 모델을 사용하며, 출처·권리 조건·패드 대응·형상 검증을 별도로 기록했습니다. 카드의 최종 3D 모델 완성 상태는 [모델 목록](../review/data/models.json)을 기준으로 합니다.
 
 원본 STEP/ZIP 및 출처·권리 고지는 [vendor/README.md](../review/3d/vendor/README.md)와 [THIRD_PARTY.md](../THIRD_PARTY.md)에 있다. 제조사 CAD의 명목 형상과 배포처 라이브러리를 구분하며, 다운로드한 원본 STEP은 변형하지 않았다.

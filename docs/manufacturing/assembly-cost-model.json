@@ -1,0 +1,5581 @@
+{
+  "date": "2026-09-05",
+  "status": "PARTIAL_FEE_MODEL_NOT_PCBA_QUOTE",
+  "fee_source": "https://jlcpcb.com/help/article/pcb-assembly-price",
+  "fee_source_updated": "2026-08-20",
+  "usd_krw": 1350.3527792118398,
+  "excluded": [
+    "PCB fabrication",
+    "components",
+    "pre-reflow when applied",
+    "handling when applied",
+    "packaging",
+    "stencil/fixture storage when applied",
+    "custom process approval",
+    "freight",
+    "tax",
+    "payment fees"
+  ],
+  "boards": [
+    {
+      "board": "card",
+      "source": "hardware/x61_accel/x61_accel.kicad_pcb",
+      "sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+      "footprints_total": 307,
+      "pad_objects_total": 1322,
+      "fitted_component_count": 267,
+      "smd_components": 267,
+      "smd_sides": 2,
+      "smt_joints": 1163,
+      "paste_apertures": 1197,
+      "th_components": 1,
+      "manual_joints": 4,
+      "feeder_groups_provisional": 74,
+      "leadless_components_assumed": 14,
+      "leadless_refs_assumed": [
+        "D4",
+        "U1",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U11",
+        "U12",
+        "U13",
+        "U15",
+        "U16",
+        "U20",
+        "U21",
+        "U32"
+      ],
+      "excluded_items": [
+        {
+          "ref": "J1",
+          "reason": "no_SMT_paste_or_PTH_joint",
+          "pads": 54,
+          "exclude_from_bom": false,
+          "exclude_from_pos": false
+        },
+        {
+          "ref": "J2",
+          "reason": "no_SMT_paste_or_PTH_joint",
+          "pads": 6,
+          "exclude_from_bom": false,
+          "exclude_from_pos": false
+        },
+        {
+          "ref": "NT1",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT2",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT3",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT4",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT5",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT6",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT7",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "NT8",
+          "reason": "copper_net_tie",
+          "pads": 2,
+          "exclude_from_bom": true,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "R1",
+          "reason": "DNP",
+          "pads": 2,
+          "exclude_from_bom": false,
+          "exclude_from_pos": false
+        },
+        {
+          "ref": "R2",
+          "reason": "DNP",
+          "pads": 2,
+          "exclude_from_bom": false,
+          "exclude_from_pos": false
+        },
+        {
+          "ref": "TP1",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP2",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP3",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP4",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP5",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP6",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP7",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP8",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP9",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP10",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP11",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP12",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP13",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP14",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP15",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP16",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP17",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP18",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP19",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP30",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP31",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP32",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP33",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP34",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP35",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP36",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP37",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP38",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        }
+      ],
+      "excluded_counts": {
+        "no_SMT_paste_or_PTH_joint": 2,
+        "copper_net_tie": 8,
+        "DNP": 2,
+        "testpoint_or_mounting_hole": 28
+      },
+      "feeder_groups": [
+        {
+          "identity": "0",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R3"
+          ]
+        },
+        {
+          "identity": "0R",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R44",
+            "R45"
+          ]
+        },
+        {
+          "identity": "1.2n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C6",
+            "C10",
+            "C15"
+          ]
+        },
+        {
+          "identity": "100R 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R43"
+          ]
+        },
+        {
+          "identity": "100k",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R5",
+            "R8",
+            "R14",
+            "R34"
+          ]
+        },
+        {
+          "identity": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R117",
+            "R118",
+            "R119",
+            "R120",
+            "R121",
+            "R122",
+            "R132",
+            "R133",
+            "R135",
+            "R136"
+          ]
+        },
+        {
+          "identity": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C21",
+            "C22",
+            "C35",
+            "C36",
+            "C37",
+            "C38",
+            "C39",
+            "C40",
+            "C41",
+            "C42",
+            "C43",
+            "C44",
+            "C45",
+            "C46",
+            "C47",
+            "C48",
+            "C49",
+            "C50",
+            "C51",
+            "C52",
+            "C53",
+            "C54",
+            "C55",
+            "C56",
+            "C57",
+            "C58",
+            "C59",
+            "C60",
+            "C61",
+            "C62",
+            "C63",
+            "C64",
+            "C65",
+            "C66",
+            "C67",
+            "C68",
+            "C69",
+            "C70",
+            "C71",
+            "C72",
+            "C73",
+            "C74",
+            "C75",
+            "C76",
+            "C77",
+            "C78",
+            "C79",
+            "C80",
+            "C81",
+            "C82",
+            "C83",
+            "C84",
+            "C85",
+            "C92",
+            "C95",
+            "C97",
+            "C98",
+            "C99",
+            "C100",
+            "C101",
+            "C102",
+            "C103",
+            "C104",
+            "C105",
+            "C109",
+            "C110",
+            "C111",
+            "C112",
+            "C113",
+            "C114",
+            "C115",
+            "C130",
+            "C131",
+            "C148",
+            "C149",
+            "C150",
+            "C151"
+          ]
+        },
+        {
+          "identity": "10k",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R15",
+            "R20"
+          ]
+        },
+        {
+          "identity": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R7",
+            "R10",
+            "R12",
+            "R101",
+            "R103",
+            "R105",
+            "R107",
+            "R109",
+            "R111",
+            "R113",
+            "R115"
+          ]
+        },
+        {
+          "identity": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R41",
+            "R42",
+            "R47",
+            "R49",
+            "R50",
+            "R51",
+            "R52",
+            "R55",
+            "R60",
+            "R61",
+            "R137"
+          ]
+        },
+        {
+          "identity": "10n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C106"
+          ]
+        },
+        {
+          "identity": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C20",
+            "C23",
+            "C24",
+            "C25",
+            "C26",
+            "C27",
+            "C34"
+          ]
+        },
+        {
+          "identity": "12k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R46"
+          ]
+        },
+        {
+          "identity": "12p 50V C0G 1%",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C107",
+            "C108"
+          ]
+        },
+        {
+          "identity": "150k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R134"
+          ]
+        },
+        {
+          "identity": "16.7k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R102",
+            "R104",
+            "R108",
+            "R110"
+          ]
+        },
+        {
+          "identity": "1k",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R24"
+          ]
+        },
+        {
+          "identity": "1k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R31",
+            "R32",
+            "R33"
+          ]
+        },
+        {
+          "identity": "1n 50V C0G",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C93"
+          ]
+        },
+        {
+          "identity": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C140",
+            "C141",
+            "C142",
+            "C143",
+            "C144",
+            "C145",
+            "C146"
+          ]
+        },
+        {
+          "identity": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C19",
+            "C28",
+            "C29",
+            "C30",
+            "C31",
+            "C32",
+            "C33",
+            "C136"
+          ]
+        },
+        {
+          "identity": "20.8k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R6"
+          ]
+        },
+        {
+          "identity": "2k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R48"
+          ]
+        },
+        {
+          "identity": "30.1k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R13",
+            "R131"
+          ]
+        },
+        {
+          "identity": "32.8k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R11"
+          ]
+        },
+        {
+          "identity": "33",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R16"
+          ]
+        },
+        {
+          "identity": "33.6k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R100"
+          ]
+        },
+        {
+          "identity": "33R 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R56",
+            "R57",
+            "R58",
+            "R59"
+          ]
+        },
+        {
+          "identity": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R4",
+            "R17",
+            "R18",
+            "R19",
+            "R21",
+            "R22",
+            "R23",
+            "R25",
+            "R26",
+            "R27",
+            "R28",
+            "R29",
+            "R30"
+          ]
+        },
+        {
+          "identity": "4.7k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R53",
+            "R54",
+            "R62",
+            "R130"
+          ]
+        },
+        {
+          "identity": "50.5k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R106",
+            "R112"
+          ]
+        },
+        {
+          "identity": "60.4k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R114"
+          ]
+        },
+        {
+          "identity": "8.87k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R9"
+          ]
+        },
+        {
+          "identity": "887k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R40"
+          ]
+        },
+        {
+          "identity": "91k 1%",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R116"
+          ]
+        },
+        {
+          "identity": "93LC56BT-I_OT",
+          "fp": "SOT-23-6",
+          "refs": [
+            "U14"
+          ]
+        },
+        {
+          "identity": "ABM8N-12.0000MHZ-8-B1U-T3",
+          "fp": "Crystal_ABM8N_3225_USB",
+          "refs": [
+            "Y1"
+          ]
+        },
+        {
+          "identity": "APT1608LSECK/J3-PRV",
+          "fp": "LED_Kingbright_APT1608LSECK_J3-PRV",
+          "refs": [
+            "D1",
+            "D2",
+            "D3"
+          ]
+        },
+        {
+          "identity": "BLM15AG601SN1D",
+          "fp": "L_0402_1005Metric",
+          "refs": [
+            "FB20",
+            "FB21"
+          ]
+        },
+        {
+          "identity": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "refs": [
+            "FB1",
+            "FB2",
+            "FB3",
+            "FB4",
+            "FB5"
+          ]
+        },
+        {
+          "identity": "C0603C123F3GACTU",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C147"
+          ]
+        },
+        {
+          "identity": "C1608X7R1A225K080AC",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C90",
+            "C91",
+            "C134",
+            "C135"
+          ]
+        },
+        {
+          "identity": "C1608X7R1C105K080AC",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C14"
+          ]
+        },
+        {
+          "identity": "CL10A226MPCNUBE",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C7",
+            "C8",
+            "C9",
+            "C11",
+            "C12",
+            "C13",
+            "C16",
+            "C17",
+            "C18"
+          ]
+        },
+        {
+          "identity": "CL10A475KP8NNNC",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C96"
+          ]
+        },
+        {
+          "identity": "CL21A226MOCLRNC",
+          "fp": "C_0805_2012Metric",
+          "refs": [
+            "C132",
+            "C133",
+            "C137",
+            "C138",
+            "C139"
+          ]
+        },
+        {
+          "identity": "CL21A475KOCLRNC",
+          "fp": "C_0805_2012Metric",
+          "refs": [
+            "C94"
+          ]
+        },
+        {
+          "identity": "CX90M-16P",
+          "fp": "USB_C_Hirose_CX90M-16P",
+          "refs": [
+            "J3"
+          ]
+        },
+        {
+          "identity": "DFE201610P-2R2M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "refs": [
+            "L4"
+          ]
+        },
+        {
+          "identity": "DFE201610P-R47M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "refs": [
+            "L1",
+            "L2",
+            "L3"
+          ]
+        },
+        {
+          "identity": "FT232HQ",
+          "fp": "QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm",
+          "refs": [
+            "U11"
+          ]
+        },
+        {
+          "identity": "GRT1555C1H131FA02D",
+          "fp": "C_0402_1005Metric",
+          "refs": [
+            "C152"
+          ]
+        },
+        {
+          "identity": "LFE5UM-25F-8BG381C",
+          "fp": "Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
+          "refs": [
+            "U1"
+          ]
+        },
+        {
+          "identity": "SN74AXC4T774RSVR",
+          "fp": "UQFN-16_1.8x2.6mm_P0.4mm",
+          "refs": [
+            "U15"
+          ]
+        },
+        {
+          "identity": "SN74HCS08PWR",
+          "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+          "refs": [
+            "U22"
+          ]
+        },
+        {
+          "identity": "SN74LVC1G07DCKR",
+          "fp": "SOT-353_SC-70-5",
+          "refs": [
+            "U7",
+            "U41"
+          ]
+        },
+        {
+          "identity": "SN74LVC1G97DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "refs": [
+            "U17",
+            "U19"
+          ]
+        },
+        {
+          "identity": "SN74LVC1G98DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "refs": [
+            "U18",
+            "U30"
+          ]
+        },
+        {
+          "identity": "SN74LVC2G06DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "refs": [
+            "U9"
+          ]
+        },
+        {
+          "identity": "SN74LVC2G17DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "refs": [
+            "U10"
+          ]
+        },
+        {
+          "identity": "TMP302ADRLR",
+          "fp": "Texas_TMP302_DRL0006A_SOT563",
+          "refs": [
+            "U42"
+          ]
+        },
+        {
+          "identity": "TMUX1574RSVR",
+          "fp": "UQFN-16_1.8x2.6mm_P0.4mm",
+          "refs": [
+            "U16"
+          ]
+        },
+        {
+          "identity": "TPD1E10B06DYAR",
+          "fp": "D_SOD-523",
+          "refs": [
+            "D5"
+          ]
+        },
+        {
+          "identity": "TPD4E05U06DQAR",
+          "fp": "USON-10_2.5x1.0mm_P0.5mm",
+          "refs": [
+            "D4"
+          ]
+        },
+        {
+          "identity": "TPS2116DRLR",
+          "fp": "SOT-583-8",
+          "refs": [
+            "U33"
+          ]
+        },
+        {
+          "identity": "TPS22918DBVR",
+          "fp": "SOT-23-6",
+          "refs": [
+            "U40"
+          ]
+        },
+        {
+          "identity": "TPS2553DBVR",
+          "fp": "SOT-23-6",
+          "refs": [
+            "U2",
+            "U31"
+          ]
+        },
+        {
+          "identity": "TPS3808G18DBVR",
+          "fp": "SOT-23-6",
+          "refs": [
+            "U8"
+          ]
+        },
+        {
+          "identity": "TPS386000RGPR",
+          "fp": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
+          "refs": [
+            "U20",
+            "U21"
+          ]
+        },
+        {
+          "identity": "TPS62162DSGR",
+          "fp": "WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+          "refs": [
+            "U32"
+          ]
+        },
+        {
+          "identity": "TPS62825ADMQ",
+          "fp": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
+          "refs": [
+            "U3",
+            "U4",
+            "U5"
+          ]
+        },
+        {
+          "identity": "TPS7A2033PDQNR",
+          "fp": "Texas_X2SON-4_1x1mm_P0.65mm",
+          "refs": [
+            "U13"
+          ]
+        },
+        {
+          "identity": "TUSB320LAIRWBR",
+          "fp": "Texas_X2QFN-12_1.6x1.6mm_P0.4mm",
+          "refs": [
+            "U12"
+          ]
+        },
+        {
+          "identity": "W25Q32JWZPIQ",
+          "fp": "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
+          "refs": [
+            "U6"
+          ]
+        }
+      ],
+      "smts": [
+        {
+          "ref": "C1",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C2",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C3",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C4",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C5",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C6",
+          "mpn": "1.2n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1.2n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C7",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C8",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C9",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C10",
+          "mpn": "1.2n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1.2n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C11",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C12",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C13",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C14",
+          "mpn": "C1608X7R1C105K080AC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C1608X7R1C105K080AC",
+          "value": "1u 16V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C15",
+          "mpn": "1.2n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1.2n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C16",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C17",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C18",
+          "mpn": "CL10A226MPCNUBE",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A226MPCNUBE",
+          "value": "22u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C19",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C20",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C21",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C22",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C23",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C24",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C25",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C26",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C27",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C28",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C29",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C30",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C31",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C32",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C33",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C34",
+          "mpn": "10u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C35",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C36",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C37",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C38",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C39",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C40",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C41",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C42",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C43",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C44",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C45",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C46",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C47",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C48",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C49",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C50",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C51",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C52",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C53",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C54",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C55",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C56",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C57",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C58",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C59",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C60",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C61",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C62",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C63",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C64",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C65",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C66",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C67",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C68",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C69",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C70",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C71",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C72",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C73",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C74",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C75",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C76",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C77",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C78",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C79",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C80",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C81",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C82",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C83",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C84",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C85",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C90",
+          "mpn": "C1608X7R1A225K080AC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C1608X7R1A225K080AC",
+          "value": "2.2u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C91",
+          "mpn": "C1608X7R1A225K080AC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C1608X7R1A225K080AC",
+          "value": "2.2u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C92",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C93",
+          "mpn": "1n 50V C0G",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n 50V C0G",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C94",
+          "mpn": "CL21A475KOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A475KOCLRNC",
+          "value": "4.7u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C95",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C96",
+          "mpn": "CL10A475KP8NNNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL10A475KP8NNNC",
+          "value": "4.7u 10V X5R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C97",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C98",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C99",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C100",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C101",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C102",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C103",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C104",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C105",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C106",
+          "mpn": "10n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C107",
+          "mpn": "12p 50V C0G 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "12p 50V C0G 1%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C108",
+          "mpn": "12p 50V C0G 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "12p 50V C0G 1%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C109",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C110",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C111",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C112",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C113",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C114",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C115",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C130",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C131",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C132",
+          "mpn": "CL21A226MOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A226MOCLRNC",
+          "value": "22u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C133",
+          "mpn": "CL21A226MOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A226MOCLRNC",
+          "value": "22u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C134",
+          "mpn": "C1608X7R1A225K080AC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C1608X7R1A225K080AC",
+          "value": "2.2u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C135",
+          "mpn": "C1608X7R1A225K080AC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C1608X7R1A225K080AC",
+          "value": "2.2u 10V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C136",
+          "mpn": "1u 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1u 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C137",
+          "mpn": "CL21A226MOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A226MOCLRNC",
+          "value": "22u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C138",
+          "mpn": "CL21A226MOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A226MOCLRNC",
+          "value": "22u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C139",
+          "mpn": "CL21A226MOCLRNC",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "CL21A226MOCLRNC",
+          "value": "22u 16V X5R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C140",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C141",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C142",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C143",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C144",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C145",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C146",
+          "mpn": "1n C0G 5%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1n C0G 5%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C147",
+          "mpn": "C0603C123F3GACTU",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C0603C123F3GACTU",
+          "value": "12n 25V C0G 1%",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C148",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C149",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C150",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C151",
+          "mpn": "100n 10V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100n 10V X7R",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "C152",
+          "mpn": "GRT1555C1H131FA02D",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "GRT1555C1H131FA02D",
+          "value": "130p 50V C0G 1%",
+          "fp": "C_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "D1",
+          "mpn": "APT1608LSECK/J3-PRV",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "APT1608LSECK/J3-PRV",
+          "value": "APT1608LSECK/J3-PRV",
+          "fp": "LED_Kingbright_APT1608LSECK_J3-PRV",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "D2",
+          "mpn": "APT1608LSECK/J3-PRV",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "APT1608LSECK/J3-PRV",
+          "value": "APT1608LSECK/J3-PRV",
+          "fp": "LED_Kingbright_APT1608LSECK_J3-PRV",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "D3",
+          "mpn": "APT1608LSECK/J3-PRV",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "APT1608LSECK/J3-PRV",
+          "value": "APT1608LSECK/J3-PRV",
+          "fp": "LED_Kingbright_APT1608LSECK_J3-PRV",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "D4",
+          "mpn": "TPD4E05U06DQAR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPD4E05U06DQAR",
+          "fp": "USON-10_2.5x1.0mm_P0.5mm",
+          "shape_joints": 10,
+          "paste_apertures": 10,
+          "side": "B"
+        },
+        {
+          "ref": "D5",
+          "mpn": "TPD1E10B06DYAR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPD1E10B06DYAR",
+          "fp": "D_SOD-523",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "FB1",
+          "mpn": "BLM18SG121TN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB2",
+          "mpn": "BLM18SG121TN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB3",
+          "mpn": "BLM18SG121TN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB4",
+          "mpn": "BLM18SG121TN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB5",
+          "mpn": "BLM18SG121TN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM18SG121TN1D",
+          "fp": "L_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB20",
+          "mpn": "BLM15AG601SN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM15AG601SN1D",
+          "fp": "L_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "FB21",
+          "mpn": "BLM15AG601SN1D",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "BLM15AG601SN1D",
+          "fp": "L_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "J3",
+          "mpn": "CX90M-16P",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "CX90M-16P",
+          "fp": "USB_C_Hirose_CX90M-16P",
+          "shape_joints": 18,
+          "paste_apertures": 18,
+          "side": "F"
+        },
+        {
+          "ref": "L1",
+          "mpn": "DFE201610P-R47M=P2",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "DFE201610P-R47M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "L2",
+          "mpn": "DFE201610P-R47M=P2",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "DFE201610P-R47M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "L3",
+          "mpn": "DFE201610P-R47M=P2",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "DFE201610P-R47M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "L4",
+          "mpn": "DFE201610P-2R2M=P2",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "DFE201610P-2R2M=P2",
+          "fp": "L_Murata_DFE201610P",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R3",
+          "mpn": "0",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R4",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R5",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R6",
+          "mpn": "20.8k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "20.8k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R7",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R8",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R9",
+          "mpn": "8.87k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "8.87k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R10",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R11",
+          "mpn": "32.8k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "32.8k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R12",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R13",
+          "mpn": "30.1k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "30.1k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R14",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R15",
+          "mpn": "10k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R16",
+          "mpn": "33",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R17",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R18",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R19",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R20",
+          "mpn": "10k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R21",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R22",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R23",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R24",
+          "mpn": "1k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R25",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R26",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R27",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R28",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R29",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R30",
+          "mpn": "4.7k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R31",
+          "mpn": "1k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R32",
+          "mpn": "1k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R33",
+          "mpn": "1k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "1k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R34",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R40",
+          "mpn": "887k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "887k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R41",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R42",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R43",
+          "mpn": "100R 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100R 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R44",
+          "mpn": "0R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0R",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R45",
+          "mpn": "0R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0R",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R46",
+          "mpn": "12k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "12k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R47",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R48",
+          "mpn": "2k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "2k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R49",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R50",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R51",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R52",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R53",
+          "mpn": "4.7k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R54",
+          "mpn": "4.7k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R55",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R56",
+          "mpn": "33R 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33R 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R57",
+          "mpn": "33R 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33R 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R58",
+          "mpn": "33R 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33R 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R59",
+          "mpn": "33R 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33R 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R60",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R61",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R62",
+          "mpn": "4.7k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R100",
+          "mpn": "33.6k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "33.6k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R101",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R102",
+          "mpn": "16.7k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "16.7k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R103",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R104",
+          "mpn": "16.7k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "16.7k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R105",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R106",
+          "mpn": "50.5k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "50.5k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R107",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R108",
+          "mpn": "16.7k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "16.7k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R109",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R110",
+          "mpn": "16.7k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "16.7k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R111",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R112",
+          "mpn": "50.5k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "50.5k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R113",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R114",
+          "mpn": "60.4k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "60.4k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R115",
+          "mpn": "10k 0.1% 25ppm",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 0.1% 25ppm",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R116",
+          "mpn": "91k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "91k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R117",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R118",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R119",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R120",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R121",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R122",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R130",
+          "mpn": "4.7k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "4.7k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R131",
+          "mpn": "30.1k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "30.1k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R132",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R133",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R134",
+          "mpn": "150k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "150k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R135",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R136",
+          "mpn": "100k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "R137",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0402_1005Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "B"
+        },
+        {
+          "ref": "U1",
+          "mpn": "LFE5UM-25F-8BG381C",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "LFE5UM-25F-8BG381C",
+          "fp": "Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
+          "shape_joints": 381,
+          "paste_apertures": 381,
+          "side": "F"
+        },
+        {
+          "ref": "U2",
+          "mpn": "TPS2553DBVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS2553DBVR",
+          "fp": "SOT-23-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U3",
+          "mpn": "TPS62825ADMQ",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS62825ADMQ",
+          "fp": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U4",
+          "mpn": "TPS62825ADMQ",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS62825ADMQ",
+          "fp": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U5",
+          "mpn": "TPS62825ADMQ",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS62825ADMQ",
+          "fp": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U6",
+          "mpn": "W25Q32JWZPIQ",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "W25Q32JWZPIQ",
+          "fp": "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm",
+          "shape_joints": 9,
+          "paste_apertures": 12,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "U7",
+          "mpn": "SN74LVC1G07DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G07DCKR",
+          "fp": "SOT-353_SC-70-5",
+          "shape_joints": 5,
+          "paste_apertures": 5,
+          "side": "F"
+        },
+        {
+          "ref": "U8",
+          "mpn": "TPS3808G18DBVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS3808G18DBVR",
+          "fp": "SOT-23-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U9",
+          "mpn": "SN74LVC2G06DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC2G06DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U10",
+          "mpn": "SN74LVC2G17DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC2G17DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U11",
+          "mpn": "FT232HQ",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "FT232HQ",
+          "fp": "QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm",
+          "shape_joints": 49,
+          "paste_apertures": 73,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "9"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "10"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "11"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "12"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "13"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "14"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "15"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "16"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "17"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "18"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "19"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "20"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "21"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "22"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "23"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "24"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "25"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "26"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "27"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "28"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "29"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "30"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "31"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "32"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "33"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "34"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "35"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "36"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "37"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "38"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "39"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "40"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "41"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "42"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "43"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "44"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "45"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "46"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "47"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "48"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "49"
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "U12",
+          "mpn": "TUSB320LAIRWBR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TUSB320LAIRWBR",
+          "fp": "Texas_X2QFN-12_1.6x1.6mm_P0.4mm",
+          "shape_joints": 12,
+          "paste_apertures": 12,
+          "side": "B"
+        },
+        {
+          "ref": "U13",
+          "mpn": "TPS7A2033PDQNR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS7A2033PDQNR",
+          "fp": "Texas_X2SON-4_1x1mm_P0.65mm",
+          "shape_joints": 5,
+          "paste_apertures": 5,
+          "side": "F"
+        },
+        {
+          "ref": "U14",
+          "mpn": "93LC56BT-I_OT",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "93LC56BT-I_OT",
+          "fp": "SOT-23-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U15",
+          "mpn": "SN74AXC4T774RSVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74AXC4T774RSVR",
+          "fp": "UQFN-16_1.8x2.6mm_P0.4mm",
+          "shape_joints": 16,
+          "paste_apertures": 16,
+          "side": "B"
+        },
+        {
+          "ref": "U16",
+          "mpn": "TMUX1574RSVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TMUX1574RSVR",
+          "fp": "UQFN-16_1.8x2.6mm_P0.4mm",
+          "shape_joints": 16,
+          "paste_apertures": 16,
+          "side": "B"
+        },
+        {
+          "ref": "U17",
+          "mpn": "SN74LVC1G97DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G97DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U18",
+          "mpn": "SN74LVC1G98DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G98DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U19",
+          "mpn": "SN74LVC1G97DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G97DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U20",
+          "mpn": "TPS386000RGPR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS386000RGPR",
+          "fp": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
+          "shape_joints": 21,
+          "paste_apertures": 24,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "9"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "10"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "11"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "12"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "13"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "14"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "15"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "16"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "17"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "18"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "19"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "20"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "U21",
+          "mpn": "TPS386000RGPR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS386000RGPR",
+          "fp": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
+          "shape_joints": 21,
+          "paste_apertures": 24,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "9"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "10"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "11"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "12"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "13"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "14"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "15"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "16"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "17"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "18"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "19"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "20"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "U22",
+          "mpn": "SN74HCS08PWR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74HCS08PWR",
+          "fp": "TSSOP-14_4.4x5mm_P0.65mm",
+          "shape_joints": 14,
+          "paste_apertures": 14,
+          "side": "B"
+        },
+        {
+          "ref": "U30",
+          "mpn": "SN74LVC1G98DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G98DCKR",
+          "fp": "SOT-363_SC-70-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "F"
+        },
+        {
+          "ref": "U31",
+          "mpn": "TPS2553DBVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS2553DBVR",
+          "fp": "SOT-23-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U32",
+          "mpn": "TPS62162DSGR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS62162DSGR",
+          "fp": "WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm",
+          "shape_joints": 9,
+          "paste_apertures": 10,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "9"
+              ]
+            }
+          ]
+        },
+        {
+          "ref": "U33",
+          "mpn": "TPS2116DRLR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS2116DRLR",
+          "fp": "SOT-583-8",
+          "shape_joints": 8,
+          "paste_apertures": 8,
+          "side": "B"
+        },
+        {
+          "ref": "U40",
+          "mpn": "TPS22918DBVR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TPS22918DBVR",
+          "fp": "SOT-23-6",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "U41",
+          "mpn": "SN74LVC1G07DCKR",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "SN74LVC1G07DCKR",
+          "fp": "SOT-353_SC-70-5",
+          "shape_joints": 5,
+          "paste_apertures": 5,
+          "side": "B"
+        },
+        {
+          "ref": "U42",
+          "mpn": "TMP302ADRLR",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "TMP302ADRLR",
+          "value": "TMP302ADRLR",
+          "fp": "Texas_TMP302_DRL0006A_SOT563",
+          "shape_joints": 6,
+          "paste_apertures": 6,
+          "side": "B"
+        },
+        {
+          "ref": "Y1",
+          "mpn": "ABM8N-12.0000MHZ-8-B1U-T3",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "ABM8N-12.0000MHZ-8-B1U-T3",
+          "fp": "Crystal_ABM8N_3225_USB",
+          "shape_joints": 4,
+          "paste_apertures": 4,
+          "side": "B"
+        }
+      ],
+      "through_hole": [
+        {
+          "ref": "J3",
+          "joints": 4,
+          "pin_numbers": [
+            "SH",
+            "SH",
+            "SH",
+            "SH"
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "quantity": 5,
+          "setup": 51.12,
+          "stencil": 16.42,
+          "feeder": 113.22,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 9.304,
+          "manual": 0.328,
+          "xray": 34.3,
+          "minimum_smt_surcharge_assumed": 0,
+          "partial_cost_usd": 245.14,
+          "partial_cost_krw": 331025
+        },
+        {
+          "quantity": 10,
+          "setup": 51.12,
+          "stencil": 16.42,
+          "feeder": 113.22,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 18.608,
+          "manual": 0.656,
+          "xray": 68.6,
+          "minimum_smt_surcharge_assumed": 0,
+          "partial_cost_usd": 289.07,
+          "partial_cost_krw": 390346
+        },
+        {
+          "quantity": 20,
+          "setup": 51.12,
+          "stencil": 16.42,
+          "feeder": 113.22,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 37.216,
+          "manual": 1.312,
+          "xray": 92.4,
+          "minimum_smt_surcharge_assumed": 0,
+          "partial_cost_usd": 332.14,
+          "partial_cost_krw": 448506
+        }
+      ]
+    },
+    {
+      "board": "bench",
+      "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
+      "sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
+      "footprints_total": 53,
+      "pad_objects_total": 337,
+      "fitted_component_count": 29,
+      "smd_components": 25,
+      "smd_sides": 1,
+      "smt_joints": 134,
+      "paste_apertures": 134,
+      "th_components": 4,
+      "manual_joints": 175,
+      "feeder_groups_provisional": 11,
+      "leadless_components_assumed": 0,
+      "leadless_refs_assumed": [],
+      "excluded_items": [
+        {
+          "ref": "H1",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "H2",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "H3",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "H4",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "H5",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "H6",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP1",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP2",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP3",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP4",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP5",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP6",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP7",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP8",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP9",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP10",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP11",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP12",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP13",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP14",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP15",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP16",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP17",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        },
+        {
+          "ref": "TP18",
+          "reason": "testpoint_or_mounting_hole",
+          "pads": 1,
+          "exclude_from_bom": false,
+          "exclude_from_pos": true
+        }
+      ],
+      "excluded_counts": {
+        "testpoint_or_mounting_hole": 24
+      },
+      "feeder_groups": [
+        {
+          "identity": "0",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R5"
+          ]
+        },
+        {
+          "identity": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "refs": [
+            "R7",
+            "R8",
+            "R9",
+            "R10",
+            "R11"
+          ]
+        },
+        {
+          "identity": "100k",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R1",
+            "R3"
+          ]
+        },
+        {
+          "identity": "10k",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R6"
+          ]
+        },
+        {
+          "identity": "2.2k",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R12",
+            "R13"
+          ]
+        },
+        {
+          "identity": "3.6k 1%",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R2",
+            "R4"
+          ]
+        },
+        {
+          "identity": "3V3_PRESENT_RED",
+          "fp": "LED_0603_1608Metric",
+          "refs": [
+            "D1",
+            "D2"
+          ]
+        },
+        {
+          "identity": "6.8k 1%",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R14",
+            "R15"
+          ]
+        },
+        {
+          "identity": "C2012X7R1H105K125AB",
+          "fp": "C_0805_2012Metric",
+          "refs": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        },
+        {
+          "identity": "Pi5_PCIe_FFC_16",
+          "fp": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+          "refs": [
+            "JH1",
+            "JH2"
+          ]
+        },
+        {
+          "identity": "TE_2041262-1",
+          "fp": "MiniPCIe_TE_2041262_1_H6_8",
+          "refs": [
+            "JM1"
+          ]
+        }
+      ],
+      "smts": [
+        {
+          "ref": "C1",
+          "mpn": "C2012X7R1H105K125AB",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C2012X7R1H105K125AB",
+          "value": "1u 50V X7R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C2",
+          "mpn": "C2012X7R1H105K125AB",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C2012X7R1H105K125AB",
+          "value": "1u 50V X7R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C3",
+          "mpn": "C2012X7R1H105K125AB",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C2012X7R1H105K125AB",
+          "value": "1u 50V X7R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C4",
+          "mpn": "C2012X7R1H105K125AB",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C2012X7R1H105K125AB",
+          "value": "1u 50V X7R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C5",
+          "mpn": "C2012X7R1H105K125AB",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "C2012X7R1H105K125AB",
+          "value": "1u 50V X7R",
+          "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "D1",
+          "mpn": "3V3_PRESENT_RED",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "3V3_PRESENT_RED",
+          "fp": "LED_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "D2",
+          "mpn": "3V3_PRESENT_RED",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "3V3_PRESENT_RED",
+          "fp": "LED_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "JH1",
+          "mpn": "Pi5_PCIe_FFC_16",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "Pi5_PCIe_FFC_16",
+          "fp": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+          "shape_joints": 18,
+          "paste_apertures": 18,
+          "side": "F"
+        },
+        {
+          "ref": "JH2",
+          "mpn": "Pi5_PCIe_FFC_16",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "Pi5_PCIe_FFC_16",
+          "fp": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal",
+          "shape_joints": 18,
+          "paste_apertures": 18,
+          "side": "F"
+        },
+        {
+          "ref": "JM1",
+          "mpn": "TE_2041262-1",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "TE_2041262-1",
+          "fp": "MiniPCIe_TE_2041262_1_H6_8",
+          "shape_joints": 54,
+          "paste_apertures": 54,
+          "side": "F"
+        },
+        {
+          "ref": "R1",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R2",
+          "mpn": "3.6k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "3.6k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R3",
+          "mpn": "100k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100k",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R4",
+          "mpn": "3.6k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "3.6k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R5",
+          "mpn": "0",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R6",
+          "mpn": "10k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R7",
+          "mpn": "0.01 1% 1W",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R8",
+          "mpn": "0.01 1% 1W",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R9",
+          "mpn": "0.01 1% 1W",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R10",
+          "mpn": "0.01 1% 1W",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R11",
+          "mpn": "0.01 1% 1W",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "0.01 1% 1W",
+          "fp": "R_Vishay_WSLP1206_10mOhm",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R12",
+          "mpn": "2.2k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "2.2k",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R13",
+          "mpn": "2.2k",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "2.2k",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R14",
+          "mpn": "6.8k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "6.8k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R15",
+          "mpn": "6.8k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "6.8k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        }
+      ],
+      "through_hole": [
+        {
+          "ref": "JC1",
+          "joints": 164,
+          "pin_numbers": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8",
+            "A9",
+            "A10",
+            "A11",
+            "A12",
+            "A13",
+            "A14",
+            "A15",
+            "A16",
+            "A17",
+            "A18",
+            "A19",
+            "A20",
+            "A21",
+            "A22",
+            "A23",
+            "A24",
+            "A25",
+            "A26",
+            "A27",
+            "A28",
+            "A29",
+            "A30",
+            "A31",
+            "A32",
+            "A33",
+            "A34",
+            "A35",
+            "A36",
+            "A37",
+            "A38",
+            "A39",
+            "A40",
+            "A41",
+            "A42",
+            "A43",
+            "A44",
+            "A45",
+            "A46",
+            "A47",
+            "A48",
+            "A49",
+            "A50",
+            "A51",
+            "A52",
+            "A53",
+            "A54",
+            "A55",
+            "A56",
+            "A57",
+            "A58",
+            "A59",
+            "A60",
+            "A61",
+            "A62",
+            "A63",
+            "A64",
+            "A65",
+            "A66",
+            "A67",
+            "A68",
+            "A69",
+            "A70",
+            "A71",
+            "A72",
+            "A73",
+            "A74",
+            "A75",
+            "A76",
+            "A77",
+            "A78",
+            "A79",
+            "A80",
+            "A81",
+            "A82",
+            "B1",
+            "B2",
+            "B3",
+            "B4",
+            "B5",
+            "B6",
+            "B7",
+            "B8",
+            "B9",
+            "B10",
+            "B11",
+            "B12",
+            "B13",
+            "B14",
+            "B15",
+            "B16",
+            "B17",
+            "B18",
+            "B19",
+            "B20",
+            "B21",
+            "B22",
+            "B23",
+            "B24",
+            "B25",
+            "B26",
+            "B27",
+            "B28",
+            "B29",
+            "B30",
+            "B31",
+            "B32",
+            "B33",
+            "B34",
+            "B35",
+            "B36",
+            "B37",
+            "B38",
+            "B39",
+            "B40",
+            "B41",
+            "B42",
+            "B43",
+            "B44",
+            "B45",
+            "B46",
+            "B47",
+            "B48",
+            "B49",
+            "B50",
+            "B51",
+            "B52",
+            "B53",
+            "B54",
+            "B55",
+            "B56",
+            "B57",
+            "B58",
+            "B59",
+            "B60",
+            "B61",
+            "B62",
+            "B63",
+            "B64",
+            "B65",
+            "B66",
+            "B67",
+            "B68",
+            "B69",
+            "B70",
+            "B71",
+            "B72",
+            "B73",
+            "B74",
+            "B75",
+            "B76",
+            "B77",
+            "B78",
+            "B79",
+            "B80",
+            "B81",
+            "B82"
+          ]
+        },
+        {
+          "ref": "JP1",
+          "joints": 3,
+          "pin_numbers": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "ref": "JP2",
+          "joints": 4,
+          "pin_numbers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "ref": "JU1",
+          "joints": 4,
+          "pin_numbers": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ],
+      "scenarios": [
+        {
+          "quantity": 5,
+          "setup": 25.56,
+          "stencil": 8.21,
+          "feeder": 16.83,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 1.072,
+          "manual": 14.35,
+          "xray": 0.0,
+          "minimum_smt_surcharge_assumed": 1.328,
+          "partial_cost_usd": 87.8,
+          "partial_cost_krw": 118561
+        },
+        {
+          "quantity": 10,
+          "setup": 25.56,
+          "stencil": 8.21,
+          "feeder": 16.83,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 2.144,
+          "manual": 28.7,
+          "xray": 0.0,
+          "minimum_smt_surcharge_assumed": 2.656,
+          "partial_cost_usd": 104.55,
+          "partial_cost_krw": 141179
+        },
+        {
+          "quantity": 20,
+          "setup": 25.56,
+          "stencil": 8.21,
+          "feeder": 16.83,
+          "fixtures_assumed": 16.42,
+          "placement_confirmation": 0.45,
+          "hand_soldering_labor": 3.58,
+          "smt": 4.288,
+          "manual": 57.4,
+          "xray": 0.0,
+          "minimum_smt_surcharge_assumed": 5.312,
+          "partial_cost_usd": 138.05,
+          "partial_cost_krw": 186416
+        }
+      ]
+    }
+  ],
+  "fee_assumptions": {
+    "setup_per_smt_side_usd": 25.56,
+    "stencil_per_smt_side_usd": 8.21,
+    "feeder_per_group_usd": 1.53,
+    "rigid_fixtures_assumed": 2,
+    "rigid_fixture_each_usd": 8.21,
+    "placement_confirmation_usd": 0.45,
+    "hand_soldering_labor_per_order_usd": 3.58,
+    "smt_per_joint_usd_up_to50000": 0.0016,
+    "manual_per_joint_usd_up_to10000": 0.0164,
+    "minimum_smt_per_board_assumed_usd": 0.48,
+    "xray_component_tiers": [
+      [
+        10,
+        1.64
+      ],
+      [
+        50,
+        0.82
+      ],
+      [
+        200,
+        0.49
+      ],
+      [
+        500,
+        0.33
+      ],
+      [
+        1000,
+        0.25
+      ],
+      [
+        3000,
+        0.16
+      ],
+      [
+        99999,
+        0.082
+      ]
+    ]
+  },
+  "recalculated_at_utc": "2026-09-05T13:38:39.318699+00:00",
+  "counter_version": 1,
+  "counting_basis": {
+    "SMT": "Physical copper lands served by actual saved F/B.Paste geometry. Overlapping same-number copper primitives merge; separate connector anchors do not. Multiple EP paste windows count as one joint.",
+    "PTH": "Each plated through-hole pad shape of a fitted component is one provisional manual joint; NPTH and board vias excluded.",
+    "exclusions": "DNP, excluded-from-BOM, copper-only NetTie with BOM/POS exclusions, testpoints/mounting holes and no-paste/no-PTH board features.",
+    "feeder": "Provisional PCB MPN (otherwise value) + footprint identity, independent of side; final procurement/reels and vendor process can change feeder count.",
+    "Xray": "Provisional BGA/QFN/SON/DFN/LGA/RGP20 footprint classification; sensor SOT-563 is not added as a leadless part.",
+    "fees": "Preserved 2026-08-20 source rates, 5/10/20 quantities, two assumed rigid fixtures and minimum SMT surcharge; no vendor acceptance or complete PCBA cost is asserted."
+  },
+  "previous_fee_model_verification": {
+    "boards": 2,
+    "scenarios": 6,
+    "result": "all saved fee rows reproduced without changing fee assumptions"
+  }
+}

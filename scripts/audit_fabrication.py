@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import shutil
@@ -34,26 +35,117 @@ def write_json(path, data):
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def drill_geometry(center, diameter, endpoints):
+    """Canonical circle/capsule in KiCad absolute X/right, Y/down coordinates."""
+    length = math.dist(*endpoints)
+    return {"center_mm": list(center), "diameter_mm": diameter,
+            "shape": "slot" if length > 1e-9 else "circle",
+            "centerline_endpoints_mm": [list(q) for q in endpoints],
+            "centerline_length_mm": length, "overall_length_mm": length + diameter,
+            "axis_degrees_mod_180": (math.degrees(math.atan2(endpoints[1][1]-endpoints[0][1],
+                                                              endpoints[1][0]-endpoints[0][0])) % 180)
+                                      if length > 1e-9 else None}
+
+
+def native_pad_drill(pad, p):
+    # KiCad 9 HasDrilledHole() is false for PAD_DRILL_SHAPE_OBLONG. Read
+    # the actual drill dimensions and pad technology instead of that method.
+    if pad.GetAttribute() not in (p.PAD_ATTRIB_PTH, p.PAD_ATTRIB_NPTH):
+        return None
+    dx, dy = p.ToMM(pad.GetDrillSizeX()), p.ToMM(pad.GetDrillSizeY())
+    if min(dx, dy) <= 0:
+        return None
+    center = [p.ToMM(pad.GetPosition().x), p.ToMM(pad.GetPosition().y)]
+    angle = math.radians(pad.GetOrientationDegrees())
+    oblong = pad.GetDrillShape() == p.PAD_DRILL_SHAPE_OBLONG
+    local = [(max(dx-dy, 0)/2), (max(dy-dx, 0)/2)] if oblong else [0., 0.]
+    # KiCad EDA_ANGLE is CCW while board Y grows downward.
+    offset = [local[0]*math.cos(angle)+local[1]*math.sin(angle),
+              -local[0]*math.sin(angle)+local[1]*math.cos(angle)]
+    endpoints = [[center[i]-offset[i] for i in (0, 1)], [center[i]+offset[i] for i in (0, 1)]]
+    return {"ref": pad.GetParentFootprint().GetReference(), "pin": pad.GetNumber(),
+            "uuid": pad.m_Uuid.AsString(), "plated": pad.GetAttribute() != p.PAD_ATTRIB_NPTH,
+            "x_mm": center[0], "y_mm": center[1], "drill_x_mm": dx, "drill_y_mm": dy,
+            "pad_orientation_degrees": pad.GetOrientationDegrees(),
+            **drill_geometry(center, min(dx, dy), endpoints)}
+
+
+def compare_drills(native, imported, tolerance_mm=.002):
+    """Bijective geometry comparison, including slots and PTH/NPTH assignment.
+
+    2 um is an export/re-import numerical tolerance, not a fabrication tolerance.
+    KiCad decimal Excellon coordinates/tool sizes are emitted at 1 um resolution.
+    Endpoints are unordered: reversing a routing move does not change the slot.
+    """
+    def errors(a, b):
+        ea, eb = a['centerline_endpoints_mm'], b['centerline_endpoints_mm']
+        endpoint = min(max(math.dist(ea[k], eb[k]) for k in (0, 1)),
+                       max(math.dist(ea[k], eb[1-k]) for k in (0, 1)))
+        angles = (a['axis_degrees_mod_180'], b['axis_degrees_mod_180'])
+        delta = abs(angles[0]-angles[1]) % 180 if None not in angles else None
+        return {"center_mm": math.dist(a['center_mm'], b['center_mm']),
+                "diameter_mm": abs(a['diameter_mm']-b['diameter_mm']),
+                "endpoint_mm": endpoint,
+                "overall_length_mm": abs(a['overall_length_mm']-b['overall_length_mm']),
+                "axis_degrees": min(delta, 180-delta) if delta is not None else None}
+    candidates = {}
+    for i, a in enumerate(native):
+        choices = []
+        for j, b in enumerate(imported):
+            if a['shape'] != b['shape'] or a['plated'] != b['plated']:
+                continue
+            e = errors(a, b)
+            if all(e[k] <= tolerance_mm for k in ('center_mm', 'diameter_mm', 'endpoint_mm', 'overall_length_mm')):
+                choices.append((max(e[k] for k in ('center_mm', 'diameter_mm', 'endpoint_mm', 'overall_length_mm')), j))
+        candidates[i] = [j for _, j in sorted(choices)]
+    owner = {}
+    def assign(i, visited):
+        for j in candidates[i]:
+            if j in visited:
+                continue
+            visited.add(j)
+            if j not in owner or assign(owner[j], visited):
+                owner[j] = i
+                return True
+        return False
+    for i in sorted(candidates, key=lambda n: len(candidates[n])):
+        assign(i, set())
+    pairs = sorted((i, j) for j, i in owner.items())
+    matched_native, matched_cam = {i for i, _ in pairs}, {j for _, j in pairs}
+    return {"pass": len(pairs) == len(native) == len(imported),
+            "tolerance_mm": tolerance_mm,
+            "coordinate_basis": "KiCad absolute X/right Y/down; imported Excellon Y is negated, no translation or fit.",
+            "plating_basis": "PTH/NPTH native pad technology compared with separate KiCad drill filename; physical plating is not measured.",
+            "native_count": len(native), "imported_count": len(imported), "matched_count": len(pairs),
+            "native_slot_count": sum(q['shape'] == 'slot' for q in native),
+            "imported_slot_count": sum(q['shape'] == 'slot' for q in imported),
+            "matches": [{"native": native[i], "imported": imported[j], "errors": errors(native[i], imported[j])} for i, j in pairs],
+            "unmatched_native": [a for i, a in enumerate(native) if i not in matched_native],
+            "unmatched_imported": [a for j, a in enumerate(imported) if j not in matched_cam]}
+
+
 def pcb_stats(path):
     import pcbnew as p
     b = p.LoadBoard(str(path))
+    connectivity=b.GetConnectivity()
+    connectivity.Build(b)
+    connectivity.RecalculateRatsnest()
     mm = p.ToMM
     pads = list(b.GetPads())
     tracks = list(b.GetTracks())
-    vias = [t for t in tracks if isinstance(t, p.PCB_VIA)]
-    segments = [t for t in tracks if not isinstance(t, p.PCB_VIA)]
+    vias = [p.Cast_to_PCB_VIA(t) for t in tracks if t.Type() == p.PCB_VIA_T]
+    segments = [t for t in tracks if t.Type() != p.PCB_VIA_T]
     edge = b.GetBoardEdgesBoundingBox()
     holes = []
     for x in pads:
-        if x.HasDrilledHole():
-            holes.append({"ref": x.GetParentFootprint().GetReference(), "pin": x.GetNumber(),
-                          "plated": x.GetAttribute() != p.PAD_ATTRIB_NPTH,
-                          "x_mm": mm(x.GetPosition().x), "y_mm": mm(x.GetPosition().y),
-                          "drill_x_mm": mm(x.GetDrillSizeX()), "drill_y_mm": mm(x.GetDrillSizeY())})
+        if (hole := native_pad_drill(x, p)) is not None:
+            holes.append(hole)
     for x in vias:
-        holes.append({"ref": "VIA", "pin": "", "plated": True,
+        center = [mm(x.GetPosition().x), mm(x.GetPosition().y)]
+        holes.append({"ref": "VIA", "pin": "", "uuid": x.m_Uuid.AsString(), "plated": True,
                       "x_mm": mm(x.GetPosition().x), "y_mm": mm(x.GetPosition().y),
-                      "drill_x_mm": mm(x.GetDrillValue()), "drill_y_mm": mm(x.GetDrillValue())})
+                      "drill_x_mm": mm(x.GetDrillValue()), "drill_y_mm": mm(x.GetDrillValue()),
+                      **drill_geometry(center, mm(x.GetDrillValue()), [center, center])})
     lengths = defaultdict(float)
     for t in segments:
         lengths[t.GetNetname()] += mm(t.GetLength())
@@ -93,6 +185,7 @@ def pcb_stats(path):
         "outline_nominal_bbox_mm": [mm(box.GetX()), mm(box.GetY()), mm(box.GetWidth()), mm(box.GetHeight())],
         "outline_stroke_bbox_mm": [mm(edge.GetX()), mm(edge.GetY()), mm(edge.GetWidth()), mm(edge.GetHeight())],
         "track_segments": len(segments), "vias": len(vias),
+        "unrouted_connection_count": connectivity.GetUnconnectedCount(False),
         "track_widths_mm": sorted(set(round(mm(x.GetWidth()), 6) for x in segments)),
         "via_dimensions_mm": [{"diameter": mm(x.GetWidth(p.F_Cu)), "drill": mm(x.GetDrillValue()),
                                "nominal_annular_ring": mm(x.GetWidth(p.F_Cu)-x.GetDrillValue())/2} for x in vias],
@@ -120,6 +213,7 @@ def command(args, log):
 def render_cam(folder, assets, copper_layers, stats):
     sys.path.insert(0, str(ROOT / "build/fabrication-deps"))
     from gerbonara import GerberFile, ExcellonFile, LayerStack
+    from gerbonara.graphic_objects import Flash, Line
     from gerbonara.utils import MM
     import resvg_py
     assets.mkdir(parents=True, exist_ok=True)
@@ -145,11 +239,25 @@ def render_cam(folder, assets, copper_layers, stats):
                 x, y, w, h = stats["outline_stroke_bbox_mm"]
                 results["outline_extent_agrees_with_cad_within_0_01mm"] = all(abs(a-b) <= .01 for a,b in zip([bb[0][0],-bb[1][1],bb[1][0]-bb[0][0],bb[1][1]-bb[0][1]],[x,y,w,h]))
                 results["outline_comparison_note"] = "Gerber Y is opposite CAD Y; comparison includes plotted edge stroke."
+        imported_holes = []
         for path in sorted(folder.glob("*.drl")):
             d = ExcellonFile.open(path)
+            plating = not "-NPTH" in path.name
+            for index, original in enumerate(d.objects):
+                obj = original.converted(MM)
+                diameter = obj.aperture.equivalent_width(MM)
+                if isinstance(obj, Flash):
+                    endpoints = [[obj.x, -obj.y]] * 2
+                elif isinstance(obj, Line):
+                    endpoints = [[obj.x1, -obj.y1], [obj.x2, -obj.y2]]
+                else:
+                    raise ValueError(f"Unsupported native drill geometry {type(obj).__name__}: {path}")
+                center = [(endpoints[0][i]+endpoints[1][i])/2 for i in (0, 1)]
+                imported_holes.append({"file": path.relative_to(ROOT).as_posix(), "object_index": index,
+                                       "plated": plating, **drill_geometry(center, diameter, endpoints)})
             results["drills"].append({"file": path.relative_to(ROOT).as_posix(), "hits_or_slots": len(d.objects),
                                       "plating_from_kicad_filename": "NPTH" if "-NPTH" in path.name else "PTH",
-                                      "tool_diameters_mm": sorted(set(round(o.aperture.diameter, 6) for o in d.objects))})
+                                      "tool_diameters_mm": sorted(set(round(o.aperture.equivalent_width(MM), 6) for o in d.objects))})
         stack = LayerStack.open(folder)
         for side in ["top", "bottom"]:
             svg = assets / ("REVIEW_ONLY_" + side + "-GERBER.svg")
@@ -157,6 +265,7 @@ def render_cam(folder, assets, copper_layers, stats):
             svg.with_suffix(".png").write_bytes(resvg_py.svg_to_bytes(svg_string=svg.read_text(), width=1800, dpi=96))
         results["parser_warnings"] = sorted(set(str(x.message) for x in caught))
     results["drill_object_total_matches_cad"] = sum(x["hits_or_slots"] for x in results["drills"]) == len(stats["holes"])
+    results["drill_geometry_comparison"] = compare_drills(stats["holes"], imported_holes)
     for path in [*assets.glob("*-CAD.svg"), *assets.glob("cad-layers/*.svg")]:
         path.with_suffix(".png").write_bytes(resvg_py.svg_to_bytes(svg_string=path.read_text(), width=1600, dpi=96, background="white"))
     from PIL import Image, ImageDraw, ImageFont
@@ -190,6 +299,8 @@ def audit_one(key, source, args):
     copy = snapshot / ("REVIEW_ONLY_" + source.name)
     shutil.copyfile(source, copy)
     shutil.copyfile(source.with_suffix(".kicad_pro"), copy.with_suffix(".kicad_pro"))
+    if source.with_suffix('.kicad_dru').exists():
+        shutil.copyfile(source.with_suffix('.kicad_dru'),copy.with_suffix('.kicad_dru'))
     # This worker process only reads the immutable export snapshot.
     stats_path = snapshot / "stats.json"
     log = []
@@ -205,6 +316,7 @@ def audit_one(key, source, args):
              "--layers", ",".join(layers), "--no-protel-ext", "--precision", "6", copy], log)
     command([args.kicad_cli, "pcb", "export", "drill", "--output", str(folder) + os.sep,
              "--format", "excellon", "--excellon-units", "mm", "--excellon-separate-th",
+             "--excellon-oval-format", "route",
              "--generate-map", "--map-format", "svg", copy], log)
     drc = folder / "REVIEW_ONLY_drc.json"
     command([args.kicad_cli, "pcb", "drc", "--format", "json", "--severity-all", "--all-track-errors",
@@ -221,34 +333,50 @@ def audit_one(key, source, args):
     for path in folder.glob("*.gbr"):
         content = path.read_text(encoding="utf-8")
         if STATUS not in content:
-            path.write_text("G04 " + STATUS + " - INCOMPLETE ROUTING*\n" + content, encoding="utf-8")
+            path.write_text("G04 " + STATUS + " - ENGINEERING REVIEW*\n" + content, encoding="utf-8")
     for path in folder.glob("*.drl"):
         content = path.read_text(encoding="utf-8")
         if STATUS not in content:
-            path.write_text("; " + STATUS + " - INCOMPLETE ROUTING\n" + content, encoding="utf-8")
+            path.write_text("; " + STATUS + " - ENGINEERING REVIEW\n" + content, encoding="utf-8")
     # No plotted geometry is altered. Review warnings are comments/file names only.
     cam = render_cam(folder, assets, stats["copper_layers"], stats)
     counts = {"drc_violations": len(checks.get("violations", [])),
-              "unconnected_items": len(checks.get("unconnected_items", [])),
+              "unconnected_items": stats['unrouted_connection_count'],
+              "unconnected_drc_items_reported": len(checks.get("unconnected_items", [])),
+              "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
               "schematic_parity": len(checks.get("schematic_parity", []))}
-    issues = [
-        {"id": f"{key}-incomplete-routing", "severity": "BLOCKER", "finding": f"{counts['unconnected_items']} unconnected items; {stats['high_speed_track_segments']} high-speed track segments.", "basis": "Fresh KiCad DRC JSON plus pcbnew track census", "follow_up": "Complete and inspect routing before any fabrication release."},
-        {"id": f"{key}-stackup", "severity": "HIGH", "finding": "No explicit copper/dielectric stackup or manufacturer impedance solution is stored.", "basis": "No (stackup ...) in source board; nominal thickness alone is not a transmission-line definition.", "follow_up": "Obtain fabricator layer build, dielectric and copper data; solve and assign PCIe/clock geometry."},
-        {"id": f"{key}-constraints", "severity": "HIGH", "finding": "Only Default netclass; no per-interface netclass assignment or custom length/skew rules.", "basis": "Project net_settings and absence of .kicad_dru", "follow_up": "Add verified differential impedance geometry and length/skew constraints before high-speed routing."},
-        {"id": f"{key}-manufacturing-minima", "severity": "MEDIUM", "finding": "Global minimum track width and silk clearance are zero; soldermask expansion and minimum web are zero. Default netclass clearance remains 0.2mm.", "basis": "KiCad project rules and board mask settings", "follow_up": "Set fabricator-supported mask, silk, copper and drill minima and rerun DRC/CAM review."},
-    ]
+    issues = []
+    if not cam['drill_geometry_comparison']['pass']:
+        issues.append({'id':f'{key}-drill-geometry','severity':'BLOCKER',
+                       'finding':'Native PCB and re-imported Excellon hole/slot geometry do not match one-to-one.',
+                       'basis':'Absolute center, diameter, capsule endpoints, total length and PTH/NPTH comparison at 0.002 mm export tolerance.',
+                       'follow_up':'Inspect unmatched objects and correct the native export/audit before any manufacturing release.'})
+    if counts['unconnected_items']:
+        issues.append({"id": f"{key}-incomplete-routing", "severity": "BLOCKER", "finding": f"{counts['unconnected_items']} unconnected items; {stats['high_speed_track_segments']} high-speed track segments.", "basis": "Full KiCad ratsnest graph, DRC JSON and track census", "follow_up": "Complete and inspect routing before any fabrication release."})
+    if counts['drc_violations'] or counts['schematic_parity']:
+        issues.append({'id':f'{key}-drc','severity':'BLOCKER','finding':f"DRC {counts['drc_violations']}, schematic parity {counts['schematic_parity']}.",'basis':'Fresh all-severity KiCad DRC with schematic parity','follow_up':'Resolve each reported violation and re-export from the corrected PCB.'})
+    if not stats['explicit_stackup_present']:
+        issues.append({"id":f"{key}-stackup","severity":"HIGH","finding":"No explicit copper/dielectric stackup is stored.","basis":"Source board stackup inspection","follow_up":"Store a supplier build and solve each interface impedance."})
+    if len(stats['net_settings'].get('classes',[]))<2 or not stats['custom_rules_present']:
+        issues.append({"id":f"{key}-constraints","severity":"HIGH","finding":"Per-interface routing constraints are incomplete.","basis":"Project netclasses and custom-rule file","follow_up":"Assign differential geometry, skew and via limits before routing."})
+    rules=stats['project_rules']
+    missing_minima=[n for n in ('min_track_width','min_silk_clearance','min_via_diameter','min_through_hole_diameter') if rules.get(n,0)<=0]
+    if missing_minima:
+        issues.append({"id":f"{key}-manufacturing-minima","severity":"MEDIUM","finding":"Unset manufacturing minima: "+', '.join(missing_minima),"basis":"Actual KiCad project rules","follow_up":"Set process-supported minima and rerun DRC."})
+    issues.append({'id':f'{key}-impedance-qualification','severity':'HIGH','finding':'Supplier nominal impedance geometry is stored; as-built impedance and end-to-end link behavior remain unmeasured.','basis':'Archived JLC calculator responses and routing rules','follow_up':'Approve fabrication stack/tolerance and verify coupons, reference continuity and powered link operation.'})
     if key == "card":
         issues.append({"id": "card-finger-finish", "severity": "HIGH", "finding": "Gerber geometry alone does not specify a released gold-finger plating/bevel process or final edge tolerances.", "basis": "CAD/CAM export contains copper/outline; no approved fabrication drawing/order specification.", "follow_up": "Issue connector-compatible finish, bevel, keepout and thickness tolerances with the fabrication drawing."})
     report = {"status": STATUS, "source": source.relative_to(ROOT).as_posix(), "source_sha256": before,
               "source_unchanged_during_export": sha(source) == before, "snapshot_sha256": sha(copy),
               "stats": stats, "checks": counts, "cam": cam, "issues": issues,
               "export_options": {"gerber_x2": True, "net_attributes": True, "coordinate_precision": 6,
-                                 "subtract_soldermask_from_silk": False, "drill_origin": "absolute", "drill_units": "mm", "pth_npth_separate": True},
+                                 "subtract_soldermask_from_silk": False, "drill_origin": "absolute", "drill_units": "mm", "pth_npth_separate": True,
+                                 "excellon_oval_format": "route", "drill_geometry_comparison_tolerance_mm": .002},
               "limitations": ["No manufactured specimen, stackup impedance coupon or assembly insertion test was measured.",
                               "Gerber parser rendering and edge/drill comparisons do not validate electrical continuity, transmission-line behavior, stencil process or supplier DFM.",
                               "Silkscreen was not clipped by the exporter; original collisions therefore remain visible for inspection."]}
     (folder / "REVIEW_ONLY_NOT_FOR_FABRICATION.txt").write_text(
-        STATUS + "\nIncomplete PCB: " + str(counts["unconnected_items"]) + " unconnected items.\n"
+        STATUS + "\nPCB connectivity graph: " + str(counts["unconnected_items"]) + " unconnected items.\n"
         + "Exported only for CAM/artwork review. Do not order or assemble this dataset.\n"
         + f"Source SHA256: {before}\n", encoding="utf-8")
     write_json(folder / "REVIEW_ONLY_export-log.json", log)

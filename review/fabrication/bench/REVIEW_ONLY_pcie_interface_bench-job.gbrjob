@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "9.0.7"
     },
-    "CreationDate": "2026-09-05T16:55:15+09:00"
+    "CreationDate": "2026-09-05T22:24:45+09:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "REVIEW_ONLY_pcie_interface_bench",
       "GUID": "52455649-4557-45f4-9f4e-4c595f706369",
-      "Revision": "B0.1"
+      "Revision": "B1 routing"
     },
     "Size": {
       "X": 150.05,
@@ -19,14 +19,16 @@
     },
     "LayerNumber": 4,
     "BoardThickness": 1.6,
-    "Finish": "None"
+    "Finish": "ENIG",
+    "ImpedanceControlled": true
   },
   "DesignRules": [
     {
       "Layers": "Outer",
       "PadToPad": 0.2,
       "PadToTrack": 0.2,
-      "TrackToTrack": 0.2
+      "TrackToTrack": 0.2,
+      "MinLineWidth": 0.125
     },
     {
       "Layers": "Inner",
@@ -105,7 +107,7 @@
     },
     {
       "Type": "SolderMask",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Top Solder Mask"
     },
     {
@@ -115,32 +117,38 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
-      "Material": "FR4",
+      "Thickness": 0.0994,
+      "Material": "3313",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
       "Name": "F.Cu/In1.Cu",
       "Notes": "Type: dielectric layer 1 (from F.Cu to In1.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "In1.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
+      "Thickness": 1.265,
       "Material": "FR4",
+      "DielectricConstant": "4.42",
+      "LossTangent": "0.02",
       "Name": "In1.Cu/In2.Cu",
       "Notes": "Type: dielectric layer 2 (from In1.Cu to In2.Cu)"
     },
     {
       "Type": "Copper",
-      "Thickness": 0.035,
+      "Thickness": 0.0152,
       "Name": "In2.Cu"
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.48,
-      "Material": "FR4",
+      "Thickness": 0.0994,
+      "Material": "3313",
+      "DielectricConstant": "4.1",
+      "LossTangent": "0.02",
       "Name": "In2.Cu/B.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to B.Cu)"
     },
@@ -151,7 +159,7 @@
     },
     {
       "Type": "SolderMask",
-      "Thickness": 0.01,
+      "Thickness": 0.0152,
       "Name": "Bottom Solder Mask"
     },
     {

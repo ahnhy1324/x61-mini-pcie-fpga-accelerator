@@ -1,0 +1,176 @@
+{
+  "status": "DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION",
+  "calculation_revision": 2,
+  "sources": {
+    "fpga_operating_limits": "https://www.latticesemi.com/view_document?document_id=50461",
+    "fpga_package_reference": "https://www.latticesemi.com/view_document?document_id=210",
+    "buck": "https://www.ti.com/lit/gpn/tps62825",
+    "usb_buck": "https://www.ti.com/lit/gpn/tps62160",
+    "ft232h": "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf",
+    "thermal_switch": "https://www.ti.com/lit/gpn/tmp302",
+    "input_monitor": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
+    "reset": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+    "timing_capacitor": "https://search.kemet.com/download/specsheet/C0603C123F3GACTU",
+    "reset_capacitor": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD",
+    "thermal_metrics": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
+  },
+  "fpga_mpn": "LFE5UM-25F-8BG381C",
+  "fpga_recommended_junction_c": [
+    0,
+    85
+  ],
+  "fpga_absolute_max_junction_c": 125,
+  "project_junction_target_c": 75,
+  "fpga_assigned_heat_w": 1.5119400000000003,
+  "fpga_maximum_dc_rail_heat_w": 1.5320134276945487,
+  "rails": [
+    {
+      "ref": "U3",
+      "net": "CORE_1V1",
+      "voltage_v": 1.1322,
+      "current_a": 0.9,
+      "output_w": 1.0189800000000002,
+      "maximum_dc_voltage_v": 1.1466609546146616,
+      "maximum_dc_output_w": 1.0319948591531953,
+      "local_loss_planning_w_at_80pct": 0.28114500000000003
+    },
+    {
+      "ref": "U4",
+      "net": "IO_1V8",
+      "voltage_v": 1.848,
+      "current_a": 0.1,
+      "output_w": 0.18480000000000002,
+      "maximum_dc_voltage_v": 1.8738407954887217,
+      "maximum_dc_output_w": 0.18738407954887218,
+      "local_loss_planning_w_at_80pct": 0.0726
+    },
+    {
+      "ref": "U5",
+      "net": "AUX_2V5",
+      "voltage_v": 2.568,
+      "current_a": 0.12,
+      "output_w": 0.30816,
+      "maximum_dc_voltage_v": 2.605287408270677,
+      "maximum_dc_output_w": 0.3126344889924812,
+      "local_loss_planning_w_at_80pct": 0.10344
+    }
+  ],
+  "main_efficiency_sensitivity": [
+    {
+      "assumed_efficiency": 0.8,
+      "main_input_w_before_upstream_loss": 2.008725,
+      "input_current_at_3V_a": 0.669575,
+      "profile_0p7A_headroom_w_at_3V": 0.091275,
+      "maximum_dc_rail_case_w_before_upstream_loss": 2.033816784618186
+    },
+    {
+      "assumed_efficiency": 0.75,
+      "main_input_w_before_upstream_loss": 2.1347200000000006,
+      "input_current_at_3V_a": 0.7115733333333335,
+      "profile_0p7A_headroom_w_at_3V": -0.03472000000000053,
+      "maximum_dc_rail_case_w_before_upstream_loss": 2.161484570259398
+    },
+    {
+      "assumed_efficiency": 0.7,
+      "main_input_w_before_upstream_loss": 2.2787142857142864,
+      "input_current_at_3V_a": 0.7595714285714288,
+      "profile_0p7A_headroom_w_at_3V": -0.17871428571428627,
+      "maximum_dc_rail_case_w_before_upstream_loss": 2.307390610992212
+    }
+  ],
+  "usb_external_mode": {
+    "VREGIN_54mA_typical_row_at_5V_w": 0.27,
+    "PHY_separate_current_typical_max_mA": [
+      30,
+      60
+    ],
+    "VREGIN_typical_plus_PHY_max_conservative_sensitivity_at_5p5V_w": 0.627,
+    "bridge_branch_planning_allowance_w": 0.55,
+    "main_stage_output_profile_w": 2.3099999999999996,
+    "U32_loss_at_80pct_w": 0.5774999999999999,
+    "high_voltage_main_output_planning_w": 2.4254999999999995,
+    "U32_loss_at_75pct_high_voltage_w": 0.8084999999999997,
+    "combined_high_voltage_75pct_100mA_planning_w": 3.784,
+    "combined_high_voltage_75pct_114mA_sensitivity_w": 3.8609999999999998,
+    "basis": "0.7A main and 0.1A bridge/controller are operational allocations, not hard limits. Ireg54mA is typical in a table labelled exceptPHY; the separate PHY maximum must not disappear from a worst-case audit. Adding54+60mA is a conservative sensitivity, not a guaranteed maximum. Assumed efficiency is not a guaranteed floor. Do not add this whole-card total to component losses again."
+  },
+  "allowable_effective_thermal_resistance": [
+    {
+      "ambient_c": 35,
+      "maximum_effective_rtheta_for_85C_K_per_W": 32.63678966263535,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 26.10943173010828
+    },
+    {
+      "ambient_c": 50,
+      "maximum_effective_rtheta_for_85C_K_per_W": 22.845752763844747,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 16.318394831317676
+    },
+    {
+      "ambient_c": 60,
+      "maximum_effective_rtheta_for_85C_K_per_W": 16.318394831317676,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 9.791036898790605
+    },
+    {
+      "ambient_c": 70,
+      "maximum_effective_rtheta_for_85C_K_per_W": 9.791036898790605,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 3.263678966263535
+    }
+  ],
+  "JEDEC_reference_only": {
+    "device": "LFE5UM-25F caBGA 17x17mm 381",
+    "theta_JA_0lfm_K_per_W": 21.5,
+    "theta_JA_200lfm_K_per_W": 15.8,
+    "theta_JA_500lfm_K_per_W": 13.9,
+    "theta_JB_K_per_W": 11.7,
+    "theta_JC_K_per_W": 6.8,
+    "not_actual_card_prediction": true
+  },
+  "thermal_inhibit": {
+    "part": "TMP302ADRLR",
+    "trip_nominal_c": 60,
+    "trip_accuracy_max_c": 2,
+    "release_nominal_c": 50,
+    "hysteresis_typical_only_c": 10,
+    "sensor_to_junction_gradient_plus_overshoot_plus_uncertainty_budget_c": 13,
+    "example_measurement_model_uncertainty_allowance_c": 3,
+    "remaining_gradient_plus_overshoot_example_c": 10,
+    "startup_design_basis_ms": 35,
+    "startup_note": "Typical in section8.2.3; within35ms in section9 application text; no electrical-characteristic maximum response delay.",
+    "periodic_update_rate_hz": null,
+    "response_time_guaranteed_max_ms": null,
+    "automatic_restart": true,
+    "firmware_dependency": false
+  },
+  "startup_timing": {
+    "input_CT12nF_1pct_ms": {
+      "minimum_ms": 38.337443506849304,
+      "nominal_ms": 49.52,
+      "maximum_ms": 67.1158254638298
+    },
+    "conservative_downstream_CT1nF_ms": {
+      "minimum_ms": 3.065704657534247,
+      "nominal_ms": 4.126666666666667,
+      "maximum_ms": 5.8144898297872345
+    },
+    "U8_reset_delay_at130pF_ms": [
+      0.75,
+      1.25,
+      1.75
+    ],
+    "U8_engineering_allocation_ms": 1.9,
+    "subtotal_nominal_ms": 63.150000000000006,
+    "subtotal_max_calculated_ms": 86.3092949531915,
+    "subtotal_with_U8_engineering_allocation_ms": 86.4592949531915,
+    "excluded": "Supply rise; three actual rail ramps; sense and logic propagation; PCB CT leakage/parasitics; FPGA configuration and PCIe initialization. This is not a bounded complete startup maximum.",
+    "hot_start_mask_minimum_exceeds_sensor_basis": true,
+    "thermal_only_release_restarts_input_CT": false
+  },
+  "open_items": [
+    "Actual X61 closed-cover local ambient and thermal resistance",
+    "Measured FPGA junction estimate with calibrated thermal model; IR surface alone is insufficient",
+    "Sensor placement gradient and dynamic thermal overshoot",
+    "Hot start, auto-restart behavior and independent USB bridge heating",
+    "Loss/efficiency, rail ripple and load profile at the qualified temperature",
+    "PCIe host reset/configuration readiness after the longer input qualification"
+  ]
+}

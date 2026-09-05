@@ -1,0 +1,144 @@
+# A3 EMI·노이즈·환경 기하 검토
+
+최신 검토 파일은 [emi-noise-layout.json](emi-noise-layout.json)과 [환경 검토 화면](../review/environment.html)이다. 원본 배치 `8ec413ad…`에서 생성한 `98f0b792cfdd9ac4288b45de6d91640460277359e17b33151f512d5133f541f0` 후보는 **808 track / 296 via / 미연결 338건**이다. U1 전원·GND 핀은 모두 같은 net의 비아까지 인출했고, 아래 상세 기준본에 더해 U8 리셋 CT와 U42 온도 센서의 로컬 전원·바이패스 배선을 연결했다. Native 검사에는 본선 연결을 기다리는 비아 경고 50개만 있으며 구리 간격·단락·sliver 오류는 없다. 전체 전원망과 일반 신호 배선은 아직 미완료다.
+
+U8.4–C152.1은 B.Cu 0.125mm, 1.784924mm, 비아 없이 연결했다. U42의 VS–C151.1은 B.Cu 1.05mm이며 HYSTSET/TRIPSET 핀을 같은 전원에 묶었다. 센서 전원 인출 비아와 본선 사이 연결은 남아 있다. 짧은 CT 선의 기생 용량과 센서의 고주파 전류 루프는 아직 추출·실측하지 않았다. 이 후보에 track이 없는 민감 net은 Kelvin 8개와 SLOT_PRIORITY_SENSE의 9개다.
+
+## 상세 비교 기준본과 변경 이력
+
+검토일 2026-09-05. 아래 상세 측정 수치는 보관한 [25da 기준 JSON](data/emi-noise-layout-25da.json)의 **고속·USB·고정 전원·로컬 감시선·접지 지원 배선을 통합한 일반 배선 전 후보**를 읽은 결과다. U32 SW 개선과 USB/크리스털 GND 보완은 이 기준본에 함께 반영되어 있다. 최신 수치와 혼동하지 않도록 원본 SHA를 아래에 유지한다. 이 문서는 최종 PCB의 EMC·열 적합성을 선언하지 않는다.
+
+| 검토 대상 | 식별값 |
+|---|---|
+| 검사 후보 | `build/card-routing/prerouted.kicad_pcb` |
+| 후보 SHA-256 | `25da465e06367348a1f3dfb424dd1acbc71f9a46e3c693a10015145a836c36f1` |
+| 생성에 사용한 source PCB SHA-256 | `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04` |
+| 후보 구성 | 307 footprint: 부품·기능 패턴 299개와 구리 net-tie 8개, track 796개, via 287개, 6층 |
+| 동일 후보의 배선 보고서 | `build/card-routing/prerouted-report.json`, 미연결 351건 |
+
+**위 SHA와 통계는 특정 검토 snapshot의 값이다.** 같은 경로의 후보를 전원 우선 배선 등으로 재생성하더라도 이 수치가 새 후보에 자동 적용되지는 않는다. 이후 후보는 입력 SHA, zone fill, native DRC 및 연결 검사를 맞추어 다시 감사해야 한다.
+
+[audit_card_environment.py](../scripts/audit_card_environment.py)는 실제 pad 구리 외형, track 폭, 비아, 저장된 GND zone fill을 사용한다. 보드나 zone을 저장·재채움하지 않고 입력 SHA가 검사 중 바뀌면 중단한다. 전류 파형·장 분포·실제 리플·방사 세기·온도를 계산하지 않는다. 입력 경로를 바꾸어 최종 보드에서도 재실행할 수 있다.
+
+## 원자료와 적용 기준
+
+- [TI TPS62825A §8.4.1 / Fig8-49](https://www.ti.com/lit/ds/symlink/tps62825a.pdf): 입력·출력 커패시터와 인덕터를 IC 가까이 놓고 전력 배선은 직접적이고 넓게 연결한다. FB는 SW에서 떨어뜨리고 출력 커패시터에서 감지한다.
+- [TI TPS62162 §11.1 / Fig42](https://www.ti.com/lit/ds/symlink/tps62162.pdf): 큰 di/dt가 흐르는 루프 면적과 귀환 경로를 작게 하고, VOS는 인덕터 같은 노이즈 원에서 떨어뜨린다. AGND/PGND는 IC의 납땜된 exposed pad에서 연결한다.
+- [FTDI AN146](https://www.ftdichip.com/Documents/AppNotes/AN_146_USB_Hardware_Design_Guidelines_for_FTDI_ICs.pdf): USB DP/DM의 제어 임피던스와 일관된 USB 신호 GND 기준면을 유지한다. [FT232H §6.3 / Fig6.4](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf)의 크리스털·부하 커패시터 회로와 실제 배선을 함께 검토한다.
+- [TI TPD4E05U06 §7.4.1](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf): TVS는 커넥터 가까이에 놓고 커넥터 쪽 ESD 에너지가 보호 대상 배선으로 결합하지 않도록 경로를 검토한다. 부품의 IEC 내성 표를 조립 PCB의 시험 결과로 사용하지 않는다.
+- [Lattice High-Speed PCB Design Considerations](https://media.latticesemi.com/-/media/LatticeSemi/Documents/ApplicationNotes/EH/High-SpeedPCBDesignConsiderations.ashx?la=en): SERDES의 기준면·전송선 구조·층 전환 귀환 경로를 함께 유지한다. 이 일반 배치 지침은 ECP5의 실제 eye/jitter 측정이나 채널 시뮬레이션을 대신하지 않는다.
+
+이 자료에서 임의의 SW–FB 최소거리, 전류 루프 최대면적, GND 노출 비율을 가져온 것으로 표시하지 않는다. 아래 수치는 개선 전후 비교와 시험 위치 선정을 위한 측정값이다.
+
+## 스위칭 노드와 전원 루프
+
+SW 면적은 해당 net의 **pad+track 실제 구리 합집합**이다. 서로 겹친 면적을 중복 합산하지 않는다. 입력 루프 면적은 IC VIN→Cin의 배선, Cin GND→IC GND 배선과 두 소자 내부를 잇는 직선 가정으로 닫은 외부 pad-center 영역이다. 실리콘 내부 스위치·커패시터 내부 전극·3차원 plane 전류 확산은 포함하지 않으므로 실제 자속 루프 면적 또는 인덕턴스로 해석하면 안 된다. SW→인덕터 노드를 이 입력 커뮤테이션 루프와 혼동하지 않는다.
+
+| IC / 출력 | SW 구리면적 mm² | SW track 길이 mm | 외부 입력 루프 영역 mm² | Cin VIN / GND 경로 mm |
+| --- | ---: | ---: | ---: | ---: |
+| U4 / IO | 1.927389 | 3.275000 | 2.268750 | 1.685131 / 1.685131 |
+| U3 / CORE | 1.927389 | 3.275000 | 2.268750 | 1.685131 / 1.685131 |
+| U5 / AUX 원전원 | 1.927389 | 3.275000 | 2.268750 | 1.685131 / 1.685131 |
+| U32 / USB 3.3V, 현재 검토본 | 2.064759 | 4.625000 | 2.306250 | 2.129163 / 1.782456 |
+
+이 네 SW net에는 비아가 없다. TPS62825 세 개의 SW–FB 전체 구리 최소거리는0.307097mm이며 최근접 부분은 IC 본체 안의 단자 탈출부다. IC의1.5×1.5mm 본체 영역을 양쪽 구리에서 제외하면1.454519mm다. Cout→상단 divider의 독립 Kelvin 경로는 각각3.455333mm이고 SW 구리와2.200000mm 떨어져 있다. 별도의 [전원 배치 검토](card-power-layout.md)와 Kelvin 분기 검사를 유지한다.
+
+U32의 **과거 수정 전 후보** `3a080a29229cf91a9c715fdbf86f268bed43222578a52b4835a7225dea2e40e6`에서는 7.410000mm VOS 선과 SW/L4 접근 대각선 사이 간격이 **0.127725mm**였다. 최근접 좌표는 SW `(101.199403,80.326003)`, VOS `(101.262500,80.214952)`이며 IC 본체 밖이었다. DRC 최소 간격 충족과 별개로 TI의 VOS 격리 지침에 따라 개선했다.
+
+별도 수정 후보 `build/card-power/candidate.kicad_pcb`, SHA `6e36e7949536f8be1b7f7f0bf26b9fd17ee32557e906795e02ee152cbc872d22`에서 SW를 x100.70mm로 내리고 L4 pad1 높이에서 수평으로 접속했다. VOS 자체는 변경하지 않았다. **이 수정이 현재 기본 JSON의 검토본에 통합됐다.**
+
+| U32 비교 | 과거 수정 전 | 현재 검토본 |
+| --- | ---: | ---: |
+| SW–VOS 최소 간격 mm | 0.127725 | 0.275000 |
+| SW track 길이 mm | 3.865158 | 4.625000 |
+| SW 구리면적 mm² | 1.914687 | 2.064759 |
+| VOS 길이 mm | 7.410000 | 7.410000 |
+
+간격은 약 2.15배 늘지만 SW 길이는 19.7%, 구리면적은 7.84% 늘어난다. 현재 최근접 부분은 IC 핀 탈출 경계다. JSON의 `VOS_near_switching_inductor` finding은 **0.3mm라는 프로젝트 검토 trigger** 때문에 남아 있으며, TI의 합격 한계나 미통합 수정이라는 뜻이 아니다. 핀 간격과 보드 위 긴 경로를 구분하여 검토한다. 실제 EMI·리플 개선량은 이 기하로 계산하지 않는다.
+
+현재 U32 VOS는 C138.1에서 감지하고 길이는 7.410000mm다. Regulator 귀환용 네 경로는 통합 뒤 `kelvin_after_support`에서 지정 출력 커패시터 밖의 전력 구리 중첩 0으로 확인했다. 이 **regulator 귀환 네 경로**와 아래의 **부하 감시용 KELVIN_* 여덟 net**은 서로 다른 경로다.
+
+## 클록·USB·FB·SENSE와 기준면
+
+저장된 In1.Cu와 In4.Cu의 GND fill은 각각 **연결 영역 1개, 면적 1195.539095mm², hole 89개**다. 검사된 PCIe 데이터·REFCLK·USB·크리스털·FB 및 로컬 SENSE/CT centerline은 명시한 via/카드 edge launch를 제외한 구간에서 GND 기준면 공극 길이가 0이다. 이는 저장된 구리의 존재를 확인한 결과이며, 국부 목 폭·귀환 인덕턴스·GND 전압 차이·완전한 차폐를 보장하지 않는다.
+
+추가로 trace 구리 폭 양쪽에 인접 유전체 두께의3배를 더한 공간창을 조사했다. 외층 유전체는 입력 PCB의 실제 stackup에서0.0994mm로 읽었다. 이 **3h 창은 프로젝트 비교용 공간창**이며 EMI 시험의 합격 기준이 아니다. signal via 주변0.55mm 및 Mini Card edge의 y≥118.05mm를 명시적으로 분리하고, 제외 전 공극도 JSON에 남긴다. 반대 극성 via나 다른 net의 antipad가 이 공간창 일부를 차지할 수 있다.
+
+예를 들어 REFCLK_N의 B면 창은88.509%, USB_DP_PORT의 F면 창은76.772%가 GND fill 위에 있으며, 두 경우 centerline 공극은 명시한 launch 밖에서0이다. 이를 단순히 “88% 통과” 또는 “76% 실패”로 판정하지 않는다. JSON에 공극 polygon 좌표를 기록하므로 최종 배선 이후 void 위치와 주변 귀환 비아를 재검토할 수 있다.
+
+크리스털 net과 USB2 구리의 최소 동층 간격은 **0.640mm**, USB_XO–USB_DM_PORT의 B면이며 최근접 좌표는 `(113.49,80.175)`–`(114.13,80.175)`다. 크리스털 XI/XO의 현재 배선 공간창은 GND fill100% 위에 있다. 긴 평행 구간의 결합량, 발진 여유 및 클록 jitter는 이 간격만으로 계산하지 않는다.
+
+| 경로 | 이 검토본의 실제 상태 | 남은 검증 |
+|---|---|---|
+| U20/U21의 SENSE 8개 | Rtop.2–Rbottom.1–IC 입력 세 pad 모두 연결. B.Cu 0.125mm, via 0, 최대 총길이 4.678097mm | 최종 배선 후 연속성·기준면·SW 및 공격 신호 결합 재검사 |
+| U20/U21의 CT 8개 | C140–C147과 해당 CT 핀 연결. 같은 폭·층, via 0, 최대 2.451346mm | 누설·기생·실제 충전 지연; CT_U21_4의 C147=12nF 포함 |
+| 부하 KELVIN_* 8개 | NT1–NT8 부하 land 접촉 및 net membership 확인. **NT.pad2→Rtop.pad1 track은 아직 없음** | 여덟 장거리 경로의 실제 연결·독립성·SW 격리·GND 오차 |
+| SLOT_PRIORITY_SENSE | U33.4, R134.2, R135.1 세 pad 존재. **track/via 0개, 각 pad의 연결 track 0개** | 슬롯 우선순위 분압의 실제 연결과 로컬 노이즈 검증 |
+| CT_U8_RESET | U8.4와 C152.1 두 pad 존재. **track/via 0개, 각 pad의 연결 track 0개** | 짧은 CT 배선, 총 기생 용량 및 reset 지연 검증 |
+
+로컬 SENSE+CT는 16개 net·60개 segment이며 지원 fanout 뒤 `local_sense_after_support`에서 native 연결 그래프로 전부 확인했다. 같은 snapshot을 읽어 SLOT_PRIORITY_SENSE와 CT_U8_RESET의 미배선을 별도로 확인했다. **로컬 16개가 연결됐다는 사실을 전체 감시·열 차단·reset 배선 완료로 확대하지 않는다.** JSON의 미배선 민감 net 10개는 KELVIN 8개와 위 두 net이다. [부하 감지와 로컬 배선](card-monitor-kelvin.md)
+
+로컬 SENSE/CT의 3h 창은 모두 GND fill 100% 위에 있다. 같은 B면의 USB_BUCK_SW 간 최소 구리 간격은 CT가 13.703693mm, SENSE가 16.003900mm다. F면 buck와의 층간 결합이나 최종 일반 배선의 공격 신호까지 이 수치가 설명하는 것은 아니다. 고임피던스 분압·CT 주변 오염과 probe 부하도 별도로 관리한다.
+
+전압 예산은 [8개 rail 강하 검토](card-rail-drop-budget.md)에 따라 분리한다. CORE 4.541mV는 **N9 감시점의 복귀 여유**이며 모든 CORE 볼의 동작 강하 한도가 아니다. 각 볼의 정상 동작 여유 68.806mV와 다른 볼까지 느린 저하 검출을 보장하는 공간적 차이 8.603mV를 별도로 확인한다. 공급·GND 전류 분포와 실제 ripple이 미검증인 상태에서 어느 숫자도 보드 전체의 합격으로 사용하지 않는다.
+
+## 외부 USB ESD와 크리스털 접지 보완
+
+DP/DM 네 개 커넥터 접점에서 D4의 실제 보호 핀까지 각 경로는 pad-center 기준 **2.759975mm 평면 구리 + 1.0mm 명목 관통비아**다. TI가 허용하는 선택적 NC pad의 straight-through 배선을 포함하며 TVS 내부 길이·클램프 동특성은 제외한다. CC1/CC2 커넥터→TVS 경로는 이 단계에서 완성되지 않아 JSON 값이null이다.
+
+다음 세 점은 **과거 수정 전 후보**에서 출발 GND track 자체가 없었고 당시 지원 배선 보고서의 `failed` 목록과도 일치했다. 따라서 “근처 GND via가 보인다”는 이유로 연결됐다고 판단하지 않았다. 이후 접지 보완을 통합했으며, 아래는 이 개선의 위치와 목적이다.
+
+| 우선 검토점 | PCB 좌표 mm | 보완 목적 |
+| --- | --- | --- |
+| D4 pad3 GND | 114.25,78.935 | TVS의 짧은 GND 귀환을 실제 연결된 GND plane via까지 구성 |
+| D4 pad8 GND | 114.25,78.165 | 커넥터 쪽 TVS 귀환을 단순 유클리드 근접이 아닌 copper path로 확인 |
+| C108 pad2 GND | 113.18,81.03 | XO 부하 커패시터의 국부 귀환을 완성하고 USB/크리스털 고정 구리 간격 유지 |
+
+과거 접지 보완 후보 `build/card-fanout/ground-repair.kicad_pcb`의 SHA256은 `d268967e116a051d89aa62baff990fd3c4751504bc6cdf9d2abbd346719c3e56`이며 당시 track 649개·via 246개였다. 이 이력은 `build/card-environment-ground-repair.json`에 남겼다. **현재 기본 JSON에서도 통합된 세 경로의 실제 구리 graph와 via ring의 저장된 In4.Cu GND fill 접촉을 확인했다.** 세 GND 미연결 finding은 남아 있지 않다.
+
+| 보완점 | GND via 좌표 mm | 실제 B.Cu 경로 mm | 폭 mm |
+| --- | --- | ---: | ---: |
+| D4 pad3 | 114.25,78.55 | 0.385000 | 0.15 |
+| D4 pad8 | 114.25,78.55 | 0.385000 | 0.15 |
+| C108 pad2 | 113.8,79.61 | 1.676812 | 0.15 |
+
+D4의 공용 via는 패키지 아래 두 GND land 사이에 놓인 지름0.4mm / drill0.2mm 관통비아다. 두 land 사이 간격0.22mm에 대해 구멍 가장자리 여유가 작으므로 **수지 충진·구리 캡 도금 공정**에 포함한다. 단순 tenting으로 대체하지 않는다. C108의 via는 내부 다른 net 구리를 피하기 위해 pad 밖에 놓았고, `(113.18,81.03)`→`(113.8,80.41)`→`(113.8,79.61)` 경로를 사용한다. 현재 통합 검토본에서도 검사한 민감 신호의 launch 제외 인접 GND 중심선 공극은 0mm다.
+
+과거의 접지 보완 전용 후보에는 종전 U32 SW가 남아 있었지만, **이 문서의 현재 검토본에는 U32 개선과 세 GND 보완이 함께 들어 있다.** 일반 배선 이후 변경된 후보에서는 동일 감사와 native DRC를 다시 수행한다.
+
+Y1의 두 GND pad는 실제 graph에서 각각1.200001mm와1.000000mm, C107 GND는1.019170mm의0.15mm 폭 배선을 통해 GND plane에 접촉하는 via로 연결된다. 짧은 신호 ground lead의 DC 연결을 ESD 방전 전류 처리 능력으로 바꾸어 해석하지 않는다. D4에는 가능한 직접적이고 낮은 인덕턴스의 경로를 우선하며, 실제 clamp/ringing은 조립 후 측정한다.
+
+J3의 네 SH shell pad는 모두 GND이고 실제 drill을 뺀 ring 구리가 두 GND plane의 fill과 접촉한다. 각 plane의 접촉면적은 앞쪽 두 pad 약0.863339mm², 뒤쪽 두 pad 약1.070093mm²다. 별도 chassis net 또는 실제 X61 chassis 접촉이 모델링되어 있다는 의미는 아니다. Shell 접촉과 D4의 국부 귀환은 각각 확인해야 한다.
+
+## 높이·열·실제 사용 환경
+
+이 snapshot의 `HeightMax_mm`는 **U42=0.6, C132/C133=0.95, C147=0.87, C152=0.55**를 확인했다. 조사한 다른 주요 IC·인덕터의 해당 필드는 비어 있으므로 0mm 또는 정격 확인 완료로 취급하지 않는다. [모델 출처·최대 높이](card-model-sources.md), [카드 MLCC 선정](card-capacitor-selection.md), [공급 부품 선정](card-source-selection.md), [USB 부품·클럭 선정](usb-c-hardware-design.md)과 함께 확인한다. 3D 명목 본체 높이는 납땜·절연·커버 공차를 포함한 조립 높이 인증이 아니다.
+
+실제 GND land에서 U11 EP49는38.44mm²이고 내부에 GND through-via5개, U32 EP9는1.44mm²에2개가 있다. U13 EP5는0.318071mm²에 내부 via가 없으며1.272213mm/0.15mm lead로 GND plane via에 연결된다. 다른 면의 커패시터 때문에 생긴 via라도 반대면 EP에 겹치면 같은 filled/capped 공정 검토에 포함해야 한다. 이 면적·개수로 접합온도나 열저항을 산출하지 않는다.
+
+**U42 TMP302ADRLR의 독립 과열 억제 회로와 새 세 부품은 source와 이 PCB 후보에 반영됐다.** 명목 60°C trip / 10°C hysteresis / 50°C 해제이며 VIN_PROTECTED에서 동작하고 OUT을 INPUT_OK에 open-drain wired-AND로 연결하도록 설계했다. Trip 오차 최대 ±2°C, hysteresis typical, 35ms 기동 출력 조건 및 열 응답의 한계는 [열·환경 설계](thermal-environment-design.md)에 따른다. 일반 배선이 남아 있으므로 전체 차단 경로의 구리 연결과 실물 보호 동작을 검증한 것으로 표현하지 않는다.
+
+냉각 후 자동 재기동하며 호스트에는 예고 없는 PCIe link 소실·재등장이 생길 수 있다. INPUT_OK만으로 과열과 저전압을 구분하지 못하고 USB bridge는 FPGA rail 차단 뒤에도 켜질 수 있다. 정확한 상용 FPGA의 권장 Tj 상한은 85°C, 프로젝트 검증 목표는 불확도를 포함한 75°C 이하다. 60°C 센서 trip만으로 FPGA 접합온도를 고정 온도 차로 보증하지 않는다.
+
+C147=12nF 및 C152=130pF를 적용한 입력 확인·세 rail 확인·U8 reset 지연 소계는 계산 상한 86.309ms다. U8 CT 기생을 포함한 engineering 할당은 86.459ms지만 **CT_U8_RESET 자체는 위 표처럼 아직 미배선**이다. 실제 rail ramp·FPGA 구성·호스트 reset 관계를 포함한 cold boot 적합성은 미검증이다. [전원 기동 시간](power-startup-timing.md)의 Mini Card PERST# 관계를 유지하며 Linux rescan으로 대체하지 않는다.
+
+외부 USB 시험과 X61 내부 시험은 공기 흐름, 덮개, 케이블 귀환 및 전원 노이즈 조건이 다르다. 다음은 향후 조립품 시험 조건이며 측정 완료 기록이 아니다.
+
+- 외부 벤치: 정해진 USB 전원 허용 조건에서 무부하/부하 변화, 네 regulator의 Cout에서 짧은 ground-spring 측정, USB/PCIe 트래픽 동작 상태 및 케이블 조건 기록.
+- X61 내부: 실제 WWAN 슬롯 전원·BIOS reset 파형, chassis/필름 간격, 닫힌 덮개·팬 및 CPU 부하를 고정한다. 열린 커버의 IR 관찰은 hotspot 탐색용이며 닫힌 상태의 가는 열전대 계측과 구분한다. 카드 인근 35/50°C의 부하 조건과 60/70°C의 차단·뜨거운 기동 억제 조건은 [열 시험 절차](thermal-environment-design.md)에 따른다. USB-C는 카드를 X61에서 분리한 외부 시험에 사용한다.
+- 독립 PCIe 벤치: Pi5·선택 FFC·MINI/CEM 한쪽 DUT·외부 PSU·베이스 및 케이블 귀환 조건을 [벤치 환경 검토](bench-environment-review.md)와 [기구 설계](bench-mechanical-design.md)에 맞춰 기록한다. 벤치의 배선/DRC 결과를 카드 EMC 통과 결과로 전용하지 않는다. [벤치 커패시터 선정](bench-capacitor-selection.md)의 전압·열·수명 조건도 유지한다.
+- FPGA·LDO·buck·인덕터·MLCC·USB bridge의 온도와 접합온도 추정 불확도를 각 제조사 정격과 비교한다. [카드 커패시터 선정](card-capacitor-selection.md)의 X5R 몸체 85°C 제한과 [선정 USB crystal](usb-c-hardware-design.md)의 −20…70°C 조건을 별도로 지킨다.
+- 초기 범위는 실내 비결로다. 10–85%RH와 가장 차가운 PCB 지점의 이슬점 대비 5°C 여유는 프로젝트 시험 목표다. flux·오염·probe가 분압/CT의 누설·기생을 바꾸는 영향을 확인한다.
+- ESD·전도/방사 EMI·USB eye·PCIe eye/jitter는 준비된 시험 장비/치구와 명시한 조건에서 평가한다. 부품 데이터시트 내성, ERC/DRC0, 모델 그림 또는 이 기하 JSON을 시험 통과 자료로 사용하지 않는다.
+
+이 기하 검토만을 근거로 GND plane을 분할하거나 USB 차동선에 감쇠 부품을 추가하지 않는다. 남은 Kelvin·slot sense·U8 CT·CC 및 일반 배선 이후 연속 기준면과 전원·감시 경로를 재확인하고 실제 노이즈·열·내성 측정으로 필요한 수정 범위를 정한다.
+
+## 재실행
+
+```powershell
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/audit_card_environment.py `
+  --candidate hardware/x61_accel/x61_accel.kicad_pcb `
+  --output docs/emi-noise-layout-final.json
+```
+
+위 명령은 실제 완성 후보를 저장한 뒤 사용할 예다. 결과의 `candidate_sha256`을 native DRC·regulator 귀환 검사·부하 Kelvin/로컬 SENSE 검사·USB/PCIe graph 검사와 대조한다. 저장 fill이 오래되었으면 설계 파이프라인에서 재채운 후보를 사용한다. 감사는 직선 track centerline을 지원하고 arc를 조용히 직선으로 바꾸지 않고 명시적으로 중단한다. 이 문서 정리에서는 JSON·CAD·생성기·배선 스크립트를 수정하지 않았다.

@@ -5,15 +5,21 @@ from pathlib import Path
 import re,json,uuid,math,hashlib,subprocess,csv
 import xml.etree.ElementTree as ET
 import pcbnew as pcb
+from bench_capacitor_metadata import annotate_output, annotate_parts
 ROOT=Path(__file__).resolve().parents[1];CAD=ROOT/'hardware/pcie_interface_bench'
 BUILD=ROOT/'build/schematic-review';BUILD.mkdir(parents=True,exist_ok=True)
 LIB=Path('C:/Program Files/KiCad/9.0/share/kicad');CLI=LIB.parents[1]/'bin/kicad-cli.exe'
 parts={p['ref']:p for p in json.loads((CAD/'connectivity.json').read_text())['parts']}
+annotate_parts(parts)
+for shunt in ['R7','R8','R9','R10','R11']:
+    parts[shunt].update(value='0.01 1% 1W',footprint='bench:R_Vishay_WSLP1206_10mOhm',mpn='WSLP1206R0100FEA',datasheet='https://www.vishay.com/docs/30122/wslp.pdf')
+STATUS='B1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED'
 rootid='2d3308a6-cba8-5751-97c5-c1bcfc252fa9';symbols={};pages={};ends={};instances={};serial=0
 stamp=CAD/'generated-sha256.json';hashes=json.loads(stamp.read_text())
 def uid(k):return str(uuid.uuid5(uuid.NAMESPACE_URL,'bench-schematic-b1/'+k))
 def snap(x):return round(round(x/1.27)*1.27,4)
 def save(name,text):
+    text=annotate_output(name,text)
     if isinstance(text,str) and name.endswith('.kicad_sch'):text=re.sub(r'(?m)[ \t]+$','',text)
     data=text.encode() if isinstance(text,str) else text;p=CAD/name
     if p.exists():
@@ -85,7 +91,7 @@ def custom(name,units,width=22.86):
 
 def page(name,title):
     pages[name]={'title':title,'sheet':uid('sheet/'+name),'id':rootid if name=='pcie_interface_bench' else uid(name),'libs':set(),'body':[]}
-    note(name,title,20.32,15.24,2.0);note(name,'B0.1 / WIRED SCHEMATIC REVIEW - PCB ROUTING PENDING',20.32,22.86,1.1)
+    note(name,title,20.32,15.24,2.0);note(name,'B1 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN',20.32,22.86,1.1)
     return name
 
 def note(pg,text,x,y,size=1.1):
@@ -124,6 +130,8 @@ def add(pg,ref,key,x,y,unit=1,angle=0):
      (property "Reference" "{ref}" (at {rx} {ry} {angle%180}) (effects (font (size 1.1 1.1)) {align}))
      (property "Value" "{value}" (at {vx} {vy} {angle%180}) (effects (font (size .95 .95)) {align}))
      (property "Footprint" "{p['footprint']}" (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "{p.get('mpn','')}" (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "{p.get('datasheet','')}" (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))
      {''.join(f'(pin "{n}" (uuid "{uid(ref+str(unit)+n)}"))' for n,*_ in pins)}
      (instances (project "pcie_interface_bench" (path "{path}" (reference "{ref}") (unit {unit})))))''')
     coords={};cos=round(math.cos(math.radians(angle)));sin=round(math.sin(math.radians(angle)))
@@ -249,7 +257,7 @@ for i,prefix in enumerate(['M','C']):
     local(power,'LED_'+prefix,(x,182.88))
 t=add(power,'TP18',TP,325.12,236.22);gend(power,t['1'],'GND','D')
 note(power,'External current-limited PSU required. 50 milliohm shunts measure current; they do not limit it.',20.32,257.81)
-note(power,'Kelvin TP wiring must return independently to each shunt pad during PCB routing.',20.32,265.43)
+note(power,'10mOhm shunts: current = differential TP voltage / 0.01 Ohm; separate Kelvin traces to pads.',20.32,265.43)
 
 # Root is an honest system index; child sheets contain the actual circuits.
 note(root,'HOST MODULE: Raspberry Pi 5 + 64-bit Linux. This carrier contains no CPU or Root Complex.',20.32,45.72,1.4)
@@ -295,7 +303,7 @@ def split_wires(p):
 for name,p in pages.items():
     split_wires(p)
     text=f'''(kicad_sch (version 20250114) (generator "eeschema") (uuid "{p['id']}") (paper "A3")
-     (title_block (title "{p['title']}") (rev "B0.1") (comment 1 "WIRED SCHEMATIC REVIEW / PCB UNROUTED"))
+     (title_block (title "{p['title']}") (rev "B1") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
      (lib_symbols {''.join(symbols[k] for k in sorted(p['libs']))}) {''.join(p['body'])}
      {'(sheet_instances (path "/" (page "1")))' if name==root else ''} (embedded_fonts no))'''
     save(name+'.kicad_sch',text)
@@ -322,10 +330,10 @@ for drawing in b.GetDrawings():
     if isinstance(drawing,pcb.PCB_TEXT):
         text=drawing.GetText()
         if text in ('PCIe INTERFACE BENCH B0','B0: LOW POWER COLD BOOT TEST ONLY'):drawing.SetText(text.replace('B0','B0.1'))
-b.BuildConnectivity();pcb.ZONE_FILLER(b).Fill(b.Zones());b.GetTitleBlock().SetRevision('B0.1');pcb.SaveBoard(str(BUILD/'bench-redrawn.kicad_pcb'),b);save(root+'.kicad_pcb',(BUILD/'bench-redrawn.kicad_pcb').read_bytes())
-project=json.loads((CAD/(root+'.kicad_pro')).read_text());project['text_variables']['DESIGN_STATUS']='B0.1_UNROUTED_REVIEWED_DIVIDER';save(root+'.kicad_pro',json.dumps(project,indent=2)+'\n')
-save('connectivity.json',json.dumps({'status':'B0.1_UNROUTED_REVIEWED_DIVIDER','parts':list(parts.values())},indent=2)+'\n')
+b.BuildConnectivity();pcb.ZONE_FILLER(b).Fill(b.Zones());b.GetTitleBlock().SetRevision('B1');pcb.SaveBoard(str(BUILD/'bench-redrawn.kicad_pcb'),b);save(root+'.kicad_pcb',(BUILD/'bench-redrawn.kicad_pcb').read_bytes())
+project=json.loads((CAD/(root+'.kicad_pro')).read_text());project['text_variables']['DESIGN_STATUS']=STATUS;save(root+'.kicad_pro',json.dumps(project,indent=2)+'\n')
+save('connectivity.json',json.dumps({'status':STATUS,'parts':list(parts.values())},indent=2)+'\n')
 with (BUILD/'bench-bom.csv').open('w',newline='') as f:
-    w=csv.writer(f);w.writerow(['Reference','Value','Footprint']);w.writerows((p['ref'],p['value'],p['footprint']) for p in parts.values())
+    w=csv.writer(f);w.writerow(['Reference','Value','Footprint','MPN','Datasheet']);w.writerows((p['ref'],p['value'],p['footprint'],p.get('mpn',''),p.get('datasheet','')) for p in parts.values())
 save('bom.csv',(BUILD/'bench-bom.csv').read_bytes())
-print('Wired B0.1 schematic:',len(pages),'pages,',len(parts),'parts; host-sourced detector dividers applied.')
+print('Wired B1 schematic:',len(pages),'pages,',len(parts),'parts; host-sourced detector dividers applied.')

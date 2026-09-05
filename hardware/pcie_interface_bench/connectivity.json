@@ -1,5 +1,5 @@
 {
-  "status": "B0.1_UNROUTED_REVIEWED_DIVIDER",
+  "status": "B1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
   "parts": [
     {
       "ref": "JH1",
@@ -564,8 +564,8 @@
     },
     {
       "ref": "R7",
-      "value": "0.05 1% 0.25W",
-      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value": "0.01 1% 1W",
+      "footprint": "bench:R_Vishay_WSLP1206_10mOhm",
       "pins": {
         "1": "M_3V3_IN",
         "2": "M_3V3"
@@ -576,7 +576,9 @@
         87,
         0
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "mpn": "WSLP1206R0100FEA",
+      "datasheet": "https://www.vishay.com/docs/30122/wslp.pdf"
     },
     {
       "ref": "TP8",
@@ -610,7 +612,7 @@
     },
     {
       "ref": "C1",
-      "value": "1u 25V X7R",
+      "value": "1u 50V X7R",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "pins": {
         "1": "M_3V3",
@@ -622,12 +624,20 @@
         87,
         90
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1H105K125AB",
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "height_max_mm": 1.45,
+      "voltage_rating_V": 50,
+      "tolerance_percent": 10,
+      "temperature_min_C": -55,
+      "temperature_max_C": 125
     },
     {
       "ref": "R8",
-      "value": "0.05 1% 0.25W",
-      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value": "0.01 1% 1W",
+      "footprint": "bench:R_Vishay_WSLP1206_10mOhm",
       "pins": {
         "1": "M_1V5_IN",
         "2": "M_1V5"
@@ -638,7 +648,9 @@
         87,
         0
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "mpn": "WSLP1206R0100FEA",
+      "datasheet": "https://www.vishay.com/docs/30122/wslp.pdf"
     },
     {
       "ref": "TP10",
@@ -672,7 +684,7 @@
     },
     {
       "ref": "C2",
-      "value": "1u 25V X7R",
+      "value": "1u 50V X7R",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "pins": {
         "1": "M_1V5",
@@ -684,12 +696,20 @@
         87,
         90
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1H105K125AB",
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "height_max_mm": 1.45,
+      "voltage_rating_V": 50,
+      "tolerance_percent": 10,
+      "temperature_min_C": -55,
+      "temperature_max_C": 125
     },
     {
       "ref": "R9",
-      "value": "0.05 1% 0.25W",
-      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value": "0.01 1% 1W",
+      "footprint": "bench:R_Vishay_WSLP1206_10mOhm",
       "pins": {
         "1": "C_3V3_IN",
         "2": "C_3V3"
@@ -700,7 +720,9 @@
         87,
         0
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "mpn": "WSLP1206R0100FEA",
+      "datasheet": "https://www.vishay.com/docs/30122/wslp.pdf"
     },
     {
       "ref": "TP12",
@@ -734,7 +756,7 @@
     },
     {
       "ref": "C3",
-      "value": "1u 25V X7R",
+      "value": "1u 50V X7R",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "pins": {
         "1": "C_3V3",
@@ -746,12 +768,20 @@
         87,
         90
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1H105K125AB",
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "height_max_mm": 1.45,
+      "voltage_rating_V": 50,
+      "tolerance_percent": 10,
+      "temperature_min_C": -55,
+      "temperature_max_C": 125
     },
     {
       "ref": "R10",
-      "value": "0.05 1% 0.25W",
-      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value": "0.01 1% 1W",
+      "footprint": "bench:R_Vishay_WSLP1206_10mOhm",
       "pins": {
         "1": "C_12V_IN",
         "2": "C_12V"
@@ -762,7 +792,9 @@
         87,
         0
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "mpn": "WSLP1206R0100FEA",
+      "datasheet": "https://www.vishay.com/docs/30122/wslp.pdf"
     },
     {
       "ref": "TP14",
@@ -796,7 +828,7 @@
     },
     {
       "ref": "C4",
-      "value": "1u 25V X7R",
+      "value": "1u 50V X7R",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "pins": {
         "1": "C_12V",
@@ -808,12 +840,20 @@
         87,
         90
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1H105K125AB",
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "height_max_mm": 1.45,
+      "voltage_rating_V": 50,
+      "tolerance_percent": 10,
+      "temperature_min_C": -55,
+      "temperature_max_C": 125
     },
     {
       "ref": "R11",
-      "value": "0.05 1% 0.25W",
-      "footprint": "Resistor_SMD:R_1206_3216Metric",
+      "value": "0.01 1% 1W",
+      "footprint": "bench:R_Vishay_WSLP1206_10mOhm",
       "pins": {
         "1": "C_AUX_IN",
         "2": "C_AUX"
@@ -824,7 +864,9 @@
         87,
         0
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "mpn": "WSLP1206R0100FEA",
+      "datasheet": "https://www.vishay.com/docs/30122/wslp.pdf"
     },
     {
       "ref": "TP16",
@@ -858,7 +900,7 @@
     },
     {
       "ref": "C5",
-      "value": "1u 25V X7R",
+      "value": "1u 50V X7R",
       "footprint": "Capacitor_SMD:C_0805_2012Metric",
       "pins": {
         "1": "C_AUX",
@@ -870,7 +912,15 @@
         87,
         90
       ],
-      "sheet": "bench_power"
+      "sheet": "bench_power",
+      "manufacturer": "TDK",
+      "mpn": "C2012X7R1H105K125AB",
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB",
+      "height_max_mm": 1.45,
+      "voltage_rating_V": 50,
+      "tolerance_percent": 10,
+      "temperature_min_C": -55,
+      "temperature_max_C": 125
     },
     {
       "ref": "R12",
