@@ -1,0 +1,59 @@
+{
+  "published_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+  "previous_checkpoint": "checkpoint12-lineage.json",
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "steps": [
+    {
+      "id": "c69-return12",
+      "source_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+      "candidate_sha256": "fce28d3d23f6718336b36b536a4419f170456a476861eee20f92d8006a0d621a",
+      "audit": "c69-return12-audit.json",
+      "delta": "c69-return12-delta.json"
+    },
+    {
+      "id": "spi-terminal12",
+      "source_sha256": "fce28d3d23f6718336b36b536a4419f170456a476861eee20f92d8006a0d621a",
+      "candidate_sha256": "4715e1821c871381f93ff07be229b71ff455477bc93b8f2dd38abdae39f237aa",
+      "audit": "spi-terminal12-audit.json",
+      "delta": "spi-terminal12-delta.json"
+    },
+    {
+      "id": "spi-leaf12",
+      "source_sha256": "4715e1821c871381f93ff07be229b71ff455477bc93b8f2dd38abdae39f237aa",
+      "candidate_sha256": "fbab2292247ddf64ba4de70bf45ea38689158874968642ecf08000c659eb1bf4",
+      "audit": "spi-leaf12-audit.json",
+      "delta": "spi-leaf12-delta.json"
+    },
+    {
+      "id": "oe11",
+      "source_sha256": "fbab2292247ddf64ba4de70bf45ea38689158874968642ecf08000c659eb1bf4",
+      "candidate_sha256": "227f6cc1d8d62df24b09f07c7afc297388369e95cd9b0f3c6d27bc3692729720",
+      "audit": "oe11-audit.json",
+      "delta": "oe11-delta.json"
+    },
+    {
+      "id": "oe-width11",
+      "source_sha256": "227f6cc1d8d62df24b09f07c7afc297388369e95cd9b0f3c6d27bc3692729720",
+      "candidate_sha256": "f9511c93645f6f7e8025641a2753762278c35e1b10e357c5dc7df229eb66b129",
+      "audit": "oe-width11-audit.json",
+      "delta": "oe-width11-delta.json"
+    },
+    {
+      "id": "tdo10",
+      "source_sha256": "f9511c93645f6f7e8025641a2753762278c35e1b10e357c5dc7df229eb66b129",
+      "candidate_sha256": "838ee5b71918d6058775a58b62fb1b6c7ddabdb13471d580b1b46930d3661339",
+      "audit": "tdo10-audit.json",
+      "delta": "tdo10-delta.json"
+    },
+    {
+      "id": "tdo-stub10",
+      "source_sha256": "838ee5b71918d6058775a58b62fb1b6c7ddabdb13471d580b1b46930d3661339",
+      "candidate_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+      "audit": "tdo-stub10-audit.json",
+      "delta": "tdo-stub10-delta.json"
+    }
+  ],
+  "current_audit": "checkpoint10-original-audit.json",
+  "root_native_images_directly_inspected": 80,
+  "visual_manifest": "checkpoint10-visual-manifest.json"
+}

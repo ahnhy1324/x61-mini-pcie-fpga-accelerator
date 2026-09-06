@@ -1,0 +1,32 @@
+{
+  "source_sha256": "838ee5b71918d6058775a58b62fb1b6c7ddabdb13471d580b1b46930d3661339",
+  "candidate_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-tdo-stub11\\delta.json",
+  "integrated_delta_sha256": "6cc1688517158981a3612ef42d856a9ef79a3ae94cad2b6513c039895136dbdc",
+  "delta": {
+    "source": "build\\card-eight-manual-tdo-closure11\\candidate.kicad_pcb",
+    "source_sha256": "a0998e403ab758cdf9a59752626c6aad117a12f34edc791bdbb6f23cd3cd8151",
+    "candidate": "build\\card-eight-manual-tdo-stub11\\candidate.kicad_pcb",
+    "candidate_sha256": "ccaea660db43619ef58421c4a1e14b8c07321b0e70e5d346ff203f7a6adc5858",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "50936930-4c60-49d3-b92a-4f13a912030a",
+        "key": [
+          "track",
+          "JTAG_TDO",
+          10,
+          100000,
+          109435000,
+          106350000,
+          110000000,
+          106800000
+        ]
+      }
+    ],
+    "added": [],
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  }
+}

@@ -13,8 +13,8 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
-  "latest_manual_unconnected": 12,
+  "latest_manual_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+  "latest_manual_unconnected": 10,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
     "TP1/TP11 swap",
@@ -47,6 +47,9 @@
     "MAIN_FAULT:2verified terminal branches10tracks13.685930 mm retired; R132/TP31 F0.10-to0.15 mm literal45/straight rework",
     "USB TMS/TCK compact literal45 paths and AUX north FT supply via/contact review",
     "VIN In3 four proven padless terminal tracks3.063195 mm retired; active supply copper exact",
-    "TDI closure with explicit central TX and C69/C56 return tradeoffs; hostTMS shortened"
+    "TDI closure with explicit central TX and C69/C56 return tradeoffs; hostTMS shortened",
+    "OE explicit closure with 0.125 mm lower route except two measured 0.30 mm necks; upper loop retired",
+    "TDO 0.125 mm closure and all-eight-layer via review; source terminal retired",
+    "SPI_IO0 two proven padless branches and leaf via retired; C69 return simplified"
   ]
 }

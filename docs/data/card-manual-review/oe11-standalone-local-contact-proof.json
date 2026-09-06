@@ -1,0 +1,648 @@
+{
+  "source_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "candidate_sha256": "632b573cda586175adbe92c9f7b11ea4962174683e18449f2e08ac9f775019a9",
+  "native_errors": [],
+  "counts": {
+    "unconnected": 11,
+    "tracks": 5765,
+    "vias": 664
+  },
+  "DC_power_source_count": 21,
+  "DC": {
+    "CORE_1V1": {
+      "net": "CORE_1V1",
+      "source_pad": [
+        "L2",
+        "2"
+      ],
+      "source_pad_uuid": "6948d6a1-26ac-4cf5-9c67-c15b893e102e",
+      "total_pads": 51,
+      "source_connected_pad_count": 51,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 213.78314804813084,
+      "edge_counts": {
+        "native_same_net_object_pairs": 1213,
+        "positive_conductor_contact_pairs": 1212,
+        "positive_plane_contact_pairs": 19
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "IO_1V8": {
+      "net": "IO_1V8",
+      "source_pad": [
+        "L1",
+        "2"
+      ],
+      "source_pad_uuid": "9a3d2309-fd69-45a5-b614-9337ffbe6807",
+      "total_pads": 88,
+      "source_connected_pad_count": 88,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 478.1312661814182,
+      "edge_counts": {
+        "native_same_net_object_pairs": 1071,
+        "positive_conductor_contact_pairs": 1069,
+        "positive_plane_contact_pairs": 68
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "RAW_2V5": {
+      "net": "RAW_2V5",
+      "source_pad": [
+        "L3",
+        "2"
+      ],
+      "source_pad_uuid": "335339f7-b4e2-4314-a201-a738e6274864",
+      "total_pads": 8,
+      "source_connected_pad_count": 8,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 860,
+        "positive_conductor_contact_pairs": 859
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "AUX_2V5": {
+      "net": "AUX_2V5",
+      "source_pad": [
+        "FB1",
+        "2"
+      ],
+      "source_pad_uuid": "906d9d49-2380-49f2-bd74-62f3d8a60509",
+      "total_pads": 11,
+      "source_connected_pad_count": 11,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 200,
+        "positive_conductor_contact_pairs": 199
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "SERDES_2V5": {
+      "net": "SERDES_2V5",
+      "source_pad": [
+        "FB2",
+        "2"
+      ],
+      "source_pad_uuid": "b8a76ff1-c8a2-4e1b-9995-a4881e3c1884",
+      "total_pads": 7,
+      "source_connected_pad_count": 7,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 36,
+        "positive_conductor_contact_pairs": 36
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "SERDES_1V1": {
+      "net": "SERDES_1V1",
+      "source_pad": [
+        "FB3",
+        "2"
+      ],
+      "source_pad_uuid": "16375c2e-0395-4e4e-8432-5f4b92dd8932",
+      "total_pads": 7,
+      "source_connected_pad_count": 7,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 609,
+        "positive_conductor_contact_pairs": 609
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "RX_1V1": {
+      "net": "RX_1V1",
+      "source_pad": [
+        "FB4",
+        "2"
+      ],
+      "source_pad_uuid": "c7fe694a-45cb-474f-959b-c0623941c37b",
+      "total_pads": 5,
+      "source_connected_pad_count": 5,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 34,
+        "positive_conductor_contact_pairs": 34
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "TX_1V1": {
+      "net": "TX_1V1",
+      "source_pad": [
+        "FB5",
+        "2"
+      ],
+      "source_pad_uuid": "942e5d23-e8c8-4017-a05e-d8370645c80f",
+      "total_pads": 7,
+      "source_connected_pad_count": 7,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 115,
+        "positive_conductor_contact_pairs": 115
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_MAIN_3V3": {
+      "net": "USB_MAIN_3V3",
+      "source_pad": [
+        "L4",
+        "2"
+      ],
+      "source_pad_uuid": "803109ab-0ea8-4d95-b6ac-af634629fe53",
+      "total_pads": 8,
+      "source_connected_pad_count": 8,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 604,
+        "positive_conductor_contact_pairs": 604
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "SELECTED_3V3": {
+      "net": "SELECTED_3V3",
+      "source_pad": [
+        "U33",
+        "2"
+      ],
+      "source_pad_uuid": "9aac40b5-52bd-41f9-9a95-432026db50d1",
+      "total_pads": 9,
+      "source_connected_pad_count": 9,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 145,
+        "positive_conductor_contact_pairs": 145
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "VIN_PROTECTED": {
+      "net": "VIN_PROTECTED",
+      "source_pad": [
+        "U2",
+        "6"
+      ],
+      "source_pad_uuid": "aab2f467-ba7c-48f9-a0a8-1182a30ed944",
+      "total_pads": 30,
+      "source_connected_pad_count": 30,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 903,
+        "positive_conductor_contact_pairs": 903
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "SLOT_3V3": {
+      "net": "SLOT_3V3",
+      "source_pad": [
+        "J1",
+        "2"
+      ],
+      "source_pad_uuid": "df8303ed-cb3f-4e45-8924-18d892ad7f34",
+      "total_pads": 9,
+      "source_connected_pad_count": 9,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 166,
+        "positive_conductor_contact_pairs": 166
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_VBUS_5V": {
+      "net": "USB_VBUS_5V",
+      "source_pad": [
+        "J3",
+        "A4"
+      ],
+      "source_pad_uuid": "7aa3a392-cefd-4fb6-b5d0-a24565f6c5df",
+      "total_pads": 14,
+      "source_connected_pad_count": 14,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 374,
+        "positive_conductor_contact_pairs": 374
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_FT3V3": {
+      "net": "USB_FT3V3",
+      "source_pad": [
+        "U11",
+        "39"
+      ],
+      "source_pad_uuid": "94fbeb26-26a6-4d08-8d33-927d6575a0e7",
+      "total_pads": 20,
+      "source_connected_pad_count": 20,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 167,
+        "positive_conductor_contact_pairs": 167
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_AUX3V3": {
+      "net": "USB_AUX3V3",
+      "source_pad": [
+        "U13",
+        "1"
+      ],
+      "source_pad_uuid": "614c7b62-d158-4b04-b557-2e26a7f0541a",
+      "total_pads": 17,
+      "source_connected_pad_count": 17,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 185,
+        "positive_conductor_contact_pairs": 185
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_SWITCHED_5V": {
+      "net": "USB_SWITCHED_5V",
+      "source_pad": [
+        "U31",
+        "6"
+      ],
+      "source_pad_uuid": "73ea14b3-a06a-4c88-ad75-2aebc9c8a4cc",
+      "total_pads": 6,
+      "source_connected_pad_count": 6,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 29,
+        "positive_conductor_contact_pairs": 29
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_BRIDGE_5V": {
+      "net": "USB_BRIDGE_5V",
+      "source_pad": [
+        "U40",
+        "6"
+      ],
+      "source_pad_uuid": "90195269-d7b5-4b5c-8f0e-1b95d2d0f6e0",
+      "total_pads": 5,
+      "source_connected_pad_count": 5,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 51,
+        "positive_conductor_contact_pairs": 51
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_VPHY3V3": {
+      "net": "USB_VPHY3V3",
+      "source_pad": [
+        "FB20",
+        "2"
+      ],
+      "source_pad_uuid": "e4bb8957-28e8-40a6-b1b2-266b12c2d47a",
+      "total_pads": 3,
+      "source_connected_pad_count": 3,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 20,
+        "positive_conductor_contact_pairs": 20
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_VPLL3V3": {
+      "net": "USB_VPLL3V3",
+      "source_pad": [
+        "FB21",
+        "2"
+      ],
+      "source_pad_uuid": "b4cf18db-b816-4bd8-afe0-abe243a6a3d9",
+      "total_pads": 3,
+      "source_connected_pad_count": 3,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 25,
+        "positive_conductor_contact_pairs": 25
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_FT_VCCA1V8": {
+      "net": "USB_FT_VCCA1V8",
+      "source_pad": [
+        "U11",
+        "37"
+      ],
+      "source_pad_uuid": "2c60ce15-ea35-432c-ac36-1749aeba7583",
+      "total_pads": 2,
+      "source_connected_pad_count": 2,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 9,
+        "positive_conductor_contact_pairs": 9
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    },
+    "USB_FT_CORE1V8": {
+      "net": "USB_FT_CORE1V8",
+      "source_pad": [
+        "U11",
+        "38"
+      ],
+      "source_pad_uuid": "5f272377-4fe7-4461-8782-221aeff05419",
+      "total_pads": 2,
+      "source_connected_pad_count": 2,
+      "connected_component_count": 1,
+      "source_connected_plane_area_mm2": 0.0,
+      "edge_counts": {
+        "native_same_net_object_pairs": 10,
+        "positive_conductor_contact_pairs": 10
+      },
+      "contact_thresholds_mm2": {
+        "conductor": 1e-08,
+        "plane": 1e-05
+      },
+      "pass": true,
+      "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+      "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+    }
+  },
+  "GND": {
+    "net": "GND",
+    "source_pad": [
+      "J1",
+      "4"
+    ],
+    "source_pad_uuid": "3a4b18f2-c1e1-40a4-89eb-66db1c9c533b",
+    "total_pads": 340,
+    "source_connected_pad_count": 340,
+    "connected_component_count": 1,
+    "source_connected_plane_area_mm2": 2050.605548526636,
+    "edge_counts": {
+      "native_same_net_object_pairs": 1953,
+      "positive_conductor_contact_pairs": 1953,
+      "positive_plane_contact_pairs": 344
+    },
+    "contact_thresholds_mm2": {
+      "conductor": 1e-08,
+      "plane": 1e-05
+    },
+    "pass": true,
+    "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+    "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects."
+  },
+  "non_copper_token_proof": {
+    "pass": true,
+    "definition_counts": {
+      "version": 1,
+      "generator": 1,
+      "generator_version": 1,
+      "general": 1,
+      "paper": 1,
+      "title_block": 1,
+      "layers": 1,
+      "setup": 1,
+      "net": 422,
+      "footprint": 307,
+      "gr_line": 28,
+      "gr_arc": 5,
+      "gr_text": 34,
+      "zone": 6,
+      "embedded_fonts": 1
+    },
+    "all_footprint_pad_model_field_and_drawing_tokens_exact": true,
+    "zone_definition_tokens_exact_fill_cache_only_may_differ": true
+  },
+  "preserved_power_copper": {
+    "GND": {
+      "all_copper_objects_exact": true,
+      "objects": 732
+    },
+    "IO_1V8": {
+      "all_copper_objects_exact": true,
+      "objects": 464
+    },
+    "CORE_1V1": {
+      "all_copper_objects_exact": true,
+      "objects": 275
+    },
+    "VIN_PROTECTED": {
+      "all_copper_objects_exact": true,
+      "objects": 363
+    },
+    "USB_VBUS_5V": {
+      "all_copper_objects_exact": true,
+      "objects": 189
+    },
+    "USB_AUX3V3": {
+      "all_copper_objects_exact": true,
+      "objects": 145
+    },
+    "USB_FT3V3": {
+      "all_copper_objects_exact": true,
+      "objects": 119
+    },
+    "USB_MAIN_3V3": {
+      "all_copper_objects_exact": true,
+      "objects": 214
+    }
+  },
+  "changed_nets": [
+    "USB_JTAG_OE_N"
+  ],
+  "new_vias": [
+    {
+      "position_mm": [
+        111.95,
+        114.5
+      ],
+      "uuid": "310bcf73-a62d-4111-8743-a1e443e5de7a",
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15,
+      "pad_overlaps": []
+    }
+  ],
+  "oe": {
+    "before": {
+      "tracks": 21,
+      "vias": 4,
+      "total_track_length_mm": 21.879954496604267,
+      "numbered_pad_groups": [
+        [
+          "4285fd67-2174-467e-9d37-50d332a1bb64",
+          "68960408-2235-4d02-8c2d-999d668fcde0",
+          "8cdd6349-fb1b-45e9-a420-52d9c273a2cd"
+        ],
+        [
+          "99185599-8bbe-49ad-9f31-ee3e70708760"
+        ]
+      ],
+      "layers": {
+        "F.Cu": 10.441190103051614,
+        "In2.Cu": 10.044218665388811,
+        "In5.Cu": 0,
+        "B.Cu": 1.3945457281638396
+      }
+    },
+    "after": {
+      "tracks": 35,
+      "vias": 4,
+      "total_track_length_mm": 68.62532991967184,
+      "numbered_pad_groups": [
+        [
+          "4285fd67-2174-467e-9d37-50d332a1bb64",
+          "68960408-2235-4d02-8c2d-999d668fcde0",
+          "8cdd6349-fb1b-45e9-a420-52d9c273a2cd",
+          "99185599-8bbe-49ad-9f31-ee3e70708760"
+        ]
+      ],
+      "layers": {
+        "F.Cu": 5.134928878230495,
+        "In2.Cu": 53.29674378216467,
+        "In5.Cu": 9.165990257669732,
+        "B.Cu": 1.0276670016069567
+      }
+    }
+  },
+  "delta_counts": {
+    "removed": {
+      "tracks": 9,
+      "vias": 1
+    },
+    "added": {
+      "tracks": 23,
+      "vias": 1
+    }
+  },
+  "upper_removed_track_length_mm": 7.313089445039167,
+  "upper_new_F_length_mm": 1.6399494936611665,
+  "interpretation": "OE closure uses one new padless .35/.15 transfer and retires a redundant upper via; same total via count. All other nets and explicit GND returns remain exact. Existing eight layers fixed. Saved positive DC contact and topology checks, not EMI/thermal simulation."
+}

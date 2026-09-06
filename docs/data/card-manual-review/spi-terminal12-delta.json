@@ -1,0 +1,58 @@
+{
+  "source_sha256": "fce28d3d23f6718336b36b536a4419f170456a476861eee20f92d8006a0d621a",
+  "candidate_sha256": "4715e1821c871381f93ff07be229b71ff455477bc93b8f2dd38abdae39f237aa",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-spi-io0-terminal12\\delta.json",
+  "integrated_delta_sha256": "ff41c3cc6f2a7cb40bb2371f2f081775b367962e9328d80e5d862847fc91f13b",
+  "delta": {
+    "source": "build\\card-eight-manual-c69-return12\\candidate.kicad_pcb",
+    "source_sha256": "b7f3fb3e8b0c3fca1fab865c3cb2dfd74da8ca474422be56210d2f14fc22db08",
+    "candidate": "build\\card-eight-manual-spi-io0-terminal12\\candidate.kicad_pcb",
+    "candidate_sha256": "cca88954ce8ae993cee7f7f28b42bc5ac1c988d344d2f4ca08fcfea4540315da",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "484414ee-3d87-4be0-85ed-4e608b487a79",
+        "key": [
+          "track",
+          "/configuration/SPI_IO0",
+          8,
+          100000,
+          119149999,
+          100350000,
+          119800000,
+          101000000
+        ]
+      },
+      {
+        "uuid": "ad433b17-070a-40d6-8d39-505739e9d836",
+        "key": [
+          "track",
+          "/configuration/SPI_IO0",
+          8,
+          100000,
+          119800000,
+          101000000,
+          119800000,
+          105400000
+        ]
+      },
+      {
+        "uuid": "be6b190a-c167-47a9-b5ab-213aba1eb6bb",
+        "key": [
+          "track",
+          "/configuration/SPI_IO0",
+          8,
+          100000,
+          116500000,
+          108700000,
+          119800000,
+          105400000
+        ]
+      }
+    ],
+    "added": [],
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  }
+}

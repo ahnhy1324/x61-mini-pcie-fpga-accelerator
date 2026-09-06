@@ -1,0 +1,896 @@
+{
+  "source_sha256": "e38697f53a1ad866c84d371590baecd525fed6df8df08e4c4867e9add07d99e8",
+  "candidate_sha256": "a0998e403ab758cdf9a59752626c6aad117a12f34edc791bdbb6f23cd3cd8151",
+  "all_new_track_width_mm": 0.125,
+  "new_vias": [
+    {
+      "net": "JTAG_TDO",
+      "at": [
+        114.6,
+        108.6
+      ],
+      "diameter": 0.35,
+      "drill": 0.15
+    },
+    {
+      "net": "JTAG_TDO",
+      "at": [
+        116.5,
+        108.7
+      ],
+      "diameter": 0.35,
+      "drill": 0.15
+    }
+  ],
+  "new_length_mm_by_layer": {
+    "In2.Cu": 8.437361107568208,
+    "In3.Cu": 1.9414213562373095,
+    "In5.Cu": 14.102922061357857
+  },
+  "new_total_length_mm": 24.481704525163373,
+  "total_TDO_track_length_mm": 36.02648386493939,
+  "minimum_new_foreign_copper_gap_mm": 0.13750000000000281,
+  "new_copper_clearance": [
+    {
+      "uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.19750000000000512,
+      "nearest": {
+        "uuid": "7230250e-ffb8-4151-93c8-15112a8a6b36",
+        "net": "INIT_N",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.20037891692348944,
+      "nearest": {
+        "uuid": "7230250e-ffb8-4151-93c8-15112a8a6b36",
+        "net": "INIT_N",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.13750000000000281,
+      "nearest": {
+        "uuid": "c229bf82-1851-4d6a-8589-0299a33eef7b",
+        "net": "JTAG_TMS",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.23821427823298522,
+      "nearest": {
+        "uuid": "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
+        "net": "SERDES_2V5",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.23819973184398022,
+      "nearest": {
+        "uuid": "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
+        "net": "SERDES_2V5",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.16435372015210806,
+      "nearest": {
+        "uuid": "776bb229-d966-49c7-9cfd-2c33d96418fe",
+        "net": "CORE_1V1",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.16249999999999432,
+      "nearest": {
+        "uuid": "42740ffc-8603-4162-a7ba-cfd2d2911b1e",
+        "net": "CORE_1V1",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "kind": "PCB_TRACK",
+      "layer": "In2.Cu",
+      "minimum_foreign_copper_gap_mm": 0.3128009999999932,
+      "nearest": {
+        "uuid": "36bc3a4c-ae48-4d69-9033-f6bcfef21cd7",
+        "net": "CORE_1V1",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "kind": "PCB_TRACK",
+      "layer": "In3.Cu",
+      "minimum_foreign_copper_gap_mm": 0.31352763759578045,
+      "nearest": {
+        "uuid": "92a303b5-7d60-4bf7-8b4f-973910679b0d",
+        "net": "TX_1V1",
+        "layer": "In3.Cu"
+      }
+    },
+    {
+      "uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "kind": "PCB_TRACK",
+      "layer": "In3.Cu",
+      "minimum_foreign_copper_gap_mm": 0.33011065704396236,
+      "nearest": {
+        "uuid": "a90ccf39-1337-4fe0-b763-f8892472012a",
+        "net": "INPUT_OK",
+        "layer": "In3.Cu"
+      }
+    },
+    {
+      "uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.2117643388297491,
+      "nearest": {
+        "uuid": "06133d10-5b5f-4431-ab6e-0ae30b503bb2",
+        "net": "USB_MAIN_3V3",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.20250000000001478,
+      "nearest": {
+        "uuid": "a90ccf39-1337-4fe0-b763-f8892472012a",
+        "net": "INPUT_OK",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.16883538234826237,
+      "nearest": {
+        "uuid": "25fcf913-93d4-45ef-a0e7-106a5f3d0b80",
+        "net": "KELVIN_TX_1V1",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.17749999999999488,
+      "nearest": {
+        "uuid": "c4b10f19-c115-4933-9212-643a37544c85",
+        "net": "KELVIN_VIN_PROTECTED",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.1546932467245356,
+      "nearest": {
+        "uuid": "c4b10f19-c115-4933-9212-643a37544c85",
+        "net": "KELVIN_VIN_PROTECTED",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "kind": "PCB_TRACK",
+      "layer": "In5.Cu",
+      "minimum_foreign_copper_gap_mm": 0.16215209710499065,
+      "nearest": {
+        "uuid": "c4b10f19-c115-4933-9212-643a37544c85",
+        "net": "KELVIN_VIN_PROTECTED",
+        "layer": "In5.Cu"
+      }
+    },
+    {
+      "uuid": "6853b4f4-ce8d-417e-b53e-bc39fa813746",
+      "kind": "PCB_VIA",
+      "layer": "F.Cu",
+      "minimum_foreign_copper_gap_mm": 0.20000000000000284,
+      "nearest": {
+        "uuid": "36bc3a4c-ae48-4d69-9033-f6bcfef21cd7",
+        "net": "CORE_1V1",
+        "layer": "In2.Cu"
+      }
+    },
+    {
+      "uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "kind": "PCB_VIA",
+      "layer": "F.Cu",
+      "minimum_foreign_copper_gap_mm": 0.1592635176016233,
+      "nearest": {
+        "uuid": "f4b18570-e457-4ab5-9e61-12ddd5367426",
+        "net": "USB_MAIN_3V3",
+        "layer": "In5.Cu"
+      }
+    }
+  ],
+  "positive_original_endpoint_contacts": [
+    {
+      "new_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "contact_uuid": "a7a3b803-3957-4cb1-b815-c73823372a75",
+      "contact_original": true,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.013267705471236768
+    },
+    {
+      "new_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_uuid": "a5e3b09e-ef7d-4473-bbc9-afa45ef1572b",
+      "contact_original": true,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01267445546073884
+    },
+    {
+      "new_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "contact_uuid": "a5e3b09e-ef7d-4473-bbc9-afa45ef1572b",
+      "contact_original": true,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01284250236670059
+    }
+  ],
+  "all_positive_new_copper_contacts": [
+    {
+      "new_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "contact_uuid": "a7a3b803-3957-4cb1-b815-c73823372a75",
+      "contact_original": true,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.013267705471236768
+    },
+    {
+      "new_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "contact_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288873903000586
+    },
+    {
+      "new_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "contact_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288816774404427
+    },
+    {
+      "new_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "contact_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288873903000586
+    },
+    {
+      "new_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "contact_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288816774404429
+    },
+    {
+      "new_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "contact_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288873903000095
+    },
+    {
+      "new_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "contact_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288873903000095
+    },
+    {
+      "new_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "contact_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288816774404562
+    },
+    {
+      "new_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "contact_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288874100122893
+    },
+    {
+      "new_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "contact_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288816774404562
+    },
+    {
+      "new_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "contact_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288972532976205
+    },
+    {
+      "new_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "contact_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288874100122894
+    },
+    {
+      "new_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "contact_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288972532976205
+    },
+    {
+      "new_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "contact_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.012288896941762906
+    },
+    {
+      "new_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "contact_uuid": "6853b4f4-ce8d-417e-b53e-bc39fa813746",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.01326764549020299
+    },
+    {
+      "new_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "contact_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.01228889694176291
+    },
+    {
+      "new_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.010660439214548513
+    },
+    {
+      "new_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_uuid": "6853b4f4-ce8d-417e-b53e-bc39fa813746",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.013267705471236763
+    },
+    {
+      "new_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.012288873902999759
+    },
+    {
+      "new_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "contact_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.01319459356901606
+    },
+    {
+      "new_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "contact_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.012288873902999759
+    },
+    {
+      "new_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "contact_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.013267645490203593
+    },
+    {
+      "new_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "contact_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873903000062
+    },
+    {
+      "new_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "contact_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873903000059
+    },
+    {
+      "new_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "contact_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873902999759
+    },
+    {
+      "new_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "contact_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873902999759
+    },
+    {
+      "new_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "contact_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873903000309
+    },
+    {
+      "new_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "contact_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01228887390300046
+    },
+    {
+      "new_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "contact_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288873903000307
+    },
+    {
+      "new_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_uuid": "a5e3b09e-ef7d-4473-bbc9-afa45ef1572b",
+      "contact_original": true,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01267445546073884
+    },
+    {
+      "new_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.012288908437762891
+    },
+    {
+      "new_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01228887390300046
+    },
+    {
+      "new_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "contact_uuid": "a5e3b09e-ef7d-4473-bbc9-afa45ef1572b",
+      "contact_original": true,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01284250236670059
+    },
+    {
+      "new_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "contact_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.01228890843776289
+    },
+    {
+      "new_uuid": "6853b4f4-ce8d-417e-b53e-bc39fa813746",
+      "contact_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "contact_original": false,
+      "layer": "In2.Cu",
+      "overlap_mm2": 0.01326764549020298
+    },
+    {
+      "new_uuid": "6853b4f4-ce8d-417e-b53e-bc39fa813746",
+      "contact_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.013267705471236763
+    },
+    {
+      "new_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.01066043921454851
+    },
+    {
+      "new_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "contact_original": false,
+      "layer": "In3.Cu",
+      "overlap_mm2": 0.013194593569016054
+    },
+    {
+      "new_uuid": "3de884f8-a53e-478b-a073-9c4364abcaaf",
+      "contact_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "contact_original": false,
+      "layer": "In5.Cu",
+      "overlap_mm2": 0.013267645490203596
+    }
+  ],
+  "inside_angles": [
+    {
+      "layer": "In2.Cu",
+      "at": [
+        109.435,
+        105.95
+      ],
+      "inside_degrees": 135.0
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        109.76,
+        105.625
+      ],
+      "inside_degrees": 135.0
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        113.7,
+        105.625
+      ],
+      "inside_degrees": 134.99999999999898
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        114.1,
+        106.025
+      ],
+      "inside_degrees": 135.00000000000102
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        114.1,
+        106.4
+      ],
+      "inside_degrees": 134.99999999999952
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        114.95,
+        107.25
+      ],
+      "inside_degrees": 134.99999999999952
+    },
+    {
+      "layer": "In2.Cu",
+      "at": [
+        114.95,
+        108.25
+      ],
+      "inside_degrees": 134.99999999999883
+    },
+    {
+      "layer": "In3.Cu",
+      "at": [
+        116.4,
+        108.6
+      ],
+      "inside_degrees": 134.99999999999594
+    },
+    {
+      "layer": "In5.Cu",
+      "at": [
+        116.1,
+        108.3
+      ],
+      "inside_degrees": 135.0
+    },
+    {
+      "layer": "In5.Cu",
+      "at": [
+        116.1,
+        107.6
+      ],
+      "inside_degrees": 134.99999999999994
+    },
+    {
+      "layer": "In5.Cu",
+      "at": [
+        124.5,
+        99.2
+      ],
+      "inside_degrees": 135.00000000000006
+    },
+    {
+      "layer": "In5.Cu",
+      "at": [
+        125.05,
+        99.2
+      ],
+      "inside_degrees": 135.0
+    },
+    {
+      "layer": "In5.Cu",
+      "at": [
+        125.25,
+        99.4
+      ],
+      "inside_degrees": 135.0
+    }
+  ],
+  "saved_ground_plane_projections": [
+    {
+      "track_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.3999999999999915,
+      "centerline_over_saved_ground_mm": 0.02296907648205604,
+      "centerline_over_void_mm": 0.37703092351793543
+    },
+    {
+      "track_uuid": "b5913876-1a10-4f31-b162-4b08aee92755",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.3999999999999915,
+      "centerline_over_saved_ground_mm": 0.02296907648205604,
+      "centerline_over_void_mm": 0.37703092351793543
+    },
+    {
+      "track_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.4596194077712599,
+      "centerline_over_saved_ground_mm": 0.4596194077712599,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "bb4d7a0d-818e-48df-bfd6-2d6ee4d765cc",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.4596194077712599,
+      "centerline_over_saved_ground_mm": 0.4596194077712599,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 3.9399999999999977,
+      "centerline_over_saved_ground_mm": 3.8308163266524673,
+      "centerline_over_void_mm": 0.10918367334753043
+    },
+    {
+      "track_uuid": "89431de8-5434-46a6-93de-574bad62a32c",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 3.9399999999999977,
+      "centerline_over_saved_ground_mm": 3.8308163266524673,
+      "centerline_over_void_mm": 0.10918367334753043
+    },
+    {
+      "track_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.565685424949236,
+      "centerline_over_saved_ground_mm": 0.565685424949236,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "edb777ea-3caf-4ae9-a3bf-a8b6e08cd9c3",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.565685424949236,
+      "centerline_over_saved_ground_mm": 0.565685424949236,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.375,
+      "centerline_over_saved_ground_mm": 0.375,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "f74ad414-a6c3-4221-ab6c-5fd13361f5e4",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.375,
+      "centerline_over_saved_ground_mm": 0.375,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 1.2020815280171329,
+      "centerline_over_saved_ground_mm": 1.2020815280171329,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "a0741ac4-adb4-4c13-91a9-47d871bf01a2",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 1.2020815280171329,
+      "centerline_over_saved_ground_mm": 1.2020815280171329,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 1.0,
+      "centerline_over_saved_ground_mm": 1.0,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "b4baf55c-7fb3-4aaf-93c8-51ed27359706",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 1.0,
+      "centerline_over_saved_ground_mm": 1.0,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.4949747468305853,
+      "centerline_over_saved_ground_mm": 0.11947488306962623,
+      "centerline_over_void_mm": 0.37549986376095906
+    },
+    {
+      "track_uuid": "ecc8176f-d8fc-40d3-88fe-41dce970e566",
+      "track_layer": "In2.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.4949747468305853,
+      "centerline_over_saved_ground_mm": 0.11947488306962623,
+      "centerline_over_void_mm": 0.37549986376095906
+    },
+    {
+      "track_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "track_layer": "In3.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 1.8000000000000114,
+      "centerline_over_saved_ground_mm": 1.1625478649172294,
+      "centerline_over_void_mm": 0.637452135082782
+    },
+    {
+      "track_uuid": "afbea2e5-a9a3-48d4-a297-be696840a570",
+      "track_layer": "In3.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 1.8000000000000114,
+      "centerline_over_saved_ground_mm": 1.1625478649172294,
+      "centerline_over_void_mm": 0.637452135082782
+    },
+    {
+      "track_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "track_layer": "In3.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.14142135623731153,
+      "centerline_over_saved_ground_mm": 0.0,
+      "centerline_over_void_mm": 0.14142135623731153
+    },
+    {
+      "track_uuid": "cec3bb0b-7a7d-460e-869e-f623b499ca79",
+      "track_layer": "In3.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.14142135623731153,
+      "centerline_over_saved_ground_mm": 0.0,
+      "centerline_over_void_mm": 0.14142135623731153
+    },
+    {
+      "track_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.5656854249492461,
+      "centerline_over_saved_ground_mm": 0.19018525203719241,
+      "centerline_over_void_mm": 0.3755001729120537
+    },
+    {
+      "track_uuid": "12a3640a-00a4-4ef4-b97d-bdf9da6ff63d",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.5656854249492461,
+      "centerline_over_saved_ground_mm": 0.19018525203719241,
+      "centerline_over_void_mm": 0.3755001729120537
+    },
+    {
+      "track_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.7000000000000028,
+      "centerline_over_saved_ground_mm": 0.7000000000000028,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "902bd6b7-0688-4ee6-8d1c-8471304a69f3",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.7000000000000028,
+      "centerline_over_saved_ground_mm": 0.7000000000000028,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 11.879393923933996,
+      "centerline_over_saved_ground_mm": 11.879393923933996,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "ea70d363-e17c-4090-94f3-5e42b128e2bb",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 11.879393923933996,
+      "centerline_over_saved_ground_mm": 11.879393923933996,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.5499999999999972,
+      "centerline_over_saved_ground_mm": 0.5499999999999972,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "f884a38d-effd-42b3-b2f3-6440f0bfd510",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.5499999999999972,
+      "centerline_over_saved_ground_mm": 0.5499999999999972,
+      "centerline_over_void_mm": 0.0
+    },
+    {
+      "track_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.28284271247462306,
+      "centerline_over_saved_ground_mm": 0.006167369517272989,
+      "centerline_over_void_mm": 0.27667534295735
+    },
+    {
+      "track_uuid": "3f7ea358-250a-4c2e-ac63-25905fde8deb",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.28284271247462306,
+      "centerline_over_saved_ground_mm": 0.006167369517272989,
+      "centerline_over_void_mm": 0.27667534295735
+    },
+    {
+      "track_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In1.Cu",
+      "length_mm": 0.125,
+      "centerline_over_saved_ground_mm": 0.0,
+      "centerline_over_void_mm": 0.125
+    },
+    {
+      "track_uuid": "0593836b-ff9d-4524-9a6a-663c73d9d482",
+      "track_layer": "In5.Cu",
+      "ground_layer": "In6.Cu",
+      "length_mm": 0.125,
+      "centerline_over_saved_ground_mm": 0.0,
+      "centerline_over_void_mm": 0.125
+    }
+  ],
+  "method": "Exact saved copper polygon distances and positive overlap; every original conductor is unchanged. Ground-plane projections report local voids for final SI/return review, not impedance validation."
+}

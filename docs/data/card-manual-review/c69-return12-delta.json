@@ -1,0 +1,59 @@
+{
+  "source_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "candidate_sha256": "fce28d3d23f6718336b36b536a4419f170456a476861eee20f92d8006a0d621a",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-c69-return12\\delta.json",
+  "integrated_delta_sha256": "358c75082af09c4dbe935a3a2eb5e11dc2760a9b156a8893ad1e09b1fbbb5591",
+  "delta": {
+    "source": "build\\card-eight-manual-tdi-closure12\\candidate.kicad_pcb",
+    "source_sha256": "83637c3072b9880f0dbe3e90ca319af9eee13f7e54e389d0d2757c5de9b65354",
+    "candidate": "build\\card-eight-manual-c69-return12\\candidate.kicad_pcb",
+    "candidate_sha256": "b7f3fb3e8b0c3fca1fab865c3cb2dfd74da8ca474422be56210d2f14fc22db08",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "905c508e-8f0d-4dae-8c12-8008941634aa",
+        "key": [
+          "track",
+          "GND",
+          2,
+          150000,
+          114850000,
+          103960000,
+          115500000,
+          103550000
+        ]
+      },
+      {
+        "uuid": "6da00d2f-e6fa-4dfc-9716-0fdbd6a5c1e6",
+        "key": [
+          "track",
+          "GND",
+          2,
+          150000,
+          115500000,
+          103130000,
+          115500000,
+          103550000
+        ]
+      }
+    ],
+    "added": [
+      {
+        "uuid": "e6a7687b-9538-4786-8c1b-183a1092dceb",
+        "key": [
+          "track",
+          "GND",
+          2,
+          150000,
+          114850000,
+          103960000,
+          115500000,
+          103130000
+        ]
+      }
+    ],
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  }
+}

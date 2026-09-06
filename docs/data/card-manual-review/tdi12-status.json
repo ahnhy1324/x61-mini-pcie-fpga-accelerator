@@ -1,0 +1,161 @@
+{
+  "source_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+  "copper_layers": 8,
+  "unconnected": 12,
+  "tracks": 5751,
+  "vias": 664,
+  "native_errors": 0,
+  "native_warnings": 72,
+  "warning_types": {
+    "via_dangling": 31,
+    "track_dangling": 41
+  },
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "final_whole_board_review_complete": false,
+  "layers": [
+    {
+      "label": "F.Cu",
+      "path": "assets/routing/manual/F_Cu.svg",
+      "sha256": "5f371f709a89e8082b9c7662f627749355b51955940d3d6492ff6b8f4d84d558"
+    },
+    {
+      "label": "In1.Cu",
+      "path": "assets/routing/manual/In1_Cu.svg",
+      "sha256": "30417ae283e59c9a4cec21c75467c0659ad3bd71d0524865e4f6810363174a09"
+    },
+    {
+      "label": "In2.Cu",
+      "path": "assets/routing/manual/In2_Cu.svg",
+      "sha256": "9a9b0df5f2917efb9559585cefa46fe8cadc0563f74e6e8f3cf07de1b82b1e50"
+    },
+    {
+      "label": "In3.Cu",
+      "path": "assets/routing/manual/In3_Cu.svg",
+      "sha256": "945384610e5ca184b01c148546dc4cda944496e9d63ec0272cd87b50508b4f5f"
+    },
+    {
+      "label": "In4.Cu",
+      "path": "assets/routing/manual/In4_Cu.svg",
+      "sha256": "763378a02e4eed6a1f531b60b2b9ffb5083314a0495d52c43a9c02c462997347"
+    },
+    {
+      "label": "In5.Cu",
+      "path": "assets/routing/manual/In5_Cu.svg",
+      "sha256": "4ad4db0d44aa78592a26f6ac2dbc07702ce2beee3cf3c508a17a502ebf20e316"
+    },
+    {
+      "label": "In6.Cu",
+      "path": "assets/routing/manual/In6_Cu.svg",
+      "sha256": "8d5971a552898bc10f9bccce37e927a6bbfbd1286e631300573207b61c87859f"
+    },
+    {
+      "label": "B.Cu",
+      "path": "assets/routing/manual/B_Cu.svg",
+      "sha256": "90b26c05bd106c049fd2e78b8ddff266b7472e12496df9f98eec026b5f789b11"
+    }
+  ],
+  "audit": "docs/data/card-manual-review/audit.json",
+  "reset_segments_before": 31,
+  "reset_segments_after": 9,
+  "reset_width_before_mm": 0.1,
+  "reset_width_after_mm": 0.125,
+  "reset_length_before_mm": 8.79871250277296,
+  "reset_length_after_mm": 8.802196961967,
+  "remaining_nets": [
+    "AUX_EN",
+    "AUX_GROUP_OK",
+    "CORE_EN",
+    "CORE_GROUP_OK",
+    "INPUT_OK",
+    "IO_OK",
+    "JTAG_ISOLATE_N",
+    "JTAG_TDO",
+    "USB_JTAG_OE_N"
+  ],
+  "spi_io3_segments_before": 33,
+  "spi_io3_segments_after": 3,
+  "spi_io3_width_after_mm": 0.15,
+  "removed_spi_open_stub_length_mm": 16.09044658180857,
+  "eedo_segments_before": 45,
+  "eedo_segments_after": 5,
+  "eedo_width_after_mm": 0.15,
+  "usb_ft_width_mm": 0.3,
+  "schematic_erc_errors": 0,
+  "spi_io3_in5_segments_before": 53,
+  "spi_io3_in5_segments_after": 25,
+  "spi_io3_in5_length_by_width_mm": {
+    "0.1": 2.2667261889578034,
+    "0.125": 9.90685424949238
+  },
+  "removed_led_terminal_tracks": 13,
+  "removed_led_terminal_length_mm": 14.429735816430817,
+  "removed_perst_terminal_tracks": 3,
+  "removed_perst_terminal_length_mm": 4.90824778,
+  "TP1_exposed_diameter_mm": 0.5,
+  "led_pg_in2_segments_before": 13,
+  "led_pg_in2_segments_after": 6,
+  "led_pg_in2_width_mm": 0.15,
+  "led_pg_in3_segments_before": 64,
+  "led_pg_in3_segments_after": 22,
+  "led_pg_in3_length_by_width_mm": {
+    "0.125": 10.432442995,
+    "0.1": 1.336335137
+  },
+  "long_terminal_tracks_removed": 12,
+  "long_terminal_length_removed_mm": 42.59841906656195,
+  "latest_review_date": "2026-09-07",
+  "eedata_new_width_mm": 0.125,
+  "eedata_new_length_mm": 25.129673,
+  "eedata_added_tracks": 15,
+  "vbus_vertical_main_width_mm": 0.35,
+  "vbus_vertical_local_width_mm": 0.3,
+  "removed_serdes_terminal_length_mm": 2.931371,
+  "removed_serdes_terminal_vias": 1,
+  "removed_aux_north_terminal_length_mm": 14.440483,
+  "eedata_added_vias": 1,
+  "eedata_change_total_via_delta": 0,
+  "selected_supply_before_length_mm": 2.42588844971114,
+  "selected_supply_after_length_mm": 1.2717514421272202,
+  "selected_supply_before_width_mm": 0.1,
+  "selected_supply_after_width_mm": 0.15,
+  "selected_supply_before_segments": 8,
+  "selected_supply_after_segments": 3,
+  "eecs_connected": true,
+  "all_rails_ok_connected": true,
+  "all_new_length_mm": 2.090244,
+  "all_new_width_mm": 0.125,
+  "C114_move_mm": [
+    0,
+    0.15
+  ],
+  "removed_tck_terminal_tracks": 4,
+  "removed_tck_terminal_length_mm": 1.955486,
+  "selected_inner_retired_vias": 1,
+  "latest_lineage": "docs/data/card-manual-review/checkpoint12-lineage.json",
+  "cc_high_removed_terminal_tracks": 12,
+  "cc_high_removed_terminal_length_mm": 14.659887818375694,
+  "TP14_lead_width_mm": 0.15,
+  "TP14_lead_length_mm": 1.3323401871576772,
+  "usb_jtag_arm_connected": true,
+  "arm_new_vias": 2,
+  "arm_U17_3_VIP_required": true,
+  "arm_main_width_mm": 0.125,
+  "arm_upper_local_width_mm": 0.1,
+  "arm_aux_width_mm": 0.18,
+  "arm_aux_added_length_mm": 0.2899494936611582,
+  "main_fault_removed_terminal_tracks": 10,
+  "main_fault_removed_terminal_length_mm": 13.685929748835946,
+  "main_fault_active_F_width_mm": 0.15,
+  "root_direct_native_images_this_checkpoint": 62,
+  "compact_TMS_length_mm": [
+    67.4778706244,
+    13.4267124135
+  ],
+  "compact_TCK_length_mm": [
+    18.8762542186,
+    9.61875342865
+  ],
+  "vin_terminal_removed_length_mm": 3.06319465,
+  "tdi_new_copper_length_mm": 22.8580266748
+}

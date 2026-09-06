@@ -1,0 +1,305 @@
+{
+  "source_sha256": "227f6cc1d8d62df24b09f07c7afc297388369e95cd9b0f3c6d27bc3692729720",
+  "candidate_sha256": "f9511c93645f6f7e8025641a2753762278c35e1b10e357c5dc7df229eb66b129",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-usb-jtag-manual\\oe-lower-width-v1\\delta.json",
+  "integrated_delta_sha256": "cf9c367cbb7d0acd2d676208006c67d1bb4f3c0b4f34d9a1ade7404cfb854cb4",
+  "delta": {
+    "source": "build\\card-eight-usb-jtag-manual\\oe-compact-upper-v1\\candidate.kicad_pcb",
+    "source_sha256": "632b573cda586175adbe92c9f7b11ea4962174683e18449f2e08ac9f775019a9",
+    "candidate": "build\\card-eight-usb-jtag-manual\\oe-lower-width-v1\\candidate.kicad_pcb",
+    "candidate_sha256": "146a0b7008830c2b5a8e854e61e7790ee91619ecc6f7439b2f7c3e22db738af3",
+    "removed": [
+      {
+        "uuid": "09bb06b5-e6e3-4636-a5d3-c21fb8ad671e",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          111490000,
+          114040000,
+          111950000,
+          114500000
+        ]
+      },
+      {
+        "uuid": "4627d084-8e87-46f6-b16a-11d62511bb32",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          105390000,
+          114040000,
+          111490000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "ae240f01-825f-4275-96e4-ab9c52151c4a",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          103675000,
+          113800000,
+          105150000,
+          113800000
+        ]
+      },
+      {
+        "uuid": "ba662ddf-625b-4b3a-9dac-8d49385072c4",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          103250000,
+          114225000,
+          103675000,
+          113800000
+        ]
+      },
+      {
+        "uuid": "f3febc65-65a5-4425-8698-c3b7996d439f",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          105150000,
+          113800000,
+          105390000,
+          114040000
+        ]
+      }
+    ],
+    "added": [
+      {
+        "uuid": "4bf4dca0-1b90-4ee4-bd60-ce9549c20b81",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          111490000,
+          114040000,
+          111950000,
+          114500000
+        ]
+      },
+      {
+        "uuid": "896522f4-0522-4354-88bc-b92882f2ed0d",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          107550000,
+          114040000,
+          111490000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "4cbd69c4-fe39-4146-9a39-404377a446dc",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          107250000,
+          114040000,
+          107550000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "2ba14c29-0058-4596-b46d-de3cace4747e",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          106000000,
+          114040000,
+          107250000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "c1422968-572e-4db1-8e0e-1b3a2cf6a063",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          100000,
+          105700000,
+          114040000,
+          106000000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "54d536e8-2dcd-4611-a698-9a07ab98a419",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          105390000,
+          114040000,
+          105700000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "52907d62-77fa-4081-b65b-b0f2b50f6591",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          105150000,
+          113800000,
+          105390000,
+          114040000
+        ]
+      },
+      {
+        "uuid": "2c063c00-2cda-4c6c-9d42-d5cb65cb5e58",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          103675000,
+          113800000,
+          105150000,
+          113800000
+        ]
+      },
+      {
+        "uuid": "9c0c0797-a943-4f58-872f-d16a9afd9581",
+        "key": [
+          "track",
+          "USB_JTAG_OE_N",
+          12,
+          125000,
+          103250000,
+          114225000,
+          103675000,
+          113800000
+        ]
+      }
+    ],
+    "plan": {
+      "source": "build/card-eight-usb-jtag-manual/oe-compact-upper-v1/candidate.kicad_pcb",
+      "retire": [
+        "09bb06b5-e6e3-4636-a5d3-c21fb8ad671e",
+        "4627d084-8e87-46f6-b16a-11d62511bb32",
+        "f3febc65-65a5-4425-8698-c3b7996d439f",
+        "ae240f01-825f-4275-96e4-ab9c52151c4a",
+        "ba662ddf-625b-4b3a-9dac-8d49385072c4"
+      ],
+      "paths": [
+        [
+          "USB_JTAG_OE_N",
+          "In5.Cu",
+          0.125,
+          [
+            [
+              103.25,
+              114.225
+            ],
+            [
+              103.675,
+              113.8
+            ],
+            [
+              105.15,
+              113.8
+            ],
+            [
+              105.39,
+              114.04
+            ],
+            [
+              105.7,
+              114.04
+            ]
+          ]
+        ],
+        [
+          "USB_JTAG_OE_N",
+          "In5.Cu",
+          0.1,
+          [
+            [
+              105.7,
+              114.04
+            ],
+            [
+              106.0,
+              114.04
+            ]
+          ]
+        ],
+        [
+          "USB_JTAG_OE_N",
+          "In5.Cu",
+          0.125,
+          [
+            [
+              106.0,
+              114.04
+            ],
+            [
+              107.25,
+              114.04
+            ]
+          ]
+        ],
+        [
+          "USB_JTAG_OE_N",
+          "In5.Cu",
+          0.1,
+          [
+            [
+              107.25,
+              114.04
+            ],
+            [
+              107.55,
+              114.04
+            ]
+          ]
+        ],
+        [
+          "USB_JTAG_OE_N",
+          "In5.Cu",
+          0.125,
+          [
+            [
+              107.55,
+              114.04
+            ],
+            [
+              111.49,
+              114.04
+            ],
+            [
+              111.95,
+              114.5
+            ]
+          ]
+        ]
+      ],
+      "vias": []
+    },
+    "other_copper_exact": true,
+    "all_footprints_pads_and_drawings_exact": true
+  }
+}

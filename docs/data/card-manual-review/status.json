@@ -1,15 +1,15 @@
 {
-  "source_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "source_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
   "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
   "copper_layers": 8,
-  "unconnected": 12,
-  "tracks": 5751,
-  "vias": 664,
+  "unconnected": 10,
+  "tracks": 5779,
+  "vias": 665,
   "native_errors": 0,
-  "native_warnings": 72,
+  "native_warnings": 67,
   "warning_types": {
-    "via_dangling": 31,
-    "track_dangling": 41
+    "via_dangling": 28,
+    "track_dangling": 39
   },
   "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
   "final_whole_board_review_complete": false,
@@ -17,42 +17,42 @@
     {
       "label": "F.Cu",
       "path": "assets/routing/manual/F_Cu.svg",
-      "sha256": "5f371f709a89e8082b9c7662f627749355b51955940d3d6492ff6b8f4d84d558"
+      "sha256": "257fff09ee33160be83327dd6b9069863533a5573feeca28e17c3a1389473e3a"
     },
     {
       "label": "In1.Cu",
       "path": "assets/routing/manual/In1_Cu.svg",
-      "sha256": "30417ae283e59c9a4cec21c75467c0659ad3bd71d0524865e4f6810363174a09"
+      "sha256": "b113b385cd66327811af83101dbde3f704b1f4f5832438e9fc2a972c144f88f4"
     },
     {
       "label": "In2.Cu",
       "path": "assets/routing/manual/In2_Cu.svg",
-      "sha256": "9a9b0df5f2917efb9559585cefa46fe8cadc0563f74e6e8f3cf07de1b82b1e50"
+      "sha256": "a28a50fc4b29b37e96be02d0f39cdf161b5ec12cf6a699b7498d4984379fc64c"
     },
     {
       "label": "In3.Cu",
       "path": "assets/routing/manual/In3_Cu.svg",
-      "sha256": "945384610e5ca184b01c148546dc4cda944496e9d63ec0272cd87b50508b4f5f"
+      "sha256": "7e614915fed3972931a13b552d5f9af74daf0bb4e6ad6cd1a3fe15f2e063067f"
     },
     {
       "label": "In4.Cu",
       "path": "assets/routing/manual/In4_Cu.svg",
-      "sha256": "763378a02e4eed6a1f531b60b2b9ffb5083314a0495d52c43a9c02c462997347"
+      "sha256": "6e5de4dbf1170412b493f92eff736b564c75a569fe8c0215b9e1cc1953645bef"
     },
     {
       "label": "In5.Cu",
       "path": "assets/routing/manual/In5_Cu.svg",
-      "sha256": "4ad4db0d44aa78592a26f6ac2dbc07702ce2beee3cf3c508a17a502ebf20e316"
+      "sha256": "4d8e92a0d394e15a1a68992f0b65bf9bec469ef2eb9cbff905c6b4d5c8fd36a3"
     },
     {
       "label": "In6.Cu",
       "path": "assets/routing/manual/In6_Cu.svg",
-      "sha256": "8d5971a552898bc10f9bccce37e927a6bbfbd1286e631300573207b61c87859f"
+      "sha256": "bafb47868db1beb892f65eb6900c955a73c81697e07d6be26cb9827a2db597f1"
     },
     {
       "label": "B.Cu",
       "path": "assets/routing/manual/B_Cu.svg",
-      "sha256": "90b26c05bd106c049fd2e78b8ddff266b7472e12496df9f98eec026b5f789b11"
+      "sha256": "e66f888e344abc7ab10b7e416b0d5a9998a1aaf4df06402a168fffd5da7ed18f"
     }
   ],
   "audit": "docs/data/card-manual-review/audit.json",
@@ -69,9 +69,7 @@
     "CORE_GROUP_OK",
     "INPUT_OK",
     "IO_OK",
-    "JTAG_ISOLATE_N",
-    "JTAG_TDO",
-    "USB_JTAG_OE_N"
+    "JTAG_ISOLATE_N"
   ],
   "spi_io3_segments_before": 33,
   "spi_io3_segments_after": 3,
@@ -132,7 +130,7 @@
   "removed_tck_terminal_tracks": 4,
   "removed_tck_terminal_length_mm": 1.955486,
   "selected_inner_retired_vias": 1,
-  "latest_lineage": "docs/data/card-manual-review/checkpoint12-lineage.json",
+  "latest_lineage": "docs/data/card-manual-review/checkpoint10-lineage.json",
   "cc_high_removed_terminal_tracks": 12,
   "cc_high_removed_terminal_length_mm": 14.659887818375694,
   "TP14_lead_width_mm": 0.15,
@@ -147,7 +145,7 @@
   "main_fault_removed_terminal_tracks": 10,
   "main_fault_removed_terminal_length_mm": 13.685929748835946,
   "main_fault_active_F_width_mm": 0.15,
-  "root_direct_native_images_this_checkpoint": 62,
+  "root_direct_native_images_this_checkpoint": 80,
   "compact_TMS_length_mm": [
     67.4778706244,
     13.4267124135
@@ -157,5 +155,12 @@
     9.61875342865
   ],
   "vin_terminal_removed_length_mm": 3.06319465,
-  "tdi_new_copper_length_mm": 22.8580266748
+  "tdi_new_copper_length_mm": 22.8580266748,
+  "oe_lower_width_mm": [
+    0.125,
+    0.1
+  ],
+  "oe_lower_narrow_total_mm": 0.6,
+  "tdo_new_copper_length_mm": 24.4817045252,
+  "c69_return_refined_length_mm": 1.4842295765
 }
