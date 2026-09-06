@@ -1,0 +1,152 @@
+{
+  "source_sha256": "66afcab162a6ba3f3a3f8fee33307939181809b9318e78c5702730604501d07a",
+  "candidate_sha256": "d6e23ded771c59dd46b79afe522e7d82307f70e455942c0134e1a19d49e14ff1",
+  "method": "Root explicitly replaces overlapping offset VBUS In4 tracks with three collinear tracks:0.300/0.350/0.300 mm. The central original union was0.350 mm, not the sum of nominal widths. Retain local0.300 mm north passage by TMS via and south MAIN crossing, and retain the existing0.180 mm south branch. Remove only the unused0.425 mm upper protrusion. No routing search, via/footprint/zone-intent change. Final input PDN recomputation remains required.",
+  "paths": [
+    {
+      "net": "USB_VBUS_5V",
+      "layer": "In4.Cu",
+      "width": 0.3,
+      "points": [
+        [
+          127.15,
+          93.025
+        ],
+        [
+          127.15,
+          93.65
+        ]
+      ],
+      "conflicts": []
+    },
+    {
+      "net": "USB_VBUS_5V",
+      "layer": "In4.Cu",
+      "width": 0.35,
+      "points": [
+        [
+          127.15,
+          93.65
+        ],
+        [
+          127.15,
+          99.425
+        ]
+      ],
+      "conflicts": []
+    },
+    {
+      "net": "USB_VBUS_5V",
+      "layer": "In4.Cu",
+      "width": 0.3,
+      "points": [
+        [
+          127.15,
+          99.425
+        ],
+        [
+          127.15,
+          99.575
+        ]
+      ],
+      "conflicts": []
+    }
+  ],
+  "before_segments": 4,
+  "after_segments": 3,
+  "removed": [
+    {
+      "uuid": "24fa241d-fc8f-49c6-a76e-714dd813ed88",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        300000,
+        127150000,
+        92600000,
+        127150000,
+        99575000
+      ]
+    },
+    {
+      "uuid": "5c43f66c-e338-47ae-ba23-7cde4d778f63",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        125000,
+        127100000,
+        93000000,
+        127100000,
+        99650000
+      ]
+    },
+    {
+      "uuid": "b3b0d0d7-a07c-4ae0-a6b2-d77f9b96deca",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        300000,
+        127100000,
+        93632352,
+        127100000,
+        99455882
+      ]
+    },
+    {
+      "uuid": "4ecb8403-b23f-4bdf-83dd-10242c0054b8",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        180000,
+        127100000,
+        93050000,
+        127100000,
+        93632352
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "2129da41-c7ca-4646-ac73-063b3ed3114a",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        300000,
+        127150000,
+        93025000,
+        127150000,
+        93650000
+      ]
+    },
+    {
+      "uuid": "cb0071e7-5f67-49cd-9524-433e939c644f",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        350000,
+        127150000,
+        93650000,
+        127150000,
+        99425000
+      ]
+    },
+    {
+      "uuid": "3342c667-8a0a-47c3-b975-a53107c7decb",
+      "key": [
+        "track",
+        "USB_VBUS_5V",
+        10,
+        300000,
+        127150000,
+        99425000,
+        127150000,
+        99575000
+      ]
+    }
+  ]
+}

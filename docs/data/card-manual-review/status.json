@@ -1,15 +1,15 @@
 {
-  "source_sha256": "66afcab162a6ba3f3a3f8fee33307939181809b9318e78c5702730604501d07a",
+  "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
   "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
   "copper_layers": 8,
-  "unconnected": 17,
-  "tracks": 5713,
-  "vias": 660,
+  "unconnected": 16,
+  "tracks": 5719,
+  "vias": 659,
   "native_errors": 0,
-  "native_warnings": 87,
+  "native_warnings": 84,
   "warning_types": {
-    "via_dangling": 36,
-    "track_dangling": 51
+    "via_dangling": 34,
+    "track_dangling": 50
   },
   "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
   "final_whole_board_review_complete": false,
@@ -17,42 +17,42 @@
     {
       "label": "F.Cu",
       "path": "assets/routing/manual/F_Cu.svg",
-      "sha256": "4a7bdd5e146822e7c88f6e7a6309e61ddeea5ca7edaa00a3561eaddf03a31bc2"
+      "sha256": "74a2f7ad3d603b37b3cabb942a8263a0c1122f6eae16abe8a884a376f225fed4"
     },
     {
       "label": "In1.Cu",
       "path": "assets/routing/manual/In1_Cu.svg",
-      "sha256": "59e6858962307ff7ae8e2ff7d1f4c6a127c05a86402e685c6cfa556916e36dcc"
+      "sha256": "d415459b8fc4b6774790fdfe98d46b70852076087f07aba074614d5246d53bdc"
     },
     {
       "label": "In2.Cu",
       "path": "assets/routing/manual/In2_Cu.svg",
-      "sha256": "3a778a8b26affb0da9f74ea12ca495c6acb8e90b964b96b5ef71bad81c639beb"
+      "sha256": "613b4af94fe5857ae2553da60f219d13408a9b65614018b50097a8be10f80a13"
     },
     {
       "label": "In3.Cu",
       "path": "assets/routing/manual/In3_Cu.svg",
-      "sha256": "3fe2ad02b97f9c9cb71466f32a7357cd4e429b4bc7b53c0ff96491a59226e816"
+      "sha256": "e9ed14520014897aa2bdd4440a30d7a96f5b75e23ddb66eb18743572480a6f87"
     },
     {
       "label": "In4.Cu",
       "path": "assets/routing/manual/In4_Cu.svg",
-      "sha256": "715c4c323b9c5c2a1b491774a5b7e7dda2d879c273ed6908ac62873bada79088"
+      "sha256": "d6f4e461d195bfbb97fe5e1d633a61fe4bfa163c1830e36f0b5e2b0914c9ab98"
     },
     {
       "label": "In5.Cu",
       "path": "assets/routing/manual/In5_Cu.svg",
-      "sha256": "dd09f8fd13f88084ab917cc20c8eea30da6a04ac53b29472a15ffab890a9a93f"
+      "sha256": "05e93df00421e90968b55ffae3e20c17751695a877ee8b3276e2887ecc9e8c2b"
     },
     {
       "label": "In6.Cu",
       "path": "assets/routing/manual/In6_Cu.svg",
-      "sha256": "38ac1756104473aeb0b7d68ed29ad1439234c813072a8cf58860ae168b59b1a1"
+      "sha256": "a4e0547e399a1650396ba844330b41127966e79adfca5f992e74f6f642ce9935"
     },
     {
       "label": "B.Cu",
       "path": "assets/routing/manual/B_Cu.svg",
-      "sha256": "204f34f0564c5a49dd9ec6eb5c0b100b503f8adeeb2f1c248f735cff639fef09"
+      "sha256": "2c3ac86253a11cf418b3809ac5cb3427b4ea58740a3f6a0576e5b22b69a7246c"
     }
   ],
   "audit": "docs/data/card-manual-review/audit.json",
@@ -74,7 +74,6 @@
     "JTAG_TDI",
     "JTAG_TDO",
     "USB_EECS",
-    "USB_EEDATA",
     "USB_JTAG_ARM",
     "USB_JTAG_OE_N"
   ],
@@ -109,5 +108,15 @@
   },
   "long_terminal_tracks_removed": 12,
   "long_terminal_length_removed_mm": 42.59841906656195,
-  "latest_review_date": "2026-09-07"
+  "latest_review_date": "2026-09-07",
+  "eedata_new_width_mm": 0.125,
+  "eedata_new_length_mm": 25.129673,
+  "eedata_added_tracks": 15,
+  "vbus_vertical_main_width_mm": 0.35,
+  "vbus_vertical_local_width_mm": 0.3,
+  "removed_serdes_terminal_length_mm": 2.931371,
+  "removed_serdes_terminal_vias": 1,
+  "removed_aux_north_terminal_length_mm": 14.440483,
+  "eedata_added_vias": 1,
+  "eedata_change_total_via_delta": 0
 }
