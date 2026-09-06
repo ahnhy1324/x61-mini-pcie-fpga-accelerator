@@ -1,0 +1,396 @@
+{
+  "source_sha256": "4cf2c4470935d621a04ca8fc475d054bfa7d40ef5706d7f96d0e88a613a52dd5",
+  "candidate_sha256": "c7a7435db57012c31085aff5ddb3a3d47e3ea23fcaa7c389c8b09885bbf77c8b",
+  "counts": {
+    "unconnected": 18,
+    "tracks": 5737,
+    "vias": 658
+  },
+  "all421_no_partition_or_source_regression": true,
+  "all21DC_GND_HS_USB_quiet_pass": true,
+  "non_copper_tokens_exact": true,
+  "C53_plane": {
+    "before_area_mm2": 18.48750729680545,
+    "after_area_mm2": 40.6985666214755,
+    "original_polygon_missing_mm2": 2.2760378984796832e-07,
+    "extra_positive_copper_mm2": 22.21105955227376,
+    "before_via_contact_mm2": 0.094238317527984,
+    "after_via_contact_mm2": 0.094238317527984
+  },
+  "GND_path_comparison": {
+    "old_via_mm": [
+      107.8,
+      98.399999
+    ],
+    "new_GND_via_mm": [
+      108.2,
+      98.8
+    ],
+    "new_GND_via_mm_diameter_drill": [
+      0.4,
+      0.2
+    ],
+    "VIP_pad": "U1.J2 GND, filled/capped manufacture required",
+    "C140": {
+      "before": {
+        "length_mm": 1.7042294446467587,
+        "minimum_width_mm": 0.125,
+        "sum_length_over_width_squares": 13.63383555717407,
+        "screen_centerline_mOhm_at_85C_outer28um_width95percent": 11.093615194676023,
+        "model": "Isolated conductor centerline L/W only; actual pad/annulus contact and shared GND planes/barrels excluded. Not full PDN or RF inductance proof."
+      },
+      "after": {
+        "length_mm": 2.0083809511662425,
+        "minimum_width_mm": 0.15,
+        "sum_length_over_width_squares": 13.389206341108284,
+        "screen_centerline_mOhm_at_85C_outer28um_width95percent": 10.894564650386519,
+        "model": "Isolated conductor centerline L/W only; actual pad/annulus contact and shared GND planes/barrels excluded. Not full PDN or RF inductance proof."
+      }
+    },
+    "C58": {
+      "before": {
+        "length_mm": 0.7736934147328643,
+        "minimum_width_mm": 0.15,
+        "sum_length_over_width_squares": 5.1579560982190955,
+        "screen_centerline_mOhm_at_85C_outer28um_width95percent": 4.1969392915675945,
+        "model": "Isolated conductor centerline L/W only; actual pad/annulus contact and shared GND planes/barrels excluded. Not full PDN or RF inductance proof."
+      },
+      "after": {
+        "length_mm": 0.4369848480983499,
+        "minimum_width_mm": 0.15,
+        "sum_length_over_width_squares": 2.9132323206556663,
+        "screen_centerline_mOhm_at_85C_outer28um_width95percent": 2.3704465410719466,
+        "model": "Isolated conductor centerline L/W only; actual pad/annulus contact and shared GND planes/barrels excluded. Not full PDN or RF inductance proof."
+      }
+    },
+    "removed_U1_J2_front_neck": {
+      "length_mm": 0.5656861320573451,
+      "minimum_width_mm": 0.3,
+      "sum_length_over_width_squares": 1.6342043814978182,
+      "screen_centerline_mOhm_at_85C_outer28um_width95percent": 1.3297237216749909,
+      "model": "Isolated conductor centerline L/W only; actual pad/annulus contact and shared GND planes/barrels excluded. Not full PDN or RF inductance proof."
+    },
+    "after_U1_J2_front_neck_mm": 0,
+    "C140_last_endpoint_to_via_center_offset_mm": 0.015,
+    "C140_endpoint_basis": "15um offset lands inside annulus, avoiding a redundant 15um track; positive native GND graph and DRC pass"
+  },
+  "GND_metrics_verified_against_actual_source_and_candidate": true,
+  "added_by_net": {
+    "/configuration/SPI_IO0": {
+      "tracks": 11,
+      "vias": 0,
+      "length_mm": 12.464823227814083,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "/debug/DONE_BUF": {
+      "tracks": 5,
+      "vias": 0,
+      "length_mm": 3.3227922061357855,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "/debug/PG_BUF": {
+      "tracks": 4,
+      "vias": 0,
+      "length_mm": 3.9455844122715713,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "ALL_RAILS_OK": {
+      "tracks": 36,
+      "vias": 2,
+      "length_mm": 35.55545126696301,
+      "widths_mm": [
+        0.1,
+        0.125
+      ],
+      "layers": [
+        "B.Cu",
+        "In3.Cu",
+        "In5.Cu"
+      ]
+    },
+    "AUX_EN": {
+      "tracks": 17,
+      "vias": 0,
+      "length_mm": 16.350600111813428,
+      "widths_mm": [
+        0.1,
+        0.125
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "tracks": 7,
+      "vias": 1,
+      "length_mm": 2.4453657992645925,
+      "widths_mm": [
+        0.15
+      ],
+      "layers": [
+        "B.Cu"
+      ]
+    },
+    "SPI_CS_N": {
+      "tracks": 3,
+      "vias": 0,
+      "length_mm": 4.273354223943488,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB_EECLK": {
+      "tracks": 28,
+      "vias": 1,
+      "length_mm": 22.480881931073867,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In3.Cu",
+        "In5.Cu"
+      ]
+    },
+    "USB_JTAG_SELECT": {
+      "tracks": 24,
+      "vias": 0,
+      "length_mm": 17.048410233334852,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB_MAIN_FAULT_N": {
+      "tracks": 12,
+      "vias": 0,
+      "length_mm": 3.9880678533186043,
+      "widths_mm": [
+        0.125
+      ],
+      "layers": [
+        "In5.Cu"
+      ]
+    }
+  },
+  "removed_by_net": {
+    "/configuration/SPI_IO0": {
+      "tracks": 15,
+      "vias": 0,
+      "length_mm": 24.187069448217084,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In3.Cu"
+      ]
+    },
+    "/debug/DONE_BUF": {
+      "tracks": 2,
+      "vias": 0,
+      "length_mm": 2.127817459305202,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "/debug/PG_BUF": {
+      "tracks": 1,
+      "vias": 0,
+      "length_mm": 3.5355339059327373,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    },
+    "ALL_RAILS_OK": {
+      "tracks": 11,
+      "vias": 0,
+      "length_mm": 26.869906202873096,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In3.Cu",
+        "In5.Cu"
+      ]
+    },
+    "AUX_EN": {
+      "tracks": 3,
+      "vias": 0,
+      "length_mm": 8.894543648263006,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "GND": {
+      "tracks": 5,
+      "vias": 1,
+      "length_mm": 3.043608991436968,
+      "widths_mm": [
+        0.125,
+        0.15,
+        0.3,
+        0.5
+      ],
+      "layers": [
+        "B.Cu",
+        "F.Cu"
+      ]
+    },
+    "SPI_CS_N": {
+      "tracks": 1,
+      "vias": 0,
+      "length_mm": 4.141911569939658,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB_EEDO": {
+      "tracks": 5,
+      "vias": 0,
+      "length_mm": 7.3678068816841495,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB_JTAG_SELECT": {
+      "tracks": 8,
+      "vias": 0,
+      "length_mm": 16.32852661117816,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In2.Cu"
+      ]
+    },
+    "USB_MAIN_FAULT_N": {
+      "tracks": 2,
+      "vias": 0,
+      "length_mm": 4.0562445840513925,
+      "widths_mm": [
+        0.1
+      ],
+      "layers": [
+        "In4.Cu"
+      ]
+    }
+  },
+  "integration_changes_only": {
+    "added_by_net": {
+      "/configuration/SPI_IO0": {
+        "tracks": 11,
+        "vias": 0,
+        "length_mm": 12.464823227814083,
+        "widths_mm": [
+          0.125
+        ],
+        "layers": [
+          "In2.Cu"
+        ]
+      },
+      "ALL_RAILS_OK": {
+        "tracks": 4,
+        "vias": 0,
+        "length_mm": 3.384619407771256,
+        "widths_mm": [
+          0.125
+        ],
+        "layers": [
+          "In3.Cu"
+        ]
+      },
+      "SPI_CS_N": {
+        "tracks": 3,
+        "vias": 0,
+        "length_mm": 4.273354223943488,
+        "widths_mm": [
+          0.125
+        ],
+        "layers": [
+          "In2.Cu"
+        ]
+      }
+    },
+    "removed_by_net": {
+      "/configuration/SPI_IO0": {
+        "tracks": 7,
+        "vias": 0,
+        "length_mm": 7.702054017768882,
+        "widths_mm": [
+          0.125
+        ],
+        "layers": [
+          "In2.Cu"
+        ]
+      },
+      "ALL_RAILS_OK": {
+        "tracks": 2,
+        "vias": 0,
+        "length_mm": 3.3846194077712557,
+        "widths_mm": [
+          0.125
+        ],
+        "layers": [
+          "In3.Cu"
+        ]
+      },
+      "SPI_CS_N": {
+        "tracks": 1,
+        "vias": 0,
+        "length_mm": 4.141911569939658,
+        "widths_mm": [
+          0.1
+        ],
+        "layers": [
+          "In2.Cu"
+        ]
+      },
+      "USB_EEDO": {
+        "tracks": 5,
+        "vias": 0,
+        "length_mm": 7.3678068816841495,
+        "widths_mm": [
+          0.1
+        ],
+        "layers": [
+          "In2.Cu"
+        ]
+      }
+    }
+  },
+  "scope": "EECLK closure with reviewed V9 corridor cleanup plus local integration correction. No routing search, new layer, or integration-stage new/moved via. Final merged same-SHA PDN/thermal and remaining routing are still required."
+}

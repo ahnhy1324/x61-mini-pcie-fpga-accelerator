@@ -1,0 +1,206 @@
+{
+  "source_sha256": "45cd6f8b245ef94eaf8aad208062329fe5b1c02dd16d129ed3a8b6e41347f3fb",
+  "candidate_sha256": "782922a6f4dc545c9259992f1f962f683249f37ac3dc768fc87d2518a049fde5",
+  "method": "Twelve exact tracks on five manually reviewed terminal branches removed up to retained source vias or true branch junctions. No automatic pruning, routing, via deletion, power feeder thinning or footprint changes. Retained VBUS overlapping-width branch unchanged pending separate width/shape review. Full final PDN remains required.",
+  "branches": {
+    "PG_BUF_In4_open_102.5_86.5_to_junction_102.5_80.35": {
+      "net": "/debug/PG_BUF",
+      "tracks": 1,
+      "length_mm": 6.15,
+      "widths_mm": [
+        0.125
+      ]
+    },
+    "USB_AUX_In4_open_110.65_113.8_to_via_101.65_111.5": {
+      "net": "USB_AUX3V3",
+      "tracks": 2,
+      "length_mm": 9.952691193458119,
+      "widths_mm": [
+        0.18
+      ]
+    },
+    "USB_MAIN_In4_open_124.05_92.274999_to_junction_125.85_98.575": {
+      "net": "USB_MAIN_3V3",
+      "tracks": 2,
+      "length_mm": 7.0455854122715715,
+      "widths_mm": [
+        0.3
+      ]
+    },
+    "USB_MAIN_In4_open_114.1_106.95_to_via_124.9005_106.25": {
+      "net": "USB_MAIN_3V3",
+      "tracks": 5,
+      "length_mm": 12.633631157652184,
+      "widths_mm": [
+        0.18
+      ]
+    },
+    "USB_FT_In3_open_124.9988_86.3043_to_via_123.512086_92.505023": {
+      "net": "USB_FT3V3",
+      "tracks": 2,
+      "length_mm": 6.81651130318008,
+      "widths_mm": [
+        0.3
+      ]
+    }
+  },
+  "removed": [
+    {
+      "uuid": "6662ab37-4b93-402f-a85d-fc895c464f6a",
+      "key": [
+        "track",
+        "/debug/PG_BUF",
+        10,
+        125000,
+        102500000,
+        80350000,
+        102500000,
+        86500000
+      ]
+    },
+    {
+      "uuid": "0dfd6336-fffa-41a3-8d19-426091d7f413",
+      "key": [
+        "track",
+        "USB_AUX3V3",
+        10,
+        180000,
+        103950000,
+        113800000,
+        110650000,
+        113800000
+      ]
+    },
+    {
+      "uuid": "1345389d-d8c4-42ae-ae7a-5932aa4373a8",
+      "key": [
+        "track",
+        "USB_AUX3V3",
+        10,
+        180000,
+        101650000,
+        111500000,
+        103950000,
+        113800000
+      ]
+    },
+    {
+      "uuid": "30af1910-1a0e-47c2-a844-4f7097be0bfe",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        300000,
+        124050000,
+        92274999,
+        124050000,
+        96775000
+      ]
+    },
+    {
+      "uuid": "46fd69b2-e804-42e1-a15e-123f2c3683f5",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        300000,
+        124050000,
+        96775000,
+        125850000,
+        98575000
+      ]
+    },
+    {
+      "uuid": "59a1f64e-b743-4598-8f06-c573d01453e9",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        114100000,
+        106950000,
+        120950000,
+        106950000
+      ]
+    },
+    {
+      "uuid": "906e3ffb-2919-4073-a04c-b337028e1b1c",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        120950000,
+        106950000,
+        122350000,
+        108350000
+      ]
+    },
+    {
+      "uuid": "ad24d039-d87d-4766-b3ab-2ea5660b2056",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        122350000,
+        108350000,
+        123700000,
+        108350000
+      ]
+    },
+    {
+      "uuid": "6add9245-6e13-417c-86a6-09c4b3c730d8",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        123700000,
+        108350000,
+        124200000,
+        107850000
+      ]
+    },
+    {
+      "uuid": "450ca5fc-ca96-44f8-8557-a0211e292192",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        124200000,
+        107850000,
+        124900500,
+        106250000
+      ]
+    },
+    {
+      "uuid": "e77a696d-2a27-427b-a1ab-16b9698dc555",
+      "key": [
+        "track",
+        "USB_FT3V3",
+        8,
+        300000,
+        124998800,
+        86304300,
+        124998800,
+        91018300
+      ]
+    },
+    {
+      "uuid": "3f628578-0840-4987-8195-68f4ea0d2418",
+      "key": [
+        "track",
+        "USB_FT3V3",
+        8,
+        300000,
+        123512100,
+        92505000,
+        124998800,
+        91018300
+      ]
+    }
+  ],
+  "added": []
+}

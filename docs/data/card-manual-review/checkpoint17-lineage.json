@@ -1,0 +1,47 @@
+{
+  "published_sha256": "66afcab162a6ba3f3a3f8fee33307939181809b9318e78c5702730604501d07a",
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "steps": [
+    {
+      "id": "eeclk18",
+      "source_sha256": "4cf2c4470935d621a04ca8fc475d054bfa7d40ef5706d7f96d0e88a613a52dd5",
+      "candidate_sha256": "c7a7435db57012c31085aff5ddb3a3d47e3ea23fcaa7c389c8b09885bbf77c8b",
+      "audit": "eeclk18-audit.json"
+    },
+    {
+      "id": "led-in3-18",
+      "source_sha256": "c7a7435db57012c31085aff5ddb3a3d47e3ea23fcaa7c389c8b09885bbf77c8b",
+      "candidate_sha256": "a3d70d52ce55889fd33919ceeadf6c3d646cb5221e7c0437e21be8ce91cbb5e3",
+      "audit": "led-in3-18-audit.json"
+    },
+    {
+      "id": "sleep17",
+      "source_sha256": "a3d70d52ce55889fd33919ceeadf6c3d646cb5221e7c0437e21be8ce91cbb5e3",
+      "candidate_sha256": "45cd6f8b245ef94eaf8aad208062329fe5b1c02dd16d129ed3a8b6e41347f3fb",
+      "audit": "sleep17-audit.json"
+    },
+    {
+      "id": "long-tails17",
+      "source_sha256": "45cd6f8b245ef94eaf8aad208062329fe5b1c02dd16d129ed3a8b6e41347f3fb",
+      "candidate_sha256": "782922a6f4dc545c9259992f1f962f683249f37ac3dc768fc87d2518a049fde5",
+      "audit": "long-tails17-audit.json"
+    },
+    {
+      "id": "eecs-escape18",
+      "source_sha256": "a3d70d52ce55889fd33919ceeadf6c3d646cb5221e7c0437e21be8ce91cbb5e3",
+      "candidate_sha256": "22431893b3a615e08bd84b0da9bfeeebdec584621a78df1980b9131a1363d2d8",
+      "audit": "eecs-escape18-audit.json"
+    },
+    {
+      "id": "integrated17",
+      "source_sha256": "782922a6f4dc545c9259992f1f962f683249f37ac3dc768fc87d2518a049fde5",
+      "candidate_sha256": "66afcab162a6ba3f3a3f8fee33307939181809b9318e78c5702730604501d07a",
+      "audit": "audit.json"
+    }
+  ],
+  "notes": [
+    "SLEEP standalone visual geometry is identical to its exact delta rebased onto a3d18.",
+    "EEPROM local escape audit uses a3d18; exact changes were rebased onto78217 to produce the published66af PCB.",
+    "Before/after images are explicitly historical steps; current full-layer SVGs use the published PCB."
+  ]
+}
