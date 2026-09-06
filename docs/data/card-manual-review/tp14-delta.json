@@ -1,0 +1,969 @@
+{
+  "source": "build\\card-completion-eight-manual-spi22-held\\candidate.kicad_pcb",
+  "source_sha256": "2566b1302e6424eb20b38e9e7c8c10077748e51618c60060b7e3e87b874e7342",
+  "audit_baseline": "build\\card-completion-eight-manual-tp-swap\\candidate.kicad_pcb",
+  "audit_baseline_sha256": "d5b3e2f5db02d1f24270025793c437163342cfc754cc2017143b6eca6558308c",
+  "candidate_sha256": "849089682e1356cbfb6a9ba1496bd110f8c1a3d1c92fdeabdd2da7c43cb5d589",
+  "footprint": {
+    "ref": "TP14",
+    "uuid": "394ef07b-b9f2-496b-8625-c4e63afa6f83",
+    "before": {
+      "at": [
+        101.65,
+        114.45
+      ],
+      "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+      "pad_diameter_mm": 1.0
+    },
+    "after": {
+      "at": [
+        104.94,
+        107.315
+      ],
+      "footprint": "x61:TestPoint_Pad_D0.5mm_FineProbe",
+      "pad_diameter_mm": 0.5
+    }
+  },
+  "pads": {
+    "e43ca907-17cc-45e8-b87b-e99227a96547": {
+      "before": [
+        "USB_CC_HIGH_N",
+        "1",
+        [
+          101650000,
+          114450000
+        ],
+        [
+          1000000,
+          1000000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ],
+      "after": [
+        "USB_CC_HIGH_N",
+        "1",
+        [
+          104940000,
+          107315000
+        ],
+        [
+          500000,
+          500000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ]
+    }
+  },
+  "fields": {
+    "before": {
+      "1be93d01-b53d-4535-ad13-de342d2439bb": {
+        "text": "PRG",
+        "at": [
+          103.9,
+          108.0
+        ],
+        "angle": 0.0
+      },
+      "3d0347c3-afe8-4666-bce3-559b592c7187": {
+        "text": "CC1",
+        "at": [
+          103.9,
+          114.45
+        ],
+        "angle": 0.0
+      }
+    },
+    "after": {
+      "1be93d01-b53d-4535-ad13-de342d2439bb": {
+        "text": "PRG",
+        "at": [
+          103.9,
+          108.3
+        ],
+        "angle": 0.0
+      },
+      "3d0347c3-afe8-4666-bce3-559b592c7187": {
+        "text": "CC1",
+        "at": [
+          105.7,
+          104.1
+        ],
+        "angle": 90.0
+      }
+    }
+  },
+  "leader_uuids": [
+    "f8b9a8f8-e585-474a-bf61-a2bba31eedc2",
+    "fbf9e0d8-b729-4aa6-99b2-40b56a13b469",
+    "dc4df63f-e2df-4607-9a57-e2c97f9d3c46"
+  ],
+  "leader_paths": [
+    [
+      [
+        105.7,
+        105.4
+      ],
+      [
+        105.7,
+        106.805
+      ],
+      [
+        105.45,
+        106.805
+      ],
+      [
+        105.3,
+        106.955
+      ]
+    ]
+  ],
+  "removed": [
+    {
+      "uuid": "4e35722c-3811-42f4-986e-e230addcaa37",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        101000000,
+        114125000,
+        101650000,
+        114450000
+      ]
+    },
+    {
+      "uuid": "c1a5a1f9-ec31-481f-a8a3-d5f2ac33a90e",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        125000,
+        100875000,
+        114550000,
+        101650000,
+        114450000
+      ]
+    },
+    {
+      "uuid": "366ad66b-00fc-4b34-a97c-98d6fefdafe8",
+      "key": [
+        "via",
+        "USB_CC_HIGH_N",
+        100875000,
+        114550000,
+        400000,
+        200000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "ef1e37df-20e0-4ad9-a43f-148611f41661",
+      "key": [
+        "via",
+        "USB_CC_HIGH_N",
+        101000000,
+        114125000,
+        350000,
+        150000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "00c2ab74-951a-4275-9510-fb9eb46264b8",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101050000,
+        115525000,
+        101100000,
+        115475000
+      ]
+    },
+    {
+      "uuid": "082c8861-b6aa-49e2-be52-e28518f2b565",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106025000,
+        113200000,
+        106050000,
+        113175000
+      ]
+    },
+    {
+      "uuid": "09267bd6-fbb5-4aa1-b93d-03cc3adfe01b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105425000,
+        114625000,
+        105450000,
+        114600000
+      ]
+    },
+    {
+      "uuid": "09af98ac-a72f-40f5-be0b-cc6b3faa17c9",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101050000,
+        116275000,
+        101075000,
+        116300000
+      ]
+    },
+    {
+      "uuid": "10cd42ca-cb7d-4d39-842a-8c20edf467da",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105400000,
+        114700000,
+        105400000,
+        114725000
+      ]
+    },
+    {
+      "uuid": "14495f13-032e-429b-8bd9-55459215007b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103450000,
+        116225000,
+        103475000,
+        116200000
+      ]
+    },
+    {
+      "uuid": "18432077-8262-485a-b398-ca67a7a71cdf",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        104025000,
+        116025000,
+        104050000,
+        116000000
+      ]
+    },
+    {
+      "uuid": "1db9a511-5a9c-43d1-be95-b045b14424c0",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101575000,
+        116450000,
+        101600000,
+        116425000
+      ]
+    },
+    {
+      "uuid": "1ed0eeeb-c7ab-4137-b97c-98a456776105",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101100000,
+        115425000,
+        101125000,
+        115400000
+      ]
+    },
+    {
+      "uuid": "31f69a9f-402b-4a3b-b319-02cfea306913",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101075000,
+        116300000,
+        101075000,
+        116325000
+      ]
+    },
+    {
+      "uuid": "35b58b23-0e98-4421-92d1-6c611a3c5998",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101025000,
+        115575000,
+        101050000,
+        115550000
+      ]
+    },
+    {
+      "uuid": "3ac2e84a-ab78-4eb1-ab74-7cbc15a19bc2",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101225000,
+        116450000,
+        101250000,
+        116450000
+      ]
+    },
+    {
+      "uuid": "3b2d6b38-9637-42b0-b9a1-e1c4283a09c8",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103600000,
+        116150000,
+        103700000,
+        116050000
+      ]
+    },
+    {
+      "uuid": "3f91ee1e-9ef1-4998-97dc-50da647944b4",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101175000,
+        116425000,
+        101200000,
+        116425000
+      ]
+    },
+    {
+      "uuid": "42d45797-a5d4-4759-8a82-096984bb0443",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101275000,
+        116475000,
+        101525000,
+        116475000
+      ]
+    },
+    {
+      "uuid": "466a7e39-9895-40fe-9bfc-386599595fb4",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103700000,
+        116050000,
+        103950000,
+        116050000
+      ]
+    },
+    {
+      "uuid": "4c52c993-8f81-44a9-a91b-e0da468eb10b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106025000,
+        111850000,
+        106025000,
+        111900000
+      ]
+    },
+    {
+      "uuid": "51d9b283-f948-4af1-9ea1-793aae735e3c",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105250000,
+        114850000,
+        105275000,
+        114825000
+      ]
+    },
+    {
+      "uuid": "57a1376d-68c5-489a-b9a9-8805fd914e86",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101200000,
+        116425000,
+        101225000,
+        116450000
+      ]
+    },
+    {
+      "uuid": "5dcce9e3-8955-4112-810c-e74d9b68e1d8",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101600000,
+        116425000,
+        101625000,
+        116425000
+      ]
+    },
+    {
+      "uuid": "642df196-be6b-4f53-8a29-82acf86d2777",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106025000,
+        111900000,
+        106050000,
+        111925000
+      ]
+    },
+    {
+      "uuid": "7139fa59-4ad6-4554-aa10-adb3f9c0fa17",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101625000,
+        116425000,
+        101825000,
+        116225000
+      ]
+    },
+    {
+      "uuid": "7952e836-3ee3-4752-9cd9-fac014641d3b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        100875000,
+        114550000,
+        101125000,
+        114800000
+      ]
+    },
+    {
+      "uuid": "7de9c663-6ab4-443d-ac00-20055758d667",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103475000,
+        116200000,
+        103525000,
+        116200000
+      ]
+    },
+    {
+      "uuid": "7e38a745-f329-4469-9841-af5da85974de",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106000000,
+        107725000,
+        106000000,
+        111825000
+      ]
+    },
+    {
+      "uuid": "7f822f90-deb0-4b2b-813b-c74abffb6b07",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103950000,
+        116050000,
+        103975000,
+        116025000
+      ]
+    },
+    {
+      "uuid": "8d9f4e56-ca17-4f9f-962e-5a5340e69137",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103525000,
+        116200000,
+        103575000,
+        116150000
+      ]
+    },
+    {
+      "uuid": "8ec9da1d-dd20-4537-84c4-ddbab2e0ffd4",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105300000,
+        114825000,
+        105400000,
+        114725000
+      ]
+    },
+    {
+      "uuid": "95b7d07d-ac5d-4c98-baea-c336cff274d9",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101050000,
+        115525000,
+        101050000,
+        115550000
+      ]
+    },
+    {
+      "uuid": "a1ed24e8-b76b-46b4-abc6-88737a56dc48",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101075000,
+        116325000,
+        101175000,
+        116425000
+      ]
+    },
+    {
+      "uuid": "a67f3780-6079-4a93-8dcc-cbfa6f5ea0e0",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101250000,
+        116450000,
+        101275000,
+        116475000
+      ]
+    },
+    {
+      "uuid": "a6fa9e70-c613-402d-8d9c-10d56204facd",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105450000,
+        113825000,
+        105450000,
+        114600000
+      ]
+    },
+    {
+      "uuid": "a96811a1-bd81-4e3c-bd56-7d41ccf5330d",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101050000,
+        116225000,
+        101050000,
+        116275000
+      ]
+    },
+    {
+      "uuid": "a9edd6e0-51c8-4ff1-a94e-903968d3847c",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101025000,
+        115575000,
+        101025000,
+        116200000
+      ]
+    },
+    {
+      "uuid": "a9f8b456-93cc-4699-9344-680f9e4180b6",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101525000,
+        116475000,
+        101550000,
+        116450000
+      ]
+    },
+    {
+      "uuid": "ac6fc489-0568-4164-b864-465a9bb03af1",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103975000,
+        116025000,
+        104025000,
+        116025000
+      ]
+    },
+    {
+      "uuid": "adef55b9-0584-428d-ab6e-b2804b661567",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106025000,
+        113200000,
+        106025000,
+        113250000
+      ]
+    },
+    {
+      "uuid": "bf6d9f8a-15cc-4900-bb17-e7e32624c116",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105400000,
+        114700000,
+        105425000,
+        114675000
+      ]
+    },
+    {
+      "uuid": "c0c9a083-ca44-4ceb-875f-078ab4d146ec",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101125000,
+        114800000,
+        101125000,
+        115400000
+      ]
+    },
+    {
+      "uuid": "c5819ebb-92c0-4263-a20d-f4a127dae60f",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105450000,
+        113825000,
+        106025000,
+        113250000
+      ]
+    },
+    {
+      "uuid": "c81b37fb-e9d7-45dc-874d-61bca2c14603",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105275000,
+        114825000,
+        105300000,
+        114825000
+      ]
+    },
+    {
+      "uuid": "c9a3cc5c-353d-46b0-b18b-c07bdfb7f482",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        104050000,
+        116000000,
+        104075000,
+        116000000
+      ]
+    },
+    {
+      "uuid": "d2709766-f5ca-428b-8652-f93879087bb6",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        103575000,
+        116150000,
+        103600000,
+        116150000
+      ]
+    },
+    {
+      "uuid": "d6aec286-97a5-49e4-9632-0d92d870f103",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105425000,
+        114625000,
+        105425000,
+        114675000
+      ]
+    },
+    {
+      "uuid": "d812eb33-7c40-40e4-a0af-62a0f78100af",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101550000,
+        116450000,
+        101575000,
+        116450000
+      ]
+    },
+    {
+      "uuid": "da9c2861-230b-4bff-812c-5ef0f64b6dc0",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101825000,
+        116225000,
+        103450000,
+        116225000
+      ]
+    },
+    {
+      "uuid": "dc965fdd-8afc-4845-99d5-175bdd43f910",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101025000,
+        116200000,
+        101050000,
+        116225000
+      ]
+    },
+    {
+      "uuid": "e6a766d8-842c-4f16-9fea-fec922e0d508",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106000000,
+        111825000,
+        106025000,
+        111850000
+      ]
+    },
+    {
+      "uuid": "eca3f868-a27e-4f43-bb65-2acfbd60d6dd",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106050000,
+        111925000,
+        106050000,
+        113175000
+      ]
+    },
+    {
+      "uuid": "f6e93cae-0491-4597-b249-f32da958edb7",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        104075000,
+        116000000,
+        105225000,
+        114850000
+      ]
+    },
+    {
+      "uuid": "f7fbf93c-8b0f-42e1-9c52-b915e45c41c7",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        105225000,
+        114850000,
+        105250000,
+        114850000
+      ]
+    },
+    {
+      "uuid": "f9684569-8dc6-42b3-8afe-2f3003949a0b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        106000000,
+        107725000,
+        106175000,
+        107550000
+      ]
+    },
+    {
+      "uuid": "fd646bf1-8e7e-4a82-a47a-1dbcab657cd8",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        6,
+        100000,
+        101100000,
+        115425000,
+        101100000,
+        115475000
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "27385716-d845-43cb-82aa-30fb652adfb9",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        105075000,
+        107450000,
+        106075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "31772698-f713-499d-90e0-627b5d5a28dd",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        104940000,
+        107315000,
+        105075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "5ffa17f4-1e23-4648-b4f8-cf64ede7ba7d",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        106075000,
+        107450000,
+        106175000,
+        107550000
+      ]
+    }
+  ],
+  "manual_no_search": true,
+  "non_copper_blocks": {
+    "394ef07b-b9f2-496b-8625-c4e63afa6f83": {
+      "before": {
+        "kind": "footprint",
+        "text": "(footprint \"TestPoint:TestPoint_Pad_D1.0mm\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"394ef07b-b9f2-496b-8625-c4e63afa6f83\")\n\t\t(at 101.65 114.45)\n\t\t(descr \"SMD pad as test Point, diameter 1.0mm\")\n\t\t(tags \"test point SMD pad\")\n\t\t(property \"Reference\" \"TP14\"\n\t\t\t(at 3.4 0 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"2beb4014-8142-4c16-b162-eef9292bf4c0\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"TestPoint\"\n\t\t\t(at 0 1.55 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fbce633f-fe68-456a-ae6a-56edae9ccb2e\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"589e7b6e-e874-428f-ad38-d210bbac92c3\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"567eb065-8183-44bd-89e1-a25afa33f67b\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/4f7ca198-6035-501c-a70b-8b3b6003b502/0e343b26-44dd-5ffd-ac22-5fc0738b7c58\")\n\t\t(attr exclude_from_pos_files)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 0 0.7)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"8e053100-61be-4095-8fbe-74a6b8445cad\")\n\t\t)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 1 0)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"0961120b-4286-49e8-96db-37a291c25363\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 -1.45 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"f4a7a4f9-bc18-4da0-874e-4734465031ce\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd circle\n\t\t\t(at 0 0)\n\t\t\t(size 1 1)\n\t\t\t(layers \"F.Cu\" \"F.Mask\")\n\t\t\t(net 318 \"USB_CC_HIGH_N\")\n\t\t\t(uuid \"e43ca907-17cc-45e8-b87b-e99227a96547\")\n\t\t)\n\t\t(embedded_fonts no)\n\t)"
+      },
+      "after": {
+        "kind": "footprint",
+        "text": "(footprint \"x61:TestPoint_Pad_D0.5mm_FineProbe\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"394ef07b-b9f2-496b-8625-c4e63afa6f83\")\n\t\t(at 104.94 107.315)\n\t\t(descr \"0.5 mm exposed copper test pad for a fine needle probe; 1.05 mm courtyard; no paste or fitted component\")\n\t\t(tags \"test point SMD fine needle probe 0.5mm\")\n\t\t(property \"Reference\" \"TP14\"\n\t\t\t(at 3.4 0 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"2beb4014-8142-4c16-b162-eef9292bf4c0\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"TestPoint\"\n\t\t\t(at 0 1.55 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fbce633f-fe68-456a-ae6a-56edae9ccb2e\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"589e7b6e-e874-428f-ad38-d210bbac92c3\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"567eb065-8183-44bd-89e1-a25afa33f67b\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/4f7ca198-6035-501c-a70b-8b3b6003b502/0e343b26-44dd-5ffd-ac22-5fc0738b7c58\")\n\t\t(attr exclude_from_pos_files)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 0.5 0)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"0961120b-4286-49e8-96db-37a291c25363\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 -1.45 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"f4a7a4f9-bc18-4da0-874e-4734465031ce\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd circle\n\t\t\t(at 0 0)\n\t\t\t(size 0.5 0.5)\n\t\t\t(layers \"F.Cu\" \"F.Mask\")\n\t\t\t(net 318 \"USB_CC_HIGH_N\")\n\t\t\t(solder_mask_margin 0)\n\t\t\t(uuid \"e43ca907-17cc-45e8-b87b-e99227a96547\")\n\t\t)\n\t\t(embedded_fonts no)\n\t)"
+      }
+    },
+    "dc4df63f-e2df-4607-9a57-e2c97f9d3c46": {
+      "before": null,
+      "after": {
+        "kind": "gr_line",
+        "text": "(gr_line\n\t\t(start 105.45 106.805)\n\t\t(end 105.3 106.955)\n\t\t(stroke\n\t\t\t(width 0.1)\n\t\t\t(type default)\n\t\t)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"dc4df63f-e2df-4607-9a57-e2c97f9d3c46\")\n\t)"
+      }
+    },
+    "f8b9a8f8-e585-474a-bf61-a2bba31eedc2": {
+      "before": null,
+      "after": {
+        "kind": "gr_line",
+        "text": "(gr_line\n\t\t(start 105.7 105.4)\n\t\t(end 105.7 106.805)\n\t\t(stroke\n\t\t\t(width 0.1)\n\t\t\t(type default)\n\t\t)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"f8b9a8f8-e585-474a-bf61-a2bba31eedc2\")\n\t)"
+      }
+    },
+    "fbf9e0d8-b729-4aa6-99b2-40b56a13b469": {
+      "before": null,
+      "after": {
+        "kind": "gr_line",
+        "text": "(gr_line\n\t\t(start 105.7 106.805)\n\t\t(end 105.45 106.805)\n\t\t(stroke\n\t\t\t(width 0.1)\n\t\t\t(type default)\n\t\t)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"fbf9e0d8-b729-4aa6-99b2-40b56a13b469\")\n\t)"
+      }
+    },
+    "1be93d01-b53d-4535-ad13-de342d2439bb": {
+      "before": {
+        "kind": "gr_text",
+        "text": "(gr_text \"PRG\"\n\t\t(at 103.9 108 0)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"1be93d01-b53d-4535-ad13-de342d2439bb\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+      },
+      "after": {
+        "kind": "gr_text",
+        "text": "(gr_text \"PRG\"\n\t\t(at 103.9 108.3 0)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"1be93d01-b53d-4535-ad13-de342d2439bb\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+      }
+    },
+    "3d0347c3-afe8-4666-bce3-559b592c7187": {
+      "before": {
+        "kind": "gr_text",
+        "text": "(gr_text \"CC1\"\n\t\t(at 103.9 114.45 0)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"3d0347c3-afe8-4666-bce3-559b592c7187\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+      },
+      "after": {
+        "kind": "gr_text",
+        "text": "(gr_text \"CC1\"\n\t\t(at 105.7 104.1 90)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"3d0347c3-afe8-4666-bce3-559b592c7187\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+      }
+    }
+  },
+  "library_file": "hardware/x61_accel/x61.pretty/TestPoint_Pad_D0.5mm_FineProbe.kicad_mod"
+}

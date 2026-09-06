@@ -1,0 +1,285 @@
+{
+  "source": "build\\card-completion-eight-program-pwren24\\candidate.kicad_pcb",
+  "source_sha256": "65bf7f492705f3542aad3e049fcd5ad41a1a1f5671688f9fe02a063ddcbb4bf4",
+  "candidate": "build\\card-completion-eight-manual-tp-swap\\candidate.kicad_pcb",
+  "candidate_sha256": "d5b3e2f5db02d1f24270025793c437163342cfc754cc2017143b6eca6558308c",
+  "manual_no_search": true,
+  "footprints": [
+    {
+      "before": {
+        "ref": "TP1",
+        "uuid": "84640834-86cb-42d2-9c1f-362068ecf324",
+        "at": [
+          101.65,
+          86.5
+        ],
+        "angle": 0.0,
+        "side": 0
+      },
+      "after": {
+        "ref": "TP1",
+        "uuid": "84640834-86cb-42d2-9c1f-362068ecf324",
+        "at": [
+          101.65,
+          108.0
+        ],
+        "angle": 0.0,
+        "side": 0
+      }
+    },
+    {
+      "before": {
+        "ref": "TP11",
+        "uuid": "e77868c0-7d3d-4f82-aed5-ed072d2ad49a",
+        "at": [
+          101.65,
+          108.0
+        ],
+        "angle": 0.0,
+        "side": 0
+      },
+      "after": {
+        "ref": "TP11",
+        "uuid": "e77868c0-7d3d-4f82-aed5-ed072d2ad49a",
+        "at": [
+          101.65,
+          86.5
+        ],
+        "angle": 0.0,
+        "side": 0
+      }
+    }
+  ],
+  "drawings": [
+    {
+      "before": {
+        "uuid": "1be93d01-b53d-4535-ad13-de342d2439bb",
+        "text": "PRG",
+        "at": [
+          103.9,
+          86.5
+        ],
+        "angle": 0.0,
+        "side": 5,
+        "size": [
+          0.8,
+          0.8
+        ],
+        "thickness": 0.1,
+        "visible": true
+      },
+      "after": {
+        "uuid": "1be93d01-b53d-4535-ad13-de342d2439bb",
+        "text": "PRG",
+        "at": [
+          103.9,
+          108.0
+        ],
+        "angle": 0.0,
+        "side": 5,
+        "size": [
+          0.8,
+          0.8
+        ],
+        "thickness": 0.1,
+        "visible": true
+      }
+    },
+    {
+      "before": {
+        "uuid": "d30faaff-9d01-4184-a3cb-47d7f55c6aaf",
+        "text": "GND",
+        "at": [
+          103.9,
+          108.0
+        ],
+        "angle": 0.0,
+        "side": 5,
+        "size": [
+          0.8,
+          0.8
+        ],
+        "thickness": 0.1,
+        "visible": true
+      },
+      "after": {
+        "uuid": "d30faaff-9d01-4184-a3cb-47d7f55c6aaf",
+        "text": "GND",
+        "at": [
+          103.9,
+          86.5
+        ],
+        "angle": 0.0,
+        "side": 5,
+        "size": [
+          0.8,
+          0.8
+        ],
+        "thickness": 0.1,
+        "visible": true
+      }
+    }
+  ],
+  "pads": {
+    "658cc341-2634-4774-bd2a-f684663d1b27": {
+      "before": [
+        "PROGRAM_N",
+        "1",
+        [
+          101650000,
+          86500000
+        ],
+        [
+          1000000,
+          1000000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ],
+      "after": [
+        "PROGRAM_N",
+        "1",
+        [
+          101650000,
+          108000000
+        ],
+        [
+          1000000,
+          1000000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ]
+    },
+    "fd32ccee-0317-40d2-a09d-7a0e850ec082": {
+      "before": [
+        "GND",
+        "1",
+        [
+          101650000,
+          108000000
+        ],
+        [
+          1000000,
+          1000000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ],
+      "after": [
+        "GND",
+        "1",
+        [
+          101650000,
+          86500000
+        ],
+        [
+          1000000,
+          1000000
+        ],
+        [
+          0,
+          0
+        ],
+        0,
+        0.0
+      ]
+    }
+  },
+  "removed": [
+    {
+      "uuid": "81db0ac9-62da-457c-a555-c67a30c0bb05",
+      "key": [
+        "track",
+        "PROGRAM_N",
+        0,
+        100000,
+        101650000,
+        86500000,
+        102000000,
+        86550000
+      ]
+    },
+    {
+      "uuid": "6226a5af-a645-422c-a872-e187e376d1e6",
+      "key": [
+        "via",
+        "PROGRAM_N",
+        102000000,
+        86550000,
+        350000,
+        150000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "e09e7f46-11dd-47fb-ba4e-07e8792f1342",
+      "key": [
+        "track",
+        "GND",
+        0,
+        150000,
+        101650000,
+        108000000,
+        101800000,
+        109027500
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "98a4655c-fa19-4c6e-8bbb-75c0c150a855",
+      "key": [
+        "track",
+        "GND",
+        0,
+        100000,
+        101650000,
+        86500000,
+        102000000,
+        86550000
+      ]
+    },
+    {
+      "uuid": "5b0e0abd-aef4-4bd0-8f1d-90483049cc9d",
+      "key": [
+        "via",
+        "GND",
+        102000000,
+        86550000,
+        350000,
+        150000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "13b13d86-d3a1-4429-bce2-2611ec97a9e3",
+      "key": [
+        "track",
+        "PROGRAM_N",
+        0,
+        100000,
+        101650000,
+        108000000,
+        102550000,
+        107862500
+      ]
+    }
+  ],
+  "all_other_original_Cu_UUID_net_geometry_exact": true,
+  "old_TP11_GND_via_exact": true
+}

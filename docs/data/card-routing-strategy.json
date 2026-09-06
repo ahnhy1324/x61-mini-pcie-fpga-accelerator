@@ -1,0 +1,27 @@
+{
+  "date": "2026-09-06",
+  "basis": "Explicit user correction: repeated layer increases driven by autorouting are unacceptable",
+  "working_copper_layers": 8,
+  "additional_layers_authorized": false,
+  "ten_layer_experiment_adopted": false,
+  "baseline": "build/card-completion-eight-program-pwren24/candidate.kicad_pcb",
+  "baseline_sha256": "65bf7f492705f3542aad3e049fcd5ad41a1a1f5671688f9fe02a063ddcbb4bf4",
+  "baseline_unconnected": 24,
+  "next_method": "Direct inspection, deliberate component/via placement and named signal corridors, explicitly specified routes; automated checks validate the result",
+  "automatic_path_search_paused": true,
+  "final_whole_board_review_complete": false,
+  "design_complete": false,
+  "manufacturing_release": false,
+  "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+  "latest_manual_sha256": "c75af7175cbb0f4724ec517e9caaa987d69d02a0489e8c581db78784d5e2070a",
+  "latest_manual_unconnected": 22,
+  "shape_and_width_review_required": true,
+  "manual_path_review_complete_for": [
+    "TP1/TP11 swap",
+    "PERST_1V8_N In2 branch",
+    "TP14 placement and SPI_CS_N crossing correction",
+    "SPI_IO3 In2 width/shape and two In5 open stubs",
+    "USB_EEDO In5 branch",
+    "USB_FT3V3 F branch"
+  ]
+}

@@ -15,7 +15,37 @@
       "legend": "3V3",
       "legacy_legend": "U33",
       "drawing_uuid": "378e2e04-982e-48e0-a7cc-fc39af1cf6d6",
-      "leader": "Left-edge leader passes TP14 and terminates with an arrow at TP13."
+      "leader": "Left-edge leader terminates with an arrow at TP13; TP14 has moved to the FPGA corner."
+    },
+    {
+      "ref": "TP14",
+      "net": "USB_CC_HIGH_N",
+      "legend": "CC1",
+      "drawing_uuid": "3d0347c3-afe8-4666-bce3-559b592c7187",
+      "footprint": "x61:TestPoint_Pad_D0.5mm_FineProbe",
+      "side": "F",
+      "position_mm": [
+        104.94,
+        107.315
+      ],
+      "exposed_pad_diameter_mm": 0.5,
+      "courtyard_diameter_including_stroke_mm": 1.05,
+      "probe": "Fine needle required; probe contact and assembly access require physical validation.",
+      "leader": "CC1 legend at F(105.7,104.1), 90 degrees; leader terminates beside TP14 at the FPGA corner."
+    }
+  ],
+  "related_legend_positions": [
+    {
+      "ref": "TP1",
+      "net": "PROGRAM_N",
+      "legend": "PRG",
+      "drawing_uuid": "1be93d01-b53d-4535-ad13-de342d2439bb",
+      "side": "F",
+      "legend_position_mm": [
+        103.9,
+        108.3
+      ],
+      "note": "Legend position only; TP1 electrical mapping is unchanged."
     }
   ]
 }

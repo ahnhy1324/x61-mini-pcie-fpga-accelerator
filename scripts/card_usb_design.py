@@ -201,7 +201,10 @@ def add_to_design(c):
     jc=[('C110','USB_AUX3V3'),('C111','IO_1V8'),('C112','IO_1V8'),('C113','USB_AUX3V3'),('C114','IO_1V8'),('C115','IO_1V8')]
     for i,(ref,net) in enumerate(jc): passive(jtag,'CAP',ref,'100n 10V X7R',net,'GND',25.4+i*63.5,220.98,(111+i*2.5,99.5,0,'B'))
     for i,net in enumerate(['USB_VBUS_5V','USB_AUX3V3','USB_CC_HIGH_N','USB_CC_OUT2','USB_PWREN_N','USB_JTAG_ARM','USB_JTAG_SELECT','USB_JTAG_OE_N']):
-        add(jtag,c['TEST'],'TP'+str(12+i),{'1':net},25.4+i*48.26,243.84,fp='TestPoint:TestPoint_Pad_D1.0mm',place=(105+i*2.5,102,0,'B'),purpose='USB/JTAG hardware diagnostic')
+        # TP14 is the manually reviewed fine-needle target; other probes keep their existing defaults.
+        probe_fp = 'x61:TestPoint_Pad_D0.5mm_FineProbe' if i == 2 else 'TestPoint:TestPoint_Pad_D1.0mm'
+        probe_place = (104.94,107.315,0,'F') if i == 2 else (105+i*2.5,102,0,'B')
+        add(jtag,c['TEST'],'TP'+str(12+i),{'1':net},25.4+i*48.26,243.84,fp=probe_fp,place=probe_place,purpose='USB/JTAG hardware diagnostic')
     for i,(pg,net,x,y) in enumerate([(port,'USB_VBUS_5V',360.68,198.12),(bridge,'USB_VPHY3V3',342.9,132.08),(bridge,'USB_VPLL3V3',383.54,132.08)]):
         add(pg,c['FLAG'],'#FLG_USB'+str(i+1),{'1':net},x,y)
     note(jtag,'J2 VTREF remains a target-voltage sense output. External J2 programmer must be 1.8V-compatible.',20,279.4,0.95)
