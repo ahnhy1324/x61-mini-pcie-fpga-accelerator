@@ -1,0 +1,274 @@
+{
+  "source": "build\\card-completion-eight-manual-shape-ft22\\candidate.kicad_pcb",
+  "source_sha256": "74bdf328c8d2b405099e1e0101a432fd4296ee7bd208a73e4670d8782617b57f",
+  "candidate": "build\\card-eight-manual-r26\\candidate.kicad_pcb",
+  "candidate_sha256": "f33407b9f174995f00b56205602fa89baa6c9450f2039f69f4b3da450c31f508",
+  "manual_no_route_search": true,
+  "footprints": [
+    {
+      "before": {
+        "ref": "R26",
+        "uuid": "3e27c0df-c690-4a24-99bf-88346eff3563",
+        "at": [
+          128.25,
+          88.5
+        ],
+        "angle": 90.0,
+        "side": 2,
+        "value": "4.7k",
+        "fpid": "Resistor_SMD:R_0402_1005Metric",
+        "fields": {
+          "Reference": "R26",
+          "Value": "4.7k",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "models": [
+          {
+            "filename": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      },
+      "after": {
+        "ref": "R26",
+        "uuid": "3e27c0df-c690-4a24-99bf-88346eff3563",
+        "at": [
+          101.4,
+          114.7
+        ],
+        "angle": -90.0,
+        "side": 0,
+        "value": "4.7k",
+        "fpid": "Resistor_SMD:R_0402_1005Metric",
+        "fields": {
+          "Reference": "R26",
+          "Value": "4.7k",
+          "Datasheet": "",
+          "Description": ""
+        },
+        "models": [
+          {
+            "filename": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "pads": {
+    "df4544ce-0778-496d-a276-755965879308": {
+      "before": [
+        "IO_1V8",
+        "1",
+        [
+          128250000,
+          89010000
+        ],
+        [
+          540000,
+          640000
+        ],
+        [
+          0,
+          0
+        ],
+        4,
+        90.0
+      ],
+      "after": [
+        "IO_1V8",
+        "1",
+        [
+          101400000,
+          114190000
+        ],
+        [
+          540000,
+          640000
+        ],
+        [
+          0,
+          0
+        ],
+        4,
+        270.0
+      ]
+    },
+    "4d2c3e38-1e55-400d-8496-b9436607e36d": {
+      "before": [
+        "SPI_IO3",
+        "2",
+        [
+          128250000,
+          87990000
+        ],
+        [
+          540000,
+          640000
+        ],
+        [
+          0,
+          0
+        ],
+        4,
+        90.0
+      ],
+      "after": [
+        "SPI_IO3",
+        "2",
+        [
+          101400000,
+          115210000
+        ],
+        [
+          540000,
+          640000
+        ],
+        [
+          0,
+          0
+        ],
+        4,
+        270.0
+      ]
+    }
+  },
+  "removed": [
+    {
+      "uuid": "2ea009b9-222f-4883-856b-50311d5f18dd",
+      "key": [
+        "via",
+        "SPI_IO3",
+        128150000,
+        87790000,
+        350000,
+        150000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "9e825f22-87ca-4b92-ad16-7825026c5db4",
+      "key": [
+        "track",
+        "SPI_IO3",
+        2,
+        100000,
+        128150000,
+        87790000,
+        128250000,
+        87990000
+      ]
+    },
+    {
+      "uuid": "156836e9-592a-4dcb-9b9e-402f4e35ffec",
+      "key": [
+        "track",
+        "IO_1V8",
+        2,
+        180000,
+        128250000,
+        89010000,
+        128479610,
+        89564327
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "3d740de7-031a-4731-944f-cf79b6dfccd1",
+      "key": [
+        "track",
+        "SPI_IO3",
+        0,
+        125000,
+        101635000,
+        115210000,
+        101950000,
+        115525000
+      ]
+    },
+    {
+      "uuid": "a50fcf04-446d-48c6-a7e8-da1db0695534",
+      "key": [
+        "track",
+        "SPI_IO3",
+        0,
+        125000,
+        101400000,
+        115210000,
+        101635000,
+        115210000
+      ]
+    },
+    {
+      "uuid": "17c1d14a-167a-48af-83c5-339c001dd7e8",
+      "key": [
+        "track",
+        "IO_1V8",
+        0,
+        150000,
+        101400000,
+        113387500,
+        101400000,
+        114190000
+      ]
+    },
+    {
+      "uuid": "87244791-8ec6-4580-95e5-a786227b3075",
+      "key": [
+        "track",
+        "IO_1V8",
+        0,
+        150000,
+        101012500,
+        113000000,
+        101400000,
+        113387500
+      ]
+    }
+  ],
+  "non_copper_blocks": {
+    "3e27c0df-c690-4a24-99bf-88346eff3563": {
+      "before": {
+        "kind": "footprint",
+        "text": "(footprint \"Resistor_SMD:R_0402_1005Metric\"\n\t\t(layer \"B.Cu\")\n\t\t(uuid \"3e27c0df-c690-4a24-99bf-88346eff3563\")\n\t\t(at 128.25 88.5 90)\n\t\t(descr \"Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator\")\n\t\t(tags \"resistor\")\n\t\t(property \"Reference\" \"R26\"\n\t\t\t(at -2.3 0 270)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"1a8a223f-48a0-4184-9937-3c20cdd88315\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"4.7k\"\n\t\t\t(at 0 -1.17 270)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"d282f059-67df-47fb-96c6-8072dc13de73\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"2943f88e-4106-4b72-b9c2-cad3bd5028b5\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"c6216e31-4754-4253-af9a-b8dccdeb30cb\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/926fa8bd-ec75-58c1-b67f-a208163b5a57\")\n\t\t(attr smd)\n\t\t(fp_line\n\t\t\t(start -0.153641 -0.38)\n\t\t\t(end 0.153641 -0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(uuid \"a6937fc6-200f-48ff-9d2a-889d8a791ff3\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.153641 0.38)\n\t\t\t(end 0.153641 0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(uuid \"1c7b42ff-74ad-464b-b5d0-135892c6cbe5\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.93 0.47)\n\t\t\t(end 0.93 -0.47)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"B.CrtYd\")\n\t\t\t(uuid \"b17fbe7f-5611-4572-837d-07b3364fa5ff\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.525 0.27)\n\t\t\t(end 0.525 -0.27)\n\t\t\t(stroke\n\t\t\t\t(width 0.1)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(uuid \"288dd18b-a72f-4b6a-97c0-f2885637fb73\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(uuid \"365d858e-b500-42bc-a38b-785be386063b\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.26 0.26)\n\t\t\t\t\t(thickness 0.04)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd roundrect\n\t\t\t(at -0.51 0 90)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"B.Cu\" \"B.Mask\" \"B.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 245 \"IO_1V8\")\n\t\t\t(uuid \"df4544ce-0778-496d-a276-755965879308\")\n\t\t)\n\t\t(pad \"2\" smd roundrect\n\t\t\t(at 0.51 0 90)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"B.Cu\" \"B.Mask\" \"B.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 55 \"SPI_IO3\")\n\t\t\t(uuid \"4d2c3e38-1e55-400d-8496-b9436607e36d\")\n\t\t)\n\t\t(embedded_fonts no)\n\t\t(model \"${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step\"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)\n\t\t\t)\n\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)\n\t)"
+      },
+      "after": {
+        "kind": "footprint",
+        "text": "(footprint \"Resistor_SMD:R_0402_1005Metric\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"3e27c0df-c690-4a24-99bf-88346eff3563\")\n\t\t(at 101.4 114.7 -90)\n\t\t(descr \"Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator\")\n\t\t(tags \"resistor\")\n\t\t(property \"Reference\" \"R26\"\n\t\t\t(at 0 0.8 90)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"1a8a223f-48a0-4184-9937-3c20cdd88315\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"4.7k\"\n\t\t\t(at 0 1.17 270)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"d282f059-67df-47fb-96c6-8072dc13de73\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"2943f88e-4106-4b72-b9c2-cad3bd5028b5\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"c6216e31-4754-4253-af9a-b8dccdeb30cb\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/926fa8bd-ec75-58c1-b67f-a208163b5a57\")\n\t\t(attr smd)\n\t\t(fp_line\n\t\t\t(start -0.153641 0.38)\n\t\t\t(end 0.153641 0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"a6937fc6-200f-48ff-9d2a-889d8a791ff3\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.153641 -0.38)\n\t\t\t(end 0.153641 -0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"1c7b42ff-74ad-464b-b5d0-135892c6cbe5\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.93 -0.47)\n\t\t\t(end 0.93 0.47)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"b17fbe7f-5611-4572-837d-07b3364fa5ff\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.525 -0.27)\n\t\t\t(end 0.525 0.27)\n\t\t\t(stroke\n\t\t\t\t(width 0.1)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"288dd18b-a72f-4b6a-97c0-f2885637fb73\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 0 270)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"365d858e-b500-42bc-a38b-785be386063b\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.26 0.26)\n\t\t\t\t\t(thickness 0.04)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd roundrect\n\t\t\t(at -0.51 0 270)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"F.Cu\" \"F.Mask\" \"F.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 245 \"IO_1V8\")\n\t\t\t(uuid \"df4544ce-0778-496d-a276-755965879308\")\n\t\t)\n\t\t(pad \"2\" smd roundrect\n\t\t\t(at 0.51 0 270)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"F.Cu\" \"F.Mask\" \"F.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 55 \"SPI_IO3\")\n\t\t\t(uuid \"4d2c3e38-1e55-400d-8496-b9436607e36d\")\n\t\t)\n\t\t(embedded_fonts no)\n\t\t(model \"${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step\"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)\n\t\t\t)\n\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)\n\t)"
+      }
+    }
+  },
+  "all_other_original_Cu_UUID_net_geometry_exact": true,
+  "all_other_nonCu_blocks_exact": true
+}
