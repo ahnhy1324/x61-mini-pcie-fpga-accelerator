@@ -1,0 +1,282 @@
+{
+  "source_sha256": "29c0c24388e72db9ecc1e18b709117808d7c537ac7fd3e86f0453787c8455898",
+  "method": "Explicit terminal IDs and literal wider F coordinates; no automatic pruning or route search",
+  "groups": [
+    {
+      "name": "In4-upper",
+      "length_mm": 1.2974873734152916,
+      "rows": [
+        {
+          "uuid": "4f69f5bf-7738-40c7-887e-a320a50a8e58",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            106975000,
+            91275000,
+            107150000,
+            91450000
+          ],
+          "contacts": [
+            {
+              "uuid": "0e8c288c-9b2f-4b1a-8f61-bf51b84c59e1",
+              "key": [
+                "via",
+                "USB_MAIN_FAULT_N",
+                106975000,
+                91275000,
+                400000,
+                200000,
+                0,
+                2
+              ],
+              "positive_area_mm2": 0.010223054358246894
+            }
+          ],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "7aca7ece-c2d5-49b9-acbf-d8ac0a3a2f1a",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            107150000,
+            91450000,
+            108200000,
+            91450000
+          ],
+          "contacts": [
+            {
+              "uuid": "0e8c288c-9b2f-4b1a-8f61-bf51b84c59e1",
+              "key": [
+                "via",
+                "USB_MAIN_FAULT_N",
+                106975000,
+                91275000,
+                400000,
+                200000,
+                0,
+                2
+              ],
+              "positive_area_mm2": 3.9072598274458316e-05
+            }
+          ],
+          "same_net_fill": []
+        }
+      ]
+    },
+    {
+      "name": "In4-lower",
+      "length_mm": 12.388442375420654,
+      "rows": [
+        {
+          "uuid": "edaad63b-c379-4b56-996d-cc411c94d9dd",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            103450000,
+            94000000,
+            104200000,
+            94750000
+          ],
+          "contacts": [
+            {
+              "uuid": "77e78420-38f5-4679-8b65-75d640cefd2e",
+              "key": [
+                "via",
+                "USB_MAIN_FAULT_N",
+                103450000,
+                94000000,
+                350000,
+                150000,
+                0,
+                2
+              ],
+              "positive_area_mm2": 0.010358505771524723
+            }
+          ],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "6ac3b84d-2088-47d2-8b9d-7d0c216cae29",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            104200000,
+            94750000,
+            109150000,
+            94750000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "edb26eeb-6a61-43cf-b8e9-152ca5cda6fe",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            109150000,
+            94750000,
+            110950000,
+            96550000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "9aacd2cc-51c2-43c2-b400-9f77264abf88",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            110950000,
+            96550000,
+            111300000,
+            96800000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "989b58c7-3e54-4a40-81f2-ce5f992cbac3",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            111300000,
+            96800000,
+            111550000,
+            96800000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "6234ab27-67d1-4735-beaf-44f96fd80c7a",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            111550000,
+            96800000,
+            111800000,
+            96550000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "4f3297bc-dd80-41ef-8122-99002596a12b",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            111800000,
+            94600000,
+            111800000,
+            96550000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "a35c7d17-ab6a-4459-ba2e-618ff70ed138",
+          "key": [
+            "track",
+            "USB_MAIN_FAULT_N",
+            10,
+            100000,
+            111200000,
+            94000000,
+            111800000,
+            94600000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        }
+      ]
+    }
+  ],
+  "retire": [
+    "4f3297bc-dd80-41ef-8122-99002596a12b",
+    "4f69f5bf-7738-40c7-887e-a320a50a8e58",
+    "6234ab27-67d1-4735-beaf-44f96fd80c7a",
+    "6ac3b84d-2088-47d2-8b9d-7d0c216cae29",
+    "7aca7ece-c2d5-49b9-acbf-d8ac0a3a2f1a",
+    "989b58c7-3e54-4a40-81f2-ce5f992cbac3",
+    "9aacd2cc-51c2-43c2-b400-9f77264abf88",
+    "a35c7d17-ab6a-4459-ba2e-618ff70ed138",
+    "edaad63b-c379-4b56-996d-cc411c94d9dd",
+    "edb26eeb-6a61-43cf-b8e9-152ca5cda6fe"
+  ],
+  "paths": [
+    {
+      "name": "R132-F",
+      "ids": [
+        "0e91497e-800f-4502-906a-c287c8c36313",
+        "ee13c810-398b-4a14-97e6-a9d54c713fd5",
+        "d744add0-a3c0-4480-9f24-883cc7c909f2"
+      ],
+      "width_mm": 0.15,
+      "points": [
+        [
+          106.76,
+          88
+        ],
+        [
+          107.25,
+          88.49
+        ],
+        [
+          107.25,
+          91
+        ],
+        [
+          106.975,
+          91.275
+        ]
+      ],
+      "before_length_mm": 3.5682713759073468,
+      "after_length_mm": 3.5918733752154237
+    },
+    {
+      "name": "TP31-F",
+      "ids": [
+        "0f352b83-a63f-467a-afa8-962f7d9f0a56"
+      ],
+      "width_mm": 0.15,
+      "points": [
+        [
+          103.45,
+          94
+        ],
+        [
+          103.45,
+          96.225
+        ],
+        [
+          103.975,
+          96.75
+        ]
+      ],
+      "before_length_mm": 2.799665158550215,
+      "after_length_mm": 2.9674621202458673
+    }
+  ],
+  "conflicts": [],
+  "removed_terminal_tracks": 10,
+  "removed_terminal_length_mm": 13.685929748835946
+}
