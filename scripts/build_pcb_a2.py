@@ -390,8 +390,8 @@ for i,r in enumerate(power_rows):
 note(decap,'Placement is a review grid below U1. Final via/loop inductance and DC-bias capacitance require layout review.',20,275)
 
 for i,net in enumerate(['PROGRAM_N','INIT_N','DONE','PG_IO','PG_CORE_AUX','INPUT_FAULT_N','VIN_PROTECTED','CORE_1V1','IO_1V8','RAW_2V5','GND']):
-    add(config,TEST,'TP'+str(i+1),{'1':net},25+i*34,225,fp='TestPoint:TestPoint_Pad_D1.0mm',place=(102+(i%6)*4.5,76+(i//6)*3,0,'B'),purpose='Bring-up measurement')
-parts['TP1']['place']=(106.5,73,0,'B')
+    add(config,TEST,'TP'+str(i+1),{'1':net},25+i*34,225,fp=('x61:TestPoint_Pad_D0.5mm_FineProbe' if i == 0 else 'TestPoint:TestPoint_Pad_D1.0mm'),place=(102+(i%6)*4.5,76+(i//6)*3,0,'B'),purpose='Bring-up measurement')
+parts['TP1']['place']=(102.75,108.1,0,'F')
 parts['TP6']['place']=(122,74,0,'B')
 
 # Buffered status indication: never draw LED current from DONE or PG pull-ups.

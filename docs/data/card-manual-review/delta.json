@@ -1,1156 +1,585 @@
 {
-  "source_sha256": "1fc3ce418a574e95b670f48562899a843e59127d36587c570b8d979d463bfe5a",
-  "candidate_sha256": "b175abe7969931a283484bfce0cb31078751dde8e33a394ec3786f5bad3b02a7",
-  "method": "Human-drawn straight/45deg In5 path; preserve 0.1mm only at IO via/DONE pinch, widen remaining corridor to 0.125mm. No search or new vias.",
-  "before_segments": 53,
-  "after_segments": 25,
-  "before_length_mm": 12.162436645986075,
-  "after_length_by_width_mm": {
-    "0.1": 2.2667261889578034,
-    "0.125": 9.90685424949238
-  },
-  "paths": [
-    {
-      "net": "SPI_IO3",
-      "layer": "In5.Cu",
-      "width": 0.1,
-      "points": [
-        [
-          108.6,
-          107.2
+  "source_sha256": "77a63153362dfaa4a4ed4c99f5022e8ba126cd8bfc14f0fa3d51aa1b7a85c78b",
+  "candidate_sha256": "49504a8fcc215784d95c51fdceead044db6b3da3a159d89f300f88460081ef99",
+  "reviewed_delta_sha256": "5a92e5baca516341db7fb534db7e3e32733c33797c0d38a31d01668ba6d8be89",
+  "delta": {
+    "source": "build\\card-completion-eight-manual-perst-tail21\\candidate.kicad_pcb",
+    "source_sha256": "37db02d1580183725bbd6b2b3b9143949141777003428f2da8d17423d8e4b721",
+    "candidate": "build\\card-eight-manual-r20\\candidate.kicad_pcb",
+    "candidate_sha256": "afd48b25fa9b75632b195cb8f83e425e0c6047505dd1b7343e527c05477263f2",
+    "manual_no_route_search": true,
+    "footprints": [
+      {
+        "before": {
+          "ref": "R20",
+          "uuid": "de201934-af16-4583-bc1b-554b9056b8d8",
+          "at": [
+            119.55,
+            92.2
+          ],
+          "angle": 0.0,
+          "side": 2,
+          "value": "10k",
+          "fpid": "Resistor_SMD:R_0402_1005Metric",
+          "fields": {
+            "Reference": "R20",
+            "Value": "10k",
+            "Datasheet": "",
+            "Description": ""
+          },
+          "models": [
+            {
+              "filename": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+              "offset": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        },
+        "after": {
+          "ref": "R20",
+          "uuid": "de201934-af16-4583-bc1b-554b9056b8d8",
+          "at": [
+            101.5,
+            107.88
+          ],
+          "angle": -90.0,
+          "side": 0,
+          "value": "10k",
+          "fpid": "Resistor_SMD:R_0402_1005Metric",
+          "fields": {
+            "Reference": "R20",
+            "Value": "10k",
+            "Datasheet": "",
+            "Description": ""
+          },
+          "models": [
+            {
+              "filename": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+              "offset": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "before": {
+          "ref": "TP1",
+          "uuid": "84640834-86cb-42d2-9c1f-362068ecf324",
+          "at": [
+            101.65,
+            108.0
+          ],
+          "angle": 0.0,
+          "side": 0,
+          "value": "TestPoint",
+          "fpid": "TestPoint:TestPoint_Pad_D1.0mm",
+          "fields": {
+            "Reference": "TP1",
+            "Value": "TestPoint",
+            "Datasheet": "",
+            "Description": ""
+          },
+          "models": []
+        },
+        "after": {
+          "ref": "TP1",
+          "uuid": "84640834-86cb-42d2-9c1f-362068ecf324",
+          "at": [
+            102.75,
+            108.1
+          ],
+          "angle": 0.0,
+          "side": 0,
+          "value": "TestPoint",
+          "fpid": "x61:TestPoint_Pad_D0.5mm_FineProbe",
+          "fields": {
+            "Reference": "TP1",
+            "Value": "TestPoint",
+            "Datasheet": "",
+            "Description": ""
+          },
+          "models": []
+        }
+      }
+    ],
+    "pads": {
+      "658cc341-2634-4774-bd2a-f684663d1b27": {
+        "before": [
+          "PROGRAM_N",
+          "1",
+          [
+            101650000,
+            108000000
+          ],
+          [
+            1000000,
+            1000000
+          ],
+          [
+            0,
+            0
+          ],
+          0,
+          0.0
         ],
-        [
-          108,
-          107.2
-        ],
-        [
-          107.675,
-          107.525
-        ],
-        [
-          107.675,
-          107.85
-        ],
-        [
-          107.45,
-          108.075
-        ],
-        [
-          107.4,
-          108.075
-        ],
-        [
-          107.35,
-          108.125
-        ],
-        [
-          107.225,
-          108.125
-        ],
-        [
-          107,
-          108.35
+        "after": [
+          "PROGRAM_N",
+          "1",
+          [
+            102750000,
+            108100000
+          ],
+          [
+            500000,
+            500000
+          ],
+          [
+            0,
+            0
+          ],
+          0,
+          0.0
         ]
-      ],
-      "conflicts": []
-    },
-    {
-      "net": "SPI_IO3",
-      "layer": "In5.Cu",
-      "width": 0.125,
-      "points": [
-        [
-          107,
-          108.35
+      },
+      "f6931146-4646-4f60-91b8-7b649487e6bd": {
+        "before": [
+          "IO_1V8",
+          "1",
+          [
+            119040000,
+            92200000
+          ],
+          [
+            540000,
+            640000
+          ],
+          [
+            0,
+            0
+          ],
+          4,
+          0.0
         ],
-        [
-          106.2,
-          109.15
-        ],
-        [
-          106.2,
-          109.8
-        ],
-        [
-          105.5,
-          110.5
-        ],
-        [
-          105.275,
-          110.5
-        ],
-        [
-          104.9,
-          110.875
-        ],
-        [
-          104.9,
-          111.45
-        ],
-        [
-          105.05,
-          111.6
-        ],
-        [
-          105.05,
-          111.95
-        ],
-        [
-          104.8,
-          112.2
-        ],
-        [
-          102.725,
-          112.2
-        ],
-        [
-          101.575,
-          113.35
-        ],
-        [
-          101.575,
-          113.55
-        ],
-        [
-          101.4,
-          113.725
-        ],
-        [
-          101.35,
-          113.725
-        ],
-        [
-          101.05,
-          113.425
-        ],
-        [
-          100.925,
-          113.425
-        ],
-        [
-          100.825,
-          113.525
+        "after": [
+          "IO_1V8",
+          "1",
+          [
+            101500000,
+            107370000
+          ],
+          [
+            540000,
+            640000
+          ],
+          [
+            0,
+            0
+          ],
+          4,
+          270.0
         ]
-      ],
-      "conflicts": []
-    }
-  ],
-  "removed": [
-    {
-      "uuid": "05d7dd27-68dd-4c08-a8f4-94e93565d972",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104900000,
-        112100000,
-        104925000,
-        112100000
-      ]
-    },
-    {
-      "uuid": "0dbed08d-f6d0-4881-b223-e6f1f1a402ae",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        100825000,
-        113525000,
-        100925000,
-        113425000
-      ]
-    },
-    {
-      "uuid": "1360ddc7-39c0-4297-bd5c-bf6cac4ac224",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104925000,
-        110875000,
-        104925000,
-        110925000
-      ]
-    },
-    {
-      "uuid": "186670c7-aab9-44c8-b808-eefd2a858314",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105525000,
-        110425000,
-        105550000,
-        110425000
-      ]
-    },
-    {
-      "uuid": "1ab8dc21-f1b0-496b-b69b-33d709b26f9a",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107225000,
-        108125000,
-        107350000,
-        108125000
-      ]
-    },
-    {
-      "uuid": "1cc9cf39-1f2c-44da-ab6e-49af87489447",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107425000,
-        108075000,
-        107450000,
-        108075000
-      ]
-    },
-    {
-      "uuid": "1d9c85a0-509d-4645-87e1-b3311ff96740",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104900000,
-        110950000,
-        104925000,
-        110925000
-      ]
-    },
-    {
-      "uuid": "1f2cd3c3-7bb3-40c3-a509-5b2327b75c39",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107900000,
-        107350000,
-        108000000,
-        107200000
-      ]
-    },
-    {
-      "uuid": "1fcd1a1a-f171-4cd7-9e43-f4ce335c87a2",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104975000,
-        112025000,
-        104975000,
-        112050000
-      ]
-    },
-    {
-      "uuid": "21570ac1-6c79-4a25-8fe2-bd9dfb3e0a31",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107350000,
-        108125000,
-        107375000,
-        108100000
-      ]
-    },
-    {
-      "uuid": "242ef819-3b8b-4dbc-a75b-71d7f8c5ecc4",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105025000,
-        111625000,
-        105025000,
-        111675000
-      ]
-    },
-    {
-      "uuid": "27bad26a-6fec-42ce-b93e-15f539c036f6",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105400000,
-        110475000,
-        105450000,
-        110475000
-      ]
-    },
-    {
-      "uuid": "31d209cd-aa05-46bd-a864-e0eb7890d01e",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104850000,
-        112150000,
-        104900000,
-        112100000
-      ]
-    },
-    {
-      "uuid": "35f7c974-752f-4a0a-99c0-db68f666aa73",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107675000,
-        107575000,
-        107900000,
-        107350000
-      ]
-    },
-    {
-      "uuid": "44f90e6e-e1a8-4e22-afd4-0b0d163924bd",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104975000,
-        111550000,
-        105000000,
-        111575000
-      ]
-    },
-    {
-      "uuid": "4eec4e23-bcfe-4367-84c3-8c9fb3f01e58",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105000000,
-        111575000,
-        105000000,
-        111600000
-      ]
-    },
-    {
-      "uuid": "5eaff49c-0603-4a7b-89b7-34c56cfcd6ab",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101625000,
-        113325000,
-        101625000,
-        113375000
-      ]
-    },
-    {
-      "uuid": "607b7ee2-ab6d-431d-bc33-fa232fd7d970",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104900000,
-        111450000,
-        104975000,
-        111525000
-      ]
-    },
-    {
-      "uuid": "6975fcb2-4fc7-46c2-abea-dfb74536e275",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104925000,
-        110875000,
-        104950000,
-        110850000
-      ]
-    },
-    {
-      "uuid": "6abca68a-4329-49a3-a3ad-9ac348b76146",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104825000,
-        112150000,
-        104850000,
-        112150000
-      ]
-    },
-    {
-      "uuid": "6b2ef135-5324-4983-aba4-ef403ddea34d",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105000000,
-        111600000,
-        105025000,
-        111625000
-      ]
-    },
-    {
-      "uuid": "6e85d6e7-982a-476d-a913-0fe5f61c6002",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        106225000,
-        109125000,
-        107225000,
-        108125000
-      ]
-    },
-    {
-      "uuid": "7175b357-dc51-47ab-8867-5e01174f03d6",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107675000,
-        107575000,
-        107675000,
-        107850000
-      ]
-    },
-    {
-      "uuid": "82328bd4-c5d8-4b5f-8524-76597f5d1897",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105450000,
-        110475000,
-        105475000,
-        110450000
-      ]
-    },
-    {
-      "uuid": "824f0dda-5d28-4064-b27c-4b5128b28784",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104950000,
-        110825000,
-        104950000,
-        110850000
-      ]
-    },
-    {
-      "uuid": "843dba10-3694-4150-b4d3-3d72919d4b6c",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101425000,
-        113725000,
-        101600000,
-        113550000
-      ]
-    },
-    {
-      "uuid": "87fda80d-0a97-4b61-9164-a98d633c6b8e",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105500000,
-        110450000,
-        105525000,
-        110425000
-      ]
-    },
-    {
-      "uuid": "8b686f02-a9be-4038-ac2a-70cae74b558d",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104800000,
-        112175000,
-        104825000,
-        112150000
-      ]
-    },
-    {
-      "uuid": "8ffd0d94-904d-42a2-b2a3-0a89130847c0",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107375000,
-        108100000,
-        107400000,
-        108100000
-      ]
-    },
-    {
-      "uuid": "988b7a35-79a6-4c27-8838-5f123feabc8a",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104950000,
-        110825000,
-        105275000,
-        110500000
-      ]
-    },
-    {
-      "uuid": "a081a20f-29ee-416a-a212-b78d26589c92",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        108000000,
-        107200000,
-        108600000,
-        107200000
-      ]
-    },
-    {
-      "uuid": "a1cfa80a-d376-4a54-b08c-e76760fe30f8",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101600000,
-        113400000,
-        101625000,
-        113375000
-      ]
-    },
-    {
-      "uuid": "a6b6d149-ed06-40a9-8eaa-54615d8ada46",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105475000,
-        110450000,
-        105500000,
-        110450000
-      ]
-    },
-    {
-      "uuid": "afb79b54-5782-4527-bb98-520b20af2987",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        106200000,
-        109200000,
-        106225000,
-        109175000
-      ]
-    },
-    {
-      "uuid": "b0b10678-6f58-47c6-8d75-01614d1720cb",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107450000,
-        108075000,
-        107675000,
-        107850000
-      ]
-    },
-    {
-      "uuid": "b0b3b60f-59c0-4a60-a6a4-1ceb04940ab9",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105275000,
-        110500000,
-        105375000,
-        110500000
-      ]
-    },
-    {
-      "uuid": "b2a77f05-4a39-4bc5-8eb9-75f9e7d15386",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104900000,
-        110950000,
-        104900000,
-        111450000
-      ]
-    },
-    {
-      "uuid": "b98e30e6-d5af-4385-be13-4830d921500a",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107400000,
-        108100000,
-        107425000,
-        108075000
-      ]
-    },
-    {
-      "uuid": "baa724a3-a730-4641-b201-ce74872d1257",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105550000,
-        110425000,
-        106200000,
-        109775000
-      ]
-    },
-    {
-      "uuid": "bb6eae67-5c4a-464c-9eb7-7d3740ecbebf",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        106200000,
-        109200000,
-        106200000,
-        109775000
-      ]
-    },
-    {
-      "uuid": "bdc56f7f-ffc4-402e-9821-49e92689a668",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104925000,
-        112100000,
-        104975000,
-        112050000
-      ]
-    },
-    {
-      "uuid": "ca0fdbc4-2e8f-4104-9880-cb91c871efe7",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101350000,
-        113725000,
-        101425000,
-        113725000
-      ]
-    },
-    {
-      "uuid": "cc9fdc89-cd48-4ccb-8b62-12e1072495de",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105025000,
-        111675000,
-        105050000,
-        111700000
-      ]
-    },
-    {
-      "uuid": "de40ea96-6fcf-4339-94f7-ec87a0924d75",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101600000,
-        113400000,
-        101600000,
-        113550000
-      ]
-    },
-    {
-      "uuid": "e00a3c58-9fa9-4033-867e-436b9cc6a738",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105375000,
-        110500000,
-        105400000,
-        110475000
-      ]
-    },
-    {
-      "uuid": "e249fbd6-6af0-4ac6-a417-e4f0a7778881",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104975000,
-        111525000,
-        104975000,
-        111550000
-      ]
-    },
-    {
-      "uuid": "ea7311f0-063a-4bb4-bcd0-613dca88f9b4",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        106225000,
-        109125000,
-        106225000,
-        109175000
-      ]
-    },
-    {
-      "uuid": "f10886ee-7be6-4d65-9a93-576b87901eea",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        102775000,
-        112175000,
-        104800000,
-        112175000
-      ]
-    },
-    {
-      "uuid": "f12a85d2-5799-4d84-94d9-7e04444b7985",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        105050000,
-        111700000,
-        105050000,
-        111950000
-      ]
-    },
-    {
-      "uuid": "f254264a-c180-4f09-b7bb-f556b01bd4dc",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101050000,
-        113425000,
-        101350000,
-        113725000
-      ]
-    },
-    {
-      "uuid": "f5a823e1-81d0-4f89-a63d-5faddaa183cb",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        100925000,
-        113425000,
-        101050000,
-        113425000
-      ]
-    },
-    {
-      "uuid": "fefce23a-f6cf-4fdd-becc-71ddf012d367",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        101625000,
-        113325000,
-        102775000,
-        112175000
-      ]
-    },
-    {
-      "uuid": "ff8ea605-8db0-47b6-ae04-b7e7412ffbf3",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        104975000,
-        112025000,
-        105050000,
-        111950000
-      ]
-    }
-  ],
-  "added": [
-    {
-      "uuid": "4e8058a1-4dd0-4a00-a35e-3b594d6f1930",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        108000000,
-        107200000,
-        108600000,
-        107200000
-      ]
-    },
-    {
-      "uuid": "5dc3cba7-9a81-4fd2-850d-830a49ebcae7",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107675000,
-        107525000,
-        108000000,
-        107200000
-      ]
-    },
-    {
-      "uuid": "b0f6fd36-14f2-49fa-8810-8be306f0277e",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107675000,
-        107525000,
-        107675000,
-        107850000
-      ]
-    },
-    {
-      "uuid": "b2c3be3d-8752-4f44-9907-bc486510eabe",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107450000,
-        108075000,
-        107675000,
-        107850000
-      ]
-    },
-    {
-      "uuid": "d3819c99-2372-489a-8415-7a6a33e10c65",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107400000,
-        108075000,
-        107450000,
-        108075000
-      ]
-    },
-    {
-      "uuid": "b8c59ab6-096c-454e-933e-c36dce8a4f60",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107350000,
-        108125000,
-        107400000,
-        108075000
-      ]
-    },
-    {
-      "uuid": "c8fc8a6e-495e-4603-bd47-3bffa679f9eb",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107225000,
-        108125000,
-        107350000,
-        108125000
-      ]
-    },
-    {
-      "uuid": "5c404888-f0c0-475f-8bfe-6d12a391b8cb",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        100000,
-        107000000,
-        108350000,
-        107225000,
-        108125000
-      ]
-    },
-    {
-      "uuid": "d8b95771-98fe-4968-968c-ce4fb017540b",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        106200000,
-        109150000,
-        107000000,
-        108350000
-      ]
-    },
-    {
-      "uuid": "a7d90f10-7f7d-4f25-a9db-8f5f278ddbb6",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        106200000,
-        109150000,
-        106200000,
-        109800000
-      ]
-    },
-    {
-      "uuid": "2c634d6e-3765-4a0f-84ae-a1fcf2c42f75",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        105500000,
-        110500000,
-        106200000,
-        109800000
-      ]
-    },
-    {
-      "uuid": "b2a18bcc-98e6-4955-aff6-bf7ecfbcdf44",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        105275000,
-        110500000,
-        105500000,
-        110500000
-      ]
-    },
-    {
-      "uuid": "2d615743-da52-42aa-90a6-5b6e0daebad4",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        104900000,
-        110875000,
-        105275000,
-        110500000
-      ]
-    },
-    {
-      "uuid": "8019672e-c198-4975-93c6-504087d2efa5",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        104900000,
-        110875000,
-        104900000,
-        111450000
-      ]
-    },
-    {
-      "uuid": "e2cf4a48-748b-4615-8f33-601091374a30",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        104900000,
-        111450000,
-        105050000,
-        111600000
-      ]
-    },
-    {
-      "uuid": "e8b0b30a-e24f-49b9-9ed8-b3c7d0809e1d",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        105050000,
-        111600000,
-        105050000,
-        111950000
-      ]
-    },
-    {
-      "uuid": "aaf6c8ee-920d-46a3-a9e4-cc36cd821337",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        104800000,
-        112200000,
-        105050000,
-        111950000
-      ]
-    },
-    {
-      "uuid": "122c0903-8f3f-4d69-9bb6-16acc7b5e1b1",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        102725000,
-        112200000,
-        104800000,
-        112200000
-      ]
-    },
-    {
-      "uuid": "8b59d160-3d9f-4eb9-976a-5de8847803e9",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        101575000,
-        113350000,
-        102725000,
-        112200000
-      ]
-    },
-    {
-      "uuid": "b1b401ef-e8cb-4c44-8c45-0932e49c9cc3",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        101575000,
-        113350000,
-        101575000,
-        113550000
-      ]
-    },
-    {
-      "uuid": "1b1e2ab3-6e58-434f-811d-160a3acb5a56",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        101400000,
-        113725000,
-        101575000,
-        113550000
-      ]
-    },
-    {
-      "uuid": "c34a023b-63b8-4c35-b9cf-84ffb0dfb1b6",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        101350000,
-        113725000,
-        101400000,
-        113725000
-      ]
-    },
-    {
-      "uuid": "c2a05bac-862f-47d7-a040-698a55975a93",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        101050000,
-        113425000,
-        101350000,
-        113725000
-      ]
-    },
-    {
-      "uuid": "b249beb5-4d99-4224-9b14-f923ad9eb143",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        100925000,
-        113425000,
-        101050000,
-        113425000
-      ]
-    },
-    {
-      "uuid": "befa6f7d-671f-4c4f-b4e6-75ae23645226",
-      "key": [
-        "track",
-        "SPI_IO3",
-        12,
-        125000,
-        100825000,
-        113525000,
-        100925000,
-        113425000
-      ]
-    }
-  ]
+      },
+      "34f44cd2-b691-4731-a033-6614bbc42df2": {
+        "before": [
+          "PROGRAM_N",
+          "2",
+          [
+            120060000,
+            92200000
+          ],
+          [
+            540000,
+            640000
+          ],
+          [
+            0,
+            0
+          ],
+          4,
+          0.0
+        ],
+        "after": [
+          "PROGRAM_N",
+          "2",
+          [
+            101500000,
+            108390000
+          ],
+          [
+            540000,
+            640000
+          ],
+          [
+            0,
+            0
+          ],
+          4,
+          270.0
+        ]
+      }
+    },
+    "removed": [
+      {
+        "uuid": "0f5c6c71-7f4f-440b-89e5-b95cd5a8eb33",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          119625000,
+          93175000,
+          120060000,
+          92740000
+        ]
+      },
+      {
+        "uuid": "17ba70f3-6fa7-41a7-ac1d-7405c29eae6e",
+        "key": [
+          "via",
+          "PROGRAM_N",
+          119800000,
+          95200000,
+          400000,
+          200000,
+          0,
+          2
+        ]
+      },
+      {
+        "uuid": "36409624-73c3-4705-9e30-b8ca6140e09f",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          120100000,
+          94625000,
+          120175000,
+          94400000
+        ]
+      },
+      {
+        "uuid": "3b2be429-2419-44cf-ba8e-b5efb9779997",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          119625000,
+          95025000,
+          119800000,
+          95200000
+        ]
+      },
+      {
+        "uuid": "8db62298-f173-4394-a0bc-cec6097f2a5f",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          120100000,
+          94175000,
+          120175000,
+          94400000
+        ]
+      },
+      {
+        "uuid": "901f771c-4ea8-4f72-af02-bcd15ca791d1",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          119650000,
+          93850000,
+          120100000,
+          94175000
+        ]
+      },
+      {
+        "uuid": "925eb9b0-5caf-4908-b6ed-d47f9b61f1af",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          120060000,
+          92200000,
+          120060000,
+          92740000
+        ]
+      },
+      {
+        "uuid": "a1ecb43c-9477-4edf-be90-5a4f44198fef",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          119625000,
+          93175000,
+          119650000,
+          93850000
+        ]
+      },
+      {
+        "uuid": "ba4812b5-15d3-44b9-b0a3-b3d91b0daa26",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          2,
+          100000,
+          119625000,
+          95025000,
+          120100000,
+          94625000
+        ]
+      },
+      {
+        "uuid": "b868292f-6316-4207-9434-4996476757bb",
+        "key": [
+          "track",
+          "IO_1V8",
+          2,
+          180000,
+          118116120,
+          91817316,
+          119040000,
+          92200000
+        ]
+      },
+      {
+        "uuid": "13b13d86-d3a1-4429-bce2-2611ec97a9e3",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          0,
+          100000,
+          101650000,
+          108000000,
+          102550000,
+          107862500
+        ]
+      },
+      {
+        "uuid": "14a78ea2-bd3e-4424-8cf3-8f597f630a2d",
+        "key": [
+          "track",
+          "IO_1V8",
+          2,
+          300000,
+          117925000,
+          92300000,
+          118116120,
+          91817316
+        ]
+      },
+      {
+        "uuid": "4af3328d-0520-49d1-b72c-07e2773c41b5",
+        "key": [
+          "track",
+          "IO_1V8",
+          2,
+          300000,
+          116475000,
+          93750000,
+          117925000,
+          92300000
+        ]
+      },
+      {
+        "uuid": "4d0cc570-a8b1-4b4a-9095-038297775b98",
+        "key": [
+          "track",
+          "IO_1V8",
+          2,
+          300000,
+          115862500,
+          93750000,
+          116475000,
+          93750000
+        ]
+      }
+    ],
+    "added": [
+      {
+        "uuid": "01695165-9156-46c9-b96d-cfaa8c1367d6",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          0,
+          125000,
+          102550000,
+          107862500,
+          102750000,
+          108062500
+        ]
+      },
+      {
+        "uuid": "04837b90-7834-4313-afe7-dc492f691fb0",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          0,
+          125000,
+          101500000,
+          108390000,
+          102022500,
+          108390000
+        ]
+      },
+      {
+        "uuid": "83c7a823-c0a2-4439-88bb-7e047e140dff",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          0,
+          125000,
+          102750000,
+          108062500,
+          102750000,
+          108100000
+        ]
+      },
+      {
+        "uuid": "87baa23a-2ffd-4418-93c2-d51587e8eccc",
+        "key": [
+          "track",
+          "PROGRAM_N",
+          0,
+          125000,
+          102022500,
+          108390000,
+          102550000,
+          107862500
+        ]
+      },
+      {
+        "uuid": "42bfa0cf-471d-4df2-9e00-8cc3521c3bfd",
+        "key": [
+          "track",
+          "IO_1V8",
+          0,
+          150000,
+          100600000,
+          106470000,
+          101500000,
+          107370000
+        ]
+      },
+      {
+        "uuid": "4cf426c8-9d73-4124-9cf3-2f56265f31c1",
+        "key": [
+          "track",
+          "IO_1V8",
+          0,
+          150000,
+          100600000,
+          105700000,
+          100600000,
+          106470000
+        ]
+      },
+      {
+        "uuid": "665a2ab4-a10d-442a-a81e-3b28a6fdb5c2",
+        "key": [
+          "track",
+          "IO_1V8",
+          0,
+          150000,
+          101350000,
+          104000000,
+          101650000,
+          103700000
+        ]
+      },
+      {
+        "uuid": "9dcae5af-e50e-4bfa-ab3e-b17046c752aa",
+        "key": [
+          "track",
+          "IO_1V8",
+          0,
+          150000,
+          101350000,
+          104000000,
+          101350000,
+          104950000
+        ]
+      },
+      {
+        "uuid": "c3e40bb8-ac49-4ee8-8466-6df06c3e1b6b",
+        "key": [
+          "track",
+          "IO_1V8",
+          0,
+          150000,
+          100600000,
+          105700000,
+          101350000,
+          104950000
+        ]
+      }
+    ],
+    "non_copper_blocks": {
+      "84640834-86cb-42d2-9c1f-362068ecf324": {
+        "before": {
+          "kind": "footprint",
+          "text": "(footprint \"TestPoint:TestPoint_Pad_D1.0mm\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"84640834-86cb-42d2-9c1f-362068ecf324\")\n\t\t(at 101.65 108)\n\t\t(descr \"SMD pad as test Point, diameter 1.0mm\")\n\t\t(tags \"test point SMD pad\")\n\t\t(property \"Reference\" \"TP1\"\n\t\t\t(at 3.4 0 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"38831b1c-29f9-47b7-b2a8-55dc04b3b956\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"TestPoint\"\n\t\t\t(at 0 1.55 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"8afe1d6d-f5a2-4188-962a-81204905c222\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"86bd11fd-335d-4125-8afb-dea0966bbcda\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fc4c9ed3-ed56-4cdf-80cb-e13f6c790a1e\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/00d4fe02-aae6-54dd-b927-99183c0d08d1\")\n\t\t(attr exclude_from_pos_files)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 0 0.7)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"3e433f13-635f-45d6-8cb0-a6ef378d76c1\")\n\t\t)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 1 0)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"fb744699-b2c7-465f-b9d9-738dea2894f2\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 -1.45 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"5935ea16-f4f7-4dad-ba1a-8ea70f045d2f\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd circle\n\t\t\t(at 0 0)\n\t\t\t(size 1 1)\n\t\t\t(layers \"F.Cu\" \"F.Mask\")\n\t\t\t(net 57 \"PROGRAM_N\")\n\t\t\t(uuid \"658cc341-2634-4774-bd2a-f684663d1b27\")\n\t\t)\n\t\t(embedded_fonts no)\n\t)"
+        },
+        "after": {
+          "kind": "footprint",
+          "text": "(footprint \"x61:TestPoint_Pad_D0.5mm_FineProbe\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"84640834-86cb-42d2-9c1f-362068ecf324\")\n\t\t(at 102.75 108.1)\n\t\t(descr \"0.5 mm exposed copper test pad for a fine needle probe; 1.05 mm courtyard; no paste or fitted component\")\n\t\t(tags \"test point SMD fine needle probe 0.5mm\")\n\t\t(property \"Reference\" \"TP1\"\n\t\t\t(at 3.4 0 0)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"38831b1c-29f9-47b7-b2a8-55dc04b3b956\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"TestPoint\"\n\t\t\t(at 0 1.55 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"8afe1d6d-f5a2-4188-962a-81204905c222\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"86bd11fd-335d-4125-8afb-dea0966bbcda\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 0)\n\t\t\t(unlocked yes)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fc4c9ed3-ed56-4cdf-80cb-e13f6c790a1e\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/00d4fe02-aae6-54dd-b927-99183c0d08d1\")\n\t\t(attr exclude_from_pos_files)\n\t\t(fp_circle\n\t\t\t(center 0 0)\n\t\t\t(end 0.5 0)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"fb744699-b2c7-465f-b9d9-738dea2894f2\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 -1.45 0)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"5935ea16-f4f7-4dad-ba1a-8ea70f045d2f\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd circle\n\t\t\t(at 0 0)\n\t\t\t(size 0.5 0.5)\n\t\t\t(layers \"F.Cu\" \"F.Mask\")\n\t\t\t(net 57 \"PROGRAM_N\")\n\t\t\t(solder_mask_margin 0)\n\t\t\t(uuid \"658cc341-2634-4774-bd2a-f684663d1b27\")\n\t\t)\n\t\t(embedded_fonts no)\n\t)"
+        }
+      },
+      "de201934-af16-4583-bc1b-554b9056b8d8": {
+        "before": {
+          "kind": "footprint",
+          "text": "(footprint \"Resistor_SMD:R_0402_1005Metric\"\n\t\t(layer \"B.Cu\")\n\t\t(uuid \"de201934-af16-4583-bc1b-554b9056b8d8\")\n\t\t(at 119.55 92.2)\n\t\t(descr \"Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator\")\n\t\t(tags \"resistor\")\n\t\t(property \"Reference\" \"R20\"\n\t\t\t(at 0 -2.3 90)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"c50b6f17-751f-4915-80c6-7f121220e439\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"10k\"\n\t\t\t(at 0 -1.17 180)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"08f4b27f-c7b8-4627-888c-78cc6573fd83\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 180)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"968e0598-afeb-4022-83b1-ff4217f05983\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 180)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fad85ea1-91a2-48d3-aecd-3280f50ca419\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/05c7e8f5-b522-5d9b-8876-a8e81a5d30a1\")\n\t\t(attr smd)\n\t\t(fp_line\n\t\t\t(start -0.153641 -0.38)\n\t\t\t(end 0.153641 -0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(uuid \"8204930a-d745-41df-9943-3f179e5fa02d\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.153641 0.38)\n\t\t\t(end 0.153641 0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"B.SilkS\")\n\t\t\t(uuid \"f21aa4db-0650-4e4e-9fea-a3ce26588f9e\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.93 0.47)\n\t\t\t(end 0.93 -0.47)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"B.CrtYd\")\n\t\t\t(uuid \"b87b55ff-2acc-4630-ba56-a3bf8999f0ff\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.525 0.27)\n\t\t\t(end 0.525 -0.27)\n\t\t\t(stroke\n\t\t\t\t(width 0.1)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(uuid \"de1fb839-39de-4a33-b96e-b2a6c84f37e4\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 0 180)\n\t\t\t(layer \"B.Fab\")\n\t\t\t(uuid \"dc936dd2-6dd0-4eaf-8913-ebe714782bdf\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.26 0.26)\n\t\t\t\t\t(thickness 0.04)\n\t\t\t\t)\n\t\t\t\t(justify mirror)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd roundrect\n\t\t\t(at -0.51 0)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"B.Cu\" \"B.Mask\" \"B.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 245 \"IO_1V8\")\n\t\t\t(uuid \"f6931146-4646-4f60-91b8-7b649487e6bd\")\n\t\t)\n\t\t(pad \"2\" smd roundrect\n\t\t\t(at 0.51 0)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"B.Cu\" \"B.Mask\" \"B.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 57 \"PROGRAM_N\")\n\t\t\t(uuid \"34f44cd2-b691-4731-a033-6614bbc42df2\")\n\t\t)\n\t\t(embedded_fonts no)\n\t\t(model \"${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step\"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)\n\t\t\t)\n\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)\n\t)"
+        },
+        "after": {
+          "kind": "footprint",
+          "text": "(footprint \"Resistor_SMD:R_0402_1005Metric\"\n\t\t(layer \"F.Cu\")\n\t\t(uuid \"de201934-af16-4583-bc1b-554b9056b8d8\")\n\t\t(at 101.5 107.88 -90)\n\t\t(descr \"Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator\")\n\t\t(tags \"resistor\")\n\t\t(property \"Reference\" \"R20\"\n\t\t\t(at 0 0.9 90)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"c50b6f17-751f-4915-80c6-7f121220e439\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.8 0.8)\n\t\t\t\t\t(thickness 0.1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Value\" \"10k\"\n\t\t\t(at 0 1.17 90)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"08f4b27f-c7b8-4627-888c-78cc6573fd83\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1 1)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Datasheet\" \"\"\n\t\t\t(at 0 0 90)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"968e0598-afeb-4022-83b1-ff4217f05983\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(property \"Description\" \"\"\n\t\t\t(at 0 0 90)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(hide yes)\n\t\t\t(uuid \"fad85ea1-91a2-48d3-aecd-3280f50ca419\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t\t(thickness 0.15)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(path \"/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf/05c7e8f5-b522-5d9b-8876-a8e81a5d30a1\")\n\t\t(attr smd)\n\t\t(fp_line\n\t\t\t(start -0.153641 0.38)\n\t\t\t(end 0.153641 0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"8204930a-d745-41df-9943-3f179e5fa02d\")\n\t\t)\n\t\t(fp_line\n\t\t\t(start -0.153641 -0.38)\n\t\t\t(end 0.153641 -0.38)\n\t\t\t(stroke\n\t\t\t\t(width 0.12)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(layer \"F.SilkS\")\n\t\t\t(uuid \"f21aa4db-0650-4e4e-9fea-a3ce26588f9e\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.93 -0.47)\n\t\t\t(end 0.93 0.47)\n\t\t\t(stroke\n\t\t\t\t(width 0.05)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.CrtYd\")\n\t\t\t(uuid \"b87b55ff-2acc-4630-ba56-a3bf8999f0ff\")\n\t\t)\n\t\t(fp_rect\n\t\t\t(start -0.525 -0.27)\n\t\t\t(end 0.525 0.27)\n\t\t\t(stroke\n\t\t\t\t(width 0.1)\n\t\t\t\t(type solid)\n\t\t\t)\n\t\t\t(fill no)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"de1fb839-39de-4a33-b96e-b2a6c84f37e4\")\n\t\t)\n\t\t(fp_text user \"${REFERENCE}\"\n\t\t\t(at 0 0 90)\n\t\t\t(layer \"F.Fab\")\n\t\t\t(uuid \"dc936dd2-6dd0-4eaf-8913-ebe714782bdf\")\n\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 0.26 0.26)\n\t\t\t\t\t(thickness 0.04)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t\t(pad \"1\" smd roundrect\n\t\t\t(at -0.51 0 270)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"F.Cu\" \"F.Mask\" \"F.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 245 \"IO_1V8\")\n\t\t\t(uuid \"f6931146-4646-4f60-91b8-7b649487e6bd\")\n\t\t)\n\t\t(pad \"2\" smd roundrect\n\t\t\t(at 0.51 0 270)\n\t\t\t(size 0.54 0.64)\n\t\t\t(layers \"F.Cu\" \"F.Mask\" \"F.Paste\")\n\t\t\t(roundrect_rratio 0.25)\n\t\t\t(net 57 \"PROGRAM_N\")\n\t\t\t(uuid \"34f44cd2-b691-4731-a033-6614bbc42df2\")\n\t\t)\n\t\t(embedded_fonts no)\n\t\t(model \"${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step\"\n\t\t\t(offset\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t\t(scale\n\t\t\t\t(xyz 1 1 1)\n\t\t\t)\n\t\t\t(rotate\n\t\t\t\t(xyz 0 0 0)\n\t\t\t)\n\t\t)\n\t)"
+        }
+      },
+      "1be93d01-b53d-4535-ad13-de342d2439bb": {
+        "before": {
+          "kind": "gr_text",
+          "text": "(gr_text \"PRG\"\n\t\t(at 103.9 108.3 0)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"1be93d01-b53d-4535-ad13-de342d2439bb\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+        },
+        "after": {
+          "kind": "gr_text",
+          "text": "(gr_text \"PRG\"\n\t\t(at 104.15 108.3 0)\n\t\t(layer \"F.SilkS\")\n\t\t(uuid \"1be93d01-b53d-4535-ad13-de342d2439bb\")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size 0.8 0.8)\n\t\t\t\t(thickness 0.1)\n\t\t\t)\n\t\t)\n\t)"
+        }
+      }
+    },
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "all_other_nonCu_blocks_exact": true
+  }
 }

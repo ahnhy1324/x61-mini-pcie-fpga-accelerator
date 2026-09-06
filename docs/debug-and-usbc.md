@@ -35,13 +35,15 @@ LED에는 제조사 권장 치수의 local footprint `x61:LED_Kingbright_APT1608
 | TP5 | ALL_RAILS_OK | 입력·일곱 FPGA 측정점 최종 확인 |
 | TP35 / TP36 / TP37 / TP38 | INPUT_OK / IO_OK / CORE_GROUP_OK / AUX_GROUP_OK | 어느 단계에서 기동·복귀가 막혔는지 확인 |
 | TP6 | INPUT_FAULT_N | main 입력 제한기 고장 신호, low active |
-| TP1 / TP2 / TP3 | PROGRAM_N / INIT_N / DONE | 구성 리셋 및 상태 |
+| TP1 / TP2 / TP3 | PROGRAM_N / INIT_N / DONE | 구성 리셋 및 상태; TP1은 아래의 0.5mm 미세 프로브 대상 |
 | TP12–19 | USB VBUS·AUX·CC·PWREN·ARM·SELECT·OE | 상세 핀 대응은 USB 문서 참조; TP14는 아래의 0.5mm 미세 프로브 대상 |
 | TP30–34 | USB main 허용·fault·3.3V·선택 입력·슬롯 선택 | source 회로 측정 |
 
 최종 실크에서 **VB5 화살표는 TP12 / USB_VBUS_5V**, **3V3 화살표는 TP13 / USB_AUX3V3**를 가리킨다. TP13의 이전 실크 별칭 `U33`을 `3V3`로 명확히 했으며, 부품 번호 **U33(TPS2117)**은 그대로다. [프로브 매핑 데이터](data/card-probe-legends.json)는 해당 TP·net·실크 drawing UUID를 연결한다. 조립 지도는 입력 PCB에 실제 저장된 글자를 표시하므로 이전 PCB의 TP13은 `U33`, 최종 실크를 반영한 PCB는 `3V3`로 검색·확인한다.
 
-**TP14 / CC1은 USB_CC_HIGH_N 측정점**이며, 승인된 수동 배치에서 전면 좌표 `(104.94, 107.315)mm`로 옮겼다. 노출 원형 패드는 **지름 0.5mm**, courtyard 외경은 선폭을 포함해 1.05mm이며 미세 침형 프로브를 사용한다. `x61:TestPoint_Pad_D0.5mm_FineProbe`는 부품이 없는 PCB 구리 패드로 paste·구매 MPN·실장 높이를 부여하지 않는다. CC1 리더선이 새 패드를 가리키며, PRG/TP1 글자만 `(103.9, 108.3)mm`로 조정했다. 실제 조립품에서 인접 핀에 닿지 않는 접촉성과 접근 공간을 확인해야 하며, 기존 1mm 패드와 같은 프로브 접촉 허용폭을 가정하지 않는다.
+**TP14 / CC1은 USB_CC_HIGH_N 측정점**이며, 승인된 수동 배치에서 전면 좌표 `(104.94, 107.315)mm`로 옮겼다. 노출 원형 패드는 **지름 0.5mm**, courtyard 외경은 선폭을 포함해 1.05mm이며 미세 침형 프로브를 사용한다. `x61:TestPoint_Pad_D0.5mm_FineProbe`는 부품이 없는 PCB 구리 패드로 paste·구매 MPN·실장 높이를 부여하지 않는다. CC1 리더선이 새 패드를 가리킨다. 실제 조립품에서 인접 핀에 닿지 않는 접촉성과 접근 공간을 확인해야 하며, 기존 1mm 패드와 같은 프로브 접촉 허용폭을 가정하지 않는다.
+
+**TP1 / PRG는 PROGRAM_N 측정점**이며, R20의 수동 배치 조정과 함께 전면 `(102.75, 108.1)mm`의 지름 0.5mm 미세 침형 프로브 패드로 옮겼다. TP14와 같은 전용 land `x61:TestPoint_Pad_D0.5mm_FineProbe`를 사용하며, paste·구매 MPN·실장 높이가 없는 노출 구리다. PRG 글자는 `(104.15, 108.3)mm`에 있다. R20은 기존 10kΩ/0402를 유지하고, TP1 및 FPGA PROGRAM_N과 같은 기존 via로 연결된다. 이 프로브는 제거한 카드의 외부 벤치 디버깅용이며 실제 조립품에서 접촉·접근성을 확인한다.
 
 일곱 FPGA 전원 측정점에는 비드 뒤 SERDES·RX·TX·AUX 부하점이 포함된다. raw regulator 출력 한 곳만 측정해서 필터 뒤 전압까지 정상이라고 판정하지 않는다. 노트북 장착 상태에서 probe와 케이블을 사용할 공간이 있다고 가정하지 않는다.
 
