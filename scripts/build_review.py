@@ -72,10 +72,10 @@ for key,fb in fabrication['boards'].items():
     boardpath='../'+m['board']
     p={'id':key,'title':title,'shortTitle':short,
        'description':f"{dimensions[0]:g} × {dimensions[1]:g} mm · {stats['nominal_thickness_mm']:g} mm · "+('Mini PCIe Gen1 x1 목표' if card else 'Pi 5 외부 호스트 · 두 소켓 / 한 DUT'),
-       'project':boardpath.replace('.kicad_pcb','.kicad_pro'),'pdf':s['pdf'],'pages':s['pages'],
+       'project':'../hardware/x61_accel/x61_accel.kicad_pro' if card else boardpath.replace('.kicad_pcb','.kicad_pro'),'pcb':boardpath,'pdf':s['pdf'],'pages':s['pages'],
        'sourceSha256':fb['source_sha256'],
        'metrics':{'parts':stats['footprints'],'layers':len(stats['copper_layers']),'unconnected':checks['unconnected_items'],
-         'drc':checks['drc_violations'],'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
+         'drc':checks['drc_violations'],'drcErrors':checks.get('drc_errors'),'drcWarnings':checks.get('drc_warnings'),'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
          'pads':stats['pads_numbered'],'erc':None},
        'copperLayers':stats['copper_layers'],'views':[],'models':[],'artwork':[],'issues':[],'files':[],
        'stack':saved_stack,'stackNote':stack_note(saved_stack,card=card),
@@ -169,7 +169,7 @@ for key,fb in fabrication['boards'].items():
           'constraints':('PCIe 배선 제약 미설정','Default netclass만 있으며 인터페이스별 임피던스·길이·쌍내 편차 규칙이 없습니다. 고속 배선 전에 검증된 조건을 입력해야 합니다.'),
           'manufacturing-minima':('제조 공정 최소값 검토 필요','최소 트랙 폭·실크 간격과 마스크 최소 폭이 0입니다. Default netclass의 구리 간격 0.2 mm는 적용됩니다. 제조사 공정에 맞춘 하한 검사가 필요합니다.'),
           'impedance-qualification':('명목 임피던스와 실물 검증','제조사 적층·계산값을 저장하고 배선 규칙에 반영했습니다. 완성 PCB 공차·쿠폰과 실제 PCIe 링크 품질은 실물로 확인해야 합니다.'),
-          'drc':('DRC 또는 회로도–PCB 불일치',f"DRC {checks['drc_violations']}건, 회로도 대조 {checks['schematic_parity']}건. 개별 검사 보고서를 확인하십시오."),
+          'drc':('DRC 경고·오류와 회로도 대조',f"DRC 전체 {checks['drc_violations']}건"+(f"(오류 {checks['drc_errors']} / 경고 {checks['drc_warnings']})" if 'drc_errors' in checks else '')+f", 회로도 대조 {checks['schematic_parity'] if checks['schematic_parity'] is not None else '미실행'}. 배선 미완료 경고를 포함한 개별 검사 보고서를 확인하십시오."),
           'finger-finish':('카드 접점 도금·모서리 공정 미확정','거버에는 접점 형상이 있지만 최종 도금·베벨·보드 두께 및 외곽 공차를 승인한 제작 사양서가 없습니다.')}
         title,detail=translated.get(suffix,(issue['finding'],issue.get('follow_up','')))
         p['issues'].append({'severity':'blocker' if issue['severity'] in ('BLOCKER','HIGH') else 'review',

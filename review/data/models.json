@@ -17,9 +17,19 @@
     {
       "id": "card",
       "title": "X61 accelerator A3",
-      "board": "hardware/x61_accel/x61_accel.kicad_pcb",
-      "board_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
-      "board_thickness_mm": 1.0,
+      "board": "hardware/x61_accel/x61_accel-working.kicad_pcb",
+      "board_sha256": "d0ee6a10364a78efabfe4ae6499b40fda4840509fe712aecbd992e490a732772",
+      "copper_layers": [
+        "F.Cu",
+        "In1.Cu",
+        "In2.Cu",
+        "In3.Cu",
+        "In4.Cu",
+        "In5.Cu",
+        "In6.Cu",
+        "B.Cu"
+      ],
+      "board_thickness_mm": 1.018799,
       "counts": {
         "stock": 257,
         "not_applicable": 38,
@@ -286,7 +296,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "top",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -839,7 +849,7 @@
         },
         {
           "ref": "C15",
-          "value": "1.2n C0G 5%",
+          "value": "3.3n 50V C0G 2%",
           "footprint": "C_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -1455,17 +1465,17 @@
         },
         {
           "ref": "C26",
-          "value": "10u 10V X7R",
-          "footprint": "C_0603_1608Metric",
+          "value": "10u 6.3V X5R",
+          "footprint": "C_0402_1005Metric",
           "status": "stock",
           "dnp": false,
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 180.0,
           "models": [
             {
-              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
               "exists": true,
               "show": true,
               "opacity": 1.0,
@@ -1484,22 +1494,22 @@
                 1.0,
                 1.0
               ],
-              "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+              "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
               "source_vertex_extent": {
                 "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
                 "declares_mm": true,
                 "xyz_ranges": [
                   [
-                    -0.8,
-                    0.8
+                    -0.5,
+                    0.5
                   ],
                   [
-                    -0.4,
-                    0.4
+                    -0.25,
+                    0.25
                   ],
                   [
                     0.0,
-                    0.8
+                    0.5
                   ]
                 ]
               }
@@ -1511,17 +1521,17 @@
         },
         {
           "ref": "C27",
-          "value": "10u 10V X7R",
-          "footprint": "C_0603_1608Metric",
+          "value": "10u 6.3V X5R",
+          "footprint": "C_0402_1005Metric",
           "status": "stock",
           "dnp": false,
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
-              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
               "exists": true,
               "show": true,
               "opacity": 1.0,
@@ -1540,22 +1550,22 @@
                 1.0,
                 1.0
               ],
-              "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+              "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
               "source_vertex_extent": {
                 "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
                 "declares_mm": true,
                 "xyz_ranges": [
                   [
-                    -0.8,
-                    0.8
+                    -0.5,
+                    0.5
                   ],
                   [
-                    -0.4,
-                    0.4
+                    -0.25,
+                    0.25
                   ],
                   [
                     0.0,
-                    0.8
+                    0.5
                   ]
                 ]
               }
@@ -2358,7 +2368,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 0.0,
+          "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -3310,7 +3320,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -3590,7 +3600,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 90.0,
+          "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -4094,7 +4104,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -4423,8 +4433,8 @@
         },
         {
           "ref": "C79",
-          "value": "100n 10V X7R",
-          "footprint": "C_0402_1005Metric",
+          "value": "100n 10V X7S",
+          "footprint": "C_0201_TDK_C0603",
           "status": "stock",
           "dnp": false,
           "rendered": true,
@@ -4433,7 +4443,7 @@
           "board_rotation_deg": -90.0,
           "models": [
             {
-              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
+              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
               "exists": true,
               "show": true,
               "opacity": 1.0,
@@ -4452,22 +4462,22 @@
                 1.0,
                 1.0
               ],
-              "sha256": "03e44c4b2b727b8d4b6b1fd598cbd12dd5e614f1dfeefa96a92a07e3a3b312a2",
+              "sha256": "453afba1c6e8ad718c79c3b370606cdf345221d24ac8202778236e8b3bfb19c7",
               "source_vertex_extent": {
                 "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
                 "declares_mm": true,
                 "xyz_ranges": [
                   [
-                    -0.5,
-                    0.5
+                    -0.3,
+                    0.3
                   ],
                   [
-                    -0.25,
-                    0.25
+                    -0.15,
+                    0.15
                   ],
                   [
-                    0.0,
-                    0.5
+                    -0.0,
+                    0.3
                   ]
                 ]
               }
@@ -4486,7 +4496,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -5662,7 +5672,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 0.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -6334,7 +6344,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
@@ -7622,7 +7632,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "top",
-          "board_rotation_deg": 0.0,
+          "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/LED_SMD.3dshapes/LED_0603_1608Metric.step",
@@ -8070,7 +8080,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step",
@@ -8997,7 +9007,7 @@
         },
         {
           "ref": "R7",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -9109,7 +9119,7 @@
         },
         {
           "ref": "R9",
-          "value": "8.87k 0.1% 25ppm",
+          "value": "8.87k 0.1% 10ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -9165,7 +9175,7 @@
         },
         {
           "ref": "R10",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -9221,7 +9231,7 @@
         },
         {
           "ref": "R11",
-          "value": "32.8k 0.1% 25ppm",
+          "value": "12.9k 0.1% 25ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -9277,7 +9287,7 @@
         },
         {
           "ref": "R12",
-          "value": "10k 0.1% 25ppm",
+          "value": "3.92k 0.05% 10ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -9396,7 +9406,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "top",
-          "board_rotation_deg": 90.0,
+          "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -9502,16 +9512,16 @@
         {
           "ref": "R16",
           "value": "33",
-          "footprint": "R_0402_1005Metric",
+          "footprint": "R_0201_0603Metric",
           "status": "stock",
           "dnp": false,
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 0.0,
+          "board_rotation_deg": -90.0,
           "models": [
             {
-              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step",
               "exists": true,
               "show": true,
               "opacity": 1.0,
@@ -9530,22 +9540,22 @@
                 1.0,
                 1.0
               ],
-              "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+              "sha256": "33893da67f0e1d523ba6096fc78c9fb67e7770efb072fcf51f480f9365706a1d",
               "source_vertex_extent": {
                 "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
                 "declares_mm": true,
                 "xyz_ranges": [
                   [
-                    -0.5,
-                    0.5
+                    -0.3,
+                    0.3
                   ],
                   [
-                    -0.25,
-                    0.25
+                    -0.15,
+                    0.15
                   ],
                   [
                     -0.0,
-                    0.35
+                    0.23
                   ]
                 ]
               }
@@ -9732,7 +9742,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -10068,7 +10078,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -11468,7 +11478,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -11909,7 +11919,7 @@
         },
         {
           "ref": "R101",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12021,7 +12031,7 @@
         },
         {
           "ref": "R103",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12133,7 +12143,7 @@
         },
         {
           "ref": "R105",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12189,7 +12199,7 @@
         },
         {
           "ref": "R106",
-          "value": "50.5k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12245,7 +12255,7 @@
         },
         {
           "ref": "R107",
-          "value": "10k 0.1% 25ppm",
+          "value": "1.98k 0.1% 25ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12357,7 +12367,7 @@
         },
         {
           "ref": "R109",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12469,7 +12479,7 @@
         },
         {
           "ref": "R111",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12525,7 +12535,7 @@
         },
         {
           "ref": "R112",
-          "value": "50.5k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12581,7 +12591,7 @@
         },
         {
           "ref": "R113",
-          "value": "10k 0.1% 25ppm",
+          "value": "1.98k 0.1% 25ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12637,7 +12647,7 @@
         },
         {
           "ref": "R114",
-          "value": "60.4k 0.1% 25ppm",
+          "value": "57.6k 0.1% 25ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12693,7 +12703,7 @@
         },
         {
           "ref": "R115",
-          "value": "10k 0.1% 25ppm",
+          "value": "10k 0.01% 5ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -12868,7 +12878,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "bottom",
-          "board_rotation_deg": -90.0,
+          "board_rotation_deg": 90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -13203,8 +13213,8 @@
           "dnp": false,
           "rendered": true,
           "stock_model_binding_matches_library": true,
-          "board_side": "bottom",
-          "board_rotation_deg": 90.0,
+          "board_side": "top",
+          "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
@@ -14352,7 +14362,7 @@
           "rendered": true,
           "stock_model_binding_matches_library": true,
           "board_side": "top",
-          "board_rotation_deg": 180.0,
+          "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-353_SC-70-5.step",
@@ -15409,7 +15419,7 @@
         },
         {
           "ref": "U33",
-          "value": "TPS2116DRLR",
+          "value": "TPS2117DRLR",
           "footprint": "SOT-583-8",
           "status": "stock",
           "dnp": false,

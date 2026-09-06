@@ -359,6 +359,8 @@ def audit_one(key, source, args):
     # No plotted geometry is altered. Review warnings are comments/file names only.
     cam = render_cam(folder, assets, stats["copper_layers"], stats)
     counts = {"drc_violations": len(checks.get("violations", [])),
+              "drc_errors": sum(v.get('severity') == 'error' for v in checks.get('violations', [])),
+              "drc_warnings": sum(v.get('severity') == 'warning' for v in checks.get('violations', [])),
               "unconnected_items": stats['unrouted_connection_count'],
               "unconnected_drc_items_reported": len(checks.get("unconnected_items", [])),
               "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
