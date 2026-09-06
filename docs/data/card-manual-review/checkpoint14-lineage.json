@@ -1,0 +1,56 @@
+{
+  "published_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+  "previous_checkpoint": "selected-supply16-lineage.json",
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "steps": [
+    {
+      "id": "selected-inner16",
+      "source_sha256": "712a4b9e38f4e9faf8e387feb10e3e323b0aaeb563afb2d89da727574d4a5bb1",
+      "candidate_sha256": "ccd0878d6fe27c08124f1baea0ecc89f78f7e0e72fbaa833055b4c08c9836344",
+      "audit": "selected-inner16-audit.json"
+    },
+    {
+      "id": "eecs-standalone15",
+      "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
+      "candidate_sha256": "b754020e009674ebcb128aec8e4778c74d2b064aed89e0760ebfdc51a010606a",
+      "audit": "eecs-standalone15-audit.json"
+    },
+    {
+      "id": "eecs-integrated15",
+      "source_sha256": "ccd0878d6fe27c08124f1baea0ecc89f78f7e0e72fbaa833055b4c08c9836344",
+      "candidate_sha256": "8d12a2712acde191ddd8c85f3158c11ae04a7d5b49831d55afb0bee99f3481df",
+      "audit": "eecs-integrated15-audit.json"
+    },
+    {
+      "id": "all-standalone15",
+      "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
+      "candidate_sha256": "60b54d71d749a54b97a71f8ba23ca77ec6e0c4ba523572f7503d923cbcecb83b",
+      "audit": "all-standalone15-candidate.audit.json"
+    },
+    {
+      "id": "all-integrated14",
+      "source_sha256": "8d12a2712acde191ddd8c85f3158c11ae04a7d5b49831d55afb0bee99f3481df",
+      "candidate_sha256": "29610c8e8105de7c525b5a9bd15d4a0caf8f743b0be9f7541b461830890e013c",
+      "audit": "all-integrated14-audit.json"
+    },
+    {
+      "id": "tck-standalone17",
+      "source_sha256": "49d6c6e31a70d9fa4772842311345d2a63594be01c22329471049eeba3b1aae4",
+      "candidate_sha256": "24acc0492c31220561c6ae304a3962e188cfc2c149b41ba4f667d8823bef3bc1",
+      "audit": "tck-standalone17-audit.json"
+    },
+    {
+      "id": "tck-integrated14",
+      "source_sha256": "29610c8e8105de7c525b5a9bd15d4a0caf8f743b0be9f7541b461830890e013c",
+      "candidate_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+      "audit": "tck-integrated14-audit.json"
+    }
+  ],
+  "current_audit": "audit.json",
+  "root_native_images_directly_inspected": 54,
+  "notes": [
+    "Standalone candidate images preserve their original source/candidate identities; only exact reviewed deltas were merged.",
+    "The ALL step uniquely permits C114 position-only change; all other non-copper tokens remain exact.",
+    "Eight current native full-layer SVGs bind to published PCB."
+  ]
+}

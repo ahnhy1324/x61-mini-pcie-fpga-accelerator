@@ -1,254 +1,73 @@
 {
-  "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
-  "candidate_sha256": "712a4b9e38f4e9faf8e387feb10e3e323b0aaeb563afb2d89da727574d4a5bb1",
-  "method": "Root specifies shorter SELECTED_3V3 F supply passage at0.150 mm versus old0.100 mm, three straight/45 tracks versus8 active segments. Retires associated long unused spur and two separately reviewed padless terminal tracks ending at retained source vias. No automatic path search, pruning or placement; no vias, pads, footprint or zone-intent change. Final complete input PDN remains required.",
-  "paths": [
-    {
-      "net": "SELECTED_3V3",
-      "layer": "F.Cu",
-      "width": 0.15,
-      "points": [
-        [
-          119.8,
-          79.075
-        ],
-        [
-          120.025,
-          79.3
-        ],
-        [
-          120.625,
-          79.3
-        ],
-        [
-          120.875,
-          79.05
+  "source_sha256": "29610c8e8105de7c525b5a9bd15d4a0caf8f743b0be9f7541b461830890e013c",
+  "candidate_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-tck-terminal17\\delta.json",
+  "integrated_delta_sha256": "18968cb1ca371dc20a324f0641d400401e634096ce126c8d342c2d2181759496",
+  "delta": {
+    "source": "build\\card-eight-manual-serdes-terminal17\\candidate.kicad_pcb",
+    "source_sha256": "49d6c6e31a70d9fa4772842311345d2a63594be01c22329471049eeba3b1aae4",
+    "candidate": "build\\card-eight-manual-tck-terminal17\\candidate.kicad_pcb",
+    "candidate_sha256": "24acc0492c31220561c6ae304a3962e188cfc2c149b41ba4f667d8823bef3bc1",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "416d54ad-e4bc-4b95-bbc3-5c633cf79f6c",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          111775000,
+          102874999,
+          111775000,
+          103525000
         ]
-      ],
-      "conflicts": []
-    }
-  ],
-  "before_active_segments": 8,
-  "before_active_length_mm": 2.42588844971114,
-  "after_active_segments": 3,
-  "after_active_length_mm": 1.2717514421272202,
-  "removed_terminal_tracks": [
-    {
-      "uuid": "09d2f559-12f4-4819-949b-9cc1e8689f70",
-      "length_mm": 0.3535533905932738
-    },
-    {
-      "uuid": "eb96fd70-0850-457e-a979-e977da6a4884",
-      "length_mm": 3.725
-    },
-    {
-      "uuid": "2e879ae7-5bc5-4c54-9c7a-ad2f1ef74e53",
-      "length_mm": 1.275
-    },
-    {
-      "uuid": "10dcf1fc-4cea-4528-ac86-a644670416ed",
-      "length_mm": 2.563201123595259
-    }
-  ],
-  "removed": [
-    {
-      "uuid": "00ec5012-ebbd-4e01-9ba7-d0d1a5a35fce",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120425000,
-        79925000,
-        120775000,
-        79925000
-      ]
-    },
-    {
-      "uuid": "01bcdff7-cedf-462c-b251-d04ce08df043",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        119800000,
-        79075000,
-        120375000,
-        79875000
-      ]
-    },
-    {
-      "uuid": "09d2f559-12f4-4819-949b-9cc1e8689f70",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        125000,
-        119800000,
-        79075000,
-        120050000,
-        79325000
-      ]
-    },
-    {
-      "uuid": "85b412d4-366e-4191-96e5-7e57582669d6",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120775000,
-        79925000,
-        120975000,
-        79725000
-      ]
-    },
-    {
-      "uuid": "944ad3a9-227d-4d3b-a207-29fc5ef7750c",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120875000,
-        79050000,
-        121000000,
-        79175000
-      ]
-    },
-    {
-      "uuid": "966ab15a-2720-456c-8f51-71e59ec1f6e9",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120975000,
-        79650000,
-        121000000,
-        79625000
-      ]
-    },
-    {
-      "uuid": "b84840f0-9fc9-4511-a6b1-33315ff7f285",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120375000,
-        79875000,
-        120425000,
-        79925000
-      ]
-    },
-    {
-      "uuid": "eb96fd70-0850-457e-a979-e977da6a4884",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        125000,
-        120050000,
-        79325000,
-        120050000,
-        83050000
-      ]
-    },
-    {
-      "uuid": "efc98704-54ac-4093-bb06-d7bd1792a393",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        121000000,
-        79175000,
-        121000000,
-        79625000
-      ]
-    },
-    {
-      "uuid": "f102b5f3-03c7-42a4-aa76-d67d453f7675",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        100000,
-        120975000,
-        79650000,
-        120975000,
-        79725000
-      ]
-    },
-    {
-      "uuid": "2e879ae7-5bc5-4c54-9c7a-ad2f1ef74e53",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        125000,
-        122450000,
-        85450000,
-        123725000,
-        85450000
-      ]
-    },
-    {
-      "uuid": "10dcf1fc-4cea-4528-ac86-a644670416ed",
-      "key": [
-        "track",
-        "USB_MAIN_3V3",
-        10,
-        180000,
-        106750000,
-        103600000,
-        109150000,
-        104500000
-      ]
-    }
-  ],
-  "added": [
-    {
-      "uuid": "6938742b-e865-4334-aa1e-9403fdfce83a",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        150000,
-        119800000,
-        79075000,
-        120025000,
-        79300000
-      ]
-    },
-    {
-      "uuid": "e8be64b8-6554-4351-8572-d0b9ffb406bd",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        150000,
-        120025000,
-        79300000,
-        120625000,
-        79300000
-      ]
-    },
-    {
-      "uuid": "9f13563f-24d7-4cd0-8a19-43043b9a7670",
-      "key": [
-        "track",
-        "SELECTED_3V3",
-        0,
-        150000,
-        120625000,
-        79300000,
-        120875000,
-        79050000
-      ]
-    }
-  ],
+      },
+      {
+        "uuid": "7bd4acf1-b023-4540-8187-2208f549b097",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          111775000,
+          102874999,
+          112225000,
+          102425000
+        ]
+      },
+      {
+        "uuid": "e0a209b1-54d5-4a01-9d00-282e9ce9d76e",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          112225000,
+          102425000,
+          112575000,
+          102400000
+        ]
+      },
+      {
+        "uuid": "c5741df1-1c70-4374-ba2f-b6ed4e9221db",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          112575000,
+          102400000,
+          112800000,
+          102625000
+        ]
+      }
+    ],
+    "added": [],
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  },
   "non_copper_token_proof": {
     "pass": true,
     "definition_counts": {
@@ -273,9 +92,9 @@
   },
   "native_errors": [],
   "counts": {
-    "unconnected": 16,
-    "tracks": 5710,
-    "vias": 659
+    "unconnected": 14,
+    "tracks": 5758,
+    "vias": 660
   },
   "all_numbered_pad_partition_audit": {
     "nets": 421,
@@ -462,11 +281,9 @@
           "24926c4e-b493-427d-b75f-ee8ef7d9a845",
           "46087e2e-8306-497a-8553-d23f24e9be97",
           "49282f97-bcf7-4fb1-ba36-9c6b139440a2",
-          "8c857c0d-07f7-4332-85be-6eef3ec3083a"
-        ],
-        [
           "4bb69c38-b23e-4714-abfe-5a0a29bc5927",
           "6ca40b65-e6e8-4ea4-9662-4b2d58467a59",
+          "8c857c0d-07f7-4332-85be-6eef3ec3083a",
           "968e9825-5540-4fae-8579-672b8e896675"
         ]
       ],
@@ -1630,9 +1447,7 @@
       "USB_EECS": [
         [
           "177ff143-cd66-4f0b-a9b0-97d0333a54c6",
-          "7979bb3e-59f2-4314-a31f-b57df1caae75"
-        ],
-        [
+          "7979bb3e-59f2-4314-a31f-b57df1caae75",
           "db516809-959e-44e0-902d-889b87e686c9"
         ]
       ],
@@ -3453,11 +3268,9 @@
           "24926c4e-b493-427d-b75f-ee8ef7d9a845",
           "46087e2e-8306-497a-8553-d23f24e9be97",
           "49282f97-bcf7-4fb1-ba36-9c6b139440a2",
-          "8c857c0d-07f7-4332-85be-6eef3ec3083a"
-        ],
-        [
           "4bb69c38-b23e-4714-abfe-5a0a29bc5927",
           "6ca40b65-e6e8-4ea4-9662-4b2d58467a59",
+          "8c857c0d-07f7-4332-85be-6eef3ec3083a",
           "968e9825-5540-4fae-8579-672b8e896675"
         ]
       ],
@@ -4621,9 +4434,7 @@
       "USB_EECS": [
         [
           "177ff143-cd66-4f0b-a9b0-97d0333a54c6",
-          "7979bb3e-59f2-4314-a31f-b57df1caae75"
-        ],
-        [
+          "7979bb3e-59f2-4314-a31f-b57df1caae75",
           "db516809-959e-44e0-902d-889b87e686c9"
         ]
       ],
@@ -6746,7 +6557,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
           "layer": "In3.Cu",
           "index": 0,
-          "area_mm2": 58.81164482829849,
+          "area_mm2": 58.811644863488,
           "bounds_mm": [
             110.329212,
             80.658711,
@@ -6782,7 +6593,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:3",
           "layer": "In3.Cu",
           "index": 3,
-          "area_mm2": 29.828053088490506,
+          "area_mm2": 29.828053073498005,
           "bounds_mm": [
             106.802977,
             90.536369,
@@ -6794,7 +6605,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:4",
           "layer": "In3.Cu",
           "index": 4,
-          "area_mm2": 1.2152437007474985,
+          "area_mm2": 1.2152437010264985,
           "bounds_mm": [
             112.808515,
             96.665477,
@@ -6806,7 +6617,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:5",
           "layer": "In3.Cu",
           "index": 5,
-          "area_mm2": 6.646802973082998,
+          "area_mm2": 6.646802958363999,
           "bounds_mm": [
             100.983872,
             97.736831,
@@ -6818,7 +6629,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:6",
           "layer": "In3.Cu",
           "index": 6,
-          "area_mm2": 40.69856644226801,
+          "area_mm2": 40.69344205268298,
           "bounds_mm": [
             106.6537,
             97.170918,
@@ -6830,7 +6641,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:7",
           "layer": "In3.Cu",
           "index": 7,
-          "area_mm2": 31.476176483056463,
+          "area_mm2": 31.728937357987974,
           "bounds_mm": [
             108.1005,
             101.2282,
@@ -6839,7 +6650,7 @@
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 185.57778371556049,
+      "source_connected_plane_area_mm2": 185.825420206664,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -7595,7 +7406,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
               "layer": "In3.Cu",
               "index": 0,
-              "area_mm2": 58.81164482829849,
+              "area_mm2": 58.811644863488,
               "bounds_mm": [
                 110.329212,
                 80.658711,
@@ -7631,7 +7442,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:3",
               "layer": "In3.Cu",
               "index": 3,
-              "area_mm2": 29.828053088490506,
+              "area_mm2": 29.828053073498005,
               "bounds_mm": [
                 106.802977,
                 90.536369,
@@ -7643,7 +7454,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:4",
               "layer": "In3.Cu",
               "index": 4,
-              "area_mm2": 1.2152437007474985,
+              "area_mm2": 1.2152437010264985,
               "bounds_mm": [
                 112.808515,
                 96.665477,
@@ -7655,7 +7466,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:5",
               "layer": "In3.Cu",
               "index": 5,
-              "area_mm2": 6.646802973082998,
+              "area_mm2": 6.646802958363999,
               "bounds_mm": [
                 100.983872,
                 97.736831,
@@ -7667,7 +7478,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:6",
               "layer": "In3.Cu",
               "index": 6,
-              "area_mm2": 40.69856644226801,
+              "area_mm2": 40.69344205268298,
               "bounds_mm": [
                 106.6537,
                 97.170918,
@@ -7679,7 +7490,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:7",
               "layer": "In3.Cu",
               "index": 7,
-              "area_mm2": 31.476176483056463,
+              "area_mm2": 31.728937357987974,
               "bounds_mm": [
                 108.1005,
                 101.2282,
@@ -7965,7 +7776,7 @@
             "fead3d2c-781a-4f94-ba11-1aa8ddb7d192",
             "ff24f41c-9d7b-4913-92fa-0011b0c3faf9"
           ],
-          "plane_area_mm2": 185.57778371556049,
+          "plane_area_mm2": 185.825420206664,
           "source_connected": true
         }
       ]
@@ -8795,7 +8606,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:1",
           "layer": "In4.Cu",
           "index": 1,
-          "area_mm2": 48.03264374954605,
+          "area_mm2": 48.032643823551545,
           "bounds_mm": [
             101.0505,
             70.5005,
@@ -8807,7 +8618,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:10",
           "layer": "In4.Cu",
           "index": 10,
-          "area_mm2": 20.250233272456,
+          "area_mm2": 20.250233259067,
           "bounds_mm": [
             106.163,
             99.723,
@@ -8831,7 +8642,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:12",
           "layer": "In4.Cu",
           "index": 12,
-          "area_mm2": 78.10862883635961,
+          "area_mm2": 77.13187413520708,
           "bounds_mm": [
             100.5005,
             97.571398,
@@ -8843,7 +8654,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:13",
           "layer": "In4.Cu",
           "index": 13,
-          "area_mm2": 1.5536325837644902,
+          "area_mm2": 1.5536325882284905,
           "bounds_mm": [
             100.5005,
             110.734043,
@@ -8879,19 +8690,19 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:16",
           "layer": "In4.Cu",
           "index": 16,
-          "area_mm2": 19.079542847030957,
+          "area_mm2": 26.158775704594465,
           "bounds_mm": [
             123.1255,
             78.6905,
             127.9495,
-            88.616356
+            90.650069
           ]
         },
         {
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:17",
           "layer": "In4.Cu",
           "index": 17,
-          "area_mm2": 51.180219495800934,
+          "area_mm2": 51.18021904346646,
           "bounds_mm": [
             117.0731,
             76.175984,
@@ -8903,24 +8714,24 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:18",
           "layer": "In4.Cu",
           "index": 18,
-          "area_mm2": 5.120329770910986,
-          "bounds_mm": [
-            123.1255,
-            85.180477,
-            126.800084,
-            90.650069
-          ]
-        },
-        {
-          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:19",
-          "layer": "In4.Cu",
-          "index": 19,
           "area_mm2": 1.4554560795925005,
           "bounds_mm": [
             125.73825,
             90.797736,
             127.5595,
             92.895481
+          ]
+        },
+        {
+          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:19",
+          "layer": "In4.Cu",
+          "index": 19,
+          "area_mm2": 13.653363518358162,
+          "bounds_mm": [
+            127.050349,
+            83.551496,
+            129.4995,
+            101.923455
           ]
         },
         {
@@ -8939,19 +8750,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:20",
           "layer": "In4.Cu",
           "index": 20,
-          "area_mm2": 13.653363547390173,
-          "bounds_mm": [
-            127.050349,
-            83.551496,
-            129.4995,
-            101.923455
-          ]
-        },
-        {
-          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:21",
-          "layer": "In4.Cu",
-          "index": 21,
-          "area_mm2": 4.4431767145954675,
+          "area_mm2": 4.443176733164969,
           "bounds_mm": [
             127.475419,
             95.912387,
@@ -8960,15 +8759,27 @@
           ]
         },
         {
-          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:22",
+          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:21",
           "layer": "In4.Cu",
-          "index": 22,
+          "index": 21,
           "area_mm2": 1.6258550569925185,
           "bounds_mm": [
             126.1505,
             99.438829,
             127.799651,
             101.669877
+          ]
+        },
+        {
+          "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:22",
+          "layer": "In4.Cu",
+          "index": 22,
+          "area_mm2": 44.784511409124,
+          "bounds_mm": [
+            113.621369,
+            96.692519,
+            125.465182,
+            108.9995
           ]
         },
         {
@@ -8987,7 +8798,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:24",
           "layer": "In4.Cu",
           "index": 24,
-          "area_mm2": 4.013812497834047,
+          "area_mm2": 4.013812482699047,
           "bounds_mm": [
             127.952028,
             102.406679,
@@ -8999,7 +8810,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:25",
           "layer": "In4.Cu",
           "index": 25,
-          "area_mm2": 19.22866329715001,
+          "area_mm2": 19.228663293686505,
           "bounds_mm": [
             122.878074,
             104.350477,
@@ -9023,7 +8834,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:3",
           "layer": "In4.Cu",
           "index": 3,
-          "area_mm2": 8.550755193479002,
+          "area_mm2": 8.550755193429,
           "bounds_mm": [
             103.1905,
             83.704939,
@@ -9035,7 +8846,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:4",
           "layer": "In4.Cu",
           "index": 4,
-          "area_mm2": 10.386678558995989,
+          "area_mm2": 10.689143755016998,
           "bounds_mm": [
             105.227042,
             84.81,
@@ -9047,7 +8858,7 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:5",
           "layer": "In4.Cu",
           "index": 5,
-          "area_mm2": 66.1042266308546,
+          "area_mm2": 66.10422666454859,
           "bounds_mm": [
             101.799831,
             83.468126,
@@ -9059,9 +8870,9 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:6",
           "layer": "In4.Cu",
           "index": 6,
-          "area_mm2": 10.1378039780745,
+          "area_mm2": 8.932016653654507,
           "bounds_mm": [
-            104.42739,
+            105.194534,
             96.5558,
             113.067833,
             102.028976
@@ -9071,40 +8882,40 @@
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:7",
           "layer": "In4.Cu",
           "index": 7,
-          "area_mm2": 6.634313775435997,
+          "area_mm2": 1.6956666730155041,
           "bounds_mm": [
             101.7255,
             98.626982,
-            103.4495,
-            105.90795
+            102.537344,
+            102.044523
           ]
         },
         {
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:8",
           "layer": "In4.Cu",
           "index": 8,
-          "area_mm2": 44.784511424441504,
+          "area_mm2": 6.207698513059484,
           "bounds_mm": [
-            113.621369,
-            96.692519,
-            125.465182,
-            108.9995
+            112.359984,
+            101.855732,
+            115.7057,
+            105.694273
           ]
         },
         {
           "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:9",
           "layer": "In4.Cu",
           "index": 9,
-          "area_mm2": 6.207732350023483,
+          "area_mm2": 2.878263143683009,
           "bounds_mm": [
-            112.359984,
-            101.855183,
-            115.7057,
-            105.694273
+            101.7255,
+            102.475477,
+            103.4495,
+            105.90795
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 472.9582384264214,
+      "source_connected_plane_area_mm2": 470.97664648983226,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -9994,8 +9805,8 @@
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 1070,
-        "positive_conductor_contact_pairs": 1068,
+        "native_same_net_object_pairs": 1071,
+        "positive_conductor_contact_pairs": 1069,
         "positive_plane_contact_pairs": 68
       },
       "native_net_assignments_unchanged": true,
@@ -10820,7 +10631,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:1",
               "layer": "In4.Cu",
               "index": 1,
-              "area_mm2": 48.03264374954605,
+              "area_mm2": 48.032643823551545,
               "bounds_mm": [
                 101.0505,
                 70.5005,
@@ -10832,7 +10643,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:10",
               "layer": "In4.Cu",
               "index": 10,
-              "area_mm2": 20.250233272456,
+              "area_mm2": 20.250233259067,
               "bounds_mm": [
                 106.163,
                 99.723,
@@ -10856,7 +10667,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:12",
               "layer": "In4.Cu",
               "index": 12,
-              "area_mm2": 78.10862883635961,
+              "area_mm2": 77.13187413520708,
               "bounds_mm": [
                 100.5005,
                 97.571398,
@@ -10868,7 +10679,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:13",
               "layer": "In4.Cu",
               "index": 13,
-              "area_mm2": 1.5536325837644902,
+              "area_mm2": 1.5536325882284905,
               "bounds_mm": [
                 100.5005,
                 110.734043,
@@ -10904,19 +10715,19 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:16",
               "layer": "In4.Cu",
               "index": 16,
-              "area_mm2": 19.079542847030957,
+              "area_mm2": 26.158775704594465,
               "bounds_mm": [
                 123.1255,
                 78.6905,
                 127.9495,
-                88.616356
+                90.650069
               ]
             },
             {
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:17",
               "layer": "In4.Cu",
               "index": 17,
-              "area_mm2": 51.180219495800934,
+              "area_mm2": 51.18021904346646,
               "bounds_mm": [
                 117.0731,
                 76.175984,
@@ -10928,24 +10739,24 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:18",
               "layer": "In4.Cu",
               "index": 18,
-              "area_mm2": 5.120329770910986,
-              "bounds_mm": [
-                123.1255,
-                85.180477,
-                126.800084,
-                90.650069
-              ]
-            },
-            {
-              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:19",
-              "layer": "In4.Cu",
-              "index": 19,
               "area_mm2": 1.4554560795925005,
               "bounds_mm": [
                 125.73825,
                 90.797736,
                 127.5595,
                 92.895481
+              ]
+            },
+            {
+              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:19",
+              "layer": "In4.Cu",
+              "index": 19,
+              "area_mm2": 13.653363518358162,
+              "bounds_mm": [
+                127.050349,
+                83.551496,
+                129.4995,
+                101.923455
               ]
             },
             {
@@ -10964,19 +10775,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:20",
               "layer": "In4.Cu",
               "index": 20,
-              "area_mm2": 13.653363547390173,
-              "bounds_mm": [
-                127.050349,
-                83.551496,
-                129.4995,
-                101.923455
-              ]
-            },
-            {
-              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:21",
-              "layer": "In4.Cu",
-              "index": 21,
-              "area_mm2": 4.4431767145954675,
+              "area_mm2": 4.443176733164969,
               "bounds_mm": [
                 127.475419,
                 95.912387,
@@ -10985,15 +10784,27 @@
               ]
             },
             {
-              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:22",
+              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:21",
               "layer": "In4.Cu",
-              "index": 22,
+              "index": 21,
               "area_mm2": 1.6258550569925185,
               "bounds_mm": [
                 126.1505,
                 99.438829,
                 127.799651,
                 101.669877
+              ]
+            },
+            {
+              "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:22",
+              "layer": "In4.Cu",
+              "index": 22,
+              "area_mm2": 44.784511409124,
+              "bounds_mm": [
+                113.621369,
+                96.692519,
+                125.465182,
+                108.9995
               ]
             },
             {
@@ -11012,7 +10823,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:24",
               "layer": "In4.Cu",
               "index": 24,
-              "area_mm2": 4.013812497834047,
+              "area_mm2": 4.013812482699047,
               "bounds_mm": [
                 127.952028,
                 102.406679,
@@ -11024,7 +10835,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:25",
               "layer": "In4.Cu",
               "index": 25,
-              "area_mm2": 19.22866329715001,
+              "area_mm2": 19.228663293686505,
               "bounds_mm": [
                 122.878074,
                 104.350477,
@@ -11048,7 +10859,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:3",
               "layer": "In4.Cu",
               "index": 3,
-              "area_mm2": 8.550755193479002,
+              "area_mm2": 8.550755193429,
               "bounds_mm": [
                 103.1905,
                 83.704939,
@@ -11060,7 +10871,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:4",
               "layer": "In4.Cu",
               "index": 4,
-              "area_mm2": 10.386678558995989,
+              "area_mm2": 10.689143755016998,
               "bounds_mm": [
                 105.227042,
                 84.81,
@@ -11072,7 +10883,7 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:5",
               "layer": "In4.Cu",
               "index": 5,
-              "area_mm2": 66.1042266308546,
+              "area_mm2": 66.10422666454859,
               "bounds_mm": [
                 101.799831,
                 83.468126,
@@ -11084,9 +10895,9 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:6",
               "layer": "In4.Cu",
               "index": 6,
-              "area_mm2": 10.1378039780745,
+              "area_mm2": 8.932016653654507,
               "bounds_mm": [
-                104.42739,
+                105.194534,
                 96.5558,
                 113.067833,
                 102.028976
@@ -11096,36 +10907,36 @@
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:7",
               "layer": "In4.Cu",
               "index": 7,
-              "area_mm2": 6.634313775435997,
+              "area_mm2": 1.6956666730155041,
               "bounds_mm": [
                 101.7255,
                 98.626982,
-                103.4495,
-                105.90795
+                102.537344,
+                102.044523
               ]
             },
             {
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:8",
               "layer": "In4.Cu",
               "index": 8,
-              "area_mm2": 44.784511424441504,
+              "area_mm2": 6.207698513059484,
               "bounds_mm": [
-                113.621369,
-                96.692519,
-                125.465182,
-                108.9995
+                112.359984,
+                101.855732,
+                115.7057,
+                105.694273
               ]
             },
             {
               "key": "PLANE:eb83c717-1671-4883-af31-24e4a415438c:10:9",
               "layer": "In4.Cu",
               "index": 9,
-              "area_mm2": 6.207732350023483,
+              "area_mm2": 2.878263143683009,
               "bounds_mm": [
-                112.359984,
-                101.855183,
-                115.7057,
-                105.694273
+                101.7255,
+                102.475477,
+                103.4495,
+                105.90795
               ]
             }
           ],
@@ -11485,7 +11296,6 @@
             "b83e0943-66c2-4722-97c4-5914d98ca028",
             "b8e73b5f-6a30-44e6-aac4-fd112e9a5aa4",
             "bace7eda-92a5-494e-a114-5df32276c099",
-            "bb2fae8a-b77f-4f1c-b8a1-470da8d3e7cf",
             "bb88fc2d-e5f1-4ceb-b7ab-147201a9bd05",
             "be2117e0-3361-4ed8-9f9f-e1bf9247ab0d",
             "be51ef9e-cd97-4d0e-b129-48d8dc46c1a2",
@@ -11547,6 +11357,7 @@
             "dd457b3b-c834-4a54-92fa-142e032d0a4f",
             "dde87824-efcd-41f9-9d97-181edde73e9f",
             "dec8b33c-413a-41b0-9742-04ca30758c9c",
+            "e057348d-7d1c-4269-838a-b509b13d388a",
             "e07ed9cb-c54b-490d-b157-fcc031646263",
             "e0c939a2-ed7e-4778-87e2-98ca95db835d",
             "e0e52c92-d6c8-4a2e-b81a-f94d3b2b1cc6",
@@ -11595,7 +11406,7 @@
             "fcd6f43f-d45f-4d34-9d6e-a4b38eb6e702",
             "fe35ab30-87c3-403b-87d1-008ac81c221f"
           ],
-          "plane_area_mm2": 472.9582384264214,
+          "plane_area_mm2": 470.97664648983226,
           "source_connected": true
         }
       ]
@@ -12373,6 +12184,21 @@
           ]
         },
         {
+          "uuid": "b2cc2a5f-3ef6-4275-abe1-335bc3d9001a",
+          "top": "F.Cu",
+          "bottom": "B.Cu",
+          "copper_layers": [
+            "F.Cu",
+            "B.Cu",
+            "In1.Cu",
+            "In2.Cu",
+            "In3.Cu",
+            "In4.Cu",
+            "In5.Cu",
+            "In6.Cu"
+          ]
+        },
+        {
           "uuid": "b72c11f3-ce11-4f9d-9989-65911a0076f8",
           "top": "F.Cu",
           "bottom": "B.Cu",
@@ -12401,26 +12227,11 @@
             "In5.Cu",
             "In6.Cu"
           ]
-        },
-        {
-          "uuid": "ec18fd72-c235-4a52-992c-3b6a12e15e4f",
-          "top": "F.Cu",
-          "bottom": "B.Cu",
-          "copper_layers": [
-            "F.Cu",
-            "B.Cu",
-            "In1.Cu",
-            "In2.Cu",
-            "In3.Cu",
-            "In4.Cu",
-            "In5.Cu",
-            "In6.Cu"
-          ]
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 197,
-        "positive_conductor_contact_pairs": 196
+        "native_same_net_object_pairs": 200,
+        "positive_conductor_contact_pairs": 199
       },
       "native_net_assignments_unchanged": true,
       "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
@@ -12540,7 +12351,6 @@
             "0a4a1722-52f1-4f51-8e44-a6d857733c64",
             "0d882256-24e8-482f-83c1-cad35caa67d6",
             "1705bdb7-f0d2-467e-aff3-86c7c90b13ac",
-            "1755bbc8-5c66-4803-969f-9bb80bae8a70",
             "187fbc71-bda5-4d19-aca8-b13022565e88",
             "191735d8-f00a-4a38-a9a5-0b844ad9302c",
             "1a9c3946-73cf-484e-9df5-700020f47c7b",
@@ -12561,14 +12371,15 @@
             "304276f9-0885-42e8-8e8b-16cd12c27f41",
             "32a7726b-619f-4079-96dd-7b328581d2a1",
             "34f1d268-5938-40c2-86c2-cfada2578c3b",
-            "38d991d7-9930-404a-8df7-82ac147e00e9",
             "38ed48f4-9d88-4257-8945-5eb9807c9be6",
             "3b36b648-fb6c-44ce-a108-9939c36567f0",
             "3b3c8904-d66f-4ab3-9b6f-24f3a9bd98fa",
+            "3d5eedd9-09dc-4ae3-96db-5be5ba665749",
             "3fb683b0-00f1-4693-9ba8-f879db27f739",
             "48e7938e-79e8-48f2-9410-48292b3f7c11",
             "49be3be1-9a09-45bb-879d-a52e208f4d73",
             "4a4657be-0767-434f-a3ea-28882019258c",
+            "508bf28a-eb0a-48d2-9130-754e2c6fbb27",
             "51dbe8c6-3299-4802-9d23-d722a8cc4cd4",
             "520ddea3-4342-43c4-b982-191fb49759e3",
             "52e5ef31-989d-4280-870e-eb61336f6ac5",
@@ -12593,9 +12404,11 @@
             "84d9a558-b0f6-4fb2-9e4a-7bd1ca67cb12",
             "853cb78f-6e2e-4b13-8648-09ffbdc996f2",
             "86c1ea38-29b8-494b-9778-98c1fe36d50d",
+            "8917ba63-1934-4f6a-9448-c9d07e7fb68e",
             "8b6434d6-36ff-4cde-bde3-005aac43d76f",
             "8c241e80-0c19-4649-a5e7-69bde78d1f5c",
             "90742ce7-da4e-4742-8ace-147f90ba9b6d",
+            "91891531-3d0e-459b-8866-f54f109ffc40",
             "94065b23-647d-4f01-b90a-6142f1d1eb74",
             "95535a0e-3b1f-4c87-8767-3321e08c0d11",
             "9624189b-ef73-44db-ab3b-96a4c5332790",
@@ -12609,12 +12422,13 @@
             "a37fca83-f86b-4a43-a16f-3063516bb4ad",
             "a4e896e9-44cf-4a45-9bc6-b70234b8a61f",
             "a576fd42-63fa-49ed-8c91-e12a5bb66028",
+            "a987b449-7364-4dab-ad92-d1f9ed134a98",
             "b209ef59-0674-4f8a-8855-d476b66bc8ba",
+            "b2cc2a5f-3ef6-4275-abe1-335bc3d9001a",
             "b480daeb-43c9-49d1-810d-e6b972b1f5d5",
             "b633ccf7-dd37-4457-9aba-52efaa8716b8",
             "b72c11f3-ce11-4f9d-9989-65911a0076f8",
             "bb94b8a3-dd7a-43d1-9715-7317c889e17d",
-            "bfd4ae03-b750-4a4f-bbcf-48a21ba1dcd2",
             "c2f6e942-df03-4334-b016-872c5600702f",
             "c41f35bf-25fb-4452-903f-3920e7cec18a",
             "cb048f12-aab0-4aef-a9ab-6b83ce54f631",
@@ -12630,7 +12444,6 @@
             "e60d3ad6-c1dc-4cc1-9eca-2b6827e35f6b",
             "e6b09f72-2d04-47be-bdb5-09fe36bf107c",
             "ea0a9843-eebb-4305-815a-a1077e379bd5",
-            "ec18fd72-c235-4a52-992c-3b6a12e15e4f",
             "ec6e4f13-d67a-452d-9a05-49663d90b463",
             "ed725b86-bc94-4e73-9a16-9b7e8de257f2",
             "edbecdec-596e-4786-9640-191f52bd2185",
@@ -14507,21 +14320,6 @@
           ]
         },
         {
-          "uuid": "99d600e4-4e53-461c-b5fb-8ee3984a6aef",
-          "top": "F.Cu",
-          "bottom": "B.Cu",
-          "copper_layers": [
-            "F.Cu",
-            "B.Cu",
-            "In1.Cu",
-            "In2.Cu",
-            "In3.Cu",
-            "In4.Cu",
-            "In5.Cu",
-            "In6.Cu"
-          ]
-        },
-        {
           "uuid": "a3de66d3-c5df-462a-9485-9ce53cf79409",
           "top": "F.Cu",
           "bottom": "B.Cu",
@@ -14538,8 +14336,8 @@
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 155,
-        "positive_conductor_contact_pairs": 155
+        "native_same_net_object_pairs": 145,
+        "positive_conductor_contact_pairs": 145
       },
       "native_net_assignments_unchanged": true,
       "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
@@ -14650,7 +14448,6 @@
             "1755c3ce-608c-413d-9bc5-9f786e8d16fc",
             "17f8aeb0-4060-4bda-995e-4ceaf336272d",
             "1997cc9c-01e4-4df1-8252-0ec9fc99b09e",
-            "1bb57370-bb78-4a85-8f75-1b25cacfd472",
             "1cf4c936-6d22-45ef-a72e-41a591d353e2",
             "20a6f448-c883-437b-87e7-9b61b74d747e",
             "22783e02-3ec4-4833-a47e-64a4cc9547ea",
@@ -14687,7 +14484,6 @@
             "642a9e5f-c532-46b3-a6e9-5adafbbb0685",
             "6938742b-e865-4334-aa1e-9403fdfce83a",
             "6e29d68b-dd6b-4f90-9af6-078ed82b7d76",
-            "73721545-b0bd-4c0d-a22e-9b034e7747f5",
             "788c317d-1aa7-4284-888c-da20750170ed",
             "7aef2178-a8cc-47b9-851c-f15e5549ae72",
             "7ddfe6f0-ed41-40f1-86fc-a12bf8846aca",
@@ -14702,22 +14498,19 @@
             "939b5956-ca07-477d-af34-6923ac93ce5b",
             "9843feae-0cde-4c1c-8218-78893cddb254",
             "9911eaf5-9043-4d7a-8ae8-9dbd806f202b",
-            "99d600e4-4e53-461c-b5fb-8ee3984a6aef",
             "9f13563f-24d7-4cd0-8a19-43043b9a7670",
             "a0791a7d-50d6-473f-a5ba-443e7bf61f44",
             "a089bbb3-8a49-4d62-b683-6700c13b7358",
-            "a14848fa-5210-4e56-bc70-0afe860c1459",
             "a3de66d3-c5df-462a-9485-9ce53cf79409",
-            "a6801ccd-8c37-4eb7-aecf-cb457950f767",
             "ad901904-c4dc-456d-8f6e-b25801a91398",
-            "ae704f07-af76-4e16-ad47-eb66828978d5",
             "af155dec-c311-42a4-923c-b4416ec37096",
             "b6766b9d-5ea9-4e02-b351-ac78f2be1a4b",
             "b992f41b-f1ac-44ff-aa21-efdc22f9236a",
             "be044cf4-837f-4511-87fd-fb7aa5861d07",
             "c06ce85d-8d86-41be-a1d5-a910552fb42d",
+            "c3384bcb-89be-477f-99c0-7c4f9880527b",
             "c3891448-1656-470a-9108-c380f9fdda51",
-            "cffcae73-6011-4be0-8f37-b4124e775bee",
+            "d2cd7f09-3d75-460b-961a-e0df70fb56c0",
             "d64c3000-9e0c-426e-b142-4d04d971e4e1",
             "dc7cc444-8cee-40eb-9f6e-c834d1e67878",
             "de8a6272-d33b-4399-af00-2ca4695bc2b3",
@@ -14730,7 +14523,8 @@
             "f904f823-d9dc-4b40-b9c7-b7ab06fd3864",
             "f9cc64e9-8a2e-4579-a9ee-5b3d85b0ca28",
             "fb5f2fc4-65f6-45b5-9e3f-8d6ee601a675",
-            "fc6d78b2-3ef2-43e0-8ebe-bb260aeb945f"
+            "fc6d78b2-3ef2-43e0-8ebe-bb260aeb945f",
+            "fe70ee53-d44b-426a-8a47-7167c1195ab1"
           ],
           "plane_area_mm2": 0.0,
           "source_connected": true
@@ -16633,8 +16427,8 @@
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 370,
-        "positive_conductor_contact_pairs": 370
+        "native_same_net_object_pairs": 374,
+        "positive_conductor_contact_pairs": 374
       },
       "native_net_assignments_unchanged": true,
       "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
@@ -16788,16 +16582,17 @@
             "109eb8bb-21d4-464b-9d40-09043ee1217c",
             "10cd85dc-33b7-424a-b194-c89611bf6be4",
             "12d2e48a-9e7e-44c8-8883-72cefbdc97c2",
+            "12f08a36-b926-4ee5-894f-76f8673f72da",
             "1367079b-8baa-4f38-974e-4252ddd430b4",
             "1404e856-fa25-40c3-be9d-5b3a687036c8",
             "1540567d-af60-4107-9d62-da31bee72efb",
             "1542afb7-0a01-4bb7-b95b-f70a6619f995",
             "15f685a0-03ed-490d-aa8e-832776ed05cd",
             "1773185f-bb4e-4f9d-bb7e-6abbe1961e9f",
+            "1864e098-1826-465f-b077-bf8a9a92e437",
             "1876e48c-b8ab-49f1-a5d5-3f73c619b06f",
             "19348637-1c96-423e-a0b1-bffcde61bfec",
             "1a0802f2-313b-4c83-93ab-8427930ab146",
-            "1b0b2e3b-f639-4a84-ae04-8b92668f3277",
             "1bcc6581-2014-4be2-9135-3105b70a88fc",
             "20bce933-a5e6-46c9-ac52-145d973fb1b0",
             "2129da41-c7ca-4646-ac73-063b3ed3114a",
@@ -16828,6 +16623,7 @@
             "3dc14590-2ad4-492c-aece-e76f66517a45",
             "3ed71968-e94b-4e4c-b55c-5a361b5ecb73",
             "3fde4934-f2bb-4e6c-b062-b767f55c66ce",
+            "40fcf34d-ccf3-4b4e-a237-d435042a7243",
             "43af1996-f043-4a73-b4fb-6942efadcae0",
             "44cb0cdd-5e6c-4ddd-aae6-683f16a7b270",
             "4566bcb3-c5f0-4b21-8906-21a6f0cc0d57",
@@ -16861,6 +16657,7 @@
             "6cc8ec59-baf5-41f4-8b19-7f239e693bac",
             "6d230762-9038-4ac3-b8ac-aa778d8a2822",
             "6deb7554-1b54-4ef8-8724-0ba4f20a2eb0",
+            "6fb8b762-c278-4094-be4b-f1bd4b4478ca",
             "6fe44a19-163c-42c9-ac3e-afcca040b17a",
             "7032b1a7-9486-488c-a690-2e4eaf46cdd2",
             "7054f5ee-484c-4936-acfb-21f947967246",
@@ -16890,7 +16687,6 @@
             "8d0f289c-58d4-44fe-84a2-84f8bbad2c28",
             "8d17f1ec-7bb4-4a72-80b7-0f3453358282",
             "92ee96ea-4699-40de-bd73-7226e2c6129f",
-            "93601ab1-35dd-4d50-b2c3-258c1dc19cf5",
             "959a3e6e-966a-4b6d-a5ca-9835e3018e0a",
             "96a9360d-b2bc-4f11-9dbd-3b4d7eebdcac",
             "97b73edb-3d01-437c-8eef-c17df73d262b",
@@ -22677,7 +22473,7 @@
           "key": "PLANE:d2df4306-743d-4c39-9082-5f615e92f4f7:14:0",
           "layer": "In6.Cu",
           "index": 0,
-          "area_mm2": 1027.528574111709,
+          "area_mm2": 1027.074605414082,
           "bounds_mm": [
             100.5005,
             70.5005,
@@ -22689,7 +22485,7 @@
           "key": "PLANE:e29b4113-9358-416f-8d79-e554ca2d3662:4:0",
           "layer": "In1.Cu",
           "index": 0,
-          "area_mm2": 1027.528574111709,
+          "area_mm2": 1027.074605414082,
           "bounds_mm": [
             100.5005,
             70.5005,
@@ -22710,7 +22506,7 @@
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 2055.195688588284,
+      "source_connected_plane_area_mm2": 2054.28775119303,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -23000,21 +22796,6 @@
         },
         {
           "uuid": "15c67748-8f91-4314-adfc-49b3b0423b0a",
-          "top": "F.Cu",
-          "bottom": "B.Cu",
-          "copper_layers": [
-            "F.Cu",
-            "B.Cu",
-            "In1.Cu",
-            "In2.Cu",
-            "In3.Cu",
-            "In4.Cu",
-            "In5.Cu",
-            "In6.Cu"
-          ]
-        },
-        {
-          "uuid": "173b714a-e53b-406b-9011-9d0476be5a2f",
           "top": "F.Cu",
           "bottom": "B.Cu",
           "copper_layers": [
@@ -24214,21 +23995,6 @@
           ]
         },
         {
-          "uuid": "81bdfd05-1e7e-4e58-99c8-13b039e0c60c",
-          "top": "F.Cu",
-          "bottom": "B.Cu",
-          "copper_layers": [
-            "F.Cu",
-            "B.Cu",
-            "In1.Cu",
-            "In2.Cu",
-            "In3.Cu",
-            "In4.Cu",
-            "In5.Cu",
-            "In6.Cu"
-          ]
-        },
-        {
           "uuid": "81cfeeca-b762-47e5-817d-19d0f24ebada",
           "top": "F.Cu",
           "bottom": "B.Cu",
@@ -24245,6 +24011,21 @@
         },
         {
           "uuid": "85df3b34-ae8f-4d4b-9bfe-966c2d50acf6",
+          "top": "F.Cu",
+          "bottom": "B.Cu",
+          "copper_layers": [
+            "F.Cu",
+            "B.Cu",
+            "In1.Cu",
+            "In2.Cu",
+            "In3.Cu",
+            "In4.Cu",
+            "In5.Cu",
+            "In6.Cu"
+          ]
+        },
+        {
+          "uuid": "88a27a73-4300-4f4b-aa1f-e4b460b51b35",
           "top": "F.Cu",
           "bottom": "B.Cu",
           "copper_layers": [
@@ -24665,6 +24446,21 @@
         },
         {
           "uuid": "be8af095-129d-426d-8e62-2eb3f031a8f8",
+          "top": "F.Cu",
+          "bottom": "B.Cu",
+          "copper_layers": [
+            "F.Cu",
+            "B.Cu",
+            "In1.Cu",
+            "In2.Cu",
+            "In3.Cu",
+            "In4.Cu",
+            "In5.Cu",
+            "In6.Cu"
+          ]
+        },
+        {
+          "uuid": "c493922b-7bab-4a2e-ad55-d294440a36bc",
           "top": "F.Cu",
           "bottom": "B.Cu",
           "copper_layers": [
@@ -25220,8 +25016,8 @@
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 2105,
-        "positive_conductor_contact_pairs": 2105,
+        "native_same_net_object_pairs": 2119,
+        "positive_conductor_contact_pairs": 2119,
         "positive_plane_contact_pairs": 344
       },
       "native_net_assignments_unchanged": true,
@@ -28302,7 +28098,7 @@
               "key": "PLANE:d2df4306-743d-4c39-9082-5f615e92f4f7:14:0",
               "layer": "In6.Cu",
               "index": 0,
-              "area_mm2": 1027.528574111709,
+              "area_mm2": 1027.074605414082,
               "bounds_mm": [
                 100.5005,
                 70.5005,
@@ -28314,7 +28110,7 @@
               "key": "PLANE:e29b4113-9358-416f-8d79-e554ca2d3662:4:0",
               "layer": "In1.Cu",
               "index": 0,
-              "area_mm2": 1027.528574111709,
+              "area_mm2": 1027.074605414082,
               "bounds_mm": [
                 100.5005,
                 70.5005,
@@ -28346,7 +28142,6 @@
             "02067a7e-7c35-4aec-a708-70cba31ba0a3",
             "026f6c33-d909-47e3-85b8-e9b0d0a8a01e",
             "029d3268-6b88-40fb-af64-42da82f419a5",
-            "02a77b7c-d5dc-4071-8149-08883ba80597",
             "02bb750a-e804-4396-8c90-51d695b245cb",
             "0327574e-e801-428c-beae-4e414351a25b",
             "033e2011-d521-4bc4-85d0-db49ee9c0549",
@@ -28407,7 +28202,6 @@
             "154aeb28-4536-49e8-a9d7-11d2bdd7289d",
             "15502ca4-03a7-4db8-99ee-b115ad4ebd89",
             "15c67748-8f91-4314-adfc-49b3b0423b0a",
-            "173b714a-e53b-406b-9011-9d0476be5a2f",
             "17b54e8e-50b6-4358-b80e-869bb6e3e004",
             "18203cd7-e4cc-4e41-bffe-0fb189bf0b1a",
             "18910a6f-b977-48bd-85e0-f5dd8a48d0c1",
@@ -28427,6 +28221,7 @@
             "1d9080fa-8047-4dba-9be2-77ea9ce3cbd4",
             "1dfd8cc9-4205-4a00-9794-d885b8bd0117",
             "1e54e15c-eef1-4214-971b-45a8c02442b6",
+            "1e5797fa-e25c-4dbf-a632-c330edfaf93c",
             "1f01ab76-a8cd-4296-abab-5150fc1b8d4c",
             "1f6099d2-9cdd-4334-821b-e3549db2807e",
             "1f6ab323-47ed-4afd-896a-22d381667dd3",
@@ -28445,6 +28240,7 @@
             "22e97163-62aa-43fb-a82e-1b11933bf88b",
             "23016d6a-c457-47cc-b618-f6c24b2f3b4b",
             "23225ab9-83f1-4cec-989a-667ae8a75efe",
+            "23a6d643-1244-41d7-9d39-a738d08fa461",
             "23d92e4e-4a37-4f0a-bc3b-c9dd97dc6080",
             "24721fdf-178a-469a-8cd6-02e6710339fd",
             "24e056ac-fb02-447b-9e80-4125015f65e5",
@@ -28481,13 +28277,13 @@
             "2d815fef-bb41-4bc8-a307-4ce660e3951f",
             "2d95fa61-77c5-4063-85c0-bfae9be3a007",
             "2e082aea-599b-4256-8ee6-51a5f931af27",
+            "2e67e2db-d165-49e8-8703-d4e3fa850537",
             "2e87e66a-2e3a-4553-a169-d6435fc0a43b",
             "2ee7e82d-bf35-4587-924e-273a2e582108",
             "2f13b0ee-e657-48a2-8fde-09257fd200dc",
             "2f1ee739-9081-4419-97cc-6f16aa1b9f09",
             "2f4169a7-0db7-48c9-a19b-b8a85071ae28",
             "2fb36507-9107-44ee-98c7-5c540e13ad0f",
-            "2fb957d9-32c8-405f-bac1-b4815a7f6809",
             "309f3b41-6ca3-40ae-8afc-b88701fe86c0",
             "30b62f57-96e2-40f5-b29e-f48f865edf08",
             "3188bed8-9842-4ec8-b75d-3cfb512441a8",
@@ -28556,6 +28352,7 @@
             "46732f43-4f30-45ca-a328-d7c01d23aec4",
             "4721c3a5-250a-4536-9cef-2de3441d3187",
             "474bdb1c-a23c-41d5-ae25-e9904c2c7ac9",
+            "47c656da-920b-4e6f-959f-b4f455661546",
             "482d9527-2513-4f2e-a7cb-f20ef8b46565",
             "49cf4c3b-5aae-4869-9331-60c67ef4ca1c",
             "49ebd557-59de-4a09-89d6-dae475a388d7",
@@ -28567,7 +28364,6 @@
             "4bcdb449-8317-4672-923b-5a8c5d6f0acd",
             "4c301529-5084-4f32-abe4-281050a51b6f",
             "4c710970-2a6d-43f8-8efa-0b4bffe5feae",
-            "4c712c43-0769-472f-ad61-a1654bcc355c",
             "4d3498fd-ba99-4e0f-bba2-e4bf55a03d52",
             "4d4af06e-34b4-4201-bba3-3e893ad0fb5e",
             "4e494a5e-950b-499b-ad0d-9cada7236d72",
@@ -28601,6 +28397,7 @@
             "578ea812-aaaf-4bc5-b869-8826c3896583",
             "5847b9a7-445b-456e-ade8-9bf93c195af5",
             "58ca8b8f-fba3-4401-bc91-a31a4e01b675",
+            "58d0b7d0-0366-428a-84c3-4abd2d77d52f",
             "59672d93-cfad-43b0-8c72-f835ce9b21b0",
             "598575a9-3fcd-4d03-99b2-cc6c072323a7",
             "599325cd-cbde-4c85-bcd3-ba8494da451b",
@@ -28616,6 +28413,7 @@
             "5c026a45-f473-4886-9fb1-958f07dea365",
             "5c38e405-0551-418b-b689-1a2a1663a0a3",
             "5c5107b4-dcb1-4ada-aac0-0e291269f1cf",
+            "5d3a5101-5f18-484d-af40-7a2eb575c292",
             "5d63ff7d-8571-4a7d-a868-75cd730d9a37",
             "5e9af4d4-a23c-449b-9acc-97b5616cf62d",
             "5ea56374-9db7-4187-9266-7ea1dae59e6a",
@@ -28693,6 +28491,7 @@
             "77c7b5cb-dda3-42ac-997f-66de54920047",
             "77ce748c-b114-4cd0-80ec-6edf21b0d424",
             "77f4b2ce-498e-48a2-9561-6f83e6390ec4",
+            "781b9862-acd4-40d6-8b69-320d5e3c05f7",
             "781ca1d3-cf7d-47e8-8d43-acc1bbe4aa98",
             "7852fa8a-b32b-48e3-abd8-422529be83fd",
             "78681130-f24e-45a1-a455-736dcda4aea0",
@@ -28725,7 +28524,6 @@
             "80de737c-a36b-4c47-9176-da071f22ff27",
             "80f53780-eefd-44ab-acbf-df3863fe2e5b",
             "8160da23-5f64-4406-a0cc-c9906603a9b8",
-            "81bdfd05-1e7e-4e58-99c8-13b039e0c60c",
             "81cfeeca-b762-47e5-817d-19d0f24ebada",
             "81ef982e-847f-4dc0-baef-d7b8e861af42",
             "8207af85-72cc-41da-a1b9-a2af8a161522",
@@ -28754,8 +28552,8 @@
             "880c26e3-33a1-40d2-9b5e-921af5383d2b",
             "881be594-7fc1-4d03-8d65-2b9da85428ca",
             "8867489b-8db8-44e0-95a1-4156e69e573b",
+            "88a27a73-4300-4f4b-aa1f-e4b460b51b35",
             "88bcd1a2-2cfa-483d-b7b5-937c6622cc29",
-            "89a5a900-dced-4dc5-846c-1abe942c720e",
             "8a32cbc2-ba76-4c06-a3cc-50c9cf506c80",
             "8a4b1f16-4788-46e8-a66c-12557ef6260e",
             "8a67f3aa-a69c-4a67-acad-d51f5fc97e07",
@@ -28794,7 +28592,6 @@
             "9529ca78-4dc7-4389-9a63-46ba9f34181d",
             "955cd232-ec55-476d-b719-835ac88f27d4",
             "957e2ef6-5903-4411-9167-25d9de8edf20",
-            "9646aab8-ad8c-4d50-88d6-8519910ae2e4",
             "96ad560f-8fd2-41a6-a6a5-6373a7e5c57e",
             "96bc95cf-50e9-4590-a6f2-85e0b7f4500f",
             "96e75b4c-5f5a-4b37-8eb2-25720a8caee7",
@@ -28824,7 +28621,6 @@
             "9e7045d9-509a-4820-bc0a-8e5243207450",
             "9e7f4e0b-63e0-4858-89ca-704381159187",
             "9f11fe35-e454-4c69-9dba-1031528d369a",
-            "9f1918e9-c533-442e-8f79-1a2fcb078084",
             "9f3ef1e9-8537-412f-87d2-c8f1d079bc8b",
             "a0384c8d-096b-4ec9-98b9-d3ffe98b390a",
             "a13774c1-59b1-4d46-822c-cd3671c99115",
@@ -28872,6 +28668,7 @@
             "b3991226-8380-4d43-b4e4-49facedafa1d",
             "b4087aad-ebbf-4772-8c7b-f5e0eb27db47",
             "b4d85819-b973-42f6-afce-70922d4a8c1c",
+            "b5280407-f9c9-458b-9343-bf7cccd6fd94",
             "b530ebbb-37c7-4029-a75a-73c78a1f272a",
             "b609873d-3ffb-4d61-b3d9-74b46a5ed960",
             "b686794a-d402-4d31-b0f6-8143261fc8ec",
@@ -28903,6 +28700,7 @@
             "be0c1789-69fe-4366-8094-424bf1231cef",
             "be248c06-0f45-46d5-9afd-4f79ea3fcf50",
             "be8af095-129d-426d-8e62-2eb3f031a8f8",
+            "c08ec782-b6c7-47be-83f7-bf9f72d4ac64",
             "c096c4e1-bb38-4fdc-bd78-f07d09825e34",
             "c12af734-cddd-4017-b89e-7c8d89d40a50",
             "c17ec9b2-5a07-4538-ae46-5c3b44bd3a4a",
@@ -28917,6 +28715,7 @@
             "c4203ea2-1741-42a3-902d-57d0ecd35c15",
             "c480c3c0-db59-41f5-a77c-b1bbc58b1111",
             "c482a274-aa68-4434-b5dd-487302f2049f",
+            "c493922b-7bab-4a2e-ad55-d294440a36bc",
             "c4a05e87-890b-423e-9193-2dede86992f3",
             "c4b76870-770c-4ead-80cd-b8dd2ef90fb0",
             "c4c79aa2-23b4-48c5-8785-5004e86c5376",
@@ -28986,6 +28785,7 @@
             "dc7dd2ed-507f-4b3a-b776-2ba6098314a5",
             "dce93204-e55d-4f84-9d06-03120253aeb6",
             "dd17cb9a-cd47-40f8-ba6f-93975d460aa7",
+            "dd351f61-3115-4e24-b062-80ef15f82940",
             "dd51b012-a906-4500-a1cb-0ccbbd6e362d",
             "dd8fda2e-906e-4076-b8c3-04a34dcd0b21",
             "ddf562ba-b95e-4aaa-b06d-54827b9a2969",
@@ -29058,9 +28858,11 @@
             "f4b8d85f-53b7-4094-92fe-a4b3c8c71701",
             "f4e6bd82-1df7-4450-bcce-6af3ac036f9f",
             "f50801c6-d3db-4e76-92e2-d7f4aa17bf1b",
+            "f5d19043-767f-4716-89a6-46c5f6f3efd8",
             "f5d32f0f-0edc-4d42-9665-df3d501d5048",
             "f5f04451-1f38-4230-8fa8-296c216c6026",
             "f65f86ea-61d1-4132-a645-b4fb34a28bd2",
+            "f6c9a603-f471-424f-a093-44dad6f41f41",
             "f6cc2f90-e294-42bd-8a81-3ff7355730a3",
             "f7290b1d-cee7-4a32-a69d-28f1054cc85d",
             "f770f663-5c1f-4250-bc88-a72d22dea075",
@@ -29078,6 +28880,7 @@
             "fa55a0dd-7ebd-447b-8257-0fd61806f555",
             "fad478d8-f807-4c02-ab13-cbb6c1656c11",
             "fbdf2a29-2607-485d-8c90-10f08c8be186",
+            "fc611a9b-18df-4985-a3f5-c5960a075c1a",
             "fcb02e8b-1a13-43bb-bf82-7f9fb70441a0",
             "fd6ee742-e5bc-4d3a-9c7b-70728c93bc60",
             "fd99d15e-0a9c-4ba5-8c61-cb6dbf706fb7",
@@ -29085,7 +28888,7 @@
             "ffab5e4d-8952-4bc6-8736-ccb5683a351e",
             "ffcf2d92-c800-443e-9c31-01137811c467"
           ],
-          "plane_area_mm2": 2055.195688588284,
+          "plane_area_mm2": 2054.28775119303,
           "source_connected": true
         }
       ]
@@ -30815,16 +30618,16 @@
     "reference_planes": {
       "In1.Cu": {
         "connected_regions": 1,
-        "filled_area_mm2": 1027.667114476575,
+        "filled_area_mm2": 1027.213145778948,
         "zone_only_connected_regions": 2,
-        "positive_ground_copper_area_mm2": 1020.7886595966532,
+        "positive_ground_copper_area_mm2": 1020.334690899028,
         "ground_copper_outside_saved_zone_mm2": 1.885047131473948
       },
       "In6.Cu": {
         "connected_regions": 1,
-        "filled_area_mm2": 1027.528574111709,
+        "filled_area_mm2": 1027.074605414082,
         "zone_only_connected_regions": 1,
-        "positive_ground_copper_area_mm2": 1020.6153366770013,
+        "positive_ground_copper_area_mm2": 1020.161367979376,
         "ground_copper_outside_saved_zone_mm2": 1.8502645766873476
       }
     }

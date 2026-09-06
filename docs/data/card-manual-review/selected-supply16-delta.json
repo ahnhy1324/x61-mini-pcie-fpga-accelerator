@@ -1,0 +1,252 @@
+{
+  "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
+  "candidate_sha256": "712a4b9e38f4e9faf8e387feb10e3e323b0aaeb563afb2d89da727574d4a5bb1",
+  "method": "Root specifies shorter SELECTED_3V3 F supply passage at0.150 mm versus old0.100 mm, three straight/45 tracks versus8 active segments. Retires associated long unused spur and two separately reviewed padless terminal tracks ending at retained source vias. No automatic path search, pruning or placement; no vias, pads, footprint or zone-intent change. Final complete input PDN remains required.",
+  "paths": [
+    {
+      "net": "SELECTED_3V3",
+      "layer": "F.Cu",
+      "width": 0.15,
+      "points": [
+        [
+          119.8,
+          79.075
+        ],
+        [
+          120.025,
+          79.3
+        ],
+        [
+          120.625,
+          79.3
+        ],
+        [
+          120.875,
+          79.05
+        ]
+      ],
+      "conflicts": []
+    }
+  ],
+  "before_active_segments": 8,
+  "before_active_length_mm": 2.42588844971114,
+  "after_active_segments": 3,
+  "after_active_length_mm": 1.2717514421272202,
+  "removed_terminal_tracks": [
+    {
+      "uuid": "09d2f559-12f4-4819-949b-9cc1e8689f70",
+      "length_mm": 0.3535533905932738
+    },
+    {
+      "uuid": "eb96fd70-0850-457e-a979-e977da6a4884",
+      "length_mm": 3.725
+    },
+    {
+      "uuid": "2e879ae7-5bc5-4c54-9c7a-ad2f1ef74e53",
+      "length_mm": 1.275
+    },
+    {
+      "uuid": "10dcf1fc-4cea-4528-ac86-a644670416ed",
+      "length_mm": 2.563201123595259
+    }
+  ],
+  "removed": [
+    {
+      "uuid": "00ec5012-ebbd-4e01-9ba7-d0d1a5a35fce",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120425000,
+        79925000,
+        120775000,
+        79925000
+      ]
+    },
+    {
+      "uuid": "01bcdff7-cedf-462c-b251-d04ce08df043",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        119800000,
+        79075000,
+        120375000,
+        79875000
+      ]
+    },
+    {
+      "uuid": "09d2f559-12f4-4819-949b-9cc1e8689f70",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        125000,
+        119800000,
+        79075000,
+        120050000,
+        79325000
+      ]
+    },
+    {
+      "uuid": "85b412d4-366e-4191-96e5-7e57582669d6",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120775000,
+        79925000,
+        120975000,
+        79725000
+      ]
+    },
+    {
+      "uuid": "944ad3a9-227d-4d3b-a207-29fc5ef7750c",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120875000,
+        79050000,
+        121000000,
+        79175000
+      ]
+    },
+    {
+      "uuid": "966ab15a-2720-456c-8f51-71e59ec1f6e9",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120975000,
+        79650000,
+        121000000,
+        79625000
+      ]
+    },
+    {
+      "uuid": "b84840f0-9fc9-4511-a6b1-33315ff7f285",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120375000,
+        79875000,
+        120425000,
+        79925000
+      ]
+    },
+    {
+      "uuid": "eb96fd70-0850-457e-a979-e977da6a4884",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        125000,
+        120050000,
+        79325000,
+        120050000,
+        83050000
+      ]
+    },
+    {
+      "uuid": "efc98704-54ac-4093-bb06-d7bd1792a393",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        121000000,
+        79175000,
+        121000000,
+        79625000
+      ]
+    },
+    {
+      "uuid": "f102b5f3-03c7-42a4-aa76-d67d453f7675",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        100000,
+        120975000,
+        79650000,
+        120975000,
+        79725000
+      ]
+    },
+    {
+      "uuid": "2e879ae7-5bc5-4c54-9c7a-ad2f1ef74e53",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        125000,
+        122450000,
+        85450000,
+        123725000,
+        85450000
+      ]
+    },
+    {
+      "uuid": "10dcf1fc-4cea-4528-ac86-a644670416ed",
+      "key": [
+        "track",
+        "USB_MAIN_3V3",
+        10,
+        180000,
+        106750000,
+        103600000,
+        109150000,
+        104500000
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "6938742b-e865-4334-aa1e-9403fdfce83a",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        150000,
+        119800000,
+        79075000,
+        120025000,
+        79300000
+      ]
+    },
+    {
+      "uuid": "e8be64b8-6554-4351-8572-d0b9ffb406bd",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        150000,
+        120025000,
+        79300000,
+        120625000,
+        79300000
+      ]
+    },
+    {
+      "uuid": "9f13563f-24d7-4cd0-8a19-43043b9a7670",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        0,
+        150000,
+        120625000,
+        79300000,
+        120875000,
+        79050000
+      ]
+    }
+  ]
+}

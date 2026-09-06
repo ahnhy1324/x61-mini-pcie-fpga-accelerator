@@ -1,0 +1,890 @@
+{
+  "source_sha256": "65e333ce53c0b1c0c14dc5079586ecd647b0b752048241beb31a645d2050acba",
+  "candidate_sha256": "60b54d71d749a54b97a71f8ba23ca77ec6e0c4ba523572f7503d923cbcecb83b",
+  "source_local": {
+    "pose_mm": [
+      106.27,
+      114.1875
+    ],
+    "height_metadata": {},
+    "near_courtyard_bboxes": [
+      {
+        "ref": "C5",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.04999999999999715,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "U18",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.07750000000000057,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "R3",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.5824999999999959,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "R122",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.6400000000000006,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "U7",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.9793397010230979,
+        "overlap_area_mm2": 0.0
+      }
+    ],
+    "U18_5_to_C114_1_center_distance_mm": 1.5074813431681335,
+    "C114_IO_1V8_pad_source_graph": 88,
+    "C114_GND_pad_source_graph": 340
+  },
+  "candidate_local": {
+    "pose_mm": [
+      106.27,
+      114.3375
+    ],
+    "height_metadata": {},
+    "near_courtyard_bboxes": [
+      {
+        "ref": "C5",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.09433981132057515,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "U18",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.22750000000000625,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "R3",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.43249999999999034,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "R122",
+        "courtyard_stroke_bbox_edge_gap_mm": 0.6400000000000006,
+        "overlap_area_mm2": 0.0
+      },
+      {
+        "ref": "U7",
+        "courtyard_stroke_bbox_edge_gap_mm": 1.1290953236994763,
+        "overlap_area_mm2": 0.0
+      }
+    ],
+    "U18_5_to_C114_1_center_distance_mm": 1.656804152578089,
+    "C114_IO_1V8_pad_source_graph": 88,
+    "C114_GND_pad_source_graph": 340
+  },
+  "delta_counts": {
+    "removed": 3,
+    "added": 11
+  },
+  "changed_track_lengths_widths": {
+    "ALL_RAILS_OK": {
+      "removed_track_count": 0,
+      "added_track_count": 2,
+      "removed_length_mm": 0,
+      "added_length_mm": 2.090243866176395,
+      "removed_widths_mm": [],
+      "added_widths_mm": [
+        0.125
+      ]
+    },
+    "PERST_1V8_N": {
+      "removed_track_count": 1,
+      "added_track_count": 5,
+      "removed_length_mm": 6.15,
+      "added_length_mm": 6.647056274847715,
+      "removed_widths_mm": [
+        0.1
+      ],
+      "added_widths_mm": [
+        0.125
+      ]
+    },
+    "GND": {
+      "removed_track_count": 1,
+      "added_track_count": 2,
+      "removed_length_mm": 0.8000000600824978,
+      "added_length_mm": 0.8037817909103093,
+      "removed_widths_mm": [
+        0.15
+      ],
+      "added_widths_mm": [
+        0.15
+      ]
+    },
+    "IO_1V8": {
+      "removed_track_count": 1,
+      "added_track_count": 1,
+      "removed_length_mm": 0.6,
+      "added_length_mm": 0.45,
+      "removed_widths_mm": [
+        0.18
+      ],
+      "added_widths_mm": [
+        0.18
+      ]
+    }
+  },
+  "new_via": {
+    "xy_mm": [
+      105.85,
+      113.68
+    ],
+    "diameter_mm": 0.35,
+    "drill_mm": 0.15,
+    "through_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "same_B_U10_3_pad_overlap": true,
+    "closest_F_foreign_pads": [
+      {
+        "ref": "C114",
+        "pin": "2",
+        "hole_edge_to_pad_copper_mm": 0.27249999999999663,
+        "annulus_edge_to_pad_copper_mm": 0.17249999999999666
+      },
+      {
+        "ref": "U18",
+        "pin": "4",
+        "hole_edge_to_pad_copper_mm": 0.2550000000000125,
+        "annulus_edge_to_pad_copper_mm": 0.15500000000001252
+      }
+    ]
+  },
+  "ALL_before": {
+    "net": "ALL_RAILS_OK",
+    "source_pad": [
+      "U10",
+      "3"
+    ],
+    "source_pad_uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a",
+    "total_pads": 7,
+    "source_connected_pad_count": 4,
+    "source_connected_pads": [
+      [
+        "TP5",
+        "1"
+      ],
+      [
+        "U10",
+        "3"
+      ],
+      [
+        "U19",
+        "6"
+      ],
+      [
+        "U8",
+        "3"
+      ]
+    ],
+    "source_connected_pad_objects": [
+      {
+        "ref": "TP5",
+        "pin": "1",
+        "uuid": "49282f97-bcf7-4fb1-ba36-9c6b139440a2"
+      },
+      {
+        "ref": "U10",
+        "pin": "3",
+        "uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a"
+      },
+      {
+        "ref": "U19",
+        "pin": "6",
+        "uuid": "46087e2e-8306-497a-8553-d23f24e9be97"
+      },
+      {
+        "ref": "U8",
+        "pin": "3",
+        "uuid": "24926c4e-b493-427d-b75f-ee8ef7d9a845"
+      }
+    ],
+    "disconnected_pads": [
+      [
+        "R122",
+        "1"
+      ],
+      [
+        "U18",
+        "6"
+      ],
+      [
+        "U22",
+        "8"
+      ]
+    ],
+    "disconnected_pad_objects": [
+      {
+        "ref": "R122",
+        "pin": "1",
+        "uuid": "6ca40b65-e6e8-4ea4-9662-4b2d58467a59"
+      },
+      {
+        "ref": "U18",
+        "pin": "6",
+        "uuid": "4bb69c38-b23e-4714-abfe-5a0a29bc5927"
+      },
+      {
+        "ref": "U22",
+        "pin": "8",
+        "uuid": "968e9825-5540-4fae-8579-672b8e896675"
+      }
+    ],
+    "pass": false,
+    "source_connected_regions": [],
+    "source_connected_plane_area_mm2": 0.0,
+    "connected_component_count": 2,
+    "via_spans": [
+      {
+        "uuid": "39d8d852-07bf-4019-947e-caecf8234285",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "5a8a9e37-d593-4c13-962b-c721405c9c30",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "726d72c2-9138-4dd5-a535-3e0fb35bf180",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "8ca2ef11-bab6-4764-8fd7-9dfc3560d4b0",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "92b54797-756b-457f-930b-84cc52c46d23",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "dfe22f66-ccfc-4da6-97e2-ada4d63254ae",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      }
+    ],
+    "edge_counts": {
+      "native_same_net_object_pairs": 93,
+      "positive_conductor_contact_pairs": 93
+    },
+    "native_net_assignments_unchanged": true,
+    "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+    "contact_thresholds_mm2": {
+      "conductor": 1e-08,
+      "plane": 1e-05
+    },
+    "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects.",
+    "groups": [
+      {
+        "pads": [
+          [
+            "R122",
+            "1"
+          ],
+          [
+            "U18",
+            "6"
+          ],
+          [
+            "U22",
+            "8"
+          ]
+        ],
+        "pad_objects": [
+          {
+            "ref": "R122",
+            "pin": "1",
+            "uuid": "6ca40b65-e6e8-4ea4-9662-4b2d58467a59"
+          },
+          {
+            "ref": "U18",
+            "pin": "6",
+            "uuid": "4bb69c38-b23e-4714-abfe-5a0a29bc5927"
+          },
+          {
+            "ref": "U22",
+            "pin": "8",
+            "uuid": "968e9825-5540-4fae-8579-672b8e896675"
+          }
+        ],
+        "regions": [],
+        "objects": [
+          "25d70061-7673-4651-b855-2a553c956505",
+          "3789e8cc-03b9-4478-97fd-ff6363ba3cdd",
+          "4b7d6650-baa5-4b16-b10a-073e7eb68925",
+          "625defdf-b142-4ab9-bc4b-0aa271c557aa",
+          "8aee37dc-1388-406b-ad64-b4e497a72116",
+          "8ca2ef11-bab6-4764-8fd7-9dfc3560d4b0",
+          "9a4f145e-9ced-45b0-b5f8-e31d120dd12b",
+          "dfe22f66-ccfc-4da6-97e2-ada4d63254ae"
+        ],
+        "plane_area_mm2": 0.0,
+        "source_connected": false
+      },
+      {
+        "pads": [
+          [
+            "TP5",
+            "1"
+          ],
+          [
+            "U10",
+            "3"
+          ],
+          [
+            "U19",
+            "6"
+          ],
+          [
+            "U8",
+            "3"
+          ]
+        ],
+        "pad_objects": [
+          {
+            "ref": "TP5",
+            "pin": "1",
+            "uuid": "49282f97-bcf7-4fb1-ba36-9c6b139440a2"
+          },
+          {
+            "ref": "U10",
+            "pin": "3",
+            "uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a"
+          },
+          {
+            "ref": "U19",
+            "pin": "6",
+            "uuid": "46087e2e-8306-497a-8553-d23f24e9be97"
+          },
+          {
+            "ref": "U8",
+            "pin": "3",
+            "uuid": "24926c4e-b493-427d-b75f-ee8ef7d9a845"
+          }
+        ],
+        "regions": [],
+        "objects": [
+          "03a107ef-0761-462a-b526-92058b54e54d",
+          "04eec98b-f090-412e-a58b-597e2da910e7",
+          "06444251-721e-4565-8c29-4b0beb423ce1",
+          "0759182e-cc10-4cf8-bb3c-2947832f1284",
+          "09d8fdfa-fe9e-4b99-8794-d90082617453",
+          "0b832577-1c70-4dc1-89ce-459cb44640bb",
+          "0fc4d67c-3f74-49b8-864b-aa1c3ee45778",
+          "16bc98c9-c426-4879-b03a-56b09621c704",
+          "1a4f67d3-1e4c-456e-9c67-33957a89acef",
+          "1a5ee501-c281-47bd-9f02-649eda4b1b1e",
+          "1b6c826d-60b2-4245-bac3-1c3c0fc4db01",
+          "1d17c461-a025-48a8-8281-6a33e35d27db",
+          "1e8ecc39-3337-4055-a47c-aebff89be703",
+          "213ec9a5-b653-4d55-a65a-e3666e50182e",
+          "2829593e-eee8-4301-b635-19b4d7284a10",
+          "29c7d824-1283-42b5-b8bf-255020c68cca",
+          "3418de67-1d8e-4883-977e-c57ba8f36654",
+          "39a36653-8552-4e88-9bd5-93c321a56bdd",
+          "39d8d852-07bf-4019-947e-caecf8234285",
+          "3aa5e397-0475-43fb-8db7-3cd05ab9c5f5",
+          "3b900c4c-61fa-47bb-907c-09adaa709eda",
+          "42b4d17f-815f-4cf6-bfb8-5b2e361654d1",
+          "477a77f1-a0c8-414d-9523-e9d3ac5b658d",
+          "52ef8b93-a66e-4177-b6ea-aa3920132de3",
+          "59370bfa-27ff-411b-9f31-63fd6e6bc569",
+          "5a054047-06f0-40f7-ae87-c6ffb4501d58",
+          "5a8a9e37-d593-4c13-962b-c721405c9c30",
+          "5aabe178-2c0f-4e2b-a853-91163ace665a",
+          "5d7ff43f-0a2b-4fd8-b5ff-153de330f89b",
+          "5f4ba6f5-8ce4-4d6c-90f5-f19fda2853a6",
+          "601698e1-7eec-43c7-8044-b4eb81aba6a8",
+          "6895a249-0aa0-4985-9f76-65d0ac787478",
+          "6bcd5b43-c1be-4d40-9027-25faa514ee78",
+          "701a9719-4d82-4690-b17c-bc5d0883c493",
+          "70260a74-6e37-40f3-ab2d-e276ee6be764",
+          "726d72c2-9138-4dd5-a535-3e0fb35bf180",
+          "78eb00f3-90ab-413c-b19d-a2babe99fbda",
+          "7aa24eaf-42a9-4612-ad9c-f21ce8075e14",
+          "80b36a4c-c605-4a87-aae7-cd3367f76a17",
+          "81488913-6949-4eea-a28d-01ffb1eca5a5",
+          "81a0f28d-7e6e-4839-9234-5ef6842975c5",
+          "92b54797-756b-457f-930b-84cc52c46d23",
+          "9b0805d5-4853-43bc-9169-fd21e35f6901",
+          "a1819983-eca0-4aa0-a9cb-17671c9ee2bb",
+          "a341801f-8ac4-49b5-8f65-1c6851d1cb20",
+          "ab00a225-817f-4340-8295-f95850c5a8f4",
+          "ae5dc89c-4d85-49bc-9685-861d65c61301",
+          "b4f365e5-b060-4dbc-9ccb-932f0f7aba4e",
+          "c1099448-705a-423f-bcac-1cc24ad24e2c",
+          "c1fdd2ca-bdc1-4ae8-a337-d95d99342cf9",
+          "c3e0a81a-3536-4488-8f8d-4402ab6fc1d1",
+          "c520d1bc-b1a0-457e-9653-e5f710359071",
+          "d0419771-6365-4fd9-83bd-d21475470257",
+          "d0bb4dda-17c7-48a0-87ea-2e9253162955",
+          "d6345541-4dec-4e1f-b30f-9b516ea950ac",
+          "d683f9af-d9ab-465c-bfb0-c136ccf8fc29",
+          "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
+          "e303aa6e-2c84-412a-bd05-3b963176bd6d",
+          "e5a16861-dc39-4383-b4de-954ac427e318",
+          "e82e3d12-3bf4-4e38-b6f2-3f30f875ffd2",
+          "ef01c8ce-4824-47cf-9d24-1bbfa28f5c42",
+          "f2470f2c-3fe2-4303-8355-606b514fb187",
+          "f37bb659-4d0e-4408-be7c-0636a97668be",
+          "f90ab3e0-c685-4084-b97a-eac103d6deff",
+          "fe0e601d-b71b-42d9-a50b-2cdb4e7a2925"
+        ],
+        "plane_area_mm2": 0.0,
+        "source_connected": true
+      }
+    ]
+  },
+  "ALL_after": {
+    "net": "ALL_RAILS_OK",
+    "source_pad": [
+      "U10",
+      "3"
+    ],
+    "source_pad_uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a",
+    "total_pads": 7,
+    "source_connected_pad_count": 7,
+    "source_connected_pads": [
+      [
+        "R122",
+        "1"
+      ],
+      [
+        "TP5",
+        "1"
+      ],
+      [
+        "U10",
+        "3"
+      ],
+      [
+        "U18",
+        "6"
+      ],
+      [
+        "U19",
+        "6"
+      ],
+      [
+        "U22",
+        "8"
+      ],
+      [
+        "U8",
+        "3"
+      ]
+    ],
+    "source_connected_pad_objects": [
+      {
+        "ref": "R122",
+        "pin": "1",
+        "uuid": "6ca40b65-e6e8-4ea4-9662-4b2d58467a59"
+      },
+      {
+        "ref": "TP5",
+        "pin": "1",
+        "uuid": "49282f97-bcf7-4fb1-ba36-9c6b139440a2"
+      },
+      {
+        "ref": "U10",
+        "pin": "3",
+        "uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a"
+      },
+      {
+        "ref": "U18",
+        "pin": "6",
+        "uuid": "4bb69c38-b23e-4714-abfe-5a0a29bc5927"
+      },
+      {
+        "ref": "U19",
+        "pin": "6",
+        "uuid": "46087e2e-8306-497a-8553-d23f24e9be97"
+      },
+      {
+        "ref": "U22",
+        "pin": "8",
+        "uuid": "968e9825-5540-4fae-8579-672b8e896675"
+      },
+      {
+        "ref": "U8",
+        "pin": "3",
+        "uuid": "24926c4e-b493-427d-b75f-ee8ef7d9a845"
+      }
+    ],
+    "disconnected_pads": [],
+    "disconnected_pad_objects": [],
+    "pass": true,
+    "source_connected_regions": [],
+    "source_connected_plane_area_mm2": 0.0,
+    "connected_component_count": 1,
+    "via_spans": [
+      {
+        "uuid": "39d8d852-07bf-4019-947e-caecf8234285",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "5a8a9e37-d593-4c13-962b-c721405c9c30",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "726d72c2-9138-4dd5-a535-3e0fb35bf180",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "8ca2ef11-bab6-4764-8fd7-9dfc3560d4b0",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "92b54797-756b-457f-930b-84cc52c46d23",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "d05af5dc-a556-44b0-b3b0-81825847302c",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      },
+      {
+        "uuid": "dfe22f66-ccfc-4da6-97e2-ada4d63254ae",
+        "top": "F.Cu",
+        "bottom": "B.Cu",
+        "copper_layers": [
+          "F.Cu",
+          "B.Cu",
+          "In1.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In5.Cu",
+          "In6.Cu"
+        ]
+      }
+    ],
+    "edge_counts": {
+      "native_same_net_object_pairs": 98,
+      "positive_conductor_contact_pairs": 98
+    },
+    "native_net_assignments_unchanged": true,
+    "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
+    "contact_thresholds_mm2": {
+      "conductor": 1e-08,
+      "plane": 1e-05
+    },
+    "scope": "Saved-fill topological DC connectivity only. No refill, IR/current capacity/noise/reference-plane guarantee. Repeated pad numbers remain separate UUID objects.",
+    "groups": [
+      {
+        "pads": [
+          [
+            "R122",
+            "1"
+          ],
+          [
+            "TP5",
+            "1"
+          ],
+          [
+            "U10",
+            "3"
+          ],
+          [
+            "U18",
+            "6"
+          ],
+          [
+            "U19",
+            "6"
+          ],
+          [
+            "U22",
+            "8"
+          ],
+          [
+            "U8",
+            "3"
+          ]
+        ],
+        "pad_objects": [
+          {
+            "ref": "R122",
+            "pin": "1",
+            "uuid": "6ca40b65-e6e8-4ea4-9662-4b2d58467a59"
+          },
+          {
+            "ref": "TP5",
+            "pin": "1",
+            "uuid": "49282f97-bcf7-4fb1-ba36-9c6b139440a2"
+          },
+          {
+            "ref": "U10",
+            "pin": "3",
+            "uuid": "8c857c0d-07f7-4332-85be-6eef3ec3083a"
+          },
+          {
+            "ref": "U18",
+            "pin": "6",
+            "uuid": "4bb69c38-b23e-4714-abfe-5a0a29bc5927"
+          },
+          {
+            "ref": "U19",
+            "pin": "6",
+            "uuid": "46087e2e-8306-497a-8553-d23f24e9be97"
+          },
+          {
+            "ref": "U22",
+            "pin": "8",
+            "uuid": "968e9825-5540-4fae-8579-672b8e896675"
+          },
+          {
+            "ref": "U8",
+            "pin": "3",
+            "uuid": "24926c4e-b493-427d-b75f-ee8ef7d9a845"
+          }
+        ],
+        "regions": [],
+        "objects": [
+          "03a107ef-0761-462a-b526-92058b54e54d",
+          "04eec98b-f090-412e-a58b-597e2da910e7",
+          "06444251-721e-4565-8c29-4b0beb423ce1",
+          "0759182e-cc10-4cf8-bb3c-2947832f1284",
+          "09d8fdfa-fe9e-4b99-8794-d90082617453",
+          "0b832577-1c70-4dc1-89ce-459cb44640bb",
+          "0fc4d67c-3f74-49b8-864b-aa1c3ee45778",
+          "16bc98c9-c426-4879-b03a-56b09621c704",
+          "1a4f67d3-1e4c-456e-9c67-33957a89acef",
+          "1a5ee501-c281-47bd-9f02-649eda4b1b1e",
+          "1b6c826d-60b2-4245-bac3-1c3c0fc4db01",
+          "1d17c461-a025-48a8-8281-6a33e35d27db",
+          "1e8ecc39-3337-4055-a47c-aebff89be703",
+          "213ec9a5-b653-4d55-a65a-e3666e50182e",
+          "25d70061-7673-4651-b855-2a553c956505",
+          "2829593e-eee8-4301-b635-19b4d7284a10",
+          "29c7d824-1283-42b5-b8bf-255020c68cca",
+          "2a737ba8-c6e9-46f2-8b6b-eb1a9b49a0d8",
+          "3418de67-1d8e-4883-977e-c57ba8f36654",
+          "3789e8cc-03b9-4478-97fd-ff6363ba3cdd",
+          "39a36653-8552-4e88-9bd5-93c321a56bdd",
+          "39d8d852-07bf-4019-947e-caecf8234285",
+          "3aa5e397-0475-43fb-8db7-3cd05ab9c5f5",
+          "3b900c4c-61fa-47bb-907c-09adaa709eda",
+          "42b4d17f-815f-4cf6-bfb8-5b2e361654d1",
+          "477a77f1-a0c8-414d-9523-e9d3ac5b658d",
+          "4b7d6650-baa5-4b16-b10a-073e7eb68925",
+          "4dcfc733-644c-48ad-983f-8d086c3bf5ba",
+          "52ef8b93-a66e-4177-b6ea-aa3920132de3",
+          "59370bfa-27ff-411b-9f31-63fd6e6bc569",
+          "5a054047-06f0-40f7-ae87-c6ffb4501d58",
+          "5a8a9e37-d593-4c13-962b-c721405c9c30",
+          "5aabe178-2c0f-4e2b-a853-91163ace665a",
+          "5d7ff43f-0a2b-4fd8-b5ff-153de330f89b",
+          "5f4ba6f5-8ce4-4d6c-90f5-f19fda2853a6",
+          "601698e1-7eec-43c7-8044-b4eb81aba6a8",
+          "625defdf-b142-4ab9-bc4b-0aa271c557aa",
+          "6895a249-0aa0-4985-9f76-65d0ac787478",
+          "6bcd5b43-c1be-4d40-9027-25faa514ee78",
+          "701a9719-4d82-4690-b17c-bc5d0883c493",
+          "70260a74-6e37-40f3-ab2d-e276ee6be764",
+          "726d72c2-9138-4dd5-a535-3e0fb35bf180",
+          "78eb00f3-90ab-413c-b19d-a2babe99fbda",
+          "7aa24eaf-42a9-4612-ad9c-f21ce8075e14",
+          "80b36a4c-c605-4a87-aae7-cd3367f76a17",
+          "81488913-6949-4eea-a28d-01ffb1eca5a5",
+          "81a0f28d-7e6e-4839-9234-5ef6842975c5",
+          "8aee37dc-1388-406b-ad64-b4e497a72116",
+          "8ca2ef11-bab6-4764-8fd7-9dfc3560d4b0",
+          "92b54797-756b-457f-930b-84cc52c46d23",
+          "9a4f145e-9ced-45b0-b5f8-e31d120dd12b",
+          "9b0805d5-4853-43bc-9169-fd21e35f6901",
+          "a1819983-eca0-4aa0-a9cb-17671c9ee2bb",
+          "a341801f-8ac4-49b5-8f65-1c6851d1cb20",
+          "ab00a225-817f-4340-8295-f95850c5a8f4",
+          "ae5dc89c-4d85-49bc-9685-861d65c61301",
+          "b4f365e5-b060-4dbc-9ccb-932f0f7aba4e",
+          "c1099448-705a-423f-bcac-1cc24ad24e2c",
+          "c1fdd2ca-bdc1-4ae8-a337-d95d99342cf9",
+          "c3e0a81a-3536-4488-8f8d-4402ab6fc1d1",
+          "c520d1bc-b1a0-457e-9653-e5f710359071",
+          "d0419771-6365-4fd9-83bd-d21475470257",
+          "d05af5dc-a556-44b0-b3b0-81825847302c",
+          "d0bb4dda-17c7-48a0-87ea-2e9253162955",
+          "d6345541-4dec-4e1f-b30f-9b516ea950ac",
+          "d683f9af-d9ab-465c-bfb0-c136ccf8fc29",
+          "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
+          "dfe22f66-ccfc-4da6-97e2-ada4d63254ae",
+          "e303aa6e-2c84-412a-bd05-3b963176bd6d",
+          "e5a16861-dc39-4383-b4de-954ac427e318",
+          "e82e3d12-3bf4-4e38-b6f2-3f30f875ffd2",
+          "ef01c8ce-4824-47cf-9d24-1bbfa28f5c42",
+          "f2470f2c-3fe2-4303-8355-606b514fb187",
+          "f37bb659-4d0e-4408-be7c-0636a97668be",
+          "f90ab3e0-c685-4084-b97a-eac103d6deff",
+          "fe0e601d-b71b-42d9-a50b-2cdb4e7a2925"
+        ],
+        "plane_area_mm2": 0.0,
+        "source_connected": true
+      }
+    ]
+  },
+  "full_audit_path": "candidate.audit.json",
+  "geometry_effect": "C114 moves0.15 mm south on existing F side. U18 supply trunk .18 mm is unchanged; cap-to-IOvia .18 lead shortens. Ground via unchanged with same .15 width and near-identical length; only explicit45 geometry replaces arbitrary-angle lead. One ALL signal through-via and2tracks closes existing groups; PERST .1\u2192.125 local bypass retains connected control."
+}

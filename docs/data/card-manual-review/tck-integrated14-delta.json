@@ -1,0 +1,71 @@
+{
+  "source_sha256": "29610c8e8105de7c525b5a9bd15d4a0caf8f743b0be9f7541b461830890e013c",
+  "candidate_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-tck-terminal17\\delta.json",
+  "integrated_delta_sha256": "18968cb1ca371dc20a324f0641d400401e634096ce126c8d342c2d2181759496",
+  "delta": {
+    "source": "build\\card-eight-manual-serdes-terminal17\\candidate.kicad_pcb",
+    "source_sha256": "49d6c6e31a70d9fa4772842311345d2a63594be01c22329471049eeba3b1aae4",
+    "candidate": "build\\card-eight-manual-tck-terminal17\\candidate.kicad_pcb",
+    "candidate_sha256": "24acc0492c31220561c6ae304a3962e188cfc2c149b41ba4f667d8823bef3bc1",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "416d54ad-e4bc-4b95-bbc3-5c633cf79f6c",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          111775000,
+          102874999,
+          111775000,
+          103525000
+        ]
+      },
+      {
+        "uuid": "7bd4acf1-b023-4540-8187-2208f549b097",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          111775000,
+          102874999,
+          112225000,
+          102425000
+        ]
+      },
+      {
+        "uuid": "e0a209b1-54d5-4a01-9d00-282e9ce9d76e",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          112225000,
+          102425000,
+          112575000,
+          102400000
+        ]
+      },
+      {
+        "uuid": "c5741df1-1c70-4374-ba2f-b6ed4e9221db",
+        "key": [
+          "track",
+          "JTAG_TCK",
+          8,
+          100000,
+          112575000,
+          102400000,
+          112800000,
+          102625000
+        ]
+      }
+    ],
+    "added": [],
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  }
+}

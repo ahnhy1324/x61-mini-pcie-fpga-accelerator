@@ -1,0 +1,237 @@
+{
+  "source_sha256": "712a4b9e38f4e9faf8e387feb10e3e323b0aaeb563afb2d89da727574d4a5bb1",
+  "candidate_sha256": "ccd0878d6fe27c08124f1baea0ecc89f78f7e0e72fbaa833055b4c08c9836344",
+  "method": "Root drawn In4 elbow:0.18 mm entry/vertical, preserving0.125 mm diagonal neck beside USB_JTAG_SELECT via127.11,89.75. Retire unused SELECTED via123.725,85.45 and its long branch; original overlapping diagonal is replaced together with the active elbow, not blindly pruned. Saved8layer contact proof shows the retired via contacted only this In4 branch, no pad or positive same-net fill. No new vias, route search, placement or zone-intent change. Full final PDN remains required.",
+  "paths": [
+    {
+      "net": "SELECTED_3V3",
+      "layer": "In4.Cu",
+      "width": 0.18,
+      "points": [
+        [
+          126.449999,
+          88.9
+        ],
+        [
+          126.25,
+          89.1
+        ],
+        [
+          126.25,
+          89.45
+        ]
+      ],
+      "conflicts": []
+    },
+    {
+      "net": "SELECTED_3V3",
+      "layer": "In4.Cu",
+      "width": 0.125,
+      "points": [
+        [
+          126.25,
+          89.45
+        ],
+        [
+          126.981818,
+          90.181818
+        ]
+      ],
+      "conflicts": []
+    }
+  ],
+  "retired_via_contact_proof": {
+    "source_sha256": "712a4b9e38f4e9faf8e387feb10e3e323b0aaeb563afb2d89da727574d4a5bb1",
+    "via_uuid": "99d600e4-4e53-461c-b5fb-8ee3984a6aef",
+    "layers": [
+      {
+        "layer": "F.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In1.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In2.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In3.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In4.Cu",
+        "contacts": [
+          {
+            "uuid": "1bb57370-bb78-4a85-8f75-1b25cacfd472",
+            "key": [
+              "track",
+              "SELECTED_3V3",
+              10,
+              125000,
+              123725000,
+              85450000,
+              126150000,
+              87875000
+            ]
+          }
+        ],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In5.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "In6.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      },
+      {
+        "layer": "B.Cu",
+        "contacts": [],
+        "same_net_fill": []
+      }
+    ]
+  },
+  "removed": [
+    {
+      "uuid": "99d600e4-4e53-461c-b5fb-8ee3984a6aef",
+      "key": [
+        "via",
+        "SELECTED_3V3",
+        123725000,
+        85450000,
+        400000,
+        200000,
+        0,
+        2
+      ]
+    },
+    {
+      "uuid": "1bb57370-bb78-4a85-8f75-1b25cacfd472",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        123725000,
+        85450000,
+        126150000,
+        87875000
+      ]
+    },
+    {
+      "uuid": "a6801ccd-8c37-4eb7-aecf-cb457950f767",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        126150000,
+        87875000,
+        126150000,
+        89350000
+      ]
+    },
+    {
+      "uuid": "73721545-b0bd-4c0d-a22e-9b034e7747f5",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        126150000,
+        89350000,
+        127850000,
+        91049999
+      ]
+    },
+    {
+      "uuid": "a14848fa-5210-4e56-bc70-0afe860c1459",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        180000,
+        126300000,
+        89050000,
+        126449999,
+        88900000
+      ]
+    },
+    {
+      "uuid": "ae704f07-af76-4e16-ad47-eb66828978d5",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        126300000,
+        89050000,
+        126300000,
+        89500000
+      ]
+    },
+    {
+      "uuid": "cffcae73-6011-4be0-8f37-b4124e775bee",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        126300000,
+        89500000,
+        126981818,
+        90181818
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "fe70ee53-d44b-426a-8a47-7167c1195ab1",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        180000,
+        126250000,
+        89100000,
+        126449999,
+        88900000
+      ]
+    },
+    {
+      "uuid": "d2cd7f09-3d75-460b-961a-e0df70fb56c0",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        180000,
+        126250000,
+        89100000,
+        126250000,
+        89450000
+      ]
+    },
+    {
+      "uuid": "c3384bcb-89be-477f-99c0-7c4f9880527b",
+      "key": [
+        "track",
+        "SELECTED_3V3",
+        10,
+        125000,
+        126250000,
+        89450000,
+        126981818,
+        90181818
+      ]
+    }
+  ]
+}
