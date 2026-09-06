@@ -1,6 +1,8 @@
 # 통합 공급 경로와 입력 감시 여유
 
-2026-09-06. **현재 R114=60.4kΩ는 최저 슬롯 전압과 기존 전력 프로파일에서 불필요한 INPUT_OK 해제를 일으킬 수 있으므로 제작 승인 차단 항목이다.** SOURCE와 VIN을 합친 새 배선에서도 이 문제는 사라지지 않았다. 57.6kΩ는 AUX dropout 이전의 감시 여유를 더 남기는 후보이고, 56.2kΩ는 loaded 복귀 여유를 더 확보하는 후보다. 두 값과 TPS2117 대안은 **미적용**이다.
+**이 문서는 변경 전60.4kΩ/CORE0.90A의 고정 입력을 분석한 이력이다.** 이후 U33=TPS2117DRLR, R114=57.6kΩ와 CORE0.30A 기본 범위를 실제 회로도·BOM에 적용했다. 현행 결정과 검증 경계는 [입력 보호값과 기본 운전 범위](card-input-operating-envelope.md)를 따른다. 아래 ‘현재/후보/미적용’은 이력 계산 시점의 상태이며 후속 적용을 부정하는 말이 아니다.
+
+2026-09-06 분석 당시 R114=60.4kΩ는 최저 슬롯 전압과 기존 전력 프로파일에서 불필요한 INPUT_OK 해제를 일으키는 제작 차단 항목이었다. 아래 계산과 고정 원본은 재현성을 위해 유지한다.
 
 검토 원본은 `build/card-integrated-next/11-power-integrated.kicad_pcb`, SHA-256 **`2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b`**이며 Git 이력에서 재구성한 고정 복사본으로 계산했다. 부모 작업에서 보고한 상태는 1367 tracks / 368 vias / 223 미연결, DRC error 0 / dangling via 77이다. 이 문서는 해당 전기적 연결·제조 승인을 대신하는 DRC 보고서가 아니다. 원본 및 CAD/BOM을 변경하지 않았다.
 
@@ -124,6 +126,6 @@ $env:PYTHONPATH = 'build/routing-deps'
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/card_input_margin_20260906/reproduce.py
 ```
 
-실행기는 로컬 Git 커밋 `0bf6eee5c122453578084bdfa74805503b09c0d0`의 07e22d 입력과 저장소 의존 파일 해시를 확인하고 `build/card-input-margin-reproduced`에서 계산한다. 최신 배선 후보가 변경되어도 다른 PCB를 이 과거 계산에 대입하지 않는다. 원래 CRLF의 2c6270 입력을 정확히 재구성한 뒤 공유 저항망, 전체 부하 sweep, KCL·에너지·행렬 대칭·수렴·파일 해시 검사를 실행한다. CAD나 BOM을 변경하지 않으며 외부 다운로드도 하지 않는다.
+실행기는 로컬 Git 커밋 `0bf6eee5c122453578084bdfa74805503b09c0d0`에서 07e22d 입력과 당시 저장소 의존 코드 세 파일을 함께 복원하고 각각의 해시를 확인한다. 코드는 `build/card-input-margin-reproduced/scripts`에 격리하므로 최신 부품값 변경이 과거 계산에 섞이지 않는다. 원래 CRLF의 2c6270 입력을 정확히 재구성한 뒤 공유 저항망, 전체 부하 sweep, KCL·에너지·행렬 대칭·수렴·파일 해시 검사를 실행한다. NumPy·Shapely는 현재 환경의 `build/routing-deps`를 사용한다. CAD나 BOM을 변경하지 않으며 외부 다운로드도 하지 않는다.
 
 [재현 manifest](../scripts/card_input_margin_20260906/repro-manifest.json)에 환경과 의존 파일을 기록했다. 이 문서의 전압 결과는 위 고정 입력에만 해당한다. 새 후보의 관련 구리와 부품이 동등한지는 별도로 검사해야 한다.

@@ -28,14 +28,22 @@ PARTS = {
     'CL21A475KOCLRNC': dict(value='4.7u 16V X5R', manufacturer='Samsung Electro-Mechanics',
         height_max_mm=.95, tolerance=.10, temperature_max_c=85,
         source='https://product.samsungsem.com/mlcc/CL21A475KOCLRN.do'),
+    'GRM155R60J106ME05D': dict(value='10u 6.3V X5R', manufacturer='Murata',
+        height_max_mm=.70, tolerance=.20, temperature_max_c=85,
+        source='https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23'),
     'CL10A475KP8NNNC': dict(value='4.7u 10V X5R', manufacturer='Samsung Electro-Mechanics',
         height_max_mm=.90, tolerance=.10, temperature_max_c=85,
         source='https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do'),
+    'C0603X7S1A104K030BC': dict(value='100n 10V X7S', manufacturer='TDK',
+        height_max_mm=.33, tolerance=.10, temperature_max_c=125,
+        source='https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC'),
 }
 
 SELECTIONS = {
     **{ref: SAM0603 for ref in ('C7','C8','C9','C11','C12','C13','C16','C17','C18')},
     'C14':'C1608X7R1C105K080AC',
+    'C26':'GRM155R60J106ME05D', 'C27':'GRM155R60J106ME05D',
+    'C79':'C0603X7S1A104K030BC',
     'C90':'C1608X7R1A225K080AC', 'C91':'C1608X7R1A225K080AC',
     'C134':'C1608X7R1A225K080AC', 'C135':'C1608X7R1A225K080AC',
     'C94':'CL21A475KOCLRNC', 'C96':'CL10A475KP8NNNC',
@@ -43,7 +51,9 @@ SELECTIONS = {
 }
 
 FOOTPRINT_OVERRIDES = {
-    ref: 'Capacitor_SMD:C_0603_1608Metric' for ref in ('C134', 'C135')
+    **{ref: 'Capacitor_SMD:C_0603_1608Metric' for ref in ('C134', 'C135')},
+    **{ref: 'Capacitor_SMD:C_0402_1005Metric' for ref in ('C26', 'C27')},
+    'C79':'x61:C_0201_TDK_C0603',
 }
 
 # Ref, parallel-to, schematic X/Y, provisional PCB X/Y/rotation/side.

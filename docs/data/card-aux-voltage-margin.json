@@ -1,0 +1,178 @@
+{
+  "status": "ADOPTED_COMPONENT_VALUES_WITH_EXPLICIT_ROUTING_AND_ASSEMBLY_LIMITS",
+  "values": {
+    "R11": {
+      "value": "12.9k 0.1% 25ppm",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1292B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
+    },
+    "R12": {
+      "value": "3.92k 0.1% 25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0402BRD073K92L",
+      "component_height_max_mm": 0.35,
+      "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+    },
+    "R106": {
+      "value": "15k 0.1% 25ppm",
+      "manufacturer": "Vishay",
+      "mpn": "TNPW040215K0BEED",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R112": {
+      "value": "15k 0.1% 25ppm",
+      "manufacturer": "Vishay",
+      "mpn": "TNPW040215K0BEED",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R107": {
+      "value": "2.98k 0.1% 25ppm",
+      "manufacturer": "Cal-Chip Electronics",
+      "mpn": "RN04B2981CT10-25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+    },
+    "R113": {
+      "value": "2.98k 0.1% 25ppm",
+      "manufacturer": "Cal-Chip Electronics",
+      "mpn": "RN04B2981CT10-25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+    },
+    "C15": {
+      "value": "3.3n 50V C0G 2%",
+      "manufacturer": "Murata",
+      "mpn": "GRM1555C1H332GE01D",
+      "component_height_max_mm": 0.55,
+      "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+    }
+  },
+  "regulator": {
+    "nominal": 2.574489795918367,
+    "minimum_dc": 2.5383489343471672,
+    "maximum_dc": 2.6108774702566366,
+    "allowed_ripple_peak": 0.008
+  },
+  "monitor": {
+    "nominal_fall": 2.4134228187919464,
+    "minimum_fall": 2.3789710641234585,
+    "maximum_fall": 2.4481262528857797,
+    "maximum_release": 2.508714131979487
+  },
+  "ripple_peak_allocation_mV": 8,
+  "allowances_mV": {
+    "RAW_plus_local_copper_plus_bead_plus_adverse_GND_offset": 21.63480236768045,
+    "after_2p5mV_bead_plus_local_historical_allocation": 19.13480236768045,
+    "after_15mV_common_and_2p5mV_bead_plus_local": 4.13480236768045,
+    "positive_FPGA_GND_minus_supervisor_GND_before_fall_protection_is_lost": 3.97106412345849,
+    "upper_peak_before_2p625V_limit": 6.1225297433633585
+  },
+  "C15": {
+    "MPN": "GRM1555C1H332GE01D",
+    "nominal_F": 3.3e-09,
+    "initial_tolerance": 0.02,
+    "ideal_F_from_TI_equation": 3.0612244897959183e-09,
+    "nominal_Rbottom_Cff_us": 12.936000000000002,
+    "deviation_from_12us_percent": 7.800000000000007,
+    "RC_us_initial_R0p1pct_C2pct": [
+      12.664602720000001,
+      13.207914719999998
+    ],
+    "RC_us_screen_R0p25pct_C2pct_temperature0p6pct": [
+      12.568164840000001,
+      13.305516840000001
+    ],
+    "TI_does_not_specify_a_separate_acceptable_RC_tolerance": true,
+    "selected_rounded_value_requires_transient_validation": true
+  },
+  "divider_current_and_power": {
+    "three_divider_current_upper_A": 0.0004488133408930937,
+    "extra_AUX_current_bound_A": 0.0005,
+    "power_bound_W": 0.0013125,
+    "already_included_in_main_150mW_overhead": true
+  },
+  "input": {
+    "steady_state": {
+      "CORE_total_output_A": 0.3,
+      "IO_output_A": 0.1,
+      "AUX_total_output_A": 0.12,
+      "regulator_maximum_dc_V": {
+        "CORE": 1.1466609546146616,
+        "IO": 1.8738407954887217,
+        "AUX": 2.6108774702566366
+      },
+      "input_current_by_target_A": {
+        "U3.6": 0.1753482291717232,
+        "U4.6": 0.10161573979518708,
+        "U5.6": 0.16100968743168934,
+        "C11.1": 0.013250330714207685
+      },
+      "input_current_A": 0.4512239871128073,
+      "VIN_by_target_V": {
+        "U3.6": 2.829594482873035,
+        "U4.6": 2.8277650684594633,
+        "U5.6": 2.827409968323826,
+        "C11.1": 2.830118040736189
+      },
+      "hold_margin_mV": 85.97007983393334,
+      "loaded_release_margin_mV": 18.081358029422123,
+      "input_allocation_remaining_A": 0.24877601288719264,
+      "input_power_before_upstream_loss_W": 1.2762502164854226,
+      "maximum_dc_rail_output_power_W": 0.844687662364067,
+      "C11_minus_U5_V": 0.0027080724123629274,
+      "combined_transfer_ohm": [
+        [
+          0.2989732657966095,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ],
+        [
+          0.2940974976016468,
+          0.32076082953911295,
+          0.2929899361235456,
+          0.2940974976016468
+        ],
+        [
+          0.29298993612354435,
+          0.29298993612354557,
+          0.3140193820444661,
+          0.29298993612354435
+        ],
+        [
+          0.29598744800063387,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ]
+      ],
+      "solver_residual_V": 7.549516567451064e-15,
+      "iterations": 10
+    },
+    "AUX_pre_dropout_screen": {
+      "assumed_HS_FET_Ron_Ohm": 0.1,
+      "L3_85C_DCR_screen_Ohm": 0.050218,
+      "AUX_current_including_divider_bound_A": 0.1205,
+      "required_U5_VIN_V": 2.636978739256637,
+      "C11_to_U5_drop_bound_at_total_input_0p7A_V": 0.014720612144645238,
+      "remaining_margin_after_local_5mV_V": 0.007440689496474029,
+      "steady_state_U5_margin_V": 0.190431229067189,
+      "comparison_if_arbitrary_fixed_200mV_drop_were_required_V": 0.008532498067189198,
+      "TI_dropout_equation": "VIN_min = VOUT + IOUT*(R_HS + R_L); no fixed 200mV maximum specified",
+      "TI_does_not_specify_HS_FET_maximum_Ron": true
+    }
+  },
+  "scope": [
+    "Independent resistor initial0.1% plus25ppm/K*60K; comparator and bias extremes included.",
+    "2.5mV is an old lumped allocation, not the measured existing post-bead copper drop.",
+    "For final routing, subtract actual RAW shared drop, actual local copper, bead hot DCR and GND/noise from the21.6348mV total; do not subtract the lumped2.5mV again.",
+    "Absolute GND difference also moves the FPGA-relative falling threshold; the3.9711mV figure is a maximum remaining allowance, not a proven GND offset.",
+    "No guarantee is made about unbounded resistor soldering drift, long-term aging, rail overshoot, abrupt shorts or arbitrary FPGA software load.",
+    "Stock0402 models are package illustrations; selected manufacturer maximum body heights are procurement limits."
+  ],
+  "procurement_update": "2026-09-06 R11 same-value/spec KOA adoption; numeric limits unchanged; see card-procurement-r11-r114.json"
+}

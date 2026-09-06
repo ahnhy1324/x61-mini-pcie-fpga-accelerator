@@ -40,9 +40,10 @@ def length(points):
 
 
 def prepare(board):
+    traversal=p.ToMM(board.GetDesignSettings().GetBoardThickness())
     report = {'geometry': 'USB2 90 ohm target, outer width .143 / edge gap .150 mm',
               'fixed_placements': FIXED_PLACEMENTS, 'paths': [], 'vias': [],
-              'connector_stub_definition': 'PCB contact-pad center to branch point, including nominal 1.0 mm through-via traversal; connector internal contact length excluded'}
+              'connector_stub_definition': f'PCB contact-pad center to branch point, including nominal {traversal:.6f} mm through-via traversal; connector internal contact length excluded'}
     fps={f.GetReference():f for f in board.GetFootprints()}
     def pad(ref,num):
         return next(a for a in fps[ref].Pads() if a.GetNumber()==str(num))
@@ -101,11 +102,11 @@ def prepare(board):
     bridge=math.dist(padxy('R44',1),padxy('R44',2))
     pair={}
     for ori,dp,dm in [('A','A6','A7'),('B','B6','B7')]:
-        lp=dp_branch[dp]+1.0+dp_common+through['USB_DP_PORT']+post['USB_DP_PORT']+bridge+downstream['USB_DP']
-        lm=dm_branch[dm]+1.0+dm_common+through['USB_DM_PORT']+post['USB_DM_PORT']+bridge+downstream['USB_DM']
+        lp=dp_branch[dp]+traversal+dp_common+through['USB_DP_PORT']+post['USB_DP_PORT']+bridge+downstream['USB_DP']
+        lm=dm_branch[dm]+traversal+dm_common+through['USB_DM_PORT']+post['USB_DM_PORT']+bridge+downstream['USB_DM']
         pair[ori]={'DP_pad':dp,'DM_pad':dm,'DP_mm':lp,'DM_mm':lm,'skew_mm':abs(lp-lm),'vias_each_active_path':1}
     report['active_orientation_paths']=pair
-    report['inactive_contact_stubs_mm']={'DP':dp_branch,'DM':{k:v+1.0 for k,v in dm_branch.items()}}
+    report['inactive_contact_stubs_mm']={'DP':dp_branch,'DM':{k:v+traversal for k,v in dm_branch.items()}}
     if any(v['skew_mm']>.127 for v in pair.values()):raise ValueError(('USB insertion-path skew exceeds .127 mm',pair))
     # 12 MHz oscillator loop: separate from the USB differential channel.
     route('USB_XI',[padxy('Y1',1),(109.65,82.05),(112.25,82.05),padxy('U11',1)],width=.15,label='12 MHz XI')
@@ -129,7 +130,9 @@ def verify(board):
     """
     fps={f.GetReference():f for f in board.GetFootprints()}
     thickness=p.ToMM(board.GetDesignSettings().GetBoardThickness())
-    if abs(thickness-1.0)>.001:raise ValueError('USB via delay model requires the reviewed 1.0 mm stackup')
+    from card_stack_profiles import card_profile
+    profile=card_profile(board)
+    if not .9<=thickness<=1.1:raise ValueError('USB nominal through-via path is outside the card thickness envelope')
     def xy(q):return (round(p.ToMM(q.x),6),round(p.ToMM(q.y),6))
     def pad(ref,n):return next(a for a in fps[ref].Pads() if a.GetNumber()==str(n))
     def pn(ref,n):
@@ -140,8 +143,10 @@ def verify(board):
         net=t.GetNetname()
         if net not in allowed:continue
         if isinstance(t,p.PCB_VIA):
+            assert t.GetViaType()==p.VIATYPE_THROUGH and t.TopLayer()==p.F_Cu and t.BottomLayer()==p.B_Cu,'USB path requires the reviewed F/B through-via span'
             q=xy(t.GetPosition());a=(net,*q,p.F_Cu);z=(net,*q,p.B_Cu);vias.append((a,z));nodes|={a,z}
         else:
+            assert t.GetLayer() in (p.F_Cu,p.B_Cu),'USB active path moved to an unreviewed inner layer'
             a=(net,*xy(t.GetStart()),t.GetLayer());z=(net,*xy(t.GetEnd()),t.GetLayer());segments.append((a,z));nodes|={a,z}
     for ref,numbers in [('J3',['A6','B6','A7','B7']),('D4',[1,2,9,10]),('R44',[1,2]),('R45',[1,2]),('U11',[6,7])]:
         for n in numbers:nodes.add(pn(ref,n))
@@ -176,7 +181,9 @@ def verify(board):
         raise ValueError(f'USB copper path is disconnected: {a} -> {z}')
     result={'method':'Independent graph from loaded PCB tracks/vias and pad coordinates',
             'measurement':'Pad-center copper centerline, nominal via traversal and zero-ohm component span; no connector internal lengths',
-            'board_thickness_mm':thickness,'orientations':{},'inactive_stubs_mm':{}}
+            'board_thickness_mm':thickness,'stack_profile':profile.name,
+            'via_model_scope':'Nominal geometric board-thickness traversal, equal one through-via per active DP/DM path; not a propagation-delay or impedance qualification.',
+            'orientations':{},'inactive_stubs_mm':{}}
     for ori,positive,negative in [('A','A6','A7'),('B','B6','B7')]:
         lp,vp=shortest(pn('J3',positive),pn('U11',7));lm,vm=shortest(pn('J3',negative),pn('U11',6))
         result['orientations'][ori]={'DP_mm':lp,'DM_mm':lm,'skew_mm':abs(lp-lm),'DP_vias':vp,'DM_vias':vm}

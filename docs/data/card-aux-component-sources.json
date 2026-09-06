@@ -1,0 +1,36 @@
+{
+  "retrieved": "2026-09-06",
+  "sources": [
+    {
+      "path": "vishay-tnpw.pdf",
+      "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "sha256": "d1ea9e15d83eaeb9f20fde2cf7be79c8e3a8cc2d4e825e648dd9eb126a65a842",
+      "bytes": 363615
+    },
+    {
+      "path": "yageo-rt.pdf",
+      "url": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "sha256": "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1",
+      "bytes": 547014
+    },
+    {
+      "path": "calchip-rn.pdf",
+      "url": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf",
+      "sha256": "7cb38e1e72a26e0f8db9afab0af8582d5a920620f262f2d0e86470a05e764f8e",
+      "bytes": 699593
+    },
+    {
+      "path": "murata-c15.pdf",
+      "url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD",
+      "sha256": "b82995ec450528fd0a258863481a3264a95a7446881b833802c057e54f489e89",
+      "bytes": 1951039
+    }
+  ],
+  "selection_details": "docs/card-aux-voltage-margin.md",
+  "sources_note": "Cached exact manufacturer PDFs; heights use drawing maxima, distributor existence checked separately.",
+  "calculation_scripts_sha256": {
+    "scripts\\card_power_design.py": "cf0db6b7319ef2ed3f54cf8c4a875494f1687d908040bc130c6d066e30e78f46",
+    "scripts\\calculate_card_aux_margin.py": "f819b6f6d97ff70bbf1cca937abc6a30e9a8eb117c5b11c85fca0c11077c4e5d",
+    "scripts\\calculate_card_operating_envelope.py": "1c7abdd4e297e36e501546e48d2928fb37760ee0d147a28303ab6399b1688cd9"
+  }
+}

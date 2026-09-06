@@ -39,6 +39,8 @@ LED에는 제조사 권장 치수의 local footprint `x61:LED_Kingbright_APT1608
 | TP12–19 | USB VBUS·AUX·CC·PWREN·ARM·SELECT·OE | 상세 핀 대응은 USB 문서 참조 |
 | TP30–34 | USB main 허용·fault·3.3V·선택 입력·슬롯 선택 | source 회로 측정 |
 
+최종 실크에서 **VB5 화살표는 TP12 / USB_VBUS_5V**, **3V3 화살표는 TP13 / USB_AUX3V3**를 가리킨다. TP13의 이전 실크 별칭 `U33`을 `3V3`로 명확히 했으며, 부품 번호 **U33(TPS2117)**은 그대로다. [프로브 매핑 데이터](data/card-probe-legends.json)는 해당 TP·net·실크 drawing UUID를 연결한다. 조립 지도는 입력 PCB에 실제 저장된 글자를 표시하므로 이전 PCB의 TP13은 `U33`, 최종 실크를 반영한 PCB는 `3V3`로 검색·확인한다.
+
 일곱 FPGA 전원 측정점에는 비드 뒤 SERDES·RX·TX·AUX 부하점이 포함된다. raw regulator 출력 한 곳만 측정해서 필터 뒤 전압까지 정상이라고 판정하지 않는다. 노트북 장착 상태에서 probe와 케이블을 사용할 공간이 있다고 가정하지 않는다.
 
 ## 카드 내 USB-C와 JTAG

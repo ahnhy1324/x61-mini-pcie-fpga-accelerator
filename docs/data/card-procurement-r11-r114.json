@@ -1,0 +1,606 @@
+{
+  "status": "ADOPTED_SCH_BOM_GENERATOR_PENDING_ROUTED_PCB_METADATA_SYNC",
+  "date": "2026-09-06",
+  "components": {
+    "R11": {
+      "value": "12.9k 0.1% 25ppm",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1292B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
+    },
+    "R114": {
+      "value": "57.6k 0.1% 25ppm",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0402BRD0757K6L",
+      "component_height_max_mm": 0.35,
+      "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+    }
+  },
+  "applied": {
+    "status": "REF_SCOPED_SCH_BOM_UPDATE_NO_PCB_WRITE",
+    "source_before_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+    "pin_net_partitions_unchanged": true,
+    "net_count": 421,
+    "changed_files": [
+      "power.kicad_sch",
+      "power_sense_analog.kicad_sch",
+      "a2-connectivity.json",
+      "bom-a2.csv"
+    ],
+    "components": {
+      "R11": {
+        "value": {
+          "old": "12.9k 0.1% 25ppm",
+          "new": "12.9k 0.1% 25ppm"
+        },
+        "manufacturer": {
+          "old": "Vishay",
+          "new": "KOA Speer"
+        },
+        "mpn": {
+          "old": "TNPW040212K9BEED",
+          "new": "RN73R1ETTP1292B25"
+        },
+        "component_height_max_mm": {
+          "old": 0.4,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+          "new": "https://www.koaspeer.com/pdfs/RN73R.pdf"
+        }
+      },
+      "R114": {
+        "value": {
+          "old": "57.6k 0.1% 25ppm",
+          "new": "57.6k 0.1% 25ppm"
+        },
+        "manufacturer": {
+          "old": "Panasonic",
+          "new": "YAGEO"
+        },
+        "mpn": {
+          "old": "ERA2AEB5762X",
+          "new": "RT0402BRD0757K6L"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.35
+        },
+        "datasheet": {
+          "old": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2AEB5762X",
+          "new": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+        }
+      }
+    },
+    "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+    "protected_file_count": 16
+  },
+  "verification": {
+    "all_numerical_design_limits_and_envelope_unchanged": true,
+    "canonical": {
+      "source_files_sha256": {
+        "a2-connectivity.json": "84c1df0059a0c3f5e297385622c36996deeaf5fd45584cc7f23ef972f8ad884b",
+        "bom-a2.csv": "3f7528588c5f648a501c52b3e79af75e494db48d3afa40478a6b02b3a797ece5",
+        "configuration.kicad_sch": "da45a0b95e631dcce6f4c8ccff9e9be5babbebd9ebd920fce2b2e7b9fd33a47d",
+        "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
+        "decoupling.kicad_sch": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
+        "filters.kicad_sch": "9485b799a9a59c3e0d29e806011abf6592f8353cd47e278ba66acd16f43ed6f1",
+        "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+        "power.kicad_sch": "63f96f3e6742542b6f7ccd97aedf09d9a7fc9d7b82394c7fa8936718e9e2f7fe",
+        "power_kelvin.kicad_sch": "814cd381e16649e9dcfe72b6e87157ec0a08195fec90df9ecba1a1e2cbd1b357",
+        "power_sense_analog.kicad_sch": "88278c619de850e9d011f50fb02f1af300d90e5188cd80a7306c8181c70fcdcb",
+        "power_sense_main.kicad_sch": "fe3ea7a4eeb9f6549d9021fbda40d94f9aee255415337d049c329d6512004c7f",
+        "power_sequence.kicad_sch": "518903842e1518e989ed50845b4aa3b48fb06433425a90a2b697dcd6f17856c9",
+        "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+        "unused_io.kicad_sch": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+        "unused_io_2.kicad_sch": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+        "usb_bridge.kicad_sch": "807d046dfefc8f4c651297084016a209b047e652bb7035a6cfa64cf9af29a62c",
+        "usb_jtag.kicad_sch": "d6bc533cf3aa4cd6a832152494aa3fe103a97b6ac4facc0d7ac1814aca403aa2",
+        "usb_port.kicad_sch": "55444814e3119c64eba0ca2ddd6a9740463d8093d5372ec2b2a94f4fecc1235b",
+        "x61_accel.kicad_sch": "407d7742880e71babf24f374d73524431896cde31918e887923ea4e9504b0cd4"
+      },
+      "pcb_references": 307,
+      "bom_rows": 299,
+      "explicit_mpn_count": 48,
+      "bom_rows_without_explicit_mpn": [
+        "J1",
+        "U1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "R1",
+        "R2",
+        "R3",
+        "U7",
+        "R4",
+        "R5",
+        "C5",
+        "U4",
+        "L1",
+        "R6",
+        "C6",
+        "R8",
+        "U3",
+        "L2",
+        "C10",
+        "U5",
+        "L3",
+        "U2",
+        "R13",
+        "C19",
+        "C20",
+        "U8",
+        "R14",
+        "C21",
+        "R15",
+        "U6",
+        "J2",
+        "C22",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "FB1",
+        "C23",
+        "FB2",
+        "C24",
+        "FB3",
+        "C25",
+        "FB4",
+        "FB5",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72",
+        "C73",
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78",
+        "C80",
+        "C81",
+        "C82",
+        "C83",
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "TP7",
+        "TP8",
+        "TP9",
+        "TP10",
+        "TP11",
+        "U10",
+        "C84",
+        "U9",
+        "C85",
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "U30",
+        "U31",
+        "U32",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R134",
+        "R135",
+        "R136",
+        "R137",
+        "C130",
+        "C131",
+        "C136",
+        "L4",
+        "TP30",
+        "TP31",
+        "TP32",
+        "TP33",
+        "TP34",
+        "J3",
+        "U12",
+        "U13",
+        "U40",
+        "D4",
+        "D5",
+        "R40",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "C92",
+        "C93",
+        "U11",
+        "U14",
+        "Y1",
+        "U41",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "C95",
+        "C97",
+        "C98",
+        "C99",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C105",
+        "C106",
+        "C107",
+        "C108",
+        "C109",
+        "FB20",
+        "FB21",
+        "U15",
+        "U16",
+        "U17",
+        "U18",
+        "U19",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R62",
+        "C110",
+        "C111",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "TP12",
+        "TP13",
+        "TP14",
+        "TP15",
+        "TP16",
+        "TP17",
+        "TP18",
+        "TP19",
+        "R100",
+        "C140",
+        "R102",
+        "C141",
+        "R104",
+        "C142",
+        "C143",
+        "U20",
+        "C148",
+        "R108",
+        "C144",
+        "R110",
+        "C145",
+        "C146",
+        "R115",
+        "U21",
+        "C149",
+        "U22",
+        "C150",
+        "R116",
+        "TP35",
+        "R117",
+        "TP36",
+        "R118",
+        "TP37",
+        "R119",
+        "TP38",
+        "R120",
+        "R121",
+        "R122",
+        "C151"
+      ],
+      "json_bom_schematic_agree": true
+    },
+    "source_after_sha256": {
+      "scripts/card_power_design.py": "8b7b9964213167aec7d6a27dfe3de5a92131aa484f4dedc10da86fbd560e84ef",
+      "scripts/calculate_card_operating_envelope.py": "74b957cc20886666101a8caf897cf9a35d80e425f03ebe9107bd33ae09819bea",
+      "hardware/x61_accel/power.kicad_sch": "63f96f3e6742542b6f7ccd97aedf09d9a7fc9d7b82394c7fa8936718e9e2f7fe",
+      "hardware/x61_accel/power_sense_analog.kicad_sch": "88278c619de850e9d011f50fb02f1af300d90e5188cd80a7306c8181c70fcdcb",
+      "hardware/x61_accel/a2-connectivity.json": "84c1df0059a0c3f5e297385622c36996deeaf5fd45584cc7f23ef972f8ad884b",
+      "hardware/x61_accel/bom-a2.csv": "3f7528588c5f648a501c52b3e79af75e494db48d3afa40478a6b02b3a797ece5"
+    }
+  },
+  "height_audit": {
+    "source": "build/card-completion-eight-general-prep/candidate.kicad_pcb",
+    "source_sha256": "52ba9f85c4e117d83c8f7efad1312682d537bf0ee8c98c081c9c380840215ded",
+    "rows": [
+      {
+        "ref": "R11",
+        "side": "F",
+        "xy_mm": [
+          121.95,
+          83.05
+        ],
+        "angle_deg": 90.0,
+        "proposed_mpn": "RN73R1ETTP1292B25",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.1,
+          0.55,
+          0.4
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "C15",
+          "gap_mm": 0.5899999999999892
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R114",
+        "side": "B",
+        "xy_mm": [
+          125.15,
+          100.8
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RT0402BRD0757K6L",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.1,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R59",
+          "gap_mm": 0.3299999999999841
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ],
+    "stock_step": {
+      "path": "C:\\Program Files\\KiCad\\9.0\\share\\kicad\\3dmodels\\Resistor_SMD.3dshapes\\R_0402_1005Metric.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "vertex_extent": {
+        "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+        "declares_mm": true,
+        "xyz_ranges": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            -0.25,
+            0.25
+          ],
+          [
+            -0.0,
+            0.35
+          ]
+        ]
+      }
+    },
+    "status": "PASS maximum body inside same existing courtyard and MiniCard component height envelope",
+    "model_actions": {
+      "R11": "Keep generic stock scale1:1.00x.50x.35mm matches KOA nominal; .40mm max in metadata.",
+      "R114": "Keep generic .35mm height as conservative YAGEO max package envelope, not nominal .30mm or exact vendor STEP."
+    },
+    "limits": "Component-body and courtyard check only; solder stand-off, motherboard/socket hardware and assembly tilt are not included. Existing 3D stock models are generic package models, not exact vendor STEP.",
+    "source_bytes_unchanged": true
+  },
+  "native_erc": {
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-09-06T16:24:49+0900",
+    "kicad_version": "9.0.7",
+    "sheets": [
+      {
+        "path": "/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad",
+        "violations": []
+      },
+      {
+        "path": "/power/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d",
+        "violations": []
+      },
+      {
+        "path": "/configuration/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/62cc9b5a-7765-5b93-9438-43132b814cbf",
+        "violations": []
+      },
+      {
+        "path": "/fpga_supply/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/3c75b0fe-92d4-5f09-bc3f-ef03f42e9881",
+        "violations": []
+      },
+      {
+        "path": "/filters/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/3610add8-18f7-5d17-91a7-dba0a613a14f",
+        "violations": []
+      },
+      {
+        "path": "/decoupling/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/5e8575f0-7dff-52f1-bd4c-268a1d40b02d",
+        "violations": []
+      },
+      {
+        "path": "/unused_io/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/63853956-2761-5e32-b454-9c67520c7c5b",
+        "violations": []
+      },
+      {
+        "path": "/unused_io_2/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/1b7b657c-06b4-5572-8dcc-77c9a5b2996a",
+        "violations": []
+      },
+      {
+        "path": "/debug/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/9fe56651-4043-5d84-87b3-6fea5f0895ff",
+        "violations": []
+      },
+      {
+        "path": "/source_selection/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/517e7dc5-7e7f-55bf-a578-7d9b68a3bc84",
+        "violations": []
+      },
+      {
+        "path": "/usb_port/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/d748c26b-5629-5412-abc7-6c41656f3fd4",
+        "violations": []
+      },
+      {
+        "path": "/usb_bridge/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/005a2c49-0a98-5523-af3b-7e3be7886bc5",
+        "violations": []
+      },
+      {
+        "path": "/usb_jtag/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/4f7ca198-6035-501c-a70b-8b3b6003b502",
+        "violations": []
+      },
+      {
+        "path": "/power_sense_main/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/d8f982b2-b6c7-5b1b-8b14-a897cccc51d7",
+        "violations": []
+      },
+      {
+        "path": "/power_sense_analog/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/ac8044a8-c865-58f1-becc-0689e2cb7617",
+        "violations": []
+      },
+      {
+        "path": "/power_sequence/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/dc2f70fa-0502-5110-8213-bbfcffbadab7",
+        "violations": []
+      },
+      {
+        "path": "/power_kelvin/",
+        "uuid_path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/d62ed85f-d3de-5f2b-b288-a0dd9f25a419",
+        "violations": []
+      }
+    ],
+    "source": "x61_accel.kicad_sch"
+  },
+  "source_evidence": {
+    "R11": "https://www.koaspeer.com/pdfs/RN73R.pdf",
+    "R114": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+  },
+  "power_screen": {
+    "R11_mW": 0.3197644186046512,
+    "R114_mW": 0.22500000000000003,
+    "temperature_C": [
+      0,
+      85
+    ],
+    "not_transient_voltage_or_lifetime_guarantee": true
+  },
+  "sha256": {
+    "docs/manufacturing/r11-r114-procurement-selection.md": "96ba47a215aac44fe584662e304e0db6bd473783092ceeb8463ba76a5541f215",
+    "build/card-procurement-r11-r114/applied.json": "b4e824845512219f646faa953e3bcbc793c8760255d6044a20de24e252ced54a",
+    "build/card-procurement-r11-r114/verification.json": "c7e6ab261185cd58451cc079ce7ef8610616251a5bc97b1e85c5fc5d77636329",
+    "build/card-procurement-r11-r114/height-audit.json": "014d7308fdd8a7519b704896d279ceaaadd732a83e55e19e1e26a88b780887e8",
+    "build/card-procurement-r11-r114/native-erc.json": "a9f7b38d45939231bba46819c08060b70d81d0317e9ca574736e74137cb5d79d"
+  }
+}

@@ -1,0 +1,993 @@
+{
+  "status": "APPLIED_SEVEN_SAME_NOMINAL_PRECISION_BOTTOM_RESISTORS",
+  "date": "2026-09-06",
+  "refs": [
+    "R7",
+    "R10",
+    "R101",
+    "R103",
+    "R105",
+    "R109",
+    "R111"
+  ],
+  "part": {
+    "value": "10k 0.01% 5ppm",
+    "manufacturer": "Stackpole Electronics",
+    "mpn": "RNCF0402TKY10K0",
+    "component_height_max_mm": 0.35,
+    "datasheet": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+  },
+  "nominal_resistance_and_thresholds_unchanged": true,
+  "AUX_SERDES2V5_input_rails_numerically_unchanged": true,
+  "temperature_delta_K": 65,
+  "old_total_independent_error": 0.00115,
+  "new_total_independent_error": 0.000425,
+  "math": {
+    "ratio_min": "Rt*(1-et)/(Rb*(1+eb))",
+    "ratio_max": "Rt*(1+et)/(Rb*(1-eb))",
+    "fall_min": ".396*(1+ratio_min)-25e-9*Rt*(1+et)",
+    "rise_max": ".414*(1+ratio_max)+25e-9*Rt*(1+et)",
+    "reg_min": ".594*(1+ratio_min)-50e-9*Rt*(1+et)",
+    "reg_max": ".606*(1+ratio_max)+50e-9*Rt*(1+et)",
+    "remaining_release": "reg_min - allocated_ripple - previously_allocated_bead - rise_max"
+  },
+  "rows": {
+    "IO_1V8": {
+      "prior": {
+        "nominal_fall": 1.7439999999999998,
+        "minimum_fall": 1.7207007006584931,
+        "maximum_fall": 1.7674124407711371,
+        "maximum_release": 1.811139426805076,
+        "recommended_minimum": 1.71,
+        "trip_margin_above_minimum": 0.010700700658493156,
+        "allocated_post_bead_drop": 0.0,
+        "minimum_operating_valley": 1.815818539540029,
+        "maximum_operating_peak": 1.880286520358913,
+        "release_headroom": 0.004679112734953028,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.00971347964108693
+      },
+      "adopted": {
+        "nominal_fall": 1.7439999999999998,
+        "minimum_fall": 1.7216613110056977,
+        "maximum_fall": 1.7664241573297406,
+        "maximum_release": 1.8101266809022587,
+        "recommended_minimum": 1.71,
+        "trip_margin_above_minimum": 0.011661311005697783,
+        "allocated_post_bead_drop": 0.0,
+        "minimum_operating_valley": 1.8167105348624337,
+        "maximum_operating_peak": 1.8793688285919017,
+        "release_headroom": 0.0065838539601750234,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.010631171408098217
+      },
+      "regulator": {
+        "nominal": 1.8479999999999999,
+        "minimum_dc": 1.8247105348624337,
+        "maximum_dc": 1.8713688285919017,
+        "allowed_ripple_peak": 0.008
+      },
+      "release_gain_mV": 1.9047412252219953,
+      "fall_min_gain_mV": 0.9606103472046268,
+      "regulator_upper_decrease_mV": 0.9176917670112861
+    },
+    "CORE_1V1": {
+      "prior": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0544077887201437,
+        "maximum_fall": 1.0816484452642259,
+        "maximum_release": 1.1084115603465705,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.009407788720143806,
+        "allocated_post_bead_drop": 0.0,
+        "minimum_operating_valley": 1.1149602044233717,
+        "maximum_operating_peak": 1.1494730261885755,
+        "release_headroom": 0.006548644076801224,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005526973811424529
+      },
+      "adopted": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0548852349343796,
+        "maximum_fall": 1.0811572448632936,
+        "maximum_release": 1.1079082015198725,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.00988523493437965,
+        "allocated_post_bead_drop": 0.0,
+        "minimum_operating_valley": 1.115340960818148,
+        "maximum_operating_peak": 1.1490820641537607,
+        "release_headroom": 0.007432759298275471,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005917935846239342
+      },
+      "regulator": {
+        "nominal": 1.1321999999999999,
+        "minimum_dc": 1.119340960818148,
+        "maximum_dc": 1.1450820641537607,
+        "allowed_ripple_peak": 0.004
+      },
+      "release_gain_mV": 0.8841152214742465,
+      "fall_min_gain_mV": 0.47744621423584377,
+      "regulator_upper_decrease_mV": 0.3909620348148124
+    },
+    "SERDES_1V1": {
+      "prior": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0544077887201437,
+        "maximum_fall": 1.0816484452642259,
+        "maximum_release": 1.1084115603465705,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.009407788720143806,
+        "allocated_post_bead_drop": 0.0031250000000000006,
+        "minimum_operating_valley": 1.1118352044233717,
+        "maximum_operating_peak": 1.1494730261885755,
+        "release_headroom": 0.00342364407680118,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005526973811424529
+      },
+      "adopted": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0548852349343796,
+        "maximum_fall": 1.0811572448632936,
+        "maximum_release": 1.1079082015198725,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.00988523493437965,
+        "allocated_post_bead_drop": 0.0031250000000000006,
+        "minimum_operating_valley": 1.1122159608181479,
+        "maximum_operating_peak": 1.1490820641537607,
+        "release_headroom": 0.0043077592982754265,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005917935846239342
+      },
+      "regulator": {
+        "nominal": 1.1321999999999999,
+        "minimum_dc": 1.119340960818148,
+        "maximum_dc": 1.1450820641537607,
+        "allowed_ripple_peak": 0.004
+      },
+      "release_gain_mV": 0.8841152214742465,
+      "fall_min_gain_mV": 0.47744621423584377,
+      "regulator_upper_decrease_mV": 0.3909620348148124
+    },
+    "RX_1V1": {
+      "prior": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0544077887201437,
+        "maximum_fall": 1.0816484452642259,
+        "maximum_release": 1.1084115603465705,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.009407788720143806,
+        "allocated_post_bead_drop": 0.0009375,
+        "minimum_operating_valley": 1.1140227044233717,
+        "maximum_operating_peak": 1.1494730261885755,
+        "release_headroom": 0.005611144076801189,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005526973811424529
+      },
+      "adopted": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0548852349343796,
+        "maximum_fall": 1.0811572448632936,
+        "maximum_release": 1.1079082015198725,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.00988523493437965,
+        "allocated_post_bead_drop": 0.0009375,
+        "minimum_operating_valley": 1.114403460818148,
+        "maximum_operating_peak": 1.1490820641537607,
+        "release_headroom": 0.006495259298275435,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005917935846239342
+      },
+      "regulator": {
+        "nominal": 1.1321999999999999,
+        "minimum_dc": 1.119340960818148,
+        "maximum_dc": 1.1450820641537607,
+        "allowed_ripple_peak": 0.004
+      },
+      "release_gain_mV": 0.8841152214742465,
+      "fall_min_gain_mV": 0.47744621423584377,
+      "regulator_upper_decrease_mV": 0.3909620348148124
+    },
+    "TX_1V1": {
+      "prior": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0544077887201437,
+        "maximum_fall": 1.0816484452642259,
+        "maximum_release": 1.1084115603465705,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.009407788720143806,
+        "allocated_post_bead_drop": 0.001875,
+        "minimum_operating_valley": 1.1130852044233717,
+        "maximum_operating_peak": 1.1494730261885755,
+        "release_headroom": 0.004673644076801153,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005526973811424529
+      },
+      "adopted": {
+        "nominal_fall": 1.068,
+        "minimum_fall": 1.0548852349343796,
+        "maximum_fall": 1.0811572448632936,
+        "maximum_release": 1.1079082015198725,
+        "recommended_minimum": 1.045,
+        "trip_margin_above_minimum": 0.00988523493437965,
+        "allocated_post_bead_drop": 0.001875,
+        "minimum_operating_valley": 1.1134659608181479,
+        "maximum_operating_peak": 1.1490820641537607,
+        "release_headroom": 0.0055577592982754,
+        "release_headroom_scope": "Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.",
+        "overvoltage_headroom": 0.005917935846239342
+      },
+      "regulator": {
+        "nominal": 1.1321999999999999,
+        "minimum_dc": 1.119340960818148,
+        "maximum_dc": 1.1450820641537607,
+        "allowed_ripple_peak": 0.004
+      },
+      "release_gain_mV": 0.8841152214742465,
+      "fall_min_gain_mV": 0.47744621423584377,
+      "regulator_upper_decrease_mV": 0.3909620348148124
+    }
+  },
+  "cases": [
+    {
+      "name": "prior8",
+      "refs": [],
+      "error": 0,
+      "IO_release_mV": 4.679112734953028,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "unverified_R6_01_10",
+      "refs": [
+        "R6"
+      ],
+      "error": 0.00165,
+      "IO_release_mV": 5.883374999448687,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "unverified_R100_01_10",
+      "refs": [
+        "R100"
+      ],
+      "error": 0.00165,
+      "IO_release_mV": 6.037757234277796,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "unverified_R6_R100_01_10",
+      "refs": [
+        "R6",
+        "R100"
+      ],
+      "error": 0.00165,
+      "IO_release_mV": 7.242019498773455,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "unverified_R110_01_10",
+      "refs": [
+        "R110"
+      ],
+      "error": 0.00165,
+      "IO_release_mV": 4.679112734953028,
+      "TX_release_mV": 5.348922741643891
+    },
+    {
+      "name": "stocked_R7_only",
+      "refs": [
+        "R7"
+      ],
+      "error": 0.000425,
+      "IO_release_mV": 5.571108057357721,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "stocked_R101_only",
+      "refs": [
+        "R101"
+      ],
+      "error": 0.000425,
+      "IO_release_mV": 5.691858637770331,
+      "TX_release_mV": 4.673644076801153
+    },
+    {
+      "name": "stocked_R7_R101_R111",
+      "refs": [
+        "R7",
+        "R101",
+        "R111"
+      ],
+      "error": 0.000425,
+      "IO_release_mV": 6.5838539601750234,
+      "TX_release_mV": 5.177002903499206
+    },
+    {
+      "name": "adopted_all7",
+      "refs": [
+        "R7",
+        "R10",
+        "R101",
+        "R103",
+        "R105",
+        "R109",
+        "R111"
+      ],
+      "error": 0.000425,
+      "IO_release_mV": 6.5838539601750234,
+      "TX_release_mV": 5.5577592982754
+    }
+  ],
+  "parent_reported_joint200991_comparison": {
+    "not_independently_recomputed_in_this_procurement_task": true,
+    "IO_h01_copper_plus_ground_mV": 5.567781,
+    "IO_remaining_mV": 1.0160729601750238,
+    "TX_total_mV": 4.759484,
+    "CORE_falling_spatial_bound_mV": 9.63363,
+    "CORE_falling_remaining_mV": 0.2516049343796496,
+    "TX_falling_spatial_bound_mV": 9.527043,
+    "TX_falling_remaining_mV": 0.3581919343796489,
+    "TX_remaining_mV": 0.7982752982754002
+  },
+  "component_conditions": {
+    "nominal_LWH_mm": [
+      1,
+      0.5,
+      0.3
+    ],
+    "max_LWH_mm": [
+      1.05,
+      0.55,
+      0.35
+    ],
+    "power_W_at70C": 0.1,
+    "working_voltage_V_max": 50,
+    "overload_voltage_V_max": 100,
+    "operating_temperature_C": [
+      -55,
+      155
+    ],
+    "conservative_power_at85C_W": 0.08235294117647059,
+    "R7_power_at0p606V_W": 3.67236e-05,
+    "R101_R111_power_at0p414V_W": 1.7139599999999998e-05
+  },
+  "sources": {
+    "manufacturer": "https://stackpole-europe.com/specs/SEI-RNCF.pdf",
+    "manufacturer_revision": "7/8/2022 as displayed, pages2/3/8",
+    "direct_manufacturer_fetch": "403 locally; official hosted PDF read by web text/page tools",
+    "distributor": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
+    "stock_accessed_date": "2026-09-06",
+    "stock695_direct_opened": true,
+    "CT_MOQ": 1,
+    "CT_USD_tiers": [
+      [
+        1,
+        1.87
+      ],
+      [
+        10,
+        1.547
+      ],
+      [
+        50,
+        1.3582
+      ],
+      [
+        100,
+        1.2879
+      ]
+    ],
+    "Mouser_note": "Title says25ppm but exact attributes5ppm match manufacturer codeY; no title-based TCR inference. Older index0stock not current."
+  },
+  "limits": [
+    "65K is retained conservative design convention, not a newly claimed manufacturer initial resistance test temperature.",
+    "Initial tolerance + TCR DC corners only. Reflow/endurance drift, contamination and transient supervision are separate assembly acceptance conditions; datasheet solder-heat change up to0.05% is not covered by the0.01% initial tolerance.",
+    "Full board PI and falling protection at every FPGA ball are independently audited by root; this file is not a completed physical qualification."
+  ],
+  "erc_violations": 0,
+  "canonical_agrees": true,
+  "net_partition_stages": [
+    {
+      "status": "REF_SCOPED_SCH_BOM_UPDATE_NO_PCB_WRITE",
+      "source_before_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+      "pin_net_partitions_unchanged": true,
+      "net_count": 421,
+      "changed_files": [
+        "power.kicad_sch",
+        "power_sense_analog.kicad_sch",
+        "power_sense_main.kicad_sch",
+        "a2-connectivity.json",
+        "bom-a2.csv"
+      ],
+      "components": {
+        "R7": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        },
+        "R101": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        },
+        "R111": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        }
+      },
+      "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+      "protected_file_count": 16
+    },
+    {
+      "status": "REF_SCOPED_SCH_BOM_UPDATE_NO_PCB_WRITE",
+      "source_before_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+      "pin_net_partitions_unchanged": true,
+      "net_count": 421,
+      "changed_files": [
+        "power.kicad_sch",
+        "power_sense_analog.kicad_sch",
+        "power_sense_main.kicad_sch",
+        "a2-connectivity.json",
+        "bom-a2.csv"
+      ],
+      "components": {
+        "R10": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        },
+        "R103": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        },
+        "R105": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        },
+        "R109": {
+          "value": {
+            "old": "10k 0.05% 10ppm",
+            "new": "10k 0.01% 5ppm"
+          },
+          "manufacturer": {
+            "old": "Panasonic Industry",
+            "new": "Stackpole Electronics"
+          },
+          "mpn": {
+            "old": "ERA-2VRW1002X",
+            "new": "RNCF0402TKY10K0"
+          },
+          "component_height_max_mm": {
+            "old": 0.4,
+            "new": 0.35
+          },
+          "datasheet": {
+            "old": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+            "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+          }
+        }
+      },
+      "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+      "protected_file_count": 16
+    }
+  ],
+  "height": {
+    "source": "build/card-completion-eight-general-prep/candidate.kicad_pcb",
+    "source_sha256": "52ba9f85c4e117d83c8f7efad1312682d537bf0ee8c98c081c9c380840215ded",
+    "rows": [
+      {
+        "ref": "R7",
+        "side": "F",
+        "xy_mm": [
+          102.05,
+          81.1
+        ],
+        "angle_deg": 180.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.05,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "U4",
+          "gap_mm": 0.6499999999999915
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R10",
+        "side": "F",
+        "xy_mm": [
+          111.55,
+          81.6
+        ],
+        "angle_deg": 180.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.05,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "U3",
+          "gap_mm": 0.6499999999999915
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R101",
+        "side": "B",
+        "xy_mm": [
+          103.35,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R103",
+          "gap_mm": 0.32999999999999835
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R103",
+        "side": "B",
+        "xy_mm": [
+          104.45,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R101",
+          "gap_mm": 0.32999999999999835
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R105",
+        "side": "B",
+        "xy_mm": [
+          105.55,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R103",
+          "gap_mm": 0.32999999999999835
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R109",
+        "side": "B",
+        "xy_mm": [
+          121.85,
+          102.8
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R111",
+          "gap_mm": 0.32999999999999835
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R111",
+        "side": "B",
+        "xy_mm": [
+          122.95,
+          102.8
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "RNCF0402TKY10K0",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 1.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R109",
+          "gap_mm": 0.32999999999999835
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ],
+    "stock_step": {
+      "path": "C:\\Program Files\\KiCad\\9.0\\share\\kicad\\3dmodels\\Resistor_SMD.3dshapes\\R_0402_1005Metric.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "vertex_extent": {
+        "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+        "declares_mm": true,
+        "xyz_ranges": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            -0.25,
+            0.25
+          ],
+          [
+            -0.0,
+            0.35
+          ]
+        ]
+      }
+    },
+    "status": "PASS maximum body inside same existing courtyard and MiniCard component height envelope",
+    "model_actions": {
+      "R7": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R10": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R101": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R103": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R105": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R109": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP.",
+      "R111": "Keep generic .35mm height as conservative Stackpole max package envelope, not nominal .30mm or exact vendor STEP."
+    },
+    "limits": "Component-body and courtyard check only; solder stand-off, motherboard/socket hardware and assembly tilt are not included. Existing 3D stock models are generic package models, not exact vendor STEP.",
+    "source_bytes_unchanged": true
+  },
+  "file_sha256": {
+    "scripts/card_power_design.py": "b0748101b0a0aac5fa05ac4844f40925bd05e06f4f6477f886542d46093407b4",
+    "hardware/x61_accel/bom-a2.csv": "dc5b92db67e73a14d95675411a9933d07ef81e622cccbc67deea73efd515bec6",
+    "hardware/x61_accel/a2-connectivity.json": "13159f19200bcf3102a50123a90925118c48210d98582848280ecce0205cd923",
+    "build/card-io-tx-precision-review/applied.json": "a08d63d803101addaee8759281be4ac23e150155c17361f7ed5af91adffbefac",
+    "build/card-io-tx-precision-review/applied-remaining.json": "d90108e6d91dbab95163391a08f15d7ad08c44091fe26b7a699155520f69a3b1",
+    "build/card-io-tx-precision-review/native-erc-final.json": "e52864b163797ca88d4a502885dec98fc2c3e1e510bb83a08525914a5d14e360",
+    "build/card-io-tx-precision-review/height-audit.json": "8dcec485a1462491fa7f72e87ba0cf65501f1b16a51c5c92da5dbad483b9d8cc",
+    "build/card-io-tx-precision-review/calculate.py": "7cc845f1ad3d898dbde69dbcceb572858830c61a4a522a7711ed9007a4d6746c"
+  },
+  "whole_update_421_net_partition_unchanged": true,
+  "source_final_sha256": {
+    "a2-connectivity.json": "13159f19200bcf3102a50123a90925118c48210d98582848280ecce0205cd923",
+    "a2-generated-sha256.json": "44d6210499f0ec2e5523b08231b4a8ac8a2eb7cfd325304017e4ee1a3b9d9815",
+    "bom-a2.csv": "dc5b92db67e73a14d95675411a9933d07ef81e622cccbc67deea73efd515bec6",
+    "power.kicad_sch": "168fc430b2559a1a7ed285b43e6136e67d8fb83567b82596243e983f90afd517",
+    "power_sense_analog.kicad_sch": "0b1f6725baf035371a226c26e1da9af9a82fb50dd1bbe01c74cd5464d0aeebcf",
+    "power_sense_main.kicad_sch": "bf2380e207329770ddb2f11ff4eddfddea1002e2aeff11570ba4f2a30da22f99",
+    "x61_accel.kicad_pcb": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04"
+  },
+  "research_top_resistors_not_selected": [
+    {
+      "refs": [
+        "R6",
+        "R100",
+        "R110"
+      ],
+      "values_Ohm": [
+        20800,
+        33600,
+        16700
+      ],
+      "same_0402_01pct10ppm_or005pct10ppm_small_lot_stock": "not_verified_not_claimed_nonexistent",
+      "queries": [
+        "RN73C1E20K8BTDF",
+        "RN73C1E16K7BTDF",
+        "RQ73C1E20K8",
+        "ERA-2VRB2082X",
+        "ERA-2VRB3362X",
+        "ERA-2VRB1672X",
+        "TNPW040220K8BYED",
+        "TNPW040233K6BYED",
+        "TNPW040216K7BYED"
+      ]
+    },
+    {
+      "mpn": "TNPW040233K6BXED",
+      "tcr_ppm": 15,
+      "stock_state": "non-stocked",
+      "MOQ": 10000,
+      "lead_weeks": 12,
+      "source": "https://www.mouser.pl/en/ProductDetail/Vishay/TNPW040233K6BXED?qs=vmHwEFxEFR8xDzO4OTUTgw%3D%3D",
+      "note": "Exactcatalog exists but not a small-lot stock10ppm replacement."
+    },
+    {
+      "series": "KOA RN73R1E",
+      "ten_ppm_range_ohm": [
+        47,
+        10000
+      ],
+      "source": "https://www.koaspeer.com/pdfs/RN73R.pdf",
+      "note": "Do not synthesize a10ppm20.8k/33.6k part code outside official range."
+    }
+  ],
+  "independent_solder_heat_sensitivity_reported": {
+    "source": "build/card-supervisor-precision-review/review.json",
+    "source_sha256": "54b8fe9c49ba753be65ca12085f1c7ccd34541bfbd5dd23ce6f61205d321f684",
+    "selected7_additional_absolute_fraction": 0.0005,
+    "CORE_falling_remaining_mV_approx": -0.078,
+    "IO_rising_remaining_mV_approx": -0.299,
+    "scope": "Independent reported sensitivity, not a production/lifetime pass. Post-assembly ratio and drift acceptance required."
+  },
+  "operating_envelope_report_sha256": "ee439fbe7aa66cb1325b148439208928fc60fda76a9d27f735f2cbe20cefc24b"
+}

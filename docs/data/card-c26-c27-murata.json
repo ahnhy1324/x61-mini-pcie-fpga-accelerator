@@ -1,0 +1,284 @@
+{
+  "date": "2026-09-06",
+  "MPN": "GRM155R60J106ME05D",
+  "nominal_uF": 10.0,
+  "voltage_rating_V": 6.3,
+  "temperature_characteristic": "X5R",
+  "capacitance_tolerance_percent": 20,
+  "body_max_mm": [
+    1.2,
+    0.7,
+    0.7
+  ],
+  "pins": {
+    "C26": {
+      "1": "RX_1V1",
+      "2": "GND"
+    },
+    "C27": {
+      "1": "TX_1V1",
+      "2": "GND"
+    }
+  },
+  "maximum_evaluated_DC_V": 1.155,
+  "lattice_minimum_rating_from_80_percent_rule_V": 2.079,
+  "sources": {
+    "Murata_product": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23",
+    "Murata_viewer": "https://ds.murata.com/simsurfing/mlcc.html?lcid=en-us",
+    "Murata_API": "https://ds.murata.com/simserve/characteristics",
+    "raw_response_file": "build/murata-c26-c27/combined-dc-temperature-ac.json",
+    "raw_response_sha256": "005d51828b67017757003c8890f0e99e79d7bb7a08a3c5b1b60ff991ee9d18b3",
+    "Murata_measuring_conditions": "https://ds.murata.com/simsurfing_data/pdf/en-us/mlcc/sim_mlcc_measuringcond_e.pdf",
+    "Murata_aging": "https://www.murata.com/support/faqs/capacitor/ceramiccapacitor/char/0013",
+    "Lattice_checklist": "https://www.latticesemi.com/view_document?document_id=50482",
+    "Lattice_local_pdf_sha256": "7b32b411d44a9b585972ea43583c9000fdb596f5322e4c9c5f3182591c44feae"
+  },
+  "curves": [
+    {
+      "caption2": "capacitance, 25.0degC, AC0.5Vrms",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.5",
+      "chara_type": "c_dcbias_capacitance",
+      "y_unit": "microfarad",
+      "samples": 201,
+      "C_uF_at_V": {
+        "0": 9.91173333333333,
+        "1.1": 7.95065149076722,
+        "1.155": 7.7840163384221395
+      }
+    },
+    {
+      "caption2": "capacitance, 25.0degC, AC0.2Vrms",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.2",
+      "chara_type": "c_dcbias_capacitance",
+      "y_unit": "microfarad",
+      "samples": 201,
+      "C_uF_at_V": {
+        "0": 8.680303333333333,
+        "1.1": 7.259439311336491,
+        "1.155": 7.121642320589741
+      }
+    },
+    {
+      "caption2": "capacitance, DC0.0V, AC0.2Vrms",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.2",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 8.014366247683292,
+        "0": 8.623146091474688,
+        "25": 8.680303333333333,
+        "60": 8.541022863777338,
+        "85": 7.680471534491887
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 7.680471534491887,
+        "temperature_C": 85.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 7.680471534491887,
+        "temperature_C": 85.0
+      }
+    },
+    {
+      "caption2": "capacitance, DC1.1V, AC0.2Vrms",
+      "dc": "1.1",
+      "tc": "25",
+      "ac": "0.2",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 6.431398799906465,
+        "0": 7.228960806968937,
+        "25": 7.25945685404541,
+        "60": 6.835869710838413,
+        "85": 6.160177423011687
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 6.160177423011687,
+        "temperature_C": 85.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 6.160177423011687,
+        "temperature_C": 85.0
+      }
+    },
+    {
+      "caption2": "capacitance, DC1.155V, AC0.2Vrms",
+      "dc": "1.155",
+      "tc": "25",
+      "ac": "0.2",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 6.30896019367112,
+        "0": 7.092635688750667,
+        "25": 7.121674603893746,
+        "60": 6.705519547257793,
+        "85": 6.0531111751214635
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 6.0531111751214635,
+        "temperature_C": 85.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 6.0531111751214635,
+        "temperature_C": 85.0
+      }
+    },
+    {
+      "caption2": "capacitance, 25.0degC, AC0.01Vrms",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.01",
+      "chara_type": "c_dcbias_capacitance",
+      "y_unit": "microfarad",
+      "samples": 201,
+      "C_uF_at_V": {
+        "0": 7.351972447194171,
+        "1.1": 6.592181891878311,
+        "1.155": 6.490224285224503
+      }
+    },
+    {
+      "caption2": "capacitance, DC0.0V, AC0.01Vrms",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.01",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 5.620253518492982,
+        "0": 6.902427485527561,
+        "25": 7.351972447194171,
+        "60": 8.017224478865046,
+        "85": 7.637001354922394
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 5.620253518492982,
+        "temperature_C": -55.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 6.902427485527561,
+        "temperature_C": 0.0
+      }
+    },
+    {
+      "caption2": "capacitance, DC1.1V, AC0.01Vrms",
+      "dc": "1.1",
+      "tc": "25",
+      "ac": "0.01",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 5.014928911590604,
+        "0": 6.237030369001615,
+        "25": 6.592209577321545,
+        "60": 6.734562420229815,
+        "85": 6.293274717278505
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 5.014928911590604,
+        "temperature_C": -55.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 6.237030369001615,
+        "temperature_C": 0.0
+      }
+    },
+    {
+      "caption2": "capacitance, DC1.155V, AC0.01Vrms",
+      "dc": "1.155",
+      "tc": "25",
+      "ac": "0.01",
+      "chara_type": "c_temp_capacitance_capchange",
+      "y_unit": "microfarad",
+      "samples": 281,
+      "C_uF_at_C": {
+        "-55": 4.945141254230746,
+        "0": 6.144406287835121,
+        "25": 6.490290598675177,
+        "60": 6.6202885546955965,
+        "85": 6.190085745700995
+      },
+      "minimum_full_range": {
+        "capacitance_uF": 4.945141254230746,
+        "temperature_C": -55.0
+      },
+      "minimum_design_range": {
+        "capacitance_uF": 6.144406287835121,
+        "temperature_C": 0.0
+      }
+    }
+  ],
+  "unsupported_requests_preserved": [
+    {
+      "caption2": "capacitance_capchange",
+      "error": "Specified AC is not matched with the options",
+      "dc": "0",
+      "tc": "25",
+      "ac": "0.5"
+    },
+    {
+      "caption2": "capacitance_capchange",
+      "error": "Specified AC is not matched with the options",
+      "dc": "1.1",
+      "tc": "25",
+      "ac": "0.5"
+    },
+    {
+      "caption2": "capacitance_capchange",
+      "error": "Specified AC is not matched with the options",
+      "dc": "1.155",
+      "tc": "25",
+      "ac": "0.5"
+    }
+  ],
+  "screening": {
+    "component_0_to_85C": {
+      "minimum_combined_typical_uF": 6.0531111751214635,
+      "at_temp_C": 85.0,
+      "at_AC_Vrms": 0.2,
+      "DC_V": 1.155,
+      "model_allowance_subtract_uF": 0.5,
+      "capacitance_tolerance_multiplier": 0.8,
+      "aging_design_multiplier": 0.95,
+      "screening_uF": 4.220364493092312,
+      "temperature_or_AC_factor_applied_again": false,
+      "production_guarantee": false
+    },
+    "rated_minus55_to_85C": {
+      "minimum_combined_typical_uF": 4.945141254230746,
+      "at_temp_C": -55.0,
+      "at_AC_Vrms": 0.01,
+      "DC_V": 1.155,
+      "model_allowance_subtract_uF": 0.5,
+      "capacitance_tolerance_multiplier": 0.8,
+      "aging_design_multiplier": 0.95,
+      "screening_uF": 3.378307353215367,
+      "temperature_or_AC_factor_applied_again": false,
+      "production_guarantee": false
+    }
+  },
+  "interpretation": {
+    "nominal_10uF_recommendation_met": true,
+    "6p3V_rating_rule_met": true,
+    "Lattice_preferred_0603_size_met": false,
+    "explicit_0402_size_exception_required": true,
+    "effective_10uF_minimum_demonstrated": false,
+    "production_or_measured_ripple_pass": false,
+    "aging_5_percent_is_design_allowance_not_part_specific_lifetime_guarantee": true,
+    "old_unqualified_0603_10uF_effective_baseline_available": false,
+    "note": "The nominal checklist recommendation is not rewritten as a manufacturer guaranteed10uF effective minimum. No new arbitrary screening threshold is invented to mark this part passed."
+  }
+}

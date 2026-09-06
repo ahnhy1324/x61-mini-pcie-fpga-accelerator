@@ -1,0 +1,320 @@
+{
+  "adopted_date": "2026-09-06",
+  "status": "Adopted design requirements; exact custom stack and coupon not factory-approved.",
+  "manufacturer_approved": false,
+  "generator_applied": true,
+  "this_task_wrote_live_PCB": false,
+  "generator_path": "scripts/card_layout_rules.py",
+  "stack_expression_sha256": "3f29573fb8bbaf588a9cf780da9aa65f1a89016a664e1ed647562065b5a3757a",
+  "selected": {
+    "copper_mm": [
+      0.035,
+      0.035,
+      0.035,
+      0.035,
+      0.035,
+      0.035
+    ],
+    "dielectric_mm": [
+      0.0994,
+      0.25,
+      0.109,
+      0.25,
+      0.0994
+    ],
+    "copper_centers_mm": [
+      0.0175,
+      0.1519,
+      0.4369,
+      0.5809,
+      0.8659,
+      1.0003
+    ],
+    "copper_surfaces_mm": [
+      [
+        0,
+        0.035
+      ],
+      [
+        0.1344,
+        0.1694
+      ],
+      [
+        0.4194,
+        0.4544
+      ],
+      [
+        0.5634,
+        0.5984
+      ],
+      [
+        0.8484,
+        0.8834
+      ],
+      [
+        0.9828,
+        1.0178
+      ]
+    ],
+    "metal_to_metal_mm": 1.0178,
+    "mask_inclusive_model_mm": 1.0482
+  },
+  "dielectric_Dk": [
+    4.1,
+    4.23,
+    4.45,
+    4.23,
+    4.1
+  ],
+  "central_material": "2116 RC58%",
+  "minimum_inner_copper_screen_um": 24.9,
+  "finished_plated_contact_thickness_mm": [
+    0.9,
+    1.1
+  ],
+  "bevel_degrees": 45,
+  "bevel_tolerance_degrees": 7,
+  "contact_end_setback_max_mm": 0.25,
+  "prior_design_comparison": {
+    "copper_mm": [
+      0.035,
+      0.0152,
+      0.0152,
+      0.0152,
+      0.0152,
+      0.035
+    ],
+    "dielectric_mm": [
+      0.0994,
+      0.25,
+      0.2028,
+      0.25,
+      0.0994
+    ],
+    "copper_centers_mm": [
+      0.0175,
+      0.142,
+      0.4072,
+      0.6252,
+      0.8904,
+      1.0149
+    ],
+    "copper_surfaces_mm": [
+      [
+        0,
+        0.035
+      ],
+      [
+        0.1344,
+        0.1496
+      ],
+      [
+        0.3996,
+        0.4148
+      ],
+      [
+        0.6176,
+        0.6328
+      ],
+      [
+        0.8828,
+        0.898
+      ],
+      [
+        0.9974,
+        1.0324
+      ]
+    ],
+    "metal_to_metal_mm": 1.0324,
+    "mask_inclusive_model_mm": 1.0628
+  },
+  "broadside_capacitance_ratio_parallel_plate_only": 1.881693077564637,
+  "single_layer_resistance_ratios_vs_prior_15p2um": [
+    {
+      "new_thickness_um": 35,
+      "R_ratio": 0.4342857142857143,
+      "reduction_percent": 56.57142857142857
+    },
+    {
+      "new_thickness_um": 30,
+      "R_ratio": 0.5066666666666666,
+      "reduction_percent": 49.33333333333334
+    },
+    {
+      "new_thickness_um": 24.9,
+      "R_ratio": 0.6104417670682731,
+      "reduction_percent": 38.955823293172685
+    }
+  ],
+  "public_stackup": {
+    "url": "https://www.pcbway.com/multi-layer-laminated-structure.html",
+    "html_sha256": "9ce0c31a18efcf31cbc223ac6636a743828aea6ca415900a022d38c76cf9ef6f",
+    "parsed_table_count": 298,
+    "central_2116_examples": [
+      {
+        "number": 3,
+        "attributes": {
+          "layers": "6",
+          "boardthickness": "1.6",
+          "innercopperthickness": "1.0",
+          "copperthickness": "2",
+          "innercopperarea": "0.7"
+        },
+        "source_line": 22393,
+        "central_PP": {
+          "after_layer": "L3-CU",
+          "sheets": [
+            "2116 RC58% DK:4.45"
+          ],
+          "unpressed_table_values_mm": [
+            0.13
+          ],
+          "pressed_mm": 0.109,
+          "rows": [
+            [
+              "PP",
+              "2116 RC58% DK:4.45",
+              "0.1300",
+              "0.1090"
+            ]
+          ]
+        }
+      },
+      {
+        "number": 7,
+        "attributes": {
+          "layers": "6",
+          "boardthickness": "2.4",
+          "innercopperthickness": "1.0",
+          "copperthickness": "2",
+          "innercopperarea": "0.7"
+        },
+        "source_line": 23276,
+        "central_PP": {
+          "after_layer": "L3-CU",
+          "sheets": [
+            "2116 RC58% DK:4.45"
+          ],
+          "unpressed_table_values_mm": [
+            0.13
+          ],
+          "pressed_mm": 0.109,
+          "rows": [
+            [
+              "PP",
+              "2116 RC58% DK:4.45",
+              "0.1300",
+              "0.1090"
+            ]
+          ]
+        }
+      },
+      {
+        "number": 14,
+        "attributes": {
+          "layers": "6",
+          "boardthickness": "1.2",
+          "innercopperthickness": "1.0",
+          "copperthickness": "2",
+          "innercopperarea": "0.7"
+        },
+        "source_line": 24813,
+        "central_PP": {
+          "after_layer": "L3-CU",
+          "sheets": [
+            "2116 RC58% DK:4.45"
+          ],
+          "unpressed_table_values_mm": [
+            0.13
+          ],
+          "pressed_mm": 0.109,
+          "rows": [
+            [
+              "PP",
+              "2116 RC58% DK:4.45",
+              "0.1300",
+              "0.1090"
+            ]
+          ]
+        }
+      }
+    ],
+    "these_are_not_the_exact_full_custom_stack": true
+  },
+  "minimum_copper_source": {
+    "manufacturer": "Summit Interconnect",
+    "document_url": "https://summitinterconnect.com/wp-content/uploads/2024/01/IPC-6012-Rev-F-Summit-Interconnect-10.pdf",
+    "printed_page": 16,
+    "context": "IPC-6012F Table3-17 reproduced by manufacturer",
+    "one_oz_nominal_um": 34.3,
+    "foil_min_before_process_um": 30.9,
+    "process_allowance_um": 6,
+    "after_process_min_um": 24.9,
+    "PCBWay_order_specific_guarantee": false
+  },
+  "additional_sources": [
+    {
+      "url": "https://summitinterconnect.com/wp-content/uploads/2024/01/IPC-6012-Rev-F-Summit-Interconnect-10.pdf",
+      "path": "summit-ipc6012f.pdf",
+      "bytes": 2428797,
+      "sha256": "1161343216a196550e7b3a5300aafa7d05ec3ab214c9fcf6b30cce6f77031474",
+      "retrieved_date": "2026-09-06"
+    },
+    {
+      "url": "https://www.pcbway.com/helpcenter/ordering_parameter_instruction/What_is_the_PCB_Copper_Weight_.html",
+      "path": "pcbway-copper-weight.html",
+      "bytes": 202527,
+      "sha256": "c8acad295efbf25333e860e2e25f8e94fecad2da7023255c291493fd6e32b2d7",
+      "retrieved_date": "2026-09-06"
+    },
+    {
+      "url": "https://www.pcbway.com/pcb_prototype/PCB_Manufacturing_tolerances.html",
+      "path": "pcbway-tolerances.html",
+      "bytes": 239433,
+      "sha256": "4004ffb6598313c6b4a8d3b54fc14eae61a48881faef6d9dd8b93d32d29d92a6",
+      "retrieved_date": "2026-09-06"
+    },
+    {
+      "url": "https://www.pcbway.com/pcb_prototype/Cost_cores_Foil___Prepreg_for_PCBs.html",
+      "path": "pcbway-prepreg.html",
+      "bytes": 192910,
+      "sha256": "e5985e34a890d7507a5024065e4fee77575a2021f031cd6e435cabfcda97ac86",
+      "retrieved_date": "2026-09-06"
+    },
+    {
+      "url": "https://www.ncabgroup.com/faq/how-much-finished-copper-can-be-expected/",
+      "path": "ncab-finished-copper.html",
+      "bytes": 121013,
+      "sha256": "c4a275bb8621b9f8067cef3bb04a8117a2c1882ab80e50cbf21f31e0ef2e8f70",
+      "retrieved_date": "2026-09-06"
+    }
+  ],
+  "outstanding_manufacturing_items": [
+    "Custom outer .0994 mm Dk4.1 and core dielectric .250 mm Dk4.23; nominal complete core .320 mm with two 35 um layers.",
+    "Final residual copper and pressed D3 tolerance; exact laminate material/Dk/frequency.",
+    "Finished trace minima and etch width; barrel minimum plating; coupon at 100/90 ohm differential.",
+    "Finished plated contact .90..1.10 mm and hard Au/Ni upper and lower limits.",
+    "Price/delivery acceptance of exact custom specification."
+  ],
+  "screen_from_routing_agent": {
+    "candidate": "safe-wide2.kicad_pcb",
+    "not_final_board_SHA_bound": true,
+    "copper_um": {
+      "inner": 24.9,
+      "outer": 28,
+      "via_barrel": 16
+    },
+    "temperature_C": 85,
+    "RAW_current_A": 0.1205,
+    "AUX_current_A": 0.0805,
+    "RAW_plus_AUX_mV": 10.099367,
+    "RAW_plus_SERDES_mV": 8.553025,
+    "excludes": [
+      "bead",
+      "adverse_GND_offset",
+      "unallocated_width_etch_loss",
+      "additional_process_uncertainty"
+    ],
+    "outer_and_barrel_values_are_engineering_acceptance_conditions_not_confirmed_manufacturer_guarantees": true
+  }
+}

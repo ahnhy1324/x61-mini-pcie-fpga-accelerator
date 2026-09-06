@@ -1,0 +1,1037 @@
+{
+  "schema_version": 1,
+  "date": "2026-09-06",
+  "status": "NATIVE_VERIFIED_VIA_VIA_HOLE_TO_COPPER_REQUIRED_V2_NOT_EQUIVALENT",
+  "conclusion": "Foreign via-via also requires250um hole-to-other-copper in both directions. With100um annulus,150um copper gap dominates125um default. ExistingV2 foreign125um translation is approximate and insufficient; original runtime/receipts remain historical and unchanged. Native final-board importer/DRC remains authoritative.",
+  "primary_manual_url": "https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#custom_design_rules",
+  "native_version": "9.0",
+  "source_sha256": "fb1035dc0896dbd848b27280e30fb9a51a2c000c1dcd3466466285eab5427824",
+  "source_PCB_unmodified": true,
+  "fixture_stack_and_setup_tokens_exact": true,
+  "fixture_project_and_DRC_rules_bytes_exact": true,
+  "native_rules_mm": {
+    "default_copper": 0.125,
+    "hole_to_foreign_copper": 0.25,
+    "hole_to_hole": 0.25,
+    "via_track_copper_override": 0.13,
+    "via_track_hole_override": 0.21,
+    "NPTH_oval_edge_clearance": 0.5
+  },
+  "foreign_via_center_distance_formula": "max(old_copper_radius+new_copper_radius+.125, old_hole_radius+new_copper_radius+.250, old_copper_radius+new_hole_radius+.250, old_hole_radius+new_hole_radius+.250)",
+  "foreign_via_center_distance_min_mm": {
+    "350_150_to_350_150": 0.5,
+    "350_150_to_400_200": 0.525,
+    "400_200_to_400_200": 0.55
+  },
+  "same_net_via_center_distance_formula": "old_hole_radius+new_hole_radius+.250; no foreign-copper clearance term",
+  "rejected_exemption_counterexamples": [
+    {
+      "case": 2,
+      "new_size_mm": [
+        0.35,
+        0.15
+      ],
+      "old_size_mm": [
+        0.35,
+        0.15
+      ],
+      "positions_mm": [
+        [
+          106.4,
+          78
+        ],
+        [
+          106.879,
+          78
+        ]
+      ],
+      "native_violation": {
+        "description": "홀 공간거리 위반 (board setup constraints hole 공간거리 0.2500 mm; 실제값 0.2290 mm)",
+        "items": [
+          {
+            "description": "비아 [FX2_A] on F.Cu - B.Cu",
+            "pos": {
+              "x": 106.879,
+              "y": 78.0
+            },
+            "uuid": "8db7b376-7bff-4a00-8987-455b37f8a010"
+          },
+          {
+            "description": "비아 [FX2_B] on F.Cu - B.Cu",
+            "pos": {
+              "x": 106.4,
+              "y": 78.0
+            },
+            "uuid": "a994d1d2-1962-40f0-9134-89878fc9f32c"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    },
+    {
+      "case": 4,
+      "new_size_mm": [
+        0.35,
+        0.15
+      ],
+      "old_size_mm": [
+        0.4,
+        0.2
+      ],
+      "positions_mm": [
+        [
+          113.2,
+          78
+        ],
+        [
+          113.704,
+          78
+        ]
+      ],
+      "native_violation": {
+        "description": "홀 공간거리 위반 (board setup constraints hole 공간거리 0.2500 mm; 실제값 0.2290 mm)",
+        "items": [
+          {
+            "description": "비아 [FX4_B] on F.Cu - B.Cu",
+            "pos": {
+              "x": 113.2,
+              "y": 78.0
+            },
+            "uuid": "4a73fc79-8280-487c-92ce-4ed5ad05a565"
+          },
+          {
+            "description": "비아 [FX4_A] on F.Cu - B.Cu",
+            "pos": {
+              "x": 113.704,
+              "y": 78.0
+            },
+            "uuid": "7da4acd2-8b37-4799-b5cc-bda704e25e12"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    },
+    {
+      "case": 6,
+      "new_size_mm": [
+        0.4,
+        0.2
+      ],
+      "old_size_mm": [
+        0.35,
+        0.15
+      ],
+      "positions_mm": [
+        [
+          120.0,
+          78
+        ],
+        [
+          120.504,
+          78
+        ]
+      ],
+      "native_violation": {
+        "description": "홀 공간거리 위반 (board setup constraints hole 공간거리 0.2500 mm; 실제값 0.2290 mm)",
+        "items": [
+          {
+            "description": "비아 [FX6_B] on F.Cu - B.Cu",
+            "pos": {
+              "x": 120.0,
+              "y": 78.0
+            },
+            "uuid": "9087047a-2618-4eb0-bf35-74ce4397c2fe"
+          },
+          {
+            "description": "비아 [FX6_A] on F.Cu - B.Cu",
+            "pos": {
+              "x": 120.504,
+              "y": 78.0
+            },
+            "uuid": "ae361581-42d8-4150-a990-150ef056daf5"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    },
+    {
+      "case": 8,
+      "new_size_mm": [
+        0.4,
+        0.2
+      ],
+      "old_size_mm": [
+        0.4,
+        0.2
+      ],
+      "positions_mm": [
+        [
+          103.0,
+          82
+        ],
+        [
+          103.529,
+          82
+        ]
+      ],
+      "native_violation": {
+        "description": "홀 공간거리 위반 (board setup constraints hole 공간거리 0.2500 mm; 실제값 0.2290 mm)",
+        "items": [
+          {
+            "description": "비아 [FX8_B] on F.Cu - B.Cu",
+            "pos": {
+              "x": 103.0,
+              "y": 82.0
+            },
+            "uuid": "64ea988d-2f1a-46a7-91e4-fa3ac2e06c80"
+          },
+          {
+            "description": "비아 [FX8_A] on F.Cu - B.Cu",
+            "pos": {
+              "x": 103.529,
+              "y": 82.0
+            },
+            "uuid": "84177ab6-f710-4999-bb47-356c00fded90"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    }
+  ],
+  "validated_model": {
+    "file": "build/card-completion-general-final/eight_native_via_search.py",
+    "API": "NativeViaGeometry(board,support,net,diameter_mm=.35,drill_mm=.15); explicit router.SEARCH_VIA_FACTORY assignment by caller only",
+    "read_only_board_intent_checks": 44,
+    "all_44_cases_match_native": true,
+    "boundary_offset_mm": [
+      -0.004,
+      0.004
+    ],
+    "reserve_mm": 0.001,
+    "via_track_reserve_mm": 0.002,
+    "existing_module_not_patched": true,
+    "approximate_round_via_extra_search_room_vs_old_mm": 0.004,
+    "drilled_pad_shape": "NativeTransformHoleToPolygon actual rotation/circular/oval; no bounding-circle substitution",
+    "same_net_PTH_slot_note": "Mechanical hole spacing remains conservative for milled slots; foreign plated/unplated slot fixtures verify dominant physical clearances."
+  },
+  "cases": [
+    {
+      "case": 1,
+      "kind": "via_foreign",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.5,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 2,
+      "kind": "via_foreign",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.5,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 3,
+      "kind": "via_foreign",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 4,
+      "kind": "via_foreign",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 5,
+      "kind": "via_foreign",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 6,
+      "kind": "via_foreign",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 7,
+      "kind": "via_foreign",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.55,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 8,
+      "kind": "via_foreign",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.55,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 9,
+      "kind": "via_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.4,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 10,
+      "kind": "via_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.4,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 11,
+      "kind": "via_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.425,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 12,
+      "kind": "via_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.425,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 13,
+      "kind": "via_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.425,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 14,
+      "kind": "via_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.35,
+        0.15
+      ],
+      "minimum_separation_mm": 0.425,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 15,
+      "kind": "via_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.45,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 16,
+      "kind": "via_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": [
+        0.4,
+        0.2
+      ],
+      "minimum_separation_mm": 0.45,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 17,
+      "kind": "pth",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.625,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 18,
+      "kind": "pth",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.625,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 19,
+      "kind": "pth",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.6499999999999999,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 20,
+      "kind": "pth",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.6499999999999999,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 21,
+      "kind": "pth_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.475,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 22,
+      "kind": "pth_same",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.475,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 23,
+      "kind": "pth_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.5,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_to_hole"
+      ]
+    },
+    {
+      "case": 24,
+      "kind": "pth_same",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.5,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 25,
+      "kind": "npth",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.625,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 26,
+      "kind": "npth",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.625,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 27,
+      "kind": "npth",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.65,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 28,
+      "kind": "npth",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.65,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 29,
+      "kind": "pth_slot",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.7118009444482993,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 30,
+      "kind": "pth_slot",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.7118009444482993,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 31,
+      "kind": "pth_slot",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.7383061357785152,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 32,
+      "kind": "pth_slot",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.7383061357785152,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 33,
+      "kind": "npth_slot",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.92150831622277,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "copper_edge_clearance"
+      ]
+    },
+    {
+      "case": 34,
+      "kind": "npth_slot",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.92150831622277,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 35,
+      "kind": "npth_slot",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.9473433025076758,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "copper_edge_clearance"
+      ]
+    },
+    {
+      "case": 36,
+      "kind": "npth_slot",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.9473433025076758,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 37,
+      "kind": "smd",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 38,
+      "kind": "smd",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.525,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 39,
+      "kind": "smd",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.55,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "hole_clearance"
+      ]
+    },
+    {
+      "case": 40,
+      "kind": "smd",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.55,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 41,
+      "kind": "track",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.355,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "clearance"
+      ]
+    },
+    {
+      "case": 42,
+      "kind": "track",
+      "new_size": [
+        0.35,
+        0.15
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.355,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    },
+    {
+      "case": 43,
+      "kind": "track",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.38,
+      "offset_from_minimum_mm": -0.004,
+      "expected_native_legal": false,
+      "factory_legal": false,
+      "native_legal": false,
+      "factory_matches_native": true,
+      "native_violation_types": [
+        "clearance"
+      ]
+    },
+    {
+      "case": 44,
+      "kind": "track",
+      "new_size": [
+        0.4,
+        0.2
+      ],
+      "old_size": null,
+      "minimum_separation_mm": 0.38,
+      "offset_from_minimum_mm": 0.004,
+      "expected_native_legal": true,
+      "factory_legal": true,
+      "native_legal": true,
+      "factory_matches_native": true,
+      "native_violation_types": []
+    }
+  ],
+  "limitations": [
+    "Fixture intentionally contains negative clearance cases; its totalDRC count is not zero and it is not a productionPCB.",
+    "Positive/negative geometry checks do not replace native clearance, all-net/21DC/GND/HS/quiet and final fabrication checks on a merged routing candidate.",
+    "This correction does not modify sourceCAD/rules or retrospectively rewrite any V2 execution receipt."
+  ],
+  "artifact_sha256": {
+    "build/card-completion-eight-cleaned-addonly/trial-008.kicad_pcb": "fb1035dc0896dbd848b27280e30fb9a51a2c000c1dcd3466466285eab5427824",
+    "build/card-completion-eight-cleaned-addonly/trial-008.kicad_pro": "e7057c759f65b86c5db6e35d7523043f519a3cce3b0d3c76fab954fb2303ccaf",
+    "build/card-completion-eight-cleaned-addonly/trial-008.kicad_dru": "06c12277240bf12531a4b9433dab77f8bf932badb6351a42376ad0310c5070eb",
+    "build/card-native-via-search-test/fixture.kicad_pcb": "66bd443c5301b8c4750c562665e5a9420ac2406d4b2e3c8d9a13301d839bba2a",
+    "build/card-native-via-search-test/native-drc.json": "9f7492e44e0fd03fecb723369823116e6f3e1c755ce7d518112c4ea2462a9c9a",
+    "build/card-native-via-search-test/result.json": "3d36caa14b94e5b89e380598cddb17ee8b33cae3f43f3e2b6594a2c09b1e99ff",
+    "build/card-native-via-search-test/rejected-exemption.kicad_pcb": "bbac18c5568994f4ee90d41e39934239e9dbe9b9fa1c95f75a52b3c30b2b0247",
+    "build/card-native-via-search-test/rejected-exemption-native-drc.json": "1c0b59c22d542f2a139969245b81cee766210cd835f28201513770958434711e",
+    "build/card-native-via-search-test/rejected-exemption-result.json": "fd53b51ed4a1584272c0f02d47458222f919f33ee66b7665adece58e23779ab7",
+    "build/card-completion-general-final/eight_native_via_search.py": "6e4c1f2d922e6f7e2609a0150871ae8c50708701150f80b018bb7864799f2a6f",
+    "build/fr-native-equivalent-v2/native_translation.py": "da3ac935ad8c004a89a0433a7e9c55fd7f46fed3d5c574fc03ff64ae3b2cecbc"
+  }
+}

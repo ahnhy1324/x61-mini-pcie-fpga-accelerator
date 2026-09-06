@@ -1,6 +1,6 @@
 {
   "status": "DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION",
-  "calculation_revision": 2,
+  "calculation_revision": 5,
   "sources": {
     "fpga_operating_limits": "https://www.latticesemi.com/view_document?document_id=50461",
     "fpga_package_reference": "https://www.latticesemi.com/view_document?document_id=210",
@@ -14,6 +14,26 @@
     "reset_capacitor": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD",
     "thermal_metrics": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
   },
+  "calculation_source_sha256": {
+    "card_power_design.py": "c7364e6433063e908ed1de5d8dd4e44b311b3e000f29e676d04876d8a73c39ed",
+    "calculate_card_operating_envelope.py": "44a6c2f9025f410e30ee2468e6ec70499b1b9322e74def8248a69d6385454e87",
+    "calculate_card_thermal.py": "a3f33d6b8318c3c91cc8dd15453ce4ecb38590cddb15d40218ab3c0cc6bcb08a"
+  },
+  "geometry_basis": {
+    "PCB_geometry_used": false,
+    "thermal_field_solution": false,
+    "scope": "Canonical rail voltage/load heat envelope only; no six- or eight-layer PCB temperature or PDN qualification is inferred."
+  },
+  "input_envelope_document": "docs/card-input-operating-envelope.md",
+  "main_overhead_planning_W": 0.15,
+  "RAW_current_bookkeeping": {
+    "long_feed_C17_FB1_A": 0.080275,
+    "long_feed_C17_FB2_A": 0.040225,
+    "long_feed_total_A": 0.1205,
+    "local_regulator_feedback_bound_A": 0.00016,
+    "source_total_A": 0.12066,
+    "scope": "Local R11/R12 feedback is inside150mW overhead; do not add its power again or put its160uA into both long branches. Final GND assigns that return to R12.2 instead of the U5 lump."
+  },
   "fpga_mpn": "LFE5UM-25F-8BG381C",
   "fpga_recommended_junction_c": [
     0,
@@ -21,18 +41,18 @@
   ],
   "fpga_absolute_max_junction_c": 125,
   "project_junction_target_c": 75,
-  "fpga_assigned_heat_w": 1.5119400000000003,
-  "fpga_maximum_dc_rail_heat_w": 1.5320134276945487,
+  "fpga_assigned_heat_w": 0.8333987755102041,
+  "fpga_maximum_dc_rail_heat_w": 0.8440333075578957,
   "rails": [
     {
       "ref": "U3",
       "net": "CORE_1V1",
       "voltage_v": 1.1322,
-      "current_a": 0.9,
-      "output_w": 1.0189800000000002,
-      "maximum_dc_voltage_v": 1.1466609546146616,
-      "maximum_dc_output_w": 1.0319948591531953,
-      "local_loss_planning_w_at_80pct": 0.28114500000000003
+      "current_a": 0.3,
+      "output_w": 0.33966,
+      "maximum_dc_voltage_v": 1.1450820641537607,
+      "maximum_dc_output_w": 0.3435246192461282,
+      "local_loss_planning_w_at_80pct": 0.111315
     },
     {
       "ref": "U4",
@@ -40,42 +60,42 @@
       "voltage_v": 1.848,
       "current_a": 0.1,
       "output_w": 0.18480000000000002,
-      "maximum_dc_voltage_v": 1.8738407954887217,
-      "maximum_dc_output_w": 0.18738407954887218,
+      "maximum_dc_voltage_v": 1.8713688285919017,
+      "maximum_dc_output_w": 0.18713688285919017,
       "local_loss_planning_w_at_80pct": 0.0726
     },
     {
       "ref": "U5",
       "net": "AUX_2V5",
-      "voltage_v": 2.568,
+      "voltage_v": 2.574489795918367,
       "current_a": 0.12,
-      "output_w": 0.30816,
-      "maximum_dc_voltage_v": 2.605287408270677,
-      "maximum_dc_output_w": 0.3126344889924812,
-      "local_loss_planning_w_at_80pct": 0.10344
+      "output_w": 0.30893877551020404,
+      "maximum_dc_voltage_v": 2.6114317121048116,
+      "maximum_dc_output_w": 0.31337180545257737,
+      "local_loss_planning_w_at_80pct": 0.103634693877551
     }
   ],
   "main_efficiency_sensitivity": [
     {
       "assumed_efficiency": 0.8,
-      "main_input_w_before_upstream_loss": 2.008725,
-      "input_current_at_3V_a": 0.669575,
-      "profile_0p7A_headroom_w_at_3V": 0.091275,
-      "maximum_dc_rail_case_w_before_upstream_loss": 2.033816784618186
+      "main_input_w_before_upstream_loss": 1.191748469387755,
+      "input_current_at_3V_a": 0.3972494897959183,
+      "profile_0p7A_headroom_w_at_3V": 0.9082515306122452,
+      "maximum_dc_rail_case_w_before_upstream_loss": 1.2050416344473696
     },
     {
       "assumed_efficiency": 0.75,
-      "main_input_w_before_upstream_loss": 2.1347200000000006,
-      "input_current_at_3V_a": 0.7115733333333335,
-      "profile_0p7A_headroom_w_at_3V": -0.03472000000000053,
-      "maximum_dc_rail_case_w_before_upstream_loss": 2.161484570259398
+      "main_input_w_before_upstream_loss": 1.2611983673469387,
+      "input_current_at_3V_a": 0.4203994557823129,
+      "profile_0p7A_headroom_w_at_3V": 0.8388016326530614,
+      "maximum_dc_rail_case_w_before_upstream_loss": 1.2753777434105276
     },
     {
       "assumed_efficiency": 0.7,
-      "main_input_w_before_upstream_loss": 2.2787142857142864,
-      "input_current_at_3V_a": 0.7595714285714288,
-      "profile_0p7A_headroom_w_at_3V": -0.17871428571428627,
-      "maximum_dc_rail_case_w_before_upstream_loss": 2.307390610992212
+      "main_input_w_before_upstream_loss": 1.3405696793002917,
+      "input_current_at_3V_a": 0.4468565597667639,
+      "profile_0p7A_headroom_w_at_3V": 0.7594303206997084,
+      "maximum_dc_rail_case_w_before_upstream_loss": 1.355761867939851
     }
   ],
   "usb_external_mode": {
@@ -97,23 +117,23 @@
   "allowable_effective_thermal_resistance": [
     {
       "ambient_c": 35,
-      "maximum_effective_rtheta_for_85C_K_per_W": 32.63678966263535,
-      "maximum_effective_rtheta_for_75C_target_K_per_W": 26.10943173010828
+      "maximum_effective_rtheta_for_85C_K_per_W": 59.23936834278343,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 47.39149467422674
     },
     {
       "ambient_c": 50,
-      "maximum_effective_rtheta_for_85C_K_per_W": 22.845752763844747,
-      "maximum_effective_rtheta_for_75C_target_K_per_W": 16.318394831317676
+      "maximum_effective_rtheta_for_85C_K_per_W": 41.4675578399484,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 29.619684171391715
     },
     {
       "ambient_c": 60,
-      "maximum_effective_rtheta_for_85C_K_per_W": 16.318394831317676,
-      "maximum_effective_rtheta_for_75C_target_K_per_W": 9.791036898790605
+      "maximum_effective_rtheta_for_85C_K_per_W": 29.619684171391715,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 17.77181050283503
     },
     {
       "ambient_c": 70,
-      "maximum_effective_rtheta_for_85C_K_per_W": 9.791036898790605,
-      "maximum_effective_rtheta_for_75C_target_K_per_W": 3.263678966263535
+      "maximum_effective_rtheta_for_85C_K_per_W": 17.77181050283503,
+      "maximum_effective_rtheta_for_75C_target_K_per_W": 5.923936834278343
     }
   ],
   "JEDEC_reference_only": {

@@ -147,7 +147,7 @@ def audit(board):
     clearance = min(q.distance(obstacle) for q in lines) - WIDTH / 2
     legal = clearance >= CLEARANCE - .000002
     measurement = Measurements(board)
-    ground = measurement.planes[p.In4_Cu]
+    ground = measurement.planes[board.GetLayerID(Support(board).profile.ground[-1])]
     gap = centerline.difference(ground).length
     noise = []
     for net in ('USB_BUCK_SW', 'USB_XI', 'USB_XO', 'USB_DP_PORT',

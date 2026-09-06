@@ -1,0 +1,43 @@
+{
+  "before_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
+  "after_sha256": "57490802a70ce50ab4c00e7dfa4f31b554c997e67d47b13a1f47e59efbeec424",
+  "change": {
+    "text": "REGULATED / CURRENT LIMITED DC ONLY",
+    "from_mm": [
+      155,
+      71
+    ],
+    "to_mm": [
+      179,
+      65
+    ]
+  },
+  "non_text_bytes_exact": true,
+  "visual_reason": "Top 3D image shows the current-limit instruction hidden by JP2 terminal-block body. Move it into the unused top-right header area.",
+  "reference_change": {
+    "ref": "JP1",
+    "from_mm": [
+      115,
+      72
+    ],
+    "to_mm": [
+      108,
+      75
+    ],
+    "reason": "JP1 reference was also under the terminal body."
+  },
+  "date": "2026-09-06",
+  "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
+  "comparison": "git HEAD native bytes, with exactly two text-position replacements; all other bytes identical",
+  "checks": {
+    "DRC_errors": 0,
+    "DRC_warnings": 0,
+    "unconnected": 0,
+    "schematic_parity": 0
+  },
+  "visual_inspection": {
+    "method": "Direct inspection of KiCad top render after both corrections",
+    "result": "Power-source instruction and JP1 reference readable outside terminal-block bodies"
+  },
+  "routing_measurements_reuse": "Copper, pad, drill, zone, component placement and model data are byte-identical. Previous DC and differential-route measurements are reused explicitly; exports are refreshed."
+}

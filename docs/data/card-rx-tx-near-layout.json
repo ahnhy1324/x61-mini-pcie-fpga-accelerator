@@ -1,0 +1,157 @@
+{
+  "status": "REVIEWED_LOCAL_ROUTING_DELTA_NOT_COMPLETE_CARD_OR_FAB_RELEASE",
+  "audit": {
+    "input_sha256": "6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799",
+    "candidate_sha256": "e2ff6be0e28b104a5518aac7fec4e1047219382f6e049115a7447891b77134f5",
+    "logical_pad_net_parity": true,
+    "shared_old_copper_exact": true,
+    "retired_copper_by_net": {
+      "RX_1V1": 29,
+      "GND": 8,
+      "TX_1V1": 7,
+      "PROGRAM_N": 2,
+      "IO_1V8": 4,
+      "/configuration/SPI_IO1": 1,
+      "SPI_IO3": 1,
+      "JTAG_TDO": 1,
+      "SPI_CLK_SRC": 1,
+      "DONE": 1,
+      "/configuration/SPI_IO0": 1,
+      "SPI_IO2": 1,
+      "CORE_1V1": 2
+    },
+    "retired_count": 59,
+    "added_count": 62,
+    "footprint_count": 307,
+    "physical_pad_objects": 1324,
+    "electrical_numbered_pad_count": 1273,
+    "tracks": 1765,
+    "vias": 369,
+    "unconnected_airwires": 146,
+    "drc_counts": {
+      "via_dangling": 17,
+      "track_dangling": 16
+    },
+    "supplies": {
+      "CORE_1V1": {
+        "source_connected_pad_count": 51,
+        "total_pads": 51,
+        "disconnected_pads": [],
+        "pass": true
+      },
+      "IO_1V8": {
+        "source_connected_pad_count": 88,
+        "total_pads": 88,
+        "disconnected_pads": [],
+        "pass": true
+      },
+      "RX_1V1": {
+        "source_connected_pad_count": 5,
+        "total_pads": 5,
+        "disconnected_pads": [],
+        "pass": true
+      },
+      "TX_1V1": {
+        "source_connected_pad_count": 7,
+        "total_pads": 7,
+        "disconnected_pads": [],
+        "pass": true
+      }
+    },
+    "ground": {
+      "main_plane_connected_pads": 340,
+      "isolated_pad_count": 0
+    },
+    "highspeed_reference_gap_count": 0,
+    "moved_or_replaced_refs": [
+      "FB4",
+      "R56",
+      "FB5",
+      "R26",
+      "C26",
+      "R16",
+      "C80",
+      "C79",
+      "R20",
+      "R22",
+      "C27"
+    ]
+  },
+  "current_budget_A": {
+    "RX_1V1": 0.03,
+    "TX_1V1": 0.06,
+    "shared_CORE_feed": 0.09
+  },
+  "conservative_85C_explicit_copper_drop_mV": {
+    "RX_after_bead": 1.4617754289766156,
+    "TX_T10_after_bead": 0.6741148196953537,
+    "TX_T7_after_bead_max": 1.149044591372291,
+    "CORE_plane_contact_to_FB4_1": 0.6405704450880907,
+    "CORE_plane_contact_to_FB5_1": 0.28094355974311236
+  },
+  "loaded_recovery_residual_mV_after_this_explicit_copper": {
+    "RX": 1.501654125935294,
+    "TX_T10": 1.7109416205615338
+  },
+  "excluded_losses": [
+    "regulator-to-selected CORE plane contact",
+    "local GND offset/return resistance",
+    "manufacturing minimum copper/plating and width",
+    "ripple above the existing allocated peak",
+    "dynamic filter impedance and transient response"
+  ],
+  "R16": {
+    "mpn": "RC0201FR-0733RL",
+    "resistance_ohm": 33,
+    "tolerance": 0.01,
+    "tcr_ppm_C": 200,
+    "height_max_mm": 0.26,
+    "power_70C_W": 0.05,
+    "derated_power_85C_W": 0.03636363636363636,
+    "resistance_85C_ohm_screen": [
+      32.27796,
+      33.72996
+    ],
+    "source_lead_mm": 2.960954029695619,
+    "source_vias": 1,
+    "clock_pullup_branch_mm": 13.065636364041332,
+    "load_lead_mm": 7.3274229346810165,
+    "load_vias": 2,
+    "clock_SI_status": "No waveform/IBIS timing qualification; source series topology retained, R24 1k pullup branch remains explicit",
+    "public_price_observation": {
+      "checked_date": "2026-09-06",
+      "currency": "USD",
+      "distributor": "DigiKey",
+      "stock": 2746392,
+      "cut_tape_MOQ": 1,
+      "quantity_breaks": {
+        "1": 0.1,
+        "10": 0.034,
+        "25": 0.0252
+      },
+      "cost_10pcs_cut_tape_USD": 0.34,
+      "excluded": "shipping, tax, assembly feeder attrition and assembly charges; Digi-Reel is a different service with a $7 fee",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0733RL/1948893"
+    }
+  },
+  "sources_sha256": {
+    "R16-exact.pdf": "c4375a9219c2069319351f473930adb2b131064906284f8a100af0e9f3878c4e",
+    "RC-L-series.pdf": "b80f358249670ed09fc70f3608ea610b37ad5831f1eabb6c304d1a3715b6bd85"
+  },
+  "subsequent_strict_return_distance_review": {
+    "status": "FAIL_ON_FROZEN_E2FF_CANDIDATE",
+    "net": "HOST_TX_N",
+    "signal_via_xy_mm": [
+      111.6,
+      108.82
+    ],
+    "nearest_ground_via_xy_mm": [
+      113.3,
+      107.27
+    ],
+    "distance_mm": 2.30054,
+    "project_max_mm": 2.0,
+    "reference_gap_zero_is_separate_check": true,
+    "required_followup": "Add legal GND stitching via on final merged board and rerun return-distance audit; not applied to this frozen candidate."
+  }
+}

@@ -188,7 +188,7 @@ def step_vertex_extent(path):
             'declares_mm':bool(re.search(r'SI_UNIT\s*\(\s*\.MILLI\.\s*,\s*\.METRE\.\s*\)',s)),
             'xyz_ranges':[[round(min(p[i] for p in pts),6),round(max(p[i] for p in pts),6)] for i in range(3)] if pts else None}
 
-def check_package_balls(board):
+def check_package_balls(board, output_root=None):
     model=ROOT/'review/3d/vendor/CABGA381_LAT.step'
     d=dict(re.findall(r'#(\d+)\s*=\s*(.*?);',model.read_text(),re.S))
     def coords(v): return list(map(float,re.search(r'\(([^()]*)\)\s*\)$',v)[1].split(',')))
@@ -215,10 +215,10 @@ def check_package_balls(board):
         'model_lowest_ball_mm':round(min(b['center'][2]-b['radius'] for b in balls),6),
         'limitation':'Ideal full spheres: diameter0.4572 and body underside0.456 differ from package drawing b max0.45 and A1 max0.35. Overall top1.755 is below1.76 max. Do not use to approve ball shape, solder joint or standoff tolerances.',
         'matches':[{'pad':ref,'pcb_xy_mm':list(xy),'model_source_xyz_mm':centers[xy]['center']} for ref,xy in sorted(pads.items())]}
-    (ROOT/'review/3d/cabga381-package-check.json').write_text(json.dumps(report,indent=2)+'\n')
+    (Path(output_root or ROOT/'review')/'3d/cabga381-package-check.json').write_text(json.dumps(report,indent=2)+'\n')
     return {k:v for k,v in report.items() if k!='matches'}
 
-def check_samtec_tails(board):
+def check_samtec_tails(board, output_root=None):
     model=ROOT/'review/3d/vendor/PCIE-164-02-F-D-TH.stp'
     d=dict(re.findall(r'#(\d+)\s*=\s*(.*?);',model.read_text(),re.S));points=[]
     for v in d.values():
@@ -249,15 +249,35 @@ def check_samtec_tails(board):
         'offset_mm':[-9.51738,0,0],'rotation_deg':[-90,0,0],
         'model_peg_centers_x_mm':[-84.795,-11.6586],'pcb_peg_centers_x_mm':[-84.8,-11.65],
         'maximum_peg_center_error_mm':0.0086,'drawing_model_height_difference_open':True,'matches':matches}
-    (ROOT/'review/3d/samtec164-placement-check.json').write_text(json.dumps(report,indent=2)+'\n')
+    (Path(output_root or ROOT/'review')/'3d/samtec164-placement-check.json').write_text(json.dumps(report,indent=2)+'\n')
     return {k:v for k,v in report.items() if k!='matches'}
 
-def audit():
+def selected_projects(project=None, pcb_path=None):
+    return [(id,title,str(Path(pcb_path).resolve().relative_to(ROOT)).replace('\\','/') if pcb_path else file)
+            for id,title,file in PROJECTS if project is None or project==id]
+
+def footprint_library(board_path, nickname):
+    """Resolve the saved local library table for isolated PCB snapshots, too."""
+    table=board_path.parent/'fp-lib-table'
+    if table.is_file():
+        text=table.read_text(encoding='utf-8')
+        for match in re.finditer(r'\(lib\s',text):
+            block=text[match.start():end_expr(text,match.start())]
+            fields={name:json.loads(value) for name,value in re.findall(r'\((name|uri)\s+("(?:[^"\\]|\\.)*")\)',block)}
+            if fields.get('name')==nickname:
+                uri=fields.get('uri','').replace('${KIPRJMOD}',str(board_path.parent))
+                uri=uri.replace('${KICAD9_FOOTPRINT_DIR}',os.environ.get('KICAD9_FOOTPRINT_DIR',str(MODEL_DIR.parent/'footprints')))
+                return Path(uri).resolve()
+    local=board_path.parent/(nickname+'.pretty')
+    return local if local.is_dir() else MODEL_DIR.parent/'footprints'/(nickname+'.pretty')
+
+def audit(project=None, pcb_path=None, output_root=None):
     from card_vendor_models import MODEL_BINDINGS as reviewed_package_bindings
+    output=Path(output_root or ROOT/'review');(output/'3d').mkdir(parents=True,exist_ok=True)
     projects=[]; stock_cache={}; extents_cache={}
     def binding(m):
         return (m.m_Filename,tuple(getattr(m.m_Offset,k) for k in 'xyz'),tuple(getattr(m.m_Rotation,k) for k in 'xyz'),tuple(getattr(m.m_Scale,k) for k in 'xyz'))
-    for id,title,file in PROJECTS:
+    for id,title,file in selected_projects(project,pcb_path):
         path=ROOT/file; board=pcb.LoadBoard(str(path)); footprints=[]
         for f in sorted(board.GetFootprints(),key=lambda f:(re.sub(r'\d','',f.GetReference()),int(re.sub(r'\D','',f.GetReference()) or 0))):
             ref=f.GetReference(); models=[]
@@ -282,11 +302,10 @@ def audit():
             if status=='stock':
                 key=(str(f.GetFPID().GetLibNickname()),str(f.GetFPID().GetLibItemName()))
                 if key not in stock_cache:
-                    local_library=path.parent/(key[0]+'.pretty')
-                    library=local_library if local_library.is_dir() else MODEL_DIR.parent/'footprints'/(key[0]+'.pretty')
+                    library=footprint_library(path,key[0])
                     stock=pcb.FootprintLoad(str(library),key[1]) if library.is_dir() else None
                     stock_cache[key]=[binding(m) for m in stock.Models()] if stock else None
-                stock_match=stock_cache[key]==[binding(m) for m in f.Models()]
+                stock_match=None if stock_cache[key] is None else stock_cache[key]==[binding(m) for m in f.Models()]
             note={'not_applicable':'Bare board feature: native PCB/pad/hole geometry; no installed component body.',
                   'stock':'Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.',
                   'vendor':('Official Hirose CX90M-16P STEP; 18 SMT contacts and four shell tabs aligned; notch R0.25 nominal model clearance verified separately.' if ref=='J3' else 'Official TE customer view model Rev D; footprint alignment inspected using asymmetric pegs and contact rows.' if ref=='JM1' else 'Official Samtec/CADENAS exact-part AP214 STEP; all 164 tail centers and locating pegs compared with footprint. Nominal housing/tail drawing differences remain open.'),
@@ -309,6 +328,7 @@ def audit():
             issues += [{'severity':'warning','title':'JC1 vendor CAD does not replace the mechanical drawing','detail':'Official exact-part STEP obtained without email/login. Model top10.0244 mm / tail3.302 mm differ from drawing11 mm / 2.31 mm; pin centers match within0.0054 mm and pegs within0.0086 mm. Source drawing and physical part verification remain required.'},
                        {'severity':'warning','title':'Bench fixture has a separate assembly model','detail':'See review/3d/bench-mechanics for the Pi 5, baseplate, supports and cable envelope. Source board hashes and nominal clearances are recorded there; actual fastening and cable tolerances remain to be measured.'}]
         projects.append({'id':id,'title':title,'board':file,'board_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),
+                         'copper_layers':[board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack()],
                          'board_thickness_mm':pcb.ToMM(board.GetDesignSettings().GetBoardThickness()),
                          'counts':dict(collections.Counter(f['status'] for f in footprints)),
                          'dnp_refs':[f['ref'] for f in footprints if f['dnp']],
@@ -316,7 +336,7 @@ def audit():
                          'views':[{'label':label+(' — DNP omitted; U1 uses matching-package library CAD' if id=='card' else ' — official Samtec/TE connector models; DNP omitted'),'path':f'assets/3d/{id}-{view}.png'} for view,label in [('top','Top'),('bottom','Bottom'),('oblique','Oblique')]],
                          'exports':[{'label':'Assembly STEP — DNP omitted; '+('U1 matching-package library CAD' if id=='card' else 'official Samtec/TE connector models'),'path':f'3d/{id}-assembly.step'}],
                          'footprints':footprints,'issues':issues})
-        projects[-1]['geometry_correspondence']=check_package_balls(board) if id=='card' else check_samtec_tails(board)
+        projects[-1]['geometry_correspondence']=check_package_balls(board,output) if id=='card' else check_samtec_tails(board,output)
         projects[-1]['height_review'] = ({
             'top_limit_mm':2.4,'bottom_limit_mm':1.35,
             'U1_max_package_height_mm':1.76,'U1_nominal_top_margin_mm':0.64,
@@ -328,29 +348,46 @@ def audit():
             'status':'open','note':'Carrier extents here; full nominal fixture geometry is in review/3d/bench-mechanics. Actual insertion, cable and mechanical tolerances still require specimen checks.'
         })
     report={'schema_version':1,'tool':'KiCad 9.0.7 pcbnew / kicad-cli','sources':SOURCES,'projects':projects}
-    (ROOT/'review/data').mkdir(parents=True,exist_ok=True)
-    (ROOT/'review/data/models.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    (output/'data').mkdir(parents=True,exist_ok=True)
+    (output/'data/models.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     print(json.dumps({p['id']:p['counts'] for p in projects}))
+    return report
 
-def render(project=None):
-    out=ROOT/'review/assets/3d';out.mkdir(parents=True,exist_ok=True)
-    for id,title,file in PROJECTS:
-        if project is not None and project!=id: continue
+def render(project=None, pcb_path=None, output_root=None):
+    output=Path(output_root or ROOT/'review');out=output/'assets/3d';out.mkdir(parents=True,exist_ok=True)
+    (output/'3d').mkdir(parents=True,exist_ok=True)
+    for id,title,file in selected_projects(project,pcb_path):
         for view in ['top','bottom','oblique']:
             args=[str(CLI),'pcb','render','-o',str(out/f'{id}-{view}.png'),'--width','1800','--height','1400',
                   '--quality','high','--background','opaque','--zoom','0.70' if view=='oblique' else '0.90','--side','bottom' if view=='bottom' else 'top']
             if view=='oblique': args += ['--rotate','35,0,25','--perspective','--floor']
             result=subprocess.run(args+[str(ROOT/file)],capture_output=True)
-            (ROOT/f'review/3d/{id}-{view}-render.log').write_bytes(result.stdout+result.stderr)
+            (output/f'3d/{id}-{view}-render.log').write_bytes(result.stdout+result.stderr)
             if result.returncode: raise RuntimeError(f'Render failed: {id}/{view}')
-        args=[str(CLI),'pcb','export','step','-f','--no-dnp','--subst-models','--include-pads','--include-tracks','-o',str(ROOT/f'review/3d/{id}-assembly.step'),str(ROOT/file)]
+        args=[str(CLI),'pcb','export','step','-f','--no-dnp','--subst-models','--include-pads','--include-tracks','-o',str(output/f'3d/{id}-assembly.step'),str(ROOT/file)]
         result=subprocess.run(args,capture_output=True)
-        (ROOT/f'review/3d/{id}-step-export.log').write_bytes(result.stdout+result.stderr)
+        (output/f'3d/{id}-step-export.log').write_bytes(result.stdout+result.stderr)
         if result.returncode: raise RuntimeError(f'STEP export failed: {id}')
         print(f'{id}: rendered 3 views and assembly STEP',flush=True)
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--apply-models',action='store_true');parser.add_argument('--render',action='store_true');parser.add_argument('--project',choices=['card','bench']);args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--apply-models',action='store_true');parser.add_argument('--render',action='store_true');parser.add_argument('--project',choices=['card','bench'])
+    parser.add_argument('--pcb',type=Path,help='Read-only source override; requires --project and isolated --output-root')
+    parser.add_argument('--output-root',type=Path,help='Alternative artifact root under build/; defaults to review/')
+    args=parser.parse_args()
+    if args.pcb and (not args.project or not args.output_root or args.apply_models):
+        parser.error('--pcb requires --project and --output-root, and cannot apply models')
+    if args.output_root:
+        args.output_root=args.output_root.resolve()
+        if not args.output_root.is_relative_to(ROOT/'build') or args.apply_models:
+            parser.error('Isolated output must stay under build/; model mutation is not allowed in this mode')
+    if args.pcb:
+        args.pcb=args.pcb.resolve()
+        if not args.pcb.is_file() or not args.pcb.is_relative_to(ROOT):parser.error('--pcb must be an existing repository PCB')
     if args.apply_models: apply(args.project)
-    audit()
-    if args.render: render(args.project)
+    before={file:hashlib.sha256((ROOT/file).read_bytes()).hexdigest() for _,_,file in selected_projects(args.project,args.pcb)}
+    # Historical default review keeps both projects in models.json even when
+    # --project selects only one model-application/render operation.
+    audit(args.project if args.output_root or args.pcb else None,args.pcb,args.output_root)
+    if args.render: render(args.project,args.pcb,args.output_root)
+    assert before=={file:hashlib.sha256((ROOT/file).read_bytes()).hexdigest() for file in before},'Read-only 3D export changed source PCB'

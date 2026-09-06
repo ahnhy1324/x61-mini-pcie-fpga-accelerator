@@ -185,7 +185,7 @@ if 'U30' not in parts:
     for label,y in [('J2 FRONT 1V8',110.5),('1 VTREF 2 GND',111.8),('3 TCK 4 TMS',113.1),('5 TDI 6 TDO',114.4)]:
         silk(label,121.2,y,pcb.B_SilkS)
 else:
-    short_labels=['PRG','INI','DON','PGI','ALL','FLT','VIN','1V1','1V8','2V5','GND','VB5','U33','CC1','CC2','PWE','ARM','SEL','OEN','UEN','UFL','UB3','SRC','SLT','VOK','IOK','COK','AOK']
+    short_labels=['PRG','INI','DON','PGI','ALL','FLT','VIN','1V1','1V8','2V5','GND','VB5','3V3','CC1','CC2','PWE','ARM','SEL','OEN','UEN','UFL','UB3','SRC','SLT','VOK','IOK','COK','AOK']
     test_refs=sorted((r for r in footprints if r.startswith('TP')),key=lambda r:int(r[2:]))
     assert len(test_refs)==len(short_labels)
     for i,(ref,label) in enumerate(zip(test_refs,short_labels)):

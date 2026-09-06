@@ -1,0 +1,848 @@
+{
+  "status": "INPUT_ONLY_SNAPSHOT_NOT_FULL_PDN_ACCEPTANCE",
+  "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-input-eight-e887\\input.kicad_pcb",
+  "source_sha256": "e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86",
+  "copper_layer_count": 8,
+  "runtime": {
+    "KiCad": "9.0.7",
+    "numpy": "2.3.5",
+    "shapely": "2.1.2"
+  },
+  "metadata_mismatch_explicitly_allowed": true,
+  "components": {
+    "R114": {
+      "actual_value": "57.6k 0.1% 25ppm",
+      "actual_MPN": "RT0402BRD0757K6L",
+      "selected_value": "57.6k 0.1% 25ppm",
+      "selected_MPN": "RT0402BRD0757K6L",
+      "metadata_match": true
+    },
+    "R115": {
+      "actual_value": "10k 0.1% 25ppm",
+      "actual_MPN": null,
+      "selected_value": "10k 0.01% 5ppm",
+      "selected_MPN": "RNCF0402TKY10K0",
+      "metadata_match": false
+    }
+  },
+  "conditions": {
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_factor": 0.95,
+    "source_V": 3.003,
+    "separate_GND_ripple_other_V": 0.04,
+    "contact_per_pin_ohm": 0.05,
+    "TPS2117_Ron_engineering_ceiling_ohm": 0.05,
+    "TPS2553_DBV_maximum_Ron_ohm": 0.135,
+    "efficiency_floor": 0.75,
+    "overhead_W": 0.15,
+    "relative_C11_U5_GND_other_V": 0.005,
+    "sense_wire_allocation_V": 1e-05
+  },
+  "load_A": {
+    "CORE": 0.3,
+    "IO": 0.1,
+    "AUX": 0.12
+  },
+  "actual_stack_z_mm": {
+    "F.Cu": 0.0175,
+    "In1.Cu": 0.15190000000000003,
+    "In2.Cu": 0.28690000000000004,
+    "In3.Cu": 0.4419,
+    "In4.Cu": 0.5769,
+    "In5.Cu": 0.7319,
+    "In6.Cu": 0.8669,
+    "B.Cu": 1.0013
+  },
+  "thresholds": {
+    "nominal_fall": 2.704,
+    "minimum_fall": 2.6560228554510514,
+    "maximum_fall": 2.7524076161372713,
+    "maximum_release": 2.820500602149332,
+    "recommended_minimum": 2.4,
+    "trip_margin_above_minimum": 0.2560228554510515
+  },
+  "source_models_ohm": {
+    "ideal": 0.03788599745477514,
+    "explicit_centerline_reduced": 0.054476385718101844
+  },
+  "VIN_transfer_ohm": [
+    [
+      0.053484185712304136,
+      0.050810979625533007,
+      0.05185638458559844,
+      0.052702419821918076
+    ],
+    [
+      0.050810979625533,
+      0.052438780752237076,
+      0.05081097962553364,
+      0.050810979625533
+    ],
+    [
+      0.05185638458559841,
+      0.050810979625533624,
+      0.05622191844073204,
+      0.05185638458559841
+    ],
+    [
+      0.052702419821918076,
+      0.050810979625533007,
+      0.051856384585598436,
+      0.052702419821918076
+    ]
+  ],
+  "scenarios": {
+    "canonical_output_DC_max": {
+      "rail_voltage_V": {
+        "CORE": 1.1450820641537607,
+        "IO": 1.8713688285919017,
+        "AUX": 2.6114317121048116
+      },
+      "powers_W": [
+        0.49553282566150425,
+        0.28701584381225353,
+        0.4553290739367698,
+        0.0375
+      ],
+      "models": {
+        "ideal_pad_annulus_source_and_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2763701831670793,
+              0.27369697708030816,
+              0.2747423820403736,
+              0.27558841727669325
+            ],
+            [
+              0.27369697708030816,
+              0.27532477820701223,
+              0.27369697708030877,
+              0.27369697708030816
+            ],
+            [
+              0.27474238204037355,
+              0.27369697708030877,
+              0.2791079158955072,
+              0.27474238204037355
+            ],
+            [
+              0.27558841727669325,
+              0.27369697708030816,
+              0.2747423820403736,
+              0.27558841727669325
+            ]
+          ],
+          "currents_A": [
+            0.17452008890007562,
+            0.10106556662102467,
+            0.16038373175571533,
+            0.01320636806547649
+          ],
+          "total_A": 0.44917575534229204,
+          "VIN_V": {
+            "U3.6": 2.839402780417043,
+            "U4.6": 2.8398974389418368,
+            "U5.6": 2.8389978768563227,
+            "C11.1": 2.8395392142697324
+          },
+          "hold_margin_mV": 87.13159813246119,
+          "loaded_recovery_margin_mV": 19.028612120400258,
+          "U5_steady_dropout_headroom_mV": 201.4408608715108,
+          "input_allocation_remaining_A": 0.2508242446577079,
+          "solver_residual_V": 3.1086244689504383e-15,
+          "iterations": 10
+        },
+        "reduced_SOURCE_plus_width_contact_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.292960571430406,
+              0.29028736534363486,
+              0.2913327703037003,
+              0.29217880554001996
+            ],
+            [
+              0.29028736534363486,
+              0.29191516647033894,
+              0.2902873653436355,
+              0.29028736534363486
+            ],
+            [
+              0.29133277030370025,
+              0.2902873653436355,
+              0.2956983041588339,
+              0.29133277030370025
+            ],
+            [
+              0.29217880554001996,
+              0.29028736534363486,
+              0.2913327703037003,
+              0.29217880554001996
+            ]
+          ],
+          "currents_A": [
+            0.1750016685443839,
+            0.1013443545398006,
+            0.16082642960978344,
+            0.013242806875372654
+          ],
+          "total_A": 0.4504152595693406,
+          "VIN_V": {
+            "U3.6": 2.8315891487390434,
+            "U4.6": 2.8320851725345473,
+            "U5.6": 2.831183127310258,
+            "C11.1": 2.8317259590742725
+          },
+          "hold_margin_mV": 79.31834293700123,
+          "loaded_recovery_margin_mV": 11.215356924940311,
+          "U5_steady_dropout_headroom_mV": 193.62611132544626,
+          "input_allocation_remaining_A": 0.24958474043065937,
+          "solver_residual_V": 5.773159728050814e-15,
+          "iterations": 10
+        }
+      }
+    },
+    "recommended_operating_ceiling_sensitivity": {
+      "rail_voltage_V": {
+        "CORE": 1.155,
+        "IO": 1.89,
+        "AUX": 2.625
+      },
+      "powers_W": [
+        0.49949999999999994,
+        0.2895,
+        0.45749999999999996,
+        0.0375
+      ],
+      "models": {
+        "ideal_pad_annulus_source_and_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2763701831670793,
+              0.27369697708030816,
+              0.2747423820403736,
+              0.27558841727669325
+            ],
+            [
+              0.27369697708030816,
+              0.27532477820701223,
+              0.27369697708030877,
+              0.27369697708030816
+            ],
+            [
+              0.27474238204037355,
+              0.27369697708030877,
+              0.2791079158955072,
+              0.27474238204037355
+            ],
+            [
+              0.27558841727669325,
+              0.27369697708030816,
+              0.2747423820403736,
+              0.27558841727669325
+            ]
+          ],
+          "currents_A": [
+            0.175971437302038,
+            0.1019715642362989,
+            0.16119810190135112,
+            0.013210428626972354
+          ],
+          "total_A": 0.4523515320666604,
+          "VIN_V": {
+            "U3.6": 2.838528841147421,
+            "U4.6": 2.8390267636685564,
+            "U5.6": 2.838122748368201,
+            "C11.1": 2.838666409614786
+          },
+          "hold_margin_mV": 86.25879347751476,
+          "loaded_recovery_margin_mV": 18.155807465453822,
+          "U5_steady_dropout_headroom_mV": 200.56573238338916,
+          "input_allocation_remaining_A": 0.24764846793333956,
+          "solver_residual_V": 3.1086244689504383e-15,
+          "iterations": 10
+        },
+        "reduced_SOURCE_plus_width_contact_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.292960571430406,
+              0.29028736534363486,
+              0.2913327703037003,
+              0.29217880554001996
+            ],
+            [
+              0.29028736534363486,
+              0.29191516647033894,
+              0.2902873653436355,
+              0.29028736534363486
+            ],
+            [
+              0.29133277030370025,
+              0.2902873653436355,
+              0.2956983041588339,
+              0.29133277030370025
+            ],
+            [
+              0.29217880554001996,
+              0.29028736534363486,
+              0.2913327703037003,
+              0.29217880554001996
+            ]
+          ],
+          "currents_A": [
+            0.17646079185370392,
+            0.10225503450539962,
+            0.1616465025054585,
+            0.013247161600705817
+          ],
+          "total_A": 0.4536094904652679,
+          "VIN_V": {
+            "U3.6": 2.830657137785679,
+            "U4.6": 2.8311564452575957,
+            "U5.6": 2.830249915147722,
+            "C11.1": 2.8307950888137405
+          },
+          "hold_margin_mV": 78.38747267646929,
+          "loaded_recovery_margin_mV": 10.284486664408353,
+          "U5_steady_dropout_headroom_mV": 192.69289916290998,
+          "input_allocation_remaining_A": 0.24639050953473207,
+          "solver_residual_V": 6.217248937900877e-15,
+          "iterations": 10
+        }
+      }
+    }
+  },
+  "input_sense_wire_bound_V": 9.269192983753952e-06,
+  "AUX_dropout": {
+    "required_U5_VIN_V": 2.637557015984812,
+    "high_side_Ron_assumption_ohm": 0.1,
+    "L3_DCR85C_ohm": 0.050218,
+    "output_current_A": 0.12066,
+    "C11_to_U5_bound_0p7A_V": 0.0030558736985935205,
+    "minimum_fall_remaining_mV": 10.399965767645968
+  },
+  "RAW_current_bookkeeping": {
+    "long_feed_C17_to_FB1_A": 0.080275,
+    "long_feed_C17_to_FB2_A": 0.040225,
+    "long_feed_total_A": 0.1205,
+    "local_R11_R12_feedback_bound_A": 0.00016,
+    "source_total_including_local_feedback_A": 0.12066,
+    "all_monitor_and_feedback_power_in_overhead_W": 0.15,
+    "ground_reallocation_A": {
+      "R10.2": 6.5e-05,
+      "U3.4": -6.5e-05,
+      "R7.2": 6.5e-05,
+      "U4.4": -6.5e-05,
+      "R12.2": 0.00016,
+      "U5.4": -0.00016
+    },
+    "scope": "The old500uA reserve is two225uA monitors plus50uA residual. R11/R12 feedback is local, separately160uA from C17. Its power is already in150mW overhead, not added again. Move its GND injection from U5 to actual R12; never send160uA through both long post-source branches."
+  },
+  "source_topology": {
+    "SLOT_3V3": {
+      "native_source_connected": 9,
+      "native_total": 9,
+      "KCL_residual_A": 5.684341886080802e-14,
+      "all_net_pad_nodes_in_resistor_model": true
+    },
+    "SELECTED_3V3": {
+      "native_source_connected": 9,
+      "native_total": 9,
+      "KCL_residual_A": 1.1368683772161603e-13,
+      "all_net_pad_nodes_in_resistor_model": true
+    },
+    "VIN_PROTECTED": {
+      "native_source_connected": 30,
+      "native_total": 30,
+      "KCL_residual_A": 1.1368683772161603e-12,
+      "all_net_pad_nodes_in_resistor_model": true
+    }
+  },
+  "models": {
+    "width_contact": {
+      "SLOT_3V3": {
+        "net": "SLOT_3V3",
+        "source": [
+          "J1",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "J1",
+            "2"
+          ],
+          [
+            "J1",
+            "24"
+          ],
+          [
+            "J1",
+            "39"
+          ],
+          [
+            "J1",
+            "41"
+          ],
+          [
+            "J1",
+            "52"
+          ]
+        ],
+        "contact_ohm_per_port": 0.05,
+        "targets": [
+          [
+            "U33",
+            "3"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            26.12447564670212
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 9,
+        "native_total": 9,
+        "KCL_residual_A": 5.684341886080802e-14,
+        "nodes": 63,
+        "deduplicated_collinear_segments": [],
+        "branches_count": 69,
+        "branches_sha256": "488c900f7c8e19a260d4e631c20c78002c9d63ad8cc7058d1dfd9e1c310dee36"
+      },
+      "SELECTED_3V3": {
+        "net": "SELECTED_3V3",
+        "source": [
+          "U33",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "U33",
+            "2"
+          ]
+        ],
+        "contact_ohm_per_port": 0,
+        "targets": [
+          [
+            "U2",
+            "1"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            11.761521808073022
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 9,
+        "native_total": 9,
+        "KCL_residual_A": 1.1368683772161603e-13,
+        "nodes": 102,
+        "deduplicated_collinear_segments": [
+          {
+            "key": [
+              [
+                2,
+                126.365,
+                105.75
+              ],
+              [
+                2,
+                126.405,
+                105.75
+              ]
+            ],
+            "uuids": [
+              "20a6f448-c883-437b-87e7-9b61b74d747e",
+              "b992f41b-f1ac-44ff-aa21-efdc22f9236a"
+            ]
+          },
+          {
+            "key": [
+              [
+                2,
+                126.405,
+                105.75
+              ],
+              [
+                2,
+                126.74,
+                105.75
+              ]
+            ],
+            "uuids": [
+              "20a6f448-c883-437b-87e7-9b61b74d747e",
+              "b992f41b-f1ac-44ff-aa21-efdc22f9236a"
+            ]
+          },
+          {
+            "key": [
+              [
+                10,
+                127.11818,
+                90.31818
+              ],
+              [
+                10,
+                127.52727,
+                90.72727
+              ]
+            ],
+            "uuids": [
+              "2345d1ac-4e2a-4ed9-9e5a-0683211e4439",
+              "73721545-b0bd-4c0d-a22e-9b034e7747f5"
+            ]
+          },
+          {
+            "key": [
+              [
+                10,
+                127.52727,
+                90.72727
+              ],
+              [
+                10,
+                127.8,
+                91.0
+              ]
+            ],
+            "uuids": [
+              "41379f15-1bb5-46fb-ae1e-928f0c5f63e5",
+              "73721545-b0bd-4c0d-a22e-9b034e7747f5"
+            ]
+          },
+          {
+            "key": [
+              [
+                10,
+                126.98182,
+                90.18182
+              ],
+              [
+                10,
+                127.11818,
+                90.31818
+              ]
+            ],
+            "uuids": [
+              "73721545-b0bd-4c0d-a22e-9b034e7747f5",
+              "83a4cad1-9c0b-47c2-a6d3-2a12adf22d70"
+            ]
+          },
+          {
+            "key": [
+              [
+                10,
+                126.3,
+                89.5
+              ],
+              [
+                10,
+                126.98182,
+                90.18182
+              ]
+            ],
+            "uuids": [
+              "73721545-b0bd-4c0d-a22e-9b034e7747f5",
+              "cffcae73-6011-4be0-8f37-b4124e775bee"
+            ]
+          }
+        ],
+        "branches_count": 106,
+        "branches_sha256": "5d606b398667d9a5c6e27c59e8202234b09c4b07ef02d622d3327ca0ecc3fe78"
+      },
+      "VIN_PROTECTED": {
+        "net": "VIN_PROTECTED",
+        "source": [
+          "U2",
+          "6"
+        ],
+        "source_ports": [
+          [
+            "U2",
+            "6"
+          ]
+        ],
+        "contact_ohm_per_port": 0,
+        "targets": [
+          [
+            "U3",
+            "6"
+          ],
+          [
+            "U4",
+            "6"
+          ],
+          [
+            "U5",
+            "6"
+          ],
+          [
+            "C11",
+            "1"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            53.48418571230413,
+            50.81097962553301,
+            51.85638458559844,
+            52.70241982191808
+          ],
+          [
+            50.810979625533,
+            52.43878075223707,
+            50.81097962553363,
+            50.810979625533
+          ],
+          [
+            51.856384585598406,
+            50.810979625533626,
+            56.22191844073203,
+            51.856384585598406
+          ],
+          [
+            52.70241982191808,
+            50.81097962553301,
+            51.856384585598434,
+            52.70241982191808
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 30,
+        "native_total": 30,
+        "KCL_residual_A": 1.1368683772161603e-12,
+        "nodes": 229,
+        "deduplicated_collinear_segments": [],
+        "branches_count": 242,
+        "branches_sha256": "b58faa6831e9555375ed90430d7b317b4ff0c8a7705c624fe64bdea2df3918d7"
+      }
+    },
+    "reduced": {
+      "SLOT_3V3": {
+        "net": "SLOT_3V3",
+        "source": [
+          "J1",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "J1",
+            "2"
+          ],
+          [
+            "J1",
+            "24"
+          ],
+          [
+            "J1",
+            "39"
+          ],
+          [
+            "J1",
+            "41"
+          ],
+          [
+            "J1",
+            "52"
+          ]
+        ],
+        "contact_ohm_per_port": 0.05,
+        "targets": [
+          [
+            "U33",
+            "3"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            31.99018426152536
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 9,
+        "native_total": 9,
+        "KCL_residual_A": 2.842170943040401e-14,
+        "nodes": 100,
+        "deduplicated_collinear_segments": [],
+        "branches_count": 105,
+        "branches_sha256": "eb05bfc44cd4c9c3a08dbf1e0979a63ddc13d55bdd7995cd8318f8cc6c7cef42"
+      },
+      "SELECTED_3V3": {
+        "net": "SELECTED_3V3",
+        "source": [
+          "U33",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "U33",
+            "2"
+          ]
+        ],
+        "contact_ohm_per_port": 0,
+        "targets": [
+          [
+            "U2",
+            "1"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            22.486201456576485
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 9,
+        "native_total": 9,
+        "KCL_residual_A": 2.842170943040401e-14,
+        "nodes": 134,
+        "deduplicated_collinear_segments": [
+          {
+            "key": [
+              [
+                2,
+                126.365,
+                105.75
+              ],
+              [
+                2,
+                126.74,
+                105.75
+              ]
+            ],
+            "uuids": [
+              "20a6f448-c883-437b-87e7-9b61b74d747e",
+              "b992f41b-f1ac-44ff-aa21-efdc22f9236a"
+            ]
+          }
+        ],
+        "branches_count": 135,
+        "branches_sha256": "820502e57ae2efe1e0cefef1152d8f7c3346d1a15db3003a0fe3a93dc7945064"
+      },
+      "VIN_PROTECTED": {
+        "incomplete_explicit_centerline_model": "('VIN_PROTECTED', [['R33', '1'], ['NT8', '1'], ['C16', '1'], ['U5', '6'], ['C11', '1'], ['U3', '6'], ['C149', '1'], ['U21', '1'], ['U21', '14']])",
+        "not_native_disconnection": true
+      }
+    },
+    "sense": {
+      "KELVIN_VIN_PROTECTED": {
+        "net": "KELVIN_VIN_PROTECTED",
+        "source": [
+          "NT8",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "NT8",
+            "2"
+          ]
+        ],
+        "contact_ohm_per_port": 0.0,
+        "targets": [
+          [
+            "R114",
+            "1"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            169.44135779582814
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 2,
+        "native_total": 2,
+        "KCL_residual_A": 2.2737367544323206e-13,
+        "nodes": 17,
+        "deduplicated_collinear_segments": [],
+        "branches_count": 17,
+        "branches_sha256": "7118b0853b79be69d7ec5b3a09b554b96919d54275e974c3dc14249ddba2df6a"
+      },
+      "SENSE_VIN_PROTECTED": {
+        "net": "SENSE_VIN_PROTECTED",
+        "source": [
+          "R114",
+          "2"
+        ],
+        "source_ports": [
+          [
+            "R114",
+            "2"
+          ]
+        ],
+        "contact_ohm_per_port": 0.0,
+        "targets": [
+          [
+            "R115",
+            "1"
+          ],
+          [
+            "U21",
+            "7"
+          ]
+        ],
+        "transfer_mOhm": [
+          [
+            2.692293549973741,
+            0.0
+          ],
+          [
+            0.0,
+            16.802879537920884
+          ]
+        ],
+        "loads_A": null,
+        "target_drop_mV": null,
+        "all_net_pad_nodes_in_resistor_model": true,
+        "missing_pad_nodes": [],
+        "native_source_connected": 3,
+        "native_total": 3,
+        "KCL_residual_A": 3.5094130270509407e-16,
+        "nodes": 5,
+        "deduplicated_collinear_segments": [],
+        "branches_count": 6,
+        "branches_sha256": "c785431bdd964a9bf5fb5dd6752a5289ea7d760071f8a9905404314bb5cea58b"
+      }
+    }
+  },
+  "limits": [
+    "No full GND/CORE/IO field solve or dynamic startup here. Do not equate loaded recovery with mandatory coldboot timing.",
+    "SOURCE reduced omits pad/annulus shortcuts; VIN retains real positive-width contacts with ideal spreading. This is not a rigorous full-conductor resistance upper bound.",
+    "CORE/IO voltage maxima still use canonical initial/TCR conventions; AUX and INPUT use their actual manufacturer solder bounds. The recommended output-ceiling sensitivity assumes outputs meet those ceilings; it does not certify regulator tolerance.",
+    "50mOhm contacts/mux,75%efficiency,40mV common drop,5mV local,150mW overhead and high-side100mOhm are declared engineering acceptance bounds.",
+    "Reuse after final routing requires exact source-connected positive Cu/pad/barrel/stack/process identity. Different layers or nanometre geometry changes are not silently equivalent."
+  ],
+  "dependency_sha256": {
+    "scripts\\calculate_card_input_eight.py": "c0e633919b68cb8467ff777c19124d844be0087284251e15467b8467131ba757",
+    "scripts\\pcb_pdn_trace_network.py": "550c597e47c0c40e3c66704d9f1a3961adba2b2fc396440fe2159afdcd954066",
+    "scripts\\card_power_design.py": "c7364e6433063e908ed1de5d8dd4e44b311b3e000f29e676d04876d8a73c39ed",
+    "scripts\\pcb_supply_connectivity.py": "0310295c49f001d82d7cc3089357dea1ad6e60d55791e2f3bf4fcd8f5351b6b3",
+    "scripts\\route_card_support.py": "982c8b6092ceefecf008bca1cebba4e974a911a68d64a6d623b20e6870350504",
+    "scripts\\route_card_bga_power_rework.py": "a969c0d882ae4152a897cdaf3122ce3d3f0cf65e5675b37ce9d16f68aa590418",
+    "scripts\\pcb_drill_geometry.py": "67070cf588818ade5a5fa3d1dd74f8e16e52cc468670ca3eaad60b2a5e5d25ab"
+  },
+  "source_snapshot_role": "Tracked working PCB e887/42 airwires at study time; selected R115 adoption assessed without changing its nominal10k footprint. PCB metadata in this historical source predates R115 selection.",
+  "selection_state": "R115 Stackpole RNCF0402TKY10K0 adopted; canonical source/SCH/BOM updated separately. Other parts/load/nominals unchanged.",
+  "original_full_model_sha256": "0ef279f115dd47778c92b3d833884974c1436d62fc47b3bcceb20bd32b3d508d"
+}

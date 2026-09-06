@@ -7,6 +7,7 @@ Controlled-impedance launch/crossover regions remain engineering SI review.
 from pathlib import Path
 import argparse, collections, hashlib, json, math, shutil, subprocess, sys
 import pcbnew as pcb
+from card_stack_profiles import card_profile
 
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'build/card-highspeed'
@@ -198,12 +199,18 @@ def stitch(r):
     return existing
 
 def audit(r,ground):
-    """Independent copper graph and filled-reference-plane checks."""
+    """Independent graph and physical GND reference checks for 6L/8L cards.
+
+    Both zone-only gaps and positive GND copper results are retained. A narrow
+    same-layer GND bridge may close a zone-only gap but is not an impedance or
+    return-inductance qualification. No additional launch exceptions are added.
+    """
     from shapely.geometry import Point,LineString
     from shapely import union_all
-    planes={}
-    for layer in (pcb.In1_Cu,pcb.In4_Cu):
-        planes[layer]=union_all([polygon_set(z.GetFilledPolysList(layer)) for z in r.b.Zones() if z.IsOnLayer(layer) and z.GetNetname()=='GND'])
+    from audit_card_environment import ground_reference_copper,polygon_parts
+    profile=card_profile(r.b);reference=profile.reference_ids(r.b);planes={};zones={}
+    for layer in profile.ids(r.b,profile.ground):
+        zones[layer],planes[layer]=ground_reference_copper(r.b,layer)
         assert planes[layer].geom_type=='Polygon',('Reference plane split',r.b.GetLayerName(layer))
     out=[]
     for name in ['FPGA_TX','HOST_RX','HOST_TX','CLK_AC','REFCLK']:
@@ -211,6 +218,8 @@ def audit(r,ground):
             net=name+'_'+pol
             ls=[t for t in r.segments if t.GetNetname().rsplit('/',1)[-1]==net]
             vs=[v for v in r.vias if v.GetNetname().rsplit('/',1)[-1]==net]
+            assert ls,(net,'No routed signal tracks; this is not a routed high-speed fixture')
+            assert all(t.GetLayer() in (F,B) for t in ls),(net,'High-speed route outside reviewed outer layers')
             graph=collections.defaultdict(set)
             def key(q,layer):return(layer,round(q[0],6),round(q[1],6))
             def edge(a,z):graph[a].add(z);graph[z].add(a)
@@ -231,16 +240,38 @@ def audit(r,ground):
             launches=[Point(*xy(v.GetPosition())).buffer(.55) for v in vs]
             from shapely.geometry import box
             launches.append(box(99,118.05,131,122))
-            excluded=union_all(launches);missing=[];all_missing=0
+            excluded=union_all(launches);missing=[];all_missing=0;zone_missing=[];zone_all_missing=0
             for t in ls:
-                line=LineString([xy(t.GetStart()),xy(t.GetEnd())]);layer=pcb.In1_Cu if t.GetLayer()==F else pcb.In4_Cu
+                line=LineString([xy(t.GetStart()),xy(t.GetEnd())]);layer=reference[t.GetLayer()]
+                zone_gap=line.difference(zones[layer]);zone_all_missing+=zone_gap.length
+                outside_zone=zone_gap.difference(excluded)
+                if outside_zone.length>.0001:zone_missing.append({'length_mm':outside_zone.length,'geometry':outside_zone.wkt})
                 gap=line.difference(planes[layer]);all_missing+=gap.length
                 gap=gap.difference(excluded)
                 if gap.length>.0001:missing.append({'length_mm':gap.length,'geometry':gap.wkt})
             assert not missing,(net,'Reference gap outside launch',missing)
-            out.append({'net':net,'graph':'one unbranched continuous path, exactly two ends','maximum_return_via_distance_mm':max(near,default=0),'reference_gap_outside_launch_mm':0,'total_launch_reference_gap_mm':all_missing})
-    return {'nets':out,'ground_stitch_vias_mm':r.stitches,
-        'reference_planes':{r.b.GetLayerName(k):{'connected_regions':1,'filled_area_mm2':v.area} for k,v in planes.items()}}
+            out.append({'net':net,'graph':'one unbranched continuous path, exactly two ends','maximum_return_via_distance_mm':max(near,default=0),
+                        'reference_gap_outside_launch_mm':0,'total_launch_reference_gap_mm':all_missing,
+                        'zone_only_reference_gap_outside_launch_mm':sum(q['length_mm'] for q in zone_missing),
+                        'zone_only_total_reference_gap_mm':zone_all_missing,'zone_only_gap_geometry':zone_missing,
+                        'ground_track_or_pad_closes_zone_gap_mm':sum(q['length_mm'] for q in zone_missing)})
+    return {'nets':out,'ground_stitch_vias_mm':r.stitches,'stack_profile':profile.name,
+        'reference_method':'Saved fill plus actual same-layer GND tracks/pads/vias; all physical drill interiors subtracted. Zone-only gaps retained separately; no new pad launch exception.',
+        'limitations':['Narrow GND copper can be topologically connected without providing a qualified broadband return. No impedance, eye, jitter or EM simulation is performed.',
+                       'Eight-layer In3/In4 are not adjacent to GND and are not permitted by this outer-layer high-speed audit.'],
+        'reference_planes':{r.b.GetLayerName(k):{'connected_regions':len(polygon_parts(v)),'filled_area_mm2':zones[k].area,
+                            'zone_only_connected_regions':len(polygon_parts(zones[k])),'positive_ground_copper_area_mm2':v.area,
+                            'ground_copper_outside_saved_zone_mm2':v.difference(zones[k]).area} for k,v in planes.items()}}
+
+def audit_board(board):
+    """Read-only audit of an already routed board, preserving the audit(r,ground) API."""
+    from types import SimpleNamespace
+    names={n+'_'+s for n in ('FPGA_TX','HOST_RX','HOST_TX','CLK_AC','REFCLK') for s in ('P','N')}
+    items=[t for t in board.GetTracks() if t.GetNetname().rsplit('/',1)[-1] in names]
+    ground=[xy(t.GetPosition()) for t in board.GetTracks() if t.Type()==pcb.PCB_VIA_T and t.GetNetname()=='GND']
+    r=SimpleNamespace(b=board,segments=[t for t in items if t.Type()!=pcb.PCB_VIA_T],
+                      vias=[pcb.Cast_to_PCB_VIA(t) for t in items if t.Type()==pcb.PCB_VIA_T],stitches=[])
+    return audit(r,ground)
 
 def metrics(r):
     lengths=collections.defaultdict(float);vias=collections.Counter()
@@ -253,6 +284,7 @@ def metrics(r):
         'limits':['Via/connector launches and local crossing/tuning are not measured SI results.','Reference exclusions: 0.55 mm radius around signal vias, edge launch y >= 118.05 mm.']}
 
 def apply(board,propose_moves=False):
+    from route_card_a3 import fill_zones_guarded
     r=Routes(board)
     if propose_moves:candidate_moves(r)
     for ref,pin,q in [('U1','W4',(109.8,106.8)),('U1','W5',(110.6,106.8)),('U1','Y5',(110.6,107.6)),('U1','Y6',(111.4,107.6)),('U1','Y11',(115.4,107.6)),('U1','Y12',(116.2,107.6)),('R1','1',(116.375,113)),('R2','1',(117.9,113.2)),('C1','1',(109.4,110.12)),('C2','1',(110.65,110.12)),('C3','2',(115.4,110.12)),('C4','2',(116.65,110.12))]:
@@ -261,17 +293,29 @@ def apply(board,propose_moves=False):
         assert r.pads[ref,pin].GetNetname().rsplit('/',1)[-1]==net,('Pin mapping changed',ref,pin,net)
     assert not any(t.GetNetname().rsplit('/',1)[-1].startswith(('FPGA_TX_','HOST_TX_','HOST_RX_','CLK_AC_','REFCLK_')) for t in board.GetTracks()),'HS copper already exists; do not duplicate routes'
     route(r);tune(r)
-    ground=stitch(r);pcb.ZONE_FILLER(board).Fill(board.Zones())
+    ground=stitch(r);fill_zones_guarded(board)
     report=metrics(r);report['independent_audit']=audit(r,ground)
     report['status']='ROUTED_CANDIDATE_SI_UNQUALIFIED'
     return report
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,default=SOURCE);ap.add_argument('--propose-moves',action='store_true');args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--source',type=Path,default=SOURCE);ap.add_argument('--propose-moves',action='store_true')
+    ap.add_argument('--verify',type=Path,help='Read-only audit of an existing 6/8-layer card')
+    ap.add_argument('--report',type=Path,help='JSON output for --verify; no CAD is written');args=ap.parse_args()
+    if args.report and not args.verify:ap.error('--report requires --verify')
+    if args.verify and args.propose_moves:ap.error('--verify cannot be combined with --propose-moves')
+    if args.verify:
+        if not args.report:ap.error('--verify requires --report')
+        raw=args.verify.read_bytes();board=pcb.LoadBoard(str(args.verify));result=audit_board(board)
+        assert args.verify.read_bytes()==raw,'Input board changed during read-only audit'
+        result.update(source=str(args.verify.resolve()),source_sha256=hashlib.sha256(raw).hexdigest(),read_only=True,saved_fill_not_refilled=True)
+        args.report.parent.mkdir(parents=True,exist_ok=True);args.report.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+        print(json.dumps({'source_sha256':result['source_sha256'],'stack_profile':result['stack_profile'],'nets':len(result['nets'])}));return
     BUILD.mkdir(parents=True,exist_ok=True);dest=BUILD/'candidate.kicad_pcb'
     assert args.source.resolve()!=dest.resolve()
     b=pcb.LoadBoard(str(args.source));report=apply(b,args.propose_moves)
-    pcb.ZONE_FILLER(b).Fill(b.Zones());pcb.SaveBoard(str(dest),b)
+    from route_card_a3 import fill_zones_guarded
+    fill_zones_guarded(b);pcb.SaveBoard(str(dest),b)
     for ext in ('.kicad_pro','.kicad_dru'):
         src=args.source.with_suffix(ext)
         if src.exists():shutil.copy2(src,dest.with_suffix(ext))

@@ -6,7 +6,7 @@ PCB positions are initial locations; the placement stage must resolve conflicts.
 """
 
 SOURCES = {
-    'mux': 'https://www.ti.com/lit/ds/symlink/tps2116.pdf',
+    'mux': 'https://www.ti.com/lit/ds/symlink/tps2117.pdf',
     'buck': 'https://www.ti.com/lit/ds/symlink/tps62160.pdf',
     'gate': 'https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf',
     'limiter': 'https://www.ti.com/lit/ds/symlink/tps2553.pdf',
@@ -29,7 +29,7 @@ def add_to_design(c):
         ('6','VOS','input'), ('7','SW','power_out'), ('8','PG','open_collector'),
         ('9','EP','power_in')],
         'Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm')
-    mux = box('TPS2116DRLR', [
+    mux = box('TPS2117DRLR', [
         ('1','GND','power_in'), ('2','VOUT','power_out'),
         ('3','VIN1_SLOT','power_in'), ('4','PR1','input'),
         ('5','MODE','input'), ('6','VIN2_USB','power_in'),
@@ -47,6 +47,8 @@ def add_to_design(c):
     add(pg, mux, 'U33', {'1':'GND','2':'SELECTED_3V3','3':'SLOT_3V3','4':'SLOT_PRIORITY_SENSE',
         '5':'SLOT_3V3','6':'USB_MAIN_3V3','7':'SELECTED_3V3','8':'SLOT_SELECTED'},
         96.52,170.18, place=(125.5,112,0,'B'), purpose='Slot-priority mux with reverse-current blocking on both inputs')
+    c['parts']['U33'].update(manufacturer='Texas Instruments',mpn='TPS2117DRLR',
+        datasheet=SOURCES['mux'],component_height_max_mm=.6)
 
     def two(key, ref, val, a, b, x, y, place, fp, purpose=''):
         add(pg,c[key],ref,{'1':a,'2':b},x,y,value=val,fp=fp,place=place,purpose=purpose)

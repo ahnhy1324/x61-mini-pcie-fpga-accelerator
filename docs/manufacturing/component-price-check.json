@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "title": "Major component public price check; partial basket, not full production cost",
+  "title": "Bench/external September5 history and September6 complete fitted-card component design budget",
   "checked_at_utc": "2026-09-05 12:03:59 UTC",
   "basis": {
     "pcb_lot_quantity": 5,
@@ -118,218 +118,6 @@
       "supplier": "DigiKey",
       "packaging": "Cut tape; 25+ tier",
       "status": "public_in_stock"
-    },
-    {
-      "id": "card_bucks",
-      "group": "card_selected",
-      "references": [
-        "U3",
-        "U4",
-        "U5"
-      ],
-      "mpn": "TPS62825ADMQR",
-      "quantity_for_five_boards": 15,
-      "currency": "USD",
-      "unit_price": 0.991,
-      "line_price": 14.865,
-      "public_stock_units": 2915,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape; 10+ tier",
-      "status": "public_in_stock",
-      "note": "CSV value TPS62825ADMQ lacks packaging suffix. ADMQR retains required A forced-PWM silicon and DMQ footprint."
-    },
-    {
-      "id": "card_usb_buck",
-      "group": "card_selected",
-      "references": [
-        "U32"
-      ],
-      "mpn": "TPS62162DSGR",
-      "quantity_for_five_boards": 5,
-      "currency": "USD",
-      "unit_price": 1.86,
-      "line_price": 9.3,
-      "public_stock_units": 19698,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62162DSGR/2833447",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape",
-      "status": "public_in_stock"
-    },
-    {
-      "id": "card_mux",
-      "group": "card_selected",
-      "references": [
-        "U33"
-      ],
-      "mpn": "TPS2116DRLR",
-      "quantity_for_five_boards": 5,
-      "currency": "USD",
-      "unit_price": 1.07,
-      "line_price": 5.35,
-      "public_stock_units": 66675,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2116DRLR/15205127",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape",
-      "status": "public_in_stock"
-    },
-    {
-      "id": "card_fpga",
-      "group": "card_provisional",
-      "references": [
-        "U1"
-      ],
-      "mpn": "LFE5UM-25F-8BG381C",
-      "quantity_for_five_boards": 5,
-      "currency": "USD",
-      "unit_price": 34.9,
-      "line_price": 174.5,
-      "public_stock_units": 485,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.mouser.com/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D",
-      "verification": "Public supplier search index crawled about 2 months before access; direct product opens failed, browser unavailable.",
-      "supplier": "Mouser",
-      "packaging": "Tray; single-piece tier",
-      "status": "search_index_only_not_live_confirmed",
-      "minimum_order_basis": "Mouser category table explicitly Min1/Mult1; factory pack90 is not retail MOQ",
-      "minimum_order_source_url": "https://www.mouser.co.il/c/semiconductors/integrated-circuits-ics/embedded-processors-controllers/fpga-field-programmable-gate-array/?tradename=ECP5",
-      "note": "Do not present as guaranteed five-piece immediate availability."
-    },
-    {
-      "id": "card_usb_bridge",
-      "group": "card_unavailable",
-      "references": [
-        "U11"
-      ],
-      "mpn": "FT232HQ-REEL",
-      "quantity_for_five_boards": 5,
-      "currency": "USD",
-      "unit_price": 4.09,
-      "line_price": 20.45,
-      "public_stock_units": 0,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-REEL/2614626",
-      "verification": "Supplier page search index crawled 4 days before access",
-      "supplier": "DigiKey",
-      "status": "out_of_stock_reference_price",
-      "expected_stock": "1988 on 2027-02-19; 1012 on 2027-03-16; estimates only",
-      "note": "FT232HQ value in CSV. TRAY also out of stock, LCSC fresh page out of stock; no in-stock five-piece offer established.",
-      "other_sources": [
-        "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-TRAY/4006919",
-        "https://www.lcsc.com/product-detail/C82158.html",
-        "https://uk.farnell.com/ftdi/ft232hq-reel/interface-usb-uart-fifo-48qfn/dp/1870925"
-      ]
-    },
-    {
-      "id": "card_switch_selected",
-      "group": "card_unavailable",
-      "references": [
-        "U2",
-        "U31"
-      ],
-      "mpn": "TPS2553DBVR",
-      "quantity_for_five_boards": 10,
-      "currency": "USD",
-      "unit_price": 0.798,
-      "line_price": 7.98,
-      "public_stock_units": 0,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS2553DBVR?qs=QZKT0uTfj2LY8QSfRgrLvA%3D%3D",
-      "verification": "Supplier search index crawled 3 days before access; DigiKey search index also out of stock",
-      "supplier": "Mouser",
-      "status": "out_of_stock_reference_price",
-      "expected_stock": "23351 on 2026-09-22; estimate only",
-      "note": "Do not silently replace with -1 variant."
-    },
-    {
-      "id": "card_monitor_selected",
-      "group": "card_unavailable",
-      "references": [
-        "U20",
-        "U21"
-      ],
-      "mpn": "TPS386000RGPR",
-      "quantity_for_five_boards": 10,
-      "currency": "USD",
-      "unit_price": 2.303,
-      "line_price": 23.03,
-      "public_stock_units": 0,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPR/5143343",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape",
-      "status": "out_of_stock_reference_price"
-    },
-    {
-      "id": "card_switch_packaging_candidate",
-      "group": "card_packaging_candidate",
-      "references": [
-        "U2",
-        "U31"
-      ],
-      "mpn": "TPS2553DBVT",
-      "quantity_for_five_boards": 10,
-      "currency": "USD",
-      "unit_price": 0.985,
-      "line_price": 9.85,
-      "public_stock_units": 1471,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2553DBVT/1984893",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape from small reel",
-      "status": "public_in_stock_candidate_not_bom_changed",
-      "replaces_mpn": "TPS2553DBVR",
-      "equivalence_basis": "TI TPS2553 datasheet packaging addendum: same TPS2553/DBV6/mark2553, R3000 versus T250 pieces. Not TPS2553-1.",
-      "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
-    },
-    {
-      "id": "card_monitor_packaging_candidate",
-      "group": "card_packaging_candidate",
-      "references": [
-        "U20",
-        "U21"
-      ],
-      "mpn": "TPS386000RGPT",
-      "quantity_for_five_boards": 10,
-      "currency": "USD",
-      "unit_price": 2.728,
-      "line_price": 27.28,
-      "public_stock_units": 3329,
-      "minimum_order": 1,
-      "order_multiple": 1,
-      "price_basis": "public listed tier for requested quantity; no cart or checkout",
-      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPT/2171108",
-      "verification": "page opened/find refreshed 2026-09-05",
-      "supplier": "DigiKey",
-      "packaging": "Cut tape from small reel",
-      "status": "public_in_stock_candidate_not_bom_changed",
-      "replaces_mpn": "TPS386000RGPR",
-      "equivalence_basis": "TI packaging data: same TPS386000/QFN RGP20; R3000 versus T250 pieces.",
-      "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps386000.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS386000%252Fpart-details%252FTPS386000RGPR&ts=1778223929471"
     },
     {
       "id": "host_pi5",
@@ -472,20 +260,6 @@
       "value": 39.328,
       "display_rounded": 39.33,
       "complete_bom": false
-    },
-    {
-      "group": "card_selected",
-      "currency": "USD",
-      "value": 29.515,
-      "display_rounded": 29.52,
-      "complete_bom": false
-    },
-    {
-      "group": "card_packaging_candidate",
-      "currency": "USD",
-      "value": 37.13,
-      "complete_bom": false,
-      "note": "Alternative packaging prices only; existing R-suffix rows not simultaneously charged"
     }
   ],
   "unpriced": [
@@ -516,5 +290,399 @@
       "reason": "Not kept in stock; minimumprice tier90, cannotmultiplyunitpriceby5 as actual procurement total.",
       "url": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097"
     }
-  ]
+  ],
+  "card_history": [
+    {
+      "checked_at_utc": "2026-09-05 12:03:59 UTC",
+      "basis": {
+        "pcb_lot_quantity": 5,
+        "spares_included": false,
+        "currency_policy": "Preserve source currency; no exchange-rate conversion",
+        "excluded_costs": [
+          "PCB fabrication",
+          "assembly and stencil",
+          "shipping",
+          "Korean VAT/import duties",
+          "re-reeling",
+          "assembly attrition/spares",
+          "custom metalwork",
+          "unpriced BOM parts"
+        ],
+        "sources_are_stock_observations_not_reservations": true,
+        "bom_inputs": [
+          {
+            "path": "hardware/pcie_interface_bench/bom.csv",
+            "sha256": "0f2b18cc8728f024f8e9a2546cd3bed88c094fbae058d73f7c1e760ac27d8101"
+          },
+          {
+            "path": "hardware/x61_accel/bom-a2.csv",
+            "sha256": "368dfb22a4a1f20fe4277b3775fa94837976e32624151b32cf1615e7b3477e30"
+          }
+        ]
+      },
+      "items": [
+        {
+          "id": "card_bucks",
+          "group": "card_selected",
+          "references": [
+            "U3",
+            "U4",
+            "U5"
+          ],
+          "mpn": "TPS62825ADMQR",
+          "quantity_for_five_boards": 15,
+          "currency": "USD",
+          "unit_price": 0.991,
+          "line_price": 14.865,
+          "public_stock_units": 2915,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape; 10+ tier",
+          "status": "public_in_stock",
+          "note": "CSV value TPS62825ADMQ lacks packaging suffix. ADMQR retains required A forced-PWM silicon and DMQ footprint."
+        },
+        {
+          "id": "card_usb_buck",
+          "group": "card_selected",
+          "references": [
+            "U32"
+          ],
+          "mpn": "TPS62162DSGR",
+          "quantity_for_five_boards": 5,
+          "currency": "USD",
+          "unit_price": 1.86,
+          "line_price": 9.3,
+          "public_stock_units": 19698,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62162DSGR/2833447",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape",
+          "status": "public_in_stock"
+        },
+        {
+          "id": "card_mux",
+          "group": "card_selected",
+          "references": [
+            "U33"
+          ],
+          "mpn": "TPS2116DRLR",
+          "quantity_for_five_boards": 5,
+          "currency": "USD",
+          "unit_price": 1.07,
+          "line_price": 5.35,
+          "public_stock_units": 66675,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2116DRLR/15205127",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape",
+          "status": "public_in_stock"
+        },
+        {
+          "id": "card_fpga",
+          "group": "card_provisional",
+          "references": [
+            "U1"
+          ],
+          "mpn": "LFE5UM-25F-8BG381C",
+          "quantity_for_five_boards": 5,
+          "currency": "USD",
+          "unit_price": 34.9,
+          "line_price": 174.5,
+          "public_stock_units": 485,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.mouser.com/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D",
+          "verification": "Public supplier search index crawled about 2 months before access; direct product opens failed, browser unavailable.",
+          "supplier": "Mouser",
+          "packaging": "Tray; single-piece tier",
+          "status": "search_index_only_not_live_confirmed",
+          "minimum_order_basis": "Mouser category table explicitly Min1/Mult1; factory pack90 is not retail MOQ",
+          "minimum_order_source_url": "https://www.mouser.co.il/c/semiconductors/integrated-circuits-ics/embedded-processors-controllers/fpga-field-programmable-gate-array/?tradename=ECP5",
+          "note": "Do not present as guaranteed five-piece immediate availability."
+        },
+        {
+          "id": "card_usb_bridge",
+          "group": "card_unavailable",
+          "references": [
+            "U11"
+          ],
+          "mpn": "FT232HQ-REEL",
+          "quantity_for_five_boards": 5,
+          "currency": "USD",
+          "unit_price": 4.09,
+          "line_price": 20.45,
+          "public_stock_units": 0,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-REEL/2614626",
+          "verification": "Supplier page search index crawled 4 days before access",
+          "supplier": "DigiKey",
+          "status": "out_of_stock_reference_price",
+          "expected_stock": "1988 on 2027-02-19; 1012 on 2027-03-16; estimates only",
+          "note": "FT232HQ value in CSV. TRAY also out of stock, LCSC fresh page out of stock; no in-stock five-piece offer established.",
+          "other_sources": [
+            "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-TRAY/4006919",
+            "https://www.lcsc.com/product-detail/C82158.html",
+            "https://uk.farnell.com/ftdi/ft232hq-reel/interface-usb-uart-fifo-48qfn/dp/1870925"
+          ]
+        },
+        {
+          "id": "card_switch_selected",
+          "group": "card_unavailable",
+          "references": [
+            "U2",
+            "U31"
+          ],
+          "mpn": "TPS2553DBVR",
+          "quantity_for_five_boards": 10,
+          "currency": "USD",
+          "unit_price": 0.798,
+          "line_price": 7.98,
+          "public_stock_units": 0,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.mouser.com/en/ProductDetail/Texas-Instruments/TPS2553DBVR?qs=QZKT0uTfj2LY8QSfRgrLvA%3D%3D",
+          "verification": "Supplier search index crawled 3 days before access; DigiKey search index also out of stock",
+          "supplier": "Mouser",
+          "status": "out_of_stock_reference_price",
+          "expected_stock": "23351 on 2026-09-22; estimate only",
+          "note": "Do not silently replace with -1 variant."
+        },
+        {
+          "id": "card_monitor_selected",
+          "group": "card_unavailable",
+          "references": [
+            "U20",
+            "U21"
+          ],
+          "mpn": "TPS386000RGPR",
+          "quantity_for_five_boards": 10,
+          "currency": "USD",
+          "unit_price": 2.303,
+          "line_price": 23.03,
+          "public_stock_units": 0,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPR/5143343",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape",
+          "status": "out_of_stock_reference_price"
+        },
+        {
+          "id": "card_switch_packaging_candidate",
+          "group": "card_packaging_candidate",
+          "references": [
+            "U2",
+            "U31"
+          ],
+          "mpn": "TPS2553DBVT",
+          "quantity_for_five_boards": 10,
+          "currency": "USD",
+          "unit_price": 0.985,
+          "line_price": 9.85,
+          "public_stock_units": 1471,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2553DBVT/1984893",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape from small reel",
+          "status": "public_in_stock_candidate_not_bom_changed",
+          "replaces_mpn": "TPS2553DBVR",
+          "equivalence_basis": "TI TPS2553 datasheet packaging addendum: same TPS2553/DBV6/mark2553, R3000 versus T250 pieces. Not TPS2553-1.",
+          "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf"
+        },
+        {
+          "id": "card_monitor_packaging_candidate",
+          "group": "card_packaging_candidate",
+          "references": [
+            "U20",
+            "U21"
+          ],
+          "mpn": "TPS386000RGPT",
+          "quantity_for_five_boards": 10,
+          "currency": "USD",
+          "unit_price": 2.728,
+          "line_price": 27.28,
+          "public_stock_units": 3329,
+          "minimum_order": 1,
+          "order_multiple": 1,
+          "price_basis": "public listed tier for requested quantity; no cart or checkout",
+          "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPT/2171108",
+          "verification": "page opened/find refreshed 2026-09-05",
+          "supplier": "DigiKey",
+          "packaging": "Cut tape from small reel",
+          "status": "public_in_stock_candidate_not_bom_changed",
+          "replaces_mpn": "TPS386000RGPR",
+          "equivalence_basis": "TI packaging data: same TPS386000/QFN RGP20; R3000 versus T250 pieces.",
+          "equivalence_source_url": "https://www.ti.com/lit/ds/symlink/tps386000.pdf?ref_url=https%253A%252F%252Fwww.ti.com%252Fproduct%252FTPS386000%252Fpart-details%252FTPS386000RGPR&ts=1778223929471"
+        }
+      ],
+      "partial_subtotals": [
+        {
+          "group": "card_selected",
+          "currency": "USD",
+          "value": 29.515,
+          "display_rounded": 29.52,
+          "complete_bom": false
+        },
+        {
+          "group": "card_packaging_candidate",
+          "currency": "USD",
+          "value": 37.13,
+          "complete_bom": false,
+          "note": "Alternative packaging prices only; existing R-suffix rows not simultaneously charged"
+        }
+      ],
+      "status": "SUPERSEDED_CARD_SELECTION_AND_PRICE_OBSERVATION"
+    }
+  ],
+  "card_current": {
+    "checked_date": "2026-09-06",
+    "observations": "card-price-observations-20260906.json",
+    "calculation": "card-component-cost-20260906.json",
+    "scope": "All fitted component design budget: dated offers plus separate engineering allowances; no supplier/PCBA quote",
+    "counts": {
+      "bom_rows": 299,
+      "explicit_mpn_rows": 49,
+      "unique_explicit_mpns": 21,
+      "fitted_per_board": 267,
+      "dnp": [
+        "R1",
+        "R2"
+      ],
+      "copper_only_or_testpoint_rows": 30,
+      "approved_changes_verified": 22
+    },
+    "scenarios": [
+      {
+        "board_quantity": 5,
+        "fitted_units": 1335,
+        "priced_fitted_references_per_board": 90,
+        "unpriced_fitted_references_per_board": 177,
+        "partial_planning_subtotal_usd": 457.862194,
+        "partial_planning_subtotal_display_usd": 457.86,
+        "recent_observed_stock_subset_usd": 195.052194,
+        "recent_observed_stock_subset_display_usd": 195.05,
+        "allowance_references_per_board": 177,
+        "budget_covered_references_per_board": 267,
+        "unbudgeted_references_per_board": 0,
+        "engineering_allowance_usd_range": [
+          31.9145,
+          109.9
+        ],
+        "observed_offer_fragmentation_upper_usd": 520.937194,
+        "full_component_budget_usd_range": [
+          489.776694,
+          630.837194
+        ],
+        "full_component_budget_display_usd_range": [
+          489.78,
+          630.84
+        ],
+        "full_component_budget_krw_range": [
+          661371.0,
+          851853.0
+        ],
+        "per_board_budget_usd_range": [
+          97.96,
+          126.17
+        ],
+        "complete_component_cost_usd": null,
+        "complete_procurement_available": false
+      },
+      {
+        "board_quantity": 10,
+        "fitted_units": 2670,
+        "priced_fitted_references_per_board": 90,
+        "unpriced_fitted_references_per_board": 177,
+        "partial_planning_subtotal_usd": 837.113194,
+        "partial_planning_subtotal_display_usd": 837.11,
+        "recent_observed_stock_subset_usd": 325.503194,
+        "recent_observed_stock_subset_display_usd": 325.5,
+        "allowance_references_per_board": 177,
+        "budget_covered_references_per_board": 267,
+        "unbudgeted_references_per_board": 0,
+        "engineering_allowance_usd_range": [
+          44.343,
+          219.8
+        ],
+        "observed_offer_fragmentation_upper_usd": 1035.387194,
+        "full_component_budget_usd_range": [
+          881.456194,
+          1255.187194
+        ],
+        "full_component_budget_display_usd_range": [
+          881.46,
+          1255.19
+        ],
+        "full_component_budget_krw_range": [
+          1190277.0,
+          1694946.0
+        ],
+        "per_board_budget_usd_range": [
+          88.15,
+          125.52
+        ],
+        "complete_component_cost_usd": null,
+        "complete_procurement_available": false
+      },
+      {
+        "board_quantity": 20,
+        "fitted_units": 5340,
+        "priced_fitted_references_per_board": 90,
+        "unpriced_fitted_references_per_board": 177,
+        "partial_planning_subtotal_usd": 1653.686387,
+        "partial_planning_subtotal_display_usd": 1653.69,
+        "recent_observed_stock_subset_usd": 638.082387,
+        "recent_observed_stock_subset_display_usd": 638.08,
+        "allowance_references_per_board": 177,
+        "budget_covered_references_per_board": 267,
+        "unbudgeted_references_per_board": 0,
+        "engineering_allowance_usd_range": [
+          81.548,
+          439.6
+        ],
+        "observed_offer_fragmentation_upper_usd": 2070.774387,
+        "full_component_budget_usd_range": [
+          1735.234387,
+          2510.374387
+        ],
+        "full_component_budget_display_usd_range": [
+          1735.23,
+          2510.37
+        ],
+        "full_component_budget_krw_range": [
+          2343179.0,
+          3389891.0
+        ],
+        "per_board_budget_usd_range": [
+          86.76,
+          125.52
+        ],
+        "complete_component_cost_usd": null,
+        "complete_procurement_available": false
+      }
+    ],
+    "source_hashes": {
+      "card-price-observations-20260906.json": "245a2cf1e83d5f6ecd87dd7393aa72c79dfe590dc8575c56cf371aaf8d4d213b",
+      "card-component-cost-20260906.json": "283952612fc9129b5064f5d8c797e046e0407d0588930ba763130fdd29a0f27f"
+    }
+  }
 }

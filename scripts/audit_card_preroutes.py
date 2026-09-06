@@ -9,6 +9,7 @@ from shapely import union_all
 import route_card_highspeed as hs
 import route_card_usb as usb
 import route_card_power as power
+from card_stack_profiles import card_profile
 
 
 def pending_preroute_vias(board,route_report,violations):
@@ -53,7 +54,8 @@ def audit(candidate,route_report,drc):
     ground=[hs.xy(t.GetPosition()) for t in b.GetTracks() if isinstance(t,p.PCB_VIA) and t.GetNetname()=='GND']
     copper=hs.audit(r,ground);usb_result=usb.verify(b)
     kelvin=power.audit_kelvin(b,report['stages']['power'])
-    planes={layer:union_all([hs.polygon_set(z.GetFilledPolysList(layer)) for z in b.Zones() if z.IsOnLayer(layer) and z.GetNetname()=='GND']) for layer in (p.In1_Cu,p.In4_Cu)}
+    profile=card_profile(b)
+    planes={layer:union_all([hs.polygon_set(z.GetFilledPolysList(layer)) for z in b.Zones() if z.IsOnLayer(layer) and z.GetNetname()=='GND']) for layer in profile.ids(b,profile.ground)}
     power_vias={tuple(q) for row in report['stages']['power']['ground_returns'] for q in row['via_centres_mm']}
     power_vias|={tuple(row['xy_mm']) for row in report['stages']['power']['filled_capped_via_in_pad'] if row['ref']=='U32'}
     contacts=[]

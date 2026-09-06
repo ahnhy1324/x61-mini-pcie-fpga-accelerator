@@ -1,0 +1,21 @@
+(version 1)
+(rule "TI DQN0004A solder-mask-defined internal copper lands"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.memberOfFootprint('U13') && B.memberOfFootprint('U13')")
+  (constraint clearance (min 0.11mm)))
+(rule "Hirose recommended connector land to board cutout"
+  (condition "A.Type == 'Pad' && A.memberOfFootprint('J3')")
+  (constraint edge_clearance (min 0.20mm)))
+(rule "A3 differential-pair skew 5 mil"
+  (condition "A.NetClass == 'PCIE_GEN1_100R' || A.NetClass == 'REFCLK_100R'")
+  (constraint skew (max 0.127mm) (within_diff_pairs)))
+(rule "FT232H DP DM segment skew 5 mil"
+  (condition "A.NetName == 'USB_DP' || A.NetName == 'USB_DM'")
+  (constraint skew (max 0.127mm)))
+(rule "A3 no unpaired high-speed layer jumps"
+  (condition "A.NetClass == 'PCIE_GEN1_100R' || A.NetClass == 'REFCLK_100R' || A.NetClass == 'USB2_90R'")
+  (constraint via_count (max 2)))
+
+(rule "6L via-track fabrication clearance"
+  (condition "(A.Type == 'Via' && B.Type == 'Track') || (A.Type == 'Track' && B.Type == 'Via')")
+  (constraint hole_clearance (min 0.21mm))
+  (constraint clearance (min 0.13mm)))

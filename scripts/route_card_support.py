@@ -8,6 +8,7 @@ from pathlib import Path
 import collections, json, math, sys
 import pcbnew as p
 from pcb_drill_geometry import has_drilled_hole
+from card_stack_profiles import card_profile
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'build/routing-deps'))
 from shapely.geometry import Point,LineString,Polygon,box
@@ -68,6 +69,8 @@ def one_bend_paths(a,z):
 class Support:
     def __init__(self,b,skip_pads=()):
         self.b=b;self.skip_pads=set(tuple(q) for q in skip_pads)
+        self.profile=card_profile(b)
+        self.layers=self.profile.ids(b,self.profile.routing)
         # Net-tie rail lands already overlap their reviewed physical load
         # pickup. A second via/branch here would change that sensing geometry.
         self.skip_pads.update((f.GetReference(),d.GetNumber()) for f in b.GetFootprints() if f.GetReference().startswith('NT') for d in f.Pads())
@@ -77,7 +80,7 @@ class Support:
         for f in b.GetFootprints():
             nets={name(d) for d in f.Pads() if d.GetNumber()}
             for g in f.GraphicalItems():
-                if g.GetLayer() not in LAYERS or not isinstance(g,p.PCB_SHAPE):continue
+                if g.GetLayer() not in self.layers or not isinstance(g,p.PCB_SHAPE):continue
                 poly=p.SHAPE_POLY_SET();g.TransformShapeToPolygon(poly,g.GetLayer(),0,p.FromMM(.001),p.ERROR_OUTSIDE)
                 def points(chain):return [xy(chain.CPoint(i)) for i in range(chain.PointCount())]
                 shapes=[Polygon(points(poly.COutline(i)),[points(poly.CHole(i,j)) for j in range(poly.HoleCount(i))]) for i in range(poly.OutlineCount())]
@@ -98,7 +101,7 @@ class Support:
         v=p.PCB_VIA(self.b);v.SetPosition(pos(q));v.SetWidth(p.FromMM(.4));v.SetDrill(p.FromMM(.2));v.SetViaType(p.VIATYPE_THROUGH);v.SetLayerPair(p.F_Cu,p.B_Cu);v.SetNet(net);self.b.Add(v)
         return v
     def obstacles(self,net):
-        out={l:[] for l in LAYERS}
+        out={l:[] for l in self.layers}
         for nets,layer,shape in self.footprint_copper:
             if net not in nets:out[layer].append(shape)
         for pad,s in self.pad_shapes:
@@ -118,7 +121,7 @@ class Support:
                 radius=max(mm(t.GetWidth(p.F_Cu))/2,mm(t.GetDrillValue())/2+.255-.128)
                 s=Point(*xy(t.GetPosition())).buffer(radius,quad_segs=24)
                 for layer in out:out[layer].append(s)
-            else:out[t.GetLayer()].append(LineString([xy(t.GetStart()),xy(t.GetEnd())]).buffer(mm(t.GetWidth())/2,quad_segs=8))
+            elif t.GetLayer() in out:out[t.GetLayer()].append(LineString([xy(t.GetStart()),xy(t.GetEnd())]).buffer(mm(t.GetWidth())/2,quad_segs=8))
         return {l:union_all(s) for l,s in out.items()}
     def usb_ground_returns(self):
         """Explicit short returns for the reviewed fixed USB/oscillator layout.
@@ -291,7 +294,7 @@ def prepare(board,skip_pads=(),before_ground=None):
                 s.report[field]+=extra[field]
         s.fanout(net)
     s.retry_failed()
-    for net,layer in [('CORE_1V1',p.In2_Cu),('IO_1V8',p.In3_Cu)]:
+    for net,layer in [('CORE_1V1',board.GetLayerID(s.profile.core)),('IO_1V8',board.GetLayerID(s.profile.io))]:
         if any(z.GetNetname()==net and z.GetLayer()==layer for z in board.Zones()):continue
         z=p.ZONE(board);z.SetLayer(layer);z.SetNet(board.FindNet(net));z.SetLocalClearance(p.FromMM(.2));z.SetMinThickness(p.FromMM(.15));z.SetPadConnection(p.ZONE_CONNECTION_FULL)
         outline=z.Outline();outline.NewOutline()
@@ -301,8 +304,9 @@ def prepare(board,skip_pads=(),before_ground=None):
 
 if __name__=='__main__':
     import argparse
+    from route_card_a3 import fill_zones_guarded
     a=argparse.ArgumentParser();a.add_argument('--input',required=True);a.add_argument('--output',required=True);args=a.parse_args()
-    b=p.LoadBoard(args.input);report=prepare(b);b.BuildConnectivity();p.ZONE_FILLER(b).Fill(b.Zones());p.SaveBoard(args.output,b)
+    b=p.LoadBoard(args.input);report=prepare(b);fill_zones_guarded(b);p.SaveBoard(args.output,b)
     import shutil
     for ext in ['.kicad_pro','.kicad_dru']:
         src=Path(args.input).with_suffix(ext)

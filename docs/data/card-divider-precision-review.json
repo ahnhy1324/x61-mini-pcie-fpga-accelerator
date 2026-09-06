@@ -1,0 +1,1251 @@
+{
+  "status": "HISTORICAL_PANASONIC_SEVEN_PLUS_TE_SELECTION_SUPERSEDED",
+  "date": "2026-09-06",
+  "selected_components": {
+    "R9": {
+      "value": "8.87k 0.1% 10ppm",
+      "manufacturer": "TE Connectivity / Holsworthy",
+      "mpn": "RN73C1E8K87BTDF",
+      "component_height_max_mm": 0.35,
+      "datasheet": "https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270_P1.pdf"
+    },
+    "R7": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R10": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R101": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R103": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R105": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R109": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    },
+    "R111": {
+      "value": "10k 0.05% 10ppm",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2VRW1002X",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+    }
+  },
+  "unchanged_nominal_load_and_copper": true,
+  "approved_metadata_ref_count": 21,
+  "scenario": "recommended_8parts_mixed_precision_65K_all14",
+  "adopted_rails": {
+    "IO_1V8": {
+      "nominal_fall": 1.7439999999999998,
+      "minimum_fall": 1.7207007006584931,
+      "maximum_fall": 1.7674124407711371,
+      "maximum_rising": 1.811139426805076,
+      "regulator_minimum_dc": 1.823818539540029,
+      "regulator_maximum_dc": 1.872286520358913,
+      "regulator_nominal": 1.8479999999999999,
+      "ripple_peak": 0.008,
+      "bead_allocation": 0.0,
+      "release_budget_mV": 4.679112734953028,
+      "falling_protection_margin_mV": 10.700700658493156,
+      "overvoltage_margin_mV": 9.713479641086938,
+      "release_gain_mV": 3.2186388276160827,
+      "falling_min_gain_mV": 1.6190101348021457,
+      "regulator_min_gain_mV": 1.5033340537446982,
+      "rising_max_reduction_mV": 1.7153047738713845
+    },
+    "CORE_1V1": {
+      "nominal_fall": 1.068,
+      "minimum_fall": 1.0544077887201437,
+      "maximum_fall": 1.0816484452642259,
+      "maximum_rising": 1.1084115603465705,
+      "regulator_minimum_dc": 1.1189602044233717,
+      "regulator_maximum_dc": 1.1454730261885755,
+      "regulator_nominal": 1.1321999999999999,
+      "ripple_peak": 0.004,
+      "bead_allocation": 0.0,
+      "release_budget_mV": 6.548644076801224,
+      "falling_protection_margin_mV": 9.407788720143806,
+      "overvoltage_margin_mV": 5.526973811424533,
+      "release_gain_mV": 2.0071809354536008,
+      "falling_min_gain_mV": 0.804686584856773,
+      "regulator_min_gain_mV": 1.1546336222496567,
+      "rising_max_reduction_mV": 0.8525473132039441
+    },
+    "SERDES_1V1": {
+      "nominal_fall": 1.068,
+      "minimum_fall": 1.0544077887201437,
+      "maximum_fall": 1.0816484452642259,
+      "maximum_rising": 1.1084115603465705,
+      "regulator_minimum_dc": 1.1189602044233717,
+      "regulator_maximum_dc": 1.1454730261885755,
+      "regulator_nominal": 1.1321999999999999,
+      "ripple_peak": 0.004,
+      "bead_allocation": 0.0031250000000000006,
+      "release_budget_mV": 3.42364407680118,
+      "falling_protection_margin_mV": 9.407788720143806,
+      "overvoltage_margin_mV": 5.526973811424533,
+      "release_gain_mV": 2.0071809354536008,
+      "falling_min_gain_mV": 0.804686584856773,
+      "regulator_min_gain_mV": 1.1546336222496567,
+      "rising_max_reduction_mV": 0.8525473132039441
+    },
+    "RX_1V1": {
+      "nominal_fall": 1.068,
+      "minimum_fall": 1.0544077887201437,
+      "maximum_fall": 1.0816484452642259,
+      "maximum_rising": 1.1084115603465705,
+      "regulator_minimum_dc": 1.1189602044233717,
+      "regulator_maximum_dc": 1.1454730261885755,
+      "regulator_nominal": 1.1321999999999999,
+      "ripple_peak": 0.004,
+      "bead_allocation": 0.0009375,
+      "release_budget_mV": 5.611144076801189,
+      "falling_protection_margin_mV": 9.407788720143806,
+      "overvoltage_margin_mV": 5.526973811424533,
+      "release_gain_mV": 2.0071809354536008,
+      "falling_min_gain_mV": 0.804686584856773,
+      "regulator_min_gain_mV": 1.1546336222496567,
+      "rising_max_reduction_mV": 0.8525473132039441
+    },
+    "TX_1V1": {
+      "nominal_fall": 1.068,
+      "minimum_fall": 1.0544077887201437,
+      "maximum_fall": 1.0816484452642259,
+      "maximum_rising": 1.1084115603465705,
+      "regulator_minimum_dc": 1.1189602044233717,
+      "regulator_maximum_dc": 1.1454730261885755,
+      "regulator_nominal": 1.1321999999999999,
+      "ripple_peak": 0.004,
+      "bead_allocation": 0.001875,
+      "release_budget_mV": 4.673644076801153,
+      "falling_protection_margin_mV": 9.407788720143806,
+      "overvoltage_margin_mV": 5.526973811424533,
+      "release_gain_mV": 2.0071809354536008,
+      "falling_min_gain_mV": 0.804686584856773,
+      "regulator_min_gain_mV": 1.1546336222496567,
+      "rising_max_reduction_mV": 0.8525473132039441
+    }
+  },
+  "source_files": {
+    "generator_limits_match_independent_calculation": true,
+    "AUX_input_previous_limits_unchanged": true,
+    "nominal_voltages_unchanged": true,
+    "canonical_agreement": {
+      "source_files_sha256": {
+        "a2-connectivity.json": "df59f6b27ac0ddd4f92e92fa148e90d7b0054b0a24b24f1315bc5580e180eab3",
+        "bom-a2.csv": "5976eb1aa5c7a9badcbfa82cf031fbba1e6134b6f40e4cae511d69c4c65bc396",
+        "configuration.kicad_sch": "da45a0b95e631dcce6f4c8ccff9e9be5babbebd9ebd920fce2b2e7b9fd33a47d",
+        "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
+        "decoupling.kicad_sch": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
+        "filters.kicad_sch": "9485b799a9a59c3e0d29e806011abf6592f8353cd47e278ba66acd16f43ed6f1",
+        "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+        "power.kicad_sch": "fdcb8611b07ef3b837e44b97c24dbe5187d5c1ba3d866f6f6c6be40ea74508e1",
+        "power_kelvin.kicad_sch": "814cd381e16649e9dcfe72b6e87157ec0a08195fec90df9ecba1a1e2cbd1b357",
+        "power_sense_analog.kicad_sch": "c97d44d002d49b6bca41650404f44afc5e2a221f36844c39c2b3376b5d59f56f",
+        "power_sense_main.kicad_sch": "fe3ea7a4eeb9f6549d9021fbda40d94f9aee255415337d049c329d6512004c7f",
+        "power_sequence.kicad_sch": "518903842e1518e989ed50845b4aa3b48fb06433425a90a2b697dcd6f17856c9",
+        "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+        "unused_io.kicad_sch": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+        "unused_io_2.kicad_sch": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+        "usb_bridge.kicad_sch": "807d046dfefc8f4c651297084016a209b047e652bb7035a6cfa64cf9af29a62c",
+        "usb_jtag.kicad_sch": "d6bc533cf3aa4cd6a832152494aa3fe103a97b6ac4facc0d7ac1814aca403aa2",
+        "usb_port.kicad_sch": "55444814e3119c64eba0ca2ddd6a9740463d8093d5372ec2b2a94f4fecc1235b",
+        "x61_accel.kicad_sch": "407d7742880e71babf24f374d73524431896cde31918e887923ea4e9504b0cd4"
+      },
+      "pcb_references": 307,
+      "bom_rows": 299,
+      "explicit_mpn_count": 48,
+      "bom_rows_without_explicit_mpn": [
+        "J1",
+        "U1",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "R1",
+        "R2",
+        "R3",
+        "U7",
+        "R4",
+        "R5",
+        "C5",
+        "U4",
+        "L1",
+        "R6",
+        "C6",
+        "R8",
+        "U3",
+        "L2",
+        "C10",
+        "U5",
+        "L3",
+        "U2",
+        "R13",
+        "C19",
+        "C20",
+        "U8",
+        "R14",
+        "C21",
+        "R15",
+        "U6",
+        "J2",
+        "C22",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "FB1",
+        "C23",
+        "FB2",
+        "C24",
+        "FB3",
+        "C25",
+        "FB4",
+        "FB5",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72",
+        "C73",
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78",
+        "C80",
+        "C81",
+        "C82",
+        "C83",
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "TP7",
+        "TP8",
+        "TP9",
+        "TP10",
+        "TP11",
+        "U10",
+        "C84",
+        "U9",
+        "C85",
+        "R31",
+        "R32",
+        "R33",
+        "R34",
+        "U30",
+        "U31",
+        "U32",
+        "R130",
+        "R131",
+        "R132",
+        "R133",
+        "R134",
+        "R135",
+        "R136",
+        "R137",
+        "C130",
+        "C131",
+        "C136",
+        "L4",
+        "TP30",
+        "TP31",
+        "TP32",
+        "TP33",
+        "TP34",
+        "J3",
+        "U12",
+        "U13",
+        "U40",
+        "D4",
+        "D5",
+        "R40",
+        "R41",
+        "R42",
+        "R43",
+        "R44",
+        "R45",
+        "C92",
+        "C93",
+        "U11",
+        "U14",
+        "Y1",
+        "U41",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "C95",
+        "C97",
+        "C98",
+        "C99",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C105",
+        "C106",
+        "C107",
+        "C108",
+        "C109",
+        "FB20",
+        "FB21",
+        "U15",
+        "U16",
+        "U17",
+        "U18",
+        "U19",
+        "R56",
+        "R57",
+        "R58",
+        "R59",
+        "R60",
+        "R61",
+        "R62",
+        "C110",
+        "C111",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "TP12",
+        "TP13",
+        "TP14",
+        "TP15",
+        "TP16",
+        "TP17",
+        "TP18",
+        "TP19",
+        "R100",
+        "C140",
+        "R102",
+        "C141",
+        "R104",
+        "C142",
+        "C143",
+        "U20",
+        "C148",
+        "R108",
+        "C144",
+        "R110",
+        "C145",
+        "C146",
+        "R115",
+        "U21",
+        "C149",
+        "U22",
+        "C150",
+        "R116",
+        "TP35",
+        "R117",
+        "TP36",
+        "R118",
+        "TP37",
+        "R119",
+        "TP38",
+        "R120",
+        "R121",
+        "R122",
+        "C151"
+      ],
+      "json_bom_schematic_agree": true
+    },
+    "approved_metadata_refs": [
+      "U33",
+      "R114",
+      "R11",
+      "R12",
+      "R106",
+      "R107",
+      "R112",
+      "R113",
+      "C15",
+      "C26",
+      "C27",
+      "R16",
+      "C79",
+      "R7",
+      "R9",
+      "R10",
+      "R101",
+      "R103",
+      "R105",
+      "R109",
+      "R111"
+    ],
+    "generator_sha256": "a9629f1a89716d2745e52d2a84a5bdaa210286a4d7960fb606764275bbd36233",
+    "metadata_helper_sha256": "1fbeb6d7540bc51be9ee1c70dda2cae80fb52b4362f3915739562b95198a20f3"
+  },
+  "height_audit": {
+    "source": "build/card-completion-eight-general-prep/candidate.kicad_pcb",
+    "source_sha256": "52ba9f85c4e117d83c8f7efad1312682d537bf0ee8c98c081c9c380840215ded",
+    "rows": [
+      {
+        "ref": "R7",
+        "side": "F",
+        "xy_mm": [
+          102.05,
+          81.1
+        ],
+        "angle_deg": 180.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "U4",
+          "gap_mm": 0.6499999999999915
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R9",
+        "side": "F",
+        "xy_mm": [
+          112.45,
+          83.55
+        ],
+        "angle_deg": 90.0,
+        "proposed_mpn": "RN73C1E8K87BTDF",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.3
+        ],
+        "body_max_mm": [
+          1.05,
+          0.55,
+          0.35
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.05,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.19499999999997897,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "C10",
+          "gap_mm": 0.5899999999999892
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R10",
+        "side": "F",
+        "xy_mm": [
+          111.55,
+          81.6
+        ],
+        "angle_deg": 180.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 2.4,
+        "height_allowance_before_solder_mm": 2.0,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "U3",
+          "gap_mm": 0.6499999999999915
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R101",
+        "side": "B",
+        "xy_mm": [
+          103.35,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 0.9500000000000001,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R103",
+          "gap_mm": 0.3050000000000068
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R103",
+        "side": "B",
+        "xy_mm": [
+          104.45,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 0.9500000000000001,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R101",
+          "gap_mm": 0.3050000000000068
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R105",
+        "side": "B",
+        "xy_mm": [
+          105.55,
+          101.55
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 0.9500000000000001,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R103",
+          "gap_mm": 0.3050000000000068
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R109",
+        "side": "B",
+        "xy_mm": [
+          121.85,
+          102.8
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 0.9500000000000001,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R111",
+          "gap_mm": 0.3050000000000068
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      {
+        "ref": "R111",
+        "side": "B",
+        "xy_mm": [
+          122.95,
+          102.8
+        ],
+        "angle_deg": -90.0,
+        "proposed_mpn": "ERA-2VRW1002X",
+        "body_nominal_mm": [
+          1,
+          0.5,
+          0.35
+        ],
+        "body_max_mm": [
+          1.05,
+          0.6,
+          0.4
+        ],
+        "component_envelope_mm": 1.35,
+        "height_allowance_before_solder_mm": 0.9500000000000001,
+        "max_body_inside_existing_courtyard": true,
+        "max_body_to_courtyard_boundary_mm": 0.1699999999999875,
+        "closest_same_face_foreign_courtyard": {
+          "ref": "R109",
+          "gap_mm": 0.3050000000000068
+        },
+        "existing_models": [
+          {
+            "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0402_1005Metric.step",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "offset": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    ],
+    "stock_step": {
+      "path": "C:\\Program Files\\KiCad\\9.0\\share\\kicad\\3dmodels\\Resistor_SMD.3dshapes\\R_0402_1005Metric.step",
+      "sha256": "91507e5af4251cb4ef38e04889c9b98da29904432bd83786bba13ae9b605eacb",
+      "vertex_extent": {
+        "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+        "declares_mm": true,
+        "xyz_ranges": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            -0.25,
+            0.25
+          ],
+          [
+            -0.0,
+            0.35
+          ]
+        ]
+      }
+    },
+    "status": "PASS maximum body inside same existing courtyard and MiniCard component height envelope",
+    "model_actions": {
+      "Panasonic_7": "Keep stock scale=1: nominal body 1.00x0.50x0.35 mm matches manufacturer nominal; record .40 mm maximum metadata.",
+      "TE_R9": "Existing .35 mm stock model is the proposed TE maximum envelope, not nominal .30 mm. On adoption either label it conservative package envelope or use reviewed .30 mm nominal model; no pad/footprint reload."
+    },
+    "limits": "Component-body and courtyard check only; solder stand-off, motherboard/socket hardware and assembly tilt are not included. Existing 3D stock models are generic package models, not exact vendor STEP.",
+    "source_bytes_unchanged": true
+  },
+  "applied": {
+    "status": "REF_SCOPED_SCH_BOM_UPDATE_NO_PCB_WRITE",
+    "source_before_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+    "pin_net_partitions_unchanged": true,
+    "net_count": 421,
+    "changed_files": [
+      "power.kicad_sch",
+      "power_sense_analog.kicad_sch",
+      "power_sense_main.kicad_sch",
+      "a2-connectivity.json",
+      "bom-a2.csv"
+    ],
+    "components": {
+      "R9": {
+        "value": {
+          "old": "8.87k 0.1% 25ppm",
+          "new": "8.87k 0.1% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "TE Connectivity / Holsworthy"
+        },
+        "mpn": {
+          "old": null,
+          "new": "RN73C1E8K87BTDF"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.35
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270_P1.pdf"
+        }
+      },
+      "R7": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R10": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R101": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R103": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R105": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R109": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      },
+      "R111": {
+        "value": {
+          "old": "10k 0.1% 25ppm",
+          "new": "10k 0.05% 10ppm"
+        },
+        "manufacturer": {
+          "old": null,
+          "new": "Panasonic Industry"
+        },
+        "mpn": {
+          "old": null,
+          "new": "ERA-2VRW1002X"
+        },
+        "component_height_max_mm": {
+          "old": null,
+          "new": 0.4
+        },
+        "datasheet": {
+          "old": null,
+          "new": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+        }
+      }
+    },
+    "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+    "protected_file_count": 16
+  },
+  "regression_summary": {
+    "all_pass": true,
+    "fixtures": {
+      "six": {
+        "source": "build\\card-completion-eight-layer\\six-layer-merged.kicad_pcb",
+        "source_sha256": "67556b7635604a834b5ea3a832bae90047167f7921b2ed3acaf8d6c1a5ea9284",
+        "saved_nonmetadata_tokens_identical": true,
+        "native_save_reload_geometry_identical": true,
+        "second_apply_no_changes": true,
+        "native_drc_before": {
+          "errors": 0,
+          "warnings": 206,
+          "unconnected": 133,
+          "violation_types": [
+            {
+              "type": "track_dangling",
+              "severity": "warning",
+              "count": 61
+            },
+            {
+              "type": "via_dangling",
+              "severity": "warning",
+              "count": 113
+            },
+            {
+              "type": "hole_to_hole",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "type": "lib_footprint_issues",
+              "severity": "warning",
+              "count": 22
+            },
+            {
+              "type": "silk_over_copper",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "type": "silk_overlap",
+              "severity": "warning",
+              "count": 4
+            }
+          ]
+        },
+        "native_drc_after": {
+          "errors": 0,
+          "warnings": 206,
+          "unconnected": 133,
+          "violation_types": [
+            {
+              "type": "track_dangling",
+              "severity": "warning",
+              "count": 61
+            },
+            {
+              "type": "via_dangling",
+              "severity": "warning",
+              "count": 113
+            },
+            {
+              "type": "hole_to_hole",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "type": "lib_footprint_issues",
+              "severity": "warning",
+              "count": 22
+            },
+            {
+              "type": "silk_over_copper",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "type": "silk_overlap",
+              "severity": "warning",
+              "count": 4
+            }
+          ]
+        }
+      },
+      "eight": {
+        "source": "build\\card-completion-eight-layer\\result.kicad_pcb",
+        "source_sha256": "6b40ce53bb6f9fd8d81568609dbb38a7ac895058352b7e571343cd4240e6577d",
+        "saved_nonmetadata_tokens_identical": true,
+        "native_save_reload_geometry_identical": true,
+        "second_apply_no_changes": true,
+        "native_drc_before": {
+          "errors": 0,
+          "warnings": 141,
+          "unconnected": 86,
+          "violation_types": [
+            {
+              "type": "track_dangling",
+              "severity": "warning",
+              "count": 59
+            },
+            {
+              "type": "via_dangling",
+              "severity": "warning",
+              "count": 50
+            },
+            {
+              "type": "hole_to_hole",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "type": "lib_footprint_issues",
+              "severity": "warning",
+              "count": 22
+            },
+            {
+              "type": "silk_over_copper",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "type": "silk_overlap",
+              "severity": "warning",
+              "count": 4
+            }
+          ]
+        },
+        "native_drc_after": {
+          "errors": 0,
+          "warnings": 141,
+          "unconnected": 86,
+          "violation_types": [
+            {
+              "type": "track_dangling",
+              "severity": "warning",
+              "count": 59
+            },
+            {
+              "type": "via_dangling",
+              "severity": "warning",
+              "count": 50
+            },
+            {
+              "type": "hole_to_hole",
+              "severity": "warning",
+              "count": 2
+            },
+            {
+              "type": "lib_footprint_issues",
+              "severity": "warning",
+              "count": 22
+            },
+            {
+              "type": "silk_over_copper",
+              "severity": "warning",
+              "count": 4
+            },
+            {
+              "type": "silk_overlap",
+              "severity": "warning",
+              "count": 4
+            }
+          ]
+        }
+      }
+    }
+  },
+  "manufacturer_sources": {
+    "yageo-RT-v17.pdf": {
+      "url": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "final_url": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "sha256": "00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1",
+      "bytes": 547014
+    },
+    "te-RN73-drawing.pdf": {
+      "url": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=showdoc&DocId=Customer+Drawing%7C1879131%7CBA%7Cpdf%7CEnglish%7CENG_CD_1879131_BA.pdf%7C5-1879131-3",
+      "error": "403 Client Error: Forbidden for url: https://www.te.com/en/document-nbr-search.html"
+    },
+    "te-RN73-datasheet.pdf": {
+      "url": "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=showdoc&DocId=Data+Sheet%7C1773270%7CP2%7Cpdf%7CEnglish%7CENG_DS_1773270_P2.pdf%7C5-1879131-3",
+      "error": "403 Client Error: Forbidden for url: https://www.te.com/en/document-nbr-search.html"
+    },
+    "vishay-TNPW.pdf": {
+      "url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "final_url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "sha256": "98febfdf1770cb27bdbc5aab934c37960d7defba6571568eb2adecb0b3690fa4",
+      "bytes": 363615
+    },
+    "te-RN73-P1-manufacturer-datasheet-mouser.pdf": {
+      "url": "https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270_P1.pdf",
+      "error": "HTTPSConnectionPool(host='www.mouser.com', port=443): Read timed out. (read timeout=25)"
+    },
+    "panasonic-ERA-V-20260130.pdf": {
+      "url": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+      "sha256": "5d6effcc70c99f1b80993da0e4383f62a3438c1ad8385b0398186f170f300abd",
+      "bytes": 826318,
+      "retrieved": "2026-09-06"
+    }
+  },
+  "sha256": {
+    "docs/card-divider-precision-review.md": "4cb6cb89c008dcf22e6a38672f3c4c13be97e5798c32d8b2280b29f2a6406560",
+    "build/card-resistor-precision-review/calculate.py": "8bb01f76e73cc1b0e61c0e5756b81a0c59d05f7e52391cbf1c5620e18f24bfc5",
+    "build/card-resistor-precision-review/calculation.json": "186207a01548b3c1db1c69e8400bd870cb9d1239bb293dda3cebef3f8f68120d",
+    "build/card-resistor-precision-review/height-audit.json": "af3b6bb73191af4d83c51d574d5753be901aa14126ae86ff6cb2dc1be2c49c2f",
+    "build/card-resistor-precision-review/applied.json": "eaf9c3790908cd843389b374bbe84078e97e6c3d2a4a3a562521efd1b459dfc6",
+    "build/card-resistor-precision-review/native-erc.json": "b595c38e6a861f73d720d9dab8db89c89c48d67be8c4ee5efbf9f792c9dd1b07",
+    "build/card-resistor-precision-review/metadata/regression.json": "bc25336bd8f342c6c5f4026e2beacf2538514746a4ea8db5b079fac0ffac0d85",
+    "scripts/card_power_design.py": "a9629f1a89716d2745e52d2a84a5bdaa210286a4d7960fb606764275bbd36233",
+    "scripts/sync_card_metadata.py": "1fbeb6d7540bc51be9ee1c70dda2cae80fb52b4362f3915739562b95198a20f3"
+  },
+  "current_review": "card-io-tx-precision-review.json",
+  "current_selection_note": "R7/R10/R101/R103/R105/R109/R111 now use Stackpole RNCF0402TKY10K0; current limits are in the linked report."
+}

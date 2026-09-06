@@ -266,6 +266,22 @@ def render_cam(folder, assets, copper_layers, stats):
         results["parser_warnings"] = sorted(set(str(x.message) for x in caught))
     results["drill_object_total_matches_cad"] = sum(x["hits_or_slots"] for x in results["drills"]) == len(stats["holes"])
     results["drill_geometry_comparison"] = compare_drills(stats["holes"], imported_holes)
+    copper_files = {}
+    for row in results['layers']:
+        function = next((v for k, v in row['file_attributes'].items() if k.lstrip('.') == 'FileFunction'), [])
+        if function and function[0] == 'Copper':
+            assert len(function) >= 3 and function[1].startswith('L'), 'Invalid X2 copper-layer identity'
+            index = int(function[1][1:])
+            assert index not in copper_files, 'Duplicate X2 copper layer'
+            copper_files[index] = {'file': row['file'], 'objects': row['objects'], 'file_function': function}
+    expected = set(range(1, len(copper_layers)+1))
+    results['copper_layer_coverage'] = {
+        'pass': set(copper_files) == expected,
+        'native_copper_layers': copper_layers,
+        'reimported': [{'native_layer': copper_layers[i-1], **copper_files[i]} for i in sorted(copper_files) if i in expected],
+        'missing_layer_indices': sorted(expected-set(copper_files)),
+        'unexpected_layer_indices': sorted(set(copper_files)-expected),
+        'basis': 'All native enabled copper layers exported and re-imported as Gerber geometry; X2 layer numbers match the native stack order. This is layer coverage, not a copper-union/electrical-equivalence proof.'}
     for path in [*assets.glob("*-CAD.svg"), *assets.glob("cad-layers/*.svg")]:
         path.with_suffix(".png").write_bytes(resvg_py.svg_to_bytes(svg_string=path.read_text(), width=1600, dpi=96, background="white"))
     from PIL import Image, ImageDraw, ImageFont
@@ -290,9 +306,10 @@ def render_cam(folder, assets, copper_layers, stats):
 
 
 def audit_one(key, source, args):
-    folder = ROOT / "review/fabrication" / key
-    assets = ROOT / "review/assets/artwork" / key
-    snapshot = ROOT / "build/fabrication-snapshots" / key
+    output = Path(getattr(args, 'output_root', None) or ROOT / 'review').resolve()
+    folder = output / 'fabrication' / key
+    assets = output / 'assets/artwork' / key
+    snapshot = (output / 'snapshots' if getattr(args, 'output_root', None) else ROOT / 'build/fabrication-snapshots') / key
     for d in (folder, assets, snapshot):
         d.mkdir(parents=True, exist_ok=True)
     before = sha(source)
@@ -319,8 +336,9 @@ def audit_one(key, source, args):
              "--excellon-oval-format", "route",
              "--generate-map", "--map-format", "svg", copy], log)
     drc = folder / "REVIEW_ONLY_drc.json"
+    parity_available = source.with_suffix('.kicad_sch').is_file()
     command([args.kicad_cli, "pcb", "drc", "--format", "json", "--severity-all", "--all-track-errors",
-             "--schematic-parity", "--output", drc, source], log)
+             *(['--schematic-parity'] if parity_available else []), "--output", drc, source], log)
     checks = json.loads(drc.read_text(encoding="utf-8"))
     for side, face in [("front", "F"), ("back", "B")]:
         cmd = [args.kicad_cli, "pcb", "export", "svg", "--layers", f"{face}.Cu,{face}.Mask,{face}.Silkscreen,Edge.Cuts",
@@ -344,8 +362,13 @@ def audit_one(key, source, args):
               "unconnected_items": stats['unrouted_connection_count'],
               "unconnected_drc_items_reported": len(checks.get("unconnected_items", [])),
               "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
-              "schematic_parity": len(checks.get("schematic_parity", []))}
+              "schematic_parity": len(checks.get("schematic_parity", [])) if parity_available else None,
+              "schematic_parity_performed": parity_available}
     issues = []
+    if not cam['copper_layer_coverage']['pass']:
+        issues.append({'id':f'{key}-copper-layer-export','severity':'BLOCKER','finding':'Gerber re-import does not cover every native copper layer exactly once.','basis':'X2 copper layer numbers versus enabled native stack.','follow_up':'Correct layer export before fabrication.'})
+    if not parity_available:
+        issues.append({'id':f'{key}-schematic-unavailable','severity':'HIGH','finding':'No matching schematic exists beside this isolated PCB; schematic parity was not run.','basis':'Explicit source-path check.','follow_up':'Check final PCB against the authoritative schematic before release.'})
     if not cam['drill_geometry_comparison']['pass']:
         issues.append({'id':f'{key}-drill-geometry','severity':'BLOCKER',
                        'finding':'Native PCB and re-imported Excellon hole/slot geometry do not match one-to-one.',
@@ -392,18 +415,30 @@ def main():
     parser.add_argument("--pcb-worker", type=Path)
     parser.add_argument("--worker-output", type=Path)
     parser.add_argument("--board", choices=["all", "card", "bench"], default="all")
+    parser.add_argument('--pcb', type=Path, help='Explicit read-only source; requires one --board and isolated --output-root under build/')
+    parser.add_argument('--output-root', type=Path, help='Alternative artifact root; defaults to review/')
     args = parser.parse_args()
     if args.pcb_worker:
         write_json(args.worker_output, pcb_stats(args.pcb_worker))
         return
-    path = ROOT / "review/data/fabrication.json"
+    if args.pcb and (args.board == 'all' or args.output_root is None):
+        parser.error('--pcb requires --board card|bench and --output-root')
+    if args.output_root:
+        args.output_root = args.output_root.resolve()
+        if not args.output_root.is_relative_to(ROOT / 'build'):
+            parser.error('Isolated output must stay under repository build/')
+    if args.pcb:
+        args.pcb = args.pcb.resolve()
+        if not args.pcb.is_file() or not args.pcb.is_relative_to(ROOT):
+            parser.error('--pcb must be an existing source in this repository')
+    path = (args.output_root or ROOT / 'review') / 'data/fabrication.json'
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"boards": {}}
     data.update({"status": STATUS, "generated_utc": datetime.now(timezone.utc).isoformat(),
                  "audit_script": "scripts/audit_fabrication.py", "schema_version": 1})
     for key, source in BOARDS.items():
         if args.board in ("all", key):
             print(f"Exporting {key}: {STATUS}", flush=True)
-            data["boards"][key] = audit_one(key, source, args)
+            data["boards"][key] = audit_one(key, args.pcb or source, args)
             write_json(path, data)
             print(key, data["boards"][key]["checks"], flush=True)
 

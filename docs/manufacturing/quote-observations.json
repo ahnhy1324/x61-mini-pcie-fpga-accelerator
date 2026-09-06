@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "observedDate": "2026-09-05",
+  "observedDate": "2026-09-06",
   "status": "PROVISIONAL_OPTIONS_ONLY_NOT_RELEASE_OR_ORDER",
   "currency": {
     "base": "USD",
@@ -26,11 +26,13 @@
         30,
         50.95
       ],
-      "layers": 6,
+      "layers": 8,
       "thicknessMm": 1,
       "preferredVendor": "PCBWay",
       "selectionBasis": "반복 탈착용 경질 금도금과 모따기 지원을 기준으로 우선 검토.",
-      "designStatus": "카드 배선 통합 진행 중 · 최종 제조 승인 전"
+      "designStatus": "현재8층/.15mm 카드 · 별도 제조 견적 미확보 · 이전6층 견적은 이력",
+      "minDrillMm": 0.15,
+      "currentQuoteAvailable": false
     },
     {
       "id": "bench",
@@ -48,10 +50,35 @@
   ],
   "quotes": [
     {
+      "id": "pcbway-card-eight-unquoted",
+      "board": "card",
+      "vendor": "PCBWay",
+      "state": "not_quoted",
+      "appliesToCurrentDesign": true,
+      "sourceKind": "none",
+      "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
+      "evidenceFiles": [],
+      "options": {
+        "sizeMm": [
+          30,
+          50.95
+        ],
+        "layers": 8,
+        "minDrillMm": 0.15,
+        "thicknessMm": 1,
+        "customStackup": true
+      },
+      "limitations": [
+        "현재8층/최소드릴.15mm의 별도 견적 없음.6층 가격에 임의 배율을 곱하지 않음.",
+        "Windows 견적 UI의 URL 확인이 불명확하여 중단; 이 행은 가격 관측이나 CAM 승인 아님."
+      ],
+      "quantities": []
+    },
+    {
       "id": "pcbway-card",
       "board": "card",
       "vendor": "PCBWay",
-      "state": "observed",
+      "state": "historical_not_current_8layer_quote",
       "sourceKind": "live_ui",
       "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
       "evidenceFiles": [],
@@ -71,27 +98,28 @@
         "silk": "White",
         "outerCopperOz": 1,
         "innerCopperOzUi": 1,
-        "innerCopperOzRequired": 0.5,
+        "innerCopperOzRequired": 1,
         "edgeFinish": "Hard gold Au 30µin / Ni 120µin",
         "surfaceFinish": "ENIG 1µin",
-        "bevelUi": "Yes (30°)",
+        "bevelUi": "Yes (45°)",
         "customStackup": true,
         "controlledImpedance": true,
         "allViasResinFilledCapped": false,
-        "viaInPad": true
+        "viaInPad": true,
+        "materialUi": "S1000H TG150"
       },
       "limitations": [
-        "30° bevel 선택 적용 및 계산 완료. 최종 접점 도금/모따기 도면은 CAM 승인 필요.",
-        "내층 UI 1oz와 설계 요구 0.5oz가 다름. 맞춤 적층/두께/임피던스 승인 후 가격 변경 가능.",
-        "Via in pad 선택. 공식 공정 설명의 resin filling + electroplated cap 적용 범위는 최종 VIP 목록으로 승인 필요.",
-        "All vias filled에서 Via in pad로 바꾼 5장 가격 차액은 $0. 부품·실장·세금 제외."
+        "45° bevel을 실제 UI에서 선택하고 수량5/10/20의 계산 완료 결과를 확인했다. 과거30°와 관측 기판 가격은 같았다.",
+        "카드 내층 요구를 1oz로 변경해 계산기의 동박 중량과 일치한다. 외측 .0994mm/core .250mm/중앙2116 .109mm 맞춤 적층, 내층 완성동박 최소24.9µm, 완성 접점 두께,100/90Ω·도금·VIP 목록은 별도 CAM 승인 조건이며 그 검토 후 가격이 바뀔 수 있다.",
+        "최종 제조 요구는 docs/card-fabrication-requirements.md에 기록했다. 계산기 선택은 그 도면의 CAM 승인이나 완성품 동작 보증이 아니다.",
+        "부품·실장·세금 제외. 견적 입력만 수행했고 계정·파일 업로드·주문은 하지 않았다."
       ],
       "quantities": [
         {
           "quantity": 5,
           "pcbUsd": 810.12,
           "productionDays": "10–11일",
-          "weightKg": null,
+          "weightKg": 0.02,
           "shippingStatus": "observed",
           "shipments": [
             {
@@ -99,18 +127,6 @@
               "country": "South Korea",
               "usd": 10.15,
               "transitBusinessDays": "3–5"
-            },
-            {
-              "carrier": "DHL",
-              "country": "South Korea",
-              "usd": 21.96,
-              "transitBusinessDays": "3–5"
-            },
-            {
-              "carrier": "FedEx IP",
-              "country": "South Korea",
-              "usd": 16.15,
-              "transitBusinessDays": "4–7"
             }
           ],
           "breakdownUsd": null
@@ -119,7 +135,7 @@
           "quantity": 10,
           "pcbUsd": 815.33,
           "productionDays": "10–11일",
-          "weightKg": null,
+          "weightKg": 0.04,
           "shippingStatus": "observed",
           "shipments": [
             {
@@ -198,7 +214,32 @@
           "orderAlternative": false,
           "note": "VIP·Custom·30° bevel 유지. 도금 내구 사양이 달라 동일 조건 대안이 아님."
         }
-      ]
+      ],
+      "observedDate": "2026-09-06",
+      "verification": {
+        "method": "Observed accessibility quote result after loading completion; read-only DOM active selections confirmed manufacturing options.",
+        "pcbUsd_5_10_20": [
+          810.12,
+          815.33,
+          825.75
+        ],
+        "totalWithSF_5_10_20": [
+          820.27,
+          825.48,
+          835.9
+        ],
+        "bevel": "Yes (45°)",
+        "material": "S1000H TG150",
+        "initial_async_intermediate_price_discarded": 786.45,
+        "note": "An intermediate5-piece price appeared while loading; the settled5-piece quote was810.12. Only settled values are recorded."
+      },
+      "designRevisionNote": "2026-09-06 내층1oz 선택. UI 재입력은 불필요하며 이전 관측의 내층1oz 값과 동일하다. 이 기록은 맞춤 적층 CAM 승인이나 최종 제작 견적이 아니다.",
+      "appliesToCurrentDesign": false,
+      "historicalDesign": {
+        "layers": 6,
+        "minDrillMm": 0.2,
+        "note": "Actual6-layer options-only observation; do not reinterpret as8-layer pricing."
+      }
     },
     {
       "id": "jlc-bench",
@@ -400,6 +441,164 @@
           "breakdownUsd": null
         }
       ]
+    },
+    {
+      "observedDate": "2026-09-05",
+      "description": "Preserved 30-degree edge-bevel observation before the 2026-09-06 correction to Mini Card 45 degrees.",
+      "quote": {
+        "id": "pcbway-card",
+        "board": "card",
+        "vendor": "PCBWay",
+        "state": "observed",
+        "sourceKind": "live_ui",
+        "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
+        "evidenceFiles": [],
+        "options": {
+          "sizeMm": [
+            30,
+            50.95
+          ],
+          "layers": 6,
+          "thicknessMm": 1,
+          "minTrackSpacingMil": [
+            3,
+            3
+          ],
+          "minDrillMm": 0.2,
+          "mask": "Green",
+          "silk": "White",
+          "outerCopperOz": 1,
+          "innerCopperOzUi": 1,
+          "innerCopperOzRequired": 0.5,
+          "edgeFinish": "Hard gold Au 30µin / Ni 120µin",
+          "surfaceFinish": "ENIG 1µin",
+          "bevelUi": "Yes (30°)",
+          "customStackup": true,
+          "controlledImpedance": true,
+          "allViasResinFilledCapped": false,
+          "viaInPad": true
+        },
+        "limitations": [
+          "30° bevel 선택 적용 및 계산 완료. 최종 접점 도금/모따기 도면은 CAM 승인 필요.",
+          "내층 UI 1oz와 설계 요구 0.5oz가 다름. 맞춤 적층/두께/임피던스 승인 후 가격 변경 가능.",
+          "Via in pad 선택. 공식 공정 설명의 resin filling + electroplated cap 적용 범위는 최종 VIP 목록으로 승인 필요.",
+          "All vias filled에서 Via in pad로 바꾼 5장 가격 차액은 $0. 부품·실장·세금 제외."
+        ],
+        "quantities": [
+          {
+            "quantity": 5,
+            "pcbUsd": 810.12,
+            "productionDays": "10–11일",
+            "weightKg": null,
+            "shippingStatus": "observed",
+            "shipments": [
+              {
+                "carrier": "SF Express",
+                "country": "South Korea",
+                "usd": 10.15,
+                "transitBusinessDays": "3–5"
+              },
+              {
+                "carrier": "DHL",
+                "country": "South Korea",
+                "usd": 21.96,
+                "transitBusinessDays": "3–5"
+              },
+              {
+                "carrier": "FedEx IP",
+                "country": "South Korea",
+                "usd": 16.15,
+                "transitBusinessDays": "4–7"
+              }
+            ],
+            "breakdownUsd": null
+          },
+          {
+            "quantity": 10,
+            "pcbUsd": 815.33,
+            "productionDays": "10–11일",
+            "weightKg": null,
+            "shippingStatus": "observed",
+            "shipments": [
+              {
+                "carrier": "SF Express",
+                "country": "South Korea",
+                "usd": 10.15,
+                "transitBusinessDays": "3–5"
+              }
+            ],
+            "breakdownUsd": null
+          },
+          {
+            "quantity": 20,
+            "pcbUsd": 825.75,
+            "productionDays": "10–11일",
+            "weightKg": 0.08,
+            "shippingStatus": "observed",
+            "shipments": [
+              {
+                "carrier": "SF Express",
+                "country": "South Korea",
+                "usd": 10.15,
+                "transitBusinessDays": "3–5"
+              }
+            ],
+            "breakdownUsd": null
+          }
+        ],
+        "optionComparisons": [
+          {
+            "quantity": 5,
+            "change": "All vias filled with resin and capped → Via in pad; bevel 30° applied",
+            "beforeUsd": 810.12,
+            "afterUsd": 810.12,
+            "differenceUsd": 0,
+            "note": "두 옵션 변화가 함께 있으므로 개별 공정 고정비를 분배하지 않음."
+          }
+        ],
+        "verifiedTotalsUsd": {
+          "20_pcb_plus_sf": 835.9
+        },
+        "processComparisons": [
+          {
+            "quantity": 5,
+            "change": "All vias filled → Via in pad",
+            "baselineUsd": 810.12,
+            "changedUsd": 810.12,
+            "differenceUsd": 0,
+            "orderAlternative": false,
+            "note": "표시 가격 차이 없음. 최종 조건은 필요한 VIP 지점의 가공 범위를 승인."
+          },
+          {
+            "quantity": 5,
+            "change": "Custom stackup만 해제",
+            "baselineUsd": 810.12,
+            "changedUsd": 810.12,
+            "differenceUsd": 0,
+            "orderAlternative": false,
+            "note": "다른 조건을 유지한 화면 비교. 실제 내층 0.5oz/임피던스 승인 필요."
+          },
+          {
+            "quantity": 5,
+            "change": "Via in pad만 해제",
+            "baselineUsd": 810.12,
+            "changedUsd": 668.12,
+            "differenceUsd": -142,
+            "orderAlternative": false,
+            "note": "비용 영향 비교만. 현재 설계의 VIP 충전·동도금 요구를 충족하지 않음."
+          },
+          {
+            "quantity": 5,
+            "change": "접점 Hard gold 30µin → ENIG 1µin",
+            "baselineUsd": 810.12,
+            "changedUsd": 478.79,
+            "differenceUsd": -331.33,
+            "orderAlternative": false,
+            "note": "VIP·Custom·30° bevel 유지. 도금 내구 사양이 달라 동일 조건 대안이 아님."
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "componentCostData": "card-component-cost-20260906.json"
 }

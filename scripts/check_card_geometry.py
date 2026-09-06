@@ -1,10 +1,15 @@
 """Read back saved KiCad geometry and compare critical dimensions with CEM figures."""
 import math
+import argparse
 from pathlib import Path
 import pcbnew
+from card_stack_profiles import card_profile
 
 CAD=Path(__file__).resolve().parents[1]/'hardware/x61_accel'
-b=pcbnew.LoadBoard(str(CAD/'x61_accel.kicad_pcb'))
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--board',type=Path,default=CAD/'x61_accel.kicad_pcb')
+args=parser.parse_args()
+b=pcbnew.LoadBoard(str(args.board))
 f=next(x for x in b.GetFootprints() if x.GetReference()=='J1')
 pads={p.GetNumber():p for p in f.Pads() if p.GetNumber()}
 assert set(pads)=={str(i) for i in range(1,53)}
@@ -32,8 +37,14 @@ for p in holes:
     close(pcbnew.ToMM(p.GetPosition().y),72.9)
 close(abs(pcbnew.ToMM(holes[1].GetPosition().x-holes[0].GetPosition().x)),24.2)
 assert sorted(round(pcbnew.ToMM(p.GetPosition().x),3) for p in holes)==[102.9,127.1]
-assert b.GetCopperLayerCount()==6
-close(pcbnew.ToMM(b.GetDesignSettings().GetBoardThickness()),1)
+profile=card_profile(b)
+# These are CAD model thicknesses. Finished contact thickness remains a
+# separate fabrication requirement; selecting a profile is not factory approval.
+thickness=pcbnew.ToMM(b.GetDesignSettings().GetBoardThickness())
+if len(profile.copper_order)==8:
+    close(thickness,1.0188)
+else:
+    assert any(math.isclose(thickness,t,abs_tol=.00001) for t in (1.,1.0178)),thickness
 edge=[x for x in b.GetDrawings() if x.GetLayer()==pcbnew.Edge_Cuts]
 is_a3=b.FindFootprintByReference('U30') is not None
 assert len(edge)==(20 if is_a3 else 14)
@@ -60,3 +71,4 @@ assert f.GetPath().AsString().count('/')==2,'Missing schematic association'
 assert pads['33'].GetNetname().lstrip('/')=='HOST_TX_P'
 assert pads['25'].GetNetname().lstrip('/')=='HOST_RX_P'
 print('PASS: 52 contacts, 26 per face, 0.8 pitch / 0.4 face offset, 2 NPTH, closed keyed outline, nets and schematic UUID.')
+print('Stack profile:',profile.name,'CAD copper/dielectric thickness:',thickness,'mm')

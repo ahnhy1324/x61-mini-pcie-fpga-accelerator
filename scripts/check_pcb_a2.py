@@ -4,6 +4,8 @@ import csv
 import json
 import xml.etree.ElementTree as ET
 import pcbnew as pcb
+from card_power_design import design_limits
+from card_stack_profiles import card_profile
 
 root=Path(__file__).resolve().parents[1]
 cad=root/'hardware/x61_accel'
@@ -68,9 +70,10 @@ for row in nc_rows:
 planes=[z for z in board.Zones() if not z.GetIsRuleArea()]
 ground_planes=[z for z in planes if z.GetNetname()=='GND']
 assert len(ground_planes)==2
-assert {z.GetLayer() for z in ground_planes}=={pcb.In1_Cu,pcb.In4_Cu}
+profile=card_profile(board)
+assert {z.GetLayer() for z in ground_planes}==set(profile.ids(board,profile.ground))
 other_planes=[z for z in planes if z.GetNetname()!='GND']
-assert not other_planes or is_a3 and {(z.GetNetname(),z.GetLayer()) for z in other_planes}=={('CORE_1V1',pcb.In2_Cu),('IO_1V8',pcb.In3_Cu)}
+assert not other_planes or is_a3 and {(z.GetNetname(),z.GetLayer()) for z in other_planes}=={('CORE_1V1',board.GetLayerID(profile.core)),('IO_1V8',board.GetLayerID(profile.io))}
 if is_a3:
     assert all(fps[r].GetValue()=='TPS62825ADMQ' for r in ('U3','U4','U5'))
     assert net('U2','1')==net('U33','2')==net('U33','7')=='SELECTED_3V3'
@@ -104,7 +107,7 @@ if is_a3:
         assert part['component_height_max_mm']<=(1.35 if f.IsFlipped() else 2.4),(ref,'component body exceeds Mini Card height envelope')
         selected_parts+=1
 report={'status':'CAD_CONSISTENCY_ONLY_NOT_FABRICATION_PASS','components':len(fps),'pads_compared_to_kicad_netlist':checked,'fpga_balls':381,'schematic_sheets':len(tree.findall('.//design/sheet')),'tracks':sum(not isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'ground_planes':len(ground_planes),'power_planes':len(other_planes),'selected_mpn_fields_checked':selected_parts,
-        'regulator_nominal_volts':({'IO':1.848,'CORE':1.1322,'AUX_RAW':2.568} if is_a3 else {'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)}),
+        'regulator_nominal_volts':({'IO':1.848,'CORE':1.1322,'AUX_RAW':design_limits()['regulators']['AUX']['nominal']} if is_a3 else {'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)}),
         'current_limit_mA_30k1_1pct':{'min':25230/(30.1*1.01)**1.016,'typ':23950/30.1**0.977,'max':22980/(30.1*0.99)**0.94}}
 (root/'build/a2-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

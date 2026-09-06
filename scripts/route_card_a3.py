@@ -8,6 +8,7 @@ from pathlib import Path
 from collections import Counter
 import argparse, hashlib, json, math, re, shutil, sys
 import pcbnew as p
+from card_stack_profiles import card_profile
 
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'hardware/x61_accel/x61_accel.kicad_pcb'
@@ -43,10 +44,40 @@ def retained_routes(protected,actual,tolerance_nm=200):
 def pad_keys(board):
     return sorted((f.GetReference(),pad.GetNumber(),pad.GetNetname(),pad.GetPosition().x,pad.GetPosition().y,pad.GetSize().x,pad.GetSize().y,pad.GetLayerSet().FmtHex()) for f in board.GetFootprints() for pad in f.Pads())
 def count(board):
-    board.BuildConnectivity();c=board.GetConnectivity();c.RecalculateRatsnest()
-    return {'unconnected':c.GetUnconnectedCount(False),'tracks':sum(not isinstance(t,p.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,p.PCB_VIA) for t in board.GetTracks())}
+    from pcb_supply_connectivity import _native_read_only
+    with _native_read_only(board) as c:
+        c.RecalculateRatsnest()
+        return {'unconnected':c.GetUnconnectedCount(False),'tracks':sum(not isinstance(t,p.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,p.PCB_VIA) for t in board.GetTracks())}
+def fill_zones_guarded(board):
+    """Fill without accepting a native change to the intended circuit.
+
+    Fill can propagate a net across an accidental short. Restore original
+    assignments and reject that in-memory candidate before it can be saved.
+    Filled polygon caches may change; source copper, pads and zone roles may
+    not. A rejected candidate must be discarded or repaired before retrying.
+    """
+    objects=list(board.GetTracks())+list(board.GetPads())+list(board.Zones())
+    intended=[(t,t.GetNetCode(),t.GetNetname()) for t in objects]
+    copper={t.m_Uuid.AsString():track_key(t) for t in board.GetTracks()}
+    pads=pad_keys(board)
+    zones={z.m_Uuid.AsString():(tuple(z.GetLayerSet().Seq()),z.GetIsRuleArea()) for z in board.Zones()}
+    try:
+        p.ZONE_FILLER(board).Fill(board.Zones())
+    except BaseException:
+        for t,code,name in intended:t.SetNetCode(code)
+        raise
+    changed=[t.m_Uuid.AsString() for t,code,name in intended if (t.GetNetCode(),t.GetNetname())!=(code,name)]
+    if changed:
+        for t,code,name in intended:t.SetNetCode(code)
+        raise ValueError('Zone fill propagated a foreign net; restored intended nets and rejected candidate: '+', '.join(changed))
+    if (copper!={t.m_Uuid.AsString():track_key(t) for t in board.GetTracks()}
+            or pads!=pad_keys(board)
+            or zones!={z.m_Uuid.AsString():(tuple(z.GetLayerSet().Seq()),z.GetIsRuleArea()) for z in board.Zones()}):
+        raise ValueError('Zone fill changed intended copper/pad geometry or zone metadata; rejected candidate')
+
 def save(board,path,project_source):
-    p.ZONE_FILLER(board).Fill(board.Zones());p.SaveBoard(str(path),board)
+    fill_zones_guarded(board)
+    p.SaveBoard(str(path),board)
     for suffix in ('.kicad_pro','.kicad_dru'):
         src=project_source.with_suffix(suffix)
         if src.exists():shutil.copyfile(src,path.with_suffix(suffix))
@@ -137,14 +168,22 @@ def precise_dsn_wiring(board,text):
     old=text[start:]
     assert old.rstrip().endswith(')\n)'), 'Unexpected DSN wiring trailer'
     padstacks=set(re.findall(r'\(via "([^\"]+)"',old))
-    assert len(padstacks)==1,'A3 pre-routes require the reviewed .4/.2 through-via padstack'
-    padstack=next(iter(padstacks))
+    by_size={}
+    for padstack in padstacks:
+        match=re.fullmatch(r'Via\[0-(\d+)\]_(\d+):(\d+)_um',padstack)
+        assert match and int(match[1])==board.GetCopperLayerCount()-1,('Unreviewed native via padstack',padstack)
+        dimensions=(int(match[2])*1000,int(match[3])*1000)
+        assert dimensions in {(400000,200000),(350000,150000)},('Unreviewed via dimensions',dimensions)
+        assert dimensions not in by_size
+        by_size[dimensions]=padstack
     def um(value):return f'{value/1000:.3f}'
     lines=['  (wiring']
     for t in board.GetTracks():
         net=json.dumps(t.GetNetname())
         if isinstance(t,p.PCB_VIA):
-            assert t.GetWidth(p.F_Cu)==p.FromMM(.4) and t.GetDrillValue()==p.FromMM(.2)
+            dimensions=(t.GetWidth(p.F_Cu),t.GetDrillValue())
+            assert dimensions in by_size
+            padstack=by_size[dimensions]
             q=t.GetPosition()
             lines.append(f'    (via "{padstack}" {um(q.x)} {um(-q.y)} (net {net})(type fix))')
         else:
@@ -191,7 +230,7 @@ def prepare():
     report['stages']['reset_ct_after_support']=audit_reset_ct(b)
     assert report['stages']['reset_ct_after_support']['pass']
     # The thermal audit needs freshly filled ground copper for its return vias.
-    p.ZONE_FILLER(b).Fill(b.Zones())
+    fill_zones_guarded(b)
     report['stages']['thermal_supply_after_support']=audit_thermal_supply(b,report['stages']['thermal_supply'])
     assert report['stages']['thermal_supply_after_support']['pass']
     assert pad_keys(b)==before,'Routing helper changed component copper placement or connectivity'
@@ -207,10 +246,11 @@ def prepare():
     # KiCad locked copper exports as type fix = Freerouting SYSTEM_FIXED.
     # Retention is also independently checked after importing the SES.
     assert '(type fix)' in text,'DSN exporter did not fix pre-routes'
+    profile=card_profile(b)
     write(WORK/'router-input.json',{'dsn':relative(dsn),'sha256':sha(dsn),
-                                  'dsn_layer_order':['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu'],
-                                  'routing_layers':['F.Cu','In2.Cu','In3.Cu','B.Cu'],
-                                  'router_layers_routable':[True,False,True,True,False,True],
+                                  'dsn_layer_order':profile.copper_order,
+                                  'routing_layers':profile.routing,
+                                  'router_layers_routable':[layer in profile.routing for layer in profile.copper_order],
                                   'via_rules':{'hole_to_copper_mm':.25,'via_copper_mm':.4,'via_drill_mm':.2,'minimum_copper_clearance_um':151,
                                                'wide_trace_endcaps_included':True,'scope':'global, each net class, and every two-class pair'},
                                   'edge_rules':{'board_geometry_unchanged':True,'wire_edge_um':501,'via_edge_um':501,'POWER_via_edge_um':551,

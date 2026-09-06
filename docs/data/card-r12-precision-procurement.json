@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "status": "CANONICAL_SCH_BOM_APPLIED_PCB_METADATA_PENDING_FINAL_INTEGRATION",
+  "observed_date": "2026-09-06",
+  "recorded_utc": "2026-09-06T09:10:17.750343+00:00",
+  "scope": "Public procurement and package evidence followed by approved canonical/SCH/BOM R12 replacement; sourcePCB/pads/copper/models unchanged. Earlier candidate field preserves researched manufacturer specifications.",
+  "reference": "R12",
+  "quantity_per_board": 1,
+  "candidate": {
+    "manufacturer": "Panasonic Industry",
+    "mpn": "ERA2VRW3921X",
+    "series": "ERA2V",
+    "resistance_ohm": 3920,
+    "tolerance_percent": 0.05,
+    "tcr_ppm_per_K": 10,
+    "package": "0402 / 1005 metric",
+    "mpn_decode": {
+      "2V": "0402, updated rating0.1W",
+      "R": "10ppm/K",
+      "W": "0.05%",
+      "3921": "392 times10 =3920ohm",
+      "X": "Punched paper tape2mm pitch; factory reel10000. Distributor cut tape is separately available."
+    },
+    "official_power_rating_W_at_85C": 0.1,
+    "official_limiting_element_V": 75,
+    "official_maximum_overload_V": 150,
+    "operating_temperature_C": [
+      -55,
+      155
+    ],
+    "derating": "100% through85C, linear derating to0% at155C; case temperature must remain below upper category limit.",
+    "dimensions_mm": {
+      "length_nominal": 1.0,
+      "length_tolerance": 0.05,
+      "width_nominal": 0.5,
+      "width_tolerance_plus": 0.1,
+      "width_tolerance_minus": 0.05,
+      "terminal_a_nominal": 0.25,
+      "terminal_a_tolerance": 0.1,
+      "terminal_b_nominal": 0.25,
+      "terminal_b_tolerance": 0.1,
+      "height_nominal": 0.35,
+      "height_tolerance": 0.05,
+      "height_max": 0.4
+    },
+    "manufacturer_model_url": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2VRW3921X",
+    "manufacturer_model_verified_live_url": "https://industrial.panasonic.com/tw/products/pt/high-precision-chip-resistors/models/ERA2VRW3921X",
+    "manufacturer_model_access_note": "WW direct fetch failed; same exact MPN official Taiwan-localized page opened successfully today and corroborates3920/.05%/10ppm/.1W."
+  },
+  "distributor_observation": {
+    "seller": "element14 Korea",
+    "url": "https://kr.element14.com/panasonic/era2vrw3921x/res-3k92-0-05-0-063w-0402/dp/3601700",
+    "order_code_cut_tape": "3601700",
+    "order_code_re_reel": "3601700RL",
+    "stock_units": 9690,
+    "stock_location": "UK",
+    "displayed_delivery_business_days": [
+      3,
+      4
+    ],
+    "manufacturer_standard_lead_weeks": 50,
+    "cut_tape_moq": 10,
+    "cut_tape_multiple": 10,
+    "re_reel_moq": 100,
+    "re_reel_multiple": 10,
+    "currency": "KRW",
+    "unit_prices": [
+      {
+        "minimum_quantity": 10,
+        "unit_price": 876
+      },
+      {
+        "minimum_quantity": 100,
+        "unit_price": 715
+      },
+      {
+        "minimum_quantity": 500,
+        "unit_price": 597
+      },
+      {
+        "minimum_quantity": 2500,
+        "unit_price": 572
+      },
+      {
+        "minimum_quantity": 5000,
+        "unit_price": 548
+      },
+      {
+        "minimum_quantity": 10000,
+        "unit_price": 469
+      }
+    ],
+    "shipping_tax_status": "Not established from the observed product page; excluded from line totals. Stock was not reserved.",
+    "site_notice": "Page reports possible extra business-day order-processing delays due to Singapore logistics; displayed3–4-day delivery is not guaranteed.",
+    "legacy_catalog_discrepancy": "Distributor lists62.5mW/50V/1.02mm length. Jan30,2026 manufacturer model/datasheet supersedes with0.1W/75V and1.00±0.05mm; retain conservative62.5mW/50V operational screen if purchased lot has legacy marking/spec."
+  },
+  "board_lots": [
+    {
+      "boards": 5,
+      "needed_units": 5,
+      "order_units": 10,
+      "excess_units": 5,
+      "unit_price_KRW": 876,
+      "part_line_total_KRW": 8760
+    },
+    {
+      "boards": 10,
+      "needed_units": 10,
+      "order_units": 10,
+      "excess_units": 0,
+      "unit_price_KRW": 876,
+      "part_line_total_KRW": 8760
+    },
+    {
+      "boards": 20,
+      "needed_units": 20,
+      "order_units": 20,
+      "excess_units": 0,
+      "unit_price_KRW": 876,
+      "part_line_total_KRW": 17520
+    }
+  ],
+  "alternate_distributor": {
+    "seller": "Newark",
+    "order_code": "13AJ6415",
+    "url": "https://mexico.newark.com/panasonic/era2vrw3921x/res-3k92-0-05-0-063w-0402-rohs/dp/13AJ6415",
+    "status": "Exact SKU found;5-month-old cached stock9780 andUSD0.478 are not current procurement evidence. US product URL fetch failed. Primary usable quote is fresh Element14KR observation."
+  },
+  "solder_heat": {
+    "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+    "page_one_based": 3,
+    "test": "Resistance to soldering heat",
+    "temperature_C": 270,
+    "duration_s": 10,
+    "delta_R_percent": 0.1,
+    "delta_R_fraction": 0.001,
+    "additive_ohm_term": 0,
+    "additive_ohm_term_explicitly_present": false,
+    "notes": "Visual table verification: ±0.1% only; neither ±0.05% nor ±(percent+ohms). This qualification test is distinct from the recommended reflow profile and is not a lifetime guarantee."
+  },
+  "uncertainty_calculation": {
+    "temperature_reference_C": 20,
+    "hot_C": 85,
+    "delta_temperature_K": 65.0,
+    "scope": "Existing additive tolerance/TCR engineering-envelope convention, not an unconditional post-assembly/lifetime pass.",
+    "old_initial_plus_TCR_fraction": 0.002625,
+    "new_initial_fraction": 0.0005,
+    "new_TCR65K_fraction": 0.0006500000000000001,
+    "new_initial_plus_TCR_fraction": 0.00115,
+    "new_initial_plus_TCR_percent": 0.11499999999999999,
+    "new_initial_plus_TCR_resistance_bounds_ohm": [
+      3915.492,
+      3924.508
+    ],
+    "with_solder_heat_additive_fraction": 0.00215,
+    "with_solder_heat_additive_percent": 0.215,
+    "with_solder_heat_additive_resistance_bounds_ohm": [
+      3911.572,
+      3928.4279999999994
+    ],
+    "conservative_sequential_fraction_if_each_change_uses_then_current_R": 0.0021514753249998186,
+    "conservative_sequential_percent_if_each_change_uses_then_current_R": 0.21514753249998186,
+    "lifetime_humidity_board_strain_and_actual_reflow_ratios_not_combined": true
+  },
+  "operating_screen": {
+    "R12_voltage_example_upper_V": 0.606,
+    "rationale": "Existing TPS62825A0.6V feedback reference with1% regulator accuracy envelope; no nominal output change.",
+    "R12_power_upper_W": 9.388450474642932e-05,
+    "power_check_against_legacy0625mW": true,
+    "lowest_RCWW_using_legacy_power_V": 15.635640377036049,
+    "notes": "Actual R12 voltage and power are far below either catalog rating; this calculation does not validate total regulator rail corners."
+  },
+  "physical_readonly": {
+    "pcb_path": "build\\card-completion-eight-power-joint-routable\\candidate.kicad_pcb",
+    "sha256": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "reference": "R12",
+    "value": "3.92k 0.1% 25ppm",
+    "fpid": "Resistor_SMD:R_0402_1005Metric",
+    "layer": "F.Cu",
+    "position_mm": [
+      121.05,
+      81.1
+    ],
+    "orientation_deg": 180.0,
+    "pads": [
+      {
+        "number": "1",
+        "net": "/power/FB_U5",
+        "local_position_mm": [
+          -0.51,
+          0.0
+        ],
+        "size_mm": [
+          0.54,
+          0.64
+        ]
+      },
+      {
+        "number": "2",
+        "net": "GND",
+        "local_position_mm": [
+          0.51,
+          0.0
+        ],
+        "size_mm": [
+          0.54,
+          0.64
+        ]
+      }
+    ]
+  },
+  "footprint_fit": {
+    "same_nominal_1005_package": true,
+    "footprint_no_change_proposed": "Resistor_SMD:R_0402_1005Metric",
+    "existing_copper_land_mm": {
+      "pad_centers_distance": 1.02,
+      "inner_gap": 0.48,
+      "outer_span": 1.56,
+      "pad_width": 0.64
+    },
+    "panasonic_example_land_mm": {
+      "inner_gap": [
+        0.5,
+        0.6
+      ],
+      "outer_span": [
+        1.4,
+        1.6
+      ],
+      "pad_width": [
+        0.4,
+        0.6
+      ]
+    },
+    "manufacturer_example_exact_match": false,
+    "mechanical_assessment": "Package-compatible drop-in to existing IPC-style0402 land. Existing inner gap is.02mm below and pad width.04mm above manufacturer example. Terminals overlap existing copper; no manufacturer-exact land compliance or solder-joint process qualification claimed.",
+    "front_component_envelope_mm": 2.4,
+    "candidate_component_height_max_mm": 0.4,
+    "geometric_height_room_excluding_solder_standoff_mm": 2.0,
+    "height_metadata_change_if_adopted": ".35→.40mm maximum; nominal model should depict1.00x.50x.35mm, not relabel an unmatched model."
+  },
+  "sources": [
+    {
+      "url": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+      "local_path": "build/card-r12-precision-procurement/RDM0000C331.pdf",
+      "sha256": "5d6effcc70c99f1b80993da0e4383f62a3438c1ad8385b0398186f170f300abd",
+      "revision_date": "2026-01-30",
+      "pages": {
+        "ordering": 1,
+        "ratings": 2,
+        "dimensions_and_performance": 3
+      },
+      "visual_review_complete": true
+    },
+    {
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL17.pdf",
+      "local_path": "build/card-r12-precision-procurement/DMM0000COL17.pdf",
+      "sha256": "fc707b230cce91d464bc3aaf1ed614fa5b412f40cbe7df7cab1541d2c164a882",
+      "revision_date": "2025-12-24",
+      "page_one_based": 1,
+      "visual_review_complete": true
+    },
+    {
+      "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL14.pdf",
+      "local_path": "build/card-r12-precision-procurement/DMM0000COL14.pdf",
+      "sha256": "e45fce2af6de6c7145f0fc725e979ccbb69d586e004956b209d9f49d3a99490f",
+      "role": "Recommended soldering conditions are separate from270C10s qualification test."
+    },
+    {
+      "url": "https://kr.element14.com/panasonic/era2vrw3921x/res-3k92-0-05-0-063w-0402/dp/3601700",
+      "observed_date": "2026-09-06",
+      "role": "Actual stock/MOQ/KRW quantity prices"
+    },
+    {
+      "url": "https://industrial.panasonic.com/tw/products/pt/high-precision-chip-resistors/models/ERA2VRW3921X",
+      "observed_date": "2026-09-06",
+      "role": "Official exact SKU performance table"
+    }
+  ],
+  "recommendation": "Adopted ERA2VRW3921X in source/SCH/BOM at same3920ohms and same0402 footprint; root applies metadata to final routedPCB. Maxheight.40mm and actual land-vs-Panasonic-example distinction remain explicit. Official solder heat±.1% is included in the adopted additive error model.",
+  "previous_selection_at_research": {
+    "manufacturer": "YAGEO",
+    "mpn": "RT0402BRD073K92L",
+    "resistance_ohm": 3920,
+    "tolerance_percent": 0.1,
+    "tcr_ppm_per_K": 25,
+    "component_height_max_mm": 0.35,
+    "generator": "scripts/card_power_design.py",
+    "generator_sha256": "b0748101b0a0aac5fa05ac4844f40925bd05e06f4f6477f886542d46093407b4",
+    "solder_drift_note": "Old YAGEO RT solder-heat drift is not assumed equal to KOA or Panasonic; no old solder-heat allowance is reused in this candidate record."
+  },
+  "current": {
+    "value": "3.92k 0.05% 10ppm",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "manufacturer": "Panasonic Industry",
+    "mpn": "ERA2VRW3921X",
+    "component_height_max_mm": 0.4,
+    "datasheet": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf"
+  },
+  "adoption": {
+    "date": "2026-09-06",
+    "application_record": "card-aux-final-selection.json",
+    "nominal_ohms_unchanged": 3920,
+    "pin_net_partition_unchanged": true,
+    "ERC_violations": 0,
+    "PCB_metadata_pending": true,
+    "source_sha256": "3c412df4ff9d1484c0cb3ce0ae8e9800908dd2f9b5c0f60896d1ad21480f06a2"
+  }
+}

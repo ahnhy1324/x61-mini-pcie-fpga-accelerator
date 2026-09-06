@@ -9,7 +9,10 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import re
+
+from card_stack_display import read_stack, stack_note
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -37,10 +40,42 @@ def display_precision(value):
     return value
 
 
+def reference_display(candidate, emi):
+    """Bind display roles to the exact saved PCB, never to a default layer count."""
+    assert candidate.is_file(), 'Saved audited PCB is required to derive display layer roles'
+    reported = emi.get('stack_profile')
+    stack = read_stack(candidate, expected_layers=reported['copper_order'] if reported else None)
+    assert stack['source_sha256'] == emi['candidate_sha256'], 'Stack and geometry SHA differ'
+    if reported:
+        for audit_key, stack_key in [('name', 'profile'), ('ground', 'ground_layers'),
+                                     ('core', 'core_layer'), ('io', 'io_layer'),
+                                     ('adjacent_reference', 'adjacent_reference'),
+                                     ('nonadjacent_projection', 'nonadjacent_projection')]:
+            # JSON turns tuple pairs into lists; compare their serialized form.
+            assert json.dumps(reported[audit_key]) == json.dumps(stack[stack_key]), audit_key
+    references = {}
+    for key, relationship in [('adjacent_reference', 'adjacent_ground'),
+                              ('nonadjacent_projection', 'nonadjacent_ground_projection')]:
+        for signal, ground in stack[key]:
+            assert signal not in references
+            references[signal] = {'plane': ground, 'relationship': relationship}
+    layers = [n for n in stack['copper_order'] if n not in stack['ground_layers']]
+    assert set(references) == set(layers)
+    assert {q['layer'] for q in emi['pcb_overlay']['reference_planes']} == set(stack['ground_layers'])
+    for row in emi['sensitive_reference_plane_windows']:
+        expected = references[row['signal_layer']]
+        assert row['reference_layer'] == expected['plane'], 'Audit reference layer contradicts saved stack'
+        assert row.get('reference_relationship', expected['relationship']) == expected['relationship']
+    for row in emi['local_ground_returns']:
+        assert row['reference_plane'] == references[row['layer']]['plane'], 'Ground return uses another stack profile'
+    return {**stack, 'display_layers': layers, 'display_references': references,
+            'note': stack_note(stack)}
+
+
 def build(emi_path, thermal_path, live_path, output):
     source_bytes = {path: path.read_bytes() for path in (emi_path, thermal_path)}
     emi, thermal = (json.loads(source_bytes[p].decode('utf-8-sig')) for p in (emi_path, thermal_path))
-    assert emi['read_only'] and emi['schema_version'] == 1
+    assert emi['read_only'] and emi['schema_version'] in (1, 2)
     assert emi['status'] == 'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION'
     assert 'pcb_overlay' in emi, 'Re-run audit_card_environment.py to add PCB overlay geometry'
     assert thermal['status'] == 'DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION'
@@ -64,6 +99,7 @@ def build(emi_path, thermal_path, live_path, output):
     candidate_actual = sha(candidate) if candidate.is_file() else None
     if candidate_actual is not None:
         assert candidate_actual == emi['candidate_sha256'], 'Audit candidate has changed: refresh the audit JSON before building'
+    stack = reference_display(candidate, emi)
     live_hash = sha(live_path) if live_path.is_file() else None
     assert live_hash, 'Current live PCB is required for an explicit build-time freshness comparison'
     # A routed candidate differs from its placement source by construction.
@@ -79,7 +115,7 @@ def build(emi_path, thermal_path, live_path, output):
                      'input_commutation_enclosures', 'kelvin_sense_paths', 'local_ground_returns',
                      'connector_to_esd_paths', 'sensitive_nets_without_tracks', 'findings',
                      'sensitive_reference_plane_windows', 'thermal_ground_land_geometry', 'package_height_metadata', 'sources')
-    payload = {'emi': {k: emi[k] for k in relevant_keys}, 'thermal': thermal,
+    payload = {'emi': {k: emi[k] for k in relevant_keys}, 'thermal': thermal, 'stack': stack,
                'provenance': {'generatedUtc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
                               'candidatePath': relative(candidate), 'candidateFileRechecked': candidate_actual is not None,
                               'livePath': relative(live_path), 'liveSha256AtBuild': live_hash,
@@ -87,6 +123,11 @@ def build(emi_path, thermal_path, live_path, output):
                               'candidateFromCurrentPlacement': parent_source == live_hash,
                               'candidatePlacementSha256':parent_source,'candidateParentReport':parent_report,
                               'sourceHashes': {relative(p): hashlib.sha256(raw).hexdigest() for p, raw in source_bytes.items()}}}
+    # Historical schema1 rows did not name the relationship. Add display-only
+    # labels from the SHA-checked stack; the audit file itself stays unchanged.
+    payload['emi']['sensitive_reference_plane_windows'] = [
+        {**row, 'reference_relationship': stack['display_references'][row['signal_layer']]['relationship']}
+        for row in emi['sensitive_reference_plane_windows']]
     payload = display_precision(payload)
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template_path = ROOT / 'scripts/environment_template.html'
@@ -95,17 +136,29 @@ def build(emi_path, thermal_path, live_path, output):
     # All visuals are inline; loading this page must cause no remote requests.
     assert not re.search(r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=', template, re.I)
     assert not re.search(r'\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(', template)
+    # --output may be an isolated build preview. Keep static navigation pointing
+    # to the same real review/docs files, rather than inventing preview artifacts.
+    def relocate(match):
+        link = match[1]
+        if link.startswith(('https://', 'http://', '#')):
+            return match[0]
+        target = ROOT / 'review' / link
+        return 'href="' + Path(os.path.relpath(target, output.parent)).as_posix() + '"'
+    static, marker, dynamic = template.partition('<script id="environment-data"')
+    template = re.sub(r'href="([^"#]+)"', relocate, static) + marker + dynamic
     links = re.findall(r'href="([^"#]+)"', template.split('<script id="environment-data"', 1)[0])
     for link in links:
         if not link.startswith(('https://', 'http://')):
             assert (output.parent / link).is_file(), link
     assert all(p.read_bytes() == raw for p, raw in source_bytes.items()), 'Source JSON changed during build'
     assert sha(live_path) == live_hash, 'Live PCB changed during build; retry'
+    assert sha(candidate) == candidate_actual, 'Audited PCB changed during build; retry'
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(template.replace('@@DATA@@', encoded), encoding='utf-8', newline='\n')
     report = {'output': relative(output), 'sizeBytes': output.stat().st_size, 'localLinksChecked': len(links),
               'externalLoadDependencies': 0, 'sameBoardAtBuild': payload['provenance']['sameBoardAtBuild'],
               'candidateSha256': emi['candidate_sha256'], 'liveSha256AtBuild': live_hash,
+              'stackProfile': stack['profile'], 'displayReferences': stack['display_references'],
               'sensitiveCopperPolygons': len(emi['pcb_overlay']['sensitive_copper']),
               'thermalEquationRowsChecked': len(thermal['allowable_effective_thermal_resistance'])}
     print(json.dumps(report, ensure_ascii=False, indent=2))

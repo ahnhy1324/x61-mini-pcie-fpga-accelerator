@@ -1,0 +1,92 @@
+{
+  "six": {
+    "source": "hardware/x61_accel/x61_accel.kicad_pcb",
+    "source_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+    "native_and_display_copper_order": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "B.Cu"
+    ],
+    "profile": "a3_6l",
+    "metal_to_metal_mm": 1.0324,
+    "mask_inclusive_model_mm": 1.0628,
+    "source_unchanged": true,
+    "actual_stack_note_verified": true,
+    "native_svg_layers_and_drawing_verified": true
+  },
+  "eight": {
+    "source": "build/card-completion-eight-layer/result.kicad_pcb",
+    "source_sha256": "6b40ce53bb6f9fd8d81568609dbb38a7ac895058352b7e571343cd4240e6577d",
+    "native_and_display_copper_order": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+    ],
+    "profile": "a3_8l_custom_1oz_v1",
+    "metal_to_metal_mm": 1.0188,
+    "mask_inclusive_model_mm": 1.0492,
+    "source_unchanged": true,
+    "actual_stack_note_verified": true,
+    "native_svg_layers_and_drawing_verified": true
+  },
+  "bench": {
+    "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
+    "source_sha256": "57490802a70ce50ab4c00e7dfa4f31b554c997e67d47b13a1f47e59efbeec424",
+    "native_and_display_copper_order": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "B.Cu"
+    ],
+    "profile": "bench_4l",
+    "metal_to_metal_mm": 1.5642,
+    "mask_inclusive_model_mm": 1.5946,
+    "source_unchanged": true,
+    "actual_stack_note_verified": true,
+    "native_svg_layers_and_drawing_verified": false
+  },
+  "scripts": {
+    "card_stack_display.py": "85676e7dcd06abddcc92c0c34267d60d829595fcd12095d8e896c963748e994e",
+    "build_review.py": "9baec702bf9795c5936c570e3a2e6de28c1a75805fbc50545fa646d3644bf4df",
+    "build_routing_review.py": "7c67d8e87ea23114381c414e2551e065e217d3f0e5a821a0714822fc300e4ffd",
+    "render_card_fabrication.py": "4784afcc2f424626dded917ea54befaaa39e20ab007883e0d7a35cb5fc78e19f"
+  },
+  "scope": "Actual three PCB fixtures and isolated stack-only previews. Full strict dashboard adoption gates were not bypassed; eight-layer routing/power remains in progress.",
+  "visual_review": {
+    "six": {
+      "png": "build/card-stack-migration-tests/six-drawing.png",
+      "sha256": "4aa00ae8a5e39b27ad0a1fcc5f8429f8c9d32627c78bc55c8c77a546d07640fe",
+      "dimensions_px": [
+        1600,
+        1270
+      ],
+      "inspected": true,
+      "finding": "Layer rows, totals, plated-contact dimensions and approval limits readable; no clipping or overlap."
+    },
+    "eight": {
+      "png": "build/card-stack-migration-tests/eight-drawing.png",
+      "sha256": "77b624b0707c97ac81b4cce21b3f796f4561db5e755496b5bcb232024c2d086a",
+      "dimensions_px": [
+        1600,
+        1270
+      ],
+      "inspected": true,
+      "finding": "Layer rows, totals, plated-contact dimensions and approval limits readable; no clipping or overlap."
+    }
+  },
+  "native_layer_plot_counts": {
+    "six": 6,
+    "eight": 8
+  },
+  "public_review_assets_refreshed": false,
+  "live_CAD_modified": false,
+  "date": "2026-09-06"
+}

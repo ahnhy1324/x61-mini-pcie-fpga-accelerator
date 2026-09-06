@@ -1,0 +1,3785 @@
+{
+  "schema_version": 2,
+  "checked_date": "2026-09-06",
+  "title": "Dated card price observations, not a quotation or inventory reservation",
+  "bom_sha256": "0b9fd2f426559f373249eac19aece6821bd41271645ee019db946469f76a29a4",
+  "basis": {
+    "board_quantities": [
+      5,
+      10,
+      20
+    ],
+    "spares": 0,
+    "currency": "USD",
+    "exchange_conversion": true,
+    "excluded_costs": [
+      "PCB",
+      "assembly/stencil",
+      "shipping",
+      "taxes/duties",
+      "attrition/spares",
+      "re-reeling",
+      "tools and external bench host"
+    ],
+    "current_card_fabrication_quote": null,
+    "current_card_stack_layers": 8,
+    "current_card_min_drill_mm": 0.15,
+    "six_layer_pcb_quotes_are_historical": true,
+    "evidence_policy": "Accessed date records research date; crawler labels preserve freshness. Search-only/older cache is conditional planning, not confirmed immediate stock. Public pages cannot reserve supply.",
+    "unpriced_policy": "All fitted references receive either an observed exact/Value-identified offer or a separately labelled engineering allowance. Complete range is a design budget, not a purchasable supplier quotation; shortage/price/lifecycle changes can exceed it.",
+    "packaging_policy": "Exact explicit MPN preserved. Orderable suffix proposed from BOM Value is identified and does not modify BOM. Alternatives are never double charged. Selected Panasonic R12 nativeKRW quote is explicitly FX-normalized and minimum10unitlot is charged.",
+    "fx": {
+      "base": "USD",
+      "display": "KRW",
+      "usdKrw": 1350.3527792118398,
+      "fxDate": "2026-09-04",
+      "eurUsd": 1.1622,
+      "eurKrw": 1569.38,
+      "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+      "note": "ECB 유로 기준 교차환율. 결제·세관환율과 다름."
+    },
+    "range_policy": "Observed offers use actual lot tier for lower planning cost, and max(lot-tier price, observed MOQ1 price) for the upper fragmentation scenario. Allowances use same-value group quantities and explicit anchors. No quote is invented for current 8-layer PCB.",
+    "minimum_order_surplus_policy": "No design spares assumed. Explicit opted-in supplierMOQ rounding is separately charged and counted; R12 MOQ10 adds5leftover units in the5-board case."
+  },
+  "activity": {
+    "account_created": false,
+    "ui_used": false,
+    "design_uploaded": false,
+    "cart_added": false,
+    "order_placed": false,
+    "messages_sent": false
+  },
+  "approved_selection_snapshot": {
+    "U33": {
+      "Value": "TPS2117DRLR",
+      "Footprint": "Package_TO_SOT_SMD:SOT-583-8",
+      "Manufacturer": "Texas Instruments",
+      "MPN": "TPS2117DRLR",
+      "HeightMax_mm": "0.6",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R114": {
+      "Value": "57.6k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "YAGEO",
+      "MPN": "RT0402BRD0757K6L",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R11": {
+      "Value": "12.9k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "KOA Speer",
+      "MPN": "RN73R1ETTP1292B25",
+      "HeightMax_mm": "0.4",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R12": {
+      "Value": "3.92k 0.05% 10ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Panasonic Industry",
+      "MPN": "ERA2VRW3921X",
+      "HeightMax_mm": "0.4",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R106": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R107": {
+      "Value": "1.98k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "KOA Speer",
+      "MPN": "RN73R1ETTP1981B25",
+      "HeightMax_mm": "0.4",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R112": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R113": {
+      "Value": "1.98k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "KOA Speer",
+      "MPN": "RN73R1ETTP1981B25",
+      "HeightMax_mm": "0.4",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "C15": {
+      "Value": "3.3n 50V C0G 2%",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Manufacturer": "Murata",
+      "MPN": "GRM1555C1H332GE01D",
+      "HeightMax_mm": "0.55",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "C26": {
+      "Value": "10u 6.3V X5R",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Manufacturer": "Murata",
+      "MPN": "GRM155R60J106ME05D",
+      "HeightMax_mm": "0.7",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "C27": {
+      "Value": "10u 6.3V X5R",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Manufacturer": "Murata",
+      "MPN": "GRM155R60J106ME05D",
+      "HeightMax_mm": "0.7",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R16": {
+      "Value": "33",
+      "Footprint": "Resistor_SMD:R_0201_0603Metric",
+      "Manufacturer": "YAGEO",
+      "MPN": "RC0201FR-0733RL",
+      "HeightMax_mm": "0.26",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "C79": {
+      "Value": "100n 10V X7S",
+      "Footprint": "x61:C_0201_TDK_C0603",
+      "Manufacturer": "TDK",
+      "MPN": "C0603X7S1A104K030BC",
+      "HeightMax_mm": "0.33",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R7": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R9": {
+      "Value": "8.87k 0.1% 10ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "TE Connectivity / Holsworthy",
+      "MPN": "RN73C1E8K87BTDF",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R10": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R101": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R103": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R105": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R109": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R111": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    },
+    "R115": {
+      "Value": "10k 0.01% 5ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "Stackpole Electronics",
+      "MPN": "RNCF0402TKY10K0",
+      "HeightMax_mm": "0.35",
+      "Status": "ENGINEERING_REVIEW_NOT_RELEASED"
+    }
+  },
+  "offers": [
+    {
+      "id": "fpga",
+      "basket": "selected",
+      "references": [
+        "U1"
+      ],
+      "mpn": "LFE5UM-25F-8BG381C",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U1": "LFE5UM-25F-8BG381C"
+      },
+      "identity_source": {
+        "U1": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          34.9
+        ],
+        [
+          25,
+          32.28
+        ],
+        [
+          90,
+          31.29
+        ]
+      ],
+      "public_stock_units": 485,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "Mouser",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "2 months ago",
+      "evidence": "search_index_only",
+      "source_url": "https://www.mouser.com/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D",
+      "manufacturer_url": "https://www.latticesemi.com/view_document?document_id=50461",
+      "note": "Direct product fetch failed; indexed stock/price is a conditional planning estimate, not current confirmed availability. DigiKey MOQ90 offer excluded."
+    },
+    {
+      "id": "digikey_bridge_reel_offer",
+      "basket": "not_selected_supplier_offer",
+      "references": [
+        "U11"
+      ],
+      "mpn": "FT232HQ-REEL",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U11": "FT232HQ"
+      },
+      "identity_source": {
+        "U11": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          4.09
+        ],
+        [
+          10,
+          3.93
+        ],
+        [
+          50,
+          3.825
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/ftdi-future-technology-devices-international-ltd/FT232HQ-REEL/2614626",
+      "manufacturer_url": "https://ftdichip.com/wp-content/uploads/2020/07/DS_FT232H.pdf",
+      "note": "Out of stock retailer observation, not a claim that manufacturer direct cut tape is unavailable. Dates Feb19/Mar16 2027 are estimates. Mouser REEL and DigiKey TRAY also displayed zero stock."
+    },
+    {
+      "id": "main_bucks",
+      "basket": "selected",
+      "references": [
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "mpn": "TPS62825ADMQR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U3": "TPS62825ADMQ",
+        "U4": "TPS62825ADMQ",
+        "U5": "TPS62825ADMQ"
+      },
+      "identity_source": {
+        "U3": "bom_value_with_documented_orderable_packaging",
+        "U4": "bom_value_with_documented_orderable_packaging",
+        "U5": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.37
+        ],
+        [
+          10,
+          0.991
+        ],
+        [
+          25,
+          0.8972
+        ],
+        [
+          100,
+          0.7938
+        ]
+      ],
+      "public_stock_units": 2915,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps62825a.pdf",
+      "note": "BOM Value TPS62825ADMQ; R names reel packaging. A forced-PWM/DMQ electrical package retained; no replacement with TPS62825DMQ."
+    },
+    {
+      "id": "usb_buck",
+      "basket": "selected",
+      "references": [
+        "U32"
+      ],
+      "mpn": "TPS62162DSGR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U32": "TPS62162DSGR"
+      },
+      "identity_source": {
+        "U32": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.86
+        ],
+        [
+          10,
+          1.365
+        ],
+        [
+          25,
+          1.2412
+        ],
+        [
+          100,
+          1.1047
+        ]
+      ],
+      "public_stock_units": 19698,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS62162DSGR/2833447",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps62162.pdf",
+      "note": ""
+    },
+    {
+      "id": "source_mux",
+      "basket": "selected",
+      "references": [
+        "U33"
+      ],
+      "mpn": "TPS2117DRLR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U33": "TPS2117DRLR"
+      },
+      "identity_source": {
+        "U33": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.5
+        ],
+        [
+          10,
+          1.09
+        ],
+        [
+          25,
+          0.9888
+        ],
+        [
+          100,
+          0.8775
+        ]
+      ],
+      "public_stock_units": 15315,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2117DRLR/21737520",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps2117.pdf",
+      "note": "Actual selected TPS2117 replaces the obsolete TPS2116 cost line."
+    },
+    {
+      "id": "main_switches",
+      "basket": "selected",
+      "references": [
+        "U2",
+        "U31"
+      ],
+      "mpn": "TPS2553DBVR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U2": "TPS2553DBVR",
+        "U31": "TPS2553DBVR"
+      },
+      "identity_source": {
+        "U2": "bom_value_with_documented_orderable_packaging",
+        "U31": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.09
+        ],
+        [
+          10,
+          0.786
+        ],
+        [
+          25,
+          0.7096
+        ],
+        [
+          100,
+          0.6258
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2553DBVR/2047900",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+      "note": "Exact DBVR is out of stock; 3000 expected Oct26 2026 is not a confirmed delivery. The stocked -1 variant is not an electrical substitute authorized by this estimate."
+    },
+    {
+      "id": "rail_supervisors",
+      "basket": "selected",
+      "references": [
+        "U20",
+        "U21"
+      ],
+      "mpn": "TPS386000RGPR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U20": "TPS386000RGPR",
+        "U21": "TPS386000RGPR"
+      },
+      "identity_source": {
+        "U20": "bom_value_with_documented_orderable_packaging",
+        "U21": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          3.08
+        ],
+        [
+          10,
+          2.303
+        ],
+        [
+          25,
+          2.1096
+        ],
+        [
+          100,
+          1.8964
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPR/5143343",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
+      "note": "Exact RGPR is out of stock; RGPT packaging alternative listed separately, not counted twice."
+    },
+    {
+      "id": "reset_supervisor",
+      "basket": "selected",
+      "references": [
+        "U8"
+      ],
+      "mpn": "TPS3808G18DBVR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U8": "TPS3808G18DBVR"
+      },
+      "identity_source": {
+        "U8": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.96
+        ],
+        [
+          10,
+          1.437
+        ],
+        [
+          25,
+          1.3072
+        ],
+        [
+          100,
+          1.1643
+        ]
+      ],
+      "public_stock_units": 8269,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G18DBVR/666720",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "note": ""
+    },
+    {
+      "id": "bridge_ldo",
+      "basket": "selected",
+      "references": [
+        "U13"
+      ],
+      "mpn": "TPS7A2033PDQNR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U13": "TPS7A2033PDQNR"
+      },
+      "identity_source": {
+        "U13": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.33
+        ],
+        [
+          10,
+          0.225
+        ],
+        [
+          25,
+          0.1992
+        ],
+        [
+          100,
+          0.1715
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "yesterday",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS7A2033PDQNR/13245684",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "note": "Out of stock; incoming Oct6 2026 is estimated."
+    },
+    {
+      "id": "typec_controller",
+      "basket": "selected",
+      "references": [
+        "U12"
+      ],
+      "mpn": "TUSB320LAIRWBR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U12": "TUSB320LAIRWBR"
+      },
+      "identity_source": {
+        "U12": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.83
+        ],
+        [
+          10,
+          1.346
+        ],
+        [
+          25,
+          1.224
+        ],
+        [
+          100,
+          1.0904
+        ]
+      ],
+      "public_stock_units": 16179,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TUSB320LAIRWBR/5722618",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
+      "note": ""
+    },
+    {
+      "id": "thermal_switch",
+      "basket": "selected",
+      "references": [
+        "U42"
+      ],
+      "mpn": "TMP302ADRLR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U42": "TMP302ADRLR"
+      },
+      "identity_source": {
+        "U42": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.49
+        ],
+        [
+          5,
+          0.43
+        ],
+        [
+          10,
+          0.406
+        ],
+        [
+          25,
+          0.378
+        ]
+      ],
+      "public_stock_units": 13,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TMP302ADRLR/2232594",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tmp302.pdf",
+      "note": "DigiKey priced stock13 covers five/ten boards but not twenty. Unpriced Rochester marketplace inventory is not pooled into this offer."
+    },
+    {
+      "id": "usb_connector",
+      "basket": "selected",
+      "references": [
+        "J3"
+      ],
+      "mpn": "CX90M-16P",
+      "mpn_aliases": [],
+      "expected_values": {
+        "J3": "CX90M-16P"
+      },
+      "identity_source": {
+        "J3": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          2.93
+        ],
+        [
+          10,
+          2.492
+        ],
+        [
+          25,
+          2.336
+        ],
+        [
+          50,
+          2.2242
+        ]
+      ],
+      "public_stock_units": 663,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "yesterday",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/hirose-electric-co-ltd/CX90M-16P/9559135",
+      "manufacturer_url": "https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=2DDrawing&lang=en&documentid=D174082_en",
+      "note": ""
+    },
+    {
+      "id": "precision_10k",
+      "basket": "selected",
+      "references": [
+        "R7",
+        "R10",
+        "R101",
+        "R103",
+        "R105",
+        "R109",
+        "R111",
+        "R106",
+        "R112",
+        "R115"
+      ],
+      "mpn": "RNCF0402TKY10K0",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R7": "10k 0.01% 5ppm",
+        "R10": "10k 0.01% 5ppm",
+        "R101": "10k 0.01% 5ppm",
+        "R103": "10k 0.01% 5ppm",
+        "R105": "10k 0.01% 5ppm",
+        "R109": "10k 0.01% 5ppm",
+        "R111": "10k 0.01% 5ppm",
+        "R106": "10k 0.01% 5ppm",
+        "R112": "10k 0.01% 5ppm",
+        "R115": "10k 0.01% 5ppm"
+      },
+      "identity_source": {
+        "R7": "explicit_bom_mpn",
+        "R10": "explicit_bom_mpn",
+        "R101": "explicit_bom_mpn",
+        "R103": "explicit_bom_mpn",
+        "R105": "explicit_bom_mpn",
+        "R109": "explicit_bom_mpn",
+        "R111": "explicit_bom_mpn",
+        "R106": "explicit_bom_mpn",
+        "R112": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.87
+        ],
+        [
+          10,
+          1.547
+        ],
+        [
+          50,
+          1.3582
+        ],
+        [
+          100,
+          1.2879
+        ],
+        [
+          500,
+          1.14936
+        ]
+      ],
+      "public_stock_units": 695,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
+      "manufacturer_url": "https://stackpole-europe.com/specs/SEI-RNCF.pdf",
+      "note": "Adopted ten10k references includingR115; same exact StackpoleRNCF0402TKY10K0.5/10/20boards require50/100/200pieces, publicCTstock695 is sufficient as observed but not reserved. Qty50/100tiers apply to pooled same-MPN units; no nominal circuit change forR115."
+    },
+    {
+      "id": "former_precision_10k",
+      "basket": "former_selection",
+      "references": [
+        "R7",
+        "R10",
+        "R101",
+        "R103",
+        "R105",
+        "R109",
+        "R111"
+      ],
+      "mpn": "ERA-2VRW1002X",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R7": "10k 0.01% 5ppm",
+        "R10": "10k 0.01% 5ppm",
+        "R101": "10k 0.01% 5ppm",
+        "R103": "10k 0.01% 5ppm",
+        "R105": "10k 0.01% 5ppm",
+        "R109": "10k 0.01% 5ppm",
+        "R111": "10k 0.01% 5ppm"
+      },
+      "identity_source": {
+        "R7": "explicit_bom_mpn",
+        "R10": "explicit_bom_mpn",
+        "R101": "explicit_bom_mpn",
+        "R103": "explicit_bom_mpn",
+        "R105": "explicit_bom_mpn",
+        "R109": "explicit_bom_mpn",
+        "R111": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.58
+        ],
+        [
+          10,
+          0.482
+        ],
+        [
+          50,
+          0.4222
+        ],
+        [
+          100,
+          0.3993
+        ],
+        [
+          500,
+          0.35346
+        ]
+      ],
+      "public_stock_units": 21356,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERA-2VRW1002X/12085128",
+      "manufacturer_url": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+      "note": "Earlier .05%10ppm selection superseded by same-value Stackpole .01%5ppm at all seven references. Not counted in current selected basket."
+    },
+    {
+      "id": "precision_core_fb",
+      "basket": "selected",
+      "references": [
+        "R9"
+      ],
+      "mpn": "RN73C1E8K87BTDF",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R9": "8.87k 0.1% 10ppm"
+      },
+      "identity_source": {
+        "R9": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.15
+        ],
+        [
+          10,
+          0.81
+        ],
+        [
+          100,
+          0.547
+        ]
+      ],
+      "public_stock_units": 425,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "Mouser",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "2 months ago",
+      "evidence": "search_index_only",
+      "source_url": "https://www.mouser.com/c/passive-components/resistors/?case+code+-+in=0402&resistance=8.87+kOhms",
+      "manufacturer_url": "https://www.te.com/en/product-5-1879131-3.html",
+      "note": "Exact TE 8.87k 0.1%10ppm selection. Public category search index had MOQ1, stock425; direct fetch timed out, so current stock is unconfirmed."
+    },
+    {
+      "id": "former_aux_fb_top",
+      "basket": "former_selection",
+      "references": [
+        "R11"
+      ],
+      "mpn": "TNPW040212K9BEED",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R11": "12.9k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R11": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [],
+      "public_stock_units": 0,
+      "minimum_order": 10000,
+      "order_multiple": 10000,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.ro/en/products/detail/vishay-dale/TNPW040212K9BEED/7653993",
+      "manufacturer_url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "note": "Replaced by KOA same nominal/spec. Opened page offers only10000-piece reel at RON0.58993 each; nonstock15-week ordering. No USD small-lot cost.",
+      "excluded_source_offer": {
+        "currency": "RON",
+        "minimum_order": 10000,
+        "unit_price": 0.58993,
+        "stock_status": "nonstock_available_to_order",
+        "lead_time_weeks": 15
+      }
+    },
+    {
+      "id": "former_aux_fb_bottom",
+      "basket": "former_selection",
+      "references": [
+        "R12"
+      ],
+      "mpn": "RT0402BRD073K92L",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R12": "3.92k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R12": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.078
+        ],
+        [
+          50,
+          0.0684
+        ],
+        [
+          100,
+          0.0646
+        ]
+      ],
+      "public_stock_units": 29555,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD073K92L/5138874",
+      "manufacturer_url": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "note": " Superseded by approved September6 AUX precision/supervisor selection; not counted."
+    },
+    {
+      "id": "former_aux_sense_top",
+      "basket": "former_selection",
+      "references": [
+        "R106",
+        "R112"
+      ],
+      "mpn": "TNPW040215K0BEED",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R106": "15k 0.1% 25ppm",
+        "R112": "15k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R106": "explicit_bom_mpn",
+        "R112": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.26
+        ],
+        [
+          10,
+          0.219
+        ],
+        [
+          50,
+          0.1918
+        ],
+        [
+          100,
+          0.1812
+        ]
+      ],
+      "public_stock_units": 14111,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW040215K0BEED/1606442",
+      "manufacturer_url": "https://www.vishay.com/docs/28758/tnpw_e3.pdf",
+      "note": "Use the opened current USD offer; older product-ID caches carried different stock and price. Superseded by approved September6 AUX precision/supervisor selection; not counted."
+    },
+    {
+      "id": "former_aux_sense_bottom",
+      "basket": "former_selection",
+      "references": [
+        "R107",
+        "R113"
+      ],
+      "mpn": "RN04B2981CT10-25",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R107": "2.98k 0.1% 25ppm",
+        "R113": "2.98k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R107": "explicit_bom_mpn",
+        "R113": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.27
+        ]
+      ],
+      "public_stock_units": 10000,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "2 months ago",
+      "evidence": "search_index_only",
+      "source_url": "https://www.digikey.com/en/products/filter/chip-resistor-surface-mount/2-98-kohms/52?s=N4IgjCBcoEwAwA4CsVQGMoDMCGAbAzgKYA0IAbgHZQAuATgK4kgD2UA2iDAHQCcCABAGsA8gAsAtvhABdUgAdqUEAFUKAS2rDMAWULZ89WoRABfM0A",
+      "manufacturer_url": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf",
+      "note": "Exact Cal-Chip MPN appears in distributor category index at single-piece CT0.27; no small-quantity discounts assumed. Direct product fetch failed; current stock unconfirmed. Superseded by approved September6 AUX precision/supervisor selection; not counted."
+    },
+    {
+      "id": "former_input_uv_top",
+      "basket": "former_selection",
+      "references": [
+        "R114"
+      ],
+      "mpn": "ERA-2AEB5762X",
+      "mpn_aliases": [
+        "ERA2AEB5762X"
+      ],
+      "expected_values": {
+        "R114": "57.6k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R114": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.11
+        ],
+        [
+          10,
+          0.093
+        ],
+        [
+          50,
+          0.0818
+        ],
+        [
+          100,
+          0.0772
+        ]
+      ],
+      "public_stock_units": 2,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2AEB5762X/3063857",
+      "manufacturer_url": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2AEB5762X",
+      "note": "Former selection replaced by YAGEO same nominal/spec. Stock2 does not cover any requested lot; older index stock not used."
+    },
+    {
+      "id": "aux_cff",
+      "basket": "selected",
+      "references": [
+        "C15"
+      ],
+      "mpn": "GRM1555C1H332GE01D",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C15": "3.3n 50V C0G 2%"
+      },
+      "identity_source": {
+        "C15": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.11
+        ],
+        [
+          10,
+          0.06
+        ],
+        [
+          50,
+          0.0412
+        ],
+        [
+          100,
+          0.0356
+        ]
+      ],
+      "public_stock_units": 161019,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "last month",
+      "evidence": "opened_page_older_cache",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H332GE01D/16033452",
+      "manufacturer_url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD",
+      "note": "Correct selected3.3nF C0G, not the rejected3.0nF candidate. Price is exposed in older page cache; availability not fresh."
+    },
+    {
+      "id": "analog_bulk",
+      "basket": "selected",
+      "references": [
+        "C26",
+        "C27"
+      ],
+      "mpn": "GRM155R60J106ME05D",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C26": "10u 6.3V X5R",
+        "C27": "10u 6.3V X5R"
+      },
+      "identity_source": {
+        "C26": "explicit_bom_mpn",
+        "C27": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.052
+        ],
+        [
+          50,
+          0.0358
+        ],
+        [
+          100,
+          0.0309
+        ]
+      ],
+      "public_stock_units": 274757,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155R60J106ME05D/11500168",
+      "manufacturer_url": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23",
+      "note": "Exact10uF6.3V0402; opened/find refreshed price and stock. Another older product-ID response said stock0 and was not used; reconcile at purchasing."
+    },
+    {
+      "id": "flash_series",
+      "basket": "selected",
+      "references": [
+        "R16"
+      ],
+      "mpn": "RC0201FR-0733RL",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R16": "33"
+      },
+      "identity_source": {
+        "R16": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.034
+        ],
+        [
+          25,
+          0.0252
+        ],
+        [
+          50,
+          0.0204
+        ],
+        [
+          100,
+          0.0168
+        ]
+      ],
+      "public_stock_units": 2746392,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0733RL/1948893",
+      "manufacturer_url": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL",
+      "note": ""
+    },
+    {
+      "id": "bga_decap_0201",
+      "basket": "selected",
+      "references": [
+        "C79"
+      ],
+      "mpn": "C0603X7S1A104K030BC",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C79": "100n 10V X7S"
+      },
+      "identity_source": {
+        "C79": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.11
+        ],
+        [
+          10,
+          0.043
+        ],
+        [
+          50,
+          0.0292
+        ],
+        [
+          100,
+          0.0249
+        ]
+      ],
+      "public_stock_units": 18,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/tdk/C0603X7S1A104K030BC/3648687",
+      "manufacturer_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC",
+      "note": "Direct opened page stock18; twenty-board order is short. Older search stock20063 is not used."
+    },
+    {
+      "id": "switch_packaging_alternative",
+      "basket": "not_adopted_packaging_alternative",
+      "references": [
+        "U2",
+        "U31"
+      ],
+      "mpn": "TPS2553DBVT",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U2": "TPS2553DBVR",
+        "U31": "TPS2553DBVR"
+      },
+      "identity_source": {
+        "U2": "bom_value_with_documented_orderable_packaging",
+        "U31": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.36
+        ],
+        [
+          10,
+          0.985
+        ],
+        [
+          25,
+          0.8912
+        ],
+        [
+          100,
+          0.7886
+        ]
+      ],
+      "public_stock_units": 1471,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS2553DBVT/1984893",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+      "note": "DBVT same device/DBV package, different reel size; excluded from selected basket. Not TPS2553-1."
+    },
+    {
+      "id": "supervisor_packaging_alternative",
+      "basket": "not_adopted_packaging_alternative",
+      "references": [
+        "U20",
+        "U21"
+      ],
+      "mpn": "TPS386000RGPT",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U20": "TPS386000RGPR",
+        "U21": "TPS386000RGPR"
+      },
+      "identity_source": {
+        "U20": "bom_value_with_documented_orderable_packaging",
+        "U21": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          3.62
+        ],
+        [
+          10,
+          2.728
+        ],
+        [
+          25,
+          2.5032
+        ],
+        [
+          100,
+          2.2569
+        ]
+      ],
+      "public_stock_units": 3329,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS386000RGPT/2171108",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
+      "note": "RGPT same device/RGP package, different reel size; excluded from selected basket."
+    },
+    {
+      "id": "usb_bridge",
+      "basket": "selected",
+      "references": [
+        "U11"
+      ],
+      "mpn": "FT232HQ",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U11": "FT232HQ"
+      },
+      "identity_source": {
+        "U11": "bom_value_with_documented_orderable_packaging"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          3.85
+        ],
+        [
+          10,
+          3.7
+        ],
+        [
+          50,
+          3.35
+        ],
+        [
+          100,
+          3.25
+        ],
+        [
+          250,
+          3.1
+        ]
+      ],
+      "public_stock_units": null,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "FTDI manufacturer direct",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "search_index_only",
+      "source_url": "https://ftdichip.com/products/ft232hq/",
+      "manufacturer_url": "https://ftdichip.com/wp-content/uploads/2020/07/DS_FT232H.pdf",
+      "note": "Manufacturer catalog explicitly supplies base FT232HQ in cut tape qty1-259, TRAY260-2999 and REEL>=3000. Buy Now and tier prices visible in current index; direct open403, numeric stock and Korean delivery unconfirmed. No checkout was attempted."
+    },
+    {
+      "id": "aux_fb_top",
+      "basket": "selected",
+      "references": [
+        "R11"
+      ],
+      "mpn": "RN73R1ETTP1292B25",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R11": "12.9k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R11": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0604
+        ],
+        [
+          100,
+          0.0571
+        ]
+      ],
+      "public_stock_units": 4739,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP1292B25/10000459",
+      "manufacturer_url": "https://www.koaspeer.com/pdfs/RN73R.pdf",
+      "note": "Adopted in generator/SCH/BOM2026-09-06; KOA12.9k,0.1%,25ppm,0402, maxheight.40mm. Nominal ratios and tolerance budget unchanged. Routed PCB metadata adoption remains root-owned."
+    },
+    {
+      "id": "input_uv_top",
+      "basket": "selected",
+      "references": [
+        "R114"
+      ],
+      "mpn": "RT0402BRD0757K6L",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R114": "57.6k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R114": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.11
+        ],
+        [
+          10,
+          0.083
+        ],
+        [
+          50,
+          0.0724
+        ],
+        [
+          100,
+          0.0685
+        ]
+      ],
+      "public_stock_units": 19835,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape / individual retail units unless source note says otherwise",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD0757K6L/1069333",
+      "manufacturer_url": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+      "note": "Adopted in generator/SCH/BOM2026-09-06; YAGEO57.6k,0.1%,25ppm,0402, maxheight.35mm. Nominal threshold and tolerance budget unchanged. Routed PCB metadata adoption remains root-owned."
+    },
+    {
+      "id": "flash_memory",
+      "basket": "selected",
+      "references": [
+        "U6"
+      ],
+      "mpn": "W25Q32JWZPIQ",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U6": "W25Q32JWZPIQ"
+      },
+      "identity_source": {
+        "U6": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.83
+        ],
+        [
+          10,
+          1.713
+        ],
+        [
+          25,
+          1.6644
+        ],
+        [
+          50,
+          1.627
+        ],
+        [
+          100,
+          1.5895
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Tube, observed retailer MOQ1; currently no stock",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/winbond-electronics/W25Q32JWZPIQ/8568189",
+      "manufacturer_url": null,
+      "note": "Tube MOQ1 displayed price; no stock/backorders unavailable on observed page. Conditional planning only."
+    },
+    {
+      "id": "bridge_eeprom",
+      "basket": "selected",
+      "references": [
+        "U14"
+      ],
+      "mpn": "93LC56BT-I/OT",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U14": "93LC56BT-I_OT"
+      },
+      "identity_source": {
+        "U14": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.32
+        ]
+      ],
+      "public_stock_units": 22907,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/microchip-technology/93LC56BT-I-OT/572825",
+      "manufacturer_url": null,
+      "note": "BOM Value uses underscore instead of slash. Only observed single-piece tier retained; no unobserved discount."
+    },
+    {
+      "id": "jtag_translator",
+      "basket": "selected",
+      "references": [
+        "U15"
+      ],
+      "mpn": "SN74AXC4T774RSVR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U15": "SN74AXC4T774RSVR"
+      },
+      "identity_source": {
+        "U15": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          1.57
+        ],
+        [
+          10,
+          1.144
+        ],
+        [
+          25,
+          1.038
+        ],
+        [
+          100,
+          0.9214
+        ]
+      ],
+      "public_stock_units": 21036,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74AXC4T774RSVR/10715369",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf",
+      "note": ""
+    },
+    {
+      "id": "jtag_mux",
+      "basket": "selected",
+      "references": [
+        "U16"
+      ],
+      "mpn": "TMUX1574RSVR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U16": "TMUX1574RSVR"
+      },
+      "identity_source": {
+        "U16": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.78
+        ],
+        [
+          10,
+          0.554
+        ],
+        [
+          25,
+          0.4976
+        ],
+        [
+          100,
+          0.4362
+        ]
+      ],
+      "public_stock_units": 330200,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "last week",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TMUX1574RSVR/9954225",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
+      "note": ""
+    },
+    {
+      "id": "open_drain_buffers",
+      "basket": "selected",
+      "references": [
+        "U7",
+        "U41"
+      ],
+      "mpn": "SN74LVC1G07DCKR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U7": "SN74LVC1G07DCKR",
+        "U41": "SN74LVC1G07DCKR"
+      },
+      "identity_source": {
+        "U7": "exact_bom_value_or_documented_ordering_variant",
+        "U41": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          25,
+          0.0604
+        ],
+        [
+          100,
+          0.0509
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G07DCKR/377457",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf",
+      "note": "Exact TI part from BOM Value. Zero stock is not procurement availability."
+    },
+    {
+      "id": "dual_inverter",
+      "basket": "selected",
+      "references": [
+        "U9"
+      ],
+      "mpn": "SN74LVC2G06DCKR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U9": "SN74LVC2G06DCKR"
+      },
+      "identity_source": {
+        "U9": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.21
+        ],
+        [
+          10,
+          0.145
+        ],
+        [
+          25,
+          0.1276
+        ],
+        [
+          100,
+          0.1089
+        ]
+      ],
+      "public_stock_units": 35297,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "3 weeks ago",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC2G06DCKR/486426",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g06.pdf",
+      "note": ""
+    },
+    {
+      "id": "dual_buffer",
+      "basket": "selected",
+      "references": [
+        "U10"
+      ],
+      "mpn": "SN74LVC2G17DCKR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U10": "SN74LVC2G17DCKR"
+      },
+      "identity_source": {
+        "U10": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.2
+        ],
+        [
+          10,
+          0.138
+        ],
+        [
+          25,
+          0.1216
+        ],
+        [
+          100,
+          0.1036
+        ]
+      ],
+      "public_stock_units": 1240,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "3 days ago",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC2G17DCKR/479737",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf",
+      "note": ""
+    },
+    {
+      "id": "configurable_nand",
+      "basket": "selected",
+      "references": [
+        "U30",
+        "U18"
+      ],
+      "mpn": "SN74LVC1G98DCKR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U30": "SN74LVC1G98DCKR",
+        "U18": "SN74LVC1G98DCKR"
+      },
+      "identity_source": {
+        "U30": "exact_bom_value_or_documented_ordering_variant",
+        "U18": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.19
+        ],
+        [
+          10,
+          0.129
+        ],
+        [
+          25,
+          0.1136
+        ],
+        [
+          100,
+          0.0966
+        ]
+      ],
+      "public_stock_units": 28813,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G98DCKR/571199",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf",
+      "note": ""
+    },
+    {
+      "id": "configurable_and",
+      "basket": "selected",
+      "references": [
+        "U17",
+        "U19"
+      ],
+      "mpn": "SN74LVC1G97DCKR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U17": "SN74LVC1G97DCKR",
+        "U19": "SN74LVC1G97DCKR"
+      },
+      "identity_source": {
+        "U17": "exact_bom_value_or_documented_ordering_variant",
+        "U19": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.22
+        ],
+        [
+          10,
+          0.149
+        ],
+        [
+          25,
+          0.1316
+        ],
+        [
+          100,
+          0.1125
+        ]
+      ],
+      "public_stock_units": 309,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G97DCKR/571198",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+      "note": ""
+    },
+    {
+      "id": "power_sequence_gate",
+      "basket": "selected",
+      "references": [
+        "U22"
+      ],
+      "mpn": "SN74HCS08PWR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U22": "SN74HCS08PWR"
+      },
+      "identity_source": {
+        "U22": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.4
+        ],
+        [
+          10,
+          0.278
+        ],
+        [
+          25,
+          0.248
+        ],
+        [
+          100,
+          0.2144
+        ]
+      ],
+      "public_stock_units": 3626,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74HCS08PWR/11502273",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf",
+      "note": ""
+    },
+    {
+      "id": "usb_slew_switch",
+      "basket": "selected",
+      "references": [
+        "U40"
+      ],
+      "mpn": "TPS22918DBVR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "U40": "TPS22918DBVR"
+      },
+      "identity_source": {
+        "U40": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.55
+        ],
+        [
+          10,
+          0.39
+        ],
+        [
+          25,
+          0.3492
+        ],
+        [
+          100,
+          0.3038
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPS22918DBVR/5994601",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tps22918.pdf",
+      "note": "Exact TI part from BOM Value. Zero stock is not procurement availability."
+    },
+    {
+      "id": "usb_data_esd",
+      "basket": "selected",
+      "references": [
+        "D4"
+      ],
+      "mpn": "TPD4E05U06DQAR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "D4": "TPD4E05U06DQAR"
+      },
+      "identity_source": {
+        "D4": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.78
+        ],
+        [
+          10,
+          0.48
+        ],
+        [
+          50,
+          0.351
+        ],
+        [
+          100,
+          0.309
+        ]
+      ],
+      "public_stock_units": 264512,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPD4E05U06DQAR/3996774",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf",
+      "note": ""
+    },
+    {
+      "id": "usb_vbus_esd",
+      "basket": "selected",
+      "references": [
+        "D5"
+      ],
+      "mpn": "TPD1E10B06DYAR",
+      "mpn_aliases": [],
+      "expected_values": {
+        "D5": "TPD1E10B06DYAR"
+      },
+      "identity_source": {
+        "D5": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.5
+        ],
+        [
+          10,
+          0.305
+        ],
+        [
+          50,
+          0.2206
+        ],
+        [
+          100,
+          0.193
+        ]
+      ],
+      "public_stock_units": 221124,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/texas-instruments/TPD1E10B06DYAR/15854100",
+      "manufacturer_url": "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf",
+      "note": ""
+    },
+    {
+      "id": "debug_leds",
+      "basket": "selected",
+      "references": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "mpn": "APT1608LSECK/J3-PRV",
+      "mpn_aliases": [],
+      "expected_values": {
+        "D1": "APT1608LSECK/J3-PRV",
+        "D2": "APT1608LSECK/J3-PRV",
+        "D3": "APT1608LSECK/J3-PRV"
+      },
+      "identity_source": {
+        "D1": "explicit_bom_mpn",
+        "D2": "explicit_bom_mpn",
+        "D3": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.47
+        ],
+        [
+          10,
+          0.322
+        ],
+        [
+          100,
+          0.2305
+        ],
+        [
+          500,
+          0.18924
+        ]
+      ],
+      "public_stock_units": 130257,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/kingbright/APT1608LSECK-J3-PRV/5177431",
+      "manufacturer_url": "https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LSECK-J3-PRV.pdf",
+      "note": ""
+    },
+    {
+      "id": "usb_crystal",
+      "basket": "selected",
+      "references": [
+        "Y1"
+      ],
+      "mpn": "ABM8N-12.0000MHZ-8-B1U-T3",
+      "mpn_aliases": [],
+      "expected_values": {
+        "Y1": "ABM8N-12.0000MHZ-8-B1U-T3"
+      },
+      "identity_source": {
+        "Y1": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.65
+        ],
+        [
+          10,
+          0.56
+        ],
+        [
+          50,
+          0.51
+        ],
+        [
+          100,
+          0.49
+        ],
+        [
+          500,
+          0.44
+        ]
+      ],
+      "public_stock_units": 350,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "Symmetry Electronics",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "5 months ago",
+      "evidence": "search_index_only",
+      "source_url": "https://www.symmetryelectronics.com/products/abracon/abm8n-12-0000mhz-8-b1u-t3/",
+      "manufacturer_url": "https://abracon.com/datasheets/ABM8N.pdf",
+      "note": "Exact crystal indexed price; direct page retrieval failed. Current availability not confirmed."
+    },
+    {
+      "id": "core_io_aux_inductors",
+      "basket": "selected",
+      "references": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "mpn": "DFE201610P-R47M=P2",
+      "mpn_aliases": [],
+      "expected_values": {
+        "L1": "DFE201610P-R47M=P2",
+        "L2": "DFE201610P-R47M=P2",
+        "L3": "DFE201610P-R47M=P2"
+      },
+      "identity_source": {
+        "L1": "exact_bom_value_or_documented_ordering_variant",
+        "L2": "exact_bom_value_or_documented_ordering_variant",
+        "L3": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.22
+        ],
+        [
+          10,
+          0.184
+        ],
+        [
+          100,
+          0.1512
+        ],
+        [
+          1000,
+          0.12435
+        ]
+      ],
+      "public_stock_units": 65286,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/DFE201610P-R47M-P2/5247223",
+      "manufacturer_url": null,
+      "note": ""
+    },
+    {
+      "id": "usb_inductor",
+      "basket": "selected",
+      "references": [
+        "L4"
+      ],
+      "mpn": "DFE201610P-2R2M=P2",
+      "mpn_aliases": [],
+      "expected_values": {
+        "L4": "DFE201610P-2R2M=P2"
+      },
+      "identity_source": {
+        "L4": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.22
+        ],
+        [
+          10,
+          0.184
+        ],
+        [
+          100,
+          0.1512
+        ],
+        [
+          1000,
+          0.12435
+        ]
+      ],
+      "public_stock_units": 13672,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "last week",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/DFE201610P-2R2M-P2/5247220",
+      "manufacturer_url": null,
+      "note": ""
+    },
+    {
+      "id": "fpga_ferrites",
+      "basket": "selected",
+      "references": [
+        "FB1",
+        "FB2",
+        "FB3",
+        "FB4",
+        "FB5"
+      ],
+      "mpn": "BLM18SG121TN1D",
+      "mpn_aliases": [],
+      "expected_values": {
+        "FB1": "BLM18SG121TN1D",
+        "FB2": "BLM18SG121TN1D",
+        "FB3": "BLM18SG121TN1D",
+        "FB4": "BLM18SG121TN1D",
+        "FB5": "BLM18SG121TN1D"
+      },
+      "identity_source": {
+        "FB1": "exact_bom_value_or_documented_ordering_variant",
+        "FB2": "exact_bom_value_or_documented_ordering_variant",
+        "FB3": "exact_bom_value_or_documented_ordering_variant",
+        "FB4": "exact_bom_value_or_documented_ordering_variant",
+        "FB5": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.14
+        ],
+        [
+          10,
+          0.097
+        ],
+        [
+          25,
+          0.0844
+        ],
+        [
+          50,
+          0.0758
+        ],
+        [
+          100,
+          0.0678
+        ],
+        [
+          250,
+          0.05828
+        ],
+        [
+          500,
+          0.0517
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/BLM18SG121TN1D/1016155",
+      "manufacturer_url": null,
+      "note": "Current page stock zero; earlier large inventory observation is superseded."
+    },
+    {
+      "id": "usb_ferrites",
+      "basket": "selected",
+      "references": [
+        "FB20",
+        "FB21"
+      ],
+      "mpn": "BLM15AG601SN1D",
+      "mpn_aliases": [],
+      "expected_values": {
+        "FB20": "BLM15AG601SN1D",
+        "FB21": "BLM15AG601SN1D"
+      },
+      "identity_source": {
+        "FB20": "exact_bom_value_or_documented_ordering_variant",
+        "FB21": "exact_bom_value_or_documented_ordering_variant"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.045
+        ],
+        [
+          25,
+          0.0388
+        ],
+        [
+          50,
+          0.035
+        ],
+        [
+          100,
+          0.0314
+        ],
+        [
+          250,
+          0.02708
+        ],
+        [
+          500,
+          0.02416
+        ]
+      ],
+      "public_stock_units": 1352458,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/BLM15AG601SN1D/584454",
+      "manufacturer_url": null,
+      "note": ""
+    },
+    {
+      "id": "buck_bulk_0603",
+      "basket": "selected",
+      "references": [
+        "C7",
+        "C8",
+        "C9",
+        "C11",
+        "C12",
+        "C13",
+        "C16",
+        "C17",
+        "C18"
+      ],
+      "mpn": "CL10A226MPCNUBE",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C7": "22u 10V X5R",
+        "C8": "22u 10V X5R",
+        "C9": "22u 10V X5R",
+        "C11": "22u 10V X5R",
+        "C12": "22u 10V X5R",
+        "C13": "22u 10V X5R",
+        "C16": "22u 10V X5R",
+        "C17": "22u 10V X5R",
+        "C18": "22u 10V X5R"
+      },
+      "identity_source": {
+        "C7": "explicit_bom_mpn",
+        "C8": "explicit_bom_mpn",
+        "C9": "explicit_bom_mpn",
+        "C11": "explicit_bom_mpn",
+        "C12": "explicit_bom_mpn",
+        "C13": "explicit_bom_mpn",
+        "C16": "explicit_bom_mpn",
+        "C17": "explicit_bom_mpn",
+        "C18": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.33
+        ],
+        [
+          10,
+          0.141
+        ],
+        [
+          100,
+          0.125
+        ],
+        [
+          500,
+          0.098
+        ],
+        [
+          1000,
+          0.089
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "Mouser",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "2 months ago",
+      "evidence": "search_index_only",
+      "source_url": "https://www.mouser.com/ProductDetail/Samsung-Electro-Mechanics/CL10A226MPCNUBE?qs=xZ%2FP%252Ba9zWqb22pdWLbNrIg%3D%3D",
+      "manufacturer_url": "https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do",
+      "note": "Mouser zero stock indexed; planned incoming stock not an inventory guarantee. DigiKey alternate entry reports obsolete. Reconfirm lifecycle/supply before procurement."
+    },
+    {
+      "id": "source_bulk_0805",
+      "basket": "selected",
+      "references": [
+        "C132",
+        "C133",
+        "C137",
+        "C139",
+        "C138"
+      ],
+      "mpn": "CL21A226MOCLRNC",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C132": "22u 16V X5R",
+        "C133": "22u 16V X5R",
+        "C137": "22u 16V X5R",
+        "C139": "22u 16V X5R",
+        "C138": "22u 16V X5R"
+      },
+      "identity_source": {
+        "C132": "explicit_bom_mpn",
+        "C133": "explicit_bom_mpn",
+        "C137": "explicit_bom_mpn",
+        "C139": "explicit_bom_mpn",
+        "C138": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.36
+        ],
+        [
+          10,
+          0.217
+        ],
+        [
+          50,
+          0.159
+        ],
+        [
+          100,
+          0.1412
+        ],
+        [
+          500,
+          0.11136
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL21A226MOCLRNC/5961264",
+      "manufacturer_url": "https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do",
+      "note": "Displayed CT price, no immediate stock."
+    },
+    {
+      "id": "input_bypass_0603",
+      "basket": "selected",
+      "references": [
+        "C134",
+        "C135",
+        "C90",
+        "C91"
+      ],
+      "mpn": "C1608X7R1A225K080AC",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C134": "2.2u 10V X7R",
+        "C135": "2.2u 10V X7R",
+        "C90": "2.2u 10V X7R",
+        "C91": "2.2u 10V X7R"
+      },
+      "identity_source": {
+        "C134": "explicit_bom_mpn",
+        "C135": "explicit_bom_mpn",
+        "C90": "explicit_bom_mpn",
+        "C91": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.18
+        ],
+        [
+          10,
+          0.101
+        ],
+        [
+          50,
+          0.0712
+        ],
+        [
+          100,
+          0.0622
+        ],
+        [
+          500,
+          0.0469
+        ]
+      ],
+      "public_stock_units": 405967,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/tdk/C1608X7R1A225K080AC/2443999",
+      "manufacturer_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC",
+      "note": ""
+    },
+    {
+      "id": "aux_input_bypass",
+      "basket": "selected",
+      "references": [
+        "C14"
+      ],
+      "mpn": "C1608X7R1C105K080AC",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C14": "1u 16V X7R"
+      },
+      "identity_source": {
+        "C14": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.12
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0476
+        ],
+        [
+          100,
+          0.0411
+        ],
+        [
+          500,
+          0.03036
+        ]
+      ],
+      "public_stock_units": 1566092,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1C105K080AC/634395",
+      "manufacturer_url": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "note": ""
+    },
+    {
+      "id": "bridge_core_bulk",
+      "basket": "selected",
+      "references": [
+        "C96"
+      ],
+      "mpn": "CL10A475KP8NNNC",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C96": "4.7u 10V X5R"
+      },
+      "identity_source": {
+        "C96": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.044
+        ],
+        [
+          50,
+          0.0302
+        ],
+        [
+          100,
+          0.0259
+        ],
+        [
+          500,
+          0.0187
+        ]
+      ],
+      "public_stock_units": 0,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "search_index_only",
+      "source_url": "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL10A475KP8NNNC/3886702",
+      "manufacturer_url": "https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do",
+      "note": "Search-visible CT table; no stock; conditional planning."
+    },
+    {
+      "id": "supervisor_timer",
+      "basket": "selected",
+      "references": [
+        "C147"
+      ],
+      "mpn": "C0603C123F3GACTU",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C147": "12n 25V C0G 1%"
+      },
+      "identity_source": {
+        "C147": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          2.13
+        ],
+        [
+          10,
+          1.417
+        ],
+        [
+          50,
+          1.1332
+        ],
+        [
+          100,
+          1.0454
+        ],
+        [
+          500,
+          0.89718
+        ]
+      ],
+      "public_stock_units": 5026,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/en/products/detail/kemet/C0603C123F3GACTU/8572414",
+      "manufacturer_url": "https://search.kemet.com/download/specsheet/C0603C123F3GACTU",
+      "note": ""
+    },
+    {
+      "id": "reset_timer",
+      "basket": "selected",
+      "references": [
+        "C152"
+      ],
+      "mpn": "GRT1555C1H131FA02D",
+      "mpn_aliases": [],
+      "expected_values": {
+        "C152": "130p 50V C0G 1%"
+      },
+      "identity_source": {
+        "C152": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.11
+        ],
+        [
+          10,
+          0.044
+        ],
+        [
+          50,
+          0.0296
+        ],
+        [
+          100,
+          0.0254
+        ],
+        [
+          500,
+          0.01822
+        ]
+      ],
+      "public_stock_units": 91846,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape; no Digi-Reel fee or reel-quantity price used",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/es/products/detail/murata-electronics/GRT1555C1H131FA02D/16033897",
+      "manufacturer_url": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD",
+      "note": ""
+    },
+    {
+      "id": "aux_fb_bottom_panasonic",
+      "basket": "selected",
+      "references": [
+        "R12"
+      ],
+      "mpn": "ERA2VRW3921X",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R12": "3.92k 0.05% 10ppm"
+      },
+      "identity_source": {
+        "R12": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          10,
+          0.648719366884
+        ],
+        [
+          100,
+          0.529491264066
+        ],
+        [
+          500,
+          0.442106691815
+        ],
+        [
+          2500,
+          0.423593011253
+        ],
+        [
+          5000,
+          0.405819877914
+        ],
+        [
+          10000,
+          0.347316647338
+        ]
+      ],
+      "public_stock_units": 9690,
+      "minimum_order": 10,
+      "order_multiple": 10,
+      "packaging": "Cut tape",
+      "supplier": "element14 Korea",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://kr.element14.com/panasonic/era2vrw3921x/res-3k92-0-05-0-063w-0402/dp/3601700",
+      "manufacturer_url": "https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf",
+      "note": "Stock9690UK, CTMOQ10/multiple10.5boards require order10 (5surplus explicitly charged);10/20require10/20. KRW totals8760/8760/17520 excluding shipping/tax. Official current.1W75V differs from legacy catalog.0625W50V; no performance-rating discount implied.",
+      "native_currency": "KRW",
+      "native_krw_tiers": [
+        [
+          10,
+          876
+        ],
+        [
+          100,
+          715
+        ],
+        [
+          500,
+          597
+        ],
+        [
+          2500,
+          572
+        ],
+        [
+          5000,
+          548
+        ],
+        [
+          10000,
+          469
+        ]
+      ],
+      "allow_minimum_order_round_up": true,
+      "currency_normalization_note": "Supplier quote is KRW. USDtiers are a planning-only normalization at existing ECBcross USDKRW1350.3527792118398,2026-09-04; not supplier USDprices."
+    },
+    {
+      "id": "aux_sense_bottom_koa",
+      "basket": "selected",
+      "references": [
+        "R107",
+        "R113"
+      ],
+      "mpn": "RN73R1ETTP1981B25",
+      "mpn_aliases": [],
+      "expected_values": {
+        "R107": "1.98k 0.1% 25ppm",
+        "R113": "1.98k 0.1% 25ppm"
+      },
+      "identity_source": {
+        "R107": "explicit_bom_mpn",
+        "R113": "explicit_bom_mpn"
+      },
+      "currency": "USD",
+      "usd_tiers": [
+        [
+          1,
+          0.13
+        ],
+        [
+          10,
+          0.108
+        ],
+        [
+          50,
+          0.0944
+        ],
+        [
+          100,
+          0.0891
+        ],
+        [
+          500,
+          0.07836
+        ]
+      ],
+      "public_stock_units": 6704,
+      "minimum_order": 1,
+      "order_multiple": 1,
+      "packaging": "Cut tape",
+      "supplier": "DigiKey",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "evidence": "opened_page_recent",
+      "source_url": "https://www.digikey.com/es/products/detail/koa-speer-electronics-inc/RN73R1ETTP1981B25/10001965",
+      "manufacturer_url": "https://www.koaspeer.com/pdfs/RN73R.pdf",
+      "note": "Opened Sep6 exact1.98k .1%25ppm0402 part, stock6704CTMOQ1. Two per card,10/20/40pieces. KOA maximumheight.4mm and solder500ppm+0.05ohm are in the electrical record."
+    }
+  ],
+  "allowance_anchors": [
+    {
+      "id": "r0402_1pct",
+      "mpn": "RC0402FR-0710KL",
+      "source_url": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.021
+        ],
+        [
+          25,
+          0.0152
+        ],
+        [
+          50,
+          0.012
+        ],
+        [
+          100,
+          0.0097
+        ],
+        [
+          250,
+          0.0074
+        ],
+        [
+          500,
+          0.00612
+        ],
+        [
+          1000,
+          0.00512
+        ]
+      ],
+      "upper_unit_usd": 0.1,
+      "evidence": "opened_page_recent",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "representative_spec": "10k 1% 0402; representative for value-specific ordinary resistor groups"
+    },
+    {
+      "id": "c0402_x7r_small",
+      "mpn": "GRM155R71A104KA01D",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71A104KA01D/2610881",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.025
+        ],
+        [
+          50,
+          0.0164
+        ],
+        [
+          100,
+          0.0139
+        ],
+        [
+          500,
+          0.0097
+        ]
+      ],
+      "upper_unit_usd": 0.1,
+      "evidence": "opened_page_recent",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "representative_spec": "100n 10V X7R 0402; 10n value uses same class as allowance only"
+    },
+    {
+      "id": "c0402_c0g",
+      "mpn": "GRM1555C1H102JA01D",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H102JA01D/702509",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.032
+        ],
+        [
+          50,
+          0.0216
+        ],
+        [
+          100,
+          0.0185
+        ],
+        [
+          500,
+          0.0131
+        ]
+      ],
+      "upper_unit_usd": 0.1,
+      "evidence": "opened_page_recent",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "representative_spec": "1n 50V C0G 5% 0402; 1.2n differs, not an approved substitute"
+    },
+    {
+      "id": "c0402_c0g_1pct",
+      "offer_id": "reset_timer",
+      "upper_unit_usd": 0.22,
+      "representative_spec": "130p C0G 1% actual tier as lower anchor for 12p 1%; upper allowance twice observed $0.11 single-piece price, engineering choice"
+    },
+    {
+      "id": "c0402_1u_x7r",
+      "mpn": "GRM155Z71A105KE01D",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155Z71A105KE01D/16707019",
+      "usd_tiers": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.057
+        ],
+        [
+          50,
+          0.0392
+        ],
+        [
+          100,
+          0.0338
+        ],
+        [
+          500,
+          0.0247
+        ]
+      ],
+      "upper_unit_usd": 0.1,
+      "evidence": "search_index_only",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "today",
+      "representative_spec": "1u 10V X7R 0402; price anchor, electrical/height qualification not implied"
+    },
+    {
+      "id": "c0603_10u_x7r",
+      "mpn": "GRM188Z71A106KA73D",
+      "source_url": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188Z71A106KA73D/13401725",
+      "usd_tiers": [
+        [
+          1,
+          0.28
+        ],
+        [
+          10,
+          0.164
+        ],
+        [
+          50,
+          0.1184
+        ],
+        [
+          100,
+          0.1043
+        ],
+        [
+          500,
+          0.08064
+        ]
+      ],
+      "upper_unit_usd": 0.28,
+      "evidence": "search_index_only",
+      "accessed_date": "2026-09-06",
+      "source_crawl_label": "yesterday",
+      "representative_spec": "10u 10V X7R 0603; price anchor, effective capacitance not qualified"
+    },
+    {
+      "id": "r0402_precision",
+      "offer_id": "former_aux_sense_top",
+      "upper_unit_usd": 0.52,
+      "representative_spec": "15k 0.1%25ppm TNPW actual tier, differing values not exact quotes. Upper allowance twice observed $0.26 single-piece price"
+    },
+    {
+      "id": "c0805_4u7_x5r_unquoted",
+      "offer_id": "source_bulk_0805",
+      "upper_unit_usd": 0.72,
+      "representative_spec": "22u16V X5R0805 price anchor for explicitly selected C94 4.7u16V part whose exact quote is unavailable. Upper allowance twice $0.36 single-piece anchor; no substitution"
+    }
+  ],
+  "engineering_allowances": [
+    {
+      "id": "allowance_01",
+      "anchor_id": "c0402_x7r_small",
+      "references": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C21",
+        "C22",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72",
+        "C73",
+        "C74",
+        "C75",
+        "C76",
+        "C77",
+        "C78",
+        "C80",
+        "C81",
+        "C82",
+        "C83",
+        "C84",
+        "C85",
+        "C130",
+        "C131",
+        "C92",
+        "C95",
+        "C97",
+        "C98",
+        "C99",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C105",
+        "C109",
+        "C110",
+        "C111",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "C148",
+        "C149",
+        "C150",
+        "C151"
+      ],
+      "expected_value": "100n 10V X7R",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_02",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R3"
+      ],
+      "expected_value": "0",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_03",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R4",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R22",
+        "R23",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30"
+      ],
+      "expected_value": "4.7k",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_04",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R5",
+        "R8",
+        "R14",
+        "R34"
+      ],
+      "expected_value": "100k",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_05",
+      "anchor_id": "r0402_precision",
+      "references": [
+        "R6"
+      ],
+      "expected_value": "20.8k 0.1% 25ppm",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_06",
+      "anchor_id": "c0402_c0g",
+      "references": [
+        "C6",
+        "C10"
+      ],
+      "expected_value": "1.2n C0G 5%",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_07",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R13",
+        "R131"
+      ],
+      "expected_value": "30.1k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_08",
+      "anchor_id": "c0402_1u_x7r",
+      "references": [
+        "C19",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C136"
+      ],
+      "expected_value": "1u 10V X7R",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_09",
+      "anchor_id": "c0603_10u_x7r",
+      "references": [
+        "C20",
+        "C23",
+        "C24",
+        "C25",
+        "C34"
+      ],
+      "expected_value": "10u 10V X7R",
+      "expected_footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_10",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R15",
+        "R20"
+      ],
+      "expected_value": "10k",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_11",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R24"
+      ],
+      "expected_value": "1k",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_12",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R31",
+        "R32",
+        "R33"
+      ],
+      "expected_value": "1k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_13",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R130",
+        "R53",
+        "R54",
+        "R62"
+      ],
+      "expected_value": "4.7k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_14",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R132",
+        "R133",
+        "R135",
+        "R136",
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122"
+      ],
+      "expected_value": "100k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_15",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R134"
+      ],
+      "expected_value": "150k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_16",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R137",
+        "R41",
+        "R42",
+        "R47",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R55",
+        "R60",
+        "R61"
+      ],
+      "expected_value": "10k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_17",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R40"
+      ],
+      "expected_value": "887k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_18",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R43"
+      ],
+      "expected_value": "100R 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_19",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R44",
+        "R45"
+      ],
+      "expected_value": "0R",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_20",
+      "anchor_id": "c0402_c0g",
+      "references": [
+        "C93"
+      ],
+      "expected_value": "1n 50V C0G",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_21",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R46"
+      ],
+      "expected_value": "12k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_22",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R48"
+      ],
+      "expected_value": "2k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_23",
+      "anchor_id": "c0805_4u7_x5r_unquoted",
+      "references": [
+        "C94"
+      ],
+      "expected_value": "4.7u 16V X5R",
+      "expected_footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_24",
+      "anchor_id": "c0402_x7r_small",
+      "references": [
+        "C106"
+      ],
+      "expected_value": "10n 10V X7R",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_25",
+      "anchor_id": "c0402_c0g_1pct",
+      "references": [
+        "C107",
+        "C108"
+      ],
+      "expected_value": "12p 50V C0G 1%",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_26",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R56",
+        "R57",
+        "R58",
+        "R59"
+      ],
+      "expected_value": "33R 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_27",
+      "anchor_id": "r0402_precision",
+      "references": [
+        "R100"
+      ],
+      "expected_value": "33.6k 0.1% 25ppm",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_28",
+      "anchor_id": "c0402_c0g",
+      "references": [
+        "C140",
+        "C141",
+        "C142",
+        "C143",
+        "C144",
+        "C145",
+        "C146"
+      ],
+      "expected_value": "1n C0G 5%",
+      "expected_footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_29",
+      "anchor_id": "r0402_precision",
+      "references": [
+        "R102",
+        "R104",
+        "R108",
+        "R110"
+      ],
+      "expected_value": "16.7k 0.1% 25ppm",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    },
+    {
+      "id": "allowance_31",
+      "anchor_id": "r0402_1pct",
+      "references": [
+        "R116"
+      ],
+      "expected_value": "91k 1%",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling"
+    }
+  ],
+  "selection_revisions": [
+    {
+      "date": "2026-09-06",
+      "references": [
+        "R12",
+        "R106",
+        "R107",
+        "R112",
+        "R113"
+      ],
+      "summary": "AUX regulator bottom same3920 improvedprecision; supervisor10k/1.98k reviewedratio; old offers retained as former_selection only. No new PCBquote."
+    }
+  ],
+  "retired_engineering_allowances": [
+    {
+      "id": "allowance_30",
+      "anchor_id": "r0402_precision",
+      "references": [
+        "R115"
+      ],
+      "expected_value": "10k 0.1% 25ppm",
+      "expected_footprint": "Resistor_SMD:R_0402_1005Metric",
+      "status": "engineering_budget_not_exact_mpn_quote",
+      "pooling": "same BOM value and footprint only; different groups do not pool quantity",
+      "lower_basis": "representative CT quantity tier",
+      "upper_basis": "explicit representative one-piece price or documented 2x allowance; not a supplier ceiling",
+      "retired_reason": "R115 exactStackpoleMPN adopted; now in observedprecision_10k offer. No double charge."
+    }
+  ]
+}

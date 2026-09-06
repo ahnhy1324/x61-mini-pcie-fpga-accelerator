@@ -1,0 +1,79 @@
+# 입력 전원과 계산상 운전 범위
+
+2026-09-06 채택 사양은 **U33 TPS2117DRLR, R114 YAGEO57.6kΩ, R115 Stackpole10kΩ**다. CORE 총0.30A(analog0.19A 포함), IO0.10A, AUX 부하 합계0.12A를 유지한다. R115는 명목·0402 footprint를 유지하면서 실제 품번과 납땜 후 오차를 정한 것이다. 임의 FPGA 구성의 소비전력 보증이나 전체 PCB 제조 승인을 뜻하지 않는다.
+
+| 항목 | 채택 부품·값 |
+|---|---|
+| U33 | TPS2117DRLR, 기존DRL8 핀 기능·패키지 유지 |
+| R114 | YAGEO RT0402BRD0757K6L,57.6kΩ0.1%25ppm,최대높이0.35mm |
+| R115 | Stackpole RNCF0402TKY10K0,10kΩ0.01%5ppm,최대높이0.35mm |
+| AUX regulator | R11 KOA12.9k / R12 Panasonic3.92k, 명목2.574490V |
+| AUX/SERDES2.5 감시 | Stackpole10k / KOA1.98k |
+
+## 운전·공정 조건
+
+입력 연속할당은0.70A다. CORE가 analog0.19A를 전부 쓰면 fabric의 산술 잔여는0.11A이며, 회로가 이 값으로 정전류 제한하는 것은 아니다. FPGA 소프트웨어나 특정 연산 구성은 이 PCB 작업에 포함하지 않는다.
+
+| 조건 | 입력 계산에 사용한 경계 |
+|---|---|
+| 공급전압 | 3.003V 이상 |
+| 슬롯접점 | 실제5개 접점마다50mΩ를 한 번 적용; 전류균등분배 가정 없음 |
+| 효율 / 기타전력 | 75% 이상 / PWM·논리·LED·감시·분압 합계150mW 이하 |
+| U33 / U2 실효RON | 50mΩ 조립 수용조건 / TPS2553 DBV 최대135mΩ |
+| 별도 입력 GND·리플·기타 강하 | 40mV; 이미 계산한 접점 손실을 중복하지 않음 |
+| C11↔U5 국소 GND·기타 | 별도5mV |
+| 온도·공정 | 85°C,내층Cu24.9µm/외층28µm/비아벽16µm/폭×0.95 |
+
+이들 수용조건은 제조사가 모든 조립 상태를 보증한 수치가 아니다. 특히 U33의50mΩ와 buck high-side100mΩ는 시험으로 확인해야 한다.
+
+AUX의 기존500µA 감시 reserve는 두225µA monitor와잔여50µA다. **C17→FB1=0.080275A, C17→FB2=0.040225A, 긴 공급경로 총0.1205A**로 배정한다. R11/R12 feedback은 명목약153µA,상계160µA의 별도 C17 국소 부하여서 source총공급은0.12066A다. 이160µA를 긴 비드 경로에 다시 더하거나,150mW overhead에 포함된 분압전력을 입력전력에 두 번 더하지 않는다. 최종 GND 계산에서는 U5에 묶었던160µA를 실제R12.2로 옮긴다.
+
+## 실제8층 e887 입력 검토
+
+[고정8층 입력 보고서](card-input-eight-review.md)는 e8879f14…aad86의 실제 구리·공유 via barrel을 사용했다. SOURCE에서는 pad/annulus 지름길을 빼고, VIN은 실제 양의 폭 접촉을 유지한다. VIN spreading이 이상화되어 엄밀한 전체 저항 상한은 아니며 최종 배선의 새 구리·비아·기준면 검증이 남아 있다. [행렬·조건·소스SHA](data/card-input-eight-review.json)
+
+| canonical DC 출력 상한에서 계산한 항목 | 값 |
+|---|---:|
+| 입력전류 | 0.450415A |
+| C11 감시점 | 2.831726V |
+| U3/U4/U5 VIN | 2.831589/2.832085/2.831183V |
+| 입력할당 잔여 | 0.249585A |
+| INPUT 정상유지 여유 | 79.318mV |
+| loaded 복귀 여유, 감시wire10µV 포함 | 11.215mV |
+
+R114의 공식 납땜열은±(0.5%+0.05Ω),R115는±0.05%다. 초기공차·65K TCR까지 합쳐 계산한 INPUT falling범위는 **2.656023–2.752408V**, rising최대 **2.820501V**다. 이 한도는 단일납땜시험의 보수적 누적이며 무조건수명보증은 아니다. 미지정generic R115에500ppm을 임의로 적용하지 않았다. 양쪽에YAGEO공식열오차를 넣는 구매가정은 loaded복귀가실패해 실제정밀도선정이필요했다. [부품별비교](data/card-input-eight-solder-comparison.json)
+
+## AUX dropout과 보호 범위
+
+TPS62825A의2.4V 입력하한만으로2.574490V 출력을 유지할 수는 없다. `VIN_min=VOUT+IOUT(R_HS+R_L)`의100%duty식을 사용한다. high-side최대RON은 보증되지 않아100mΩ를 시험조건으로 두며, L3는20°C40mΩ에85°C 구리계수를 적용했다. [TI TPS62825A §7.3.3](https://www.ti.com/lit/gpn/tps62825a)
+
+AUX DC최대2.611432V,8mV ripple,출력0.12066A에서 필요한 U5VIN은 **2.637557V**다. 정상 headroom은193.626mV다. 최소INPUTfall에서 C11→U5의 실제행렬 기반 임의0.7A집중상계3.056mV와국소5mV,감시wire10µV를 빼면 **10.400mV**가 남는다. 급격한 고장·감시전파시간·ramp·transient는 이 DC계산으로 보증하지 않는다.
+
+CORE/IO regulator최대는 아직 canonical초기+TCR범위이며, 모든저항의 공식solder검증을 완료했다고할수없다. 이를분리하기위해세출력이권장상한1.155/1.890/2.625V인별도입력전력상계도계산했다. 입력0.453609A/loaded복귀10.284mV이며, 이 값은 출력전압자체의 안전성을대신검증하지않는다.
+
+입력UV/과열은 INPUT_OK를 낮춰 IO→CORE→AUX 및reset해제를억제한다. 8채널Kelvin감시와U2과전류보호는유지한다. 부하가 할당을 넘으면전압·온도·current-limit조건으로reset/호스트link소실이생길수있으나정확0.30A에서반드시차단되는구조는아니다.
+
+## 이전6층 계산의 보관 범위
+
+[이전 입력 solver](../scripts/calculate_card_operating_envelope.py)와 [JSON](data/card-input-operating-envelope.json)은6층2c627/07e22d의 고정망, 당시generic입력저항±0.25%조건을 보관한다. 최신출력DC값을그망에대입한0.450900A/18.177mV는역사적비교이며, 새R115의65K+공식납땜열·최종8층결과가아니다. 현재입력판정은 위actual8snapshot과최종같은구리증명에연결한다. 원래RAW/GND062모델의부하전류와이역사적6층망을섞지않는다.
+
+## 기동·전환·역류·외부 USB
+
+TPS2117의3.3V cold-start delay1.2ms/soft-start1.3ms, switchover15µs는 typical이다. 입력 간 전환은 break-before-make이므로 출력 dip이 생기며, 현재 출력 커패시터로 무중단 전환을 보증하지 않는다. **기본 운전은 안정된 단일 전원에서 기동**하고, 호스트/케이블 전환은 reset·전원 재인가를 허용한다. hot insertion이나 powered host 전환을 이 카드의 보장 기능으로 두지 않는다. input CT와 rail별 qualification 지연은 유지한다. [TI TPS2117 §6.6·§7.3–7.7](https://www.ti.com/lit/ds/symlink/tps2117.pdf), [기동 시간 설계](power-startup-timing.md)
+
+MODE=slot, PR1=150k/100k의 우선순위 연결은 유지한다. 슬롯이 없으면 MODE/PR1 low에서 허가된 USB3.3V를 선택한다. 빠른 입력 붕괴 때 상대 입력2.5V 조건을 벗어나면 재기동할 수 있다. 역류 차단은 출력−입력의 유한 문턱/응답 시간을 가진다. 순간 역전류0을 약속하지 않으며, 두 입력 동시 시험에서는 backfeed와 overshoot를 기록한다. [TI TPS2117 §7.4–7.7](https://www.ti.com/lit/ds/symlink/tps2117.pdf)
+
+USB-C는 카드를 X61에서 분리한 외부 시험에 쓴다. 기존 CC≥1.5A·configured·비절전 hardware grant를 유지하고, 허가 전에는 브리지만 동작한다. USB main 운전은 **부하 중 U33.VIN2≥3.003V**와 동일 downstream 전류·열·ripple 경계를 만족시키는 시험 조건으로 정한다. USB VBUS→U31/U32 손실·브리지100mA 할당은 main0.70A와 별도로 측정한다. 이 문서의 슬롯 접점 모델을 USB 케이블 전압 강하 모델로 전용하지 않는다.
+
+## 검증 상태와 조립 후 시험
+
+R11/R114의 동일 사양 조달 변경 후에도 native ERC0·421net 전체 연결·입력 및 전원 계산 수치가 동일하다. 최대높이는 R11 0.40mm/R114 0.35mm이며 PCB 속성은 최종 통합에서 갱신한다. [2026-09-06 변경 데이터](data/card-procurement-r11-r114.json)
+
+U33/R114 초기 적용에서17장 SCH native ERC0와421net의 모든(ref,pin) 연결 동일을 확인했다. 이후 AUX7개부품 값과 승인된 C26/C27/R16의 ref 제한 갱신에서도17장 ERC0·421net 연결 불변을 재확인했다. 이 단계는 native PCB/모델/rule/project 바이트를 변경하지 않았으며, [정확한 부품 delta](data/card-aux-schematic-application.json)를 배선 후보에 통합한다. 전체 PCB 배선 완료나 조립 검증 결과와 구분한다.
+
+조립품의 첫 시험은 전류 제한된 외부 전원과 미구성 FPGA로 rail 기동·실제 입력 전류·INPUT_OK/ALL_RAILS_OK/PROGRAM_N을 관찰한다. 이어 부하0→기본 범위, 공급 하강·복귀, USB attach/configured/suspend, 과열 trip/restart를 시험한다. mux실효RON·각 접점/GND 강하·효율·추가전력·리플·C11/U5 상대 offset·AUX dropout 경계가 위 조건을 만족하는지 기록한다. 전환/급격한 전원 차단에서는 비정상 역류·overshoot와 재기동을 확인하고 무중단 동작을 합격 기준으로 요구하지 않는다. 확인하지 않은 항목을 실측 완료로 표시하지 않는다.
+
+```powershell
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/calculate_card_operating_envelope.py --output docs/data/card-input-operating-envelope.json
+& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/calculate_card_thermal.py --output docs/thermal-environment-calculation.json
+```

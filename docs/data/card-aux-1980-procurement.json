@@ -1,0 +1,91 @@
+{
+  "date": "2026-09-06",
+  "status": "CANONICAL_SCH_BOM_APPLIED_PCB_METADATA_PENDING_FINAL_INTEGRATION",
+  "mpn": "RN73R1ETTP1981B25",
+  "manufacturer": "KOA Speer",
+  "ohms": 1980,
+  "tolerance_fraction": 0.001,
+  "tcr_ppm_K": 25,
+  "body_nominal_mm": [
+    1,
+    0.5,
+    0.35
+  ],
+  "height_max_mm": 0.4,
+  "rated_power_W_at_85C": 0.063,
+  "maximum_working_voltage_V": 50,
+  "temperature_C": [
+    -55,
+    155
+  ],
+  "solder_heat_test": {
+    "temperature_C": [
+      255,
+      265
+    ],
+    "seconds": [
+      9,
+      11
+    ],
+    "delta_limit_percent": 0.05,
+    "additional_ohms": 0.05,
+    "equivalent_fraction_at_1980ohms": 0.0005252525252525252,
+    "manufacturer_footnote": "Depends on resistance value; confirm exact qualification before a production/lifetime guarantee"
+  },
+  "supplier": "DigiKey",
+  "public_stock_units": 6704,
+  "minimum_order": 1,
+  "usd_tiers": [
+    [
+      1,
+      0.13
+    ],
+    [
+      10,
+      0.108
+    ],
+    [
+      50,
+      0.0944
+    ],
+    [
+      100,
+      0.0891
+    ],
+    [
+      500,
+      0.07836
+    ]
+  ],
+  "source_crawl_label": "today",
+  "source_url": "https://www.digikey.com/es/products/detail/koa-speer-electronics-inc/RN73R1ETTP1981B25/10001965",
+  "manufacturer_url": "https://www.koaspeer.com/pdfs/RN73R.pdf",
+  "prospective_pair": {
+    "top_mpn": "RNCF0402TKY10K0",
+    "top_ohms": 10000,
+    "bottom_ohms": 1980,
+    "ratio": 5.05050505050505
+  },
+  "cad_bom_modified": {
+    "canonical_generator": true,
+    "schematics": true,
+    "BOM": true,
+    "PCB": false
+  },
+  "adoption": {
+    "references": [
+      "R107",
+      "R113"
+    ],
+    "top_references": [
+      "R106",
+      "R112"
+    ],
+    "top_mpn": "RNCF0402TKY10K0",
+    "top_ohms": 10000,
+    "bottom_ohms": 1980,
+    "application_record": "card-aux-final-selection.json",
+    "pin_net_partition_unchanged": true,
+    "ERC_violations": 0
+  }
+}

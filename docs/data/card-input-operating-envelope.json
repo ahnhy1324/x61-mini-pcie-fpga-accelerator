@@ -1,0 +1,310 @@
+{
+  "status": "HISTORICAL_SIX_LAYER_GENERIC_INPUT_THRESHOLD_COMPARISON",
+  "network_basis": {
+    "source_pcb_sha256": "2c6270d03ae7550dba685ab7d08698d7fbec938b258c296622ba0b065d90ea8b",
+    "equivalent_tracked_LF_pcb_sha256": "07e22d1cd13c505aa7f82d4e8cad636b3b75cabf5ee267780181685ee2b2d22b",
+    "source_copper_layer_count": 6,
+    "current_eight_layer_geometry_recomputed": false,
+    "input_threshold_basis": "Historical R114/R115 generic independent0.25% error, not current selected65K+manufacturer solder",
+    "current_input_report": "docs/data/card-input-eight-review.json",
+    "scope": "Historical six-layer input network with current canonical voltage/load values. Positive margins here do not qualify the final eight-layer SOURCE/VIN copper.",
+    "reproduction": "scripts/card_input_margin_20260906/reproduce.py",
+    "geometry_model": "reduced centreline network, shared via segments, physically deduplicated SELECTED copper"
+  },
+  "calculation_source_sha256": {
+    "card_power_design.py": "c7364e6433063e908ed1de5d8dd4e44b311b3e000f29e676d04876d8a73c39ed",
+    "calculate_card_operating_envelope.py": "44a6c2f9025f410e30ee2468e6ec70499b1b9322e74def8248a69d6385454e87"
+  },
+  "applied_values": {
+    "U33": "TPS2117DRLR",
+    "R114": "57.6k 0.1% 25ppm",
+    "R114_MPN": "RT0402BRD0757K6L",
+    "R115_calculation_only": "Historical generic10k0.1%25ppm; current Stackpole not modeled here"
+  },
+  "calculated_design_envelope": {
+    "CORE_total_A": 0.3,
+    "CORE_analog_branches_A": 0.19,
+    "CORE_fabric_arithmetic_remainder_A": 0.10999999999999999,
+    "IO_A": 0.1,
+    "AUX_total_A": 0.12,
+    "main_input_continuous_allocation_A": 0.7,
+    "FPGA_junction_C": [
+      0,
+      85
+    ],
+    "project_junction_target_C": 75,
+    "mux_local_temperature_C": [
+      0,
+      85
+    ],
+    "each_slot_contact_resistance_assumed_Ohm": 0.05,
+    "effective_buck_efficiency_required_min": 0.75,
+    "overhead_power_required_max_W": 0.15,
+    "mux_effective_Ron_required_max_Ohm": 0.05,
+    "U2_DBV_Ron_datasheet_max_Ohm": 0.135,
+    "source_voltage_min_V": 3.003,
+    "common_GND_ripple_other_drop_budget_V": 0.04,
+    "relative_C11_to_U5_GND_other_budget_V": 0.005,
+    "effective_network_multiplier_bound": 1.25,
+    "AUX_divider_extra_current_bound_A": 0.0005,
+    "AUX_regulator_feedback_current_bound_A": 0.00016,
+    "AUX_divider_power_included_in_overhead": true,
+    "FPGA_workload_current_not_hardware_limited": true
+  },
+  "steady_state": {
+    "CORE_total_output_A": 0.3,
+    "IO_output_A": 0.1,
+    "AUX_total_output_A": 0.12,
+    "regulator_maximum_dc_V": {
+      "CORE": 1.1450820641537607,
+      "IO": 1.8713688285919017,
+      "AUX": 2.6114317121048116
+    },
+    "input_current_by_target_A": {
+      "U3.6": 0.17511906966888946,
+      "U4.6": 0.10149564992683126,
+      "U5.6": 0.1610356807535372,
+      "C11.1": 0.013249882843547188
+    },
+    "input_current_A": 0.45090028319280506,
+    "VIN_by_target_V": {
+      "U3.6": 2.8296908303501422,
+      "U4.6": 2.827863499757524,
+      "U5.6": 2.827504263689514,
+      "C11.1": 2.830213703984774
+    },
+    "hold_margin_mV": 86.06574308251868,
+    "loaded_release_margin_mV": 18.177021278007466,
+    "input_allocation_remaining_A": 0.2490997168071949,
+    "input_power_before_upstream_loss_W": 1.2753777434105276,
+    "maximum_dc_rail_output_power_W": 0.8440333075578957,
+    "C11_minus_U5_V": 0.0027094402952601015,
+    "combined_transfer_ohm": [
+      [
+        0.2989732657966095,
+        0.2940974976016468,
+        0.29298993612354435,
+        0.29598744800063387
+      ],
+      [
+        0.2940974976016468,
+        0.32076082953911295,
+        0.2929899361235456,
+        0.2940974976016468
+      ],
+      [
+        0.29298993612354435,
+        0.29298993612354557,
+        0.3140193820444661,
+        0.29298993612354435
+      ],
+      [
+        0.29598744800063387,
+        0.2940974976016468,
+        0.29298993612354435,
+        0.29598744800063387
+      ]
+    ],
+    "solver_residual_V": 7.549516567451064e-15,
+    "iterations": 10
+  },
+  "thresholds": {
+    "nominal_fall": 2.704,
+    "minimum_fall": 2.664140040897756,
+    "maximum_fall": 2.7441479609022554,
+    "maximum_release": 2.8120366827067667
+  },
+  "AUX_pre_dropout_screen": {
+    "assumed_HS_FET_Ron_Ohm": 0.1,
+    "L3_85C_DCR_screen_Ohm": 0.050218,
+    "AUX_current_including_divider_bound_A": 0.12065999999999999,
+    "required_U5_VIN_V": 2.637557015984812,
+    "C11_to_U5_drop_bound_at_total_input_0p7A_V": 0.014720612144645238,
+    "remaining_margin_after_local_5mV_V": 0.00686241276829902,
+    "steady_state_U5_margin_V": 0.18994724770470217,
+    "comparison_if_arbitrary_fixed_200mV_drop_were_required_V": 0.008072551584702381,
+    "TI_dropout_equation": "VIN_min = VOUT + IOUT*(R_HS + R_L); no fixed 200mV maximum specified",
+    "TI_does_not_specify_HS_FET_maximum_Ron": true
+  },
+  "comparison_same_engineering_bounds": {
+    "obsolete_CORE0p90A": {
+      "CORE_total_output_A": 0.9,
+      "IO_output_A": 0.1,
+      "AUX_total_output_A": 0.12,
+      "regulator_maximum_dc_V": {
+        "CORE": 1.1450820641537607,
+        "IO": 1.8713688285919017,
+        "AUX": 2.6114317121048116
+      },
+      "input_current_by_target_A": {
+        "U3.6": 0.5182022516482478,
+        "U4.6": 0.1053743626076688,
+        "U5.6": 0.16716850636670885,
+        "C11.1": 0.013758553335831727
+      },
+      "input_current_A": 0.8045036739584573,
+      "VIN_by_target_V": {
+        "U3.6": 2.724029995035021,
+        "U4.6": 2.7237730004676246,
+        "U5.6": 2.723773058891476,
+        "C11.1": 2.7255772525399062
+      },
+      "hold_margin_mV": -18.570708362349198,
+      "loaded_release_margin_mV": -86.45943016686041,
+      "input_allocation_remaining_A": -0.10450367395845739,
+      "input_power_before_upstream_loss_W": 2.1914433947335366,
+      "maximum_dc_rail_output_power_W": 1.5310825460501523,
+      "C11_minus_U5_V": 0.0018041936484300969,
+      "combined_transfer_ohm": [
+        [
+          0.2989732657966095,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ],
+        [
+          0.2940974976016468,
+          0.32076082953911295,
+          0.2929899361235456,
+          0.2940974976016468
+        ],
+        [
+          0.29298993612354435,
+          0.29298993612354557,
+          0.3140193820444661,
+          0.29298993612354435
+        ],
+        [
+          0.29598744800063387,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ]
+      ],
+      "solver_residual_V": 4.1744385725905886e-14,
+      "iterations": 12
+    },
+    "CORE0p40A": {
+      "CORE_total_output_A": 0.4,
+      "IO_output_A": 0.1,
+      "AUX_total_output_A": 0.12,
+      "regulator_maximum_dc_V": {
+        "CORE": 1.1450820641537607,
+        "IO": 1.8713688285919017,
+        "AUX": 2.6114317121048116
+      },
+      "input_current_by_target_A": {
+        "U3.6": 0.23046148883989548,
+        "U4.6": 0.1021012932178861,
+        "U5.6": 0.16199338686282336,
+        "C11.1": 0.013329301039196597
+      },
+      "input_current_A": 0.5078854699598015,
+      "VIN_by_target_V": {
+        "U3.6": 2.8126627033363434,
+        "U4.6": 2.811089211179297,
+        "U5.6": 2.8107880374298504,
+        "C11.1": 2.8133508193510086
+      },
+      "hold_margin_mV": 69.20285844875318,
+      "loaded_release_margin_mV": 1.3141366442419589,
+      "input_allocation_remaining_A": 0.1921145300401984,
+      "input_power_before_upstream_loss_W": 1.4280553519643624,
+      "maximum_dc_rail_output_power_W": 0.9585415139732718,
+      "C11_minus_U5_V": 0.0025627819211582192,
+      "combined_transfer_ohm": [
+        [
+          0.2989732657966095,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ],
+        [
+          0.2940974976016468,
+          0.32076082953911295,
+          0.2929899361235456,
+          0.2940974976016468
+        ],
+        [
+          0.29298993612354435,
+          0.29298993612354557,
+          0.3140193820444661,
+          0.29298993612354435
+        ],
+        [
+          0.29598744800063387,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ]
+      ],
+      "solver_residual_V": 2.7533531010703882e-14,
+      "iterations": 10
+    },
+    "adopted_CORE0p30A": {
+      "CORE_total_output_A": 0.3,
+      "IO_output_A": 0.1,
+      "AUX_total_output_A": 0.12,
+      "regulator_maximum_dc_V": {
+        "CORE": 1.1450820641537607,
+        "IO": 1.8713688285919017,
+        "AUX": 2.6114317121048116
+      },
+      "input_current_by_target_A": {
+        "U3.6": 0.17511906966888946,
+        "U4.6": 0.10149564992683126,
+        "U5.6": 0.1610356807535372,
+        "C11.1": 0.013249882843547188
+      },
+      "input_current_A": 0.45090028319280506,
+      "VIN_by_target_V": {
+        "U3.6": 2.8296908303501422,
+        "U4.6": 2.827863499757524,
+        "U5.6": 2.827504263689514,
+        "C11.1": 2.830213703984774
+      },
+      "hold_margin_mV": 86.06574308251868,
+      "loaded_release_margin_mV": 18.177021278007466,
+      "input_allocation_remaining_A": 0.2490997168071949,
+      "input_power_before_upstream_loss_W": 1.2753777434105276,
+      "maximum_dc_rail_output_power_W": 0.8440333075578957,
+      "C11_minus_U5_V": 0.0027094402952601015,
+      "combined_transfer_ohm": [
+        [
+          0.2989732657966095,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ],
+        [
+          0.2940974976016468,
+          0.32076082953911295,
+          0.2929899361235456,
+          0.2940974976016468
+        ],
+        [
+          0.29298993612354435,
+          0.29298993612354557,
+          0.3140193820444661,
+          0.29298993612354435
+        ],
+        [
+          0.29598744800063387,
+          0.2940974976016468,
+          0.29298993612354435,
+          0.29598744800063387
+        ]
+      ],
+      "solver_residual_V": 7.549516567451064e-15,
+      "iterations": 10
+    }
+  },
+  "limitations": [
+    "The selected load envelope is a calculated design condition, not completed qualification or a guarantee about arbitrary FPGA software.",
+    "50mOhm contacts, 75% efficiency, 50mOhm mux, 40mV common loss, 5mV local offset, 150mW overhead and1.25 network multiplier are declared engineering bounds.",
+    "SLOT+SELECTED+VIN physical copper is from the frozen2c627/07e22d reduced network; new copper may not invalidate these resistance bounds.",
+    "TPS2117 published RON max37mOhm is tested at1.6V/200mA/-40..85C, not a direct700mA bound.50mOhm is a design acceptance ceiling.",
+    "The mux is break-before-make. Seamless powered host switching/hot insertion is not an operating requirement. Input power must be stable before sequencing.",
+    "Output Kelvin supervisors, input supervisor, TMP302 inhibit and TPS2553 fault limiting remain hardware protection; DC calculations do not bound abrupt shorts or every transient."
+  ]
+}

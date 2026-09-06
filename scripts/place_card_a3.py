@@ -125,6 +125,7 @@ def arrange(board, parts):
         if ref=='R1':f.SetOrientationDegrees(180)
         if ref=='R2':f.SetOrientationDegrees(90)
         if ref=='R122':f.SetOrientationDegrees(0)
+        if ref=='D2':f.SetOrientationDegrees(180)
         if ref in ['D4','Y1']:f.SetOrientationDegrees(90)
         if ref in ['U11','R44','R45','C108']:f.SetOrientationDegrees(270)
         if ref=='C107':f.SetOrientationDegrees(180)

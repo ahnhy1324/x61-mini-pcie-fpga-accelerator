@@ -241,7 +241,7 @@ for ref,p in parts.items():
         name=netmap.get((ref,pad.GetNumber()))
         if name:pad.SetNet(nets[name])
         else:assert pad.GetNumber() not in p['pins'] or p['pins'][pad.GetNumber()] is None,(ref,pad.GetNumber())
-    f.Value().SetVisible(False);f.Reference().SetVisible(True);f.Reference().SetTextSize(pos(0.8,0.8));f.Reference().SetTextThickness(pcb.FromMM(0.1));f.Reference().SetPosition(pos(*( {'JM1':(99,132),'JC1':(201,137),'JP2':(182,75)}.get(ref,(x,y-3)) )))
+    f.Value().SetVisible(False);f.Reference().SetVisible(True);f.Reference().SetTextSize(pos(0.8,0.8));f.Reference().SetTextThickness(pcb.FromMM(0.1));f.Reference().SetPosition(pos(*( {'JM1':(99,132),'JC1':(201,137),'JP1':(108,75),'JP2':(182,75)}.get(ref,(x,y-3)) )))
 for a,z in [((60,60),(210,60)),((210,60),(210,168)),((210,168),(60,168)),((60,168),(60,60))]:
     line=pcb.PCB_SHAPE(b);line.SetShape(pcb.SHAPE_T_SEGMENT);line.SetStart(pos(*a));line.SetEnd(pos(*z));line.SetLayer(pcb.Edge_Cuts);line.SetWidth(pcb.FromMM(.05));b.Add(line)
 # Independent grounded planes; no lane fanout or raw probe stubs.
@@ -249,7 +249,7 @@ for layer in [pcb.In1_Cu,pcb.In2_Cu]:
     zone=pcb.ZONE(b);zone.SetLayer(layer);zone.SetNet(nets['GND']);zone.SetLocalClearance(pcb.FromMM(.25));zone.SetMinThickness(pcb.FromMM(.15));outline=zone.Outline();outline.NewOutline()
     for x,y in [(60.5,60.5),(209.5,60.5),(209.5,167.5),(60.5,167.5)]:outline.Append(pcb.FromMM(x),pcb.FromMM(y))
     b.Add(zone)
-for label,x,y,size in [('PCIe INTERFACE BENCH B0',130,64,1.5),('LINUX HOST REQUIRED / ONE DUT AT A TIME',130,67,1),('MINI PCIe',82,126,1),('PCIe x16 SOCKET / x1 ELECTRICAL',155,129,1),('PI5 HOST -> MINI',82,160,1),('PI5 HOST -> CEM',174,160,1),('POWER OFF BEFORE CABLE / CARD CHANGE',135,164,1),('REGULATED / CURRENT LIMITED DC ONLY',155,71,1),('GND 3V3 1V5',120,82.5,1),('GND 3V3 12V AUX',168,81,1)]:
+for label,x,y,size in [('PCIe INTERFACE BENCH B0',130,64,1.5),('LINUX HOST REQUIRED / ONE DUT AT A TIME',130,67,1),('MINI PCIe',82,126,1),('PCIe x16 SOCKET / x1 ELECTRICAL',155,129,1),('PI5 HOST -> MINI',82,160,1),('PI5 HOST -> CEM',174,160,1),('POWER OFF BEFORE CABLE / CARD CHANGE',135,164,1),('REGULATED / CURRENT LIMITED DC ONLY',179,65,1),('GND 3V3 1V5',120,82.5,1),('GND 3V3 12V AUX',168,81,1)]:
     t=pcb.PCB_TEXT(b);t.SetText(label);t.SetPosition(pos(x,y));t.SetTextSize(pos(size,size));t.SetTextThickness(pcb.FromMM(.15));t.SetLayer(pcb.F_SilkS);b.Add(t)
 for i,p in enumerate(x for x in parts.values() if x['ref'].startswith('TP')):
     t=pcb.PCB_TEXT(b);t.SetText(p['ref']+' '+p['value']);t.SetPosition(pos(85+(i//10)*75,90+(i%10)*4));t.SetTextSize(pos(1,1));t.SetTextThickness(pcb.FromMM(.15));t.SetLayer(pcb.B_SilkS);t.SetMirrored(True);b.Add(t)

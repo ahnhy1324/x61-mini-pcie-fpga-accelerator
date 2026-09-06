@@ -16,6 +16,7 @@ import pcbnew as p
 ROOT = next(q for q in Path(__file__).resolve().parents if (q / 'scripts/route_card_a3.py').exists())
 sys.path.insert(0, str(ROOT / 'scripts'))
 from route_card_a3 import track_key, pad_keys, save, count
+from card_stack_profiles import card_profile
 
 POSITION_TOLERANCE_NM = 200
 ANGLE_TOLERANCE_DEG = .000001
@@ -95,7 +96,7 @@ def validate_receipt(source, session, router_input):
     This is an integrity/provenance record, not a cryptographic signature or
     electrical acceptance. Old diagnostic SES files without receipts fail.
     """
-    from run_local_router import JAR, JAR_SHA, JAVA
+    from run_local_router import JAR, JAR_SHA, JAVA, dsn_layer_order
     source, session, router_input = map(lambda x: Path(x).resolve(), (source, session, router_input))
     receipt_path = Path(str(session) + '.receipt.json')
     assert receipt_path.is_file(), 'Router receipt missing: legacy diagnostic SES cannot enter the regular import pipeline'
@@ -121,6 +122,13 @@ def validate_receipt(source, session, router_input):
     unchanged(invocation, invocation_path, invocation['sha256'], 'Invocation')
     argv = json.loads(invocation_path.read_text(encoding='utf-8'))
     assert isinstance(argv, list) and argv and Path(argv[0]).resolve() == JAVA.resolve(), 'Unexpected invocation executable'
+    physical_layers=dsn_layer_order(dsn)
+    assert physical_layers==metadata['dsn_layer_order'],'DSN physical layer order differs from routing manifest'
+    layer_flags=[a for a in argv if a.startswith('--router.layers.routable=')]
+    assert len(layer_flags)==1
+    booleans=layer_flags[0].split('=',1)[1].split(',')
+    assert len(booleans)==len(physical_layers) and all(q in ('true','false') for q in booleans)
+    assert [q=='true' for q in booleans]==metadata['router_layers_routable'],'Router allowed layers differ from manifest'
     for flag, expected in (('-de', dsn), ('-do', session), ('-jar', JAR.resolve())):
         assert argv.count(flag) == 1, f'Invocation requires exactly one {flag}'
         assert Path(argv[argv.index(flag)+1]).resolve() == expected, f'Invocation {flag} does not match receipt'
@@ -175,12 +183,15 @@ def merge_geometry_only(source, session):
         if t.Type() == p.PCB_VIA_T:
             v = p.Cast_to_PCB_VIA(t)
             assert v.GetViaType() == p.VIATYPE_THROUGH and v.TopLayer() == p.F_Cu and v.BottomLayer() == p.B_Cu, 'Unreviewed via layer span/type'
-            assert v.GetWidth(p.F_Cu) == p.FromMM(.4) and v.GetDrillValue() == p.FromMM(.2), 'Unreviewed router via dimensions'
+            allowed_vias={(p.FromMM(.4),p.FromMM(.2))}
+            if output.GetCopperLayerCount()==8:allowed_vias.add((p.FromMM(.35),p.FromMM(.15)))
+            assert (v.GetWidth(p.F_Cu),v.GetDrillValue()) in allowed_vias, 'Unreviewed router via dimensions'
             new = p.PCB_VIA(output)
             new.SetPosition(v.GetPosition());new.SetWidth(v.GetWidth(p.F_Cu));new.SetDrill(v.GetDrillValue())
             new.SetViaType(v.GetViaType());new.SetLayerPair(v.TopLayer(), v.BottomLayer())
         else:
-            assert t.GetLayer() in (p.F_Cu,p.B_Cu,p.In2_Cu,p.In3_Cu), 'Router put a new track on a GND reference layer'
+            profile=card_profile(output)
+            assert t.GetLayer() in profile.ids(output,profile.routing), 'Router put a new track on a GND reference layer'
             new = p.PCB_TRACK(output)
             new.SetStart(t.GetStart());new.SetEnd(t.GetEnd());new.SetLayer(t.GetLayer());new.SetWidth(t.GetWidth())
         new.SetNet(net);new.SetLocked(t.IsLocked());output.Add(new)
@@ -206,6 +217,10 @@ def merge_geometry_only(source, session):
 def merge_session(source, session, router_input):
     receipt = validate_receipt(source, session, router_input)
     board, report = merge_geometry_only(source, session)
+    metadata=json.loads(Path(router_input).read_text(encoding='utf8'))
+    if 'allowed_new_nets' in metadata:
+        allowed=set(metadata['allowed_new_nets'])
+        assert all(row['net'] in allowed for row in report['added_objects']), 'Router modified a protected net'
     assert report['source_sha256'] == receipt['start_candidate_sha256'] and report['session_sha256'] == receipt['ses_sha256']
     assert receipt == validate_receipt(source, session, router_input), 'Run artifacts changed during import'
     report.update({'status': 'RECEIPT_CHECKED_IMPORT_CANDIDATE_NOT_RELEASED', 'run_receipt': receipt})

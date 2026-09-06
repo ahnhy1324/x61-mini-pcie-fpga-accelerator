@@ -1,0 +1,507 @@
+{
+  "status": "INPUT_ONLY_SNAPSHOT_NOT_FULL_BOARD_OR_TRANSIENT_ACCEPTANCE",
+  "source_sha256": "e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86",
+  "parts": {
+    "R114": {
+      "value": "57.6k 0.1% 25ppm",
+      "footprint": "R_0402_1005Metric",
+      "fields": {
+        "Reference": "R114",
+        "Value": "57.6k 0.1% 25ppm",
+        "Datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L",
+        "Description": "",
+        "Manufacturer": "YAGEO",
+        "MPN": "RT0402BRD0757K6L",
+        "HeightMax_mm": "0.35"
+      }
+    },
+    "R115": {
+      "value": "10k 0.1% 25ppm",
+      "footprint": "R_0402_1005Metric",
+      "fields": {
+        "Reference": "R115",
+        "Value": "10k 0.1% 25ppm",
+        "Datasheet": "",
+        "Description": ""
+      }
+    },
+    "U2": {
+      "value": "TPS2553DBVR",
+      "footprint": "SOT-23-6",
+      "fields": {
+        "Reference": "U2",
+        "Value": "TPS2553DBVR",
+        "Datasheet": "",
+        "Description": ""
+      }
+    },
+    "U33": {
+      "value": "TPS2117DRLR",
+      "footprint": "SOT-583-8",
+      "fields": {
+        "Reference": "U33",
+        "Value": "TPS2117DRLR",
+        "Datasheet": "https://www.ti.com/lit/ds/symlink/tps2117.pdf",
+        "Description": "",
+        "Manufacturer": "Texas Instruments",
+        "MPN": "TPS2117DRLR",
+        "HeightMax_mm": "0.6"
+      }
+    }
+  },
+  "regulator_limit_scope": "CORE/IO maximum DC uses adopted initial+65K conventions; AUX includes its five adopted exact parts and official solder. The separate recommended-operating-ceiling case bounds input demand only conditional on all three outputs meeting their operating maxima; it does not prove every regulator resistor after solder.",
+  "conditions": {
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_factor": 0.95,
+    "source_V": 3.003,
+    "separate_GND_ripple_other_V": 0.04,
+    "contact_per_pin_ohm": 0.05,
+    "switch_ohm": {
+      "TPS2117_engineering_ceiling": 0.05,
+      "TPS2553DBV_datasheet_max": 0.135
+    },
+    "efficiency_floor": 0.75,
+    "overhead_W": 0.15,
+    "load_A": {
+      "CORE_total": 0.3,
+      "IO": 0.1,
+      "AUX_total": 0.12
+    },
+    "actual_stack_z_mm": {
+      "F.Cu": 0.0175,
+      "In1.Cu": 0.15190000000000003,
+      "In2.Cu": 0.28690000000000004,
+      "In3.Cu": 0.4419,
+      "In4.Cu": 0.5769,
+      "In5.Cu": 0.7319,
+      "In6.Cu": 0.8669,
+      "B.Cu": 1.0013
+    }
+  },
+  "source_models_ohm": {
+    "ideal": 0.03788599745477484,
+    "explicit_centerline_reduced": 0.054476385718101844
+  },
+  "VIN_transfer_ohm": [
+    [
+      0.05348418571230477,
+      0.05081097962553364,
+      0.05185638458559908,
+      0.052702419821918714
+    ],
+    [
+      0.05081097962553366,
+      0.052438780752237714,
+      0.05081097962553429,
+      0.05081097962553366
+    ],
+    [
+      0.05185638458559907,
+      0.0508109796255343,
+      0.05622191844073272,
+      0.05185638458559907
+    ],
+    [
+      0.052702419821918714,
+      0.05081097962553364,
+      0.05185638458559909,
+      0.052702419821918714
+    ]
+  ],
+  "threshold_recipes": {
+    "current_unselected_R115_initial_TCR65K_only": {
+      "nominal_fall": 2.704,
+      "minimum_fall": 2.663572532180526,
+      "maximum_fall": 2.7447328939240507,
+      "maximum_release": 2.8126360898132594,
+      "top_relative_error": 0.002625,
+      "bottom_relative_error": 0.002625,
+      "minimum_fall_U5_dropout_margin_mV": 17.959642497120676,
+      "minimum_fall_U5_margin_after_sense_wire_10uV_mV": 17.949642497120678
+    },
+    "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+      "nominal_fall": 2.704,
+      "minimum_fall": 2.6409744923861562,
+      "maximum_fall": 2.7682649518456457,
+      "maximum_release": 2.83675044616732,
+      "top_relative_error": 0.007625868055555555,
+      "bottom_relative_error": 0.00763,
+      "minimum_fall_U5_dropout_margin_mV": -4.6383972972492415,
+      "minimum_fall_U5_margin_after_sense_wire_10uV_mV": -4.648397297249241
+    },
+    "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+      "nominal_fall": 2.704,
+      "minimum_fall": 2.6560228554510514,
+      "maximum_fall": 2.7524076161372713,
+      "maximum_release": 2.820500602149332,
+      "top_relative_error": 0.007625868055555555,
+      "bottom_relative_error": 0.000925,
+      "minimum_fall_U5_dropout_margin_mV": 10.409965767645968,
+      "minimum_fall_U5_margin_after_sense_wire_10uV_mV": 10.399965767645968
+    }
+  },
+  "scenarios": {
+    "canonical_output_DC_max": {
+      "rail_voltages_V": {
+        "CORE": 1.1450820641537607,
+        "IO": 1.8713688285919017,
+        "AUX": 2.6114317121048116
+      },
+      "target_powers_W": [
+        0.49553282566150425,
+        0.28701584381225353,
+        0.4553290739367698,
+        0.0375
+      ],
+      "networks": {
+        "ideal_pad_annulus_source_and_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2763701831670796,
+              0.2736969770803085,
+              0.27474238204037393,
+              0.2755884172766936
+            ],
+            [
+              0.2736969770803085,
+              0.27532477820701257,
+              0.27369697708030916,
+              0.2736969770803085
+            ],
+            [
+              0.27474238204037393,
+              0.27369697708030916,
+              0.27910791589550754,
+              0.27474238204037393
+            ],
+            [
+              0.2755884172766936,
+              0.2736969770803085,
+              0.27474238204037393,
+              0.2755884172766936
+            ]
+          ],
+          "currents_A": [
+            0.17452008890007562,
+            0.10106556662102469,
+            0.16038373175571533,
+            0.01320636806547649
+          ],
+          "total_A": 0.44917575534229215,
+          "VIN_V": {
+            "U3.6": 2.839402780417043,
+            "U4.6": 2.8398974389418363,
+            "U5.6": 2.8389978768563227,
+            "C11.1": 2.8395392142697324
+          },
+          "solver_residual_V": 3.1086244689504383e-15,
+          "iterations": 10,
+          "U5_steady_dropout_headroom_mV": 201.4408608715108,
+          "input_allocation_remaining_A": 0.2508242446577078,
+          "margin_by_recipe": {
+            "current_unselected_R115_initial_TCR65K_only": {
+              "loaded_release_mV": 26.903124456473027,
+              "hold_mV": 94.80632034568171,
+              "loaded_release_after_sense_wire_10uV_mV": 26.89312445647303
+            },
+            "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+              "loaded_release_mV": 2.7887681024125754,
+              "hold_mV": 71.27426242408674,
+              "loaded_release_after_sense_wire_10uV_mV": 2.778768102412575
+            },
+            "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+              "loaded_release_mV": 19.038612120400256,
+              "hold_mV": 87.13159813246119,
+              "loaded_release_after_sense_wire_10uV_mV": 19.028612120400258
+            }
+          }
+        },
+        "reduced_SOURCE_plus_ideal_contact_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2929605714304066,
+              0.2902873653436355,
+              0.2913327703037009,
+              0.29217880554002057
+            ],
+            [
+              0.29028736534363553,
+              0.29191516647033955,
+              0.29028736534363614,
+              0.29028736534363553
+            ],
+            [
+              0.2913327703037009,
+              0.29028736534363614,
+              0.2956983041588346,
+              0.2913327703037009
+            ],
+            [
+              0.29217880554002057,
+              0.2902873653436355,
+              0.29133277030370097,
+              0.29217880554002057
+            ]
+          ],
+          "currents_A": [
+            0.1750016685443839,
+            0.10134435453980062,
+            0.16082642960978347,
+            0.013242806875372656
+          ],
+          "total_A": 0.45041525956934064,
+          "VIN_V": {
+            "U3.6": 2.8315891487390434,
+            "U4.6": 2.832085172534547,
+            "U5.6": 2.8311831273102577,
+            "C11.1": 2.831725959074272
+          },
+          "solver_residual_V": 5.773159728050814e-15,
+          "iterations": 10,
+          "U5_steady_dropout_headroom_mV": 193.62611132544583,
+          "input_allocation_remaining_A": 0.2495847404306593,
+          "margin_by_recipe": {
+            "current_unselected_R115_initial_TCR65K_only": {
+              "loaded_release_mV": 19.089869261012637,
+              "hold_mV": 86.99306515022131,
+              "loaded_release_after_sense_wire_10uV_mV": 19.07986926101264
+            },
+            "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+              "loaded_release_mV": -5.024487093047814,
+              "hold_mV": 63.46100722862636,
+              "loaded_release_after_sense_wire_10uV_mV": -5.034487093047813
+            },
+            "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+              "loaded_release_mV": 11.225356924939867,
+              "hold_mV": 79.31834293700079,
+              "loaded_release_after_sense_wire_10uV_mV": 11.215356924939867
+            }
+          }
+        }
+      }
+    },
+    "recommended_operating_ceiling_sensitivity": {
+      "rail_voltages_V": {
+        "CORE": 1.155,
+        "IO": 1.89,
+        "AUX": 2.625
+      },
+      "target_powers_W": [
+        0.49949999999999994,
+        0.2895,
+        0.45749999999999996,
+        0.0375
+      ],
+      "networks": {
+        "ideal_pad_annulus_source_and_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2763701831670796,
+              0.2736969770803085,
+              0.27474238204037393,
+              0.2755884172766936
+            ],
+            [
+              0.2736969770803085,
+              0.27532477820701257,
+              0.27369697708030916,
+              0.2736969770803085
+            ],
+            [
+              0.27474238204037393,
+              0.27369697708030916,
+              0.27910791589550754,
+              0.27474238204037393
+            ],
+            [
+              0.2755884172766936,
+              0.2736969770803085,
+              0.27474238204037393,
+              0.2755884172766936
+            ]
+          ],
+          "currents_A": [
+            0.17597143730203801,
+            0.10197156423629891,
+            0.16119810190135114,
+            0.013210428626972354
+          ],
+          "total_A": 0.45235153206666046,
+          "VIN_V": {
+            "U3.6": 2.8385288411474208,
+            "U4.6": 2.839026763668556,
+            "U5.6": 2.8381227483682006,
+            "C11.1": 2.838666409614786
+          },
+          "solver_residual_V": 3.1086244689504383e-15,
+          "iterations": 10,
+          "U5_steady_dropout_headroom_mV": 200.5657323833887,
+          "input_allocation_remaining_A": 0.2476484679333395,
+          "margin_by_recipe": {
+            "current_unselected_R115_initial_TCR65K_only": {
+              "loaded_release_mV": 26.03031980152659,
+              "hold_mV": 93.93351569073528,
+              "loaded_release_after_sense_wire_10uV_mV": 26.020319801526593
+            },
+            "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+              "loaded_release_mV": 1.9159634474661402,
+              "hold_mV": 70.40145776914031,
+              "loaded_release_after_sense_wire_10uV_mV": 1.9059634474661402
+            },
+            "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+              "loaded_release_mV": 18.16580746545382,
+              "hold_mV": 86.25879347751476,
+              "loaded_release_after_sense_wire_10uV_mV": 18.155807465453822
+            }
+          }
+        },
+        "reduced_SOURCE_plus_ideal_contact_VIN": {
+          "combined_transfer_ohm": [
+            [
+              0.2929605714304066,
+              0.2902873653436355,
+              0.2913327703037009,
+              0.29217880554002057
+            ],
+            [
+              0.29028736534363553,
+              0.29191516647033955,
+              0.29028736534363614,
+              0.29028736534363553
+            ],
+            [
+              0.2913327703037009,
+              0.29028736534363614,
+              0.2956983041588346,
+              0.2913327703037009
+            ],
+            [
+              0.29217880554002057,
+              0.2902873653436355,
+              0.29133277030370097,
+              0.29217880554002057
+            ]
+          ],
+          "currents_A": [
+            0.17646079185370392,
+            0.10225503450539963,
+            0.16164650250545853,
+            0.013247161600705817
+          ],
+          "total_A": 0.4536094904652679,
+          "VIN_V": {
+            "U3.6": 2.830657137785679,
+            "U4.6": 2.8311564452575952,
+            "U5.6": 2.8302499151477214,
+            "C11.1": 2.8307950888137405
+          },
+          "solver_residual_V": 6.217248937900877e-15,
+          "iterations": 10,
+          "U5_steady_dropout_headroom_mV": 192.69289916290955,
+          "input_allocation_remaining_A": 0.24639050953473207,
+          "margin_by_recipe": {
+            "current_unselected_R115_initial_TCR65K_only": {
+              "loaded_release_mV": 18.158999000481124,
+              "hold_mV": 86.0621948896898,
+              "loaded_release_after_sense_wire_10uV_mV": 18.148999000481126
+            },
+            "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+              "loaded_release_mV": -5.955357353579327,
+              "hold_mV": 62.53013696809484,
+              "loaded_release_after_sense_wire_10uV_mV": -5.965357353579327
+            },
+            "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+              "loaded_release_mV": 10.294486664408353,
+              "hold_mV": 78.38747267646929,
+              "loaded_release_after_sense_wire_10uV_mV": 10.284486664408353
+            }
+          }
+        }
+      }
+    }
+  },
+  "overhead_only_steady_state_not_startup_waveform": {
+    "currents_A": [
+      0.012719802012816398,
+      0.012719583471203803,
+      0.01271990583110241,
+      0.012719759110075415
+    ],
+    "total_A": 0.050879050425198025,
+    "VIN_V": {
+      "U3.6": 2.9481590957324038,
+      "U4.6": 2.948209749548578,
+      "U5.6": 2.9481350332253164,
+      "C11.1": 2.94816903963975
+    },
+    "solver_residual_V": 4.440892098500626e-16,
+    "iterations": 6,
+    "U5_steady_dropout_headroom_mV": 310.5780172405046,
+    "input_allocation_remaining_A": 0.6491209495748019,
+    "margin_by_recipe": {
+      "current_unselected_R115_initial_TCR65K_only": {
+        "loaded_release_mV": 135.53294982649078,
+        "hold_mV": 203.43614571569947,
+        "loaded_release_after_sense_wire_10uV_mV": 135.52294982649076
+      },
+      "hypothetical_R115_YAGEO_RT_10k_full_solder_not_selected": {
+        "loaded_release_mV": 111.41859347243033,
+        "hold_mV": 179.9040877941045,
+        "loaded_release_after_sense_wire_10uV_mV": 111.40859347243033
+      },
+      "proposed_R115_Stackpole_R114_unchanged_full_solder": {
+        "loaded_release_mV": 127.668437490418,
+        "hold_mV": 195.76142350247895,
+        "loaded_release_after_sense_wire_10uV_mV": 127.658437490418
+      }
+    }
+  },
+  "AUX_dropout": {
+    "VIN_required_V": 2.637557015984812,
+    "IOUT_including_two_monitor_and_local_feedback_A": 0.12066,
+    "R_HS_assumed_ohm": 0.1,
+    "L3_DCR85C_ohm": 0.050218,
+    "C11_to_U5_bound_at_arbitrary_0p7A_input_V": 0.0030558736985935395,
+    "local_GND_other_V": 0.005
+  },
+  "input_sense_wire_additional_allocation_V": 1e-05,
+  "input_sense_wire_scope": "Actual KELVIN169.441mOhm and SENSE bottom2.692mOhm/comparator16.803mOhm; 50uA top/bottom and25nA comparator gives <10uV source-referred static wire effect. No new GND field solve; separate40mV input and5mV local offset assumptions retained.",
+  "proof_from_062": {
+    "SLOT_3V3": true,
+    "SELECTED_3V3": true,
+    "VIN_PROTECTED": true
+  },
+  "all_input_native_sources_connected": {
+    "SLOT_3V3": [
+      9,
+      9
+    ],
+    "SELECTED_3V3": [
+      9,
+      9
+    ],
+    "VIN_PROTECTED": [
+      30,
+      30
+    ]
+  },
+  "limits": [
+    "R115 has no selected MPN, so its actual official solder bound is unknown; the YAGEO RT lower resistor is a sensitivity, not an existing selected part.",
+    "Strict reduced VIN loses genuine positive-width pad/annulus contacts to U3/U5/C11. This is a model limitation, not physical opens. The hybrid retains the width-aware VIN model with ideal spreading and cannot be called a rigorous full-conductor upper resistance bound.",
+    "Source models have five independent50mOhm contacts once, shared series barrels, and collinear copper deduplication; contact current is not assumed equal.",
+    "No GND plane FEM, load transients, PSM/PWM dynamics, startup ramp or supervisor delay is simulated. Loaded recovery is a sufficient DC robustness target, not mandatory load-present cold-start timing.",
+    "TPS62825A does not specify maximum high-side FET RON;100mOhm is an assembly acceptance/design assumption, not datasheet guaranteed dropout.",
+    "Final PCB may reuse these matrices only after exact connected positive Cu, source/load pads, barrels, stack and process identity proof."
+  ],
+  "source_files_sha256": {
+    "build\\card-input-eight-e887\\analyze_input.py": "39b9780677532fad913e1bc45232a0109e65bd22cb6f9edf8e01eba4610debd2",
+    "build\\card-input-eight-e887\\trace_reduced.py": "e2e9df73a02956275e040861e2fcbf06db47e125f4156fb1a7effde5fbc444d0",
+    "scripts\\card_power_design.py": "3c412df4ff9d1484c0cb3ce0ae8e9800908dd2f9b5c0f60896d1ad21480f06a2",
+    "build\\card-input-eight-e887\\trace-transfers.json": "729a758df0f1972822d5fc8387551a912708e996c077b1d41dd20c61926103f4",
+    "build\\card-input-eight-e887\\input-network.json": "52618d9a03efa97a7752a9ddf7f11f7c3d78e8ef886320c5c947531ca0b90919",
+    "build\\card-input-eight-e887\\input-sense-wires.json": "56fb5f6e8c6181e3a68daaa0e118eab8d5e16213d2ed8c702d52f2a31ba7270e"
+  }
+}

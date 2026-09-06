@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / 'build/routing-deps'))
 from shapely.geometry import Point, LineString
 from route_card_support import Support, xy, name, pad_layer
 from route_card_u1_escape import ViaGeometry
+from card_stack_profiles import card_profile
 
 NET = 'VIN_PROTECTED'
 SUPPLY_PADS = (('U42', '4'), ('U42', '5'), ('U42', '6'), ('C151', '1'))
@@ -136,7 +137,8 @@ def audit(board, report):
     shared = []
     if ic_ground and cap_ground:
         a, z = ic_ground['end_mm'], cap_ground['end_mm']
-        for layer in (p.In1_Cu, p.In4_Cu):
+        profile = card_profile(board)
+        for layer in profile.ids(board, profile.ground):
             plane = m.planes[layer]
             polygons = [plane] if plane.geom_type == 'Polygon' else list(plane.geoms)
             rings = [Point(*q).buffer(.2, quad_segs=24).difference(Point(*q).buffer(.1, quad_segs=24)) for q in (a, z)]

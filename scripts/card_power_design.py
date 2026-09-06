@@ -22,47 +22,129 @@ SOURCES = {
 # recommended junction ceiling is 85 C, and self-heating needs separate margin.
 # worst independent resistor error = 0.1% + 60 K * 25 ppm/K = 0.25%.
 RESISTOR_TOTAL_ERROR = 0.0025
+# CORE/IO use per-position initial/TCR errors below. AUX uses its separately
+# adopted 65K plus manufacturer solder-heat bounds; INPUT does likewise below.
+CORE_IO_TEMPERATURE_DELTA_K = 65
+CORE_IO_REGULATOR_REFS = {'CORE': ('R9', 'R10'), 'IO': ('R6', 'R7')}
+CORE_IO_MONITOR_REFS = {
+    'IO_1V8': ('R100', 'R101'), 'CORE_1V1': ('R102', 'R103'),
+    'SERDES_1V1': ('R104', 'R105'), 'RX_1V1': ('R108', 'R109'),
+    'TX_1V1': ('R110', 'R111'),
+}
+CORE_IO_BOTTOM_REFS = ('R7', 'R10', 'R101', 'R103', 'R105', 'R109', 'R111')
+CORE_IO_RESISTOR_ERRORS = {
+    **{ref: .001 + 65*25e-6 for pair in
+       (*CORE_IO_REGULATOR_REFS.values(), *CORE_IO_MONITOR_REFS.values()) for ref in pair},
+    'R9': .001 + 65*10e-6,
+    **{ref: .0001 + 65*5e-6 for ref in CORE_IO_BOTTOM_REFS},
+}
+AUX_REGULATOR_REFS = {'AUX': ('R11', 'R12')}
+AUX_MONITOR_REFS = {'AUX_2V5': ('R106', 'R107'), 'SERDES_2V5': ('R112', 'R113')}
+AUX_RESISTOR_INITIAL_TCR_ERRORS = {
+    'R11': .001 + 65*25e-6,
+    'R12': .0005 + 65*10e-6,
+    **{ref: .0001 + 65*5e-6 for ref in ('R106', 'R112')},
+    **{ref: .001 + 65*25e-6 for ref in ('R107', 'R113')},
+}
+# Independent qualification-test drift bounds, not a lifetime certification.
+# KOA RN73R table header includes +0.05ohm; Panasonic ERA2V is percent only.
+# Old YAGEO R12's ±(0.5%+0.05ohm) is NOT the adopted Panasonic ±0.1%.
+AUX_RESISTOR_SOLDER_ERRORS = {
+    'R11': .0005 + .05/12900,
+    'R12': .001,
+    **{ref: .0005 for ref in ('R106', 'R112')},
+    **{ref: .0005 + .05/1980 for ref in ('R107', 'R113')},
+}
+AUX_RESISTOR_ERRORS = {ref: error + AUX_RESISTOR_SOLDER_ERRORS[ref]
+                       for ref,error in AUX_RESISTOR_INITIAL_TCR_ERRORS.items()}
+INPUT_MONITOR_REFS = {'VIN_PROTECTED': ('R114', 'R115')}
+INPUT_RESISTOR_INITIAL_TCR_ERRORS = {
+    'R114': .001 + 65*25e-6,
+    'R115': .0001 + 65*5e-6,
+}
+# Actual selected YAGEO RT and Stackpole RNCF solder-heat limits differ.
+# Qualification-test drift is an additive design screen, not lifetime proof.
+INPUT_RESISTOR_SOLDER_ERRORS = {'R114': .005 + .05/57600, 'R115': .0005}
+INPUT_RESISTOR_ERRORS = {ref: error + INPUT_RESISTOR_SOLDER_ERRORS[ref]
+                         for ref,error in INPUT_RESISTOR_INITIAL_TCR_ERRORS.items()}
 RAILS = {
     'IO_1V8': dict(top=33600, minimum=1.710, maximum=1.890, regulator='IO'),
     'CORE_1V1': dict(top=16700, minimum=1.045, maximum=1.155, regulator='CORE'),
     'SERDES_1V1': dict(top=16700, minimum=1.045, maximum=1.155, regulator='CORE', bead_current=0.100),
-    'AUX_2V5': dict(top=50500, minimum=2.375, maximum=2.625, regulator='AUX', bead_current=0.080),
+    'AUX_2V5': dict(top=10000, bottom=1980, minimum=2.375, maximum=2.625, regulator='AUX', bead_current=0.080),
     'RX_1V1': dict(top=16700, minimum=1.045, maximum=1.155, regulator='CORE', bead_current=0.030),
     'TX_1V1': dict(top=16700, minimum=1.045, maximum=1.155, regulator='CORE', bead_current=0.060),
-    'SERDES_2V5': dict(top=50500, minimum=2.375, maximum=2.625, regulator='AUX', bead_current=0.040),
-    'VIN_PROTECTED': dict(top=60400, minimum=2.400, maximum=3.600),
+    'SERDES_2V5': dict(top=10000, bottom=1980, minimum=2.375, maximum=2.625, regulator='AUX', bead_current=0.040),
+    'VIN_PROTECTED': dict(top=57600, minimum=2.400, maximum=3.600),
 }
 REGULATORS = {
     'CORE': dict(top=8870, bottom=10000, ripple_peak=0.004),
     'IO': dict(top=20800, bottom=10000, ripple_peak=0.008),
-    'AUX': dict(top=32800, bottom=10000, ripple_peak=0.008),
+    'AUX': dict(top=12900, bottom=3920, ripple_peak=0.008),
 }
 
-def threshold_limits(top, bottom=10000):
+# Exact catalog parts, checked against the manufacturer PDFs listed here.
+# Package models remain nominal 0402; these are actual procurement height limits.
+AUX_COMPONENTS = {
+    'R11': dict(value='12.9k 0.1% 25ppm', manufacturer='KOA Speer', mpn='RN73R1ETTP1292B25',
+        component_height_max_mm=.40, datasheet='https://www.koaspeer.com/pdfs/RN73R.pdf'),
+    'R12': dict(value='3.92k 0.05% 10ppm', manufacturer='Panasonic Industry', mpn='ERA2VRW3921X',
+        component_height_max_mm=.40, datasheet='https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf'),
+    **{ref: dict(value='10k 0.01% 5ppm', manufacturer='Stackpole Electronics', mpn='RNCF0402TKY10K0',
+        component_height_max_mm=.35, datasheet='https://stackpole-europe.com/specs/SEI-RNCF.pdf')
+        for ref in ('R106', 'R112')},
+    **{ref: dict(value='1.98k 0.1% 25ppm', manufacturer='KOA Speer', mpn='RN73R1ETTP1981B25',
+        component_height_max_mm=.40, datasheet='https://www.koaspeer.com/pdfs/RN73R.pdf')
+        for ref in ('R107', 'R113')},
+    'C15': dict(value='3.3n 50V C0G 2%', manufacturer='Murata', mpn='GRM1555C1H332GE01D',
+        component_height_max_mm=.55, datasheet='https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD'),
+}
+INPUT_COMPONENTS = {
+    'R114': dict(value='57.6k 0.1% 25ppm', manufacturer='YAGEO', mpn='RT0402BRD0757K6L',
+        component_height_max_mm=.35, datasheet='https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L'),
+    'R115': dict(value='10k 0.01% 5ppm', manufacturer='Stackpole Electronics', mpn='RNCF0402TKY10K0',
+        component_height_max_mm=.35, datasheet='https://stackpole-europe.com/specs/SEI-RNCF.pdf'),
+}
+CORE_IO_COMPONENTS = {
+    'R9': dict(value='8.87k 0.1% 10ppm', manufacturer='TE Connectivity / Holsworthy',
+        mpn='RN73C1E8K87BTDF', component_height_max_mm=.35,
+        datasheet='https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270_P1.pdf'),
+    **{ref: dict(value='10k 0.01% 5ppm', manufacturer='Stackpole Electronics',
+        mpn='RNCF0402TKY10K0', component_height_max_mm=.35,
+        datasheet='https://stackpole-europe.com/specs/SEI-RNCF.pdf')
+        for ref in CORE_IO_BOTTOM_REFS},
+}
+
+def threshold_limits(top, bottom=10000, top_error=RESISTOR_TOTAL_ERROR, bottom_error=RESISTOR_TOTAL_ERROR):
     """Include VIT 396..404mV, max 10mV hysteresis, +/-25nA bias."""
-    e = RESISTOR_TOTAL_ERROR
-    ratio_lo = top*(1-e)/(bottom*(1+e))
-    ratio_hi = top*(1+e)/(bottom*(1-e))
-    bias = 25e-9*top*(1+e)
+    ratio_lo = top*(1-top_error)/(bottom*(1+bottom_error))
+    ratio_hi = top*(1+top_error)/(bottom*(1-bottom_error))
+    bias = 25e-9*top*(1+top_error)
     return dict(nominal_fall=.400*(1+top/bottom),
                 minimum_fall=.396*(1+ratio_lo)-bias,
                 maximum_fall=.404*(1+ratio_hi)+bias,
                 maximum_release=.414*(1+ratio_hi)+bias)
 
-def regulator_limits(top, bottom, ripple_peak):
+def regulator_limits(top, bottom, ripple_peak, top_error=RESISTOR_TOTAL_ERROR, bottom_error=RESISTOR_TOTAL_ERROR):
     """PWM DC accuracy 594..606mV plus conservative +/-50nA FB bias."""
-    e = RESISTOR_TOTAL_ERROR
-    bias = 50e-9*top*(1+e)
+    bias = 50e-9*top*(1+top_error)
     return dict(nominal=.600*(1+top/bottom),
-                minimum_dc=.594*(1+top*(1-e)/(bottom*(1+e)))-bias,
-                maximum_dc=.606*(1+top*(1+e)/(bottom*(1-e)))+bias,
+                minimum_dc=.594*(1+top*(1-top_error)/(bottom*(1+bottom_error)))-bias,
+                maximum_dc=.606*(1+top*(1+top_error)/(bottom*(1-bottom_error)))+bias,
                 allowed_ripple_peak=ripple_peak)
 
 def design_limits():
-    regs={name:regulator_limits(**value) for name,value in REGULATORS.items()}
+    def errors(pair, table=CORE_IO_RESISTOR_ERRORS):
+        return dict(top_error=table[pair[0]], bottom_error=table[pair[1]])
+    regs={name:regulator_limits(**value, **(errors(CORE_IO_REGULATOR_REFS[name])
+            if name in CORE_IO_REGULATOR_REFS else errors(AUX_REGULATOR_REFS[name], AUX_RESISTOR_ERRORS)))
+          for name,value in REGULATORS.items()}
     rows={}
     for net,v in RAILS.items():
-        row=threshold_limits(v['top'])
+        row=threshold_limits(v['top'], v.get('bottom', 10000),
+            **(errors(CORE_IO_MONITOR_REFS[net]) if net in CORE_IO_MONITOR_REFS else
+               errors(AUX_MONITOR_REFS[net], AUX_RESISTOR_ERRORS) if net in AUX_MONITOR_REFS else
+               errors(INPUT_MONITOR_REFS[net], INPUT_RESISTOR_ERRORS) if net in INPUT_MONITOR_REFS else {}))
         row['recommended_minimum']=v['minimum']
         row['trip_margin_above_minimum']=row['minimum_fall']-v['minimum']
         if 'regulator' in v:
@@ -74,6 +156,7 @@ def design_limits():
             row['minimum_operating_valley']=r['minimum_dc']-r['allowed_ripple_peak']-drop
             row['maximum_operating_peak']=r['maximum_dc']+r['allowed_ripple_peak']
             row['release_headroom']=row['minimum_operating_valley']-row['maximum_release']
+            row['release_headroom_scope']='Remaining allowance for common/source copper and ground offset; not a completed routed-rail measurement.'
             row['overvoltage_headroom']=v['maximum']-row['maximum_operating_peak']
         rows[net]=row
     # These are explicit design envelope checks, not a simulator of PSM ripple.
@@ -81,6 +164,16 @@ def design_limits():
     assert all(r.get('release_headroom',1)>0 for r in rows.values())
     assert all(r.get('overvoltage_headroom',1)>0 for r in rows.values())
     return dict(resistor_total_error=RESISTOR_TOTAL_ERROR, regulators=regs, rails=rows,
+                core_io_resistor_errors=CORE_IO_RESISTOR_ERRORS,
+                core_io_temperature_delta_K=CORE_IO_TEMPERATURE_DELTA_K,
+                aux_resistor_errors=AUX_RESISTOR_ERRORS,
+                aux_initial_TCR65K_errors=AUX_RESISTOR_INITIAL_TCR_ERRORS,
+                aux_manufacturer_solder_heat_errors=AUX_RESISTOR_SOLDER_ERRORS,
+                aux_error_scope='Adopted 65K initial/TCR plus separate manufacturer solder-heat bounds; lifetime, board strain, package return and routed copper remain separate.',
+                input_resistor_errors=INPUT_RESISTOR_ERRORS,
+                input_initial_TCR65K_errors=INPUT_RESISTOR_INITIAL_TCR_ERRORS,
+                input_manufacturer_solder_heat_errors=INPUT_RESISTOR_SOLDER_ERRORS,
+                input_error_scope='Selected R114 YAGEO RT and R115 Stackpole RNCF initial/65K/solder-heat bounds; no nominal divider change and no lifetime or transient guarantee.',
                 dynamic_limit='Supervisor delay and abrupt shorts are not bounded by these DC calculations; ripple allocations must be met by layout/load profile.')
 
 def _retarget_terminal(c, ref, pin, net):
@@ -284,7 +377,7 @@ def add_to_design(c):
         ('U21','power_sense_analog',['RX_1V1','TX_1V1','SERDES_2V5','VIN_PROTECTED'],['CORE_GROUP_OK','CORE_GROUP_OK','AUX_GROUP_OK','INPUT_OK'],(124,103,0,'B'))]
     for gi,(ref,name,nets,outs,place) in enumerate(channels):
         pg=page(name,'Core and IO rail monitors' if gi==0 else 'Analog and input rail monitors')
-        note(pg,'0.4 V comparators; divider bottom 10k; all sense points at FPGA-side rail copper',20,17,1.6)
+        note(pg,'0.4 V comparators; AUX bottoms 1.98k, others 10k; sense at FPGA-side copper',20,17,1.6)
         note(pg,'Four CORE outputs and two AUX outputs share only their own open-drain stage net.',20,25,1)
         wires={'1':'VIN_PROTECTED','6':'GND','11':'GND','12':'GND','14':'VIN_PROTECTED','20':'GND','21':'GND'}
         for j,net in enumerate(nets):
@@ -295,7 +388,10 @@ def add_to_design(c):
             top=RAILS[net]['top']; topval=f'{top/1000:g}k 0.1% 25ppm'
             add(pg,c['RES'],'R'+str(100+idx*2),{'1':net,'2':sense},x,y,value=topval,fp=rfp,
                 place=(102+(idx%4)*2.4,105+(idx//4)*2.2,0,'B'),purpose=f'{net} precision UV divider top')
-            add(pg,c['RES'],'R'+str(101+idx*2),{'1':sense,'2':'GND'},x,y+35.56,value='10k 0.1% 25ppm',fp=rfp,
+            if net=='VIN_PROTECTED':
+                c['parts']['R114'].update(INPUT_COMPONENTS['R114'])
+            bottomval=f"{RAILS[net].get('bottom', 10000)/1000:g}k 0.1% 25ppm"
+            add(pg,c['RES'],'R'+str(101+idx*2),{'1':sense,'2':'GND'},x,y+35.56,value=bottomval,fp=rfp,
                 place=(102+(idx%4)*2.4,106.1+(idx//4)*2.2,0,'B'),purpose=f'{net} precision UV divider bottom')
             note(pg,net,x-22.86,y-13.97,1.1)
             add(pg,c['CAP'],'C'+str(140+idx),{'1':ct,'2':'GND'},50.8+j*88.9,228.6,value='1n C0G 5%',fp=cfp,
@@ -330,10 +426,14 @@ def add_to_design(c):
         _retarget_terminal(c,ref,pin,new)
     for ref,value in [('R6','20.8k 0.1% 25ppm'),('R7','10k 0.1% 25ppm'),
                       ('R9','8.87k 0.1% 25ppm'),('R10','10k 0.1% 25ppm'),
-                      ('R11','32.8k 0.1% 25ppm'),('R12','10k 0.1% 25ppm')]: _value(c,ref,value)
-    # TPS62825A Rev I section 8.2.2.3: Cff = 12us / Rbottom.
-    for ref in ['C6','C10','C15']:
+                      ('R11','12.9k 0.1% 25ppm'),('R12','3.92k 0.05% 10ppm')]: _value(c,ref,value)
+    # TPS62825A Rev I section 8.2.2.2: Cff = 12us / Rbottom.
+    for ref in ['C6','C10']:
         _value(c,ref,'1.2n C0G 5%','Feed-forward: 12us / 10kohm = 1.2nF, TPS62825A feed-forward equation')
+    for ref,spec in {**AUX_COMPONENTS, **CORE_IO_COMPONENTS, **INPUT_COMPONENTS}.items():
+        _value(c,ref,spec['value'])
+        c['parts'][ref].update(spec)
+    c['parts']['C15']['purpose']='AUX feed-forward: 3.0612nF ideal; selected 3.3nF C0G2%, RC12.936us (+7.8%); transient validation required'
     for ref in ['FB1','FB2','FB3','FB4','FB5']:
         _value(c,ref,'BLM18SG121TN1D','120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense')
     c['parts']['U8']['purpose']='Independent IO backup sense; all-rail valid MR gating; protected3.3 supply and IO-domain OD reset'
@@ -342,7 +442,7 @@ def add_to_design(c):
     for p in c['pages'].values():
         p['body']=[s.replace('1.800 V / first rail','1.848 V / precision IO qualification')
                     .replace('1.101 V / core + SERDES analog source','1.1322 V / four precision core sense points')
-                    .replace('2.496 V / auxiliary source','2.568 V / two post-bead auxiliary sense points')
+                    .replace('2.496 V / auxiliary source','2.57449 V / two post-bead auxiliary sense points')
                     .replace('U8 CT open: nominal 20ms release delay; PG does not prove rail tolerance.',
                              'U8 CT open: nominal 20ms after ALL_RAILS_OK; precision monitors on separate sheets.')
                     for s in p['body']]

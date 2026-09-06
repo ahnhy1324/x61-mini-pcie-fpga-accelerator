@@ -1,0 +1,177 @@
+{
+  "status": "R115_CANONICAL_SCH_BOM_APPLIED_ROOT_PCB_METADATA_SYNC_PENDING",
+  "date": "2026-09-06",
+  "scope": "R115 same nominal 10k and same 0402 land; source/SCH/BOM/cost only; no PCB/PDF generation",
+  "selected": {
+    "value": "10k 0.01% 5ppm",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "manufacturer": "Stackpole Electronics",
+    "mpn": "RNCF0402TKY10K0",
+    "datasheet": "https://stackpole-europe.com/specs/SEI-RNCF.pdf",
+    "component_height_max_mm": 0.35
+  },
+  "component_delta": {
+    "R115": {
+      "value": {
+        "old": "10k 0.1% 25ppm",
+        "new": "10k 0.01% 5ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Stackpole Electronics"
+      },
+      "mpn": {
+        "old": null,
+        "new": "RNCF0402TKY10K0"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.35
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+      }
+    }
+  },
+  "other_component_metadata_identical": true,
+  "source_files_sha256": {
+    "scripts/card_power_design.py": "c7364e6433063e908ed1de5d8dd4e44b311b3e000f29e676d04876d8a73c39ed",
+    "scripts/sync_card_metadata.py": "d52ead3a3e8a5dd2cfedd8de1a6426b4dd7a12472dc9b83bb0d31c913944b910",
+    "hardware/x61_accel/power_sense_analog.kicad_sch": "74a866ca128ecc5b6d90f9291e3a98e61c7b368ecacce8ebff34ae9cef78f1c4",
+    "hardware/x61_accel/a2-connectivity.json": "08f21463eae8290534c7118379a73a2f3ba806793baab62e4adca77e7fad656b",
+    "hardware/x61_accel/bom-a2.csv": "0b9fd2f426559f373249eac19aece6821bd41271645ee019db946469f76a29a4",
+    "hardware/x61_accel/a2-generated-sha256.json": "2108c3cfdbb70d8992aa7ce7815f53bca9122ed73841b54a953df8fdeafdca59",
+    "docs/card-source-selection.md": "bfaf2d1e3c6072091217469e46981883498d54a3c6f7a5493a592eacab0a9d3d",
+    "docs/card-metadata-synchronization.md": "941495fd741463c5d1dc740b617b33e808aafdcd40567a094539b343a74a0090",
+    "docs/manufacturing/card-price-observations-20260906.json": "245a2cf1e83d5f6ecd87dd7393aa72c79dfe590dc8575c56cf371aaf8d4d213b",
+    "docs/manufacturing/card-component-cost-20260906.json": "283952612fc9129b5064f5d8c797e046e0407d0588930ba763130fdd29a0f27f",
+    "docs/manufacturing/component-price-check.md": "098aa5ad6b6e4da3e4064edc43295521344c383d5a6331d91419a203f1737c1a",
+    "docs/manufacturing/component-price-check.json": "6966750b591052a669f1f80f5e374b3176b516cc052ee0e21f3d11ebe063a196",
+    "docs/manufacturing-estimate.md": "f2eeb8a62e47a46bacf47719b1f6faba1d1a2ce4670cc0a960aaea8f9fdceeae"
+  },
+  "pin_net_count": 421,
+  "pin_net_partition_identical": true,
+  "pin_net_partition_sha256": "b4d858d57bade6ca296d82d681aa88ccf860ccbd481f4ee83ec4952851004907",
+  "erc_all_severity_violations": 0,
+  "erc_sha256": "7232ebfa4f3f70ea72bed033179d02ce43d1804927d5bc22367740c4df86aab5",
+  "schematic_bom_connectivity_agree": true,
+  "approved_metadata_ref_count": 22,
+  "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+  "protected_file_count_at_application": 19,
+  "tracked_PCB_sha256_unchanged": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+  "input_errors": {
+    "initial_plus_TCR65K": {
+      "R114": 0.002625,
+      "R115": 0.00042500000000000003
+    },
+    "manufacturer_solder_heat": {
+      "R114": 0.005000868055555555,
+      "R115": 0.0005
+    },
+    "additive_total": {
+      "R114": 0.007625868055555556,
+      "R115": 0.000925
+    }
+  },
+  "input_threshold_V": {
+    "nominal_fall": 2.704,
+    "minimum_fall": 2.6560228554510514,
+    "maximum_fall": 2.7524076161372713,
+    "maximum_release": 2.820500602149332,
+    "recommended_minimum": 2.4,
+    "trip_margin_above_minimum": 0.2560228554510515
+  },
+  "solder_scope": "R114 YAGEO RT ±(0.5%+0.05 ohm); R115 Stackpole RNCF ±0.05%. Both added separately to initial and 20→85C 65K TCR. No lifetime/strain/transient guarantee.",
+  "official_sources": {
+    "R115": "https://stackpole-europe.com/specs/SEI-RNCF.pdf",
+    "R114": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+  },
+  "procurement": {
+    "url": "https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY10K0/5432232",
+    "observed_date": "2026-09-06",
+    "stock": 695,
+    "stock_is_reserved": false,
+    "packaging": "cut tape",
+    "MOQ": 1,
+    "per_card": 10,
+    "same_mpn_refs": [
+      "R10",
+      "R101",
+      "R103",
+      "R105",
+      "R106",
+      "R109",
+      "R111",
+      "R112",
+      "R115",
+      "R7"
+    ],
+    "board_quantities": [
+      5,
+      10,
+      20
+    ],
+    "required_quantities": [
+      50,
+      100,
+      200
+    ],
+    "USD_unit_prices": [
+      1.3582,
+      1.2879,
+      1.2879
+    ],
+    "USD_subtotals": [
+      67.91,
+      128.79,
+      257.58
+    ]
+  },
+  "frozen_routed_input_basis": {
+    "path": "build/card-input-eight-e887/input.kicad_pcb",
+    "sha256": "e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86",
+    "report_path": "build/card-input-eight-e887/input-review.json",
+    "report_sha256": "95c347e6171dd996918c9bb6fb3d453cf4f7cace8444a0aa4e2a12a2bc331176",
+    "conservative_loaded_release_margin_mV": 11.215,
+    "AUX_dropout_margin_mV": 10.4,
+    "conditions": "85C, inner24.9um/outer28um/viawall16um and .95 width; input3.003V, 40mV separate GND/ripple/other, five50mOhm contacts; U33 RON50mOhm acceptance, U2 max135mOhm, efficiency75%, CORE.30/IO.10/AUX.12A. Snapshot DC study; not a full-board/transient/lifetime acceptance."
+  },
+  "cost": {
+    "counts": {
+      "bom_rows": 299,
+      "explicit_mpn_rows": 49,
+      "unique_explicit_mpns": 21,
+      "fitted_per_board": 267,
+      "dnp": [
+        "R1",
+        "R2"
+      ],
+      "copper_only_or_testpoint_rows": 30,
+      "approved_changes_verified": 22
+    },
+    "full_fitted_coverage": 267,
+    "scenario_range_usd": {
+      "5": [
+        489.78,
+        630.84
+      ],
+      "10": [
+        881.46,
+        1255.19
+      ],
+      "20": [
+        1735.23,
+        2510.37
+      ]
+    },
+    "bare_8_layer_PCB_quoted": false
+  },
+  "root_integration": "Use scripts.sync_card_metadata.apply(routed_board, original_board). R115 is in APPROVED_CHANGES (22 refs total). Keep native footprint/pads/path/net/placement/copper unchanged; root owns save/refill/native DRC and final exports.",
+  "verification_commands": [
+    "kicad-cli sch export netlist --format kicadxml (before/after)",
+    "kicad-cli sch erc --format json --severity-all -o build/card-r115-final-selection/erc.json hardware/x61_accel/x61_accel.kicad_sch",
+    "python scripts/calculate_component_cost.py --verify --self-test",
+    "python build/card-r115-final-selection/finalize.py"
+  ]
+}

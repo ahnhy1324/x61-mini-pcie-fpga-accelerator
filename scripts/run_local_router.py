@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import socketserver
 import subprocess
@@ -23,6 +24,16 @@ JAR_SHA = '251101c3eeac22d7e7dfcf6796603279e5d1000283eb82d8f093780f7afc6aa9'
 
 def file_sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def dsn_layer_order(path):
+    """Read KiCad DSN physical layer declarations, excluding padstack shapes."""
+    text=Path(path).read_text(encoding='utf8')
+    rows=re.findall(r'^\s{4}\(layer\s+("(?:[^"\\]|\\.)*"|[^\s()]+)\s*\n\s{6}\(type\s+(?:signal|power)\)',text,re.M)
+    names=[json.loads(q) if q.startswith('"') else q for q in rows]
+    if not names or len(set(names))!=len(names):
+        raise ValueError('Missing/duplicate physical DSN layer declarations')
+    return names
 
 
 def file_record(path):
@@ -90,6 +101,9 @@ def main():
             parser.error('Refusing to overwrite an existing run receipt')
         if any(v not in ('true', 'false') for v in args.layers.split(',')):
             parser.error('--layers must contain comma-separated true/false values')
+        physical_layers=dsn_layer_order(args.input)
+        if len(args.layers.split(','))!=len(physical_layers):
+            parser.error('--layers length differs from physical DSN layer count')
         args.output.resolve().parent.mkdir(parents=True, exist_ok=True)
         if args.start_candidate is None:
             possible = args.input.with_suffix('.kicad_pcb')
@@ -128,7 +142,9 @@ def main():
                     '--router.optimizer.enabled=' + str(args.optimize).lower(),
                     '--router.fanout.enabled=' + str(args.fanout).lower()]
             if args.ignore_classes:
-                cmd += ['-inc', args.ignore_classes]
+                # v2.4.1's batch CliSettings maps only -mp/-mt. Its separate
+                # legacy -inc parser is not merged into a headless routing job.
+                cmd += ['--router.ignore_net_classes=' + args.ignore_classes]
         cmd += ['-da', '-l', 'en', '--gui.enabled=false', '--api_server.enabled=false',
                 '--mcp_server.enabled=false', '--profile.allow_telemetry=false',
                 '--profile.allow_contact=false', '--feature_flags.save_jobs=false',
@@ -166,6 +182,8 @@ def main():
                 unchanged = all(q is None or q['unchanged'] for q in (input_final, candidate_final, jar_final, invocation_final))
                 complete = code == 0 and output_record is not None and output_record['bytes'] > 0 and unchanged and failure is None
                 receipt = {'schema_version': 1, 'wrapper': 'scripts/run_local_router.py',
+                           'dsn_layer_order': physical_layers,
+                           'routing_layers_routable': [v=='true' for v in args.layers.split(',')],
                            'status': 'completed' if complete else 'failed',
                            'started_utc': started, 'finished_utc': datetime.now(timezone.utc).isoformat(),
                            'input_dsn': input_final, 'start_candidate': candidate_final,

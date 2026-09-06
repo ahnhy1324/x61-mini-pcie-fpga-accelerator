@@ -10,12 +10,22 @@ import hashlib
 import json
 import re
 import zipfile
+from card_stack_display import read_stack,stack_note
 
 ROOT=Path(__file__).resolve().parents[1]
 REVIEW=ROOT/'review'
 DRAFT=argparse.ArgumentParser()
 DRAFT.add_argument('--draft',action='store_true')
-draft=DRAFT.parse_args().draft
+DRAFT.add_argument('--stack-preview',type=Path,help='Inspect saved card/bench stack without building review assets')
+DRAFT.add_argument('--bench',action='store_true',help='Use the existing four-layer bench profile for --stack-preview')
+DRAFT.add_argument('--output',type=Path,help='Write --stack-preview JSON here')
+args=DRAFT.parse_args();draft=args.draft
+if args.stack_preview:
+    stack=read_stack(args.stack_preview,card=not args.bench)
+    text=json.dumps({'stack':stack,'stackNote':stack_note(stack,card=not args.bench)},ensure_ascii=False,indent=2)+'\n'
+    if args.output:
+        args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(text,encoding='utf8',newline='\n')
+    print(text);raise SystemExit(0)
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -56,6 +66,8 @@ for key,fb in fabrication['boards'].items():
             assert sha(REVIEW/page['path'])==page['preview_sha256'],f"{key}: schematic PNG changed"
     dimensions=stats['outline_nominal_bbox_mm'][2:]
     card=key=='card';short=('가속카드 ' if card else '벤치 ')+s['revision']
+    saved_stack=read_stack(ROOT/fb['source'],card=card,expected_layers=stats['copper_layers'])
+    saved_stack['source']=fb['source']
     title=s['title']
     boardpath='../'+m['board']
     p={'id':key,'title':title,'shortTitle':short,
@@ -66,7 +78,7 @@ for key,fb in fabrication['boards'].items():
          'drc':checks['drc_violations'],'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
          'pads':stats['pads_numbered'],'erc':None},
        'copperLayers':stats['copper_layers'],'views':[],'models':[],'artwork':[],'issues':[],'files':[],
-       'stackNote':('CAD 계산 기준은 JLC06101H-3313 / 6층입니다. 카드 견적 업체는 PCBWay이며 실제 유전체·내층 동박·0.9–1.1 mm 완성 두께는 아직 합의 전입니다. 기존 기준의 외층 100Ω 폭 0.125 / 간격 0.200 mm, USB 90Ω 폭 0.143 / 간격 0.150 mm는 PCBWay 적층 확정 후 다시 계산해야 합니다.' if card else 'JLC04161H-3313 / 4층 1.6 mm. Mini PCIe·REFCLK 100Ω, CEM 데이터·FFC·USB 90Ω 기준 배선입니다. 제조사 계산과 경로별 길이·비아 검사를 별도 보고서에 기록했습니다.'),
+       'stack':saved_stack,'stackNote':stack_note(saved_stack,card=card),
        'assemblyNote':('FPGA는 동일 caBGA381 패키지 라이브러리, J3는 공식 Hirose 모델입니다. DNP R1/R2는 조립 3D에서 제외합니다. 새 IC별 모델 확보 상태와 X61 섀시 간섭 검토는 아래 목록에서 확인할 수 있습니다.' if card else '현재 캐리어와 Pi 5·베이스·지지대·브래킷의 명목 조립 모델을 함께 제공합니다. 파란 FFC는 배선 공간 형상입니다. 실제 케이블·체결부 공차와 하중 시험은 남아 있습니다.'),
        'downloadNote':'REVIEW_ONLY 출력입니다. '+('미배선이 남아 있습니다. ' if checks['unconnected_items'] else '배선 검사를 통과했으며 실물 전기·기구 검증이 남아 있습니다. ')+'제작 승인 전 검토 데이터입니다.',
        'routingStatus':'배선 진행 · 제작 보류' if checks['unconnected_items'] else '배선 검사 통과 · 실물 검증 전',
@@ -99,6 +111,7 @@ for key,fb in fabrication['boards'].items():
             p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},{'label':'전체 기구 설계','path':'../docs/bench-mechanical-design.md'}]
     else:
         p['reportLinks'] += [{'label':'USB-C 회로·조립','path':'../docs/usb-c-hardware-design.md'},{'label':'정밀 전원 감시','path':'../docs/card-power-design.md'},{'label':'전원 커패시터 품번·유효 용량','path':'../docs/card-capacitor-selection.md'},{'label':'새 IC 모델 제공처','path':'../docs/card-model-sources.md'}]
+        p['reportLinks'].append({'label':'이 카드의 적층·제조 요구','path':'../docs/card-eight-layer-stack.md' if saved_stack['layer_count']==8 else '../docs/card-fabrication-requirements.md'})
     p['overview3d']=p['views'][0]['path']
     p['step']=next(relative(e['path']) for e in m['exports'] if str(e['path']).lower().endswith(('.step','.stp')))
     for ref in m['footprints']:
@@ -152,7 +165,7 @@ for key,fb in fabrication['boards'].items():
         suffix=issue['id'].replace(key+'-','')
         translated={
           'incomplete-routing':('PCB 연결 배선 미완료',f"미배선 연결 {checks['unconnected_items']}건이며 PCIe 고속 배선은 {stats['high_speed_track_segments']}개입니다. 현재 거버의 생성 성공은 배선 완료를 의미하지 않습니다."),
-          'stackup':('제조 적층 구조 미확정','전체 보드 두께만 정해져 있습니다. 유전체·동박 두께와 재료를 제조사와 확정해야 임피던스를 계산할 수 있습니다.'),
+          'stackup':('제조 적층 승인 전','화면의 단면 수치는 해당 PCB에 저장된 설계값입니다. 실제 압착 유전체·동박·재료·도금 공차와 임피던스 쿠폰의 제조사 승인 및 납품 검증은 별도입니다.'),
           'constraints':('PCIe 배선 제약 미설정','Default netclass만 있으며 인터페이스별 임피던스·길이·쌍내 편차 규칙이 없습니다. 고속 배선 전에 검증된 조건을 입력해야 합니다.'),
           'manufacturing-minima':('제조 공정 최소값 검토 필요','최소 트랙 폭·실크 간격과 마스크 최소 폭이 0입니다. Default netclass의 구리 간격 0.2 mm는 적용됩니다. 제조사 공정에 맞춘 하한 검사가 필요합니다.'),
           'impedance-qualification':('명목 임피던스와 실물 검증','제조사 적층·계산값을 저장하고 배선 규칙에 반영했습니다. 완성 PCB 공차·쿠폰과 실제 PCIe 링크 품질은 실물로 확인해야 합니다.'),

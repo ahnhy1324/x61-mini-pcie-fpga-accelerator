@@ -1,0 +1,263 @@
+{
+  "status": "REF_SCOPED_SCH_BOM_UPDATE_NO_PCB_WRITE",
+  "source_before_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+  "pin_net_partitions_unchanged": true,
+  "net_count": 421,
+  "changed_files": [
+    "configuration.kicad_sch",
+    "filters.kicad_sch",
+    "power.kicad_sch",
+    "power_sense_analog.kicad_sch",
+    "power_sense_main.kicad_sch",
+    "a2-connectivity.json",
+    "bom-a2.csv"
+  ],
+  "components": {
+    "R11": {
+      "value": {
+        "old": "32.8k 0.1% 25ppm",
+        "new": "12.9k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Vishay"
+      },
+      "mpn": {
+        "old": null,
+        "new": "TNPW040212K9BEED"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.4
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+      }
+    },
+    "R12": {
+      "value": {
+        "old": "10k 0.1% 25ppm",
+        "new": "3.92k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "YAGEO"
+      },
+      "mpn": {
+        "old": null,
+        "new": "RT0402BRD073K92L"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.35
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+      }
+    },
+    "R106": {
+      "value": {
+        "old": "50.5k 0.1% 25ppm",
+        "new": "15k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Vishay"
+      },
+      "mpn": {
+        "old": null,
+        "new": "TNPW040215K0BEED"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.4
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+      }
+    },
+    "R112": {
+      "value": {
+        "old": "50.5k 0.1% 25ppm",
+        "new": "15k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Vishay"
+      },
+      "mpn": {
+        "old": null,
+        "new": "TNPW040215K0BEED"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.4
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+      }
+    },
+    "R107": {
+      "value": {
+        "old": "10k 0.1% 25ppm",
+        "new": "2.98k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Cal-Chip Electronics"
+      },
+      "mpn": {
+        "old": null,
+        "new": "RN04B2981CT10-25"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.4
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+      }
+    },
+    "R113": {
+      "value": {
+        "old": "10k 0.1% 25ppm",
+        "new": "2.98k 0.1% 25ppm"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Cal-Chip Electronics"
+      },
+      "mpn": {
+        "old": null,
+        "new": "RN04B2981CT10-25"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.4
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+      }
+    },
+    "C15": {
+      "value": {
+        "old": "1.2n C0G 5%",
+        "new": "3.3n 50V C0G 2%"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Murata"
+      },
+      "mpn": {
+        "old": null,
+        "new": "GRM1555C1H332GE01D"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.55
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+      },
+      "purpose": {
+        "old": "Feed-forward: 12us / 10kohm = 1.2nF, TPS62825A feed-forward equation",
+        "new": "AUX feed-forward: 3.0612nF ideal; selected 3.3nF C0G2%, RC12.936us (+7.8%); transient validation required"
+      }
+    },
+    "C26": {
+      "value": {
+        "old": "10u 10V X7R",
+        "new": "10u 6.3V X5R"
+      },
+      "footprint": {
+        "old": "Capacitor_SMD:C_0603_1608Metric",
+        "new": "Capacitor_SMD:C_0402_1005Metric"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Murata"
+      },
+      "mpn": {
+        "old": null,
+        "new": "GRM155R60J106ME05D"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.7
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23"
+      }
+    },
+    "C27": {
+      "value": {
+        "old": "10u 10V X7R",
+        "new": "10u 6.3V X5R"
+      },
+      "footprint": {
+        "old": "Capacitor_SMD:C_0603_1608Metric",
+        "new": "Capacitor_SMD:C_0402_1005Metric"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "Murata"
+      },
+      "mpn": {
+        "old": null,
+        "new": "GRM155R60J106ME05D"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.7
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23"
+      }
+    },
+    "R16": {
+      "value": {
+        "old": "33",
+        "new": "33"
+      },
+      "footprint": {
+        "old": "Resistor_SMD:R_0402_1005Metric",
+        "new": "Resistor_SMD:R_0201_0603Metric"
+      },
+      "manufacturer": {
+        "old": null,
+        "new": "YAGEO"
+      },
+      "mpn": {
+        "old": null,
+        "new": "RC0201FR-0733RL"
+      },
+      "component_height_max_mm": {
+        "old": null,
+        "new": 0.26
+      },
+      "datasheet": {
+        "old": null,
+        "new": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL"
+      }
+    }
+  },
+  "protected_PCB_model_footprint_rule_project_bytes_identical": true,
+  "protected_file_count": 15,
+  "native_ERC_violations": 0,
+  "native_ERC_sheets": 17,
+  "netlist_sha256": "f8f04dde823e5a3b9042b8de5a9a269945bb72690c0607e8e56376c34e3b5666",
+  "verified_current_properties": true,
+  "retained_input_values": {
+    "U33": "TPS2117DRLR",
+    "R114": "57.6k 0.1% 25ppm"
+  }
+}

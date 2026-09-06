@@ -5,6 +5,7 @@ All efficiencies and load profiles are explicit assumptions, not IC guarantees.
 """
 import argparse
 import json
+import hashlib
 from pathlib import Path
 
 SOURCES = {
@@ -34,10 +35,11 @@ def ct_delay(cap_f, channel=4, tolerance=.05, temperature_change_c=60):
 
 def calculate():
     from card_power_design import design_limits
+    from calculate_card_operating_envelope import CORE_CURRENT_A, IO_CURRENT_A, AUX_CURRENT_A, OVERHEAD_W
     regulator_limits = design_limits()['regulators']
-    rails = [dict(ref='U3',net='CORE_1V1',voltage_v=1.1322,current_a=.90),
-             dict(ref='U4',net='IO_1V8',voltage_v=1.848,current_a=.10),
-             dict(ref='U5',net='AUX_2V5',voltage_v=2.568,current_a=.12)]
+    rails = [dict(ref='U3',net='CORE_1V1',voltage_v=1.1322,current_a=CORE_CURRENT_A),
+             dict(ref='U4',net='IO_1V8',voltage_v=1.848,current_a=IO_CURRENT_A),
+             dict(ref='U5',net='AUX_2V5',voltage_v=regulator_limits['AUX']['nominal'],current_a=AUX_CURRENT_A)]
     for rail in rails:
         rail['output_w'] = rail['voltage_v']*rail['current_a']
         rail['maximum_dc_voltage_v'] = regulator_limits[rail['net'].split('_')[0]]['maximum_dc']
@@ -47,10 +49,10 @@ def calculate():
     fpga_high = sum(rail['maximum_dc_output_w'] for rail in rails)
     efficiency_cases = []
     for efficiency in (.8,.75,.7):
-        main = fpga/efficiency + 3*3.3*.008 + 3.3*.012
+        main = fpga/efficiency + OVERHEAD_W
         efficiency_cases.append({'assumed_efficiency':efficiency,'main_input_w_before_upstream_loss':main,
                                  'input_current_at_3V_a':main/3.,'profile_0p7A_headroom_w_at_3V':2.1-main,
-                                 'maximum_dc_rail_case_w_before_upstream_loss':fpga_high/efficiency+.1188})
+                                 'maximum_dc_rail_case_w_before_upstream_loss':fpga_high/efficiency+OVERHEAD_W})
     # Treating all FPGA rail output as FPGA heat is conservative for this
     # limited load profile. It cannot bound an arbitrary FPGA configuration.
     targets = [{'ambient_c':ambient,
@@ -61,7 +63,16 @@ def calculate():
     stage = ct_delay(1e-9)
     return {
         'status':'DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION',
-        'calculation_revision':2,'sources':SOURCES,
+        'calculation_revision':5,'sources':SOURCES,
+        'calculation_source_sha256':{name:hashlib.sha256((Path(__file__).parent/name).read_bytes()).hexdigest()
+                                    for name in ('card_power_design.py','calculate_card_operating_envelope.py','calculate_card_thermal.py')},
+        'geometry_basis':{'PCB_geometry_used':False,'thermal_field_solution':False,
+                          'scope':'Canonical rail voltage/load heat envelope only; no six- or eight-layer PCB temperature or PDN qualification is inferred.'},
+        'input_envelope_document':'docs/card-input-operating-envelope.md',
+        'main_overhead_planning_W':OVERHEAD_W,
+        'RAW_current_bookkeeping':{'long_feed_C17_FB1_A':.080275,'long_feed_C17_FB2_A':.040225,'long_feed_total_A':.1205,
+            'local_regulator_feedback_bound_A':.000160,'source_total_A':.12066,
+            'scope':'Local R11/R12 feedback is inside150mW overhead; do not add its power again or put its160uA into both long branches. Final GND assigns that return to R12.2 instead of the U5 lump.'},
         'fpga_mpn':'LFE5UM-25F-8BG381C','fpga_recommended_junction_c':[0,85],
         'fpga_absolute_max_junction_c':125,'project_junction_target_c':75,
         'fpga_assigned_heat_w':fpga,'fpga_maximum_dc_rail_heat_w':fpga_high,'rails':rails,

@@ -13,6 +13,8 @@ sys.path.insert(0,str(ROOT/'build/routing-deps'))
 from shapely import union_all
 from shapely.geometry import Point,LineString,Polygon,box,mapping
 from shapely.ops import nearest_points
+from card_stack_profiles import card_profile
+from pcb_drill_geometry import has_drilled_hole
 
 SOURCES={
  'tps62825a':{'url':'https://www.ti.com/lit/ds/symlink/tps62825a.pdf','section':'8.4.1 / Figure8-49, SLVSEF9I p22-23','basis':'Close capacitors/inductor, short wide power copper, FB away from SW and sensed at output capacitor.'},
@@ -23,6 +25,7 @@ SOURCES={
  'serdes':{'url':'https://media.latticesemi.com/-/media/LatticeSemi/Documents/ApplicationNotes/EH/High-SpeedPCBDesignConsiderations.ashx?la=en','section':'PCB routing, stack-up and Lattice SERDES special layout considerations','basis':'Use continuous reference planes and controlled transmission-line geometry; layer transitions require return paths.'},
 }
 OUTER=(p.F_Cu,p.B_Cu)
+# Historical six-layer import compatibility. New audits use the board profile.
 REFERENCE={p.F_Cu:p.In1_Cu,p.B_Cu:p.In4_Cu,p.In2_Cu:p.In1_Cu,p.In3_Cu:p.In4_Cu}
 SW_NAMES=('SW_U4','SW_U3','SW_U5','USB_BUCK_SW')
 
@@ -41,6 +44,42 @@ def polyset(shape):
 def copper(item,layer):
     shape=p.SHAPE_POLY_SET();item.TransformShapeToPolygon(shape,layer,0,p.FromMM(.0005),p.ERROR_INSIDE)
     return polyset(shape)
+
+def drill_geometry(item):
+    """Physical hole interior, including KiCad oblong plated/NPTH slots."""
+    if item.Type()==p.PCB_VIA_T:
+        via=p.Cast_to_PCB_VIA(item)
+        return Point(*xy(via.GetPosition())).buffer(mm(via.GetDrillValue())/2,quad_segs=64)
+    if item.Type()==p.PCB_PAD_T and has_drilled_hole(item):
+        shape=p.SHAPE_POLY_SET();item.TransformHoleToPolygon(shape,0,p.FromMM(.0005),p.ERROR_OUTSIDE)
+        return polyset(shape)
+    return Polygon()
+
+def positive_copper(item,layer):
+    if not item.IsOnLayer(layer):return Polygon()
+    if item.Type()==p.PCB_VIA_T:
+        via=p.Cast_to_PCB_VIA(item)
+        shape=Point(*xy(via.GetPosition())).buffer(mm(via.GetWidth(layer))/2,quad_segs=64)
+    else:shape=copper(item,layer)
+    return shape.difference(drill_geometry(item))
+
+def ground_reference_copper(board,layer):
+    """Return saved-zone-only and actual positive same-layer GND copper.
+
+    Subtract all physical holes after the union as well: a same-net trace ending
+    at a via center must not fill the drilled interior back into the model.
+    Connectivity, minimum neck width, inductance and impedance are separate.
+    """
+    zones=union_all([polyset(z.GetFilledPolysList(layer)) for z in board.Zones()
+                     if not z.GetIsRuleArea() and z.IsOnLayer(layer) and z.GetNetname()=='GND'])
+    items=[*board.GetTracks(),*board.GetPads()]
+    extra=[positive_copper(t,layer) for t in items if t.GetNetname()=='GND' and t.IsOnLayer(layer)]
+    holes=union_all([drill_geometry(t) for t in items if t.IsOnLayer(layer)])
+    return zones,union_all([zones,*extra]).difference(holes)
+
+def polygon_parts(geometry):
+    if geometry.is_empty:return []
+    return [geometry] if geometry.geom_type=='Polygon' else [g for g in geometry.geoms if g.geom_type=='Polygon']
 def group_name(net):
     if net.startswith(('REFCLK_','CLK_AC_')):return 'REFCLK'
     if net in ('USB_XI','USB_XO'):return 'crystal'
@@ -53,7 +92,10 @@ def group_name(net):
 
 class Measurements:
     def __init__(self,board):
-        self.b=board;self.layers=[l for l in board.GetEnabledLayers().Seq() if p.IsCopperLayer(l)]
+        self.b=board;self.layers=list(board.GetEnabledLayers().CuStack())
+        # The generic measurement class is also used by the independent 4L bench.
+        self.profile=card_profile(board) if board.GetCopperLayerCount() in (6,8) else None
+        self.reference_map=self.profile.reference_ids(board,include_nonadjacent=True) if self.profile else dict(REFERENCE)
         self.pads=collections.defaultdict(list);self.items=collections.defaultdict(list);self.tracks=[];self.vias=[]
         for f in board.GetFootprints():
             for pad in f.Pads():
@@ -62,7 +104,8 @@ class Measurements:
                 for layer in self.layers:
                     if pad.IsOnLayer(layer):self.items[short(pad),layer].append((f'{f.GetReference()}.{pad.GetNumber()}',copper(pad,layer)))
         for t in board.GetTracks():
-            if isinstance(t,p.PCB_VIA):
+            if t.Type()==p.PCB_VIA_T:
+                t=p.Cast_to_PCB_VIA(t)
                 self.vias.append(t)
                 for layer in self.layers:
                     if t.IsOnLayer(layer):self.items[short(t),layer].append(('via@'+str(xy(t.GetPosition())),Point(*xy(t.GetPosition())).buffer(mm(t.GetWidth(layer))/2,quad_segs=32)))
@@ -71,7 +114,13 @@ class Measurements:
                 self.tracks.append(t)
                 self.items[short(t),t.GetLayer()].append(('track@'+str(xy(t.GetStart())),copper(t,t.GetLayer())))
         self.geometries={key:union_all([v for _,v in values]) for key,values in self.items.items()}
-        self.planes={layer:union_all([polyset(z.GetFilledPolysList(layer)) for z in board.Zones() if z.IsOnLayer(layer) and z.GetNetname()=='GND']) for layer in self.layers}
+        refs={layer:ground_reference_copper(board,layer) for layer in self.layers
+              if any(not z.GetIsRuleArea() and z.GetNetname()=='GND' and z.IsOnLayer(layer) for z in board.Zones())}
+        self.planes={layer:refs.get(layer,(Polygon(),Polygon()))[0] for layer in self.layers}
+        self.reference_copper={layer:refs.get(layer,(Polygon(),Polygon()))[1] for layer in self.layers}
+        # An isolated annular ring cannot qualify by intersecting itself.
+        self.reference_supported={layer:union_all([g for g in polygon_parts(shape)
+            if g.intersection(self.planes[layer]).area>.00001]) for layer,shape in self.reference_copper.items()}
         self.graph_cache={}
     def pad(self,ref,pin):return self.pads[(ref,str(pin))][0]
     def geometry(self,net,layer):return self.geometries.get((net,layer),Polygon())
@@ -127,7 +176,7 @@ class Measurements:
                 if nd<dist.get(other,math.inf):dist[other]=nd;prev[other]=(q,width,kind);heapq.heappush(queue,(nd,other))
         return None
     def ground_return(self,pad):
-        layer=p.B_Cu if pad.IsOnLayer(p.B_Cu) else p.F_Cu;refplane=REFERENCE[layer];plane=self.planes[refplane]
+        layer=p.B_Cu if pad.IsOnLayer(p.B_Cu) else p.F_Cu;refplane=self.reference_map[layer];plane=self.reference_supported[refplane]
         connected=[]
         for via in self.vias:
             if short(via)!='GND' or not via.IsOnLayer(layer) or not via.IsOnLayer(refplane):continue
@@ -137,16 +186,22 @@ class Measurements:
         return {'ref':pad.GetParentFootprint().GetReference(),'pin':pad.GetNumber(),'pad_mm':xy(pad.GetPosition()),'layer':self.b.GetLayerName(layer),
                 'reference_plane':self.b.GetLayerName(refplane),'track_path_to_connected_plane_via':path,
                 'nearest_plane_via_euclidean_mm':rounded(min((math.dist(xy(pad.GetPosition()),q) for q in connected),default=math.inf)),
-                'meaning':'Saved copper graph to a via with positive ring contact to saved GND fill; no inductance or ESD-current rating inferred.'}
+                'meaning':'Saved copper graph to a via with positive ring contact to a same-layer GND copper component supported by saved fill. Includes physical GND tracks/pads/vias and excludes drilled interiors; no inductance or ESD-current rating inferred.'}
 
 def audit(path):
-    raw=path.read_bytes();b=p.LoadBoard(str(path));m=Measurements(b);findings=[]
+    raw=path.read_bytes();b=p.LoadBoard(str(path));profile=card_profile(b);m=Measurements(b);findings=[]
     # Read the actual stack dielectric values; no global guessed separation.
     dielectric={int(i):float(t) for i,t in re.findall(r'\(layer "dielectric (\d+)"\s*\(type "[^"]+"\)\s*\(thickness ([0-9.]+)\)',raw.decode())}
-    h={p.F_Cu:dielectric.get(1),p.B_Cu:dielectric.get(5),p.In2_Cu:dielectric.get(2),p.In3_Cu:dielectric.get(4)}
+    adjacent=profile.reference_ids(b);references=profile.reference_ids(b,include_nonadjacent=True)
+    order=profile.copper_order;h={layer:dielectric.get(max(order.index(b.GetLayerName(layer)),order.index(b.GetLayerName(ref)))) for layer,ref in adjacent.items()}
+    assert all(v is not None and v>0 for v in h.values()),'Missing adjacent dielectric in saved stack'
     planes=[{'layer':b.GetLayerName(l),'area_mm2':rounded(g.area),'connected_regions':0 if g.is_empty else 1 if g.geom_type=='Polygon' else len(g.geoms),
              'holes':len(g.interiors) if g.geom_type=='Polygon' else sum(len(q.interiors) for q in g.geoms if q.geom_type=='Polygon')}
             for l,g in m.planes.items() if not g.is_empty]
+    for row in planes:
+        shape=m.reference_copper[b.GetLayerID(row['layer'])]
+        row.update(positive_ground_copper_area_mm2=rounded(shape.area),positive_ground_copper_regions=len(polygon_parts(shape)),
+                   ground_copper_outside_saved_zone_mm2=rounded(shape.difference(m.planes[b.GetLayerID(row['layer'])]).area))
     sw=[];distances=[]
     sensitive=sorted({net for net,_ in m.items if group_name(net)})
     for net in SW_NAMES:
@@ -201,25 +256,47 @@ def audit(path):
     # Reference windows retain raw gaps and separately identify via/card launches.
     reference=[]
     for net in sensitive:
-        for layer in REFERENCE:
+        used_layers={t.GetLayer() for t in m.tracks if short(t)==net}
+        assert used_layers<=set(references),('Sensitive routing layer has no explicit reference classification',net,[b.GetLayerName(l) for l in used_layers-set(references)])
+        for layer in references:
             tracks=[t for t in m.tracks if short(t)==net and t.GetLayer()==layer]
             if not tracks:continue
-            line=union_all([LineString([xy(t.GetStart()),xy(t.GetEnd())]) for t in tracks]);plane=m.planes[REFERENCE[layer]]
+            line=union_all([LineString([xy(t.GetStart()),xy(t.GetEnd())]) for t in tracks]);ref=references[layer];plane=m.reference_copper[ref];zone=m.planes[ref]
             own_vias=union_all([Point(*xy(v.GetPosition())).buffer(.55) for v in m.vias if short(v)==net])
             # Explicit Mini Card edge-launch review window from existing HS design.
             edge=box(99,118.05,131,122) if group_name(net) in ('PCIe_data','REFCLK') else Polygon()
             launches=union_all([own_vias,edge]);outside=line.difference(plane).difference(launches)
-            width=max(mm(t.GetWidth()) for t in tracks);window=(line.buffer(width/2+3*h[layer]) if h[layer] is not None else line.buffer(width/2)).difference(launches)
+            is_adjacent=layer in adjacent;spacing=h.get(layer)
+            width=max(mm(t.GetWidth()) for t in tracks);window=line.buffer(width/2+(3*spacing if is_adjacent else 0)).difference(launches)
             missing=window.difference(plane)
-            row={'net':net,'group':group_name(net),'signal_layer':b.GetLayerName(layer),'reference_layer':b.GetLayerName(REFERENCE[layer]),
-                 'dielectric_mm':h[layer],'trace_length_mm':rounded(line.length),'raw_centerline_without_plane_mm':rounded(line.difference(plane).length),
+            row={'net':net,'group':group_name(net),'signal_layer':b.GetLayerName(layer),'reference_layer':b.GetLayerName(ref),
+                 'reference_relationship':'adjacent_ground' if is_adjacent else 'nonadjacent_ground_projection',
+                 'reference_geometry':'Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.',
+                 'dielectric_mm':spacing,'trace_length_mm':rounded(line.length),'raw_centerline_without_plane_mm':rounded(line.difference(plane).length),
                  'centerline_gap_outside_explicit_launches_mm':rounded(outside.length),'comparison_window_area_mm2':rounded(window.area),
                  'comparison_window_without_plane_mm2':rounded(missing.area),'comparison_window_coverage_fraction':rounded(1-missing.area/window.area) if window.area else None,
-                 'window_definition':'Trace copper width +3x adjacent dielectric each side; spatial screening only, not a manufacturer EMI pass threshold.',
+                 'zone_only_raw_centerline_gap_mm':rounded(line.difference(zone).length),
+                 'zone_only_centerline_gap_outside_explicit_launches_mm':rounded(line.difference(zone).difference(launches).length),
+                 'zone_only_comparison_window_without_plane_mm2':rounded(window.difference(zone).area),
+                 'ground_track_or_pad_closes_zone_gap_mm':rounded(line.difference(zone).difference(launches).intersection(plane).length),
+                 'window_definition':('Trace copper width +3x actual adjacent dielectric each side; spatial screening only, not an EMI or impedance pass threshold.' if is_adjacent else 'Actual trace-width projection only. Another copper layer intervenes; no adjacent 3h reference or impedance pass is assigned.'),
                  'excluded_launches':'Own signal via radius0.55mm; PCIe/REFCLK Mini Card edge Y>=118.05mm. Raw gaps above are not hidden.',
                  'missing_centerline_geometry':mapping(outside),'missing_window_geometry':mapping(missing)}
+            if not is_adjacent:
+                a,z=sorted((order.index(b.GetLayerName(layer)),order.index(b.GetLayerName(ref))));intervening=order[a+1:z];screen=[]
+                for name in intervening:
+                    middle=b.GetLayerID(name);overlaps=[]
+                    for (other,l),shape in m.geometries.items():
+                        if l==middle and shape.intersects(window):overlaps.append({'net':other,'projected_overlap_area_mm2':rounded(shape.intersection(window).area)})
+                    for zone_item in b.Zones():
+                        if not zone_item.GetIsRuleArea() and zone_item.IsOnLayer(middle):
+                            area=polyset(zone_item.GetFilledPolysList(middle)).intersection(window).area
+                            if area>0:overlaps.append({'net':zone_item.GetNetname(),'object':'saved_zone','projected_overlap_area_mm2':rounded(area)})
+                    screen.append({'layer':name,'copper_overlaps':overlaps})
+                row['intervening_copper_spatial_screen']=screen
+                row['qualification']='NONADJACENT_PROJECTION_ONLY_NOT_REFERENCE_OR_IMPEDANCE_PASS'
             reference.append(row)
-            if outside.length>.0001:findings.append({'priority':'inspect','topic':'reference_centerline_gap','net':net,'layer':b.GetLayerName(layer),'length_mm':rounded(outside.length),'detail':'Inspect saved GND void at the recorded coordinates; no pass/fail frequency-domain conclusion.'})
+            if outside.length>.0001:findings.append({'priority':'inspect','topic':'reference_centerline_gap' if is_adjacent else 'nonadjacent_ground_projection_gap','net':net,'layer':b.GetLayerName(layer),'length_mm':rounded(outside.length),'detail':'Inspect actual GND copper void at the recorded coordinates; no pass/fail frequency-domain conclusion. A nonadjacent projection does not establish an adjacent reference.'})
     ground=[m.ground_return(m.pad(ref,pin)) for ref,pin in [('D4','3'),('D4','8'),('Y1','2'),('Y1','4'),('C107','2'),('C108','2'),('U11','49'),('U13','5'),('U32','9')]]
     for row in ground:
         if not row['track_path_to_connected_plane_via']:findings.append({'priority':'resolve_before_final_routing' if row['ref'] in ('D4','C108') else 'inspect','topic':'ground_connection_not_resolved','ref':row['ref'],'pin':row['pin'],'position_mm':row['pad_mm'],'detail':'No same-side copper graph to a GND-plane-contacting via resolved; inspect actual tracks, filled zone and through-pad connectivity. Do not claim ESD/crystal ground completion from Euclidean proximity alone.'})
@@ -232,7 +309,7 @@ def audit(path):
     for pad in m.pads.get(('J3','SH'),[]):
         hole=p.SHAPE_POLY_SET();pad.TransformHoleToPolygon(hole,0,p.FromMM(.0005),p.ERROR_INSIDE);drill=polyset(hole)
         shells.append({'position_mm':xy(pad.GetPosition()),'net':short(pad),'drill_mm':[mm(pad.GetDrillSize().x),mm(pad.GetDrillSize().y)],
-                       'reference_plane_ring_contact_mm2':{b.GetLayerName(l):rounded(copper(pad,l).difference(drill).intersection(m.planes[l]).area) for l in (p.In1_Cu,p.In4_Cu)}})
+                       'reference_plane_ring_contact_mm2':{b.GetLayerName(l):rounded(copper(pad,l).difference(drill).intersection(m.reference_supported[l]).area) for l in profile.ids(b,profile.ground)}})
     esd_approach=[]
     for jpin,dpin in [('A6','1'),('B6','1'),('A7','2'),('B7','2'),('A5','4'),('B5','5')]:
         a,z=m.pad('J3',jpin),m.pad('D4',dpin);net=short(a);options=[]
@@ -274,13 +351,16 @@ def audit(path):
     overview_refs={'U1','U3','U4','U5','U11','U12','U13','U20','U21','U32','U42','J3','D4','Y1','C107','C108','L1','L2','L3','L4'}
     anchors=[{'ref':f.GetReference(),'value':f.GetValue(),'position_mm':xy(f.GetPosition()),
               'layer':'B.Cu' if f.IsFlipped() else 'F.Cu'} for f in b.GetFootprints() if f.GetReference() in overview_refs]
-    result={'schema_version':1,'date':datetime.now().astimezone().date().isoformat(),'status':'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION',
+    result={'schema_version':2,'date':datetime.now().astimezone().date().isoformat(),'status':'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION',
             'read_only':True,'saved_zone_fill_used_without_refill':True,
+            'stack_profile':{'name':profile.name,'copper_order':profile.copper_order,'ground':profile.ground,'core':profile.core,'io':profile.io,
+                             'adjacent_reference':profile.adjacent_reference,'nonadjacent_projection':profile.nonadjacent_projection,
+                             'dielectric_thicknesses_mm':dielectric,'board_thickness_mm':mm(b.GetDesignSettings().GetBoardThickness()),'factory_stack_approval_inferred':False},
             'candidate':str(path.resolve()),'candidate_sha256':hashlib.sha256(raw).hexdigest(),'counts':counts,
             'measurement_resolution_mm':.0005,'sources':SOURCES,'switching_nodes':sw,'input_commutation_enclosures':loops,
             'pcb_overlay':{'outline_geometry':mapping(board_shape),'bounds_mm':list(board_shape.bounds),
                            'component_centers':anchors,'sensitive_copper':visible_copper,
-                           'reference_planes':[{'layer':b.GetLayerName(l),'geometry':mapping(m.planes[l])} for l in (p.In1_Cu,p.In4_Cu)],
+                           'reference_planes':[{'layer':b.GetLayerName(l),'geometry':mapping(m.reference_copper[l]),'zone_only_geometry':mapping(m.planes[l])} for l in profile.ids(b,profile.ground)],
                            'meaning':'Actual saved PCB coordinates and copper/outline polygons; component anchors are footprint centers, not guessed body dimensions.'},
             'switch_to_sensitive_clearance':distances,'saved_ground_planes':planes,'sensitive_reference_plane_windows':reference,'kelvin_sense_paths':kelvin,
             'local_ground_returns':ground,'connector_shell_ground':shells,'connector_to_esd_paths':esd_approach,'selected_signal_group_clearances':esd_dist,
@@ -290,6 +370,7 @@ def audit(path):
                            'Planar enclosure excludes internal die geometry and 3D current spreading. No inductance or emission limit derived.',
                            'Saved zone fill is inspected without recomputation. Refill and native DRC remain separate required checks.',
                            'Positive via/plane contact does not bound neck width, impedance, ESD current sharing or thermal resistance.',
+                           'Eight-layer In3/In4 project toward nonadjacent GND through an intervening copper layer; their spatial screen is not an adjacent reference or impedance qualification.',
                            'The operating environment needs measured rail ripple, startup/load steps, USB/PCIe traffic, temperature and ESD/EMI validation.']}
     assert path.read_bytes()==raw,'Input board changed while reading; repeat on a stable snapshot'
     return result

@@ -347,7 +347,9 @@ note(power,'0.6V feedback: IO=1.800V, CORE=1.101V, RAW_AUX=2.496V. Host current/
 
 add(config,FLASH,'U6',{'1':'SPI_CS_N','2':'SPI_IO1','3':'SPI_IO2','4':'GND','5':'SPI_IO0','6':'SPI_CLK','7':'SPI_IO3','8':'IO_1V8','9':'GND'},225,50,place=(110,112,0,'B'))
 add(config,JTAG,'J2',{'1':'IO_1V8','2':'GND','3':'JTAG_TCK','4':'JTAG_TMS','5':'JTAG_TDI','6':'JTAG_TDO'},335,50,place=(115,73,0,'F'))
-passive(config,'R','33','SPI_CLK_SRC','SPI_CLK',160,110,(105,110,0,'B'),'Source series termination')
+passive(config,'R','33','SPI_CLK_SRC','SPI_CLK',160,110,(105,110,0,'B'),'Source series termination; 33 ohm 1% 0201, 50mW at 70C; docs/card-rx-tx-near-layout.md',fp='Resistor_SMD:R_0201_0603Metric')
+parts['R16'].update(manufacturer='YAGEO',mpn='RC0201FR-0733RL',component_height_max_mm=.26,
+                   datasheet='https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL')
 passive(config,'C','100n 10V X7R','IO_1V8','GND',225,110,(110,108.4,0,'B'))
 pulls=[('CFG2','GND','4.7k'),('CFG1','IO_1V8','4.7k'),('CFG0','GND','4.7k'),('PROGRAM_N','IO_1V8','10k'),('INIT_N','IO_1V8','4.7k'),('DONE','IO_1V8','4.7k'),('SPI_CS_N','IO_1V8','4.7k'),('SPI_CLK_SRC','IO_1V8','1k'),('SPI_IO2','IO_1V8','4.7k'),('SPI_IO3','IO_1V8','4.7k'),('JTAG_TCK','GND','4.7k'),('JTAG_TDI','IO_1V8','4.7k'),('JTAG_TMS','IO_1V8','4.7k'),('JTAG_TDO','IO_1V8','4.7k')]
 for i,(net,rail,val) in enumerate(pulls):

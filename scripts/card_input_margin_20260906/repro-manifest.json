@@ -55,5 +55,5 @@
   "commands": [
     "KiCad Python scripts/card_input_margin_20260906/reproduce.py"
   ],
-  "runner_note": "Reconstructs exact historical input from local Git; copies the package into build/card-input-margin-reproduced; does not change CAD or fetch anything."
+  "runner_note": "Reconstructs the exact historical PCB and all three hash-checked repository dependencies from canonical_input.git_commit into the isolated build/card-input-margin-reproduced root. Uses NumPy/Shapely from build/routing-deps; never substitutes current part values into the frozen study. Does not change CAD or fetch anything."
 }

@@ -1,18 +1,21 @@
 * text=auto
 .gitattributes text eol=lf
-*.md text eol=lf
-*.py text eol=lf
+*.md -text whitespace=cr-at-eol
+*.py -text whitespace=cr-at-eol
 *.sh text eol=lf
-*.kicad_sch text eol=lf
-*.kicad_pcb text eol=lf
-*.kicad_pro text eol=lf
-*.kicad_sym text eol=lf
-*.kicad_mod text eol=lf
-*.kicad_dru text eol=lf
-sym-lib-table text eol=lf
-fp-lib-table text eol=lf
-*.json text eol=lf
-*.html text eol=lf
+# CAD and machine-readable provenance use byte SHA-256, including newlines.
+# Keep native exports identical after checkout on Windows or Linux.
+*.kicad_sch -text whitespace=cr-at-eol
+*.kicad_pcb -text whitespace=cr-at-eol
+*.kicad_pro -text whitespace=cr-at-eol
+*.kicad_sym -text whitespace=cr-at-eol
+*.kicad_mod -text whitespace=cr-at-eol
+*.kicad_dru -text whitespace=cr-at-eol
+sym-lib-table -text whitespace=cr-at-eol
+fp-lib-table -text whitespace=cr-at-eol
+*.json -text whitespace=cr-at-eol
+*.csv -text whitespace=cr-at-eol
+*.html -text whitespace=cr-at-eol
 # Preserve exact exported/vendor bytes used by the review SHA-256 manifests.
 review/** -text whitespace=cr-at-eol
 # Mechanical exchange files are immutable generated geometry, not source code.

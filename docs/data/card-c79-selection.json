@@ -1,0 +1,76 @@
+{
+  "manufacturer": "TDK",
+  "MPN": "C0603X7S1A104K030BC",
+  "nominal_nF": 100,
+  "rated_V": 10,
+  "tolerance_fraction": 0.1,
+  "temperature_C": [
+    -55,
+    125
+  ],
+  "temperature_characteristic": "X7S",
+  "temperature_bound_fraction": 0.22,
+  "body_mm": [
+    0.6,
+    0.3,
+    0.3
+  ],
+  "body_tolerance_mm": [
+    0.03,
+    0.03,
+    0.03
+  ],
+  "height_max_mm": 0.33,
+  "official_spec": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC",
+  "official_characterization": "https://product.tdk.cn/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c0603x7s1a104k030bc.pdf",
+  "characterization_sha256": "6360f673c74d48201312527fca9f5ef556c19af89f5d1e877bf5d0237b0b784b",
+  "PDF_date": "2016-01-03",
+  "visual_DC_reading": {
+    "1V_nF_approx": 90,
+    "2V_nF_approx": 70,
+    "at_RX_max_1p155V_nF_approx": 87,
+    "not_digitized_csv": true
+  },
+  "screen": {
+    "DC_bias_budget_nF": 80,
+    "tolerance_multiplier": 0.9,
+    "temperature_multiplier": 0.78,
+    "aging_assumption_multiplier": 0.95,
+    "AC_amplitude_unverified_allowance": 0.8,
+    "combined_budget_nF": 42.6816,
+    "classification": "Engineering screening allocation from typical curves, NOT a guaranteed minimum or PDN signoff. Separate multipliers can interact; 10uF C26 is retained."
+  },
+  "land": {
+    "PA_gap_mm": 0.3,
+    "PB_pad_length_mm": 0.25,
+    "PC_pad_width_mm": 0.3,
+    "centers_mm": [
+      -0.275,
+      0.275
+    ],
+    "Cu_pad_mm": [
+      0.25,
+      0.3
+    ],
+    "paste_pad_mm": [
+      0.225,
+      0.27
+    ],
+    "paste_linear_reduction": 0.9,
+    "source_ranges_mm": {
+      "PA": [
+        0.25,
+        0.35
+      ],
+      "PB": [
+        0.2,
+        0.3
+      ],
+      "PC": [
+        0.25,
+        0.35
+      ]
+    },
+    "note": "TDK recommended midpoint lands; retains stock KiCad package body/3D/courtyard. Stencil aperture is an assembly process proposal."
+  }
+}

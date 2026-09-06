@@ -1,13 +1,13 @@
 {
   "version": 2,
-  "generatedAt": "2026-09-05T13:24:47.410593+00:00",
+  "generatedAt": "2026-09-06T10:11:46.647917+00:00",
   "projects": [
     {
       "id": "card",
       "title": "X61 가속카드 A3",
       "revision": "A3",
       "pdf": "../docs/schematics/x61-accelerator-A3-review.pdf",
-      "pdf_sha256": "200c6525fc5b2b67d78c0126de7da0057430cab7fe6c564af07eb5091beb036e",
+      "pdf_sha256": "23512c421265c41b1ffde0f6d622f621b5e572f5d69f49a828ad47651607b4bc",
       "schematic": "../hardware/x61_accel/x61_accel.kicad_sch",
       "pages": [
         {
@@ -26,9 +26,9 @@
           "role": "입력 전류 제한, IO·core·aux buck 및 구성 reset",
           "path": "assets/schematic/card-02.png",
           "source": "../hardware/x61_accel/power.kicad_sch",
-          "source_sha256": "99569e7f28431a49598f7c868a7abd7f434f94d2aec6e92742f2297634184359",
-          "preview_sha256": "6f9527cfcbd1b7719826a332ab4242cd96925b0a25be4515ac7ccf593278344c",
-          "pdf_text_characters": 1387
+          "source_sha256": "030cf2ae7d0d69caf92f6280fb7016e238d5479ca6bab7d8cb1ace70b2229ba1",
+          "preview_sha256": "e7da2756a8f074c7c8bc35c4e7e959768727a596cd31ff78a37df44cd0c83e0d",
+          "pdf_text_characters": 1393
         },
         {
           "page": 3,
@@ -36,7 +36,7 @@
           "role": "FPGA–SPI 플래시, 1.8V JTAG, strap 및 측정 패드",
           "path": "assets/schematic/card-03.png",
           "source": "../hardware/x61_accel/configuration.kicad_sch",
-          "source_sha256": "475e0695df7dfc3707bc23ae1161824feedca5e63789071c5e3e2d6e29826921",
+          "source_sha256": "da45a0b95e631dcce6f4c8ccff9e9be5babbebd9ebd920fce2b2e7b9fd33a47d",
           "preview_sha256": "c92f4083bd7974a6fe0fc29c0250d29deb657ac0066d14161c876975fb26d1f6",
           "pdf_text_characters": 1230
         },
@@ -56,9 +56,9 @@
           "role": "아날로그 ferrite 필터 및 bank별 bulk 커패시터",
           "path": "assets/schematic/card-05.png",
           "source": "../hardware/x61_accel/filters.kicad_sch",
-          "source_sha256": "64c87709e5b45f43bdf1541615bdcef339c2c312028c61e308c079da41e3adc8",
-          "preview_sha256": "c76dcc2f7fc0568a0edaf7e0674776eb55ea6f1db18b653cadb28a40388a2823",
-          "pdf_text_characters": 849
+          "source_sha256": "9485b799a9a59c3e0d29e806011abf6592f8353cd47e278ba66acd16f43ed6f1",
+          "preview_sha256": "25e8ff340eb202091fb65d78463a0705bc2e45f3a5cf270cc87bf0f6e03eb500",
+          "pdf_text_characters": 851
         },
         {
           "page": 6,
@@ -66,8 +66,8 @@
           "role": "FPGA 전원 볼에 대응하는 100nF 디커플링",
           "path": "assets/schematic/card-06.png",
           "source": "../hardware/x61_accel/decoupling.kicad_sch",
-          "source_sha256": "1e96779e9a07b6c20b822f0dab12276349b6890b6f0d5e37c4ce22b1389bbb89",
-          "preview_sha256": "6901aaf9a8740ac5fbd647fb873482c33494351acef177d910c2528a2fb5d6d5",
+          "source_sha256": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
+          "preview_sha256": "4c0cd5459a7c83be954785b8ef56bceeee90ee345e62565568d290509925391d",
           "pdf_text_characters": 1852
         },
         {
@@ -106,8 +106,8 @@
           "role": "CC 전류 광고와 USB 구성 상태로 제한하는 USB 전원, 슬롯 우선 역류 방지 mux",
           "path": "assets/schematic/card-10.png",
           "source": "../hardware/x61_accel/source_selection.kicad_sch",
-          "source_sha256": "233721c8128f203a02cf965510535083516b0dd23f62340c470fb27077088728",
-          "preview_sha256": "d271fe1952c566824a6f6a43d48b3cd74c5579781751e29a4692d018b2526e0d",
+          "source_sha256": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+          "preview_sha256": "79a965790b76b5f54f425dc061a3f82db985a5b47c0581dc0ca9136d6b6c3636",
           "pdf_text_characters": 1644
         },
         {
@@ -146,9 +146,9 @@
           "role": "TPS386000 정밀 전압 감시 및 전원 안정 지연",
           "path": "assets/schematic/card-14.png",
           "source": "../hardware/x61_accel/power_sense_main.kicad_sch",
-          "source_sha256": "05d067ea44a728a77255843625d8751a212007544ddf95a90186d7a267dd9d7c",
-          "preview_sha256": "11a841ec42399a878e478c174a1b558ff87a1d3b4154f7d859b94fd611b415f7",
-          "pdf_text_characters": 1266
+          "source_sha256": "9a4291a8a053bff86abcbdabf6d21676a018b77c87b7425c11ec35ac31498739",
+          "preview_sha256": "d18220e31b92df01b6a31de25400284c46cc3b936a98fe31b9e78478cef2e768",
+          "pdf_text_characters": 1262
         },
         {
           "page": 15,
@@ -156,9 +156,9 @@
           "role": "SERDES 및 보조 아날로그 전원의 정밀 저전압 감시",
           "path": "assets/schematic/card-15.png",
           "source": "../hardware/x61_accel/power_sense_analog.kicad_sch",
-          "source_sha256": "525d3756b8e60362e67a007b46c8b724c4accb2ba39ef64bc9704c1e2de90f68",
-          "preview_sha256": "2363a5258b98fbadf45bc3ad9846e7c1d92a1bdc6a0ea5870048015f0fd252aa",
-          "pdf_text_characters": 1302
+          "source_sha256": "74a866ca128ecc5b6d90f9291e3a98e61c7b368ecacce8ebff34ae9cef78f1c4",
+          "preview_sha256": "13a26cbbea178371f99bb70c051628e193323040694caab5e10eac0abab04935",
+          "pdf_text_characters": 1298
         },
         {
           "page": 16,

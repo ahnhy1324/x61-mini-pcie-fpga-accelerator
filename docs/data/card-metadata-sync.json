@@ -1,0 +1,1353 @@
+{
+  "date": "2026-09-06",
+  "scope": "Metadata/UUID only; final adoption is owned by root",
+  "helper": "scripts/sync_card_metadata.py",
+  "helper_sha256": "6cf0be0efcd0ebdcd63d421483443401a233b45954023d257e336bbead79d051",
+  "canonical_sources": {
+    "source_files_sha256": {
+      "a2-connectivity.json": "f9d961b4f7c66cab4d13006543b51fd5460b51e1de78525a324fecdd034078bc",
+      "bom-a2.csv": "4df13d7985f67c9a6ade81a81ef59dbbbbab72065886c35bd9385206d137d901",
+      "configuration.kicad_sch": "da45a0b95e631dcce6f4c8ccff9e9be5babbebd9ebd920fce2b2e7b9fd33a47d",
+      "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
+      "decoupling.kicad_sch": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
+      "filters.kicad_sch": "9485b799a9a59c3e0d29e806011abf6592f8353cd47e278ba66acd16f43ed6f1",
+      "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+      "power.kicad_sch": "6103f027037386489d90847784856571b2aecccc410398fcd45d871bf67e7d1e",
+      "power_kelvin.kicad_sch": "814cd381e16649e9dcfe72b6e87157ec0a08195fec90df9ecba1a1e2cbd1b357",
+      "power_sense_analog.kicad_sch": "614c1befd30e100f570380da5683ac386c7c2b9872b2a6bf9d02c33444c26424",
+      "power_sense_main.kicad_sch": "ec6a14252af0d219e71e0f4a926314d5a4328e5ec392446b93b344d6404cff12",
+      "power_sequence.kicad_sch": "518903842e1518e989ed50845b4aa3b48fb06433425a90a2b697dcd6f17856c9",
+      "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+      "unused_io.kicad_sch": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+      "unused_io_2.kicad_sch": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+      "usb_bridge.kicad_sch": "807d046dfefc8f4c651297084016a209b047e652bb7035a6cfa64cf9af29a62c",
+      "usb_jtag.kicad_sch": "d6bc533cf3aa4cd6a832152494aa3fe103a97b6ac4facc0d7ac1814aca403aa2",
+      "usb_port.kicad_sch": "55444814e3119c64eba0ca2ddd6a9740463d8093d5372ec2b2a94f4fecc1235b",
+      "x61_accel.kicad_sch": "407d7742880e71babf24f374d73524431896cde31918e887923ea4e9504b0cd4"
+    },
+    "pcb_references": 307,
+    "bom_rows": 299,
+    "explicit_mpn_count": 40,
+    "bom_rows_without_explicit_mpn": [
+      "J1",
+      "U1",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "R1",
+      "R2",
+      "R3",
+      "U7",
+      "R4",
+      "R5",
+      "C5",
+      "U4",
+      "L1",
+      "R6",
+      "R7",
+      "C6",
+      "R8",
+      "U3",
+      "L2",
+      "R9",
+      "R10",
+      "C10",
+      "U5",
+      "L3",
+      "U2",
+      "R13",
+      "C19",
+      "C20",
+      "U8",
+      "R14",
+      "C21",
+      "R15",
+      "U6",
+      "J2",
+      "C22",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "FB1",
+      "C23",
+      "FB2",
+      "C24",
+      "FB3",
+      "C25",
+      "FB4",
+      "FB5",
+      "C28",
+      "C29",
+      "C30",
+      "C31",
+      "C32",
+      "C33",
+      "C34",
+      "C35",
+      "C36",
+      "C37",
+      "C38",
+      "C39",
+      "C40",
+      "C41",
+      "C42",
+      "C43",
+      "C44",
+      "C45",
+      "C46",
+      "C47",
+      "C48",
+      "C49",
+      "C50",
+      "C51",
+      "C52",
+      "C53",
+      "C54",
+      "C55",
+      "C56",
+      "C57",
+      "C58",
+      "C59",
+      "C60",
+      "C61",
+      "C62",
+      "C63",
+      "C64",
+      "C65",
+      "C66",
+      "C67",
+      "C68",
+      "C69",
+      "C70",
+      "C71",
+      "C72",
+      "C73",
+      "C74",
+      "C75",
+      "C76",
+      "C77",
+      "C78",
+      "C80",
+      "C81",
+      "C82",
+      "C83",
+      "TP1",
+      "TP2",
+      "TP3",
+      "TP4",
+      "TP5",
+      "TP6",
+      "TP7",
+      "TP8",
+      "TP9",
+      "TP10",
+      "TP11",
+      "U10",
+      "C84",
+      "U9",
+      "C85",
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "U30",
+      "U31",
+      "U32",
+      "R130",
+      "R131",
+      "R132",
+      "R133",
+      "R134",
+      "R135",
+      "R136",
+      "R137",
+      "C130",
+      "C131",
+      "C136",
+      "L4",
+      "TP30",
+      "TP31",
+      "TP32",
+      "TP33",
+      "TP34",
+      "J3",
+      "U12",
+      "U13",
+      "U40",
+      "D4",
+      "D5",
+      "R40",
+      "R41",
+      "R42",
+      "R43",
+      "R44",
+      "R45",
+      "C92",
+      "C93",
+      "U11",
+      "U14",
+      "Y1",
+      "U41",
+      "R46",
+      "R47",
+      "R48",
+      "R49",
+      "R50",
+      "R51",
+      "R52",
+      "R53",
+      "R54",
+      "R55",
+      "C95",
+      "C97",
+      "C98",
+      "C99",
+      "C100",
+      "C101",
+      "C102",
+      "C103",
+      "C104",
+      "C105",
+      "C106",
+      "C107",
+      "C108",
+      "C109",
+      "FB20",
+      "FB21",
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19",
+      "R56",
+      "R57",
+      "R58",
+      "R59",
+      "R60",
+      "R61",
+      "R62",
+      "C110",
+      "C111",
+      "C112",
+      "C113",
+      "C114",
+      "C115",
+      "TP12",
+      "TP13",
+      "TP14",
+      "TP15",
+      "TP16",
+      "TP17",
+      "TP18",
+      "TP19",
+      "R100",
+      "R101",
+      "C140",
+      "R102",
+      "R103",
+      "C141",
+      "R104",
+      "R105",
+      "C142",
+      "C143",
+      "U20",
+      "C148",
+      "R108",
+      "R109",
+      "C144",
+      "R110",
+      "R111",
+      "C145",
+      "C146",
+      "R115",
+      "U21",
+      "C149",
+      "U22",
+      "C150",
+      "R116",
+      "TP35",
+      "R117",
+      "TP36",
+      "R118",
+      "TP37",
+      "R119",
+      "TP38",
+      "R120",
+      "R121",
+      "R122",
+      "C151"
+    ],
+    "json_bom_schematic_agree": true
+  },
+  "original_uuid_board": "hardware/x61_accel/x61_accel.kicad_pcb",
+  "original_uuid_board_sha256": "8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04",
+  "uuid_map_source": "build/card-completion-rx-tx/uuid-restoration-map.json",
+  "uuid_map_source_sha256": "ac5ba2b9e4723d39ff1bf784b67f0b6a4db147d21ec8349c0f5105dc9fe71f25",
+  "selected_13": {
+    "U33": {
+      "value": "TPS2117DRLR",
+      "footprint": "Package_TO_SOT_SMD:SOT-583-8",
+      "manufacturer": "Texas Instruments",
+      "mpn": "TPS2117DRLR",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps2117.pdf",
+      "component_height_max_mm": 0.6
+    },
+    "R114": {
+      "value": "57.6k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Panasonic",
+      "mpn": "ERA2AEB5762X",
+      "datasheet": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2AEB5762X"
+    },
+    "R11": {
+      "value": "12.9k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Vishay",
+      "mpn": "TNPW040212K9BEED",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R12": {
+      "value": "3.92k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RT0402BRD073K92L",
+      "component_height_max_mm": 0.35,
+      "datasheet": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+    },
+    "R106": {
+      "value": "15k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Vishay",
+      "mpn": "TNPW040215K0BEED",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R107": {
+      "value": "2.98k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Cal-Chip Electronics",
+      "mpn": "RN04B2981CT10-25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+    },
+    "R112": {
+      "value": "15k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Vishay",
+      "mpn": "TNPW040215K0BEED",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R113": {
+      "value": "2.98k 0.1% 25ppm",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "manufacturer": "Cal-Chip Electronics",
+      "mpn": "RN04B2981CT10-25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+    },
+    "C15": {
+      "value": "3.3n 50V C0G 2%",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "manufacturer": "Murata",
+      "mpn": "GRM1555C1H332GE01D",
+      "component_height_max_mm": 0.55,
+      "datasheet": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+    },
+    "C26": {
+      "value": "10u 6.3V X5R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "manufacturer": "Murata",
+      "mpn": "GRM155R60J106ME05D",
+      "component_height_max_mm": 0.7,
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23"
+    },
+    "C27": {
+      "value": "10u 6.3V X5R",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "manufacturer": "Murata",
+      "mpn": "GRM155R60J106ME05D",
+      "component_height_max_mm": 0.7,
+      "datasheet": "https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23"
+    },
+    "R16": {
+      "value": "33",
+      "footprint": "Resistor_SMD:R_0201_0603Metric",
+      "manufacturer": "YAGEO",
+      "mpn": "RC0201FR-0733RL",
+      "component_height_max_mm": 0.26,
+      "datasheet": "https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL"
+    },
+    "C79": {
+      "value": "100n 10V X7S",
+      "footprint": "x61:C_0201_TDK_C0603",
+      "manufacturer": "TDK",
+      "mpn": "C0603X7S1A104K030BC",
+      "component_height_max_mm": 0.33,
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC"
+    }
+  },
+  "live_and_frozen_input_files_unchanged": true,
+  "failure_tests": {
+    "import_no_io": true,
+    "forced_after_mutation_failure_restores_metadata_and_uuid": true
+  },
+  "old_package_rejected_before_mutation": "Physical package update required before metadata sync: R16",
+  "fixtures": {
+    "six": {
+      "source": "build\\card-completion-eight-layer\\six-layer-merged.kicad_pcb",
+      "source_sha256": "67556b7635604a834b5ea3a832bae90047167f7921b2ed3acaf8d6c1a5ea9284",
+      "candidate": "build\\card-metadata-sync\\six-after.kicad_pcb",
+      "candidate_sha256": "dbcf3837695bd3810ed4e008466dcfcd9afa34019977e86c41d93aa60f2bbf83",
+      "copper_objects_preserved": 3295,
+      "pad_objects_preserved": 1326,
+      "saved_nonmetadata_tokens_identical": true,
+      "saved_nonmetadata_tokens_sha256": "898cd3ecb6f4a7bf605959fc62321ba5c0dffe2234b0f02dddc2ecd9568bd84d",
+      "native_save_reload_geometry_identical": true,
+      "same_native_object_pointers": true,
+      "second_apply_no_changes": true,
+      "native_drc_before": {
+        "errors": 0,
+        "warnings": 206,
+        "unconnected": 133,
+        "violation_types": [
+          {
+            "type": "track_dangling",
+            "severity": "warning",
+            "count": 61
+          },
+          {
+            "type": "via_dangling",
+            "severity": "warning",
+            "count": 113
+          },
+          {
+            "type": "hole_to_hole",
+            "severity": "warning",
+            "count": 2
+          },
+          {
+            "type": "lib_footprint_issues",
+            "severity": "warning",
+            "count": 22
+          },
+          {
+            "type": "silk_over_copper",
+            "severity": "warning",
+            "count": 4
+          },
+          {
+            "type": "silk_overlap",
+            "severity": "warning",
+            "count": 4
+          }
+        ]
+      },
+      "native_drc_after": {
+        "errors": 0,
+        "warnings": 206,
+        "unconnected": 133,
+        "violation_types": [
+          {
+            "type": "track_dangling",
+            "severity": "warning",
+            "count": 61
+          },
+          {
+            "type": "via_dangling",
+            "severity": "warning",
+            "count": 113
+          },
+          {
+            "type": "hole_to_hole",
+            "severity": "warning",
+            "count": 2
+          },
+          {
+            "type": "lib_footprint_issues",
+            "severity": "warning",
+            "count": 22
+          },
+          {
+            "type": "silk_over_copper",
+            "severity": "warning",
+            "count": 4
+          },
+          {
+            "type": "silk_overlap",
+            "severity": "warning",
+            "count": 4
+          }
+        ]
+      },
+      "metadata_changes": [
+        {
+          "ref": "R11",
+          "field": "Value",
+          "before": "32.8k 0.1% 25ppm",
+          "after": "12.9k 0.1% 25ppm"
+        },
+        {
+          "ref": "R11",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R11",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040212K9BEED"
+        },
+        {
+          "ref": "R11",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R11",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R12",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "3.92k 0.1% 25ppm"
+        },
+        {
+          "ref": "R12",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "YAGEO"
+        },
+        {
+          "ref": "R12",
+          "field": "MPN",
+          "before": null,
+          "after": "RT0402BRD073K92L"
+        },
+        {
+          "ref": "R12",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+        },
+        {
+          "ref": "R12",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.35"
+        },
+        {
+          "ref": "C15",
+          "field": "Value",
+          "before": "1.2n C0G 5%",
+          "after": "3.3n 50V C0G 2%"
+        },
+        {
+          "ref": "C15",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Murata"
+        },
+        {
+          "ref": "C15",
+          "field": "MPN",
+          "before": null,
+          "after": "GRM1555C1H332GE01D"
+        },
+        {
+          "ref": "C15",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+        },
+        {
+          "ref": "C15",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.55"
+        },
+        {
+          "ref": "R16",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.26"
+        },
+        {
+          "ref": "C26",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.7"
+        },
+        {
+          "ref": "C27",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.7"
+        },
+        {
+          "ref": "C79",
+          "field": "Datasheet",
+          "before": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c0603x7s1a104k030bc.pdf",
+          "after": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC"
+        },
+        {
+          "ref": "U33",
+          "field": "Value",
+          "before": "TPS2116DRLR",
+          "after": "TPS2117DRLR"
+        },
+        {
+          "ref": "U33",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Texas Instruments"
+        },
+        {
+          "ref": "U33",
+          "field": "MPN",
+          "before": null,
+          "after": "TPS2117DRLR"
+        },
+        {
+          "ref": "U33",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.ti.com/lit/ds/symlink/tps2117.pdf"
+        },
+        {
+          "ref": "U33",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.6"
+        },
+        {
+          "ref": "R106",
+          "field": "Value",
+          "before": "50.5k 0.1% 25ppm",
+          "after": "15k 0.1% 25ppm"
+        },
+        {
+          "ref": "R106",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R106",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040215K0BEED"
+        },
+        {
+          "ref": "R106",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R106",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R107",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "2.98k 0.1% 25ppm"
+        },
+        {
+          "ref": "R107",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Cal-Chip Electronics"
+        },
+        {
+          "ref": "R107",
+          "field": "MPN",
+          "before": null,
+          "after": "RN04B2981CT10-25"
+        },
+        {
+          "ref": "R107",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+        },
+        {
+          "ref": "R107",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R112",
+          "field": "Value",
+          "before": "50.5k 0.1% 25ppm",
+          "after": "15k 0.1% 25ppm"
+        },
+        {
+          "ref": "R112",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R112",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040215K0BEED"
+        },
+        {
+          "ref": "R112",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R112",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R113",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "2.98k 0.1% 25ppm"
+        },
+        {
+          "ref": "R113",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Cal-Chip Electronics"
+        },
+        {
+          "ref": "R113",
+          "field": "MPN",
+          "before": null,
+          "after": "RN04B2981CT10-25"
+        },
+        {
+          "ref": "R113",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+        },
+        {
+          "ref": "R113",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R114",
+          "field": "Value",
+          "before": "60.4k 0.1% 25ppm",
+          "after": "57.6k 0.1% 25ppm"
+        },
+        {
+          "ref": "R114",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Panasonic"
+        },
+        {
+          "ref": "R114",
+          "field": "MPN",
+          "before": null,
+          "after": "ERA2AEB5762X"
+        },
+        {
+          "ref": "R114",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2AEB5762X"
+        }
+      ],
+      "uuid_changes": [
+        {
+          "ref": "C26",
+          "pad": "footprint",
+          "old_uuid": "a76a11ff-224b-4852-8fde-84b84ec2ea0d",
+          "new_uuid": "3f74abc4-f632-4d80-8c6f-695a418c908a"
+        },
+        {
+          "ref": "C26",
+          "pad": "1",
+          "old_uuid": "acd8dd45-e872-4a10-ab7d-7c9d5e8cd434",
+          "new_uuid": "0b8334b2-caae-42c5-a2b0-5dddbb34e165"
+        },
+        {
+          "ref": "C26",
+          "pad": "2",
+          "old_uuid": "70d0f85e-bfab-4104-a8c4-c871eb972047",
+          "new_uuid": "d1bdf2ea-b637-4bd2-bb66-2e2bcca82d17"
+        },
+        {
+          "ref": "C27",
+          "pad": "footprint",
+          "old_uuid": "14d327e8-0d22-4428-b256-4acda4536f25",
+          "new_uuid": "ec257aeb-83f7-49ad-8841-a4ae90fd68de"
+        },
+        {
+          "ref": "C27",
+          "pad": "1",
+          "old_uuid": "1fd96a63-5b4f-42af-8650-461cb103927e",
+          "new_uuid": "4dd2e429-d568-496d-a4b5-d11bda1c591e"
+        },
+        {
+          "ref": "C27",
+          "pad": "2",
+          "old_uuid": "5af0e623-ed04-4a7a-afc3-321c3c6a24f7",
+          "new_uuid": "15b076ca-8a51-472a-bf17-b78753970084"
+        },
+        {
+          "ref": "R16",
+          "pad": "footprint",
+          "old_uuid": "bf9890c0-b5fc-4f61-9b89-682ea11ffe41",
+          "new_uuid": "40f48f49-3cd3-47da-a7fb-b48021e240b4"
+        },
+        {
+          "ref": "R16",
+          "pad": "1",
+          "old_uuid": "25ca2052-e5df-46aa-b35c-43e3348a4211",
+          "new_uuid": "4a16dfae-d2a1-412f-805b-159606730d1d"
+        },
+        {
+          "ref": "R16",
+          "pad": "2",
+          "old_uuid": "af3a6841-2489-4de0-9ebc-d0379b460c4d",
+          "new_uuid": "43cd76e6-21fa-48c1-b655-8700660fd06a"
+        },
+        {
+          "ref": "C79",
+          "pad": "footprint",
+          "old_uuid": "7e3d502a-4d8a-4436-bc40-3227e1a17b9f",
+          "new_uuid": "d45e2750-4355-4e3b-9999-e4c6095c44b0"
+        },
+        {
+          "ref": "C79",
+          "pad": "1",
+          "old_uuid": "c257729e-9f6c-47ea-84d7-454f9d6183c9",
+          "new_uuid": "7c43ac6d-5a9f-4abc-81e5-625c9dc40f1f"
+        },
+        {
+          "ref": "C79",
+          "pad": "2",
+          "old_uuid": "52432ea5-d1bd-421c-b4d1-7e44d1457ead",
+          "new_uuid": "2d6da4dc-3ee3-4fca-986d-7dc39a507695"
+        }
+      ]
+    },
+    "eight": {
+      "source": "build\\card-completion-eight-layer\\result.kicad_pcb",
+      "source_sha256": "6b40ce53bb6f9fd8d81568609dbb38a7ac895058352b7e571343cd4240e6577d",
+      "candidate": "build\\card-metadata-sync\\eight-after.kicad_pcb",
+      "candidate_sha256": "63298feb9bb46e0681846917820c4a296bbfe297a8a8836fb5e2dc8a360e54b5",
+      "copper_objects_preserved": 3811,
+      "pad_objects_preserved": 1326,
+      "saved_nonmetadata_tokens_identical": true,
+      "saved_nonmetadata_tokens_sha256": "6f9da385291675b23046a3d2f162f317fc3b89fd0b303d2d9c512ec1d116934f",
+      "native_save_reload_geometry_identical": true,
+      "same_native_object_pointers": true,
+      "second_apply_no_changes": true,
+      "native_drc_before": {
+        "errors": 0,
+        "warnings": 141,
+        "unconnected": 86,
+        "violation_types": [
+          {
+            "type": "track_dangling",
+            "severity": "warning",
+            "count": 59
+          },
+          {
+            "type": "via_dangling",
+            "severity": "warning",
+            "count": 50
+          },
+          {
+            "type": "hole_to_hole",
+            "severity": "warning",
+            "count": 2
+          },
+          {
+            "type": "lib_footprint_issues",
+            "severity": "warning",
+            "count": 22
+          },
+          {
+            "type": "silk_over_copper",
+            "severity": "warning",
+            "count": 4
+          },
+          {
+            "type": "silk_overlap",
+            "severity": "warning",
+            "count": 4
+          }
+        ]
+      },
+      "native_drc_after": {
+        "errors": 0,
+        "warnings": 141,
+        "unconnected": 86,
+        "violation_types": [
+          {
+            "type": "track_dangling",
+            "severity": "warning",
+            "count": 59
+          },
+          {
+            "type": "via_dangling",
+            "severity": "warning",
+            "count": 50
+          },
+          {
+            "type": "hole_to_hole",
+            "severity": "warning",
+            "count": 2
+          },
+          {
+            "type": "lib_footprint_issues",
+            "severity": "warning",
+            "count": 22
+          },
+          {
+            "type": "silk_over_copper",
+            "severity": "warning",
+            "count": 4
+          },
+          {
+            "type": "silk_overlap",
+            "severity": "warning",
+            "count": 4
+          }
+        ]
+      },
+      "metadata_changes": [
+        {
+          "ref": "R11",
+          "field": "Value",
+          "before": "32.8k 0.1% 25ppm",
+          "after": "12.9k 0.1% 25ppm"
+        },
+        {
+          "ref": "R11",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R11",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040212K9BEED"
+        },
+        {
+          "ref": "R11",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R11",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R12",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "3.92k 0.1% 25ppm"
+        },
+        {
+          "ref": "R12",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "YAGEO"
+        },
+        {
+          "ref": "R12",
+          "field": "MPN",
+          "before": null,
+          "after": "RT0402BRD073K92L"
+        },
+        {
+          "ref": "R12",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L"
+        },
+        {
+          "ref": "R12",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.35"
+        },
+        {
+          "ref": "C15",
+          "field": "Value",
+          "before": "1.2n C0G 5%",
+          "after": "3.3n 50V C0G 2%"
+        },
+        {
+          "ref": "C15",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Murata"
+        },
+        {
+          "ref": "C15",
+          "field": "MPN",
+          "before": null,
+          "after": "GRM1555C1H332GE01D"
+        },
+        {
+          "ref": "C15",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD"
+        },
+        {
+          "ref": "C15",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.55"
+        },
+        {
+          "ref": "R16",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.26"
+        },
+        {
+          "ref": "C26",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.7"
+        },
+        {
+          "ref": "C27",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.7"
+        },
+        {
+          "ref": "C79",
+          "field": "Datasheet",
+          "before": "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c0603x7s1a104k030bc.pdf",
+          "after": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC"
+        },
+        {
+          "ref": "U33",
+          "field": "Value",
+          "before": "TPS2116DRLR",
+          "after": "TPS2117DRLR"
+        },
+        {
+          "ref": "U33",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Texas Instruments"
+        },
+        {
+          "ref": "U33",
+          "field": "MPN",
+          "before": null,
+          "after": "TPS2117DRLR"
+        },
+        {
+          "ref": "U33",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.ti.com/lit/ds/symlink/tps2117.pdf"
+        },
+        {
+          "ref": "U33",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.6"
+        },
+        {
+          "ref": "R106",
+          "field": "Value",
+          "before": "50.5k 0.1% 25ppm",
+          "after": "15k 0.1% 25ppm"
+        },
+        {
+          "ref": "R106",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R106",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040215K0BEED"
+        },
+        {
+          "ref": "R106",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R106",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R107",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "2.98k 0.1% 25ppm"
+        },
+        {
+          "ref": "R107",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Cal-Chip Electronics"
+        },
+        {
+          "ref": "R107",
+          "field": "MPN",
+          "before": null,
+          "after": "RN04B2981CT10-25"
+        },
+        {
+          "ref": "R107",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+        },
+        {
+          "ref": "R107",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R112",
+          "field": "Value",
+          "before": "50.5k 0.1% 25ppm",
+          "after": "15k 0.1% 25ppm"
+        },
+        {
+          "ref": "R112",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Vishay"
+        },
+        {
+          "ref": "R112",
+          "field": "MPN",
+          "before": null,
+          "after": "TNPW040215K0BEED"
+        },
+        {
+          "ref": "R112",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+        },
+        {
+          "ref": "R112",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R113",
+          "field": "Value",
+          "before": "10k 0.1% 25ppm",
+          "after": "2.98k 0.1% 25ppm"
+        },
+        {
+          "ref": "R113",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Cal-Chip Electronics"
+        },
+        {
+          "ref": "R113",
+          "field": "MPN",
+          "before": null,
+          "after": "RN04B2981CT10-25"
+        },
+        {
+          "ref": "R113",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf"
+        },
+        {
+          "ref": "R113",
+          "field": "HeightMax_mm",
+          "before": null,
+          "after": "0.4"
+        },
+        {
+          "ref": "R114",
+          "field": "Value",
+          "before": "60.4k 0.1% 25ppm",
+          "after": "57.6k 0.1% 25ppm"
+        },
+        {
+          "ref": "R114",
+          "field": "Manufacturer",
+          "before": null,
+          "after": "Panasonic"
+        },
+        {
+          "ref": "R114",
+          "field": "MPN",
+          "before": null,
+          "after": "ERA2AEB5762X"
+        },
+        {
+          "ref": "R114",
+          "field": "Datasheet",
+          "before": "",
+          "after": "https://industrial.panasonic.com/ww/products/pt/high-precision-chip-resistors/models/ERA2AEB5762X"
+        }
+      ],
+      "uuid_changes": [
+        {
+          "ref": "C26",
+          "pad": "footprint",
+          "old_uuid": "a76a11ff-224b-4852-8fde-84b84ec2ea0d",
+          "new_uuid": "3f74abc4-f632-4d80-8c6f-695a418c908a"
+        },
+        {
+          "ref": "C26",
+          "pad": "1",
+          "old_uuid": "acd8dd45-e872-4a10-ab7d-7c9d5e8cd434",
+          "new_uuid": "0b8334b2-caae-42c5-a2b0-5dddbb34e165"
+        },
+        {
+          "ref": "C26",
+          "pad": "2",
+          "old_uuid": "70d0f85e-bfab-4104-a8c4-c871eb972047",
+          "new_uuid": "d1bdf2ea-b637-4bd2-bb66-2e2bcca82d17"
+        },
+        {
+          "ref": "C27",
+          "pad": "footprint",
+          "old_uuid": "14d327e8-0d22-4428-b256-4acda4536f25",
+          "new_uuid": "ec257aeb-83f7-49ad-8841-a4ae90fd68de"
+        },
+        {
+          "ref": "C27",
+          "pad": "1",
+          "old_uuid": "1fd96a63-5b4f-42af-8650-461cb103927e",
+          "new_uuid": "4dd2e429-d568-496d-a4b5-d11bda1c591e"
+        },
+        {
+          "ref": "C27",
+          "pad": "2",
+          "old_uuid": "5af0e623-ed04-4a7a-afc3-321c3c6a24f7",
+          "new_uuid": "15b076ca-8a51-472a-bf17-b78753970084"
+        },
+        {
+          "ref": "R16",
+          "pad": "footprint",
+          "old_uuid": "bf9890c0-b5fc-4f61-9b89-682ea11ffe41",
+          "new_uuid": "40f48f49-3cd3-47da-a7fb-b48021e240b4"
+        },
+        {
+          "ref": "R16",
+          "pad": "1",
+          "old_uuid": "25ca2052-e5df-46aa-b35c-43e3348a4211",
+          "new_uuid": "4a16dfae-d2a1-412f-805b-159606730d1d"
+        },
+        {
+          "ref": "R16",
+          "pad": "2",
+          "old_uuid": "af3a6841-2489-4de0-9ebc-d0379b460c4d",
+          "new_uuid": "43cd76e6-21fa-48c1-b655-8700660fd06a"
+        },
+        {
+          "ref": "C79",
+          "pad": "footprint",
+          "old_uuid": "7e3d502a-4d8a-4436-bc40-3227e1a17b9f",
+          "new_uuid": "d45e2750-4355-4e3b-9999-e4c6095c44b0"
+        },
+        {
+          "ref": "C79",
+          "pad": "1",
+          "old_uuid": "c257729e-9f6c-47ea-84d7-454f9d6183c9",
+          "new_uuid": "7c43ac6d-5a9f-4abc-81e5-625c9dc40f1f"
+        },
+        {
+          "ref": "C79",
+          "pad": "2",
+          "old_uuid": "52432ea5-d1bd-421c-b4d1-7e44d1457ead",
+          "new_uuid": "2d6da4dc-3ee3-4fca-986d-7dc39a507695"
+        }
+      ]
+    }
+  },
+  "C79": {
+    "manufacturer": "TDK",
+    "mpn": "C0603X7S1A104K030BC",
+    "manufacturer_document": "https://product.tdk.cn/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c0603x7s1a104k030bc.pdf",
+    "manufacturer_document_sha256": "6360f673c74d48201312527fca9f5ef556c19af89f5d1e877bf5d0237b0b784b",
+    "document_date": "2016-01-03",
+    "body_nominal_mm": [
+      0.6,
+      0.3,
+      0.3
+    ],
+    "body_tolerance_each_axis_mm": 0.03,
+    "height_max_mm": 0.33,
+    "model": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0201_0603Metric.step",
+    "model_status": "stock",
+    "model_sha256": "453afba1c6e8ad718c79c3b370606cdf345221d24ac8202778236e8b3bfb19c7",
+    "model_measured_method": "OpenCascade STEPControl_Reader + BRepBndLib.AddOptimal; source coordinates in mm",
+    "model_bounds_mm": [
+      [
+        -0.3,
+        0.3
+      ],
+      [
+        -0.15,
+        0.15
+      ],
+      [
+        -0.0,
+        0.3
+      ]
+    ],
+    "model_extent_mm": [
+      0.6,
+      0.3,
+      0.3
+    ],
+    "model_change_required": false,
+    "tolerance_and_solder_not_modeled": true,
+    "binding_matches_local_footprint_and_is_unchanged": true
+  }
+}

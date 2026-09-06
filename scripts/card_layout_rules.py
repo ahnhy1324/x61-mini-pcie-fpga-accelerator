@@ -1,9 +1,12 @@
-"""Explicit A3 routing/DFM constraints, JLC06101H-3313 supplier stackup.
+"""Explicit A3 routing/DFM constraints and requested PCBWay custom 1 oz stack.
 
-Primary calculator responses are archived under hardware/x61_accel/jlc-primary-sources.
-Supplier nominal finished 1.03 +/-10% is wider than the Mini Card thickness
-envelope: request guaranteed 0.9..1.1 mm finished thickness before fabrication.
-Controlled impedance requires coupon verification and vendor compensation.
+Outer reference gaps/core dielectrics retain the original JLC design geometry.
+The central 2116 dielectric is 0.109 mm; all inner Cu is nominal 0.035 mm.
+Use 0.0249 mm minimum inner Cu for process-corner PI, not the nominal value.
+Metal-to-metal/model-with-mask sums are 1.0178/1.0482 mm, respectively.
+Finished plated contact thickness must be 0.9..1.1 mm. This is a design
+request; factory stack/material/impedance-coupon approval remains required.
+See docs/card-stackup-selection.md and docs/card-fabrication-requirements.md.
 """
 import copy
 
@@ -13,13 +16,13 @@ STACKUP = '''(stackup
   (layer "F.Mask" (type "Top Solder Mask") (thickness 0.0152) (epsilon_r 3.8))
   (layer "F.Cu" (type "copper") (thickness 0.035))
   (layer "dielectric 1" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
-  (layer "In1.Cu" (type "copper") (thickness 0.0152))
+  (layer "In1.Cu" (type "copper") (thickness 0.035))
   (layer "dielectric 2" (type "core") (thickness 0.25) (material "FR4") (epsilon_r 4.23))
-  (layer "In2.Cu" (type "copper") (thickness 0.0152))
-  (layer "dielectric 3" (type "prepreg") (thickness 0.2028) (material "FR4") (epsilon_r 4.4))
-  (layer "In3.Cu" (type "copper") (thickness 0.0152))
+  (layer "In2.Cu" (type "copper") (thickness 0.035))
+  (layer "dielectric 3" (type "prepreg") (thickness 0.109) (material "2116") (epsilon_r 4.45))
+  (layer "In3.Cu" (type "copper") (thickness 0.035))
   (layer "dielectric 4" (type "core") (thickness 0.25) (material "FR4") (epsilon_r 4.23))
-  (layer "In4.Cu" (type "copper") (thickness 0.0152))
+  (layer "In4.Cu" (type "copper") (thickness 0.035))
   (layer "dielectric 5" (type "prepreg") (thickness 0.0994) (material "3313") (epsilon_r 4.1))
   (layer "B.Cu" (type "copper") (thickness 0.035))
   (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.0152) (epsilon_r 3.8))

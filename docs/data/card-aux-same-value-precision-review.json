@@ -1,0 +1,294 @@
+{
+  "date": "2026-09-06",
+  "status": "research_only_no_CAD_or_BOM_change",
+  "source": {
+    "path": "scripts/card_power_design.py",
+    "sha256": "b0748101b0a0aac5fa05ac4844f40925bd05e06f4f6477f886542d46093407b4"
+  },
+  "regulator_unchanged": {
+    "nominal": 2.574489795918367,
+    "minimum_dc": 2.5383489343471672,
+    "maximum_dc": 2.6108774702566366,
+    "allowed_ripple_peak": 0.008
+  },
+  "temperature": "65 K independent per resistor, no claim of manufacturer 20 C initial-reference specification",
+  "fem_comparison_input": {
+    "source": "Root message: e2cf GND widening candidate, independent D results",
+    "aux_spatial_mV": 2.120047,
+    "aux_ground_mV": 4.946448,
+    "serdes2_ground_mV": 5.237252,
+    "note": "Frozen comparison values. Exact candidate and resistor-corner-dependent GND model must be rebound if selected."
+  },
+  "candidates": [
+    {
+      "mpn": "P2TC0402D1502LNTA",
+      "refs": [
+        "R106",
+        "R112"
+      ],
+      "R_ohm": 15000,
+      "tolerance": 0.0001,
+      "tcr_ppm": 2,
+      "official": "https://www.vishay.com/docs/53080/p2tc.pdf",
+      "source": "https://www.digikey.com/en/products/detail/vishay-sfernice/P2TC0402D1502LNTA/15858149",
+      "stock_observed": 4,
+      "stock_evidence": "opened page crawled today",
+      "price_usd": {
+        "1": 21.53,
+        "10": 17.891,
+        "50": 15.9186
+      },
+      "package_mm": {
+        "nominal": [
+          1,
+          0.6,
+          0.5
+        ],
+        "maximum": [
+          1.152,
+          0.727,
+          0.627
+        ]
+      },
+      "suggested_land": {
+        "Zmax": 1.55,
+        "Gmin": 0.15,
+        "Xmax": 0.73
+      },
+      "current_pad_width_mm": 0.64,
+      "fit": "Height within B-side 1.35 mm; body and suggested land wider than current standard0402. Not a confirmed same-footprint drop-in.",
+      "solder_heat_requirement_delta_R_fraction": 0.0005,
+      "recommended": false
+    },
+    {
+      "mpn": "RG1005N-153-W-T5",
+      "refs": [
+        "R106",
+        "R112"
+      ],
+      "R_ohm": 15000,
+      "tolerance": 0.0005,
+      "tcr_ppm": 10,
+      "official": "https://www.susumu.co.jp/dl/?filename=n_catalog_partition01_en.pdf&type=application/pdf",
+      "source": "https://www.digikey.com/en/products/detail/susumu/RG1005N-153-W-T5/1251891",
+      "stock_observed": 2007,
+      "stock_evidence": "opened page cached six months; current-day exact stock not claimed; more-recent search indexed1997",
+      "price_usd": {
+        "1": 0.82,
+        "10": 0.684,
+        "25": 0.6344,
+        "50": 0.5998
+      },
+      "package_mm": {
+        "nominal": [
+          1,
+          0.5,
+          0.35
+        ],
+        "maximum": [
+          1.05,
+          0.55,
+          0.4
+        ]
+      },
+      "solder_heat_requirement": "±(0.05%+0.01ohm), 260±5 C10s; 500ppm table slightly optimistic by .6667ppm for this candidate",
+      "recommended": false
+    },
+    {
+      "mpn": "RN73H1ETTP2981B10",
+      "refs": [
+        "R107",
+        "R113"
+      ],
+      "R_ohm": 2980,
+      "tolerance": 0.001,
+      "tcr_ppm": 10,
+      "source": "https://www.mouser.tw/c/passive-components/resistors/film-resistors/?resistance=2.98+kOhms&termination+style=SMD%2FSMT",
+      "stock_observed": 0,
+      "moq": 10000,
+      "stock_evidence": "indexed Mouser category: no stock, reel MOQ10000; no small-quantity stock verified",
+      "recommended": false
+    }
+  ],
+  "unverified": [
+    "Exact Stackpole 15k/2.98k 0.01%5ppm purchase SKU and stock not found. Family resistance range is not an orderable stocked-part proof.",
+    "P2TC2.98k exact stock not verified.",
+    "Panasonic ERA-2VRW1502X distributor TCR conflict10vs15ppm; not selected."
+  ],
+  "positions_mm": {
+    "R106": [
+      106.65,
+      99.55,
+      "B.Cu",
+      -90
+    ],
+    "R107": [
+      106.65,
+      101.55,
+      "B.Cu",
+      -90
+    ],
+    "R112": [
+      124.05,
+      100.8,
+      "B.Cu",
+      -90
+    ],
+    "R113": [
+      124.05,
+      102.8,
+      "B.Cu",
+      -90
+    ]
+  },
+  "position_source": "build/card-completion-eight-power-integrated/completed.kicad_pcb",
+  "position_source_sha256": "e8b707638ce8a66797ca7f0dec64e6ffa2eac7e3274f64a09bae95cb4d9c6655",
+  "scenarios": [
+    {
+      "name": "baseline_60K",
+      "top_error": 0.0025,
+      "bottom_error": 0.0025,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3789710641234585,
+      "maximum_fall": 2.4481262528857797,
+      "maximum_release": 2.508714131979487,
+      "fall_margin_mV": 3.97106412345849,
+      "aux_fall_remaining_mV": -3.09543087654151,
+      "serdes2_fall_remaining_mV": -1.26618787654151,
+      "aux_release_before_pcb_and_ground_mV": 19.134802367680503,
+      "serdes2_release_before_pcb_and_ground_mV": 20.384802367680255
+    },
+    {
+      "name": "baseline_65K",
+      "top_error": 0.002625,
+      "bottom_error": 0.002625,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3784752392167627,
+      "maximum_fall": 2.4486373045686967,
+      "maximum_release": 2.509237832296263,
+      "fall_margin_mV": 3.4752392167627377,
+      "aux_fall_remaining_mV": -3.591255783237262,
+      "serdes2_fall_remaining_mV": -1.762012783237262,
+      "aux_release_before_pcb_and_ground_mV": 18.611102050904105,
+      "serdes2_release_before_pcb_and_ground_mV": 19.861102050903856
+    },
+    {
+      "name": "P2TC_upper_65K",
+      "top_error": 0.00023,
+      "bottom_error": 0.002625,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3832375647692623,
+      "maximum_fall": 2.443753218949006,
+      "maximum_release": 2.5042328756989813,
+      "fall_margin_mV": 8.237564769262296,
+      "aux_fall_remaining_mV": 1.1710697692622958,
+      "serdes2_fall_remaining_mV": 3.0003127692622957,
+      "aux_release_before_pcb_and_ground_mV": 23.616058648185945,
+      "serdes2_release_before_pcb_and_ground_mV": 24.866058648185696
+    },
+    {
+      "name": "P2TC_upper_selected_solder500ppm",
+      "top_error": 0.00073,
+      "bottom_error": 0.002625,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.382243342315713,
+      "maximum_fall": 2.444772861040799,
+      "maximum_release": 2.5052777518153238,
+      "fall_margin_mV": 7.243342315712997,
+      "aux_fall_remaining_mV": 0.1768473157129975,
+      "serdes2_fall_remaining_mV": 2.0060903157129975,
+      "aux_release_before_pcb_and_ground_mV": 22.571182531843537,
+      "serdes2_release_before_pcb_and_ground_mV": 23.821182531843288
+    },
+    {
+      "name": "P2TC_upper_both_solder500ppm",
+      "top_error": 0.00073,
+      "bottom_error": 0.003125,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.381253127429201,
+      "maximum_fall": 2.445796257949785,
+      "maximum_release": 2.506326480330968,
+      "fall_margin_mV": 6.253127429201033,
+      "aux_fall_remaining_mV": -0.8133675707989667,
+      "serdes2_fall_remaining_mV": 1.0158754292010332,
+      "aux_release_before_pcb_and_ground_mV": 21.522454016199344,
+      "serdes2_release_before_pcb_and_ground_mV": 22.772454016199095
+    },
+    {
+      "name": "Susumu_upper_65K",
+      "top_error": 0.00115,
+      "bottom_error": 0.002625,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3814081954547324,
+      "maximum_fall": 2.445629360397906,
+      "maximum_release": 2.506155447753052,
+      "fall_margin_mV": 6.408195454732368,
+      "aux_fall_remaining_mV": -0.6582995452676315,
+      "serdes2_fall_remaining_mV": 1.1709434547323685,
+      "aux_release_before_pcb_and_ground_mV": 21.693486594115186,
+      "serdes2_release_before_pcb_and_ground_mV": 22.943486594114937
+    },
+    {
+      "name": "Susumu_upper_both_solder500ppm",
+      "top_error": 0.00165,
+      "bottom_error": 0.003125,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3794246697778805,
+      "maximum_fall": 2.447673340237029,
+      "maximum_release": 2.5082500165114605,
+      "fall_margin_mV": 4.424669777880474,
+      "aux_fall_remaining_mV": -2.6418252221195253,
+      "serdes2_fall_remaining_mV": -0.8125822221195254,
+      "aux_release_before_pcb_and_ground_mV": 19.598917835706775,
+      "serdes2_release_before_pcb_and_ground_mV": 20.848917835706526
+    },
+    {
+      "name": "P2TC_upper_KOA_bottom_unstocked",
+      "top_error": 0.00023,
+      "bottom_error": 0.00165,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3851722947994567,
+      "maximum_fall": 2.4417615389977048,
+      "maximum_release": 2.5021918967389842,
+      "fall_margin_mV": 10.172294799456694,
+      "aux_fall_remaining_mV": 3.105799799456694,
+      "serdes2_fall_remaining_mV": 4.935042799456694,
+      "aux_release_before_pcb_and_ground_mV": 25.657037608183053,
+      "serdes2_release_before_pcb_and_ground_mV": 26.907037608182804
+    },
+    {
+      "name": "theoretical_both_001pct_5ppm",
+      "top_error": 0.00042500000000000003,
+      "bottom_error": 0.00042500000000000003,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3872198556966153,
+      "maximum_fall": 2.439661464779629,
+      "maximum_release": 2.500039838675783,
+      "fall_margin_mV": 12.219855696615323,
+      "aux_fall_remaining_mV": 5.153360696615323,
+      "serdes2_fall_remaining_mV": 6.982603696615323,
+      "aux_release_before_pcb_and_ground_mV": 27.80909567138412,
+      "serdes2_release_before_pcb_and_ground_mV": 29.059095671383872
+    },
+    {
+      "name": "theoretical_both_001pct_5ppm_solder500ppm",
+      "top_error": 0.000925,
+      "bottom_error": 0.000925,
+      "nominal_fall": 2.4134228187919464,
+      "minimum_fall": 2.3852290676992367,
+      "maximum_fall": 2.4416979575381856,
+      "maximum_release": 2.5021267350298486,
+      "fall_margin_mV": 10.229067699236705,
+      "aux_fall_remaining_mV": 3.162572699236705,
+      "serdes2_fall_remaining_mV": 4.991815699236705,
+      "aux_release_before_pcb_and_ground_mV": 25.722199317318672,
+      "serdes2_release_before_pcb_and_ground_mV": 26.972199317318424
+    }
+  ],
+  "decision": "No verified drop-in stocked four-part precision combination meets current AUX physical+ground bound including both-resistor ±500ppm solder sensitivity. Keep current canonical unchanged. Theoretical bounds quantify target, not purchase availability.",
+  "datasheet_files": {
+    "p2tc.pdf": "fff6ea6d744a962c8e206cc8172144abcc63d6aa5979ea00923beb8c783d7780",
+    "susumu-rg-current.pdf": "6f94347f479933c9cc42a094366d61220ad59e3de780bf7aeda067a0a1fbc206",
+    "susumu-rg.pdf": "9a29985a67a9b9c620efd3cd09c0713da3963aa67c00215a182dee00f8472ecf"
+  }
+}
