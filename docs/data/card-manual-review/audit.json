@@ -1,73 +1,550 @@
 {
-  "source_sha256": "29610c8e8105de7c525b5a9bd15d4a0caf8f743b0be9f7541b461830890e013c",
-  "candidate_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
-  "method": "Exact reviewed copper delta integration; no routing search",
-  "integrated_delta_path": "build\\card-eight-manual-tck-terminal17\\delta.json",
-  "integrated_delta_sha256": "18968cb1ca371dc20a324f0641d400401e634096ce126c8d342c2d2181759496",
-  "delta": {
-    "source": "build\\card-eight-manual-serdes-terminal17\\candidate.kicad_pcb",
-    "source_sha256": "49d6c6e31a70d9fa4772842311345d2a63594be01c22329471049eeba3b1aae4",
-    "candidate": "build\\card-eight-manual-tck-terminal17\\candidate.kicad_pcb",
-    "candidate_sha256": "24acc0492c31220561c6ae304a3962e188cfc2c149b41ba4f667d8823bef3bc1",
-    "manual_no_route_search": true,
-    "removed": [
+  "source_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+  "candidate_sha256": "b3834f0e29b914c5886b5888a21788492e349bb3dc2e465804d20d6b4ac3821e",
+  "method": "Manual12terminal-track retirement with actual positive-contact proof; TP14 existing3segment lead widened0.10-to0.15mm, unchanged centerline and vias. No autoroute/path search or automatic pruning.",
+  "removed": [
+    {
+      "uuid": "0fd59d93-c18c-4b81-b331-4323349eeaa1",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        120950000,
+        86250000,
+        120950000,
+        91500000
+      ]
+    },
+    {
+      "uuid": "28f5b254-05c5-4544-8685-6b3be221008c",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        120950000,
+        86250000,
+        121650000,
+        85550000
+      ]
+    },
+    {
+      "uuid": "4dd840ee-4503-4ffa-bf19-ff6f4742b210",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        108700000,
+        91025000,
+        110200000,
+        90200000
+      ]
+    },
+    {
+      "uuid": "62d751c0-17a2-4501-a9d0-1a531c2264bb",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        110200000,
+        90200000,
+        110399999,
+        90200000
+      ]
+    },
+    {
+      "uuid": "761236f4-4a88-4c57-90e4-84d5f1d8b10a",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        110399999,
+        90200000,
+        111000000,
+        89600000
+      ]
+    },
+    {
+      "uuid": "bbaa9db4-2d8a-46ab-b46e-b7fbb8c4f778",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        120950000,
+        91500000,
+        121050000,
+        91600000
+      ]
+    },
+    {
+      "uuid": "c4844095-81c2-4a27-b172-69544ba4cdc1",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        12,
+        100000,
+        102300000,
+        110350000,
+        102300000,
+        110850000
+      ]
+    },
+    {
+      "uuid": "d30aaa7d-fe60-4e2c-a737-a5a3cdd1f260",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        12,
+        100000,
+        101550000,
+        112850000,
+        102750000,
+        111650000
+      ]
+    },
+    {
+      "uuid": "d5a57a86-6b42-4d65-88c7-ae955637c25a",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        12,
+        100000,
+        102750000,
+        111300000,
+        102750000,
+        111650000
+      ]
+    },
+    {
+      "uuid": "dcf68c31-1513-4868-80a6-f41b0c714f8e",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        121050000,
+        91600000,
+        121050000,
+        92550000
+      ]
+    },
+    {
+      "uuid": "ed91b879-4c3f-4c29-8fb1-29ee2e77546d",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        12,
+        100000,
+        102300000,
+        110850000,
+        102750000,
+        111300000
+      ]
+    },
+    {
+      "uuid": "f98b7dac-0f98-476d-a157-43388c1f4f2f",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        8,
+        100000,
+        121650000,
+        85550000,
+        121910000,
+        84190000
+      ]
+    },
+    {
+      "uuid": "31772698-f713-499d-90e0-627b5d5a28dd",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        104940000,
+        107315000,
+        105075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "27385716-d845-43cb-82aa-30fb652adfb9",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        105075000,
+        107450000,
+        106075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "5ffa17f4-1e23-4648-b4f8-cf64ede7ba7d",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        100000,
+        106075000,
+        107450000,
+        106175000,
+        107550000
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "a3cb116a-6e26-4830-8990-9df077bf199d",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        150000,
+        104940000,
+        107315000,
+        105075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "9d02fd55-213a-4926-9b7e-9a38f8f0f86b",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        150000,
+        105075000,
+        107450000,
+        106075000,
+        107450000
+      ]
+    },
+    {
+      "uuid": "52cef227-42ba-40eb-9e51-4c9b7f8d19f8",
+      "key": [
+        "track",
+        "USB_CC_HIGH_N",
+        0,
+        150000,
+        106075000,
+        107450000,
+        106175000,
+        107550000
+      ]
+    }
+  ],
+  "contact_proof": {
+    "source_sha256": "03fc1b1b17204d0c600b0d2535325d9b7ab6d0a7a2a05cdca64f28071d24ad76",
+    "method": "Explicitly selected terminal contact check, no traversal-based pruning or route search",
+    "groups": [
       {
-        "uuid": "416d54ad-e4bc-4b95-bbc3-5c633cf79f6c",
-        "key": [
-          "track",
-          "JTAG_TCK",
-          8,
-          100000,
-          111775000,
-          102874999,
-          111775000,
-          103525000
+        "name": "In3-right",
+        "length_mm": 8.716000764352154,
+        "rows": [
+          {
+            "uuid": "f98b7dac-0f98-476d-a157-43388c1f4f2f",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              121650000,
+              85550000,
+              121910000,
+              84190000
+            ],
+            "contacts": [
+              {
+                "uuid": "804b4d90-da37-458d-8324-6e4694534849",
+                "key": [
+                  "via",
+                  "USB_CC_HIGH_N",
+                  121910000,
+                  84190000,
+                  400000,
+                  200000,
+                  0,
+                  2
+                ],
+                "positive_area_mm2": 0.010223155863686953
+              }
+            ],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "28f5b254-05c5-4544-8685-6b3be221008c",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              120950000,
+              86250000,
+              121650000,
+              85550000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "0fd59d93-c18c-4b81-b331-4323349eeaa1",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              120950000,
+              86250000,
+              120950000,
+              91500000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "bbaa9db4-2d8a-46ab-b46e-b7fbb8c4f778",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              120950000,
+              91500000,
+              121050000,
+              91600000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "dcf68c31-1513-4868-80a6-f41b0c714f8e",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              121050000,
+              91600000,
+              121050000,
+              92550000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          }
         ]
       },
       {
-        "uuid": "7bd4acf1-b023-4540-8187-2208f549b097",
-        "key": [
-          "track",
-          "JTAG_TCK",
-          8,
-          100000,
-          111775000,
-          102874999,
-          112225000,
-          102425000
+        "name": "In3-middle",
+        "length_mm": 2.760434676107932,
+        "rows": [
+          {
+            "uuid": "4dd840ee-4503-4ffa-bf19-ff6f4742b210",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              108700000,
+              91025000,
+              110200000,
+              90200000
+            ],
+            "contacts": [
+              {
+                "uuid": "08d020cb-3bf6-4ee7-90e8-0d86c0513408",
+                "key": [
+                  "via",
+                  "USB_CC_HIGH_N",
+                  108700000,
+                  91025000,
+                  350000,
+                  150000,
+                  0,
+                  2
+                ],
+                "positive_area_mm2": 0.010358670637916097
+              }
+            ],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "62d751c0-17a2-4501-a9d0-1a531c2264bb",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              110200000,
+              90200000,
+              110399999,
+              90200000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "761236f4-4a88-4c57-90e4-84d5f1d8b10a",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              8,
+              100000,
+              110399999,
+              90200000,
+              111000000,
+              89600000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          }
         ]
       },
       {
-        "uuid": "e0a209b1-54d5-4a01-9d00-282e9ce9d76e",
-        "key": [
-          "track",
-          "JTAG_TCK",
-          8,
-          100000,
-          112225000,
-          102425000,
-          112575000,
-          102400000
-        ]
-      },
-      {
-        "uuid": "c5741df1-1c70-4374-ba2f-b6ed4e9221db",
-        "key": [
-          "track",
-          "JTAG_TCK",
-          8,
-          100000,
-          112575000,
-          102400000,
-          112800000,
-          102625000
+        "name": "In5-lower",
+        "length_mm": 3.183452377915607,
+        "rows": [
+          {
+            "uuid": "c4844095-81c2-4a27-b172-69544ba4cdc1",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              12,
+              100000,
+              102300000,
+              110350000,
+              102300000,
+              110850000
+            ],
+            "contacts": [
+              {
+                "uuid": "acec255a-c133-4738-b824-7fd3e731f1fd",
+                "key": [
+                  "track",
+                  "USB_CC_HIGH_N",
+                  12,
+                  100000,
+                  101200000,
+                  109250000,
+                  102300000,
+                  110350000
+                ],
+                "positive_area_mm2": 0.007832275476936573
+              },
+              {
+                "uuid": "cba2bacf-5f4f-4be4-9179-acd58123f02d",
+                "key": [
+                  "track",
+                  "USB_CC_HIGH_N",
+                  12,
+                  100000,
+                  102300000,
+                  110350000,
+                  102450000,
+                  110275000
+                ],
+                "positive_area_mm2": 0.007940718661685496
+              }
+            ],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "ed91b879-4c3f-4c29-8fb1-29ee2e77546d",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              12,
+              100000,
+              102300000,
+              110850000,
+              102750000,
+              111300000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "d5a57a86-6b42-4d65-88c7-ae955637c25a",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              12,
+              100000,
+              102750000,
+              111300000,
+              102750000,
+              111650000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          },
+          {
+            "uuid": "d30aaa7d-fe60-4e2c-a737-a5a3cdd1f260",
+            "key": [
+              "track",
+              "USB_CC_HIGH_N",
+              12,
+              100000,
+              101550000,
+              112850000,
+              102750000,
+              111650000
+            ],
+            "contacts": [],
+            "same_net_fill": []
+          }
         ]
       }
     ],
-    "added": [],
-    "all_other_original_Cu_UUID_net_geometry_exact": true,
-    "non_copper_blocks_exact": true
+    "retire": [
+      "0fd59d93-c18c-4b81-b331-4323349eeaa1",
+      "28f5b254-05c5-4544-8685-6b3be221008c",
+      "4dd840ee-4503-4ffa-bf19-ff6f4742b210",
+      "62d751c0-17a2-4501-a9d0-1a531c2264bb",
+      "761236f4-4a88-4c57-90e4-84d5f1d8b10a",
+      "bbaa9db4-2d8a-46ab-b46e-b7fbb8c4f778",
+      "c4844095-81c2-4a27-b172-69544ba4cdc1",
+      "d30aaa7d-fe60-4e2c-a737-a5a3cdd1f260",
+      "d5a57a86-6b42-4d65-88c7-ae955637c25a",
+      "dcf68c31-1513-4868-80a6-f41b0c714f8e",
+      "ed91b879-4c3f-4c29-8fb1-29ee2e77546d",
+      "f98b7dac-0f98-476d-a157-43388c1f4f2f"
+    ],
+    "widen_ids": [
+      "31772698-f713-499d-90e0-627b5d5a28dd",
+      "27385716-d845-43cb-82aa-30fb652adfb9",
+      "5ffa17f4-1e23-4648-b4f8-cf64ede7ba7d"
+    ],
+    "new_width_mm": 0.15,
+    "paths": [
+      [
+        104.94,
+        107.315
+      ],
+      [
+        105.075,
+        107.45
+      ],
+      [
+        106.075,
+        107.45
+      ],
+      [
+        106.175,
+        107.55
+      ]
+    ],
+    "new_path_conflicts": [],
+    "removed_terminal_tracks": 12,
+    "removed_terminal_length_mm": 14.659887818375694
   },
+  "TP14_active_centerline_length_mm": 1.3323401871576772,
   "non_copper_token_proof": {
     "pass": true,
     "definition_counts": {
@@ -93,7 +570,7 @@
   "native_errors": [],
   "counts": {
     "unconnected": 14,
-    "tracks": 5758,
+    "tracks": 5746,
     "vias": 660
   },
   "all_numbered_pad_partition_audit": {
@@ -6557,19 +7034,19 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
           "layer": "In3.Cu",
           "index": 0,
-          "area_mm2": 58.811644863488,
+          "area_mm2": 65.3288053402116,
           "bounds_mm": [
             110.329212,
             80.658711,
-            120.7495,
-            91.44965
+            122.4495,
+            92.69619
           ]
         },
         {
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:1",
           "layer": "In3.Cu",
           "index": 1,
-          "area_mm2": 11.832471523698523,
+          "area_mm2": 11.832471527066023,
           "bounds_mm": [
             111.347576,
             86.994729,
@@ -6593,7 +7070,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:3",
           "layer": "In3.Cu",
           "index": 3,
-          "area_mm2": 29.828053073498005,
+          "area_mm2": 29.828053059561004,
           "bounds_mm": [
             106.802977,
             90.536369,
@@ -6650,7 +7127,7 @@
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 185.825420206664,
+      "source_connected_plane_area_mm2": 192.34258067281806,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -7406,19 +7883,19 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
               "layer": "In3.Cu",
               "index": 0,
-              "area_mm2": 58.811644863488,
+              "area_mm2": 65.3288053402116,
               "bounds_mm": [
                 110.329212,
                 80.658711,
-                120.7495,
-                91.44965
+                122.4495,
+                92.69619
               ]
             },
             {
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:1",
               "layer": "In3.Cu",
               "index": 1,
-              "area_mm2": 11.832471523698523,
+              "area_mm2": 11.832471527066023,
               "bounds_mm": [
                 111.347576,
                 86.994729,
@@ -7442,7 +7919,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:3",
               "layer": "In3.Cu",
               "index": 3,
-              "area_mm2": 29.828053073498005,
+              "area_mm2": 29.828053059561004,
               "bounds_mm": [
                 106.802977,
                 90.536369,
@@ -7776,7 +8253,7 @@
             "fead3d2c-781a-4f94-ba11-1aa8ddb7d192",
             "ff24f41c-9d7b-4913-92fa-0011b0c3faf9"
           ],
-          "plane_area_mm2": 185.825420206664,
+          "plane_area_mm2": 192.34258067281806,
           "source_connected": true
         }
       ]
@@ -29829,8 +30306,8 @@
         }
       ],
       "edge_counts": {
-        "native_same_net_object_pairs": 115,
-        "positive_conductor_contact_pairs": 115
+        "native_same_net_object_pairs": 102,
+        "positive_conductor_contact_pairs": 102
       },
       "native_net_assignments_unchanged": true,
       "method": "Native same-net adjacency + positive actual same-layer pad/track/via copper overlap + saved filled-island contact. Component selected from regulator source pad; no largest-region assumption or cross-net transfer.",
@@ -29889,28 +30366,22 @@
             "08d020cb-3bf6-4ee7-90e8-0d86c0513408",
             "09a6cd83-df5c-40bb-9e4b-213b66adedaf",
             "0e3bedd9-e52b-43c7-819a-fa03b92529fa",
-            "0fd59d93-c18c-4b81-b331-4323349eeaa1",
             "10027801-d048-46d9-8152-4348268a3223",
             "1f3296ad-e448-4500-b624-bbfc819d64c9",
             "23adfcf3-47de-4ca3-acee-fc7f371d4253",
             "244690b4-a737-40c5-b67d-4d34ea7b3dc4",
-            "27385716-d845-43cb-82aa-30fb652adfb9",
-            "28f5b254-05c5-4544-8685-6b3be221008c",
             "29b615f6-3d36-4ab7-9e8d-626f5603e075",
             "2a2e9ad2-5c66-426b-b155-e4357a28f090",
             "2b396346-4c0e-4b34-b75e-20063db675d3",
             "2fcfa1cd-eb10-4b01-8975-de575e1391ea",
-            "31772698-f713-499d-90e0-627b5d5a28dd",
             "3748a037-b489-473e-8375-42ce1b119f81",
             "3bd24ea1-2f6b-4908-8345-4c6b140d8f86",
             "3d0505e7-8659-4d7e-b372-d34d075b33c4",
             "3e56bffe-ee98-498a-b46c-eb74869fb0c6",
-            "4dd840ee-4503-4ffa-bf19-ff6f4742b210",
             "4fd6150c-65b5-4fb7-9278-96e6d8e622a6",
-            "5ffa17f4-1e23-4648-b4f8-cf64ede7ba7d",
+            "52cef227-42ba-40eb-9e51-4c9b7f8d19f8",
             "6085c4e2-7a0a-4f1a-b4c9-95d6e15008da",
             "618b71b5-344c-4fe3-9627-85a1d12570c3",
-            "62d751c0-17a2-4501-a9d0-1a531c2264bb",
             "636ca5dc-890f-46ca-a266-efb84e2d4377",
             "67544724-6c2f-4ddc-b8f1-65964c7ffab6",
             "6b3c1bff-a636-483b-b2f0-d43b907d0018",
@@ -29921,7 +30392,6 @@
             "73ed6309-ca3c-4cca-8072-7e7ad944ed05",
             "742d954a-2537-4e0b-b689-291f46210fda",
             "75365352-93bf-4b1e-bffb-d2e5c2a99ab5",
-            "761236f4-4a88-4c57-90e4-84d5f1d8b10a",
             "7c7773cb-2ea8-4134-9a90-7348cc886f31",
             "7d6849cc-871a-4892-8938-d052e0a49a08",
             "7d9e2621-c21d-4989-8748-dfa9067d6220",
@@ -29938,7 +30408,9 @@
             "94b04227-703b-40de-9291-03528e8bd84d",
             "94c50301-207c-4f7b-b166-d445f496176a",
             "9cd3cc5c-7b33-4953-a0f4-79564640ecaa",
+            "9d02fd55-213a-4926-9b7e-9a38f8f0f86b",
             "9d14eec9-df36-4938-836d-ee12d1a977eb",
+            "a3cb116a-6e26-4830-8990-9df077bf199d",
             "a4ce835c-d65a-4734-8d9d-9fbf30d168f9",
             "a4f1d71a-a053-478b-8cad-d74baaa34a7d",
             "acec255a-c133-4738-b824-7fd3e731f1fd",
@@ -29946,27 +30418,20 @@
             "b56d0f98-6cb9-4a0c-bd6f-7ec7c6962831",
             "b82a9162-b88f-454c-bd33-872269a7d76d",
             "b97af5e7-c82a-42d1-be06-78bbc81e40fd",
-            "bbaa9db4-2d8a-46ab-b46e-b7fbb8c4f778",
             "be277530-14f7-4106-80e3-e5d29209abf4",
-            "c4844095-81c2-4a27-b172-69544ba4cdc1",
             "cba2bacf-5f4f-4be4-9179-acd58123f02d",
             "cc369399-3a25-4e8c-90d5-eb6d3053dd75",
             "ccd76c13-24e0-4a0d-bea7-454b7d7d80cf",
-            "d30aaa7d-fe60-4e2c-a737-a5a3cdd1f260",
             "d4bc52bc-9df0-4f49-89a5-bfdffc7eb896",
             "d4d62aea-06ce-4795-8ca1-daaca769650c",
-            "d5a57a86-6b42-4d65-88c7-ae955637c25a",
             "da1aa4bf-3f1f-49ff-b031-138b7db30c58",
-            "dcf68c31-1513-4868-80a6-f41b0c714f8e",
             "dd3237a6-4c78-4655-9e4d-1213ba457a83",
             "dda9058d-92ba-4334-b3af-ee9defcb89a4",
             "de3ad46b-0ed2-4190-91f4-5dd733e6cd3c",
             "df29d741-3bbb-4811-9489-80be76888092",
             "e1e96fed-0ce0-44e0-b489-9bf9b974eda7",
-            "ed91b879-4c3f-4c29-8fb1-29ee2e77546d",
             "efc22739-6cc3-492d-a482-bdf8bad54e4a",
             "f299e20f-faad-45db-b740-ecf7c813bf1e",
-            "f98b7dac-0f98-476d-a157-43388c1f4f2f",
             "f9d5e673-507e-4fea-8b09-1b383fe679d8",
             "fa7d99e6-dbd6-4c75-972d-92c8ab08e67f",
             "fe930744-4ddb-4f11-9b80-438d78e638b7"
