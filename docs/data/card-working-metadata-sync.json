@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "source_files_sha256": {
-    "a2-connectivity.json": "9d9feceeb7eb4116a705d79a9efe9476aea035443a757ec5a6a40e353da19c1c",
-    "bom-a2.csv": "e21a2467a9f6c5feb5236b7c93dff0439b7c35cb2817838268b961a68c81beb3",
+    "a2-connectivity.json": "08f21463eae8290534c7118379a73a2f3ba806793baab62e4adca77e7fad656b",
+    "bom-a2.csv": "0b9fd2f426559f373249eac19aece6821bd41271645ee019db946469f76a29a4",
     "configuration.kicad_sch": "da45a0b95e631dcce6f4c8ccff9e9be5babbebd9ebd920fce2b2e7b9fd33a47d",
     "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
     "decoupling.kicad_sch": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
@@ -10,7 +10,7 @@
     "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
     "power.kicad_sch": "030cf2ae7d0d69caf92f6280fb7016e238d5479ca6bab7d8cb1ace70b2229ba1",
     "power_kelvin.kicad_sch": "814cd381e16649e9dcfe72b6e87157ec0a08195fec90df9ecba1a1e2cbd1b357",
-    "power_sense_analog.kicad_sch": "ac286be65c46af9f9035b39c5efdf0659076624ff39869e02cc75fc94194ef34",
+    "power_sense_analog.kicad_sch": "74a866ca128ecc5b6d90f9291e3a98e61c7b368ecacce8ebff34ae9cef78f1c4",
     "power_sense_main.kicad_sch": "9a4291a8a053bff86abcbdabf6d21676a018b77c87b7425c11ec35ac31498739",
     "power_sequence.kicad_sch": "518903842e1518e989ed50845b4aa3b48fb06433425a90a2b697dcd6f17856c9",
     "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
@@ -23,7 +23,7 @@
   },
   "pcb_references": 307,
   "bom_rows": 299,
-  "explicit_mpn_count": 48,
+  "explicit_mpn_count": 49,
   "bom_rows_without_explicit_mpn": [
     "J1",
     "U1",
@@ -259,7 +259,6 @@
     "R110",
     "C145",
     "C146",
-    "R115",
     "U21",
     "C149",
     "U22",
@@ -299,7 +298,8 @@
     "R103",
     "R105",
     "R109",
-    "R111"
+    "R111",
+    "R115"
   ],
   "metadata_changes": [
     {
@@ -439,11 +439,41 @@
       "field": "Datasheet",
       "before": "https://calchip.com/wp-content/uploads/2025/06/RN-SERIES-061825.pdf",
       "after": "https://www.koaspeer.com/pdfs/RN73R.pdf"
+    },
+    {
+      "ref": "R115",
+      "field": "Value",
+      "before": "10k 0.1% 25ppm",
+      "after": "10k 0.01% 5ppm"
+    },
+    {
+      "ref": "R115",
+      "field": "Manufacturer",
+      "before": null,
+      "after": "Stackpole Electronics"
+    },
+    {
+      "ref": "R115",
+      "field": "MPN",
+      "before": null,
+      "after": "RNCF0402TKY10K0"
+    },
+    {
+      "ref": "R115",
+      "field": "Datasheet",
+      "before": "",
+      "after": "https://stackpole-europe.com/specs/SEI-RNCF.pdf"
+    },
+    {
+      "ref": "R115",
+      "field": "HeightMax_mm",
+      "before": null,
+      "after": "0.35"
     }
   ],
   "identity_changes": [],
   "physical_geometry_unchanged": true,
-  "copper_objects_preserved": 5508,
+  "copper_objects_preserved": 5763,
   "pad_objects_preserved": 1326,
   "all_paths_and_nets_preserved": true,
   "models_unchanged": true,
@@ -452,12 +482,12 @@
   "r22_placement_preserved": true,
   "idempotent_no_changes": false,
   "scope": "metadata/UUID synchronization only; no routing/manufacturing approval",
-  "source_sha256": "d8c8cfa7df0aa4eda5bd30159b1830ab1cad326130015bc8445b7da100877900",
-  "output_sha256": "e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86",
+  "source_sha256": "1f0830c49249a7812277c08bd9b823ad152d74bf2af2872331b89595b04c09ba",
+  "output_sha256": "d0ee6a10364a78efabfe4ae6499b40fda4840509fe712aecbd992e490a732772",
   "counts": {
-    "unconnected": 42,
-    "tracks": 4858,
-    "vias": 650
+    "unconnected": 28,
+    "tracks": 5112,
+    "vias": 651
   },
   "geometry_exact": true,
   "native_errors": []

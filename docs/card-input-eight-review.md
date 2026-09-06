@@ -1,6 +1,6 @@
 # 8층 입력 전원과 R115 채택 검토
 
-입력은 검토 시점의 `hardware/x61_accel/x61_accel-working.kicad_pcb`, SHA256 `e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86`이다. 같은 바이트를 `build/card-input-eight-e887/input.kicad_pcb`에 동결했다. 부품·구리·CAD를 변경하지 않았다. 전체 전원면 FEM이나 동적 기동 검증은 수행하지 않았다.
+입력은 검토 시점의 작업 PCB, SHA256 `e8879f1432ccfe3d1548984ff3c5256b2407369df15fc93dd2da14009daaad86`이다. 같은 바이트를 `hardware/x61_accel/x61_accel-input-e887.kicad_pcb`에 보존했으며 `build/card-input-eight-e887/input.kicad_pcb`에도 동결했다. 현재 `x61_accel-working.kicad_pcb`는 이후 배선이 진행된 다른 파일이므로 이 계산을 그대로 최종 검증으로 사용하지 않는다. 이 분석에서 부품·구리·CAD를 변경하지 않았고 전체 전원면 FEM이나 동적 기동 검증은 수행하지 않았다.
 
 **R114 YAGEO 57.6kΩ를 유지하고, R115를 Stackpole RNCF0402TKY10K0로 채택했다.** 명목10kΩ, 0402, 최대높이0.35mm, 초기0.01%/5ppm/K이며 회로 명목값과 부하는 바뀌지 않는다. 실제 canonical 소스·회로도·BOM은 별도 동기화했다. 아래 e887 PCB는 그 직전 metadata를 보존한 읽기 전용 기하이며, 최종 PCB metadata/구리 검증은 별도다. R114 교체나 전류 할당 축소는 아래 입력 DC 조건을 만족하는 데 필요하지 않았다.
 
