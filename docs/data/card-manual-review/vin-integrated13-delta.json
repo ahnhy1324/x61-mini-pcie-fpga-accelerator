@@ -1,0 +1,398 @@
+{
+  "source_sha256": "a53e057fae55601df847c33af65356b9b87ae2cc92f5431f857a3732aae66033",
+  "candidate_sha256": "936dc89ee40f407b5b4c699b46ee4e854763a9196266cf6f5f5609b7631c0789",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-completion-eight-manual-vin-terminal13\\delta.json",
+  "integrated_delta_sha256": "cff5febfcc8d871123ee20eefb7aabf36994b59f4953eb0a496d647b59684ba7",
+  "delta": {
+    "source_sha256": "65ae075ed41c1de8966eae9c7d13912eeaab0c56e9122bdf24f0ae2ea7bcf416",
+    "candidate_sha256": "e31eb502965336ab81a7bb91b235625d1b45c2c581ef96e581444d80c2f49f66",
+    "method": "Four inspected padless terminal VIN segments retired; active1.5mm flare,1.0mm feed and existing96.8mm supplyvia all exact. Exclusive copper loss strictly north of96.12mm. No route search, automatic pruning or width reduction.",
+    "removed": [
+      {
+        "uuid": "304ad60c-d1c1-4cb6-b37e-9d84fc2ea0d1",
+        "key": [
+          "track",
+          "VIN_PROTECTED",
+          8,
+          800000,
+          119050000,
+          93750000,
+          119050000,
+          95500000
+        ]
+      },
+      {
+        "uuid": "675ef5db-5cfb-4613-88d2-b0a3064984a0",
+        "key": [
+          "track",
+          "VIN_PROTECTED",
+          8,
+          800000,
+          119050000,
+          95500000,
+          119588999,
+          96038999
+        ]
+      },
+      {
+        "uuid": "4b16124b-dbf4-4d16-8601-416adcc32c55",
+        "key": [
+          "track",
+          "VIN_PROTECTED",
+          8,
+          800000,
+          119588999,
+          96038999,
+          119647999,
+          96038999
+        ]
+      },
+      {
+        "uuid": "fd997994-e2bf-4c05-b04b-7a2c465886fb",
+        "key": [
+          "track",
+          "VIN_PROTECTED",
+          8,
+          1000000,
+          119647999,
+          96038999,
+          119735999,
+          96522999
+        ]
+      }
+    ],
+    "added": [],
+    "positive_contact_proof": {
+      "source_sha256": "65ae075ed41c1de8966eae9c7d13912eeaab0c56e9122bdf24f0ae2ea7bcf416",
+      "method": "Four directly selected terminal power segments; native positive contact and fill checks, no automatic pruning",
+      "ids": [
+        "304ad60c-d1c1-4cb6-b37e-9d84fc2ea0d1",
+        "675ef5db-5cfb-4613-88d2-b0a3064984a0",
+        "4b16124b-dbf4-4d16-8601-416adcc32c55",
+        "fd997994-e2bf-4c05-b04b-7a2c465886fb"
+      ],
+      "rows": [
+        {
+          "uuid": "304ad60c-d1c1-4cb6-b37e-9d84fc2ea0d1",
+          "key": [
+            "track",
+            "VIN_PROTECTED",
+            8,
+            800000,
+            119050000,
+            93750000,
+            119050000,
+            95500000
+          ],
+          "contacts": [],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "675ef5db-5cfb-4613-88d2-b0a3064984a0",
+          "key": [
+            "track",
+            "VIN_PROTECTED",
+            8,
+            800000,
+            119050000,
+            95500000,
+            119588999,
+            96038999
+          ],
+          "contacts": [
+            {
+              "uuid": "17410f62-fa5f-40db-b478-acc77e1d2a00",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1500000,
+                119735999,
+                96522999,
+                119779999,
+                96764999
+              ],
+              "area_mm2": 0.42608444360036596,
+              "bounds_mm": [
+                119.10383270664089,
+                95.773,
+                119.988517,
+                96.438517
+              ]
+            },
+            {
+              "uuid": "3611279b-313f-4cea-8955-cae08a007a19",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119779999,
+                96764999,
+                119823999,
+                97006999
+              ],
+              "area_mm2": 0.0495723127775493,
+              "bounds_mm": [
+                119.43206639314943,
+                96.265366,
+                119.90658709855121,
+                96.438517
+              ]
+            },
+            {
+              "uuid": "8a674137-0ec1-4012-8dee-2adea02c144b",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119810000,
+                96800000,
+                121025217,
+                96539130
+              ],
+              "area_mm2": 0.03315756426138434,
+              "bounds_mm": [
+                119.48125147873914,
+                96.26537346322208,
+                119.9182373848762,
+                96.438517
+              ]
+            }
+          ],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "4b16124b-dbf4-4d16-8601-416adcc32c55",
+          "key": [
+            "track",
+            "VIN_PROTECTED",
+            8,
+            800000,
+            119588999,
+            96038999,
+            119647999,
+            96038999
+          ],
+          "contacts": [
+            {
+              "uuid": "17410f62-fa5f-40db-b478-acc77e1d2a00",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1500000,
+                119735999,
+                96522999,
+                119779999,
+                96764999
+              ],
+              "area_mm2": 0.4515521542384135,
+              "bounds_mm": [
+                119.189481,
+                95.773,
+                120.047517,
+                96.438999
+              ]
+            },
+            {
+              "uuid": "3611279b-313f-4cea-8955-cae08a007a19",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119779999,
+                96764999,
+                119823999,
+                97006999
+              ],
+              "area_mm2": 0.05844847082635967,
+              "bounds_mm": [
+                119.43206639314943,
+                96.265366,
+                119.95347904161011,
+                96.438999
+              ]
+            },
+            {
+              "uuid": "8a674137-0ec1-4012-8dee-2adea02c144b",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119810000,
+                96800000,
+                121025217,
+                96539130
+              ],
+              "area_mm2": 0.04384713037187225,
+              "bounds_mm": [
+                119.48125088322448,
+                96.25058726475059,
+                119.98711628911178,
+                96.438999
+              ]
+            }
+          ],
+          "same_net_fill": []
+        },
+        {
+          "uuid": "fd997994-e2bf-4c05-b04b-7a2c465886fb",
+          "key": [
+            "track",
+            "VIN_PROTECTED",
+            8,
+            1000000,
+            119647999,
+            96038999,
+            119735999,
+            96522999
+          ],
+          "contacts": [
+            {
+              "uuid": "5d5ba630-b379-4d0f-a5ce-6a64dbb45d87",
+              "key": [
+                "via",
+                "VIN_PROTECTED",
+                119810000,
+                96800000,
+                400000,
+                200000,
+                0,
+                2
+              ],
+              "area_mm2": 0.09423831752798416,
+              "bounds_mm": [
+                119.61,
+                96.6,
+                120.01,
+                97.0
+              ]
+            },
+            {
+              "uuid": "17410f62-fa5f-40db-b478-acc77e1d2a00",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1500000,
+                119735999,
+                96522999,
+                119779999,
+                96764999
+              ],
+              "area_mm2": 1.0815906007470613,
+              "bounds_mm": [
+                119.14856602928359,
+                95.773,
+                120.235632,
+                97.022632
+              ]
+            },
+            {
+              "uuid": "3611279b-313f-4cea-8955-cae08a007a19",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119779999,
+                96764999,
+                119823999,
+                97006999
+              ],
+              "area_mm2": 0.5410911347830678,
+              "bounds_mm": [
+                119.28161729507762,
+                96.265366,
+                120.23438070492239,
+                97.022632
+              ]
+            },
+            {
+              "uuid": "6014ea15-1010-48d9-83b1-61040407c97c",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                600000,
+                119867999,
+                97248999,
+                119999999,
+                97974999
+              ],
+              "area_mm2": 0.0122514390758576,
+              "bounds_mm": [
+                119.67540920733208,
+                96.949019,
+                119.96738336296586,
+                97.022632
+              ]
+            },
+            {
+              "uuid": "76950534-9f7a-41c9-8b5d-fccf5fd2ad12",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                800000,
+                119823999,
+                97006999,
+                119867999,
+                97248999
+              ],
+              "area_mm2": 0.21330833148519845,
+              "bounds_mm": [
+                119.4337738645954,
+                96.607211,
+                120.1590896092681,
+                97.022632
+              ]
+            },
+            {
+              "uuid": "8a674137-0ec1-4012-8dee-2adea02c144b",
+              "key": [
+                "track",
+                "VIN_PROTECTED",
+                8,
+                1000000,
+                119810000,
+                96800000,
+                121025217,
+                96539130
+              ],
+              "area_mm2": 0.5495636718112595,
+              "bounds_mm": [
+                119.31059373409526,
+                96.2077061556136,
+                120.235632,
+                97.022632
+              ]
+            }
+          ],
+          "same_net_fill": []
+        }
+      ],
+      "contacts": [
+        "17410f62-fa5f-40db-b478-acc77e1d2a00",
+        "3611279b-313f-4cea-8955-cae08a007a19",
+        "5d5ba630-b379-4d0f-a5ce-6a64dbb45d87",
+        "6014ea15-1010-48d9-83b1-61040407c97c",
+        "76950534-9f7a-41c9-8b5d-fccf5fd2ad12",
+        "8a674137-0ec1-4012-8dee-2adea02c144b"
+      ],
+      "length_mm": 3.06319465095549,
+      "exclusive_copper_loss_mm2": 2.1329429059276106,
+      "exclusive_copper_loss_bounds_mm": [
+        118.65,
+        93.350482,
+        120.12196369136166,
+        96.11951808201064
+      ]
+    }
+  }
+}

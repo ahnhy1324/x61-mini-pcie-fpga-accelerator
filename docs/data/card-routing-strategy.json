@@ -13,8 +13,8 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "65ae075ed41c1de8966eae9c7d13912eeaab0c56e9122bdf24f0ae2ea7bcf416",
-  "latest_manual_unconnected": 13,
+  "latest_manual_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "latest_manual_unconnected": 12,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
     "TP1/TP11 swap",
@@ -44,6 +44,9 @@
     "TCK In3 terminal4tracks1.955486 mm retired with positive-contact proof",
     "USB_CC_HIGH_N:3verified terminal branches12tracks14.659888 mm removed; existingTP14 lead widened0.10-to0.15 mm",
     "ARM closure:0.125 mm In3 main/0.100 mm upper passage; TMS triangular return reshaped; AUX0.18 mm preserved; 2vias including U17.3 VIP",
-    "MAIN_FAULT:2verified terminal branches10tracks13.685930 mm retired; R132/TP31 F0.10-to0.15 mm literal45/straight rework"
+    "MAIN_FAULT:2verified terminal branches10tracks13.685930 mm retired; R132/TP31 F0.10-to0.15 mm literal45/straight rework",
+    "USB TMS/TCK compact literal45 paths and AUX north FT supply via/contact review",
+    "VIN In3 four proven padless terminal tracks3.063195 mm retired; active supply copper exact",
+    "TDI closure with explicit central TX and C69/C56 return tradeoffs; hostTMS shortened"
   ]
 }

@@ -1,0 +1,31 @@
+{
+  "published_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+  "previous_checkpoint": "main-fault13-lineage.json",
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "steps": [
+    {
+      "id": "compact-aux13",
+      "source_sha256": "65ae075ed41c1de8966eae9c7d13912eeaab0c56e9122bdf24f0ae2ea7bcf416",
+      "candidate_sha256": "a53e057fae55601df847c33af65356b9b87ae2cc92f5431f857a3732aae66033",
+      "audit": "compact-aux13-audit.json",
+      "delta": "compact-aux13-delta.json"
+    },
+    {
+      "id": "vin-integrated13",
+      "source_sha256": "a53e057fae55601df847c33af65356b9b87ae2cc92f5431f857a3732aae66033",
+      "candidate_sha256": "936dc89ee40f407b5b4c699b46ee4e854763a9196266cf6f5f5609b7631c0789",
+      "audit": "vin-integrated13-audit.json",
+      "delta": "vin-integrated13-delta.json"
+    },
+    {
+      "id": "tdi-integrated12",
+      "source_sha256": "936dc89ee40f407b5b4c699b46ee4e854763a9196266cf6f5f5609b7631c0789",
+      "candidate_sha256": "bcfb87ab3a649c77472010c0dfc62fc559d5941279c20cb59520a94045efc8d8",
+      "audit": "tdi-integrated12-audit.json",
+      "delta": "tdi-integrated12-delta.json"
+    }
+  ],
+  "current_audit": "checkpoint12-original-audit.json",
+  "root_native_images_directly_inspected": 62,
+  "visual_manifest": "checkpoint12-visual-manifest.json"
+}

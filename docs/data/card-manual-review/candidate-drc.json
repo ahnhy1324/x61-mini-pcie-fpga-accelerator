@@ -1,34 +1,11 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-09-07T01:57:01+0900",
+    "date": "2026-09-07T02:32:43+0900",
     "kicad_version": "9.0.7",
     "schematic_parity": [],
     "source": "candidate.kicad_pcb",
     "unconnected_items": [
-        {
-            "description": "개체 간의 연결 누락",
-            "items": [
-                {
-                    "description": "배선 [JTAG_TDI] on In2.Cu, 길이 0.3536 mm",
-                    "pos": {
-                        "x": 110.65,
-                        "y": 103.05
-                    },
-                    "uuid": "795febbc-90a1-4028-a26a-8d587551deb2"
-                },
-                {
-                    "description": "배선 [JTAG_TDI] on B.Cu, 길이 0.7159 mm",
-                    "pos": {
-                        "x": 124.95,
-                        "y": 94.15
-                    },
-                    "uuid": "e8c21935-ab46-449f-b5ed-f7ba3cff361b"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
         {
             "description": "개체 간의 연결 누락",
             "items": [
@@ -41,12 +18,12 @@
                     "uuid": "50936930-4c60-49d3-b92a-4f13a912030a"
                 },
                 {
-                    "description": "배선 [JTAG_TDO] on B.Cu, 길이 0.5483 mm",
+                    "description": "패드 2 [JTAG_TDO]의 R30 위B.Cu",
                     "pos": {
                         "x": 126.4,
                         "y": 103.86
                     },
-                    "uuid": "752bcf5f-0185-4c9f-869b-52a544a6cd9e"
+                    "uuid": "25fa0cf5-61d3-48fc-ab96-5aadf7d7e8ee"
                 }
             ],
             "severity": "error",
@@ -56,12 +33,12 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [INPUT_OK] on F.Cu, 길이 0.1768 mm",
+                    "description": "패드 1 [INPUT_OK]의 U4 위F.Cu",
                     "pos": {
                         "x": 103.85,
                         "y": 80.0
                     },
-                    "uuid": "e38b0661-29c4-4dc3-ba4a-348c4068a912"
+                    "uuid": "0dd6f6ac-a379-4fe2-9bd1-e6fb3b549e84"
                 },
                 {
                     "description": "배선 [INPUT_OK] on B.Cu, 길이 1.3963 mm",
@@ -102,20 +79,20 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [CORE_EN] on F.Cu, 길이 0.8750 mm",
+                    "description": "패드 1 [CORE_EN]의 U3 위F.Cu",
                     "pos": {
                         "x": 113.35,
                         "y": 80.5
                     },
-                    "uuid": "93cf5a39-049a-47cc-b55a-fe1ba9f7d696"
+                    "uuid": "db6e9387-2dcb-47ca-89c9-4e9294ce9559"
                 },
                 {
-                    "description": "배선 [CORE_EN] on B.Cu, 길이 0.2001 mm",
+                    "description": "패드 4 [CORE_EN]의 U22 위B.Cu",
                     "pos": {
-                        "x": 114.3,
-                        "y": 112.5
+                        "x": 114.4875,
+                        "y": 112.43
                     },
-                    "uuid": "e1b2064b-2451-4475-978d-94e8ef76fce2"
+                    "uuid": "21b4983c-5c0b-437c-b4b0-f80dfc938427"
                 }
             ],
             "severity": "error",
@@ -125,20 +102,20 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [AUX_EN] on B.Cu, 길이 0.4130 mm",
+                    "description": "패드 9 [AUX_EN]의 U22 위B.Cu",
                     "pos": {
-                        "x": 119.8,
-                        "y": 111.15
+                        "x": 120.2125,
+                        "y": 111.13
                     },
-                    "uuid": "8bf9b24b-1346-44b5-971b-9eb9a5edfbca"
+                    "uuid": "74bf1cfd-bb02-468d-a3b2-0c3bc4f3bf24"
                 },
                 {
-                    "description": "배선 [AUX_EN] on F.Cu, 길이 0.2750 mm",
+                    "description": "배선 [AUX_EN] on In3.Cu, 길이 1.3250 mm",
                     "pos": {
-                        "x": 122.85,
-                        "y": 80.0
+                        "x": 124.65,
+                        "y": 91.325
                     },
-                    "uuid": "c4919152-996f-482b-ba7f-2d80474d77a6"
+                    "uuid": "4ed0c702-b263-48a8-8f38-ee68e3aa2dc2"
                 }
             ],
             "severity": "error",
@@ -148,20 +125,20 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [USB_JTAG_OE_N] on F.Cu, 길이 0.5101 mm",
+                    "description": "패드 4 [USB_JTAG_OE_N]의 U18 위F.Cu",
                     "pos": {
-                        "x": 105.8,
-                        "y": 113.175
+                        "x": 105.95,
+                        "y": 112.6875
                     },
-                    "uuid": "a508a3ea-bf30-4157-8e8d-f3fe0bcdaa63"
+                    "uuid": "99185599-8bbe-49ad-9f31-ee3e70708760"
                 },
                 {
-                    "description": "배선 [USB_JTAG_OE_N] on B.Cu, 길이 0.7446 mm",
+                    "description": "배선 [USB_JTAG_OE_N] on In2.Cu, 길이 0.3850 mm",
                     "pos": {
-                        "x": 122.3,
-                        "y": 89.15
+                        "x": 122.49,
+                        "y": 89.485
                     },
-                    "uuid": "f604e747-5df1-4c05-9393-e2d07483cd5e"
+                    "uuid": "837d9089-dab1-42b0-bc40-a308a1c69578"
                 }
             ],
             "severity": "error",
@@ -171,12 +148,12 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [JTAG_ISOLATE_N] on B.Cu, 길이 0.5942 mm",
+                    "description": "비아 [JTAG_ISOLATE_N] on F.Cu - B.Cu",
                     "pos": {
-                        "x": 113.6125,
-                        "y": 95.05
+                        "x": 114.1875,
+                        "y": 95.2
                     },
-                    "uuid": "35b8b56d-6847-4655-8b5b-0809221afdf6"
+                    "uuid": "782aafc1-5bd7-4b26-9004-94fc217e4bbf"
                 },
                 {
                     "description": "배선 [JTAG_ISOLATE_N] on B.Cu, 길이 0.9941 mm",
@@ -202,12 +179,12 @@
                     "uuid": "c287f4ed-82de-405f-b8bc-f187c4e46bb6"
                 },
                 {
-                    "description": "패드 15 [IO_OK]의 U20 위B.Cu",
+                    "description": "배선 [IO_OK] on B.Cu, 길이 0.6325 mm",
                     "pos": {
-                        "x": 103.1,
-                        "y": 94.75
+                        "x": 102.9,
+                        "y": 94.15
                     },
-                    "uuid": "2830b3e8-2e79-44c2-80e9-d39f8d259719"
+                    "uuid": "a3472224-4b65-4d21-853a-0c05e73efd76"
                 }
             ],
             "severity": "error",
@@ -225,12 +202,12 @@
                     "uuid": "eaebce87-9578-484f-902f-1d479b6a9e4e"
                 },
                 {
-                    "description": "비아 [CORE_GROUP_OK] on F.Cu - B.Cu",
+                    "description": "배선 [CORE_GROUP_OK] on B.Cu, 길이 0.8246 mm",
                     "pos": {
                         "x": 121.4,
                         "y": 95.2
                     },
-                    "uuid": "39484c84-ddd8-4271-8bfa-a3f748874b7a"
+                    "uuid": "e8ff99ce-cd53-451e-a7ce-0577912e4c89"
                 }
             ],
             "severity": "error",
@@ -248,12 +225,12 @@
                     "uuid": "bd3dd5f7-ddd4-44e9-99da-04fe02ddca61"
                 },
                 {
-                    "description": "배선 [CORE_GROUP_OK] on B.Cu, 길이 0.8246 mm",
+                    "description": "배선 [CORE_GROUP_OK] on B.Cu, 길이 1.2728 mm",
                     "pos": {
-                        "x": 121.4,
-                        "y": 95.2
+                        "x": 121.6,
+                        "y": 96.0
                     },
-                    "uuid": "e8ff99ce-cd53-451e-a7ce-0577912e4c89"
+                    "uuid": "d84e2475-caf0-4ec8-b915-81c26dc7a29a"
                 }
             ],
             "severity": "error",
@@ -294,12 +271,12 @@
                     "uuid": "fbc41002-185b-4a2b-bdd4-f0d1b20f3ba3"
                 },
                 {
-                    "description": "패드 18 [AUX_GROUP_OK]의 U20 위B.Cu",
+                    "description": "배선 [AUX_GROUP_OK] on B.Cu, 길이 1.4500 mm",
                     "pos": {
                         "x": 105.0,
-                        "y": 93.85
+                        "y": 92.399999
                     },
-                    "uuid": "1cf2c45d-31d5-4dea-9669-509243c4a815"
+                    "uuid": "d36d3fea-4fdc-42b4-9942-78106d8f1403"
                 }
             ],
             "severity": "error",
@@ -317,21 +294,6 @@
                         "y": 114.9
                     },
                     "uuid": "658bb423-8511-44bc-bcd4-13da3c646d90"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "비아가 연결되지 않았거나 단 하나의 레이어에만 연결됨",
-            "items": [
-                {
-                    "description": "비아 [JTAG_TDI] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 124.95,
-                        "y": 94.15
-                    },
-                    "uuid": "e52f2ae9-94a2-489c-80fd-182a0a593413"
                 }
             ],
             "severity": "warning",
@@ -611,21 +573,6 @@
             "description": "배선에 연결되지 않은 끝이 존재",
             "items": [
                 {
-                    "description": "배선 [VIN_PROTECTED] on In3.Cu, 길이 1.7500 mm",
-                    "pos": {
-                        "x": 119.05,
-                        "y": 93.75
-                    },
-                    "uuid": "304ad60c-d1c1-4cb6-b37e-9d84fc2ea0d1"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "배선에 연결되지 않은 끝이 존재",
-            "items": [
-                {
                     "description": "배선 [VIN_PROTECTED] on In3.Cu, 길이 0.6953 mm",
                     "pos": {
                         "x": 117.599999,
@@ -728,19 +675,19 @@
             "type": "via_dangling"
         },
         {
-            "description": "비아가 연결되지 않았거나 단 하나의 레이어에만 연결됨",
+            "description": "배선에 연결되지 않은 끝이 존재",
             "items": [
                 {
-                    "description": "비아 [AUX_EN] on F.Cu - B.Cu",
+                    "description": "배선 [AUX_EN] on In3.Cu, 길이 1.3250 mm",
                     "pos": {
-                        "x": 122.85,
-                        "y": 79.725
+                        "x": 124.65,
+                        "y": 91.325
                     },
-                    "uuid": "8a51e845-e256-4b65-a912-21a9087ffe28"
+                    "uuid": "4ed0c702-b263-48a8-8f38-ee68e3aa2dc2"
                 }
             ],
             "severity": "warning",
-            "type": "via_dangling"
+            "type": "track_dangling"
         },
         {
             "description": "비아가 연결되지 않았거나 단 하나의 레이어에만 연결됨",
