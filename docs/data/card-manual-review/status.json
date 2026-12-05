@@ -1,15 +1,16 @@
 {
-  "source_sha256": "8aafa11a1ba80dc1c05be4cd832d7a5d2a7803e0b8667950465524f6d2412bc7",
+  "source_sha256": "312f25c20a26ff7a8f5a37ce6f7c2a0b0c00e5ed2c1c177b54aa4a3727f1418f",
   "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
   "copper_layers": 8,
   "unconnected": 7,
-  "tracks": 5732,
-  "vias": 666,
+  "tracks": 5727,
+  "vias": 665,
   "native_errors": 0,
-  "native_warnings": 57,
+  "native_warnings": 81,
   "warning_types": {
     "via_dangling": 27,
-    "track_dangling": 30
+    "track_dangling": 30,
+    "lib_footprint_issues": 24
   },
   "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
   "final_whole_board_review_complete": false,
@@ -17,42 +18,42 @@
     {
       "label": "F.Cu",
       "path": "assets/routing/manual/F_Cu.svg",
-      "sha256": "fdea13befc8f49620915df13e1fc5e81228600f6cb5a4ac58a4e79e193427d13"
+      "sha256": "6fe99374901c6845ff3a0242669851724dd53c892113c269dd2a09654fa4d57e"
     },
     {
       "label": "In1.Cu",
       "path": "assets/routing/manual/In1_Cu.svg",
-      "sha256": "6c2d2d394434b25f462a07e1bd73517436d9894174f9dd34bb9eaa7d0ebe4fb9"
+      "sha256": "7195d6e4a1621e823b687e90482e543a1ecd452beb76014fcb85b35b635cb2f2"
     },
     {
       "label": "In2.Cu",
       "path": "assets/routing/manual/In2_Cu.svg",
-      "sha256": "cc8154e7d923e09f88b284517ff25b09ea71184f921b80af300c1a314f40b4d2"
+      "sha256": "1be8635d48683a320d274530b5d5643330fa990cae29248f3d1993ce5404bc4d"
     },
     {
       "label": "In3.Cu",
       "path": "assets/routing/manual/In3_Cu.svg",
-      "sha256": "f6fa6a9f1dc1aad5ed3eaeb86d3a156228a24331e5b5087f4e1750332cc99787"
+      "sha256": "33d268e03dcee8b048354d1178c382499e0e1a669d4da11e8bdee9dc0df37583"
     },
     {
       "label": "In4.Cu",
       "path": "assets/routing/manual/In4_Cu.svg",
-      "sha256": "9369743ec7f80a701e33cced338fab9479614b9dd642a51a6df7cb488c18fd9c"
+      "sha256": "8c7feb07c2597cfda0f6e34ac2c8d4c715f3e238fd6976070c263c41978a8196"
     },
     {
       "label": "In5.Cu",
       "path": "assets/routing/manual/In5_Cu.svg",
-      "sha256": "278462131e5b16b14879a591374518d11e529bf702b0bf0e960f59c84d7a6fe3"
+      "sha256": "102415f30d949ee48f00d09be1c7605e4c65a2b3a9cc95c97ce2ccc093bcf34c"
     },
     {
       "label": "In6.Cu",
       "path": "assets/routing/manual/In6_Cu.svg",
-      "sha256": "1da57c4ccdb3e7230867ef2583a0039bb6a45b056c0d308b81c1c7f6038f7dc2"
+      "sha256": "048b2d91bac419f810fc7032c559e1c4d25deba6ad584f3593c399f25f5e1ee2"
     },
     {
       "label": "B.Cu",
       "path": "assets/routing/manual/B_Cu.svg",
-      "sha256": "6a4dd28021e3d155ec85cddbc2250265b33e94b1924193c667f7f3e29d0b419d"
+      "sha256": "df0b34ff6577937e3e63ee89d47c9c5ee4313ed177f5294a15da867bdb7fecf1"
     }
   ],
   "audit": "docs/data/card-manual-review/audit.json",
@@ -127,7 +128,7 @@
   "removed_tck_terminal_tracks": 4,
   "removed_tck_terminal_length_mm": 1.955486,
   "selected_inner_retired_vias": 1,
-  "latest_lineage": "docs/data/card-manual-review/checkpoint7-lineage.json",
+  "latest_lineage": "docs/data/card-manual-review/io-terminal-lineage.json",
   "cc_high_removed_terminal_tracks": 12,
   "cc_high_removed_terminal_length_mm": 14.659887818375694,
   "TP14_lead_width_mm": 0.15,
@@ -142,7 +143,7 @@
   "main_fault_removed_terminal_tracks": 10,
   "main_fault_removed_terminal_length_mm": 13.685929748835946,
   "main_fault_active_F_width_mm": 0.15,
-  "root_direct_native_images_this_checkpoint": 62,
+  "root_direct_native_images_this_checkpoint": 6,
   "compact_TMS_length_mm": [
     67.4778706244,
     13.4267124135
