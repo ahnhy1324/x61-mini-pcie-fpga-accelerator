@@ -1,12 +1,12 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "979cced8ee86486c40952aa5c4abdbdd3c1c6af5556f02b995c9e8ec289a3875",
+  "source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
   "p0": {
-    "source_sha256": "979cced8ee86486c40952aa5c4abdbdd3c1c6af5556f02b995c9e8ec289a3875",
+    "source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
     "policy": "unmirrored common absolute X, Y in KiCad coordinates; Gerber Y inverted",
     "layers": {
       "F_Cu": {
-        "sha256": "9be9029a122f92d70f8f65466af51790a23a49036017b31b67c98312db8db561",
+        "sha256": "f7aa0c45aed12160347fc7ac40ed0d3585a1fce41865d48889b5068dab5c6f2e",
         "objects": 2386,
         "coord_format": [
           4,
@@ -14,7 +14,7 @@
         ]
       },
       "F_Mask": {
-        "sha256": "3d3002d77be48d0c9efcd5a634b8f6114e5e2258d378492449a77cb0e658fb28",
+        "sha256": "8c2173a9a077f9670977c20970a69ab426f067c72be59a927cf51c28807a5381",
         "objects": 629,
         "coord_format": [
           4,
@@ -22,7 +22,7 @@
         ]
       },
       "F_Silkscreen": {
-        "sha256": "a3b0798fccb6d1de8250236cdc79d21bd085bc81e3de9a1b837bacd5f075bab5",
+        "sha256": "9db8ef5426febbdee26d63458f382fd863f0cb07f2d03135e0786107ff0f429b",
         "objects": 1612,
         "coord_format": [
           4,
@@ -30,7 +30,7 @@
         ]
       },
       "Edge_Cuts": {
-        "sha256": "077511a3bef3737e74a94413e818cf74720936639a28de3e25052592c466e7bf",
+        "sha256": "ebd657e0284a1c94c1b4f45b8550b6b630902ecfdacbfe5c99c5a2a758f96c3a",
         "objects": 20,
         "coord_format": [
           4,
@@ -4203,7 +4203,8 @@
             "R138_shunt_ohm": 523000
           }
         }
-      }
+      },
+      "geometry_verified_on_silk_only_pcb": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730"
     },
     "cam": {
       "drc_errors": 0,
@@ -4216,7 +4217,7 @@
       "drc": {
         "$schema": "https://schemas.kicad.org/drc.v1.json",
         "coordinate_units": "mm",
-        "date": "2026-12-05T22:54:16+0900",
+        "date": "2026-12-05T23:11:34+0900",
         "kicad_version": "9.0.7",
         "schematic_parity": [],
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
@@ -4415,10 +4416,11 @@
           ]
         ]
       ],
-      "limits": "Bounding geometry screen. Actual connector / standoff / screw head in X61 not measured."
+      "limits": "Bounding geometry screen. Actual connector / standoff / screw head in X61 not measured.",
+      "silk_only_source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730"
     },
     "assembly": {
-      "source_pcb_sha256": "979cced8ee86486c40952aa5c4abdbdd3c1c6af5556f02b995c9e8ec289a3875",
+      "source_pcb_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
       "bom_sha256": "c1fc73a642de99f4524d64d88a25c5abf6d509ec4be58758c1dc618863a1e829",
       "cpl_sha256": "e1da2f8b6df186211bb93f31968255d8773783a6f8b98620a00c42eef21a3821",
       "cpl": "review/fabrication/card-review-cpl.csv",
@@ -4433,6 +4435,38 @@
         "J1",
         "J2"
       ]
+    },
+    "silkscreen": {
+      "source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
+      "prior_copper_sha256": "979cced8ee86486c40952aa5c4abdbdd3c1c6af5556f02b995c9e8ec289a3875",
+      "same_gerber_and_drill_bodies_apart_from_front_silk": [
+        "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+        "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+        "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+        "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+        "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-F_Mask.gbr",
+        "REVIEW_ONLY_x61_accel-F_Paste.gbr",
+        "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In6_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-NPTH.drl",
+        "REVIEW_ONLY_x61_accel-PTH.drl"
+      ],
+      "moves_mm": {
+        "R9": {
+          "dx": 0.45,
+          "dy": 0
+        },
+        "FLT": {
+          "dx": 0.4,
+          "dy": -0.35
+        }
+      }
     }
   },
   "p2": {
