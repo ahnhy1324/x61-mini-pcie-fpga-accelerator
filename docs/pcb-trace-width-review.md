@@ -15,9 +15,9 @@ A3 전원 트랙 일부에 기존 배선이 구간마다 가용 폭을 선택한
 
 Mini Card의 100 Ω 기준은 커넥터를 포함한 이 프로젝트의 채널 설계 목표로 관리한다. A3 외층 폭·간격은 기존 외층 단면을 이용한 계산값이며, 실제 8층 맞춤 단면은 제조사가 압착 두께·도금·에칭·마스크를 확정한 뒤 쿠폰으로 확인한다. [PCI Express Mini Card Electromechanical Specification §3.4.2](https://heap.ovh/files/mPCIe-electromechanical.pdf#page=59) · [JLCPCB 임피던스 계산 안내](https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator) · [B1 단면과 계산 입력](bench-routing.md#stackup-and-actual-impedance-model)
 
-A3는 150개 트랙 넷 중 81개, B1은 38개 중 11개에 복수 폭이 있다. 복수 폭을 쓰는 넷의 수에는 패드 인출과 전원 분기처럼 의도된 전환도 포함한다. 전원선의 트랙 중간 전환은 아래의 현행 PCB 집계로 검토한다.
+A3는 150개 트랙 넷 중 81개, B1은 38개 중 11개에 복수 폭이 있다. 복수 폭을 쓰는 넷의 수에는 패드 인출과 전원 분기처럼 의도된 전환도 포함한다. 전원선의 트랙 중간 전환은 아래의 선폭 수정 PCB 집계로 검토한다.
 
-## 현행 PCB에서 확인한 선폭 전환
+## 전원 선폭 수정 판본에서 확인한 선폭 전환
 
 두 보드의 KiCad 원본에서 같은 층의 트랙 중심선을 조사했다. 패드와 비아의 동박 안에 있는 전환, 분기점의 전환, 트랙 중간의 전환을 구분했다. 트랙 중간에서 두 넓은 구간 사이만 좁아지는 경우를 우선 확인해, 기존 경로에서 주변과 같은 폭을 확보할 수 있는 곳을 넓혔다. 전환 수에는 이격과 전류 때문에 필요한 전환도 포함된다. [좌표·트랙 UUID·이격 근거](data/card-manual-review/trace-width-continuity-20261205.json)
 
@@ -30,7 +30,7 @@ A3 VIN_PROTECTED In3는 시험 확대 시 CORE_1V1 채움과의 간격이 실제
 
 PCB에 적용한 변경은 원본 트랙 폭 값이다. 두 보드 모두 접지 동박의 형상을 대조했고, 고속 차동쌍과 B1의 0.20 mm 켈빈 분기를 별도 재검사했다. KiCad 규칙 오류·미연결·회로도 대조 오류는 양쪽 모두 0건이다. A3에는 기존 트랙 경고 30건과 비아 경고 18건이 남았다. Gerber 동박 A3 8개 층과 B1 4개 층, 드릴·슬롯 A3 672개와 B1 292개, 각 PCB의 조립 STEP·3D를 같은 판본으로 내보냈다. [CAM 및 출력 해시](../review/data/fabrication.json)
 
-85°C 최소 동박의 정적 부하 모델에서 A3 복귀 여유는 CORE +1.243, IO −0.486, SERDES −0.365, RX −1.244, TX −1.512 mV다. B1의 60°C 최소 동박·폭 공차 계산에서 CEM 3.3 V 경로의 최대 전압 강하 추정치는 95.97 → 93.39 mV, Mini 3.3 V는 88.94 → 88.48 mV다. A3 제작 보류 사유에 전원 복귀 여유와 제조사 적층·쿠폰 확인이 남아 있다. [A3 전원 전후 계산](data/card-manual-review/rail-ground-after-width-continuity-20261205.json) · [B1 전압 강하 계산](../hardware/pcie_interface_bench/routing-report.json)
+선폭 수정 시점 85°C 최소 동박의 정적 부하 모델에서 A3 복귀 여유는 CORE +1.243, IO −0.486, SERDES −0.365, RX −1.244, TX −1.512 mV다. B1의 60°C 최소 동박·폭 공차 계산에서 CEM 3.3 V 경로의 최대 전압 강하 추정치는 95.97 → 93.39 mV, Mini 3.3 V는 88.94 → 88.48 mV다. 후속 A3 PCB는 피드백을 보정했다. [현재 전원 회로와 검증](card-feedback-trim-tradeoff.md) [A3 전원 전후 계산](data/card-manual-review/rail-ground-after-width-continuity-20261205.json) · [B1 전압 강하 계산](../hardware/pcie_interface_bench/routing-report.json)
 
 ## 이전 선폭 수정과 검사 이력
 

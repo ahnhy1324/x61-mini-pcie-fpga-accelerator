@@ -234,8 +234,9 @@ def audit(path):
                       'enclosure_geometry':mapping(poly) if poly is not None and poly.is_valid else None,
                       'meaning':'External centerline enclosure; closed by straight in-capacitor and IC pin-to-pin chords. Not actual die loop area, flux, inductance or output-inductor loop.'})
     kelvin=[]
+    core_supply_pickup=('R139','1') if ('R139','1') in m.pads else ('R9','1')
     for u,start,cap,net,sw_net,half in [('U4',('R6','1'),('C8','1'),'IO_1V8','SW_U4',.75),
-                                     ('U3',('R9','1'),('C12','1'),'CORE_1V1','SW_U3',.75),
+                                     ('U3',core_supply_pickup,('C12','1'),'CORE_1V1','SW_U3',.75),
                                      ('U5',('R11','1'),('C17','1'),'RAW_2V5','SW_U5',.75),
                                      ('U32',('U32','6'),('C138','1'),'USB_MAIN_3V3','USB_BUCK_SW',1.)]:
         a,z=m.pad(*start),m.pad(*cap);layer=p.B_Cu if a.IsOnLayer(p.B_Cu) else p.F_Cu

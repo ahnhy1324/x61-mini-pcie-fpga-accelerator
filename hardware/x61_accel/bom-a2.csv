@@ -14,7 +14,7 @@ R5,100k,Resistor_SMD:R_0402_1005Metric,,,,,Fail-safe reset if host signal absent
 C5,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 U4,TPS62825ADMQ,x61:Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm,,,,,2A forced-PWM buck; never substitutes a PSM-only TPS62825/TPS62822,ENGINEERING_REVIEW_NOT_RELEASED
 L1,DFE201610P-R47M=P2,Inductor_SMD:L_Murata_DFE201610P,,,,,"470nH 20%, 40mOhm max DCR; saturation/transient review",ENGINEERING_REVIEW_NOT_RELEASED
-R6,20.8k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R6,20.5k 0.1% 10ppm,Resistor_SMD:R_0402_1005Metric,Panasonic Industry,ERA-2ARB2052X,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101,0.40,IO feedback top,ENGINEERING_REVIEW_NOT_RELEASED
 R7,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,,ENGINEERING_REVIEW_NOT_RELEASED
 C6,1.2n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Feed-forward: 12us / 10kohm = 1.2nF, TPS62825A feed-forward equation",ENGINEERING_REVIEW_NOT_RELEASED
 C7,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
@@ -164,6 +164,8 @@ R134,150k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 R135,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 R136,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 R137,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R138,523k 1%,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-07523KL,https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet,0.26,Parallel IO feedback trim across R7,ENGINEERING_REVIEW_NOT_RELEASED
+R139,64.9R 1%,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-0764R9L,https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet,0.26,Series CORE feedback trim with R9,ENGINEERING_REVIEW_NOT_RELEASED
 C130,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 C131,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 C132,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED

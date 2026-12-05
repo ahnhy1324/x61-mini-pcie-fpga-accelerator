@@ -58,13 +58,13 @@ U8 TPS3808G18은 VDD를 `VIN_PROTECTED`로 옮기고 SENSE는 IO rail에 유지�
 
 | 전원 | regulator / 상단·하단 저항 | 명목 | 계산된 DC 하한–상한 | 할당한 리플 peak |
 |---|---|---:|---:|---:|
-| IO | U4 / R6 20.8k, R7 10k | 1.848V | 1.824711–1.871369V | 8mV |
-| CORE 및 1.1V 비드 입력 | U3 / R9 8.87k, R10 10k | 1.1322V | 1.119341–1.145082V | 4mV |
+| IO | U4 / R6 20.5 kΩ, R7 10 kΩ ∥ R138 523 kΩ | 1.853518 V | 1.828878–1.878275 V | 8 mV |
+| CORE 및 1.1V 비드 입력 | U3 / R9 8.87 kΩ + R139 64.9 Ω, R10 10 kΩ | 1.136094 V | 1.122289–1.149943 V | 4 mV |
 | AUX 비드 입력 | U5 / R11 12.9k, R12 3.92k | 2.574490V | 2.537801–2.611432V | 8mV |
 
-위 DC 범위는 VFB 594–606mV, FB 누설 ±50nA를 보수적으로 적용한 자체 계산이다. C6/C10은10kΩ 하단과 **1.2nF C0G5%**를 사용한다. AUX의 C15는 **3.3nF50V C0G2% GRM1555C1H332GE01D**이며3.92kΩ에서 목표3.0612nF를 반올림한 값이다. 실제RC12.936µs(+7.8%)와 실장 과도응답 검증 조건을 [AUX 적용 근거](card-aux-voltage-margin.md)에 기록했다. [TPS62825A, §4, §6.5, §7.3.1 및 §8.2.2.2](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
+위 DC 범위는 VFB 594–606mV, FB 누설 ±50nA를 보수적으로 적용한 자체 계산이다. C6/C10은 **1.2 nF C0G 5%**다. R138이 반영된 IO 하단 등가는 9.812 kΩ이며, C6의 TI 식 목표는 1.223 nF다. CORE 하단 10 kΩ에 대한 C10 목표는 1.200 nF다. [실제 PCB 보정과 전원 재계산](card-feedback-trim-tradeoff.md) AUX의 C15는 **3.3nF50V C0G2% GRM1555C1H332GE01D**이며3.92kΩ에서 목표3.0612nF를 반올림한 값이다. 실제RC12.936µs(+7.8%)와 실장 과도응답 검증 조건을 [AUX 적용 근거](card-aux-voltage-margin.md)에 기록했다. [TPS62825A, §4, §6.5, §7.3.1 및 §8.2.2.2](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
 
-CORE·IO의 7개10k 하단은 Stackpole RNCF0402TKY10K0 0.01%/5ppm, R9는 TE RN73C1E8K87BTDF 0.1%/10ppm을 채택했다. 해당14개 분압은 부품 주위0–85°C에서65K를 보수 적용하여 새 하단±.0425%, R9±.165%, 유지 상단6개±.2625%로 계산한다. 입력은 R114 YAGEO57.6k와 R115 Stackpole10k를 사용하며65K+각 제조사의 실제 납땜열 한도까지 포함한다. AUX는 R12 Panasonic ERA2VRW3921X 0.05%/10ppm과 R106/R112 Stackpole10k, R107/R113 KOA1.98k를 채택하고 65K 및 실제 제조사 납땜열 변화를 모두 포함한다. R11은 KOA12.9k 그대로다. 제조사 초기시험 기준·실제 높이·구매 경로는 [정밀도 개선 근거](card-divider-precision-review.md)에 기록했다. 부품 자체 온도 조건이며 FPGA junction이나 허용 board ambient와 같지 않다. CORE/IO 표의 초기공차+TCR 범위 밖에는 RNCF 납땜열±.05%와 노화 영향이 남는다. AUX 표에는 채택한 부품별 납땜열 한도를 이미 포함했지만, 어느 표도 무조건 생산·수명 합격을 뜻하지 않는다.
+CORE·IO의 7개10k 하단은 Stackpole RNCF0402TKY10K0 0.01%/5ppm, R9는 TE RN73C1E8K87BTDF 0.1%/10ppm을 채택했다. 65 K 변화에서 기존 저항의 초기 공차와 TCR 합산값은 Stackpole 하단 ±0.0425%, R9 ±0.165%, 기존 감시 상단 ±0.2625%다. 신규 부품의 납땜열과 조합된 저항 오차는 위 보정 기록에 있다. 입력은 R114 YAGEO57.6k와 R115 Stackpole10k를 사용하며65K+각 제조사의 실제 납땜열 한도까지 포함한다. AUX는 R12 Panasonic ERA2VRW3921X 0.05%/10ppm과 R106/R112 Stackpole10k, R107/R113 KOA1.98k를 채택하고 65K 및 실제 제조사 납땜열 변화를 모두 포함한다. R11은 KOA12.9k 그대로다. 제조사 초기시험 기준·실제 높이·구매 경로는 [정밀도 개선 근거](card-divider-precision-review.md)에 기록했다. 부품 자체 온도 조건이며 FPGA junction이나 허용 board ambient와 같지 않다. CORE/IO 표의 초기공차+TCR 범위 밖에는 RNCF 납땜열±.05%와 노화 영향이 남는다. AUX 표에는 채택한 부품별 납땜열 한도를 이미 포함했지만, 어느 표도 무조건 생산·수명 합격을 뜻하지 않는다.
 
 | 감시 대상 | 상단 / 하단 | 명목 falling | 최악 falling 하한–상한 | 최악 rising 상한 | FPGA 권장 하한 |
 |---|---|---:|---:|---:|---:|

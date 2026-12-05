@@ -2,7 +2,7 @@
 
 적용 대상은 X61 가속카드와 PCIe 시험 벤치다. 부품별 데이터시트, 커넥터 도면과 제조사가 승인한 적층·공정 조건을 우선한다. 보드의 DRC, 제조사 공정 확인, 실물 검증은 각각 별도로 기록한다.
 
-현재 X61 카드 검토본은 **8층, 트랙 5,948개, 비아 666개**다. 회로도 대조 오류와 DRC 규칙 오류는 각각 0건이며, 미연결 0건이며 DRC 경고 48건이 남아 있다. 동일 PCB에서 Gerber 동박 8개 층, 드릴·슬롯 672개, 3D 이미지와 STEP을 내보내 검토했다. 아래에는 변경 시점별 이력도 함께 기록한다. [현재 검토 화면](../review/index.html) · [전원 복귀 계산](card-rail-drop-budget.md#core_en-연결-후-전원-재계산) · [선폭 전수 집계와 국부 수정](pcb-trace-width-review.md)
+현재 X61 카드 검토본은 **8층, 트랙 5,952개, 비아 667개**다. 회로도 대조 오류와 DRC 규칙 오류는 각각 0건이며, 미연결 0건이며 DRC 경고 48건이 남아 있다. 동일 PCB에서 Gerber 동박 8개 층, 드릴·슬롯 673개, 3D 이미지와 STEP을 내보내 검토했다. 아래에는 변경 시점별 이력도 함께 기록한다. [현재 검토 화면](../review/index.html) · [전원 복귀 계산](card-rail-drop-budget.md#core_en-연결-후-전원-재계산) · [선폭 전수 집계와 국부 수정](pcb-trace-width-review.md)
 
 | 항목 | 배치·아트웍 기준 | 프로젝트 검토 및 개선 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 참고한 제조사 자료는 [Lattice ECP5 Hardware Checklist §15](https://www.latticesemi.com/api/document/download?id=50482#page=28), [TI AN-1149 스위칭 전원 배치](https://www.ti.com/lit/an/snva021c/snva021c.pdf), [Analog Devices MT-101 디커플링](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf), [Analog Devices 혼합 신호 PCB 배치](https://www.analog.com/en/resources/analog-dialogue/articles/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html)다.
 ## 현행 선폭 재검사
 
-전원 경로의 짧은 폭 축소가 주변 이격으로 설명되는지 먼저 확인했다. 넓힐 수 있는 A3 19곳과 B1 24곳에 주변 폭을 적용하고 트랙·홀 이격, 회로 연결, 기준면과 전압 강하를 다시 검사했다. 고속 쌍의 폭은 기준면과 임피던스 조건을 함께 관리한다. [선폭 기준과 검증 결과](pcb-trace-width-review.md#현행-pcb에서-확인한-선폭-전환) · [동박 확대 전후](../review/routing.html#width-continuity)
+전원 경로의 짧은 폭 축소가 주변 이격으로 설명되는지 먼저 확인했다. 넓힐 수 있는 A3 19곳과 B1 24곳에 주변 폭을 적용하고 트랙·홀 이격, 회로 연결, 기준면과 전압 강하를 다시 검사했다. 고속 쌍의 폭은 기준면과 임피던스 조건을 함께 관리한다. [선폭 기준과 검증 결과](pcb-trace-width-review.md#전원-선폭-수정-판본에서-확인한-선폭-전환) · [동박 확대 전후](../review/routing.html#width-continuity)
 
 ## 배치 승인 순서
 

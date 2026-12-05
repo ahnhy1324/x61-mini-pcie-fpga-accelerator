@@ -3,7 +3,7 @@
     {
       "id": "card",
       "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-      "source_sha256": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+      "source_sha256": "07b255706b60ff3b474e4f6d89c5469590d37946ece6e6e34ccdb43a728f0d8e",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -4329,17 +4329,17 @@
         },
         {
           "ref": "R6",
-          "value": "20.8k 0.1% 25ppm",
+          "value": "20.5k 0.1% 10ppm",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
           "side": "top",
           "x": 102.95,
           "y": 83.05,
           "angle": 90.0,
           "dnp": false,
-          "manufacturer": "",
-          "mpn": "",
-          "height_max": "",
-          "height_max_field": "",
+          "manufacturer": "Panasonic Industry",
+          "mpn": "ERA-2ARB2052X",
+          "height_max": "0.40",
+          "height_max_field": "HeightMax",
           "pads": [
             {
               "pin": "1",
@@ -4415,7 +4415,7 @@
           "pads": [
             {
               "pin": "1",
-              "net": "CORE_1V1"
+              "net": "/power/CORE_FB_TRIM"
             },
             {
               "pin": "2",
@@ -6316,6 +6316,54 @@
             {
               "pin": "2",
               "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R138",
+          "value": "523k 1%",
+          "footprint": "Resistor_SMD:R_0201_0603Metric",
+          "side": "bottom",
+          "x": 103.8,
+          "y": 81.15,
+          "angle": 90.0,
+          "dnp": false,
+          "manufacturer": "YAGEO",
+          "mpn": "RC0201FR-07523KL",
+          "height_max": "0.26",
+          "height_max_field": "HeightMax",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/power/FB_U4"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R139",
+          "value": "64.9R 1%",
+          "footprint": "Resistor_SMD:R_0201_0603Metric",
+          "side": "top",
+          "x": 113.45,
+          "y": 84.91,
+          "angle": 180.0,
+          "dnp": false,
+          "manufacturer": "YAGEO",
+          "mpn": "RC0201FR-0764R9L",
+          "height_max": "0.26",
+          "height_max_field": "HeightMax",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "CORE_1V1"
+            },
+            {
+              "pin": "2",
+              "net": "/power/CORE_FB_TRIM"
             }
           ]
         },

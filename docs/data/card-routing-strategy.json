@@ -13,7 +13,7 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+  "latest_manual_sha256": "07b255706b60ff3b474e4f6d89c5469590d37946ece6e6e34ccdb43a728f0d8e",
   "latest_manual_unconnected": 4,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
@@ -65,6 +65,7 @@
     "Selected IO_1V8 and TX_1V1 necks, USB power width quantization, and isolated signal transitions reviewed against stored copper.",
     "INPUT_OK closes from U4 to its existing monitor group through In4 and In5, with continuous In1/In6 reference copper.",
     "CORE_EN closed on In6 between existing vias with quantified void clearance from PCIe/USB and monitoring signals. Copper planes remain continuous.",
-    "A3 isolated supply necks widened in 19 locations after local clearance, parity, plane and DC review."
+    "A3 isolated supply necks widened in 19 locations after local clearance, parity, plane and DC review.",
+    "Local IO and CORE feedback trim uses one non-pad through via. ERC, DRC, CAM and adjacent reference overlap rechecked."
   ]
 }

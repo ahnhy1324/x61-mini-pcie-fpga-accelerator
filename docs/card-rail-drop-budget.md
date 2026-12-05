@@ -224,3 +224,7 @@ In6에서 CORE_EN 배선과 접지 공극을 적용한 뒤 GND 저항망을 다�
 | TX_1V1 | -1.556 | -1.512 |
 
 IO, SERDES, RX, TX는 정적 최대 부하 복귀 여유가 음수다. 실제 카드에서 부하 복귀 파형과 공급사 동박 두께를 확인해야 한다.
+
+## 피드백 보정 적용 후
+
+IO·CORE 분압을 수정한 현행 PCB는 35 mΩ 비드 모델에서 복귀 여유 +0.862–+3.843 mV다. 정적 조건에서 가장 작은 TX 여유는 45 mΩ에서 +0.262 mV이고, 55 mΩ에서는 −0.338 mV다. [현행 보정 회로와 결과](card-feedback-trim-tradeoff.md) · [후보 PCB 전압 계산](data/card-manual-review/feedback-trim-applied-20261205.json)

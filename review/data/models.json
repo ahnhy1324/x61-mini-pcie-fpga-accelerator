@@ -18,7 +18,7 @@
       "id": "card",
       "title": "X61 accelerator A3",
       "board": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-      "board_sha256": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+      "board_sha256": "07b255706b60ff3b474e4f6d89c5469590d37946ece6e6e34ccdb43a728f0d8e",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -31,7 +31,7 @@
       ],
       "board_thickness_mm": 1.018799,
       "counts": {
-        "stock": 257,
+        "stock": 259,
         "not_applicable": 38,
         "vendor": 1,
         "package_match": 6,
@@ -8951,7 +8951,7 @@
         },
         {
           "ref": "R6",
-          "value": "20.8k 0.1% 25ppm",
+          "value": "20.5k 0.1% 10ppm",
           "footprint": "R_0402_1005Metric",
           "status": "stock",
           "dnp": false,
@@ -13588,6 +13588,118 @@
                   [
                     -0.0,
                     0.35
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "R138",
+          "value": "523k 1%",
+          "footprint": "R_0201_0603Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "bottom",
+          "board_rotation_deg": 90.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "33893da67f0e1d523ba6096fc78c9fb67e7770efb072fcf51f480f9365706a1d",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.3,
+                    0.3
+                  ],
+                  [
+                    -0.15,
+                    0.15
+                  ],
+                  [
+                    -0.0,
+                    0.23
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "R139",
+          "value": "64.9R 1%",
+          "footprint": "R_0201_0603Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 180.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0201_0603Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "33893da67f0e1d523ba6096fc78c9fb67e7770efb072fcf51f480f9365706a1d",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.3,
+                    0.3
+                  ],
+                  [
+                    -0.15,
+                    0.15
+                  ],
+                  [
+                    -0.0,
+                    0.23
                   ]
                 ]
               }
