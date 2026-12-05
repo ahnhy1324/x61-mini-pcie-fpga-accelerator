@@ -210,7 +210,7 @@ def command(args, log):
     return result
 
 
-def render_cam(folder, assets, copper_layers, stats):
+def render_cam(gerbers, drills, assets, copper_layers, stats):
     sys.path.insert(0, str(ROOT / "build/fabrication-deps"))
     from gerbonara import GerberFile, ExcellonFile, LayerStack
     from gerbonara.graphic_objects import Flash, Line
@@ -220,7 +220,7 @@ def render_cam(folder, assets, copper_layers, stats):
     results = {"renderer": "gerbonara 1.5.0 + resvg-py; manufacturing files re-imported", "layers": [], "drills": []}
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        for path in sorted(folder.glob("*.gbr")):
+        for path in sorted(gerbers):
             g = GerberFile.open(path)
             bb = g.bounding_box(unit=MM)
             attrs = {str(k): v for k, v in g.file_attrs.items()}
@@ -240,7 +240,7 @@ def render_cam(folder, assets, copper_layers, stats):
                 results["outline_extent_agrees_with_cad_within_0_01mm"] = all(abs(a-b) <= .01 for a,b in zip([bb[0][0],-bb[1][1],bb[1][0]-bb[0][0],bb[1][1]-bb[0][1]],[x,y,w,h]))
                 results["outline_comparison_note"] = "Gerber Y is opposite CAD Y; comparison includes plotted edge stroke."
         imported_holes = []
-        for path in sorted(folder.glob("*.drl")):
+        for path in sorted(drills):
             d = ExcellonFile.open(path)
             plating = not "-NPTH" in path.name
             for index, original in enumerate(d.objects):
@@ -258,7 +258,7 @@ def render_cam(folder, assets, copper_layers, stats):
             results["drills"].append({"file": path.relative_to(ROOT).as_posix(), "hits_or_slots": len(d.objects),
                                       "plating_from_kicad_filename": "NPTH" if "-NPTH" in path.name else "PTH",
                                       "tool_diameters_mm": sorted(set(round(o.aperture.equivalent_width(MM), 6) for o in d.objects))})
-        stack = LayerStack.open(folder)
+        stack = LayerStack.from_files([*gerbers, *drills])
         for side in ["top", "bottom"]:
             svg = assets / ("REVIEW_ONLY_" + side + "-GERBER.svg")
             svg.write_text(str(stack.to_pretty_svg(side=side, margin=1)), encoding="utf-8")
@@ -363,16 +363,19 @@ def audit_one(key, source, args):
         command(cmd + [copy], log)
     command([args.kicad_cli, "pcb", "export", "svg", "--layers", ",".join(layers), "--mode-multi",
              "--page-size-mode", "2", "--exclude-drawing-sheet", "--output", str(assets / "cad-layers") + os.sep, copy], log)
-    for path in folder.glob("*.gbr"):
+    gerber_files = [folder / f"{copy.stem}-{layer.replace('.', '_')}.gbr" for layer in layers]
+    drill_files = [folder / f"{copy.stem}-{plating}.drl" for plating in ("PTH", "NPTH")]
+    for path in gerber_files:
         content = path.read_text(encoding="utf-8")
         if STATUS not in content:
             path.write_text("G04 " + STATUS + " - ENGINEERING REVIEW*\n" + content, encoding="utf-8")
-    for path in folder.glob("*.drl"):
+    for path in drill_files:
         content = path.read_text(encoding="utf-8")
         if STATUS not in content:
             path.write_text("; " + STATUS + " - ENGINEERING REVIEW\n" + content, encoding="utf-8")
     # No plotted geometry is altered. Review warnings are comments/file names only.
-    cam = render_cam(folder, assets, stats["copper_layers"], stats)
+    # Feed the parser only this export so archived artwork can coexist in review/.
+    cam = render_cam(gerber_files, drill_files, assets, stats["copper_layers"], stats)
     counts = {"drc_violations": len(checks.get("violations", [])),
               "drc_errors": sum(v.get('severity') == 'error' for v in checks.get('violations', [])),
               "drc_warnings": sum(v.get('severity') == 'warning' for v in checks.get('violations', [])),
@@ -420,8 +423,16 @@ def audit_one(key, source, args):
         + "Exported only for CAM/artwork review. Do not order or assemble this dataset.\n"
         + f"Source SHA256: {before}\n", encoding="utf-8")
     write_json(folder / "REVIEW_ONLY_export-log.json", log)
+    cam_outputs = gerber_files + drill_files + [d.with_name(d.stem + "-drl_map.svg") for d in drill_files]
+    cam_outputs += [folder / f"{copy.stem}-job.gbrjob", drc, folder / "REVIEW_ONLY_export-log.json",
+                    folder / "REVIEW_ONLY_NOT_FOR_FABRICATION.txt"]
+    image_stems = {path.stem + "-GERBER" for path in gerber_files}
+    image_stems |= {path.stem for path in gerber_files}
+    image_stems |= {f"REVIEW_ONLY_{face}-CAD" for face in ("front", "back")}
+    image_stems |= {f"REVIEW_ONLY_{side}-{kind}" for side in ("top", "bottom") for kind in ("GERBER", "comparison")}
+    cam_outputs += [p for p in assets.rglob("*") if p.is_file() and p.stem in image_stems]
     report["outputs"] = [{"path": p.relative_to(ROOT).as_posix(), "bytes": p.stat().st_size, "sha256": sha(p)}
-                         for base in (folder, assets) for p in sorted(base.rglob("*")) if p.is_file()]
+                         for p in sorted(cam_outputs) if p.is_file()]
     return report
 
 

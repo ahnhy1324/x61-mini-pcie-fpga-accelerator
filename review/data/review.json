@@ -185,7 +185,7 @@
           "pdf_text_characters": 1602
         }
       ],
-      "sourceSha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "sourceSha256": "5b58d9d2020e3e2902f572ff53364c11166d26d5e325fd1d6cf7def341d4020e",
       "metrics": {
         "parts": 309,
         "layers": 8,
@@ -194,7 +194,7 @@
         "drcErrors": 0,
         "drcWarnings": 0,
         "parity": 0,
-        "tracks": 5826,
+        "tracks": 5825,
         "vias": 647,
         "pads": 1277,
         "erc": 0
@@ -8437,16 +8437,16 @@
           "ref": "J3",
           "value": "CX90M-16P",
           "footprint": "USB_C_Hirose_CX90M-16P",
-          "status": "vendor",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/CX90M-16P-official.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -8464,29 +8464,12 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b763936ada51b0b90a88cbf1cdd58c63e3313b0c285848e0d5af6359a7bfa567",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    34.915,
-                    45.914999
-                  ],
-                  [
-                    47.35,
-                    53.9
-                  ],
-                  [
-                    -1.41,
-                    1.555
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Official Hirose CX90M-16P STEP; 18 SMT contacts and four shell tabs aligned; notch R0.25 nominal model clearance verified separately.",
-          "source": "https://www.hirose.com/en/product/p/CL0480-0513-0-00",
+          "note": "Required installed body unavailable.",
+          "source": null,
           "geometry_proof": null
         },
         {
@@ -14297,16 +14280,16 @@
           "ref": "U1",
           "value": "LFE5UM-25F-8BG381C",
           "footprint": "Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/CABGA381_LAT.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14324,29 +14307,12 @@
                 1.0,
                 1.0
               ],
-              "sha256": "40cd6035f382c05cd1cbb76ea0bcd7e2a708f906bf5fccc71b155c257af5629e",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -8.496,
-                    8.496
-                  ],
-                  [
-                    -8.496,
-                    8.496
-                  ],
-                  [
-                    0.456,
-                    1.755
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Ultra Librarian via DigiKey LFE5U-25F-8BG381C, same caBGA381 package as selected UM part; 381 ball centers exactly match. Not exact UM manufacturer CAD. Ideal ball diameter/standoff differ from package drawing.",
-          "source": "https://www.digikey.co.il/en/models/5358091",
+          "note": "Required installed body unavailable.",
+          "source": null,
           "geometry_proof": null
         },
         {
@@ -14409,16 +14375,16 @@
           "ref": "U3",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14436,28 +14402,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14465,16 +14414,16 @@
           "ref": "U4",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14492,28 +14441,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14521,16 +14453,16 @@
           "ref": "U5",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14548,28 +14480,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14857,16 +14772,16 @@
           "ref": "U11",
           "value": "FT232HQ",
           "footprint": "QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_FT232HQ_QFN48.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14884,28 +14799,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "5767102e8855c3133108d4f7436091bc75bf49891ee82db43092762c3c2f8b12",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -4.0,
-                    4.0
-                  ],
-                  [
-                    -4.0,
-                    4.0
-                  ],
-                  [
-                    0.0,
-                    0.85
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from FTDI Figure 8.1: 48 leads plus 6.2mm EP, 8x8x0.85mm nominal. Not FTDI CAD. Index dot and optional inner lead rounding are illustrative; max height is0.90mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14913,16 +14811,16 @@
           "ref": "U12",
           "value": "TUSB320LAIRWBR",
           "footprint": "Texas_X2QFN-12_1.6x1.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RWB0012A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14940,28 +14838,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "c75328e080cf911b52b3f3b783c98045be5637a2e4304cf37dd7c033c73ad27b",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.8,
-                    0.8
-                  ],
-                  [
-                    -0.8,
-                    0.8
-                  ],
-                  [
-                    0.0,
-                    0.4
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from TI RWB0012A:12 leads,1.6x1.6x0.4mm. Not TI CAD. Nominal rectangular contact corners have minimum98.195% copper overlap with rounded land ends; no solder-joint pass claim.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14969,16 +14850,16 @@
           "ref": "U13",
           "value": "TPS7A2033PDQNR",
           "footprint": "Texas_X2SON-4_1x1mm_P0.65mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_DQN0004A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14996,28 +14877,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "bd12149f0945982e7db156444a9cfdb13025b134bfce2775aa5eae21c6876d2c",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.5,
-                    0.5
-                  ],
-                  [
-                    -0.5,
-                    0.5
-                  ],
-                  [
-                    0.0,
-                    0.4
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from TI DQN0004A:4 diagonal-ended leads plus0.48mm diamond EP,1x1x0.4mm. Not TI CAD. Optional EP notch omitted; mask-defined lands expose minimum96.620% of nominal contact; copper overlap100%.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -15081,16 +14945,16 @@
           "ref": "U15",
           "value": "SN74AXC4T774RSVR",
           "footprint": "UQFN-16_1.8x2.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RSV0016A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15108,28 +14972,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b99e631f7a57258e16f4cfdda695be4f28e22eec61bb3d94a5035549939ec18a",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.9,
-                    0.9
-                  ],
-                  [
-                    -1.3,
-                    1.3
-                  ],
-                  [
-                    0.0,
-                    0.5
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from shared TI RSV0016A:16 leads, longer chamfered pin1,1.8x2.6x0.5mm nominal. Not TI CAD. Electrical MPN remains distinct; max height0.55mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -15137,16 +14984,16 @@
           "ref": "U16",
           "value": "TMUX1574RSVR",
           "footprint": "UQFN-16_1.8x2.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RSV0016A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15164,28 +15011,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b99e631f7a57258e16f4cfdda695be4f28e22eec61bb3d94a5035549939ec18a",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.9,
-                    0.9
-                  ],
-                  [
-                    -1.3,
-                    1.3
-                  ],
-                  [
-                    0.0,
-                    0.5
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from shared TI RSV0016A:16 leads, longer chamfered pin1,1.8x2.6x0.5mm nominal. Not TI CAD. Electrical MPN remains distinct; max height0.55mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -15361,16 +15191,16 @@
           "ref": "U20",
           "value": "TPS386000RGPR",
           "footprint": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/RGP0020A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15388,28 +15218,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "008ae6fb33fbc9eaa49b04d344df3c0463cd9a5baf2f27bf84e8a4391fc37215",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -2.0,
-                    2.0
-                  ],
-                  [
-                    0.0,
-                    0.975
-                  ],
-                  [
-                    -2.0,
-                    2.0
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.ca/en/models/2232784",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -15417,16 +15230,16 @@
           "ref": "U21",
           "value": "TPS386000RGPR",
           "footprint": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/RGP0020A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15444,28 +15257,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "008ae6fb33fbc9eaa49b04d344df3c0463cd9a5baf2f27bf84e8a4391fc37215",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -2.0,
-                    2.0
-                  ],
-                  [
-                    0.0,
-                    0.975
-                  ],
-                  [
-                    -2.0,
-                    2.0
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.ca/en/models/2232784",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -16003,7 +15799,7 @@
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
           "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
           "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
-          "note": "Gerber 재가져오기 · 2407개 도형"
+          "note": "Gerber 재가져오기 · 2404개 도형"
         },
         {
           "label": "In1.Cu",
@@ -16019,7 +15815,7 @@
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
           "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
           "file": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
-          "note": "Gerber 재가져오기 · 1621개 도형"
+          "note": "Gerber 재가져오기 · 1623개 도형"
         },
         {
           "label": "In3.Cu",
@@ -16192,183 +15988,183 @@
           "path": "3d/card-assembly.step",
           "kind": "3D STEP",
           "label": "card-assembly.step",
-          "sha256": "7704a52551b1e2f32dd00ed81d7fa696e8a48af6eccd0cda31d965e0383d7584",
-          "bytes": 44468988
+          "sha256": "26910e5b2bcc40c6506750133fd74b7fcb2511d91b1605032e67118c4229e6a2",
+          "bytes": 39049582
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_drc.json",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_drc.json",
-          "sha256": "e2e602f8ce117e007b18dcc406c6cf810427a00d062b3f565fc9e839c925bca0",
+          "sha256": "3a760136fb205aca2283e8623c20f3dce844af9303594d3a261c1af119c319a2",
           "bytes": 285
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_export-log.json",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_export-log.json",
-          "sha256": "d4cfe4784cc28307bb4c405e64ebc1b44b20b73fae44db8e18175a4dec9247ee",
-          "bytes": 10460
+          "sha256": "3d32bc1885e291945acfa9c55f3a90450720c8c5c8ab1b62ffa0ad944afca76c",
+          "bytes": 11327
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
-          "sha256": "dad637b2eff50525fc5e571f9e154300f9a3dabf0bfe1a91836b2e686739598b",
+          "sha256": "a5a04f1cb71242b4f08ff01a926f1d4cb6fcdd4557def5c32f70893efa523c93",
           "bytes": 240
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Cu.gbr",
-          "sha256": "c596ec422a56e7fba7b67ed1b1f82889094d9a699f5f7499d264f1464320430c",
-          "bytes": 136421
+          "sha256": "4ad61b8488743fa4a6428239de6dc1ee54dd2f7136d1f3b8e84a2d1e69d5ab25",
+          "bytes": 136559
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Mask.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Mask.gbr",
-          "sha256": "2e119b79bbd8f22ff9fb4fa7415d4f5ea479718a31e4b596c6fa03e390a3becc",
+          "sha256": "d74c95c90cc303f6f057516d5307fdfed3457ad86377dcb43d8f0c5c237961c5",
           "bytes": 28173
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Paste.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Paste.gbr",
-          "sha256": "9924abf5b734427842aee2ee587b8472b4572d7f5284f0dd65128b6098a5d8ae",
+          "sha256": "efcd91945c29b203899c5100de0fe0c156d6c2f6ebc3bbd91d5d74a43b5b6009",
           "bytes": 27800
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
-          "sha256": "7294bbc74639d2cba778e382a81e39e2cc5ddc60b9425484cd041b4f2e7c8fdb",
+          "sha256": "9c4e21c33a6784a7129e5406fcca0c77dde3ef6c096f071b4c30a13b9f98ebe6",
           "bytes": 45887
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
-          "sha256": "7c2127748aa026568ff19a44333cfa1e72dccb1d08f3701621fe577056ca8bbe",
+          "sha256": "25f22bfe852e07efc841a72dbcf2809e651a2580f3061e558f5f529cc11f6748",
           "bytes": 1772
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Cu.gbr",
-          "sha256": "ede2ba3624bf71214431a1798cc9aa9d9fcb4f7c228fc737f24fba4c88754883",
-          "bytes": 135462
+          "sha256": "4c921a18a422b91962e1b2d913cfa688838417c5effcd9302c8db2ae421a88d5",
+          "bytes": 135296
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Mask.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Mask.gbr",
-          "sha256": "740713769c9c3e8ae59adaa84806c5d3ec0521ae8aa7e2946ca13156ed280f6f",
+          "sha256": "09e0920722492ac0054c12e037a64dd2512be9645241d57922f5bab249e34535",
           "bytes": 23479
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Paste.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Paste.gbr",
-          "sha256": "4f8d33fe17461d0c320b503df41cce08719502fafacb69224983d968ee140d93",
+          "sha256": "27b2265c62b5fc77cd84f531defa543569a78d4afa8a63a59dc505e3a7279a1e",
           "bytes": 20949
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
-          "sha256": "6c1eb72108187c57dee0a785359e9a35c179f77a251ffb38a5a49189dc15297b",
+          "sha256": "da85a44c4d4d8575cc3561a520df27a6d8b6c6c59a3ed0ed501af4a441b4fe78",
           "bytes": 89015
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In1_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
-          "sha256": "6a20060731d8808a5651e45367389f854ee6a9bcad3ab7fa181e0e2514b7e75b",
+          "sha256": "3c4ad8463b9bf83b6f8b8b3bfdcad8a9abd59272c4ffa1ee8342726c3b0f93cd",
           "bytes": 464505
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
-          "sha256": "be0320544265f712fd89b4a8b725df5ed4aba9646cd68634a7187cf22d2a281b",
-          "bytes": 77404
+          "sha256": "398aaf0d9c100d8a1cab884bf02b614da50a789b683eed0447967b17d22ddf5d",
+          "bytes": 77520
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In3_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
-          "sha256": "1f581ad24517cceb1ac2e60d4df6817e45e25ca9a93b4a1687a797818050cce6",
-          "bytes": 196707
+          "sha256": "1c8fa0c92418bee549c37967418378df06e3cf4c740a16cbd451d1664dadd9c1",
+          "bytes": 196770
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In4_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
-          "sha256": "7dddba2195c5b17e1487858f8e84962f3f42c576593a10e2c6ff1f588f49886d",
+          "sha256": "26576a0df10b5633efc4b1a5283dce2204082f010bdfa266e3cb04291afc4ff4",
           "bytes": 527653
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In5_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
-          "sha256": "aede229fc61bf484d990eb8c5e121d4d46440026e1898f180f7519239cfc7996",
-          "bytes": 77278
+          "sha256": "12585a8fc0440a4c202721c53a0ef29eb1e0a0843568948a8d344dcd68cb0eb6",
+          "bytes": 77335
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-In6_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In6_Cu.gbr",
-          "sha256": "11dd7b27ed984f7595409eeade3ee36d69ee50b02264af0fdfe3af116cf34daa",
+          "sha256": "3c0dbeb3f7e116cdb1eee4d0e2421063e3ca3d43f7b1d9e31bd593919116eea1",
           "bytes": 464617
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-job.gbrjob",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-job.gbrjob",
-          "sha256": "6ff23aaf9abccfe5448a157d7c368fab80f9dcc6b99c020ae3d58b2aec023abc",
+          "sha256": "4edb621a9855b7e6787024341fc55ced582e955ff01a4f70b6faa59cc2689e5b",
           "bytes": 6215
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
-          "sha256": "093837239ebe536e7f3f739c3d5b8368427335d1ad4526823deac9fe5b93cfe7",
+          "sha256": "51864ce8c9e4efe4263597f3181a5e42d1a5e1ae3b9816a919766c797d4e0dba",
           "bytes": 27037
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH.drl",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-NPTH.drl",
-          "sha256": "4dce255d3d5dbbbfedcff2739995b9496fdf84ac239142d71789013762d29bb2",
+          "sha256": "7385a5b5b7def5d4498a849459fedb693920dc1b96be725a32e2faee3d16e39f",
           "bytes": 434
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
-          "sha256": "0e7870a7356cc7fb487ab36bc517a4f6c16ba8c86f6f62fb6e993a9973eac26e",
+          "sha256": "fd46d1cee11686da01ee79135f30ca9d709aa89275d99c84cc702ef1a8e585ba",
           "bytes": 101515
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH.drl",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-PTH.drl",
-          "sha256": "d9092ce106411099e2bd50a3851b11bff8777185945ffd7bb06d28551519d8cf",
+          "sha256": "7d2e9edbabbda4dc0b8696240f6c221a301a331fd95b4c8f1018ce40ea4d08a3",
           "bytes": 11270
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Cu.png",
-          "sha256": "8fa11320864850784f83bd00ccc4e2bbc3d3f7086b2c42057476ee0cd2d5e0d7",
-          "bytes": 459301
+          "sha256": "18a2ace6892981ad16d58bdf123645f9334a0c0bcd32b25fae8ab65810ec2adf",
+          "bytes": 459742
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Cu.svg",
-          "sha256": "644aca82526740ca8c770f01ebd5962a4eaeaf2b6cba8285a9c497f4e0fcd258",
-          "bytes": 541686
+          "sha256": "f4249ba27014eaded54ba6b5b6fe68b4b4bbf139e3a350f9c1a40e496331e421",
+          "bytes": 542222
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.png",
@@ -16381,7 +16177,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Mask.svg",
-          "sha256": "de91af01306632b443084566b54615d33f98a7d4630833a44b4aa0d3cb53bb2b",
+          "sha256": "7649ae557c9dd66fb5524d9cebe99cf9b2e4e03cb5f95fe1f3a6d8fc7a173444",
           "bytes": 264194
         },
         {
@@ -16395,7 +16191,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Paste.svg",
-          "sha256": "e8f33dcc76725d0a1cebd6a13335d4c50ef2fa673a0af70affb2218d1c9db04a",
+          "sha256": "40aed71fd0a4555cc431b8fc76dac0f2501e33c165c490b77324dd9a6851267a",
           "bytes": 269262
         },
         {
@@ -16409,7 +16205,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
-          "sha256": "15db0fd1847ab35554f9d46137a191457b1185e56d7f575ea91a8aebaee61d98",
+          "sha256": "52f1a5b22a92270e86939bc892ed74aac33f30486f7f572226292d656a6577ff",
           "bytes": 47029
         },
         {
@@ -16423,22 +16219,22 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
-          "sha256": "10044bc6f757092c2200c5986486b9f264bb77fa8522548d50f5c6c9acab67ab",
+          "sha256": "4488aacf2eff07225d5b1098ec06d353f0543d58288d2e28e29ef7d79ef6fc78",
           "bytes": 2495
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Cu.png",
-          "sha256": "1b60561875feb33e138914c9abd08ac0f6d9f59df48ee83a28f76fa16e5f494c",
-          "bytes": 491831
+          "sha256": "90a3dc17a04585392fb09f3303370ca4d5c986056313649a7d6292e45589a139",
+          "bytes": 491715
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Cu.svg",
-          "sha256": "0fc3b5fbf40aa200936feb2a02e67d82a95a7936dcde0e6a6fc4e9e8e9d4114d",
-          "bytes": 411755
+          "sha256": "1d6aa2dccf5a29f702e3e8d68ef742e54ce41888f4ea366e7019e13334777085",
+          "bytes": 411468
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.png",
@@ -16451,7 +16247,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Mask.svg",
-          "sha256": "66488c783eccf2cfb0670ccdca378780eabc9d5f913715bc8a2cfb024e429873",
+          "sha256": "6abbdf913919f6e6bc220c7daa9a61c207b5bb368f72c737ff8c33f56418d805",
           "bytes": 128428
         },
         {
@@ -16465,7 +16261,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Paste.svg",
-          "sha256": "6551c4f1f65a2d4a971be56672854f08ae509eea3f1e41b10f5d941b06b6989f",
+          "sha256": "e42d2b018b30ac8a1659c162c78c1112305e1e59bb4645d6f3556d0a2fccb166",
           "bytes": 120023
         },
         {
@@ -16479,7 +16275,7 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
-          "sha256": "1b65b56d09f685916dccae126a7f629604ebffede8b95a8e690ad7c41485824b",
+          "sha256": "829f79aa13f2dba18e2af008dfe4daf2eaf2f4cf4464a60f48421d5a58e6a552",
           "bytes": 94750
         },
         {
@@ -16493,63 +16289,63 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In1_Cu.svg",
-          "sha256": "eb4d06dad68078b1a7dfcbbe50318626d48e1b740967d9bdc4070426414fe2f7",
+          "sha256": "c8c79d9acc148011dcbda3aa13762e2fdb6f0c9ff36235a56db08b07259e4723",
           "bytes": 432617
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In2_Cu.png",
-          "sha256": "c408aebeded0811b8a5778beca8af294c20a5113da5a39111aa51dd2c267f511",
-          "bytes": 421473
+          "sha256": "e214c1afc097bedcaddfd9cb88229951a3b121c3f5dfcee2b2389efaa47ab379",
+          "bytes": 421181
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In2_Cu.svg",
-          "sha256": "a0e89d51d2419f944acafa875d302ad078e7abbdebc305eb9092ca4e5f9f634a",
-          "bytes": 267286
+          "sha256": "36e4ebc99c94ac3e9e07ffd72adccdc7656118bb6b4d0091d430c66d4b591017",
+          "bytes": 267656
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In3_Cu.png",
-          "sha256": "aa219523b5ac69011bbcb494511e1c8131c907a37c4997d6640aece1dfafa2f3",
-          "bytes": 412444
+          "sha256": "55bc38ecb26853fca247fa5a1a0b8b49c7b8e0473ed4e7704f6a5d76e17a9a7e",
+          "bytes": 412456
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In3_Cu.svg",
-          "sha256": "a20a158f1871b03f0a3f5363717ba986839e08165055fd8386b2e74cd6f39cef",
-          "bytes": 318638
+          "sha256": "4253c2cc23a5efe23384b1ebee6ca813e67474805d34ca2470ab8fefbcd0e62d",
+          "bytes": 318772
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In4_Cu.png",
-          "sha256": "bbed96b39e0bdfa5b05409e566e34ea403613a9f25a3c703fe195a7bc7ce17f6",
-          "bytes": 531721
+          "sha256": "ffc24bd31a5eba997aeaabceb37ad1562779b4e26fe70fe2b197ffcde23b097a",
+          "bytes": 531599
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In4_Cu.svg",
-          "sha256": "4ea7a8ed671abecf395526f7933b2a3d957d1fee49c4a7bbceb4041495746b6b",
+          "sha256": "bf63b0a9efdcb0bc0e3785f4a176aad1837d02513004e67ac92f1f5e5c739e49",
           "bytes": 525344
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In5_Cu.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In5_Cu.png",
-          "sha256": "25e6d34b6976ce2a55ad293cfae92a68706d2f25375ce6ed723d510b2e7af5b9",
-          "bytes": 404831
+          "sha256": "1e0d00097c77ae68f90a4ddda820287b054836250810668046e590ea75ff66d1",
+          "bytes": 404821
         },
         {
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In5_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In5_Cu.svg",
-          "sha256": "5a2aeee520f04b7ec29b91693ba8f6324046198b9bab781ce9a295e9a93c53d0",
+          "sha256": "970853f86172464ca9443045542fa7c452938ed61092ea53a7d458d8205e3fe1",
           "bytes": 257459
         },
         {
@@ -16563,92 +16359,92 @@
           "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In6_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In6_Cu.svg",
-          "sha256": "86a4f75d9fdbecc630bec29379ca338ac1014b9f12f2b84787f509e871928205",
+          "sha256": "e5bb6700821381dbee1365bb8c88598617f3065655fd6c3a72565d73e71a4cb0",
           "bytes": 432876
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.png",
-          "sha256": "a69462912bc207724f691044607e8c624aa1c4844ea61d52f755ac4cd29ea4bc",
-          "bytes": 614193
+          "sha256": "8a7316a47889ff5cd25c93761358756dfa3c5b9b82ec2eb02666125f6b9b32b5",
+          "bytes": 614861
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.svg",
-          "sha256": "8a697bae13b346839bb6fa0af3d706e451bc0fff6022c1a7db1feb740f548fd8",
-          "bytes": 849544
+          "sha256": "7167254fd6247cc9900e3ea9c6a43d871f50c0b6554676c0502f9a9128b2f27b",
+          "bytes": 850080
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-comparison.png",
-          "sha256": "2be807bf42a30ce460e67daf468a4bcdfa2ca8062a22e3c49509d6b669fd76ed",
-          "bytes": 885158
+          "sha256": "0466b0d2334e1bc354bf41d461562df16e5cc3205660826ea13b2e3a85eee097",
+          "bytes": 885724
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.png",
-          "sha256": "7ae2724b28eaada7d844920ed159c65f1764c85b25e44705338d6408412072fa",
-          "bytes": 629032
+          "sha256": "8d1ba2305718661c82b0e7614711585987a03087094cde6a3ccf7be19c0abb79",
+          "bytes": 629453
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.svg",
-          "sha256": "e3765a8ead8455f58afa6d2f72fa9e5bfc88e482ef639b7761f4def717aa8bf8",
-          "bytes": 1685676
+          "sha256": "8aafb9d0d755751de66a19640c1928ec9f4a0c0354c213b9f652bc35c338467e",
+          "bytes": 1685853
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.png",
-          "sha256": "741e6145da93c22de40c50749ef7331120e2a6a8e982d8ac3d44918ecf4e34ae",
-          "bytes": 806827
+          "sha256": "0d16998e5ee2bdf8a5736edec915f8ba7fdad412788e50815aedf7073f3e4b9a",
+          "bytes": 807010
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.svg",
-          "sha256": "dc39e7d98100ffcfdbbba39f9a9d78a9fe2d7e1b154e10dc97aeef24c20c8a1d",
-          "bytes": 633631
+          "sha256": "30fd0d3554a375fc1eb2896622502b3a1fa46a0086e669ff92896a901c42206e",
+          "bytes": 633344
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-comparison.png",
-          "sha256": "00a96aa9c39c9935b164189a34d188e3ce6971f68f67ab389ff9760b9d4e64d8",
-          "bytes": 1183660
+          "sha256": "d34740b4e04df82a48798e52565d482529b984b66253dd25ce930bb387d979ea",
+          "bytes": 1183726
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.png",
-          "sha256": "3b82ee33692db95120176e09c082c9457821490d93137c42e22d84eb1c3fe3d1",
-          "bytes": 783504
+          "sha256": "30b1a81632b2a0dacf2c0e12afa83fd442885e4f33b34c4f843a96651c046532",
+          "bytes": 783651
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.svg",
-          "sha256": "da4898f60a2e5e86f3ed1247fe3cba019241ce7fe0aea3a05d34f431ef294d37",
-          "bytes": 772811
+          "sha256": "90138bb126c159bce8327d3953661a47749ee5c67b1c1412a9771bcda6adf746",
+          "bytes": 772379
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
-          "sha256": "532e60b93d04d8054f1c75d23ed81f9f27c71fa21cfb5bec0866455f2e9dd281",
-          "bytes": 415283
+          "sha256": "b8faec381327998b2f6d11a65335211cf3336074d6e19f128b6a33900f3a066c",
+          "bytes": 415607
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
-          "sha256": "6a3c4acdea65097f97073cc5d6158341825efcee9b9f99e9912e87d55abf42ca",
-          "bytes": 690426
+          "sha256": "a34c7770c18d7f6763f968271a08e95ad17955995f5907336b6324be80dddef3",
+          "bytes": 690429
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
@@ -16710,15 +16506,15 @@
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
-          "sha256": "50949284117e1709ac91a0eaf5414b1f190dafe05994e749a8dc8645709dad05",
-          "bytes": 420118
+          "sha256": "831da80a1c0f7856a6fc090f6251c910126f8186062faed6f4735e25d5872d2c",
+          "bytes": 420205
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
-          "sha256": "1eb923e35afe974ee50d8754ec332d1db5534e3c158de840012d81a04f569b22",
-          "bytes": 360640
+          "sha256": "e0fdb5249fb159e752817acd18a6125bea2b3a0d0c6942bb201627644a899b11",
+          "bytes": 360208
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
@@ -16780,56 +16576,56 @@
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
-          "sha256": "282ea9ad37409fa278b4b36c32e13493e2988bfa88c67003ac2a97dd3b70449d",
-          "bytes": 329912
+          "sha256": "a89c97e0fe59eedf0d8e3f979095994bb7aefc1e01775551fecf9adffa9887f7",
+          "bytes": 329768
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
-          "sha256": "eb26b00f1c021d83dcf7a49a596729931085606ae62d22241b15912f9eeba6f1",
-          "bytes": 179236
+          "sha256": "8b708b53f19615b63d5e2363206040d3e313a2f417d8bfefc901bb8953011469",
+          "bytes": 179532
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
-          "sha256": "91be490105cc5a0baeed1fde635a9ae2bb2c9e9e054223fcd7a1b625eea03b93",
-          "bytes": 372316
+          "sha256": "2b17fd172f15ee9f56e318c5cfe9306a1877766dd4cacf31eabda1baec4d27ab",
+          "bytes": 372325
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
-          "sha256": "ab61d02e12ee42cac9a619367c9f77db23925efed272d1413d389d7bf3d781e7",
+          "sha256": "9d77b21b37c19b85a55dd0bd7560576634709ce4b935e3a356fbeaf64cd9fefb",
           "bytes": 249027
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
-          "sha256": "4aee917037c2511910b1d6cbf37fb8630cbd556a266e7cea499f79fa6ca60ee4",
-          "bytes": 439538
+          "sha256": "0bbe84bbee42591adaed5f066ade337e3bee33f4ab6b5717ab51cce23149870a",
+          "bytes": 439784
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
-          "sha256": "f02bc0efde05330baa9a9b910a06fcbff2b0dad58816947db5e598caa84673d1",
+          "sha256": "ddf390277b3e910d96ac2da959d9ec8e5891892f7a455d2052f7f207d04f18c0",
           "bytes": 476914
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In5_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In5_Cu-GERBER.png",
-          "sha256": "a290c3d8913a38d57745471ef5973d34b08a634ed271827f2b0a9cf291d5c405",
-          "bytes": 329939
+          "sha256": "b1fbb102e7d12077221d86e3645aa3010b16ce05a7bbb68c012c49ee109abef2",
+          "bytes": 329855
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In5_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_x61_accel-In5_Cu-GERBER.svg",
-          "sha256": "0c0b1c4e26192276f82b657f671b2b5b4a676fc8b56e37047760e36e9c66e8cb",
+          "sha256": "1a8ab7ec0e3815279e19444d73ed46db34007f80ade871537227d337161a28d8",
           "bytes": 182289
         },
         {
@@ -16850,13 +16646,13 @@
           "path": "card-REVIEW_ONLY-gerber-drill.zip",
           "kind": "검토용 CAM ZIP",
           "label": "card-REVIEW_ONLY-gerber-drill.zip",
-          "sha256": "5c55a3dff504555d9184b82fa2fdf048a1da2140016aca22011ab320054d385e",
-          "bytes": 552675
+          "sha256": "2db6285db0b32150a59a73b53f7ce816cc419b17135d56eb074a50df6d487c46",
+          "bytes": 552720
         }
       ],
       "stack": {
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-        "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+        "source_sha256": "5b58d9d2020e3e2902f572ff53364c11166d26d5e325fd1d6cf7def341d4020e",
         "profile": "a3_8l_custom_1oz_v1",
         "copper_order": [
           "F.Cu",
@@ -18743,12 +18539,12 @@
     }
   ],
   "auditSources": {
-    "fabricationSha256": "2d0b9c8d965444822a7501982ceeeb6098ffe2ec2312c094045ac66a1afc1aab",
-    "modelsSha256": "95198ef1d15db36331aa9deaf0ec4290cbcb33aa172cbe8257128d5cc78f6146",
+    "fabricationSha256": "758d0dbce8f70a49fb83f20545d9df4a89e1c3cfe33aa9342a273cf1e34e8e0f",
+    "modelsSha256": "a29b1ef14c5591947066ac50a7183ae578877ed05b85e7529029b5b071a4fe7e",
     "schematicsSha256": "05e7b03b138e3a8bea49d07ab518dcd2adfdb0080342be17b1b73cb17ee0c523",
-    "cardFabricationSha256": "2d0b9c8d965444822a7501982ceeeb6098ffe2ec2312c094045ac66a1afc1aab",
-    "cardModelsSha256": "95198ef1d15db36331aa9deaf0ec4290cbcb33aa172cbe8257128d5cc78f6146",
-    "cardAssemblyMapSha256": "2d5da42b240d55d2ff32bc16c1a3bd894d16f08a93455abb4d9d904e53f71a5f"
+    "cardFabricationSha256": "758d0dbce8f70a49fb83f20545d9df4a89e1c3cfe33aa9342a273cf1e34e8e0f",
+    "cardModelsSha256": "a29b1ef14c5591947066ac50a7183ae578877ed05b85e7529029b5b071a4fe7e",
+    "cardAssemblyMapSha256": "9b91c17ab2e362aafd454fba6fcea911c04b28b515376910f73ee61cc0c7dd60"
   },
   "assetCheck": {
     "pathsChecked": 241,

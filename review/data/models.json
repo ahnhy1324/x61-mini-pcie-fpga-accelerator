@@ -18,7 +18,7 @@
       "id": "card",
       "title": "X61 accelerator A3",
       "board": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-      "board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "board_sha256": "5b58d9d2020e3e2902f572ff53364c11166d26d5e325fd1d6cf7def341d4020e",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -33,9 +33,7 @@
       "counts": {
         "stock": 259,
         "not_applicable": 38,
-        "vendor": 1,
-        "package_match": 6,
-        "drawing_derived": 5
+        "missing": 12
       },
       "dnp_refs": [
         "R1",
@@ -8273,16 +8271,16 @@
           "ref": "J3",
           "value": "CX90M-16P",
           "footprint": "USB_C_Hirose_CX90M-16P",
-          "status": "vendor",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/CX90M-16P-official.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -8300,29 +8298,12 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b763936ada51b0b90a88cbf1cdd58c63e3313b0c285848e0d5af6359a7bfa567",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    34.915,
-                    45.914999
-                  ],
-                  [
-                    47.35,
-                    53.9
-                  ],
-                  [
-                    -1.41,
-                    1.555
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Official Hirose CX90M-16P STEP; 18 SMT contacts and four shell tabs aligned; notch R0.25 nominal model clearance verified separately.",
-          "source": "https://www.hirose.com/en/product/p/CL0480-0513-0-00",
+          "note": "Required installed body unavailable.",
+          "source": null,
           "geometry_proof": null
         },
         {
@@ -14133,16 +14114,16 @@
           "ref": "U1",
           "value": "LFE5UM-25F-8BG381C",
           "footprint": "Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/CABGA381_LAT.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14160,29 +14141,12 @@
                 1.0,
                 1.0
               ],
-              "sha256": "40cd6035f382c05cd1cbb76ea0bcd7e2a708f906bf5fccc71b155c257af5629e",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -8.496,
-                    8.496
-                  ],
-                  [
-                    -8.496,
-                    8.496
-                  ],
-                  [
-                    0.456,
-                    1.755
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Ultra Librarian via DigiKey LFE5U-25F-8BG381C, same caBGA381 package as selected UM part; 381 ball centers exactly match. Not exact UM manufacturer CAD. Ideal ball diameter/standoff differ from package drawing.",
-          "source": "https://www.digikey.co.il/en/models/5358091",
+          "note": "Required installed body unavailable.",
+          "source": null,
           "geometry_proof": null
         },
         {
@@ -14245,16 +14209,16 @@
           "ref": "U3",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14272,28 +14236,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14301,16 +14248,16 @@
           "ref": "U4",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14328,28 +14275,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14357,16 +14287,16 @@
           "ref": "U5",
           "value": "TPS62825ADMQ",
           "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 0.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DMQ0006A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14384,28 +14314,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b3cdbdbf392f49faad3d6fed2423ddbe51d3cba647b87191da055b2cf5264727",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.75,
-                    0.75
-                  ],
-                  [
-                    0.0,
-                    0.95
-                  ],
-                  [
-                    -0.75,
-                    0.75
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.com/en/models/13627455",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -14693,16 +14606,16 @@
           "ref": "U11",
           "value": "FT232HQ",
           "footprint": "QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": -90.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_FT232HQ_QFN48.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14720,28 +14633,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "5767102e8855c3133108d4f7436091bc75bf49891ee82db43092762c3c2f8b12",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -4.0,
-                    4.0
-                  ],
-                  [
-                    -4.0,
-                    4.0
-                  ],
-                  [
-                    0.0,
-                    0.85
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from FTDI Figure 8.1: 48 leads plus 6.2mm EP, 8x8x0.85mm nominal. Not FTDI CAD. Index dot and optional inner lead rounding are illustrative; max height is0.90mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14749,16 +14645,16 @@
           "ref": "U12",
           "value": "TUSB320LAIRWBR",
           "footprint": "Texas_X2QFN-12_1.6x1.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RWB0012A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14776,28 +14672,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "c75328e080cf911b52b3f3b783c98045be5637a2e4304cf37dd7c033c73ad27b",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.8,
-                    0.8
-                  ],
-                  [
-                    -0.8,
-                    0.8
-                  ],
-                  [
-                    0.0,
-                    0.4
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from TI RWB0012A:12 leads,1.6x1.6x0.4mm. Not TI CAD. Nominal rectangular contact corners have minimum98.195% copper overlap with rounded land ends; no solder-joint pass claim.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tusb320lai.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14805,16 +14684,16 @@
           "ref": "U13",
           "value": "TPS7A2033PDQNR",
           "footprint": "Texas_X2SON-4_1x1mm_P0.65mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "top",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_DQN0004A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14832,28 +14711,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "bd12149f0945982e7db156444a9cfdb13025b134bfce2775aa5eae21c6876d2c",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.5,
-                    0.5
-                  ],
-                  [
-                    -0.5,
-                    0.5
-                  ],
-                  [
-                    0.0,
-                    0.4
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from TI DQN0004A:4 diagonal-ended leads plus0.48mm diamond EP,1x1x0.4mm. Not TI CAD. Optional EP notch omitted; mask-defined lands expose minimum96.620% of nominal contact; copper overlap100%.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14917,16 +14779,16 @@
           "ref": "U15",
           "value": "SN74AXC4T774RSVR",
           "footprint": "UQFN-16_1.8x2.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RSV0016A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -14944,28 +14806,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b99e631f7a57258e16f4cfdda695be4f28e22eec61bb3d94a5035549939ec18a",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.9,
-                    0.9
-                  ],
-                  [
-                    -1.3,
-                    1.3
-                  ],
-                  [
-                    0.0,
-                    0.5
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from shared TI RSV0016A:16 leads, longer chamfered pin1,1.8x2.6x0.5mm nominal. Not TI CAD. Electrical MPN remains distinct; max height0.55mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -14973,16 +14818,16 @@
           "ref": "U16",
           "value": "TMUX1574RSVR",
           "footprint": "UQFN-16_1.8x2.6mm_P0.4mm",
-          "status": "drawing_derived",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/DRAWING_RSV0016A.step",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15000,28 +14845,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "b99e631f7a57258e16f4cfdda695be4f28e22eec61bb3d94a5035549939ec18a",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -0.9,
-                    0.9
-                  ],
-                  [
-                    -1.3,
-                    1.3
-                  ],
-                  [
-                    0.0,
-                    0.5
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "Project-generated from shared TI RSV0016A:16 leads, longer chamfered pin1,1.8x2.6x0.5mm nominal. Not TI CAD. Electrical MPN remains distinct; max height0.55mm before solder.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.ti.com/lit/ds/symlink/tmux1574.pdf",
           "geometry_proof": "review/3d/vendor/A3-USB-drawing-model-check.json"
         },
@@ -15197,16 +15025,16 @@
           "ref": "U20",
           "value": "TPS386000RGPR",
           "footprint": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/RGP0020A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15224,28 +15052,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "008ae6fb33fbc9eaa49b04d344df3c0463cd9a5baf2f27bf84e8a4391fc37215",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -2.0,
-                    2.0
-                  ],
-                  [
-                    0.0,
-                    0.975
-                  ],
-                  [
-                    -2.0,
-                    2.0
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.ca/en/models/2232784",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },
@@ -15253,16 +15064,16 @@
           "ref": "U21",
           "value": "TPS386000RGPR",
           "footprint": "Texas_TPS386000_RGP20_4x4mm_EP2.15mm",
-          "status": "package_match",
+          "status": "missing",
           "dnp": false,
-          "rendered": true,
+          "rendered": false,
           "stock_model_binding_matches_library": null,
           "board_side": "bottom",
           "board_rotation_deg": 180.0,
           "models": [
             {
               "path": "${KIPRJMOD}/../../review/3d/vendor/RGP0020A.stp",
-              "exists": true,
+              "exists": false,
               "show": true,
               "opacity": 1.0,
               "offset_mm": [
@@ -15280,28 +15091,11 @@
                 1.0,
                 1.0
               ],
-              "sha256": "008ae6fb33fbc9eaa49b04d344df3c0463cd9a5baf2f27bf84e8a4391fc37215",
-              "source_vertex_extent": {
-                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
-                "declares_mm": true,
-                "xyz_ranges": [
-                  [
-                    -2.0,
-                    2.0
-                  ],
-                  [
-                    0.0,
-                    0.975
-                  ],
-                  [
-                    -2.0,
-                    2.0
-                  ]
-                ]
-              }
+              "sha256": null,
+              "source_vertex_extent": null
             }
           ],
-          "note": "DigiKey / Ultra Librarian exact-MPN entry package model. Manufacturer drawing dimensions, asymmetric pin-one geometry and every contact overlap checked; not manufacturer-certified tolerance CAD.",
+          "note": "Required installed body unavailable.",
           "source": "https://www.digikey.ca/en/models/2232784",
           "geometry_proof": "review/3d/vendor/A3-DMQ-RGP-model-check.json"
         },

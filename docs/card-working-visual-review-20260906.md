@@ -17,4 +17,4 @@
 
 원본 파일을 수정하지 않는 세 개의 내보내기 도구로 출력했다. 구리 층·드릴의 대응 검사는 전체 구리 형상의 전기적 등가성 증명이 아니므로, 배선 0개 미연결 달성 후 모든 native 동박층과 재입력 Gerber의 구리·마스크·페이스트·실크·드릴을 직접 확인하는 단계가 남아 있다. 같은 최종 파일의 전원면 및 입력 전원 분석도 필요하다.
 
-[통합 검토 화면](../review/index.html), [8층 EMI·열 검토](../review/environment.html), [부품·핀·네트 보기](../review/assembly.html), [출력 파일별 SHA와 검토 범위](data/card-working-export-review.json)를 함께 제공한다. 화면은 PCB/CAM/3D에 이 중간 파일을 사용하며 회로도 PDF는 최신 선정 부품으로 갱신된 정본을 사용한다. 화면에 최종 제작 승인이나 실물 합격을 표시하지 않는다.
+[통합 검토 화면](../review/index.html), [8층 EMI·열 검토](../review/environment.html), [부품·핀·네트 보기](../review/assembly.html), [출력 파일별 SHA와 검토 범위](data/card-working-export-review.json)를 함께 제공한다. 이 문서는 중간 판본의 출력 기록이다. 통합 화면은 현행 A3 PCB의 CAM과 3D를 사용한다. 화면에 최종 제작 승인이나 실물 합격을 표시하지 않는다.
