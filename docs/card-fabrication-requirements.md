@@ -1,5 +1,7 @@
 # 카드 접점 제조 요구와 6층 적층 이력
 
+[현재 A3와 B1에서 확인한 선폭·기판 두께](pcb-trace-width-review.md)를 먼저 읽는다.
+
 6층 단계에서는 **내층 nominal 1 oz, 중앙 2116 절연재 0.109 mm의 PCBWay custom stackup**을 설계 요구로 채택했다. 아래 6층 수치와 견적은 그 이력이다. 현재 배선 전환 중인 **8층 요청 단면은 [별도 문서](card-eight-layer-stack.md)**를 따른다. 8층의 Cu+유전체 1.0188 mm, mask 포함 모델 1.0492 mm와 접점 완성 1.00±0.10 mm는 서로 다른 값이다. 접점·베벨·도금 조건은 두 설계에 공통 적용한다. 어느 단면도 공장 승인 또는 제조 release를 뜻하지 않는다. [6층 선택 근거와 최소 Cu](card-stackup-selection.md)
 
 [단면·접점 요구 도면](../review/assets/manufacturing/card-stackup-and-edge.svg)은 그 도면의 [수치·원본 해시 기록](data/card-fabrication-requirements.json)과 함께 확인한다. 도면 SHA-256은 `9a165a19f012840084189a5a37da9e236108fee9d2e6a729bb8e690998b4b01b`이다. 현재 연결된 도면은 8층 배선 후보의 실제 저장 단면이다. 도면 원본은 manifest의 stack_source와 SHA로 식별하며, 아래 6층 단면 표는 과거 이력이다. 이 도면 갱신은 배선 완료나 제조 승인을 의미하지 않는다. 생성기 `scripts/render_card_fabrication.py`는 이제 `--pcb`로 지정한 실제 PCB의 stackup과 `card_stack_profiles` 역할을 읽는다. 과거 PCB를 현재 생성기 상수로 덮어 해석하지 않는다. `--update-document`로 이 문서의 해시 갱신을 명시할 수 있다. 벤치의 4층 적층은 변경하지 않는다.
@@ -41,7 +43,7 @@ Cu 중심 z(F/In1/In2/In3/In4/B)는 **0.0175 / 0.1519 / 0.4369 / 0.5809 / 0.8659
 
 기존 JLC 계산은 공칭 35µm Cu 표기와 별도로 **도금 후 trace 1.6mil = 40.64µm**, 상부 폭 감소 0.5mil, mask above trace 0.6mil, substrate/between-trace coating 1mil, Dk 3.8인 공정 모델을 사용했다. 이 조건에서 각각 **99.570Ω / 89.584Ω**다. 이 수치는 PCBWay의 다른 도금·etch·mask 단면에서 자동으로 성립하지 않는다. 실제 단면을 넣은 제조사 계산과 coupon 검사로 위 허용 범위를 확인한다. [원본 계산 자료](../hardware/x61_accel/jlc-primary-sources), [JLC 계산기](https://jlcpcb.com/pcb-impedance-calculator)
 
-완성 윤곽은 최종 Edge.Cuts를 따르는 full Mini Card 30×50.95mm 형상이며 USB-C notch·체결부·key 위치를 보존한다. 현재 8층 검토본에는 pad/drill **0.40/0.20 mm 535개와 0.35/0.15 mm 134개**가 있다. 두 치수의 공칭 환형 링은 0.10 mm다. 발주 조건에는 CAD 드릴 지름과 완성 홀을 구분해, 홀 지름 공차·동 도금·등록 오차를 합친 최소 잔여 링을 제조사가 회신하도록 명시한다. PCBWay는 공개 공정표에서 0.15 mm 기계 완성 홀과 충전 가능 범위를 제시한다. 두 규격의 충전·평탄화·동 캡, 1.0 mm급 맞춤 8층 적층 및 접점 가공을 조합한 주문은 CAM 확인이 필요하다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
+완성 윤곽은 최종 Edge.Cuts를 따르는 full Mini Card 30×50.95mm 형상이며 USB-C notch·체결부·key 위치를 보존한다. 현재 8층 검토본에는 pad/drill **0.40/0.20 mm 534개와 0.35/0.15 mm 130개**가 있다. 두 치수의 공칭 환형 링은 0.10 mm다. 발주 조건에는 CAD 드릴 지름과 완성 홀을 구분해, 홀 지름 공차·동 도금·등록 오차를 합친 최소 잔여 링을 제조사가 회신하도록 명시한다. PCBWay는 공개 공정표에서 0.15 mm 기계 완성 홀과 충전 가능 범위를 제시한다. 두 규격의 충전·평탄화·동 캡, 1.0 mm급 맞춤 8층 적층 및 접점 가공을 조합한 주문은 CAM 확인이 필요하다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
 
 실제 CAD에서 **관통 비아 171개**의 드릴이 외층 SMT 랜드와 겹친다. 이 중 42개가 0.15 mm 드릴이다. 171개 비아는 양면을 합쳐 202개 랜드와 겹치며, 그중 180개 랜드에 페이스트 층이 있다. CAM에는 [좌표·레퍼런스·면·홀 지름 목록](data/card-manual-review/via-process-inventory.json)을 전달해 충전·평탄화 및 동 캡 지정, 캡 위 솔더 마스크 개구와 스텐실을 확인한다. 드릴이 랜드에 닿지 않아도 부품 아래 있거나 마스크 개구에 인접한 비아는 별도로 확인한다. 현재 설계는 관통 비아를 사용한다.
 

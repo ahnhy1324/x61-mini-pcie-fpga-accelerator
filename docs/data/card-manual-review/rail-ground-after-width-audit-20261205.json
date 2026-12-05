@@ -1,0 +1,110 @@
+{
+  "source_sha256": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+  "previous_board_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+  "results": {
+    "CORE_1V1": {
+      "worst_load_release_margin_mV": 1.2615589490022372,
+      "minimum_slow_falling_margin_mV": 3.351353924551163,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 5.521412129121755,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "IO_1V8": {
+      "worst_load_release_margin_mV": -0.47334544973906345,
+      "minimum_slow_falling_margin_mV": 2.517813546832902,
+      "high_voltage_margin_mV": 10.479426516135321,
+      "local_supply_drop_mV": 6.685422203890025,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "SERDES_1V1": {
+      "worst_load_release_margin_mV": -0.36618566734773783,
+      "minimum_slow_falling_margin_mV": 4.604373855032698,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 1.4753935651305206,
+      "upstream_supply_drop_mV": 2.5336876329926135,
+      "bead_mV": 3.125
+    },
+    "RX_1V1": {
+      "worst_load_release_margin_mV": -1.2057777164568042,
+      "minimum_slow_falling_margin_mV": 4.40183296872732,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.7799666910267289,
+      "upstream_supply_drop_mV": 6.254360122598493,
+      "bead_mV": 0.9375
+    },
+    "TX_1V1": {
+      "worst_load_release_margin_mV": -1.4734273995363099,
+      "minimum_slow_falling_margin_mV": 3.9205914313720527,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.2798628118363431,
+      "upstream_supply_drop_mV": 6.0824121920378875,
+      "bead_mV": 1.875
+    },
+    "AUX_2V5": {
+      "worst_load_release_margin_mV": 1.8645782112559375,
+      "minimum_slow_falling_margin_mV": 5.554588843732245,
+      "high_voltage_margin_mV": 5.117076684923347,
+      "local_supply_drop_mV": 3.4743761592446174,
+      "upstream_supply_drop_mV": 7.88167170601277,
+      "maximum_ball_vs_pickup_supply_drop_mV": 2.1079617213074378,
+      "bead_mV": 2.50859375,
+      "sense_copper_bound_mV": 0.025015312893224177,
+      "pick_up": [
+        "U1",
+        "P15"
+      ],
+      "bead": "FB1",
+      "monitor": "U20",
+      "load_fpga_and_overhead_A": 0.08005,
+      "pull_from_kelvin_tie_A": 0.000225
+    },
+    "SERDES_2V5": {
+      "worst_load_release_margin_mV": 3.6569601164903527,
+      "minimum_slow_falling_margin_mV": 7.3268540783988545,
+      "high_voltage_margin_mV": 5.117076684923347,
+      "local_supply_drop_mV": 2.9142843387159365,
+      "upstream_supply_drop_mV": 7.934585197559628,
+      "maximum_ball_vs_pickup_supply_drop_mV": 0.0,
+      "bead_mV": 1.2570312499999998,
+      "sense_copper_bound_mV": 0.021772537646906346,
+      "pick_up": [
+        "U1",
+        "V11"
+      ],
+      "bead": "FB2",
+      "monitor": "U21",
+      "load_fpga_and_overhead_A": 0.04,
+      "pull_from_kelvin_tie_A": 0.000225
+    }
+  },
+  "source_models_sha256": {
+    "CORE_1V1": "075898a6334338d266c9a92d7759061a591f02ab6abc155672ad07dffa0e6322",
+    "IO_1V8": "23a580b393db3fadf64995969d1d5b759dfdee3dc3d267c0415622c1c46f2e27",
+    "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+    "SERDES_1V1": "5d69cb12e4855de47c6f79c28600f412c7867ed8f03301d84fb69e90724269a7",
+    "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+    "GND": "9adccd5d9cb51e4eb213049ce4ecf400ca2310ae4ca20caf4538cd61ae52da42"
+  },
+  "source_model_board_sha256": {
+    "CORE_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "IO_1V8": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "SERDES_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "GND": "7eaf26547f3deefb09efef0f4f2da0cedaeeae8b3e241d2632944b3317ba4be4"
+  },
+  "inherited_AUX_and_SERDES_2V5": true,
+  "scope": "85 C minimum-copper static full-load post-fault recovery, three energized WWAN contacts, independent worst spatial allocations. AUX solder limits included. CORE/IO initial accuracy and TCR only. Dynamic behavior unverified.",
+  "reuse_scope": "GND exactly equal on all layers. RX and SERDES analog copper tokens, vias, pads and stack unchanged. Host input positive copper union is identical; 0.15 mm VIN entry is inside the existing land/track polygon. AUX and SERDES 2V5 track/pad/zone copper is unchanged.",
+  "release_margin_change_mV": {
+    "CORE_1V1": -4.889966653820466e-07,
+    "IO_1V8": 0.024947620362164358,
+    "SERDES_1V1": -2.1501979485805123e-07,
+    "RX_1V1": -5.161423075605853e-07,
+    "TX_1V1": 0.01974540437562755,
+    "AUX_2V5": 0.0,
+    "SERDES_2V5": 0.0
+  }
+}

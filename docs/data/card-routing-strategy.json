@@ -13,7 +13,7 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+  "latest_manual_sha256": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
   "latest_manual_unconnected": 4,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
@@ -61,6 +61,7 @@
     "Removed five solder-land drill overlaps and one off-pad dead-end via with 2.952 mm SPI_IO2 stub; exact pad connectivity and native CAM rechecked.",
     "CORE_GROUP_OK manually joined on F.Cu and In4.Cu with the west VIN clearance and the 0.40 mm IO supply bridge verified.",
     "CORE In2/In5 and IO In2 power-width improvements verified against GND, high-speed and Kelvin copper.",
-    "INPUT_OK thermal branch closed; restored six CORE power pads; replaced two In2 IO width transitions with uniform traces."
+    "INPUT_OK thermal branch closed; restored six CORE power pads; replaced two In2 IO width transitions with uniform traces.",
+    "Selected IO_1V8 and TX_1V1 necks, USB power width quantization, and isolated signal transitions reviewed against stored copper."
   ]
 }
