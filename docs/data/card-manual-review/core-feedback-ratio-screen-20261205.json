@@ -1,0 +1,213 @@
+{
+  "source_sha256": "86d5c5a7ead5ad5684839b63b329cc0fe53acf2a29391f1e9e33094ad1c6fd2f",
+  "cases": {
+    "as_designed_initial_tcr": {
+      "values_ohm": {},
+      "added_error": {},
+      "rails": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6619193889989872,
+          "minimum_slow_falling_margin_mV": 3.4034288030251068,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 6.1227937993133885,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -0.5328068962544432,
+          "minimum_slow_falling_margin_mV": 2.52716289796792,
+          "high_voltage_margin_mV": 10.479635450878803,
+          "local_supply_drop_mV": 6.748072082851192,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -0.636737999691714,
+          "minimum_slow_falling_margin_mV": 4.60310672478955,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.805589829253118,
+          "bead_mV": 3.125
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -1.821698281709086,
+          "minimum_slow_falling_margin_mV": 4.401960010688105,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.870293560932282,
+          "bead_mV": 0.9375
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.109092925335628,
+          "minimum_slow_falling_margin_mV": 3.9207197482655083,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 0.2996087323542785,
+          "upstream_supply_drop_mV": 6.698345630372533,
+          "bead_mV": 1.875
+        }
+      }
+    },
+    "core_9k09_10k2_nv": {
+      "values_ohm": {
+        "R9": 9090,
+        "R10": 10200
+      },
+      "added_error": {},
+      "rails": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 3.125638191031847,
+          "minimum_slow_falling_margin_mV": 3.4034288030251068,
+          "high_voltage_margin_mV": 3.3707225839048096,
+          "local_supply_drop_mV": 6.1227937993133885,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -0.5328068962544432,
+          "minimum_slow_falling_margin_mV": 2.52716289796792,
+          "high_voltage_margin_mV": 10.479635450878803,
+          "local_supply_drop_mV": 6.748072082851192,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 1.8269808023411462,
+          "minimum_slow_falling_margin_mV": 4.60310672478955,
+          "high_voltage_margin_mV": 3.3707225839048096,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.805589829253118,
+          "bead_mV": 3.125
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 0.6420804314589393,
+          "minimum_slow_falling_margin_mV": 4.401960010688105,
+          "high_voltage_margin_mV": 3.3707225839048096,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.870293560932282,
+          "bead_mV": 0.9375
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 0.35468578783239824,
+          "minimum_slow_falling_margin_mV": 3.9207197482655083,
+          "high_voltage_margin_mV": 3.3707225839048096,
+          "local_supply_drop_mV": 0.2996087323542785,
+          "upstream_supply_drop_mV": 6.698345630372533,
+          "bead_mV": 1.875
+        }
+      }
+    },
+    "core_9k09_10k2_solder": {
+      "values_ohm": {
+        "R9": 9090,
+        "R10": 10200
+      },
+      "added_error": {
+        "R9": 0.0005,
+        "R10": 0.0005
+      },
+      "rails": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 2.5972906166106045,
+          "minimum_slow_falling_margin_mV": 3.4034288030251068,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 6.1227937993133885,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -0.5328068962544432,
+          "minimum_slow_falling_margin_mV": 2.52716289796792,
+          "high_voltage_margin_mV": 10.479635450878803,
+          "local_supply_drop_mV": 6.748072082851192,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 1.298633227919903,
+          "minimum_slow_falling_margin_mV": 4.60310672478955,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.805589829253118,
+          "bead_mV": 3.125
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 0.11372007172404353,
+          "minimum_slow_falling_margin_mV": 4.401960010688105,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.870293560932282,
+          "bead_mV": 0.9375
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -0.17367457190249747,
+          "minimum_slow_falling_margin_mV": 3.9207197482655083,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.2996087323542785,
+          "upstream_supply_drop_mV": 6.698345630372533,
+          "bead_mV": 1.875
+        }
+      }
+    },
+    "core_9k09_10k2_all_divider_solder": {
+      "values_ohm": {
+        "R9": 9090,
+        "R10": 10200
+      },
+      "added_error": {
+        "R9": 0.0005,
+        "R10": 0.0005,
+        "monitor": 0.0005
+      },
+      "rails": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 1.9038496310835953,
+          "minimum_slow_falling_margin_mV": 2.743362788303868,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 6.1227937993133885,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.9279935497696148,
+          "minimum_slow_falling_margin_mV": 1.199125886313258,
+          "high_voltage_margin_mV": 10.479635450878803,
+          "local_supply_drop_mV": 6.748072082851192,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 0.6051767838267282,
+          "minimum_slow_falling_margin_mV": 3.9430253270638644,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.805589829253118,
+          "bead_mV": 3.125
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -0.5797332908139861,
+          "minimum_slow_falling_margin_mV": 3.7419615969017617,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.870293560932282,
+          "bead_mV": 0.9375
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -0.8671301336606378,
+          "minimum_slow_falling_margin_mV": 3.2607177683605206,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.2996087323542785,
+          "upstream_supply_drop_mV": 6.698345630372533,
+          "bead_mV": 1.875
+        }
+      }
+    }
+  },
+  "scope": "Candidate comparison at the same PCB geometry and nominal input load. Existing feedback return allocation retained; nominal bottom leg deviation is 1.177 uA. The monitor \u00b10.05% term is a sensitivity screen, not a common guaranteed limit for every exact resistor. No candidate component assignment has been applied.",
+  "sources": {
+    "TE_9k09": "https://www.te.com/de/product-5-1879131-7.html",
+    "TE_RN73_environmental": "https://media.digikey.com/pdf/Data%20Sheets/Tyco%20Electonics%20AMP%20PDFs/RN73%20Series.pdf",
+    "Stackpole_10k2_distribution_listing": "https://www.southelectronics.com/stackpole-electronics-inc/product-line/3641",
+    "FPGA_rail_filter": "https://www.latticesemi.com/api/document/download?id=50482#page=11"
+  },
+  "result": "The feedback-only change leaves IO negative. TX is negative with feedback solder heat terms, and both RX and TX are negative under the extra monitor sensitivity term."
+}

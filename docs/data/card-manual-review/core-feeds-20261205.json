@@ -1,0 +1,374 @@
+{
+  "source_sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+  "candidate_sha256": "04d515456b2e3a4473db36c9f03fea832c1995b2f189edaef194e31258498afc",
+  "changed_paths": [
+    {
+      "layer": "In5.Cu",
+      "removed_uuids": [
+        "162ce847-b876-4cde-9e39-9a38feb7bd94"
+      ],
+      "paths": [
+        [
+          118.6,
+          85.15
+        ],
+        [
+          118.24,
+          85.51
+        ],
+        [
+          118.24,
+          88.267272
+        ],
+        [
+          118.6,
+          88.627272
+        ]
+      ],
+      "widths_mm": [
+        0.3,
+        0.9,
+        0.3
+      ],
+      "added": [
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            12,
+            300000,
+            118600000,
+            85150000,
+            118240000,
+            85510000
+          ],
+          "uuid": "e726b57c-c6e4-4cc2-9ab9-392730ac583f"
+        },
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            12,
+            900000,
+            118240000,
+            85510000,
+            118240000,
+            88267272
+          ],
+          "uuid": "9a169698-bcf2-432c-a44f-f31bf8a4e09d"
+        },
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            12,
+            300000,
+            118240000,
+            88267272,
+            118600000,
+            88627272
+          ],
+          "uuid": "ea37ae69-91c0-4d56-a3bf-21216f63e7c1"
+        }
+      ]
+    },
+    {
+      "layer": "In2.Cu",
+      "removed_uuids": [
+        "f47ccf46-138c-451b-89e5-9682e9d14e3c"
+      ],
+      "paths": [
+        [
+          116.95,
+          92.95
+        ],
+        [
+          116.95,
+          93.14
+        ],
+        [
+          116.95,
+          95.45
+        ],
+        [
+          116.95,
+          95.625
+        ]
+      ],
+      "widths_mm": [
+        0.3,
+        1.0,
+        0.3
+      ],
+      "added": [
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            6,
+            300000,
+            116950000,
+            92950000,
+            116950000,
+            93140000
+          ],
+          "uuid": "91687661-4511-46dc-ab32-986c8262b1e1"
+        },
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            6,
+            1000000,
+            116950000,
+            93140000,
+            116950000,
+            95450000
+          ],
+          "uuid": "19bb7cb4-ff63-4358-aff6-15680311d681"
+        },
+        {
+          "key": [
+            "track",
+            "CORE_1V1",
+            6,
+            300000,
+            116950000,
+            95450000,
+            116950000,
+            95625000
+          ],
+          "uuid": "68100659-c5bc-4f39-b405-705e9b797fe9"
+        }
+      ]
+    }
+  ],
+  "FEM_comparison": {
+    "scope": "Full load static supply-only recovery stress test. Rail and supervisor GND offsets, real sequencing charge-up, loading schedule, ripple measurements and transient effects remain separate. This full-load model is not a proof that cold boot fails.",
+    "review_pcb": {
+      "CORE_1V1": {
+        "0p2": {
+          "sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+          "model_sha256": "7be7e03187c6a6d5199b7addb954bd827a8cd92e18d137d7cf3f3a9f40110536",
+          "model_mm": 0.2,
+          "process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "distributed_A": 0.11,
+          "fixed_A": {
+            "FB3.1": 0.1,
+            "FB4.1": 0.03,
+            "FB5.1": 0.06
+          },
+          "monitor": "U1.N9",
+          "regulator_feedback_point": "C12.1",
+          "available_before_copper_and_ground_mV": 7.432759298275471,
+          "supply_drop_min_mV": 9.133611075422804,
+          "supply_drop_max_mV": 10.454926036952454,
+          "worst_load_pad": "U1.N9",
+          "illustrative_supply_drop_mV": 9.596649446512256,
+          "worst_remaining_before_ground_mV": -3.022166738676983
+        },
+        "0p1": {
+          "sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+          "model_sha256": "4355d1799672992d2d383be56c5bbf8c37fdd2a01a7eb18de12404d47fbaeab9",
+          "model_mm": 0.1,
+          "process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "distributed_A": 0.11,
+          "fixed_A": {
+            "FB3.1": 0.1,
+            "FB4.1": 0.03,
+            "FB5.1": 0.06
+          },
+          "monitor": "U1.N9",
+          "regulator_feedback_point": "C12.1",
+          "available_before_copper_and_ground_mV": 7.432759298275471,
+          "supply_drop_min_mV": 9.164164963419047,
+          "supply_drop_max_mV": 10.476260312126595,
+          "worst_load_pad": "U1.N9",
+          "illustrative_supply_drop_mV": 9.623933347585268,
+          "worst_remaining_before_ground_mV": -3.043501013851124
+        }
+      },
+      "IO_1V8": {
+        "0p2": {
+          "sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+          "model_sha256": "074699d849cef585eff7d3c7beac16b3b94823b7285a0151f9c96d18153ba399",
+          "model_mm": 0.2,
+          "process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "distributed_A": 0.1,
+          "fixed_A": {},
+          "monitor": "U1.P9",
+          "regulator_feedback_point": "C8.1",
+          "available_before_copper_and_ground_mV": 6.5838539601750234,
+          "supply_drop_min_mV": 4.996165269592358,
+          "supply_drop_max_mV": 6.7449971707924234,
+          "worst_load_pad": "U1.P10",
+          "illustrative_supply_drop_mV": 5.356099056554477,
+          "worst_remaining_before_ground_mV": -0.1611432106174
+        },
+        "0p1": {
+          "sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+          "model_sha256": "64f18a698e08895d032a359ad9a1fadd68f442d5882694da436b9b4d2faa653e",
+          "model_mm": 0.1,
+          "process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "distributed_A": 0.1,
+          "fixed_A": {},
+          "monitor": "U1.P9",
+          "regulator_feedback_point": "C8.1",
+          "available_before_copper_and_ground_mV": 6.5838539601750234,
+          "supply_drop_min_mV": 5.014790258877084,
+          "supply_drop_max_mV": 6.760678211677487,
+          "worst_load_pad": "U1.P9",
+          "illustrative_supply_drop_mV": 5.374739035851208,
+          "worst_remaining_before_ground_mV": -0.17682425150246317
+        }
+      }
+    },
+    "candidate_core_width_change": {
+      "sha256": "04d515456b2e3a4473db36c9f03fea832c1995b2f189edaef194e31258498afc",
+      "model_sha256": "4e15c1b8ca23218f13dc4ca6a0b8a3bb5360baa18b13ca250d675b8d7fd591f8",
+      "model_mm": 0.1,
+      "process": {
+        "copper_layer_count": 8,
+        "copper_center_z_mm": {
+          "F.Cu": 0.0175,
+          "In1.Cu": 0.15190000000000003,
+          "In2.Cu": 0.28690000000000004,
+          "In3.Cu": 0.4419,
+          "In4.Cu": 0.5769,
+          "In5.Cu": 0.7319,
+          "In6.Cu": 0.8669,
+          "B.Cu": 1.0013
+        },
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "distributed_A": 0.11,
+      "fixed_A": {
+        "FB3.1": 0.1,
+        "FB4.1": 0.03,
+        "FB5.1": 0.06
+      },
+      "monitor": "U1.N9",
+      "regulator_feedback_point": "C12.1",
+      "available_before_copper_and_ground_mV": 7.432759298275471,
+      "supply_drop_min_mV": 5.947025459506207,
+      "supply_drop_max_mV": 7.259122819519044,
+      "worst_load_pad": "U1.N9",
+      "illustrative_supply_drop_mV": 6.406794870121113,
+      "worst_remaining_before_ground_mV": 0.17363647875642663
+    }
+  },
+  "reference_and_clearance": {
+    "In1.Cu": {
+      "lost_mm2": 0.0,
+      "gained_mm2": 0.0
+    },
+    "In6.Cu": {
+      "lost_mm2": 0.0,
+      "gained_mm2": 0.0
+    },
+    "In5.Cu": {
+      "distance_mm": 0.15399200912491162,
+      "neighbor": "FT_TDI",
+      "neighbor_uuid": "af237da4-d6c8-471e-ac77-a5c8e5155302"
+    },
+    "In2.Cu": {
+      "distance_mm": 0.2513719462153441,
+      "neighbor": "GND",
+      "neighbor_uuid": "2d3aa68d-2ac5-4cb0-9dbe-8d11fdb57958"
+    }
+  },
+  "native_checks": {
+    "drc_violations": 56,
+    "drc_errors": 0,
+    "drc_warnings": 56,
+    "unconnected_items": 4,
+    "unconnected_drc_items_reported": 4,
+    "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
+    "schematic_parity": 0,
+    "schematic_parity_performed": true
+  },
+  "visuals": [
+    {
+      "layer": "In5.Cu",
+      "path": "review/assets/routing/manual/signal-cleanup/core-feed-in5-after.png",
+      "sha256": "ca5231dc7414eecae17b20323c54f29200cef9433db37487af65c58606f1bd7a"
+    },
+    {
+      "layer": "In2.Cu",
+      "path": "review/assets/routing/manual/signal-cleanup/core-feed-in2-after.png",
+      "sha256": "27031fe90b8708ae061a73ad58eeb85765b4c6f5024057e79202b23cbd13e582"
+    }
+  ]
+}

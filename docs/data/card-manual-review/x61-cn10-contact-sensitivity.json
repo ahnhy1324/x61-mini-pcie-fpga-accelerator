@@ -1,0 +1,349 @@
+{
+  "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+  "conditions": {
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_factor": 0.95,
+    "source_V": 3.003,
+    "separate_GND_ripple_other_V": 0.04,
+    "contact_per_pin_ohm": 0.05,
+    "TPS2117_Ron_engineering_ceiling_ohm": 0.05,
+    "TPS2553_DBV_maximum_Ron_ohm": 0.135,
+    "efficiency_floor": 0.75,
+    "overhead_W": 0.15,
+    "relative_C11_U5_GND_other_V": 0.005,
+    "sense_wire_allocation_V": 1e-05
+  },
+  "model": "Same saved PCB and INPUT corner model, compare 5 standardized pads with only three energized host pins. Card pads remain tied together in both models; the model treats 39 and 41 as open at the three-pin host. All energized contacts share identical 3.003 V source and 50 mOhm contact assumptions; no independent host Q75/board impedance, elevated contact resistance, transient, connector current rating, or confirmed FRU model is included.",
+  "cases": {
+    "mini_card_five": {
+      "active_source_pins": [
+        "2",
+        "24",
+        "39",
+        "41",
+        "52"
+      ],
+      "source_to_mux_mOhm": 31.99018426152536,
+      "scenarios": {
+        "canonical_output_DC_max": {
+          "currents_A": [
+            0.17500166854438387,
+            0.1013443545398006,
+            0.16082642960978344,
+            0.013242806875372654
+          ],
+          "total_A": 0.4504152595693406,
+          "VIN_V": {
+            "U3.6": 2.831589148739044,
+            "U4.6": 2.8320851725345473,
+            "U5.6": 2.831183127310258,
+            "C11.1": 2.8317259590742725
+          },
+          "hold_margin_mV": 79.31834293700123,
+          "loaded_recovery_margin_mV": 11.215356924940311,
+          "U5_steady_dropout_headroom_mV": 193.62611132544626,
+          "input_allocation_remaining_A": 0.24958474043065937,
+          "solver_residual_V": 5.773159728050814e-15,
+          "iterations": 10
+        },
+        "recommended_operating_ceiling_sensitivity": {
+          "currents_A": [
+            0.1764607918537039,
+            0.10225503450539962,
+            0.1616465025054585,
+            0.013247161600705815
+          ],
+          "total_A": 0.4536094904652679,
+          "VIN_V": {
+            "U3.6": 2.8306571377856793,
+            "U4.6": 2.8311564452575957,
+            "U5.6": 2.830249915147722,
+            "C11.1": 2.830795088813741
+          },
+          "hold_margin_mV": 78.38747267646973,
+          "loaded_recovery_margin_mV": 10.284486664408798,
+          "U5_steady_dropout_headroom_mV": 192.69289916290998,
+          "input_allocation_remaining_A": 0.24639050953473207,
+          "solver_residual_V": 6.217248937900877e-15,
+          "iterations": 10
+        }
+      }
+    },
+    "x61_cn10_three": {
+      "active_source_pins": [
+        "2",
+        "24",
+        "52"
+      ],
+      "source_to_mux_mOhm": 41.01036978787333,
+      "scenarios": {
+        "canonical_output_DC_max": {
+          "currents_A": [
+            0.17526580032314795,
+            0.1014972608864329,
+            0.16106923635507464,
+            0.013262792441302657
+          ],
+          "total_A": 0.45109509000595815,
+          "VIN_V": {
+            "U3.6": 2.8273218434392846,
+            "U4.6": 2.827818616045222,
+            "U5.6": 2.8269152088919323,
+            "C11.1": 2.8274588602637283
+          },
+          "hold_margin_mV": 75.05124412645702,
+          "loaded_recovery_margin_mV": 6.948258114396099,
+          "U5_steady_dropout_headroom_mV": 189.3581929071204,
+          "input_allocation_remaining_A": 0.2489049099940418,
+          "solver_residual_V": 7.993605777301127e-15,
+          "iterations": 10
+        },
+        "recommended_operating_ceiling_sensitivity": {
+          "currents_A": [
+            0.17672920659002755,
+            0.10241051977556526,
+            0.1618924541424057,
+            0.013267309906750775
+          ],
+          "total_A": 0.4542994904147493,
+          "VIN_V": {
+            "U3.6": 2.826357961073909,
+            "U4.6": 2.826858028203012,
+            "U5.6": 2.825950118697741,
+            "C11.1": 2.8264961219394564
+          },
+          "hold_margin_mV": 74.08850580218518,
+          "loaded_recovery_margin_mV": 5.985519790124249,
+          "U5_steady_dropout_headroom_mV": 188.3931027129293,
+          "input_allocation_remaining_A": 0.24570050958525064,
+          "solver_residual_V": 8.881784197001252e-15,
+          "iterations": 10
+        }
+      }
+    }
+  },
+  "computed_source_sha256": "c0d198f616545e507eeb7d9854fd2d5403e78fb82a52fe78585cd82d59bfaede",
+  "input_copper_identity_to_computed_board": {
+    "VIN_PROTECTED": {
+      "net": "VIN_PROTECTED",
+      "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "c0d198f616545e507eeb7d9854fd2d5403e78fb82a52fe78585cd82d59bfaede",
+      "candidate": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-core-group-west-power-width-20261205\\candidate.kicad_pcb",
+      "candidate_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    },
+    "SELECTED_3V3": {
+      "net": "SELECTED_3V3",
+      "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "c0d198f616545e507eeb7d9854fd2d5403e78fb82a52fe78585cd82d59bfaede",
+      "candidate": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-core-group-west-power-width-20261205\\candidate.kicad_pcb",
+      "candidate_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    },
+    "SLOT_3V3": {
+      "net": "SLOT_3V3",
+      "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "c0d198f616545e507eeb7d9854fd2d5403e78fb82a52fe78585cd82d59bfaede",
+      "candidate": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-core-group-west-power-width-20261205\\candidate.kicad_pcb",
+      "candidate_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    }
+  },
+  "input_copper_identity_to_predecessor": {
+    "VIN_PROTECTED": {
+      "net": "VIN_PROTECTED",
+      "source": "hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "candidate": "build\\card-startup-layout-20261205\\thermal-bus-uniform\\candidate.kicad_pcb",
+      "candidate_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    },
+    "SELECTED_3V3": {
+      "net": "SELECTED_3V3",
+      "source": "hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "candidate": "build\\card-startup-layout-20261205\\thermal-bus-uniform\\candidate.kicad_pcb",
+      "candidate_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    },
+    "SLOT_3V3": {
+      "net": "SLOT_3V3",
+      "source": "hardware\\x61_accel\\x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "0581efea8faf8f54fa5b97dfa8ce21863995dcf0c1b6cc2be6a6c520d851d9c9",
+      "candidate": "build\\card-startup-layout-20261205\\thermal-bus-uniform\\candidate.kicad_pcb",
+      "candidate_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+      "source_connected_positive_union_exact": true,
+      "symmetric_difference_mm2": {
+        "F.Cu": 0.0,
+        "In1.Cu": 0.0,
+        "In2.Cu": 0.0,
+        "In3.Cu": 0.0,
+        "In4.Cu": 0.0,
+        "In5.Cu": 0.0,
+        "In6.Cu": 0.0,
+        "B.Cu": 0.0
+      },
+      "source_and_all_load_pad_coordinates_layer_shapes_exact": true,
+      "shared_barrel_geometry_counts_and_spans_exact": true,
+      "saved_stack_physical_rows_exact": true,
+      "source_boundary_exact": true,
+      "all_source_connected_pads_exact": true,
+      "ignored_padless_component_counts": [
+        0,
+        0
+      ],
+      "process_conditions": {
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "scope": "Non-plane nets only. Exact physical source-connected Cu, pad ports, barrels and stack; no epsilon acceptance or relabeling of old matrix source SHA.",
+      "pass": true
+    }
+  }
+}

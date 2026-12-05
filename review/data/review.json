@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-09-06T20:18:54+09:00",
+  "generatedAt": "2026-12-05T20:03:04+09:00",
   "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
   "draft": false,
   "kicadVersion": "9.0.7",
@@ -10,8 +10,8 @@
       "title": "X61 가속카드 A3",
       "shortTitle": "가속카드 A3",
       "description": "30 × 50.95 mm · 1.0188 mm · Mini PCIe Gen1 x1 목표",
-      "project": "../hardware/x61_accel/x61_accel.kicad_pro",
-      "pcb": "../hardware/x61_accel/x61_accel-working.kicad_pcb",
+      "project": "../hardware/x61_accel/x61_accel-manual-review.kicad_pro",
+      "pcb": "../hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
       "pdf": "../docs/schematics/x61-accelerator-A3-review.pdf",
       "pages": [
         {
@@ -185,17 +185,17 @@
           "pdf_text_characters": 1602
         }
       ],
-      "sourceSha256": "d0ee6a10364a78efabfe4ae6499b40fda4840509fe712aecbd992e490a732772",
+      "sourceSha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
       "metrics": {
         "parts": 307,
         "layers": 8,
-        "unconnected": 28,
-        "drc": 96,
+        "unconnected": 2,
+        "drc": 50,
         "drcErrors": 0,
-        "drcWarnings": 96,
-        "parity": null,
-        "tracks": 5112,
-        "vias": 651,
+        "drcWarnings": 50,
+        "parity": 0,
+        "tracks": 5912,
+        "vias": 664,
         "pads": 1273,
         "erc": 0
       },
@@ -3324,154 +3324,154 @@
         {
           "label": "F.Cu",
           "layer": "F.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Cu.gbr",
-          "note": "실제 F.Cu 거버 · 2377개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "note": "Gerber 재가져오기 · 2419개 도형"
         },
         {
           "label": "In1.Cu",
           "layer": "In1.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In1_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In1_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In1_Cu.gbr",
-          "note": "실제 In1.Cu 거버 · 658개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "note": "Gerber 재가져오기 · 671개 도형"
         },
         {
           "label": "In2.Cu",
           "layer": "In2.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In2_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In2_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In2_Cu.gbr",
-          "note": "실제 In2.Cu 거버 · 1481개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "note": "Gerber 재가져오기 · 1664개 도형"
         },
         {
           "label": "In3.Cu",
           "layer": "In3.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In3_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In3_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In3_Cu.gbr",
-          "note": "실제 In3.Cu 거버 · 1274개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "note": "Gerber 재가져오기 · 1533개 도형"
         },
         {
           "label": "In4.Cu",
           "layer": "In4.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In4_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In4_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In4_Cu.gbr",
-          "note": "실제 In4.Cu 거버 · 1289개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "note": "Gerber 재가져오기 · 1484개 도형"
         },
         {
           "label": "In5.Cu",
           "layer": "In5.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In5_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In5_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In5_Cu.gbr",
-          "note": "실제 In5.Cu 거버 · 1501개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In5_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In5_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+          "note": "Gerber 재가져오기 · 1661개 도형"
         },
         {
           "label": "In6.Cu",
           "layer": "In6.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In6_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In6_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-In6_Cu.gbr",
-          "note": "실제 In6.Cu 거버 · 656개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In6_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In6_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-In6_Cu.gbr",
+          "note": "Gerber 재가져오기 · 669개 도형"
         },
         {
           "label": "B.Cu",
           "layer": "B.Cu",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Cu-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Cu.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Cu.gbr",
-          "note": "실제 B.Cu 거버 · 2431개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "note": "Gerber 재가져오기 · 2472개 도형"
         },
         {
           "label": "F.Mask",
           "layer": "F.Mask",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Mask-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Mask.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Mask.gbr",
-          "note": "실제 F.Mask 거버 · 621개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Mask.gbr",
+          "note": "Gerber 재가져오기 · 627개 도형"
         },
         {
           "label": "B.Mask",
           "layer": "B.Mask",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Mask-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Mask.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Mask.gbr",
-          "note": "실제 B.Mask 거버 · 644개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Mask.gbr",
+          "note": "Gerber 재가져오기 · 638개 도형"
         },
         {
           "label": "F.Silkscreen",
           "layer": "F.Silkscreen",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Silkscreen-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Silkscreen.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Silkscreen.gbr",
-          "note": "실제 F.Silkscreen 거버 · 1530개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+          "note": "Gerber 재가져오기 · 1612개 도형"
         },
         {
           "label": "B.Silkscreen",
           "layer": "B.Silkscreen",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Silkscreen-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Silkscreen.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Silkscreen.gbr",
-          "note": "실제 B.Silkscreen 거버 · 813개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+          "note": "Gerber 재가져오기 · 807개 도형"
         },
         {
           "label": "F.Paste",
           "layer": "F.Paste",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Paste-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Paste.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Paste.gbr",
-          "note": "실제 F.Paste 거버 · 561개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-F_Paste.gbr",
+          "note": "Gerber 재가져오기 · 567개 도형"
         },
         {
           "label": "B.Paste",
           "layer": "B.Paste",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Paste-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Paste.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Paste.gbr",
-          "note": "실제 B.Paste 거버 · 640개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-B_Paste.gbr",
+          "note": "Gerber 재가져오기 · 634개 도형"
         },
         {
           "label": "Edge.Cuts",
           "layer": "Edge.Cuts",
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-Edge_Cuts-GERBER.png",
-          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-Edge_Cuts.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-Edge_Cuts.gbr",
-          "note": "실제 Edge.Cuts 거버 · 20개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
+          "cadPath": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+          "note": "Gerber 재가져오기 · 20개 도형"
         },
         {
           "label": "드릴 맵 · NPTH",
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-NPTH-drl_map.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-NPTH.drl",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH.drl",
           "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
         },
         {
           "label": "드릴 맵 · PTH",
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-PTH-drl_map.svg",
-          "file": "fabrication/card/REVIEW_ONLY_x61_accel-working-PTH.drl",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
+          "file": "fabrication/card/REVIEW_ONLY_x61_accel-PTH.drl",
           "note": "KiCad Excellon 드릴 맵. 도금홀(PTH)과 비도금홀(NPTH)을 분리했습니다."
         }
       ],
       "issues": [
         {
           "severity": "blocker",
-          "title": "No matching schematic exists beside this isolated PCB; schematic parity was not run.",
-          "detail": "Check final PCB against the authoritative schematic before release.",
-          "basis": "Explicit source-path check."
+          "title": "전원 제어 넷 미연결 2건",
+          "detail": "U4로 가는 INPUT_OK 1건과 U3로 가는 CORE_EN 1건이 남아 있습니다.",
+          "basis": "KiCad 연결 그래프와 기능별 패드 대조"
         },
         {
           "severity": "blocker",
-          "title": "PCB 연결 배선 미완료",
-          "detail": "미배선 연결 28건이며 PCIe 고속 배선은 105개입니다. 현재 거버의 생성 성공은 배선 완료를 의미하지 않습니다.",
-          "basis": "Full KiCad ratsnest graph, DRC JSON and track census"
+          "title": "일부 전원 복귀 여유 부족",
+          "detail": "최소 동박·85°C 정적 계산에서 IO, SERDES 1.1 V, RX, TX의 최대 부하 복귀 여유가 부족합니다.",
+          "basis": "현재 PCB 전원·접지 모델"
         },
         {
-          "severity": "blocker",
-          "title": "DRC 경고·오류와 회로도 대조",
-          "detail": "DRC 전체 96건(오류 0 / 경고 96), 회로도 대조 미실행. 배선 미완료 경고를 포함한 개별 검사 보고서를 확인하십시오.",
-          "basis": "Fresh all-severity KiCad DRC with schematic parity"
+          "severity": "review",
+          "title": "KiCad DRC와 회로도 대조",
+          "detail": "DRC 규칙 오류 0건, 경고 50건, 회로도 대조 오류 0건입니다.",
+          "basis": "현재 PCB와 전체 회로도 대조"
         },
         {
           "severity": "blocker",
@@ -3516,671 +3516,671 @@
           "path": "3d/card-assembly.step",
           "kind": "3D STEP",
           "label": "card-assembly.step",
-          "sha256": "54b811a78a0a6f47acbfdc65a1cd15362872bbc204d29f2ee912cbdc34834a6e",
-          "bytes": 44287387
+          "sha256": "3cf9ad7f450c4551eb8c09787b0773ebf5ee4b7e9e500a403c91ab31cd65da4f",
+          "bytes": 44723856
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_drc.json",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_drc.json",
-          "sha256": "1b2e6268b94327382c541cd7fbcec5116df3b43e6ddb3799ed7476dead5047a0",
-          "bytes": 75253
+          "sha256": "a960d8c8ad760d427bdeb04350192aa349cffa74f58ac0e07df4785bd2b0b708",
+          "bytes": 29021
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_export-log.json",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_export-log.json",
-          "sha256": "42d413465be40bbf613a20a146f59c968172f0226d81889db2a6f45ba095fc8f",
-          "bytes": 10261
+          "sha256": "9afcd51465bf7aafae5bda54e2ff48b4c77e147baf1316f22603c544f658e06b",
+          "bytes": 10197
         },
         {
           "path": "fabrication/card/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
-          "sha256": "28313bc0c67bdd1cfbee77578c7a2a7e623fb1077a9addc0a22d568989723ede",
-          "bytes": 241
+          "sha256": "0a75f5c5f9fa25ae690cbfc3d0e2664460ddd6366697afcafbf7c726b30c1e7a",
+          "bytes": 240
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Cu.gbr",
-          "sha256": "6df2c6d19b39d84690f118a9c5c9b15773f04eef97804ff4232af8ae7da716bb",
-          "bytes": 135680
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "sha256": "71499accb2d0ae7668c25981995ac5406bc1cf162f593d85583423d96fae74b1",
+          "bytes": 137811
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Mask.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Mask.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Mask.gbr",
-          "sha256": "79bcedaee1216a9f4006cd49ef3f4eadf2eeb5ea3421f1e5c47793e87c38707e",
-          "bytes": 28388
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+          "sha256": "05ed34f4ef33821851e6eed67ab90170fbfdaaccb20550a94c63045fccd65684",
+          "bytes": 28150
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Paste.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Paste.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Paste.gbr",
-          "sha256": "c048b41aa59c07a961b6ad44843ec3d28b63766f6f3530bb765da5b81c0c85b6",
-          "bytes": 28015
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+          "sha256": "4b1298a35008ab024795d49e8b157bb50eb5839beb0ca6886df39515d28a06aa",
+          "bytes": 27777
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-B_Silkscreen.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Silkscreen.gbr",
-          "sha256": "c21ad5cb09eba89958740fd2823e78bf05326cd178890333f0cf9963f1afddbf",
-          "bytes": 46494
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+          "sha256": "b70b8f47fe79e1e65a4d7179621bc3044c46c615f73f396b3bd3b6be59b37b5e",
+          "bytes": 46131
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-Edge_Cuts.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-Edge_Cuts.gbr",
-          "sha256": "2029026f38e00704e2cad1dd622a5b3140a1becf2afe0dc180a5d14f4787912a",
-          "bytes": 1780
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+          "sha256": "f20e1bd8de76d10d6363a573e76688c9b6f043613fc320864a01a560d7fd9f39",
+          "bytes": 1772
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Cu.gbr",
-          "sha256": "9f9130e8f25b669149a1f7bbfb37d695fac5c3937f90597b43d3dd9deb5023ac",
-          "bytes": 133036
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "sha256": "7f1ff7f12fef3ca8094724336dee5d3d63b7602ed4c7aba30ff9d67fe8344b85",
+          "bytes": 135460
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Mask.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Mask.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Mask.gbr",
-          "sha256": "d09831ac79ca7a8571544a99d92cb10da77d88eaaf74bf82cc1694a65ae0169e",
-          "bytes": 22863
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.gbr",
+          "sha256": "b249a67d1d7df8964916d81a09c492f67a7aed73a2e391e4743bf56929299efe",
+          "bytes": 23126
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Paste.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Paste.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Paste.gbr",
-          "sha256": "360b8f7d2862a05445f86d7cd29f691175b47d4518d103be088ae772a6e530d8",
-          "bytes": 20370
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.gbr",
+          "sha256": "6612a16eba7a237d22c92413c05fd65f1a12741662f7a8efc3c3a1f68251ff57",
+          "bytes": 20596
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-F_Silkscreen.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Silkscreen.gbr",
-          "sha256": "7207d6e2cc29e58845183b6fc629538a675f9761a4821b193541398f8bf0a81d",
-          "bytes": 84583
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+          "sha256": "83f1bbf2aa948007882658aa39e05b90d111cd9b48c28994dbf83820bfcb7ddb",
+          "bytes": 88771
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In1_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In1_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In1_Cu.gbr",
-          "sha256": "106d94e8764088c2879bdab1f58501ac9261b4cee2c5f6dec1ee909dcdfcc87d",
-          "bytes": 477883
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "sha256": "fb1b1e478643421b7f404debd528b0ad20d5e79c5d8ffc09be2316b510c72c52",
+          "bytes": 479969
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In2_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In2_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In2_Cu.gbr",
-          "sha256": "9386cd00a866aac97c864789ec8b74323367fd018d75f1741770e72d2729ceec",
-          "bytes": 68263
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "sha256": "4c6ed74730d24c0f0526737a16f5319d484a618c6bcd79fd4318588980e19423",
+          "bytes": 79262
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In3_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In3_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In3_Cu.gbr",
-          "sha256": "986c51baf2810e1203ad87346ca640ab1c35b0c66cea85190b48ab23af8dc274",
-          "bytes": 195763
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "sha256": "bee4307cd3620c6a741350b1a288009432cf31c848b8d095d4760e8363fee932",
+          "bytes": 196248
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In4_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In4_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In4_Cu.gbr",
-          "sha256": "73641908305e5e420a88fc50ed258d0042ceaaf8e5b4488d96fa36f2b285e286",
-          "bytes": 417060
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "sha256": "ea14c123acfaf702366fcfb526f8170bf75045c8372856c2b252014a950be664",
+          "bytes": 498181
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In5_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In5_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In5_Cu.gbr",
-          "sha256": "49364864744fe92eeafea9fba43ae4819ee19cdad06260101ff7d7726be20a0d",
-          "bytes": 69369
+          "label": "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+          "sha256": "025868b6830d19153ed3b6c65b074a3990564ede54f677ef880360be9c898e50",
+          "bytes": 78133
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-In6_Cu.gbr",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-In6_Cu.gbr",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In6_Cu.gbr",
-          "sha256": "bdad5585833b9f24c96f3c2a6077aedf9ea59185449494a5ce19c44fdb8885cd",
-          "bytes": 476868
+          "label": "REVIEW_ONLY_x61_accel-In6_Cu.gbr",
+          "sha256": "c4893dbc27e8351cd795b3dbb8c23ba697dcd48fa4f132d8cbc67991a7d9f043",
+          "bytes": 478954
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-job.gbrjob",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-job.gbrjob",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-job.gbrjob",
-          "sha256": "969fc4feb9333b56d49e96d1199ae539e4d7cda72e1e647861ecc2501e33278f",
-          "bytes": 6343
+          "label": "REVIEW_ONLY_x61_accel-job.gbrjob",
+          "sha256": "cc37b4e79263a50cc7cd6840f5318609335d9705a4c730031eccb36a3e5a0042",
+          "bytes": 6215
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-NPTH-drl_map.svg",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-NPTH-drl_map.svg",
-          "sha256": "c1d9307effc5939be3a7ed7c5db1b68131cf69509a89b971b9760decf5b152c9",
-          "bytes": 27045
+          "label": "REVIEW_ONLY_x61_accel-NPTH-drl_map.svg",
+          "sha256": "7e452336932f5026533413203a7b5b1201144a8ff29ebcc256ec80b6c8ffc272",
+          "bytes": 27037
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-NPTH.drl",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-NPTH.drl",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-NPTH.drl",
-          "sha256": "11a1774db44229469329e44e1d62bab4a9b5eee2addd55a1812544b5f8c488bf",
+          "label": "REVIEW_ONLY_x61_accel-NPTH.drl",
+          "sha256": "01a1629639767bc280ad7a0dd7065234bf0f7748d963336363365a24f1bbb089",
           "bytes": 434
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-PTH-drl_map.svg",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-PTH-drl_map.svg",
-          "sha256": "250a728f4e5972dad0c295f615418992dd4280b05300a725a452f88363f66016",
-          "bytes": 102183
+          "label": "REVIEW_ONLY_x61_accel-PTH-drl_map.svg",
+          "sha256": "7f53e3f873c048531fcd856a699246917776aae53242c207a17e264b832567bd",
+          "bytes": 102604
         },
         {
-          "path": "fabrication/card/REVIEW_ONLY_x61_accel-working-PTH.drl",
+          "path": "fabrication/card/REVIEW_ONLY_x61_accel-PTH.drl",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-PTH.drl",
-          "sha256": "04f257c8a51fa51270338dd23a88c6f1ede936d3c8f9a44c9fb2b400f7683278",
-          "bytes": 11361
+          "label": "REVIEW_ONLY_x61_accel-PTH.drl",
+          "sha256": "4e9e232fd1ae5161355d4d39adae58e4aee8bd63d9457b58b0fa432cfb970472",
+          "bytes": 11556
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Cu.png",
-          "sha256": "ac544c6a36109a47200f312ffe965658d0907e75229f73fa7934a8c94c110b07",
-          "bytes": 465323
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.png",
+          "sha256": "c29bb9c6089d3881ce2ae4b777c14956643287fd2ff6280094762aad22249f48",
+          "bytes": 468069
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Cu.svg",
-          "sha256": "2cddfd7e19a40520efc6506f3c2e8944dab04f21a71e30ec6e24571be1f03eae",
-          "bytes": 541602
+          "label": "REVIEW_ONLY_x61_accel-B_Cu.svg",
+          "sha256": "87e5c27d9fc0cd5a1b648426e85d25ab8a57c0c8dceb8f2d3b2b118eb8a3368b",
+          "bytes": 547752
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Mask.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Mask.png",
-          "sha256": "a8892861405207f9badb00b411440a8bebbdc739bc3124a9a6d6289016c14f16",
-          "bytes": 143957
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.png",
+          "sha256": "d0f8b66b0aa61c891515ce0efd8441fe1c2557455fb66b6f90bf293aefed5ecc",
+          "bytes": 142924
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Mask.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Mask.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Mask.svg",
-          "sha256": "69b3d7e64ac50519dc6f22eec2c508d180784b144e11f8cc47cf6d4ea2d8ae2b",
-          "bytes": 267674
+          "label": "REVIEW_ONLY_x61_accel-B_Mask.svg",
+          "sha256": "cd752c850d743fd476462ffed0cfc57b55ba661823f2dc81bd259f9fc16b6ddf",
+          "bytes": 265102
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Paste.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Paste.png",
-          "sha256": "5585622404aba319e0a457ca33957efab5059fe32b8f9ce62e85fd3940499441",
-          "bytes": 154222
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.png",
+          "sha256": "de1c7e034c0d57b24792132700fb5c9d9c89e9e23d3defeb5b41cd1951e6cc03",
+          "bytes": 153067
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Paste.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Paste.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Paste.svg",
-          "sha256": "a77a177fa27edb6682b276652b2e9ba05fddd793fc16789521e215402305e32d",
-          "bytes": 272742
+          "label": "REVIEW_ONLY_x61_accel-B_Paste.svg",
+          "sha256": "384034846572e32064e3dfdd07aa5e3d81ea1d8842f975136f0988f9d29c3916",
+          "bytes": 270170
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Silkscreen.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Silkscreen.png",
-          "sha256": "0fc985e3273c03d9d79a0dedeb8e41400d3fd0cdafc1f20dd52c91eb35cb32ca",
-          "bytes": 101602
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.png",
+          "sha256": "76891e08067b5cc61c5b5ba99f0a6e6e609d45bb8871333e1426597855f85717",
+          "bytes": 100970
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-B_Silkscreen.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Silkscreen.svg",
-          "sha256": "117748223dcc7e42a54021dc2298b7d7830e36099c8f6cfde4693865fe5ef1ea",
-          "bytes": 47543
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen.svg",
+          "sha256": "9b5d519b40a17ba28a06f7eaa55c7fe683c632aa45c96a6d5989cd12d4c6f6ce",
+          "bytes": 47233
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-Edge_Cuts.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-Edge_Cuts.png",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.png",
           "sha256": "924b699663015790c8fd4c8accfaa8dedef89b882c8765fc365258f57ca1fd6f",
           "bytes": 33348
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-Edge_Cuts.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-Edge_Cuts.svg",
-          "sha256": "f576210ce427169b89fc0c5f2c570ba787a86609e41d81d8a21891e942d9061f",
-          "bytes": 2503
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts.svg",
+          "sha256": "5051216758b87767f0ce8d554b144eb47311d9d25ece165e2cb6742e051d57a1",
+          "bytes": 2495
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Cu.png",
-          "sha256": "1022e708a5a20f58e6b912f20af839f12f55c99e368de8f5f1c56da4455df7b4",
-          "bytes": 495487
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.png",
+          "sha256": "958ef8fcca23501e52a479b3d419eba5ec85dc5f4bfdf8a1ae58b72c0ef3c317",
+          "bytes": 498307
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Cu.svg",
-          "sha256": "b06e26a7a51d35256c4fcfb179fee777c3cd35fc18aa07e9e0adb8dde44a7cab",
-          "bytes": 403970
+          "label": "REVIEW_ONLY_x61_accel-F_Cu.svg",
+          "sha256": "e723dedaa99f68c8658564f46ab39ee4f5610c3f63715a209631f437fa170145",
+          "bytes": 413031
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Mask.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Mask.png",
-          "sha256": "d7a06bc3912d1b66164b262671fa36040d2b882402460c432af2fc0ba04167e9",
-          "bytes": 157375
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.png",
+          "sha256": "ceaeb3616c48eafc2ba816d6876e71bd76f51e8ce005e94a37fab3406243a6fe",
+          "bytes": 158322
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Mask.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Mask.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Mask.svg",
-          "sha256": "634e48036172c467388d3637327cfae7e2f01393908185623f0cd4dc144398e3",
-          "bytes": 123307
+          "label": "REVIEW_ONLY_x61_accel-F_Mask.svg",
+          "sha256": "01b877fe1391ef91ea113590edb477404aee5222a8f7f07071e562aea155ca22",
+          "bytes": 125824
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Paste.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Paste.png",
-          "sha256": "a4fb425bfec3f61b4a421593a8e3a8c0958da780f60fb759d523c97765699746",
-          "bytes": 142665
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.png",
+          "sha256": "3d7256319a1895b3305e23db1a6d8ab71d3fff128a51ab60bb59bfa2909d97e2",
+          "bytes": 144595
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Paste.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Paste.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Paste.svg",
-          "sha256": "0f3589ebcce06b81647b1878aac29db98fa65189c7359d793ab74afbee40a16e",
-          "bytes": 114903
+          "label": "REVIEW_ONLY_x61_accel-F_Paste.svg",
+          "sha256": "f3a43f51ccb4838b4dde06e7b8f8ec498183f0814003e7a5efa0b6cd6fdf9dfb",
+          "bytes": 117419
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Silkscreen.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Silkscreen.png",
-          "sha256": "fb395c85e90b40348db41691d23f6960e23f86b7a3dcb1630013adc1f58253eb",
-          "bytes": 187854
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.png",
+          "sha256": "07d54764171254cf11e15ebd88a674a61a728fc4b11520b29c75cb51dc140f28",
+          "bytes": 190904
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-F_Silkscreen.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Silkscreen.svg",
-          "sha256": "236c663e9e1020313fd363d1ed22c943d1fd8000af6a5b47eb662ef6466dc64d",
-          "bytes": 89615
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen.svg",
+          "sha256": "fe855a22543f871e8dfc34815b2cb789e9e614f320c5953c212440a6850e6b7c",
+          "bytes": 94430
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In1_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In1_Cu.png",
-          "sha256": "2a603841e22cac980d514dae0c7a40130716655825cc66ed38a26b4d364a0d25",
-          "bytes": 397141
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.png",
+          "sha256": "b32afde856eeed8d6e6f818284a8c23700db6ed1318394bad67efabc14260bb1",
+          "bytes": 403278
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In1_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In1_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In1_Cu.svg",
-          "sha256": "c1266e5f3c871f2592ef2fc9684c57efb850b0262102f09d3de44722c02d3d15",
-          "bytes": 442018
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu.svg",
+          "sha256": "d4964260f66e5cd2fef467df60873d36842e31eb75ee391f803193b212bbfd31",
+          "bytes": 446051
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In2_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In2_Cu.png",
-          "sha256": "f47e0aaba6e92005945d5e97c70c26cd856037452257ee8c8753d86ef0a62ecd",
-          "bytes": 412621
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.png",
+          "sha256": "84581efb082c5fe3ec4fa58efa1448dbe89806ae49add46f3acc18b28f4f985b",
+          "bytes": 430002
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In2_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In2_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In2_Cu.svg",
-          "sha256": "a8907309bedc8549b7709756428af65574e9fa1a93e56e0345894569d1c45ee1",
-          "bytes": 248946
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu.svg",
+          "sha256": "262f9e3720a4ced5b6e5a920dcdb4ec9d60090d9ae96bc38c152b8dd3882c779",
+          "bytes": 273902
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In3_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In3_Cu.png",
-          "sha256": "2611ccacb0bd938d55b7a671b538a1dfe08b4ec9da5bcc5d33c1960ab565616a",
-          "bytes": 411128
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.png",
+          "sha256": "c419631006cfe9226e220f8543b8f4182ff20f73af9dc14e40cba90cbfcb7d2b",
+          "bytes": 419547
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In3_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In3_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In3_Cu.svg",
-          "sha256": "87d1cf35e723b91b819928f97d0d9c955cea94f444a802d806ed4a76a60d562c",
-          "bytes": 309322
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu.svg",
+          "sha256": "a40e9c69c51c1b25497d7d7f3f00692ac51ca0c5f31e8f97003a033d7ba3cdbf",
+          "bytes": 324593
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In4_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In4_Cu.png",
-          "sha256": "26cfcbd1a1b4a93da5ac2b50d4902a55dbb62b3575ff9baf69bbf7898893973a",
-          "bytes": 507056
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.png",
+          "sha256": "353e72baef4277ec07ddac7e099e5740e831cd8cd45a58423aa7b48d5af69026",
+          "bytes": 524773
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In4_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In4_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In4_Cu.svg",
-          "sha256": "ec86f6d418c448e5f6c26f7387d2b5cfa888cbfdbc7e615569944667ee1b1e93",
-          "bytes": 455380
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu.svg",
+          "sha256": "918d901a78292b076111b64abed8a047447ff3b29dc66a37e82e9b7a445a1dc6",
+          "bytes": 512361
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In5_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In5_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In5_Cu.png",
-          "sha256": "b365731450e53daba7ef899bfd267521320dbf8b86f167faf8e2d3428a8b12b0",
-          "bytes": 406264
+          "label": "REVIEW_ONLY_x61_accel-In5_Cu.png",
+          "sha256": "d894b1db8e77824181570e1d4a41ec100a4c01e344324e7a319661cec10ba122",
+          "bytes": 414510
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In5_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In5_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In5_Cu.svg",
-          "sha256": "8abee206674d5b0ca161c203e07e1e601150bf78d9f6604c94e6b5a008258c1e",
-          "bytes": 248622
+          "label": "REVIEW_ONLY_x61_accel-In5_Cu.svg",
+          "sha256": "a267208965a0df155cb8f43178b9ef9d1e85432de33ae10a7c0ec99aa849f180",
+          "bytes": 260467
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In6_Cu.png",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In6_Cu.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In6_Cu.png",
-          "sha256": "f0cca53dc03a4d09d401bc2386da408554e3a372275b231a44415edfbf1649a6",
-          "bytes": 427737
+          "label": "REVIEW_ONLY_x61_accel-In6_Cu.png",
+          "sha256": "7d94440468a377912281d132a49c5e85b040932f12c329f91345262dd562eac2",
+          "bytes": 436092
         },
         {
-          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-working-In6_Cu.svg",
+          "path": "assets/artwork/card/cad-layers/REVIEW_ONLY_x61_accel-In6_Cu.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In6_Cu.svg",
-          "sha256": "2ef2f2cea46487d32adfdcf9f805e855054d77e808327133d4590e2a3c14eaee",
-          "bytes": 441255
+          "label": "REVIEW_ONLY_x61_accel-In6_Cu.svg",
+          "sha256": "60b47b37eefce894948d96444facc160b6cb538f57953706383cdd9b4bb26c14",
+          "bytes": 445288
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.png",
-          "sha256": "038ba1f1faef29f212bc206c0479ab00722d1735dc6e90e700179e688e077a3a",
-          "bytes": 622523
+          "sha256": "0b0ff7fb29892ec8f60c90145fd9beea6e0f50131f3d1e960a7542e402014794",
+          "bytes": 623544
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_back-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.svg",
-          "sha256": "0f30f100035224997d97afcebfb422984054838ae063d326ff1d812274cdfa31",
-          "bytes": 853124
+          "sha256": "b6524c2103a27217459105011ed562e228e8b4f67b80fe00f199c8772744f1b7",
+          "bytes": 856568
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-comparison.png",
-          "sha256": "90202ad28bd2c73166ec309fef296b72d74ac786969c7bf979bcb64d95b5c988",
-          "bytes": 897551
+          "sha256": "30548996af0a46e54e561c517fbe30d2d0f42501fc02e118b161ddd8065a2f31",
+          "bytes": 897894
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.png",
-          "sha256": "6d80227619108e79f0c7cd2eb4d72711af92cb78e284e1a460d8882b06ede471",
-          "bytes": 636597
+          "sha256": "aecdedf2d92903944f21d0389903e27f94bad01d44acf76829004345fd94c590",
+          "bytes": 638157
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_bottom-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.svg",
-          "sha256": "3d719d555896468004c1e128052c9f6646095e29be61ced43d2c6d531c7e0b0e",
-          "bytes": 1700103
+          "sha256": "2a908430a012e6b58ca1e4fdd3c57ba674691b643c634ee27ec1b7c5eef314f5",
+          "bytes": 1692937
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.png",
-          "sha256": "a3d36cfd12c3377bd11eb24cd96c0df3e24ee2d815dd70ac256b4c28901e9b0c",
-          "bytes": 806118
+          "sha256": "3b7242262a128080f68dc632c142fa213fdf7c3105de518f20863c937a130357",
+          "bytes": 813826
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_front-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.svg",
-          "sha256": "0fc32916a83c8a16ad08c3ec724e1c0a8054fb4441508f1f8177e85d8733a782",
-          "bytes": 615566
+          "sha256": "959b3c67a7306c2a92d9392778811a54638654a0716c5aa481905c0eb5563243",
+          "bytes": 631983
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-comparison.png",
-          "sha256": "b657a07fc3f0dd2f6d2c0ef263832bd832af350b3f1af83d43263409a6dc204a",
-          "bytes": 1178217
+          "sha256": "5c62df08f8544566dd37a32424a9c900524ab16316976881f7ea8e13dc024da7",
+          "bytes": 1191082
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.png",
-          "sha256": "beceef6a7faae384921755fcb0864758d62c6ec56f4f9fe736d3b7844328619a",
-          "bytes": 779776
+          "sha256": "d3f4959057168f98ac6ac5208d1e720a4031b9091e1ebf78342c4b516bdf4237",
+          "bytes": 788483
         },
         {
           "path": "assets/artwork/card/REVIEW_ONLY_top-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.svg",
-          "sha256": "353b0c051e7c9e9ff068fcd4b3ce8557c23023e415f7cf99986e61b16dfdd045",
-          "bytes": 738613
+          "sha256": "1d71fac331ba02fa0a908f925b082c90173c9be9524c83a0144aff511de90448",
+          "bytes": 759558
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Cu-GERBER.png",
-          "sha256": "3893bc6869cae98071d0551ebe3291329987efec7b486690cb80fa21b98f2b09",
-          "bytes": 424841
+          "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.png",
+          "sha256": "e2a46d0c501e228c2284a085c746fd4dcaf8727a17a0723320af9de7eb7b14e0",
+          "bytes": 422421
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Cu-GERBER.svg",
-          "sha256": "77a5f7c06c57d9e8454237df2273ba042ff0419372d1ee077e62d05cff729371",
-          "bytes": 695115
+          "label": "REVIEW_ONLY_x61_accel-B_Cu-GERBER.svg",
+          "sha256": "6875327400470a02ab416cb0b75ab5f83c6e61eca96864b6c8c7128549daca56",
+          "bytes": 695886
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Mask-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Mask-GERBER.png",
-          "sha256": "50cef0bb78c49771afa233edf631053ce966883740a07cbc04114b578c95a095",
-          "bytes": 191765
+          "label": "REVIEW_ONLY_x61_accel-B_Mask-GERBER.png",
+          "sha256": "4b68e374b89764e87022b8cfee16d2174aa25db3a7a5e752d49e06c1daf61af4",
+          "bytes": 190551
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Mask-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Mask-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Mask-GERBER.svg",
-          "sha256": "9ff2123f962407d6c0a7d3101ef159ec619dca72c7cab6a4edb9902475607d59",
-          "bytes": 496784
+          "label": "REVIEW_ONLY_x61_accel-B_Mask-GERBER.svg",
+          "sha256": "40f2ebac47974f259536f83e88f43d53d0ac3b93add6398c6a843b180fc243f0",
+          "bytes": 491840
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Paste-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Paste-GERBER.png",
-          "sha256": "97f6959d664d7ed776dec022ac1688129c8e063073d6e5e813bf240aad58581b",
-          "bytes": 191996
+          "label": "REVIEW_ONLY_x61_accel-B_Paste-GERBER.png",
+          "sha256": "a8f21c1aece03c63cf35d1002af0d152d7e6049b050b6decddcb4b5480e09e9d",
+          "bytes": 192604
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Paste-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Paste-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Paste-GERBER.svg",
-          "sha256": "b30fb7721473b4bf0b60fbf2a6283a1cbe046acfdf29dcd27e87df716420ced5",
-          "bytes": 512098
+          "label": "REVIEW_ONLY_x61_accel-B_Paste-GERBER.svg",
+          "sha256": "a9b15c1a056c92ff46505b565409fde86215379becbfe7da3d7c30c2a4ab1094",
+          "bytes": 507152
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Silkscreen-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Silkscreen-GERBER.png",
-          "sha256": "6356929eb4fe804c92c791cc74453487d8395a13189b4fb916cc966fe31947c8",
-          "bytes": 88680
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.png",
+          "sha256": "9f8434c663bceb0ca91cb28e585568be01463c35b8690f58a1bddc9024c62145",
+          "bytes": 88540
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-B_Silkscreen-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-B_Silkscreen-GERBER.svg",
-          "sha256": "1af59089624c51d037924d79b4d4bb974cce6e9867de37004b5f21d827de9094",
-          "bytes": 80589
+          "label": "REVIEW_ONLY_x61_accel-B_Silkscreen-GERBER.svg",
+          "sha256": "858b3ceb9310fb3cf8439a6defa1ee470bbd66bce5b53445c7a59ec0d2cb2d89",
+          "bytes": 79699
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-Edge_Cuts-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-Edge_Cuts-GERBER.png",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.png",
           "sha256": "b654731da1b1697da324f9e5df0d98e3030170808434ebf763bafb8db1db5747",
           "bytes": 25671
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-Edge_Cuts-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-Edge_Cuts-GERBER.svg",
+          "label": "REVIEW_ONLY_x61_accel-Edge_Cuts-GERBER.svg",
           "sha256": "db19425019d6d35d64da4b7ba8645aac2358c07191b446d3f7cd16aa0711e983",
           "bytes": 3137
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Cu-GERBER.png",
-          "sha256": "d59c5b1fbe44d18419a23f2ea35d3a2d67144361f5eb0a04b32b9f34931c043b",
-          "bytes": 425119
+          "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.png",
+          "sha256": "d303a1e83a58079cd560a943a91c43119800c95ec6cf1904d1caaed65ea2059e",
+          "bytes": 426742
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Cu-GERBER.svg",
-          "sha256": "7125c3496fe3a3de6d318464b3f3613a5b93bc5636724dee3b63743cc289b2ca",
-          "bytes": 347647
+          "label": "REVIEW_ONLY_x61_accel-F_Cu-GERBER.svg",
+          "sha256": "be761e9cc32c5c79ac807659fee953f08bbbb7528390e6b92b66544ed88a30c5",
+          "bytes": 356821
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Mask-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Mask-GERBER.png",
-          "sha256": "57fd570f3c83e1f921f9b60e82b0aa27ccd3303919413d5e91112425c05801b4",
-          "bytes": 197303
+          "label": "REVIEW_ONLY_x61_accel-F_Mask-GERBER.png",
+          "sha256": "044f2b6f63467ae3b7d04f192c4c3679213bcf7e93c612117a89218d14d3c14c",
+          "bytes": 198861
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Mask-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Mask-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Mask-GERBER.svg",
-          "sha256": "7682c78a582ce1219b0121804023dbf1fe30852057399715c1bb468038b90e29",
-          "bytes": 155174
+          "label": "REVIEW_ONLY_x61_accel-F_Mask-GERBER.svg",
+          "sha256": "313e40a1250bd8e6c8d494cc6947412fc2309c2a9c43e378f0b61d9e396086b9",
+          "bytes": 160196
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Paste-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Paste-GERBER.png",
-          "sha256": "c24cdd368082a6f168fdab775b4ad12065e9c76390987fb503f98fc688fd9cad",
-          "bytes": 139875
+          "label": "REVIEW_ONLY_x61_accel-F_Paste-GERBER.png",
+          "sha256": "8abba5c6a07f32aa93ba37223b0c7cc5f842885b28470746ce399c2de7f51c12",
+          "bytes": 145715
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Paste-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Paste-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Paste-GERBER.svg",
-          "sha256": "8720f8848dc82da25de23e171fa50b52a26048eb02d936bf7bd6506580425ed2",
-          "bytes": 150081
+          "label": "REVIEW_ONLY_x61_accel-F_Paste-GERBER.svg",
+          "sha256": "a4f0e0de7eb661320a6ab7029ce46dfc55073b0d5dd13682be3c9b84b6d52a87",
+          "bytes": 155091
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Silkscreen-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Silkscreen-GERBER.png",
-          "sha256": "71e6466d38ec47fc3a2d33540d9b9e7e97396b10d098a185bafb3a779cc06c0e",
-          "bytes": 163384
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.png",
+          "sha256": "d1509e3517c9283594378b81ca2bddf2d0a56cb9aa64c23bbe5dca33dd7d6471",
+          "bytes": 161493
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-F_Silkscreen-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-F_Silkscreen-GERBER.svg",
-          "sha256": "9098ea8abfd55f1ae16b7a77f4ccf655a4e51f0bb225aa371ef9f28a0aee7488",
-          "bytes": 78543
+          "label": "REVIEW_ONLY_x61_accel-F_Silkscreen-GERBER.svg",
+          "sha256": "0355229d582bc247e676e55ba180c5d3470e78e8d16ab1555f2c3772ab1341f6",
+          "bytes": 82158
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In1_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In1_Cu-GERBER.png",
-          "sha256": "a4b6ceb570d2e7b10f21d5a1c2bcea644f7f583175a90c5b8f2cf9ef3af368aa",
-          "bytes": 348174
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu-GERBER.png",
+          "sha256": "e808d564247dcdba290aaf13799cdfbff9615f54e4f07def5c300adb8e84d4b9",
+          "bytes": 354795
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In1_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In1_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In1_Cu-GERBER.svg",
-          "sha256": "11893561019f384e058ae20ded10138fcd6a98d600a38eb797aeaf8f62c1dbbd",
-          "bytes": 363438
+          "label": "REVIEW_ONLY_x61_accel-In1_Cu-GERBER.svg",
+          "sha256": "6ce2d2eced073c5ae755e60b03068ea6dc8bac8d16e0d661d9063a816be29a0c",
+          "bytes": 365351
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In2_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In2_Cu-GERBER.png",
-          "sha256": "f581b8f9ba1ec05480a00328af2123aff93fc6c8958812fb2d29c9ad5c96b758",
-          "bytes": 321600
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.png",
+          "sha256": "0bfc536c7296d59b35ebffad1f98bbd3afeb665aa15e663243e53a55295c2c30",
+          "bytes": 336852
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In2_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In2_Cu-GERBER.svg",
-          "sha256": "1abe5d462dc65cc8e14fa61706e144d51a76663de54c062b7f7763389aa2f83a",
-          "bytes": 158368
+          "label": "REVIEW_ONLY_x61_accel-In2_Cu-GERBER.svg",
+          "sha256": "7a2145ccc63a50e01017f21d5cd8063bbfbab91a2ee547b9b6ba6c6730b80dea",
+          "bytes": 184274
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In3_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In3_Cu-GERBER.png",
-          "sha256": "aaf398c4920bd78df0d2cd33688093f362ed2f3f974af3c683d8b1a2e50e4fdc",
-          "bytes": 371799
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.png",
+          "sha256": "8d85071d149107fcfa947a547fe56f6b8f7bf2eed696a563e1dc37bfd37d9312",
+          "bytes": 378257
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In3_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In3_Cu-GERBER.svg",
-          "sha256": "49dfcc5a5fdc405c0a9c7fc5176872d15546057d09b0d7a8b8e69206cd1a9440",
-          "bytes": 225508
+          "label": "REVIEW_ONLY_x61_accel-In3_Cu-GERBER.svg",
+          "sha256": "a19eb696de8d3ab395e82bce8689e308c98bfb3fdd03c1b57c44ea964bc3ea48",
+          "bytes": 250684
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In4_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In4_Cu-GERBER.png",
-          "sha256": "506758feaa6a624c01e786f1ff8a642dd8a5d69f763dbbc7b2e63d8ff4ef1957",
-          "bytes": 415846
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.png",
+          "sha256": "9aeebb1360a7f5073bd2351789afafb3d3befd6decde8fecfa972bca027b6450",
+          "bytes": 431264
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In4_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In4_Cu-GERBER.svg",
-          "sha256": "e5565ab9daf4a7998ac820900599bf63d93bbd2fb92be79f6e488e92dc2ddbf3",
-          "bytes": 383497
+          "label": "REVIEW_ONLY_x61_accel-In4_Cu-GERBER.svg",
+          "sha256": "bc67f9e7e72d9e1b2ca586c44409be957c6a009d25d178cd4e7086850aa6a7d9",
+          "bytes": 459938
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In5_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In5_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In5_Cu-GERBER.png",
-          "sha256": "ccf5ec486cb614ab582c2470f38dbf62b5ca3c5543efbcb40acc5100f8272d6f",
-          "bytes": 330570
+          "label": "REVIEW_ONLY_x61_accel-In5_Cu-GERBER.png",
+          "sha256": "ae8da3e2fa7dc5d7936ffb5cd37d9acbe6c359f0919aa8f584f248d7df4da818",
+          "bytes": 335979
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In5_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In5_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In5_Cu-GERBER.svg",
-          "sha256": "827e360edefac0f09ae9c206fb58172aa4df24d0ad2cdcf8d16336b9ac1040e1",
-          "bytes": 163049
+          "label": "REVIEW_ONLY_x61_accel-In5_Cu-GERBER.svg",
+          "sha256": "20a076e2bd0b536020fd1ce7d22ea42cbf5723c9b1984501c899a10f44ea9ec3",
+          "bytes": 185250
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In6_Cu-GERBER.png",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In6_Cu-GERBER.png",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In6_Cu-GERBER.png",
-          "sha256": "c2d97aa58e612914a234f9c60c1abb70abead09fa76543cdf455f8f05fa6df2e",
-          "bytes": 347885
+          "label": "REVIEW_ONLY_x61_accel-In6_Cu-GERBER.png",
+          "sha256": "fabdfb93ae74d275c60f4fb571494385209d61adfd5af901575f68c6b3ac8738",
+          "bytes": 354549
         },
         {
-          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-working-In6_Cu-GERBER.svg",
+          "path": "assets/artwork/card/REVIEW_ONLY_x61_accel-In6_Cu-GERBER.svg",
           "kind": "CAM / 검사 보고",
-          "label": "REVIEW_ONLY_x61_accel-working-In6_Cu-GERBER.svg",
-          "sha256": "d5f5e909fe2a08da2e2beed1ca8c516b59aa499361831a1af31d6e7d9d8ddab5",
-          "bytes": 362710
+          "label": "REVIEW_ONLY_x61_accel-In6_Cu-GERBER.svg",
+          "sha256": "bf6a83a0c3566c6fb7ec1b793ae96cd627b2268775eea8f6ba14a2ce02461805",
+          "bytes": 364617
         },
         {
           "path": "card-REVIEW_ONLY-gerber-drill.zip",
           "kind": "검토용 CAM ZIP",
           "label": "card-REVIEW_ONLY-gerber-drill.zip",
-          "sha256": "9f628c50e0026cdd6786cc096888743a2c405e28c3c0a18e64238705a59a737d",
-          "bytes": 535362
+          "sha256": "313cf5c7dbda0cf88b82521058ea7191e19cda23eb24a1db505baac8cd00b6b3",
+          "bytes": 555503
         }
       ],
       "stack": {
-        "source": "hardware/x61_accel/x61_accel-working.kicad_pcb",
-        "source_sha256": "d0ee6a10364a78efabfe4ae6499b40fda4840509fe712aecbd992e490a732772",
+        "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+        "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
         "profile": "a3_8l_custom_1oz_v1",
         "copper_order": [
           "F.Cu",
@@ -4422,6 +4422,14 @@
         {
           "label": "진행 중인 배선 후보와 수정 전후",
           "path": "routing.html"
+        },
+        {
+          "label": "EMI·열 검토",
+          "path": "environment.html"
+        },
+        {
+          "label": "전원 복귀 계산",
+          "path": "../docs/card-rail-drop-budget.md"
         }
       ],
       "overview3d": "assets/3d/card-oblique.png",
@@ -4434,7 +4442,7 @@
         },
         {
           "label": "홀",
-          "value": "PTH 655개 · NPTH 2개 / 드릴 개수 대조"
+          "value": "PTH 668개 · NPTH 2개 / 드릴·슬롯 670개 대조"
         },
         {
           "label": "현재 구리 간격 설정",
@@ -6049,10 +6057,13 @@
   "auditSources": {
     "fabricationSha256": "b08bbe1317ca0e6137fd2a8d82022ef139707c937d241caa57af24de6ac35b15",
     "modelsSha256": "d3cadd2446312d4532351b83605573084c2a489b9e6b365fc362de35ac6dc103",
-    "schematicsSha256": "92c6ea1693bd98367b9d172c3d599d88668f68ca713492832dacb1d37881ba25"
+    "schematicsSha256": "92c6ea1693bd98367b9d172c3d599d88668f68ca713492832dacb1d37881ba25",
+    "cardFabricationSha256": "69804fd24687df256bfdf23e66009b37c0fac620eca68a658ddb7a3b3b494b44",
+    "cardModelsSha256": "d278fd59c675d187775daee2fce89e557d367169c6100e3d7a265a8a2d1cc3dd",
+    "cardAssemblyMapSha256": "38e3d321b817d67ea0eaac0ddefda7a7bfd3f5b8bd7df6fd06107c64dac5f35b"
   },
   "assetCheck": {
-    "pathsChecked": 156,
+    "pathsChecked": 241,
     "missing": []
   }
 }

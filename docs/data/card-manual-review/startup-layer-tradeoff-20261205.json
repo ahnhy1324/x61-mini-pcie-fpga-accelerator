@@ -1,0 +1,358 @@
+{
+  "review_pcb": {
+    "sha256": "86d5c5a7ead5ad5684839b63b329cc0fe53acf2a29391f1e9e33094ad1c6fd2f",
+    "layers": 8,
+    "drc_error_count": 0,
+    "unconnected": 4,
+    "drc_warning_count": 50
+  },
+  "in6_ground_candidate": {
+    "sha256": "acf7266e3f75603dc09479f7454c236cdbab77829b80a7af1bb30111af8a832b",
+    "scope": "Local manually drawn comparison candidate, saved and refilled in KiCad. Kept outside the current PCB.",
+    "same_project_schematic_drc": {
+      "rules": 0,
+      "warning": 50,
+      "unconnected": 3,
+      "parity": 0
+    },
+    "routed_net": "CORE_GROUP_OK",
+    "route": {
+      "width_mm": 0.125,
+      "layer": "In6.Cu",
+      "points_mm": [
+        [
+          104,
+          93.85
+        ],
+        [
+          104.25,
+          93.6
+        ],
+        [
+          106.2,
+          93.6
+        ],
+        [
+          106.58,
+          93.22
+        ],
+        [
+          107.6,
+          93.22
+        ],
+        [
+          107.95,
+          93.57
+        ],
+        [
+          109.3,
+          93.57
+        ],
+        [
+          109.61,
+          93.26
+        ],
+        [
+          110.55,
+          93.26
+        ],
+        [
+          110.68,
+          93.39
+        ],
+        [
+          118.65,
+          93.39
+        ],
+        [
+          119.14,
+          93.88
+        ],
+        [
+          119.14,
+          94.41
+        ],
+        [
+          119.53,
+          94.8
+        ],
+        [
+          121.0,
+          94.8
+        ],
+        [
+          121.4,
+          95.2
+        ]
+      ],
+      "nominal_gap_excess_segments_mm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "new_vias": 0,
+    "ground_plane_refill": {
+      "F.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 154,
+        "components_after": 154
+      },
+      "In1.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 1,
+        "components_after": 1
+      },
+      "In2.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 171,
+        "components_after": 171
+      },
+      "In3.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 171,
+        "components_after": 171
+      },
+      "In4.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 171,
+        "components_after": 171
+      },
+      "In5.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 171,
+        "components_after": 171
+      },
+      "In6.Cu": {
+        "lost_mm2": 8.99851935564917,
+        "gained_mm2": 3.0245756897438053e-07,
+        "components_before": 1,
+        "components_after": 1
+      },
+      "B.Cu": {
+        "lost_mm2": 0.0,
+        "gained_mm2": 0.0,
+        "components_before": 154,
+        "components_after": 154
+      }
+    },
+    "signal_layer_overlap_with_removed_ground": {
+      "/debug/LED_DONE_K": {
+        "sum_segment_centerline_mm": 0.5897340312803785,
+        "sum_segment_copper_overlap_mm2": 0.06712095280019217
+      },
+      "ALL_RAILS_OK": {
+        "sum_segment_centerline_mm": 2.4147907511607976,
+        "sum_segment_copper_overlap_mm2": 0.2437074222037803
+      },
+      "AUX_GROUP_OK": {
+        "sum_segment_centerline_mm": 0.512999999999991,
+        "sum_segment_copper_overlap_mm2": 0.06573462024075044
+      },
+      "CFG1": {
+        "sum_segment_centerline_mm": 2.357144370232003,
+        "sum_segment_copper_overlap_mm2": 0.2502921673452462
+      },
+      "CORE_1V1": {
+        "sum_segment_centerline_mm": 0.5259997639619143,
+        "sum_segment_copper_overlap_mm2": 0.09468017555449237
+      },
+      "CORE_GROUP_OK": {
+        "sum_segment_centerline_mm": 0.12449999999999761,
+        "sum_segment_copper_overlap_mm2": 0.011420045151463503
+      },
+      "SERDES_1V1": {
+        "sum_segment_centerline_mm": 0.7587428346845564,
+        "sum_segment_copper_overlap_mm2": 3.305757157737994
+      },
+      "USB_CC_HIGH_N": {
+        "sum_segment_centerline_mm": 0.5460352362203517,
+        "sum_segment_copper_overlap_mm2": 0.055034831612647724
+      },
+      "USB_EECLK": {
+        "sum_segment_centerline_mm": 0.0,
+        "sum_segment_copper_overlap_mm2": 0.015652610051864947
+      },
+      "VIN_PROTECTED": {
+        "sum_segment_centerline_mm": 0.6270688041962251,
+        "sum_segment_copper_overlap_mm2": 0.9611272517214982
+      }
+    },
+    "model_release_margin_changes_mV": {
+      "CORE_1V1": -0.004687602614961595,
+      "IO_1V8": -0.006825969183420044,
+      "SERDES_1V1": -0.0048117866750654326,
+      "RX_1V1": -0.0033654502135342934,
+      "TX_1V1": -0.003384974380941763,
+      "AUX_2V5": -0.007061525155363846,
+      "SERDES_2V5": -0.005895129682233158
+    },
+    "visual": {
+      "source": "review/assets/routing/manual/signal-cleanup/core-group-in6-ground-before-after.png",
+      "sha256": "f31213e1b00a364571833fdc8f01addc300b15e8409f9fd07e3423f0a458c36e"
+    }
+  },
+  "archived_ten_layer_pcb": {
+    "sha256": "c9f316fad1e1cf89efa1af3053950af1b0871533a7eb3ca4f46a01b762da1d65",
+    "layers": 10,
+    "drc_non_schematic_comparison": {
+      "rules": 0,
+      "warning": 84,
+      "unconnected": 0
+    },
+    "schematic_parity_confirmed": false,
+    "power_model_status": "TOPOLOGY_ONLY",
+    "full_pdn_acceptance": false,
+    "BOM_model_mismatches": {
+      "R106": {
+        "actual_value": "15k 0.1% 25ppm",
+        "current_value": "10k 0.01% 5ppm",
+        "actual_MPN": "TNPW040215K0BEED",
+        "current_MPN": "RNCF0402TKY10K0"
+      },
+      "R107": {
+        "actual_value": "2.98k 0.1% 25ppm",
+        "current_value": "1.98k 0.1% 25ppm",
+        "actual_MPN": "RN04B2981CT10-25",
+        "current_MPN": "RN73R1ETTP1981B25"
+      },
+      "R112": {
+        "actual_value": "15k 0.1% 25ppm",
+        "current_value": "10k 0.01% 5ppm",
+        "actual_MPN": "TNPW040215K0BEED",
+        "current_MPN": "RNCF0402TKY10K0"
+      },
+      "R113": {
+        "actual_value": "2.98k 0.1% 25ppm",
+        "current_value": "1.98k 0.1% 25ppm",
+        "actual_MPN": "RN04B2981CT10-25",
+        "current_MPN": "RN73R1ETTP1981B25"
+      },
+      "R115": {
+        "actual_value": "10k 0.1% 25ppm",
+        "current_value": "10k 0.01% 5ppm",
+        "actual_MPN": null,
+        "current_MPN": "RNCF0402TKY10K0"
+      },
+      "R12": {
+        "actual_value": "3.92k 0.1% 25ppm",
+        "current_value": "3.92k 0.05% 10ppm",
+        "actual_MPN": "RT0402BRD073K92L",
+        "current_MPN": "ERA2VRW3921X"
+      }
+    },
+    "supplier_stack_approved": false,
+    "ordinary_tracks": 6104
+  },
+  "existing_signal_layer_options": {
+    "sampled_through_via_mm": [
+      0.35,
+      0.15
+    ],
+    "one_via_grid_mm": 0.05,
+    "core_en_connected_after_existing_transition_check": false,
+    "core_en_single_transition_with_at_most_two_obstacles_count": 0,
+    "core_group_ok_local_first_two_sites": [
+      {
+        "at": [
+          100.7,
+          98.55
+        ],
+        "invasion_mm": 0.188956542813373,
+        "objects": [
+          {
+            "uuid": "70fd5d96-a6df-4628-9ce5-3ec8d15731af",
+            "net": "VIN_PROTECTED",
+            "kind": "13",
+            "start": [
+              101.275,
+              98.33
+            ],
+            "end": [
+              101.275,
+              98.08
+            ],
+            "width_mm": 1.0
+          }
+        ],
+        "from": [
+          [
+            "F.Cu",
+            5
+          ]
+        ],
+        "to": [
+          [
+            "In4.Cu",
+            7
+          ]
+        ]
+      },
+      {
+        "at": [
+          107.05,
+          100.0
+        ],
+        "invasion_mm": 0.22500000000037798,
+        "objects": [
+          {
+            "uuid": "cf878547-a821-43d5-b3d4-34086ffd7eca",
+            "net": "SENSE_AUX_2V5",
+            "kind": "4",
+            "pad": "R106.2"
+          }
+        ],
+        "from": [
+          [
+            "F.Cu",
+            5
+          ],
+          [
+            "In2.Cu",
+            48
+          ]
+        ],
+        "to": [
+          [
+            "In4.Cu",
+            7
+          ]
+        ]
+      }
+    ],
+    "r106_via_site_mm": [
+      107.05,
+      100.0
+    ],
+    "sampled_R106_translation_pitch_mm": 0.05,
+    "sampled_R106_rotations_deg": [
+      0,
+      90,
+      -90,
+      180
+    ],
+    "local_R106_courtyard_clearance_mm": 0.035,
+    "local_R106_pad_clearance_mm": 0.131,
+    "local_R106_translation_results": 0,
+    "method_limit": "Explicit copper, pad and hole screen. Does not establish layout infeasibility. For placement, old R106 legs are temporarily omitted while other components stay fixed."
+  },
+  "reference": "https://www.ti.com/lit/an/scaa082a/scaa082a.pdf"
+}

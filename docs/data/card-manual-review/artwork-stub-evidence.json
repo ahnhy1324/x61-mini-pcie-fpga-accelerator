@@ -1,0 +1,165 @@
+{
+  "source_sha256": "b572eaf8d6da3313a4541a873fd7136a23004828c0939356928b4de387bc274c",
+  "candidate_sha256": "9e8f103cd1544ca470dde3b001c1047075a248e82a6faf31097dcd672e6859d4",
+  "previous": "eeclk-stair-lineage.json",
+  "removed_mm": 4.75308717227723,
+  "removed_tracks": [
+    {
+      "net": "/configuration/SPI_IO0",
+      "layer": "In3.Cu",
+      "start": [
+        106.5,
+        106.35
+      ],
+      "end": [
+        106.5,
+        105.45
+      ],
+      "length_mm": 0.9,
+      "width_mm": 0.1,
+      "uuid": "64ae7bf4-2143-4799-9b05-578efeaa216a",
+      "one_retained_track": "4484636a-13cc-4d9a-8c29-d1394383c8f7"
+    },
+    {
+      "net": "USB_CC2",
+      "layer": "B.Cu",
+      "start": [
+        122.35,
+        75.85
+      ],
+      "end": [
+        123.25,
+        76.65
+      ],
+      "length_mm": 1.2041594578792294,
+      "width_mm": 0.1,
+      "uuid": "8a5abe69-2b57-464a-9e0e-a060c7e8e8fc",
+      "one_retained_track": "2229390f-f343-474d-b2e5-0308ac8db9dd"
+    },
+    {
+      "net": "USB_CC2",
+      "layer": "In5.Cu",
+      "start": [
+        110.95,
+        79.975
+      ],
+      "end": [
+        110.95,
+        79.625
+      ],
+      "length_mm": 0.35,
+      "width_mm": 0.1,
+      "uuid": "2f32caf9-0335-40df-9e2f-d285f81936b9",
+      "one_retained_track": "6d1c8b6d-23b2-4188-bb2d-d1d25331c57e"
+    },
+    {
+      "net": "USB_EEDO",
+      "layer": "In2.Cu",
+      "start": [
+        105.5,
+        104.25
+      ],
+      "end": [
+        105.9,
+        104.85
+      ],
+      "length_mm": 0.7211102550927978,
+      "width_mm": 0.1,
+      "uuid": "f613c925-45e5-4bcf-bb6d-2015ad312dc8",
+      "one_retained_track": "d633dfac-3f13-4d5c-9f1b-b25367760a87"
+    },
+    {
+      "net": "USB_EEDO",
+      "layer": "In3.Cu",
+      "start": [
+        121.8,
+        92.6
+      ],
+      "end": [
+        121.8,
+        93.0
+      ],
+      "length_mm": 0.4,
+      "width_mm": 0.1,
+      "uuid": "70381a5f-3f6c-4aff-9f61-fad88bf151c9",
+      "one_retained_track": "b5e1e799-b6f8-411a-b135-1d14dec2bbcf"
+    },
+    {
+      "net": "USB_JTAG_SELECT",
+      "layer": "In2.Cu",
+      "start": [
+        102.5,
+        114.45
+      ],
+      "end": [
+        101.95,
+        113.9
+      ],
+      "length_mm": 0.7778174593052024,
+      "width_mm": 0.1,
+      "uuid": "347db0fa-c205-4f58-8589-33d77a46f6ca",
+      "one_retained_track": "b95e0296-716b-47f4-9797-bc6b5024d907"
+    },
+    {
+      "net": "IO_OK",
+      "layer": "In5.Cu",
+      "start": [
+        111.75,
+        110.4
+      ],
+      "end": [
+        111.75,
+        110.0
+      ],
+      "length_mm": 0.4,
+      "width_mm": 0.1,
+      "uuid": "1292570d-6167-4118-918b-0e111818f7c2",
+      "one_retained_track": "89098d2e-4af2-4d02-b4a4-507e381d9b2c"
+    }
+  ],
+  "selection": "Each removed segment contacted one retained same-net track and had no positive copper contact with any pad, via or filled zone on its layer",
+  "unchanged_pad_groups": {
+    "/configuration/SPI_IO0": [
+      [
+        "a05731b8-5c33-43ad-8aaa-800d9191e22c",
+        "b1fa3cfd-d25e-4161-8979-700b18c27696"
+      ]
+    ],
+    "IO_OK": [
+      [
+        "2830b3e8-2e79-44c2-80e9-d39f8d259719",
+        "3fd46304-ee1d-4fa8-baaa-9b2c6e9d598b",
+        "58d82b39-d17d-486d-8e29-baaf46a0741f",
+        "df7a5c49-75f9-4dd3-85b6-57b1581a6dee"
+      ]
+    ],
+    "USB_CC2": [
+      [
+        "2de2632e-5f14-4891-9cee-06f547eac0b2",
+        "55b7727b-5b52-4bb3-9788-f701ef267fdd",
+        "6b2a6559-996f-4eeb-9e37-8684eb506245",
+        "c881a927-f1e5-4f42-8940-c3a719d7abd5"
+      ]
+    ],
+    "USB_EEDO": [
+      [
+        "88307be2-8465-4203-9ca2-029e6d8d4510",
+        "8c76438c-9fed-4821-9e31-7d76d39a5f84",
+        "bfcc6ee1-8562-4a55-acf4-b123c40c0eb8"
+      ]
+    ],
+    "USB_JTAG_SELECT": [
+      [
+        "085429df-2640-4e2c-a17f-369320f8e922",
+        "12165947-eebe-4954-b7f9-e4a8b2327800",
+        "31a55559-d605-4e58-bc2f-c2c6a8daefd5",
+        "6fbad156-d7b6-4de1-8bb7-6c68dea57e20",
+        "e63f34a2-8464-4a2f-9a3f-6c6794866d58"
+      ]
+    ]
+  },
+  "image": {
+    "path": "review/assets/routing/manual/signal-stub-review.png",
+    "sha256": "5b526404fd2c5fc4283a7e007b5034a9c0958f6176b4aefc27a656e3ed473fb3"
+  }
+}

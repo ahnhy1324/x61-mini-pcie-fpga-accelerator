@@ -138,11 +138,16 @@ def build(emi_path, thermal_path, live_path, output):
     assert not re.search(r'\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(', template)
     # --output may be an isolated build preview. Keep static navigation pointing
     # to the same real review/docs files, rather than inventing preview artifacts.
+    report_links = {
+        '../docs/emi-noise-layout.json': emi_path,
+        '../docs/thermal-environment-calculation.json': thermal_path,
+    }
+
     def relocate(match):
         link = match[1]
         if link.startswith(('https://', 'http://', '#')):
             return match[0]
-        target = ROOT / 'review' / link
+        target = report_links.get(link, ROOT / 'review' / link)
         return 'href="' + Path(os.path.relpath(target, output.parent)).as_posix() + '"'
     static, marker, dynamic = template.partition('<script id="environment-data"')
     template = re.sub(r'href="([^"#]+)"', relocate, static) + marker + dynamic

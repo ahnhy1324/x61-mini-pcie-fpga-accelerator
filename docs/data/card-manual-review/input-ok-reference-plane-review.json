@@ -1,0 +1,122 @@
+{
+  "baseline_sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+  "status": "BOTH_NOT_ADOPTED",
+  "candidates": {
+    "in1": {
+      "candidate_sha256": "d1834981ed49ba4769ff2afb36f6a83631224234a163ebc0592e38240dffb2ff",
+      "routing": {
+        "net": "INPUT_OK",
+        "paths": [
+          {
+            "layer": "In1.Cu",
+            "width": 0.125,
+            "points": [
+              [
+                114.2,
+                101.6
+              ],
+              [
+                114.2,
+                102.46
+              ],
+              [
+                114.72,
+                102.98
+              ],
+              [
+                114.72,
+                103.3
+              ],
+              [
+                116.67,
+                105.25
+              ],
+              [
+                116.67,
+                108.03
+              ],
+              [
+                116.6,
+                108.1
+              ]
+            ]
+          }
+        ],
+        "vias": [],
+        "via_diameter_mm": 0.4,
+        "via_drill_mm": 0.2
+      },
+      "unconnected": 3,
+      "native_rule_errors": 0,
+      "removed_ground_copper_mm2": 3.2316928562282827,
+      "track_centerline_over_removed_reference_mm": {
+        "KELVIN_RX_1V1": 0.5423986098688971,
+        "KELVIN_SERDES_2V5": 0.5260000000000105,
+        "KELVIN_TX_1V1": 0.743875999999986
+      },
+      "review_image": {
+        "path": "review/assets/routing/manual/signal-cleanup/input-ok-in1-rejected.png",
+        "sha256": "2c82947b7b8b49c449214fb51d18279d8fed503f6a26f5eec8126b655ee9bd63"
+      },
+      "adopted": false
+    },
+    "in6": {
+      "candidate_sha256": "23f95c502a1608a65d64f5d1d63129918bfca053434b64fc0b5204e26e223e8f",
+      "routing": {
+        "net": "INPUT_OK",
+        "paths": [
+          {
+            "layer": "In6.Cu",
+            "width": 0.125,
+            "points": [
+              [
+                114.2,
+                101.6
+              ],
+              [
+                114.2,
+                102.46
+              ],
+              [
+                114.72,
+                102.98
+              ],
+              [
+                114.72,
+                103.3
+              ],
+              [
+                115.65,
+                104.23
+              ],
+              [
+                115.65,
+                107.15
+              ],
+              [
+                116.6,
+                108.1
+              ]
+            ]
+          }
+        ],
+        "vias": [],
+        "via_diameter_mm": 0.4,
+        "via_drill_mm": 0.2
+      },
+      "unconnected": 3,
+      "native_rule_errors": 0,
+      "removed_ground_copper_mm2": 3.3713799428943343,
+      "track_centerline_over_removed_reference_mm": {
+        "JTAG_TDI": 0.5374999999999943,
+        "JTAG_TDO": 0.6349378819809623,
+        "JTAG_TMS": 0.5259999999999962
+      },
+      "review_image": {
+        "path": "review/assets/routing/manual/signal-cleanup/input-ok-in6-rejected.png",
+        "sha256": "9ad4b46e41434a68f44d67f458bd8480adb4c7da7ca1c37b262058be3e456198"
+      },
+      "adopted": false
+    }
+  }
+}

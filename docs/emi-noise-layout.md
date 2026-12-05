@@ -1,6 +1,8 @@
 # A3 EMI·노이즈·환경 기하 검토
 
-최신 검토 파일은 [emi-noise-layout.json](emi-noise-layout.json)과 [환경 검토 화면](../review/environment.html)이다. 원본 배치 `8ec413ad…`에서 생성한 `98f0b792cfdd9ac4288b45de6d91640460277359e17b33151f512d5133f541f0` 후보는 **808 track / 296 via / 미연결 338건**이다. U1 전원·GND 핀은 모두 같은 net의 비아까지 인출했고, 아래 상세 기준본에 더해 U8 리셋 CT와 U42 온도 센서의 로컬 전원·바이패스 배선을 연결했다. Native 검사에는 본선 연결을 기다리는 비아 경고 50개만 있으며 구리 간격·단락·sliver 오류는 없다. 전체 전원망과 일반 신호 배선은 아직 미완료다.
+현재 8층 검토본의 동박과 열 요구는 [환경 검토 화면](../review/environment.html)에서 확인할 수 있다. 기하 요약은 [현재 검토본 측정](data/card-manual-review/environment-20261205.json)에 있다.
+
+아래는 일반 배선 전 [이전 검토 기록](emi-noise-layout.json)이다. 원본 배치 `8ec413ad…`에서 생성한 `98f0b792cfdd9ac4288b45de6d91640460277359e17b33151f512d5133f541f0` 후보는 **808 track / 296 via / 미연결 338건**이다. U1 전원·GND 핀은 모두 같은 net의 비아까지 인출했고, 아래 상세 기준본에 더해 U8 리셋 CT와 U42 온도 센서의 로컬 전원·바이패스 배선을 연결했다. Native 검사에는 본선 연결을 기다리는 비아 경고 50개만 있으며 구리 간격·단락·sliver 오류는 없다. 전체 전원망과 일반 신호 배선은 아직 미완료다.
 
 U8.4–C152.1은 B.Cu 0.125mm, 1.784924mm, 비아 없이 연결했다. U42의 VS–C151.1은 B.Cu 1.05mm이며 HYSTSET/TRIPSET 핀을 같은 전원에 묶었다. 센서 전원 인출 비아와 본선 사이 연결은 남아 있다. 짧은 CT 선의 기생 용량과 센서의 고주파 전류 루프는 아직 추출·실측하지 않았다. 이 후보에 track이 없는 민감 net은 Kelvin 8개와 SLOT_PRIORITY_SENSE의 9개다.
 

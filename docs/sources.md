@@ -6,6 +6,7 @@
 |---|---|---|
 | S1 | [Lenovo X60/X60s/X61/X61s HMM 후보 42x3550_04](https://download.lenovo.com/pccbbs/mobiles_pdf/42x3550_04.pdf) | 원문 직접 취득 실패. 모델 일치/개정/슬롯 기구를 후속 확인해야 함 |
 | S1a | [Lenovo X60 Tablet/X61 Tablet Mini Card 교체](https://support.lenovo.com/lk/en/solutions/pd012596-pci-express-mini-card-removal-and-installation-lan-thinkpad-x60-tablet-x61-tablet) | 공식 페이지 검색 내용 확인. Tablet용이므로 일반 X61 슬롯 배선 증거로 사용하지 않음 |
+| S1b | [Wistron KS note-3 / 06216-1 Rev -1 회로도 공개 사본](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf) | 2026-12-05에 23, 42, 73장을 시각 대조. CN10 WWAN PCIe Port 1·USB Port 2 및 VCC3WAN 스위치, 부품 실장 옵션 확인. 사용자 장비 FRU 대조 필요. |
 | S2 | [Intel ICH8 datasheet](https://www.intel.de/content/dam/www/public/us/en/documents/datasheets/io-controller-hub-8-datasheet.pdf) | 공식 PDF 검색 색인 확인, 직접 열람 실패. X61 장착 chipset과 실제 링크는 실측 필요 |
 | S3 | [Lattice ECP5 제품/패키지 표](https://www.latticesemi.com/ecp5) | 원문 열람. UM의 SERDES, U의 SERDES 부재, 패키지 후보 확인 |
 | S4 | [ECP5 Hardware Checklist, FPGA-TN-02038-2.1](https://www.latticesemi.com/view_document?document_id=50482) | 원문 열람. 전원/구성/PCB 검토의 기준. §4 전원 순서, §5 전력 추정, §15/16 layout/checklist |

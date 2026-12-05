@@ -1,0 +1,451 @@
+{
+  "candidate_sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+  "source_sha256": "c1ac581a5d59bb90046385771bbf6859b233b4d751510a7d281752ce8664b5f9",
+  "modified_nets": [
+    "/configuration/SPI_IO0",
+    "AUX_EN",
+    "IO_OK",
+    "JTAG_TDI",
+    "SPI_IO2",
+    "USB_CC2",
+    "USB_EEDO"
+  ],
+  "method": "Explicitly selected terminal signal segments, each with one retained same-net track or via contact and no pad/zone contact.",
+  "removed": [
+    {
+      "uuid": "23260cbd-b81e-45ce-b636-4291f343bd03",
+      "kind": "track_dangling",
+      "net": "JTAG_TDI",
+      "length_mm": 0.3551056180912941,
+      "start_mm": [
+        102.5,
+        102.2
+      ],
+      "end_mm": [
+        102.15,
+        102.26
+      ],
+      "layers": [
+        "In2.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "222146c2-0525-4ba5-9853-949f8d562aff",
+          "type": "via",
+          "layer": "In2.Cu",
+          "overlap_mm2": 0.01022304709637146,
+          "at_mm": [
+            102.15,
+            102.26
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "4484636a-13cc-4d9a-8c29-d1394383c8f7",
+      "kind": "track_dangling",
+      "net": "/configuration/SPI_IO0",
+      "length_mm": 0.14142135623730953,
+      "start_mm": [
+        106.4,
+        106.45
+      ],
+      "end_mm": [
+        106.5,
+        106.35
+      ],
+      "layers": [
+        "In3.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "27588409-8e7c-45f7-af1b-4dd7adc92414",
+          "type": "track",
+          "layer": "In3.Cu",
+          "overlap_mm2": 0.007832276549316662,
+          "at_mm": [
+            106.4,
+            106.95
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "04fe1d93-df90-4322-a018-53995e85975e",
+      "kind": "track_dangling",
+      "net": "SPI_IO2",
+      "length_mm": 0.6363961030678928,
+      "start_mm": [
+        113.3,
+        108.35
+      ],
+      "end_mm": [
+        113.75,
+        108.8
+      ],
+      "layers": [
+        "In4.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "2b548259-a621-4a9f-be30-db126f9d0777",
+          "type": "via",
+          "layer": "In4.Cu",
+          "overlap_mm2": 0.01035850577152531,
+          "at_mm": [
+            113.75,
+            108.8
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "8a700fe7-7a1b-4ac7-9c8d-7b09ce3b62ed",
+      "kind": "track_dangling",
+      "net": "SPI_IO2",
+      "length_mm": 0.9394147114027968,
+      "start_mm": [
+        108.2,
+        107.6
+      ],
+      "end_mm": [
+        109.05,
+        108.0
+      ],
+      "layers": [
+        "In4.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "3126ddd8-f4b8-4d6b-8bfd-b493c568de8c",
+          "type": "via",
+          "layer": "In4.Cu",
+          "overlap_mm2": 0.010358640971708305,
+          "at_mm": [
+            108.2,
+            107.6
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "a387f309-d8af-4680-8c5e-d286caca26cc",
+      "kind": "track_dangling",
+      "net": "AUX_EN",
+      "length_mm": 0.8485281374238571,
+      "start_mm": [
+        114.4,
+        112.875
+      ],
+      "end_mm": [
+        113.8,
+        113.475
+      ],
+      "layers": [
+        "In2.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "19cec7f4-bc6c-4f86-9986-d1a3b6468992",
+          "type": "track",
+          "layer": "In2.Cu",
+          "overlap_mm2": 0.00777389173136904,
+          "at_mm": [
+            115.95,
+            112.05
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "6d1c8b6d-23b2-4188-bb2d-d1d25331c57e",
+      "kind": "track_dangling",
+      "net": "USB_CC2",
+      "length_mm": 2.9698484809835,
+      "start_mm": [
+        110.95,
+        79.625
+      ],
+      "end_mm": [
+        113.05,
+        77.525
+      ],
+      "layers": [
+        "In5.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "4ca7dd25-f6ba-4310-89c8-7ddebd03fc5c",
+          "type": "track",
+          "layer": "In5.Cu",
+          "overlap_mm2": 0.0077714557346406,
+          "at_mm": [
+            113.05,
+            77.525
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "d633dfac-3f13-4d5c-9f1b-b25367760a87",
+      "kind": "track_dangling",
+      "net": "USB_EEDO",
+      "length_mm": 1.046721070772916,
+      "start_mm": [
+        104.7,
+        103.575
+      ],
+      "end_mm": [
+        105.5,
+        104.25
+      ],
+      "layers": [
+        "In2.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "30818245-481a-45fa-9400-09ab1f67c027",
+          "type": "via",
+          "layer": "In2.Cu",
+          "overlap_mm2": 0.010358754026377589,
+          "at_mm": [
+            104.7,
+            103.575
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "b5e1e799-b6f8-411a-b135-1d14dec2bbcf",
+      "kind": "track_dangling",
+      "net": "USB_EEDO",
+      "length_mm": 0.28284271247461906,
+      "start_mm": [
+        121.6,
+        92.4
+      ],
+      "end_mm": [
+        121.8,
+        92.6
+      ],
+      "layers": [
+        "In3.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "f782eab3-7bc1-4213-a91d-9451b8c80d04",
+          "type": "track",
+          "layer": "In3.Cu",
+          "overlap_mm2": 0.007816610918545821,
+          "at_mm": [
+            121.45,
+            90.15
+          ]
+        }
+      ],
+      "fills": []
+    },
+    {
+      "uuid": "89098d2e-4af2-4d02-b4a4-507e381d9b2c",
+      "kind": "track_dangling",
+      "net": "IO_OK",
+      "length_mm": 1.2020815280171309,
+      "start_mm": [
+        112.6,
+        111.25
+      ],
+      "end_mm": [
+        111.75,
+        110.4
+      ],
+      "layers": [
+        "In5.Cu"
+      ],
+      "hits": [
+        {
+          "uuid": "df09e445-8b03-4769-b6bb-23ae0f87bc07",
+          "type": "track",
+          "layer": "In5.Cu",
+          "overlap_mm2": 0.007832379979713807,
+          "at_mm": [
+            113.05,
+            111.25
+          ]
+        }
+      ],
+      "fills": []
+    }
+  ],
+  "length_mm": 8.422359718471316,
+  "pad_groups": {
+    "INPUT_OK": [
+      [
+        "U4.1"
+      ],
+      [
+        "U42.3"
+      ],
+      [
+        "U21.18",
+        "TP35.1",
+        "R116.2",
+        "U22.1"
+      ]
+    ],
+    "CORE_EN": [
+      [
+        "U3.1"
+      ],
+      [
+        "U22.3",
+        "U22.4",
+        "R120.1"
+      ]
+    ],
+    "CORE_GROUP_OK": [
+      [
+        "U20.16",
+        "U20.17"
+      ],
+      [
+        "U21.15",
+        "U21.16",
+        "U22.5",
+        "TP37.1",
+        "R118.2"
+      ]
+    ]
+  },
+  "retained_track_via_pad_geometry_exact": true,
+  "warnings_before": {
+    "via_dangling": 23,
+    "track_dangling": 34
+  },
+  "warnings_after": {
+    "via_dangling": 26,
+    "track_dangling": 30
+  },
+  "io_1v8_source_connected_pads": 88,
+  "rejected_diagnostic": {
+    "cause": "Project settings omitted from a comparison copy before zone refill.",
+    "effect": "28 IO_1V8 pads disconnected in the rejected copy; using the original project settings restored all 88 after refill."
+  },
+  "cam_checks": {
+    "drc_violations": 56,
+    "drc_errors": 0,
+    "drc_warnings": 56,
+    "unconnected_items": 4,
+    "unconnected_drc_items_reported": 4,
+    "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
+    "schematic_parity": 0,
+    "schematic_parity_performed": true
+  },
+  "drills_and_slots_matched": 675,
+  "artwork_3d_source_sha256": "ec5d4c4b477917d61bad8450b1077bbee7847e0d811b77eb9e23e150528686e0",
+  "visual_pairs": [
+    {
+      "net": "JTAG_TDI",
+      "layer": "In2.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/jtag_tdi-in2-before.png",
+        "sha256": "04ea7beb60eec2e64d32efd3bf5285835d9d703c99bdc132a63b7c0d8e136045"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/jtag_tdi-in2-after.png",
+        "sha256": "7e0cb1b2b83cde8a391d69077c925b0fd3b67cb8ded9864617208404dcf19a76"
+      }
+    },
+    {
+      "net": "SPI_IO2",
+      "layer": "In4.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/spi_io2-in4-before.png",
+        "sha256": "d0f85447ae459b285877b934c1a241c994f4036ee28fa1b78547bafdc301285e"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/spi_io2-in4-after.png",
+        "sha256": "f4aa08a927e31a5d87ea2da1af89f294e87184eb28cfcdbfe4da1ea8edbe8459"
+      }
+    },
+    {
+      "net": "USB_CC2",
+      "layer": "In5.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_cc2-in5-before.png",
+        "sha256": "a0f80dfcf973fa955c0efd654b57a55ef71064be0733193cdec4e99e513aaf79"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_cc2-in5-after.png",
+        "sha256": "d4ad50a5799fe0514b296c5d0c075230a12091a72575b6477f8eced4c241d60c"
+      }
+    },
+    {
+      "net": "AUX_EN",
+      "layer": "In2.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/aux_en-in2-before.png",
+        "sha256": "050acf524015f39fe7c3f014c09648950617fba7a9880536a7a888e538513963"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/aux_en-in2-after.png",
+        "sha256": "77ba23fc59967cb2bd2221bdf58887111e625faccb4cbe0653e500406d6e2a6d"
+      }
+    },
+    {
+      "net": "USB_EEDO",
+      "layer": "In2.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_eedo-in2-before.png",
+        "sha256": "62d0f75cf02284b0d75fb88b143f42b48f650cdb799954b21d2bf11d6941f2fd"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_eedo-in2-after.png",
+        "sha256": "1a88030bc5a872d91c12ee8f681e665db2e5326213ccf16aa1dbe025706515ac"
+      }
+    },
+    {
+      "net": "USB_EEDO",
+      "layer": "In3.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_eedo-in3-before.png",
+        "sha256": "f174a04020bf7fff422ac0aba4b8291921f46ec3bcb6ed8c68a953430e23f24e"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/usb_eedo-in3-after.png",
+        "sha256": "28b032782f8135d8bd4d82ff74933f41729258644e74338db3b5b6356b4f97b1"
+      }
+    },
+    {
+      "net": "SPI_IO0",
+      "layer": "In3.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/spi_io0-in3-before.png",
+        "sha256": "83b76b2200d5e82266643e40d54daf7a767085556db8b49171921b13eb969906"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/spi_io0-in3-after.png",
+        "sha256": "98ea25ceb578cd6d90d39d335ee1882ab040d8e3a49a96d019902254e13ef9bd"
+      }
+    },
+    {
+      "net": "IO_OK",
+      "layer": "In5.Cu",
+      "before": {
+        "path": "review/assets/routing/manual/signal-cleanup/io_ok-in5-before.png",
+        "sha256": "667aa472e236071aadd06b9efc319a29c4fbeed0e9e07e294124aa8e3513000c"
+      },
+      "after": {
+        "path": "review/assets/routing/manual/signal-cleanup/io_ok-in5-after.png",
+        "sha256": "cbff21fe477fab6a2a00a0399d03c899911c2b56913f948fe15d42df1e6e8bc4"
+      }
+    }
+  ],
+  "input_ok_reference_plane_review": "docs/data/card-manual-review/input-ok-reference-plane-review.json"
+}

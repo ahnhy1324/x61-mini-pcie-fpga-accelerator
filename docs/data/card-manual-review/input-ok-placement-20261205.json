@@ -1,0 +1,488 @@
+{
+  "current_source_sha256": "86d5c5a7ead5ad5684839b63b329cc0fe53acf2a29391f1e9e33094ad1c6fd2f",
+  "placement_study_source_sha256": "385cc533a9191b985b71353f8fc5407536957d84a88e795fd51fac203fce8f1e",
+  "placed_U42_center_mm": [
+    115,
+    100
+  ],
+  "placed_U1_center_mm": [
+    115,
+    100
+  ],
+  "scope": "Read-only connected centerline space on six existing routing layers. All-layer explicit copper and drilled holes constrain via sites. Saved zone fills require independent testing. This sample does not prove global infeasibility.",
+  "current_board": {
+    "width_mm": 0.125,
+    "target_copper_gap_mm": 0.15,
+    "target_hole_gap_mm": 0.25,
+    "board_edge_clearance_mm": 0.5,
+    "through_via_mm": [
+      0.35,
+      0.15
+    ],
+    "via_grid_mm": 0.075,
+    "result": {
+      "thermal": null,
+      "buck": null,
+      "buck_direct_sites": []
+    }
+  },
+  "previous_board_placement_comparison": {
+    "local_pitch_mm": 0.12,
+    "extra_courtyard_margin_mm": 0.075,
+    "outer_layer_pad_clearance_mm": 0.13,
+    "best_fixed_neighbor_positions": [
+      {
+        "center": [
+          115.12,
+          100.0
+        ],
+        "angle": 0,
+        "movement_mm": 0.12,
+        "output": [
+          114.38,
+          99.5
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 7.725,
+          "In2.Cu": 6.618,
+          "In3.Cu": 1.088,
+          "In4.Cu": 3.584,
+          "In5.Cu": 4.876,
+          "B.Cu": 7.856
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.195
+          ],
+          [
+            "GND",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ]
+        ]
+      },
+      {
+        "center": [
+          115.0,
+          100.0
+        ],
+        "angle": 0,
+        "movement_mm": 0.0,
+        "output": [
+          114.26,
+          99.5
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 7.76,
+          "In2.Cu": 6.682,
+          "In3.Cu": 1.163,
+          "In4.Cu": 3.499,
+          "In5.Cu": 4.994,
+          "B.Cu": 7.894
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.26
+          ],
+          [
+            "GND",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ]
+        ]
+      },
+      {
+        "center": [
+          114.88,
+          100.0
+        ],
+        "angle": 0,
+        "movement_mm": 0.12,
+        "output": [
+          114.14,
+          99.5
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 7.798,
+          "In2.Cu": 6.749,
+          "In3.Cu": 1.245,
+          "In4.Cu": 3.415,
+          "In5.Cu": 5.112,
+          "B.Cu": 7.935
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.31
+          ],
+          [
+            "GND",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ]
+        ]
+      },
+      {
+        "center": [
+          115.0,
+          99.88
+        ],
+        "angle": 0,
+        "movement_mm": 0.12,
+        "output": [
+          114.26,
+          99.38
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 7.875,
+          "In2.Cu": 6.783,
+          "In3.Cu": 1.256,
+          "In4.Cu": 3.585,
+          "In5.Cu": 5.018,
+          "B.Cu": 8.008
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.172
+          ],
+          [
+            "GND",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.27
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.03
+          ]
+        ]
+      }
+    ],
+    "conditional_positions": [
+      {
+        "center": [
+          116.32,
+          100.12
+        ],
+        "angle": 180,
+        "movement_mm": 1.325,
+        "output": [
+          117.06,
+          100.62
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 6.296,
+          "In2.Cu": 4.556,
+          "In3.Cu": 0.054,
+          "In4.Cu": 1.041,
+          "In5.Cu": 2.115,
+          "B.Cu": 6.333
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.602
+          ],
+          [
+            "GND",
+            1.053
+          ],
+          [
+            "VIN_PROTECTED",
+            0.27
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.03
+          ]
+        ]
+      },
+      {
+        "center": [
+          116.44,
+          100.12
+        ],
+        "angle": 180,
+        "movement_mm": 1.445,
+        "output": [
+          117.18,
+          100.62
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 6.306,
+          "In2.Cu": 4.535,
+          "In3.Cu": 0.024,
+          "In4.Cu": 0.924,
+          "In5.Cu": 1.996,
+          "B.Cu": 6.334
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.544
+          ],
+          [
+            "GND",
+            1.015
+          ],
+          [
+            "VIN_PROTECTED",
+            0.27
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.03
+          ]
+        ]
+      },
+      {
+        "center": [
+          116.44,
+          100.0
+        ],
+        "angle": 180,
+        "movement_mm": 1.44,
+        "output": [
+          117.18,
+          100.5
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 6.426,
+          "In2.Cu": 4.654,
+          "In3.Cu": 0.14,
+          "In4.Cu": 0.904,
+          "In5.Cu": 1.988,
+          "B.Cu": 6.454
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.437
+          ],
+          [
+            "GND",
+            0.9
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.15
+          ]
+        ]
+      },
+      {
+        "center": [
+          116.44,
+          99.88
+        ],
+        "angle": 180,
+        "movement_mm": 1.445,
+        "output": [
+          117.18,
+          100.38
+        ],
+        "distance_to_bus_centerline_space_mm": {
+          "F.Cu": 6.464,
+          "In2.Cu": 4.772,
+          "In3.Cu": 0.256,
+          "In4.Cu": 0.899,
+          "In5.Cu": 1.987,
+          "B.Cu": 6.574
+        },
+        "rail_and_gnd_land_clearances_mm": [
+          [
+            "GND",
+            0.336
+          ],
+          [
+            "GND",
+            0.786
+          ],
+          [
+            "VIN_PROTECTED",
+            0.03
+          ],
+          [
+            "VIN_PROTECTED",
+            0.0
+          ],
+          [
+            "VIN_PROTECTED",
+            0.27
+          ]
+        ]
+      }
+    ],
+    "conditional_step": "Temporarily omit only selected decoupling land/courtyard shapes while retaining their existing adjacent tracks, for diagnosis. No replacement for these capacitors or proven through-via site is implied.",
+    "removed_decoupling_land_courtyard_shapes_for_trial": [
+      "C45",
+      "C47",
+      "C49",
+      "C62",
+      "C65"
+    ],
+    "sampled_inner_layer_transition_conflicts": {
+      "pos": [
+        115.6735,
+        104.201
+      ],
+      "from": "In2.Cu",
+      "to": "In3.Cu",
+      "cu_dist": 0.1385,
+      "hole_dist": 0.8003,
+      "blockers": {
+        "eeae8ea9-09c3-4b5e-addf-816bdef65db5": {
+          "net": "JTAG_TMS",
+          "type": "track",
+          "pos": [
+            114.1,
+            104.4
+          ],
+          "min_dist_mm": 0.149,
+          "layers": [
+            "In5.Cu"
+          ]
+        },
+        "cbf2d7b1-1697-4670-8d70-e70a3b3f8c78": {
+          "net": "SERDES_2V5",
+          "type": "track",
+          "pos": [
+            116.0062,
+            102.4436
+          ],
+          "min_dist_mm": 0.18268,
+          "layers": [
+            "In4.Cu"
+          ]
+        },
+        "0c466507-26d4-4957-94d5-4cf5cca9a2b8": {
+          "net": "KELVIN_TX_1V1",
+          "type": "track",
+          "pos": [
+            114.999999,
+            104.0
+          ],
+          "min_dist_mm": 0.1385,
+          "layers": [
+            "F.Cu"
+          ]
+        },
+        "1dfafcb4-0cd2-4a6a-99e2-90977e7b7f0d": {
+          "net": "unconnected-(U1M-NC-PadT11)",
+          "type": "pad",
+          "pos": [
+            115.4,
+            104.4
+          ],
+          "min_dist_mm": 0.13858,
+          "layers": [
+            "F.Cu"
+          ]
+        },
+        "46b69371-d31f-4fda-9c4b-4dc89be04bb6": {
+          "net": "GND",
+          "type": "pad",
+          "pos": [
+            116.25,
+            104.06
+          ],
+          "min_dist_mm": 0.26648,
+          "layers": [
+            "B.Cu"
+          ]
+        }
+      },
+      "score": -0.1865
+    }
+  },
+  "reference_geometry_visual": {
+    "review/assets/routing/manual/signal-cleanup/u42-fixed-placement-review.png": "562ed5dba588fabf0dd7596e924f802ce00235b01df82341042a46b744ef0573"
+  },
+  "additional_startup_nets": {
+    "core-en": {
+      "pads": "U3.1 to U22.3/4 and R120.1",
+      "trace_width_mm": 0.125,
+      "copper_envelope_mm": 0.125,
+      "hole_envelope_mm": 0.21,
+      "via_diameter_and_drill_mm": [
+        0.35,
+        0.15
+      ],
+      "via_sampling_mm": 0.075,
+      "explicit_copper_analysis_with_board_edge_clearance_mm": 0.5,
+      "no_join_found_from_regulator_or_supervisor": true,
+      "qualification": "This deliberately loose geometric screen did not produce a true join. Its envelope does not substitute pad/track-specific native DRC or include re-filled power copper."
+    },
+    "core-group-ok": {
+      "pads": "U20.16/17 to U21, U22, R118 and TP37",
+      "trace_width_mm": 0.125,
+      "copper_envelope_mm": 0.125,
+      "hole_envelope_mm": 0.21,
+      "via_diameter_and_drill_mm": [
+        0.35,
+        0.15
+      ],
+      "via_sampling_mm": 0.075,
+      "explicit_copper_analysis_with_board_edge_clearance_mm": 0.5,
+      "no_join_found_from_regulator_or_supervisor": true,
+      "qualification": "This deliberately loose geometric screen did not produce a true join. Its envelope does not substitute pad/track-specific native DRC or include re-filled power copper."
+    }
+  }
+}

@@ -2,8 +2,8 @@
   "projects": [
     {
       "id": "card",
-      "source": "hardware/x61_accel/x61_accel-working.kicad_pcb",
-      "source_sha256": "d0ee6a10364a78efabfe4ae6499b40fda4840509fe712aecbd992e490a732772",
+      "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+      "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -2637,7 +2637,7 @@
           "footprint": "Capacitor_SMD:C_0402_1005Metric",
           "side": "top",
           "x": 106.27,
-          "y": 114.1875,
+          "y": 114.3375,
           "angle": 180.0,
           "dnp": false,
           "manufacturer": "",
@@ -4547,10 +4547,10 @@
           "ref": "R15",
           "value": "10k",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
-          "side": "bottom",
-          "x": 122.0,
-          "y": 107.25,
-          "angle": 180.0,
+          "side": "top",
+          "x": 125.25,
+          "y": 111.65,
+          "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
           "mpn": "",
@@ -4667,10 +4667,10 @@
           "ref": "R20",
           "value": "10k",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
-          "side": "bottom",
-          "x": 119.55,
-          "y": 92.2,
-          "angle": 0.0,
+          "side": "top",
+          "x": 101.5,
+          "y": 107.88,
+          "angle": -90.0,
           "dnp": false,
           "manufacturer": "",
           "mpn": "",
@@ -4811,10 +4811,10 @@
           "ref": "R26",
           "value": "4.7k",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
-          "side": "bottom",
-          "x": 128.25,
-          "y": 88.5,
-          "angle": 90.0,
+          "side": "top",
+          "x": 101.4,
+          "y": 114.7,
+          "angle": -90.0,
           "dnp": false,
           "manufacturer": "",
           "mpn": "",
@@ -6084,9 +6084,9 @@
           "value": "100k 1%",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
           "side": "bottom",
-          "x": 105.1,
-          "y": 115.0,
-          "angle": 180.0,
+          "x": 119.0,
+          "y": 117.0,
+          "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
           "mpn": "",
@@ -6322,10 +6322,10 @@
         {
           "ref": "TP1",
           "value": "TestPoint",
-          "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+          "footprint": "x61:TestPoint_Pad_D0.5mm_FineProbe",
           "side": "top",
-          "x": 101.65,
-          "y": 86.5,
+          "x": 102.75,
+          "y": 108.1,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -6337,7 +6337,9 @@
               "pin": "1",
               "net": "PROGRAM_N"
             }
-          ]
+          ],
+          "silkscreen_legend": "PRG",
+          "silkscreen_legend_drawing_uuid": "1be93d01-b53d-4535-ad13-de342d2439bb"
         },
         {
           "ref": "TP2",
@@ -6525,7 +6527,7 @@
           "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
           "side": "top",
           "x": 101.65,
-          "y": 108.0,
+          "y": 86.5,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -6544,8 +6546,8 @@
           "value": "TestPoint",
           "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
           "side": "top",
-          "x": 101.65,
-          "y": 110.15,
+          "x": 123.7,
+          "y": 77.4,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -6586,10 +6588,10 @@
         {
           "ref": "TP14",
           "value": "TestPoint",
-          "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+          "footprint": "x61:TestPoint_Pad_D0.5mm_FineProbe",
           "side": "top",
-          "x": 101.65,
-          "y": 114.45,
+          "x": 104.94,
+          "y": 107.315,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -6601,7 +6603,9 @@
               "pin": "1",
               "net": "USB_CC_HIGH_N"
             }
-          ]
+          ],
+          "silkscreen_legend": "CC1",
+          "silkscreen_legend_drawing_uuid": "3d0347c3-afe8-4666-bce3-559b592c7187"
         },
         {
           "ref": "TP15",
@@ -6861,15 +6865,17 @@
               "pin": "1",
               "net": "CORE_GROUP_OK"
             }
-          ]
+          ],
+          "silkscreen_legend": "COK",
+          "silkscreen_legend_drawing_uuid": "5a2de0f6-589e-44be-9cdd-c7206f982507"
         },
         {
           "ref": "TP38",
           "value": "TestPoint",
           "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
           "side": "top",
-          "x": 120.375,
-          "y": 110.675,
+          "x": 126.0,
+          "y": 113.825,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",

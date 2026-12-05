@@ -26,6 +26,23 @@ SATA2 unlock이라는 설명만으로 BIOS를 Middleton 등 특정 배포판으�
 
 G1 통과에는 목표 슬롯에서 **PCIe endpoint의 열거와 링크 확인**, 카드 장착 공간 및 전원 공급 검증이 필요합니다. WWAN 모뎀의 존재나 USB 장치 인식만으로 PCIe 연결 검증을 대체하지 않습니다. 현재 이 조건들은 미통과입니다.
 
+## X61 메인보드 회로도로 확인한 WWAN 경로
+
+Wistron **06216-1 / KS note-3, Rev -1** 공개 회로도의 23·42·73장을 대조했다. 42장의 WWAN용 **CN10**은 23장에서 ICH8-M PCIe Port 1로 연결된다. WLAN용 CN9는 별도 Port 2다. [CN10 회로도, 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42) · [ICH8-M 연결, 23장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=23)
+
+| CN10 핀 | 회로도상 기능 | 가속카드 J1 대조 |
+| --- | --- | --- |
+| 23/25 | 호스트 RX −/+ | FPGA TX에서 카드 C2/C1을 거쳐 출력 |
+| 31/33 | 호스트 TX −/+ | 호스트의 C795/C800을 거친 신호. 카드 RX에서 커플링 커패시터를 중복 배치할 이유가 없다 |
+| 11/13 | WWAN REFCLK −/+ | 카드 REFCLK 입력 |
+| 7, 22 | 클록 요청, 플랫폼 리셋 | CLKREQ#, PERST# |
+| 36/38 | ICH8-M USB Port 2 −/+ | Mini Card 접점의 USB와 카드 분리 상태에서 쓰는 프로그래밍용 USB-C는 별개 |
+| 2/24/52 | VCC3WAN | 세 3.3 V 접점. 73장의 Q75 전원 스위치와 WWAN 장착 옵션을 확인 |
+
+CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵션이 표시돼 있다. 06216-1의 회로상 근거를 확보했으며 사용자 기기의 FRU와 옵션은 아직 미확인이다. 실물 검증은 해당 슬롯의 3.3 V와 PERST#/REFCLK 파형, 알려진 PCIe 카드의 POST·열거, 실제 부하에서 전압 강하 순으로 기록한다. [WWAN 전원 스위치, 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
+
+CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. 현재 카드는 Mini Card 표준에 따라 39·41을 2·24·52와 묶으므로, X61에 꽂기 전에 실제 소켓에서 이 두 핀의 상태도 확인한다. 공개 도면에서 주 전원 핀은 2·24·52다. 39·41이 개방된 조건을 85°C 입력 모델에 적용하니 접점에서 전원 선택기까지의 계산 저항이 31.990→41.010 mΩ, 입력 저전압 해제 여유가 11.215→6.948 mV, 계산 입력 전류가 450.42→451.10 mA가 됐다. 추가 전압 강하 6.948 mV를 그대로 입력에 적용하면 문턱과 같아진다. 이 작은 여유는 호스트의 Q75 저항·슬롯 내 배선·파형이 실측되기 전에는 보장할 수 없다. [3핀·5핀 모델 비교](data/card-manual-review/x61-cn10-contact-sensitivity.json)
+
 ## Linux에서 수집
 
 `bash scripts/collect-host-info.sh`를 X61에서 실행합니다. 결과는 `host-results/`에 저장되며 Git에서 제외됩니다. 커널 로그는 권한 때문에 일부 누락될 수 있습니다. 스크립트는 PCI 구성 쓰기나 BIOS 변경을 하지 않습니다.
