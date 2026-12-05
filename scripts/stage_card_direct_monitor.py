@@ -323,6 +323,34 @@ def draw(board, net, layer, width, *points):
         board.Add(trace)
 
 
+def reroute_input_kelvin_pickup(board):
+    # Rotate NT8 around its power-side pad. This steers the sense-side pad
+    # north, away from U3's switching node, while retaining the C11 pickup.
+    tie = board.FindFootprintByReference('NT8')
+    power_pad = tie.FindPadByNumber('1')
+    assert coords(power_pad.GetPosition()) == (116.495, 80.225)
+    assert tie.GetOrientationDegrees() == -45
+    tie.SetOrientationDegrees(45)
+    assert coords(power_pad.GetPosition()) == (116.495, 80.225)
+
+    net = 'KELVIN_VIN_PROTECTED'
+    join = (117.318553, 79.628553)
+    old_elbow = (116.848553, 80.098553)
+    old_pickup = (116.848553, 80.578553)
+    obsolete = {frozenset((old_pickup, old_elbow)), frozenset((old_elbow, join))}
+    for track in list(board.GetTracks()):
+        if track.Type() != pcb.PCB_TRACE_T or track.GetNetname() != net or track.GetLayer() != pcb.F_Cu:
+            continue
+        endpoints = frozenset((coords(track.GetStart()), coords(track.GetEnd())))
+        if endpoints in obsolete:
+            board.Delete(track)
+            obsolete.remove(endpoints)
+    assert not obsolete
+    pickup = coords(tie.FindPadByNumber('2').GetPosition())
+    assert pickup == (116.848553, 79.871447)
+    draw(board, net, pcb.F_Cu, .125, pickup, (117.091447, 79.628553), join)
+
+
 def connect_local(board):
     draw(board, 'MONITOR_PG_REF', pcb.B_Cu, .125, (124.15, 96.2), (124.15, 95.95),
          (124.30, 95.80), (124.40, 95.80), (125.10, 96.50), (125.10, 98.05), (124.80, 98.35))
@@ -524,6 +552,7 @@ def stage_layout(output, footprints, netlist):
     remove_unused_branches(board)
     remove_timer_branches(board)
     connect_timers(board)
+    reroute_input_kelvin_pickup(board)
     assert board.GetCopperLayerCount() == 8
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())

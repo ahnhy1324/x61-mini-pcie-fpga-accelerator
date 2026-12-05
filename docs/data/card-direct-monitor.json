@@ -100,10 +100,10 @@
     "additional_provisional_allowance_mV": 1.0
   },
   "sha256": {
-    "net.xml": "10c055b03f4b09ce0430d765599a198660a137aa4b235739e30130d1bca71ec8",
-    "erc.json": "3669ec5fa8b744a32a2d928b88c3ffd679839238e8124ddb8afa53e051a443ff",
-    "placement-drc.json": "eb044372836b0821090e35a3175e03772bb04afdeaed57e0d4e01426b38742d3",
-    "x61_accel.kicad_pcb": "8a0d40799752efde34e7110dde09d52308cffa1eab503d6632c7cbd27a2c87d3",
+    "net.xml": "a868eb529d6fd1ce81a3bfd87f76fed7df1777ee22ba4f8930cb33d9a07bf2c0",
+    "erc.json": "12ceeb9f8b1abd22cbd378db8f4a655d9e678f81a16a6d1b919fee2250743ea9",
+    "placement-drc.json": "8dcf72ed6ed25d0170075e5448c9387ea37063a55b88956c7e7be995ae723dbc",
+    "x61_accel.kicad_pcb": "c3ff0950e57430f0b70eb4843dd8573e4161b79383e270b1a48f68d1de517d95",
     "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e"
   },
   "cam": {
@@ -125,79 +125,479 @@
     "front_u1_copper_and_mask": 381,
     "back_u43_copper_and_mask": 17,
     "sha256": {
-      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "7eedbe5f7a8452930d5a331ba83cfcbab18ad1e0b5d55e515c9d2acf125f8118",
-      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "16f0e05feae1bfd51674da1bb8a183f6ce3323252512bc1b22392df1c1c82d82",
-      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "497b89f40387308baeef53bad8b0b8b65ad6bcdcf52e147172e13fd47b13014a",
-      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "3efe2e47a01134c576f5c9a73ba336a637b4aad087266805b36760030f80426f",
-      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "f4e1a714515aae31452d9516396d1bd3bacc3e495ffa6ea0ea4c2a5c9b7cd1d8",
-      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "dfd2afa7675f969f7cadef1274d015922be67b85f5bc9640355ba4f2f73b0345",
-      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "59c3a0760a7e30b3e13d9996ec74b1b365ca23992d9aea12a424825a7a85fde4",
-      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "bb23a5e7e48ab92d4b3692197dbe2f335f2ddb8f6a99648ad0ff8f02ac56794d",
-      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "32325cfc66eb9ca18fdbc35c5bd78ef29b44027b3860f4355b93ded209c3f997",
-      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "263df6ed6e42cd88d0dde0a9d5feeb7707c03099be4eb1f0470f7814775753f5",
-      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "a1e43eb53312051c4fa31e258472fb6c1f267ebad9a510b70a915183f984be82",
-      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "91f7deddff9c84ac868b606a977f16ec37e176c904031b7b6fc5abb41a4adec5",
-      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "70c01361d2cc3d31d253a186d375a2bede4e0ccf404ae378fc92185f0b35a0ec",
-      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "a907e8cebadd7b2faecf4fbba64df044bec9f41363462c7a03a928c2703cd971",
-      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "f9445734a3f23e0ada180598dc9dcfac491a2bf0c6dfc926c98568ccf569eb49",
-      "REVIEW_ONLY_x61_accel-job.gbrjob": "b242cce46bbeb2ba3e18e67cd12591ec17d9715d4f0733d887e495700a29581b",
-      "REVIEW_ONLY_x61_accel-NPTH.drl": "feeb74ce4266b3a3d11cf946940116eb9e104922c11e84917726d0c8b6886819",
-      "REVIEW_ONLY_x61_accel-PTH.drl": "3cd0124844853e3f3bcea01bbea2a88d97cc6772cf0831ede757b8339550084b"
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "b81b1ce817c5fdc5f73d7bcd855ae8667de333693b9a59964d22aaa4a32d1de8",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "6126148c60b967cb27cf2bec83ed8bd6f9c93aa116b73cb19bf5e1361ffad18f",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "566dbf4e20d8b5fdd195652ed7e0a70222a206207adf46393910dbd3b1fcdb0a",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "fa271ca5b23b22fd464b53b8f6144542461378c4e485afe07cf04adbdcc3e463",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "52bcda08eb89b6141954409d16cb2925370510f349ac07780b855519615ff06f",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "cc803aaffeeaad484fc656fb48f53842790c3185ce268a6d20202108d5a57c32",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "e321794d7aaa2cfd4ad0967a2b930c639f60f98efd6d1270e86e2d40b5a3c360",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "9e41b350a20957524d4e7b3bff56c86aa5978dc0220b608308e30294bc03195f",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "d65082f72caa8d13b6cdb4cda2cb8744afbe2a83ecf7e9bfe2d95f1038ff7a7d",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "babc3a672f2bafadb1da99825ea43ecdb53f2f75b48cc352a932c48c8dae1fd0",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "8f93976bb6b35a5462902b3bf77b124a8ee1073b8575b442245990b7a207eb4a",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "cac962f398237f7c2480306621cb295e0c0198ee9073d5e2b7bc083997575b3c",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "137e882c1aa3ed2bf59594be77345d08a109ff8ac34d446d2382a647677503fc",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "d8e02b49160476ef48e2b9d85e694e690787d04e898081d1e70335da972c01d8",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "793f99274346d7bda06cf401b73f61d4cdb489598eefdd94bb12aa68270d8da7",
+      "REVIEW_ONLY_x61_accel-job.gbrjob": "174821908e8de51c7749589d853bec66de979c0154ec88a4143479e126388cd8",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "87cb47d918eb7751f00e21563cfb49ab3097236dacbed2bb1c2c9b9e1611c188",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "b2c025ae0faa4abdf83c4c71a12fcd2c7490f99d4e7a50f27f1b501771c45efc"
     }
   },
   "reference_geometry": {
-    "adjacent_ground_projection": [
-      {
-        "net": "USB_DM",
-        "layer": "B.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.0,
-        "candidate_uncovered_window_mm2": 0.0
+    "board_sha256": "c3ff0950e57430f0b70eb4843dd8573e4161b79383e270b1a48f68d1de517d95",
+    "previous_board_sha256": "8a0d40799752efde34e7110dde09d52308cffa1eab503d6632c7cbd27a2c87d3",
+    "compact_filter_board_sha256": "90657392cd8365c611170f4654e6c0b610267c12033aab4b5738a0c90364b918",
+    "high_speed_unchanged_object_count": 160,
+    "reference_copper": {
+      "In1.Cu": {
+        "area_before_mm2": 1027.211680341903,
+        "area_after_mm2": 1027.211680341903,
+        "symmetric_difference_mm2": 0.0,
+        "candidate_and_stage_symmetric_difference_mm2": 0.0
       },
-      {
-        "net": "USB_DM_PORT",
-        "layer": "B.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.09950546250709565,
-        "candidate_uncovered_window_mm2": 0.09950546250709565
-      },
-      {
-        "net": "USB_DM_PORT",
-        "layer": "F.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.18301300215251565,
-        "candidate_uncovered_window_mm2": 0.18301300215251565
-      },
-      {
-        "net": "USB_DP",
-        "layer": "B.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.13388038955416606,
-        "candidate_uncovered_window_mm2": 0.13388038955416606
-      },
-      {
-        "net": "USB_DP_PORT",
-        "layer": "B.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.2248542824168001,
-        "candidate_uncovered_window_mm2": 0.2248542824168001
-      },
-      {
-        "net": "USB_DP_PORT",
-        "layer": "F.Cu",
-        "baseline_gap_mm": 0.0,
-        "candidate_gap_mm": 0.0,
-        "baseline_uncovered_window_mm2": 0.4399868695206626,
-        "candidate_uncovered_window_mm2": 0.4399868695206626
+      "In6.Cu": {
+        "area_before_mm2": 1008.8388753780288,
+        "area_after_mm2": 1008.8388753780288,
+        "symmetric_difference_mm2": 0.0,
+        "candidate_and_stage_symmetric_difference_mm2": 0.0
       }
-    ],
-    "radius_for_own_signal_vias_mm": 0.55,
-    "window_margin_in_dielectric_thicknesses": 3
+    },
+    "windows_by_group": {
+      "REFCLK": [
+        {
+          "group": "REFCLK",
+          "net": "CLK_AC_N",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 2.703898,
+          "raw_centerline_without_plane_mm": 0.0,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.2672823,
+          "baseline_window_without_plane_mm2": 0.2672823,
+          "previous_window_without_plane_mm2": 0.2672823,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "REFCLK",
+          "net": "CLK_AC_P",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 2.7124492,
+          "raw_centerline_without_plane_mm": 0.0,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 1.8e-06,
+          "baseline_window_without_plane_mm2": 1.8e-06,
+          "previous_window_without_plane_mm2": 1.8e-06,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "REFCLK",
+          "net": "REFCLK_N",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 10.2101047,
+          "raw_centerline_without_plane_mm": 2.3525442,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.8182473,
+          "baseline_window_without_plane_mm2": 0.8182473,
+          "previous_window_without_plane_mm2": 0.8182473,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "REFCLK",
+          "net": "REFCLK_N",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 10.6763142,
+          "raw_centerline_without_plane_mm": 0.857914,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.7963697,
+          "baseline_window_without_plane_mm2": 0.7963697,
+          "previous_window_without_plane_mm2": 0.7963697,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "REFCLK",
+          "net": "REFCLK_P",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 11.5364589,
+          "raw_centerline_without_plane_mm": 2.3537087,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.254278,
+          "baseline_window_without_plane_mm2": 0.254278,
+          "previous_window_without_plane_mm2": 0.254278,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "REFCLK",
+          "net": "REFCLK_P",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 9.349961,
+          "raw_centerline_without_plane_mm": 1.2042449,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0218265,
+          "baseline_window_without_plane_mm2": 0.0218265,
+          "previous_window_without_plane_mm2": 0.0218265,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        }
+      ],
+      "PCIe_data": [
+        {
+          "group": "PCIe_data",
+          "net": "FPGA_TX_N",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 2.4667298,
+          "raw_centerline_without_plane_mm": 0.8036687,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0701055,
+          "baseline_window_without_plane_mm2": 0.0701055,
+          "previous_window_without_plane_mm2": 0.0701055,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "FPGA_TX_N",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.2931981,
+          "raw_centerline_without_plane_mm": 0.8853268,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0745065,
+          "baseline_window_without_plane_mm2": 0.0745065,
+          "previous_window_without_plane_mm2": 0.0745065,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "FPGA_TX_P",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 2.4667298,
+          "raw_centerline_without_plane_mm": 0.8036687,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1610141,
+          "baseline_window_without_plane_mm2": 0.1610141,
+          "previous_window_without_plane_mm2": 0.1610141,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "FPGA_TX_P",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.2931981,
+          "raw_centerline_without_plane_mm": 0.8904437,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0585365,
+          "baseline_window_without_plane_mm2": 0.0585365,
+          "previous_window_without_plane_mm2": 0.0585365,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_RX_N",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 11.5172924,
+          "raw_centerline_without_plane_mm": 1.9531694,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1709783,
+          "baseline_window_without_plane_mm2": 0.1709783,
+          "previous_window_without_plane_mm2": 0.1709783,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_RX_N",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.5313708,
+          "raw_centerline_without_plane_mm": 0.8220156,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1678606,
+          "baseline_window_without_plane_mm2": 0.1678606,
+          "previous_window_without_plane_mm2": 0.1678606,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_RX_P",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 12.4486646,
+          "raw_centerline_without_plane_mm": 2.4573197,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1129117,
+          "baseline_window_without_plane_mm2": 0.1129117,
+          "previous_window_without_plane_mm2": 0.1129117,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_RX_P",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 0.599999,
+          "raw_centerline_without_plane_mm": 0.599999,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0,
+          "baseline_window_without_plane_mm2": 0.0,
+          "previous_window_without_plane_mm2": 0.0,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_TX_N",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 13.7092696,
+          "raw_centerline_without_plane_mm": 2.3645955,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.3410509,
+          "baseline_window_without_plane_mm2": 0.3410509,
+          "previous_window_without_plane_mm2": 0.3410509,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_TX_N",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 8.8770633,
+          "raw_centerline_without_plane_mm": 0.832662,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.3346631,
+          "baseline_window_without_plane_mm2": 0.3346631,
+          "previous_window_without_plane_mm2": 0.3346631,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_TX_P",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 12.6323131,
+          "raw_centerline_without_plane_mm": 2.364491,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1868457,
+          "baseline_window_without_plane_mm2": 0.1868457,
+          "previous_window_without_plane_mm2": 0.1868457,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "PCIe_data",
+          "net": "HOST_TX_P",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 9.9540181,
+          "raw_centerline_without_plane_mm": 0.832662,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.4831392,
+          "baseline_window_without_plane_mm2": 0.4831392,
+          "previous_window_without_plane_mm2": 0.4831392,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        }
+      ],
+      "USB2": [
+        {
+          "group": "USB2",
+          "net": "USB_DM",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.8250063,
+          "raw_centerline_without_plane_mm": 0.0,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0,
+          "baseline_window_without_plane_mm2": 0.0,
+          "previous_window_without_plane_mm2": 0.0,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "USB2",
+          "net": "USB_DM_PORT",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.32,
+          "raw_centerline_without_plane_mm": 0.801,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.183013,
+          "baseline_window_without_plane_mm2": 0.183013,
+          "previous_window_without_plane_mm2": 0.183013,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "USB2",
+          "net": "USB_DM_PORT",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 4.0599558,
+          "raw_centerline_without_plane_mm": 0.860284,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.0995055,
+          "baseline_window_without_plane_mm2": 0.0995055,
+          "previous_window_without_plane_mm2": 0.0995055,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "USB2",
+          "net": "USB_DP",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 1.8250063,
+          "raw_centerline_without_plane_mm": 0.0,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.1338804,
+          "baseline_window_without_plane_mm2": 0.1338804,
+          "previous_window_without_plane_mm2": 0.1338804,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "USB2",
+          "net": "USB_DP_PORT",
+          "signal_layer": "F.Cu",
+          "reference_layer": "In1.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 3.0499495,
+          "raw_centerline_without_plane_mm": 0.8602846,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.4399869,
+          "baseline_window_without_plane_mm2": 0.4399869,
+          "previous_window_without_plane_mm2": 0.4399869,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        },
+        {
+          "group": "USB2",
+          "net": "USB_DP_PORT",
+          "signal_layer": "B.Cu",
+          "reference_layer": "In6.Cu",
+          "reference_relationship": "adjacent_ground",
+          "trace_length_mm": 2.5500063,
+          "raw_centerline_without_plane_mm": 0.4005,
+          "centerline_gap_outside_explicit_launches_mm": 0.0,
+          "comparison_window_without_plane_mm2": 0.2248543,
+          "baseline_window_without_plane_mm2": 0.2248543,
+          "previous_window_without_plane_mm2": 0.2248543,
+          "baseline_gap_outside_launches_mm": 0.0,
+          "previous_gap_outside_launches_mm": 0.0
+        }
+      ]
+    },
+    "projected_window": {
+      "own_signal_via_exclusion_radius_mm": 0.55,
+      "mini_card_edge_y_min_mm": 118.05,
+      "margin_dielectric_multiplier": 3
+    },
+    "nt8_switch_node_gap_before": {
+      "net1": "SW_U3",
+      "net2": "KELVIN_VIN_PROTECTED",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.196808,
+      "nearest_points_mm": [
+        [
+          116.841202,
+          80.85
+        ],
+        [
+          116.841202,
+          80.653192
+        ]
+      ],
+      "sensitive_group": "supervisor_sense"
+    },
+    "nt8_switch_node_gap_after": {
+      "net1": "SW_U3",
+      "net2": "KELVIN_VIN_PROTECTED",
+      "layer": "F.Cu",
+      "edge_clearance_mm": 0.508947,
+      "nearest_points_mm": [
+        [
+          117.8625,
+          80.2
+        ],
+        [
+          117.8625,
+          79.691053
+        ]
+      ],
+      "sensitive_group": "supervisor_sense"
+    },
+    "remaining_geometry_findings": [
+      {
+        "priority": "layout_improvement_review",
+        "topic": "VOS_near_switching_inductor",
+        "ref": "U32",
+        "edge_clearance_mm": 0.275,
+        "position_pair_mm": [
+          [
+            101.85,
+            78.9
+          ],
+          [
+            101.85,
+            79.175
+          ]
+        ],
+        "detail": "TI TPS62162 11.1 asks VOS away from inductor/noise sources. These coordinates compare copper after excluding the nominal package body, including the pin escape at its boundary. 0.3mm is a project review trigger, not a TI pass threshold; assess the longer board route separately from unavoidable pin spacing."
+      },
+      {
+        "priority": "inspect",
+        "topic": "reference_centerline_gap",
+        "net": "KELVIN_SERDES_1V1",
+        "layer": "F.Cu",
+        "length_mm": 0.3928625,
+        "detail": "Inspect actual GND copper void at the recorded coordinates; no pass/fail frequency-domain conclusion. A nonadjacent projection does not establish an adjacent reference."
+      }
+    ]
   },
   "assembly": {
     "bom_rows": 301,
@@ -220,19 +620,20 @@
       "R111",
       "R164",
       "U43"
-    ]
+    ],
+    "assembly_step_sha256": "e6c7704197920d9cdbbeb22f15576d41d3f6014fc1736daf6f776c4f0f609bd1"
   },
   "dc_copper_budget": {
-    "pcb_sha256": "8a0d40799752efde34e7110dde09d52308cffa1eab503d6632c7cbd27a2c87d3",
+    "pcb_sha256": "c3ff0950e57430f0b70eb4843dd8573e4161b79383e270b1a48f68d1de517d95",
     "inputs_sha256": {
       "a3-review-findings.json": "0a75b16e748e12daff0131794f9258a006b787491f2960b7264825c7850c57f7",
       "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e",
-      "direct-ground-coarse.json": "9882df9958ef7e91eba1b2bf4dab27293992db061ae7077048b551f35fdfa25d",
-      "direct-ground-fine.json": "22ecc614c3de6aa4b6dddf75a76051fda0821c4cb187aaa844c4045f8511d05d",
-      "direct-positive-CORE_1V1.json": "b4fc97d5d4948fe90c55eaa4a7232ac2a68ee9267a58ecb7f3acecc89880824c",
-      "direct-positive-SERDES_1V1.json": "090bcb7e4b3b87bd8d88b50e777652a02531dfffafe998d7898a51968b565eb8",
-      "direct-positive-RX_1V1.json": "783c34df606443126195bfbc367b7b8a4f1214ee37fa232fe0f1ebfed83e249c",
-      "direct-positive-TX_1V1.json": "1de779337d9c3838c7e95933b95e7ae661e69f07d71f42e5c54b4717246cdd36"
+      "direct-ground-coarse.json": "b236636225126cfe3957fa609f17aee09e58778ca7b2cb0eb0376b7b8f9c73f1",
+      "direct-ground-fine.json": "f258bb78ea2310f4ecfd84e8b7d9f60e5d5a981a1b77108a3bcee669658ae653",
+      "direct-positive-CORE_1V1.json": "b848a3ac56573f170f3d2a466d3d1b1469af2e80819a06312addbdaf4560b713",
+      "direct-positive-SERDES_1V1.json": "b0f5edc72a2eb027b80c307ff0c135d8ef251844509fef06d4fd0b9f58f11765",
+      "direct-positive-RX_1V1.json": "7808829a453a5a9c4f427d476cf98d4bf651ed95da6401da15c83f0bf2da52ff",
+      "direct-positive-TX_1V1.json": "b2a55758d8b6ea00c02554663ab79bc9b33a51e9a2b77980690e3b5140900173"
     },
     "mesh_vertices": {
       "GND": [

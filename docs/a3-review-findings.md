@@ -26,6 +26,8 @@
 
 같은 후속판의 넷리스트에서 J2–U16–FPGA 네 신호와 R59, USB D−/VBUS 분리, U12 OUT1·USB_PWREN_N의 U30 연결, R15의 SELECTED_3V3 풀업을 다시 확인했다. 후속판에는 419개 넷이 있고 FPGA 핀 노드 381개는 출발판과 일치한다. [후속판 핀별 검사 JSON](data/card-direct-monitor.json) · [KiCad 검토 패키지](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)
 
+후속판의 NT8을 C11 입력 접점을 중심으로 회전했다. `KELVIN_VIN_PROTECTED`와 `SW_U3` 사이의 전면 동박 이격은 **0.197 → 0.509 mm**다. PCIe·REFCLK·USB의 24개 넷·층 조합에서 접점 진입부와 비아 주위를 제외한 인접 접지면 중심선 공백은 모두 0 mm다. [전후 동박 확대](../review/a3-direct-monitor/input-kelvin-clearance.png) · [접지면 검사와 계측 범위](card-direct-monitor.md#입력-감지선과-고속-리턴-경로)
+
 Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·15의 각 분압기를 연속 와이어와 접점으로 다시 그려, 켈빈 입력에서 아래쪽 GND와 SENSE 분기까지 따라갈 수 있게 했다. 422개 넷의 연결은 모두 일치한다. BOM에는 U1 주문 품번과 R15의 연결 목적을 명시하고, 최신 KiCad 실장 좌표 269개를 대조했다. 8층 PCB에서 Gerber 15개와 PTH/NPTH 드릴을 다시 생성했고, 이전에 검증한 출력과 형상 및 X2 속성을 모두 대조했다. [최신 검사 요약 및 해시](data/a3-review-recheck.json) · [5장 상세 PDF와 240 dpi 페이지](#p2)
 
 ## P0

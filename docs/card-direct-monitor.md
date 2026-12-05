@@ -48,8 +48,14 @@ U43의 중앙 패드와 GND·DVCC 핀을 기존 접지 비아에 연결했다. T
 
 CORE와 SERDES는 R162·R163을 제거하고 R102–R103, R104–R105의 중간점을 각각 하면 0.125 mm로 연결했다. NT2·NT3에서 분압기 상단으로 가는 기존 Kelvin 경로와 하단의 접지 위치를 유지했다. 이 변경으로 앞뒷면을 잇던 미연결 네 곳이 줄었다.
 
-U20 타이밍과 접지에 새로 그린 19개 선분은 모두 0.125 mm다. 출발판과 비교해 추가 선분 76개 중 64개는 0.125 mm, 12개는 0.150 mm다. 선폭이 넓은 12개는 U43 국부 전원·접지 경로다. 시작점·끝점·층·선폭·드릴을 대조했을 때 PCIe 데이터·REFCLK·USB 데이터 배선과 비아 160개 항목이 출발판과 일치한다. 영역을 다시 채운 뒤 인접 접지면을 사용하는 6개 USB 넷·층 조합에서 접지 중심선 공백 증가가 0 mm였다. KiCad의 기판 두께 필드는 1.018799 mm이며 적층 표에서 동박과 유전체의 합은 1.0188 mm다. 양면 솔더마스크를 합한 모델은 1.0492 mm다. [적층 및 도금 후 접점 두께 요구](card-eight-layer-stack.md)
+U20 타이밍과 접지에 새로 그린 19개 선분은 모두 0.125 mm다. U43 전원·접지에는 0.150 mm 구간을 사용했다. KiCad의 기판 두께 필드는 1.018799 mm이며 적층 표에서 동박과 유전체의 합은 1.0188 mm다. 양면 솔더마스크를 합한 모델은 1.0492 mm다. [적층 및 도금 후 접점 두께 요구](card-eight-layer-stack.md)
+
+### 입력 감지선과 고속 리턴 경로
+
+NT8을 C11 쪽 1번 패드 중심 `(116.495, 80.225) mm`에 고정한 채 −45°에서 +45°로 돌렸다. 2번 패드는 약 0.707 mm 북쪽으로 이동했고, 기존 감지선의 첫 두 구간을 폭 0.125 mm의 45°와 수평 구간으로 이었다. 새 전면 동박에서 `KELVIN_VIN_PROTECTED`와 U3의 `SW_U3` 간 최소 가장자리 이격은 **0.197 → 0.509 mm**다. 보호 입력 픽업과 스위칭 루프의 거리를 늘린 수치이며, 실제 감시 입력의 리플은 벤치에서 관측해야 한다. [전후 동박 확대](../review/a3-direct-monitor/input-kelvin-clearance.png) · [TI TPS62825A PCB 배치 지침](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=22)
+
+KiCad에서 영역을 다시 채우고, F.Cu와 B.Cu의 PCIe 데이터 12개, REFCLK 6개, USB 6개 넷·층 조합을 각각 인접 In1/In6 GND에 투영했다. 신호 비아 중심 반경 0.55 mm와 Mini Card 접점 진입부 `Y ≥ 118.05 mm`를 제외한 중심선 공백은 모두 0 mm이며, 진입부를 포함한 수치도 JSON에 보관했다. 트랙·비아 160개 항목의 좌표·층·폭·드릴을 대조했다. In1/In6의 양의 접지 동박을 이전판과 비교한 대칭 차집합 면적은 두 층 모두 0 mm²였다. 제조사 적층과 비아 전환부 임피던스, 실물 파형 확인은 제작 검토 항목이다. [중심선·접지면 좌표 검사](data/card-direct-monitor.json) · [TI 고속 인터페이스 배치 지침 §2.4](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf#page=6)
 
 KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 4건**이다. U43.16–CORE, U43.15–SERDES 1.1 V, U20.9–보호 입력, U20.8–SERDES AUX가 남았다. 각 네트의 분압기는 서로 연결되어 있으며 감시기까지의 경로가 남아 있다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
 
-Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 301행과 실장 좌표 271행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)
+Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 301행과 실장 좌표 271행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. 같은 KiCad 기판에서 생성한 조립 STEP은 ZIP의 `Evidence/3D`에 있다. [전면 Gerber와 CAD 비교](../review/a3-direct-monitor/top-gerber-vs-cad.png) · [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [전면 3D](../review/a3-direct-monitor/assembly-top.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)
