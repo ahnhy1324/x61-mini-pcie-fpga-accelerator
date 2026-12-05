@@ -1,6 +1,6 @@
 # A3 하드웨어·PCB 검토 결과
 
-현행 배선은 **8층, 트랙 5,789개, 비아 647개**다. 검사에서 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [통합 검토](../review/routing.html#a3-review) · [Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [BOM·CPL 패키지](../review/a3-assembly-review.zip) · [현행 조립 STEP](../review/3d/card-assembly.step)
+제작 전 검토 중인 [A3 독립 감시 후속판](card-direct-monitor.md)은 8층이며 감시선 미연결 4건이 남아 있다. 아래 P0–P2 표는 출발점인 A3 기준판을 다룬다. 기준판은 **8층, 트랙 5,789개, 비아 647개**이며 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [BOM·CPL 패키지](../review/a3-assembly-review.zip) · [조립 STEP](../review/3d/card-assembly.step)
 
 | 요청 | 현행 판정과 증빙 |
 |---|---|
@@ -29,6 +29,8 @@
 후속판의 NT8을 C11 입력 접점을 중심으로 회전했다. `KELVIN_VIN_PROTECTED`와 `SW_U3` 사이의 전면 동박 이격은 **0.197 → 0.509 mm**다. PCIe·REFCLK·USB의 24개 넷·층 조합에서 접점 진입부와 비아 주위를 제외한 인접 접지면 중심선 공백은 모두 0 mm다. [전후 동박 확대](../review/a3-direct-monitor/input-kelvin-clearance.png) · [접지면 검사와 계측 범위](card-direct-monitor.md#입력-감지선과-고속-리턴-경로)
 
 후속판 `VIN_PROTECTED`의 In5 구간을 일정한 0.50 mm로 다시 그렸다. 기존 0.35 mm 목을 없애고 인접 동박과 드릴 이격 0.140/0.240 mm를 유지했다. 85°C 저항 모델의 U2.6–C11.1 강하는 20.307 → 20.139 mV다. [In5 전원선 확대](../review/a3-direct-monitor/input-feed-width.png) · [좌표와 전원 계산](card-direct-monitor.md#in5-보호-입력-전원선)
+
+후속판의 RX 1.1 V 감지 입력에서 중복되던 0.480 mm 구간을 없애고, U43.14·R164.2·R109.1을 0.125 mm의 단일 분기로 연결했다. 독립 거버 검사에서 하면의 RX 감지선은 10→9개이며 모두 0.125 mm다. 두 드릴 파일의 홀·슬롯과 외곽·솔더마스크·실크 형상을 이전판과 대조했다. [분기 전후 확대](../review/a3-direct-monitor/rx-sense-junction.png) · [배선과 제조 출력 검사](data/card-direct-monitor.json)
 
 Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·15의 각 분압기를 연속 와이어와 접점으로 다시 그려, 켈빈 입력에서 아래쪽 GND와 SENSE 분기까지 따라갈 수 있게 했다. 422개 넷의 연결은 모두 일치한다. BOM에는 U1 주문 품번과 R15의 연결 목적을 명시하고, 최신 KiCad 실장 좌표 269개를 대조했다. 8층 PCB에서 Gerber 15개와 PTH/NPTH 드릴을 다시 생성했고, 이전에 검증한 출력과 형상 및 X2 속성을 모두 대조했다. [최신 검사 요약 및 해시](data/a3-review-recheck.json) · [5장 상세 PDF와 240 dpi 페이지](#p2)
 

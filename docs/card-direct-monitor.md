@@ -62,6 +62,10 @@ KiCad에서 영역을 다시 채우고, F.Cu와 B.Cu의 PCIe 데이터 12개, RE
 
 85°C, 내층 최소 동박 24.9 µm, 비아 벽 16 µm의 저항 모델로 다시 계산했다. 동일 부하에서 U2.6에서 C11.1까지의 양전원 동박 강하는 **20.307 → 20.139 mV**, X61 슬롯 입력 조건의 C11 복귀 여유는 **+15.867 → +16.042 mV**다. 보호 입력의 전압은 실제 감시 IC까지 배선한 뒤 검증한다. [기판 해시·이격 좌표·전원 계산](data/card-direct-monitor.json)
 
+### RX 1.1 V 감지 분기
+
+U43.14, R164.2, R109.1을 잇는 하면 감지선이 한 구간에서 0.480 mm 겹쳤다. 분기를 `(122.45, 99.60) mm` 한 점에 모으고 0.125 mm 폭을 유지했다. 실제 중심선 합계는 6.989 → 6.823 mm로 줄었다. `KELVIN_TX_1V1`까지 최소 동박 이격은 0.135 → 0.138 mm, 드릴 가장자리 이격은 0.278 mm다. 세 패드의 연결과 양쪽 접지면 동박을 대조했다. [분기 전후 확대](../review/a3-direct-monitor/rx-sense-junction.png) · [좌표와 검증 결과](data/card-direct-monitor.json)
+
 KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 4건**이다. U43.16–CORE, U43.15–SERDES 1.1 V, U20.9–보호 입력, U20.8–SERDES AUX가 남았다. 각 네트의 분압기는 서로 연결되어 있으며 감시기까지의 경로가 남아 있다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
 
 U43의 RX를 14번에서 16번으로 옮기는 PCB 시험에서 RX를 연결하고 CORE와 SERDES의 랜드 바깥에 비아 후보를 확보했다. CORE 분압기 쪽에는 연결 가능한 비아 후보가 없었고, SERDES 양쪽 후보를 0.125 mm 신호선과 기존 홀 이격으로 연결할 층내 경로도 찾지 못했다. 시험에서 U20 근처로 옮긴 보호 입력과 SERDES AUX 분압기는 검출 입력 구간이 짧아졌지만, 두 분압기의 Kelvin 픽업 인입을 완성하지 못했다. 현행판은 기존 핀 할당과 분압기 배치를 사용한다.
@@ -73,3 +77,5 @@ Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외�
 시험 회로도에서 U43.14를 SERDES, U43.15를 CORE, U43.16을 RX에 할당했다. R104.2·R105.1에서 U43.14까지 0.125 mm 폭을 사용했으며, In4에서 21.15 mm, In5에서 24.69 mm를 지나고 새 관통 비아 세 개를 사용했다. KiCad와 넷리스트에서 SERDES 세 접점의 연결을 확인했다. ERC·DRC 형상 위반·회로도 대조는 각 0건이며 시험본의 미연결은 CORE 1.1 V, SERDES 2.5 V, 보호 입력의 세 곳이다. [시험본 Sheet 15](../review/a3-direct-monitor/Sheet15-serdes-routing-trial.pdf) · [KiCad와 검사 원본](../review/a3-direct-monitor/A3-SERDES-routing-trial-REVIEW-ONLY.zip)
 
 이 경로의 채택을 보류했다. 재채움 후 In4의 IO_1V8 동박은 592.879 → 573.911 mm²로 줄었다. 85°C·100 mA 정적 모델에서 C8.1 대비 가장 먼 FPGA IO 볼의 최대 강하는 5.372 → 5.404 mV였다. In5 감시선의 인접 접지면 중심선 공백은 비아 진입부를 제외하고 2.526 mm이며, 기존 TX 감시선에도 0.157 mm의 공백이 새로 생겼다. PCIe·REFCLK·USB의 160개 배선 및 비아 형상은 일치했다. 24개 넷·층 조합에서 접지 투영 중심선 공백 증가는 0 mm이고, HOST_TX_N의 인접 접지 검토 창에서 공백 면적은 0.078 mm² 늘었다. 다음 배치 검토에서는 U43 근처에 분압 중간점을 확보해 IO 전원면을 가로지르는 길이를 줄인다. [경로와 손실 동박 확대](../review/a3-direct-monitor/serdes-routing-trial.png) · [전원면·접지·독립 CAM 검사](data/card-serdes-routing-trial.json)
+
+SERDES 2.5 V 분압기 자리를 임시로 비우고 U43.13 가까이 R104·R105를 배치한 기하 검토에서 0.125 mm 감지선의 예상 길이는 2.136 mm였다. 이 배치에는 TX 입력 재할당과 SERDES 2.5 V 재배치가 필요하다. 서쪽 기존 Kelvin 비아에서 동쪽으로 가는 별도 신호층 통로는 검사 범위에서 찾지 못했다. 감시 IC를 서쪽에 추가하는 방안은 C94·C97·C98 등 USB 전원 부품과 비아 간섭이 있었다. 단일 채널 TPS3899DL01DSER도 검토했다. 조정형의 하강 문턱 공차 ±2.5%와 최대 히스테리시스 8%를 적용했다. 실제 하강 문턱 하한을 1.045 V로 맞추면, 분압기와 PCB 오차를 빼도 최악 복귀 문턱은 `1.045 × 1.025 × 1.08 / 0.975 ≈ 1.187 V`로 현행 SERDES 전원 상한 1.155 V를 넘는다. [TI TPS3899 §5.5](https://www.ti.com/lit/ds/symlink/tps3899.pdf#page=7) · [Lattice ECP5/ECP5-5G 전원 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
