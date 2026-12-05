@@ -34,7 +34,7 @@ LED에는 제조사 권장 치수의 local footprint `x61:LED_Kingbright_APT1608
 | TP4 | PG_IO | IO buck의 raw PG 관찰 |
 | TP5 | ALL_RAILS_OK | 입력·일곱 FPGA 측정점 최종 확인 |
 | TP35 / TP36 / TP37 / TP38 | INPUT_OK / IO_OK / CORE_GROUP_OK / AUX_GROUP_OK | 어느 단계에서 기동·복귀가 막혔는지 확인 |
-| TP6 | INPUT_FAULT_N | main 입력 제한기 고장 신호, low active |
+| TP6 | INPUT_FAULT_N | 입력 제한기 고장을 LOW로 표시. SELECTED_3V3의 10 kΩ 풀업으로 IO_1V8이 꺼진 상태에서도 선택 입력이 유효하면 측정 가능 |
 | TP1 / TP2 / TP3 | PROGRAM_N / INIT_N / DONE | 구성 리셋 및 상태; TP1은 아래의 0.5mm 미세 프로브 대상 |
 | TP12–19 | USB VBUS·AUX·CC·PWREN·ARM·SELECT·OE | 상세 핀 대응은 USB 문서 참조; TP14는 아래의 0.5mm 미세 프로브 대상 |
 | TP30–34 | USB main 허용·fault·3.3V·선택 입력·슬롯 선택 | source 회로 측정 |

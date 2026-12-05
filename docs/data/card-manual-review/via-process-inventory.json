@@ -1,17 +1,18 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+  "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
   "method": "Actual drilled hole-to-SMT outer land intersections, and mask/paste membership.",
   "counts": {
     "via_sizes": {
-      "0.35/0.15": 129,
+      "0.35/0.15": 130,
       "0.40/0.20": 515
     },
-    "smd_land_hole_overlap": 198,
+    "smd_land_hole_overlap": 197,
     "unique_vias": 167,
     "unique_0p15_vias": 41,
-    "paste_land_overlaps": 177,
-    "different_net_overlap": 0
+    "paste_land_overlaps": 176,
+    "different_net_overlap": 0,
+    "total_vias": 645
   },
   "smd_land_overlaps": [
     {
@@ -2294,23 +2295,6 @@
     },
     {
       "layer": "F.Cu",
-      "ref": "R15",
-      "pin": "2",
-      "net": "INPUT_FAULT_N",
-      "pad_net": "INPUT_FAULT_N",
-      "xy_mm": [
-        125.65,
-        111.7
-      ],
-      "via_uuid": "d6f120b2-7644-4708-9de2-583793b8acd7",
-      "drill_mm": 0.15,
-      "pad_mm": 0.35,
-      "drill_land_overlap_mm2": 0.0176697,
-      "mask_on_layer": true,
-      "paste_on_layer": true
-    },
-    {
-      "layer": "F.Cu",
       "ref": "R40",
       "pin": "2",
       "net": "USB_VBUS_DET",
@@ -3381,7 +3365,7 @@
       "paste_on_layer": true
     }
   ],
-  "geometry_verified_against_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+  "geometry_verified_against_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
   "removed_pad_overlap_proof": "docs/data/card-manual-review/unused-drills-20261205.json",
   "removed_overlap_vias": [
     "90f4d1c9-2c5d-41ad-a79c-8f2e9e26cbce",
@@ -3389,5 +3373,5 @@
     "bcad21ab-30a2-4bc2-b769-62a909d92e81",
     "ec9a0d37-ac20-4173-b8b7-af11082a1343"
   ],
-  "previous_source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730"
+  "previous_source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8"
 }

@@ -1,20 +1,20 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+  "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
   "p0": {
-    "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+    "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
     "policy": "unmirrored common absolute X, Y in KiCad coordinates; Gerber Y inverted",
     "layers": {
       "F_Cu": {
-        "sha256": "d79df8da49383a5c7b6845efe33476e4d0e53f94ee6a14bef7c160770324452d",
-        "objects": 2386,
+        "sha256": "0075713373c9824701639bb7389120962a4a8cf869c93a0a8cda0bc28f91744a",
+        "objects": 2392,
         "coord_format": [
           4,
           6
         ]
       },
       "F_Mask": {
-        "sha256": "8c9d064ae45b6a4ee32f252440f3dd708600e6486baedc29bd0e65a48bca5cd8",
+        "sha256": "84198e73ee4a964184d9ce59bed59a0acb88f9fe172532fd640c1c5b592188b0",
         "objects": 629,
         "coord_format": [
           4,
@@ -22,7 +22,7 @@
         ]
       },
       "F_Silkscreen": {
-        "sha256": "a2cc22aa039bfa9058150b7188ed49baf954c35dc8e78c845a42658bd3cb4aa9",
+        "sha256": "6aee86b32d430578d40fa9999f22d4a36db54d56aa6921b973a23674efadcb10",
         "objects": 1612,
         "coord_format": [
           4,
@@ -30,7 +30,7 @@
         ]
       },
       "Edge_Cuts": {
-        "sha256": "ed7f8d10d0fd052e83e824c4ee0ef54e7e6350336b64be7ac4681f9198403166",
+        "sha256": "d28503fede948fc8d4b5836b6fbdecd94d24132dd8a061ba13cc5709a4d5bccd",
         "objects": 20,
         "coord_format": [
           4,
@@ -3919,9 +3919,9 @@
       "unchanged_zone_polygons": true
     },
     "static_rails": {
-      "pcb_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+      "pcb_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
       "model_shas": {
-        "GND": "cfef63349079d56d6a8fe3bc766d7bc1263cfa4e8f32ee3599c1231d021dc0a3",
+        "GND": "3103401e6cd03f8192e93dfc25a2d44faeb2e8511fe2d712d38190f8f657ee29",
         "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
         "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
         "CORE_1V1": "9848cbc25b2b573e478284312cf681db03671f0947f3216e5914f6c7346c7160",
@@ -3929,7 +3929,7 @@
         "SERDES_1V1": "4ee66a97fc5a55301cab5b90d56593986ca4746ce97dfedfa8b21692941c8428"
       },
       "model_boards": {
-        "GND": "feece28d67ff3d613da0171438c6389452e3dd8ec3b0c0957c387c592a715ffd",
+        "GND": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
         "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
         "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
         "CORE_1V1": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
@@ -3941,40 +3941,40 @@
           "31.25": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.271961682743712,
-                "minimum_slow_falling_margin_mV": 3.5295181622855916,
+                "worst_load_release_margin_mV": 4.271991128436431,
+                "minimum_slow_falling_margin_mV": 3.529543939684192,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 5.088297888984926,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5362275584410248,
-                "minimum_slow_falling_margin_mV": 4.6091230032038855,
-                "high_voltage_margin_mV": 3.5667312011029986,
+                "worst_load_release_margin_mV": 3.5361799354756425,
+                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "high_voltage_margin_mV": 3.5667321421075022,
                 "local_supply_drop_mV": 6.137474029954946,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 2.185194279802035,
-                "minimum_slow_falling_margin_mV": 4.27454976534752,
+                "worst_load_release_margin_mV": 2.1852191533645517,
+                "minimum_slow_falling_margin_mV": 4.274580082529108,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 1.456320516125916,
                 "upstream_supply_drop_mV": 2.5785128588093515,
                 "bead_mV": 3.125
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.484668003199614,
-                "minimum_slow_falling_margin_mV": 4.025708246186124,
+                "worst_load_release_margin_mV": 1.4846175700012632,
+                "minimum_slow_falling_margin_mV": 4.025800686909926,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
                 "upstream_supply_drop_mV": 6.09181080018334,
                 "bead_mV": 0.9375
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 1.2114401245334228,
-                "minimum_slow_falling_margin_mV": 3.543117754542793,
+                "worst_load_release_margin_mV": 1.2114278027270582,
+                "minimum_slow_falling_margin_mV": 3.5431816528949795,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
                 "upstream_supply_drop_mV": 5.924846790307714,
@@ -4007,40 +4007,40 @@
           "35.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.271961682743712,
-                "minimum_slow_falling_margin_mV": 3.5295181622855916,
+                "worst_load_release_margin_mV": 4.271991128436431,
+                "minimum_slow_falling_margin_mV": 3.529543939684192,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 5.088297888984926,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5362275584410248,
-                "minimum_slow_falling_margin_mV": 4.6091230032038855,
-                "high_voltage_margin_mV": 3.5667312011029986,
+                "worst_load_release_margin_mV": 3.5361799354756425,
+                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "high_voltage_margin_mV": 3.5667321421075022,
                 "local_supply_drop_mV": 6.137474029954946,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 1.810194279802035,
-                "minimum_slow_falling_margin_mV": 4.27454976534752,
+                "worst_load_release_margin_mV": 1.8102191533645517,
+                "minimum_slow_falling_margin_mV": 4.274580082529108,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 1.456320516125916,
                 "upstream_supply_drop_mV": 2.5785128588093515,
                 "bead_mV": 3.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.3721680031996142,
-                "minimum_slow_falling_margin_mV": 4.025708246186124,
+                "worst_load_release_margin_mV": 1.3721175700012633,
+                "minimum_slow_falling_margin_mV": 4.025800686909926,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
                 "upstream_supply_drop_mV": 6.09181080018334,
                 "bead_mV": 1.05
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 0.9864401245334227,
-                "minimum_slow_falling_margin_mV": 3.543117754542793,
+                "worst_load_release_margin_mV": 0.9864278027270581,
+                "minimum_slow_falling_margin_mV": 3.5431816528949795,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
                 "upstream_supply_drop_mV": 5.924846790307714,
@@ -4073,40 +4073,40 @@
           "45.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.271961682743712,
-                "minimum_slow_falling_margin_mV": 3.5295181622855916,
+                "worst_load_release_margin_mV": 4.271991128436431,
+                "minimum_slow_falling_margin_mV": 3.529543939684192,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 5.088297888984926,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5362275584410248,
-                "minimum_slow_falling_margin_mV": 4.6091230032038855,
-                "high_voltage_margin_mV": 3.5667312011029986,
+                "worst_load_release_margin_mV": 3.5361799354756425,
+                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "high_voltage_margin_mV": 3.5667321421075022,
                 "local_supply_drop_mV": 6.137474029954946,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 0.810194279802035,
-                "minimum_slow_falling_margin_mV": 4.27454976534752,
+                "worst_load_release_margin_mV": 0.8102191533645519,
+                "minimum_slow_falling_margin_mV": 4.274580082529108,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 1.456320516125916,
                 "upstream_supply_drop_mV": 2.5785128588093515,
                 "bead_mV": 4.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.072168003199614,
-                "minimum_slow_falling_margin_mV": 4.025708246186124,
+                "worst_load_release_margin_mV": 1.072117570001263,
+                "minimum_slow_falling_margin_mV": 4.025800686909926,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
                 "upstream_supply_drop_mV": 6.09181080018334,
                 "bead_mV": 1.3499999999999999
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 0.386440124533423,
-                "minimum_slow_falling_margin_mV": 3.543117754542793,
+                "worst_load_release_margin_mV": 0.38642780272705846,
+                "minimum_slow_falling_margin_mV": 3.5431816528949795,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
                 "upstream_supply_drop_mV": 5.924846790307714,
@@ -4139,40 +4139,40 @@
           "55.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.271961682743712,
-                "minimum_slow_falling_margin_mV": 3.5295181622855916,
+                "worst_load_release_margin_mV": 4.271991128436431,
+                "minimum_slow_falling_margin_mV": 3.529543939684192,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 5.088297888984926,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5362275584410248,
-                "minimum_slow_falling_margin_mV": 4.6091230032038855,
-                "high_voltage_margin_mV": 3.5667312011029986,
+                "worst_load_release_margin_mV": 3.5361799354756425,
+                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "high_voltage_margin_mV": 3.5667321421075022,
                 "local_supply_drop_mV": 6.137474029954946,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": -0.18980572019796504,
-                "minimum_slow_falling_margin_mV": 4.27454976534752,
+                "worst_load_release_margin_mV": -0.18978084663544814,
+                "minimum_slow_falling_margin_mV": 4.274580082529108,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 1.456320516125916,
                 "upstream_supply_drop_mV": 2.5785128588093515,
                 "bead_mV": 5.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 0.772168003199614,
-                "minimum_slow_falling_margin_mV": 4.025708246186124,
+                "worst_load_release_margin_mV": 0.7721175700012631,
+                "minimum_slow_falling_margin_mV": 4.025800686909926,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
                 "upstream_supply_drop_mV": 6.09181080018334,
                 "bead_mV": 1.65
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": -0.21355987546657706,
-                "minimum_slow_falling_margin_mV": 3.543117754542793,
+                "worst_load_release_margin_mV": -0.21357219727294163,
+                "minimum_slow_falling_margin_mV": 3.5431816528949795,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
                 "upstream_supply_drop_mV": 5.924846790307714,
@@ -4216,19 +4216,20 @@
       "drc": {
         "$schema": "https://schemas.kicad.org/drc.v1.json",
         "coordinate_units": "mm",
-        "date": "2026-12-05T23:22:45+0900",
+        "date": "2026-12-05T23:46:07+0900",
         "kicad_version": "9.0.7",
         "schematic_parity": [],
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
         "unconnected_items": [],
         "violations": []
       },
-      "netlist_xml_sha256": "f9715fc3f32c24ae2606783f801bef5831e14e8b1cdf9e9727eafa7cd89aeed7",
+      "netlist_xml_sha256": "d891fbd9a6a556a9fabf612b0c2f44087a22dc4165a23dff6be76083c5f1cfd0",
       "configuration_sch_sha256": "8a9e88eff32707d021198cc90b2de31e06924251980a33a4901f32b6df0adff6",
-      "usb_port_sch_sha256": "5135b6afedb11a6b53775cdd08a5f3c14874cee579c941bfcd9e702227d42835"
+      "usb_port_sch_sha256": "5135b6afedb11a6b53775cdd08a5f3c14874cee579c941bfcd9e702227d42835",
+      "power_sch_sha256": "27721690b1a31cae19d2d47422292da36652ff86554de8f323de2da5af3abb74"
     },
     "remaining_inner_supply_necks": {
-      "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+      "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
       "baseline": "Continuous smaller-width segments between two wider arms, excluding endpoints at same-net pad/via lands and branching endpoints. The hypothetical trial uses the narrower of the two adjoining widths along the original centerline.",
       "limits": "Analysis of saved copper and drills. Reserve is 0.010 mm over the geometrical clearance thresholds. Current, temperature and manufacturability require separate validation.",
       "whole_pcb_width_transition_counts": {
@@ -9838,7 +9839,7 @@
       ]
     },
     "input_geometry": {
-      "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+      "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
       "x61_model": {
         "active_source_pins": [
           "2",
@@ -9876,21 +9877,21 @@
           "recommended_operating_ceiling_sensitivity": {
             "currents_A": [
               0.17670390496885033,
-              0.10239586325339817,
+              0.1023958632533982,
               0.16186926995014672,
               0.0132654106641417
             ],
-            "total_A": 0.4542344488365369,
+            "total_A": 0.45423444883653696,
             "VIN_V": {
               "U3.6": 2.8267626574978784,
-              "U4.6": 2.827262653019261,
+              "U4.6": 2.8272626530192606,
               "U5.6": 2.826354873540253,
               "C11.1": 2.8269007985834813
             },
             "hold_margin_mV": 74.49318244621006,
             "loaded_recovery_margin_mV": 6.39019643414913,
             "U5_steady_dropout_headroom_mV": 188.797857555441,
-            "input_allocation_remaining_A": 0.24576555116346305,
+            "input_allocation_remaining_A": 0.245765551163463,
             "solver_residual_V": 8.43769498715119e-15,
             "iterations": 10,
             "output_rail_DC_V": {
@@ -9917,8 +9918,8 @@
         "relative_C11_U5_GND_other_V": 0.005,
         "sense_wire_allocation_V": 1e-05
       },
-      "source_model_sha256": "50c7718299b594ee083425f0d78a9c3caf31274a67726ac6c2acfba722cadedc",
-      "scope": "Static three-contact supply corner. Hot plug, thermal overcurrent and X61 host supply switch remain unverified."
+      "source_model_sha256": "f28013307abf333761c3722f7300d5f585a822ffa5b66be10c92de7edbd49506",
+      "scope": "Static three-contact supply corner with input geometry. Excludes 0.33 mA pull-up when U2 FAULT is asserted and does not qualify cold boot."
     },
     "continued_width_cleanup": {
       "prior_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
@@ -10124,7 +10125,8 @@
           "type": "copper_edge_clearance"
         }
       ]
-    }
+    },
+    "sheet11_usb_nets_unchanged": true
   },
   "p1": {
     "mechanical": {
@@ -10315,12 +10317,13 @@
       ],
       "limits": "Bounding geometry screen. Actual connector / standoff / screw head in X61 not measured.",
       "silk_only_source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
-      "last_verified_placement_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8"
+      "last_verified_placement_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "last_relocated_resistor": "R15 F(128.1,114.1), 6.3 mm class edge setback; R5/R3/R26 unchanged."
     },
     "assembly": {
-      "source_pcb_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+      "source_pcb_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
       "bom_sha256": "d0646909785901392a2b1bfcba51e607c0ba3e2e08c7b4250b3344e0585008cd",
-      "cpl_sha256": "e1da2f8b6df186211bb93f31968255d8773783a6f8b98620a00c42eef21a3821",
+      "cpl_sha256": "0a48ea597ec47093c5fc9a4c8b538efbcf58346180fa049f7847a9b88a08ee67",
       "cpl": "review/fabrication/card-review-cpl.csv",
       "coordinate_system": "KiCad POS CSV mm, absolute X right and Y up on each unmirrored side. Machine origin, orientation and stencil are setup-dependent.",
       "smt": 269,
@@ -10411,6 +10414,234 @@
         "VCCD": "C96"
       },
       "decision": "Keep installed network matching manufacturer figure. Qualify ripple and USB high-speed enumeration with the card offboard."
+    },
+    "input_fault_pullup": {
+      "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "previous_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+      "pcb_delta": {
+        "center_mm": [
+          128.1,
+          114.1
+        ],
+        "angle_deg": 180,
+        "selected_pad_mm": [
+          128.61,
+          114.1
+        ],
+        "fault_pad_mm": [
+          127.59,
+          114.1
+        ],
+        "routes": {
+          "center": [
+            128.1,
+            114.1
+          ],
+          "angle": 180,
+          "power": [
+            [
+              "F.Cu",
+              [
+                [
+                  128.61,
+                  114.1
+                ],
+                [
+                  128.61,
+                  113.97
+                ],
+                [
+                  129.355,
+                  113.225
+                ],
+                [
+                  129.355,
+                  109.6175
+                ],
+                [
+                  128.9875,
+                  109.25
+                ]
+              ]
+            ]
+          ],
+          "fault": [
+            [
+              "F.Cu",
+              [
+                [
+                  127.59,
+                  114.1
+                ],
+                [
+                  127.45,
+                  113.96
+                ],
+                [
+                  127.45,
+                  109.4
+                ]
+              ]
+            ],
+            [
+              "In2.Cu",
+              [
+                [
+                  127.45,
+                  109.4
+                ],
+                [
+                  127.45,
+                  109.9
+                ],
+                [
+                  125.65,
+                  111.7
+                ]
+              ]
+            ]
+          ]
+        },
+        "added_vias": [
+          {
+            "uuid": "ea77df29-93d9-4bae-8a64-6e00df94baf0",
+            "net": "INPUT_FAULT_N",
+            "xy_mm": [
+              127.45,
+              109.4
+            ],
+            "drill_mm": 0.15,
+            "land_mm": 0.35
+          }
+        ],
+        "removed_old_io_segment": "db4c2586-28a2-4313-9f43-4cef691c6550",
+        "affected_footprint": "R15",
+        "zones": [
+          {
+            "layer": "In1.Cu",
+            "zone": "e29b4113-9358-416f-8d79-e554ca2d3662",
+            "loss_mm2": 0.4455131555511089,
+            "gain_mm2": 1.7567613172660666e-08,
+            "outside_local_via_windows_mm2": 1.7619225686179077e-08
+          },
+          {
+            "layer": "In3.Cu",
+            "zone": "977a728b-8484-4998-835f-f6b49d67d193",
+            "loss_mm2": 2.5702000246575606e-08,
+            "gain_mm2": 0.0,
+            "outside_local_via_windows_mm2": 2.5702000246578994e-08
+          },
+          {
+            "layer": "In4.Cu",
+            "zone": "eb83c717-1671-4883-af31-24e4a415438c",
+            "loss_mm2": 0.31734084792887574,
+            "gain_mm2": 4.111875992418927e-09,
+            "outside_local_via_windows_mm2": 4.4439252034363736e-08
+          },
+          {
+            "layer": "In6.Cu",
+            "zone": "d2df4306-743d-4c39-9082-5f615e92f4f7",
+            "loss_mm2": 0.44551317048899663,
+            "gain_mm2": 1.1813000169854856e-08,
+            "outside_local_via_windows_mm2": 1.9228999960894944e-08
+          }
+        ]
+      },
+      "netlist_nodes": {
+        "SELECTED_3V3": [
+          [
+            "C136",
+            "1",
+            null
+          ],
+          [
+            "C19",
+            "1",
+            null
+          ],
+          [
+            "R136",
+            "1",
+            null
+          ],
+          [
+            "R15",
+            "1",
+            null
+          ],
+          [
+            "R31",
+            "1",
+            null
+          ],
+          [
+            "TP33",
+            "1",
+            "1"
+          ],
+          [
+            "U2",
+            "1",
+            "IN"
+          ],
+          [
+            "U2",
+            "3",
+            "EN"
+          ],
+          [
+            "U33",
+            "2",
+            "VOUT"
+          ],
+          [
+            "U33",
+            "7",
+            "VOUT_PARALLEL"
+          ]
+        ],
+        "IO_1V8": {
+          "R15.1_removed": true,
+          "other_nodes_unchanged": 87
+        },
+        "INPUT_FAULT_N": [
+          [
+            "R15",
+            "2",
+            null
+          ],
+          [
+            "TP6",
+            "1",
+            "1"
+          ],
+          [
+            "U2",
+            "4",
+            "FAULT_N"
+          ]
+        ]
+      },
+      "netlist_sha256": "d891fbd9a6a556a9fabf612b0c2f44087a22dc4165a23dff6be76083c5f1cfd0",
+      "only_net_membership_change": "R15.1 IO_1V8 to SELECTED_3V3",
+      "fault_pullup_nominal_mA": 0.33,
+      "fault_pin_sink_datasheet_test_mA": 1.0,
+      "fault_pin_vol_max_V_at_test": 0.18,
+      "removed_via_in_pad_overlap": [
+        "d6f120b2-7644-4708-9de2-583793b8acd7",
+        "F.Cu",
+        "R15",
+        "2"
+      ],
+      "unchanged_cam_bodies": [
+        "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+        "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+        "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+        "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+        "REVIEW_ONLY_x61_accel-NPTH.drl"
+      ],
+      "erc": 0,
+      "drill_count": 651
     }
   },
   "p2": {

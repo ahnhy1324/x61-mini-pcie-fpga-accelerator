@@ -1,5 +1,5 @@
 {
-  "source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
+  "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
   "conditions": {
     "temperature_C": 85,
     "inner_Cu_um": 24.9,
@@ -17,7 +17,7 @@
     "sense_wire_allocation_V": 1e-05
   },
   "model": "Actual A3 input geometry. Three WWAN contacts and standard five-contact case, 50 mOhm per energized contact. CORE and IO regulator DC ceilings include the installed trim part tolerance, TCR and solder heat. Other provenance remains in the input solve.",
-  "source_model_sha256": "50c7718299b594ee083425f0d78a9c3caf31274a67726ac6c2acfba722cadedc",
+  "source_model_sha256": "f28013307abf333761c3722f7300d5f585a822ffa5b66be10c92de7edbd49506",
   "cases": {
     "mini_card_five": {
       "active_source_pins": [
@@ -120,21 +120,21 @@
         "recommended_operating_ceiling_sensitivity": {
           "currents_A": [
             0.17670390496885033,
-            0.10239586325339817,
+            0.1023958632533982,
             0.16186926995014672,
             0.0132654106641417
           ],
-          "total_A": 0.4542344488365369,
+          "total_A": 0.45423444883653696,
           "VIN_V": {
             "U3.6": 2.8267626574978784,
-            "U4.6": 2.827262653019261,
+            "U4.6": 2.8272626530192606,
             "U5.6": 2.826354873540253,
             "C11.1": 2.8269007985834813
           },
           "hold_margin_mV": 74.49318244621006,
           "loaded_recovery_margin_mV": 6.39019643414913,
           "U5_steady_dropout_headroom_mV": 188.797857555441,
-          "input_allocation_remaining_A": 0.24576555116346305,
+          "input_allocation_remaining_A": 0.245765551163463,
           "solver_residual_V": 8.43769498715119e-15,
           "iterations": 10,
           "output_rail_DC_V": {
