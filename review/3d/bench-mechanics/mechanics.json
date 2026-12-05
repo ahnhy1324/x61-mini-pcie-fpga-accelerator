@@ -16,7 +16,27 @@
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "57490802a70ce50ab4c00e7dfa4f31b554c997e67d47b13a1f47e59efbeec424",
-      "step_sha256": "94545b76f2fde6b0b141167722c7fa408439307756ac9fc491c82563a44a3256"
+      "step_sha256": "94545b76f2fde6b0b141167722c7fa408439307756ac9fc491c82563a44a3256",
+      "geometry_equivalence_check": {
+        "verified_pcb_sha256": "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
+        "reexport_step_sha256": "5f159df8831107590940bd86675be2e8a4967346cee4b6bba892d4f1fb4f65b8",
+        "compared_step_entity_count": 310864,
+        "difference_types": {
+          "MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION": 28,
+          "STYLED_ITEM": 3968,
+          "PRESENTATION_STYLE_ASSIGNMENT": 3610,
+          "COLOUR_RGB": 26,
+          "CURVE_STYLE": 6,
+          "DRAUGHTING_PRE_DEFINED_CURVE_FONT": 6,
+          "SURFACE_STYLE_USAGE": 3608,
+          "SURFACE_SIDE_STYLE": 3608,
+          "SURFACE_STYLE_FILL_AREA": 3608,
+          "FILL_AREA_STYLE": 3608,
+          "FILL_AREA_STYLE_COLOUR": 3966,
+          "DRAUGHTING_PRE_DEFINED_COLOUR": 4
+        },
+        "scope": "Fixture carrier STEP re-export excludes track copper. Exactly equal numbered STEP geometry and placement entities; presentation entities may differ. Fixture archives retain their original input provenance."
+      }
     },
     "card": {
       "pcb": "hardware/x61_accel/x61_accel.kicad_pcb",

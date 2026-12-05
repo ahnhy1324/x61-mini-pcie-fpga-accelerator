@@ -27,15 +27,15 @@ Independent filled-copper checks find a single connected region in each GND plan
 
 ## Power and current measurement
 
-Power tracks widen from0.5mm connector escapes to2.5mm in open areas. Low-speed control and Kelvin branches use0.2mm. R7–R11 are10mΩ1%1W **Vishay WSLP1206R0100FEA**, with the exact recommended land for the6–50mΩ range: pads1.65×1.93mm, inner gap1.80mm. [Vishay30122,pages1–2](https://www.vishay.com/docs/30122/wslp.pdf) specifies the value, package, rating and sensing geometry. All ten sense branches end separately at their shunt pad; a geometric check rejects shared load copper outside that pad. Current is differential TP voltage divided by0.01Ω, or10mV/A. These passive shunts do not limit current.
+Power tracks range from 0.5 mm at constrained connector escapes to 2.5 mm in open areas. The current PCB widens 24 isolated necks on 44 track segments, totaling 27.507 mm. The CEM 3.3 V estimate decreased from 95.97 to 93.39 mV. [Copper comparison](../review/routing.html#width-continuity). Low-speed control and Kelvin branches use0.2mm. R7–R11 are10mΩ1%1W **Vishay WSLP1206R0100FEA**, with the exact recommended land for the6–50mΩ range: pads1.65×1.93mm, inner gap1.80mm. [Vishay30122,pages1–2](https://www.vishay.com/docs/30122/wslp.pdf) specifies the value, package, rating and sensing geometry. All ten sense branches end separately at their shunt pad; a geometric check rejects shared load copper outside that pad. Current is differential TP voltage divided by0.01Ω, or10mV/A. These passive shunts do not limit current.
 
 | Rail | Retained current profile | Estimated maximum PCB drop including return |
 |---|---|---|
-| Mini3.3V | 1.0A | 88.94mV |
-| Mini1.5V | 0.375A | 40.30mV |
-| CEM3.3V | 1.0A | 95.97mV |
-| CEM12V | 0.5A | 29.35mV |
-| CEM3.3Vaux | 0.075A | 12.79mV |
+| Mini3.3V | 1.0A | 88.48mV |
+| Mini1.5V | 0.375A | 39.87mV |
+| CEM3.3V | 1.0A | 93.39mV |
+| CEM12V | 0.5A | 29.22mV |
+| CEM3.3Vaux | 0.075A | 12.71mV |
 
 The conservative calculation assigns full rail current to the most resistive socket pin, uses60°C copper,30µm outer copper and a5% trace-width reduction,20µm via plating, shunt1%+75ppm/K, and a return-plane mesh on actual GND copper plus its contact pads. Two meshes0.25/0.20mm differ by less than20%; the larger plane resistance is multiplied by1.5. Each plane uses a conservative13µm copper thickness. Aggregate return current is1.375A for Mini and1.575A for CEM. Both3.3V profiles meet the100mV PCB allocation. This estimate excludes connector/contact resistance, PSU cable drop and transient response.
 
@@ -45,4 +45,4 @@ Set regulated3.3V inputs at the board's JP1/JP2 terminals to3.35V±1%, keeping z
 
 Use KiCad9's bundled Python. Install the local dependencies with `python -m pip install --target build/routing-deps -r hardware/pcie_interface_bench/routing-requirements.txt`. `scripts/route_interface_bench.py` regenerates hash-protected routing; `scripts/check_interface_bench.py` independently checks pad contracts, graphs, Kelvin geometry, return copper, power bounds and actual KiCad DRC. `route_interface_bench.py --verify-impedance` replays only the two public manufacturer calculations. The obsolete B0 bootstrap refuses B1. A schematic redraw retains routed copper; run the route helper only after reviewing its changes.
 
-Front/back copper SVG previews were exported by KiCad and visually inspected. Whole-board fabrication exports and combined 3D review must be refreshed from this PCB hash. Remaining physical work is final supplier stackup/impedance approval, connector/FFC launch qualification, actual power/thermal/inrush measurement, and the separately documented baseplate/host/card fit check. No FPGA software is included.
+The current front/back copper previews, Gerber, drill and PCB assembly STEP share the original board hash in the [CAM report](../review/data/fabrication.json). Remaining physical work is final supplier stackup/impedance approval, connector/FFC launch qualification, actual power/thermal/inrush measurement, and the separately documented baseplate/host/card fit check. No FPGA software is included.

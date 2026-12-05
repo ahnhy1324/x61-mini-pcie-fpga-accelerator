@@ -1,0 +1,132 @@
+{
+  "before": {
+    "source_sha256": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+    "model_hashes": {
+      "GND": "3039546215344546bee692780f6e73a85aecd86eb90a101c131453b0c00a1e85",
+      "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+      "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+      "CORE_1V1": "bbfc36cd8b76c3df1e8a3d39d867827be8c004d53e36360162f4a9df302f6520",
+      "IO_1V8": "dae7867fdbc96685a2998512266e41fef614e85b4658c6cd46bf3737cae7c4f1",
+      "SERDES_1V1": "2bc0137c0f91d807540fc47a921f3dd9a16afc8155ed875f333c6a1b73105787"
+    },
+    "model_boards": {
+      "GND": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+      "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+      "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+      "CORE_1V1": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+      "IO_1V8": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+      "SERDES_1V1": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280"
+    },
+    "results": {
+      "CORE_1V1": {
+        "worst_load_release_margin_mV": 1.239700717884345,
+        "minimum_slow_falling_margin_mV": 3.351943850520305,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 5.521412208195345,
+        "upstream_supply_drop_mV": 0.0,
+        "bead_mV": 0.0
+      },
+      "IO_1V8": {
+        "worst_load_release_margin_mV": -0.4856415164137545,
+        "minimum_slow_falling_margin_mV": 2.520563926965009,
+        "high_voltage_margin_mV": 10.469751274346653,
+        "local_supply_drop_mV": 6.6875781115897714,
+        "upstream_supply_drop_mV": 0.0,
+        "bead_mV": 0.0
+      },
+      "SERDES_1V1": {
+        "worst_load_release_margin_mV": -0.3878150220675648,
+        "minimum_slow_falling_margin_mV": 4.604736335814687,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 1.4753935651305206,
+        "upstream_supply_drop_mV": 2.5336876686657765,
+        "bead_mV": 3.125
+      },
+      "RX_1V1": {
+        "worst_load_release_margin_mV": -1.2878882206273743,
+        "minimum_slow_falling_margin_mV": 4.358928700618927,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 0.7799666910267289,
+        "upstream_supply_drop_mV": 6.254360194717069,
+        "bead_mV": 0.9375
+      },
+      "TX_1V1": {
+        "worst_load_release_margin_mV": -1.5564652200970475,
+        "minimum_slow_falling_margin_mV": 3.8765944691697403,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 0.2798628118363431,
+        "upstream_supply_drop_mV": 6.0824122641564635,
+        "bead_mV": 1.875
+      }
+    }
+  },
+  "after": {
+    "source_sha256": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+    "model_hashes": {
+      "GND": "3039546215344546bee692780f6e73a85aecd86eb90a101c131453b0c00a1e85",
+      "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+      "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+      "CORE_1V1": "955dfcc706c093ebe6dbf8a63578d9ae275e7357e58c76ac0fe0d618cb2605a3",
+      "IO_1V8": "6627257ec901632971256292e665bf3c4f652b51d9ae877c9906ae376b49241a",
+      "SERDES_1V1": "4ee66a97fc5a55301cab5b90d56593986ca4746ce97dfedfa8b21692941c8428"
+    },
+    "model_boards": {
+      "GND": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+      "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+      "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+      "CORE_1V1": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+      "IO_1V8": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1",
+      "SERDES_1V1": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1"
+    },
+    "results": {
+      "CORE_1V1": {
+        "worst_load_release_margin_mV": 1.2431136341931073,
+        "minimum_slow_falling_margin_mV": 3.35194385322675,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 5.517999291886583,
+        "upstream_supply_drop_mV": 0.0,
+        "bead_mV": 0.0
+      },
+      "IO_1V8": {
+        "worst_load_release_margin_mV": -0.48564151730828964,
+        "minimum_slow_falling_margin_mV": 2.5205639263496815,
+        "high_voltage_margin_mV": 10.469751274346653,
+        "local_supply_drop_mV": 6.687578112484307,
+        "upstream_supply_drop_mV": 0.0,
+        "bead_mV": 0.0
+      },
+      "SERDES_1V1": {
+        "worst_load_release_margin_mV": -0.36532905586914477,
+        "minimum_slow_falling_margin_mV": 4.604736335814689,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 1.456320516125916,
+        "upstream_supply_drop_mV": 2.530274751471961,
+        "bead_mV": 3.125
+      },
+      "RX_1V1": {
+        "worst_load_release_margin_mV": -1.2435737941599068,
+        "minimum_slow_falling_margin_mV": 4.358928700618927,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 0.7799666910267289,
+        "upstream_supply_drop_mV": 6.210045768249602,
+        "bead_mV": 0.9375
+      },
+      "TX_1V1": {
+        "worst_load_release_margin_mV": -1.5121507936295178,
+        "minimum_slow_falling_margin_mV": 3.8765944691697403,
+        "high_voltage_margin_mV": 5.917935846239345,
+        "local_supply_drop_mV": 0.2798628118363431,
+        "upstream_supply_drop_mV": 6.038097837688934,
+        "bead_mV": 1.875
+      }
+    }
+  },
+  "release_margin_delta_mV": {
+    "CORE_1V1": 0.0034129163087621706,
+    "IO_1V8": -8.94535112649919e-10,
+    "SERDES_1V1": 0.022485966198420027,
+    "RX_1V1": 0.04431442646746753,
+    "TX_1V1": 0.0443144264675297
+  },
+  "scope": "Same 85°C/minimum-copper static full-load corners and 0.005 mm² meshes before and after. GND return polygon equality, unchanged RX and TX nets. The two AUX supervisors are outside this composition. No transient or measured qualification."
+}

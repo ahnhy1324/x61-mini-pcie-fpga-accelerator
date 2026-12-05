@@ -8,7 +8,7 @@
   "host_links": 2,
   "simultaneous_duts": 1,
   "electrical_lanes_per_port": 1,
-  "source_sha256": "57490802a70ce50ab4c00e7dfa4f31b554c997e67d47b13a1f47e59efbeec424",
+  "source_sha256": "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
   "pairs": [
     {
       "name": "M_HOST_TX",
@@ -194,11 +194,11 @@
     {
       "rail": "M_3V3",
       "profile_current_A": 1,
-      "input_copper_20C_ohm": 0.0029503784672456107,
+      "input_copper_20C_ohm": 0.0028110582283009705,
       "socket_paths": [
         {
           "pin": "2",
-          "copper_resistance_20C_ohm": 0.04365899451501929
+          "copper_resistance_20C_ohm": 0.04347017546740024
         },
         {
           "pin": "24",
@@ -217,11 +217,11 @@
           "copper_resistance_20C_ohm": 0.018976834477166367
         }
       ],
-      "worst_copper_20C_ohm": 0.046609372982264904,
-      "worst_forward_drop_60C_V": 0.06406666641507694,
-      "worst_forward_drop_60C_30um_V": 0.07305606081758977,
+      "worst_copper_20C_ohm": 0.04628123369570122,
+      "worst_forward_drop_60C_V": 0.06368694363266544,
+      "worst_forward_drop_60C_30um_V": 0.07261305090477636,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.08894497557870318
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.08847864935468908
     },
     {
       "rail": "M_1V5",
@@ -230,22 +230,22 @@
       "socket_paths": [
         {
           "pin": "6",
-          "copper_resistance_20C_ohm": 0.04238398284646598
+          "copper_resistance_20C_ohm": 0.04157604860646521
         },
         {
           "pin": "28",
-          "copper_resistance_20C_ohm": 0.03447966274794711
+          "copper_resistance_20C_ohm": 0.033835918984136806
         },
         {
           "pin": "48",
-          "copper_resistance_20C_ohm": 0.023900730312857336
+          "copper_resistance_20C_ohm": 0.023552529570380364
         }
       ],
-      "worst_copper_20C_ohm": 0.044890301420952405,
-      "worst_forward_drop_60C_V": 0.023279008801622297,
-      "worst_forward_drop_60C_30um_V": 0.02652569985189268,
+      "worst_copper_20C_ohm": 0.04408236718095163,
+      "worst_forward_drop_60C_V": 0.022928405738173962,
+      "worst_forward_drop_60C_30um_V": 0.02611666294453629,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.040298881799022045
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.039868316633383735
     },
     {
       "rail": "C_3V3",
@@ -254,31 +254,31 @@
       "socket_paths": [
         {
           "pin": "A9",
-          "copper_resistance_20C_ohm": 0.04525960252306269
+          "copper_resistance_20C_ohm": 0.04344706879148828
         },
         {
           "pin": "A10",
-          "copper_resistance_20C_ohm": 0.045632773357670124
+          "copper_resistance_20C_ohm": 0.043820239626095714
         },
         {
           "pin": "B8",
           "copper_resistance_20C_ohm": 0.02027260095216402
         }
       ],
-      "worst_copper_20C_ohm": 0.05363364311116615,
-      "worst_forward_drop_60C_V": 0.07219515180824146,
-      "worst_forward_drop_60C_30um_V": 0.0825392937762817,
+      "worst_copper_20C_ohm": 0.05182110937959174,
+      "worst_forward_drop_60C_V": 0.07009768777406356,
+      "worst_forward_drop_60C_30um_V": 0.08009225240307416,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.09596765910890194
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.09339182608447295
     },
     {
       "rail": "C_12V",
       "profile_current_A": 0.5,
-      "input_copper_20C_ohm": 0.0031003075430297193,
+      "input_copper_20C_ohm": 0.0029532472521102654,
       "socket_paths": [
         {
           "pin": "A2",
-          "copper_resistance_20C_ohm": 0.01754094218535094
+          "copper_resistance_20C_ohm": 0.017501303097907785
         },
         {
           "pin": "A3",
@@ -297,11 +297,11 @@
           "copper_resistance_20C_ohm": 0.01639772631007
         }
       ],
-      "worst_copper_20C_ohm": 0.02064124972838066,
-      "worst_forward_drop_60C_V": 0.01700817709284105,
-      "worst_forward_drop_60C_30um_V": 0.01899868160831456,
+      "worst_copper_20C_ohm": 0.02045455035001805,
+      "worst_forward_drop_60C_V": 0.016900152832520443,
+      "worst_forward_drop_60C_30um_V": 0.018872653304607186,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.02934939103735757
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.029216729665034018
     },
     {
       "rail": "C_AUX",
@@ -310,14 +310,14 @@
       "socket_paths": [
         {
           "pin": "B10",
-          "copper_resistance_20C_ohm": 0.020339302771738434
+          "copper_resistance_20C_ohm": 0.019664613623932146
         }
       ],
-      "worst_copper_20C_ohm": 0.022599658480538434,
-      "worst_forward_drop_60C_V": 0.0027211968595259304,
-      "worst_forward_drop_60C_30um_V": 0.003048100919446919,
+      "worst_copper_20C_ohm": 0.021924969332732146,
+      "worst_forward_drop_60C_V": 0.002662640588387823,
+      "worst_forward_drop_60C_30um_V": 0.0029797852697857935,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.012785904917496895
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.01271399370732729
     }
   ],
   "kelvin": [
@@ -477,31 +477,5 @@
     "Supplier final impedance/stackup/coupon confirmation",
     "Connector launch/barrel and FFC channel SI",
     "Physical load/thermal/inrush testing"
-  ],
-  "metadata_revision": {
-    "date": "2026-09-05",
-    "previous_source_sha256": "f82191691c1b502319171362d8304d9c743cbb595db46e2e503ec0e0ba2f2b65",
-    "current_source_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
-    "previous_routing_report_sha256": "4f996aa03db59e17b1064057e5a8b9a3bbe3c3995495b6c15a69753e25efcf15",
-    "change": "C1-C5 Value/Manufacturer/MPN/Datasheet/rating/height only",
-    "nonmetadata_token_sha256": "e179ddf6d3a851cc8e004ed3549160b8328e0693d649e7420c0058682c8ef00d",
-    "nonmetadata_tokens_identical": true,
-    "proof": "../../docs/bench-capacitor-metadata-change.json",
-    "measurement_provenance": "Existing B1 copper measurements and resistance/plane-mesh calculations inherited unchanged using complete nonmetadata CAD-token identity; these numerical calculations were not rerun. Native ERC/DRC/unconnected/schematic-parity were freshly rerun on current_source_sha256.",
-    "fresh_native_validation": {
-      "source_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
-      "erc_violations": 0,
-      "drc_violations": 0,
-      "unconnected_items": 0,
-      "schematic_parity": 0,
-      "erc_report_sha256": "6035e4af66399aa67b71bda592097dd0c5ba91ce1d614ce50e5812685f6cd013",
-      "drc_report_sha256": "71bdb43a03dd9c96918d63bed9e7beccf0222df5091bb6577c6b98c416c99cf2"
-    }
-  },
-  "silkscreen_revision": {
-    "proof": "docs/data/bench-silkscreen-review.json",
-    "before_sha256": "c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252",
-    "after_sha256": "57490802a70ce50ab4c00e7dfa4f31b554c997e67d47b13a1f47e59efbeec424",
-    "unchanged_copper_measurements_reused": true
-  }
+  ]
 }

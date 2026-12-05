@@ -14,6 +14,10 @@
 | 실크·마스크·조립 | 핀 1, 극성, 커넥터 용도, LED와 시험점을 조립 후 읽을 수 있게 배치한다. 실제 글리프와 마스크 개구부를 겹쳐 보고, 패드 내 비아의 충진·평탄화·캡 도금과 접점 공정은 제조사와 확인한다. | USB 표기 우측 이동 후 확대 도면에서 주변 부품 경계와 글자를 확인했다. 기존 VBUS 실크와 시험점은 [배선 검토](../review/routing.html)에 있다. [카드 제작 조건](card-fabrication-requirements.md)에 접점 도금과 공정 요구사항을 기록한다. |
 
 참고한 제조사 자료는 [Lattice ECP5 Hardware Checklist §15](https://www.latticesemi.com/api/document/download?id=50482#page=28), [TI AN-1149 스위칭 전원 배치](https://www.ti.com/lit/an/snva021c/snva021c.pdf), [Analog Devices MT-101 디커플링](https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf), [Analog Devices 혼합 신호 PCB 배치](https://www.analog.com/en/resources/analog-dialogue/articles/what-are-the-basic-guidelines-for-layout-design-of-mixed-signal-pcbs.html)다.
+## 현행 선폭 재검사
+
+전원 경로의 짧은 폭 축소가 주변 이격으로 설명되는지 먼저 확인했다. 넓힐 수 있는 A3 19곳과 B1 24곳에 주변 폭을 적용하고 트랙·홀 이격, 회로 연결, 기준면과 전압 강하를 다시 검사했다. 고속 쌍의 폭은 기준면과 임피던스 조건을 함께 관리한다. [선폭 기준과 검증 결과](pcb-trace-width-review.md#현행-pcb에서-확인한-선폭-전환) · [동박 확대 전후](../review/routing.html#width-continuity)
+
 ## 배치 승인 순서
 
 1. **기구부터 고정한다.** Mini PCIe 접점·키·고정홀과 벤치 CEM·FFC 방향을 확정한다. 커넥터 도면과 STEP에서 삽입 방향, 플러그 손잡이, 케이블 굽힘, 부품 높이 및 프로브 공간을 확인한다. X61 WWAN의 공간과 USB-C를 사용하는 카드 분리 상태는 실물로 확인한다.

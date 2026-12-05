@@ -63,3 +63,5 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 생성된 M1/M2/M3와 두 조립 compound는 OpenCascade solid 유효성 검사를 통과했다. 22개 베이스 홀의 외곽 여유, Pi 고정홀 좌표, FFC 길이와 네 조립 이미지의 배치를 검토했다. 전 부품의 공차 누적·자동 전체 간섭 검증이나 특정 DUT의 브래킷 체결 시험이 완료됐다는 뜻은 아니다.
 
 재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.
+
+현행 B1 전원 선폭 수정본으로 기구용 캐리어 STEP을 다시 내보냈다. 내보낸 STEP의 310,864개 항목을 원래 캐리어 모델과 비교했다. 형상·배치 항목이 일치해 기존 기구 조립 ZIP을 사용하며, ZIP의 원래 PCB 해시와 최신 비교 근거를 같이 보관한다. [기구 데이터와 원본 해시](../review/3d/bench-mechanics/mechanics.json)
