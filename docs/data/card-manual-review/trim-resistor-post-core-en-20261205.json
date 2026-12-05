@@ -1,0 +1,1661 @@
+{
+  "pcb_sha256": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+  "scope": "Static where divider component cases are hypothetical and included specified post-test DCR or solder sensitivity, with current GND model. No loaded waveforms or aging qualification. Cases in date context not ordering selections.",
+  "source_model_hashes": {
+    "CORE_1V1": "075898a6334338d266c9a92d7759061a591f02ab6abc155672ad07dffa0e6322",
+    "IO_1V8": "0d197c0753a3d67bdb6be5c08acd71738a2a8a04dc087dd0ec3db1f6eccea4d4",
+    "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+    "SERDES_1V1": "5d69cb12e4855de47c6f79c28600f412c7867ed8f03301d84fb69e90724269a7",
+    "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+    "GND": "3039546215344546bee692780f6e73a85aecd86eb90a101c131453b0c00a1e85"
+  },
+  "cases": {
+    "baseline": {
+      "bead_dcr_mOhm": 31.25,
+      "values_ohm": {},
+      "initial_plus_TCR_error": {},
+      "drifts": {},
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 1.2397007969579354,
+          "minimum_slow_falling_margin_mV": 3.3519438466955123,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -0.4856415164137545,
+          "minimum_slow_falling_margin_mV": 2.520563926965009,
+          "high_voltage_margin_mV": 10.469751274346653,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -0.3878149863944017,
+          "minimum_slow_falling_margin_mV": 4.604736335814687,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.125
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -1.2878881485087983,
+          "minimum_slow_falling_margin_mV": 4.358928700618927,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 0.9375
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -1.5564651479784715,
+          "minimum_slow_falling_margin_mV": 3.8765944691697403,
+          "high_voltage_margin_mV": 5.917935846239345,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 1.875
+        }
+      }
+    },
+    "same-design-after-test": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {},
+      "initial_plus_TCR_error": {},
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-R6-21k": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 21000
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 9.997205235881053,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": -2.3679516686141717,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-R6-22k-R7-10k5": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 22000,
+        "R7": 10500
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165,
+        "R7": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 5.612729113780698,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": -1.0863737637543396,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "serdes-monitor-16k5": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R104": 16500,
+        "R108": 16500,
+        "R110": 16500
+      },
+      "initial_plus_TCR_error": {
+        "R104": 0.00165,
+        "R108": 0.00165,
+        "R110": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R104": 0.001,
+        "R108": 0.001,
+        "R110": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 6.926906484725589,
+          "minimum_slow_falling_margin_mV": -3.630010162450714,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 6.2897662469471145,
+          "minimum_slow_falling_margin_mV": -3.8746408246437216,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 5.908725094026558,
+          "minimum_slow_falling_margin_mV": -4.357005917140184,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-feedback-prior-9k09-10k2": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 9090,
+        "R10": 10200
+      },
+      "initial_plus_TCR_error": {},
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 2.8279081573918607,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 0.8253849438093855,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 0.18785939556422804,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -0.19321916975846976,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 2.829381319106931,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20840": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20840
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 0.5352164637278054,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 7.37075861139888,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20850": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20850
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 1.1265907619877167,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 6.762089218898065,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20860": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20860
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 1.7179650602471834,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 6.153419826397249,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20870": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20870
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 2.309339358506428,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 5.544750433896211,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20880": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20880
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 2.9007136567661176,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 4.936081041395395,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-ideal-R6-20890": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20890
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 3.4920879550258066,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 4.327411648894802,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8900": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8900
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 2.14102318150168,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 3.5540372444451442,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 0.13849996791920482,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 3.5540372444451442,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -0.49904952099714484,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 3.5540372444451442,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -0.8801280863198427,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 3.5540372444451442,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8910": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8910
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 2.7324666972584417,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 2.945670994157549,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 0.7299434836759666,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 2.945670994157549,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 0.0924143443301304,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 2.945670994157549,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -0.2886642209925674,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 2.945670994157549,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8920": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8920
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 3.323910213014982,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 2.33730474387062,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 1.3213869994325065,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 2.33730474387062,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 0.6838782096571836,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 2.33730474387062,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 0.3027996443344858,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 2.33730474387062,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8930": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8930
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 3.9153537287717435,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.7289384935834686,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 1.9128305151892682,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.7289384935834686,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.2753420749844588,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.7289384935834686,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 0.8942635096617608,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.7289384935834686,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8940": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8940
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.506797244528727,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.1205722432963174,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.504274030946252,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.1205722432963174,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.8668059403119563,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.1205722432963174,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.485727374989258,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.1205722432963174,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-ideal-R9-8950": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8950
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.00165
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 5.098240760285044,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 0.5122059930091661,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 3.0957175467025695,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 0.5122059930091661,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 2.4582698056387873,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 0.5122059930091661,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 2.077191240316089,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 0.5122059930091661,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-series-82": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20882
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.002625
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 1.809712826454993,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 3.578374650269108,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "io-series-91": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20891
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.002625
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 0.6300074603457696,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 2.3414285052894317,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 3.0300395012703176,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": -1.3725157532367058,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": -2.01011724638444,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": -2.3911958117071386,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 5.648367579403017,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-series-64r9": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8934.9
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.001657082060235705
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005036318257619
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.199477518230351,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.196954304647876,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.559475640511542,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.178397075188844,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "core-series-68": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R9": 8938
+      },
+      "initial_plus_TCR_error": {
+        "R9": 0.0016574177668382188
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R9": 0.0005038039829939584
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.382553529638972,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.2361566708318819,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": -1.7993954197303403,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 9.837003336850328,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.3800303160564975,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.2361566708318819,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.7425579509621332,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.2361566708318819,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.361479385639435,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.2361566708318819,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "combined-series-82-and-64r9": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20882.0,
+        "R9": 8934.9
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.002625,
+        "R9": 0.001657082060235705
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.001,
+        "R9": 0.0005036318257619
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.199477518230351,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 1.809712826454993,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 3.578374650269108,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.196954304647876,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.559475640511542,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.178397075188844,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.4250277870946384,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "combined-0201-series-91-and-64r9": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R6": 20891.0,
+        "R9": 8934.9
+      },
+      "initial_plus_TCR_error": {
+        "R6": 0.002713752333540759,
+        "R9": 0.0018050789600331286
+      },
+      "drifts": {
+        "R7": 0.0005,
+        "R10": 0.0005,
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005,
+        "R6": 0.0010174237710018669,
+        "R9": 0.0005326864318570998
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.1055547227997895,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.3289945201124844,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 2.209683356612482,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 2.895385853812001,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.1030315092173146,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.3289945201124844,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.4655496189699715,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.3289945201124844,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.0844710536472733,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.3289945201124844,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "combined-parallel-low-side": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R7": 9958.50622406639,
+        "R10": 9927.536231884058
+      },
+      "initial_plus_TCR_error": {
+        "R7": 0.001040460399632459,
+        "R10": 0.001126619973491172
+      },
+      "drifts": {
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.3578773875138825,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.6051658784930236,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 3.1877309659509665,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 4.419530972909868,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.3553541739314077,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.6051658784930236,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.7178808356027764,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.6051658784930236,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.3368022702800784,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.6051658784930236,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    },
+    "combined-parallel-2m4-1m47": {
+      "bead_dcr_mOhm": 35.0,
+      "values_ohm": {
+        "R7": 9958.50622406639,
+        "R10": 9932.432432432432
+      },
+      "initial_plus_TCR_error": {
+        "R7": 0.001040460399632459,
+        "R10": 0.001112999565793138
+      },
+      "drifts": {
+        "R101": 0.0005,
+        "R103": 0.0005,
+        "R105": 0.0005,
+        "R109": 0.0005,
+        "R111": 0.0005
+      },
+      "results": {
+        "CORE_1V1": {
+          "worst_load_release_margin_mV": 4.104278088281854,
+          "minimum_slow_falling_margin_mV": 3.022517103796533,
+          "high_voltage_margin_mV": 1.8802136132487526,
+          "local_supply_drop_mV": 5.521412129121755,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "IO_1V8": {
+          "worst_load_release_margin_mV": 3.1877309659509665,
+          "minimum_slow_falling_margin_mV": 1.8577652107135831,
+          "high_voltage_margin_mV": 4.419530972909868,
+          "local_supply_drop_mV": 6.6875781115897714,
+          "upstream_supply_drop_mV": 0.0,
+          "bead_mV": 0.0
+        },
+        "SERDES_1V1": {
+          "worst_load_release_margin_mV": 2.1017548746993784,
+          "minimum_slow_falling_margin_mV": 4.275302221521809,
+          "high_voltage_margin_mV": 1.8802136132487526,
+          "local_supply_drop_mV": 1.4753935651305206,
+          "upstream_supply_drop_mV": 2.5336876329926135,
+          "bead_mV": 3.5
+        },
+        "RX_1V1": {
+          "worst_load_release_margin_mV": 1.4642728182628324,
+          "minimum_slow_falling_margin_mV": 4.029541642983245,
+          "high_voltage_margin_mV": 1.8802136132487526,
+          "local_supply_drop_mV": 0.7799666910267289,
+          "upstream_supply_drop_mV": 6.254360122598493,
+          "bead_mV": 1.05
+        },
+        "TX_1V1": {
+          "worst_load_release_margin_mV": 1.0831942529401344,
+          "minimum_slow_falling_margin_mV": 3.5472061776759176,
+          "high_voltage_margin_mV": 1.8802136132487526,
+          "local_supply_drop_mV": 0.2798628118363431,
+          "upstream_supply_drop_mV": 6.0824121920378875,
+          "bead_mV": 2.1
+        }
+      }
+    }
+  },
+  "sources": {
+    "regulated_reference_and_pwm_accuracy": "https://www.ti.com/lit/ds/symlink/tps62825.pdf",
+    "supervisor_falling_and_hysteresis": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
+    "fpga_supply_limits": "https://www.latticesemi.com/api/document/download?id=50461",
+    "bead_post_test_dcr": "https://atta.szlcsc.com/upload/public/pdf/source/20200713/C333843_B8F5C6D3D337DEB44BF8F8376FA9F97D.pdf#page=3",
+    "solder_test_panasonic": "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101#page=3",
+    "io_trim_82r_candidate": "https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2AEB820X/1705979",
+    "core_trim_64r9_candidate": "https://www.digikey.com/en/products/detail/te-connectivity-passive-product/RP73PF1E64R9BTD/8260747",
+    "core_trim_68r_candidate": "https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2AEB680X/1705977",
+    "io_trim_91r_candidate": "https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2AEB910X/1705980",
+    "parallel_io_2m4_0201": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-072M4L/12706434",
+    "parallel_core_1m47_0201": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-071M47P/17007516",
+    "series_core_64r9_0201": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0764R9L/5280623",
+    "series_io_91r_0201": "https://www.digikey.com/en/products/detail/yageo/RC0201FR-0791RL/5280703"
+  },
+  "limitations": [
+    "Existing geometry/current used. Series trim shifts divider DC current slightly; implement and re-extract actual geometry before use.",
+    "The 35 mOhm DCR is a standard test limit, not an 85 C guarantee. Existing upper and lower component drift budgets are bounded screens and do not include full stacked aging.",
+    "TPS62825A accuracy bounds used are PWM-mode; light-load, start-up and transient waveforms are required."
+  ],
+  "combined_placement_state": "Static candidate only. One series 0201 site on CORE passed desk geometry checks. IO and the parallel option require local placement or bent and multilayer routing. Schematic, PCB and BOM change pending.",
+  "placement_screen": {
+    "method": "Supplemental explicit pads/courtyard/copper/drill and straight F.Cu link checks on the adopted PCB. Coordinate sampling and a straight-line-only sketch do not prove that vias or local placement changes cannot succeed.",
+    "series_0402": {
+      "R6": 0,
+      "R9": 0
+    },
+    "series_0201": {
+      "R6": 0,
+      "R9": 20
+    },
+    "parallel_0201": {
+      "R7": 0,
+      "R10": 0
+    },
+    "core_series_0201_example": {
+      "center": [
+        113.45,
+        84.91
+      ],
+      "rotation": 180,
+      "length_mm": 1.9690423355107805,
+      "mount_gap_mm": 0.0900000000000034,
+      "pads": [
+        [
+          113.77,
+          84.91
+        ],
+        [
+          113.13000000000001,
+          84.91
+        ]
+      ],
+      "copper_gap_mm": [
+        0.602063240414158,
+        0.14951490045476723
+      ],
+      "score": 2.009042335510774,
+      "orig": [
+        112.45,
+        84.06
+      ],
+      "supply": [
+        113.8,
+        84.03
+      ]
+    }
+  }
+}
