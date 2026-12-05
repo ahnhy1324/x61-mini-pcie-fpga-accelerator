@@ -6,7 +6,7 @@
 
 ## 전압과 노이즈 비교
 
-전압 여유 단위는 mV다. 하강은 저전압 감시기의 최대 하강 문턱, 상한은 FPGA의 1.155 V 권장 상한을 기준으로 잡았다. 각 값은 별개 모델 조건에서 구한 최솟값이다. AC 열은 SERDES/TX 순서의 2.2 MHz 소신호 전달량이며, 더 음수인 값이 더 큰 감쇠를 뜻한다. [Lattice 권장 전압 범위](https://www.latticesemi.com/api/document/download?id=50461#page=52) · [Lattice 권장 필터](https://www.latticesemi.com/api/document/download?id=50482#page=10)
+전압 여유 단위는 mV다. 하강은 저전압 감시기의 최대 하강 문턱, 상한은 FPGA의 1.155 V 권장 상한을 기준으로 잡았다. 각 값은 별개 모델 조건에서 구한 최솟값이다. AC 열은 SERDES/TX 순서의 2.2 MHz 소신호 전달량이며, 더 음수인 값이 더 큰 감쇠를 뜻한다. Lattice 표 3.2의 ECP5UM 동작 범위는 CORE/VCCA/VCCHTX **1.045–1.155 V**, VCCHRX **0.30–1.155 V**다. A3는 VCCHRX도 1.1 V를 인가하고 다른 1.1 V 레일과 같은 감시 조건을 적용한다. [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [Lattice 권장 필터](https://www.latticesemi.com/api/document/download?id=50482#page=10)
 
 | 구성 | SERDES / TX 하강 여유 | CORE / SERDES / RX / TX 상한 여유 | SERDES / TX 전달량 |
 | --- | ---: | ---: | ---: |
@@ -29,14 +29,14 @@
 | C25 · B.Cu (120.50, 83.75) mm | Murata GRM188R60J476ME15D, 0603 | 16.179 / 18.428 µF | 1.00 mm |
 | C27 · B.Cu (113.30, 107.75) mm | Murata GRM155R60J226ME11D, 0402 | 7.025 / 7.588 µF | 0.70 mm |
 
-두 후보는 현재의 명목 풋프린트 크기와 일치한다. 실장 랜드는 패드 간격/길이/폭 순서로 C25 **0.65/0.90/0.95 mm**, C27 **0.40/0.56/0.62 mm**다. 제조사 리플로 권장 범위 C25 0.70–0.90/0.70–0.80/0.80–1.00 mm, C27 0.40–0.60/0.40–0.50/0.50–0.70 mm와 일부 차이가 있다. C25의 Mini Card 하면 높이 잔여 0.35 mm에는 솔더·기판 휨·케이스 공차가 들어가야 한다. 벤치 교체 직후 양단 젖음과 들뜸을 확인하고, X61에 적용할 부품은 실장 공정 및 장착 상태에서 확인한다. [C25 제조사 실장 사양](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=27) · [C27 제조사 실장 사양](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R60J226ME11-01A.pdf#page=27) · [CPL](../review/fabrication/card-review-cpl.csv)
+두 후보는 현재의 명목 풋프린트 크기와 일치한다. 실장 랜드는 패드 간격/길이/폭 순서로 C25 **0.65/0.90/0.95 mm**, C27 **0.40/0.56/0.62 mm**다. 제조사 리플로 권장 범위 C25 0.70–0.90/0.70–0.80/0.80–1.00 mm, C27 0.40–0.60/0.40–0.50/0.50–0.70 mm와 일부 차이가 있다. C25의 Mini Card 하면 높이 잔여 0.35 mm에는 솔더·기판 휨·케이스 공차가 들어가야 한다. 벤치 교체 직후 양단 젖음과 들뜸을 확인하고, X61에 적용할 부품은 실장 공정 및 장착 상태에서 확인한다. [Murata 실장 랜드 표](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=27) · [C27 주문 품번 사양](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7201/GRM155R60J226ME11D.pdf) · [CPL](../review/fabrication/card-review-cpl.csv)
 
 ## 시험 위치와 통과 조건
 
 1. X61 밖에서 전류 제한이 있는 슬롯 모사 벤치로 A부터 검사한다. 슬롯과 외부 USB-C 전원 시험은 각각 수행한다. C25의 실장 제조사 품번을 기록하고, B는 C25/C27만 교체한다. C/D에서 FB3/FB5를 교체하기 전에 B 파형을 저장한다.
 2. 출력은 U3 쪽 C12.1, SERDES는 C81.1, RX는 C79.1, TX는 C80.1에서 각 부품의 인접 접지를 기준으로 관측한다. C78.1은 TX의 별도 T7 볼 비교점이다. 벌크 C25/C26/C27과 FB3/FB4/FB5 앞도 같은 트리거로 비교한다. 저용량 프로브나 짧은 동축을 사용하고, 접지 리드와 계측기 오차를 기록한다.
 3. 부하 스텝은 한 레일씩 낮은 값으로 시작한다. 레일에서 접지로 전류를 빼는 전자부하를 사용하고 실제 전류 파형을 함께 측정한다. 100/30/60 mA 시험과 CORE 동시 시험에서는 FPGA가 이미 쓰는 전류를 합산해 상용 동작 시의 총전류 한도를 지킨다. 인가와 해제 각각에서 전압 극값·이탈 시간·링잉·`ALL_RAILS_OK`·`PROGRAM_N`을 기록한다. 저온·상온·열 안정 상태에서 기동과 복귀도 확인한다.
-4. FPGA 공급 레일의 최솟값·최댓값이 계측 오차 포함 1.045–1.155 V 안에 있어야 하고, 유효 부하 스텝에서 불필요한 리셋이 없어야 한다. 각 레일이 저전압일 때 감시기가 동작하고, 정상 전압에서 다시 올라오는지도 확인한다. B/C/D의 2.2 MHz 및 고조파 전압을 A와 비교하고 보드의 PCIe Gen1 링크를 확인한 뒤 부품 변경 여부를 판정한다. [ECP5 전원 제한](https://www.latticesemi.com/api/document/download?id=50461#page=52)
+4. 1.1 V 설계 레일의 최솟값·최댓값이 계측 오차 포함 A3 목표 1.045–1.155 V 안에 있어야 하고, 유효 부하 스텝에서 불필요한 리셋이 없어야 한다. 각 레일이 저전압일 때 감시기가 동작하고, 정상 전압에서 다시 올라오는지도 확인한다. B/C/D의 2.2 MHz 및 고조파 전압을 A와 비교하고 보드의 PCIe Gen1 링크를 확인한 뒤 부품 변경 여부를 판정한다. [ECP5 전원 제한](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
 ## 재현
 
