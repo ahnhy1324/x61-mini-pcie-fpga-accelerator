@@ -28,6 +28,7 @@ def main():
     parser.add_argument('--candidate', required=True, type=Path)
     parser.add_argument('--netlist', required=True, type=Path)
     parser.add_argument('--erc', required=True, type=Path)
+    parser.add_argument('--polymer-120ohm', action='store_true')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
 
@@ -39,8 +40,9 @@ def main():
     changed = {name for name in old if old[name] != new.get(name)}
     new_nets = set(new) - set(old)
     rails = [rail for row in REUSE.values() for rail, _, _ in row]
+    dampers = dict(zip(('SERDES_1V1', 'RX_1V1', 'TX_1V1'), ('C158', 'C159', 'C160'))) if args.polymer_120ohm else {}
     assert changed == {'GND', 'INPUT_OK', 'VIN_PROTECTED'} | {
-        prefix + rail for prefix in ('SENSE_', 'KELVIN_') for rail in rails}
+        prefix + rail for prefix in ('SENSE_', 'KELVIN_') for rail in rails} | set(dampers)
     assert new_nets == {'CORE_REF_1V2', 'CT_REF_OK', 'REF_OK_SENSE', 'unconnected-(U45-NR-Pad5)'} | {
         'AMP_FB_' + rail for rail in rails}
     for index, (rail, upper, lower) in enumerate(rail for row in REUSE.values() for rail in row):
@@ -56,6 +58,13 @@ def main():
     assert new['REF_OK_SENSE'] == {('U46', '5'), ('R153', '2'), ('R154', '1')}
     assert new['CT_REF_OK'] == {('U46', '4'), ('C157', '1')}
     assert set(old_parts) <= set(new_parts)
+    if dampers:
+        for rail, ref in dampers.items():
+            assert new[rail] == old[rail] | {(ref, '1')}
+            assert (ref, '2') in new['GND']
+            assert new_parts[ref][2] == 'T58A0107M6R3C0200'
+        assert all(new_parts[ref] == old_parts[ref] for ref in ('FB3', 'FB4', 'FB5'))
+        assert new_parts['R139'][2] == 'RC0201FR-0724R9L'
 
     files = sorted(list(args.candidate.glob('*.kicad_sch')) + list(args.candidate.glob('*.kicad_sym')))
     report = {'kicad_version': erc['kicad_version'], 'erc_sheet_count': len(erc['sheets']),

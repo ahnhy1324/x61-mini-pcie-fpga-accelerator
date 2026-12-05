@@ -208,9 +208,49 @@ def page_text(source):
     return text.replace(tail, '\n' + '\n'.join(body) + '\n' + tail, 1), parts
 
 
+def add_polymer_dampers(path, symbols_path):
+    source = path.read_text(encoding='utf-8')
+    device = symbols_path.read_text(encoding='utf-8')
+    symbol_match = re.search(r'\(symbol "C_Polarized"\s', device)
+    assert symbol_match
+    polarized = _expression(device, symbol_match.start()).replace('(symbol "C_Polarized"',
+                                                                   '(symbol "Device:C_Polarized"', 1)
+    lib = _expression(source, source.index('(lib_symbols'))
+    source = source.replace(lib, lib[:-1] + '\n' + polarized + ')', 1)
+    sheet_path = re.search(r'\(instances \(project "x61_accel" \(path "([^"]+)"', source)[1]
+    body = ['(text "Variant E: parallel polymer dampers at C81/C79/C80; external bench only." '
+            '(at 20.32 207.01 0) (effects (font (size 1.1 1.1)) (justify left)) '
+            f'(uuid "{uid("variant-e-note")}"))']
+    for ref, x, rail in [('C158', 43.18, 'SERDES_1V1'), ('C159', 119.38, 'RX_1V1'),
+                         ('C160', 195.58, 'TX_1V1')]:
+        body.append(f'(symbol (lib_id "Device:C_Polarized") (at {x} 228.6 0) (unit 1) '
+                    f'(in_bom yes) (on_board no) (dnp no) (uuid "{uid(ref)}") '
+                    f'(property "Reference" "{ref}" (at {x+3.81:g} 227.33 0) '
+                    '(effects (font (size 1 1)) (justify left))) '
+                    f'(property "Value" "100u 6.3V Polymer" (at {x+3.81:g} 229.87 0) '
+                    '(effects (font (size 1 1)) (justify left))) '
+                    f'(property "MPN" "T58A0107M6R3C0200" (at {x} 228.6 0) '
+                    '(effects (font (size 1 1)) (hide yes))) '
+                    f'(pin "1" (uuid "{uid(ref+"1")}")) (pin "2" (uuid "{uid(ref+"2")}")) '
+                    f'(instances (project "x61_accel" (path "{sheet_path}" (reference "{ref}") (unit 1)))))')
+        for n, net, a, y, end in [('1', rail, 90, 224.79, 219.71), ('2', 'GND', 270, 232.41, 237.49)]:
+            body.append(f'(wire (pts (xy {x} {y}) (xy {x} {end})) (stroke (width 0) (type default)) '
+                        f'(uuid "{uid(ref+n+"wire")}")) '
+                        f'(global_label "{net}" (shape passive) (at {x} {end} {a}) '
+                        f'(effects (font (size .9 .9)) (justify {"left" if n == "1" else "right"})) '
+                        f'(uuid "{uid(ref+n+"net")}"))')
+    tail = '(embedded_fonts no))'
+    assert tail in source
+    # The source's lower note started at y240 and shares the bench annotation area.
+    source = source.replace('(at 20 240 0)', '(at 20 251.46 0)')
+    path.write_text(source.replace(tail, '\n' + '\n'.join(body) + '\n' + tail, 1), encoding='utf-8', newline='\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--polymer-120ohm', type=Path, metavar='Device.kicad_sym',
+                        help='Stage the 120 ohm, 100 uF external bench variant using the KiCad Device library')
     args = parser.parse_args()
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / 'build'):
@@ -227,8 +267,14 @@ def main():
         text, placed = page_text(source)
         (output/source.name).write_text(text, encoding='utf-8', newline='\n')
         parts.extend(placed)
-    for sheet, values in TRIAL_VALUES.items():
+    trial = TRIAL_VALUES
+    if args.polymer_120ohm:
+        trial = {'power': {**TRIAL_VALUES['power'], 'R139': ('24.9R 1%', 'RC0201FR-0724R9L')},
+                 'filters': {ref: value for ref, value in TRIAL_VALUES['filters'].items() if ref.startswith('C')}}
+    for sheet, values in trial.items():
         trial_values(output/f'{sheet}.kicad_sch', values)
+    if args.polymer_120ohm:
+        add_polymer_dampers(output/'filters.kicad_sch', args.polymer_120ohm)
     library = (output/'x61_hw.kicad_sym').read_text(encoding='utf-8').rstrip()
     (output/'x61_hw.kicad_sym').write_text(library[:-1] + '\n' + '\n'.join(library_symbol(n) for n in SYMBOLS) + '\n)\n', encoding='utf-8')
     (output/'monitor-parts.json').write_text(json.dumps(parts, indent=2)+'\n',encoding='utf-8')

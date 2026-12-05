@@ -4,7 +4,7 @@
 
 ![A3 부하 해제 시 필터 구성별 SERDES 및 TX 전압 변화](../review/assets/artwork/card/coordinate-overlays/serdes-filter-release.png)
 
-후속 회로에서 U3를 1.123494 V로 낮추고 네 저전압 감시 채널의 증폭기를 추가했다. 26 Ω 비드의 분기별 인덕턴스 편차를 넣으면 상한과 복귀의 최소 여유는 각각 +0.88/+0.89 mV다. 유효 용량을 더 낮게 두면 상한을 초과하므로 제작 채택은 보류했다. [감시 회로, 시트 확대와 KiCad 검증](card-core-monitor-candidate.md)
+후속 회로에서 U3를 1.123494 V로 낮추고 네 저전압 감시 채널의 증폭기를 추가했다. 26 Ω 비드의 분기별 인덕턴스 편차를 넣은 490 mA 스트레스 모델에서 상한과 복귀의 최소 여유는 각각 +0.88/+0.89 mV다. 유효 용량을 더 낮게 두면 상한을 초과하므로 제작 채택은 보류했다. 총 300 mA 운전 범위에서 120 Ω 비드를 유지한 폴리머 감쇠 후보와 배치도 별도로 검토했다. [감시 회로, 시트 확대와 KiCad 검증](card-core-monitor-candidate.md) · [300 mA 및 폴리머 감쇠 검증](card-serdes-damper-review.md)
 
 ## 전압과 노이즈 비교
 

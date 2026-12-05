@@ -9,3 +9,9 @@ C,C25 C27,Retain,Murata,See variant B,See variant B,See variant B,,Start with th
 C,FB3 FB5,Replace,Murata,BLM18SG700TN1D,70 ohm at 100 MHz,0603,0.65,Bench only; compare rail noise and transients to A and B
 D,C25 C27,Retain,Murata,See variant B,See variant B,See variant B,,Start with the inspected variant B assembly
 D,FB3 FB5,Replace,Murata,BLM18SG260TN1D,26 ohm at 100 MHz,0603,0.65,Bench sensitivity only; compare rail noise and transients to A and B
+E,FB3 FB4 FB5,Retain,Murata,BLM18SG121TN1D,120 ohm at 100 MHz,0603,0.65,Keep the 120 ohm parts on all three branches
+E,C25,Replace,Murata,GRM188R60J476ME15D,47 uF 6.3 V X5R,0603,1.00,Confirm at least 12 uF effective and both solder joints
+E,C26 C27,Replace,Murata,GRM155R60J226ME11D,22 uF 6.3 V X5R,0402,0.70,Confirm at least 5 uF effective at each site and both solder joints
+E,C81 C79 C80,Parallel bench parts,Vishay,T58A0107M6R3C0200,100 uF 6.3 V polymer,1206 A0,1.00,Attach polarized plus to pad 1 and minus to adjacent GND; use the result only with measured capacitor and connection impedance
+E,R9,Replace,Panasonic,ERA-2VRW8661X,8.66k 0.05% 10ppm,0402,,Use with the alternate R139 and the staged amplified supervision circuit
+E,R139,Replace,Yageo,RC0201FR-0724R9L,24.9 ohm 1% 200ppm,0201,,Setpoint 1.121094 V with R9 8.66k and R10 10k

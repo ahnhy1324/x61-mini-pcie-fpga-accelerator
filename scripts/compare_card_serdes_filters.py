@@ -69,19 +69,21 @@ def plot_release(output, waves, high_budget):
 
 
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
-             source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140):
+             source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140,
+             bulk_esr_ohm=.012):
     """Solve shared local reservoir and three filtered branches over one step."""
     sizes = [len(mesh) - 1 for mesh in rail_copper]
     caps = [np.r_[bulk, np.full(n - 1, .070)] for bulk, n in zip(bulk_uF, sizes)]
-    esr = [np.r_[.012, np.full(n - 1, .035)] for n in sizes]
+    esr = [np.r_[bulk_esr, np.full(n - 1, .035)]
+           for bulk_esr, n in zip(np.broadcast_to(bulk_esr_ohm, (3,)), sizes)]
     if damping is not None:
         damping_uF, damping_ohm = damping
         # Duplicate the closest existing decoupler port. This represents an
         # ideal very short RC branch there while keeping the 100 nF in place.
         selection = [np.r_[np.arange(n), n - 1, n] for n in sizes]
         rail_copper = [mesh[np.ix_(nodes, nodes)] for mesh, nodes in zip(rail_copper, selection)]
-        caps = [np.r_[branch, damping_uF] for branch in caps]
-        esr = [np.r_[branch, damping_ohm] for branch in esr]
+        caps = [np.r_[branch, value] for branch, value in zip(caps, np.broadcast_to(damping_uF, (3,)))]
+        esr = [np.r_[branch, value] for branch, value in zip(esr, np.broadcast_to(damping_ohm, (3,)))]
     ends = np.r_[3, 3 + np.cumsum([len(branch) for branch in caps])]
     blocks = [slice(a, b) for a, b in zip(ends, ends[1:])]
     caps = [branch * 1e-6 for branch in caps]
