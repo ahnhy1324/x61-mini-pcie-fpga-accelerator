@@ -1,5 +1,5 @@
 {
-  "source_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+  "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
   "conditions": {
     "temperature_C": 85,
     "inner_Cu_um": 24.9,
@@ -17,7 +17,7 @@
     "sense_wire_allocation_V": 1e-05
   },
   "model": "Actual A3 input geometry. Three WWAN contacts and standard five-contact case, 50 mOhm per energized contact. CORE and IO regulator DC ceilings include the installed trim part tolerance, TCR and solder heat. Other provenance remains in the input solve.",
-  "source_model_sha256": "da8d0a0e0fbccbe9f0017a3bf9650e88e6aa40ccea77b6216f065c7ccca83b81",
+  "source_model_sha256": "f6ba962532be9905d0c9d8971118751dfb69b7f1cdeaae3540ef96dd0b9906b3",
   "cases": {
     "mini_card_five": {
       "active_source_pins": [
@@ -27,27 +27,27 @@
         "41",
         "52"
       ],
-      "source_to_mux_mOhm": 31.98129316474114,
+      "source_to_mux_mOhm": 31.97374462902632,
       "scenarios": {
         "canonical_output_DC_max": {
           "currents_A": [
-            0.17568334615204595,
-            0.10166655470343808,
-            0.16082175721683767,
-            0.01324242500468128
+            0.17550221010149822,
+            0.10156176947155654,
+            0.16065589665262708,
+            0.013228772895336508
           ],
-          "total_A": 0.451414083077003,
+          "total_A": 0.45094864912101834,
           "VIN_V": {
-            "U3.6": 2.8316702740690496,
-            "U4.6": 2.832167590044663,
-            "U5.6": 2.831265382350255,
-            "C11.1": 2.83180761731658
+            "U3.6": 2.8345928445005084,
+            "U4.6": 2.8350896476180427,
+            "U5.6": 2.8341883704479898,
+            "C11.1": 2.834730046142053
           },
-          "hold_margin_mV": 79.40000117930879,
-          "loaded_recovery_margin_mV": 11.297015167247858,
-          "U5_steady_dropout_headroom_mV": 193.7083663654433,
-          "input_allocation_remaining_A": 0.24858591692299697,
-          "solver_residual_V": 5.773159728050814e-15,
+          "hold_margin_mV": 82.32243000478157,
+          "loaded_recovery_margin_mV": 14.219443992720636,
+          "U5_steady_dropout_headroom_mV": 196.63135446317793,
+          "input_allocation_remaining_A": 0.24905135087898161,
+          "solver_residual_V": 4.440892098500626e-15,
           "iterations": 10,
           "output_rail_DC_V": {
             "CORE": 1.1499432723693293,
@@ -57,23 +57,23 @@
         },
         "recommended_operating_ceiling_sensitivity": {
           "currents_A": [
-            0.17643629457631704,
-            0.10224084389428448,
-            0.16162405537295219,
-            0.013245322734596386
+            0.17625344093511255,
+            0.10213492165299043,
+            0.16145650459714114,
+            0.013231596988007223
           ],
-          "total_A": 0.4535465165781501,
+          "total_A": 0.4530764641732513,
           "VIN_V": {
-            "U3.6": 2.83105016005617,
-            "U4.6": 2.8315493981968567,
-            "U5.6": 2.830642993979488,
-            "C11.1": 2.831188091933096
+            "U3.6": 2.8339872251565863,
+            "U4.6": 2.8344859457923093,
+            "U5.6": 2.8335804812666603,
+            "C11.1": 2.8341250140847722
           },
-          "hold_margin_mV": 78.78047579582459,
-          "loaded_recovery_margin_mV": 10.67748978376366,
-          "U5_steady_dropout_headroom_mV": 193.0859779946763,
-          "input_allocation_remaining_A": 0.24645348342184986,
-          "solver_residual_V": 6.217248937900877e-15,
+          "hold_margin_mV": 81.71739794750098,
+          "loaded_recovery_margin_mV": 13.614411935440062,
+          "U5_steady_dropout_headroom_mV": 196.02346528184844,
+          "input_allocation_remaining_A": 0.24692353582674864,
+          "solver_residual_V": 4.440892098500626e-15,
           "iterations": 10,
           "output_rail_DC_V": {
             "CORE": 1.155,
@@ -89,27 +89,27 @@
         "24",
         "52"
       ],
-      "source_to_mux_mOhm": 40.9796486764805,
+      "source_to_mux_mOhm": 40.95360156304932,
       "scenarios": {
         "canonical_output_DC_max": {
           "currents_A": [
-            0.1759484354845532,
-            0.10181990578902468,
-            0.16106449141616055,
-            0.013262404612301425
+            0.17576563427042521,
+            0.10171415744583769,
+            0.16089710589802708,
+            0.01324862700666509
           ],
-          "total_A": 0.4520952373020398,
+          "total_A": 0.45162552462095507,
           "VIN_V": {
-            "U3.6": 2.8274039924123455,
-            "U4.6": 2.827902058947075,
-            "U5.6": 2.8269984894453524,
-            "C11.1": 2.827541542897674
+            "U3.6": 2.830344572263399,
+            "U4.6": 2.830842121224915,
+            "U5.6": 2.8299394908031905,
+            "C11.1": 2.830481979840974
           },
-          "hold_margin_mV": 75.13392676040276,
-          "loaded_recovery_margin_mV": 7.030940748341829,
-          "U5_steady_dropout_headroom_mV": 189.44147346054052,
-          "input_allocation_remaining_A": 0.24790476269796013,
-          "solver_residual_V": 7.993605777301127e-15,
+          "hold_margin_mV": 78.07436370370269,
+          "loaded_recovery_margin_mV": 9.971377691641758,
+          "U5_steady_dropout_headroom_mV": 192.38247481837868,
+          "input_allocation_remaining_A": 0.2483744753790449,
+          "solver_residual_V": 6.217248937900877e-15,
           "iterations": 10,
           "output_rail_DC_V": {
             "CORE": 1.1499432723693293,
@@ -119,23 +119,23 @@
         },
         "recommended_operating_ceiling_sensitivity": {
           "currents_A": [
-            0.17670390496885044,
-            0.10239586325339825,
-            0.1618692699501468,
-            0.01326541066414171
+            0.17651936433123927,
+            0.10228896395113057,
+            0.16170017314040339,
+            0.013251558290785734
           ],
-          "total_A": 0.45423444883653724,
+          "total_A": 0.4537600597135589,
           "VIN_V": {
-            "U3.6": 2.8267626574978766,
-            "U4.6": 2.827262653019259,
-            "U5.6": 2.826354873540251,
-            "C11.1": 2.826900798583479
+            "U3.6": 2.8297178719876097,
+            "U4.6": 2.830217345229062,
+            "U5.6": 2.829310514112778,
+            "C11.1": 2.8298558688056366
           },
-          "hold_margin_mV": 74.49318244620784,
-          "loaded_recovery_margin_mV": 6.39019643414691,
-          "U5_steady_dropout_headroom_mV": 188.7978575554392,
-          "input_allocation_remaining_A": 0.24576555116346271,
-          "solver_residual_V": 8.43769498715119e-15,
+          "hold_margin_mV": 77.4482526683653,
+          "loaded_recovery_margin_mV": 9.345266656304373,
+          "U5_steady_dropout_headroom_mV": 191.75349812796628,
+          "input_allocation_remaining_A": 0.24623994028644103,
+          "solver_residual_V": 6.661338147750939e-15,
           "iterations": 10,
           "output_rail_DC_V": {
             "CORE": 1.155,

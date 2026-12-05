@@ -1,12 +1,12 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+  "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
   "p0": {
-    "source_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+    "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
     "policy": "unmirrored common absolute X, Y in KiCad coordinates; Gerber Y inverted",
     "layers": {
       "F_Cu": {
-        "sha256": "eb838b714791b2d3bff4ad5e374d693cf50c89e8acf2da2cc145c84042dbcc59",
+        "sha256": "ede2ba3624bf71214431a1798cc9aa9d9fcb4f7c228fc737f24fba4c88754883",
         "objects": 2407,
         "coord_format": [
           4,
@@ -14,7 +14,7 @@
         ]
       },
       "F_Mask": {
-        "sha256": "3af3ebb560b0168de94eef8947bf360875cdfbfee26512db1772e69791651c7e",
+        "sha256": "740713769c9c3e8ae59adaa84806c5d3ec0521ae8aa7e2946ca13156ed280f6f",
         "objects": 633,
         "coord_format": [
           4,
@@ -22,7 +22,7 @@
         ]
       },
       "F_Silkscreen": {
-        "sha256": "3bb71317d1fbdf7958df81b276a26863fc34981a83b2a64379b17ebcd1713c1f",
+        "sha256": "6c1eb72108187c57dee0a785359e9a35c179f77a251ffb38a5a49189dc15297b",
         "objects": 1616,
         "coord_format": [
           4,
@@ -30,7 +30,7 @@
         ]
       },
       "Edge_Cuts": {
-        "sha256": "c01036ac46d39d19d09c7b83d0fb2435d2d78ad7d0d378115816a898bb113f95",
+        "sha256": "7c2127748aa026568ff19a44333cfa1e72dccb1d08f3701621fe577056ca8bbe",
         "objects": 20,
         "coord_format": [
           4,
@@ -3919,65 +3919,65 @@
       "unchanged_zone_polygons": true
     },
     "static_rails": {
-      "pcb_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+      "pcb_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
       "model_shas": {
         "GND": "d05b61cb8b66d5a94dc4333f2ed644a2de6df798662d0206556b00a32f751d78",
         "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
         "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
-        "CORE_1V1": "9848cbc25b2b573e478284312cf681db03671f0947f3216e5914f6c7346c7160",
-        "IO_1V8": "e52cfa52d8f630534acfdaecadf706ff5e06e75a6d8fab98d1e50b5d7324da45",
-        "SERDES_1V1": "4ee66a97fc5a55301cab5b90d56593986ca4746ce97dfedfa8b21692941c8428"
+        "CORE_1V1": "68dd4089f6dcaec5aa872dfa43fbd331c39b4535168b03d7ecbae236836a7394",
+        "IO_1V8": "d7bc0857425876651d216b0523872a54095159b31ce9588d8d0d2fe446e5d827",
+        "SERDES_1V1": "f821cd904b23c9a4c0fb6dd864e58a295671ffa7f2969cba90a1254e2e8c138d"
       },
       "model_boards": {
         "GND": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
         "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
         "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
-        "CORE_1V1": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
-        "IO_1V8": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
-        "SERDES_1V1": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1"
+        "CORE_1V1": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+        "IO_1V8": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+        "SERDES_1V1": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2"
       },
       "corners": {
         "panasonic20k5_523k": {
           "31.25": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.2719571683686395,
-                "minimum_slow_falling_margin_mV": 3.5297286106125867,
+                "worst_load_release_margin_mV": 4.543329888180108,
+                "minimum_slow_falling_margin_mV": 3.529565093388655,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 5.088297888984926,
+                "local_supply_drop_mV": 4.816329995752719,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.59613184538883,
-                "minimum_slow_falling_margin_mV": 4.64138293247803,
-                "high_voltage_margin_mV": 3.567189873313305,
-                "local_supply_drop_mV": 6.07706804726241,
+                "worst_load_release_margin_mV": 3.714039925692229,
+                "minimum_slow_falling_margin_mV": 4.640110595556246,
+                "high_voltage_margin_mV": 3.567718856133992,
+                "local_supply_drop_mV": 5.959097599874589,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 2.185198626859491,
-                "minimum_slow_falling_margin_mV": 4.274751414935442,
+                "worst_load_release_margin_mV": 2.53654022488692,
+                "minimum_slow_falling_margin_mV": 4.27457522695484,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 1.456320516125916,
-                "upstream_supply_drop_mV": 2.5785128588093515,
+                "local_supply_drop_mV": 1.3224613677778116,
+                "upstream_supply_drop_mV": 2.360448194621628,
                 "bead_mV": 3.125
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.4846629715623139,
-                "minimum_slow_falling_margin_mV": 4.025895219731518,
+                "worst_load_release_margin_mV": 1.755931502751599,
+                "minimum_slow_falling_margin_mV": 4.02583602327119,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
-                "upstream_supply_drop_mV": 6.09181080018334,
+                "upstream_supply_drop_mV": 5.819842680603967,
                 "bead_mV": 0.9375
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 1.211477296478961,
-                "minimum_slow_falling_margin_mV": 3.54326987964434,
+                "worst_load_release_margin_mV": 1.4827475503275291,
+                "minimum_slow_falling_margin_mV": 3.543208972712371,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
-                "upstream_supply_drop_mV": 5.924846790307714,
+                "upstream_supply_drop_mV": 5.652878670728285,
                 "bead_mV": 1.875
               }
             },
@@ -4007,43 +4007,43 @@
           "35.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.2719571683686395,
-                "minimum_slow_falling_margin_mV": 3.5297286106125867,
+                "worst_load_release_margin_mV": 4.543329888180108,
+                "minimum_slow_falling_margin_mV": 3.529565093388655,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 5.088297888984926,
+                "local_supply_drop_mV": 4.816329995752719,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.59613184538883,
-                "minimum_slow_falling_margin_mV": 4.64138293247803,
-                "high_voltage_margin_mV": 3.567189873313305,
-                "local_supply_drop_mV": 6.07706804726241,
+                "worst_load_release_margin_mV": 3.714039925692229,
+                "minimum_slow_falling_margin_mV": 4.640110595556246,
+                "high_voltage_margin_mV": 3.567718856133992,
+                "local_supply_drop_mV": 5.959097599874589,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 1.8101986268594914,
-                "minimum_slow_falling_margin_mV": 4.274751414935442,
+                "worst_load_release_margin_mV": 2.16154022488692,
+                "minimum_slow_falling_margin_mV": 4.27457522695484,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 1.456320516125916,
-                "upstream_supply_drop_mV": 2.5785128588093515,
+                "local_supply_drop_mV": 1.3224613677778116,
+                "upstream_supply_drop_mV": 2.360448194621628,
                 "bead_mV": 3.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.372162971562314,
-                "minimum_slow_falling_margin_mV": 4.025895219731518,
+                "worst_load_release_margin_mV": 1.643431502751599,
+                "minimum_slow_falling_margin_mV": 4.02583602327119,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
-                "upstream_supply_drop_mV": 6.09181080018334,
+                "upstream_supply_drop_mV": 5.819842680603967,
                 "bead_mV": 1.05
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 0.986477296478961,
-                "minimum_slow_falling_margin_mV": 3.54326987964434,
+                "worst_load_release_margin_mV": 1.257747550327529,
+                "minimum_slow_falling_margin_mV": 3.543208972712371,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
-                "upstream_supply_drop_mV": 5.924846790307714,
+                "upstream_supply_drop_mV": 5.652878670728285,
                 "bead_mV": 2.1
               }
             },
@@ -4073,43 +4073,43 @@
           "45.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.2719571683686395,
-                "minimum_slow_falling_margin_mV": 3.5297286106125867,
+                "worst_load_release_margin_mV": 4.543329888180108,
+                "minimum_slow_falling_margin_mV": 3.529565093388655,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 5.088297888984926,
+                "local_supply_drop_mV": 4.816329995752719,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.59613184538883,
-                "minimum_slow_falling_margin_mV": 4.64138293247803,
-                "high_voltage_margin_mV": 3.567189873313305,
-                "local_supply_drop_mV": 6.07706804726241,
+                "worst_load_release_margin_mV": 3.714039925692229,
+                "minimum_slow_falling_margin_mV": 4.640110595556246,
+                "high_voltage_margin_mV": 3.567718856133992,
+                "local_supply_drop_mV": 5.959097599874589,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": 0.8101986268594914,
-                "minimum_slow_falling_margin_mV": 4.274751414935442,
+                "worst_load_release_margin_mV": 1.1615402248869204,
+                "minimum_slow_falling_margin_mV": 4.27457522695484,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 1.456320516125916,
-                "upstream_supply_drop_mV": 2.5785128588093515,
+                "local_supply_drop_mV": 1.3224613677778116,
+                "upstream_supply_drop_mV": 2.360448194621628,
                 "bead_mV": 4.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 1.0721629715623142,
-                "minimum_slow_falling_margin_mV": 4.025895219731518,
+                "worst_load_release_margin_mV": 1.3434315027515993,
+                "minimum_slow_falling_margin_mV": 4.02583602327119,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
-                "upstream_supply_drop_mV": 6.09181080018334,
+                "upstream_supply_drop_mV": 5.819842680603967,
                 "bead_mV": 1.3499999999999999
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": 0.38647729647896134,
-                "minimum_slow_falling_margin_mV": 3.54326987964434,
+                "worst_load_release_margin_mV": 0.6577475503275294,
+                "minimum_slow_falling_margin_mV": 3.543208972712371,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
-                "upstream_supply_drop_mV": 5.924846790307714,
+                "upstream_supply_drop_mV": 5.652878670728285,
                 "bead_mV": 2.6999999999999997
               }
             },
@@ -4139,43 +4139,43 @@
           "55.0": {
             "results": {
               "CORE_1V1": {
-                "worst_load_release_margin_mV": 4.2719571683686395,
-                "minimum_slow_falling_margin_mV": 3.5297286106125867,
+                "worst_load_release_margin_mV": 4.543329888180108,
+                "minimum_slow_falling_margin_mV": 3.529565093388655,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 5.088297888984926,
+                "local_supply_drop_mV": 4.816329995752719,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.59613184538883,
-                "minimum_slow_falling_margin_mV": 4.64138293247803,
-                "high_voltage_margin_mV": 3.567189873313305,
-                "local_supply_drop_mV": 6.07706804726241,
+                "worst_load_release_margin_mV": 3.714039925692229,
+                "minimum_slow_falling_margin_mV": 4.640110595556246,
+                "high_voltage_margin_mV": 3.567718856133992,
+                "local_supply_drop_mV": 5.959097599874589,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
               "SERDES_1V1": {
-                "worst_load_release_margin_mV": -0.1898013731405086,
-                "minimum_slow_falling_margin_mV": 4.274751414935442,
+                "worst_load_release_margin_mV": 0.16154022488692044,
+                "minimum_slow_falling_margin_mV": 4.27457522695484,
                 "high_voltage_margin_mV": 1.0567276306707765,
-                "local_supply_drop_mV": 1.456320516125916,
-                "upstream_supply_drop_mV": 2.5785128588093515,
+                "local_supply_drop_mV": 1.3224613677778116,
+                "upstream_supply_drop_mV": 2.360448194621628,
                 "bead_mV": 5.5
               },
               "RX_1V1": {
-                "worst_load_release_margin_mV": 0.7721629715623141,
-                "minimum_slow_falling_margin_mV": 4.025895219731518,
+                "worst_load_release_margin_mV": 1.043431502751599,
+                "minimum_slow_falling_margin_mV": 4.02583602327119,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.7799666910267289,
-                "upstream_supply_drop_mV": 6.09181080018334,
+                "upstream_supply_drop_mV": 5.819842680603967,
                 "bead_mV": 1.65
               },
               "TX_1V1": {
-                "worst_load_release_margin_mV": -0.21352270352103875,
-                "minimum_slow_falling_margin_mV": 3.54326987964434,
+                "worst_load_release_margin_mV": 0.05774755032752932,
+                "minimum_slow_falling_margin_mV": 3.543208972712371,
                 "high_voltage_margin_mV": 1.0567276306707765,
                 "local_supply_drop_mV": 0.2798628118363431,
-                "upstream_supply_drop_mV": 5.924846790307714,
+                "upstream_supply_drop_mV": 5.652878670728285,
                 "bead_mV": 3.3
               }
             },
@@ -4216,7 +4216,7 @@
       "drc": {
         "$schema": "https://schemas.kicad.org/drc.v1.json",
         "coordinate_units": "mm",
-        "date": "2026-12-06T00:16:02+0900",
+        "date": "2026-12-06T00:24:40+0900",
         "kicad_version": "9.0.7",
         "schematic_parity": [],
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
@@ -4229,62 +4229,17 @@
       "power_sch_sha256": "27721690b1a31cae19d2d47422292da36652ff86554de8f323de2da5af3abb74"
     },
     "remaining_inner_supply_necks": {
-      "source_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+      "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
       "baseline": "Continuous smaller-width segments between two wider arms, excluding endpoints at same-net pad/via lands and branching endpoints. The hypothetical trial uses the narrower of the two adjoining widths along the original centerline.",
       "limits": "Analysis of saved copper and drills. Reserve is 0.010 mm over the geometrical clearance thresholds. Current, temperature and manufacturability require separate validation.",
       "whole_pcb_width_transition_counts": {
         "within_land": 257,
-        "along_centerline": 1092,
+        "along_centerline": 1056,
         "branch": 25
       },
-      "count": 160,
-      "with_10um_widening_reserve": 3,
+      "count": 155,
+      "with_10um_widening_reserve": 2,
       "rows": [
-        {
-          "net": "CORE_1V1",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.8,
-          "adjacent_width_mm": [
-            1.0,
-            1.16
-          ],
-          "full_trial_width_mm": 1.0,
-          "length_mm": 1.3806854,
-          "transition_points_mm": [
-            [
-              116.55,
-              91.925
-            ],
-            [
-              116.95,
-              93.14
-            ]
-          ],
-          "segments": [
-            "12908c44-8145-464b-a765-460e2dbaddc6",
-            "22d0f929-6170-4022-97ae-1750e15bc30c",
-            "28312851-18bc-4543-b29c-4a9cefeb21ec",
-            "35f53a8c-7054-4e07-9bba-feb686c931ad",
-            "57d3b6a4-ef72-48cb-8a7d-ab2edba27e88",
-            "8bbbad27-e638-4a9d-b743-4cbcfcd39d3e",
-            "91687661-4511-46dc-ab32-986c8262b1e1",
-            "9354303b-33ce-4cbb-9f3d-56cd6ebf5c99",
-            "a42a2bdb-a791-4ab0-b72c-b3f676e2e079",
-            "c7d53423-7716-455b-b403-fa226c52249e",
-            "db009ec4-ae44-4450-83df-e95953877949",
-            "fc24c41e-8006-4daa-8813-11196f08f542"
-          ],
-          "limiting_item": {
-            "margin_mm": 0.16553722930029935,
-            "clearance_in_width_trial_mm": 0.29053722930029935,
-            "object_type": "copper",
-            "object_label": "SERDES_1V1",
-            "uuid": "9e8400be-2a33-4c7e-9dc6-5fe40aa758ec",
-            "required_mm": 0.125
-          },
-          "limiting_segment": "12908c44-8145-464b-a765-460e2dbaddc6",
-          "has_10um_reserve": true
-        },
         {
           "net": "SLOT_3V3",
           "layer": "In3.Cu",
@@ -4387,51 +4342,15 @@
           "has_10um_reserve": false
         },
         {
-          "net": "SERDES_1V1",
-          "layer": "In4.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.5,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 3.3020298,
-          "transition_points_mm": [
-            [
-              114.686,
-              80.37347
-            ],
-            [
-              116.326938,
-              78.2977
-            ]
-          ],
-          "segments": [
-            "7136af2c-73e8-44df-8780-7354e05f1eed",
-            "75e8fdcc-c4dd-463b-a510-07b76cef86bc",
-            "ed40b5e6-0fe7-4cea-be55-dae956caa587"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.09840245461682529,
-            "clearance_in_width_trial_mm": 0.026597545383174714,
-            "object_type": "copper",
-            "object_label": "USB_VPLL3V3",
-            "uuid": "380e5321-90bc-4eb1-8ad3-bb7ea3f087fa",
-            "required_mm": 0.125
-          },
-          "limiting_segment": "ed40b5e6-0fe7-4cea-be55-dae956caa587",
-          "has_10um_reserve": false
-        },
-        {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "from_width_mm": 0.25,
           "adjacent_width_mm": [
             0.3,
             0.3
           ],
           "full_trial_width_mm": 0.3,
-          "length_mm": 3.189744,
+          "length_mm": 3.4134193,
           "transition_points_mm": [
             [
               117.466025,
@@ -4443,29 +4362,151 @@
             ]
           ],
           "segments": [
-            "cb4612c3-8870-4a5d-9ac3-212885511d79"
+            "05c71840-a918-47db-9991-a5b05d9d0d68",
+            "1c2b0d8f-845a-4391-b419-bf282a421f15",
+            "6a937b12-5542-4df5-9e19-39ecaca4a7b2",
+            "ce37c892-5752-4989-8dcc-b5b8864ef6ed"
           ],
           "limiting_item": {
-            "margin_mm": -0.05000000000000568,
-            "clearance_in_width_trial_mm": 0.07499999999999432,
+            "margin_mm": -0.01589700000000846,
+            "clearance_in_width_trial_mm": 0.11410299999999154,
             "object_type": "copper",
-            "object_label": "USB_CC1",
-            "uuid": "7ccb0af0-8e14-47be-bbe8-be644a4f35a5",
-            "required_mm": 0.125
+            "object_label": "USB_BRIDGE_5V",
+            "uuid": "635a5fa8-dc36-42fe-a3da-54995d127af2",
+            "required_mm": 0.13
           },
-          "limiting_segment": "cb4612c3-8870-4a5d-9ac3-212885511d79",
+          "limiting_segment": "ce37c892-5752-4989-8dcc-b5b8864ef6ed",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.6,
+            0.6
+          ],
+          "full_trial_width_mm": 0.6,
+          "length_mm": 3.3741279,
+          "transition_points_mm": [
+            [
+              112.475,
+              76.775
+            ],
+            [
+              114.874358,
+              78.375
+            ]
+          ],
+          "segments": [
+            "0ef1e7e8-2fc7-4079-841e-18bd866ed4a3",
+            "13c2f1b0-35ff-415f-81a3-9218c7f10a14",
+            "1d518afc-2c57-45fc-957b-d723093ea3b3",
+            "1f3ed0ba-325a-4e39-a4ec-82ecd22d15df",
+            "2236a426-02c4-4ff4-a5d9-def18fdb59b2",
+            "2893dea9-b2a8-4f2f-9f62-c1a0627969b3",
+            "2c8f4d0a-7fd0-4e08-8e93-663ee0088338",
+            "330513dc-a7b9-4fad-8a16-f80fd0369dba",
+            "3b83beff-e0d4-4967-aa76-99f13ecb7355",
+            "95a88c57-e992-47f4-a396-216bb6940881",
+            "cc44a748-25a1-4ce8-8d49-c644a92fbd4d",
+            "fbf6e1e8-7a1a-4d91-aaf7-64e1e388519d"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.13881290917096423,
+            "clearance_in_width_trial_mm": -0.008812909170964223,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "45693df1-360d-447d-939a-d440c52d78c8",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "330513dc-a7b9-4fad-8a16-f80fd0369dba",
           "has_10um_reserve": false
         },
         {
           "net": "SERDES_1V1",
           "layer": "In4.Cu",
+          "from_width_mm": 0.35,
+          "adjacent_width_mm": [
+            0.5,
+            0.5
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 3.3662003,
+          "transition_points_mm": [
+            [
+              114.686,
+              80.37347
+            ],
+            [
+              116.326938,
+              78.2977
+            ]
+          ],
+          "segments": [
+            "4ea23008-0890-4d0a-9f29-418db9389faf",
+            "6bbddc0a-1495-4ae1-b242-d765e6f6bcdf",
+            "8a97a3e6-7e82-4299-ba12-13811b1f3846"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.06380000000000047,
+            "clearance_in_width_trial_mm": 0.06119999999999953,
+            "object_type": "copper",
+            "object_label": "USB_VPLL3V3",
+            "uuid": "bbe4c74a-20f3-4f83-bc39-f8a3e9f34ece",
+            "required_mm": 0.125
+          },
+          "limiting_segment": "8a97a3e6-7e82-4299-ba12-13811b1f3846",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
           "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.5,
+            0.6
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 3.0881951,
+          "transition_points_mm": [
+            [
+              122.250641,
+              78.375
+            ],
+            [
+              124.824999,
+              78.899999
+            ]
+          ],
+          "segments": [
+            "2893adad-3bfe-4b0e-9261-68e7da761d56",
+            "6ca9b8db-c283-48a4-8b3b-5b9385e6a765",
+            "7e1c198a-1400-4e43-96df-943268979b9a",
+            "afefa420-b1b2-40db-9193-06af0f804557",
+            "cdbdab54-92dd-4945-9b2f-26d82de2ef1d"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.06687018285337443,
+            "clearance_in_width_trial_mm": 0.05812981714662557,
+            "object_type": "copper",
+            "object_label": "USB_CC1",
+            "uuid": "b90aa88d-5147-4d83-9c3b-db88868171e4",
+            "required_mm": 0.125
+          },
+          "limiting_segment": "7e1c198a-1400-4e43-96df-943268979b9a",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In4.Cu",
+          "from_width_mm": 0.45,
           "adjacent_width_mm": [
             0.6,
             0.5
           ],
           "full_trial_width_mm": 0.5,
-          "length_mm": 2.985854,
+          "length_mm": 3.0604124,
           "transition_points_mm": [
             [
               116.433,
@@ -4477,29 +4518,31 @@
             ]
           ],
           "segments": [
-            "0277f040-237a-401c-a855-0f3ccc7c4ba6"
+            "32e978e4-5de9-4b0e-9d41-f7f706d98c54",
+            "bba48293-669f-4a90-bbec-d41d80ae3c26",
+            "d9cf8bfb-0925-42b2-9e3b-5e4764f1b65d"
           ],
           "limiting_item": {
-            "margin_mm": -0.0981999999999914,
-            "clearance_in_width_trial_mm": 0.026800000000008595,
+            "margin_mm": -0.018000000000000682,
+            "clearance_in_width_trial_mm": 0.10699999999999932,
             "object_type": "copper",
-            "object_label": "SERDES_2V5",
-            "uuid": "cbf2d7b1-1697-4670-8d70-e70a3b3f8c78",
+            "object_label": "CORE_GROUP_OK",
+            "uuid": "9989e5f0-5e32-417f-901a-e8da618ad8df",
             "required_mm": 0.125
           },
-          "limiting_segment": "0277f040-237a-401c-a855-0f3ccc7c4ba6",
+          "limiting_segment": "32e978e4-5de9-4b0e-9d41-f7f706d98c54",
           "has_10um_reserve": false
         },
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "from_width_mm": 0.25,
           "adjacent_width_mm": [
             0.6,
             0.3
           ],
           "full_trial_width_mm": 0.3,
-          "length_mm": 2.8220384,
+          "length_mm": 3.0409761,
           "transition_points_mm": [
             [
               106.3375,
@@ -4511,21 +4554,20 @@
             ]
           ],
           "segments": [
-            "0d12c713-dc6e-4707-8ebb-baa7823123d7",
-            "ac961e0b-a73b-40e7-870f-e01a164a175d",
-            "bd567042-aeea-46b2-867e-43bccfce5e69",
-            "ea01f592-ea5f-43c2-a008-d2d5e89afa1b",
-            "ec21d93d-ec7d-4b36-9d40-51ffa5e051ed"
+            "32544db7-ff97-483d-9742-12ea98f22c76",
+            "4b4860ea-47fb-426e-9a49-f23e18c58899",
+            "68078767-7117-4059-a88f-5c817fd2bb9d",
+            "7a883901-f917-46ab-9738-0393028e0929"
           ],
           "limiting_item": {
-            "margin_mm": -0.05500000000000568,
-            "clearance_in_width_trial_mm": 0.07499999999999432,
+            "margin_mm": -0.01874999999999602,
+            "clearance_in_width_trial_mm": 0.11125000000000398,
             "object_type": "copper",
             "object_label": "GND",
-            "uuid": "1fa1925d-569f-493d-bea1-3f9e6ed294df",
+            "uuid": "a3e55b0a-5a40-46cc-b760-002586893fb7",
             "required_mm": 0.13
           },
-          "limiting_segment": "ac961e0b-a73b-40e7-870f-e01a164a175d",
+          "limiting_segment": "7a883901-f917-46ab-9738-0393028e0929",
           "has_10um_reserve": false
         },
         {
@@ -4582,39 +4624,39 @@
         },
         {
           "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "layer": "In5.Cu",
+          "from_width_mm": 0.5,
           "adjacent_width_mm": [
-            0.5,
-            0.3
+            0.6,
+            0.6
           ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 2.7045816,
+          "full_trial_width_mm": 0.6,
+          "length_mm": 2.2166644,
           "transition_points_mm": [
             [
-              122.250641,
-              78.375
+              102.35,
+              77.713157
             ],
             [
-              124.69,
-              78.765
+              102.35,
+              79.855263
             ]
           ],
           "segments": [
-            "7833e089-0232-4261-b33b-c3169a84882e",
-            "a8813a9a-d3f8-4570-ab10-0a444e217be2",
-            "c11607a1-0894-40d3-b186-54ed37dbe513",
-            "e1bee2ad-2f71-4f91-9be0-20e4ab267202"
+            "84bf788f-a0a1-40d7-ba3f-d4772483d4c9",
+            "8e38a144-802d-4af7-813e-210f4b10808b",
+            "8e694c76-73cd-48a6-9a3f-4934369924ef",
+            "d3cb4a8c-833a-4149-86ef-887adb2f7001"
           ],
           "limiting_item": {
-            "margin_mm": -0.04999999999999144,
-            "clearance_in_width_trial_mm": 0.07500000000000856,
+            "margin_mm": -0.04000000000001358,
+            "clearance_in_width_trial_mm": 0.08999999999998642,
             "object_type": "copper",
-            "object_label": "USB_VBUS_5V",
-            "uuid": "05c2036d-9992-45e8-bd36-bf644c9fe29c",
-            "required_mm": 0.125
+            "object_label": "GND",
+            "uuid": "1f6099d2-9cdd-4334-821b-e3549db2807e",
+            "required_mm": 0.13
           },
-          "limiting_segment": "a8813a9a-d3f8-4570-ab10-0a444e217be2",
+          "limiting_segment": "8e694c76-73cd-48a6-9a3f-4934369924ef",
           "has_10um_reserve": false
         },
         {
@@ -4656,13 +4698,13 @@
         {
           "net": "IO_1V8",
           "layer": "In5.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.45,
           "adjacent_width_mm": [
             0.5,
             0.8
           ],
           "full_trial_width_mm": 0.5,
-          "length_mm": 2.0721068,
+          "length_mm": 2.1632338,
           "transition_points_mm": [
             [
               102.0,
@@ -4674,56 +4716,20 @@
             ]
           ],
           "segments": [
-            "851ba867-a5dd-458c-902e-05e6acbf22a2",
-            "a4b1771f-9527-432e-8cec-f11821841c2f"
+            "3eafb604-f40a-44e3-bdce-6e1427007dce",
+            "8b6f07d6-0c2a-4419-a21d-753fdc894768",
+            "a22be3e1-25e0-440d-b8b7-816d7f18283e",
+            "cde7b560-a550-4fd0-99c4-168447e2fd9f"
           ],
           "limiting_item": {
-            "margin_mm": -0.08000000000000285,
-            "clearance_in_width_trial_mm": 0.04999999999999716,
+            "margin_mm": -0.00017243942703548676,
+            "clearance_in_width_trial_mm": 0.12982756057296452,
             "object_type": "copper",
-            "object_label": "PG_IO",
-            "uuid": "e5b32548-a6d8-46f2-8a0b-0b23460ed83c",
+            "object_label": "AUX_2V5",
+            "uuid": "e60d3ad6-c1dc-4cc1-9eca-2b6827e35f6b",
             "required_mm": 0.13
           },
-          "limiting_segment": "a4b1771f-9527-432e-8cec-f11821841c2f",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.6,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 2.00579,
-          "transition_points_mm": [
-            [
-              102.35,
-              77.713157
-            ],
-            [
-              102.35,
-              79.718947
-            ]
-          ],
-          "segments": [
-            "2087f36b-f440-4b53-a059-5e43c857d462",
-            "2f2e61ed-e8ac-4aa4-80c8-90294a870a17",
-            "43ae64d0-ae76-41b2-bcc4-45a55ca2fdf0",
-            "70ba624c-1673-48bc-8316-3cdebac0a87f",
-            "b300bf1d-aaa3-4822-b1a2-f3944f7db505"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.08000000000000285,
-            "clearance_in_width_trial_mm": 0.04999999999999716,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "1f6099d2-9cdd-4334-821b-e3549db2807e",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "43ae64d0-ae76-41b2-bcc4-45a55ca2fdf0",
+          "limiting_segment": "cde7b560-a550-4fd0-99c4-168447e2fd9f",
           "has_10um_reserve": false
         },
         {
@@ -4781,17 +4787,17 @@
         {
           "net": "CORE_1V1",
           "layer": "In5.Cu",
-          "from_width_mm": 0.67,
+          "from_width_mm": 1.0,
           "adjacent_width_mm": [
-            1.0,
+            1.2,
             1.48
           ],
-          "full_trial_width_mm": 1.0,
-          "length_mm": 1.8395386,
+          "full_trial_width_mm": 1.2,
+          "length_mm": 1.9192706,
           "transition_points_mm": [
             [
-              118.316666,
-              84.191666
+              118.180555,
+              84.055555
             ],
             [
               117.91,
@@ -4799,20 +4805,20 @@
             ]
           ],
           "segments": [
-            "21b88e1f-97da-4655-9608-538f47a5cca6",
-            "417f948a-a545-434b-964c-4ad292f75f9d",
-            "4f3152ee-f755-4490-a15c-ccb9dd894dd4",
-            "cf6bd874-976d-43d5-8d11-cd1e1e0cf6f5"
+            "2dc700d9-7d1b-4b33-9dbb-b3a80cbe4724",
+            "563a8bbb-07b7-497d-8f39-f467de1c0b67",
+            "8ea71046-dbbc-4ae6-8a80-c39b56ca158a",
+            "ac534752-0aeb-4f1a-ad19-c7cf41d02326"
           ],
           "limiting_item": {
-            "margin_mm": -0.13221199518633575,
-            "clearance_in_width_trial_mm": -0.0022119951863357468,
+            "margin_mm": -0.08964811261066852,
+            "clearance_in_width_trial_mm": 0.04035188738933149,
             "object_type": "copper",
             "object_label": "FT_TDI",
             "uuid": "9e5622c4-3b11-40c9-a241-109e1c16f4f2",
             "required_mm": 0.13
           },
-          "limiting_segment": "21b88e1f-97da-4655-9608-538f47a5cca6",
+          "limiting_segment": "563a8bbb-07b7-497d-8f39-f467de1c0b67",
           "has_10um_reserve": false
         },
         {
@@ -4854,6 +4860,43 @@
           "has_10um_reserve": false
         },
         {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.4,
+          "adjacent_width_mm": [
+            0.5,
+            0.6
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.6997018,
+          "transition_points_mm": [
+            [
+              110.526,
+              84.75
+            ],
+            [
+              111.775,
+              84.675
+            ]
+          ],
+          "segments": [
+            "780514f7-68a9-45a7-844a-fc824e81a447",
+            "bc205b60-42a6-42db-9566-35489f619bc1",
+            "c2fedaf1-d83d-4317-8798-7b9213b21492",
+            "f1187961-96fc-4283-b44c-ffb7506ccf89"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.04250000000000853,
+            "clearance_in_width_trial_mm": 0.08749999999999147,
+            "object_type": "copper",
+            "object_label": "USB_FT3V3",
+            "uuid": "a883a321-1468-4434-874d-58dd6c74c1e4",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "bc205b60-42a6-42db-9566-35489f619bc1",
+          "has_10um_reserve": false
+        },
+        {
           "net": "AUX_2V5",
           "layer": "In5.Cu",
           "from_width_mm": 0.3,
@@ -4889,39 +4932,41 @@
           "has_10um_reserve": false
         },
         {
-          "net": "VIN_PROTECTED",
+          "net": "SERDES_1V1",
           "layer": "In5.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.18,
           "adjacent_width_mm": [
-            0.5,
-            0.6
+            0.3,
+            0.3
           ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 1.6348353,
+          "full_trial_width_mm": 0.3,
+          "length_mm": 1.6245545,
           "transition_points_mm": [
             [
-              110.526,
-              84.75
+              113.15,
+              103.837499
             ],
             [
-              111.775,
-              84.675
+              114.328571,
+              102.896428
             ]
           ],
           "segments": [
-            "1a768275-6e8f-4aa6-ad33-71c00e8979a1",
-            "44115a6f-9aea-4642-ae19-05964066ea76",
-            "99a98435-7939-40ba-a4fe-1a6dd90cb8cf"
+            "180a34bc-6fb0-4d3a-a08b-f2653e2b44d3",
+            "44ffa39a-c29d-4ee5-88ad-3d9e90679060",
+            "bb42bba1-cfc8-4815-ad77-a0e7f2eddbf9",
+            "e9e3c285-c736-4f77-8fd9-4c3c4b3ef09b",
+            "f74893f0-6356-4f2d-94f9-2f6d4b2e0e1a"
           ],
           "limiting_item": {
-            "margin_mm": -0.08000000000000285,
-            "clearance_in_width_trial_mm": 0.04999999999999716,
+            "margin_mm": -0.05220110448892501,
+            "clearance_in_width_trial_mm": 0.077798895511075,
             "object_type": "copper",
-            "object_label": "USB_FT3V3",
-            "uuid": "a883a321-1468-4434-874d-58dd6c74c1e4",
+            "object_label": "IO_1V8",
+            "uuid": "94c262d9-892e-4f70-81d6-dc1fe025054b",
             "required_mm": 0.13
           },
-          "limiting_segment": "1a768275-6e8f-4aa6-ad33-71c00e8979a1",
+          "limiting_segment": "f74893f0-6356-4f2d-94f9-2f6d4b2e0e1a",
           "has_10um_reserve": false
         },
         {
@@ -4963,35 +5008,152 @@
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
+          "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.5,
+            0.5
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.5367299,
+          "transition_points_mm": [
+            [
+              102.56875,
+              77.225
+            ],
+            [
+              103.5,
+              77.95
+            ]
+          ],
+          "segments": [
+            "371d8470-72a8-44f2-b734-db349c843629",
+            "419938bf-0080-4f9a-95b2-20d77e446ced",
+            "4369dd7f-9e56-43e7-abb4-0f331cfe407c",
+            "9700d762-850e-4aff-ac00-7c9453ec3cc5",
+            "d8e6a189-6aac-4dd4-b746-aef3117b2638",
+            "e2b2463d-9ae7-45d5-aabc-03c5859eefd5"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.09249925787819241,
+            "clearance_in_width_trial_mm": 0.037500742121807595,
+            "object_type": "copper",
+            "object_label": "IO_1V8",
+            "uuid": "dae6a3be-a237-44de-b524-2686957bb58b",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "419938bf-0080-4f9a-95b2-20d77e446ced",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.4,
+          "adjacent_width_mm": [
+            0.6,
+            0.5
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.5205707,
+          "transition_points_mm": [
+            [
+              108.254545,
+              90.35
+            ],
+            [
+              107.65,
+              91.35
+            ]
+          ],
+          "segments": [
+            "0b18f8b6-a770-4be7-ac7a-44dbe788e032",
+            "1e07b084-c72b-44ce-9d34-3ac1706dc942",
+            "7082767a-c9ac-4b9a-b4ff-3a9f4acb894d",
+            "85b8943f-da3f-4d81-9d80-593f19e31f93"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.04772194021223236,
+            "clearance_in_width_trial_mm": 0.08227805978776764,
+            "object_type": "copper",
+            "object_label": "USB_MAIN_FAULT_N",
+            "uuid": "0e8c288c-9b2f-4b1a-8f61-bf51b84c59e1",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "0b18f8b6-a770-4be7-ac7a-44dbe788e032",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In2.Cu",
           "from_width_mm": 0.18,
           "adjacent_width_mm": [
             0.3,
             0.3
           ],
           "full_trial_width_mm": 0.3,
-          "length_mm": 1.569231,
+          "length_mm": 1.5124867,
           "transition_points_mm": [
             [
-              122.580769,
-              78.2
+              112.88,
+              102.895
             ],
             [
-              124.15,
-              78.2
+              112.221428,
+              103.989285
             ]
           ],
           "segments": [
-            "137bce8c-479a-4ebf-a23b-a5ffdd3bc8cd"
+            "3e2c8381-e0b3-4825-b7a5-a2d68f4a501a",
+            "62c32b07-2847-4c22-be39-ed0ed13b24ce",
+            "7f042471-01d1-42c2-ae4a-92bda8a097d1",
+            "c757b26d-f028-4c6a-98b2-6ef459ad91c9"
           ],
           "limiting_item": {
-            "margin_mm": -0.025000000000000022,
-            "clearance_in_width_trial_mm": 0.09999999999999998,
+            "margin_mm": -0.040000000000005115,
+            "clearance_in_width_trial_mm": 0.08999999999999489,
             "object_type": "copper",
-            "object_label": "USB_VBUS_5V",
-            "uuid": "05c2036d-9992-45e8-bd36-bf644c9fe29c",
-            "required_mm": 0.125
+            "object_label": "KELVIN_IO_1V8",
+            "uuid": "d4a7ce9b-f14e-4199-ae9e-b835a1bf0614",
+            "required_mm": 0.13
           },
-          "limiting_segment": "137bce8c-479a-4ebf-a23b-a5ffdd3bc8cd",
+          "limiting_segment": "7f042471-01d1-42c2-ae4a-92bda8a097d1",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.5,
+          "adjacent_width_mm": [
+            0.6,
+            0.6
+          ],
+          "full_trial_width_mm": 0.6,
+          "length_mm": 1.4701502,
+          "transition_points_mm": [
+            [
+              103.457692,
+              96.607691
+            ],
+            [
+              103.85,
+              97.8
+            ]
+          ],
+          "segments": [
+            "930ed7b0-0120-4cf1-bbd3-50e07f905f9c",
+            "96bab24e-3827-463d-8ee9-2ae24f464a91",
+            "b61354e3-d203-4dd4-98fe-93692f0e4df4",
+            "cfcaebaa-bb94-4c1b-a6b9-4606fecc792c",
+            "f28e82e7-f011-415b-9f2c-20a5b33bd21b"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.04683630963340574,
+            "clearance_in_width_trial_mm": 0.08316369036659427,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "3dc4f937-01c7-442d-8126-6962c7a76d8d",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "930ed7b0-0120-4cf1-bbd3-50e07f905f9c",
           "has_10um_reserve": false
         },
         {
@@ -5079,39 +5241,77 @@
           "has_10um_reserve": false
         },
         {
-          "net": "VIN_PROTECTED",
-          "layer": "In5.Cu",
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
           "from_width_mm": 0.3,
           "adjacent_width_mm": [
             0.6,
             0.5
           ],
           "full_trial_width_mm": 0.5,
-          "length_mm": 1.3702042,
+          "length_mm": 1.4415692,
           "transition_points_mm": [
             [
-              108.254545,
-              90.35
+              106.96,
+              77.69
             ],
             [
-              107.65,
-              91.35
+              108.090909,
+              77.35
             ]
           ],
           "segments": [
-            "0c36240b-39fb-4958-8efd-9ba1eea56ebf",
-            "75aa7f7c-f864-4201-9c1a-137aa24ba948",
-            "cb54febb-34f8-4ac9-9e27-77717e9dfb87"
+            "1eea9771-5460-419e-ae9c-f4a0e3f5cb8e",
+            "a6f1f88f-2729-4d1b-8572-e7d378626dce",
+            "a7de3b75-242b-4976-b1bc-f4d6d2fe0015",
+            "daf4b283-8836-452a-a17e-52ff6a3261f0"
           ],
           "limiting_item": {
-            "margin_mm": -0.09291081234217236,
-            "clearance_in_width_trial_mm": 0.03708918765782765,
+            "margin_mm": -0.08856149418213333,
+            "clearance_in_width_trial_mm": 0.04143850581786668,
             "object_type": "copper",
-            "object_label": "USB_BRIDGE_5V",
-            "uuid": "a1d8d239-ff96-4f01-96f2-9dbe4bdbf78a",
+            "object_label": "GND",
+            "uuid": "4721c3a5-250a-4536-9cef-2de3441d3187",
             "required_mm": 0.13
           },
-          "limiting_segment": "cb54febb-34f8-4ac9-9e27-77717e9dfb87",
+          "limiting_segment": "1eea9771-5460-419e-ae9c-f4a0e3f5cb8e",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.5,
+          "adjacent_width_mm": [
+            0.6,
+            0.6
+          ],
+          "full_trial_width_mm": 0.6,
+          "length_mm": 1.4094593,
+          "transition_points_mm": [
+            [
+              108.745454,
+              90.05
+            ],
+            [
+              109.65,
+              89.4
+            ]
+          ],
+          "segments": [
+            "3686bf96-982e-4a1b-b1d5-86e0ba0cb0f9",
+            "45b17d26-47a3-4579-aa68-a3eda93c08f7",
+            "823da551-3e6f-4935-87b5-2af6939ce74a",
+            "95ff9e25-4eac-4356-9f4d-fbffb980057a"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.03462063394600229,
+            "clearance_in_width_trial_mm": 0.09537936605399772,
+            "object_type": "copper",
+            "object_label": "USB_FT_CORE1V8",
+            "uuid": "49d30b7e-40b7-4d75-9557-a9e5c14ddb2e",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "823da551-3e6f-4935-87b5-2af6939ce74a",
           "has_10um_reserve": false
         },
         {
@@ -5150,9 +5350,84 @@
           "has_10um_reserve": false
         },
         {
+          "net": "IO_1V8",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.5,
+          "adjacent_width_mm": [
+            0.6,
+            0.6
+          ],
+          "full_trial_width_mm": 0.6,
+          "length_mm": 1.2988532,
+          "transition_points_mm": [
+            [
+              121.916666,
+              91.633333
+            ],
+            [
+              122.62,
+              90.74
+            ]
+          ],
+          "segments": [
+            "032fd17b-7879-4927-b4e1-edada9f402b5",
+            "04f23dfa-e275-4a5c-911c-06c80f3d92b3",
+            "804df55f-2c3e-4779-83a6-35daa8635444",
+            "a15e7eaa-29a0-463d-b8d1-1b4501ebeb25"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.02461000000000302,
+            "clearance_in_width_trial_mm": 0.10538999999999699,
+            "object_type": "copper",
+            "object_label": "USB_FT3V3",
+            "uuid": "c4748be9-dc4c-44a2-8832-2cc1b37a25b0",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "804df55f-2c3e-4779-83a6-35daa8635444",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.5,
+          "adjacent_width_mm": [
+            0.8,
+            0.8
+          ],
+          "full_trial_width_mm": 0.8,
+          "length_mm": 1.2856367,
+          "transition_points_mm": [
+            [
+              120.657142,
+              92.842857
+            ],
+            [
+              121.516666,
+              92.033333
+            ]
+          ],
+          "segments": [
+            "348cd1e7-1b73-4b63-afa5-d3953f8914f9",
+            "4ba9a907-fd35-477f-a30e-9089e3011c08",
+            "7eec73d4-bc78-43f8-88de-e82a209d6899",
+            "9372a5cf-3872-4e12-b0c9-b75ceabac58d",
+            "c921c06e-29c5-4a86-b792-b93bdb00a619"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.12542299497872933,
+            "clearance_in_width_trial_mm": 0.004577005021270675,
+            "object_type": "copper",
+            "object_label": "USB_FT_RESET_N",
+            "uuid": "4b083cd8-0e4e-4539-b314-6aff50c499d7",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "c921c06e-29c5-4a86-b792-b93bdb00a619",
+          "has_10um_reserve": false
+        },
+        {
           "net": "SERDES_1V1",
           "layer": "In4.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.4,
           "adjacent_width_mm": [
             0.5,
             0.5
@@ -5170,9 +5445,9 @@
             ]
           ],
           "segments": [
-            "25037d63-adeb-4e3e-91b2-d77ed71e9bbf",
-            "ad51dc6b-ff9c-4098-b6ed-0ecc54705fc2",
-            "e9be13f2-7815-4def-aa74-f8397a3841f8"
+            "40f9dbb8-f4bb-4c19-9f82-e289ed2a7581",
+            "5cfba8d4-f561-4950-b0c6-8702bd82a2c0",
+            "dce115ea-bab6-43a0-b564-e5acd6e3f54e"
           ],
           "limiting_item": {
             "margin_mm": -0.027400000000004643,
@@ -5182,7 +5457,7 @@
             "uuid": "1cee1c9d-3df4-479a-92eb-8d7a1d5ab117",
             "required_mm": 0.13
           },
-          "limiting_segment": "25037d63-adeb-4e3e-91b2-d77ed71e9bbf",
+          "limiting_segment": "dce115ea-bab6-43a0-b564-e5acd6e3f54e",
           "has_10um_reserve": false
         },
         {
@@ -5257,38 +5532,113 @@
         {
           "net": "SERDES_1V1",
           "layer": "In2.Cu",
-          "from_width_mm": 0.125,
+          "from_width_mm": 0.3,
           "adjacent_width_mm": [
-            0.3,
-            0.18
+            0.6,
+            0.6
           ],
-          "full_trial_width_mm": 0.18,
-          "length_mm": 1.2503674,
+          "full_trial_width_mm": 0.6,
+          "length_mm": 1.2440723,
           "transition_points_mm": [
             [
-              112.88,
-              102.895
+              114.6,
+              93.290625
             ],
             [
-              112.385714,
-              103.907142
+              114.661698,
+              92.196926
             ]
           ],
           "segments": [
-            "05fe7824-2506-484f-a12c-ffc7227f40b7",
-            "30bfb600-9ac0-4d6d-8cc0-8b1bfaca6ffb",
-            "ed011c29-a911-46ea-a40d-3eb7203e5073",
-            "f1e032ff-1894-41b1-ae80-29ee1e057a55"
+            "0e2168f8-1386-44f5-8619-cdb0f966b480",
+            "35d9e785-d806-4e99-81fe-45e492797918",
+            "38c968f9-3a7c-49b4-af04-6df5d0d9f701",
+            "75c3954c-b4bd-4465-b547-408c8b7b8118",
+            "7ced1e4b-f789-4317-b881-588c60a5c095"
           ],
           "limiting_item": {
-            "margin_mm": -0.01999999999999713,
-            "clearance_in_width_trial_mm": 0.11000000000000287,
+            "margin_mm": -0.09859205588715836,
+            "clearance_in_width_trial_mm": 0.031407944112841646,
             "object_type": "copper",
-            "object_label": "RX_1V1",
-            "uuid": "f829eb2c-80bc-44a6-8e12-c4cca4b20d19",
+            "object_label": "ALL_RAILS_OK",
+            "uuid": "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
             "required_mm": 0.13
           },
-          "limiting_segment": "05fe7824-2506-484f-a12c-ffc7227f40b7",
+          "limiting_segment": "35d9e785-d806-4e99-81fe-45e492797918",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.5,
+            0.6
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.2191638,
+          "transition_points_mm": [
+            [
+              118.609523,
+              98.615476
+            ],
+            [
+              119.3,
+              97.925
+            ]
+          ],
+          "segments": [
+            "702e89ce-4bef-4c55-af94-605475a6038d",
+            "81d7a03a-3256-4b31-8df2-1af99d5d81f4",
+            "92c9b190-366a-4ef8-bc85-0dc844379d1f",
+            "f2f4d8f5-5db9-4d1b-a9a2-5f69269db932"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.0803122473913756,
+            "clearance_in_width_trial_mm": 0.0496877526086244,
+            "object_type": "copper",
+            "object_label": "IO_1V8",
+            "uuid": "049f268d-f966-4147-a92c-768ed32e52bf",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "92c9b190-366a-4ef8-bc85-0dc844379d1f",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.6,
+            0.5
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.2191636,
+          "transition_points_mm": [
+            [
+              117.780952,
+              99.444047
+            ],
+            [
+              118.471428,
+              98.753571
+            ]
+          ],
+          "segments": [
+            "1cbad60a-0989-44e4-890c-cc2e64f112f3",
+            "20b64969-b733-4fcc-a404-a0e02fcd1828",
+            "256d8256-1d18-4143-b403-62e97408c5a9",
+            "a2eb0dc2-978f-42a4-9a33-8660b3117683"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.060217251053027,
+            "clearance_in_width_trial_mm": 0.069782748946973,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "4aeb7357-dec5-496b-a51f-627f1a046593",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "256d8256-1d18-4143-b403-62e97408c5a9",
           "has_10um_reserve": false
         },
         {
@@ -5398,41 +5748,6 @@
           "has_10um_reserve": false
         },
         {
-          "net": "CORE_1V1",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.8,
-          "adjacent_width_mm": [
-            1.48,
-            1.0
-          ],
-          "full_trial_width_mm": 1.0,
-          "length_mm": 1.1689894,
-          "transition_points_mm": [
-            [
-              117.91,
-              88.130454
-            ],
-            [
-              118.6,
-              89.013636
-            ]
-          ],
-          "segments": [
-            "76d90206-f772-484d-812a-ffa3f8a7fb6e",
-            "a056609f-be29-49a2-85d6-02bd97eb5734"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.05949559438675289,
-            "clearance_in_width_trial_mm": 0.06550440561324711,
-            "object_type": "copper",
-            "object_label": "FT_TDI",
-            "uuid": "8b4149d8-3da6-448c-9fb7-108b400622c6",
-            "required_mm": 0.125
-          },
-          "limiting_segment": "76d90206-f772-484d-812a-ffa3f8a7fb6e",
-          "has_10um_reserve": false
-        },
-        {
           "net": "AUX_2V5",
           "layer": "In5.Cu",
           "from_width_mm": 0.3,
@@ -5539,39 +5854,114 @@
           "has_10um_reserve": false
         },
         {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "net": "VIN_PROTECTED",
+          "layer": "In3.Cu",
+          "from_width_mm": 0.3,
           "adjacent_width_mm": [
-            0.3,
-            0.3
+            0.6,
+            0.5
           ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 1.0436145,
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.0645584,
           "transition_points_mm": [
             [
-              102.6125,
-              77.4
+              101.225,
+              105.5075
             ],
             [
-              103.3,
-              77.95
+              101.225,
+              104.5175
             ]
           ],
           "segments": [
-            "6a1ebb8a-ce74-43a7-b796-e2cf6d49cb03",
-            "be9d5dff-81de-411c-b055-06f6313ab5d7",
-            "cd786c46-b881-4df3-aeb3-7e75e545d371"
+            "0b84dfbb-7a5c-4225-b9ee-288f8dee9750",
+            "1ffe25ca-d128-4804-bd25-630740dc4520",
+            "87a89379-17b6-4c1f-8128-7ca3cefaaf61",
+            "94683a0d-f395-44ad-8b4a-70500a79c042",
+            "9eeaafa0-5e7c-4897-8edb-eb082c15f95e"
           ],
           "limiting_item": {
-            "margin_mm": -0.03,
-            "clearance_in_width_trial_mm": 0.1,
+            "margin_mm": -0.07189898177784448,
+            "clearance_in_width_trial_mm": 0.05810101822215552,
             "object_type": "copper",
-            "object_label": "IO_1V8",
-            "uuid": "dae6a3be-a237-44de-b524-2686957bb58b",
+            "object_label": "GND",
+            "uuid": "dc7dd2ed-507f-4b3a-b776-2ba6098314a5",
             "required_mm": 0.13
           },
-          "limiting_segment": "be9d5dff-81de-411c-b055-06f6313ab5d7",
+          "limiting_segment": "0b84dfbb-7a5c-4225-b9ee-288f8dee9750",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.3,
+          "adjacent_width_mm": [
+            0.6,
+            0.5
+          ],
+          "full_trial_width_mm": 0.5,
+          "length_mm": 1.0589334,
+          "transition_points_mm": [
+            [
+              114.6,
+              94.66875
+            ],
+            [
+              114.6,
+              95.653125
+            ]
+          ],
+          "segments": [
+            "1100ba00-a1fc-431d-89fe-e7349e255942",
+            "219f1398-c9c5-4d2b-9317-dfa17c5779ce",
+            "3ebf1395-266a-49bf-986b-13b498d9b637",
+            "d719f2ed-78be-422f-b19a-73af57c3ce19"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.052499999999999436,
+            "clearance_in_width_trial_mm": 0.07750000000000057,
+            "object_type": "copper",
+            "object_label": "JTAG_ISOLATE_N",
+            "uuid": "782aafc1-5bd7-4b26-9004-94fc217e4bbf",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "3ebf1395-266a-49bf-986b-13b498d9b637",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.5,
+          "adjacent_width_mm": [
+            0.6,
+            0.6
+          ],
+          "full_trial_width_mm": 0.6,
+          "length_mm": 1.0389958,
+          "transition_points_mm": [
+            [
+              103.56,
+              85.729999
+            ],
+            [
+              103.0975,
+              86.5925
+            ]
+          ],
+          "segments": [
+            "1d6621cf-04cd-4849-ba8d-8d5ce1ddbf78",
+            "ab08418b-5cc2-41d0-9541-26f9258ef993",
+            "fc0b5efe-4810-4d3c-a990-ed6e2b139702"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.04260568976156698,
+            "clearance_in_width_trial_mm": 0.08739431023843303,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "40061421-5e64-4424-bb66-031469be0af9",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "1d6621cf-04cd-4849-ba8d-8d5ce1ddbf78",
           "has_10um_reserve": false
         },
         {
@@ -5646,6 +6036,41 @@
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
+          "from_width_mm": 0.75,
+          "adjacent_width_mm": [
+            0.8,
+            0.8
+          ],
+          "full_trial_width_mm": 0.8,
+          "length_mm": 1.0145303,
+          "transition_points_mm": [
+            [
+              126.05,
+              80.1
+            ],
+            [
+              127.005357,
+              80.242857
+            ]
+          ],
+          "segments": [
+            "13a1275f-1146-410d-b363-fdae6eba4c63",
+            "32c80218-c3f2-46ab-816a-028912ad35f4"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.02214299999999869,
+            "clearance_in_width_trial_mm": 0.10785700000000131,
+            "object_type": "copper",
+            "object_label": "FT_PWREN_N",
+            "uuid": "26bd4be9-a064-44a5-a0cb-970ffe081d83",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "32c80218-c3f2-46ab-816a-028912ad35f4",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
           "from_width_mm": 0.8,
           "adjacent_width_mm": [
             1.0,
@@ -5678,44 +6103,9 @@
           "has_10um_reserve": false
         },
         {
-          "net": "IO_1V8",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.5,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 1.009872,
-          "transition_points_mm": [
-            [
-              103.588461,
-              96.73846
-            ],
-            [
-              103.85,
-              97.639999
-            ]
-          ],
-          "segments": [
-            "3151e714-b2c1-4dd9-acce-fb041dbb1a34",
-            "435877a4-a90d-497f-8384-c917265cb352"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.05961000000001093,
-            "clearance_in_width_trial_mm": 0.07038999999998907,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "3dc4f937-01c7-442d-8126-6962c7a76d8d",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "435877a4-a90d-497f-8384-c917265cb352",
-          "has_10um_reserve": false
-        },
-        {
           "net": "VIN_PROTECTED",
           "layer": "In3.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.35,
           "adjacent_width_mm": [
             0.6,
             0.6
@@ -5733,7 +6123,7 @@
             ]
           ],
           "segments": [
-            "fb94dfb6-4c33-4df0-82d9-2a7d7da94b89"
+            "a5d52908-607a-4225-9adb-ce2010aa1c16"
           ],
           "limiting_item": {
             "margin_mm": -0.11589599999999961,
@@ -5743,7 +6133,7 @@
             "uuid": "b72c11f3-ce11-4f9d-9989-65911a0076f8",
             "required_mm": 0.13
           },
-          "limiting_segment": "fb94dfb6-4c33-4df0-82d9-2a7d7da94b89",
+          "limiting_segment": "a5d52908-607a-4225-9adb-ce2010aa1c16",
           "has_10um_reserve": false
         },
         {
@@ -5921,6 +6311,41 @@
           "has_10um_reserve": false
         },
         {
+          "net": "CORE_1V1",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.35,
+          "adjacent_width_mm": [
+            0.53,
+            0.45
+          ],
+          "full_trial_width_mm": 0.45,
+          "length_mm": 0.9769863,
+          "transition_points_mm": [
+            [
+              117.51,
+              96.01
+            ],
+            [
+              117.299999,
+              96.900001
+            ]
+          ],
+          "segments": [
+            "4bc75d46-d5ff-4473-a1aa-85cd032a597b",
+            "a3e50729-9f66-40df-b970-6bd06ee43a2b"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.044999999999997736,
+            "clearance_in_width_trial_mm": 0.08500000000000227,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "2d3aa68d-2ac5-4cb0-9dbe-8d11fdb57958",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "a3e50729-9f66-40df-b970-6bd06ee43a2b",
+          "has_10um_reserve": false
+        },
+        {
           "net": "VIN_PROTECTED",
           "layer": "In3.Cu",
           "from_width_mm": 0.6,
@@ -5952,77 +6377,6 @@
             "required_mm": 0.125
           },
           "limiting_segment": "b2136a17-5271-409d-a64e-882c2cbb44f8",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.6,
-          "adjacent_width_mm": [
-            0.8,
-            0.8
-          ],
-          "full_trial_width_mm": 0.8,
-          "length_mm": 0.9659788,
-          "transition_points_mm": [
-            [
-              126.05,
-              80.1
-            ],
-            [
-              127.005357,
-              80.242857
-            ]
-          ],
-          "segments": [
-            "1e209471-b1c2-4b37-abef-96e016c76a32",
-            "25ae9614-b57b-484f-8481-17aecf6e6c06",
-            "2e022281-729d-4078-8b70-9007225cc192"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.08959951706903468,
-            "clearance_in_width_trial_mm": 0.04040048293096532,
-            "object_type": "copper",
-            "object_label": "FT_PWREN_N",
-            "uuid": "26bd4be9-a064-44a5-a0cb-970ffe081d83",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "2e022281-729d-4078-8b70-9007225cc192",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "IO_1V8",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.6,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 0.9533087,
-          "transition_points_mm": [
-            [
-              121.916666,
-              91.633333
-            ],
-            [
-              122.535,
-              90.919999
-            ]
-          ],
-          "segments": [
-            "3d8cd4c8-6b6c-48cc-a8f6-ddfe88852751",
-            "5d0860db-2cc7-46f6-9474-cc189e7662a2"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.09583149503755589,
-            "clearance_in_width_trial_mm": 0.03416850496244411,
-            "object_type": "copper",
-            "object_label": "USB_FT3V3",
-            "uuid": "c4748be9-dc4c-44a2-8832-2cc1b37a25b0",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "3d8cd4c8-6b6c-48cc-a8f6-ddfe88852751",
           "has_10um_reserve": false
         },
         {
@@ -6063,36 +6417,72 @@
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "from_width_mm": 0.25,
           "adjacent_width_mm": [
             0.3,
             0.3
           ],
           "full_trial_width_mm": 0.3,
-          "length_mm": 0.9017075,
+          "length_mm": 0.9058173,
           "transition_points_mm": [
             [
-              113.1125,
-              77.4875
+              113.225,
+              78.725
             ],
             [
-              113.8,
-              78.0
+              113.907142,
+              79.0
             ]
           ],
           "segments": [
-            "9ecbaf40-cf55-4300-bd98-39bcd4ca79cb",
-            "d24d4a45-5a02-4b13-b4f1-ba871cfe502b"
+            "14162aae-24a3-4c9d-bb86-60501abc1e13",
+            "3f6768cd-0390-44e9-8d7d-45620affe3f3",
+            "79701f79-c91a-43c1-8b9f-c0b7aabcce2a"
           ],
           "limiting_item": {
-            "margin_mm": -0.035585349171108255,
-            "clearance_in_width_trial_mm": 0.09441465082889175,
+            "margin_mm": -0.013058261758401218,
+            "clearance_in_width_trial_mm": 0.11694173824159879,
             "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "d56dddf9-6ae6-4f5d-8c0e-ea833a615748",
+            "object_label": "USB_CC1",
+            "uuid": "398b7e8a-f6d3-4c59-8db8-8c1f1496f074",
             "required_mm": 0.13
           },
-          "limiting_segment": "9ecbaf40-cf55-4300-bd98-39bcd4ca79cb",
+          "limiting_segment": "79701f79-c91a-43c1-8b9f-c0b7aabcce2a",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "from_width_mm": 0.25,
+          "adjacent_width_mm": [
+            0.3,
+            0.3
+          ],
+          "full_trial_width_mm": 0.3,
+          "length_mm": 0.905357,
+          "transition_points_mm": [
+            [
+              112.66875,
+              76.96875
+            ],
+            [
+              112.95,
+              77.592857
+            ]
+          ],
+          "segments": [
+            "4c523d6a-d2f4-4952-9db3-0f551d2b4abb",
+            "ce4b95a2-8607-42aa-839a-d12506a30305"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.021100000000002977,
+            "clearance_in_width_trial_mm": 0.10889999999999703,
+            "object_type": "copper",
+            "object_label": "USB_VBUS_5V",
+            "uuid": "12d2e48a-9e7e-44c8-8883-72cefbdc97c2",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "ce4b95a2-8607-42aa-839a-d12506a30305",
           "has_10um_reserve": false
         },
         {
@@ -6133,75 +6523,73 @@
           "has_10um_reserve": false
         },
         {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "from_width_mm": 0.45,
           "adjacent_width_mm": [
-            0.3,
-            0.6
+            0.6,
+            0.5
           ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.8510977,
+          "full_trial_width_mm": 0.5,
+          "length_mm": 0.843258,
           "transition_points_mm": [
             [
-              114.125,
-              78.075
+              104.115,
+              84.695
             ],
             [
-              114.874358,
-              78.375
+              103.745,
+              85.384999
             ]
           ],
           "segments": [
-            "96bf9604-9c70-476b-ab0b-38b99643dfb2",
-            "c1c3a50b-4209-4a31-a2c1-a31051730bb5",
-            "d296b858-eda2-40a2-8328-67cabb47359c"
+            "0212fcfd-b61f-4a57-904d-789dc30938f5",
+            "d79ffa7b-b7ff-4a2b-931f-cd1208386131"
           ],
           "limiting_item": {
-            "margin_mm": -0.05573593128808513,
-            "clearance_in_width_trial_mm": 0.07426406871191488,
+            "margin_mm": -0.006747825385288175,
+            "clearance_in_width_trial_mm": 0.12325217461471183,
             "object_type": "copper",
             "object_label": "GND",
-            "uuid": "45693df1-360d-447d-939a-d440c52d78c8",
+            "uuid": "6a92adf6-4a84-4152-92ca-24593ed81b99",
             "required_mm": 0.13
           },
-          "limiting_segment": "c1c3a50b-4209-4a31-a2c1-a31051730bb5",
+          "limiting_segment": "d79ffa7b-b7ff-4a2b-931f-cd1208386131",
           "has_10um_reserve": false
         },
         {
           "net": "IO_1V8",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.3,
+          "layer": "In5.Cu",
+          "from_width_mm": 0.55,
           "adjacent_width_mm": [
-            0.5,
-            0.5
+            0.6,
+            0.6
           ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 0.8143485,
+          "full_trial_width_mm": 0.6,
+          "length_mm": 0.8247115,
           "transition_points_mm": [
             [
-              120.792857,
-              92.707142
+              104.528268,
+              83.830655
             ],
             [
-              121.383333,
-              92.166666
+              104.2075,
+              84.5225
             ]
           ],
           "segments": [
-            "1727501a-5a0d-46e9-9713-0d8486487076",
-            "883232cf-b915-47ca-aab7-2f7ebc0df91b",
-            "b15a45a2-c6d8-4930-9057-1b78a10a6c48"
+            "56205ead-4c18-48eb-bdc2-cf8684ca1771",
+            "f391a16f-379a-4b86-900c-84dc88c1b136"
           ],
           "limiting_item": {
-            "margin_mm": -0.0850249926563943,
-            "clearance_in_width_trial_mm": 0.04497500734360571,
+            "margin_mm": 8.658925936261275e-05,
+            "clearance_in_width_trial_mm": 0.13008658925936262,
             "object_type": "copper",
-            "object_label": "USB_FT_RESET_N",
-            "uuid": "4b083cd8-0e4e-4539-b314-6aff50c499d7",
+            "object_label": "USB_SWITCHED_5V",
+            "uuid": "5aaa835e-b2aa-4032-862f-675e9141c470",
             "required_mm": 0.13
           },
-          "limiting_segment": "b15a45a2-c6d8-4930-9057-1b78a10a6c48",
+          "limiting_segment": "56205ead-4c18-48eb-bdc2-cf8684ca1771",
           "has_10um_reserve": false
         },
         {
@@ -6243,7 +6631,7 @@
         {
           "net": "VIN_PROTECTED",
           "layer": "In5.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.35,
           "adjacent_width_mm": [
             0.5,
             0.6
@@ -6261,7 +6649,7 @@
             ]
           ],
           "segments": [
-            "63f95907-47e2-4fbd-94b6-a42e975f735e"
+            "4ad00f23-fb01-4ca1-98be-70ef0666495e"
           ],
           "limiting_item": {
             "margin_mm": -0.05499999999999716,
@@ -6271,13 +6659,49 @@
             "uuid": "c8529910-422d-40eb-a8a0-8446b86ebf85",
             "required_mm": 0.13
           },
-          "limiting_segment": "63f95907-47e2-4fbd-94b6-a42e975f735e",
+          "limiting_segment": "4ad00f23-fb01-4ca1-98be-70ef0666495e",
+          "has_10um_reserve": false
+        },
+        {
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "from_width_mm": 0.8,
+          "adjacent_width_mm": [
+            1.0,
+            1.0
+          ],
+          "full_trial_width_mm": 1.0,
+          "length_mm": 0.7976359,
+          "transition_points_mm": [
+            [
+              109.5,
+              116.2
+            ],
+            [
+              109.735714,
+              115.5
+            ]
+          ],
+          "segments": [
+            "0269bebd-72d2-4141-88a4-cb00e39b6b07",
+            "130d0a26-9ac7-4dfa-a1da-23ae322692e9",
+            "f2a0f0e3-73ca-41ff-9e1c-e695461f8616"
+          ],
+          "limiting_item": {
+            "margin_mm": -0.03977251508358326,
+            "clearance_in_width_trial_mm": 0.09022748491641674,
+            "object_type": "copper",
+            "object_label": "GND",
+            "uuid": "5124c7b6-0068-4cc6-8a6e-747b125b8af2",
+            "required_mm": 0.13
+          },
+          "limiting_segment": "130d0a26-9ac7-4dfa-a1da-23ae322692e9",
           "has_10um_reserve": false
         },
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.35,
           "adjacent_width_mm": [
             0.5,
             0.6
@@ -6295,7 +6719,7 @@
             ]
           ],
           "segments": [
-            "1b134dc2-0872-4b0e-b350-d4822e6bb0ba"
+            "a27f50bc-0edc-49ac-bd0e-65ab395c5ea1"
           ],
           "limiting_item": {
             "margin_mm": -0.0658969999999971,
@@ -6305,42 +6729,7 @@
             "uuid": "c6d7d27e-29ca-4a8b-a55f-cfbef31fb8e9",
             "required_mm": 0.13
           },
-          "limiting_segment": "1b134dc2-0872-4b0e-b350-d4822e6bb0ba",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.7960507,
-          "transition_points_mm": [
-            [
-              113.225,
-              78.725
-            ],
-            [
-              113.907142,
-              79.0
-            ]
-          ],
-          "segments": [
-            "1d7ce52e-415c-41d8-a17e-5cb99f26241e",
-            "bff9d4ed-de25-4511-8fbc-272d82c1c16e"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.03,
-            "clearance_in_width_trial_mm": 0.1,
-            "object_type": "copper",
-            "object_label": "USB_CC1",
-            "uuid": "398b7e8a-f6d3-4c59-8db8-8c1f1496f074",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "1d7ce52e-415c-41d8-a17e-5cb99f26241e",
+          "limiting_segment": "a27f50bc-0edc-49ac-bd0e-65ab395c5ea1",
           "has_10um_reserve": false
         },
         {
@@ -6443,110 +6832,6 @@
             "required_mm": 0.13
           },
           "limiting_segment": "a623dbd1-3422-4f63-ac32-bfb19e42393d",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "SERDES_1V1",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.5
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.7875,
-          "transition_points_mm": [
-            [
-              114.6,
-              94.865625
-            ],
-            [
-              114.6,
-              95.653125
-            ]
-          ],
-          "segments": [
-            "38e296ce-d69f-4989-980b-401e16fe2d45",
-            "7dc6d43c-0c84-4515-8ec1-7e820512f253",
-            "96162c98-769e-46e1-ada5-bb5211c18f60"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.04250000000000287,
-            "clearance_in_width_trial_mm": 0.08749999999999714,
-            "object_type": "copper",
-            "object_label": "JTAG_ISOLATE_N",
-            "uuid": "782aafc1-5bd7-4b26-9004-94fc217e4bbf",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "7dc6d43c-0c84-4515-8ec1-7e820512f253",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "IO_1V8",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.5,
-            0.6
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 0.782944,
-          "transition_points_mm": [
-            [
-              103.4675,
-              85.902499
-            ],
-            [
-              103.0975,
-              86.5925
-            ]
-          ],
-          "segments": [
-            "9477625c-753f-47c4-af85-9003054cd6da"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.06540020161931093,
-            "clearance_in_width_trial_mm": 0.06459979838068908,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "40061421-5e64-4424-bb66-031469be0af9",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "9477625c-753f-47c4-af85-9003054cd6da",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "IO_1V8",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.6,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 0.7829423,
-          "transition_points_mm": [
-            [
-              104.115,
-              84.695
-            ],
-            [
-              103.745,
-              85.384999
-            ]
-          ],
-          "segments": [
-            "25968fde-994c-4864-8790-d206f86b4d6f"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.07791627409362883,
-            "clearance_in_width_trial_mm": 0.05208372590637117,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "6a92adf6-4a84-4152-92ca-24593ed81b99",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "25968fde-994c-4864-8790-d206f86b4d6f",
           "has_10um_reserve": false
         },
         {
@@ -6789,41 +7074,6 @@
           "has_10um_reserve": false
         },
         {
-          "net": "IO_1V8",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.6,
-            0.6
-          ],
-          "full_trial_width_mm": 0.6,
-          "length_mm": 0.7630325,
-          "transition_points_mm": [
-            [
-              104.528268,
-              83.830655
-            ],
-            [
-              104.2075,
-              84.5225
-            ]
-          ],
-          "segments": [
-            "3007c996-57ff-4c59-b356-0bcbec63c281",
-            "d4943685-6a44-4f37-a3f5-3f3205b10526"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.10636973283918183,
-            "clearance_in_width_trial_mm": 0.023630267160818175,
-            "object_type": "copper",
-            "object_label": "USB_SWITCHED_5V",
-            "uuid": "5aaa835e-b2aa-4032-862f-675e9141c470",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "3007c996-57ff-4c59-b356-0bcbec63c281",
-          "has_10um_reserve": false
-        },
-        {
           "net": "AUX_2V5",
           "layer": "In5.Cu",
           "from_width_mm": 0.18,
@@ -6855,42 +7105,6 @@
             "required_mm": 0.13
           },
           "limiting_segment": "3b3c8904-d66f-4ab3-9b6f-24f3a9bd98fa",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.5
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.76162,
-          "transition_points_mm": [
-            [
-              107.35,
-              77.3
-            ],
-            [
-              108.090909,
-              77.35
-            ]
-          ],
-          "segments": [
-            "168208bf-6be4-4654-b411-b7309cabbbfd",
-            "25d6c32e-0305-402f-accf-186e7cd92ef9",
-            "bed3f024-5acf-4a7a-84da-e453dd2c618c"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.05500000000000568,
-            "clearance_in_width_trial_mm": 0.07499999999999432,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "4721c3a5-250a-4536-9cef-2de3441d3187",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "bed3f024-5acf-4a7a-84da-e453dd2c618c",
           "has_10um_reserve": false
         },
         {
@@ -6959,41 +7173,6 @@
             "required_mm": 0.13
           },
           "limiting_segment": "edbecdec-596e-4786-9640-191f52bd2185",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "VIN_PROTECTED",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.5,
-            0.5
-          ],
-          "full_trial_width_mm": 0.5,
-          "length_mm": 0.7520963,
-          "transition_points_mm": [
-            [
-              108.90909,
-              89.95
-            ],
-            [
-              109.525,
-              89.525
-            ]
-          ],
-          "segments": [
-            "04183683-b496-4644-a2b3-9a9f5f5de43b",
-            "e8848d3e-89bd-42a0-8832-0c361be54d5a"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.09545179259594078,
-            "clearance_in_width_trial_mm": 0.03454820740405923,
-            "object_type": "copper",
-            "object_label": "USB_FT_CORE1V8",
-            "uuid": "49d30b7e-40b7-4d75-9557-a9e5c14ddb2e",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "04183683-b496-4644-a2b3-9a9f5f5de43b",
           "has_10um_reserve": false
         },
         {
@@ -7101,42 +7280,6 @@
           "has_10um_reserve": false
         },
         {
-          "net": "VIN_PROTECTED",
-          "layer": "In3.Cu",
-          "from_width_mm": 0.2,
-          "adjacent_width_mm": [
-            0.3,
-            0.5
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.7425,
-          "transition_points_mm": [
-            [
-              101.225,
-              105.26
-            ],
-            [
-              101.225,
-              104.5175
-            ]
-          ],
-          "segments": [
-            "02c70d45-d8a7-4332-a3f0-3910623d3b57",
-            "115933e2-71f9-42c5-a80e-ce6f3c271978",
-            "bca33b4a-1a16-4765-b9ec-5982e9468257"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.025389000000002965,
-            "clearance_in_width_trial_mm": 0.10461099999999704,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "dc7dd2ed-507f-4b3a-b776-2ba6098314a5",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "02c70d45-d8a7-4332-a3f0-3910623d3b57",
-          "has_10um_reserve": false
-        },
-        {
           "net": "SELECTED_3V3",
           "layer": "In4.Cu",
           "from_width_mm": 0.5,
@@ -7203,41 +7346,6 @@
             "required_mm": 0.13
           },
           "limiting_segment": "740fee9f-908b-4254-9902-08b6e88488e9",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.7406046,
-          "transition_points_mm": [
-            [
-              112.66875,
-              76.96875
-            ],
-            [
-              112.95,
-              77.592857
-            ]
-          ],
-          "segments": [
-            "0221fe22-27f3-4df5-b9b9-55385b9c86a8",
-            "2ec82bff-870e-405c-895e-bc64959da5e8"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.033037803611997124,
-            "clearance_in_width_trial_mm": 0.09696219638800288,
-            "object_type": "copper",
-            "object_label": "USB_VBUS_5V",
-            "uuid": "12d2e48a-9e7e-44c8-8883-72cefbdc97c2",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "2ec82bff-870e-405c-895e-bc64959da5e8",
           "has_10um_reserve": false
         },
         {
@@ -7447,42 +7555,6 @@
           "has_10um_reserve": false
         },
         {
-          "net": "SERDES_1V1",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.7316458,
-          "transition_points_mm": [
-            [
-              114.6,
-              93.09375
-            ],
-            [
-              114.641132,
-              92.364617
-            ]
-          ],
-          "segments": [
-            "82821648-883c-4c0f-8c7f-5ddefdb111ea",
-            "ce4d6913-3069-44b6-9be1-0969cde1de5f",
-            "cf500115-cc66-42d6-9966-f0a35a40461a"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.0424999999999886,
-            "clearance_in_width_trial_mm": 0.0875000000000114,
-            "object_type": "copper",
-            "object_label": "ALL_RAILS_OK",
-            "uuid": "dd3fdca8-8f2d-4e2c-a76e-6044f76bf2d8",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "cf500115-cc66-42d6-9966-f0a35a40461a",
-          "has_10um_reserve": false
-        },
-        {
           "net": "VIN_PROTECTED",
           "layer": "In3.Cu",
           "from_width_mm": 0.5,
@@ -7553,7 +7625,7 @@
         {
           "net": "VIN_PROTECTED",
           "layer": "In5.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.4,
           "adjacent_width_mm": [
             0.5,
             0.6
@@ -7571,7 +7643,7 @@
             ]
           ],
           "segments": [
-            "1c21958e-8c33-4b6c-b5dc-cc41f37633b0"
+            "62dbb8c6-f757-47b6-ab0f-2e66737c2c49"
           ],
           "limiting_item": {
             "margin_mm": -0.029999999999991533,
@@ -7581,76 +7653,7 @@
             "uuid": "2c8bc105-076c-4364-b07a-2083635cf922",
             "required_mm": 0.13
           },
-          "limiting_segment": "1c21958e-8c33-4b6c-b5dc-cc41f37633b0",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "SLOT_3V3",
-          "layer": "In3.Cu",
-          "from_width_mm": 0.6,
-          "adjacent_width_mm": [
-            0.8,
-            1.0
-          ],
-          "full_trial_width_mm": 0.8,
-          "length_mm": 0.702381,
-          "transition_points_mm": [
-            [
-              109.5,
-              115.966667
-            ],
-            [
-              109.735714,
-              115.5
-            ]
-          ],
-          "segments": [
-            "67b19bb5-3ab5-45f9-b94a-8d3bffa82316",
-            "83c74d5d-8a05-46c1-a21f-b8c1ffb2276b"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.030000000000000027,
-            "clearance_in_width_trial_mm": 0.09999999999999998,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "5124c7b6-0068-4cc6-8a6e-747b125b8af2",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "67b19bb5-3ab5-45f9-b94a-8d3bffa82316",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "CORE_1V1",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.3,
-          "adjacent_width_mm": [
-            0.53,
-            0.35
-          ],
-          "full_trial_width_mm": 0.35,
-          "length_mm": 0.68,
-          "transition_points_mm": [
-            [
-              117.51,
-              96.01
-            ],
-            [
-              117.51,
-              96.69
-            ]
-          ],
-          "segments": [
-            "120f210e-4304-4966-8841-39fe331b4c3a"
-          ],
-          "limiting_item": {
-            "margin_mm": 0.00500000000000228,
-            "clearance_in_width_trial_mm": 0.13500000000000228,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "2d3aa68d-2ac5-4cb0-9dbe-8d11fdb57958",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "120f210e-4304-4966-8841-39fe331b4c3a",
+          "limiting_segment": "62dbb8c6-f757-47b6-ab0f-2e66737c2c49",
           "has_10um_reserve": false
         },
         {
@@ -7690,7 +7693,7 @@
         {
           "net": "SERDES_1V1",
           "layer": "In4.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.4,
           "adjacent_width_mm": [
             0.5,
             0.6
@@ -7708,7 +7711,7 @@
             ]
           ],
           "segments": [
-            "d140e500-109b-4b1e-8467-8130e0f6b89f"
+            "7d928080-49e2-4299-922b-7833906a3b3c"
           ],
           "limiting_item": {
             "margin_mm": -0.030001000000003164,
@@ -7718,7 +7721,7 @@
             "uuid": "3db1c954-aa00-48f0-92b2-753800928dee",
             "required_mm": 0.13
           },
-          "limiting_segment": "d140e500-109b-4b1e-8467-8130e0f6b89f",
+          "limiting_segment": "7d928080-49e2-4299-922b-7833906a3b3c",
           "has_10um_reserve": false
         },
         {
@@ -8002,74 +8005,6 @@
             0.3
           ],
           "full_trial_width_mm": 0.3,
-          "length_mm": 0.5858889,
-          "transition_points_mm": [
-            [
-              117.919047,
-              99.305952
-            ],
-            [
-              118.333333,
-              98.891666
-            ]
-          ],
-          "segments": [
-            "2ddbfcb4-772a-4d59-a9b0-973961303395"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.0380589688651915,
-            "clearance_in_width_trial_mm": 0.0919410311348085,
-            "object_type": "copper",
-            "object_label": "GND",
-            "uuid": "4aeb7357-dec5-496b-a51f-627f1a046593",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "2ddbfcb4-772a-4d59-a9b0-973961303395",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "SERDES_1V1",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.5858875,
-          "transition_points_mm": [
-            [
-              118.747619,
-              98.47738
-            ],
-            [
-              119.161904,
-              98.063095
-            ]
-          ],
-          "segments": [
-            "5631d841-9650-4474-b161-b13b462ee61d"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.03805896886519286,
-            "clearance_in_width_trial_mm": 0.09194103113480714,
-            "object_type": "copper",
-            "object_label": "IO_1V8",
-            "uuid": "049f268d-f966-4147-a92c-768ed32e52bf",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "5631d841-9650-4474-b161-b13b462ee61d",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "SERDES_1V1",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
           "length_mm": 0.5858875,
           "transition_points_mm": [
             [
@@ -8268,7 +8203,7 @@
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.4,
           "adjacent_width_mm": [
             0.5,
             0.5
@@ -8286,7 +8221,7 @@
             ]
           ],
           "segments": [
-            "51e8d712-16d7-469a-b8d6-9f688d15b2c3"
+            "158be44f-7db6-4f1b-b874-4299ac1389a6"
           ],
           "limiting_item": {
             "margin_mm": -0.03199224458044675,
@@ -8296,83 +8231,13 @@
             "uuid": "dd64b6de-b9ee-4e91-9f2f-202659677425",
             "required_mm": 0.13
           },
-          "limiting_segment": "51e8d712-16d7-469a-b8d6-9f688d15b2c3",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "SERDES_1V1",
-          "layer": "In5.Cu",
-          "from_width_mm": 0.125,
-          "adjacent_width_mm": [
-            0.18,
-            0.18
-          ],
-          "full_trial_width_mm": 0.18,
-          "length_mm": 0.5744104,
-          "transition_points_mm": [
-            [
-              113.325,
-              103.78125
-            ],
-            [
-              113.77619,
-              103.448809
-            ]
-          ],
-          "segments": [
-            "e01d3392-41e0-4f88-84e4-e34d49d65bbb",
-            "f7930786-34f9-44fe-86f2-8ba7c2a4d93b"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.020484931051871852,
-            "clearance_in_width_trial_mm": 0.10951506894812815,
-            "object_type": "copper",
-            "object_label": "KELVIN_IO_1V8",
-            "uuid": "d4a7ce9b-f14e-4199-ae9e-b835a1bf0614",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "e01d3392-41e0-4f88-84e4-e34d49d65bbb",
+          "limiting_segment": "158be44f-7db6-4f1b-b874-4299ac1389a6",
           "has_10um_reserve": false
         },
         {
           "net": "RAW_2V5",
           "layer": "In2.Cu",
-          "from_width_mm": 0.18,
-          "adjacent_width_mm": [
-            0.3,
-            0.3
-          ],
-          "full_trial_width_mm": 0.3,
-          "length_mm": 0.5732307,
-          "transition_points_mm": [
-            [
-              112.6125,
-              76.9125
-            ],
-            [
-              112.991666,
-              77.341666
-            ]
-          ],
-          "segments": [
-            "1e40d3d0-eb37-48d6-b9b5-4ce40e6dfaef",
-            "a7352b6e-6f0d-45a5-a05f-dfef34382027"
-          ],
-          "limiting_item": {
-            "margin_mm": -0.04253097225745289,
-            "clearance_in_width_trial_mm": 0.08746902774254711,
-            "object_type": "copper",
-            "object_label": "USB_VBUS_5V",
-            "uuid": "12d2e48a-9e7e-44c8-8883-72cefbdc97c2",
-            "required_mm": 0.13
-          },
-          "limiting_segment": "1e40d3d0-eb37-48d6-b9b5-4ce40e6dfaef",
-          "has_10um_reserve": false
-        },
-        {
-          "net": "RAW_2V5",
-          "layer": "In2.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.35,
           "adjacent_width_mm": [
             0.5,
             0.5
@@ -8390,7 +8255,7 @@
             ]
           ],
           "segments": [
-            "926de454-8892-4474-93ea-5cff857844b0"
+            "a9bb3119-50e9-4a6b-9f66-77b604bb0a57"
           ],
           "limiting_item": {
             "margin_mm": -0.049669914110109126,
@@ -8400,7 +8265,7 @@
             "uuid": "dd64b6de-b9ee-4e91-9f2f-202659677425",
             "required_mm": 0.13
           },
-          "limiting_segment": "926de454-8892-4474-93ea-5cff857844b0",
+          "limiting_segment": "a9bb3119-50e9-4a6b-9f66-77b604bb0a57",
           "has_10um_reserve": false
         },
         {
@@ -8440,7 +8305,7 @@
         {
           "net": "VIN_PROTECTED",
           "layer": "In5.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.4,
           "adjacent_width_mm": [
             0.5,
             0.6
@@ -8458,7 +8323,7 @@
             ]
           ],
           "segments": [
-            "6d9fb143-82fa-46b7-93d0-105ce0c6364b"
+            "95d86d42-9107-4abb-8070-f8be52e285f9"
           ],
           "limiting_item": {
             "margin_mm": -0.03199224458042532,
@@ -8468,7 +8333,7 @@
             "uuid": "1cd9c545-bc95-4309-91dc-3b9fc204d5d7",
             "required_mm": 0.13
           },
-          "limiting_segment": "6d9fb143-82fa-46b7-93d0-105ce0c6364b",
+          "limiting_segment": "95d86d42-9107-4abb-8070-f8be52e285f9",
           "has_10um_reserve": false
         },
         {
@@ -8712,7 +8577,7 @@
         {
           "net": "VIN_PROTECTED",
           "layer": "In3.Cu",
-          "from_width_mm": 0.3,
+          "from_width_mm": 0.45,
           "adjacent_width_mm": [
             0.5,
             0.5
@@ -8730,7 +8595,7 @@
             ]
           ],
           "segments": [
-            "8cb996c8-07bc-4b1c-888d-fad777b46b6f"
+            "1d9b5820-56db-4851-ae3c-858ea85895b5"
           ],
           "limiting_item": {
             "margin_mm": -0.004999999999999949,
@@ -8740,7 +8605,7 @@
             "uuid": "2d95fa61-77c5-4063-85c0-bfae9be3a007",
             "required_mm": 0.13
           },
-          "limiting_segment": "8cb996c8-07bc-4b1c-888d-fad777b46b6f",
+          "limiting_segment": "1d9b5820-56db-4851-ae3c-858ea85895b5",
           "has_10um_reserve": false
         },
         {
@@ -9839,34 +9704,34 @@
       ]
     },
     "input_geometry": {
-      "source_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+      "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
       "x61_model": {
         "active_source_pins": [
           "2",
           "24",
           "52"
         ],
-        "source_to_mux_mOhm": 40.9796486764805,
+        "source_to_mux_mOhm": 40.95360156304932,
         "scenarios": {
           "canonical_output_DC_max": {
             "currents_A": [
-              0.1759484354845532,
-              0.10181990578902468,
-              0.16106449141616055,
-              0.013262404612301425
+              0.17576563427042521,
+              0.10171415744583769,
+              0.16089710589802708,
+              0.01324862700666509
             ],
-            "total_A": 0.4520952373020398,
+            "total_A": 0.45162552462095507,
             "VIN_V": {
-              "U3.6": 2.8274039924123455,
-              "U4.6": 2.827902058947075,
-              "U5.6": 2.8269984894453524,
-              "C11.1": 2.827541542897674
+              "U3.6": 2.830344572263399,
+              "U4.6": 2.830842121224915,
+              "U5.6": 2.8299394908031905,
+              "C11.1": 2.830481979840974
             },
-            "hold_margin_mV": 75.13392676040276,
-            "loaded_recovery_margin_mV": 7.030940748341829,
-            "U5_steady_dropout_headroom_mV": 189.44147346054052,
-            "input_allocation_remaining_A": 0.24790476269796013,
-            "solver_residual_V": 7.993605777301127e-15,
+            "hold_margin_mV": 78.07436370370269,
+            "loaded_recovery_margin_mV": 9.971377691641758,
+            "U5_steady_dropout_headroom_mV": 192.38247481837868,
+            "input_allocation_remaining_A": 0.2483744753790449,
+            "solver_residual_V": 6.217248937900877e-15,
             "iterations": 10,
             "output_rail_DC_V": {
               "CORE": 1.1499432723693293,
@@ -9876,23 +9741,23 @@
           },
           "recommended_operating_ceiling_sensitivity": {
             "currents_A": [
-              0.17670390496885044,
-              0.10239586325339825,
-              0.1618692699501468,
-              0.01326541066414171
+              0.17651936433123927,
+              0.10228896395113057,
+              0.16170017314040339,
+              0.013251558290785734
             ],
-            "total_A": 0.45423444883653724,
+            "total_A": 0.4537600597135589,
             "VIN_V": {
-              "U3.6": 2.8267626574978766,
-              "U4.6": 2.827262653019259,
-              "U5.6": 2.826354873540251,
-              "C11.1": 2.826900798583479
+              "U3.6": 2.8297178719876097,
+              "U4.6": 2.830217345229062,
+              "U5.6": 2.829310514112778,
+              "C11.1": 2.8298558688056366
             },
-            "hold_margin_mV": 74.49318244620784,
-            "loaded_recovery_margin_mV": 6.39019643414691,
-            "U5_steady_dropout_headroom_mV": 188.7978575554392,
-            "input_allocation_remaining_A": 0.24576555116346271,
-            "solver_residual_V": 8.43769498715119e-15,
+            "hold_margin_mV": 77.4482526683653,
+            "loaded_recovery_margin_mV": 9.345266656304373,
+            "U5_steady_dropout_headroom_mV": 191.75349812796628,
+            "input_allocation_remaining_A": 0.24623994028644103,
+            "solver_residual_V": 6.661338147750939e-15,
             "iterations": 10,
             "output_rail_DC_V": {
               "CORE": 1.155,
@@ -9918,7 +9783,7 @@
         "relative_C11_U5_GND_other_V": 0.005,
         "sense_wire_allocation_V": 1e-05
       },
-      "source_model_sha256": "da8d0a0e0fbccbe9f0017a3bf9650e88e6aa40ccea77b6216f065c7ccca83b81",
+      "source_model_sha256": "f6ba962532be9905d0c9d8971118751dfb69b7f1cdeaae3540ef96dd0b9906b3",
       "scope": "Static three-contact supply corner with input geometry. Excludes 0.33 mA pull-up when U2 FAULT is asserted and does not qualify cold boot."
     },
     "continued_width_cleanup": {
@@ -10126,7 +9991,2208 @@
         }
       ]
     },
-    "sheet11_usb_nets_unchanged": true
+    "sheet11_usb_nets_unchanged": true,
+    "inner_trace_redraw": {
+      "source_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "previous_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+      "same_layer_count": 8,
+      "accepted": [
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              122.250641,
+              78.375
+            ],
+            [
+              122.45,
+              78.375
+            ],
+            [
+              122.7,
+              78.225
+            ],
+            [
+              124.149999,
+              78.225
+            ],
+            [
+              124.69,
+              78.765
+            ]
+          ],
+          "new_path": [
+            [
+              122.250641,
+              78.375
+            ],
+            [
+              122.505641,
+              78.12
+            ],
+            [
+              124.19032,
+              78.12
+            ],
+            [
+              124.69,
+              78.61968
+            ],
+            [
+              124.69,
+              78.765
+            ]
+          ],
+          "length_before_mm": 2.7045816255308472,
+          "length_after_mm": 2.897277691251719,
+          "original_track_uuids": [
+            "7833e089-0232-4261-b33b-c3169a84882e",
+            "a8813a9a-d3f8-4570-ab10-0a444e217be2",
+            "c11607a1-0894-40d3-b186-54ed37dbe513",
+            "e1bee2ad-2f71-4f91-9be0-20e4ab267202"
+          ],
+          "change_in_squares": 5.367861170998978
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.25,
+          "old_path": [
+            [
+              117.466025,
+              78.375
+            ],
+            [
+              120.655769,
+              78.375
+            ]
+          ],
+          "new_path": [
+            [
+              117.466025,
+              78.375
+            ],
+            [
+              117.736025,
+              78.645
+            ],
+            [
+              119.780897,
+              78.645
+            ],
+            [
+              120.050897,
+              78.375
+            ],
+            [
+              120.655769,
+              78.375
+            ]
+          ],
+          "length_before_mm": 3.1897440000000046,
+          "length_after_mm": 3.4134193236814685,
+          "original_track_uuids": [
+            "cb4612c3-8870-4a5d-9ac3-212885511d79"
+          ],
+          "change_in_squares": 4.067122705274151
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.25,
+          "old_path": [
+            [
+              106.3375,
+              81.0375
+            ],
+            [
+              106.2,
+              81.175
+            ],
+            [
+              105.275,
+              81.175
+            ],
+            [
+              104.875,
+              81.575
+            ],
+            [
+              104.875,
+              82.125
+            ],
+            [
+              104.46,
+              82.54
+            ]
+          ],
+          "new_path": [
+            [
+              106.3375,
+              81.0375
+            ],
+            [
+              105.03875,
+              81.0375
+            ],
+            [
+              105.03875,
+              81.78875
+            ],
+            [
+              104.46,
+              82.3675
+            ],
+            [
+              104.46,
+              82.54
+            ]
+          ],
+          "length_before_mm": 2.8220384181603886,
+          "length_after_mm": 3.0409760992234487,
+          "original_track_uuids": [
+            "0d12c713-dc6e-4707-8ebb-baa7823123d7",
+            "ac961e0b-a73b-40e7-870f-e01a164a175d",
+            "bd567042-aeea-46b2-867e-43bccfce5e69",
+            "ea01f592-ea5f-43c2-a008-d2d5e89afa1b",
+            "ec21d93d-ec7d-4b36-9d40-51ffa5e051ed"
+          ],
+          "change_in_squares": 3.5140868151083637
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              122.580769,
+              78.2
+            ],
+            [
+              124.15,
+              78.2
+            ]
+          ],
+          "new_path": [
+            [
+              122.580769,
+              78.2
+            ],
+            [
+              122.670769,
+              78.11
+            ],
+            [
+              124.06,
+              78.11
+            ],
+            [
+              124.15,
+              78.2
+            ]
+          ],
+          "length_before_mm": 1.569231000000002,
+          "length_after_mm": 1.6437894412271619,
+          "original_track_uuids": [
+            "137bce8c-479a-4ebf-a23b-a5ffdd3bc8cd"
+          ],
+          "change_in_squares": 3.2386518625761394
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In4.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.45,
+          "old_path": [
+            [
+              116.433,
+              101.962946
+            ],
+            [
+              116.433,
+              104.9488
+            ]
+          ],
+          "new_path": [
+            [
+              116.433,
+              101.962946
+            ],
+            [
+              116.523,
+              102.052946
+            ],
+            [
+              116.523,
+              104.8588
+            ],
+            [
+              116.433,
+              104.9488
+            ]
+          ],
+          "length_before_mm": 2.9858540000000033,
+          "length_after_mm": 3.060412441227143,
+          "original_track_uuids": [
+            "0277f040-237a-401c-a855-0f3ccc7c4ba6"
+          ],
+          "change_in_squares": 3.1519301306063605
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.125,
+          "width_after_mm": 0.18,
+          "old_path": [
+            [
+              112.88,
+              102.895
+            ],
+            [
+              112.75,
+              103.025
+            ],
+            [
+              112.75,
+              103.625
+            ],
+            [
+              112.55,
+              103.825
+            ],
+            [
+              112.385714,
+              103.907142
+            ]
+          ],
+          "new_path": [
+            [
+              112.88,
+              102.895
+            ],
+            [
+              112.88,
+              103.603928
+            ],
+            [
+              112.576786,
+              103.907142
+            ],
+            [
+              112.385714,
+              103.907142
+            ]
+          ],
+          "length_before_mm": 1.2503673602474703,
+          "length_after_mm": 1.328809351101397,
+          "original_track_uuids": [
+            "05fe7824-2506-484f-a12c-ffc7227f40b7",
+            "30bfb600-9ac0-4d6d-8cc0-8b1bfaca6ffb",
+            "ed011c29-a911-46ea-a40d-3eb7203e5073",
+            "f1e032ff-1894-41b1-ae80-29ee1e057a55"
+          ],
+          "change_in_squares": 2.620664709194223
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              102.35,
+              77.713157
+            ],
+            [
+              102.35,
+              77.907894
+            ],
+            [
+              102.35,
+              78.053946
+            ],
+            [
+              102.35,
+              78.346052
+            ],
+            [
+              102.35,
+              78.492105
+            ],
+            [
+              102.35,
+              79.718947
+            ]
+          ],
+          "new_path": [
+            [
+              102.35,
+              77.713157
+            ],
+            [
+              102.26,
+              77.803157
+            ],
+            [
+              102.26,
+              79.628947
+            ],
+            [
+              102.35,
+              79.718947
+            ]
+          ],
+          "length_before_mm": 2.0057900000000046,
+          "length_after_mm": 2.0803484412271445,
+          "original_track_uuids": [
+            "2087f36b-f440-4b53-a059-5e43c857d462",
+            "2f2e61ed-e8ac-4aa4-80c8-90294a870a17",
+            "43ae64d0-ae76-41b2-bcc4-45a55ca2fdf0",
+            "70ba624c-1673-48bc-8316-3cdebac0a87f",
+            "b300bf1d-aaa3-4822-b1a2-f3944f7db505"
+          ],
+          "change_in_squares": 2.5252697842123935
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.45,
+          "old_path": [
+            [
+              102.0,
+              88.835
+            ],
+            [
+              102.0,
+              90.2
+            ],
+            [
+              102.5,
+              90.7
+            ]
+          ],
+          "new_path": [
+            [
+              102.0,
+              88.835
+            ],
+            [
+              101.89,
+              88.945
+            ],
+            [
+              101.89,
+              89.9475
+            ],
+            [
+              102.5,
+              90.5575
+            ],
+            [
+              102.5,
+              90.7
+            ]
+          ],
+          "length_before_mm": 2.0721067811865566,
+          "length_after_mm": 2.163233764908637,
+          "original_track_uuids": [
+            "851ba867-a5dd-458c-902e-05e6acbf22a2",
+            "a4b1771f-9527-432e-8cec-f11821841c2f"
+          ],
+          "change_in_squares": 2.0998364597137735
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              102.6125,
+              77.4
+            ],
+            [
+              102.7,
+              77.75
+            ],
+            [
+              102.9,
+              77.95
+            ],
+            [
+              103.3,
+              77.95
+            ]
+          ],
+          "new_path": [
+            [
+              102.6125,
+              77.4
+            ],
+            [
+              102.6125,
+              77.69125
+            ],
+            [
+              102.95625,
+              78.035
+            ],
+            [
+              103.215,
+              78.035
+            ],
+            [
+              103.3,
+              77.95
+            ]
+          ],
+          "length_before_mm": 1.0436144547161557,
+          "length_after_mm": 1.1563440648674528,
+          "original_track_uuids": [
+            "6a1ebb8a-ce74-43a7-b796-e2cf6d49cb03",
+            "be9d5dff-81de-411c-b055-06f6313ab5d7",
+            "cd786c46-b881-4df3-aeb3-7e75e545d371"
+          ],
+          "change_in_squares": 1.9433778655315783
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              113.1125,
+              77.4875
+            ],
+            [
+              113.475,
+              77.925
+            ],
+            [
+              113.8,
+              78.0
+            ]
+          ],
+          "new_path": [
+            [
+              113.1125,
+              77.4875
+            ],
+            [
+              113.1125,
+              77.67
+            ],
+            [
+              113.4425,
+              78.0
+            ],
+            [
+              113.8,
+              78.0
+            ]
+          ],
+          "length_before_mm": 0.9017075104713355,
+          "length_after_mm": 1.0066904755831252,
+          "original_track_uuids": [
+            "9ecbaf40-cf55-4300-bd98-39bcd4ca79cb",
+            "d24d4a45-5a02-4b13-b4f1-ba871cfe502b"
+          ],
+          "change_in_squares": 1.65385125067478
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              114.6,
+              94.865625
+            ],
+            [
+              114.6,
+              95.0625
+            ],
+            [
+              114.6,
+              95.45625
+            ],
+            [
+              114.6,
+              95.653125
+            ]
+          ],
+          "new_path": [
+            [
+              114.6,
+              94.865625
+            ],
+            [
+              114.69,
+              94.955625
+            ],
+            [
+              114.69,
+              95.563125
+            ],
+            [
+              114.6,
+              95.653125
+            ]
+          ],
+          "length_before_mm": 0.7875000000000085,
+          "length_after_mm": 0.8620584412271683,
+          "original_track_uuids": [
+            "38e296ce-d69f-4989-980b-401e16fe2d45",
+            "7dc6d43c-0c84-4515-8ec1-7e820512f253",
+            "96162c98-769e-46e1-ada5-bb5211c18f60"
+          ],
+          "change_in_squares": 1.5014718625761532
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              114.125,
+              78.075
+            ],
+            [
+              114.45,
+              78.15
+            ],
+            [
+              114.675,
+              78.375
+            ],
+            [
+              114.874358,
+              78.375
+            ]
+          ],
+          "new_path": [
+            [
+              114.125,
+              78.075
+            ],
+            [
+              114.245,
+              77.955
+            ],
+            [
+              114.454358,
+              77.955
+            ],
+            [
+              114.874358,
+              78.375
+            ]
+          ],
+          "length_before_mm": 0.8510976531371038,
+          "length_after_mm": 0.9730333236814748,
+          "original_track_uuids": [
+            "96bf9604-9c70-476b-ab0b-38b99643dfb2",
+            "c1c3a50b-4209-4a31-a2c1-a31051730bb5",
+            "d296b858-eda2-40a2-8328-67cabb47359c"
+          ],
+          "change_in_squares": 1.4848758829345496
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In4.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              114.686,
+              80.37347
+            ],
+            [
+              114.686,
+              79.0056
+            ],
+            [
+              115.3939,
+              78.2977
+            ],
+            [
+              116.326938,
+              78.2977
+            ]
+          ],
+          "new_path": [
+            [
+              114.686,
+              80.37347
+            ],
+            [
+              114.686,
+              78.896054
+            ],
+            [
+              115.284354,
+              78.2977
+            ],
+            [
+              116.326938,
+              78.2977
+            ]
+          ],
+          "length_before_mm": 3.3020297808039,
+          "length_after_mm": 3.3662003419001776,
+          "original_track_uuids": [
+            "7136af2c-73e8-44df-8780-7354e05f1eed",
+            "75e8fdcc-c4dd-463b-a510-07b76cef86bc",
+            "ed40b5e6-0fe7-4cea-be55-dae956caa587"
+          ],
+          "change_in_squares": 1.389050673441064
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              107.35,
+              77.3
+            ],
+            [
+              107.85,
+              77.3
+            ],
+            [
+              107.899999,
+              77.35
+            ],
+            [
+              108.090909,
+              77.35
+            ]
+          ],
+          "new_path": [
+            [
+              107.35,
+              77.3
+            ],
+            [
+              107.505,
+              77.145
+            ],
+            [
+              107.885909,
+              77.145
+            ],
+            [
+              108.090909,
+              77.35
+            ]
+          ],
+          "length_before_mm": 0.7616199710154092,
+          "length_after_mm": 0.890025882454316,
+          "original_track_uuids": [
+            "168208bf-6be4-4654-b411-b7309cabbbfd",
+            "25d6c32e-0305-402f-accf-186e7cd92ef9",
+            "bed3f024-5acf-4a7a-84da-e453dd2c618c"
+          ],
+          "change_in_squares": 1.2644691196823308
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              110.526,
+              84.75
+            ],
+            [
+              110.85,
+              84.3
+            ],
+            [
+              111.4,
+              84.3
+            ],
+            [
+              111.775,
+              84.675
+            ]
+          ],
+          "new_path": [
+            [
+              110.526,
+              84.75
+            ],
+            [
+              110.526,
+              84.617
+            ],
+            [
+              110.8805,
+              84.2625
+            ],
+            [
+              111.3625,
+              84.2625
+            ],
+            [
+              111.775,
+              84.675
+            ]
+          ],
+          "length_before_mm": 1.6348352707169003,
+          "length_after_mm": 1.6997018023401629,
+          "original_track_uuids": [
+            "1a768275-6e8f-4aa6-ad33-71c00e8979a1",
+            "44115a6f-9aea-4642-ae19-05964066ea76",
+            "99a98435-7939-40ba-a4fe-1a6dd90cb8cf"
+          ],
+          "change_in_squares": 1.200196396539261
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              114.6,
+              93.09375
+            ],
+            [
+              114.6,
+              92.7
+            ],
+            [
+              114.620566,
+              92.532308
+            ],
+            [
+              114.641132,
+              92.364617
+            ]
+          ],
+          "new_path": [
+            [
+              114.6,
+              93.09375
+            ],
+            [
+              114.440566,
+              92.934316
+            ],
+            [
+              114.440566,
+              92.565183
+            ],
+            [
+              114.641132,
+              92.364617
+            ]
+          ],
+          "length_before_mm": 0.731645839147241,
+          "length_after_mm": 0.8782498824543042,
+          "original_track_uuids": [
+            "82821648-883c-4c0f-8c7f-5ddefdb111ea",
+            "ce4d6913-3069-44b6-9be1-0969cde1de5f",
+            "cf500115-cc66-42d6-9966-f0a35a40461a"
+          ],
+          "change_in_squares": 1.1371994981925475
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              103.588461,
+              96.73846
+            ],
+            [
+              103.85,
+              96.999999
+            ],
+            [
+              103.85,
+              97.639999
+            ]
+          ],
+          "new_path": [
+            [
+              103.588461,
+              96.73846
+            ],
+            [
+              103.98923,
+              97.139229
+            ],
+            [
+              103.98923,
+              97.500769
+            ],
+            [
+              103.85,
+              97.639999
+            ]
+          ],
+          "length_before_mm": 1.0098720008894961,
+          "length_after_mm": 1.1252139094679265,
+          "original_track_uuids": [
+            "3151e714-b2c1-4dd9-acce-fb041dbb1a34",
+            "435877a4-a90d-497f-8384-c917265cb352"
+          ],
+          "change_in_squares": 1.1158121840291342
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In4.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              114.182062,
+              106.418062
+            ],
+            [
+              114.3166,
+              106.5526
+            ],
+            [
+              114.8292,
+              106.5526
+            ],
+            [
+              115.23015,
+              106.15165
+            ]
+          ],
+          "new_path": [
+            [
+              114.182062,
+              106.418062
+            ],
+            [
+              114.3166,
+              106.5526
+            ],
+            [
+              114.8292,
+              106.5526
+            ],
+            [
+              115.23015,
+              106.15165
+            ]
+          ],
+          "length_before_mm": 1.2698943920880312,
+          "length_after_mm": 1.2698943920880312,
+          "original_track_uuids": [
+            "25037d63-adeb-4e3e-91b2-d77ed71e9bbf",
+            "ad51dc6b-ff9c-4098-b6ed-0ecc54705fc2",
+            "e9be13f2-7815-4def-aa74-f8397a3841f8"
+          ],
+          "change_in_squares": 1.058245326740026
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.55,
+          "old_path": [
+            [
+              104.528268,
+              83.830655
+            ],
+            [
+              104.3,
+              84.35
+            ],
+            [
+              104.2075,
+              84.5225
+            ]
+          ],
+          "new_path": [
+            [
+              104.528268,
+              83.830655
+            ],
+            [
+              104.2075,
+              84.151423
+            ],
+            [
+              104.2075,
+              84.5225
+            ]
+          ],
+          "length_before_mm": 0.7630324587157944,
+          "length_after_mm": 0.8247114559752942,
+          "original_track_uuids": [
+            "3007c996-57ff-4c59-b356-0bcbec63c281",
+            "d4943685-6a44-4f37-a3f5-3f3205b10526"
+          ],
+          "change_in_squares": 1.0439661545521133
+        },
+        {
+          "net": "CORE_1V1",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.67,
+          "width_after_mm": 1.0,
+          "old_path": [
+            [
+              118.316666,
+              84.191666
+            ],
+            [
+              118.452777,
+              84.327777
+            ],
+            [
+              118.4,
+              84.380554
+            ],
+            [
+              118.4,
+              85.26
+            ],
+            [
+              117.91,
+              85.75
+            ]
+          ],
+          "new_path": [
+            [
+              118.316666,
+              84.191666
+            ],
+            [
+              118.203333,
+              84.304999
+            ],
+            [
+              118.203333,
+              85.456667
+            ],
+            [
+              117.91,
+              85.75
+            ]
+          ],
+          "length_before_mm": 1.8395386169323482,
+          "length_after_mm": 1.7267805725560197,
+          "original_track_uuids": [
+            "21b88e1f-97da-4655-9608-538f47a5cca6",
+            "417f948a-a545-434b-964c-4ad292f75f9d",
+            "4f3152ee-f755-4490-a15c-ccb9dd894dd4",
+            "cf6bd874-976d-43d5-8d11-cd1e1e0cf6f5"
+          ],
+          "change_in_squares": 1.0187994527161415
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In3.Cu",
+          "width_before_mm": 0.2,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              101.225,
+              105.26
+            ],
+            [
+              101.225,
+              105.0125
+            ],
+            [
+              101.225,
+              104.765
+            ],
+            [
+              101.225,
+              104.5175
+            ]
+          ],
+          "new_path": [
+            [
+              101.225,
+              105.26
+            ],
+            [
+              101.315,
+              105.17
+            ],
+            [
+              101.315,
+              104.79875
+            ],
+            [
+              101.225,
+              104.70875
+            ],
+            [
+              101.225,
+              104.5175
+            ]
+          ],
+          "length_before_mm": 0.7425000000000068,
+          "length_after_mm": 0.8170584412271668,
+          "original_track_uuids": [
+            "02c70d45-d8a7-4332-a3f0-3910623d3b57",
+            "115933e2-71f9-42c5-a80e-ce6f3c271978",
+            "bca33b4a-1a16-4765-b9ec-5982e9468257"
+          ],
+          "change_in_squares": 0.988971862576145
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              121.916666,
+              91.633333
+            ],
+            [
+              122.45,
+              91.1
+            ],
+            [
+              122.535,
+              90.919999
+            ]
+          ],
+          "new_path": [
+            [
+              121.916666,
+              91.633333
+            ],
+            [
+              122.139166,
+              91.633333
+            ],
+            [
+              122.535,
+              91.237499
+            ],
+            [
+              122.535,
+              90.919999
+            ]
+          ],
+          "length_before_mm": 0.9533086655912762,
+          "length_after_mm": 1.0997938112483747,
+          "original_track_uuids": [
+            "3d8cd4c8-6b6c-48cc-a8f6-ddfe88852751",
+            "5d0860db-2cc7-46f6-9474-cc189e7662a2"
+          ],
+          "change_in_squares": 0.9781079294741715
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.125,
+          "width_after_mm": 0.18,
+          "old_path": [
+            [
+              113.325,
+              103.78125
+            ],
+            [
+              113.5,
+              103.725
+            ],
+            [
+              113.77619,
+              103.448809
+            ]
+          ],
+          "new_path": [
+            [
+              113.325,
+              103.78125
+            ],
+            [
+              113.564374,
+              103.78125
+            ],
+            [
+              113.77619,
+              103.569434
+            ],
+            [
+              113.77619,
+              103.448809
+            ]
+          ],
+          "length_before_mm": 0.5744103655224025,
+          "length_after_mm": 0.6595520599276199,
+          "original_track_uuids": [
+            "e01d3392-41e0-4f88-84e4-e34d49d65bbb",
+            "f7930786-34f9-44fe-86f2-8ba7c2a4d93b"
+          ],
+          "change_in_squares": 0.9311048134702209
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              112.6125,
+              76.9125
+            ],
+            [
+              112.75,
+              77.05
+            ],
+            [
+              112.991666,
+              77.341666
+            ]
+          ],
+          "new_path": [
+            [
+              112.6125,
+              76.9125
+            ],
+            [
+              112.7675,
+              76.9125
+            ],
+            [
+              112.991666,
+              77.136666
+            ],
+            [
+              112.991666,
+              77.341666
+            ]
+          ],
+          "length_before_mm": 0.5732306987121498,
+          "length_after_mm": 0.6770185974229321,
+          "original_track_uuids": [
+            "1e40d3d0-eb37-48d6-b9b5-4ce40e6dfaef",
+            "a7352b6e-6f0d-45a5-a05f-dfef34382027"
+          ],
+          "change_in_squares": 0.9278863347688362
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              103.4675,
+              85.902499
+            ],
+            [
+              103.0975,
+              86.5925
+            ]
+          ],
+          "new_path": [
+            [
+              103.4675,
+              85.902499
+            ],
+            [
+              103.0975,
+              86.272499
+            ],
+            [
+              103.0975,
+              86.5925
+            ]
+          ],
+          "length_before_mm": 0.7829440465326988,
+          "length_after_mm": 0.8432600180780464,
+          "original_track_uuids": [
+            "9477625c-753f-47c4-af85-9003054cd6da"
+          ],
+          "change_in_squares": 0.9232934522862364
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              120.792857,
+              92.707142
+            ],
+            [
+              121.2,
+              92.3
+            ],
+            [
+              121.25,
+              92.3
+            ],
+            [
+              121.383333,
+              92.166666
+            ]
+          ],
+          "new_path": [
+            [
+              120.792857,
+              92.707142
+            ],
+            [
+              120.792857,
+              92.552142
+            ],
+            [
+              121.178333,
+              92.166666
+            ],
+            [
+              121.383333,
+              92.166666
+            ]
+          ],
+          "length_before_mm": 0.8143484893389155,
+          "length_after_mm": 0.9051453871693265,
+          "original_track_uuids": [
+            "1727501a-5a0d-46e9-9713-0d8486487076",
+            "883232cf-b915-47ca-aab7-2f7ebc0df91b",
+            "b15a45a2-c6d8-4930-9057-1b78a10a6c48"
+          ],
+          "change_in_squares": 0.9042041901243989
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.25,
+          "old_path": [
+            [
+              113.225,
+              78.725
+            ],
+            [
+              113.5,
+              79.0
+            ],
+            [
+              113.907142,
+              79.0
+            ]
+          ],
+          "new_path": [
+            [
+              113.225,
+              78.725
+            ],
+            [
+              113.6325,
+              79.1325
+            ],
+            [
+              113.774642,
+              79.1325
+            ],
+            [
+              113.907142,
+              79.0
+            ]
+          ],
+          "length_before_mm": 0.7960507296526024,
+          "length_after_mm": 0.905817323681467,
+          "original_track_uuids": [
+            "1d7ce52e-415c-41d8-a17e-5cb99f26241e",
+            "bff9d4ed-de25-4511-8fbc-272d82c1c16e"
+          ],
+          "change_in_squares": 0.7992347588997011
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              108.254545,
+              90.35
+            ],
+            [
+              107.6,
+              90.75
+            ],
+            [
+              107.65,
+              91.15
+            ],
+            [
+              107.65,
+              91.35
+            ]
+          ],
+          "new_path": [
+            [
+              108.254545,
+              90.35
+            ],
+            [
+              108.002272,
+              90.35
+            ],
+            [
+              107.502272,
+              90.85
+            ],
+            [
+              107.502272,
+              91.202272
+            ],
+            [
+              107.65,
+              91.35
+            ]
+          ],
+          "length_before_mm": 1.3702042490042734,
+          "length_after_mm": 1.5205707223287885,
+          "original_track_uuids": [
+            "0c36240b-39fb-4958-8efd-9ba1eea56ebf",
+            "75aa7f7c-f864-4201-9c1a-137aa24ba948",
+            "cb54febb-34f8-4ac9-9e27-77717e9dfb87"
+          ],
+          "change_in_squares": 0.7659206908589402
+        },
+        {
+          "net": "IO_1V8",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.45,
+          "old_path": [
+            [
+              104.115,
+              84.695
+            ],
+            [
+              103.745,
+              85.384999
+            ]
+          ],
+          "new_path": [
+            [
+              104.115,
+              84.695
+            ],
+            [
+              104.115,
+              85.014999
+            ],
+            [
+              103.745,
+              85.384999
+            ]
+          ],
+          "length_before_mm": 0.7829422839526508,
+          "length_after_mm": 0.8432580180780415,
+          "original_track_uuids": [
+            "25968fde-994c-4864-8790-d206f86b4d6f"
+          ],
+          "change_in_squares": 0.7359009063354107
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              111.9,
+              84.98
+            ],
+            [
+              111.9,
+              85.7
+            ]
+          ],
+          "new_path": [
+            [
+              111.9,
+              84.98
+            ],
+            [
+              111.9,
+              85.7
+            ]
+          ],
+          "length_before_mm": 0.7199999999999989,
+          "length_after_mm": 0.7199999999999989,
+          "original_track_uuids": [
+            "1c21958e-8c33-4b6c-b5dc-cc41f37633b0"
+          ],
+          "change_in_squares": 0.5999999999999992
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In3.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.45,
+          "old_path": [
+            [
+              101.225,
+              109.219999
+            ],
+            [
+              101.225,
+              108.724999
+            ]
+          ],
+          "new_path": [
+            [
+              101.225,
+              109.219999
+            ],
+            [
+              101.225,
+              108.724999
+            ]
+          ],
+          "length_before_mm": 0.49500000000000455,
+          "length_after_mm": 0.49500000000000455,
+          "original_track_uuids": [
+            "8cb996c8-07bc-4b1c-888d-fad777b46b6f"
+          ],
+          "change_in_squares": 0.5500000000000052
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In4.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              116.1,
+              84.7271
+            ],
+            [
+              116.1,
+              85.32605
+            ]
+          ],
+          "new_path": [
+            [
+              116.1,
+              84.7271
+            ],
+            [
+              116.1,
+              85.32605
+            ]
+          ],
+          "length_before_mm": 0.5989500000000021,
+          "length_after_mm": 0.5989500000000021,
+          "original_track_uuids": [
+            "d140e500-109b-4b1e-8467-8130e0f6b89f"
+          ],
+          "change_in_squares": 0.4991250000000018
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.25,
+          "old_path": [
+            [
+              112.66875,
+              76.96875
+            ],
+            [
+              112.95,
+              77.25
+            ],
+            [
+              112.95,
+              77.592857
+            ]
+          ],
+          "new_path": [
+            [
+              112.66875,
+              76.96875
+            ],
+            [
+              112.95,
+              76.96875
+            ],
+            [
+              112.95,
+              77.592857
+            ]
+          ],
+          "length_before_mm": 0.7406045644174281,
+          "length_after_mm": 0.9053569999999951,
+          "original_track_uuids": [
+            "0221fe22-27f3-4df5-b9b9-55385b9c86a8",
+            "2ec82bff-870e-405c-895e-bc64959da5e8"
+          ],
+          "change_in_squares": 0.49304180231906436
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              117.919047,
+              99.305952
+            ],
+            [
+              118.333333,
+              98.891666
+            ]
+          ],
+          "new_path": [
+            [
+              117.919047,
+              99.305952
+            ],
+            [
+              118.333333,
+              99.305952
+            ],
+            [
+              118.333333,
+              98.891666
+            ]
+          ],
+          "length_before_mm": 0.5858888799012959,
+          "length_after_mm": 0.8285719999999941,
+          "original_track_uuids": [
+            "2ddbfcb4-772a-4d59-a9b0-973961303395"
+          ],
+          "change_in_squares": 0.49303155500721907
+        },
+        {
+          "net": "SERDES_1V1",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.18,
+          "width_after_mm": 0.3,
+          "old_path": [
+            [
+              118.747619,
+              98.47738
+            ],
+            [
+              119.161904,
+              98.063095
+            ]
+          ],
+          "new_path": [
+            [
+              118.747619,
+              98.47738
+            ],
+            [
+              119.161904,
+              98.47738
+            ],
+            [
+              119.161904,
+              98.063095
+            ]
+          ],
+          "length_before_mm": 0.5858874656877371,
+          "length_after_mm": 0.8285699999999991,
+          "original_track_uuids": [
+            "5631d841-9650-4474-b161-b13b462ee61d"
+          ],
+          "change_in_squares": 0.49303036493187546
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              125.1,
+              79.15
+            ],
+            [
+              125.507142,
+              79.557142
+            ]
+          ],
+          "new_path": [
+            [
+              125.1,
+              79.15
+            ],
+            [
+              125.507142,
+              79.557142
+            ]
+          ],
+          "length_before_mm": 0.5757857382117072,
+          "length_after_mm": 0.5757857382117072,
+          "original_track_uuids": [
+            "51e8d712-16d7-469a-b8d6-9f688d15b2c3"
+          ],
+          "change_in_squares": 0.47982144850975605
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In3.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              101.275,
+              97.83
+            ],
+            [
+              101.275,
+              96.83
+            ]
+          ],
+          "new_path": [
+            [
+              101.275,
+              97.83
+            ],
+            [
+              101.275,
+              96.83
+            ]
+          ],
+          "length_before_mm": 1.0,
+          "length_after_mm": 1.0,
+          "original_track_uuids": [
+            "fb94dfb6-4c33-4df0-82d9-2a7d7da94b89"
+          ],
+          "change_in_squares": 0.4761904761904763
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.4,
+          "old_path": [
+            [
+              110.7,
+              86.9
+            ],
+            [
+              111.1,
+              86.5
+            ]
+          ],
+          "new_path": [
+            [
+              110.7,
+              86.9
+            ],
+            [
+              111.1,
+              86.5
+            ]
+          ],
+          "length_before_mm": 0.565685424949236,
+          "length_after_mm": 0.565685424949236,
+          "original_track_uuids": [
+            "6d9fb143-82fa-46b7-93d0-105ce0c6364b"
+          ],
+          "change_in_squares": 0.47140452079103
+        },
+        {
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "width_before_mm": 0.6,
+          "width_after_mm": 0.8,
+          "old_path": [
+            [
+              109.5,
+              115.966667
+            ],
+            [
+              109.5,
+              115.5
+            ],
+            [
+              109.735714,
+              115.5
+            ]
+          ],
+          "new_path": [
+            [
+              109.5,
+              115.966667
+            ],
+            [
+              109.735714,
+              115.730953
+            ],
+            [
+              109.735714,
+              115.5
+            ]
+          ],
+          "length_before_mm": 0.7023810000000026,
+          "length_after_mm": 0.5643029356412135,
+          "original_track_uuids": [
+            "67b19bb5-3ab5-45f9-b94a-8d3bffa82316",
+            "83c74d5d-8a05-46c1-a21f-b8c1ffb2276b"
+          ],
+          "change_in_squares": 0.46525633044848747
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.5,
+          "old_path": [
+            [
+              108.90909,
+              89.95
+            ],
+            [
+              109.4,
+              89.65
+            ],
+            [
+              109.525,
+              89.525
+            ]
+          ],
+          "new_path": [
+            [
+              108.90909,
+              89.95
+            ],
+            [
+              109.525,
+              89.95
+            ],
+            [
+              109.525,
+              89.525
+            ]
+          ],
+          "length_before_mm": 0.7520962830911059,
+          "length_after_mm": 1.0409099999999967,
+          "original_track_uuids": [
+            "04183683-b496-4644-a2b3-9a9f5f5de43b",
+            "e8848d3e-89bd-42a0-8832-0c361be54d5a"
+          ],
+          "change_in_squares": 0.425167610303693
+        },
+        {
+          "net": "VIN_PROTECTED",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              107.65,
+              91.75
+            ],
+            [
+              107.65,
+              92.55
+            ]
+          ],
+          "new_path": [
+            [
+              107.65,
+              91.75
+            ],
+            [
+              107.65,
+              92.55
+            ]
+          ],
+          "length_before_mm": 0.7999999999999972,
+          "length_after_mm": 0.7999999999999972,
+          "original_track_uuids": [
+            "63f95907-47e2-4fbd-94b6-a42e975f735e"
+          ],
+          "change_in_squares": 0.3809523809523796
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              121.054487,
+              78.375
+            ],
+            [
+              121.851923,
+              78.375
+            ]
+          ],
+          "new_path": [
+            [
+              121.054487,
+              78.375
+            ],
+            [
+              121.851923,
+              78.375
+            ]
+          ],
+          "length_before_mm": 0.7974360000000047,
+          "length_after_mm": 0.7974360000000047,
+          "original_track_uuids": [
+            "1b134dc2-0872-4b0e-b350-d4822e6bb0ba"
+          ],
+          "change_in_squares": 0.37973142857143083
+        },
+        {
+          "net": "CORE_1V1",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.8,
+          "width_after_mm": 1.0,
+          "old_path": [
+            [
+              116.55,
+              91.925
+            ],
+            [
+              116.55,
+              92.0
+            ],
+            [
+              116.7,
+              92.15
+            ],
+            [
+              116.7,
+              92.2875
+            ],
+            [
+              116.7,
+              92.425
+            ],
+            [
+              116.875,
+              92.6
+            ],
+            [
+              116.875,
+              92.8
+            ],
+            [
+              116.9,
+              92.825
+            ],
+            [
+              116.9,
+              92.85
+            ],
+            [
+              116.925,
+              92.875
+            ],
+            [
+              116.925,
+              92.925
+            ],
+            [
+              116.95,
+              92.95
+            ],
+            [
+              116.95,
+              93.14
+            ]
+          ],
+          "new_path": [
+            [
+              116.55,
+              91.925
+            ],
+            [
+              116.95,
+              92.325
+            ],
+            [
+              116.95,
+              93.14
+            ]
+          ],
+          "length_before_mm": 1.3806854249492395,
+          "length_after_mm": 1.380685424949244,
+          "original_track_uuids": [
+            "12908c44-8145-464b-a765-460e2dbaddc6",
+            "22d0f929-6170-4022-97ae-1750e15bc30c",
+            "28312851-18bc-4543-b29c-4a9cefeb21ec",
+            "35f53a8c-7054-4e07-9bba-feb686c931ad",
+            "57d3b6a4-ef72-48cb-8a7d-ab2edba27e88",
+            "8bbbad27-e638-4a9d-b743-4cbcfcd39d3e",
+            "91687661-4511-46dc-ab32-986c8262b1e1",
+            "9354303b-33ce-4cbb-9f3d-56cd6ebf5c99",
+            "a42a2bdb-a791-4ab0-b72c-b3f676e2e079",
+            "c7d53423-7716-455b-b403-fa226c52249e",
+            "db009ec4-ae44-4450-83df-e95953877949",
+            "fc24c41e-8006-4daa-8813-11196f08f542"
+          ],
+          "change_in_squares": 0.3451713562373053
+        },
+        {
+          "net": "CORE_1V1",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              117.51,
+              96.01
+            ],
+            [
+              117.51,
+              96.69
+            ]
+          ],
+          "new_path": [
+            [
+              117.51,
+              96.01
+            ],
+            [
+              117.51,
+              96.69
+            ]
+          ],
+          "length_before_mm": 0.6799999999999926,
+          "length_after_mm": 0.6799999999999926,
+          "original_track_uuids": [
+            "120f210e-4304-4966-8841-39fe331b4c3a"
+          ],
+          "change_in_squares": 0.3238095238095202
+        },
+        {
+          "net": "CORE_1V1",
+          "layer": "In5.Cu",
+          "width_before_mm": 0.8,
+          "width_after_mm": 1.0,
+          "old_path": [
+            [
+              117.91,
+              88.130454
+            ],
+            [
+              118.6,
+              88.820454
+            ],
+            [
+              118.6,
+              89.013636
+            ]
+          ],
+          "new_path": [
+            [
+              117.91,
+              88.130454
+            ],
+            [
+              117.91,
+              88.323636
+            ],
+            [
+              118.6,
+              89.013636
+            ]
+          ],
+          "length_before_mm": 1.1689893580374395,
+          "length_after_mm": 1.1689893580374355,
+          "original_track_uuids": [
+            "76d90206-f772-484d-812a-ffa3f8a7fb6e",
+            "a056609f-be29-49a2-85d6-02bd97eb5734"
+          ],
+          "change_in_squares": 0.2922473395093639
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.3,
+          "width_after_mm": 0.35,
+          "old_path": [
+            [
+              125.095,
+              79.17
+            ],
+            [
+              125.5,
+              79.575
+            ]
+          ],
+          "new_path": [
+            [
+              125.095,
+              79.17
+            ],
+            [
+              125.5,
+              79.575
+            ]
+          ],
+          "length_before_mm": 0.5727564927611051,
+          "length_after_mm": 0.5727564927611051,
+          "original_track_uuids": [
+            "926de454-8892-4474-93ea-5cff857844b0"
+          ],
+          "change_in_squares": 0.27274118702909766
+        },
+        {
+          "net": "RAW_2V5",
+          "layer": "In2.Cu",
+          "width_before_mm": 0.6,
+          "width_after_mm": 0.75,
+          "old_path": [
+            [
+              126.05,
+              80.1
+            ],
+            [
+              126.241071,
+              80.128571
+            ],
+            [
+              126.814285,
+              80.214285
+            ],
+            [
+              127.005357,
+              80.242857
+            ]
+          ],
+          "new_path": [
+            [
+              126.05,
+              80.1
+            ],
+            [
+              126.192857,
+              80.242857
+            ],
+            [
+              127.005357,
+              80.242857
+            ]
+          ],
+          "length_before_mm": 0.9659788402961531,
+          "length_after_mm": 1.0145303068799423,
+          "original_track_uuids": [
+            "1e209471-b1c2-4b37-abef-96e016c76a32",
+            "25ae9614-b57b-484f-8481-17aecf6e6c06",
+            "2e022281-729d-4078-8b70-9007225cc192"
+          ],
+          "change_in_squares": 0.25725765798699873
+        }
+      ],
+      "rejected": [
+        {
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "width_before_mm": 0.8,
+          "width_after_mm": 1.0,
+          "old_path": [
+            [
+              109.254167,
+              117.6
+            ],
+            [
+              109.5,
+              117.6
+            ],
+            [
+              109.5,
+              117.366667
+            ],
+            [
+              109.5,
+              116.9
+            ],
+            [
+              109.5,
+              116.666667
+            ]
+          ],
+          "new_path": [
+            [
+              109.254167,
+              117.6
+            ],
+            [
+              109.5,
+              117.354167
+            ],
+            [
+              109.5,
+              116.666667
+            ]
+          ],
+          "length_before_mm": 1.179165999999995,
+          "length_after_mm": 1.0351603626788615,
+          "original_track_uuids": [
+            "58fbc9dd-3dad-4ed4-bea8-f2e980c0bd6d",
+            "9049b3e5-f20c-4c23-9eb1-864bd4f34bf7",
+            "b24727c9-921f-49bb-963e-8f624a735cad",
+            "e884c2f3-9a39-4b10-8d56-7ade14c4ecf7"
+          ],
+          "change_in_squares": 0.43879713732113235
+        }
+      ],
+      "zone_shapes_identical": true,
+      "footprints_and_drills_identical": true,
+      "track_segments_removed": 111,
+      "track_segments_added": 118,
+      "unchanged_plot_bodies": [
+        "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+        "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+        "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+        "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+        "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-F_Mask.gbr",
+        "REVIEW_ONLY_x61_accel-F_Paste.gbr",
+        "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+        "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-In6_Cu.gbr",
+        "REVIEW_ONLY_x61_accel-NPTH.drl",
+        "REVIEW_ONLY_x61_accel-PTH.drl"
+      ],
+      "prior_three_contact_recovery_mV": 7.030940748341829,
+      "three_contact_recovery_mV": 9.971377691641758,
+      "raw_2v5_model_sha256": "4206c497e3d3335561242c535b2deacb1d1cdeeed783014dd63864d4a280f64e",
+      "raw_2v5_source_pad": "L3.2",
+      "raw_2v5_array_pad_nearby_targets": [
+        [
+          "FB1",
+          "1"
+        ],
+        [
+          "FB2",
+          "1"
+        ]
+      ]
+    }
   },
   "p1": {
     "mechanical": {
@@ -10818,10 +12884,11 @@
           "ground_via_note": "U22.13 is tied to GND and the new via; U22.7 is the actual ground reference pin. Current RF loop closes through the ground planes.",
           "validation_limit": "Actual ground plane participation, barrel and loop inductance, VIN transient/ripple and U22 supply integrity require hardware measurement."
         }
-      }
+      },
+      "placement_verified_on_inner_trace_revision_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2"
     },
     "assembly": {
-      "source_pcb_sha256": "f47154f83e4756813fe93702636217dd899856691aff7702d62bc3e43a88dfdf",
+      "source_pcb_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
       "bom_sha256": "d0646909785901392a2b1bfcba51e607c0ba3e2e08c7b4250b3344e0585008cd",
       "cpl_sha256": "85bb05fc364b472c9be73c14291397b0b98c07615f4726ca6658fe2294be421d",
       "cpl": "review/fabrication/card-review-cpl.csv",
