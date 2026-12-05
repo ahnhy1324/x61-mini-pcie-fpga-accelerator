@@ -2,7 +2,7 @@
 
 현행 KiCad 회로도의 ERC 오류·경고, 8층 PCB의 DRC 오류·경고·미연결·회로도 불일치는 각각 0건이다. 새 Gerber 15개와 PTH/NPTH Drill을 독립 파서로 읽어 동박 8층과 드릴·슬롯 653개를 대조했다. [치수·해시·넷 노드·볼별 결과](data/a3-review-findings.json) · [제조 출력 검사](../review/data/fabrication.json)
 
-검사 원본은 [KiCad ERC JSON](../review/fabrication/card-review-erc.json), [KiCad DRC JSON](data/card-manual-review/candidate-drc.json), [KiCad XML 넷리스트](../review/fabrication/card-review-netlist.xml)에서 확인할 수 있다. [검토 BOM](../hardware/x61_accel/bom-a2.csv)과 [SMT 실장 좌표](../review/fabrication/card-review-cpl.csv)는 269개 SMT 실장 대상을 대조한 자료다. `scripts/validate.ps1`에서 현재 배선과 원본 회로도를 함께 검사해 422개 넷, 번호 있는 패드 1,277개 및 지정 품번 59개를 대조했다.
+검사 원본은 [KiCad ERC JSON](../review/fabrication/card-review-erc.json), [KiCad DRC JSON](data/card-manual-review/candidate-drc.json), [KiCad XML 넷리스트](../review/fabrication/card-review-netlist.xml)에서 확인할 수 있다. [검토 BOM](../hardware/x61_accel/bom-a2.csv)과 [SMT 실장 좌표](../review/fabrication/card-review-cpl.csv)는 269개 SMT 실장 대상을 대조한 자료다. `scripts/validate.ps1`에서 현재 배선과 원본 회로도를 함께 검사해 422개 넷, 번호 있는 패드 1,277개 및 지정 품번 62개를 대조했다.
 
 ## P0
 
