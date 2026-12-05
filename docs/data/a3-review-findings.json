@@ -10318,7 +10318,223 @@
       "limits": "Bounding geometry screen. Actual connector / standoff / screw head in X61 not measured.",
       "silk_only_source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
       "last_verified_placement_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
-      "last_relocated_resistor": "R15 F(128.1,114.1), 6.3 mm class edge setback; R5/R3/R26 unchanged."
+      "last_relocated_resistor": "R15 F(128.1,114.1), 6.3 mm class edge setback; R5/R3/R26 unchanged.",
+      "full_mini_keepout": {
+        "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+        "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+        "specification": "PCI Express Mini Card Electromechanical Specification Rev. 1.2, figure 2-7 p. 19",
+        "specification_url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19",
+        "assumptions": [
+          "Coordinate datum is the insertion edge at KiCad Y=120.95 mm. Board component courtyards conservatively represent the assembled parts. The small top key region is conservatively represented by its enclosing rectangle.",
+          "The 5.60 mm option is kept as a geometric sensitivity screen on both faces. The actual X61 connector and assembled sweep still need confirmation.",
+          "Top hold-down squares are verified on both faces and all copper layers. Optional F2 intermediate retainers are outside this check."
+        ],
+        "zones_xy_mm": {
+          "top mating region": [
+            100.0,
+            117.75,
+            130.0,
+            120.95
+          ],
+          "top key orientation post": [
+            110.4,
+            116.75,
+            111.9,
+            117.75
+          ],
+          "bottom mating region": [
+            100.0,
+            115.85000000000001,
+            130.0,
+            120.95
+          ],
+          "left mounting keepout": [
+            100.0,
+            70.0,
+            105.8,
+            75.8
+          ],
+          "right mounting keepout": [
+            124.2,
+            70.0,
+            130.0,
+            75.8
+          ]
+        },
+        "mating_component_bbox_intersections": {
+          "top mating region": [],
+          "top key orientation post": [],
+          "bottom mating region": [
+            [
+              "R118",
+              "B.Cu",
+              0.6831,
+              4.41
+            ],
+            [
+              "R121",
+              "B.Cu",
+              1.8909,
+              3.455
+            ],
+            [
+              "C150",
+              "B.Cu",
+              0.96305,
+              4.585
+            ],
+            [
+              "R22",
+              "B.Cu",
+              0.69795,
+              4.395
+            ]
+          ],
+          "left mounting keepout": [
+            [
+              "R133",
+              "B.Cu",
+              0.0396,
+              43.28
+            ]
+          ],
+          "right mounting keepout": []
+        },
+        "selected_setbacks_mm": {
+          "R5": 4.655,
+          "R3": 4.705,
+          "R26": 5.295,
+          "R122": 6.255,
+          "C1": 9.415,
+          "R15": 6.355
+        },
+        "bottom_5p6_bbox_screen": {
+          "U22": 5.58,
+          "R118": 4.41,
+          "R121": 3.455,
+          "C150": 4.585,
+          "R120": 5.455,
+          "R22": 4.395
+        },
+        "mounting_copper_intersections": {
+          "left mounting keepout": [
+            [
+              "F.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In1.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In2.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In3.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In4.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In5.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In6.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "B.Cu",
+              0,
+              0,
+              [],
+              []
+            ]
+          ],
+          "right mounting keepout": [
+            [
+              "F.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In1.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In2.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In3.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In4.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In5.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "In6.Cu",
+              0,
+              0,
+              [],
+              []
+            ],
+            [
+              "B.Cu",
+              0,
+              0,
+              [],
+              []
+            ]
+          ]
+        }
+      }
     },
     "assembly": {
       "source_pcb_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
