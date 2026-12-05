@@ -177,5 +177,223 @@
       "R165",
       "U43"
     ]
+  },
+  "dc_copper_budget": {
+    "pcb_sha256": "e8eab5834122780a2fceee62eec618f4d72554f17fc0a930953a996a50ad117d",
+    "inputs_sha256": {
+      "a3-review-findings.json": "0a75b16e748e12daff0131794f9258a006b787491f2960b7264825c7850c57f7",
+      "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e",
+      "direct-ground-coarse.json": "5f579d958b5ada94636afb556a03158b880cfe475581075a40d5451160a078b9",
+      "direct-ground-fine.json": "606a039961329105f30df3753d43bbd8edcde077087202fa5ae5ce7c08d4cdc7",
+      "direct-positive-CORE_1V1.json": "6206ccd7e0e9af21f749dc7e56e5d3dfb003a8dae4901439eee1e2728b924ebb",
+      "direct-positive-SERDES_1V1.json": "e31c57a89b9fe1af923f5509918f7a179b0e90058e6150982ff045e18cd6d168",
+      "direct-positive-RX_1V1.json": "73459607b2e285f99812d8bfff51b6be5ddd849265de2b3553b86e78acb76f13",
+      "direct-positive-TX_1V1.json": "bf339b9b630421cd71df13cc215637f307873569079068c416c0c0b36482b1ca"
+    },
+    "mesh_vertices": {
+      "GND": [
+        713064,
+        958534
+      ],
+      "CORE_1V1": [
+        133934,
+        292460
+      ],
+      "SERDES_1V1": [
+        25988,
+        55727
+      ],
+      "RX_1V1": [
+        9011,
+        14814
+      ],
+      "TX_1V1": [
+        12270,
+        21448
+      ]
+    },
+    "maximum_KCL_residual_A": 1.1920928955078125e-07,
+    "physical_process": {
+      "copper_layer_count": 8,
+      "copper_center_z_mm": {
+        "F.Cu": 0.0175,
+        "In1.Cu": 0.15190000000000003,
+        "In2.Cu": 0.28690000000000004,
+        "In3.Cu": 0.4419,
+        "In4.Cu": 0.5769,
+        "In5.Cu": 0.7319,
+        "In6.Cu": 0.8669,
+        "B.Cu": 1.0013
+      },
+      "temperature_C": 85,
+      "inner_Cu_um": 24.9,
+      "outer_Cu_um": 28,
+      "via_wall_um": 16,
+      "width_conductivity_factor": 0.95
+    },
+    "slot_ground_port_count": 14,
+    "fpga_ground_ball_count": 85,
+    "fpga_total_return_A": 0.52,
+    "slow_detection_lower_V": 1.045,
+    "provisional_recovery_allowance_mV": 0.5,
+    "rails": {
+      "CORE_1V1": {
+        "fitted_trim_ohm": 124,
+        "positive_spatial_drop_by_mesh_mV": [
+          2.214237036907543,
+          2.1514912047103065
+        ],
+        "previous_transient_pickup_min_V": 1.077668456265282,
+        "cases_by_trim_ohm": {
+          "124": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.566229044193234,
+                "recovery_ground_offset_mV": 0.8656362875335195
+              },
+              {
+                "detection_ground_offset_mV": 5.606788994085869,
+                "recovery_ground_offset_mV": 0.8549052487830897
+              }
+            ],
+            "slow_detection_margin_mV": 2.605421702124771,
+            "conditional_recovery_margin_mV": 7.714237631618918
+          }
+        }
+      },
+      "SERDES_1V1": {
+        "fitted_trim_ohm": 118,
+        "positive_spatial_drop_by_mesh_mV": [
+          0.0,
+          5.371703082346358e-13
+        ],
+        "previous_transient_pickup_min_V": 1.070099343930019,
+        "cases_by_trim_ohm": {
+          "118": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.555821228809184,
+                "recovery_ground_offset_mV": 0.8677557986223523
+              },
+              {
+                "detection_ground_offset_mV": 5.595847531436001,
+                "recovery_ground_offset_mV": 0.8573478179208
+              }
+            ],
+            "slow_detection_margin_mV": 1.8579164995170088,
+            "conditional_recovery_margin_mV": 3.1704696307423097
+          }
+        }
+      },
+      "RX_1V1": {
+        "fitted_trim_ohm": 118,
+        "positive_spatial_drop_by_mesh_mV": [
+          0.0,
+          0.0
+        ],
+        "previous_transient_pickup_min_V": 1.0678494034353117,
+        "cases_by_trim_ohm": {
+          "118": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.453588591226091,
+                "recovery_ground_offset_mV": 0.8289253295863298
+              },
+              {
+                "detection_ground_offset_mV": 5.492667930172611,
+                "recovery_ground_offset_mV": 0.8178711260957996
+              }
+            ],
+            "slow_detection_margin_mV": 1.961096100780936,
+            "conditional_recovery_margin_mV": 0.9593596050709401
+          }
+        }
+      },
+      "TX_1V1": {
+        "fitted_trim_ohm": 118,
+        "positive_spatial_drop_by_mesh_mV": [
+          0.48209253872645924,
+          0.4848042303707495
+        ],
+        "previous_transient_pickup_min_V": 1.066692199226712,
+        "cases_by_trim_ohm": {
+          "114": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.45209606064189,
+                "recovery_ground_offset_mV": 0.8292622616376923
+              },
+              {
+                "detection_ground_offset_mV": 5.491255369672103,
+                "recovery_ground_offset_mV": 0.818156117731612
+              }
+            ],
+            "slow_detection_margin_mV": -0.5040847038659518,
+            "conditional_recovery_margin_mV": 1.8201276947366787
+          },
+          "115": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.452027222492032,
+                "recovery_ground_offset_mV": 0.8294896759563719
+              },
+              {
+                "detection_ground_offset_mV": 5.491186273425836,
+                "recovery_ground_offset_mV": 0.8183856423806615
+              }
+            ],
+            "slow_detection_margin_mV": -0.008568323925467136,
+            "conditional_recovery_margin_mV": 1.3153229728386422
+          },
+          "116": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.451958384342173,
+                "recovery_ground_offset_mV": 0.8297170902750513
+              },
+              {
+                "detection_ground_offset_mV": 5.491117177179569,
+                "recovery_ground_offset_mV": 0.8186151670297102
+              }
+            ],
+            "slow_detection_margin_mV": 0.4869480560150167,
+            "conditional_recovery_margin_mV": 0.81051825094105
+          },
+          "117": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.451889546192315,
+                "recovery_ground_offset_mV": 0.8299445045937304
+              },
+              {
+                "detection_ground_offset_mV": 5.491048080933303,
+                "recovery_ground_offset_mV": 0.8188446916787594
+              }
+            ],
+            "slow_detection_margin_mV": 0.9824644359554996,
+            "conditional_recovery_margin_mV": 0.30571352904301397
+          },
+          "118": {
+            "ground_by_mesh_mV": [
+              {
+                "detection_ground_offset_mV": 5.451820708042457,
+                "recovery_ground_offset_mV": 0.8301719189124097
+              },
+              {
+                "detection_ground_offset_mV": 5.490978984687036,
+                "recovery_ground_offset_mV": 0.8190742163278082
+              }
+            ],
+            "slow_detection_margin_mV": 1.4779808158957612,
+            "conditional_recovery_margin_mV": -0.19909119285480026
+          }
+        }
+      }
+    },
+    "scope": [
+      "Static layout extraction for slot mode. Copper, contact and reference corners are independently bounded.",
+      "Recovery reuses the earlier low-capacitance step at the Kelvin tap. New divider loading and routing retain a provisional 0.5 mV allowance.",
+      "No package, connector, high-frequency return or comparator pulse-response model. The TX resistor scan uses the fitted family tolerance and does not establish sourcing."
+    ]
   }
 }

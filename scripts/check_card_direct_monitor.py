@@ -27,11 +27,16 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def threshold(trim, sign):
+def divider_resistances(trim, sign):
     main_error = 0.0001 + 65 * 5e-6 + 0.0005
     trim_error = 0.001 + 65 * 25e-6 + 0.0005
     upper = 1000 * (1 + sign * main_error) + trim * (1 + sign * trim_error) + sign * 0.10
     lower = 1000 * (1 - sign * main_error) - sign * 0.05
+    return upper, lower
+
+
+def threshold(trim, sign):
+    upper, lower = divider_resistances(trim, sign)
     return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
 
 

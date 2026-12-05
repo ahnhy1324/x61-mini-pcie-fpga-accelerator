@@ -22,7 +22,7 @@
 
 ## 최신 재검증
 
-전원 검토에서 U43 독립 감시를 8층 PCB에 적용한 후속 배치를 구성했다. 이 시험판은 ERC 및 회로도–PCB 일치 검사에서 0건이며 미연결 10건이 남아 있고 DRC 형상 오류와 경고는 각 0건이다. 기존 A3의 항목별 판정과 제조 출력 수치는 아래에 기록돼 있다. [독립 감시 설계·문턱·기동 검증](card-direct-monitor.md) · [후속판 5장 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf)
+전원 검토에서 U43 독립 감시를 8층 PCB에 적용한 후속 배치를 구성했다. ERC, 회로도–PCB 불일치, DRC 형상 오류·경고는 각 0건이며 배선 미연결 10건이 있다. 후속 배치에서 열간 동박과 감지점의 전압차를 다시 계산한 결과 TX 저전압 검출 여유는 +1.478 mV, 기존 부하 스텝과 조합한 조건부 복귀 여유는 −0.199 mV다. 현재 거버와 BOM은 검토용이다. [독립 감시 설계·문턱·기동 검증](card-direct-monitor.md) · [후속판 5장 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf)
 
 Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·15의 각 분압기를 연속 와이어와 접점으로 다시 그려, 켈빈 입력에서 아래쪽 GND와 SENSE 분기까지 따라갈 수 있게 했다. 422개 넷의 연결은 모두 일치한다. BOM에는 U1 주문 품번과 R15의 연결 목적을 명시하고, 최신 KiCad 실장 좌표 269개를 대조했다. 8층 PCB에서 Gerber 15개와 PTH/NPTH 드릴을 다시 생성했고, 이전에 검증한 출력과 형상 및 X2 속성을 모두 대조했다. [최신 검사 요약 및 해시](data/a3-review-recheck.json) · [5장 상세 PDF와 240 dpi 페이지](#p2)
 
