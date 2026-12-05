@@ -9,7 +9,7 @@
   "connectivity": {
     "candidate_nets": 419,
     "fpga_pin_nodes": 381,
-    "unchanged_nets": 403,
+    "unchanged_nets": 402,
     "review_nets": {
       "jtag_mux_paths": {
         "TCK": {
@@ -100,9 +100,9 @@
     "additional_provisional_allowance_mV": 1.0
   },
   "sha256": {
-    "net.xml": "f44422bc6e5e0d260b94d6ae1d40c293106d9bb5de02a6f6495d01f76af84cdb",
-    "erc.json": "f25f647028e771f152f5ed632d0d9e37826e72739fbaff3d01b85084b5a53820",
-    "placement-drc.json": "a9def3dff80463e7beb18b04f75266e17808afc96dd05df3597c2f526e5b1ce0",
+    "net.xml": "71606a0f0e999e398da078693d56ffa019f1d4b524d5bd8c13fa52cd46dcda51",
+    "erc.json": "1ce90328e21c22ba6a499da3396be276068af6f8d153ffef0d39c1ec554fb0f7",
+    "placement-drc.json": "995344ca97af595e3339f4e6715c775c5ec696ce6f5fc9e041d846f84ac9fb89",
     "x61_accel.kicad_pcb": "d1c824e8f378911d79b1ba4d11f88df7ce1f2d93e62ccd0bd8871cbc82ecb69a",
     "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e"
   },
@@ -598,6 +598,11 @@
         "detail": "Inspect actual GND copper void at the recorded coordinates; no pass/fail frequency-domain conclusion. A nonadjacent projection does not establish an adjacent reference."
       }
     ]
+  },
+  "schematic_sheet_16": {
+    "source_sha256": "81f5923771f4e28fe0ba814e6830b66d62a1c3c9c1a6c8fca0d965c21a896752",
+    "pdf_sha256": "16be26e91b0d9d863267b6484ded531017ca6956c983c839bfea22182e8786d7",
+    "net_memberships_verified": 419
   },
   "assembly": {
     "bom_rows": 301,

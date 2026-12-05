@@ -248,6 +248,14 @@ def edit_sheets(output):
                         encoding='utf-8', newline='\n')
         update_schematic(path, fields)
 
+    path = output / 'power_sequence.kicad_sch'
+    source = path.read_text(encoding='utf-8')
+    source = substitute(source, 'U20/U21/U22 use VIN_PROTECTED, independent of the monitored IO rail.',
+                        'U20/U43/U22 use VIN_PROTECTED, independent of the monitored IO rail.')
+    source = substitute(source, 'C147=12n C0G1%: input qualification >38ms; U8 CT130pF.',
+                        'U20 CT2 uses C147 + C166 (12.4 nF nominal). U8 CT uses C152 (130 pF).')
+    path.write_text(source, encoding='utf-8', newline='\n')
+
 
 def add_library(output, footprints):
     path = output / 'x61_hw.kicad_sym'

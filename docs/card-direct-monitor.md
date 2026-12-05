@@ -2,7 +2,7 @@
 
 U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 복귀 문턱을 넘고 RT 지연이 끝나야 U43의 오픈 드레인 출력이 `CORE_GROUP_OK`를 해제한다. 외부 1.2 V 기준전압이 서서히 떨어질 때 검출 문턱도 함께 낮아졌던 회로를 이 방식으로 교체했다. U20은 IO, 보호 입력, SERDES AUX, AUX를 담당하며 U21 자리를 U43에 재사용했다. [ADI LTC2962 전기 특성과 설정 표](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=13) · [이전 기준전압 검토](card-core-monitor-placement.md)
 
-[KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [수치 및 해시](data/card-direct-monitor.json)
+[KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [수치 및 해시](data/card-direct-monitor.json)
 
 ## 회로와 문턱
 
@@ -35,6 +35,8 @@ SERDES와 TX에는 기존 0402 위치에 2.40 kΩ / 2.15 kΩ, ±0.02%, ±5 ppm/�
 C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.61 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 
 ### U20 보호 입력 지연
+
+Sheet 16의 설명에서 감시기 참조를 U21에서 U43으로 고쳤으며, U20 CT2의 실제 병렬 부품과 U8 CT의 C152를 명시했다. 수정 전후의 419개 넷에서 핀과 핀 유형을 모두 대조했다. [수정한 Sheet 16](../review/a3-direct-monitor/Sheet16-power-sequence.pdf)
 
 C147(5.6 nF)과 C166(6.8 nF)을 U20.4와 접지 사이에 병렬로 연결했다. 두 부품은 0402 C0G ±2%이며 합계 명목 값은 12.4 nF다. C140·C143·C146은 1 nF C0G ±5%를 유지하고 0201을 사용했다. U20 주변에 네 타이밍 채널과 기존 접지 비아가 모인다. 참조번호는 KiCad의 B.Fab을 켜거나 실장 좌표에서 확인할 수 있다. [5.6 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H562GE01D/16033494) · [6.8 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H682GE01D/16033407) · [1 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1H102JE01D/16033845)
 
@@ -78,4 +80,10 @@ Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외�
 
 이 경로의 채택을 보류했다. 재채움 후 In4의 IO_1V8 동박은 592.879 → 573.911 mm²로 줄었다. 85°C·100 mA 정적 모델에서 C8.1 대비 가장 먼 FPGA IO 볼의 최대 강하는 5.372 → 5.404 mV였다. In5 감시선의 인접 접지면 중심선 공백은 비아 진입부를 제외하고 2.526 mm이며, 기존 TX 감시선에도 0.157 mm의 공백이 새로 생겼다. PCIe·REFCLK·USB의 160개 배선 및 비아 형상은 일치했다. 24개 넷·층 조합에서 접지 투영 중심선 공백 증가는 0 mm이고, HOST_TX_N의 인접 접지 검토 창에서 공백 면적은 0.078 mm² 늘었다. 다음 배치 검토에서는 U43 근처에 분압 중간점을 확보해 IO 전원면을 가로지르는 길이를 줄인다. [경로와 손실 동박 확대](../review/a3-direct-monitor/serdes-routing-trial.png) · [전원면·접지·독립 CAM 검사](data/card-serdes-routing-trial.json)
 
-SERDES 2.5 V 분압기 자리를 임시로 비우고 U43.13 가까이 R104·R105를 배치한 기하 검토에서 0.125 mm 감지선의 예상 길이는 2.136 mm였다. 이 배치에는 TX 입력 재할당과 SERDES 2.5 V 재배치가 필요하다. 서쪽 기존 Kelvin 비아에서 동쪽으로 가는 별도 신호층 통로는 검사 범위에서 찾지 못했다. 감시 IC를 서쪽에 추가하는 방안은 C94·C97·C98 등 USB 전원 부품과 비아 간섭이 있었다. 단일 채널 TPS3899DL01DSER도 검토했다. 조정형의 하강 문턱 공차 ±2.5%와 최대 히스테리시스 8%를 적용했다. 실제 하강 문턱 하한을 1.045 V로 맞추면, 분압기와 PCB 오차를 빼도 최악 복귀 문턱은 `1.045 × 1.025 × 1.08 / 0.975 ≈ 1.187 V`로 현행 SERDES 전원 상한 1.155 V를 넘는다. [TI TPS3899 §5.5](https://www.ti.com/lit/ds/symlink/tps3899.pdf#page=7) · [Lattice ECP5/ECP5-5G 전원 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+SERDES 2.5 V 분압기 자리를 임시로 비우고 U43.13 가까이 R104·R105를 배치한 기하 검토에서 0.125 mm 감지선의 예상 길이는 2.136 mm였다. 이 배치에는 TX 입력 재할당과 SERDES 2.5 V 재배치가 필요하다. 서쪽 기존 Kelvin 비아에서 동쪽으로 가는 별도 신호층 통로는 검사 범위에서 찾지 못했다. 감시 IC를 서쪽에 추가하는 방안은 C94·C97·C98 등 USB 전원 부품과 비아 간섭이 있었다. 단일 채널 TPS3899DL01DSER도 검토했다. 조정형의 하강 문턱 공차 ±2.5%와 최대 히스테리시스 8%를 적용했다. 실제 하강 문턱 하한을 1.045 V로 맞추면, 분압기와 PCB 오차를 빼도 최악 복귀 문턱은 `1.045 × 1.025 × 1.08 / 0.975 ≈ 1.1865 V`로 현행 SERDES 전원 상한 1.155 V를 넘는다. [TI TPS3899 §5.5](https://www.ti.com/lit/ds/symlink/tps3899.pdf#page=7) · [Lattice ECP5/ECP5-5G 전원 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+
+### 동·서 감시기 분할 검토
+
+LTC2964의 채널별 오픈 드레인 출력으로 서쪽 IO·CORE·SERDES·AUX, 동쪽 RX·TX·SERDES AUX·보호 입력을 각각 읽는 구성을 검토했다. 채널별 출력의 복귀에는 조정 지연이 없고, 공통 `RST`는 네 입력이 모두 유효해야 해제된다. 동쪽 보호 입력 채널의 허가가 있어야 IO와 CORE가 켜지고 그 뒤에 RX·TX·SERDES AUX가 살아난다. 따라서 보호 입력 허가에 동쪽 감시기의 공통 `RST`를 연결하면 기동이 멈춘다. 채널별 출력을 사용할 경우 기존의 입력 안정 지연과 전원 인가 중 출력 유효 조건을 별도로 구현해야 한다. [ADI LTC2964 동작과 전원 인가](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=11)
+
+ADI UDC 도면의 3 × 4 mm 패드 형상으로 서쪽 U20 주변 13,954개, 동쪽 U43 주변 15,042개 좌표·방향 조합을 검사했다. 기존 비아와 관련 없는 동박까지 그대로 두는 자리는 찾지 못했다. 동쪽 `(123.6, 97.5) mm` 후보는 기존 부품 코트야드와 드릴에서 이격되며 `CORE_GROUP_OK`, `VIN_PROTECTED`, GND의 하면 트랙 재배치가 필요하다. 서쪽에서 부품 코트야드 간섭이 없는 가까운 후보는 `USB_MAIN_FAULT_N` 관통 비아에도 걸린다. PCB 배치와 시퀀스가 함께 검증되기 전까지 두 후보는 현행 패키지에 적용하지 않는다. [ADI UDC 권장 랜드](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=19)
