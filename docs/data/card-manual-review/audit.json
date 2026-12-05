@@ -1,7 +1,7 @@
 {
-  "source_sha256": "8aafa11a1ba80dc1c05be4cd832d7a5d2a7803e0b8667950465524f6d2412bc7",
-  "candidate_sha256": "312f25c20a26ff7a8f5a37ce6f7c2a0b0c00e5ed2c1c177b54aa4a3727f1418f",
-  "method": "Remove five padless IO_OK tracks and one via with exact contact proof.",
+  "source_sha256": "312f25c20a26ff7a8f5a37ce6f7c2a0b0c00e5ed2c1c177b54aa4a3727f1418f",
+  "candidate_sha256": "b572eaf8d6da3313a4541a873fd7136a23004828c0939356928b4de387bc274c",
+  "method": "Replace 26 EEPROM clock microsegments with a straight and 45-degree lead",
   "non_copper_token_proof": {
     "pass": true,
     "definition_counts": {
@@ -27,7 +27,7 @@
   "native_errors": [],
   "counts": {
     "unconnected": 7,
-    "tracks": 5727,
+    "tracks": 5703,
     "vias": 665
   },
   "all_numbered_pad_partition_audit": {
@@ -6463,7 +6463,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
           "layer": "In3.Cu",
           "index": 0,
-          "area_mm2": 65.32880516583559,
+          "area_mm2": 65.32880513717059,
           "bounds_mm": [
             110.329212,
             80.658711,
@@ -6475,7 +6475,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:1",
           "layer": "In3.Cu",
           "index": 1,
-          "area_mm2": 11.832471514582016,
+          "area_mm2": 11.777423465031026,
           "bounds_mm": [
             111.347576,
             86.994729,
@@ -6487,7 +6487,7 @@
           "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:2",
           "layer": "In3.Cu",
           "index": 2,
-          "area_mm2": 62.8031895449091,
+          "area_mm2": 62.8031895162441,
           "bounds_mm": [
             106.802977,
             82.134353,
@@ -6568,7 +6568,7 @@
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 226.64929636528706,
+      "source_connected_plane_area_mm2": 226.59424825840608,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -7324,7 +7324,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:0",
               "layer": "In3.Cu",
               "index": 0,
-              "area_mm2": 65.32880516583559,
+              "area_mm2": 65.32880513717059,
               "bounds_mm": [
                 110.329212,
                 80.658711,
@@ -7336,7 +7336,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:1",
               "layer": "In3.Cu",
               "index": 1,
-              "area_mm2": 11.832471514582016,
+              "area_mm2": 11.777423465031026,
               "bounds_mm": [
                 111.347576,
                 86.994729,
@@ -7348,7 +7348,7 @@
               "key": "PLANE:977a728b-8484-4998-835f-f6b49d67d193:8:2",
               "layer": "In3.Cu",
               "index": 2,
-              "area_mm2": 62.8031895449091,
+              "area_mm2": 62.8031895162441,
               "bounds_mm": [
                 106.802977,
                 82.134353,
@@ -7706,7 +7706,7 @@
             "fead3d2c-781a-4f94-ba11-1aa8ddb7d192",
             "ff24f41c-9d7b-4913-92fa-0011b0c3faf9"
           ],
-          "plane_area_mm2": 226.64929636528706,
+          "plane_area_mm2": 226.59424825840608,
           "source_connected": true
         }
       ]
