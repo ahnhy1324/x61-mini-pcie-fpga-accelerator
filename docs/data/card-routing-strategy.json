@@ -13,8 +13,8 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
-  "latest_manual_unconnected": 10,
+  "latest_manual_sha256": "b28539d52d6d35def63f59884bcbfdc09c71f86b6b8a8a6e2e395a719c164638",
+  "latest_manual_unconnected": 8,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
     "TP1/TP11 swap",
@@ -50,6 +50,9 @@
     "TDI closure with explicit central TX and C69/C56 return tradeoffs; hostTMS shortened",
     "OE explicit closure with 0.125 mm lower route except two measured 0.30 mm necks; upper loop retired",
     "TDO 0.125 mm closure and all-eight-layer via review; source terminal retired",
-    "SPI_IO0 two proven padless branches and leaf via retired; C69 return simplified"
+    "SPI_IO0 two proven padless branches and leaf via retired; C69 return simplified",
+    "ISO explicit closure with corrected perpendicular host junction and wider C149 ground return",
+    "AUX explicit In4 closure after TP12-only VBUS detour replacement; VBUS DC target matrix preserved",
+    "U22 AUX pad entry and local shape correction; TP38/AOK/COK and TP12/VBUS silk; DONE padless branch retirement"
   ]
 }

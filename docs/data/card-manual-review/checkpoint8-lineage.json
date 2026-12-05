@@ -1,0 +1,52 @@
+{
+  "published_sha256": "b28539d52d6d35def63f59884bcbfdc09c71f86b6b8a8a6e2e395a719c164638",
+  "previous_checkpoint": "checkpoint10-lineage.json",
+  "status": "MANUAL_REWORK_CHECKPOINT_NOT_FOR_FABRICATION",
+  "steps": [
+    {
+      "id": "u22-shape10-v2",
+      "source_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+      "candidate_sha256": "d3ed71e7838d91ba6c0a4cfe4b85ac260fc7b458410fc02fa7e56506c797d6a1",
+      "audit": "u22-shape10-v2-audit.json",
+      "delta": "u22-shape10-v2-delta.json"
+    },
+    {
+      "id": "done-terminal10",
+      "source_sha256": "d3ed71e7838d91ba6c0a4cfe4b85ac260fc7b458410fc02fa7e56506c797d6a1",
+      "candidate_sha256": "e25975acbd98f825e18e9c5348a9f2e704691a43913888196e0c93e274f9b447",
+      "audit": "done-terminal10-audit.json",
+      "delta": "done-terminal10-delta.json"
+    },
+    {
+      "id": "isolate9",
+      "source_sha256": "e25975acbd98f825e18e9c5348a9f2e704691a43913888196e0c93e274f9b447",
+      "candidate_sha256": "9ddeb5e450e4f77aceeca12885a7fc469bb24dc54eb8964e6e91ced9ec7957e4",
+      "audit": "isolate9-audit.json",
+      "delta": "isolate9-delta.json"
+    },
+    {
+      "id": "labels9-v2",
+      "source_sha256": "9ddeb5e450e4f77aceeca12885a7fc469bb24dc54eb8964e6e91ced9ec7957e4",
+      "candidate_sha256": "a4ba0073904394db5ee20499c52203810e79b8daad3e33aca3df2641620c8a7a",
+      "audit": "labels9-v2-audit.json",
+      "delta": "labels9-v2-delta.json"
+    },
+    {
+      "id": "aux8",
+      "source_sha256": "a4ba0073904394db5ee20499c52203810e79b8daad3e33aca3df2641620c8a7a",
+      "candidate_sha256": "84eff279f806620de980def24cf431c1f96e689171ad964b31094fe245df0ebe",
+      "audit": "aux8-audit.json",
+      "delta": "aux8-delta.json"
+    },
+    {
+      "id": "vbus-label8",
+      "source_sha256": "84eff279f806620de980def24cf431c1f96e689171ad964b31094fe245df0ebe",
+      "candidate_sha256": "b28539d52d6d35def63f59884bcbfdc09c71f86b6b8a8a6e2e395a719c164638",
+      "audit": "vbus-label8-audit.json",
+      "delta": "vbus-label8-delta.json"
+    }
+  ],
+  "current_audit": "checkpoint8-original-audit.json",
+  "root_native_images_directly_inspected": 98,
+  "visual_manifest": "checkpoint8-visual-manifest.json"
+}

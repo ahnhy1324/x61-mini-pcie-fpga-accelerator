@@ -1,0 +1,163 @@
+{
+  "source": "build\\card-eight-usb-jtag-manual\\isolate-in2-bridge-v3\\candidate.kicad_pcb",
+  "source_sha256": "520347e2409cabbcde0a13ce6e482a45af507e15e4022f62aecaf2537f3a8381",
+  "candidate": "build\\card-eight-usb-jtag-manual\\isolate-junction-v4\\candidate.kicad_pcb",
+  "candidate_sha256": "d7f992879408f0b262f38a2db1ea7416b552a41f6921cbcbceb1d176b0e0afdf",
+  "removed": [
+    {
+      "uuid": "2b54f075-65fb-4e0e-a697-c67d7cc62773",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        100000,
+        124610000,
+        89960000,
+        124700000,
+        90950000
+      ]
+    },
+    {
+      "uuid": "2d0a2453-9c3b-4c99-94ac-4b5f23113b9a",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        125000,
+        124700000,
+        90600000,
+        124700000,
+        90950000
+      ]
+    },
+    {
+      "uuid": "9dea5544-de24-401a-9d47-0be5d667d698",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        125000,
+        124400000,
+        90300000,
+        124700000,
+        90600000
+      ]
+    }
+  ],
+  "added": [
+    {
+      "uuid": "0901d009-dc51-4c2a-ad36-67e5fdac1569",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        125000,
+        124610000,
+        90860000,
+        124700000,
+        90950000
+      ]
+    },
+    {
+      "uuid": "8738f214-75de-4fde-82b2-deec603f659c",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        125000,
+        124610000,
+        90300000,
+        124610000,
+        90860000
+      ]
+    },
+    {
+      "uuid": "2dd75daa-2565-4fb2-ba5e-e786f4b76849",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        125000,
+        124400000,
+        90300000,
+        124610000,
+        90300000
+      ]
+    },
+    {
+      "uuid": "2d79eea1-3233-414b-a637-c9e46fd3b6e3",
+      "key": [
+        "track",
+        "JTAG_ISOLATE_N",
+        2,
+        100000,
+        124610000,
+        89960000,
+        124610000,
+        90300000
+      ]
+    }
+  ],
+  "plan": {
+    "source": "build/card-eight-usb-jtag-manual/isolate-in2-bridge-v3/candidate.kicad_pcb",
+    "retire": [
+      "2b54f075-65fb-4e0e-a697-c67d7cc62773",
+      "2d0a2453-9c3b-4c99-94ac-4b5f23113b9a",
+      "9dea5544-de24-401a-9d47-0be5d667d698"
+    ],
+    "paths": [
+      [
+        "JTAG_ISOLATE_N",
+        "B.Cu",
+        0.1,
+        [
+          [
+            124.61,
+            89.96
+          ],
+          [
+            124.61,
+            90.3
+          ]
+        ]
+      ],
+      [
+        "JTAG_ISOLATE_N",
+        "B.Cu",
+        0.125,
+        [
+          [
+            124.4,
+            90.3
+          ],
+          [
+            124.61,
+            90.3
+          ]
+        ]
+      ],
+      [
+        "JTAG_ISOLATE_N",
+        "B.Cu",
+        0.125,
+        [
+          [
+            124.61,
+            90.3
+          ],
+          [
+            124.61,
+            90.86
+          ],
+          [
+            124.7,
+            90.95
+          ]
+        ]
+      ]
+    ],
+    "vias": []
+  },
+  "other_copper_exact": true,
+  "all_footprints_pads_and_drawings_exact": true
+}

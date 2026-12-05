@@ -1,0 +1,636 @@
+{
+  "source_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+  "candidate_sha256": "d3ed71e7838d91ba6c0a4cfe4b85ac260fc7b458410fc02fa7e56506c797d6a1",
+  "method": "Exact root-reviewed landing and shape deltas; one specified TP38 translation; no route search",
+  "integrated": [
+    {
+      "file": "build/card-eight-enable-manual/u22-landing-v6/exact-delta.json",
+      "sha256": "0bc1f6e2d61efb8892907a45f47cb9cdb24754081af5df908b99d1cf6bf728f8",
+      "delta": {
+        "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-eight-usb-jtag-manual\\compact-pair-v4\\candidate.kicad_pcb",
+        "source_sha256": "a53e057fae55601df847c33af65356b9b87ae2cc92f5431f857a3732aae66033",
+        "candidate": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-eight-enable-manual\\u22-landing-v6\\candidate.kicad_pcb",
+        "candidate_sha256": "7a1c040ba1ebfa21b874e168550d9fc5f87e99db30d4b5837d5e745cf8a657bd",
+        "removed": [
+          {
+            "uuid": "30836bf3-a3fa-43b1-a704-797da0a6685d",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              100000,
+              125450000,
+              115300000,
+              126300000,
+              114450000
+            ]
+          },
+          {
+            "uuid": "833416cc-415e-4793-b074-d3736842d893",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              125000,
+              126300000,
+              112550000,
+              126300000,
+              114450000
+            ]
+          },
+          {
+            "uuid": "92ced8a2-d2bb-4733-b871-51a793df1b48",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              100000,
+              124850000,
+              115300000,
+              125450000,
+              115300000
+            ]
+          },
+          {
+            "uuid": "79513863-226e-4df2-ae9b-4a64aee1bb52",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              121325000,
+              111350000,
+              121625000,
+              111650000
+            ]
+          },
+          {
+            "uuid": "7e3f985c-8067-42bb-bbb8-d882524ddf7d",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              121625000,
+              111650000,
+              125525000,
+              111650000
+            ]
+          },
+          {
+            "uuid": "90ce8ab1-8b7b-449d-a776-b4d68ebd7600",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              118799999,
+              111350000,
+              121325000,
+              111350000
+            ]
+          },
+          {
+            "uuid": "19348637-1c96-423e-a0b1-bffcde61bfec",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              118000000,
+              111200000,
+              122450000,
+              111200000
+            ]
+          },
+          {
+            "uuid": "4a0420d6-ae55-4efc-b5c9-daeaddfa1ff9",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              100000,
+              120212500,
+              110687500,
+              120212500,
+              111780000
+            ]
+          }
+        ],
+        "added": [
+          {
+            "uuid": "0d7064e1-d92e-47bc-b4aa-878a7ed3ad72",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              125000,
+              126165000,
+              114785000,
+              126825000,
+              114125000
+            ]
+          },
+          {
+            "uuid": "12c6570c-4683-4acf-a9ac-d38fe3036a96",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              100000,
+              124850000,
+              115300000,
+              125410000,
+              115300000
+            ]
+          },
+          {
+            "uuid": "58490090-2250-41d5-8491-c0e2940c7237",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              125000,
+              126825000,
+              113075000,
+              126825000,
+              114125000
+            ]
+          },
+          {
+            "uuid": "6540e8f2-5752-4bbb-ac00-c2d429f1d198",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              125000,
+              125925000,
+              114785000,
+              126165000,
+              114785000
+            ]
+          },
+          {
+            "uuid": "9e48e83e-4348-417a-9ee9-8af9d82585c8",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              125000,
+              126300000,
+              112550000,
+              126825000,
+              113075000
+            ]
+          },
+          {
+            "uuid": "9fe63ccd-a8ce-46c5-90e4-872d467d1e77",
+            "key": [
+              "track",
+              "SPI_IO2",
+              0,
+              100000,
+              125410000,
+              115300000,
+              125925000,
+              114785000
+            ]
+          },
+          {
+            "uuid": "a81043f7-f05f-43aa-b02b-9d5dfc0e93ab",
+            "key": [
+              "via",
+              "AUX_EN",
+              120212500,
+              111130000,
+              350000,
+              150000,
+              0,
+              2
+            ]
+          },
+          {
+            "uuid": "48a987cb-ee83-48fe-8fee-95acd447e423",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              120695000,
+              110720000,
+              121625000,
+              111650000
+            ]
+          },
+          {
+            "uuid": "4c05d04e-86e6-4cf6-ac40-682443cfaee0",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              121625000,
+              111650000,
+              125525000,
+              111650000
+            ]
+          },
+          {
+            "uuid": "b780a2f9-3362-41fd-925e-62be82fb9de7",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              119429999,
+              110720000,
+              120695000,
+              110720000
+            ]
+          },
+          {
+            "uuid": "cfe99634-0a2c-4e99-8299-e673769447d7",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              118799999,
+              111350000,
+              119429999,
+              110720000
+            ]
+          },
+          {
+            "uuid": "392a1208-c4fb-45d1-8e5a-47bdf742ab49",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              119200000,
+              110600000,
+              120550000,
+              110600000
+            ]
+          },
+          {
+            "uuid": "6fe0f227-3eb5-4439-b737-70c7a8ce58ba",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              121150000,
+              111200000,
+              122450000,
+              111200000
+            ]
+          },
+          {
+            "uuid": "7a9ff94d-b744-45e7-a8b7-6189800af4a0",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              118000000,
+              111200000,
+              118600000,
+              111200000
+            ]
+          },
+          {
+            "uuid": "a9120c04-1da5-4f96-85e1-07a8303d3517",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              118600000,
+              111200000,
+              119200000,
+              110600000
+            ]
+          },
+          {
+            "uuid": "cdc0e135-5f93-4cd7-b5f1-dae152e083c5",
+            "key": [
+              "track",
+              "USB_VBUS_5V",
+              10,
+              300000,
+              120550000,
+              110600000,
+              121150000,
+              111200000
+            ]
+          },
+          {
+            "uuid": "9c5b2fae-2f4a-4361-8a2d-3451ab0f9c0c",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120800000,
+              110987500,
+              120800000,
+              111192500
+            ]
+          },
+          {
+            "uuid": "b4cd674a-e61d-4abb-bbb6-26b6383c5aaf",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120500000,
+              110687500,
+              120800000,
+              110987500
+            ]
+          },
+          {
+            "uuid": "bf4ab481-e912-4f08-b4a8-9155428ba181",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120212500,
+              111780000,
+              120800000,
+              111192500
+            ]
+          },
+          {
+            "uuid": "c10dd9f1-ff7d-45e5-bfe2-79c335143578",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              126000000,
+              113825000,
+              126000000,
+              114010000
+            ]
+          },
+          {
+            "uuid": "d0eaa983-d3fc-4d66-a0bd-c9bcb747dbf6",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              125650000,
+              114360000,
+              126000000,
+              114010000
+            ]
+          },
+          {
+            "uuid": "fa7fec81-7cea-4ac9-9138-23b67093348d",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120212500,
+              110687500,
+              120500000,
+              110687500
+            ]
+          }
+        ],
+        "footprint_moves": [
+          {
+            "ref": "TP38",
+            "uuid": "c402d4b8-366f-4fb8-b2f6-72bde31b0bab",
+            "before_at_mm": [
+              120.375,
+              110.675
+            ],
+            "after_at_mm": [
+              126,
+              113.825
+            ],
+            "orientation_deg": 0,
+            "side": "F.Cu",
+            "position_only_all_other_FP_tokens_exact": true
+          }
+        ],
+        "scope": "U22 AUX landing and original-component TP38 relocation; AUX remains incomplete."
+      }
+    },
+    {
+      "file": "build/card-eight-enable-manual/u22-entry-shape-v8/exact-shape-delta.json",
+      "sha256": "4d63e842a9cf42ced07913f7d7cbd2285babe8d573d78c66c00f0076f9af32f0",
+      "delta": {
+        "source": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-eight-enable-manual\\u22-landing-v6\\candidate.kicad_pcb",
+        "source_sha256": "7a1c040ba1ebfa21b874e168550d9fc5f87e99db30d4b5837d5e745cf8a657bd",
+        "candidate": "E:\\KICAD\\x61-mini-pcie-fpga-accelerator\\build\\card-eight-enable-manual\\u22-entry-shape-v8\\candidate.kicad_pcb",
+        "candidate_sha256": "116772ffc2f165b225a59c35229c7af4f84ae8e5bcc6cb8066fdbe818ff0ba60",
+        "removed": [
+          {
+            "uuid": "5ae7b402-0642-4d65-bde8-d119f3e49c57",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              100000,
+              118450000,
+              111700000,
+              120200000,
+              109850000
+            ]
+          },
+          {
+            "uuid": "87e64343-8853-4aa9-bde0-356a853d184b",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              118450000,
+              111700000,
+              118799999,
+              111350000
+            ]
+          },
+          {
+            "uuid": "b780a2f9-3362-41fd-925e-62be82fb9de7",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              119429999,
+              110720000,
+              120695000,
+              110720000
+            ]
+          },
+          {
+            "uuid": "cfe99634-0a2c-4e99-8299-e673769447d7",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              118799999,
+              111350000,
+              119429999,
+              110720000
+            ]
+          },
+          {
+            "uuid": "6875a556-7852-4c3d-9e6f-22b21cc79b5b",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              100000,
+              120212500,
+              110687500,
+              122450000,
+              108450000
+            ]
+          },
+          {
+            "uuid": "9c5b2fae-2f4a-4361-8a2d-3451ab0f9c0c",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120800000,
+              110987500,
+              120800000,
+              111192500
+            ]
+          },
+          {
+            "uuid": "b4cd674a-e61d-4abb-bbb6-26b6383c5aaf",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120500000,
+              110687500,
+              120800000,
+              110987500
+            ]
+          },
+          {
+            "uuid": "fa7fec81-7cea-4ac9-9138-23b67093348d",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120212500,
+              110687500,
+              120500000,
+              110687500
+            ]
+          }
+        ],
+        "added": [
+          {
+            "uuid": "8cb33ab8-4508-4c07-80ee-c3a4d5883174",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              120200000,
+              109850000,
+              120695000,
+              110345000
+            ]
+          },
+          {
+            "uuid": "ed3bc05a-f3a7-4fa5-8a3a-73f03abba193",
+            "key": [
+              "track",
+              "INPUT_FAULT_N",
+              8,
+              125000,
+              120695000,
+              110345000,
+              120695000,
+              110720000
+            ]
+          },
+          {
+            "uuid": "0ad9b773-94a3-4edd-9942-4b5f06116e1b",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120800000,
+              110100000,
+              120800000,
+              111192500
+            ]
+          },
+          {
+            "uuid": "ae822cfb-5f0d-41b0-b7b8-27169ebb9f9f",
+            "key": [
+              "track",
+              "AUX_GROUP_OK",
+              0,
+              125000,
+              120800000,
+              110100000,
+              122450000,
+              108450000
+            ]
+          }
+        ],
+        "footprint_moves": [],
+        "metrics": {
+          "AUX_GROUP_OK": {
+            "before": {
+              "tracks": 4,
+              "length_mm": 4.081066914521728,
+              "widths_mm": [
+                0.1,
+                0.125
+              ]
+            },
+            "after": {
+              "tracks": 2,
+              "length_mm": 3.425952377915607,
+              "widths_mm": [
+                0.125
+              ]
+            }
+          },
+          "INPUT_FAULT_N": {
+            "before": {
+              "tracks": 4,
+              "length_mm": 5.197495899668725,
+              "widths_mm": [
+                0.1,
+                0.125
+              ]
+            },
+            "after": {
+              "tracks": 2,
+              "length_mm": 1.075035713374682,
+              "widths_mm": [
+                0.125
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

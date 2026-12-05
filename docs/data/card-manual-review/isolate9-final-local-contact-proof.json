@@ -1,0 +1,296 @@
+{
+  "source_sha256": "c773243c8796e9f47d1bcaf7b4e2c9f2d8e0b16a7d65e80f2d7d11737ff1c8c7",
+  "candidate_sha256": "d7f992879408f0b262f38a2db1ea7416b552a41f6921cbcbceb1d176b0e0afdf",
+  "method": "Actual saved copper positive-area contact; fixed explicit paths, no search",
+  "C149_ground_return": {
+    "before": {
+      "cap_pad_uuid": "90e67e65-0f25-4cdf-9436-75e86b5f5140",
+      "cap_pad_net": "GND",
+      "cap_pad_at_mm": [
+        120.1,
+        96.02
+      ],
+      "cap_pad_size_local_mm": [
+        0.56,
+        0.62
+      ],
+      "cap_value": "100n 10V X7R",
+      "cap_other_pad_net": "VIN_PROTECTED",
+      "return_via_uuid": "6612b497-af9c-4591-ba7b-b151df19f267",
+      "return_via_at_mm": [
+        121.399999,
+        94.4
+      ],
+      "return_via_diameter_mm": 0.4,
+      "return_via_drill_mm": 0.2,
+      "track_count": 1,
+      "centerline_length_mm": 2.077112755726323,
+      "sum_length_over_width": 16.616902045810583,
+      "cap_pad_positive_overlap_mm2": 0.04897190226210946,
+      "via_annulus_positive_overlap_mm2": 0.012956103806827884,
+      "single_connected_return_copper": true,
+      "tracks": [
+        {
+          "uuid": "c2c95916-1f6b-432d-b4d6-5bcdc5719971",
+          "start_mm": [
+            120.1,
+            96.02
+          ],
+          "end_mm": [
+            121.399999,
+            94.4
+          ],
+          "width_mm": 0.125
+        }
+      ],
+      "retained_F_U1_C19_contact": {
+        "uuids": [
+          "4c710970-2a6d-43f8-8efa-0b4bffe5feae",
+          "734ffa56-00a8-477e-ba15-5d7389f745d3",
+          "c20116bb-a50e-4a75-822b-14381098edce"
+        ],
+        "pad_overlap_mm2": 0.09721660793562631,
+        "via_overlap_mm2": 0.06571701235767258
+      },
+      "saved_plane_contact_mm2": {
+        "In1.Cu": 0.094238317527984,
+        "In6.Cu": 0.094238317527984
+      }
+    },
+    "after": {
+      "cap_pad_uuid": "90e67e65-0f25-4cdf-9436-75e86b5f5140",
+      "cap_pad_net": "GND",
+      "cap_pad_at_mm": [
+        120.1,
+        96.02
+      ],
+      "cap_pad_size_local_mm": [
+        0.56,
+        0.62
+      ],
+      "cap_value": "100n 10V X7R",
+      "cap_other_pad_net": "VIN_PROTECTED",
+      "return_via_uuid": "6612b497-af9c-4591-ba7b-b151df19f267",
+      "return_via_at_mm": [
+        121.399999,
+        94.4
+      ],
+      "return_via_diameter_mm": 0.4,
+      "return_via_drill_mm": 0.2,
+      "track_count": 4,
+      "centerline_length_mm": 2.4630865786510143,
+      "sum_length_over_width": 13.68381432583897,
+      "cap_pad_positive_overlap_mm2": 0.06852217286628023,
+      "via_annulus_positive_overlap_mm2": 0.0196236762900887,
+      "single_connected_return_copper": true,
+      "tracks": [
+        {
+          "uuid": "29421ea9-fc5e-4e37-ab85-1266a46fcf1d",
+          "start_mm": [
+            120.1,
+            96.02
+          ],
+          "end_mm": [
+            120.62,
+            96.02
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "uuid": "6baf337c-6d57-4694-9545-b491d9e571ad",
+          "start_mm": [
+            121.0,
+            95.64
+          ],
+          "end_mm": [
+            121.0,
+            94.8
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "uuid": "adcc72d2-537e-4680-9d9c-b4a6989e1895",
+          "start_mm": [
+            121.0,
+            94.8
+          ],
+          "end_mm": [
+            121.4,
+            94.4
+          ],
+          "width_mm": 0.18
+        },
+        {
+          "uuid": "b011e41b-c697-4efd-b9a3-7a222970d61e",
+          "start_mm": [
+            120.62,
+            96.02
+          ],
+          "end_mm": [
+            121.0,
+            95.64
+          ],
+          "width_mm": 0.18
+        }
+      ],
+      "retained_F_U1_C19_contact": {
+        "uuids": [
+          "4c710970-2a6d-43f8-8efa-0b4bffe5feae",
+          "734ffa56-00a8-477e-ba15-5d7389f745d3",
+          "c20116bb-a50e-4a75-822b-14381098edce"
+        ],
+        "pad_overlap_mm2": 0.09721660793562631,
+        "via_overlap_mm2": 0.06571701235767258
+      },
+      "saved_plane_contact_mm2": {
+        "In1.Cu": 0.094238317527984,
+        "In6.Cu": 0.094238317527984
+      }
+    },
+    "length_delta_mm": 0.3859738229246914,
+    "length_over_width_ratio": 0.8234876927188063,
+    "interpretation": "Length/width is only a relative constant-thickness DC conductor metric, not an inductance or noise qualification. Existing return via and both saved ground-plane contacts remain positive."
+  },
+  "manual_delta_metrics": {
+    "removed": {
+      "GND": {
+        "tracks": 1,
+        "vias": 0,
+        "length_mm": 2.077112755726323,
+        "widths_mm": [
+          0.125
+        ]
+      },
+      "/debug/LED_DONE_A": {
+        "tracks": 2,
+        "vias": 0,
+        "length_mm": 1.973989971028961,
+        "widths_mm": [
+          0.1
+        ]
+      },
+      "USB_EEDO": {
+        "tracks": 1,
+        "vias": 0,
+        "length_mm": 1.795132307101624,
+        "widths_mm": [
+          0.1
+        ]
+      },
+      "USB_TDO_1V8": {
+        "tracks": 3,
+        "vias": 0,
+        "length_mm": 1.7798785109885884,
+        "widths_mm": [
+          0.1
+        ]
+      },
+      "JTAG_ISOLATE_N": {
+        "tracks": 1,
+        "vias": 0,
+        "length_mm": 0.9940824915468535,
+        "widths_mm": [
+          0.1
+        ]
+      }
+    },
+    "added": {
+      "GND": {
+        "tracks": 4,
+        "vias": 0,
+        "length_mm": 2.4630865786510143,
+        "widths_mm": [
+          0.18
+        ]
+      },
+      "/debug/LED_DONE_A": {
+        "tracks": 7,
+        "vias": 0,
+        "length_mm": 2.4278174593052024,
+        "widths_mm": [
+          0.125
+        ]
+      },
+      "USB_EEDO": {
+        "tracks": 2,
+        "vias": 0,
+        "length_mm": 1.9156854249492383,
+        "widths_mm": [
+          0.125
+        ]
+      },
+      "USB_TDO_1V8": {
+        "tracks": 5,
+        "vias": 0,
+        "length_mm": 1.6336753236814714,
+        "widths_mm": [
+          0.125
+        ]
+      },
+      "JTAG_ISOLATE_N": {
+        "tracks": 16,
+        "vias": 2,
+        "length_mm": 15.314602448427658,
+        "widths_mm": [
+          0.1,
+          0.125
+        ]
+      }
+    }
+  },
+  "new_ISOLATE_vias": [
+    {
+      "uuid": "41dc9d7a-2133-4b5d-8171-f5e6153749ff",
+      "at_mm": [
+        120.6,
+        95.2
+      ],
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15,
+      "positive_track_contacts": [
+        {
+          "track_uuid": "b4b8a4ef-3aec-4d0c-ba82-7795fd56ed33",
+          "layer": "F.Cu",
+          "annulus_overlap_mm2": 0.013267705471236768
+        },
+        {
+          "track_uuid": "beea3bf8-13c8-464c-9b12-7ddee992534e",
+          "layer": "In2.Cu",
+          "annulus_overlap_mm2": 0.013267705471234119
+        }
+      ]
+    },
+    {
+      "uuid": "66eb95dd-b10b-400c-819a-f9ea54c2f75d",
+      "at_mm": [
+        124.4,
+        90.3
+      ],
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15,
+      "positive_track_contacts": [
+        {
+          "track_uuid": "2d79eea1-3233-414b-a637-c9e46fd3b6e3",
+          "layer": "B.Cu",
+          "annulus_overlap_mm2": 0.0010457250794336265
+        },
+        {
+          "track_uuid": "2dd75daa-2565-4fb2-ba5e-e786f4b76849",
+          "layer": "B.Cu",
+          "annulus_overlap_mm2": 0.013267705471236763
+        },
+        {
+          "track_uuid": "8738f214-75de-4fde-82b2-deec603f659c",
+          "layer": "B.Cu",
+          "annulus_overlap_mm2": 0.002639642807608168
+        },
+        {
+          "track_uuid": "d18aa163-c1d9-431a-8620-9ef9cd1d7037",
+          "layer": "In2.Cu",
+          "annulus_overlap_mm2": 0.01326770547123655
+        }
+      ]
+    }
+  ],
+  "U16_13_positive_added_pad_overlap_mm2": 0.04126056501137019
+}
