@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import math
 from pathlib import Path
 
 from check_card_core_monitor_connectivity import read_netlist
@@ -43,12 +44,13 @@ def threshold(trim, sign):
 def startup_timing():
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
-    input_nominal_nF = 5.6 + 6.8
+    input_nominal_nF = 12.4
     input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
     input_max_ms = input_nominal_nF * (1 + .02 + temperature_fraction) * 1.299 / .235
     other_u20_max_ms = 3 * (1 + .05 + temperature_fraction) * 1.299 / .235
     u8_max_ms = 1.750
-    u43_estimate_max_ms = 24 * 470 / 1500
+    # Scale the ADI 1.5 nF test maximum and include C144 tolerance and temperature.
+    u43_estimate_max_ms = math.ceil(100 * 24 * 470 / 1500 * (1 + .01 + temperature_fraction)) / 100
     return {'u20_protected_input_C_nF': input_nominal_nF, 'u20_input_model_min_ms': input_min_ms,
             'u20_input_model_max_ms': input_max_ms, 'tmp302_typical_startup_ms': 35,
             'u20_other_three_ct_model_sum_max_ms': other_u20_max_ms, 'u8_max_ms': u8_max_ms,
@@ -113,14 +115,15 @@ def main():
                          'trip_headroom_over_1p045_mV_before_spatial_error': (low - 1.045) * 1000,
                          'previous_positive_transient_pickup_min_V': prior[rail],
                          'conditional_recovery_headroom_mV_with_1mV_allowance': (prior[rail] - high) * 1000 - 1}
+    timing = startup_timing()
     report = {
         'kicad_version': erc['kicad_version'], 'erc_sheets': len(erc['sheets']), 'erc_violations': 0,
         'pcb_schematic_mismatches': len(drc['schematic_parity']), 'layout_violations': dict(violations),
         'unconnected_items': len(drc['unconnected_items']), 'pcb_layers': 8,
         'connectivity': nets, 'thresholds': budgets,
-        'reset_timer': {'C_pF': 470, 'nominal_ms': 5.64, 'scaled_estimate_upper_ms': 7.60,
+        'reset_timer': {'C_pF': 470, 'nominal_ms': 5.64, 'scaled_estimate_upper_ms': timing['u43_estimated_max_ms'],
                         'datasheet_max_test_capacitance_pF': 1500},
-        'startup_timing': startup_timing(),
+        'startup_timing': timing,
         'transient_margin_model': {'basis': 'Prior positive copper and filter model at the Kelvin pickup',
                                    'additional_provisional_allowance_mV': 1.0},
         'sha256': {item.name: digest(item) for item in (path/'net.xml', path/'erc.json',

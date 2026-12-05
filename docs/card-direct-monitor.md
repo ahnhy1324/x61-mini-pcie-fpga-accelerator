@@ -32,13 +32,13 @@ U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC�
 
 TX 직렬 분압기만 118 Ω에서 116 Ω으로 낮추면 같은 모델에서 검출 +0.487 mV, 복귀 +0.810 mV다. 117 Ω은 각각 +0.982/+0.306 mV, 115 Ω은 −0.009/+1.315 mV다. 116/117 Ω은 기존과 같은 ±0.1%, ±25 ppm/°C를 가정한 민감도 계산이며 주문 품번이나 동작 여유를 확정하기에는 부족하다. 현 검토 BOM에는 118 Ω이 실려 있다. 과전압은 [별도 전압 예산](card-power-design.md)에서 검토한다.
 
-C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.60 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
+C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.61 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 
 ### U20 보호 입력 지연
 
 C147(5.6 nF)과 C166(6.8 nF)을 U20.4와 접지 사이에 병렬로 연결했다. 두 부품은 0402 C0G ±2%이며 합계 명목 값은 12.4 nF다. C140·C143·C146은 1 nF C0G ±5%를 유지하고 0201을 사용했다. U20 주변에 네 타이밍 채널과 기존 접지 비아가 모인다. 참조번호는 KiCad의 B.Fab을 켜거나 실장 좌표에서 확인할 수 있다. [5.6 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H562GE01D/16033494) · [6.8 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H682GE01D/16033407) · [1 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1H102JE01D/16033845)
 
-`C × VTH / ICT`에 TI의 CT2 한계와 ±2% 부품 공차 및 60 K 온도 변화를 적용하면 보호 입력의 지연은 **39.214–70.037 ms**다. TMP302 준비 시간의 35 ms 설계 기준보다 하한이 4.214 ms 길다. 직렬 순서를 보수적으로 합산하면 U20의 나머지 세 CT 상한 17.443 ms와 U8 상한 1.750 ms까지 **89.230 ms**, 독립 U43 지연의 추정 상한 7.600 ms를 더하면 **96.830 ms**다. 이 합계는 레일 상승과 FPGA 구성 및 링크 진입 시간을 포함하지 않는다. 100 ms 목표의 실물 확인이 필요하다. [TI TPS386000 CT 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [열 차단과 기동 시간 근거](power-startup-timing.md)
+`C × VTH / ICT`에 TI의 CT2 한계와 ±2% 부품 공차 및 60 K 온도 변화를 적용하면 보호 입력의 지연은 **39.214–70.037 ms**다. TMP302 준비 시간의 35 ms 설계 기준보다 하한이 4.214 ms 길다. 직렬 순서를 보수적으로 합산하면 U20의 나머지 세 CT 상한 17.442 ms와 U8 상한 1.750 ms까지 **89.229 ms**, 독립 U43 지연의 추정 상한 7.610 ms를 더하면 **96.839 ms**다. 이 합계는 레일 상승과 FPGA 구성 및 링크 진입 시간을 포함하지 않는다. 100 ms 목표의 실물 확인이 필요하다. [TI TPS386000 CT 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [열 차단과 기동 시간 근거](power-startup-timing.md)
 
 ## 배치와 제조 출력
 
