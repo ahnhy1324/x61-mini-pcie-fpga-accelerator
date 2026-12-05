@@ -1,0 +1,198 @@
+{
+  "core_positive_network": {
+    "reference": [
+      "C12",
+      "1"
+    ],
+    "port_order": [
+      [
+        "FB3",
+        "1"
+      ],
+      [
+        "FB4",
+        "1"
+      ],
+      [
+        "FB5",
+        "1"
+      ],
+      [
+        "NT2",
+        "1"
+      ]
+    ],
+    "dc_transfer_mOhm": [
+      [
+        9.906884928863509,
+        9.150327327634441,
+        9.150327327644487,
+        9.150329153194692
+      ],
+      [
+        9.150327327634411,
+        37.660260000238814,
+        31.928662314638178,
+        16.884673323414805
+      ],
+      [
+        9.150327327644508,
+        31.92866231463878,
+        31.92866231467998,
+        16.884673323435667
+      ],
+      [
+        9.15032915319386,
+        16.884673323414514,
+        16.884673323434768,
+        22.014324519728373
+      ]
+    ],
+    "native_mesh_sha256": "92445b2ca1f367a953c0eca56afe251785e470ee7b205f397678e23c2ada96a2",
+    "native_mesh_board_sha256": "5b58d9d2020e3e2902f572ff53364c11166d26d5e325fd1d6cf7def341d4020e",
+    "mesh_max_triangle_area_mm2": 0.005
+  },
+  "candidates": {
+    "C25": {
+      "mpn": "GRM188R60J476ME15D",
+      "height_max_mm": 1.0,
+      "nominal_uF": 47,
+      "values": [
+        {
+          "bias_V": 1.045,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 28.578788,
+          "min_typical_full_temp_uF": 23.136885,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 26.498437,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.045,
+          "ac_Vrms": 0.2,
+          "typical_at_25C_uF": 32.060626,
+          "min_typical_full_temp_uF": 26.406744,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 26.406744,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.1,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 28.120082,
+          "min_typical_full_temp_uF": 22.773927,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 26.060899,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.1,
+          "ac_Vrms": 0.2,
+          "typical_at_25C_uF": 31.491166,
+          "min_typical_full_temp_uF": 25.965165,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 25.965165,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.155,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 27.655948,
+          "min_typical_full_temp_uF": 22.408783,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 25.622429,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.155,
+          "ac_Vrms": 0.2,
+          "typical_at_25C_uF": 30.916909,
+          "min_typical_full_temp_uF": 25.524046,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 25.524046,
+          "bay_at_C": 85.0
+        }
+      ],
+      "data_source": "https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM188R60J476ME15%22%5D",
+      "raw_sha256": "09efe409d8b646de2228c186ff4e24f6e1698671e86ad79bc0cedc9da1924107",
+      "retrieved_utc": "2026-12-05T16:54:21.107577+00:00",
+      "supplier": "https://www.lcsc.com/product-detail/C140782.html",
+      "screen_uF": [
+        16.179,
+        18.428,
+        27.656
+      ]
+    },
+    "C27": {
+      "mpn": "GRM155R60J226ME11D",
+      "height_max_mm": 0.7,
+      "nominal_uF": 22,
+      "values": [
+        {
+          "bias_V": 1.045,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 12.72156,
+          "min_typical_full_temp_uF": 10.094872,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 12.093229,
+          "bay_at_C": 0.0
+        },
+        {
+          "bias_V": 1.045,
+          "ac_Vrms": 0.1,
+          "typical_at_25C_uF": 12.808708,
+          "min_typical_full_temp_uF": 10.981172,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 10.981172,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.1,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 12.481648,
+          "min_typical_full_temp_uF": 9.912056,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 11.865292,
+          "bay_at_C": 0.0
+        },
+        {
+          "bias_V": 1.1,
+          "ac_Vrms": 0.1,
+          "typical_at_25C_uF": 12.509636,
+          "min_typical_full_temp_uF": 10.743792,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 10.743792,
+          "bay_at_C": 85.0
+        },
+        {
+          "bias_V": 1.155,
+          "ac_Vrms": 0.01,
+          "typical_at_25C_uF": 12.240598,
+          "min_typical_full_temp_uF": 9.729261,
+          "at_C": -55.0,
+          "min_typical_0_to_85C_uF": 11.636541,
+          "bay_at_C": 0.0
+        },
+        {
+          "bias_V": 1.155,
+          "ac_Vrms": 0.1,
+          "typical_at_25C_uF": 12.211572,
+          "min_typical_full_temp_uF": 10.509028,
+          "at_C": 85.0,
+          "min_typical_0_to_85C_uF": 10.509028,
+          "bay_at_C": 85.0
+        }
+      ],
+      "data_source": "https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM155R60J226ME11%22%5D",
+      "raw_sha256": "65bb559b66451d1403a216c67d5d1be86f84d464cdb2672256b41c1ecba93c24",
+      "retrieved_utc": "2026-12-05T16:54:21.242973+00:00",
+      "supplier": "https://www.lcsc.com/product-detail/C415703.html",
+      "screen_uF": [
+        7.025,
+        7.588,
+        12.241
+      ]
+    }
+  },
+  "capacitance_screen_basis": "1.155 V combined bias and temperature data. Nominal manufacturing tolerance 20%, additional project factors 0.95 and 0.95. Typical data and screening, no guaranteed minimum."
+}

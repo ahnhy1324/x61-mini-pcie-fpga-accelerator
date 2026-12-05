@@ -28,9 +28,9 @@ def read_json(path):
     return json.loads(path.read_text(encoding='utf-8'))
 
 
-def bead_impedance(archive, frequencies):
+def bead_impedance(archive, frequencies, part_model=PART_MODEL):
     with ZipFile(archive) as files:
-        member, = [name for name in files.namelist() if Path(name).name == PART_MODEL]
+        member, = [name for name in files.namelist() if Path(name).name == part_model]
         model = files.read(member)
     rows = [line.split() for line in model.decode('ascii').splitlines()
             if line and line[0] in 'RLC' and len(line.split()) == 4]
@@ -60,18 +60,12 @@ def branch_transient(copper, capacitances, resistance, inductance, step, rise_us
     last port is the FPGA, all other ports terminate into their assigned C.
     """
     n = len(capacitances)
-    conductance = np.linalg.inv(copper[:n, :n] + np.diag([.012] + [.035]*(n-1)))
-    port_coupling = copper[:n, -1]
+    at_ports = capacitive_ports(copper, np.array([.012] + [.035]*(n-1)))
 
     def evaluate(state, load):
         bead_current, *cap_voltage = state
-        uncoupled = cap_voltage + port_coupling * load
-        source_row = conductance.sum(axis=0)
-        v_bead = (bead_current - load + source_row @ uncoupled) / source_row.sum()
-        cap_currents = conductance @ (v_bead - uncoupled)
-        assert abs(bead_current - cap_currents.sum() - load) < 1e-8
+        v_bead, cap_currents, v_load = at_ports(bead_current, cap_voltage, load)
         ds = np.r_[(-resistance * bead_current - v_bead) / inductance, cap_currents / capacitances]
-        v_load = v_bead - copper[-1, :n] @ cap_currents - copper[-1, -1] * load
         return ds, v_load
 
     basis = np.eye(n+1)
@@ -96,6 +90,24 @@ def branch_transient(copper, capacitances, resistance, inductance, step, rise_us
             'extra_dip_past_loaded_DC_mV': max(0., (-float(load_voltage[trough])-steady)*1e3),
             'unload_overshoot_mV': float(load_voltage[peak])*1e3,
             'time_to_peak_turn_on_us': float(time[trough]-5.)}, time, load_voltage
+
+
+def capacitive_ports(copper, esr):
+    """Reduce a local copper mesh with shunt capacitor ports and one load port."""
+    n = len(esr)
+    conductance = np.linalg.inv(copper[:n, :n] + np.diag(esr))
+    source_row = conductance.sum(axis=0)
+    port_coupling = copper[:n, -1]
+
+    def evaluate(bead_current, cap_voltage, load):
+        uncoupled = cap_voltage + port_coupling * load
+        v_bead = (bead_current - load + source_row @ uncoupled) / source_row.sum()
+        currents = conductance @ (v_bead - uncoupled)
+        assert abs(bead_current - currents.sum() - load) < 1e-8
+        v_load = v_bead - copper[-1, :n] @ currents - copper[-1, -1] * load
+        return v_bead, currents, v_load
+
+    return evaluate
 
 
 def ac_screen(copper, frequencies, bead, bulk_uF, small_count):

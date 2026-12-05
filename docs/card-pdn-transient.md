@@ -20,11 +20,13 @@ A3의 직류 전압 예산에 페라이트 후단의 부하 스텝을 더했다.
 
 ## 검증 순서
 
-1. X61에서 분리한 카드와 전류 제한이 있는 벤치에서 시작한다. FB3/FB5 앞, C25/C27의 (+)와 인접 접지, FB3/FB5 후단의 볼 근처 디커플링 C81/C78, `ALL_RAILS_OK`, `PROGRAM_N`을 짧은 접지로 관측한다. 상류·후단 반복 측정의 트리거와 시험 조건을 고정한다.
+1. X61에서 분리한 카드와 전류 제한이 있는 벤치에서 시작한다. FB3/FB5 앞, C25/C27의 (+)와 인접 접지, FB3/FB5 후단의 볼 근처 디커플링 C81/C80, `ALL_RAILS_OK`, `PROGRAM_N`을 짧은 접지로 관측한다. C78은 별도 TX 전원 볼 T7 근처다. 상류·후단 반복 측정의 트리거와 시험 조건을 고정한다.
 2. 부하 인가·해제, 세 벅 시동 및 과열 복귀에서 최소·최대 전압, 링잉 주기, 정상 범위 밖에 머무른 시간과 리셋 유무를 기록한다. C6/C10/C15는 실장값으로 시작하며 pF급 또는 DNP 시험은 한 번에 한 부품만 바꿔 전후를 비교한다.
 3. 같은 0603 자리에 가능한 47 µF Murata GRM188R60J476ME15 계열은 1.155 V/10 mVrms 곡선에서 공차·추가 감산 후 약 16.2–18.5 µF의 검토 후보이고, 최대 높이는 1.0 mm다. 정상 복귀와 해제 오버슈트 비교, 조달 및 X61 하면 공차 확인이 먼저다. 0402 22 µF 후보도 같은 방식으로 TX 가지에서 비교할 수 있다. 최신 BOM은 실물 확인을 위해 기존 필터 구성을 사용한다. [Murata 47 µF 특성](https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM188R60J476ME15%22%5D) · [Murata 0402 22 µF 특성](https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM155R60J226ME11%22%5D)
 
 재현에는 NumPy와 SciPy가 필요하다. Murata BLM18 SPICE ZIP을 구해 선택 인수 `--bead-zip`에 주면 실측 기반 소신호 모델을 함께 계산한다. 47 µF 검토 후보는 제조사 전형 곡선의 온도 구간 최솟값에 0.8 × 0.95 × 0.95를 적용했다.
+
+실제 CORE 동박을 공유하는 3개 분기, 커패시터·비드 교체와 별도 RC 감쇠 비교는 [A3 필터 후보 검증](card-serdes-filter-qualification.md)에 있다.
 
 ```text
 python scripts/check_card_pdn_transient.py --output build/a3-pdn-transient.json

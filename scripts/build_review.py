@@ -115,6 +115,7 @@ for key,fb in fabrication['boards'].items():
             {'label':'A3 P0–P2 수정·검증','path':'../docs/a3-review-findings.md'},
             {'label':'전원·미사용 핀 5장 확대 PDF','path':'../docs/schematics/x61-accelerator-A3-power-and-io-detail.pdf'},
             {'label':'SERDES 부하 과도응답','path':'../docs/card-pdn-transient.md'},
+            {'label':'SERDES 필터 후보·부하 해제 파형','path':'../docs/card-serdes-filter-qualification.md'},
         ]
         p['reportLinks'].append({'label':'이 카드의 적층·제조 요구','path':'../docs/card-eight-layer-stack.md' if saved_stack['layer_count']==8 else '../docs/card-fabrication-requirements.md'})
     p['overview3d']=p['views'][0]['path']

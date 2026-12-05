@@ -15138,6 +15138,32 @@
         "SERDES_2V5": 43.2541473981897
       },
       "status": "EXPLORATORY_MODEL_BENCH_CONFIRMATION_REQUIRED"
+    },
+    "serdes_filter_qualification": {
+      "report": "docs/data/card-serdes-filter-comparison.json",
+      "report_sha256": "03ab614820ac0db837bfc6009edd7fab59979798e56a18ebf3e63b42805edca1",
+      "bench_rework": "hardware/x61_accel/a3-serdes-filter-bench-rework.csv",
+      "worksheet": "docs/card-serdes-filter-qualification.md",
+      "larger_capacitors_worst_upper_margin_mV": {
+        "CORE_1V1": -0.7627716270358547,
+        "SERDES_1V1": -18.720033125522363,
+        "RX_1V1": -11.633423799351151,
+        "TX_1V1": -18.768862166743375
+      },
+      "manufacturing_recheck": {
+        "pcb_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
+        "schematic_erc_violations": 0,
+        "drc_violations": 0,
+        "schematic_parity": 0,
+        "unconnected_items": 0,
+        "net_count": 422,
+        "u1_copper": 381,
+        "u1_mask": 381,
+        "top_copper_pad_flashes": 647,
+        "copper_layers": 8,
+        "drill_objects": 653
+      },
+      "status": "BENCH_REWORK_ONLY_RELEASE_OVERSHOOT_REMAINS"
     }
   },
   "p2": {

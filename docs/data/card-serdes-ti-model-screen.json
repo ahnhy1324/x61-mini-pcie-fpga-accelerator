@@ -1,0 +1,43 @@
+{
+  "model": "TPS62825A_PSPICE_TRANS/TPS62825A_TRANS.lib",
+  "archive_url": "https://www.ti.com/lit/zip/slvmdh7",
+  "archive_sha256": "0980ce70f8aaf1a227281b6dffe4b289a590dc1b8f17be753700e76c89866cf7",
+  "engine": "ngspice 47, set ngbehavior=ps in .spiceinit, default 27 C",
+  "expected_regulated_output_V": 1.1361,
+  "common_circuit": [
+    "V1 vin 0 3.3",
+    "X1 en fb 0 pg sw vin TPS62825A_TRANS PARAMS: SS=0",
+    "L1 sw li 470n",
+    "Rdc li out .040",
+    "Rc out cap .006",
+    "C1 cap 0 20u",
+    "Cff out fb 1.2n",
+    "Cin vin 0 8u",
+    "R1 out fb 8.935k",
+    "R2 fb 0 10k",
+    "R3 out 0 4",
+    "R4 vin pg 100k"
+  ],
+  "reference_case": {
+    "enable": "Ven en 0 PULSE(0 3.3 5u .2u .2u 1 2)",
+    "options": ".options method=gear maxord=2 reltol=.01 vntol=20u abstol=100n",
+    "transient": ".tran .1u 450u 0 35n",
+    "measurement": ".meas tran v_last AVG v(out) from=380u to=450u",
+    "observed_average_V": 0.168767,
+    "log_sha256": "a2311c4039a13239a18934f0e3227a91bfe2547539aac0ca43fdb34fea43f865"
+  },
+  "rerun_variations": [
+    {
+      "changes": "SS=1, EN 3.3 V DC, use initial conditions",
+      "observed_average_V": 0.174454,
+      "log_sha256": "aacff61c316ff761fe73dc4aecdbbf529a915d76b57ae33e7eed8b44294c8a76"
+    },
+    {
+      "changes": "Trapezoidal integration, use initial conditions",
+      "observed_average_V": -0.00425185,
+      "log_sha256": "4fdc4475cbdd4aaf2b5fa044fa1b7c54683d582b91c91ff1bd45408be4b76a50"
+    }
+  ],
+  "reproduction": "Extract model archive. Add a title line, .include with the extracted library path, the common circuit, reference case enable, options, transient and measurement, then .end. Run ngspice_con -b <deck> in the directory with .spiceinit.",
+  "disposition": "Sanity circuit did not reach regulation in the tested simulator. No inference about the physical regulator or vendor model in native PSpice. Excluded from the A3 filter comparison."
+}

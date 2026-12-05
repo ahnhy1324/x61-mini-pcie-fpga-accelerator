@@ -1,0 +1,11 @@
+Variant,Reference,Action,Manufacturer,MPN,Value,Package,MaxBodyHeight_mm,Conditions
+A,C25,Retain,Per assembly lot,Record fitted MPN,10 uF 10 V X7R,0603,,Measure fitted part or obtain its bias and temperature curves
+A,C27,Retain,Murata,GRM155R60J106ME05D,10 uF 6.3 V X5R,0402,0.70,Use as assembled
+A,FB3 FB5,Retain,Murata,BLM18SG121TN1D,120 ohm at 100 MHz,0603,0.65,Use as assembled
+B,C25,Replace,Murata,GRM188R60J476ME15D,47 uF 6.3 V X5R,0603,1.00,Bench only; inspect both joints and land wetting before applying power
+B,C27,Replace,Murata,GRM155R60J226ME11D,22 uF 6.3 V X5R,0402,0.70,Bench only; inspect both joints and land wetting before applying power
+B,FB3 FB5,Retain,Murata,BLM18SG121TN1D,120 ohm at 100 MHz,0603,0.65,Keep the baseline ferrites for the capacitor comparison
+C,C25 C27,Retain,Murata,See variant B,See variant B,See variant B,,Start with the inspected variant B assembly
+C,FB3 FB5,Replace,Murata,BLM18SG700TN1D,70 ohm at 100 MHz,0603,0.65,Bench only; compare rail noise and transients to A and B
+D,C25 C27,Retain,Murata,See variant B,See variant B,See variant B,,Start with the inspected variant B assembly
+D,FB3 FB5,Replace,Murata,BLM18SG260TN1D,26 ohm at 100 MHz,0603,0.65,Bench sensitivity only; compare rail noise and transients to A and B
