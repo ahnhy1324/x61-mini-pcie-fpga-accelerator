@@ -19,28 +19,44 @@ def refresh_parts_budget(parts, update, bom_path):
         bom = {row['Reference']: row for row in csv.DictReader(file)}
     coverage = {row['reference']:row for row in parts['bom_coverage']}
     prices = update['priceUpdates']
+    metadata_only = update.get('samePricedPartWithExplicitMpn', {})
     for ref, old in coverage.items():
         if old['fitted_per_board'] and ref not in prices:
             received = bom[ref]
+            expected_mpn = metadata_only.get(ref, old['explicit_mpn'])
+            if ref in metadata_only:
+                assert old['offer_id'] and old['value'] == expected_mpn
             assert (received['Value'], received['Footprint'], received['MPN'] or None) == (
-                old['value'], old['footprint'], old['explicit_mpn']), f'{ref}: update price for changed fitted part'
+                old['value'], old['footprint'], expected_mpn), f'{ref}: update price for changed fitted part'
     assert set(coverage) <= set(bom) <= set(coverage) | set(prices)
     for ref, new in prices.items():
         assert all(bom[ref][field] == new[field] for field in ('Value', 'Footprint', 'MPN'))
+    price_groups = {}
+    for new in prices.values():
+        tiers = tuple((int(count), Decimal(str(value))) for count, value in new['priceTiersUsd'])
+        price_groups.setdefault((new['MPN'], tiers), []).append(new)
     result = []
-    counts = parts['counts'] | {'fitted_per_board':parts['counts']['fitted_per_board'] + len(set(bom) - set(coverage))}
+    explicit_mpns = [row['MPN'] for row in bom.values() if row['MPN']]
+    counts = parts['counts'] | {
+        'bom_rows': len(bom),
+        'explicit_mpn_rows': len(explicit_mpns),
+        'unique_explicit_mpns': len(set(explicit_mpns)),
+        'fitted_per_board': parts['counts']['fitted_per_board'] + len(set(bom) - set(coverage)),
+    }
     for source in parts['scenarios']:
         quantity = source['board_quantity']
         low, high = map(lambda value:Decimal(str(value)), source['full_component_budget_usd_range'])
-        for ref, new in prices.items():
-            for line in source['allowance_lines']:
-                if ref in line['references']:
-                    assert line['references'] == [ref], 'Reprice pooled allowance before replacing it'
-                    low -= Decimal(str(line['line_usd_lower']))
-                    high -= Decimal(str(line['line_usd_upper']))
-            tiers = sorted((int(count), Decimal(str(value))) for count,value in new['priceTiersUsd'])
-            low += max((tier for tier in tiers if tier[0] <= quantity))[1] * quantity
-            high += tiers[0][1] * quantity
+        for line in source['allowance_lines']:
+            references = set(line['references'])
+            if references.intersection(prices):
+                assert references.issubset(prices), 'Reprice every reference in a pooled allowance'
+                low -= Decimal(str(line['line_usd_lower']))
+                high -= Decimal(str(line['line_usd_upper']))
+        for (_, tiers), group in price_groups.items():
+            buy_quantity = len(group) * quantity
+            tiers = sorted(tiers)
+            low += max(tier for tier in tiers if tier[0] <= buy_quantity)[1] * buy_quantity
+            high += tiers[0][1] * buy_quantity
         result.append({'board_quantity':quantity,
                        'full_component_budget_display_usd_range':[round(float(low),2),round(float(high),2)],
                        'per_board_budget_usd_range':[round(float(low/quantity),2),round(float(high/quantity),2)],

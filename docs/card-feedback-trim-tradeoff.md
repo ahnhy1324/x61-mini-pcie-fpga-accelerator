@@ -8,7 +8,7 @@ C6/C10은 1.2 nF C0G다. TI의 12 µs/Rbottom 식에서 IO 하단 등가는 9.81
 
 ## 피드백 보정 판본의 정적 검증
 
-현재 PCB는 불필요한 동박과 선폭을 정리한 후속 버전이다. [현재 전원망 계산](card-rail-drop-budget.md#a3-최종-선폭과-동박-정리-후-재계산)
+현재 PCB는 불필요한 동박과 선폭을 정리한 후속 버전이다. [현재 전원망 계산](card-rail-drop-budget.md#a3-현행-8층-동박에서-재계산)
 
 최소 동박·85°C, 정적 최대 부하, 비드 35 mΩ 모델에 레귤레이터 공차·TCR·납땜열·할당 리플과 PCB 공급·리턴 경로를 포함했다. 전원 감시기 하단 Stackpole의 납땜 변화 항도 포함했고 기존 감시기 상단의 초기 공차·TCR 모델을 유지했다. 35 mΩ는 Murata 지정 시험 후 DCR 한도다. [비드 사양 p.3](https://datasheet.lcsc.com/datasheet/pdf/2d503a4b167da9bb5d0eb4a3fa711314.pdf?productCode=C17141#page=3) · [Panasonic 납땜 사양](https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101#page=3) · [TE 정밀 저항 사양](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=1773270&DocType=Data+Sheet&PartCntxt=5-1879131-3#page=4)
 

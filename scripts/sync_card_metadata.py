@@ -7,6 +7,7 @@ The canonical JSON/BOM/SCH are read and cross-checked during apply; no component
 is selected here and no footprint, pad, model, path, or copper is reconstructed.
 """
 import csv
+from decimal import Decimal
 import hashlib
 import json
 import re
@@ -88,9 +89,16 @@ def canonical_metadata():
                 continue
             value = str(part[key])
             schfield = 'HeightMax' if field == 'HeightMax_mm' else field
-            if any(s.get(schfield) != value for s in symbols[ref]):
+            def field_matches(actual):
+                if actual is None:
+                    return False
+                if key == 'component_height_max_mm':
+                    return Decimal(actual) == Decimal(value)
+                return actual == value
+
+            if any(not field_matches(s.get(schfield)) for s in symbols[ref]):
                 raise ValueError(f'JSON/schematic mismatch: {ref}.{field}')
-            if ref in bom and bom[ref][field] != value:
+            if ref in bom and not field_matches(bom[ref][field]):
                 raise ValueError(f'JSON/BOM mismatch: {ref}.{field}')
     return parts, {'source_files_sha256': {str(q.relative_to(cad)): hashlib.sha256(v).hexdigest()
                                          for q, v in content.items()},

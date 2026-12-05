@@ -75,7 +75,7 @@ CORE·IO의 7개10k 하단은 Stackpole RNCF0402TKY10K0 0.01%/5ppm, R9는 TE RN7
 
 감시 계산에는 기준 396–404mV, 최대 10mV 히스테리시스와 입력 누설 ±25nA를 포함한다. FPGA 권장 상한은 CORE 1.155V, IO 1.890V, AUX 2.625V이며, 위 DC 상한에 할당 리플을 더해도 넘지 않는다. 식과 모든 개별 rail 결과는 `python scripts/card_power_design.py`로 재생성한다.
 
-FB1–5는 동일 0603 크기의 **BLM18SG121TN1D**로 변경한다. 카탈로그 최대 DCR 25mΩ에 온도 등 DCR 변화의 설계 여유 25%를 더해 31.25mΩ으로 계산한다. 이 25%는 제조사가 보증한 온도 계수가 아니라 이 보드의 손실 한도다. [Murata 부품 정보](https://www.murata.com/en-us/products/productdetail?partno=BLM18SG121TN1%23)
+FB1–5는 0603 **BLM18SG121TN1D**를 사용한다. Murata 표의 초기 DCR 최대 25 mΩ은 지정 시험 후 상온 최대 35 mΩ과 구분한다. 아래 31.25 mΩ 표는 이전 예산 기록이다. 현행 모델은 R100·R102·R104·R108·R110의 KOA 초기 정밀도·65 K TCR·납땜열 편차를 적용해 85°C에서 비드 45 mΩ까지 정적 여유를 확인했다. [Murata §3·4·8.5](https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf#page=4) · [KOA RN73R 규격](https://www.koaspeer.com/pdfs/RN73R.pdf#page=2) · [현행 열간 계산](card-rail-drop-budget.md#페라이트-비드와-입력-스위치-열간-검증)
 
 | 비드 뒤 측정점 | 할당 연속 전류 | 비드 DCR 손실 할당 | 추가 공통 구리·GND 등에 남는 예산 |
 |---|---:|---:|---:|

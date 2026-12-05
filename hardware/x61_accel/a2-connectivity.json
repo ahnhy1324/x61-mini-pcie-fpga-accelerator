@@ -692,7 +692,7 @@
     },
     {
       "ref": "R6",
-      "value": "20.8k 0.1% 25ppm",
+      "value": "20.5k 0.1% 10ppm",
       "footprint": "Resistor_SMD:R_0402_1005Metric",
       "pins": {
         "1": "IO_1V8",
@@ -705,7 +705,11 @@
         90,
         "F"
       ],
-      "purpose": ""
+      "purpose": "IO feedback top",
+      "manufacturer": "Panasonic Industry",
+      "mpn": "ERA-2ARB2052X",
+      "datasheet": "https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101",
+      "component_height_max_mm": 0.4
     },
     {
       "ref": "R7",
@@ -871,7 +875,7 @@
       "value": "8.87k 0.1% 10ppm",
       "footprint": "Resistor_SMD:R_0402_1005Metric",
       "pins": {
-        "1": "CORE_1V1",
+        "1": "CORE_FB_TRIM",
         "2": "FB_U3"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/08c9ee13-8a5b-5a14-bef6-4335dba406cf",
@@ -1312,7 +1316,7 @@
       "value": "10k",
       "footprint": "Resistor_SMD:R_0402_1005Metric",
       "pins": {
-        "1": "IO_1V8",
+        "1": "SELECTED_3V3",
         "2": "INPUT_FAULT_N"
       },
       "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/0c36ef04-fc35-5001-abba-517fa3a857b6",
@@ -1660,7 +1664,11 @@
         0,
         "B"
       ],
-      "purpose": "120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense"
+      "purpose": "120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",
+      "manufacturer": "Murata",
+      "mpn": "BLM18SG121TN1D",
+      "component_height_max_mm": 0.65,
+      "datasheet": "https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf"
     },
     {
       "ref": "C23",
@@ -1705,7 +1713,11 @@
         0,
         "B"
       ],
-      "purpose": "120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense"
+      "purpose": "120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",
+      "manufacturer": "Murata",
+      "mpn": "BLM18SG121TN1D",
+      "component_height_max_mm": 0.65,
+      "datasheet": "https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf"
     },
     {
       "ref": "C24",
@@ -1750,7 +1762,11 @@
         0,
         "B"
       ],
-      "purpose": "120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense"
+      "purpose": "120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",
+      "manufacturer": "Murata",
+      "mpn": "BLM18SG121TN1D",
+      "component_height_max_mm": 0.65,
+      "datasheet": "https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf"
     },
     {
       "ref": "C25",
@@ -1795,7 +1811,11 @@
         0,
         "B"
       ],
-      "purpose": "120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense"
+      "purpose": "120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",
+      "manufacturer": "Murata",
+      "mpn": "BLM18SG121TN1D",
+      "component_height_max_mm": 0.65,
+      "datasheet": "https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf"
     },
     {
       "ref": "C26",
@@ -1844,7 +1864,11 @@
         0,
         "B"
       ],
-      "purpose": "120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense"
+      "purpose": "120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",
+      "manufacturer": "Murata",
+      "mpn": "BLM18SG121TN1D",
+      "component_height_max_mm": 0.65,
+      "datasheet": "https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf"
     },
     {
       "ref": "C27",
@@ -5193,7 +5217,11 @@
         0,
         "B"
       ],
-      "purpose": "IO_1V8 precision UV divider top"
+      "purpose": "IO_1V8 precision UV divider top",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP3362B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
     },
     {
       "ref": "R101",
@@ -5248,7 +5276,11 @@
         0,
         "B"
       ],
-      "purpose": "CORE_1V1 precision UV divider top"
+      "purpose": "CORE_1V1 precision UV divider top",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1672B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
     },
     {
       "ref": "R103",
@@ -5303,7 +5335,11 @@
         0,
         "B"
       ],
-      "purpose": "SERDES_1V1 precision UV divider top"
+      "purpose": "SERDES_1V1 precision UV divider top",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1672B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
     },
     {
       "ref": "R105",
@@ -5470,7 +5506,11 @@
         0,
         "B"
       ],
-      "purpose": "RX_1V1 precision UV divider top"
+      "purpose": "RX_1V1 precision UV divider top",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1672B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
     },
     {
       "ref": "R109",
@@ -5525,7 +5565,11 @@
         0,
         "B"
       ],
-      "purpose": "TX_1V1 precision UV divider top"
+      "purpose": "TX_1V1 precision UV divider top",
+      "manufacturer": "KOA Speer",
+      "mpn": "RN73R1ETTP1672B25",
+      "component_height_max_mm": 0.4,
+      "datasheet": "https://www.koaspeer.com/pdfs/RN73R.pdf"
     },
     {
       "ref": "R111",
@@ -6249,6 +6293,48 @@
       "purpose": "Copper-only Kelvin pickup at C11.1; no populated component",
       "exclude_from_bom": true,
       "exclude_from_pos_files": true
+    },
+    {
+      "ref": "R138",
+      "footprint": "Resistor_SMD:R_0201_0603Metric",
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/e3bdd61b-d920-53ce-bc0e-53f5a4e9bfbf",
+      "place": [
+        103.8,
+        81.15,
+        90.0,
+        "B"
+      ],
+      "value": "523k 1%",
+      "purpose": "Parallel IO feedback trim across R7",
+      "pins": {
+        "1": "FB_U4",
+        "2": "GND"
+      },
+      "manufacturer": "YAGEO",
+      "mpn": "RC0201FR-07523KL",
+      "datasheet": "https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet",
+      "component_height_max_mm": 0.26
+    },
+    {
+      "ref": "R139",
+      "footprint": "Resistor_SMD:R_0201_0603Metric",
+      "path": "/db5077c5-b5e4-4d91-9aa8-9da72e2526ad/560aa2f1-4bc9-5ff3-a3ed-e81dac5e840d/da180f35-b745-5430-9f24-cd58c1fe2f9e",
+      "place": [
+        113.45,
+        84.91,
+        180.0,
+        "F"
+      ],
+      "value": "64.9R 1%",
+      "purpose": "Series CORE feedback trim with R9",
+      "pins": {
+        "1": "CORE_1V1",
+        "2": "CORE_FB_TRIM"
+      },
+      "manufacturer": "YAGEO",
+      "mpn": "RC0201FR-0764R9L",
+      "datasheet": "https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet",
+      "component_height_max_mm": 0.26
     }
   ]
 }

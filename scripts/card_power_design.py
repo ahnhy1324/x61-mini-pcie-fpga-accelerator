@@ -14,7 +14,7 @@ SOURCES = {
     'gate': 'https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf',
     'buck': 'https://www.ti.com/lit/ds/symlink/tps62825a.pdf',
     'fpga': 'https://www.latticesemi.com/view_document?document_id=50461',
-    'bead': 'https://www.murata.com/en-us/products/productdetail?partno=BLM18SG121TN1%23',
+    'bead': 'https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf',
 }
 
 # 0.1% resistors, <=25 ppm/K, evaluated local resistor temperature 0..85 C.
@@ -32,6 +32,10 @@ CORE_IO_MONITOR_REFS = {
     'TX_1V1': ('R110', 'R111'),
 }
 CORE_IO_BOTTOM_REFS = ('R7', 'R10', 'R101', 'R103', 'R105', 'R109', 'R111')
+CORE_IO_MONITOR_TOP_OHMS = {'R100': 33600, **dict.fromkeys(('R102', 'R104', 'R108', 'R110'), 16700)}
+# RN73R post-solder heat qualification limit, applied independently to each part.
+CORE_IO_MONITOR_TOP_SOLDER_ERRORS = {ref: .0005 + .05/ohms
+                                    for ref, ohms in CORE_IO_MONITOR_TOP_OHMS.items()}
 CORE_IO_RESISTOR_ERRORS = {
     **{ref: .001 + 65*25e-6 for pair in
        (*CORE_IO_REGULATOR_REFS.values(), *CORE_IO_MONITOR_REFS.values()) for ref in pair},
@@ -113,7 +117,14 @@ CORE_IO_COMPONENTS = {
         mpn='RNCF0402TKY10K0', component_height_max_mm=.35,
         datasheet='https://stackpole-europe.com/specs/SEI-RNCF.pdf')
         for ref in CORE_IO_BOTTOM_REFS},
+    **{ref: dict(value='33.6k 0.1% 25ppm' if ohms == 33600 else '16.7k 0.1% 25ppm',
+                 manufacturer='KOA Speer', mpn=f'RN73R1ETTP{ohms // 100:03d}2B25',
+                 component_height_max_mm=.40, datasheet='https://www.koaspeer.com/pdfs/RN73R.pdf')
+       for ref, ohms in CORE_IO_MONITOR_TOP_OHMS.items()},
 }
+POWER_BEAD = dict(value='BLM18SG121TN1D', manufacturer='Murata', mpn='BLM18SG121TN1D',
+                  component_height_max_mm=.65, datasheet=SOURCES['bead'],
+                  purpose='120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature')
 
 def threshold_limits(top, bottom=10000, top_error=RESISTOR_TOTAL_ERROR, bottom_error=RESISTOR_TOTAL_ERROR):
     """Include VIT 396..404mV, max 10mV hysteresis, +/-25nA bias."""
@@ -435,7 +446,8 @@ def add_to_design(c):
         c['parts'][ref].update(spec)
     c['parts']['C15']['purpose']='AUX feed-forward: 3.0612nF ideal; selected 3.3nF C0G2%, RC12.936us (+7.8%); transient validation required'
     for ref in ['FB1','FB2','FB3','FB4','FB5']:
-        _value(c,ref,'BLM18SG121TN1D','120ohm @100MHz; catalog DCR <=25mOhm, post-bead precision sense')
+        _value(c,ref,POWER_BEAD['value'])
+        c['parts'][ref].update(POWER_BEAD)
     c['parts']['U8']['purpose']='Independent IO backup sense; all-rail valid MR gating; protected3.3 supply and IO-domain OD reset'
     c['parts']['TP5']['purpose']='All seven FPGA rails and input qualified; not raw regulator PG'
     _forced_pwm_bucks(c)

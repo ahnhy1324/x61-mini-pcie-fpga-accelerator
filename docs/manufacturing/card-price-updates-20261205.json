@@ -1,7 +1,7 @@
 {
-  "bomSha256": "d0646909785901392a2b1bfcba51e607c0ba3e2e08c7b4250b3344e0585008cd",
+  "bomSha256": "ae3bc4c310f6721d8845225e513bb29af32847b4171c0743cb9b5752e9f25c1a",
   "baseBudgetSha256": "3cfefe47c5bb769ec94cd3793d9eb2a9dfdda41f5539f595ee4e4773ea3b665b",
-  "checkedDate": "2026-12-05",
+  "checkedDate": "2026-12-06",
   "priceUpdates": {
     "R6": {
       "priceTiersUsd": [
@@ -53,9 +53,137 @@
       "Value": "64.9R 1%",
       "Footprint": "Resistor_SMD:R_0201_0603Metric",
       "MPN": "RC0201FR-0764R9L"
+    },
+    "R100": {
+      "Value": "33.6k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "MPN": "RN73R1ETTP3362B25",
+      "priceTiersUsd": [
+        [
+          1,
+          0.13
+        ],
+        [
+          10,
+          0.11
+        ],
+        [
+          100,
+          0.09
+        ]
+      ],
+      "source": "https://www.datasheetarchive.com/?q=TP336",
+      "basis": "Indexed DigiKey cut-tape USD tiers via Datasheet Archive"
+    },
+    "R102": {
+      "Value": "16.7k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "MPN": "RN73R1ETTP1672B25",
+      "priceTiersUsd": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0604
+        ],
+        [
+          100,
+          0.0571
+        ]
+      ],
+      "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP1672B25/10001386",
+      "basis": "Indexed DigiKey cut-tape USD tiers. Four instances use a single pooled quantity."
+    },
+    "R104": {
+      "Value": "16.7k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "MPN": "RN73R1ETTP1672B25",
+      "priceTiersUsd": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0604
+        ],
+        [
+          100,
+          0.0571
+        ]
+      ],
+      "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP1672B25/10001386",
+      "basis": "Indexed DigiKey cut-tape USD tiers. Four instances use a single pooled quantity."
+    },
+    "R108": {
+      "Value": "16.7k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "MPN": "RN73R1ETTP1672B25",
+      "priceTiersUsd": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0604
+        ],
+        [
+          100,
+          0.0571
+        ]
+      ],
+      "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP1672B25/10001386",
+      "basis": "Indexed DigiKey cut-tape USD tiers. Four instances use a single pooled quantity."
+    },
+    "R110": {
+      "Value": "16.7k 0.1% 25ppm",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "MPN": "RN73R1ETTP1672B25",
+      "priceTiersUsd": [
+        [
+          1,
+          0.1
+        ],
+        [
+          10,
+          0.069
+        ],
+        [
+          50,
+          0.0604
+        ],
+        [
+          100,
+          0.0571
+        ]
+      ],
+      "source": "https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP1672B25/10001386",
+      "basis": "Indexed DigiKey cut-tape USD tiers. Four instances use a single pooled quantity."
     }
   },
   "unchangedHistoricalPricing": "Remaining fitted references inherit 2026-09-06 USD budget inputs.",
   "scope": "Incremental planning estimate. No procurement or real-time stock is asserted.",
-  "u2MetadataReconciliation": "The prior offer and value already specified TPS2553DBVR. Explicitly recording that same orderable MPN changes no quantity or price."
+  "u2MetadataReconciliation": "The prior offer and value already specified TPS2553DBVR. Explicitly recording that same orderable MPN changes no quantity or price.",
+  "samePricedPartWithExplicitMpn": {
+    "FB1": "BLM18SG121TN1D",
+    "FB2": "BLM18SG121TN1D",
+    "FB3": "BLM18SG121TN1D",
+    "FB4": "BLM18SG121TN1D",
+    "FB5": "BLM18SG121TN1D"
+  }
 }
