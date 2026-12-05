@@ -1,0 +1,9 @@
+(footprint "BenchWire_1p2mm" (version 20240108) (generator "pcbnew")
+  (layer "F.Cu") (descr "Bench lead; soldered flying wire, no connector") (attr smd)
+  (fp_text reference "TP" (at 0 0) (layer "F.Fab")
+    (effects (font (size 0.5 0.5) (thickness 0.09))))
+  (fp_text value "BenchWire" (at 0 0.85) (layer "F.Fab") hide
+    (effects (font (size 0.5 0.5) (thickness 0.09))))
+  (fp_rect (start -0.72 -0.72) (end 0.72 0.72) (stroke (width 0.05) (type default))
+    (fill none) (layer "F.CrtYd"))
+  (pad "1" smd circle (at 0 0) (size 1.2 1.2) (layers "F.Cu" "F.Mask")))

@@ -1,0 +1,279 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "95ffb764-d7f5-5cfe-ad2f-55d4e3b27199") (paper "A4") (title_block (title "A3 single-rail damper test coupon") (rev "E1"))
+(lib_symbols (symbol "Device:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Device:C_Polarized") (at 104.14 76.2 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b924dd5c-fe59-5395-b741-7c855f0b4070") (property "Reference" "C1" (at 107.95 73.66 0) (effects (font (size 1.27 1.27)) (justify left) ))(property "Value" "100u 6.3V Polymer" (at 107.95 78.74000000000001 0) (effects (font (size 1.27 1.27)) (justify left) ))(property "Footprint" "fixture:Vishay_T58_A0_3216" (at 107.95 76.2 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes)))(property "MPN" "T58A0107M6R3C0200" (at 107.95 76.2 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid "2110bc95-44f1-5e6e-a3ea-ee1cd778a2ba"))(pin "2" (uuid "e22cf6fe-0417-590b-91c7-027ebc73ce04")) (instances (project "a3_damper_fixture" (path "/95ffb764-d7f5-5cfe-ad2f-55d4e3b27199" (reference "C1") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 63.5 69.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6dbefc70-569e-5cab-86ce-eaefd689590c") (property "Reference" "TP1" (at 63.5 62.23 0) (effects (font (size 1.27 1.27))  ))(property "Value" "DUT +1.1V" (at 63.5 64.77 0) (effects (font (size 1.27 1.27))  ))(property "Footprint" "fixture:BenchWire_1p2mm" (at 63.5 69.85 0) (effects (font (size 1.27 1.27))  (hide yes))) (pin "1" (uuid "496f9d2d-ddb4-5126-a9b9-6d8ad4b0e5f9")) (instances (project "a3_damper_fixture" (path "/95ffb764-d7f5-5cfe-ad2f-55d4e3b27199" (reference "TP1") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 63.5 80.01 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "98679696-2fda-5cd5-8752-2642aef2e3c7") (property "Reference" "TP2" (at 63.5 72.39 0) (effects (font (size 1.27 1.27))  ))(property "Value" "DUT GND" (at 63.5 74.93 0) (effects (font (size 1.27 1.27))  ))(property "Footprint" "fixture:BenchWire_1p2mm" (at 63.5 80.01 0) (effects (font (size 1.27 1.27))  (hide yes))) (pin "1" (uuid "967cc046-07ab-5337-a871-ccdacc02f9e0")) (instances (project "a3_damper_fixture" (path "/95ffb764-d7f5-5cfe-ad2f-55d4e3b27199" (reference "TP2") (unit 1)))))
+(wire (pts (xy 63.5 69.85) (xy 104.14 69.85)) (stroke (width 0) (type default)) (uuid "33ab87e4-ea5c-5f90-ada2-24d8fb504ee4"))
+(wire (pts (xy 104.14 69.85) (xy 104.14 72.39)) (stroke (width 0) (type default)) (uuid "b38f4e79-c491-5543-8ede-27a742268cdf"))
+(wire (pts (xy 63.5 80.01) (xy 104.14 80.01)) (stroke (width 0) (type default)) (uuid "8183ff58-2af5-52e8-926c-32a9e8ac2015"))
+(label "DUT_1V1" (at 81.28 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6b504faf-aa27-5306-ac4c-55dab0c713e0"))
+(label "GND" (at 81.28 80.01 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4b1b865f-d055-5f06-9967-7d0e5c971a34"))
+(text "Fit on a de-energized card for external bench measurements." (at 63.50 97.79 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "6996e6fe-c001-55f2-9182-030a5fee533e"))
+(text "TP1 to local rail positive; TP2 to the adjacent DUT ground." (at 63.50 102.87 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f4fed556-2e88-56b8-8dd3-f53ad6ae4604"))
+(embedded_fonts no))

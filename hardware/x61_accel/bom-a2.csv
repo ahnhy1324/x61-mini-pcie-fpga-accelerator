@@ -1,6 +1,6 @@
 Reference,Value,Footprint,Manufacturer,MPN,Datasheet,HeightMax_mm,Purpose,Status
 J1,Mini_PCIe_Card_A2,x61:Mini_PCIe_Full_CardEdge_A1,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
-U1,LFE5UM-25F-8BG381C,Package_BGA:Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm,,,,,"FPGA candidate, all 381 balls accounted for",ENGINEERING_REVIEW_NOT_RELEASED
+U1,LFE5UM-25F-8BG381C,Package_BGA:Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm,Lattice Semiconductor,LFE5UM-25F-8BG381C,https://www.latticesemi.com/view_document?document_id=50461,,"FPGA, all 381 balls accounted for",ENGINEERING_REVIEW_NOT_RELEASED
 C1,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,TX AC coupling,ENGINEERING_REVIEW_NOT_RELEASED
 C2,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,TX AC coupling,ENGINEERING_REVIEW_NOT_RELEASED
 C3,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Reference AC coupling; internal DC bias required,ENGINEERING_REVIEW_NOT_RELEASED
@@ -45,7 +45,7 @@ C20,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,,ENGINEERING_REVIEW_NOT_RELE
 U8,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,,,,Independent IO backup sense; all-rail valid MR gating; protected3.3 supply and IO-domain OD reset,ENGINEERING_REVIEW_NOT_RELEASED
 R14,100k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 C21,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
-R15,10k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R15,10k,Resistor_SMD:R_0402_1005Metric,,,,,SELECTED_3V3 pull-up for U2 open-drain FAULT and TP6,ENGINEERING_REVIEW_NOT_RELEASED
 U6,W25Q32JWZPIQ,Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 J2,JTAG_1V8_POGO,x61:JTAG_Pogo_2x03_P1.27_A2,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
 R16,33,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-0733RL,https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL,0.26,Source series termination,ENGINEERING_REVIEW_NOT_RELEASED

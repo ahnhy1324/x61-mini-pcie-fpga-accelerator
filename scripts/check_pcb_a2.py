@@ -37,6 +37,10 @@ for ref,f in fps.items():
 
 def net(ref,pin): return next(p.GetNetname().rsplit('/',1)[-1] for p in fps[ref].Pads() if p.GetNumber()==pin)
 
+def nodes(name):
+    return {(ref, pin) for (ref, pin), net_name in expected.items() if net_name == name}
+
+
 def resistor_ohms(ref):
     value = fps[ref].GetValue().split()[0].upper()
     factor = {'R': 1, 'K': 1000, 'M': 1000000}
@@ -94,6 +98,7 @@ if is_a3:
     assert net('U31','3')=='USB_MAIN_EN' and net('U32','3')=='USB_SWITCHED_5V'
     for pin,mux_input,mux_common,ball,signal in [('3','16','2','T5','TCK'),('4','3','5','U5','TMS'),('5','9','7','R5','TDI'),('6','12','10','V4','TDO')]:
         assert net('J2',pin)==net('U16',mux_input)=='J2_'+signal
+        assert nodes('J2_'+signal)=={('J2',pin),('U16',mux_input)}, (signal, 'J2 must terminate at U16')
         assert net('U1',ball)=='JTAG_'+signal
         assert net('U16',mux_common)==('JTAG_TDO_MUX' if signal=='TDO' else net('U1',ball))
     assert net('R59','2')=='JTAG_TDO_MUX' and net('R59','1')=='JTAG_TDO'
@@ -102,6 +107,8 @@ if is_a3:
     assert net('J3','A7')==net('J3','B7')=='USB_DM_PORT'
     assert net('J3','A4')==net('J3','B4')=='USB_VBUS_5V'
     assert net('R45','1')=='USB_DM_PORT' and net('R45','2')==net('U11','6')=='USB_DM'
+    assert nodes('USB_DM')=={('R45','2'),('U11','6')}
+    assert nodes('USB_DM_PORT')=={('R45','1'),('J3','A7'),('J3','B7'),('D4','2'),('D4','9')}
     assert net('J3','A5')=='USB_CC1' and net('J3','B5')=='USB_CC2'
     for a,b,n in [('10','1','USB_DP_PORT'),('9','2','USB_DM_PORT'),('7','4','USB_CC1'),('6','5','USB_CC2')]:
         assert net('D4',a)==net('D4',b)==n,'D4 external straight-through copper connection missing from circuit'
@@ -109,7 +116,19 @@ if is_a3:
     assert net('U22','8')==net('U8','3')=='ALL_RAILS_OK'
     assert net('U8','4')==net('C152','1')=='CT_U8_RESET' and net('C152','2')=='GND'
     assert net('R15','1')=='SELECTED_3V3' and net('R15','2')==net('U2','4')==net('TP6','1')=='INPUT_FAULT_N'
-    assert net('U20','10')=='SENSE_IO_1V8' and net('U21','7')=='SENSE_VIN_PROTECTED'
+    for i, rail in enumerate(('IO_1V8', 'CORE_1V1', 'SERDES_1V1', 'AUX_2V5',
+                              'RX_1V1', 'TX_1V1', 'SERDES_2V5', 'VIN_PROTECTED')):
+        tie, top, bottom = f'NT{i+1}', f'R{100+2*i}', f'R{101+2*i}'
+        supervisor = 'U20' if i < 4 else 'U21'
+        assert net(tie,'1')==rail
+        assert nodes('KELVIN_'+rail)=={(tie,'2'),(top,'1')}
+        assert nodes('SENSE_'+rail)=={(top,'2'),(bottom,'1'),(supervisor,str(10-i%4))}
+        assert net(bottom,'2')=='GND'
+    for pin, rail in {'T6':'SERDES_1V1','U6':'SERDES_1V1','T7':'TX_1V1',
+                      'T8':'RX_1V1','V10':'SERDES_2V5','V11':'SERDES_2V5',
+                      'Y7':'GND','Y8':'GND'}.items():
+        assert net('U1',pin)==rail
+    assert all(net('U1',pin).startswith('unconnected-') for pin in ('W8','W9'))
 selected_parts=0
 if is_a3:
     definitions=json.loads((cad/'a2-connectivity.json').read_text())['parts']

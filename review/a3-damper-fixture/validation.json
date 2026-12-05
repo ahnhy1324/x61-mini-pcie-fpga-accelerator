@@ -1,0 +1,56 @@
+{
+  "kicad": "9.0.7",
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "pcb_sha256": "38fc950d8508130ab99201fa0af1e2fa6a4e8fb216d0930017a058a3d0c9b3a2",
+  "schematic_sha256": "c2b0aeb86337500abd525475f374b68f264539e26e13be9636055b411c536351",
+  "package_sha256": "fa55028f96686db604192e6e70bc95e0865e47c2e5824be839fd9708ba8e8575",
+  "gerber_layers": 7,
+  "matched_front_pads": 4,
+  "matched_front_mask_openings": 4,
+  "matched_copper_track_widths_and_endpoints": true,
+  "matched_outline_segments": 8,
+  "matched_pth": 4,
+  "npth": 0,
+  "paste_flashes": 2,
+  "independent_parser": "Gerbonara",
+  "parser_messages": [
+    "G90 header statement found after end of header",
+    "Layer \"bottom paste\" not found. Found layers: top copper, top mask, top silk, top paste, bottom copper, bottom mask, mechanical outline",
+    "Layer \"bottom silk\" not found. Found layers: top copper, top mask, top silk, top paste, bottom copper, bottom mask, mechanical outline"
+  ],
+  "pad_nets": [
+    [
+      "/DUT_1V1",
+      "C1",
+      "1"
+    ],
+    [
+      "/DUT_1V1",
+      "TP1",
+      "1"
+    ],
+    [
+      "/GND",
+      "C1",
+      "2"
+    ],
+    [
+      "/GND",
+      "TP2",
+      "1"
+    ]
+  ],
+  "layers": [
+    "B_Cu",
+    "B_Mask",
+    "Edge_Cuts",
+    "F_Cu",
+    "F_Mask",
+    "F_Paste",
+    "F_Silkscreen"
+  ],
+  "3d": "C1 uses the KiCad 3216 package envelope proxy."
+}

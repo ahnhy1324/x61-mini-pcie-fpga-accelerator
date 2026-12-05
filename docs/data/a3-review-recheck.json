@@ -1,0 +1,91 @@
+{
+  "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+  "pcb_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
+  "kicad_version": "9.0.7",
+  "erc": {
+    "path": "review/fabrication/card-review-erc.json",
+    "sha256": "ded652b896eb95ab9a7a474afb6a255d7ac3d88e0e30c4246d7b524552f4b4f1",
+    "sheets": 17,
+    "violations": 0
+  },
+  "drc": {
+    "path": "review/fabrication/card/REVIEW_ONLY_drc.json",
+    "sha256": "acb72dea9aba054b4be640a27e087bf05733f9745875c1fc15b0ef401c0c8974",
+    "drc_violations": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "schematic_parity": 0
+  },
+  "netlist": {
+    "path": "review/fabrication/card-review-netlist.xml",
+    "sha256": "e8927d3ffcd85942de0ccf5e3c0075ee4df8bc9d9579a7d609c685a446ab4165",
+    "nets": 422,
+    "changed_pin_sets": 0,
+    "compared_pcb_pads": 1277
+  },
+  "cam": {
+    "independent_parser": "gerbonara 1.5.0 + resvg-py; manufacturing files re-imported",
+    "copper_layers": 8,
+    "compared_gerber_x2_and_excellon_bodies": 17,
+    "body_differences": 0,
+    "u1_copper_flashes": 381,
+    "u1_mask_openings": 381,
+    "top_pad_flashes": 647,
+    "pth_drill_or_slot_objects": 651,
+    "npth_drill_objects": 2,
+    "matched_slots": 4,
+    "coordinate_tolerance_mm": 0.002,
+    "parser_messages_count": 3
+  },
+  "assembly": {
+    "bom_sha256": "aca2e08a0c8ffde7a3e845e171e6df6b938edf46f43c9096e583c2c66b569b68",
+    "cpl_sha256": "86393026af23427fcf8cb69240a12362068400a5294e4da6b683e4485543407e",
+    "matched_placements": 269,
+    "fitted_debug_led_refs": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "dnp_refs": [
+      "R1",
+      "R2"
+    ]
+  },
+  "requested_detail_sheets": {
+    "pdf": "docs/schematics/x61-accelerator-A3-power-and-io-detail.pdf",
+    "pdf_sha256": "a5a36c9d231e79a3efe0313f40ffbb58b650c93d8c74a41127ac2a7c0be0e64d",
+    "pages": [
+      {
+        "original_sheet": 4,
+        "source_sha256": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+        "png_sha256": "e6e8c59e17ba54f79582c03301549f363524db27aa5227694a719b2fcf01098b"
+      },
+      {
+        "original_sheet": 7,
+        "source_sha256": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+        "png_sha256": "fb94743dbc58a5bcf9294ef8972bc1c50b27fc4788977f2c503d838336bdd991"
+      },
+      {
+        "original_sheet": 8,
+        "source_sha256": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+        "png_sha256": "b6f624915f843429a37449a3c48a8ef7a539cef1e7cc723ea2b003a0da40c509"
+      },
+      {
+        "original_sheet": 14,
+        "source_sha256": "3191e2f20feb573acbff5991266879c0fd84a5d8d615088c74186e9975e119b4",
+        "png_sha256": "b496d3422689071297503d367fd9a13aff1d745dc3c591eccfaae0fdb7128adc"
+      },
+      {
+        "original_sheet": 15,
+        "source_sha256": "b8622424bd8d20170c687818acf91a79bea27ad589c8215744c8861c048e4dda",
+        "png_sha256": "3cc17ecf23e04d541b69183ee5e27553c20730e0e2ee4a7d5506fffb8b35d6ae"
+      }
+    ]
+  },
+  "pending": [
+    "Load-step and release waveforms on the routed A3",
+    "X61 connector/fastener/Z stack and cold boot",
+    "Manufacturer stackup, plated edge and via-in-pad approval"
+  ]
+}
