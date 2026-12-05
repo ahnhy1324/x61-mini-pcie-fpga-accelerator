@@ -1,0 +1,884 @@
+{
+  "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+  "adopted_pcb_unchanged": true,
+  "board": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
+  "variants": [
+    {
+      "case": "input-in6",
+      "design": {
+        "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+        "candidate_sha256": "7285b0fced293e31c8a824316cff34e429d25dae50414d97df14e302551dd759",
+        "net": "INPUT_OK",
+        "layer": "In6.Cu",
+        "length_mm": 27.44066376115482,
+        "width_mm": 0.125,
+        "points_mm": [
+          [
+            103.7,
+            76.25
+          ],
+          [
+            103.7,
+            78.2
+          ],
+          [
+            108.0,
+            82.5
+          ],
+          [
+            108.425,
+            82.5
+          ],
+          [
+            109.875,
+            83.95
+          ],
+          [
+            109.875,
+            86.4
+          ],
+          [
+            110.85,
+            87.375
+          ],
+          [
+            111.15,
+            87.375
+          ],
+          [
+            112.975,
+            89.2
+          ],
+          [
+            112.975,
+            91.875
+          ],
+          [
+            113.425,
+            92.325
+          ],
+          [
+            113.6,
+            92.325
+          ],
+          [
+            113.875,
+            92.6
+          ],
+          [
+            113.875,
+            94.925
+          ],
+          [
+            112.975,
+            95.825
+          ],
+          [
+            112.975,
+            97.975
+          ],
+          [
+            113.4,
+            98.4
+          ]
+        ],
+        "new_uuids": [
+          "1f48396a-be2b-404f-961e-54d500bfdbd9",
+          "cb94e00c-0b9c-4589-a80e-c9ee18625636",
+          "b4ccd7be-c2d6-41c8-ae4e-c748b21e38d1",
+          "a2b2c463-9fe5-44f8-a8ad-aac3f2c20bb0",
+          "3f5f31ad-10a5-4c67-95c6-f5ea29703b6f",
+          "f1057682-83ca-4a0f-be7b-336bbc2324fe",
+          "26bdddf4-1adb-43ee-a201-129dd14bb2c4",
+          "6d1bb538-d844-407f-918a-1ca729867b0d",
+          "e9601223-553d-4044-8431-7b5c2d57540c",
+          "dda6c445-b065-4112-8b74-a1bd96b26471",
+          "6f337550-1c16-4d0e-854e-f8aa91f8c38e",
+          "e2fa8921-bb0b-498b-8adb-bc2d219e7610",
+          "b6250638-ad5e-44d7-a53d-8d6cfa3c0856",
+          "fb66a2f4-801a-424d-ae93-528e6db2e5a5",
+          "33409b67-f7fc-4a75-b1ed-c1d7108d69ad",
+          "47bc8091-c53f-40c4-a136-f4e0dcfb0595"
+        ]
+      },
+      "checks": {
+        "unconnected": 1,
+        "schematic_parity": 0,
+        "warnings": 49,
+        "rule_errors": 0,
+        "all_numbered_pad_connection_regressions": [],
+        "all_dc_sources_connected": true
+      },
+      "ground": [
+        {
+          "layer": "In1.Cu",
+          "lost_mm2": 0.0,
+          "gained_mm2": 0.0,
+          "components_before": 1,
+          "components_after": 1
+        },
+        {
+          "layer": "In6.Cu",
+          "lost_mm2": 13.04415156370497,
+          "gained_mm2": 6.626873781663035e-07,
+          "components_before": 1,
+          "components_after": 1
+        }
+      ],
+      "added_reference_gaps": [],
+      "adjacent_signal_overlap_mm": {
+        "ALL_RAILS_OK": 1.363825,
+        "AUX_2V5": 0.526,
+        "IO_1V8": 0.0005,
+        "JTAG_ISOLATE_N": 0.218734,
+        "LED_PG_K": 6.604516,
+        "USB_AUX3V3": 0.342716,
+        "USB_CC_HIGH_N": 2.983521,
+        "USB_EECS": 1.587868,
+        "USB_FT3V3": 0.1995,
+        "USB_FT_RESET_N": 0.049767,
+        "USB_MAIN_EN": 1.294636,
+        "USB_SWITCHED_5V": 2.480303,
+        "USB_VPHY3V3": 0.396044,
+        "VIN_PROTECTED": 0.526
+      }
+    },
+    {
+      "case": "core-in6-only",
+      "design": {
+        "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+        "candidate_sha256": "303d459c33ddb0e89463239fe003acac137984219a94bd7bdb8fec7fc5ea63b5",
+        "net": "CORE_EN",
+        "layer": "In6.Cu",
+        "length_mm": 0,
+        "width_mm": 0.125,
+        "points_mm": [],
+        "new_uuids": [],
+        "core_points_mm": [
+          [
+            111.9,
+            79.625
+          ],
+          [
+            111.9,
+            79.875
+          ],
+          [
+            111.4,
+            80.375
+          ],
+          [
+            109.875,
+            80.375
+          ],
+          [
+            109.825,
+            80.325
+          ],
+          [
+            109.425,
+            80.325
+          ],
+          [
+            109.175,
+            80.575
+          ],
+          [
+            109.175,
+            83.375
+          ],
+          [
+            110.025,
+            84.225
+          ],
+          [
+            110.025,
+            84.725
+          ],
+          [
+            109.9,
+            84.85
+          ],
+          [
+            109.9,
+            92.875
+          ],
+          [
+            110.2,
+            93.175
+          ],
+          [
+            110.4,
+            93.175
+          ],
+          [
+            113.375,
+            96.15
+          ],
+          [
+            113.375,
+            97.0
+          ],
+          [
+            113.6,
+            97.225
+          ],
+          [
+            113.65,
+            97.225
+          ],
+          [
+            114.3,
+            97.875
+          ],
+          [
+            114.3,
+            100.325
+          ],
+          [
+            115.025,
+            101.05
+          ],
+          [
+            115.025,
+            102.35
+          ],
+          [
+            113.675,
+            103.7
+          ],
+          [
+            113.675,
+            105.5
+          ],
+          [
+            112.15,
+            107.025
+          ],
+          [
+            112.15,
+            109.525
+          ],
+          [
+            111.575,
+            110.1
+          ],
+          [
+            111.575,
+            112.375
+          ],
+          [
+            112.3,
+            113.1
+          ],
+          [
+            113.7,
+            113.1
+          ],
+          [
+            114.3,
+            112.5
+          ]
+        ],
+        "core_length_mm": 42.48238995011262,
+        "core_new_uuids": [
+          "309b3691-fdd3-4b87-950b-b8407de81718",
+          "54d25daa-dc60-42e5-9e2c-2fe5f194bce1",
+          "474a23b4-68ca-4c05-8861-19e8021d14cb",
+          "efa552ef-5e98-48b6-9d7b-bd1ee1bae271",
+          "2159cac2-e7fc-4fef-a53f-cbe11b2302c3",
+          "217e9447-a128-4c94-8172-dbacc5db87d9",
+          "048517d5-f663-4219-a22f-3a92d1af09bd",
+          "233ca2bf-0f1f-4fc6-8849-4e274403bf26",
+          "79a12f57-996b-41bc-a23b-8e40a1273329",
+          "1451bcb6-75af-432b-84cb-44fac54265f4",
+          "1928c822-9a7d-426f-8683-93b84a0cb120",
+          "3c8e4980-d54c-4578-a85e-aa1f80cae635",
+          "081c47be-ac47-478f-854d-b07829bb6124",
+          "22a8e4d9-a31a-41ab-a6e8-6bff111916fe",
+          "20f78b2f-756e-4a4d-afe7-b672d411b06c",
+          "a57be34a-c0e1-452f-a8fc-36ad0d06222b",
+          "c5db53d5-4948-41e3-92f0-2a037090e5ca",
+          "c83dd0bf-4a5e-4991-aebc-6f3e07b5a970",
+          "de04b261-5170-4603-9599-f92e33c32baa",
+          "05ef1b5f-1741-42e4-9703-cce45ba1a473",
+          "85bfa90b-ef2d-47cb-b466-5eed4ea1ee8f",
+          "b2ed32f5-e6c4-4be1-9d9c-d046c8ec1ab5",
+          "12252414-7bb0-4739-8469-7cb364fadeca",
+          "b0f24a2b-178f-4ee8-a3df-835c898ffc5c",
+          "cca41390-4386-4180-8867-7820159c8ea6",
+          "680b7f63-48c1-429d-a1a0-a01514e5125c",
+          "be2a2ac1-4825-4a31-a133-f4cdf9986cfd",
+          "3579f10d-6a06-4dbc-83fb-0636ab310de7",
+          "ae99c001-9e6d-4c3a-a3ee-1b1637ddb293",
+          "6b6ce88e-0263-48ec-8b1a-eb7055c04077"
+        ]
+      },
+      "checks": {
+        "unconnected": 1,
+        "schematic_parity": 0,
+        "warnings": 50,
+        "rule_errors": 0,
+        "all_numbered_pad_connection_regressions": [],
+        "all_dc_sources_connected": true
+      },
+      "ground": [
+        {
+          "layer": "In1.Cu",
+          "lost_mm2": 0.0,
+          "gained_mm2": 0.0,
+          "components_before": 1,
+          "components_after": 1
+        },
+        {
+          "layer": "In6.Cu",
+          "lost_mm2": 20.469269214671815,
+          "gained_mm2": 0.00018626055833608895,
+          "components_before": 1,
+          "components_after": 1
+        }
+      ],
+      "added_reference_gaps": [
+        {
+          "net": "HOST_TX_N",
+          "layer": "B.Cu",
+          "plane": "In6.Cu",
+          "gap_change_mm": 0.4556369
+        },
+        {
+          "net": "HOST_TX_P",
+          "layer": "B.Cu",
+          "plane": "In6.Cu",
+          "gap_change_mm": 0.6724382
+        }
+      ],
+      "adjacent_signal_overlap_mm": {
+        "ALL_RAILS_OK": 0.526,
+        "AUX_2V5": 0.5482,
+        "CORE_1V1": 2.013431,
+        "HOST_TX_N": 0.527991,
+        "HOST_TX_P": 0.672438,
+        "INPUT_OK": 1.989514,
+        "IO_1V8": 3.089376,
+        "IO_OK": 0.556396,
+        "JTAG_TMS": 0.65834,
+        "SERDES_1V1": 2.533751,
+        "TX_1V1": 0.476882,
+        "USB_BRIDGE_5V": 0.604659,
+        "USB_CC_HIGH_N": 0.526,
+        "USB_EECS": 1.49948,
+        "USB_FT3V3": 0.399,
+        "USB_MAIN_3V3": 1.097438,
+        "USB_MAIN_EN": 1.175048,
+        "USB_VPHY3V3": 0.355432,
+        "VIN_PROTECTED": 2.193877
+      }
+    },
+    {
+      "case": "both-ground-alternate",
+      "design": {
+        "source_sha256": "daf9fabf0e468a46ed17bd3a2c211e075677aeb5bae3f8d4ff18d47f9ea0b570",
+        "candidate_sha256": "8930a761511704e8d6adb37d8396fc37dce4848ddac50e1a3fae3c473ea98f97",
+        "net": "INPUT_OK",
+        "layer": "In6.Cu",
+        "length_mm": 27.44066376115482,
+        "width_mm": 0.125,
+        "points_mm": [
+          [
+            103.7,
+            76.25
+          ],
+          [
+            103.7,
+            78.2
+          ],
+          [
+            108.0,
+            82.5
+          ],
+          [
+            108.425,
+            82.5
+          ],
+          [
+            109.875,
+            83.95
+          ],
+          [
+            109.875,
+            86.4
+          ],
+          [
+            110.85,
+            87.375
+          ],
+          [
+            111.15,
+            87.375
+          ],
+          [
+            112.975,
+            89.2
+          ],
+          [
+            112.975,
+            91.875
+          ],
+          [
+            113.425,
+            92.325
+          ],
+          [
+            113.6,
+            92.325
+          ],
+          [
+            113.875,
+            92.6
+          ],
+          [
+            113.875,
+            94.925
+          ],
+          [
+            112.975,
+            95.825
+          ],
+          [
+            112.975,
+            97.975
+          ],
+          [
+            113.4,
+            98.4
+          ]
+        ],
+        "new_uuids": [
+          "1fcbdcae-53a6-4f89-94ae-f6ddbfb6d72a",
+          "b840ca7d-cb37-4e66-8301-d487c5545136",
+          "7b8e1808-c73e-4ab5-9cd8-1fb752623cc3",
+          "ae53dc09-baf6-4f7f-aee1-df2c50f2a9d1",
+          "e438b331-7b14-4e1e-9ba0-47ddf2dc5aeb",
+          "a47a94a2-d2bd-4bef-a9d0-5d5435d6506a",
+          "698a7e6c-2b41-400f-9f95-72fdaded2831",
+          "bf5767d0-054c-43eb-9e40-81369e8c0731",
+          "c3c0da34-c2f1-45bb-aa40-5c5666e45b96",
+          "4a67cf40-58d2-4a7f-a319-7fefc940e8cd",
+          "96de14d8-45d8-4240-a7b0-33582e7140db",
+          "fe29b915-2876-4323-9deb-203661b16ab1",
+          "8a3fad2b-ffa2-48fb-9e57-793f2b968264",
+          "1a46ae1b-cf13-4955-b0b1-d79e9817e19c",
+          "8a4860d9-8176-4636-a4a2-cf6507e58f3e",
+          "88a21049-01a7-4070-8937-9469cf1a7fb6"
+        ],
+        "core_layer": "In1.Cu",
+        "core_points_mm": [
+          [
+            111.8,
+            82.7
+          ],
+          [
+            111.8,
+            82.675
+          ],
+          [
+            115.75,
+            78.725
+          ],
+          [
+            119.45,
+            78.725
+          ],
+          [
+            124.6,
+            83.875
+          ],
+          [
+            124.6,
+            83.925
+          ],
+          [
+            125.625,
+            84.95
+          ],
+          [
+            126.25,
+            84.95
+          ],
+          [
+            128.025,
+            86.725
+          ],
+          [
+            128.025,
+            92.625
+          ],
+          [
+            127.0,
+            93.65
+          ],
+          [
+            127.0,
+            100.1
+          ],
+          [
+            125.725,
+            101.375
+          ],
+          [
+            125.725,
+            104.125
+          ],
+          [
+            123.0,
+            106.85
+          ],
+          [
+            122.925,
+            106.85
+          ],
+          [
+            122.55,
+            107.225
+          ],
+          [
+            122.55,
+            108.125
+          ],
+          [
+            118.35,
+            112.325
+          ],
+          [
+            118.35,
+            116.35
+          ],
+          [
+            117.6,
+            117.1
+          ],
+          [
+            116.85,
+            117.1
+          ],
+          [
+            115.75,
+            116.0
+          ],
+          [
+            109.975,
+            116.0
+          ],
+          [
+            108.0,
+            114.025
+          ],
+          [
+            106.025,
+            114.025
+          ],
+          [
+            106.0,
+            114.05
+          ],
+          [
+            105.075,
+            114.05
+          ],
+          [
+            104.775,
+            113.75
+          ],
+          [
+            104.375,
+            113.75
+          ],
+          [
+            103.8,
+            114.325
+          ],
+          [
+            103.8,
+            114.35
+          ]
+        ],
+        "core_length_mm": 71.4377506732344,
+        "core_new_uuids": [
+          "11204d75-7579-4bf4-b9c5-083f0a38ee6a",
+          "c0e064b7-5398-453b-9314-c17ff5f8b182",
+          "c8077a0e-755c-45d1-bfcb-907a9399cdef",
+          "356da482-ca14-4cf8-bfc1-26a94c746e89",
+          "790052c0-ce21-4969-bcfc-288380705e2c",
+          "53ac2a71-8d2b-441f-82ee-17dd1ba5dc61",
+          "1c2e889e-ba78-486d-937b-dbe3c22c4670",
+          "a7f1f5c4-fcc6-47e9-b061-af2cab439f79",
+          "3d39a65a-25e7-41ab-bcff-896167bc1f8e",
+          "a1892e21-53c3-4aef-8f3b-16ddbd38a0b3",
+          "73b19759-8a4d-401f-8c55-fed72fbe2bce",
+          "9dda42cb-8023-41a2-b0d1-839df96e703d",
+          "0ab8ab32-9ae1-4b08-b813-0c1e21c6b4ec",
+          "ce587189-e7c1-4bfd-8b3e-08d7f21ff76c",
+          "b696b152-24c2-4fc0-89aa-0abbb147887a",
+          "a63cc345-f792-4ae3-a19c-371bc5a2546b",
+          "b09a806b-533d-4c95-8217-5d4b7ed795d3",
+          "6f2c021d-dfc9-4d25-a417-98a87d549422",
+          "d0f68681-e2e6-4e0b-bd76-c6f10c8e4454",
+          "6a6dfe03-71a6-4ee1-8222-dee772a3d649",
+          "27f2747c-dbc4-47e7-bbc2-4918d9358d31",
+          "a1670da6-72ff-464c-bf4e-cee7ab60e964",
+          "c8c490d5-4f90-48cb-ae97-b85f74348ff6",
+          "73bcd0cd-9781-450a-877e-7227b4fd523a",
+          "8026be0c-b104-4e27-8072-ce69d1bc9912",
+          "cac139d7-dc1c-43aa-89e6-e310373385ff",
+          "695ed183-2f70-4be3-ac82-2bbdf422a410",
+          "ec10f962-6bea-41fb-9bca-a6850c98d705",
+          "7610a8bb-6ebd-4ace-9428-3b2e22b29e40",
+          "b3768133-f198-4698-afb4-5742a7a412be",
+          "edf1f67b-11c6-450a-b960-37c35f3a8ce0"
+        ]
+      },
+      "checks": {
+        "unconnected": 0,
+        "schematic_parity": 0,
+        "warnings": 48,
+        "rule_errors": 0,
+        "all_numbered_pad_connection_regressions": [],
+        "all_dc_sources_connected": true
+      },
+      "ground": [
+        {
+          "layer": "In1.Cu",
+          "lost_mm2": 34.58958079034407,
+          "gained_mm2": 0.0004103073143897932,
+          "components_before": 1,
+          "components_after": 3
+        },
+        {
+          "layer": "In6.Cu",
+          "lost_mm2": 13.04415156370497,
+          "gained_mm2": 6.626873781663035e-07,
+          "components_before": 1,
+          "components_after": 1
+        }
+      ],
+      "added_reference_gaps": [
+        {
+          "net": "FB_U3",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 0.5606201
+        },
+        {
+          "net": "FB_U5",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 2.1598515
+        },
+        {
+          "net": "HOST_RX_N",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 0.6086536
+        },
+        {
+          "net": "HOST_RX_P",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 0.5269814
+        },
+        {
+          "net": "HOST_TX_N",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 3.4899231
+        },
+        {
+          "net": "HOST_TX_P",
+          "layer": "F.Cu",
+          "plane": "In1.Cu",
+          "gap_change_mm": 0.7438762
+        }
+      ],
+      "adjacent_signal_overlap_mm": {
+        "ALL_RAILS_OK": 1.859184,
+        "AUX_2V5": 0.526,
+        "AUX_GROUP_OK": 8.734537,
+        "CFG1": 0.003261,
+        "CORE_GROUP_OK": 0.67636,
+        "FB_U3": 0.56062,
+        "FB_U5": 2.159851,
+        "HOST_RX_N": 0.755126,
+        "HOST_RX_P": 0.526981,
+        "HOST_TX_N": 3.489923,
+        "HOST_TX_P": 0.743876,
+        "INPUT_FAULT_N": 0.743876,
+        "IO_1V8": 2.529147,
+        "IO_OK": 1.66373,
+        "J2_TDI": 1.041269,
+        "J2_TDO": 0.977631,
+        "JTAG_ISOLATE_N": 0.218734,
+        "JTAG_TDO_MUX": 0.597746,
+        "LED_PG_K": 6.604516,
+        "PG_CORE": 6.087053,
+        "RAW_2V5": 1.801661,
+        "SELECTED_3V3": 5.323827,
+        "USB_AUX3V3": 2.238648,
+        "USB_CC_HIGH_N": 2.983521,
+        "USB_CC_OUT2": 1.487751,
+        "USB_EECS": 1.587868,
+        "USB_FT3V3": 0.1995,
+        "USB_FT_RESET_N": 0.049767,
+        "USB_JTAG_ARM": 1.627758,
+        "USB_JTAG_OE_N": 2.205007,
+        "USB_JTAG_SELECT": 2.911836,
+        "USB_MAIN_EN": 1.294636,
+        "USB_PWREN_N": 0.583161,
+        "USB_SWITCHED_5V": 2.480303,
+        "USB_TDI_1V8": 0.906041,
+        "USB_TDI_1V8_SRC": 1.039357,
+        "USB_VBUS_5V": 1.48775,
+        "USB_VPHY3V3": 0.396044,
+        "VIN_PROTECTED": 0.526
+      }
+    }
+  ],
+  "west_corridor_scan": {
+    "current": {
+      "INPUT_OK": {
+        "connected": false,
+        "region_counts": [
+          92,
+          13
+        ],
+        "excluded": [],
+        "sampling_pitch_mm": 0.05
+      },
+      "CORE_EN": {
+        "connected": false,
+        "region_counts": [
+          55,
+          23
+        ],
+        "excluded": [],
+        "sampling_pitch_mm": 0.05
+      }
+    },
+    "cc_segment_omitted": {
+      "INPUT_OK": {
+        "connected": false,
+        "region_counts": [
+          92,
+          13
+        ],
+        "excluded": [
+          "-",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "a",
+          "b",
+          "c",
+          "d",
+          "f"
+        ],
+        "sampling_pitch_mm": 0.05
+      },
+      "CORE_EN": {
+        "connected": false,
+        "region_counts": [
+          55,
+          23
+        ],
+        "excluded": [
+          "-",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "a",
+          "b",
+          "c",
+          "d",
+          "f"
+        ],
+        "sampling_pitch_mm": 0.05
+      }
+    },
+    "eeprom_tracks_omitted": {
+      "INPUT_OK": {
+        "connected": false,
+        "region_counts": [
+          92,
+          13
+        ],
+        "excluded": [
+          "71ef36d5-6a78-4aed-a00f-520a2c45205f",
+          "f7d4d5d7-df79-4b31-b837-f7c954c77cfc"
+        ],
+        "sampling_pitch_mm": 0.05
+      },
+      "CORE_EN": {
+        "connected": false,
+        "region_counts": [
+          55,
+          23
+        ],
+        "excluded": [
+          "71ef36d5-6a78-4aed-a00f-520a2c45205f",
+          "f7d4d5d7-df79-4b31-b837-f7c954c77cfc"
+        ],
+        "sampling_pitch_mm": 0.05
+      }
+    },
+    "both_omitted": {
+      "INPUT_OK": {
+        "connected": true,
+        "region_counts": [
+          104,
+          104
+        ],
+        "excluded": [
+          "71ef36d5-6a78-4aed-a00f-520a2c45205f",
+          "b82a9162-b88f-454c-bd33-872269a7d76d",
+          "f7d4d5d7-df79-4b31-b837-f7c954c77cfc"
+        ],
+        "sampling_pitch_mm": 0.05
+      },
+      "CORE_EN": {
+        "connected": true,
+        "region_counts": [
+          77,
+          77
+        ],
+        "excluded": [
+          "71ef36d5-6a78-4aed-a00f-520a2c45205f",
+          "b82a9162-b88f-454c-bd33-872269a7d76d",
+          "f7d4d5d7-df79-4b31-b837-f7c954c77cfc"
+        ],
+        "sampling_pitch_mm": 0.05
+      }
+    }
+  },
+  "images": {
+    "CORE_EN": {
+      "path": "review/assets/routing/manual/signal-cleanup/core_en-reference-loss.png",
+      "sha256": "2176095d79e8df28365fc9e5ea5b1e8691895225bdb125eb34327712a2977e71"
+    },
+    "INPUT_OK": {
+      "path": "review/assets/routing/manual/signal-cleanup/input_ok-reference-loss.png",
+      "sha256": "881d7f6b76d0eecc85f43c09295d1ddc718f1c5c7b7cb9a809920a0f0f6fc74c"
+    }
+  },
+  "method": "Native KiCad 9 parity and DRC on refilled isolated candidates, plus geometrical comparisons of actual ground copper and adjacent signal centerlines. The west corridor review omits copper in a 0.05 mm via-grid clearance study only. It does not route or remove nets in the adopted board. No noisy-net interaction or return-current measurement is asserted."
+}

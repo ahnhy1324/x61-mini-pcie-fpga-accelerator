@@ -1,6 +1,6 @@
 # 8층 카드의 요청 적층과 검토 표시
 
-배선 전환 후보는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. 이는 공장 승인 단면이나 제조 release가 아니다. 현재 tracked 라이브 PCB가 6층인 동안에는 그 파일의 검토 화면을 8층으로 표시하지 않는다. 6층 기록과 8층 후보는 각각 해당 `.kicad_pcb`에 실제로 저장된 두께와 층 순서로 표시한다. 최종 통합본의 CAM·임피던스·견적은 별도 재확인 대상이다.
+배선 전환 후보는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. 이는 공장 승인 단면이나 제조 release가 아니다. 현재 [8층 검토 PCB](../hardware/x61_accel/x61_accel-manual-review.kicad_pcb)의 저장된 두께와 층 순서를 사용한다. 6층 기록은 해당 시점의 CAD와 함께 보관한다. 최종 통합본의 CAM·임피던스·견적은 별도 재확인 대상이다.
 
 ## 요청하는 8층 단면
 
