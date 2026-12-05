@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from check_card_direct_monitor import (BASELINE, CHANNELS, TX_DIVIDER_OHM, digest, divider_resistances, read_json,
+from check_card_direct_monitor import (BASELINE, CHANNELS, PAIR_RESISTORS, digest, installed_resistances, read_json,
                                       threshold_from_resistances, two_resistor_corners)
 from check_card_monitor_ground import ANALOG_LOADS, CORE_BUDGET_A, FPGA_RETURN_A, LOWER_V, REVIEW, ports, transfer
 
@@ -112,11 +112,12 @@ def main():
     rails = {}
     for rail, _, _, bottom, _, fitted in CHANNELS:
         spatial = [spatial_drop(model, rail) for model in positive[rail]['results']]
-        trims = (fitted,) if fitted is not None else (None, *range(114, 119))
+        trims = (None, *range(114, 119)) if rail == 'TX_1V1' else (fitted,)
         cases = {str(trim) if trim is not None else 'two_resistor':
-                 evaluate(ground, review, bottom, [divider_resistances(trim, sign) for sign in (-1, 1)],
+                 evaluate(ground, review, bottom, [installed_resistances(rail, trim, sign) for sign in (-1, 1)],
                           max(spatial), prior[rail]) for trim in trims}
-        rails[rail] = {'fitted_trim_ohm': fitted, 'fitted_pair_ohm': list(TX_DIVIDER_OHM) if fitted is None else None,
+        rails[rail] = {'fitted_trim_ohm': fitted,
+                       'fitted_pair_ohm': [row[0] for row in PAIR_RESISTORS[rail]] if fitted is None else None,
                        'positive_spatial_drop_by_mesh_mV': spatial,
                        'previous_transient_pickup_min_V': prior[rail], 'cases_by_trim_ohm': cases}
 

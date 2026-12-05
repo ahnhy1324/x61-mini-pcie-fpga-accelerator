@@ -13,12 +13,16 @@ from check_card_core_monitor_connectivity import read_netlist
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'docs/data/card-monitor-ground.json'
 CHANNELS = (
-    ('CORE_1V1', 'R102', 'R162', 'R103', '16', 124),
-    ('SERDES_1V1', 'R104', 'R163', 'R105', '15', 118),
+    ('CORE_1V1', 'R102', None, 'R103', '16', None),
+    ('SERDES_1V1', 'R104', None, 'R105', '15', None),
     ('RX_1V1', 'R108', 'R164', 'R109', '14', 118),
     ('TX_1V1', 'R110', None, 'R111', '13', None),
 )
-TX_DIVIDER_OHM = (2400, 2150)
+PAIR_RESISTORS = {
+    'CORE_1V1': ((1130, .1, 25, 'RT0402BRD071K13L'), (1000, .01, 5, 'RNCF0402TKY1K00')),
+    'SERDES_1V1': ((2400, .02, 5, 'RG1005V-242-P-T1'), (2150, .02, 5, 'RG1005V-2151-P-T1')),
+}
+PAIR_RESISTORS['TX_1V1'] = PAIR_RESISTORS['SERDES_1V1']
 
 
 def read_json(path):
@@ -30,8 +34,6 @@ def digest(path):
 
 
 def divider_resistances(trim, sign):
-    if trim is None:
-        return two_resistor_corners(*TX_DIVIDER_OHM, .02, 5, sign)
     main_error = 0.0001 + 65 * 5e-6 + 0.0005
     trim_error = 0.001 + 65 * 25e-6 + 0.0005
     upper = 1000 * (1 + sign * main_error) + trim * (1 + sign * trim_error) + sign * 0.10
@@ -40,13 +42,20 @@ def divider_resistances(trim, sign):
 
 
 def two_resistor_corners(upper, lower, tolerance_pct, tcr_ppm, sign):
+    return (resistance_corner(upper, tolerance_pct, tcr_ppm, sign),
+            resistance_corner(lower, tolerance_pct, tcr_ppm, -sign))
+
+
+def resistance_corner(ohms, tolerance_pct, tcr_ppm, sign):
     error = tolerance_pct / 100 + 65 * tcr_ppm * 1e-6 + .0005
-    return (upper * (1 + sign * error) + sign * .05, lower * (1 - sign * error) - sign * .05)
+    return ohms * (1 + sign * error) + sign * .05
 
 
-def threshold(trim, sign):
-    upper, lower = divider_resistances(trim, sign)
-    return threshold_from_resistances(upper, lower, sign)
+def installed_resistances(rail, trim, sign):
+    if trim is not None:
+        return divider_resistances(trim, sign)
+    upper, lower = PAIR_RESISTORS[rail]
+    return resistance_corner(*upper[:3], sign), resistance_corner(*lower[:3], -sign)
 
 
 def threshold_from_resistances(upper, lower, sign):
@@ -113,7 +122,7 @@ def startup_timing(nets):
 def validate(candidate, original):
     nets, parts = read_netlist(candidate)
     old, _ = read_netlist(original)
-    assert 'U21' not in parts and parts['U43'][2] == 'LTC2962HUD#PBF'
+    assert not (parts.keys() & {'U21', 'R162', 'R163', 'R165'}) and parts['U43'][2] == 'LTC2962HUD#PBF'
     assert nets['MONITOR_PG_REF'] == {('U43', str(pin)) for pin in (8, 9, 10, 11, 12)}
     assert nets['CORE_GROUP_OK'] == {row for row in old['CORE_GROUP_OK'] if row[0] not in ('U20', 'U21')} | {('U43', '5')}
     assert nets['INPUT_OK'] == old['INPUT_OK'] - {('U21', '18')} | {('U20', '16')}
@@ -131,9 +140,9 @@ def validate(candidate, original):
         assert nets['KELVIN_' + rail] == old['KELVIN_' + rail]
         assert (lower, '2') in nets['GND']
         if trim is None:
-            assert 'R165' not in parts and f'Net-({upper}-Pad2)' not in nets
+            assert f'Net-({upper}-Pad2)' not in nets
             assert nets['SENSE_' + rail] == {(upper, '2'), (lower, '1'), ('U43', pin)}
-            assert parts[upper][2] == 'RG1005V-242-P-T1' and parts[lower][2] == 'RG1005V-2151-P-T1'
+            assert [parts[ref][2] for ref in (upper, lower)] == [row[3] for row in PAIR_RESISTORS[rail]]
         else:
             assert nets[f'Net-({upper}-Pad2)'] == {(upper, '2'), (trim, '1')}
             assert nets['SENSE_' + rail] == {(trim, '2'), (lower, '1'), ('U43', pin)}
@@ -167,8 +176,8 @@ def main():
     prior = read_json(BASELINE)['positive_transient_pickup_min_V']
     budgets = {}
     for rail, _, _, _, _, trim in CHANNELS:
-        low, high = threshold(trim, -1), threshold(trim, 1)
-        nominal = divider_resistances(trim, 0)
+        low, high = (threshold_from_resistances(*installed_resistances(rail, trim, sign), sign) for sign in (-1, 1))
+        nominal = installed_resistances(rail, trim, 0)
         budgets[rail] = {'trip_nominal_V': threshold_from_resistances(*nominal, 0), 'trip_min_V': low, 'trip_max_V': high,
                          'trip_headroom_over_1p045_mV_before_spatial_error': (low - 1.045) * 1000,
                          'previous_positive_transient_pickup_min_V': prior[rail],

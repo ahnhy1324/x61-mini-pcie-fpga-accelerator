@@ -4,10 +4,10 @@
   "erc_violations": 0,
   "pcb_schematic_mismatches": 0,
   "layout_violations": {},
-  "unconnected_items": 8,
+  "unconnected_items": 4,
   "pcb_layers": 8,
   "connectivity": {
-    "candidate_nets": 421,
+    "candidate_nets": 419,
     "fpga_pin_nodes": 381,
     "unchanged_nets": 403,
     "review_nets": {
@@ -45,20 +45,20 @@
   },
   "thresholds": {
     "CORE_1V1": {
-      "trip_nominal_V": 1.062,
-      "trip_min_V": 1.0554264477331181,
-      "trip_max_V": 1.0685885823461296,
-      "trip_headroom_over_1p045_mV_before_spatial_error": 10.426447733118183,
+      "trip_nominal_V": 1.065,
+      "trip_min_V": 1.0573305805538358,
+      "trip_max_V": 1.0726975078352634,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 12.330580553835846,
       "previous_positive_transient_pickup_min_V": 1.077668456265282,
-      "conditional_recovery_headroom_mV_with_1mV_allowance": 8.079873919152437
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 3.9709484300186624
     },
     "SERDES_1V1": {
-      "trip_nominal_V": 1.0590000000000002,
-      "trip_min_V": 1.0524537640309535,
-      "trip_max_V": 1.0655611185006544,
-      "trip_headroom_over_1p045_mV_before_spatial_error": 7.453764030953547,
+      "trip_nominal_V": 1.058139534883721,
+      "trip_min_V": 1.0516511426788562,
+      "trip_max_V": 1.0646421407336395,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 6.651142678856248,
       "previous_positive_transient_pickup_min_V": 1.070099343930019,
-      "conditional_recovery_headroom_mV_with_1mV_allowance": 3.538225429364662
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 4.457203196379545
     },
     "RX_1V1": {
       "trip_nominal_V": 1.0590000000000002,
@@ -100,10 +100,10 @@
     "additional_provisional_allowance_mV": 1.0
   },
   "sha256": {
-    "net.xml": "94c042ecc8efeec0ec90ca4f77cb60454a481d5461ba10ffe417e53d84f2c395",
-    "erc.json": "17bca2a291b2460c398f523420fb67a4e25a672c8de7a3910d63b43d71970f83",
-    "placement-drc.json": "f36cb1953066e88dbc7f7159458198927de6ad7cc38830608aed99c4da845694",
-    "x61_accel.kicad_pcb": "c89aca452dd46b47db2b453c1aa5a699150e05c2de9222b4326f7b0778f05721",
+    "net.xml": "10c055b03f4b09ce0430d765599a198660a137aa4b235739e30130d1bca71ec8",
+    "erc.json": "3669ec5fa8b744a32a2d928b88c3ffd679839238e8124ddb8afa53e051a443ff",
+    "placement-drc.json": "eb044372836b0821090e35a3175e03772bb04afdeaed57e0d4e01426b38742d3",
+    "x61_accel.kicad_pcb": "8a0d40799752efde34e7110dde09d52308cffa1eab503d6632c7cbd27a2c87d3",
     "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e"
   },
   "cam": {
@@ -125,24 +125,24 @@
     "front_u1_copper_and_mask": 381,
     "back_u43_copper_and_mask": 17,
     "sha256": {
-      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "998a4958f987286bf174aa5d1d67e1e2b04b7cfa43c5ea5dc562e2e25d63bcee",
-      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "a41b89a420cf74a11fce37a3fb20e808cf0940910a6d1ec18c5b49795a33ea8d",
-      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "cc984d5d145eb285c48c88a64ed9aaaeaa70a5fb1a66998bd190a8d09ba92308",
-      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "b50b36fed371954889cdab113d81c627cf58634706a8aa63f16ee4422770f36a",
-      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "5397db284859de11b619875910bb04579500e2e80216a6e17478b4b867017550",
-      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "2872d78c9d33eea2646632ecf5febe69531a6c3d147383dca09909ec35565d88",
-      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "1c0cbe43abcb7c40a494e2a61bdc968ce77955183276c82a1369f204252e2f32",
-      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "9220fa558c485aeeb540cb6131e2298ee9937a621ab7773f230c82e009b0db22",
-      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "3f62586954aa198f6a0a8a0a1cd493188aa418ec32c84097732a8d078f90704e",
-      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "d1659fb52845f433a0ea594c918500c3247ff3ab431047dce72b0911f37297e3",
-      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "b8d56d71e77d818c4e9784f178d5093f6993f9835853be29c3f7f34eb126ceec",
-      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "b28f883b1c5427dc7fb8da488da3ebb4a8da90a1fb422f83ca9433f6e9c6c1f9",
-      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "c3e9044e077272dad04fd10b979342746d893a1e206993e913cae6b178c6225c",
-      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "d31ee6ed69e3ac569a71e41c834e7b34fd8de6f2ca0b7b5b427e709243804013",
-      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "4e403c8b4a5e9e985ac01d0cd59cb2ffa14cfc6cffd78788247a84af35b5870e",
-      "REVIEW_ONLY_x61_accel-job.gbrjob": "9f72c87550bb863f2586a1f1fa86764a72bef1a9e1c126bb5ac02e9774f92490",
-      "REVIEW_ONLY_x61_accel-NPTH.drl": "2ee97c49a3dd29f9b25a24e4ceea05c539d2c9a12f4ffcd22c599aa918f24dc4",
-      "REVIEW_ONLY_x61_accel-PTH.drl": "63e39f06d085a27f02a9ded8393aab88504108c8aa7ab4ff0f076b5fcd2ac35f"
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "7eedbe5f7a8452930d5a331ba83cfcbab18ad1e0b5d55e515c9d2acf125f8118",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "16f0e05feae1bfd51674da1bb8a183f6ce3323252512bc1b22392df1c1c82d82",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "497b89f40387308baeef53bad8b0b8b65ad6bcdcf52e147172e13fd47b13014a",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "3efe2e47a01134c576f5c9a73ba336a637b4aad087266805b36760030f80426f",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "f4e1a714515aae31452d9516396d1bd3bacc3e495ffa6ea0ea4c2a5c9b7cd1d8",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "dfd2afa7675f969f7cadef1274d015922be67b85f5bc9640355ba4f2f73b0345",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "59c3a0760a7e30b3e13d9996ec74b1b365ca23992d9aea12a424825a7a85fde4",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "bb23a5e7e48ab92d4b3692197dbe2f335f2ddb8f6a99648ad0ff8f02ac56794d",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "32325cfc66eb9ca18fdbc35c5bd78ef29b44027b3860f4355b93ded209c3f997",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "263df6ed6e42cd88d0dde0a9d5feeb7707c03099be4eb1f0470f7814775753f5",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "a1e43eb53312051c4fa31e258472fb6c1f267ebad9a510b70a915183f984be82",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "91f7deddff9c84ac868b606a977f16ec37e176c904031b7b6fc5abb41a4adec5",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "70c01361d2cc3d31d253a186d375a2bede4e0ccf404ae378fc92185f0b35a0ec",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "a907e8cebadd7b2faecf4fbba64df044bec9f41363462c7a03a928c2703cd971",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "f9445734a3f23e0ada180598dc9dcfac491a2bf0c6dfc926c98568ccf569eb49",
+      "REVIEW_ONLY_x61_accel-job.gbrjob": "b242cce46bbeb2ba3e18e67cd12591ec17d9715d4f0733d887e495700a29581b",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "feeb74ce4266b3a3d11cf946940116eb9e104922c11e84917726d0c8b6886819",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "3cd0124844853e3f3bcea01bbea2a88d97cc6772cf0831ede757b8339550084b"
     }
   },
   "reference_geometry": {
@@ -200,8 +200,8 @@
     "window_margin_in_dielectric_thicknesses": 3
   },
   "assembly": {
-    "bom_rows": 303,
-    "cpl_rows": 273,
+    "bom_rows": 301,
+    "cpl_rows": 271,
     "monitor_refs_crosschecked": [
       "C140",
       "C143",
@@ -218,28 +218,26 @@
       "R109",
       "R110",
       "R111",
-      "R162",
-      "R163",
       "R164",
       "U43"
     ]
   },
   "dc_copper_budget": {
-    "pcb_sha256": "c89aca452dd46b47db2b453c1aa5a699150e05c2de9222b4326f7b0778f05721",
+    "pcb_sha256": "8a0d40799752efde34e7110dde09d52308cffa1eab503d6632c7cbd27a2c87d3",
     "inputs_sha256": {
       "a3-review-findings.json": "0a75b16e748e12daff0131794f9258a006b787491f2960b7264825c7850c57f7",
       "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e",
-      "direct-ground-coarse.json": "9d48ce8928127b3f2c27b1497679d45995369f640d7ee15b54ff69ec173cf0bd",
-      "direct-ground-fine.json": "f6c0e767bc2702beb266bce8633140634781721b02d2cc1a0f0a8a3b83d65665",
-      "direct-positive-CORE_1V1.json": "db4b982ec5cabf5a11a0edf279fee1640953e804a6e00ef6a236c4ac7ba4029e",
-      "direct-positive-SERDES_1V1.json": "cd19e2aa30f1ebde4f34d1abe0346e5d67d0a1a2ac540d5329147bb1cfbae29e",
-      "direct-positive-RX_1V1.json": "3dcede17ee6a5939d734547bbb5ff783e6a21c7b26bd59ba20fc8a6f39b6604d",
-      "direct-positive-TX_1V1.json": "e1dadb8bac39de74a22408dcbf7c457c8d4c76eb52379482a0119fb3aa26f210"
+      "direct-ground-coarse.json": "9882df9958ef7e91eba1b2bf4dab27293992db061ae7077048b551f35fdfa25d",
+      "direct-ground-fine.json": "22ecc614c3de6aa4b6dddf75a76051fda0821c4cb187aaa844c4045f8511d05d",
+      "direct-positive-CORE_1V1.json": "b4fc97d5d4948fe90c55eaa4a7232ac2a68ee9267a58ecb7f3acecc89880824c",
+      "direct-positive-SERDES_1V1.json": "090bcb7e4b3b87bd8d88b50e777652a02531dfffafe998d7898a51968b565eb8",
+      "direct-positive-RX_1V1.json": "783c34df606443126195bfbc367b7b8a4f1214ee37fa232fe0f1ebfed83e249c",
+      "direct-positive-TX_1V1.json": "1de779337d9c3838c7e95933b95e7ae661e69f07d71f42e5c54b4717246cdd36"
     },
     "mesh_vertices": {
       "GND": [
-        713417,
-        960076
+        713416,
+        960075
       ],
       "CORE_1V1": [
         133934,
@@ -284,52 +282,58 @@
     "provisional_recovery_allowance_mV": 0.5,
     "rails": {
       "CORE_1V1": {
-        "fitted_trim_ohm": 124,
-        "fitted_pair_ohm": null,
+        "fitted_trim_ohm": null,
+        "fitted_pair_ohm": [
+          1130,
+          1000
+        ],
         "positive_spatial_drop_by_mesh_mV": [
           2.2142370368926994,
           2.151491204273083
         ],
         "previous_transient_pickup_min_V": 1.077668456265282,
         "cases_by_trim_ohm": {
-          "124": {
+          "two_resistor": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.567953110975266,
-                "recovery_ground_offset_mV": 0.8602438036527129
+                "detection_ground_offset_mV": 5.56823094031162,
+                "recovery_ground_offset_mV": 0.8623155707838079
               },
               {
-                "detection_ground_offset_mV": 5.608608469071048,
-                "recovery_ground_offset_mV": 0.849173515409103
+                "detection_ground_offset_mV": 5.608894749472294,
+                "recovery_ground_offset_mV": 0.8512633816618567
               }
             ],
-            "slow_detection_margin_mV": 2.6036022271544352,
-            "conditional_recovery_margin_mV": 7.719630115499724
+            "slow_detection_margin_mV": 4.507448767470852,
+            "conditional_recovery_margin_mV": 3.608632859234854
           }
         }
       },
       "SERDES_1V1": {
-        "fitted_trim_ohm": 118,
-        "fitted_pair_ohm": null,
+        "fitted_trim_ohm": null,
+        "fitted_pair_ohm": [
+          2400,
+          2150
+        ],
         "positive_spatial_drop_by_mesh_mV": [
           0.0,
           5.371703082346358e-13
         ],
         "previous_transient_pickup_min_V": 1.070099343930019,
         "cases_by_trim_ohm": {
-          "118": {
+          "two_resistor": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.557553977308071,
-                "recovery_ground_offset_mV": 0.8623259099327163
+                "detection_ground_offset_mV": 5.5575075237820855,
+                "recovery_ground_offset_mV": 0.8618468191752984
               },
               {
-                "detection_ground_offset_mV": 5.597676247266824,
-                "recovery_ground_offset_mV": 0.8515761909820688
+                "detection_ground_offset_mV": 5.597628741913228,
+                "recovery_ground_offset_mV": 0.8510924109819544
               }
             ],
-            "slow_detection_margin_mV": 1.856087783686186,
-            "conditional_recovery_margin_mV": 3.1758995194319457
+            "slow_detection_margin_mV": 1.0535139369424826,
+            "conditional_recovery_margin_mV": 4.095356377204247
           }
         }
       },
@@ -345,16 +349,16 @@
           "118": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.45589676183017,
-                "recovery_ground_offset_mV": 0.8217499472673235
+                "detection_ground_offset_mV": 5.455896761830805,
+                "recovery_ground_offset_mV": 0.8217499472673191
               },
               {
-                "detection_ground_offset_mV": 5.495076939593258,
-                "recovery_ground_offset_mV": 0.8102926213385284
+                "detection_ground_offset_mV": 5.4950769395934005,
+                "recovery_ground_offset_mV": 0.8102926213387183
               }
             ],
-            "slow_detection_margin_mV": 1.9586870913602885,
-            "conditional_recovery_margin_mV": 0.9665349873899463
+            "slow_detection_margin_mV": 1.9586870913601464,
+            "conditional_recovery_margin_mV": 0.9665349873899507
           }
         }
       },
@@ -373,86 +377,86 @@
           "two_resistor": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.45423734946587,
-                "recovery_ground_offset_mV": 0.8225756351836983
+                "detection_ground_offset_mV": 5.454237349466509,
+                "recovery_ground_offset_mV": 0.8225756351836885
               },
               {
-                "detection_ground_offset_mV": 5.49349513996014,
-                "recovery_ground_offset_mV": 0.8110742129455776
+                "detection_ground_offset_mV": 5.49349513996028,
+                "recovery_ground_offset_mV": 0.8110742129457648
               }
             ],
-            "slow_detection_margin_mV": 0.6728433085253586,
-            "conditional_recovery_margin_mV": 0.7274828578887949
+            "slow_detection_margin_mV": 0.6728433085252182,
+            "conditional_recovery_margin_mV": 0.7274828578888046
           },
           "114": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.4544004880152155,
-                "recovery_ground_offset_mV": 0.8220995915236022
+                "detection_ground_offset_mV": 5.454400488015855,
+                "recovery_ground_offset_mV": 0.8220995915235928
               },
               {
-                "detection_ground_offset_mV": 5.4936587829397485,
-                "recovery_ground_offset_mV": 0.8105942066310708
+                "detection_ground_offset_mV": 5.49365878293989,
+                "recovery_ground_offset_mV": 0.8105942066312579
               }
             ],
-            "slow_detection_margin_mV": -0.506488117133597,
-            "conditional_recovery_margin_mV": 1.8272903648507688
+            "slow_detection_margin_mV": -0.5064881171337382,
+            "conditional_recovery_margin_mV": 1.8272903648507781
           },
           "115": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.454333042892268,
-                "recovery_ground_offset_mV": 0.8223219880138706
+                "detection_ground_offset_mV": 5.454333042892907,
+                "recovery_ground_offset_mV": 0.8223219880138609
               },
               {
-                "detection_ground_offset_mV": 5.493591129274055,
-                "recovery_ground_offset_mV": 0.8108184543810173
+                "detection_ground_offset_mV": 5.493591129274196,
+                "recovery_ground_offset_mV": 0.8108184543812047
               }
             ],
-            "slow_detection_margin_mV": -0.010973179773686392,
-            "conditional_recovery_margin_mV": 1.3224906607811435
+            "slow_detection_margin_mV": -0.010973179773827613,
+            "conditional_recovery_margin_mV": 1.322490660781153
           },
           "116": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.454265597769319,
-                "recovery_ground_offset_mV": 0.8225443845041387
+                "detection_ground_offset_mV": 5.454265597769959,
+                "recovery_ground_offset_mV": 0.8225443845041293
               },
               {
-                "detection_ground_offset_mV": 5.4935234756083595,
-                "recovery_ground_offset_mV": 0.8110427021309642
+                "detection_ground_offset_mV": 5.493523475608501,
+                "recovery_ground_offset_mV": 0.8110427021311516
               }
             ],
-            "slow_detection_margin_mV": 0.484541757586226,
-            "conditional_recovery_margin_mV": 0.8176909567119626
+            "slow_detection_margin_mV": 0.48454175758608475,
+            "conditional_recovery_margin_mV": 0.8176909567119721
           },
           "117": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.454198152646372,
-                "recovery_ground_offset_mV": 0.822766780994407
+                "detection_ground_offset_mV": 5.454198152647012,
+                "recovery_ground_offset_mV": 0.8227667809943973
               },
               {
-                "detection_ground_offset_mV": 5.493455821942666,
-                "recovery_ground_offset_mV": 0.8112669498809109
+                "detection_ground_offset_mV": 5.493455821942807,
+                "recovery_ground_offset_mV": 0.8112669498810982
               }
             ],
-            "slow_detection_margin_mV": 0.9800566949461366,
-            "conditional_recovery_margin_mV": 0.3128912526423373
+            "slow_detection_margin_mV": 0.9800566949459953,
+            "conditional_recovery_margin_mV": 0.3128912526423471
           },
           "118": {
             "ground_by_mesh_mV": [
               {
-                "detection_ground_offset_mV": 5.454130707523425,
-                "recovery_ground_offset_mV": 0.8229891774846754
+                "detection_ground_offset_mV": 5.454130707524065,
+                "recovery_ground_offset_mV": 0.8229891774846654
               },
               {
-                "detection_ground_offset_mV": 5.4933881682769705,
-                "recovery_ground_offset_mV": 0.8114911976308574
+                "detection_ground_offset_mV": 5.493388168277113,
+                "recovery_ground_offset_mV": 0.811491197631045
               }
             ],
-            "slow_detection_margin_mV": 1.4755716323058268,
-            "conditional_recovery_margin_mV": -0.19190845142706592
+            "slow_detection_margin_mV": 1.4755716323056847,
+            "conditional_recovery_margin_mV": -0.19190845142705593
           }
         }
       }
@@ -465,16 +469,16 @@
         "tcr_ppm_C": 5,
         "ground_by_mesh_mV": [
           {
-            "detection_ground_offset_mV": 5.45423734946587,
-            "recovery_ground_offset_mV": 0.8225756351836983
+            "detection_ground_offset_mV": 5.454237349466509,
+            "recovery_ground_offset_mV": 0.8225756351836885
           },
           {
-            "detection_ground_offset_mV": 5.49349513996014,
-            "recovery_ground_offset_mV": 0.8110742129455776
+            "detection_ground_offset_mV": 5.49349513996028,
+            "recovery_ground_offset_mV": 0.8110742129457648
           }
         ],
-        "slow_detection_margin_mV": 0.6728433085253586,
-        "conditional_recovery_margin_mV": 0.7274828578887949
+        "slow_detection_margin_mV": 0.6728433085252182,
+        "conditional_recovery_margin_mV": 0.7274828578888046
       },
       {
         "upper_ohm": 2400,
@@ -483,16 +487,16 @@
         "tcr_ppm_C": 10,
         "ground_by_mesh_mV": [
           {
-            "detection_ground_offset_mV": 5.454331589472039,
-            "recovery_ground_offset_mV": 0.8228855299809885
+            "detection_ground_offset_mV": 5.4543315894726785,
+            "recovery_ground_offset_mV": 0.8228855299809785
           },
           {
-            "detection_ground_offset_mV": 5.493589671359797,
-            "recovery_ground_offset_mV": 0.8113866873507654
+            "detection_ground_offset_mV": 5.49358967135994,
+            "recovery_ground_offset_mV": 0.8113866873509531
           }
         ],
-        "slow_detection_margin_mV": -0.019530289152299818,
-        "conditional_recovery_margin_mV": 0.024076330435507165
+        "slow_detection_margin_mV": -0.019530289152442815,
+        "conditional_recovery_margin_mV": 0.024076330435517157
       },
       {
         "upper_ohm": 4020,
@@ -501,16 +505,16 @@
         "tcr_ppm_C": 5,
         "ground_by_mesh_mV": [
           {
-            "detection_ground_offset_mV": 5.454209814955713,
-            "recovery_ground_offset_mV": 0.8226572604399031
+            "detection_ground_offset_mV": 5.454209814956354,
+            "recovery_ground_offset_mV": 0.8226572604398932
           },
           {
-            "detection_ground_offset_mV": 5.4934675203122865,
-            "recovery_ground_offset_mV": 0.8111565176619002
+            "detection_ground_offset_mV": 5.493467520312429,
+            "recovery_ground_offset_mV": 0.8111565176620879
           }
         ],
-        "slow_detection_margin_mV": 0.850868578243195,
-        "conditional_recovery_margin_mV": 0.517888943121652
+        "slow_detection_margin_mV": 0.8508685782430528,
+        "conditional_recovery_margin_mV": 0.5178889431216618
       },
       {
         "upper_ohm": 4020,
@@ -519,16 +523,16 @@
         "tcr_ppm_C": 10,
         "ground_by_mesh_mV": [
           {
-            "detection_ground_offset_mV": 5.454304089402035,
-            "recovery_ground_offset_mV": 0.8229672571747486
+            "detection_ground_offset_mV": 5.454304089402673,
+            "recovery_ground_offset_mV": 0.8229672571747386
           },
           {
-            "detection_ground_offset_mV": 5.493562086258588,
-            "recovery_ground_offset_mV": 0.8114690948531864
+            "detection_ground_offset_mV": 5.493562086258729,
+            "recovery_ground_offset_mV": 0.8114690948533738
           }
         ],
-        "slow_detection_margin_mV": 0.15825713087553706,
-        "conditional_recovery_margin_mV": -0.185764144700854
+        "slow_detection_margin_mV": 0.15825713087539584,
+        "conditional_recovery_margin_mV": -0.185764144700844
       }
     ],
     "scope": [

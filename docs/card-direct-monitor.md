@@ -10,12 +10,12 @@ U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC�
 
 | 감시 | Kelvin | U43 핀 | 상단 / 하단 | 하강 문턱 명목 | 계산 최저–최고 | 열간 DC 포함 조건부 복귀 여유 |
 |---|---|---:|---:|---:|---:|---:|
-| CORE | NT2 | 16 | 1 kΩ + 124 Ω / 1 kΩ | 1.062 V | 1.05543–1.06859 V | +7.720 mV |
-| SERDES | NT3 | 15 | 1 kΩ + 118 Ω / 1 kΩ | 1.059 V | 1.05245–1.06556 V | +3.176 mV |
+| CORE | NT2 | 16 | 1.13 kΩ / 1 kΩ | 1.065 V | 1.05733–1.07270 V | +3.609 mV |
+| SERDES | NT3 | 15 | 2.40 kΩ / 2.15 kΩ | 1.05814 V | 1.05165–1.06464 V | +4.095 mV |
 | RX | NT5 | 14 | 1 kΩ + 118 Ω / 1 kΩ | 1.059 V | 1.05245–1.06556 V | +0.967 mV |
 | TX | NT6 | 13 | 2.40 kΩ / 2.15 kΩ | 1.05814 V | 1.05165–1.06464 V | **+0.727 mV** |
 
-문턱은 `VADJ × (1 + R상단/R하단) ± IMON × R상단`으로 계산했다. U43의 497.5–502.5 mV와 ±15 nA, 저항 초기 공차와 65°C 온도 변화, 저항별 납땜 편차 예산 ±0.05% 및 접점당 0.05 Ω를 적용했다. 1 kΩ은 Stackpole RNCF0402TKY1K00이며, 직렬 저항은 Susumu RG1005P-1240-B-T5/RG1005P-1180-B-T5다. 네 분압기의 합계 부하는 1.1 V에서 약 1.80 mA다. [ADI 전기 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=3) · [Stackpole 저항](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY1K00/5432231) · [Susumu 124 Ω](https://www.digikey.com/en/products/detail/susumu/RG1005P-1240-B-T5/969012) · [Susumu 118 Ω](https://www.digikey.com/en/products/detail/susumu/RG1005P-1180-B-T5/1254482)
+문턱은 `VADJ × (1 + R상단/R하단) ± IMON × R상단`으로 계산했다. U43의 497.5–502.5 mV와 ±15 nA, 저항 초기 공차와 65°C 온도 변화, 저항별 납땜 편차 예산 ±0.05% 및 접점당 0.05 Ω를 적용했다. CORE의 1.13 kΩ은 YAGEO RT0402BRD071K13L이며, 1 kΩ은 Stackpole RNCF0402TKY1K00이다. RX의 직렬 저항은 Susumu RG1005P-1180-B-T5다. 네 분압기의 합계 부하는 1.1 V에서 약 1.52 mA다. [ADI 전기 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=3) · [YAGEO 1.13 kΩ](https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K13L/1069090) · [Stackpole 1 kΩ](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0402TKY1K00/5432231) · [Susumu 118 Ω](https://www.digikey.com/en/products/detail/susumu/RG1005P-1180-B-T5/1254482)
 
 ### PCB 동박의 열간 전압차
 
@@ -23,14 +23,14 @@ U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC�
 
 | 레일 | FPGA 접지와 비교기 유효 접지 사이의 최대 검출 손실 | 보정 후 느린 저전압 검출 여유 |
 |---|---:|---:|
-| CORE | 5.609 mV | +2.604 mV |
-| SERDES | 5.598 mV | +1.856 mV |
+| CORE | 5.609 mV | +4.507 mV |
+| SERDES | 5.598 mV | +1.054 mV |
 | RX | 5.495 mV | +1.959 mV |
 | TX | 5.493 mV | +0.673 mV |
 
 느린 검출 여유는 문턱 하한에서 FPGA 최소 1.045 V와 접지·공급의 독립 최악 편차를 뺐다. 조건부 복귀 여유는 이전 저용량 부하 스텝의 탭 최저 전압에서 문턱 상한, 이번 접지 편차와 분압 부하·배선용 임시 0.5 mV를 뺐다. TX 복귀 여유는 118 Ω 직렬 저항을 사용한 이전 배치에서 −0.199 mV였고, 새 분압기와 동박에서는 +0.727 mV다. 이 계산 범위는 정적 동박과 기존 과도응답 탭 전압이다. 접점·패키지 임피던스, 고주파 리턴 및 비교기의 펄스 응답은 계측이 필요하다. [현재 계산값과 메시 해시](data/card-direct-monitor.json) · [이전 과도응답 모델](data/card-monitor-ground.json)
 
-R110/R111은 기존 0402 위치에 2.40 kΩ / 2.15 kΩ, ±0.02%, ±5 ppm/°C를 적용했다. 더 넓은 ±0.05%, ±10 ppm/°C 사양에서는 검출 여유가 음수로 계산된다. 2.40 kΩ은 DigiKey에서 재고 없이 릴 단위로 표시됐고, 2.15 kΩ도 공인 유통사의 소량 조달 확인이 남았다. 과전압은 [별도 전압 예산](card-power-design.md)에서 검토한다. [Susumu RG 규격](https://media.digikey.com/pdf/Data%20Sheets/Susumu%20PDFs/RG%20series.pdf#page=3) · [2.40 kΩ 주문 품번](https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654) · [2.15 kΩ 품번](https://www.ic-components.es/products/Susumu/RG1005V-2151-P-T1.jsp)
+SERDES와 TX에는 기존 0402 위치에 2.40 kΩ / 2.15 kΩ, ±0.02%, ±5 ppm/°C를 적용했다. TX에서 ±0.05%, ±10 ppm/°C 사양을 쓰면 검출 여유가 음수로 계산된다. 2.40 kΩ은 DigiKey에서 재고 없이 릴 단위로 표시됐고, 2.15 kΩ도 공인 유통사의 소량 조달 확인이 남았다. 과전압은 [별도 전압 예산](card-power-design.md)에서 검토한다. [Susumu RG 규격](https://media.digikey.com/pdf/Data%20Sheets/Susumu%20PDFs/RG%20series.pdf#page=3) · [2.40 kΩ 주문 품번](https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654) · [2.15 kΩ 품번](https://www.ic-components.es/products/Susumu/RG1005V-2151-P-T1.jsp)
 
 C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.61 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 
@@ -46,8 +46,10 @@ C147(5.6 nF)과 C166(6.8 nF)을 U20.4와 접지 사이에 병렬로 연결했다
 
 U43의 중앙 패드와 GND·DVCC 핀을 기존 접지 비아에 연결했다. TX의 높은 임피던스 노드는 R110.2, R111.1, U43.13을 잇는 하면 0.125 mm 선분 다섯 개다. R165와 이 부품으로 이어지던 In2 구간 및 관통 비아 두 개를 제거했다. NT6에서 R110.1로 이어지는 Kelvin 경로는 같은 좌표를 사용한다.
 
+CORE와 SERDES는 R162·R163을 제거하고 R102–R103, R104–R105의 중간점을 각각 하면 0.125 mm로 연결했다. NT2·NT3에서 분압기 상단으로 가는 기존 Kelvin 경로와 하단의 접지 위치를 유지했다. 이 변경으로 앞뒷면을 잇던 미연결 네 곳이 줄었다.
+
 U20 타이밍과 접지에 새로 그린 19개 선분은 모두 0.125 mm다. 출발판과 비교해 추가 선분 76개 중 64개는 0.125 mm, 12개는 0.150 mm다. 선폭이 넓은 12개는 U43 국부 전원·접지 경로다. 시작점·끝점·층·선폭·드릴을 대조했을 때 PCIe 데이터·REFCLK·USB 데이터 배선과 비아 160개 항목이 출발판과 일치한다. 영역을 다시 채운 뒤 인접 접지면을 사용하는 6개 USB 넷·층 조합에서 접지 중심선 공백 증가가 0 mm였다. KiCad의 기판 두께 필드는 1.018799 mm이며 적층 표에서 동박과 유전체의 합은 1.0188 mm다. 양면 솔더마스크를 합한 모델은 1.0492 mm다. [적층 및 도금 후 접점 두께 요구](card-eight-layer-stack.md)
 
-KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 8건**이다. CORE/SERDES 감시선 각 세 곳, U20의 보호 입력과 SERDES AUX 감시선 각 한 곳이다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
+KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 4건**이다. U43.16–CORE, U43.15–SERDES 1.1 V, U20.9–보호 입력, U20.8–SERDES AUX가 남았다. 각 네트의 분압기는 서로 연결되어 있으며 감시기까지의 경로가 남아 있다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
 
-Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 303행과 실장 좌표 273행에서 감시 회로 관련 19개 참조번호의 값이 일치한다. [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)
+Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 301행과 실장 좌표 271행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)

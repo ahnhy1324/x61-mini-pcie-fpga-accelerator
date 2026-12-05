@@ -32,16 +32,20 @@ TIMERS = {
     'C166': (108.70, 97.00, CAP_0402),
 }
 DIVIDERS = {
-    'power_sense_main': [
-        ('CORE_1V1', 304.8, 53.34, 'R102', 'R103', 'R162', 124),
-        ('SERDES_1V1', 215.9, 144.78, 'R104', 'R105', 'R163', 118),
-    ],
-    'power_sense_analog': [
-        ('RX_1V1', 215.9, 53.34, 'R108', 'R109', 'R164', 118),
-    ],
+    'power_sense_main': [],
+    'power_sense_analog': [('RX_1V1', 215.9, 53.34, 'R108', 'R109', 'R164', 118)],
 }
-TX_DIVIDER = {'R110': ('2.40k 0.02% 5ppm', 'RG1005V-242-P-T1'),
-              'R111': ('2.15k 0.02% 5ppm', 'RG1005V-2151-P-T1')}
+PAIR_PARTS = {
+    'R102': ('1.13k 0.1% 25ppm', 'YAGEO', 'RT0402BRD071K13L',
+             'https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K13L/1069090', '0.35'),
+    'R103': ('1k 0.01% 5ppm', 'Stackpole Electronics', 'RNCF0402TKY1K00', STACKPOLE, '0.35'),
+    **dict.fromkeys(('R104', 'R110'), ('2.40k 0.02% 5ppm', 'Susumu', 'RG1005V-242-P-T1', SUSUMU, '0.40')),
+    **dict.fromkeys(('R105', 'R111'), ('2.15k 0.02% 5ppm', 'Susumu', 'RG1005V-2151-P-T1', SUSUMU, '0.40')),
+}
+PAIR_CHANNELS = {
+    'power_sense_main': (('CORE_1V1', '1.065', 'R102', 'R103'), ('SERDES_1V1', '1.058', 'R104', 'R105')),
+    'power_sense_analog': (('TX_1V1', '1.058', 'R110', 'R111'),),
+}
 PIN_ROWS = [
     (4, 'VCC', 'power_in', 'L', -2.54, 'VIN_PROTECTED'),
     (1, 'RDIS', 'input', 'L', -6.35, 'VIN_PROTECTED'),
@@ -225,14 +229,14 @@ def edit_sheets(output):
                               'HeightMax': '0.55'}
             source, elements = add_supervisor(source, sheet_path)
             fields.update({ref: timer_fields(ref) for ref in ('C146', 'C147')})
-            for ref, (value, mpn) in TX_DIVIDER.items():
-                fields[ref] = {'Value': value, 'Manufacturer': 'Susumu', 'MPN': mpn,
-                               'Datasheet': SUSUMU, 'HeightMax': '0.40'}
-            source = substitute(source, 'TX_1V1  1.068 V UV (nom.)', 'TX_1V1  1.058 V UV (nom.)')
             elements.extend(parallel_timer(sheet_path))
             source = re.sub(r'\(text "SENSE4H and WDI grounded[^"]+"', '(text "C149 bypasses U43 VCC. C144 sets U43 reset release delay."', source)
         source = source.replace('0.400 V comparator reference. Nominal undervoltage thresholds shown at each Kelvin divider.',
                                 'U20: 0.400 V. U43: independent 0.500 V. Nominal falling thresholds shown at Kelvin dividers.')
+        for rail, nominal, upper, lower in PAIR_CHANNELS[sheet]:
+            source = substitute(source, f'{rail}  1.068 V UV (nom.)', f'{rail}  {nominal} V UV (nom.)')
+            for ref in (upper, lower):
+                fields[ref] = dict(zip(('Value', 'Manufacturer', 'MPN', 'Datasheet', 'HeightMax'), PAIR_PARTS[ref]))
         for spec in dividers:
             source, trim = add_divider_trim(source, spec, sheet_path)
             elements.append(trim)
@@ -272,10 +276,8 @@ def add_library(output, footprints):
 REMOVED = {'U21', 'C141', 'C142', 'C145'}
 PLACEMENT = {
     'U43': (123.4, 97.6, 0),
-    'R162': (101.45, 96.6, 0), 'R163': (104.55, 95.1, 0),
     'R164': (120.7, 98.85, 90),
 }
-FRONT = {'R162', 'R163'}
 DELETED_NETS = {'CT_U20_2', 'CT_U20_3', 'CT_U21_1', 'CT_U21_2', 'CT_U21_3', 'CT_U21_4'}
 LOCAL_BRANCHES = {
     'VIN_PROTECTED': [(121.6, 96.5), (125.4, 96.0)],
@@ -286,8 +288,8 @@ LOCAL_BRANCHES = {
     'CORE_GROUP_OK': [(104.0, 93.85), (104.5, 93.85), (121.6, 96.0), (122.5, 95.1)],
 }
 SENSE_TAILS = {
-    'SENSE_CORE_1V1': set(),
-    'SENSE_SERDES_1V1': set(),
+    'SENSE_CORE_1V1': {(104.45, 100.06), (104.45, 100.55), (104.45, 101.04)},
+    'SENSE_SERDES_1V1': {(105.55, 100.06), (105.55, 100.55), (105.55, 101.04)},
     'SENSE_RX_1V1': set(),
     'SENSE_TX_1V1': set(),
     'SENSE_SERDES_2V5': {(124.05, 101.31), (124.05, 101.8), (124.05, 102.29)},
@@ -319,17 +321,6 @@ def draw(board, net, layer, width, *points):
         trace.SetStart(mm(start))
         trace.SetEnd(mm(end))
         board.Add(trace)
-
-
-def add_via(board, net, at):
-    via = pcb.PCB_VIA(board)
-    via.SetPosition(mm(at))
-    via.SetWidth(pcb.FromMM(.35))
-    via.SetDrill(pcb.FromMM(.15))
-    via.SetViaType(pcb.VIATYPE_THROUGH)
-    via.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
-    via.SetNet(board.FindNet(net))
-    board.Add(via)
 
 
 def connect_local(board):
@@ -506,15 +497,14 @@ def stage_layout(output, footprints, netlist):
             sheet = part.find('sheetpath').get('tstamps').strip('/').split('/')[-1]
             component.SetPath(pcb.KIID_PATH('/'+sheet+'/'+part.findtext('tstamps').split()[0]))
             board.Add(component)
-            if ref not in FRONT:
-                component.Flip(component.GetPosition(), False)
+            component.Flip(component.GetPosition(), False)
             component.Reference().SetVisible(False)
             component.Value().SetVisible(False)
         if ref in PLACEMENT:
             x, y, angle = PLACEMENT[ref]
             component.SetPosition(mm((x, y)))
             component.SetOrientationDegrees(angle)
-        if ref in PLACEMENT or ref in TIMERS or ref in TX_DIVIDER or ref in {'R9', 'C144', 'C149'} or any(ref in row[3:5] for rows in DIVIDERS.values() for row in rows):
+        if ref in PLACEMENT or ref in TIMERS or ref in PAIR_PARTS or ref in {'R9', 'C144', 'C149', 'R108', 'R109'}:
             component.SetValue(part.findtext('value'))
             for field in part.findall('./fields/field'):
                 if field.get('name') in ('MPN', 'Manufacturer', 'Datasheet', 'HeightMax') and field.text:
