@@ -40,7 +40,7 @@ KiCad 9에서 [가속카드 검토 프로젝트](hardware/x61_accel/x61_accel-ma
 
 ## 검증과 남은 범위
 
-현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, 과거 PCBWay 6층 가격을 현재 8층 견적으로 사용하지 않습니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md).
+현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, PCBWay 공개 계산에서 현행 8층 A3 기판 5장과 한국 DHL은 $968.58입니다. CAM 승인 후 단면과 금액을 확정합니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md) · [A3 제작 검토 ZIP](review/a3-cam-rfq.zip).
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 

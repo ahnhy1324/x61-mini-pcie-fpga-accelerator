@@ -72,7 +72,7 @@ for key,fb in fabrication['boards'].items():
     boardpath='../'+m['board']
     p={'id':key,'title':title,'shortTitle':short,
        'description':f"{dimensions[0]:g} × {dimensions[1]:g} mm · {stats['nominal_thickness_mm']:g} mm · "+('Mini PCIe Gen1 x1 목표' if card else 'Pi 5 외부 호스트 · 두 소켓 / 한 DUT'),
-       'project':'../hardware/x61_accel/x61_accel.kicad_pro' if card else boardpath.replace('.kicad_pcb','.kicad_pro'),'pcb':boardpath,'pdf':s['pdf'],'pages':s['pages'],
+       'project':boardpath.replace('.kicad_pcb','.kicad_pro'),'pcb':boardpath,'pdf':s['pdf'],'pages':s['pages'],
        'sourceSha256':fb['source_sha256'],
        'metrics':{'parts':stats['footprints'],'layers':len(stats['copper_layers']),'unconnected':checks['unconnected_items'],
          'drc':checks['drc_violations'],'drcErrors':checks.get('drc_errors'),'drcWarnings':checks.get('drc_warnings'),'parity':checks['schematic_parity'],'tracks':stats['track_segments'],'vias':stats['vias'],
@@ -200,9 +200,13 @@ for key,fb in fabrication['boards'].items():
     unique={f['path']:f for f in files if f}
     p['files']=list(unique.values())
     outzip=REVIEW/f'{key}-REVIEW_ONLY-gerber-drill.zip'
+    fabrication_dir=REVIEW/'fabrication'/key
+    archive_files=sorted(ROOT/output['path'] for output in fb['outputs']
+                         if (ROOT/output['path']).parent == fabrication_dir)
+    assert archive_files, f'{key}: no audited fabrication files'
     with zipfile.ZipFile(outzip,'w',zipfile.ZIP_DEFLATED) as z:
-        for file in sorted((REVIEW/'fabrication'/key).iterdir()):
-            if file.is_file():z.write(file,'REVIEW_ONLY/'+file.name)
+        for file in archive_files:
+            z.write(file,'REVIEW_ONLY/'+file.name)
         z.writestr('REVIEW_ONLY/SOURCE_SHA256.txt',fb['source']+'\n'+fb['source_sha256']+'\n')
     p['archive']=outzip.name
     p['files'].append(file_entry(p['archive'],'검토용 CAM ZIP'))

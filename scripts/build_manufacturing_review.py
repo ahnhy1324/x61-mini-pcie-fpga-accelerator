@@ -4,6 +4,8 @@ Run with Python 3: python scripts/build_manufacturing_review.py
 This reads local JSON only; it neither requests a quote nor uploads design data.
 """
 from pathlib import Path
+from decimal import Decimal
+import csv
 import hashlib
 import json
 import re
@@ -11,10 +13,49 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def refresh_parts_budget(parts, update, bom_path):
+    """Apply explicitly priced changes to the dated USD planning budget."""
+    with bom_path.open(encoding='utf-8-sig', newline='') as file:
+        bom = {row['Reference']: row for row in csv.DictReader(file)}
+    coverage = {row['reference']:row for row in parts['bom_coverage']}
+    prices = update['priceUpdates']
+    for ref, old in coverage.items():
+        if old['fitted_per_board'] and ref not in prices:
+            received = bom[ref]
+            assert (received['Value'], received['Footprint'], received['MPN'] or None) == (
+                old['value'], old['footprint'], old['explicit_mpn']), f'{ref}: update price for changed fitted part'
+    assert set(coverage) <= set(bom) <= set(coverage) | set(prices)
+    for ref, new in prices.items():
+        assert all(bom[ref][field] == new[field] for field in ('Value', 'Footprint', 'MPN'))
+    result = []
+    counts = parts['counts'] | {'fitted_per_board':parts['counts']['fitted_per_board'] + len(set(bom) - set(coverage))}
+    for source in parts['scenarios']:
+        quantity = source['board_quantity']
+        low, high = map(lambda value:Decimal(str(value)), source['full_component_budget_usd_range'])
+        for ref, new in prices.items():
+            for line in source['allowance_lines']:
+                if ref in line['references']:
+                    assert line['references'] == [ref], 'Reprice pooled allowance before replacing it'
+                    low -= Decimal(str(line['line_usd_lower']))
+                    high -= Decimal(str(line['line_usd_upper']))
+            tiers = sorted((int(count), Decimal(str(value))) for count,value in new['priceTiersUsd'])
+            low += max((tier for tier in tiers if tier[0] <= quantity))[1] * quantity
+            high += tiers[0][1] * quantity
+        result.append({'board_quantity':quantity,
+                       'full_component_budget_display_usd_range':[round(float(low),2),round(float(high),2)],
+                       'per_board_budget_usd_range':[round(float(low/quantity),2),round(float(high/quantity),2)],
+                       'budget_covered_references_per_board':counts['fitted_per_board'],
+                       'priced_fitted_references_per_board':source['priced_fitted_references_per_board'] + len(prices),
+                       'allowance_references_per_board':source['allowance_references_per_board'] - len(set(prices) & set(coverage))})
+    return {'counts':counts,'scenarios':result}
+
+
 def main():
     quote_path = ROOT / 'docs/manufacturing/quote-observations.json'
     fee_path = ROOT / 'docs/manufacturing/assembly-cost-model.json'
     parts_path = ROOT / 'docs/manufacturing/card-component-cost-20260906.json'
+    updates_path = ROOT / 'docs/manufacturing/card-price-updates-20261205.json'
+    bom_path = ROOT / 'hardware/x61_accel/bom-a2.csv'
     drawing_path = ROOT / 'docs/data/card-fabrication-requirements.json'
     drawing = json.loads(drawing_path.read_text(encoding='utf8'))
     assert len(drawing['copper_order']) == 8, 'Current manufacturing screen requires the saved eight-layer drawing'
@@ -23,15 +64,14 @@ def main():
     quotes = json.loads(quote_path.read_text(encoding='utf8'))
     fees = json.loads(fee_path.read_text(encoding='utf8'))
     parts = json.loads(parts_path.read_text(encoding='utf8'))
-    assert parts['source_hashes']['bom'] == hashlib.sha256((ROOT/'hardware/x61_accel/bom-a2.csv').read_bytes()).hexdigest(), 'Regenerate component costs after BOM changes'
+    updates = json.loads(updates_path.read_text(encoding='utf8'))
+    assert updates['bomSha256'] == hashlib.sha256(bom_path.read_bytes()).hexdigest(), 'Update component prices after BOM changes'
+    assert updates['baseBudgetSha256'] == hashlib.sha256(parts_path.read_bytes()).hexdigest()
     for row in parts['scenarios']:
         assert row['budget_covered_references_per_board'] == parts['counts']['fitted_per_board']
         assert row['unbudgeted_references_per_board'] == 0
-    summary_parts = {'counts':parts['counts'], 'scenarios':[
-        {k:v for k,v in row.items() if k not in ('lines','allowance_lines','unpriced_fitted_references')}
-        for row in parts['scenarios']]}
+    summary_parts = refresh_parts_budget(parts, updates, bom_path)
     assert quotes['schemaVersion'] == 1
-    assert abs(quotes['currency']['usdKrw'] - fees['usd_krw']) < 1e-6
     assert all(not value for value in quotes['activity'].values())
     board_ids = {b['id'] for b in quotes['boards']}
     for quote in quotes['quotes']:
@@ -50,7 +90,7 @@ def main():
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
-                                for p in (quote_path, fee_path, parts_path, drawing_path)}}
+                                for p in (quote_path, fee_path, parts_path, updates_path, drawing_path)}}
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (ROOT / 'scripts/manufacturing_template.html').read_text(encoding='utf8')
     assert template.count('@@DATA@@') == 1

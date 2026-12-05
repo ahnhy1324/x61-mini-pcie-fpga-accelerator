@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
-  "observedDate": "2026-09-06",
+  "observedDate": "2026-12-05",
   "status": "PROVISIONAL_OPTIONS_ONLY_NOT_RELEASE_OR_ORDER",
   "currency": {
     "base": "USD",
     "display": "KRW",
-    "usdKrw": 1350.3527792118398,
-    "fxDate": "2026-09-04",
-    "eurUsd": 1.1622,
-    "eurKrw": 1569.38,
-    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "usdKrw": 1319.850013887603,
+    "fxDate": "2026-12-04",
+    "eurUsd": 1.0801,
+    "eurKrw": 1425.57,
+    "source": "https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261204/?com.dotmarketing.htmlpage.language=1",
     "note": "ECB 교차 기준환율. 결제·세관 과세환율과 다름."
   },
   "activity": {
@@ -30,9 +30,9 @@
       "thicknessMm": 1,
       "preferredVendor": "PCBWay",
       "selectionBasis": "반복 탈착용 경질 금도금과 모따기 지원을 기준으로 우선 검토.",
-      "designStatus": "현재8층/.15mm 카드 · 별도 제조 견적 미확보 · 이전6층 견적은 이력",
+      "designStatus": "8층 / 0.15 mm · PCBWay 공개 계산 확인 · 제조 CAM 회신 대기",
       "minDrillMm": 0.15,
-      "currentQuoteAvailable": false
+      "currentQuoteAvailable": true
     },
     {
       "id": "bench",
@@ -45,18 +45,18 @@
       "thicknessMm": 1.6,
       "preferredVendor": "JLCPCB",
       "selectionBasis": "현재 배선의 JLC04161H-3313 적층을 유지하며 비교.",
-      "designStatus": "배선/DRC/parity 검사 완료 · 제조사 CAM 승인 전"
+      "designStatus": "배선 검사 완료 · JLCPCB 가격은 2026-09-05 관측"
     }
   ],
   "quotes": [
     {
-      "id": "pcbway-card-eight-unquoted",
+      "id": "pcbway-card-eight",
       "board": "card",
       "vendor": "PCBWay",
-      "state": "not_quoted",
+      "state": "observed",
       "appliesToCurrentDesign": true,
-      "sourceKind": "none",
-      "sourceUrl": "https://www.pcbway.com/orderonline.aspx",
+      "sourceKind": "live_ui",
+      "sourceUrl": "https://www.pcbway.com/HighQualityOrderOnline.aspx",
       "evidenceFiles": [],
       "options": {
         "sizeMm": [
@@ -66,13 +66,161 @@
         "layers": 8,
         "minDrillMm": 0.15,
         "thicknessMm": 1,
-        "customStackup": true
+        "customStackup": true,
+        "minTrackSpacingMil": [
+          3,
+          3
+        ],
+        "material": "Tg150 FR-4 / S1000-H UI",
+        "mask": "Green",
+        "silk": "White",
+        "outerCopperOz": 1,
+        "innerCopperOz": 1,
+        "edgeFinish": "Selective hard Au 30 µin over Ni 120 µin",
+        "surfaceFinish": "ENIG 2 µin",
+        "bevelUi": "45°",
+        "controlledImpedance": true,
+        "viaInPad": true,
+        "allViasResinFilledCapped": false
       },
       "limitations": [
-        "현재8층/최소드릴.15mm의 별도 견적 없음.6층 가격에 임의 배율을 곱하지 않음.",
-        "Windows 견적 UI의 URL 확인이 불명확하여 중단; 이 행은 가격 관측이나 CAM 승인 아님."
+        "접점 공차와 167개 VIP의 실제 가공 범위는 제조사 CAM에서 확인합니다.",
+        "PCBWay 공개 화면의 잠정 가격입니다. 맞춤 단면 도면, Gerber 및 실제 VIP 좌표를 검토한 금액은 달라질 수 있습니다.",
+        "기판과 한국 DHL 운임만 표시합니다. 부품·실장·세금은 별도입니다."
       ],
-      "quantities": []
+      "quantities": [
+        {
+          "quantity": 5,
+          "pcbUsd": 946.58,
+          "productionDays": "11–12일",
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "DHL",
+              "country": "South Korea",
+              "usd": 22.0,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "optionsVerified": {
+            "formFields": {
+              "hidLayers": "8",
+              "radBoardThickness": "1.0",
+              "radLineWeight": "3/3mil",
+              "radVias": "0.15",
+              "radGoldfingers": "Yes",
+              "hidChamferedborder": "Yes (45°)",
+              "radPlatingType": "Immersion gold+Selective Hard gold",
+              "radGoldHoldSelective": "2",
+              "radAuGoldHoldSelective": "30",
+              "radNiGoldHoldSelective": "120",
+              "radCopperThickness": "1 oz Cu",
+              "radInsideThickness": "1",
+              "FR4Type": "Tg150 FR-4",
+              "quantity": "5"
+            },
+            "enabled": [
+              "Custom stackup",
+              "Impedance control",
+              "Via in pad",
+              "Microsection Inspection Report",
+              "Impedance Test Report"
+            ],
+            "selectAllVias": false,
+            "finishedUnits": "Single PCB",
+            "shippingCountryCode": "KR",
+            "selectiveHardGoldScope": "Both faces, only the 52 Mini PCI Express card-edge fingers. ENIG on other pads."
+          }
+        },
+        {
+          "quantity": 10,
+          "pcbUsd": 954.25,
+          "productionDays": "11–12일",
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "DHL",
+              "country": "South Korea",
+              "usd": 22.0,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "optionsVerified": {
+            "formFields": {
+              "hidLayers": "8",
+              "radBoardThickness": "1.0",
+              "radLineWeight": "3/3mil",
+              "radVias": "0.15",
+              "radGoldfingers": "Yes",
+              "hidChamferedborder": "Yes (45°)",
+              "radPlatingType": "Immersion gold+Selective Hard gold",
+              "radGoldHoldSelective": "2",
+              "radAuGoldHoldSelective": "30",
+              "radNiGoldHoldSelective": "120",
+              "radCopperThickness": "1 oz Cu",
+              "radInsideThickness": "1",
+              "FR4Type": "Tg150 FR-4",
+              "quantity": "10"
+            },
+            "enabled": [
+              "Custom stackup",
+              "Impedance control",
+              "Via in pad",
+              "Microsection Inspection Report",
+              "Impedance Test Report"
+            ],
+            "selectAllVias": false,
+            "finishedUnits": "Single PCB",
+            "shippingCountryCode": "KR",
+            "selectiveHardGoldScope": "Both faces, only the 52 Mini PCI Express card-edge fingers. ENIG on other pads."
+          }
+        },
+        {
+          "quantity": 20,
+          "pcbUsd": 969.58,
+          "productionDays": "11–12일",
+          "shippingStatus": "observed",
+          "shipments": [
+            {
+              "carrier": "DHL",
+              "country": "South Korea",
+              "usd": 22.0,
+              "transitBusinessDays": "3–5"
+            }
+          ],
+          "optionsVerified": {
+            "formFields": {
+              "hidLayers": "8",
+              "radBoardThickness": "1.0",
+              "radLineWeight": "3/3mil",
+              "radVias": "0.15",
+              "radGoldfingers": "Yes",
+              "hidChamferedborder": "Yes (45°)",
+              "radPlatingType": "Immersion gold+Selective Hard gold",
+              "radGoldHoldSelective": "2",
+              "radAuGoldHoldSelective": "30",
+              "radNiGoldHoldSelective": "120",
+              "radCopperThickness": "1 oz Cu",
+              "radInsideThickness": "1",
+              "FR4Type": "Tg150 FR-4",
+              "quantity": "20"
+            },
+            "enabled": [
+              "Custom stackup",
+              "Impedance control",
+              "Via in pad",
+              "Microsection Inspection Report",
+              "Impedance Test Report"
+            ],
+            "selectAllVias": false,
+            "finishedUnits": "Single PCB",
+            "shippingCountryCode": "KR",
+            "selectiveHardGoldScope": "Both faces, only the 52 Mini PCI Express card-edge fingers. ENIG on other pads."
+          }
+        }
+      ],
+      "observedDate": "2026-12-05",
+      "sourceBoardSha256": "feece28d67ff3d613da0171438c6389452e3dd8ec3b0c0957c387c592a715ffd"
     },
     {
       "id": "pcbway-card",
@@ -317,7 +465,8 @@
             "confirmProductionFile": 1.04
           }
         }
-      ]
+      ],
+      "observedDate": "2026-09-05"
     },
     {
       "id": "jlc-card",
@@ -600,5 +749,16 @@
       }
     }
   ],
-  "componentCostData": "card-component-cost-20260906.json"
+  "componentCostData": "card-component-cost-20260906.json",
+  "priorObservationDate": "2026-09-06",
+  "historicalCurrency": {
+    "base": "USD",
+    "display": "KRW",
+    "usdKrw": 1350.3527792118398,
+    "fxDate": "2026-09-04",
+    "eurUsd": 1.1622,
+    "eurKrw": 1569.38,
+    "source": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+    "note": "ECB 교차 기준환율. 결제·세관 과세환율과 다름."
+  }
 }
