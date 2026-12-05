@@ -6,7 +6,7 @@ U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 
 
 ## 회로와 문턱
 
-U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC를 GND에 연결했다. RDIS와 MR_N은 VIN_PROTECTED에 연결한다. R118의 100 kΩ 풀업과 후단 FPGA 시퀀스 연결은 승계했다. C149는 220 nF X7R, C144는 470 pF C0G ±1%다. U20 채널 2에 2.704 V 보호 입력과 기존 12 nF 지연(C147)을 연결하고, 채널 3에 2.420 V SERDES AUX와 1 nF 지연(C146)을 연결했다. IO와 AUX의 기존 문턱은 1.744 V와 2.420 V다. [ADI 핀 기능](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=9) · [TI TPS386000](https://www.ti.com/lit/ds/symlink/tps386000.pdf)
+U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC를 GND에 연결했다. RDIS와 MR_N은 VIN_PROTECTED에 연결한다. R118의 100 kΩ 풀업과 후단 FPGA 시퀀스 연결은 승계했다. C149는 220 nF X7R, C144는 470 pF C0G ±1%다. U20 채널 2는 2.704 V 보호 입력을, 채널 3은 2.420 V SERDES AUX를 감시한다. IO와 AUX 문턱은 1.744 V와 2.420 V다. [ADI 핀 기능](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=9) · [TI TPS386000](https://www.ti.com/lit/ds/symlink/tps386000.pdf)
 
 | 감시 | Kelvin | U43 핀 | 상단 / 하단 | 하강 문턱 명목 | 계산 최저–최고 | 열간 DC 포함 조건부 복귀 여유 |
 |---|---|---:|---:|---:|---:|---:|
@@ -34,14 +34,20 @@ TX 직렬 분압기만 118 Ω에서 116 Ω으로 낮추면 같은 모델에서 �
 
 C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.60 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 
+### U20 보호 입력 지연
+
+C147(5.6 nF)과 C166(6.8 nF)을 U20.4와 접지 사이에 병렬로 연결했다. 두 부품은 0402 C0G ±2%이며 합계 명목 값은 12.4 nF다. C140·C143·C146은 1 nF C0G ±5%를 유지하고 0201을 사용했다. U20 주변에 네 타이밍 채널과 기존 접지 비아가 모인다. 참조번호는 KiCad의 B.Fab을 켜거나 실장 좌표에서 확인할 수 있다. [5.6 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H562GE01D/16033494) · [6.8 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H682GE01D/16033407) · [1 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1H102JE01D/16033845)
+
+`C × VTH / ICT`에 TI의 CT2 한계와 ±2% 부품 공차 및 60 K 온도 변화를 적용하면 보호 입력의 지연은 **39.214–70.037 ms**다. TMP302 준비 시간의 35 ms 설계 기준보다 하한이 4.214 ms 길다. 직렬 순서를 보수적으로 합산하면 U20의 나머지 세 CT 상한 17.443 ms와 U8 상한 1.750 ms까지 **89.230 ms**, 독립 U43 지연의 추정 상한 7.600 ms를 더하면 **96.830 ms**다. 이 합계는 레일 상승과 FPGA 구성 및 링크 진입 시간을 포함하지 않는다. 100 ms 목표의 실물 확인이 필요하다. [TI TPS386000 CT 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [열 차단과 기동 시간 근거](power-startup-timing.md)
+
 ## 배치와 제조 출력
 
 8층 검토 PCB에 3 × 3 mm U43을 배치했다. 주변 랜드는 ADI UD 도면의 0.70 × 0.25 mm, 0.50 mm 피치이고 중앙 랜드는 1.45 × 1.45 mm다. 3D 검토에는 같은 몸체 외형의 KiCad 모델을 사용했다. 그 모델의 중앙 패드 치수는 1.70 mm이며 솔더 랜드는 PCB 도면 치수를 따른다. U43 전원과 설정 핀, U20 입력 리셋 연결 일부에는 0.125/0.150 mm 수동 배선을 넣었다. [ADI UD 도면](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=18)
 
 U43의 중앙 패드와 GND·DVCC 핀을 기존 접지 비아에 연결했다. C144와 RX 분압기, TX 감시 입력과 하단 분압기를 0.125 mm로 연결했다. TX 감시선은 In2.Cu를 거치며 0.35 mm 랜드와 0.15 mm 드릴 관통 비아 두 개를 사용한다. 기존 감시기 배선에서 막다른 비아 세 개와 연결된 선분을 제거했다.
 
-출발판과 비교해 추가 선분 66개 중 54개는 0.125 mm, 12개는 0.150 mm다. 선폭이 넓은 12개는 U43 국부 전원·접지 경로다. 시작점·끝점·층·선폭 또는 드릴 치수를 대조했을 때 PCIe 데이터·REFCLK·USB 데이터 배선과 비아 160개 항목이 출발판과 일치한다. 영역을 다시 채운 뒤 인접 접지면을 사용하는 6개 넷·층 조합에서 접지 중심선 공백 증가가 0 mm였다. KiCad 적층의 마스크 포함 명목 두께는 1.018799 mm이며 실제 접점의 도금 후 두께 공차는 [별도 제조 도면](card-eight-layer-stack.md)에서 관리한다.
+U20 타이밍과 접지에 새로 그린 19개 선분은 모두 0.125 mm다. 출발판과 비교해 추가 선분 83개 중 71개는 0.125 mm, 12개는 0.150 mm다. 선폭이 넓은 12개는 U43 국부 전원·접지 경로다. 시작점·끝점·층·선폭·드릴을 대조했을 때 PCIe 데이터·REFCLK·USB 데이터 배선과 비아 160개 항목이 출발판과 일치한다. 영역을 다시 채운 뒤 인접 접지면을 사용하는 6개 USB 넷·층 조합에서 접지 중심선 공백 증가가 0 mm였다. KiCad 적층의 마스크 포함 명목 두께는 1.018799 mm이며 실제 접점의 도금 후 두께 공차는 [별도 제조 도면](card-eight-layer-stack.md)에서 관리한다.
 
-KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 10건**이다. CORE/SERDES 감시선 각 세 곳, TX 상단 분압기 한 곳, U20의 보호 입력 및 SERDES AUX 감시선 각 한 곳, C147 타이밍 연결 한 곳이 포함된다. 새 회로에 대한 제조 출도는 이 배선과 전압 검증을 완료한 뒤 진행할 수 있다.
+KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 9건**이다. CORE/SERDES 감시선 각 세 곳, TX 상단 분압기 한 곳, U20의 보호 입력과 SERDES AUX 감시선 각 한 곳이다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
 
-Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 651개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 303행과 실장 좌표 273행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)
+Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 651개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 304행과 실장 좌표 274행에서 감시 회로 관련 20개 참조번호의 값이 일치한다. [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)

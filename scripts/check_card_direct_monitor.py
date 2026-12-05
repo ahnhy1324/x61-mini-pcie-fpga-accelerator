@@ -40,6 +40,23 @@ def threshold(trim, sign):
     return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
 
 
+def startup_timing():
+    # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
+    temperature_fraction = 60 * 30e-6
+    input_nominal_nF = 5.6 + 6.8
+    input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
+    input_max_ms = input_nominal_nF * (1 + .02 + temperature_fraction) * 1.299 / .235
+    other_u20_max_ms = 3 * (1 + .05 + temperature_fraction) * 1.299 / .235
+    u8_max_ms = 1.750
+    u43_estimate_max_ms = 24 * 470 / 1500
+    return {'u20_protected_input_C_nF': input_nominal_nF, 'u20_input_model_min_ms': input_min_ms,
+            'u20_input_model_max_ms': input_max_ms, 'tmp302_typical_startup_ms': 35,
+            'u20_other_three_ct_model_sum_max_ms': other_u20_max_ms, 'u8_max_ms': u8_max_ms,
+            'u43_estimated_max_ms': u43_estimate_max_ms,
+            'serial_subtotal_without_u43_ms': input_max_ms + other_u20_max_ms + u8_max_ms,
+            'serial_subtotal_with_u43_estimate_ms': input_max_ms + other_u20_max_ms + u8_max_ms + u43_estimate_max_ms}
+
+
 def validate(candidate, original):
     nets, parts = read_netlist(candidate)
     old, _ = read_netlist(original)
@@ -53,7 +70,9 @@ def validate(candidate, original):
     assert {('U43', str(pin)) for pin in (3, 6, 17)} <= nets['GND']
     assert nets['CT_CORE_GROUP'] == {('U43', '7'), ('C144', '1')}
     assert nets['CT_SERDES_AUX_MONITOR'] == {('U20', '3'), ('C146', '1')}
-    assert nets['CT_VIN_MONITOR'] == {('U20', '4'), ('C147', '1')}
+    assert nets['CT_VIN_MONITOR'] == {('U20', '4'), ('C147', '1'), ('C166', '1')}
+    assert {('C147', '2'), ('C166', '2')} <= nets['GND']
+    assert parts['C147'][2] == 'GRM1555C1H562GE01D' and parts['C166'][2] == 'GRM1555C1H682GE01D'
     assert ('U20', '8') in nets['SENSE_SERDES_2V5'] and ('U20', '9') in nets['SENSE_VIN_PROTECTED']
     for rail, upper, trim, lower, pin, resistance in CHANNELS:
         assert nets['KELVIN_' + rail] == old['KELVIN_' + rail]
@@ -101,6 +120,7 @@ def main():
         'connectivity': nets, 'thresholds': budgets,
         'reset_timer': {'C_pF': 470, 'nominal_ms': 5.64, 'scaled_estimate_upper_ms': 7.60,
                         'datasheet_max_test_capacitance_pF': 1500},
+        'startup_timing': startup_timing(),
         'transient_margin_model': {'basis': 'Prior positive copper and filter model at the Kelvin pickup',
                                    'additional_provisional_allowance_mV': 1.0},
         'sha256': {item.name: digest(item) for item in (path/'net.xml', path/'erc.json',

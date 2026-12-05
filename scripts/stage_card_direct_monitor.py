@@ -22,6 +22,15 @@ SUSUMU = 'https://www.susumu.co.jp/common/pdf/n_catalog_partition23_en.pdf'
 MPN = 'LTC2962HUD#PBF'
 LAND = 'ADI_UD16_QFN-16-1EP_3x3_P0p5'
 STOCK_LAND = 'QFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm'
+CAP_0201 = 'Capacitor_SMD:C_0201_0603Metric'
+CAP_0402 = 'x61:C_0402_1005Metric_Timer'
+TIMERS = {
+    'C140': (108.40, 97.83, CAP_0201),
+    'C143': (108.55, 94.10, CAP_0201),
+    'C146': (108.55, 95.10, CAP_0201),
+    'C147': (108.70, 96.06, CAP_0402),
+    'C166': (108.70, 97.00, CAP_0402),
+}
 DIVIDERS = {
     'power_sense_main': [
         ('CORE_1V1', 304.8, 53.34, 'R102', 'R103', 'R162', 124),
@@ -154,6 +163,33 @@ def add_supervisor(source, sheet_path):
     return source, parts
 
 
+def timer_fields(ref):
+    specification = {
+        'C147': ('5.6n 50V C0G 2%', 'GRM1555C1H562GE01D', '16033494', '0.65'),
+        'C166': ('6.8n 50V C0G 2%', 'GRM1555C1H682GE01D', '16033407', '0.65'),
+    }
+    value, mpn, order_id, height = specification.get(ref, ('1n 50V C0G 5%', 'GRM0335C1H102JE01D', '16033845', '0.33'))
+    return {'Value': value, 'Footprint': TIMERS[ref][2], 'Manufacturer': 'Murata', 'MPN': mpn,
+            'Datasheet': f'https://www.digikey.com/en/products/detail/murata-electronics/{mpn}/{order_id}',
+            'HeightMax': height}
+
+
+def parallel_timer(sheet_path):
+    x, y = 355.60, 228.60
+    fields = timer_fields('C166')
+    value = fields.pop('Value')
+    footprint = fields.pop('Footprint')
+    parts = [symbol('C166', 'Device:C', value, footprint, x, y,
+                    ('364.49 227.33 0', '368.30 229.87 0'), fields, (1, 2), sheet_path)]
+    for pin, net, pad_y, label_y in ((1, 'CT_VIN_MONITOR', 224.79, 219.71), (2, 'GND', 232.41, 237.49)):
+        key = f'C166-{pin}'
+        parts += [wire(x, pad_y, x, label_y, key+'-vertical'), wire(x, label_y, x-5.08, label_y, key+'-horizontal'),
+                  f'(global_label "{net}" (shape passive) (at {x-5.08:g} {label_y:g} 180) '
+                  f'(effects (font (size .85 .85)) (justify right)) (uuid "{uid(key+"-label")}"))']
+    parts.append(note('C147 + C166: 12.4 nF for protected-input startup delay.', 306.07, 247.65, 'vin-ct-note'))
+    return parts
+
+
 def edit_sheets(output):
     for sheet, dividers in DIVIDERS.items():
         path = output / f'{sheet}.kicad_sch'
@@ -162,6 +198,7 @@ def edit_sheets(output):
         elements = []
         fields = {}
         if sheet == 'power_sense_main':
+            fields.update({ref: timer_fields(ref) for ref in ('C140', 'C143')})
             source = strip_cell(source, (139.6, 219.6, 144.9, 237.6), 7)
             source = strip_cell(source, (228.5, 219.6, 233.8, 237.6), 7)
             label_changes = [('CT_U20_2', 'CT_VIN_MONITOR', 104.14, 55.88),
@@ -186,6 +223,8 @@ def edit_sheets(output):
                               'Datasheet': 'https://www.digikey.com/en/products/detail/murata-electronics/GRT155R71C224KE01D/16707433',
                               'HeightMax': '0.55'}
             source, elements = add_supervisor(source, sheet_path)
+            fields.update({ref: timer_fields(ref) for ref in ('C146', 'C147')})
+            elements.extend(parallel_timer(sheet_path))
             source = re.sub(r'\(text "SENSE4H and WDI grounded[^"]+"', '(text "C149 bypasses U43 VCC. C144 sets U43 reset release delay."', source)
         source = source.replace('0.400 V comparator reference. Nominal undervoltage thresholds shown at each Kelvin divider.',
                                 'U20: 0.400 V. U43: independent 0.500 V. Nominal falling thresholds shown at Kelvin dividers.')
@@ -218,11 +257,16 @@ def add_library(output, footprints):
     mark = '(fp_circle (center -2.02 -0.60) (end -1.92 -0.60) (stroke (width 0.10) (type solid)) (fill solid) (layer "F.SilkS"))'
     source = source.rstrip()[:-1] + mark + '\n)\n'
     (output / 'x61.pretty' / (LAND + '.kicad_mod')).write_text(source, encoding='utf-8', newline='\n')
+    name = CAP_0402.split(':')[1]
+    timer = (footprints/'Capacitor_SMD.pretty'/'C_0402_1005Metric.kicad_mod').read_text(encoding='utf-8')
+    timer = timer.replace('"C_0402_1005Metric"', f'"{name}"', 1)
+    timer = timer.replace('(layer "F.SilkS")', '(layer "F.Fab")')
+    (output/'x61.pretty'/f'{name}.kicad_mod').write_text(timer, encoding='utf-8', newline='\n')
 
 
 REMOVED = {'U21', 'C141', 'C142', 'C145'}
 PLACEMENT = {
-    'U43': (123.4, 97.6, 0), 'C146': (108.7, 95.2, 0),
+    'U43': (123.4, 97.6, 0),
     'R162': (101.45, 96.6, 0), 'R163': (104.55, 95.1, 0),
     'R164': (120.7, 98.85, 90), 'R165': (126.05, 97.2, 90),
 }
@@ -299,7 +343,6 @@ def connect_local(board):
     draw(board, 'AUX_GROUP_OK', pcb.B_Cu, .125, (104.5, 93.85), (105., 93.85))
     draw(board, 'CORE_GROUP_OK', pcb.B_Cu, .125, (121.4, 95.2), (121.98, 95.2), (122.65, 95.87), (122.65, 96.2))
     draw(board, 'INPUT_OK', pcb.In4_Cu, .125, (103.16, 93.67), (103.79, 93.67), (103.97, 93.85), (104., 93.85))
-    draw(board, 'CT_SERDES_AUX_MONITOR', pcb.B_Cu, .125, (106.9, 95.75), (107.67, 95.75), (108.22, 95.2))
     draw(board, 'CT_CORE_GROUP', pcb.B_Cu, .125, (123.65, 96.2), (123.65, 95.96), (124.07, 95.54),
          (124.53, 95.54), (125.53, 96.54), (125.53, 97.98), (126.2, 98.65), (126.72, 98.65))
     draw(board, 'Net-(R108-Pad2)', pcb.B_Cu, .125, (120.7, 99.36), (121.32, 99.98),
@@ -356,6 +399,55 @@ def remove_unused_branches(board):
             board.Delete(track)
 
 
+def connect_timers(board):
+    dc_via = (110.2, 94.399999)
+    traces = (
+        ('CT_U20_4', ((106.9, 95.25), (107.27, 95.25), (108.23, 94.29), (108.23, 94.10))),
+        ('CT_SERDES_AUX_MONITOR', ((106.9, 95.75), (107.58, 95.75), (108.23, 95.10))),
+        ('CT_VIN_MONITOR', ((106.9, 96.25), (107.35, 96.25), (107.54, 96.06), (108.22, 96.06), (108.22, 97.00))),
+        ('CT_U20_1', ((106.9, 96.75), (107.98, 97.83), (108.08, 97.83))),
+        ('GND', ((108.87, 94.10), (109.900001, 94.10), dc_via)),
+        ('GND', ((108.87, 94.10), (108.87, 95.10), (108.87, 95.75), (109.18, 96.06), (109.18, 97.00))),
+        ('GND', ((108.72, 97.83), (109.18, 97.37), (109.18, 97.00))),
+    )
+    for net, points in traces:
+        draw(board, net, pcb.B_Cu, .125, *points)
+
+
+def remove_timer_branches(board):
+    ground_endpoints = {(128.574999, 95.), (109.18, 95.20), (109.18, 94.10), (109.18, 97.40),
+                        (109.18, 97.54), (108.395, 97.99), (108.185, 98.20), (109.378867, 95.474114)}
+    timer_nets = {'CT_SERDES_AUX_MONITOR', 'CT_U20_4', 'CT_U20_1'}
+    for track in list(board.GetTracks()):
+        if track.GetLayer() != pcb.B_Cu or isinstance(track, pcb.PCB_VIA):
+            continue
+        net = track.GetNetname()
+        if net in timer_nets or net == 'GND' and {coords(track.GetStart()), coords(track.GetEnd())} & ground_endpoints:
+            board.Delete(track)
+
+
+def reset_timer_footprints(board, output, footprints, parts):
+    for ref, (x, y, part_id) in TIMERS.items():
+        current = board.FindFootprintByReference(ref)
+        if current:
+            board.Delete(current)
+        lib, name = part_id.split(':')
+        folder = output/'x61.pretty' if lib == 'x61' else footprints/(lib+'.pretty')
+        component = pcb.FootprintLoad(str(folder), name)
+        assert component is not None, part_id
+        component.SetFPID(pcb.LIB_ID(lib, name))
+        part = parts[ref]
+        sheet = part.find('sheetpath').get('tstamps').strip('/').split('/')[-1]
+        component.SetPath(pcb.KIID_PATH('/'+sheet+'/'+part.findtext('tstamps').split()[0]))
+        board.Add(component)
+        component.Flip(component.GetPosition(), False)
+        component.SetPosition(mm((x, y)))
+        component.SetOrientationDegrees(0)
+        component.SetReference(ref)
+        component.Reference().SetVisible(False)
+        component.Value().SetVisible(False)
+
+
 def stage_layout(output, footprints, netlist):
     file = output / 'x61_accel.kicad_pcb'
     board = pcb.LoadBoard(str(file))
@@ -401,8 +493,9 @@ def stage_layout(output, footprints, netlist):
         for node in element.findall('node'):
             assigned[node.get('ref'), node.get('pin')] = net
 
-    for part in root.findall('./components/comp'):
-        ref = part.get('ref')
+    parts = {part.get('ref'): part for part in root.findall('./components/comp')}
+    reset_timer_footprints(board, output, footprints, parts)
+    for ref, part in parts.items():
         component = board.FindFootprintByReference(ref)
         lib, name = part.findtext('footprint').split(':')
         if component is None:
@@ -424,7 +517,7 @@ def stage_layout(output, footprints, netlist):
             x, y, angle = PLACEMENT[ref]
             component.SetPosition(mm((x, y)))
             component.SetOrientationDegrees(angle)
-        if ref in PLACEMENT or ref in {'R9', 'C144', 'C149'} or any(ref in row[3:5] for rows in DIVIDERS.values() for row in rows):
+        if ref in PLACEMENT or ref in TIMERS or ref in {'R9', 'C144', 'C149'} or any(ref in row[3:5] for rows in DIVIDERS.values() for row in rows):
             component.SetValue(part.findtext('value'))
             for field in part.findall('./fields/field'):
                 if field.get('name') in ('MPN', 'Manufacturer', 'Datasheet', 'HeightMax') and field.text:
@@ -442,6 +535,8 @@ def stage_layout(output, footprints, netlist):
                 item.SetLayer(pcb.F_Fab)
     connect_local(board)
     remove_unused_branches(board)
+    remove_timer_branches(board)
+    connect_timers(board)
     assert board.GetCopperLayerCount() == 8
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
