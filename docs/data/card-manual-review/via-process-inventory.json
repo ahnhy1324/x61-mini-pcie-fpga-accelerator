@@ -1,16 +1,16 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+  "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
   "method": "Actual drilled hole-to-SMT outer land intersections, and mask/paste membership.",
   "counts": {
     "via_sizes": {
       "0.35/0.15": 130,
       "0.40/0.20": 515
     },
-    "smd_land_hole_overlap": 197,
-    "unique_vias": 167,
-    "unique_0p15_vias": 41,
-    "paste_land_overlaps": 176,
+    "smd_land_hole_overlap": 196,
+    "unique_vias": 166,
+    "unique_0p15_vias": 40,
+    "paste_land_overlaps": 175,
     "different_net_overlap": 0,
     "total_vias": 645
   },
@@ -910,23 +910,6 @@
         71.2
       ],
       "via_uuid": "1925550c-873f-4af4-9a97-7ce597be0114",
-      "drill_mm": 0.15,
-      "pad_mm": 0.35,
-      "drill_land_overlap_mm2": 0.0176697,
-      "mask_on_layer": true,
-      "paste_on_layer": true
-    },
-    {
-      "layer": "B.Cu",
-      "ref": "R22",
-      "pin": "2",
-      "net": "DONE",
-      "pad_net": "DONE",
-      "xy_mm": [
-        101.4,
-        116.11
-      ],
-      "via_uuid": "06d824af-dcc3-45df-b2d6-fe67d359cca8",
       "drill_mm": 0.15,
       "pad_mm": 0.35,
       "drill_land_overlap_mm2": 0.0176697,
@@ -3365,7 +3348,7 @@
       "paste_on_layer": true
     }
   ],
-  "geometry_verified_against_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+  "geometry_verified_against_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
   "removed_pad_overlap_proof": "docs/data/card-manual-review/unused-drills-20261205.json",
   "removed_overlap_vias": [
     "90f4d1c9-2c5d-41ad-a79c-8f2e9e26cbce",
@@ -3373,5 +3356,5 @@
     "bcad21ab-30a2-4bc2-b769-62a909d92e81",
     "ec9a0d37-ac20-4173-b8b7-af11082a1343"
   ],
-  "previous_source_sha256": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8"
+  "previous_source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88"
 }

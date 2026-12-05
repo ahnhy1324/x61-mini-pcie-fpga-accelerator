@@ -1,12 +1,12 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+  "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
   "p0": {
-    "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+    "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
     "policy": "unmirrored common absolute X, Y in KiCad coordinates; Gerber Y inverted",
     "layers": {
       "F_Cu": {
-        "sha256": "0075713373c9824701639bb7389120962a4a8cf869c93a0a8cda0bc28f91744a",
+        "sha256": "1e0689a0e111b366a025dcc7f2c5229ee34dd6e40917da3204bdfba63709dc03",
         "objects": 2392,
         "coord_format": [
           4,
@@ -14,7 +14,7 @@
         ]
       },
       "F_Mask": {
-        "sha256": "84198e73ee4a964184d9ce59bed59a0acb88f9fe172532fd640c1c5b592188b0",
+        "sha256": "1c883d7d42221330c8b8d074ffb69b9c1933b9b99260cbdf74d0e773baef374c",
         "objects": 629,
         "coord_format": [
           4,
@@ -22,7 +22,7 @@
         ]
       },
       "F_Silkscreen": {
-        "sha256": "6aee86b32d430578d40fa9999f22d4a36db54d56aa6921b973a23674efadcb10",
+        "sha256": "e38c9a7cc728b63ca4b99a8ea3670816f8c683d86dda5ee42cdb918cba4ed1c2",
         "objects": 1612,
         "coord_format": [
           4,
@@ -30,7 +30,7 @@
         ]
       },
       "Edge_Cuts": {
-        "sha256": "d28503fede948fc8d4b5836b6fbdecd94d24132dd8a061ba13cc5709a4d5bccd",
+        "sha256": "016aa0dc3b767d2710e5cd859fec94623189d1b8ad5ad07d2a7840644629674b",
         "objects": 20,
         "coord_format": [
           4,
@@ -3919,13 +3919,13 @@
       "unchanged_zone_polygons": true
     },
     "static_rails": {
-      "pcb_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "pcb_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
       "model_shas": {
         "GND": "3103401e6cd03f8192e93dfc25a2d44faeb2e8511fe2d712d38190f8f657ee29",
         "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
         "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
         "CORE_1V1": "9848cbc25b2b573e478284312cf681db03671f0947f3216e5914f6c7346c7160",
-        "IO_1V8": "6cded6ad674213716104b4d80ac5dd5ec34315540df15d440871232a427bf188",
+        "IO_1V8": "e52cfa52d8f630534acfdaecadf706ff5e06e75a6d8fab98d1e50b5d7324da45",
         "SERDES_1V1": "4ee66a97fc5a55301cab5b90d56593986ca4746ce97dfedfa8b21692941c8428"
       },
       "model_boards": {
@@ -3933,7 +3933,7 @@
         "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
         "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
         "CORE_1V1": "037632ddc980822cfa105953347a14d6406a25844e23cf08c6470bd4798bf5a8",
-        "IO_1V8": "feece28d67ff3d613da0171438c6389452e3dd8ec3b0c0957c387c592a715ffd",
+        "IO_1V8": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
         "SERDES_1V1": "557177e0df072bd90d6f904722887f722d2753068e4018f0fb67a1544a4531f1"
       },
       "corners": {
@@ -3949,10 +3949,10 @@
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5361799354756425,
-                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "worst_load_release_margin_mV": 3.596585918168179,
+                "minimum_slow_falling_margin_mV": 4.640854787524549,
                 "high_voltage_margin_mV": 3.5667321421075022,
-                "local_supply_drop_mV": 6.137474029954946,
+                "local_supply_drop_mV": 6.07706804726241,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
@@ -4015,10 +4015,10 @@
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5361799354756425,
-                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "worst_load_release_margin_mV": 3.596585918168179,
+                "minimum_slow_falling_margin_mV": 4.640854787524549,
                 "high_voltage_margin_mV": 3.5667321421075022,
-                "local_supply_drop_mV": 6.137474029954946,
+                "local_supply_drop_mV": 6.07706804726241,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
@@ -4081,10 +4081,10 @@
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5361799354756425,
-                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "worst_load_release_margin_mV": 3.596585918168179,
+                "minimum_slow_falling_margin_mV": 4.640854787524549,
                 "high_voltage_margin_mV": 3.5667321421075022,
-                "local_supply_drop_mV": 6.137474029954946,
+                "local_supply_drop_mV": 6.07706804726241,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
@@ -4147,10 +4147,10 @@
                 "bead_mV": 0.0
               },
               "IO_1V8": {
-                "worst_load_release_margin_mV": 3.5361799354756425,
-                "minimum_slow_falling_margin_mV": 4.609200023051776,
+                "worst_load_release_margin_mV": 3.596585918168179,
+                "minimum_slow_falling_margin_mV": 4.640854787524549,
                 "high_voltage_margin_mV": 3.5667321421075022,
-                "local_supply_drop_mV": 6.137474029954946,
+                "local_supply_drop_mV": 6.07706804726241,
                 "upstream_supply_drop_mV": 0.0,
                 "bead_mV": 0.0
               },
@@ -4216,7 +4216,7 @@
       "drc": {
         "$schema": "https://schemas.kicad.org/drc.v1.json",
         "coordinate_units": "mm",
-        "date": "2026-12-05T23:46:07+0900",
+        "date": "2026-12-05T23:56:43+0900",
         "kicad_version": "9.0.7",
         "schematic_parity": [],
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
@@ -4229,7 +4229,7 @@
       "power_sch_sha256": "27721690b1a31cae19d2d47422292da36652ff86554de8f323de2da5af3abb74"
     },
     "remaining_inner_supply_necks": {
-      "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
       "baseline": "Continuous smaller-width segments between two wider arms, excluding endpoints at same-net pad/via lands and branching endpoints. The hypothetical trial uses the narrower of the two adjoining widths along the original centerline.",
       "limits": "Analysis of saved copper and drills. Reserve is 0.010 mm over the geometrical clearance thresholds. Current, temperature and manufacturability require separate validation.",
       "whole_pcb_width_transition_counts": {
@@ -9839,7 +9839,7 @@
       ]
     },
     "input_geometry": {
-      "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
       "x61_model": {
         "active_source_pins": [
           "2",
@@ -10317,11 +10317,11 @@
       ],
       "limits": "Bounding geometry screen. Actual connector / standoff / screw head in X61 not measured.",
       "silk_only_source_sha256": "0b531aaa7237ac43e95521d3bcf592280c44bf8362ff54ffa5fd08da20594730",
-      "last_verified_placement_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "last_verified_placement_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
       "last_relocated_resistor": "R15 F(128.1,114.1), 6.3 mm class edge setback; R5/R3/R26 unchanged.",
       "full_mini_keepout": {
         "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-        "source_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+        "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
         "specification": "PCI Express Mini Card Electromechanical Specification Rev. 1.2, figure 2-7 p. 19",
         "specification_url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19",
         "assumptions": [
@@ -10382,12 +10382,6 @@
               "B.Cu",
               0.96305,
               4.585
-            ],
-            [
-              "R22",
-              "B.Cu",
-              0.69795,
-              4.395
             ]
           ],
           "left mounting keepout": [
@@ -10414,7 +10408,7 @@
           "R121": 3.455,
           "C150": 4.585,
           "R120": 5.455,
-          "R22": 4.395
+          "R22": 5.395
         },
         "mounting_copper_intersections": {
           "left mounting keepout": [
@@ -10534,12 +10528,81 @@
             ]
           ]
         }
+      },
+      "r22_relocation": {
+        "source_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
+        "previous_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+        "r22_xy_mm": [
+          101.4,
+          114.6
+        ],
+        "r22_orientation_deg": -90.0,
+        "old_setback_mm": 4.395,
+        "new_setback_mm": 5.395,
+        "added_tracks_mm": [
+          [
+            "5107a43e-bfe2-42d0-a7f9-ea57dd0b42a4",
+            [
+              "IO_1V8",
+              "B.Cu",
+              [
+                101.935673,
+                113.554327
+              ],
+              [
+                102.34211,
+                113.554327
+              ],
+              0.125
+            ]
+          ],
+          [
+            "dccacef2-b55c-4489-9785-33d298b7cc00",
+            [
+              "DONE",
+              "B.Cu",
+              [
+                101.4,
+                115.11
+              ],
+              [
+                101.4,
+                116.11
+              ],
+              0.125
+            ]
+          ],
+          [
+            "fc89c053-727a-4349-bb47-f75280b82f2d",
+            [
+              "IO_1V8",
+              "B.Cu",
+              [
+                101.4,
+                114.09
+              ],
+              [
+                101.935673,
+                113.554327
+              ],
+              0.125
+            ]
+          ]
+        ],
+        "same_all_drill_positions": true,
+        "same_saved_zones": true,
+        "removed_vip_overlap": [
+          "06d824af-dcc3-45df-b2d6-fe67d359cca8",
+          "B.Cu",
+          "R22",
+          "2"
+        ]
       }
     },
     "assembly": {
-      "source_pcb_sha256": "3c28fe1c0749b92c3119f30e9c0ced9bf1f7c2884f743faed8ae26c666fb2c88",
+      "source_pcb_sha256": "f8888136498c41aee423672c09bbc34240548968597f87bfc15ed2ad3db92c64",
       "bom_sha256": "d0646909785901392a2b1bfcba51e607c0ba3e2e08c7b4250b3344e0585008cd",
-      "cpl_sha256": "0a48ea597ec47093c5fc9a4c8b538efbcf58346180fa049f7847a9b88a08ee67",
+      "cpl_sha256": "f885ff247c43393d1beef205b11dfd36928bbc119abb3ad39aa43b23bc9ac416",
       "cpl": "review/fabrication/card-review-cpl.csv",
       "coordinate_system": "KiCad POS CSV mm, absolute X right and Y up on each unmirrored side. Machine origin, orientation and stencil are setup-dependent.",
       "smt": 269,
