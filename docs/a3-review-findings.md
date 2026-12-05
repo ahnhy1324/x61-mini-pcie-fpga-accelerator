@@ -30,6 +30,8 @@
 
 후속판 `VIN_PROTECTED`의 In5 구간을 일정한 0.50 mm로 다시 그렸다. 기존 0.35 mm 목을 없애고 인접 동박과 드릴 이격 0.140/0.240 mm를 유지했다. 85°C 저항 모델의 U2.6–C11.1 강하는 20.307 → 20.139 mV다. [In5 전원선 확대](../review/a3-direct-monitor/input-feed-width.png) · [좌표와 전원 계산](card-direct-monitor.md#in5-보호-입력-전원선)
 
+In3에서는 동일 전원 비아 양쪽의 0.30–1.00 mm 일곱 구간을 0.45 mm 네 구간으로 정리했다. 가장 가까운 접지 비아까지 동박 0.159 mm와 드릴 0.258 mm가 확보됐으며 85°C 입력 전압 계산값은 20.139 mV 강하다. 새 Gerber 15개와 Drill 두 개의 독립 비교에서 바뀐 형상은 In3 한 장에 있다. [In3 전원 비아 확대](../review/a3-direct-monitor/in3-input-feed.png) · [도형과 CAM 대조](data/card-direct-monitor.json)
+
 후속판의 RX 1.1 V 감지 입력에서 중복되던 0.480 mm 구간을 없애고, U43.14·R164.2·R109.1을 0.125 mm의 단일 분기로 연결했다. 독립 거버 검사에서 하면의 RX 감지선은 10→9개이며 모두 0.125 mm다. 두 드릴 파일의 홀·슬롯과 외곽·솔더마스크·실크 형상을 이전판과 대조했다. [분기 전후 확대](../review/a3-direct-monitor/rx-sense-junction.png) · [배선과 제조 출력 검사](data/card-direct-monitor.json)
 
 Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·15의 각 분압기를 연속 와이어와 접점으로 다시 그려, 켈빈 입력에서 아래쪽 GND와 SENSE 분기까지 따라갈 수 있게 했다. 422개 넷의 연결은 모두 일치한다. BOM에는 U1 주문 품번과 R15의 연결 목적을 명시하고, 최신 KiCad 실장 좌표 269개를 대조했다. 8층 PCB에서 Gerber 15개와 PTH/NPTH 드릴을 다시 생성했고, 이전에 검증한 출력과 형상 및 X2 속성을 모두 대조했다. [최신 검사 요약 및 해시](data/a3-review-recheck.json) · [5장 상세 PDF와 240 dpi 페이지](#p2)

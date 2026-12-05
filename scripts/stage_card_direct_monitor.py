@@ -377,6 +377,26 @@ def widen_input_feed(board):
          (107.73, 91.53), (107.73, 92.869999), existing[-1])
 
 
+def regularize_input_via_branches(board):
+    # Keep the two ends of the wide feed and its tap via. Give each approach
+    # a constant width through the local constriction at the adjacent GND via.
+    net = 'VIN_PROTECTED'
+    via = (106.9, 94.35)
+    west = ((105.72, 94.626), (105.956, 94.5708), (106.192, 94.5156), (106.428, 94.4604), via)
+    east = (via, (107.107143, 94.483929), (107.314286, 94.617857), (107.521428, 94.751786))
+    obsolete = {frozenset((a, z)) for path in (west, east) for a, z in zip(path, path[1:])}
+    for track in list(board.GetTracks()):
+        if track.Type() != pcb.PCB_TRACE_T or track.GetNetname() != net or track.GetLayer() != pcb.In3_Cu:
+            continue
+        endpoints = frozenset((coords(track.GetStart()), coords(track.GetEnd())))
+        if endpoints in obsolete:
+            board.Delete(track)
+            obsolete.remove(endpoints)
+    assert not obsolete
+    draw(board, net, pcb.In3_Cu, .45, west[0], (106.624, 94.626), via)
+    draw(board, net, pcb.In3_Cu, .45, via, (107.301786, 94.751786), east[-1])
+
+
 def connect_local(board):
     draw(board, 'MONITOR_PG_REF', pcb.B_Cu, .125, (124.15, 96.2), (124.15, 95.95),
          (124.30, 95.80), (124.40, 95.80), (125.10, 96.50), (125.10, 98.05), (124.80, 98.35))
@@ -580,6 +600,7 @@ def stage_layout(output, footprints, netlist):
     connect_timers(board)
     reroute_input_kelvin_pickup(board)
     widen_input_feed(board)
+    regularize_input_via_branches(board)
     assert board.GetCopperLayerCount() == 8
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
