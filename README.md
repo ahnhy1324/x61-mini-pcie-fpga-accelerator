@@ -8,6 +8,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **최신 가속카드는 [8층 검토 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)와 [KiCad 검토 프로젝트](hardware/x61_accel/x61_accel-manual-review.kicad_pro)입니다.** 트랙 5,789개와 비아 647개입니다. DRC 오류·경고, 미연결과 회로도 대조 오류는 각각 0건입니다. 슬롯 입력과 CORE 전원 경로를 보강하고 중복 선분을 제거했습니다. 감시 저항의 납땜 편차를 반영한 정적 모델에서 열간 비드 45 mΩ일 때 최소 복귀 여유는 +0.794 mV입니다. 필터 후보는 부하 인가 여유를 개선하지만 해제 시 1.155 V 상한에 대한 여유가 부족한 조건이 남습니다. 조립품의 열간 저항, 전원 과도응답과 제작사 적층 확인이 남아 있습니다. 같은 PCB의 거버·드릴·3D STEP·실크와 수정 전후를 통합 화면에서 확인할 수 있습니다. [현재 PCB 검사](docs/data/card-manual-review/status.json) · [전원 계산](docs/card-rail-drop-budget.md#a3-현행-8층-동박에서-재계산) · [현재 선폭 수정 전후](review/routing.html#a3-review) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [A3 항목별 수정·검증](docs/a3-review-findings.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 
+독립 1.1 V 감시 회로는 8층 후속 배치에서 검토 중입니다. [회로·문턱·검사 결과](docs/card-direct-monitor.md) · [CAM·3D·PDF 검토 화면](review/environment.html#a3-direct-monitor)
+
 기본 파일 `x61_accel.kicad_pcb`는 회로도 프로젝트와 짝을 이루는 이전 배치이며, 현재 배선의 편집 파일은 위 검토 경로에 있습니다. [6층 배선 이력](review/routing-six-layer-history.html)과 [입력 전원 분석 스냅샷](hardware/x61_accel/x61_accel-input-e887.kicad_pcb)을 보관합니다.
 
 ## 현재 구현

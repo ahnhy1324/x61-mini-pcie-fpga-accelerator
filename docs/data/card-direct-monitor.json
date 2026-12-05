@@ -1,0 +1,129 @@
+{
+  "kicad_version": "9.0.7",
+  "erc_sheets": 17,
+  "erc_violations": 0,
+  "pcb_schematic_mismatches": 0,
+  "layout_violations": {
+    "warning/via_dangling": 3
+  },
+  "unconnected_items": 17,
+  "pcb_layers": 8,
+  "connectivity": {
+    "candidate_nets": 422,
+    "fpga_pin_nodes": 381,
+    "unchanged_nets": 403
+  },
+  "thresholds": {
+    "CORE_1V1": {
+      "trip_nominal_V": 1.062,
+      "trip_min_V": 1.0554264477331181,
+      "trip_max_V": 1.0685885823461296,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 10.426447733118183,
+      "previous_positive_transient_pickup_min_V": 1.077668456265282,
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 8.079873919152437
+    },
+    "SERDES_1V1": {
+      "trip_nominal_V": 1.059,
+      "trip_min_V": 1.0524537640309535,
+      "trip_max_V": 1.0655611185006544,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 7.453764030953547,
+      "previous_positive_transient_pickup_min_V": 1.070099343930019,
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 3.538225429364662
+    },
+    "RX_1V1": {
+      "trip_nominal_V": 1.059,
+      "trip_min_V": 1.0524537640309535,
+      "trip_max_V": 1.0655611185006544,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 7.453764030953547,
+      "previous_positive_transient_pickup_min_V": 1.0678494034353117,
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 1.2882849346572698
+    },
+    "TX_1V1": {
+      "trip_nominal_V": 1.059,
+      "trip_min_V": 1.0524537640309535,
+      "trip_max_V": 1.0655611185006544,
+      "trip_headroom_over_1p045_mV_before_spatial_error": 7.453764030953547,
+      "previous_positive_transient_pickup_min_V": 1.066692199226712,
+      "conditional_recovery_headroom_mV_with_1mV_allowance": 0.13108072605760945
+    }
+  },
+  "reset_timer": {
+    "C_pF": 470,
+    "nominal_ms": 5.64,
+    "scaled_estimate_upper_ms": 7.6,
+    "datasheet_max_test_capacitance_pF": 1500
+  },
+  "transient_margin_model": {
+    "basis": "Prior positive copper and filter model at the Kelvin pickup",
+    "additional_provisional_allowance_mV": 1.0
+  },
+  "sha256": {
+    "net.xml": "a24a2db767aa13c2629de1a6df4d09b9a6837395760d725b00c24ab2165827d1",
+    "erc.json": "8908ed7ee75b8496671b0740840be5321cc6c9ea0c9825108d806673a4523860",
+    "placement-drc.json": "39811673e7d6960ebbebbca2a0baad978f3e2787c5a3b1e8c1de2f04172f6fc3",
+    "x61_accel.kicad_pcb": "164cd7e13e5c78f94682c2d7d7362eb9bd39fc82195334d863ba9f868003b8a9",
+    "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e"
+  },
+  "cam": {
+    "gerber_file_count": 15,
+    "pth_npth_count": 2,
+    "x2_copper_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+    ],
+    "matched_drill_and_slot_count": 652,
+    "matched_slots": 4,
+    "outline_matches_cad": true,
+    "front_u1_copper_and_mask": 381,
+    "back_u43_copper_and_mask": 17,
+    "sha256": {
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "adf1895bcc0e19cf5c17ca78435fcb6e07bf0dfd88b06f7ab648b5be3e26d54c",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "1a4aebf4a18749dc1ec18a947c6149156a3a03eaeecb95a3adb4ece6da4c5bc7",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "d6d4c2e89976c115543d5e58db17b3120c9e236c862bae7a83557527f211bec0",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "98bdbdee2f82cfba04502e2427435946edfdaf2ddde9936219e8dce2f37dbfdc",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "bbda1e2dc832ec26b8586c0eb63ba010898a4a9b051b0433cfd45bad7f731f0a",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "cb61c980b41039eee6ffeb4f93a0302fc47ca5c58745335a06e2d4a503fcbf5e",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "2ef27bdaae240d14cfb3c957430a70b0c74d5daf09fff10b7e71ee6a95104d40",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "468e43760843e42add285c309cb6ed07403c3d5ac8222a57a4bb89a0029705c7",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "785f38c37759e54d432f0954b256e704f709471c3560d4a3231188abef890ffa",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "5b1a809dc2e9bbadff657d4743e74c5bcfccaca0514521032c056fe5bea6ee82",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "79279d41993dd018c69e71f2b06f6f424bb0e759a4c049350de9db8ea47e9210",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "bb684d45741ca736900967b20d1cfda4efd572ba4e13669f8760a7fb10b36f47",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "903a345ef3f63c886a753cc8b0f64a236a60ae8112917cda0c742ea3e78e2eb2",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "69e242f4725e82a554761170019d014e81a0349bae5689b6633d2208926b6fb7",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "c817907774470a3254ad973863274472307e004056943ed1275d3489a99686e6",
+      "REVIEW_ONLY_x61_accel-job.gbrjob": "4e05d252c1c7dde7a7ee4d1e0e07d43e9990b09d6d1bb48a952f2030c44a2bb6",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "9d6e53c8058e1741b4bce068b7a75e36e69e1e81e7e6f55861137d2ba715bdfe",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "da7160882d3b1e6a96f8c3b6a773f1228177d5c427c209901dcb29c404df1919"
+    }
+  },
+  "assembly": {
+    "bom_rows": 303,
+    "cpl_rows": 273,
+    "monitor_refs_crosschecked": [
+      "C144",
+      "C146",
+      "C147",
+      "C149",
+      "R102",
+      "R103",
+      "R104",
+      "R105",
+      "R108",
+      "R109",
+      "R110",
+      "R111",
+      "R162",
+      "R163",
+      "R164",
+      "R165",
+      "U43"
+    ]
+  }
+}

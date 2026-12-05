@@ -1,0 +1,108 @@
+"""Check the independent BGA supply monitor's net assignments and threshold budget."""
+
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+
+from check_card_core_monitor_connectivity import read_netlist
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / 'docs/data/card-monitor-ground.json'
+CHANNELS = (
+    ('CORE_1V1', 'R102', 'R162', 'R103', '16', 124),
+    ('SERDES_1V1', 'R104', 'R163', 'R105', '15', 118),
+    ('RX_1V1', 'R108', 'R164', 'R109', '14', 118),
+    ('TX_1V1', 'R110', 'R165', 'R111', '13', 118),
+)
+
+
+def read_json(path):
+    return json.loads(path.read_bytes())
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def threshold(trim, sign):
+    main_error = 0.0001 + 65 * 5e-6 + 0.0005
+    trim_error = 0.001 + 65 * 25e-6 + 0.0005
+    upper = 1000 * (1 + sign * main_error) + trim * (1 + sign * trim_error) + sign * 0.10
+    lower = 1000 * (1 - sign * main_error) - sign * 0.05
+    return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
+
+
+def validate(candidate, original):
+    nets, parts = read_netlist(candidate)
+    old, _ = read_netlist(original)
+    assert 'U21' not in parts and parts['U43'][2] == 'LTC2962HUD#PBF'
+    assert nets['MONITOR_PG_REF'] == {('U43', str(pin)) for pin in (8, 9, 10, 11, 12)}
+    assert nets['CORE_GROUP_OK'] == {row for row in old['CORE_GROUP_OK'] if row[0] not in ('U20', 'U21')} | {('U43', '5')}
+    assert nets['INPUT_OK'] == old['INPUT_OK'] - {('U21', '18')} | {('U20', '16')}
+    assert nets['AUX_GROUP_OK'] == old['AUX_GROUP_OK'] - {('U21', '17')} | {('U20', '17')}
+    assert nets['IO_OK'] == old['IO_OK']
+    assert {('U43', str(pin)) for pin in (1, 2, 4)} <= nets['VIN_PROTECTED']
+    assert {('U43', str(pin)) for pin in (3, 6, 17)} <= nets['GND']
+    assert nets['CT_CORE_GROUP'] == {('U43', '7'), ('C144', '1')}
+    assert nets['CT_SERDES_AUX_MONITOR'] == {('U20', '3'), ('C146', '1')}
+    assert nets['CT_VIN_MONITOR'] == {('U20', '4'), ('C147', '1')}
+    assert ('U20', '8') in nets['SENSE_SERDES_2V5'] and ('U20', '9') in nets['SENSE_VIN_PROTECTED']
+    for rail, upper, trim, lower, pin, resistance in CHANNELS:
+        assert nets['KELVIN_' + rail] == old['KELVIN_' + rail]
+        assert nets[f'Net-({upper}-Pad2)'] == {(upper, '2'), (trim, '1')}
+        assert nets['SENSE_' + rail] == {(trim, '2'), (lower, '1'), ('U43', pin)}
+        assert (lower, '2') in nets['GND']
+        assert parts[upper][2] == parts[lower][2] == 'RNCF0402TKY1K00'
+        assert parts[trim][2] == f'RG1005P-{resistance}0-B-T5'
+    fpga_before = {(name, tuple(sorted(row for row in nodes if row[0] == 'U1')))
+                   for name, nodes in old.items() if any(row[0] == 'U1' for row in nodes)}
+    fpga_after = {(name, tuple(sorted(row for row in nodes if row[0] == 'U1')))
+                  for name, nodes in nets.items() if any(row[0] == 'U1' for row in nodes)}
+    assert fpga_before == fpga_after
+    return {'candidate_nets': len(nets), 'fpga_pin_nodes': sum(len(nodes) for _, nodes in fpga_after),
+            'unchanged_nets': sum(old.get(net) == members for net, members in nets.items())}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--evidence', type=Path, required=True)
+    parser.add_argument('--original-netlist', type=Path, required=True)
+    parser.add_argument('--layout', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    path = args.evidence
+    nets = validate(path/'net.xml', args.original_netlist)
+    erc = read_json(path/'erc.json')
+    drc = read_json(path/'placement-drc.json')
+    assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
+    assert not drc['schematic_parity']
+    violations = Counter(f'{row["severity"]}/{row["type"]}' for row in drc['violations'])
+    assert not any(key.startswith('error/') for key in violations), violations
+    prior = read_json(BASELINE)['positive_transient_pickup_min_V']
+    budgets = {}
+    for rail, _, _, _, _, trim in CHANNELS:
+        low, high = threshold(trim, -1), threshold(trim, 1)
+        budgets[rail] = {'trip_nominal_V': 1 + trim / 2000, 'trip_min_V': low, 'trip_max_V': high,
+                         'trip_headroom_over_1p045_mV_before_spatial_error': (low - 1.045) * 1000,
+                         'previous_positive_transient_pickup_min_V': prior[rail],
+                         'conditional_recovery_headroom_mV_with_1mV_allowance': (prior[rail] - high) * 1000 - 1}
+    report = {
+        'kicad_version': erc['kicad_version'], 'erc_sheets': len(erc['sheets']), 'erc_violations': 0,
+        'pcb_schematic_mismatches': len(drc['schematic_parity']), 'layout_violations': dict(violations),
+        'unconnected_items': len(drc['unconnected_items']), 'pcb_layers': 8,
+        'connectivity': nets, 'thresholds': budgets,
+        'reset_timer': {'C_pF': 470, 'nominal_ms': 5.64, 'scaled_estimate_upper_ms': 7.60,
+                        'datasheet_max_test_capacitance_pF': 1500},
+        'transient_margin_model': {'basis': 'Prior positive copper and filter model at the Kelvin pickup',
+                                   'additional_provisional_allowance_mV': 1.0},
+        'sha256': {item.name: digest(item) for item in (path/'net.xml', path/'erc.json',
+                                                       path/'placement-drc.json', args.layout, BASELINE)},
+    }
+    args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')
+
+
+if __name__ == '__main__':
+    main()

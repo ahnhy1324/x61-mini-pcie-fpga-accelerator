@@ -21,7 +21,7 @@ U45의 랜드는 Ø0.20 mm NSMD와 0.21 mm 라운드 페이스트로 만들었�
 
 느린 저전압 검출에 6 mV 감지·리턴 예산을 적용하면 REF35가 **1.19623 V**까지 떨어지기 전에 인터록이 동작해야 한다. TPS3808G01의 ±2% 하강 문턱 공차와 최대 3% 히스테리시스를 적용하면, 이상적인 분압기에서도 보증 복귀를 위해 **1.28241 V**가 필요하다. 분압 저항값과 정밀도 조정만으로는 1.2 V 기준전압에서 두 조건을 동시에 만족시킬 수 없다. [TPS3808G01 전기 특성](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=6) · [문턱 계산](data/card-monitor-ground.json)
 
-외부 기준전압을 없애는 4채널 LTC2962도 비교했다. 497.5–502.5 mV 문턱과 ±15 nA 입력 전류, 온도·독립 저항 공차·납땜 여유를 적용하면 문턱 폭은 약 **14 mV**다. 6 mV 감지·리턴 예산과 저용량 모델의 TX 최저점 1.06669 V에서 허용되는 문턱 창은 **1.05100–1.06069 V**로 9.69 mV다. 기준판에서 패드·드릴 이격과 외곽을 함께 적용한 0.10 mm 격자 검사에서도 3 × 3 mm QFN의 전·후면 빈 자리를 찾지 못했다. [LTC2962 전기 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=3) · [저용량 과도응답 계산](data/card-serdes-compact-filter.json)
+외부 기준전압을 없애는 4채널 LTC2962도 비교했다. 497.5–502.5 mV 문턱과 ±15 nA 입력 전류, 온도·독립 저항 공차·납땜 여유를 적용한 초기 문턱 폭은 약 **14 mV**였다. 종전 6 mV 감지·리턴 예산과 저용량 모델의 TX 최저점 1.06669 V에서 허용되는 문턱 창은 **1.05100–1.06069 V**로 9.69 mV였다. 후속 설계는 U21의 자리를 재사용해 3 × 3 mm QFN을 배치하고 정적 검출과 동적 복귀 예산을 각각 계산했다. [독립 감시의 후속 회로와 배치](card-direct-monitor.md) · [LTC2962 전기 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=3)
 
 ## CORE 켈빈 감지점과 접지
 
