@@ -1,0 +1,238 @@
+"""Stage the A3 CORE monitor circuit for ERC and design review under build/."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+from uuid import NAMESPACE_URL, uuid5
+
+from sync_card_metadata import _expression
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CARD = ROOT / 'hardware/x61_accel'
+AMP = 'OPA2387DSGR'
+REFERENCE = 'REF35120QDBVR'
+INTERLOCK = 'TPS3808G01DBVR'
+RF = 'Resistor_SMD:R_0402_1005Metric'
+CF = 'Capacitor_SMD:C_0402_1005Metric'
+DF = 'Package_TO_SOT_SMD:SOT-23-6'
+AF = 'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'
+SYMBOLS = {
+    AMP: (AF, [('4', 'V−', 'power_in', 'L'), ('8', 'V+', 'power_in', 'R'),
+               ('3', 'INA+', 'input', 'L'), ('1', 'OUTA', 'output', 'R'),
+               ('2', 'INA−', 'input', 'L'), ('7', 'OUTB', 'output', 'R'),
+               ('5', 'INB+', 'input', 'L'), ('9', 'EP', 'power_in', 'R'),
+               ('6', 'INB−', 'input', 'L')]),
+    REFERENCE: (DF, [('4','VIN','power_in','L'), ('6','VREF','output','R'),
+                     ('3','EN','input','L'), ('5','NR','passive','R'),
+                     ('1','GND1','power_in','L'), ('2','GND2','power_in','R')]),
+    INTERLOCK: (DF, [('6','VDD','power_in','L'), ('1','RESET_N','open_collector','R'),
+                     ('3','MR_N','input','L'), ('4','CT','passive','R'),
+                     ('5','SENSE','input','L'), ('2','GND','power_in','R')]),
+}
+REUSE = {
+    'power_sense_main': [('CORE_1V1', 'R102', 'R103'), ('SERDES_1V1', 'R104', 'R105')],
+    'power_sense_analog': [('RX_1V1', 'R108', 'R109'), ('TX_1V1', 'R110', 'R111')],
+}
+TRIAL_VALUES = {
+    'power': {'R9': ('8.66k 0.05% 10ppm', 'ERA-2VRW8661X')},
+    'filters': {
+        **{ref: ('BLM18SG260TN1D', 'BLM18SG260TN1D') for ref in ('FB3', 'FB4', 'FB5')},
+        'C25': ('47u 6.3V X5R', 'GRM188R60J476ME15D'),
+        **{ref: ('22u 6.3V X5R', 'GRM155R60J226ME11D') for ref in ('C26', 'C27')},
+    },
+}
+
+
+def uid(name):
+    return str(uuid5(NAMESPACE_URL, 'x61-a3-core-monitor/' + name))
+
+
+def pins_for(name):
+    return [(pin, func, kind, side, -(2.54 + 3.81 * row))
+            for row, (pin, func, kind, side) in enumerate(SYMBOLS[name][1])]
+
+
+def library_symbol(name, qualified=False):
+    footprint, _ = SYMBOLS[name]
+    pin_rows = pins_for(name)
+    pins = []
+    for pin, func, kind, side, y in pin_rows:
+        x, angle = (-16.51, 0) if side == 'L' else (16.51, 180)
+        pins.append(f'(pin {kind} line (at {x} {y} {angle}) (length 2.54) '
+                    f'(name "{func}" (effects (font (size 1 1)))) (number "{pin}" (effects (font (size 1 1)))))')
+    prefix = 'x61_hw:' if qualified else ''
+    return (f'(symbol "{prefix}{name}" (in_bom yes) (on_board yes) (pin_names (offset .5))\n'
+            f'(property "Reference" "U" (at 0 5.08 0) (effects (font (size 1 1))))\n'
+            f'(property "Value" "{name}" (at 0 2.54 0) (effects (font (size 1 1))))\n'
+            f'(property "Footprint" "{footprint}" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))\n'
+            f'(symbol "{name}_1_1" (rectangle (start -13.97 0) (end 13.97 {pin_rows[-1][-1]-2.54}) '
+            '(stroke (width .254) (type default)) (fill (type background)))\n'
+            + '\n'.join(pins) + '))')
+
+
+def trial_values(path, changes):
+    source = path.read_text(encoding='utf-8')
+    applied = set()
+    for match in reversed(list(re.finditer(r'\(symbol\s+\(lib_id\s+"', source))):
+        block = _expression(source, match.start())
+        ref = re.search(r'\(property "Reference" "([^"]+)"', block)[1]
+        if ref not in changes:
+            continue
+        value, mpn = changes[ref]
+        revised = re.sub(r'(\(property "Value" ")[^"]+"', r'\g<1>' + value + '"', block, count=1)
+        if '(property "MPN"' in revised:
+            revised = re.sub(r'(\(property "MPN" ")[^"]*"', r'\g<1>' + mpn + '"', revised, count=1)
+        else:
+            revised = revised.replace('(instances', f'(property "MPN" "{mpn}" (at 0 0 0) '
+                                      '(effects (font (size 1 1)) (hide yes))) (instances', 1)
+        source = source[:match.start()] + revised + source[match.start()+len(block):]
+        applied.add(ref)
+    assert applied == set(changes)
+    path.write_text(source, encoding='utf-8', newline='\n')
+
+
+def page_text(source):
+    name = source.stem
+    text = source.read_text(encoding='utf-8')
+    lib = _expression(text, text.index('(lib_symbols'))
+    path = re.search(r'\(instances \(project "x61_accel" \(path "([^"]+)"', text).group(1)
+    symbols = [AMP, REFERENCE, INTERLOCK] if name == 'power_sense_main' else [AMP]
+    parts = []
+    body = []
+
+    def symbol(ref, value, footprint, x, y, connections, lib_id, pin_positions, mpn=None):
+        pos = f'{x:.3f} {y:.3f} 0'
+        field_x = x + 3.81 if lib_id.startswith('Device:') else x
+        field_y = (y-1.27, y+1.27) if field_x != x else (y-5.08, y-2.54)
+        justify = '(justify left)' if field_x != x else ''
+        properties = [f'(property "Reference" "{ref}" (at {field_x:.3f} {field_y[0]:.3f} 0) (effects (font (size 1 1)) {justify}))',
+                      f'(property "Value" "{value}" (at {field_x:.3f} {field_y[1]:.3f} 0) (effects (font (size 1 1)) {justify}))',
+                      f'(property "Footprint" "{footprint}" (at {pos}) (effects (font (size 1 1)) (hide yes)))']
+        if mpn:
+            properties.append(f'(property "MPN" "{mpn}" (at {pos}) (effects (font (size 1 1)) (hide yes)))')
+        sid = uid(ref)
+        body.append(f'(symbol (lib_id "{lib_id}") (at {pos}) (unit 1) (in_bom yes) (on_board yes) '
+                    f'(dnp no) (uuid "{sid}") ' + ' '.join(properties) +
+                    ''.join(f'(pin "{pin}" (uuid "{uid(ref+pin)}"))' for pin in connections) +
+                    f'(instances (project "x61_accel" (path "{path}" (reference "{ref}") (unit 1)))))')
+        for pin, net in connections.items():
+            px, py, dx, dy, angle = pin_positions[pin]
+            start, end = f'{x+px:.3f} {y+py:.3f}', f'{x+px+dx:.3f} {y+py+dy:.3f}'
+            if net is None:
+                body.append(f'(no_connect (at {start}) (uuid "{uid(ref+pin+"nc")}"))')
+                continue
+            body.append(f'(wire (pts (xy {start}) (xy {end})) (stroke (width 0) (type default)) (uuid "{uid(ref+pin+"wire")}"))')
+            label_justify = 'right' if angle in (180, 270) else 'left'
+            body.append(f'(global_label "{net}" (shape passive) (at {end} {angle}) '
+                        f'(effects (font (size .85 .85)) (justify {label_justify})) (uuid "{uid(ref+pin+"net")}"))')
+        parts.append({'ref': ref, 'path': '/' + path.split('/')[-1] + '/' + sid,
+                      'footprint': footprint, 'value': value, 'mpn': mpn, 'pins': connections})
+
+    def ic(ref, value, x, y, nets):
+        pos = {p: (-16.51, -py, -5.08, 0, 180) if side == 'L' else (16.51, -py, 5.08, 0, 0)
+               for p, _, _, side, py in pins_for(value)}
+        symbol(ref, value, SYMBOLS[value][0], x, y, nets, f'x61_hw:{value}', pos, value)
+
+    def passive(ref, value, x, y, one, two, mpn=None):
+        unit = ref[0]
+        symbol(ref, value, RF if unit == 'R' else CF, x, y, {'1': one, '2': two}, f'Device:{unit}',
+               {'1': (0, -3.81, 0, -5.08, 90), '2': (0, 3.81, 0, 5.08, 270)}, mpn)
+
+    def note(content, x, y):
+        body.append(f'(text "{content}" (at {x} {y} 0) (effects (font (size 1.1 1.1)) (justify left)) '
+                    f'(uuid "{uid(name+content)}"))')
+
+    main = name == 'power_sense_main'
+    installed = REUSE[name]
+    for index, (rail, top, bottom) in enumerate(installed):
+        x, y = ((304.8, 53.34), (215.9, 144.78))[index] if main else ((215.9, 53.34), (304.8, 53.34))[index]
+        for ref, yy in ((top, y), (bottom, y+35.56)):
+            for match in re.finditer(r'\(symbol\s+\(lib_id\s+"Device:R"', text):
+                candidate = _expression(text, match.start())
+                if f'(property "Reference" "{ref}"' not in candidate:
+                    continue
+                xy = tuple(map(float, re.search(r'\(at ([\d.]+) ([\d.]+) ', candidate).groups()))
+                assert xy == (x, round(yy, 2)), (ref, xy)
+                # Remove the two original instances and connected wire/label stubs.
+                # Existing U20/U21 labels remain on their original comparator pins.
+                remove = [candidate]
+                for pin_y in (yy-3.81, yy+3.81):
+                    wire_pattern = fr'\(wire \(pts \(xy {x:g} {pin_y:g}\) \(xy [\d.]+ ([\d.]+)\)\)'
+                    wire = re.search(wire_pattern, text)
+                    assert wire, (ref, pin_y)
+                    end_y = wire[1]
+                    remove.append(_expression(text, wire.start()))
+                    bend = re.search(fr'\(wire \(pts \(xy {x:g} {end_y}\) \(xy ([\d.]+) {end_y}\)\)', text)
+                    label_x = bend[1] if bend else f'{x:g}'
+                    if bend:
+                        remove.append(_expression(text, bend.start()))
+                    label = re.search(fr'\(global_label "[^"]+" \(shape input\) \(at {label_x} {end_y} ', text)
+                    assert label, (ref, label_x, end_y)
+                    remove.append(_expression(text,label.start()))
+                for element in remove:
+                    text = text.replace(element, '', 1)
+                break
+            else:
+                raise ValueError(ref)
+        title_match = re.search(fr'\(text "{rail}  1\.068 V UV \(nom\.\)"', text)
+        assert title_match, rail
+        text = text.replace(_expression(text, title_match.start()), '', 1)
+    rails = [r for r, _, _ in installed]
+    ic('U43' if main else 'U44', AMP, 139.7, 129.54,
+       {'4':'GND','8':'VIN_PROTECTED','3':'KELVIN_'+rails[0],'1':'SENSE_'+rails[0],
+        '2':'AMP_FB_'+rails[0],'7':'SENSE_'+rails[1],'5':'KELVIN_'+rails[1],
+        '9':'GND','6':'AMP_FB_'+rails[1]})
+    for index, (rail, top, bottom) in enumerate(installed):
+        x = (252.73 + 74.93 * index) if main else (213.36 + 76.2 * index)
+        note(rail + ' gain resistors', x + 5.08, 40.64)
+        passive(top, '45.3k 0.05%', x, 67.31, 'SENSE_'+rail, 'AMP_FB_'+rail, 'ERA-2VRW4532X')
+        passive(bottom, '10k 0.01%', x+31.75, 67.31, 'AMP_FB_'+rail, 'CORE_REF_1V2', 'RNCF0402TKY10K0')
+    passive('C153' if main else 'C154', '100n 16V X7R', 162.56, 184.15, 'VIN_PROTECTED', 'GND', 'GRM155R71C104KA88D')
+    if main:
+        ic('U45', REFERENCE, 213.36, 124.46,
+           {'4':'VIN_PROTECTED','6':'CORE_REF_1V2','3':'VIN_PROTECTED','5':None,'1':'GND','2':'GND'})
+        ic('U46', INTERLOCK, 373.38, 124.46,
+           {'6':'VIN_PROTECTED','1':'INPUT_OK','3':'VIN_PROTECTED','4':'CT_REF_OK','5':'REF_OK_SENSE','2':'GND'})
+        passive('C155', '470n 16V X7R', 182.88, 196.85, 'VIN_PROTECTED', 'GND', 'GRM155R71C474KE01D')
+        passive('C156', '470n 16V X7R', 223.52, 196.85, 'CORE_REF_1V2', 'GND', 'GRM155R71C474KE01D')
+        passive('C157', '130p C0G 1%', 370.84, 180.34, 'CT_REF_OK', 'GND', 'GRT1555C1H131FA02D')
+        passive('R153', '17.4k 0.05%', 275.59, 196.85, 'CORE_REF_1V2', 'REF_OK_SENSE', 'ERA-2VRW1742X')
+        passive('R154', '10k 0.01%', 322.58, 196.85, 'REF_OK_SENSE', 'GND', 'RNCF0402TKY10K0')
+    note('Review candidate: 5.53 V/V, shared 1.2 V reference, 1.0553 V nominal falling threshold.', 125.73, 214.63)
+    text = text.replace(lib, lib[:-1] + '\n' + '\n'.join(library_symbol(n, True) for n in symbols) + ')', 1)
+    tail = '(embedded_fonts no))'
+    assert tail in text
+    return text.replace(tail, '\n' + '\n'.join(body) + '\n' + tail, 1), parts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if not output.is_relative_to(ROOT / 'build'):
+        parser.error('output must stay in build/')
+    output.mkdir(parents=True, exist_ok=True)
+    for source in list(CARD.glob('*.kicad_sch')) + list(CARD.glob('*.kicad_sym')) + [CARD/'sym-lib-table', CARD/'fp-lib-table']:
+        shutil.copyfile(source, output/source.name)
+    shutil.copytree(CARD/'x61.pretty', output/'x61.pretty', dirs_exist_ok=True)
+    for suffix in ('kicad_pro','kicad_dru'):
+        shutil.copyfile(CARD/f'x61_accel-manual-review.{suffix}', output/f'x61_accel.{suffix}')
+    parts = []
+    for name in REUSE:
+        source = CARD/f'{name}.kicad_sch'
+        text, placed = page_text(source)
+        (output/source.name).write_text(text, encoding='utf-8', newline='\n')
+        parts.extend(placed)
+    for sheet, values in TRIAL_VALUES.items():
+        trial_values(output/f'{sheet}.kicad_sch', values)
+    library = (output/'x61_hw.kicad_sym').read_text(encoding='utf-8').rstrip()
+    (output/'x61_hw.kicad_sym').write_text(library[:-1] + '\n' + '\n'.join(library_symbol(n) for n in SYMBOLS) + '\n)\n', encoding='utf-8')
+    (output/'monitor-parts.json').write_text(json.dumps(parts, indent=2)+'\n',encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()

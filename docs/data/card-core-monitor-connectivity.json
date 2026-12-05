@@ -1,0 +1,448 @@
+{
+  "kicad_version": "9.0.7",
+  "erc_sheet_count": 17,
+  "erc_violations": 0,
+  "a3_xml_sha256": "15121892f80da97c8c1cd8abbdec6762dcb826f053f30cfde34711d3c079e9c0",
+  "candidate_source_sha256": {
+    "configuration.kicad_sch": "d5705ad55a1cf406b156ab4881641b8839166d337481f0a1adf19931dece4f47",
+    "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
+    "decoupling.kicad_sch": "d61dd87593c35bcd81144ee37dbf4ca252c5f194615f979ab518df0251174b93",
+    "filters.kicad_sch": "6de675b2ffd4bb9050119531a3e1289227f97ba8cff7828889f6f2e32ed0ca56",
+    "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+    "power.kicad_sch": "579ffdd42f75f7e58469a5e47beadd6b1d898067264832c050be8f4599efac05",
+    "power_kelvin.kicad_sch": "814cd381e16649e9dcfe72b6e87157ec0a08195fec90df9ecba1a1e2cbd1b357",
+    "power_sense_analog.kicad_sch": "2ba71adbe4c3550aeb51dc135b31f816151394ec477a2f37b7258aefc856330c",
+    "power_sense_main.kicad_sch": "09377478aaa4a39773679e1bfd0f5ac33e8dc9461d9a6f781d9958e54f661ff7",
+    "power_sequence.kicad_sch": "518903842e1518e989ed50845b4aa3b48fb06433425a90a2b697dcd6f17856c9",
+    "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+    "unused_io.kicad_sch": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+    "unused_io_2.kicad_sch": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+    "usb_bridge.kicad_sch": "807d046dfefc8f4c651297084016a209b047e652bb7035a6cfa64cf9af29a62c",
+    "usb_jtag.kicad_sch": "238ab243abdad72bb8ab989d0e691ba05d79b9fc4f3928fbb0142abd54f92338",
+    "usb_port.kicad_sch": "dc5ff01e5301141537f88eb3dcade52de323b818ee29ff24986d325ad2d9f127",
+    "x61_accel.kicad_sch": "407d7742880e71babf24f374d73524431896cde31918e887923ea4e9504b0cd4",
+    "x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
+    "x61_hw.kicad_sym": "967251b6a87e2dc59fabcf4db5767835b0de21401968edbc8f9c0b8c4fea918b"
+  },
+  "previous_net_count": 422,
+  "candidate_net_count": 430,
+  "unchanged_net_count": 411,
+  "changed_nets": {
+    "GND": {
+      "added_pins": [
+        [
+          "C153",
+          "2"
+        ],
+        [
+          "C154",
+          "2"
+        ],
+        [
+          "C155",
+          "2"
+        ],
+        [
+          "C156",
+          "2"
+        ],
+        [
+          "C157",
+          "2"
+        ],
+        [
+          "R154",
+          "2"
+        ],
+        [
+          "U43",
+          "4"
+        ],
+        [
+          "U43",
+          "9"
+        ],
+        [
+          "U44",
+          "4"
+        ],
+        [
+          "U44",
+          "9"
+        ],
+        [
+          "U45",
+          "1"
+        ],
+        [
+          "U45",
+          "2"
+        ],
+        [
+          "U46",
+          "2"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R103",
+          "2"
+        ],
+        [
+          "R105",
+          "2"
+        ],
+        [
+          "R109",
+          "2"
+        ],
+        [
+          "R111",
+          "2"
+        ]
+      ]
+    },
+    "INPUT_OK": {
+      "added_pins": [
+        [
+          "U46",
+          "1"
+        ]
+      ],
+      "removed_pins": []
+    },
+    "KELVIN_CORE_1V1": {
+      "added_pins": [
+        [
+          "U43",
+          "3"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R102",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_RX_1V1": {
+      "added_pins": [
+        [
+          "U44",
+          "3"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R108",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_SERDES_1V1": {
+      "added_pins": [
+        [
+          "U43",
+          "5"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R104",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_TX_1V1": {
+      "added_pins": [
+        [
+          "U44",
+          "5"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R110",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_CORE_1V1": {
+      "added_pins": [
+        [
+          "R102",
+          "1"
+        ],
+        [
+          "U43",
+          "1"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R102",
+          "2"
+        ],
+        [
+          "R103",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_RX_1V1": {
+      "added_pins": [
+        [
+          "R108",
+          "1"
+        ],
+        [
+          "U44",
+          "1"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R108",
+          "2"
+        ],
+        [
+          "R109",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_SERDES_1V1": {
+      "added_pins": [
+        [
+          "R104",
+          "1"
+        ],
+        [
+          "U43",
+          "7"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R104",
+          "2"
+        ],
+        [
+          "R105",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_TX_1V1": {
+      "added_pins": [
+        [
+          "R110",
+          "1"
+        ],
+        [
+          "U44",
+          "7"
+        ]
+      ],
+      "removed_pins": [
+        [
+          "R110",
+          "2"
+        ],
+        [
+          "R111",
+          "1"
+        ]
+      ]
+    },
+    "VIN_PROTECTED": {
+      "added_pins": [
+        [
+          "C153",
+          "1"
+        ],
+        [
+          "C154",
+          "1"
+        ],
+        [
+          "C155",
+          "1"
+        ],
+        [
+          "U43",
+          "8"
+        ],
+        [
+          "U44",
+          "8"
+        ],
+        [
+          "U45",
+          "3"
+        ],
+        [
+          "U45",
+          "4"
+        ],
+        [
+          "U46",
+          "3"
+        ],
+        [
+          "U46",
+          "6"
+        ]
+      ],
+      "removed_pins": []
+    }
+  },
+  "new_nets": {
+    "AMP_FB_CORE_1V1": [
+      [
+        "R102",
+        "2"
+      ],
+      [
+        "R103",
+        "1"
+      ],
+      [
+        "U43",
+        "2"
+      ]
+    ],
+    "AMP_FB_RX_1V1": [
+      [
+        "R108",
+        "2"
+      ],
+      [
+        "R109",
+        "1"
+      ],
+      [
+        "U44",
+        "2"
+      ]
+    ],
+    "AMP_FB_SERDES_1V1": [
+      [
+        "R104",
+        "2"
+      ],
+      [
+        "R105",
+        "1"
+      ],
+      [
+        "U43",
+        "6"
+      ]
+    ],
+    "AMP_FB_TX_1V1": [
+      [
+        "R110",
+        "2"
+      ],
+      [
+        "R111",
+        "1"
+      ],
+      [
+        "U44",
+        "6"
+      ]
+    ],
+    "CORE_REF_1V2": [
+      [
+        "C156",
+        "1"
+      ],
+      [
+        "R103",
+        "2"
+      ],
+      [
+        "R105",
+        "2"
+      ],
+      [
+        "R109",
+        "2"
+      ],
+      [
+        "R111",
+        "2"
+      ],
+      [
+        "R153",
+        "1"
+      ],
+      [
+        "U45",
+        "6"
+      ]
+    ],
+    "CT_REF_OK": [
+      [
+        "C157",
+        "1"
+      ],
+      [
+        "U46",
+        "4"
+      ]
+    ],
+    "REF_OK_SENSE": [
+      [
+        "R153",
+        "2"
+      ],
+      [
+        "R154",
+        "1"
+      ],
+      [
+        "U46",
+        "5"
+      ]
+    ],
+    "unconnected-(U45-NR-Pad5)": [
+      [
+        "U45",
+        "5"
+      ]
+    ]
+  },
+  "changed_parts": [
+    "C25",
+    "C26",
+    "C27",
+    "FB3",
+    "FB4",
+    "FB5",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R108",
+    "R109",
+    "R110",
+    "R111",
+    "R9"
+  ],
+  "added_parts": [
+    "C153",
+    "C154",
+    "C155",
+    "C156",
+    "C157",
+    "R153",
+    "R154",
+    "U43",
+    "U44",
+    "U45",
+    "U46"
+  ]
+}

@@ -69,7 +69,7 @@ def plot_release(output, waves, high_budget):
 
 
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
-             source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None):
+             source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140):
     """Solve shared local reservoir and three filtered branches over one step."""
     sizes = [len(mesh) - 1 for mesh in rail_copper]
     caps = [np.r_[bulk, np.full(n - 1, .070)] for bulk, n in zip(bulk_uF, sizes)]
@@ -115,7 +115,7 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
     assert np.all(np.linalg.eigvals(a).real < 0)
     x0 = np.linalg.solve(a, -b @ initial_A)
     x_end = np.linalg.solve(a, -b @ final_A)
-    t_us = np.linspace(0, 140, 5601)
+    t_us = np.linspace(0, duration_us, round(duration_us / .025) + 1)
     loads = initial_A + np.clip((t_us - 5) / edge_us, 0, 1)[:, None] * (final_A - initial_A)
     _, traces, _ = lsim(StateSpace(a, b, c, d), U=loads, T=t_us*1e-6, X0=x0)
     steady_start = c @ x0 + d @ initial_A

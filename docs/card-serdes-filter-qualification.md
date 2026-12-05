@@ -4,6 +4,8 @@
 
 ![A3 부하 해제 시 필터 구성별 SERDES 및 TX 전압 변화](../review/assets/artwork/card/coordinate-overlays/serdes-filter-release.png)
 
+후속 회로에서 U3를 1.123494 V로 낮추고 네 저전압 감시 채널의 증폭기를 추가했다. 26 Ω 비드의 분기별 인덕턴스 편차를 넣으면 상한과 복귀의 최소 여유는 각각 +0.88/+0.89 mV다. 유효 용량을 더 낮게 두면 상한을 초과하므로 제작 채택은 보류했다. [감시 회로, 시트 확대와 KiCad 검증](card-core-monitor-candidate.md)
+
 ## 전압과 노이즈 비교
 
 전압 여유 단위는 mV다. 하강은 저전압 감시기의 최대 하강 문턱, 상한은 FPGA의 1.155 V 권장 상한을 기준으로 잡았다. 각 값은 별개 모델 조건에서 구한 최솟값이다. AC 열은 SERDES/TX 순서의 2.2 MHz 소신호 전달량이며, 더 음수인 값이 더 큰 감쇠를 뜻한다. Lattice 표 3.2의 ECP5UM 동작 범위는 CORE/VCCA/VCCHTX **1.045–1.155 V**, VCCHRX **0.30–1.155 V**다. A3는 VCCHRX도 1.1 V를 인가하고 다른 1.1 V 레일과 같은 감시 조건을 적용한다. [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [Lattice 권장 필터](https://www.latticesemi.com/api/document/download?id=50482#page=10)
