@@ -437,10 +437,84 @@
         }
       }
     },
+    "tx_two_resistor_sensitivity": [
+      {
+        "upper_ohm": 2400,
+        "lower_ohm": 2150,
+        "tolerance_pct": 0.02,
+        "tcr_ppm_C": 5,
+        "ground_by_mesh_mV": [
+          {
+            "detection_ground_offset_mV": 5.4519295522767885,
+            "recovery_ground_offset_mV": 0.8297490462650189
+          },
+          {
+            "detection_ground_offset_mV": 5.4910882375197305,
+            "recovery_ground_offset_mV": 0.8186474191533895
+          }
+        ],
+        "slow_detection_margin_mV": 0.6752502109657678,
+        "conditional_recovery_margin_mV": 0.720309446807474
+      },
+      {
+        "upper_ohm": 2400,
+        "lower_ohm": 2150,
+        "tolerance_pct": 0.05,
+        "tcr_ppm_C": 10,
+        "ground_by_mesh_mV": [
+          {
+            "detection_ground_offset_mV": 5.452025738738001,
+            "recovery_ground_offset_mV": 0.8300659330747442
+          },
+          {
+            "detection_ground_offset_mV": 5.491184784614536,
+            "recovery_ground_offset_mV": 0.8189672465684471
+          }
+        ],
+        "slow_detection_margin_mV": -0.017125402407038304,
+        "conditional_recovery_margin_mV": 0.016895927341751493
+      },
+      {
+        "upper_ohm": 4020,
+        "lower_ohm": 3600,
+        "tolerance_pct": 0.02,
+        "tcr_ppm_C": 5,
+        "ground_by_mesh_mV": [
+          {
+            "detection_ground_offset_mV": 5.451901449062445,
+            "recovery_ground_offset_mV": 0.829832513193983
+          },
+          {
+            "detection_ground_offset_mV": 5.491060028937511,
+            "recovery_ground_offset_mV": 0.8187316606279921
+          }
+        ],
+        "slow_detection_margin_mV": 0.8532760696179703,
+        "conditional_recovery_margin_mV": 0.510713690367572
+      },
+      {
+        "upper_ohm": 4020,
+        "lower_ohm": 3600,
+        "tolerance_pct": 0.05,
+        "tcr_ppm_C": 10,
+        "ground_by_mesh_mV": [
+          {
+            "detection_ground_offset_mV": 5.451997670675144,
+            "recovery_ground_offset_mV": 0.8301495042412333
+          },
+          {
+            "detection_ground_offset_mV": 5.4911566113155965,
+            "recovery_ground_offset_mV": 0.8190515932478647
+          }
+        ],
+        "slow_detection_margin_mV": 0.1606626058185282,
+        "conditional_recovery_margin_mV": -0.19294639176733874
+      }
+    ],
     "scope": [
       "Static layout extraction for slot mode. Copper, contact and reference corners are independently bounded.",
       "Recovery reuses the earlier low-capacitance step at the Kelvin tap. New divider loading and routing retain a provisional 0.5 mV allowance.",
-      "No package, connector, high-frequency return or comparator pulse-response model. The TX resistor scan uses the fitted family tolerance and does not establish sourcing."
+      "No package, connector, high-frequency return or comparator pulse-response model. The two-resistor TX cases hold the PCB ground reference at the existing R111 pads and do not establish sourcing or revised layout performance."
     ]
   }
 }

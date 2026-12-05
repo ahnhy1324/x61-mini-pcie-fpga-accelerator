@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from check_card_direct_monitor import BASELINE, CHANNELS, digest, divider_resistances, read_json, threshold
+from check_card_direct_monitor import BASELINE, CHANNELS, digest, divider_resistances, read_json, threshold_from_resistances
 from check_card_monitor_ground import ANALOG_LOADS, CORE_BUDGET_A, FPGA_RETURN_A, LOWER_V, REVIEW, ports, transfer
 
 
@@ -17,7 +17,7 @@ RECOVERY_ALLOWANCE_MV = .5
 CORE_FEEDBACK_RATIO = (8660 + 64.9) / 10000  # R9 and R139 over R10
 
 
-def ground_offsets(model, review, bottom_ref, trim):
+def ground_offsets(model, review, bottom_ref, ratios):
     # The J1 return fingers are the common source boundary of this model.
     index = ports(model)
     matrix = transfer(model)
@@ -50,7 +50,6 @@ def ground_offsets(model, review, bottom_ref, trim):
 
     core_ground = ((1 + CORE_FEEDBACK_RATIO) * matrix[index['U3', '4']]
                    - CORE_FEEDBACK_RATIO * matrix[index['R10', '2']])
-    ratios = tuple(upper / lower for upper, lower in (divider_resistances(trim, sign) for sign in (-1, 1)))
     references = [supervisor + ratio * (supervisor - bottom) for ratio in ratios]
     return {
         'detection_ground_offset_mV': max(float(max_voltage(matrix[ball_indices] - ref).max()) for ref in references),
@@ -77,6 +76,19 @@ def spatial_drop(model, rail):
                       + worst_ball_split * (CORE_BUDGET_A - loads.sum())).max()) for loads in branch_loads)
 
 
+def evaluate(ground, review, bottom, corners, positive_spatial_mV, pickup_min_V):
+    # Bound positive copper and return offsets independently on each mesh.
+    offsets = [ground_offsets(model, review, bottom, [upper / lower for upper, lower in corners])
+               for model in ground]
+    detector_ground = max(row['detection_ground_offset_mV'] for row in offsets)
+    recovery_ground = max(row['recovery_ground_offset_mV'] for row in offsets)
+    low, high = [threshold_from_resistances(upper, lower, sign)
+                 for (upper, lower), sign in zip(corners, (-1, 1))]
+    return {'ground_by_mesh_mV': offsets,
+            'slow_detection_margin_mV': (low - LOWER_V) * 1000 - detector_ground - positive_spatial_mV,
+            'conditional_recovery_margin_mV': (pickup_min_V - high) * 1000 - recovery_ground - RECOVERY_ALLOWANCE_MV}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--layout', type=Path, required=True)
@@ -100,19 +112,22 @@ def main():
     for rail, _, _, bottom, _, fitted in CHANNELS:
         spatial = [spatial_drop(model, rail) for model in positive[rail]['results']]
         trims = (fitted,) if rail != 'TX_1V1' else range(114, 119)
-        cases = {}
-        for trim in trims:
-            offsets = [ground_offsets(model, review, bottom, trim) for model in ground]
-            detector_ground = max(row['detection_ground_offset_mV'] for row in offsets)
-            recovery_ground = max(row['recovery_ground_offset_mV'] for row in offsets)
-            cases[str(trim)] = {
-                'ground_by_mesh_mV': offsets,
-                'slow_detection_margin_mV': (threshold(trim, -1) - LOWER_V) * 1000 - detector_ground - max(spatial),
-                'conditional_recovery_margin_mV': (prior[rail] - threshold(trim, 1)) * 1000
-                - recovery_ground - RECOVERY_ALLOWANCE_MV,
-            }
+        cases = {str(trim): evaluate(ground, review, bottom, [divider_resistances(trim, sign) for sign in (-1, 1)],
+                                     max(spatial), prior[rail]) for trim in trims}
         rails[rail] = {'fitted_trim_ohm': fitted, 'positive_spatial_drop_by_mesh_mV': spatial,
                        'previous_transient_pickup_min_V': prior[rail], 'cases_by_trim_ohm': cases}
+
+    tx = rails['TX_1V1']
+    pair_models = []
+    for upper_ohm, lower_ohm in ((2400, 2150), (4020, 3600)):
+        for tolerance_pct, tcr_ppm in ((.02, 5), (.05, 10)):
+            error = tolerance_pct / 100 + 65 * tcr_ppm * 1e-6 + .0005
+            corners = [(upper_ohm * (1 + sign * error) + sign * .05,
+                        lower_ohm * (1 - sign * error) - sign * .05) for sign in (-1, 1)]
+            pair_models.append({'upper_ohm': upper_ohm, 'lower_ohm': lower_ohm, 'tolerance_pct': tolerance_pct,
+                                'tcr_ppm_C': tcr_ppm, **evaluate(ground, review, 'R111', corners,
+                                                                max(tx['positive_spatial_drop_by_mesh_mV']),
+                                                                tx['previous_transient_pickup_min_V'])})
 
     report = {
         'pcb_sha256': pcb_hash,
@@ -127,10 +142,11 @@ def main():
         'slow_detection_lower_V': LOWER_V,
         'provisional_recovery_allowance_mV': RECOVERY_ALLOWANCE_MV,
         'rails': rails,
+        'tx_two_resistor_sensitivity': pair_models,
         'scope': [
             'Static layout extraction for slot mode. Copper, contact and reference corners are independently bounded.',
             'Recovery reuses the earlier low-capacitance step at the Kelvin tap. New divider loading and routing retain a provisional 0.5 mV allowance.',
-            'No package, connector, high-frequency return or comparator pulse-response model. The TX resistor scan uses the fitted family tolerance and does not establish sourcing.',
+            'No package, connector, high-frequency return or comparator pulse-response model. The two-resistor TX cases hold the PCB ground reference at the existing R111 pads and do not establish sourcing or revised layout performance.',
         ],
     }
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')

@@ -38,6 +38,10 @@ def divider_resistances(trim, sign):
 
 def threshold(trim, sign):
     upper, lower = divider_resistances(trim, sign)
+    return threshold_from_resistances(upper, lower, sign)
+
+
+def threshold_from_resistances(upper, lower, sign):
     return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
 
 

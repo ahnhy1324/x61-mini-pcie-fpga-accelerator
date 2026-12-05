@@ -32,6 +32,8 @@ U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC�
 
 TX 직렬 분압기만 118 Ω에서 116 Ω으로 낮추면 같은 모델에서 검출 +0.487 mV, 복귀 +0.810 mV다. 117 Ω은 각각 +0.982/+0.306 mV, 115 Ω은 −0.009/+1.315 mV다. 116/117 Ω은 기존과 같은 ±0.1%, ±25 ppm/°C를 가정한 민감도 계산이며 주문 품번이나 동작 여유를 확정하기에는 부족하다. 현 검토 BOM에는 118 Ω이 실려 있다. 과전압은 [별도 전압 예산](card-power-design.md)에서 검토한다.
 
+TX 분압기를 저항 두 개로 줄이면 현재 미연결인 R110–R165 사이 노드를 없앨 수 있다. 상단 2.40 kΩ / 하단 2.15 kΩ을 ±0.02%, ±5 ppm/°C로 가정하면 검출 +0.675 mV, 복귀 +0.720 mV다. ±0.05%, ±10 ppm/°C로 완화하면 −0.017/+0.017 mV다. 정밀 0402 사양은 확인했으며, 양쪽의 소량 조달과 새 분압기 접지 위치의 검증이 남아 있다. [Susumu RG 규격](https://media.digikey.com/pdf/Data%20Sheets/Susumu%20PDFs/RG%20series.pdf#page=3) · [2.40 kΩ 주문 품번](https://www.digikey.jp/ja/products/detail/susumu/RG1005V-242-P-T1/1248654) · [2.15 kΩ 품번](https://www.ic-components.es/products/Susumu/RG1005V-2151-P-T1.jsp)
+
 C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.61 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 
 ### U20 보호 입력 지연
