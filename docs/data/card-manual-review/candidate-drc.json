@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-05T10:55:58+0900",
+    "date": "2026-12-05T10:57:57+0900",
     "kicad_version": "9.0.7",
     "schematic_parity": [],
     "source": "candidate.kicad_pcb",
@@ -79,35 +79,12 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "배선 [IO_OK] on In5.Cu, 길이 0.2687 mm",
+                    "description": "배선 [CORE_GROUP_OK] on B.Cu, 길이 0.5000 mm",
                     "pos": {
-                        "x": 111.75,
-                        "y": 110.0
-                    },
-                    "uuid": "c287f4ed-82de-405f-b8bc-f187c4e46bb6"
-                },
-                {
-                    "description": "패드 15 [IO_OK]의 U20 위B.Cu",
-                    "pos": {
-                        "x": 103.1,
-                        "y": 94.75
-                    },
-                    "uuid": "2830b3e8-2e79-44c2-80e9-d39f8d259719"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "개체 간의 연결 누락",
-            "items": [
-                {
-                    "description": "패드 17 [CORE_GROUP_OK]의 U20 위B.Cu",
-                    "pos": {
-                        "x": 104.5,
+                        "x": 104.0,
                         "y": 93.85
                     },
-                    "uuid": "9d2837d8-05fd-4727-8f6f-7e761ab47dd3"
+                    "uuid": "eaebce87-9578-484f-902f-1d479b6a9e4e"
                 },
                 {
                     "description": "배선 [CORE_GROUP_OK] on B.Cu, 길이 0.8246 mm",
@@ -148,12 +125,12 @@
             "description": "개체 간의 연결 누락",
             "items": [
                 {
-                    "description": "패드 1 [CORE_GROUP_OK]의 TP37 위F.Cu",
+                    "description": "배선 [CORE_GROUP_OK] on F.Cu, 길이 0.4070 mm",
                     "pos": {
                         "x": 128.35,
                         "y": 112.3
                     },
-                    "uuid": "514abfcf-c62e-4774-af5b-bf3669f06253"
+                    "uuid": "b8ed2225-5d1c-4481-a794-23e84f5d836e"
                 },
                 {
                     "description": "패드 5 [CORE_GROUP_OK]의 U22 위B.Cu",

@@ -1,20 +1,202 @@
 {
-  "source_sha256": "84eff279f806620de980def24cf431c1f96e689171ad964b31094fe245df0ebe",
-  "candidate_sha256": "b28539d52d6d35def63f59884bcbfdc09c71f86b6b8a8a6e2e395a719c164638",
-  "method": "Single explicit .8 mm VBUS label after native review; no copper changes",
-  "added_text": {
-    "uuid": "01487418-8e77-471a-9721-df4fcfb4b00a",
-    "text": "VBUS",
-    "position_mm": [
-      125.52,
-      75.4
+  "source_sha256": "397af1fca40e4c565e7cc5ec4191bdfdf0a2c34b1c359ad7d3cc8337e00ade39",
+  "candidate_sha256": "174dd1d38c5414bd7f064bfdbd48fd55a499b33037475aea3a7aa4bf7acfe70d",
+  "method": "Exact reviewed copper delta integration; no routing search",
+  "integrated_delta_path": "build\\card-eight-manual-io-shape9-v4\\delta.json",
+  "integrated_delta_sha256": "0ab4dd883a422e9195608cc212e07eb2348626199f46944d33da70ebc46929e7",
+  "delta": {
+    "source": "build\\card-eight-manual-io-closure9-v3\\candidate.kicad_pcb",
+    "source_sha256": "4e9a18433aceeae493ef1c1ad1db6e5d577a019728fed0e15330e72da409aeb3",
+    "candidate": "build\\card-eight-manual-io-shape9-v4\\candidate.kicad_pcb",
+    "candidate_sha256": "a9d546f99a6bdbf7a50005c97afb321e6ca5bccea8805dc19b8fff336e9b74de",
+    "manual_no_route_search": true,
+    "removed": [
+      {
+        "uuid": "02a3cf7c-d513-499b-93ee-23a812571a4e",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          103175000,
+          106475000,
+          103525000,
+          106475000
+        ]
+      },
+      {
+        "uuid": "8632804f-2eb3-4d9d-926d-325ce6667fd4",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          103525000,
+          106475000,
+          103600000,
+          106400000
+        ]
+      },
+      {
+        "uuid": "9a08d376-343c-4e06-bcc1-6910ab67f50f",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          102940000,
+          106700000,
+          103175000,
+          106475000
+        ]
+      },
+      {
+        "uuid": "aa36ce69-a974-487d-844e-995cb01e63fc",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          103600000,
+          106400000,
+          104225000,
+          106400000
+        ]
+      },
+      {
+        "uuid": "68c6eb34-caa3-4f68-aa1c-ef841cf1feea",
+        "key": [
+          "track",
+          "DONE",
+          10,
+          100000,
+          102225000,
+          106450000,
+          102550000,
+          106850000
+        ]
+      },
+      {
+        "uuid": "7f738bac-5220-457d-87a9-cbcaa8c071f7",
+        "key": [
+          "track",
+          "DONE",
+          10,
+          100000,
+          102550000,
+          106850000,
+          102700000,
+          106700000
+        ]
+      },
+      {
+        "uuid": "edb28225-1b33-4733-9365-9d1c1fdc60cf",
+        "key": [
+          "track",
+          "DONE",
+          10,
+          100000,
+          102700000,
+          106700000,
+          102940000,
+          106700000
+        ]
+      },
+      {
+        "uuid": "30f28e23-9fe0-4c7d-a975-1caa6ab241eb",
+        "key": [
+          "track",
+          "/debug/DONE_BUF",
+          2,
+          100000,
+          103612500,
+          112350000,
+          104400000,
+          111400000
+        ]
+      },
+      {
+        "uuid": "4adcf059-2fbb-4169-84f7-d7a83af99bd4",
+        "key": [
+          "track",
+          "/debug/DONE_BUF",
+          2,
+          100000,
+          104125000,
+          111600000,
+          104400000,
+          111400000
+        ]
+      }
     ],
-    "size_mm": [
-      0.8,
-      0.8
+    "added": [
+      {
+        "uuid": "42eef271-62a1-4deb-9a3c-033191b70f23",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          102940000,
+          106700000,
+          103500000,
+          106400000
+        ]
+      },
+      {
+        "uuid": "3ee02bee-fbbe-4ba3-933c-910bba90aae8",
+        "key": [
+          "track",
+          "DONE",
+          8,
+          100000,
+          103500000,
+          106400000,
+          104225000,
+          106400000
+        ]
+      },
+      {
+        "uuid": "b7783d56-8c4e-4e8f-a379-5ce304a78935",
+        "key": [
+          "track",
+          "DONE",
+          10,
+          100000,
+          102225000,
+          106450000,
+          102475000,
+          106700000
+        ]
+      },
+      {
+        "uuid": "887d7537-1249-4665-a837-b08d406ec46d",
+        "key": [
+          "track",
+          "DONE",
+          10,
+          100000,
+          102475000,
+          106700000,
+          102940000,
+          106700000
+        ]
+      },
+      {
+        "uuid": "731da85d-4ea2-4bd5-8cb7-0a24d735d64b",
+        "key": [
+          "track",
+          "/debug/DONE_BUF",
+          2,
+          100000,
+          103612500,
+          112350000,
+          104125000,
+          111600000
+        ]
+      }
     ],
-    "thickness_mm": 0.12,
-    "layer": "F.SilkS"
-  },
-  "supersedes_label_only_candidate_sha256": "8d7d71767ca2da0045adaf4636e97424b7abd11486dc67d5b0da744552f44985"
+    "all_other_original_Cu_UUID_net_geometry_exact": true,
+    "non_copper_blocks_exact": true
+  }
 }
