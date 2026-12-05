@@ -187,3 +187,10 @@ IO 중앙의 0.32/0.34/0.35 mm 구간을 0.34 mm로 통일하고 IO 동쪽 및 T
 | TX_1V1 | −1.473 |
 | AUX_2V5 | +1.865 |
 | SERDES_2V5 | +3.657 |
+
+
+## INPUT_OK 연결 후 전원 재계산
+
+In4 IO와 양쪽 GND 동박 변경을 반영해 다시 풀었다. 85°C 최소 동박 가정에서 IO 복귀 여유는 −0.4733→−0.4752 mV이며, CORE·SERDES·RX·TX 변화는 절댓값 0.0003 mV 이하다. IO_1V8 **−0.475 mV**, SERDES_1V1 **−0.366 mV**, RX_1V1 **−1.206 mV**, TX_1V1 **−1.473 mV**가 제작 보류 항목이다. [전원 모델](data/card-manual-review/rail-ground-after-input-ok-20261205.json) · [배선과 기준면 결과](card-startup-input-ok.md)
+
+별도로 바로 전 PCB의 동일한 모델에서 현행 Murata BLM18SG121TN1D의 사양서 시험 후 DCR 한도 35 mΩ를 넣었다. 기존 설계 예산 31.25 mΩ에서 35 mΩ로 바꾸면 복귀 여유는 SERDES −0.741 mV, RX −1.318 mV, TX −1.698 mV다. 채택한 10 kΩ 정밀 하단의 납땜열 편차를 추가하면 IO −1.787 mV와 TX −2.308 mV가 된다. R9/R10 9.09 kΩ/10.2 kΩ도 이 보수 조건에서는 TX −0.110 mV이며 IO 개선은 별도로 필요하다. 35 mΩ는 제조사 지정 시험 후 한도이며 이 문서에서는 85°C 동작 저항 보증값으로 사용하지 않았다. 부품과 회로 변경은 채택하지 않았다. [비드와 분압 민감도](data/card-manual-review/bead-dcr-after-test-screen-20261205.json) · [Murata BLM18SG121TN1D 사양서 p.3](https://atta.szlcsc.com/upload/public/pdf/source/20200713/C333843_B8F5C6D3D337DEB44BF8F8376FA9F97D.pdf#page=3)

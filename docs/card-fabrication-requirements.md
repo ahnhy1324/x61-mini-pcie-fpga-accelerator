@@ -43,11 +43,11 @@ Cu 중심 z(F/In1/In2/In3/In4/B)는 **0.0175 / 0.1519 / 0.4369 / 0.5809 / 0.8659
 
 기존 JLC 계산은 공칭 35µm Cu 표기와 별도로 **도금 후 trace 1.6mil = 40.64µm**, 상부 폭 감소 0.5mil, mask above trace 0.6mil, substrate/between-trace coating 1mil, Dk 3.8인 공정 모델을 사용했다. 이 조건에서 각각 **99.570Ω / 89.584Ω**다. 이 수치는 PCBWay의 다른 도금·etch·mask 단면에서 자동으로 성립하지 않는다. 실제 단면을 넣은 제조사 계산과 coupon 검사로 위 허용 범위를 확인한다. [원본 계산 자료](../hardware/x61_accel/jlc-primary-sources), [JLC 계산기](https://jlcpcb.com/pcb-impedance-calculator)
 
-완성 윤곽은 최종 Edge.Cuts를 따르는 full Mini Card 30×50.95mm 형상이며 USB-C notch·체결부·key 위치를 보존한다. 현재 8층 검토본에는 pad/drill **0.40/0.20 mm 534개와 0.35/0.15 mm 130개**가 있다. 두 치수의 공칭 환형 링은 0.10 mm다. 발주 조건에는 CAD 드릴 지름과 완성 홀을 구분해, 홀 지름 공차·동 도금·등록 오차를 합친 최소 잔여 링을 제조사가 회신하도록 명시한다. PCBWay는 공개 공정표에서 0.15 mm 기계 완성 홀과 충전 가능 범위를 제시한다. 두 규격의 충전·평탄화·동 캡, 1.0 mm급 맞춤 8층 적층 및 접점 가공을 조합한 주문은 CAM 확인이 필요하다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
+완성 윤곽은 최종 Edge.Cuts를 따르는 full Mini Card 30×50.95mm 형상이며 USB-C notch·체결부·key 위치를 보존한다. 현재 8층 검토본에는 pad/drill **0.40/0.20 mm 533개와 0.35/0.15 mm 133개**가 있다. 두 치수의 공칭 환형 링은 0.10 mm다. 발주 조건에는 CAD 드릴 지름과 완성 홀을 구분해, 홀 지름 공차·동 도금·등록 오차를 합친 최소 잔여 링을 제조사가 회신하도록 명시한다. PCBWay는 공개 공정표에서 0.15 mm 기계 완성 홀과 충전 가능 범위를 제시한다. 두 규격의 충전·평탄화·동 캡, 1.0 mm급 맞춤 8층 적층 및 접점 가공을 조합한 주문은 CAM 확인이 필요하다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
 
 실제 CAD에서 **관통 비아 171개**의 드릴이 외층 SMT 랜드와 겹친다. 이 중 42개가 0.15 mm 드릴이다. 171개 비아는 양면을 합쳐 202개 랜드와 겹치며, 그중 180개 랜드에 페이스트 층이 있다. CAM에는 [좌표·레퍼런스·면·홀 지름 목록](data/card-manual-review/via-process-inventory.json)을 전달해 충전·평탄화 및 동 캡 지정, 캡 위 솔더 마스크 개구와 스텐실을 확인한다. 드릴이 랜드에 닿지 않아도 부품 아래 있거나 마스크 개구에 인접한 비아는 별도로 확인한다. 현재 설계는 관통 비아를 사용한다.
 
-표준 드릴로 바꿀 수 있는 비아 47개를 0.40/0.20 mm로 확대했다. 182개를 모두 확대하는 시험에서는 구리 및 홀 간격 위반이 발생했다. 선폭·층수·패드·비아 중심과 전원 배선을 유지하면서 실장 랜드와 드릴 간격이 확보되는 위치만 변경했다. 확대 적용 시점의 KiCad 회로도 대조 오류와 DRC 규칙 오류는 각각 0건이었고 미연결은 4건이었다. 최신 검토본은 CORE_GROUP_OK와 U42 쪽 INPUT_OK를 연결해 미연결이 2건이다. [배선·연결 검사](data/card-manual-review/audit.json) · [Gerber·드릴 재가져오기](../review/data/fabrication.json)
+표준 드릴로 바꿀 수 있는 비아 47개를 0.40/0.20 mm로 확대했다. 182개를 모두 확대하는 시험에서는 구리 및 홀 간격 위반이 발생했다. 선폭·층수·패드·비아 중심과 전원 배선을 유지하면서 실장 랜드와 드릴 간격이 확보되는 위치만 변경했다. 확대 적용 시점의 KiCad 회로도 대조 오류와 DRC 규칙 오류는 각각 0건이었고 미연결은 4건이었다. 최신 검토본은 U4 쪽 INPUT_OK까지 연결해 CORE_EN 미연결 1건이 남았다. [배선·연결 검사](data/card-manual-review/audit.json) · [Gerber·드릴 재가져오기](../review/data/fabrication.json)
 
 
 ## Mini Card 접점 가공

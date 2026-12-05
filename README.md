@@ -6,7 +6,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[통합 설계 검토 화면](review/index.html)**, [현재 배선 후보·수정 전후](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 현행 카드와 벤치의 CAM 수치는 [제조 출력 감사](review/data/fabrication.json)를 기준으로 읽습니다.
 
-**최신 가속카드는 [8층 검토 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)와 [KiCad 검토 프로젝트](hardware/x61_accel/x61_accel-manual-review.kicad_pro)입니다.** 트랙 5,912개, 비아 664개, 기동 제어 미연결 2건, DRC 규칙 오류와 회로도 대조 오류는 각각 0건입니다. 네 전원의 최대 부하 복귀 여유가 음수여서 제작을 보류합니다. 같은 PCB의 거버·드릴·3D STEP·실크와 수정 전후를 통합 화면에서 확인할 수 있습니다. [현재 PCB 검사](docs/data/card-manual-review/status.json) · [전원 계산](docs/card-rail-drop-budget.md#a3-선폭-감사-후-전원-재계산) · [선폭과 기판 두께](docs/pcb-trace-width-review.md)
+**최신 가속카드는 [8층 검토 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)와 [KiCad 검토 프로젝트](hardware/x61_accel/x61_accel-manual-review.kicad_pro)입니다.** 트랙 5,935개, 비아 666개, CORE_EN 미연결 1건, DRC 규칙 오류와 회로도 대조 오류는 각각 0건입니다. 네 전원의 최대 부하 복귀 여유가 음수여서 제작을 보류합니다. 같은 PCB의 거버·드릴·3D STEP·실크와 수정 전후를 통합 화면에서 확인할 수 있습니다. [현재 PCB 검사](docs/data/card-manual-review/status.json) · [전원 계산](docs/card-rail-drop-budget.md#input_ok-연결-후-전원-재계산) · [INPUT_OK와 기준면 검토](docs/card-startup-input-ok.md) · [선폭과 기판 두께](docs/pcb-trace-width-review.md)
 
 기본 파일 `x61_accel.kicad_pcb`는 회로도 프로젝트와 짝을 이루는 이전 배치이며, 현재 배선의 편집 파일은 위 검토 경로에 있습니다. [6층 배선 이력](review/routing-six-layer-history.html)과 [입력 전원 분석 스냅샷](hardware/x61_accel/x61_accel-input-e887.kicad_pcb)을 보관합니다.
 

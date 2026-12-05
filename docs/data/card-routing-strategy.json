@@ -13,7 +13,7 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+  "latest_manual_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
   "latest_manual_unconnected": 4,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
@@ -62,6 +62,7 @@
     "CORE_GROUP_OK manually joined on F.Cu and In4.Cu with the west VIN clearance and the 0.40 mm IO supply bridge verified.",
     "CORE In2/In5 and IO In2 power-width improvements verified against GND, high-speed and Kelvin copper.",
     "INPUT_OK thermal branch closed; restored six CORE power pads; replaced two In2 IO width transitions with uniform traces.",
-    "Selected IO_1V8 and TX_1V1 necks, USB power width quantization, and isolated signal transitions reviewed against stored copper."
+    "Selected IO_1V8 and TX_1V1 necks, USB power width quantization, and isolated signal transitions reviewed against stored copper.",
+    "INPUT_OK closes from U4 to its existing monitor group through In4 and In5, with continuous In1/In6 reference copper."
   ]
 }

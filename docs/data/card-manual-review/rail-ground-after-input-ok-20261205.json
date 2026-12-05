@@ -1,0 +1,70 @@
+{
+  "previous_sha256": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+  "candidate_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+  "model_hashes": {
+    "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+    "SERDES_1V1": "5d69cb12e4855de47c6f79c28600f412c7867ed8f03301d84fb69e90724269a7",
+    "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+    "CORE_1V1": "075898a6334338d266c9a92d7759061a591f02ab6abc155672ad07dffa0e6322",
+    "IO_1V8": "0d197c0753a3d67bdb6be5c08acd71738a2a8a04dc087dd0ec3db1f6eccea4d4",
+    "GND": "e67f4d9f96f5da3a38ed72f9987727044114187cebd417f06381c5234810a16c"
+  },
+  "model_boards": {
+    "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "SERDES_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "CORE_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "IO_1V8": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+    "GND": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8"
+  },
+  "results": {
+    "CORE_1V1": {
+      "worst_load_release_margin_mV": 1.261756102019591,
+      "minimum_slow_falling_margin_mV": 3.351072119480196,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 5.521412129121755,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "IO_1V8": {
+      "worst_load_release_margin_mV": -0.47523696762131756,
+      "minimum_slow_falling_margin_mV": 2.517431584052856,
+      "high_voltage_margin_mV": 10.479414791801245,
+      "local_supply_drop_mV": 6.6875781115897714,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "SERDES_1V1": {
+      "worst_load_release_margin_mV": -0.36596302309577255,
+      "minimum_slow_falling_margin_mV": 4.604066713750647,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 1.4753935651305206,
+      "upstream_supply_drop_mV": 2.5336876329926135,
+      "bead_mV": 3.125
+    },
+    "RX_1V1": {
+      "worst_load_release_margin_mV": -1.2057779893852294,
+      "minimum_slow_falling_margin_mV": 4.401769913381042,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.7799666910267289,
+      "upstream_supply_drop_mV": 6.254360122598493,
+      "bead_mV": 0.9375
+    },
+    "TX_1V1": {
+      "worst_load_release_margin_mV": -1.4734276784045826,
+      "minimum_slow_falling_margin_mV": 3.9205287374183424,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.2798628118363431,
+      "upstream_supply_drop_mV": 6.0824121920378875,
+      "bead_mV": 1.875
+    }
+  },
+  "release_margin_delta_mV": {
+    "CORE_1V1": 0.00019715301735390156,
+    "IO_1V8": -0.0018915178822541123,
+    "SERDES_1V1": 0.00022264425196527604,
+    "RX_1V1": -2.729284251934416e-07,
+    "TX_1V1": -2.7886827269618664e-07
+  },
+  "scope": "Same static corner composition and operating-point assumptions as the established width audit. GND and IO are solved again. Core/supply circuit data and pre-existing margins are preserved as context. AUX is not included."
+}
