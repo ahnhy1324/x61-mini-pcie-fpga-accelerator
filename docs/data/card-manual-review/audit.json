@@ -1,6 +1,6 @@
 {
-  "source_sha256": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
-  "candidate_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+  "source_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+  "candidate_sha256": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
   "non_copper_token_proof": {
     "pass": true,
     "definition_counts": {
@@ -25,8 +25,8 @@
   },
   "native_errors": [],
   "counts": {
-    "unconnected": 1,
-    "tracks": 5935,
+    "unconnected": 0,
+    "tracks": 5948,
     "vias": 666
   },
   "all_numbered_pad_partition_audit": {
@@ -799,9 +799,7 @@
       ],
       "INPUT_OK": [
         [
-          "0dd6f6ac-a379-4fe2-9bd1-e6fb3b549e84"
-        ],
-        [
+          "0dd6f6ac-a379-4fe2-9bd1-e6fb3b549e84",
           "3707a14f-4514-4586-8da1-0f573574827c",
           "5191eb25-f52b-46f3-b5b1-49bcf59da312",
           "affdd0e9-a89e-46f9-af77-56f9a71fc36f",
@@ -3292,10 +3290,8 @@
         [
           "21b4983c-5c0b-437c-b4b0-f80dfc938427",
           "d7d8aff1-54d8-40ad-8020-d674a3984670",
+          "db6e9387-2dcb-47ca-89c9-4e9294ce9559",
           "f8123612-825c-45d8-89e3-58aa797c5140"
-        ],
-        [
-          "db6e9387-2dcb-47ca-89c9-4e9294ce9559"
         ]
       ],
       "CORE_GROUP_OK": [
@@ -22253,7 +22249,7 @@
           "key": "PLANE:d2df4306-743d-4c39-9082-5f615e92f4f7:14:0",
           "layer": "In6.Cu",
           "index": 0,
-          "area_mm2": 1023.0462094004422,
+          "area_mm2": 1004.9673325945162,
           "bounds_mm": [
             100.5005,
             70.5005,
@@ -22286,7 +22282,7 @@
           ]
         }
       ],
-      "source_connected_plane_area_mm2": 2046.219982650518,
+      "source_connected_plane_area_mm2": 2028.141105844592,
       "connected_component_count": 1,
       "via_spans": [
         {
@@ -27878,7 +27874,7 @@
               "key": "PLANE:d2df4306-743d-4c39-9082-5f615e92f4f7:14:0",
               "layer": "In6.Cu",
               "index": 0,
-              "area_mm2": 1023.0462094004422,
+              "area_mm2": 1004.9673325945162,
               "bounds_mm": [
                 100.5005,
                 70.5005,
@@ -28649,7 +28645,7 @@
             "ffab5e4d-8952-4bc6-8736-ccb5683a351e",
             "ffcf2d92-c800-443e-9c31-01137811c467"
           ],
-          "plane_area_mm2": 2046.219982650518,
+          "plane_area_mm2": 2028.141105844592,
           "source_connected": true
         }
       ]
@@ -30338,10 +30334,10 @@
       },
       "In6.Cu": {
         "connected_regions": 1,
-        "filled_area_mm2": 1023.0462094004422,
+        "filled_area_mm2": 1004.9673325945162,
         "zone_only_connected_regions": 1,
-        "positive_ground_copper_area_mm2": 1016.1750926841512,
-        "ground_copper_outside_saved_zone_mm2": 1.878642269341291
+        "positive_ground_copper_area_mm2": 998.1124124901891,
+        "ground_copper_outside_saved_zone_mm2": 1.8948388813061599
       }
     }
   },

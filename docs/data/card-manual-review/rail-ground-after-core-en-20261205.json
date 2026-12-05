@@ -1,0 +1,70 @@
+{
+  "previous_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+  "candidate_sha256": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280",
+  "model_hashes": {
+    "CORE_1V1": "075898a6334338d266c9a92d7759061a591f02ab6abc155672ad07dffa0e6322",
+    "IO_1V8": "0d197c0753a3d67bdb6be5c08acd71738a2a8a04dc087dd0ec3db1f6eccea4d4",
+    "TX_1V1": "71e698f5d9819b8219d8770e7c4e6d94b37d935426cfc942b05bcff4744f735d",
+    "SERDES_1V1": "5d69cb12e4855de47c6f79c28600f412c7867ed8f03301d84fb69e90724269a7",
+    "RX_1V1": "e3d0840b671a486dd15699b763203e5f24fa9eed89f020195bf8ced4beddd682",
+    "GND": "3039546215344546bee692780f6e73a85aecd86eb90a101c131453b0c00a1e85"
+  },
+  "model_boards": {
+    "CORE_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "IO_1V8": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
+    "TX_1V1": "5a33861cdf1ecc066c6b854153c97ec17329210f9a00750c8fed462b4096de41",
+    "SERDES_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "RX_1V1": "20099122f919fab7884cb2d334bb0d1fdd29be737e6ee46f07c948ad70ae5d47",
+    "GND": "7f9819cb53be933e054e734a73fba79b7e16d16c314aa3433915ab4caf70d280"
+  },
+  "results": {
+    "CORE_1V1": {
+      "worst_load_release_margin_mV": 1.2397007969579354,
+      "minimum_slow_falling_margin_mV": 3.3519438466955123,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 5.521412129121755,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "IO_1V8": {
+      "worst_load_release_margin_mV": -0.4856415164137545,
+      "minimum_slow_falling_margin_mV": 2.520563926965009,
+      "high_voltage_margin_mV": 10.469751274346653,
+      "local_supply_drop_mV": 6.6875781115897714,
+      "upstream_supply_drop_mV": 0.0,
+      "bead_mV": 0.0
+    },
+    "SERDES_1V1": {
+      "worst_load_release_margin_mV": -0.3878149863944017,
+      "minimum_slow_falling_margin_mV": 4.604736335814687,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 1.4753935651305206,
+      "upstream_supply_drop_mV": 2.5336876329926135,
+      "bead_mV": 3.125
+    },
+    "RX_1V1": {
+      "worst_load_release_margin_mV": -1.2878881485087983,
+      "minimum_slow_falling_margin_mV": 4.358928700618927,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.7799666910267289,
+      "upstream_supply_drop_mV": 6.254360122598493,
+      "bead_mV": 0.9375
+    },
+    "TX_1V1": {
+      "worst_load_release_margin_mV": -1.5564651479784715,
+      "minimum_slow_falling_margin_mV": 3.8765944691697403,
+      "high_voltage_margin_mV": 5.917935846239345,
+      "local_supply_drop_mV": 0.2798628118363431,
+      "upstream_supply_drop_mV": 6.0824121920378875,
+      "bead_mV": 1.875
+    }
+  },
+  "release_margin_delta_mV": {
+    "CORE_1V1": -0.02205530506165565,
+    "IO_1V8": -0.010404548792436963,
+    "SERDES_1V1": -0.02185196329862915,
+    "RX_1V1": -0.0821101591235689,
+    "TX_1V1": -0.08303746957388891
+  },
+  "scope": "85°C copper and same static load corners. All supply track/pad/barrel geometry and supply pours are identical. Ground geometry re-solved on the current 8-layer PCB. AUX requires separate composition."
+}

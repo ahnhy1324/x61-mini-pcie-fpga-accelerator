@@ -1,35 +1,11 @@
 {
   "$schema": "https://schemas.kicad.org/drc.v1.json",
   "coordinate_units": "mm",
-  "date": "2026-12-05T20:57:33+0900",
+  "date": "2026-12-05T21:12:04+0900",
   "kicad_version": "9.0.7",
   "schematic_parity": [],
   "source": "x61_accel.kicad_pcb",
-  "unconnected_items": [
-    {
-      "description": "개체 간의 연결 누락",
-      "items": [
-        {
-          "description": "비아 [CORE_EN] on F.Cu - B.Cu",
-          "pos": {
-            "x": 111.8,
-            "y": 82.7
-          },
-          "uuid": "c6eca3ac-8b10-4ecf-84eb-82c494e7d937"
-        },
-        {
-          "description": "배선 [CORE_EN] on B.Cu, 길이 0.2001 mm",
-          "pos": {
-            "x": 114.3,
-            "y": 112.5
-          },
-          "uuid": "e1b2064b-2451-4475-978d-94e8ef76fce2"
-        }
-      ],
-      "severity": "error",
-      "type": "unconnected_items"
-    }
-  ],
+  "unconnected_items": [],
   "violations": [
     {
       "description": "비아가 연결되지 않았거나 단 하나의 레이어에만 연결됨",
@@ -281,21 +257,6 @@
             "y": 85.39
           },
           "uuid": "c6e4f39c-3e49-48c7-9fdd-78dae74f42e5"
-        }
-      ],
-      "severity": "warning",
-      "type": "via_dangling"
-    },
-    {
-      "description": "비아가 연결되지 않았거나 단 하나의 레이어에만 연결됨",
-      "items": [
-        {
-          "description": "비아 [CORE_EN] on F.Cu - B.Cu",
-          "pos": {
-            "x": 111.8,
-            "y": 82.7
-          },
-          "uuid": "c6eca3ac-8b10-4ecf-84eb-82c494e7d937"
         }
       ],
       "severity": "warning",
