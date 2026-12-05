@@ -41,6 +41,37 @@ def threshold(trim, sign):
     return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
 
 
+def check_review_nets(nets):
+    jtag = {'TCK': ('3', '16', '2', 'T5'), 'TMS': ('4', '3', '5', 'U5'),
+            'TDI': ('5', '9', '7', 'R5'), 'TDO': ('6', '12', '10', 'V4')}
+    reports = {}
+    for signal, (header, mux_in, mux_out, ball) in jtag.items():
+        header_net = f'J2_{signal}'
+        fpga_net = f'JTAG_{signal}'
+        assert nets[header_net] == {('J2', header), ('U16', mux_in)}
+        assert ('U1', ball) in nets[fpga_net] and not nets[header_net] & nets[fpga_net]
+        if signal == 'TDO':
+            assert ('R59', '1') in nets[fpga_net]
+            assert nets['JTAG_TDO_MUX'] == {('R59', '2'), ('U16', mux_out)}
+        else:
+            assert ('U16', mux_out) in nets[fpga_net]
+        reports[signal] = {'header': header_net, 'mux_in': f'U16.{mux_in}',
+                           'mux_out': f'U16.{mux_out}', 'fpga': f'U1.{ball}'}
+    assert nets['JTAG_ISOLATE_N'] == {('R61', '2'), ('U16', '13'), ('U19', '4')}
+    assert nets['USB_DM'] == {('R45', '2'), ('U11', '6')}
+    assert {('R45', '1'), ('J3', 'A7'), ('J3', 'B7')} <= nets['USB_DM_PORT']
+    assert not (nets['USB_DM'] | nets['USB_DM_PORT']) & nets['USB_VBUS_5V']
+    assert {('U12', '7'), ('U30', '1')} <= nets['USB_CC_HIGH_N']
+    assert ('U12', '8') in nets['USB_CC_OUT2'] and all(ref != 'U30' for ref, _ in nets['USB_CC_OUT2'])
+    assert ('U30', '6') in nets['USB_PWREN_N']
+    assert {('U30', '4'), ('U31', '3')} <= nets['USB_MAIN_EN']
+    assert ('R15', '1') in nets['SELECTED_3V3']
+    assert nets['INPUT_FAULT_N'] == {('U2', '4'), ('R15', '2'), ('TP6', '1')}
+    return {'jtag_mux_paths': reports, 'jtag_enable': 'JTAG_ISOLATE_N',
+            'usb_data_minus_vbus_separate': True, 'usb_cc_gate': 'U12.7 OUT1 and USB_PWREN_N',
+            'input_fault_pullup': 'R15.1 SELECTED_3V3'}
+
+
 def startup_timing(nets):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
@@ -97,7 +128,8 @@ def validate(candidate, original):
                   for name, nodes in nets.items() if any(row[0] == 'U1' for row in nodes)}
     assert fpga_before == fpga_after
     return {'candidate_nets': len(nets), 'fpga_pin_nodes': sum(len(nodes) for _, nodes in fpga_after),
-            'unchanged_nets': sum(old.get(net) == members for net, members in nets.items())}
+            'unchanged_nets': sum(old.get(net) == members for net, members in nets.items()),
+            'review_nets': check_review_nets(nets)}
 
 
 def main():

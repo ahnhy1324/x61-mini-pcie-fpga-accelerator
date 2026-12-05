@@ -9,7 +9,39 @@
   "connectivity": {
     "candidate_nets": 422,
     "fpga_pin_nodes": 381,
-    "unchanged_nets": 403
+    "unchanged_nets": 403,
+    "review_nets": {
+      "jtag_mux_paths": {
+        "TCK": {
+          "header": "J2_TCK",
+          "mux_in": "U16.16",
+          "mux_out": "U16.2",
+          "fpga": "U1.T5"
+        },
+        "TMS": {
+          "header": "J2_TMS",
+          "mux_in": "U16.3",
+          "mux_out": "U16.5",
+          "fpga": "U1.U5"
+        },
+        "TDI": {
+          "header": "J2_TDI",
+          "mux_in": "U16.9",
+          "mux_out": "U16.7",
+          "fpga": "U1.R5"
+        },
+        "TDO": {
+          "header": "J2_TDO",
+          "mux_in": "U16.12",
+          "mux_out": "U16.10",
+          "fpga": "U1.V4"
+        }
+      },
+      "jtag_enable": "JTAG_ISOLATE_N",
+      "usb_data_minus_vbus_separate": true,
+      "usb_cc_gate": "U12.7 OUT1 and USB_PWREN_N",
+      "input_fault_pullup": "R15.1 SELECTED_3V3"
+    }
   },
   "thresholds": {
     "CORE_1V1": {
