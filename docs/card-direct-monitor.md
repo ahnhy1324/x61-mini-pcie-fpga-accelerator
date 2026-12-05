@@ -56,6 +56,14 @@ NT8을 C11 쪽 1번 패드 중심 `(116.495, 80.225) mm`에 고정한 채 −45�
 
 KiCad에서 영역을 다시 채우고, F.Cu와 B.Cu의 PCIe 데이터 12개, REFCLK 6개, USB 6개 넷·층 조합을 각각 인접 In1/In6 GND에 투영했다. 신호 비아 중심 반경 0.55 mm와 Mini Card 접점 진입부 `Y ≥ 118.05 mm`를 제외한 중심선 공백은 모두 0 mm이며, 진입부를 포함한 수치도 JSON에 보관했다. 트랙·비아 160개 항목의 좌표·층·폭·드릴을 대조했다. In1/In6의 양의 접지 동박을 이전판과 비교한 대칭 차집합 면적은 두 층 모두 0 mm²였다. 제조사 적층과 비아 전환부 임피던스, 실물 파형 확인은 제작 검토 항목이다. [중심선·접지면 좌표 검사](data/card-direct-monitor.json) · [TI 고속 인터페이스 배치 지침 §2.4](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf#page=6)
 
+### In5 보호 입력 전원선
+
+`VIN_PROTECTED`의 `(107.65, 91.35) → (107.65, 92.95) mm` 사이에서 0.50 → 0.35 → 0.60 mm로 바뀌던 선폭을 **0.50 mm**로 통일했다. 접지 비아 옆 본선을 0.08 mm 옮기고 45°로 이었다. `USB_BRIDGE_5V` 비아까지 가장 가까운 동박 간격 **0.140 mm**와 드릴 가장자리 간격 **0.240 mm**는 이전판과 같다. 0.15 mm를 옮긴 시험본의 `USB_CC_HIGH_N` 간격은 0.108 mm였으며 KiCad에서 이격 위반이 나왔다. [전원선 전후 확대](../review/a3-direct-monitor/input-feed-width.png)
+
+85°C, 내층 최소 동박 24.9 µm, 비아 벽 16 µm의 저항 모델로 다시 계산했다. 동일 부하에서 U2.6에서 C11.1까지의 양전원 동박 강하는 **20.307 → 20.139 mV**, X61 슬롯 입력 조건의 C11 복귀 여유는 **+15.867 → +16.042 mV**다. 보호 입력의 전압은 실제 감시 IC까지 배선한 뒤 검증한다. [기판 해시·이격 좌표·전원 계산](data/card-direct-monitor.json)
+
 KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일치가 각 0건이다. **미연결은 4건**이다. U43.16–CORE, U43.15–SERDES 1.1 V, U20.9–보호 입력, U20.8–SERDES AUX가 남았다. 각 네트의 분압기는 서로 연결되어 있으며 감시기까지의 경로가 남아 있다. 새 회로에 대한 제조 출도에는 이 배선과 전압 검증이 필요하다.
+
+U43의 RX를 14번에서 16번으로 옮기는 PCB 시험에서 RX를 연결하고 CORE와 SERDES의 랜드 바깥에 비아 후보를 확보했다. CORE 분압기 쪽에는 연결 가능한 비아 후보가 없었고, SERDES 양쪽 후보를 0.125 mm 신호선과 기존 홀 이격으로 연결할 층내 경로도 찾지 못했다. 시험에서 U20 근처로 옮긴 보호 입력과 SERDES AUX 분압기는 검출 입력 구간이 짧아졌지만, 두 분압기의 Kelvin 픽업 인입을 완성하지 못했다. 현행판은 기존 핀 할당과 분압기 배치를 사용한다.
 
 Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 301행과 실장 좌표 271행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. 같은 KiCad 기판에서 생성한 조립 STEP은 ZIP의 `Evidence/3D`에 있다. [전면 Gerber와 CAD 비교](../review/a3-direct-monitor/top-gerber-vs-cad.png) · [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [전면 3D](../review/a3-direct-monitor/assembly-top.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)

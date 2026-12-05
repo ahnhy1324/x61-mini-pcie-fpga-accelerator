@@ -28,6 +28,8 @@
 
 후속판의 NT8을 C11 입력 접점을 중심으로 회전했다. `KELVIN_VIN_PROTECTED`와 `SW_U3` 사이의 전면 동박 이격은 **0.197 → 0.509 mm**다. PCIe·REFCLK·USB의 24개 넷·층 조합에서 접점 진입부와 비아 주위를 제외한 인접 접지면 중심선 공백은 모두 0 mm다. [전후 동박 확대](../review/a3-direct-monitor/input-kelvin-clearance.png) · [접지면 검사와 계측 범위](card-direct-monitor.md#입력-감지선과-고속-리턴-경로)
 
+후속판 `VIN_PROTECTED`의 In5 구간을 일정한 0.50 mm로 다시 그렸다. 기존 0.35 mm 목을 없애고 인접 동박과 드릴 이격 0.140/0.240 mm를 유지했다. 85°C 저항 모델의 U2.6–C11.1 강하는 20.307 → 20.139 mV다. [In5 전원선 확대](../review/a3-direct-monitor/input-feed-width.png) · [좌표와 전원 계산](card-direct-monitor.md#in5-보호-입력-전원선)
+
 Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·15의 각 분압기를 연속 와이어와 접점으로 다시 그려, 켈빈 입력에서 아래쪽 GND와 SENSE 분기까지 따라갈 수 있게 했다. 422개 넷의 연결은 모두 일치한다. BOM에는 U1 주문 품번과 R15의 연결 목적을 명시하고, 최신 KiCad 실장 좌표 269개를 대조했다. 8층 PCB에서 Gerber 15개와 PTH/NPTH 드릴을 다시 생성했고, 이전에 검증한 출력과 형상 및 X2 속성을 모두 대조했다. [최신 검사 요약 및 해시](data/a3-review-recheck.json) · [5장 상세 PDF와 240 dpi 페이지](#p2)
 
 ## P0

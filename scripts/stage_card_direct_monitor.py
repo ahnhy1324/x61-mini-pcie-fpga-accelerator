@@ -351,6 +351,24 @@ def reroute_input_kelvin_pickup(board):
     draw(board, net, pcb.F_Cu, .125, pickup, (117.091447, 79.628553), join)
 
 
+def widen_input_feed(board):
+    # Shift the narrow In5 run 0.08 mm east around the ground via. The
+    # initial vertical lead preserves the separation from the USB 5 V via.
+    net = 'VIN_PROTECTED'
+    existing = ((107.65, 91.35), (107.65, 91.75), (107.65, 92.55), (107.65, 92.949999))
+    obsolete = {frozenset((a, z)) for a, z in zip(existing, existing[1:])}
+    for track in list(board.GetTracks()):
+        if track.Type() != pcb.PCB_TRACE_T or track.GetNetname() != net or track.GetLayer() != pcb.In5_Cu:
+            continue
+        endpoints = frozenset((coords(track.GetStart()), coords(track.GetEnd())))
+        if endpoints in obsolete:
+            board.Delete(track)
+            obsolete.remove(endpoints)
+    assert not obsolete
+    draw(board, net, pcb.In5_Cu, .50, existing[0], (107.65, 91.45),
+         (107.73, 91.53), (107.73, 92.869999), existing[-1])
+
+
 def connect_local(board):
     draw(board, 'MONITOR_PG_REF', pcb.B_Cu, .125, (124.15, 96.2), (124.15, 95.95),
          (124.30, 95.80), (124.40, 95.80), (125.10, 96.50), (125.10, 98.05), (124.80, 98.35))
@@ -553,6 +571,7 @@ def stage_layout(output, footprints, netlist):
     remove_timer_branches(board)
     connect_timers(board)
     reroute_input_kelvin_pickup(board)
+    widen_input_feed(board)
     assert board.GetCopperLayerCount() == 8
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
