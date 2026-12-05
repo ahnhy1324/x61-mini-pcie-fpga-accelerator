@@ -110,12 +110,14 @@ def capacitive_ports(copper, esr):
     return evaluate
 
 
-def ac_screen(copper, frequencies, bead, bulk_uF, small_count):
+def ac_screen(copper, frequencies, bead, bulk_uF, small_count, local_caps=None):
     n = small_count+1
     jomega = 2j*np.pi*frequencies
-    cap_c = np.r_[bulk_uF, [.070]*small_count]*1e-6
-    cap_z = (np.r_[.012,[.035]*small_count] + jomega[:, None]*np.r_[1.5,[.8]*small_count]*1e-9
-             + 1/(jomega[:, None]*cap_c))
+    local = local_caps if local_caps is not None else [(.070, .035)] * small_count
+    assert len(local) == small_count
+    cap_c = np.r_[bulk_uF, [c for c, _ in local]] * 1e-6
+    cap_z = (np.r_[.012, [r for _, r in local]] + jomega[:, None] * np.r_[1.5, [.8]*small_count] * 1e-9
+             + 1 / (jomega[:, None] * cap_c))
     impedance = copper + (bead + .020 + jomega*3e-9)[:, None, None]
     matrix = impedance[:, :n, :n].copy()
     matrix[:, range(n), range(n)] += cap_z

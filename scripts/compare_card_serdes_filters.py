@@ -70,12 +70,14 @@ def plot_release(output, waves, high_budget):
 
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
              source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140,
-             bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None):
+             bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None, local_caps=None):
     """Solve shared local reservoir and three filtered branches over one step."""
     sizes = [len(mesh) - 1 for mesh in rail_copper]
-    caps = [np.r_[bulk, np.full(n - 1, .070)] for bulk, n in zip(bulk_uF, sizes)]
-    esr = [np.r_[bulk_esr, np.full(n - 1, .035)]
-           for bulk_esr, n in zip(np.broadcast_to(bulk_esr_ohm, (3,)), sizes)]
+    local = local_caps if local_caps is not None else [[(.070, .035)] * (n - 1) for n in sizes]
+    assert [len(row) + 1 for row in local] == sizes
+    caps = [np.r_[bulk, [c for c, _ in row]] for bulk, row in zip(bulk_uF, local)]
+    esr = [np.r_[value, [r for _, r in row]]
+           for value, row in zip(np.broadcast_to(bulk_esr_ohm, (3,)), local)]
     has_series_damper = damper_series_nH is not None
     if damping is not None and not has_series_damper:
         damping_uF, damping_ohm = damping

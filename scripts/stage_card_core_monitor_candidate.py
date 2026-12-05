@@ -94,6 +94,45 @@ def trial_values(path, changes):
     path.write_text(source, encoding='utf-8', newline='\n')
 
 
+def remove_divider(text, rail, upper, lower, x, y):
+    """Remove just the divider cell while leaving the comparator's SENSE label."""
+    refs = set()
+    wires = labels = junctions = notes = 0
+    for match in reversed(list(re.finditer(
+            r'\((?:symbol\s+\(lib_id\s+"Device:R"|wire\s|global_label\s|junction\s|text\s)', text))):
+        part = _expression(text, match.start())
+        if part.startswith('(symbol'):
+            ref = re.search(r'\(property "Reference" "([^"]+)"', part)[1]
+            if ref not in (upper, lower):
+                continue
+            refs.add(ref)
+        elif part.startswith('(wire'):
+            vertices = re.findall(r'\(xy ([\d.]+) ([\d.]+)\)', part)
+            if not all(x - .01 <= float(px) <= x + 5.09 and y - 11.44 <= float(py) <= y + 44.46
+                       for px, py in vertices):
+                continue
+            wires += 1
+        else:
+            px, py = map(float, re.search(r'\(at ([\d.-]+) ([\d.-]+)', part).groups())
+            if part.startswith('(global_label'):
+                if not (x - .01 <= px <= x + 5.09 and y - 11.44 <= py <= y + 44.46):
+                    continue
+                label = re.search(r'\(global_label "([^"]+)"', part)[1]
+                assert label in ('KELVIN_' + rail, 'SENSE_' + rail, 'GND'), label
+                labels += 1
+            elif part.startswith('(junction'):
+                if abs(px - x) > .01 or abs(py - y - 17.78) > .01:
+                    continue
+                junctions += 1
+            else:
+                if not part.startswith(f'(text "{rail}  1.068 V UV (nom.)"'):
+                    continue
+                notes += 1
+        text = text[:match.start()] + text[match.start()+len(part):]
+    assert (refs, wires, labels, junctions, notes) == ({upper, lower}, 8, 3, 1, 1), rail
+    return text
+
+
 def page_text(source):
     name = source.stem
     text = source.read_text(encoding='utf-8')
@@ -149,37 +188,7 @@ def page_text(source):
     installed = REUSE[name]
     for index, (rail, top, bottom) in enumerate(installed):
         x, y = ((304.8, 53.34), (215.9, 144.78))[index] if main else ((215.9, 53.34), (304.8, 53.34))[index]
-        for ref, yy in ((top, y), (bottom, y+35.56)):
-            for match in re.finditer(r'\(symbol\s+\(lib_id\s+"Device:R"', text):
-                candidate = _expression(text, match.start())
-                if f'(property "Reference" "{ref}"' not in candidate:
-                    continue
-                xy = tuple(map(float, re.search(r'\(at ([\d.]+) ([\d.]+) ', candidate).groups()))
-                assert xy == (x, round(yy, 2)), (ref, xy)
-                # Remove the two original instances and connected wire/label stubs.
-                # Existing U20/U21 labels remain on their original comparator pins.
-                remove = [candidate]
-                for pin_y in (yy-3.81, yy+3.81):
-                    wire_pattern = fr'\(wire \(pts \(xy {x:g} {pin_y:g}\) \(xy [\d.]+ ([\d.]+)\)\)'
-                    wire = re.search(wire_pattern, text)
-                    assert wire, (ref, pin_y)
-                    end_y = wire[1]
-                    remove.append(_expression(text, wire.start()))
-                    bend = re.search(fr'\(wire \(pts \(xy {x:g} {end_y}\) \(xy ([\d.]+) {end_y}\)\)', text)
-                    label_x = bend[1] if bend else f'{x:g}'
-                    if bend:
-                        remove.append(_expression(text, bend.start()))
-                    label = re.search(fr'\(global_label "[^"]+" \(shape input\) \(at {label_x} {end_y} ', text)
-                    assert label, (ref, label_x, end_y)
-                    remove.append(_expression(text,label.start()))
-                for element in remove:
-                    text = text.replace(element, '', 1)
-                break
-            else:
-                raise ValueError(ref)
-        title_match = re.search(fr'\(text "{rail}  1\.068 V UV \(nom\.\)"', text)
-        assert title_match, rail
-        text = text.replace(_expression(text, title_match.start()), '', 1)
+        text = remove_divider(text, rail, top, bottom, x, y)
     rails = [r for r, _, _ in installed]
     ic('U43' if main else 'U44', AMP, 139.7, 129.54,
        {'4':'GND','8':'VIN_PROTECTED','3':'KELVIN_'+rails[0],'1':'SENSE_'+rails[0],
@@ -246,6 +255,15 @@ def add_polymer_dampers(path, symbols_path):
     path.write_text(source.replace(tail, '\n' + '\n'.join(body) + '\n' + tail, 1), encoding='utf-8', newline='\n')
 
 
+def stage_project(output):
+    output.mkdir(parents=True, exist_ok=True)
+    for source in list(CARD.glob('*.kicad_sch')) + list(CARD.glob('*.kicad_sym')) + [CARD/'sym-lib-table', CARD/'fp-lib-table']:
+        shutil.copyfile(source, output/source.name)
+    shutil.copytree(CARD/'x61.pretty', output/'x61.pretty', dirs_exist_ok=True)
+    for suffix in ('kicad_pro','kicad_dru'):
+        shutil.copyfile(CARD/f'x61_accel-manual-review.{suffix}', output/f'x61_accel.{suffix}')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
@@ -255,12 +273,7 @@ def main():
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / 'build'):
         parser.error('output must stay in build/')
-    output.mkdir(parents=True, exist_ok=True)
-    for source in list(CARD.glob('*.kicad_sch')) + list(CARD.glob('*.kicad_sym')) + [CARD/'sym-lib-table', CARD/'fp-lib-table']:
-        shutil.copyfile(source, output/source.name)
-    shutil.copytree(CARD/'x61.pretty', output/'x61.pretty', dirs_exist_ok=True)
-    for suffix in ('kicad_pro','kicad_dru'):
-        shutil.copyfile(CARD/f'x61_accel-manual-review.{suffix}', output/f'x61_accel.{suffix}')
+    stage_project(output)
     parts = []
     for name in REUSE:
         source = CARD/f'{name}.kicad_sch'
