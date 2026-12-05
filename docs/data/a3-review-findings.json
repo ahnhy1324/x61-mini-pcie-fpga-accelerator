@@ -10366,6 +10366,51 @@
           "dy": -0.35
         }
       }
+    },
+    "ft232h_decoupling": {
+      "datasheet": "https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45",
+      "document_revision": "2.2",
+      "figure": "6.1 Bus Powered Configuration Example 1, 5 V",
+      "figure_optional_4p7uF": "N.F. on both VPHY and VPLL",
+      "filtered_channels": {
+        "USB_VPHY3V3": [
+          [
+            "C100",
+            "1"
+          ],
+          [
+            "FB20",
+            "2"
+          ],
+          [
+            "U11",
+            "3"
+          ]
+        ],
+        "USB_VPLL3V3": [
+          [
+            "C101",
+            "1"
+          ],
+          [
+            "FB21",
+            "2"
+          ],
+          [
+            "U11",
+            "8"
+          ]
+        ]
+      },
+      "local_100nF": [
+        "C100",
+        "C101"
+      ],
+      "installed_bulk": {
+        "VREGIN": "C94",
+        "VCCD": "C96"
+      },
+      "decision": "Keep installed network matching manufacturer figure. Qualify ripple and USB high-speed enumeration with the card offboard."
     }
   },
   "p2": {
