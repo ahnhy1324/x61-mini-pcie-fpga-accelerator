@@ -1,5 +1,21 @@
 # A3 하드웨어·PCB 검토 결과
 
+현행 배선은 **8층, 트랙 5,789개, 비아 647개**다. 검사에서 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [통합 검토](../review/routing.html#a3-review) · [Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [BOM·CPL 패키지](../review/a3-assembly-review.zip) · [현행 조립 STEP](../review/3d/card-assembly.step)
+
+| 요청 | 현행 판정과 증빙 |
+|---|---|
+| P0-1 JTAG | 4개 J2 넷과 4개 FPGA 넷을 별개로 검사했다. TDO에는 R59가 직렬이며 U16의 active-low EN에 격리 신호가 들어간다. Sheet 3에 U16 경유를 명시했다. |
+| P0-2 D− | R45 양쪽이 VBUS와 분리됐다. 기존에 옮긴 VBUS 전원 라벨 위치와 USB 전원 넷을 재확인했다. |
+| P0-3 USB 1.5 A | U12.7 OUT1 유지. TI Table 3에서 1.5 A는 **L/H**, 3 A는 **L/L**이다. 기본 전류 또는 미접속은 OUT1이 H다. U30에는 브리지의 PWREN_N도 들어간다. |
+| P0-4 CAM | 이전 작업본은 다른 Gerber 15개와 657개의 드릴·슬롯을 포함했다. 이 작업본을 현행 출력 폴더 밖으로 옮겼으며, 현행판을 재출력해 U1 동박·마스크 각 381개, 전면 X2 패드 위치 647개, 드릴·슬롯 653개를 독립 파서로 대조했다. |
+| P0-5 내층 배선 | `In2.Cu`의 `USB_MAIN_3V3` 3구간을 0.30 mm 균일 폭으로 재작성했다. 선분은 **54→18개**, 각 구간의 인접 동박 최소 간격은 **0.1350 / 0.1485 / 0.1310 mm**다. 재출력한 17개 Gerber/Drill 파일 가운데 도형이 바뀐 파일은 In2 한 장이다. [전후 확대](../review/assets/artwork/card/coordinate-overlays/usb-inner-cleanup.png) |
+| P1-6 열 | 60/50°C 명목을 유지했다. 85°C 센서 상한과 FPGA 접합 한계가 겹쳐 X61 장착 계측 전에는 상향 근거가 부족하다. |
+| P1-7 전류 | TPS2553DBVR, R13 30.1 kΩ을 유지하고 R13 주문 품번을 BOM에 지정했다. 부품과 저항 공차를 포함한 계산은 **0.786–0.945 A**다. |
+| P1-8 Cff·CT·FAULT | C6/C10의 주문 품번을 지정했다. C152는 130 pF C0G 1%를 유지한다. 보증 시험점으로 사용할 수 있고 최솟값 128.7 pF는 TI의 명목 100 pF 기준 위다. R15의 SELECTED_3V3 풀업은 TP6·U2.4까지 대조했다. 후단 부하 스텝에서 SERDES/TX의 여유 부족 조건이 확인됐다. [과도응답](card-pdn-transient.md) |
+| P1-9 REFCLK·FT232H | R1/R2는 기본 DNP이며 둘 다 AC 커플링 앞이다. 뒤쪽에는 수신기 내부 DC 바이어스와 100 Ω 종단의 설정 및 파형 확인이 필요하다. FTDI의 5 V 버스 전원 회로도에 따라 VPHY/VPLL에 100 nF를 각각 실장한다. |
+| P1-10 기구·실크 | Full-Mini 맞물림 구역과 체결 영역은 아래 수치를 참조한다. U1/J3가 누락되던 3D 경로를 수정해 STEP·렌더를 새로 생성했다. VBUS 옆 U30과 D5 및 D1–D3는 실장 대상이며 R1/R2는 DNP다. [조립 사시도](../review/assets/3d/card-oblique.png) |
+| P2 전원·NC·감시 | 원래 4·7·8·14·15번 시트를 벡터 PDF와 240 dpi PNG로 내보냈다. 381볼 매핑, 8개 Kelvin 입력과 저전압 문턱을 대조했다. 아날로그 지연 소계는 86.309 ms이며 X61 cold boot의 시간 검증은 열려 있다. [5장 확대 PDF](schematics/x61-accelerator-A3-power-and-io-detail.pdf) |
+
 현행 KiCad 회로도의 ERC 오류·경고, 8층 PCB의 DRC 오류·경고·미연결·회로도 불일치는 각각 0건이다. 새 Gerber 15개와 PTH/NPTH Drill을 독립 파서로 읽어 동박 8층과 드릴·슬롯 653개를 대조했다. [치수·해시·넷 노드·볼별 결과](data/a3-review-findings.json) · [제조 출력 검사](../review/data/fabrication.json)
 
 검사 원본은 [KiCad ERC JSON](../review/fabrication/card-review-erc.json), [KiCad DRC JSON](data/card-manual-review/candidate-drc.json), [KiCad XML 넷리스트](../review/fabrication/card-review-netlist.xml)에서 확인할 수 있다. [검토 BOM](../hardware/x61_accel/bom-a2.csv)과 [SMT 실장 좌표](../review/fabrication/card-review-cpl.csv)는 269개 SMT 실장 대상을 대조한 자료다. `scripts/validate.ps1`에서 현재 배선과 원본 회로도를 함께 검사해 422개 넷, 번호 있는 패드 1,277개 및 지정 품번 62개를 대조했다.
@@ -17,7 +33,7 @@
 6. **U42 온도.** 현행 60°C 차단/50°C 명목 해제는 센서의 국부 PCB 온도다. TMP302B에 현행 strap을 쓰면 80/70°C가 되고, 85/75°C는 TRIPSET0도 VS로 바꿔야 한다. 85°C trip의 센서 오차 상한 87°C는 FPGA 상업용 접합 한계 85°C를 넘는다. 80°C와 75°C 후보는 접합–센서 온도차와 과도 오버슈트에 각각 3°C와 8°C만 남긴다. 장착 온도 상관을 확보하기 전까지 현행 설정을 적용한다. [TMP302 표 1](https://www.ti.com/lit/ds/symlink/tmp302.pdf#page=7) · [Lattice 데이터시트](https://www.latticesemi.com/view_document?document_id=50461) · [열 실측 방법](thermal-environment-design.md)
 7. **U2/R13.** PCB와 회로도의 U2는 active-high TPS2553DBVR이다. BOM의 제조사·주문 품번란에도 Texas Instruments TPS2553DBVR를 명시했다. TI 식과 ±1% 저항을 적용한 30.1 kΩ의 최소/명목/최대는 약 **0.786/0.860/0.945 A**다. 20 kΩ은 1.190/1.283/1.388 A, 16.9 kΩ은 1.413/1.512/1.626 A다. X61 CN10 세 접점 정적 부하 추정치는 0.452 A다. WWAN 스위치와 슬롯 공급 한계, 돌입·재기동 파형을 확인하기 전까지 30.1 kΩ을 사용한다. [TPS2553 §8.5.1](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) · [X61 WWAN 검증](host-validation.md)
 8. **Cff, C152, R15.** 전압 감시 상단 R100·R102·R104·R108·R110의 KOA 품번과 FB1–5의 Murata 품번을 회로도·PCB·BOM에 명시했다. 85°C 조립 확인 기준은 비드 45 mΩ 이하, U33 실효 RON 50 mΩ 이하다. C6/C10은 1.2 nF이며 TI의 12 µs/Rbottom 값은 각각 1.223/1.200 nF다. C15 3.3 nF는 3.061 nF 계산치보다 7.8% 크다. 시동과 부하 인가·해제 시 각 rail의 overshoot와 ringing을 계측한다. C152는 **130 pF C0G 1%**로, TI의 시험점 0.75/1.25/1.75 ms에 대응한다. **R15.1을 SELECTED_3V3로 옮겼다.** U2.4는 오픈 드레인이며 10 kΩ에서 명목 싱크 전류는 0.33 mA다. 3.3 V 입력이 남아 있으면 1.8 V가 사라진 뒤에도 TP6는 고장 여부를 나타낸다. GND에 대한 TP6와 SELECTED_3V3를 동시에 관측한다. 넷리스트의 유일한 핀 이동은 R15.1이며, 0.15 mm 관통 비아 한 개 추가와 기존 R15 랜드의 드릴 겹침 제거를 확인했다. [TPS62825A](https://www.ti.com/lit/ds/symlink/tps62825a.pdf) · [TPS3808](https://www.ti.com/lit/gpn/tps3808) · [TPS2553 FAULT 특성](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=7) · [R15 경로와 검증](data/a3-review-findings.json) · [열간 전원 검증 기준](card-rail-drop-budget.md#페라이트-비드와-입력-스위치-열간-검증)
-9. **REFCLK와 FT232H.** R1/R2는 DNP이며 C3/C4 뒤의 CLK_AC_P/N은 U1.Y11/Y12다. 호스트 클록과 실제 수신단 종단을 확인하고 FPGA 내장 100 Ω 차동 종단은 FPGA 설정 검증에 포함한다. A3와 같은 5 V 버스 전원 예제인 FTDI Figure 6.1은 VPHY와 VPLL의 4.7 µF 각각에 **N.F.**를 표시하며 두 100 nF를 실장한다. A3는 FB20/FB21 뒤에 C100/C101 100 nF를, 페라이트 앞 VCCD와 VREGIN에는 C96/C94 4.7 µF를 각각 실장하므로 현행 값을 유지했다. 외부 시험에서 VPHY/VPLL 리플과 USB 고속 열거 안정성을 확인한다. [FTDI Figure 6.1](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45)
+9. **REFCLK와 FT232H.** R1/R2는 DNP이며 C3/C4 뒤의 CLK_AC_P/N은 U1.Y11/Y12다. 호스트 클록과 실제 수신단 종단을 확인한다. AC 커플링 뒤 내부 DC 바이어스는 `REFCK_DCBIAS_EN`, 100 Ω 차동 종단은 `REFCK_RTERM`으로 각각 확인한다. 두 레지스터 항목과 파형 모두 브링업에서 확인한다. [Lattice SERDES 가이드, REFCK 제어](https://www.latticesemi.com/api/document/download?id=50463#page=90) A3와 같은 5 V 버스 전원 예제인 FTDI Figure 6.1은 VPHY와 VPLL의 4.7 µF 각각에 **N.F.**를 표시하며 두 100 nF를 실장한다. A3는 FB20/FB21 뒤에 C100/C101 100 nF를, 페라이트 앞 VCCD와 VREGIN에는 C96/C94 4.7 µF를 각각 실장하므로 현행 값을 유지했다. 외부 시험에서 VPHY/VPLL 리플과 USB 고속 열거 안정성을 확인한다. [FTDI Figure 6.1](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45)
 10. **기구·실크·실장.** Mini Card Rev. 1.2 Figure 2-7의 Full-Mini 무부품 구역은 접점 끝 기준 전면 3.20 mm, 키 주변 국부 4.20 mm, 하면 5.10 mm다. 전면 R5·R3·R26은 4.655/4.705/5.295 mm에 있어 이 도면의 전면 구역을 벗어난다. 하면 R22를 접점에서 1.00 mm 더 멀리 옮겨 **5.395 mm**를 확보했다. R118을 후면 내부로, R121과 C150을 전면으로 옮겼다. 접점 끝부터 새 조립 외곽까지 각각 13.255, 9.530, 5.615 mm다. **Full-Mini 규격의 전면·키·하면 맞물림 구역에 들어오는 부품은 0개다.** 하면을 5.60 mm까지 가정하면 R22·R120·U22는 실물 소켓과 대조가 필요하다. C150의 U22.14 공급 평면 경로는 1.507→1.427 mm, 커패시터의 접지 비아까지 0.600→0.528 mm다. 공급에 기존 관통 비아 한 번을 거친다. U22 전원 과도응답은 브링업에서 확인한다. 체결부 좌우 5.80 mm 사각형에서 외층·내층 구리 침범은 0건이며, R133의 하면 조립 외곽만 왼쪽 사각형에 0.040 mm 걸친다. R133 B.Fab 몸체 윤곽은 이 사각형 바깥이다. J3 STEP은 보드 하면에서 명목 0.385 mm 돌출되며, 실제 X61 소켓·스탠드오프·와셔와 삽입 각도의 확인이 남아 있다. R9·FLT·COK의 실크를 정리해 거버에서 확인했고, D1/D2/D3와 D5·U30은 현행 BOM 및 실장 좌표에 있다. [C150 주변 Gerber](../review/assets/artwork/card/coordinate-overlays/c150-bypass.png) · [양면 장착 구역 오버레이](../review/assets/artwork/card/coordinate-overlays/mini-keepout.png) · [Full-Mini 도면 Figure 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19) · [J3 공식 모델 검사](3d-review.md#j3-usb-c--hirose-공식-모델)
 
 ## P2
@@ -25,3 +41,28 @@
 - **Sheet 4.** Lattice caBGA381 표, 프로젝트 볼 맵, KiCad 넷에서 381개 볼 명칭과 번호가 일치한다. 전원·접지 볼 매핑을 JSON에 수록했다. 미사용 수신 채널 T9(VCCHRX1)는 NC이며 T10은 TX 전원이다. [Sheet 4 240 dpi](../review/assets/schematic/detail/sheet-4.png) · [Lattice 핀아웃](https://www.latticesemi.com/view_document?document_id=50490) · [하드웨어 체크리스트](https://www.latticesemi.com/api/document/download?id=50482#page=12)
 - **Sheet 7–8.** NC 26개와 RESERVED W10/W11은 개별 NC다. 패키지에 존재하는 VCCIO0/1/2/3/6/7/8은 미사용 뱅크를 포함해 1.8 V에 연결했다. [Sheet 7 240 dpi](../review/assets/schematic/detail/sheet-7.png) · [Sheet 8 240 dpi](../review/assets/schematic/detail/sheet-8.png)
 - **Sheet 14–15.** 0.4 V 기준 명목 하강 문턱은 IO **1.744 V**, CORE/SERDES/RX/TX **1.068 V**, AUX·SERDES AUX **2.420 V**, 보호 입력 **2.704 V**다. 실제 저항 8쌍과 NT1–NT8에서 각 SENSE 핀까지 넷리스트를 대조했다. 여덟 채널은 저전압을 감시하며, 과전압 쪽은 레귤레이터 공차와 리플의 전압 예산으로 검토한다. 최신 2.5 V 모델에서 AUX와 SERDES AUX의 열간 35 mΩ 비드 조건 복귀 여유는 각각 +2.616/+4.419 mV이고, 2.625 V 상한 여유는 각각 +5.104 mV다. 외부 지연 상한 소계 **86.309 ms**에는 레일 상승, FPGA 데이터 전송과 SERDES 기동이 포함되지 않는다. 호스트 PERST#와 PROGRAM_N을 비롯한 REFCLK, INIT_N, DONE의 실물 시간 관계가 필요하며 100 ms 합격은 미검증이다. [Sheet 14 240 dpi](../review/assets/schematic/detail/sheet-14.png) · [Sheet 15 240 dpi](../review/assets/schematic/detail/sheet-15.png) · [공차·문턱](card-power-design.md#조정-전압과-저전압-문턱) · [기동 계산](power-startup-timing.md)
+
+## P2 FPGA 전원과 기동 수치
+
+85개 GND 볼, 20개 CORE 볼, 18개 VCCIO 볼, 4개 AUX 볼, SERDES 아날로그 2개와 SERDES AUX 2개를 확인했다. TX 전원 T7/T10, RX 전원 T8까지 연결되며 미사용 RX 전원 T9는 NC다. 미사용 채널의 RX 입력 Y7/Y8은 GND, TX 출력 W8/W9는 NC다. 미사용 뱅크 VCCIO 역시 1.8 V에 연결되어 있다. 전원 볼과 NC/RESERVED 목록은 핀별 JSON을 참조한다. [Lattice 핀아웃](https://www.latticesemi.com/view_document?document_id=50490) · [Lattice 하드웨어 체크리스트 §3.6–3.8](https://www.latticesemi.com/api/document/download?id=50482#page=12) · [볼별 데이터](data/a3-review-findings.json)
+
+명목 저전압 문턱은 `0.400 V × (1 + R상단/R하단)`으로 계산했다. NT1–NT8에서 저항 상단까지 별도 감지선이 이어지고, 각 분압기 가운데가 감시기 SENSE로 간다.
+
+| 감시점 | 상단 / 하단 | 비교기 핀 | 명목 하강 |
+|---|---:|---|---:|
+| NT1 IO | 33.6 kΩ / 10 kΩ | U20.10 | 1.744 V |
+| NT2 CORE | 16.7 kΩ / 10 kΩ | U20.9 | 1.068 V |
+| NT3 SERDES | 16.7 kΩ / 10 kΩ | U20.8 | 1.068 V |
+| NT4 AUX | 10 kΩ / 1.98 kΩ | U20.7 | 2.420 V |
+| NT5 RX | 16.7 kΩ / 10 kΩ | U21.10 | 1.068 V |
+| NT6 TX | 16.7 kΩ / 10 kΩ | U21.9 | 1.068 V |
+| NT7 SERDES AUX | 10 kΩ / 1.98 kΩ | U21.8 | 2.420 V |
+| NT8 보호 입력 | 57.6 kΩ / 10 kΩ | U21.7 | 2.704 V |
+
+8개 비교기 회로가 제공하는 것은 저전압 감시다. 과전압에는 독립 감시 문턱이 없으며, FPGA 권장 상한 1.155 V(1.1 V 계열), 1.890 V(IO 1.8 V), 2.625 V(2.5 V 계열)에 대해 리플을 포함한 최대 전압을 확인한다. 외부 지연 상한 소계는 67.116 + 17.443 + 1.750 = **86.309 ms**다. 여기에 전원 상승과 FPGA 구성·SERDES 기동의 실제 시점 관계를 더해야 한다. 데스크톱 CEM의 전원 유효→PERST# 100 ms와 Mini Card 표 3-2의 1 ms 및 REFCLK 안정→PERST# 100 µs는 각각 해당 신호 관계에 적용한다. X61과 벤치에서 `PERST_N`, REFCLK, `PROGRAM_N`, INIT_N, DONE, 링크 Detect를 동일 시간축에서 관측해야 한다. [전압 공차](card-power-design.md) · [타이밍 계산](power-startup-timing.md) · [Mini Card 원문 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44)
+
+## 제작 승인 전 남은 확인
+
+- 열간 저항과 빠른 부하 스텝, 과열 차단 및 복귀, USB 전류 광고·suspend, 정상 X61 cold boot를 계측한다. 60°C 보호 설정의 변경에는 FPGA 접합 온도와 센서 온도의 상관이 필요하다.
+- 실제 두 장착홀 중심에서 가장 가까운 조립 외곽은 왼쪽 2.946 mm(R133 하면), 오른쪽 3.078 mm(D5 전면)다. Ø5.8 mm 원을 가정한 명목 방사 여유는 각각 0.046 / 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 명목 0.385 mm다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
+- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 CAM 견적 패키지에 들어 있다. 현재 패키지는 검토·견적용이다.

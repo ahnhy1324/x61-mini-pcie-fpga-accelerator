@@ -48,10 +48,13 @@ def refresh_parts_budget(parts, update, bom_path):
         low, high = map(lambda value:Decimal(str(value)), source['full_component_budget_usd_range'])
         for line in source['allowance_lines']:
             references = set(line['references'])
-            if references.intersection(prices):
-                assert references.issubset(prices), 'Reprice every reference in a pooled allowance'
-                low -= Decimal(str(line['line_usd_lower']))
-                high -= Decimal(str(line['line_usd_upper']))
+            repriced = references.intersection(prices)
+            if repriced:
+                # Pooled allowance lines quote one unit per reference per board.
+                assert line['required_units'] == len(references) * quantity
+                share = Decimal(len(repriced)) / len(references)
+                low -= Decimal(str(line['line_usd_lower'])) * share
+                high -= Decimal(str(line['line_usd_upper'])) * share
         for (_, tiers), group in price_groups.items():
             buy_quantity = len(group) * quantity
             tiers = sorted(tiers)

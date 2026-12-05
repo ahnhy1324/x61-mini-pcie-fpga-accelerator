@@ -13,7 +13,7 @@
   "design_complete": false,
   "manufacturing_release": false,
   "latest_manual_pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "latest_manual_sha256": "43894a6bbe2df46174981e40ce4695602d385f33dc05085423ed7fa2298e8ad9",
+  "latest_manual_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
   "latest_manual_unconnected": 4,
   "shape_and_width_review_required": true,
   "manual_path_review_complete_for": [
@@ -68,5 +68,7 @@
     "A3 isolated supply necks widened in 19 locations after local clearance, parity, plane and DC review.",
     "Local IO and CORE feedback trim uses one non-pad through via. ERC, DRC, CAM and adjacent reference overlap rechecked.",
     "Final A3 review: six isolated power necks widened, dangling copper cleaned with C130 connected directly, and PCIe/USB trace widths enforced by board DRC."
-  ]
+  ],
+  "previous_board_sha256": "43894a6bbe2df46174981e40ce4695602d385f33dc05085423ed7fa2298e8ad9",
+  "previous_geometry_equivalence": "Only In2 USB_MAIN_3V3 copper changes. The features evaluated in this report are identical."
 }

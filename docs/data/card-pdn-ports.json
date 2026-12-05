@@ -1,0 +1,266 @@
+{
+  "pcb_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
+  "netlist_sha256": "15121892f80da97c8c1cd8abbdec6762dcb826f053f30cfde34711d3c079e9c0",
+  "basis": "Five passive rail meshes with unchanged copper since their extraction; transfer matrices reduced about bead output by port selection. Positive supply only. CAD route report and hot sensitivity provide lineage to the present PCB.",
+  "rail_order": [
+    "SERDES_1V1",
+    "RX_1V1",
+    "TX_1V1",
+    "AUX_2V5",
+    "SERDES_2V5"
+  ],
+  "rails": {
+    "SERDES_1V1": {
+      "bead": "FB3",
+      "bulk": "C25",
+      "decouplers": [
+        "C77",
+        "C81"
+      ],
+      "load_ball": "U6",
+      "kelvin": "NT3",
+      "monitor_top": "R104",
+      "full_load_step_A": 0.1,
+      "bulk_screen_uF": [
+        3.0,
+        6.0,
+        9.0
+      ],
+      "bulk_capacitance_basis": "Scenario sweep for generic 10uF 0603; no selected MPN and no minimum claim",
+      "dc_transfer_mOhm": [
+        [
+          31.571503153697613,
+          0.4319382755968476,
+          0.43193827559677384,
+          0.4336011239913476
+        ],
+        [
+          0.4319382755968464,
+          12.016059394282207,
+          12.016059394280164,
+          11.07231322245945
+        ],
+        [
+          0.4319382755967728,
+          12.016059394280157,
+          12.449591591960433,
+          11.072313222457563
+        ],
+        [
+          0.43360112399134665,
+          11.072313222459444,
+          11.07231322245757,
+          13.390118191167131
+        ]
+      ],
+      "mesh_sha256": "70bb91c73252f6eb723b06bf5304f4648d26c8f610781522124077a798627d50",
+      "mesh_board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "mesh_max_triangle_area_mm2": 0.005
+    },
+    "RX_1V1": {
+      "bead": "FB4",
+      "bulk": "C26",
+      "decouplers": [
+        "C79"
+      ],
+      "load_ball": "T8",
+      "kelvin": "NT5",
+      "monitor_top": "R108",
+      "full_load_step_A": 0.03,
+      "bulk_screen_uF": [
+        3.378,
+        4.22,
+        6.49
+      ],
+      "bulk_capacitance_basis": "Murata combined bias/temperature screen and small-signal typical at 25 C",
+      "dc_transfer_mOhm": [
+        [
+          7.4109389120423455,
+          7.4109389120385085,
+          0.0
+        ],
+        [
+          7.410938912038508,
+          9.282829379210956,
+          0.0
+        ],
+        [
+          -0.0,
+          -0.0,
+          25.998889700890963
+        ]
+      ],
+      "mesh_sha256": "e88b2d29977da763909466627136fd494ce05cb3e337642b56eaee50f12553b1",
+      "mesh_board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "mesh_max_triangle_area_mm2": 0.005
+    },
+    "TX_1V1": {
+      "bead": "FB5",
+      "bulk": "C27",
+      "decouplers": [
+        "C78",
+        "C80"
+      ],
+      "load_ball": "T10",
+      "kelvin": "NT6",
+      "monitor_top": "R110",
+      "full_load_step_A": 0.06,
+      "bulk_screen_uF": [
+        3.378,
+        4.22,
+        6.49
+      ],
+      "bulk_capacitance_basis": "Murata combined bias/temperature screen and small-signal typical at 25 C",
+      "dc_transfer_mOhm": [
+        [
+          8.882719466630736,
+          1.831265061385733,
+          6.951879620245121,
+          3.412759522130175
+        ],
+        [
+          1.8312650613857309,
+          1.8316056636796272,
+          1.8312650622426005,
+          1.8312650599708336
+        ],
+        [
+          6.9518796202451245,
+          1.8312650622426043,
+          11.879204667567958,
+          3.4127595237270505
+        ],
+        [
+          3.412759522129536,
+          1.8312650599713562,
+          3.4127595237272286,
+          4.6643801972723855
+        ]
+      ],
+      "mesh_sha256": "0f5d4926aabbdd89555a1d1589f89f843dd478b4e8fb0df7cfc4b87f34fed7b0",
+      "mesh_board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "mesh_max_triangle_area_mm2": 0.005
+    },
+    "AUX_2V5": {
+      "bead": "FB1",
+      "bulk": "C23",
+      "decouplers": [
+        "C35",
+        "C40",
+        "C73",
+        "C76"
+      ],
+      "load_ball": "P15",
+      "kelvin": "NT4",
+      "monitor_top": "R106",
+      "full_load_step_A": 0.08,
+      "bulk_screen_uF": [
+        3.0,
+        6.0,
+        9.0
+      ],
+      "bulk_capacitance_basis": "Scenario sweep for generic 10uF 0603; no selected MPN and no minimum claim",
+      "dc_transfer_mOhm": [
+        [
+          26.819589422945054,
+          16.253774723422723,
+          16.791360523647718,
+          18.333902798040846,
+          17.10828672735216,
+          17.10575983775702
+        ],
+        [
+          16.253774723423042,
+          30.632133150896436,
+          28.923334117584325,
+          25.561116993758755,
+          28.232542866850917,
+          28.238050626083687
+        ],
+        [
+          16.791360523648226,
+          28.923334117584133,
+          40.0721130850314,
+          26.95181743019957,
+          37.05954408537786,
+          37.07928172713026
+        ],
+        [
+          18.33390279804126,
+          25.561116993758752,
+          26.951817430199526,
+          36.79000127070837,
+          27.769651080953594,
+          27.763130397846723
+        ],
+        [
+          17.108286727352354,
+          28.232542866850597,
+          37.05954408537792,
+          27.769651080953594,
+          43.39440728573578,
+          42.241069436884295
+        ],
+        [
+          17.10575983775775,
+          28.238050626083798,
+          37.07928172713078,
+          27.763130397847238,
+          42.24106943688604,
+          43.03954133137719
+        ]
+      ],
+      "mesh_sha256": "57af749201c51cfe2e303e26b056edb6af24d1f0308a7694a4817ff34bdb9235",
+      "mesh_board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "mesh_max_triangle_area_mm2": 0.005
+    },
+    "SERDES_2V5": {
+      "bead": "FB2",
+      "bulk": "C24",
+      "decouplers": [
+        "C82",
+        "C83"
+      ],
+      "load_ball": "V11",
+      "kelvin": "NT7",
+      "monitor_top": "R112",
+      "full_load_step_A": 0.04,
+      "bulk_screen_uF": [
+        3.0,
+        6.0,
+        9.0
+      ],
+      "bulk_capacitance_basis": "Scenario sweep for generic 10uF 0603; no selected MPN and no minimum claim",
+      "dc_transfer_mOhm": [
+        [
+          72.30143066920833,
+          1.6773226701899933,
+          1.6773226701897048,
+          1.6773226702776232
+        ],
+        [
+          1.677322670189996,
+          69.44548032424956,
+          69.44548032423592,
+          68.59944509151704
+        ],
+        [
+          1.6773226701896655,
+          69.44548032423589,
+          72.29047944168494,
+          68.59944509150354
+        ],
+        [
+          1.677322670277569,
+          68.59944509152835,
+          68.5994450915052,
+          72.44957958274547
+        ]
+      ],
+      "mesh_sha256": "a3dfb34fde059344486a7fcbb0a602a3e903934199663705e14185f8f7c6d025",
+      "mesh_board_sha256": "4b6fbfa88ff66bb66d342e61bb800b44097f5161c394406ae4eb928140a8d4b2",
+      "mesh_max_triangle_area_mm2": 0.005
+    }
+  },
+  "previous_rail_geometry_sha256": "43894a6bbe2df46174981e40ce4695602d385f33dc05085423ed7fa2298e8ad9"
+}

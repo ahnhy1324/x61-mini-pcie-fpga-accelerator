@@ -107,9 +107,35 @@ def make_archive(output, cli):
         for name, data in sorted(attachments.items()):
             archive.writestr(name, data)
 
+
+def make_assembly_archive(output):
+    findings = read('docs/data/a3-review-findings.json')
+    assembly = findings['p1']['assembly']
+    checked_file(findings['source'], assembly['source_pcb_sha256'])
+    attachments = {
+        'A3-BOM.csv': checked_file('hardware/x61_accel/bom-a2.csv', assembly['bom_sha256']),
+        'A3-CPL.csv': checked_file(assembly['cpl'], assembly['cpl_sha256']),
+    }
+    receipt = {
+        'purpose': 'ENGINEERING_ASSEMBLY_REVIEW',
+        'source_sha256': assembly['source_pcb_sha256'],
+        'smt_placements': assembly['smt'],
+        'coordinates': assembly['coordinate_system'],
+        'sha256': {name: digest(data) for name, data in attachments.items()},
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
+        for name, data in attachments.items():
+            archive.writestr(name, data)
+        archive.writestr('SOURCE.json', json.dumps(receipt, indent=2) + '\n')
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='Package audited A3 outputs for fabrication pricing and CAM review.')
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--assembly-output', type=Path, help='Also package the audited BOM and CPL.')
     parser.add_argument('--kicad-cli', default=KICAD_CLI)
     args = parser.parse_args()
     make_archive(args.output, args.kicad_cli)
+    if args.assembly_output:
+        make_assembly_archive(args.assembly_output)

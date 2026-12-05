@@ -327,10 +327,19 @@ def main():
     meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
     # Current actual PCB geometry is exported read-only for this assembly.
     exported={}
-    for name,file in [('carrier','hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'),('card','hardware/x61_accel/x61_accel.kicad_pcb')]:
+    for name,file in [('carrier','hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'),('card','hardware/x61_accel/x61_accel-manual-review.kicad_pcb')]:
         dest=TMP/(name+'-actual.step');log=TMP/(name+'-export.log')
+        source=ROOT/file
+        snapshot=TMP/(name+'-snapshot.kicad_pcb')
+        def resolve_model(match):
+            model=(source.parent/match[1]).resolve(strict=True)
+            return '(model '+json.dumps(model.as_posix(),ensure_ascii=False)
+        snapshot.write_text(re.sub(r'\(model "\$\{KIPRJMOD\}/([^"]+)"',resolve_model,
+                                   source.read_text(encoding='utf-8')),encoding='utf-8')
         with log.open('w',encoding='utf-8') as f:
-            subprocess.run([str(KICAD),'pcb','export','step','--force','--subst-models','--no-dnp','--user-origin','0x0mm','--output',str(dest),str(ROOT/file)],stdout=f,stderr=subprocess.STDOUT,check=True)
+            subprocess.run([str(KICAD),'pcb','export','step','--force','--subst-models','--no-dnp','--user-origin','0x0mm','--output',str(dest),str(snapshot)],stdout=f,stderr=subprocess.STDOUT,check=True)
+        if b'Could not add 3D model' in log.read_bytes():
+            raise RuntimeError(f'KiCad omitted a component from the {name} STEP export')
         exported[name]={'pcb':file,'pcb_sha256':sha(ROOT/file),'step_sha256':sha(dest)}
     plate,holes=baseplate(meta);upright=bent_upright();jaw=sliding_jaw()
     write_step(OUT/'baseplate-M1.step',plate);write_step(OUT/'upright-M2.step',upright);write_step(OUT/'jaw-M3.step',jaw)

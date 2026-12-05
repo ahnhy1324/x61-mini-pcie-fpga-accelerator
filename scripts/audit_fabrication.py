@@ -310,10 +310,10 @@ def audit_one(key, source, args):
     folder = output / 'fabrication' / key
     assets = output / 'assets/artwork' / key
     snapshot = (output / 'snapshots' if getattr(args, 'output_root', None) else ROOT / 'build/fabrication-snapshots') / key
+    canonical_card = key == "card" and source == BOARDS["card"]
     for d in (folder, assets, snapshot):
         d.mkdir(parents=True, exist_ok=True)
     before = sha(source)
-    canonical_card = key == "card" and source == BOARDS["card"]
     copy = snapshot / ("REVIEW_ONLY_x61_accel.kicad_pcb" if canonical_card else "REVIEW_ONLY_" + source.name)
     shutil.copyfile(source, copy)
     shutil.copyfile(source.with_suffix(".kicad_pro"), copy.with_suffix(".kicad_pro"))
@@ -330,6 +330,15 @@ def audit_one(key, source, args):
     stats["net_settings"] = project.get("net_settings", {})
     stats["custom_rules_present"] = source.with_suffix(".kicad_dru").exists()
     layers = stats["copper_layers"] + ["F.Mask", "B.Mask", "F.Silkscreen", "B.Silkscreen", "F.Paste", "B.Paste", "Edge.Cuts"]
+    gerber_files = [folder / f"{copy.stem}-{layer.replace('.', '_')}.gbr" for layer in layers]
+    drill_files = [folder / f"{copy.stem}-{plating}.drl" for plating in ("PTH", "NPTH")]
+    job_file = folder / f"{copy.stem}-job.gbrjob"
+    if canonical_card:
+        expected = {*gerber_files, *drill_files, job_file}
+        stray = sorted(path.name for path in folder.iterdir()
+                       if path.suffix.lower() in ('.gbr', '.drl', '.gbrjob') and path not in expected)
+        if stray:
+            raise ValueError(f'Move the older card CAM set out of {folder}: {", ".join(stray)}')
     command([args.kicad_cli, "pcb", "export", "gerbers", "--output", str(folder) + os.sep,
              "--layers", ",".join(layers), "--no-protel-ext", "--precision", "6", copy], log)
     command([args.kicad_cli, "pcb", "export", "drill", "--output", str(folder) + os.sep,
@@ -363,8 +372,6 @@ def audit_one(key, source, args):
         command(cmd + [copy], log)
     command([args.kicad_cli, "pcb", "export", "svg", "--layers", ",".join(layers), "--mode-multi",
              "--page-size-mode", "2", "--exclude-drawing-sheet", "--output", str(assets / "cad-layers") + os.sep, copy], log)
-    gerber_files = [folder / f"{copy.stem}-{layer.replace('.', '_')}.gbr" for layer in layers]
-    drill_files = [folder / f"{copy.stem}-{plating}.drl" for plating in ("PTH", "NPTH")]
     for path in gerber_files:
         content = path.read_text(encoding="utf-8")
         if STATUS not in content:
@@ -374,7 +381,7 @@ def audit_one(key, source, args):
         if STATUS not in content:
             path.write_text("; " + STATUS + " - ENGINEERING REVIEW\n" + content, encoding="utf-8")
     # No plotted geometry is altered. Review warnings are comments/file names only.
-    # Feed the parser only this export so archived artwork can coexist in review/.
+    # Feed the parser only this export. Archived artwork belongs outside this folder.
     cam = render_cam(gerber_files, drill_files, assets, stats["copper_layers"], stats)
     counts = {"drc_violations": len(checks.get("violations", [])),
               "drc_errors": sum(v.get('severity') == 'error' for v in checks.get('violations', [])),
@@ -424,7 +431,7 @@ def audit_one(key, source, args):
         + f"Source SHA256: {before}\n", encoding="utf-8")
     write_json(folder / "REVIEW_ONLY_export-log.json", log)
     cam_outputs = gerber_files + drill_files + [d.with_name(d.stem + "-drl_map.svg") for d in drill_files]
-    cam_outputs += [folder / f"{copy.stem}-job.gbrjob", drc, folder / "REVIEW_ONLY_export-log.json",
+    cam_outputs += [job_file, drc, folder / "REVIEW_ONLY_export-log.json",
                     folder / "REVIEW_ONLY_NOT_FOR_FABRICATION.txt"]
     image_stems = {path.stem + "-GERBER" for path in gerber_files}
     image_stems |= {path.stem for path in gerber_files}

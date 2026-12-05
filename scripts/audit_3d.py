@@ -357,17 +357,32 @@ def render(project=None, pcb_path=None, output_root=None):
     output=Path(output_root or ROOT/'review');out=output/'assets/3d';out.mkdir(parents=True,exist_ok=True)
     (output/'3d').mkdir(parents=True,exist_ok=True)
     for id,title,file in selected_projects(project,pcb_path):
+        source = ROOT / file
+        # KiCad CLI does not consistently resolve KIPRJMOD inside model paths.
+        # Resolve it against the original PCB in an isolated, read-only snapshot.
+        snapshot = ROOT / 'build/3d-render-snapshot' / id / source.name
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        board_text = source.read_text(encoding='utf-8')
+        def resolve_model(match):
+            model = (source.parent / match[1]).resolve(strict=True)
+            return '(model ' + json.dumps(model.as_posix(), ensure_ascii=False)
+        board_text = re.sub(r'\(model "\$\{KIPRJMOD\}/([^"]+)"', resolve_model, board_text)
+        snapshot.write_text(board_text, encoding='utf-8', newline='\n')
+        project_file = source.with_suffix('.kicad_pro')
+        if project_file.exists():
+            snapshot.with_suffix('.kicad_pro').write_bytes(project_file.read_bytes())
         for view in ['top','bottom','oblique']:
             args=[str(CLI),'pcb','render','-o',str(out/f'{id}-{view}.png'),'--width','1800','--height','1400',
                   '--quality','high','--background','opaque','--zoom','0.70' if view=='oblique' else '0.90','--side','bottom' if view=='bottom' else 'top']
             if view=='oblique': args += ['--rotate','35,0,25','--perspective','--floor']
-            result=subprocess.run(args+[str(ROOT/file)],capture_output=True)
+            result=subprocess.run(args+[str(snapshot)],capture_output=True)
             (output/f'3d/{id}-{view}-render.log').write_bytes(result.stdout+result.stderr)
             if result.returncode: raise RuntimeError(f'Render failed: {id}/{view}')
-        args=[str(CLI),'pcb','export','step','-f','--no-dnp','--subst-models','--include-pads','--include-tracks','-o',str(output/f'3d/{id}-assembly.step'),str(ROOT/file)]
+        args=[str(CLI),'pcb','export','step','-f','--no-dnp','--subst-models','--include-pads','--include-tracks','-o',str(output/f'3d/{id}-assembly.step'),str(snapshot)]
         result=subprocess.run(args,capture_output=True)
         (output/f'3d/{id}-step-export.log').write_bytes(result.stdout+result.stderr)
-        if result.returncode: raise RuntimeError(f'STEP export failed: {id}')
+        if result.returncode or b'Could not add 3D model' in result.stdout + result.stderr:
+            raise RuntimeError(f'STEP export failed or omitted a component: {id}')
         print(f'{id}: rendered 3 views and assembly STEP',flush=True)
 
 if __name__=='__main__':

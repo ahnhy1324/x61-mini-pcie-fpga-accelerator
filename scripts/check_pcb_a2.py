@@ -89,19 +89,26 @@ if is_a3:
     assert net('U2','1')==net('U33','2')==net('U33','7')=='SELECTED_3V3'
     assert net('U33','3')=='SLOT_3V3' and net('U33','6')=='USB_MAIN_3V3'
     for p,expected_net in {'1':'USB_CC_HIGH_N','3':'USB_AUX3V3','4':'USB_MAIN_EN','6':'USB_PWREN_N'}.items():assert net('U30',p)==expected_net
+    assert net('U12','7')==net('U30','1')=='USB_CC_HIGH_N'
+    assert net('U12','8')=='USB_CC_OUT2' and net('U12','5').startswith('unconnected-')
     assert net('U31','3')=='USB_MAIN_EN' and net('U32','3')=='USB_SWITCHED_5V'
-    for pin,ball,signal in [('3','T5','TCK'),('4','U5','TMS'),('5','R5','TDI'),('6','V4','TDO')]:
-        assert net('J2',pin)=='J2_'+signal
+    for pin,mux_input,mux_common,ball,signal in [('3','16','2','T5','TCK'),('4','3','5','U5','TMS'),('5','9','7','R5','TDI'),('6','12','10','V4','TDO')]:
+        assert net('J2',pin)==net('U16',mux_input)=='J2_'+signal
         assert net('U1',ball)=='JTAG_'+signal
-        assert net('J2',pin)!=net('U1',ball),'JTAG mux bypassed by a direct wire'
-    assert net('U16','10')=='JTAG_TDO_MUX' and net('R59','1')=='JTAG_TDO'
+        assert net('U16',mux_common)==('JTAG_TDO_MUX' if signal=='TDO' else net('U1',ball))
+    assert net('R59','2')=='JTAG_TDO_MUX' and net('R59','1')=='JTAG_TDO'
+    assert net('U16','13')==net('U19','4')==net('R61','2')=='JTAG_ISOLATE_N'
     assert net('J3','A6')==net('J3','B6')=='USB_DP_PORT'
     assert net('J3','A7')==net('J3','B7')=='USB_DM_PORT'
+    assert net('J3','A4')==net('J3','B4')=='USB_VBUS_5V'
+    assert net('R45','1')=='USB_DM_PORT' and net('R45','2')==net('U11','6')=='USB_DM'
     assert net('J3','A5')=='USB_CC1' and net('J3','B5')=='USB_CC2'
     for a,b,n in [('10','1','USB_DP_PORT'),('9','2','USB_DM_PORT'),('7','4','USB_CC1'),('6','5','USB_CC2')]:
         assert net('D4',a)==net('D4',b)==n,'D4 external straight-through copper connection missing from circuit'
     assert net('U11','39')=='USB_FT3V3' and net('U15','14')=='IO_1V8'
     assert net('U22','8')==net('U8','3')=='ALL_RAILS_OK'
+    assert net('U8','4')==net('C152','1')=='CT_U8_RESET' and net('C152','2')=='GND'
+    assert net('R15','1')=='SELECTED_3V3' and net('R15','2')==net('U2','4')==net('TP6','1')=='INPUT_FAULT_N'
     assert net('U20','10')=='SENSE_IO_1V8' and net('U21','7')=='SENSE_VIN_PROTECTED'
 selected_parts=0
 if is_a3:

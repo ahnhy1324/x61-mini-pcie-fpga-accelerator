@@ -111,6 +111,11 @@ for key,fb in fabrication['boards'].items():
             p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},{'label':'전체 기구 설계','path':'../docs/bench-mechanical-design.md'}]
     else:
         p['reportLinks'] += [{'label':'USB-C 회로·조립','path':'../docs/usb-c-hardware-design.md'},{'label':'정밀 전원 감시','path':'../docs/card-power-design.md'},{'label':'전원 커패시터 품번·유효 용량','path':'../docs/card-capacitor-selection.md'},{'label':'새 IC 모델 제공처','path':'../docs/card-model-sources.md'}]
+        p['reportLinks'] += [
+            {'label':'A3 P0–P2 수정·검증','path':'../docs/a3-review-findings.md'},
+            {'label':'전원·미사용 핀 5장 확대 PDF','path':'../docs/schematics/x61-accelerator-A3-power-and-io-detail.pdf'},
+            {'label':'SERDES 부하 과도응답','path':'../docs/card-pdn-transient.md'},
+        ]
         p['reportLinks'].append({'label':'이 카드의 적층·제조 요구','path':'../docs/card-eight-layer-stack.md' if saved_stack['layer_count']==8 else '../docs/card-fabrication-requirements.md'})
     p['overview3d']=p['views'][0]['path']
     p['step']=next(relative(e['path']) for e in m['exports'] if str(e['path']).lower().endswith(('.step','.stp')))

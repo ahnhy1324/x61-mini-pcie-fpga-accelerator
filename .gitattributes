@@ -18,6 +18,7 @@ fp-lib-table -text whitespace=cr-at-eol
 *.html -text whitespace=cr-at-eol
 # Preserve exact exported/vendor bytes used by the review SHA-256 manifests.
 review/** -text whitespace=cr-at-eol
+docs/archive/a3-working-20260906/** -text whitespace=-blank-at-eol,-blank-at-eof,cr-at-eol
 # Mechanical exchange files are immutable generated geometry, not source code.
 *.step binary
 *.stp binary
