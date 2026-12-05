@@ -67,3 +67,9 @@ KiCad 9.0.7 검사에서 ERC, DRC 형상 오류·경고, 회로도–PCB 불일�
 U43의 RX를 14번에서 16번으로 옮기는 PCB 시험에서 RX를 연결하고 CORE와 SERDES의 랜드 바깥에 비아 후보를 확보했다. CORE 분압기 쪽에는 연결 가능한 비아 후보가 없었고, SERDES 양쪽 후보를 0.125 mm 신호선과 기존 홀 이격으로 연결할 층내 경로도 찾지 못했다. 시험에서 U20 근처로 옮긴 보호 입력과 SERDES AUX 분압기는 검출 입력 구간이 짧아졌지만, 두 분압기의 Kelvin 픽업 인입을 완성하지 못했다. 현행판은 기존 핀 할당과 분압기 배치를 사용한다.
 
 Gerbonara로 새 Gerber 15개와 PTH/NPTH 드릴을 읽었다. 8층 동박, 외곽, 홀·슬롯 649개와 전면 U1 381개·후면 U43 17개의 동박 및 마스크 중심을 대조했다. 검토 BOM 301행과 실장 좌표 271행에서 감시 회로 관련 17개 참조번호의 값이 일치한다. 같은 KiCad 기판에서 생성한 조립 STEP은 ZIP의 `Evidence/3D`에 있다. [전면 Gerber와 CAD 비교](../review/a3-direct-monitor/top-gerber-vs-cad.png) · [하면 Gerber와 CAD 비교](../review/a3-direct-monitor/bottom-gerber-vs-cad.png) · [전면 3D](../review/a3-direct-monitor/assembly-top.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png)
+
+### SERDES 1.1 V 연결 시험
+
+시험 회로도에서 U43.14를 SERDES, U43.15를 CORE, U43.16을 RX에 할당했다. R104.2·R105.1에서 U43.14까지 0.125 mm 폭을 사용했으며, In4에서 21.15 mm, In5에서 24.69 mm를 지나고 새 관통 비아 세 개를 사용했다. KiCad와 넷리스트에서 SERDES 세 접점의 연결을 확인했다. ERC·DRC 형상 위반·회로도 대조는 각 0건이며 시험본의 미연결은 CORE 1.1 V, SERDES 2.5 V, 보호 입력의 세 곳이다. [시험본 Sheet 15](../review/a3-direct-monitor/Sheet15-serdes-routing-trial.pdf) · [KiCad와 검사 원본](../review/a3-direct-monitor/A3-SERDES-routing-trial-REVIEW-ONLY.zip)
+
+이 경로의 채택을 보류했다. 재채움 후 In4의 IO_1V8 동박은 592.879 → 573.911 mm²로 줄었다. 85°C·100 mA 정적 모델에서 C8.1 대비 가장 먼 FPGA IO 볼의 최대 강하는 5.372 → 5.404 mV였다. In5 감시선의 인접 접지면 중심선 공백은 비아 진입부를 제외하고 2.526 mm이며, 기존 TX 감시선에도 0.157 mm의 공백이 새로 생겼다. PCIe·REFCLK·USB의 160개 배선 및 비아 형상은 일치했다. 24개 넷·층 조합에서 접지 투영 중심선 공백 증가는 0 mm이고, HOST_TX_N의 인접 접지 검토 창에서 공백 면적은 0.078 mm² 늘었다. 다음 배치 검토에서는 U43 근처에 분압 중간점을 확보해 IO 전원면을 가로지르는 길이를 줄인다. [경로와 손실 동박 확대](../review/a3-direct-monitor/serdes-routing-trial.png) · [전원면·접지·독립 CAM 검사](data/card-serdes-routing-trial.json)

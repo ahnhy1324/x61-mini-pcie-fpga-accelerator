@@ -1,0 +1,1245 @@
+{
+  "trial_board_sha256": "61d93666075a79c32f1d4d8efaf26d13e4a8a509efeb5d9abdc912c8832bc23b",
+  "baseline_board_sha256": "7dba850d2871d104418f942055248b3fc1be7e87654d378e63591052b7a0e62e",
+  "status": "ROUTING_TRIAL_REJECTED_FOR_PLANE_AND_SENSE_GEOMETRY",
+  "drc": {
+    "erc_violations": 0,
+    "pcb_schematic_mismatches": 0,
+    "drc_shape_violations": 0,
+    "unconnected": 3,
+    "unconnected_item_descriptions": [
+      [
+        "패드 15 [SENSE_CORE_1V1]의 U43 위B.Cu",
+        "배선 [SENSE_CORE_1V1] on B.Cu, 길이 0.4900 mm"
+      ],
+      [
+        "패드 2 [SENSE_SERDES_2V5]의 R112 위B.Cu",
+        "패드 8 [SENSE_SERDES_2V5]의 U20 위B.Cu"
+      ],
+      [
+        "패드 2 [SENSE_VIN_PROTECTED]의 R114 위B.Cu",
+        "패드 9 [SENSE_VIN_PROTECTED]의 U20 위B.Cu"
+      ]
+    ]
+  },
+  "serdes_pad_members": [
+    [
+      "R104",
+      "2"
+    ],
+    [
+      "R105",
+      "1"
+    ],
+    [
+      "U43",
+      "14"
+    ]
+  ],
+  "netlist_pin_changes": {
+    "CORE_1V1": [
+      "U43.16",
+      "U43.15"
+    ],
+    "SERDES_1V1": [
+      "U43.15",
+      "U43.14"
+    ],
+    "RX_1V1": [
+      "U43.14",
+      "U43.16"
+    ]
+  },
+  "serdes_trace_width_mm": 0.125,
+  "serdes_trace_length_mm_by_layer": {
+    "B.Cu": 1.8375483399593906,
+    "In4.Cu": 21.154520189781085,
+    "In5.Cu": 24.689469683442248
+  },
+  "serdes_vias": [
+    {
+      "xy_mm": [
+        105.475,
+        100.6
+      ],
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15
+    },
+    {
+      "xy_mm": [
+        114.05,
+        108.675
+      ],
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15
+    },
+    {
+      "xy_mm": [
+        123.38,
+        99.65
+      ],
+      "diameter_mm": 0.35,
+      "drill_mm": 0.15
+    }
+  ],
+  "serdes_ground_projection": [
+    {
+      "signal_layer": "B.Cu",
+      "reference_layer": "In6.Cu",
+      "reference_relationship": "adjacent_ground",
+      "raw_centerline_without_plane_mm": 1.2085106,
+      "centerline_gap_outside_explicit_launches_mm": 0.0,
+      "missing_centerline_geometry": {
+        "type": "LineString",
+        "coordinates": []
+      }
+    },
+    {
+      "signal_layer": "In5.Cu",
+      "reference_layer": "In6.Cu",
+      "reference_relationship": "adjacent_ground",
+      "raw_centerline_without_plane_mm": 3.2843343,
+      "centerline_gap_outside_explicit_launches_mm": 2.5255269,
+      "missing_centerline_geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              117.79540767246816,
+              110.4
+            ],
+            [
+              117.90459134581559,
+              110.4
+            ]
+          ],
+          [
+            [
+              118.84529824061835,
+              110.4
+            ],
+            [
+              120.5,
+              110.4
+            ]
+          ],
+          [
+            [
+              115.94869692996717,
+              110.175
+            ],
+            [
+              116.05130305049242,
+              110.175
+            ]
+          ],
+          [
+            [
+              125.75,
+              99.45129932361564
+            ],
+            [
+              125.75,
+              99.34869977855251
+            ]
+          ],
+          [
+            [
+              120.5,
+              110.4
+            ],
+            [
+              120.89345949814813,
+              110.00654050185187
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "signal_layer": "In4.Cu",
+      "reference_layer": "In6.Cu",
+      "reference_relationship": "nonadjacent_ground_projection",
+      "raw_centerline_without_plane_mm": 1.1234388,
+      "centerline_gap_outside_explicit_launches_mm": 0.3648494,
+      "missing_centerline_geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              105.08290767246811,
+              105.85
+            ],
+            [
+              105.19209134581564,
+              105.85
+            ]
+          ],
+          [
+            [
+              108.92040492693566,
+              104.6
+            ],
+            [
+              109.02959505474327,
+              104.6
+            ]
+          ],
+          [
+            [
+              109.34761382184168,
+              104.77261382184167
+            ],
+            [
+              109.37398317699059,
+              104.79898317699059
+            ]
+          ],
+          [
+            [
+              106.8454076724681,
+              105.125
+            ],
+            [
+              106.95459134581564,
+              105.125
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "high_speed_geometry_items_unchanged": 160,
+  "high_speed_projection": [
+    {
+      "net": "CLK_AC_N",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "CLK_AC_P",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "FPGA_TX_N",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "FPGA_TX_N",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "FPGA_TX_P",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "FPGA_TX_P",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_RX_N",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_RX_N",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_RX_P",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_RX_P",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_N",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_N",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0783355,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_P",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_P",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "REFCLK_N",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "REFCLK_N",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "REFCLK_P",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "REFCLK_P",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DM",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DM_PORT",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DM_PORT",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DP",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DP_PORT",
+      "layer": "F.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    },
+    {
+      "net": "USB_DP_PORT",
+      "layer": "B.Cu",
+      "ground_window_change_mm2": 0.0,
+      "new_uncovered_centerline_mm": 0.0
+    }
+  ],
+  "tx_reference_gap_before_mm": 0.0,
+  "tx_reference_gap_after_mm": 0.1571242,
+  "tx_new_missing_centerline": {
+    "type": "LineString",
+    "coordinates": [
+      [
+        123.69555179391529,
+        99.85444820608473
+      ],
+      [
+        123.58444820608472,
+        99.96555179391528
+      ]
+    ]
+  },
+  "io_power_plane": {
+    "vin-width-relief": {
+      "sha256": "7dba850d2871d104418f942055248b3fc1be7e87654d378e63591052b7a0e62e",
+      "plane_mm2": 592.8792543886165,
+      "plane_polygons": 21,
+      "targets": [
+        [
+          "C8",
+          "1"
+        ],
+        [
+          "NT1",
+          "1"
+        ],
+        [
+          "U1",
+          "F10"
+        ],
+        [
+          "U1",
+          "F11"
+        ],
+        [
+          "U1",
+          "F12"
+        ],
+        [
+          "U1",
+          "F9"
+        ],
+        [
+          "U1",
+          "H14"
+        ],
+        [
+          "U1",
+          "H15"
+        ],
+        [
+          "U1",
+          "H6"
+        ],
+        [
+          "U1",
+          "H7"
+        ],
+        [
+          "U1",
+          "J15"
+        ],
+        [
+          "U1",
+          "J6"
+        ],
+        [
+          "U1",
+          "L14"
+        ],
+        [
+          "U1",
+          "L15"
+        ],
+        [
+          "U1",
+          "L6"
+        ],
+        [
+          "U1",
+          "L7"
+        ],
+        [
+          "U1",
+          "M15"
+        ],
+        [
+          "U1",
+          "M6"
+        ],
+        [
+          "U1",
+          "P10"
+        ],
+        [
+          "U1",
+          "P9"
+        ]
+      ],
+      "native_connected": 87,
+      "meshes": [
+        {
+          "mesh_vertices": 372542,
+          "KCL_residual_A": 2.384185791015625e-07,
+          "physical_process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "max_area_mm2": 0.02,
+          "voltage_drop_mV_from_L1_2": {
+            "C8.1": 0.0735674123906536,
+            "NT1.1": 5.29752913874386,
+            "U1.F10": 5.326006947424932,
+            "U1.F11": 5.317414579952568,
+            "U1.F12": 5.33260890613046,
+            "U1.F9": 5.319404988721024,
+            "U1.H14": 4.894911216508197,
+            "U1.H15": 4.879716890330063,
+            "U1.H6": 5.423163541518875,
+            "U1.H7": 5.438357867696773,
+            "U1.J15": 4.894911216507582,
+            "U1.J6": 5.438357867696623,
+            "U1.L14": 5.05795493667207,
+            "U1.L15": 5.057954936672584,
+            "U1.L6": 5.408651847556149,
+            "U1.L7": 5.3934575213782905,
+            "U1.M15": 5.05132217579155,
+            "U1.M6": 5.409188885746756,
+            "U1.P10": 5.312000191471252,
+            "U1.P9": 5.29752913874386
+          },
+          "worst_VCCIO_drop_from_C8_mV": 5.364790455306119,
+          "worst_VCCIO_drop_from_Kelvin_NT1_mV": 0.1408287289529131
+        },
+        {
+          "mesh_vertices": 904536,
+          "KCL_residual_A": 2.384185791015625e-07,
+          "physical_process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "max_area_mm2": 0.005,
+          "voltage_drop_mV_from_L1_2": {
+            "C8.1": 0.07188241948004258,
+            "NT1.1": 5.301999367313721,
+            "U1.F10": 5.3291385181100015,
+            "U1.F11": 5.320544229919889,
+            "U1.F12": 5.335738556096626,
+            "U1.F9": 5.3225384801174584,
+            "U1.H14": 4.900327781743331,
+            "U1.H15": 4.885133455566672,
+            "U1.H6": 5.428619958711666,
+            "U1.H7": 5.44381428488813,
+            "U1.J15": 4.900327781742703,
+            "U1.J6": 5.443814284888386,
+            "U1.L14": 5.063509971086114,
+            "U1.L15": 5.0635099710868,
+            "U1.L6": 5.4149178491252155,
+            "U1.L7": 5.399723522947904,
+            "U1.M15": 5.056856547737978,
+            "U1.M6": 5.415990000534723,
+            "U1.P10": 5.316470420040673,
+            "U1.P9": 5.301999367313721
+          },
+          "worst_VCCIO_drop_from_C8_mV": 5.371931865408344,
+          "worst_VCCIO_drop_from_Kelvin_NT1_mV": 0.14181491757466524
+        }
+      ]
+    },
+    "serdes-reloc-via": {
+      "sha256": "61d93666075a79c32f1d4d8efaf26d13e4a8a509efeb5d9abdc912c8832bc23b",
+      "plane_mm2": 573.9113101426201,
+      "plane_polygons": 22,
+      "targets": [
+        [
+          "C8",
+          "1"
+        ],
+        [
+          "NT1",
+          "1"
+        ],
+        [
+          "U1",
+          "F10"
+        ],
+        [
+          "U1",
+          "F11"
+        ],
+        [
+          "U1",
+          "F12"
+        ],
+        [
+          "U1",
+          "F9"
+        ],
+        [
+          "U1",
+          "H14"
+        ],
+        [
+          "U1",
+          "H15"
+        ],
+        [
+          "U1",
+          "H6"
+        ],
+        [
+          "U1",
+          "H7"
+        ],
+        [
+          "U1",
+          "J15"
+        ],
+        [
+          "U1",
+          "J6"
+        ],
+        [
+          "U1",
+          "L14"
+        ],
+        [
+          "U1",
+          "L15"
+        ],
+        [
+          "U1",
+          "L6"
+        ],
+        [
+          "U1",
+          "L7"
+        ],
+        [
+          "U1",
+          "M15"
+        ],
+        [
+          "U1",
+          "M6"
+        ],
+        [
+          "U1",
+          "P10"
+        ],
+        [
+          "U1",
+          "P9"
+        ]
+      ],
+      "native_connected": 87,
+      "meshes": [
+        {
+          "mesh_vertices": 367863,
+          "KCL_residual_A": 2.384185791015625e-07,
+          "physical_process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "max_area_mm2": 0.02,
+          "voltage_drop_mV_from_L1_2": {
+            "C8.1": 0.0735674043821111,
+            "NT1.1": 5.317890383481386,
+            "U1.F10": 5.345044009097149,
+            "U1.F11": 5.3362717013650025,
+            "U1.F12": 5.351466027542896,
+            "U1.F9": 5.338621990653029,
+            "U1.H14": 4.89491083143703,
+            "U1.H15": 4.879716505258896,
+            "U1.H6": 5.4550300306227335,
+            "U1.H7": 5.470224356800635,
+            "U1.J15": 4.894910831436418,
+            "U1.J6": 5.4702243568004505,
+            "U1.L14": 5.054682849021524,
+            "U1.L15": 5.054682849022033,
+            "U1.L6": 5.4535301590046465,
+            "U1.L7": 5.438335832826759,
+            "U1.M15": 5.048098339524033,
+            "U1.M6": 5.461245010972165,
+            "U1.P10": 5.332361436208779,
+            "U1.P9": 5.317890383481386
+          },
+          "worst_VCCIO_drop_from_C8_mV": 5.396656952418524,
+          "worst_VCCIO_drop_from_Kelvin_NT1_mV": 0.1523339733192488
+        },
+        {
+          "mesh_vertices": 889672,
+          "KCL_residual_A": 2.682209014892578e-07,
+          "physical_process": {
+            "copper_layer_count": 8,
+            "copper_center_z_mm": {
+              "F.Cu": 0.0175,
+              "In1.Cu": 0.15190000000000003,
+              "In2.Cu": 0.28690000000000004,
+              "In3.Cu": 0.4419,
+              "In4.Cu": 0.5769,
+              "In5.Cu": 0.7319,
+              "In6.Cu": 0.8669,
+              "B.Cu": 1.0013
+            },
+            "temperature_C": 85,
+            "inner_Cu_um": 24.9,
+            "outer_Cu_um": 28,
+            "via_wall_um": 16,
+            "width_conductivity_factor": 0.95
+          },
+          "max_area_mm2": 0.005,
+          "voltage_drop_mV_from_L1_2": {
+            "C8.1": 0.07188250900380709,
+            "NT1.1": 5.321942442606893,
+            "U1.F10": 5.347929570189274,
+            "U1.F11": 5.339153726008204,
+            "U1.F12": 5.354348052184939,
+            "U1.F9": 5.3415110881876675,
+            "U1.H14": 4.900333686333861,
+            "U1.H15": 4.8851393601572015,
+            "U1.H6": 5.460380677787163,
+            "U1.H7": 5.475575003963407,
+            "U1.J15": 4.900333686333221,
+            "U1.J6": 5.475575003963881,
+            "U1.L14": 5.060239690806729,
+            "U1.L15": 5.06023969080741,
+            "U1.L6": 5.459541747945358,
+            "U1.L7": 5.444347421768047,
+            "U1.M15": 5.053635265692925,
+            "U1.M6": 5.46766584861656,
+            "U1.P10": 5.336413495333844,
+            "U1.P9": 5.321942442606893
+          },
+          "worst_VCCIO_drop_from_C8_mV": 5.403692494960074,
+          "worst_VCCIO_drop_from_Kelvin_NT1_mV": 0.15363256135698755
+        }
+      ],
+      "loss_io_mm2": 18.973724735901097,
+      "gain_io_mm2": 0.005780489905100567,
+      "loss_ground_mm2": {
+        "In1.Cu": 1.0848153306420585,
+        "In6.Cu": 1.0848153475716626
+      },
+      "gain_ground_mm2": {
+        "In1.Cu": 0.004622097824054508,
+        "In6.Cu": 0.004622172656155796
+      }
+    }
+  },
+  "plating_corridors": {
+    "routing_layers_only": [],
+    "power_plane_existing_edge": [],
+    "power_planes_refill": [
+      [
+        [
+          "In4.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            114.05,
+            108.675
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In2.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            120.85,
+            116.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "B.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            120.85,
+            116.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In2.Cu",
+          "In5.Cu",
+          "In2.Cu",
+          "F.Cu",
+          "In4.Cu"
+        ],
+        [
+          [
+            103.575,
+            89.725
+          ],
+          [
+            106.725,
+            85.4
+          ],
+          [
+            110.8,
+            82.75
+          ],
+          [
+            119.075,
+            90.725
+          ]
+        ]
+      ],
+      [
+        [
+          "In2.Cu",
+          "In5.Cu",
+          "B.Cu",
+          "F.Cu",
+          "In4.Cu"
+        ],
+        [
+          [
+            103.575,
+            89.725
+          ],
+          [
+            106.725,
+            85.4
+          ],
+          [
+            110.8,
+            82.75
+          ],
+          [
+            119.075,
+            90.725
+          ]
+        ]
+      ],
+      [
+        [
+          "In2.Cu",
+          "In5.Cu",
+          "In4.Cu",
+          "F.Cu",
+          "In4.Cu"
+        ],
+        [
+          [
+            103.575,
+            89.725
+          ],
+          [
+            106.725,
+            85.4
+          ],
+          [
+            110.8,
+            82.75
+          ],
+          [
+            119.075,
+            90.725
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In5.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            100.575,
+            108.775
+          ],
+          [
+            100.625,
+            112.65
+          ],
+          [
+            109.9,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In5.Cu",
+          "F.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            106.125,
+            115.475
+          ],
+          [
+            109.8,
+            118.25
+          ],
+          [
+            110.4,
+            114.675
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "B.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            101.875,
+            110.45
+          ],
+          [
+            100.625,
+            112.65
+          ],
+          [
+            109.9,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "B.Cu",
+          "F.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            106.125,
+            115.475
+          ],
+          [
+            109.8,
+            118.25
+          ],
+          [
+            110.4,
+            114.675
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In2.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            102.3,
+            108.825
+          ],
+          [
+            102.7,
+            113.975
+          ],
+          [
+            109.9,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "F.Cu",
+          "In3.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            102.3,
+            108.825
+          ],
+          [
+            109.8,
+            118.25
+          ],
+          [
+            110.4,
+            114.675
+          ],
+          [
+            114.7,
+            115.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In2.Cu",
+          "B.Cu",
+          "In2.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            127.575,
+            96.4
+          ],
+          [
+            125.6,
+            96.075
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In2.Cu",
+          "B.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            127.575,
+            96.4
+          ],
+          [
+            125.6,
+            96.075
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In2.Cu",
+          "B.Cu",
+          "In3.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            127.575,
+            96.4
+          ],
+          [
+            125.6,
+            96.075
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "In2.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            120.85,
+            116.175
+          ]
+        ]
+      ],
+      [
+        [
+          "In4.Cu",
+          "In3.Cu",
+          "In4.Cu",
+          "B.Cu",
+          "In5.Cu"
+        ],
+        [
+          [
+            110.2,
+            114.475
+          ],
+          [
+            114.7,
+            115.175
+          ],
+          [
+            118.575,
+            116.3
+          ],
+          [
+            120.85,
+            116.175
+          ]
+        ]
+      ]
+    ]
+  },
+  "independent_cam": {
+    "gerber_layers": 15,
+    "drills_and_slots": 652,
+    "u1_matched_copper_and_mask_pad_centres": 381,
+    "cam_files_sha256": {
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "62d31da4e83e5a99483bd0d284c123f50429e442153c402ade5ff3b16a09936c",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "dae3349efde0c7177912161dddac6ef5cfd7527d72155ef95715e0fd516b60cb",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "3ce7b509f39601d5b6ad2254c78888a6aee1d228ceaa71c1666ceccda8e12895",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "2804a411ec180d8efc6c3c58ed49d778981d384e9f58bdbde34a6f7456db7ce3",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "b0757c4002b11e7ec35f708cf1ae5d397e5f3c90ec579b9f85049d19ab881411",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "76360ca5b13a320ae7c88246d7e1db1d5ba97f5c3a6a61cb2c3334204c44b9a5",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "4231976522f9ed7e69c20f0d04c0b3ce249c21751a15c5ef59ab9f4693287546",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "465fcb021d833937dfbdd40fffd77e7c8d663790a85f08cd306bef6fedd7fa39",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "67009f2ab85c3abe229614d7403a5374021cd1d6dc80ab9508e89c2e3838c20d",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "75a2514f7e04aec758e4979b54417134229668f53a9744f065cf9eccd19b9a28",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "cbcaa698a6e63ed912bc7ac7ff280ef094c626c9b88112c3ccb3ba9837aa8dfe",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "3c6edf3455c9128b53ebfc0bcdf4a9cf8c81d5e07f0f68971e865d3636731aa9",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "8ec8eef7d37854da732ad03516a574a0c0fda893dedb27f9e793b4c0afc1fea8",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "3c42585ebbadf3184729b2744535e819e20a7b94ff080c7e2148e54d8a1391d6",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "04123794352fae1fe4b5e7f9d79d47a68625d6c164970cfce0dacaba5e503f97",
+      "REVIEW_ONLY_x61_accel-job.gbrjob": "95cebf2f192861129f66f8b097298162b890ec50b95feccf4dafa2113cd67dac",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "139d02e7f7a8e6fa6cbb166693307f1a23ad732578ba1d7377e82f9544dcaaf1",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "828f07c612f8ac5555cc30c853a28532c3beb4c63889886ae785888d6999ddfb"
+    }
+  },
+  "evidence_sha256": {
+    "erc.json": "132b0cefbf2e8ad6e1e40a36b0a6fd528dddd3efce100719319c1ef994ec91ab",
+    "drc-parity.json": "bf9b7c15bde57e605222ec8d1ec4818301d2fd7d6268c803d4eb53e793993a30",
+    "net.xml": "7b9be3696505ade0baa87a3c9fa3e2382468d2945ae78eafb900adb375ad6460",
+    "BOM-REVIEW.csv": "3c079c0022499ea960c4db3a120bc0b2fc14ab1c2393c9b920aab7a102d08509",
+    "CPL-REVIEW.csv": "7ea835011f4903c8c2c109e65b56e5ed90213398e83a01493f1f9c0a766269cb",
+    "Sheet15-serdes-routing-trial.pdf": "15518abb4c83256baa54b45e1903e371bb8ca3527d749a1531e3e2af5c1d9c00",
+    "A3-SERDES-trial.step": "6e39dec52ce55294b22874079c303046c64316c4fa293a14c6788864f32ebfed"
+  }
+}
