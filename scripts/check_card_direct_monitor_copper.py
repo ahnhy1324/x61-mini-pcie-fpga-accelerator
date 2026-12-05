@@ -7,7 +7,8 @@ from pathlib import Path
 
 import numpy as np
 
-from check_card_direct_monitor import BASELINE, CHANNELS, digest, divider_resistances, read_json, threshold_from_resistances
+from check_card_direct_monitor import (BASELINE, CHANNELS, TX_DIVIDER_OHM, digest, divider_resistances, read_json,
+                                      threshold_from_resistances, two_resistor_corners)
 from check_card_monitor_ground import ANALOG_LOADS, CORE_BUDGET_A, FPGA_RETURN_A, LOWER_V, REVIEW, ports, transfer
 
 
@@ -111,19 +112,19 @@ def main():
     rails = {}
     for rail, _, _, bottom, _, fitted in CHANNELS:
         spatial = [spatial_drop(model, rail) for model in positive[rail]['results']]
-        trims = (fitted,) if rail != 'TX_1V1' else range(114, 119)
-        cases = {str(trim): evaluate(ground, review, bottom, [divider_resistances(trim, sign) for sign in (-1, 1)],
-                                     max(spatial), prior[rail]) for trim in trims}
-        rails[rail] = {'fitted_trim_ohm': fitted, 'positive_spatial_drop_by_mesh_mV': spatial,
+        trims = (fitted,) if fitted is not None else (None, *range(114, 119))
+        cases = {str(trim) if trim is not None else 'two_resistor':
+                 evaluate(ground, review, bottom, [divider_resistances(trim, sign) for sign in (-1, 1)],
+                          max(spatial), prior[rail]) for trim in trims}
+        rails[rail] = {'fitted_trim_ohm': fitted, 'fitted_pair_ohm': list(TX_DIVIDER_OHM) if fitted is None else None,
+                       'positive_spatial_drop_by_mesh_mV': spatial,
                        'previous_transient_pickup_min_V': prior[rail], 'cases_by_trim_ohm': cases}
 
     tx = rails['TX_1V1']
     pair_models = []
     for upper_ohm, lower_ohm in ((2400, 2150), (4020, 3600)):
         for tolerance_pct, tcr_ppm in ((.02, 5), (.05, 10)):
-            error = tolerance_pct / 100 + 65 * tcr_ppm * 1e-6 + .0005
-            corners = [(upper_ohm * (1 + sign * error) + sign * .05,
-                        lower_ohm * (1 - sign * error) - sign * .05) for sign in (-1, 1)]
+            corners = [two_resistor_corners(upper_ohm, lower_ohm, tolerance_pct, tcr_ppm, sign) for sign in (-1, 1)]
             pair_models.append({'upper_ohm': upper_ohm, 'lower_ohm': lower_ohm, 'tolerance_pct': tolerance_pct,
                                 'tcr_ppm_C': tcr_ppm, **evaluate(ground, review, 'R111', corners,
                                                                 max(tx['positive_spatial_drop_by_mesh_mV']),
@@ -146,7 +147,7 @@ def main():
         'scope': [
             'Static layout extraction for slot mode. Copper, contact and reference corners are independently bounded.',
             'Recovery reuses the earlier low-capacitance step at the Kelvin tap. New divider loading and routing retain a provisional 0.5 mV allowance.',
-            'No package, connector, high-frequency return or comparator pulse-response model. The two-resistor TX cases hold the PCB ground reference at the existing R111 pads and do not establish sourcing or revised layout performance.',
+            'No package, connector, high-frequency return or comparator pulse-response model. The comparison divider cases use the current R111 pads and do not establish sourcing.',
         ],
     }
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8', newline='\n')

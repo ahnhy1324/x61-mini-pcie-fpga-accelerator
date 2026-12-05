@@ -16,8 +16,9 @@ CHANNELS = (
     ('CORE_1V1', 'R102', 'R162', 'R103', '16', 124),
     ('SERDES_1V1', 'R104', 'R163', 'R105', '15', 118),
     ('RX_1V1', 'R108', 'R164', 'R109', '14', 118),
-    ('TX_1V1', 'R110', 'R165', 'R111', '13', 118),
+    ('TX_1V1', 'R110', None, 'R111', '13', None),
 )
+TX_DIVIDER_OHM = (2400, 2150)
 
 
 def read_json(path):
@@ -29,11 +30,18 @@ def digest(path):
 
 
 def divider_resistances(trim, sign):
+    if trim is None:
+        return two_resistor_corners(*TX_DIVIDER_OHM, .02, 5, sign)
     main_error = 0.0001 + 65 * 5e-6 + 0.0005
     trim_error = 0.001 + 65 * 25e-6 + 0.0005
     upper = 1000 * (1 + sign * main_error) + trim * (1 + sign * trim_error) + sign * 0.10
     lower = 1000 * (1 - sign * main_error) - sign * 0.05
     return upper, lower
+
+
+def two_resistor_corners(upper, lower, tolerance_pct, tcr_ppm, sign):
+    error = tolerance_pct / 100 + 65 * tcr_ppm * 1e-6 + .0005
+    return (upper * (1 + sign * error) + sign * .05, lower * (1 - sign * error) - sign * .05)
 
 
 def threshold(trim, sign):
@@ -121,11 +129,16 @@ def validate(candidate, original):
     assert ('U20', '8') in nets['SENSE_SERDES_2V5'] and ('U20', '9') in nets['SENSE_VIN_PROTECTED']
     for rail, upper, trim, lower, pin, resistance in CHANNELS:
         assert nets['KELVIN_' + rail] == old['KELVIN_' + rail]
-        assert nets[f'Net-({upper}-Pad2)'] == {(upper, '2'), (trim, '1')}
-        assert nets['SENSE_' + rail] == {(trim, '2'), (lower, '1'), ('U43', pin)}
         assert (lower, '2') in nets['GND']
-        assert parts[upper][2] == parts[lower][2] == 'RNCF0402TKY1K00'
-        assert parts[trim][2] == f'RG1005P-{resistance}0-B-T5'
+        if trim is None:
+            assert 'R165' not in parts and f'Net-({upper}-Pad2)' not in nets
+            assert nets['SENSE_' + rail] == {(upper, '2'), (lower, '1'), ('U43', pin)}
+            assert parts[upper][2] == 'RG1005V-242-P-T1' and parts[lower][2] == 'RG1005V-2151-P-T1'
+        else:
+            assert nets[f'Net-({upper}-Pad2)'] == {(upper, '2'), (trim, '1')}
+            assert nets['SENSE_' + rail] == {(trim, '2'), (lower, '1'), ('U43', pin)}
+            assert parts[upper][2] == parts[lower][2] == 'RNCF0402TKY1K00'
+            assert parts[trim][2] == f'RG1005P-{resistance}0-B-T5'
     fpga_before = {(name, tuple(sorted(row for row in nodes if row[0] == 'U1')))
                    for name, nodes in old.items() if any(row[0] == 'U1' for row in nodes)}
     fpga_after = {(name, tuple(sorted(row for row in nodes if row[0] == 'U1')))
@@ -155,7 +168,8 @@ def main():
     budgets = {}
     for rail, _, _, _, _, trim in CHANNELS:
         low, high = threshold(trim, -1), threshold(trim, 1)
-        budgets[rail] = {'trip_nominal_V': 1 + trim / 2000, 'trip_min_V': low, 'trip_max_V': high,
+        nominal = divider_resistances(trim, 0)
+        budgets[rail] = {'trip_nominal_V': threshold_from_resistances(*nominal, 0), 'trip_min_V': low, 'trip_max_V': high,
                          'trip_headroom_over_1p045_mV_before_spatial_error': (low - 1.045) * 1000,
                          'previous_positive_transient_pickup_min_V': prior[rail],
                          'conditional_recovery_headroom_mV_with_1mV_allowance': (prior[rail] - high) * 1000 - 1}

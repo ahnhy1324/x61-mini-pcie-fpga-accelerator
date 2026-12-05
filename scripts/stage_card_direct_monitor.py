@@ -38,9 +38,10 @@ DIVIDERS = {
     ],
     'power_sense_analog': [
         ('RX_1V1', 215.9, 53.34, 'R108', 'R109', 'R164', 118),
-        ('TX_1V1', 304.8, 53.34, 'R110', 'R111', 'R165', 118),
     ],
 }
+TX_DIVIDER = {'R110': ('2.40k 0.02% 5ppm', 'RG1005V-242-P-T1'),
+              'R111': ('2.15k 0.02% 5ppm', 'RG1005V-2151-P-T1')}
 PIN_ROWS = [
     (4, 'VCC', 'power_in', 'L', -2.54, 'VIN_PROTECTED'),
     (1, 'RDIS', 'input', 'L', -6.35, 'VIN_PROTECTED'),
@@ -224,6 +225,10 @@ def edit_sheets(output):
                               'HeightMax': '0.55'}
             source, elements = add_supervisor(source, sheet_path)
             fields.update({ref: timer_fields(ref) for ref in ('C146', 'C147')})
+            for ref, (value, mpn) in TX_DIVIDER.items():
+                fields[ref] = {'Value': value, 'Manufacturer': 'Susumu', 'MPN': mpn,
+                               'Datasheet': SUSUMU, 'HeightMax': '0.40'}
+            source = substitute(source, 'TX_1V1  1.068 V UV (nom.)', 'TX_1V1  1.058 V UV (nom.)')
             elements.extend(parallel_timer(sheet_path))
             source = re.sub(r'\(text "SENSE4H and WDI grounded[^"]+"', '(text "C149 bypasses U43 VCC. C144 sets U43 reset release delay."', source)
         source = source.replace('0.400 V comparator reference. Nominal undervoltage thresholds shown at each Kelvin divider.',
@@ -268,7 +273,7 @@ REMOVED = {'U21', 'C141', 'C142', 'C145'}
 PLACEMENT = {
     'U43': (123.4, 97.6, 0),
     'R162': (101.45, 96.6, 0), 'R163': (104.55, 95.1, 0),
-    'R164': (120.7, 98.85, 90), 'R165': (126.05, 97.2, 90),
+    'R164': (120.7, 98.85, 90),
 }
 FRONT = {'R162', 'R163'}
 DELETED_NETS = {'CT_U20_2', 'CT_U20_3', 'CT_U21_1', 'CT_U21_2', 'CT_U21_3', 'CT_U21_4'}
@@ -352,15 +357,7 @@ def connect_local(board):
     draw(board, 'SENSE_RX_1V1', pcb.B_Cu, .125, (123.33, 99.60), (122.45, 99.60), (121.55, 98.70),
          (121.06, 98.70), (120.7, 98.34))
     draw(board, 'SENSE_TX_1V1', pcb.B_Cu, .125, (124.15, 99.), (124.15, 99.4), (123.53, 100.02),
-         (123.53, 101.71), (122.95, 102.29))
-    tx_monitor = 'SENSE_TX_1V1'
-    at_supervisor, at_resistor = (124.32, 98.8), (123.72, 95.36)
-    draw(board, tx_monitor, pcb.B_Cu, .125, (124.15, 99.), (124.15, 98.97), at_supervisor)
-    draw(board, tx_monitor, pcb.B_Cu, .125, (126.05, 96.69), (126.05, 95.65), (125.56, 95.16),
-         (123.92, 95.16), at_resistor)
-    draw(board, tx_monitor, pcb.In2_Cu, .125, at_supervisor, (124.32, 95.96), at_resistor)
-    add_via(board, tx_monitor, at_supervisor)
-    add_via(board, tx_monitor, at_resistor)
+         (123.53, 101.71), (122.95, 102.29), (122.95, 101.31))
 
 
 def remove_unused_branches(board):
@@ -517,7 +514,7 @@ def stage_layout(output, footprints, netlist):
             x, y, angle = PLACEMENT[ref]
             component.SetPosition(mm((x, y)))
             component.SetOrientationDegrees(angle)
-        if ref in PLACEMENT or ref in TIMERS or ref in {'R9', 'C144', 'C149'} or any(ref in row[3:5] for rows in DIVIDERS.values() for row in rows):
+        if ref in PLACEMENT or ref in TIMERS or ref in TX_DIVIDER or ref in {'R9', 'C144', 'C149'} or any(ref in row[3:5] for rows in DIVIDERS.values() for row in rows):
             component.SetValue(part.findtext('value'))
             for field in part.findall('./fields/field'):
                 if field.get('name') in ('MPN', 'Manufacturer', 'Datasheet', 'HeightMax') and field.text:
