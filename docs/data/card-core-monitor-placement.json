@@ -1,22 +1,22 @@
 {
   "scope": "Partial placement and routing study; release board and fabrication package excluded.",
   "ancestor_pcb_sha256": "90657392cd8365c611170f4654e6c0b610267c12033aab4b5738a0c90364b918",
-  "candidate_pcb_sha256": "d9327b43cd314991f5ed6c424e61a8f5a4bed4e6de6701993946d7d5d9c8de3f",
+  "candidate_pcb_sha256": "68ac71b682b4d52e7065ee4b2007930b3842921b839729b0f7e32891b82c071c",
   "erc": {
     "sheets": 17,
     "violations": 0,
-    "sha256": "952e061a32b42290ca4525f607220b9420ac7ffa97e203379db306aef49e7a34"
+    "sha256": "0a6110235a02d4de7cb524638165b4eac900ddbbd5102b3c4fad87bcc464f0c6"
   },
   "drc": {
     "violations": {
       "track_dangling": 6,
       "via_dangling": 2
     },
-    "unconnected": 19,
+    "unconnected": 13,
     "parity_missing_footprint": 15,
-    "sha256": "127652cf9e029ce661811589b29c5f045575df37dc0477a26cd6703de7486813"
+    "sha256": "9b1dca927c34b24a55310d6ed1a748e887656e316d10df5212b538fa533c6397"
   },
-  "netlist_sha256": "4b91c01e18523d00c6feb018662665b7754d7719c36aea1090587f7adc4a57be",
+  "netlist_sha256": "ba026653db333d21116f5d584f7a2604b05f0088d60159e9000a082622bb59a4",
   "native_copper_layers": 8,
   "net_counts": [
     422,
@@ -611,41 +611,41 @@
       "ref": "U45",
       "layer": "F.Cu",
       "center_mm": [
-        125.2,
-        101.4
+        125.4,
+        98.2
       ],
-      "orientation_deg": 180,
+      "orientation_deg": 0,
       "pads": [
         {
           "pin": "A1",
           "net": "CORE_REF_1V2",
           "center_mm": [
-            125.4,
-            101.6
+            125.2,
+            98.0
           ]
         },
         {
           "pin": "A2",
           "net": "VIN_PROTECTED",
           "center_mm": [
-            125.0,
-            101.6
+            125.6,
+            98.0
           ]
         },
         {
           "pin": "B1",
           "net": "GND",
           "center_mm": [
-            125.4,
-            101.2
+            125.2,
+            98.4
           ]
         },
         {
           "pin": "B2",
           "net": "VIN_PROTECTED",
           "center_mm": [
-            125.0,
-            101.2
+            125.6,
+            98.4
           ]
         }
       ]
@@ -827,7 +827,7 @@
     }
   ],
   "track_objects_removed": 36,
-  "track_objects_added": 22,
+  "track_objects_added": 36,
   "new_vias": 0,
   "artwork_placement_flashes_verified": {
     "F.Cu": 15,
@@ -947,22 +947,6 @@
       "length_mm": 0.975
     },
     {
-      "net": "VIN_PROTECTED",
-      "layer": "F.Cu",
-      "width_mm": 0.125,
-      "points_mm": [
-        [
-          125,
-          101.6
-        ],
-        [
-          125,
-          101.2
-        ]
-      ],
-      "length_mm": 0.4
-    },
-    {
       "net": "GND",
       "layer": "B.Cu",
       "width_mm": 0.125,
@@ -1061,6 +1045,150 @@
         ]
       ],
       "length_mm": 1.209431
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          121.75,
+          100.8
+        ],
+        [
+          121.95,
+          100.8
+        ],
+        [
+          122.7,
+          101.55
+        ]
+      ],
+      "length_mm": 1.26066
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          121.75,
+          100.8
+        ],
+        [
+          121.84,
+          100.71
+        ],
+        [
+          121.84,
+          98.24
+        ],
+        [
+          121.6,
+          98.0
+        ]
+      ],
+      "length_mm": 2.93669
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          117.025,
+          88.5
+        ],
+        [
+          116.59,
+          88.065
+        ],
+        [
+          116.59,
+          85.035
+        ],
+        [
+          116.65,
+          84.975
+        ]
+      ],
+      "length_mm": 3.730036
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          126.6,
+          99.12
+        ],
+        [
+          126.6,
+          96.93
+        ],
+        [
+          127.68,
+          95.85
+        ]
+      ],
+      "length_mm": 3.717351
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          125.2,
+          98.4
+        ],
+        [
+          125.2,
+          98.7
+        ],
+        [
+          125.338477,
+          98.838477
+        ]
+      ],
+      "length_mm": 0.495836
+    },
+    {
+      "net": "VIN_PROTECTED",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          125.6,
+          98.0
+        ],
+        [
+          125.6,
+          95.8
+        ],
+        [
+          125.4,
+          95.6
+        ]
+      ],
+      "length_mm": 2.482843
+    },
+    {
+      "net": "VIN_PROTECTED",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          125.6,
+          98.0
+        ],
+        [
+          125.6,
+          98.4
+        ]
+      ],
+      "length_mm": 0.4
     }
   ],
   "rear_and_front_copper_are_cam_excerpts_only": true

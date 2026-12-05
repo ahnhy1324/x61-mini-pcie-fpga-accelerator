@@ -1,0 +1,207 @@
+{
+  "pcb_sha256": "68ac71b682b4d52e7065ee4b2007930b3842921b839729b0f7e32891b82c071c",
+  "inputs": {
+    "a3-review-findings.json": "0a75b16e748e12daff0131794f9258a006b787491f2960b7264825c7850c57f7",
+    "card-serdes-compact-filter.json": "19d5f51f5e7d9ecb1e030b735970cdec38b78accf70cbc5574cd0e4bf14a0f49",
+    "card-core-monitor-candidate.json": "04516a630640af72e31f76a6decdf32bbfa413f9f8b69cdf6c310fe54f73204c"
+  },
+  "mesh_inputs": {
+    "routed-ground-coarse.json": "040b2bc432d3f63e337861c3eaecb190d0e8dd375230314b58a742361cef76a7",
+    "routed-ground-fine.json": "220c4bd5ab4f78a455b0e367830ce91e3e4415e7db68d1ed6a84f2d3b2656a83",
+    "core-sense_0.015.json": "888c7e431fff0398ecbb4658da16e6915776aaafa6ebbe5072f1b4f687d1ab48",
+    "core-sense_0.005.json": "77c1d0b202d9856e387f9d1103e3c884b932c7b55c09006af7c607dcbff4c1ba"
+  },
+  "mesh": {
+    "ground_vertices": [
+      713644,
+      957661
+    ],
+    "core_vertices": [
+      133925,
+      292465
+    ],
+    "ground_port_max_change_mOhm": 0.2717587188156263,
+    "core_port_max_change_mOhm": 0.29742326209250436,
+    "kcl_residual_A": [
+      1.1175870895385742e-08,
+      1.1175870895385742e-08,
+      8.940696716308594e-08,
+      9.673613021732308e-08
+    ],
+    "ground_ports": [
+      [
+        "J1",
+        "15"
+      ],
+      [
+        "J1",
+        "18"
+      ],
+      [
+        "J1",
+        "21"
+      ],
+      [
+        "J1",
+        "26"
+      ],
+      [
+        "J1",
+        "27"
+      ],
+      [
+        "J1",
+        "29"
+      ],
+      [
+        "J1",
+        "34"
+      ],
+      [
+        "J1",
+        "35"
+      ],
+      [
+        "J1",
+        "37"
+      ],
+      [
+        "J1",
+        "4"
+      ],
+      [
+        "J1",
+        "40"
+      ],
+      [
+        "J1",
+        "43"
+      ],
+      [
+        "J1",
+        "50"
+      ],
+      [
+        "J1",
+        "9"
+      ]
+    ],
+    "physical_process": {
+      "copper_layer_count": 8,
+      "copper_center_z_mm": {
+        "F.Cu": 0.0175,
+        "In1.Cu": 0.15190000000000003,
+        "In2.Cu": 0.28690000000000004,
+        "In3.Cu": 0.4419,
+        "In4.Cu": 0.5769,
+        "In5.Cu": 0.7319,
+        "In6.Cu": 0.8669,
+        "B.Cu": 1.0013
+      },
+      "temperature_C": 85,
+      "inner_Cu_um": 24.9,
+      "outer_Cu_um": 28,
+      "via_wall_um": 16,
+      "width_conductivity_factor": 0.95
+    }
+  },
+  "return_budget": {
+    "effective_reference_by_supervisor": {
+      "U20": {
+        "max_ground_offset_at_any_fpga_gnd_ball_mV": 5.5676658660809295,
+        "max_ground_loss_during_recovery_mV": 0.4790581113746396,
+        "max_u45_minus_supervisor_gnd_mV": 0.053278950109511315
+      },
+      "U21": {
+        "max_ground_offset_at_any_fpga_gnd_ball_mV": 5.5950671017045375,
+        "max_ground_loss_during_recovery_mV": 0.4859690133551279,
+        "max_u45_minus_supervisor_gnd_mV": 0.005194832372813897
+      }
+    },
+    "connected_pad_checks": {
+      "U43.4": true,
+      "U44.4": true,
+      "U45.B1": true,
+      "U46.5": true,
+      "C154.2": true
+    },
+    "fixed_non_fpga_return_A": {
+      "U3.4": -0.12438341475031502,
+      "U4.4": 0.0016005360411540338,
+      "U5.4": 0.04016014481341942,
+      "U20.12": 0.013742292286605916,
+      "R10.2": 6.5e-05,
+      "R7.2": 6.5e-05,
+      "R12.2": 0.00016
+    }
+  },
+  "core_positive_spatial_budget": {
+    "positive_pickup": "NT2.1",
+    "maximum_pad_minus_pickup_mV": 2.1514904893329385,
+    "worst_ball": "K8",
+    "by_ball_mV": {
+      "H10": 0.7652146076765962,
+      "H11": 0.6442472974942738,
+      "H12": 0.2949728229575502,
+      "H13": 0.0783478307932464,
+      "H8": 1.174252006522367,
+      "H9": 0.8362164399860305,
+      "J13": 0.42283597754138796,
+      "J8": 1.7696066570806288,
+      "K13": 0.5786243830367283,
+      "K8": 2.1514904893329385,
+      "L13": 0.5283422715017462,
+      "L8": 0.7859898947389169,
+      "M13": 0.2720868506206909,
+      "M8": 1.1681726089841589,
+      "N10": 0.30371418106019515,
+      "N11": 1.1242077946369828,
+      "N12": 1.7396986559340053,
+      "N13": 1.0925804641959043,
+      "N8": 0.3476789954116185,
+      "N9": 0.0
+    },
+    "lowest_max_spatial_error_direct_u1_pickup_ball": "L8",
+    "max_spatial_error_by_direct_u1_pickup_ball_mV": {
+      "H10": 2.1418173269342766,
+      "H11": 2.3322592144350325,
+      "H12": 2.7240729722379338,
+      "H13": 2.9709982594500133,
+      "H8": 1.9275329727291466,
+      "H9": 1.9444265440243669,
+      "J13": 2.9370692355213004,
+      "J8": 1.9275329727278943,
+      "K13": 2.9024050567509296,
+      "K8": 1.9275329727271036,
+      "L13": 2.8677408779809035,
+      "L8": 1.8215645170154853,
+      "M13": 2.8330860759489855,
+      "M8": 2.1004409971439095,
+      "N10": 2.2049742665867984,
+      "N11": 2.2049742665850345,
+      "N12": 2.833086075953647,
+      "N13": 2.8330860759478473,
+      "N8": 2.100440997146415,
+      "N9": 2.1514904893329385
+    }
+  },
+  "reference_guard": {
+    "minimum_required_reference_before_fault_V": 1.1962281337581095,
+    "minimum_possible_worst_case_release_V_ideal_divider": 1.2824053850268058,
+    "nominal_reference_V": 1.2
+  },
+  "positive_transient_pickup_min_V": {
+    "CORE_1V1": 1.077668456265282,
+    "SERDES_1V1": 1.070099343930019,
+    "RX_1V1": 1.0678494034353117,
+    "TX_1V1": 1.066692199226712
+  },
+  "core_slow_detection_margin_mV_after_independent_dc_spatial_bounds": -0.7062527016018487,
+  "scope": [
+    "Linear DC FEM return and positive copper screen; independently maximized spatial terms.",
+    "All 85 vendor GND balls can share the declared 0.52 A return. The two unused receiver inputs tied to GND are not current-injection ports in the budget.",
+    "3.3 V slot return at the PCB fingers. No common connector impedance, package model or AC return estimate.",
+    "Recovery ground loss is a conditional static term. Previously calculated transient pickup minima are shown for context and still use the separate 6 mV allocation in the transient model.",
+    "A negative conservative margin identifies an unresolved test corner; independent worst cases do not predict an observed trip."
+  ]
+}
