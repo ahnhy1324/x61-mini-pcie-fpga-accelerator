@@ -21,7 +21,7 @@ import warnings
 ROOT = Path(__file__).resolve().parents[1]
 STATUS = "REVIEW_ONLY / NOT_FOR_FABRICATION"
 BOARDS = {
-    "card": ROOT / "hardware/x61_accel/x61_accel.kicad_pcb",
+    "card": ROOT / "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
     "bench": ROOT / "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
 }
 
@@ -313,7 +313,8 @@ def audit_one(key, source, args):
     for d in (folder, assets, snapshot):
         d.mkdir(parents=True, exist_ok=True)
     before = sha(source)
-    copy = snapshot / ("REVIEW_ONLY_" + source.name)
+    canonical_card = key == "card" and source == BOARDS["card"]
+    copy = snapshot / ("REVIEW_ONLY_x61_accel.kicad_pcb" if canonical_card else "REVIEW_ONLY_" + source.name)
     shutil.copyfile(source, copy)
     shutil.copyfile(source.with_suffix(".kicad_pro"), copy.with_suffix(".kicad_pro"))
     if source.with_suffix('.kicad_dru').exists():
@@ -336,9 +337,23 @@ def audit_one(key, source, args):
              "--excellon-oval-format", "route",
              "--generate-map", "--map-format", "svg", copy], log)
     drc = folder / "REVIEW_ONLY_drc.json"
+    drc_board = source
     parity_available = source.with_suffix('.kicad_sch').is_file()
+    if canonical_card:
+        # Parity must load the live 17-sheet hierarchy alongside this board copy.
+        parity_available = (source.parent / 'x61_accel.kicad_sch').is_file()
+        if parity_available:
+            parity = snapshot / 'parity'
+            parity.mkdir(exist_ok=True)
+            for pattern in ('*.kicad_sch', '*.kicad_sym', 'fp-lib-table', 'sym-lib-table'):
+                for file in source.parent.glob(pattern):
+                    shutil.copyfile(file, parity / file.name)
+            shutil.copytree(source.parent / 'x61.pretty', parity / 'x61.pretty', dirs_exist_ok=True)
+            drc_board = parity / 'x61_accel.kicad_pcb'
+            for suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_dru'):
+                shutil.copyfile(source.with_suffix(suffix), drc_board.with_suffix(suffix))
     command([args.kicad_cli, "pcb", "drc", "--format", "json", "--severity-all", "--all-track-errors",
-             *(['--schematic-parity'] if parity_available else []), "--output", drc, source], log)
+             *(['--schematic-parity'] if parity_available else []), "--output", drc, drc_board], log)
     checks = json.loads(drc.read_text(encoding="utf-8"))
     for side, face in [("front", "F"), ("back", "B")]:
         cmd = [args.kicad_cli, "pcb", "export", "svg", "--layers", f"{face}.Cu,{face}.Mask,{face}.Silkscreen,Edge.Cuts",

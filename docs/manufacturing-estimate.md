@@ -12,7 +12,7 @@ A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PC
 
 A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마감은 접점 Au 30 µin/Ni 120 µin과 실장부 ENIG 2 µin이며, 45° 베벨, 내·외층 1 oz, 맞춤 적층, 임피던스 관리, Via in pad, 임피던스 및 단면 검사 보고서를 선택했다. 최종 도면을 검토한 업체 가격, 부품·실장·세금은 별도다. 제조 데이터는 로컬에서 준비했다. [수량별 검토 화면](../review/manufacturing.html) · [옵션과 체크 내역](manufacturing/quote-observations.json)
 
-**[현행 A3 CAM·견적 ZIP](../review/a3-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 167개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-cam-rfq.md)에 기록했다.
+**[현행 A3 CAM·견적 ZIP](../review/a3-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-cam-rfq.md)에 기록했다.
 
 ## 과거 계산기에 입력한 설계
 

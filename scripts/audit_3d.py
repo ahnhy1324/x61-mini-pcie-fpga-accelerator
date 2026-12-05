@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = Path(os.environ.get('KICAD9_3DMODEL_DIR', 'C:/Program Files/KiCad/9.0/share/kicad/3dmodels'))
 CLI = Path(pcb.__file__).parent / 'kicad-cli.exe'
 if not CLI.exists(): CLI = Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
-PROJECTS = [('card', 'X61 accelerator A3', 'hardware/x61_accel/x61_accel.kicad_pcb'),
+PROJECTS = [('card', 'X61 accelerator A3', 'hardware/x61_accel/x61_accel-manual-review.kicad_pcb'),
             ('bench', 'PCIe interface bench B1', 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb')]
 SOURCES = {
  'J3': 'https://www.hirose.com/en/product/p/CL0480-0513-0-00',
