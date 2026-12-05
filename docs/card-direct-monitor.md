@@ -38,7 +38,7 @@ C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조
 
 C147(5.6 nF)과 C166(6.8 nF)을 U20.4와 접지 사이에 병렬로 연결했다. 두 부품은 0402 C0G ±2%이며 합계 명목 값은 12.4 nF다. C140·C143·C146은 1 nF C0G ±5%를 유지하고 0201을 사용했다. U20 주변에 네 타이밍 채널과 기존 접지 비아가 모인다. 참조번호는 KiCad의 B.Fab을 켜거나 실장 좌표에서 확인할 수 있다. [5.6 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H562GE01D/16033494) · [6.8 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H682GE01D/16033407) · [1 nF](https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1H102JE01D/16033845)
 
-`C × VTH / ICT`에 TI의 CT2 한계와 ±2% 부품 공차 및 60 K 온도 변화를 적용하면 보호 입력의 지연은 **39.214–70.037 ms**다. TMP302 준비 시간의 35 ms 설계 기준보다 하한이 4.214 ms 길다. 직렬 순서를 보수적으로 합산하면 U20의 나머지 세 CT 상한 17.442 ms와 U8 상한 1.750 ms까지 **89.229 ms**, 독립 U43 지연의 추정 상한 7.610 ms를 더하면 **96.839 ms**다. 이 합계는 레일 상승과 FPGA 구성 및 링크 진입 시간을 포함하지 않는다. 100 ms 목표의 실물 확인이 필요하다. [TI TPS386000 CT 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [열 차단과 기동 시간 근거](power-startup-timing.md)
+`C × VTH / ICT`에 TI의 CT2 한계와 ±2% 부품 공차 및 60 K 온도 변화를 적용하면 보호 입력의 지연은 **39.214–70.037 ms**다. TMP302 준비 시간의 35 ms 설계 기준보다 하한이 4.214 ms 길다. 넷리스트에서 U22가 `CORE_GROUP_OK` 뒤에 AUX를 켜고, U20의 두 AUX 감시 출력은 `AUX_GROUP_OK`에 묶인 것을 확인했다. 보호 입력 70.037 ms, IO 5.577 ms, U43 7.610 ms 추정, 병렬 AUX 감시 중 늦은 쪽 5.814 ms, U8 1.750 ms를 합하면 **90.788 ms**다. 레일 상승, FPGA 구성 및 링크 진입 시간은 별도다. 100 ms 목표의 실물 확인이 필요하다. [TI TPS386000 CT 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [열 차단과 기동 시간 근거](power-startup-timing.md)
 
 ## 배치와 제조 출력
 

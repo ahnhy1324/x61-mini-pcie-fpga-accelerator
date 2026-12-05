@@ -41,22 +41,30 @@ def threshold(trim, sign):
     return (0.5 + sign * .0025) * (1 + upper / lower) + sign * 15e-9 * upper
 
 
-def startup_timing():
+def startup_timing(nets):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
     input_nominal_nF = 12.4
     input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
     input_max_ms = input_nominal_nF * (1 + .02 + temperature_fraction) * 1.299 / .235
-    other_u20_max_ms = 3 * (1 + .05 + temperature_fraction) * 1.299 / .235
+    u20_ct1_max_ms = (1 + .05 + temperature_fraction) * 1.299 / .245
+    aux_group_max_ms = (1 + .05 + temperature_fraction) * 1.299 / .235
     u8_max_ms = 1.750
     # Scale the ADI 1.5 nF test maximum and include C144 tolerance and temperature.
     u43_estimate_max_ms = math.ceil(100 * 24 * 470 / 1500 * (1 + .01 + temperature_fraction)) / 100
+    # U22 gates AUX_EN with CORE_GROUP_OK. U20 merges its two AUX resets.
+    assert {('U22', '5'), ('U43', '5')} <= nets['CORE_GROUP_OK']
+    assert {('U22', '6'), ('U22', '9'), ('U5', '1')} <= nets['AUX_EN']
+    assert {('U20', '17'), ('U20', '18'), ('U22', '10')} <= nets['AUX_GROUP_OK']
+    assert {('U22', '8'), ('U8', '3')} <= nets['ALL_RAILS_OK']
+    serial_without_u43_ms = input_max_ms + u20_ct1_max_ms + aux_group_max_ms + u8_max_ms
     return {'u20_protected_input_C_nF': input_nominal_nF, 'u20_input_model_min_ms': input_min_ms,
             'u20_input_model_max_ms': input_max_ms, 'tmp302_typical_startup_ms': 35,
-            'u20_other_three_ct_model_sum_max_ms': other_u20_max_ms, 'u8_max_ms': u8_max_ms,
+            'u20_io_ct1_model_max_ms': u20_ct1_max_ms, 'u20_aux_group_ct_model_max_ms': aux_group_max_ms,
+            'u8_max_ms': u8_max_ms,
             'u43_estimated_max_ms': u43_estimate_max_ms,
-            'serial_subtotal_without_u43_ms': input_max_ms + other_u20_max_ms + u8_max_ms,
-            'serial_subtotal_with_u43_estimate_ms': input_max_ms + other_u20_max_ms + u8_max_ms + u43_estimate_max_ms}
+            'serial_subtotal_without_u43_ms': serial_without_u43_ms,
+            'serial_subtotal_with_u43_estimate_ms': serial_without_u43_ms + u43_estimate_max_ms}
 
 
 def validate(candidate, original):
@@ -115,7 +123,7 @@ def main():
                          'trip_headroom_over_1p045_mV_before_spatial_error': (low - 1.045) * 1000,
                          'previous_positive_transient_pickup_min_V': prior[rail],
                          'conditional_recovery_headroom_mV_with_1mV_allowance': (prior[rail] - high) * 1000 - 1}
-    timing = startup_timing()
+    timing = startup_timing(read_netlist(path/'net.xml')[0])
     report = {
         'kicad_version': erc['kicad_version'], 'erc_sheets': len(erc['sheets']), 'erc_violations': 0,
         'pcb_schematic_mismatches': len(drc['schematic_parity']), 'layout_violations': dict(violations),
