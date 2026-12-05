@@ -17,7 +17,7 @@
 
 ## 실제 적용한 수동 수정
 
-최신 검토 파일은 `hardware/x61_accel/x61_accel-manual-review.kicad_pcb`이며, SHA-256은 `174dd1d38c5414bd7f064bfdbd48fd55a499b33037475aea3a7aa4bf7acfe70d`다. 8층, 트랙 5,732개, 비아 666개, 미연결 7개다. 이 파일은 제작용이 아니다.
+최신 검토 파일은 `hardware/x61_accel/x61_accel-manual-review.kicad_pcb`이며, SHA-256은 `8aafa11a1ba80dc1c05be4cd832d7a5d2a7803e0b8667950465524f6d2412bc7`다. 8층, 트랙 5,732개, 비아 666개, 미연결 7개다. 이 파일은 제작용이 아니다.
 
 | 수정 | 이전 | 적용 결과 |
 |---|---|---|
@@ -149,3 +149,5 @@ TP38을 (126,113.825)로 옮기고 U22.9 패드 내 AUX 비아를 마련했다. 
 VBUS 실크는 최종 0.8 mm 높이, (125.52,75.4)로 조정했다. 초기 아래쪽 위치에서 발견한 패드 마스크 겹침은 제거했다. 저장된 실제 글리프/마스크 다각형의 최소 간격은 0.430577 mm이며 인접 실크 그래픽과는 0.212626 mm이다. 마스크·실크 확대 도면을 다시 직접 검토했다. 동박 변경은 없다.
 
 IO_OK를 0.125 mm 폭의 38.982 mm 경로로 연결했다. 비아 3개를 추가했고, DONE 계단과 V자 비아 진입, DONE_BUF 후면 돌출부를 직접 정리했다. 최종 통합본의 형상 전후 6장과 IO_OK 원본 검토 56장은 checkpoint7-visual-manifest.json에 기록했다.
+
+USB OFFBOARD 실크 문구 및 위치만 후속 수정했다. [아트웍·부품 배치 기준](pcb-artwork-placement-guidelines.md)과 usb-offboard-audit.json을 참조한다.
