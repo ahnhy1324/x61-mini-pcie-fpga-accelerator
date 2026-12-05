@@ -70,13 +70,14 @@ def plot_release(output, waves, high_budget):
 
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
              source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140,
-             bulk_esr_ohm=.012):
+             bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None):
     """Solve shared local reservoir and three filtered branches over one step."""
     sizes = [len(mesh) - 1 for mesh in rail_copper]
     caps = [np.r_[bulk, np.full(n - 1, .070)] for bulk, n in zip(bulk_uF, sizes)]
     esr = [np.r_[bulk_esr, np.full(n - 1, .035)]
            for bulk_esr, n in zip(np.broadcast_to(bulk_esr_ohm, (3,)), sizes)]
-    if damping is not None:
+    has_series_damper = damper_series_nH is not None
+    if damping is not None and not has_series_damper:
         damping_uF, damping_ohm = damping
         # Duplicate the closest existing decoupler port. This represents an
         # ideal very short RC branch there while keeping the 100 nF in place.
@@ -87,7 +88,16 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
     ends = np.r_[3, 3 + np.cumsum([len(branch) for branch in caps])]
     blocks = [slice(a, b) for a, b in zip(ends, ends[1:])]
     caps = [branch * 1e-6 for branch in caps]
-    ports = [capacitive_ports(mesh, resistance) for mesh, resistance in zip(rail_copper, esr)]
+    if has_series_damper:
+        if damping is None or damper_taps is None or len(damper_taps) != len(rail_copper):
+            raise ValueError('A series damper needs its RC values and one tap per rail')
+        ports = [inductive_damper_port(mesh, resistance, tap)
+                 for mesh, resistance, tap in zip(rail_copper, esr, damper_taps)]
+        capacitance, resistance = [np.broadcast_to(x, (3,)) for x in damping]
+        inductance = np.broadcast_to(damper_series_nH, (3,)) * 1e-9
+        assert np.all(inductance > 0)
+    else:
+        ports = [capacitive_ports(mesh, resistance) for mesh, resistance in zip(rail_copper, esr)]
 
     # The direct CORE load is placed at NT2. The shared array includes mutual
     # resistance from the regulator/output reservoir out to all four ports.
@@ -97,19 +107,28 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
     def evaluate(state, loads):
         bead_currents = state[:3]
         core_current = loads[0] + sum(bead_currents)
-        v_reg = (source_ohm * state[-1] - source_ohm * capacitor_esr_ohm * core_current) / (
+        reservoir_voltage = state[ends[-1]]
+        v_reg = (source_ohm * reservoir_voltage - source_ohm * capacitor_esr_ohm * core_current) / (
             source_ohm + capacitor_esr_ohm)
         upstream = v_reg - core_copper @ np.r_[bead_currents, loads[0]]
-        local = [port(ib, state[branch], iout)
-                 for port, ib, branch, iout in zip(ports, bead_currents, blocks, loads[1:])]
+        bias = state[-6:-3] if has_series_damper else np.zeros(3)
+        args = zip(ports, bead_currents, blocks, loads[1:], bias)
+        if has_series_damper:
+            local = [port(ib, state[branch], iout, damper_i) for port, ib, branch, iout, damper_i in args]
+        else:
+            local = [port(ib, state[branch], iout) for port, ib, branch, iout, _ in args]
         bead_derivatives = (upstream[:3] - series_r * bead_currents
-                            - np.array([v for v, _, _ in local])) / series_l
-        cap_derivatives = [i / c for (_, i, _), c in zip(local, caps)]
+                            - np.array([branch[0] for branch in local])) / series_l
+        cap_derivatives = [branch[1] / cap for branch, cap in zip(local, caps)]
         i_reservoir = -v_reg / source_ohm - core_current
         derivatives = np.r_[bead_derivatives, *cap_derivatives, i_reservoir / (core_uF * 1e-6)]
-        return derivatives, np.r_[upstream[-1], [v for _, _, v in local], v_reg]
+        if has_series_damper:
+            tap_voltage = np.array([branch[3] for branch in local])
+            derivatives = np.r_[derivatives, (tap_voltage - resistance * bias - state[-3:]) / inductance,
+                                bias / (capacitance * 1e-6)]
+        return derivatives, np.r_[upstream[-1], [branch[2] for branch in local], v_reg]
 
-    n_states = int(ends[-1] + 1)
+    n_states = int(ends[-1] + 1 + (6 if has_series_damper else 0))
     with_state = [evaluate(s, np.zeros(4)) for s in np.eye(n_states)]
     with_load = [evaluate(np.zeros(n_states), u) for u in np.eye(4)]
     a, c = (np.column_stack(values) for values in zip(*with_state))
@@ -129,6 +148,25 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
     # endpoint in this direction. Async branches may have mixed endpoints.
     extra_dip = np.maximum(0, np.minimum(steady_start, steady_end) - traces.min(axis=0)) * 1000
     return peak_above_no_load, extra_dip, t_us, traces * 1000
+
+
+def inductive_damper_port(mesh, esr, tap):
+    """Local DC transfer matrix with a known instantaneous damper current."""
+    # The bead output is the reference node of the transfer matrix.
+    z_tap = np.zeros(mesh.shape[0]) if tap is None else mesh[tap]
+    conductance = np.linalg.inv(mesh[:-1, :-1] + np.diag(esr))
+    weighted = conductance.sum(axis=0)
+
+    def port(bead_current, cap_voltage, load, damper_i):
+        offset = cap_voltage + mesh[:-1, -1] * load + z_tap[:-1] * damper_i
+        v_bead = (bead_current - load - damper_i + weighted @ offset) / weighted.sum()
+        cap_i = conductance @ (v_bead - offset)
+        sinks = np.r_[cap_i, load]
+        v_load = v_bead - mesh[-1] @ sinks - z_tap[-1] * damper_i
+        v_tap = v_bead - z_tap @ sinks - (0 if tap is None else z_tap[tap]) * damper_i
+        return v_bead, cap_i, v_load, v_tap
+
+    return port
 
 
 def main():

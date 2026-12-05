@@ -35,6 +35,32 @@ U3의 **합계 300 mA**에는 CORE와 SERDES/RX/TX가 모두 포함된다. 각 �
 
 100 µF 폴리머의 높이는 Mini Card 하면 제한 **1.35 mm** 안에 들어간다. 우선 기존 CAD의 부품 코트야드와 0.06 mm 간격을 두고, 새 패드를 기존 트랙·패드·비아의 다른 넷에서 0.15 mm 이상 떨어뜨려 검색했다. 각 디커플링 양극에서 반경 8.50 mm, 0.10 mm 격자, 전·후면, 4방향을 검사했다. 두 케이스 모두 세 분기의 기존 아트웍을 유지하는 후보가 없었다. 100 µF 예에서 코트야드만 통과한 전면 후보의 패드는 SERDES 쪽 JTAG/IO 전원, RX 쪽 PCIe 수신쌍, TX 쪽 SPI/USB 보조 전원과 겹친다. 반경 밖 배치와 기존 배선 이동을 전제로 한 경로는 이 검사의 범위 밖이다. [Vishay 데이터시트와 권장 랜드](https://www.vishay.com/docs/40189/t58.pdf#page=18) · [기존 8층 단면](card-eight-layer-stack.md)
 
+### 1206 배치 시험의 KiCad DRC
+
+다른 전면 후보 세 곳에 제조사 랜드 크기를 사용한 1206 풋프린트를 올려 KiCad로 검사했다. 원본의 **부품 위치 309개와 트랙·비아 6,436개**는 대조 결과가 동일하다. 후보판에서 다른 넷의 동박 접촉 8건, 드릴 이격 4건, 솔더 마스크 브리지 8건과 새 패드 미연결 6건이 검출됐다. 이 후보판은 부품 배치 검토 단계이며 제작용 PCB와 CAM은 현행 A3를 기준으로 한다. [네이티브 DRC 증빙](data/card-serdes-damper-native-drc.json)
+
+| 전면 배치 중심 (mm) | 전원 | DRC에서 접촉한 실제 넷 |
+| --- | --- | --- |
+| C158 (116.8, 89.2) | SERDES | `USB_FT3V3`가 양극과 음극에 닿음 |
+| C159 (112.0, 115.8) | RX | `PERST_N` 트랙 및 비아가 음극에 닿음 |
+| C160 (125.8, 104.2) | TX | `USB_AUX3V3`가 양극과 음극에 닿고 `AUX_GROUP_OK`가 음극에 닿음 |
+
+![A3 전면의 폴리머 감쇠 커패시터 배치와 동박 충돌](../review/assets/artwork/card/coordinate-overlays/serdes-damper-placement-conflicts.svg)
+
+다른 위치를 탐색했을 때 SERDES 후면의 가장 가까운 자리는 U11의 USB 브리지 코트야드를, RX/TX 후면의 가장 가까운 자리는 U6의 SPI 플래시 코트야드를 사용한다. C158 전면에서 `USB_FT3V3`를 옆으로 우회한 검토에서도, 폴리머 양극에서 FB3 쪽 기존 비아까지 이어지는 경로가 우회한 전원과 `USB_FT_RESET_N`을 가로질렀다. 음극을 연결할 가까운 새 관통 비아 후보 일부는 In5 CORE 동박을 침범했다. 100 µF·0805의 Panasonic ETPU100MSI는 제조사 단종 상태라 제작 품번에서 제외했다. [Panasonic 품번 상태](https://industrial.panasonic.com/tw/eol/pt/poscap/models/ETPU100MSI)
+
+### 연결 위치·접지 루프를 포함한 전압 여유
+
+기존 분석에서 폴리머를 디커플링에 붙인 연결을, 각 분기의 **실제 구리 전압 전달 행렬에 해당하는 탭**과 별도 직렬 R/L로 바꿔 비교했다. 새 연결의 R/L은 설치 방법을 비교하기 위한 값이다. PCB에서 추출한 수치는 기존 전원망에 해당한다. 저항에는 새 공급·리턴 경로를 합산했다. 새 모델에서 직렬 L을 1 pH까지 줄였을 때 기존 RC 모델과의 차이는 **0.000027 mV**다. [320개 조건과 극값](data/card-serdes-damper-interconnect.json) · [Analog Devices 감쇠 가이드](https://www.analog.com/en/resources/app-notes/an-1368.html) · [TI 배치와 리턴 가이드](https://www.ti.com/lit/an/snva054c/snva054c.pdf)
+
+| 연결 위치 | 경로 추가 R / L | 60–120 µF 및 부품 ESR 0.12–0.20 Ω | 40–120 µF 및 부품 ESR 0.10–0.28 Ω |
+| --- | --- | ---: | ---: |
+| C81 / C79 / C80와 병렬 | 각 25 mΩ / 4 nH | **+3.96 / +4.19 mV** | **+1.21 / +1.52 mV** |
+| FB3 후단 / C26 / C27와 병렬 | 18/40/40 mΩ, 3/7/7 nH | **+3.26 / +3.67 mV** | **+0.58 / +1.08 mV** |
+| C25 / C26 / C27 벌크 MLCC 대체 | 각 35 mΩ / 7 nH | **−7.49 / −6.96 mV** | — |
+
+각 셀은 `상한 / 복귀`의 최소 여유다. 저용량 편차에서 원격 연결의 잔여가 1 mV 안팎이므로 기존 PCB의 빈 자리 확보만으로 제작 판정을 내리기 어렵다. 기존 MLCC는 유지하고, 실제 시험에서는 C/L/ESR·배선·접지와 U3 과도응답을 한 세트로 계측한다.
+
 ## 외부 벤치에서 비교할 지점
 
 1. X61에서 분리한 카드와 전류 제한형 B1 전원에서 측정한다. 단독 전원 시험에서 U3 출력 **C12.1**, 부하 쪽 **C81.1/C79.1/C80.1**, TX T7 비교점 **C78.1**에 각각 인접 접지를 사용한다. 전원 공급, `ALL_RAILS_OK`, `PROGRAM_N`도 같은 시간축에 기록한다.
@@ -45,6 +71,7 @@ U3의 **합계 300 mA**에는 CORE와 SERDES/RX/TX가 모두 포함된다. 각 �
 
 ```text
 python scripts/check_card_serdes_damping.py --output build/card-serdes-damping.json
+python scripts/check_card_damper_interconnect.py --output build/card-serdes-damper-interconnect.json
 kicad-python scripts/check_card_damper_placement.py --pcb hardware/x61_accel/x61_accel-manual-review.kicad_pcb --output build/card-serdes-damper-placement.json
 python scripts/stage_card_core_monitor_candidate.py --output build/card-polymer --polymer-120ohm <KiCad-symbols>/Device.kicad_sym
 kicad-cli sch erc --format json --exit-code-violations -o build/card-polymer/erc.json build/card-polymer/x61_accel.kicad_sch
@@ -52,4 +79,4 @@ kicad-cli sch export netlist --format kicadxml -o build/card-polymer/netlist.xml
 python scripts/check_card_core_monitor_connectivity.py --polymer-120ohm --candidate build/card-polymer --netlist build/card-polymer/netlist.xml --erc build/card-polymer/erc.json --output build/card-polymer/connectivity.json
 ```
 
-두 스크립트는 A3 PCB를 읽는다. 첫 번째에 NumPy/SciPy, 두 번째에 KiCad 9 Python의 `pcbnew`와 Shapely 2가 필요하다.
+전압 모델에는 NumPy/SciPy, 배치 검사에는 KiCad 9 Python의 `pcbnew`와 Shapely 2가 필요하다. 네이티브 배치 DRC는 `stage_card_damper_pcb.py`로 `build/`에 PCB를 만든 뒤, 현행 A3와 동일한 이름의 `.kicad_pro`, `.kicad_dru`, `fp-lib-table`, `x61.pretty`를 곁에 복사해 실행한다. `report_card_damper_trial.py`가 DRC의 접촉 좌표와 확대도를 생성한다.

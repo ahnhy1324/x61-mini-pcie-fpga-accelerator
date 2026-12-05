@@ -1,0 +1,454 @@
+{
+  "source_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
+  "kicad_version": "9.0.7",
+  "copper_layers": 8,
+  "unchanged_existing_footprint_placements": 309,
+  "unchanged_tracks_and_vias": 6436,
+  "scope": "Native DRC of a placement-only negative result; standalone footprints, no candidate CAM or assembly export.",
+  "placement_drc_counts": {
+    "hole_clearance": 4,
+    "lib_footprint_issues": 3,
+    "shorting_items": 8,
+    "silk_over_copper": 4,
+    "solder_mask_bridge": 8
+  },
+  "unconnected_items": 6,
+  "copper_mask_and_hole_issues": [
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "배선 [PERST_N] on F.Cu, 길이 2.3250 mm",
+          "position_mm": {
+            "x": 111.5,
+            "y": 115.25
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "비아 [PERST_N] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 113.825,
+            "y": 115.25
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "items": [
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        },
+        {
+          "description": "비아 [PERST_N] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 113.825,
+            "y": 115.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "items": [
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        },
+        {
+          "description": "비아 [USB_MAIN_3V3] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 124.9005,
+            "y": 106.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "배선 [AUX_GROUP_OK] on F.Cu, 길이 3.1000 mm",
+          "position_mm": {
+            "x": 125.725,
+            "y": 104.125
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 102.845
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "배선 [USB_FT3V3] on F.Cu, 길이 5.5735 mm",
+          "position_mm": {
+            "x": 113.725736,
+            "y": 89.724264
+          }
+        },
+        {
+          "description": "패드 1 [SERDES_1V1]의 C158 위F.Cu",
+          "position_mm": {
+            "x": 115.445,
+            "y": 89.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "배선 [USB_FT3V3] on F.Cu, 길이 5.5735 mm",
+          "position_mm": {
+            "x": 113.725736,
+            "y": 89.724264
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C158 위F.Cu",
+          "position_mm": {
+            "x": 118.155,
+            "y": 89.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        },
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 10.3500 mm",
+          "position_mm": {
+            "x": 126.0,
+            "y": 95.55
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "패드 2 [GND]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 102.845
+          }
+        },
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 10.3500 mm",
+          "position_mm": {
+            "x": 126.0,
+            "y": 95.55
+          }
+        }
+      ]
+    },
+    {
+      "type": "shorting_items",
+      "items": [
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        },
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 1.2021 mm",
+          "position_mm": {
+            "x": 125.15,
+            "y": 106.75
+          }
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "items": [
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        },
+        {
+          "description": "비아 [PERST_N] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 113.825,
+            "y": 115.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "hole_clearance",
+      "items": [
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        },
+        {
+          "description": "비아 [USB_MAIN_3V3] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 124.9005,
+            "y": 106.25
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [PERST_N] on F.Cu, 길이 2.3250 mm",
+          "position_mm": {
+            "x": 111.5,
+            "y": 115.25
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "비아 [PERST_N] on F.Cu - B.Cu",
+          "position_mm": {
+            "x": 113.825,
+            "y": 115.25
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C159 위F.Cu",
+          "position_mm": {
+            "x": 113.355,
+            "y": 115.8
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 10.3500 mm",
+          "position_mm": {
+            "x": 126.0,
+            "y": 95.55
+          }
+        },
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 10.3500 mm",
+          "position_mm": {
+            "x": 126.0,
+            "y": 95.55
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 102.845
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [USB_AUX3V3] on F.Cu, 길이 1.2021 mm",
+          "position_mm": {
+            "x": 125.15,
+            "y": 106.75
+          }
+        },
+        {
+          "description": "패드 1 [TX_1V1]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 105.555
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [USB_FT3V3] on F.Cu, 길이 5.5735 mm",
+          "position_mm": {
+            "x": 113.725736,
+            "y": 89.724264
+          }
+        },
+        {
+          "description": "패드 1 [SERDES_1V1]의 C158 위F.Cu",
+          "position_mm": {
+            "x": 115.445,
+            "y": 89.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [USB_FT3V3] on F.Cu, 길이 5.5735 mm",
+          "position_mm": {
+            "x": 113.725736,
+            "y": 89.724264
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C158 위F.Cu",
+          "position_mm": {
+            "x": 118.155,
+            "y": 89.2
+          }
+        }
+      ]
+    },
+    {
+      "type": "solder_mask_bridge",
+      "items": [
+        {
+          "description": "배선 [AUX_GROUP_OK] on F.Cu, 길이 3.1000 mm",
+          "position_mm": {
+            "x": 125.725,
+            "y": 104.125
+          }
+        },
+        {
+          "description": "패드 2 [GND]의 C160 위F.Cu",
+          "position_mm": {
+            "x": 125.8,
+            "y": 102.845
+          }
+        }
+      ]
+    }
+  ],
+  "pads": {
+    "C158": [
+      {
+        "number": "1",
+        "net": "SERDES_1V1",
+        "position_mm": [
+          115.445,
+          89.2
+        ]
+      },
+      {
+        "number": "2",
+        "net": "GND",
+        "position_mm": [
+          118.155,
+          89.2
+        ]
+      }
+    ],
+    "C159": [
+      {
+        "number": "1",
+        "net": "RX_1V1",
+        "position_mm": [
+          110.645,
+          115.8
+        ]
+      },
+      {
+        "number": "2",
+        "net": "GND",
+        "position_mm": [
+          113.355,
+          115.8
+        ]
+      }
+    ],
+    "C160": [
+      {
+        "number": "1",
+        "net": "TX_1V1",
+        "position_mm": [
+          125.8,
+          105.555
+        ]
+      },
+      {
+        "number": "2",
+        "net": "GND",
+        "position_mm": [
+          125.8,
+          102.845
+        ]
+      }
+    ]
+  }
+}

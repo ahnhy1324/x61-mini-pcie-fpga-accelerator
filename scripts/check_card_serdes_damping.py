@@ -38,7 +38,7 @@ def voltage_envelope(coefficients):
     return maxima
 
 
-def bounds(core, meshes, caps, inductance, resistance, source, reservoir, damper):
+def bounds(core, meshes, caps, inductance, resistance, source, reservoir, damper, **simulation_options):
     dc = np.empty((4, 4))
     step_min = np.full((4, 4), np.inf)
     step_max = np.full((4, 4), -np.inf)
@@ -46,7 +46,7 @@ def bounds(core, meshes, caps, inductance, resistance, source, reservoir, damper
         for edge in (.5, 10):
             _, _, _, v = simulate(core, meshes, caps, np.broadcast_to(resistance, (3,)), inductance,
                                    source, reservoir, full_step, np.zeros(4), edge,
-                                   damping=damper, duration_us=310)
+                                   damping=damper, duration_us=310, **simulation_options)
             release = v[:, :4] / LOAD_CAP_A[branch]
             dc[branch] = release[0]
             step = dc[branch] - release
