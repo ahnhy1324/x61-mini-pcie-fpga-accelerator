@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-카드는 17장 회로도·307개 실장/측정 풋프린트·1,273개 번호 있는 패드이며 배선 작업이 진행 중입니다. 벤치는 5장·53개 부품·327개 패드이고 배선 완료, ERC·DRC·parity·미연결 0 상태입니다. 정확한 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)와 [최종 CAM 감사](../review/data/fabrication.json)를 확인합니다. **현재 CAD와 보고서의 원본 SHA가 다르면 이전 출력입니다.** 화면 이미지·수치를 원본 확인 없이 최신 상태로 간주하지 않습니다.
+카드는 17장 회로도·309개 풋프린트·1,277개 번호 있는 패드입니다. 309개에는 구리 net-tie 8개가 포함됩니다. 현행 8층 레이아웃의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 벤치는 5장·53개 부품·327개 패드이고 배선 완료, ERC·DRC·parity·미연결 0 상태입니다. 정확한 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)와 [최종 CAM 감사](../review/data/fabrication.json)를 확인합니다. **현재 CAD와 보고서의 원본 SHA가 다르면 이전 출력입니다.** 화면 이미지·수치를 원본 확인 없이 최신 상태로 간주하지 않습니다.
 
 ## 화면에서 확인하는 순서
 
@@ -67,6 +67,8 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 & $ReviewPython scripts/audit_fabrication.py --kicad-cli 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe' --kicad-python 'C:\Program Files\KiCad\9.0\bin\python.exe'
 & $ReviewPython scripts/build_review.py
 ```
+
+`validate.ps1`은 현재 8층 `x61_accel-manual-review.kicad_pcb`와 실제 17장 회로도를 검사합니다. KiCad의 회로도 대조를 위해 `build/validation-card-parity/`에서 같은 이름의 사본을 사용합니다. `build/a2-check.json`의 PCB SHA-256과 패드·품번 대조 수를 확인할 수 있습니다.
 
 CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 회로도 exporter가 실제 KiCad PDF와 Poppler 페이지 이미지, 페이지 목록·원본 hash를 함께 갱신하므로 수동으로 9장 범위를 복사하지 않습니다.
 

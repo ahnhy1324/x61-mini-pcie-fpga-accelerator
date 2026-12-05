@@ -1,17 +1,21 @@
 """Independent CAD read-back checks. Does not certify a routable or functional PCB."""
+import argparse
+import hashlib
 from pathlib import Path
 import csv
 import json
 import xml.etree.ElementTree as ET
 import pcbnew as pcb
-from card_power_design import design_limits
 from card_stack_profiles import card_profile
 
 root=Path(__file__).resolve().parents[1]
 cad=root/'hardware/x61_accel'
-xml=root/'build/x61_accel.xml'
-tree=ET.parse(xml)
-board=pcb.LoadBoard(str(cad/'x61_accel.kicad_pcb'))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--board', type=Path, default=cad/'x61_accel-manual-review.kicad_pcb')
+parser.add_argument('--netlist', type=Path, default=root/'build/x61_accel.xml')
+args = parser.parse_args()
+tree=ET.parse(args.netlist)
+board=pcb.LoadBoard(str(args.board))
 fps={f.GetReference():f for f in board.GetFootprints()}
 is_a3='U30' in fps
 schematic_refs={x.get('ref') for x in tree.findall('.//components/comp')}
@@ -32,6 +36,12 @@ for ref,f in fps.items():
         checked+=1
 
 def net(ref,pin): return next(p.GetNetname().rsplit('/',1)[-1] for p in fps[ref].Pads() if p.GetNumber()==pin)
+
+def resistor_ohms(ref):
+    value = fps[ref].GetValue().split()[0].upper()
+    factor = {'R': 1, 'K': 1000, 'M': 1000000}
+    return float(value[:-1]) * factor[value[-1]] if value[-1] in factor else float(value)
+
 for pin,n in {'33':'HOST_TX_P','31':'HOST_TX_N','25':'HOST_RX_P','23':'HOST_RX_N','13':'REFCLK_P','11':'REFCLK_N','22':'PERST_N','7':'CLKREQ_N'}.items():
     assert net('J1',pin)==n
 for pin,n in {'Y5':'HOST_TX_P','Y6':'HOST_TX_N','W4':'FPGA_TX_P','W5':'FPGA_TX_N','Y11':'CLK_AC_P','Y12':'CLK_AC_N','R2':'SPI_CS_N','U3':'SPI_CLK_SRC','V2':'SPI_IO1','W2':'SPI_IO0','Y2':'SPI_IO2','W1':'SPI_IO3','W3':'PROGRAM_N','R1':'PERST_1V8_N'}.items():
@@ -106,8 +116,21 @@ if is_a3:
         assert float(bom[ref]['HeightMax_mm'])==part['component_height_max_mm']
         assert part['component_height_max_mm']<=(1.35 if f.IsFlipped() else 2.4),(ref,'component body exceeds Mini Card height envelope')
         selected_parts+=1
+voltage = {'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)}
+if is_a3:
+    io_bottom = resistor_ohms('R7')
+    core_top = resistor_ohms('R9')
+    if 'R138' in fps:
+        assert net('R138','1') == net('R7','1') and net('R138','2') == net('R7','2')
+        io_bottom = 1/(1/io_bottom + 1/resistor_ohms('R138'))
+    if 'R139' in fps:
+        assert net('R139','2') == net('R9','1') and net('R139','1') == 'CORE_1V1'
+        core_top += resistor_ohms('R139')
+    voltage = {'IO':0.6*(1+resistor_ohms('R6')/io_bottom), 'CORE':0.6*(1+core_top/resistor_ohms('R10')),
+               'AUX_RAW':0.6*(1+resistor_ohms('R11')/resistor_ohms('R12'))}
 report={'status':'CAD_CONSISTENCY_ONLY_NOT_FABRICATION_PASS','components':len(fps),'pads_compared_to_kicad_netlist':checked,'fpga_balls':381,'schematic_sheets':len(tree.findall('.//design/sheet')),'tracks':sum(not isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'vias':sum(isinstance(t,pcb.PCB_VIA) for t in board.GetTracks()),'ground_planes':len(ground_planes),'power_planes':len(other_planes),'selected_mpn_fields_checked':selected_parts,
-        'regulator_nominal_volts':({'IO':1.848,'CORE':1.1322,'AUX_RAW':design_limits()['regulators']['AUX']['nominal']} if is_a3 else {'IO':0.6*(1+200/100),'CORE':0.6*(1+83.5/100),'AUX_RAW':0.6*(1+316/100)}),
+        'pcb':str(args.board),'pcb_sha256':hashlib.sha256(args.board.read_bytes()).hexdigest(),
+        'regulator_nominal_volts':voltage,
         'current_limit_mA_30k1_1pct':{'min':25230/(30.1*1.01)**1.016,'typ':23950/30.1**0.977,'max':22980/(30.1*0.99)**0.94}}
 (root/'build/a2-check.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

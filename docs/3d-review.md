@@ -2,7 +2,7 @@
 
 검토일 2026-09-05. 현재 설계는 카드 A3와 벤치 B1입니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 binding의 실제 패드 대응과 방향을 검사했습니다. [현재 추가 모델 상태](card-model-sources.md).
 
-배선 중인 카드와 배선을 완료한 벤치의 형상 검토 자료입니다. 실제 산출물은 각각의 원본 PCB SHA에 대응하며 최신 [models.json](../review/data/models.json)과 비교해야 합니다. PCB 모델 검토와 실제 조립 공차·제조 승인 판정은 구분합니다.
+배선이 완료된 A3와 B1의 형상 검토 자료입니다. 실제 산출물은 각각의 원본 PCB SHA에 대응하며 최신 [models.json](../review/data/models.json)과 비교해야 합니다. PCB 모델 검토와 실제 조립 공차·제조 승인 판정은 구분합니다.
 
 ## 실제 산출물과 모델 범위
 
@@ -13,7 +13,7 @@
 
 DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 모든 reference의 모델 경로, 파일 SHA256, 표시 상태, 회전, offset, scale, 장착면, DNP, source 좌표의 형상 정점 범위와 분류는 [models.json](../review/data/models.json)에 있다.
 
-모델 분류별 개수는 변동 중이므로 JSON의 현재 reference 목록을 기준으로 읽습니다. A3는 299개 부품과 8개 구리 net-tie, B1은 53개 부품이며 부품 수와 실제 3D 모델 대상 수는 다릅니다.
+모델 분류별 개수는 변동 중이므로 JSON의 현재 reference 목록을 기준으로 읽습니다. A3는 301개 부품과 8개 구리 net-tie, B1은 53개 부품이며 부품 수와 실제 3D 모델 대상 수는 다릅니다.
 
 | 분류 | 의미 |
 |---|---|
