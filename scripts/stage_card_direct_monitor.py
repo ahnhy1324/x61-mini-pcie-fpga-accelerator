@@ -272,6 +272,17 @@ def draw(board, net, layer, width, *points):
         board.Add(trace)
 
 
+def add_via(board, net, at):
+    via = pcb.PCB_VIA(board)
+    via.SetPosition(mm(at))
+    via.SetWidth(pcb.FromMM(.35))
+    via.SetDrill(pcb.FromMM(.15))
+    via.SetViaType(pcb.VIATYPE_THROUGH)
+    via.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
+    via.SetNet(board.FindNet(net))
+    board.Add(via)
+
+
 def connect_local(board):
     draw(board, 'MONITOR_PG_REF', pcb.B_Cu, .125, (124.15, 96.2), (124.15, 95.95),
          (124.30, 95.80), (124.40, 95.80), (125.10, 96.50), (125.10, 98.05), (124.80, 98.35))
@@ -299,6 +310,50 @@ def connect_local(board):
          (121.06, 98.70), (120.7, 98.34))
     draw(board, 'SENSE_TX_1V1', pcb.B_Cu, .125, (124.15, 99.), (124.15, 99.4), (123.53, 100.02),
          (123.53, 101.71), (122.95, 102.29))
+    tx_monitor = 'SENSE_TX_1V1'
+    at_supervisor, at_resistor = (124.32, 98.8), (123.72, 95.36)
+    draw(board, tx_monitor, pcb.B_Cu, .125, (124.15, 99.), (124.15, 98.97), at_supervisor)
+    draw(board, tx_monitor, pcb.B_Cu, .125, (126.05, 96.69), (126.05, 95.65), (125.56, 95.16),
+         (123.92, 95.16), at_resistor)
+    draw(board, tx_monitor, pcb.In2_Cu, .125, at_supervisor, (124.32, 95.96), at_resistor)
+    add_via(board, tx_monitor, at_supervisor)
+    add_via(board, tx_monitor, at_resistor)
+
+
+def remove_unused_branches(board):
+    # Cut the old U20 RESET branches behind their nearest retained junction.
+    legacy_core = {}
+    for t in board.GetTracks():
+        if t.GetNetname() == 'CORE_GROUP_OK' and t.GetLayer() == pcb.In4_Cu:
+            for point in (t.GetStart(), t.GetEnd()):
+                legacy_core.setdefault(coords(point), []).append(t)
+    point = (100.7, 98.55)
+    visited = set()
+    while point != (112.62, 117.73):
+        track, = [t for t in legacy_core[point] if t.m_Uuid.AsString() not in visited]
+        visited.add(track.m_Uuid.AsString())
+        start, end = coords(track.GetStart()), coords(track.GetEnd())
+        point = end if point == start else start
+    assert len(visited) == 48
+
+    obsolete_vias = {('INPUT_OK', (125.35, 103.95)), ('VIN_PROTECTED', (125.4, 95.6)),
+                     ('CORE_GROUP_OK', (100.7, 98.55))}
+    obsolete_paths = {
+        ('INPUT_OK', pcb.In5_Cu): [(125.35, 103.95), (125.35, 104.475), (124.625, 105.2),
+                                  (119.85, 105.2), (117.175, 107.875), (116.725, 107.875),
+                                  (116.6, 108.)],
+        ('VIN_PROTECTED', pcb.In3_Cu): [(125.4, 95.6), (124.46087, 96.53913),
+                                      (121.025217, 96.53913), (119.81, 96.8)],
+    }
+    obsolete_segments = {key: {frozenset((a, z)) for a, z in zip(points, points[1:])}
+                         for key, points in obsolete_paths.items()}
+    for track in list(board.GetTracks()):
+        key = track.GetNetname(), track.GetLayer()
+        a, z = coords(track.GetStart()), coords(track.GetEnd())
+        if (track.m_Uuid.AsString() in visited
+                or frozenset((a, z)) in obsolete_segments.get(key, set())
+                or isinstance(track, pcb.PCB_VIA) and (key[0], a) in obsolete_vias):
+            board.Delete(track)
 
 
 def stage_layout(output, footprints, netlist):
@@ -386,7 +441,10 @@ def stage_layout(output, footprints, netlist):
             if item.GetText() == 'ALL' and coords(item.GetPosition()) == (103.9, 95.1):
                 item.SetLayer(pcb.F_Fab)
     connect_local(board)
+    remove_unused_branches(board)
     assert board.GetCopperLayerCount() == 8
+    board.BuildConnectivity()
+    pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(file), board)
 
 
