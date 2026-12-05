@@ -1,6 +1,6 @@
 # 8층 카드의 요청 적층과 검토 표시
 
-배선 전환 후보는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. 이는 공장 승인 단면이나 제조 release가 아니다. 현재 [8층 검토 PCB](../hardware/x61_accel/x61_accel-manual-review.kicad_pcb)의 저장된 두께와 층 순서를 사용한다. 6층 기록은 해당 시점의 CAD와 함께 보관한다. 최종 통합본의 CAM·임피던스·견적은 별도 재확인 대상이다.
+현재 A3 PCB는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. 이는 공장 승인 단면이나 제조 release가 아니다. 현재 [8층 검토 PCB](../hardware/x61_accel/x61_accel-manual-review.kicad_pcb)의 저장된 두께와 층 순서를 사용한다. 6층 기록은 해당 시점의 CAD와 함께 보관한다. 동일 원본에서 CAM 동박 8개 층 및 드릴 650개를 재대조했다. 제조사 승인 적층과 쿠폰은 주문 검토 항목이다. [현행 CAM](../review/data/fabrication.json)
 
 ## 요청하는 8층 단면
 

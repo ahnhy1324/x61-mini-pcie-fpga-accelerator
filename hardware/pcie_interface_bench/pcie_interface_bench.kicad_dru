@@ -6,3 +6,11 @@
  (constraint length (max 100mm)) (constraint skew (max 0.127mm) (within_diff_pairs)))
 (rule "Reference clock skew target" (condition "A.inDiffPair('*CLK*')")
  (constraint length (max 100mm)) (constraint skew (max 0.127mm) (within_diff_pairs)))
+
+(rule "Mini PCIe data and clock trace width"
+  (condition "A.hasNetclass('PCIE100') || A.hasNetclass('REFCLK100')")
+  (constraint track_width (min 0.125mm) (opt 0.125mm) (max 0.125mm)))
+
+(rule "CEM PCIe data and USB trace width"
+  (condition "A.hasNetclass('PCIE90')")
+  (constraint track_width (min 0.143mm) (opt 0.143mm) (max 0.143mm)))

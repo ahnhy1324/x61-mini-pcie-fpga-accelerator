@@ -19,3 +19,11 @@
   (condition "(A.Type == 'Via' && B.Type == 'Track') || (A.Type == 'Track' && B.Type == 'Via')")
   (constraint hole_clearance (min 0.21mm))
   (constraint clearance (min 0.13mm)))
+
+(rule "PCIe data and clock trace width"
+  (condition "A.hasNetclass('PCIE_GEN1_100R') || A.hasNetclass('REFCLK_100R')")
+  (constraint track_width (min 0.125mm) (opt 0.125mm) (max 0.125mm)))
+
+(rule "USB 2.0 trace width"
+  (condition "A.hasNetclass('USB2_90R')")
+  (constraint track_width (min 0.143mm) (opt 0.143mm) (max 0.143mm)))

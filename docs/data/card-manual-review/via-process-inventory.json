@@ -1,16 +1,16 @@
 {
   "source": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-  "source_sha256": "07b255706b60ff3b474e4f6d89c5469590d37946ece6e6e34ccdb43a728f0d8e",
+  "source_sha256": "feece28d67ff3d613da0171438c6389452e3dd8ec3b0c0957c387c592a715ffd",
   "method": "Actual drilled hole-to-SMT outer land intersections, and mask/paste membership.",
   "counts": {
     "via_sizes": {
-      "0.35/0.15": 134,
-      "0.40/0.20": 533
+      "0.35/0.15": 129,
+      "0.40/0.20": 515
     },
-    "smd_land_hole_overlap": 202,
-    "unique_vias": 171,
-    "unique_0p15_vias": 42,
-    "paste_land_overlaps": 180,
+    "smd_land_hole_overlap": 198,
+    "unique_vias": 167,
+    "unique_0p15_vias": 41,
+    "paste_land_overlaps": 177,
     "different_net_overlap": 0
   },
   "smd_land_overlaps": [
@@ -127,23 +127,6 @@
         83.75
       ],
       "via_uuid": "4cda64b0-e840-426c-82a5-3ea109e4897e",
-      "drill_mm": 0.2,
-      "pad_mm": 0.4,
-      "drill_land_overlap_mm2": 0.0314128,
-      "mask_on_layer": true,
-      "paste_on_layer": true
-    },
-    {
-      "layer": "B.Cu",
-      "ref": "C138",
-      "pin": "1",
-      "net": "USB_MAIN_3V3",
-      "pad_net": "USB_MAIN_3V3",
-      "xy_mm": [
-        103.75,
-        84.0
-      ],
-      "via_uuid": "90f4d1c9-2c5d-41ad-a79c-8f2e9e26cbce",
       "drill_mm": 0.2,
       "pad_mm": 0.4,
       "drill_land_overlap_mm2": 0.0314128,
@@ -708,40 +691,6 @@
       "drill_mm": 0.2,
       "pad_mm": 0.4,
       "drill_land_overlap_mm2": 0.025272,
-      "mask_on_layer": true,
-      "paste_on_layer": true
-    },
-    {
-      "layer": "B.Cu",
-      "ref": "J2",
-      "pin": "4",
-      "net": "J2_TMS",
-      "pad_net": "J2_TMS",
-      "xy_mm": [
-        121.79,
-        112.425
-      ],
-      "via_uuid": "bcad21ab-30a2-4bc2-b769-62a909d92e81",
-      "drill_mm": 0.2,
-      "pad_mm": 0.4,
-      "drill_land_overlap_mm2": 0.0314128,
-      "mask_on_layer": true,
-      "paste_on_layer": false
-    },
-    {
-      "layer": "B.Cu",
-      "ref": "L4",
-      "pin": "2",
-      "net": "USB_MAIN_3V3",
-      "pad_net": "USB_MAIN_3V3",
-      "xy_mm": [
-        101.75,
-        82.375
-      ],
-      "via_uuid": "ec9a0d37-ac20-4173-b8b7-af11082a1343",
-      "drill_mm": 0.2,
-      "pad_mm": 0.4,
-      "drill_land_overlap_mm2": 0.0314128,
       "mask_on_layer": true,
       "paste_on_layer": true
     },
@@ -1915,23 +1864,6 @@
       "drill_mm": 0.2,
       "pad_mm": 0.4,
       "drill_land_overlap_mm2": 0.0314128,
-      "mask_on_layer": true,
-      "paste_on_layer": true
-    },
-    {
-      "layer": "B.Cu",
-      "ref": "U32",
-      "pin": "8",
-      "net": "USB_BUCK_PG",
-      "pad_net": "USB_BUCK_PG",
-      "xy_mm": [
-        101.9,
-        78.225
-      ],
-      "via_uuid": "ac7c6b57-ce66-4e21-a3b5-5c5431d18eec",
-      "drill_mm": 0.15,
-      "pad_mm": 0.35,
-      "drill_land_overlap_mm2": 0.0176697,
       "mask_on_layer": true,
       "paste_on_layer": true
     },
@@ -3449,6 +3381,12 @@
       "paste_on_layer": true
     }
   ],
-  "geometry_verified_against_sha256": "582af92bd7a84a3b6188ec3251ba1b866aca77b4565b4213c30058aeb0f491d8",
-  "removed_pad_overlap_proof": "docs/data/card-manual-review/unused-drills-20261205.json"
+  "geometry_verified_against_sha256": "feece28d67ff3d613da0171438c6389452e3dd8ec3b0c0957c387c592a715ffd",
+  "removed_pad_overlap_proof": "docs/data/card-manual-review/unused-drills-20261205.json",
+  "removed_overlap_vias": [
+    "90f4d1c9-2c5d-41ad-a79c-8f2e9e26cbce",
+    "ac7c6b57-ce66-4e21-a3b5-5c5431d18eec",
+    "bcad21ab-30a2-4bc2-b769-62a909d92e81",
+    "ec9a0d37-ac20-4173-b8b7-af11082a1343"
+  ]
 }

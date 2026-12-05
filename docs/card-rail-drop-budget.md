@@ -228,3 +228,17 @@ IO, SERDES, RX, TX는 정적 최대 부하 복귀 여유가 음수다. 실제 �
 ## 피드백 보정 적용 후
 
 IO·CORE 분압을 수정한 현행 PCB는 35 mΩ 비드 모델에서 복귀 여유 +0.862–+3.843 mV다. 정적 조건에서 가장 작은 TX 여유는 45 mΩ에서 +0.262 mV이고, 55 mΩ에서는 −0.338 mV다. [현행 보정 회로와 결과](card-feedback-trim-tradeoff.md) · [후보 PCB 전압 계산](data/card-manual-review/feedback-trim-applied-20261205.json)
+
+## A3 최종 선폭과 동박 정리 후 재계산
+
+현행 8층 PCB에서 부품 사양과 85°C 최소 동박 항목을 이전 피드백 보정과 동일하게 두고 다시 계산했다. CORE·IO·GND는 현재 동박으로 계산했다. 3개 접점 및 접점당 50 mΩ인 X61 입력 정적 복귀 모델 여유는 +7.031 mV다.
+
+| 전원 | 비드 35 mΩ 정적 복귀 여유 (mV) |
+| --- | ---: |
+| CORE_1V1 | +4.301 |
+| IO_1V8 | +3.536 |
+| SERDES_1V1 | +1.858 |
+| RX_1V1 | +1.373 |
+| TX_1V1 | +0.993 |
+
+TX는 45 mΩ에서 +0.393 mV, 55 mΩ에서 -0.207 mV다. 35 mΩ는 부품 지정 시험 후 DCR 조건이다. 비드의 열간 DCR과 부하 과도응답, 기동 파형은 실제 보드에서 확인한다. [모델 및 원본 해시](data/card-manual-review/trace-width-final-review-20261205.json)
