@@ -1,0 +1,1067 @@
+{
+  "scope": "Partial placement and routing study; release board and fabrication package excluded.",
+  "ancestor_pcb_sha256": "90657392cd8365c611170f4654e6c0b610267c12033aab4b5738a0c90364b918",
+  "candidate_pcb_sha256": "d9327b43cd314991f5ed6c424e61a8f5a4bed4e6de6701993946d7d5d9c8de3f",
+  "erc": {
+    "sheets": 17,
+    "violations": 0,
+    "sha256": "952e061a32b42290ca4525f607220b9420ac7ffa97e203379db306aef49e7a34"
+  },
+  "drc": {
+    "violations": {
+      "track_dangling": 6,
+      "via_dangling": 2
+    },
+    "unconnected": 19,
+    "parity_missing_footprint": 15,
+    "sha256": "127652cf9e029ce661811589b29c5f045575df37dc0477a26cd6703de7486813"
+  },
+  "netlist_sha256": "4b91c01e18523d00c6feb018662665b7754d7719c36aea1090587f7adc4a57be",
+  "native_copper_layers": 8,
+  "net_counts": [
+    422,
+    429
+  ],
+  "netlist_diff": {
+    "AMP_FB_CORE_1V1": {
+      "added": [
+        [
+          "R102",
+          "2"
+        ],
+        [
+          "R103",
+          "1"
+        ],
+        [
+          "U43",
+          "2"
+        ]
+      ],
+      "removed": []
+    },
+    "AMP_FB_RX_1V1": {
+      "added": [
+        [
+          "R108",
+          "2"
+        ],
+        [
+          "R109",
+          "1"
+        ],
+        [
+          "U44",
+          "2"
+        ]
+      ],
+      "removed": []
+    },
+    "AMP_FB_SERDES_1V1": {
+      "added": [
+        [
+          "R104",
+          "2"
+        ],
+        [
+          "R105",
+          "1"
+        ],
+        [
+          "U43",
+          "6"
+        ]
+      ],
+      "removed": []
+    },
+    "AMP_FB_TX_1V1": {
+      "added": [
+        [
+          "R110",
+          "2"
+        ],
+        [
+          "R111",
+          "1"
+        ],
+        [
+          "U44",
+          "6"
+        ]
+      ],
+      "removed": []
+    },
+    "CORE_REF_1V2": {
+      "added": [
+        [
+          "C156",
+          "1"
+        ],
+        [
+          "R103",
+          "2"
+        ],
+        [
+          "R105",
+          "2"
+        ],
+        [
+          "R109",
+          "2"
+        ],
+        [
+          "R111",
+          "2"
+        ],
+        [
+          "R153",
+          "1"
+        ],
+        [
+          "U45",
+          "A1"
+        ]
+      ],
+      "removed": []
+    },
+    "CT_REF_OK": {
+      "added": [
+        [
+          "C157",
+          "1"
+        ],
+        [
+          "U46",
+          "3"
+        ]
+      ],
+      "removed": []
+    },
+    "GND": {
+      "added": [
+        [
+          "C153",
+          "2"
+        ],
+        [
+          "C154",
+          "2"
+        ],
+        [
+          "C155",
+          "2"
+        ],
+        [
+          "C156",
+          "2"
+        ],
+        [
+          "C157",
+          "2"
+        ],
+        [
+          "R154",
+          "2"
+        ],
+        [
+          "U43",
+          "4"
+        ],
+        [
+          "U43",
+          "9"
+        ],
+        [
+          "U44",
+          "4"
+        ],
+        [
+          "U44",
+          "9"
+        ],
+        [
+          "U45",
+          "B1"
+        ],
+        [
+          "U46",
+          "5"
+        ],
+        [
+          "U46",
+          "7"
+        ]
+      ],
+      "removed": [
+        [
+          "R103",
+          "2"
+        ],
+        [
+          "R105",
+          "2"
+        ],
+        [
+          "R109",
+          "2"
+        ],
+        [
+          "R111",
+          "2"
+        ]
+      ]
+    },
+    "INPUT_OK": {
+      "added": [
+        [
+          "U46",
+          "6"
+        ]
+      ],
+      "removed": []
+    },
+    "KELVIN_CORE_1V1": {
+      "added": [
+        [
+          "U43",
+          "3"
+        ]
+      ],
+      "removed": [
+        [
+          "R102",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_RX_1V1": {
+      "added": [
+        [
+          "U44",
+          "3"
+        ]
+      ],
+      "removed": [
+        [
+          "R108",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_SERDES_1V1": {
+      "added": [
+        [
+          "U43",
+          "5"
+        ]
+      ],
+      "removed": [
+        [
+          "R104",
+          "1"
+        ]
+      ]
+    },
+    "KELVIN_TX_1V1": {
+      "added": [
+        [
+          "U44",
+          "5"
+        ]
+      ],
+      "removed": [
+        [
+          "R110",
+          "1"
+        ]
+      ]
+    },
+    "REF_OK_SENSE": {
+      "added": [
+        [
+          "R153",
+          "2"
+        ],
+        [
+          "R154",
+          "1"
+        ],
+        [
+          "U46",
+          "2"
+        ]
+      ],
+      "removed": []
+    },
+    "SENSE_CORE_1V1": {
+      "added": [
+        [
+          "R102",
+          "1"
+        ],
+        [
+          "U43",
+          "1"
+        ]
+      ],
+      "removed": [
+        [
+          "R102",
+          "2"
+        ],
+        [
+          "R103",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_RX_1V1": {
+      "added": [
+        [
+          "R108",
+          "1"
+        ],
+        [
+          "U44",
+          "1"
+        ]
+      ],
+      "removed": [
+        [
+          "R108",
+          "2"
+        ],
+        [
+          "R109",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_SERDES_1V1": {
+      "added": [
+        [
+          "R104",
+          "1"
+        ],
+        [
+          "U43",
+          "7"
+        ]
+      ],
+      "removed": [
+        [
+          "R104",
+          "2"
+        ],
+        [
+          "R105",
+          "1"
+        ]
+      ]
+    },
+    "SENSE_TX_1V1": {
+      "added": [
+        [
+          "R110",
+          "1"
+        ],
+        [
+          "U44",
+          "7"
+        ]
+      ],
+      "removed": [
+        [
+          "R110",
+          "2"
+        ],
+        [
+          "R111",
+          "1"
+        ]
+      ]
+    },
+    "VIN_PROTECTED": {
+      "added": [
+        [
+          "C153",
+          "1"
+        ],
+        [
+          "C154",
+          "1"
+        ],
+        [
+          "C155",
+          "1"
+        ],
+        [
+          "U43",
+          "8"
+        ],
+        [
+          "U44",
+          "8"
+        ],
+        [
+          "U45",
+          "A2"
+        ],
+        [
+          "U45",
+          "B2"
+        ],
+        [
+          "U46",
+          "1"
+        ],
+        [
+          "U46",
+          "4"
+        ]
+      ],
+      "removed": []
+    }
+  },
+  "unplaced": [
+    "C155",
+    "R102",
+    "R103",
+    "R104",
+    "R105",
+    "R106",
+    "R107",
+    "R108",
+    "R109",
+    "R110",
+    "R111",
+    "R112",
+    "R113",
+    "R153",
+    "R154"
+  ],
+  "placements": [
+    {
+      "ref": "U43",
+      "layer": "B.Cu",
+      "center_mm": [
+        106.15,
+        100.55
+      ],
+      "orientation_deg": 90,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "SENSE_CORE_1V1",
+          "center_mm": [
+            106.9,
+            101.5
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "AMP_FB_CORE_1V1",
+          "center_mm": [
+            106.4,
+            101.5
+          ]
+        },
+        {
+          "pin": "3",
+          "net": "KELVIN_CORE_1V1",
+          "center_mm": [
+            105.9,
+            101.5
+          ]
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "center_mm": [
+            105.4,
+            101.5
+          ]
+        },
+        {
+          "pin": "5",
+          "net": "KELVIN_SERDES_1V1",
+          "center_mm": [
+            105.4,
+            99.6
+          ]
+        },
+        {
+          "pin": "6",
+          "net": "AMP_FB_SERDES_1V1",
+          "center_mm": [
+            105.9,
+            99.6
+          ]
+        },
+        {
+          "pin": "7",
+          "net": "SENSE_SERDES_1V1",
+          "center_mm": [
+            106.4,
+            99.6
+          ]
+        },
+        {
+          "pin": "8",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            106.9,
+            99.6
+          ]
+        },
+        {
+          "pin": "9",
+          "net": "GND",
+          "center_mm": [
+            106.15,
+            100.55
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U44",
+      "layer": "B.Cu",
+      "center_mm": [
+        122.7,
+        101.55
+      ],
+      "orientation_deg": 0,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "SENSE_RX_1V1",
+          "center_mm": [
+            121.75,
+            102.3
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "AMP_FB_RX_1V1",
+          "center_mm": [
+            121.75,
+            101.8
+          ]
+        },
+        {
+          "pin": "3",
+          "net": "KELVIN_RX_1V1",
+          "center_mm": [
+            121.75,
+            101.3
+          ]
+        },
+        {
+          "pin": "4",
+          "net": "GND",
+          "center_mm": [
+            121.75,
+            100.8
+          ]
+        },
+        {
+          "pin": "5",
+          "net": "KELVIN_TX_1V1",
+          "center_mm": [
+            123.65,
+            100.8
+          ]
+        },
+        {
+          "pin": "6",
+          "net": "AMP_FB_TX_1V1",
+          "center_mm": [
+            123.65,
+            101.3
+          ]
+        },
+        {
+          "pin": "7",
+          "net": "SENSE_TX_1V1",
+          "center_mm": [
+            123.65,
+            101.8
+          ]
+        },
+        {
+          "pin": "8",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            123.65,
+            102.3
+          ]
+        },
+        {
+          "pin": "9",
+          "net": "GND",
+          "center_mm": [
+            122.7,
+            101.55
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U45",
+      "layer": "F.Cu",
+      "center_mm": [
+        125.2,
+        101.4
+      ],
+      "orientation_deg": 180,
+      "pads": [
+        {
+          "pin": "A1",
+          "net": "CORE_REF_1V2",
+          "center_mm": [
+            125.4,
+            101.6
+          ]
+        },
+        {
+          "pin": "A2",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            125.0,
+            101.6
+          ]
+        },
+        {
+          "pin": "B1",
+          "net": "GND",
+          "center_mm": [
+            125.4,
+            101.2
+          ]
+        },
+        {
+          "pin": "B2",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            125.0,
+            101.2
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U46",
+      "layer": "F.Cu",
+      "center_mm": [
+        118.0,
+        88.5
+      ],
+      "orientation_deg": 180,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            118.975,
+            89.15
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "REF_OK_SENSE",
+          "center_mm": [
+            118.975,
+            88.5
+          ]
+        },
+        {
+          "pin": "3",
+          "net": "CT_REF_OK",
+          "center_mm": [
+            118.975,
+            87.85
+          ]
+        },
+        {
+          "pin": "4",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            117.025,
+            87.85
+          ]
+        },
+        {
+          "pin": "5",
+          "net": "GND",
+          "center_mm": [
+            117.025,
+            88.5
+          ]
+        },
+        {
+          "pin": "6",
+          "net": "INPUT_OK",
+          "center_mm": [
+            117.025,
+            89.15
+          ]
+        },
+        {
+          "pin": "7",
+          "net": "GND",
+          "center_mm": [
+            118.0,
+            88.5
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C153",
+      "layer": "B.Cu",
+      "center_mm": [
+        104.35,
+        100.4
+      ],
+      "orientation_deg": 270,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            104.35,
+            99.92
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "center_mm": [
+            104.35,
+            100.88
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C154",
+      "layer": "B.Cu",
+      "center_mm": [
+        122.5,
+        103.8
+      ],
+      "orientation_deg": 90,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "VIN_PROTECTED",
+          "center_mm": [
+            122.5,
+            104.28
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "center_mm": [
+            122.5,
+            103.32
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C156",
+      "layer": "F.Cu",
+      "center_mm": [
+        126.6,
+        99.6
+      ],
+      "orientation_deg": 90,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "CORE_REF_1V2",
+          "center_mm": [
+            126.6,
+            100.08
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "center_mm": [
+            126.6,
+            99.12
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C157",
+      "layer": "F.Cu",
+      "center_mm": [
+        118.5,
+        86.7
+      ],
+      "orientation_deg": 0,
+      "pads": [
+        {
+          "pin": "1",
+          "net": "CT_REF_OK",
+          "center_mm": [
+            118.02,
+            86.7
+          ]
+        },
+        {
+          "pin": "2",
+          "net": "GND",
+          "center_mm": [
+            118.98,
+            86.7
+          ]
+        }
+      ]
+    }
+  ],
+  "track_objects_removed": 36,
+  "track_objects_added": 22,
+  "new_vias": 0,
+  "artwork_placement_flashes_verified": {
+    "F.Cu": 15,
+    "F.Mask": 15,
+    "F.Paste": 16,
+    "B.Cu": 22,
+    "B.Mask": 22,
+    "B.Paste": 24
+  },
+  "unchanged_drill_counts": {
+    "PTH": 651,
+    "NPTH": 2
+  },
+  "new_paths": [
+    {
+      "net": "KELVIN_SERDES_1V1",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          105.4,
+          99.6
+        ],
+        [
+          105.4,
+          99.19
+        ],
+        [
+          105.55,
+          99.04
+        ]
+      ],
+      "length_mm": 0.622132
+    },
+    {
+      "net": "KELVIN_TX_1V1",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          123.65,
+          100.8
+        ],
+        [
+          123.05,
+          100.2
+        ],
+        [
+          123.05,
+          100.04
+        ]
+      ],
+      "length_mm": 1.008528
+    },
+    {
+      "net": "KELVIN_RX_1V1",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          121.75,
+          101.3
+        ],
+        [
+          121.585,
+          101.3
+        ],
+        [
+          121.225,
+          100.94
+        ],
+        [
+          121.225,
+          99.365
+        ],
+        [
+          121.4,
+          99.19
+        ]
+      ],
+      "length_mm": 2.496604
+    },
+    {
+      "net": "CT_REF_OK",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          118.975,
+          87.85
+        ],
+        [
+          118.975,
+          87.655
+        ],
+        [
+          118.02,
+          86.7
+        ]
+      ],
+      "length_mm": 1.545574
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          118,
+          88.5
+        ],
+        [
+          117.025,
+          88.5
+        ]
+      ],
+      "length_mm": 0.975
+    },
+    {
+      "net": "VIN_PROTECTED",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          125,
+          101.6
+        ],
+        [
+          125,
+          101.2
+        ]
+      ],
+      "length_mm": 0.4
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          105.4,
+          101.5
+        ],
+        [
+          105.4,
+          102.51
+        ],
+        [
+          105.55,
+          102.66
+        ]
+      ],
+      "length_mm": 1.222132
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          106.15,
+          100.55
+        ],
+        [
+          105.55,
+          101.15
+        ],
+        [
+          105.55,
+          102.66
+        ]
+      ],
+      "length_mm": 2.358528
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          104.35,
+          100.88
+        ],
+        [
+          104.35,
+          101.843937
+        ],
+        [
+          103.57961,
+          102.614327
+        ]
+      ],
+      "length_mm": 2.053433
+    },
+    {
+      "net": "GND",
+      "layer": "B.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          122.5,
+          103.32
+        ],
+        [
+          122.06,
+          103.32
+        ],
+        [
+          121.8,
+          103.58
+        ]
+      ],
+      "length_mm": 0.807696
+    },
+    {
+      "net": "GND",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          118.98,
+          86.7
+        ],
+        [
+          118.98,
+          86.575559
+        ],
+        [
+          119.747204,
+          85.808355
+        ]
+      ],
+      "length_mm": 1.209431
+    }
+  ],
+  "rear_and_front_copper_are_cam_excerpts_only": true
+}

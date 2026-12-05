@@ -15,6 +15,8 @@ CARD = ROOT / 'hardware/x61_accel'
 AMP = 'OPA2387DSGR'
 REFERENCE = 'REF35120QDBVR'
 INTERLOCK = 'TPS3808G01DBVR'
+SMALL_REFERENCE = 'REF35120YBHR'
+SMALL_INTERLOCK = 'TPS3808G01DRVR'
 RF = 'Resistor_SMD:R_0402_1005Metric'
 CF = 'Capacitor_SMD:C_0402_1005Metric'
 DF = 'Package_TO_SOT_SMD:SOT-23-6'
@@ -31,6 +33,13 @@ SYMBOLS = {
     INTERLOCK: (DF, [('6','VDD','power_in','L'), ('1','RESET_N','open_collector','R'),
                      ('3','MR_N','input','L'), ('4','CT','passive','R'),
                      ('5','SENSE','input','L'), ('2','GND','power_in','R')]),
+    SMALL_REFERENCE: ('x61:TI_YBH0004_DSBGA-4_0p84x0p84_P0p4',
+                      [('A2','VIN','power_in','L'), ('A1','VREF','output','R'),
+                       ('B2','EN','input','L'), ('B1','GND','power_in','R')]),
+    SMALL_INTERLOCK: ('x61:TI_DRV0006_WSON-6-1EP_2x2_P0p65',
+                      [('1','VDD','power_in','L'), ('6','RESET_N','open_collector','R'),
+                       ('4','MR_N','input','L'), ('3','CT','passive','R'),
+                       ('2','SENSE','input','L'), ('5','GND','power_in','R'), ('7','EP','power_in','R')]),
 }
 REUSE = {
     'power_sense_main': [('CORE_1V1', 'R102', 'R103'), ('SERDES_1V1', 'R104', 'R105')],
@@ -133,12 +142,13 @@ def remove_divider(text, rail, upper, lower, x, y):
     return text
 
 
-def page_text(source):
+def page_text(source, small_packages=False):
     name = source.stem
     text = source.read_text(encoding='utf-8')
     lib = _expression(text, text.index('(lib_symbols'))
     path = re.search(r'\(instances \(project "x61_accel" \(path "([^"]+)"', text).group(1)
-    symbols = [AMP, REFERENCE, INTERLOCK] if name == 'power_sense_main' else [AMP]
+    reference, interlock = (SMALL_REFERENCE, SMALL_INTERLOCK) if small_packages else (REFERENCE, INTERLOCK)
+    symbols = [AMP, reference, interlock] if name == 'power_sense_main' else [AMP]
     parts = []
     body = []
 
@@ -201,10 +211,14 @@ def page_text(source):
         passive(bottom, '10k 0.01%', x+31.75, 67.31, 'AMP_FB_'+rail, 'CORE_REF_1V2', 'RNCF0402TKY10K0')
     passive('C153' if main else 'C154', '100n 16V X7R', 162.56, 184.15, 'VIN_PROTECTED', 'GND', 'GRM155R71C104KA88D')
     if main:
-        ic('U45', REFERENCE, 213.36, 124.46,
-           {'4':'VIN_PROTECTED','6':'CORE_REF_1V2','3':'VIN_PROTECTED','5':None,'1':'GND','2':'GND'})
-        ic('U46', INTERLOCK, 373.38, 124.46,
-           {'6':'VIN_PROTECTED','1':'INPUT_OK','3':'VIN_PROTECTED','4':'CT_REF_OK','5':'REF_OK_SENSE','2':'GND'})
+        ref_pins = {'A2':'VIN_PROTECTED','A1':'CORE_REF_1V2','B2':'VIN_PROTECTED','B1':'GND'} if small_packages else {
+            '4':'VIN_PROTECTED','6':'CORE_REF_1V2','3':'VIN_PROTECTED','5':None,'1':'GND','2':'GND'}
+        interlock_pins = {
+            '1':'VIN_PROTECTED','6':'INPUT_OK','4':'VIN_PROTECTED','3':'CT_REF_OK','2':'REF_OK_SENSE','5':'GND','7':'GND'
+        } if small_packages else {
+            '6':'VIN_PROTECTED','1':'INPUT_OK','3':'VIN_PROTECTED','4':'CT_REF_OK','5':'REF_OK_SENSE','2':'GND'}
+        ic('U45', reference, 213.36, 124.46, ref_pins)
+        ic('U46', interlock, 373.38, 124.46, interlock_pins)
         passive('C155', '470n 16V X7R', 182.88, 196.85, 'VIN_PROTECTED', 'GND', 'GRM155R71C474KE01D')
         passive('C156', '470n 16V X7R', 223.52, 196.85, 'CORE_REF_1V2', 'GND', 'GRM155R71C474KE01D')
         passive('C157', '130p C0G 1%', 370.84, 180.34, 'CT_REF_OK', 'GND', 'GRT1555C1H131FA02D')
@@ -264,6 +278,21 @@ def stage_project(output):
         shutil.copyfile(CARD/f'x61_accel-manual-review.{suffix}', output/f'x61_accel.{suffix}')
 
 
+def write_monitor_sheets(output, small_packages=False):
+    parts = []
+    for name in REUSE:
+        path = output/f'{name}.kicad_sch'
+        text, placed = page_text(path, small_packages=small_packages)
+        path.write_text(text, encoding='utf-8', newline='\n')
+        parts.extend(placed)
+    symbols = (AMP, SMALL_REFERENCE, SMALL_INTERLOCK) if small_packages else (AMP, REFERENCE, INTERLOCK)
+    lib = output/'x61_hw.kicad_sym'
+    source = lib.read_text(encoding='utf-8').rstrip()
+    lib.write_text(source[:-1] + '\n' + '\n'.join(library_symbol(n) for n in symbols) + '\n)\n',
+                   encoding='utf-8', newline='\n')
+    (output/'monitor-parts.json').write_text(json.dumps(parts, indent=2)+'\n', encoding='utf-8', newline='\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
@@ -274,12 +303,7 @@ def main():
     if not output.is_relative_to(ROOT / 'build'):
         parser.error('output must stay in build/')
     stage_project(output)
-    parts = []
-    for name in REUSE:
-        source = CARD/f'{name}.kicad_sch'
-        text, placed = page_text(source)
-        (output/source.name).write_text(text, encoding='utf-8', newline='\n')
-        parts.extend(placed)
+    write_monitor_sheets(output)
     trial = TRIAL_VALUES
     if args.polymer_120ohm:
         trial = {'power': {**TRIAL_VALUES['power'], 'R139': ('24.9R 1%', 'RC0201FR-0724R9L')},
@@ -288,9 +312,6 @@ def main():
         trial_values(output/f'{sheet}.kicad_sch', values)
     if args.polymer_120ohm:
         add_polymer_dampers(output/'filters.kicad_sch', args.polymer_120ohm)
-    library = (output/'x61_hw.kicad_sym').read_text(encoding='utf-8').rstrip()
-    (output/'x61_hw.kicad_sym').write_text(library[:-1] + '\n' + '\n'.join(library_symbol(n) for n in SYMBOLS) + '\n)\n', encoding='utf-8')
-    (output/'monitor-parts.json').write_text(json.dumps(parts, indent=2)+'\n',encoding='utf-8')
 
 
 if __name__ == '__main__':

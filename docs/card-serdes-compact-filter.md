@@ -34,7 +34,7 @@ TDK·Murata 모두 120 Ω 정격이다. TDK의 0.26 µH 전형 등가 모델과 
 
 전압 계산의 기본 후보에서 C78의 100 nF 자리는 고용량 부품이 사용하며 C79/C80/C81은 그대로 실장한다. C80은 T10 인접이다. 후속 판본은 T7 쪽 바이패스를 보완하려고 하면 **(114.35, 107.13) mm**에 C161 100 nF를 배치한다. TX 쪽은 기존 TX 비아까지 **0.345 mm**, 접지 쪽은 **1.222 mm**를 모두 0.15 mm 일정 폭으로 배선했다. 기존 TX 비아가 T7과 T10에 연결되는 고주파 경로와 1.222 mm 접지 경로는 임피던스 측정에 포함한다. [Lattice 전원별 권장 바이패스](https://www.latticesemi.com/api/document/download?id=50482#page=10)
 
-C161은 기존 C79와 같은 TDK C0603X7S1A104K030BC이며, 제조사 랜드 범위에 들어오는 0.25 × 0.30 mm 동박과 0.30 mm 패드 간격을 사용한다. 제한된 조립 공간에서 랜드 외곽에 한쪽당 0.10 mm 코트야드 여유를 두었다. 기본 라이브러리의 페이스트 개구를 유지하고, 실제 부품 실장 시 주변 부품과 재작업 노즐 여유를 확인한다. 8층 기판에서 새 비아 없이 트랙 3개를 추가했고, ERC·DRC·미연결·회로도 불일치 각 0건이다. 넷 변경은 TX_1V1에 C161.1, GND에 C161.2가 더해진 두 곳이다. 하면 Gerber의 동박·마스크·페이스트와 드릴을 다시 대조했다. 위 전압 표에 C161의 효과는 포함되지 않는다. [TDK 부품·랜드](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC) · [핀·배선·CAM 증빙](data/card-serdes-compact-artwork.json)
+C161은 기존 C79와 같은 TDK C0603X7S1A104K030BC이며, 제조사 랜드 범위에 들어오는 0.25 × 0.30 mm 동박과 0.30 mm 패드 간격을 사용한다. 제한된 조립 공간에서 랜드 외곽에 한쪽당 0.10 mm 코트야드 여유를 두었다. 기본 라이브러리의 페이스트 개구를 유지하고, 실제 부품 실장 시 주변 부품과 재작업 노즐 여유를 확인한다. 8층 기판에서 새 비아 없이 트랙 3개를 추가했고, ERC·DRC·미연결·회로도 불일치 각 0건이다. 넷 변경은 TX_1V1에 C161.1, GND에 C161.2가 더해진 두 곳이다. 하면 Gerber의 동박·마스크·페이스트와 드릴을 다시 대조했다. 위 전압 표에 C161의 효과는 포함되지 않는다. [TDK 부품·랜드](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC) · [핀·배선·CAM 증빙](data/card-serdes-compact-artwork.json) · [C161 주파수별 임피던스](card-core-monitor-placement.md#c161의-t7t10-주파수-응답)
 
 ## 재현과 실물 검증
 

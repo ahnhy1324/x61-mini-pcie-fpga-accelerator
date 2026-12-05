@@ -55,18 +55,16 @@ def local_footprint(source, output, package):
     output.write_text(text, encoding='utf-8', newline='\n')
 
 
-def update_schematic(path, parts):
+def update_schematic(path, changes):
     text = path.read_text(encoding='utf-8')
     updated = set()
     for match in reversed(list(re.finditer(r'\(symbol\s+\(lib_id\s+"', text))):
         block = _expression(text, match.start())
         ref = re.search(r'\(property "Reference" "([^"]+)"', block)[1]
-        if ref not in parts:
+        if ref not in changes:
             continue
-        _, package, value, mpn = parts[ref]
-        fields = {'Value': value, 'Footprint': 'x61:' + package[0], **part_fields(mpn)}
         revised = block
-        for key, value in fields.items():
+        for key, value in changes[ref].items():
             revised, count = re.subn(rf'(\(property "{key}" ")[^"]*"', rf'\g<1>{value}"', revised)
             assert count <= 1, (ref, key)
             if count == 0:
@@ -74,7 +72,7 @@ def update_schematic(path, parts):
                                           '(effects (font (size 1 1)) (hide yes))) (instances', 1)
         text = text[:match.start()] + revised + text[match.start()+len(block):]
         updated.add(ref)
-    assert updated == set(parts)
+    assert updated == set(changes)
     path.write_text(text, encoding='utf-8', newline='\n')
 
 
@@ -195,8 +193,9 @@ def main():
                 new_offset = pcb.VECTOR2I(round(offset.x*half_pitch/.7875), round(offset.y*half_pitch/.7875))
                 pad.SetPosition(origin + new_offset)
     for sheet in ('filters', 'decoupling'):
-        update_schematic(output/(sheet+'.kicad_sch'),
-                         {ref: part for ref, part in PARTS.items() if part[0] == sheet})
+        fields = {ref: {'Value': value, 'Footprint': 'x61:' + package[0], **part_fields(mpn)}
+                  for ref, (page, package, value, mpn) in PARTS.items() if page == sheet}
+        update_schematic(output/(sheet+'.kicad_sch'), fields)
     if args.tx_bypass:
         add_tx_bypass(board, output)
     pcb.SaveBoard(str(output/'x61_accel.kicad_pcb'), board)
