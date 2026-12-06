@@ -6,7 +6,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[통합 설계 검토 화면](review/index.html)**, [현재 배선 후보·수정 전후](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 현행 카드와 벤치의 CAM 수치는 [제조 출력 감사](review/data/fabrication.json)를 기준으로 읽습니다.
 
-**[최신 A3 KiCad 프로젝트 및 제조 검토 자료](review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)**에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH Drill, BOM·CPL, 조립 STEP이 있습니다. ZIP의 `Hardware/Card/x61_accel.kicad_pro`를 KiCad 9에서 엽니다. In3 슬롯 전원과 In5 CORE 전원을 수정했으며, CAM에서 U1의 381개 구리 패드와 마스크 및 드릴·슬롯 649개를 대조했습니다. [A3 P0–P2 항목별 검증](docs/a3-review-findings.md) · [CAM·3D·PDF 검토 화면](review/environment.html#a3-direct-monitor)
+**[최신 A3 KiCad 프로젝트 및 제조 검토 자료](review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)**에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH Drill, BOM·CPL, 조립 STEP이 있습니다. ZIP의 `Hardware/Card/x61_accel.kicad_pro`를 KiCad 9에서 엽니다. In3 슬롯 전원과 In5 CORE 전원을 수정했고, 후속판에서 R22와 R133의 삽입·체결 여유를 늘렸습니다. CAM에서 U1의 381개 구리 패드와 마스크 및 드릴·슬롯 649개를 대조했습니다. [A3 P0–P2 항목별 검증](docs/a3-review-findings.md) · [CAM·3D·PDF 검토 화면](review/environment.html#a3-direct-monitor)
 
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 

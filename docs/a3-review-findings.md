@@ -1,6 +1,6 @@
 # A3 하드웨어·PCB 검토 결과
 
-최신 8층 A3는 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 전압 감시선 미연결 4건**이다. 미연결은 U43.16 CORE 1.1 V, U43.15 SERDES 1.1 V, U20.9 보호 입력, U20.8 SERDES AUX 2.5 V다. 제작 출도는 보류 중이다. [최신 KiCad·Gerber·Drill·BOM·CPL·STEP](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [확대 시각 검토](../review/environment.html#a3-direct-monitor) · [같은 PCB의 핀·좌표·검사 해시](data/a3-direct-review-recheck.json)
+최신 8층 A3는 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 전압 감시선 미연결 4건**이다. 미연결은 U43.16 CORE 1.1 V, U43.15 SERDES 1.1 V, U20.9 보호 입력, U20.8 SERDES AUX 2.5 V다. 제작 출도는 보류 중이다. [최신 KiCad·Gerber·Drill·BOM·CPL·STEP](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [확대 시각 검토](../review/environment.html#a3-direct-monitor) · [같은 PCB의 좌표·검사 해시](data/a3-mechanical-clearance.json)
 
 ## 최신 A3 항목별 판정
 
@@ -15,7 +15,7 @@
 | P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 KiCad 주문품번 필드와 재생성 BOM에 입력했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. 20 kΩ/16.9 kΩ는 계산상 명목 1.283/1.512 A이며 X61 슬롯 공급 용량과 돌입 계측 전까지 30.1 kΩ를 사용한다. [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
 | P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |
 | P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF와 USB 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://pdf.voron.ua/files/pdf/ms-prod/ftdi/DS_FT232H-11324.pdf#page=52) |
-| P1-10 기구·실크 | Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 명목 돌출 0.385 mm. 최신 BOM/CPL에 D1/D2(PG)/D3/D5/U30이 있고 R1/R2는 DNP다. [상면 3D](../review/a3-direct-monitor/assembly-top.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png) |
+| P1-10 기구·실크 | R133을 이동해 왼쪽 체결홀의 Ø5.80 mm 기준 방사 여유를 0.046→0.143 mm, R22의 끝단 이격을 5.395→5.455 mm로 확보했다. Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 명목 돌출 0.385 mm. 최신 BOM/CPL에 D1/D2(PG)/D3/D5/U30이 있고 R1/R2는 DNP다. [여유 전후 확대](../review/a3-direct-monitor/mechanical-clearance.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png) |
 | P2 Sheet 4·7–8 | 381개 볼의 Lattice 핀 기능과 KiCad 넷을 대조했다. 미사용 IO 뱅크도 1.8 V에 연결했다. NC 26개 및 RESERVED W10/W11은 NC로 표시한다. | [Sheet 4·7–8·14–15 확대 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf)와 ZIP의 240 dpi PNG·볼별 검사. |
 | P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 8개 Kelvin 픽업을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 외부 지연 모델 소계 90.788 ms. U43의 470 pF 지연을 선형 환산한 추정치가 포함된다. 실제 전원 상승, `PROGRAM_N`, `INIT_N`, `DONE`, REFCLK, `PERST_N`과 링크 진입 시간 계측이 필요하다. [저전압 문턱·시퀀스](card-direct-monitor.md#회로와-문턱) |
 
@@ -37,6 +37,8 @@
 위 설정에는 PCB 접지 편차, 비교기·저항 공차 및 과도 전압 예산을 별도로 적용한다. Mini Card의 전원 유효→PERST# **1 ms**와 REFCLK 안정→PERST# **100 µs** 요구는 데스크톱 CEM의 전원 유효→PERST# **100 ms**와 별개다. 외부 지연 모델만 90.788 ms이므로 실제 X61과 벤치의 FPGA 구성·링크 타이밍을 통과했다고 판정할 수 없다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [지연 모델과 수신단 기준](power-startup-timing.md)
 
 SERDES AUX 2.5 V를 연결한 8층 시험 PCB에서 ERC·형상 DRC·회로도 대조는 0건, 미연결은 3건이다. 이 경로는 In4 IO 전원 구리를 29.166 mm² 줄이고 `DONE` 및 `USB_EEDO`와 가까이 지나므로 제작 검토판에는 보류했다. [시험 배선과 남은 검증](card-direct-monitor.md#serdes-aux-25-v-연결-시험) · [시험용 KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-SERDES-AUX-routing-trial-REVIEW-ONLY.zip)
+
+왼쪽 홀의 5.80 mm 사각 체결 검토 영역에서 R133의 조립 외곽이 걸치던 0.040 mm²를 제거했다. 사각형과의 명목 간격은 0.060 mm다. R22와 R120의 조립 외곽은 접점 끝에서 각각 5.455 mm, U22는 5.580 mm에 있다. Full-Mini 하면 5.10 mm에 대한 최소 여유는 0.355 mm다. 실제 X61 나사·와셔와 소켓의 공차는 별도로 확인해야 한다. PCB에서 R22/R133의 하면 랜드 네 곳을 옮겼으며 각각 0.125 mm 또는 0.100 mm의 일정 폭으로 접속했다. 비교 결과 동박·마스크·페이스트·실크 네 개의 하면 Gerber에서만 도형이 달라졌다. 독립 파서로 이 네 랜드와 PTH/NPTH의 홀·슬롯 649개, In1/In6 기준면과 PCIe·REFCLK·USB의 24개 리턴 경로를 대조했다. [치수·CAM·BOM/CPL 검증](data/a3-mechanical-clearance.json)
 
 ## 8층 기준판과 수정 이력
 
@@ -122,5 +124,5 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 ## 제작 승인 전 남은 확인
 
 - 열간 저항과 빠른 부하 스텝, 과열 차단 및 복귀, USB 전류 광고·suspend, 정상 X61 cold boot를 계측한다. 60°C 보호 설정의 변경에는 FPGA 접합 온도와 센서 온도의 상관이 필요하다.
-- 실제 두 장착홀 중심에서 가장 가까운 조립 외곽은 왼쪽 2.946 mm(R133 하면), 오른쪽 3.078 mm(D5 전면)다. Ø5.8 mm 원을 가정한 명목 방사 여유는 각각 0.046 / 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 명목 0.385 mm다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
+- 최신판의 Ø5.8 mm 체결 검토에서 왼쪽 R133 조립 외곽의 명목 방사 여유는 0.143 mm다. 오른쪽 D5의 명목 방사 여유는 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 명목 0.385 mm다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
 - PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 CAM 견적 패키지에 들어 있다. 현재 패키지는 검토·견적용이다.

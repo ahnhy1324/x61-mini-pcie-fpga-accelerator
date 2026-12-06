@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data:; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
 <title>X61 · 환경·노이즈 설계 검토</title>
 <style>
 :root{color-scheme:light;--ink:#142d40;--muted:#526a7b;--nav:#102e43;--blue:#176b91;--line:#ccd8df;--bg:#edf2f5;--amber:#79500b;--red:#a23527;--green:#228268}
@@ -17,11 +17,12 @@
 <section id="a3-direct-monitor" style="max-width:1150px;margin:24px auto;padding:16px 24px;border:1px solid #7e8a97;border-radius:8px">
 <h2>A3 최근 수정과 제작 검토</h2>
 <p>8층 · ERC 0 · DRC 형상 0 · 회로도–PCB 불일치 0 · 감시선 미연결 4건. 제작 출도는 보류 중입니다.</p>
-<p><a href="a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip">KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="../docs/a3-review-findings.md">P0–P2 항목별 결과</a> · <a href="../docs/data/a3-direct-review-recheck.json">넷·좌표·검사 해시</a></p>
+<p><a href="a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip">KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="../docs/a3-review-findings.md">P0–P2 항목별 결과</a> · <a href="../docs/data/a3-mechanical-clearance.json">현행 PCB·CAM 검증 해시</a></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px">
 <figure style="margin:0"><a href="a3-direct-monitor/registered-cam.png"><img src="a3-direct-monitor/registered-cam.png" alt="전면 Gerber와 드릴 위 U1 CAD 랜드 381개의 공통 좌표 대조" style="display:block;width:100%" loading="lazy"></a><figcaption>전면 구리·마스크·실크·외곽·드릴 합성</figcaption></figure>
 <figure style="margin:0"><a href="a3-direct-monitor/slot-core-width.png"><img src="a3-direct-monitor/slot-core-width.png" alt="In3 슬롯 전원과 In5 CORE 전원의 수정 전후 동박" style="display:block;width:100%" loading="lazy"></a><figcaption>In3 슬롯 전원 1.00 mm · In5 CORE 접합 1.10 mm</figcaption></figure>
 </div>
+<figure style="margin:12px 0"><a href="a3-direct-monitor/mechanical-clearance.png"><img src="a3-direct-monitor/mechanical-clearance.png" alt="왼쪽 체결홀과 Mini PCIe 삽입부 R133, R22의 조립 여유 비교" style="display:block;width:100%;max-width:800px" loading="lazy"></a><figcaption>R133 체결 여유 0.046→0.143 mm · R22 끝단 이격 5.395→5.455 mm</figcaption></figure>
 <p><a href="a3-direct-monitor/A3-17-sheets.pdf">최신 회로도 17장</a> · <a href="a3-direct-monitor/A3-JTAG-USB-sheets.pdf">JTAG·USB 상세</a> · <a href="a3-direct-monitor/A3-direct-monitor-sheets.pdf">Sheet 4·7–8·14–15 상세</a> · <a href="a3-direct-monitor/Sheet16-power-sequence.pdf">Sheet 16 시퀀스</a></p>
 <p><a href="a3-direct-monitor/top-gerber-vs-cad.png">전면 CAM·CAD</a> · <a href="a3-direct-monitor/bottom-gerber-vs-cad.png">하면 CAM·CAD</a> · <a href="a3-direct-monitor/assembly-top.png">전면 3D</a> · <a href="a3-direct-monitor/assembly-bottom.png">하면 3D</a> · <a href="../docs/card-direct-monitor.md">전원 문턱과 미연결 상세</a></p>
 <p><a href="a3-direct-monitor/input-kelvin-clearance.png">입력 감지선 확대</a> · <a href="a3-direct-monitor/input-feed-width.png">In5 보호 입력</a> · <a href="a3-direct-monitor/in3-input-feed.png">In3 보호 입력 비아</a> · <a href="a3-direct-monitor/rx-sense-junction.png">RX 감지 분기</a></p>

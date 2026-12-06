@@ -4,11 +4,11 @@ U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 
 
 [KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [수치 및 해시](data/card-direct-monitor.json)
 
-## 최신 슬롯·CORE 전원 배선
+## 슬롯·CORE 전원 배선과 기구 여유
 
 In3 `SLOT_3V3`의 키 홈 인접 0.80–1.00 mm 구간 다섯 개를 폭 1.00 mm의 수평·수직·45° 구간 세 개로 바꿨다. 수직 중심선을 X=109.50→109.34 mm로 이동해 외곽과 구리 가장자리 이격을 0.503→0.562 mm로 확보했다. 기존 중심선에 1.00 mm를 그대로 적용한 시험에서는 키 홈 이격이 0.403 mm로 내려가 0.500 mm 요구를 위반했다. 새 경로의 인접 GND 동박 및 드릴 이격은 0.219/0.319 mm다. In5 `CORE_1V1`의 0.415 mm 목을 1.00→1.10 mm로 확대했다. 이 구간의 `FT_TDI` 동박 이격은 0.147 mm다. 두 전원 경로의 모델상 DC 변화는 미미했다. [좌표·DC 모델·CAM 대조](data/a3-direct-review-recheck.json) · [배선 전후](../review/a3-direct-monitor/slot-core-width.png)
 
-KiCad 9.0.7에서 ERC, 형상 DRC, 회로도–PCB 대조 위반은 각각 0건이며, 전압 감시 배선 미연결이 4건이다. 고속 트랙·비아 160개와 인접 접지면 투영 24개를 대조했다. 17개 제조 아트워크 파일에서 도형이 변경된 층은 In3.Cu와 In5.Cu다. 전면 구리·마스크·실크·외곽·드릴을 공통 좌표에 겹쳤으며 U1의 381개 랜드를 확인했다. KiCad에서 BOM 301행과 CPL 271행을 재생성하고 CPL 전체의 부품 값과 BOM을 대조했다. [공통 좌표 CAM 확대](../review/a3-direct-monitor/registered-cam.png) · [P0–P2 수정 및 판정](a3-review-findings.md)
+전원 배선 수정 단계의 Gerber 변경은 In3.Cu와 In5.Cu에 있다. 전면 구리·마스크·실크·외곽·드릴을 공통 좌표에 겹쳐 U1의 381개 랜드를 확인했다. 후속판은 왼쪽 체결홀의 R133과 삽입부 R22를 이동했다. KiCad 9.0.7에서 ERC, 형상 DRC, 회로도–PCB 대조 위반은 각각 0건이며 전압 감시 배선 미연결이 4건이다. 후속판의 419개 넷, PCB 관통 비아 643개, 고속 링크의 인접 접지면 투영 24개를 비교했다. 추가 Gerber 변경은 하면 동박·마스크·페이스트·실크에 있다. BOM 301행과 CPL 271행을 재생성하고 실장품 전체의 값과 위치를 대조했다. [공통 좌표 CAM 확대](../review/a3-direct-monitor/registered-cam.png) · [후속 기구 수정과 현행 해시](data/a3-mechanical-clearance.json)
 
 ## 회로와 문턱
 
@@ -37,6 +37,19 @@ U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC�
 느린 검출 여유는 문턱 하한에서 FPGA 최소 1.045 V와 접지·공급의 독립 최악 편차를 뺐다. 조건부 복귀 여유는 이전 저용량 부하 스텝의 탭 최저 전압에서 문턱 상한, 이번 접지 편차와 분압 부하·배선용 임시 0.5 mV를 뺐다. TX 복귀 여유는 118 Ω 직렬 저항을 사용한 이전 배치에서 −0.199 mV였고, 새 분압기와 동박에서는 +0.727 mV다. 이 계산 범위는 정적 동박과 기존 과도응답 탭 전압이다. 접점·패키지 임피던스, 고주파 리턴 및 비교기의 펄스 응답은 계측이 필요하다. [현재 계산값과 메시 해시](data/card-direct-monitor.json) · [이전 과도응답 모델](data/card-monitor-ground.json)
 
 SERDES와 TX에는 기존 0402 위치에 2.40 kΩ / 2.15 kΩ, ±0.02%, ±5 ppm/°C를 적용했다. TX에서 ±0.05%, ±10 ppm/°C 사양을 쓰면 검출 여유가 음수로 계산된다. 2.40 kΩ은 DigiKey에서 재고 없이 릴 단위로 표시됐고, 2.15 kΩ도 공인 유통사의 소량 조달 확인이 남았다. 과전압은 [별도 전압 예산](card-power-design.md)에서 검토한다. [Susumu RG 규격](https://media.digikey.com/pdf/Data%20Sheets/Susumu%20PDFs/RG%20series.pdf#page=3) · [2.40 kΩ 주문 품번](https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654) · [2.15 kΩ 품번](https://www.ic-components.es/products/Susumu/RG1005V-2151-P-T1.jsp)
+
+### 기존 0.400 V 감시기의 분압비 한계
+
+기존 지역별 배선 구조에 TPS386000을 사용하고 분압 저항만 조정하는 방안을 계산했다. 비교기 SENSE 하강 하한은 0.396 V이며, 최악 상승 문턱은 0.404 V에 최대 히스테리시스 0.010 V를 더한 0.414 V다. 위 부하 스텝 탭 전압과 열간 동박 모델을 기준으로, 이상 분압기의 배율 `K = 1 + R상단/R하단`은 감지에 필요한 최소 레일 문턱을 0.396으로 나눈 값 이상이고, 정상 복귀에 허용되는 최고 문턱을 0.414로 나눈 값 이하여야 한다. 저항 공차와 입력 바이어스 전류를 0으로 둔 경우에도 네 채널에서 범위가 겹치지 않는다. [TI TPS386000 전기 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=7) · [탭 전압과 접지 편차](data/card-direct-monitor.json)
+
+| 레일 | 검출에 필요한 K 하한 | 복귀에 허용되는 K 상한 | K 하한 적용 시 복귀 여유 |
+| --- | ---: | ---: | ---: |
+| CORE | 2.658644 | 2.599773 | −24.37 mV |
+| SERDES | 2.653024 | 2.581491 | −29.61 mV |
+| RX | 2.652765 | 2.576154 | −31.72 mV |
+| TX | 2.653986 | 2.573357 | −33.38 mV |
+
+RX는 현재 A3의 1.1 V 감시 목표로 계산했다. Lattice의 VCCHRX 동작 하한은 0.30 V이며 수신 파형 및 종단 조건과 함께 적용한다. 계산은 지역별 재배치 설계의 접지·과도응답 검증을 대신하지 않는다. LTC2962 계열은 DC 히스테리시스 없이 펄스 필터를 사용하므로 기존 TPS386000과 복귀 문턱 계산이 다르다. [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [ADI 비교기 동작](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16)
 
 C144의 명목 리셋 복귀 지연은 5.64 ms다. 데이터시트의 1.5 nF 조건 상한 24 ms를 선형 환산한 7.61 ms는 추정치이며 470 pF에서의 보증 상한이 아니다. RST의 짧고 얕은 저전압 펄스 반응도 확인한다. X61의 실제 슬롯에서 전원 상승, REFCLK, PERST_N, PROGRAM_N, INIT_N, DONE을 같은 시간축으로 계측해야 PCIe 부팅 예산을 검증할 수 있다. [ADI RT 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=16) · [PCIe 시간 관계](power-startup-timing.md)
 

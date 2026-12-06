@@ -1,0 +1,356 @@
+{
+  "source_sha256": "c57d0927f68042a424841b5576abddfa16a417dcb8aab99d7ab455d8feeaec26",
+  "board_sha256": "bcaa0110be7f87cdfc25500ed7ee5b494508e1122a9fdd34c8649a1fff1495d3",
+  "layers": 8,
+  "mounting_left": {
+    "before": {
+      "assembly_circle_margin_mm": 0.0456111420212979,
+      "courtyard_circle_margin_mm": 0.08200016767269869,
+      "assembly_square_margin_mm": 0.0,
+      "assembly_square_overlap_mm2": 0.03959999999999192
+    },
+    "after": {
+      "assembly_circle_margin_mm": 0.14279887603502006,
+      "courtyard_circle_margin_mm": 0.17901364076224402,
+      "assembly_square_margin_mm": 0.060000000000002274,
+      "assembly_square_overlap_mm2": 0.0
+    }
+  },
+  "insertion_bottom": {
+    "R22": {
+      "before": {
+        "assembly_backset_mm": 5.394999999999996,
+        "courtyard_backset_mm": 5.424999999999997
+      },
+      "after": {
+        "assembly_backset_mm": 5.454999999999998,
+        "courtyard_backset_mm": 5.484999999999999
+      }
+    },
+    "R120": {
+      "before": {
+        "assembly_backset_mm": 5.454999999999998,
+        "courtyard_backset_mm": 5.484999999999999
+      },
+      "after": {
+        "assembly_backset_mm": 5.454999999999998,
+        "courtyard_backset_mm": 5.484999999999999
+      }
+    },
+    "U22": {
+      "before": {
+        "assembly_backset_mm": 5.579999999999998,
+        "courtyard_backset_mm": 5.775000000000006
+      },
+      "after": {
+        "assembly_backset_mm": 5.579999999999998,
+        "courtyard_backset_mm": 5.775000000000006
+      }
+    }
+  },
+  "reference_plane_difference_mm2": {
+    "In1.Cu": 0.0,
+    "In6.Cu": 0.0
+  },
+  "high_speed_windows_matching": 24,
+  "moved_parts": {
+    "R133": {
+      "before_mm": [
+        101.7,
+        76.715
+      ],
+      "after_mm": [
+        101.7,
+        76.815
+      ],
+      "CPL": {
+        "Ref": "R133",
+        "Val": "100k 1%",
+        "Package": "R_0402_1005Metric",
+        "PosX": "101.700000",
+        "PosY": "-76.815000",
+        "Rot": "-90.000000",
+        "Side": "bottom"
+      }
+    },
+    "R22": {
+      "before_mm": [
+        101.4,
+        114.6
+      ],
+      "after_mm": [
+        101.4,
+        114.54
+      ],
+      "CPL": {
+        "Ref": "R22",
+        "Val": "4.7k",
+        "Package": "R_0402_1005Metric",
+        "PosX": "101.400000",
+        "PosY": "-114.540000",
+        "Rot": "-90.000000",
+        "Side": "bottom"
+      }
+    }
+  },
+  "unchanged_vias": 643,
+  "changed_tracks": {
+    "removed": [
+      [
+        "DONE",
+        "B.Cu",
+        [
+          101.4,
+          115.11
+        ],
+        [
+          101.4,
+          116.11
+        ],
+        0.125
+      ],
+      [
+        "IO_1V8",
+        "B.Cu",
+        [
+          101.4,
+          114.09
+        ],
+        [
+          101.935673,
+          113.554327
+        ],
+        0.125
+      ],
+      [
+        "USB_AUX3V3",
+        "B.Cu",
+        [
+          101.7,
+          76.205
+        ],
+        [
+          102.175,
+          76.7
+        ],
+        0.1
+      ],
+      [
+        "USB_BUCK_PG",
+        "B.Cu",
+        [
+          101.7,
+          77.225
+        ],
+        [
+          101.9,
+          78.225
+        ],
+        0.1
+      ]
+    ],
+    "added": [
+      [
+        "DONE",
+        "B.Cu",
+        [
+          101.4,
+          115.05
+        ],
+        [
+          101.4,
+          116.11
+        ],
+        0.125
+      ],
+      [
+        "IO_1V8",
+        "B.Cu",
+        [
+          101.875673,
+          113.554327
+        ],
+        [
+          101.935673,
+          113.554327
+        ],
+        0.125
+      ],
+      [
+        "IO_1V8",
+        "B.Cu",
+        [
+          101.4,
+          114.03
+        ],
+        [
+          101.875673,
+          113.554327
+        ],
+        0.125
+      ],
+      [
+        "USB_AUX3V3",
+        "B.Cu",
+        [
+          101.7,
+          76.305
+        ],
+        [
+          102.095,
+          76.7
+        ],
+        0.1
+      ],
+      [
+        "USB_AUX3V3",
+        "B.Cu",
+        [
+          102.095,
+          76.7
+        ],
+        [
+          102.175,
+          76.7
+        ],
+        0.1
+      ],
+      [
+        "USB_BUCK_PG",
+        "B.Cu",
+        [
+          101.7,
+          77.325
+        ],
+        [
+          101.9,
+          77.525
+        ],
+        0.1
+      ],
+      [
+        "USB_BUCK_PG",
+        "B.Cu",
+        [
+          101.9,
+          77.525
+        ],
+        [
+          101.9,
+          78.225
+        ],
+        0.1
+      ]
+    ]
+  },
+  "cam_objects_delta": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": [
+      8,
+      11
+    ],
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": [
+      4,
+      4
+    ],
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": [
+      4,
+      4
+    ],
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": [
+      4,
+      4
+    ],
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-NPTH.drl": [
+      0,
+      0
+    ],
+    "REVIEW_ONLY_x61_accel-PTH.drl": [
+      0,
+      0
+    ]
+  },
+  "gerber_drill_sha256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "e2c29d517bbbea0d725521d7c290fc81db15d634dd9fd3eb21de7ac75ecfb640",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "f29923c06bbb87c456dd73c96ea57d89d2d397dadb2a5fc09218553220112f78",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "8d9b2171bbd4817c5626d5410d431bc18a249a4891c29d1734d28a1ca3de9d7f",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "909799da984759efbe2ad320f7feb7f8091e804d93be184721be0a57dbfd367a",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "8a37c57558311bca1db9a6d33c855a6aaf2179f6e72a8db402fbf8facdcb7197",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "ac33b6431a4d115cf86bfb5fdec0fc753b249cb64c7092766a2c3535d863399f",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "5115be2a9823cfbe27f2f41639a87e415580ba3fb630fe9d0046847636ebad98",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "df00ed8aec01bdf3739bb237009856a4e99b4991bc69b06da6d849d8f49ce8c6",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "cd07057be02935d8f57c87db584d48bfda95b1abafa812888e3cf128560238c3",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "3a1a9d0f0b58585e4c28094a65d12a972d0e8c3b403892913fef4cdbbb00ee21",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "454a76e54966005258145b6ed8ab514953bc2247be30541acb394bec4447a587",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "b828f712b9722101074421fd5e610adb1f1aaa3fb120d8c8c6ab2b1709c40efa",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "76e79758155a9f41aa6556f7435fadf2343d1f5f5ec9e99c2ea34203f76e173b",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "ad6c6d4c263eb79cfbc7c47c1627b83167176c52a955ff59649b1117c1b845e7",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "8f84914f80ebe2e9983af8f4a52ffa4cd1015a78d11696d66d154a9d9865db11",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "31ac8339d9758947da01485e8c99bcdaaa00e729263b31aef64c3308090d0437",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "c8a23e06094a9f3a33ccd968e472a8ad848eed527d72c1b430c728c04a51c327"
+  },
+  "matched_drills_slots": 649,
+  "net_count": 419,
+  "bga_balls": 381,
+  "erc_sheets": 17,
+  "erc": 0,
+  "drc": 0,
+  "parity": 0,
+  "unconnected": 4,
+  "bom_rows": 301,
+  "cpl_rows": 271,
+  "output_sha256": {
+    "net.xml": "4d01c573304d7a939066fae138319bddd4f81d01ecc28cbd43e13c5042e67f65",
+    "drc.json": "9ab4d88b3ca10ea452ce050b56f3a6caef22578209601e9a76680e55aee81c98",
+    "erc.json": "8dbdd71af900dba0358a43a1abd41f4fa170bfc80813ff0271d4b44ddf1b8f4b",
+    "BOM-REVIEW.csv": "2f856a6a17f49abc8b8a8078cd0125f1c9c0bc2cb82d57f29d064399f5243367",
+    "CPL-REVIEW.csv": "4eff6180585f9055a81f358c637fe348c2ae1bf57b7603fe70ec83cfd2398eef",
+    "assembly.step": "0cbc03358a2e682cf065baa8ddd439e19eedb29d206384aa66fcead23ce61d08",
+    "assembly-bottom.png": "60b7ebcc6ed081cfa5fabb8002bdb2dd86171ad517c9193f08db0157f033a602",
+    "mechanical-clearance.png": "a557812fe81d316232374f009412699681dfdc13e5a31a4bf7d9a8057e12646a",
+    "bottom-gerber-vs-cad.png": "a7a41d677f41a743584cec3be2da90dd1dea5fdb980a679e266ede9944a587e9"
+  }
+}
