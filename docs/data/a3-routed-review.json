@@ -1,6 +1,6 @@
 {
-  "board_sha256": "787aac5c13516c6391ea7cc9b5d1db9301b326603e2aceffdd83304f12eaab71",
-  "previous_pcb_sha256": "71210ef04bfe2b08b0f3314e61b067cb5eb9108162e0dd6bda9142bb0268c78d",
+  "board_sha256": "7108f0d65984caeb4bd2dce5029e83adcd0e9c2eb981b241cd7c1888d41af117",
+  "previous_pcb_sha256": "787aac5c13516c6391ea7cc9b5d1db9301b326603e2aceffdd83304f12eaab71",
   "verification": {
     "layers": 8,
     "erc": 0,
@@ -3830,33 +3830,49 @@
     "drills_and_slots": 657,
     "u1_copper_mask_count": 381,
     "changed_geometry": {
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+        "removed": 34,
+        "added": 35
+      },
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+        "removed": 35,
+        "added": 30
+      },
       "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
-        "removed": 20,
-        "added": 4
+        "removed": 40,
+        "added": 32
+      },
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+        "removed": 54,
+        "added": 23
       },
       "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
-        "removed": 103,
-        "added": 66
+        "removed": 21,
+        "added": 19
+      },
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+        "removed": 45,
+        "added": 45
       }
     },
     "gerber_drill_sha256": {
-      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "d6a2e0fb219805be5265c8cbc52e2a5f4b67a8ae1dac34939288729451a72c04",
-      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "867188df534f6cbd2b9e5213d1ea3825fa163298dd467668ba82badaecf1490f",
-      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "84879fc3b553ea138024d71592d7482090ca800184058a877c2fd690e59f897f",
-      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "2e8278449acc4f308a3702f4901058446b856d394d329eb5d3367fc1f74fb6b9",
-      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "1ca98412b4b5e02e6ab0ae25f8d726e6a96a76b1ed18347f50d14ff6e8f22442",
-      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "65eda60db230f83c63c1b2d351ea0a3ca0f54125284e8041d9ec39c8fcdf5dc0",
-      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "ec68cdeee126aa7b8d9190830942f467c19f86ac2750bc9361b13fb83cd376f4",
-      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "41166d9e5c6356479defceb04a796b7834060effa583b7ac5f503c59f3e52e0e",
-      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "a4f70f8fe52db5b784abcc39a73eb794891ce88bd698cab82a0a67114313d2f1",
-      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "f800b9ec899711661ffd86f7a495344f2e2e5a953fbb2ccf3580f36400197bf7",
-      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "c255af3cb2bfeb148d327e86f139de0a766adda105540ee572689be95e810dad",
-      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "ec485a116ee6c76e9d4780ca0f905cb0537b5b6f6e0dfbd7a631862c459f29c3",
-      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "e844ed13246af2dbd73a0f21e83e7327ecb652bfa93f5ef716dfada32b7e8a87",
-      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "c4f212a322a4164d13fb50e9775e1507d3d77a2f071f7a409e87f58f23f00b87",
-      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "645a242b01a2521ea8e42fc3742625de66ceeb9b4d16bf00ee41cc19ff8b240e",
-      "REVIEW_ONLY_x61_accel-NPTH.drl": "5b15d800c23e0e69210d114b585c913f602716fccd10b9bd82300e9567aca0b2",
-      "REVIEW_ONLY_x61_accel-PTH.drl": "8366daef3a4e1f00663a79240c3681b33e3433e1ca2be6cf107d54d8870022fc"
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "b26f8c80f7d5eeb2f3be44920394974a852aadfa3cd15714ac409f86cf4dfa4a",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "3e180b89d84c5e7024c4a58c6c406602d7f990a8e7eeebde6a8522a56b49e9bf",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "04619598de2eacb209ba6be500e9619e46edcd08b0d941874d749ac33dc07040",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "759e9b68a24fd07e6f19e47448b34fbf146c43c0669138f44ff94f63d77caa3d",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "bf118f72a6fb4005b0e77c69ada1d6646b90fe1adb0390a84cc8bb3cb8aa72b6",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "b144b75aa4e04aff9d7e4d61bade0d0927bea5dc13f7aeb267a73e38e4737b78",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "41f7d3d146ffe62d4a6f159ba7ac60bfb3206f1da879953350ea0d8c74a55331",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "89ca88269d0e3ee57fc38992b077771ce9a101efafd1efe25e5b289008d3f991",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "0220144bcc25b2d6f4628a82db9cbf18ad57190c1aaa928ebaa22295674775fe",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "a1f0a49074dfae035b67933f069cb76de6a5ee8ab7c5e795a5c379e939e05a2a",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "858b954ad1af66da27223d60e903efb677e8be102341266f81ba261fb0fc9f4c",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "01dffd000dcf6ce934960e9ab08649f2f071375785c4655b7690d632d16f3d1f",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "b7835c0a9d404ebff1a0607050f1d5e9a31bab13f77b74607ce4a2310d1d1169",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "34f1b70fbc58247315cfa7469e9c2b7d2db4a0a1789ed2e4accb83856f3c2800",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "9c3dc766c21832eeb4c7cbb34f401ecb15d65ba1fa13b9a2d6f7a38c46e4c178",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "efc8135c0e57b9d96b0231ec11b69c7524de12912a045fc582bbccd3a8f8a20b",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "e7ef6e6e6fddd3e6734f3fe1dd5352f4eb4b85f8151ec1e054c689fea477954f"
     },
     "previous_serdes_changed_geometry": {
       "REVIEW_ONLY_x61_accel-B_Cu.gbr": [
@@ -4099,29 +4115,39 @@
         "removed": 10,
         "added": 12
       }
+    },
+    "previous_inner_feed_shape_geometry": {
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+        "removed": 20,
+        "added": 4
+      },
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+        "removed": 103,
+        "added": 66
+      }
     }
   },
   "BOM_rows": 301,
   "CPL_rows": 271,
   "output_sha256": {
-    "erc.json": "2cbac890197e24b33bd1c334e20d84a8653f5ce55093b5f70f6d4c4a569315bb",
-    "drc.json": "82ef8b2661c6b0d92d8da01890cd305424a48897b81380fc0d216acb9ff3ee44",
-    "net.xml": "868ccaec7e4aecd44440b660d3e5728e3501303b30638f2eb0a03587aa5f3c07",
+    "erc.json": "4d36fb77f8e5360eded157a849702b90acc6e64fb7df06ad0471d8815cd9af76",
+    "drc.json": "5fd2e0bf70ae93b1f34ce68e6cbac2e6d2c53dcc83abacdb87dc1ca79604a48e",
+    "net.xml": "e738629496ba6c10d27120f6e3a66d510fa26c340f610000fa1e0c9eba6174ae",
     "sheets.pdf": "c5ae210255ef9da90c635ff7569d1bbeda3c4ff07423f221b7af63515935d20b",
     "power-and-io-detail.pdf": "1692cf33550b51195a51b0a751c1607119230953c8f20f7fcb694347655a1e70",
     "BOM-REVIEW.csv": "4b9b5a52377ca50ca53eb0f7207e0036802eba287bcd89ed8142beee5ab0c66d",
     "CPL-REVIEW.csv": "ba40106037607cba6734e37e7868eb5df9819217770d9ce21ae64ca1e2fc1d4b",
-    "assembly.step": "7fc3e0e13b887ee360e9f760f2ede9fd16155d3bcf46332c340248cc5dbd2593",
-    "assembly-bottom.png": "9c33ddc62253b6a8bafc7c392e90cf73babc4c8e7a5b1eab0bcc0fcc8d2cfcb6",
+    "assembly.step": "2666b306249aa925a8a6456122da4537e6cb3d468473bf86d5a32f02978522f9",
+    "assembly-bottom.png": "84efee2cf77230c9be1bb5bd9b15d10902b31d1a063667e179e60e30b45a083f",
     "serdes-1v1-final.png": "62b4b43fdc863ee738b8f2dd603f402cb62d5f88e4a6bbe82221a69eb00632da",
-    "A3.ipc": "da4de0012c30308bfedc385de9b07426f2dd27b72a218e63633889d1fb022ad7",
+    "A3.ipc": "976f74cae1f940f301105cfe63475dd9fc12d69e3d68744b8b1555c690e11e98",
     "A3-via-in-pad.csv": "12c5ff9e8ce189784123c4ccfb0f80ebcf9e79a762b94a9b5c7fff8687600321",
-    "assembly-top.png": "3614c2a210aaeda7237415d507ccf5fd0c0dbad9070dc6739535db3bfdbf5210",
+    "assembly-top.png": "f79bc27d2f21f92fee63290aa2e47b9c3ef6546edbfc00af09d3831d1c85a670",
     "jtag-usb.pdf": "ea4368308dca211de20d33b740e5df72eada74b1b2d2058e75d40c75a6780a08",
     "power-width.png": "60a378d4e7d58728731d01e513deda2c7663ecb61e294cf6402dd8e6b3fe50af",
     "mini-mech-audit.json": "729fec0f0d687420cd4f2ebdb7a67cf4aa14d9d27fa1f994d4f14f05a97abc4e",
-    "environment.json": "72338ccb7ca9541724eca480570312b80590f510fe60689db74f7bb293976393",
-    "step.log": "c0dd7c324de62e8e2d7438438eb97e354938d78d1c05d26bde69c3ed55477a36"
+    "environment.json": "f4f0ff5e074ecd0f3a409fbc9de0a256e5a3e84007fc0feb516c894075161bce",
+    "step.log": "225030c696881bd9a396235b93c99ccc41882c329f16721438081e59a2f4a362"
   },
   "tracked_project_path": "hardware/x61_accel_a3/x61_accel.kicad_pro",
   "project_files_sha256": {
@@ -4144,7 +4170,7 @@
     "usb_jtag.kicad_sch": "238ab243abdad72bb8ab989d0e691ba05d79b9fc4f3928fbb0142abd54f92338",
     "usb_port.kicad_sch": "358def008fc9389aaa489bf22c27bc027443d9d7ea7a10a0c5aa8bc810329007",
     "x61_accel.kicad_dru": "b0504e375f839ef058eb156c84e51fdd707bce5c9a0d6b93ff0a4e9175f315ae",
-    "x61_accel.kicad_pcb": "787aac5c13516c6391ea7cc9b5d1db9301b326603e2aceffdd83304f12eaab71",
+    "x61_accel.kicad_pcb": "7108f0d65984caeb4bd2dce5029e83adcd0e9c2eb981b241cd7c1888d41af117",
     "x61_accel.kicad_pro": "ae3553e01d8a515fb5827675771cedd5f40b7c7b5695e5f797ab051c062c71bb",
     "x61_accel.kicad_sch": "cf5fa32cdcf191d38f9475373c63c268fdfda1a5bb48ab6a7d2b63d359e54175",
     "x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
@@ -4307,7 +4333,7 @@
     ]
   },
   "pdn_transient_screen": {
-    "sha256": "6d6f2e438f5918f0bfb9a967d0150dc4ae92c524f4527acf7f91fe6856216ce3",
+    "sha256": "671b569bd4aaa4d2f58e644906e9ed8f66015e790ec3c4cca60175a544214f05",
     "scenario_count": 64
   },
   "previous_serdes_routing_evidence": {
@@ -4318,7 +4344,7 @@
     "path": "docs/data/a3-core-bottom-width.json",
     "sha256": "2db9b05ff5ba233a5fb7dfa1faa3143f8238a8e39af11d8979e6eb3eb01218f5"
   },
-  "recent_scope": "Redrew two inner-layer SERDES_1V1 and RAW_2V5 feeds as nine 45-degree track segments with controlled width changes.",
+  "recent_scope": "Redrew 75 control and status route spans, reducing non-45-degree segments and sharp bends with the same layer count and track widths.",
   "p0_p2_reverification": {
     "path": "docs/data/a3-p0-p2-reverification.json",
     "sha256": "8deff59833be2b3b2ea7c965c400546139f88f2cd83557d353379e5dae224810"
@@ -4366,5 +4392,9 @@
   "inner_feed_shape_review": {
     "path": "docs/data/a3-inner-feed-shape-review.json",
     "sha256": "0ba45298c3aa7aa6538fe1a745dfee8dfc07ca7a70ac33c7729790d4775053dd"
+  },
+  "octilinear_review": {
+    "path": "docs/data/a3-octilinear-review.json",
+    "sha256": "14bbae704ca2995e2cee592c518949c84ba7524bb118cc111813399d2e614e5b"
   }
 }

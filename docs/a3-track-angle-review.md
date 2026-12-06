@@ -1,6 +1,26 @@
 # A3 배선 각도 검토
 
-## 현행 In2·In4 전원 간선
+## 현행 45° 배선 정리
+
+PCB 외곽은 30.00 × 50.95 mm이고, 15개의 수평·수직 직선과 키 및 USB-C 개구에 쓰이는 설계 원호 5개가 닫힌 윤곽을 이룬다. 이번 변경은 8층 내부의 배선에 적용했다. CAD와 독립 Gerber 파서에서 외곽, 드릴과 실장 랜드의 일치를 확인했다.
+
+| 형상 검사 | 수정 전 | 수정 후 |
+|---|---:|---:|
+| 수평·수직·45° 중심선에서 좌표 편차 2 µm를 넘는 직선 | 1,170 | **1,086** |
+| 그중 1 mm 이상 직선 | 272 | **235** |
+| 그중 2 mm 이상 직선 | 40 | **27** |
+| 두 직선이 잇는 지점의 방향 변화가 45.1°를 초과 | 193 | **166** |
+| 전체 트랙 | 5,953 | **5,908** |
+
+제어·상태 신호의 75개 구간에서 기존 216개 선분을 수평·수직·45°의 171개로 교체했다. 새 배선 내부와 두 트랙이 맞닿는 지점의 방향 변화는 최대 45°다. 각 구간의 선폭, 접속점, 과거에 확보한 651개 비아의 드릴과 위치를 유지했다. In3의 FT_PWREN_N 되꺾임을 제거했고 수정 구간의 중심선 합은 16.739 → 14.692 mm다. In2 SPI_CS_N의 계단형 우회 일부를 수직과 45°로 연결했고, B.Cu USB_CC2와 F.Cu DONE LED 유입부를 함께 정리했다. [동일 배율의 전후 확대](../review/a3-direct-monitor/a3-octilinear-comparison.png)
+
+저장된 포어까지 포함한 수정 구역의 최소 동박 이격은 **0.135 mm**, 다른 넷의 홀 이격은 **0.2375 mm**다. KiCad ERC·DRC·미연결·회로도 대조는 각 0건이다. PCIe·REFCLK·USB 데이터 트랙 및 비아 164개와 해당 기준면 검사 24곳이 일치한다. 입력 모델의 X61 부하 복귀 여유는 **+37.881 mV**, 64개 과도 계산 중 최소 감시 여유는 TX **+0.625 mV**다. [좌표와 이격](data/a3-octilinear-review.json) · [전원 과도 계산](data/a3-routed-pdn-transient.json)
+
+Gerber 15개와 PTH/NPTH 드릴을 독립 파서로 다시 읽었다. 6개 신호·전원층 동박에 변경이 있으며 주 기준면 In1·In6, 외곽·마스크·실크·페이스트의 형상이 일치한다. U1 랜드·마스크 각 381개와 홀·슬롯 657개, 넷 418개, BOM 301행, CPL 271행을 대조했다. 조립 STEP과 양면 3D도 같은 PCB에서 다시 출력했다. [Gerber 전면 등록도](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [KiCad·Gerber·드릴·조립·검사 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+비정형 직선은 B.Cu 384개, F.Cu 264개, In5 137개, In3 140개, In2 105개, In4 56개다. In1과 In6은 0개다. 두 직선이 잇는 꼭짓점 검사는 패드·비아 중심과 세 방향 이상 분기를 제외하며, 큰 되꺾임 가운데 동일 넷의 겹친 가지도 포함한다. 남은 In2 VIN_PROTECTED·IO_1V8 전원 동박과 USB·SPI 밀집부는 주변 비아와 포어를 함께 검토해야 한다. [8개 층의 잔여 위치](../review/a3-direct-monitor/a3-octilinear-remaining.png) · [TI 고속 배선 지침 §2.2](https://www.ti.com/lit/an/slaae45/slaae45.pdf#page=3)
+
+## 이전 In2·In4 전원 간선
 
 끝이 둥근 가변 폭 트랙을 연속으로 붙였던 `RAW_2V5`와 `SERDES_1V1`의 두 구간을 다시 그렸다. In2 `RAW_2V5`의 중첩 배선을 정리하고 보호 입력 비아 옆에는 **0.40 mm**, 이후에는 **0.65 mm**를 적용했다. In4 `SERDES_1V1`은 비아 사이의 세로 통로 **0.44 mm**, 중앙 우회부 **0.50 mm**, 열린 통로 **1.48 mm**로 그렸다. 이 두 구간에서 기존 **62개 트랙을 9개**로 줄였고 새 경로의 내부 방향 변화는 최대 45°다. 보드 전체의 비정형 직선은 **1,179 → 1,170개**다. [전후 확대](../review/a3-direct-monitor/a3-inner-feed-shape-comparison.png) · [층별 잔여 선분](../review/a3-direct-monitor/a3-inner-feed-shape-remaining.png) · [좌표·이격·전원 모델 결과](data/a3-inner-feed-shape-review.json)
 
