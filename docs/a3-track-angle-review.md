@@ -1,6 +1,14 @@
 # A3 배선 각도 검토
 
-## 현행 45° 재배선과 외곽
+## 현행 In2·In4 전원 간선
+
+끝이 둥근 가변 폭 트랙을 연속으로 붙였던 `RAW_2V5`와 `SERDES_1V1`의 두 구간을 다시 그렸다. In2 `RAW_2V5`의 중첩 배선을 정리하고 보호 입력 비아 옆에는 **0.40 mm**, 이후에는 **0.65 mm**를 적용했다. In4 `SERDES_1V1`은 비아 사이의 세로 통로 **0.44 mm**, 중앙 우회부 **0.50 mm**, 열린 통로 **1.48 mm**로 그렸다. 이 두 구간에서 기존 **62개 트랙을 9개**로 줄였고 새 경로의 내부 방향 변화는 최대 45°다. 보드 전체의 비정형 직선은 **1,179 → 1,170개**다. [전후 확대](../review/a3-direct-monitor/a3-inner-feed-shape-comparison.png) · [층별 잔여 선분](../review/a3-direct-monitor/a3-inner-feed-shape-remaining.png) · [좌표·이격·전원 모델 결과](data/a3-inner-feed-shape-review.json)
+
+85°C 양전원 동박 모델에서 `C17.1`부터 `FB1.1`과 `FB2.1`까지의 강하는 각각 **3.918 → 4.516 mV**, **4.035 → 4.633 mV**다. 모델에 80 mA와 40 mA를 동시에 넣었으며 비드·접지 귀환·레귤레이터 오차는 포함하지 않았다. `RAW_2V5`와 `VIN_PROTECTED` 비아 사이는 동박 이격 **0.13033 mm**와 홀 이격 **0.23033 mm**로, CAD의 0.130 mm 동박 기준에 가깝다. 이 위치는 공급사 CAM에서 드릴 보정과 함께 확인한다. In5 `CORE_1V1`까지 수정한 후보는 DRC를 통과했으나 64개 과도 조건 중 TX 감시 여유가 **−0.243 mV**까지 내려가 제외했다. 적용판의 최소 TX 감시 여유는 **+0.625 mV**다. [과도 모델](data/a3-routed-pdn-transient.json) · [TI 스위칭 전원 배치 지침](https://www.ti.com/lit/an/snva021c/snva021c.pdf)
+
+ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber 재확인에서 변경은 In2·In4 동박에 있으며 고속 신호 기준면 검사 24개가 일치했다. U1 랜드·마스크 각 381개, 홀·슬롯 657개와 BOM·CPL을 재대조했다. [KiCad·CAM·드릴·조립 STEP·검증 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 45° 재배선과 외곽
 
 전원·리셋·JTAG·상태 표시 등 **29개 경로**의 꼭짓점을 직접 지정했다. 기존 트랙 50개를 수평·수직·45° 트랙 76개로 교체했다. 새 경로 내부와 기존 단일 트랙에 이어지는 곳의 방향 변화는 최대 45°다. 선폭과 시작·종료 접속점을 유지했다. 가까운 비아를 피하기 위해 F.Cu `USB_VBUS_5V`에 0.50 mm 폭의 수평 구간과 45° 전환을 배치했다. 이 구간의 최단 이격은 `SELECTED_3V3` 동박까지 **0.135 mm**, 다른 넷의 비아 홀까지 **0.247 mm**다. 전체 수정 구간에서 다른 넷의 홀까지 가장 가까운 곳은 B.Cu `SPI_IO1`–`PERST_N` 비아 사이 **0.238 mm**다. [수정 전후 확대](../review/a3-direct-monitor/a3-artwork-45-comparison.png) · [좌표·길이·이격 원본](data/a3-artwork-45-review.json)
 

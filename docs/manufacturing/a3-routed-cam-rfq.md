@@ -13,6 +13,8 @@ Please quote 5, 10 and 20 bare boards with lead time, setup charges and shipping
 | Impedance | PCIe and REFCLK 100 Ω ±10% differential, CAD trace width/gap 0.125/0.200 mm. USB 2.0 90 Ω ±10%, width/gap 0.143/0.150 mm. F.Cu references In1.Cu and B.Cu references In6.Cu. Provide the geometry, tolerance and coupon results. Confirm changes to artwork widths, spacing or reference-plane geometry before proceeding. |
 | Bare-board test | Compare artwork to the enclosed IPC-D-356 file and electrically test for continuity and shorts. Provide reports for impedance, finger thickness, bevel and representative via sections. |
 
+Please check the In2.Cu `RAW_2V5` approach next to the `VIN_PROTECTED` through-via at CAM X=124.900 mm, Y=−79.725 mm. The nominal copper-to-copper clearance is 0.13033 mm and the nominal distance from track copper to the CAD hole edge is 0.23033 mm. Include this location in the tool and registration tolerance review.
+
 Use the supplied artwork and exact dimensions for this quotation. Confirm any departure with a marked-up CAM drawing and separate charges. Gerber, Excellon and the drill CSV use the KiCad absolute origin. CAM coordinates are X right and Y up. The CSV also lists KiCad coordinates with Y down. Please quote any assembly, stencil and test-fixture charges separately and report all geometry or process departures before fabrication.
 
 [Mini Card electromechanical drawing, Figure 2-6](https://heap.ovh/files/mPCIe-electromechanical.pdf#page=18) · [PCBWay via filling and capping process](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
