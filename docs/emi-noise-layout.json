@@ -63,9 +63,9 @@
     "factory_stack_approval_inferred": false
   },
   "candidate": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-  "candidate_sha256": "4e7941bd3705abbc6ce384fa539c76847497b0bacff94306bff9859129c88cfc",
+  "candidate_sha256": "e0004bd5e961f2d48445748c268f019f3613ff0946682d03db421a7e62e3d9a4",
   "counts": {
-    "tracks": 5539,
+    "tracks": 5544,
     "vias": 651,
     "footprints": 308,
     "copper_layers": 8
@@ -1477,11 +1477,15 @@
         ]
       },
       "ground_path": {
-        "length_mm": 1.6851307,
+        "length_mm": 1.7001606,
         "points_mm": [
           [
             106.6,
             81.275
+          ],
+          [
+            106.45,
+            81.2
           ],
           [
             105.55,
@@ -1498,11 +1502,12 @@
         ],
         "minimum_track_width_mm": 0.3,
         "edge_types": [
+          "within_pad",
           "track",
           "track"
         ]
       },
-      "external_pad_center_enclosure_mm2": 2.3065625,
+      "external_pad_center_enclosure_mm2": 2.2728125,
       "enclosure_geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -1526,6 +1531,10 @@
             [
               106.6,
               81.275
+            ],
+            [
+              106.45,
+              81.2
             ],
             [
               105.55,

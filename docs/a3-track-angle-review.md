@@ -1,6 +1,14 @@
 # A3 배선 각도 검토
 
-## 현행 A3 DONE·USB_MAIN_EN 배선
+## 현행 A3 접지 및 1.8 V 배선
+
+F.Cu의 C7 접지에서 비아 연결과 U4 쪽 귀환을 각각 0.50 mm와 0.60 mm 일정 폭으로 정리했다. 기존 비아 세 곳의 직접 동박 접촉을 전후 대조했다. In3.Cu의 FPGA 1.8 V 경로는 0.50 mm 일정 폭으로 이어 그렸고 중간 비아의 접촉을 확인했다. 다른 넷의 동박 및 드릴까지 최소 이격은 각각 0.1475 mm와 0.2607 mm다.
+
+비정형 선분은 **682 → 679개**, 2 mm 이상인 비정형 선분은 **2 → 0개**다. 45.1° 초과 접합은 29곳이다. 독립 파서가 F.Cu와 In3.Cu에서만 거버 도형 차이를 확인했다. 저장된 포어 중 In3 CORE_1V1이 다시 채워졌고, PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳은 일치했다. ERC·DRC·회로도 대조·미연결은 각각 0건이다.
+
+85°C 양전원 동박 모델에서 1.8 V 최악 볼의 NT1 대비 0.10 A 단일 부하 전압강하는 0.05 mm² 메시에서 1.3198 → 1.3179 mV다. 0.15 mm² 메시 결과는 1.2938 → 1.2913 mV다. 판본 간 변화가 메시 차이보다 작다. [수정 전후](../review/a3-direct-monitor/a3-longest-power-comparison.png) · [잔여 각도 지도](../review/a3-direct-monitor/a3-longest-power-remaining.png) · [동박·전압강하·CAM 검증](data/a3-longest-power-review.json)
+
+## 이전 A3 DONE·USB_MAIN_EN 배선
 
 In5.Cu의 DONE과 USB_MAIN_EN에서 각각 2 mm 이상이던 비정형 선분을 제거했다. 두 경로 모두 기존 접속점과 선폭 0.100 mm를 사용한다. DONE은 SPI_IO3과 접지 비아 사이를 지난다. USB_MAIN_EN은 커넥터 실드 랜드 및 USB_EECS 사이에서 수평 구간 두 곳으로 경로 간격을 확보했다. 동박 이격은 DONE 0.1375 mm, USB_MAIN_EN 0.1475 mm이며, 두 경로의 최소 드릴 이격은 각각 0.250 mm다.
 
