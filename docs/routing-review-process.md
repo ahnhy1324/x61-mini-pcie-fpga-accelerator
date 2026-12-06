@@ -2,6 +2,8 @@
 
 현행 A3 보드는 기존 8층에서 구간별로 수정한다. 각 경로의 좌표와 선폭을 지정하고 KiCad Python으로 입력한 뒤, 같은 위치의 전후 확대와 동박·홀 간격을 확인한다. B1 4층의 차동 7쌍도 경로를 지정했으며 저속 배선 라우터는 일반 연결에 사용했다. 전원은 공급원에서 부하까지의 연결과 전압강하를, PCIe·REFCLK·USB는 차동 쌍과 인접 접지 기준면을 함께 점검한다. [A3 수정과 잔여 구간](a3-track-angle-review.md) · [B1 차동 배선 검증](bench-routing.md#high-speed-topology-and-return-path)
 
+A3의 후속 배선은 담당 회로와 양쪽 접점을 확인하고 통로, 폭, 층 전환을 먼저 정한다. KiCad의 대화형 Walk Around나 Shove는 지정한 구간의 이격과 45° 형상을 맞추는 데 사용할 수 있다. 포어로 구성할 접지와 전원 경로는 폭·목과 실제 구리 연결을 판단해 그린다. 변경 구간의 CAD와 거버를 확대하고 회로도 대조·DRC·기준면을 확인한다. [KiCad 9 대화형 배선](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#routing-tracks)
+
 사용자 요청에 따라 **1차 배선 후 KiCad 배선도와 재가져온 거버를 직접 확대해 시각 검토한다.** 1차 배선 완료 전의 부분 후보는 미연결 수와 원본 SHA를 별도로 표시한다. 회로도·PCB 대조, 실제 연결망 검사, 모든 심각도의 native DRC를 함께 확인하고 남은 연결·위반을 해결한다.
 
 ## 초기 Freerouting 시험 기록

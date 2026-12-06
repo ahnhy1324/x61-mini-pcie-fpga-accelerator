@@ -2,6 +2,10 @@
 
 A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
+## FPGA 전면 접지 형상
+
+U1 F7·F8과 G6–G10의 겹친 트랙 32개를 구리 포어와 45° 계열 트랙 5개로 정리했다. 8층의 전체 검토에서 1 mm 미만 비정형 선분은 563 → 549개다. 검증한 제조 출력에서 F.Cu에만 변경이 있고 657개 드릴·슬롯과 381개 BGA 볼 위치를 대조했다. [전후 확대](../review/a3-direct-monitor/a3-ground-fanout-comparison.png) · [검증 기록](data/a3-ground-fanout-review.json)
+
 ## 회로도 가독성 재검토
 
 현행 17장 벡터 PDF를 다시 출력했다. Sheet 1에는 후반 시트의 회로 역할과 출력 신호를 적었다. Sheet 5에는 비드와 출력 커패시터의 연결 및 I/O 병렬 바이패스를, Sheet 10에는 USB 전원 허가에서 전류 제한·벅 출력까지를, Sheet 16에는 U22의 단계별 AND 게이트와 TP35–38을 도선으로 표시했다. 수정 전후 418개 넷의 핀 집합과 308개 부품 기록, BOM 301행이 일치한다. ERC·DRC·회로도–PCB 불일치·미연결은 각각 0건이다. 검토 ZIP에서 Gerber·Drill 17개와 BOM/CPL 해시를 대조했다. [현행 시트별 검토](../review/index.html#current-schematic) · [수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png) · [검증 기록](data/a3-schematic-flow-review.json)

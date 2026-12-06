@@ -8,7 +8,7 @@ from pathlib import Path
 import hashlib
 import re
 
-from card_stack_profiles import SIX_LAYER, EIGHT_LAYER, is_local_power_feed
+from card_stack_profiles import SIX_LAYER, EIGHT_LAYER, is_local_copper_zone
 
 
 def _expression(text, start):
@@ -71,7 +71,7 @@ def read_stack(path, *, card=True, expected_layers=None):
         if net and layer and net[1] in ('GND', 'CORE_1V1', 'IO_1V8'):
             name = re.search(r'\(name "([^"]*)"\)', zone)
             for layer_name in re.findall(r'"([^"]+)"', layer[1]):
-                if not is_local_power_feed(net[1], layer_name, name[1] if name else ''):
+                if not is_local_copper_zone(net[1], layer_name, name[1] if name else ''):
                     plane_layers.setdefault(net[1], set()).add(layer_name)
     if profile:
         if plane_layers.get('GND', set()) != set(profile.ground):

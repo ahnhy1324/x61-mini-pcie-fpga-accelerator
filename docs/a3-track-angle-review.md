@@ -1,6 +1,12 @@
 # A3 배선 각도 검토
 
-## 현행 A3 소구경 비아 랜드
+## 현행 A3 FPGA 전면 접지
+
+U1의 F7·F8과 G6–G10을 잇는 F.Cu 접지에서 겹친 트랙 32개를 걷어냈다. 상부 볼은 면적 3.147 mm²의 구리 포어로 묶고, H7·H8 사이 0.125 mm 인출과 J7·K7의 0.400 mm 인출을 기존 접지 비아에 연결했다. 새 트랙 5개는 수평·수직·45°로 그렸다. 수정 동박에서 다른 넷과 드릴까지의 최소 이격은 각각 0.138 mm와 0.250 mm다. [같은 배율의 수정 전후](../review/a3-direct-monitor/a3-ground-fanout-comparison.png)
+
+비정형 선분은 563 → 549개다. 모두 1 mm 미만이며 45.1° 초과 두 트랙 접합은 0곳이다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. 418개 넷과 IPC-D-356 접점, 657개 홀·슬롯, U1 동박·마스크 381곳씩을 대조했다. 독립 파서에서 F.Cu만 형상이 달랐다. 두 내부 접지 기준면과 PCIe·REFCLK·USB 비교 창 24개가 일치한다. [현행 8층 잔여 위치](../review/a3-direct-monitor/a3-ground-fanout-remaining.png) · [좌표와 검증 기록](data/a3-ground-fanout-review.json)
+
+## 이전 A3 소구경 비아 랜드
 
 기존 Ø0.150 mm 관통 비아 가운데 51개의 랜드를 동박 8층에서 Ø0.350 → Ø0.390 mm로 확대했다. 23개는 Type VII다. 트랙·드릴 형상은 이전판과 같고 ERC·DRC·미연결·회로도 대조는 각각 0건이다. 확대 랜드 51개를 각 동박층의 X2 플래시에서 확인했다. BGA 381볼의 동박·마스크, 드릴·슬롯 657개, 기존 PCIe·REFCLK·USB 인출 밖 기준면 공백을 대조했다. [검증과 확대 위치](../review/assets/manufacturing/a3-drill-envelope.svg) · [좌표·CAM·IO 전원 모델](data/a3-via-land-review.json)
 
