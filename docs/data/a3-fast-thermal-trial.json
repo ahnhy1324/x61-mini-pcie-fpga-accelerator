@@ -1,0 +1,187 @@
+{
+  "status": "SCHEMATIC_AND_PLACEMENT_TRIAL_ONLY",
+  "parent_pcb_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "candidate_netlist_sha256": "2c78cdac1290c4a0fb13f6948aa5b77062a77661958d56f38e5eda5857e60676",
+  "sensor_land_sha256": "bbc0d971ef736edfe0cb6027c382a02b0909fd7198e0d02cb016f56e913631c0",
+  "erc_violations": 0,
+  "net_count_parent": 418,
+  "net_count_candidate": 422,
+  "net_changes": {
+    "GND": {
+      "removed": [
+        [
+          "U42",
+          "2"
+        ]
+      ],
+      "added": [
+        [
+          "R167",
+          "2"
+        ],
+        [
+          "R168",
+          "2"
+        ],
+        [
+          "U42",
+          "5"
+        ],
+        [
+          "U42",
+          "9"
+        ]
+      ]
+    },
+    "INPUT_OK": {
+      "removed": [
+        [
+          "U42",
+          "3"
+        ]
+      ],
+      "added": [
+        [
+          "U42",
+          "6"
+        ]
+      ]
+    },
+    "VIN_PROTECTED": {
+      "removed": [
+        [
+          "U42",
+          "5"
+        ],
+        [
+          "U42",
+          "6"
+        ]
+      ],
+      "added": []
+    },
+    "THERMAL_SET_1": {
+      "removed": [],
+      "added": [
+        [
+          "R167",
+          "1"
+        ],
+        [
+          "U42",
+          "2"
+        ]
+      ]
+    },
+    "THERMAL_SET_2": {
+      "removed": [],
+      "added": [
+        [
+          "R168",
+          "1"
+        ],
+        [
+          "U42",
+          "3"
+        ]
+      ]
+    },
+    "unconnected-(U42-TOVER-Pad7)": {
+      "removed": [],
+      "added": [
+        [
+          "U42",
+          "7"
+        ]
+      ]
+    },
+    "unconnected-(U42-VTEMP-Pad8)": {
+      "removed": [],
+      "added": [
+        [
+          "U42",
+          "8"
+        ]
+      ]
+    }
+  },
+  "trip": {
+    "set_R_ohms": [
+      226000,
+      499000
+    ],
+    "nominal_C": 60.27,
+    "accuracy_C": 1.5,
+    "hysteresis_C": [
+      9.6,
+      10,
+      10.6
+    ],
+    "rearm_range_C": [
+      48.17,
+      52.17
+    ]
+  },
+  "startup": {
+    "ct2_capacitance_nF": 2.2,
+    "sensor_tEN_max_ms": 2.9,
+    "ct2_model_range_ms": [
+      6.95728,
+      12.425957617021279
+    ],
+    "minimum_margin_to_tEN_ms": 4.05728,
+    "parent_external_model_max_ms": 90.78789453061225,
+    "candidate_external_model_max_ms": 33.17663648805906,
+    "candidate_gain_ms": 57.61125804255319
+  },
+  "placement": {
+    "B.Cu": {
+      "placements_within_6_mm": 0,
+      "nearest_clear_courtyard": {
+        "center_mm": [
+          127.3,
+          96.3
+        ],
+        "rotation_deg": 90,
+        "displacement_mm": 12.844454056128658,
+        "neighbor_courtyards": []
+      },
+      "fewest_courtyard_conflicts_within_1_mm": {
+        "center_mm": [
+          115.5,
+          100.5
+        ],
+        "rotation_deg": 0,
+        "displacement_mm": 0.7071067811865476,
+        "neighbor_courtyards": [
+          "C47",
+          "C70"
+        ]
+      }
+    },
+    "F.Cu": {
+      "placements_within_6_mm": 0,
+      "nearest_clear_courtyard": {
+        "center_mm": [
+          124.4,
+          88.8
+        ],
+        "rotation_deg": 0,
+        "displacement_mm": 14.621901381147397,
+        "neighbor_courtyards": []
+      },
+      "fewest_courtyard_conflicts_within_1_mm": {
+        "center_mm": [
+          115.0,
+          100.0
+        ],
+        "rotation_deg": 0,
+        "displacement_mm": 0.0,
+        "neighbor_courtyards": [
+          "U1"
+        ]
+      }
+    }
+  },
+  "scope": "Footprint-courtyard screening. Copper, thermal coupling, populated fit, rail rise, FPGA configuration and link timing remain to be verified."
+}

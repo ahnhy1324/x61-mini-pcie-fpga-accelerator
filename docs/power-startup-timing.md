@@ -4,6 +4,14 @@
 
 데스크톱 CEM의 100 ms에 대입하면 산술상 9.212 ms가 남는다. 25K 비압축 구성 데이터만 보내는 아래의 낙관적 예에서도 전송에 22.43–27.32 ms가 필요하다. FPGA 내부 초기화와 외부 시퀀스가 겹치는 정도, 실제 구성 클럭과 압축, X61의 PERST# 타이밍이 미측정이므로 cold boot 합격을 보증할 수 없다. 아래 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다.
 
+## LM57 열 차단 및 입력 지연 시험 회로
+
+`LM57BISDX-10/NOPB`를 사용한 시험 회로는 U42의 open-drain 과열 출력을 같은 `INPUT_OK`에 연결한다. TI 표 4에 따라 SENSE1 226 kΩ, SENSE2 499 kΩ이면 **60.27°C**에 차단하며 LM57B의 ±1.5°C 오차와 9.6–10.6°C 히스테리시스를 적용한 복귀 범위는 **48.17–52.17°C**다. LM57은 2.4–5.5 V에서 동작하며 기존 입력 감시의 상승 문턱 하한보다 낮다. TRIP_TEST는 GND에 두고 NC 두 개는 각각 표시했다. 91 kΩ 풀업의 최대 전류는 3.6 V에서도 약 40 µA로, LM57의 0.2 V 최대 저출력 규격 조건인 600 µA 이하다. [TI LM57 핀·전기 규격](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=4) · [온도 설정 표](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=20)
+
+TI 전기 특성의 디지털 출력 활성화 최대값은 **2.9 ms**다. 이 조건에서 C147을 2.2 nF C0G ±2%로 바꾸고 C166을 DNP로 지정해 CT2 시간을 **6.957–12.426 ms**로 계산했다. 하한은 온도 스위치의 2.9 ms보다 4.057 ms 길다. U20 입력 감시와 U8·U43 등의 기존 직렬 지연을 합친 외부 지연 추정 상한은 **33.177 ms**, 현행판 대비 **57.611 ms 감소**다. U43의 470 pF 지연은 기존 추정치이며, 이 계산은 레일 상승·FPGA 구성·링크 진입을 포함하지 않는다. 고온 전원 투입에서 센서 전원·OUT·INPUT_OK를 함께 측정해 CT2 동안 실제로 허가가 차단되는지 확인해야 한다. [LM57 tEN](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=9) · [시험 Sheet 15–16](../review/a3-direct-monitor/A3-fast-thermal-sheets.pdf) · [넷리스트·계산·배치 검사](data/a3-fast-thermal-trial.json)
+
+시험안은 **ERC 0건**이다. 418 → 422개 넷의 차이는 U42의 전원·접지·출력 핀 변경, 두 설정 저항, U42의 두 NC에 한정했다. WSON의 0.60 × 0.25 mm 랜드, 0.50 mm 피치, 2.30 mm 행 간격, 1.10 × 1.50 mm EP는 NGR0008B 도면에서 대조했다. 기준점에서 가장 가까운 하면 무간섭 위치는 **12.84 mm** 떨어져 있다. 현재 센서에서 1 mm 이내의 최선 후보는 C47·C70 실장 외곽과 간섭하며 C151의 위치도 함께 조정해야 한다. 위치 이동 시 코어 디커플링 연결과 열 결합을 다시 확보해야 하므로 배선 완료판에는 이 변경을 적용하지 않았다. LM57B WSON은 TI에서 활성 품번이지만 공식 재고 화면과 DigiKey 대포장 목록만 확인돼 소량 인도는 미확정이다. [시험 KiCad 회로도·풋프린트·ERC·넷리스트](../review/a3-direct-monitor/A3-fast-thermal-schematic-trial.zip) · [NGR0008B 기계 도면](https://static.chipdip.ru/lib/783/DOC059783035.pdf#page=36) · [TI 주문 정보](https://www.ti.com/product/LM57/part-details/LM57BISDX-10/NOPB) · [DigiKey 품번](https://www.digikey.in/en/products/detail/texas-instruments/LM57BISDX-10-NOPB/2075513)
+
 ## 기준이 되는 reset 관계
 
 PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림으로 대조했다. 전원 유효 후 CLKREQ# assertion은 최대 100µs, 전원 유효 후 PERST# 입력 해제는 최소 **1ms**, REFCLK 안정 후 PERST# 해제는 최소 100µs다. §3.2.4.3은 PERST#의 추가 기능 요구를 CEM에 참조한다. 이 Mini Card 표와 데스크톱 CEM의 100ms를 한 숫자로 합치거나, 표의 1ms만으로 참조된 모든 기능 요건이 없어졌다고 해석하지 않는다. **이 자료만으로 X61 WWAN 슬롯이 100ms 대기한다고 보장할 수 없다.** [PCI-SIG 원문, TI 보관본 p44·46](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf), [검토한 p44 그림](../build/sources/thermal/mini-startup-p44.png)
