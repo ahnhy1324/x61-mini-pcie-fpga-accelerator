@@ -1,17 +1,17 @@
 {
-  "source_PCB_sha256": "977e7a90e299e618699cf7aa9d984ce092bfc4d8537c3b13cae213474a21716f",
-  "csv_sha256": "b336736605d787d364622f71d970e2c55b759ddba28758fbff6b13eeac6d2545",
+  "source_PCB_sha256": "ab4cde883e8798d2ba71a3b40b1ad67e8705266be29f0153b2d353d1dcf366d2",
+  "csv_sha256": "f3d7a0a332ad72e77d82b47132ee72fb1c5b7ac0b4a0c80f6d9bc4179eda0c47",
   "source_CAM_sha256": {
-    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "b6e2c41bd5d4f6fb79c3d65b3a4298717fe813de929bb5753a544afd203f6f73",
-    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "ff5662932a3b7c2a8b5be69d500613e5e46fdb4eea58596c1f8f5b398a2af29a",
-    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "00379508831f7760195fe2291e38aca05fabe66413b09a8eeb24faec2ed7d167",
-    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "bd312ddf6ff4aa73ce1912ce5350c46f689b272ac8b57f2a709da60d939b7238",
-    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "f8cc7f90e7ff72a4c83dd659bc41122f2b8a53197161321a2e0553024df08375",
-    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "af333b39975ba18dc51d70a3203914f334dfe512e9a9fb3930cd39f83176f330",
-    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "bb88ce019410b2c6723deb2e5e1b0100285df52d84631676a05ef6852794f3bc",
-    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "523521fc9ded66470dc4282fb5bc225bca97ff5243fe7f96468c266d9a2970b2",
-    "REVIEW_ONLY_x61_accel-NPTH.drl": "b87b62f456981cc88f2885c77d5fd227f7ff7be940b705de66ebbabab8f8e012",
-    "REVIEW_ONLY_x61_accel-PTH.drl": "2b0310d838e780f713305748a13c5af38fcfe10cc051894d0454ba6c513696b3"
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "8a21a3fa29b0a60f14f209c4aae41b8663e1293ffccc246cf405a3c389610b89",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "745611fc8a6b6173a7754ceced0922493e60cb640dd9fcdba5d2caf6fa7bfc90",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "38abeff2bfbdd4ac374d27125f7235afffbaea576729cdc56f4a9165ba5f63c3",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "2ec08fc6b5280497e7fe3360f5e3f8ae8e4b1c4244fedfc1e3eeb000beff1e7f",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "06dcaa549fa1b01d8e5df4a123b5a8372fab5542e460832ccf96b122532a4212",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "d133971b90351bd45bfe466ccd211b53267d9bb8cd686dff5a9b2f7b192e0562",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "5ea1c5dd6bf0708959fd95cd1283f230f2dbf150505cf49fb063e2dc4293e3d5",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "c56aaa79018cd90d9cfc9a4f411c284dc9182a3a6b0d462b0062bc71bbe23d8a",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "29b61c8e9e48cabcc192437785dc15b57b376c59538fdb3c925e269c86fd682a",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "90c864fd781314f004ff8647df1d6897936d232e8a5ecdda4dd5874acf4c5de7"
   },
   "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
   "small_via_count": 138,
@@ -30,9 +30,24 @@
         0.11,
         0.1
       ],
-      "nominal_tool_reference_ring_mm": 0.1,
-      "maximum_radial_loss_to_retain_0p0762mm_ring_mm": 0.0238,
-      "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233,
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 87,
+          "type_vii_positions": 17,
+          "nominal_tool_reference_ring_mm": 0.1,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 51,
+          "type_vii_positions": 23,
+          "nominal_tool_reference_ring_mm": 0.12,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0433
+        }
+      ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3424,
       "positions_without_space_for_that_land_at_0p130mm_copper_gap": 0,
       "type_vii_positions_without_space_for_that_land": 0,
@@ -100,9 +115,24 @@
         0.142,
         0.132
       ],
-      "nominal_tool_reference_ring_mm": 0.084,
-      "maximum_radial_loss_to_retain_0p0762mm_ring_mm": 0.0078,
-      "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0073,
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 87,
+          "type_vii_positions": 17,
+          "nominal_tool_reference_ring_mm": 0.084,
+          "positions_below_project_0p100mm_ring": 87,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0073
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 51,
+          "type_vii_positions": 23,
+          "nominal_tool_reference_ring_mm": 0.104,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0273
+        }
+      ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3744,
       "positions_without_space_for_that_land_at_0p130mm_copper_gap": 46,
       "type_vii_positions_without_space_for_that_land": 11,
@@ -170,9 +200,24 @@
         0.15,
         0.14
       ],
-      "nominal_tool_reference_ring_mm": 0.08,
-      "maximum_radial_loss_to_retain_0p0762mm_ring_mm": 0.0038,
-      "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0033,
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 87,
+          "type_vii_positions": 17,
+          "nominal_tool_reference_ring_mm": 0.08,
+          "positions_below_project_0p100mm_ring": 87,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0033
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 51,
+          "type_vii_positions": 23,
+          "nominal_tool_reference_ring_mm": 0.1,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+        }
+      ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3824,
       "positions_without_space_for_that_land_at_0p130mm_copper_gap": 60,
       "type_vii_positions_without_space_for_that_land": 14,
@@ -240,12 +285,27 @@
         0.16,
         0.15
       ],
-      "nominal_tool_reference_ring_mm": 0.075,
-      "maximum_radial_loss_to_retain_0p0762mm_ring_mm": -0.0012,
-      "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": -0.0017,
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 87,
+          "type_vii_positions": 17,
+          "nominal_tool_reference_ring_mm": 0.075,
+          "positions_below_project_0p100mm_ring": 87,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": -0.0017
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 51,
+          "type_vii_positions": 23,
+          "nominal_tool_reference_ring_mm": 0.095,
+          "positions_below_project_0p100mm_ring": 51,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0183
+        }
+      ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3924,
-      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 128,
-      "type_vii_positions_without_space_for_that_land": 36,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 84,
+      "type_vii_positions_without_space_for_that_land": 17,
       "positions_below_0p1524mm_copper_gap": 0,
       "positions_below_0p1524mm_copper_gap_type_vii": 0,
       "minimum_foreign_copper_gap_mm": 0.205,
@@ -304,5 +364,5 @@
       }
     }
   ],
-  "diagram_sha256": "4fefd8bf203baf35226562eb133834ca21d145824907b6bcb05ec7c4b9717c58"
+  "diagram_sha256": "1ac9aeac228db2d6a0e8814e6563e053f888ba7ae91a3a123205b50167f16fd9"
 }

@@ -193,9 +193,9 @@ def audit():
             assert float(row['CAD X mm']) == float(row['CAM X mm'])
             assert float(row['CAD Y mm']) == -float(row['CAM Y mm'])
         assert len(filled) == len(listed) == 166
-        assert listed[(123.101, 99.232)] == (.15, .35)
+        assert listed[(123.101, 99.232)][0] == .15
         assert all(vias[pos] == drill for pos, drill in listed.items())
-        assert Counter(vias.values()) == {(.20,.40): 513, (.15,.35): 138}
+        assert Counter(drill for drill, _ in vias.values()) == {.20: 513, .15: 138}
         assert Counter(drill for drill, _ in listed.values()) == {.20: 126, .15: 40}
 
     inner = {}

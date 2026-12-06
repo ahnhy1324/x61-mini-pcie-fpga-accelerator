@@ -1,6 +1,10 @@
 # A3 배선 각도 검토
 
-## 현행 A3 드릴 보정과 비아 인출
+## 현행 A3 소구경 비아 랜드
+
+기존 Ø0.150 mm 관통 비아 가운데 51개의 랜드를 동박 8층에서 Ø0.350 → Ø0.390 mm로 확대했다. 23개는 Type VII다. 트랙·드릴 형상은 이전판과 같고 ERC·DRC·미연결·회로도 대조는 각각 0건이다. 확대 랜드 51개를 각 동박층의 X2 플래시에서 확인했다. BGA 381볼의 동박·마스크, 드릴·슬롯 657개, 기존 PCIe·REFCLK·USB 인출 밖 기준면 공백을 대조했다. [검증과 확대 위치](../review/assets/manufacturing/a3-drill-envelope.svg) · [좌표·CAM·IO 전원 모델](data/a3-via-land-review.json)
+
+## 이전 A3 드릴 보정과 비아 인출
 
 8층 A3에서 기존 관통 비아 7개를 0.029–0.096 mm 옮기고 국부 트랙을 수평·수직·45°로 다시 그렸다. +32 µm 공구 보정 시 전체 최소 홀 간격은 0.23283 → **0.26800 mm**이며, 기준 0.250 mm보다 가까운 쌍은 **7 → 0쌍**이다. `USB_VBUS_5V`의 In2 인입에서만 짧은 대각부를 0.480 mm 폭으로 그리고 기존 0.600 mm 본선에 연결했다. [일곱 위치 전후 확대](../review/a3-direct-monitor/a3-hole-spacing-comparison.png) · [좌표·동박·전원 검증](data/a3-hole-spacing-review.json)
 
