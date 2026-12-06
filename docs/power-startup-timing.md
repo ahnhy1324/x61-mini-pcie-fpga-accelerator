@@ -4,6 +4,26 @@
 
 데스크톱 CEM의 100 ms에 대입하면 산술상 9.212 ms가 남는다. 25K 비압축 구성 데이터만 보내는 아래의 낙관적 예에서도 전송에 22.43–27.32 ms가 필요하다. FPGA 내부 초기화와 외부 시퀀스가 겹치는 정도, 실제 구성 클럭과 압축, X61의 PERST# 타이밍이 미측정이므로 cold boot 합격을 보증할 수 없다. 아래 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다.
 
+## NTC 센서의 과열·단선·단락 검출 시험
+
+TH1은 기존 U42 중심에서 **0.56 mm** 떨어진 하면에 놓았다. C59의 접지 경로는 0.125 mm, TH1의 접지는 0.15 mm 일정 폭으로 그렸다. 기존 FPGA 디커플링의 위치는 그대로다. 국부 PCB는 **KiCad 형상 위반 0건**이다. 이 PCB는 TH1.1에 센서 패드 하나만 있는 배치 검증용으로, 회로도와 일치하는 완성 배선이 아니다. U44·U45는 상단 체결 금지구역, 패드·비아와 0.25 mm 드릴 이격을 적용하면 같은 전면 빈 구역에 자리가 겹친다. LM26 WSON 후보도 센서를 기존 위치에 유지하려면 디커플링 또는 전원 비아를 옮겨야 한다. [TH1 하면 확대](../review/a3-direct-monitor/A3-NTC-local-placement.png) · [TI LM26 기계 도면](https://www.ti.com/lit/ds/symlink/lm26lv.pdf#page=36)
+
+TH1은 100 kΩ Murata NCU15WF104F6SRC이고 U44의 A가 과열·단락, B가 단선을 감시한다. A의 양귀환은 R168 620 kΩ이다. B의 문턱은 R171 5.6 kΩ과 R172 100 kΩ으로 약 94.7% VIN이다. 어느 출력이든 LOW일 때 U45가 기존 U20.16과 같은 INPUT_OK를 LOW로 당긴다. R116을 91 → 39 kΩ으로 줄여 gate 누설을 반영했다. 공차를 적용한 LOW 싱크 배정은 약 95.0 µA, 2.667 V에서 HIGH 하한 추정은 1.986 V다. U22의 해당 전압 Schmitt 문턱은 양쪽 데이터시트 시험점을 보간한 값으로, 최종 확인은 실제 VIN 및 온도에서 한다. [Murata R/T 규격](https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en-us#page=3) · [TI 비교기 전기 특성·POR](https://www.ti.com/lit/ds/symlink/tlv7011.pdf#page=8) · [TI 오픈드레인 게이트 §5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g09b-q1.pdf?ts=1779098429464#page=5) · [TI U22 문턱](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=5)
+
+| 항목 | 시험 모델 |
+|---|---:|
+| 센서 국부 온도 상승 시 차단 | 57.30–62.96°C |
+| 센서 국부 온도 하강 시 복귀 | 50.04–55.49°C |
+| 단선·0°C 정상·단락의 최소 판정 여유 | 31.08 / 538.70 / 345.66 mV |
+| 센서 전류 및 자기 발열 전력 상한 | 26.08 µA / 23.74 µW |
+| C168 포함 단선 감지 RC 응답 | 최대 0.677 ms 모델 |
+| U20 CT2의 2.2 nF 자격 확인 지연 | 6.957–12.426 ms 모델 |
+| PCB 외부 지연 추정 소계 | 33.177 ms |
+
+온도 범위 계산은 근사 베타식, ±8 mV 오프셋 배정, 2–15 mV 히스테리시스, 각 출력에서 전원 레일과 0.35 V 이내 차이, 감지 노드 ±0.1 µA 누설 배정을 사용했다. 0.35 V는 비교기의 5 V 시험 규격을 가져온 설계 배정이다. 비교기의 기동은 명목 20 µs이며 최악 한계는 데이터시트에 없다. 단선 RC 모델은 비교기 A가 높은 상태에서 계산했다. 급격한 전원 투입과 brownout에서 C168과 두 출력이 천이하는 동안 순간 허가가 나오는지 측정해야 한다. 채택 전에는 온도 챔버에서 실제 TH1 저항 곡선과 FPGA 접합–센서 온도차를 확인하고, 스위칭 노드와 멀리 연속 접지면을 따라 감지선을 배선한 뒤 EMI 중 오동작을 확인한다. 기동 소계에는 레귤레이터 상승, 구성, PCIe 초기화가 포함되지 않는다.
+
+시험의 **ERC 0건**과 **423개 넷**을 확인했다. 기존 418개 넷 가운데 GND, VIN_PROTECTED, INPUT_OK의 관련 핀만 교체하고 감지용 넷 5개를 추가했다. C151·C167의 주문 품번과 C166 DNP를 시험 BOM에 반영했다. 배선 완료 A3는 기존 TMP302 과열 회로를 사용한다. [시험 Sheet 15–16 벡터 PDF](../review/a3-direct-monitor/A3-NTC-thermal-sheets.pdf) · [시험 KiCad·BOM·ERC·넷리스트·국부 DRC ZIP](../review/a3-direct-monitor/A3-NTC-thermal-trial.zip) · [계산 및 검증 JSON](data/a3-ntc-thermal-trial.json)
+
 ## LM57 열 차단 및 입력 지연 시험 회로
 
 `LM57BISDX-10/NOPB`를 사용한 시험 회로는 U42의 open-drain 과열 출력을 같은 `INPUT_OK`에 연결한다. TI 표 4에 따라 SENSE1 226 kΩ, SENSE2 499 kΩ이면 **60.27°C**에 차단하며 LM57B의 ±1.5°C 오차와 9.6–10.6°C 히스테리시스를 적용한 복귀 범위는 **48.17–52.17°C**다. LM57은 2.4–5.5 V에서 동작하며 기존 입력 감시의 상승 문턱 하한보다 낮다. TRIP_TEST는 GND에 두고 NC 두 개는 각각 표시했다. 91 kΩ 풀업의 최대 전류는 3.6 V에서도 약 40 µA로, LM57의 0.2 V 최대 저출력 규격 조건인 600 µA 이하다. [TI LM57 핀·전기 규격](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=4) · [온도 설정 표](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=20)

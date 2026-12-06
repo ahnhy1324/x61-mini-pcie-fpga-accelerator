@@ -1,0 +1,97 @@
+{
+  "status": "SCHEMATIC_TRIAL_WITH_LOCAL_SENSOR_PLACEMENT_CHECK",
+  "parent_pcb_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe",
+  "candidate_netlist_sha256": "e5b40a8d1f5d507aa37cb9c1a51af2231846b552577173d00d5c20c9d7be2ef4",
+  "erc_violations": 0,
+  "net_count_parent": 418,
+  "net_count_candidate": 423,
+  "added_pins_by_net": {
+    "GND": "TH1.2 R170.2 R172.2 U44.4 U44.9 U45.3 C167.2 C168.2",
+    "VIN_PROTECTED": "R167.1 R169.1 R171.1 U44.8 U45.5 C167.1",
+    "INPUT_OK": "U45.4",
+    "THERM_NTC": "TH1.1 U44.3 U44.6 C168.1 R167.2 R168.2",
+    "THERM_COOL": "U44.1 R168.1 U45.1",
+    "THERM_SENSOR_PRESENT": "U44.7 U45.2",
+    "THERM_HOT_REF": "U44.2 R169.2 R170.1",
+    "THERM_OPEN_REF": "U44.5 R171.2 R172.1"
+  },
+  "removed_component": "U42",
+  "selected_mpns": {
+    "TH1": "NCU15WF104F6SRC",
+    "U44": "TLV7012DSGR",
+    "U45": "SN74LVC1G09BDCKRQ1",
+    "R116": "RT0402BRD0739KL",
+    "R167": "RT0402BRD07180KL",
+    "R168": "RC0402FR-07620KL",
+    "R169": "RT0402BRD0763K4L",
+    "R170": "RT0402BRD0710KL",
+    "R171": "RT0402BRD075K6L",
+    "R172": "RT0402BRD07100KL",
+    "C167": "GRM155R71A104KA01D",
+    "C168": "GRM1555C1H102FA01D",
+    "C147": "GRM1555C1H222GA01D",
+    "C151": "GRM155R71A104KA01D"
+  },
+  "local_placement": {
+    "board_sha256": "47e431a01c5e271c4335b45f5171d70da57654b891c622f0f99b87887f672a88",
+    "TH1_center_mm": [
+      114.75,
+      100.5
+    ],
+    "prior_U42_center_mm": [
+      115,
+      100
+    ],
+    "displacement_mm": 0.5590169944,
+    "drc_counts": {
+      "violations": 0,
+      "unconnected_items": 0
+    },
+    "scope": "TH1 single-pad sense node is an intentionally unconnected endpoint in this mechanical PCB specimen."
+  },
+  "thermal": {
+    "vin_range_V": [
+      2.667,
+      3.6
+    ],
+    "heating_trip_model_C": [
+      57.30418836496716,
+      62.963422614728984
+    ],
+    "cooling_rearm_model_C": [
+      50.035475685391305,
+      55.49277653708123
+    ],
+    "hysteresis_model_C": [
+      5.5346751510595595,
+      9.321496542957334
+    ],
+    "sense_leakage_allocation_uA": 0.09999999999999999,
+    "open_sensor_margin_min_mV": 31.076705242295333,
+    "healthy_sensor_at_0C_margin_min_mV": 538.6972282284754,
+    "short_sensor_margin_min_mV": 345.6601385572704,
+    "open_step_settling_model_ms": 0.6769710694835507,
+    "sensor_current_upper_uA": 26.07411125238086,
+    "sensor_power_upper_uW": 23.736700127142772
+  },
+  "logic": {
+    "pullup_ohm": 39000,
+    "pullup_tolerance_allocation": 0.0035,
+    "load_leakage_budget_uA": 17.4,
+    "input_ok_high_floor_at_2p667_V": 1.9860248999999999,
+    "input_ok_low_sink_at_3p6_uA": 95.03190397159288,
+    "u45_vol_limit_at_100uA_V": 0.15,
+    "u22_threshold_interpolated_engineering_max_V": 1.714172
+  },
+  "startup_ms": {
+    "ct2_min_max": [
+      6.95728,
+      12.425957617021279
+    ],
+    "parent_external_subtotal_max": 90.78789453061225,
+    "trial_external_subtotal_max": 33.17663648805906,
+    "gain": 57.61125804255319,
+    "tlv7012_typical_por_only": 0.02
+  },
+  "limits": "Electrical engineering allocations require vendor temperature data and actual cold/hot/brownout measurements. PCB position trial only. Does not include FPGA loading or link setup."
+}
