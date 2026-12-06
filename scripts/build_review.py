@@ -135,7 +135,9 @@ for key,fb in fabrication['boards'].items():
                       'note':'공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오.'})
             for name,label in [('baseplate','베이스 가공 도면'),('bracket','브래킷 가공 도면'),('ffc-route','50 mm FFC 경로')]:
                 p['views'].append({'label':label,'path':f'3d/bench-mechanics/{name}-drawing.svg','note':'기구 문서의 치수·공차·조립 순서와 함께 검토하십시오.'})
-            p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},{'label':'전체 기구 설계','path':'../docs/bench-mechanical-design.md'}]
+            p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},
+                                 {'label':'JC1 접지 기준면 수정 전후','path':'assets/artwork/bench-launch-comparison.png'},
+                                 {'label':'전체 기구 설계','path':'../docs/bench-mechanical-design.md'}]
     else:
         p['reportLinks'] += [{'label':'USB-C 회로·조립','path':'../docs/usb-c-hardware-design.md'},{'label':'정밀 전원 감시','path':'../docs/card-power-design.md'},{'label':'전원 커패시터 품번·유효 용량','path':'../docs/card-capacitor-selection.md'},{'label':'새 IC 모델 제공처','path':'../docs/card-model-sources.md'}]
         p['reportLinks'] += [

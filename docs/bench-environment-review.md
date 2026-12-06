@@ -1,12 +1,12 @@
 # B1 벤치 EMI·열·사용 환경 검토
 
-2026-09-05. 검사 대상은 `hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb`, SHA256 **`c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`**다. 부품53개·track2019개·via107개·4층을 유지했다. 이번 읽기 전용 검사에서 KiCad의 모든 심각도 DRC·미연결·회로도 대조 결과는 각각0건이다. C1–C5 품번·정격·높이 메타데이터 반영 후 읽기 전용으로 다시 검사했다. 구리·zone fill·배치·stackup은 그대로다. [메타데이터 변경 증명](bench-capacitor-metadata-change.json)에 비메타데이터 CAD token 동일성을 기록했다.
+현행 B1은 JC1의 접지 핀 세 개를 내부 GND 포어에 직접 연결한 판본이다. 부품 53개, 트랙 2019개, 비아 107개, 4층이다. KiCad DRC·미연결·회로도 대조는 각각 0건이다. [현행 PCB 해시와 접지 수정 대조](data/b1-launch-review.json)
 
-[기하·계산 JSON](bench-environment-review.json)과 [재실행 코드](../scripts/audit_bench_environment.py)를 제공한다. 고속선과 커넥터 GND는 실제 구리에서 독립 측정했다. DC 전압 강하는 [배선 보고서](../hardware/pcie_interface_bench/routing-report.json)의 저항·GND mesh 계산을 명시적으로 재사용했다. 보고서의 `metadata_revision`은 이전 PCB에서 계산한 수치를 비메타데이터 token 동일성으로 현 SHA에 승계했음을 기록한다. 길이·저항 mesh 수치를 새로 계산한 것으로 표시하지 않았다. 열 분포·전자장·EMC 적합성 또는 실제 호스트 동작을 시뮬레이션하거나 측정한 결과는 아니다.
+현행 PCB에서 고속선과 커넥터 접지를 독립적으로 측정했다. 이 환경 보고서의 DC 전압강하는 같은 PCB로 다시 계산한 배선 보고서의 저항과 GND mesh를 사용한다. 실제 열·EMC와 호스트 동작은 조립 후 시험한다. [기하·계산 JSON](bench-environment-review.json) · [DC 모델](../hardware/pcie_interface_bench/routing-report.json) · [재실행 코드](../scripts/audit_bench_environment.py)
 
 ## 고속 채널과 GND 기준면
 
-실제 In1.Cu와 In2.Cu GND fill은 각각 연결 영역1개, 면적15,252.139291mm²다. 내부에는 전원 분할이나 신호 배선이 없다. 외층→인접 GND 유전체는 PCB stackup에서 각각0.0994mm로 읽었다. F.Cu는 In1.Cu, B.Cu는 In2.Cu를 기준으로 검사한다. [B1 적층·임피던스 계산](bench-routing.md)과 최종 제조사 coupon 승인은 별도로 유지한다.
+In1.Cu와 In2.Cu의 GND 포어는 각각 연결 영역 1개, 면적 15,260.25549 mm²다. 외층에서 인접 GND까지 유전체는 각각 0.0994 mm다. F.Cu는 In1.Cu, B.Cu는 In2.Cu를 기준으로 검사한다. [B1 적층·임피던스 계산](bench-routing.md)
 
 | 채널 | 극성당 명목 PCB 경로 mm | 극성당 via | PCB 목표 |
 | --- | ---: | ---: | --- |
@@ -20,15 +20,15 @@
 
 이 길이는 FFC·소켓 내부·DUT 배선을 포함하지 않는다. 모든 P/N은 같은 via 개수이며, 기존 독립 graph 검사에서 분기 없는 두 끝점으로 확인됐다. 약간의 길이 보정으로 생긴 결합되지 않은 구간까지 실제 채널 검증에 포함한다.
 
-원래 기준면 공극을 전부 JSON에 남기고, signal via 반경0.8mm와 같은 net 커넥터 pad 반경1.6mm를 접속부 비교 영역으로 별도 처리했다. 그 밖에서 남는 세 구간은 아래와 같다. 모두 **CEM PTH 접점열의 antipad 구간**이며 기존 B1 보고와 일치한다.
+신호 비아 반경 0.8 mm와 같은 넷 커넥터 패드 반경 1.6 mm를 접속부 비교 영역으로 사용했다. 접지 핀 B16·A18·A12의 thermal relief를 직접 접속으로 변경한 뒤, 비교 영역 밖에서 발견됐던 CEM 기준면 공백 세 곳이 사라졌다.
 
-| 신호 / 구리층 | 인접 plane 없는 중심선 mm | 실제 PCB 좌표 mm |
+| 신호 / 구리층 | 기준면 공백 전 → 후 | 인접 JC1 접지 |
 | --- | ---: | --- |
-| C_HOST_TX_N / B.Cu | 1.046448 | x179.000000, y133.103552–134.150000 |
-| C_HOST_RX_N / F.Cu | 1.046447 | x177.000000, y139.850000–140.896447 |
-| C_CLK_P / B.Cu | 1.046444 | x181.000000, y139.850000–140.896444 |
+| C_HOST_TX_N / B.Cu | 1.046448 → 0 mm | B16 |
+| C_HOST_RX_N / F.Cu | 1.046447 → 0 mm | A18 |
+| C_CLK_P / B.Cu | 1.046444 → 0 mm | A12 |
 
-나머지 배선된 고속 net은 명시한 접속부 밖에서 중심선 공극0mm다. 추가로 구리 폭 양옆에 유전체 두께의3배를 더한 창의 공극을 GeoJSON으로 기록했다. 이3h 창·공극 길이는 비교용 기하이며 합격 비율이나 허용 방사량이 아니다. 세 구간을 삭제하거나 전역 GND plane을 분할해서 결과를 좋게 만들지 않았다. 해당 PTH barrel·미사용 stub·소켓 접속부와 FFC를 포함한 채널 모델 또는 실물 eye/jitter 검토가 남는다. [PCI-SIG 배치 지침](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf).
+전체 고속 신호의 중심선 공백은 명시한 접속부 밖에서 0 mm다. 제외 전 공백과 구리 양옆 3h의 형상은 JSON에 있다. PTH 배럴·stub·커넥터와 FFC를 포함한 실물 eye/jitter 확인이 남는다. 조립 시 직접 접속한 세 핀은 납땜 젖음과 홀 충전을 확인한다. [수정 전후](../review/assets/artwork/bench-launch-comparison.png) · [PCI-SIG 배치 지침](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf)
 
 ## FFC와 커넥터 귀환
 
@@ -57,25 +57,25 @@ Pi FFC의5V net은 JH1.1/.2/R2.1 또는 JH2.1/.2/R4.1에만 연결됨을 실제 
 
 | Rail / shunt | 전류 프로파일 A | shunt 명목 전압 mV | shunt 최대 배정 발열 mW,60°C | PCB 왕복 강하 mV |
 | --- | ---: | ---: | ---: | ---: |
-| Mini3.3V / R7 | 1.000 | 10.00 | 10.1303 | 88.9450 |
-| Mini1.5V / R8 | 0.375 | 3.75 | 1.4246 | 40.2989 |
-| CEM3.3V / R9 | 1.000 | 10.00 | 10.1303 | 95.9677 |
-| CEM12V / R10 | 0.500 | 5.00 | 2.5326 | 29.3494 |
-| CEM3.3Vaux / R11 | 0.075 | 0.75 | 0.0570 | 12.7859 |
+| Mini3.3V / R7 | 1.000 | 10.00 | 10.1303 | 88.4784 |
+| Mini1.5V / R8 | 0.375 | 3.75 | 1.4246 | 39.8680 |
+| CEM3.3V / R9 | 1.000 | 10.00 | 10.1303 | 93.3902 |
+| CEM12V / R10 | 0.500 | 5.00 | 2.5326 | 29.2151 |
+| CEM3.3Vaux / R11 | 0.075 | 0.75 | 0.0570 | 12.7124 |
 
 WSLP1206R0100FEA는10mΩ·1%·1W(P70°C)이며 이 값 범위의 component TCR은±75ppm/K다. `Rmax=0.01×1.01×(1+75ppm×40K)=0.0101303Ω`, `P=I²R`를 사용했다. 1A의 shunt 발열 배정은 약10mW로1W 명목보다 작지만, 이를 보드의 온도 상승 계산이나 전체 커넥터 전류 정격으로 바꾸지 않는다. 제조사 derating과 실제 단자 온도를 함께 확인한다. [Vishay30122 p1–2](https://www.vishay.com/docs/30122/wslp.pdf).
 
-PCB 강하는60°C 구리, 외층30µm/선폭−5%, via도금20µm, 보수적 최악 소켓 핀 전류 배정과 두 실제 GND plane의 return mesh를 사용한 기존 모델이다. 공통 귀환 전류 Mini1.375A/CEM1.575A를 포함하며 소켓 접촉·전원 케이블·순간 과도는 제외한다. 이 강하에 각 rail 전류를 곱한 캐리어 손실 상한 배정 합계는 Mini약0.10406W, CEM약0.11160W다. DUT·Pi의 발열이나 모든 소자 손실을 포함한 총 조립물 전력은 아니다.
+PCB 강하는60°C 구리, 외층30µm/선폭−5%, via도금20µm, 보수적 최악 소켓 핀 전류 배정과 두 실제 GND plane의 return mesh를 사용한 기존 모델이다. 공통 귀환 전류 Mini1.375A/CEM1.575A를 포함하며 소켓 접촉·전원 케이블·순간 과도는 제외한다. 이 강하에 각 rail 전류를 곱한 캐리어 손실 상한 배정 합계는 Mini 약 0.10343 W, CEM 약 0.10895 W다. DUT·Pi의 발열이나 모든 소자 손실을 포함한 총 조립물 전력은 아니다.
 
 | JP에서의 프로젝트 설정 조건 | PCB 강하 적용 후 DUT pad 하한 V | JP 무부하 상한 V |
 | --- | ---: | ---: |
-| Mini3.3V: 3.35V±1% | 3.22756 | 3.38350 |
-| Mini1.5V: 1.50V±1% | 1.44470 | 1.51500 |
-| CEM3.3V: 3.35V±1% | 3.22053 | 3.38350 |
-| CEM12V: 12.00V±1% | 11.85065 | 12.12000 |
-| CEM3.3Vaux: 3.35V±1% | 3.30371 | 3.38350 |
+| Mini3.3V: 3.35V±1% | 3.22802 | 3.38350 |
+| Mini1.5V: 1.50V±1% | 1.44513 | 1.51500 |
+| CEM3.3V: 3.35V±1% | 3.22311 | 3.38350 |
+| CEM12V: 12.00V±1% | 11.85078 | 12.12000 |
+| CEM3.3Vaux: 3.35V±1% | 3.30379 | 3.38350 |
 
-3.3V 설정은 기존 운용 조건을 유지한다. 1.5V·12V에도 ±1%를 프로젝트의 **JP 측 공급 설정 요구**로 적용했으며 모든 DUT의 표준 허용범위라고 주장하지 않는다. Mini1.5V의 규격±5% 하한1.425V와 비교하면 위 계산에서 남는 접촉·과도 예산은 약19.7mV다. 충분하다고 가정하지 말고 실제 JM1 카드 측 부하 전압을 확인한다. 12V와 AUX는 선택한 DUT의 실제 요구·전원 순서·허용 ripple에 대조한다. 물리 x16 소켓의75W 운용을 승인한 것이 아니다. [Mini CEM Rev1.2 §3.4.3 / Table3-9](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf).
+3.3V 설정은 기존 운용 조건을 유지한다. 1.5V·12V에도 ±1%를 프로젝트의 **JP 측 공급 설정 요구**로 적용했으며 모든 DUT의 표준 허용범위라고 주장하지 않는다. Mini1.5V의 규격±5% 하한1.425V와 비교하면 위 계산에서 남는 접촉·과도 예산은 약 20.1 mV다. 충분하다고 가정하지 말고 실제 JM1 카드 측 부하 전압을 확인한다. 12V와 AUX는 선택한 DUT의 실제 요구·전원 순서·허용 ripple에 대조한다. 물리 x16 소켓의75W 운용을 승인한 것이 아니다. [Mini CEM Rev1.2 §3.4.3 / Table3-9](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf).
 
 ## 측정 잡음과 과도 조건
 
@@ -110,7 +110,7 @@ B1에는 전용 TVS가 없으며 D1/D2는 전압 존재 LED다. Pi/DUT에 내장
 
 ## 변경 판단과 재실행
 
-이번 실제 기하 검사에서 새 미연결 GND나 필수 구리 수정 사유는 발견되지 않았다. **CEM 위 세 좌표의 PTH 접속부**, 최대2.127mm의 signal transition 귀환 거리, JU1 노출 조건은 실제 채널·ESD 검증 대상으로 남는다. 사람의 반복 접속까지 내성이 필요하면 connector guard/기구 보호와 각 인터페이스의 저용량 보호소자 설계를 별도 확정하고 임피던스·패드·귀환을 재검토한다. 승인되지 않은 시험 레벨을 목표로 현재 고속선을 변경하지 않는다.
+현재 접지 접점 100개의 연결을 확인했다. CEM 접속부의 PTH 배럴, 최대 2.127 mm의 신호 비아–귀환 비아 간격, JU1 노출 조건은 실제 채널과 ESD 시험에서 확인한다.
 
 ```powershell
 & 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/audit_bench_environment.py

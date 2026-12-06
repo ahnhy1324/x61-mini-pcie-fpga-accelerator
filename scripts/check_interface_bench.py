@@ -133,8 +133,7 @@ for name in ['M_HOST_TX','M_HOST_RX','M_CLK','C_HOST_TX','C_HOST_RX','C_CLK','M_
             line=LineString([xy(t.GetStart()),xy(t.GetEnd())]);layer=pcb.In1_Cu if t.GetLayer()==pcb.F_Cu else pcb.In2_Cu
             gap=line.difference(excluded).difference(planes[layer])
             if gap.length>.0001:missing.append({'length_mm':gap.length,'geometry':gap.wkt})
-        assert not missing or name.startswith('C_'),(n,'main channel reference gap')
-        assert sum(v['length_mm'] for v in missing)<1.1,(n,'unreviewed reference gap')
+        assert not missing,(n,'reference gap outside the documented launch regions')
         report['nets'].append({'name':n,'length_mm':sum(mm(t.GetLength()) for t in ls),'via_count':len(vs),'maximum_return_via_distance_mm':max(near,default=0),'connector_launch_reference_gap':missing,'copper_graph':'single unbranched path with exactly two ends'})
     report['skew_mm']=abs(report['nets'][0]['length_mm']-report['nets'][1]['length_mm'])
     assert report['skew_mm']<=.127

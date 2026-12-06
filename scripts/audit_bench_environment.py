@@ -6,6 +6,7 @@ a new field/thermal solver. High-speed reference and connector returns are read
 independently from actual saved copper.
 """
 from pathlib import Path
+from datetime import date
 import argparse
 import hashlib
 import json
@@ -128,7 +129,7 @@ def audit(path,report_path):
     drc_path=ROOT/'build/bench-environment/drc.json';drc_path.parent.mkdir(parents=True,exist_ok=True)
     result=subprocess.run(['C:/Program Files/KiCad/9.0/bin/kicad-cli.exe','pcb','drc','--format','json','--severity-all','--all-track-errors','--schematic-parity','-o',str(drc_path),str(path)],capture_output=True,text=True,check=True)
     drc=json.loads(drc_path.read_text());native={k:len(drc[k]) for k in ('violations','unconnected_items','schematic_parity')};assert not any(native.values()),native
-    data={'schema_version':1,'date':'2026-09-05','status':'READ_ONLY_GEOMETRY_AND_DC_ENVELOPE_NOT_EMC_OR_THERMAL_QUALIFICATION',
+    data={'schema_version':1,'date':date.today().isoformat(),'status':'READ_ONLY_GEOMETRY_AND_DC_ENVELOPE_NOT_EMC_OR_THERMAL_QUALIFICATION',
           'pcb':str(path.resolve()),'source_sha256':digest,'read_only':True,'saved_fill_not_refilled':True,
           'counts':{'parts':len(fps),'tracks':len(m.tracks),'vias':len(m.vias),'layers':b.GetCopperLayerCount()},
           'sources':SOURCES,'reused_routing_report':{'path':str(report_path.relative_to(ROOT)),'file_sha256':hashlib.sha256(report_raw).hexdigest(),'pcb_sha_matches':True,'DC_model_recomputed_here':False},

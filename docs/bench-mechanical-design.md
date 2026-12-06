@@ -41,6 +41,8 @@ STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀�
 
 조립 이미지의 파란 ribbon은 이 중심선을 따른 **배선 공간 모델**이며 선정 케이블의 제조사 CAD가 아니다. 두 경로의 cable 계산은 동일하며, 하나의 케이블과 Pi만 설치한다. JH latch 위쪽과 Pi J20 위에는 손가락·플라스틱 공구가 접근할 수 있는 공간을 남긴다. USB/Ethernet/HDMI 케이블은 남쪽·옆쪽으로 나가며 베이스 외곽으로 최소30mm의 추가 서비스 공간을 확보한다. Pi CPU/냉각기 위쪽은 덮지 않고, 높이30mm까지 FFC가 차지하는 좁은 통로에는 팬 케이블·probe를 걸치지 않는다.
 
+첫 조립에 사용할 케이블 후보는 **Raspberry Pi M.2 HAT+ 표준형 SC1166에 동봉된 PCIe 리본**이다. 제조사 제품 정보에서 동봉을 확인했다. 국내 유통사 표시는 약 **1.7만원**으로 HAT 보드를 포함한다. 입고품에서 전체 길이와 JH 하접점의 0.30 mm 삽입부 호환성을 확인하고, 양쪽 래치 체결 후 두 Pi 위치 모두 케이블에 장력이 걸리지 않는지 확인한다. Pimoroni PCIe Pipe 50 mm는 판매처 도면의 16→18 접점이 B1의 16→16 연결과 달라 구매 대상에서 제외했다. [공식 M.2 HAT+](https://www.raspberrypi.com/products/m2-hat-plus/) · [국내 SC1166 유통](https://kr.element14.com/raspberry-pi/sc1166/raspberry-pi-m-2-hat-board/dp/4263070) · [Hirose JH 규격](https://www.hirose.com/ko/product/p/CL0586-0531-4-55) · [16→18 접점 제품 정보](https://www.pishop.us/product/pcie-flex-cable-for-nvme-base-and-raspberry-pi-5-pcie-pipe-50mm/)
+
 ## DUT 지지와 접근
 
 Full-Mini 지지는 JM1 대비x=±12.1, y=−48.05mm에 있는 H1/H2를 사용한다. 캐리어 상면에서4.35mm 높은 spacer가 Mini Card 하면을 받치고 M2.5 체결부가 카드를 유지한다. 모델의 카드 삽입 위치는 실제 accelerator의 두 홀과 JM1 datum으로 계산했다. 카드의 USB-C 포트는 위쪽으로 향해 슬롯에서 분리한 뒤 케이블을 연결할 수 있다. Mini 규격의 고정홀 간격과 총 길이는 표준에 따른다. [Mini Card 기구 검토](a2-pcb-design.md), [TE 2041262-1 제품 도면](https://www.te.com/en/product-2041262-1.html).

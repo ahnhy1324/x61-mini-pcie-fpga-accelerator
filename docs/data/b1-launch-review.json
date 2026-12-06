@@ -1,0 +1,124 @@
+{
+  "pcb_before_after_sha256": [
+    "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
+    "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be"
+  ],
+  "ground_pins": {
+    "A12": {
+      "center_mm": [
+        182.0,
+        140.25
+      ],
+      "hole_mm": 0.7,
+      "land_mm": 1.4,
+      "thermal_relief_before": true,
+      "thermal_relief_after": false
+    },
+    "A18": {
+      "center_mm": [
+        176.0,
+        140.25
+      ],
+      "hole_mm": 0.7,
+      "land_mm": 1.4,
+      "thermal_relief_before": true,
+      "thermal_relief_after": false
+    },
+    "B16": {
+      "center_mm": [
+        178.0,
+        133.75
+      ],
+      "hole_mm": 0.7,
+      "land_mm": 1.4,
+      "thermal_relief_before": true,
+      "thermal_relief_after": false
+    }
+  },
+  "planes": {
+    "In1.Cu": {
+      "mm2": 8.118836888199557,
+      "within_JC1_box_mm2": 8.118836880558131,
+      "outside_JC1_box_mm2": 7.641428111798687e-09,
+      "net_area_change_mm2": 8.116198920150055
+    },
+    "In2.Cu": {
+      "mm2": 8.118836888199557,
+      "within_JC1_box_mm2": 8.118836880558131,
+      "outside_JC1_box_mm2": 7.641428111798687e-09,
+      "net_area_change_mm2": 8.116198920150055
+    }
+  },
+  "reference_comparison": {
+    "baseline": {
+      "C_HOST_TX_N": {
+        "gap_mm": 1.046447999999998,
+        "gap": "LINESTRING (179 133.103552, 179 134.15)",
+        "coverage": 0.9732863152369274,
+        "islands": 1
+      },
+      "C_HOST_RX_N": {
+        "gap_mm": 1.0464469879540843,
+        "gap": "LINESTRING (177 140.89644698795408, 177 139.85)",
+        "coverage": 0.9656367512019132,
+        "islands": 1
+      },
+      "C_CLK_P": {
+        "gap_mm": 1.0464440000000081,
+        "gap": "LINESTRING (181 140.896444, 181 139.85)",
+        "coverage": 0.9727542341497198,
+        "islands": 1
+      }
+    },
+    "candidate": {
+      "C_HOST_TX_N": {
+        "gap_mm": 0.0,
+        "gap": "LINESTRING EMPTY",
+        "coverage": 0.9822370481017966,
+        "islands": 1
+      },
+      "C_HOST_RX_N": {
+        "gap_mm": 0.0,
+        "gap": "LINESTRING EMPTY",
+        "coverage": 0.9788908477619577,
+        "islands": 1
+      },
+      "C_CLK_P": {
+        "gap_mm": 0.0,
+        "gap": "LINESTRING EMPTY",
+        "coverage": 0.9886670291496907,
+        "islands": 1
+      }
+    }
+  },
+  "previous_to_current_power_model_mV": [
+    {
+      "M_3V3": 88.47864935468908,
+      "M_1V5": 39.868316633383735,
+      "C_3V3": 93.39182608447295,
+      "C_12V": 29.216729665034016,
+      "C_AUX": 12.71399370732729
+    },
+    {
+      "M_3V3": 88.4783651861127,
+      "M_1V5": 39.86803246480737,
+      "C_3V3": 93.39021354436998,
+      "C_12V": 29.215117124931044,
+      "C_AUX": 12.712381167224317
+    }
+  ],
+  "matched_drill_objects": {
+    "REVIEW_ONLY_pcie_interface_bench-NPTH.drl": 10,
+    "REVIEW_ONLY_pcie_interface_bench-PTH.drl": 282
+  },
+  "ipc_d356_records_unchanged": true,
+  "same_net_pin_groups": 132,
+  "cam_geometry_changed_layers": [
+    "In1.Cu",
+    "In2.Cu"
+  ],
+  "same_signal_route_lengths_and_via_counts": true,
+  "comparisons_exclude_same_net_pad_radius_mm": 1.6,
+  "comparisons_exclude_signal_via_radius_mm": 0.8,
+  "reference_note": "Geometric comparison. Thermal process and connector plus FFC channel need physical qualification."
+}

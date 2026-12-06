@@ -15,13 +15,13 @@
   "input_pcbs": {
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "pcb_sha256": "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
-      "step_sha256": "003d4c322119440de9106adc64dce4a715e661ae2bf1741d7270b379ba29e71a"
+      "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
+      "step_sha256": "f8f9d6aea521598a4c0c8860ee4d8dda11a69326e984a6813dff5d03f5ed0254"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
       "pcb_sha256": "b2be2496b0d1fcbdd72e3b9374d98718c6da7137d81b1f6e3fa45038957eb171",
-      "step_sha256": "b61dd8bc8f958fbd12ea59b74e56b03ed6e7571954e5ccf363a7f5cb630767b4"
+      "step_sha256": "17e145d6d35ab514bff9f8201ec1eb7d9024474c0ca380af6b188b07bd0423a8"
     }
   },
   "bench_footprint_locations": {
@@ -436,5 +436,17 @@
   "step_data_sha256_matched_by_current_reexport": {
     "assembly-mini.step": "cc6794db0729885537bedd396ff7ffc81999878f310691e9e81620cd51c64c29",
     "assembly-cem.step": "3f28b376306bee6ac6fa4412085750bcbd00bf8d45737f7c1f27596908cbaa2d"
+  },
+  "assembly_geometry_recheck": {
+    "mini": {
+      "existing_step_data_sha256": "932f37f5fddc7d8553f3b6e892efddb5d2f2d2c85df32d370eb95e010ae59c99",
+      "regenerated_step_data_sha256": "932f37f5fddc7d8553f3b6e892efddb5d2f2d2c85df32d370eb95e010ae59c99",
+      "existing_geometry_preserved": true
+    },
+    "cem": {
+      "existing_step_data_sha256": "4bc1b6e72a634c16aa9772adf6531252ef71a8424e8014de7a8e4fe9a5d4a3ad",
+      "regenerated_step_data_sha256": "4bc1b6e72a634c16aa9772adf6531252ef71a8424e8014de7a8e4fe9a5d4a3ad",
+      "existing_geometry_preserved": true
+    }
   }
 }

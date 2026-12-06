@@ -142,6 +142,11 @@ def build(cli, output):
     for name in ('top', 'bottom'):
         path = REVIEW / f'assets/artwork/bench/REVIEW_ONLY_{name}-comparison.png'
         attachments['Artwork/' + path.name] = path.read_bytes()
+    ground_review = ROOT / 'docs/data/b1-launch-review.json'
+    if read_json(ground_review)['pcb_before_after_sha256'][-1] == source_sha:
+        attachments['Checks/b1-launch-review.json'] = ground_review.read_bytes()
+        attachments['Artwork/bench-launch-comparison.png'] = (
+            REVIEW / 'assets/artwork/bench-launch-comparison.png').read_bytes()
     attachments.update({
         'Checks/routing-report.json': (PROJECT / 'routing-report.json').read_bytes(),
         'Checks/fabrication.json': (json.dumps(fab, indent=2) + '\n').encode('utf-8'),
