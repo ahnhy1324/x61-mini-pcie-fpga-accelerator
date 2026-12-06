@@ -1,5 +1,7 @@
 # A3 가속카드와 B1 시험 벤치의 선폭·기판 두께
 
+In5.Cu `SERDES_1V1`의 상단 최소 인입을 0.125 → 0.220 mm로 넓히고, 하단 통로는 0.180 mm 일정 폭으로 다시 그렸다. 기존 트랙 35개를 트랙 15개와 구리 포어 두 곳으로 교체했다. FB3.2–U1.U6의 계산상 동박 저항은 15.312 → 15.404 mΩ다. [배선 전후와 전압 여유](a3-track-angle-review.md#현행-a3-serdes-11-v-전원)
+
 In3.Cu `VIN_PROTECTED` 상단과 남동쪽의 캡슐형 배선을 정리했다. 남동쪽 두 인출의 최소 트랙 폭은 0.300 → 0.340 mm이며, 열린 곳을 별도 포어로 넓혔다. NT8–U5의 0.70 A 계산상 최대 강하는 30.594 → 31.037 mV다. 이 판본의 입력 하강 여유는 20.271 mV다. [두 구역 수정 전후](../review/a3-direct-monitor/a3-vin-capsules-comparison.png) · [동박·홀 이격과 입력 검증](data/a3-vin-capsule-review.json)
 
 상단 In2 `RAW_2V5`는 비아 사이에 0.270–0.420 mm의 수평·수직·45° 트랙을 배치하고 열린 부분만 구리 포어로 넓혔다. 최소 선폭은 0.180 → 0.270 mm이며, 양쪽 비드에 각각 75 mA를 걸었을 때 L3.2 기준 최대 동박 강하는 85°C 모델에서 8.823 → 9.133 mV다. [수정 전후](../review/a3-direct-monitor/a3-raw-feed-comparison.png) · [폭·이격·모델 데이터](data/a3-raw-feed-review.json)
