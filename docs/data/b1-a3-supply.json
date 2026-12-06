@@ -1,0 +1,424 @@
+{
+  "A3_PCB_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "A3_schematic_connectivity_sha256": "f83e0f2b87e600c82501dbd619c293a4a55250dafcb19da026470c2b1f6f0ac1",
+  "B1_PCB_sha256": "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
+  "B1_routing_report_sha256": "1431c91ae0481b3229d182e0d9e02589c6ce40676dea5a6905989197dbb2cec5",
+  "R7_MPN": "WSLP1206R0100FEA",
+  "JM1_value": "TE_2041262-1",
+  "assumptions": {
+    "JP1_measurement": "JP1.2 to JP1.1 on the carrier PCB, at the terminal block solder lands under load",
+    "JP1_3V3_target_V": 3.35,
+    "JP1_relative_tolerance": 0.01,
+    "B1_temperature_C": 60,
+    "B1_inner_Cu_um": 13,
+    "B1_outer_Cu_um": 30,
+    "B1_via_wall_um": 20,
+    "width_factor": 0.95,
+    "hot_shunt_ohm": 0.010126250000000002,
+    "added_shunt_solder_heat_shift_ohm": 0.00055,
+    "B1_JP1_to_R7_copper_ohm": 0.00399485896009284,
+    "B1_ground_copper_ohm": 0.00914693280932307,
+    "mating_resistance_per_power_contact_ohm": 0.055,
+    "ground_budget_basis": "One equivalent contact for voltage accounting. All grounds are required for operation.",
+    "contact_current_rating_A": 0.5,
+    "B1_LED_upper_current_A": 0.002,
+    "initial_B1_Mini_measured_R7_current_ceiling_A": 0.5,
+    "A3_load_model_power_W": [
+      0.4922752695738498,
+      0.28701584381225353,
+      0.4553290739367698,
+      0.0375
+    ],
+    "A3_GND_ripple_other_reserve_V": 0.04
+  },
+  "all_pins": {
+    "active_power_pins": [
+      "2",
+      "24",
+      "39",
+      "41",
+      "52"
+    ],
+    "JP1_V": 3.3165,
+    "power_contact_resistance_ohm_by_pin": {
+      "2": 0.055,
+      "24": 0.055,
+      "39": 0.055,
+      "41": 0.055,
+      "52": 0.055
+    },
+    "ground_contact_resistance_ohm": 0.055,
+    "positive_route_and_mating_mOhm": 39.68548131410607,
+    "A3_load_A": 0.40632988313063434,
+    "R7_A_including_LED_upper_allowance": 0.40832988313063434,
+    "R7_drop_mV_at_hot_and_solder_heat_budget": 4.3594319147734355,
+    "C134_1_V_with_A3_global_reserve": 3.2293769596711486,
+    "modeled_NT8_1_V": 3.1384106326634624,
+    "NT8_recovery_margin_mV": 329.3654706517329,
+    "peak_Pin_A_at_0p70A_card_allocation": 0.1980102413891287,
+    "pin_fractions": {
+      "2": 0.1253015710537026,
+      "24": 0.1728395306555328,
+      "39": 0.20647196431162293,
+      "41": 0.21251516056610079,
+      "52": 0.28287177341304104
+    }
+  },
+  "all_pins_aged_contact_sensitivity": {
+    "active_power_pins": [
+      "2",
+      "24",
+      "39",
+      "41",
+      "52"
+    ],
+    "JP1_V": 3.3165,
+    "power_contact_resistance_ohm_by_pin": {
+      "2": 0.075,
+      "24": 0.075,
+      "39": 0.075,
+      "41": 0.075,
+      "52": 0.075
+    },
+    "ground_contact_resistance_ohm": 0.075,
+    "positive_route_and_mating_mOhm": 43.89742991978449,
+    "A3_load_A": 0.4076781126696155,
+    "R7_A_including_LED_upper_allowance": 0.4096781126696155,
+    "R7_drop_mV_at_hot_and_solder_heat_budget": 4.373825950388984,
+    "C134_1_V_with_A3_global_reserve": 3.2193504887984714,
+    "modeled_NT8_1_V": 3.1280823316552873,
+    "NT8_recovery_margin_mV": 319.0371696435577,
+    "peak_Pin_A_at_0p70A_card_allocation": 0.18526181939999123,
+    "pin_fractions": {
+      "2": 0.13978748325919466,
+      "24": 0.17901308385573073,
+      "39": 0.20592881410611638,
+      "41": 0.21061087677897078,
+      "52": 0.2646597419999875
+    }
+  },
+  "one_open_power_pin": [
+    {
+      "active_power_pins": [
+        "2",
+        "24",
+        "39",
+        "41"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "2": 0.055,
+        "24": 0.055,
+        "39": 0.055,
+        "41": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 46.30991301331263,
+      "A3_load_A": 0.40669694443383453,
+      "R7_A_including_LED_upper_allowance": 0.40869694443383453,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.363350753011727,
+      "C134_1_V_with_A3_global_reserve": 3.22664040921543,
+      "modeled_NT8_1_V": 3.1355919076502548,
+      "NT8_recovery_margin_mV": 326.5467456385252,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.20743934889339025,
+      "pin_fractions": {
+        "2": 0.1747268708834029,
+        "24": 0.24101621474046644,
+        "39": 0.28791498738557314,
+        "41": 0.2963419269905575
+      }
+    },
+    {
+      "active_power_pins": [
+        "2",
+        "24",
+        "39",
+        "52"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "2": 0.055,
+        "24": 0.055,
+        "39": 0.055,
+        "52": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 43.13323437655751,
+      "A3_load_A": 0.40652075440417257,
+      "R7_A_including_LED_upper_allowance": 0.40852075440417257,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.361469704207548,
+      "C134_1_V_with_A3_global_reserve": 3.227953321115988,
+      "modeled_NT8_1_V": 3.136944263473455,
+      "NT8_recovery_margin_mV": 327.89910146172525,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.23866093644755904,
+      "pin_fractions": {
+        "2": 0.16365158444893865,
+        "24": 0.22573909336751857,
+        "39": 0.2696651272584585,
+        "52": 0.3409441949250844
+      }
+    },
+    {
+      "active_power_pins": [
+        "2",
+        "24",
+        "41",
+        "52"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "2": 0.055,
+        "24": 0.055,
+        "41": 0.055,
+        "52": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 42.933563005143995,
+      "A3_load_A": 0.40650969035825196,
+      "R7_A_including_LED_upper_allowance": 0.40850969035825196,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.361351581687288,
+      "C134_1_V_with_A3_global_reserve": 3.228035806071758,
+      "modeled_NT8_1_V": 3.1370292253535688,
+      "NT8_recovery_margin_mV": 327.9840633418392,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.23630671331028544,
+      "pin_fractions": {
+        "2": 0.16333101499479596,
+        "24": 0.2252969035886462,
+        "41": 0.27379106240186435,
+        "52": 0.3375810190146935
+      }
+    },
+    {
+      "active_power_pins": [
+        "2",
+        "39",
+        "41",
+        "52"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "2": 0.055,
+        "39": 0.055,
+        "41": 0.055,
+        "52": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 41.99975318896188,
+      "A3_load_A": 0.40645796313982546,
+      "R7_A_including_LED_upper_allowance": 0.40845796313982546,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.360799328971562,
+      "C134_1_V_with_A3_global_reserve": 3.2284215056570886,
+      "modeled_NT8_1_V": 3.137426505187904,
+      "NT8_recovery_margin_mV": 328.3813431761745,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.22529663880883666,
+      "pin_fractions": {
+        "2": 0.17085217072411113,
+        "39": 0.2511209896084017,
+        "41": 0.2561744985120062,
+        "52": 0.32185234115548095
+      }
+    },
+    {
+      "active_power_pins": [
+        "24",
+        "39",
+        "41",
+        "52"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "24": 0.055,
+        "39": 0.055,
+        "41": 0.055,
+        "52": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 41.21073131941833,
+      "A3_load_A": 0.4064142772858621,
+      "R7_A_including_LED_upper_allowance": 0.4084142772858621,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.360332927873186,
+      "C134_1_V_with_A3_global_reserve": 3.22874732445792,
+      "modeled_NT8_1_V": 3.137762104005591,
+      "NT8_recovery_margin_mV": 328.71694199386167,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.2159936850205972,
+      "pin_fractions": {
+        "24": 0.21424972975305553,
+        "39": 0.23589846636222692,
+        "41": 0.24128939671243596,
+        "52": 0.3085624071722817
+      }
+    }
+  ],
+  "only_one_power_pin": [
+    {
+      "active_power_pins": [
+        "2"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "2": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 115.60066650211373,
+      "A3_load_A": 0.4106199235340738,
+      "R7_A_including_LED_upper_allowance": 0.4126199235340738,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.405233458630656,
+      "C134_1_V_with_A3_global_reserve": 3.1977089533904057,
+      "modeled_NT8_1_V": 3.1057822087849147,
+      "NT8_recovery_margin_mV": 296.73704677318517,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.7,
+      "pin_fractions": {
+        "2": 1.0
+      }
+    },
+    {
+      "active_power_pins": [
+        "24"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "24": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 94.04565509382282,
+      "A3_load_A": 0.40938289438841646,
+      "R7_A_including_LED_upper_allowance": 0.41138289438841646,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.392026626214332,
+      "C134_1_V_with_A3_global_reserve": 3.2067700556830037,
+      "modeled_NT8_1_V": 3.115120246572848,
+      "NT8_recovery_margin_mV": 306.0750845611185,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.6999999999999998,
+      "pin_fractions": {
+        "24": 0.9999999999999999
+      }
+    },
+    {
+      "active_power_pins": [
+        "39"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "39": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 88.13949937026744,
+      "A3_load_A": 0.40904661041196677,
+      "R7_A_including_LED_upper_allowance": 0.4110466104119668,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.388436374410761,
+      "C134_1_V_with_A3_global_reserve": 3.2092430870898,
+      "modeled_NT8_1_V": 3.117668562360621,
+      "NT8_recovery_margin_mV": 308.6234003488913,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.7,
+      "pin_fractions": {
+        "39": 1.0
+      }
+    },
+    {
+      "active_power_pins": [
+        "41"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "41": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 87.43949487903939,
+      "A3_load_A": 0.40900682890106643,
+      "R7_A_including_LED_upper_allowance": 0.41100682890106643,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.388011657055011,
+      "C134_1_V_with_A3_global_reserve": 3.209535918077031,
+      "modeled_NT8_1_V": 3.117970299292417,
+      "NT8_recovery_margin_mV": 308.92513728068764,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.7,
+      "pin_fractions": {
+        "41": 1.0
+      }
+    },
+    {
+      "active_power_pins": [
+        "52"
+      ],
+      "JP1_V": 3.3165,
+      "power_contact_resistance_ohm_by_pin": {
+        "52": 0.055
+      },
+      "ground_contact_resistance_ohm": 0.055,
+      "positive_route_and_mating_mOhm": 82.26130259052383,
+      "A3_load_A": 0.40871304361392763,
+      "R7_A_including_LED_upper_allowance": 0.41071304361392763,
+      "R7_drop_mV_at_hot_and_solder_heat_budget": 4.384875131883195,
+      "C134_1_V_with_A3_global_reserve": 3.2117002894375144,
+      "modeled_NT8_1_V": 3.120200440791977,
+      "NT8_recovery_margin_mV": 311.1552787802472,
+      "peak_Pin_A_at_0p70A_card_allocation": 0.7,
+      "pin_fractions": {
+        "52": 1.0
+      }
+    }
+  ],
+  "unequal_contact_worst": {
+    "active_power_pins": [
+      "2",
+      "24",
+      "39",
+      "41"
+    ],
+    "JP1_V": 3.3165,
+    "power_contact_resistance_ohm_by_pin": {
+      "2": 0.075,
+      "24": 0.075,
+      "39": 0.075,
+      "41": 0.0
+    },
+    "ground_contact_resistance_ohm": 0.075,
+    "positive_route_and_mating_mOhm": 32.09861468772311,
+    "A3_load_A": 0.40701881349078484,
+    "R7_A_including_LED_upper_allowance": 0.40901881349078484,
+    "R7_drop_mV_at_hot_and_solder_heat_budget": 4.3667871075309925,
+    "C134_1_V_with_A3_global_reserve": 3.224244974215885,
+    "modeled_NT8_1_V": 3.1331244153496223,
+    "NT8_recovery_margin_mV": 324.07925333789274,
+    "peak_Pin_A_at_0p70A_card_allocation": 0.6308577627046884,
+    "pin_fractions": {
+      "2": 0.026313480227872586,
+      "24": 0.033697274839942906,
+      "39": 0.03876386963977238,
+      "41": 0.9012253752924121
+    }
+  },
+  "unequal_contact_cases_evaluated": 25,
+  "JP1_3p003V_DC_stress": {
+    "active_power_pins": [
+      "2",
+      "24",
+      "39",
+      "41",
+      "52"
+    ],
+    "JP1_V": 3.003,
+    "power_contact_resistance_ohm_by_pin": {
+      "2": 0.055,
+      "24": 0.055,
+      "39": 0.055,
+      "41": 0.055,
+      "52": 0.055
+    },
+    "ground_contact_resistance_ohm": 0.055,
+    "positive_route_and_mating_mOhm": 39.68548131410607,
+    "A3_load_A": 0.45431816519628576,
+    "R7_A_including_LED_upper_allowance": 0.45631816519628576,
+    "R7_drop_mV_at_hot_and_solder_heat_budget": 4.871766811176847,
+    "C134_1_V_with_A3_global_reserve": 2.9103318625009456,
+    "modeled_NT8_1_V": 2.8086223417814913,
+    "NT8_recovery_margin_mV": -0.4228202302382533,
+    "peak_Pin_A_at_0p70A_card_allocation": 0.1980102413891287,
+    "pin_fractions": {
+      "2": 0.1253015710537026,
+      "24": 0.1728395306555328,
+      "39": 0.20647196431162293,
+      "41": 0.21251516056610079,
+      "52": 0.28287177341304104
+    }
+  },
+  "scope": "Static only. A3 and B1 copper networks idealize pad spreading. The large return budget uses one ground contact and the B1 worst modeled return copper path. Cable/PSU dynamics, contact wear and unequal contact resistance beyond the modeled cases require measurement."
+}

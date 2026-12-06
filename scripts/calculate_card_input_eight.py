@@ -27,15 +27,15 @@ def intent(board):
   'pads':{q.m_Uuid.AsString():(q.GetNetname(),q.GetNumber(),tuple(q.GetPosition()),tuple(q.GetSize()),tuple(q.GetDrillSize()),q.GetShape(),q.GetOrientationDegrees()) for q in board.GetPads()},
   'zones':{q.m_Uuid.AsString():(q.GetNetname(),tuple(q.GetLayerSet().Seq()),q.GetIsRuleArea()) for q in board.Zones()}}
 
-def loaded(matrix,powers,threshold,required_aux):
- voltage=np.full(4,2.963)
+def loaded(matrix,powers,threshold,required_aux,*,available_V=2.963):
+ voltage=np.full(4,available_V)
  for it in range(200):
-  current=powers/voltage;new=2.963-matrix@current
+  current=powers/voltage;new=available_V-matrix@current
   assert min(new)>2,'Input constant-power branch collapses'
   if max(abs(new-voltage))<1e-12:voltage=new;break
   voltage=new
  else:raise AssertionError('Input did not converge')
- current=powers/voltage;res=float(max(abs(voltage-(2.963-matrix@current))));assert res<1e-10
+ current=powers/voltage;res=float(max(abs(voltage-(available_V-matrix@current))));assert res<1e-10
  return {'currents_A':current.tolist(),'total_A':float(sum(current)),
   'VIN_V':dict(zip(['.'.join(q) for q in TARGETS],voltage.tolist())),
   'hold_margin_mV':float((voltage[3]-threshold['maximum_fall'])*1000),

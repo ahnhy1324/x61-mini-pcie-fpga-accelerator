@@ -89,6 +89,7 @@ def check_input(source, netlist):
         'board_sha256': digest, 'net_connectivity_sha256': sha256(json.dumps(net_pins).encode()).hexdigest(),
         'fitted_input_parts': fitted, 'supply_corners': CONDITIONS,
         'regulator_voltage_corners': regulators, 'uv_thresholds_V': threshold, 'transfer_ports': PORTS,
+        'constant_power_load_W': powers.tolist(),
         'VIN_positive_copper_transfer_mOhm': vin['transfer_mOhm'],
         'SELECTED_3V3_copper_mOhm': selected_copper, 'cases': cases,
         'maximum_0p70A_pickup_to_U5_drop_mV': mismatch * 1000,

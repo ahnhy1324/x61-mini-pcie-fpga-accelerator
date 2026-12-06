@@ -20,13 +20,15 @@
 
 | 관측할 신호 | 최종 A3 측정점 |
 | --- | --- |
-| 슬롯 입력, 선택 전원, 보호 입력 | B1 TP9 또는 호스트 인터포저에서 슬롯 3.3 V. A3 TP33 `SELECTED_3V3`, TP7 `VIN_PROTECTED`, TP34 전원 선택 상태. |
+| 슬롯 입력, 선택 전원, 보호 입력 | B1 `JP1.2–JP1.1` 납땜 랜드에서 보드 입력, `TP9`에서 션트 후단, A3 하면 `C134.1–C134.2`에서 카드 슬롯 입력을 측정한다. A3 TP33 `SELECTED_3V3`, TP7 `VIN_PROTECTED`, TP34 전원 선택 상태. A3 기준 GND는 TP11이다. |
 | 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. 과열 진단은 U42.5의 VS·국부 온도와 입력 전압을 함께 본다. |
 | 레귤레이터 출력과 감시 상태 | TP9 IO, TP8 CORE, TP10 RAW AUX. TP36 IO_OK, TP37 CORE_GROUP_OK, TP38 AUX_GROUP_OK, TP5 ALL_RAILS_OK. |
 | FPGA 인접 부하 레일 | CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
 | 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. PERST#는 B1 TP2 또는 X61 인터포저에서, FPGA 쪽 1.8 V PERST는 R4.2에서 관측한다. |
 
-첫 전원은 B1의 3.3 V 전류 제한 전원으로 공급한다. 무부하 전류·시동 시 TP7·TP35·TP1을 캡처하고, 승인된 입력 할당 0.70 A 안에서 부하를 올린다. 정적 모델이 예측한 약 0.448 A는 부하 시 기준값이다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [입력 전원 및 돌입 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TPS2553 §8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=14)
+C134는 A3 하면 0402다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
+
+B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 포함해 **R7 전류 0.50 A 이하**에서 시작한다. 먼저 무부하 전압을 기록하고 카드 기동 시 JP1, R7 양단, TP7·TP35·TP1을 캡처한다. JP1 설정 하한에서 정적 모델은 A3 **0.406 A**, R7 **약 4.36 mV**를 예측한다. A3 0.70 A 설계 할당에는 별도 접점 전류 분배 검증이 필요하다. B1 초기 시험에서 공급 제한으로 기동이 멈추면 전류 제한·JP1 강하·TP7의 상승을 먼저 구분한다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [B1에서의 입력 전압과 접점 전류 계산](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TPS2553 §8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=14)
 
 시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. 1.1 V CORE·SERDES·TX의 권장 범위는 1.045–1.155 V다. RX는 1.1 V를 공급하는 이 설계의 감시 조건도 적용한다. 모델상 TX 상한 여유가 1 mV보다 작으므로, 원거리 테스트포인트만으로 판단하지 않고 FPGA 근처 소자의 짧은 차동 프로브와 계측 불확도를 사용한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [64개 부하 스텝 모델](data/a3-routed-pdn-transient.json)
 

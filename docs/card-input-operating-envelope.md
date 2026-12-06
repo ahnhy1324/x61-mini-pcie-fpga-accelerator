@@ -11,11 +11,27 @@
 
 0.70 A 집중 부하에서 NT8과 U5 사이의 최대 양전원 차이와 5 mV의 국부 오차를 적용하면 U5 dropout에 대한 느린 차단 여유는 **+7.471 mV**다. 보호 입력의 실제 실장 커패시터는 명목 **76.52 µF**다. 정상상태 부하 전류까지 동시에 걸리는 `I=C×dV/dt` 비교에서 TPS2553의 최저 제한 0.786 A에 도달하는 슬루율은 명목 C에서 4.42 V/ms, C를 20% 늘린 경우 3.68 V/ms다. 입력 커패시터는 벅이 활성화되기 전에 충전을 시작하고 TPS2553의 상승 시간 사양은 1 µF 시험 조건이므로, 이 비교로 돌입 파형이나 X61 공급 용량을 확정할 수 없다. `TP7`, `TP33`, 션트 전류, `TP6`을 동시에 캡처한다. TPS2553은 과전류에서 먼저 정전류 제한에 들어가며, `FAULT`의 과전류 지연 때문에 짧은 제한 구간은 플래그에 나타나지 않을 수 있다. [현행 입력 계산기](../scripts/check_routed_card_input.py) · [TI TPS2553 §6.5·§8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [실물 확인 순서](a3-b1-bring-up.md)
 
+## B1에 장착한 A3의 전원 여유
+
+B1에서 `JP1.2–JP1.1`의 PCB 납땜 랜드를 공급 기준으로 삼았다. B1 양전원 동박의 전원 접점 5개, R7, B1 귀환 구리, Mini 소켓 접점, A3 입력 동박과 두 전원 스위치를 계산에 넣었다. B1은 60°C의 공정 최소 동박 조건, A3는 85°C 조건을 적용했다. A3의 별도 귀환·리플 예산 40 mV도 유지했다. 접점은 TE 전기 시험의 초기 55 mΩ과 환경 시험 후 증가 20 mΩ을 산정에 사용했다. 반환 접점 하나에 55/75 mΩ을 배정한 것은 전압 강하 예산이며, 운용 전에는 모든 전원·GND 접점의 연속성을 확인한다. [결합 모델 원자료](data/b1-a3-supply.json) · [TE 108-99102 §3.5](https://datasheet.octopart.com/1759503-1-TE-Connectivity---AMP-datasheet-15006385.pdf#page=3)
+
+| B1 조건 | JP1 | A3 C134 입력 | A3 전류 | NT8 복귀 여유 |
+| --- | ---: | ---: | ---: | ---: |
+| 3.35 V ±1% 하한, 전원 접점 5개, 55 mΩ | 3.3165 V | 3.229 V | 0.406 A | +329 mV |
+| 같은 설정, 접점 5개를 75 mΩ로 가정 | 3.3165 V | 3.219 V | 0.408 A | +319 mV |
+| 같은 설정, 전원 접점 하나 개방, 복귀 여유 최저 | 3.3165 V | 3.227 V | 0.407 A | +327 mV |
+| JP1을 3.003 V로 낮춘 계산 조건 | 3.003 V | 2.910 V | 0.454 A | −0.423 mV |
+
+C134 양단은 카드 측 슬롯 입력이고, A3 TP7은 보호 스위치 이후의 입력이다. B1 TP9는 R7 출력이며 그 뒤에 소켓까지의 동박과 접점이 있다. JP1의 nominal 설정은 **3.35 V**, 허용 범위는 **3.3165–3.3835 V**로 잡아 납땜 랜드에서 무부하와 부하 중 확인한다. **3.003 V는 카드 쪽 저전압 시험의 기준점**이다. B1에서 저전압을 재현할 때는 JP1을 낮추면서 C134 양단의 실제 전압을 기록한다. [Mini Card Rev. 1.2 §3.4.3](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=55)
+
+접점별 전류를 따로 계산했다. 전원 접점 하나가 개방되고 나머지 접점들의 저항이 0–75 mΩ로 크게 다른 계산에서, A3의 0.70 A 입력 할당 중 최대 **0.631 A**가 한 접점에 집중됐다. 이는 JM1의 접점당 **0.50 A**보다 높다. B1 Mini의 초기 시험 한계는 R7을 흐르는 전류 **0.50 A 이하**로 잡는다. 션트는 표준값 10 mΩ이며 60°C, 초기 공차 및 납땜열 시험 편차를 적용한 비교 상한은 **10.676 mΩ**다. 정상 모형의 R7 양단은 약 **4.36 mV**이며 실제 전류 환산에는 조립 후 션트 측정값 또는 별도 전류 프로브를 사용한다. 초기 제한에서 기동이 실패하면 JP1·R7·TP7의 파형을 기록한다. [TE JM1 접점 전류](https://www.te.com/en/product-2041262-1.html) · [Vishay R7 공차와 납땜열 시험](https://www.vishay.com/docs/30122/wslp.pdf) · [초기 시험 절차](a3-b1-bring-up.md)
+
 ```powershell
 $kicad = 'C:/Program Files/KiCad/9.0/bin'
 New-Item -Force -ItemType Directory build | Out-Null
 & "$kicad/kicad-cli.exe" sch export netlist --format kicadxml -o build/a3-routed.xml hardware/x61_accel_a3/x61_accel.kicad_sch
 & "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --output build/a3-routed-input.json
+& "$kicad/python.exe" scripts/check_b1_a3_supply.py --a3-netlist build/a3-routed.xml --output build/b1-a3-supply.json
 ```
 
 ## 기존 입력 모델과 조건

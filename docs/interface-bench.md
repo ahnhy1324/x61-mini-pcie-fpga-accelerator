@@ -69,7 +69,7 @@ B1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2
 
 | rail | 초기 저전력 시험 상한* | 측정 경로 |
 |---|---|---|
-| Mini 3.3V | 1.0A | R7 10mΩ, TP8 입력 / TP9 출력 |
+| Mini 3.3V | 초기 실물 시험 0.50 A, PCB 모델 검토 1.0 A | R7 10mΩ, TP8 입력 / TP9 출력 |
 | Mini 1.5V | 0.375A | R8, TP10 / TP11 |
 | CEM 3.3V | 1.0A | R9, TP12 / TP13 |
 | CEM 12V | 0.5A | R10, TP14 / TP15 |
@@ -78,6 +78,8 @@ B1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2
 *이는 PCB 실측 정격이나 모든 카드의 요구전류가 아니라 **초기 시험에 정한 제한 프로파일**이다. 도체·커넥터·온도·PSU 응답을 해당 범위에 맞춰 검토한다. Mini 규격의 3.3V peak 2.75A와 1.5V peak 0.5A까지 수용하는 범용 최대부하 프로파일을 승인한 것은 아니다. 더 큰 카드에는 별도 전원 설계가 필요하다. R7–R11은 **Vishay WSLP1206R0100FEA, 10mΩ 1% 1W**이며 1A에서 명목 10mW/10mV다. 제조사 권장 land를 사용하며 source 및 상세 계산은 배선 문서에 기록한다.
 
 TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.01Ω`로 구한다. 감도는 **10mV/A**다. **shunt는 전류 제한기나 fuse가 아니다.** B1에서 TP8–17을 각 resistor pad로 별도 Kelvin 배선했다. TP18은 GND다. 3.3V LED는 전압 존재 표시이며 정밀 power-good가 아니다. 고속 데이터/clock 네트는 각 경로 두 커넥터만 연결하며 긴 TP 분기를 추가하지 않았다.
+
+A3 장착 모델의 접점 저항 비대칭 조건에서 한 핀에 0.631 A까지 집중됐다. JM1의 접점당 한계는 0.50 A이므로, Mini 초기 시험은 R7의 총전류를 0.50 A 이하로 제한한다. 1.0 A PCB 동박 검토값으로 소켓의 실물 전류 분배를 판정할 수 없다. [A3 장착 계산과 측정점](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TE 접점 사양](https://www.te.com/en/product-2041262-1.html)
 
 B1은 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전원을 자동 제어하지 않는다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 PERST 유지 회로를 추가해야 한다.
 

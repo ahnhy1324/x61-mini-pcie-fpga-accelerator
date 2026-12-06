@@ -1,9 +1,9 @@
-"""Read-only resistor network of saved 8-layer tracks/pads/shared via barrels.
+"""Read-only resistor network of saved tracks, pads and shared via barrels.
 
 Minimum process copper/width at 85 C. Pad and annulus spreading is idealized;
 Planes, bead DCR, return GND and ripple are separate. Optional contacts are explicit.
 spreading=False removes transverse pad/annulus shortcuts; report missing ports
-as model limitations, never native disconnects. All 8-layer stack values are read.
+as model limitations, never native disconnects. The stack is read from the PCB.
 Collinear duplicate physical copper is counted once, never as parallel copper.
 """
 from pathlib import Path
@@ -29,10 +29,11 @@ def stack(path,b):
   if name.endswith('.Cu'):z[b.GetLayerID(name)]=depth+thick/2
   depth+=thick
   if name=='B.Cu':break
- assert len(z)==8,z
+ assert len(z)==b.GetCopperLayerCount(),z
  return z
 
-def solve(b,net,source,targets,z,loads=None,source_ports=None,contact_ohm=0.,return_model=False,spreading=True):
+def solve(b,net,source,targets,z,loads=None,source_ports=None,contact_ohm=0.,return_model=False,spreading=True,
+          *, rho=RHO, outer_copper_mm=.028, inner_copper_mm=.0249, via_wall_m=.000016, width_factor=.95):
  assert not [q for q in b.Zones() if q.GetNetname()==net and not q.GetIsRuleArea()], 'Use sheet solver for actual filled-plane resistance'
  ts=[t for t in b.GetTracks() if t.GetNetname()==net and t.Type()!=p.PCB_VIA_T]
  vs=[p.Cast_to_PCB_VIA(t) for t in b.GetTracks() if t.GetNetname()==net and t.Type()==p.PCB_VIA_T]
@@ -77,19 +78,19 @@ def solve(b,net,source,targets,z,loads=None,source_ports=None,contact_ohm=0.,ret
  # Split first, then retain only the widest segment's resistance at that key.
  copper={};duplicates=[]
  for i,t in enumerate(ts):
-  l=t.GetLayer();width=p.ToMM(t.GetWidth())*.95;thick=.028 if l in (p.F_Cu,p.B_Cu) else .0249
+  l=t.GetLayer();width=p.ToMM(t.GetWidth())*width_factor;thick=outer_copper_mm if l in (p.F_Cu,p.B_Cu) else inner_copper_mm
   for a,d in zip(sorted(cuts[i]),sorted(cuts[i])[1:]):
    if d-a<1e-7:continue
-   u,v=cut(i,a),cut(i,d);k=tuple(sorted((u,v)));ohm=RHO*(d-a)*.001/(width*.001*thick*.001)
-   row={'a':u,'b':v,'R_ohm':ohm,'kind':'track','uuid':t.m_Uuid.AsString(),'layer':b.GetLayerName(l),'width_mm_drawn':width/.95,'length_mm':d-a}
+   u,v=cut(i,a),cut(i,d);k=tuple(sorted((u,v)));ohm=rho*(d-a)*.001/(width*.001*thick*.001)
+   row={'a':u,'b':v,'R_ohm':ohm,'kind':'track','uuid':t.m_Uuid.AsString(),'layer':b.GetLayerName(l),'width_mm_drawn':p.ToMM(t.GetWidth()),'length_mm':d-a}
    if k in copper:duplicates.append({'key':k,'uuids':[copper[k]['uuid'],row['uuid']]})
    if k not in copper or ohm<copper[k]['R_ohm']:copper[k]=row
  edges.extend(copper.values())
  order=sorted(z,key=z.get)
  for v in vs:
-  drill=p.ToMM(v.GetDrillValue())*.001;wall=.000016;area=math.pi*((drill/2+wall)**2-(drill/2)**2)
+  drill=p.ToMM(v.GetDrillValue())*.001;wall=via_wall_m;area=math.pi*((drill/2+wall)**2-(drill/2)**2)
   for l,n in zip(order,order[1:]):
-   edges.append({'a':key(l,xy(v.GetPosition())),'b':key(n,xy(v.GetPosition())),'R_ohm':RHO*(z[n]-z[l])*.001/area,'kind':'barrel','uuid':v.m_Uuid.AsString(),'xy_mm':xy(v.GetPosition()),'span':[b.GetLayerName(l),b.GetLayerName(n)],'length_mm':z[n]-z[l]})
+   edges.append({'a':key(l,xy(v.GetPosition())),'b':key(n,xy(v.GetPosition())),'R_ohm':rho*(z[n]-z[l])*.001/area,'kind':'barrel','uuid':v.m_Uuid.AsString(),'xy_mm':xy(v.GetPosition()),'span':[b.GetLayerName(l),b.GetLayerName(n)],'length_mm':z[n]-z[l]})
  parent={}
  def root(a):
   parent.setdefault(a,a)
