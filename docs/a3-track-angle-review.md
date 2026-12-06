@@ -1,10 +1,18 @@
 # A3 배선 각도 검토
 
-## 현행 A3 서쪽 VIN_PROTECTED
+## 현행 A3 상단 RAW_2V5
+
+In2.Cu 상단에서 겹치던 `RAW_2V5` 배선 60개를 걷어내고 두 가지가 한 곳에서 합류하도록 다시 그렸다. 수평·수직·45° 트랙 16개를 사용했다. 폭은 기존 0.180–1.000 mm에서 0.270–0.420 mm로 정리하고 열린 곳에 실제 면적 3.225 mm²의 테이퍼형 구리 포어를 연결했다. 수정 구간의 다른 넷 동박과 드릴까지 최소 이격은 0.140 / 0.243 mm다. [같은 위치의 수정 전후](../review/a3-direct-monitor/a3-raw-feed-comparison.png) · [TI 전원 배치 지침](https://www.ti.com/lit/an/snva021c/snva021c.pdf)
+
+85°C 동박 모델에서 `FB1.1`과 `FB2.1`에 각각 75 mA를 걸었을 때 L3.2에서 비드 앞까지의 최대 전압강하는 **8.823 → 9.133 mV**다. 두 격자 해상도의 증가량은 각각 0.306 / 0.310 mV다. 현행 부하 배분인 80.275 / 40.225 mA에서는 최대 **7.030 → 7.278 mV**다. 계산 범위는 동박과 비아이며 실물 부하 전이와 두 AUX 감시 채널의 복귀 여유는 조립 후 계측 대상이다. [전원 모델·동박·CAM 검증 원자료](data/a3-raw-feed-review.json)
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 Gerber와 Drill을 독립 파서로 대조했고 동박 형상 변경이 In2.Cu에만 있음을 확인했다. 418개 넷과 IPC-D-356 연결 좌표, U1 랜드·마스크 각 381개, 홀·슬롯 657개, PCIe·REFCLK·USB 2.0 기준면 비교 창 24곳이 일치한다. 1 mm 미만 비정형 선분은 571 → 566개다. [현행 층별 지도](../review/a3-direct-monitor/a3-raw-feed-remaining.png)
+
+## 이전 A3 서쪽 VIN_PROTECTED
 
 In3.Cu의 서쪽 전원 분기에서 폭 0.125–0.600 mm의 선분 11개를 걷어내고 5개로 다시 그렸다. 인접 CORE 비아 옆 중심선을 서쪽으로 0.015 mm 옮기고 비아 사이 통로를 0.180 mm 일정 폭의 수직·45° 경로로 이었다. 하단 열린 통로는 0.300 mm, 상단 접속부는 0.200 mm다. 실제 채운 동박과 드릴까지 최소 이격은 0.147 / 0.247 mm다. [같은 좌표의 수정 전후](../review/a3-direct-monitor/a3-west-input-comparison.png)
 
-ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 Gerber를 독립 파서로 대조해 In3.Cu에서만 도형 변경을 확인했다. 418개 넷, IPC-D-356 연결 좌표, 홀·슬롯 657개, U1 랜드와 마스크 각 381개, PCIe·REFCLK·USB 기준면 비교 창 24곳이 일치한다. 0.70 A 모델의 입력 감지점–U5 전압강하는 전후 모두 30.594 mV다. 1 mm 미만 비정형 선분은 572 → 571개다. 상단 In2의 `RAW_2V5`에는 폭 전환이 반복되는 부분이 남아 있다. [검증 원자료](data/a3-west-input-review.json) · [현행 층별 지도](../review/a3-direct-monitor/a3-west-input-remaining.png)
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 Gerber를 독립 파서로 대조해 In3.Cu에서만 도형 변경을 확인했다. 418개 넷, IPC-D-356 연결 좌표, 홀·슬롯 657개, U1 랜드와 마스크 각 381개, PCIe·REFCLK·USB 기준면 비교 창 24곳이 일치한다. 0.70 A 모델의 입력 감지점–U5 전압강하는 전후 모두 30.594 mV다. 1 mm 미만 비정형 선분은 572 → 571개다. [검증 원자료](data/a3-west-input-review.json) · [수정 후 층별 지도](../review/a3-direct-monitor/a3-west-input-remaining.png)
 
 ## 이전 A3 전원·접지·제어선 배선
 

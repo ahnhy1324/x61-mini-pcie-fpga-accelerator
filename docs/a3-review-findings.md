@@ -8,6 +8,8 @@ A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 
 
 ## 배선 각도 추가 검토
 
+상단 In2 `RAW_2V5`에서 폭이 반복해서 바뀌던 중첩 선분 60개를 트랙 16개와 구리 포어 하나로 교체했다. 트랙 최소폭은 0.180 → 0.270 mm다. ERC·DRC·회로도 대조·미연결은 각각 0건이고, 독립 Gerber 재확인에서 In2.Cu의 동박 변경과 드릴 좌표의 일치를 확인했다. [수정 전후](../review/a3-direct-monitor/a3-raw-feed-comparison.png) · [전원 강하·넷리스트·CAM 원자료](data/a3-raw-feed-review.json)
+
 서쪽 In3 `VIN_PROTECTED`의 폭 0.125–0.600 mm 선분 11개를 5개로 다시 그렸다. 비아 사이 좁은 통로는 0.180 mm 일정 폭의 수직·45°이고, 최소 동박·홀 이격은 0.147 / 0.247 mm다. 새 Gerber에서 In3.Cu 변경을 확인했으며 PTH/NPTH 및 IPC-D-356의 연결 좌표가 일치한다. 1 mm 미만 비정형 선분이 571개 남아 있다. [수정 전후](../review/a3-direct-monitor/a3-west-input-comparison.png) · [검증 원자료](data/a3-west-input-review.json)
 
 접지, 두 FPGA 전원 분기, FT232H와 JTAG의 긴 비정형 선분 다섯 곳을 정리했다. JTAG_TDI 비아의 0.100 mm 이동은 PTH와 IPC-D-356에서 확인했다. PCIe·REFCLK·USB 2.0 기준면 비교 창 24곳과 0.70 A 입력 하강 여유 20.713 mV가 유지됐다. [수정 전후](../review/a3-direct-monitor/a3-five-spans-comparison.png) · [배선·전원·제조 출력 검증](data/a3-five-spans-review.json)
