@@ -8,7 +8,7 @@ from pathlib import Path
 import hashlib
 import re
 
-from card_stack_profiles import SIX_LAYER, EIGHT_LAYER
+from card_stack_profiles import SIX_LAYER, EIGHT_LAYER, is_local_power_feed
 
 
 def _expression(text, start):
@@ -69,7 +69,10 @@ def read_stack(path, *, card=True, expected_layers=None):
         net = re.search(r'\(net_name "([^"]*)"\)', zone)
         layer = re.search(r'\(layers?\s+((?:"[^"]+"\s*)+)\)', zone)
         if net and layer and net[1] in ('GND', 'CORE_1V1', 'IO_1V8'):
-            plane_layers.setdefault(net[1], set()).update(re.findall(r'"([^"]+)"', layer[1]))
+            name = re.search(r'\(name "([^"]*)"\)', zone)
+            for layer_name in re.findall(r'"([^"]+)"', layer[1]):
+                if not is_local_power_feed(net[1], layer_name, name[1] if name else ''):
+                    plane_layers.setdefault(net[1], set()).add(layer_name)
     if profile:
         if plane_layers.get('GND', set()) != set(profile.ground):
             raise ValueError(f'Saved GND plane roles do not match {profile.name}: {plane_layers}')

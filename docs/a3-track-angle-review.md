@@ -1,6 +1,23 @@
 # A3 배선 각도 검토
 
-## 현행 A3 45° 배선과 기판 외곽
+## 현행 A3 코어·SERDES 전원 동박
+
+F.Cu `CORE_1V1`의 C13·C14 인근에서 0.18 mm 분기 두 개를 제거했다. 같은 비아를 0.50 mm 수평 분기로 0.80 mm 전원 간선에 연결하고, 국부 구리 영역으로 연결부 폭을 확보했다. 이 구역에서 닫힌 동박 틈의 합계 면적이 **0.03881 → 0 mm²**다. L2와 출력 커패시터의 기존 간선 및 단자 위치를 유지했다. [상면과 내층 전후 확대](../review/a3-direct-monitor/a3-shaped-power-copper-comparison.png) · [TPS62825A §8.4.1 PCB 배치 지침](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
+
+In5 `SERDES_1V1`의 0.30–1.50 mm 가변 폭 직선 29개를 **0.30 mm 트랙 10개와 테이퍼형 구리 영역 두 곳**으로 교체했다. 새 구리 영역의 최대 단면 폭은 각각 0.72 mm와 1.00 mm다. 넓은 대각 구간은 인접 코어 비아 반대쪽으로 비대칭 확폭했다. 채운 동박을 기준으로 수정 구간의 다른 넷 동박·홀까지 최소 이격은 **0.14970 / 0.24969 mm**다. [동박 좌표·연결 및 이격 증빙](data/a3-shaped-power-copper-review.json)
+
+| 전원 동박 및 과도 모델 | 수정 전 | 수정 후 |
+| --- | ---: | ---: |
+| C12.1 → FB3.1 동박 저항 | 10.133 mΩ | **9.942 mΩ** |
+| FB3.2 → U1.U6 동박 저항 | 15.001 mΩ | **15.312 mΩ** |
+| 64개 모델의 최저 저전압 감시 여유 | +0.584 mV | **+0.677 mV** |
+| 64개 모델의 최저 상한 여유 | +0.720 mV | **+0.717 mV** |
+
+SERDES 경로의 저항 차이는 0.10 A에서 약 0.031 mV의 추가 강하다. 모델의 상·하한 여유가 모두 1 mV 미만이므로, 브링업에서 부하 스텝과 감시기 응답을 계측해야 한다. [64개 조건 원본](data/a3-routed-pdn-transient.json) · [A3·B1 측정 절차](a3-b1-bring-up.md)
+
+비정형 직선은 726 → **724개**, 45.1° 초과 두 트랙 접합은 **43곳**이다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. 독립 파서에서 F.Cu와 In5.Cu의 변경을 확인했다. Gerber 15개와 드릴 2개, 외곽 30.00 × 50.95 mm, BGA 랜드·마스크 각 381개, 드릴·슬롯 657개, 고속 기준면 24곳, 회로도 넷 418개, BOM 301행, CPL 271행 및 STEP을 대조했다. [층별 잔여 위치](../review/a3-direct-monitor/a3-shaped-power-copper-remaining.png) · [통합 검토](../review/index.html#current-a3) · [KiCad·제조 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 A3 45° 배선과 기판 외곽
 
 8층 A3에서 19개 넷의 104개 구간을 수정했다. `SPI_CS_N` 북쪽은 `USB_EEDATA` 비아 서쪽에서 대각선–수직–대각선 3개로 이었다. 선폭 0.10 mm에서 6.870 → 5.948 mm가 됐고, 다른 넷 동박과 홀까지 각각 0.17843 mm와 0.27843 mm다. USB-C의 `USB_VBUS_5V` 접점 주변 0.30 mm 굽힘 세 곳, F.Cu의 0.80 mm 코어 전원, In3의 1.00 mm 슬롯 전원, In5의 0.30 mm SERDES 전원 두 곳을 45° 중심선으로 고쳤다. [5개 구역 전후 확대](../review/a3-direct-monitor/a3-miter-comparison.png) · [KiCad 45° 배선 모드](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode)
 

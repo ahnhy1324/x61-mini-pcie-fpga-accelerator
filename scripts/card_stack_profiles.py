@@ -49,6 +49,11 @@ EIGHT_LAYER = CardStackProfile(
 )
 
 
+def is_local_power_feed(net, layer, name):
+    """Distinguish a routed copper zone from a stackup power plane."""
+    return net in ('CORE_1V1', 'IO_1V8') and name.startswith(f'{net} {layer} shaped feed ')
+
+
 def card_profile(board, *, require_power_planes=False):
     count = board.GetCopperLayerCount()
     profiles = {6: SIX_LAYER, 8: EIGHT_LAYER}
@@ -65,8 +70,13 @@ def card_profile(board, *, require_power_planes=False):
     if ground != set(profile.ground):
         raise ValueError(f'Card ground-layer role mismatch: {ground}')
     for net, expected in (('CORE_1V1', profile.core), ('IO_1V8', profile.io)):
-        actual = {board.GetLayerName(zone.GetLayer()) for zone in zones
-                  if zone.GetNetname() == net}
+        actual = set()
+        for zone in zones:
+            if zone.GetNetname() != net:
+                continue
+            layer = board.GetLayerName(zone.GetLayer())
+            if not is_local_power_feed(net, layer, zone.GetZoneName()):
+                actual.add(layer)
         if (actual or require_power_planes) and actual != {expected}:
             raise ValueError(f'{net} plane-layer role mismatch: {actual}')
     return profile

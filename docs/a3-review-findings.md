@@ -4,7 +4,7 @@ A3 8층 현행판에서 제어·상태 배선을 정리하고 17장 회로도의
 
 ## 배선 각도 추가 검토
 
-현행 A3는 104개 배선 구간을 수정했다. 비정형 직선 **818 → 726개**, 45.1° 초과 꺾임 **66 → 43곳**이다. `SPI_CS_N` 북쪽의 92.17° 꺾임을 제거했고, 30.00 × 50.95 mm 기판 외곽을 Gerber와 대조했다. [설계 수치와 이격](a3-track-angle-review.md) · [국부 수정 전후](../review/a3-direct-monitor/a3-miter-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-miter-remaining.png)
+현행 A3는 상면 `CORE_1V1`의 삼각형 동박 틈을 제거하고 In5 `SERDES_1V1`의 선폭 전환을 테이퍼형 구리 영역으로 정리했다. 비정형 직선은 **724개**, 45.1° 초과 굽힘은 **43곳**이다. 수정 동박의 다른 넷 동박·홀까지 최소 이격은 0.14970 / 0.24969 mm다. [전압 여유 및 이격](a3-track-angle-review.md) · [동박 확대](../review/a3-direct-monitor/a3-shaped-power-copper-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-shaped-power-copper-remaining.png)
 
 B.Cu의 U32 USB 전원 스위칭 배선과 VOS를 짧게 다시 그렸다. SW 트랙은 4.625 → 3.999 mm, VOS는 7.017 → 6.609 mm다. 패드 출구를 벗어난 뒤 VOS에서 SW 동박까지의 최소 이격은 0.314 → 0.354 mm다. [환경 기하 검토](emi-noise-layout.md#현행-u32-스위칭-노드와-vos-배선) · [U32 배선 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
 
