@@ -4,6 +4,8 @@ A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 
 
 ## FPGA 전면 접지 형상
 
+U1 중앙 접지는 겹친 트랙 59개를 포어 3개와 트랙 4개로 교체했다. M14에 남쪽 기존 비아로 연결되는 귀환 경로를 추가했다. 전면 동박에서 볼별 최대 DC 전압강하는 서쪽 0.311 → 0.266 mV, 동쪽 0.657 → 0.273 mV다. ERC·DRC·회로도 대조·미연결은 각각 0건이고, 비정형 선분은 549 → 528개다. [수정 전후](../review/a3-direct-monitor/a3-ground-mid-comparison.png) · [전기·거버 검증](data/a3-ground-mid-review.json)
+
 U1 F7·F8과 G6–G10의 겹친 트랙 32개를 구리 포어와 45° 계열 트랙 5개로 정리했다. 8층의 전체 검토에서 1 mm 미만 비정형 선분은 563 → 549개다. 검증한 제조 출력에서 F.Cu에만 변경이 있고 657개 드릴·슬롯과 381개 BGA 볼 위치를 대조했다. [전후 확대](../review/a3-direct-monitor/a3-ground-fanout-comparison.png) · [검증 기록](data/a3-ground-fanout-review.json)
 
 ## 회로도 가독성 재검토
