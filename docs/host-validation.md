@@ -45,6 +45,8 @@ CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으�
 
 ## Linux에서 수집
 
+최종 A3와 B1의 전원·리셋 접점, 측정 순서 및 기준 DUT 사용법은 [초기 검증 절차](a3-b1-bring-up.md)에 정리했다. 직전 문단의 R114·픽업 변경 전 수치에 더해, [최종 A3 동박 및 실제 BOM을 적용한 입력 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유)을 사용한다.
+
 `bash scripts/collect-host-info.sh`를 X61에서 실행합니다. 결과는 `host-results/`에 저장되며 Git에서 제외됩니다. 커널 로그는 권한 때문에 일부 누락될 수 있습니다. 스크립트는 PCI 구성 쓰기나 BIOS 변경을 하지 않습니다.
 
 기존 정상 WLAN 카드로 `lspci -nn`, `lspci -tv`, `lspci -vv`를 비교해 카드와 upstream port를 연결합니다. 기존 카드에서 x1/2.5GT/s가 보이면 해당 경로의 증거가 되지만 다른 슬롯 배선을 증명하지 않습니다.

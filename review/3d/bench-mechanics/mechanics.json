@@ -16,12 +16,12 @@
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "970f9b37c7c6f06a31252f58bb450c72dd07b62f135f5598b08aa218567f96e9",
-      "step_sha256": "183516a8470141e7e9f9381ac80b201dce8e1666776343a49ceee87cd7e2c651"
+      "step_sha256": "59fba3232059e2032e2d80c606dbeed2476edfbc5496bfe2fd7b99c9129fbe61"
     },
     "card": {
-      "pcb": "hardware/x61_accel/x61_accel-manual-review.kicad_pcb",
-      "pcb_sha256": "d725afb563616c0a40f9dca6fa104312df2f78dfa48165b2b967120d09bd1b81",
-      "step_sha256": "37035698bac855e8672f46cf063c178cfa6686028ae673bd7b7a95b3725db6d0"
+      "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
+      "pcb_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+      "step_sha256": "2cb99a03182d8a596891562a724a83137803bf025fc883317cb56f428cd1d893"
     }
   },
   "bench_footprint_locations": {
@@ -381,8 +381,56 @@
       "card": 1.0
     },
     "step_body_note": "Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.",
-    "validation_scope": "OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification."
+    "validation_scope": "OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification.",
+    "mini_card_support_alignment": {
+      "source_holes_kicad_mm": [
+        {
+          "xy": [
+            102.9,
+            72.9
+          ],
+          "drill": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "xy": [
+            127.1,
+            72.9
+          ],
+          "drill": [
+            2.6,
+            2.6
+          ]
+        }
+      ],
+      "support_centers_plate_mm": [
+        [
+          29.9,
+          196.05
+        ],
+        [
+          54.1,
+          196.05
+        ]
+      ],
+      "translation_xy_mm": [
+        -73.0,
+        268.95
+      ],
+      "design_screw_diameter_mm": 2.5,
+      "minimum_nominal_radial_clearance_mm": 0.05
+    }
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
+  "assembly_deliverables_sha256": {
+    "assembly-mini.step.zip": "783a95172e6f25169bb148698876beeb23539a529e3a5e54c43a98fa8ca93893",
+    "assembly-cem.step.zip": "587e83100cefd56831be3512e636af9877200a7d30ba859a96877e0f303c8b75",
+    "assembly-mini-oblique.png": "ae49447e671febe405f6fd0bb1bfe5a5bd437380481c141401b392a21208147c",
+    "assembly-mini-top.png": "962997950339f1f9e54453c724a30926a0d24403b421f23e97a3f485f5f6d20f",
+    "assembly-cem-oblique.png": "d6b8eef4f5f0d3b128f25d8bca1092f2527107652c9a3039a835c48229ee5d35",
+    "assembly-cem-top.png": "3b7e3a9c5dd60123e152b6c8d65a8f21bffc0f0d2f6e429eb40e79e3e24585a2"
+  },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

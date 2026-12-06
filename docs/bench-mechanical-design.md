@@ -31,7 +31,7 @@ Pi의 공식 기구 도면은85×56mm PCB와58×49mm 고정홀 간격을 제공�
 
 Pi 원본은 [공식 STEP ZIP](../review/3d/bench-mechanics/vendor/pi5-official-step.zip)으로 보관하며, 제공된 [MIT 라이선스와 정확도 안내](../review/3d/bench-mechanics/vendor/PI5-LICENSE.txt)를 유지한다. 이 문서의 spacer 치수는 프로젝트의 설계값이다. Pi 제조사는 도면·모델을 참고 형상으로 제공하고 생산용 적합성 보증을 하지 않으므로, 고정 슬롯과 실제 보드의 시험 조립으로 그 편차를 흡수한다. 모델 원본을 정확한 치수 공차 보증서로 취급하지 않는다.
 
-STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀을 직접 대조했다. 모두 공식 도면의 좌표와 일치한다. 명목 배치에서 Pi 최저 모델 형상과 베이스 상면 사이 여유는 8.52 mm, 캐리어 최저 모델 형상은 6.3002 mm다. KiCad 기본 STEP은 copper·solder mask를 생략하여 dielectric body가 캐리어 1.4942 mm, 카드 0.9624 mm로 나온다. 이는 완성 PCB 명목 두께 1.6 / 1.0 mm와 구분해야 하며, body 두께를 제조 지시값으로 사용하지 않는다.
+STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀을 직접 대조했다. 모두 공식 도면의 좌표와 일치한다. 명목 배치에서 Pi 최저 모델 형상과 베이스 상면 사이 여유는 8.52 mm, 캐리어 최저 모델 형상은 6.3002 mm다. KiCad 기본 STEP은 copper·solder mask를 생략하여 dielectric body가 캐리어 1.4942 mm, 카드 0.9488 mm로 나온다. 이는 완성 PCB 명목 두께 1.6 / 1.0 mm와 구분해야 하며, body 두께를 제조 지시값으로 사용하지 않는다.
 
 ## 50mm FFC 경로
 
@@ -64,4 +64,4 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 
 재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.
 
-현행 B1 전원 선폭 수정본으로 기구용 캐리어 STEP을 다시 내보냈다. 내보낸 STEP의 310,864개 항목을 원래 캐리어 모델과 비교했다. 형상·배치 항목이 일치해 기존 기구 조립 ZIP을 사용하며, ZIP의 원래 PCB 해시와 최신 비교 근거를 같이 보관한다. [기구 데이터와 원본 해시](../review/3d/bench-mechanics/mechanics.json)
+배선이 끝난 A3와 현재 B1에서 KiCad STEP을 다시 내보내 Mini와 CEM 조립 ZIP을 재생성했다. OpenCascade에서 두 조립물의 형상 유효성을 확인했다. 베이스의 22개 홀과 두 FFC 경로의 명목 할당 47.018 mm를 대조했다. A3의 두 Ø2.60 mm 홀은 Mini 지지대의 명목 중심과 일치하지만, M2.5 나사의 명목 반경 여유는 0.05 mm다. 이 체결부는 홀 가공·실제 나사 치수 및 소켓의 움직임을 포함해 시험 조립한다. 현재 A3 모델의 유전체 몸체는 0.9488 mm다. [기구 데이터와 원본 해시](../review/3d/bench-mechanics/mechanics.json)

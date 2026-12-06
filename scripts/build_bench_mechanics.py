@@ -34,7 +34,9 @@ OUT=ROOT/'review/3d/bench-mechanics'
 TMP=ROOT/'build/bench-mechanics'
 KICAD=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
 KIPY=KICAD.with_name('python.exe')
-PI_ZIP=OUT/'vendor/pi5-official-step.zip'
+PI_ZIP=ROOT/'review/3d/bench-mechanics/vendor/pi5-official-step.zip'
+CARD_PCB='hardware/x61_accel_a3/x61_accel.kicad_pcb'
+CARRIER_PCB='hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'
 PI_NAME='rpi-5b_no_graphics.step'
 PI_SOURCE='https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-010083-CA-1-rpi-5%203D%20STEP%20-%20No%20Graphics%20small%20file.zip'
 PI_DRAWING='https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf'
@@ -87,9 +89,32 @@ for f in b.GetFootprints():
  if f.GetReference() in ('H1','H2','H3','H4','H5','H6','JH1','JH2','JM1','JC1'):
   r[f.GetReference()]={'xy':[p.ToMM(f.GetPosition().x),p.ToMM(f.GetPosition().y)],'angle':f.GetOrientationDegrees(),'footprint':str(f.GetFPID().GetLibItemName())}
 print(json.dumps(r))"""
-    file=ROOT/'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'
+    file=ROOT/CARRIER_PCB
     return json.loads(subprocess.check_output([str(KIPY),'-c',code,str(file)],text=True)),sha(file)
 def to_plate(x,y):return x-40,280-y
+
+
+def mini_card_support_alignment(bench):
+    code = """import json, pcbnew as p, sys
+board = p.LoadBoard(sys.argv[1])
+edge = board.FindFootprintByReference('J1')
+holes = [{'xy': list(p.ToMM(pad.GetPosition())), 'drill': list(p.ToMM(pad.GetDrillSize()))}
+         for pad in edge.Pads() if pad.GetAttribute() == p.PAD_ATTRIB_NPTH]
+print(json.dumps(holes))
+"""
+    holes = json.loads(subprocess.check_output([str(KIPY), '-c', code, str(ROOT / CARD_PCB)], text=True))
+    assert len(holes) == 2, holes
+    holes.sort(key=lambda hole: hole['xy'][0])
+    supports = [tuple(round(value, 6) for value in to_plate(*bench[ref]['xy'])) for ref in ('H1', 'H2')]
+    # KiCad STEP uses X right, Y up, with the same absolute origin as this export.
+    offsets = [(round(x - hole['xy'][0], 6), round(y + hole['xy'][1], 6))
+               for (x, y), hole in zip(supports, holes)]
+    assert offsets[0] == offsets[1], (holes, supports)
+    return {'source_holes_kicad_mm': holes, 'support_centers_plate_mm': supports,
+            'translation_xy_mm': list(offsets[0]), 'design_screw_diameter_mm': 2.5,
+            'minimum_nominal_radial_clearance_mm': round(min(min(hole['drill']) for hole in holes) / 2 - 1.25, 4)}
+
+
 def pi_pose(port):return (port['xy'][0]-40-PI_PCIE_Y,PI_NORTH_Y,PI_OFFSET_Z)
 def pi_holes(pose):
     return [(pose[0]+y,pose[1]-x) for x,y in [(3.5,3.5),(61.5,3.5),(3.5,52.5),(61.5,52.5)]]
@@ -317,8 +342,15 @@ def model_geometry_checks(pi,carrier,card):
             'validation_scope':'OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification.'}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--skip-render',action='store_true');parser.add_argument('--skip-assembly-step',action='store_true');args=parser.parse_args()
+    global OUT
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--output',type=Path,default=OUT)
+    parser.add_argument('--skip-render',action='store_true')
+    parser.add_argument('--skip-assembly-step',action='store_true')
+    args=parser.parse_args()
+    OUT=args.output.resolve()
     OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
+    (OUT/'vendor').mkdir(exist_ok=True)
     assert PI_ZIP.exists(),'Download official Pi5 STEP ZIP into '+str(PI_ZIP)
     with zipfile.ZipFile(PI_ZIP) as z:
         pi_file=TMP/PI_NAME
@@ -327,7 +359,7 @@ def main():
     meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
     # Current actual PCB geometry is exported read-only for this assembly.
     exported={}
-    for name,file in [('carrier','hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'),('card','hardware/x61_accel/x61_accel-manual-review.kicad_pcb')]:
+    for name,file in [('carrier',CARRIER_PCB),('card',CARD_PCB)]:
         dest=TMP/(name+'-actual.step');log=TMP/(name+'-export.log')
         source=ROOT/file
         snapshot=TMP/(name+'-snapshot.kicad_pcb')
@@ -350,8 +382,9 @@ def main():
     carrier_z=find_pcb_z(carrier,150,108);card_z=find_pcb_z(card,30,50.95)
     carrier=transform(carrier,(-40,280,PCB_TOP-carrier_z[1]))
     # Card holes and socket datum establish insertion transform, not visual alignment.
+    alignment = mini_card_support_alignment(meta)
     card_dz=PCB_TOP+4.35-card_z[0]
-    card=transform(card,(-73,268.95,card_dz))
+    card=transform(card,(*alignment['translation_xy_mm'],card_dz))
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]
     for ref in ('H3','H4','H5','H6'):
@@ -382,7 +415,13 @@ def main():
         results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
     report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':4.35,'mini_support_tolerance':.05,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
     report['geometry_checks']=geometry_checks
+    report['geometry_checks']['mini_card_support_alignment'] = alignment
     report['assembly_step_validity']='OCP BRepCheck_Analyzer passed for both exported assembly compounds' if not args.skip_assembly_step else 'Assembly STEP export/validation not run during this invocation'
+    files = [file for mode in ('mini','cem') for file in (
+        ([] if args.skip_assembly_step else [f'assembly-{mode}.step.zip'])
+        + ([] if args.skip_render else [f'assembly-{mode}-oblique.png', f'assembly-{mode}-top.png'])
+    )]
+    report['assembly_deliverables_sha256'] = {file: sha(OUT/file) for file in files}
     report['export_notes']='Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling.'
     (OUT/'mechanics.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({'output':str(OUT),'holes':len(holes),'ffc_allocated_mm':[r['ffc']['total_allocated_mm'] for r in results],'board_sha256':board_hash},indent=2))

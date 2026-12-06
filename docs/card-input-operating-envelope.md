@@ -1,5 +1,25 @@
 # 입력 전원과 계산상 운전 범위
 
+## 배선 완료판의 입력 여유
+
+최종 8층 PCB에서 슬롯·선택·보호 입력의 양전원 동박과 비아를 다시 추출했다. R114는 Vishay `TNPW040257K6BEED`이며 분압기의 전원 감지점은 TP7에 연결된 `NT8.1`이다. 모델의 보호 입력 하강 범위는 2.667–2.741 V, 상승 상한은 2.809 V다. 3.003 V 공급, 접점당 50 mΩ, 귀환·리플 등 40 mV 별도 배정, 효율 75%, U33 50 mΩ, U2 135 mΩ을 사용했다. 두 경우 모두 A3의 구리와 접점을 비교하며 B1 캐리어의 전원 강하는 포함하지 않는다. [정확한 PCB 해시와 계산 원자료](data/a3-routed-input.json)
+
+| 입력 접점 | 접점·슬롯 구리 저항 | 계산 부하 전류 | NT8.1 예상 전압 | 부하 복귀 여유 |
+| --- | ---: | ---: | ---: | ---: |
+| X61 CN10의 2·24·52 공급 가정 | 33.379 mΩ | 0.448 A | 2.849 V | +40.074 mV |
+| B1 Mini 경로의 5개 공급 접점 | 25.719 mΩ | 0.447 A | 2.853 V | +43.643 mV |
+
+0.70 A 집중 부하에서 NT8과 U5 사이의 최대 양전원 차이와 5 mV의 국부 오차를 적용하면 U5 dropout에 대한 느린 차단 여유는 **+7.471 mV**다. 보호 입력의 실제 실장 커패시터는 명목 **76.52 µF**다. 정상상태 부하 전류까지 동시에 걸리는 `I=C×dV/dt` 비교에서 TPS2553의 최저 제한 0.786 A에 도달하는 슬루율은 명목 C에서 4.42 V/ms, C를 20% 늘린 경우 3.68 V/ms다. 입력 커패시터는 벅이 활성화되기 전에 충전을 시작하고 TPS2553의 상승 시간 사양은 1 µF 시험 조건이므로, 이 비교로 돌입 파형이나 X61 공급 용량을 확정할 수 없다. `TP7`, `TP33`, 션트 전류, `TP6`을 동시에 캡처한다. TPS2553은 과전류에서 먼저 정전류 제한에 들어가며, `FAULT`의 과전류 지연 때문에 짧은 제한 구간은 플래그에 나타나지 않을 수 있다. [현행 입력 계산기](../scripts/check_routed_card_input.py) · [TI TPS2553 §6.5·§8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [실물 확인 순서](a3-b1-bring-up.md)
+
+```powershell
+$kicad = 'C:/Program Files/KiCad/9.0/bin'
+New-Item -Force -ItemType Directory build | Out-Null
+& "$kicad/kicad-cli.exe" sch export netlist --format kicadxml -o build/a3-routed.xml hardware/x61_accel_a3/x61_accel.kicad_sch
+& "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --output build/a3-routed-input.json
+```
+
+## 기존 입력 모델과 조건
+
 2026-09-06 채택 사양은 **U33 TPS2117DRLR, R114 YAGEO57.6kΩ, R115 Stackpole10kΩ**다. CORE 총0.30A(analog0.19A 포함), IO0.10A, AUX 부하 합계0.12A를 유지한다. R115는 명목·0402 footprint를 유지하면서 실제 품번과 납땜 후 오차를 정한 것이다. 임의 FPGA 구성의 소비전력 보증이나 전체 PCB 제조 승인을 뜻하지 않는다.
 
 | 항목 | 채택 부품·값 |

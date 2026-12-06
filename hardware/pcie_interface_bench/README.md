@@ -18,6 +18,6 @@
 
 두 소켓의 고속 신호는 서로 분리돼 있다. **호스트와 모든 DUT 전원을 끈 뒤 하나의 FFC를 JH1 또는 JH2로 옮긴다.** 두 DUT 동시 시험, hot-plug, 자동 slot power 제어는 구현하지 않았다. Pi 5의 FFC 5V 접점은 DET_WAKE 검출 분압기 위쪽 R2/R4=3.6kΩ에만 연결한다. 아래쪽 R14/R15=6.8kΩ은 GND이며 네 저항은 모두 1%다. Pi 5는 별도 USB-C 전원장치로 구동하고, DUT 전원은 전류 제한형 외부 전원장치를 쓴다. 호스트 5V와 DUT rail을 연결하지 않는다.
 
-자세한 [구성·전원·시험 절차](../../docs/interface-bench.md)와 [제조사 풋프린트·핀 매핑 연구](../../docs/interface-bench-research.md)를 참고한다. `bom.csv`는 캐리어의 검토용 BOM이며 Pi 5, PSU, 케이블, 스페이서와 카드 지지대는 별도 조립품이다. R7–R11은 10mΩ 1% Vishay WSLP1206R0100FEA이며 별도 Kelvin 배선으로 측정한다. 최종 고속 케이블·커넥터 연결부 및 제조 공정 검증은 남아 있다.
+자세한 [구성·전원](../../docs/interface-bench.md), [A3·B1 초기 검증과 측정점](../../docs/a3-b1-bring-up.md), [베이스와 조립 STEP](../../docs/bench-mechanical-design.md)을 참고한다. `bom.csv`는 캐리어의 검토용 BOM이며 Pi 5, PSU, 케이블, 스페이서와 카드 지지대는 별도 조립품이다. R7–R11은 10mΩ 1% Vishay WSLP1206R0100FEA이며 별도 Kelvin 배선으로 측정한다. 최종 고속 케이블·커넥터 연결부 및 제조 공정 검증은 남아 있다.
 
 저장소 루트에서 `./scripts/validate_interface_bench.ps1`을 실행한다. 기존 `build_interface_bench.py`는 B0.1/B1을 덮어쓰지 않도록 중단한다. 현재 회로도 배치 갱신 도구는 hash로 수동 CAD 변경을 보호하는 `redraw_bench_schematic.py`다. PCB 배선 갱신 도구는 `route_interface_bench.py`이며 수동 변경 시 hash 검사로 중단한다. `check_interface_bench.py` 결과는 `routing-report.json`에 저장한다. FPGA 소프트웨어를 수정·실행하지 않는다.
