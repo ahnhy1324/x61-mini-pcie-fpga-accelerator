@@ -1,6 +1,6 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층 현행판에서 벅 입력 배선과 보호 입력 문턱을 수정하고 17장 회로도의 넷리스트와 CAM을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 국부 배선 8구간을 정리하고, 17장 회로도의 넷리스트와 CAM을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 회로도 가독성 재검토
 
@@ -8,7 +8,7 @@ A3 8층 현행판에서 벅 입력 배선과 보호 입력 문턱을 수정하�
 
 ## 배선 각도 추가 검토
 
-In3 `VIN_PROTECTED`의 서쪽과 동쪽을 **0.80 mm 일정 폭**, 남동쪽을 **1.00 mm 일정 폭**, `USB_AUX3V3`를 **0.20 mm 일정 폭**으로 다시 그렸다. 비정형 직선은 **692개**, 45.1° 초과 굽힘은 **32곳**, 수정 동박의 다른 넷 동박·홀까지 최소 이격은 **0.15050 / 0.25237 mm**다. 독립 파서에서 Gerber·Drill 17개를 전후 비교해 In3 동박에서만 형상 차이를 확인했다. [전후 수치](a3-track-angle-review.md) · [동박 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png) · [남동쪽 1.00 mm 전후](../review/a3-direct-monitor/a3-vin-southeast-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-buck-input-remaining.png)
+FT232H 전원, 1.8 V 공급, PG 버퍼와 USB 제어 등 8개 구간을 기존 접점 사이에서 수평·수직·45°로 다시 그렸다. 비정형 직선은 **692 → 684개**, 45.1° 초과 굽힘은 **32 → 29곳**이다. 수정 동박과 다른 넷의 최소 이격은 **0.145 mm**, 드릴까지는 **0.250 mm**다. 독립 파서에서 새 Gerber·Drill 17개를 대조했다. 형상 변화는 F.Cu, In2, In3, In4, B.Cu 동박에서 확인됐다. [수정 전후](../review/a3-direct-monitor/a3-angle-priority-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-angle-priority-remaining.png) · [검증 기록](data/a3-angle-priority-review.json)
 
 B.Cu의 U32 USB 전원 스위칭 배선과 VOS를 짧게 다시 그렸다. SW 트랙은 4.625 → 3.999 mm, VOS는 7.017 → 6.609 mm다. 패드 출구를 벗어난 뒤 VOS에서 SW 동박까지의 최소 이격은 0.314 → 0.354 mm다. [환경 기하 검토](emi-noise-layout.md#현행-u32-스위칭-노드와-vos-배선) · [U32 배선 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
 
