@@ -1,11 +1,11 @@
 {
-  "board_sha256": "956f69ce1ede375665ed83a1865b9a2d31dae78dcd2d023040f3f5bd7acc8fed",
+  "board_sha256": "ee741a643905d84158106ef4e8f6645cfb83167f581d6a9c616e816a9c16bd5b",
   "net_connectivity_sha256": "f83e0f2b87e600c82501dbd619c293a4a55250dafcb19da026470c2b1f6f0ac1",
   "fitted_input_parts": {
     "U2": "TPS2553DBVR",
     "U33": "TPS2117DRLR",
     "R13": "RC0402FR-0730K1L",
-    "R114": "TNPW040257K6BEED",
+    "R114": "RN73R1ETTP5832B25",
     "R115": "RNCF0402TKY10K0"
   },
   "supply_corners": {
@@ -45,10 +45,10 @@
     }
   },
   "uv_thresholds_V": {
-    "nominal_fall": 2.704,
-    "minimum_fall": 2.6669698408840508,
-    "maximum_fall": 2.741218952017485,
-    "maximum_release": 2.8090351620117295
+    "nominal_fall": 2.732,
+    "minimum_fall": 2.6938744527919254,
+    "maximum_fall": 2.770331955594683,
+    "maximum_release": 2.8388683392495637
   },
   "transfer_ports": [
     [
@@ -76,30 +76,31 @@
   ],
   "VIN_positive_copper_transfer_mOhm": [
     [
-      46.171647963995966,
-      43.4984418772302,
-      44.54384683729013,
-      25.84813267248123
+      67.2798357159825,
+      59.5340219915948,
+      64.83218073480097,
+      30.49809023326696
     ],
     [
-      43.49844187723021,
-      45.12624300393955,
-      43.498441877230704,
-      25.848132672483015
+      59.53402199159487,
+      65.201046430437,
+      59.534021986964014,
+      30.498090234348904
     ],
     [
-      44.54384683729013,
-      43.498441877230675,
-      48.9093806924236,
-      25.8481326724815
+      64.83218073480066,
+      59.53402198696375,
+      74.40791926827286,
+      30.49809023234151
     ],
     [
-      25.848132672481245,
-      25.84813267248303,
-      25.848132672481526,
-      36.03569921147882
+      30.498090233266915,
+      30.498090234348815,
+      30.498090232341628,
+      46.11883428977615
     ]
   ],
+  "VIN_distribution_model": "copper_sheet_with_via_barrels",
   "SELECTED_3V3_copper_mOhm": 14.722031736677012,
   "cases": {
     "X61_three_power_contacts": {
@@ -120,23 +121,23 @@
       "slot_contact_and_copper_mOhm": 33.173400970744666,
       "loads": {
         "currents_A": [
-          0.1734126731884629,
-          0.10108978877773066,
-          0.16042134627452745,
-          0.013172111964810863
+          0.1739649606831713,
+          0.10137016982219262,
+          0.1609720223471294,
+          0.013183794856631284
         ],
-        "total_A": 0.44809592020553185,
+        "total_A": 0.4494909477091246,
         "VIN_V": {
-          "U3.6": 2.8387502511932947,
-          "U4.6": 2.839216970205808,
-          "U5.6": 2.8383322077198487,
-          "NT8.1": 2.8469238722067343
+          "U3.6": 2.8297380555294236,
+          "U4.6": 2.831363943808035,
+          "U5.6": 2.828622435735272,
+          "NT8.1": 2.844401055067841
         },
-        "hold_margin_mV": 105.70492018924904,
-        "loaded_recovery_margin_mV": 37.87871019500472,
-        "U5_steady_dropout_headroom_mV": 200.77519173503688,
-        "input_allocation_remaining_A": 0.2519040797944681,
-        "solver_residual_V": 3.1086244689504383e-15,
+        "hold_margin_mV": 74.06909947315788,
+        "loaded_recovery_margin_mV": 5.52271581827719,
+        "U5_steady_dropout_headroom_mV": 191.0654197504602,
+        "input_allocation_remaining_A": 0.25050905229087533,
+        "solver_residual_V": 6.217248937900877e-15,
         "iterations": 10
       }
     },
@@ -166,30 +167,30 @@
       "slot_contact_and_copper_mOhm": 25.17556534304482,
       "loads": {
         "currents_A": [
-          0.1731843440314306,
-          0.10095672946044847,
-          0.16021006043713115,
-          0.013154867894459259
+          0.17373366394741951,
+          0.10123554671242968,
+          0.16075783191668286,
+          0.013166446602118378
         ],
-        "total_A": 0.44750600182346945,
+        "total_A": 0.4488934891786504,
         "VIN_V": {
-          "U3.6": 2.8424929073525753,
-          "U4.6": 2.8429590117090404,
-          "U5.6": 2.842075414580146,
-          "NT8.1": 2.8506557649122986
+          "U3.6": 2.833505369016087,
+          "U4.6": 2.8351290938108185,
+          "U5.6": 2.832391234118886,
+          "NT8.1": 2.8481488691084307
         },
-        "hold_margin_mV": 109.43681289481333,
-        "loaded_recovery_margin_mV": 41.61060290056901,
-        "U5_steady_dropout_headroom_mV": 204.51839859533428,
-        "input_allocation_remaining_A": 0.2524939981765305,
-        "solver_residual_V": 2.220446049250313e-15,
+        "hold_margin_mV": 77.81691351374764,
+        "loaded_recovery_margin_mV": 9.27052985886696,
+        "U5_steady_dropout_headroom_mV": 194.8342181340741,
+        "input_allocation_remaining_A": 0.25110651082134955,
+        "solver_residual_V": 4.884981308350689e-15,
         "iterations": 10
       }
     }
   },
-  "maximum_0p70A_pickup_to_U5_drop_mV": 16.142873613959456,
+  "maximum_0p70A_pickup_to_U5_drop_mV": 30.73688032515187,
   "minimum_U5_VIN_for_modeled_AUX_load_V": 2.637557015984812,
-  "minimum_falling_dropout_margin_mV": 8.259951285279676,
+  "minimum_falling_dropout_margin_mV": 20.5705564819616,
   "inrush_comparison": {
     "fitted_bank_nominal_uF": {
       "C7": 22.0,
@@ -206,13 +207,13 @@
       91.82399999999997
     ],
     "minimum_switch_limit_A": 0.786,
-    "full_steady_load_A": 0.44809592020553185,
+    "full_steady_load_A": 0.4494909477091246,
     "slew_mV_per_us_at_limit_plus_steady_load": [
-      4.415892313048461,
-      3.679910260873718
+      4.397661425651797,
+      3.664717854709831
     ],
     "ideal_charge_ms_to_3p3V_at_minimum_limit_no_other_load": 0.321267175572519,
     "scope": "C*dV/dt sensitivity only. The bank starts charging before the bucks enable. Effective capacitance, switch current, overlap with other loads and host impedance are unmeasured."
   },
-  "scope": "Positive trace network with ideal pad/annulus spreading, bounded static constant-power loads and allocated return and ripple drops. Neither scenario represents a measured host supply."
+  "scope": "VIN sheet extraction when supplied, otherwise trace centerlines. Slot and mux use trace centerlines. Both models idealize pad and annulus contacts and use bounded static constant-power loads and allocated return and ripple drops. These are calculated host scenarios."
 }

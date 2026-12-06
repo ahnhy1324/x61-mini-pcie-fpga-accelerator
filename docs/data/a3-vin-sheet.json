@@ -1,0 +1,130 @@
+{
+  "board_sha256": "ee741a643905d84158106ef4e8f6645cfb83167f581d6a9c616e816a9c16bd5b",
+  "net": "VIN_PROTECTED",
+  "source": [
+    "U2",
+    "6"
+  ],
+  "ports": [
+    [
+      "U3",
+      "6"
+    ],
+    [
+      "U4",
+      "6"
+    ],
+    [
+      "U5",
+      "6"
+    ],
+    [
+      "NT8",
+      "1"
+    ]
+  ],
+  "meshes": [
+    {
+      "KCL_residual_A": 3.764739631151315e-09,
+      "mesh_vertices": 80193,
+      "transfer_mOhm": [
+        [
+          67.33215005307532,
+          59.5389721976113,
+          64.83089208319129,
+          30.569895219057546
+        ],
+        [
+          59.53897219761118,
+          65.25707420502778,
+          59.53897219331607,
+          30.569895219800724
+        ],
+        [
+          64.83089208319079,
+          59.53897219331581,
+          74.40175358308704,
+          30.569895218310307
+        ],
+        [
+          30.569895219057372,
+          30.569895219800692,
+          30.569895218310364,
+          46.08926270392345
+        ]
+      ],
+      "physical_process": {
+        "copper_layer_count": 8,
+        "copper_center_z_mm": {
+          "F.Cu": 0.0175,
+          "In1.Cu": 0.15190000000000003,
+          "In2.Cu": 0.28690000000000004,
+          "In3.Cu": 0.4419,
+          "In4.Cu": 0.5769,
+          "In5.Cu": 0.7319,
+          "In6.Cu": 0.8669,
+          "B.Cu": 1.0013
+        },
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "max_triangle_area_mm2": 0.015,
+      "pickup_to_u5_at_0p7a": 30.682300855343673
+    },
+    {
+      "KCL_residual_A": 3.7794904983456945e-09,
+      "mesh_vertices": 95761,
+      "transfer_mOhm": [
+        [
+          67.2798357159825,
+          59.5340219915948,
+          64.83218073480097,
+          30.49809023326696
+        ],
+        [
+          59.53402199159487,
+          65.201046430437,
+          59.534021986964014,
+          30.498090234348904
+        ],
+        [
+          64.83218073480066,
+          59.53402198696375,
+          74.40791926827286,
+          30.49809023234151
+        ],
+        [
+          30.498090233266915,
+          30.498090234348815,
+          30.498090232341628,
+          46.11883428977615
+        ]
+      ],
+      "physical_process": {
+        "copper_layer_count": 8,
+        "copper_center_z_mm": {
+          "F.Cu": 0.0175,
+          "In1.Cu": 0.15190000000000003,
+          "In2.Cu": 0.28690000000000004,
+          "In3.Cu": 0.4419,
+          "In4.Cu": 0.5769,
+          "In5.Cu": 0.7319,
+          "In6.Cu": 0.8669,
+          "B.Cu": 1.0013
+        },
+        "temperature_C": 85,
+        "inner_Cu_um": 24.9,
+        "outer_Cu_um": 28,
+        "via_wall_um": 16,
+        "width_conductivity_factor": 0.95
+      },
+      "max_triangle_area_mm2": 0.009,
+      "pickup_to_u5_at_0p7a": 30.736880325151866
+    }
+  ],
+  "materials": "85 C, 24.9 um inner copper, 28 um outer copper, 16 um via wall, 0.95 sheet width conductivity factor",
+  "scope": "Static in-plane sheet conduction of saved copper unions with the via barrels between actual layer centers. Pad and annulus contacts are equipotential. Two mesh refinements, ground and regulator ripple allocated in the input calculation."
+}

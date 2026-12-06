@@ -2,18 +2,18 @@
 
 ## 배선 완료판의 입력 여유
 
-현행 8층 PCB에서 슬롯·선택·보호 입력의 양전원 동박과 비아를 다시 추출했다. R114는 Vishay `TNPW040257K6BEED`이며 분압기의 전원 감지점은 TP7에 연결된 `NT8.1`이다. 모델의 보호 입력 하강 범위는 2.667–2.741 V, 상승 상한은 2.809 V다. 3.003 V 공급, 접점당 50 mΩ, 귀환·리플 등 40 mV 별도 배정, 효율 75%, U33 50 mΩ, U2 135 mΩ을 사용했다. 두 경우 모두 A3의 구리와 접점을 비교하며 B1 캐리어의 전원 강하는 포함하지 않는다. [정확한 PCB 해시와 계산 원자료](data/a3-routed-input.json)
+현행 R114는 **58.3 kΩ, KOA Speer RN73R1ETTP5832B25**다. R115 10 kΩ과 U20.9의 0.400 V 기준에서 NT8의 명목 차단점은 **2.732 V**, 공차를 포함한 하강 범위는 **2.694–2.770 V**, 상승 상한은 **2.839 V**다. 감지점은 TP7에 연결된 `NT8.1`이다. R114의 초기 0.1%, 65 K에 대한 25 ppm/K, 납땜열 시험값 ±(0.05% + 0.05 Ω)를 적용했다. KOA는 납땜열 편차가 저항값에 따라 달라질 수 있다고 명시한다. 납땜열 항을 두 배로 잡으면 계산 여유는 하강 약 **+19.42 mV**, X61 부하 재기동 약 **+4.31 mV**다. [KOA RN73R 규격](https://www.koaspeer.com/pdfs/RN73R.pdf#page=2) · [TI TPS386000 문턱과 히스테리시스](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [회로도와 PCB의 계산 증빙](data/a3-buck-input-review.json)
 
-| 입력 접점 | 접점·슬롯 구리 저항 | 계산 부하 전류 | NT8.1 예상 전압 | 부하 복귀 여유 |
+3.003 V 공급, 접점당 50 mΩ, 별도 귀환·리플 등 40 mV, 총 효율 하한 75%, U33 50 mΩ와 U2 135 mΩ를 적용했다. 슬롯·선택 전원은 중심선 저항, `VIN_PROTECTED`는 85°C의 저장 동박과 비아 배럴을 면저항으로 계산했다. 아래 두 경우는 A3 카드 쪽 접점 수 비교다. [4개 포트 면저항 추출](data/a3-vin-sheet.json) · [계산 원자료](data/a3-routed-input.json)
+
+| 입력 접점 | 접점·슬롯 구리 저항 | 계산 부하 전류 | NT8.1 예상 전압 | 부하 재기동 여유 |
 | --- | ---: | ---: | ---: | ---: |
-| X61 CN10의 2·24·52 공급 가정 | 33.173 mΩ | 0.448 A | 2.847 V | +37.879 mV |
-| B1 Mini 경로의 5개 공급 접점 | 25.176 mΩ | 0.448 A | 2.851 V | +41.611 mV |
+| X61 CN10의 2·24·52 공급 가정 | 33.173 mΩ | 0.449 A | 2.8444 V | **+5.523 mV** |
+| B1 Mini 경로의 5개 공급 접점 | 25.176 mΩ | 0.449 A | 2.8481 V | **+9.271 mV** |
 
-0.70 A 집중 부하에서 NT8과 U5 사이의 최대 양전원 차이와 5 mV의 국부 오차를 적용하면 U5 dropout에 대한 중심선 모델의 느린 차단 여유는 **+8.260 mV**다. 보호 입력의 실제 실장 커패시터는 명목 **76.52 µF**다. 정상상태 부하 전류까지 동시에 걸리는 `I=C×dV/dt` 비교에서 TPS2553의 최저 제한 0.786 A에 도달하는 슬루율은 명목 C에서 4.42 V/ms, C를 20% 늘린 경우 3.68 V/ms다. 입력 커패시터는 벅이 활성화되기 전에 충전을 시작하고 TPS2553의 상승 시간 사양은 1 µF 시험 조건이므로, 이 비교로 돌입 파형이나 X61 공급 용량을 확정할 수 없다. `TP7`, `TP33`, 션트 전류, `TP6`을 동시에 캡처한다. TPS2553은 과전류에서 먼저 정전류 제한에 들어가며, `FAULT`의 과전류 지연 때문에 짧은 제한 구간은 플래그에 나타나지 않을 수 있다. [현행 입력 계산기](../scripts/check_routed_card_input.py) · [TI TPS2553 §6.5·§8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [실물 확인 순서](a3-b1-bring-up.md)
+0.70 A 집중 부하에서 NT8–U5 최대 차이는 **30.737 mV**, 5 mV의 국부 오차와 10 µV의 감지 배선 오차를 적용한 하강 여유는 **+20.571 mV**다. 이전 57.6 kΩ에서의 면저항 결과는 **−6.30 mV**였다. 세 벅 VIN의 45° 변경 전후 전압차는 30.704 → 30.737 mV다. 전압 여유가 개선된 주된 이유는 분압기 문턱 조정이다. 지정된 R114의 납땜 후 저항을 계측하고, 최저 슬롯 입력에서 TP7, U5 VIN, INPUT_OK, 션트 전류를 동시에 캡처한다. 이 측정에서 공급 하강 중 AUX dropout 이전 차단과 공급 복귀 중 재기동을 확인한다. [회로도·계측 절차](a3-b1-bring-up.md)
 
-### 보호 입력의 면저항 검토
-
-85°C 조건에서 저장된 양전원 동박의 평면 저항과 층간 비아 배럴을 추출했다. 0.70 A 집중 부하의 NT8–U5 최대 전압차는 중심선 모델 **16.143 mV**, 면저항 모델 **30.704 mV**다. 후자의 격자를 세분화한 두 결과는 30.634 mV와 30.704 mV다. 국부 오차·리플을 포함한 기존 예산을 그대로 적용한 면저항 모델의 차단 여유는 **−6.30 mV**다. 이 비교의 부하는 최악 분포를 가정한다. X61에서 실제 부하 분포, 온도, 공급 하강에 따른 NT8·U5 입력·INPUT_OK를 동시에 계측하고 설계 운전 한계를 확정한다. [두 저항 모델과 북쪽 변경안 비교](data/a3-vin-southeast-review.json)
+보호 입력의 실장 커패시터는 명목 **76.52 µF**다. `I=C×dV/dt` 비교에서 정상상태 부하가 동시에 걸릴 경우 TPS2553의 최저 제한 0.786 A에 해당하는 슬루율은 명목 4.40 V/ms, C +20%에서 3.66 V/ms다. 실제 커패시터는 벅 활성 전에 충전을 시작하며 TPS2553의 상승 시간 시험은 1 µF 조건이다. TP33, TP7, TP6과 전류를 동시 캡처해 짧은 전류 제한을 확인한다. [TI TPS2553 §6.5·§8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf)
 
 ## B1에 장착한 A3의 전원 여유
 
@@ -21,10 +21,10 @@ B1에서 `JP1.2–JP1.1`의 PCB 납땜 랜드를 공급 기준으로 삼았다. 
 
 | B1 조건 | JP1 | A3 C134 입력 | A3 전류 | NT8 복귀 여유 |
 | --- | ---: | ---: | ---: | ---: |
-| 3.35 V ±1% 하한, 전원 접점 5개, 55 mΩ | 3.3165 V | 3.230 V | 0.407 A | +328 mV |
-| 같은 설정, 접점 5개를 75 mΩ로 가정 | 3.3165 V | 3.220 V | 0.408 A | +317 mV |
+| 3.35 V ±1% 하한, 전원 접점 5개, 55 mΩ | 3.3165 V | 3.229 V | 0.408 A | +295 mV |
+| 같은 설정, 접점 5개를 75 mΩ로 가정 | 3.3165 V | 3.219 V | 0.409 A | +285 mV |
 | 같은 설정, 전원 접점 하나 개방, 복귀 여유 최저 | 3.3165 V | 3.227 V | 0.407 A | +325 mV |
-| JP1을 3.003 V로 낮춘 계산 조건 | 3.003 V | 2.911 V | 0.455 A | −2.468 mV |
+| JP1을 3.003 V로 낮춘 계산 조건 | 3.003 V | 2.910 V | 0.456 A | −35.030 mV |
 
 C134 양단은 카드 측 슬롯 입력이고, A3 TP7은 보호 스위치 이후의 입력이다. B1 TP9는 R7 출력이며 그 뒤에 소켓까지의 동박과 접점이 있다. JP1의 nominal 설정은 **3.35 V**, 허용 범위는 **3.3165–3.3835 V**로 잡아 납땜 랜드에서 무부하와 부하 중 확인한다. **3.003 V는 카드 쪽 저전압 시험의 기준점**이다. B1에서 저전압을 재현할 때는 JP1을 낮추면서 C134 양단의 실제 전압을 기록한다. [Mini Card Rev. 1.2 §3.4.3](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=55)
 
@@ -34,7 +34,7 @@ C134 양단은 카드 측 슬롯 입력이고, A3 TP7은 보호 스위치 이후
 $kicad = 'C:/Program Files/KiCad/9.0/bin'
 New-Item -Force -ItemType Directory build | Out-Null
 & "$kicad/kicad-cli.exe" sch export netlist --format kicadxml -o build/a3-routed.xml hardware/x61_accel_a3/x61_accel.kicad_sch
-& "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --output build/a3-routed-input.json
+& "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --sheet-receipt docs/data/a3-vin-sheet.json --output build/a3-routed-input.json
 & "$kicad/python.exe" scripts/check_b1_a3_supply.py --a3-netlist build/a3-routed.xml --output build/b1-a3-supply.json
 ```
 

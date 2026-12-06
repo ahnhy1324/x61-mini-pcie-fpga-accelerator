@@ -31,8 +31,8 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def check_bench(a3_netlist):
-    card = check_input(SOURCE, a3_netlist)
+def check_bench(a3_netlist, sheet_receipt=None):
+    card = check_input(SOURCE, a3_netlist, sheet_receipt)
     bench_digest = digest(BENCH)
     report_path = BENCH.with_name('routing-report.json')
     report = json.loads(report_path.read_bytes())
@@ -146,6 +146,7 @@ def check_bench(a3_netlist):
     return {
         'A3_PCB_sha256': card['board_sha256'],
         'A3_schematic_connectivity_sha256': card['net_connectivity_sha256'],
+        'A3_VIN_distribution_model': card['VIN_distribution_model'],
         'B1_PCB_sha256': bench_digest,
         'B1_routing_report_sha256': digest(report_path),
         'R7_MPN': parts['R7']['MPN'],
@@ -178,7 +179,9 @@ def check_bench(a3_netlist):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--a3-netlist', required=True, type=Path)
+    parser.add_argument('--a3-sheet-receipt', type=Path, help='DC sheet extraction matching the A3 PCB')
     parser.add_argument('--output', required=True, type=Path)
     options = parser.parse_args()
-    data = check_bench(options.a3_netlist)
+    receipt = json.loads(options.a3_sheet_receipt.read_bytes()) if options.a3_sheet_receipt else None
+    data = check_bench(options.a3_netlist, receipt)
     options.output.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')

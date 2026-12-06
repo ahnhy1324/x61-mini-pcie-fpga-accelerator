@@ -21,18 +21,24 @@ from card_power_design import INPUT_RESISTOR_ERRORS, design_limits, regulator_li
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
 PORTS = [('U3', '6'), ('U4', '6'), ('U5', '6'), ('NT8', '1')]
+INPUT_TOP = {
+    'TNPW040257K6BEED': (57600, .0002, .01),
+    'RN73R1ETTP5832B25': (58300, .0005, .05),
+}
 
 
-def check_input(source, netlist):
+def check_input(source, netlist, sheet_receipt=None):
     digest = sha256(source.read_bytes()).hexdigest()
     board = pcb.LoadBoard(str(source))
     layers = stack(source, board)
 
-    fitted = {'U2': 'TPS2553DBVR', 'U33': 'TPS2117DRLR', 'R13': 'RC0402FR-0730K1L',
-              'R114': 'TNPW040257K6BEED', 'R115': 'RNCF0402TKY10K0'}
     xml = ElementTree.fromstring(netlist.read_bytes())
     assert source.with_suffix('.kicad_sch').name == xml.findtext('./design/source').replace('\\', '/').rsplit('/', 1)[-1]
     components = {node.get('ref'): node for node in xml.findall('./components/comp')}
+    top_mpn = components['R114'].findtext("./fields/field[@name='MPN']")
+    top_ohm, solder_fraction, solder_ohm = INPUT_TOP[top_mpn]
+    fitted = {'U2': 'TPS2553DBVR', 'U33': 'TPS2117DRLR', 'R13': 'RC0402FR-0730K1L',
+              'R114': top_mpn, 'R115': 'RNCF0402TKY10K0'}
     for ref, mpn in fitted.items():
         component = components[ref]
         footprint = board.FindFootprintByReference(ref)
@@ -41,9 +47,22 @@ def check_input(source, netlist):
 
     vin = solve(board, 'VIN_PROTECTED', ('U2', '6'), PORTS, layers)
     selected = solve(board, 'SELECTED_3V3', ('U33', '2'), [('U2', '1')], layers)
-    transfer = np.asarray(vin['transfer_mOhm']) * .001
+    assert components['R114'].findtext('value').split()[0] == f'{top_ohm / 1000:g}k'
+    transfer_mohm = np.asarray(vin['transfer_mOhm'])
+    if sheet_receipt is not None:
+        assert sheet_receipt['board_sha256'] == digest
+        assert sheet_receipt['net'] == 'VIN_PROTECTED' and sheet_receipt['source'] == ['U2', '6']
+        assert sheet_receipt['ports'] == [list(port) for port in PORTS]
+        grids = sorted(sheet_receipt['meshes'], key=lambda row: row['max_triangle_area_mm2'])
+        assert len(grids) >= 2 and grids[0]['max_triangle_area_mm2'] < grids[1]['max_triangle_area_mm2']
+        assert all(row['KCL_residual_A'] < 1e-5 for row in grids)
+        transfer_mohm = np.asarray(grids[0]['transfer_mOhm'])
+        assert transfer_mohm.shape == (len(PORTS), len(PORTS)) and np.isfinite(transfer_mohm).all()
+        np.testing.assert_allclose(transfer_mohm, transfer_mohm.T, atol=2e-5, rtol=0)
+        np.linalg.cholesky(transfer_mohm)
+    transfer = transfer_mohm * .001
     selected_copper = selected['transfer_mOhm'][0][0]
-    threshold = threshold_limits(57600, top_error=.001 + 65 * 25e-6 + .0002 + .01 / 57600,
+    threshold = threshold_limits(top_ohm, top_error=.001 + 65 * 25e-6 + solder_fraction + solder_ohm / top_ohm,
                                  bottom_error=INPUT_RESISTOR_ERRORS['R115'])
     regulators = design_limits()['regulators']
     regulators['CORE'] = regulator_limits(8724.9, 10000, .004,
@@ -90,7 +109,8 @@ def check_input(source, netlist):
         'fitted_input_parts': fitted, 'supply_corners': CONDITIONS,
         'regulator_voltage_corners': regulators, 'uv_thresholds_V': threshold, 'transfer_ports': PORTS,
         'constant_power_load_W': powers.tolist(),
-        'VIN_positive_copper_transfer_mOhm': vin['transfer_mOhm'],
+        'VIN_positive_copper_transfer_mOhm': transfer_mohm.tolist(),
+        'VIN_distribution_model': 'copper_sheet_with_via_barrels' if sheet_receipt is not None else 'track_centerline',
         'SELECTED_3V3_copper_mOhm': selected_copper, 'cases': cases,
         'maximum_0p70A_pickup_to_U5_drop_mV': mismatch * 1000,
         'minimum_U5_VIN_for_modeled_AUX_load_V': required_aux,
@@ -105,15 +125,18 @@ def check_input(source, netlist):
             'scope': 'C*dV/dt sensitivity only. The bank starts charging before the bucks enable. '
                      'Effective capacitance, switch current, overlap with other loads and host impedance are unmeasured.',
         },
-        'scope': 'Positive trace network with ideal pad/annulus spreading, bounded static constant-power loads and '
-                 'allocated return and ripple drops. Neither scenario represents a measured host supply.',
+        'scope': ('VIN sheet extraction when supplied, otherwise trace centerlines. Slot and mux use trace centerlines. '
+                 'Both models idealize pad and annulus contacts and use bounded static constant-power loads and '
+                  'allocated return and ripple drops. These are calculated host scenarios.'),
     }
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--netlist', type=Path, required=True, help='KiCad XML export of the paired A3 schematic')
+    parser.add_argument('--sheet-receipt', type=Path, help='DC sheet extraction matching the board and VIN ports')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = check_input(SOURCE, args.netlist)
+    receipt = json.loads(args.sheet_receipt.read_bytes()) if args.sheet_receipt else None
+    result = check_input(SOURCE, args.netlist, receipt)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

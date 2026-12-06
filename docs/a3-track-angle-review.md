@@ -1,6 +1,12 @@
 # A3 배선 각도 검토
 
-## 현행 A3 In3 남동쪽 분기와 전원 여유 재검토
+## 현행 A3 벅 입력 배선
+
+U3·U4·U5 각 VIN 패드부터 입력 커패시터 또는 공급 비아까지 수평과 45°로 다시 연결했다. 좁은 패드 출구는 0.30 mm, 대각 전환부는 0.40 mm다. 다음 직선은 U3·U4에서 0.60 mm, U5에서 0.55 mm다. 최소 SW 동박 이격은 **0.150 mm**, 다른 넷 홀 이격은 **0.411 mm**다. 다른 층에 새 비아를 추가하지 않았고 구리 포어 형상과 고속 기준면 검사 창 24곳을 대조했다. [동일 배율 전후 확대](../review/a3-direct-monitor/a3-buck-input-comparison.png) · [좌표 및 독립 CAM 검증](data/a3-buck-input-review.json)
+
+비정형 직선은 **698 → 692개**, 45.1° 초과 두 트랙 접합은 **32곳**이다. 17장 ERC, DRC, 회로도 대조와 미연결은 각 0건이다. 독립 거버 파서의 이번 변경은 F.Cu에서만 검출됐다. U1 동박과 마스크 각 381곳, 홀·슬롯 657개, 넷 418개를 다시 대조했다. R114의 품번과 저항값은 BOM에, 저항값은 CPL에 반영했다. [층별 잔여 위치](../review/a3-direct-monitor/a3-buck-input-remaining.png) · [전원 차단과 재기동 모델](card-input-operating-envelope.md)
+
+## 이전 A3 In3 남동쪽 분기와 전원 여유 재검토
 
 남동쪽 `VIN_PROTECTED` 분기의 1.00–1.50 mm 트랙 다섯 개를 **1.00 mm** 일정 폭으로 연결된 수평과 45° 트랙 두 개로 바꿨다. 길이는 4.487 → 4.567 mm이며, 실제 채운 동박까지 고려한 최소 다른 넷 동박·홀 이격은 **0.15560 / 0.25560 mm**다. 앞서 수정한 서쪽·동쪽 0.80 mm와 USB 보조전원 0.20 mm를 합쳐 이번 검토에서는 네 구간을 정리했다. [남동쪽 전후 확대](../review/a3-direct-monitor/a3-vin-southeast-comparison.png) · [서쪽·동쪽·USB 전후 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png)
 
