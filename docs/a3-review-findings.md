@@ -4,7 +4,7 @@ A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 
 
 ## 배선 각도 추가 검토
 
-A3의 In4 SERDES 전원에 이어 CORE·TX·슬롯·선택 전원의 네 구간에서 반복 폭 전환을 정리해 41개 트랙을 17개로 줄였다. 3 mm 이상 비정형 선분은 0개, 그보다 짧은 비정형 선분은 1,248개다. [최신 선폭·각도·이격 검토](a3-track-angle-review.md) · [네 전원 간선의 수정 전후](../review/a3-direct-monitor/a3-inner-power-width-comparison.png)
+A3의 CORE·TX·슬롯·선택 전원에 이어 동쪽 `VIN_PROTECTED`의 In3·In4 병렬 구간을 각각 0.85 mm 및 0.70 mm 일정 폭으로 다시 그렸다. 3 mm 이상 비정형 선분은 0개, 그보다 짧은 비정형 선분은 1,220개다. [현행 선폭·각도·이격 검토](a3-track-angle-review.md) · [보호 입력 전후](../review/a3-direct-monitor/a3-vin-parallel-width-comparison.png)
 
 ## 최신 A3 항목별 판정
 
