@@ -1,0 +1,22 @@
+# B1 PCIe Interface Bench carrier RFQ and assembly review
+
+The B1 carrier is a 150 × 108 mm, nominal 1.60 mm, four-layer FR-4 board. The CAD uses a JLC04161H-3313 impedance profile with outer signal layers and two solid inner ground layers. The requested review includes the actual material and finished copper stack, an impedance coupon, and as-built trace width and gap. [JLCPCB stackup and impedance guidance](https://jlcpcb.com/impedance) · [B1 stackup and routing evidence](../bench-routing.md)
+
+| Signal group | Artwork width / edge gap | Controlled impedance target |
+|---|---:|---:|
+| Mini PCIe data and both REFCLK pairs | 0.125 / 0.200 mm | 100 Ω differential |
+| CEM data and optional USB data | 0.143 / 0.150 mm | 90 Ω differential |
+
+The package contains 11 Gerbers, separate PTH and NPTH Excellon files, and an IPC-D-356 test netlist. Use the native artwork coordinate origin. Keep the mounting and connector locating holes non-plated. No via fill and cap is requested for B1. Report any finish, stackup or registration changes affecting the drawing, the Samtec locating pegs, the TE Mini connector, or the differential pairs.
+
+## Assembly files
+
+- The quotation BOM covers **29 fitted references**. The top-side SMT file contains **25 placements**, including the two Hirose FFC connectors and the TE Mini PCIe socket.
+- The through-hole reference file gives the coordinates and rotations of **JC1, JP1, JP2 and JU1**. JC1 is the vertical 164-contact Samtec socket. The assembly process should account for 175 through-hole solder joints and connector locating pegs.
+- Eighteen bare-copper test points and six mounting holes have no purchased placement. Jumper R5 is fitted. JU1 is populated for optional USB tests, with pin 1 electrically unconnected. Check D1 and D2 polarity against the schematic and top artwork.
+- The placement file uses the KiCad design origin in mm, with Y up and angles as exported by KiCad. Verify connector pin 1, LED polarity and machine rotation during the assembly review.
+- Quote part numbers for blank KiCad fields are identified separately in the BOM and linked to their sources. JP1 and JP2 use the 5.00 mm Phoenix Contact parts 1715035 and 1715048. [Phoenix Contact terminal-block catalog](https://www.phoenixcontact.com/assets/7ced38fe-f95b-46d3-bea1-41e93f109b03/index.html)
+
+The carrier BOM covers the PCB assembly. Pi 5, the PCIe FFC, external supplies, the baseplate and fasteners are in the fixture documentation. Powered link, insertion, and mechanical load tests remain open. [Mechanical assembly and external parts](../bench-mechanical-design.md) · [A3 and B1 bring-up](../a3-b1-bring-up.md)
+
+For the project, current output hashes and the downloadable archive, see the [B1 KiCad README](../../hardware/pcie_interface_bench/README.md) and [review ZIP](../../review/b1-cam-assembly-rfq.zip).

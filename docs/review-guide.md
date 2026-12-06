@@ -4,6 +4,8 @@
 
 첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 아래 비교 도면에서는 A3 기준판의 층별 자료와 B1 벤치를 볼 수 있습니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [최신 A3 보드와 출력 해시](data/a3-routed-review.json)
 
+[B1 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 29개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다.
+
 ## 화면에서 확인하는 순서
 
 1. 전체 현황의 보드 리비전, 원본 SHA, DRC와 미연결 결과를 읽습니다. DRC 0과 배선 완료는 서로 다른 검사입니다.

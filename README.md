@@ -12,6 +12,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[현행 A3 조립 견적 ZIP](review/a3-routed-assembly-quote.zip)**에는 구매 BOM과 실장 좌표 269개 및 확인한 부품 공급 상태가 있습니다. [부품 조달과 실장비](docs/manufacturing/a3-routed-procurement.md)
 
+**[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
+
 **[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [최종 PCB의 입력 전원 계산](docs/data/a3-routed-input.json) · [현행 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
 
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)

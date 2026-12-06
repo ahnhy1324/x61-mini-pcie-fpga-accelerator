@@ -14,6 +14,8 @@ A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마
 
 **[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
 
+**[현행 B1 CAM·조립 견적 ZIP](../review/b1-cam-assembly-rfq.zip)**에 4층 Gerber, PTH/NPTH Drill, IPC-D-356, BOM 29개와 SMT·관통홀 배치 좌표를 담았다. 표의 B1 금액은 기존 가격 이력이다. [영문 제작·실장 명세](manufacturing/b1-review-package.md)
+
 ## 실제 도면 기준으로 확인할 가공 조건
 
 | 조건 | 현행 A3 CAD와 업체 비교 |

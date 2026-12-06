@@ -64,4 +64,4 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 
 재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.
 
-배선이 끝난 A3와 현재 B1에서 KiCad STEP을 다시 내보내 Mini와 CEM 조립 ZIP을 재생성했다. OpenCascade에서 두 조립물의 형상 유효성을 확인했다. 베이스의 22개 홀과 두 FFC 경로의 명목 할당 47.018 mm를 대조했다. A3의 두 Ø2.60 mm 홀은 Mini 지지대의 명목 중심과 일치하지만, M2.5 나사의 명목 반경 여유는 0.05 mm다. 이 체결부는 홀 가공·실제 나사 치수 및 소켓의 움직임을 포함해 시험 조립한다. 현재 A3 모델의 유전체 몸체는 0.9488 mm다. [기구 데이터와 원본 해시](../review/3d/bench-mechanics/mechanics.json)
+현행 A3와 B1에서 Mini와 CEM 조립 STEP을 다시 생성해 OpenCascade 형상 검사를 통과했다. STEP DATA가 기존 ZIP과 바이트 단위로 일치해 기존 다운로드를 유지했으며, 비교 해시와 현행 PCB 해시를 기록했다. 베이스의 22개 홀과 두 FFC 경로의 명목 할당 47.018 mm를 대조했다. A3의 두 Ø2.60 mm 홀은 Mini 지지대의 명목 중심과 일치한다. M2.5 나사의 명목 반경 여유는 0.05 mm다. 이 체결부는 홀 가공·실제 나사 치수 및 소켓의 움직임을 포함해 시험 조립한다. 현재 A3 모델의 유전체 몸체는 0.9488 mm다. [기구 데이터와 PCB·STEP·렌더 해시](../review/3d/bench-mechanics/mechanics.json)

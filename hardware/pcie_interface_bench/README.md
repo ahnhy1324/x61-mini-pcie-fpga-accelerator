@@ -4,6 +4,8 @@
 
 `pcie_interface_bench.kicad_pro`를 KiCad 9에서 연다. 회로도 5장, 부품 53개, 비교한 numbered pad 327개, 4층 nominal 1.6mm, 외곽 150×108mm다. **실제 배선 세그먼트 2019개, 비아 107개, 미배선 0건이다.** 전체 심각도 DRC 0, 회로도–PCB parity 0과 독립 연결·전원 계산 검사를 통과했다. 제조사 계산으로 100Ω/90Ω 배선 치수를 정했으며, 최종 제조·실물 신호 품질 검증은 남아 있다. [배선 설계와 검증](../../docs/bench-routing.md)을 참고한다.
 
+[제작·조립 검토 ZIP](../../review/b1-cam-assembly-rfq.zip)에서 Gerber·Drill, IPC-D-356, 구매 BOM과 실장 좌표, KiCad 검사 원본 및 캐리어 STEP을 확인한다. [가공 및 조립 명세](../../docs/manufacturing/b1-review-package.md)
+
 | 연결 | 용도 |
 |---|---|
 | JH1 | Pi 5 → Mini PCIe 전용 16핀 FFC 입력 |
