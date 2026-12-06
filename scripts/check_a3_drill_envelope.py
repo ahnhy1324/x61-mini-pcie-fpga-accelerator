@@ -78,9 +78,8 @@ def read_cam(folder, archive, evidence, layers, targets, land_sizes, native_hole
                 center = at(*axis.centroid.coords[0])
             holes.append((center, width, kind, axis))
 
-    assert Counter((kind, axis.geom_type) for _, _, kind, axis in holes) == {
-        ('PTH', 'Point'): 651, ('PTH', 'LineString'): 4, ('NPTH', 'Point'): 2,
-    }
+    assert Counter((kind, axis.geom_type) for _, _, kind, axis in holes) == Counter(
+        (kind, axis.geom_type) for _, kind, axis in native_holes.values())
     matched = {}
     residuals = []
     matched_small = set()
@@ -179,7 +178,7 @@ def measure(board, pcb_sha):
     tracks = list(board.GetTracks())
     vias = [pcb.Cast_to_PCB_VIA(item) for item in tracks if item.Type() == pcb.PCB_VIA_T]
     small = {xy(via.GetPosition()): via for via in vias if pcb.ToMM(via.GetDrillValue()) == SMALL}
-    assert len(small) == 138 and len(vias) == 651
+    assert len(small) == 138 and len(vias) == 652
     land_sizes = {center: pcb.ToMM(via.GetWidth(pcb.F_Cu)) for center, via in small.items()}
     assert all(all(pcb.ToMM(via.GetWidth(layer)) == land_sizes[center] for layer, _ in layers)
                for center, via in small.items())
@@ -246,10 +245,10 @@ def measure(board, pcb_sha):
                         pair = tuple(sorted((drill_center, holes[other_center][0])))
                         pairs[tool][mode][pair] = round(other_gap, 6)
         rows.append(row)
-    return rows, evidence, residual, pairs, board_hole_pairs(list(holes.values()))
+    return rows, evidence, residual, pairs, board_hole_pairs(list(holes.values())), len(holes)
 
 
-def summary(rows, evidence, csv_sha, residual, pairs, board_pairs):
+def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, hole_count):
     cases = []
     land_counts = Counter(row['land_od_mm'] for row in rows)
     for tool in TOOLS:
@@ -314,7 +313,7 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs):
                                   if name.endswith(('_Cu.gbr', '.drl'))},
             'cam_coordinate_convention': 'KiCad absolute X, negated KiCad Y, millimeters',
             'small_via_count': len(rows), 'type_vii_count': sum(bool(row['type_vii_lands']) for row in rows),
-            'cam_copper_layers_cross_checked': 8, 'excellon_holes_and_slots': 657,
+            'cam_copper_layers_cross_checked': 8, 'excellon_holes_and_slots': hole_count,
             'largest_native_to_excellon_center_delta_mm': round(residual, 6),
             'illustrative_radial_loss_mm': ILLUSTRATIVE_RADIAL_LOSS,
             'source_capability': 'https://www.pcbway.com/advanced-pcb-capabilities.html',
@@ -420,10 +419,10 @@ def main():
     parser.add_argument('--svg', required=True, type=Path)
     args = parser.parse_args()
     board = pcb.LoadBoard(str(BOARD))
-    rows, evidence, residual, pairs, board_pairs = measure(board, digest(BOARD.read_bytes()))
+    rows, evidence, residual, pairs, board_pairs, hole_count = measure(board, digest(BOARD.read_bytes()))
     table = csv_bytes(list(rows[0]), rows)
     args.csv.write_bytes(table)
-    report = summary(rows, evidence, digest(table), residual, pairs, board_pairs)
+    report = summary(rows, evidence, digest(table), residual, pairs, board_pairs, hole_count)
     diagram = render_map(board, rows, report)
     args.svg.write_bytes(diagram)
     report['diagram_sha256'] = digest(diagram)

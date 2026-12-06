@@ -10,7 +10,7 @@ NT3의 FPGA 부하 감지점을 유지한 상태에서 `R104.2/R105.1 → U43.15
 
 In1은 저속 감시선과 같은 층의 GND를 유지한다. 구리 면적은 9.477 mm² 줄었고 In6의 감소는 0.718 mm²다. 두 층의 GND는 각각 한 영역으로 연결된다. PCIe·REFCLK·USB의 동박 160개와 검토 창 24개의 기준면 형상이 직전판과 일치한다. In4의 IO 동박은 0.280 mm² 줄었고, 0.10 A 조건의 NT1–FPGA 최대 강하는 두 판본 모두 1.338 mV다. 두 해상도의 열간 모델에서 SERDES 1.1 V의 완만한 저전압 검출 여유는 **+1.070 mV**, 이전 과도응답을 사용한 조건부 복귀 여유는 **+4.066 mV**다. TX는 각각 **+0.691/+0.692 mV**로 여유가 작아 실제 부하 스텝과 USB·PCIe 동시 동작 검증이 남는다. [동박·접지 모델](data/a3-routed-review.json)
 
-KiCad 9.0.7에서 **ERC·DRC·회로도–PCB 불일치·미연결이 모두 0건**이다. 17개 Gerber/Drill 파일을 독립 파서로 다시 읽어 U1 구리 패드 및 마스크 381개와 드릴·슬롯 657개를 대조했다. U43.15는 후면 솔더 랜드와 관통홀 가장자리가 겹치므로 **Ø0.15 mm 드릴에 비전도성 수지 충전·평탄화·동도금 캡(Type VII)**을 지정했다. PCB 공급사는 이 지점을 포함한 166개 가공 좌표를 CAM에서 확인해야 한다. [동일 판본의 가공 명세와 견적 자료](../review/a3-routed-cam-rfq.zip) · [PCBWay Type VII](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
+KiCad 9.0.7에서 **ERC·DRC·회로도–PCB 불일치·미연결이 모두 0건**이다. 17개 Gerber/Drill 파일을 독립 파서로 다시 읽어 U1 구리 패드 및 마스크 381개와 드릴·슬롯 658개를 대조했다. U43.15는 후면 솔더 랜드와 관통홀 가장자리가 겹치므로 **Ø0.15 mm 드릴에 비전도성 수지 충전·평탄화·동도금 캡(Type VII)**을 지정했다. PCB 공급사는 이 지점을 포함한 169개 가공 좌표를 CAM에서 확인해야 한다. [동일 판본의 가공 명세와 견적 자료](../review/a3-routed-cam-rfq.zip) · [PCBWay Type VII](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
 
 ### 배선 완료판의 부하 스텝
 

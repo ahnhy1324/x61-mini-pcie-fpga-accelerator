@@ -20,18 +20,18 @@
     {
       "board": "card",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
+      "sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
       "footprints_total": 308,
-      "pad_objects_total": 1336,
+      "pad_objects_total": 1339,
       "fitted_component_count": 269,
       "smd_components": 269,
       "smd_sides": 2,
-      "smt_joints": 1163,
-      "paste_apertures": 1197,
+      "smt_joints": 1164,
+      "paste_apertures": 1199,
       "th_components": 1,
       "manual_joints": 4,
       "feeder_groups_provisional": 91,
-      "leadless_components_assumed": 14,
+      "leadless_components_assumed": 15,
       "leadless_refs_assumed": [
         "D4",
         "U1",
@@ -39,6 +39,7 @@
         "U4",
         "U5",
         "U6",
+        "U8",
         "U11",
         "U12",
         "U13",
@@ -958,6 +959,13 @@
           ]
         },
         {
+          "identity": "RN73R1ETTP5832B25",
+          "fp": "R_0402_1005Metric",
+          "refs": [
+            "R114"
+          ]
+        },
+        {
           "identity": "RNCF0402TKY10K0",
           "fp": "R_0402_1005Metric",
           "refs": [
@@ -1052,13 +1060,6 @@
           ]
         },
         {
-          "identity": "RN73R1ETTP5832B25",
-          "fp": "R_0402_1005Metric",
-          "refs": [
-            "R114"
-          ]
-        },
-        {
           "identity": "TPD1E10B06DYAR",
           "fp": "D_SOD-523",
           "refs": [
@@ -1095,8 +1096,8 @@
           ]
         },
         {
-          "identity": "TPS3808G18DBVR",
-          "fp": "SOT-23-6",
+          "identity": "TPS3808G18DRVR",
+          "fp": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
           "refs": [
             "U8"
           ]
@@ -3911,14 +3912,58 @@
         },
         {
           "ref": "U8",
-          "mpn": "TPS3808G18DBVR",
-          "identity_source": "PCB_value_fallback",
-          "mpn_verified_field": "",
-          "value": "TPS3808G18DBVR",
-          "fp": "SOT-23-6",
-          "shape_joints": 6,
-          "paste_apertures": 6,
-          "side": "B"
+          "mpn": "TPS3808G18DRVR",
+          "identity_source": "PCB_MPN",
+          "mpn_verified_field": "TPS3808G18DRVR",
+          "value": "TPS3808G18DRVR",
+          "fp": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+          "shape_joints": 7,
+          "paste_apertures": 8,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            }
+          ]
         },
         {
           "ref": "U9",
@@ -4768,12 +4813,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 9.304,
+          "smt": 9.312,
           "manual": 0.328,
-          "xray": 34.3,
+          "xray": 36.75,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 271.15,
-          "partial_cost_krw": 366148
+          "partial_cost_usd": 273.61,
+          "partial_cost_krw": 369470
         },
         {
           "quantity": 10,
@@ -4783,12 +4828,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 18.608,
+          "smt": 18.624,
           "manual": 0.656,
-          "xray": 68.6,
+          "xray": 73.5,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 315.08,
-          "partial_cost_krw": 425469
+          "partial_cost_usd": 320.0,
+          "partial_cost_krw": 432113
         },
         {
           "quantity": 20,
@@ -4798,12 +4843,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 37.216,
+          "smt": 37.248,
           "manual": 1.312,
-          "xray": 92.4,
+          "xray": 99.0,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 358.15,
-          "partial_cost_krw": 483629
+          "partial_cost_usd": 364.78,
+          "partial_cost_krw": 492582
         }
       ]
     },
@@ -5658,7 +5703,7 @@
       ]
     ]
   },
-  "recalculated_at_utc": "2026-12-06T03:14:13.209099+00:00",
+  "recalculated_at_utc": "2026-12-06T16:27:28.719614+00:00",
   "counter_version": 1,
   "counting_basis": {
     "SMT": "Physical copper lands served by actual saved F/B.Paste geometry. Overlapping same-number copper primitives merge; separate connector anchors do not. Multiple EP paste windows count as one joint.",

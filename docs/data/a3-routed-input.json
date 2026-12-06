@@ -1,6 +1,6 @@
 {
-  "board_sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
-  "net_connectivity_sha256": "f83e0f2b87e600c82501dbd619c293a4a55250dafcb19da026470c2b1f6f0ac1",
+  "board_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
+  "net_connectivity_sha256": "3e8b4760c9287e93741ba99c5006590ca1c542c706ebb1897b8a4b7888b8b8b4",
   "fitted_input_parts": {
     "U2": "TPS2553DBVR",
     "U33": "TPS2117DRLR",
@@ -76,28 +76,28 @@
   ],
   "VIN_positive_copper_transfer_mOhm": [
     [
-      68.80922912147223,
-      59.54224814964174,
-      65.72936712161442,
-      30.517968662531995
+      68.80921052617336,
+      59.54224814727504,
+      65.72936711889594,
+      30.517968661108647
     ],
     [
-      59.542248149641324,
-      65.85636421510955,
-      59.54224816229012,
-      30.51796854436228
+      59.54224814727468,
+      65.85636421296252,
+      59.542248159818996,
+      30.51796854304927
     ],
     [
-      65.72936712161449,
-      59.54224816229068,
-      74.85606323681827,
-      30.51796866910588
+      65.72936711889596,
+      59.54224815981945,
+      74.85606323396523,
+      30.51796866762896
     ],
     [
-      30.51796866253194,
-      30.517968544362297,
-      30.51796866910572,
-      46.138711216603994
+      30.51796866110853,
+      30.517968543049264,
+      30.517968667628786,
+      46.13871121553262
     ]
   ],
   "VIN_distribution_model": "copper_sheet_with_via_barrels",
@@ -121,22 +121,22 @@
       "slot_contact_and_copper_mOhm": 33.173400970744666,
       "loads": {
         "currents_A": [
-          0.17399246505739968,
-          0.10137392432702641,
-          0.16098711054810688,
-          0.013183994096553523
+          0.17399246485451164,
+          0.10137392432480007,
+          0.16098711054448492,
+          0.013183994096295353
         ],
-        "total_A": 0.4495374940290865,
+        "total_A": 0.449537493820092,
         "VIN_V": {
-          "U3.6": 2.8292907363054454,
-          "U4.6": 2.8312590808495983,
-          "U5.6": 2.828357328649031,
-          "NT8.1": 2.8443580697448136
+          "U3.6": 2.8292907396046068,
+          "U4.6": 2.8312590809117775,
+          "U5.6": 2.8283573287126647,
+          "NT8.1": 2.844358069800512
         },
-        "hold_margin_mV": 74.02611415013061,
-        "loaded_recovery_margin_mV": 5.479730495249923,
-        "U5_steady_dropout_headroom_mV": 190.80031266421926,
-        "input_allocation_remaining_A": 0.25046250597091346,
+        "hold_margin_mV": 74.02611420582916,
+        "loaded_recovery_margin_mV": 5.47973055094848,
+        "U5_steady_dropout_headroom_mV": 190.8003127278528,
+        "input_allocation_remaining_A": 0.25046250617990795,
         "solver_residual_V": 6.217248937900877e-15,
         "iterations": 10
       }
@@ -167,30 +167,30 @@
       "slot_contact_and_copper_mOhm": 25.17556534304482,
       "loads": {
         "currents_A": [
-          0.1737610325261059,
-          0.10123927105473342,
-          0.16077283569713843,
-          0.013166643109164832
+          0.17376103232414417,
+          0.10123927105258428,
+          0.16077283569363987,
+          0.013166643108916415
         ],
-        "total_A": 0.4489397823871426,
+        "total_A": 0.4489397821792847,
         "VIN_V": {
-          "U3.6": 2.83305907209023,
-          "U4.6": 2.835024796425914,
-          "U5.6": 2.8321269072750086,
-          "NT8.1": 2.8481063615901903
+          "U3.6": 2.833059075383083,
+          "U4.6": 2.835024796486097,
+          "U5.6": 2.8321269073366384,
+          "NT8.1": 2.848106361643926
         },
-        "hold_margin_mV": 77.77440599550722,
-        "loaded_recovery_margin_mV": 9.22802234062654,
-        "U5_steady_dropout_headroom_mV": 194.56989129019675,
-        "input_allocation_remaining_A": 0.25106021761285735,
+        "hold_margin_mV": 77.77440604924291,
+        "loaded_recovery_margin_mV": 9.228022394362222,
+        "U5_steady_dropout_headroom_mV": 194.56989135182656,
+        "input_allocation_remaining_A": 0.25106021782071525,
         "solver_residual_V": 4.884981308350689e-15,
         "iterations": 10
       }
     }
   },
-  "maximum_0p70A_pickup_to_U5_drop_mV": 31.036666197398787,
+  "maximum_0p70A_pickup_to_U5_drop_mV": 31.036666196435515,
   "minimum_U5_VIN_for_modeled_AUX_load_V": 2.637557015984812,
-  "minimum_falling_dropout_margin_mV": 20.270770609714717,
+  "minimum_falling_dropout_margin_mV": 20.270770610677946,
   "inrush_comparison": {
     "fitted_bank_nominal_uF": {
       "C7": 22.0,
@@ -207,10 +207,10 @@
       91.82399999999997
     ],
     "minimum_switch_limit_A": 0.786,
-    "full_steady_load_A": 0.4495374940290865,
+    "full_steady_load_A": 0.449537493820092,
     "slew_mV_per_us_at_limit_plus_steady_load": [
-      4.397053136054804,
-      3.664210946712337
+      4.3970531387860445,
+      3.6642109489883703
     ],
     "ideal_charge_ms_to_3p3V_at_minimum_limit_no_other_load": 0.321267175572519,
     "scope": "C*dV/dt sensitivity only. The bank starts charging before the bucks enable. Effective capacitance, switch current, overlap with other loads and host impedance are unmeasured."

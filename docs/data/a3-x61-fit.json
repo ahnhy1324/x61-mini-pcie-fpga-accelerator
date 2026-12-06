@@ -1,7 +1,7 @@
 {
-  "board_sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
-  "assembly_step_sha256": "c5b5d53ea6a0604b0ff2b94ee5296d89005cb836c48a4060f4c8c9f6f163d06c",
-  "mounting_drill_sha256": "18b1369aff26fdf418c9dda7c802d90d83bddd3552bbd9c04c8ae1f6d4f342b7",
+  "board_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
+  "assembly_step_sha256": "8cfcd2acb375c8e18934cbb5766b54d5e52de5cfb0e32d7fc851788bd54501bd",
+  "mounting_drill_sha256": "2d62fcb5984c848895d17e1574a5edb6db00d0241fbd7cfb6142b2f7c0ff153d",
   "component_models": 269,
   "laminate_step_bounds_mm": [
     100.0,
@@ -68,15 +68,13 @@
     "U14",
     "U2",
     "U31",
-    "U40",
-    "U8"
+    "U40"
   ],
   "height_over_limit_by_datasheet": [
     "U14",
     "U2",
     "U31",
-    "U40",
-    "U8"
+    "U40"
   ],
   "j3_below_laminate_mm": 0.3512,
   "j3_below_seating_datum_mm": 0.2662,
@@ -885,18 +883,18 @@
       "mpn_or_value": "GRT1555C1H131FA02D",
       "step_model": "C_0402_1005Metric",
       "step_bounds_mm": [
-        105.55,
-        -109.1075,
+        102.25,
+        -111.35,
         -0.585,
-        106.05,
-        -108.1075,
+        103.25,
+        -110.85,
         -0.085
       ],
       "body_height_from_seating_mm": 0.5,
       "limit_mm": 1.35,
       "datasheet_max_height_mm": null,
       "datasheet": null,
-      "edge_backset_mm": 11.8425
+      "edge_backset_mm": 9.6
     },
     {
       "ref": "C16",
@@ -5138,21 +5136,21 @@
     {
       "ref": "U8",
       "side": "bottom",
-      "mpn_or_value": "TPS3808G18DBVR",
-      "step_model": "SOT-23-6",
+      "mpn_or_value": "TPS3808G18DRVR",
+      "step_model": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
       "step_bounds_mm": [
-        102.05,
-        -110.4,
-        -1.635,
-        104.95,
-        -107.6,
+        102.6,
+        -110.34,
+        -0.905,
+        104.6,
+        -108.36,
         -0.085
       ],
-      "body_height_from_seating_mm": 1.55,
+      "body_height_from_seating_mm": 0.82,
       "limit_mm": 1.35,
-      "datasheet_max_height_mm": 1.45,
-      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=36",
-      "edge_backset_mm": 10.55
+      "datasheet_max_height_mm": 0.8,
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=33",
+      "edge_backset_mm": 10.61
     },
     {
       "ref": "U9",

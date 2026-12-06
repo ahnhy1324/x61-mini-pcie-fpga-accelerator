@@ -25,7 +25,7 @@ CAPACITORS = {
     'CT_SERDES_AUX_MONITOR': ('U20.3', {'C146': ('GRM0335C1H102JE01D', 1000)}),
     'CT_U20_4': ('U20.2', {'C143': ('GRM0335C1H102JE01D', 1000)}),
     'CT_CORE_GROUP': ('U43.7', {'C144': ('GRT1555C1H471FA02D', 470)}),
-    'CT_U8_RESET': ('U8.4', {'C152': ('GRT1555C1H131FA02D', 130)}),
+    'CT_U8_RESET': ('U8.3', {'C152': ('GRT1555C1H131FA02D', 130)}),
 }
 DIVIDERS = (
     ('IO_1V8', 'NT1', 'U20.10', ('R100',), 'R101'),
@@ -43,10 +43,10 @@ A3_NETS = {
     '/REFCLK_N': 'J1.11 C4.1',
     '/CLK_AC_P': 'C3.2 U1.Y11',
     '/CLK_AC_N': 'C4.2 U1.Y12',
-    'GND': 'R3.2 R5.2 R17.1 R19.1 U20.6 U42.1 U42.2 U43.3 U43.6 U43.17',
+    'GND': 'R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.1 U42.2 U43.3 U43.6 U43.17',
     'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 U20.1 U20.14 U22.14 '
-                     'U42.4 U42.5 U42.6 U43.1 U43.2 U43.4 U8.6',
-    'IO_1V8': 'TP9.1 U6.8 U7.5 U8.5 R4.1 R18.1 R20.1 R21.1 R22.1 R23.1',
+                     'U42.4 U42.5 U42.6 U43.1 U43.2 U43.4 U8.1',
+    'IO_1V8': 'TP9.1 U6.8 U7.5 U8.2 R4.1 R18.1 R20.1 R21.1 R22.1 R23.1',
     'CORE_1V1': 'TP8.1 C71.1',
     'RAW_2V5': 'TP10.1',
     'MONITOR_PG_REF': 'U43.8 U43.9 U43.10 U43.11 U43.12',
@@ -56,8 +56,8 @@ A3_NETS = {
     'CORE_GROUP_OK': 'R118.2 TP37.1 U43.5 U22.5',
     'AUX_EN': 'R121.1 U22.6 U22.9 U5.1',
     'AUX_GROUP_OK': 'R119.2 TP38.1 U20.17 U20.18 U22.10',
-    'ALL_RAILS_OK': 'R122.1 TP5.1 U22.8 U8.3',
-    'PROGRAM_N': 'R20.2 U8.1 TP1.1 U1.W3',
+    'ALL_RAILS_OK': 'R122.1 TP5.1 U22.8 U8.4',
+    'PROGRAM_N': 'R20.2 U8.6 TP1.1 U1.W3',
     'INIT_N': 'R21.2 TP2.1 U1.V3',
     'DONE': 'R22.2 TP3.1 U1.Y3 U10.1',
     'PERST_N': 'J1.22 R5.1 U7.2',
@@ -73,7 +73,7 @@ A3_EXACT = {
 }
 MPNS = {
     'U1': 'LFE5UM-25F-8BG381C', 'U6': 'W25Q32JWZPIQ', 'U7': 'SN74LVC1G07DCKR',
-    'U8': 'TPS3808G18DBVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
+    'U8': 'TPS3808G18DRVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
     'U42': 'TMP302ADRLR', 'U43': 'LTC2962HUD#PBF',
 }
 PROFILES = {
@@ -153,7 +153,7 @@ def inspect_a3(nets, parts):
         dividers[rail] = {'sense_pin': pin, 'pickup': tie or 'CORE_1V1, R102.1',
                           'upper': {ref: resistance(parts, ref) for ref in upper},
                           'lower': {lower: resistance(parts, lower)}, 'nominal_fall_v': nominal_ref * ratio}
-    timing = startup_timing(nets)
+    timing = startup_timing(nets, supervisor_mr_pin='4')
     subtotal = timing['serial_subtotal_with_u43_estimate_ms']
     # Equation 8 is a nominal curve. Adding its fixed term to the current-corner model
     # is a sensitivity calculation, rather than a specification for the corner.

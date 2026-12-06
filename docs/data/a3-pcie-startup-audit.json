@@ -6,7 +6,7 @@
       "hardware/x61_accel_a3/decoupling.kicad_sch": "e21bcbd4a9984e7d9d517944d2d82f8f8a9bce83ab53d9c05931c23e9595890e",
       "hardware/x61_accel_a3/filters.kicad_sch": "f7b25219239bdd1d55df1a4a426eaa624313e344441bd5efad58b65730e5d111",
       "hardware/x61_accel_a3/fpga_supply.kicad_sch": "bef61a6da5f0d10acf8daa866af229ceb8a3bb18580402341842f23422aba835",
-      "hardware/x61_accel_a3/power.kicad_sch": "14d8d0bb4ba14a0295eec3d897cb4f83bc1623e8b9efcaea46e516f78cbcbfde",
+      "hardware/x61_accel_a3/power.kicad_sch": "c7475a3e7492eb9953b5024d0e7585d2f8a97b1acb8274b452fe5acf785d5f9c",
       "hardware/x61_accel_a3/power_kelvin.kicad_sch": "ecd9f5b5452ca9b73c7f0b54be992ebcf79d2ab1e8d9db5f7ce5e980baefa43e",
       "hardware/x61_accel_a3/power_sense_analog.kicad_sch": "98d1fa602414185bba14a3a8381fe10c59dc8c070abcca5105dbd07a579f9d6f",
       "hardware/x61_accel_a3/power_sense_main.kicad_sch": "0ff33f61b0764f48f37ed882e174a3e1a73a18bd874ed709ca090aca6d12925e",
@@ -20,10 +20,10 @@
       "hardware/x61_accel_a3/usb_port.kicad_sch": "d6cdafd5bf81a46a841477f5ca99a0601ea7e6f8452acf8235c27cf7228ed6fd",
       "hardware/x61_accel_a3/x61_accel.kicad_sch": "fbc4a81d1edb74e69c7565d2b343bf0a2a73294fabcb8ec173579f34bf43b8cf",
       "hardware/x61_accel_a3/x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
-      "hardware/x61_accel_a3/x61_hw.kicad_sym": "e71e335d8b4dac212c09b5446644ecd78c53235f8675d45d01bef6720110cee3"
+      "hardware/x61_accel_a3/x61_hw.kicad_sym": "4b776732ce5e300643876e54036ef0a433b394637388d1051db6ffa31ff46408"
     },
-    "pcb_sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
-    "net_membership_sha256": "5ee87c6d01964fdbf514724a0c82427daed19ac24074ea748fb9c622cfe0d6c2",
+    "pcb_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
+    "net_membership_sha256": "135387d2fdc5b082a2cbdc7d5462eb73a69f994fd5753884175f96d7a6c492b6",
     "net_count": 418,
     "connections": {
       "/CLKREQ_N": [
@@ -56,7 +56,9 @@
         "U42.2",
         "U43.17",
         "U43.3",
-        "U43.6"
+        "U43.6",
+        "U8.5",
+        "U8.7"
       ],
       "VIN_PROTECTED": [
         "C151.1",
@@ -74,7 +76,7 @@
         "U43.1",
         "U43.2",
         "U43.4",
-        "U8.6"
+        "U8.1"
       ],
       "IO_1V8": [
         "R18.1",
@@ -86,7 +88,7 @@
         "TP9.1",
         "U6.8",
         "U7.5",
-        "U8.5"
+        "U8.2"
       ],
       "CORE_1V1": [
         "C71.1",
@@ -145,13 +147,13 @@
         "R122.1",
         "TP5.1",
         "U22.8",
-        "U8.3"
+        "U8.4"
       ],
       "PROGRAM_N": [
         "R20.2",
         "TP1.1",
         "U1.W3",
-        "U8.1"
+        "U8.6"
       ],
       "INIT_N": [
         "R21.2",
@@ -214,7 +216,7 @@
       ],
       "CT_U8_RESET": [
         "C152.1",
-        "U8.4"
+        "U8.3"
       ]
     },
     "timing_parts": {

@@ -1,12 +1,12 @@
 # A3 배선 완료판 조달과 실장 견적
 
-현행 A3의 검토 BOM 301행, 검토 CPL 271행과 KiCad PCB를 대조했다. 조립 견적용 BOM과 CPL에는 같은 **269개 실장 Ref**가 들어 있다. J1 골드핑거와 J2 포고 랜드는 기판의 동박 구조다. R1/R2는 DNP이며, PCB 테스트포인트와 구리 전용 넷타이에는 구매 부품이나 배치 좌표를 지정하지 않았다. PCB 원본 SHA-256은 `bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290`이다. [조립 BOM·CPL과 해시](../../review/a3-routed-assembly-quote.zip) · [KiCad·회로·제조 검토본](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+현행 A3의 검토 BOM 301행, 검토 CPL 271행과 KiCad PCB를 대조했다. 조립 견적용 BOM과 CPL에는 같은 **269개 실장 Ref**가 들어 있다. J1 골드핑거와 J2 포고 랜드는 기판의 동박 구조다. R1/R2는 DNP이며, PCB 테스트포인트와 구리 전용 넷타이에는 구매 부품이나 배치 좌표를 지정하지 않았다. PCB 원본 SHA-256은 `e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21`이다. [조립 BOM·CPL과 해시](../../review/a3-routed-assembly-quote.zip) · [KiCad·회로·제조 검토본](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
 
 ## 소량 조달 결과
 
-견적 BOM의 `Quote MPN`은 269개 실장 Ref 전체를 채웠다. KiCad의 지정품번 79개와 값·풋프린트를 다시 대조한 기존 지정 34개에 더해, 남은 156개를 **19종의 저항·커패시터**로 지정했다. 새 항목은 원본 CAD 해시, Ref, 값, 풋프린트와 대조하며 원본 `MPN` 필드와 별도로 추적한다. 예를 들어 R40은 온도와 공차를 포함해 872.36–901.64 kΩ인 887 kΩ을 지정했으며 TI의 855–920 kΩ 범위 안이다. R43의 USB 출력 방전용 100 Ω에는 0402 펄스 대응품을 지정했다. 10 µF 네 곳은 Murata의 0603 X7R 부품과 최대 높이 1.00 mm를 대조했으며, 바이어스와 온도에서의 실효 용량, 돌입 및 리플은 조립 후 계측 항목이다. [19종의 Ref별 지정 근거](a3-routed-passive-selections.json) · [R40 TI 권장 범위](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=6) · [방전 저항 사양](https://www.vishay.com/en/product/20043/) · [10 µF Murata 도면](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2)
+견적 BOM의 `Quote MPN`은 269개 실장 Ref 전체를 채웠다. KiCad의 지정품번 80개와 값·풋프린트를 다시 대조한 기존 지정 33개에 더해, 남은 156개를 **19종의 저항·커패시터**로 지정했다. 새 항목은 원본 CAD 해시, Ref, 값, 풋프린트와 대조하며 원본 `MPN` 필드와 별도로 추적한다. 예를 들어 R40은 온도와 공차를 포함해 872.36–901.64 kΩ인 887 kΩ을 지정했으며 TI의 855–920 kΩ 범위 안이다. R43의 USB 출력 방전용 100 Ω에는 0402 펄스 대응품을 지정했다. 10 µF 네 곳은 Murata의 0603 X7R 부품과 최대 높이 1.00 mm를 대조했으며, 바이어스와 온도에서의 실효 용량, 돌입 및 리플은 조립 후 계측 항목이다. [19종의 Ref별 지정 근거](a3-routed-passive-selections.json) · [R40 TI 권장 범위](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=6) · [방전 저항 사양](https://www.vishay.com/en/product/20043/) · [10 µF Murata 도면](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2)
 
-이전 부품비 기준판에서 추가·변경된 실장 항목 **29개**를 모두 조회했다. U1은 실제 품명과 같은 주문 품번을 명시한 변경이다. 동일 MPN인 기존 부품도 합산해 현재 BOM의 **18종·30개 Ref**를 수량 계산에 반영했다. 공개 페이지의 수량과 가격은 2026-12-06 조회 기록이며 공급 예약과 한국 배송을 확인해야 한다. [유통사별 관측 기록](a3-routed-procurement-observations.json)
+이전 부품비 기준판에서 추가·변경된 실장 항목 **30개**를 모두 조회했다. U1은 실제 품명과 같은 주문 품번을 명시한 변경이다. 동일 MPN인 기존 부품도 합산해 현재 BOM의 **19종·31개 Ref**를 수량 계산에 반영했다. 공개 페이지의 수량과 가격은 2026-12-06 조회 기록이며 공급 예약과 한국 배송을 확인해야 한다. [유통사별 관측 기록](a3-routed-procurement-observations.json)
 
 | 대상 | 확인 결과 |
 | --- | --- |
@@ -16,14 +16,16 @@
 | U43 `LTC2962HUD#PBF` | DigiKey에 정확한 H 등급 튜브 품번이 등록돼 있고 조회 스냅샷에는 71개, $9.56/개, 10개부터 $7.436/개가 표시된다. 튜브 실장 또는 재포장 비용을 조립 견적에서 확인한다. [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2962HUD-PBF/9555593) |
 | R9, R114, C25, C79/C161 | R9는 정확한 품번의 소량 가격과 재고를 확정하지 못했다. R114 KOA RN73R1ETTP5832B25의 미국 DigiKey 표시는 소량 잘라낸 테이프 기준 1개 $0.13, 10개부터 $0.108/개다. C25 및 C79/C161은 유통사·지역 스냅샷이 달라 실제 주문 가능 수량을 재확인해야 한다. [R9](https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070) · [R114](https://www.digikey.com/en/products/detail/koa-speer-electronics-inc/RN73R1ETTP5832B25/10005839) · [C25](https://www.lcsc.com/product-detail/C140782.html) · [C79/C161](https://www.digikey.com/en/products/detail/tdk/C0603X7S1A104K030BC/3648561) |
 
+U8의 WSON TPS3808G18DRVR는 DigiKey에 소량 포장 품번이 등록돼 있다. 지역별 재고가 달라 실제 수량과 단가는 견적에서 다시 확인한다. TI가 명시한 소형 릴 포장 품번은 TPS3808G18DRVT다. [DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G18DRVR/1979166) · [TI 품번과 포장](https://www.ti.com/product/TPS3808/part-details/TPS3808G18DRVR)
+
 SERDES/TX 분압기의 조달 대체품은 같은 풋프린트와 저항값 외에도 공차·온도계수·납땜 후 편차를 만족해야 한다. 앞선 비교에서 ±0.05%, ±10 ppm/°C 쌍을 적용한 TX 검출 여유가 음수였으므로 이 가격 조사에서는 선정 부품을 변경하지 않았다. 45K FPGA도 핀·사용 뱅크·전력·기동 조건을 다시 검증해야 하는 별도 후보로 취급한다. [기존 감시 오차 예산과 선정 근거](../card-direct-monitor.md#회로와-문턱)
 
 ## 수량별 계획값
 
 | 수량 | 공개 가격이 있는 25개 Ref의 부품비 소계 | 현행 PCB의 실장 공정비 일부 |
 | ---: | ---: | ---: |
-| 5장 | $253.77 | $271.15 |
-| 10장 | $483.38 | $315.08 |
-| 20장 | $955.75 | $358.15 |
+| 5장 | $253.77 | $273.61 |
+| 10장 | $483.38 | $320.00 |
+| 20장 | $955.75 | $364.78 |
 
-부품 소계는 내역별 MOQ와 주문 배수를 반영한다. 백오더의 표시 가격은 포함하고 2.40 kΩ 릴과 가격 미확인 품목은 소계에서 제외했다. **카드 1장당 269개 실장 Ref의 완전한 부품비는 미확정**이다. 실장 공정비에는 보존된 JLCPCB 공개 요금 모형을 적용했다. A3 원본에서 양면 SMT 269개, 납땜 접점 1,163개, 페이스트 개구 1,197개, USB-C 수작업 관통 접점 4개, 잠정 공급 그룹 91종을 확인했다. 두 비용은 서로 다른 출처의 계획값으로 실제 완성품 견적은 업체가 CAM, 자재, 실장 및 검사를 함께 검토한 뒤 확정한다. [실장 공정 계산 원자료](assembly-cost-model.json) · [JLCPCB 실장 요금표](https://jlcpcb.com/help/article/pcb-assembly-price)
+부품 소계는 내역별 MOQ와 주문 배수를 반영한다. 백오더의 표시 가격은 포함하고 2.40 kΩ 릴과 가격 미확인 품목은 소계에서 제외했다. **카드 1장당 269개 실장 Ref의 완전한 부품비는 미확정**이다. 실장 공정비에는 보존된 JLCPCB 공개 요금 모형을 적용했다. A3 원본에서 양면 SMT 269개, 납땜 접점 1,164개, 페이스트 개구 1,199개, USB-C 수작업 관통 접점 4개, 잠정 공급 그룹 91종을 확인했다. 두 비용은 서로 다른 출처의 계획값으로 실제 완성품 견적은 업체가 CAM, 자재, 실장 및 검사를 함께 검토한 뒤 확정한다. [실장 공정 계산 원자료](assembly-cost-model.json) · [JLCPCB 실장 요금표](https://jlcpcb.com/help/article/pcb-assembly-price)

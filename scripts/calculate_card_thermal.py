@@ -61,7 +61,7 @@ def checked_thermal_circuit(fresh_netlist):
         assert read_netlist(fresh_netlist) == (nets, parts), 'Fresh KiCad netlist differs from the review archive'
 
     connections = {
-        'GND': {'U42.1', 'U42.2', 'C151.2', 'TP11.1'},
+        'GND': {'U42.1', 'U42.2', 'C151.2', 'TP11.1', 'U8.5', 'U8.7'},
         'VIN_PROTECTED': {'U42.4', 'U42.5', 'U42.6', 'C151.1', 'R116.1', 'U20.1', 'U20.14', 'TP7.1'},
         'INPUT_OK': {'U42.3', 'U20.16', 'R116.2', 'U4.1', 'U22.1', 'TP35.1'},
         'SENSE_VIN_PROTECTED': {'U20.9', 'R114.2', 'R115.1'},
@@ -70,13 +70,13 @@ def checked_thermal_circuit(fresh_netlist):
         'CT_SERDES_AUX_MONITOR': {'U20.3', 'C146.1'},
         'CT_U20_4': {'U20.2', 'C143.1'},
         'CT_CORE_GROUP': {'U43.7', 'C144.1'},
-        'CT_U8_RESET': {'U8.4', 'C152.1'},
-        'PROGRAM_N': {'U8.1', 'U1.W3', 'TP1.1'},
+        'CT_U8_RESET': {'U8.3', 'C152.1'},
+        'PROGRAM_N': {'U8.6', 'U1.W3', 'TP1.1'},
     }
     assert 'U21' not in parts
     assert parts['U1'][2] == 'LFE5UM-25F-8BG381C'
     assert parts['U42'][2] == 'TMP302ADRLR' and parts['U20'][0] == 'TPS386000RGPR'
-    assert parts['U43'][2] == 'LTC2962HUD#PBF' and parts['U8'][0] == 'TPS3808G18DBVR'
+    assert parts['U43'][2] == 'LTC2962HUD#PBF' and parts['U8'][0] == 'TPS3808G18DRVR'
     assert parts['R116'][0] == '91k 1%' and parts['C151'][0] == '100n 10V X7R'
     assert {('U42', str(pin)) for pin in range(1, 7)} == {pin for pins in nets.values()
                                                             for pin in pins if pin[0] == 'U42'}
@@ -92,7 +92,7 @@ def checked_thermal_circuit(fresh_netlist):
     }
     for ref, mpn in timing_parts.items():
         assert parts[ref][2] == mpn and (ref, '2') in nets['GND'], ref
-    timing = startup_timing(nets)
+    timing = startup_timing(nets, supervisor_mr_pin='4')
     assert timing == manifest['verification']['startup_timing'], 'The archive timing evidence needs regeneration'
     proof = {'netlist_member': 'Evidence/net.xml', 'schematic_inputs_sha256': source_hashes,
              'connections': {net: sorted(pins) for net, pins in connections.items()},

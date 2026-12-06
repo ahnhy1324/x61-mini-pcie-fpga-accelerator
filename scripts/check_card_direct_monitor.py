@@ -93,7 +93,7 @@ def check_review_nets(nets):
             'input_fault_pullup': 'R15.1 SELECTED_3V3'}
 
 
-def startup_timing(nets):
+def startup_timing(nets, supervisor_mr_pin='3'):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
     input_nominal_nF = 12.4
@@ -108,7 +108,7 @@ def startup_timing(nets):
     assert {('U22', '5'), ('U43', '5')} <= nets['CORE_GROUP_OK']
     assert {('U22', '6'), ('U22', '9'), ('U5', '1')} <= nets['AUX_EN']
     assert {('U20', '17'), ('U20', '18'), ('U22', '10')} <= nets['AUX_GROUP_OK']
-    assert {('U22', '8'), ('U8', '3')} <= nets['ALL_RAILS_OK']
+    assert {('U22', '8'), ('U8', supervisor_mr_pin)} <= nets['ALL_RAILS_OK']
     serial_without_u43_ms = input_max_ms + u20_ct1_max_ms + aux_group_max_ms + u8_max_ms
     return {'u20_protected_input_C_nF': input_nominal_nF, 'u20_input_model_min_ms': input_min_ms,
             'u20_input_model_max_ms': input_max_ms, 'tmp302_typical_startup_ms': 35,

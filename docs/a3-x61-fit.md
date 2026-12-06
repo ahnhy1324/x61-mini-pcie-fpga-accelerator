@@ -1,19 +1,19 @@
 # A3 X61 WWAN 장착 검토
 
-현행 A3의 하면 IC 5개는 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+현행 A3의 하면 IC 4개는 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 ## 실장 높이와 수정 방향
 
 | 부품 | 현행 발주 품번 | 현행 STEP | 도면 최대 | 수정 경로 |
 | --- | --- | ---: | ---: | --- |
 | U2·U31 | TPS2553DBVR | 1.550 mm | 1.450 mm | 같은 품번을 상면으로 이설하는 안과 DRV 0.80 mm 패키지로 바꾸는 안을 비교한다. DRV를 쓰면 EN·FAULT 핀과 노출 패드 처리, 온도별 최대 RON 변경을 반영하고 슬롯·USB 입력 여유를 재계산한다. [TI 데이터시트](https://www.ti.com/lit/ds/symlink/tps2553.pdf) |
-| U8 | TPS3808G18DBVR | 1.550 mm | 1.450 mm | 같은 G18 임계치의 TPS3808G18DRVR WSON은 최대 0.80 mm다. SENSE/RESET을 포함한 6핀 재매핑과 EP 접지, CT 및 VDD 바이패스 동선을 검증한다. [TI 핀 표와 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
+| U8 | TPS3808G18DRVR | 0.820 mm | 0.800 mm | WSON을 현행 PCB와 BOM에 반영했다. 데이터시트 기준 하면 한도까지 0.550 mm 여유다. [TI 핀 표와 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
 | U14 | 93LC56BT-I/OT | 1.550 mm | 1.450 mm | 같은 128×16 Microwire EEPROM의 2×3 mm DFN 계열 또는 상면 이설을 검토한다. DFN 선택 시 핀 번호와 NC·EP 처리, FT232H 연결을 다시 확인한다. [Microchip SOT-23 도면](https://ww1.microchip.com/downloads/en/DeviceDoc/21794b.pdf#page=14) · [DFN 품번](https://www.digikey.com/en/products/detail/microchip-technology/93LC56BT-I-MC/857484) |
 | U40 | TPS22918DBVR | 1.550 mm | 1.450 mm | 상면 이설을 우선 검토한다. VBUS/OUT·CT·QOD 경로를 다시 배선하고 브리지 돌입전류 및 출력 방전 조건을 대조한다. [TI 부품 정보](https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR) |
 
 C94와 C132·C133·C137·C138·C139의 KiCad 공용 0805 모델은 1.250 mm로 표시된다. 두 발주 품번의 몸체 두께는 0.85 ± 0.10 mm다. 최대 몸체 0.95 mm 기준으로 하면 한도까지 0.40 mm가 남는다. 패키지 도면 최대 높이와 STEP 공용 모델의 형상을 각각 기록했고, 최종 장착 판정에는 납땜 및 기판 공차와 굽힘을 적용한다. [Samsung 4.7 µF 품번](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [Samsung 22 µF 품번](https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do)
 
-U8 WSON 시험 회로도에서 DBV→DRV 핀을 `1→6 PROGRAM_N`, `2→5 GND`, `3→4 ALL_RAILS_OK`, `4→3 CT_U8_RESET`, `5→2 IO_1V8`, `6→1 VIN_PROTECTED`로 바꾸고 EP 7번을 GND로 연결했다. 내보낸 넷리스트와 ERC 0건으로 검증했다. 기존 U8 위치 인근을 시험한 PCB에서는 `PROGRAM_N`·`CT_U8_RESET` 비아 및 주변 동박 간격이 부족했다. 현재 출도 검토 자료에는 기존 부품과 배치를 사용한다. [TI Table 5-1과 DRV0006A 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf)
+U8의 핀은 `1 VIN_PROTECTED`, `2 IO_1V8`, `3 CT_U8_RESET`, `4 ALL_RAILS_OK`, `5 GND`, `6 PROGRAM_N`, `7 EP/GND`다. C152의 130 pF는 유지하고 U8의 남서쪽으로 옮겼다. CT는 B.Cu 0.125 mm의 수평·수직·45°로 1.930 mm를 연결하며 비아는 없다. In6 기준면이 중심선 전 구간을 덮는다. 인접 동박 비교 창의 커버리지는 94.53%에서 84.75%로 줄었으며 CT 기생 용량과 리셋 지연은 실물에서 측정한다. U8 EP의 페이스트 개구 두 곳은 구리 랜드의 약 62.0%를 덮는다. U8.7 두 곳과 C152.2 한 곳의 기존 관통 비아를 IPC-4761 Type VII 충전·평탄화·캡 목록에 추가했다. [배선 전후 확대](../review/a3-direct-monitor/a3-u8-wson-comparison.png) · [넷리스트·CAM 대조](data/a3-u8-wson-review.json) · [TI Table 5-1과 DRV0006A 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf)
 
 ## 삽입부·체결부·USB-C
 

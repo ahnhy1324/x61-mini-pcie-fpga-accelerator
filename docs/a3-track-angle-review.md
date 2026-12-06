@@ -1,6 +1,10 @@
 # A3 배선 각도 검토
 
-## 현행 A3 JTAG·상태 신호 인출
+## 현행 A3 U8 WSON 전환
+
+하면의 U8을 최대 0.80 mm WSON으로 바꾸고 C152를 U8 남서쪽에 옮겼다. CT는 비아 없이 B.Cu 0.125 mm, 1.930 mm이며 In6 접지 기준면을 따라간다. 전원·신호 배선을 기존 8층에서 직접 지정하고 수평·수직·45°로 그렸다. 비정형 선분은 471 → 468개다. [전후 확대](../review/a3-direct-monitor/a3-u8-wson-comparison.png) · [넷리스트·CAM 검사](data/a3-u8-wson-review.json)
+
+## 이전 A3 JTAG·상태 신호 인출
 
 고정된 패드와 비아 사이에서 `JTAG_TDO_MUX`, `JTAG_ISOLATE_N`, `FT_TCK`, `IO_OK`, `/debug/DONE_BUF`의 다섯 구간을 0.100 mm 폭의 수평·수직·45° 경로로 다시 그렸다. DONE LED 버퍼의 U10.6 랜드 위 중복 배선을 제거했다. 전체 비정형 선분은 478 → 471개이고 모두 1 mm 미만이다. 패드·비아·분기를 제외한 두 트랙 접합의 45.1° 초과 굽힘은 0곳이다. [같은 좌표의 수정 전후](../review/a3-direct-monitor/a3-debug-entries-comparison.png) · [현행 8층 잔여 위치](../review/a3-direct-monitor/a3-debug-entries-remaining.png)
 

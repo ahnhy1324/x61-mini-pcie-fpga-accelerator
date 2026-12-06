@@ -126,6 +126,6 @@ Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 �
 
 ## 현행 A3의 리셋 연결과 파형 검증
 
-C147.1과 C166.1은 CT_VIN_MONITOR에서 U20.4 CT2에 연결되며 두 커패시터의 반대편은 GND다. U8.4에는 C152 130 pF를 사용한다. 현행 회로도의 핀과 설치 품번을 확인하는 [계산 JSON](thermal-environment-calculation.json)에 이 연결과 외부 지연 계산을 함께 기록했다.
+C147.1과 C166.1은 CT_VIN_MONITOR에서 U20.4 CT2에 연결되며 두 커패시터의 반대편은 GND다. WSON U8.3에는 C152 130 pF를 사용한다. 현행 회로도의 핀과 설치 품번을 확인하는 [계산 JSON](thermal-environment-calculation.json)에 이 연결과 외부 지연 계산을 함께 기록했다.
 
 전원 유효, U42 공급, INPUT_OK, 각 레일, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST#, REFCLK와 링크 상태를 동일 시간축에 기록한다. 온도만 낮아져 U42가 공통 출력 INPUT_OK를 놓고 U20 공급과 SENSE2가 정상인 경우 입력 CT2를 다시 시작하지 않는다. 보호 입력도 하강한 경우에는 SENSE2의 상승과 CT2 복귀가 추가된다. 정상 기동, 고온 기동, brownout 복귀 및 온도 차단 후 복귀를 각각 시험한다. X61과 B1에서 호스트 리셋 파형을 각각 기록하고 구성·Detect 완료 시점을 비교한다. [현행 온도 시험 절차](thermal-environment-design.md#조립품-시험과-합격-조건) · [실제 측정 위치](../review/a3-direct-monitor/a3-thermal-probe-map.svg)

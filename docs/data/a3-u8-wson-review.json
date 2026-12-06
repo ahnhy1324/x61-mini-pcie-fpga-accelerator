@@ -1,0 +1,556 @@
+{
+  "before_sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
+  "after_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
+  "via": {
+    "net": "VIN_PROTECTED",
+    "xy_mm": [
+      104.15,
+      108.2
+    ],
+    "hole_mm": 0.2,
+    "land_mm": 0.4
+  },
+  "VIN_PROTECTED_source_connected_pads_before_after": [
+    31,
+    31
+  ],
+  "IO_1V8_source_connected_pads_before_after": [
+    87,
+    87
+  ],
+  "GND_source_connected_pads_before_after": [
+    338,
+    339
+  ],
+  "ct_reference_before_after": [
+    {
+      "net": "CT_U8_RESET",
+      "group": "supervisor_timing",
+      "signal_layer": "B.Cu",
+      "reference_layer": "In6.Cu",
+      "reference_relationship": "adjacent_ground",
+      "reference_geometry": "Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.",
+      "dielectric_mm": 0.0994,
+      "trace_length_mm": 1.7849242,
+      "raw_centerline_without_plane_mm": 0.0,
+      "centerline_gap_outside_explicit_launches_mm": 0.0,
+      "comparison_window_area_mm2": 1.6928422,
+      "comparison_window_without_plane_mm2": 0.0925769,
+      "comparison_window_coverage_fraction": 0.9453127,
+      "zone_only_raw_centerline_gap_mm": 0.0,
+      "zone_only_centerline_gap_outside_explicit_launches_mm": 0.0,
+      "zone_only_comparison_window_without_plane_mm2": 0.0925769,
+      "ground_track_or_pad_closes_zone_gap_mm": 0.0,
+      "window_definition": "Trace copper width +3x actual adjacent dielectric each side; spatial screening only, not an EMI or impedance pass threshold.",
+      "excluded_launches": "Own signal via radius0.55mm; PCIe/REFCLK Mini Card edge Y>=118.05mm. Raw gaps above are not hidden.",
+      "missing_centerline_geometry": {
+        "type": "LineString",
+        "coordinates": []
+      },
+      "missing_window_geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              105.39246066408349,
+              109.7051461678645
+            ],
+            [
+              105.352728,
+              109.6945
+            ],
+            [
+              105.352726,
+              109.6945
+            ],
+            [
+              105.247272,
+              109.6945
+            ],
+            [
+              105.24727,
+              109.6945
+            ],
+            [
+              105.145416,
+              109.721791
+            ],
+            [
+              105.145407,
+              109.721795
+            ],
+            [
+              105.054085,
+              109.77452
+            ],
+            [
+              104.979519,
+              109.849086
+            ],
+            [
+              104.926794,
+              109.940408
+            ],
+            [
+              104.92679,
+              109.940417
+            ],
+            [
+              104.899499,
+              110.04227
+            ],
+            [
+              104.899499,
+              110.147729
+            ],
+            [
+              104.9101451678645,
+              110.18746166408349
+            ],
+            [
+              105.39246066408349,
+              109.7051461678645
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "net": "CT_U8_RESET",
+      "group": "supervisor_timing",
+      "signal_layer": "B.Cu",
+      "reference_layer": "In6.Cu",
+      "reference_relationship": "adjacent_ground",
+      "reference_geometry": "Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.",
+      "dielectric_mm": 0.0994,
+      "trace_length_mm": 1.9298759,
+      "raw_centerline_without_plane_mm": 0.0,
+      "centerline_gap_outside_explicit_launches_mm": 0.0,
+      "comparison_window_area_mm2": 1.791648,
+      "comparison_window_without_plane_mm2": 0.2732881,
+      "comparison_window_coverage_fraction": 0.8474655,
+      "zone_only_raw_centerline_gap_mm": 0.0,
+      "zone_only_centerline_gap_outside_explicit_launches_mm": 0.0,
+      "zone_only_comparison_window_without_plane_mm2": 0.2732881,
+      "ground_track_or_pad_closes_zone_gap_mm": 0.0,
+      "window_definition": "Trace copper width +3x actual adjacent dielectric each side; spatial screening only, not an EMI or impedance pass threshold.",
+      "excluded_launches": "Own signal via radius0.55mm; PCIe/REFCLK Mini Card edge Y>=118.05mm. Raw gaps above are not hidden.",
+      "missing_centerline_geometry": {
+        "type": "LineString",
+        "coordinates": []
+      },
+      "missing_window_geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                103.15963092084878,
+                111.45376925064144
+              ],
+              [
+                103.19464521748313,
+                111.45896313091066
+              ],
+              [
+                103.23,
+                111.46069999999999
+              ],
+              [
+                103.26535478251688,
+                111.45896313091066
+              ],
+              [
+                103.30036907915122,
+                111.45376925064144
+              ],
+              [
+                103.33470568308569,
+                111.4451683790986
+              ],
+              [
+                103.3680339140541,
+                111.43324334737682
+              ],
+              [
+                103.40003280297314,
+                111.41810900005045
+              ],
+              [
+                103.43039418305017,
+                111.39991108915753
+              ],
+              [
+                103.43584015895965,
+                111.39587207814928
+              ],
+              [
+                103.402729,
+                111.387
+              ],
+              [
+                103.402727,
+                111.387
+              ],
+              [
+                103.297273,
+                111.387
+              ],
+              [
+                103.297271,
+                111.387
+              ],
+              [
+                103.195417,
+                111.414291
+              ],
+              [
+                103.195408,
+                111.414295
+              ],
+              [
+                103.13689915237362,
+                111.44807523905632
+              ],
+              [
+                103.15963092084878,
+                111.45376925064144
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                103.84190683194798,
+                110.9982
+              ],
+              [
+                104.22,
+                110.9982
+              ],
+              [
+                104.25535478251687,
+                110.99646313091067
+              ],
+              [
+                104.2789776339061,
+                110.99295901192137
+              ],
+              [
+                104.25589,
+                110.906792
+              ],
+              [
+                104.203163,
+                110.815466
+              ],
+              [
+                104.128596,
+                110.740899
+              ],
+              [
+                104.048991,
+                110.694939
+              ],
+              [
+                104.037274,
+                110.688174
+              ],
+              [
+                104.037265,
+                110.68817
+              ],
+              [
+                103.935412,
+                110.660879
+              ],
+              [
+                103.93541,
+                110.660879
+              ],
+              [
+                103.829956,
+                110.660879
+              ],
+              [
+                103.829954,
+                110.660879
+              ],
+              [
+                103.7281,
+                110.68817
+              ],
+              [
+                103.728091,
+                110.688174
+              ],
+              [
+                103.636769,
+                110.740899
+              ],
+              [
+                103.562203,
+                110.815465
+              ],
+              [
+                103.509478,
+                110.906787
+              ],
+              [
+                103.509474,
+                110.906796
+              ],
+              [
+                103.482183,
+                111.008649
+              ],
+              [
+                103.482183,
+                111.114108
+              ],
+              [
+                103.509474,
+                111.215961
+              ],
+              [
+                103.509478,
+                111.21597
+              ],
+              [
+                103.55144585621808,
+                111.2886609757299
+              ],
+              [
+                103.84190683194798,
+                110.9982
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "CT_trace_length_mm": 1.9298759005323594,
+  "net_delta": {
+    "ALL_RAILS_OK": {
+      "before": [
+        {
+          "pin": "3",
+          "pinfunction": "MR_N",
+          "pintype": "input",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "4",
+          "pinfunction": "MR_N",
+          "pintype": "input",
+          "ref": "U8"
+        }
+      ]
+    },
+    "CT_U8_RESET": {
+      "before": [
+        {
+          "pin": "4",
+          "pinfunction": "CT",
+          "pintype": "passive",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "3",
+          "pinfunction": "CT",
+          "pintype": "passive",
+          "ref": "U8"
+        }
+      ]
+    },
+    "GND": {
+      "before": [
+        {
+          "pin": "2",
+          "pinfunction": "GND",
+          "pintype": "power_in",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "5",
+          "pinfunction": "GND",
+          "pintype": "power_in",
+          "ref": "U8"
+        },
+        {
+          "pin": "7",
+          "pinfunction": "EP",
+          "pintype": "passive",
+          "ref": "U8"
+        }
+      ]
+    },
+    "IO_1V8": {
+      "before": [
+        {
+          "pin": "5",
+          "pinfunction": "SENSE",
+          "pintype": "input",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "2",
+          "pinfunction": "SENSE",
+          "pintype": "input",
+          "ref": "U8"
+        }
+      ]
+    },
+    "PROGRAM_N": {
+      "before": [
+        {
+          "pin": "1",
+          "pinfunction": "RESET_N",
+          "pintype": "open_collector",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "6",
+          "pinfunction": "RESET_N",
+          "pintype": "open_collector",
+          "ref": "U8"
+        }
+      ]
+    },
+    "VIN_PROTECTED": {
+      "before": [
+        {
+          "pin": "6",
+          "pinfunction": "VDD",
+          "pintype": "power_in",
+          "ref": "U8"
+        }
+      ],
+      "after": [
+        {
+          "pin": "1",
+          "pinfunction": "VDD",
+          "pintype": "power_in",
+          "ref": "U8"
+        }
+      ]
+    }
+  },
+  "EP_lands": {
+    "copper_area_mm2": 1.6000000000000085,
+    "window_coverage": 0.6201180853999922,
+    "windows": 2
+  },
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "reference_windows_equal": 24,
+  "changed_cam": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 957,
+      "added": 979
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "removed": 294,
+      "added": 295
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "removed": 322,
+      "added": 324
+    },
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": {
+      "removed": 14,
+      "added": 50
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 0,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": {
+      "removed": 1,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "removed": 0,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "removed": 2,
+      "added": 3
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "removed": 2,
+      "added": 9
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 0,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": {
+      "removed": 1,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-PTH.drl": {
+      "removed": 0,
+      "added": 1
+    }
+  },
+  "Gerber_Drill_SHA256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "9dffee556ecb27a4d14a8162be60a5b26a0a8a30d59cabadb70fcfceb5c6b4d1",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "eb2b0ef81071e5ea4b2a93e8864fcf76eaee3e644bae5ed0fabfed486264ba7d",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "01c0a0e066d4ae7fc5e2c5821378e03527e074322cf880161d33efdbf0302951",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "e65a39d187f66a77aacc09fd28acb85441ec2dad731a9d56456f753b3bff3f89",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "4789b2a0aebf7477e6e6e310614bdb9f0202d69425586748f3bbdd5911aebe77",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "3a27f58d132e07b4d75131250264f15d21f3c1a222fc7c3d735b6e1c19acb2ba",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "afc6db2a1ed857799e0fb8f55ee22665faeb20f081273fb11a2ea0efbee9d6bc",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "15b06b624e1e0035fe68b40ce4bfdc0c6c8e80eee223778d3c76489fb6028868",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "29dfe02a0e56a2801e775383f4c3bb9186967685e3fede224db9fa2b535ff224",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "9e433617cd62ef91d766c751d1eff1fa9ae9a193e34cd38ed6ad96b07ba3f406",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "d0e46aeffa3f86ccd3e7585e52471b46aa6e1420eed949df7b105aa3571a38dd",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "880c71969fc4b1cba56a4a3f8216caa241627e9cb2410dfc97ddaa6674a008d6",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "0c63f7c58139d9f3c63fcc3585bd66764f058e29b9c2f4bd4f2b5178bbe125c6",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "8ad786d77a51b7fb1ec5f75f918eecf96d2b428075215172a226ba4e536bf71d",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "10f1b2dd6b9f1e2b064b0324332ed56bbb35e63b52f9e9a938ad6a29f2c2e47a",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "2d62fcb5984c848895d17e1574a5edb6db00d0241fbd7cfb6142b2f7c0ff153d",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "da99a67d87953d563eb26603c88e9145651284a829caa219624b9a974beda24c"
+  },
+  "drills_slots": 658,
+  "tracks_removed": 12,
+  "tracks_and_vias_added": 39,
+  "off_angle_before_after": [
+    471,
+    468
+  ],
+  "input_recovery_margin_mV": {
+    "X61_three_power_contacts": 5.47973055094848,
+    "B1_five_power_contacts": 9.228022394362222
+  },
+  "IO_1V8_DC_mV": [
+    1.2918615014704025,
+    1.318327344372566
+  ],
+  "startup_timing": {
+    "u20_protected_input_C_nF": 12.4,
+    "u20_input_model_min_ms": 39.21376,
+    "u20_input_model_max_ms": 70.03721565957447,
+    "tmp302_typical_startup_ms": 35,
+    "u20_io_ct1_model_max_ms": 5.576686530612245,
+    "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+    "u8_max_ms": 1.75,
+    "u43_estimated_max_ms": 7.61,
+    "serial_subtotal_without_u43_ms": 83.17789453061225,
+    "serial_subtotal_with_u43_estimate_ms": 90.78789453061225
+  }
+}
