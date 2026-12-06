@@ -1,12 +1,16 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층 현행판에서 JTAG·SPI의 네 굽힘을 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 호스트 REFCLK와 FPGA 쪽 CLK_AC의 차동 배선을 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 회로도 가독성 재검토
 
 현행 17장 벡터 PDF를 다시 출력했다. Sheet 1에는 후반 시트의 회로 역할과 출력 신호를 적었다. Sheet 5에는 비드와 출력 커패시터의 연결 및 I/O 병렬 바이패스를, Sheet 10에는 USB 전원 허가에서 전류 제한·벅 출력까지를, Sheet 16에는 U22의 단계별 AND 게이트와 TP35–38을 도선으로 표시했다. 수정 전후 418개 넷의 핀 집합과 308개 부품 기록, BOM 301행이 일치한다. ERC·DRC·회로도–PCB 불일치·미연결은 각각 0건이다. 검토 ZIP에서 Gerber·Drill 17개와 BOM/CPL 해시를 대조했다. [현행 시트별 검토](../review/index.html#current-schematic) · [수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png) · [검증 기록](data/a3-schematic-flow-review.json)
 
 ## 배선 각도 추가 검토
+
+REFCLK 계열의 굽힘 세 곳을 정리했다. 슬롯 쪽 REFCLK P/N은 각각 20.854 mm, FPGA 쪽 CLK_AC P/N은 각각 2.901 mm다. 수정한 차동 구간의 최소 동박 간격은 0.200 mm다. CLK_AC_N의 기준면 투영 창 커버리지는 88.7%에서 93.4%로 높아졌다. [수정 전후](../review/a3-direct-monitor/a3-refclk-finish-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-refclk-finish-remaining.png) · [검증 기록](data/a3-refclk-finish-review.json)
+
+### 이전 JTAG·SPI 제어선
 
 JTAG의 TCK·TMS·선택선 및 SPI_CS_N을 0.100 mm 일정 폭으로 수정했다. 45.1° 초과 접합은 8곳에서 4곳으로 줄었으며 최소 동박·드릴 이격은 0.130/0.230 mm다. 독립 CAM 재확인에서 F.Cu·B.Cu·In2.Cu·In5.Cu와 드릴·슬롯 657개를 대조했다. [수정 전후](../review/a3-direct-monitor/a3-jtag-spi-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-jtag-spi-remaining.png) · [검증 기록](data/a3-jtag-spi-review.json)
 
