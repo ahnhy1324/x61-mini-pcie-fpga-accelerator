@@ -1,10 +1,16 @@
 # A3 배선 각도 검토
 
-## 현행 A3 국부 배선 8구간
+## 현행 A3 DONE·USB_MAIN_EN 배선
+
+In5.Cu의 DONE과 USB_MAIN_EN에서 각각 2 mm 이상이던 비정형 선분을 제거했다. 두 경로 모두 기존 접속점과 선폭 0.100 mm를 사용한다. DONE은 SPI_IO3과 접지 비아 사이를 지난다. USB_MAIN_EN은 커넥터 실드 랜드 및 USB_EECS 사이에서 수평 구간 두 곳으로 경로 간격을 확보했다. 동박 이격은 DONE 0.1375 mm, USB_MAIN_EN 0.1475 mm이며, 두 경로의 최소 드릴 이격은 각각 0.250 mm다.
+
+비정형 선분은 **684 → 682개**, 2 mm 이상은 **4 → 2개**다. 45.1° 초과 접합은 29곳이다. ERC·DRC·회로도 대조·미연결은 모두 0건이다. 새 Gerber·Drill 17개에서 형상 차이는 In5.Cu의 두 경로에 있다. 구리 포어와 GND가 일치하고, PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳도 일치한다. [수정 전후](../review/a3-direct-monitor/a3-fixed-corridors-comparison.png) · [잔여 각도 지도](../review/a3-direct-monitor/a3-fixed-corridors-remaining.png) · [검증 원자료](data/a3-fixed-corridors-review.json)
+
+## 이전 A3 국부 배선 8구간
 
 FT232H 전원, USB 보조 전원·CC2·EEPROM 선택선, 1.8 V 공급, PG 버퍼 등 8개 구간을 기존 접점 사이에서 수평·수직·45°로 다시 그렸다. PG 버퍼는 0.10/0.125 mm에서 0.125 mm 일정 폭으로 정리했다. 각 수정 구간의 중심선과 CAM 외곽을 같은 좌표에서 비교했다. 수정 동박과 다른 넷의 최소 이격은 0.145 mm, 드릴까지는 0.250 mm다. 외곽은 30 × 50.95 mm이며 Mini PCIe 키와 라운드, 8개 층, 651개 비아를 대조했다.
 
-비정형 직선은 **692 → 684개**, 45.1° 초과 접합은 **32 → 29곳**이다. 1 mm 이상인 비정형 직선은 74 → 66개다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber·Drill 17개를 다시 읽고 U1 동박·마스크 각 381개와 홀·슬롯 657개를 대조했다. PCIe·REFCLK·USB 2.0의 트랙 및 기준면 검사 창 24곳이 일치한다. 64개 과도 모델에서 최악의 저전압 감시 여유는 0.681 mV이고, 별도 입력 모델의 차단 여유는 20.571 mV다. DONE, USB_MAIN_EN의 길게 기울어진 구간과 나머지 접합은 인접 트랙·비아 이격을 함께 검토해야 한다. [수정 전후](../review/a3-direct-monitor/a3-angle-priority-comparison.png) · [잔여 각도 지도](../review/a3-direct-monitor/a3-angle-priority-remaining.png) · [좌표·이격·검증](data/a3-angle-priority-review.json)
+비정형 직선은 **692 → 684개**, 45.1° 초과 접합은 **32 → 29곳**이다. 1 mm 이상인 비정형 직선은 74 → 66개다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber·Drill 17개를 다시 읽고 U1 동박·마스크 각 381개와 홀·슬롯 657개를 대조했다. PCIe·REFCLK·USB 2.0의 트랙 및 기준면 검사 창 24곳이 일치한다. 64개 과도 모델에서 최악의 저전압 감시 여유는 0.681 mV이고, 별도 입력 모델의 차단 여유는 20.571 mV다. [수정 전후](../review/a3-direct-monitor/a3-angle-priority-comparison.png) · [잔여 각도 지도](../review/a3-direct-monitor/a3-angle-priority-remaining.png) · [좌표·이격·검증](data/a3-angle-priority-review.json)
 
 ## 이전 A3 벅 입력 배선
 
