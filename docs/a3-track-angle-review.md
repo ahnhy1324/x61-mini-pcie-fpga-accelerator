@@ -1,11 +1,22 @@
 # A3 배선 각도 검토
 
+## PCIe 리셋과 상태 표시 배선
 
-## 전원 간선과 감지선의 45° 배선
+F.Cu의 `PERST_N`은 패드 위쪽에서 뾰족하게 되꺾였다. 패드 중심에서 수직으로 나오도록 하고, 폭 0.10 mm의 수평·수직·45° 구간으로 다시 연결했다. 국부 경로는 6.369 → 5.194 mm, 주변 배선과의 최소 동박 이격은 0.153 mm다. In4의 `PERST_N`은 주변 신호와 비아를 피해 수평·수직·45°로 다시 그렸으며 최소 동박 이격은 0.139 mm다. In3의 상태 LED 신호 `PG_BUF`, In2의 `DONE`과 `USB_CC1`을 포함해 5개 경로를 수정했다. [리셋선과 LED 배선 전후](../review/a3-direct-monitor/a3-reset-debug-route-comparison.png) · [좌표와 이격](data/a3-reset-debug-route-review.json)
+
+| 비정형 직선 선분 | 최초 비교판 | 전원 배선 정리 후 | 현재 |
+|---|---:|---:|---:|
+| 5 mm 이상 | 0 | 0 | 0 |
+| 3 mm 이상 | 40 | 15 | 9 |
+| 전체 | 1,317 | 1,285 | 1,276 |
+
+남은 3 mm 이상 9개는 JTAG·CFG1·USB 전원/제어선 및 `SELECTED_3V3`에 있다. `USB_TDI_1V8_SRC`와 `USB_JTAG_OE_N`의 45° 시험 경로에서 주변 비아 이격 위반을 확인해 시험안을 제외했다. 전체 검사와 잔여 좌표는 검토 ZIP 내 `Evidence/track-angle-inventory.json`에 있다. ERC·DRC·미연결·회로도 대조는 모두 0건이며, 고속 기준면 24개, BGA 패드 및 드릴·슬롯 657개를 다시 대조했다. [KiCad·STEP·Gerber·Drill 및 검증 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 전원 간선과 감지선의 45° 배선
 
 A3의 전원·감지·제어 배선 24개 경로를 좌표를 지정해 다시 그렸다. `VIN_PROTECTED` 동쪽은 In3·In4의 폭 1.50 mm 구간을 나란히 맞췄고, 서쪽의 1.50 mm 배선도 정리했다. In3 `RX_1V1`은 직전 경로에서 되돌아가던 부분을 줄여 같은 폭 0.30 mm로 5.3378 → 3.2231 mm가 됐다. `SERDES_2V5` 두 구간과 `KELVIN_TX_1V1`도 포함했다. 이번에 배치한 선분은 수평·수직·45°이고, 수정 구간 내부 방향 전환은 45° 이하다. [수정 전후 확대](../review/a3-direct-monitor/a3-power-corridor-comparison.png) · [좌표·길이·이격 측정 원본](data/a3-power-corridor-review.json)
 
-| 비정형 직선 선분 | 직전 | 현재 |
+| 비정형 직선 선분 | 정리 전 | 정리 후 |
 |---|---:|---:|
 | 5 mm 이상 | 0 | 0 |
 | 3 mm 이상 | 40 | 15 |
