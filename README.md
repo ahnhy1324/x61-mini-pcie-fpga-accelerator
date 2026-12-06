@@ -2,11 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** 최신 A3 8층 독립 감시 배치에서 ERC, DRC 형상 위반, 회로도–PCB 불일치는 각각 0건이며 **감시선 미연결 4건으로 제조 출도는 보류 중입니다.** 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
+**현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** 최신 A3 8층 통합 검토판에서 ERC, DRC 형상 위반, 회로도–PCB 불일치는 각각 0건이며 **SERDES 1.1 V 감시선 1건이 남아 제조 출도는 보류 중입니다.** 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
 
 **[통합 설계 검토 화면](review/index.html)**, [현재 배선 후보·수정 전후](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, 실제 KiCad 3D, Gerber 재읽기와 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. [화면 사용법과 재생성 절차](docs/review-guide.md). 출력의 원본 SHA가 현재 CAD와 다르면 이전 스냅샷입니다. 현행 카드와 벤치의 CAM 수치는 [제조 출력 감사](review/data/fabrication.json)를 기준으로 읽습니다.
 
-**[최신 A3 KiCad 프로젝트 및 제조 검토 자료](review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)**에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH Drill, BOM·CPL, 조립 STEP이 있습니다. ZIP의 `Hardware/Card/x61_accel.kicad_pro`를 KiCad 9에서 엽니다. In3 슬롯 전원과 In5 CORE 전원을 수정했고, 후속판에서 R22와 R133의 삽입·체결 여유를 늘렸습니다. CAM에서 U1의 381개 구리 패드와 마스크 및 드릴·슬롯 649개를 대조했습니다. [A3 P0–P2 항목별 검증](docs/a3-review-findings.md) · [CAM·3D·PDF 검토 화면](review/environment.html#a3-direct-monitor)
+**[최신 A3 KiCad 프로젝트 및 제조 검토 자료](review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip)**에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH Drill, BOM·CPL, 조립 STEP이 있습니다. ZIP의 `Hardware/Card/x61_accel.kicad_pro`를 KiCad 9에서 엽니다. 보호 입력·CORE·SERDES AUX 감시를 연결했고 U1 동박·마스크 각 381개와 홀·슬롯 655개를 CAD와 대조했습니다. [P0–P2 항목별 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [좌표·검사·해시](docs/data/a3-vin-core-serdes-aux.json)
 
 **[보호 입력·CORE 8층 후속 시험판](review/a3-direct-monitor/A3-VIN-CORE-routing-trial-REVIEW-ONLY.zip)**은 두 감시선을 연결했습니다. 형상 DRC·ERC·회로도 대조가 각각 0건이며 SERDES 감시선 두 곳이 남아 있습니다. [시험판 배선·전압·CAM 검증](docs/card-direct-monitor.md#보호-입력과-core를-연결한-8층-시험판)
 

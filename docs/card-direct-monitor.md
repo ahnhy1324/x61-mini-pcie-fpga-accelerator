@@ -2,7 +2,15 @@
 
 U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 복귀 문턱을 넘고 RT 지연이 끝나야 U43의 오픈 드레인 출력이 `CORE_GROUP_OK`를 해제한다. 외부 1.2 V 기준전압이 서서히 떨어질 때 검출 문턱도 함께 낮아졌던 회로를 이 방식으로 교체했다. U20은 IO, 보호 입력, SERDES AUX, AUX를 담당하며 U21 자리를 U43에 재사용했다. [ADI LTC2962 전기 특성과 설정 표](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=13) · [이전 기준전압 검토](card-core-monitor-placement.md)
 
-[KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [수치 및 해시](data/card-direct-monitor.json)
+[최신 8층 KiCad, 검사 원본, BOM/CPL, Gerber/Drill, STEP](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip) · [Sheet 4·7–8·14–15·17 벡터 PDF](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-detail.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [원래 문턱 모델](data/card-direct-monitor.json)
+
+## 보호 입력·CORE·SERDES AUX 통합판
+
+SERDES AUX 2.5 V는 `U20.8 → R112.2/R113.1`을 연결했고, 부하 전압은 `U1.V11 → NT7 → R112.1`에서 감지한다. U20 서쪽 F.Cu에서 보호 입력의 Kelvin 분기를 5.59 mm에서 1.815 mm로 줄였다. 동쪽 In5에서 C71.1 쪽 CORE 감지 분기를 6.610 mm로 다시 그려 R112 감시 비아와 이격했다. SERDES AUX 감시선 전체는 54.806 mm이고, 새 감시 구간의 선폭은 0.125 mm다. 분압기 값, 418개 넷의 핀 연결, BOM 301행, CPL 271행이 직전판과 일치한다. [동박 확대](../review/a3-direct-monitor/serdes-aux-coexist.png) · [넷별 연결과 좌표](data/a3-vin-core-serdes-aux.json)
+
+In4의 IO 1.8 V 구리는 29.166 mm² 줄었다. 온도와 동박 두께를 반영한 저항 모델에서 0.10 A를 FPGA 볼에 집중했을 때 NT1부터 볼까지 가장 큰 전압 강하는 **1.250 → 1.338 mV**다. PCIe·REFCLK·USB의 기존 동박 160개는 일치하며, 접점 개구를 제외한 24개 투영 경로의 중심선 공백은 0 mm다. `HOST_TX_N` 하부 기준면의 측면 검토 구역에서 0.0686 mm²가 추가로 비었다. SERDES AUX의 긴 감지선은 기동·부하 스텝과 USB 통신 중 오검출 여부를 확인해야 한다. [레이어별 면적과 두 메시의 결과](data/a3-vin-core-serdes-aux.json)
+
+KiCad 9.0.7에서 ERC, DRC 형상 위반과 회로도–PCB 불일치는 0건이다. **`SENSE_SERDES_1V1`의 U43.15 한 곳이 미연결**이다. 독립 CAM 검사에서 Gerber 15개와 PTH/NPTH, U1 구리·마스크 각 381개, 홀·슬롯 655개를 확인했다. ZIP에 동일 PCB의 전·후면 CAD/Gerber 비교, 조립 STEP, 17장 회로도와 확대용 240 dpi PNG를 함께 넣었다. [동일 판본의 CAM·ERC·DRC·3D](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip)
 
 ## 보호 입력과 CORE를 연결한 8층 시험판
 
