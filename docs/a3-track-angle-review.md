@@ -1,5 +1,20 @@
 # A3 배선 각도 검토
 
+
+## 장거리 선분 정리
+
+직전 판본에 남은 **5 mm 이상 비정형 선분 12개를 모두 수정했다.** USB_VBUS_DET·USB_EEDATA·USB_EECS, INPUT_OK 두 구간, DONE, JTAG TMS 두 경로, SPI CS, PERST, USB CC 및 SERDES 2.5 V 감지선이 포함된다. 인접한 JTAG 세 경로와 USB 브리지 5 V를 함께 정리해 총 16개 경로를 다시 그렸다. 수정한 경로 내부의 방향 전환은 모두 45°다. [장거리 주요 구간 전후 확대](../review/a3-direct-monitor/a3-long-track-angle-comparison.png) · [넷별 좌표와 검증](data/a3-long-track-angle-review.json)
+
+| 각도 검사 | 직전 | 현재 |
+|---|---:|---:|
+| 5 mm 이상 | 12 | 0 |
+| 3 mm 이상 | 57 | 40 |
+| 전수 | 1,335 | 1,317 |
+
+동박 이격이 가장 작은 새 구간은 In5 USB_EECS–USB_MAIN_EN의 **0.1275 mm**이며 KiCad 규칙은 0.125 mm다. 좁은 통로에는 여러 45° 전환이 남는다. 독립 파서에서 F.Cu, In2–In5의 동박 형상 변경을 확인했다. BGA 랜드와 마스크 각 381개, 홀·슬롯 657개, 고속 기준면 검사 구간 24개가 이전 판본과 일치한다. ERC, DRC, 미연결, 회로도–PCB 불일치는 모두 0건이다. 최신 전수 목록은 검토 ZIP의 Evidence/track-angle-inventory.json에 있다. [현재 PCB와 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 전원 간선과 PCIe RX 수정
+
 배선 중심선을 전수 검사했다. 수평·수직 또는 45° 대각선에서 좌표 차이가 2 µm를 넘는 선분은 1,369 → 1,335개다. 길이 5 mm 이상인 선분은 24 → 12개이며, SLOT_3V3는 19 → 9개다. 좌표 허용치는 KiCad의 반올림 오차와 의미 있는 경로 편차를 구별하기 위한 검사 기준이다. ERC·DRC·미연결·회로도 대조는 모두 0건이다. [정량 검사](data/a3-track-angle-review.json) · [배선 전후 확대](../review/a3-direct-monitor/a3-track-angle-comparison.png)
 
 | 변경 | 검증 |
