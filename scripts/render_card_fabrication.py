@@ -94,18 +94,26 @@ parts+=['''<text x="235" y="754" class="body" style="font-weight:700">Cu + diele
 <text x="55" y="1090" class="body">Actual etch / plated Cu / mask profile + material Dk + pressed gaps + coupon result must match the design.</text>
 <text x="55" y="1125" class="body">Through vias: use this PCB / drill inventory. Under-pad vias require resin fill, planarization and Cu cap.</text>
 <text x="55" y="1160" class="body">__QUOTE_NOTE__</text>
-<text x="55" y="1200" class="small">Return the plated edge section, key and tool path, drill process, and coupon results before release.</text>
+<text x="55" y="1200" class="small">__CAM_NOTE__</text>
 </svg>''']
 svg='\n'.join(parts)+'\n'
 cu_note=('All Cu nominal 35 µm; inner minimum 24.9 µm is a requested PI screening condition.' if minimum_inner else
          'Recorded inner Cu: '+', '.join(f'{t*1000:g}' for t in sorted(set(inner)))+' µm. Process minimum is not implied by nominal thickness.')
-quote_note = ('Two bevel spans, 1.50 mm key. Confirm thin-board tooling and 0.15 mm Type VII process.'
-              if edge else 'Review the custom stack, registration and edge section with CAM before release.')
+process = edge.get('bevel_process_screen') if edge else None
+if process:
+    quote_note = (f"Per-face bevel run target {process['project_bevel_run_target_mm_each_face']:.2f} "
+                  f"±{process['project_bevel_run_tolerance_mm_each_face']:.2f} along insertion axis. "
+                  'Measure finished setback independently.')
+    cam_note = ('Key: 1.50 ±0.10 wide, 4.00 ±0.10 deep, full radius. '
+                'Return cutter path, finished edge sections, filled-via sections and impedance coupons.')
+else:
+    quote_note = 'Review the custom stack, registration and edge section with CAM before release.'
+    cam_note = 'Return the plated edge section, key and tool path, drill process, and coupon results before release.'
 contact_note = (f"Nominal stack + minimum Ni/Au on both faces: {edge['nominal_contact_with_minimum_Au_Ni_mm']:.5f} mm."
                 if edge else 'Finished contact thickness requirement: 0.90–1.10 mm.')
 edge_note = (f"CAD finger tip setback {edge['faces']['F.Cu']['fingers'][0]['tip_setback_mm']:.2f} mm. Preserve ≤0.25 mm after finishing."
              if edge else 'Confirm the finished plated edge section with CAM.')
-for key,value in {'__PROFILE__':f"{stack['layer_count']}L / {stack['profile']}",'__METAL__':f'{metal:.4f}','__MASK__':f'{model:.4f}','__CU_NOTE__':cu_note,'__QUOTE_NOTE__':quote_note, '__SHA__':stack['source_sha256'][:12], '__CONTACT_NOTE__':contact_note, '__EDGE_NOTE__':edge_note}.items():svg=svg.replace(key,html.escape(value))
+for key,value in {'__PROFILE__':f"{stack['layer_count']}L / {stack['profile']}",'__METAL__':f'{metal:.4f}','__MASK__':f'{model:.4f}','__CU_NOTE__':cu_note,'__QUOTE_NOTE__':quote_note,'__CAM_NOTE__':cam_note, '__SHA__':stack['source_sha256'][:12], '__CONTACT_NOTE__':contact_note, '__EDGE_NOTE__':edge_note}.items():svg=svg.replace(key,html.escape(value))
 ET.fromstring(svg);OUT.write_text(svg,encoding='utf-8',newline='\n')
 evidence=ROOT/('docs/card-eight-layer-stack.md' if stack['layer_count']==8 else 'docs/data/card-stackup-selection.json')
 def report_path(path):

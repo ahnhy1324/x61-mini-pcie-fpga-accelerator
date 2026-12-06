@@ -2,6 +2,7 @@ from pathlib import Path
 from collections import Counter
 from io import StringIO
 from zipfile import ZIP_DEFLATED, ZipFile
+from render_a3_bevel import render as render_contact_edge
 import argparse
 import csv
 import hashlib
@@ -146,6 +147,8 @@ def make_routed_archive(output):
     assert all(layer['Path'] in cam for layer in job_data['FilesAttributes'])
     cam[Path(job_path).name] = job
     drawing = checked_file(stack['drawing_path'], stack['drawing_sha256'])
+    contact_edge = (ROOT / 'review/assets/manufacturing/a3-contact-bevel.svg').read_bytes()
+    assert contact_edge == render_contact_edge(json.loads(edge)).encode('utf-8')
     attachments = cam | {
         'A3.ipc': ipc,
         'A3-via-in-pad.csv': via,
@@ -153,6 +156,7 @@ def make_routed_archive(output):
         'A3-contact-edge-audit.json': edge,
         'A3-drill-compensation-trials.json': trials,
         'A3-stackup-and-edge.svg': drawing,
+        'A3-contact-bevel.svg': contact_edge,
         'a3-routed-cam-rfq.md': (ROOT / 'docs/manufacturing/a3-routed-cam-rfq.md').read_bytes(),
     }
     receipt = {

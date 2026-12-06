@@ -16,6 +16,68 @@
     ]
   ],
   "key_opening_mm": 1.5,
+  "key_profile_cam": {
+    "center_cam_x_mm": 111.15,
+    "arc_center_cam_y_mm": -117.7,
+    "root_radius_mm": 0.75,
+    "depth_from_leading_edge_mm": 4.0
+  },
+  "minimum_lateral_clearance_from_bevel_end_to_nearest_finger_edge_mm": {
+    "left_shoulder": 0.75,
+    "left_key_wall": 0.9,
+    "right_key_wall": 0.6,
+    "right_shoulder": 0.75
+  },
+  "bevel_process_screen": {
+    "angle_from_board_face_deg": [
+      38,
+      52
+    ],
+    "finished_setback_max_mm": 0.25,
+    "project_bevel_run_target_mm_each_face": 0.15,
+    "project_bevel_run_tolerance_mm_each_face": 0.05,
+    "project_bevel_run_screen_mm_each_face": [
+      0.1,
+      0.2
+    ],
+    "remaining_recession_budget_after_0p20_mm_cut_mm": 0.05,
+    "before_cut_tip_to_finished_edge_budget_mm": 0.1,
+    "depth_into_board_thickness_per_face_mm": [
+      0.078129,
+      0.255988
+    ],
+    "minimum_symmetric_nose_thickness_mm": 0.388023,
+    "minimum_inner_copper_clearance_to_leading_edge_mm": 1.55,
+    "minimum_inner_copper_clearance_beyond_full_project_bevel_run_mm": 1.35,
+    "PCBWay_public_chamfer_height_tolerance_mm": 0.127,
+    "PCBWay_public_chamfer_angle_tolerance_deg": 5,
+    "PCBWay_public_jump_chamfer_minimum_mm": 5,
+    "PCBWay_public_tolerance_nominal_run_lower_and_upper_bounds_with_zero_reserve_mm": [
+      0.127,
+      0.123
+    ],
+    "PCBWay_public_tolerance_nominal_run_lower_and_upper_bounds_with_recession_reserve_mm": [
+      0.127,
+      0.073
+    ],
+    "PCBWay_public_tolerance_cannot_guarantee_both_positive_bevel_and_setback": true,
+    "basis": "Straight symmetric cuts on both faces, angle relative to board face. Project run and recession allowance require CAM confirmation; measure finished setback directly."
+  },
+  "nearest_nonfinger_land_to_heel_lines": {
+    "clearance_mm": 2.28,
+    "ref": "R5",
+    "pin": "1",
+    "layer": "F.Cu"
+  },
+  "nearest_plated_via_hole_to_heel_lines": {
+    "clearance_mm": 0.25,
+    "distance_to_leading_edge_mm": 2.8,
+    "net": "/HOST_RX_N",
+    "kicad_xy_mm": [
+      115.2,
+      118.05
+    ]
+  },
   "faces": {
     "F.Cu": {
       "left_count": 8,
