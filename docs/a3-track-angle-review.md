@@ -1,12 +1,31 @@
 # A3 배선 각도 검토
 
-## 현행 PCIe HOST_TX 골드핑거와 비아 진입부
+## 현행 A3 배선 형상 재검토
+
+F.Cu·B.Cu·In2–In5의 **255개 구간**을 수정했다. U1.Y7–Y8에서 146.7°로 되꺾여 삼각형을 만들던 두 선분은 제거했고, 두 볼 사이에 이미 있던 0.125 mm 직결과 접지 비아는 유지했다. F.Cu `INPUT_OK`의 0.02 mm 되돌림과 불필요한 꼭짓점을 제거해 폭 0.100 mm의 두 선분으로 연결했다. B.Cu `USB_FT_RESET_N`은 패드에서 수직으로 나와 45°로 비아에 진입하도록 했다. In3 `SPI_IO0`은 비아 사이의 잔꺾임을 줄였고, In4 `CORE_GROUP_OK`의 135° 되꺾임도 정리했다. 새 배선은 해당 회로의 기존 폭을 사용한다. [5곳의 동일 배율 전후 확대](../review/a3-direct-monitor/a3-route-shape-comparison.png)
+
+| 검사 | 수정 전 | 수정 후 |
+| --- | ---: | ---: |
+| 전체 직선 트랙 | 5,891 | **5,498** |
+| 비정형 직선 | 1,068 | **870** |
+| 그중 1 mm 이상 | 229 | **165** |
+| 그중 2 mm 이상 | 24 | **15** |
+| 45.1° 초과 두 트랙 꺾임 | 157 | **89** |
+| 가장 큰 방향 변화 | 146.7° | **135.0°** |
+
+폭은 접속 구간의 기존 값을 적용했다. 새 직선은 수평·수직·45°이고 새 45.1° 초과 꺾임은 0곳이다. 패드 위치, 비아 651개와 8층 단면, 30.00 × 50.95 mm 기판 외곽이 이전판과 일치한다. 두 트랙 검사에서 패드·비아 중심과 세 방향 이상 분기는 제외한다. 수정 동박과 다른 넷 사이의 최단 거리는 0.13486 mm이고 다른 넷 홀까지는 0.23486 mm다. 초기 후보 중 `INIT_N`은 배선 금지 구역, In2 `CORE_GROUP_OK`는 키 외곽 이격, `USB_VBUS_5V`는 접점 연결 문제로 제외했다. [층별 잔여 각도 지도](../review/a3-direct-monitor/a3-route-shape-remaining.png) · [변경 위치와 이격](data/a3-route-shape-review.json) · [KiCad 45° 배선 모드](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode)
+
+ERC, DRC, 미연결, 회로도 대조가 모두 0건이다. 제조 데이터 15개 Gerber와 PTH/NPTH 드릴을 독립 파서로 읽었다. 여섯 동박 층에서 변경을 확인했으며 In1/In6 기준면, 외곽, 마스크, 실크와 페이스트의 제조 형상은 이전판과 일치한다. 고속 데이터·클럭 배선 객체 172개와 기준면 검사 창 24곳을 대조했다. U1 랜드와 마스크 각 381곳, 드릴·슬롯 657개, 넷 418개, BOM 301행, CPL 271행도 확인했다. 64개 전원 과도 모델의 최소 감시 여유는 +0.625 mV다. Gerber와 STEP은 같은 PCB에서 다시 출력했다. [CAM 오버레이](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [KiCad·CAM·STEP·검사 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+잔여 870개 중 B.Cu에 329개, F.Cu에 225개가 있다. 주로 남은 GND·VIN_PROTECTED·IO_1V8·CORE_1V1의 국부 접속과 기존 제어선 주변을 확인해야 한다. 135° 쪽의 `SPI_IO1`, `CFG1`, 전압 감지선은 같은 층의 주변 접속까지 포함해 재검토할 구간이다. 세부 좌표는 ZIP 안의 `Evidence/track-angle-inventory.json`과 `Evidence/track-corner-inventory.json`에 있다. [8층 전체 잔여 위치](../review/a3-direct-monitor/a3-route-shape-remaining.png)
+
+## 이전 PCIe HOST_TX 골드핑거와 비아 진입부
 
 F.Cu의 HOST_TX_P/N을 함께 수정했다. J1.33/31의 골드핑거를 향하는 두 선은 같은 Y 좌표에서 대칭 45°로 벌어지고, 각 접점 중앙에 수직으로 진입한다. 비아 쪽 두 선도 수직·45°로 다시 그렸다. P/N의 평행 본선은 선폭 **0.125 mm**, 동박 간격 **0.200 mm**다. FPGA 주변에서 이 차동쌍이 사용하는 두 비아와 J1 근처에서 사용하는 두 비아의 위치와 지름을 유지했다. [비아·골드핑거 전후 확대](../review/a3-direct-monitor/a3-tx-launch-comparison.png)
 
 TX P/N의 CAD 전체 트랙 길이는 각각 **22.793 mm**이고 길이차는 **0.009 µm**, KiCad 제한은 127 µm다. 길이 보정 구간에서 두 트랙의 X축 동박 간격 최대값은 0.657 → **0.633 mm**로 줄었다. 골드핑거 진입부는 0.80 mm 접점 피치에 맞춰 국부적으로 벌어진다. 이 구간은 보드와 소켓을 포함한 채널 검증 대상이다. 이 차동쌍의 수정 구간 최소 이격은 다른 넷 동박까지 **0.150 mm**, 다른 넷 홀까지 **0.267 mm**다. [차동 간격·길이·시험 후보 데이터](data/a3-tx-launch-review.json) · [TI 차동쌍 배선 지침](https://www.ti.com/lit/an/spraar7j/spraar7j.pdf#page=9)
 
-In1 기준면 검사의 TX P/N 두 구역 모두 비아·골드핑거 진입 영역 밖에서 중심선을 따라 끊기는 길이는 **0 mm**다. 기준면을 포함하는 비교 창에서 GND가 없는 면적은 P **0.187 → 0.178 mm²**, N **0.341 → 0.306 mm²**다. 다른 PCIe·REFCLK·USB 기준면 구역 22곳의 수치는 그대로다. 실제 소켓을 포함한 임피던스와 파형은 측정이 필요하다.
+In1 기준면 검사의 TX P/N 두 구역 모두 비아·골드핑거 진입 영역 밖에서 중심선을 따라 끊기는 길이는 **0 mm**다. 기준면을 포함하는 비교 창에서 GND가 없는 면적은 P **0.187 → 0.178 mm²**, N **0.341 → 0.306 mm²**다. 당시 비교한 다른 PCIe·REFCLK·USB 기준면 구역 22곳도 일치했다. 실제 소켓을 포함한 임피던스와 파형은 측정이 필요하다.
 
 ERC·DRC·미연결·회로도 대조는 각각 **0건**이다. 독립 파서에서 F.Cu 동박의 변경을 확인하고 외곽 **30.00 × 50.95 mm**, BGA 랜드와 마스크 각 381개, 홀·슬롯 657개를 대조했다. 전체 비정형 직선은 **1,072 → 1,068개**이고, 두 트랙의 45.1° 초과 꺾임은 157곳이다. [KiCad·Gerber·드릴·검사·조립 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [층별 잔여 배선 지도](../review/a3-direct-monitor/a3-tx-launch-remaining.png)
 
