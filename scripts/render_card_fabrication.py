@@ -14,9 +14,13 @@ ap.add_argument('--pcb',type=Path,default=ROOT/'hardware/x61_accel/x61_accel.kic
 ap.add_argument('--output',type=Path,default=ROOT/'review/assets/manufacturing/card-stackup-and-edge.svg')
 ap.add_argument('--manifest',type=Path,default=ROOT/'docs/data/card-fabrication-requirements.json')
 ap.add_argument('--preview',type=Path,default=W/'card-stackup-and-edge-preview.png')
+ap.add_argument('--edge-audit',type=Path,help='Add checked dimensions from this same A3 PCB')
 ap.add_argument('--update-document',type=Path,help='Explicitly update this document drawing SHA, after choosing the intended PCB')
 args=ap.parse_args();stack=read_stack(args.pcb);OUT=args.output
 OUT.parent.mkdir(parents=True,exist_ok=True)
+edge = json.loads(args.edge_audit.read_bytes()) if args.edge_audit else None
+if edge and edge['source_PCB_sha256'] != stack['source_sha256']:
+    raise ValueError('Edge measurements and drawing use different PCB files')
 rows=[]
 for row in stack['rows']:
     n=row['name'];dk=row['Dk'];material=row['role']
@@ -35,16 +39,16 @@ parts=['''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1270" vie
 <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#182e43"/></marker></defs>
 <style>text{font-family:Arial,'Malgun Gothic',sans-serif;fill:#182e43}.title{font-size:31px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:18px}.small{font-size:15px}.mono{font-family:Consolas,monospace;font-size:17px}.dim{stroke:#182e43;stroke-width:1.8;fill:none}.dimarrow{stroke:#182e43;stroke-width:1.8;fill:none;marker-start:url(#a);marker-end:url(#a)}</style>
 <rect width="1600" height="1270" fill="#f3f6f8"/>
-<text x="44" y="52" class="title">X61 A3 · 적층 / 접점 가공 요구</text>
-<text x="44" y="85" class="body">Requested custom stack · units mm unless stated · 2026-09-06</text>
+<text x="44" y="52" class="title">X61 A3 stackup and contact fabrication</text>
+<text x="44" y="85" class="body">Requested custom stack · units mm unless stated · PCB __SHA__</text>
 <rect x="1070" y="28" width="485" height="60" rx="9" fill="#fff0ca"/>
-<text x="1090" y="55" class="small" style="font-weight:700">CUSTOM REQUEST · NOT FACTORY-APPROVED</text>
-<text x="1090" y="78" class="small">검토 도면 / 제조 승인·출고 검사 결과가 아님</text>
+<text x="1090" y="55" class="small" style="font-weight:700">CAM REVIEW AND QUOTATION</text>
+<text x="1090" y="78" class="small">Factory approval pending</text>
 <rect x="30" y="115" width="840" height="845" rx="12" fill="white" stroke="#cad6de"/>
 <rect x="895" y="115" width="675" height="845" rx="12" fill="white" stroke="#cad6de"/>
-<text x="55" y="151" class="head">01 · 이 PCB에 저장된 설계 단면</text>
-<text x="55" y="181" class="small">__PROFILE__ · custom request, not a standard factory stack</text>
-<text x="70" y="223" class="small">단면 비율</text><text x="235" y="223" class="small">Layer</text>
+<text x="55" y="151" class="head">Saved PCB stack</text>
+<text x="55" y="181" class="small">__PROFILE__ · requested fabrication stack</text>
+<text x="70" y="223" class="small">Layer stack</text><text x="235" y="223" class="small">Layer</text>
 <text x="353" y="223" class="small">Material / function</text><text x="615" y="223" class="small">Thickness</text>
 <text x="766" y="223" class="small">Dk</text>''']
 z=246.;scale=510.
@@ -61,9 +65,9 @@ parts+=['''<text x="235" y="754" class="body" style="font-weight:700">Cu + diele
 <text x="235" y="783" class="body">Model incl. both masks = __MASK__</text>
 <text x="55" y="826" class="small">__CU_NOTE__</text>
 <text x="55" y="852" class="small">Dielectric rows exclude Cu. Pressed thickness / Dk need factory confirmation.</text>
-<text x="55" y="883" class="small">접점에는 mask 없음. 실제 도금·압착 공차가 완성 두께를 결정한다.</text>
-<text x="55" y="910" class="small">모델 합계를 접점 보증으로 쓰지 않는다. 완성 0.90–1.10 필수.</text>
-<text x="920" y="151" class="head">02 · Mini Card 접점 끝 단면</text>
+<text x="55" y="883" class="small">Contact area has no solder mask. Measure after lamination and plating.</text>
+<text x="55" y="910" class="small">__CONTACT_NOTE__</text>
+<text x="920" y="151" class="head">Mini Card contact edge</text>
 <text x="920" y="181" class="small">PCI-SIG Mini Card Rev1.2 Fig2-6, p18 · schematic, not to scale</text>
 <path d="M1090 304 L1090 649 L1135 694 L1245 694 L1290 649 L1290 304 Z" fill="#e7dbc2" stroke="#182e43" stroke-width="2.5"/>
 <path d="M1085 330 L1085 649 M1295 330 L1295 649" stroke="#be7b00" stroke-width="8"/>
@@ -76,28 +80,32 @@ parts+=['''<text x="235" y="754" class="body" style="font-weight:700">Cu + diele
 <path d="M1290 649 L1405 649 M1245 694 L1405 694" class="dim"/>
 <path d="M1385 649 L1385 694" class="dimarrow"/>
 <text x="1410" y="673" class="small">0.25 MAX</text>
-<text x="1320" y="725" class="small">접점 끝 → 카드 끝</text>
+<text x="1320" y="725" class="small">Along insertion axis</text>
 <path d="M1248 727 L1375 798" class="dim"/>
 <text x="1225" y="826" class="body" style="font-weight:700">45° ±7° bevel</text>
 <text x="980" y="780" class="small">0.25 is a longitudinal end setback;</text>
 <text x="980" y="804" class="small">it is not the flat-tip width.</text>
-<text x="920" y="865" class="small">두께는 Au / Ni 등 모든 도금·금속화를 포함한다. 버 없음.</text>
+<text x="920" y="865" class="small">Finished thickness includes Au, Ni and all other metallization.</text>
 <text x="920" y="891" class="small">Project finish: hard Au ≥30 µin over Ni ≥120 µin.</text>
-<text x="920" y="917" class="small">KiCad 기본 STEP의 직각 끝은 bevel 가공을 검증하지 않는다.</text>
+<text x="920" y="917" class="small">__EDGE_NOTE__</text>
 <rect x="30" y="983" width="1540" height="249" rx="12" fill="#e8eff4"/>
-<text x="55" y="1020" class="head">03 · 제조 회신과 검토 범위</text>
+<text x="55" y="1020" class="head">CAM response and acceptance</text>
 <text x="55" y="1055" class="body">PCIe / REFCLK: 100 Ω ±10% · w/g 0.125/0.200 · USB 2.0: 90 Ω ±10% · w/g 0.143/0.150.</text>
 <text x="55" y="1090" class="body">Actual etch / plated Cu / mask profile + material Dk + pressed gaps + coupon result must match the design.</text>
 <text x="55" y="1125" class="body">Through vias: use this PCB / drill inventory. Under-pad vias require resin fill, planarization and Cu cap.</text>
 <text x="55" y="1160" class="body">__QUOTE_NOTE__</text>
-<text x="55" y="1200" class="small">이 도면은 채택한 설계 단면과 제조 요구다. 최종 Gerber / drill / VIP 목록·단면·접점 공차의 CAM 승인을 대체하지 않는다.</text>
+<text x="55" y="1200" class="small">Return the plated edge section, key and tool path, drill process, and coupon results before release.</text>
 </svg>''']
 svg='\n'.join(parts)+'\n'
 cu_note=('All Cu nominal 35 µm; inner minimum 24.9 µm is a requested PI screening condition.' if minimum_inner else
          'Recorded inner Cu: '+', '.join(f'{t*1000:g}' for t in sorted(set(inner)))+' µm. Process minimum is not implied by nominal thickness.')
-quote_note=('8층 후보의 맞춤 단면은 승인 전이다. 기존 6층 견적을 8층 확정 가격으로 사용하지 않는다.' if stack['layer_count']==8 else
-            '6층 기록 단면. 정확한 맞춤 단면·공차와 발주 견적은 CAM 확인 필요.')
-for key,value in {'__PROFILE__':f"{stack['layer_count']}L / {stack['profile']}",'__METAL__':f'{metal:.4f}','__MASK__':f'{model:.4f}','__CU_NOTE__':cu_note,'__QUOTE_NOTE__':quote_note}.items():svg=svg.replace(key,html.escape(value))
+quote_note = ('Two bevel spans, 1.50 mm key. Confirm thin-board tooling and 0.15 mm Type VII process.'
+              if edge else 'Review the custom stack, registration and edge section with CAM before release.')
+contact_note = (f"Nominal stack + minimum Ni/Au on both faces: {edge['nominal_contact_with_minimum_Au_Ni_mm']:.5f} mm."
+                if edge else 'Finished contact thickness requirement: 0.90–1.10 mm.')
+edge_note = (f"CAD finger tip setback {edge['faces']['F.Cu']['fingers'][0]['tip_setback_mm']:.2f} mm. Preserve ≤0.25 mm after finishing."
+             if edge else 'Confirm the finished plated edge section with CAM.')
+for key,value in {'__PROFILE__':f"{stack['layer_count']}L / {stack['profile']}",'__METAL__':f'{metal:.4f}','__MASK__':f'{model:.4f}','__CU_NOTE__':cu_note,'__QUOTE_NOTE__':quote_note, '__SHA__':stack['source_sha256'][:12], '__CONTACT_NOTE__':contact_note, '__EDGE_NOTE__':edge_note}.items():svg=svg.replace(key,html.escape(value))
 ET.fromstring(svg);OUT.write_text(svg,encoding='utf-8',newline='\n')
 evidence=ROOT/('docs/card-eight-layer-stack.md' if stack['layer_count']==8 else 'docs/data/card-stackup-selection.json')
 def report_path(path):
@@ -119,6 +127,8 @@ manifest={'drawing_path':report_path(OUT),
  'manufacturer_approved':False,
  'status':'Saved design stack and requested fabrication conditions; not factory approval or production release.',
  'renderer_writes_CAD':False}
+if edge:
+    manifest['edge_audit_sha256'] = hashlib.sha256(args.edge_audit.read_bytes()).hexdigest()
 p=args.manifest;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 sys.path.insert(0,str(ROOT/'build/fabrication-deps'))
 import resvg_py

@@ -1,0 +1,80 @@
+{
+  "source_PCB_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "note": "Unreleased CAD trials. Native design checks use existing declared limits. Tool compensation belongs to fabrication and requires an approved registration/finished-ring budget.",
+  "scenarios": [
+    {
+      "trial_CAD_drill_mm": 0.182,
+      "via_lands_with_unchanged_OD_mm": 0.35,
+      "modified_via_count": 138,
+      "nominal_ring_mm_before_registration": 0.084,
+      "violation_counts": {
+        "annular_width": 138,
+        "hole_clearance": 208,
+        "hole_to_hole": 1
+      },
+      "hole_to_hole_details": [
+        {
+          "items": [
+            {
+              "coordinates_mm": {
+                "x": 121.91,
+                "y": 84.19
+              },
+              "via_original_drill_mm": 0.2
+            },
+            {
+              "coordinates_mm": {
+                "x": 121.475,
+                "y": 84.125
+              },
+              "via_original_drill_mm": 0.15
+            }
+          ],
+          "required_and_actual_mm": [
+            0.2495,
+            0.2488
+          ]
+        }
+      ],
+      "unconnected": 0,
+      "schematic_parity": 0
+    },
+    {
+      "trial_CAD_drill_mm": 0.19,
+      "via_lands_with_unchanged_OD_mm": 0.35,
+      "modified_via_count": 138,
+      "nominal_ring_mm_before_registration": 0.08,
+      "violation_counts": {
+        "annular_width": 138,
+        "hole_clearance": 205,
+        "hole_to_hole": 1
+      },
+      "hole_to_hole_details": [
+        {
+          "items": [
+            {
+              "coordinates_mm": {
+                "x": 121.91,
+                "y": 84.19
+              },
+              "via_original_drill_mm": 0.2
+            },
+            {
+              "coordinates_mm": {
+                "x": 121.475,
+                "y": 84.125
+              },
+              "via_original_drill_mm": 0.15
+            }
+          ],
+          "required_and_actual_mm": [
+            0.2495,
+            0.2448
+          ]
+        }
+      ],
+      "unconnected": 0,
+      "schematic_parity": 0
+    }
+  ]
+}

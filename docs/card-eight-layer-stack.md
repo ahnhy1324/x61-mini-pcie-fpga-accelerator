@@ -1,6 +1,6 @@
 # 8층 카드의 요청 적층과 검토 표시
 
-현재 A3 PCB는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. 이는 공장 승인 단면이나 제조 release가 아니다. 현재 [8층 검토 PCB](../hardware/x61_accel/x61_accel-manual-review.kicad_pcb)의 저장된 두께와 층 순서를 사용한다. 6층 기록은 해당 시점의 CAD와 함께 보관한다. 동일 원본에서 CAM 동박 8개 층 및 드릴 653개를 재대조했다. 제조사 승인 적층과 쿠폰은 주문 검토 항목이다. [현행 CAM](../review/data/fabrication.json)
+현재 A3 PCB는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. [배선 완료 KiCad 원본](../hardware/x61_accel_a3/x61_accel.kicad_pcb)에서 적층을 추출했고, 같은 PCB의 Gerber 동박 8개 층과 드릴·슬롯 657개를 대조했다. 제조사 승인 적층과 쿠폰은 주문 검토 항목이다. [현행 단면 도면](../review/assets/manufacturing/a3-routed-stackup-and-edge.svg) · [PCB와 도면 검증 기록](data/a3-routed-fabrication-stack.json) · [동일 PCB의 CAM](../review/a3-routed-cam-rfq.zip)
 
 ## 요청하는 8층 단면
 
@@ -8,7 +8,7 @@
 
 | 층 | 재료 / 기능 | 두께 | 설계 Dk |
 |---|---|---:|---:|
-| F.Mask | 솔더마스크 모델 | 0.0152 | 파일에 저장된 값 사용 |
+| F.Mask | 솔더마스크 모델 | 0.0152 | 설계 입력 미지정 |
 | F.Cu | 외층 | 0.0350 | — |
 | D1 | 3313 prepreg | 0.0994 | 4.10 |
 | In1.Cu | GND | 0.0350 | — |
@@ -24,9 +24,9 @@
 | In6.Cu | GND | 0.0350 | — |
 | D7 | 3313 prepreg | 0.0994 | 4.10 |
 | B.Cu | 외층 | 0.0350 | — |
-| B.Mask | 솔더마스크 모델 | 0.0152 | 파일에 저장된 값 사용 |
+| B.Mask | 솔더마스크 모델 | 0.0152 | 설계 입력 미지정 |
 
-Cu 합계는 **0.2800**, 유전체 합계는 **0.7388**, **Cu+유전체는 1.0188 mm**다. 양면 mask를 더한 모델은 **1.0492 mm**다. 별개의 제조 요구인 **접점 완성 두께 1.00±0.10 mm**는 Au/Ni 등 모든 도금·금속화를 포함한다. 모델 합계에 단순히 ±10%를 붙여 접점 공차를 보증하지 않는다. 실제 압착·동박·도금 공차가 0.90–1.10 mm를 만족하도록 공장 CAM 단면을 확인해야 한다.
+Cu 합계는 **0.2800**, 유전체 합계는 **0.7388**, **Cu+유전체는 1.0188 mm**다. 양면 mask를 더한 모델은 **1.0492 mm**다. 별개의 제조 요구인 **접점 완성 두께 1.00±0.10 mm**는 Au/Ni 등 모든 도금·금속화를 포함한다. 모델 합계에 단순히 ±10%를 붙여 접점 공차를 보증하지 않는다. 실제 압착·동박·도금 공차가 0.90–1.10 mm를 만족하도록 공장 CAM 단면을 확인해야 한다. 최소 양면 Au/Ni 두께만 더한 산술 명목값은 **1.02642 mm**다. 이 상태에서 상한까지 0.07358 mm가 남는다. 공급사는 압착·도금의 최소 및 최대와 측정 위치를 함께 제시해야 한다.
 
 공칭 35 µm를 공정 최솟값으로 취급하지 않는다. PI 계산의 내층 최소 24.9 µm 등 사용 조건은 주문별 제조 검사·수락 조건과 함께 확인해야 한다. 0.100/0.120 mm 절연재와 외층 0.0994 mm 간격의 **전체 8층 조합은 프로젝트의 맞춤 요청**이며, 6층 공개 표의 일부 수치가 같다는 이유로 공장이 이 8층을 승인했다고 해석하지 않는다.
 
@@ -48,11 +48,11 @@ F→In1, B→In6, In2→In1, In5→In6은 인접 GND 관계다. **In3/In4와 GND
 
 [실제 6층·8층·4층 입력 검증 기록](data/card-stack-display-regression.json)에 원본과 스크립트 SHA, native 층 순서 대조 및 렌더링 범위를 저장했다. 6층 라이브의 실제 1.0324/1.0628 mm 모델도 그대로 표시해, 6층 생성기의 별도 1.0178/1.0482 mm 요구 이력으로 덮어 쓰지 않았음을 확인했다. 이 검증은 적층 표시와 출력 기능에 대한 것이며, 미완료 8층 배선을 완성한 것으로 취급하지 않는다.
 
-예를 들어, 보관한 8층 후보를 사용한 실제 검토 명령은 다음과 같다. 최종 도면은 `$pcb`에 최종 채택 파일을 지정해 다시 생성한다. 아래 출력 성공은 배선 완료나 제조 승인을 뜻하지 않는다.
+현행 A3 도면은 아래 명령으로 재현한다.
 
 ```powershell
-$pcb = 'build/card-completion-eight-layer/result.kicad_pcb'
-& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/render_card_fabrication.py --pcb $pcb --output build/stack-review/card.svg --manifest build/stack-review/card.json --preview build/stack-review/card.png
-& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/build_routing_review.py --stack-preview $pcb --output-dir build/stack-review/layers --bounds 100 70 130 120.95
-& 'C:/Program Files/KiCad/9.0/bin/python.exe' scripts/build_review.py --stack-preview $pcb --output build/stack-review/note.json
+$kicad = 'C:/Program Files/KiCad/9.0/bin/python.exe'
+$pcb = 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
+& $kicad scripts/check_a3_fabrication_edge.py --output build/a3-edge.json
+& $kicad scripts/render_card_fabrication.py --pcb $pcb --edge-audit build/a3-edge.json --output build/a3-stack.svg --manifest build/a3-stack.json
 ```

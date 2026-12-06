@@ -1,0 +1,302 @@
+Reference,Value,Footprint,Manufacturer,MPN,Datasheet,HeightMax_mm,Purpose,Status
+J1,Mini_PCIe_Card_A2,x61:Mini_PCIe_Full_CardEdge_A1,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U1,LFE5UM-25F-8BG381C,Package_BGA:Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm,,,,,"FPGA candidate, all 381 balls accounted for",ENGINEERING_REVIEW_NOT_RELEASED
+C1,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,TX AC coupling,ENGINEERING_REVIEW_NOT_RELEASED
+C2,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,TX AC coupling,ENGINEERING_REVIEW_NOT_RELEASED
+C3,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Reference AC coupling; internal DC bias required,ENGINEERING_REVIEW_NOT_RELEASED
+C4,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Reference AC coupling; internal DC bias required,ENGINEERING_REVIEW_NOT_RELEASED
+R1,49.9 1%,Resistor_SMD:R_0402_1005Metric,,,,,DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture,DNP_ENGINEERING_REVIEW_NOT_RELEASED
+R2,49.9 1%,Resistor_SMD:R_0402_1005Metric,,,,,DNP by default: standard host supplies source-side REFCLK termination; populate only for verified unterminated clock fixture,DNP_ENGINEERING_REVIEW_NOT_RELEASED
+R3,0,Resistor_SMD:R_0402_1005Metric,,,,,Static clock request for bench; dynamic power management excluded,ENGINEERING_REVIEW_NOT_RELEASED
+U7,SN74LVC1G07DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R4,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R5,100k,Resistor_SMD:R_0402_1005Metric,,,,,Fail-safe reset if host signal absent,ENGINEERING_REVIEW_NOT_RELEASED
+C5,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U4,TPS62825ADMQ,x61:Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm,,,,,2A forced-PWM buck; never substitutes a PSM-only TPS62825/TPS62822,ENGINEERING_REVIEW_NOT_RELEASED
+L1,DFE201610P-R47M=P2,Inductor_SMD:L_Murata_DFE201610P,,,,,"470nH 20%, 40mOhm max DCR; saturation/transient review",ENGINEERING_REVIEW_NOT_RELEASED
+R6,20.5k 0.1% 10ppm,Resistor_SMD:R_0402_1005Metric,Panasonic Industry,ERA-2ARB2052X,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101,0.40,IO feedback top,ENGINEERING_REVIEW_NOT_RELEASED
+R7,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,,ENGINEERING_REVIEW_NOT_RELEASED
+C6,1.2n C0G 5%,Capacitor_SMD:C_0402_1005Metric,Murata,GRM1555C1H122JA01D,https://www.murata.com/en-global/products/productdetail?partno=GRM1555C1H122JA01%23,0.55,"Feed-forward: 12us / 10kohm = 1.2nF, TPS62825A feed-forward equation",ENGINEERING_REVIEW_NOT_RELEASED
+C7,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C8,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C9,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+R8,100k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U3,TPS62825ADMQ,x61:Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm,,,,,2A forced-PWM buck; never substitutes a PSM-only TPS62825/TPS62822,ENGINEERING_REVIEW_NOT_RELEASED
+L2,DFE201610P-R47M=P2,Inductor_SMD:L_Murata_DFE201610P,,,,,"470nH 20%, 40mOhm max DCR; saturation/transient review",ENGINEERING_REVIEW_NOT_RELEASED
+R9,8.87k 0.1% 10ppm,Resistor_SMD:R_0402_1005Metric,TE Connectivity / Holsworthy,RN73C1E8K87BTDF,https://www.mouser.com/datasheet/3/2640/1/ENG_DS_1773270_P1.pdf,0.35,,ENGINEERING_REVIEW_NOT_RELEASED
+R10,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,,ENGINEERING_REVIEW_NOT_RELEASED
+C10,1.2n C0G 5%,Capacitor_SMD:C_0402_1005Metric,Murata,GRM1555C1H122JA01D,https://www.murata.com/en-global/products/productdetail?partno=GRM1555C1H122JA01%23,0.55,"Feed-forward: 12us / 10kohm = 1.2nF, TPS62825A feed-forward equation",ENGINEERING_REVIEW_NOT_RELEASED
+C11,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C12,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C13,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C14,1u 16V X7R,Capacitor_SMD:C_0603_1608Metric,TDK,C1608X7R1C105K080AC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC,0.9,"TDK C1608X7R1C105K080AC; body max 0.90mm; body <= 125C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+U5,TPS62825ADMQ,x61:Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm,,,,,2A forced-PWM buck; never substitutes a PSM-only TPS62825/TPS62822,ENGINEERING_REVIEW_NOT_RELEASED
+L3,DFE201610P-R47M=P2,Inductor_SMD:L_Murata_DFE201610P,,,,,"470nH 20%, 40mOhm max DCR; saturation/transient review",ENGINEERING_REVIEW_NOT_RELEASED
+R11,12.9k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1292B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,,ENGINEERING_REVIEW_NOT_RELEASED
+R12,3.92k 0.05% 10ppm,Resistor_SMD:R_0402_1005Metric,Panasonic Industry,ERA2VRW3921X,https://industry.panasonic.eu/storage/imported/industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/RDM0000C331.pdf,0.4,,ENGINEERING_REVIEW_NOT_RELEASED
+C15,3.3n 50V C0G 2%,Capacitor_SMD:C_0402_1005Metric,Murata,GRM1555C1H332GE01D,https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H332GE01-01A-EN_PDF_CERAMICCAPACITORSMD,0.55,"AUX feed-forward: 3.0612nF ideal; selected 3.3nF C0G2%, RC12.936us (+7.8%); transient validation required",ENGINEERING_REVIEW_NOT_RELEASED
+C16,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C17,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C18,22u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A226MPCNUBE,https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do,0.95,"Samsung Electro-Mechanics CL10A226MPCNUBE; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+U2,TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,Texas Instruments,TPS2553DBVR,https://www.ti.com/lit/ds/symlink/tps2553.pdf,,Active-high EN current-limited switch with open-drain FAULT,ENGINEERING_REVIEW_NOT_RELEASED
+R13,30.1k 1%,Resistor_SMD:R_0402_1005Metric,YAGEO,RC0402FR-0730K1L,https://www.digikey.com/en/products/detail/yageo/RC0402FR-0730K1L/726587,0.40,"Initial current limit, not measured X61 capacity",ENGINEERING_REVIEW_NOT_RELEASED
+C19,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C20,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U8,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,,,,Independent IO backup sense; all-rail valid MR gating; protected3.3 supply and IO-domain OD reset,ENGINEERING_REVIEW_NOT_RELEASED
+R14,100k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C21,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R15,10k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U6,W25Q32JWZPIQ,Package_SON:WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+J2,JTAG_1V8_POGO,x61:JTAG_Pogo_2x03_P1.27_A2,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R16,33,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-0733RL,https://www.yageogroup.com/component-documentation/download/specsheet/RC0201FR-0733RL,0.26,Source series termination,ENGINEERING_REVIEW_NOT_RELEASED
+C22,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R17,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R18,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R19,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R20,10k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R21,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R22,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R23,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R24,1k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R25,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R26,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R27,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R28,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R29,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R30,4.7k,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+FB1,BLM18SG121TN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18SG121TN1D,https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf,0.65,"120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",ENGINEERING_REVIEW_NOT_RELEASED
+C23,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+FB2,BLM18SG121TN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18SG121TN1D,https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf,0.65,"120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",ENGINEERING_REVIEW_NOT_RELEASED
+C24,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+FB3,BLM18SG121TN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18SG121TN1D,https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf,0.65,"120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",ENGINEERING_REVIEW_NOT_RELEASED
+C25,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+FB4,BLM18SG121TN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18SG121TN1D,https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf,0.65,"120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",ENGINEERING_REVIEW_NOT_RELEASED
+C26,10u 6.3V X5R,Capacitor_SMD:C_0402_1005Metric,Murata,GRM155R60J106ME05D,https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23,0.7,,ENGINEERING_REVIEW_NOT_RELEASED
+FB5,BLM18SG121TN1D,Inductor_SMD:L_0603_1608Metric,Murata,BLM18SG121TN1D,https://www.murata.com/products/productdata/8796738650142/ENFA0003.pdf,0.65,"120 ohm at 100 MHz; DCR max 25 mOhm initial, 35 mOhm after qualification at room temperature",ENGINEERING_REVIEW_NOT_RELEASED
+C27,10u 6.3V X5R,Capacitor_SMD:C_0402_1005Metric,Murata,GRM155R60J106ME05D,https://www.murata.com/en-global/products/productdetail?partno=GRM155R60J106ME05%23,0.7,,ENGINEERING_REVIEW_NOT_RELEASED
+C28,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 0 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C29,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 1 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C30,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 2 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C31,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 3 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C32,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 6 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C33,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,Bank 7 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C34,10u 10V X7R,Capacitor_SMD:C_0603_1608Metric,,,,,Bank 8 bulk,ENGINEERING_REVIEW_NOT_RELEASED
+C35,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F6: VCCAUX,ENGINEERING_REVIEW_NOT_RELEASED
+C36,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F9: VCCIO0,ENGINEERING_REVIEW_NOT_RELEASED
+C37,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F10: VCCIO0,ENGINEERING_REVIEW_NOT_RELEASED
+C38,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F11: VCCIO1,ENGINEERING_REVIEW_NOT_RELEASED
+C39,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F12: VCCIO1,ENGINEERING_REVIEW_NOT_RELEASED
+C40,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball F15: VCCAUX,ENGINEERING_REVIEW_NOT_RELEASED
+C41,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H6: VCCIO7,ENGINEERING_REVIEW_NOT_RELEASED
+C42,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H7: VCCIO7,ENGINEERING_REVIEW_NOT_RELEASED
+C43,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C44,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H9: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C45,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H10: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C46,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H11: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C47,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H12: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C48,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C49,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H14: VCCIO2,ENGINEERING_REVIEW_NOT_RELEASED
+C50,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball H15: VCCIO2,ENGINEERING_REVIEW_NOT_RELEASED
+C51,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball J6: VCCIO7,ENGINEERING_REVIEW_NOT_RELEASED
+C52,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball J8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C53,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball J13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C54,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball J15: VCCIO2,ENGINEERING_REVIEW_NOT_RELEASED
+C55,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball K8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C56,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball K13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C57,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L6: VCCIO6,ENGINEERING_REVIEW_NOT_RELEASED
+C58,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L7: VCCIO6,ENGINEERING_REVIEW_NOT_RELEASED
+C59,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C60,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C61,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L14: VCCIO3,ENGINEERING_REVIEW_NOT_RELEASED
+C62,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball L15: VCCIO3,ENGINEERING_REVIEW_NOT_RELEASED
+C63,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball M6: VCCIO6,ENGINEERING_REVIEW_NOT_RELEASED
+C64,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball M8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C65,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball M13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C66,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball M15: VCCIO3,ENGINEERING_REVIEW_NOT_RELEASED
+C67,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N8: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C68,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N9: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C69,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N10: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C70,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N11: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C71,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N12: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C72,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball N13: VCC,ENGINEERING_REVIEW_NOT_RELEASED
+C73,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball P6: VCCAUX,ENGINEERING_REVIEW_NOT_RELEASED
+C74,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball P9: VCCIO8,ENGINEERING_REVIEW_NOT_RELEASED
+C75,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball P10: VCCIO8,ENGINEERING_REVIEW_NOT_RELEASED
+C76,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball P15: VCCAUX,ENGINEERING_REVIEW_NOT_RELEASED
+C77,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball T6: VCCA0,ENGINEERING_REVIEW_NOT_RELEASED
+C78,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball T7: VCCHTX0_D0CH0,ENGINEERING_REVIEW_NOT_RELEASED
+C79,100n 10V X7S,x61:C_0201_TDK_C0603,TDK,C0603X7S1A104K030BC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC,0.33,U1 ball T8: VCCHRX0_D0CH0,ENGINEERING_REVIEW_NOT_RELEASED
+C80,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball T10: VCCHTX1_D0CH1,ENGINEERING_REVIEW_NOT_RELEASED
+C81,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball U6: VCCA0,ENGINEERING_REVIEW_NOT_RELEASED
+C82,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball V10: VCCAUXA0,ENGINEERING_REVIEW_NOT_RELEASED
+C83,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U1 ball V11: VCCAUXA0,ENGINEERING_REVIEW_NOT_RELEASED
+TP1,TestPoint,x61:TestPoint_Pad_D0.5mm_FineProbe,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP2,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP3,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP4,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP5,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,All seven FPGA rails and input qualified; not raw regulator PG,ENGINEERING_REVIEW_NOT_RELEASED
+TP6,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP7,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP8,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP9,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP10,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+TP11,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Bring-up measurement,ENGINEERING_REVIEW_NOT_RELEASED
+U10,SN74LVC2G17DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,Schmitt inputs for slow open-drain PG/DONE edges,ENGINEERING_REVIEW_NOT_RELEASED
+C84,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U10 local bypass,ENGINEERING_REVIEW_NOT_RELEASED
+U9,SN74LVC2G06DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,"1.8V inputs, open-drain LED sinks, Ioff protection",ENGINEERING_REVIEW_NOT_RELEASED
+C85,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U9 local bypass,ENGINEERING_REVIEW_NOT_RELEASED
+R31,1k 1%,Resistor_SMD:R_0402_1005Metric,,,,,LED current limit; low-current red LED engineering candidate,ENGINEERING_REVIEW_NOT_RELEASED
+D1,APT1608LSECK/J3-PRV,x61:LED_Kingbright_APT1608LSECK_J3-PRV,Kingbright,APT1608LSECK/J3-PRV,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LSECK-J3-PRV.pdf,0.85,"Selected main input present, from slot or permitted USB",ENGINEERING_REVIEW_NOT_RELEASED
+R32,1k 1%,Resistor_SMD:R_0402_1005Metric,,,,,LED current limit; low-current red LED engineering candidate,ENGINEERING_REVIEW_NOT_RELEASED
+D2,APT1608LSECK/J3-PRV,x61:LED_Kingbright_APT1608LSECK_J3-PRV,Kingbright,APT1608LSECK/J3-PRV,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LSECK-J3-PRV.pdf,0.85,"PG hardware indicator; low-current red, characterized at 2mA; actual 1k drive brightness requires bench check",ENGINEERING_REVIEW_NOT_RELEASED
+R33,1k 1%,Resistor_SMD:R_0402_1005Metric,,,,,LED current limit; low-current red LED engineering candidate,ENGINEERING_REVIEW_NOT_RELEASED
+D3,APT1608LSECK/J3-PRV,x61:LED_Kingbright_APT1608LSECK_J3-PRV,Kingbright,APT1608LSECK/J3-PRV,https://www.kingbrightusa.com/images/catalog/SPEC/APT1608LSECK-J3-PRV.pdf,0.85,"DONE hardware indicator; low-current red, characterized at 2mA; actual 1k drive brightness requires bench check",ENGINEERING_REVIEW_NOT_RELEASED
+R34,100k,Resistor_SMD:R_0402_1005Metric,,,,,Core PG pull-up: VCCA before VCCAUXA,ENGINEERING_REVIEW_NOT_RELEASED
+U30,SN74LVC1G98DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,"Schmitt NOR, In0 high: main only with CC high-current AND PWREN low",ENGINEERING_REVIEW_NOT_RELEASED
+U31,TPS2553DBVR,Package_TO_SOT_SMD:SOT-23-6,,,,,Grant-gated USB main branch; bridge bypasses this load switch,ENGINEERING_REVIEW_NOT_RELEASED
+U32,TPS62162DSGR,Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm,,,,,"Fixed 3.3V 1A USB converter; EN tied to local VIN, not an externally biased GPIO",ENGINEERING_REVIEW_NOT_RELEASED
+U33,TPS2117DRLR,Package_TO_SOT_SMD:SOT-583-8,Texas Instruments,TPS2117DRLR,https://www.ti.com/lit/ds/symlink/tps2117.pdf,0.6,Slot-priority mux with reverse-current blocking on both inputs,ENGINEERING_REVIEW_NOT_RELEASED
+R130,4.7k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R131,30.1k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R132,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R133,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R134,150k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R135,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R136,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R137,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R138,523k 1%,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-07523KL,https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet,0.26,Parallel IO feedback trim across R7,ENGINEERING_REVIEW_NOT_RELEASED
+R139,64.9R 1%,Resistor_SMD:R_0201_0603Metric,YAGEO,RC0201FR-0764R9L,https://www.digikey.com/en/resources/datasheets/yageo/rc-series-l-suffix-datasheet,0.26,Series CORE feedback trim with R9,ENGINEERING_REVIEW_NOT_RELEASED
+C130,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C131,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C132,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C133,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C134,2.2u 10V X7R,Capacitor_SMD:C_0603_1608Metric,TDK,C1608X7R1A225K080AC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC,0.9,"TDK C1608X7R1A225K080AC; body max 0.90mm; body <= 125C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C135,2.2u 10V X7R,Capacitor_SMD:C_0603_1608Metric,TDK,C1608X7R1A225K080AC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC,0.9,"TDK C1608X7R1A225K080AC; body max 0.90mm; body <= 125C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C136,1u 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+L4,DFE201610P-2R2M=P2,Inductor_SMD:L_Murata_DFE201610P,,,,,"2.2uH +/-20%, 168mOhm max; 2A saturation / 1.4A thermal catalogue ratings",ENGINEERING_REVIEW_NOT_RELEASED
+TP30,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB source / permission test,ENGINEERING_REVIEW_NOT_RELEASED
+TP31,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB source / permission test,ENGINEERING_REVIEW_NOT_RELEASED
+TP32,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB source / permission test,ENGINEERING_REVIEW_NOT_RELEASED
+TP33,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB source / permission test,ENGINEERING_REVIEW_NOT_RELEASED
+TP34,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB source / permission test,ENGINEERING_REVIEW_NOT_RELEASED
+J3,CX90M-16P,x61:USB_C_Hirose_CX90M-16P,,,,,Hirose CX90M-16P mid-mount USB2 Type-C; removed-card bench use only; PIP stencil for 1.0mm PCB,ENGINEERING_REVIEW_NOT_RELEASED
+U12,TUSB320LAIRWBR,Package_DFN_QFN:Texas_X2QFN-12_1.6x1.6mm_P0.4mm,,,,,"GPIO-mode UFP only, internal Rd on both CC pins; OUT1 low only for advertised 1.5A or 3A",ENGINEERING_REVIEW_NOT_RELEASED
+U13,TPS7A2033PDQNR,Package_SON:Texas_X2SON-4_1x1mm_P0.65mm,,,,,Independent 3.3V USB auxiliary supply; avoids unquantified external loading of FT232H VCCD,ENGINEERING_REVIEW_NOT_RELEASED
+U40,TPS22918DBVR,Package_TO_SOT_SMD:SOT-23-6,,,,,"Bridge-branch inrush slew control, CT=1nF; not a current limiter or DC overvoltage clamp",ENGINEERING_REVIEW_NOT_RELEASED
+D4,TPD4E05U06DQAR,Package_SON:USON-10_2.5x1.0mm_P0.5mm,,,,,"ESD flow-through: PCB joins 10-1,9-2,7-4,6-5; pins6/7/9/10 unbonded internally; not CC DC OVP",ENGINEERING_REVIEW_NOT_RELEASED
+D5,TPD1E10B06DYAR,Diode_SMD:D_SOD-523,,,,,"5.5V working-voltage bidirectional VBUS ESD suppressor; ESD clamp exceeds 5.5V, no DC OVP claim",ENGINEERING_REVIEW_NOT_RELEASED
+R40,887k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R41,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R42,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R43,100R 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R44,0R,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R45,0R,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C90,2.2u 10V X7R,Capacitor_SMD:C_0603_1608Metric,TDK,C1608X7R1A225K080AC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC,0.9,"TDK C1608X7R1A225K080AC; body max 0.90mm; body <= 125C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C91,2.2u 10V X7R,Capacitor_SMD:C_0603_1608Metric,TDK,C1608X7R1A225K080AC,https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC,0.9,"TDK C1608X7R1A225K080AC; body max 0.90mm; body <= 125C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C92,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C93,1n 50V C0G,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+U11,FT232HQ,Package_DFN_QFN:QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm,,,,,"FT232HQ USB2 high-speed MPSSE; 8x8mm, max0.9mm body; factory EEPROM settings required",ENGINEERING_REVIEW_NOT_RELEASED
+U14,93LC56BT-I_OT,Package_TO_SOT_SMD:SOT-23-6,,,,,"Microchip 93LC56BT-I/OT x16 EEPROM; production configure AC8 PWREN#, AC9 SLEEP#, 100mA descriptor",ENGINEERING_REVIEW_NOT_RELEASED
+Y1,ABM8N-12.0000MHZ-8-B1U-T3,x61:Crystal_ABM8N_3225_USB,,,,,"12MHz CL8pF, +/-10ppm initial + +/-10ppm -20..70C; max100ohm ESR; crystal load/drive to verify",ENGINEERING_REVIEW_NOT_RELEASED
+U41,SN74LVC1G07DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,,,,,Ioff open-drain buffer holds main permission high from AUX even while FT internal LDO starts/stops,ENGINEERING_REVIEW_NOT_RELEASED
+R46,12k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R47,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R48,2k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R49,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R50,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R51,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R52,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R53,4.7k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R54,4.7k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R55,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C94,4.7u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A475KOCLRNC,https://product.samsungsem.com/mlcc/CL21A475KOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A475KOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C95,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C96,4.7u 10V X5R,Capacitor_SMD:C_0603_1608Metric,Samsung Electro-Mechanics,CL10A475KP8NNNC,https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do,0.9,"Samsung Electro-Mechanics CL10A475KP8NNNC; body max 0.90mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md",ENGINEERING_REVIEW_NOT_RELEASED
+C97,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C98,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C99,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C100,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C101,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C102,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C103,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C104,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C105,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C106,10n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C107,12p 50V C0G 1%,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C108,12p 50V C0G 1%,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C109,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+FB20,BLM15AG601SN1D,Inductor_SMD:L_0402_1005Metric,,,,,600ohm@100MHz; Murata BLM15AG601SN1D,ENGINEERING_REVIEW_NOT_RELEASED
+FB21,BLM15AG601SN1D,Inductor_SMD:L_0402_1005Metric,,,,,600ohm@100MHz; Murata BLM15AG601SN1D,ENGINEERING_REVIEW_NOT_RELEASED
+U15,SN74AXC4T774RSVR,Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm,,,,,Ioff dual-supply translation; A=target 1.8V class; B=USB3.3; outputs isolated if either supply <0.1V,ENGINEERING_REVIEW_NOT_RELEASED
+U16,TMUX1574RSVR,Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm,,,,,Power-off-protected 4x2:1 JTAG mux; A=J2 default; B=USB armed+awake; EN high disconnects both,ENGINEERING_REVIEW_NOT_RELEASED
+U17,SN74LVC1G97DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,Schmitt AND: select = ARM AND SLEEP_N; default off even with blank EEPROM,ENGINEERING_REVIEW_NOT_RELEASED
+U18,SN74LVC1G98DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,Schmitt NAND: translator enabled only when USB selected AND all target rails valid; 3.3V-tolerant inputs,ENGINEERING_REVIEW_NOT_RELEASED
+U19,SN74LVC1G97DCKR,Package_TO_SOT_SMD:SOT-363_SC-70-6,,,,,Schmitt inverter: mux disabled unless ALL_RAILS_OK; input accepts 3.3V while target rail is 1.8V,ENGINEERING_REVIEW_NOT_RELEASED
+R56,33R 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R57,33R 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R58,33R 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R59,33R 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R60,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R61,10k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+R62,4.7k 1%,Resistor_SMD:R_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C110,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C111,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C112,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C113,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C114,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+C115,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,,ENGINEERING_REVIEW_NOT_RELEASED
+TP12,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP13,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP14,TestPoint,x61:TestPoint_Pad_D0.5mm_FineProbe,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP15,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP16,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP17,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP18,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+TP19,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,USB/JTAG hardware diagnostic,ENGINEERING_REVIEW_NOT_RELEASED
+R100,33.6k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP3362B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,IO_1V8 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R101,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,IO_1V8 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C140,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R102,16.7k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1672B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,CORE_1V1 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R103,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,CORE_1V1 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C141,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R104,16.7k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1672B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,SERDES_1V1 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R105,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,SERDES_1V1 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C142,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R106,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,AUX_2V5 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R107,1.98k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1981B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,AUX_2V5 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C143,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+U20,TPS386000RGPR,x61:Texas_TPS386000_RGP20_4x4mm_EP2.15mm,,,,,"Independent precision comparators; WDI grounded and WDO unused, no FPGA firmware",ENGINEERING_REVIEW_NOT_RELEASED
+C148,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U20 local bypass,ENGINEERING_REVIEW_NOT_RELEASED
+R108,16.7k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1672B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,RX_1V1 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R109,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,RX_1V1 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C144,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R110,16.7k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1672B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,TX_1V1 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R111,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,TX_1V1 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C145,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R112,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,SERDES_2V5 precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R113,1.98k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,KOA Speer,RN73R1ETTP1981B25,https://www.koaspeer.com/pdfs/RN73R.pdf,0.4,SERDES_2V5 precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C146,1n C0G 5%,Capacitor_SMD:C_0402_1005Metric,,,,,"Independent stage requalification delay, nominal 4.126ms",ENGINEERING_REVIEW_NOT_RELEASED
+R114,57.6k 0.1% 25ppm,Resistor_SMD:R_0402_1005Metric,YAGEO,RT0402BRD0757K6L,https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L,0.35,VIN_PROTECTED precision UV divider top,ENGINEERING_REVIEW_NOT_RELEASED
+R115,10k 0.01% 5ppm,Resistor_SMD:R_0402_1005Metric,Stackpole Electronics,RNCF0402TKY10K0,https://stackpole-europe.com/specs/SEI-RNCF.pdf,0.35,VIN_PROTECTED precision UV divider bottom,ENGINEERING_REVIEW_NOT_RELEASED
+C147,12n 25V C0G 1%,Capacitor_SMD:C_0603_1608Metric,KEMET,C0603C123F3GACTU,https://search.kemet.com/download/specsheet/C0603C123F3GACTU,0.87,"Input power qualification: calculated 38.337..67.116ms over C0G tolerance and 0..85C; TMP302 datasheet35ms startup design basis, complete PCIe coldboot unverified",ENGINEERING_REVIEW_NOT_RELEASED
+U21,TPS386000RGPR,x61:Texas_TPS386000_RGP20_4x4mm_EP2.15mm,,,,,"Independent precision comparators; WDI grounded and WDO unused, no FPGA firmware",ENGINEERING_REVIEW_NOT_RELEASED
+C149,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U21 local bypass,ENGINEERING_REVIEW_NOT_RELEASED
+U22,SN74HCS08PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,,,,Schmitt AND chain; any upstream invalid condition disables all downstream enables,ENGINEERING_REVIEW_NOT_RELEASED
+C150,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,U22 bypass,ENGINEERING_REVIEW_NOT_RELEASED
+R116,91k 1%,Resistor_SMD:R_0402_1005Metric,,,,,INPUT_OK shared UV/thermal pull-up; maximum assembled resistance 100kohm including tolerance/TCR,ENGINEERING_REVIEW_NOT_RELEASED
+TP35,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Hardware sequence stage diagnosis,ENGINEERING_REVIEW_NOT_RELEASED
+R117,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Precision supervisor stage pull-up,ENGINEERING_REVIEW_NOT_RELEASED
+TP36,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Hardware sequence stage diagnosis,ENGINEERING_REVIEW_NOT_RELEASED
+R118,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Precision supervisor stage pull-up,ENGINEERING_REVIEW_NOT_RELEASED
+TP37,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Hardware sequence stage diagnosis,ENGINEERING_REVIEW_NOT_RELEASED
+R119,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Precision supervisor stage pull-up,ENGINEERING_REVIEW_NOT_RELEASED
+TP38,TestPoint,TestPoint:TestPoint_Pad_D1.0mm,,,,,Hardware sequence stage diagnosis,ENGINEERING_REVIEW_NOT_RELEASED
+R120,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Defined disabled state when sequencer loses supply,ENGINEERING_REVIEW_NOT_RELEASED
+R121,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Defined disabled state when sequencer loses supply,ENGINEERING_REVIEW_NOT_RELEASED
+R122,100k 1%,Resistor_SMD:R_0402_1005Metric,,,,,Defined disabled state when sequencer loses supply,ENGINEERING_REVIEW_NOT_RELEASED
+C137,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md; Local parallel U32 capacitor; input 3x22u / output 2x22u",ENGINEERING_REVIEW_NOT_RELEASED
+C139,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md; Local parallel U32 capacitor; input 3x22u / output 2x22u",ENGINEERING_REVIEW_NOT_RELEASED
+C138,22u 16V X5R,Capacitor_SMD:C_0805_2012Metric,Samsung Electro-Mechanics,CL21A226MOCLRNC,https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do,0.95,"Samsung Electro-Mechanics CL21A226MOCLRNC; body max 0.95mm; body <= 85C; typical-curve screening, not a guaranteed effective capacitance; docs/card-capacitor-selection.md; Local parallel U32 capacitor; input 3x22u / output 2x22u",ENGINEERING_REVIEW_NOT_RELEASED
+U42,TMP302ADRLR,x61:Texas_TMP302_DRL0006A_SOT563,Texas Instruments,TMP302ADRLR,https://www.ti.com/lit/gpn/tmp302,0.6,Local thermal inhibit: nominal 60C trip / 50C automatic release; INPUT_OK wired-AND; FPGA junction offset/lag must be qualified,ENGINEERING_REVIEW_NOT_RELEASED
+C151,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,,,,,"U42 VS5/GND2 local bypass, shared unswitched sequencer supply",ENGINEERING_REVIEW_NOT_RELEASED
+C152,130p 50V C0G 1%,Capacitor_SMD:C_0402_1005Metric,Murata,GRT1555C1H131FA02D,https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD,0.55,"U8 CT short release delay: 0.75/1.25/1.75ms specified at130pF; local external CT budget<=140pF, engineering allocation1.9ms",ENGINEERING_REVIEW_NOT_RELEASED

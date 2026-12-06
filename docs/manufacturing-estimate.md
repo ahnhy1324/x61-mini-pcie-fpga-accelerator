@@ -12,7 +12,20 @@ A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PC
 
 A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마감은 접점 Au 30 µin/Ni 120 µin과 실장부 ENIG 2 µin이며, 45° 베벨, 내·외층 1 oz, 맞춤 적층, 임피던스 관리, Via in pad, 임피던스 및 단면 검사 보고서를 선택했다. 최종 도면을 검토한 업체 가격, 부품·실장·세금은 별도다. 제조 데이터는 로컬에서 준비했다. [수량별 검토 화면](../review/manufacturing.html) · [옵션과 체크 내역](manufacturing/quote-observations.json)
 
-**[현행 A3 CAM·견적 ZIP](../review/a3-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-cam-rfq.md)에 기록했다.
+**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
+
+## 실제 도면 기준으로 확인할 가공 조건
+
+| 조건 | 현행 A3 CAD와 업체 비교 |
+| --- | --- |
+| 완성 접점 두께 | CAD의 동박+유전체 1.0188 mm에 최소 Au/Ni를 양면에 적용하면 1.02642 mm다. 최대 1.10 mm까지 여유는 0.07358 mm이며, 유전체 압착과 도금 최대치를 합친 공차는 공급사 확인이 필요하다. |
+| 키와 베벨 | 키 폭은 1.50 mm로 PCBWay 공개표의 분리 모따기 간격 5 mm보다 작다. PCBWay의 2026년 주문 안내는 모따기 높이 공차 ±5 mil(±0.127 mm)을 제시한다. A3 접점 끝은 CAD에서 0.15 mm 물러나 있고 규격 상한은 0.25 mm다. 키와 두 베벨 구간의 공구 궤적, 완성 setback 및 1.0 mm급 가공 가능 여부를 회신받아야 한다. |
+| 최소 홀·충전 | Ø0.15 mm CAD 비아 138개 중 40개는 Type VII 충전·동 캡 대상이다. Ø0.15 mm를 가공 툴로 해석하고 홀 벽을 16 µm 도금하면 개구는 도금 후 약 Ø0.118 mm다. 업체가 공개한 Ø0.15 mm 완성 홀 및 최소 CNC 충전 조건을 적용할 때는 가공 전·도금 후·수지 충전 후의 치수 정의를 명확히 해야 한다. |
+| USB-C 슬롯 | 네 슬롯의 CAD 치수는 0.50 × 1.80 mm 두 개와 0.50 × 2.05 mm 두 개다. 슬롯 폭의 도금 보정과 실드 탭 삽입 공차를 확인한다. |
+
+Ø0.15 mm 비아 138곳의 드릴만 Ø0.182 mm로 바꾼 CAD 복제에서는 Ø0.35 mm 랜드의 명목 환형 링이 0.100→0.084 mm로 줄었다. 현행 규칙 기준 위반은 환형 링 138건, 홀–동박 208건, 홀–홀 1건이었다. Ø0.190 mm 복제도 검사를 통과하지 못했다. 이는 공장 도금 보정의 검토 자료다. 공장은 실제 공구·잔여 링·등록 공차를 제시해야 한다. [별도 시험판 검사 수치](data/a3-drill-compensation-trials.json)
+
+PCBWay의 공개 계산값은 위 특수 가공을 **같은 공정으로 수락한 가격인지 아직 확인되지 않았다**. Eurocircuits는 1.00 mm 이상과 특수 45° 모따기를 공개하며 이 각도에서 내층 구리 이격 1.00 mm를 표시한다. A3에서 가장 가까운 내층 구리는 접점 앞단 기준 1.650 mm지만, 0.15 mm Type VII와 0.50 mm 도금 슬롯의 동시 수락은 업체별 검토가 필요하다. ALLPCB 공개표의 최소 도금 슬롯 폭은 0.70 mm라 A3의 0.50 mm 슬롯에는 특수 공정 확인이 필요하다. [PCBWay 공정 한계](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 모따기 공차](https://www.pcbway.com/helpcenter/ordering_parameter_instruction/Edge_Connector.html) · [Eurocircuits 특수 베벨](https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/edge-connectors/) · [ALLPCB 가공 능력](https://www.allpcb.com/advanced_pcb_manufacturing_capability.html) · [현행 접점·비아 검사 수치](data/a3-routed-fabrication-edge.json)
 
 ## 과거 계산기에 입력한 설계
 

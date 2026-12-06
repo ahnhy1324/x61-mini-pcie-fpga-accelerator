@@ -74,8 +74,8 @@ def main():
     fee_path = ROOT / 'docs/manufacturing/assembly-cost-model.json'
     parts_path = ROOT / 'docs/manufacturing/card-component-cost-20260906.json'
     updates_path = ROOT / 'docs/manufacturing/card-price-updates-20261205.json'
-    bom_path = ROOT / 'hardware/x61_accel/bom-a2.csv'
-    drawing_path = ROOT / 'docs/data/card-fabrication-requirements.json'
+    bom_path = ROOT / 'docs/manufacturing/a3-component-budget-bom-20261205.csv'
+    drawing_path = ROOT / 'docs/data/a3-routed-fabrication-stack.json'
     drawing = json.loads(drawing_path.read_text(encoding='utf8'))
     assert len(drawing['copper_order']) == 8, 'Current manufacturing screen requires the saved eight-layer drawing'
     assert drawing['drawing_sha256'] == hashlib.sha256((ROOT/drawing['drawing_path']).read_bytes()).hexdigest(), 'Stack drawing differs from its source record'
@@ -109,7 +109,7 @@ def main():
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
-                                for p in (quote_path, fee_path, parts_path, updates_path, drawing_path)}}
+                                for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path)}}
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (ROOT / 'scripts/manufacturing_template.html').read_text(encoding='utf8')
     assert template.count('@@DATA@@') == 1

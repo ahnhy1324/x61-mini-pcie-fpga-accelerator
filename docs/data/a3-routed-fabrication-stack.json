@@ -1,0 +1,166 @@
+{
+  "drawing_path": "review/assets/manufacturing/a3-routed-stackup-and-edge.svg",
+  "drawing_sha256": "f5a6e82b656cbaea685440b5e9e2cd079a64d328c43ed91a8e8eb4e53eb9f09d",
+  "evidence_file": "docs/card-eight-layer-stack.md",
+  "evidence_sha256": "8595aff7b10ee8e434a5e0c3a3ac265f801e1bf741101c65d189d8b48dacd5d9",
+  "stack_source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
+  "stack_source_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "stack_profile": "a3_8l_custom_1oz_v1",
+  "copper_order": [
+    "F.Cu",
+    "In1.Cu",
+    "In2.Cu",
+    "In3.Cu",
+    "In4.Cu",
+    "In5.Cu",
+    "In6.Cu",
+    "B.Cu"
+  ],
+  "ground_layers": [
+    "In1.Cu",
+    "In6.Cu"
+  ],
+  "adjacent_reference": [
+    [
+      "F.Cu",
+      "In1.Cu"
+    ],
+    [
+      "B.Cu",
+      "In6.Cu"
+    ],
+    [
+      "In2.Cu",
+      "In1.Cu"
+    ],
+    [
+      "In5.Cu",
+      "In6.Cu"
+    ]
+  ],
+  "nonadjacent_projection": [
+    [
+      "In3.Cu",
+      "In1.Cu"
+    ],
+    [
+      "In4.Cu",
+      "In6.Cu"
+    ]
+  ],
+  "layer_rows": [
+    {
+      "name": "F.Mask",
+      "material": "Solder mask",
+      "thickness_mm": 0.0152,
+      "Dk": null
+    },
+    {
+      "name": "F.Cu",
+      "material": "Outer Cu",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D1",
+      "material": "3313 prepreg",
+      "thickness_mm": 0.0994,
+      "Dk": 4.1
+    },
+    {
+      "name": "In1.Cu",
+      "material": "GND",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D2",
+      "material": "FR4 core",
+      "thickness_mm": 0.1,
+      "Dk": 4.23
+    },
+    {
+      "name": "In2.Cu",
+      "material": "Signal",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D3",
+      "material": "2116 prepreg",
+      "thickness_mm": 0.12,
+      "Dk": 4.45
+    },
+    {
+      "name": "In3.Cu",
+      "material": "CORE_1V1 / signal",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D4",
+      "material": "FR4 core",
+      "thickness_mm": 0.1,
+      "Dk": 4.23
+    },
+    {
+      "name": "In4.Cu",
+      "material": "IO_1V8 / signal",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D5",
+      "material": "2116 prepreg",
+      "thickness_mm": 0.12,
+      "Dk": 4.45
+    },
+    {
+      "name": "In5.Cu",
+      "material": "Signal",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D6",
+      "material": "FR4 core",
+      "thickness_mm": 0.1,
+      "Dk": 4.23
+    },
+    {
+      "name": "In6.Cu",
+      "material": "GND",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "D7",
+      "material": "3313 prepreg",
+      "thickness_mm": 0.0994,
+      "Dk": 4.1
+    },
+    {
+      "name": "B.Cu",
+      "material": "Outer Cu",
+      "thickness_mm": 0.035,
+      "Dk": null
+    },
+    {
+      "name": "B.Mask",
+      "material": "Solder mask",
+      "thickness_mm": 0.0152,
+      "Dk": null
+    }
+  ],
+  "metal_to_metal_mm": 1.0188,
+  "mask_inclusive_model_mm": 1.0492,
+  "finished_plated_contact_thickness_mm": [
+    0.9,
+    1.1
+  ],
+  "minimum_inner_copper_screen_um": 24.9,
+  "manufacturer_approved": false,
+  "status": "Saved design stack and requested fabrication conditions; not factory approval or production release.",
+  "renderer_writes_CAD": false,
+  "edge_audit_sha256": "6f4dab50629cfba5dfa67520a64d760b8bfe3bb997a3468308c88f07cb55cdb1"
+}
