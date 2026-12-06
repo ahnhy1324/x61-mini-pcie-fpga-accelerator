@@ -79,7 +79,7 @@ B1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2
 
 TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.01Ω`로 구한다. 감도는 **10mV/A**다. **shunt는 전류 제한기나 fuse가 아니다.** B1에서 TP8–17을 각 resistor pad로 별도 Kelvin 배선했다. TP18은 GND다. 3.3V LED는 전압 존재 표시이며 정밀 power-good가 아니다. 고속 데이터/clock 네트는 각 경로 두 커넥터만 연결하며 긴 TP 분기를 추가하지 않았다.
 
-A3 장착 모델의 접점 저항 비대칭 조건에서 한 핀에 0.631 A까지 집중됐다. JM1의 접점당 한계는 0.50 A이므로, Mini 초기 시험은 R7의 총전류를 0.50 A 이하로 제한한다. 1.0 A PCB 동박 검토값으로 소켓의 실물 전류 분배를 판정할 수 없다. [A3 장착 계산과 측정점](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TE 접점 사양](https://www.te.com/en/product-2041262-1.html)
+A3 장착 모델의 접점 저항 비대칭 조건에서 한 핀에 0.635 A까지 집중됐다. JM1의 접점당 한계는 0.50 A이므로, Mini 초기 시험은 R7의 총전류를 0.50 A 이하로 제한한다. 1.0 A PCB 동박 검토값으로 소켓의 실물 전류 분배를 판정할 수 없다. [A3 장착 계산과 측정점](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TE 접점 사양](https://www.te.com/en/product-2041262-1.html)
 
 B1은 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP로 관찰하지만 DUT 전원을 자동 제어하지 않는다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 PERST 유지 회로를 추가해야 한다.
 

@@ -4,7 +4,7 @@ A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 
 
 ## 배선 각도 추가 검토
 
-A3의 3 mm 이상 비정형 선분을 정리한 뒤 In4 `SERDES_1V1`의 선폭을 0.40 mm로 통일했다. `CFG1`과의 최소 동박 간격은 0.12625 → 0.25043 mm다. PG와 LED, USB VBUS 경로를 포함해 6곳을 더 정리했고 3 mm 미만 비정형 선분은 1,260개다. [최신 선폭·각도·이격 검토](a3-track-angle-review.md) · [수정 전후](../review/a3-direct-monitor/a3-copper-shape-comparison.png)
+A3의 In4 SERDES 전원에 이어 CORE·TX·슬롯·선택 전원의 네 구간에서 반복 폭 전환을 정리해 41개 트랙을 17개로 줄였다. 3 mm 이상 비정형 선분은 0개, 그보다 짧은 비정형 선분은 1,248개다. [최신 선폭·각도·이격 검토](a3-track-angle-review.md) · [네 전원 간선의 수정 전후](../review/a3-direct-monitor/a3-inner-power-width-comparison.png)
 
 ## 최신 A3 항목별 판정
 
@@ -37,7 +37,7 @@ P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지
 
 이전 판본에서 잔여 병목을 찾았다. 위치를 옮기지 않고 1.00 mm를 적용한 시도에서는 PERST_N 비아와 단락됐고 HOST_RX_N 비아의 동박 이격이 0.050 mm까지 줄었다. 구간을 옆으로 옮겨 1.00 mm 폭을 확보했다. 변경된 SLOT_3V3의 9개 패드와 CORE_1V1의 51개 패드, 보호 입력과 FPGA의 고속 기준면 검사 구간 24개를 대조했다. 다른 전원 인출부의 폭은 주변 패드·드릴·기준면 이격으로 제한된다. 예를 들어 In3 VIN_PROTECTED의 0.125 mm 구간을 0.150 mm로 넓히면 인접 CORE 동박면과 0.138 mm로 줄어 해당 동박면의 0.150 mm 이격에 못 미친다. [좌표·선폭·검사 JSON](data/a3-p0-p2-reverification.json) · [동일 배율의 수정 전후](../review/a3-direct-monitor/a3-power-width-recheck.png)
 
-64개 수동소자 과도 모델을 다시 계산했다. CORE의 최악 저전압 감시 여유는 3.539 mV, TX는 0.594 mV다. TX에서 상한까지 남는 가장 작은 전압 여유는 0.661 mV다. 레귤레이터와 부하, 감시기 및 온도 응답의 실측이 필요하다. [과도 모델](data/a3-routed-pdn-transient.json)
+64개 수동소자 과도 모델을 다시 계산했다. CORE의 최악 저전압 감시 여유는 3.508 mV, TX는 0.593 mV다. TX에서 상한까지 남는 가장 작은 전압 여유는 0.699 mV다. 레귤레이터와 부하, 감시기 및 온도 응답의 실측이 필요하다. [과도 모델](data/a3-routed-pdn-transient.json)
 
 ### C70–C47 코어 전원 분기 · 이전 판본
 

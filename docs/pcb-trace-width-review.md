@@ -1,5 +1,7 @@
 # A3 가속카드와 B1 시험 벤치의 선폭·기판 두께
 
+현행 A3의 CORE·TX·슬롯·선택 전원 네 구간은 1.15 / 0.50 / 0.70 / 0.60 mm 일정 폭으로 다시 그렸다. 선폭을 넓힌 병목과 제거한 넓은 동박의 영향을 함께 계산했다. [현행 구간별 선폭·이격](a3-track-angle-review.md#coretx슬롯선택-전원-간선) · [전후 확대](../review/a3-direct-monitor/a3-inner-power-width-comparison.png)
+
 A3 전원선에 양쪽보다 불필요하게 좁은 구간이 남아 있었다. 최신 8층 원본에서 **6곳, 22개 트랙, 총 5.960 mm**의 폭을 맞췄다. CORE 하단의 1.998 mm는 0.60→0.80 mm로 통일했다. 두 보드 모두 고속 배선 폭의 최솟값과 최댓값을 같은 값으로 KiCad DRC에 지정했다. 임의로 0.001 mm 넓힌 시험본에서는 A3와 B1이 각각 두 시험 트랙을 검출했다. [수정 전후](../review/routing.html#final-width) · [좌표, 제한 물체, 원본 해시](data/card-manual-review/trace-width-final-review-20261205.json)
 
 | A3 연결 | 층 | 폭 변경 (mm) | 길이 (mm) |
