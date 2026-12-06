@@ -63,9 +63,9 @@
     "factory_stack_approval_inferred": false
   },
   "candidate": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-  "candidate_sha256": "d0a56d9d2bc9c2d642a014b3f02a0c7fb86b3586292299337220e107cfc4a122",
+  "candidate_sha256": "c271f439a38ae55fd35c27ff74f7657db3c91904170a4e2bd0f6e8803ac9553e",
   "counts": {
-    "tracks": 5509,
+    "tracks": 5524,
     "vias": 651,
     "footprints": 308,
     "copper_layers": 8
@@ -78418,7 +78418,7 @@
         "net": "KELVIN_RX_1V1",
         "group": "supervisor_sense",
         "layer": "F.Cu",
-        "track_count": 3,
+        "track_count": 4,
         "geometry": {
           "type": "Polygon",
           "coordinates": [
@@ -78781,6 +78781,10 @@
               ],
               [
                 121.3375,
+                103.074112
+              ],
+              [
+                121.274112,
                 103.1375
               ],
               [
@@ -78908,44 +78912,56 @@
                 103.2625
               ],
               [
-                121.4,
+                121.3,
                 103.2625
               ],
               [
-                121.406126,
+                121.306126,
                 103.262199
               ],
               [
-                121.418143,
+                121.318143,
                 103.259809
               ],
               [
-                121.429462,
+                121.329462,
                 103.25512
               ],
               [
-                121.43965,
+                121.33965,
                 103.248313
               ],
               [
+                121.344194,
+                103.244194
+              ],
+              [
+                121.444194,
+                103.144194
+              ],
+              [
                 121.448313,
-                103.23965
+                103.13965
               ],
               [
                 121.45512,
-                103.229462
+                103.129463
+              ],
+              [
+                121.456493190391,
+                103.1261471904381
               ],
               [
                 121.459809,
-                103.218143
+                103.118143
               ],
               [
                 121.462199,
-                103.206126
+                103.106126
               ],
               [
                 121.4625,
-                103.2
+                103.1
               ],
               [
                 121.4625,
@@ -170022,7 +170038,7 @@
         "net": "USB_XI",
         "group": "crystal",
         "layer": "B.Cu",
-        "track_count": 5,
+        "track_count": 6,
         "geometry": {
           "type": "Polygon",
           "coordinates": [
@@ -170248,36 +170264,12 @@
                 82.125
               ],
               [
-                112.175,
+                111.781934,
                 82.125
               ],
               [
-                112.175,
-                82.20156010887338
-              ],
-              [
-                112.162678,
-                82.20514
-              ],
-              [
-                112.149193,
-                82.213115
-              ],
-              [
-                112.138115,
-                82.224193
-              ],
-              [
-                112.13014,
-                82.237678
-              ],
-              [
-                112.125769,
-                82.252723
-              ],
-              [
                 112.125,
-                82.2625
+                82.468066
               ],
               [
                 112.125,
@@ -170368,47 +170360,71 @@
                 82.20514
               ],
               [
-                112.325,
-                82.20156010887338
+                112.322277,
+                82.200769
               ],
               [
-                112.325,
-                82.05
+                112.3125,
+                82.2
               ],
               [
-                112.324639,
-                82.042649
+                112.1875,
+                82.2
               ],
               [
-                112.321771,
-                82.028229
+                112.177723,
+                82.200769
               ],
               [
-                112.316144,
-                82.014645
+                112.162678,
+                82.20514
               ],
               [
-                112.307976,
-                82.002421
+                112.149193,
+                82.213115
               ],
               [
-                112.297579,
+                112.138115,
+                82.224193
+              ],
+              [
+                112.13014,
+                82.237678
+              ],
+              [
+                112.125769,
+                82.252723
+              ],
+              [
+                112.12547878380428,
+                82.25641278380428
+              ],
+              [
+                111.866033,
+                81.996967
+              ],
+              [
+                111.86058,
                 81.992024
               ],
               [
-                112.285355,
+                111.848355,
                 81.983856
               ],
               [
-                112.271771,
+                111.834771,
                 81.978229
               ],
               [
-                112.257351,
+                111.820352,
                 81.975361
               ],
               [
-                112.25,
+                111.820351,
+                81.975361
+              ],
+              [
+                111.813,
                 81.975
               ],
               [
@@ -170663,7 +170679,7 @@
         "net": "USB_XO",
         "group": "crystal",
         "layer": "B.Cu",
-        "track_count": 6,
+        "track_count": 7,
         "geometry": {
           "type": "Polygon",
           "coordinates": [
@@ -170721,8 +170737,12 @@
                 78.675
               ],
               [
-                112.525,
+                112.018934,
                 78.675
+              ],
+              [
+                112.525,
+                79.18106600000002
               ],
               [
                 112.525,
@@ -171106,42 +171126,66 @@
               ],
               [
                 112.675,
-                78.6
+                79.15
               ],
               [
                 112.674639,
-                78.592649
+                79.142649
               ],
               [
                 112.671771,
-                78.578229
+                79.128229
+              ],
+              [
+                112.66779188411233,
+                79.11862311583113
               ],
               [
                 112.666144,
-                78.564645
+                79.114644
+              ],
+              [
+                112.6606855255493,
+                79.10647600003851
               ],
               [
                 112.657976,
-                78.552421
+                79.102421
               ],
               [
-                112.647579,
+                112.657975,
+                79.10242
+              ],
+              [
+                112.653033,
+                79.096967
+              ],
+              [
+                112.103033,
+                78.546967
+              ],
+              [
+                112.09758,
                 78.542024
               ],
               [
-                112.635355,
+                112.085355,
                 78.533856
               ],
               [
-                112.621771,
+                112.071771,
                 78.528229
               ],
               [
-                112.607351,
+                112.057352,
                 78.525361
               ],
               [
-                112.6,
+                112.057351,
+                78.525361
+              ],
+              [
+                112.05,
                 78.525
               ],
               [
@@ -807901,12 +807945,12 @@
       "reference_relationship": "adjacent_ground",
       "reference_geometry": "Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.",
       "dielectric_mm": 0.0994,
-      "trace_length_mm": 12.4070571,
+      "trace_length_mm": 12.3484785,
       "raw_centerline_without_plane_mm": 0.677,
       "centerline_gap_outside_explicit_launches_mm": 0.127,
-      "comparison_window_area_mm2": 8.7577356,
+      "comparison_window_area_mm2": 8.7316063,
       "comparison_window_without_plane_mm2": 0.7500144,
-      "comparison_window_coverage_fraction": 0.9143598,
+      "comparison_window_coverage_fraction": 0.9141035,
       "zone_only_raw_centerline_gap_mm": 0.677,
       "zone_only_centerline_gap_outside_explicit_launches_mm": 0.127,
       "zone_only_comparison_window_without_plane_mm2": 0.7500144,
@@ -819004,15 +819048,15 @@
       "reference_relationship": "adjacent_ground",
       "reference_geometry": "Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.",
       "dielectric_mm": 0.0994,
-      "trace_length_mm": 4.9581371,
+      "trace_length_mm": 4.7021484,
       "raw_centerline_without_plane_mm": 0.0,
       "centerline_gap_outside_explicit_launches_mm": 0.0,
-      "comparison_window_area_mm2": 4.0053515,
-      "comparison_window_without_plane_mm2": 0.2344951,
-      "comparison_window_coverage_fraction": 0.9414546,
+      "comparison_window_area_mm2": 3.8381779,
+      "comparison_window_without_plane_mm2": 0.258341,
+      "comparison_window_coverage_fraction": 0.9326918,
       "zone_only_raw_centerline_gap_mm": 0.0,
       "zone_only_centerline_gap_outside_explicit_launches_mm": 0.0,
-      "zone_only_comparison_window_without_plane_mm2": 0.2344951,
+      "zone_only_comparison_window_without_plane_mm2": 0.258341,
       "ground_track_or_pad_closes_zone_gap_mm": 0.0,
       "window_definition": "Trace copper width +3x actual adjacent dielectric each side; spatial screening only, not an EMI or impedance pass threshold.",
       "excluded_launches": "Own signal via radius0.55mm; PCIe/REFCLK Mini Card edge Y>=118.05mm. Raw gaps above are not hidden.",
@@ -819025,8 +819069,12 @@
         "coordinates": [
           [
             [
-              111.8768,
+              111.65841549852236,
               82.4232
+            ],
+            [
+              111.8768,
+              82.64158450147764
             ],
             [
               111.8768,
@@ -819217,7 +819265,7 @@
               82.4232
             ],
             [
-              111.8768,
+              111.65841549852236,
               82.4232
             ]
           ]
@@ -819232,12 +819280,12 @@
       "reference_relationship": "adjacent_ground",
       "reference_geometry": "Saved GND fill + physical same-layer GND track/pad/via copper, with all drilled interiors subtracted.",
       "dielectric_mm": 0.0994,
-      "trace_length_mm": 5.967132,
+      "trace_length_mm": 5.6449495,
       "raw_centerline_without_plane_mm": 0.0,
       "centerline_gap_outside_explicit_launches_mm": 0.0,
-      "comparison_window_area_mm2": 4.7943567,
+      "comparison_window_area_mm2": 4.577776,
       "comparison_window_without_plane_mm2": 0.1660027,
-      "comparison_window_coverage_fraction": 0.9653754,
+      "comparison_window_coverage_fraction": 0.9637373,
       "zone_only_raw_centerline_gap_mm": 0.0,
       "zone_only_centerline_gap_outside_explicit_launches_mm": 0.0,
       "zone_only_comparison_window_without_plane_mm2": 0.1660027,
@@ -819251,6 +819299,50 @@
       "missing_window_geometry": {
         "type": "MultiPolygon",
         "coordinates": [
+          [
+            [
+              [
+                112.2268,
+                79.85996642006941
+              ],
+              [
+                112.273207,
+                79.779587
+              ],
+              [
+                112.300499,
+                79.677729
+              ],
+              [
+                112.3005,
+                79.677729
+              ],
+              [
+                112.3005,
+                79.572271
+              ],
+              [
+                112.300499,
+                79.57227
+              ],
+              [
+                112.300135,
+                79.570913
+              ],
+              [
+                112.273207,
+                79.470413
+              ],
+              [
+                112.2268,
+                79.39003357993059
+              ],
+              [
+                112.2268,
+                79.85996642006941
+              ]
+            ]
+          ],
           [
             [
               [
@@ -819348,50 +819440,6 @@
               [
                 113.03848750119498,
                 82.91175557364987
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                112.2268,
-                79.85996642006941
-              ],
-              [
-                112.273207,
-                79.779587
-              ],
-              [
-                112.300499,
-                79.677729
-              ],
-              [
-                112.3005,
-                79.677729
-              ],
-              [
-                112.3005,
-                79.572271
-              ],
-              [
-                112.300499,
-                79.57227
-              ],
-              [
-                112.300135,
-                79.570913
-              ],
-              [
-                112.273207,
-                79.470413
-              ],
-              [
-                112.2268,
-                79.39003357993059
-              ],
-              [
-                112.2268,
-                79.85996642006941
               ]
             ]
           ]

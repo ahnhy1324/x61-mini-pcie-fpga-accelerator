@@ -1,6 +1,25 @@
 # A3 배선 각도 검토
 
-## 현행 A3 코어·SERDES 전원 동박
+## 현행 A3 장거리 배선과 직각 수정
+
+기존 8층에서 13개 넷의 14개 구간을 수정했다. In5 `INPUT_OK`의 2.858 mm 비스듬한 선분은 주변 비아를 피해 수직과 45°로 바꿨다. 그 구간을 포함한 수정 경로 길이는 4.091 → 4.291 mm이며, 0.125 mm 폭과 최소 이격 0.17793 mm를 확인했다. `FT_PWREN_N`의 V자 우회는 0.10 mm 폭의 45° 경로로 바꿔 5.891 → **5.167 mm**로 줄였다. `ALL_RAILS_OK`, PG LED와 JTAG 신호도 국부적으로 수정했다. [동일 배율 6개 구역 전후 확대](../review/a3-direct-monitor/a3-long-bend-comparison.png) · [KiCad 45° 배선 모드](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode)
+
+In3 슬롯 전원 서쪽의 1.00 mm 간선은 직각을 두 개의 45° 꺾임으로 바꿨다. 수정 구간 중심선 길이는 6.980 → **6.333 mm**다. In2 `CORE_1V1`은 1.00 mm 폭에서 수직 중심선으로 다시 그렸고 `RAW_2V5` 서쪽 굽힘은 0.25 mm 폭을 유지했다. FT232H의 크리스털 `USB_XI`·`USB_XO`는 각각 0.256 mm와 0.322 mm 짧아졌다. 두 신호는 B.Cu의 0.15 mm 트랙이며 Y1·U11 및 부하 커패시터 연결과 In6 접지 기준면을 확인했다. [좌표·이격·넷 연결](data/a3-long-bend-review.json) · [FT232H 크리스털 회로](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf)
+
+| CAD 검사 | 수정 전 | 수정 후 |
+| --- | ---: | ---: |
+| 수평·수직·45°를 벗어난 직선 | 724 | **714** |
+| 그중 1 mm 이상 | 90 | **81** |
+| 그중 2 mm 이상 | 12 | **8** |
+| 방향 변화가 45.1°를 넘는 두 트랙 접합 | 43 | **34** |
+| 방향 변화가 89.99° 이상인 두 트랙 접합 | 17 | **10** |
+| 전체 직선 트랙 | 5,509 | **5,524** |
+
+새 비정형 직선과 더 급해진 두 트랙 접합은 0개다. 압축된 통로를 우회한 뒤 트랙이 15개 늘었다. 수정 구간의 다른 넷 동박·홀까지 최소 이격은 **0.13371 / 0.23500 mm**다. In3의 `USB_AUX3V3` 직선화 시험은 GND 비아와 겹쳤으며, `VIN_PROTECTED`의 0.80 mm 통로를 재배치한 후보도 주변 이격을 위반했다. 두 구역은 기존 형상으로 남아 있다. [8층 잔여 지도](../review/a3-direct-monitor/a3-long-bend-remaining.png)
+
+ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber 15개와 드릴 2개를 재출력해 동박 5층의 변경, 외곽 30.00 × 50.95 mm, BGA 랜드·마스크 각 381개, 드릴·슬롯 657개와 고속 기준면 검사 창 24곳을 대조했다. BOM 301행, CPL 271행과 STEP을 같은 PCB 판본에 맞췄다. 64개 전원 모델의 최저 감시 여유는 **+0.681 mV**, 최저 상한 여유는 **+0.717 mV**다. 실물에서 부하 스텝과 전원·열·링크를 시험해야 한다. [검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [통합 검토](../review/index.html#current-a3)
+
+## 이전 A3 코어·SERDES 전원 동박
 
 F.Cu `CORE_1V1`의 C13·C14 인근에서 0.18 mm 분기 두 개를 제거했다. 같은 비아를 0.50 mm 수평 분기로 0.80 mm 전원 간선에 연결하고, 국부 구리 영역으로 연결부 폭을 확보했다. 이 구역에서 닫힌 동박 틈의 합계 면적이 **0.03881 → 0 mm²**다. L2와 출력 커패시터의 기존 간선 및 단자 위치를 유지했다. [상면과 내층 전후 확대](../review/a3-direct-monitor/a3-shaped-power-copper-comparison.png) · [TPS62825A §8.4.1 PCB 배치 지침](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
 
