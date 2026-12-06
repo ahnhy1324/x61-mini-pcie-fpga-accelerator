@@ -1,6 +1,16 @@
 # A3 배선 각도 검토
 
-## 현행 A3 PCIe 수신과 REFCLK 차동 배선
+## 현행 A3 전원·접지·제어선 배선
+
+GND, IO_1V8, AUX_2V5, FT_PWREN_N, JTAG_TMS의 남은 긴 비정형 선분과 인접 접속부를 기존 8층에서 수평·수직·45°로 다시 그렸다. C47·C70 접지는 C56 쪽에서 합류하며 C60 귀환은 C56 랜드 안쪽에서 인출했다. IO_1V8은 0.180 mm, FT_PWREN_N과 JTAG_TMS는 0.100 mm다. AUX_2V5는 기존 BGA 안쪽 0.300 mm와 바깥쪽 0.600·1.000 mm 구간의 폭과 전환점을 유지했다. [5개 구역 확대](../review/a3-direct-monitor/a3-five-spans-comparison.png)
+
+JTAG_TDI 관통 비아 한 개를 (124.950, 94.150) mm에서 (124.950, 94.250) mm로 옮겼다. 0.400 mm 랜드와 0.200 mm 드릴은 기존 치수다. 이동한 드릴에서 다른 홀까지 최소 0.350 mm이고, 전체 수정 트랙의 다른 넷 동박·홀 최소 이격은 0.130/0.241 mm다. 새 PTH와 IPC-D-356에서 이 비아만 이동했음을 확인했다. In2 Gerber에서 트랙의 시작점과 끝점을 순서와 무관하게 대조하니 AUX_2V5의 수정 구간만 형상이 달랐다. [트랙·홀·Gerber 검증](data/a3-five-spans-review.json)
+
+포어 재충전 후 PCIe·REFCLK·USB 2.0 기준면 비교 창 24곳의 수치가 일치한다. 85°C 동박과 100 mA를 각 FPGA 볼에 따로 적용한 모델에서 감지점 대비 최악의 강하는 IO_1V8 **1.318 mV**, AUX_2V5 **2.626 mV**로 각각 수정 전과 같은 반올림 값이다. AUX_2V5의 감지 기준은 NT4.1이며, 입력 0.70 A 조건의 하강 여유는 **20.713 mV**다. [입력 전원 계산](card-input-operating-envelope.md) · [볼별 모델과 연결 대조](data/a3-five-spans-review.json)
+
+1 mm 이상 비정형 선분은 **5 → 0개**, 전체는 **583 → 572개**다. 45.1° 초과 두 트랙 접합, ERC, DRC, 회로도 대조, 미연결은 모두 0건이다. 418개 넷과 U1 랜드·개구 각 381개, 홀·슬롯 657개를 대조했다. [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-five-spans-remaining.png) · [KiCad와 제조 검토 묶음](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 A3 PCIe 수신과 REFCLK 차동 배선
 
 PCIe 수신쌍의 C1/C2 인출과 REFCLK의 커패시터·바이어스 랜드·비아 접근을 수평·수직·45°로 다시 그렸다. 기존 8층에서 0.125 mm 선폭, 패드·신호 및 접지 비아 위치, 동박 포어를 유지했다. REFCLK P의 기존 보정 구간을 조정해 추가 굽힘 없이 양극성 길이를 맞췄다. [같은 배율의 전후 확대](../review/a3-direct-monitor/a3-pair-approaches-comparison.png)
 
