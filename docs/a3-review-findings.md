@@ -4,7 +4,7 @@ A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 
 
 ## 배선 각도 추가 검토
 
-A3 전원·감지 배선 24개 경로에 이어 `PERST_N`의 F.Cu 패드 출구·In4 비아 접근과 상태 LED·USB 제어선 5개 경로를 수평·수직·45°로 다시 그렸다. 3 mm 이상 비정형 선분은 비교판 40개에서 9개, 전체는 1,317개에서 1,276개로 줄었다. [각도 검토·잔여 위치](a3-track-angle-review.md) · [리셋선 수정 전후](../review/a3-direct-monitor/a3-reset-debug-route-comparison.png) · [전원선 수정 전후](../review/a3-direct-monitor/a3-power-corridor-comparison.png)
+A3 전원·감지 배선과 PCIe 리셋선을 정리한 뒤, JTAG·USB 전원·설정 신호 등 내층 8개 경로를 수평·수직·45°로 다시 그렸다. 비교판에 40개 있던 3 mm 이상 비정형 선분은 모두 제거됐고, 3 mm 미만은 1,264개 남아 있다. In4 USB 전원 허가의 삼각형 중복 분기도 정리했다. [각도 검토·잔여 좌표](a3-track-angle-review.md) · [내층 수정 전후](../review/a3-direct-monitor/a3-inner-layer-route-comparison.png) · [리셋선 수정 전후](../review/a3-direct-monitor/a3-reset-debug-route-comparison.png)
 
 ## 최신 A3 항목별 판정
 

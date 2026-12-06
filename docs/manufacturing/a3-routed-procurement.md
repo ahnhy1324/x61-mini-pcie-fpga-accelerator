@@ -1,6 +1,6 @@
 # A3 배선 완료판 조달과 실장 견적
 
-현행 A3의 검토 BOM 301행, 검토 CPL 271행과 KiCad PCB를 대조했다. 조립 견적용 BOM과 CPL에는 같은 **269개 실장 Ref**가 들어 있다. J1 골드핑거와 J2 포고 랜드는 기판의 동박 구조다. R1/R2는 DNP이며, PCB 테스트포인트와 구리 전용 넷타이에는 구매 부품이나 배치 좌표를 지정하지 않았다. PCB 원본 SHA-256은 `63abdbfc36b994f778672b233327b692959127ba3cef92c62e18a3d61e0eced7`이다. [조립 BOM·CPL과 해시](../../review/a3-routed-assembly-quote.zip) · [KiCad·회로·제조 검토본](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+현행 A3의 검토 BOM 301행, 검토 CPL 271행과 KiCad PCB를 대조했다. 조립 견적용 BOM과 CPL에는 같은 **269개 실장 Ref**가 들어 있다. J1 골드핑거와 J2 포고 랜드는 기판의 동박 구조다. R1/R2는 DNP이며, PCB 테스트포인트와 구리 전용 넷타이에는 구매 부품이나 배치 좌표를 지정하지 않았다. PCB 원본 SHA-256은 `9e385a36bb5ec0c17cabb2e437a3982014788a8c9d35a09a36f29683253a0ec2`이다. [조립 BOM·CPL과 해시](../../review/a3-routed-assembly-quote.zip) · [KiCad·회로·제조 검토본](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
 
 ## 소량 조달 결과
 

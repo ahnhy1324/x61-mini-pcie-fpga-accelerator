@@ -1,16 +1,29 @@
 # A3 배선 각도 검토
 
-## PCIe 리셋과 상태 표시 배선
+## 내층 장거리 배선과 USB 전원 허가 분기
+
+남은 **3 mm 이상 비정형 직선 선분 9개**를 포함해 내층 8개 경로를 다시 그렸다. In2의 `USB_TDI_1V8_SRC`와 `USB_JTAG_OE_N`은 비아 사이에서 같은 방향으로 꺾이도록 두 경로를 함께 조정했다. In4 `USB_PWREN_N`의 삼각형 중복 경로를 없애 비아로 연결되는 분기 하나로 정리했다. 이 구간의 트랙 중심선 길이 합은 5.944 → 4.425 mm다. In3의 `USB_JTAG_SELECT`, `USB_FT3V3`, In4의 `CFG1`, `SELECTED_3V3`, In5의 `FT_TMS`도 포함한다. 각 수정 구간의 기존 선폭과 비아 위치를 유지했다. [내층 배선 전후](../review/a3-direct-monitor/a3-inner-layer-route-comparison.png) · [좌표·길이·최소 이격](data/a3-inner-layer-route-review.json)
+
+| 비정형 직선 선분 | 직전 | 현재 |
+|---|---:|---:|
+| 3 mm 이상 | 9 | 0 |
+| 전체 | 1,276 | 1,264 |
+
+가장 긴 잔여 선분은 F.Cu `PG_CORE`의 2.980 mm다. 수정 구간 중 최소 동박 간격은 In4 `CFG1`–`SERDES_1V1`에서 0.12625 mm이며 KiCad 규칙은 0.125 mm다. 새 In2 `USB_JTAG_OE_N`은 `J2_TCK` 비아 동박까지 0.140 mm다. JTAG 두 선의 단계적인 꺾임은 해당 비아를 통과하기 위해 남겼다. 전체 잔여 좌표는 검토 ZIP의 `Evidence/track-angle-inventory.json`에 있다.
+
+ERC·DRC·미연결·회로도 대조는 모두 0건이다. Gerber를 독립 파서로 다시 읽어 In2–In5의 변경을 확인했고 BGA 패드, 마스크, 드릴과 슬롯 657개 및 고속 신호 기준면 24개를 다시 대조했다. 입력 전원 모델의 X61 3개 접점 기준 부하 복귀 여유는 +40.787 mV다. [KiCad·Gerber·Drill·STEP 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [전원 모델](data/a3-routed-input.json)
+
+## 이전 PCIe 리셋과 상태 표시 배선
 
 F.Cu의 `PERST_N`은 패드 위쪽에서 뾰족하게 되꺾였다. 패드 중심에서 수직으로 나오도록 하고, 폭 0.10 mm의 수평·수직·45° 구간으로 다시 연결했다. 국부 경로는 6.369 → 5.194 mm, 주변 배선과의 최소 동박 이격은 0.153 mm다. In4의 `PERST_N`은 주변 신호와 비아를 피해 수평·수직·45°로 다시 그렸으며 최소 동박 이격은 0.139 mm다. In3의 상태 LED 신호 `PG_BUF`, In2의 `DONE`과 `USB_CC1`을 포함해 5개 경로를 수정했다. [리셋선과 LED 배선 전후](../review/a3-direct-monitor/a3-reset-debug-route-comparison.png) · [좌표와 이격](data/a3-reset-debug-route-review.json)
 
-| 비정형 직선 선분 | 최초 비교판 | 전원 배선 정리 후 | 현재 |
+| 비정형 직선 선분 | 최초 비교판 | 전원 배선 정리 후 | 리셋선 정리 후 |
 |---|---:|---:|---:|
 | 5 mm 이상 | 0 | 0 | 0 |
 | 3 mm 이상 | 40 | 15 | 9 |
 | 전체 | 1,317 | 1,285 | 1,276 |
 
-남은 3 mm 이상 9개는 JTAG·CFG1·USB 전원/제어선 및 `SELECTED_3V3`에 있다. `USB_TDI_1V8_SRC`와 `USB_JTAG_OE_N`의 45° 시험 경로에서 주변 비아 이격 위반을 확인해 시험안을 제외했다. 전체 검사와 잔여 좌표는 검토 ZIP 내 `Evidence/track-angle-inventory.json`에 있다. ERC·DRC·미연결·회로도 대조는 모두 0건이며, 고속 기준면 24개, BGA 패드 및 드릴·슬롯 657개를 다시 대조했다. [KiCad·STEP·Gerber·Drill 및 검증 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+당시 남은 3 mm 이상 9개는 JTAG·CFG1·USB 전원/제어선 및 `SELECTED_3V3`에 있다. `USB_TDI_1V8_SRC`와 `USB_JTAG_OE_N`의 45° 시험 경로에서 주변 비아 이격 위반을 확인해 시험안을 제외했다. 전체 검사와 잔여 좌표는 검토 ZIP 내 `Evidence/track-angle-inventory.json`에 있다. ERC·DRC·미연결·회로도 대조는 모두 0건이며, 고속 기준면 24개, BGA 패드 및 드릴·슬롯 657개를 다시 대조했다. [KiCad·STEP·Gerber·Drill 및 검증 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
 
 ## 이전 전원 간선과 감지선의 45° 배선
 
