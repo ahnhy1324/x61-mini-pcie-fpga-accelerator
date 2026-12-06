@@ -4,6 +4,18 @@ U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 
 
 [KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [수치 및 해시](data/card-direct-monitor.json)
 
+## 보호 입력과 CORE를 연결한 8층 시험판
+
+보호 입력 분압기 R114/R115를 서쪽 U20으로 옮기고, NT8은 TP7에 연결된 `VIN_PROTECTED` 비아에서 별도 감지 배선을 시작한다. NT8→R114는 전면 5.591 mm이며 기존 관통 비아를 재사용한다. R114/R115→U20.9의 분압 출력은 하면 4.356 mm다. 두 경로의 폭은 0.125 mm다. C11 대신 서쪽 접점을 쓰면 현재 부하 모델에서 **8.728 mV 높게** 읽고, 0.70 A 집중 부하를 허용한 계산에서 U5.6까지 **최대 16.932 mV** 더 떨어진다. 기존 R114를 그대로 쓰면 U5 최대부하 dropout에 대한 저전압 검출 여유가 **−3.476 mV**다. 시험판은 같은 명목 57.6 kΩ의 Vishay TNPW040257K6BEED를 적용해 납땜열 공차를 낮췄다. 하강 문턱은 **2.666970–2.741219 V**, 상승 최대는 **2.809035 V**이며, 기존 5 mV 국소 접지·기타 예산과 10 µV 감지 배선 예산을 적용한 검출 여유는 **+7.471 mV**다. 부품 조달과 입력 붕괴·기동 파형은 실물에서 확인한다. [Vishay 납땜열 시험](https://www.vishay.com/docs/28758/tnpw_e3.pdf#page=14) · [TI TPS386000 전기 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=7)
+
+CORE는 C71.1로 이어지는 기존 관통 비아 `(121.40, 104.80) mm`에서 분압기 R102까지 전용 트랙을 냈다. U1.N9의 NT2는 이 시험판에서 제거했다. CORE는 U43.14, RX는 U43.16에 연결되며 기존 비교기 문턱과 시퀀스의 논리는 같다. CORE 분압 출력은 In5 5.937 mm와 하면 2.152 mm를 모두 0.125 mm로 배선했다. 전용 픽업 비아가 In3에 연결되면 58.193 mm²의 추가 CORE 포어가 가는 감지 분기 하나에 매달렸다. 해당 비아에만 포어 금지 구역을 넣어 기존 In3 CORE 면적을 회복했다. [새 배선과 기준면](../review/a3-direct-monitor/vin-core-routing.png) · [시험판 전원·미사용 핀·픽업 상세](../review/a3-direct-monitor/A3-VIN-CORE-power-and-io-detail.pdf)
+
+시험판 양전원과 GND를 각각 두 해상도로 계산했다. 85°C 양전원 모델에서 CORE 픽업 대비 FPGA 볼까지의 추가 최대 강하가 **2.889 mV**, 직전 U1.N9 픽업보다 낮아지는 최대치는 **0.367 mV**다. 새 분압기와 U43의 접지 편차를 적용한 느린 저전압 검출 여유는 **+3.954 mV**다. 앞선 저용량 부하 스텝의 전압을 사용한 조건부 복귀 여유는 **+3.272 mV**다. 적용한 부하, 기준점과 두 메시의 결과를 원자료에 담았다. [전원·GND 계산](data/a3-vin-core-routing-trial.json)
+
+시험 PCB의 **ERC 0건, 형상 DRC 0건, 회로도–PCB 불일치 0건, 미연결 2건**이다. 남은 두 곳은 SERDES 1.1 V와 SERDES AUX 2.5 V다. 고속 트랙·비아 160개와 PCIe·REFCLK·USB 인접 접지면 투영 24개를 대조했다. In1/In6 GND는 각 0.753 mm², In4 IO 구리는 0.281 mm² 순감소했다. 두 새 감시선과 CORE In5 배선은 0.50 mm 접점 구간을 제외한 인접 GND 중심선 공백이 0 mm다. 독립 CAM 검사에서 Gerber 15개, PTH·NPTH 홀과 슬롯 651개, U1의 전면 구리·마스크 381개 및 이동한 분압기의 하면 동박·마스크·페이스트를 대조했다. [KiCad·ERC·DRC·넷리스트·CAM·BOM·CPL·STEP](../review/a3-direct-monitor/A3-VIN-CORE-routing-trial-REVIEW-ONLY.zip) · [좌표·문턱·출력 해시](data/a3-vin-core-routing-trial.json)
+
+이전 SERDES AUX 경로를 그대로 겹친 시험에서 단락 3건과 이격 위반 3건이 나왔다. 서쪽 F.Cu에서 새 보호 입력 감지선과, 동쪽 In5.Cu에서 CORE 픽업과 충돌한다. 두 충돌을 모두 없앤 SERDES AUX 경로가 필요하다. [충돌 위치와 DRC 원본](../review/a3-direct-monitor/A3-VIN-CORE-routing-trial-REVIEW-ONLY.zip)
+
 ## 슬롯·CORE 전원 배선과 기구 여유
 
 In3 `SLOT_3V3`의 키 홈 인접 0.80–1.00 mm 구간 다섯 개를 폭 1.00 mm의 수평·수직·45° 구간 세 개로 바꿨다. 수직 중심선을 X=109.50→109.34 mm로 이동해 외곽과 구리 가장자리 이격을 0.503→0.562 mm로 확보했다. 기존 중심선에 1.00 mm를 그대로 적용한 시험에서는 키 홈 이격이 0.403 mm로 내려가 0.500 mm 요구를 위반했다. 새 경로의 인접 GND 동박 및 드릴 이격은 0.219/0.319 mm다. In5 `CORE_1V1`의 0.415 mm 목을 1.00→1.10 mm로 확대했다. 이 구간의 `FT_TDI` 동박 이격은 0.147 mm다. 두 전원 경로의 모델상 DC 변화는 미미했다. [좌표·DC 모델·CAM 대조](data/a3-direct-review-recheck.json) · [배선 전후](../review/a3-direct-monitor/slot-core-width.png)

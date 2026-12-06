@@ -40,6 +40,8 @@ SERDES AUX 2.5 V를 연결한 8층 시험 PCB에서 ERC·형상 DRC·회로도 �
 
 왼쪽 홀의 5.80 mm 사각 체결 검토 영역에서 R133의 조립 외곽이 걸치던 0.040 mm²를 제거했다. 사각형과의 명목 간격은 0.060 mm다. R22와 R120의 조립 외곽은 접점 끝에서 각각 5.455 mm, U22는 5.580 mm에 있다. Full-Mini 하면 5.10 mm에 대한 최소 여유는 0.355 mm다. 실제 X61 나사·와셔와 소켓의 공차는 별도로 확인해야 한다. PCB에서 R22/R133의 하면 랜드 네 곳을 옮겼으며 각각 0.125 mm 또는 0.100 mm의 일정 폭으로 접속했다. 비교 결과 동박·마스크·페이스트·실크 네 개의 하면 Gerber에서만 도형이 달라졌다. 독립 파서로 이 네 랜드와 PTH/NPTH의 홀·슬롯 649개, In1/In6 기준면과 PCIe·REFCLK·USB의 24개 리턴 경로를 대조했다. [치수·CAM·BOM/CPL 검증](data/a3-mechanical-clearance.json)
 
+후속 8층 시험판에서 **보호 입력과 CORE 1.1 V를 연결**했다. 시험판의 ERC·형상 DRC·회로도 대조는 0건이며 SERDES 1.1 V와 SERDES AUX 2.5 V가 미연결이다. 서로 다른 두 감지점의 열간 강하와 검출 문턱을 계산했고, 동일 PCB에서 제조 출력을 새로 생성했다. 위 표의 핀·켈빈 위치와 기본 검토 ZIP은 기존 4건 미연결 기준판에 해당한다. [후속판 전원 감시 검증](card-direct-monitor.md#보호-입력과-core를-연결한-8층-시험판)
+
 ## 8층 기준판과 수정 이력
 
 아래 기록의 기준판은 트랙 5,789개, 비아 647개이며 해당 판본의 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [기준판 Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [기준판 BOM·CPL](../review/a3-assembly-review.zip)

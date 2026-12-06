@@ -8,6 +8,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[최신 A3 KiCad 프로젝트 및 제조 검토 자료](review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)**에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH Drill, BOM·CPL, 조립 STEP이 있습니다. ZIP의 `Hardware/Card/x61_accel.kicad_pro`를 KiCad 9에서 엽니다. In3 슬롯 전원과 In5 CORE 전원을 수정했고, 후속판에서 R22와 R133의 삽입·체결 여유를 늘렸습니다. CAM에서 U1의 381개 구리 패드와 마스크 및 드릴·슬롯 649개를 대조했습니다. [A3 P0–P2 항목별 검증](docs/a3-review-findings.md) · [CAM·3D·PDF 검토 화면](review/environment.html#a3-direct-monitor)
 
+**[보호 입력·CORE 8층 후속 시험판](review/a3-direct-monitor/A3-VIN-CORE-routing-trial-REVIEW-ONLY.zip)**은 두 감시선을 연결했습니다. 형상 DRC·ERC·회로도 대조가 각각 0건이며 SERDES 감시선 두 곳이 남아 있습니다. [시험판 배선·전압·CAM 검증](docs/card-direct-monitor.md#보호-입력과-core를-연결한-8층-시험판)
+
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 
 기본 파일 `x61_accel.kicad_pcb`는 회로도 프로젝트와 짝을 이루는 이전 배치이며, 현재 배선의 편집 파일은 위 검토 경로에 있습니다. [6층 배선 이력](review/routing-six-layer-history.html)과 [입력 전원 분석 스냅샷](hardware/x61_accel/x61_accel-input-e887.kicad_pcb)을 보관합니다.
