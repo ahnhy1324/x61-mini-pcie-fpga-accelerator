@@ -446,7 +446,7 @@
 (pin input line (at -15.24 -27.94 0) (length 2.54) (name "EN_N" (effects (font (size 1 1)))) (number "11" (effects (font (size 1 1)))))
 (pin power_in line (at 15.24 -30.48 180) (length 2.54) (name "VDD" (effects (font (size 1 1)))) (number "12" (effects (font (size 1 1)))))
 )))
-    (text "USB-C / CC / ESD" (at 20 18 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "14a819ec-4e37-5f33-aa5f-ebcf6438dcb7"))(text "5 V sink. U12 OUT1 is LOW at 1.5 A and 3.0 A; default or detached is HIGH." (at 20 26 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "e32dc498-5594-5bee-b5b7-95da4db4d743"))(symbol (lib_id "x61_hw:CX90M-16P") (at 58.42 48.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b82cd245-5c14-512a-ab57-ba4ec0595cc1")
+    (text "USB-C / CC / ESD" (at 20 18 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "14a819ec-4e37-5f33-aa5f-ebcf6438dcb7"))(text "5 V sink. U12 OUT1 is LOW at 1.5 A or 3.0 A. OUT2 is also LOW at default current." (at 20 26 0) (effects (font (size 1.0 1.0)) (justify left)) (uuid "e32dc498-5594-5bee-b5b7-95da4db4d743"))(symbol (lib_id "x61_hw:CX90M-16P") (at 58.42 48.26 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "b82cd245-5c14-512a-ab57-ba4ec0595cc1")
       (property "Reference" "J3" (at 58.42 40.64 0) (effects (font (size 1.0 1.0))  ))
       (property "Value" "CX90M-16P" (at 58.42 43.18 0) (effects (font (size 0.85 0.85))  ))
       (property "Footprint" "x61:USB_C_Hirose_CX90M-16P" (at 58.42 48.26 0) (effects (font (size 1 1)) (hide yes)))

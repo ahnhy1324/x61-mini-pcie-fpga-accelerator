@@ -176,7 +176,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--emi', type=Path, default=ROOT / 'docs/emi-noise-layout.json')
     ap.add_argument('--thermal', type=Path, default=ROOT / 'docs/thermal-environment-calculation.json')
-    ap.add_argument('--live', type=Path, default=ROOT / 'hardware/x61_accel/x61_accel.kicad_pcb')
+    ap.add_argument('--live', type=Path, default=ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
     ap.add_argument('--output', type=Path, default=ROOT / 'review/environment.html')
     args = ap.parse_args()
     build(args.emi, args.thermal, args.live, args.output)

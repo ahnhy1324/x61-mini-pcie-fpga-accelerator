@@ -1,21 +1,23 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층의 전압 감시 8개를 포함한 모든 배선을 완료했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 선폭을 수정하고 17장 회로도의 넷리스트와 CAM을 재검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 최신 A3 항목별 판정
 
+[확대 도면과 양면 3D 검토 화면](../review/index.html#current-a3) · [검증 JSON과 각 파일의 해시](data/a3-p0-p2-reverification.json) · [PCBWay 견적용 CAM](../review/a3-routed-cam-rfq.zip)
+
 | 요청 | 수정·판정 | 검증 |
 |---|---|---|
-| P0-1 JTAG | Sheet 3의 J2와 U1 분리를 유지한다. 4개 선은 U16을 거치며 FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [JTAG·USB 벡터 PDF](../review/a3-direct-monitor/A3-JTAG-USB-sheets.pdf) |
-| P0-2 USB D− | R45 옆의 VBUS 중복 라벨은 제거돼 있다. C90에 VBUS 전원 선언이 연결된다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
-| P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | U30의 OUT1과 `USB_PWREN_N` 입력을 확인했다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) |
-| P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 645개, 홀·슬롯 657개를 대조했다. 동박 Ø0.40 mm와 마스크 개구 Ø0.55 mm가 공통 좌표에 맞는다. Gerbonara는 두 드릴의 G90 위치에 구문 경고를 냈으며 홀·슬롯은 정상적으로 읽었다. [동일 좌표의 전면 오버레이](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [CAM과 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) |
-| P0-5 내층 | In3 `SLOT_3V3`의 0.80–1.00 mm 구간을 일정 폭 1.00 mm로 옮겨 다시 그렸다. In5 `CORE_1V1`의 0.415 mm 접합부는 1.00→1.10 mm다. | 키 홈 이격 0.503→0.562 mm. CORE의 FT_TDI까지 0.147 mm. KiCad 이격·최소폭·슬리버 위반 0건이며 Gerber/Drill 17개 중 두 동박층에서만 형상이 바뀌었다. [동박 확대](../review/a3-direct-monitor/slot-core-width.png) |
+| P0-1 JTAG | Sheet 3에서 J2와 U1의 라벨 분리를 다시 확인하고 U16 경유를 주석에 명시했다. FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [JTAG·USB 벡터 PDF](../review/a3-direct-monitor/A3-JTAG-USB-sheets.pdf) |
+| P0-2 USB D− | Sheet 11에서 R45 주위의 VBUS 중복 라벨이 제거된 상태를 확인했다. VBUS 전원 라벨은 C90의 전원 쪽에 있다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
+| P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | Sheet 11에 기본 전류에서도 OUT2가 LOW임을 명시했다. U30은 두 입력이 모두 LOW일 때만 USB_MAIN_EN을 올린다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) |
+| P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 645개, 홀·슬롯 657개를 대조했다. 동박 Ø0.40 mm와 마스크 개구 Ø0.55 mm가 공통 좌표에 맞는다. Gerbonara는 드릴의 G90 위치 두 곳과 RoundRect 아퍼처 매크로 인수에 경고를 냈다. 홀·슬롯 좌표와 U1 개구는 일치했다. [동일 좌표의 전면 오버레이](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [CAM과 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) |
+| P0-5 내층 | In3 `SLOT_3V3` 네 구간을 1.00 mm, 한 구간을 0.60 mm로 다시 그렸다. B.Cu `CORE_1V1`의 0.545 mm 구간은 0.18 → 0.30 mm다. | 수정 구간의 최단 동박 이격 0.135 mm, 최단 다른 넷 드릴 이격 0.235 mm. KiCad 이격·최소폭·슬리버 위반 0건. Gerber/Drill 17개 중 In3.Cu와 B.Cu만 형상이 바뀌었다. [전후 동박 확대](../review/a3-direct-monitor/a3-power-width-recheck.png) |
 | P1-6 U42 | 60°C 차단 / 50°C 복귀를 유지했다. 85°C 설정의 센서 오차 상한 87°C가 상업용 U1의 85°C 접합 한계를 넘는다. | 센서–FPGA 접합 온도차, 장착 상태에서의 정상 부하 온도와 차단 지연을 계측해야 한다. [온도 검토](thermal-environment-design.md) |
-| P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 회로도와 BOM에서 확인했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. X61 3개 주전원 접점의 최종 동박 모델에서는 부하 **0.448 A**, 복귀 여유 **+40.074 mV**다. 슬롯 용량과 돌입 파형은 실물 확인 전이므로 30.1 kΩ를 유지한다. [최종 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
+| P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 회로도와 BOM에서 확인했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. X61 3개 주전원 접점의 최종 동박 모델에서는 부하 **0.448 A**, 복귀 여유 **+40.064 mV**다. 슬롯 용량과 돌입 파형은 실물 확인 전이므로 30.1 kΩ를 유지한다. [최종 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
 | P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |
-| P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF와 USB 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) |
-| P1-10 기구·실크 | R133을 이동해 왼쪽 체결홀의 Ø5.80 mm 기준 방사 여유를 0.046→0.143 mm, R22의 끝단 이격을 5.395→5.455 mm로 확보했다. Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 명목 돌출 0.385 mm. 최신 BOM/CPL에 D1/D2(PG)/D3/D5/U30이 있고 R1/R2는 DNP다. 조립 견적용 CPL은 J1·J2 동박 구조를 제외한 269개다. [조립 견적 자료](../review/a3-routed-assembly-quote.zip) [여유 전후 확대](../review/a3-direct-monitor/mechanical-clearance.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png) |
+| P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF, 4.7 µF N.F. 및 USB 고속 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) |
+| P1-10 기구·실크 | R133을 이동해 왼쪽 체결홀의 Ø5.80 mm 기준 방사 여유를 0.046→0.143 mm, R22의 끝단 이격을 5.395→5.455 mm로 확보했다. Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 하면 명목 돌출 0.385 mm. 양쪽 5.80 mm 사각 체결 구역에서 실장 외곽과 8층 동박의 침범은 0건이다. VBUS 표기 부근 TP12는 노출 측정점이고 D5(2핀)와 U30(6핀)은 실장한다. D1/D2(PG)/D3도 실장하며 R1/R2는 DNP다. 조립 견적용 CPL은 J1·J2 동박 구조를 제외한 269개다. [조립 견적 자료](../review/a3-routed-assembly-quote.zip) [여유 전후 확대](../review/a3-direct-monitor/mechanical-clearance.png) · [전면 3D](../review/a3-direct-monitor/a3-routed-assembly-top.png) · [하면 3D](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) |
 | P2 Sheet 4·7–8 | 381개 볼의 Lattice 핀 기능과 KiCad 넷을 대조했다. 미사용 IO 뱅크도 1.8 V에 연결했다. NC 26개 및 RESERVED W10/W11은 NC로 표시한다. | [Sheet 4·7–8·14–15·17 확대 벡터 PDF](../review/a3-direct-monitor/A3-8L-ROUTED-detail.pdf)와 ZIP의 240 dpi PNG·볼별 검사. |
 | P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 7개 Kelvin 넷타이와 CORE 전용 감지선을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 외부 지연 모델 소계 90.788 ms. U43의 470 pF 지연을 선형 환산한 추정치가 포함된다. 실제 전원 상승, `PROGRAM_N`, `INIT_N`, `DONE`, REFCLK, `PERST_N`과 링크 진입 시간 계측이 필요하다. [저전압 문턱·시퀀스](card-direct-monitor.md#회로와-문턱) |
 
@@ -27,11 +29,23 @@ P1-6과 P2의 후속 NTC 시험 회로는 ERC 0건이다. FPGA 하면에서 기�
 
 P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지연 추정치는 **33.177 ms**, 회로도 ERC는 **0건**이다. 기존 센서에서 1.41 mm 떨어진 후보는 C47·C70을 유지할 수 있었으나 C37의 새 랜드가 1.1 V 및 INPUT_OK 비아와 직접 겹쳤고 C38·C151의 국부 공간과 설정 저항 경로의 이격도 확보하지 못했다. 이 배치의 DRC 57건과 미연결 5건을 기록하고 현행판은 TMP302를 유지했다. [회로·계산·배치 근거](power-startup-timing.md#lm57-열-차단-및-입력-지연-시험-회로)
 
-### C70–C47 코어 전원 분기
+### 추가 선폭 수정과 CAM 대조
+
+이전 판본에서 잔여 병목을 찾았다. 위치를 옮기지 않고 1.00 mm를 적용한 시도에서는 PERST_N 비아와 단락됐고 HOST_RX_N 비아의 동박 이격이 0.050 mm까지 줄었다. 구간을 옆으로 옮겨 1.00 mm 폭을 확보했다. 변경된 SLOT_3V3의 9개 패드와 CORE_1V1의 51개 패드, 보호 입력과 FPGA의 고속 기준면 검사 구간 24개를 대조했다. 다른 전원 인출부의 폭은 주변 패드·드릴·기준면 이격으로 제한된다. 예를 들어 In3 VIN_PROTECTED의 0.125 mm 구간을 0.150 mm로 넓히면 인접 CORE 동박면과 0.138 mm로 줄어 해당 동박면의 0.150 mm 이격에 못 미친다. [좌표·선폭·검사 JSON](data/a3-p0-p2-reverification.json) · [동일 배율의 수정 전후](../review/a3-direct-monitor/a3-power-width-recheck.png)
+
+64개 수동소자 과도 모델을 다시 계산했다. CORE의 최악 저전압 감시 여유는 3.538 mV, TX는 0.593 mV다. TX에서 상한까지 남는 가장 작은 전압 여유는 0.659 mV다. 레귤레이터와 부하, 감시기 및 온도 응답의 실측이 필요하다. [과도 모델](data/a3-routed-pdn-transient.json)
+
+### C70–C47 코어 전원 분기 · 이전 판본
 
 하면 B.Cu의 C70.1–C47.1 코어 분기에 남아 있던 0.18·0.30·0.60 mm의 9개 트랙을 0.50 mm 일정 폭의 5개 트랙으로 다시 그렸다. C70.2 GND 랜드까지 0.140 mm, 다른 넷의 드릴까지 0.357 mm를 확보했다. 해당 트랙만의 저항 추정은 85°C와 35 µm 동박에서 4.818→3.202 mΩ이다. 기존 패드와 비아를 유지했고, 전원 넷의 51개 패드 연결을 모두 확인했다. 64개 수동소자 모델의 최악 코어 저전압 여유가 3.482→3.542 mV로 바뀌었고, 최악 TX 감시 여유는 0.597 mV다. 실측값에는 해당하지 않는다. [배선 확대](../review/a3-direct-monitor/core-bottom-width.png) · [좌표·이격·과도응답](data/a3-core-bottom-width.json)
 
 독립 Gerber 파서에서 하면 동박의 트랙 9개 삭제·5개 추가만 검출됐다. 나머지 Gerber와 PTH·NPTH 드릴의 형상은 일치했다. 381개 BGA 랜드와 마스크, 드릴·슬롯 657개, 고속 기준면 검토 구간 24개, 넷 418개, BOM 301행과 CPL 271행을 대조했다.
+
+### 실물 확인이 필요한 항목
+
+- **열 보호.** 센서 85°C 명목 설정에서는 센서 자체 오차만 적용해도 차단점이 87°C에 이를 수 있다. U1의 접합 상한은 85°C이다. X61 장착 상태에서 연속 부하의 접합 온도 추정, U42 국부 온도, 차단까지의 과도 상승을 함께 재기 전에는 60/50°C를 적용한다. [열 측정 조건](thermal-environment-design.md)
+- **입력 전류와 Cff.** R13 = 20 kΩ이면 제한은 1.190–1.388 A, 16.9 kΩ이면 1.413–1.626 A다. 슬롯의 3.3 V 공급과 케이블을 뺀 상태의 전원 투입에서 돌입 및 U2 제한을 계측한다. C6/C10/C15는 데이터시트 식에 근거한 초기 실장값이다. 각 레일의 부하 인가·해제와 전원 상승에서 오버슈트·링잉을 확인하고, 같은 패드에서 용량 변경 및 DNP 결과를 비교할 수 있다. [입력 돌입과 테스트 포인트](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI TPS62825A](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
+- **장착.** X61 WWAN 추정 슬롯의 FRU, 실장 옵션, 스탠드오프 높이, 소켓 몸체, 나사 머리와 와셔를 확인한다. J3 쉘의 0.385 mm 돌출과 하면 5.60 mm 삽입 여유 가정이 실물 검사 대상이다. USB-C 시험은 카드를 X61에서 분리해 수행한다. [X61 슬롯 근거](host-validation.md) · [장착 및 브링업 계측](a3-b1-bring-up.md)
 
 ### 최신 Sheet 14–15의 저전압 설정과 PCB 연결
 
@@ -48,7 +62,7 @@ P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지
 | NT7 | SERDES AUX 2.5 V | U20.8 | 10 kΩ / 1.98 kΩ | 2.420 V | 연결 |
 | NT8 | 보호 입력 | U20.9 | 57.6 kΩ / 10 kΩ | 2.704 V | 연결 |
 
-위 설정에는 PCB 접지 편차, 비교기·저항 공차 및 과도 전압 예산을 별도로 적용한다. Mini Card의 전원 유효→PERST# **1 ms**와 REFCLK 안정→PERST# **100 µs** 요구는 데스크톱 CEM의 전원 유효→PERST# **100 ms**와 별개다. 외부 지연 모델만 90.788 ms이므로 실제 X61과 벤치의 FPGA 구성·링크 타이밍을 통과했다고 판정할 수 없다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [지연 모델과 수신단 기준](power-startup-timing.md)
+감지선은 부하측 양전원에 연결되며 감시 기준은 보드 접지다. 계산에는 감지점과 감시기 사이의 접지 전위차, 비교기·저항 공차와 과도 전압을 반영한다. Mini Card의 전원 유효→PERST# **1 ms**와 REFCLK 안정→PERST# **100 µs** 요구는 데스크톱 CEM의 전원 유효→PERST# **100 ms**와 별개다. 외부 지연 90.788 ms를 100 ms에 대입하면 9.212 ms가 남으며, 비압축 25K 구성 데이터의 낙관적 전송 예는 22.43–27.32 ms다. PCIe Base의 LTSSM Detect 시한은 Fundamental Reset 종료 후 20 ms다. X61과 벤치의 cold boot 적합성은 미확인이다. [PCIe 구성 시점 설명](https://docs.amd.com/r/en-US/axi_pcie/FPGA-Configuration-Time-Debug?contentId=ur7vZPp7_kLM51jW4Hpcjw) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [지연 모델과 수신단 기준](power-startup-timing.md)
 
 초기 SERDES AUX 시험판은 3곳이 미연결이었다. 이 경로는 In4 IO 전원 구리를 29.166 mm² 줄이고 `DONE` 및 `USB_EEDO`와 가까이 지났다. 최신 통합판에서는 양쪽 접속부의 충돌을 해결했고, 같은 구간의 전원면 손실을 다시 계산했다. [시험 배선과 남은 검증](card-direct-monitor.md#serdes-aux-25-v-연결-시험) · [시험용 KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-SERDES-AUX-routing-trial-REVIEW-ONLY.zip)
 

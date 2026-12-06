@@ -1,0 +1,5326 @@
+{
+  "pcb_before_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe",
+  "pcb_after_sha256": "0c2206060c888c7c4ed2e85f1b9884c08179e834157b2eee72012e1ccbf8a10d",
+  "nets": 418,
+  "jtag_and_usb": {
+    "jtag_mux_paths": {
+      "TCK": {
+        "header": "J2_TCK",
+        "mux_in": "U16.16",
+        "mux_out": "U16.2",
+        "fpga": "U1.T5"
+      },
+      "TMS": {
+        "header": "J2_TMS",
+        "mux_in": "U16.3",
+        "mux_out": "U16.5",
+        "fpga": "U1.U5"
+      },
+      "TDI": {
+        "header": "J2_TDI",
+        "mux_in": "U16.9",
+        "mux_out": "U16.7",
+        "fpga": "U1.R5"
+      },
+      "TDO": {
+        "header": "J2_TDO",
+        "mux_in": "U16.12",
+        "mux_out": "U16.10",
+        "fpga": "U1.V4"
+      }
+    },
+    "jtag_enable": "JTAG_ISOLATE_N",
+    "usb_data_minus_vbus_separate": true,
+    "usb_cc_gate": "U12.7 OUT1 and USB_PWREN_N",
+    "input_fault_pullup": "R15.1 SELECTED_3V3"
+  },
+  "startup": {
+    "u20_protected_input_C_nF": 12.4,
+    "u20_input_model_min_ms": 39.21376,
+    "u20_input_model_max_ms": 70.03721565957447,
+    "tmp302_typical_startup_ms": 35,
+    "u20_io_ct1_model_max_ms": 5.576686530612245,
+    "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+    "u8_max_ms": 1.75,
+    "u43_estimated_max_ms": 7.61,
+    "serial_subtotal_without_u43_ms": 83.17789453061225,
+    "serial_subtotal_with_u43_estimate_ms": 90.78789453061225
+  },
+  "pcb": {
+    "tracks": 5821,
+    "vias": 651,
+    "footprints": 308,
+    "copper_layers": 8
+  },
+  "checks": {
+    "erc": 0,
+    "drc": 0,
+    "unconnected": 0,
+    "schematic_parity": 0
+  },
+  "BOM_rows": 301,
+  "CPL_rows": 271,
+  "cam_changed_objects": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "removed": 771,
+      "added": 778
+    }
+  },
+  "high_speed_return_windows_unchanged": 24,
+  "drill_and_slot_matches": 657,
+  "top_x2_tagged_pad_matches": 645,
+  "u1_cam_count": 381,
+  "routes": [
+    {
+      "label": "Slot west by the GND via",
+      "layer": "In3.Cu",
+      "net": "SLOT_3V3",
+      "before": {
+        "tracks": 3,
+        "length_mm": 0.7976359356412117,
+        "widths_mm": [
+          0.8
+        ],
+        "trace_only_mOhm_at_85C": 0.8666666009191311
+      },
+      "after": {
+        "tracks": 3,
+        "length_mm": 0.7976359356412117,
+        "widths_mm": [
+          1.0
+        ],
+        "trace_only_mOhm_at_85C": 0.6933332807353049
+      },
+      "before_tracks": [
+        {
+          "uuid": "0269bebd-72d2-4141-88a4-cb00e39b6b07",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.735714,
+            115.730953
+          ],
+          "end_mm": [
+            109.735714,
+            115.5
+          ],
+          "width_mm": 0.8
+        },
+        {
+          "uuid": "74f3f655-d084-4dae-85e2-7cab4d448682",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.5,
+            116.2
+          ],
+          "end_mm": [
+            109.5,
+            115.966667
+          ],
+          "width_mm": 0.8
+        },
+        {
+          "uuid": "f2a0f0e3-73ca-41ff-9e1c-e695461f8616",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.5,
+            115.966667
+          ],
+          "end_mm": [
+            109.735714,
+            115.730953
+          ],
+          "width_mm": 0.8
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "a5ec85a6-67dd-40b5-b167-b7de73eeb3f3",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.5,
+            116.2
+          ],
+          "end_mm": [
+            109.67,
+            116.03
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "eabc786d-65d9-461c-8b5f-5c78a1b03c10",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.67,
+            116.03
+          ],
+          "end_mm": [
+            109.67,
+            115.565714
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "d2d0171e-b9ea-4426-a9f6-2fd49b04117e",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            109.67,
+            115.565714
+          ],
+          "end_mm": [
+            109.735714,
+            115.5
+          ],
+          "width_mm": 1.0
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.17,
+          "GND",
+          "PCB_VIA"
+        ],
+        "other_drill": [
+          0.27,
+          "GND",
+          "PCB_VIA"
+        ]
+      },
+      "board_edge_mm": 0.975014
+    },
+    {
+      "label": "Slot across PERST and RX vias",
+      "layer": "In3.Cu",
+      "net": "SLOT_3V3",
+      "before": {
+        "tracks": 5,
+        "length_mm": 2.6987698078763698,
+        "widths_mm": [
+          0.8,
+          1.0
+        ],
+        "trace_only_mOhm_at_85C": 2.8606240462938457
+      },
+      "after": {
+        "tracks": 6,
+        "length_mm": 3.2646155949817635,
+        "widths_mm": [
+          1.0
+        ],
+        "trace_only_mOhm_at_85C": 2.837718988912864
+      },
+      "before_tracks": [
+        {
+          "uuid": "01f6d902-5b1b-42a2-908d-60c3301f1f67",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            114.35,
+            118.45
+          ],
+          "end_mm": [
+            114.466666,
+            118.566666
+          ],
+          "width_mm": 0.8
+        },
+        {
+          "uuid": "463cd2d3-fd51-471c-91be-615ea15449fb",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            114.699999,
+            118.8
+          ],
+          "end_mm": [
+            115.45,
+            118.8
+          ],
+          "width_mm": 0.8
+        },
+        {
+          "uuid": "b1e0a4e9-a0d5-4333-bf49-d58ea5265e1e",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            114.466666,
+            118.566666
+          ],
+          "end_mm": [
+            114.699999,
+            118.8
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "c281fd00-4c70-4e86-9c4d-87413cfacee5",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            113.873076,
+            117.857692
+          ],
+          "end_mm": [
+            114.35,
+            118.45
+          ],
+          "width_mm": 0.8
+        },
+        {
+          "uuid": "ceea93c1-9dfd-453f-ad2b-12bd895daefe",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            115.45,
+            118.8
+          ],
+          "end_mm": [
+            116.002381,
+            118.380952
+          ],
+          "width_mm": 0.8
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "0de5f1a1-e55d-49af-8ac9-bf788bbf4e3b",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            113.873076,
+            117.857692
+          ],
+          "end_mm": [
+            113.918,
+            117.902616
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "bc3081e1-c92b-43a5-afa5-2e9b94e2706d",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            113.918,
+            117.902616
+          ],
+          "end_mm": [
+            113.918,
+            118.55
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "0f14ab40-c06f-4908-8262-3e0213b4dacb",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            113.918,
+            118.55
+          ],
+          "end_mm": [
+            114.268,
+            118.9
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "80a2072b-fdad-4b6a-8194-b9a33c01d79f",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            114.268,
+            118.9
+          ],
+          "end_mm": [
+            115.67,
+            118.9
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "0039613f-8acb-42d4-9552-701f170d191c",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            115.67,
+            118.9
+          ],
+          "end_mm": [
+            116.002381,
+            118.567619
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "ba74396b-b3fe-461c-8806-fc12d3cddfb5",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            116.002381,
+            118.567619
+          ],
+          "end_mm": [
+            116.002381,
+            118.380952
+          ],
+          "width_mm": 1.0
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.142376,
+          "PERST_N",
+          "PCB_VIA"
+        ],
+        "other_drill": [
+          0.242376,
+          "PERST_N",
+          "PCB_VIA"
+        ]
+      },
+      "board_edge_mm": 1.473552
+    },
+    {
+      "label": "Slot near the end of the edge",
+      "layer": "In3.Cu",
+      "net": "SLOT_3V3",
+      "before": {
+        "tracks": 1,
+        "length_mm": 0.488889,
+        "widths_mm": [
+          0.5
+        ],
+        "trace_only_mOhm_at_85C": 0.8499191150732531
+      },
+      "after": {
+        "tracks": 3,
+        "length_mm": 0.5427367631085024,
+        "widths_mm": [
+          0.6
+        ],
+        "trace_only_mOhm_at_85C": 0.7862765532648177
+      },
+      "before_tracks": [
+        {
+          "uuid": "534fbac7-a099-4447-8f86-6b84da7d444a",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            117.308333,
+            118.225
+          ],
+          "end_mm": [
+            117.797222,
+            118.225
+          ],
+          "width_mm": 0.5
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "da762494-5a1b-44a6-b72e-f86d1a3af78c",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            117.308333,
+            118.225
+          ],
+          "end_mm": [
+            117.373333,
+            118.29
+          ],
+          "width_mm": 0.6
+        },
+        {
+          "uuid": "0dbb88c4-53bf-4532-a3bc-fb978b6319ec",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            117.373333,
+            118.29
+          ],
+          "end_mm": [
+            117.732222,
+            118.29
+          ],
+          "width_mm": 0.6
+        },
+        {
+          "uuid": "0c8bfed2-26af-4bcb-843f-c2bfaca2c31b",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            117.732222,
+            118.29
+          ],
+          "end_mm": [
+            117.797222,
+            118.225
+          ],
+          "width_mm": 0.6
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.155566,
+          "GND",
+          "PCB_VIA"
+        ],
+        "other_drill": [
+          0.255559,
+          "GND",
+          "PCB_VIA"
+        ]
+      },
+      "board_edge_mm": 2.36
+    },
+    {
+      "label": "Slot southeast vertical feed",
+      "layer": "In3.Cu",
+      "net": "SLOT_3V3",
+      "before": {
+        "tracks": 1,
+        "length_mm": 0.9855789730407198,
+        "widths_mm": [
+          0.8
+        ],
+        "trace_only_mOhm_at_85C": 1.0708749948883771
+      },
+      "after": {
+        "tracks": 3,
+        "length_mm": 1.0440633754967665,
+        "widths_mm": [
+          1.0
+        ],
+        "trace_only_mOhm_at_85C": 0.9075367007465962
+      },
+      "before_tracks": [
+        {
+          "uuid": "24ce1625-9a4b-4999-ac27-31922dab83ee",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.77439,
+            116.368293
+          ],
+          "end_mm": [
+            126.753902,
+            115.382927
+          ],
+          "width_mm": 0.8
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "d7603211-f999-41b0-9160-c35bc474db44",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.77439,
+            116.368293
+          ],
+          "end_mm": [
+            126.835,
+            116.307683
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "118a8487-dafa-44e7-b57c-030a8bac892a",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.835,
+            116.307683
+          ],
+          "end_mm": [
+            126.835,
+            115.464025
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "bb8efa16-40cd-4643-aade-9d944bfec74d",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.835,
+            115.464025
+          ],
+          "end_mm": [
+            126.753902,
+            115.382927
+          ],
+          "width_mm": 1.0
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.135,
+          "GND",
+          "PCB_VIA"
+        ],
+        "other_drill": [
+          0.235,
+          "GND",
+          "PCB_VIA"
+        ]
+      },
+      "board_edge_mm": 1.45305
+    },
+    {
+      "label": "Slot east vertical feed",
+      "layer": "In3.Cu",
+      "net": "SLOT_3V3",
+      "before": {
+        "tracks": 1,
+        "length_mm": 0.4927894865203599,
+        "widths_mm": [
+          0.9
+        ],
+        "trace_only_mOhm_at_85C": 0.4759444421726121
+      },
+      "after": {
+        "tracks": 3,
+        "length_mm": 0.5254166409800962,
+        "widths_mm": [
+          1.0
+        ],
+        "trace_only_mOhm_at_85C": 0.4567106710792885
+      },
+      "before_tracks": [
+        {
+          "uuid": "bcec7d20-7061-4c5d-bba2-ec711d05645d",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.615609,
+            108.731707
+          ],
+          "end_mm": [
+            126.605365,
+            108.239024
+          ],
+          "width_mm": 0.9
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "10b84d66-9266-41f0-ba30-a30b67c6f9b7",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.615609,
+            108.731707
+          ],
+          "end_mm": [
+            126.65,
+            108.697316
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "6dae2009-42ea-4711-88ff-e4eb5b9cc165",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.65,
+            108.697316
+          ],
+          "end_mm": [
+            126.65,
+            108.283659
+          ],
+          "width_mm": 1.0
+        },
+        {
+          "uuid": "616317bd-c63a-4d47-a93b-519294323395",
+          "net": "SLOT_3V3",
+          "layer": "In3.Cu",
+          "start_mm": [
+            126.65,
+            108.283659
+          ],
+          "end_mm": [
+            126.605365,
+            108.239024
+          ],
+          "width_mm": 1.0
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.166866,
+          "GND",
+          "PCB_VIA"
+        ],
+        "other_drill": [
+          0.266863,
+          "GND",
+          "PCB_VIA"
+        ]
+      },
+      "board_edge_mm": 2.85
+    },
+    {
+      "label": "Core near TX rail",
+      "layer": "B.Cu",
+      "net": "CORE_1V1",
+      "before": {
+        "tracks": 1,
+        "length_mm": 0.5452602258454214,
+        "widths_mm": [
+          0.18
+        ],
+        "trace_only_mOhm_at_85C": 1.8732681630585426
+      },
+      "after": {
+        "tracks": 1,
+        "length_mm": 0.5452602258454214,
+        "widths_mm": [
+          0.3
+        ],
+        "trace_only_mOhm_at_85C": 1.1239608978351254
+      },
+      "before_tracks": [
+        {
+          "uuid": "d1852214-c6b5-4bd7-b768-010e1104820a",
+          "net": "CORE_1V1",
+          "layer": "B.Cu",
+          "start_mm": [
+            111.175,
+            106.625
+          ],
+          "end_mm": [
+            111.45,
+            107.095833
+          ],
+          "width_mm": 0.18
+        }
+      ],
+      "after_tracks": [
+        {
+          "uuid": "d1852214-c6b5-4bd7-b768-010e1104820a",
+          "net": "CORE_1V1",
+          "layer": "B.Cu",
+          "start_mm": [
+            111.175,
+            106.625
+          ],
+          "end_mm": [
+            111.45,
+            107.095833
+          ],
+          "width_mm": 0.3
+        }
+      ],
+      "minimum_gap": {
+        "other_copper": [
+          0.144376,
+          "TX_1V1",
+          "PCB_TRACK"
+        ],
+        "other_drill": null
+      },
+      "board_edge_mm": 9.708887
+    }
+  ],
+  "connected_power_pads": {
+    "CORE_1V1": 51,
+    "SLOT_3V3": 9
+  },
+  "u1_package_pin_audit": {
+    "A10": {
+      "function": "PT27A",
+      "bank": "0",
+      "symbol_pin": "PT27A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT27A-PadA10)"
+    },
+    "A11": {
+      "function": "PT27B",
+      "bank": "0",
+      "symbol_pin": "PT27B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT27B-PadA11)"
+    },
+    "A12": {
+      "function": "PT40A",
+      "bank": "1",
+      "symbol_pin": "PT40A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT40A-PadA12)"
+    },
+    "A13": {
+      "function": "PT40B",
+      "bank": "1",
+      "symbol_pin": "PT40B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT40B-PadA13)"
+    },
+    "A14": {
+      "function": "PT47A",
+      "bank": "1",
+      "symbol_pin": "PT47A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT47A-PadA14)"
+    },
+    "A15": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadA15)"
+    },
+    "A16": {
+      "function": "PT56A",
+      "bank": "1",
+      "symbol_pin": "PT56A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT56A-PadA16)"
+    },
+    "A17": {
+      "function": "PT62A",
+      "bank": "1",
+      "symbol_pin": "PT62A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT62A-PadA17)"
+    },
+    "A18": {
+      "function": "PT65A",
+      "bank": "1",
+      "symbol_pin": "PT65A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT65A-PadA18)"
+    },
+    "A19": {
+      "function": "PT67A",
+      "bank": "1",
+      "symbol_pin": "PT67A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT67A-PadA19)"
+    },
+    "A2": {
+      "function": "PL14A",
+      "bank": "7",
+      "symbol_pin": "PL14A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL14A-PadA2)"
+    },
+    "A3": {
+      "function": "PL5C",
+      "bank": "7",
+      "symbol_pin": "PL5C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL5C-PadA3)"
+    },
+    "A4": {
+      "function": "PL2A",
+      "bank": "7",
+      "symbol_pin": "PL2A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL2A-PadA4)"
+    },
+    "A5": {
+      "function": "PL2B",
+      "bank": "7",
+      "symbol_pin": "PL2B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL2B-PadA5)"
+    },
+    "A6": {
+      "function": "PT4A",
+      "bank": "0",
+      "symbol_pin": "PT4A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT4A-PadA6)"
+    },
+    "A7": {
+      "function": "PT18A",
+      "bank": "0",
+      "symbol_pin": "PT18A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT18A-PadA7)"
+    },
+    "A8": {
+      "function": "PT18B",
+      "bank": "0",
+      "symbol_pin": "PT18B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT18B-PadA8)"
+    },
+    "A9": {
+      "function": "PT24A",
+      "bank": "0",
+      "symbol_pin": "PT24A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT24A-PadA9)"
+    },
+    "B1": {
+      "function": "PL14B",
+      "bank": "7",
+      "symbol_pin": "PL14B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL14B-PadB1)"
+    },
+    "B10": {
+      "function": "PT24B",
+      "bank": "0",
+      "symbol_pin": "PT24B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT24B-PadB10)"
+    },
+    "B11": {
+      "function": "PT29A",
+      "bank": "0",
+      "symbol_pin": "PT29A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT29A-PadB11)"
+    },
+    "B12": {
+      "function": "PT35A",
+      "bank": "1",
+      "symbol_pin": "PT35A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT35A-PadB12)"
+    },
+    "B13": {
+      "function": "PT42A",
+      "bank": "1",
+      "symbol_pin": "PT42A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT42A-PadB13)"
+    },
+    "B14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "B15": {
+      "function": "PT51A",
+      "bank": "1",
+      "symbol_pin": "PT51A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT51A-PadB15)"
+    },
+    "B16": {
+      "function": "PT56B",
+      "bank": "1",
+      "symbol_pin": "PT56B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT56B-PadB16)"
+    },
+    "B17": {
+      "function": "PT60A",
+      "bank": "1",
+      "symbol_pin": "PT60A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT60A-PadB17)"
+    },
+    "B18": {
+      "function": "PT62B",
+      "bank": "1",
+      "symbol_pin": "PT62B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT62B-PadB18)"
+    },
+    "B19": {
+      "function": "PT65B",
+      "bank": "1",
+      "symbol_pin": "PT65B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT65B-PadB19)"
+    },
+    "B2": {
+      "function": "PL14C",
+      "bank": "7",
+      "symbol_pin": "PL14C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL14C-PadB2)"
+    },
+    "B20": {
+      "function": "PT67B",
+      "bank": "1",
+      "symbol_pin": "PT67B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT67B-PadB20)"
+    },
+    "B3": {
+      "function": "PL5D",
+      "bank": "7",
+      "symbol_pin": "PL5D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL5D-PadB3)"
+    },
+    "B4": {
+      "function": "PL5B",
+      "bank": "7",
+      "symbol_pin": "PL5B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL5B-PadB4)"
+    },
+    "B5": {
+      "function": "PL2C",
+      "bank": "7",
+      "symbol_pin": "PL2C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL2C-PadB5)"
+    },
+    "B6": {
+      "function": "PT4B",
+      "bank": "0",
+      "symbol_pin": "PT4B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT4B-PadB6)"
+    },
+    "B7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "B8": {
+      "function": "PT15B",
+      "bank": "0",
+      "symbol_pin": "PT15B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT15B-PadB8)"
+    },
+    "B9": {
+      "function": "PT22A",
+      "bank": "0",
+      "symbol_pin": "PT22A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT22A-PadB9)"
+    },
+    "C1": {
+      "function": "PL17A",
+      "bank": "7",
+      "symbol_pin": "PL17A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL17A-PadC1)"
+    },
+    "C10": {
+      "function": "PT22B",
+      "bank": "0",
+      "symbol_pin": "PT22B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT22B-PadC10)"
+    },
+    "C11": {
+      "function": "PT29B",
+      "bank": "0",
+      "symbol_pin": "PT29B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT29B-PadC11)"
+    },
+    "C12": {
+      "function": "PT35B",
+      "bank": "1",
+      "symbol_pin": "PT35B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT35B-PadC12)"
+    },
+    "C13": {
+      "function": "PT42B",
+      "bank": "1",
+      "symbol_pin": "PT42B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT42B-PadC13)"
+    },
+    "C14": {
+      "function": "PT47B",
+      "bank": "1",
+      "symbol_pin": "PT47B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT47B-PadC14)"
+    },
+    "C15": {
+      "function": "PT51B",
+      "bank": "1",
+      "symbol_pin": "PT51B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT51B-PadC15)"
+    },
+    "C16": {
+      "function": "PT58A",
+      "bank": "1",
+      "symbol_pin": "PT58A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT58A-PadC16)"
+    },
+    "C17": {
+      "function": "PT60B",
+      "bank": "1",
+      "symbol_pin": "PT60B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT60B-PadC17)"
+    },
+    "C18": {
+      "function": "PR2A",
+      "bank": "2",
+      "symbol_pin": "PR2A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR2A-PadC18)"
+    },
+    "C19": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "C2": {
+      "function": "PL14D",
+      "bank": "7",
+      "symbol_pin": "PL14D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL14D-PadC2)"
+    },
+    "C20": {
+      "function": "PR14A",
+      "bank": "2",
+      "symbol_pin": "PR14A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR14A-PadC20)"
+    },
+    "C3": {
+      "function": "PL8C",
+      "bank": "7",
+      "symbol_pin": "PL8C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL8C-PadC3)"
+    },
+    "C4": {
+      "function": "PL5A",
+      "bank": "7",
+      "symbol_pin": "PL5A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL5A-PadC4)"
+    },
+    "C5": {
+      "function": "PL2D",
+      "bank": "7",
+      "symbol_pin": "PL2D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL2D-PadC5)"
+    },
+    "C6": {
+      "function": "PT11A",
+      "bank": "0",
+      "symbol_pin": "PT11A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT11A-PadC6)"
+    },
+    "C7": {
+      "function": "PT11B",
+      "bank": "0",
+      "symbol_pin": "PT11B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT11B-PadC7)"
+    },
+    "C8": {
+      "function": "PT15A",
+      "bank": "0",
+      "symbol_pin": "PT15A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT15A-PadC8)"
+    },
+    "C9": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadC9)"
+    },
+    "D1": {
+      "function": "PL17B",
+      "bank": "7",
+      "symbol_pin": "PL17B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL17B-PadD1)"
+    },
+    "D10": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadD10)"
+    },
+    "D11": {
+      "function": "PT33A",
+      "bank": "1",
+      "symbol_pin": "PT33A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT33A-PadD11)"
+    },
+    "D12": {
+      "function": "PT38A",
+      "bank": "1",
+      "symbol_pin": "PT38A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT38A-PadD12)"
+    },
+    "D13": {
+      "function": "PT44A",
+      "bank": "1",
+      "symbol_pin": "PT44A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT44A-PadD13)"
+    },
+    "D14": {
+      "function": "PT49A",
+      "bank": "1",
+      "symbol_pin": "PT49A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT49A-PadD14)"
+    },
+    "D15": {
+      "function": "PT53A",
+      "bank": "1",
+      "symbol_pin": "PT53A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT53A-PadD15)"
+    },
+    "D16": {
+      "function": "PT58B",
+      "bank": "1",
+      "symbol_pin": "PT58B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT58B-PadD16)"
+    },
+    "D17": {
+      "function": "PR2B",
+      "bank": "2",
+      "symbol_pin": "PR2B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR2B-PadD17)"
+    },
+    "D18": {
+      "function": "PR5A",
+      "bank": "2",
+      "symbol_pin": "PR5A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR5A-PadD18)"
+    },
+    "D19": {
+      "function": "PR14B",
+      "bank": "2",
+      "symbol_pin": "PR14B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR14B-PadD19)"
+    },
+    "D2": {
+      "function": "PL17C",
+      "bank": "7",
+      "symbol_pin": "PL17C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL17C-PadD2)"
+    },
+    "D20": {
+      "function": "PR14C",
+      "bank": "2",
+      "symbol_pin": "PR14C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR14C-PadD20)"
+    },
+    "D3": {
+      "function": "PL8D",
+      "bank": "7",
+      "symbol_pin": "PL8D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL8D-PadD3)"
+    },
+    "D4": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "D5": {
+      "function": "PL8B",
+      "bank": "7",
+      "symbol_pin": "PL8B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL8B-PadD5)"
+    },
+    "D6": {
+      "function": "PT6B",
+      "bank": "0",
+      "symbol_pin": "PT6B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT6B-PadD6)"
+    },
+    "D7": {
+      "function": "PT9B",
+      "bank": "0",
+      "symbol_pin": "PT9B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT9B-PadD7)"
+    },
+    "D8": {
+      "function": "PT13B",
+      "bank": "0",
+      "symbol_pin": "PT13B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT13B-PadD8)"
+    },
+    "D9": {
+      "function": "PT20A",
+      "bank": "0",
+      "symbol_pin": "PT20A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT20A-PadD9)"
+    },
+    "E1": {
+      "function": "PL17D",
+      "bank": "7",
+      "symbol_pin": "PL17D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL17D-PadE1)"
+    },
+    "E10": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadE10)"
+    },
+    "E11": {
+      "function": "PT33B",
+      "bank": "1",
+      "symbol_pin": "PT33B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT33B-PadE11)"
+    },
+    "E12": {
+      "function": "PT38B",
+      "bank": "1",
+      "symbol_pin": "PT38B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT38B-PadE12)"
+    },
+    "E13": {
+      "function": "PT44B",
+      "bank": "1",
+      "symbol_pin": "PT44B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT44B-PadE13)"
+    },
+    "E14": {
+      "function": "PT49B",
+      "bank": "1",
+      "symbol_pin": "PT49B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT49B-PadE14)"
+    },
+    "E15": {
+      "function": "PT53B",
+      "bank": "1",
+      "symbol_pin": "PT53B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1E-PT53B-PadE15)"
+    },
+    "E16": {
+      "function": "PR2C",
+      "bank": "2",
+      "symbol_pin": "PR2C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR2C-PadE16)"
+    },
+    "E17": {
+      "function": "PR5B",
+      "bank": "2",
+      "symbol_pin": "PR5B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR5B-PadE17)"
+    },
+    "E18": {
+      "function": "PR5C",
+      "bank": "2",
+      "symbol_pin": "PR5C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR5C-PadE18)"
+    },
+    "E19": {
+      "function": "PR14D",
+      "bank": "2",
+      "symbol_pin": "PR14D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR14D-PadE19)"
+    },
+    "E2": {
+      "function": "PL23D",
+      "bank": "7",
+      "symbol_pin": "PL23D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL23D-PadE2)"
+    },
+    "E20": {
+      "function": "PR17A",
+      "bank": "2",
+      "symbol_pin": "PR17A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR17A-PadE20)"
+    },
+    "E3": {
+      "function": "PL11B",
+      "bank": "7",
+      "symbol_pin": "PL11B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL11B-PadE3)"
+    },
+    "E4": {
+      "function": "PL8A",
+      "bank": "7",
+      "symbol_pin": "PL8A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL8A-PadE4)"
+    },
+    "E5": {
+      "function": "PL11C",
+      "bank": "7",
+      "symbol_pin": "PL11C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL11C-PadE5)"
+    },
+    "E6": {
+      "function": "PT6A",
+      "bank": "0",
+      "symbol_pin": "PT6A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT6A-PadE6)"
+    },
+    "E7": {
+      "function": "PT9A",
+      "bank": "0",
+      "symbol_pin": "PT9A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT9A-PadE7)"
+    },
+    "E8": {
+      "function": "PT13A",
+      "bank": "0",
+      "symbol_pin": "PT13A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT13A-PadE8)"
+    },
+    "E9": {
+      "function": "PT20B",
+      "bank": "0",
+      "symbol_pin": "PT20B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1D-PT20B-PadE9)"
+    },
+    "F1": {
+      "function": "PL26B",
+      "bank": "6",
+      "symbol_pin": "PL26B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL26B-PadF1)"
+    },
+    "F10": {
+      "function": "VCCIO0",
+      "bank": "0",
+      "symbol_pin": "VCCIO0",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "F11": {
+      "function": "VCCIO1",
+      "bank": "1",
+      "symbol_pin": "VCCIO1",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "F12": {
+      "function": "VCCIO1",
+      "bank": "1",
+      "symbol_pin": "VCCIO1",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "F13": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "F14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "F15": {
+      "function": "VCCAUX",
+      "bank": "-",
+      "symbol_pin": "VCCAUX",
+      "pin_type": "power_in",
+      "net": "AUX_2V5"
+    },
+    "F16": {
+      "function": "PR2D",
+      "bank": "2",
+      "symbol_pin": "PR2D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR2D-PadF16)"
+    },
+    "F17": {
+      "function": "PR8A",
+      "bank": "2",
+      "symbol_pin": "PR8A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR8A-PadF17)"
+    },
+    "F18": {
+      "function": "PR5D",
+      "bank": "2",
+      "symbol_pin": "PR5D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR5D-PadF18)"
+    },
+    "F19": {
+      "function": "PR17B",
+      "bank": "2",
+      "symbol_pin": "PR17B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR17B-PadF19)"
+    },
+    "F2": {
+      "function": "PL23C",
+      "bank": "7",
+      "symbol_pin": "PL23C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL23C-PadF2)"
+    },
+    "F20": {
+      "function": "PR17C",
+      "bank": "2",
+      "symbol_pin": "PR17C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR17C-PadF20)"
+    },
+    "F3": {
+      "function": "PL23B",
+      "bank": "7",
+      "symbol_pin": "PL23B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL23B-PadF3)"
+    },
+    "F4": {
+      "function": "PL11A",
+      "bank": "7",
+      "symbol_pin": "PL11A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL11A-PadF4)"
+    },
+    "F5": {
+      "function": "PL11D",
+      "bank": "7",
+      "symbol_pin": "PL11D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL11D-PadF5)"
+    },
+    "F6": {
+      "function": "VCCAUX",
+      "bank": "-",
+      "symbol_pin": "VCCAUX",
+      "pin_type": "power_in",
+      "net": "AUX_2V5"
+    },
+    "F7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "F8": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "F9": {
+      "function": "VCCIO0",
+      "bank": "0",
+      "symbol_pin": "VCCIO0",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "G1": {
+      "function": "PL26D",
+      "bank": "6",
+      "symbol_pin": "PL26D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL26D-PadG1)"
+    },
+    "G10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G13": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G15": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G16": {
+      "function": "PR8C",
+      "bank": "2",
+      "symbol_pin": "PR8C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR8C-PadG16)"
+    },
+    "G17": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G18": {
+      "function": "PR8B",
+      "bank": "2",
+      "symbol_pin": "PR8B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR8B-PadG18)"
+    },
+    "G19": {
+      "function": "PR20A",
+      "bank": "2",
+      "symbol_pin": "PR20A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR20A-PadG19)"
+    },
+    "G2": {
+      "function": "PL26A",
+      "bank": "6",
+      "symbol_pin": "PL26A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL26A-PadG2)"
+    },
+    "G20": {
+      "function": "PR17D",
+      "bank": "2",
+      "symbol_pin": "PR17D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR17D-PadG20)"
+    },
+    "G3": {
+      "function": "PL23A",
+      "bank": "7",
+      "symbol_pin": "PL23A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL23A-PadG3)"
+    },
+    "G4": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G5": {
+      "function": "PL20B",
+      "bank": "7",
+      "symbol_pin": "PL20B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL20B-PadG5)"
+    },
+    "G6": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G8": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "G9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "H1": {
+      "function": "PL32C",
+      "bank": "6",
+      "symbol_pin": "PL32C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL32C-PadH1)"
+    },
+    "H10": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "H11": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "H12": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "H13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "H14": {
+      "function": "VCCIO2",
+      "bank": "2",
+      "symbol_pin": "VCCIO2",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "H15": {
+      "function": "VCCIO2",
+      "bank": "2",
+      "symbol_pin": "VCCIO2",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "H16": {
+      "function": "PR8D",
+      "bank": "2",
+      "symbol_pin": "PR8D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR8D-PadH16)"
+    },
+    "H17": {
+      "function": "PR11B",
+      "bank": "2",
+      "symbol_pin": "PR11B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR11B-PadH17)"
+    },
+    "H18": {
+      "function": "PR11A",
+      "bank": "2",
+      "symbol_pin": "PR11A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR11A-PadH18)"
+    },
+    "H19": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "H2": {
+      "function": "PL26C",
+      "bank": "6",
+      "symbol_pin": "PL26C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL26C-PadH2)"
+    },
+    "H20": {
+      "function": "PR20B",
+      "bank": "2",
+      "symbol_pin": "PR20B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR20B-PadH20)"
+    },
+    "H3": {
+      "function": "PL20D",
+      "bank": "7",
+      "symbol_pin": "PL20D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL20D-PadH3)"
+    },
+    "H4": {
+      "function": "PL20A",
+      "bank": "7",
+      "symbol_pin": "PL20A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL20A-PadH4)"
+    },
+    "H5": {
+      "function": "PL20C",
+      "bank": "7",
+      "symbol_pin": "PL20C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1I-PL20C-PadH5)"
+    },
+    "H6": {
+      "function": "VCCIO7",
+      "bank": "7",
+      "symbol_pin": "VCCIO7",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "H7": {
+      "function": "VCCIO7",
+      "bank": "7",
+      "symbol_pin": "VCCIO7",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "H8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "H9": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "J1": {
+      "function": "PL32B",
+      "bank": "6",
+      "symbol_pin": "PL32B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL32B-PadJ1)"
+    },
+    "J10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "J14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J15": {
+      "function": "VCCIO2",
+      "bank": "2",
+      "symbol_pin": "VCCIO2",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "J16": {
+      "function": "PR11D",
+      "bank": "2",
+      "symbol_pin": "PR11D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR11D-PadJ16)"
+    },
+    "J17": {
+      "function": "PR11C",
+      "bank": "2",
+      "symbol_pin": "PR11C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR11C-PadJ17)"
+    },
+    "J18": {
+      "function": "PR20C",
+      "bank": "2",
+      "symbol_pin": "PR20C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR20C-PadJ18)"
+    },
+    "J19": {
+      "function": "PR23A",
+      "bank": "2",
+      "symbol_pin": "PR23A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR23A-PadJ19)"
+    },
+    "J2": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J20": {
+      "function": "PR23C",
+      "bank": "2",
+      "symbol_pin": "PR23C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR23C-PadJ20)"
+    },
+    "J3": {
+      "function": "PL29C",
+      "bank": "6",
+      "symbol_pin": "PL29C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL29C-PadJ3)"
+    },
+    "J4": {
+      "function": "PL29A",
+      "bank": "6",
+      "symbol_pin": "PL29A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL29A-PadJ4)"
+    },
+    "J5": {
+      "function": "PL29B",
+      "bank": "6",
+      "symbol_pin": "PL29B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL29B-PadJ5)"
+    },
+    "J6": {
+      "function": "VCCIO7",
+      "bank": "7",
+      "symbol_pin": "VCCIO7",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "J7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "J8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "J9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K1": {
+      "function": "PL32D",
+      "bank": "6",
+      "symbol_pin": "PL32D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL32D-PadK1)"
+    },
+    "K10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "K14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K15": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K16": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadK16)"
+    },
+    "K17": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadK17)"
+    },
+    "K18": {
+      "function": "PR20D",
+      "bank": "2",
+      "symbol_pin": "PR20D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR20D-PadK18)"
+    },
+    "K19": {
+      "function": "PR23B",
+      "bank": "2",
+      "symbol_pin": "PR23B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR23B-PadK19)"
+    },
+    "K2": {
+      "function": "PL32A",
+      "bank": "6",
+      "symbol_pin": "PL32A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL32A-PadK2)"
+    },
+    "K20": {
+      "function": "PR23D",
+      "bank": "2",
+      "symbol_pin": "PR23D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1F-PR23D-PadK20)"
+    },
+    "K3": {
+      "function": "PL29D",
+      "bank": "6",
+      "symbol_pin": "PL29D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL29D-PadK3)"
+    },
+    "K4": {
+      "function": "PL35A",
+      "bank": "6",
+      "symbol_pin": "PL35A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL35A-PadK4)"
+    },
+    "K5": {
+      "function": "PL35B",
+      "bank": "6",
+      "symbol_pin": "PL35B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL35B-PadK5)"
+    },
+    "K6": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "K8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "K9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "L1": {
+      "function": "PL44C",
+      "bank": "6",
+      "symbol_pin": "PL44C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL44C-PadL1)"
+    },
+    "L10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "L11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "L12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "L13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "L14": {
+      "function": "VCCIO3",
+      "bank": "3",
+      "symbol_pin": "VCCIO3",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "L15": {
+      "function": "VCCIO3",
+      "bank": "3",
+      "symbol_pin": "VCCIO3",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "L16": {
+      "function": "PR29A",
+      "bank": "3",
+      "symbol_pin": "PR29A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR29A-PadL16)"
+    },
+    "L17": {
+      "function": "PR29B",
+      "bank": "3",
+      "symbol_pin": "PR29B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR29B-PadL17)"
+    },
+    "L18": {
+      "function": "PR29C",
+      "bank": "3",
+      "symbol_pin": "PR29C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR29C-PadL18)"
+    },
+    "L19": {
+      "function": "PR26C",
+      "bank": "3",
+      "symbol_pin": "PR26C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR26C-PadL19)"
+    },
+    "L2": {
+      "function": "PL41D",
+      "bank": "6",
+      "symbol_pin": "PL41D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL41D-PadL2)"
+    },
+    "L20": {
+      "function": "PR26A",
+      "bank": "3",
+      "symbol_pin": "PR26A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR26A-PadL20)"
+    },
+    "L3": {
+      "function": "PL41C",
+      "bank": "6",
+      "symbol_pin": "PL41C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL41C-PadL3)"
+    },
+    "L4": {
+      "function": "PL35C",
+      "bank": "6",
+      "symbol_pin": "PL35C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL35C-PadL4)"
+    },
+    "L5": {
+      "function": "PL35D",
+      "bank": "6",
+      "symbol_pin": "PL35D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL35D-PadL5)"
+    },
+    "L6": {
+      "function": "VCCIO6",
+      "bank": "6",
+      "symbol_pin": "VCCIO6",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "L7": {
+      "function": "VCCIO6",
+      "bank": "6",
+      "symbol_pin": "VCCIO6",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "L8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "L9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M1": {
+      "function": "PL44B",
+      "bank": "6",
+      "symbol_pin": "PL44B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL44B-PadM1)"
+    },
+    "M10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "M14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M15": {
+      "function": "VCCIO3",
+      "bank": "3",
+      "symbol_pin": "VCCIO3",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "M16": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M17": {
+      "function": "PR32B",
+      "bank": "3",
+      "symbol_pin": "PR32B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR32B-PadM17)"
+    },
+    "M18": {
+      "function": "PR29D",
+      "bank": "3",
+      "symbol_pin": "PR29D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR29D-PadM18)"
+    },
+    "M19": {
+      "function": "PR26D",
+      "bank": "3",
+      "symbol_pin": "PR26D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR26D-PadM19)"
+    },
+    "M2": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M20": {
+      "function": "PR26B",
+      "bank": "3",
+      "symbol_pin": "PR26B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR26B-PadM20)"
+    },
+    "M3": {
+      "function": "PL41B",
+      "bank": "6",
+      "symbol_pin": "PL41B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL41B-PadM3)"
+    },
+    "M4": {
+      "function": "PL38A",
+      "bank": "6",
+      "symbol_pin": "PL38A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL38A-PadM4)"
+    },
+    "M5": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadM5)"
+    },
+    "M6": {
+      "function": "VCCIO6",
+      "bank": "6",
+      "symbol_pin": "VCCIO6",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "M7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "M8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "M9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "N1": {
+      "function": "PL44D",
+      "bank": "6",
+      "symbol_pin": "PL44D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL44D-PadN1)"
+    },
+    "N10": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "N11": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "N12": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "N13": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "N14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "N15": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "N16": {
+      "function": "PR32A",
+      "bank": "3",
+      "symbol_pin": "PR32A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR32A-PadN16)"
+    },
+    "N17": {
+      "function": "PR35A",
+      "bank": "3",
+      "symbol_pin": "PR35A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR35A-PadN17)"
+    },
+    "N18": {
+      "function": "PR32C",
+      "bank": "3",
+      "symbol_pin": "PR32C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR32C-PadN18)"
+    },
+    "N19": {
+      "function": "PR38A",
+      "bank": "3",
+      "symbol_pin": "PR38A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR38A-PadN19)"
+    },
+    "N2": {
+      "function": "PL44A",
+      "bank": "6",
+      "symbol_pin": "PL44A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL44A-PadN2)"
+    },
+    "N20": {
+      "function": "PR38B",
+      "bank": "3",
+      "symbol_pin": "PR38B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR38B-PadN20)"
+    },
+    "N3": {
+      "function": "PL41A",
+      "bank": "6",
+      "symbol_pin": "PL41A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL41A-PadN3)"
+    },
+    "N4": {
+      "function": "PL38C",
+      "bank": "6",
+      "symbol_pin": "PL38C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL38C-PadN4)"
+    },
+    "N5": {
+      "function": "PL38B",
+      "bank": "6",
+      "symbol_pin": "PL38B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL38B-PadN5)"
+    },
+    "N6": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "N7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "N8": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "N9": {
+      "function": "VCC",
+      "bank": "-",
+      "symbol_pin": "VCC",
+      "pin_type": "power_in",
+      "net": "CORE_1V1"
+    },
+    "P1": {
+      "function": "PL47A",
+      "bank": "6",
+      "symbol_pin": "PL47A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL47A-PadP1)"
+    },
+    "P10": {
+      "function": "VCCIO8",
+      "bank": "8",
+      "symbol_pin": "VCCIO8",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "P11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P13": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P15": {
+      "function": "VCCAUX",
+      "bank": "-",
+      "symbol_pin": "VCCAUX",
+      "pin_type": "power_in",
+      "net": "AUX_2V5"
+    },
+    "P16": {
+      "function": "PR35B",
+      "bank": "3",
+      "symbol_pin": "PR35B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR35B-PadP16)"
+    },
+    "P17": {
+      "function": "PR32D",
+      "bank": "3",
+      "symbol_pin": "PR32D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR32D-PadP17)"
+    },
+    "P18": {
+      "function": "PR38D",
+      "bank": "3",
+      "symbol_pin": "PR38D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR38D-PadP18)"
+    },
+    "P19": {
+      "function": "PR38C",
+      "bank": "3",
+      "symbol_pin": "PR38C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR38C-PadP19)"
+    },
+    "P2": {
+      "function": "PL47B",
+      "bank": "6",
+      "symbol_pin": "PL47B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL47B-PadP2)"
+    },
+    "P20": {
+      "function": "PR41A",
+      "bank": "3",
+      "symbol_pin": "PR41A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR41A-PadP20)"
+    },
+    "P3": {
+      "function": "PL47C",
+      "bank": "6",
+      "symbol_pin": "PL47C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL47C-PadP3)"
+    },
+    "P4": {
+      "function": "PL47D",
+      "bank": "6",
+      "symbol_pin": "PL47D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL47D-PadP4)"
+    },
+    "P5": {
+      "function": "PL38D",
+      "bank": "6",
+      "symbol_pin": "PL38D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1H-PL38D-PadP5)"
+    },
+    "P6": {
+      "function": "VCCAUX",
+      "bank": "-",
+      "symbol_pin": "VCCAUX",
+      "pin_type": "power_in",
+      "net": "AUX_2V5"
+    },
+    "P7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P8": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "P9": {
+      "function": "VCCIO8",
+      "bank": "8",
+      "symbol_pin": "VCCIO8",
+      "pin_type": "power_in",
+      "net": "IO_1V8"
+    },
+    "R1": {
+      "function": "PB4A",
+      "bank": "8",
+      "symbol_pin": "PB4A",
+      "pin_type": "bidirectional",
+      "net": "PERST_1V8_N"
+    },
+    "R16": {
+      "function": "PR35C",
+      "bank": "3",
+      "symbol_pin": "PR35C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR35C-PadR16)"
+    },
+    "R17": {
+      "function": "PR35D",
+      "bank": "3",
+      "symbol_pin": "PR35D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR35D-PadR17)"
+    },
+    "R18": {
+      "function": "PR44B",
+      "bank": "3",
+      "symbol_pin": "PR44B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR44B-PadR18)"
+    },
+    "R19": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "R2": {
+      "function": "PB15A",
+      "bank": "8",
+      "symbol_pin": "PB15A",
+      "pin_type": "bidirectional",
+      "net": "SPI_CS_N"
+    },
+    "R20": {
+      "function": "PR41B",
+      "bank": "3",
+      "symbol_pin": "PR41B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR41B-PadR20)"
+    },
+    "R3": {
+      "function": "PB15B",
+      "bank": "8",
+      "symbol_pin": "PB15B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB15B-PadR3)"
+    },
+    "R4": {
+      "function": "CFG_2",
+      "bank": "8",
+      "symbol_pin": "CFG_2",
+      "pin_type": "input",
+      "net": "CFG2"
+    },
+    "R5": {
+      "function": "TDI",
+      "bank": "40",
+      "symbol_pin": "TDI",
+      "pin_type": "input",
+      "net": "JTAG_TDI"
+    },
+    "T1": {
+      "function": "PB4B",
+      "bank": "8",
+      "symbol_pin": "PB4B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB4B-PadT1)"
+    },
+    "T10": {
+      "function": "VCCHTX1_D0CH1",
+      "bank": "-",
+      "symbol_pin": "VCCHTX1_D0CH1",
+      "pin_type": "power_in",
+      "net": "TX_1V1"
+    },
+    "T11": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT11)"
+    },
+    "T12": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT12)"
+    },
+    "T13": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT13)"
+    },
+    "T14": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT14)"
+    },
+    "T15": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT15)"
+    },
+    "T16": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadT16)"
+    },
+    "T17": {
+      "function": "PR47D",
+      "bank": "3",
+      "symbol_pin": "PR47D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR47D-PadT17)"
+    },
+    "T18": {
+      "function": "PR44D",
+      "bank": "3",
+      "symbol_pin": "PR44D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR44D-PadT18)"
+    },
+    "T19": {
+      "function": "PR44A",
+      "bank": "3",
+      "symbol_pin": "PR44A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR44A-PadT19)"
+    },
+    "T2": {
+      "function": "PB13A",
+      "bank": "8",
+      "symbol_pin": "PB13A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB13A-PadT2)"
+    },
+    "T20": {
+      "function": "PR41C",
+      "bank": "3",
+      "symbol_pin": "PR41C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR41C-PadT20)"
+    },
+    "T3": {
+      "function": "PB18A",
+      "bank": "8",
+      "symbol_pin": "PB18A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB18A-PadT3)"
+    },
+    "T4": {
+      "function": "CFG_1",
+      "bank": "8",
+      "symbol_pin": "CFG_1",
+      "pin_type": "input",
+      "net": "CFG1"
+    },
+    "T5": {
+      "function": "TCK",
+      "bank": "40",
+      "symbol_pin": "TCK",
+      "pin_type": "input",
+      "net": "JTAG_TCK"
+    },
+    "T6": {
+      "function": "VCCA0",
+      "bank": "-",
+      "symbol_pin": "VCCA0",
+      "pin_type": "power_in",
+      "net": "SERDES_1V1"
+    },
+    "T7": {
+      "function": "VCCHTX0_D0CH0",
+      "bank": "-",
+      "symbol_pin": "VCCHTX0_D0CH0",
+      "pin_type": "power_in",
+      "net": "TX_1V1"
+    },
+    "T8": {
+      "function": "VCCHRX0_D0CH0",
+      "bank": "-",
+      "symbol_pin": "VCCHRX0_D0CH0",
+      "pin_type": "power_in",
+      "net": "RX_1V1"
+    },
+    "T9": {
+      "function": "VCCHRX1_D0CH1",
+      "bank": "-",
+      "symbol_pin": "VCCHRX1_D0CH1",
+      "pin_type": "power_in+no_connect",
+      "net": "unconnected-(U1J-VCCHRX1_D0CH1-PadT9)"
+    },
+    "U1": {
+      "function": "PB6A",
+      "bank": "8",
+      "symbol_pin": "PB6A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB6A-PadU1)"
+    },
+    "U10": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U11": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U13": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U15": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadU15)"
+    },
+    "U16": {
+      "function": "PR47C",
+      "bank": "3",
+      "symbol_pin": "PR47C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR47C-PadU16)"
+    },
+    "U17": {
+      "function": "PR47B",
+      "bank": "3",
+      "symbol_pin": "PR47B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR47B-PadU17)"
+    },
+    "U18": {
+      "function": "PR47A",
+      "bank": "3",
+      "symbol_pin": "PR47A",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR47A-PadU18)"
+    },
+    "U19": {
+      "function": "PR44C",
+      "bank": "3",
+      "symbol_pin": "PR44C",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR44C-PadU19)"
+    },
+    "U2": {
+      "function": "PB13B",
+      "bank": "8",
+      "symbol_pin": "PB13B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB13B-PadU2)"
+    },
+    "U20": {
+      "function": "PR41D",
+      "bank": "3",
+      "symbol_pin": "PR41D",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1G-PR41D-PadU20)"
+    },
+    "U3": {
+      "function": "CCLK",
+      "bank": "8",
+      "symbol_pin": "CCLK",
+      "pin_type": "output",
+      "net": "SPI_CLK_SRC"
+    },
+    "U4": {
+      "function": "CFG_0",
+      "bank": "8",
+      "symbol_pin": "CFG_0",
+      "pin_type": "input",
+      "net": "CFG0"
+    },
+    "U5": {
+      "function": "TMS",
+      "bank": "40",
+      "symbol_pin": "TMS",
+      "pin_type": "input",
+      "net": "JTAG_TMS"
+    },
+    "U6": {
+      "function": "VCCA0",
+      "bank": "-",
+      "symbol_pin": "VCCA0",
+      "pin_type": "power_in",
+      "net": "SERDES_1V1"
+    },
+    "U7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U8": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "U9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V1": {
+      "function": "PB6B",
+      "bank": "8",
+      "symbol_pin": "PB6B",
+      "pin_type": "bidirectional+no_connect",
+      "net": "unconnected-(U1A-PB6B-PadV1)"
+    },
+    "V10": {
+      "function": "VCCAUXA0",
+      "bank": "-",
+      "symbol_pin": "VCCAUXA0",
+      "pin_type": "power_in",
+      "net": "SERDES_2V5"
+    },
+    "V11": {
+      "function": "VCCAUXA0",
+      "bank": "-",
+      "symbol_pin": "VCCAUXA0",
+      "pin_type": "power_in",
+      "net": "SERDES_2V5"
+    },
+    "V12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V13": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V14": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V15": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V16": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V17": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadV17)"
+    },
+    "V18": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadV18)"
+    },
+    "V19": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V2": {
+      "function": "PB11A",
+      "bank": "8",
+      "symbol_pin": "PB11A",
+      "pin_type": "bidirectional",
+      "net": "/configuration/SPI_IO1"
+    },
+    "V20": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V3": {
+      "function": "INITN",
+      "bank": "8",
+      "symbol_pin": "INITN",
+      "pin_type": "open_collector",
+      "net": "INIT_N"
+    },
+    "V4": {
+      "function": "TDO",
+      "bank": "40",
+      "symbol_pin": "TDO",
+      "pin_type": "output",
+      "net": "JTAG_TDO"
+    },
+    "V5": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V6": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V8": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "V9": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W1": {
+      "function": "PB9A",
+      "bank": "8",
+      "symbol_pin": "PB9A",
+      "pin_type": "bidirectional",
+      "net": "SPI_IO3"
+    },
+    "W10": {
+      "function": "RESERVED",
+      "bank": "-",
+      "symbol_pin": "RESERVED",
+      "pin_type": "passive+no_connect",
+      "net": "unconnected-(U1M-RESERVED-PadW10)"
+    },
+    "W11": {
+      "function": "RESERVED",
+      "bank": "-",
+      "symbol_pin": "RESERVED",
+      "pin_type": "passive+no_connect",
+      "net": "unconnected-(U1M-RESERVED-PadW11)"
+    },
+    "W12": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W13": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadW13)"
+    },
+    "W14": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadW14)"
+    },
+    "W15": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W16": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W17": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadW17)"
+    },
+    "W18": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadW18)"
+    },
+    "W19": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W2": {
+      "function": "PB11B",
+      "bank": "8",
+      "symbol_pin": "PB11B",
+      "pin_type": "bidirectional",
+      "net": "/configuration/SPI_IO0"
+    },
+    "W20": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadW20)"
+    },
+    "W3": {
+      "function": "PROGRAMN",
+      "bank": "8",
+      "symbol_pin": "PROGRAMN",
+      "pin_type": "input",
+      "net": "PROGRAM_N"
+    },
+    "W4": {
+      "function": "HDTXP0_D0CH0",
+      "bank": "50",
+      "symbol_pin": "HDTXP0_D0CH0",
+      "pin_type": "output",
+      "net": "/FPGA_TX_P"
+    },
+    "W5": {
+      "function": "HDTXN0_D0CH0",
+      "bank": "50",
+      "symbol_pin": "HDTXN0_D0CH0",
+      "pin_type": "output",
+      "net": "/FPGA_TX_N"
+    },
+    "W6": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W7": {
+      "function": "GND",
+      "bank": "-",
+      "symbol_pin": "GND",
+      "pin_type": "power_in",
+      "net": "GND"
+    },
+    "W8": {
+      "function": "HDTXP0_D0CH1",
+      "bank": "50",
+      "symbol_pin": "HDTXP0_D0CH1",
+      "pin_type": "output+no_connect",
+      "net": "unconnected-(U1L-HDTXP0_D0CH1-PadW8)"
+    },
+    "W9": {
+      "function": "HDTXN0_D0CH1",
+      "bank": "50",
+      "symbol_pin": "HDTXN0_D0CH1",
+      "pin_type": "output+no_connect",
+      "net": "unconnected-(U1L-HDTXN0_D0CH1-PadW9)"
+    },
+    "Y11": {
+      "function": "REFCLKP_D0",
+      "bank": "50",
+      "symbol_pin": "REFCLKP_D0",
+      "pin_type": "input",
+      "net": "/CLK_AC_P"
+    },
+    "Y12": {
+      "function": "REFCLKN_D0",
+      "bank": "50",
+      "symbol_pin": "REFCLKN_D0",
+      "pin_type": "input",
+      "net": "/CLK_AC_N"
+    },
+    "Y14": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadY14)"
+    },
+    "Y15": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadY15)"
+    },
+    "Y16": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadY16)"
+    },
+    "Y17": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadY17)"
+    },
+    "Y19": {
+      "function": "NC",
+      "bank": "-",
+      "symbol_pin": "NC",
+      "pin_type": "no_connect",
+      "net": "unconnected-(U1M-NC-PadY19)"
+    },
+    "Y2": {
+      "function": "PB9B",
+      "bank": "8",
+      "symbol_pin": "PB9B",
+      "pin_type": "bidirectional",
+      "net": "SPI_IO2"
+    },
+    "Y3": {
+      "function": "DONE",
+      "bank": "8",
+      "symbol_pin": "DONE",
+      "pin_type": "open_collector",
+      "net": "DONE"
+    },
+    "Y5": {
+      "function": "HDRXP0_D0CH0",
+      "bank": "50",
+      "symbol_pin": "HDRXP0_D0CH0",
+      "pin_type": "input",
+      "net": "/HOST_TX_P"
+    },
+    "Y6": {
+      "function": "HDRXN0_D0CH0",
+      "bank": "50",
+      "symbol_pin": "HDRXN0_D0CH0",
+      "pin_type": "input",
+      "net": "/HOST_TX_N"
+    },
+    "Y7": {
+      "function": "HDRXP0_D0CH1",
+      "bank": "50",
+      "symbol_pin": "HDRXP0_D0CH1",
+      "pin_type": "input",
+      "net": "GND"
+    },
+    "Y8": {
+      "function": "HDRXN0_D0CH1",
+      "bank": "50",
+      "symbol_pin": "HDRXN0_D0CH1",
+      "pin_type": "input",
+      "net": "GND"
+    }
+  },
+  "native_board_and_cam_u1_coordinates": {
+    "A2": [
+      108.2,
+      92.4
+    ],
+    "A3": [
+      109.0,
+      92.4
+    ],
+    "A4": [
+      109.8,
+      92.4
+    ],
+    "A5": [
+      110.6,
+      92.4
+    ],
+    "A6": [
+      111.4,
+      92.4
+    ],
+    "A7": [
+      112.2,
+      92.4
+    ],
+    "A8": [
+      113.0,
+      92.4
+    ],
+    "A9": [
+      113.8,
+      92.4
+    ],
+    "A10": [
+      114.6,
+      92.4
+    ],
+    "A11": [
+      115.4,
+      92.4
+    ],
+    "A12": [
+      116.2,
+      92.4
+    ],
+    "A13": [
+      117.0,
+      92.4
+    ],
+    "A14": [
+      117.8,
+      92.4
+    ],
+    "A15": [
+      118.6,
+      92.4
+    ],
+    "A16": [
+      119.4,
+      92.4
+    ],
+    "A17": [
+      120.2,
+      92.4
+    ],
+    "A18": [
+      121.0,
+      92.4
+    ],
+    "A19": [
+      121.8,
+      92.4
+    ],
+    "B1": [
+      107.4,
+      93.2
+    ],
+    "B2": [
+      108.2,
+      93.2
+    ],
+    "B3": [
+      109.0,
+      93.2
+    ],
+    "B4": [
+      109.8,
+      93.2
+    ],
+    "B5": [
+      110.6,
+      93.2
+    ],
+    "B6": [
+      111.4,
+      93.2
+    ],
+    "B7": [
+      112.2,
+      93.2
+    ],
+    "B8": [
+      113.0,
+      93.2
+    ],
+    "B9": [
+      113.8,
+      93.2
+    ],
+    "B10": [
+      114.6,
+      93.2
+    ],
+    "B11": [
+      115.4,
+      93.2
+    ],
+    "B12": [
+      116.2,
+      93.2
+    ],
+    "B13": [
+      117.0,
+      93.2
+    ],
+    "B14": [
+      117.8,
+      93.2
+    ],
+    "B15": [
+      118.6,
+      93.2
+    ],
+    "B16": [
+      119.4,
+      93.2
+    ],
+    "B17": [
+      120.2,
+      93.2
+    ],
+    "B18": [
+      121.0,
+      93.2
+    ],
+    "B19": [
+      121.8,
+      93.2
+    ],
+    "B20": [
+      122.6,
+      93.2
+    ],
+    "C1": [
+      107.4,
+      94.0
+    ],
+    "C2": [
+      108.2,
+      94.0
+    ],
+    "C3": [
+      109.0,
+      94.0
+    ],
+    "C4": [
+      109.8,
+      94.0
+    ],
+    "C5": [
+      110.6,
+      94.0
+    ],
+    "C6": [
+      111.4,
+      94.0
+    ],
+    "C7": [
+      112.2,
+      94.0
+    ],
+    "C8": [
+      113.0,
+      94.0
+    ],
+    "C9": [
+      113.8,
+      94.0
+    ],
+    "C10": [
+      114.6,
+      94.0
+    ],
+    "C11": [
+      115.4,
+      94.0
+    ],
+    "C12": [
+      116.2,
+      94.0
+    ],
+    "C13": [
+      117.0,
+      94.0
+    ],
+    "C14": [
+      117.8,
+      94.0
+    ],
+    "C15": [
+      118.6,
+      94.0
+    ],
+    "C16": [
+      119.4,
+      94.0
+    ],
+    "C17": [
+      120.2,
+      94.0
+    ],
+    "C18": [
+      121.0,
+      94.0
+    ],
+    "C19": [
+      121.8,
+      94.0
+    ],
+    "C20": [
+      122.6,
+      94.0
+    ],
+    "D1": [
+      107.4,
+      94.8
+    ],
+    "D2": [
+      108.2,
+      94.8
+    ],
+    "D3": [
+      109.0,
+      94.8
+    ],
+    "D4": [
+      109.8,
+      94.8
+    ],
+    "D5": [
+      110.6,
+      94.8
+    ],
+    "D6": [
+      111.4,
+      94.8
+    ],
+    "D7": [
+      112.2,
+      94.8
+    ],
+    "D8": [
+      113.0,
+      94.8
+    ],
+    "D9": [
+      113.8,
+      94.8
+    ],
+    "D10": [
+      114.6,
+      94.8
+    ],
+    "D11": [
+      115.4,
+      94.8
+    ],
+    "D12": [
+      116.2,
+      94.8
+    ],
+    "D13": [
+      117.0,
+      94.8
+    ],
+    "D14": [
+      117.8,
+      94.8
+    ],
+    "D15": [
+      118.6,
+      94.8
+    ],
+    "D16": [
+      119.4,
+      94.8
+    ],
+    "D17": [
+      120.2,
+      94.8
+    ],
+    "D18": [
+      121.0,
+      94.8
+    ],
+    "D19": [
+      121.8,
+      94.8
+    ],
+    "D20": [
+      122.6,
+      94.8
+    ],
+    "E1": [
+      107.4,
+      95.6
+    ],
+    "E2": [
+      108.2,
+      95.6
+    ],
+    "E3": [
+      109.0,
+      95.6
+    ],
+    "E4": [
+      109.8,
+      95.6
+    ],
+    "E5": [
+      110.6,
+      95.6
+    ],
+    "E6": [
+      111.4,
+      95.6
+    ],
+    "E7": [
+      112.2,
+      95.6
+    ],
+    "E8": [
+      113.0,
+      95.6
+    ],
+    "E9": [
+      113.8,
+      95.6
+    ],
+    "E10": [
+      114.6,
+      95.6
+    ],
+    "E11": [
+      115.4,
+      95.6
+    ],
+    "E12": [
+      116.2,
+      95.6
+    ],
+    "E13": [
+      117.0,
+      95.6
+    ],
+    "E14": [
+      117.8,
+      95.6
+    ],
+    "E15": [
+      118.6,
+      95.6
+    ],
+    "E16": [
+      119.4,
+      95.6
+    ],
+    "E17": [
+      120.2,
+      95.6
+    ],
+    "E18": [
+      121.0,
+      95.6
+    ],
+    "E19": [
+      121.8,
+      95.6
+    ],
+    "E20": [
+      122.6,
+      95.6
+    ],
+    "F1": [
+      107.4,
+      96.4
+    ],
+    "F2": [
+      108.2,
+      96.4
+    ],
+    "F3": [
+      109.0,
+      96.4
+    ],
+    "F4": [
+      109.8,
+      96.4
+    ],
+    "F5": [
+      110.6,
+      96.4
+    ],
+    "F6": [
+      111.4,
+      96.4
+    ],
+    "F7": [
+      112.2,
+      96.4
+    ],
+    "F8": [
+      113.0,
+      96.4
+    ],
+    "F9": [
+      113.8,
+      96.4
+    ],
+    "F10": [
+      114.6,
+      96.4
+    ],
+    "F11": [
+      115.4,
+      96.4
+    ],
+    "F12": [
+      116.2,
+      96.4
+    ],
+    "F13": [
+      117.0,
+      96.4
+    ],
+    "F14": [
+      117.8,
+      96.4
+    ],
+    "F15": [
+      118.6,
+      96.4
+    ],
+    "F16": [
+      119.4,
+      96.4
+    ],
+    "F17": [
+      120.2,
+      96.4
+    ],
+    "F18": [
+      121.0,
+      96.4
+    ],
+    "F19": [
+      121.8,
+      96.4
+    ],
+    "F20": [
+      122.6,
+      96.4
+    ],
+    "G1": [
+      107.4,
+      97.2
+    ],
+    "G2": [
+      108.2,
+      97.2
+    ],
+    "G3": [
+      109.0,
+      97.2
+    ],
+    "G4": [
+      109.8,
+      97.2
+    ],
+    "G5": [
+      110.6,
+      97.2
+    ],
+    "G6": [
+      111.4,
+      97.2
+    ],
+    "G7": [
+      112.2,
+      97.2
+    ],
+    "G8": [
+      113.0,
+      97.2
+    ],
+    "G9": [
+      113.8,
+      97.2
+    ],
+    "G10": [
+      114.6,
+      97.2
+    ],
+    "G11": [
+      115.4,
+      97.2
+    ],
+    "G12": [
+      116.2,
+      97.2
+    ],
+    "G13": [
+      117.0,
+      97.2
+    ],
+    "G14": [
+      117.8,
+      97.2
+    ],
+    "G15": [
+      118.6,
+      97.2
+    ],
+    "G16": [
+      119.4,
+      97.2
+    ],
+    "G17": [
+      120.2,
+      97.2
+    ],
+    "G18": [
+      121.0,
+      97.2
+    ],
+    "G19": [
+      121.8,
+      97.2
+    ],
+    "G20": [
+      122.6,
+      97.2
+    ],
+    "H1": [
+      107.4,
+      98.0
+    ],
+    "H2": [
+      108.2,
+      98.0
+    ],
+    "H3": [
+      109.0,
+      98.0
+    ],
+    "H4": [
+      109.8,
+      98.0
+    ],
+    "H5": [
+      110.6,
+      98.0
+    ],
+    "H6": [
+      111.4,
+      98.0
+    ],
+    "H7": [
+      112.2,
+      98.0
+    ],
+    "H8": [
+      113.0,
+      98.0
+    ],
+    "H9": [
+      113.8,
+      98.0
+    ],
+    "H10": [
+      114.6,
+      98.0
+    ],
+    "H11": [
+      115.4,
+      98.0
+    ],
+    "H12": [
+      116.2,
+      98.0
+    ],
+    "H13": [
+      117.0,
+      98.0
+    ],
+    "H14": [
+      117.8,
+      98.0
+    ],
+    "H15": [
+      118.6,
+      98.0
+    ],
+    "H16": [
+      119.4,
+      98.0
+    ],
+    "H17": [
+      120.2,
+      98.0
+    ],
+    "H18": [
+      121.0,
+      98.0
+    ],
+    "H19": [
+      121.8,
+      98.0
+    ],
+    "H20": [
+      122.6,
+      98.0
+    ],
+    "J1": [
+      107.4,
+      98.8
+    ],
+    "J2": [
+      108.2,
+      98.8
+    ],
+    "J3": [
+      109.0,
+      98.8
+    ],
+    "J4": [
+      109.8,
+      98.8
+    ],
+    "J5": [
+      110.6,
+      98.8
+    ],
+    "J6": [
+      111.4,
+      98.8
+    ],
+    "J7": [
+      112.2,
+      98.8
+    ],
+    "J8": [
+      113.0,
+      98.8
+    ],
+    "J9": [
+      113.8,
+      98.8
+    ],
+    "J10": [
+      114.6,
+      98.8
+    ],
+    "J11": [
+      115.4,
+      98.8
+    ],
+    "J12": [
+      116.2,
+      98.8
+    ],
+    "J13": [
+      117.0,
+      98.8
+    ],
+    "J14": [
+      117.8,
+      98.8
+    ],
+    "J15": [
+      118.6,
+      98.8
+    ],
+    "J16": [
+      119.4,
+      98.8
+    ],
+    "J17": [
+      120.2,
+      98.8
+    ],
+    "J18": [
+      121.0,
+      98.8
+    ],
+    "J19": [
+      121.8,
+      98.8
+    ],
+    "J20": [
+      122.6,
+      98.8
+    ],
+    "K1": [
+      107.4,
+      99.6
+    ],
+    "K2": [
+      108.2,
+      99.6
+    ],
+    "K3": [
+      109.0,
+      99.6
+    ],
+    "K4": [
+      109.8,
+      99.6
+    ],
+    "K5": [
+      110.6,
+      99.6
+    ],
+    "K6": [
+      111.4,
+      99.6
+    ],
+    "K7": [
+      112.2,
+      99.6
+    ],
+    "K8": [
+      113.0,
+      99.6
+    ],
+    "K9": [
+      113.8,
+      99.6
+    ],
+    "K10": [
+      114.6,
+      99.6
+    ],
+    "K11": [
+      115.4,
+      99.6
+    ],
+    "K12": [
+      116.2,
+      99.6
+    ],
+    "K13": [
+      117.0,
+      99.6
+    ],
+    "K14": [
+      117.8,
+      99.6
+    ],
+    "K15": [
+      118.6,
+      99.6
+    ],
+    "K16": [
+      119.4,
+      99.6
+    ],
+    "K17": [
+      120.2,
+      99.6
+    ],
+    "K18": [
+      121.0,
+      99.6
+    ],
+    "K19": [
+      121.8,
+      99.6
+    ],
+    "K20": [
+      122.6,
+      99.6
+    ],
+    "L1": [
+      107.4,
+      100.4
+    ],
+    "L2": [
+      108.2,
+      100.4
+    ],
+    "L3": [
+      109.0,
+      100.4
+    ],
+    "L4": [
+      109.8,
+      100.4
+    ],
+    "L5": [
+      110.6,
+      100.4
+    ],
+    "L6": [
+      111.4,
+      100.4
+    ],
+    "L7": [
+      112.2,
+      100.4
+    ],
+    "L8": [
+      113.0,
+      100.4
+    ],
+    "L9": [
+      113.8,
+      100.4
+    ],
+    "L10": [
+      114.6,
+      100.4
+    ],
+    "L11": [
+      115.4,
+      100.4
+    ],
+    "L12": [
+      116.2,
+      100.4
+    ],
+    "L13": [
+      117.0,
+      100.4
+    ],
+    "L14": [
+      117.8,
+      100.4
+    ],
+    "L15": [
+      118.6,
+      100.4
+    ],
+    "L16": [
+      119.4,
+      100.4
+    ],
+    "L17": [
+      120.2,
+      100.4
+    ],
+    "L18": [
+      121.0,
+      100.4
+    ],
+    "L19": [
+      121.8,
+      100.4
+    ],
+    "L20": [
+      122.6,
+      100.4
+    ],
+    "M1": [
+      107.4,
+      101.2
+    ],
+    "M2": [
+      108.2,
+      101.2
+    ],
+    "M3": [
+      109.0,
+      101.2
+    ],
+    "M4": [
+      109.8,
+      101.2
+    ],
+    "M5": [
+      110.6,
+      101.2
+    ],
+    "M6": [
+      111.4,
+      101.2
+    ],
+    "M7": [
+      112.2,
+      101.2
+    ],
+    "M8": [
+      113.0,
+      101.2
+    ],
+    "M9": [
+      113.8,
+      101.2
+    ],
+    "M10": [
+      114.6,
+      101.2
+    ],
+    "M11": [
+      115.4,
+      101.2
+    ],
+    "M12": [
+      116.2,
+      101.2
+    ],
+    "M13": [
+      117.0,
+      101.2
+    ],
+    "M14": [
+      117.8,
+      101.2
+    ],
+    "M15": [
+      118.6,
+      101.2
+    ],
+    "M16": [
+      119.4,
+      101.2
+    ],
+    "M17": [
+      120.2,
+      101.2
+    ],
+    "M18": [
+      121.0,
+      101.2
+    ],
+    "M19": [
+      121.8,
+      101.2
+    ],
+    "M20": [
+      122.6,
+      101.2
+    ],
+    "N1": [
+      107.4,
+      102.0
+    ],
+    "N2": [
+      108.2,
+      102.0
+    ],
+    "N3": [
+      109.0,
+      102.0
+    ],
+    "N4": [
+      109.8,
+      102.0
+    ],
+    "N5": [
+      110.6,
+      102.0
+    ],
+    "N6": [
+      111.4,
+      102.0
+    ],
+    "N7": [
+      112.2,
+      102.0
+    ],
+    "N8": [
+      113.0,
+      102.0
+    ],
+    "N9": [
+      113.8,
+      102.0
+    ],
+    "N10": [
+      114.6,
+      102.0
+    ],
+    "N11": [
+      115.4,
+      102.0
+    ],
+    "N12": [
+      116.2,
+      102.0
+    ],
+    "N13": [
+      117.0,
+      102.0
+    ],
+    "N14": [
+      117.8,
+      102.0
+    ],
+    "N15": [
+      118.6,
+      102.0
+    ],
+    "N16": [
+      119.4,
+      102.0
+    ],
+    "N17": [
+      120.2,
+      102.0
+    ],
+    "N18": [
+      121.0,
+      102.0
+    ],
+    "N19": [
+      121.8,
+      102.0
+    ],
+    "N20": [
+      122.6,
+      102.0
+    ],
+    "P1": [
+      107.4,
+      102.8
+    ],
+    "P2": [
+      108.2,
+      102.8
+    ],
+    "P3": [
+      109.0,
+      102.8
+    ],
+    "P4": [
+      109.8,
+      102.8
+    ],
+    "P5": [
+      110.6,
+      102.8
+    ],
+    "P6": [
+      111.4,
+      102.8
+    ],
+    "P7": [
+      112.2,
+      102.8
+    ],
+    "P8": [
+      113.0,
+      102.8
+    ],
+    "P9": [
+      113.8,
+      102.8
+    ],
+    "P10": [
+      114.6,
+      102.8
+    ],
+    "P11": [
+      115.4,
+      102.8
+    ],
+    "P12": [
+      116.2,
+      102.8
+    ],
+    "P13": [
+      117.0,
+      102.8
+    ],
+    "P14": [
+      117.8,
+      102.8
+    ],
+    "P15": [
+      118.6,
+      102.8
+    ],
+    "P16": [
+      119.4,
+      102.8
+    ],
+    "P17": [
+      120.2,
+      102.8
+    ],
+    "P18": [
+      121.0,
+      102.8
+    ],
+    "P19": [
+      121.8,
+      102.8
+    ],
+    "P20": [
+      122.6,
+      102.8
+    ],
+    "R1": [
+      107.4,
+      103.6
+    ],
+    "R2": [
+      108.2,
+      103.6
+    ],
+    "R3": [
+      109.0,
+      103.6
+    ],
+    "R4": [
+      109.8,
+      103.6
+    ],
+    "R5": [
+      110.6,
+      103.6
+    ],
+    "R16": [
+      119.4,
+      103.6
+    ],
+    "R17": [
+      120.2,
+      103.6
+    ],
+    "R18": [
+      121.0,
+      103.6
+    ],
+    "R19": [
+      121.8,
+      103.6
+    ],
+    "R20": [
+      122.6,
+      103.6
+    ],
+    "T1": [
+      107.4,
+      104.4
+    ],
+    "T2": [
+      108.2,
+      104.4
+    ],
+    "T3": [
+      109.0,
+      104.4
+    ],
+    "T4": [
+      109.8,
+      104.4
+    ],
+    "T5": [
+      110.6,
+      104.4
+    ],
+    "T6": [
+      111.4,
+      104.4
+    ],
+    "T7": [
+      112.2,
+      104.4
+    ],
+    "T8": [
+      113.0,
+      104.4
+    ],
+    "T9": [
+      113.8,
+      104.4
+    ],
+    "T10": [
+      114.6,
+      104.4
+    ],
+    "T11": [
+      115.4,
+      104.4
+    ],
+    "T12": [
+      116.2,
+      104.4
+    ],
+    "T13": [
+      117.0,
+      104.4
+    ],
+    "T14": [
+      117.8,
+      104.4
+    ],
+    "T15": [
+      118.6,
+      104.4
+    ],
+    "T16": [
+      119.4,
+      104.4
+    ],
+    "T17": [
+      120.2,
+      104.4
+    ],
+    "T18": [
+      121.0,
+      104.4
+    ],
+    "T19": [
+      121.8,
+      104.4
+    ],
+    "T20": [
+      122.6,
+      104.4
+    ],
+    "U1": [
+      107.4,
+      105.2
+    ],
+    "U2": [
+      108.2,
+      105.2
+    ],
+    "U3": [
+      109.0,
+      105.2
+    ],
+    "U4": [
+      109.8,
+      105.2
+    ],
+    "U5": [
+      110.6,
+      105.2
+    ],
+    "U6": [
+      111.4,
+      105.2
+    ],
+    "U7": [
+      112.2,
+      105.2
+    ],
+    "U8": [
+      113.0,
+      105.2
+    ],
+    "U9": [
+      113.8,
+      105.2
+    ],
+    "U10": [
+      114.6,
+      105.2
+    ],
+    "U11": [
+      115.4,
+      105.2
+    ],
+    "U12": [
+      116.2,
+      105.2
+    ],
+    "U13": [
+      117.0,
+      105.2
+    ],
+    "U14": [
+      117.8,
+      105.2
+    ],
+    "U15": [
+      118.6,
+      105.2
+    ],
+    "U16": [
+      119.4,
+      105.2
+    ],
+    "U17": [
+      120.2,
+      105.2
+    ],
+    "U18": [
+      121.0,
+      105.2
+    ],
+    "U19": [
+      121.8,
+      105.2
+    ],
+    "U20": [
+      122.6,
+      105.2
+    ],
+    "V1": [
+      107.4,
+      106.0
+    ],
+    "V2": [
+      108.2,
+      106.0
+    ],
+    "V3": [
+      109.0,
+      106.0
+    ],
+    "V4": [
+      109.8,
+      106.0
+    ],
+    "V5": [
+      110.6,
+      106.0
+    ],
+    "V6": [
+      111.4,
+      106.0
+    ],
+    "V7": [
+      112.2,
+      106.0
+    ],
+    "V8": [
+      113.0,
+      106.0
+    ],
+    "V9": [
+      113.8,
+      106.0
+    ],
+    "V10": [
+      114.6,
+      106.0
+    ],
+    "V11": [
+      115.4,
+      106.0
+    ],
+    "V12": [
+      116.2,
+      106.0
+    ],
+    "V13": [
+      117.0,
+      106.0
+    ],
+    "V14": [
+      117.8,
+      106.0
+    ],
+    "V15": [
+      118.6,
+      106.0
+    ],
+    "V16": [
+      119.4,
+      106.0
+    ],
+    "V17": [
+      120.2,
+      106.0
+    ],
+    "V18": [
+      121.0,
+      106.0
+    ],
+    "V19": [
+      121.8,
+      106.0
+    ],
+    "V20": [
+      122.6,
+      106.0
+    ],
+    "W1": [
+      107.4,
+      106.8
+    ],
+    "W2": [
+      108.2,
+      106.8
+    ],
+    "W3": [
+      109.0,
+      106.8
+    ],
+    "W4": [
+      109.8,
+      106.8
+    ],
+    "W5": [
+      110.6,
+      106.8
+    ],
+    "W6": [
+      111.4,
+      106.8
+    ],
+    "W7": [
+      112.2,
+      106.8
+    ],
+    "W8": [
+      113.0,
+      106.8
+    ],
+    "W9": [
+      113.8,
+      106.8
+    ],
+    "W10": [
+      114.6,
+      106.8
+    ],
+    "W11": [
+      115.4,
+      106.8
+    ],
+    "W12": [
+      116.2,
+      106.8
+    ],
+    "W13": [
+      117.0,
+      106.8
+    ],
+    "W14": [
+      117.8,
+      106.8
+    ],
+    "W15": [
+      118.6,
+      106.8
+    ],
+    "W16": [
+      119.4,
+      106.8
+    ],
+    "W17": [
+      120.2,
+      106.8
+    ],
+    "W18": [
+      121.0,
+      106.8
+    ],
+    "W19": [
+      121.8,
+      106.8
+    ],
+    "W20": [
+      122.6,
+      106.8
+    ],
+    "Y2": [
+      108.2,
+      107.6
+    ],
+    "Y3": [
+      109.0,
+      107.6
+    ],
+    "Y5": [
+      110.6,
+      107.6
+    ],
+    "Y6": [
+      111.4,
+      107.6
+    ],
+    "Y7": [
+      112.2,
+      107.6
+    ],
+    "Y8": [
+      113.0,
+      107.6
+    ],
+    "Y11": [
+      115.4,
+      107.6
+    ],
+    "Y12": [
+      116.2,
+      107.6
+    ],
+    "Y14": [
+      117.8,
+      107.6
+    ],
+    "Y15": [
+      118.6,
+      107.6
+    ],
+    "Y16": [
+      119.4,
+      107.6
+    ],
+    "Y17": [
+      120.2,
+      107.6
+    ],
+    "Y19": [
+      121.8,
+      107.6
+    ]
+  },
+  "cam_parser_warnings": [
+    "Aperture definition using macro RoundRect has more parameters than the macro uses.",
+    "CAM-REVIEW-ONLY\\REVIEW_ONLY_x61_accel-NPTH.drl:13 \"G90\": G90 header statement found after end of header",
+    "CAM-REVIEW-ONLY\\REVIEW_ONLY_x61_accel-PTH.drl:17 \"G90\": G90 header statement found after end of header"
+  ],
+  "upper_margin_mV": {
+    "CORE_1V1": 11.467802570096497,
+    "SERDES_1V1": 0.6892580212070065,
+    "RX_1V1": 1.7551030448677007,
+    "TX_1V1": 0.6592544782675347
+  },
+  "dynamic_monitor_margin_mV": {
+    "CORE_1V1": 3.537836354519831,
+    "SERDES_1V1": 4.0364614887609305,
+    "RX_1V1": 0.9022654021598382,
+    "TX_1V1": 0.59281124746452
+  },
+  "pdn_cases": 64,
+  "mechanical": {
+    "source": "build/a3-response/x61_accel.kicad_pcb",
+    "source_sha256": "0c2206060c888c7c4ed2e85f1b9884c08179e834157b2eee72012e1ccbf8a10d",
+    "specification": "PCI Express Mini Card Electromechanical Specification Rev. 1.2, figure 2-7 p. 19",
+    "specification_url": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19",
+    "assumptions": [
+      "Coordinate datum is the insertion edge at KiCad Y=120.95 mm. Board component courtyards conservatively represent the assembled parts. The small top key region is conservatively represented by its enclosing rectangle.",
+      "The 5.60 mm option is kept as a geometric sensitivity screen on both faces. The actual X61 connector and assembled sweep still need confirmation.",
+      "Top hold-down squares are verified on both faces and all copper layers. Optional F2 intermediate retainers are outside this check."
+    ],
+    "zones_xy_mm": {
+      "top mating region": [
+        100.0,
+        117.75,
+        130.0,
+        120.95
+      ],
+      "top key orientation post": [
+        110.4,
+        116.75,
+        111.9,
+        117.75
+      ],
+      "bottom mating region": [
+        100.0,
+        115.85000000000001,
+        130.0,
+        120.95
+      ],
+      "left mounting keepout": [
+        100.0,
+        70.0,
+        105.8,
+        75.8
+      ],
+      "right mounting keepout": [
+        124.2,
+        70.0,
+        130.0,
+        75.8
+      ]
+    },
+    "mating_component_bbox_intersections": {
+      "top mating region": [],
+      "top key orientation post": [],
+      "bottom mating region": [],
+      "left mounting keepout": [],
+      "right mounting keepout": []
+    },
+    "selected_setbacks_mm": {
+      "R5": 4.655,
+      "R3": 4.705,
+      "R26": 5.295,
+      "R122": 6.255,
+      "C1": 9.415,
+      "R15": 6.355
+    },
+    "bottom_5p6_bbox_screen": {
+      "U22": 5.58,
+      "R120": 5.455,
+      "R22": 5.455
+    },
+    "mounting_copper_intersections": {
+      "left mounting keepout": [
+        [
+          "F.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In1.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In2.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In3.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In4.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In5.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In6.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "B.Cu",
+          0,
+          0,
+          [],
+          []
+        ]
+      ],
+      "right mounting keepout": [
+        [
+          "F.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In1.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In2.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In3.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In4.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In5.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "In6.Cu",
+          0,
+          0,
+          [],
+          []
+        ],
+        [
+          "B.Cu",
+          0,
+          0,
+          [],
+          []
+        ]
+      ]
+    }
+  },
+  "uv_dividers": [
+    {
+      "rail": "IO_1V8",
+      "ref_V": 0.4,
+      "pickup": "NT1",
+      "high_parts": [
+        "R100"
+      ],
+      "low_part": "R101",
+      "high_ohms": 33600,
+      "low_ohms": 10000,
+      "sense_pin": "U20.10",
+      "nominal_V": 1.744
+    },
+    {
+      "rail": "CORE_1V1",
+      "ref_V": 0.5,
+      "pickup": "C71.1 via",
+      "high_parts": [
+        "R102"
+      ],
+      "low_part": "R103",
+      "high_ohms": 1130,
+      "low_ohms": 1000,
+      "sense_pin": "U43.14",
+      "nominal_V": 1.065
+    },
+    {
+      "rail": "SERDES_1V1",
+      "ref_V": 0.5,
+      "pickup": "NT3",
+      "high_parts": [
+        "R104"
+      ],
+      "low_part": "R105",
+      "high_ohms": 2400,
+      "low_ohms": 2150,
+      "sense_pin": "U43.15",
+      "nominal_V": 1.05813953
+    },
+    {
+      "rail": "AUX_2V5",
+      "ref_V": 0.4,
+      "pickup": "NT4",
+      "high_parts": [
+        "R106"
+      ],
+      "low_part": "R107",
+      "high_ohms": 10000,
+      "low_ohms": 1980,
+      "sense_pin": "U20.7",
+      "nominal_V": 2.42020202
+    },
+    {
+      "rail": "RX_1V1",
+      "ref_V": 0.5,
+      "pickup": "NT5",
+      "high_parts": [
+        "R108",
+        "R164"
+      ],
+      "low_part": "R109",
+      "high_ohms": 1118,
+      "low_ohms": 1000,
+      "sense_pin": "U43.16",
+      "nominal_V": 1.059
+    },
+    {
+      "rail": "TX_1V1",
+      "ref_V": 0.5,
+      "pickup": "NT6",
+      "high_parts": [
+        "R110"
+      ],
+      "low_part": "R111",
+      "high_ohms": 2400,
+      "low_ohms": 2150,
+      "sense_pin": "U43.13",
+      "nominal_V": 1.05813953
+    },
+    {
+      "rail": "SERDES_2V5",
+      "ref_V": 0.4,
+      "pickup": "NT7",
+      "high_parts": [
+        "R112"
+      ],
+      "low_part": "R113",
+      "high_ohms": 10000,
+      "low_ohms": 1980,
+      "sense_pin": "U20.8",
+      "nominal_V": 2.42020202
+    },
+    {
+      "rail": "VIN_PROTECTED",
+      "ref_V": 0.4,
+      "pickup": "NT8",
+      "high_parts": [
+        "R114"
+      ],
+      "low_part": "R115",
+      "high_ohms": 57600,
+      "low_ohms": 10000,
+      "sense_pin": "U20.9",
+      "nominal_V": 2.704
+    }
+  ],
+  "ov_behavior": "No independent overvoltage trip comparator. Regulator output budgets also bound the upper rail voltages.",
+  "limits": {
+    "mini_card_pwrgood_to_perst_min_ms": 1,
+    "refclk_before_perst_min_us": 100,
+    "cem_pwrgood_to_perst_min_ms": 100,
+    "pcie_base_detect_deadline_after_fundamental_reset_ms": 20,
+    "hardware_timing_status": "unmeasured",
+    "reference_3d_status": "CAD envelopes checked, actual X61 socket / screw / standoff fit unmeasured"
+  },
+  "type_c_current_GPIO": {
+    "detached": [
+      1,
+      1
+    ],
+    "attached_default": [
+      1,
+      0
+    ],
+    "1.5_A": [
+      0,
+      1
+    ],
+    "3.0_A": [
+      0,
+      0
+    ],
+    "U30": "USB_MAIN_EN = NOT(OUT1 OR USB_PWREN_N)"
+  },
+  "manufacturing_qualification": "Review and quote outputs. Board qualification and manufacturer CAM pending.",
+  "outputs": {
+    "Evidence/erc.json": "0995f93a3d2f59299ea1f47c0f1c4fb4ac428173abadbfc3ffdb75a343f2f0a3",
+    "Evidence/drc.json": "a2ca07b4448bc344fc2f728a7a64505158aef9423f561e4ba559daad9a207647",
+    "Evidence/net.xml": "f5a097d67bf46a0d0d7dc87c5e639b48d3ea0330620b4562b4f94c972a2b10f8",
+    "Evidence/sheets.pdf": "c5ae210255ef9da90c635ff7569d1bbeda3c4ff07423f221b7af63515935d20b",
+    "Evidence/power-and-io-detail.pdf": "1692cf33550b51195a51b0a751c1607119230953c8f20f7fcb694347655a1e70",
+    "Evidence/BOM-REVIEW.csv": "4b9b5a52377ca50ca53eb0f7207e0036802eba287bcd89ed8142beee5ab0c66d",
+    "Evidence/CPL-REVIEW.csv": "ba40106037607cba6734e37e7868eb5df9819217770d9ce21ae64ca1e2fc1d4b",
+    "Evidence/assembly-top.png": "5cf309aa40dbddedde551eb4d87015287b26991c678af2b6467ac0bf71c09ef2",
+    "Evidence/assembly-bottom.png": "8b0617b6b84a260dd33d42493a5b4e9f137e6a912f704c552892e710461fd951",
+    "Evidence/jtag-usb.pdf": "ea4368308dca211de20d33b740e5df72eada74b1b2d2058e75d40c75a6780a08",
+    "Evidence/power-width.png": "60a378d4e7d58728731d01e513deda2c7663ecb61e294cf6402dd8e6b3fe50af",
+    "Evidence/mini-mech-audit.json": "729fec0f0d687420cd4f2ebdb7a67cf4aa14d9d27fa1f994d4f14f05a97abc4e",
+    "Evidence/environment.json": "e6ef17225542162ff57b41696688293cf0fc77073faebe33c23b89976a898923",
+    "Evidence/3D/assembly.step": "f1c35bacb0c7a32c72a00150a0c66229f629066ba2b9ce13ec2596c0a3f0111c",
+    "Evidence/3D/step.log": "668fa10806fed33859e108cd487acaa53d5e84863c26b69d426780f898d1ac65",
+    "Evidence/fabrication.json": "61c4dc6d9c4debaee13929eead7d9227617a1191531159bd602ab738163cbc2c",
+    "Evidence/a3-routed-pdn-transient.json": "ab35df753d436e80fe13970ad8fb30d925fd9a4cfb2e957e4b94a7f51554e7d8",
+    "Evidence/a3-routed-input.json": "28ae3764fc4e086ff12bd8be01992c75cef603bb439a1322d5ce99ebed2a8f03",
+    "Evidence/CAM/registration.png": "5580850eb4f85fb91f6f6826d66be032469af1df042348e91fa8891b95e9a9a9",
+    "Evidence/Schematics/contact-sheet.png": "828eda62e43cddf5ed03a0d12b09cc18a81f3f1aaca590c52edf42d5175406ff",
+    "Evidence/Schematics/sheet-04.png": "e6e8c59e17ba54f79582c03301549f363524db27aa5227694a719b2fcf01098b",
+    "Evidence/Schematics/sheet-07.png": "fb94743dbc58a5bcf9294ef8972bc1c50b27fc4788977f2c503d838336bdd991",
+    "Evidence/Schematics/sheet-08.png": "b6f624915f843429a37449a3c48a8ef7a539cef1e7cc723ea2b003a0da40c509",
+    "Evidence/Schematics/sheet-14.png": "b9830e8174d7be3bc2869d51e2108ed420c4ec1dd77ab30a74ee6c857d9d1b37",
+    "Evidence/Schematics/sheet-15.png": "6df0badcf4d761e5cc51e1a5b7b473e1f798cc40da0c69690aaa78cf6e932d3f",
+    "Evidence/Schematics/sheet-17.png": "28bbe974aa8aeb22afeb505769ad7aabbc190d2315823d73067afb0f5acd2caf",
+    "CAM-REVIEW-ONLY/A3.ipc": "9a2ef40e4bc5acf194481c39c505e662da2b49f7408a0c6c4a04191ef3180d85",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_NOT_FOR_FABRICATION.txt": "e8a37ea8ba3f3a11abeceb2a9fbf34c7bab6213e8a73c0a740f3f12e8c1b3d00",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-B_Cu.gbr": "e2430459a607d2913afe61bf8c440cfa5a7919298d5f69756a3a5ab05a74b568",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-B_Mask.gbr": "fc245b78f347d083160c09113a6d4c948a40291e2007278ac1ebf8bab9b8fbee",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-B_Paste.gbr": "ef7d7b3d871fe8ef52f7f7b3abe6bd5bc9fbbabfda291354be952e7c0d3f4810",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "12eac58810b22ffd3ee97fb62f50b4630568f182ecca901da3af84014f34970a",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "801a318bccc6c63e99cc2ec185db34e533fabdd9ae627ef908bf4f3382f22263",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-F_Cu.gbr": "325c7fa3364cea71fbb0914c7895d85620293cfebbbb537c425ef76c4936c24a",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-F_Mask.gbr": "45fbc2b4fc50e51f1bb8898c6385f7485c259c53fb80f3535d6e0f744083beb3",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-F_Paste.gbr": "c1dc9fa1cc007cb61cc343040b4fc5ff2c09ca75049b80ee08ee9af77e79e8c8",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "24afa5b0391a86337c400b9576d5ed5658f861ca09e2706d5cf61d30dc1508e3",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In1_Cu.gbr": "260ad3bde3d5fa07adf550e0e66ece811654423fbacf5741bac152d21b522076",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In2_Cu.gbr": "d2bb1566a0832812b15ffe74c32e706a53dc1036900e3180e6a595703bcd4a8b",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In3_Cu.gbr": "58dfb71577e74fe82342b98b4cb77fee16ed6d0762db80946155eed44d21e153",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In4_Cu.gbr": "2e5168bb683c7509024113dda4165510e4d51090c084d221115088e2bce75529",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In5_Cu.gbr": "eac62b09db4a07208298696fd4e4ed2af2d3a5ea03cc2de7833445056d29552f",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-In6_Cu.gbr": "b7d348d8921eea8e4eaa563a29565b7b3e610aa00ef1f788402b98f470da1912",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-job.gbrjob": "ae620d7e95977a99cd81e894c7598bc55f3fa1b22b9cb3895781a62490b03077",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-NPTH-drl_map.svg": "aa919307cee70d8331bfa6d9ad05f5a6a6c5275b0662eb6d0ff0dd40818faf6a",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-NPTH.drl": "ad544444b1f32d8e171104d6402f36a4e706ad42b397135dc61194656280c06f",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-PTH-drl_map.svg": "44f277946716a57e696f2dc29dfea9d4ba3e2dff4472d26f28f0ebde06cdad55",
+    "CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-PTH.drl": "f781c85d6d944bd1380980f77e157e1fd1328f637d4230a892aaae285380c8fd",
+    "Evidence/CAM/REVIEW_ONLY_top-comparison.png": "650d4672a5a6d47259908b7235c311d7259348ec4bf78af1c7c2e3cc72c2df68",
+    "Evidence/CAM/REVIEW_ONLY_bottom-comparison.png": "b5ce43f101d291c6364ef557cfcc97f5ac1d61754b659b829312c15df83690a5",
+    "Evidence/CAM/REVIEW_ONLY_top-GERBER.svg": "db215f8f71507a505a12162a64514e19de213f3d9b04ddb300d99012852963cb",
+    "Evidence/CAM/REVIEW_ONLY_bottom-GERBER.svg": "bb96faa5b352ced000347659f8f4afdafa6eb5d43266c68517d9106dc8cfc06d"
+  }
+}
