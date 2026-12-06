@@ -1,10 +1,10 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층 현행판에서 제어·상태 배선을 정리하고 17장 회로도의 넷리스트와 CAM을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 In3 전원 배선을 정리하고 17장 회로도의 넷리스트와 CAM을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 배선 각도 추가 검토
 
-현행 A3는 전원·제어·크리스털 14개 구간을 수정했다. 비정형 직선은 **714개**, 45.1° 초과 굽힘은 **34곳**이다. In3 슬롯 전원과 In2 코어 간선은 1.00 mm 폭이며, 수정된 동박의 최소 다른 넷 동박·홀 이격은 0.13371 / 0.23500 mm다. [전후 수치](a3-track-angle-review.md) · [동박 확대](../review/a3-direct-monitor/a3-long-bend-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-long-bend-remaining.png)
+In3 `VIN_PROTECTED`의 서쪽과 동쪽을 **0.80 mm 일정 폭**, `USB_AUX3V3`를 **0.20 mm 일정 폭**으로 다시 그렸다. 비정형 직선은 **699개**, 45.1° 초과 굽힘은 **32곳**, 수정 동박의 다른 넷 동박·홀까지 최소 이격은 **0.15050 / 0.25237 mm**다. 독립 파서에서 Gerber·Drill 17개를 전후 비교해 In3 동박에서만 형상 차이를 확인했다. [전후 수치](a3-track-angle-review.md) · [동박 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-feed-corridor-remaining.png)
 
 B.Cu의 U32 USB 전원 스위칭 배선과 VOS를 짧게 다시 그렸다. SW 트랙은 4.625 → 3.999 mm, VOS는 7.017 → 6.609 mm다. 패드 출구를 벗어난 뒤 VOS에서 SW 동박까지의 최소 이격은 0.314 → 0.354 mm다. [환경 기하 검토](emi-noise-layout.md#현행-u32-스위칭-노드와-vos-배선) · [U32 배선 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
 
@@ -18,7 +18,7 @@ B.Cu의 U32 USB 전원 스위칭 배선과 VOS를 짧게 다시 그렸다. SW �
 | P0-2 USB D− | Sheet 11에서 R45 주위의 VBUS 중복 라벨이 제거된 상태를 확인했다. VBUS 전원 라벨은 C90의 전원 쪽에 있다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
 | P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | Sheet 11에 기본 전류에서도 OUT2가 LOW임을 명시했다. U30은 두 입력이 모두 LOW일 때만 USB_MAIN_EN을 올린다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) |
 | P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 645개, 홀·슬롯 657개를 대조했다. 동박 Ø0.40 mm와 마스크 개구 Ø0.55 mm가 공통 좌표에 맞는다. Gerbonara는 드릴의 G90 위치 두 곳과 RoundRect 아퍼처 매크로 인수에 경고를 냈다. 홀·슬롯 좌표와 U1 개구는 일치했다. [동일 좌표의 전면 오버레이](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [CAM과 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) |
-| P0-5 내층 | In3 `SLOT_3V3` 네 구간을 1.00 mm, 한 구간을 0.60 mm로 다시 그렸다. B.Cu `CORE_1V1`의 0.545 mm 구간은 0.18 → 0.30 mm다. | 수정 구간의 최단 동박 이격 0.135 mm, 최단 다른 넷 드릴 이격 0.235 mm. KiCad 이격·최소폭·슬리버 위반 0건. Gerber/Drill 17개 중 In3.Cu와 B.Cu만 형상이 바뀌었다. [전후 동박 확대](../review/a3-direct-monitor/a3-power-width-recheck.png) |
+| P0-5 내층 | In3 `VIN_PROTECTED` 두 구간의 가변 폭을 0.80 mm로 정리하고 `USB_AUX3V3`를 0.20 mm로 다시 그렸다. 이전 `SLOT_3V3`·`CORE_1V1`·`SERDES_1V1` 동박 수정과 함께 추적한다. | 다른 넷 동박 0.15050 mm, 홀 0.25237 mm 이상. KiCad 이격·최소폭·슬리버 위반 0건. 이번 수정의 Gerber/Drill 17개 중 In3.Cu에서만 형상 차이를 확인했다. [전후 동박 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png) · [측정·넷 연결](data/a3-feed-corridor-review.json) |
 | P1-6 U42 | 60°C 차단 / 50°C 명목 복귀를 유지했다. 현행 센서 차단 범위는 58–62°C다. 85°C 설정의 늦은 차단점 87°C가 U1의 85°C 접합 한계를 넘는다. | U1·U42 반대면 정렬과 U20 CT2 경로를 CAD·넷리스트에서 확인했다. 덮개를 닫은 X61에서 U42 국부 온도, U1 접합 온도 추정, 차단·복귀 파형을 측정해야 한다. [설정별 여유와 검증 방법](thermal-environment-design.md) · [온도·전원 측정점](../review/a3-direct-monitor/a3-thermal-probe-map.svg) |
 | P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 회로도와 BOM에서 확인했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. X61 3개 주전원 접점의 최종 동박 모델에서는 부하 **0.448 A**, 복귀 여유 **+40.064 mV**다. 슬롯 용량과 돌입 파형은 실물 확인 전이므로 30.1 kΩ를 유지한다. [최종 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
 | P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |

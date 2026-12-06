@@ -2,6 +2,8 @@
 
 현재 A3의 동박·기준면은 같은 PCB 해시로 [환경 검토 화면](../review/environment.html)과 [측정 원자료](emi-noise-layout.json)에 연결했다. 아래 상세 비교 기준은 일반 배선 이전의 이력이다.
 
+In3 전원 배선 수정 뒤 `CORE_1V1` 포어를 다시 채웠다. PCIe·REFCLK·USB 2.0의 기준면 창 24곳과 U32 스위칭 배선 기하는 직전 판본과 일치한다. 전원 순시 여유와 X61 내부 온도는 시제품에서 측정한다. [배선·전원 모델 비교](data/a3-feed-corridor-review.json)
+
 ## 현행 U32 스위칭 노드와 VOS 배선
 
 TI는 노이즈 결합을 줄이도록 TPS62162의 VOS를 짧게 연결하고 스위칭 노드와 인덕터에서 이격할 것을 권한다. B.Cu에서 U32.7–L4.1의 폭 0.30 mm 스위칭 배선과 U32.6–C138.1의 폭 0.15 mm 출력 감지선을 수평·수직·45°로 다시 그렸다. 감지점은 C138 출력 랜드다. 두 경로는 B.Cu 안에서 연결된다. [TPS62162 §11.1](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=26) · [동박 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
