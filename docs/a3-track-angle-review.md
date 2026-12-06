@@ -1,6 +1,10 @@
 # A3 배선 각도 검토
 
-## 현행 A3 SERDES 1.1 V 전원
+## 현행 A3 외부 USB-C 전원
+
+`USB_MAIN_3V3`의 F.Cu·In2.Cu·In5.Cu 트랙 네 곳을 넓히고 F.Cu·In2.Cu에 포어를 추가했다. 기존 8층에서 0.70 A 출력의 U32.VOS–U33.6 계산상 강하는 95.35 → 88.51 mV다. 비정형 선분 478개는 이전 지도와 동일하다. [전후 확대](../review/a3-direct-monitor/a3-usb-envelope-comparison.png) · [전압·전류 및 제조 출력 검증](data/a3-usb-envelope-review.json)
+
+## 이전 A3 SERDES 1.1 V 전원
 
 In5.Cu의 `SERDES_1V1` 상단과 하단에서 폭이 반복해서 바뀌던 트랙 35개를 걷어내고, 수평·수직·45° 트랙 15개와 구리 포어 두 곳으로 다시 그렸다. 상단 `AUX_2V5` 옆 인입을 0.125 → 0.220 mm로 넓혔다. 하단의 좁은 통로는 인접 접지 감지 비아와 CORE 비아 사이에서 0.180 mm 일정 폭이다. 수정 구리에서 다른 넷과 드릴까지 최단 이격은 0.130/0.230 mm다. [수정 전후 확대](../review/a3-direct-monitor/a3-serdes-fins-comparison.png) · [8층 잔여 위치](../review/a3-direct-monitor/a3-serdes-fins-remaining.png)
 

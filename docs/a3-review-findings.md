@@ -2,6 +2,10 @@
 
 A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
+## USB-C 외부 전원 여유
+
+U12 OUT1이 1.5 A 광고에서 LOW인 것을 TI 진리표와 현행 넷리스트에서 대조했다. `USB_MAIN_3V3`의 전면·내층 동박을 넓혀 0.70 A의 U32.VOS–U33.6 강하를 95.35 → 88.51 mV로 줄였다. 75% 효율 가정에서 포트 전류는 커넥터 전압 4.75 V일 때 0.793 A이며, 4.40–4.50 V에서는 U32의 PWM 출력 정확도 조건과 돌입을 실물에서 확인한다. [수정 전후와 계측 항목](usb-c-hardware-design.md#전원-허용-조건과-전류) · [검증 기록](data/a3-usb-envelope-review.json)
+
 ## SERDES 1.1 V 전원의 내층 형상
 
 In5.Cu `SERDES_1V1` 가변 폭 트랙 35개를 45° 계열 트랙 15개와 구리 포어 두 곳으로 교체했다. 상단 목은 0.125 → 0.220 mm다. 85°C에서 FB3.2–U1.U6의 계산상 동박 저항은 15.312 → 15.404 mΩ이며, SERDES의 64조건 최저 감시 여유는 3.994 mV다. [전후 확대](../review/a3-direct-monitor/a3-serdes-fins-comparison.png) · [검증 데이터](data/a3-serdes-fins-review.json)

@@ -1,0 +1,660 @@
+{
+  "before_sha256": "4f0b52fef27a2073685b0978f5af857d074084f9f677822c7b31adbb41d18e56",
+  "after_sha256": "e679ef7e008d6e879d6f84e7890e92641a12198741ab38934948ed51d474c69d",
+  "edits": [
+    {
+      "uuid": "7ed3648f-8159-43e3-8845-a1323368428d",
+      "layer": "F.Cu",
+      "points_mm": [
+        [
+          102.61,
+          100.4
+        ],
+        [
+          105.81,
+          103.6
+        ]
+      ],
+      "before_width_mm": 0.25,
+      "after_width_mm": 0.27
+    },
+    {
+      "uuid": "a039b937-96e9-444c-b460-325e9bd43ee1",
+      "layer": "F.Cu",
+      "points_mm": [
+        [
+          105.81,
+          103.6
+        ],
+        [
+          106.75,
+          103.6
+        ]
+      ],
+      "before_width_mm": 0.25,
+      "after_width_mm": 0.26
+    },
+    {
+      "uuid": "01c84b77-9da8-4df6-9220-5260e70236e4",
+      "layer": "In2.Cu",
+      "points_mm": [
+        [
+          101.6,
+          86.748947
+        ],
+        [
+          101.6,
+          89.97
+        ]
+      ],
+      "before_width_mm": 0.25,
+      "after_width_mm": 0.27
+    },
+    {
+      "uuid": "d2b11d93-ff14-41e4-bf84-d16df9a20699",
+      "layer": "In5.Cu",
+      "points_mm": [
+        [
+          121.96,
+          106.651111
+        ],
+        [
+          124.499389,
+          106.651111
+        ]
+      ],
+      "before_width_mm": 0.5,
+      "after_width_mm": 0.52
+    }
+  ],
+  "zones": [
+    {
+      "uuid": "05f37d7a-e632-437e-9b4f-13aeeb4760b5",
+      "layer": "F.Cu",
+      "fill_mm2": 1.3525815887759933
+    },
+    {
+      "uuid": "9346f905-e6a8-4e83-a1ae-5f26734d1d81",
+      "layer": "In2.Cu",
+      "fill_mm2": 1.2155914697014785
+    }
+  ],
+  "counts_before_after": [
+    {
+      "tracks": 5453,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    },
+    {
+      "tracks": 5453,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    }
+  ],
+  "other_layers_equal": true,
+  "off_angle_before_after": [
+    478,
+    478
+  ],
+  "sharp_joins": [
+    0,
+    0
+  ],
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "net_count": 418,
+  "ipc_d356_geometry_equal": true,
+  "minimum_foreign_copper": [
+    0.1349999999999909,
+    "IO_1V8",
+    "8eb198ef-3a1c-465f-9995-9e010843d0a4"
+  ],
+  "minimum_foreign_drill": [
+    0.23499999999999943,
+    "IO_1V8",
+    "8eb198ef-3a1c-465f-9995-9e010843d0a4"
+  ],
+  "PCIe_USB_REFCLK_reference_windows": 24,
+  "high_speed_window_changes": [],
+  "U1_flash_count": {
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": 381,
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": 381
+  },
+  "drills_slots": 657,
+  "CAM_changes": {
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 2,
+      "added": 3
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "removed": 1,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    }
+  },
+  "Gerber_Drill_SHA256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "9613e32074df805f23c88a277ddd82231cf3984c5c3dc6318c495acc3f996453",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "0a4ae9100b50215f6108127c8e096309e619d8e6c9673a94b9f91a69329509ef",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "0b6bbe888f752c2f6ea58d5157287ef728b12ed46a731c9a932a6360406393c3",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "9d4a06d7b90cfa8e38afeaad8499eb3b6d84f78e7e7d93563ea84b4cbf041d82",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "0405fab676bdc38743f48fc628c379e010cadf59491e88b0014c661d1bfb075a",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "a8d38d25b426aa8328e92604de196afd158bfd1a92c08e86940854a752925f0c",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "1cdebd8e7dfc3f53b6343bcc640a888ae97ea808bc084dbc56ce0426c8dbd493",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "84dd3f15f731a44a24fdda1112d85a6866fabdf4f985f5685a6ed8d40db96795",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "5a4e5c8f06768acc9f8a0eaa6b89c72a83f8657264dea5f0c0f761a9a4937667",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "560bdc161644b2c5283283916a5ec82ce9d8e9ae6c1c9119ee098d3463967452",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "b78b9e226d84762eea47c286aa93c7e9ec1a1dbd57b08e0a4b05399a699baebd",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "1c48afcaa28a45d552e0e8b8d6db4d52f01d7e20f717b280a2b284bf3e34d767",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "98a507f7f2542573c6e3b651829dd00d1374d73209a71f0260e05df8ee0ea4fe",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "fbd398744c5b5a1617c095e2148d8fd3b90ae483eaf54370ea742900a50f03a2",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "4de489a52d5770df3fae825df15c2944bf30e61040f2b769217c4a501c451363",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "42d07dfe3ed0dbf29fbf8dc5c09261f577c45960a43cd39b889c1b6134399b94",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "d98a6cee44490804b62e714aee24bca47bba18c2de61b46b5b80a56e5d82c624"
+  },
+  "IO_rail_DC": [
+    {
+      "board_sha256": "4f0b52fef27a2073685b0978f5af857d074084f9f677822c7b31adbb41d18e56",
+      "source": "L1.2",
+      "monitor_positive_reference": "NT1.1",
+      "scope": "Linear positive copper model at 85 C. Each of 18 U1 IO balls is excited separately with 0.10 A, and all 18 share 0.10 A in the equal load case. No package impedance, ground or dynamic source model.",
+      "rows": [
+        {
+          "mesh_area_mm2": 0.15,
+          "mesh_nodes": 222759,
+          "kcl_error_A": 1.1920928955078125e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.2915304777598686,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.13293482784119082,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7189083981341405,
+            "F11": 0.6175308321060712,
+            "F12": 0.891028703297799,
+            "F9": 0.6421970835225104,
+            "H14": 0.3615885490216599,
+            "H15": 0.08809067782978204,
+            "H6": 0.6976999954644292,
+            "H7": 0.9711978666560953,
+            "J15": 0.3615885490215398,
+            "J6": 0.971197866656837,
+            "L14": 0.24963412769750448,
+            "L15": 0.24963412769775958,
+            "L6": 0.8028410361879544,
+            "L7": 0.5293431649955302,
+            "M15": 0.12324858664942867,
+            "M6": 1.2915304777598686,
+            "P10": 0.26047894908721075,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.009932788360667466,
+            "F11": 0.0013067564764837059,
+            "F12": 0.016501082654130528,
+            "F9": 0.003364494066987689,
+            "H14": -0.4090196848954397,
+            "H15": -0.4242140110732544,
+            "H6": 0.11774050166310168,
+            "H7": 0.1329348278406961,
+            "J15": -0.40901968489563867,
+            "J6": 0.13293482784119082,
+            "L14": -0.270556528082909,
+            "L15": -0.27055652808267716,
+            "L6": 0.11986684472515652,
+            "L7": 0.10467251854700876,
+            "M15": -0.2764239333064751,
+            "M6": 0.1264654492633177,
+            "P10": 0.014471052727960121,
+            "P9": 0.0
+          }
+        },
+        {
+          "mesh_area_mm2": 0.05,
+          "mesh_nodes": 269768,
+          "kcl_error_A": 1.7881393432617188e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.3179810987312521,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.14364588914273568,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.737353629769077,
+            "F11": 0.6349872308581163,
+            "F12": 0.9084851020491777,
+            "F9": 0.6623785365949317,
+            "H14": 0.3624353129978637,
+            "H15": 0.08893744180678809,
+            "H6": 0.7243889206036329,
+            "H7": 0.9978867917949487,
+            "J15": 0.36243531299795184,
+            "J6": 0.9978867917962653,
+            "L14": 0.2461230152121175,
+            "L15": 0.24612301521251184,
+            "L6": 0.8361121337809465,
+            "L7": 0.5626142625881926,
+            "M15": 0.12078770777155512,
+            "M6": 1.3179810987312521,
+            "P10": 0.26047894908731667,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.01894392088262631,
+            "F11": 0.010212749914173536,
+            "F12": 0.025407076091319425,
+            "F9": 0.012480765673878125,
+            "H14": -0.4026874946034731,
+            "H15": -0.41788182078047864,
+            "H6": 0.12845156296474514,
+            "H7": 0.14364588914212373,
+            "J15": -0.4026874946032497,
+            "J6": 0.14364588914273568,
+            "L14": -0.263438699237903,
+            "L15": -0.26343869923754815,
+            "L6": 0.13004231414850942,
+            "L7": 0.11484798797013429,
+            "M15": -0.26961858793721083,
+            "M6": 0.13764905658851845,
+            "P10": 0.014471052728046274,
+            "P9": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "board_sha256": "e679ef7e008d6e879d6f84e7890e92641a12198741ab38934948ed51d474c69d",
+      "source": "L1.2",
+      "monitor_positive_reference": "NT1.1",
+      "scope": "Linear positive copper model at 85 C. Each of 18 U1 IO balls is excited separately with 0.10 A, and all 18 share 0.10 A in the equal load case. No package impedance, ground or dynamic source model.",
+      "rows": [
+        {
+          "mesh_area_mm2": 0.15,
+          "mesh_nodes": 222759,
+          "kcl_error_A": 1.1920928955078125e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.2915304777598686,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.13293482784119082,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7189083981341405,
+            "F11": 0.6175308321060712,
+            "F12": 0.891028703297799,
+            "F9": 0.6421970835225104,
+            "H14": 0.3615885490216599,
+            "H15": 0.08809067782978204,
+            "H6": 0.6976999954644292,
+            "H7": 0.9711978666560953,
+            "J15": 0.3615885490215398,
+            "J6": 0.971197866656837,
+            "L14": 0.24963412769750448,
+            "L15": 0.24963412769775958,
+            "L6": 0.8028410361879544,
+            "L7": 0.5293431649955302,
+            "M15": 0.12324858664942867,
+            "M6": 1.2915304777598686,
+            "P10": 0.26047894908721075,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.009932788360667466,
+            "F11": 0.0013067564764837059,
+            "F12": 0.016501082654130528,
+            "F9": 0.003364494066987689,
+            "H14": -0.4090196848954397,
+            "H15": -0.4242140110732544,
+            "H6": 0.11774050166310168,
+            "H7": 0.1329348278406961,
+            "J15": -0.40901968489563867,
+            "J6": 0.13293482784119082,
+            "L14": -0.270556528082909,
+            "L15": -0.27055652808267716,
+            "L6": 0.11986684472515652,
+            "L7": 0.10467251854700876,
+            "M15": -0.2764239333064751,
+            "M6": 0.1264654492633177,
+            "P10": 0.014471052727960121,
+            "P9": 0.0
+          }
+        },
+        {
+          "mesh_area_mm2": 0.05,
+          "mesh_nodes": 269768,
+          "kcl_error_A": 1.7881393432617188e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.3179810987312521,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.14364588914273568,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.737353629769077,
+            "F11": 0.6349872308581163,
+            "F12": 0.9084851020491777,
+            "F9": 0.6623785365949317,
+            "H14": 0.3624353129978637,
+            "H15": 0.08893744180678809,
+            "H6": 0.7243889206036329,
+            "H7": 0.9978867917949487,
+            "J15": 0.36243531299795184,
+            "J6": 0.9978867917962653,
+            "L14": 0.2461230152121175,
+            "L15": 0.24612301521251184,
+            "L6": 0.8361121337809465,
+            "L7": 0.5626142625881926,
+            "M15": 0.12078770777155512,
+            "M6": 1.3179810987312521,
+            "P10": 0.26047894908731667,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.01894392088262631,
+            "F11": 0.010212749914173536,
+            "F12": 0.025407076091319425,
+            "F9": 0.012480765673878125,
+            "H14": -0.4026874946034731,
+            "H15": -0.41788182078047864,
+            "H6": 0.12845156296474514,
+            "H7": 0.14364588914212373,
+            "J15": -0.4026874946032497,
+            "J6": 0.14364588914273568,
+            "L14": -0.263438699237903,
+            "L15": -0.26343869923754815,
+            "L6": 0.13004231414850942,
+            "L7": 0.11484798797013429,
+            "M15": -0.26961858793721083,
+            "M6": 0.13764905658851845,
+            "P10": 0.014471052728046274,
+            "P9": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "minimum_pdn_monitor_margin_mV": 0.6825536211621521,
+  "USB_MAIN_3V3_source_connected_pads": 8,
+  "USB_copper": [
+    {
+      "board_sha256": "4f0b52fef27a2073685b0978f5af857d074084f9f677822c7b31adbb41d18e56",
+      "mesh": [
+        {
+          "mesh_area_mm2": 0.02,
+          "element_vertices": 30746,
+          "KCL_residual_A": 9.313225746154785e-10,
+          "matrix_mOhm": [
+            [
+              136.02871698523126,
+              0.6174300817572418,
+              135.49167200052457
+            ],
+            [
+              0.6174300817572413,
+              31.7480663412543,
+              0.6174300817696454
+            ],
+            [
+              135.49167200052446,
+              0.6174300817696439,
+              174.78824912887725
+            ]
+          ],
+          "effective_U32_VOS_to_U33_6_mOhm": 135.411286903474
+        },
+        {
+          "mesh_area_mm2": 0.009,
+          "element_vertices": 39479,
+          "KCL_residual_A": 1.4156285033095628e-09,
+          "matrix_mOhm": [
+            [
+              136.8221589551105,
+              0.6102826196132008,
+              136.28511397032918
+            ],
+            [
+              0.6102826196132023,
+              31.84010330375562,
+              0.6102826196250551
+            ],
+            [
+              136.28511397032918,
+              0.610282619625055,
+              175.80820725058138
+            ]
+          ],
+          "effective_U32_VOS_to_U33_6_mOhm": 136.2118763354973
+        }
+      ],
+      "VBUS_connector_to_main_and_aux_mOhm": [
+        [
+          33.837919843895094,
+          0.24536313439225135,
+          0.9597829400206443
+        ],
+        [
+          0.24536313439225135,
+          12.315591390234232,
+          0.24536313439219562
+        ],
+        [
+          0.9597829400206443,
+          0.24536313439219556,
+          18.715123167677717
+        ]
+      ],
+      "switched_5V_mOhm": 26.435576423055267,
+      "output_drop_at_0p70A_mV": 95.3483134348481
+    },
+    {
+      "board_sha256": "e679ef7e008d6e879d6f84e7890e92641a12198741ab38934948ed51d474c69d",
+      "mesh": [
+        {
+          "mesh_area_mm2": 0.02,
+          "element_vertices": 30616,
+          "KCL_residual_A": 3.915907598184276e-10,
+          "matrix_mOhm": [
+            [
+              126.19433433193042,
+              0.6174300808800196,
+              125.6572893464806
+            ],
+            [
+              0.6174300808800217,
+              31.748066341245725,
+              0.6174300808897412
+            ],
+            [
+              125.65728934648041,
+              0.6174300808897412,
+              164.95386647392036
+            ]
+          ],
+          "effective_U32_VOS_to_U33_6_mOhm": 125.5769042510504
+        },
+        {
+          "mesh_area_mm2": 0.009,
+          "element_vertices": 39509,
+          "KCL_residual_A": 3.0019009500392713e-10,
+          "matrix_mOhm": [
+            [
+              127.0509461223187,
+              0.6102826187003115,
+              126.51390113668218
+            ],
+            [
+              0.6102826187003084,
+              31.840103303744613,
+              0.6102826187089512
+            ],
+            [
+              126.51390113668238,
+              0.6102826187089556,
+              166.03699441588864
+            ]
+          ],
+          "effective_U32_VOS_to_U33_6_mOhm": 126.4406635036184
+        }
+      ],
+      "VBUS_connector_to_main_and_aux_mOhm": [
+        [
+          33.837919843895094,
+          0.24536313439225135,
+          0.9597829400206443
+        ],
+        [
+          0.24536313439225135,
+          12.315591390234232,
+          0.24536313439219562
+        ],
+        [
+          0.9597829400206443,
+          0.24536313439219556,
+          18.715123167677717
+        ]
+      ],
+      "switched_5V_mOhm": 26.435576423055267,
+      "output_drop_at_0p70A_mV": 88.50846445253288
+    }
+  ],
+  "USB_power_budget": {
+    "board_sha256": "e679ef7e008d6e879d6f84e7890e92641a12198741ab38934948ed51d474c69d",
+    "output_allocation_A": 0.7,
+    "bridge_and_CC_allocation_A": 0.1,
+    "return_and_ripple_allowance_each_side_V": 0.04,
+    "U31_IOS_A": [
+      0.7857839885931136,
+      0.8604904436696346,
+      0.9453669941061464
+    ],
+    "U31_fault_limit_plus_bridge_allocation_A": 1.0453669941061465,
+    "U32_output_voltage_PWM_screen_V": [
+      3.2009999999999996,
+      3.399
+    ],
+    "U32_PWM_accuracy_required_input_V": 4.399,
+    "direct_attach_nominal_uF": 2.3000000000000003,
+    "bridge_after_U40_nominal_uF": 4.8,
+    "main_after_U31_nominal_uF": 66.0,
+    "buck_output_nominal_uF": 46.2,
+    "typical_U32_capacitor_only_charge_demand_A": 1.155,
+    "scope": "Static copper and efficiency sensitivity. The switch limit plus bridge allocation is a static sum. The 25 mV/us typical output ramp demands C*dV/dt at the output; it does not predict USB inrush. Measure cable droop, current-limit overshoot, U32 startup, native USB current and JTAG operation.",
+    "cases": [
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.212857598937394,
+        "U31_input_branch_A": 0.7530280636117802,
+        "port_with_bridge_allocation_A": 0.8530280636117802,
+        "U31_minimum_limit_margin_A": 0.032755924981333395,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.222358185573662,
+        "U31_input_branch_A": 0.7043753441291543,
+        "port_with_bridge_allocation_A": 0.8043753441291542,
+        "U31_minimum_limit_margin_A": 0.08140864446395935,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.230704505314992,
+        "U31_input_branch_A": 0.6616336515754426,
+        "port_with_bridge_allocation_A": 0.7616336515754426,
+        "U31_minimum_limit_margin_A": 0.12415033701767098,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.316384451923176,
+        "U31_input_branch_A": 0.734966969540104,
+        "port_with_bridge_allocation_A": 0.834966969540104,
+        "U31_minimum_limit_margin_A": 0.050817019053009616,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.325642394383541,
+        "U31_input_branch_A": 0.6875568363814897,
+        "port_with_bridge_allocation_A": 0.7875568363814897,
+        "U31_minimum_limit_margin_A": 0.09822715221162392,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.33377733502499,
+        "U31_input_branch_A": 0.6458976209888951,
+        "port_with_bridge_allocation_A": 0.7458976209888951,
+        "U31_minimum_limit_margin_A": 0.13988636760421846,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.57448199124599,
+        "U31_input_branch_A": 0.6934992871478999,
+        "port_with_bridge_allocation_A": 0.7934992871478999,
+        "U31_minimum_limit_margin_A": 0.09228470144521372,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.583187004370433,
+        "U31_input_branch_A": 0.6489207176499528,
+        "port_with_bridge_allocation_A": 0.7489207176499528,
+        "U31_minimum_limit_margin_A": 0.13686327094316075,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.5908397534153655,
+        "U31_input_branch_A": 0.6097308163513617,
+        "port_with_bridge_allocation_A": 0.7097308163513617,
+        "U31_minimum_limit_margin_A": 0.17605317224175188,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.831691013501159,
+        "U31_input_branch_A": 0.6565817207961738,
+        "port_with_bridge_allocation_A": 0.7565817207961738,
+        "U31_minimum_limit_margin_A": 0.12920226779693977,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.8399084064351054,
+        "U31_input_branch_A": 0.6145002653450271,
+        "port_with_bridge_allocation_A": 0.7145002653450271,
+        "U31_minimum_limit_margin_A": 0.1712837232480865,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.847135358220474,
+        "U31_input_branch_A": 0.5774908814627976,
+        "port_with_bridge_allocation_A": 0.6774908814627976,
+        "U31_minimum_limit_margin_A": 0.208293107130316,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667
+      }
+    ]
+  }
+}

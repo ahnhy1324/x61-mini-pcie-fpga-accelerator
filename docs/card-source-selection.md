@@ -12,9 +12,9 @@
 
 U30 `SN74LVC1G98DCKR`의 In0=High, In1=`USB_CC_HIGH_N`, In2=`USB_PWREN_N`으로 NOR를 구성한다. Schmitt 입력으로 느린 pull-up 에지를 받는다. USB 전용 보조 3.3 V에서 급전하고, 출력 4.7 kΩ pull-down으로 전원 차단 시 main enable을 Low로 유지한다. [TI 핀표·진리표](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf).
 
-허가 후 U31 `TPS2553DBVR`가 USB main branch에 전원을 공급한다. 30.1 kΩ ±1%는 기존 슬롯 보호와 같은 약 0.86 A 공칭 제한이다. 브리지는 이 스위치 앞에 연결하여 FPGA 전원을 켜기 전에 열거할 수 있다. 스위치 뒤 10 µF는 최초 USB 접속의 직접 부하에서 분리한다. [TI 전류 제한 계산식](https://www.ti.com/lit/ds/symlink/tps2553.pdf).
+허가 후 U31 `TPS2553DBVR`가 USB 주 분기에 전원을 공급한다. R131 30.1 kΩ ±1%에서 전류 제한은 0.786–0.945 A, 공칭 0.860 A다. 브리지는 스위치 앞에서 전원을 받아 FPGA 주전원이 켜지기 전에 열거할 수 있다. 스위치 뒤에는 C132·C137·C139 각 22 µF가 있다. [TI 전류 제한 계산식](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [USB 전압과 돌입 조건](usb-c-hardware-design.md#전원-허용-조건과-전류)
 
-U32 `TPS62162DSGR`는 3.3 V 고정 출력이다. EN은 자기 VIN에 연결하고 FB·노출 패드는 GND, VOS는 출력 capacitor의 양단에서 sense한다. 출력은 2.2 µH / 22 µF 조합이며 스위치 노드는 짧게 묶는다. 10 kΩ 출력 bleeder는 무부하 잔류 전하를 줄인다. [TI 회로·LC 표](https://www.ti.com/lit/ds/symlink/tps62160.pdf). L4 `DFE201610P-2R2M=P2`는 높이 1 mm, DCR 최대 168 mΩ이므로 전도 손실을 전력 예산에 포함한다. [Murata 도면·정격](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx).
+U32 `TPS62162DSGR`는 3.3 V 고정 출력이다. EN은 자기 VIN에 연결하고 FB와 노출 패드는 GND에 연결한다. VOS는 L4 출력 쪽의 전압을 감지한다. L4 2.2 µH와 출력의 C133·C138 각 22 µF, C135 2.2 µF를 사용한다. 10 kΩ 출력 bleeder는 무부하 잔류 전하를 줄인다. L4 `DFE201610P-2R2M=P2`는 높이 1 mm, DCR 최대 168 mΩ이다. [TI 회로·LC 표](https://www.ti.com/lit/ds/symlink/tps62160.pdf) · [Murata 도면·정격](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx)
 
 U33은 손실을 줄인 **TPS2117DRLR**로 적용했다. VIN1=슬롯, VIN2=USB3.3V, MODE=슬롯, PR1=150kΩ/100kΩ 분압과 DRL8핀 land는 유지한다. 우선순위 기준은 공칭2.5V이며 레일 정밀UV 감시를 대신하지 않는다. VOUT는 기존U2 입력과 PWR LED를 공급한다. 역류 차단에는 유한 문턱과 응답이 있고 break-before-make 전환은 출력 dip을 허용하므로, 무중단 전환을 보장 기능으로 두지 않는다. [TI priority mode·역류 차단](https://www.ti.com/lit/ds/symlink/tps2117.pdf), [적용값·입력/기동/전환 운전 범위](card-input-operating-envelope.md).
 

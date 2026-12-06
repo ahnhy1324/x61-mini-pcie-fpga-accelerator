@@ -1,0 +1,101 @@
+"""Calculate the external USB power budget from the A3 XML netlist and copper receipt."""
+import argparse
+from hashlib import sha256
+import json
+from math import sqrt
+from pathlib import Path
+from xml.etree import ElementTree
+
+
+def nominal_uf(components, refs):
+    total = 0.0
+    for ref in refs:
+        value = components[ref].findtext('value').split()[0]
+        total += float(value[:-1]) * {'u': 1.0, 'n': .001}[value[-1]]
+    return total
+
+
+def calculate(board, netlist, copper):
+    digest = sha256(board.read_bytes()).hexdigest()
+    assert copper['board_sha256'] == digest
+    xml = ElementTree.parse(netlist).getroot()
+    components = {x.get('ref'): x for x in xml.findall('components/comp')}
+    nets = {x.get('name'): {(p.get('ref'), p.get('pin')) for p in x.findall('node')}
+            for x in xml.findall('nets/net')}
+    assert components['U31'].findtext('value') == 'TPS2553DBVR'
+    assert components['U32'].findtext('value') == 'TPS62162DSGR'
+    assert components['U33'].findtext('value') == 'TPS2117DRLR'
+    for name, connections in {
+        'USB_CC_HIGH_N': [('U12', '7'), ('U30', '1')],
+        'USB_PWREN_N': [('U41', '4'), ('U30', '6')],
+        'USB_MAIN_EN': [('U30', '4'), ('U31', '3')],
+        'USB_ILIM': [('R131', '1'), ('U31', '5')],
+        'USB_SWITCHED_5V': [('U31', '6'), ('U32', '2'), ('U32', '3'),
+                            ('C132', '1'), ('C137', '1'), ('C139', '1')],
+        'USB_MAIN_3V3': [('L4', '2'), ('U32', '6'), ('U33', '6'),
+                        ('C133', '1'), ('C138', '1')],
+    }.items():
+        assert set(connections) <= nets[name], name
+    assert ('R131', '2') in nets['GND']
+    resistance, tolerance = components['R131'].findtext('value').split()[:2]
+    r_kohm = float(resistance.removesuffix('k'))
+    fraction = float(tolerance.removesuffix('%')) / 100
+    assert .01 >= fraction >= 0 and 15 <= r_kohm * (1 - fraction) <= r_kohm * (1 + fraction) <= 232
+    limit_min = 25.230 / (r_kohm * (1 + fraction))**1.016
+    limit_max = 22.980 / (r_kohm * (1 - fraction))**.94
+    limit_nom = 23.950 / r_kohm**.977
+
+    output_current = .70
+    output_nominal = 3.3
+    output_min = output_nominal * .97
+    output_max = output_nominal * 1.03
+    bridge_reserve = .100
+    return_reserve = .040
+    output_r = min(copper['mesh'], key=lambda x: x['mesh_area_mm2'])['effective_U32_VOS_to_U33_6_mOhm'] / 1000
+    matrix = copper['VBUS_connector_to_main_and_aux_mOhm']
+    upstream_r = (matrix[0][0] + copper['switched_5V_mOhm']) / 1000 + .135
+    # Place the separate bridge/CC allocation on the larger shared forward drop.
+    upstream_misc_drop = bridge_reserve * max(matrix[0][1:]) / 1000
+    main_cap = nominal_uf(components, ('C132', 'C137', 'C139'))
+    output_cap = nominal_uf(components, ('C133', 'C135', 'C138'))
+    cases = []
+    for vbus in (4.4, 4.5, 4.75, 5.0):
+        available = vbus - return_reserve - upstream_misc_drop
+        for efficiency in (.75, .80, .85):
+            power = output_max * output_current / efficiency
+            discriminant = available**2 - 4 * upstream_r * power
+            assert discriminant > 0
+            current = 2 * power / (available + sqrt(discriminant))
+            vin = available - current * upstream_r
+            cases.append({'J3_VBUS_V': vbus, 'assumed_buck_efficiency': efficiency,
+                          'buck_input_V': vin, 'U31_input_branch_A': current,
+                          'port_with_bridge_allocation_A': current + bridge_reserve,
+                          'U31_minimum_limit_margin_A': limit_min - current,
+                          'U32_PWM_accuracy_condition_met': vin >= output_max + 1.0,
+                          'U33_VIN2_screen_V': output_min - output_current * output_r - return_reserve})
+    return {
+        'board_sha256': digest, 'output_allocation_A': output_current,
+        'bridge_and_CC_allocation_A': bridge_reserve, 'return_and_ripple_allowance_each_side_V': return_reserve,
+        'U31_IOS_A': [limit_min, limit_nom, limit_max], 'U31_fault_limit_plus_bridge_allocation_A': limit_max + bridge_reserve,
+        'U32_output_voltage_PWM_screen_V': [output_min, output_max], 'U32_PWM_accuracy_required_input_V': output_max + 1.0,
+        'direct_attach_nominal_uF': nominal_uf(components, ('C90', 'C131')),
+        'bridge_after_U40_nominal_uF': nominal_uf(components, ('C94', 'C95')),
+        'main_after_U31_nominal_uF': main_cap, 'buck_output_nominal_uF': output_cap,
+        'typical_U32_capacitor_only_charge_demand_A': output_cap * .025,
+        'scope': 'Static copper and efficiency sensitivity. The switch limit plus bridge allocation is a static sum. '
+                 'The 25 mV/us typical output ramp demands C*dV/dt at the output; it does not predict USB inrush. '
+                 'Measure cable droop, current-limit overshoot, U32 startup, native USB current and JTAG operation.',
+        'cases': cases,
+    }
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('board', 'netlist', 'copper', 'output'):
+        parser.add_argument(f'--{name}', required=True, type=Path)
+    args = parser.parse_args()
+    copper = json.loads(args.copper.read_bytes())
+    if 'USB_copper' in copper:
+        copper = copper['USB_copper'][1]
+    result = calculate(args.board, args.netlist, copper)
+    args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
