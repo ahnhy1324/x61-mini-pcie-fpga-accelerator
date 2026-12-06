@@ -1,0 +1,74 @@
+{
+  "status": "PLACED_PARTIALLY_ROUTED_ENGINEERING_TRIAL",
+  "parent_board_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe",
+  "net_count": 421,
+  "erc_violations": 0,
+  "trial_board_sha256": "87007720a315ce5cf51addf5fdec2c064dfc0c36cc5a2392a155c82d7380dcf9",
+  "netlist_sha256": "1bc292a16e231b1520d474c5752977b14a2e36ad0a1b2775c182dbb6306c6f16",
+  "parts": {
+    "U44": "TLV9022DSGR",
+    "TH1": "NCU15WF104F6SRC",
+    "R116": "RT0402BRD0739KL",
+    "R167": "RT0402BRD07180KL",
+    "R168": "RC0402FR-07620KL",
+    "R169": "RT0402BRD0763K4L",
+    "R170": "RT0402BRD0710KL",
+    "R171": "RT0402BRD07100KL",
+    "R172": "RT0402BRD07698KL",
+    "R173": "RT0402BRD07267KL",
+    "C151": "GRM155R71A104KA01D",
+    "C147": "GRM1555C1H222GA01D",
+    "C168": "GRM1555C1H102FA01D"
+  },
+  "drc_geometry_violations": 0,
+  "drc_schematic_parity": 0,
+  "drc_unconnected": 22,
+  "drc_unconnected_net_endpoint_mentions": {
+    "GND": 8,
+    "INPUT_OK": 6,
+    "VIN_PROTECTED": 10,
+    "THERM_NTC": 10,
+    "THERM_HOT_REF": 4,
+    "THERM_OPEN_REF": 6
+  },
+  "thermal_model": {
+    "heating_trip_C": [
+      57.458671810254884,
+      61.7165659770227
+    ],
+    "cooling_rearm_C": [
+      50.779506734034044,
+      54.85240377852347
+    ],
+    "hysteresis_C": [
+      5.978980393705285,
+      7.600053524357008
+    ],
+    "residual_margin_mV": {
+      "open_high": 230.80821143241238,
+      "open_low": 273.24249916802177,
+      "valid_0C_high": 418.2668114890176,
+      "valid_0C_low": 213.7632547788466
+    },
+    "ideal_short_margin_mV": 355.1601385572704,
+    "open_fixed_supply_RC_upper_ms": 0.6945893355820674,
+    "input_ok_high_min_at_NTC_23k_V": 2.343027017439908,
+    "input_ok_low_sink_upper_uA": 114.46627219077327,
+    "supply_V": [
+      2.667,
+      3.6
+    ],
+    "offset_allocation_mV": 6.0,
+    "output_low_allocation_V": 0.175,
+    "sense_leakage_allocation_uA": 0.1,
+    "output_leakage_allocation_uA": 5,
+    "conditions": "Stationary supply and beta model. PCB parasitics, ramp, actual R(T) and comparator POR require validation."
+  },
+  "ct2_model_ms": [
+    6.95728,
+    12.425957617021279
+  ],
+  "external_subtotal_model_max_ms": 33.17663648805906,
+  "tlv9022_typical_power_on_us": 20,
+  "tlv9022_power_on_guaranteed_max_us": null
+}

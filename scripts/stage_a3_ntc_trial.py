@@ -19,6 +19,9 @@ OPEN_REF = 'THERM_OPEN_REF'
 HOT_OK = 'THERM_COOL'
 OPEN_OK = 'THERM_SENSOR_PRESENT'
 CMP = 'TLV7012_WINDOW'
+DIRECT_CMP = 'TLV9022_WINDOW'
+DIRECT_DATASHEET = 'https://www.ti.com/lit/ds/symlink/tlv9022.pdf'
+CMP_LAND = 'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm'
 GATE = 'SN74LVC1G09B_THERMAL_GATE'
 CMP_DATASHEET = 'https://www.ti.com/lit/ds/symlink/tlv7011.pdf'
 GATE_DATASHEET = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g09b-q1.pdf'
@@ -33,6 +36,15 @@ RESISTORS = (
     ('R171', '5.6k 0.1%', 'RT0402BRD075K6L', VIN, OPEN_REF),
     ('R172', '100k 0.1%', 'RT0402BRD07100KL', OPEN_REF, GND),
 )
+DIRECT_RESISTORS = (
+    RESISTORS[0],
+    ('R168', '620k 1%', 'RC0402FR-07620KL', 'INPUT_OK', SENSE),
+    RESISTORS[2],
+    RESISTORS[3],
+    ('R171', '100k 0.1%', 'RT0402BRD07100KL', VIN, OPEN_REF),
+    ('R172', '698k 0.1%', 'RT0402BRD07698KL', OPEN_REF, GND),
+    ('R173', '267k 0.1%', 'RT0402BRD07267KL', 'INPUT_OK', OPEN_REF),
+)
 COMPARATOR_PINS = (
     (3, 'A+', 'input', 'L', 3.81, SENSE),
     (2, 'A-', 'input', 'L', 7.62, HOT_REF),
@@ -44,6 +56,9 @@ COMPARATOR_PINS = (
     (4, 'VEE', 'power_in', 'R', 16.51, GND),
     (9, 'EP', 'passive', 'R', 20.32, GND),
 )
+DIRECT_PINS = tuple((n, pin, 'open_collector', side, y, 'INPUT_OK')
+                    if n in (1, 7) else (n, pin, kind, side, y, net)
+                    for n, pin, kind, side, y, net in COMPARATOR_PINS)
 GATE_PINS = (
     (1, 'A', 'input', 'L', 3.81, HOT_OK),
     (2, 'B', 'input', 'L', 7.62, OPEN_OK),
@@ -96,7 +111,7 @@ def place_passive(ref, lib, value, footprint, x, y, fields, upper, lower, sheet_
     return nodes
 
 
-def replace_sensor(sheet, stdlib):
+def replace_sensor(sheet, stdlib, direct):
     source = sheet.read_text(encoding='utf-8')
     match, = re.finditer(r'\(symbol\s+\(lib_id\s+"x61_hw:TMP302A_THERMAL_INHIBIT"', source)
     old = _expression(source, match.start())
@@ -115,26 +130,35 @@ def replace_sensor(sheet, stdlib):
     stock = stdlib.read_text(encoding='utf-8')
     thermistor = _expression(stock, stock.index(marker)).replace(marker, '(symbol "Device:Thermistor_NTC"', 1)
     cached = _expression(source, source.index('(lib_symbols'))
-    new_symbols = device_symbol(CMP, COMPARATOR_PINS, 24.13, True) + device_symbol(GATE, GATE_PINS, 16.51, True)
+    comparator = DIRECT_CMP if direct else CMP
+    comparator_pins = DIRECT_PINS if direct else COMPARATOR_PINS
+    new_symbols = device_symbol(comparator, comparator_pins, 24.13, True)
+    if not direct:
+        new_symbols += device_symbol(GATE, GATE_PINS, 16.51, True)
     source = source.replace(cached, cached[:-1] + thermistor + new_symbols + ')', 1)
     body = [note('THERMAL WINDOW / A3 ENGINEERING TRIAL', 20.32, 140.97, 'ntc-title')]
-    body += place_device('U44', CMP, 'TLV7012DSGR',
-                         'Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm',
-                         CMP_DATASHEET, '0.80', 224.79, 177.80, COMPARATOR_PINS, sheet_path)
-    body += place_device('U45', GATE, 'SN74LVC1G09BDCKRQ1', 'Package_TO_SOT_SMD:SOT-353_SC-70-5',
-                         GATE_DATASHEET, '1.10', 345.44, 177.80, GATE_PINS, sheet_path)
+    body += place_device('U44', comparator, 'TLV9022DSGR' if direct else 'TLV7012DSGR', CMP_LAND,
+                         DIRECT_DATASHEET if direct else CMP_DATASHEET,
+                         '0.80', 224.79, 177.80, comparator_pins, sheet_path)
+    if not direct:
+        body += place_device('U45', GATE, 'SN74LVC1G09BDCKRQ1', 'Package_TO_SOT_SMD:SOT-353_SC-70-5',
+                             GATE_DATASHEET, '1.10', 345.44, 177.80, GATE_PINS, sheet_path)
     body += place_passive('TH1', 'Device:Thermistor_NTC', '100k NTC 4250K', RESISTOR, 40.64, 185.42,
                           {'Manufacturer': 'Murata', 'MPN': 'NCU15WF104F6SRC',
                            'Datasheet': NTC_DATASHEET, 'HeightMax': '0.55'}, SENSE, GND, sheet_path)
     placements = [(92.71, 185.42), (92.71, 223.52), (40.64, 223.52),
                   (144.78, 223.52), (210.82, 223.52), (274.32, 223.52)]
-    for (ref, value, mpn, hi, lo), (x, y) in zip(RESISTORS, placements):
+    if direct:
+        placements.append((332.74, 223.52))
+    resistors = DIRECT_RESISTORS if direct else RESISTORS
+    for (ref, value, mpn, hi, lo), (x, y) in zip(resistors, placements, strict=True):
         fields = {'Manufacturer': 'YAGEO', 'MPN': mpn, 'HeightMax': '0.40',
                   'Datasheet': 'https://yageogroup.com/component-documentation/download/specsheet/' + mpn}
         body += place_passive(ref, 'Device:R', value, RESISTOR, x, y, fields, hi, lo, sheet_path)
     common_cap = {'Manufacturer': 'Murata', 'MPN': BYPASS_MPN,
                   'HeightMax': '0.55', 'Datasheet': BYPASS_DATASHEET}
-    body += place_passive('C167', 'Device:C', '100n 10V X7R', CAP, 332.74, 223.52, common_cap, VIN, GND, sheet_path)
+    if not direct:
+        body += place_passive('C167', 'Device:C', '100n 10V X7R', CAP, 332.74, 223.52, common_cap, VIN, GND, sheet_path)
     body += place_passive('C168', 'Device:C', '1n 50V C0G 1%', CAP, 375.92, 223.52,
                           {'Manufacturer': 'Murata', 'MPN': 'GRM1555C1H102FA01D', 'HeightMax': '0.55',
                            'Datasheet': 'https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H102FA01D/2543860'},
@@ -142,8 +166,12 @@ def replace_sensor(sheet, stdlib):
     for old_y, new_y in ((251.46, 259.08), (261.62, 264.16), (215.9, 247.65),
                          (226.06, 251.46), (236.22, 255.27)):
         source = source.replace(f'(at 20 {old_y:g} 0)', f'(at 20 {new_y:g} 0)', 1)
+    if direct:
+        fault_note = 'TH1 short or overtemperature: U44A sinks INPUT_OK. TH1 open: U44B sinks INPUT_OK.'
+    else:
+        fault_note = 'TH1 short or overtemperature: A low. TH1 open: B low. U45 sinks INPUT_OK for either fault.'
     source = source.replace('U42: local 60C inhibit, nominal 50C auto-restart. INPUT_OK also reports input undervoltage.',
-                            'TH1 short or overtemperature: A low. TH1 open: B low. U45 sinks INPUT_OK for either fault.')
+                            fault_note)
     source = source.replace('No delay on fault path is intentionally added. CT delays apply only to recovery / turn-on qualification.',
                             'C168 filters the NTC input. CT delays qualify rail recovery and turn-on.')
     source = source.replace('U20 CT2 uses C147 + C166 (12.4 nF nominal).',
@@ -197,6 +225,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--kicad-symbols',type=Path,
                         default=Path('C:/Program Files/KiCad/9.0/share/kicad/symbols'))
+    parser.add_argument('--direct-open-drain', action='store_true')
     args=parser.parse_args()
     output=args.output.resolve()
     assert output.is_relative_to(ROOT/'build'), 'Trial must stay under build/'
@@ -205,12 +234,15 @@ def main():
         if src.suffix in ('.kicad_sch','.kicad_sym','.kicad_pro','.kicad_dru') or src.name.endswith('-lib-table'):
             shutil.copyfile(src,output/src.name)
     shutil.copytree(SOURCE/'x61.pretty',output/'x61.pretty',dirs_exist_ok=True)
-    replace_sensor(output/'power_sequence.kicad_sch', args.kicad_symbols/'Device.kicad_sym')
+    replace_sensor(output/'power_sequence.kicad_sch', args.kicad_symbols/'Device.kicad_sym', args.direct_open_drain)
     change_timer(output)
     lib=output/'x61_hw.kicad_sym'
     original=lib.read_text(encoding='utf-8').rstrip()
-    lib.write_text(original[:-1] + '\n' + device_symbol(CMP, COMPARATOR_PINS, 24.13)
-                   + '\n' + device_symbol(GATE, GATE_PINS, 16.51) + '\n)\n', encoding='utf-8')
+    if args.direct_open_drain:
+        symbols = device_symbol(DIRECT_CMP, DIRECT_PINS, 24.13)
+    else:
+        symbols = device_symbol(CMP, COMPARATOR_PINS, 24.13) + '\n' + device_symbol(GATE, GATE_PINS, 16.51)
+    lib.write_text(original[:-1] + '\n' + symbols + '\n)\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

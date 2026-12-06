@@ -4,6 +4,24 @@
 
 데스크톱 CEM의 100 ms에 대입하면 산술상 9.212 ms가 남는다. 25K 비압축 구성 데이터만 보내는 아래의 낙관적 예에서도 전송에 22.43–27.32 ms가 필요하다. FPGA 내부 초기화와 외부 시퀀스가 겹치는 정도, 실제 구성 클럭과 압축, X61의 PERST# 타이밍이 미측정이므로 cold boot 합격을 보증할 수 없다. 아래 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다.
 
+## 오픈드레인 비교기 한 개를 쓰는 NTC 배치·배선 시험
+
+U44 TLV9022DSGR의 오픈드레인 두 개를 U20.16과 같은 INPUT_OK에 연결했다. A는 NTC의 과열·단락, B는 단선에서 LOW로 당긴다. R168은 이 출력에서 센서에 양귀환을 건다. R173 267 kΩ은 공통 출력이 LOW일 때 B의 단선 문턱도 낮춰, A가 LOW로 내린 상태에서도 단선을 검출한다. 상측 분압기는 R171 100 kΩ, R172 698 kΩ, R173 267 kΩ의 세 저항이다. 두 출력 상태를 각각 계산했으며 R116은 39 kΩ이다. [TI 핀 배치 및 전기 특성](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=11) · [DSG0008A 패드 도면](https://www.ti.com/lit/ds/snosda3h/snosda3h.pdf#page=73) · [DigiKey 주문 품번](https://www.digikey.com/en/products/detail/texas-instruments/TLV9022DSGR/15856746)
+
+| 모델 항목 | 결과 |
+|---|---:|
+| TH1의 온도 상승 차단 | 57.46–61.72°C |
+| 하강 복귀 | 50.78–54.85°C |
+| 단선 최소 여유, 출력 HIGH / LOW | 230.81 / 273.24 mV |
+| 정상 0°C 최소 여유, 출력 HIGH / LOW | 418.27 / 213.76 mV |
+| 이상적인 TH1 단락 판정 최소 여유 | 355.16 mV |
+| 고정 VIN, C168과 기생 합계 최대 1.10 nF의 단선 RC 모델 | 0.695 ms |
+| C147 2.2 nF·C166 DNP에서 CT2 범위 / 외부 지연 소계 상한 | 6.957–12.426 ms / 33.177 ms |
+
+VIN 2.667–3.600 V, 근사 베타식, ±6 mV 차동 오류, 감지 누설 ±0.1 µA, 출력 부하 누설 5 µA, 비교기 LOW 최대 0.175 V를 적용했다. 0.175 V는 데이터시트의 4 mA 조건이며 모델의 총 싱크 상한은 115 µA 미만이다. 기동 RC 계산은 이미 안정된 VIN에서 각 출력 상태의 충전 시간을 더한 배정이다. TI Rev H는 POR 기능 명시를 삭제했고, 듀얼 비교기 기동 시간은 **20 µs typical**만 제시한다. CT2 하한을 사용해도 고온 투입과 brownout에서 순간 INPUT_OK 해제가 없는지 파형 확인이 필요하다. [TI Rev H 듀얼 비교기 특성](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=12) · [Rev H 변경 이력](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=36) · [계산 및 원본 해시](data/a3-ntc-direct-trial.json)
+
+8층 시험 PCB에는 TH1과 U44 및 모든 부품을 배치했다. U44의 두 출력은 전면 0.125 mm 일정 폭으로 묶었고, 4번 및 EP 접지는 0.15 mm로 기존 GND 비아에 연결했다. 비교기는 분리 게이트가 필요했던 안과 같은 전면 빈 공간을 쓴다. 겹쳤던 실크 문구를 옮겨 KiCad에서 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건**을 확인했다. **미연결 22건**은 보호 입력·접지·공통 출력 및 세 아날로그 넷에 남아 있다. STEP에는 KiCad의 동일 치수 WSON 패키지 모델을 사용했다. 현행 A3 제조 검토본은 TMP302 회로를 사용한다. [시험 회로도·PCB·STEP·BOM·ERC/DRC](../review/a3-direct-monitor/A3-NTC-open-drain-placement.zip) · [비교기 전면 배선 확대](../review/a3-direct-monitor/A3-NTC-open-drain-layout.png)
+
 ## NTC 센서의 과열·단선·단락 검출 시험
 
 TH1은 기존 U42 중심에서 **0.56 mm** 떨어진 하면에 놓았다. C59의 접지 경로는 0.125 mm, TH1의 접지는 0.15 mm 일정 폭으로 그렸다. 기존 FPGA 디커플링의 위치는 그대로다. 국부 PCB는 **KiCad 형상 위반 0건**이다. 이 PCB는 TH1.1에 센서 패드 하나만 있는 배치 검증용으로, 회로도와 일치하는 완성 배선이 아니다. U44·U45는 상단 체결 금지구역, 패드·비아와 0.25 mm 드릴 이격을 적용하면 같은 전면 빈 구역에 자리가 겹친다. LM26 WSON 후보도 센서를 기존 위치에 유지하려면 디커플링 또는 전원 비아를 옮겨야 한다. [TH1 하면 확대](../review/a3-direct-monitor/A3-NTC-local-placement.png) · [TI LM26 기계 도면](https://www.ti.com/lit/ds/symlink/lm26lv.pdf#page=36)
