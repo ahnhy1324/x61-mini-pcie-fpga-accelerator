@@ -36,6 +36,13 @@ def write_index(data):
         evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
         assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
         (current / 'A3-8L-ROUTED-schematics.pdf').write_bytes(archive.read('Evidence/sheets.pdf'))
+    sheet_index=read(REVIEW/'data/schematics.json')
+    sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
+    assert sha(REVIEW/sheets['pdf'])==sheets['pdf_sha256']==evidence['schematics_review_pdf_sha256']['full']
+    for page in sheets['pages']:
+        assert sha(REVIEW/page['source'])==page['source_sha256'],f"stale A3 schematic page {page['page']}"
+        assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
+    data={**data,'currentA3Schematics':sheets}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):

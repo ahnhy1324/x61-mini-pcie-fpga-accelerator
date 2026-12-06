@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-06T00:23:16.696780+00:00",
+  "generatedAt": "2026-12-06T11:17:12.355822+00:00",
   "projects": [
     {
       "id": "card",
@@ -243,6 +243,187 @@
         }
       ],
       "contactSheet": "assets/schematic/bench-contact-sheet.png"
+    },
+    {
+      "id": "card-a3",
+      "title": "현행 X61 가속카드 A3",
+      "revision": "A3",
+      "pdf": "../review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf",
+      "pdf_sha256": "fa9ccf0a46150a578189b10215b368ad606c0b71fbcdfc5d6e85a1e9bc705bb7",
+      "schematic": "../hardware/x61_accel_a3/x61_accel.kicad_sch",
+      "pages": [
+        {
+          "page": 1,
+          "title": "PCIe 인터페이스와 시트 안내",
+          "role": "Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내",
+          "path": "assets/schematic/card-a3-01.png",
+          "source": "../hardware/x61_accel_a3/x61_accel.kicad_sch",
+          "source_sha256": "fbc4a81d1edb74e69c7565d2b343bf0a2a73294fabcb8ec173579f34bf43b8cf",
+          "preview_sha256": "45703b9100713be68bdc043063d28995121822128640ebefc07326c563225cb1",
+          "pdf_text_characters": 3222
+        },
+        {
+          "page": 2,
+          "title": "보호 입력과 DC/DC 전원",
+          "role": "입력 전류 제한, IO·core·aux buck 및 구성 reset",
+          "path": "assets/schematic/card-a3-02.png",
+          "source": "../hardware/x61_accel_a3/power.kicad_sch",
+          "source_sha256": "14d8d0bb4ba14a0295eec3d897cb4f83bc1623e8b9efcaea46e516f78cbcbfde",
+          "preview_sha256": "facbb432da69e0107cb2aef3749f70c9f07fad55fbca8937260fa2d60ff3b80d",
+          "pdf_text_characters": 1481
+        },
+        {
+          "page": 3,
+          "title": "플래시 구성과 JTAG",
+          "role": "FPGA–SPI 플래시, 1.8V JTAG, strap 및 측정 패드",
+          "path": "assets/schematic/card-a3-03.png",
+          "source": "../hardware/x61_accel_a3/configuration.kicad_sch",
+          "source_sha256": "75d006439dc72cd73c270c240cf8594c57878b4ed0ee3b0b0974fafbe368005f",
+          "preview_sha256": "68670c372f92a9a051088d9abe53c169a4b599e9ef461fef43e498fef46ce61b",
+          "pdf_text_characters": 1235
+        },
+        {
+          "page": 4,
+          "title": "FPGA 전원·GND 핀",
+          "role": "381볼 패키지의 모든 전원·GND와 미사용 SERDES 전원 처리",
+          "path": "assets/schematic/card-a3-04.png",
+          "source": "../hardware/x61_accel_a3/fpga_supply.kicad_sch",
+          "source_sha256": "bef61a6da5f0d10acf8daa866af229ceb8a3bb18580402341842f23422aba835",
+          "preview_sha256": "c87692d8b51972267d296282960011bd944ac0a2a235695dfa9828a5a00acae7",
+          "pdf_text_characters": 1941
+        },
+        {
+          "page": 5,
+          "title": "전원 필터와 bulk 커패시터",
+          "role": "아날로그 ferrite 필터 및 bank별 bulk 커패시터",
+          "path": "assets/schematic/card-a3-05.png",
+          "source": "../hardware/x61_accel_a3/filters.kicad_sch",
+          "source_sha256": "f7b25219239bdd1d55df1a4a426eaa624313e344441bd5efad58b65730e5d111",
+          "preview_sha256": "fb9313f2d1b52e3b46427e02696cb4e7f8bba402c9893a33ece7b5f14d739aaa",
+          "pdf_text_characters": 814
+        },
+        {
+          "page": 6,
+          "title": "FPGA 볼별 디커플링",
+          "role": "FPGA 전원 볼에 대응하는 100nF 디커플링",
+          "path": "assets/schematic/card-a3-06.png",
+          "source": "../hardware/x61_accel_a3/decoupling.kicad_sch",
+          "source_sha256": "e21bcbd4a9984e7d9d517944d2d82f8f8a9bce83ab53d9c05931c23e9595890e",
+          "preview_sha256": "9212f58055eb586212e7a1d5da6c1d01bfe4b4a18bf9a9e5acbb6015ec488bd6",
+          "pdf_text_characters": 1960
+        },
+        {
+          "page": 7,
+          "title": "미사용 FPGA I/O 1",
+          "role": "의도적으로 미연결한 I/O와 개별 NC 표시",
+          "path": "assets/schematic/card-a3-07.png",
+          "source": "../hardware/x61_accel_a3/unused_io.kicad_sch",
+          "source_sha256": "99f8f6905265950c28d2b59264b0d3333ff002a7974529457ec651967f706ed8",
+          "preview_sha256": "9db8920cc75703bbc0e90af69aa0aff47a21393d5f74a8a055f23078e71da696",
+          "pdf_text_characters": 1050
+        },
+        {
+          "page": 8,
+          "title": "미사용 FPGA I/O 2",
+          "role": "나머지 미사용 I/O·reserved·NC 핀",
+          "path": "assets/schematic/card-a3-08.png",
+          "source": "../hardware/x61_accel_a3/unused_io_2.kicad_sch",
+          "source_sha256": "abf0616d0e4a960b97c26f44f8bf8dba135ed1c3c4f0fff33c9d68c95694f5d8",
+          "preview_sha256": "40a98f1d45c93a399f005dbecc353ddfeefe74385329e04d4bc6999b11c919fe",
+          "pdf_text_characters": 1281
+        },
+        {
+          "page": 9,
+          "title": "PWR·PG·DONE LED",
+          "role": "감시 신호, Schmitt 버퍼와 open-drain LED 구동",
+          "path": "assets/schematic/card-a3-09.png",
+          "source": "../hardware/x61_accel_a3/debug.kicad_sch",
+          "source_sha256": "e31612458d1cef0d5b14c141f11f3de2cacdb4c282d7faef7e4c0e2870d206c6",
+          "preview_sha256": "171fe796463c53c6c8cd8450fad27434be163ffc782a84611b2ab6ad16a604fa",
+          "pdf_text_characters": 889
+        },
+        {
+          "page": 10,
+          "title": "슬롯·USB 전원 선택",
+          "role": "CC 전류 광고와 USB 구성 상태로 제한하는 USB 전원, 슬롯 우선 역류 방지 mux",
+          "path": "assets/schematic/card-a3-10.png",
+          "source": "../hardware/x61_accel_a3/source_selection.kicad_sch",
+          "source_sha256": "f9d0390b3291e493e15ff88dc0bf4f3b721d850c0bc5c75d6c0100c51e1f490e",
+          "preview_sha256": "e9491e82d8526aa7e25ccdf2466c621d4405b10facad94aef37cbdb169680d20",
+          "pdf_text_characters": 1754
+        },
+        {
+          "page": 11,
+          "title": "USB-C 포트와 보호",
+          "role": "카드 외부 시험용 mid-mount USB-C, CC 감지·ESD·보조 3.3V",
+          "path": "assets/schematic/card-a3-11.png",
+          "source": "../hardware/x61_accel_a3/usb_port.kicad_sch",
+          "source_sha256": "d6cdafd5bf81a46a841477f5ca99a0601ea7e6f8452acf8235c27cf7228ed6fd",
+          "preview_sha256": "f5272242a49bc4584d13507866c9d41dc3170df491fd598f0452ba188d1ff66e",
+          "pdf_text_characters": 1843
+        },
+        {
+          "page": 12,
+          "title": "USB–JTAG 브리지",
+          "role": "FT232HQ, 12MHz 발진자, 구성 EEPROM과 USB 버스 전력 제어",
+          "path": "assets/schematic/card-a3-12.png",
+          "source": "../hardware/x61_accel_a3/usb_bridge.kicad_sch",
+          "source_sha256": "a21490daf7ddf0388e0ebd5276cfb485c8fa512b752066ef6fa9a0a46643a516",
+          "preview_sha256": "05c97edfce78d2fac53a63c2d30d12b9ff3409f9ca4f776233c21adb1e82b2b3",
+          "pdf_text_characters": 2349
+        },
+        {
+          "page": 13,
+          "title": "JTAG 전압 변환과 선택",
+          "role": "1.8V 변환, 외부 JTAG/USB 경로 선택 및 전원 정상 상태 격리",
+          "path": "assets/schematic/card-a3-13.png",
+          "source": "../hardware/x61_accel_a3/usb_jtag.kicad_sch",
+          "source_sha256": "4ff4ea92cfbb9499439018cc2a2c393425ef833d5e846de366fdd02146203902",
+          "preview_sha256": "593e1dc78f1f3ca9e6ef56b4fd78a2e8a60070533fab2b257125ef7d631ddaef",
+          "pdf_text_characters": 1955
+        },
+        {
+          "page": 14,
+          "title": "입력·IO·core 전압 감시",
+          "role": "TPS386000 정밀 전압 감시 및 전원 안정 지연",
+          "path": "assets/schematic/card-a3-14.png",
+          "source": "../hardware/x61_accel_a3/power_sense_main.kicad_sch",
+          "source_sha256": "0ff33f61b0764f48f37ed882e174a3e1a73a18bd874ed709ca090aca6d12925e",
+          "preview_sha256": "9c445e9ad101d4f826804b13ec273ab94e2da752b634e6048b3aaea2b1e9cff6",
+          "pdf_text_characters": 1429
+        },
+        {
+          "page": 15,
+          "title": "아날로그 전압 감시",
+          "role": "SERDES 및 보조 아날로그 전원의 정밀 저전압 감시",
+          "path": "assets/schematic/card-a3-15.png",
+          "source": "../hardware/x61_accel_a3/power_sense_analog.kicad_sch",
+          "source_sha256": "98d1fa602414185bba14a3a8381fe10c59dc8c070abcca5105dbd07a579f9d6f",
+          "preview_sha256": "65559caee297cfef029c0943d10a0db5ffb0e37663d76343ee391e1b22d86e84",
+          "pdf_text_characters": 1441
+        },
+        {
+          "page": 16,
+          "title": "전원 순서와 전체 정상 판정",
+          "role": "입력 → IO → core → aux 순서와 전체 전원 정상 판정",
+          "path": "assets/schematic/card-a3-16.png",
+          "source": "../hardware/x61_accel_a3/power_sequence.kicad_sch",
+          "source_sha256": "884d0d903a60e31a3af4097c934b0cf120bdf266e17c785e58be3051d69d0ed7",
+          "preview_sha256": "37be63491735c0a734c2174658f0f18e6be8558b72891305f860e38bc4705abe",
+          "pdf_text_characters": 1171
+        },
+        {
+          "page": 17,
+          "title": "부하 전압 감지 지점",
+          "role": "FPGA 부하에서 분리한 8개 구리 net-tie와 전용 전압 감지선",
+          "path": "assets/schematic/card-a3-17.png",
+          "source": "../hardware/x61_accel_a3/power_kelvin.kicad_sch",
+          "source_sha256": "ecd9f5b5452ca9b73c7f0b54be992ebcf79d2ab1e8d9db5f7ce5e980baefa43e",
+          "preview_sha256": "55e4d3a53616abc277ac71d4c338ce990c542a97f12f626e9302ec7d8b130d3b",
+          "pdf_text_characters": 1119
+        }
+      ],
+      "contactSheet": "assets/schematic/card-a3-contact-sheet.png"
     }
   ]
 }

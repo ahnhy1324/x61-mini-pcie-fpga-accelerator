@@ -12,7 +12,7 @@
 2. 도면·3D 비교에서 보드, 시점, CAM 층과 회로도 페이지를 바꿉니다. 확대해서 net·부품 번호·핀1·실장면을 확인합니다.
 3. 3D 모델 목록에서 `stock`, `package_match`, `vendor`, 미확보·비대상·DNP 상태를 구분합니다. 미확보 모델을 실제 부품 형상처럼 표시하지 않습니다. 정밀 회전·치수 검토에는 연결된 STEP을 사용합니다.
 4. Gerber와 KiCad CAD 층을 비교합니다. mask는 개구, copper는 도체이며 paste·silk·drill도 각각 의미가 다릅니다.
-5. 회로도는 카드 17장, 벤치 5장 전체를 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
+5. [현행 A3 회로도](../review/index.html#current-schematic)에서 카드 17장을 선택하고 기준판·벤치 비교 도면에서 벤치 5장을 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
 6. 기구 자료의 MINI/CEM 두 Pi 고정 위치와 카드 지지·케이블 경로를 확인합니다. 파란 FFC와 반투명 CEM 카드는 명시된 공간 모델이며 실제 선정 케이블·DUT CAD와 구분합니다.
 7. 남은 항목과 검토 파일의 원본 보고서를 읽습니다. 화면은 제조 승인이나 실제 링크 성공 보고서가 아닙니다.
 
@@ -64,7 +64,8 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 ./scripts/validate.ps1
 ./scripts/validate_interface_bench.ps1
-& $ReviewPython scripts/export_review_schematics.py
+& $ReviewPython scripts/export_review_schematics.py --project card-a3
+& $ReviewPython scripts/build_review.py --refresh-index
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts/audit_3d.py --render
 & $ReviewPython scripts/audit_fabrication.py --kicad-cli 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe' --kicad-python 'C:\Program Files\KiCad\9.0\bin\python.exe'
 & $ReviewPython scripts/build_review.py

@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import subprocess
+from zipfile import ZipFile
 from pypdf import PdfReader
 from PIL import Image, ImageDraw, ImageFont
 
@@ -18,6 +19,7 @@ CLI=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
 POPPLER=Path('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe')
 PROJECTS={
     'card':('hardware/x61_accel/x61_accel.kicad_sch','X61 가속카드','x61-accelerator'),
+    'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','현행 X61 가속카드','x61-accelerator-current'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
 }
 DESCRIPTIONS={
@@ -78,8 +80,16 @@ def export(key):
     assert [p for p,_ in sheets]==list(range(1,len(sheets)+1))
     snapshots={f:sha(f) for _,f in sheets}
     pdf=ROOT/f'docs/schematics/{prefix}-{rev}-review.pdf'
-    pdf.parent.mkdir(parents=True,exist_ok=True)
-    subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)
+    if key=='card-a3':
+        # The routed review package owns the canonical plotted PDF.
+        pdf=ROOT/'review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf'
+        with ZipFile(pdf.with_name('A3-8L-ROUTED-REVIEW-ONLY.zip')) as package:
+            for _,path in sheets:
+                assert hashlib.sha256(package.read('Hardware/Card/'+path.name)).hexdigest()==snapshots[path], path
+            pdf.write_bytes(package.read('Evidence/sheets.pdf'))
+    else:
+        pdf.parent.mkdir(parents=True,exist_ok=True)
+        subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)
     reader=PdfReader(pdf)
     assert len(reader.pages)==len(sheets),(len(reader.pages),len(sheets))
     out=ROOT/'review/assets/schematic';out.mkdir(parents=True,exist_ok=True)
@@ -108,7 +118,7 @@ def export(key):
             'pdf_sha256':sha(pdf),'schematic':'../'+file,'pages':pages,'contactSheet':contact.relative_to(ROOT/'review').as_posix()}
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',choices=['all','card','bench'],default='all');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',choices=['all',*PROJECTS],default='all');args=parser.parse_args()
     target=ROOT/'review/data/schematics.json'
     old=json.loads(target.read_text(encoding='utf-8')) if target.exists() else {'projects':[]}
     results={p['id']:p for p in old['projects']}
