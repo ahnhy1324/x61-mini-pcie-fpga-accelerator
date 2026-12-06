@@ -1,6 +1,14 @@
 # A3 배선 각도 검토
 
-## 현행 A3 REFCLK와 FPGA 클록 차동 쌍
+## 현행 A3 In3 JTAG 선택선
+
+USB_JTAG_SELECT의 76.24° 방향 전환을 0.100 mm 일정 폭의 수평·수직·45° 배선으로 바꿨다. SPI_IO0와 해당 신호의 비아는 기존 위치에 두고, C114에 연결된 IO_1V8 관통 비아를 (106.750, 114.7875) mm에서 (106.700, 114.8275) mm로 0.064 mm 옮겼다. 이 비아의 랜드·드릴은 0.400/0.200 mm이며 F.Cu의 기존 0.180 mm 인출은 두 선분으로 다시 이었다. 이동한 드릴과 C114.1 동박의 간격은 0.040 → 0.080 mm다.
+
+수정한 JTAG 선의 최소 동박·드릴 이격은 **0.160/0.260 mm**다. 옮긴 I/O 비아의 타 홀과의 최소 간격은 0.398 mm다. 두 격자의 85°C 동박 모델에서 0.10 A를 각 U1 I/O 볼에 개별 적용할 때 NT1 대비 최악 전압강하는 정밀 격자에서 전후 모두 1.318 mV다. JTAG 넷의 5개 패드와 IO_1V8의 87개 물리 패드 접근성을 확인했다.
+
+45.1° 초과 접합은 **1 → 0곳**이다. 이 검사는 패드·비아·분기점을 제외하고 두 트랙 중심선이 만나는 접합에 적용한다. 남은 비정형 선분은 636개이며 길이 1 mm 이상은 55개, 2 mm 이상은 0개다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. Gerber 동박 8층에서 이동한 관통 랜드를, PTH와 IPC-D-356에서 바뀐 홀 한 개를 대조했다. U1 랜드·마스크 각 381개와 전체 드릴·슬롯 657개도 확인했다. 포어를 다시 채운 In1·In6을 포함해 PCIe·REFCLK·USB 2.0의 기준면 수치 24개는 전후 동일하다. [수정 전후](../review/a3-direct-monitor/a3-jtag-neck-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-jtag-neck-remaining.png) · [검증 기록](data/a3-jtag-neck-review.json)
+
+## 이전 A3 REFCLK와 FPGA 클록 차동 쌍
 
 B.Cu에서 슬롯 측 REFCLK P/N 비아 인출의 57.72° 굽힘 두 곳을 45°로 바꿨다. 각 호스트 핑거에서 AC 커플링 커패시터까지의 기판 중심선은 두 극성 모두 20.88642 → 20.85389 mm다. 기존 신호 비아 4개 위치는 그대로며, 두 호스트 측 신호 비아와 가장 가까운 GND 비아의 중심 간 거리는 각각 0.566 mm다.
 
@@ -8,7 +16,7 @@ F.Cu에서 U1.Y11/Y12에서 C3/C4까지의 CLK_AC 차동 쌍을 다시 그렸다
 
 거버에서 F.Cu와 B.Cu 형상 변경을 확인했다. 기준면 구리와 층 적층은 동일하다. REFCLK 계열의 수정된 네 투영 창에서는 기존 비아·카드엣지 인출 구간 밖에 중심선 기준면 공백이 없다. CLK_AC_N의 투영 창 커버리지는 88.7% → 93.4%, CLK_AC_P는 99.9998%다. B.Cu REFCLK P/N의 비아 인출을 포함한 중심선 공백은 각각 0.0325 mm 줄었다. 다른 PCIe·REFCLK·USB 2.0 투영 창 20개는 일치한다. 이 계산은 구리 형상 비교이며 실제 임피던스·REFCLK 파형·지터는 실물에서 확인한다.
 
-45.1° 초과 접합은 **4 → 1곳**, 비정형 선분은 **645 → 637개**다. 남은 급한 굽힘은 In3.Cu의 USB_JTAG_SELECT다. ERC·DRC·회로도 대조·미연결 모두 0건이며, 새 제조 출력에서 U1 랜드·개구 각 381개와 드릴·슬롯 657개를 대조했다. [수정 전후](../review/a3-direct-monitor/a3-refclk-finish-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-refclk-finish-remaining.png) · [차동 쌍과 CAM 검증 기록](data/a3-refclk-finish-review.json)
+45.1° 초과 접합은 **4 → 1곳**, 비정형 선분은 **645 → 637개**다. 이 단계에서 남았던 In3.Cu USB_JTAG_SELECT 굽힘은 위 현행판에서 수정했다. ERC·DRC·회로도 대조·미연결 모두 0건이며, 새 제조 출력에서 U1 랜드·개구 각 381개와 드릴·슬롯 657개를 대조했다. [수정 전후](../review/a3-direct-monitor/a3-refclk-finish-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-refclk-finish-remaining.png) · [차동 쌍과 CAM 검증 기록](data/a3-refclk-finish-review.json)
 
 ## 이전 A3 JTAG·SPI 제어선
 
