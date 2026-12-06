@@ -1,6 +1,16 @@
 # A3 배선 각도 검토
 
-## 현행 A3 VIN_PROTECTED 전원 경로
+## 현행 A3 JTAG·SPI 제어선
+
+F.Cu USB_TCK_1V8, In5.Cu USB_TMS_1V8, B.Cu USB_JTAG_SELECT와 In2.Cu SPI_CS_N의 굽힘을 정리했다. 수정 선폭은 모두 0.100 mm다. TCK는 GND와 I/O 비아 사이에서 간격을 확보하기 위해 두 번째 대각선과 수직 인입을 넣었다. TMS에는 J2_TDI와 USB_TDI_1V8 비아 사이를 지나도록 수평 구간을 뒀고, 별도의 일직선 대각선 두 쌍도 각각 하나로 합쳤다. SPI_CS_N은 IO_1V8과 DONE 비아 사이에서 굽힘과 수직 구간 위치를 함께 조정했다.
+
+수정한 배선의 최소 동박 이격은 0.130 mm, 드릴 이격은 0.230 mm다. F.Cu TCK는 0.167 mm, In5.Cu TMS의 비아 인입은 0.168 mm, In2.Cu SPI_CS_N은 0.141 mm의 최소 동박 이격을 확보했다. B.Cu JTAG 선택선의 최소값은 J2_TCK 패드에서 이전과 같은 0.130 mm다. 수정한 여섯 구간의 선분 수는 20 → 25개로, 인접 비아에서 간격을 확보하는 직선 및 대각 구간을 포함한다.
+
+전체 45.1° 초과 접합은 **8 → 4곳**, 비정형 선분은 **654 → 645개**다. 잔여 접합은 In3.Cu USB_JTAG_SELECT, B.Cu REFCLK 쌍, F.Cu CLK_AC_P다. In3 선택선의 45° 후보는 SPI_IO0 비아에서 0.129 mm까지 가까워졌고, SPI 비아 이동 후보는 In2·In5 이격도 줄여 보류했다. REFCLK와 CLK_AC_P는 차동 쌍의 길이·간격·기준면을 함께 검토할 항목으로 남아 있다.
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 모든 저장 포어와 GND·전원 형상이 일치했고, PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳을 대조했다. 독립 CAM 읽기에서 F.Cu·B.Cu·In2.Cu·In5.Cu 동박의 변경과 BGA 랜드·마스크 각 381개, 전체 드릴·슬롯 657개를 확인했다. [배선 수정 전후](../review/a3-direct-monitor/a3-jtag-spi-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-jtag-spi-remaining.png) · [검증 기록](data/a3-jtag-spi-review.json)
+
+## 이전 A3 VIN_PROTECTED 전원 경로
 
 In3.Cu의 83.15°, 66.62°, 45.82° 방향 전환을 수평·수직·45°로 정리했다. 중앙 구간의 0.50 mm 목을 0.60 mm로 넓혀 세 선분을 같은 폭으로 이어 붙였다. 북쪽 비아에서 1.50 mm 본선까지 겹친 두 경로를 0.50 mm 인입과 0.65 mm 대각선으로 다시 그렸다. 좌측 인입은 0.20 mm 일정 폭으로 바로잡았다. 세 구간에서 트랙 19개를 9개로 줄였으며 다른 넷까지의 최소 동박·드릴 이격은 각각 0.150 mm, 0.250 mm다.
 
