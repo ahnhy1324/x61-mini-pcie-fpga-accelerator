@@ -4,6 +4,12 @@ U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 
 
 [KiCad 프로젝트, 검사 원본, BOM/CPL, 검토용 Gerber/Drill](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [Sheet 4, 7–8, 14–15 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [수치 및 해시](data/card-direct-monitor.json)
 
+## 최신 슬롯·CORE 전원 배선
+
+In3 `SLOT_3V3`의 키 홈 인접 0.80–1.00 mm 구간 다섯 개를 폭 1.00 mm의 수평·수직·45° 구간 세 개로 바꿨다. 수직 중심선을 X=109.50→109.34 mm로 이동해 외곽과 구리 가장자리 이격을 0.503→0.562 mm로 확보했다. 기존 중심선에 1.00 mm를 그대로 적용한 시험에서는 키 홈 이격이 0.403 mm로 내려가 0.500 mm 요구를 위반했다. 새 경로의 인접 GND 동박 및 드릴 이격은 0.219/0.319 mm다. In5 `CORE_1V1`의 0.415 mm 목을 1.00→1.10 mm로 확대했다. 이 구간의 `FT_TDI` 동박 이격은 0.147 mm다. 두 전원 경로의 모델상 DC 변화는 미미했다. [좌표·DC 모델·CAM 대조](data/a3-direct-review-recheck.json) · [배선 전후](../review/a3-direct-monitor/slot-core-width.png)
+
+KiCad 9.0.7에서 ERC, 형상 DRC, 회로도–PCB 대조 위반은 각각 0건이며, 전압 감시 배선 미연결이 4건이다. 고속 트랙·비아 160개와 인접 접지면 투영 24개를 대조했다. 17개 제조 아트워크 파일에서 도형이 변경된 층은 In3.Cu와 In5.Cu다. 전면 구리·마스크·실크·외곽·드릴을 공통 좌표에 겹쳤으며 U1의 381개 랜드를 확인했다. KiCad에서 BOM 301행과 CPL 271행을 재생성하고 CPL 전체의 부품 값과 BOM을 대조했다. [공통 좌표 CAM 확대](../review/a3-direct-monitor/registered-cam.png) · [P0–P2 수정 및 판정](a3-review-findings.md)
+
 ## 회로와 문턱
 
 U43의 PG1–4를 자체 REF에 묶어 네 채널에 +ADJ를 설정하고 DVCC를 GND에 연결했다. RDIS와 MR_N은 VIN_PROTECTED에 연결한다. R118의 100 kΩ 풀업과 후단 FPGA 시퀀스 연결은 승계했다. C149는 220 nF X7R, C144는 470 pF C0G ±1%다. U20 채널 2는 2.704 V 보호 입력을, 채널 3은 2.420 V SERDES AUX를 감시한다. IO와 AUX 문턱은 1.744 V와 2.420 V다. [ADI 핀 기능](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=9) · [TI TPS386000](https://www.ti.com/lit/ds/symlink/tps386000.pdf)
@@ -93,3 +99,11 @@ LTC2964의 채널별 오픈 드레인 출력으로 서쪽 IO·CORE·SERDES·AUX,
 ADI UDC 도면의 3 × 4 mm 패드 형상으로 서쪽 U20 주변 13,954개, 동쪽 U43 주변 15,042개 좌표·방향 조합을 검사했다. 기존 비아와 관련 없는 동박까지 그대로 두는 자리는 찾지 못했다. 동쪽 `(123.6, 97.5) mm` 후보는 기존 부품 코트야드와 드릴에서 이격되며 `CORE_GROUP_OK`, `VIN_PROTECTED`, GND의 하면 트랙 재배치가 필요하다. 서쪽에서 부품 코트야드 간섭이 없는 가까운 후보는 `USB_MAIN_FAULT_N` 관통 비아에도 걸린다. PCB 배치와 시퀀스가 함께 검증되기 전까지 두 후보는 현행 패키지에 적용하지 않는다. [ADI UDC 권장 랜드](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=19)
 
 감시선을 줄이기 위해 기존 픽업을 서쪽 전원 접점으로 바꾸는 경우도 계산했다. 85°C 양전원 동박 모델에서 C148.1·TP7.1은 기존 C11.1보다 약 9.00 mV, U20.1은 8.74 mV 높게 읽는다. SERDES AUX에서는 40 mA를 FPGA V11 한 볼에 인가할 때 FB2.2가 기존 NT7.1보다 3.119 mV 높다. 이 접점으로 옮기면 해당 조건에서 실제 부하 전압이 더 내려가야 같은 문턱을 통과하므로, 기존 Kelvin 픽업을 사용한다. [열간 동박 모델과 접점별 수치](data/card-direct-monitor.json)
+
+### C11 보호 입력의 단일 채널 감시 시험
+
+U44 TPS3897ADRYT를 사용하는 별도 회로도에서 NT8 및 C11 측 Kelvin 픽업을 유지했다. U44의 오픈 드레인 출력을 U42 온도 센서와 같은 `INPUT_OK`에 연결했다. U20 채널 2 입력을 접지했으며 CT2와 RESET2_N은 NC 처리했다. 17장 ERC 위반은 0건이다. 기존 다섯 넷의 핀 변경과 U20의 두 NC를 XML로 대조했다. [시험 회로도 Sheet 14–16](../review/a3-direct-monitor/A3-local-vin-sheets.pdf) · [KiCad 회로도·넷리스트·ERC·BOM](../review/a3-direct-monitor/A3-local-vin-schematic-trial.zip)
+
+R114/R115는 45.3 kΩ/10 kΩ이다. 0.495–0.505 V 기준, ±15 nA와 저항 공차·온도·납땜 예산을 적용하면 상승 문턱은 **2.718–2.813 V**, 명목 2.765 V다. 5 mV 히스테리시스를 적용한 명목 하강 문턱은 2.737 V다. TI는 히스테리시스 최대치를 제시하지 않아 실제 하강 한계와 과도응답 여유를 계측해야 한다. C147+C166 합계 11.2 nF, CT 충전 전류 260–360 nA, CT 문턱 1.180–1.299 V에서 RC 지연은 35.911–57.177 ms다. 이 RC를 순차 단계에 대입한 지연 소계는 77.927 ms다. 여기에는 전원 상승·IC 전파 지연·FPGA 구성이 빠져 있다. [TI TPS3897 전기 특성과 타이밍](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=6)
+
+동쪽 분압기 주변에서 50 µm 간격으로 49,490개 위치·방향을 확인했다. 현 부품·비아·동박을 그대로 두고 실장과 배선을 완료할 자리는 확인되지 않았다. `(122.70, 104.70) mm`의 후보는 C135 전원 바이패스 이동과 배선 재검증이 필요하다. 현행 PCB의 보호 입력 감시선은 미연결 상태다.

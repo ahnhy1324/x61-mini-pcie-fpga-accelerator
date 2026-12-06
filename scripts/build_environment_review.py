@@ -133,8 +133,8 @@ def build(emi_path, thermal_path, live_path, output):
     template_path = ROOT / 'scripts/environment_template.html'
     template = template_path.read_text(encoding='utf-8')
     assert template.count('@@DATA@@') == 1
-    # All visuals are inline; loading this page must cause no remote requests.
-    assert not re.search(r'<(?:script|img|iframe|link)\b[^>]*(?:src|href)=', template, re.I)
+    # Keep the page offline. Linked board images are local review artifacts.
+    assert not re.search(r'<(?:script|iframe|link)\b[^>]*(?:src|href)=', template, re.I)
     assert not re.search(r'\b(?:fetch|XMLHttpRequest|WebSocket)\s*\(', template)
     # --output may be an isolated build preview. Keep static navigation pointing
     # to the same real review/docs files, rather than inventing preview artifacts.
@@ -144,14 +144,16 @@ def build(emi_path, thermal_path, live_path, output):
     }
 
     def relocate(match):
-        link = match[1]
-        if link.startswith(('https://', 'http://', '#')):
+        attribute, link = match.groups()
+        if attribute == 'src':
+            assert not re.match(r'^(?:[a-z][\w+.-]*:|//)', link, re.I), link
+        elif link.startswith(('https://', 'http://', '#')):
             return match[0]
         target = report_links.get(link, ROOT / 'review' / link)
-        return 'href="' + Path(os.path.relpath(target, output.parent)).as_posix() + '"'
+        return attribute + '="' + Path(os.path.relpath(target, output.parent)).as_posix() + '"'
     static, marker, dynamic = template.partition('<script id="environment-data"')
-    template = re.sub(r'href="([^"#]+)"', relocate, static) + marker + dynamic
-    links = re.findall(r'href="([^"#]+)"', template.split('<script id="environment-data"', 1)[0])
+    template = re.sub(r'\b(href|src)="([^"#]+)"', relocate, static) + marker + dynamic
+    links = re.findall(r'\b(?:href|src)="([^"#]+)"', template.split('<script id="environment-data"', 1)[0])
     for link in links:
         if not link.startswith(('https://', 'http://')):
             assert (output.parent / link).is_file(), link

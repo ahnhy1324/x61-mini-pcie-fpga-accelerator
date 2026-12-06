@@ -100,50 +100,11 @@
     "additional_provisional_allowance_mV": 1.0
   },
   "sha256": {
-    "net.xml": "2087da58b750c995dfca1b9b346d3bd83e0e63409d9f70fb42d2dca79eb665af",
-    "erc.json": "f5ab5742d6a654a2c80c3c80d7b40fe3caaedf8aadf038c140900fc3f8c8e4c3",
-    "placement-drc.json": "6ef05aac0d12943b5812c08084a75628e99b64da93daa93988e4275220b53d16",
-    "x61_accel.kicad_pcb": "b0161c4afb1271aa0e8d8ba512e3c5e5a84a41a0f7645d2951936fb9ad621464",
+    "net.xml": "cddbdbfd97b2f5392f5e9a2ecdb99edba1ad66b0eea179c4324b913f3d1e66ab",
+    "erc.json": "2625c69a8707ea982f382c7bd30097670e249a218b48ef11d4edfc3ca07c7e0a",
+    "placement-drc.json": "f996c87b4bb39d41bb43b46cb01ad7fd2b855373651f81742046afe5ae8084cc",
+    "x61_accel.kicad_pcb": "c57d0927f68042a424841b5576abddfa16a417dcb8aab99d7ab455d8feeaec26",
     "card-monitor-ground.json": "089b1a334dbfa58f31c2b50cd9b091fcb12395ec15b4297df93cce01bb52cb7e"
-  },
-  "cam": {
-    "gerber_file_count": 15,
-    "pth_npth_count": 2,
-    "x2_copper_layers": [
-      "F.Cu",
-      "In1.Cu",
-      "In2.Cu",
-      "In3.Cu",
-      "In4.Cu",
-      "In5.Cu",
-      "In6.Cu",
-      "B.Cu"
-    ],
-    "matched_drill_and_slot_count": 649,
-    "matched_slots": 4,
-    "outline_matches_cad": true,
-    "front_u1_copper_and_mask": 381,
-    "back_u43_copper_and_mask": 17,
-    "sha256": {
-      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "9c20b09e000269b65256aac60671610a5dad39c0eeb0a98c03a55d3a9cda5d1f",
-      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "f038f81b04de8da6320bd79e785467f85c5cf01da910b5c996ae230cbe802f6a",
-      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "86921e70a37f6073d39797e25d76f7ea8494df266c597cda5c90fbf3fb487734",
-      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "d104f444459b3e8e3ceb5e71e829e311276592b874f562a300782fc64e8537a9",
-      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "986b1f4c9faae7a69541bbd9858685f5c098d89a8b55e4d0f29afe87d00ee34c",
-      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "df1933b0319c9523bf1c3531faf2f8c41de1974be4983315da2bf1d722930661",
-      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "b1ae605eff7bdd6f1a6b036040e29f803d4019cc39ab9cb5b64add0ef50b428d",
-      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "2cf73f00c7f29a8c03a2c9e66136c12dcd7766ea88bb7774fb313c26fecb230a",
-      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "a1115893f8592a8e48ef6abb611fe21eed0cff30376d190a621cbb7f33261da3",
-      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "dd277c6b8042f85266aa73e743114466f824fc2935470013ccef0f2189b710dc",
-      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "4d10324db09d00fece58131d02556e3a217d0bb45ede9f4148faa7a7700f9e01",
-      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "7ef82ef1a1dfeaa91bdd922dd9fa2c8761140df974e2ccd493d5459a33cf21ed",
-      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "b17b8b900a6595a1ff951e74d5e7d8a794716d98927e4b45fdf0a52a45bffa71",
-      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "b051f4359af982b352e175c5244ce5160a21c3e0ad859652fb8c5bc4d378f2a0",
-      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "aa5d2644af9e783638f9b27b24241c5c55834891240755b225cd2d409a87e9a2",
-      "REVIEW_ONLY_x61_accel-job.gbrjob": "38b9b795350f81733934465ab08efd435d171f0360bd7330dab13c7641da0597",
-      "REVIEW_ONLY_x61_accel-NPTH.drl": "4d82abeae8d98079dc138feb5cb1b822e936713ab41f2f1791cdb94e52ca2c77",
-      "REVIEW_ONLY_x61_accel-PTH.drl": "b57c6f6f4b8e4428fdee50a6e3f661a207fa6172e57aa40f242e900337376235"
-    }
   },
   "reference_geometry": {
     "board_sha256": "d1c824e8f378911d79b1ba4d11f88df7ce1f2d93e62ccd0bd8871cbc82ecb69a",
@@ -598,7 +559,7 @@
         "detail": "Inspect actual GND copper void at the recorded coordinates; no pass/fail frequency-domain conclusion. A nonadjacent projection does not establish an adjacent reference."
       }
     ],
-    "reverified_current_board_sha256": "b0161c4afb1271aa0e8d8ba512e3c5e5a84a41a0f7645d2951936fb9ad621464"
+    "reverified_current_board_sha256": "c57d0927f68042a424841b5576abddfa16a417dcb8aab99d7ab455d8feeaec26"
   },
   "in3_input_feed": {
     "previous_board_sha256": "d1c824e8f378911d79b1ba4d11f88df7ce1f2d93e62ccd0bd8871cbc82ecb69a",
@@ -1596,30 +1557,6 @@
     "pdf_sha256": "16be26e91b0d9d863267b6484ded531017ca6956c983c839bfea22182e8786d7",
     "net_memberships_verified": 419
   },
-  "assembly": {
-    "bom_rows": 301,
-    "cpl_rows": 271,
-    "monitor_refs_crosschecked": [
-      "C140",
-      "C143",
-      "C144",
-      "C146",
-      "C147",
-      "C149",
-      "C166",
-      "R102",
-      "R103",
-      "R104",
-      "R105",
-      "R108",
-      "R109",
-      "R110",
-      "R111",
-      "R164",
-      "U43"
-    ],
-    "assembly_step_sha256": "e77dda9ff0a4053cea50a2b2833f8ecde832e657b1dfa550b0a9f8078c0a2ac0"
-  },
   "dc_copper_budget": {
     "pcb_sha256": "b0161c4afb1271aa0e8d8ba512e3c5e5a84a41a0f7645d2951936fb9ad621464",
     "inputs_sha256": {
@@ -1937,7 +1874,8 @@
       "Static layout extraction for slot mode. Copper, contact and reference corners are independently bounded.",
       "Recovery reuses the earlier low-capacitance step at the Kelvin tap. New divider loading and routing retain a provisional 0.5 mV allowance.",
       "No package, connector, high-frequency return or comparator pulse-response model. The comparison divider cases use the current R111 pads and do not establish sourcing."
-    ]
+    ],
+    "validated_transfer_sensitivity_on_candidate_board_sha256": "c57d0927f68042a424841b5576abddfa16a417dcb8aab99d7ab455d8feeaec26"
   },
   "input_feed_width": {
     "protected-vin": {
@@ -2868,6 +2806,82 @@
         "NPTH.drl": 2,
         "Edge_Cuts.gbr": 20
       }
+    }
+  },
+  "latest_review_recheck": {
+    "path": "docs/data/a3-direct-review-recheck.json",
+    "sha256": "d510451189df8dfc325c9dfe53d36846c89551f5990d027bfae0a9e2d4373525",
+    "board_sha256": "c57d0927f68042a424841b5576abddfa16a417dcb8aab99d7ab455d8feeaec26"
+  },
+  "assembly": {
+    "bom_rows": 301,
+    "cpl_rows": 271,
+    "monitor_refs_crosschecked": [
+      "C140",
+      "C143",
+      "C144",
+      "C146",
+      "C147",
+      "C149",
+      "C166",
+      "R102",
+      "R103",
+      "R104",
+      "R105",
+      "R108",
+      "R109",
+      "R110",
+      "R111",
+      "R164",
+      "U43"
+    ],
+    "assembly_step_sha256": "3dccedf1580d117c2f859512b6130333499e8e34b75940f76528a7a200da6f5c",
+    "checked_against_all_cpl_rows": true,
+    "bom_mpn_fields_filled": {
+      "C6": "GRM1555C1H122JA01D",
+      "C10": "GRM1555C1H122JA01D",
+      "R13": "RC0402FR-0730K1L",
+      "U1": "LFE5UM-25F-8BG381C",
+      "U2": "TPS2553DBVR"
+    }
+  },
+  "cam": {
+    "gerber_file_count": 15,
+    "pth_npth_count": 2,
+    "x2_copper_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "In5.Cu",
+      "In6.Cu",
+      "B.Cu"
+    ],
+    "matched_drill_and_slot_count": 649,
+    "matched_slots": 4,
+    "outline_matches_cad": true,
+    "front_u1_copper_and_mask": 381,
+    "back_u43_copper_and_mask": 17,
+    "sha256": {
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr": "ecb27d155a6a82ae81ad92b989c8b9733c842ccaa644d52419709f59eec4d0d2",
+      "REVIEW_ONLY_x61_accel-B_Mask.gbr": "db01b63735f415a8457ae638d9990167a697ccd9e92b67a4b571feb51ca59a36",
+      "REVIEW_ONLY_x61_accel-B_Paste.gbr": "c016040ffe90136a5b7027009844e11c379c5593a2cf35523ba316757bc8ceeb",
+      "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "7a55f88f03d47c72b64ff45b65f47d01d73d4f7efc64f8a377223240e2dd628e",
+      "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "7efa5d238131e7f65af03205b02f620cd2ffaee35c33ae9db5062001f471767a",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr": "e4080f481d75184962e3cbb3f7c64b28a8e262b80299d2061f16ba082711b3dd",
+      "REVIEW_ONLY_x61_accel-F_Mask.gbr": "878be8c54a8b280de9e25feb2f04aa4cba5954e4c71c0bdc669f35b695a852cc",
+      "REVIEW_ONLY_x61_accel-F_Paste.gbr": "e0910472b03e6b64bc4706a9c3a95681ebc59dc4e33cbcc8fb86812c4b154835",
+      "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "a5d3e4dc22f3576676c70defb9aa37011011465c4968aeac16d81b72d2cf38f2",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "8b3f594cba1af3d728abb35ec38adf5eb56162de8a2755d4dca0151edd558be3",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "f9d11ab72656a092ea9ab7a76068f21ddfd835ebaae5494647deca59bce713b3",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "bc2e0a69160c2b50f3736005133c130ba0d487f672671b91e715ab404eb00ea4",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "1b6f722a5a26a4038da7828bfaf4d885064ad2f89f7ce6a60ff72d1dfbcce5ad",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "411b1414d446239191023307267a823daaadf121001ecd68f9211879a7705750",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "cf09b843a9637e42201b19b6ed04d97332b57365c73d2f56ccb5f63de4d44f37",
+      "REVIEW_ONLY_x61_accel-job.gbrjob": "82fb068d8fdcea6b1a81268c54dfea083f352a54c312b887502259c3f7ef201f",
+      "REVIEW_ONLY_x61_accel-NPTH.drl": "79ebb2ab7db0ac769c3d929dcc667574c6fdb4656c0d4c65a39e6f4cc579741b",
+      "REVIEW_ONLY_x61_accel-PTH.drl": "c9475edb11cf47845f7174361c52fb0174acdc134ffb8b1ff3918aa55aca3155"
     }
   }
 }

@@ -1,6 +1,44 @@
 # A3 하드웨어·PCB 검토 결과
 
-제작 전 검토 중인 [A3 독립 감시 후속판](card-direct-monitor.md)은 8층이며 감시선 미연결 4건이 남아 있다. 아래 P0–P2 표는 출발점인 A3 기준판을 다룬다. 기준판은 **8층, 트랙 5,789개, 비아 647개**이며 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [BOM·CPL 패키지](../review/a3-assembly-review.zip) · [조립 STEP](../review/3d/card-assembly.step)
+최신 8층 A3는 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 전압 감시선 미연결 4건**이다. 미연결은 U43.16 CORE 1.1 V, U43.15 SERDES 1.1 V, U20.9 보호 입력, U20.8 SERDES AUX 2.5 V다. 제작 출도는 보류 중이다. [최신 KiCad·Gerber·Drill·BOM·CPL·STEP](../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip) · [확대 시각 검토](../review/environment.html#a3-direct-monitor) · [같은 PCB의 핀·좌표·검사 해시](data/a3-direct-review-recheck.json)
+
+## 최신 A3 항목별 판정
+
+| 요청 | 수정·판정 | 검증 |
+|---|---|---|
+| P0-1 JTAG | Sheet 3의 J2와 U1 분리를 유지한다. 4개 선은 U16을 거치며 FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [JTAG·USB 벡터 PDF](../review/a3-direct-monitor/A3-JTAG-USB-sheets.pdf) |
+| P0-2 USB D− | R45 옆의 VBUS 중복 라벨은 제거돼 있다. C90에 VBUS 전원 선언이 연결된다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
+| P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | U30의 OUT1과 `USB_PWREN_N` 입력을 확인했다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) |
+| P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 647개, 홀·슬롯 649개를 대조했다. 좌표 정밀도는 mm 기준 소수점 이하 6자리다. [공통 좌표 오버레이](../review/a3-direct-monitor/registered-cam.png) |
+| P0-5 내층 | In3 `SLOT_3V3`의 0.80–1.00 mm 구간을 일정 폭 1.00 mm로 옮겨 다시 그렸다. In5 `CORE_1V1`의 0.415 mm 접합부는 1.00→1.10 mm다. | 키 홈 이격 0.503→0.562 mm. CORE의 FT_TDI까지 0.147 mm. KiCad 이격·최소폭·슬리버 위반 0건이며 Gerber/Drill 17개 중 두 동박층에서만 형상이 바뀌었다. [동박 확대](../review/a3-direct-monitor/slot-core-width.png) |
+| P1-6 U42 | 60°C 차단 / 50°C 복귀를 유지했다. 85°C 설정의 센서 오차 상한 87°C가 상업용 U1의 85°C 접합 한계를 넘는다. | 센서–FPGA 접합 온도차, 장착 상태에서의 정상 부하 온도와 차단 지연을 계측해야 한다. [온도 검토](thermal-environment-design.md) |
+| P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 KiCad 주문품번 필드와 재생성 BOM에 입력했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. 20 kΩ/16.9 kΩ는 계산상 명목 1.283/1.512 A이며 X61 슬롯 공급 용량과 돌입 계측 전까지 30.1 kΩ를 사용한다. [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
+| P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |
+| P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF와 USB 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://pdf.voron.ua/files/pdf/ms-prod/ftdi/DS_FT232H-11324.pdf#page=52) |
+| P1-10 기구·실크 | Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 명목 돌출 0.385 mm. 최신 BOM/CPL에 D1/D2(PG)/D3/D5/U30이 있고 R1/R2는 DNP다. [상면 3D](../review/a3-direct-monitor/assembly-top.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png) |
+| P2 Sheet 4·7–8 | 381개 볼의 Lattice 핀 기능과 KiCad 넷을 대조했다. 미사용 IO 뱅크도 1.8 V에 연결했다. NC 26개 및 RESERVED W10/W11은 NC로 표시한다. | [Sheet 4·7–8·14–15 확대 벡터 PDF](../review/a3-direct-monitor/A3-direct-monitor-sheets.pdf)와 ZIP의 240 dpi PNG·볼별 검사. |
+| P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 8개 Kelvin 픽업을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 외부 지연 모델 소계 90.788 ms. U43의 470 pF 지연을 선형 환산한 추정치가 포함된다. 실제 전원 상승, `PROGRAM_N`, `INIT_N`, `DONE`, REFCLK, `PERST_N`과 링크 진입 시간 계측이 필요하다. [저전압 문턱·시퀀스](card-direct-monitor.md#회로와-문턱) |
+
+### 최신 Sheet 14–15의 저전압 설정과 PCB 연결
+
+명목 문턱은 `Vref × (1 + R상단/R하단)`이다. NT1–8의 레일 쪽은 부하에, 감시 쪽은 해당 분압기 상단에 연결한다.
+
+| Kelvin | 레일 | 비교기 입력 | R상단 / R하단 | 명목 문턱 | PCB |
+|---|---|---|---|---:|---|
+| NT1 | IO 1.8 V | U20.10 | 33.6 kΩ / 10 kΩ | 1.744 V | 연결 |
+| NT2 | CORE 1.1 V | U43.16 | 1.13 kΩ / 1 kΩ | 1.065 V | 감시기까지 미연결 |
+| NT3 | SERDES 1.1 V | U43.15 | 2.40 kΩ / 2.15 kΩ | 1.058 V | 감시기까지 미연결 |
+| NT4 | AUX 2.5 V | U20.7 | 10 kΩ / 1.98 kΩ | 2.420 V | 연결 |
+| NT5 | RX 1.1 V | U43.14 | 1 kΩ + 118 Ω / 1 kΩ | 1.059 V | 연결 |
+| NT6 | TX 1.1 V | U43.13 | 2.40 kΩ / 2.15 kΩ | 1.058 V | 연결 |
+| NT7 | SERDES AUX 2.5 V | U20.8 | 10 kΩ / 1.98 kΩ | 2.420 V | 감시기까지 미연결 |
+| NT8 | 보호 입력 | U20.9 | 57.6 kΩ / 10 kΩ | 2.704 V | 감시기까지 미연결 |
+
+위 설정에는 PCB 접지 편차, 비교기·저항 공차 및 과도 전압 예산을 별도로 적용한다. Mini Card의 전원 유효→PERST# **1 ms**와 REFCLK 안정→PERST# **100 µs** 요구는 데스크톱 CEM의 전원 유효→PERST# **100 ms**와 별개다. 외부 지연 모델만 90.788 ms이므로 실제 X61과 벤치의 FPGA 구성·링크 타이밍을 통과했다고 판정할 수 없다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [지연 모델과 수신단 기준](power-startup-timing.md)
+
+## 8층 기준판과 수정 이력
+
+아래 기록의 기준판은 트랙 5,789개, 비아 647개이며 해당 판본의 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [기준판 Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [기준판 BOM·CPL](../review/a3-assembly-review.zip)
 
 | 요청 | 현행 판정과 증빙 |
 |---|---|

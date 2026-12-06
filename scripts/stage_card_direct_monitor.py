@@ -256,6 +256,13 @@ def edit_sheets(output):
                         'U20 CT2 uses C147 + C166 (12.4 nF nominal). U8 CT uses C152 (130 pF).')
     path.write_text(source, encoding='utf-8', newline='\n')
 
+    path = output / 'usb_bridge.kicad_sch'
+    source = path.read_text(encoding='utf-8')
+    bypass_note = note('VPHY and VPLL: fit 100 nF after each bead. Check both rails during USB HS enumeration.',
+                       20, 32, 'ft232h-filter-bringup')
+    path.write_text(substitute(source, '(embedded_fonts no))', '\n' + bypass_note + '\n(embedded_fonts no))'),
+                    encoding='utf-8', newline='\n')
+
 
 def add_library(output, footprints):
     path = output / 'x61_hw.kicad_sym'
@@ -395,6 +402,30 @@ def regularize_input_via_branches(board):
     assert not obsolete
     draw(board, net, pcb.In3_Cu, .45, west[0], (106.624, 94.626), via)
     draw(board, net, pcb.In3_Cu, .45, via, (107.301786, 94.751786), east[-1])
+
+
+def regularize_slot_and_core_feeds(board):
+    # Move the In3 corner away from the card key before removing its 0.80 mm neck.
+    slot = 'SLOT_3V3'
+    original = ((109.254167, 117.6), (109.5, 117.6), (109.5, 117.366667),
+                (109.5, 116.9), (109.5, 116.666667), (109.5, 116.2), (109.5, 115.966667))
+    old_slot = {frozenset((start, end)) for start, end in zip(original, original[1:])}
+    core_joint = frozenset(((118.203333, 85.456667), (117.91, 85.75)))
+    core_updated = False
+    for track in list(board.GetTracks()):
+        if track.Type() != pcb.PCB_TRACE_T:
+            continue
+        endpoints = frozenset((coords(track.GetStart()), coords(track.GetEnd())))
+        if track.GetLayer() == pcb.In3_Cu and track.GetNetname() == slot and endpoints in old_slot:
+            board.Delete(track)
+            old_slot.remove(endpoints)
+        elif track.GetLayer() == pcb.In5_Cu and track.GetNetname() == 'CORE_1V1' and endpoints == core_joint:
+            assert track.GetWidth() == pcb.FromMM(1.0) and not core_updated
+            track.SetWidth(pcb.FromMM(1.1))
+            core_updated = True
+    assert not old_slot and core_updated
+    draw(board, slot, pcb.In3_Cu, 1.0, original[0], (109.34, 117.6), (109.34, 116.36), original[-2])
+    draw(board, slot, pcb.In3_Cu, .8, original[-2], original[-1])
 
 
 def connect_local(board):
@@ -601,6 +632,7 @@ def stage_layout(output, footprints, netlist):
     reroute_input_kelvin_pickup(board)
     widen_input_feed(board)
     regularize_input_via_branches(board)
+    regularize_slot_and_core_feeds(board)
     assert board.GetCopperLayerCount() == 8
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
@@ -628,8 +660,18 @@ def main():
                     shutil.copyfileobj(reader, writer)
     edit_sheets(output)
     add_library(output, args.footprints)
-    update_schematic(output/'power.kicad_sch', {'R9': {'Value': '8.66k 0.05% 10ppm', 'MPN': 'ERA-2VRW8661X',
-                                                      'Manufacturer': 'Panasonic'}})
+    update_schematic(output/'power.kicad_sch', {
+        'R9': {'Value': '8.66k 0.05% 10ppm', 'MPN': 'ERA-2VRW8661X', 'Manufacturer': 'Panasonic'},
+        'U2': {'Manufacturer': 'Texas Instruments', 'MPN': 'TPS2553DBVR',
+               'Datasheet': 'https://www.ti.com/lit/ds/symlink/tps2553.pdf'},
+        'R13': {'Manufacturer': 'YAGEO', 'MPN': 'RC0402FR-0730K1L'},
+        'C6': {'Manufacturer': 'Murata', 'MPN': 'GRM1555C1H122JA01D'},
+        'C10': {'Manufacturer': 'Murata', 'MPN': 'GRM1555C1H122JA01D'},
+        'C15': {'Manufacturer': 'Murata', 'MPN': 'GRM1555C1H332GE01D'},
+    })
+    update_schematic(output/'x61_accel.kicad_sch', {
+        'U1': {'Manufacturer': 'Lattice Semiconductor', 'MPN': 'LFE5UM-25F-8BG381C'},
+    })
 
 
 if __name__ == '__main__':
