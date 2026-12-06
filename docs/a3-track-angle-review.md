@@ -1,10 +1,20 @@
 # A3 배선 각도 검토
 
-## 내층 장거리 배선과 USB 전원 허가 분기
+## SERDES 전원 선폭과 CFG1 이격
+
+In4 `SERDES_1V1`의 0.30–1.20 mm 가변 폭 트랙 15개를 일정 폭 **0.40 mm**인 수평·45° 트랙 4개로 바꿨다. 총 중심선 길이는 6.589 mm로 같다. 인접 `CFG1`을 함께 옮겨 두 배선 사이의 최소 동박 간격을 **0.12625 → 0.25043 mm**로 늘렸다. 이 간선에서 가장 가까운 다른 비아 동박까지는 0.14023 mm다. 0.60 mm 균일 폭 후보는 주변 비아 이격을 위반했다. [수정 전후 확대](../review/a3-direct-monitor/a3-copper-shape-comparison.png) · [좌표·길이·이격](data/a3-copper-shape-review.json)
+
+선폭을 균일하게 바꾸면서 `FB3.2` 기준 `U1.U6`까지의 양전원 동박 저항은 **13.459 → 13.994 mΩ**로 증가했다. 64개 수동 과도 모형에서 SERDES 1.1 V의 최소 감시 여유는 **+3.987 mV**, 네 레일 중 최저는 TX **+0.594 mV**다. 입력 전원 복귀 여유는 표시 자릿수에서 같다. [갱신된 과도 모형](data/a3-routed-pdn-transient.json)
+
+F.Cu `PG_CORE`는 겹친 패드 진입 선분을 없애고 0.125 mm의 수평·45°로 정리했다. B.Cu `LED_DONE_K`와 In4 `USB_VBUS_5V`의 짧은 사선도 정리했다. In5 `USB_CC_HIGH_N`은 일부 꼭짓점을 정리했으며, `USB_EECS`와 가장 가까운 곳은 여전히 0.12604 mm다. 비정형 직선은 1,264 → 1,260개이며 모두 3 mm 미만이다.
+
+KiCad ERC·DRC·미연결·회로도 대조는 모두 0건이다. 독립 Gerber/Excellon 재확인에서 F.Cu, B.Cu, In4.Cu, In5.Cu의 동박 변경을 확인했다. 고속 기준면 24개와 홀·슬롯 657개를 대조했다. [KiCad·CAM·STEP과 검증 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 내층 장거리 배선과 USB 전원 허가 분기
 
 남은 **3 mm 이상 비정형 직선 선분 9개**를 포함해 내층 8개 경로를 다시 그렸다. In2의 `USB_TDI_1V8_SRC`와 `USB_JTAG_OE_N`은 비아 사이에서 같은 방향으로 꺾이도록 두 경로를 함께 조정했다. In4 `USB_PWREN_N`의 삼각형 중복 경로를 없애 비아로 연결되는 분기 하나로 정리했다. 이 구간의 트랙 중심선 길이 합은 5.944 → 4.425 mm다. In3의 `USB_JTAG_SELECT`, `USB_FT3V3`, In4의 `CFG1`, `SELECTED_3V3`, In5의 `FT_TMS`도 포함한다. 각 수정 구간의 기존 선폭과 비아 위치를 유지했다. [내층 배선 전후](../review/a3-direct-monitor/a3-inner-layer-route-comparison.png) · [좌표·길이·최소 이격](data/a3-inner-layer-route-review.json)
 
-| 비정형 직선 선분 | 직전 | 현재 |
+| 비정형 직선 선분 | 정리 전 | 정리 후 |
 |---|---:|---:|
 | 3 mm 이상 | 9 | 0 |
 | 전체 | 1,276 | 1,264 |

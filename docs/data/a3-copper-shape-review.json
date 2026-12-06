@@ -1,0 +1,1015 @@
+{
+  "before_sha256": "9e385a36bb5ec0c17cabb2e437a3982014788a8c9d35a09a36f29683253a0ec2",
+  "after_sha256": "118c85d2ac26a8c146a66551eda1dd968fa1998361819dce60db7bf63c775873",
+  "track_counts": [
+    {
+      "tracks": 6033,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    },
+    {
+      "tracks": 6025,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    }
+  ],
+  "coordinate_deviation_filter_mm": 0.002,
+  "off_angle_straights_before_after": [
+    1264,
+    1260
+  ],
+  "off_angle_ge_5_mm": [
+    0,
+    0
+  ],
+  "off_angle_ge_3_mm": [
+    0,
+    0
+  ],
+  "edited_routes": [
+    {
+      "net": "CFG1",
+      "layer": "In4.Cu",
+      "width_mm": 0.1,
+      "previous_widths_mm": [
+        0.1
+      ],
+      "old": [
+        "e08f7ab0",
+        "4831de10",
+        "5b85636b",
+        "b7ea16eb"
+      ],
+      "new": [
+        "4d4643b5-2a85-4452-a29a-bc7f150d441a",
+        "7f963da1-d1a9-407e-825a-04232e1b0c50",
+        "4fb0746f-3293-4874-96f5-4934541265be",
+        "a5f7eca4-e2fe-471e-97f4-c157049a4450"
+      ],
+      "vertices_mm": [
+        [
+          110.9,
+          104.15
+        ],
+        [
+          110.9,
+          104.64
+        ],
+        [
+          112.88,
+          106.62
+        ],
+        [
+          113.32,
+          106.62
+        ],
+        [
+          113.95,
+          107.25
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.15049990020096532,
+          "IO_1V8",
+          "refilled zone"
+        ],
+        [
+          0.32376166934406997,
+          "GND",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        4.591808075912434,
+        4.621097397793778
+      ]
+    },
+    {
+      "net": "SERDES_1V1",
+      "layer": "In4.Cu",
+      "width_mm": 0.4,
+      "previous_widths_mm": [
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.8,
+        1.0,
+        1.2
+      ],
+      "old": [
+        "520fe7d7",
+        "a715ef50",
+        "a4be8989",
+        "07557043",
+        "2f2f7351",
+        "fc501668",
+        "d8dd78eb",
+        "abca89e6",
+        "4fe25306",
+        "5ef8ceb3",
+        "f839dcc1",
+        "5cfba8d4",
+        "dce115ea",
+        "40f9dbb8",
+        "49a28478"
+      ],
+      "new": [
+        "76f326d9-da64-42ab-99f5-6042cae1447a",
+        "79b1612f-e458-4f22-a358-30fd3ef47a82",
+        "49dd0f0c-0946-4cf4-b02e-0a655f5ad3e0",
+        "ace2bc3a-74e1-4e2e-bbc6-fba92464e8cf"
+      ],
+      "vertices_mm": [
+        [
+          111.4,
+          104.4
+        ],
+        [
+          112.164,
+          104.4
+        ],
+        [
+          114.3166,
+          106.5526
+        ],
+        [
+          114.8292,
+          106.5526
+        ],
+        [
+          116.433,
+          104.9488
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.1402300846221426,
+          "GND",
+          "PCB_VIA"
+        ],
+        [
+          0.24023008462214748,
+          "GND",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        6.588951825702674,
+        6.588951825698294
+      ]
+    },
+    {
+      "net": "PG_CORE",
+      "layer": "F.Cu",
+      "width_mm": 0.125,
+      "previous_widths_mm": [
+        0.1,
+        0.125
+      ],
+      "old": [
+        "377ea9ef",
+        "8939f65e",
+        "b0489f94"
+      ],
+      "new": [
+        "7dfac8ce-c929-4769-8647-71bace14c11f",
+        "576e849c-748b-4e59-9960-4664e0fa2c75",
+        "94d12009-306a-4ecc-8f7f-f8992c36080e"
+      ],
+      "vertices_mm": [
+        [
+          110.55,
+          79.98
+        ],
+        [
+          110.9,
+          79.98
+        ],
+        [
+          111.92,
+          81.0
+        ],
+        [
+          113.35,
+          81.0
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.18297751797199785,
+          "GND",
+          "PCB_VIA"
+        ],
+        [
+          0.2829775179720027,
+          "GND",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        3.683553390593274,
+        3.222497833620557
+      ]
+    },
+    {
+      "net": "/debug/LED_DONE_K",
+      "layer": "B.Cu",
+      "width_mm": 0.1,
+      "previous_widths_mm": [
+        0.1
+      ],
+      "old": [
+        "767d319d"
+      ],
+      "new": [
+        "d507d89b-2864-4d4e-9410-34b7434d5587",
+        "ec930b35-2217-4bd8-bb5b-f8efdc5b592c",
+        "3477633a-fdfb-40c1-9fa1-c14a914faf8a"
+      ],
+      "vertices_mm": [
+        [
+          100.75,
+          86.45
+        ],
+        [
+          101.16,
+          86.45
+        ],
+        [
+          102.81,
+          88.1
+        ],
+        [
+          103.2,
+          88.1
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.22445639343515594,
+          "RAW_2V5",
+          "PAD"
+        ],
+        [
+          0.32500000000000284,
+          "RAW_2V5",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        2.953811097548386,
+        3.133452377915607
+      ]
+    },
+    {
+      "net": "USB_VBUS_5V",
+      "layer": "In4.Cu",
+      "width_mm": 0.3,
+      "previous_widths_mm": [
+        0.3
+      ],
+      "old": [
+        "71c099de",
+        "51f79dab"
+      ],
+      "new": [
+        "a587e743-ce69-438e-ac4c-1d2bffd2b03b",
+        "7f818c1d-349f-4274-aed4-6e854d6d222e",
+        "d46a715b-af82-4ebf-9c3a-6cbe59285e87"
+      ],
+      "vertices_mm": [
+        [
+          109.8588,
+          87.9098
+        ],
+        [
+          112.1,
+          85.6686
+        ],
+        [
+          112.1,
+          84.7
+        ],
+        [
+          112.2,
+          84.6
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.15049990020095552,
+          "IO_1V8",
+          "refilled zone"
+        ],
+        [
+          0.4172259830209666,
+          "USB_EEDATA",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        4.102696266911869,
+        4.27955679222789
+      ]
+    },
+    {
+      "net": "USB_CC_HIGH_N",
+      "layer": "In5.Cu",
+      "width_mm": 0.1,
+      "previous_widths_mm": [
+        0.1
+      ],
+      "old": [
+        "2663235f",
+        "a12c91a6",
+        "fe3400c8",
+        "85f1a8f2",
+        "ceeb0bba",
+        "9f1b3e23",
+        "6bd94599"
+      ],
+      "new": [
+        "23b19dca-700f-4116-a54d-fc51ff0a27dc",
+        "0b1f296d-f776-426c-93e6-d915b95ffd61",
+        "32393631-7b61-4382-850f-879deabd86fe",
+        "ba8e3c45-ed3f-4b66-bec3-e1ef3b32baea",
+        "1fe73348-0853-4afd-a07a-b89d3547827d",
+        "4fde070c-14fb-40b8-ae4c-10be1266945d",
+        "8eb7c8ea-0487-45d9-b76f-1976705d11cd"
+      ],
+      "vertices_mm": [
+        [
+          117.78,
+          80.17
+        ],
+        [
+          118.12,
+          80.17
+        ],
+        [
+          118.89,
+          79.4
+        ],
+        [
+          119.12,
+          79.4
+        ],
+        [
+          119.57,
+          78.95
+        ],
+        [
+          119.67,
+          78.95
+        ],
+        [
+          120.67,
+          77.95
+        ],
+        [
+          120.75,
+          77.95
+        ]
+      ],
+      "branches_mm": [],
+      "foreign_copper_and_drill_gap_mm": [
+        [
+          0.126039903459232,
+          "USB_EECS",
+          "PCB_TRACK"
+        ],
+        [
+          0.2495151037659089,
+          "GND",
+          "PCB_VIA"
+        ]
+      ],
+      "before_after_centerline_mm": [
+        3.889554108468271,
+        3.889554108468271
+      ]
+    }
+  ],
+  "remaining_count_by_layer": {
+    "B.Cu": 407,
+    "F.Cu": 291,
+    "In2.Cu": 127,
+    "In3.Cu": 169,
+    "In4.Cu": 87,
+    "In5.Cu": 171,
+    "In6.Cu": 8
+  },
+  "remaining_longest": [
+    {
+      "id": "9b60c433-ce3f-44c1-ab88-1516fa6896e6",
+      "net": "CORE_EN",
+      "layer": "In6.Cu",
+      "start_mm": [
+        117.72,
+        111.0
+      ],
+      "end_mm": [
+        120.48,
+        110.2
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.8736040089058896,
+      "angle_in_first_quadrant_deg": 16.16449915225692,
+      "coordinate_deviation_mm": 0.8
+    },
+    {
+      "id": "e407b166-2a59-4af1-a3d0-1461b3555826",
+      "net": "INPUT_OK",
+      "layer": "In5.Cu",
+      "start_mm": [
+        104.65,
+        88.85
+      ],
+      "end_mm": [
+        104.075,
+        91.65
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.858430513411162,
+      "angle_in_first_quadrant_deg": 78.3952376436212,
+      "coordinate_deviation_mm": 0.575
+    },
+    {
+      "id": "4602f3bb-d9d4-4c94-b535-915570b0b81f",
+      "net": "USB_VBUS_5V",
+      "layer": "F.Cu",
+      "start_mm": [
+        118.55,
+        78.35
+      ],
+      "end_mm": [
+        121.4,
+        78.15
+      ],
+      "width_mm": 0.5,
+      "length_mm": 2.8570089254323303,
+      "angle_in_first_quadrant_deg": 4.014175695411026,
+      "coordinate_deviation_mm": 0.2
+    },
+    {
+      "id": "03669d76-0e12-4dbe-88c7-c1a31ba4a20c",
+      "net": "USB_AUX3V3",
+      "layer": "In3.Cu",
+      "start_mm": [
+        125.5,
+        82.125
+      ],
+      "end_mm": [
+        127.65,
+        84.0
+      ],
+      "width_mm": 0.18,
+      "length_mm": 2.8527399110329004,
+      "angle_in_first_quadrant_deg": 41.09145570554055,
+      "coordinate_deviation_mm": 0.275
+    },
+    {
+      "id": "dd570c64-ca77-4236-8ba8-5ff6758de1e0",
+      "net": "CORE_1V1",
+      "layer": "F.Cu",
+      "start_mm": [
+        116.2,
+        98.0
+      ],
+      "end_mm": [
+        113.4,
+        97.6
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.82842712474619,
+      "angle_in_first_quadrant_deg": 8.13010235415598,
+      "coordinate_deviation_mm": 0.4
+    },
+    {
+      "id": "2c89aaf0-cb75-4241-9942-16b6da99e2e6",
+      "net": "/configuration/SPI_IO1",
+      "layer": "B.Cu",
+      "start_mm": [
+        113.4,
+        114.85
+      ],
+      "end_mm": [
+        116.2,
+        114.75
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.80178514522438,
+      "angle_in_first_quadrant_deg": 2.0454084888872277,
+      "coordinate_deviation_mm": 0.1
+    },
+    {
+      "id": "618d5d91-56ba-4b00-8cfc-718534eed8fb",
+      "net": "FT_TCK",
+      "layer": "B.Cu",
+      "start_mm": [
+        118.875,
+        83.8
+      ],
+      "end_mm": [
+        120.625,
+        81.625
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.791616914979561,
+      "angle_in_first_quadrant_deg": 51.17992424918311,
+      "coordinate_deviation_mm": 0.425
+    },
+    {
+      "id": "204c9ea4-6a2b-4dcf-8fa5-6b9d2b9aec8a",
+      "net": "USB_AUX3V3",
+      "layer": "In3.Cu",
+      "start_mm": [
+        125.9,
+        81.35
+      ],
+      "end_mm": [
+        128.05,
+        79.64
+      ],
+      "width_mm": 0.18,
+      "length_mm": 2.7471075697904515,
+      "angle_in_first_quadrant_deg": 38.496944055118306,
+      "coordinate_deviation_mm": 0.44
+    },
+    {
+      "id": "624d3489-6d5c-434f-82c9-a89ae6db68a3",
+      "net": "USB_CC_OUT2",
+      "layer": "In2.Cu",
+      "start_mm": [
+        110.7,
+        77.275
+      ],
+      "end_mm": [
+        110.95,
+        80.0
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.7364438601951986,
+      "angle_in_first_quadrant_deg": 84.75818005302044,
+      "coordinate_deviation_mm": 0.25
+    },
+    {
+      "id": "5b4af83b-ebb7-4748-84a6-a29b9816c0cb",
+      "net": "INPUT_OK",
+      "layer": "In4.Cu",
+      "start_mm": [
+        111.0,
+        97.15
+      ],
+      "end_mm": [
+        113.4,
+        98.4
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.7060118255469616,
+      "angle_in_first_quadrant_deg": 27.512002623851455,
+      "coordinate_deviation_mm": 1.15
+    },
+    {
+      "id": "1bb070b5-a681-41be-b2ff-3e9606bf28c9",
+      "net": "VIN_PROTECTED",
+      "layer": "In3.Cu",
+      "start_mm": [
+        114.499999,
+        98.533332
+      ],
+      "end_mm": [
+        114.65,
+        95.85
+      ],
+      "width_mm": 0.8,
+      "length_mm": 2.687521334282762,
+      "angle_in_first_quadrant_deg": 86.80043741794786,
+      "coordinate_deviation_mm": 0.150001
+    },
+    {
+      "id": "94fdb228-c841-432a-a1cc-78dfb6d796f0",
+      "net": "J2_TDO",
+      "layer": "In2.Cu",
+      "start_mm": [
+        122.0,
+        115.45
+      ],
+      "end_mm": [
+        124.65,
+        115.7
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.661766330841233,
+      "angle_in_first_quadrant_deg": 5.389311759973409,
+      "coordinate_deviation_mm": 0.25
+    },
+    {
+      "id": "dfad11ee-a0a3-4e50-b97a-f96eb5cab908",
+      "net": "USB_BRIDGE_5V",
+      "layer": "In4.Cu",
+      "start_mm": [
+        113.174999,
+        77.239102
+      ],
+      "end_mm": [
+        113.274999,
+        79.889102
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.651886121235224,
+      "angle_in_first_quadrant_deg": 87.83892051177364,
+      "coordinate_deviation_mm": 0.1
+    },
+    {
+      "id": "5f38c53d-4ac9-423a-9e25-f3cc1aac99bc",
+      "net": "USB_MAIN_EN",
+      "layer": "In5.Cu",
+      "start_mm": [
+        120.95,
+        77.075
+      ],
+      "end_mm": [
+        118.9,
+        78.725
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.6315394733881536,
+      "angle_in_first_quadrant_deg": 38.829824904970394,
+      "coordinate_deviation_mm": 0.4
+    },
+    {
+      "id": "d62457db-9701-4114-b01f-855b3f933882",
+      "net": "IO_1V8",
+      "layer": "In5.Cu",
+      "start_mm": [
+        108.967893,
+        79.792893
+      ],
+      "end_mm": [
+        107.05,
+        78.0
+      ],
+      "width_mm": 0.5,
+      "length_mm": 2.6254102286877,
+      "angle_in_first_quadrant_deg": 43.07068762772845,
+      "coordinate_deviation_mm": 0.125
+    },
+    {
+      "id": "ebbac4c5-18c7-4f0c-8f25-236bd2a2e87f",
+      "net": "DONE",
+      "layer": "In5.Cu",
+      "start_mm": [
+        109.8,
+        107.6
+      ],
+      "end_mm": [
+        107.3,
+        108.4
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.6248809496813377,
+      "angle_in_first_quadrant_deg": 17.744671625056935,
+      "coordinate_deviation_mm": 0.8
+    },
+    {
+      "id": "89a9bd50-c3a8-4e57-8d16-40faa0c26a57",
+      "net": "/debug/PG_BUF",
+      "layer": "In4.Cu",
+      "start_mm": [
+        103.55,
+        79.3
+      ],
+      "end_mm": [
+        104.55,
+        76.9
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.6,
+      "angle_in_first_quadrant_deg": 67.38013505195957,
+      "coordinate_deviation_mm": 1.0
+    },
+    {
+      "id": "274925ab-79ab-4794-bfd1-97ea44f71972",
+      "net": "USB_FT3V3",
+      "layer": "B.Cu",
+      "start_mm": [
+        121.11,
+        93.5
+      ],
+      "end_mm": [
+        123.512086,
+        92.505023
+      ],
+      "width_mm": 0.18,
+      "length_mm": 2.599999304216253,
+      "angle_in_first_quadrant_deg": 22.5000081603173,
+      "coordinate_deviation_mm": 0.994977
+    },
+    {
+      "id": "725343b3-3c1e-47a7-bcfb-9c11bc0b99f3",
+      "net": "USB_AUX3V3",
+      "layer": "In3.Cu",
+      "start_mm": [
+        105.185672,
+        87.770389
+      ],
+      "end_mm": [
+        106.4,
+        90.05
+      ],
+      "width_mm": 0.18,
+      "length_mm": 2.582870264435479,
+      "angle_in_first_quadrant_deg": 61.956178705081115,
+      "coordinate_deviation_mm": 1.065283
+    },
+    {
+      "id": "2fecad85-d3a3-4dfc-a28d-a53389806c42",
+      "net": "USB_JTAG_SELECT",
+      "layer": "In5.Cu",
+      "start_mm": [
+        129.15,
+        106.85
+      ],
+      "end_mm": [
+        129.4,
+        109.4
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.5622255950637918,
+      "angle_in_first_quadrant_deg": 84.40066066347944,
+      "coordinate_deviation_mm": 0.25
+    },
+    {
+      "id": "a69dac63-45a8-4450-9271-12ef740e8449",
+      "net": "USB_AUX3V3",
+      "layer": "In4.Cu",
+      "start_mm": [
+        103.35,
+        115.85
+      ],
+      "end_mm": [
+        101.85,
+        113.8
+      ],
+      "width_mm": 0.3,
+      "length_mm": 2.5401771591761073,
+      "angle_in_first_quadrant_deg": 53.80679269443531,
+      "coordinate_deviation_mm": 0.55
+    },
+    {
+      "id": "c43533e7-a1ff-43ea-b5de-2ced2995074c",
+      "net": "USB_FT3V3",
+      "layer": "In4.Cu",
+      "start_mm": [
+        122.562086,
+        96.805023
+      ],
+      "end_mm": [
+        123.6,
+        99.1
+      ],
+      "width_mm": 0.18,
+      "length_mm": 2.51876654375212,
+      "angle_in_first_quadrant_deg": 65.66491798439755,
+      "coordinate_deviation_mm": 1.037914
+    },
+    {
+      "id": "ee95e396-830b-4c60-bd84-0f21822441e1",
+      "net": "/debug/DONE_BUF",
+      "layer": "B.Cu",
+      "start_mm": [
+        108.6,
+        81.75
+      ],
+      "end_mm": [
+        108.55,
+        79.25
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.5004999500099974,
+      "angle_in_first_quadrant_deg": 88.8542371618249,
+      "coordinate_deviation_mm": 0.05
+    },
+    {
+      "id": "8a6d4cf6-e463-4bf9-816f-23bbed9fd599",
+      "net": "GND",
+      "layer": "F.Cu",
+      "start_mm": [
+        119.4025,
+        115.28
+      ],
+      "end_mm": [
+        120.0,
+        117.7
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.4926705057026695,
+      "angle_in_first_quadrant_deg": 76.13100231203002,
+      "coordinate_deviation_mm": 0.5975
+    },
+    {
+      "id": "a2e0c4c8-a618-4452-a9cf-5c9af82c8f3f",
+      "net": "IO_OK",
+      "layer": "In5.Cu",
+      "start_mm": [
+        120.15,
+        116.1
+      ],
+      "end_mm": [
+        117.6875,
+        115.73
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.4901418132307245,
+      "angle_in_first_quadrant_deg": 8.544987159376355,
+      "coordinate_deviation_mm": 0.37
+    },
+    {
+      "id": "5f52aa3b-a5d7-421d-801d-bb74857db072",
+      "net": "IO_OK",
+      "layer": "In5.Cu",
+      "start_mm": [
+        128.949998,
+        110.275
+      ],
+      "end_mm": [
+        127.25,
+        112.05
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.457766913277986,
+      "angle_in_first_quadrant_deg": 46.23644127489037,
+      "coordinate_deviation_mm": 0.075002
+    },
+    {
+      "id": "08e1a17a-a1fc-478f-96e6-29f0bab57a50",
+      "net": "USB_JTAG_SELECT",
+      "layer": "In3.Cu",
+      "start_mm": [
+        105.475,
+        111.625
+      ],
+      "end_mm": [
+        107.537787,
+        110.315049
+      ],
+      "width_mm": 0.1,
+      "length_mm": 2.443575623910584,
+      "angle_in_first_quadrant_deg": 32.41715568994225,
+      "coordinate_deviation_mm": 0.752836
+    },
+    {
+      "id": "f33e7cea-f67b-4e4a-9659-bb175acd1b4c",
+      "net": "USB_SWITCHED_5V",
+      "layer": "F.Cu",
+      "start_mm": [
+        103.1,
+        86.1
+      ],
+      "end_mm": [
+        104.85,
+        84.4
+      ],
+      "width_mm": 0.5,
+      "length_mm": 2.43977457975117,
+      "angle_in_first_quadrant_deg": 44.16968451374199,
+      "coordinate_deviation_mm": 0.05
+    },
+    {
+      "id": "22137b03-5f45-4711-aa3a-46296b2d7408",
+      "net": "VIN_PROTECTED",
+      "layer": "F.Cu",
+      "start_mm": [
+        112.26,
+        86.5
+      ],
+      "end_mm": [
+        110.31,
+        85.05
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.4300205760445737,
+      "angle_in_first_quadrant_deg": 36.634113875967415,
+      "coordinate_deviation_mm": 0.5
+    },
+    {
+      "id": "3e2a5f83-c9a2-4992-bd55-3acdd0a0f53d",
+      "net": "GND",
+      "layer": "B.Cu",
+      "start_mm": [
+        104.4,
+        117.7
+      ],
+      "end_mm": [
+        104.462774,
+        115.301572
+      ],
+      "width_mm": 0.125,
+      "length_mm": 2.3992493505803014,
+      "angle_in_first_quadrant_deg": 88.50074118222868,
+      "coordinate_deviation_mm": 0.062774
+    }
+  ],
+  "reference_window_count": 24,
+  "reference_windows_exact_matches": 24,
+  "reference_window_numerical_matches": 24,
+  "reference_window_submicron_rounding_differences": {},
+  "checks": {
+    "DRC": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "ERC": 0
+  },
+  "cfg1_serdes_copper_spacing": {
+    "layer": "In4.Cu",
+    "nets": [
+      "CFG1",
+      "SERDES_1V1"
+    ],
+    "centerline_region_mm": [
+      110.4,
+      103.8,
+      115.2,
+      107.4
+    ],
+    "method": "Positive copper union per net clipped to the comparison window, then minimum edge-to-edge distance.",
+    "before_after_mm": [
+      0.1262485910137478,
+      0.25042799999999943
+    ]
+  },
+  "serdes_1v1_model": {
+    "port": [
+      "U1",
+      "U6"
+    ],
+    "source": [
+      "FB3",
+      "2"
+    ],
+    "before_after_driving_point_resistance_mOhm": [
+      13.45858366870884,
+      13.994349059725124
+    ],
+    "before_after_minimum_monitor_margin_mV": [
+      4.036463455847202,
+      3.9874164667994725
+    ],
+    "scope": "Resistive copper mesh and 64 passive transient scenarios."
+  },
+  "redrawn_tracks_removed_added": [
+    32,
+    24
+  ],
+  "maximum_internal_turn_degrees": 45,
+  "cam_changed_objects": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 1,
+      "added": 3
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 3,
+      "added": 3
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "removed": 31,
+      "added": 21
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 5,
+      "added": 5
+    }
+  },
+  "unchanged_drill_and_slot_matches": 657,
+  "gerber_and_drill_sha256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "231bf6a9340c3c973a99e258d9931e125a043658e5ab5ecbfb7399ca14b95dd8",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "e719a06b94480e5412ee7dfa774d58bcac9d03c7da6313e5ac54f1178c75aee9",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "26f01f0d7ff9371c45ac714bc38eb8031f98d37332962eb975226add000d8747",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "a7da308ed4972a56b74167ae5f0d2174a336e609495ec2f6a86fbdbcf39700c9",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "88362fb282f7a8bf0bca85c28b4175b750e7d8648391a5e69ca68dbf4f9616ba",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "4873b4f77707b947e557e1b58791485887e2f99050eb34488b5ca07a014cf3f6",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "cbcd167a93f6700d614523ce60ab723900df8deb9192ef9235522ef17ec8af1f",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "1649b6c34a52f5553411cd33298d762fe93d4a982de32c283f7ff21b790393e5",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "f3ab818c4d95fc55c2b053d9591983fbf0231bf5e8e0606b549db16cbe105df1",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "4c0663897cc4c7147244d5c610351f6dc92c3914b7f688dbcadddf3e4016927c",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "6051cf06aeba89c882710f7e611ce285ccbd147e8f6ff269b00840b8d9a259ba",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "a9f32eb0a53bd250351831e3950b272f2d96761586f2ba4730fff9b00496606d",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "a535eaed7e8736b244e510bdae1f9a78582c39d3123d5356d1e2c01f30a32075",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "d2b3c7dad445df681c5b5db5e278618008b07a102388512dd7b12be9edd6103a",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "330f7bde6ee8625cd9b5929b8b7497a7638f119a53658a191509f17ef280f982",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "4d2d13a704d494c7509b179bfcea449b059fc307c3528b51d45aa961e3a01841",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "60def8ddc873cb266df94fe0a22c3b9bb80dfd710bec6d09ebd4840528ca8d80"
+  },
+  "remaining_inventory_in_review_zip": "Evidence/track-angle-inventory.json",
+  "reference_windows_examined": 24
+}

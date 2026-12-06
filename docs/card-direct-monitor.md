@@ -14,7 +14,7 @@ KiCad 9.0.7에서 **ERC·DRC·회로도–PCB 불일치·미연결이 모두 0�
 
 ### 배선 완료판의 부하 스텝
 
-위 PCB에서 CORE 및 SERDES 세 분기의 동박 저항을 다시 추출하고, 현행 FB3–FB5 및 C25–C27·C77/C78 구성으로 64개 수동 모델 조건을 계산했다. 합계 최대 300 mA, 0.5/10 µs 부하 인가·해제, 상류 5/35 mΩ 및 4 mV 피크 리플을 적용했다. 저용량 조건의 상한 여유는 SERDES **+0.690 mV**, TX **+0.665 mV**다. 순간 최저값을 감시기 정적 문턱과 비교한 여유는 RX **+0.917 mV**, TX **+0.605 mV**다. 이 결과에는 실제 벅 루프와 펄스 필터, 패키지 인덕턴스 및 온도에 따른 비드 곡선이 포함되지 않는다. 측정 오차와 실제 부품 편차를 포함한 검증 여유가 매우 좁아 시제품 파형 확인이 필요하다. [PCB 해시·포트 행렬·64개 조건](data/a3-routed-pdn-transient.json) · [TDK MPZ1608S121ATDH5](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608S121ATDH5)
+위 PCB에서 CORE 및 SERDES 세 분기의 동박 저항을 다시 추출하고, 현행 FB3–FB5 및 C25–C27·C77/C78 구성으로 64개 수동 모델 조건을 계산했다. 합계 최대 300 mA, 0.5/10 µs 부하 인가·해제, 상류 5/35 mΩ 및 4 mV 피크 리플을 적용했다. 저용량 조건의 상한 여유는 SERDES **+0.695 mV**, TX **+0.661 mV**다. 순간 최저값을 감시기 정적 문턱과 비교한 여유는 SERDES **+3.987 mV**, RX **+1.021 mV**, TX **+0.594 mV**다. 이 결과에는 실제 벅 루프와 펄스 필터, 패키지 인덕턴스 및 온도에 따른 비드 곡선이 포함되지 않는다. 측정 오차와 실제 부품 편차를 포함한 검증 여유가 매우 좁아 시제품 파형 확인이 필요하다. [PCB 해시·포트 행렬·64개 조건](data/a3-routed-pdn-transient.json) · [TDK MPZ1608S121ATDH5](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608S121ATDH5)
 
 ## 보호 입력·CORE·SERDES AUX 통합판
 
