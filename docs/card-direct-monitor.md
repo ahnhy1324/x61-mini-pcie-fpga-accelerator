@@ -12,6 +12,10 @@ In1은 저속 감시선과 같은 층의 GND를 유지한다. 구리 면적은 9
 
 KiCad 9.0.7에서 **ERC·DRC·회로도–PCB 불일치·미연결이 모두 0건**이다. 17개 Gerber/Drill 파일을 독립 파서로 다시 읽어 U1 구리 패드 및 마스크 381개와 드릴·슬롯 657개를 대조했다. U43.15는 후면 솔더 랜드와 관통홀 가장자리가 겹치므로 **Ø0.15 mm 드릴에 비전도성 수지 충전·평탄화·동도금 캡(Type VII)**을 지정했다. PCB 공급사는 이 지점을 포함한 166개 가공 좌표를 CAM에서 확인해야 한다. [동일 판본의 가공 명세와 견적 자료](../review/a3-routed-cam-rfq.zip) · [PCBWay Type VII](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
 
+### 배선 완료판의 부하 스텝
+
+위 PCB에서 CORE 및 SERDES 세 분기의 동박 저항을 다시 추출하고, 현행 FB3–FB5 및 C25–C27·C77/C78 구성으로 64개 수동 모델 조건을 계산했다. 합계 최대 300 mA, 0.5/10 µs 부하 인가·해제, 상류 5/35 mΩ 및 4 mV 피크 리플을 적용했다. 저용량 조건의 상한 여유는 SERDES **+0.690 mV**, TX **+0.665 mV**다. 순간 최저값을 감시기 정적 문턱과 비교한 여유는 RX **+0.917 mV**, TX **+0.605 mV**다. 이 결과에는 실제 벅 루프와 펄스 필터, 패키지 인덕턴스 및 온도에 따른 비드 곡선이 포함되지 않는다. 측정 오차와 실제 부품 편차를 포함한 검증 여유가 매우 좁아 시제품 파형 확인이 필요하다. [PCB 해시·포트 행렬·64개 조건](data/a3-routed-pdn-transient.json) · [TDK MPZ1608S121ATDH5](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608S121ATDH5)
+
 ## 보호 입력·CORE·SERDES AUX 통합판
 
 SERDES AUX 2.5 V는 `U20.8 → R112.2/R113.1`을 연결했고, 부하 전압은 `U1.V11 → NT7 → R112.1`에서 감지한다. U20 서쪽 F.Cu에서 보호 입력의 Kelvin 분기를 5.59 mm에서 1.815 mm로 줄였다. 동쪽 In5에서 C71.1 쪽 CORE 감지 분기를 6.610 mm로 다시 그려 R112 감시 비아와 이격했다. SERDES AUX 감시선 전체는 54.806 mm이고, 새 감시 구간의 선폭은 0.125 mm다. 분압기 값, 418개 넷의 핀 연결, BOM 301행, CPL 271행이 직전판과 일치한다. [동박 확대](../review/a3-direct-monitor/serdes-aux-coexist.png) · [넷별 연결과 좌표](data/a3-vin-core-serdes-aux.json)
