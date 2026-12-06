@@ -1,6 +1,14 @@
 # A3 배선 각도 검토
 
-## 현행 A3 직각 접합 정리
+## 현행 A3 상태 신호와 전원 분기
+
+ALL_RAILS_OK와 전원 LED의 국부 배선을 0.125 mm 일정 폭, DONE LED를 0.100 mm 일정 폭으로 그렸다. USB 보조 전원의 비아 사이 목을 0.18 mm에서 0.30 mm로 넓혔다. IO_1V8은 0.30 mm를 유지하고 입력 및 원격 감지 비아 사이를 통과한다. TX_1V1은 기존 0.40 mm에서 0.50 mm로 바뀌는 위치를 조정했다. 수정 동박에서 다른 넷의 동박 및 드릴까지 최소 거리는 각각 0.1484 mm와 0.2484 mm다.
+
+45.1° 초과 접합은 **19 → 13곳**, 비정형 선분은 676 → 670개다. 2 mm 이상인 비정형 선분과 두 트랙 사이의 직각 접합은 0개다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. 독립 Gerber·Drill 대조에서 F.Cu, In3.Cu, In4.Cu, In5.Cu의 배선 및 인접 포어 차이를 확인했다. PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳이 일치했다. IO 전원과 USB 보조 전원 계산값의 전후 변화는 각각 0.001 mV 미만이고, 64개 과도 모델의 최악 저전압 감시 여유는 약 0.677 mV다.
+
+USB_PWREN_N과 FT_PWREN_N의 같은 층 후보는 각각 CC1 및 SERDES 비아 이격이 부족했다. 이 두 신호의 굽힘은 인접 경로를 함께 검토할 항목으로 남겼다. [수정 전후](../review/a3-direct-monitor/a3-status-routes-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-status-routes-remaining.png) · [검증 기록](data/a3-status-routes-review.json)
+
+## 이전 A3 직각 접합 정리
 
 In5 CORE_1V1, In2 RAW_2V5, B.Cu USB_TDI_1V8의 직각 접합을 각각 2.00 mm, 0.25 mm, 0.10 mm 일정 폭으로 다시 그렸다. 코어 경로는 짧은 2 mm 폭 트랙 8개를 수평·수직·45° 계열의 3개 구간으로 정리했다. RAW_2V5는 USB VBUS 비아 쪽 이격을 확보하기 위해 수직 구간을 0.050 mm 옮겼다. TDI는 R58의 반대편 패드와 접지 비아 사이를 지나도록 조정했다. 수정 구간의 최소 동박 이격은 0.140 mm, 최소 드릴 이격은 0.240 mm다.
 

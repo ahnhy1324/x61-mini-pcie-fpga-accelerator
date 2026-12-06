@@ -1,12 +1,16 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층 현행판에서 CORE_1V1·RAW_2V5·USB_TDI_1V8의 남은 직각 접합을 수정하고 회로도 연결 및 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 전원 정상 신호, 상태 LED, USB 보조·I/O·TX 전원 배선 6개 구간을 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 회로도 가독성 재검토
 
 현행 17장 벡터 PDF를 다시 출력했다. Sheet 1에는 후반 시트의 회로 역할과 출력 신호를 적었다. Sheet 5에는 비드와 출력 커패시터의 연결 및 I/O 병렬 바이패스를, Sheet 10에는 USB 전원 허가에서 전류 제한·벅 출력까지를, Sheet 16에는 U22의 단계별 AND 게이트와 TP35–38을 도선으로 표시했다. 수정 전후 418개 넷의 핀 집합과 308개 부품 기록, BOM 301행이 일치한다. ERC·DRC·회로도–PCB 불일치·미연결은 각각 0건이다. 검토 ZIP에서 Gerber·Drill 17개와 BOM/CPL 해시를 대조했다. [현행 시트별 검토](../review/index.html#current-schematic) · [수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png) · [검증 기록](data/a3-schematic-flow-review.json)
 
 ## 배선 각도 추가 검토
+
+상태 신호와 전원 분기 6개 구간을 수정해 45.1° 초과 접합이 19곳에서 13곳으로 줄었다. [수정 전후](../review/a3-direct-monitor/a3-status-routes-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-status-routes-remaining.png) · [검증 기록](data/a3-status-routes-review.json)
+
+### 이전 직각 접합 세 곳 정리
 
 CORE_1V1, RAW_2V5, USB_TDI_1V8의 직각 접합을 정리했다. 현행 두 트랙 접합 검사에서 직각은 0곳, 45.1° 초과 접합은 19곳이다. [수정 전후](../review/a3-direct-monitor/a3-three-corners-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-three-corners-remaining.png) · [검증 기록](data/a3-three-corners-review.json)
 
