@@ -1,0 +1,248 @@
+{
+  "before_sha256": "e679ef7e008d6e879d6f84e7890e92641a12198741ab38934948ed51d474c69d",
+  "after_sha256": "bd1aee02fa183f15e225294206e2b3b09233d97656e93032607bf79b0c722290",
+  "edits": [
+    {
+      "net": "JTAG_TDO_MUX",
+      "layer": "B.Cu",
+      "removed_ids": [
+        "aaf25987-7f49-4aeb-8fb2-08bb39c65c69"
+      ],
+      "added_ids": [
+        "57d90550-d3b8-42d0-a24b-ed3d0930a215",
+        "19dc6a71-5169-4da4-adeb-46c7b5557cbe",
+        "fe70ad4b-c237-440f-a954-dcf17fad5fc4"
+      ],
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          124.45,
+          92.4
+        ],
+        [
+          124.84,
+          92.4
+        ],
+        [
+          125.04,
+          92.2
+        ],
+        [
+          125.415,
+          92.2
+        ]
+      ],
+      "before_length_mm": 0.985507483482495,
+      "after_length_mm": 1.047842712474619,
+      "nearest_foreign_copper_mm": 0.17577205566040024,
+      "nearest_foreign_copper_net": "USB_TDO_1V8",
+      "nearest_foreign_drill_mm": 0.28512237723435147,
+      "nearest_foreign_drill_net": "J2_TDI"
+    },
+    {
+      "net": "JTAG_ISOLATE_N",
+      "layer": "F.Cu",
+      "removed_ids": [
+        "82acfcf9-0eca-42e4-bffa-29a18435fc08",
+        "2f3a6b33-707f-4604-9d4b-76a826a6df2f"
+      ],
+      "added_ids": [
+        "8a75f8c7-4071-434e-9eed-f137e21df540",
+        "a1a1904d-a264-4a22-9ac0-3097366bccb5",
+        "18ae5322-2042-4be5-b3fd-3caa1a18b492"
+      ],
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          126.29,
+          90.05
+        ],
+        [
+          126.39,
+          90.15
+        ],
+        [
+          127.45,
+          90.15
+        ],
+        [
+          127.625,
+          89.975
+        ]
+      ],
+      "before_length_mm": 1.3790179148922634,
+      "after_length_mm": 1.448908729652601,
+      "nearest_foreign_copper_mm": 0.14999999999999147,
+      "nearest_foreign_copper_net": "USB_JTAG_SELECT",
+      "nearest_foreign_drill_mm": 0.24999999999999997,
+      "nearest_foreign_drill_net": "USB_JTAG_SELECT"
+    },
+    {
+      "net": "IO_OK",
+      "layer": "B.Cu",
+      "removed_ids": [
+        "e63eb272-2cc0-4f8a-97e0-209898ae8ebf"
+      ],
+      "added_ids": [
+        "ea9eaa5d-1df2-4773-9279-31442a9b1c3d",
+        "76fe4717-ed8a-420a-be22-4d4fb5b5b385"
+      ],
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          119.65,
+          109.81
+        ],
+        [
+          119.65,
+          109.46
+        ],
+        [
+          120.1,
+          109.01
+        ]
+      ],
+      "before_length_mm": 0.917877987534291,
+      "after_length_mm": 0.9863961030678928,
+      "nearest_foreign_copper_mm": 0.30155250384480115,
+      "nearest_foreign_copper_net": "INPUT_FAULT_N",
+      "nearest_foreign_drill_mm": 0.4015491900301064,
+      "nearest_foreign_drill_net": "INPUT_FAULT_N"
+    },
+    {
+      "net": "FT_TCK",
+      "layer": "B.Cu",
+      "removed_ids": [
+        "09319bea-4169-4dc0-8cd0-3da485a6b196"
+      ],
+      "added_ids": [
+        "79a6b018-30d6-4b23-9ba8-40debe11fdbe",
+        "4652be7c-3dbd-4f2a-a74f-4d349f64f609"
+      ],
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          121.65,
+          87.3
+        ],
+        [
+          121.44,
+          87.09
+        ],
+        [
+          121.44,
+          86.44
+        ]
+      ],
+      "before_length_mm": 0.8852683209061533,
+      "after_length_mm": 0.94698484809835,
+      "nearest_foreign_copper_mm": 0.25042699999998774,
+      "nearest_foreign_copper_net": "FT_TMS",
+      "nearest_foreign_drill_mm": 0.5594369146027154,
+      "nearest_foreign_drill_net": "USB_AUX3V3"
+    },
+    {
+      "net": "/debug/DONE_BUF",
+      "layer": "B.Cu",
+      "removed_ids": [
+        "731da85d-4ea2-4bd5-8cb7-0a24d735d64b",
+        "288371ea-572e-48b3-ab6d-b40fd77788eb"
+      ],
+      "added_ids": [
+        "1ff71a2d-e61f-4a40-85b0-1f029c0450c8",
+        "ade256d1-92a3-4d2a-a624-8343016d5f86"
+      ],
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          103.6125,
+          112.35
+        ],
+        [
+          103.6125,
+          112.1125
+        ],
+        [
+          104.125,
+          111.6
+        ]
+      ],
+      "before_length_mm": 1.490537666060959,
+      "after_length_mm": 0.9622844507162112,
+      "nearest_foreign_copper_mm": 0.16542567033300865,
+      "nearest_foreign_copper_net": "PERST_1V8_N",
+      "nearest_foreign_drill_mm": 0.2654256703329659,
+      "nearest_foreign_drill_net": "PERST_1V8_N"
+    }
+  ],
+  "counts_before_after": [
+    {
+      "tracks": 5453,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    },
+    {
+      "tracks": 5458,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    }
+  ],
+  "off_angle_before_after": [
+    478,
+    471
+  ],
+  "sharp_joins": [
+    0,
+    0
+  ],
+  "DRC": 0,
+  "ERC": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "net_count": 418,
+  "IPC_contacts_equal": true,
+  "reference_windows_equal": 24,
+  "U1_flash_count": {
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": 381,
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": 381
+  },
+  "drills_slots": 657,
+  "GND_and_power_pours_equal": true,
+  "source_connected_pads": {
+    "VIN_PROTECTED": 31,
+    "CORE_1V1": 51,
+    "IO_1V8": 87,
+    "USB_MAIN_3V3": 8
+  },
+  "CAM_changes": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 5,
+      "added": 9
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 2,
+      "added": 3
+    }
+  },
+  "Gerber_Drill_SHA256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "133c4fbcc9c197b8bd417643e5fa501c5d220b7c144ff61caf2d6c8457e659fe",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "b1af6ce1cc2ddea99caade143e24970f5fb828edc3d3022f2daf9aecccf9bf8e",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "ac43af779f538463520f935e2b585366c695b504cf9a088e38ea0bc5e5e28200",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "1d1f86e797d7147953637439c31ad49c4689f74dd117c886a4740079a88c21f9",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "d1d9840f6aaf51405940053d1a489da286a6dfda2f667ce69828db77dd563b5e",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "1b6aa99507a3177dcc32b277be78276018a6309c1a62bdb9ab81e98f3bd8bee6",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "c2ee465060c5a3cc6d06d2b6e198a49bea6a3d3023d5e1aff297b0e41ea32567",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "7940fa5c4167e32ef2b67bbfb2c0e287c98a9f73e5546ae3741afcb3482f106b",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "2c9aed5e670c08f2d5cffa2212edf811397b9961e743367bce1512601c248ccd",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "986c0ec327aa06cd98b5d2e03a165ad2a4b0c8a36856fed285f3c5cb5d277f93",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "a2d5e7d21a6ced81fc5de9d0c43fe4ef4b4c35b5f116e066d534efca704796a4",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "ffb9038f9a1f318c5154109445eff37ef013f14c760cebda5098f47bb923967d",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "fe6eeb5e985675626cbb07bd01821d93b46652b6572edeac51f006235d4bc4e3",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "3c8bacaa5b9a42ff37ffbb5c7de0cec7b16bcd1ab10f718192e4753aeb522f37",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "35c2a28d39c4dda5fa926ea7bc7e99038dee9cf4d1c4e5a4a77fa33325aed13f",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "18b1369aff26fdf418c9dda7c802d90d83bddd3552bbd9c04c8ae1f6d4f342b7",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "fd5ceaf14880bd52b4458ba215a2453d9a47b6e40f59db1429f3a2bb91dcfaa7"
+  }
+}
