@@ -1,6 +1,14 @@
 # A3 배선 각도 검토
 
-## 현행 A3 In3 전원 배선
+## 현행 A3 In3 남동쪽 분기와 전원 여유 재검토
+
+남동쪽 `VIN_PROTECTED` 분기의 1.00–1.50 mm 트랙 다섯 개를 **1.00 mm** 일정 폭으로 연결된 수평과 45° 트랙 두 개로 바꿨다. 길이는 4.487 → 4.567 mm이며, 실제 채운 동박까지 고려한 최소 다른 넷 동박·홀 이격은 **0.15560 / 0.25560 mm**다. 앞서 수정한 서쪽·동쪽 0.80 mm와 USB 보조전원 0.20 mm를 합쳐 이번 검토에서는 네 구간을 정리했다. [남동쪽 전후 확대](../review/a3-direct-monitor/a3-vin-southeast-comparison.png) · [서쪽·동쪽·USB 전후 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png)
+
+기존 중심선 저항 모델에서 0.70 A 조건의 NT8–U5 최대 전압차는 **16.143 mV**다. 동박 형상의 면저항과 실제 위치의 비아 배럴을 모델링하면 같은 조건에서 **약 30.70 mV**, 현재 전압 예산에서 **약 −6.30 mV**다. 남동쪽 수정 전후는 동일한 수치 범위다. 북쪽 후보는 같은 격자 비교에서 30.634 → 33.012 mV로 증가해 제외했다. X61 운전 범위를 확정하려면 보호 입력이 내려갈 때 NT8, U5 입력과 전류를 동시 측정해야 한다. [모델·격자·좌표 증빙](data/a3-vin-southeast-review.json) · [입력 모델과 브링업](card-input-operating-envelope.md#배선-완료판의-입력-여유)
+
+전체 비정형 직선은 **714 → 698개**, 45.1° 초과 접합은 **34 → 32곳**이다. 남은 비정형 직선은 B.Cu 261개, F.Cu 200개, In3 79개, In5 74개, In2 46개, In4 38개다. 17장 ERC, DRC, 회로도 대조와 미연결은 각각 0건이다. Gerber·Drill 17개를 다시 파싱해 In3 동박의 국부 차이와 BGA 동박·마스크 각 381개, 홀·슬롯 657개, PCIe·REFCLK·USB 2.0 기준면 창 24곳을 대조했다. [현행 잔여 지도](../review/a3-direct-monitor/a3-vin-southeast-remaining.png) · [제조 검토용 KiCad·CAM·STEP·BOM/CPL](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 A3 In3 서쪽·동쪽 및 USB 보조전원
 
 In3.Cu의 `VIN_PROTECTED` 두 구간과 `USB_AUX3V3` 한 구간을 고정 폭으로 다시 그렸다. 기존 접속점과 비아를 사용했고 새 직선은 수평·수직·45°다. 수정 전후 확대는 같은 좌표와 배율로 비교한다. [세 구역의 전후 확대](../review/a3-direct-monitor/a3-feed-corridor-comparison.png) · [넷별 좌표와 이격](data/a3-feed-corridor-review.json)
 
