@@ -68,9 +68,9 @@ PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림�
 
 보드의 U8 출력은 **PROGRAM_N(구성 제어)**이고, 호스트 J1.22의 **PERST_N은 U7을 거쳐 FPGA R1에 전달되는 PCIe reset**이다. 둘은 다른 신호다. U8을 짧게 하면 구성 시작이 빨라질 수 있지만 호스트가 보낸 PERST#를 늘리지는 않는다. PERST#를 늦게 내부에 전달하는 것만으로 호스트의 탐색 마감이 연장되지도 않는다. Linux rescan으로 나중에 나타나는 결과는 디버깅에 유용하지만 cold-boot 규격 준수의 대체가 아니다.
 
-## 두 커패시터 후보와 비교
+## 이전 U21 단일 CT 커패시터 비교
 
-TMP302는 전원 유효 후 35ms 준비 시간이 §8.2.3에서 typical, §9에서 기능 설명 문장으로 나온다. 보증 최대 연속 과열 응답 시간이 아니다. 이 35ms를 설계 기준으로 초기 입력 확인 시간을 남긴다. C147은 U21 CT4이므로 IO/CORE/AUX의 다른 일곱 CT 1nF 값을 바꾸지 않는다. [TMP302 §8.2.3·§9](https://www.ti.com/lit/gpn/tmp302)
+TMP302는 전원 유효 후 35ms 준비 시간이 §8.2.3에서 typical, §9에서 기능 설명 문장으로 나온다. 보증 최대 연속 과열 응답 시간이 아니다. 이 35ms를 설계 기준으로 초기 입력 확인 시간을 남긴다. 당시 C147은 U21 CT4에 연결됐고 IO/CORE/AUX의 다른 일곱 CT는 각 1 nF였다. [TMP302 §8.2.3·§9](https://www.ti.com/lit/gpn/tmp302)
 
 TPS3808에는 짧은 지연을 만드는 GND 직결 strap이 없다. CT 개방은 12/20/28ms, VDD 설정은 180/300/420ms다. **CT=130pF의 0.75/1.25/1.75ms**는 전기 특성표에 직접 제시된다. 130pF는 CT–GND 커패시터이며 전압 strap이 아니다. [TPS3808 Rev N, §6.6 및 §7.3.2](https://www.ti.com/lit/gpn/tps3808)
 
@@ -94,7 +94,7 @@ TPS3808에는 짧은 지연을 만드는 GND 직결 strap이 없다. CT 개방�
 
 [KEMET exact 문서](https://search.kemet.com/download/specsheet/C0603C123F3GACTU), [Murata exact 문서 2026-04-17](https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD), [C147 구매 페이지](https://www.digikey.com/en/products/detail/kemet/C0603C123F3GACTU/8572414), [C152 구매 페이지](https://www.digikey.com/en/products/detail/murata-electronics/GRT1555C1H131FA02D/16033897)
 
-C152를 U8에 근접 배치하고 외부 CT 총량을 140pF 이하로 할당한다. 130pF±1%와 drift 이후 PCB/패드 여유는 약 8.46pF다. U8에 **1.9ms의 engineering 할당**을 잡으면 소계는 86.459ms가 된다. 이 1.9ms는 TI가 새로 보증한 140pF 최대값이 아니다. 다른 실제 rail 상승·전파의 합을 3.5ms 이내로 확인하면 전원/reset 부분의 90ms 측정 목표를 만들 수 있지만, TPS62825A 설명의 ‘EN 후 약 250µs’는 보증 최대 ramp가 아니다. [TPS62825A §7.3.4](https://www.ti.com/lit/gpn/tps62825)
+기존 U21 설계는 C152를 U8에 근접 배치하고 외부 CT 총량을 140 pF 이하로 할당했다. 130pF±1%와 drift 이후 PCB/패드 여유는 약 8.46pF다. U8에 **1.9ms의 engineering 할당**을 잡으면 소계는 86.459ms가 된다. 이 1.9ms는 TI가 새로 보증한 140pF 최대값이 아니다. 당시 90 ms 전원·리셋 측정 목표에서 레일 상승·전파에 약 3.5 ms를 할당했다. 다만 TPS62825A 설명의 ‘EN 후 약 250µs’는 보증 최대 ramp가 아니다. [TPS62825A §7.3.4](https://www.ti.com/lit/gpn/tps62825)
 
 ## FPGA 구성 시간은 별도
 
@@ -104,8 +104,8 @@ Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 �
 
 따라서 부품 두 개로 아날로그 지연을 줄일 수는 있지만, 이 변경만으로 일반 PCIe endpoint의 cold-boot 적합성을 닫을 수 없다. FPGA 소프트웨어 작업은 이번 범위에 추가하지 않는다.
 
-## 채택한 연결과 남은 검증
+## 현행 A3의 리셋 연결과 파형 검증
 
-채택한 helper는 C147의 value/MPN을 12nF 1%로 바꾸고 0603 footprint를 적용한다. 새 C152.1을 `CT_U8_RESET`으로 U8.4 CT와 연결하고 C152.2는 GND로 연결한다. **U8.4의 기존 실제 NC 마커 하나를 좌표로 확인해 제거하고 ‘CT open20ms’ 주석을 갱신**한다. A3 NC 목록에 U8.4가 다시 나타나면 생성기가 실패하도록 검사한다. 나머지 rail CT와 thermal wired-AND는 유지한다. 최종 netlist parity와 PCB 검증은 통합 재생성 결과로 확인한다. 새 CT net에 test stub을 만들지 않고, CT를 probe해야 할 때 probe capacitance를 총량에 포함한다.
+C147.1과 C166.1은 CT_VIN_MONITOR에서 U20.4 CT2에 연결되며 두 커패시터의 반대편은 GND다. U8.4에는 C152 130 pF를 사용한다. 현행 회로도의 핀과 설치 품번을 확인하는 [계산 JSON](thermal-environment-calculation.json)에 이 연결과 외부 지연 계산을 함께 기록했다.
 
-시험은 입력 power-valid, TMP302 VS, INPUT_OK, 각 rail, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST_N, REFCLK 및 link 상태를 동일 시간축으로 관찰한다. 정상/뜨거운 상태 기동, brownout 복귀, thermal-only 복귀를 구분한다. 온도만 낮아지는 경우 U21 입력 CT는 다시 시작하지 않는다는 점도 유지된다. X61 BIOS와 벤치 호스트의 실제 reset 파형을 각각 기록한다. 필요한 시점까지 구성·Detect가 끝나지 않으면 규격 실패/호환 미검증으로 남기며, Linux rescan 성공으로 지우지 않는다.
+전원 유효, U42 공급, INPUT_OK, 각 레일, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST#, REFCLK와 링크 상태를 동일 시간축에 기록한다. 온도만 낮아져 U42가 공통 출력 INPUT_OK를 놓고 U20 공급과 SENSE2가 정상인 경우 입력 CT2를 다시 시작하지 않는다. 보호 입력도 하강한 경우에는 SENSE2의 상승과 CT2 복귀가 추가된다. 정상 기동, 고온 기동, brownout 복귀 및 온도 차단 후 복귀를 각각 시험한다. X61과 B1에서 호스트 리셋 파형을 각각 기록하고 구성·Detect 완료 시점을 비교한다. [현행 온도 시험 절차](thermal-environment-design.md#조립품-시험과-합격-조건) · [실제 측정 위치](../review/a3-direct-monitor/a3-thermal-probe-map.svg)

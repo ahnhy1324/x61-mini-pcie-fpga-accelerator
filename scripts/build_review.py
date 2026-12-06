@@ -39,7 +39,7 @@ def write_index(data):
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
-        assert (REVIEW / path).is_file(), path
+        assert (REVIEW / path.split('#', 1)[0]).is_file(), path
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
     (REVIEW / 'index.html').write_text(template.replace('__REVIEW_DATA__', blob), encoding='utf-8', newline='\n')
 

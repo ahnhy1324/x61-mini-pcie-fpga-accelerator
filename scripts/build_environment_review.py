@@ -79,6 +79,12 @@ def build(emi_path, thermal_path, live_path, output):
     assert emi['status'] == 'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION'
     assert 'pcb_overlay' in emi, 'Re-run audit_card_environment.py to add PCB overlay geometry'
     assert thermal['status'] == 'DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION'
+    installed = [row for row in thermal['thermal_inhibit']['trip_screen'] if row['installed']]
+    assert len(installed) == 1 and installed[0]['trip_nominal_c'] == thermal['thermal_inhibit']['trip_nominal_c']
+    timing = thermal['startup_timing']
+    timing_stages = ('u20_input_model_max_ms', 'u20_io_ct1_model_max_ms', 'u43_estimated_max_ms',
+                     'u20_aux_group_ct_model_max_ms', 'u8_max_ms')
+    assert math.isclose(sum(timing[key] for key in timing_stages), timing['serial_subtotal_with_u43_estimate_ms'])
     heat = thermal['fpga_maximum_dc_rail_heat_w']
     assert heat > 0
     for row in thermal['allowable_effective_thermal_resistance']:

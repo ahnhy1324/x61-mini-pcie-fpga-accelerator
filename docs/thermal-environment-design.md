@@ -2,9 +2,9 @@
 
 선정 FPGA **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
 
-아래는 설계 한도와 앞으로 조립품에 적용할 시험 절차다. 실제 열 시험, X61 내부 공기 온도 측정, 센서와 접합 온도의 상관 검증을 수행한 결과가 아니다. 계산은 `python scripts/calculate_card_thermal.py --output docs/thermal-environment-calculation.json`으로 재생성한다. [계산 JSON](thermal-environment-calculation.json), [전원 설계](card-power-design.md)
+현행 A3의 17장 회로도와 같은 판본의 넷리스트를 대조했다. 계산 rev.6은 실제 차단 회로와 지연망, 설계 전력 예산, 센서 변경 후보를 담는다. 열저항 표는 필요한 방열 성능을 역산한다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 시제품 검증 항목이다. [계산 JSON](thermal-environment-calculation.json) · [현행 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
 
-현재 계산 rev.4는 채택5저항(R12 Panasonic3.92k, AUX/SERDES2.5 감시10k/1.98k)을 포함한 canonical 전압 상한을 사용한다. 계산 JSON은 입력 source 모듈의 SHA를 기록한다. 열저항 표는 PCB 구리나6/8층 열장해석을 사용하지 않는 역산이며, 8층 GND In1/In6의 실제 방열 성능을 보증하지 않는다.
+`python scripts/calculate_card_thermal.py --output docs/thermal-environment-calculation.json`으로 검토 ZIP과 현행 회로도를 대조하고 계산을 재생성한다. 실제 KiCad에서 새 XML을 내보낸 경우 `--netlist`로 추가 대조한다. 측정 위치 도면은 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 `.kicad_pcb` 경로와 `.svg` 출력 경로를 전달해 갱신한다.
 
 ## 발열 예산
 
@@ -49,58 +49,58 @@ USB 전체 입력의 높은 전압 민감도 합계는 main 3.465×0.70/0.75 + b
 | 60°C | 29.620K/W | 17.772K/W |
 | 70°C | 17.772K/W | 5.924K/W |
 
-Lattice의 정확한 LFE5UM-25F/caBGA 17×17mm/381 행에는 θJA 21.5K/W(0lfm), 15.8(200lfm), 13.9(500lfm), θJB 11.7, θJC 6.8이 제시된다. 제조사도 PCB·공기 흐름·주변 부품·응용 조건에 따라 달라진다고 명시한다. **30×50.95×1mm 카드와 닫힌 X61 내부에 이 JEDEC 값을 그대로 대입하지 않는다.** θJC는 모든 전력이 패키지 상면으로 나간다는 경계 조건에 관계되므로 `Tcase + 전체 전력×θJC`만으로 실제 접합 온도를 측정했다고 할 수도 없다. [Lattice FPGA-TN-02044-6.0, §1 및 표 4.14](https://www.latticesemi.com/view_document?document_id=210), [TI SPRA953D, θJA·θJC·ψJT 구분](https://www.ti.com/lit/an/spra953c/spra953c.pdf)
+Lattice의 정확한 LFE5UM-25F/caBGA 17×17mm/381 행에는 θJA 21.5K/W(0lfm), 15.8(200lfm), 13.9(500lfm), θJB 11.7, θJC 6.8이 제시된다. 제조사도 PCB·공기 흐름·주변 부품·응용 조건에 따라 달라진다고 명시한다. **30×50.95×1mm 카드와 닫힌 X61 내부에 이 JEDEC 값을 그대로 대입하지 않는다.** θJC는 모든 전력이 패키지 상면으로 나간다는 경계 조건에 관계되므로 `Tcase + 전체 전력×θJC`만으로 실제 접합 온도를 측정했다고 할 수도 없다. [Lattice FPGA-TN-02044-6.1, §1 및 표 4.14](https://www.latticesemi.com/view_document?document_id=210), [TI SPRA953D, θJA·θJC·ψJT 구분](https://www.ti.com/lit/an/spra953c/spra953c.pdf)
 
-최종 부하·커버·냉각 구성을 정하기 전에는 35°C도 승인된 카드 최대 주위 온도로 표시하지 않는다. 50°C에서의 연산 지속 여부는 실측으로 정한다. 센서 trip 부근인 60°C와 그보다 높은 70°C 조건은 **차단 및 뜨거운 상태에서의 기동 억제 시험**이며, 그 온도에서 연속 연산을 요구하는 시험이 아니다. 방열판/TIM 추가는 높이·전기 절연·BGA 기계 하중과 닫힌 커버 간섭을 검토한 뒤 적용하며, 이번 계산은 방열판 장착을 가정하지 않는다.
+최종 부하·커버·냉각 구성을 정하기 전에는 35°C도 승인된 카드 최대 주위 온도로 표시하지 않는다. 50°C에서의 연산 지속 여부는 실측으로 정한다. 센서 주위 60°C와 70°C 조건은 **차단 및 뜨거운 상태에서의 기동 억제 시험**에 사용한다. 방열판/TIM 추가는 높이·전기 절연·BGA 기계 하중과 닫힌 커버 간섭을 검토한 뒤 적용하며, 이번 계산은 방열판 장착을 가정하지 않는다.
 
-## 최소 하드웨어 과열 억제
+## 과열 차단과 설정 비교
 
-`scripts/card_thermal_design.py`의 회로 변경을 A3 생성기에 채택했다. U42 **TMP302ADRLR**, C151 100nF 및 U8 reset 지연용 C152 130pF의 **총 세 부품**을 추가하고, 기존 C147을 12nF C0G 1%, R116을 91k 1%로 바꾼다. 최종 CAD의 연결·배선 및 ERC/DRC 검증은 별도로 확인한다. U42를 FPGA 인접 PCB에 열적으로 결합하고 C151은 VS5/GND2에 가깝게 둔다. 배치 seed를 열적으로 검증된 위치로 취급하지 않는다. FPGA 근처의 연속 GND plane을 센서 때문에 절개하지 않는다.
+현행 U42는 **TMP302ADRLR**다. U42와 U1의 부품 중심은 KiCad 좌표 **(115.00, 100.00) mm**로 일치하며, U42는 U1 바로 아래 PCB 하면에 있다. U42.5에서 같은 하면의 C151.1까지 패드 중심 거리는 **1.05 mm**다. C151은 100 nF이며 R116은 91 kΩ ±1%다. 접촉 열전대는 센서 몸체와 PCB의 간섭을 피하도록 고정하고, U1 상면에서 두 번째 온도를 취한다. [상면·하면 측정 위치](../review/a3-direct-monitor/a3-thermal-probe-map.svg)
 
-| U42 핀 | 이름 | 연결 |
+| U42 핀 | 기능 | 현행 연결 |
 |---|---|---|
-| 1 | TRIPSET0 | GND |
-| 2 | GND | GND |
-| 3 | OUT | INPUT_OK, U21.RESET4와 open-drain wired-AND |
-| 4 | HYSTSET | VIN_PROTECTED |
-| 5 | VS | VIN_PROTECTED — 실제 전원 핀 |
-| 6 | TRIPSET1 | VIN_PROTECTED |
+| 1·2 | TRIPSET0·GND | GND |
+| 3 | OUT | INPUT_OK, U20.16 RESET2_N과 오픈드레인 공유 |
+| 4·5·6 | HYSTSET·VS·TRIPSET1 | VIN_PROTECTED |
 
-이 조합은 명목 **60°C trip / 10°C hysteresis / 50°C 해제**다. VS 권장 범위는 1.4–3.6V, trip 오차는 최대 ±2°C다. hysteresis 10°C는 typical값이며 보증 최소·최대가 없다. pull-up은 최대 100kΩ 이하 조건을 지켜 R116을 100k 1%에서 **91k 1%**로 바꾸고 온도 포함 최대 저항을 제한한다. DRL0006A 높이는 최대 0.6mm이고 helper는 제조사 권장 land를 사용한다. [TMP302 Rev E, 핀 표·§6.5·표 1–2·§8.2.2·DRL 도면](https://www.ti.com/lit/gpn/tmp302)
+현재 설정의 센서 국부 차단점은 **명목 60°C, 58–62°C**다. HYSTSET=VS인 경우 히스테리시스 10°C는 전형값이므로 냉각 자동 복귀는 **명목 50°C**다. 정상 운전을 유지하려면 측정 불확도와 동작 중 온도 변동을 포함한 U42 온도 상한이 58°C보다 낮아야 한다. 늦은 차단점 62°C에서 U1 접합 목표 75°C를 지키려면 접합–센서 온도차, 차단 후 추가 상승, 계측·모델 불확도의 합이 **13°C 이하**여야 한다. 불확도에 예시로 3°C를 배정하면 접합–센서 온도차와 추가 상승에 10°C가 남는다. [TI TMP302 Rev E §6.5, 표 1–2, §8.2.2](https://www.ti.com/lit/ds/symlink/tmp302.pdf#page=5) · [Lattice 권장 접합 온도](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
-5°C보다 큰 10°C 창을 선택한 이유는 냉각 직후 잦은 전원 순환을 줄이기 위해서다. 별도 래치는 추가하지 않는다. **냉각 후 자동 재기동**하므로 호스트에서는 예고 없는 PCIe link 소실·재등장이 생길 수 있다. 연산 결과 보존이나 Linux의 자동 복구를 이 회로가 보장하지 않는다. INPUT_OK가 낮다는 것만으로 저전압과 과열을 구분할 수 없으며, TP35 및 VIN_PROTECTED와 국부 온도를 함께 관찰한다.
+| U42 후보 | TRIPSET1 / TRIPSET0 | 센서 차단 범위 | 냉각 복귀 전형값 | 늦은 차단점에서 75°C / 85°C까지 남는 온도차 |
+|---|---|---:|---:|---:|
+| TMP302A, 현행 | VS / GND | 58–62°C | 50°C | 13 / 23°C |
+| TMP302A, 65°C | VS / VS | 63–67°C | 55°C | 8 / 18°C |
+| TMP302B, 70°C | GND / GND | 68–72°C | 60°C | 3 / 13°C |
+| TMP302B, 75°C | GND / VS | 73–77°C | 65°C | −2 / 8°C |
+| TMP302B, 80°C | VS / GND | 78–82°C | 70°C | −7 / 3°C |
+| TMP302B, 85°C | VS / VS | 83–87°C | 75°C | −12 / −2°C |
 
-60°C trip의 오차 상한 62°C를 적용하면 `FPGA 접합−센서 온도 차 + 동적 overshoot + 측정/모델 불확도 ≤ 13°C`여야 75°C 목표를 지킬 수 있다. 예를 들어 불확도에 3°C를 배정하면 나머지는 10°C다. **이 온도 차를 고정값으로 가정하지 않는다.** U42 단독으로 FPGA의 접합 온도를 보증하는 보호는 아니며, 입력 전원 억제만으로 모든 rail의 방전 순서도 보장되지 않는다. buck 자체의 높은 온도 차단은 FPGA의 85°C 한계를 대신하지 못한다.
+85°C 설정은 센서 자체의 늦은 차단점이 U1의 권장 접합 한계보다 2°C 높다. 65°C 설정은 정상 운전 여유를 늘릴 수 있지만 현행 75°C 목표 기준으로 온도차·오버슈트·불확도에 총 8°C만 남긴다. 덮개를 닫은 X61에서 이 세 항목을 측정한 뒤 변경 여부를 결정한다. 현행 검토판은 60°C 설정을 유지한다. [TI 설정표](https://www.ti.com/lit/ds/symlink/tmp302.pdf#page=7)
+
+INPUT_OK가 LOW이면 U4 IO가 비활성화되고 U22를 따라 CORE·AUX 허가와 U8의 구성 해제가 차단된다. 온도가 내려가면 시퀀스가 자동으로 다시 실행된다. 운전 중에는 이 동작으로 PCIe 링크가 사라질 수 있다. TP35 상태만으로는 열 차단과 입력 저전압을 구별할 수 있으므로 TP7과 C151의 입력 전압, TP6의 스위치 폴트, U42 온도와 전원 상태를 함께 기록한다.
 
 ## 기동 지연과 동적 한계
 
-TMP302 §8.2.3은 출력 유효 시간 35ms를 typical로, §9는 VS≥1.4V 뒤 35ms 내 기능 문장으로 설명한다. 전기 특성표에 보증 최대 연속 응답 지연이나 0.2Hz/4Hz 갱신율은 없다. 35ms를 과열 검출 최대 지연으로 바꾸어 사용하지 않는다. 공기·액체 열 step 응답 그림 또한 이 PCB의 열전달 지연을 보증하지 않는다. [TMP302 Rev E §6.6, §8.2.3, §9](https://www.ti.com/lit/gpn/tmp302)
+U20.4 **CT2**에는 C147 5.6 nF와 C166 6.8 nF가 접지로 병렬 연결돼 있다. 두 부품은 0402 C0G ±2%이며 합계 **12.4 nF**다. CT2 전류 한계와 문턱, 60 K 온도 차에 대한 콘덴서 드리프트를 반영한 C × VTH / ICT 모델 결과는 **39.214–70.037 ms**다. TMP302는 VS가 1.4 V에 도달한 뒤 출력 준비에 전형 **35 ms**가 걸린다. 단조 상승에서 입력 감시기의 CT2 시작이 이보다 높은 전압에서 일어나는 조건이라면, CT2 자체 지연 하한과 35 ms의 차이는 **4.214 ms**다. 두 수치는 실제 고온 기동에서 INPUT_OK가 한 번도 유효 HIGH가 되지 않는지 확인하는 기준으로 쓴다. 35 ms는 열 과도에서의 응답 시간 상한으로 사용할 수 없다. [TI TMP302 §8.2.3·§9](https://www.ti.com/lit/ds/symlink/tmp302.pdf#page=10) · [TI TPS386000 §6.5·§9.1.4](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [Murata C0G 부품 표](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?la=en-us#page=169)
 
-뜨거운 상태의 초기 출력을 그대로 허용하지 않도록 기존 U21 입력 감시 CT4의 C147을 **12nF C0G 1%, KEMET C0603C123F3GACTU(0603,25V,max0.87mm)**로 변경한다. C0G ±30ppm/K, 25°C로부터 60K 차이를 포함한 식은 `t=C×VTH/ICT`이며 **38.337–67.116ms, 명목 49.52ms**다. TMP302의 35ms 기동 설계 기준에 계산상 최소 3.337ms 여유를 남긴다. CT 전류의 시험점은 VCT=0.5V이므로 PCB 누설·기생과 실제 충전 동작은 실측한다. [KEMET exact specsheet](https://search.kemet.com/download/specsheet/C0603C123F3GACTU), [TPS386000 §6.5 및 Reset Delay Time](https://www.ti.com/lit/ds/symlink/tps386000.pdf)
+| 기동 구간 | 부품과 핀 | 계산 상한 또는 시험점 최대 |
+|---|---|---:|
+| 보호 입력 정상 확인 | U20 CT2, C147 + C166 | 70.037 ms |
+| IO 정상 확인 | U20 CT1, C140 1 nF | 5.577 ms |
+| CORE·SERDES·RX·TX 정상 확인 | U43 RT, C144 470 pF | 7.610 ms 추정 |
+| AUX·SERDES AUX 정상 확인 | U20 CT3/CT4, C146/C143 각 1 nF | 늦은 쪽 5.814 ms |
+| PROGRAM_N 해제 | U8 CT, C152 130 pF | 1.750 ms |
+| **외부 지연 소계** | 앞 다섯 항목 합 | **90.788 ms** |
 
-U8.CT4의 개방 설정 대신 **C152 Murata GRT1555C1H131FA02D, 130pF C0G 1%, 0402,50V,max0.55mm**를 GND로 연결한다. helper가 실제 NC 마커를 제거하고 `CT_U8_RESET` 배선을 만든다. TPS3808의 전기 특성표가 130pF에서 0.75/1.25/1.75ms를 제시하므로, 단순히 임의의 짧은 지연을 가정하지 않았다. [Murata exact reference sheet](https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD), [TPS3808 §6.6·§7.3.2](https://www.ti.com/lit/gpn/tps3808)
+U43의 7.610 ms는 1.5 nF에서의 24 ms 최대를 외삽한 값이다. C152는 130 pF에서의 전기 특성 시험점이다. TI의 CT 설정식에 나오는 0.5 ms 전형 오프셋을 TPS386000 직렬 세 단계에 각각 적용한 민감도 계산은 **92.288 ms**다. 공급 및 부하 레일 상승, 신호 전파, CT 누설·기생, FPGA 구성과 PCIe 초기화 시간은 별도이며 오프셋을 포함한 합도 보증 시간 상한이 아니다. X61의 실제 PERST#와 구성 완료 시점을 같은 시간축에서 확인한다. [ADI LTC2962 전기 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=3) · [TI TPS386000 식 8](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=27) · [TI TPS3808 전기 특성](https://www.ti.com/lit/ds/symlink/tps3808.pdf) · [Mini Card와 CEM 타이밍 구분](power-startup-timing.md)
 
-| 기동 구간 | 명목 | 계산 상한 또는 부품 최대 |
-|---|---:|---:|
-| 입력 정상 확인 C147 | 49.520ms | 67.116ms |
-| IO·CORE·AUX 정상 확인 3단계 | 12.380ms | 17.443ms |
-| U8 reset 해제, 130pF 시험점 | 1.250ms | 1.750ms |
-| 위 지연만의 합 | **63.150ms** | **86.309ms** |
-
-U8의 외부 CT 총량에 140pF 한도와 지연 1.9ms의 engineering 할당을 사용하면 소계는 **86.459ms**다. 이는 TI가 보증한 140pF 지연 상한이 아니다. 커패시터의 공차·온도 계수 뒤 기생 용량 여유는 약 8.46pF이며, 실제 rail ramp와 전파 합 3.5ms 이내라는 추가 측정 목표를 만족해야 전원/reset 부분의 90ms 목표를 확인할 수 있다.
-
-입력 전압 상승, 세 rail 실제 ramp, 신호 전파와 FPGA 구성·PCIe 초기화 시간은 위 소계로 확정되지 않는다. Mini Card Rev1.2 표 3-2의 전원 유효 후 PERST# 해제 최소값은 **1ms**이며, 별도 CEM 기능 참조도 있으므로 X61이 100ms를 기다린다고 단정하지 않는다. ECP5 내부 초기화의 최대 **33ms**는 일부 외부 지연과 겹칠 수 있고, 실제 bitstream 전송·SERDES 초기화는 미확정이다. **전체 cold boot의 규격 준수는 아직 검증하지 않았다.** 비교안과 시점 관계는 [전원 기동 시간 검토](power-startup-timing.md)에 기록했다.
-
-**온도만 낮아져 U42가 해제될 때는 U21의 입력 CT가 다시 시작되지 않는다.** 그때는 뒤의 rail 정상 확인 순서를 거친다. 뜨거운 상태 전원 투입과 온도 차단 후 복귀를 서로 다른 시험으로 확인한다.
-
-2026-09-05 공개 구매 페이지에서 TMP302ADRLR 직접 재고 13개, MOQ1, 5개 $2.15를 확인했다. 채택한 12nF C147 페이지는 직접 재고 5,026개, MOQ1, 1개 $2.13를 표시했다. C152는 정확한 품번의 소량 cut-tape 판매 목록을 확인했으나 이 문서에서 현재 수량·가격을 확정하지 않는다. marketplace 재고와 합치지 않았으며 주문하지 않았다. [TMP302 DigiKey](https://www.digikey.com/en/products/detail/texas-instruments/TMP302ADRLR/2232594), [C147 DigiKey](https://www.digikey.com/en/products/detail/kemet/C0603C123F3GACTU/8572414), [C152 DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/GRT1555C1H131FA02D/16033897)
+온도만 바뀌고 U20 공급과 SENSE2가 정상이라면 U42가 LOW로 당기는 곳은 RESET2의 공통 출력 INPUT_OK다. 이 경로는 CT2를 다시 시작시키는 SENSE2에 연결되지 않는다. U20의 MR은 입력 전원에 묶이며 채널 1에만 작용한다. 입력 전압까지 하락해 SENSE2가 정상 범위를 벗어나면 복귀 때 CT2를 다시 거친다. 두 상황의 파형을 각각 확인한다. [TI TPS386000 §8.3.2·§9.1.4](https://www.ti.com/lit/ds/symlink/tps386000.pdf)
 
 ## 조립품 시험과 합격 조건
 
 1. **열 계측을 먼저 교정한다.** U1 패키지 상면 중앙, BGA 바로 아래 PCB, U42 몸체/인접 PCB, U3–5/L1–3/입출력 MLCC, U32/L4, U11/Y1 및 U2/U31/U33을 관찰한다. IR은 방사율을 확인한 지점과 접촉 열전대로 상관을 맞춘다. 닫힌 X61에서는 가는 열전대로 계측하고 커버·팬 조건을 유지한다. 열린 커버의 IR 사진은 hotspot 탐색용이다.
 2. **기준과 모드를 분리한다.** 전류 제한 전원으로 25°C 초기 확인 후 카드 인근 35/50°C에서 슬롯 운전과 외부 USB 운전을 각각 시험한다. FPGA 미구성·허용 부하 단계·최대 승인 프로파일·USB bridge 단독 상태를 기록한다. 특정 FPGA 소프트웨어를 여기서 작성하지 않으며, 실제 사용하는 구성과 전류 프로파일을 시험 기록에 식별한다.
 3. **평형과 순간 조건을 함께 측정한다.** 온도 변화가 10분 동안 0.2°C/min 미만인 상태까지, 각 조건 최소 30분 관찰한다. 이는 프로젝트 시험 기준이다. 입력/rail 전압·전류·리플·INPUT_OK·ALL_RAILS_OK와 온도 시간을 함께 기록한다. 열 step에서 단순 1Hz 온도 로그로 peak가 빠지지 않도록 계측 응답과 샘플율을 먼저 확인한다.
-4. **차단을 먼저 입증한다.** 60/70°C에서는 FPGA 열을 올려 파괴 한계에 접근시키는 대신 외부 환경 가열로 기동 억제와 낮은 전력에서의 차단을 확인한다. 정상 기동·뜨거운 상태 기동·온도 복귀를 각각 반복하고 IO/CORE/AUX enable, 실제 rail, PROGRAM_N 및 호스트 link 상태를 캡처한다. 냉각 복귀의 반복 순환 여부도 기록한다.
+4. **열과 입력 저전압을 따로 재현한다.** 먼저 전류 제한 전원을 쓰고 FPGA 미구성 상태에서 U42를 천천히 가열한다. 온도 차단 직전·직후의 U42 표면 온도, C151.1 전원, TP7, TP35, TP6, TP9, TP5와 TP1을 같은 시간축에 기록한다. U42가 식는 동안 VIN을 감시해 안정된 조건에서 TP35와 후단 rail의 복귀를 확인한다. 별도 실험에서는 U42를 차갑게 유지한 채 B1 전원을 낮춰 TP7의 하강·상승과 TP35 지연을 측정한다. 값의 기준점은 A3 TP7이다. **고온에서 전원 투입**하는 시험은 충분히 평형시킨 U42에서 따로 반복하며 TP35의 일시 HIGH 펄스와 IO 레일의 순간 상승 여부를 본다. CT가 꼭 필요할 때만 입력 정전용량을 기록한 고임피던스 프로브로 C147.1을 관찰하고, 저용량 CT를 단 U8은 TP1에서 결과를 측정한다. [측정 위치](../review/a3-direct-monitor/a3-thermal-probe-map.svg)
 5. **접합 온도 추정 상한 75°C 이하, 부품별 온도 범위, 전원 한도를 모두 만족해야 통과다.** U1 상면 IR만으로 접합 온도를 알 수 없다. 제조사 모델 또는 교정한 열 모델과 측정 불확도를 확보하지 못하면 열 합격을 보류한다. 85°C는 사용 가능한 여유가 아니라 넘지 않아야 할 FPGA 동작 한계다. sensor-to-junction+overshoot+불확도 13°C 예산, 실제 input-delay mask 및 0.70A/리플 한도가 깨지면 부하·냉각·센서 배치를 수정하고 해당 조건을 재시험한다.
 
 ## 습도·주변 조건

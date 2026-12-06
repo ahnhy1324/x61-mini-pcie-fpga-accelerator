@@ -1,6 +1,6 @@
 {
   "status": "DESIGN_ENVELOPE_NOT_PHYSICAL_QUALIFICATION",
-  "calculation_revision": 5,
+  "calculation_revision": 6,
   "sources": {
     "fpga_operating_limits": "https://www.latticesemi.com/view_document?document_id=50461",
     "fpga_package_reference": "https://www.latticesemi.com/view_document?document_id=210",
@@ -10,14 +10,132 @@
     "thermal_switch": "https://www.ti.com/lit/gpn/tmp302",
     "input_monitor": "https://www.ti.com/lit/ds/symlink/tps386000.pdf",
     "reset": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
-    "timing_capacitor": "https://search.kemet.com/download/specsheet/C0603C123F3GACTU",
+    "core_monitor": "https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf",
+    "input_timing_capacitors": "https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?la=en-us#page=169",
     "reset_capacitor": "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRT1555C1H131FA02-01A-EN_PDF_CERAMICCAPACITORSMD",
     "thermal_metrics": "https://www.ti.com/lit/an/spra953c/spra953c.pdf"
   },
   "calculation_source_sha256": {
-    "card_power_design.py": "c7364e6433063e908ed1de5d8dd4e44b311b3e000f29e676d04876d8a73c39ed",
+    "card_power_design.py": "e0e1091fcd7121841486b9ed0092b9bf769fd8a9394ec29b3d57004fdc359c0b",
     "calculate_card_operating_envelope.py": "44a6c2f9025f410e30ee2468e6ec70499b1b9322e74def8248a69d6385454e87",
-    "calculate_card_thermal.py": "a3f33d6b8318c3c91cc8dd15453ce4ecb38590cddb15d40218ab3c0cc6bcb08a"
+    "check_card_direct_monitor.py": "1d508985cde7bb2ab5a2463c8e6b529394a9d4d4cda60f03631a6234692178b0",
+    "calculate_card_thermal.py": "a2ba0c49ecaec30748c37fc094fa46790749dcd3ca28a938df1081492a695581"
+  },
+  "verified_circuit": {
+    "netlist_member": "Evidence/net.xml",
+    "schematic_inputs_sha256": {
+      "configuration.kicad_sch": "ff2f9a3468841a5269aceb670adf4683cb0365131908b4317e8fcaa5ffb2d2a6",
+      "debug.kicad_sch": "75b902d8289cdf88db9aafdbabfe092786c45d107df7c06e0f5dbd7858745ddc",
+      "decoupling.kicad_sch": "98473d6bb1d6a2dad55f3b304c004530ca3c6d01990fd1f78e32cca4cc2b20dd",
+      "filters.kicad_sch": "9a82d28eb0f3837899cc986eafcd7b2bf9a5ea528263cd22ef39e2c65428cf16",
+      "fpga_supply.kicad_sch": "4f14b5fb62ffca92da8ed6214bbe73f2558313d5875881d62083512ab9cc3757",
+      "power.kicad_sch": "3cce5135e96d890f098cbe76b2f8d0129844f295583d410ef2250c6bbf93efb9",
+      "power_kelvin.kicad_sch": "29bf562bdc421314532c600235a03fbe241c9601682b0017ddc1e1b9b4076f49",
+      "power_sense_analog.kicad_sch": "83504beb1c8b134f3bc9683ba45873153a8f0693a6776841097c604a1336a413",
+      "power_sense_main.kicad_sch": "3878e2722b0c52b4946de82a38b232c754ff1e9c4c42979b718b7f962f0e4cdb",
+      "power_sequence.kicad_sch": "7b1078038e6ddd991f1355c35acc0c3cb895fc201f22b96e3a8fe5353059c20c",
+      "source_selection.kicad_sch": "27bf75b513d28a8924422290608e64a0612cd2322ce82c11004cd4ec0aa7f116",
+      "sym-lib-table": "a3cdf913a41e3870e0a52b77d573236735fe00192883a9778f95dc181f65b55d",
+      "unused_io.kicad_sch": "c6320b871d6274b7a7c1a9eea929eb801c5a5aa62bfbdc286e73a4e7ae3ab9ec",
+      "unused_io_2.kicad_sch": "1658aabaec6fb3e2b30cd6e3a3a07d0a0a0c6e2c79411cf77181d836eec800e6",
+      "usb_bridge.kicad_sch": "d34f68b245529fc0cf031f44157af6a1714991e76ce0a10b146cda274a11aa88",
+      "usb_jtag.kicad_sch": "238ab243abdad72bb8ab989d0e691ba05d79b9fc4f3928fbb0142abd54f92338",
+      "usb_port.kicad_sch": "358def008fc9389aaa489bf22c27bc027443d9d7ea7a10a0c5aa8bc810329007",
+      "x61_accel.kicad_sch": "cf5fa32cdcf191d38f9475373c63c268fdfda1a5bb48ab6a7d2b63d359e54175",
+      "x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
+      "x61_hw.kicad_sym": "b6cfbb3d986edd044552a69df8eb769bd567f75f6c73b2635882e72fcc643c6a"
+    },
+    "connections": {
+      "GND": [
+        "C151.2",
+        "TP11.1",
+        "U42.1",
+        "U42.2"
+      ],
+      "VIN_PROTECTED": [
+        "C151.1",
+        "R116.1",
+        "TP7.1",
+        "U20.1",
+        "U20.14",
+        "U42.4",
+        "U42.5",
+        "U42.6"
+      ],
+      "INPUT_OK": [
+        "R116.2",
+        "TP35.1",
+        "U20.16",
+        "U22.1",
+        "U4.1",
+        "U42.3"
+      ],
+      "SENSE_VIN_PROTECTED": [
+        "R114.2",
+        "R115.1",
+        "U20.9"
+      ],
+      "CT_VIN_MONITOR": [
+        "C147.1",
+        "C166.1",
+        "U20.4"
+      ],
+      "CT_U20_1": [
+        "C140.1",
+        "U20.5"
+      ],
+      "CT_SERDES_AUX_MONITOR": [
+        "C146.1",
+        "U20.3"
+      ],
+      "CT_U20_4": [
+        "C143.1",
+        "U20.2"
+      ],
+      "CT_CORE_GROUP": [
+        "C144.1",
+        "U43.7"
+      ],
+      "CT_U8_RESET": [
+        "C152.1",
+        "U8.4"
+      ],
+      "PROGRAM_N": [
+        "TP1.1",
+        "U1.W3",
+        "U8.1"
+      ]
+    },
+    "timing_capacitors": {
+      "C147": {
+        "mpn": "GRM1555C1H562GE01D",
+        "value": "5.6n 50V C0G 2%"
+      },
+      "C166": {
+        "mpn": "GRM1555C1H682GE01D",
+        "value": "6.8n 50V C0G 2%"
+      },
+      "C140": {
+        "mpn": "GRM0335C1H102JE01D",
+        "value": "1n 50V C0G 5%"
+      },
+      "C143": {
+        "mpn": "GRM0335C1H102JE01D",
+        "value": "1n 50V C0G 5%"
+      },
+      "C146": {
+        "mpn": "GRM0335C1H102JE01D",
+        "value": "1n 50V C0G 5%"
+      },
+      "C144": {
+        "mpn": "GRT1555C1H471FA02D",
+        "value": "470p C0G 1%"
+      },
+      "C152": {
+        "mpn": "GRT1555C1H131FA02D",
+        "value": "130p 50V C0G 1%"
+      }
+    }
   },
   "geometry_basis": {
     "PCB_geometry_used": false,
@@ -155,35 +273,150 @@
     "example_measurement_model_uncertainty_allowance_c": 3,
     "remaining_gradient_plus_overshoot_example_c": 10,
     "startup_design_basis_ms": 35,
-    "startup_note": "Typical in section8.2.3; within35ms in section9 application text; no electrical-characteristic maximum response delay.",
+    "startup_note": "35 ms typical in section 8.2.3. Section 9 describes operation after VS reaches 1.4 V.",
     "periodic_update_rate_hz": null,
     "response_time_guaranteed_max_ms": null,
     "automatic_restart": true,
-    "firmware_dependency": false
+    "firmware_dependency": false,
+    "trip_screen": [
+      {
+        "variant": "TMP302A",
+        "tripset1": "GND",
+        "tripset0": "GND",
+        "trip_nominal_c": 50,
+        "trip_range_c": [
+          48,
+          52
+        ],
+        "typical_release_c": 40,
+        "budget_to_target_c": 23,
+        "budget_to_limit_c": 33,
+        "budget_to_target_after_example_uncertainty_c": 20,
+        "installed": false
+      },
+      {
+        "variant": "TMP302A",
+        "tripset1": "GND",
+        "tripset0": "VS",
+        "trip_nominal_c": 55,
+        "trip_range_c": [
+          53,
+          57
+        ],
+        "typical_release_c": 45,
+        "budget_to_target_c": 18,
+        "budget_to_limit_c": 28,
+        "budget_to_target_after_example_uncertainty_c": 15,
+        "installed": false
+      },
+      {
+        "variant": "TMP302A",
+        "tripset1": "VS",
+        "tripset0": "GND",
+        "trip_nominal_c": 60,
+        "trip_range_c": [
+          58,
+          62
+        ],
+        "typical_release_c": 50,
+        "budget_to_target_c": 13,
+        "budget_to_limit_c": 23,
+        "budget_to_target_after_example_uncertainty_c": 10,
+        "installed": true
+      },
+      {
+        "variant": "TMP302A",
+        "tripset1": "VS",
+        "tripset0": "VS",
+        "trip_nominal_c": 65,
+        "trip_range_c": [
+          63,
+          67
+        ],
+        "typical_release_c": 55,
+        "budget_to_target_c": 8,
+        "budget_to_limit_c": 18,
+        "budget_to_target_after_example_uncertainty_c": 5,
+        "installed": false
+      },
+      {
+        "variant": "TMP302B",
+        "tripset1": "GND",
+        "tripset0": "GND",
+        "trip_nominal_c": 70,
+        "trip_range_c": [
+          68,
+          72
+        ],
+        "typical_release_c": 60,
+        "budget_to_target_c": 3,
+        "budget_to_limit_c": 13,
+        "budget_to_target_after_example_uncertainty_c": 0,
+        "installed": false
+      },
+      {
+        "variant": "TMP302B",
+        "tripset1": "GND",
+        "tripset0": "VS",
+        "trip_nominal_c": 75,
+        "trip_range_c": [
+          73,
+          77
+        ],
+        "typical_release_c": 65,
+        "budget_to_target_c": -2,
+        "budget_to_limit_c": 8,
+        "budget_to_target_after_example_uncertainty_c": -5,
+        "installed": false
+      },
+      {
+        "variant": "TMP302B",
+        "tripset1": "VS",
+        "tripset0": "GND",
+        "trip_nominal_c": 80,
+        "trip_range_c": [
+          78,
+          82
+        ],
+        "typical_release_c": 70,
+        "budget_to_target_c": -7,
+        "budget_to_limit_c": 3,
+        "budget_to_target_after_example_uncertainty_c": -10,
+        "installed": false
+      },
+      {
+        "variant": "TMP302B",
+        "tripset1": "VS",
+        "tripset0": "VS",
+        "trip_nominal_c": 85,
+        "trip_range_c": [
+          83,
+          87
+        ],
+        "typical_release_c": 75,
+        "budget_to_target_c": -12,
+        "budget_to_limit_c": -2,
+        "budget_to_target_after_example_uncertainty_c": -15,
+        "installed": false
+      }
+    ]
   },
   "startup_timing": {
-    "input_CT12nF_1pct_ms": {
-      "minimum_ms": 38.337443506849304,
-      "nominal_ms": 49.52,
-      "maximum_ms": 67.1158254638298
-    },
-    "conservative_downstream_CT1nF_ms": {
-      "minimum_ms": 3.065704657534247,
-      "nominal_ms": 4.126666666666667,
-      "maximum_ms": 5.8144898297872345
-    },
-    "U8_reset_delay_at130pF_ms": [
-      0.75,
-      1.25,
-      1.75
-    ],
-    "U8_engineering_allocation_ms": 1.9,
-    "subtotal_nominal_ms": 63.150000000000006,
-    "subtotal_max_calculated_ms": 86.3092949531915,
-    "subtotal_with_U8_engineering_allocation_ms": 86.4592949531915,
-    "excluded": "Supply rise; three actual rail ramps; sense and logic propagation; PCB CT leakage/parasitics; FPGA configuration and PCIe initialization. This is not a bounded complete startup maximum.",
-    "hot_start_mask_minimum_exceeds_sensor_basis": true,
-    "thermal_only_release_restarts_input_CT": false
+    "u20_protected_input_C_nF": 12.4,
+    "u20_input_model_min_ms": 39.21376,
+    "u20_input_model_max_ms": 70.03721565957447,
+    "tmp302_typical_startup_ms": 35,
+    "u20_io_ct1_model_max_ms": 5.576686530612245,
+    "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+    "u8_max_ms": 1.75,
+    "u43_estimated_max_ms": 7.61,
+    "serial_subtotal_without_u43_ms": 83.17789453061225,
+    "serial_subtotal_with_u43_estimate_ms": 90.78789453061225,
+    "hot_start_mask_model_margin_ms": 4.213760000000001,
+    "serial_subtotal_with_typical_ct_offsets_ms": 92.28789453061225,
+    "thermal_only_release_restarts_input_CT": false,
+    "thermal_only_release_condition": "U20 supply and SENSE2 remain valid. U42 pulls the shared RESET2 output net, and is not connected to the SENSE2 divider or MR input. MR acts on channel 1 only.",
+    "excluded": "Actual ramp and propagation, CT source nonlinearity, offset and leakage/parasitics, FPGA configuration and PCIe initialization. The sum is a timing estimate."
   },
   "open_items": [
     "Actual X61 closed-cover local ambient and thermal resistance",
