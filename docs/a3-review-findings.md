@@ -4,7 +4,7 @@ A3 8층 현행판에서 제어·상태 배선을 정리하고 17장 회로도의
 
 ## 배선 각도 추가 검토
 
-현행 A3에서 In2 IO_1V8 간선을 구간별 일정 폭으로 정리하고, RX_1V1과 USB_EEDO의 되꺾임을 수정했다. 누적 비정형 직선은 1,170 → **1,072개**, 두 직선의 방향 변화가 45.1°를 넘는 곳은 193 → **157곳**이다. 외곽 30.00 × 50.95 mm를 독립 Gerber 파서로 대조했다. [각도·이격 검토](a3-track-angle-review.md) · [전원·USB 수정 전후](../review/a3-direct-monitor/a3-rail-geometry-comparison.png) · [잔여 위치 지도](../review/a3-direct-monitor/a3-rail-geometry-remaining.png)
+현행 A3에서 PCIe HOST_TX P/N의 골드핑거·비아 진입을 45°로 다시 그렸다. 선폭 0.125 mm, 평행 본선 간격 0.200 mm, 전체 CAD 길이차 1 µm 이하다. 누적 비정형 직선은 1,170 → **1,068개**, 두 직선의 방향 변화가 45.1°를 넘는 곳은 193 → **157곳**이다. 외곽 30.00 × 50.95 mm를 독립 Gerber 파서로 대조했다. [각도·이격 검토](a3-track-angle-review.md) · [TX 진입부 수정 전후](../review/a3-direct-monitor/a3-tx-launch-comparison.png) · [잔여 배선 지도](../review/a3-direct-monitor/a3-tx-launch-remaining.png)
 
 B.Cu의 U32 USB 전원 스위칭 배선과 VOS를 짧게 다시 그렸다. SW 트랙은 4.625 → 3.999 mm, VOS는 7.017 → 6.609 mm다. 패드 출구를 벗어난 뒤 VOS에서 SW 동박까지의 최소 이격은 0.314 → 0.354 mm다. [환경 기하 검토](emi-noise-layout.md#현행-u32-스위칭-노드와-vos-배선) · [U32 배선 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
 
