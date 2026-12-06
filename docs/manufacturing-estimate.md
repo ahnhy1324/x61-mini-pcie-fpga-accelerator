@@ -27,6 +27,26 @@ A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마
 
 현행 A3의 Ø0.15 mm 비아 138곳에 Ø0.182 mm와 Ø0.190 mm 드릴을 각각 적용한 CAD 복제본을 검사했다. Ø0.35 mm 랜드의 명목 환형 링은 0.100 mm에서 각각 0.084 / 0.080 mm로 줄었다. 두 시험 모두 환형 링 138건, 홀–동박 199건, 홀–홀 1건이 검출됐다. 이 시험은 기존 동박으로 보정 공구가 들어갈 때의 간격을 확인한다. 제작사는 실제 공구·도금 후 내경·잔여 링·등록 공차를 확인해야 한다. [별도 시험판 검사 수치](data/a3-drill-compensation-trials.json)
 
+### 보정 드릴과 Ø0.35 mm 랜드의 치수 여유
+
+Gerber X2 8개 동박층에서 Ø0.35 mm 원형 비아 랜드를 층마다 138개 확인했다. Excellon의 PTH·NPTH 홀과 슬롯 657개를 CAD의 지름·좌표·슬롯 축과 대조했다. 가장 큰 CAD–Excellon 중심차는 0.675 µm다. Ø0.15 mm 비아 중 40곳이 Type VII 대상이며 모재 드릴, 도금 직후 내경, 수지 충전과 동 캡을 순서대로 검토한다. [138개 좌표별 CSV](data/a3-drill-envelope.csv) · [보정 위치 지도](../review/assets/manufacturing/a3-drill-envelope.svg)
+
+| Ø0.150 mm 설계 홀에 적용한 공구 | Ø0.150 mm 개구가 되는 예시 홀 벽 도금 | Ø0.350 mm 랜드의 명목 링 | 3 mil 링까지 남는 반경 여유¹ | 두 비아 클래스 보정 시 최소 홀–홀 이격 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.182 mm | 16 µm | 0.084 mm | 7.3 µm | 0.23283 mm |
+| 0.190 mm | 20 µm | 0.080 mm | 3.3 µm | 0.22483 mm |
+| 0.200 mm | 25 µm | 0.075 mm | −1.7 µm | 0.21483 mm |
+
+¹ 공구 외경 기준 환형 링에서 Ø0.150 mm 비아의 최대 Excellon 중심차 0.5 µm를 차감했다. PCBWay 공개표의 3 mil을 계산 기준으로 사용했다. 실제 공급사의 링 측정 기준, 홀 벽 도금의 상한, 내층 등록과 식각 공차는 개별 승인이 필요하다. 반경 손실을 20 µm로 가정하면 Ø0.182 mm 공구에는 Ø0.3744 mm 랜드가 필요하다. 고정된 주변 동박과 0.130 mm를 띄우면서 해당 크기로 확대할 공간이 부족한 곳은 **46개**, 그중 **Type VII 11개**다. [PCBWay Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [Type VII 공정](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
+
+Ø0.182 mm를 작은 비아에만 적용하면 최소 홀 간격은 0.24883 mm다. Ø0.200 mm 비아도 같은 +32 µm를 적용하면 **일곱 쌍**이 프로젝트 0.250 mm 목표보다 좁아진다. 가장 가까운 쌍은 `USB_CC_HIGH_N`의 CAM 좌표 (121.475, −84.125)와 (121.910, −84.190) mm이며, 나머지 여섯 쌍은 Ø0.200 mm끼리다. 두 클래스 모두 보정한 KiCad 복제본에서도 같은 일곱 쌍이 잡혔고, 프로젝트 규칙으로 환형 링 199건과 홀–동박 210건을 추가로 검출했다. 실제 배포 원본의 DRC·미연결·회로도 대조는 각각 0건이다. Ø0.182 mm 공구에서 고정된 타 넷 동박까지의 명목 최단 거리는 0.214 mm다. [공구별 계산과 일곱 쌍 전체 좌표](data/a3-drill-envelope.json) · [KiCad 두 클래스 보정 시험](data/a3-drill-compensation-trials.json)
+
+현행 PCB와 검토 ZIP을 갱신한 뒤 KiCad Python에서 다음 명령으로 검증 수치와 지도를 다시 생성한다.
+
+```text
+python scripts/check_a3_drill_envelope.py --csv docs/data/a3-drill-envelope.csv --json docs/data/a3-drill-envelope.json --svg review/assets/manufacturing/a3-drill-envelope.svg
+```
+
 PCBWay 공개 계산값에는 이 특수 가공의 수락 여부가 확인되지 않았다. Eurocircuits의 특수 45° 베벨 조건에서 내층 동박 최소 이격은 1.00 mm이고 A3는 **1.55 mm**다. 같은 지침의 접점 뿌리 기준 2.00 mm 이격에 비해 A3 최인접 외층 비접점 패드는 **2.28 mm**, 도금 비아 홀은 **0.25 mm**다. Eurocircuits를 검토할 경우 이 비아에 해당 조건이 적용되는지와 예외 공정을 확인해야 한다. 0.15 mm Type VII와 0.50 mm 도금 슬롯도 함께 검토한다. ALLPCB 공개표의 최소 도금 슬롯 폭은 0.70 mm다. [PCBWay 공정 한계](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 베벨 공차](https://www.pcbway.com/helpcenter/ordering_parameter_instruction/Edge_Connector.html) · [Eurocircuits 특수 베벨](https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/edge-connectors/) · [ALLPCB 가공 능력](https://www.allpcb.com/advanced_pcb_manufacturing_capability.html) · [현행 접점·비아 검사 수치](data/a3-routed-fabrication-edge.json)
 
 ## 과거 계산기에 입력한 설계

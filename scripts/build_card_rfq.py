@@ -141,6 +141,14 @@ def make_routed_archive(output):
         ipc = archive.read('CAM-REVIEW-ONLY/A3.ipc')
     assert Counter(Path(name).suffix for name in cam) == {'.gbr': 15, '.drl': 2}
     assert digest(via) == via_hash and digest(ipc) == ipc_hash and ipc.rstrip().endswith(b'999')
+    envelope_path = ROOT / 'docs/data/a3-drill-envelope.json'
+    envelope_bytes = envelope_path.read_bytes()
+    envelope = json.loads(envelope_bytes)
+    coordinates = checked_file('docs/data/a3-drill-envelope.csv', envelope['csv_sha256'])
+    process_map = checked_file('review/assets/manufacturing/a3-drill-envelope.svg', envelope['diagram_sha256'])
+    assert envelope['source_PCB_sha256'] == board_sha
+    assert envelope['source_CAM_sha256'] == {name: sha for name, sha in hashes.items()
+                                             if name.endswith(('_Cu.gbr', '.drl'))}
     job_data = json.loads(job)
     assert job_data['GeneralSpecs']['BoardThickness'] == stack['metal_to_metal_mm']
     assert job_data['GeneralSpecs']['LayerNumber'] == len(stack['copper_order']) == 8
@@ -155,6 +163,9 @@ def make_routed_archive(output):
         'A3-stackup.csv': csv_bytes(['name', 'material', 'thickness_mm', 'Dk'], stack['layer_rows']),
         'A3-contact-edge-audit.json': edge,
         'A3-drill-compensation-trials.json': trials,
+        'A3-drill-envelope.json': envelope_bytes,
+        'A3-drill-envelope.csv': coordinates,
+        'A3-drill-envelope.svg': process_map,
         'A3-stackup-and-edge.svg': drawing,
         'A3-contact-bevel.svg': contact_edge,
         'a3-routed-cam-rfq.md': (ROOT / 'docs/manufacturing/a3-routed-cam-rfq.md').read_bytes(),
