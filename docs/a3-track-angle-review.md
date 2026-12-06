@@ -1,0 +1,15 @@
+# A3 배선 각도 검토
+
+배선 중심선을 전수 검사했다. 수평·수직 또는 45° 대각선에서 좌표 차이가 2 µm를 넘는 선분은 1,369 → 1,335개다. 길이 5 mm 이상인 선분은 24 → 12개이며, SLOT_3V3는 19 → 9개다. 좌표 허용치는 KiCad의 반올림 오차와 의미 있는 경로 편차를 구별하기 위한 검사 기준이다. ERC·DRC·미연결·회로도 대조는 모두 0건이다. [정량 검사](data/a3-track-angle-review.json) · [배선 전후 확대](../review/a3-direct-monitor/a3-track-angle-comparison.png)
+
+| 변경 | 검증 |
+|---|---|
+| In3 SLOT_3V3 | 1.00 mm 폭의 골드핑거 양전원 간선은 길게 비스듬했던 부분을 수평·수직과 45°로 다시 이었다. 두 접점과 기존 비아를 연결했고, 새 비아를 추가하지 않았다. |
+| 나머지 전원·저속 신호 | VIN_PROTECTED, RAW_2V5, USB_AUX3V3, CORE_EN과 기타 제어선의 국부 구간을 정리했다. 전체 23개 경로에서 기존 46개 선분을 92개로 다시 그렸다. 수정 구간의 폭과 모든 기존 비아 좌표를 확인했다. |
+| 전면 PCIe HOST_RX | 본선의 P/N을 함께 이동했다. 각 선폭 0.125 mm, 동박 간격 0.200 mm, 수정 구간의 P/N 길이 차 1 µm 미만이다. 두 선의 경로 길이는 각각 약 0.318 mm 증가했다. |
+| 기준면 | PCIe·REFCLK·USB의 24개 검사 구간을 전후 대조했다. HOST_RX 중심선의 커넥터·비아 진입부 외 접지 단절은 0 mm다. RX_N의 인접 기준면 검사 폭 내 접지 없는 면적은 0.171 → 0.197 mm²다. 실제 채널 파형과 임피던스는 실물 검증 대상이다. |
+| 제조 데이터 | 8층 동박과 모든 제조 레이어를 다시 출력했다. 드릴·슬롯 657개와 U1의 381개 구리 랜드·마스크가 CAD와 대조됐다. 독립 파서에서 동박 6장의 형상 변경을 확인했다. |
+
+남은 1,335개에는 패드·비아 진입부, 고속 차동쌍, 전원 간선이 함께 들어 있다. 5 mm 이상 남은 경로는 USB_VBUS_DET, USB_EEDATA, USB_EECS, INPUT_OK, JTAG 신호 등이다. PCB의 모든 비정형 배선이 정리됐다는 판정은 아직 할 수 없다. ZIP의 `Evidence/track-angle-inventory.json`에 전수 목록의 층·넷·폭·좌표를 넣었다. [검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+새 연결의 경로 선택은 KiCad의 H/V/45 방식을 따른다. 고속 차동쌍 검토에서는 길이, P/N 간격과 아래 기준면도 함께 본다. [KiCad PCB Editor](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode) · [TI High Speed Layout Guidelines](https://www.ti.com/lit/an/scaa082a/scaa082a.pdf#page=14)

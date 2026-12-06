@@ -2,6 +2,10 @@
 
 A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 선폭을 수정하고 17장 회로도의 넷리스트와 CAM을 재검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
+## 배선 각도 추가 검토
+
+In3 슬롯 전원과 F.Cu PCIe RX를 포함해 23개 경로를 수평·수직·45°로 다시 그렸다. 5 mm 이상 비정형 선분이 24 → 12개로 줄었고 전수 집계는 1,369 → 1,335개다. 표의 전원 선폭 수정은 직전 판본의 기록이다. [각도 검토·잔여 위치](a3-track-angle-review.md) · [수정 전후](../review/a3-direct-monitor/a3-track-angle-comparison.png)
+
 ## 최신 A3 항목별 판정
 
 [확대 도면과 양면 3D 검토 화면](../review/index.html#current-a3) · [검증 JSON과 각 파일의 해시](data/a3-p0-p2-reverification.json) · [PCBWay 견적용 CAM](../review/a3-routed-cam-rfq.zip)
