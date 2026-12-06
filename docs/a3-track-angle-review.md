@@ -1,6 +1,26 @@
 # A3 배선 각도 검토
 
-## 현행 A3 설정·LED·전원 접속부 45° 정리
+## 현행 A3 45° 배선과 기판 외곽
+
+8층 A3에서 19개 넷의 104개 구간을 수정했다. `SPI_CS_N` 북쪽은 `USB_EEDATA` 비아 서쪽에서 대각선–수직–대각선 3개로 이었다. 선폭 0.10 mm에서 6.870 → 5.948 mm가 됐고, 다른 넷 동박과 홀까지 각각 0.17843 mm와 0.27843 mm다. USB-C의 `USB_VBUS_5V` 접점 주변 0.30 mm 굽힘 세 곳, F.Cu의 0.80 mm 코어 전원, In3의 1.00 mm 슬롯 전원, In5의 0.30 mm SERDES 전원 두 곳을 45° 중심선으로 고쳤다. [5개 구역 전후 확대](../review/a3-direct-monitor/a3-miter-comparison.png) · [KiCad 45° 배선 모드](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode)
+
+| 검사 | 수정 전 | 수정 후 |
+| --- | ---: | ---: |
+| 수평·수직·45°에서 벗어난 직선 | 818 | **726** |
+| 그중 1 mm 이상 | 154 | **91** |
+| 그중 2 mm 이상 | 15 | **13** |
+| 두 트랙 접합에서 방향 변화 45.1° 초과 | 66 | **43** |
+| 두 트랙 접합에서 방향 변화 89.99° 이상 | 35 | **17** |
+| 최대 방향 변화 | 92.17° | **90.00°** |
+| 전체 트랙 | 5,481 | **5,528** |
+
+직선 판정은 좌표 허용 오차 0.002 mm를 사용한다. 꺾임 집계는 패드·비아 중심과 세 갈래 이상 분기를 제외한다. 새 비정형 직선과 더 급해진 접합은 0건이다. 새 직선 227개 중 일부는 직각을 두 번의 45° 꺾임으로 바꾸면서 생겼다. 비정형 직선은 B.Cu 263개, F.Cu 202개, In2 47개, In3 96개, In4 38개, In5 80개다. In3 `INIT_N`은 배선 금지 구역을 침범한 시험 경로를 제외하고 기존 배선을 유지했다. 상면 `CORE_1V1`의 같은 넷 동박 사이 삼각형 틈과 In5 `SERDES_1V1`의 잔여 선폭 전환은 확대 이미지와 좌표 증빙에서 확인할 수 있다. [층별 잔여 위치](../review/a3-direct-monitor/a3-miter-remaining.png) · [수정 좌표와 연결 검사](data/a3-miter-review.json)
+
+기판 외곽을 구성하는 수평·수직 직선 15개와 원호 5개를 CAD에서 대조했다. 30.00 × 50.95 mm 크기, Mini PCIe 키 홈, USB-C 절개, 가공 반경이 Gerber `Edge.Cuts`와 일치한다. 패드, 비아 651개와 드릴·슬롯 657개를 대조했다. 바뀐 구간의 다른 넷 동박 및 홀까지 최소 이격은 0.13891 mm와 0.23891 mm다. 회로도 넷 418개, 변경 넷 19개의 저장 동박 연결, PCIe·REFCLK·USB 고속 객체 172개와 기준면 검사 창 24곳도 대조했다. [외곽·BGA·드릴 중첩](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [가공 치수](data/a3-routed-fabrication-edge.json)
+
+ERC·DRC·미연결·회로도 대조 각 0건이다. Gerber 15개와 드릴 2개를 독립 파서로 다시 읽었고, BGA 랜드와 마스크 각 381개, BOM 301행, CPL 271행과 STEP을 확인했다. 64개 수동 과도 모델의 최저 감시 여유는 +0.584 mV다. FPGA 1.8 V 볼 하나에 0.10 A를 부과한 85°C 동박 모델에서는 최악 감지점 대비 볼 강하가 1.29310 → 1.29392 mV다. 실물 전원·열·신호 검증과 제조사 CAM 검토가 남아 있다. [통합 검토](../review/index.html#current-a3) · [KiCad·제조 출력·검사 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 이전 A3 설정·LED·전원 접속부 45° 정리
 
 기존 8층에서 국부 **13개 구간**을 고쳤다. `PG_BUF`는 U10.4의 패드에서 나오자마자 되꺾이던 형태를 없애고 `CORE_EN`과 `SPI_IO3` 비아 사이를 45°로 이었다. 이 구간은 기존 0.125/0.100 mm 폭을 쓰며 중심선 길이가 2.93 → 2.54 mm다. `SPI_CS_N` 남쪽 우회부는 폭 0.100 mm에서 4.40 → 4.09 mm로 줄였다. `USB_CC2`·`USB_JTAG_SELECT`·`LED_DONE_K`의 급한 굽힘과 C136 근처의 `SELECTED_3V3` 접속부도 정리했다. [같은 배율의 7개 구간 전후 확대](../review/a3-direct-monitor/a3-control-corner-comparison.png) · [KiCad 45° 배선 방식](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#track-corner-mode)
 
