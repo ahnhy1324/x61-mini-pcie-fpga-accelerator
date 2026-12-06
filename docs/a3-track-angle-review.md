@@ -1,12 +1,22 @@
 # A3 배선 각도 검토
 
-## 현행 A3 FT 전원 허가선과 EEPROM 클록
+## 현행 A3 USB 전원 허가선과 인접 전원 비아
+
+In4.Cu의 USB_PWREN_N에서 79.34° 방향 전환을 수평·수직·45° 배선으로 바꿨다. 일정 폭 0.100 mm이며 인접한 VIN_PROTECTED 및 USB_CC1 비아 사이를 통과한다. USB_AUX3V3 인출은 0.180 mm 일정 폭의 45°와 짧은 수직 인입으로 바꿨다. USB_FT3V3 관통 비아를 (127.050, 78.390) mm에서 (127.000, 78.390) mm로 옮기고 In4의 0.300 mm 두 가지와 B.Cu의 0.180 mm R52 인출을 다시 연결했다. 이동한 비아의 랜드와 드릴은 0.400/0.200 mm다.
+
+USB_PWREN_N의 최소 동박 이격은 0.137987 mm, 드릴 이격은 0.237987 mm다. 이동한 비아는 8개 층에서 다른 넷 동박과 0.147 mm 이상 떨어져 있으며 타 드릴과의 최소 홀 간격은 0.409 mm다. 인접한 GND 포어(In1·In6)와 IO_1V8 포어(In4)를 다시 채웠다. PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳과 U1 BGA 랜드·마스크 각 381개가 일치한다.
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 넷리스트 418개와 수정한 세 넷의 패드 연결을 대조했다. Gerber 8개 동박층에서 이동한 랜드를 확인했다. PTH에서 옮긴 0.200 mm 홀 1개를 확인했고, IPC-D-356에서 같은 비아 좌표 1개가 바뀌었다. 전체 드릴·슬롯 657개는 CAD와 일치한다. 64개 전원 과도 모델의 최소 감시 여유는 0.67676 mV이며 실물 부하와 온도 계측이 남아 있다.
+
+45.1° 초과 접합은 **12 → 11곳**, 비정형 선분은 **669 → 665개**다. 2 mm 이상 비정형 선분과 두 트랙 사이의 직각 접합은 각각 0개다. [수정 전후](../review/a3-direct-monitor/a3-in4-pwren-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-in4-pwren-remaining.png) · [검증 기록](data/a3-in4-pwren-review.json)
+
+## 이전 A3 FT 전원 허가선과 EEPROM 클록
 
 In3.Cu에서 FT_PWREN_N과 USB_EECLK의 경로를 함께 지정했다. FT_PWREN_N의 63.43° 방향 전환을 45° 이하로 정리하고 USB_EECLK의 0.025 mm 계단 구간을 없앴다. 기존 0.100 mm 폭을 유지한 수평·수직·45° 선분이며 FT_PWREN_N은 3 → 5개, USB_EECLK는 13 → 3개다. 비아 651개, 부품 위치와 8층 적층은 이전과 일치한다. 수정 구간의 최소 동박 이격은 0.1375 mm, 최소 드릴 이격은 0.2375 mm다.
 
 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 넷리스트의 418개 넷과 보관본의 핀 대응이 일치하며 수정한 두 넷의 물리 패드를 모두 대조했다. 독립 CAM 읽기에서 In3.Cu에만 형상 차이가 있었고, BGA 패드·마스크 381개씩과 드릴·슬롯 657개를 대조했다. PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳이 일치한다. In3 코어 포어를 다시 채운 뒤 재계산한 64개 과도 모델의 최소 저전압 감시 여유는 0.67676 mV다.
 
-45.1° 초과 접합은 **13 → 12곳**, 비정형 선분은 **670 → 669개**다. 2 mm 이상 비정형 선분과 두 트랙 사이의 직각 접합은 각각 0개다. In4의 USB_PWREN_N은 시험 경로가 VIN_PROTECTED와 USB_AUX3V3 비아의 동박에 각각 약 0.095 mm와 0.089 mm까지 접근했다. 인접 경로까지 검토해야 할 항목으로 남겼다. [수정 전후](../review/a3-direct-monitor/a3-compact-controls-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-compact-controls-remaining.png) · [검증 기록](data/a3-compact-controls-review.json)
+45.1° 초과 접합은 **13 → 12곳**, 비정형 선분은 **670 → 669개**다. 2 mm 이상 비정형 선분과 두 트랙 사이의 직각 접합은 각각 0개다. In4의 USB_PWREN_N은 시험 경로가 VIN_PROTECTED와 USB_AUX3V3 비아의 동박에 각각 약 0.095 mm와 0.089 mm까지 접근했다. 이 단계에서는 해당 후보를 보류했다. 현행 In4의 수정은 위에 기록했다. [수정 전후](../review/a3-direct-monitor/a3-compact-controls-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-compact-controls-remaining.png) · [검증 기록](data/a3-compact-controls-review.json)
 
 ## 이전 A3 상태 신호와 전원 분기
 

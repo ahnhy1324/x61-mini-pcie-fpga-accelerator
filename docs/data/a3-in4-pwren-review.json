@@ -1,0 +1,4376 @@
+{
+  "before_sha256": "1b7b68b45e932c0f61f68c4a2857f7f67f9cee525d5a68dcf1e34b6cc94fca3f",
+  "after_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+  "counts_before_after": [
+    {
+      "tracks": 5544,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    },
+    {
+      "tracks": 5549,
+      "vias": 651,
+      "footprints": 308,
+      "copper_layers": 8
+    }
+  ],
+  "off_angle_straights_before_after": [
+    669,
+    665
+  ],
+  "off_angle_by_layer_before_after": [
+    {
+      "B.Cu": 255,
+      "F.Cu": 190,
+      "In2.Cu": 45,
+      "In3.Cu": 74,
+      "In4.Cu": 35,
+      "In5.Cu": 70
+    },
+    {
+      "B.Cu": 255,
+      "F.Cu": 190,
+      "In2.Cu": 45,
+      "In3.Cu": 74,
+      "In4.Cu": 31,
+      "In5.Cu": 70
+    }
+  ],
+  "off_angle_by_length_before_after": [
+    {
+      "1": 59,
+      "2": 0,
+      "3": 0
+    },
+    {
+      "1": 59,
+      "2": 0,
+      "3": 0
+    }
+  ],
+  "sharp_joins_before_after": [
+    12,
+    11
+  ],
+  "largest_turn_before_after_degrees": [
+    83.146345,
+    83.146345
+  ],
+  "no_new_off_angle_or_sharp_joins": true,
+  "outline_mm": [
+    30,
+    50.95
+  ],
+  "axis_aligned_outline_segments": 15,
+  "designed_outline_arcs": 5,
+  "edited_routes": [
+    {
+      "row": "USB power-enable dogleg",
+      "net": "USB_PWREN_N",
+      "layer": "In4.Cu",
+      "removed_ids": [
+        "8c3f3b9c-7242-4e5b-817f-c709593b8984",
+        "0fa1870c-0e71-4c89-b57e-4fa9c22a9e45",
+        "cdb9ef8f-2189-49ae-a975-5cfab41498cd",
+        "4a65a86d-215e-4435-befe-bf29e6cad29b",
+        "0154ff60-b79e-4469-936d-037884e8e980",
+        "3a1c0106-cd53-4208-bb7b-6d8af3f8f26b"
+      ],
+      "added_ids": [
+        "6f058798-d13a-47ae-bc81-abfaf5d62847",
+        "10e5feb5-6d69-41e8-be26-20f75ad72d0f",
+        "d43ef7c3-3817-48f8-8faf-3f4c3b23c393",
+        "c20ca6c1-9c93-4c55-90b9-73f6aaa27efe",
+        "0808f8af-80b8-4822-b941-ce021b65ea6a",
+        "ae82dd49-696f-4bad-9cab-abd757e721f5",
+        "9ae2fccd-ec03-446b-9a4b-3b81f153eb71",
+        "72dcefdf-fd76-4674-811a-cb88b76471fd",
+        "29b18f83-1e85-4a53-ad7b-68d7f8f65699"
+      ],
+      "before_segments_mm": [
+        [
+          [
+            123.526292,
+            77.965
+          ],
+          [
+            127.259221,
+            77.965
+          ]
+        ],
+        [
+          [
+            127.259221,
+            77.965
+          ],
+          [
+            127.30123,
+            78.007009
+          ]
+        ],
+        [
+          [
+            127.30123,
+            78.007009
+          ],
+          [
+            127.467682,
+            78.368505
+          ]
+        ],
+        [
+          [
+            127.467682,
+            78.368505
+          ],
+          [
+            127.907452,
+            78.580894
+          ]
+        ],
+        [
+          [
+            127.662013,
+            79.48959
+          ],
+          [
+            127.907452,
+            78.580894
+          ]
+        ],
+        [
+          [
+            127.662013,
+            79.48959
+          ],
+          [
+            127.662013,
+            81.897987
+          ]
+        ]
+      ],
+      "before_widths_mm": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "after_vertices_mm": [
+        [
+          123.526292,
+          77.965
+        ],
+        [
+          127.19,
+          77.965
+        ],
+        [
+          127.37,
+          78.145
+        ],
+        [
+          127.37,
+          78.233
+        ],
+        [
+          127.567,
+          78.43
+        ],
+        [
+          127.633,
+          78.43
+        ],
+        [
+          127.843,
+          78.64
+        ],
+        [
+          127.843,
+          79.1
+        ],
+        [
+          127.662013,
+          79.280987
+        ],
+        [
+          127.662013,
+          81.897987
+        ]
+      ],
+      "segment_widths_mm": [
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1,
+        0.1
+      ],
+      "centerline_before_after_mm": [
+        8.028343248834188,
+        7.980805631126231
+      ],
+      "minimum_foreign_copper_clearance_mm": [
+        0.1379870000000096,
+        "USB_AUX3V3",
+        "PCB_VIA"
+      ],
+      "minimum_foreign_drill_clearance_mm": [
+        0.23798700000001816,
+        "USB_AUX3V3",
+        "PCB_VIA"
+      ]
+    },
+    {
+      "row": "USB auxiliary power diagonal at the via",
+      "net": "USB_AUX3V3",
+      "layer": "In4.Cu",
+      "removed_ids": [
+        "ad5f4652-4c17-47c9-bd07-7c5a04822266"
+      ],
+      "added_ids": [
+        "3d005a9d-3951-4aea-a818-be72513f12a5",
+        "88e46f85-6a23-46fe-940d-75b2caa5d89e"
+      ],
+      "before_segments_mm": [
+        [
+          [
+            128.05,
+            79.64
+          ],
+          [
+            128.25,
+            79.3
+          ]
+        ]
+      ],
+      "before_widths_mm": [
+        0.18
+      ],
+      "after_vertices_mm": [
+        [
+          128.25,
+          79.3
+        ],
+        [
+          128.05,
+          79.5
+        ],
+        [
+          128.05,
+          79.64
+        ]
+      ],
+      "segment_widths_mm": [
+        0.18,
+        0.18
+      ],
+      "centerline_before_after_mm": [
+        0.3944616584663176,
+        0.4228427124746136
+      ],
+      "minimum_foreign_copper_clearance_mm": [
+        0.15049903709683196,
+        "IO_1V8",
+        "filled zone"
+      ],
+      "minimum_foreign_drill_clearance_mm": [
+        0.7292388155425088,
+        "USB_CC1",
+        "PCB_VIA"
+      ]
+    },
+    {
+      "row": "FT232H supply diagonal and short approach",
+      "net": "USB_FT3V3",
+      "layer": "In4.Cu",
+      "removed_ids": [
+        "42c53d91-4c8d-47aa-adc7-532300f049f4"
+      ],
+      "added_ids": [
+        "0a4e6852-d609-4a0f-a110-9e0eb20c65ef",
+        "6ac91366-a30d-4a68-89f0-7f579b7258b3"
+      ],
+      "before_segments_mm": [
+        [
+          [
+            125.8808,
+            79.5592
+          ],
+          [
+            127.05,
+            78.39
+          ]
+        ]
+      ],
+      "before_widths_mm": [
+        0.3
+      ],
+      "after_vertices_mm": [
+        [
+          125.8808,
+          79.5592
+        ],
+        [
+          125.8808,
+          79.5092
+        ],
+        [
+          127.0,
+          78.39
+        ]
+      ],
+      "segment_widths_mm": [
+        0.3,
+        0.3
+      ],
+      "centerline_before_after_mm": [
+        1.6534984971266278,
+        1.632787819007974
+      ],
+      "minimum_foreign_copper_clearance_mm": [
+        0.15049846169406172,
+        "IO_1V8",
+        "filled zone"
+      ],
+      "minimum_foreign_drill_clearance_mm": [
+        0.3194722215136329,
+        "FT_PWREN_N",
+        "PCB_VIA"
+      ]
+    },
+    {
+      "row": "FT232H supply horizontal approach on In4",
+      "net": "USB_FT3V3",
+      "layer": "In4.Cu",
+      "removed_ids": [
+        "e110b3fe-0489-4059-ae38-af15d67775a8"
+      ],
+      "added_ids": [
+        "ce16a380-023a-4b7d-b006-bd569e53e3d6"
+      ],
+      "before_segments_mm": [
+        [
+          [
+            127.05,
+            78.39
+          ],
+          [
+            121.7361,
+            78.39
+          ]
+        ]
+      ],
+      "before_widths_mm": [
+        0.3
+      ],
+      "after_vertices_mm": [
+        [
+          121.7361,
+          78.39
+        ],
+        [
+          127.0,
+          78.39
+        ]
+      ],
+      "segment_widths_mm": [
+        0.3
+      ],
+      "centerline_before_after_mm": [
+        5.313900000000004,
+        5.263900000000007
+      ],
+      "minimum_foreign_copper_clearance_mm": [
+        0.15049987590762562,
+        "IO_1V8",
+        "filled zone"
+      ],
+      "minimum_foreign_drill_clearance_mm": [
+        0.2600000000000051,
+        "USB_VBUS_5V",
+        "PCB_VIA"
+      ]
+    },
+    {
+      "row": "FT232H local supply from R52",
+      "net": "USB_FT3V3",
+      "layer": "B.Cu",
+      "removed_ids": [
+        "36cdc054-765b-436a-9da5-1e17942cf586"
+      ],
+      "added_ids": [
+        "01ea0ac3-9b97-4407-b1fc-24efaccfdbac"
+      ],
+      "before_segments_mm": [
+        [
+          [
+            126.45,
+            78.39
+          ],
+          [
+            127.05,
+            78.39
+          ]
+        ]
+      ],
+      "before_widths_mm": [
+        0.18
+      ],
+      "after_vertices_mm": [
+        [
+          126.45,
+          78.39
+        ],
+        [
+          127.0,
+          78.39
+        ]
+      ],
+      "segment_widths_mm": [
+        0.18
+      ],
+      "centerline_before_after_mm": [
+        0.5999999999999943,
+        0.5499999999999972
+      ],
+      "minimum_foreign_copper_clearance_mm": [
+        0.3187711354871025,
+        "USB_CC1",
+        "PCB_VIA"
+      ],
+      "minimum_foreign_drill_clearance_mm": [
+        0.4187701904375895,
+        "USB_CC1",
+        "PCB_VIA"
+      ]
+    }
+  ],
+  "removed_track_count": 10,
+  "added_track_count": 15,
+  "netlist_net_count": 418,
+  "drills_and_slots": 657,
+  "U1_Gerber_positive_flashes": {
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": 381,
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": 381
+  },
+  "U1_power_and_ground_and_open_recheck": {
+    "rails": {
+      "GND": [
+        "B14",
+        "B7",
+        "C19",
+        "D4",
+        "F13",
+        "F14",
+        "F7",
+        "F8",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G17",
+        "G4",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "H19",
+        "J10",
+        "J11",
+        "J12",
+        "J14",
+        "J2",
+        "J7",
+        "J9",
+        "K10",
+        "K11",
+        "K12",
+        "K14",
+        "K15",
+        "K6",
+        "K7",
+        "K9",
+        "L10",
+        "L11",
+        "L12",
+        "L9",
+        "M10",
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "M2",
+        "M7",
+        "M9",
+        "N14",
+        "N15",
+        "N6",
+        "N7",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "P7",
+        "P8",
+        "R19",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "U7",
+        "U8",
+        "U9",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V19",
+        "V20",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "W12",
+        "W15",
+        "W16",
+        "W19",
+        "W6",
+        "W7",
+        "Y7",
+        "Y8"
+      ],
+      "CORE_1V1": [
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H8",
+        "H9",
+        "J13",
+        "J8",
+        "K13",
+        "K8",
+        "L13",
+        "L8",
+        "M13",
+        "M8",
+        "N10",
+        "N11",
+        "N12",
+        "N13",
+        "N8",
+        "N9"
+      ],
+      "IO_1V8": [
+        "F10",
+        "F11",
+        "F12",
+        "F9",
+        "H14",
+        "H15",
+        "H6",
+        "H7",
+        "J15",
+        "J6",
+        "L14",
+        "L15",
+        "L6",
+        "L7",
+        "M15",
+        "M6",
+        "P10",
+        "P9"
+      ],
+      "AUX_2V5": [
+        "F15",
+        "F6",
+        "P15",
+        "P6"
+      ],
+      "SERDES_1V1": [
+        "T6",
+        "U6"
+      ],
+      "SERDES_2V5": [
+        "V10",
+        "V11"
+      ],
+      "RX_1V1": [
+        "T8"
+      ],
+      "TX_1V1": [
+        "T10",
+        "T7"
+      ]
+    },
+    "open": [
+      "A10",
+      "A11",
+      "A12",
+      "A13",
+      "A14",
+      "A15",
+      "A16",
+      "A17",
+      "A18",
+      "A19",
+      "A2",
+      "A3",
+      "A4",
+      "A5",
+      "A6",
+      "A7",
+      "A8",
+      "A9",
+      "B1",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B2",
+      "B20",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B8",
+      "B9",
+      "C1",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C2",
+      "C20",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "D1",
+      "D10",
+      "D11",
+      "D12",
+      "D13",
+      "D14",
+      "D15",
+      "D16",
+      "D17",
+      "D18",
+      "D19",
+      "D2",
+      "D20",
+      "D3",
+      "D5",
+      "D6",
+      "D7",
+      "D8",
+      "D9",
+      "E1",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E2",
+      "E20",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "F1",
+      "F16",
+      "F17",
+      "F18",
+      "F19",
+      "F2",
+      "F20",
+      "F3",
+      "F4",
+      "F5",
+      "G1",
+      "G16",
+      "G18",
+      "G19",
+      "G2",
+      "G20",
+      "G3",
+      "G5",
+      "H1",
+      "H16",
+      "H17",
+      "H18",
+      "H2",
+      "H20",
+      "H3",
+      "H4",
+      "H5",
+      "J1",
+      "J16",
+      "J17",
+      "J18",
+      "J19",
+      "J20",
+      "J3",
+      "J4",
+      "J5",
+      "K1",
+      "K16",
+      "K17",
+      "K18",
+      "K19",
+      "K2",
+      "K20",
+      "K3",
+      "K4",
+      "K5",
+      "L1",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L2",
+      "L20",
+      "L3",
+      "L4",
+      "L5",
+      "M1",
+      "M17",
+      "M18",
+      "M19",
+      "M20",
+      "M3",
+      "M4",
+      "M5",
+      "N1",
+      "N16",
+      "N17",
+      "N18",
+      "N19",
+      "N2",
+      "N20",
+      "N3",
+      "N4",
+      "N5",
+      "P1",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P2",
+      "P20",
+      "P3",
+      "P4",
+      "P5",
+      "R16",
+      "R17",
+      "R18",
+      "R20",
+      "R3",
+      "T1",
+      "T11",
+      "T12",
+      "T13",
+      "T14",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T2",
+      "T20",
+      "T3",
+      "T9",
+      "U1",
+      "U15",
+      "U16",
+      "U17",
+      "U18",
+      "U19",
+      "U2",
+      "U20",
+      "V1",
+      "V17",
+      "V18",
+      "W10",
+      "W11",
+      "W13",
+      "W14",
+      "W17",
+      "W18",
+      "W20",
+      "W8",
+      "W9",
+      "Y14",
+      "Y15",
+      "Y16",
+      "Y17",
+      "Y19"
+    ]
+  },
+  "matched_PCIe_USB2_REFCLK_windows": 24,
+  "matched_high_speed_objects": 172,
+  "CAM_changes": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 2,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": {
+      "removed": 2,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "removed": 14,
+      "added": 19
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    },
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": {
+      "removed": 2,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-PTH.drl": {
+      "removed": 1,
+      "added": 1
+    }
+  },
+  "zone_fill_differences": [
+    {
+      "net": "GND",
+      "layer": "In1.Cu",
+      "area_delta_mm2": -0.03461609682744893,
+      "geometry_difference_mm2": 0.04595344050840664,
+      "difference_bounds_mm": [
+        113.555065,
+        77.905413,
+        128.150499,
+        79.014158
+      ]
+    },
+    {
+      "net": "IO_1V8",
+      "layer": "In4.Cu",
+      "area_delta_mm2": -0.018397459563743723,
+      "geometry_difference_mm2": 0.0769858703859801,
+      "difference_bounds_mm": [
+        103.151126,
+        78.6905,
+        128.494809,
+        79.775288
+      ]
+    },
+    {
+      "net": "GND",
+      "layer": "In6.Cu",
+      "area_delta_mm2": -0.03461609682744893,
+      "geometry_difference_mm2": 0.04595344050840664,
+      "difference_bounds_mm": [
+        113.555065,
+        77.905413,
+        128.150499,
+        79.014158
+      ]
+    }
+  ],
+  "minimum_PDN_dynamic_monitor_margin_mV": 0.6767598821607048,
+  "Gerber_Drill_SHA256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "564a8ed8d2227f41317985b151baea2c772828cf96c4dc553eb62e42dbb94a0d",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": "dc1a4b960a33ce2f4460f963c3c63d44cdb9ee7d66672aaa5d4ef22858eb68b4",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": "fe3cb5a1c25da2329ca56bebfceccd6681a4924ce9157ec54236f9d2232549bf",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": "1137876cb57266e92feabc8eceb1a48dc2915aa388444cc8e346b09893f8d30e",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": "d54131e204586370022615fc0da8a55fe25ddda03d1be9f660dd961592aef0f6",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "81353be9c733b67ae73a193816c8f64fc83aedd25b11cbc755ebccd046b12d9a",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": "d2c92435c64fc95d884f30ace2481da55ca9a6c3bb340dfcb002841c57e8e12e",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": "3f2c2472e50e3791061d27be3283839bf2b948e6c7fc1d5f1ad26df0a84748b3",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": "3d768ac4c3276e5da3f0155bace765b8d5ba9a5c1c517736c5f5437a7760f138",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "38b2f843edf56a782e66a929a49a900cb70ec77987b80172572cd84c08562def",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "1dd045df8e7f1955c883d78b5d26bf833cf807007d150c77a43e4b405e498cb7",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "a72441ce42c9cce198e0529bde34d1073a5413324322520147cc1dbddaad98ee",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "b8db110798305f62a1bc2cb580763ef8497c0c2ede86f3f7b667f9cf2da3768d",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "ada0f6a3c67721f06b676f1c5ac62d9e3b7997e20b7c12f3ea26c230efc54d86",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "5e6fa9856489f1930d72bca1eb7b2b7a84f331338a3b7db23c1f5f781ae50577",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "fab3ad1e62893cc872840e0795c3bcd25c6f1952b5a67933ef695dd0ad76ab22",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "c7f9b9208bec2b78edc864897a85202da8864517d4655ed2138628508503ae6f"
+  },
+  "control_and_supply_net_connectivity": [
+    {
+      "pcb_sha256": "1b7b68b45e932c0f61f68c4a2857f7f67f9cee525d5a68dcf1e34b6cc94fca3f",
+      "nets": {
+        "USB_FT3V3": {
+          "source": [
+            "C102",
+            "1"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C102",
+              "1"
+            ],
+            [
+              "C103",
+              "1"
+            ],
+            [
+              "C104",
+              "1"
+            ],
+            [
+              "C105",
+              "1"
+            ],
+            [
+              "C109",
+              "1"
+            ],
+            [
+              "C96",
+              "1"
+            ],
+            [
+              "C97",
+              "1"
+            ],
+            [
+              "FB20",
+              "1"
+            ],
+            [
+              "FB21",
+              "1"
+            ],
+            [
+              "R47",
+              "1"
+            ],
+            [
+              "R49",
+              "1"
+            ],
+            [
+              "R50",
+              "1"
+            ],
+            [
+              "R51",
+              "1"
+            ],
+            [
+              "R52",
+              "1"
+            ],
+            [
+              "U11",
+              "12"
+            ],
+            [
+              "U11",
+              "24"
+            ],
+            [
+              "U11",
+              "39"
+            ],
+            [
+              "U11",
+              "46"
+            ],
+            [
+              "U14",
+              "6"
+            ],
+            [
+              "U41",
+              "5"
+            ]
+          ],
+          "physical_connected_pad_count": 20,
+          "disconnected_pads": []
+        },
+        "USB_PWREN_N": {
+          "source": [
+            "R55",
+            "2"
+          ],
+          "reached_schematic_pins": [
+            [
+              "R55",
+              "2"
+            ],
+            [
+              "TP16",
+              "1"
+            ],
+            [
+              "U30",
+              "6"
+            ],
+            [
+              "U41",
+              "4"
+            ]
+          ],
+          "physical_connected_pad_count": 4,
+          "disconnected_pads": []
+        },
+        "USB_AUX3V3": {
+          "source": [
+            "U13",
+            "1"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C110",
+              "1"
+            ],
+            [
+              "C113",
+              "1"
+            ],
+            [
+              "C130",
+              "1"
+            ],
+            [
+              "C91",
+              "1"
+            ],
+            [
+              "C92",
+              "1"
+            ],
+            [
+              "R132",
+              "1"
+            ],
+            [
+              "R133",
+              "1"
+            ],
+            [
+              "R41",
+              "1"
+            ],
+            [
+              "R42",
+              "1"
+            ],
+            [
+              "R55",
+              "1"
+            ],
+            [
+              "TP13",
+              "1"
+            ],
+            [
+              "U12",
+              "12"
+            ],
+            [
+              "U13",
+              "1"
+            ],
+            [
+              "U15",
+              "13"
+            ],
+            [
+              "U17",
+              "5"
+            ],
+            [
+              "U30",
+              "3"
+            ],
+            [
+              "U30",
+              "5"
+            ]
+          ],
+          "physical_connected_pad_count": 17,
+          "disconnected_pads": []
+        },
+        "CORE_1V1": {
+          "source": [
+            "L2",
+            "2"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C10",
+              "1"
+            ],
+            [
+              "C12",
+              "1"
+            ],
+            [
+              "C13",
+              "1"
+            ],
+            [
+              "C14",
+              "1"
+            ],
+            [
+              "C43",
+              "1"
+            ],
+            [
+              "C44",
+              "1"
+            ],
+            [
+              "C45",
+              "1"
+            ],
+            [
+              "C46",
+              "1"
+            ],
+            [
+              "C47",
+              "1"
+            ],
+            [
+              "C48",
+              "1"
+            ],
+            [
+              "C52",
+              "1"
+            ],
+            [
+              "C53",
+              "1"
+            ],
+            [
+              "C55",
+              "1"
+            ],
+            [
+              "C56",
+              "1"
+            ],
+            [
+              "C59",
+              "1"
+            ],
+            [
+              "C60",
+              "1"
+            ],
+            [
+              "C64",
+              "1"
+            ],
+            [
+              "C65",
+              "1"
+            ],
+            [
+              "C67",
+              "1"
+            ],
+            [
+              "C68",
+              "1"
+            ],
+            [
+              "C69",
+              "1"
+            ],
+            [
+              "C70",
+              "1"
+            ],
+            [
+              "C71",
+              "1"
+            ],
+            [
+              "C72",
+              "1"
+            ],
+            [
+              "FB3",
+              "1"
+            ],
+            [
+              "FB4",
+              "1"
+            ],
+            [
+              "FB5",
+              "1"
+            ],
+            [
+              "L2",
+              "2"
+            ],
+            [
+              "R102",
+              "1"
+            ],
+            [
+              "R139",
+              "1"
+            ],
+            [
+              "TP8",
+              "1"
+            ],
+            [
+              "U1",
+              "H10"
+            ],
+            [
+              "U1",
+              "H11"
+            ],
+            [
+              "U1",
+              "H12"
+            ],
+            [
+              "U1",
+              "H13"
+            ],
+            [
+              "U1",
+              "H8"
+            ],
+            [
+              "U1",
+              "H9"
+            ],
+            [
+              "U1",
+              "J13"
+            ],
+            [
+              "U1",
+              "J8"
+            ],
+            [
+              "U1",
+              "K13"
+            ],
+            [
+              "U1",
+              "K8"
+            ],
+            [
+              "U1",
+              "L13"
+            ],
+            [
+              "U1",
+              "L8"
+            ],
+            [
+              "U1",
+              "M13"
+            ],
+            [
+              "U1",
+              "M8"
+            ],
+            [
+              "U1",
+              "N10"
+            ],
+            [
+              "U1",
+              "N11"
+            ],
+            [
+              "U1",
+              "N12"
+            ],
+            [
+              "U1",
+              "N13"
+            ],
+            [
+              "U1",
+              "N8"
+            ],
+            [
+              "U1",
+              "N9"
+            ]
+          ],
+          "physical_connected_pad_count": 51,
+          "disconnected_pads": []
+        }
+      }
+    },
+    {
+      "pcb_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+      "nets": {
+        "USB_FT3V3": {
+          "source": [
+            "C102",
+            "1"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C102",
+              "1"
+            ],
+            [
+              "C103",
+              "1"
+            ],
+            [
+              "C104",
+              "1"
+            ],
+            [
+              "C105",
+              "1"
+            ],
+            [
+              "C109",
+              "1"
+            ],
+            [
+              "C96",
+              "1"
+            ],
+            [
+              "C97",
+              "1"
+            ],
+            [
+              "FB20",
+              "1"
+            ],
+            [
+              "FB21",
+              "1"
+            ],
+            [
+              "R47",
+              "1"
+            ],
+            [
+              "R49",
+              "1"
+            ],
+            [
+              "R50",
+              "1"
+            ],
+            [
+              "R51",
+              "1"
+            ],
+            [
+              "R52",
+              "1"
+            ],
+            [
+              "U11",
+              "12"
+            ],
+            [
+              "U11",
+              "24"
+            ],
+            [
+              "U11",
+              "39"
+            ],
+            [
+              "U11",
+              "46"
+            ],
+            [
+              "U14",
+              "6"
+            ],
+            [
+              "U41",
+              "5"
+            ]
+          ],
+          "physical_connected_pad_count": 20,
+          "disconnected_pads": []
+        },
+        "USB_PWREN_N": {
+          "source": [
+            "R55",
+            "2"
+          ],
+          "reached_schematic_pins": [
+            [
+              "R55",
+              "2"
+            ],
+            [
+              "TP16",
+              "1"
+            ],
+            [
+              "U30",
+              "6"
+            ],
+            [
+              "U41",
+              "4"
+            ]
+          ],
+          "physical_connected_pad_count": 4,
+          "disconnected_pads": []
+        },
+        "USB_AUX3V3": {
+          "source": [
+            "U13",
+            "1"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C110",
+              "1"
+            ],
+            [
+              "C113",
+              "1"
+            ],
+            [
+              "C130",
+              "1"
+            ],
+            [
+              "C91",
+              "1"
+            ],
+            [
+              "C92",
+              "1"
+            ],
+            [
+              "R132",
+              "1"
+            ],
+            [
+              "R133",
+              "1"
+            ],
+            [
+              "R41",
+              "1"
+            ],
+            [
+              "R42",
+              "1"
+            ],
+            [
+              "R55",
+              "1"
+            ],
+            [
+              "TP13",
+              "1"
+            ],
+            [
+              "U12",
+              "12"
+            ],
+            [
+              "U13",
+              "1"
+            ],
+            [
+              "U15",
+              "13"
+            ],
+            [
+              "U17",
+              "5"
+            ],
+            [
+              "U30",
+              "3"
+            ],
+            [
+              "U30",
+              "5"
+            ]
+          ],
+          "physical_connected_pad_count": 17,
+          "disconnected_pads": []
+        },
+        "CORE_1V1": {
+          "source": [
+            "L2",
+            "2"
+          ],
+          "reached_schematic_pins": [
+            [
+              "C10",
+              "1"
+            ],
+            [
+              "C12",
+              "1"
+            ],
+            [
+              "C13",
+              "1"
+            ],
+            [
+              "C14",
+              "1"
+            ],
+            [
+              "C43",
+              "1"
+            ],
+            [
+              "C44",
+              "1"
+            ],
+            [
+              "C45",
+              "1"
+            ],
+            [
+              "C46",
+              "1"
+            ],
+            [
+              "C47",
+              "1"
+            ],
+            [
+              "C48",
+              "1"
+            ],
+            [
+              "C52",
+              "1"
+            ],
+            [
+              "C53",
+              "1"
+            ],
+            [
+              "C55",
+              "1"
+            ],
+            [
+              "C56",
+              "1"
+            ],
+            [
+              "C59",
+              "1"
+            ],
+            [
+              "C60",
+              "1"
+            ],
+            [
+              "C64",
+              "1"
+            ],
+            [
+              "C65",
+              "1"
+            ],
+            [
+              "C67",
+              "1"
+            ],
+            [
+              "C68",
+              "1"
+            ],
+            [
+              "C69",
+              "1"
+            ],
+            [
+              "C70",
+              "1"
+            ],
+            [
+              "C71",
+              "1"
+            ],
+            [
+              "C72",
+              "1"
+            ],
+            [
+              "FB3",
+              "1"
+            ],
+            [
+              "FB4",
+              "1"
+            ],
+            [
+              "FB5",
+              "1"
+            ],
+            [
+              "L2",
+              "2"
+            ],
+            [
+              "R102",
+              "1"
+            ],
+            [
+              "R139",
+              "1"
+            ],
+            [
+              "TP8",
+              "1"
+            ],
+            [
+              "U1",
+              "H10"
+            ],
+            [
+              "U1",
+              "H11"
+            ],
+            [
+              "U1",
+              "H12"
+            ],
+            [
+              "U1",
+              "H13"
+            ],
+            [
+              "U1",
+              "H8"
+            ],
+            [
+              "U1",
+              "H9"
+            ],
+            [
+              "U1",
+              "J13"
+            ],
+            [
+              "U1",
+              "J8"
+            ],
+            [
+              "U1",
+              "K13"
+            ],
+            [
+              "U1",
+              "K8"
+            ],
+            [
+              "U1",
+              "L13"
+            ],
+            [
+              "U1",
+              "L8"
+            ],
+            [
+              "U1",
+              "M13"
+            ],
+            [
+              "U1",
+              "M8"
+            ],
+            [
+              "U1",
+              "N10"
+            ],
+            [
+              "U1",
+              "N11"
+            ],
+            [
+              "U1",
+              "N12"
+            ],
+            [
+              "U1",
+              "N13"
+            ],
+            [
+              "U1",
+              "N8"
+            ],
+            [
+              "U1",
+              "N9"
+            ]
+          ],
+          "physical_connected_pad_count": 51,
+          "disconnected_pads": []
+        }
+      }
+    }
+  ],
+  "PDN_before_after": {
+    "min_monitor_margin_mV_before_after": [
+      {
+        "CORE_1V1": 3.5200212107969318,
+        "SERDES_1V1": 4.002102866195641,
+        "RX_1V1": 1.0763843916435563,
+        "TX_1V1": 0.6767598821607048
+      },
+      {
+        "CORE_1V1": 3.5200212107969318,
+        "SERDES_1V1": 4.002102866195641,
+        "RX_1V1": 1.0763843916435563,
+        "TX_1V1": 0.6767598821607048
+      }
+    ],
+    "min_upper_margin_mV_before_after": [
+      0.7173667164694919,
+      0.7173667164694919
+    ],
+    "SERDES_FB3p2_to_U1U6_ESR_mOhm_before_after": [
+      15.311647835555544,
+      15.311647835555544
+    ],
+    "CORE_C12p1_to_FB3p1_ESR_mOhm_before_after": [
+      9.950895887029276,
+      9.950895887029276
+    ]
+  },
+  "SELECTED_3V3_series_copper_mOhm_before_after": [
+    14.722031736677012,
+    14.722031736677012
+  ],
+  "turns_at_or_above_89p99_deg_before_after": [
+    0,
+    0
+  ],
+  "manufacturing_clearance": {
+    "changes_to_via_count": 0,
+    "high_speed_and_ground_reference_on_adjacent_layer": {
+      "candidate_references_identical": true
+    }
+  },
+  "VIN_PROTECTED_sheet_DC": {
+    "board_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+    "net": "VIN_PROTECTED",
+    "source": [
+      "U2",
+      "6"
+    ],
+    "ports": [
+      [
+        "U3",
+        "6"
+      ],
+      [
+        "U4",
+        "6"
+      ],
+      [
+        "U5",
+        "6"
+      ],
+      [
+        "NT8",
+        "1"
+      ]
+    ],
+    "meshes": [
+      {
+        "KCL_residual_A": 3.764739631151315e-09,
+        "mesh_vertices": 80193,
+        "transfer_mOhm": [
+          [
+            67.33215005307532,
+            59.5389721976113,
+            64.83089208319129,
+            30.569895219057546
+          ],
+          [
+            59.53897219761118,
+            65.25707420502778,
+            59.53897219331607,
+            30.569895219800724
+          ],
+          [
+            64.83089208319079,
+            59.53897219331581,
+            74.40175358308704,
+            30.569895218310307
+          ],
+          [
+            30.569895219057372,
+            30.569895219800692,
+            30.569895218310364,
+            46.08926270392345
+          ]
+        ],
+        "physical_process": {
+          "copper_layer_count": 8,
+          "copper_center_z_mm": {
+            "F.Cu": 0.0175,
+            "In1.Cu": 0.15190000000000003,
+            "In2.Cu": 0.28690000000000004,
+            "In3.Cu": 0.4419,
+            "In4.Cu": 0.5769,
+            "In5.Cu": 0.7319,
+            "In6.Cu": 0.8669,
+            "B.Cu": 1.0013
+          },
+          "temperature_C": 85,
+          "inner_Cu_um": 24.9,
+          "outer_Cu_um": 28,
+          "via_wall_um": 16,
+          "width_conductivity_factor": 0.95
+        },
+        "max_triangle_area_mm2": 0.015,
+        "pickup_to_u5_at_0p7a": 30.682300855343673
+      },
+      {
+        "KCL_residual_A": 3.7794904983456945e-09,
+        "mesh_vertices": 95761,
+        "transfer_mOhm": [
+          [
+            67.2798357159825,
+            59.5340219915948,
+            64.83218073480097,
+            30.49809023326696
+          ],
+          [
+            59.53402199159487,
+            65.201046430437,
+            59.534021986964014,
+            30.498090234348904
+          ],
+          [
+            64.83218073480066,
+            59.53402198696375,
+            74.40791926827286,
+            30.49809023234151
+          ],
+          [
+            30.498090233266915,
+            30.498090234348815,
+            30.498090232341628,
+            46.11883428977615
+          ]
+        ],
+        "physical_process": {
+          "copper_layer_count": 8,
+          "copper_center_z_mm": {
+            "F.Cu": 0.0175,
+            "In1.Cu": 0.15190000000000003,
+            "In2.Cu": 0.28690000000000004,
+            "In3.Cu": 0.4419,
+            "In4.Cu": 0.5769,
+            "In5.Cu": 0.7319,
+            "In6.Cu": 0.8669,
+            "B.Cu": 1.0013
+          },
+          "temperature_C": 85,
+          "inner_Cu_um": 24.9,
+          "outer_Cu_um": 28,
+          "via_wall_um": 16,
+          "width_conductivity_factor": 0.95
+        },
+        "max_triangle_area_mm2": 0.009,
+        "pickup_to_u5_at_0p7a": 30.736880325151866
+      }
+    ],
+    "materials": "85 C, 24.9 um inner copper, 28 um outer copper, 16 um via wall, 0.95 sheet width conductivity factor",
+    "scope": "Static in-plane sheet conduction of saved copper unions with the via barrels between actual layer centers. Pad and annulus contacts are equipotential. Two mesh refinements, ground and regulator ripple allocated in the input calculation."
+  },
+  "input_report_falling_dropout_margin_mV_before_after": [
+    20.5705564819616,
+    20.5705564819616
+  ],
+  "input_report_maximum_0p70A_pickup_to_U5_drop_mV_before_after": [
+    30.73688032515187,
+    30.73688032515187
+  ],
+  "via_move": {
+    "uuid": "bfc0ca88-a5e4-4f9c-b977-f1316457ffd5",
+    "net": "USB_FT3V3",
+    "start_mm": [
+      127.05,
+      78.39
+    ],
+    "end_mm": [
+      127.0,
+      78.39
+    ],
+    "drill_mm": 0.2,
+    "diameters_mm": {
+      "F.Cu": 0.4,
+      "In1.Cu": 0.4,
+      "In2.Cu": 0.4,
+      "In3.Cu": 0.4,
+      "In4.Cu": 0.4,
+      "In5.Cu": 0.4,
+      "In6.Cu": 0.4,
+      "B.Cu": 0.4
+    },
+    "post_refill_local_clearance": {
+      "F.Cu": {
+        "moved via": {
+          "copper": [
+            0.20877322070225393,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.30877126365934787,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "In1.Cu": {
+        "moved via": {
+          "copper": [
+            0.20049999999999102,
+            "copper",
+            "GND",
+            "zone"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.30049999999999955,
+            "copper",
+            "GND",
+            "zone"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "In2.Cu": {
+        "moved via": {
+          "copper": [
+            0.15999999999999662,
+            "copper",
+            "USB_CC1",
+            "d6085d2a-159c-4d68-829c-e2b9be3101b5"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.2600000000000051,
+            "copper",
+            "USB_CC1",
+            "d6085d2a-159c-4d68-829c-e2b9be3101b5"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "In3.Cu": {
+        "moved via": {
+          "copper": [
+            0.1470688396914352,
+            "copper",
+            "VIN_PROTECTED",
+            "659c5d2a-bfbc-4db2-bdcb-4338cf3d6c89"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.2470687372668673,
+            "copper",
+            "VIN_PROTECTED",
+            "659c5d2a-bfbc-4db2-bdcb-4338cf3d6c89"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "In4.Cu": {
+        "moved via": {
+          "copper": [
+            0.15194774608758627,
+            "copper",
+            "USB_PWREN_N",
+            "c20ca6c1-9c93-4c55-90b9-73f6aaa27efe"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.25194021627149316,
+            "copper",
+            "USB_PWREN_N",
+            "c20ca6c1-9c93-4c55-90b9-73f6aaa27efe"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "USB power-enable dogleg": {
+          "copper": [
+            0.1379870000000096,
+            "copper",
+            "USB_AUX3V3",
+            "626ce98b-e833-4c08-bf9d-03056b6b85fe"
+          ],
+          "hole": [
+            0.23798700000001816,
+            "hole",
+            "USB_AUX3V3",
+            "626ce98b-e833-4c08-bf9d-03056b6b85fe"
+          ]
+        },
+        "USB auxiliary power diagonal at the via": {
+          "copper": [
+            0.15049903709683196,
+            "copper",
+            "IO_1V8",
+            "zone"
+          ],
+          "hole": [
+            0.7292388155425088,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "FT232H supply diagonal and short approach": {
+          "copper": [
+            0.15049846169406172,
+            "copper",
+            "IO_1V8",
+            "zone"
+          ],
+          "hole": [
+            0.3194722215136329,
+            "hole",
+            "FT_PWREN_N",
+            "26bd4be9-a064-44a5-a0cb-970ffe081d83"
+          ]
+        },
+        "FT232H supply horizontal approach on In4": {
+          "copper": [
+            0.15049987590762562,
+            "copper",
+            "IO_1V8",
+            "zone"
+          ],
+          "hole": [
+            0.2600000000000051,
+            "hole",
+            "USB_VBUS_5V",
+            "0fe357b5-b8ec-446e-a987-7821b88760dd"
+          ]
+        }
+      },
+      "In5.Cu": {
+        "moved via": {
+          "copper": [
+            0.20877322070225393,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.30877126365934787,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "In6.Cu": {
+        "moved via": {
+          "copper": [
+            0.20049999999999102,
+            "copper",
+            "GND",
+            "zone"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.30049999999999955,
+            "copper",
+            "GND",
+            "zone"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      },
+      "B.Cu": {
+        "moved via": {
+          "copper": [
+            0.20877322070225393,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.30877126365934787,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "moved drill": {
+          "copper": [
+            0.30877126365934787,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.40877026413523165,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        },
+        "FT232H local supply from R52": {
+          "copper": [
+            0.3187711354871025,
+            "copper",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ],
+          "hole": [
+            0.4187701904375895,
+            "hole",
+            "USB_CC1",
+            "546f61d6-b462-4d0d-828c-61275c0af0a1"
+          ]
+        }
+      }
+    }
+  },
+  "PTH_single_drill_move": {
+    "old_mm": [
+      127.05,
+      78.39,
+      0.2
+    ],
+    "new_mm": [
+      127.0,
+      78.39,
+      0.2
+    ]
+  },
+  "IPC_D_356_single_via_record_before_after": [
+    "317USB_FT3V3        VIA        MD0079PA00X+050020Y-030862X0157Y0000R000S",
+    "317USB_FT3V3        VIA        MD0079PA00X+050000Y-030862X0157Y0000R000S"
+  ],
+  "USB_FT3V3_transfer_model_before_after": [
+    {
+      "board_sha256": "1b7b68b45e932c0f61f68c4a2857f7f67f9cee525d5a68dcf1e34b6cc94fca3f",
+      "source": [
+        "U11",
+        "39"
+      ],
+      "targets": [
+        [
+          "C102",
+          "1"
+        ],
+        [
+          "C103",
+          "1"
+        ],
+        [
+          "C104",
+          "1"
+        ],
+        [
+          "C105",
+          "1"
+        ],
+        [
+          "C109",
+          "1"
+        ],
+        [
+          "C96",
+          "1"
+        ],
+        [
+          "C97",
+          "1"
+        ],
+        [
+          "FB20",
+          "1"
+        ],
+        [
+          "FB21",
+          "1"
+        ],
+        [
+          "R47",
+          "1"
+        ],
+        [
+          "R49",
+          "1"
+        ],
+        [
+          "R50",
+          "1"
+        ],
+        [
+          "R51",
+          "1"
+        ],
+        [
+          "R52",
+          "1"
+        ],
+        [
+          "U11",
+          "12"
+        ],
+        [
+          "U11",
+          "24"
+        ],
+        [
+          "U11",
+          "46"
+        ],
+        [
+          "U14",
+          "6"
+        ],
+        [
+          "U41",
+          "5"
+        ]
+      ],
+      "conductance_mesh_vertices": 69173,
+      "transfer_mOhm": [
+        [
+          70.71292599459346,
+          41.150004947436614,
+          4.5347447913016925,
+          41.15000491610475,
+          70.1758809973552,
+          4.53474479173766,
+          4.541805289199502,
+          4.534744791682767,
+          69.86689075731275,
+          41.150004946015244,
+          41.150004944650924,
+          41.15000494601508,
+          70.17588099649701,
+          70.17588100072503,
+          70.71292599460368,
+          38.48427488900491,
+          4.534744791251645,
+          41.15000491617951,
+          70.17588099736872
+        ],
+        [
+          41.15000494743667,
+          42.47902652814134,
+          4.534744792294224,
+          41.150004925111425,
+          41.15000494168445,
+          4.534744792730194,
+          4.541805290193585,
+          4.5347447926753,
+          41.15000494687065,
+          41.150004955021885,
+          41.150004953657586,
+          41.15000495502172,
+          41.150004941181194,
+          41.15000494366042,
+          41.150004947442596,
+          38.484274897428044,
+          4.5347447922441795,
+          41.15000492518614,
+          41.15000494169233
+        ],
+        [
+          4.534744791301716,
+          4.534744792294238,
+          37.29773759373322,
+          4.534744788841457,
+          4.534744790667818,
+          14.126650054398544,
+          4.534744795096737,
+          16.36363638310063,
+          4.534744791239336,
+          4.534744792137608,
+          4.5347447919872605,
+          4.534744792137585,
+          4.534744790612356,
+          4.534744790885575,
+          4.534744791302375,
+          4.53474479248189,
+          35.945809138164115,
+          4.534744788849702,
+          4.534744790668687
+        ],
+        [
+          41.1500049161048,
+          41.150004925111354,
+          4.534744788841446,
+          280.14594566973614,
+          41.15000491035259,
+          4.5347447892774175,
+          4.5418052867354355,
+          4.534744789222522,
+          41.15000491553877,
+          46.051327709300786,
+          52.04197705231278,
+          46.051327709300615,
+          41.1500049098494,
+          41.150004912328605,
+          41.150004916110795,
+          38.48427486812591,
+          4.534744788791408,
+          257.14459474928293,
+          41.1500049103605
+        ],
+        [
+          70.17588099735511,
+          41.15000494168434,
+          4.534744790667788,
+          41.15000491035248,
+          114.84290321308515,
+          4.534744791103755,
+          4.541805288564609,
+          4.534744791048864,
+          69.86689074754622,
+          41.15000494026295,
+          41.15000493889864,
+          41.150004940262804,
+          88.17471879052246,
+          87.53022822485124,
+          70.17588099736524,
+          38.484274883625275,
+          4.534744790617739,
+          41.1500049104272,
+          110.39896413514984
+        ],
+        [
+          4.53474479173767,
+          4.534744792730192,
+          14.126650054398509,
+          4.534744789277412,
+          4.534744791103773,
+          14.126650055756624,
+          4.534744795532692,
+          14.126650055585616,
+          4.5347447916752905,
+          4.534744792573561,
+          4.534744792423216,
+          4.534744792573542,
+          4.534744791048309,
+          4.534744791321527,
+          4.5347447917383255,
+          4.534744792917846,
+          14.1266500542426,
+          4.534744789285655,
+          4.534744791104638
+        ],
+        [
+          4.541805289199511,
+          4.541805290193579,
+          4.534744795096724,
+          4.541805286735423,
+          4.5418052885646265,
+          4.5347447955326885,
+          6.160519734990146,
+          4.534744795477794,
+          4.541805289137038,
+          4.541805290036705,
+          4.541805289886125,
+          4.541805290036684,
+          4.541805288509078,
+          4.5418052887827205,
+          4.541805289200171,
+          4.541805290381523,
+          4.5347447950466755,
+          4.541805286743679,
+          4.541805288565494
+        ],
+        [
+          4.534744791682775,
+          4.534744792675298,
+          16.363636383100598,
+          4.534744789222518,
+          4.534744791048877,
+          14.126650055585618,
+          4.534744795477796,
+          16.36363638447568,
+          4.534744791620398,
+          4.5347447925186675,
+          4.53474479236832,
+          4.534744792518647,
+          4.534744790993416,
+          4.534744791266633,
+          4.534744791683432,
+          4.534744792862952,
+          16.363636382919996,
+          4.534744789230761,
+          4.534744791049744
+        ],
+        [
+          69.86689075731277,
+          41.15000494687063,
+          4.5347447912393175,
+          41.15000491553878,
+          69.86689074754634,
+          4.5347447916752905,
+          4.5418052891370335,
+          4.534744791620395,
+          77.09088295835103,
+          41.15000494544926,
+          41.150004944084934,
+          41.15000494544911,
+          69.86689074669187,
+          69.86689075090123,
+          69.86689075732292,
+          38.484274888475575,
+          4.534744791189274,
+          41.15000491561353,
+          69.86689074755975
+        ],
+        [
+          41.1500049460153,
+          41.15000495502181,
+          4.534744792137583,
+          46.05132770930076,
+          41.15000494026316,
+          4.534744792573556,
+          4.541805290036716,
+          4.534744792518663,
+          41.150004945449254,
+          47.410832040981404,
+          46.0513277412471,
+          46.89736297909402,
+          41.15000493975982,
+          41.15000494223906,
+          41.15000494602128,
+          38.484274896098825,
+          4.534744792087555,
+          46.05132770938442,
+          41.150004940271
+        ],
+        [
+          41.150004944651016,
+          41.150004953657564,
+          4.534744791987242,
+          52.0419770523128,
+          41.150004938898796,
+          4.534744792423216,
+          4.541805289886127,
+          4.534744792368322,
+          41.150004944085055,
+          46.051327741247086,
+          63.28449916051619,
+          46.05132774124692,
+          41.15000493839554,
+          41.15000494087478,
+          41.150004944657006,
+          38.484274894822846,
+          4.534744791937201,
+          52.04197705240726,
+          41.15000493890669
+        ],
+        [
+          41.150004946015144,
+          41.15000495502172,
+          4.534744792137573,
+          46.051327709300644,
+          41.15000494026293,
+          4.534744792573541,
+          4.541805290036689,
+          4.5347447925186515,
+          41.150004945449155,
+          46.89736297909396,
+          46.051327741246915,
+          48.987063587516545,
+          41.15000493975967,
+          41.15000494223891,
+          41.15000494602109,
+          38.484274896098604,
+          4.534744792087531,
+          46.05132770938428,
+          41.150004940270826
+        ],
+        [
+          70.17588099649662,
+          41.15000494118092,
+          4.534744790612309,
+          41.15000490984905,
+          88.17471879052206,
+          4.534744791048278,
+          4.541805288509048,
+          4.534744790993386,
+          69.86689074669144,
+          41.15000493975953,
+          41.150004938395206,
+          41.15000493975938,
+          125.05540349888966,
+          87.5302282237804,
+          70.17588099650676,
+          38.484274883154434,
+          4.534744790562264,
+          41.15000490992381,
+          88.17471879053905
+        ],
+        [
+          70.17588100072503,
+          41.150004943660356,
+          4.534744790885545,
+          41.1500049123285,
+          87.53022822485129,
+          4.534744791321517,
+          4.54180528878271,
+          4.534744791266623,
+          69.86689075090119,
+          41.15000494223899,
+          41.15000494087465,
+          41.15000494223883,
+          87.53022822378087,
+          88.52562729215231,
+          70.17588100073517,
+          38.48427488547327,
+          4.534744790835502,
+          41.15000491240327,
+          87.5302282248681
+        ],
+        [
+          70.71292599460375,
+          41.15000494744257,
+          4.534744791302359,
+          41.15000491611068,
+          70.17588099736534,
+          4.5347447917383175,
+          4.541805289200165,
+          4.534744791683422,
+          69.86689075732272,
+          41.150004946021184,
+          41.15000494465687,
+          41.15000494602101,
+          70.17588099650716,
+          70.17588100073522,
+          75.09531210464397,
+          38.48427488901049,
+          4.534744791252299,
+          41.150004916185445,
+          70.17588099737895
+        ],
+        [
+          38.484274889004915,
+          38.484274897427994,
+          4.534744792481883,
+          38.48427486812588,
+          38.48427488362533,
+          4.534744792917847,
+          4.541805290381529,
+          4.534744792862959,
+          38.48427488847559,
+          38.48427489609876,
+          38.48427489482284,
+          38.48427489609862,
+          38.4842748831547,
+          38.48427488547331,
+          38.484274889010536,
+          40.147527733288086,
+          4.534744792431836,
+          38.48427486819576,
+          38.48427488363267
+        ],
+        [
+          4.5347447912516605,
+          4.534744792244181,
+          35.94580913816407,
+          4.534744788791403,
+          4.5347447906177605,
+          14.126650054242605,
+          4.534744795046681,
+          16.363636382919996,
+          4.534744791189279,
+          4.534744792087549,
+          4.5347447919372055,
+          4.534744792087529,
+          4.534744790562299,
+          4.534744790835515,
+          4.534744791252319,
+          4.534744792431836,
+          43.490080005792784,
+          4.534744788799644,
+          4.534744790618629
+        ],
+        [
+          41.15000491617946,
+          41.15000492518605,
+          4.534744788849674,
+          257.1445947492828,
+          41.15000491042723,
+          4.534744789285646,
+          4.5418052867436725,
+          4.53474478923075,
+          41.150004915613444,
+          46.05132770938435,
+          52.041977052407226,
+          46.051327709384196,
+          41.150004909924064,
+          41.15000491240326,
+          41.15000491618545,
+          38.48427486819567,
+          4.53474478879964,
+          263.7338766859421,
+          41.15000491043516
+        ],
+        [
+          70.17588099736861,
+          41.150004941692266,
+          4.534744790668663,
+          41.15000491036042,
+          110.39896413514981,
+          4.5347447911046315,
+          4.541805288565487,
+          4.534744791049739,
+          69.86689074755968,
+          41.15000494027089,
+          41.15000493890656,
+          41.150004940270776,
+          88.17471879053952,
+          87.53022822486813,
+          70.1758809973788,
+          38.48427488363271,
+          4.534744790618615,
+          41.15000491043515,
+          110.39896413517111
+        ]
+      ],
+      "illustrative_loads_A": [
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842
+      ],
+      "dc_drop_mV": [
+        4.2108492405212425,
+        3.1444428695245996,
+        0.9039737107363202,
+        5.641054060614127,
+        4.838055558017851,
+        0.6554093268264578,
+        0.4625514366427178,
+        0.6907301635910638,
+        4.233459560115942,
+        3.2780383004763225,
+        3.4201905665541137,
+        3.286334255984391,
+        4.774835847143019,
+        4.575789756054335,
+        4.233914430574641,
+        2.9638099248290053,
+        0.9365649865835419,
+        5.55467475017821,
+        4.814666404976903
+      ],
+      "numerical_current_error_A": 5.820766091346741e-11
+    },
+    {
+      "board_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+      "source": [
+        "U11",
+        "39"
+      ],
+      "targets": [
+        [
+          "C102",
+          "1"
+        ],
+        [
+          "C103",
+          "1"
+        ],
+        [
+          "C104",
+          "1"
+        ],
+        [
+          "C105",
+          "1"
+        ],
+        [
+          "C109",
+          "1"
+        ],
+        [
+          "C96",
+          "1"
+        ],
+        [
+          "C97",
+          "1"
+        ],
+        [
+          "FB20",
+          "1"
+        ],
+        [
+          "FB21",
+          "1"
+        ],
+        [
+          "R47",
+          "1"
+        ],
+        [
+          "R49",
+          "1"
+        ],
+        [
+          "R50",
+          "1"
+        ],
+        [
+          "R51",
+          "1"
+        ],
+        [
+          "R52",
+          "1"
+        ],
+        [
+          "U11",
+          "12"
+        ],
+        [
+          "U11",
+          "24"
+        ],
+        [
+          "U11",
+          "46"
+        ],
+        [
+          "U14",
+          "6"
+        ],
+        [
+          "U41",
+          "5"
+        ]
+      ],
+      "conductance_mesh_vertices": 69090,
+      "transfer_mOhm": [
+        [
+          70.71292599591287,
+          41.15000494805569,
+          4.534744791370272,
+          41.150004916270554,
+          70.17588099860927,
+          4.5347447918062445,
+          4.5418052892681935,
+          4.534744791751357,
+          69.86689075890662,
+          41.15000494657879,
+          41.15000494514664,
+          41.15000494657869,
+          70.17588099764511,
+          70.1758810019681,
+          70.71292599592309,
+          38.48427488958691,
+          4.534744791320231,
+          41.15000491634526,
+          70.17588099862273
+        ],
+        [
+          41.150004948055766,
+          42.47902652834659,
+          4.5347447923172055,
+          41.15000492486338,
+          41.15000494226516,
+          4.534744792753174,
+          4.5418052902165975,
+          4.5347447926982865,
+          41.1500049476514,
+          41.15000495517161,
+          41.15000495373945,
+          41.15000495517148,
+          41.15000494169979,
+          41.15000494423477,
+          41.15000494806173,
+          38.48427489762305,
+          4.534744792267167,
+          41.15000492493809,
+          41.150004942273085
+        ],
+        [
+          4.534744791370298,
+          4.534744792317226,
+          37.2977375937358,
+          4.534744788814493,
+          4.5347447907321765,
+          14.126650054401113,
+          4.534744795099313,
+          16.363636383103206,
+          4.5347447913257435,
+          4.53474479215447,
+          4.534744791996643,
+          4.534744792154451,
+          4.534744790669876,
+          4.534744790949225,
+          4.534744791370962,
+          4.53474479250375,
+          35.9458091381667,
+          4.534744788822726,
+          4.5347447907330505
+        ],
+        [
+          41.15000491627065,
+          41.15000492486343,
+          4.534744788814475,
+          280.14594566826906,
+          41.15000491048005,
+          4.534744789250441,
+          4.5418052867084135,
+          4.534744789195552,
+          41.15000491586627,
+          46.05132770894331,
+          52.04197705182139,
+          46.0513277089431,
+          41.15000490991469,
+          41.15000491244963,
+          41.15000491627661,
+          38.48427486789702,
+          4.534744788764437,
+          257.14459474781586,
+          41.150004910488
+        ],
+        [
+          70.17588099860905,
+          41.15000494226501,
+          4.53474479073214,
+          41.150004910479865,
+          114.65923118519883,
+          4.534744791168109,
+          4.54180528862907,
+          4.534744791113218,
+          69.86689074907494,
+          41.15000494078813,
+          41.15000493935598,
+          41.15000494078807,
+          88.05714161465562,
+          87.41779712910433,
+          70.17588099861923,
+          38.48427488417138,
+          4.5347447906820975,
+          41.15000491055457,
+          110.21529210726338
+        ],
+        [
+          4.534744791806254,
+          4.5347447927531785,
+          14.126650054401088,
+          4.534744789250445,
+          4.53474479116813,
+          14.1266500557592,
+          4.534744795535267,
+          14.126650055588193,
+          4.534744791761696,
+          4.534744792590426,
+          4.534744792432597,
+          4.5347447925904065,
+          4.534744791105825,
+          4.5347447913851795,
+          4.534744791806916,
+          4.534744792939703,
+          14.126650054245173,
+          4.534744789258681,
+          4.534744791169005
+        ],
+        [
+          4.5418052892682015,
+          4.541805290216601,
+          4.534744795099304,
+          4.541805286708416,
+          4.541805288629086,
+          4.534744795535267,
+          6.160519734992725,
+          4.534744795480374,
+          4.541805289223577,
+          4.541805290053596,
+          4.541805289895519,
+          4.541805290053577,
+          4.541805288566685,
+          4.541805288846474,
+          4.541805289268865,
+          4.541805290403417,
+          4.534744795049256,
+          4.541805286716664,
+          4.541805288629961
+        ],
+        [
+          4.534744791751362,
+          4.534744792698282,
+          16.36363638310317,
+          4.5347447891955515,
+          4.534744791113237,
+          14.126650055588193,
+          4.534744795480374,
+          16.363636384478255,
+          4.534744791706803,
+          4.53474479253553,
+          4.534744792377701,
+          4.534744792535512,
+          4.534744791050931,
+          4.534744791330286,
+          4.534744791752022,
+          4.5347447928848075,
+          16.363636382922568,
+          4.5347447892037875,
+          4.534744791114111
+        ],
+        [
+          69.8668907589067,
+          41.15000494765138,
+          4.534744791325718,
+          41.150004915866255,
+          69.8668907490751,
+          4.534744791761687,
+          4.541805289223568,
+          4.534744791706802,
+          77.0908829602444,
+          41.15000494617447,
+          41.15000494474233,
+          41.150004946174384,
+          69.86689074811524,
+          69.86689075241918,
+          69.86689075891684,
+          38.48427488920879,
+          4.534744791275675,
+          41.15000491594095,
+          69.86689074908857
+        ],
+        [
+          41.15000494657893,
+          41.15000495517163,
+          4.534744792154451,
+          46.05132770894332,
+          41.15000494078832,
+          4.53474479259041,
+          4.541805290053594,
+          4.534744792535529,
+          41.15000494617459,
+          47.41083204106901,
+          46.051327741258724,
+          46.89736297918162,
+          41.15000494022293,
+          41.150004942757924,
+          41.15000494658488,
+          38.48427489624183,
+          4.53474479210442,
+          46.051327709026864,
+          41.15000494079618
+        ],
+        [
+          41.15000494514673,
+          41.15000495373944,
+          4.534744791996626,
+          52.04197705182137,
+          41.15000493935613,
+          4.534744792432597,
+          4.5418052898955255,
+          4.534744792377711,
+          41.15000494474238,
+          46.05132774125874,
+          63.284499160442046,
+          46.051327741258575,
+          41.150004938790765,
+          41.15000494132573,
+          41.15000494515269,
+          38.48427489490247,
+          4.534744791946585,
+          52.041977051915886,
+          41.15000493936402
+        ],
+        [
+          41.15000494657874,
+          41.150004955171475,
+          4.534744792154437,
+          46.05132770894311,
+          41.150004940788136,
+          4.534744792590404,
+          4.541805290053578,
+          4.534744792535517,
+          41.15000494617439,
+          46.89736297918158,
+          46.05132774125858,
+          48.98706358760418,
+          41.1500049402228,
+          41.15000494275775,
+          41.1500049465847,
+          38.48427489624173,
+          4.534744792104396,
+          46.05132770902676,
+          41.15000494079605
+        ],
+        [
+          70.17588099764505,
+          41.150004941699734,
+          4.534744790669844,
+          41.15000490991461,
+          88.05714161465578,
+          4.534744791105814,
+          4.541805288566675,
+          4.534744791050926,
+          69.86689074811514,
+          41.150004940222836,
+          41.15000493879067,
+          41.15000494022272,
+          124.79946905235106,
+          87.41779712790347,
+          70.17588099765524,
+          38.484274883642684,
+          4.534744790619802,
+          41.15000490998931,
+          88.0571416146727
+        ],
+        [
+          70.17588100196811,
+          41.150004944234695,
+          4.534744790949197,
+          41.150004912449575,
+          87.41779712910457,
+          4.53474479138517,
+          4.541805288846462,
+          4.534744791330282,
+          69.86689075241912,
+          41.15000494275778,
+          41.15000494132565,
+          41.150004942757704,
+          87.41779712790357,
+          88.1871732431702,
+          70.17588100197831,
+          38.48427488601344,
+          4.534744790899157,
+          41.150004912524274,
+          87.41779712912137
+        ],
+        [
+          70.71292599592297,
+          41.150004948061635,
+          4.534744791370923,
+          41.150004916276494,
+          70.17588099861956,
+          4.534744791806901,
+          4.541805289268853,
+          4.534744791752016,
+          69.86689075891661,
+          41.15000494658478,
+          41.150004945152595,
+          41.150004946584644,
+          70.17588099765533,
+          70.17588100197835,
+          75.09531210596332,
+          38.484274889592484,
+          4.534744791320882,
+          41.15000491635117,
+          70.175880998633
+        ],
+        [
+          38.48427488958699,
+          38.48427489762302,
+          4.534744792503728,
+          38.484274867897035,
+          38.48427488417149,
+          4.534744792939705,
+          4.54180529040342,
+          4.534744792884814,
+          38.48427488920883,
+          38.48427489624185,
+          38.484274894902455,
+          38.48427489624175,
+          38.48427488364276,
+          38.48427488601349,
+          38.484274889592534,
+          40.147527733473524,
+          4.534744792453694,
+          38.48427486796687,
+          38.48427488417891
+        ],
+        [
+          4.534744791320242,
+          4.534744792267168,
+          35.945809138166645,
+          4.534744788764437,
+          4.534744790682118,
+          14.126650054245179,
+          4.534744795049258,
+          16.363636382922575,
+          4.534744791275687,
+          4.534744792104416,
+          4.5347447919465855,
+          4.534744792104395,
+          4.534744790619817,
+          4.534744790899168,
+          4.534744791320905,
+          4.534744792453694,
+          43.49008000579537,
+          4.534744788772671,
+          4.5347447906829945
+        ],
+        [
+          41.15000491634529,
+          41.15000492493813,
+          4.534744788822702,
+          257.14459474781586,
+          41.150004910554685,
+          4.534744789258669,
+          4.541805286716656,
+          4.5347447892037795,
+          41.15000491594087,
+          46.051327709026864,
+          52.04197705191579,
+          46.051327709026666,
+          41.15000490998938,
+          41.15000491252429,
+          41.15000491635129,
+          38.48427486796686,
+          4.534744788772666,
+          263.7338766844751,
+          41.15000491056265
+        ],
+        [
+          70.1758809986226,
+          41.15000494227294,
+          4.534744790733015,
+          41.15000491048778,
+          110.21529210726348,
+          4.5347447911689835,
+          4.541805288629944,
+          4.534744791114093,
+          69.86689074908841,
+          41.15000494079606,
+          41.150004939363896,
+          41.150004940796,
+          88.05714161467257,
+          87.41779712912117,
+          70.1758809986328,
+          38.48427488417879,
+          4.534744790682975,
+          41.1500049105625,
+          110.21529210728461
+        ]
+      ],
+      "illustrative_loads_A": [
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842,
+        0.005263157894736842
+      ],
+      "dc_drop_mV": [
+        4.210849240587719,
+        3.1444428695491986,
+        0.903973710739059,
+        5.641054060594907,
+        4.834911598438174,
+        0.6554093268291966,
+        0.46255143664546083,
+        0.6907301635938026,
+        4.233459560199043,
+        3.2780383004959743,
+        3.420190566567716,
+        3.286334256004044,
+        4.7716594266815475,
+        4.572233191163887,
+        4.233914430641119,
+        2.9638099248522463,
+        0.9365649865862806,
+        5.55467475015899,
+        4.811522445397224
+      ],
+      "numerical_current_error_A": 2.9103830456733704e-11
+    }
+  ],
+  "USB_AUX3V3_transfer_model_before_after": [
+    {
+      "board_sha256": "1b7b68b45e932c0f61f68c4a2857f7f67f9cee525d5a68dcf1e34b6cc94fca3f",
+      "source": [
+        "U13",
+        "1"
+      ],
+      "targets": [
+        [
+          "C110",
+          "1"
+        ],
+        [
+          "C113",
+          "1"
+        ],
+        [
+          "C130",
+          "1"
+        ],
+        [
+          "C91",
+          "1"
+        ],
+        [
+          "C92",
+          "1"
+        ],
+        [
+          "R132",
+          "1"
+        ],
+        [
+          "R133",
+          "1"
+        ],
+        [
+          "R41",
+          "1"
+        ],
+        [
+          "R42",
+          "1"
+        ],
+        [
+          "R55",
+          "1"
+        ],
+        [
+          "TP13",
+          "1"
+        ],
+        [
+          "U12",
+          "12"
+        ],
+        [
+          "U15",
+          "13"
+        ],
+        [
+          "U17",
+          "5"
+        ],
+        [
+          "U30",
+          "3"
+        ],
+        [
+          "U30",
+          "5"
+        ]
+      ],
+      "conductance_mesh_vertices": 71714,
+      "transfer_mOhm": [
+        [
+          183.50378518867979,
+          165.9296826717017,
+          80.7308319051243,
+          1.8369505275761882,
+          133.9182303129925,
+          16.474527821024225,
+          16.474527830871114,
+          16.474527819661432,
+          16.47452782365542,
+          118.45161441058394,
+          165.92968262269483,
+          133.9182303117022,
+          183.00023104283324,
+          165.92968267169536,
+          80.73083190516644,
+          80.73083190513377
+        ],
+        [
+          165.9296826716977,
+          307.75259366152954,
+          80.73083181053143,
+          1.8369505254238154,
+          133.91823015607946,
+          16.474527801720868,
+          16.474527811567768,
+          16.474527800358054,
+          16.47452780435205,
+          118.45161427179323,
+          305.32452602576916,
+          133.91823015478892,
+          165.9296826717041,
+          307.7525936615181,
+          80.73083181057338,
+          80.73083181054064
+        ],
+        [
+          80.73083190512429,
+          80.7308318105331,
+          86.81669180985294,
+          1.8369505329058904,
+          80.73083193895945,
+          16.47452786882319,
+          16.474527878670095,
+          16.47452786746037,
+          16.474527871454384,
+          80.73083195961797,
+          80.73083178668949,
+          80.73083193818142,
+          80.73083190512739,
+          80.73083181053006,
+          81.58804616793208,
+          84.43214965343017
+        ],
+        [
+          1.8369505275761913,
+          1.8369505254238623,
+          1.8369505329058973,
+          11.77931115503248,
+          1.836950528346078,
+          1.8369505373351058,
+          1.836950538433063,
+          1.83695053718315,
+          1.8369505376284927,
+          1.8369505288161416,
+          1.8369505248813223,
+          1.8369505283283747,
+          1.8369505275762603,
+          1.8369505254237921,
+          1.836950532906852,
+          1.8369505329061069
+        ],
+        [
+          133.91823031299234,
+          133.91823015608225,
+          80.73083193895947,
+          1.836950528346071,
+          135.03338614479622,
+          16.47452782792883,
+          16.47452783777575,
+          16.474527826566028,
+          16.47452783056003,
+          118.45161446022816,
+          133.9182301165299,
+          133.9182303678284,
+          133.9182303129976,
+          133.91823015607733,
+          80.7308319390014,
+          80.73083193896868
+        ],
+        [
+          16.474527821024267,
+          16.474527801721322,
+          16.474527868823333,
+          1.83695053733511,
+          16.47452782792898,
+          85.79257656323172,
+          18.69930598593673,
+          84.43307247141264,
+          18.430185438432808,
+          16.474527832144577,
+          16.47452779685556,
+          16.474527827770192,
+          16.47452782102486,
+          16.47452780172066,
+          16.47452786883187,
+          16.47452786882524
+        ],
+        [
+          16.474527830870667,
+          16.47452781156778,
+          16.474527878669903,
+          1.8369505384330271,
+          16.474527837775334,
+          18.699305985936377,
+          75.19076743908207,
+          18.699305984389273,
+          18.430185449448146,
+          16.474527841991257,
+          16.474527806702213,
+          16.474527837616552,
+          16.474527830871395,
+          16.474527811567395,
+          16.474527878678174,
+          16.474527878671537
+        ],
+        [
+          16.47452781966145,
+          16.4745278003585,
+          16.474527867460523,
+          1.8369505371831516,
+          16.47452782656617,
+          84.43307247141259,
+          18.699305984389884,
+          133.90070985172625,
+          18.430185436908225,
+          16.474527830781785,
+          16.474527795492786,
+          16.474527826407414,
+          16.474527819662075,
+          16.474527800357876,
+          16.47452786746908,
+          16.474527867462456
+        ],
+        [
+          16.47452782365538,
+          16.474527804352416,
+          16.474527871454402,
+          1.8369505376284865,
+          16.47452783056004,
+          18.430185438432655,
+          18.43018544944845,
+          18.43018543690805,
+          19.27622067769584,
+          16.47452783477577,
+          16.47452779948672,
+          16.47452783040128,
+          16.474527823656015,
+          16.474527804351798,
+          16.474527871462957,
+          16.47452787145627
+        ],
+        [
+          118.45161441058397,
+          118.45161427179589,
+          80.73083195961817,
+          1.836950528816138,
+          118.45161446022834,
+          16.4745278321446,
+          16.474527841991502,
+          16.47452783078179,
+          16.474527834775788,
+          121.79021038147636,
+          118.45161423681155,
+          118.45161445908684,
+          118.45161441058862,
+          118.45161427179148,
+          80.73083195966008,
+          80.73083195962734
+        ],
+        [
+          165.9296826226915,
+          305.3245260257703,
+          80.73083178668811,
+          1.8369505248812854,
+          133.9182301165276,
+          16.47452779685523,
+          16.474527806702135,
+          16.474527795492417,
+          16.474527799486417,
+          118.45161423680938,
+          400.6005152602053,
+          133.91823011523712,
+          165.9296826226979,
+          305.3245260257591,
+          80.73083178673008,
+          80.73083178669738
+        ],
+        [
+          133.9182303117018,
+          133.91823015479176,
+          80.7308319381815,
+          1.836950528328369,
+          133.91823036782844,
+          16.474527827770082,
+          16.474527837616986,
+          16.47452782640727,
+          16.474527830401268,
+          118.45161445908666,
+          133.91823011523942,
+          142.69170293833477,
+          133.9182303117071,
+          133.9182301547868,
+          80.73083193822343,
+          80.73083193819076
+        ],
+        [
+          183.0002310428331,
+          165.92968267170812,
+          80.73083190512745,
+          1.836950527576259,
+          133.9182303129973,
+          16.474527821024857,
+          16.474527830871768,
+          16.474527819662082,
+          16.474527823656036,
+          118.45161441058835,
+          165.92968262270105,
+          133.9182303117071,
+          183.86927230614214,
+          165.92968267170167,
+          80.73083190516944,
+          80.73083190513681
+        ],
+        [
+          165.92968267169147,
+          307.752593661518,
+          80.7308318105284,
+          1.836950525423747,
+          133.91823015607446,
+          16.474527801720257,
+          16.47452781156715,
+          16.474527800357436,
+          16.474527804351432,
+          118.4516142717888,
+          305.32452602575785,
+          133.9182301547839,
+          165.92968267169786,
+          309.22239571734235,
+          80.73083181057036,
+          80.73083181053761
+        ],
+        [
+          80.7308319051662,
+          80.73083181057503,
+          81.58804616793206,
+          1.8369505329068443,
+          80.73083193900136,
+          16.47452786883174,
+          16.474527878678646,
+          16.47452786746892,
+          16.47452787146294,
+          80.73083195965988,
+          80.73083178673141,
+          80.73083193822335,
+          80.7308319051693,
+          80.730831810572,
+          81.58804616797445,
+          81.58804616794141
+        ],
+        [
+          80.73083190513347,
+          80.7308318105423,
+          84.43214965343014,
+          1.8369505329060996,
+          80.73083193896865,
+          16.474527868825064,
+          16.47452787867197,
+          16.474527867462246,
+          16.47452787145626,
+          80.73083195962715,
+          80.7308317866987,
+          80.7308319381906,
+          80.73083190513658,
+          80.73083181053926,
+          81.58804616794139,
+          84.43214965343978
+        ]
+      ],
+      "illustrative_loads_A": [
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625
+      ],
+      "dc_drop_mV": [
+        9.753179354819354,
+        12.180654440312178,
+        6.040116279408078,
+        0.2458348070043948,
+        8.54326212309774,
+        2.4400743570813743,
+        1.9629770102641944,
+        2.7407501900206266,
+        1.610147085660791,
+        7.880494179061116,
+        12.745778525682695,
+        8.591126602991228,
+        9.755463649303772,
+        12.189840703160694,
+        5.989661597364347,
+        6.025212890931061
+      ],
+      "numerical_current_error_A": 1.3679368748853449e-09
+    },
+    {
+      "board_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+      "source": [
+        "U13",
+        "1"
+      ],
+      "targets": [
+        [
+          "C110",
+          "1"
+        ],
+        [
+          "C113",
+          "1"
+        ],
+        [
+          "C130",
+          "1"
+        ],
+        [
+          "C91",
+          "1"
+        ],
+        [
+          "C92",
+          "1"
+        ],
+        [
+          "R132",
+          "1"
+        ],
+        [
+          "R133",
+          "1"
+        ],
+        [
+          "R41",
+          "1"
+        ],
+        [
+          "R42",
+          "1"
+        ],
+        [
+          "R55",
+          "1"
+        ],
+        [
+          "TP13",
+          "1"
+        ],
+        [
+          "U12",
+          "12"
+        ],
+        [
+          "U15",
+          "13"
+        ],
+        [
+          "U17",
+          "5"
+        ],
+        [
+          "U30",
+          "3"
+        ],
+        [
+          "U30",
+          "5"
+        ]
+      ],
+      "conductance_mesh_vertices": 71699,
+      "transfer_mOhm": [
+        [
+          183.38055946573274,
+          165.8064569217526,
+          80.73083189408625,
+          1.8369505273311615,
+          133.79500459621488,
+          16.474527818872897,
+          16.47452782866587,
+          16.474527817547852,
+          16.47452782144905,
+          118.32838869666799,
+          165.80645686859847,
+          133.7950045949256,
+          182.8770053198855,
+          165.80645692174681,
+          80.73083189412789,
+          80.7308318940954
+        ],
+        [
+          165.8064569217495,
+          307.62936786197207,
+          80.73083178627624,
+          1.8369505248780524,
+          133.79500441754175,
+          16.474527796872415,
+          16.47452780666537,
+          16.47452779554737,
+          16.47452779944857,
+          118.32838853864929,
+          305.20130021854675,
+          133.79500441625243,
+          165.8064569217557,
+          307.6293678619606,
+          80.73083178631812,
+          80.73083178628542
+        ],
+        [
+          80.73083189408611,
+          80.73083178627773,
+          86.8166918053308,
+          1.836950532809133,
+          80.7308319309393,
+          16.47452786800159,
+          16.474527877794564,
+          16.474527866676564,
+          16.474527870577756,
+          80.73083195299465,
+          80.73083176039705,
+          80.73083193016129,
+          80.73083189408908,
+          80.73083178627476,
+          81.58804616340991,
+          84.43214964890792
+        ],
+        [
+          1.8369505273311715,
+          1.8369505248780937,
+          1.8369505328091411,
+          11.77931115504202,
+          1.8369505281697274,
+          1.8369505373294113,
+          1.8369505384213505,
+          1.8369505371816675,
+          1.8369505376166615,
+          1.8369505286715706,
+          1.8369505242892037,
+          1.8369505281520213,
+          1.8369505273312363,
+          1.836950524878027,
+          1.836950532810096,
+          1.8369505328093494
+        ],
+        [
+          133.79500459621485,
+          133.79500441754425,
+          80.73083193093925,
+          1.8369505281697156,
+          134.91016043296864,
+          16.4745278263934,
+          16.474527836186375,
+          16.474527825068368,
+          16.474527828969567,
+          118.32838875068403,
+          133.79500437465222,
+          133.79500465600202,
+          133.79500459621966,
+          133.7950044175393,
+          80.73083193098114,
+          80.7308319309484
+        ],
+        [
+          16.474527818872964,
+          16.474527796872838,
+          16.474527868001648,
+          1.8369505373294153,
+          16.47452782639343,
+          85.79257656345145,
+          18.699305985886355,
+          84.4330724718256,
+          18.43018543838027,
+          16.474527830894413,
+          16.47452779159135,
+          16.474527826234766,
+          16.474527818873643,
+          16.474527796872223,
+          16.474527868010213,
+          16.47452786800358
+        ],
+        [
+          16.474527828665355,
+          16.47452780666538,
+          16.474527877794262,
+          1.8369505384213152,
+          16.474527836185903,
+          18.699305985885694,
+          75.19076743897077,
+          18.69930598438197,
+          18.430185449335106,
+          16.474527840686797,
+          16.474527801383882,
+          16.474527836027406,
+          16.474527828666314,
+          16.47452780666496,
+          16.474527877802796,
+          16.474527877796188
+        ],
+        [
+          16.4745278175479,
+          16.474527795547754,
+          16.474527866676585,
+          1.836950537181667,
+          16.47452782506841,
+          84.43307247182547,
+          18.699305984382377,
+          133.90070985243764,
+          18.430185436897922,
+          16.474527829569322,
+          16.474527790266304,
+          16.4745278249097,
+          16.474527817548566,
+          16.474527795547186,
+          16.47452786668517,
+          16.474527866678535
+        ],
+        [
+          16.474527821449055,
+          16.474527799448875,
+          16.47452787057776,
+          1.8369505376166517,
+          16.47452782896959,
+          18.430185438380143,
+          18.43018544933561,
+          18.430185436897812,
+          19.276220677581765,
+          16.47452783347034,
+          16.474527794167464,
+          16.474527828810807,
+          16.474527821449655,
+          16.474527799448268,
+          16.474527870586304,
+          16.47452787057962
+        ],
+        [
+          118.32838869666797,
+          118.32838853865152,
+          80.7308319529947,
+          1.836950528671566,
+          118.32838875068416,
+          16.474527830894193,
+          16.474527840687163,
+          16.474527829569162,
+          16.474527833470354,
+          121.66698467394791,
+          118.32838850071778,
+          118.32838874954379,
+          118.32838869667226,
+          118.32838853864716,
+          80.73083195303657,
+          80.73083195300387
+        ],
+        [
+          165.8064568685958,
+          305.20130021854794,
+          80.73083176039583,
+          1.836950524289168,
+          133.79500437465015,
+          16.474527791591065,
+          16.474527801384024,
+          16.474527790266016,
+          16.47452779416722,
+          118.32838850071592,
+          400.47728944443196,
+          133.79500437336083,
+          165.806456868602,
+          305.20130021853646,
+          80.73083176043768,
+          80.73083176040495
+        ],
+        [
+          133.79500459492547,
+          133.79500441625493,
+          80.7308319301612,
+          1.836950528152013,
+          133.79500465600205,
+          16.474527826234628,
+          16.474527836027608,
+          16.474527824909597,
+          16.474527828810793,
+          118.32838874954365,
+          133.7950043733629,
+          142.5684772265096,
+          133.79500459493033,
+          133.79500441624987,
+          80.73083193020317,
+          80.7308319301704
+        ],
+        [
+          182.87700531988605,
+          165.8064569217589,
+          80.73083189408928,
+          1.8369505273312303,
+          133.79500459622,
+          16.474527818873522,
+          16.474527828666492,
+          16.47452781754849,
+          16.474527821449673,
+          118.32838869667272,
+          165.80645686860484,
+          133.79500459493076,
+          183.7460465831945,
+          165.806456921753,
+          80.73083189413099,
+          80.73083189409846
+        ],
+        [
+          165.8064569217433,
+          307.6293678619606,
+          80.73083178627321,
+          1.8369505248779836,
+          133.79500441753675,
+          16.4745277968718,
+          16.47452780666476,
+          16.474527795546756,
+          16.47452779944795,
+          118.32838853864486,
+          305.2013002185353,
+          133.79500441624742,
+          165.8064569217495,
+          309.0991699177849,
+          80.7308317863151,
+          80.7308317862824
+        ],
+        [
+          80.73083189412803,
+          80.73083178631964,
+          81.58804616340994,
+          1.8369505328100864,
+          80.73083193098124,
+          16.474527868010142,
+          16.474527877803116,
+          16.47452786668512,
+          16.47452787058631,
+          80.73083195303656,
+          80.73083176043895,
+          80.7308319302032,
+          80.730831894131,
+          80.73083178631666,
+          81.58804616345225,
+          81.58804616341916
+        ],
+        [
+          80.73083189409532,
+          80.73083178628691,
+          84.43214964890801,
+          1.836950532809342,
+          80.73083193094851,
+          16.474527868003467,
+          16.47452787779644,
+          16.47452786667844,
+          16.47452787057963,
+          80.73083195300383,
+          80.73083176040625,
+          80.73083193017047,
+          80.73083189409827,
+          80.73083178628394,
+          81.5880461634192,
+          84.43214964891756
+        ]
+      ],
+      "illustrative_loads_A": [
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625,
+        0.00625
+      ],
+      "dc_drop_mV": [
+        9.747018068010632,
+        12.174493151504498,
+        6.040116278554551,
+        0.24583480698575466,
+        8.537100836746758,
+        2.4400743569218384,
+        1.9629770100958381,
+        2.740750189867316,
+        1.6101470854923108,
+        7.874332892924126,
+        12.739617236564857,
+        8.584965316640302,
+        9.749302362495055,
+        12.183679414353016,
+        5.989661596510822,
+        6.025212890077535
+      ],
+      "numerical_current_error_A": 1.0526264304644428e-09
+    }
+  ],
+  "IO_1V8_transfer_model_before_after": [
+    {
+      "board_sha256": "1b7b68b45e932c0f61f68c4a2857f7f67f9cee525d5a68dcf1e34b6cc94fca3f",
+      "source": "L1.2",
+      "monitor_positive_reference": "NT1.1",
+      "scope": "Linear positive copper model at 85 C. Each of 18 U1 IO balls is excited separately with 0.10 A, and all 18 share 0.10 A in the equal load case. No package impedance, ground or dynamic source model.",
+      "rows": [
+        {
+          "mesh_area_mm2": 0.15,
+          "mesh_nodes": 223603,
+          "kcl_error_A": 1.6337980923708528e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.2913234750169118,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.1329073374328713,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7191473990627515,
+            "F11": 0.6175557942731275,
+            "F12": 0.8910536654651445,
+            "F9": 0.642901404025865,
+            "H14": 0.36160854347029314,
+            "H15": 0.08811067227868748,
+            "H6": 0.697651690410968,
+            "H7": 0.9711495616026746,
+            "J15": 0.36160854346998905,
+            "J6": 0.9711495616033325,
+            "L14": 0.24962008501999194,
+            "L15": 0.2496200850201923,
+            "L6": 0.8027142304485552,
+            "L7": 0.5292163592569594,
+            "M15": 0.12323468404945502,
+            "M6": 1.2913234750169118,
+            "P10": 0.2604789490859162,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.009985504770053666,
+            "F11": 0.0013322227996734881,
+            "F12": 0.016526548977532585,
+            "F9": 0.003444460561987661,
+            "H14": -0.40893836691768737,
+            "H15": -0.4241326930952858,
+            "H6": 0.11771301125476974,
+            "H7": 0.1329073374323757,
+            "J15": -0.40893836691795826,
+            "J6": 0.1329073374328713,
+            "L14": -0.2704886729785305,
+            "L15": -0.2704886729783498,
+            "L6": 0.11980986537190841,
+            "L7": 0.1046155391943282,
+            "M15": -0.2763562719850232,
+            "M6": 0.12638867660575315,
+            "P10": 0.014471052726932498,
+            "P9": 0.0
+          }
+        },
+        {
+          "mesh_area_mm2": 0.05,
+          "mesh_nodes": 271691,
+          "kcl_error_A": 1.4029319572728127e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.3178588840299428,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.14363668767235982,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7376836207147754,
+            "F11": 0.6350539317671604,
+            "F12": 0.9085518029589686,
+            "F9": 0.6632612650016576,
+            "H14": 0.36245351830335437,
+            "H15": 0.0889556471119562,
+            "H6": 0.7244058924102114,
+            "H7": 0.9979037636011214,
+            "J15": 0.36245351830325917,
+            "J6": 0.9979037636022249,
+            "L14": 0.24610057971471236,
+            "L15": 0.24610057971513585,
+            "L6": 0.8360832433877988,
+            "L7": 0.5625853721950825,
+            "M15": 0.12076508262917898,
+            "M6": 1.3178588840299428,
+            "P10": 0.2604789490873543,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.01902245776894862,
+            "F11": 0.010261364297910802,
+            "F12": 0.02545569047561269,
+            "F9": 0.012589225060459341,
+            "H14": -0.4025881052091882,
+            "H15": -0.41778243138684346,
+            "H6": 0.1284423614941428,
+            "H7": 0.14363668767152404,
+            "J15": -0.4025881052096114,
+            "J6": 0.14363668767235982,
+            "L14": -0.26335169229616184,
+            "L15": -0.26335169229578703,
+            "L6": 0.1300043726602551,
+            "L7": 0.11481004648184179,
+            "M15": -0.2695318546288239,
+            "M6": 0.13759001576142715,
+            "P10": 0.014471052728085354,
+            "P9": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "board_sha256": "9fec61ce42873caaab5b1e2feb0b8182f22e2eca0147e29ab01c9aa5f56b3bb0",
+      "source": "L1.2",
+      "monitor_positive_reference": "NT1.1",
+      "scope": "Linear positive copper model at 85 C. Each of 18 U1 IO balls is excited separately with 0.10 A, and all 18 share 0.10 A in the equal load case. No package impedance, ground or dynamic source model.",
+      "rows": [
+        {
+          "mesh_area_mm2": 0.15,
+          "mesh_nodes": 223624,
+          "kcl_error_A": 1.430718157280353e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.2913234749491722,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.13290733717588843,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7191473986562308,
+            "F11": 0.6175557938645433,
+            "F12": 0.891053665056554,
+            "F9": 0.642901403621417,
+            "H14": 0.3616085426055719,
+            "H15": 0.08811067141397473,
+            "H6": 0.6976516901538737,
+            "H7": 0.9711495613455448,
+            "J15": 0.36160854260527486,
+            "J6": 0.9711495613462056,
+            "L14": 0.24962008512577755,
+            "L15": 0.24962008512597578,
+            "L6": 0.8027142303498963,
+            "L7": 0.5292163591582856,
+            "M15": 0.12323468416200214,
+            "M6": 1.2913234749491722,
+            "P10": 0.2604789490859162,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.009985504358525077,
+            "F11": 0.0013322223859821847,
+            "F12": 0.016526548563843058,
+            "F9": 0.0034444601526217866,
+            "H14": -0.40893836780948867,
+            "H15": -0.4241326939870844,
+            "H6": 0.11771301099778597,
+            "H7": 0.13290733717539105,
+            "J15": -0.408938367809756,
+            "J6": 0.13290733717588843,
+            "L14": -0.2704886728747633,
+            "L15": -0.2704886728745821,
+            "L6": 0.11980986527504545,
+            "L7": 0.1046155390974759,
+            "M15": -0.2763562718747101,
+            "M6": 0.12638867654010433,
+            "P10": 0.014471052726932498,
+            "P9": 0.0
+          }
+        },
+        {
+          "mesh_area_mm2": 0.05,
+          "mesh_nodes": 271705,
+          "kcl_error_A": 1.5017121768323705e-07,
+          "maximum_loaded_drop_from_nt1_at_0p1A_mV": 1.3178588842599013,
+          "maximum_equal_loaded_drop_from_nt1_mV": 0.1436366878562163,
+          "worst_case_ball": "M6",
+          "drop_from_nt1_at_0p1A_mV_by_ball": {
+            "F10": 0.7376836208537427,
+            "F11": 0.6350539319096044,
+            "F12": 0.9085518031014104,
+            "F9": 0.6632612651371255,
+            "H14": 0.3624535183525566,
+            "H15": 0.0889556471616217,
+            "H6": 0.7244058925940842,
+            "H7": 0.9979037637854383,
+            "J15": 0.362453518352698,
+            "J6": 0.9979037637863648,
+            "L14": 0.24610057981270617,
+            "L15": 0.24610057981312963,
+            "L6": 0.836083243587953,
+            "L7": 0.5625853723952041,
+            "M15": 0.12076508272554065,
+            "M6": 1.3178588842599013,
+            "P10": 0.26047894908735575,
+            "P9": 0.0
+          },
+          "equal_load_drop_from_nt1_mV_by_ball": {
+            "F10": 0.01902245792141688,
+            "F11": 0.010261364453251431,
+            "F12": 0.025455690630955097,
+            "F9": 0.012589225210054344,
+            "H14": -0.40258810513594323,
+            "H15": -0.41778243131364334,
+            "H6": 0.128442361678049,
+            "H7": 0.14363668785543027,
+            "J15": -0.4025881051364113,
+            "J6": 0.1436366878562163,
+            "L14": -0.2633516921839094,
+            "L15": -0.2633516921835324,
+            "L6": 0.13000437285572541,
+            "L7": 0.11481004667729877,
+            "M15": -0.26953185451847217,
+            "M6": 0.13759001598738418,
+            "P10": 0.01447105272808713,
+            "P9": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "inspection_only": true
+}

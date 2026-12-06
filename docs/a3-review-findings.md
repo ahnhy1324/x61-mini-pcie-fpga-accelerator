@@ -1,12 +1,16 @@
 # A3 하드웨어·PCB 검토 결과
 
-A3 8층 현행판에서 FT 전원 허가선과 EEPROM 클록을 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+A3 8층 현행판에서 In4의 USB 전원 허가선, 보조 전원 인출과 인접 FT232H 공급 비아를 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 회로도 가독성 재검토
 
 현행 17장 벡터 PDF를 다시 출력했다. Sheet 1에는 후반 시트의 회로 역할과 출력 신호를 적었다. Sheet 5에는 비드와 출력 커패시터의 연결 및 I/O 병렬 바이패스를, Sheet 10에는 USB 전원 허가에서 전류 제한·벅 출력까지를, Sheet 16에는 U22의 단계별 AND 게이트와 TP35–38을 도선으로 표시했다. 수정 전후 418개 넷의 핀 집합과 308개 부품 기록, BOM 301행이 일치한다. ERC·DRC·회로도–PCB 불일치·미연결은 각각 0건이다. 검토 ZIP에서 Gerber·Drill 17개와 BOM/CPL 해시를 대조했다. [현행 시트별 검토](../review/index.html#current-schematic) · [수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png) · [검증 기록](data/a3-schematic-flow-review.json)
 
 ## 배선 각도 추가 검토
+
+USB_PWREN_N의 79.34° 굽힘을 없앴다. USB_FT3V3 비아 1개를 0.050 mm 옮겨 해당 신호선의 최소 동박 이격을 0.138 mm로 확보했다. 8층과 드릴·슬롯 657개를 유지했다. 이동한 홀 좌표는 PTH와 IPC-D-356에서 대조했다. 45.1° 초과 접합은 12곳에서 11곳으로 줄었다. [수정 전후](../review/a3-direct-monitor/a3-in4-pwren-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-in4-pwren-remaining.png) · [검증 기록](data/a3-in4-pwren-review.json)
+
+### 이전 FT 전원 허가선과 EEPROM 클록
 
 In3.Cu의 FT_PWREN_N과 USB_EECLK를 0.100 mm 일정 폭으로 다시 그렸다. 선분은 총 16개에서 8개로, 45.1° 초과 접합은 13곳에서 12곳으로 줄었다. 새 Gerber·Drill의 형상을 비교해 In3.Cu 변경과 657개 홀·슬롯 일치를 확인했다. [수정 전후](../review/a3-direct-monitor/a3-compact-controls-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-compact-controls-remaining.png) · [검증 기록](data/a3-compact-controls-review.json)
 
