@@ -1,0 +1,348 @@
+"""Audit the A3 and B1 startup paths or evaluate synchronized bring-up timestamps."""
+
+import argparse
+import csv
+import hashlib
+import json
+from math import isfinite
+from pathlib import Path
+import subprocess
+from tempfile import TemporaryDirectory
+
+from check_card_core_monitor_connectivity import read_netlist
+from check_card_direct_monitor import startup_timing
+
+
+ROOT = Path(__file__).resolve().parents[1]
+PROJECTS = {
+    'A3': ROOT / 'hardware/x61_accel_a3/x61_accel',
+    'B1': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench',
+}
+CAPACITORS = {
+    'CT_VIN_MONITOR': ('U20.4', {
+        'C147': ('GRM1555C1H562GE01D', 5600), 'C166': ('GRM1555C1H682GE01D', 6800)}),
+    'CT_U20_1': ('U20.5', {'C140': ('GRM0335C1H102JE01D', 1000)}),
+    'CT_SERDES_AUX_MONITOR': ('U20.3', {'C146': ('GRM0335C1H102JE01D', 1000)}),
+    'CT_U20_4': ('U20.2', {'C143': ('GRM0335C1H102JE01D', 1000)}),
+    'CT_CORE_GROUP': ('U43.7', {'C144': ('GRT1555C1H471FA02D', 470)}),
+    'CT_U8_RESET': ('U8.4', {'C152': ('GRT1555C1H131FA02D', 130)}),
+}
+DIVIDERS = (
+    ('IO_1V8', 'NT1', 'U20.10', ('R100',), 'R101'),
+    ('VIN_PROTECTED', 'NT8', 'U20.9', ('R114',), 'R115'),
+    ('CORE_1V1', None, 'U43.14', ('R102',), 'R103'),
+    ('SERDES_1V1', 'NT3', 'U43.15', ('R104',), 'R105'),
+    ('RX_1V1', 'NT5', 'U43.16', ('R108', 'R164'), 'R109'),
+    ('TX_1V1', 'NT6', 'U43.13', ('R110',), 'R111'),
+    ('AUX_2V5', 'NT4', 'U20.7', ('R106',), 'R107'),
+    ('SERDES_2V5', 'NT7', 'U20.8', ('R112',), 'R113'),
+)
+A3_NETS = {
+    '/CLKREQ_N': 'J1.7 R3.1',
+    '/REFCLK_P': 'J1.13 C3.1',
+    '/REFCLK_N': 'J1.11 C4.1',
+    '/CLK_AC_P': 'C3.2 U1.Y11',
+    '/CLK_AC_N': 'C4.2 U1.Y12',
+    'GND': 'R3.2 R5.2 R17.1 R19.1 U20.6 U42.1 U42.2 U43.3 U43.6 U43.17',
+    'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 U20.1 U20.14 U22.14 '
+                     'U42.4 U42.5 U42.6 U43.1 U43.2 U43.4 U8.6',
+    'IO_1V8': 'TP9.1 U6.8 U7.5 U8.5 R4.1 R18.1 R20.1 R21.1 R22.1 R23.1',
+    'CORE_1V1': 'TP8.1 C71.1',
+    'RAW_2V5': 'TP10.1',
+    'MONITOR_PG_REF': 'U43.8 U43.9 U43.10 U43.11 U43.12',
+    'INPUT_OK': 'R116.2 TP35.1 U20.16 U42.3 U4.1 U22.1',
+    'IO_OK': 'R117.2 TP36.1 U20.15 U22.2',
+    'CORE_EN': 'R120.1 U22.3 U22.4 U3.1',
+    'CORE_GROUP_OK': 'R118.2 TP37.1 U43.5 U22.5',
+    'AUX_EN': 'R121.1 U22.6 U22.9 U5.1',
+    'AUX_GROUP_OK': 'R119.2 TP38.1 U20.17 U20.18 U22.10',
+    'ALL_RAILS_OK': 'R122.1 TP5.1 U22.8 U8.3',
+    'PROGRAM_N': 'R20.2 U8.1 TP1.1 U1.W3',
+    'INIT_N': 'R21.2 TP2.1 U1.V3',
+    'DONE': 'R22.2 TP3.1 U1.Y3 U10.1',
+    'PERST_N': 'J1.22 R5.1 U7.2',
+    'PERST_1V8_N': 'R4.2 U7.4 U1.R1',
+    'SPI_CS_N': 'R23.2 U6.1 U1.R2',
+    'CFG0': 'R19.2 U1.U4',
+    'CFG1': 'R18.2 U1.T4',
+    'CFG2': 'R17.2 U1.R4',
+}
+A3_EXACT = {
+    '/CLKREQ_N', 'MONITOR_PG_REF', 'INPUT_OK', 'IO_OK', 'CORE_EN', 'CORE_GROUP_OK', 'AUX_EN',
+    'AUX_GROUP_OK', 'PROGRAM_N', 'INIT_N', 'DONE', 'PERST_N', 'PERST_1V8_N', 'SPI_CS_N',
+}
+MPNS = {
+    'U1': 'LFE5UM-25F-8BG381C', 'U6': 'W25Q32JWZPIQ', 'U7': 'SN74LVC1G07DCKR',
+    'U8': 'TPS3808G18DBVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
+    'U42': 'TMP302ADRLR', 'U43': 'LTC2962HUD#PBF',
+}
+PROFILES = {
+    'x61_mini_a3': (1.0, True),
+    'b1_mini_a3': (1.0, True),
+    'b1_mini_reference': (1.0, False),
+    'b1_cem_reference': (100.0, False),
+}
+CYCLES = {'cold', 'power_cycle', 'brownout', 'thermal_recovery', 'warm'}
+TIME_FIELDS = (
+    'connector_power_valid_ms', 'vin_at_1p4v_ms', 'input_ok_ms', 'io_ok_ms',
+    'core_group_ok_ms', 'aux_group_ok_ms', 'all_rails_ok_ms', 'flash_1p7v_ms',
+    'program_release_ms', 'init_release_ms', 'spi_cs_first_low_ms', 'done_release_ms',
+    'clkreq_assert_ms', 'refclk_valid_ms', 'host_perst_release_ms',
+    'endpoint_perst_release_ms', 'detect_ms', 'flash_below_0p8v_duration_ms',
+)
+CSV_FIELDS = ('run_id', 'profile', 'cycle', 'capture', 'interval_error_ms', 'detect_method',
+              'enumerated', *TIME_FIELDS)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def pin_names(pins):
+    return {'.'.join(pin) for pin in pins}
+
+
+def require_pins(nets, name, pins, *, exact=False):
+    expected = set(pins.split()) if isinstance(pins, str) else set(pins)
+    actual = pin_names(nets.get(name, ()))
+    if expected - actual or (exact and actual != expected):
+        raise ValueError(f'{name}: expected {sorted(expected)}, observed {sorted(actual)}')
+    return sorted(expected)
+
+
+def resistance(parts, ref):
+    token = parts[ref][0].split()[0]
+    if token.endswith('k'):
+        return 1000 * float(token[:-1])
+    return float(token.removesuffix('R'))
+
+
+def inspect_a3(nets, parts):
+    for ref, mpn in MPNS.items():
+        value, _, fitted_mpn = parts[ref]
+        if (fitted_mpn or value) != mpn:
+            raise ValueError(f'{ref}: expected {mpn}, observed {fitted_mpn or value}')
+    for ref, expected in {'R3': 0, 'R4': 4700, 'R5': 100000, 'R20': 10000, 'R23': 4700,
+                          'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000}.items():
+        if resistance(parts, ref) != expected:
+            raise ValueError(f'{ref}: expected {expected} ohms')
+    connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT)
+                   for net, pins in A3_NETS.items()}
+    timing_parts = {}
+    for net, (pin, fitted) in CAPACITORS.items():
+        connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in fitted)}, exact=True)
+        for ref, (mpn, pf) in fitted.items():
+            require_pins(nets, 'GND', {f'{ref}.2'})
+            if parts[ref][2] != mpn:
+                raise ValueError(f'{ref}: expected {mpn}, observed {parts[ref][2]}')
+            timing_parts[ref] = {'part': mpn, 'capacitance_pf': pf, 'net': net}
+    dividers = {}
+    for rail, tie, pin, upper, lower in DIVIDERS:
+        sense = f'SENSE_{rail}'
+        require_pins(nets, sense, {pin, f'{upper[-1]}.2', f'{lower}.1'}, exact=True)
+        require_pins(nets, 'GND', {f'{lower}.2'})
+        if tie:
+            require_pins(nets, rail, {f'{tie}.1'})
+            require_pins(nets, f'KELVIN_{rail}', {f'{tie}.2', f'{upper[0]}.1'}, exact=True)
+        else:
+            require_pins(nets, rail, {f'{upper[0]}.1'})
+        if len(upper) == 2:
+            require_pins(nets, f'Net-({upper[0]}-Pad2)', {f'{upper[0]}.2', f'{upper[1]}.1'}, exact=True)
+        nominal_ref = .4 if pin.startswith('U20.') else .5
+        ratio = 1 + sum(resistance(parts, ref) for ref in upper) / resistance(parts, lower)
+        dividers[rail] = {'sense_pin': pin, 'pickup': tie or 'CORE_1V1, R102.1',
+                          'upper': {ref: resistance(parts, ref) for ref in upper},
+                          'lower': {lower: resistance(parts, lower)}, 'nominal_fall_v': nominal_ref * ratio}
+    timing = startup_timing(nets)
+    subtotal = timing['serial_subtotal_with_u43_estimate_ms']
+    # Equation 8 is a nominal curve. Adding its fixed term to the current-corner model
+    # is a sensitivity calculation, rather than a specification for the corner.
+    sensitivity = subtotal + 3 * .5
+    quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
+    return {
+        'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
+        'timer_model_ms': {
+            **timing,
+            'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [.5 + c / .242 for c in (12.4, 1, 1)],
+            'u43_nominal_estimate_ms': 470 / 83,
+            'three_u20_fixed_terms_sensitivity_ms': sensitivity,
+            'flash_payload_only_example_ms': quad_examples,
+            'illustrative_120ms_remaining_ms': [120 - sensitivity - x for x in reversed(quad_examples)],
+        },
+        'flash_characterized_limits': {'read_supply_min_v': 1.7, 'supply_valid_to_first_cs_min_us': 20,
+                                       'power_cycle_below_v': .8, 'power_cycle_min_us': 100},
+        'reset_relationship': 'U7 follows host PERST_N when powered; U8 PROGRAM_N independently '
+                              'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
+    }
+
+
+def inspect_b1(nets, _parts):
+    evidence = {}
+    for variant, prefix, ffc, slot, reset, clock_p, clock_n, probe, wake, upper, lower in (
+        ('mini', '/Mini PCIe path - host to DUT, power and sideband/M_', 'JH1', 'JM1',
+         '22', '13', '11', 'TP2', '1', 'R2', 'R14'),
+        ('cem', '/PCIe lane 0 path - physical x16 socket/C_', 'JH2', 'JC1',
+         'A11', 'A13', 'A14', 'TP5', 'B11', 'R4', 'R15'),
+    ):
+        power_net = 'M_3V3' if variant == 'mini' else 'C_3V3'
+        power_probe = 'TP9' if variant == 'mini' else 'TP13'
+        evidence[variant] = {
+            'perst': require_pins(nets, prefix + 'PERST_N', f'{ffc}.16 {slot}.{reset} {probe}.1', exact=True),
+            'refclk_p': require_pins(nets, prefix + 'CLK_P', f'{ffc}.4 {slot}.{clock_p}', exact=True),
+            'refclk_n': require_pins(nets, prefix + 'CLK_N', f'{ffc}.5 {slot}.{clock_n}', exact=True),
+            'wake': require_pins(nets, prefix + 'WAKE_N', f'{ffc}.14 {slot}.{wake} {upper}.2 {lower}.1'),
+            'wake_divider_supply': require_pins(
+                nets, 'PI5V_' + ('M' if variant == 'mini' else 'C'), f'{ffc}.1 {ffc}.2 {upper}.1', exact=True),
+            '3v3_probe': require_pins(nets, power_net, f'{power_probe}.1'),
+        }
+        require_pins(nets, 'GND', {f'{lower}.2'})
+    return evidence
+
+
+def audit(cli):
+    result = {}
+    with TemporaryDirectory() as temp:
+        for key, inspector in (('A3', inspect_a3), ('B1', inspect_b1)):
+            project = PROJECTS[key]
+            xml = Path(temp) / (key + '.xml')
+            subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
+                            str(project.with_suffix('.kicad_sch'))], check=True)
+            nets, parts = read_netlist(xml)
+            canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
+            sources = sorted([*project.parent.glob('*.kicad_sch'), *project.parent.glob('*.kicad_sym'),
+                              project.parent / 'sym-lib-table'])
+            result[key] = {
+                'schematic_sources_sha256': {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in sources},
+                'pcb_sha256': sha(project.with_suffix('.kicad_pcb').read_bytes()),
+                'net_membership_sha256': sha(json.dumps(canonical, sort_keys=True).encode()),
+                'net_count': len(nets),
+                **inspector(nets, parts),
+            }
+    return result
+
+
+def evaluate(row):
+    profile = row['profile']
+    cycle = row['cycle']
+    method = row['detect_method']
+    if (not row['run_id'] or not row['capture'] or profile not in PROFILES or cycle not in CYCLES
+            or method not in ('ltssm', 'endpoint_activity', '')
+            or row['enumerated'] not in ('yes', 'no', '')):
+        raise ValueError('invalid mode, result, or capture identification')
+    error = float(row['interval_error_ms'])
+    events = {field: float(row[field]) for field in TIME_FIELDS if row[field] != ''}
+    if not isfinite(error) or error < 0 or any(not isfinite(v) for v in events.values()):
+        raise ValueError('timestamps must be finite and interval_error_ms must be nonnegative')
+    if events.get('flash_below_0p8v_duration_ms', 0) < 0:
+        raise ValueError('flash discharge duration must be nonnegative')
+    power_minimum, is_a3 = PROFILES[profile]
+    checks = {}
+
+    def bound(name, measured, limit, is_minimum, *, upper_bound_only=False):
+        margin = measured - limit if is_minimum else limit - measured
+        status = 'pass' if margin >= error - 1e-9 else (
+            'fail' if margin < -error - 1e-9 and not upper_bound_only else 'not_verified')
+        checks[name] = {'state': status, 'measured_ms': round(measured, 9), 'limit_ms': limit,
+                        'margin_ms': round(margin, 9), 'interval_error_ms': error}
+
+    def interval(name, start, end, limit, is_minimum=True, **kwargs):
+        if start not in events or end not in events:
+            checks[name] = {'state': 'not_verified', 'missing': [x for x in (start, end) if x not in events]}
+        else:
+            bound(name, events[end] - events[start], limit, is_minimum, **kwargs)
+
+    if cycle in ('cold', 'power_cycle'):
+        interval('connector_power_to_host_perst', 'connector_power_valid_ms',
+                 'host_perst_release_ms', power_minimum)
+        if 'mini' in profile:
+            interval('mini_clkreq_assertion', 'connector_power_valid_ms', 'clkreq_assert_ms', .100, False)
+    if is_a3 and cycle in ('cold', 'power_cycle'):
+        for earlier, later in zip(
+            ('vin_at_1p4v_ms', 'input_ok_ms', 'io_ok_ms', 'core_group_ok_ms', 'aux_group_ok_ms'),
+            ('input_ok_ms', 'io_ok_ms', 'core_group_ok_ms', 'aux_group_ok_ms', 'all_rails_ok_ms'),
+        ):
+            interval(f'{earlier}_before_{later}', earlier, later, 0)
+    interval('refclk_setup_at_host_perst', 'refclk_valid_ms', 'host_perst_release_ms', .100)
+    end_of_reset = 'endpoint_perst_release_ms' if is_a3 else 'host_perst_release_ms'
+    if is_a3:
+        interval('host_to_fpga_perst_order', 'host_perst_release_ms', end_of_reset, 0)
+        if cycle != 'warm' or 'spi_cs_first_low_ms' in events:
+            interval('flash_power_to_cs', 'flash_1p7v_ms', 'spi_cs_first_low_ms', .020)
+            interval('program_after_rails', 'all_rails_ok_ms', 'program_release_ms', 0)
+            interval('first_spi_after_init', 'init_release_ms', 'spi_cs_first_low_ms', 0)
+            interval('first_spi_after_program', 'program_release_ms', 'spi_cs_first_low_ms', 0)
+            interval('done_after_first_spi', 'spi_cs_first_low_ms', 'done_release_ms', 0)
+            interval('endpoint_detect_after_done', 'done_release_ms', 'detect_ms', 0)
+        if cycle in ('cold', 'power_cycle') or 'flash_below_0p8v_duration_ms' in events:
+            if 'flash_below_0p8v_duration_ms' in events:
+                bound('flash_power_cycle_discharge', events['flash_below_0p8v_duration_ms'], .100, True)
+            else:
+                checks['flash_power_cycle_discharge'] = {
+                    'state': 'not_verified', 'missing': ['flash_below_0p8v_duration_ms']}
+    if method:
+        interval('detect_after_fundamental_reset', end_of_reset, 'detect_ms', 20, False,
+                 upper_bound_only=method == 'endpoint_activity')
+        interval('reset_before_detect_evidence', end_of_reset, 'detect_ms', 0)
+        if is_a3:
+            interval('detect_in_host_window', 'host_perst_release_ms', 'detect_ms', 20, False,
+                     upper_bound_only=method == 'endpoint_activity')
+    else:
+        checks['detect_after_fundamental_reset'] = {'state': 'not_verified', 'missing': ['detect_method']}
+    checks['enumeration'] = {'state': {'yes': 'pass', 'no': 'fail', '': 'not_verified'}[row['enumerated']]}
+    states = {check['state'] for check in checks.values()}
+    state = next(value for value in ('fail', 'not_verified', 'pass') if value in states)
+    return {'run_id': row['run_id'], 'profile': profile, 'cycle': cycle, 'capture': row['capture'],
+            'detect_method': method, 'events_ms': events, 'state': state, 'checks': checks}
+
+
+def assess(path):
+    rows = []
+    used_ids = set()
+    with path.open(encoding='utf-8-sig', newline='') as stream:
+        reader = csv.DictReader(stream)
+        if tuple(reader.fieldnames or ()) != CSV_FIELDS:
+            raise ValueError('CSV does not match the startup capture template')
+        for line, raw in enumerate(reader, 2):
+            try:
+                if None in raw or None in raw.values():
+                    raise ValueError('wrong number of columns')
+                record = evaluate({key: value.strip() for key, value in raw.items()})
+                if record['run_id'] in used_ids:
+                    raise ValueError(f'duplicate run_id {record["run_id"]!r}')
+            except ValueError as exc:
+                raise ValueError(f'CSV row {line}: {exc}') from exc
+            rows.append(record)
+            used_ids.add(record['run_id'])
+    if not rows:
+        raise ValueError('no captured runs in CSV')
+    return {'input_sha256': sha(path.read_bytes()), 'runs': rows}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest='command', required=True)
+    hardware = commands.add_parser('audit', help='export and check current KiCad netlists')
+    hardware.add_argument('--kicad-cli', default='kicad-cli')
+    hardware.add_argument('output', type=Path)
+    capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
+    capture.add_argument('csv', type=Path)
+    capture.add_argument('output', type=Path)
+    template = commands.add_parser('template', help='write only the capture CSV header')
+    template.add_argument('output', type=Path)
+    args = parser.parse_args()
+    try:
+        if args.command == 'template':
+            with args.output.open('w', encoding='utf-8', newline='') as stream:
+                csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS)
+            return
+        result = audit(args.kicad_cli) if args.command == 'audit' else assess(args.csv)
+        args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
+        if args.command == 'assess':
+            states = {run['state'] for run in result['runs']}
+            parser.exit(1 if 'fail' in states else 2 if 'not_verified' in states else 0)
+    except (KeyError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == '__main__':
+    main()

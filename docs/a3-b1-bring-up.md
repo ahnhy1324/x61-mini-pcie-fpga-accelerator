@@ -44,6 +44,30 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 ## 4. PCIe 시간과 X61 교차 확인
 
-공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE`, 링크 Detect를 공통 시간축에 기록한다. REFCLK는 차동 프로빙 가능한 인터포저나 계측되는 픽스처에서 관측한다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. 외부 지연 추정치 90.788 ms와 FPGA의 실제 구성 시간을 구분해 기록한다. Mini Card와 CEM의 기준은 각 커넥터에서 적용한다. [타이밍 규격과 판정 근거](power-startup-timing.md)
+공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. REFCLK는 차동 프로빙 가능한 인터포저나 계측되는 픽스처에서 관측한다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. B1에는 PERST# 지연 회로가 없으므로 DUT 선행 투입과 호스트 동시 투입을 시험 기록에서 구별한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
 B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 CN10 옵션을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
+
+### 시간 기록과 판정
+
+| CSV 신호 | 계측 위치 및 시점 |
+| --- | --- |
+| `connector_power_valid_ms` | X61 인터포저 또는 B1 Mini TP9/CEM TP13·15·17에서 DUT가 사용하는 공급이 정격 범위에 들어가 유지된 시점. |
+| `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | A3 C151.1 또는 TP7에서 VIN이 1.4 V에 도달한 시점, TP35 및 TP36 상승. |
+| `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
+| `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6.1과 같은 넷인 R23.2도 사용 가능하다. |
+| `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | X61 인터포저 또는 B1 TP2/TP5의 호스트 해제, A3 R4.2의 1.8 V 해제. |
+| `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
+| `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
+
+모든 시간은 동일한 트리거를 기준으로 **ms** 단위를 사용한다. `interval_error_ms`에는 샘플 시간, 프로브 채널 보정 오차와 임계값 판독을 합친 **시간차 오차 상한**을 기록한다. `capture`에는 원본 파형 식별자를, `enumerated`에는 첫 스캔 결과 `yes` 또는 `no`를 기록한다. `profile`은 `x61_mini_a3`, `b1_mini_a3`, `b1_mini_reference`, `b1_cem_reference` 중 하나다. `cycle`은 `cold`, `power_cycle`, `brownout`, `thermal_recovery`, `warm`을 사용한다. brownout과 열 복귀에서는 실제로 전원까지 떨어졌는지 남기고, 계속 유효했던 공급은 원래 기준 시점을 사용한다.
+
+`detect_method=ltssm`은 계측한 Endpoint 상태에 사용한다. 명확히 Endpoint에서 송신한 프로토콜 활동만 확인한 경우 `endpoint_activity`로 기록한다. 활동이 시한 전에 보이면 Detect 진입의 상한을 제공하고, 활동이 늦으면 Detect 불합격을 단정할 수 없어 해당 결과는 미검증이다. 근거가 없으면 빈칸을 사용한다. 분석기는 R4.2 해제 이후의 시간과 호스트 PERST# 해제 이후의 시간 모두 검토하고, 원본 파형과 결과 JSON을 함께 남긴다.
+
+```sh
+python3 scripts/check_a3_pcie_startup.py template captures.csv
+python3 scripts/check_a3_pcie_startup.py assess captures.csv capture-results.json
+```
+
+종료 코드 0은 입력한 모든 시험의 해당 시간 항목 통과, 1은 판정 가능한 위반, 2는 미계측·불확도 겹침 또는 입력 오류다. 결과 JSON의 `runs[].checks`에서 개별 판정을 확인한다. 파형 진폭·SI, 시동 중 순간 과열 허가, 전원 한계 및 반복 열거 전체 판정은 원본 파형과 시험 기록에서 확인한다. [현재 회로 감사 및 모델](data/a3-pcie-startup-audit.json)

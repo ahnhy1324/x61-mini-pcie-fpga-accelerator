@@ -1,8 +1,26 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-**현행 A3의 외부 지연 상한 추정 소계는 90.788 ms다.** 배선 완료판의 넷리스트에서 보호 입력의 U20 CT2에는 C147 5.6 nF와 C166 6.8 nF가 병렬이고, IO와 AUX 감시에는 각 1 nF, U43 RT에는 C144 470 pF, U8 CT에는 C152 130 pF가 연결된다. U43의 7.610 ms는 데이터시트 1.5 nF 시험점에서 선형 환산한 값이다. [현행 넷리스트·검사 기록](data/a3-routed-review.json) · [현행 비교기·지연 계산](card-direct-monitor.md#u20-보호-입력-지연)
+**현행 A3의 계산된 아날로그 지연 소계는 90.788 ms다.** 이 소계에는 U20의 CT2·CT1·병렬 CT3/CT4, U43의 RT 및 U8의 CT가 들어간다. 시작 기준은 카드 접점 전원 유효 시점과 별도로 관측하는 보호 입력 감시의 자격 충족 시점이다. 레귤레이터 기동·레일 상승, 감시기 출력의 전파·풀업 상승, FPGA 구성 및 링크 준비 시간은 따로 확인한다. 아래의 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다. [현행 A3·B1 넷리스트 계산 증빙](data/a3-pcie-startup-audit.json)
 
-데스크톱 CEM의 100 ms에 대입하면 산술상 9.212 ms가 남는다. 25K 비압축 구성 데이터만 보내는 아래의 낙관적 예에서도 전송에 22.43–27.32 ms가 필요하다. FPGA 내부 초기화와 외부 시퀀스가 겹치는 정도, 실제 구성 클럭과 압축, X61의 PERST# 타이밍이 미측정이므로 cold boot 합격을 보증할 수 없다. 아래 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다.
+## 현행판의 설정 시간과 실제 연결
+
+| 동작 | 연결 및 계산 근거 |
+| --- | --- |
+| 보호 입력에서 IO 허가 | U20.4 CT2에 C147 5.6 nF + C166 6.8 nF. 전류·문턱·용량 공차 모델 39.214–70.037 ms. U20.16과 TMP302 U42.3은 오픈드레인 `INPUT_OK`에서 함께 U4.1을 제어한다. |
+| IO에서 CORE 허가 | U20.5 CT1에 C140 1 nF. 계산 5.577 ms. U22 첫 번째 AND의 두 입력은 `INPUT_OK`, `IO_OK`다. |
+| CORE·SERDES·RX·TX에서 AUX 허가 | U43.1 RDIS, .2 MR 및 .4 VCC는 모두 `VIN_PROTECTED`에 연결되고 .3 DVCC는 GND다. RDIS가 HIGH이므로 저전압 감시와 RT 지연이 활성이다. C144 470 pF는 명목 약 5.66 ms, 1.5 nF 시험 최대값으로 환산한 모델 상한은 7.610 ms다. 네 채널을 U43.5 한 출력으로 확인한다. |
+| AUX와 SERDES AUX에서 전체 허가 | U20.3 CT3 C146 및 U20.2 CT4 C143은 각각 1 nF, RESET3/4는 같은 오픈드레인 넷이다. 두 채널 중 늦게 끝나는 시간에 맞추며, 계산은 5.814 ms다. |
+| FPGA 구성 허가 | U8 MR=`ALL_RAILS_OK`, SENSE=`IO_1V8`. 두 조건이 충족된 뒤 C152 130 pF 시험점의 0.75/1.25/1.75 ms를 적용한다. RESET이 해제되면 R20 10 kΩ으로 `PROGRAM_N`이 상승한다. |
+
+TI TPS386000 §9.1.4의 **명목** 식 `0.5 ms + C[nF]/0.242`로 CT2·CT1·병렬 AUX 단계는 각각 51.740, 4.632, 4.632 ms다. 90.788 ms 모델에 이 식의 고정항을 세 번 적용한 민감도는 **92.288 ms**다. 이 값을 부품이 보증하는 최악 시간으로 사용하지 않는다. U20 충전 전류는 CT 0.5 V 시험값이고, U43 7.610 ms도 직접 보증된 470 pF 시험값이 아니다. TMP302의 35 ms는 1.4 V 이상에서 출력이 유효해지는 대표값이므로 CT2 하한과의 4.214 ms 차이는 고온 전원 투입 실측으로 확인한다. [TPS386000 표와 식 8](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=27) · [LTC2962 RT와 RDIS](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=8) · [TPS3808 Rev N §6.6](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) · [TMP302 §8.2.3 및 §9](https://www.ti.com/lit/gpn/tmp302)
+
+## SPI 플래시와 리셋 순서
+
+U6 `W25Q32JWZPIQ`의 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
+
+J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW이며, 호스트의 동적 클럭 제어는 이 구성에서 검증하지 않는다. J1.22 `PERST#`는 U7을 거쳐 U1.R1에 직접 전달된다. U7은 IO 전원이 올라와야 동작하며 `DONE`이나 `ALL_RAILS_OK`를 입력으로 받지 않는다. B1에서도 FFC 16번이 Mini JM1.22/TP2 또는 CEM JC1.A11/TP5에 직접 연결된다. B1의 DUT 선행 전원과 Pi 후행 기동은 완성 카드의 링크를 비교하는 시험 조건이다. X61의 동시 전원 인가 시간은 X61에서 따로 계측한다. [Mini Card §3.2.4.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [Pi 5 FFC 규격 §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
+
+비교용으로 두 기준 원점이 같고 호스트가 전원 유효 100 ms에 PERST#를 해제한다고 두면 검토할 Detect 시점은 120 ms다. 이 조건에서 92.288 ms와 비압축 플래시 전송 예 22.429–27.319 ms를 먼저 빼면 **0.394–5.283 ms**가 남는다. 내부 초기화의 겹치지 않는 부분, SPI 초기 저속 헤더, 레일 상승, 사용자 모드·SERDES 준비를 이 수치에 반영하지 않았다. X61이나 B1의 실제 시간을 이 예에서 추정할 수 없으므로 호스트마다 파형을 기록한다. [CEM §2.6.2와 100 ms](https://docs.amd.com/r/en-US/pg054-7series-pcie/Configuration-Access-Specification-Requirements) · [PCI-SIG Gen1/Gen2 Detect 20 ms 근거](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실측 입력과 판정](a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인)
 
 ## NTC 시험 PCB의 센서·기준 저항 배선
 
