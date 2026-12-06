@@ -48,6 +48,14 @@ def write_index(data):
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     template = template.replace('__A3_OFF_ANGLE_COUNT__', str(angles['off_angle_count']))
     template = template.replace('__A3_SHARP_JOIN_COUNT__', str(angles['sharp_joins']['count']))
+    fit = read(ROOT / 'docs/data/a3-x61-fit.json')
+    if fit['board_sha256'] != evidence['board_sha256'] or fit['assembly_step_sha256'] != evidence['output_sha256']['assembly.step']:
+        fit_status = 'X61 장착 검토 갱신 필요'
+    elif fit['height_over_limit_by_datasheet']:
+        fit_status = f'X61 하면 높이 수정 {len(fit["height_over_limit_by_datasheet"])}개 및 실물 검증 필요'
+    else:
+        fit_status = 'X61 장착 실물 검증 필요'
+    template = template.replace('__A3_X61_FIT_STATUS__', fit_status)
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
         assert (REVIEW / path.split('#', 1)[0]).is_file(), path

@@ -1,6 +1,6 @@
 # A3 eight-layer Mini PCI Express accelerator CAM review and quotation
 
-Please quote 5, 10 and 20 bare boards with lead time, setup charges and shipping to the Republic of Korea. The source manifest identifies the exact routed board and verifies the files by SHA-256. This request is for engineering review and pricing.
+Please quote 5, 10 and 20 bare boards with lead time, setup charges and shipping to the Republic of Korea. The source manifest identifies the exact routed board and verifies the files by SHA-256. This request is for engineering review and pricing. The present assembly has five bottom-side packages above the Mini Card height envelope. Card installation and production approval remain pending the package or placement revision and an X61 fit check.
 
 | Item | Requested fabrication |
 | --- | --- |
