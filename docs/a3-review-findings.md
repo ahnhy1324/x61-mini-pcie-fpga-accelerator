@@ -36,6 +36,8 @@
 
 위 설정에는 PCB 접지 편차, 비교기·저항 공차 및 과도 전압 예산을 별도로 적용한다. Mini Card의 전원 유효→PERST# **1 ms**와 REFCLK 안정→PERST# **100 µs** 요구는 데스크톱 CEM의 전원 유효→PERST# **100 ms**와 별개다. 외부 지연 모델만 90.788 ms이므로 실제 X61과 벤치의 FPGA 구성·링크 타이밍을 통과했다고 판정할 수 없다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [지연 모델과 수신단 기준](power-startup-timing.md)
 
+SERDES AUX 2.5 V를 연결한 8층 시험 PCB에서 ERC·형상 DRC·회로도 대조는 0건, 미연결은 3건이다. 이 경로는 In4 IO 전원 구리를 29.166 mm² 줄이고 `DONE` 및 `USB_EEDO`와 가까이 지나므로 제작 검토판에는 보류했다. [시험 배선과 남은 검증](card-direct-monitor.md#serdes-aux-25-v-연결-시험) · [시험용 KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-SERDES-AUX-routing-trial-REVIEW-ONLY.zip)
+
 ## 8층 기준판과 수정 이력
 
 아래 기록의 기준판은 트랙 5,789개, 비아 647개이며 해당 판본의 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [기준판 Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [기준판 BOM·CPL](../review/a3-assembly-review.zip)
