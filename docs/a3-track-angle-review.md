@@ -1,12 +1,20 @@
 # A3 배선 각도 검토
 
-## 현행 A3 상태 신호와 전원 분기
+## 현행 A3 FT 전원 허가선과 EEPROM 클록
+
+In3.Cu에서 FT_PWREN_N과 USB_EECLK의 경로를 함께 지정했다. FT_PWREN_N의 63.43° 방향 전환을 45° 이하로 정리하고 USB_EECLK의 0.025 mm 계단 구간을 없앴다. 기존 0.100 mm 폭을 유지한 수평·수직·45° 선분이며 FT_PWREN_N은 3 → 5개, USB_EECLK는 13 → 3개다. 비아 651개, 부품 위치와 8층 적층은 이전과 일치한다. 수정 구간의 최소 동박 이격은 0.1375 mm, 최소 드릴 이격은 0.2375 mm다.
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 넷리스트의 418개 넷과 보관본의 핀 대응이 일치하며 수정한 두 넷의 물리 패드를 모두 대조했다. 독립 CAM 읽기에서 In3.Cu에만 형상 차이가 있었고, BGA 패드·마스크 381개씩과 드릴·슬롯 657개를 대조했다. PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳이 일치한다. In3 코어 포어를 다시 채운 뒤 재계산한 64개 과도 모델의 최소 저전압 감시 여유는 0.67676 mV다.
+
+45.1° 초과 접합은 **13 → 12곳**, 비정형 선분은 **670 → 669개**다. 2 mm 이상 비정형 선분과 두 트랙 사이의 직각 접합은 각각 0개다. In4의 USB_PWREN_N은 시험 경로가 VIN_PROTECTED와 USB_AUX3V3 비아의 동박에 각각 약 0.095 mm와 0.089 mm까지 접근했다. 인접 경로까지 검토해야 할 항목으로 남겼다. [수정 전후](../review/a3-direct-monitor/a3-compact-controls-comparison.png) · [8층 잔여 배선 지도](../review/a3-direct-monitor/a3-compact-controls-remaining.png) · [검증 기록](data/a3-compact-controls-review.json)
+
+## 이전 A3 상태 신호와 전원 분기
 
 ALL_RAILS_OK와 전원 LED의 국부 배선을 0.125 mm 일정 폭, DONE LED를 0.100 mm 일정 폭으로 그렸다. USB 보조 전원의 비아 사이 목을 0.18 mm에서 0.30 mm로 넓혔다. IO_1V8은 0.30 mm를 유지하고 입력 및 원격 감지 비아 사이를 통과한다. TX_1V1은 기존 0.40 mm에서 0.50 mm로 바뀌는 위치를 조정했다. 수정 동박에서 다른 넷의 동박 및 드릴까지 최소 거리는 각각 0.1484 mm와 0.2484 mm다.
 
 45.1° 초과 접합은 **19 → 13곳**, 비정형 선분은 676 → 670개다. 2 mm 이상인 비정형 선분과 두 트랙 사이의 직각 접합은 0개다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. 독립 Gerber·Drill 대조에서 F.Cu, In3.Cu, In4.Cu, In5.Cu의 배선 및 인접 포어 차이를 확인했다. PCIe·REFCLK·USB 2.0 기준면 비교 위치 24곳이 일치했다. IO 전원과 USB 보조 전원 계산값의 전후 변화는 각각 0.001 mV 미만이고, 64개 과도 모델의 최악 저전압 감시 여유는 약 0.677 mV다.
 
-USB_PWREN_N과 FT_PWREN_N의 같은 층 후보는 각각 CC1 및 SERDES 비아 이격이 부족했다. 이 두 신호의 굽힘은 인접 경로를 함께 검토할 항목으로 남겼다. [수정 전후](../review/a3-direct-monitor/a3-status-routes-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-status-routes-remaining.png) · [검증 기록](data/a3-status-routes-review.json)
+이 단계에서 USB_PWREN_N과 FT_PWREN_N 단독 수정은 인접 비아 이격 때문에 보류했다. [수정 전후](../review/a3-direct-monitor/a3-status-routes-comparison.png) · [잔여 위치](../review/a3-direct-monitor/a3-status-routes-remaining.png) · [검증 기록](data/a3-status-routes-review.json)
 
 ## 이전 A3 직각 접합 정리
 
