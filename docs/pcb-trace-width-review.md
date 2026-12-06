@@ -1,5 +1,7 @@
 # A3 가속카드와 B1 시험 벤치의 선폭·기판 두께
 
+In3.Cu `VIN_PROTECTED` 상단과 남동쪽의 캡슐형 배선을 정리했다. 남동쪽 두 인출의 최소 트랙 폭은 0.300 → 0.340 mm이며, 열린 곳을 별도 포어로 넓혔다. NT8–U5의 0.70 A 계산상 최대 강하는 30.594 → 31.037 mV다. 이 판본의 입력 하강 여유는 20.271 mV다. [두 구역 수정 전후](../review/a3-direct-monitor/a3-vin-capsules-comparison.png) · [동박·홀 이격과 입력 검증](data/a3-vin-capsule-review.json)
+
 상단 In2 `RAW_2V5`는 비아 사이에 0.270–0.420 mm의 수평·수직·45° 트랙을 배치하고 열린 부분만 구리 포어로 넓혔다. 최소 선폭은 0.180 → 0.270 mm이며, 양쪽 비드에 각각 75 mA를 걸었을 때 L3.2 기준 최대 동박 강하는 85°C 모델에서 8.823 → 9.133 mV다. [수정 전후](../review/a3-direct-monitor/a3-raw-feed-comparison.png) · [폭·이격·모델 데이터](data/a3-raw-feed-review.json)
 
 서쪽 In3 `VIN_PROTECTED`에서는 주변 비아를 기준으로 중심선을 이동해 0.125 mm 병목을 0.180 mm 일정 폭으로 다시 그렸다. 하단에 반복되던 폭 변화는 0.300 mm 구간 하나로 합쳤다. 저장된 포어까지 포함한 최소 동박 이격은 0.147 mm이며 드릴 이격은 0.247 mm다. [수정 전후](../review/a3-direct-monitor/a3-west-input-comparison.png) · [실제 좌표 및 이격](data/a3-west-input-review.json)

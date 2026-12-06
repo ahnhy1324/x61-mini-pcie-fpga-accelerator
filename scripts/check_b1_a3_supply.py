@@ -179,9 +179,9 @@ def check_bench(a3_netlist, sheet_receipt=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--a3-netlist', required=True, type=Path)
-    parser.add_argument('--a3-sheet-receipt', type=Path, help='DC sheet extraction matching the A3 PCB')
+    parser.add_argument('--a3-sheet-receipt', required=True, type=Path, help='DC sheet extraction matching the A3 PCB')
     parser.add_argument('--output', required=True, type=Path)
     options = parser.parse_args()
-    receipt = json.loads(options.a3_sheet_receipt.read_bytes()) if options.a3_sheet_receipt else None
+    receipt = json.loads(options.a3_sheet_receipt.read_bytes())
     data = check_bench(options.a3_netlist, receipt)
     options.output.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')

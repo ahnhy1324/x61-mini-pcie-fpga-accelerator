@@ -11,6 +11,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from pcb_pdn_trace_network import solve, stack
+from pcb_supply_connectivity import audit as audit_supply
 import numpy as np
 import pcbnew as pcb
 
@@ -45,11 +46,16 @@ def check_input(source, netlist, sheet_receipt=None):
         assert component.findtext("./fields/field[@name='MPN']") == mpn, ref
         assert component.findtext('value') == footprint.GetValue(), ref
 
-    vin = solve(board, 'VIN_PROTECTED', ('U2', '6'), PORTS, layers)
     selected = solve(board, 'SELECTED_3V3', ('U33', '2'), [('U2', '1')], layers)
     assert components['R114'].findtext('value').split()[0] == f'{top_ohm / 1000:g}k'
-    transfer_mohm = np.asarray(vin['transfer_mOhm'])
-    if sheet_receipt is not None:
+    if sheet_receipt is None:
+        if any(zone.GetNetname() == 'VIN_PROTECTED' and not zone.GetIsRuleArea() for zone in board.Zones()):
+            raise ValueError('VIN_PROTECTED has copper zones. Supply the matching VIN sheet extraction.')
+        vin = solve(board, 'VIN_PROTECTED', ('U2', '6'), PORTS, layers)
+        assert vin['all_net_pad_nodes_in_resistor_model']
+        assert vin['native_source_connected'] == vin['native_total']
+        transfer_mohm = np.asarray(vin['transfer_mOhm'])
+    else:
         assert sheet_receipt['board_sha256'] == digest
         assert sheet_receipt['net'] == 'VIN_PROTECTED' and sheet_receipt['source'] == ['U2', '6']
         assert sheet_receipt['ports'] == [list(port) for port in PORTS]
@@ -60,6 +66,8 @@ def check_input(source, netlist, sheet_receipt=None):
         assert transfer_mohm.shape == (len(PORTS), len(PORTS)) and np.isfinite(transfer_mohm).all()
         np.testing.assert_allclose(transfer_mohm, transfer_mohm.T, atol=2e-5, rtol=0)
         np.linalg.cholesky(transfer_mohm)
+        connected = audit_supply(board, 'VIN_PROTECTED', ('U2', '6'), include_groups=False)
+        assert connected['pass'], connected['disconnected_pads']
     transfer = transfer_mohm * .001
     selected_copper = selected['transfer_mOhm'][0][0]
     threshold = threshold_limits(top_ohm, top_error=.001 + 65 * 25e-6 + solder_fraction + solder_ohm / top_ohm,
@@ -78,7 +86,7 @@ def check_input(source, netlist, sheet_receipt=None):
         contacts = [('J1', pin) for pin in pins]
         slot = solve(board, 'SLOT_3V3', contacts[0], [('U33', '3')], layers,
                      source_ports=contacts, contact_ohm=CONDITIONS['contact_per_pin_ohm'])
-        for network in (slot, selected, vin):
+        for network in (slot, selected):
             assert network['all_net_pad_nodes_in_resistor_model']
             assert network['native_source_connected'] == network['native_total']
         slot_copper = slot['transfer_mOhm'][0][0]
@@ -134,9 +142,10 @@ def check_input(source, netlist, sheet_receipt=None):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--netlist', type=Path, required=True, help='KiCad XML export of the paired A3 schematic')
-    parser.add_argument('--sheet-receipt', type=Path, help='DC sheet extraction matching the board and VIN ports')
+    parser.add_argument('--sheet-receipt', required=True, type=Path,
+                        help='DC sheet extraction matching the routed A3 board and VIN ports')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    receipt = json.loads(args.sheet_receipt.read_bytes()) if args.sheet_receipt else None
+    receipt = json.loads(args.sheet_receipt.read_bytes())
     result = check_input(SOURCE, args.netlist, receipt)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')

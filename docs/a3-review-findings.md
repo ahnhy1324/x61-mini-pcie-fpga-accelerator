@@ -2,6 +2,10 @@
 
 A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
+## 보호 입력 전원의 내층 형상
+
+In3.Cu 상단·남동쪽 가변 폭 트랙 57개를 45° 계열 트랙 29개와 실제 구리 포어 두 곳으로 교체했다. 최소 동박·홀 이격은 0.132/0.232 mm다. 0.70 A 입력 모델에서 감지점–U5 강하는 30.594 → 31.037 mV, 입력 하강 여유는 20.271 mV다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. [전후 확대와 잔여 위치](a3-track-angle-review.md#현행-a3-보호-입력-전원) · [검증 데이터](data/a3-vin-capsule-review.json)
+
 ## FPGA 전면 접지 형상
 
 U1 중앙 접지는 겹친 트랙 59개를 포어 3개와 트랙 4개로 교체했다. M14에 남쪽 기존 비아로 연결되는 귀환 경로를 추가했다. 전면 동박에서 볼별 최대 DC 전압강하는 서쪽 0.311 → 0.266 mV, 동쪽 0.657 → 0.273 mV다. ERC·DRC·회로도 대조·미연결은 각각 0건이고, 비정형 선분은 549 → 528개다. [수정 전후](../review/a3-direct-monitor/a3-ground-mid-comparison.png) · [전기·거버 검증](data/a3-ground-mid-review.json)
