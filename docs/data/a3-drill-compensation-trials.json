@@ -1,5 +1,5 @@
 {
-  "source_PCB_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "source_PCB_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe",
   "note": "Unreleased CAD trials. Native design checks use existing declared limits. Tool compensation belongs to fabrication and requires an approved registration/finished-ring budget.",
   "scenarios": [
     {
@@ -9,31 +9,32 @@
       "nominal_ring_mm_before_registration": 0.084,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 208,
+        "hole_clearance": 205,
         "hole_to_hole": 1
       },
       "hole_to_hole_details": [
         {
+          "description": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2488 mm)",
           "items": [
             {
-              "coordinates_mm": {
+              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
+              "pos": {
                 "x": 121.91,
                 "y": 84.19
               },
-              "via_original_drill_mm": 0.2
+              "uuid": "804b4d90-da37-458d-8324-6e4694534849"
             },
             {
-              "coordinates_mm": {
+              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
+              "pos": {
                 "x": 121.475,
                 "y": 84.125
               },
-              "via_original_drill_mm": 0.15
+              "uuid": "91272568-ee3d-4191-8e91-56f2af3e2ecd"
             }
           ],
-          "required_and_actual_mm": [
-            0.2495,
-            0.2488
-          ]
+          "severity": "warning",
+          "type": "hole_to_hole"
         }
       ],
       "unconnected": 0,
@@ -46,31 +47,32 @@
       "nominal_ring_mm_before_registration": 0.08,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 205,
+        "hole_clearance": 203,
         "hole_to_hole": 1
       },
       "hole_to_hole_details": [
         {
+          "description": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2448 mm)",
           "items": [
             {
-              "coordinates_mm": {
+              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
+              "pos": {
                 "x": 121.91,
                 "y": 84.19
               },
-              "via_original_drill_mm": 0.2
+              "uuid": "804b4d90-da37-458d-8324-6e4694534849"
             },
             {
-              "coordinates_mm": {
+              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
+              "pos": {
                 "x": 121.475,
                 "y": 84.125
               },
-              "via_original_drill_mm": 0.15
+              "uuid": "91272568-ee3d-4191-8e91-56f2af3e2ecd"
             }
           ],
-          "required_and_actual_mm": [
-            0.2495,
-            0.2448
-          ]
+          "severity": "warning",
+          "type": "hole_to_hole"
         }
       ],
       "unconnected": 0,

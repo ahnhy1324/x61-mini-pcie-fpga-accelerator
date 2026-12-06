@@ -12,6 +12,8 @@ TI 전기 특성의 디지털 출력 활성화 최대값은 **2.9 ms**다. 이 �
 
 시험안은 **ERC 0건**이다. 418 → 422개 넷의 차이는 U42의 전원·접지·출력 핀 변경, 두 설정 저항, U42의 두 NC에 한정했다. WSON의 0.60 × 0.25 mm 랜드, 0.50 mm 피치, 2.30 mm 행 간격, 1.10 × 1.50 mm EP는 NGR0008B 도면에서 대조했다. 기준점에서 가장 가까운 하면 무간섭 위치는 **12.84 mm** 떨어져 있다. 현재 센서에서 1 mm 이내의 최선 후보는 C47·C70 실장 외곽과 간섭하며 C151의 위치도 함께 조정해야 한다. 위치 이동 시 코어 디커플링 연결과 열 결합을 다시 확보해야 하므로 배선 완료판에는 이 변경을 적용하지 않았다. LM57B WSON은 TI에서 활성 품번이지만 공식 재고 화면과 DigiKey 대포장 목록만 확인돼 소량 인도는 미확정이다. [시험 KiCad 회로도·풋프린트·ERC·넷리스트](../review/a3-direct-monitor/A3-fast-thermal-schematic-trial.zip) · [NGR0008B 기계 도면](https://static.chipdip.ru/lib/783/DOC059783035.pdf#page=36) · [TI 주문 정보](https://www.ti.com/product/LM57/part-details/LM57BISDX-10/NOPB) · [DigiKey 품번](https://www.digikey.in/en/products/detail/texas-instruments/LM57BISDX-10-NOPB/2075513)
 
+FPGA 중심에서 1.41 mm 떨어진 하면에 LM57을 옮기는 8층 시험도 수행했다. C37을 0201로 줄여도 새 랜드가 CORE_1V1 및 INPUT_OK 비아와 충돌했고 C38·C151의 배치와 설정 저항의 연결에도 이격 문제가 남았다. 이 시험은 DRC 57건, 미연결 5건이었다. 현행 PCB와 제조 검토본은 기존 TMP302 회로 및 60°C/50°C 명목값을 적용한다. [배치 시험과 현행 하면 수정 기록](data/a3-core-bottom-width.json)
+
 ## 기준이 되는 reset 관계
 
 PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림으로 대조했다. 전원 유효 후 CLKREQ# assertion은 최대 100µs, 전원 유효 후 PERST# 입력 해제는 최소 **1ms**, REFCLK 안정 후 PERST# 해제는 최소 100µs다. §3.2.4.3은 PERST#의 추가 기능 요구를 CEM에 참조한다. 이 Mini Card 표와 데스크톱 CEM의 100ms를 한 숫자로 합치거나, 표의 1ms만으로 참조된 모든 기능 요건이 없어졌다고 해석하지 않는다. **이 자료만으로 X61 WWAN 슬롯이 100ms 대기한다고 보장할 수 없다.** [PCI-SIG 원문, TI 보관본 p44·46](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf), [검토한 p44 그림](../build/sources/thermal/mini-startup-p44.png)
