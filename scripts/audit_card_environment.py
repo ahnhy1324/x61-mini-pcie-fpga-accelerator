@@ -256,9 +256,28 @@ def audit(path):
                              'position_pair_mm':external_witness,'detail':'TI TPS62162 11.1 asks VOS away from inductor/noise sources. These coordinates compare copper after excluding the nominal package body, including the pin escape at its boundary. 0.3mm is a project review trigger, not a TI pass threshold; assess the longer board route separately from unavoidable pin spacing.'})
     # Reference windows retain raw gaps and separately identify via/card launches.
     reference=[]
+    coplanar=[]
     for net in sensitive:
         used_layers={t.GetLayer() for t in m.tracks if short(t)==net}
-        assert used_layers<=set(references),('Sensitive routing layer has no explicit reference classification',net,[b.GetLayerName(l) for l in used_layers-set(references)])
+        plane_layers = used_layers & set(profile.ids(b, profile.ground))
+        assert used_layers <= references.keys() | plane_layers, (
+            'Sensitive routing layer has no explicit reference classification', net,
+            [b.GetLayerName(l) for l in used_layers - references.keys() - plane_layers])
+        for layer in sorted(plane_layers):
+            tracks = [t for t in m.tracks if short(t) == net and t.GetLayer() == layer]
+            line = union_all([LineString([xy(t.GetStart()), xy(t.GetEnd())]) for t in tracks])
+            copper_shape = union_all([positive_copper(t, layer) for t in tracks])
+            ground_shape = m.reference_supported[layer]
+            near_ground = ground_shape.intersection(line.buffer(.5))
+            low_clearance = None if near_ground.is_empty else rounded(copper_shape.distance(near_ground))
+            coplanar.append({
+                'net': net, 'layer': b.GetLayerName(layer), 'trace_length_mm': rounded(line.length),
+                'same_layer_GND_minimum_copper_gap_mm': low_clearance,
+                'same_layer_GND_within_0p5_mm_mm2': rounded(near_ground.area),
+                'centerline_without_GND_within_0p5_mm_mm': rounded(line.difference(near_ground.buffer(.5)).length),
+                'route_centerline_geometry': mapping(line),
+                'qualification': 'SAME_LAYER_GEOMETRY_ONLY_NO_ADJACENT_REFERENCE_OR_IMPEDANCE_CLAIM',
+            })
         for layer in references:
             tracks=[t for t in m.tracks if short(t)==net and t.GetLayer()==layer]
             if not tracks:continue
@@ -363,7 +382,8 @@ def audit(path):
                            'component_centers':anchors,'sensitive_copper':visible_copper,
                            'reference_planes':[{'layer':b.GetLayerName(l),'geometry':mapping(m.reference_copper[l]),'zone_only_geometry':mapping(m.planes[l])} for l in profile.ids(b,profile.ground)],
                            'meaning':'Actual saved PCB coordinates and copper/outline polygons; component anchors are footprint centers, not guessed body dimensions.'},
-            'switch_to_sensitive_clearance':distances,'saved_ground_planes':planes,'sensitive_reference_plane_windows':reference,'kelvin_sense_paths':kelvin,
+            'switch_to_sensitive_clearance':distances,'saved_ground_planes':planes,'sensitive_reference_plane_windows':reference,
+            'sensitive_coplanar_ground_windows':coplanar,'kelvin_sense_paths':kelvin,
             'local_ground_returns':ground,'connector_shell_ground':shells,'connector_to_esd_paths':esd_approach,'selected_signal_group_clearances':esd_dist,
             'package_height_metadata':metadata,'thermal_ground_land_geometry':thermal,'sensitive_nets_without_tracks':unrouted,'findings':findings,
             'limitations':['No current waveform, E/H field, crosstalk voltage, radiated/conducted emissions, eye/jitter or thermal solver.',

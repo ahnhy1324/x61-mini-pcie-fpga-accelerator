@@ -2,7 +2,15 @@
 
 U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 복귀 문턱을 넘고 RT 지연이 끝나야 U43의 오픈 드레인 출력이 `CORE_GROUP_OK`를 해제한다. 외부 1.2 V 기준전압이 서서히 떨어질 때 검출 문턱도 함께 낮아졌던 회로를 이 방식으로 교체했다. U20은 IO, 보호 입력, SERDES AUX, AUX를 담당하며 U21 자리를 U43에 재사용했다. [ADI LTC2962 전기 특성과 설정 표](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=13) · [이전 기준전압 검토](card-core-monitor-placement.md)
 
-[최신 8층 KiCad, 검사 원본, BOM/CPL, Gerber/Drill, STEP](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip) · [Sheet 4·7–8·14–15·17 벡터 PDF](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-detail.pdf) · [Sheet 16 전원 시퀀스](../review/a3-direct-monitor/Sheet16-power-sequence.pdf) · [원래 문턱 모델](data/card-direct-monitor.json)
+[현행 KiCad·CAM·검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [Sheet 4·7–8·14–15·17 벡터 PDF](../review/a3-direct-monitor/A3-8L-ROUTED-detail.pdf) · [원래 문턱 모델](data/card-direct-monitor.json)
+
+## A3 8층 배선 완료판
+
+NT3의 FPGA 부하 감지점을 유지한 상태에서 `R104.2/R105.1 → U43.15`를 연결했다. In1의 18.380 mm와 하면의 1.328 mm 모두 0.125 mm 폭이다. 비아는 두 개이며 동쪽 접속을 위해 저속 `CFG1`, `AUX_GROUP_OK`, `JTAG_TDI`의 일부만 옮겼다. 넷리스트 418개, BOM 301행, CPL 271행은 직전판과 일치한다. [동박 확대](../review/a3-direct-monitor/serdes-1v1-final.png) · [넷·좌표·출력 해시](data/a3-routed-review.json)
+
+In1은 저속 감시선과 같은 층의 GND를 유지한다. 구리 면적은 9.477 mm² 줄었고 In6의 감소는 0.718 mm²다. 두 층의 GND는 각각 한 영역으로 연결된다. PCIe·REFCLK·USB의 동박 160개와 검토 창 24개의 기준면 형상이 직전판과 일치한다. In4의 IO 동박은 0.280 mm² 줄었고, 0.10 A 조건의 NT1–FPGA 최대 강하는 두 판본 모두 1.338 mV다. 두 해상도의 열간 모델에서 SERDES 1.1 V의 완만한 저전압 검출 여유는 **+1.070 mV**, 이전 과도응답을 사용한 조건부 복귀 여유는 **+4.066 mV**다. TX는 각각 **+0.691/+0.692 mV**로 여유가 작아 실제 부하 스텝과 USB·PCIe 동시 동작 검증이 남는다. [동박·접지 모델](data/a3-routed-review.json)
+
+KiCad 9.0.7에서 **ERC·DRC·회로도–PCB 불일치·미연결이 모두 0건**이다. 17개 Gerber/Drill 파일을 독립 파서로 다시 읽어 U1 구리 패드 및 마스크 381개와 드릴·슬롯 657개를 대조했다. U43.15는 후면 솔더 랜드와 관통홀 가장자리가 겹치므로 **Ø0.15 mm 드릴에 비전도성 수지 충전·평탄화·동도금 캡(Type VII)**을 지정했다. PCB 공급사는 이 지점을 포함한 166개 가공 좌표를 CAM에서 확인해야 한다. [동일 판본의 가공 명세와 견적 자료](../review/a3-routed-cam-rfq.zip) · [PCBWay Type VII](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
 
 ## 보호 입력·CORE·SERDES AUX 통합판
 

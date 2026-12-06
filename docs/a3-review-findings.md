@@ -1,6 +1,6 @@
 # A3 하드웨어·PCB 검토 결과
 
-최신 8층 A3 통합판은 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 전압 감시선 미연결 1건**이다. 마지막 미연결은 U43.15 SERDES 1.1 V다. 제조 출도는 보류 중이다. [KiCad·Gerber·Drill·BOM·CPL·STEP](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip) · [확대 시각 검토](../review/environment.html#a3-direct-monitor) · [PCB·검사·CAM 해시](data/a3-vin-core-serdes-aux.json)
+A3 8층의 전압 감시 8개를 포함한 모든 배선을 완료했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
 
 ## 최신 A3 항목별 판정
 
@@ -9,14 +9,14 @@
 | P0-1 JTAG | Sheet 3의 J2와 U1 분리를 유지한다. 4개 선은 U16을 거치며 FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [JTAG·USB 벡터 PDF](../review/a3-direct-monitor/A3-JTAG-USB-sheets.pdf) |
 | P0-2 USB D− | R45 옆의 VBUS 중복 라벨은 제거돼 있다. C90에 VBUS 전원 선언이 연결된다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
 | P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | U30의 OUT1과 `USB_PWREN_N` 입력을 확인했다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) |
-| P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 647개, 홀·슬롯 655개를 대조했다. 좌표 정밀도는 mm 기준 소수점 이하 6자리다. [동일 PCB의 CAM 오버레이와 파서 결과](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip) |
+| P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 Ø0.40 mm의 구리 플래시·마스크, 전면 X2 패드 647개, 홀·슬롯 657개를 대조했다. 좌표 정밀도는 mm 기준 소수점 이하 6자리다. [동일 PCB의 CAM 오버레이와 파서 결과](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) |
 | P0-5 내층 | In3 `SLOT_3V3`의 0.80–1.00 mm 구간을 일정 폭 1.00 mm로 옮겨 다시 그렸다. In5 `CORE_1V1`의 0.415 mm 접합부는 1.00→1.10 mm다. | 키 홈 이격 0.503→0.562 mm. CORE의 FT_TDI까지 0.147 mm. KiCad 이격·최소폭·슬리버 위반 0건이며 Gerber/Drill 17개 중 두 동박층에서만 형상이 바뀌었다. [동박 확대](../review/a3-direct-monitor/slot-core-width.png) |
 | P1-6 U42 | 60°C 차단 / 50°C 복귀를 유지했다. 85°C 설정의 센서 오차 상한 87°C가 상업용 U1의 85°C 접합 한계를 넘는다. | 센서–FPGA 접합 온도차, 장착 상태에서의 정상 부하 온도와 차단 지연을 계측해야 한다. [온도 검토](thermal-environment-design.md) |
 | P1-7 U2/R13 | U2 활성 HIGH `TPS2553DBVR`와 R13 `RC0402FR-0730K1L`을 KiCad 주문품번 필드와 재생성 BOM에 입력했다. | 30.1 kΩ에서 한계 **0.786–0.945 A**. 20 kΩ/16.9 kΩ는 계산상 명목 1.283/1.512 A이며 X61 슬롯 공급 용량과 돌입 계측 전까지 30.1 kΩ를 사용한다. [TI 식](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) |
 | P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |
 | P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF와 USB 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://pdf.voron.ua/files/pdf/ms-prod/ftdi/DS_FT232H-11324.pdf#page=52) |
 | P1-10 기구·실크 | R133을 이동해 왼쪽 체결홀의 Ø5.80 mm 기준 방사 여유를 0.046→0.143 mm, R22의 끝단 이격을 5.395→5.455 mm로 확보했다. Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 5.60 mm 하면 가정에서는 R22/R120/U22가 실물 대조 대상이다. USB-C 명목 돌출 0.385 mm. 최신 BOM/CPL에 D1/D2(PG)/D3/D5/U30이 있고 R1/R2는 DNP다. [여유 전후 확대](../review/a3-direct-monitor/mechanical-clearance.png) · [하면 3D](../review/a3-direct-monitor/assembly-bottom.png) |
-| P2 Sheet 4·7–8 | 381개 볼의 Lattice 핀 기능과 KiCad 넷을 대조했다. 미사용 IO 뱅크도 1.8 V에 연결했다. NC 26개 및 RESERVED W10/W11은 NC로 표시한다. | [Sheet 4·7–8·14–15 확대 벡터 PDF](../review/a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-detail.pdf)와 ZIP의 240 dpi PNG·볼별 검사. |
+| P2 Sheet 4·7–8 | 381개 볼의 Lattice 핀 기능과 KiCad 넷을 대조했다. 미사용 IO 뱅크도 1.8 V에 연결했다. NC 26개 및 RESERVED W10/W11은 NC로 표시한다. | [Sheet 4·7–8·14–15 확대 벡터 PDF](../review/a3-direct-monitor/A3-8L-ROUTED-detail.pdf)와 ZIP의 240 dpi PNG·볼별 검사. |
 | P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 7개 Kelvin 넷타이와 CORE 전용 감지선을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 외부 지연 모델 소계 90.788 ms. U43의 470 pF 지연을 선형 환산한 추정치가 포함된다. 실제 전원 상승, `PROGRAM_N`, `INIT_N`, `DONE`, REFCLK, `PERST_N`과 링크 진입 시간 계측이 필요하다. [저전압 문턱·시퀀스](card-direct-monitor.md#회로와-문턱) |
 
 ### 최신 Sheet 14–15의 저전압 설정과 PCB 연결
@@ -27,7 +27,7 @@
 |---|---|---|---|---:|---|
 | NT1 | IO 1.8 V | U20.10 | 33.6 kΩ / 10 kΩ | 1.744 V | 연결 |
 | C71.1 분기 | CORE 1.1 V | U43.14 | 1.13 kΩ / 1 kΩ | 1.065 V | 연결 |
-| NT3 | SERDES 1.1 V | U43.15 | 2.40 kΩ / 2.15 kΩ | 1.058 V | 감시기까지 미연결 |
+| NT3 | SERDES 1.1 V | U43.15 | 2.40 kΩ / 2.15 kΩ | 1.058 V | 연결 |
 | NT4 | AUX 2.5 V | U20.7 | 10 kΩ / 1.98 kΩ | 2.420 V | 연결 |
 | NT5 | RX 1.1 V | U43.16 | 1 kΩ + 118 Ω / 1 kΩ | 1.059 V | 연결 |
 | NT6 | TX 1.1 V | U43.13 | 2.40 kΩ / 2.15 kΩ | 1.058 V | 연결 |
@@ -42,7 +42,7 @@
 
 후속 8층 시험판에서 **보호 입력과 CORE 1.1 V를 연결**했다. 시험판의 ERC·형상 DRC·회로도 대조는 0건이며 SERDES 1.1 V와 SERDES AUX 2.5 V가 미연결이다. 서로 다른 두 감지점의 열간 강하와 검출 문턱을 계산했고, 동일 PCB에서 제조 출력을 새로 생성했다. 이 판본은 통합판의 직전 상태이며 두 전압 감지점의 배선 비교에 보관한다. [후속판 전원 감시 검증](card-direct-monitor.md#보호-입력과-core를-연결한-8층-시험판)
 
-최신 통합판에서는 SERDES AUX도 연결했다. In4 IO 1.8 V의 29.166 mm² 감소에 따른 저항 모델 변화는 NT1–FPGA 볼 최악점에서 1.250 → 1.338 mV다. 감지선 길이 54.806 mm와 `HOST_TX_N`의 기준면 변화는 계측 항목에 포함했다. [통합판 상세](card-direct-monitor.md#보호-입력coreserdes-aux-통합판) · [원자료](data/a3-vin-core-serdes-aux.json)
+직전 통합판에서는 SERDES AUX를 연결했다. In4 IO 1.8 V의 29.166 mm² 감소에 따른 저항 모델 변화는 NT1–FPGA 볼 최악점에서 1.250 → 1.338 mV다. 감지선 길이 54.806 mm와 `HOST_TX_N`의 기준면 변화는 계측 항목에 포함했다. [통합판 상세](card-direct-monitor.md#보호-입력coreserdes-aux-통합판) · [원자료](data/a3-vin-core-serdes-aux.json) 마지막 SERDES 1.1 V 배선은 In1 18.380 mm와 하면 접속으로 완료했다. [현재 배선과 귀환 경로](card-direct-monitor.md#a3-8층-배선-완료판)
 
 ## 8층 기준판과 수정 이력
 
@@ -129,4 +129,4 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 
 - 열간 저항과 빠른 부하 스텝, 과열 차단 및 복귀, USB 전류 광고·suspend, 정상 X61 cold boot를 계측한다. 60°C 보호 설정의 변경에는 FPGA 접합 온도와 센서 온도의 상관이 필요하다.
 - 최신판의 Ø5.8 mm 체결 검토에서 왼쪽 R133 조립 외곽의 명목 방사 여유는 0.143 mm다. 오른쪽 D5의 명목 방사 여유는 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 명목 0.385 mm다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
-- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 CAM 견적 패키지에 들어 있다. 현재 패키지는 검토·견적용이다.
+- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 [현행 CAM 견적 패키지](../review/a3-routed-cam-rfq.zip)에 들어 있다. 지름 0.15 mm의 U43.15 비아에서 솔더 유입을 막도록 평탄화와 동도금 캡을 지정했다. 현재 패키지는 검토·견적용이다.

@@ -20,9 +20,11 @@
 <div class="metrics" id="metrics"></div>
 <section id="a3-direct-monitor" style="max-width:1150px;margin:24px auto;padding:16px 24px;border:1px solid #7e8a97;border-radius:8px">
 <h2>A3 최근 수정과 제작 검토</h2>
-<p>8층 · ERC 0 · DRC 형상 0 · 회로도–PCB 불일치 0 · 미연결 1건(U43.15 SERDES 1.1 V). 제작 출도 보류.</p>
-<p><a href="a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-REVIEW-ONLY.zip">최신 KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="a3-direct-monitor/A3-VIN-CORE-SERDES-AUX-detail.pdf">Sheet 4·7–8·14–15·17 벡터 PDF</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="../docs/data/a3-vin-core-serdes-aux.json">PCB·CAM 검사와 해시</a></p>
+<p>A3 8층 · ERC 0 · DRC 0 · 회로도–PCB 대조 0 · 미연결 0. 실물·제조사 CAM 검증 전 출도 보류.</p>
+<p><a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">최신 KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="a3-direct-monitor/A3-8L-ROUTED-detail.pdf">Sheet 4·7–8·14–15·17 벡터 PDF</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="../docs/data/a3-routed-review.json">PCB·CAM 검사와 해시</a></p>
+<figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-1v1-final.png"><img src="a3-direct-monitor/serdes-1v1-final.png" alt="SERDES 1.1 V 감시선의 하면 분압기, In1 접지 포어와 U43.15 접속부" style="display:block;width:100%" loading="lazy"></a><figcaption>SERDES 1.1 V 감시의 In1 트랙은 18.380 mm, 폭 0.125 mm입니다. U43.15의 관통 비아는 충전·동도금 캡을 지정했습니다.</figcaption></figure>
 <figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-aux-coexist.png"><img src="a3-direct-monitor/serdes-aux-coexist.png" alt="SERDES AUX 감시선과 보호 입력 및 CORE 분기의 F.Cu, In4.Cu, In5.Cu 동박" style="display:block;width:100%" loading="lazy"></a><figcaption>최신 통합판의 모든 새 감시 트랙은 0.125 mm입니다. In4 IO 전원 구리 손실은 29.166 mm²입니다.</figcaption></figure>
+<p><a href="a3-direct-monitor/a3-routed-top-cam.png">현행 전면 Gerber·CAD</a> · <a href="a3-direct-monitor/a3-routed-bottom-cam.png">현행 하면 Gerber·CAD</a> · <a href="a3-direct-monitor/a3-routed-assembly-bottom.png">현행 하면 3D</a> · <a href="a3-routed-cam-rfq.zip">PCBWay용 견적 CAM</a></p>
 <h3>이전 판본의 비교 자료</h3>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px">
 <figure style="margin:0"><a href="a3-direct-monitor/registered-cam.png"><img src="a3-direct-monitor/registered-cam.png" alt="전면 Gerber와 드릴 위 U1 CAD 랜드 381개의 공통 좌표 대조" style="display:block;width:100%" loading="lazy"></a><figcaption>전면 구리·마스크·실크·외곽·드릴 합성</figcaption></figure>

@@ -1,6 +1,6 @@
 # X61 FPGA 카드 KiCad 파일
 
-최신 A3 8층 독립 감시판의 KiCad 프로젝트와 제조 검토 파일은 [검토 ZIP](../../review/a3-direct-monitor/A3-direct-monitor-REVIEW-ONLY.zip)에 있다. 압축을 푼 뒤 `Hardware/Card/x61_accel.kicad_pro`를 연다. 이 판본은 형상 DRC와 회로도 대조 0건, 전압 감시 미연결 4건이다. [항목별 검증](../../docs/a3-review-findings.md)
+현재 배선이 완료된 A3는 [독립 KiCad 프로젝트](../x61_accel_a3/x61_accel.kicad_pro)에 있습니다. [검토 ZIP](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 동일 회로도·배선과 CAM·BOM·CPL·STEP, ERC·DRC 원본을 담았습니다. [항목별 검증](../../docs/a3-review-findings.md)
 
 아래는 기존 저장 파일 안내와 보관 이력이다.
 
