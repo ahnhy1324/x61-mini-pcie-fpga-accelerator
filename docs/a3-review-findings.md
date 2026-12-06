@@ -12,6 +12,8 @@ R114를 58.3 kΩ으로 바꾼 뒤 면저항 모델의 하강 여유는 **+20.57 
 
 ## 후반 회로도 가독성
 
+Sheet 10–13에서는 외부 USB-C 전원 허가, 전류 제한, 벅 출력과 슬롯 우선 전원 선택을 단계 순서로 배치했다. Sheet 11에서 R44와 R45를 가로로 배치해 D+/D−와 VBUS 회로를 구분했다. Sheet 12는 FT232H의 USB·클럭 입력, MPSSE·EEPROM 신호와 전원 핀을 기능별로 정리했다. Sheet 13은 U15에서 U16까지 TCK·TMS·TDI 및 TDO 복귀 경로를 이어 그렸다. R56–R58은 해당 USB 채널에, R59는 FPGA TDO 쪽에 표시했다. J2는 기본 입력이고 외부 프로그래머의 기준 전압은 1.8 V다. [Sheet 10–13 벡터 PDF](../review/a3-direct-monitor/A3-USB-sheets-10-13.pdf) · [수정 전후](../review/a3-direct-monitor/a3-usb-schematic-comparison.png) · [검증 파일 해시](data/a3-usb-schematic-layout-review.json)
+
 Sheet 14–17의 제목, 넷 라벨 방향과 본문 글자 크기를 통일했다. U20의 감지 입력을 왼쪽, 출력과 타이머를 오른쪽에 배치했다. U22의 입력 쌍과 해당 출력은 같은 높이에서 읽히며, 네 감시 출력과 TP35–TP38 사이를 선으로 연결했다. U43의 REF·PG 묶음과 CT2의 C147/C166 병렬은 실제 연결선과 접속점으로 표현했다. Sheet 17에서 일곱 넷타이의 픽업 핀과 각각의 분압기 입력을 확인할 수 있다. CORE의 같은 넷 분기는 C71.1, 전용 비아 위치와 R102.1을 표시했다. KiCad XML에서 기존 418개 넷과 308개 부품 기록을 전수 대조했으며 ERC, DRC, 미연결, 회로도 대조는 각 0건이다. [4장 벡터 PDF](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf) · [수정 전후](../review/a3-direct-monitor/a3-power-schematic-comparison.png) · [검증 파일 해시](data/a3-power-schematic-layout-review.json)
 
 ## 최신 A3 항목별 판정
