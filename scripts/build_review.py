@@ -19,6 +19,7 @@ DRAFT.add_argument('--draft',action='store_true')
 DRAFT.add_argument('--stack-preview',type=Path,help='Inspect saved card/bench stack without building review assets')
 DRAFT.add_argument('--bench',action='store_true',help='Use the existing four-layer bench profile for --stack-preview')
 DRAFT.add_argument('--output',type=Path,help='Write --stack-preview JSON here')
+DRAFT.add_argument('--refresh-index',action='store_true',help='Rebuild the page from the saved board comparison and current A3 review package')
 args=DRAFT.parse_args();draft=args.draft
 if args.stack_preview:
     stack=read_stack(args.stack_preview,card=not args.bench)
@@ -28,6 +29,25 @@ if args.stack_preview:
     print(text);raise SystemExit(0)
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+
+def write_index(data):
+    current = REVIEW / 'a3-direct-monitor'
+    with zipfile.ZipFile(current / 'A3-8L-ROUTED-REVIEW-ONLY.zip') as archive:
+        evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
+        assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
+        (current / 'A3-8L-ROUTED-schematics.pdf').write_bytes(archive.read('Evidence/sheets.pdf'))
+    template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
+    current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
+    for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
+        assert (REVIEW / path).is_file(), path
+    blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
+    (REVIEW / 'index.html').write_text(template.replace('__REVIEW_DATA__', blob), encoding='utf-8', newline='\n')
+
+
+if args.refresh_index:
+    write_index(read(REVIEW / 'data/review.json'))
+    raise SystemExit(0)
+
 
 def relative(path):
     path=str(path).replace('\\','/')
@@ -230,7 +250,5 @@ missing=sorted({path for path in paths if not (REVIEW/path).is_file()})
 if missing and not draft:raise FileNotFoundError('Review assets missing: '+str(missing))
 data['assetCheck']={'pathsChecked':len(set(paths)),'missing':missing}
 (REVIEW/'data/review.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
-template=(ROOT/'scripts/review_template.html').read_text(encoding='utf-8')
-blob=json.dumps(data,ensure_ascii=False).replace('</',r'<\/')
-(REVIEW/'index.html').write_text(template.replace('__REVIEW_DATA__',blob),encoding='utf-8',newline='\n')
+write_index(data)
 print(json.dumps({'projects':len(projects),'pages':sum(len(p['pages']) for p in projects),'models':sum(len(p['models']) for p in projects),'assets_checked':len(set(paths)),'missing':missing,'draft':draft},ensure_ascii=False))

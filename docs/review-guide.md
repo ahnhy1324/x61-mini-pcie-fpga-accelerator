@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-카드는 17장 회로도·309개 풋프린트·1,277개 번호 있는 패드입니다. 309개에는 구리 net-tie 8개가 포함됩니다. 현행 8층 레이아웃의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 벤치는 5장·53개 부품·327개 패드이고 배선 완료, ERC·DRC·parity·미연결 0 상태입니다. 정확한 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)와 [최종 CAM 감사](../review/data/fabrication.json)를 확인합니다. **현재 CAD와 보고서의 원본 SHA가 다르면 이전 출력입니다.** 화면 이미지·수치를 원본 확인 없이 최신 상태로 간주하지 않습니다.
+첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 아래 비교 도면에서는 A3 기준판의 층별 자료와 B1 벤치를 볼 수 있습니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [최신 A3 보드와 출력 해시](data/a3-routed-review.json)
 
 ## 화면에서 확인하는 순서
 
@@ -20,7 +20,7 @@
 
 | PDF | 내용 |
 |---|---|
-| [카드 A3](schematics/x61-accelerator-A3-review.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
+| [카드 A3](../review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
 | [벤치 B1](schematics/pcie-interface-bench-B1-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
 [회로도·파일 안내](schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 편집 정본을 대응합니다. 과거 A2/B0.1 PDF는 설계 이력이며 현재 22장 구조와 혼동하지 않습니다.
