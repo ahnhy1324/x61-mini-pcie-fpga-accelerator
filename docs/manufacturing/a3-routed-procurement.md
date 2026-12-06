@@ -1,0 +1,29 @@
+# A3 배선 완료판 조달과 실장 견적
+
+현행 A3의 검토 BOM 301행, 검토 CPL 271행과 KiCad PCB를 대조했다. 조립 견적용 BOM과 CPL에는 같은 **269개 실장 Ref**가 들어 있다. J1 골드핑거와 J2 포고 랜드는 기판의 동박 구조다. R1/R2는 DNP이며, PCB 테스트포인트와 구리 전용 넷타이에는 구매 부품이나 배치 좌표를 지정하지 않았다. PCB 원본 SHA-256은 `6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f`이다. [조립 BOM·CPL과 해시](../../review/a3-routed-assembly-quote.zip) · [KiCad·회로·제조 검토본](../../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+
+## 소량 조달 결과
+
+견적 BOM의 원본 `MPN`에는 KiCad 지정품번 79개가 있다. 이전 조사와 값·풋프린트가 일치하는 34개에는 `Quote MPN`과 출처를 추가했다. 예를 들어 U3–U5의 주문 품번은 `TPS62825ADMQR`이다. 나머지 156개에는 회로값과 풋프린트를 보존했으며 주문 품번을 별도로 정해야 한다. [TI 주문 품번 확인](https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455) · [조립 견적 자료](../../review/a3-routed-assembly-quote.zip)
+
+이전 부품비 기준판에서 추가·변경된 실장 항목 **29개**를 모두 조회했다. U1은 실제 품명과 같은 주문 품번을 명시한 변경이다. 동일 MPN인 기존 부품도 합산해 현재 BOM의 **18종·30개 Ref**를 수량 계산에 반영했다. 공개 페이지의 수량과 가격은 2026-12-06 조회 기록이며 공급 예약과 한국 배송을 확인해야 한다. [유통사별 관측 기록](a3-routed-procurement-observations.json)
+
+| 대상 | 확인 결과 |
+| --- | --- |
+| U1 FPGA `LFE5UM-25F-8BG381C` | Mouser는 MOQ 1, 단가 $34.92, 비재고·공장 리드타임 40주를 표시했다. DigiKey는 MOQ 90, $45.199/개, 리드타임 40주다. 5~20개 즉시 공급을 확인하지 못했다. [Mouser](https://www.mouser.com/en/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D) · [DigiKey](https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097) |
+| R104/R110 `RG1005V-242-P-T1` | 2.40 kΩ ±0.02%, ±5 ppm/°C. DigiKey 비재고, 22주 및 MOQ 1,000 릴이다. 별도 미국 표시 단가 $1.04782를 대입하면 릴당 약 **$1,047.82**다. 5/10/20장 필요량은 10/20/40개다. [포장과 리드타임](https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654) · [USD 표시 단가](https://www.digikey.com/en/products/detail/vishay/MCS04020D2401BE100/2801722) |
+| R105/R111 `RG1005V-2151-P-T1` | 2.15 kΩ ±0.02%, ±5 ppm/°C. 독립 공급사의 RFQ 목록은 확인했으며 공인 채널의 소량 가용성과 가격은 미확인이다. [부품 목록](https://www.ic-components.es/products/Susumu/RG1005V-2151-P-T1.jsp) |
+| U43 `LTC2962HUD#PBF` | DigiKey에 정확한 H 등급 튜브 품번이 등록돼 있고 조회 스냅샷에는 71개, $9.56/개, 10개부터 $7.436/개가 표시된다. 튜브 실장 또는 재포장 비용을 조립 견적에서 확인한다. [DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2962HUD-PBF/9555593) |
+| R9, R114, C25, C79/C161 | R9는 정확한 품번의 소량 가격과 재고를 확정하지 못했다. R114는 미국 DigiKey 표시가 백오더다. C25 및 C79/C161은 유통사·지역 스냅샷이 달라 실제 주문 가능 수량을 재확인해야 한다. [R9](https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070) · [R114](https://www.digikey.com/en/products/detail/vishay-dale/TNPW040257K6BEED/6532797) · [C25](https://www.lcsc.com/product-detail/C140782.html) · [C79/C161](https://www.digikey.com/en/products/detail/tdk/C0603X7S1A104K030BC/3648561) |
+
+SERDES/TX 분압기의 조달 대체품은 같은 풋프린트와 저항값 외에도 공차·온도계수·납땜 후 편차를 만족해야 한다. 앞선 비교에서 ±0.05%, ±10 ppm/°C 쌍을 적용한 TX 검출 여유가 음수였으므로 이 가격 조사에서는 선정 부품을 변경하지 않았다. 45K FPGA도 핀·사용 뱅크·전력·기동 조건을 다시 검증해야 하는 별도 후보로 취급한다. [기존 감시 오차 예산과 선정 근거](../card-direct-monitor.md#회로와-문턱)
+
+## 수량별 계획값
+
+| 수량 | 공개 가격이 있는 25개 Ref의 부품비 소계 | 현행 PCB의 실장 공정비 일부 |
+| ---: | ---: | ---: |
+| 5장 | $254.42 | $271.15 |
+| 10장 | $484.49 | $315.08 |
+| 20장 | $957.97 | $358.15 |
+
+부품 소계는 내역별 MOQ와 주문 배수를 반영한다. 백오더의 표시 가격은 포함하고 2.40 kΩ 릴과 가격 미확인 품목은 소계에서 제외했다. **카드 1장당 269개 실장 Ref의 완전한 부품비는 미확정**이다. 실장 공정비에는 보존된 JLCPCB 공개 요금 모형을 적용했다. A3 원본에서 양면 SMT 269개, 납땜 접점 1,163개, 페이스트 개구 1,197개, USB-C 수작업 관통 접점 4개, 잠정 공급 그룹 91종을 확인했다. 두 비용은 서로 다른 출처의 계획값으로 실제 완성품 견적은 업체가 CAM, 자재, 실장 및 검사를 함께 검토한 뒤 확정한다. [실장 공정 계산 원자료](assembly-cost-model.json) · [JLCPCB 실장 요금표](https://jlcpcb.com/help/article/pcb-assembly-price)

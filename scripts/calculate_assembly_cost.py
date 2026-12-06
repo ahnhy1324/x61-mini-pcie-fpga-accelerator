@@ -16,7 +16,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / 'docs/manufacturing/assembly-cost-model.json'
 BOARDS = {
-    'card': ROOT / 'hardware/x61_accel/x61_accel-manual-review.kicad_pcb',
+    'card': ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb',
     'bench': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb',
 }
 FEES = {

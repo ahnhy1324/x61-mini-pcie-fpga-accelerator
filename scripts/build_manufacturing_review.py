@@ -5,6 +5,7 @@ This reads local JSON only; it neither requests a quote nor uploads design data.
 """
 from pathlib import Path
 from decimal import Decimal
+from zipfile import ZipFile
 import csv
 import hashlib
 import json
@@ -90,6 +91,15 @@ def main():
         assert row['budget_covered_references_per_board'] == parts['counts']['fitted_per_board']
         assert row['unbudgeted_references_per_board'] == 0
     summary_parts = refresh_parts_budget(parts, updates, bom_path)
+    routed_assembly_path = ROOT / 'review/a3-routed-assembly-quote.zip'
+    with ZipFile(routed_assembly_path) as archive:
+        routed_parts = json.loads(archive.read('A3-PROCUREMENT-SUMMARY.json'))
+    actual_fee_board = next(board for board in fees['boards'] if board['board'] == 'card')
+    assert routed_parts['board_sha256'] == drawing['stack_source_sha256'] == actual_fee_board['sha256']
+    assert routed_parts['purchase_and_placement_count'] == actual_fee_board['smd_components']
+    current_quantities = routed_parts['quantities']
+    summary_parts['routed'] = {key:routed_parts[key] for key in ('purchase_and_placement_count','distinct_observed_mpns')}
+    summary_parts['routed']['quantities'] = [{k:v for k,v in row.items() if k != 'lines'} for row in current_quantities]
     assert quotes['schemaVersion'] == 1
     assert all(not value for value in quotes['activity'].values())
     board_ids = {b['id'] for b in quotes['boards']}
@@ -109,7 +119,7 @@ def main():
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
-                                for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path)}}
+                                for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path, routed_assembly_path)}}
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (ROOT / 'scripts/manufacturing_template.html').read_text(encoding='utf8')
     assert template.count('@@DATA@@') == 1
