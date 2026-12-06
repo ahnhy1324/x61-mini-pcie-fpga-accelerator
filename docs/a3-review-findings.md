@@ -4,7 +4,7 @@ A3 8층 현행판에서 SLOT_3V3 다섯 구간과 CORE_1V1 하면 한 구간의 
 
 ## 배선 각도 추가 검토
 
-In3 슬롯 전원과 F.Cu PCIe RX를 포함해 23개 경로를 수평·수직·45°로 다시 그렸다. 5 mm 이상 비정형 선분이 24 → 12개로 줄었고 전수 집계는 1,369 → 1,335개다. 후속 배선에서 남은 5 mm 이상 비정형 선분 12개를 모두 수정했다. 전체는 1,317개이며 3 mm 이상은 40개다. 표의 전원 선폭 수정은 이전 판본의 기록이다. [각도 검토·잔여 위치](a3-track-angle-review.md) · [장거리 배선 전후](../review/a3-direct-monitor/a3-long-track-angle-comparison.png)
+A3의 남은 5 mm 이상 비정형 선분을 모두 제거한 뒤 `VIN_PROTECTED`, `RX_1V1`, 감지선 등 24개 경로를 수평·수직·45°로 정리했다. 3 mm 이상은 직전 40개에서 15개, 전체는 1,317개에서 1,285개로 줄었다. 표의 선폭 수치는 앞선 수정 기록이며 최신 좌표와 이격은 각도 검토에서 확인할 수 있다. [각도 검토·잔여 위치](a3-track-angle-review.md) · [전원선 수정 전후](../review/a3-direct-monitor/a3-power-corridor-comparison.png)
 
 ## 최신 A3 항목별 판정
 

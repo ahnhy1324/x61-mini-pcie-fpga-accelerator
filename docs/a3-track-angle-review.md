@@ -1,17 +1,31 @@
 # A3 배선 각도 검토
 
 
-## 장거리 선분 정리
+## 전원 간선과 감지선의 45° 배선
+
+A3의 전원·감지·제어 배선 24개 경로를 좌표를 지정해 다시 그렸다. `VIN_PROTECTED` 동쪽은 In3·In4의 폭 1.50 mm 구간을 나란히 맞췄고, 서쪽의 1.50 mm 배선도 정리했다. In3 `RX_1V1`은 직전 경로에서 되돌아가던 부분을 줄여 같은 폭 0.30 mm로 5.3378 → 3.2231 mm가 됐다. `SERDES_2V5` 두 구간과 `KELVIN_TX_1V1`도 포함했다. 이번에 배치한 선분은 수평·수직·45°이고, 수정 구간 내부 방향 전환은 45° 이하다. [수정 전후 확대](../review/a3-direct-monitor/a3-power-corridor-comparison.png) · [좌표·길이·이격 측정 원본](data/a3-power-corridor-review.json)
+
+| 비정형 직선 선분 | 직전 | 현재 |
+|---|---:|---:|
+| 5 mm 이상 | 0 | 0 |
+| 3 mm 이상 | 40 | 15 |
+| 전체 | 1,317 | 1,285 |
+
+각도 집계는 PCB 중심선 좌표에서 수평·수직·45°까지 2 µm를 초과하는 직선 세그먼트를 셌다. 이번에 수정한 구간의 최소 이격은 In5 `USB_CC_HIGH_N`과 `USB_EECS` 사이의 0.1260 mm로, 설정된 0.125 mm에 가깝다. `VIN_PROTECTED`는 재충전한 포어까지 최소 0.1505 mm다. 전수 목록은 검토 ZIP 내 `Evidence/track-angle-inventory.json`에 있다.
+
+DRC·ERC·미연결·회로도 대조 모두 0건이다. 독립 Gerber/Excellon 파서로 다시 읽은 제조 형상에서 동박 6개 레이어의 수정과 드릴·슬롯 657개 일치를 확인했다. PCIe·REFCLK·USB 2.0 기준면 비교 24개가 일치한다. 전원 동박 재계산에서 X61 세 접점 모델의 부하 복귀 여유는 +40.787 mV, 0.70 A 집중 부하의 느린 차단 여유는 +7.471 mV였다. 64개 수동 전원 과도조건 모형에서 최소 감시 여유는 +0.593 mV다. [제조 데이터와 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [입력 전원 계산](data/a3-routed-input.json) · [전원 과도조건 모형](data/a3-routed-pdn-transient.json)
+
+## 이전 장거리 선분 정리
 
 직전 판본에 남은 **5 mm 이상 비정형 선분 12개를 모두 수정했다.** USB_VBUS_DET·USB_EEDATA·USB_EECS, INPUT_OK 두 구간, DONE, JTAG TMS 두 경로, SPI CS, PERST, USB CC 및 SERDES 2.5 V 감지선이 포함된다. 인접한 JTAG 세 경로와 USB 브리지 5 V를 함께 정리해 총 16개 경로를 다시 그렸다. 수정한 경로 내부의 방향 전환은 모두 45°다. [장거리 주요 구간 전후 확대](../review/a3-direct-monitor/a3-long-track-angle-comparison.png) · [넷별 좌표와 검증](data/a3-long-track-angle-review.json)
 
-| 각도 검사 | 직전 | 현재 |
+| 각도 검사 | 정리 전 | 정리 후 |
 |---|---:|---:|
 | 5 mm 이상 | 12 | 0 |
 | 3 mm 이상 | 57 | 40 |
 | 전수 | 1,335 | 1,317 |
 
-동박 이격이 가장 작은 새 구간은 In5 USB_EECS–USB_MAIN_EN의 **0.1275 mm**이며 KiCad 규칙은 0.125 mm다. 좁은 통로에는 여러 45° 전환이 남는다. 독립 파서에서 F.Cu, In2–In5의 동박 형상 변경을 확인했다. BGA 랜드와 마스크 각 381개, 홀·슬롯 657개, 고속 기준면 검사 구간 24개가 이전 판본과 일치한다. ERC, DRC, 미연결, 회로도–PCB 불일치는 모두 0건이다. 최신 전수 목록은 검토 ZIP의 Evidence/track-angle-inventory.json에 있다. [현재 PCB와 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+동박 이격이 가장 작은 새 구간은 In5 USB_EECS–USB_MAIN_EN의 **0.1275 mm**이며 KiCad 규칙은 0.125 mm다. 좁은 통로에는 여러 45° 전환이 남는다. 독립 파서에서 F.Cu, In2–In5의 동박 형상 변경을 확인했다. BGA 랜드와 마스크 각 381개, 홀·슬롯 657개, 고속 기준면 검사 구간 24개가 이전 판본과 일치한다. ERC, DRC, 미연결, 회로도–PCB 불일치는 모두 0건이다. [장거리 배선 검사 원본](data/a3-long-track-angle-review.json)
 
 ## 이전 전원 간선과 PCIe RX 수정
 
