@@ -1,6 +1,12 @@
 # A3 배선 각도 검토
 
-## 현행 A3 전원·접지·제어선 배선
+## 현행 A3 서쪽 VIN_PROTECTED
+
+In3.Cu의 서쪽 전원 분기에서 폭 0.125–0.600 mm의 선분 11개를 걷어내고 5개로 다시 그렸다. 인접 CORE 비아 옆 중심선을 서쪽으로 0.015 mm 옮기고 비아 사이 통로를 0.180 mm 일정 폭의 수직·45° 경로로 이었다. 하단 열린 통로는 0.300 mm, 상단 접속부는 0.200 mm다. 실제 채운 동박과 드릴까지 최소 이격은 0.147 / 0.247 mm다. [같은 좌표의 수정 전후](../review/a3-direct-monitor/a3-west-input-comparison.png)
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 새 Gerber를 독립 파서로 대조해 In3.Cu에서만 도형 변경을 확인했다. 418개 넷, IPC-D-356 연결 좌표, 홀·슬롯 657개, U1 랜드와 마스크 각 381개, PCIe·REFCLK·USB 기준면 비교 창 24곳이 일치한다. 0.70 A 모델의 입력 감지점–U5 전압강하는 전후 모두 30.594 mV다. 1 mm 미만 비정형 선분은 572 → 571개다. 상단 In2의 `RAW_2V5`에는 폭 전환이 반복되는 부분이 남아 있다. [검증 원자료](data/a3-west-input-review.json) · [현행 층별 지도](../review/a3-direct-monitor/a3-west-input-remaining.png)
+
+## 이전 A3 전원·접지·제어선 배선
 
 GND, IO_1V8, AUX_2V5, FT_PWREN_N, JTAG_TMS의 남은 긴 비정형 선분과 인접 접속부를 기존 8층에서 수평·수직·45°로 다시 그렸다. C47·C70 접지는 C56 쪽에서 합류하며 C60 귀환은 C56 랜드 안쪽에서 인출했다. IO_1V8은 0.180 mm, FT_PWREN_N과 JTAG_TMS는 0.100 mm다. AUX_2V5는 기존 BGA 안쪽 0.300 mm와 바깥쪽 0.600·1.000 mm 구간의 폭과 전환점을 유지했다. [5개 구역 확대](../review/a3-direct-monitor/a3-five-spans-comparison.png)
 

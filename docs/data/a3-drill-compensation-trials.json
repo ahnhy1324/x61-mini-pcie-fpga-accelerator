@@ -1,5 +1,5 @@
 {
-  "source_PCB_sha256": "b2be2496b0d1fcbdd72e3b9374d98718c6da7137d81b1f6e3fa45038957eb171",
+  "source_PCB_sha256": "d5f78f46176948431a2bca25c358c886443e915f396e966f240ddc8ddb5029d3",
   "note": "Unreleased CAD trials. Native design checks use existing declared limits. Tool compensation belongs to fabrication and requires an approved registration/finished-ring budget.",
   "scenarios": [
     {
@@ -9,7 +9,7 @@
       "nominal_ring_mm_before_registration": 0.084,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 205,
+        "hole_clearance": 199,
         "hole_to_hole": 1
       },
       "hole_to_hole_details": [
@@ -47,7 +47,7 @@
       "nominal_ring_mm_before_registration": 0.08,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 203,
+        "hole_clearance": 199,
         "hole_to_hole": 1
       },
       "hole_to_hole_details": [
@@ -79,6 +79,7 @@
       "schematic_parity": 0
     }
   ],
-  "trial_source_PCB_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe",
-  "applicability": "Physical drill locations, copper diameters and fills agree. Manufacturer must check compensated drills against the revised layer clearance."
+  "trial_source_PCB_sha256": "d5f78f46176948431a2bca25c358c886443e915f396e966f240ddc8ddb5029d3",
+  "applicability": "Both trials start from this exact PCB and change only the 138 nominal 0.150 mm via hole diameters. Saved copper fills, component lands and track geometry are held fixed. Current fabrication artwork retains the 0.150 mm design drill.",
+  "previous_trial_source_PCB_sha256": "a563834c5e1a8b4d30fcd27fc3fdee66263ae1b4f27f014022647b1f7a6b23fe"
 }

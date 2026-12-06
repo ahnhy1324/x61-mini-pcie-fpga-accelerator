@@ -25,7 +25,7 @@ A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마
 | 최소 홀·충전 | Ø0.15 mm CAD 비아 138개 중 40개는 Type VII 충전·동 캡 대상이다. Ø0.15 mm를 가공 툴로 해석하고 홀 벽을 16 µm 도금하면 개구는 도금 후 약 Ø0.118 mm다. 업체가 공개한 Ø0.15 mm 완성 홀 및 최소 CNC 충전 조건을 적용할 때는 가공 전·도금 후·수지 충전 후의 치수 정의를 명확히 해야 한다. |
 | USB-C 슬롯 | 네 슬롯의 CAD 치수는 0.50 × 1.80 mm 두 개와 0.50 × 2.05 mm 두 개다. 슬롯 폭의 도금 보정과 실드 탭 삽입 공차를 확인한다. |
 
-Ø0.15 mm 비아 138곳의 드릴만 Ø0.182 mm로 바꾼 CAD 복제에서는 Ø0.35 mm 랜드의 명목 환형 링이 0.100→0.084 mm로 줄었다. 현행 규칙 기준 위반은 환형 링 138건, 홀–동박 208건, 홀–홀 1건이었다. Ø0.190 mm 복제도 검사를 통과하지 못했다. 이는 공장 도금 보정의 검토 자료다. 공장은 실제 공구·잔여 링·등록 공차를 제시해야 한다. [별도 시험판 검사 수치](data/a3-drill-compensation-trials.json)
+현행 A3의 Ø0.15 mm 비아 138곳에 Ø0.182 mm와 Ø0.190 mm 드릴을 각각 적용한 CAD 복제본을 검사했다. Ø0.35 mm 랜드의 명목 환형 링은 0.100 mm에서 각각 0.084 / 0.080 mm로 줄었다. 두 시험 모두 환형 링 138건, 홀–동박 199건, 홀–홀 1건이 검출됐다. 이 시험은 기존 동박으로 보정 공구가 들어갈 때의 간격을 확인한다. 제작사는 실제 공구·도금 후 내경·잔여 링·등록 공차를 확인해야 한다. [별도 시험판 검사 수치](data/a3-drill-compensation-trials.json)
 
 PCBWay 공개 계산값에는 이 특수 가공의 수락 여부가 확인되지 않았다. Eurocircuits의 특수 45° 베벨 조건에서 내층 동박 최소 이격은 1.00 mm이고 A3는 **1.55 mm**다. 같은 지침의 접점 뿌리 기준 2.00 mm 이격에 비해 A3 최인접 외층 비접점 패드는 **2.28 mm**, 도금 비아 홀은 **0.25 mm**다. Eurocircuits를 검토할 경우 이 비아에 해당 조건이 적용되는지와 예외 공정을 확인해야 한다. 0.15 mm Type VII와 0.50 mm 도금 슬롯도 함께 검토한다. ALLPCB 공개표의 최소 도금 슬롯 폭은 0.70 mm다. [PCBWay 공정 한계](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 베벨 공차](https://www.pcbway.com/helpcenter/ordering_parameter_instruction/Edge_Connector.html) · [Eurocircuits 특수 베벨](https://www.eurocircuits.com/technical-guidelines/pcb-design-guidelines/edge-connectors/) · [ALLPCB 가공 능력](https://www.allpcb.com/advanced_pcb_manufacturing_capability.html) · [현행 접점·비아 검사 수치](data/a3-routed-fabrication-edge.json)
 

@@ -34,7 +34,9 @@ def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
     with zipfile.ZipFile(current / 'A3-8L-ROUTED-REVIEW-ONLY.zip') as archive:
         evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
+        angles = json.loads(archive.read('Evidence/track-angle-inventory.json'))
         assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
+        assert angles['board_sha256'] == evidence['board_sha256']
         (current / 'A3-8L-ROUTED-schematics.pdf').write_bytes(archive.read('Evidence/sheets.pdf'))
     sheet_index=read(REVIEW/'data/schematics.json')
     sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
@@ -44,6 +46,8 @@ def write_index(data):
         assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
     data={**data,'currentA3Schematics':sheets}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
+    template = template.replace('__A3_OFF_ANGLE_COUNT__', str(angles['off_angle_count']))
+    template = template.replace('__A3_SHARP_JOIN_COUNT__', str(angles['sharp_joins']['count']))
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
         assert (REVIEW / path.split('#', 1)[0]).is_file(), path

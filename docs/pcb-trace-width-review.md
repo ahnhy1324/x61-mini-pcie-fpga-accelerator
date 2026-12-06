@@ -1,5 +1,7 @@
 # A3 가속카드와 B1 시험 벤치의 선폭·기판 두께
 
+서쪽 In3 `VIN_PROTECTED`에서는 주변 비아를 기준으로 중심선을 이동해 0.125 mm 병목을 0.180 mm 일정 폭으로 다시 그렸다. 하단에 반복되던 폭 변화는 0.300 mm 구간 하나로 합쳤다. 저장된 포어까지 포함한 최소 동박 이격은 0.147 mm이며 드릴 이격은 0.247 mm다. [수정 전후](../review/a3-direct-monitor/a3-west-input-comparison.png) · [실제 좌표 및 이격](data/a3-west-input-review.json)
+
 현행 A3는 동쪽 `VIN_PROTECTED`의 In3·In4 폭을 상부 0.85 mm와 하부 0.70 mm로 맞췄다. 앞선 CORE·TX·슬롯·선택 전원 네 구간은 각각 1.15 / 0.50 / 0.70 / 0.60 mm 일정 폭이다. [현행 구간별 선폭·이격](a3-track-angle-review.md) · [보호 입력 전후](../review/a3-direct-monitor/a3-vin-parallel-width-comparison.png)
 
 A3 전원선에 양쪽보다 불필요하게 좁은 구간이 남아 있었다. 최신 8층 원본에서 **6곳, 22개 트랙, 총 5.960 mm**의 폭을 맞췄다. CORE 하단의 1.998 mm는 0.60→0.80 mm로 통일했다. 두 보드 모두 고속 배선 폭의 최솟값과 최댓값을 같은 값으로 KiCad DRC에 지정했다. 임의로 0.001 mm 넓힌 시험본에서는 A3와 B1이 각각 두 시험 트랙을 검출했다. [수정 전후](../review/routing.html#final-width) · [좌표, 제한 물체, 원본 해시](data/card-manual-review/trace-width-final-review-20261205.json)
