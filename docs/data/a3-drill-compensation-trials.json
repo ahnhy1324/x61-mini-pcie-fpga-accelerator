@@ -1,302 +1,83 @@
 {
-  "source_PCB_sha256": "ff6046cc1a6a8f505c99c9eb5ed216b4bd306432cc274db4c00ed86c34ca1c2d",
-  "note": "Unreleased CAD trials. Native design checks use existing declared limits. Tool compensation belongs to fabrication and requires an approved registration/finished-ring budget.",
+  "source_PCB_sha256": "977e7a90e299e618699cf7aa9d984ce092bfc4d8537c3b13cae213474a21716f",
+  "trial_source_PCB_sha256": "977e7a90e299e618699cf7aa9d984ce092bfc4d8537c3b13cae213474a21716f",
+  "previous_trial_source_PCB_sha256": "ff6046cc1a6a8f505c99c9eb5ed216b4bd306432cc274db4c00ed86c34ca1c2d",
+  "note": "Unreleased tool-size copies. Native copper, pad geometries and saved pours are fixed. Use actual fabrication process tolerances to judge tool opening and registration.",
   "scenarios": [
     {
       "trial_CAD_drill_mm": 0.182,
-      "via_lands_with_unchanged_OD_mm": 0.35,
+      "trial_large_via_drill_mm": 0.2,
       "modified_via_count": 138,
-      "nominal_ring_mm_before_registration": 0.084,
+      "unchanged_small_land_OD_mm": 0.35,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 199,
-        "hole_to_hole": 1
+        "hole_clearance": 199
       },
-      "hole_to_hole_details": [
-        {
-          "description": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2488 mm)",
-          "items": [
-            {
-              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
-              "pos": {
-                "x": 121.91,
-                "y": 84.19
-              },
-              "uuid": "804b4d90-da37-458d-8324-6e4694534849"
-            },
-            {
-              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
-              "pos": {
-                "x": 121.475,
-                "y": 84.125
-              },
-              "uuid": "91272568-ee3d-4191-8e91-56f2af3e2ecd"
-            }
-          ],
-          "severity": "warning",
-          "type": "hole_to_hole"
-        }
-      ],
-      "unconnected": 0,
-      "schematic_parity": 0
+      "hole_to_hole": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0,
+      "trial_PCB_sha256": "9453a4906bbe9123450d70e0d56655fa1be1586038b910057ee9ed86d4b6f9f8"
     },
     {
       "trial_CAD_drill_mm": 0.19,
-      "via_lands_with_unchanged_OD_mm": 0.35,
+      "trial_large_via_drill_mm": 0.2,
       "modified_via_count": 138,
-      "nominal_ring_mm_before_registration": 0.08,
+      "unchanged_small_land_OD_mm": 0.35,
       "violation_counts": {
         "annular_width": 138,
-        "hole_clearance": 199,
-        "hole_to_hole": 1
+        "hole_clearance": 199
       },
-      "hole_to_hole_details": [
-        {
-          "description": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2448 mm)",
-          "items": [
-            {
-              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
-              "pos": {
-                "x": 121.91,
-                "y": 84.19
-              },
-              "uuid": "804b4d90-da37-458d-8324-6e4694534849"
-            },
-            {
-              "description": "비아 [USB_CC_HIGH_N] on F.Cu - B.Cu",
-              "pos": {
-                "x": 121.475,
-                "y": 84.125
-              },
-              "uuid": "91272568-ee3d-4191-8e91-56f2af3e2ecd"
-            }
-          ],
-          "severity": "warning",
-          "type": "hole_to_hole"
-        }
-      ],
-      "unconnected": 0,
-      "schematic_parity": 0
+      "hole_to_hole": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0,
+      "trial_PCB_sha256": "1368aca53e410e7bb3ba017543a2d7fedda0d43611acdbefbe532dc902c68bfc"
     }
   ],
-  "trial_source_PCB_sha256": "ff6046cc1a6a8f505c99c9eb5ed216b4bd306432cc274db4c00ed86c34ca1c2d",
-  "applicability": "Both trials start from this exact PCB and change only the 138 nominal 0.150 mm via hole diameters. Saved copper fills, component lands and track geometry are held fixed. Current fabrication artwork retains the 0.150 mm design drill.",
-  "previous_trial_source_PCB_sha256": "d5f78f46176948431a2bca25c358c886443e915f396e966f240ddc8ddb5029d3",
-  "both_via_classes_trial": {
-    "trial_basis": "Increase only the 651 native via drills by 0.032 mm. Keep existing outer and inner copper and saved fill fixed. Compare to the original project DRC and schematic.",
-    "trial_diameters_mm": [
-      0.182,
-      0.232
-    ],
-    "modified_vias_by_nominal_diameter_mm": {
-      "0.150": 138,
-      "0.200": 513
+  "both_via_classes_trials": [
+    {
+      "trial_CAD_drill_mm": 0.182,
+      "trial_large_via_drill_mm": 0.232,
+      "modified_via_count": 651,
+      "unchanged_small_land_OD_mm": 0.35,
+      "violation_counts": {
+        "annular_width": 199,
+        "hole_clearance": 211
+      },
+      "hole_to_hole": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0,
+      "trial_PCB_sha256": "60a1fb527f07b2fedcb843844eb53f736e1854d47c9e6e16e41037d0a281400e",
+      "minimum_tool_hole_gap_mm_from_excellon": 0.268
     },
-    "trial_PCB_sha256": "b29cd63297465ce1b13c9ec41d7092a1f67a1d8e979769da36e856ba630191ed",
-    "violation_counts": {
-      "annular_width": 199,
-      "hole_clearance": 210,
-      "hole_to_hole": 7
+    {
+      "trial_CAD_drill_mm": 0.19,
+      "trial_large_via_drill_mm": 0.24,
+      "modified_via_count": 651,
+      "unchanged_small_land_OD_mm": 0.35,
+      "violation_counts": {
+        "annular_width": 199,
+        "hole_clearance": 212
+      },
+      "hole_to_hole": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0,
+      "trial_PCB_sha256": "b841e930350fe850d9933147a33777acd677529eb9b3def8b633dda0aec0dc92",
+      "minimum_tool_hole_gap_mm_from_excellon": 0.26
     },
-    "unconnected_items": 0,
-    "schematic_parity": 0,
-    "native_hole_to_hole_pairs_matched_to_excellon_screen": [
-      {
-        "native_cam_xy_mm": [
-          [
-            101.2,
-            -84.1
-          ],
-          [
-            101.51,
-            -83.75
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            101.2,
-            -84.1
-          ],
-          [
-            101.51,
-            -83.75
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2355 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "4cda64b0-e840-426c-82a5-3ea109e4897e",
-          "ce9eb4a2-66b8-4ae3-a6dc-6ce13fc7f4c3"
-        ]
+    {
+      "trial_CAD_drill_mm": 0.2,
+      "trial_large_via_drill_mm": 0.25,
+      "modified_via_count": 651,
+      "unchanged_small_land_OD_mm": 0.35,
+      "violation_counts": {
+        "annular_width": 199,
+        "hole_clearance": 210
       },
-      {
-        "native_cam_xy_mm": [
-          [
-            101.353927,
-            -84.865371
-          ],
-          [
-            101.83528,
-            -84.864702
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            101.354,
-            -84.865
-          ],
-          [
-            101.835,
-            -84.865
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2494 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "091816c4-dc69-45ef-a052-32791d37a247",
-          "f83cb854-a273-4ba9-8a17-6e8c3d50082c"
-        ]
-      },
-      {
-        "native_cam_xy_mm": [
-          [
-            105.224719,
-            -78.835297
-          ],
-          [
-            105.706072,
-            -78.834628
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            105.225,
-            -78.835
-          ],
-          [
-            105.706,
-            -78.835
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2494 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "39f820f5-4614-46a3-9ac8-b4735bd3fcbf",
-          "67949b3b-a567-40c7-87a8-b202ef578cf4"
-        ]
-      },
-      {
-        "native_cam_xy_mm": [
-          [
-            106.6,
-            -115.2875
-          ],
-          [
-            106.7,
-            -114.8275
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            106.6,
-            -115.287
-          ],
-          [
-            106.7,
-            -114.828
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2387 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "4c035cb2-3be0-4f84-a86a-ff53dbb138c2",
-          "9e9586dd-ec67-4f96-9414-06c43f914977"
-        ]
-      },
-      {
-        "native_cam_xy_mm": [
-          [
-            112.2,
-            -77.8
-          ],
-          [
-            112.4911,
-            -77.4232
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            112.2,
-            -77.8
-          ],
-          [
-            112.491,
-            -77.423
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2441 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "12d2e48a-9e7e-44c8-8883-72cefbdc97c2",
-          "7313cd93-515b-4b6e-bf33-a1ba3aea130e"
-        ]
-      },
-      {
-        "native_cam_xy_mm": [
-          [
-            121.475,
-            -84.125
-          ],
-          [
-            121.91,
-            -84.19
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            121.475,
-            -84.125
-          ],
-          [
-            121.91,
-            -84.19
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2328 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "804b4d90-da37-458d-8324-6e4694534849",
-          "91272568-ee3d-4191-8e91-56f2af3e2ecd"
-        ]
-      },
-      {
-        "native_cam_xy_mm": [
-          [
-            123.0,
-            -114.887499
-          ],
-          [
-            123.306146,
-            -114.526603
-          ]
-        ],
-        "excellon_xy_mm": [
-          [
-            123.0,
-            -114.887
-          ],
-          [
-            123.306,
-            -114.527
-          ]
-        ],
-        "native_report": "드릴홀이 서로 너무 가깝게 뚫음 (board setup constraints 최소 값 0.2495 mm; 실제 값 0.2413 mm)",
-        "severity": "warning",
-        "via_uuids": [
-          "020d20d0-4c57-4ef6-b897-c0dccbecbf9e",
-          "16888394-e538-451e-bad5-0faee99365e2"
-        ]
-      }
-    ]
-  }
+      "hole_to_hole": 0,
+      "schematic_parity": 0,
+      "unconnected_items": 0,
+      "trial_PCB_sha256": "befe2fe69dd73ac3a9798193793a450e62f4256927a5f18336a4533fe8928fa9",
+      "minimum_tool_hole_gap_mm_from_excellon": 0.25
+    }
+  ]
 }

@@ -1,17 +1,17 @@
 {
-  "source_PCB_sha256": "ff6046cc1a6a8f505c99c9eb5ed216b4bd306432cc274db4c00ed86c34ca1c2d",
-  "csv_sha256": "7e81897ebdf02d861d360dd8cd05b43a8c00d2725d047fad86f5790c2813ccc1",
+  "source_PCB_sha256": "977e7a90e299e618699cf7aa9d984ce092bfc4d8537c3b13cae213474a21716f",
+  "csv_sha256": "b336736605d787d364622f71d970e2c55b759ddba28758fbff6b13eeac6d2545",
   "source_CAM_sha256": {
-    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "57a9036dadaca33ddf347eee8f737bd6bd5ef66d27ae10bae1407f806a7549e8",
-    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "32059aaa00e1165585ea87e2b4e337975f3cfd48fda8a662ca5d28355378f9ce",
-    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "c39376087479d3a0bcddb021fa1cb1251a84d17afbf3c9101aaa1fbf7e915200",
-    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "12513bda10baff5485263f59da60ee5a0db9f4b05770790b227ee747d6e4da4d",
-    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "1079588ef9e9f4560ebef4d3c8b395ae0704237e9d0e14441ff088bcd160b1ad",
-    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "48baa8a3d0034779c8ac452783fa7d6a90751ce6b42b93bdda9080c5cc64a0f3",
-    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "2c5f2c027c7773bc16cceb5438209f8e572ec6e9d7e52118c547fcf7c296ad01",
-    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "9adfcebf59704bdaa79ba142d643c76036e1f3cddee17cfdb71165ed75b599e0",
-    "REVIEW_ONLY_x61_accel-NPTH.drl": "80a424fc49811616a2bbc2d31e4497bf29d3e8ff3b8d49e757155ddccaae66f0",
-    "REVIEW_ONLY_x61_accel-PTH.drl": "ce6f4417170f68243a3d1acb22035d53dd695cc517f8ad398b80c0fac9f949ac"
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "b6e2c41bd5d4f6fb79c3d65b3a4298717fe813de929bb5753a544afd203f6f73",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "ff5662932a3b7c2a8b5be69d500613e5e46fdb4eea58596c1f8f5b398a2af29a",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "00379508831f7760195fe2291e38aca05fabe66413b09a8eeb24faec2ed7d167",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "bd312ddf6ff4aa73ce1912ce5350c46f689b272ac8b57f2a709da60d939b7238",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "f8cc7f90e7ff72a4c83dd659bc41122f2b8a53197161321a2e0553024df08375",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "af333b39975ba18dc51d70a3203914f334dfe512e9a9fb3930cd39f83176f330",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "bb88ce019410b2c6723deb2e5e1b0100285df52d84631676a05ef6852794f3bc",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "523521fc9ded66470dc4282fb5bc225bca97ff5243fe7f96468c266d9a2970b2",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "b87b62f456981cc88f2885c77d5fd227f7ff7be940b705de66ebbabab8f8e012",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "2b0310d838e780f713305748a13c5af38fcfe10cc051894d0454ba6c513696b3"
   },
   "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
   "small_via_count": 138,
@@ -46,10 +46,10 @@
       "minimum_foreign_copper_layer": "In4.Cu",
       "hole_spacing": {
         "small_class_only": {
-          "minimum_hole_gap_mm": 0.26483,
+          "minimum_hole_gap_mm": 0.304427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -61,10 +61,10 @@
           "pair_details": []
         },
         "both_via_classes": {
-          "minimum_hole_gap_mm": 0.26483,
+          "minimum_hole_gap_mm": 0.304427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -77,6 +77,17 @@
         }
       },
       "whole_board_both_via_classes": {
+        "minimum_hole_gap_mm": 0.3,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
         "pairs_below_project_0p250mm": 0,
         "pairs_by_nominal_size_mm": {},
         "pair_details": []
@@ -105,10 +116,10 @@
       "minimum_foreign_copper_layer": "In4.Cu",
       "hole_spacing": {
         "small_class_only": {
-          "minimum_hole_gap_mm": 0.24883,
+          "minimum_hole_gap_mm": 0.288427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -116,28 +127,14 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.24883
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         },
         "both_via_classes": {
-          "minimum_hole_gap_mm": 0.23283,
+          "minimum_hole_gap_mm": 0.272427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -145,151 +142,25 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.23283
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         }
       },
       "whole_board_both_via_classes": {
-        "pairs_below_project_0p250mm": 7,
-        "pairs_by_nominal_size_mm": {
-          "0.150 / 0.200": 1,
-          "0.200 / 0.200": 6
-        },
-        "pair_details": [
-          {
-            "gap_mm": 0.23283,
-            "excellon_xy_pair_mm": [
-              [
-                121.475,
-                -84.125
-              ],
-              [
-                121.91,
-                -84.19
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.15,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.235547,
-            "excellon_xy_pair_mm": [
-              [
-                101.2,
-                -84.1
-              ],
-              [
-                101.51,
-                -83.75
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.237767,
-            "excellon_xy_pair_mm": [
-              [
-                106.6,
-                -115.287
-              ],
-              [
-                106.7,
-                -114.828
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.240479,
-            "excellon_xy_pair_mm": [
-              [
-                123.0,
-                -114.887
-              ],
-              [
-                123.306,
-                -114.527
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.244246,
-            "excellon_xy_pair_mm": [
-              [
-                112.2,
-                -77.8
-              ],
-              [
-                112.491,
-                -77.423
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.249,
-            "excellon_xy_pair_mm": [
-              [
-                101.354,
-                -84.865
-              ],
-              [
-                101.835,
-                -84.865
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.249,
-            "excellon_xy_pair_mm": [
-              [
-                105.225,
-                -78.835
-              ],
-              [
-                105.706,
-                -78.835
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          }
-        ]
+        "minimum_hole_gap_mm": 0.268,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
       }
     },
     {
@@ -315,10 +186,10 @@
       "minimum_foreign_copper_layer": "In4.Cu",
       "hole_spacing": {
         "small_class_only": {
-          "minimum_hole_gap_mm": 0.24483,
+          "minimum_hole_gap_mm": 0.284427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -326,28 +197,14 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.24483
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         },
         "both_via_classes": {
-          "minimum_hole_gap_mm": 0.22483,
+          "minimum_hole_gap_mm": 0.264427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -355,151 +212,25 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.22483
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         }
       },
       "whole_board_both_via_classes": {
-        "pairs_below_project_0p250mm": 7,
-        "pairs_by_nominal_size_mm": {
-          "0.150 / 0.200": 1,
-          "0.200 / 0.200": 6
-        },
-        "pair_details": [
-          {
-            "gap_mm": 0.22483,
-            "excellon_xy_pair_mm": [
-              [
-                121.475,
-                -84.125
-              ],
-              [
-                121.91,
-                -84.19
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.15,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.227547,
-            "excellon_xy_pair_mm": [
-              [
-                101.2,
-                -84.1
-              ],
-              [
-                101.51,
-                -83.75
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.229767,
-            "excellon_xy_pair_mm": [
-              [
-                106.6,
-                -115.287
-              ],
-              [
-                106.7,
-                -114.828
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.232479,
-            "excellon_xy_pair_mm": [
-              [
-                123.0,
-                -114.887
-              ],
-              [
-                123.306,
-                -114.527
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.236246,
-            "excellon_xy_pair_mm": [
-              [
-                112.2,
-                -77.8
-              ],
-              [
-                112.491,
-                -77.423
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.241,
-            "excellon_xy_pair_mm": [
-              [
-                101.354,
-                -84.865
-              ],
-              [
-                101.835,
-                -84.865
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.241,
-            "excellon_xy_pair_mm": [
-              [
-                105.225,
-                -78.835
-              ],
-              [
-                105.706,
-                -78.835
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          }
-        ]
+        "minimum_hole_gap_mm": 0.26,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
       }
     },
     {
@@ -525,10 +256,10 @@
       "minimum_foreign_copper_layer": "In4.Cu",
       "hole_spacing": {
         "small_class_only": {
-          "minimum_hole_gap_mm": 0.23983,
+          "minimum_hole_gap_mm": 0.279427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -536,28 +267,14 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.23983
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         },
         "both_via_classes": {
-          "minimum_hole_gap_mm": 0.21483,
+          "minimum_hole_gap_mm": 0.254427,
           "limiting_excellon_pair_mm": [
             [
-              121.475,
+              121.435,
               -84.125
             ],
             [
@@ -565,153 +282,27 @@
               -84.19
             ]
           ],
-          "pairs_below_project_0p250mm": 1,
-          "pair_details": [
-            {
-              "excellon_xy_pair_mm": [
-                [
-                  121.475,
-                  -84.125
-                ],
-                [
-                  121.91,
-                  -84.19
-                ]
-              ],
-              "gap_mm": 0.21483
-            }
-          ]
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
         }
       },
       "whole_board_both_via_classes": {
-        "pairs_below_project_0p250mm": 7,
-        "pairs_by_nominal_size_mm": {
-          "0.150 / 0.200": 1,
-          "0.200 / 0.200": 6
-        },
-        "pair_details": [
-          {
-            "gap_mm": 0.21483,
-            "excellon_xy_pair_mm": [
-              [
-                121.475,
-                -84.125
-              ],
-              [
-                121.91,
-                -84.19
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.15,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.217547,
-            "excellon_xy_pair_mm": [
-              [
-                101.2,
-                -84.1
-              ],
-              [
-                101.51,
-                -83.75
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.219767,
-            "excellon_xy_pair_mm": [
-              [
-                106.6,
-                -115.287
-              ],
-              [
-                106.7,
-                -114.828
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.222479,
-            "excellon_xy_pair_mm": [
-              [
-                123.0,
-                -114.887
-              ],
-              [
-                123.306,
-                -114.527
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.226246,
-            "excellon_xy_pair_mm": [
-              [
-                112.2,
-                -77.8
-              ],
-              [
-                112.491,
-                -77.423
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.231,
-            "excellon_xy_pair_mm": [
-              [
-                101.354,
-                -84.865
-              ],
-              [
-                101.835,
-                -84.865
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          },
-          {
-            "gap_mm": 0.231,
-            "excellon_xy_pair_mm": [
-              [
-                105.225,
-                -78.835
-              ],
-              [
-                105.706,
-                -78.835
-              ]
-            ],
-            "nominal_sizes_mm": [
-              0.2,
-              0.2
-            ]
-          }
-        ]
+        "minimum_hole_gap_mm": 0.25,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
       }
     }
   ],
-  "diagram_sha256": "b3a37aba15d3d6817ab3e6a94a378cfb52cce6983952ab8d82fa5bdc1b3fd8d7"
+  "diagram_sha256": "4fefd8bf203baf35226562eb133834ca21d145824907b6bcb05ec7c4b9717c58"
 }

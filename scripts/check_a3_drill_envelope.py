@@ -152,6 +152,7 @@ def board_hole_pairs(holes):
     axes = [axis for _, _, _, axis in holes]
     tree = STRtree(axes)
     cases = {tool: [] for tool in TOOLS}
+    minima = {tool: (float('inf'),) for tool in TOOLS}
     for i, (center, diameter, kind, axis) in enumerate(holes):
         for j in tree.query(axis, predicate='dwithin', distance=PROJECT_DRILL_GAP + 2.6):
             if int(j) <= i:
@@ -164,9 +165,11 @@ def board_hole_pairs(holes):
             raw_gap = axis.distance(other_axis) - (diameter + other_od) / 2
             for tool in TOOLS:
                 gap = raw_gap - (tool - SMALL) * (is_via + other_is_via) / 2
+                pair = (round(gap, 6), center, other, diameter, other_od)
+                minima[tool] = min(minima[tool], pair)
                 if gap < PROJECT_DRILL_GAP - 1e-9:
-                    cases[tool].append((round(gap, 6), center, other, diameter, other_od))
-    return {tool: sorted(pairs) for tool, pairs in cases.items()}
+                    cases[tool].append(pair)
+    return {tool: (minima[tool], sorted(pairs)) for tool, pairs in cases.items()}
 
 
 def measure(board, pcb_sha):
@@ -266,6 +269,8 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs):
                 'pair_details': [{'excellon_xy_pair_mm': [[x, -y] for x, y in pair], 'gap_mm': gap}
                                  for pair, gap in sorted(pair_list.items(), key=lambda item: (item[1], item[0]))],
             }
+        whole_board_minimum, whole_board_pairs = board_pairs[tool]
+        smallest_gap, center_a, center_b, _, _ = whole_board_minimum
         cases.append({
             'tool_diameter_mm': tool,
             'open_bore_for_16_20_25um_wall_mm': [round(tool - 2 * wall, 6) for wall in (.016, .020, .025)],
@@ -284,13 +289,15 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs):
             'minimum_foreign_copper_layer': minimum_copper['foreign_copper_layer'],
             'hole_spacing': hole_cases,
             'whole_board_both_via_classes': {
-                'pairs_below_project_0p250mm': len(board_pairs[tool]),
+                'minimum_hole_gap_mm': smallest_gap,
+                'limiting_excellon_pair_mm': [[x, -y] for x, y in (center_a, center_b)],
+                'pairs_below_project_0p250mm': len(whole_board_pairs),
                 'pairs_by_nominal_size_mm': dict(sorted(Counter(
                     ' / '.join(f'{v:.3f}' for v in sorted((diameter, other_od)))
-                    for _, _, _, diameter, other_od in board_pairs[tool]).items())),
+                    for _, _, _, diameter, other_od in whole_board_pairs).items())),
                 'pair_details': [{'gap_mm': gap, 'excellon_xy_pair_mm': [[x, -y] for x, y in (center, other)],
                                   'nominal_sizes_mm': [diameter, other_od]}
-                                 for gap, center, other, diameter, other_od in board_pairs[tool]],
+                                 for gap, center, other, diameter, other_od in whole_board_pairs],
             },
         })
     return {'source_PCB_sha256': evidence['board_sha256'], 'csv_sha256': csv_sha,
@@ -316,7 +323,8 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs):
 def render_map(board, rows, report):
     """Draw the physical locations of the 0.182/0.232 mm scenario."""
     case = next(row for row in report['scenarios'] if row['tool_diameter_mm'] == .182)
-    pairs = case['whole_board_both_via_classes']['pair_details']
+    board_case = case['whole_board_both_via_classes']
+    pairs = board_case['pair_details']
     needed = case['land_od_required_with_illustrative_radial_loss_mm']
     tight = case['positions_without_space_for_that_land_at_0p130mm_copper_gap']
     filled = case['type_vii_positions_without_space_for_that_land']
@@ -363,6 +371,11 @@ def render_map(board, rows, report):
     label(827, 245, '사각형은 Type VII 대상', 'small')
     label(511, 295, '0.250 mm 기준보다 가까운 홀 쌍', 'head')
     label(511, 324, 'Excellon 절대좌표 (X, Y) · mm', 'small')
+    if not pairs:
+        a, z = board_case['limiting_excellon_pair_mm']
+        label(511, 375, '0쌍', 'head')
+        label(511, 411, f'최소 홀 간격 {board_case["minimum_hole_gap_mm"]:.5f} mm')
+        label(511, 448, f'({a[0]:.3f}, {a[1]:.3f})  ↔  ({z[0]:.3f}, {z[1]:.3f})', 'small')
     for index, pair in enumerate(pairs, start=1):
         a, z = pair['excellon_xy_pair_mm']
         (x0, y0), (x1, y1) = place(*a), place(*z)

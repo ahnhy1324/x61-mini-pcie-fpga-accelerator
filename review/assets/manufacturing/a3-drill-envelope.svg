@@ -3,7 +3,7 @@
 <desc id="desc">0.182 및 0.232 mm 공구의 제조 민감 위치를 A3 기판 좌표에 표시합니다.</desc>
 <style>text{font-family:Malgun Gothic,Arial,sans-serif;fill:#163247}.title{font-size:31px;font-weight:bold}.head{font-size:21px;font-weight:bold}.body{font-size:17px}.small{font-size:15px}.index{font-size:13px;font-weight:bold;fill:#8c2030}</style><rect width="1210" height="820" fill="#f1f5f8"/><rect x="45" y="107" width="425" height="665" rx="8" fill="#fff" stroke="#c1d0dc"/><rect x="490" y="107" width="676" height="665" rx="8" fill="#fff" stroke="#c1d0dc"/>
 <text x="45.0" y="49.0" class="title">A3 비아 드릴 보정 검토</text>
-<text x="45.0" y="82.0" class="body">Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   PCB ff6046cc1a6a</text>
+<text x="45.0" y="82.0" class="body">Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   PCB 977e7a90e299</text>
 <polygon points="201.900,197.640 201.900,132.000 78.000,132.000 78.000,705.000 97.800,705.000 98.587,705.026 100.106,705.433 101.468,706.219 102.581,707.332 103.367,708.694 103.774,710.213 103.800,711.000 103.800,743.400 202.800,743.400 202.800,704.400 202.828,703.389 203.278,701.418 204.155,699.597 205.416,698.016 206.997,696.755 208.818,695.878 210.789,695.428 212.811,695.428 214.782,695.878 216.603,696.755 218.184,698.016 219.445,699.597 220.322,701.418 220.772,703.389 220.800,704.400 220.800,743.400 412.200,743.400 412.200,711.000 412.226,710.213 412.633,708.694 413.419,707.332 414.532,706.219 415.894,705.433 417.413,705.026 418.200,705.000 438.000,705.000 438.000,132.000 314.100,132.000 314.100,197.640 314.071,198.231 313.619,199.323 312.783,200.159 311.691,200.611 311.100,200.640 204.900,200.640 204.309,200.611 203.217,200.159 202.381,199.323 201.929,198.231 201.900,197.640" fill="#edf3f7" stroke="#526c80" stroke-width="1.5"/>
 <circle cx="86.28" cy="474.72" r="2.3" fill="#275c84"><title>SENSE_SERDES_2V5 · 100.690, -98.560</title></circle>
 <circle cx="87.00" cy="329.40" r="2.3" fill="#275c84"><title>/debug/LED_DONE_K · 100.750, -86.450</title></circle>
@@ -101,8 +101,8 @@
 <circle cx="333.60" cy="634.50" r="2.3" fill="#275c84"><title>PERST_1V8_N · 121.300, -111.875</title></circle>
 <circle cx="334.80" cy="434.40" r="2.3" fill="#b5650d"><title>CORE_GROUP_OK · 121.400, -95.200</title></circle>
 <rect x="332.60" y="681.20" width="5" height="5" fill="#275c84"><title>PERST_N · 121.425, -115.975</title></rect>
+<circle cx="335.22" cy="301.50" r="2.3" fill="#275c84"><title>USB_CC_HIGH_N · 121.435, -84.125</title></circle>
 <circle cx="335.40" cy="373.80" r="2.3" fill="#275c84"><title>USB_EEDO · 121.450, -90.150</title></circle>
-<circle cx="335.70" cy="301.50" r="2.3" fill="#275c84"><title>USB_CC_HIGH_N · 121.475, -84.125</title></circle>
 <circle cx="342.90" cy="376.80" r="2.3" fill="#275c84"><title>USB_EECLK · 122.075, -90.400</title></circle>
 <rect x="343.70" y="611.90" width="5" height="5" fill="#275c84"><title>USB_JTAG_ARM · 122.350, -110.200</title></rect>
 <circle cx="347.88" cy="370.44" r="2.3" fill="#275c84"><title>USB_JTAG_OE_N · 122.490, -89.870</title></circle>
@@ -151,41 +151,9 @@
 <text x="827.0" y="245.0" class="small">사각형은 Type VII 대상</text>
 <text x="511.0" y="295.0" class="head">0.250 mm 기준보다 가까운 홀 쌍</text>
 <text x="511.0" y="324.0" class="small">Excellon 절대좌표 (X, Y) · mm</text>
-<path d="M335.70,301.50 L340.92,302.28" stroke="#8c2030" stroke-width="2.5"/><circle cx="338.31" cy="301.89" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="346.3" y="295.9" class="index">1</text>
-<text x="511.0" y="373.0" class="index">1</text>
-<text x="543.0" y="373.0" class="small">(121.475, -84.125)  ↔  (121.910, -84.190)</text>
-<text x="1042.0" y="373.0" class="small">0.23283</text>
-<path d="M92.40,301.20 L96.12,297.00" stroke="#8c2030" stroke-width="2.5"/><circle cx="94.26" cy="299.10" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="69.3" y="287.1" class="index">2</text>
-<text x="511.0" y="412.0" class="index">2</text>
-<text x="543.0" y="412.0" class="small">(101.200, -84.100)  ↔  (101.510, -83.750)</text>
-<text x="1042.0" y="412.0" class="small">0.23555</text>
-<path d="M157.20,675.44 L158.40,669.94" stroke="#8c2030" stroke-width="2.5"/><circle cx="157.80" cy="672.69" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="165.8" y="666.7" class="index">3</text>
-<text x="511.0" y="451.0" class="index">3</text>
-<text x="543.0" y="451.0" class="small">(106.600, -115.287)  ↔  (106.700, -114.828)</text>
-<text x="1042.0" y="451.0" class="small">0.23777</text>
-<path d="M354.00,670.64 L357.67,666.32" stroke="#8c2030" stroke-width="2.5"/><circle cx="355.84" cy="668.48" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="363.8" y="662.5" class="index">4</text>
-<text x="511.0" y="490.0" class="index">4</text>
-<text x="543.0" y="490.0" class="small">(123.000, -114.887)  ↔  (123.306, -114.527)</text>
-<text x="1042.0" y="490.0" class="small">0.24048</text>
-<path d="M224.40,225.60 L227.89,221.08" stroke="#8c2030" stroke-width="2.5"/><circle cx="226.15" cy="223.34" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="234.1" y="217.3" class="index">5</text>
-<text x="511.0" y="529.0" class="index">5</text>
-<text x="543.0" y="529.0" class="small">(112.200, -77.800)  ↔  (112.491, -77.423)</text>
-<text x="1042.0" y="529.0" class="small">0.24425</text>
-<path d="M94.25,310.38 L100.02,310.38" stroke="#8c2030" stroke-width="2.5"/><circle cx="97.13" cy="310.38" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="106.1" y="326.4" class="index">6</text>
-<text x="511.0" y="568.0" class="index">6</text>
-<text x="543.0" y="568.0" class="small">(101.354, -84.865)  ↔  (101.835, -84.865)</text>
-<text x="1042.0" y="568.0" class="small">0.24900</text>
-<path d="M140.70,238.02 L146.47,238.02" stroke="#8c2030" stroke-width="2.5"/><circle cx="143.59" cy="238.02" r="6.3" fill="none" stroke="#8c2030" stroke-width="1.5"/>
-<text x="151.6" y="232.0" class="index">7</text>
-<text x="511.0" y="607.0" class="index">7</text>
-<text x="543.0" y="607.0" class="small">(105.225, -78.835)  ↔  (105.706, -78.835)</text>
-<text x="1042.0" y="607.0" class="small">0.24900</text>
+<text x="511.0" y="375.0" class="head">0쌍</text>
+<text x="511.0" y="411.0" class="body">최소 홀 간격 0.26800 mm</text>
+<text x="511.0" y="448.0" class="small">(105.500, -81.600)  ↔  (106.000, -81.600)</text>
 <text x="511.0" y="663.0" class="head">Ø0.182 mm 공구에서 3 mil 링까지 남는 반경 여유</text>
 <text x="511.0" y="696.0" class="body">최소 7.3 µm · Excellon 좌표 차이 반영</text>
 <text x="511.0" y="740.0" class="small">공구, 도금, 내층 등록 공차 및 수지 충전 조건은 제작사 확인 대상입니다.</text>
