@@ -4,6 +4,14 @@
 
 데스크톱 CEM의 100 ms에 대입하면 산술상 9.212 ms가 남는다. 25K 비압축 구성 데이터만 보내는 아래의 낙관적 예에서도 전송에 22.43–27.32 ms가 필요하다. FPGA 내부 초기화와 외부 시퀀스가 겹치는 정도, 실제 구성 클럭과 압축, X61의 PERST# 타이밍이 미측정이므로 cold boot 합격을 보증할 수 없다. 아래 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다.
 
+## NTC 시험 PCB의 센서·기준 저항 배선
+
+8층 시험 PCB에서 TH1을 같은 좌표에서 180° 회전해 R167.2까지 **0.125 mm 일정 폭, 2.646 mm**로 연결했다. 인접 동박과 드릴의 최단 거리는 각각 **0.138 mm, 0.238 mm**다. R167.1은 U42 자리에 쓰였던 좌표의 Ø0.40/0.20 mm 비아에 **0.15 mm**로 연결했다. C168을 180° 돌려 필터의 접지 단자를 인접 비아에 연결했고, C151 접지는 U44 출력 배선을 조금 옮겨 기존 접지 비아를 사용했다. R170·R172의 접지는 같은 Ø0.40 mm 기존 비아에서 합류한다. [하면 배선 확대](../review/a3-direct-monitor/A3-NTC-sensor-routing.png) · [전면 배선 확대](../review/a3-direct-monitor/A3-NTC-comparator-routing.png)
+
+구리면을 다시 채운 PCB는 **ERC 0건, 형상 DRC 0건, 회로도–PCB 불일치 0건, 미연결 16건**이다. 미연결은 TH1과 U44의 감지선, 문턱 기준선, INPUT_OK와 VIN_PROTECTED에 있다. 현행판과 비교한 PCIe·REFCLK·USB의 접지 기준면 검사 구간 24개는 일치했다. 이 결과는 아날로그 입력의 실제 결합 노이즈나 열 차단 성능을 포함하지 않는다. U44 근처에 입력 저항과 바이패스 커패시터를 모을 공간이 필요하며 C151의 전원 연결과 U44의 두 감지 입력을 짧게 닫아야 한다. [TI 비교기 배치 지침](https://www.ti.com/lit/ds/symlink/tlv9022-q1.pdf#page=35) · [검사 및 원본 해시](data/a3-ntc-routing-checkpoint.json)
+
+시험 출력으로 Gerber 15개, PTH·NPTH Drill 2개를 다시 내보냈다. 독립 파서에서 U1의 동박·마스크 381개와 홀·슬롯 657개를 대조했다. 현행 TMP302 제조 검토본과 비교해 내층 동박 6장, 양쪽 드릴 형상과 기판 외곽이 일치했다. BOM·실장 좌표에서 C166 DNP와 TH1·C168 회전을 확인했다. 이 PCB와 CAM은 연결이 남은 시험본이다. [시험 KiCad·STEP·BOM/CPL·CAM 및 ERC/DRC](../review/a3-direct-monitor/A3-NTC-routing-checkpoint.zip)
+
 ## 오픈드레인 비교기 한 개를 쓰는 NTC 배치·배선 시험
 
 U44 TLV9022DSGR의 오픈드레인 두 개를 U20.16과 같은 INPUT_OK에 연결했다. A는 NTC의 과열·단락, B는 단선에서 LOW로 당긴다. R168은 이 출력에서 센서에 양귀환을 건다. R173 267 kΩ은 공통 출력이 LOW일 때 B의 단선 문턱도 낮춰, A가 LOW로 내린 상태에서도 단선을 검출한다. 상측 분압기는 R171 100 kΩ, R172 698 kΩ, R173 267 kΩ의 세 저항이다. 두 출력 상태를 각각 계산했으며 R116은 39 kΩ이다. [TI 핀 배치 및 전기 특성](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=11) · [DSG0008A 패드 도면](https://www.ti.com/lit/ds/snosda3h/snosda3h.pdf#page=73) · [DigiKey 주문 품번](https://www.digikey.com/en/products/detail/texas-instruments/TLV9022DSGR/15856746)

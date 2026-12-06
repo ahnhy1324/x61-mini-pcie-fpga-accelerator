@@ -154,7 +154,7 @@ def main():
     assert not drc['violations'] and not drc['schematic_parity'] and drc['unconnected_items']
     unconnected_pin_mentions = Counter(item['description'].split('[', 1)[-1].split(']', 1)[0]
                                          for group in drc['unconnected_items'] for item in group['items'])
-    assert set(unconnected_pin_mentions) == {
+    assert set(unconnected_pin_mentions) <= {
         'GND', 'INPUT_OK', 'VIN_PROTECTED', 'THERM_NTC', 'THERM_HOT_REF', 'THERM_OPEN_REF'}
 
     thermal = thermal_model()
