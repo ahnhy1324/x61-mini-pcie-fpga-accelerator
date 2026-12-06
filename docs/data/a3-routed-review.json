@@ -4527,5 +4527,27 @@
   "tx_launch_review": {
     "path": "docs/data/a3-tx-launch-review.json",
     "sha256": "a7e08da37752cda6ccf703ddb2b5e8dca9f7e19a7d86b7be9eaf76b13743711b"
+  },
+  "fpga_ball_review": {
+    "board_sha256": "a8d459d81134b7aceb1f0514934a3a13d51c39eef2292572a917b3557763bb54",
+    "path": "docs/data/a3-fpga-balls.json",
+    "sha256": "49b7fa3048defd56465cd70cf3817cc6f432ab488486c9cc1e59e66158a36216",
+    "verification": {
+      "ball_count": 381,
+      "isolated_lands": 222,
+      "power_and_ground_reached": 136,
+      "reference_ground_layers": [
+        "In1.Cu",
+        "In6.Cu"
+      ],
+      "gerber_u1_flashes": 381,
+      "mask_u1_flashes": 381
+    },
+    "artifact_hashes": {
+      "Evidence/Schematics/A3-FPGA-sheets-4-7-8.pdf": "791184c622e155e1e37fea1d20bb14dd41a17f065e85dacdf5d194d666991417",
+      "Evidence/Schematics/A3-FPGA-power-unused-detail.pdf": "fe6595912c92da58d017d605014f636151def2e035d86d14d2119977e03b2e19",
+      "Evidence/Schematics/a3-fpga-ball-map.svg": "7b087e230063196f57d3022d0a80db9c2a21d8e6a73b4efc444a3a0443b6c448",
+      "Evidence/a3-fpga-balls.json": "49b7fa3048defd56465cd70cf3817cc6f432ab488486c9cc1e59e66158a36216"
+    }
   }
 }
