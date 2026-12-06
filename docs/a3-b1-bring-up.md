@@ -38,6 +38,8 @@ B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 �
 
 A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`, `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)
 
+외부 USB 전원을 인가한 상태에서 부하를 단계적으로 높이고 L4.2 출력, U32.6 VOS와 U33.6 USB 입력의 전압 강하를 함께 확인한다. TP32와 각 핀의 물리적 위치가 다르므로 TP32 파형만으로 U33 입력 전압을 판정하지 않는다. 최소 동박·85°C 모델에서 3.3 V 경로 0.70 A일 때 VOS와 U33 입력 사이에 약 102 mV 차이가 계산됐다. 각 지점은 무전원에서 미세 프로브를 고정한 뒤 측정한다. 입력 전류 제한, U33 입력, TP7 보호 입력과 주 전원의 재시작 여부를 함께 기록한다. [전원 경로 계산](data/a3-corner-closure-review.json)
+
 `TP17 ARM`, `TP18 SELECT`, `TP19 OE#` 및 `TP5 ALL_RAILS_OK`를 확인한다. J2와 USB JTAG를 한 번에 한 경로씩 선택해 TCK/TMS/TDI/TDO 경유와 비선택 경로 격리를 확인한다. J2 VTREF는 전압 감지용이다. D1·D2(PG)·D3(DONE) 표시는 각 전압과 파형을 확인한 뒤 진단에 사용한다. [JTAG 격리 절차](usb-c-hardware-design.md#jtag-격리와-시험)
 
 ## 4. PCIe 시간과 X61 교차 확인
