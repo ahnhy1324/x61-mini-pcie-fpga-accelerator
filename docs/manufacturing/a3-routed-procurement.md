@@ -4,7 +4,7 @@
 
 ## 소량 조달 결과
 
-견적 BOM의 원본 `MPN`에는 KiCad 지정품번 79개가 있다. 이전 조사와 값·풋프린트가 일치하는 34개에는 `Quote MPN`과 출처를 추가했다. 예를 들어 U3–U5의 주문 품번은 `TPS62825ADMQR`이다. 나머지 156개에는 회로값과 풋프린트를 보존했으며 주문 품번을 별도로 정해야 한다. [TI 주문 품번 확인](https://www.digikey.com/en/products/detail/texas-instruments/TPS62825ADMQR/13627455) · [조립 견적 자료](../../review/a3-routed-assembly-quote.zip)
+견적 BOM의 `Quote MPN`은 269개 실장 Ref 전체를 채웠다. KiCad의 지정품번 79개와 값·풋프린트를 다시 대조한 기존 지정 34개에 더해, 남은 156개를 **19종의 저항·커패시터**로 지정했다. 새 항목은 원본 CAD 해시, Ref, 값, 풋프린트와 대조하며 원본 `MPN` 필드와 별도로 추적한다. 예를 들어 R40은 온도와 공차를 포함해 872.36–901.64 kΩ인 887 kΩ을 지정했으며 TI의 855–920 kΩ 범위 안이다. R43의 USB 출력 방전용 100 Ω에는 0402 펄스 대응품을 지정했다. 10 µF 네 곳은 Murata의 0603 X7R 부품과 최대 높이 1.00 mm를 대조했으며, 바이어스와 온도에서의 실효 용량, 돌입 및 리플은 조립 후 계측 항목이다. [19종의 Ref별 지정 근거](a3-routed-passive-selections.json) · [R40 TI 권장 범위](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=6) · [방전 저항 사양](https://www.vishay.com/en/product/20043/) · [10 µF Murata 도면](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2)
 
 이전 부품비 기준판에서 추가·변경된 실장 항목 **29개**를 모두 조회했다. U1은 실제 품명과 같은 주문 품번을 명시한 변경이다. 동일 MPN인 기존 부품도 합산해 현재 BOM의 **18종·30개 Ref**를 수량 계산에 반영했다. 공개 페이지의 수량과 가격은 2026-12-06 조회 기록이며 공급 예약과 한국 배송을 확인해야 한다. [유통사별 관측 기록](a3-routed-procurement-observations.json)
 

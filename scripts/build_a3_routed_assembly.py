@@ -79,9 +79,21 @@ def build():
                     and bom[ref]['Footprint'] == baseline[ref]['Footprint']):
                 entry = {'mpn': offer['mpn'], 'source': offer['source_url']}
                 assert matched_identities.setdefault(ref, entry) == entry
-    # Preserve schematic MPNs and keep previously verified ordering suffixes traceable.
+    selections_path = MANUFACTURING / 'a3-routed-passive-selections.json'
+    selections_data = selections_path.read_bytes()
+    selections = json.loads(selections_data)
+    assert selections['board_sha256'] == board['sha256']
+    unassigned = fitted - matched_identities.keys() - {ref for ref in fitted if bom[ref]['MPN']}
+    selected_passives = {}
+    for part in selections['parts']:
+        for ref in part['refs']:
+            assert ref in unassigned and ref not in selected_passives
+            assert bom[ref]['Value'] in part['values'] and bom[ref]['Footprint'] == part['footprint']
+            selected_passives[ref] = {'mpn': part['mpn'], 'source': part['source']}
+    assert selected_passives.keys() == unassigned
+    # Preserve schematic MPNs and identify the approved row used for each quote-only ordering field.
     for row in to_buy:
-        recorded = matched_identities.get(row['Reference'])
+        recorded = matched_identities.get(row['Reference']) or selected_passives.get(row['Reference'])
         row['Quote MPN'] = row['MPN'] or (recorded['mpn'] if recorded else '')
         row['Quote MPN Source'] = 'KiCad' if row['MPN'] else (recorded['source'] if recorded else '')
     refs_by_mpn = defaultdict(list)
@@ -121,6 +133,7 @@ def build():
         'mechanical_and_copper_not_for_placement': sorted(set(cpl) - fitted),
         'references_with_kicad_mpn': sum(bool(row['MPN']) for row in to_buy),
         'references_with_matched_ordering_identity': len(matched_identities),
+        'references_with_selected_passive_identity': len(selected_passives),
         'references_requiring_ordering_selection': sorted(row['Reference'] for row in to_buy if not row['Quote MPN']),
         'do_not_populate': ['R1', 'R2'],
         'added_or_changed_fitted_refs': sorted(changed),
@@ -134,6 +147,7 @@ def build():
         'A3-CPL-QUOTATION.csv':csv_content(to_place),
         'A3-PROCUREMENT-SUMMARY.json':(json.dumps(report, indent=2)+'\n').encode('utf-8'),
         'A3-PROCUREMENT-OBSERVATIONS.json':(MANUFACTURING/'a3-routed-procurement-observations.json').read_bytes(),
+        'A3-PASSIVE-SELECTIONS.json': selections_data,
     }
     receipt = {
         'purpose':'Assembly quotation for routed A3. Use origin and rotations from the KiCad CPL; verify the placement preview.',

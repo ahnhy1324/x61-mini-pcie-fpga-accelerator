@@ -97,6 +97,7 @@ def main():
     actual_fee_board = next(board for board in fees['boards'] if board['board'] == 'card')
     assert routed_parts['board_sha256'] == drawing['stack_source_sha256'] == actual_fee_board['sha256']
     assert routed_parts['purchase_and_placement_count'] == actual_fee_board['smd_components']
+    assert not routed_parts['references_requiring_ordering_selection']
     current_quantities = routed_parts['quantities']
     summary_parts['routed'] = {key:routed_parts[key] for key in ('purchase_and_placement_count','distinct_observed_mpns')}
     summary_parts['routed']['quantities'] = [{k:v for k,v in row.items() if k != 'lines'} for row in current_quantities]

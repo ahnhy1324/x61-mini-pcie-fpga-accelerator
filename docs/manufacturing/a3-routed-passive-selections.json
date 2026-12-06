@@ -1,0 +1,396 @@
+{
+  "review_date": "2026-12-06",
+  "board_sha256": "6ce90998c6134b4c440bc2f82e451880488eb7f39bf8b9e87d8441e89408bb7f",
+  "scope": "Engineering selection for quotation. Links identify the part; stock and electrical qualification are tracked separately.",
+  "parts": [
+    {
+      "mpn": "GRM155R71A104KA01D",
+      "manufacturer": "Murata",
+      "source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71A104KA01D/3845518",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "values": [
+        "100n 10V X7R"
+      ],
+      "refs": [
+        "C1",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C105",
+        "C109",
+        "C110",
+        "C111",
+        "C112",
+        "C113",
+        "C114",
+        "C115",
+        "C130",
+        "C131",
+        "C148",
+        "C150",
+        "C151",
+        "C2",
+        "C21",
+        "C22",
+        "C3",
+        "C35",
+        "C36",
+        "C37",
+        "C38",
+        "C39",
+        "C4",
+        "C40",
+        "C41",
+        "C42",
+        "C43",
+        "C44",
+        "C45",
+        "C46",
+        "C47",
+        "C48",
+        "C49",
+        "C5",
+        "C50",
+        "C51",
+        "C52",
+        "C53",
+        "C54",
+        "C55",
+        "C56",
+        "C57",
+        "C58",
+        "C59",
+        "C60",
+        "C61",
+        "C62",
+        "C63",
+        "C64",
+        "C65",
+        "C66",
+        "C67",
+        "C68",
+        "C69",
+        "C70",
+        "C71",
+        "C72",
+        "C73",
+        "C74",
+        "C75",
+        "C76",
+        "C80",
+        "C81",
+        "C82",
+        "C83",
+        "C84",
+        "C85",
+        "C92",
+        "C95",
+        "C97",
+        "C98",
+        "C99"
+      ],
+      "engineering_note": "78 references including C1-C4 AC coupling; retain 100 nF ±10%, X7R and 0402. C131 directly loads VBUS; preserve its 0.11 uF nominal tolerance ceiling."
+    },
+    {
+      "mpn": "CL05B103KB5NNNC",
+      "manufacturer": "Samsung Electro-Mechanics",
+      "source": "https://www.digikey.co.uk/en/products/detail/samsung-electro-mechanics/CL05B103KB5NNNC/3886686",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "values": [
+        "10n 10V X7R"
+      ],
+      "refs": [
+        "C106"
+      ],
+      "engineering_note": "C106 FT232H reset timing. 10 nF ±10%, X7R; 50 V replaces the 10 V minimum and does not establish the reset rise time."
+    },
+    {
+      "mpn": "GJM1555C1H120FB01D",
+      "manufacturer": "Murata",
+      "source": "https://www.digikey.ca/en/products/detail/murata-electronics/GJM1555C1H120FB01D/2592850",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "values": [
+        "12p 50V C0G 1%"
+      ],
+      "refs": [
+        "C107",
+        "C108"
+      ],
+      "engineering_note": "C107/C108 load the 8 pF crystal. Preserve 12 pF, ±1%, C0G, and 0402; the 8 pF total assumes 2 pF stray, subject to frequency and start-up measurement."
+    },
+    {
+      "mpn": "GRM1555C1H102JA01D",
+      "manufacturer": "Murata",
+      "source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H102JA01D/702785",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "values": [
+        "1n 50V C0G"
+      ],
+      "refs": [
+        "C93"
+      ],
+      "engineering_note": "C93 sets TPS22918 output slew. C0G ±5%; verify VBUS inrush."
+    },
+    {
+      "mpn": "GRM155Z71A105KE01D",
+      "manufacturer": "Murata",
+      "source": "https://www.lcsc.com/product-detail/C528974.html",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "values": [
+        "1u 10V X7R"
+      ],
+      "refs": [
+        "C136",
+        "C19",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33"
+      ],
+      "engineering_note": "Nominal ±10%, 0.60 mm maximum. C19/C136 are local selected-input bypass, C28-C33 IO bypass. Effective C/ESL must be measured for the existing power and ripple plans."
+    },
+    {
+      "mpn": "GRM188Z71A106KA73D",
+      "manufacturer": "Murata",
+      "source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM188Z71A106KA73D/13693280",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "values": [
+        "10u 10V X7R"
+      ],
+      "refs": [
+        "C20",
+        "C23",
+        "C24",
+        "C34"
+      ],
+      "engineering_note": "Nominal ±10%, 1.00 mm maximum. C20 protected-input bulk, C23/C24 post-bead AUX, C34 post-bead IO. Check effective capacitance over bias and temperature, and inrush, rail overshoot and clearance."
+    },
+    {
+      "mpn": "RC0402FR-070RL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-070RL/2827570",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "0",
+        "0R"
+      ],
+      "refs": [
+        "R3",
+        "R44",
+        "R45"
+      ],
+      "engineering_note": "Zero-ohm jumper, CLKREQ# strap and USB D+/D− series population."
+    },
+    {
+      "mpn": "CRCW0402100RFKEDHP",
+      "manufacturer": "Vishay Dale",
+      "source": "https://www.digikey.de/en/products/detail/vishay-dale/CRCW0402100RFKEDHP/2223026",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "100R 1%"
+      ],
+      "refs": [
+        "R43"
+      ],
+      "engineering_note": "R43 quick output discharge, specify pulse-rated 0.2 W rather than the generic 63 mW film family."
+    },
+    {
+      "mpn": "RC0402FR-07100KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-07100KL/726526",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "100k",
+        "100k 1%"
+      ],
+      "refs": [
+        "R117",
+        "R118",
+        "R119",
+        "R120",
+        "R121",
+        "R122",
+        "R132",
+        "R133",
+        "R135",
+        "R136",
+        "R14",
+        "R34",
+        "R5",
+        "R8"
+      ],
+      "engineering_note": "100 kΩ ±1% for pulls and U33 priority divider. U33 upper and lower nominal ratio is preserved."
+    },
+    {
+      "mpn": "RC0402FR-0710KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0710KL/726523",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "10k",
+        "10k 1%"
+      ],
+      "refs": [
+        "R137",
+        "R15",
+        "R20",
+        "R41",
+        "R42",
+        "R47",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R55",
+        "R60",
+        "R61"
+      ],
+      "engineering_note": "10 kΩ ±1% pull resistors."
+    },
+    {
+      "mpn": "RC0402FR-0712KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.mouser.com/en/ProductDetail/YAGEO/RC0402FR-0712KL?qs=sGAEpiMZZMvdGkrng054t8AJgcdMkx7x1mOQMGiOGiU%3D",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "12k 1%"
+      ],
+      "refs": [
+        "R46"
+      ],
+      "engineering_note": "FT232H REF requires 12 kΩ ±1%. No substitution with a 5% family."
+    },
+    {
+      "mpn": "RC0402FR-07150KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-07150KL/729489",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "150k 1%"
+      ],
+      "refs": [
+        "R134"
+      ],
+      "engineering_note": "U33 PR1 divider upper, 150 kΩ ±1%."
+    },
+    {
+      "mpn": "RC0402FR-071KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.fr/en/products/detail/yageo/RC0402FR-071KL/726513",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "1k",
+        "1k 1%"
+      ],
+      "refs": [
+        "R24",
+        "R31",
+        "R32",
+        "R33"
+      ],
+      "engineering_note": "1 kΩ ±1% for the specified plain-value resistors. Precision monitor resistors retain their CAD MPNs."
+    },
+    {
+      "mpn": "RC0402FR-072KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.be/en/products/detail/yageo/RC0402FR-072KL/2827565",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "2k 1%"
+      ],
+      "refs": [
+        "R48"
+      ],
+      "engineering_note": "FT232H EEPROM data isolation, 2 kΩ ±1%."
+    },
+    {
+      "mpn": "RC0402FR-0730K1L",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.fr/fr/products/detail/yageo/RC0402FR-0730K1L/726587",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "30.1k 1%"
+      ],
+      "refs": [
+        "R131"
+      ],
+      "engineering_note": "U31 USB current limiter, same selection already specified for U2 input limit."
+    },
+    {
+      "mpn": "RC0402FR-0733RL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0733RL/726593",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "33R 1%"
+      ],
+      "refs": [
+        "R56",
+        "R57",
+        "R58",
+        "R59"
+      ],
+      "engineering_note": "33 Ω ±1% for four JTAG series resistors."
+    },
+    {
+      "mpn": "RC0402FR-074K7L",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.be/en/products/detail/yageo/RC0402FR-074K7L/2827563",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "4.7k",
+        "4.7k 1%"
+      ],
+      "refs": [
+        "R130",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R22",
+        "R23",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R4",
+        "R53",
+        "R54",
+        "R62"
+      ],
+      "engineering_note": "4.7 kΩ ±1% pull resistors."
+    },
+    {
+      "mpn": "RC0402FR-07887KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-07887KL/5281111",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "887k 1%"
+      ],
+      "refs": [
+        "R40"
+      ],
+      "engineering_note": "U12.4 VBUS_DET. At 1% and ±100 ppm/°C over 65°C DCR spans 872.36–901.64 kΩ within TI 855–920 kΩ."
+    },
+    {
+      "mpn": "RC0402FR-0791KL",
+      "manufacturer": "YAGEO",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RC0402FR-0791KL/726671",
+      "footprint": "Resistor_SMD:R_0402_1005Metric",
+      "values": [
+        "91k 1%"
+      ],
+      "refs": [
+        "R116"
+      ],
+      "engineering_note": "R116 shared open-drain INPUT_OK pull-up. At 1% and 100 ppm/°C over 65°C the upper resistance is 92.502 kΩ."
+    }
+  ]
+}
