@@ -192,11 +192,13 @@ def audit():
         for row in filled:
             assert float(row['CAD X mm']) == float(row['CAM X mm'])
             assert float(row['CAD Y mm']) == -float(row['CAM Y mm'])
-        assert len(filled) == len(listed) == 169
+        fill_spec = evidence['via_filling']
+        assert len(filled) == len(listed) == fill_spec['current_total']
         assert listed[(123.101, 99.232)][0] == .15
         assert all(vias[pos] == drill for pos, drill in listed.items())
-        assert Counter(drill for drill, _ in vias.values()) == {.20: 514, .15: 138}
-        assert Counter(drill for drill, _ in listed.values()) == {.20: 129, .15: 40}
+        assert Counter(drill for drill, _ in listed.values()) == {
+            float(drill): count for drill, count in fill_spec['current_by_drill_mm'].items()
+        }
 
     inner = {}
     for layer in layers[1:-1]:

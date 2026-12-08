@@ -5,6 +5,7 @@ manufacturer's PACKAGE OUTLINE, never from PCB copper lands. The separate
 contact audit compares these solids against real normalized KiCad footprints.
 This script does not read or modify an electrical design or a live PCB.
 """
+import argparse
 from pathlib import Path
 import hashlib, json, math, sys
 
@@ -87,6 +88,18 @@ SPECS={
   'pin1_chamfer_mm':.1,'ep_square_mm':None,
   'pin1':'Upper-left left-row pin 1, 0.50mm long with dimensioned 45deg x0.10mm corner; the other 15 leads are 0.40mm.',
   'simplifications':['Top index dot shape is illustrative within the drawing index area; un-dimensioned mold draft and tie bars omitted.']},
+ 'MICROCHIP_MN':{
+  'file':'DRAWING_MICROCHIP_MN_TDFN8.step','refs':['U14'],
+  'source':'https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32',
+  'drawing':'Microchip C04-129-MN Rev E, DS20001794J pages 31–32',
+  'body_xy_mm':[3,2],'height_mm':.75,'height_range_mm':[.70,.80],
+  'standoff_mm':.02,'standoff_range_mm':[0,.05],
+  'leadframe_thickness_mm':.20,'leadframe_basis':'A3 reference dimension',
+  'pitch_mm':.50,'pin_width_mm':.25,'pin_width_range_mm':[.20,.30],
+  'pin_length_mm':.30,'pin_length_range_mm':[.25,.45],
+  'exposed_pad_xy_mm':[1.3,1.4],
+  'pin1':'Upper-left pin 1 in KiCad top view. Lead rows at the two short ends.',
+  'simplifications':['Rectangular contacts and illustrative top index. Mold draft, tie bars and solder omitted.']},
 }
 
 def box(x,y,z,w,h,d):return BRepPrimAPI_MakeBox(gp_Pnt(x,y,z),w,h,d).Shape()
@@ -127,6 +140,11 @@ def contacts(name):
             out[str(5+i)]=rect(-.6+.4*i,1.1,.2,.4)
             out[str(9+i)]=rect(.7,.6-.4*i,.4,.2)
             out[str(13+i)]=rect(.6-.4*i,-1.1,.2,.4)
+    elif name=='MICROCHIP_MN':
+        for i in range(4):
+            out[str(1+i)]=rect(-1.35,-.75+.5*i,.30,.25)
+            out[str(5+i)]=rect(1.35,.75-.5*i,.30,.25)
+        out['9']=rect(0,0,*d['exposed_pad_xy_mm'])
     return out
 
 def build(name):
@@ -167,7 +185,13 @@ def build(name):
             'constructed_solid_count':len(shapes),'orientation_marker_is_illustrative':True}
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--package',choices=SPECS,help='Generate one model without replacing the earlier four-model report')
+    args=parser.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
-    report={name:build(name) for name in SPECS}
-    (OUT/'A3-USB-drawing-model-dimensions.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    if args.package:
+        report={args.package:build(args.package)}
+    else:
+        report={name:build(name) for name in SPECS if name!='MICROCHIP_MN'}
+        (OUT/'A3-USB-drawing-model-dimensions.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:{f:v[f] for f in ['file','sha256','contact_count']} for k,v in report.items()},indent=2))

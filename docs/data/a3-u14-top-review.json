@@ -1,0 +1,264 @@
+{
+  "schematic_sheet": 12,
+  "part_number": "93LC56BT-E/MNY",
+  "pads": {
+    "5": "GND",
+    "9": "GND",
+    "2": "USB_EECLK",
+    "1": "USB_EECS",
+    "3": "USB_EEDATA",
+    "4": "USB_EEDO",
+    "8": "USB_FT3V3",
+    "6": "unconnected-(U14-NC-Pad6)",
+    "7": "unconnected-(U14-NC-Pad7)"
+  },
+  "placement": {
+    "Ref": "U14",
+    "Val": "93LC56BT-E_MNY",
+    "Package": "Microchip_MN_TDFN-8_2x3mm",
+    "PosX": "116.500000",
+    "PosY": "-89.200000",
+    "Rot": "180.000000",
+    "Side": "top"
+  },
+  "done_led": {
+    "before": {
+      "Ref": "D3",
+      "Val": "APT1608LSECK/J3-PRV",
+      "Package": "LED_Kingbright_APT1608LSECK_J3-PRV",
+      "PosX": "121.000000",
+      "PosY": "-87.200000",
+      "Rot": "0.000000",
+      "Side": "top"
+    },
+    "after": {
+      "Ref": "D3",
+      "Val": "APT1608LSECK/J3-PRV",
+      "Package": "LED_Kingbright_APT1608LSECK_J3-PRV",
+      "PosX": "120.880000",
+      "PosY": "-87.520000",
+      "Rot": "0.000000",
+      "Side": "top"
+    }
+  },
+  "unmodified_netlists_after_excluding_U14": true,
+  "eight_layer_DRC_violations": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "erc": 0,
+  "functional_net_count_before_after": [
+    418,
+    418
+  ],
+  "explicit_NC_count_added": 2,
+  "vias_and_slots_in_Excellon": 651,
+  "type_VII_before_after": [
+    169,
+    167
+  ],
+  "type_VII_hole_range_count": {
+    "0.15": 40,
+    "0.2": 127
+  },
+  "new_high_speed_reference_window_results": [
+    {
+      "net": "HOST_TX_N",
+      "route_layer": null,
+      "coverage_before": 0.9260505,
+      "coverage_after": 0.9268646,
+      "centerline_gap_outside_launches_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_P",
+      "route_layer": null,
+      "coverage_before": 0.9764537,
+      "coverage_after": 0.9764537,
+      "centerline_gap_outside_launches_mm": 0.0
+    },
+    {
+      "net": "HOST_TX_P",
+      "route_layer": null,
+      "coverage_before": 0.924685,
+      "coverage_after": 0.9562723,
+      "centerline_gap_outside_launches_mm": 0.0
+    }
+  ],
+  "u14_front_pad_centers_matched_per_gerber_layer": 9,
+  "u1_front_pad_centers_matched_per_gerber_layer": 381,
+  "CAM_geometry_changes": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 33,
+      "added": 8
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "removed": 6,
+      "added": 0
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "removed": 6,
+      "added": 0
+    },
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": {
+      "removed": 27,
+      "added": 17
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 1760,
+      "added": 1798
+    },
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": {
+      "removed": 2,
+      "added": 11
+    },
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": {
+      "removed": 2,
+      "added": 14
+    },
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": {
+      "removed": 95,
+      "added": 116
+    },
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": {
+      "removed": 13,
+      "added": 6
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "removed": 45,
+      "added": 6
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "removed": 37,
+      "added": 26
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "removed": 75,
+      "added": 28
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 26,
+      "added": 8
+    },
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": {
+      "removed": 12,
+      "added": 5
+    },
+    "REVIEW_ONLY_x61_accel-PTH.drl": {
+      "removed": 11,
+      "added": 4
+    }
+  },
+  "new_off_angle_tracks": 0,
+  "off_angle_before_after": [
+    468,
+    465
+  ],
+  "sharp_joins": 0,
+  "named_pad_groups_by_actual_copper_overlap": {
+    "GND": {
+      "source": [
+        "J1",
+        "4"
+      ],
+      "pads_connected": 340,
+      "total_pads": 340
+    },
+    "USB_FT3V3": {
+      "source": [
+        "U14",
+        "8"
+      ],
+      "pads_connected": 20,
+      "total_pads": 20
+    },
+    "VIN_PROTECTED": {
+      "source": [
+        "U2",
+        "6"
+      ],
+      "pads_connected": 31,
+      "total_pads": 31
+    },
+    "USB_EECS": {
+      "source": [
+        "U11",
+        "45"
+      ],
+      "pads_connected": 3,
+      "total_pads": 3
+    },
+    "USB_EECLK": {
+      "source": [
+        "U11",
+        "44"
+      ],
+      "pads_connected": 3,
+      "total_pads": 3
+    },
+    "USB_EEDATA": {
+      "source": [
+        "U11",
+        "43"
+      ],
+      "pads_connected": 3,
+      "total_pads": 3
+    },
+    "USB_EEDO": {
+      "source": [
+        "U14",
+        "4"
+      ],
+      "pads_connected": 3,
+      "total_pads": 3
+    }
+  },
+  "trace_and_pour_geometry_comparison": {
+    "same_track_geometry_nets": [
+      "AUX_2V5",
+      "CORE_1V1",
+      "HOST_RX_N",
+      "HOST_RX_P",
+      "HOST_TX_N",
+      "HOST_TX_P",
+      "IO_1V8",
+      "REFCLK_N",
+      "REFCLK_P",
+      "RX_1V1",
+      "SERDES_1V1",
+      "SERDES_2V5",
+      "TX_1V1",
+      "USB_DM",
+      "USB_DP",
+      "VIN_PROTECTED"
+    ],
+    "pours_symmetric_difference_area_mm2": {
+      "745bd590-5319-4282-b69f-de3df113c9c5:CORE_1V1:F.Cu": 0.0,
+      "15fbb296-38bb-45f6-ac12-d8452855afa7:VIN_PROTECTED:In3.Cu": 0.0,
+      "2b03dacf-3063-4901-a65f-d2c0227c444d:VIN_PROTECTED:In3.Cu": 0.0,
+      "977a728b-8484-4998-835f-f6b49d67d193:CORE_1V1:In3.Cu": 10.305003291047383,
+      "eb83c717-1671-4883-af31-24e4a415438c:IO_1V8:In4.Cu": 32.301925163845546,
+      "551de009-84c7-4362-a25c-2d77b9cb83b8:SERDES_1V1:In5.Cu": 0.0,
+      "6366e8b9-60ba-431d-b6c6-4540cad707b2:SERDES_1V1:In5.Cu": 0.0,
+      "6ce11248-b408-4d3d-87f0-080a98a80865:SERDES_1V1:In5.Cu": 0.0,
+      "ab2b09fb-d7d7-4171-82d5-c6e938bca967:SERDES_1V1:In5.Cu": 0.0
+    }
+  },
+  "via_stack_by_nominal_diameter": {
+    "0.150": {
+      "0.350": 86,
+      "0.390": 50
+    },
+    "0.200": {
+      "0.400": 509
+    }
+  },
+  "three_rear_package_height_blocks": [
+    "U2",
+    "U31",
+    "U40"
+  ],
+  "u14_model_body_mm": [
+    3,
+    2,
+    0.75
+  ]
+}

@@ -41,6 +41,7 @@ HEIGHTS = {
     'TPS3808G18DRVR': (0.80, 'https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=33'),
     'TPS22918DBVR': (1.45, 'https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR'),
     '93LC56BT-I/OT': (1.45, 'https://ww1.microchip.com/downloads/en/DeviceDoc/21794b.pdf#page=14'),
+    '93LC56BT-E/MNY': (0.80, 'https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32'),
     'CL21A475KOCLRNC': (0.95, 'https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN'),
     'CL21A226MOCLRNC': (0.95, 'https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do'),
 }

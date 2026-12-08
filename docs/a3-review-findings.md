@@ -2,11 +2,11 @@
 
 ## X61 장착 기구 검증
 
-최신 조립 STEP과 발주 품번 도면에서 하면의 U2·U14·U31·U40에서 높이 초과가 남았다. U8은 최대 0.80 mm WSON과 C152 재배치를 현행 PCB에 반영했다. 부품 도면 최대는 각각 1.45 mm로 Mini Card 하면 한도 1.35 mm를 0.10 mm 초과한다. 아래 과거 끝단·체결부 수치에 더해 이 장착 조건을 출도 전 해결해야 한다. [장착 검토와 수정 경로](a3-x61-fit.md) · [실장 위치·높이 비교](../review/a3-direct-monitor/a3-x61-fit.svg)
+최신 조립 STEP과 발주 품번 도면에서 하면의 U2·U31·U40에서 높이 초과가 남았다. U8은 WSON으로 바꿨고 U14는 0.80 mm TDFN으로 상면에 옮겼다. 남은 세 부품의 도면 최대는 각각 1.45 mm로 Mini Card 하면 한도 1.35 mm를 0.10 mm 초과한다. 아래 과거 끝단·체결부 수치에 더해 이 장착 조건을 출도 전 해결해야 한다. [장착 검토와 수정 경로](a3-x61-fit.md) · [실장 위치·높이 비교](../review/a3-direct-monitor/a3-x61-fit.svg)
 
-## 현행 A3 JTAG·상태 신호 인출
+## 이전 A3 JTAG·상태 신호 인출
 
-고정된 패드와 비아 사이에서 `JTAG_TDO_MUX`, `JTAG_ISOLATE_N`, `FT_TCK`, `IO_OK`, `/debug/DONE_BUF`의 다섯 구간을 0.100 mm 폭의 수평·수직·45° 경로로 다시 그렸다. DONE LED 버퍼의 U10.6 랜드 위 중복 배선을 제거했다. 전체 비정형 선분은 478 → 471개이고 모두 1 mm 미만이다. 패드·비아·분기를 제외한 두 트랙 접합의 45.1° 초과 굽힘은 0곳이다. [같은 좌표의 수정 전후](../review/a3-direct-monitor/a3-debug-entries-comparison.png) · [현행 8층 잔여 위치](../review/a3-direct-monitor/a3-debug-entries-remaining.png)
+고정된 패드와 비아 사이에서 `JTAG_TDO_MUX`, `JTAG_ISOLATE_N`, `FT_TCK`, `IO_OK`, `/debug/DONE_BUF`의 다섯 구간을 0.100 mm 폭의 수평·수직·45° 경로로 다시 그렸다. DONE LED 버퍼의 U10.6 랜드 위 중복 배선을 제거했다. 전체 비정형 선분은 478 → 471개이고 모두 1 mm 미만이다. 패드·비아·분기를 제외한 두 트랙 접합의 45.1° 초과 굽힘은 0곳이다. [같은 좌표의 수정 전후](../review/a3-direct-monitor/a3-debug-entries-comparison.png) · [당시 8층 잔여 위치](../review/a3-direct-monitor/a3-debug-entries-remaining.png)
 
 수정 구리의 다른 넷 동박·드릴 최소 이격은 **0.150 / 0.250 mm**다. In3 `DONE`은 기존 비아 사이에서 각도를 맞추면 굽힘이 늘어 기존 통로를 유지했다. 새 Gerber는 F.Cu와 B.Cu에서만 형상이 달라졌다. 네 전원의 공급원 연결, 24개 PCIe·REFCLK·USB 기준면 창, 418개 넷, BGA의 동박·마스크 각 381곳, 홀·슬롯 657개를 대조했다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. [좌표·이격·CAM 검증](data/a3-debug-entry-review.json)
 

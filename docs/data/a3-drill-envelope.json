@@ -1,23 +1,23 @@
 {
-  "source_PCB_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
-  "csv_sha256": "de8572a5707b75685ffb7f238453f747a7564e7bccb8f39f0400139656fa1931",
+  "source_PCB_sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
+  "csv_sha256": "3864eb7b3afbb1885524b680da1200eaa0a1812a79b33d513eac257bd22e9f9c",
   "source_CAM_sha256": {
-    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "9dffee556ecb27a4d14a8162be60a5b26a0a8a30d59cabadb70fcfceb5c6b4d1",
-    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "3a27f58d132e07b4d75131250264f15d21f3c1a222fc7c3d735b6e1c19acb2ba",
-    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "9e433617cd62ef91d766c751d1eff1fa9ae9a193e34cd38ed6ad96b07ba3f406",
-    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "d0e46aeffa3f86ccd3e7585e52471b46aa6e1420eed949df7b105aa3571a38dd",
-    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "880c71969fc4b1cba56a4a3f8216caa241627e9cb2410dfc97ddaa6674a008d6",
-    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "0c63f7c58139d9f3c63fcc3585bd66764f058e29b9c2f4bd4f2b5178bbe125c6",
-    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "8ad786d77a51b7fb1ec5f75f918eecf96d2b428075215172a226ba4e536bf71d",
-    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "10f1b2dd6b9f1e2b064b0324332ed56bbb35e63b52f9e9a938ad6a29f2c2e47a",
-    "REVIEW_ONLY_x61_accel-NPTH.drl": "2d62fcb5984c848895d17e1574a5edb6db00d0241fbd7cfb6142b2f7c0ff153d",
-    "REVIEW_ONLY_x61_accel-PTH.drl": "da99a67d87953d563eb26603c88e9145651284a829caa219624b9a974beda24c"
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "94c0b480a71f6edb30a2fe68529d23c1e2e0e9e40fca70fa5627560d1218588a",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "26dde7f9400009588f17d84e99e02c44d21245a02fb9f711c7db9a0827284ed7",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "a2fe6814cb757a2ebca9519b8e601cf8c227e6eead3d1a6b44e492f1c5de906c",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "d4e3682f2c678e833f427cb07fce717023f700923e4fc549b3692867926ce586",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "057c3afe6d31d25161ae3c24925771eb237ef44cfdda92ec7e6fef5ab0bc5ba0",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "4f631d0c32abd95a803c7ad9241a80a55362ad291970cb0cdfa578446e77911d",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "8bad822624ba7c045c8b2d07f881e99b55f543da538bb0ae12a6b90ebf9c6faf",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "856010c5fa0699b14039db36fb1c76b660a9ddb33eeff209d1dff34250eb454a",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "27b2fec54f2f1b3468da93fd8527431001e59dae2c8a9fc28e5615c181598f43",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "91521170eb055ead33a8b2dfbb80ca1e5bdfaca3d169fcc8790892e39363df87"
   },
   "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
-  "small_via_count": 138,
+  "small_via_count": 136,
   "type_vii_count": 40,
   "cam_copper_layers_cross_checked": 8,
-  "excellon_holes_and_slots": 658,
+  "excellon_holes_and_slots": 651,
   "largest_native_to_excellon_center_delta_mm": 0.000675,
   "illustrative_radial_loss_mm": 0.02,
   "source_capability": "https://www.pcbway.com/advanced-pcb-capabilities.html",
@@ -33,7 +33,7 @@
       "land_classes": [
         {
           "land_od_mm": 0.35,
-          "positions": 87,
+          "positions": 86,
           "type_vii_positions": 17,
           "nominal_tool_reference_ring_mm": 0.1,
           "positions_below_project_0p100mm_ring": 0,
@@ -41,7 +41,7 @@
         },
         {
           "land_od_mm": 0.39,
-          "positions": 51,
+          "positions": 50,
           "type_vii_positions": 23,
           "nominal_tool_reference_ring_mm": 0.12,
           "positions_below_project_0p100mm_ring": 0,
@@ -55,10 +55,10 @@
       "positions_below_0p1524mm_copper_gap_type_vii": 0,
       "minimum_foreign_copper_gap_mm": 0.23,
       "minimum_foreign_copper_cam_xy_mm": [
-        103.295,
-        -104.18
+        127.65,
+        -93.75
       ],
-      "minimum_foreign_copper_layer": "In4.Cu",
+      "minimum_foreign_copper_layer": "In5.Cu",
       "hole_spacing": {
         "small_class_only": {
           "minimum_hole_gap_mm": 0.304427,
@@ -118,15 +118,15 @@
       "land_classes": [
         {
           "land_od_mm": 0.35,
-          "positions": 87,
+          "positions": 86,
           "type_vii_positions": 17,
           "nominal_tool_reference_ring_mm": 0.084,
-          "positions_below_project_0p100mm_ring": 87,
+          "positions_below_project_0p100mm_ring": 86,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0073
         },
         {
           "land_od_mm": 0.39,
-          "positions": 51,
+          "positions": 50,
           "type_vii_positions": 23,
           "nominal_tool_reference_ring_mm": 0.104,
           "positions_below_project_0p100mm_ring": 0,
@@ -134,16 +134,16 @@
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3744,
-      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 45,
-      "type_vii_positions_without_space_for_that_land": 11,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 42,
+      "type_vii_positions_without_space_for_that_land": 8,
       "positions_below_0p1524mm_copper_gap": 0,
       "positions_below_0p1524mm_copper_gap_type_vii": 0,
       "minimum_foreign_copper_gap_mm": 0.214,
       "minimum_foreign_copper_cam_xy_mm": [
-        103.295,
-        -104.18
+        127.65,
+        -93.75
       ],
-      "minimum_foreign_copper_layer": "In4.Cu",
+      "minimum_foreign_copper_layer": "In5.Cu",
       "hole_spacing": {
         "small_class_only": {
           "minimum_hole_gap_mm": 0.288427,
@@ -203,15 +203,15 @@
       "land_classes": [
         {
           "land_od_mm": 0.35,
-          "positions": 87,
+          "positions": 86,
           "type_vii_positions": 17,
           "nominal_tool_reference_ring_mm": 0.08,
-          "positions_below_project_0p100mm_ring": 87,
+          "positions_below_project_0p100mm_ring": 86,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0033
         },
         {
           "land_od_mm": 0.39,
-          "positions": 51,
+          "positions": 50,
           "type_vii_positions": 23,
           "nominal_tool_reference_ring_mm": 0.1,
           "positions_below_project_0p100mm_ring": 0,
@@ -219,16 +219,16 @@
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3824,
-      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 59,
-      "type_vii_positions_without_space_for_that_land": 14,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 55,
+      "type_vii_positions_without_space_for_that_land": 11,
       "positions_below_0p1524mm_copper_gap": 0,
       "positions_below_0p1524mm_copper_gap_type_vii": 0,
       "minimum_foreign_copper_gap_mm": 0.21,
       "minimum_foreign_copper_cam_xy_mm": [
-        103.295,
-        -104.18
+        127.65,
+        -93.75
       ],
-      "minimum_foreign_copper_layer": "In4.Cu",
+      "minimum_foreign_copper_layer": "In5.Cu",
       "hole_spacing": {
         "small_class_only": {
           "minimum_hole_gap_mm": 0.284427,
@@ -288,18 +288,18 @@
       "land_classes": [
         {
           "land_od_mm": 0.35,
-          "positions": 87,
+          "positions": 86,
           "type_vii_positions": 17,
           "nominal_tool_reference_ring_mm": 0.075,
-          "positions_below_project_0p100mm_ring": 87,
+          "positions_below_project_0p100mm_ring": 86,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": -0.0017
         },
         {
           "land_od_mm": 0.39,
-          "positions": 51,
+          "positions": 50,
           "type_vii_positions": 23,
           "nominal_tool_reference_ring_mm": 0.095,
-          "positions_below_project_0p100mm_ring": 51,
+          "positions_below_project_0p100mm_ring": 50,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0183
         }
       ],
@@ -310,10 +310,10 @@
       "positions_below_0p1524mm_copper_gap_type_vii": 0,
       "minimum_foreign_copper_gap_mm": 0.205,
       "minimum_foreign_copper_cam_xy_mm": [
-        103.295,
-        -104.18
+        127.65,
+        -93.75
       ],
-      "minimum_foreign_copper_layer": "In4.Cu",
+      "minimum_foreign_copper_layer": "In5.Cu",
       "hole_spacing": {
         "small_class_only": {
           "minimum_hole_gap_mm": 0.279427,
@@ -364,5 +364,5 @@
       }
     }
   ],
-  "diagram_sha256": "cc05a04403370c57d67a3f5ecf306f7bcdbb308cdc322c27c0c14c83f3bf3304"
+  "diagram_sha256": "22efa90bffb85d355896a16fdc8481fd065f29ce44cec61588dd99ead526d10e"
 }

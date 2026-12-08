@@ -12,7 +12,7 @@ A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PC
 
 A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마감은 접점 Au 30 µin/Ni 120 µin과 실장부 ENIG 2 µin이며, 45° 베벨, 내·외층 1 oz, 맞춤 적층, 임피던스 관리, Via in pad, 임피던스 및 단면 검사 보고서를 선택했다. 최종 도면을 검토한 업체 가격, 부품·실장·세금은 별도다. 제조 데이터는 로컬에서 준비했다. [수량별 검토 화면](../review/manufacturing.html) · [옵션과 체크 내역](manufacturing/quote-observations.json)
 
-**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 169개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
+**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 167개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
 
 **[현행 B1 CAM·조립 견적 ZIP](../review/b1-cam-assembly-rfq.zip)**에 4층 Gerber, PTH/NPTH Drill, IPC-D-356, BOM 29개와 SMT·관통홀 배치 좌표를 담았다. 표의 B1 금액은 기존 가격 이력이다. [영문 제작·실장 명세](manufacturing/b1-review-package.md)
 
@@ -22,14 +22,14 @@ A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마
 | --- | --- |
 | 완성 접점 두께 | CAD의 동박+유전체 1.0188 mm에 최소 Au/Ni를 양면에 적용하면 1.02642 mm다. 최대 1.10 mm까지 여유는 0.07358 mm이며, 유전체 압착과 도금 최대치를 합친 공차는 공급사 확인이 필요하다. |
 | 키와 베벨 | 키 폭 1.50 mm는 PCBWay 공개 분리 베벨 간격 5 mm보다 작다. 공개 모따기 높이 공차 ±0.127 mm를 삽입축 길이에 적용하면 양의 베벨 길이와 0.25 mm 완성 접점 이격을 함께 보증할 수 없다. 각 면의 삽입축 베벨 길이 **0.15 ±0.05 mm**로 가공 가능한지와 공구 진입·이탈 경로를 확인한다. [가공 확대 도면](../review/assets/manufacturing/a3-contact-bevel.svg) |
-| 최소 홀·충전 | Ø0.15 mm CAD 비아 138개 중 40개는 Type VII 충전·동 캡 대상이다. Ø0.15 mm를 가공 툴로 해석하고 홀 벽을 16 µm 도금하면 개구는 도금 후 약 Ø0.118 mm다. 업체가 공개한 Ø0.15 mm 완성 홀 및 최소 CNC 충전 조건을 적용할 때는 가공 전·도금 후·수지 충전 후의 치수 정의를 명확히 해야 한다. |
+| 최소 홀·충전 | Ø0.15 mm CAD 비아 136개 중 40개는 Type VII 충전·동 캡 대상이다. Ø0.15 mm를 가공 툴로 해석하고 홀 벽을 16 µm 도금하면 개구는 도금 후 약 Ø0.118 mm다. 업체가 공개한 Ø0.15 mm 완성 홀 및 최소 CNC 충전 조건을 적용할 때는 가공 전·도금 후·수지 충전 후의 치수 정의를 명확히 해야 한다. |
 | USB-C 슬롯 | 네 슬롯의 CAD 치수는 0.50 × 1.80 mm 두 개와 0.50 × 2.05 mm 두 개다. 슬롯 폭의 도금 보정과 실드 탭 삽입 공차를 확인한다. |
 
-현행 A3의 Ø0.15 mm 비아 138곳 중 51곳의 랜드를 Ø0.350 → Ø0.390 mm로 확대했다. 이 중 23곳은 Type VII다. FPGA 전면 접지도 정리한 현행판에서 작은 비아만 Ø0.182 mm로 보정한 KiCad 복제는 환형 링 **87건**, 홀–동박 **165건**이다. Ø0.190 mm 복제는 환형 링 87건, 홀–동박 174건이다. 두 복제 모두 홀–홀 위반은 0건이다. [현행 보정 시험](data/a3-drill-compensation-trials.json) · [비아 랜드 확대](data/a3-via-land-review.json)
+현행 A3의 Ø0.15 mm 비아 136곳 중 50곳에 Ø0.390 mm 랜드를 사용했다. 이 중 23곳은 Type VII다. FPGA 전면 접지도 정리한 현행판에서 작은 비아만 Ø0.182 mm로 보정한 KiCad 복제는 환형 링 **86건**, 홀–동박 **165건**이다. Ø0.190 mm 복제는 환형 링 86건, 홀–동박 172건이다. 두 복제 모두 홀–홀 위반은 0건이다. [현행 보정 시험](data/a3-drill-compensation-trials.json) · [비아 랜드 확대](data/a3-via-land-review.json)
 
 ### 보정 드릴과 두 랜드 규격의 치수 여유
 
-Gerber X2 8개 동박층마다 Ø0.350 mm 랜드 87개와 Ø0.390 mm 랜드 51개를 확인했다. Excellon의 PTH·NPTH 홀과 슬롯 657개를 CAD의 지름·좌표·슬롯 축과 대조했다. 가장 큰 CAD–Excellon 중심차는 0.675 µm다. Ø0.15 mm 비아 중 40곳이 Type VII 대상이며 모재 드릴, 도금 직후 내경, 수지 충전과 동 캡을 순서대로 검토한다. [138개 좌표별 CSV](data/a3-drill-envelope.csv) · [보정 위치 지도](../review/assets/manufacturing/a3-drill-envelope.svg)
+Gerber X2 8개 동박층마다 Ø0.350 mm 랜드 86개와 Ø0.390 mm 랜드 50개를 확인했다. Excellon의 PTH·NPTH 홀과 슬롯 651개를 CAD의 지름·좌표·슬롯 축과 대조했다. 가장 큰 CAD–Excellon 중심차는 0.675 µm다. Ø0.15 mm 비아 중 40곳이 Type VII 대상이며 모재 드릴, 도금 직후 내경, 수지 충전과 동 캡을 순서대로 검토한다. [136개 좌표별 CSV](data/a3-drill-envelope.csv) · [보정 위치 지도](../review/assets/manufacturing/a3-drill-envelope.svg)
 
 | Ø0.150 mm 설계 홀에 적용한 공구 | Ø0.150 mm 개구가 되는 예시 홀 벽 도금 | Ø0.350 / Ø0.390 mm 랜드 명목 링 | 3 mil 링까지 남는 반경 여유¹ | 두 비아 클래스 보정 시 최소 홀–홀 이격 |
 | ---: | ---: | ---: | ---: | ---: |
@@ -37,9 +37,9 @@ Gerber X2 8개 동박층마다 Ø0.350 mm 랜드 87개와 Ø0.390 mm 랜드 51�
 | 0.190 mm | 20 µm | 0.080 / 0.100 mm | 3.3 / 23.3 µm | 0.26000 mm |
 | 0.200 mm | 25 µm | 0.075 / 0.095 mm | −1.7 / 18.3 µm | 0.25000 mm |
 
-¹ 공구 외경 기준 환형 링에서 Ø0.150 mm 비아의 최대 Excellon 중심차 0.5 µm를 차감했다. PCBWay 공개표의 3 mil을 계산 기준으로 사용했다. 실제 공급사의 링 측정 기준, 홀 벽 도금의 상한, 내층 등록과 식각 공차는 개별 승인이 필요하다. 반경 손실을 20 µm로 가정하면 Ø0.182 mm 공구에는 Ø0.3744 mm 랜드가 필요하다. 고정된 주변 동박과 0.130 mm를 띄우면서 해당 크기로 확대할 공간이 부족한 곳은 **46개**, 그중 **Type VII 11개**다. [PCBWay Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [Type VII 공정](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
+¹ 공구 외경 기준 환형 링에서 Ø0.150 mm 비아의 최대 Excellon 중심차 0.5 µm를 차감했다. PCBWay 공개표의 3 mil을 계산 기준으로 사용했다. 실제 공급사의 링 측정 기준, 홀 벽 도금의 상한, 내층 등록과 식각 공차는 개별 승인이 필요하다. 반경 손실을 20 µm로 가정하면 Ø0.182 mm 공구에는 Ø0.3744 mm 랜드가 필요하다. 고정된 주변 동박과 0.130 mm를 띄우면서 해당 크기로 확대할 공간이 부족한 곳은 **42개**, 그중 **Type VII 8개**다. [PCBWay Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [Type VII 공정](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
 
-두 규격에 +32 µm를 적용하면 전체 최소 홀 간격은 **0.26800 mm**이며 홀–홀 위반은 0건이다. +50 µm의 최솟값은 명목 기준과 같은 0.25000 mm다. 두 규격을 +32 µm 보정한 복제의 KiCad 보고서에는 환형 링 199건이 기록됐으며, 원형 랜드와 공구 치수 전수 계산에서는 프로젝트의 명목 링 0.100 mm에 미달한 비아가 **601개**다. 여기에 Ø0.232 mm 공구와 Ø0.400 mm 랜드를 쓴 큰 비아 514개가 포함된다. 현행 배포 원본의 DRC·미연결·회로도 대조는 각각 0건이다. Ø0.182 mm 공구에서 타 넷 동박까지의 명목 최단 거리는 0.214 mm다. [현행 공구별 계산](data/a3-drill-envelope.json) · [KiCad 보고와 전수 치수 비교](data/a3-drill-compensation-trials.json)
+두 규격에 +32 µm를 적용하면 전체 최소 홀 간격은 **0.26800 mm**이며 홀–홀 위반은 0건이다. +50 µm의 최솟값은 명목 기준과 같은 0.25000 mm다. 두 규격을 +32 µm 보정한 복제의 KiCad 보고서에는 환형 링 199건이 기록됐으며, 원형 랜드와 공구 치수 전수 계산에서는 프로젝트의 명목 링 0.100 mm에 미달한 비아가 **595개**다. 여기에 Ø0.232 mm 공구와 Ø0.400 mm 랜드를 쓴 큰 비아 509개가 포함된다. 현행 배포 원본의 DRC·미연결·회로도 대조는 각각 0건이다. Ø0.182 mm 공구에서 타 넷 동박까지의 명목 최단 거리는 0.214 mm다. [현행 공구별 계산](data/a3-drill-envelope.json) · [KiCad 보고와 전수 치수 비교](data/a3-drill-compensation-trials.json)
 
 현행 PCB와 검토 ZIP을 갱신한 뒤 KiCad Python에서 다음 명령으로 검증 수치와 지도를 다시 생성한다.
 
@@ -132,7 +132,7 @@ JLCPCB의 2026-08-20 공개 요금표에서 Standard 양면 조립의 setup $51.
 
 소계에는 setup, stencil, feeder, rigid fixture 2개, placement 확인, SMT, 수작업 및 해당 X-ray를 넣었다. 최소 SMT $0.48/장을 적용했고 feeder 종류는 PCB의 MPN 필드가 있으면 해당 품번, 없으면 값과 footprint로 묶었다. 양면별 feeder 재설정이나 실제 조달 reel 분류는 아직 확정하지 않았다. **부품, 기판, pre-reflow·취급·포장·보관 비용의 추가 적용, 배송, 세금은 제외**했다. 패널·공정·부품 승인 후 달라진다. 계산 입력과 소계는 [assembly-cost-model.json](manufacturing/assembly-cost-model.json)에 보관한다. **PCBWay 기판값과 JLC 실장비를 합쳐 동일 업체의 완성품 견적으로 만들지 않는다.**
 
-조립비 재계산의 카드 SHA-256은 `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04`, 벤치는 `c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`다. [재현 스크립트](../scripts/calculate_assembly_cost.py)는 기존 6개 비용 시나리오를 먼저 재현한 뒤 실제 CAD를 다시 센다. `--verify-model-only`로 요금 계산만 확인할 수 있고, KiCad Python에서 `--output docs/manufacturing/assembly-cost-model.json`을 주면 수량·원본 SHA를 갱신한다. 벤치의 커패시터 품번·높이 필드 변경은 실장 수와 납땜 접점 수를 바꾸지 않았고 계산 금액도 같다. 위 9월 이력은 당시 PCB의 수치다. 현행 A3에서 SMT 269부품, 1,164접점, 페이스트 개구 1,199개, 수작업 PTH 4접점, 임시 feeder 91종을 확인했다. 같은 공개 요금 모형의 공정 일부 소계는 5/10/20장 기준 **$273.61 / $320.00 / $364.78**다. [현행 계산](manufacturing/assembly-cost-model.json) · [조립 견적 BOM·CPL 및 조달 검토](manufacturing/a3-routed-procurement.md)
+조립비 재계산의 카드 SHA-256은 `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04`, 벤치는 `c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`다. [재현 스크립트](../scripts/calculate_assembly_cost.py)는 기존 6개 비용 시나리오를 먼저 재현한 뒤 실제 CAD를 다시 센다. `--verify-model-only`로 요금 계산만 확인할 수 있고, KiCad Python에서 `--output docs/manufacturing/assembly-cost-model.json`을 주면 수량·원본 SHA를 갱신한다. 벤치의 커패시터 품번·높이 필드 변경은 실장 수와 납땜 접점 수를 바꾸지 않았고 계산 금액도 같다. 위 9월 이력은 당시 PCB의 수치다. 현행 A3에서 SMT 269부품, 1,167접점, 페이스트 개구 1,205개, 수작업 PTH 4접점, 임시 feeder 91종을 확인했다. 같은 공개 요금 모형의 공정 일부 소계는 5/10/20장 기준 **$276.08 / $324.95 / $371.48**다. [현행 계산](manufacturing/assembly-cost-model.json) · [조립 견적 BOM·CPL 및 조달 검토](manufacturing/a3-routed-procurement.md)
 
 부품 가격은 실제 주문 수량 단계에 맞춘다. FPGA의DigiKey90개 가격을5개 단가로 쓰지 않으며, 아래 전체 부품비 범위에서는 Mouser의MOQ1 색인 가격을 조건부 계획값으로 사용했다. 품절·이전 색인과 대표 수동소자 예산을 분리해 계산하며, 조달 가능한 확정 견적이나 상한으로 표시하지 않는다. [현재 부품 가격·범위 근거](manufacturing/component-price-check.md)
 

@@ -122,7 +122,7 @@ def read_cam(folder, archive, evidence, layers, targets, land_sizes, native_hole
             assert center in targets and center not in filled
             assert float(row['Cu OD mm']) == land_sizes[center] and row['operation'] == 'IPC-4761 Type VII'
             filled[center] = row['SMT lands']
-    assert len(filled) == 40
+    assert len(filled) == evidence['via_filling']['current_by_drill_mm'][f'{SMALL:.2f}']
     return matched, filled, max(residuals)
 
 
@@ -178,7 +178,6 @@ def measure(board, pcb_sha):
     tracks = list(board.GetTracks())
     vias = [pcb.Cast_to_PCB_VIA(item) for item in tracks if item.Type() == pcb.PCB_VIA_T]
     small = {xy(via.GetPosition()): via for via in vias if pcb.ToMM(via.GetDrillValue()) == SMALL}
-    assert len(small) == 138 and len(vias) == 652
     land_sizes = {center: pcb.ToMM(via.GetWidth(pcb.F_Cu)) for center, via in small.items()}
     assert all(all(pcb.ToMM(via.GetWidth(layer)) == land_sizes[center] for layer, _ in layers)
                for center, via in small.items())

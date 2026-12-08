@@ -16,12 +16,12 @@
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
-      "step_sha256": "f8f9d6aea521598a4c0c8860ee4d8dda11a69326e984a6813dff5d03f5ed0254"
+      "step_sha256": "a8fb220e8399c15b66165cec1da50f4351b9fe66395651d30d0e5d3f98e982f1"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "pcb_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
-      "step_sha256": "17e145d6d35ab514bff9f8201ec1eb7d9024474c0ca380af6b188b07bd0423a8"
+      "pcb_sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
+      "step_sha256": "4c8082158eda0c4ff3ea26b57b99b368f506eb3cd1095567a6a03304b2bba818"
     }
   },
   "bench_footprint_locations": {
@@ -425,28 +425,12 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "783a95172e6f25169bb148698876beeb23539a529e3a5e54c43a98fa8ca93893",
-    "assembly-mini-oblique.png": "ae49447e671febe405f6fd0bb1bfe5a5bd437380481c141401b392a21208147c",
-    "assembly-mini-top.png": "962997950339f1f9e54453c724a30926a0d24403b421f23e97a3f485f5f6d20f",
+    "assembly-mini.step.zip": "0d2956a595637f40b96576256269d6cd99bc1eceeeaf801a0a3c76395833f89c",
+    "assembly-mini-oblique.png": "356a285e0bc1254a64ce9408be57fa66b018d2ccc2b19752fa4a30465d581d3e",
+    "assembly-mini-top.png": "f69e15f11767c879ad2d22a78272a9fc5b36ffaa9492ac3021986dc16fc152be",
     "assembly-cem.step.zip": "587e83100cefd56831be3512e636af9877200a7d30ba859a96877e0f303c8b75",
     "assembly-cem-oblique.png": "d6b8eef4f5f0d3b128f25d8bca1092f2527107652c9a3039a835c48229ee5d35",
     "assembly-cem-top.png": "3b7e3a9c5dd60123e152b6c8d65a8f21bffc0f0d2f6e429eb40e79e3e24585a2"
   },
-  "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling.",
-  "step_data_sha256_matched_by_current_reexport": {
-    "assembly-mini.step": "cc6794db0729885537bedd396ff7ffc81999878f310691e9e81620cd51c64c29",
-    "assembly-cem.step": "3f28b376306bee6ac6fa4412085750bcbd00bf8d45737f7c1f27596908cbaa2d"
-  },
-  "assembly_geometry_recheck": {
-    "mini": {
-      "existing_step_data_sha256": "932f37f5fddc7d8553f3b6e892efddb5d2f2d2c85df32d370eb95e010ae59c99",
-      "regenerated_step_data_sha256": "932f37f5fddc7d8553f3b6e892efddb5d2f2d2c85df32d370eb95e010ae59c99",
-      "existing_geometry_preserved": true
-    },
-    "cem": {
-      "existing_step_data_sha256": "4bc1b6e72a634c16aa9772adf6531252ef71a8424e8014de7a8e4fe9a5d4a3ad",
-      "regenerated_step_data_sha256": "4bc1b6e72a634c16aa9772adf6531252ef71a8424e8014de7a8e4fe9a5d4a3ad",
-      "existing_geometry_preserved": true
-    }
-  }
+  "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

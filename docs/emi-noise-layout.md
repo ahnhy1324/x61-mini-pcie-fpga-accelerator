@@ -1,6 +1,6 @@
 # A3 EMI·노이즈·환경 기하 검토
 
-현재 A3의 동박·기준면은 같은 PCB 해시로 [환경 검토 화면](../review/environment.html)과 [측정 원자료](emi-noise-layout.json)에 연결했다. 아래 상세 비교 기준은 일반 배선 이전의 이력이다.
+현행 A3의 U14 이설 후 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 다시 계산했다. 21곳은 동일하며 나머지 3곳의 HOST_TX 창에서는 중심선 기준면 공백이 추가되지 않았다. 변화가 가장 큰 창의 인접 구리 커버리지는 92.47%에서 95.63%로 늘었다. 전원·신호 인출을 바꾼 뒤 USB_FT3V3의 20개 랜드와 GND의 340개 랜드가 각각 연결되는 것을 확인했다. [환경 검토 화면](../review/environment.html) · [측정 원자료](emi-noise-layout.json) · [U14 변경 내역](data/a3-u14-top-review.json)
 
 In3 전원 배선 수정 뒤 `CORE_1V1` 포어를 다시 채웠다. PCIe·REFCLK·USB 2.0의 기준면 창 24곳과 U32 스위칭 배선 기하는 직전 판본과 일치한다. 전원 순시 여유와 X61 내부 온도는 시제품에서 측정한다. [배선·전원 모델 비교](data/a3-feed-corridor-review.json)
 

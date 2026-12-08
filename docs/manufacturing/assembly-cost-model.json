@@ -20,18 +20,18 @@
     {
       "board": "card",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
+      "sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
       "footprints_total": 308,
-      "pad_objects_total": 1339,
+      "pad_objects_total": 1346,
       "fitted_component_count": 269,
       "smd_components": 269,
       "smd_sides": 2,
-      "smt_joints": 1164,
-      "paste_apertures": 1199,
+      "smt_joints": 1167,
+      "paste_apertures": 1205,
       "th_components": 1,
       "manual_joints": 4,
       "feeder_groups_provisional": 91,
-      "leadless_components_assumed": 15,
+      "leadless_components_assumed": 16,
       "leadless_refs_assumed": [
         "D4",
         "U1",
@@ -43,6 +43,7 @@
         "U11",
         "U12",
         "U13",
+        "U14",
         "U15",
         "U16",
         "U20",
@@ -641,8 +642,8 @@
           ]
         },
         {
-          "identity": "93LC56BT-I_OT",
-          "fp": "SOT-23-6",
+          "identity": "93LC56BT-E_MNY",
+          "fp": "Microchip_MN_TDFN-8_2x3mm",
           "refs": [
             "U14"
           ]
@@ -4318,14 +4319,70 @@
         },
         {
           "ref": "U14",
-          "mpn": "93LC56BT-I_OT",
+          "mpn": "93LC56BT-E_MNY",
           "identity_source": "PCB_value_fallback",
           "mpn_verified_field": "",
-          "value": "93LC56BT-I_OT",
-          "fp": "SOT-23-6",
-          "shape_joints": 6,
-          "paste_apertures": 6,
-          "side": "B"
+          "value": "93LC56BT-E_MNY",
+          "fp": "Microchip_MN_TDFN-8_2x3mm",
+          "shape_joints": 9,
+          "paste_apertures": 12,
+          "side": "F",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "F",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "7"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "8"
+              ]
+            },
+            {
+              "side": "F",
+              "pin_numbers": [
+                "9"
+              ]
+            }
+          ]
         },
         {
           "ref": "U15",
@@ -4813,12 +4870,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 9.312,
+          "smt": 9.336,
           "manual": 0.328,
-          "xray": 36.75,
+          "xray": 39.2,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 273.61,
-          "partial_cost_krw": 369470
+          "partial_cost_usd": 276.08,
+          "partial_cost_krw": 372805
         },
         {
           "quantity": 10,
@@ -4828,12 +4885,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 18.624,
+          "smt": 18.672,
           "manual": 0.656,
-          "xray": 73.5,
+          "xray": 78.4,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 320.0,
-          "partial_cost_krw": 432113
+          "partial_cost_usd": 324.95,
+          "partial_cost_krw": 438797
         },
         {
           "quantity": 20,
@@ -4843,12 +4900,12 @@
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 37.248,
+          "smt": 37.344,
           "manual": 1.312,
-          "xray": 99.0,
+          "xray": 105.6,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 364.78,
-          "partial_cost_krw": 492582
+          "partial_cost_usd": 371.48,
+          "partial_cost_krw": 501629
         }
       ]
     },
@@ -5703,7 +5760,7 @@
       ]
     ]
   },
-  "recalculated_at_utc": "2026-12-06T16:27:28.719614+00:00",
+  "recalculated_at_utc": "2026-12-08T23:23:43.290763+00:00",
   "counter_version": 1,
   "counting_basis": {
     "SMT": "Physical copper lands served by actual saved F/B.Paste geometry. Overlapping same-number copper primitives merge; separate connector anchors do not. Multiple EP paste windows count as one joint.",

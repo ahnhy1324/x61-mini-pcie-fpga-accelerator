@@ -1,6 +1,6 @@
 # A3 X61 WWAN 장착 검토
 
-현행 A3의 하면 IC 4개는 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+현행 A3의 하면 IC U2·U31·U40은 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 ## 실장 높이와 수정 방향
 
@@ -8,18 +8,18 @@
 | --- | --- | ---: | ---: | --- |
 | U2·U31 | TPS2553DBVR | 1.550 mm | 1.450 mm | DRV 0.80 mm 후보의 핀·전압강하를 검토했다. U2는 X61 입력 복귀 여유 때문에 상면 이설 또는 입력 경로 재설계가 필요하다. U31은 USB 분기의 DRV 국부 배치를 검토한다. [TI 핀 배정과 전기 특성](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=4) |
 | U8 | TPS3808G18DRVR | 0.820 mm | 0.800 mm | WSON을 현행 PCB와 BOM에 반영했다. 데이터시트 기준 하면 한도까지 0.550 mm 여유다. [TI 핀 표와 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
-| U14 | 93LC56BT-I/OT | 1.550 mm | 1.450 mm | 동일 128×16 EEPROM의 `93LC56BT-I/MNY` TDFN-8을 시험했다. 최대 높이는 0.80 mm다. 아래 상면 배치에는 VCC·GND·EP 연결이 들어갔고 네 Microwire 신호의 배선이 남아 있다. [Microchip 핀표·패키지 도면](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf) |
+| U14 | 93LC56BT-E/MNY | 0.750 mm, 상면 | 0.800 mm | 128×16 Microwire TDFN-8. 상면 개별 높이 한도 2.40 mm까지 1.60 mm 여유. [Microchip MN 도면](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32) |
 | U40 | TPS22918DBVR | 1.550 mm | 1.450 mm | 현행 부품의 상면 이설을 우선 검토한다. STDFN 저상 후보를 검토했으며 아래에 USB 전원 투입·차단 순서의 차이를 기록했다. [TI 부품 정보](https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR) |
 
 C94와 C132·C133·C137·C138·C139의 KiCad 공용 0805 모델은 1.250 mm로 표시된다. 두 발주 품번의 몸체 두께는 0.85 ± 0.10 mm다. 최대 몸체 0.95 mm 기준으로 하면 한도까지 0.40 mm가 남는다. 패키지 도면 최대 높이와 STEP 공용 모델의 형상을 각각 기록했고, 최종 장착 판정에는 납땜 및 기판 공차와 굽힘을 적용한다. [Samsung 4.7 µF 품번](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [Samsung 22 µF 품번](https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do)
 
 U8의 핀은 `1 VIN_PROTECTED`, `2 IO_1V8`, `3 CT_U8_RESET`, `4 ALL_RAILS_OK`, `5 GND`, `6 PROGRAM_N`, `7 EP/GND`다. C152의 130 pF는 유지하고 U8의 남서쪽으로 옮겼다. CT는 B.Cu 0.125 mm의 수평·수직·45°로 1.930 mm를 연결하며 비아는 없다. In6 기준면이 중심선 전 구간을 덮는다. 인접 동박 비교 창의 커버리지는 94.53%에서 84.75%로 줄었으며 CT 기생 용량과 리셋 지연은 실물에서 측정한다. U8 EP의 페이스트 개구 두 곳은 구리 랜드의 약 62.0%를 덮는다. U8.7 두 곳과 C152.2 한 곳의 기존 관통 비아를 IPC-4761 Type VII 충전·평탄화·캡 목록에 추가했다. [배선 전후 확대](../review/a3-direct-monitor/a3-u8-wson-comparison.png) · [넷리스트·CAM 대조](data/a3-u8-wson-review.json) · [TI Table 5-1과 DRV0006A 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf)
 
-## U14 TDFN 상면 배치 시험
+## U14 TDFN 상면 배치
 
-Microchip의 고정 16비트 TDFN 핀에 `1 CS`, `2 CLK`, `3 DI`, `4 DO`, `5 GND`, `8 VCC`를 연결했다. 6·7은 개별 NC, EP(9)는 GND다. 시험 회로도에서 ERC 0건을 확인했고, XML 넷리스트에서 U14 외의 모든 기능 연결을 현행 A3와 대조했다. 시험 PCB는 위에서 본 좌표 `(116.50, 89.20) mm`에 180°로 배치했다. 기존 하면 위치에 TDFN을 놓으면 `CFG2`, `SPI_CS_N`, `/debug/DONE_BUF`, `USB_EEDATA` 비아와 간섭한다. [Microchip 핀 배정 및 MN 도면](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32) · [FT232H EEPROM 조건](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=49)
+U14를 상면 (116.50, 89.20) mm에 180°로 옮겼다. Sheet 12는 CS 1번, CLK 2번, DI 3번, DO 4번, GND 5번, VCC 8번, EP 9번을 표시한다. 6번과 7번에는 개별 NC 표시를 넣었고 EP는 별도 GND 배선으로 보인다. XML 넷리스트의 기능 연결 418개를 직전 판본과 비교했다. U14 핀 재배정만 바뀌었으며 ERC·DRC·미연결·회로도 대조는 모두 0건이다. [현행 회로도 12쪽](schematics/x61-accelerator-A3-current.pdf#page=12) · [핀·배선 검사](data/a3-u14-top-review.json)
 
-상면 후보에서 3.3 V 본선을 **0.30 mm 일정 폭**으로 패키지 남쪽에 다시 그렸고 GND는 EP를 거쳐 `(117.15, 89.00) mm`의 관통 비아로 FT232H 접지 랜드에 연결했다. 이 홀은 양면 실장 랜드와 겹쳐 via-in-pad 충전·평탄화·캡이 필요하다. U14의 VCC·GND·EP는 연결됐으며 패드·동박·홀의 DRC 오류와 회로도 대조 문제는 0건이다. 미연결 4건은 U14의 CS·CLK·DI·DO이며 실크 경고 4건도 남아 있다. 시험판은 배선 경로 검토 상태다. [현행 PCB와 패키지·전원 시험 확대](../review/a3-direct-monitor/a3-u14-top-placement-study.png)
+EEPROM 신호는 0.10 mm로 연결했다. 네 신호 중 CLK만 In3로 넘어가며 나머지는 각 기존 접속점까지 전면 경로를 사용한다. USB 3.3 V 본선은 패키지 남쪽 F.Cu에서 0.30 mm 폭으로 통과한다. D3를 좌측 0.12 mm, 아래쪽 0.32 mm 옮겨 LED와 DO가 교차하지 않게 했다. PG·DONE·D3·U14 실크와 핀 1 표시를 Gerber 확대에서 확인했다. (114.85, 88.475) mm의 Ø0.15 mm 비아 하나가 U14.5와 USB 브리지 U11.49 랜드에 걸친다. 양면 충전·평탄화·캡 대상으로 제조 자료에 포함했다. [Gerber 확대](../review/a3-direct-monitor/a3-u14-cam.png) · [FT232H EEPROM 사양](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=49)
 
 ## 입력 스위치의 저상 패키지 검토
 

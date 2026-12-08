@@ -1,7 +1,7 @@
 {
-  "board_sha256": "e0d78dff4faa8a90e9b9a9e9a9400ec016da66440a0c3f3c84073cffcda4ab21",
-  "assembly_step_sha256": "8cfcd2acb375c8e18934cbb5766b54d5e52de5cfb0e32d7fc851788bd54501bd",
-  "mounting_drill_sha256": "2d62fcb5984c848895d17e1574a5edb6db00d0241fbd7cfb6142b2f7c0ff153d",
+  "board_sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
+  "assembly_step_sha256": "86a104543a2501a36974c69bcd0d85c2f2505203d12764a531a830ddcc020457",
+  "mounting_drill_sha256": "27b2fec54f2f1b3468da93fd8527431001e59dae2c8a9fc28e5615c181598f43",
   "component_models": 269,
   "laminate_step_bounds_mm": [
     100.0,
@@ -65,13 +65,11 @@
   "X61_screw_torque_Nm": 0.157,
   "X61_host_cavity_measured": false,
   "height_over_limit_by_STEP": [
-    "U14",
     "U2",
     "U31",
     "U40"
   ],
   "height_over_limit_by_datasheet": [
-    "U14",
     "U2",
     "U31",
     "U40"
@@ -2650,18 +2648,18 @@
       "mpn_or_value": "APT1608LSECK/J3-PRV",
       "step_model": "LED_0603_1608Metric",
       "step_bounds_mm": [
-        120.2,
-        -87.6,
+        120.08,
+        -87.92,
         1.0338,
-        121.8,
-        -86.8,
+        121.68,
+        -87.12,
         2.1338
       ],
       "body_height_from_seating_mm": 1.1,
       "limit_mm": 2.4,
       "datasheet_max_height_mm": null,
       "datasheet": null,
-      "edge_backset_mm": 33.35
+      "edge_backset_mm": 33.03
     },
     {
       "ref": "D4",
@@ -4717,22 +4715,22 @@
     },
     {
       "ref": "U14",
-      "side": "bottom",
-      "mpn_or_value": "93LC56BT-I/OT",
-      "step_model": "SOT-23-6",
+      "side": "top",
+      "mpn_or_value": "93LC56BT-E/MNY",
+      "step_model": "DRAWING_MICROCHIP_MN_TDFN8",
       "step_bounds_mm": [
-        102.6,
-        -105.95,
-        -1.635,
-        105.4,
-        -103.05,
-        -0.085
+        115.0,
+        -90.2,
+        1.0338,
+        118.0,
+        -88.2,
+        1.7838
       ],
-      "body_height_from_seating_mm": 1.55,
-      "limit_mm": 1.35,
-      "datasheet_max_height_mm": 1.45,
-      "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/21794b.pdf#page=14",
-      "edge_backset_mm": 15.0
+      "body_height_from_seating_mm": 0.75,
+      "limit_mm": 2.4,
+      "datasheet_max_height_mm": 0.8,
+      "datasheet": "https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32",
+      "edge_backset_mm": 30.75
     },
     {
       "ref": "U15",
