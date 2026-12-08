@@ -1,6 +1,8 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-현행 가속카드 A3는 17장, 벤치 B1은 5장입니다. 통합 검토 화면의 **현행 A3 회로도**에서 시트별 이미지, 벡터 PDF와 같은 판본의 KiCad 원본을 엽니다. [검토 화면](../review/index.html#current-schematic) · [현행 A3 벡터 PDF](../review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf) · [B1 PDF](schematics/pcie-interface-bench-B1-review.pdf) · [시트별 원본 SHA-256](../review/data/schematics.json)
+현행 가속카드 A3는 17장, 벤치 B1은 5장입니다. 통합 검토 화면의 **현행 A3 회로도**에서 시트별 이미지, 벡터 PDF와 같은 판본의 KiCad 원본을 엽니다. [검토 화면](../review/index.html#current-schematic) · [현행 A3 벡터 PDF](schematics/x61-accelerator-A3-current.pdf) · [B1 PDF](schematics/pcie-interface-bench-B1-review.pdf) · [시트별 원본 SHA-256](../review/data/schematics.json)
+
+KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `docs/schematics/history`는 초기 A3 전체 17장과 당시 전원·미사용 핀 발췌 5장을 보관합니다. 현행 전원·FPGA·USB 회로를 검토할 때는 위 현행 PDF의 해당 시트 번호로 이동합니다. [현행 A3 KiCad 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro) · [이전 A3 전체본](schematics/history/x61-accelerator-A3-baseline.pdf)
 
 현행 A3의 회로도에서 418개 넷과 308개 부품 기록을 비교했습니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 검증 기록](data/a3-schematic-flow-review.json) · [B1 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)
 

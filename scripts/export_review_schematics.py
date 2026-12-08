@@ -80,10 +80,12 @@ def export(key):
     assert [p for p,_ in sheets]==list(range(1,len(sheets)+1))
     snapshots={f:sha(f) for _,f in sheets}
     pdf=ROOT/f'docs/schematics/{prefix}-{rev}-review.pdf'
+    if key=='card':
+        pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-baseline.pdf'
     if key=='card-a3':
-        # The routed review package owns the canonical plotted PDF.
-        pdf=ROOT/'review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf'
-        with ZipFile(pdf.with_name('A3-8L-ROUTED-REVIEW-ONLY.zip')) as package:
+        pdf=ROOT/f'docs/schematics/x61-accelerator-{rev}-current.pdf'
+        package_path=ROOT/'review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip'
+        with ZipFile(package_path) as package:
             for _,path in sheets:
                 assert hashlib.sha256(package.read('Hardware/Card/'+path.name)).hexdigest()==snapshots[path], path
             pdf.write_bytes(package.read('Evidence/sheets.pdf'))
@@ -114,7 +116,8 @@ def export(key):
         sheet.paste(picture,(x+(cell_w-picture.width)//2,y+45+(cell_h-52-picture.height)//2))
         draw.text((x+15,y+10),f"{key.upper()} {rev} / {page['page']:02d} / {Path(page['source']).stem}",font=font,fill='#122e40')
     contact=out/f'{key}-contact-sheet.png';sheet.save(contact)
-    return {'id':key,'title':title+' '+rev,'revision':rev,'pdf':'../'+pdf.relative_to(ROOT).as_posix(),
+    display_title=title+' '+rev+(' 이전 기준판' if key=='card' else '')
+    return {'id':key,'title':display_title,'revision':rev,'pdf':'../'+pdf.relative_to(ROOT).as_posix(),
             'pdf_sha256':sha(pdf),'schematic':'../'+file,'pages':pages,'contactSheet':contact.relative_to(ROOT/'review').as_posix()}
 
 if __name__=='__main__':

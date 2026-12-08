@@ -8,7 +8,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[A3 8층 KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)**를 KiCad 9에서 엽니다. [검토 패키지](review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH, 조립 STEP과 BOM·CPL이 있습니다. [P0–P2 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [원본과 해시](docs/data/a3-routed-review.json)
 
-**[PCBWay 제조 견적용 CAM](review/a3-routed-cam-rfq.zip)**에 8층 적층표, 골드핑거 베벨·키 홈 확대 도면, IPC-D-356, 충전·캡 도금 좌표 166개와 동일 판본의 Gerber/Drill을 담았습니다. [골드핑거 가공 도면](review/assets/manufacturing/a3-contact-bevel.svg) · [제조사 전달용 요구사항](docs/manufacturing/a3-routed-cam-rfq.md)
+**[PCBWay 제조 견적용 CAM](review/a3-routed-cam-rfq.zip)**에 8층 적층표, 골드핑거 베벨·키 홈 확대 도면, IPC-D-356, 충전·캡 도금 좌표 169개와 동일 판본의 Gerber/Drill을 담았습니다. [골드핑거 가공 도면](review/assets/manufacturing/a3-contact-bevel.svg) · [제조사 전달용 요구사항](docs/manufacturing/a3-routed-cam-rfq.md)
 
 **[현행 A3 조립 견적 ZIP](review/a3-routed-assembly-quote.zip)**에는 구매 BOM과 실장 좌표 269개 및 확인한 부품 공급 상태가 있습니다. [부품 조달과 실장비](docs/manufacturing/a3-routed-procurement.md)
 
@@ -29,7 +29,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)를 엽니다. A3 전체 회로도는 검토 ZIP의 `Evidence/sheets.pdf`에 있습니다. [A3 전원·미사용 핀 상세 6장](review/a3-direct-monitor/A3-8L-ROUTED-detail.pdf) · [B1 회로도 PDF](docs/schematics/pcie-interface-bench-B1-review.pdf)
+KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)를 엽니다. [현행 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-current.pdf)와 [B1 회로도 PDF](docs/schematics/pcie-interface-bench-B1-review.pdf)를 함께 볼 수 있습니다.
 
 | 자료 | 내용 |
 |---|---|
@@ -43,7 +43,7 @@ KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro
 | [Gerber·아트워크 검토](docs/artwork-review.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [카드 BOM](hardware/x61_accel/bom-a2.csv) · [벤치 BOM](hardware/pcie_interface_bench/bom.csv) | 현재 검토용 부품 목록; 카드 파일명의 `a2`는 기존 경로 유지 |
+| [A3 BOM·실장 좌표 ZIP](review/a3-routed-assembly-quote.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 현행 부품 목록과 A3 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | 검사 이력과 출처; 각 항목의 리비전·원본 hash 확인 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), A2/B0.1 PDF는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.

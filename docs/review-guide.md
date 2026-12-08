@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 아래 비교 도면에서는 A3 기준판의 층별 자료와 B1 벤치를 볼 수 있습니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [최신 A3 보드와 출력 해시](data/a3-routed-review.json)
+첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. 아래 비교 도면에서는 이전 A3 기준판의 층별 자료와 현행 B1 벤치를 볼 수 있습니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [최신 A3 보드와 출력 해시](data/a3-routed-review.json)
 
 [B1 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 29개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다.
 
@@ -22,7 +22,7 @@
 
 | PDF | 내용 |
 |---|---|
-| [카드 A3](../review/a3-direct-monitor/A3-8L-ROUTED-schematics.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
+| [카드 A3](schematics/x61-accelerator-A3-current.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
 | [벤치 B1](schematics/pcie-interface-bench-B1-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
 [회로도·파일 안내](schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 편집 정본을 대응합니다. 과거 A2/B0.1 PDF는 설계 이력이며 현재 22장 구조와 혼동하지 않습니다.
@@ -45,7 +45,8 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 
 | 위치 | 용도 |
 |---|---|
-| `hardware/x61_accel/`, `hardware/pcie_interface_bench/` | KiCad 편집 정본과 독립 연결·배선 자료 |
+| `hardware/x61_accel_a3/`, `hardware/pcie_interface_bench/` | 현행 A3 및 B1 KiCad 편집 원본 |
+| `hardware/x61_accel/`, `docs/schematics/history/` | 이전 A3 기준판과 당시 PDF |
 | `review/data/schematics.json` | 실제 PDF/페이지·제목·이미지·원본 hash |
 | `review/data/models.json` | reference별 모델 분류·경로·변환·DNP·원본 hash |
 | `review/data/fabrication.json` | CAD 통계·DRC·CAM 재읽기·export 옵션·출력 hash |
@@ -71,7 +72,7 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 & $ReviewPython scripts/build_review.py
 ```
 
-`validate.ps1`은 현재 8층 `x61_accel-manual-review.kicad_pcb`와 실제 17장 회로도를 검사합니다. KiCad의 회로도 대조를 위해 `build/validation-card-parity/`에서 같은 이름의 사본을 사용합니다. `build/a2-check.json`의 PCB SHA-256과 패드·품번 대조 수를 확인할 수 있습니다.
+`validate.ps1`은 현행 `hardware/x61_accel_a3/x61_accel.kicad_sch`와 같은 프로젝트의 8층 PCB를 검사합니다. ERC, PCB DRC·회로도 대조 및 XML 넷리스트는 `build/a3-validation/`에 출력합니다. 이전 A3 기준판 검사를 재현할 때는 `validate.ps1 -Baseline`을 사용합니다.
 
 CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 회로도 exporter가 실제 KiCad PDF와 Poppler 페이지 이미지, 페이지 목록·원본 hash를 함께 갱신하므로 수동으로 9장 범위를 복사하지 않습니다.
 

@@ -1,10 +1,18 @@
-param([string]$KiCadCli = 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe')
+param(
+    [string]$KiCadCli = 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe',
+    [switch]$Baseline
+)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
-$cadRoot = Join-Path $projectRoot 'hardware\x61_accel'
+$cadRoot = Join-Path $projectRoot 'hardware\x61_accel_a3'
 $buildRoot = Join-Path $projectRoot 'build'
+if ($Baseline) {
+    $cadRoot = Join-Path $projectRoot 'hardware\x61_accel'
+} else {
+    $buildRoot = Join-Path $buildRoot 'a3-validation'
+}
 $schematic = Join-Path $cadRoot 'x61_accel.kicad_sch'
-$board = Join-Path $cadRoot 'x61_accel-manual-review.kicad_pcb'
+$board = Join-Path $cadRoot 'x61_accel.kicad_pcb'
 $netlist = Join-Path $buildRoot 'x61_accel.xml'
 New-Item -ItemType Directory -Force -Path $buildRoot | Out-Null
 function Invoke-Cad([string[]]$CliArgs) {
@@ -12,6 +20,21 @@ function Invoke-Cad([string[]]$CliArgs) {
     if ($LASTEXITCODE -ne 0) { throw "KiCad command failed ($LASTEXITCODE): $CliArgs" }
 }
 Invoke-Cad @('version')
+if (-not $Baseline) {
+    Write-Output "Validating current A3 project at $cadRoot"
+    Invoke-Cad @('sch','erc','--severity-all','--exit-code-violations','--format','json','-o',(Join-Path $buildRoot 'erc.json'),$schematic)
+    Invoke-Cad @('sch','export','netlist','--format','kicadxml','-o',$netlist,$schematic)
+    Invoke-Cad @('pcb','drc','--severity-all','--all-track-errors','--schematic-parity','--exit-code-violations',
+        '--format','json','-o',(Join-Path $buildRoot 'drc.json'),$board)
+    $cadPython = Join-Path (Split-Path -Parent $KiCadCli) 'python.exe'
+    & $cadPython (Join-Path $PSScriptRoot 'check_card_geometry.py') --board $board
+    if ($LASTEXITCODE -ne 0) { throw 'Current A3 geometry check failed.' }
+    Write-Output 'Current A3 ERC, DRC, schematic parity and board geometry checks passed.'
+    return
+}
+
+Write-Output "Validating historical A3 baseline at $cadRoot"
+$board = Join-Path $cadRoot 'x61_accel-manual-review.kicad_pcb'
 Invoke-Cad @('sch','export','svg','-o',(Join-Path $buildRoot 'schematic'),$schematic)
 Invoke-Cad @('sch','export','netlist','-o',(Join-Path $buildRoot 'x61_accel.net'),$schematic)
 Invoke-Cad @('sch','export','netlist','--format','kicadxml','-o',$netlist,$schematic)

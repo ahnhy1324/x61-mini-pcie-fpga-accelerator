@@ -32,19 +32,22 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
+    sheet_index=read(REVIEW/'data/schematics.json')
+    sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
+    card_history=next(project for project in sheet_index['projects'] if project['id']=='card')
     with zipfile.ZipFile(current / 'A3-8L-ROUTED-REVIEW-ONLY.zip') as archive:
         evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
         angles = json.loads(archive.read('Evidence/track-angle-inventory.json'))
         assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
         assert angles['board_sha256'] == evidence['board_sha256']
-        (current / 'A3-8L-ROUTED-schematics.pdf').write_bytes(archive.read('Evidence/sheets.pdf'))
-    sheet_index=read(REVIEW/'data/schematics.json')
-    sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
-    assert sha(REVIEW/sheets['pdf'])==sheets['pdf_sha256']==evidence['schematics_review_pdf_sha256']['full']
+        pdf_hash=hashlib.sha256(archive.read('Evidence/sheets.pdf')).hexdigest()
+    assert sha(REVIEW/sheets['pdf'])==sheets['pdf_sha256']==pdf_hash==evidence['schematics_review_pdf_sha256']['full']
     for page in sheets['pages']:
         assert sha(REVIEW/page['source'])==page['source_sha256'],f"stale A3 schematic page {page['page']}"
         assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
     data={**data,'currentA3Schematics':sheets}
+    baseline=next(project for project in data['projects'] if project['id']=='card')
+    assert baseline['pdf']==card_history['pdf'] and baseline['title']==card_history['title']
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     template = template.replace('__A3_OFF_ANGLE_COUNT__', str(angles['off_angle_count']))
     template = template.replace('__A3_SHARP_JOIN_COUNT__', str(angles['sharp_joins']['count']))
@@ -58,7 +61,8 @@ def write_index(data):
     template = template.replace('__A3_X61_FIT_STATUS__', fit_status)
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
-        assert (REVIEW / path.split('#', 1)[0]).is_file(), path
+        filename, _, anchor = path.partition('#')
+        assert (REVIEW / filename).is_file() if filename else f'id="{anchor}"' in template, path
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
     (REVIEW / 'index.html').write_text(template.replace('__REVIEW_DATA__', blob), encoding='utf-8', newline='\n')
 
@@ -104,7 +108,7 @@ for key,fb in fabrication['boards'].items():
             assert sha(REVIEW/page['source'])==page['source_sha256'],f"{key}: stale schematic page {page['page']}"
             assert sha(REVIEW/page['path'])==page['preview_sha256'],f"{key}: schematic PNG changed"
     dimensions=stats['outline_nominal_bbox_mm'][2:]
-    card=key=='card';short=('가속카드 ' if card else '벤치 ')+s['revision']
+    card=key=='card';short=(s['revision']+' 이전 기준판') if card else '벤치 '+s['revision']
     saved_stack=read_stack(ROOT/fb['source'],card=card,expected_layers=stats['copper_layers'])
     saved_stack['source']=fb['source']
     title=s['title']
@@ -154,7 +158,7 @@ for key,fb in fabrication['boards'].items():
         p['reportLinks'] += [{'label':'USB-C 회로·조립','path':'../docs/usb-c-hardware-design.md'},{'label':'정밀 전원 감시','path':'../docs/card-power-design.md'},{'label':'전원 커패시터 품번·유효 용량','path':'../docs/card-capacitor-selection.md'},{'label':'새 IC 모델 제공처','path':'../docs/card-model-sources.md'}]
         p['reportLinks'] += [
             {'label':'A3 P0–P2 수정·검증','path':'../docs/a3-review-findings.md'},
-            {'label':'전원·미사용 핀 5장 확대 PDF','path':'../docs/schematics/x61-accelerator-A3-power-and-io-detail.pdf'},
+            {'label':'이전 기준판 전원·미사용 핀 5장 발췌 PDF','path':'../docs/schematics/history/x61-accelerator-A3-baseline-power-and-io.pdf'},
             {'label':'SERDES 부하 과도응답','path':'../docs/card-pdn-transient.md'},
             {'label':'SERDES 필터 후보·부하 해제 파형','path':'../docs/card-serdes-filter-qualification.md'},
         ]

@@ -1,8 +1,8 @@
 # 3D 모델 및 기구 검토 — A3 / B1
 
-검토일 2026-09-05. 현재 설계는 카드 A3와 벤치 B1입니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 binding의 실제 패드 대응과 방향을 검사했습니다. [현재 추가 모델 상태](card-model-sources.md).
+현행 카드 A3와 벤치 B1의 조립을 검토합니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 모델의 실제 패드 대응과 방향을 검사했습니다. [추가 모델 상태](card-model-sources.md)
 
-배선이 완료된 A3와 B1의 형상 검토 자료입니다. 실제 산출물은 각각의 원본 PCB SHA에 대응하며 최신 [models.json](../review/data/models.json)과 비교해야 합니다. PCB 모델 검토와 실제 조립 공차·제조 승인 판정은 구분합니다.
+현행 A3의 패키지·장착면·높이는 아래 STEP 측정표에서 확인합니다. `review/data/models.json`의 카드 항목은 이전 A3 기준판의 3D 비교 화면에서 사용합니다.
 
 ## 현행 A3 X61 장착 공간
 
@@ -12,7 +12,7 @@
 
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
-| X61 가속카드 A3 | [앞면](../review/assets/3d/card-top.png), [뒷면](../review/assets/3d/card-bottom.png), [사시도](../review/assets/3d/card-oblique.png) | [card-assembly.step](../review/3d/card-assembly.step) |
+| X61 가속카드 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [현행 A3 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
 | 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
 이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 모든 reference의 모델 경로, 파일 SHA256, 표시 상태, 회전, offset, scale, 장착면, DNP, source 좌표의 형상 정점 범위와 분류는 [models.json](../review/data/models.json)에 있다.

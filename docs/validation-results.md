@@ -1,14 +1,18 @@
 # 검증 결과
 
-## 통합 시각·CAM·3D 검토
+## 현행 A3와 B1
+
+KiCad 9.0.7에서 A3 17장과 B1 5장의 ERC, DRC, 회로도–PCB 대조 및 미연결을 다시 검사했습니다. 두 프로젝트 모두 각 항목 0건입니다. A3 현행 Sheet 2와 조립 BOM은 U8을 `TPS3808G18DRVR`로 지정하며, 조립 STEP에서 하면 WSON 몸체 높이는 0.82 mm입니다. B1은 실제 JC1 164개 핀의 넷을 검토 ZIP과 대조했습니다. X61 장착 공간, PCB 제조 공정, 벤치 채널과 전력은 실물 검증이 남아 있습니다. [현행 A3 원본·검사](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 B1 원본·검사](../review/b1-cam-assembly-rfq.zip) · [검증 재실행](review-guide.md#재생성)
+
+## 2026-09-05 A2·B0.1 통합 시각·CAM·3D 검토 이력
 
 2026-09-05. [통합 검토 화면](../review/index.html)은 실제 CAD에서 출력한 회로도 14장, 3D 렌더 6개·STEP 2개, Gerber·Excellon 재읽기 결과를 모았습니다. [사용법과 재생성 절차](review-guide.md), [3D 근거](3d-review.md), [아트워크 근거](artwork-review.md)에 검사 범위를 구분했습니다.
 
-| 현재 감사 항목 | 가속카드 A2 | 벤치 B0.1 |
+| 당시 감사 항목 | 가속카드 A2 | 벤치 B0.1 |
 |---|---:|---:|
 | 회로도 페이지 | 9 | 5 |
 | 부품 / 번호 있는 패드 | 153 / 772 | 53 / 327 |
-| 현재 ERC 오류·경고 / DRC 위반 / parity | 0 / 0 / 0 | 0 / 0 / 0 |
+| ERC 오류·경고 / DRC 위반 / parity | 0 / 0 / 0 | 0 / 0 / 0 |
 | 미배선 연결 | **456** | **124** |
 | track / via | 9 / 3 | 0 / 0 |
 | PCIe·REFCLK track | **0** | **0** |
@@ -30,9 +34,9 @@ CAM 파일은 **REVIEW_ONLY / NOT_FOR_FABRICATION**입니다. 최신 정본 여�
 
 2026-09-05, KiCad 9.0.7. 회로도 5장 / 53부품 / 327패드 대조 통과, ERC 오류·경고 0, 배치 DRC 위반 0, parity 0. **track 0 / 미배선 124건**. 두 슬롯의 독립 host TX/RX·clock, FFC 5V에서만 공급되는 DET_WAKE 3.6kΩ/6.8kΩ 분압기, DUT 전원 분리, presence, 고속 TP 분기 부재를 검사했습니다. B0 전체 핀 그룹과 비교해 DET_WAKE의 명시적 변경 외 연결이 유지되는지도 확인했습니다. Linux 호스트 실제 동작·드라이버·PCIe 링크·전력은 실물 시험 전입니다.
 
-## A2 — 현재 PCB 하드웨어
+## A2 PCB 하드웨어 이력
 
-2026-09-05, KiCad 9.0.7. `scripts/validate.ps1` 실행 결과입니다.
+2026-09-05, KiCad 9.0.7. 당시 A2 검증 스크립트의 실행 결과입니다.
 
 | 검사 | 결과 |
 |---|---|
