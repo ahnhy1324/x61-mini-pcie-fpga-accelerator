@@ -48,7 +48,7 @@
   },
   "pcb": {
     "layers": 8,
-    "tracks": 5507,
+    "tracks": 5526,
     "vias": 650,
     "moved_existing_via_mm": [
       [
@@ -80,6 +80,22 @@
         996.7644588,
         996.2576476
       ]
+    },
+    "local_escape_cleanup": {
+      "before": 451,
+      "after": 432,
+      "same_via_register": true,
+      "inner_zone_layers_geometrically_unchanged": 6,
+      "CAM_changed_copper_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "IPC_D_356_records_unchanged": true,
+      "high_speed_reference_windows_unchanged": 24,
+      "route_changes": 19,
+      "minimum_foreign_copper_mm": 0.145686,
+      "minimum_foreign_drill_mm": 0.260122,
+      "min_clearance_local_check_only": true
     },
     "actual_drill_and_slot_count": 656,
     "Type_VII_count": 168
@@ -521,7 +537,7 @@
       "modified": 144,
       "violations": {
         "annular_width": 96,
-        "hole_clearance": 208
+        "hole_clearance": 207
       },
       "opens": 0,
       "parity": 0,
@@ -557,7 +573,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 207
       },
       "opens": 0,
       "parity": 0,
@@ -580,7 +596,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 207
+        "hole_clearance": 209
       },
       "opens": 0,
       "parity": 0,
@@ -603,7 +619,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 213
+        "hole_clearance": 208
       },
       "opens": 0,
       "parity": 0,

@@ -31,7 +31,7 @@
   },
   "board": {
     "layers": 8,
-    "tracks": 5507,
+    "tracks": 5526,
     "vias": 650,
     "moved_existing_via_mm": [
       [
@@ -63,6 +63,22 @@
         996.7644588,
         996.2576476
       ]
+    },
+    "local_escape_cleanup": {
+      "before": 451,
+      "after": 432,
+      "same_via_register": true,
+      "inner_zone_layers_geometrically_unchanged": 6,
+      "CAM_changed_copper_layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "IPC_D_356_records_unchanged": true,
+      "high_speed_reference_windows_unchanged": 24,
+      "route_changes": 19,
+      "minimum_foreign_copper_mm": 0.145686,
+      "minimum_foreign_drill_mm": 0.260122,
+      "min_clearance_local_check_only": true
     }
   },
   "fabrication": {
