@@ -40,9 +40,7 @@ U40은 기존 PCB의 하면 (123.700, 78.100) mm에 TPS22919DCKR로 실장한다
 
 U2 DBV 온저항 상한 135 mΩ 조건에서 계산한 X61 3접점 입력 복귀 여유는 +5.480 mV다. 같은 PCB에서 WSON 온저항 140 mΩ를 적용하면 +3.131 mV, 150 mΩ를 적용하면 −1.578 mV다. 기존 도면과 저항을 유지할 수 있는 상면 이설을 우선 검토한다. [TI Table 6-4·6-5](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) · [입력 조건 및 계산](data/a3-routed-input.json)
 
-U2의 저상 후보 `TPS259470ARPWR`는 높이 최대 1.00 mm, 최대 온저항 45 mΩ, 상시 역류 차단, 조정식 전류 제한 및 open-drain FAULT를 제공한다. 현행 동박에서 소자 온저항만 대입한 X61 3접점 복귀 여유는 +47.076 mV이고 B1 5접점 조건에서는 +50.713 mV다. R_ILM 3.92 kΩ의 계산상 공칭 한도는 0.850 A다. 부품 데이터시트의 한계값은 인접한 0.50 A와 1.007 A 시험점에 제시되므로 0.850 A에서 기존 부품과 같은 한계 범위라고 가정할 수 없다. DVDT, 시동 중 foldback, 전원 감소 시 차단, 역전압 FAULT와 100 ms 안의 PCIe 기동을 다시 검증해야 한다. RPW의 5·6번 전류 랜드를 수용하도록 시험 PCB에서 전원·FAULT와 인접 저속 배선을 다시 그렸다. 8층에서 ERC·DRC·미연결·회로도 대조는 0건이고 추가 배선은 수평·수직·45°다. 변경된 동박 저항까지 반영한 전원 재기동 여유는 X61 3접점 **+44.105 mV**, B1 5접점 **+47.749 mV**다. PCIe·REFCLK·USB 기준면 검토 창 24개에서 중심선 아래 공백과 창 면적의 공백은 늘지 않았다. [TI 전기 특성·RPW 도면](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [DigiKey 품번](https://www.digikey.com/en/products/detail/texas-instruments/TPS259470ARPWR/14123984)
-
-시험판의 C167은 680 pF이며 TI의 전형 슬루율 식에서 약 2.94 V/ms다. 76.52 µF 명목 부하에 약 0.225 A, C167 −5%와 출력 커패시터 +20%가 겹치면 약 0.284 A의 커패시터 충전 전류가 계산된다. 이 수치에는 foldback 동작과 기동 중 벅·호스트의 응답이 포함되지 않는다. 기존 1 µF C19의 배선은 U2 입력 패드에서 약 3.53 mm이며, RPW의 IN–GND 바로 옆에서 연결하는 바이패스 배치를 검토 중이다. 낮은 높이의 U2 후보는 현행 제조 ZIP에 반영하기 전 이 배치와 기동 조건을 확인한다. [TI §7.3.4·§8.4.1](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [C167 용량·공차](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/static-model/component-list-s-mlcc-2608.ashx?cvid=20261106010000000000&la=en-us#page=168)
+저상형 U2 시험판은 C168 입력 바이패스를 연결했고 8층 KiCad ERC·DRC·미연결·회로도 대조가 모두 0건이다. 시험판의 1.00 mm U2는 Mini Card 하면 한도까지 0.35 mm가 남으며, 동박을 포함한 X61 3접점 복귀 여유는 +44.37 mV다. 첫 PCIe 기동 시간과 실제 X61 장착은 검증이 남아 있다. [저상형 시험판의 회로도·거버·부품·조립 STEP 및 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/a3-u2-low-profile.md)
 
 ## 삽입부·체결부·USB-C
 
