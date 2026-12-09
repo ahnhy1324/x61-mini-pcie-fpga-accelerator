@@ -1,17 +1,17 @@
 {
-  "source_PCB_sha256": "0d6bf1e17762c0fbb465da20d55a0be1b9f7921abe8665eb10e828d6c3480a5d",
+  "source_PCB_sha256": "567266a05909e69540c05088e492d9c672b71ae00abb626bd3d7536481dbc089",
   "csv_sha256": "1be6eeb0a9f71178341c435c3b42dc0270c8884a9aa3d6601bce76ad1247bff1",
   "source_CAM_sha256": {
-    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "feb3d25bd48b48c4653dba6be3e2eea0c7a4734aa451902e907d73d95d80ac27",
-    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "2d71307c77e355746ca1e219a375380ba333890c83e75cd4d58c5b6f4f14a677",
-    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "208392ac3f22832504e2d7339bccde4dc973003c629fe50b538e142ca7669f6c",
-    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "1a9b31aac4c1c4872f977672d49107aed4f6464cf4119003ad2ce3430d7fb796",
-    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "6f3b60c0cfcd74681308eaa21c7cb6471620bcc3c05c270d2efbba3d27524c0d",
-    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "ace1610f29599c07ef102d4364fc35231ce74b53cb97555a1dc361712a316603",
-    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "022e2b01cb77c0c6de5b4037b2bd2cfbf048dc9b577ee1543de0f11ff61cd721",
-    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "a642cc49d711a3a1b140d97969c723678c131370c51b12d92f8239a2e10119e4",
-    "REVIEW_ONLY_x61_accel-NPTH.drl": "849747049f631e7833ce5d0879e5ab10edf4214453326dafee1525150cdb748b",
-    "REVIEW_ONLY_x61_accel-PTH.drl": "b713bf3d7a560cc7ead7d30559ffd77d668c206da66d74b84b9c8aed132100b5"
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "bc791af70f2bc9f6d59d6ebffb78e1fe8d8ae6d8d0cdd575132cfa902f80a57e",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "627717d48382241cd9e772855acc18d41ca8c2df2ab1665548455c6b448c2c2c",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "09c2af7d3d4fdfec6ae84cbafe7b4eb4fe583ff46ed7d58f7b40e1f14430d848",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "687cce524f214fe57872ae5f83793db909b4f92391f3be630616a991c7c178a0",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "263dee9001a3c022d0d58a8b927115c9ea21c3f182a891c50097705f8ca83f66",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "3915ec915f851de1ce0fdfd6fd341dba67807ceb43310b748979bf91f88d48fd",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "ca991cb553ce2bd77fd270477126b00ae0d72996d8a50371c8c184a383ad0fd5",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "8abd093527e6d946fff3d7f0fe942df88394435ee23f904ba44f1458c122900a",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "4667230b06c043daa0f10452e0534dd77d688953daa601aaa5c9825ab55136e4",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "27c116f54fdd940d4bc34f13fd66b9bda09e5aa8fdb12dcd9a045cc171c96304"
   },
   "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
   "small_via_count": 144,
@@ -22,7 +22,7 @@
   "illustrative_radial_loss_mm": 0.02,
   "source_capability": "https://www.pcbway.com/advanced-pcb-capabilities.html",
   "source_detailed_via_spacing": "https://www.pcbway.com/capabilities.html",
-  "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 11 mil screen applies only to pairs of vias and compares tool-edge gaps with PCBWay\u2019s separately published via spacing figure. The small-via land classes and fill register report the front flash. The board copper scenarios use the smallest land on each side of the outer/inner split. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. The finished-outer-bore sensitivity uses CAD hole diameters on the external layers and compensated tools internally. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
+  "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 11 mil screen applies only to pairs of vias and compares tool-edge gaps with PCBWay’s separately published via spacing figure. The small-via land classes and fill register report the front flash. The board copper scenarios use the smallest land on each side of the outer/inner split. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. The finished-outer-bore sensitivity uses CAD hole diameters on the external layers and compensated tools internally. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
   "scenarios": [
     {
       "tool_diameter_mm": 0.15,
@@ -607,8 +607,8 @@
         },
         {
           "minimum_gap_mm": 0.2286,
-          "count": 475,
-          "type_vii_count": 103
+          "count": 474,
+          "type_vii_count": 102
         }
       ],
       "via_annular_ring": [
@@ -639,5 +639,5 @@
       }
     }
   ],
-  "diagram_sha256": "70e2342e20506192e80ca8b34d6d7440ab81bb888c68f43c612b17a637890ee6"
+  "diagram_sha256": "0732009cab914d45cd9104f4acedf17b91c44682a882c86815ff89c2f142b62a"
 }

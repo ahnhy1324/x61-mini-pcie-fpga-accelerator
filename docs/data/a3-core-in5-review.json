@@ -1,0 +1,223 @@
+{
+  "layout": {
+    "removed_tracks": 40,
+    "old_width_mm": [
+      0.6,
+      2.0
+    ],
+    "zone": "CORE_1V1 In5.Cu shaped feed U3 to FB3",
+    "outline_vertices_mm": [
+      [
+        118.33,
+        81.8
+      ],
+      [
+        118.33,
+        82.15
+      ],
+      [
+        117.92,
+        82.56
+      ],
+      [
+        117.57,
+        82.56
+      ],
+      [
+        116.71,
+        83.42
+      ],
+      [
+        116.71,
+        85.49
+      ],
+      [
+        116.57,
+        85.63
+      ],
+      [
+        116.57,
+        88.14
+      ],
+      [
+        117.09,
+        88.66
+      ],
+      [
+        117.09,
+        89.54
+      ],
+      [
+        115.63,
+        91.0
+      ],
+      [
+        115.63,
+        91.72
+      ],
+      [
+        115.84,
+        91.93
+      ],
+      [
+        116.53,
+        91.93
+      ],
+      [
+        119.3,
+        89.16
+      ],
+      [
+        119.3,
+        88.6
+      ],
+      [
+        118.66,
+        87.96
+      ],
+      [
+        118.66,
+        84.29
+      ],
+      [
+        119.72,
+        83.23
+      ],
+      [
+        119.72,
+        81.94
+      ],
+      [
+        119.58,
+        81.8
+      ]
+    ],
+    "new_track_segments": 0,
+    "filled_connected_regions": 1,
+    "zone_area_mm2": 18.57472731115651,
+    "zone_settings_clearance_mm": 0.15,
+    "zone_settings_minimum_thickness_mm": 0.2,
+    "min_copper_gap_mm": 0.1504986768443415,
+    "min_copper_gap_net": "USB_SLEEP_N",
+    "min_foreign_drill_gap_mm": 0.26849994324554666,
+    "min_foreign_drill_net": "SERDES_1V1",
+    "via_lands_joined": [
+      {
+        "xy_mm": [
+          118.952533,
+          82.598096
+        ],
+        "via_copper_overlap_mm2": 0.11379276841504027,
+        "center_to_pour_edge_mm": 0.2719670000000036
+      },
+      {
+        "xy_mm": [
+          116.298396,
+          91.693853
+        ],
+        "via_copper_overlap_mm2": 0.09423831752798416,
+        "center_to_pour_edge_mm": 0.23614700000000252
+      },
+      {
+        "xy_mm": [
+          118.715779,
+          82.108655
+        ],
+        "via_copper_overlap_mm2": 0.08926904598333124,
+        "center_to_pour_edge_mm": 0.1831549999999993
+      }
+    ],
+    "sampled_horizontal_copper_width_mm": {
+      "83.8": 2.439998,
+      "84.25": 1.989999,
+      "85": 1.094937,
+      "86": 2.09,
+      "87": 2.09,
+      "88.65": 1.93645,
+      "88.95": 2.204159,
+      "89.55": 1.83,
+      "90.25": 1.83,
+      "91.0": 1.816676
+    }
+  },
+  "verification": {
+    "cam_geometry_changed": [
+      {
+        "file": "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+        "removed_primitives": 42,
+        "added_primitives": 3
+      }
+    ],
+    "gerbers_reimported": 15,
+    "excellon_files_reimported": 2,
+    "matched_drills_and_slots": 656,
+    "kicad_erc": 0,
+    "kicad_drc": {
+      "drc_violations": 0,
+      "drc_errors": 0,
+      "drc_warnings": 0,
+      "unconnected_items": 0,
+      "unconnected_drc_items_reported": 0,
+      "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
+      "schematic_parity": 0,
+      "schematic_parity_performed": true
+    },
+    "pcb_ipcd356_records": 1950,
+    "schematic_netlist_nets": 425,
+    "schematic_netlist_components": 313,
+    "reference_windows": 60,
+    "coplanar_ground_windows": 1,
+    "equal_environment_fields": [
+      "saved_ground_planes",
+      "sensitive_reference_plane_windows",
+      "sensitive_coplanar_ground_windows",
+      "switch_to_sensitive_clearance"
+    ],
+    "step_geometry_entities_matches": 136006,
+    "bom_and_cpl_fresh_exports_match": true,
+    "rfq_bom_and_cpl_rows": 273,
+    "angle_screen": {
+      "coordinate_tolerance_mm": 0.002,
+      "off_angle_by_layer": {
+        "B.Cu": 191,
+        "F.Cu": 110,
+        "In2.Cu": 31,
+        "In3.Cu": 29,
+        "In4.Cu": 27,
+        "In5.Cu": 41
+      },
+      "off_angle_count": 429,
+      "previous_off_angle_count": 432,
+      "sharp_two_track_joins": 0
+    },
+    "fpga_balls": 381,
+    "same_type_vii_land_radii_by_layer": 1344
+  },
+  "core_resistance_mOhm": {
+    "FB3.1": [
+      9.915290242661246,
+      9.138390544765283
+    ],
+    "FB4.1": [
+      37.42691978802091,
+      36.65001945334937
+    ],
+    "FB5.1": [
+      31.747399648014373,
+      30.97049931335277
+    ],
+    "U1.N9": [
+      21.31718022228928,
+      20.54028014856115
+    ]
+  },
+  "serdes_resistance_FB3_2_to_U1_U6_mOhm": [
+    15.389501710919836,
+    15.386512910178588
+  ],
+  "pdn_fitted_t10_margin_mV": {
+    "5": 16.081585,
+    "35": 1.096688,
+    "45": -3.442243
+  }
+}

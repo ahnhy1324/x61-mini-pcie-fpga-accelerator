@@ -1,5 +1,7 @@
 # A3 EMI·노이즈·환경 기하 검토
 
+In5.Cu의 CORE 1.1 V 인입을 구리 포어로 다시 그린 뒤 기준면 창 60곳과 동일층 GND 검사 창 한 곳을 대조했다. In1.Cu·In6.Cu의 저장된 접지 동박, 검사 창 수치와 스위칭 노드–민감 배선 최단 거리가 직전 판과 일치했다. [In5.Cu 전후 확대 및 검사](a3-track-angle-review.md#in5cu-core-11-v-인입-정리)
+
 현행 저상형 A3는 R1·C4 근처의 REFCLK 차동 트랙 간격을 0.156 mm에서 0.200 mm로 넓혔다. In1.Cu와 In6.Cu의 저장된 동박, 16개 고속 신호 비아와 접지 귀환, 24개 기준면 검사창을 다시 대조했다. [수정 위치·검증 수치](a3-pcie-signal-review.md) · [현행 환경 시각화](../review/environment.html)
 
 현행 저상형 A3에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 대조했다. U44와 C169을 추가한 뒤 창 안의 동박 공백과 중심선 검사는 직전 시험판과 일치했다. 아래 U40과 U32 변경 수치는 TPS2553 기준판의 작업 기록이다. [현행 배선과 열 보호](data/a3-tmp303c-tps3898.json) · [U40 수정 당시 검사](data/a3-u40-sc70-review.json)

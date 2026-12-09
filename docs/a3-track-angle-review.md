@@ -1,5 +1,13 @@
 # A3 배선 각도 검토
 
+## In5.Cu CORE 1.1 V 인입 정리
+
+U3 출력에서 FB3 방향으로 이어지는 In5.Cu의 0.60–2.00 mm 겹침 트랙 40개를 걷어냈다. 여유 공간을 따라 수평·수직·45° 외곽의 구리 포어를 직접 그렸다. 채움 면적은 18.575 mm²이며 기존 비아 세 곳과 연결된다. 수정 동박에서 다른 넷과 드릴까지 최단 이격은 0.1505 / 0.2685 mm다. 전체 PCB의 비정형 선분은 432 → 429개이며 두 트랙이 만나는 비분기점의 45.1° 초과 굽힘은 0곳이다. [수정 전후 같은 좌표 확대](../review/a3-direct-monitor/a3-core-in5-comparison.png) · [좌표·이격·각도 기록](data/a3-core-in5-review.json)
+
+85°C 동박 모델에서 C12.1–U1.N9 사이 저항은 21.317 → 20.540 mΩ다. C12.1–FB3.1은 9.915 → 9.138 mΩ다. 저장된 In5의 인접 SERDES 포어도 채움 경계가 소폭 달라져 별도로 다시 계산했다. [전압 여유와 부하 스텝](a3-current-pdn.md)
+
+ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. 독립 파서에서 Gerber 15개와 PTH·NPTH를 읽었으며 형상 변경은 In5.Cu에 국한됐다. 홀·슬롯 656개와 IPC-D-356 레코드 1,950개, PCIe·REFCLK·USB 등을 포함한 기준면 검사 창 60곳을 대조했다. [현행 KiCad·CAM·실장 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)
+
 ## 현행 저상형 A3의 상·하면 인출 정리
 
 JTAG TMS·TDO, INIT, 구성 스트랩, USB OUT2 및 접지 인출 등 19곳을 같은 폭의 수평·수직·45° 배선으로 수정했다. 상면 6곳, 하면 13곳이다. 패드·비아 접점은 같은 좌표에서 연결되며, 비정형 선분은 **451 → 432개**다. 두 트랙이 만나는 비분기점의 45.1° 초과 굽힘은 0곳이다. 수정부의 다른 넷까지 최단 동박 간격은 **0.1457 mm**, 드릴까지는 **0.2601 mm**다. [수정 전후 확대](../review/a3-direct-monitor/a3-tps3898-escape-comparison.svg) · [좌표·이격·각도 검사 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)
