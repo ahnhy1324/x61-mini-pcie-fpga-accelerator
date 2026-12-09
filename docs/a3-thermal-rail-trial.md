@@ -2,7 +2,7 @@
 
 현행 A3에서 U42 TMP303C는 보호 입력에 직결된다. 센서의 권장 전원 상한 3.600 V와 Mini Card 3.3 V 입력 상한 3.597 V의 차이는 3 mV다. 이 차이는 커넥터 기준이며, 기동·부하 해제 과도와 계측 불확도를 포함한 센서 전원 여유는 아직 실측하지 않았다. [현행 전원 검토](a3-power-monitor-review.md) · [Mini Card Table 3-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=52) · [TMP303 §7.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=4)
 
-최신 U46 검토판은 기존 8층 기판에서 분압 저항 세 개를 조정해 LP5912의 출력 정확도 보증에 필요한 최소 부하를 확보한다. [1 mA 부하를 확보한 U46 검토판](#u46-검토판의-레귤레이터-최소-부하)
+U46 검토판은 기존 8층 기판에서 분압 저항 세 개를 조정해 LP5912의 출력 정확도 보증에 필요한 최소 부하를 확보한다. 60 Ω 비드 세 개를 조립하는 판도 같은 기판에서 검증했다. [레귤레이터 최소 부하](#u46-검토판의-레귤레이터-최소-부하) · [60 Ω 비드 비교](#u46-검토판의-60-ω-비드)
 
 [Sheet 16 확대 PDF](../review/a3-direct-monitor/A3-thermal-rail-trial.pdf) · [KiCad 회로도·넷리스트·ERC 시험본 ZIP](../review/a3-direct-monitor/A3-thermal-rail-schematic-trial.zip)
 
@@ -132,4 +132,18 @@ LP5912-Q1의 1.8 V 출력 ±3% 사양은 입력 2.30–6.50 V와 출력 부하 1
 
 저항 공차 ±1%와 65 K에서 온도계수 ±0.65%를 합산하고 비교기 입력 전류와 문턱 범위를 반영했다. 20°C·35 µm 가정에서 두 내층 선분의 합은 약 0.142 Ω으로, 약 0.18 mV의 강하를 예상한다. 저전압을 감지하는 위치는 U42 쪽이다. 계산한 전류는 정상 상태의 값이다. 기동·입력 하강, 부하가 늘어난 원격 가지의 리플, LP5912의 출력 용량과 PG, 열 차단 동작은 실물로 확인한다. [전체 계산과 검증 기록](data/a3-u46-loaded-divider.json) · [TI TPS3700 §6.5](https://www.ti.com/lit/ds/symlink/tps3700.pdf#page=6)
 
-최신 ZIP에서 ERC 17장, PCB DRC, 미연결, 회로도 대조는 모두 0건이다. 기존 U46의 1,316개 핀–넷 소속과 공급·감지선 25개 개방 시험 결과가 일치한다. 새 Gerber 15개와 PTH 661개·NPTH 2개를 독립 파서로 대조했다. 수정된 구매 BOM과 실장 좌표, 다시 내보낸 STEP의 실장 위치 281개도 일치한다. 이 판은 U46 엔지니어링 비교용이며 FB3–FB5는 120 Ω이다. 초도 견적은 별도 60 Ω 구성과 소량 옵션 D를 기준으로 한다. [최신 U46 KiCad·회로도 17장·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-thermal-window-loaded-review.zip) · [Sheet 16 PDF](../review/a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf) · [초도 견적 구성](manufacturing/a3-tps3898-rfq.md)
+120 Ω 비드를 실장하는 대조판에서 ERC 17장, PCB DRC, 미연결, 회로도 대조는 모두 0건이다. 기존 U46의 1,316개 핀–넷 소속과 공급·감지선 25개 개방 시험 결과가 일치한다. 새 Gerber 15개와 PTH 661개·NPTH 2개를 독립 파서로 대조했다. 수정된 구매 BOM과 실장 좌표, 다시 내보낸 STEP의 실장 위치 281개도 일치한다. [U46 120 Ω 대조판 KiCad·회로도 17장·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-thermal-window-loaded-review.zip) · [Sheet 16 PDF](../review/a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf)
+
+## U46 검토판의 60 Ω 비드
+
+U46 전용 기판의 동박으로 CORE·SERDES·RX·TX 모델을 구성하고 TX 볼 T7과 T10의 부하를 각각 계산했다. TX 동박 메시 두 해상도의 저항 행렬 차이는 최대 0.034 mΩ이었다. FB3–FB5는 TDK MPZ1608Y600BTD25, SERDES C25는 유효 17.03 µF, U3 벌크는 19.19 µF다. 총 300 mA와 TX 합계 60 mA를 넘지 않는 두 시차 부하를 사용했다. 0.5/10 µs 램프, 0–64 µs 간격 12개 및 각 소스에서 64개 비드 L·DCR 코너를 계산했다. [전체 코너·부하 재현 기록](data/a3-u46-60r-pdn.json) · [TDK MPZ1608Y600BTD25](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25)
+
+| U3 소스 저항 가정 | 1.155 V까지 남은 최소 여유 | 감시 문턱까지 남은 최소 여유 |
+| --- | ---: | ---: |
+| 5 mΩ | 4.04 mV | 19.65 mV |
+| 35 mΩ | 5.98 mV | 8.38 mV |
+| 45 mΩ | 6.43 mV | 5.00 mV |
+
+모델은 수동 소스와 기존 접지 오차 예산을 사용한다. 5 mΩ 조건의 최대 TX 과도와 45 mΩ 조건의 RX 감시 최소 여유를 시간 응답으로 다시 계산했다. 온보드 벅 과도·2.2 MHz 리플, 실장된 MLCC 용량, X61 PCIe 링크는 실제로 측정해야 한다. 특히 기존 60 Ω 비교에서 2.2 MHz 모델 감쇠는 120 Ω보다 약 6.6 dB 낮았다. [비드별 감쇠와 시험 조건](manufacturing/a3-60ohm-comparison.md#c25-용량과-기본판-비교)
+
+60 Ω 실장판도 17장 ERC, DRC, 미연결, 회로도 대조가 모두 0건이다. 15개 Gerber와 홀·슬롯 663개의 형상을 대조했고, 281개 실장 위치를 BOM·CPL·STEP에서 확인했다. 비드 최대 외형 기준 하면 돌출은 1.035 mm이며, 인접 부품과 최소 간격은 FB5–C27의 0.575 mm다. X61 스탠드오프 및 덮개 여유는 실측 대상이다. 이 판은 전용 1.8 V 센서 전원까지 갖춘 비교 조립본이다. 현행 초도 견적은 별도 기본 기판의 60 Ω 구성과 소량 옵션 D를 기준으로 한다. [U46 60 Ω KiCad·회로도 17장·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-thermal-window-loaded-60r-review.zip) · [하면 3D](../review/a3-direct-monitor/a3-u46-loaded-60r-bottom.png) · [현행 견적 구성](manufacturing/a3-tps3898-rfq.md)

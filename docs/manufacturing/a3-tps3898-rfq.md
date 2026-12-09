@@ -107,7 +107,7 @@ U1 Ø0.400 mm 동박과 Ø0.300 mm 마스크 사이의 명목 겹침은 반경 5
 
 ### U46 센서 전원 검토본의 실장비
 
-U46 검토본에서 양면 실장 281개, SMT 납땜 접점 1,209개, 스텐실 개구 1,255개, J3 관통 탭 4개를 확인했다. 기존 계산과 같은 방식으로 임시 피더 105종과 보드당 X-ray 21개를 적용했다. JLCPCB가 2026-10-22 갱신한 공개 요금표에서 이 모델에 쓰는 단가를 대조했다. [U46 BOM/CPL과 CAM](../../review/a3-direct-monitor/A3-thermal-window-routed-review.zip) · [JLCPCB Standard PCBA 요금](https://jlcpcb.com/help/article/pcb-assembly-price)
+U46 검토본에서 양면 실장 281개, SMT 납땜 접점 1,209개, 스텐실 개구 1,255개, J3 관통 탭 4개를 확인했다. 기존 계산과 같은 방식으로 임시 피더 105종과 보드당 X-ray 21개를 적용했다. JLCPCB가 2026-10-22 갱신한 공개 요금표에서 이 모델에 쓰는 단가를 대조했다. 60 Ω 조립판에 적용한 분압 저항과 비드는 같은 실장 좌표를 사용한다. 실제 피더·품목 단가 및 공급 가능 수량은 수정된 BOM으로 견적한다. [U46 60 Ω BOM/CPL과 CAM](../../review/a3-direct-monitor/A3-thermal-window-loaded-60r-review.zip) · [JLCPCB Standard PCBA 요금](https://jlcpcb.com/help/article/pcb-assembly-price)
 
 | 표준 실장비 모델 | 5장 | 10장 | 20장 |
 | --- | ---: | ---: | ---: |

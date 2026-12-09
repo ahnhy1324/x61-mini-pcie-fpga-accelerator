@@ -99,9 +99,9 @@ def configured_model(mesh, name, source, lc, rc, c25_uF=None):
     return supply, local, l, r
 
 
-def scan(task):
+def scan(task, *, model=configured_model):
     mesh, name, source, lc, rc, *capacitance = task
-    supply, local, l, r = configured_model(mesh, name, source, lc, rc, *capacitance)
+    supply, local, l, r = model(mesh, name, source, lc, rc, *capacitance)
     # Each entry retains the voltage plus a legal witness: A, B and C load,
     # common ramp time, offset of ramp starts and observation time.
     high = [None] * len(MEASUREMENTS)
@@ -152,8 +152,8 @@ def summarize(corners, target):
     return result
 
 
-def witness(mesh, name, source, row, channel, csv_path=None, *, c25_uF=None):
-    supply, local, _, _ = configured_model(
+def witness(mesh, name, source, row, channel, csv_path=None, *, c25_uF=None, model=configured_model):
+    supply, local, _, _ = model(
         mesh, name, source, row['L_corner'], row['DCR_corner'], c25_uF)
     a, b, c = np.asarray(row['load_states_mA']) * .001
     edge, delay = row['edge_us'], row['delay_us']

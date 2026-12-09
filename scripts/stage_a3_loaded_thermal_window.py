@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
+from stage_a3_60ohm_comparison import COMPARISON, ORIGINAL, PARTS, TDK
 from stage_a3_thermal_window import LOADED_RESISTORS
 from stage_card_direct_monitor import note, substitute
 from stage_card_serdes_compact_filter import ROOT, update_schematic
@@ -13,9 +14,10 @@ from sync_card_metadata import _expression
 
 
 BASE = ROOT / 'review/a3-direct-monitor/A3-thermal-window-routed-review.zip'
+BEAD_MODEL = Path('review/3d/vendor/TDK_MPZ1608Y600_ENVELOPE.step')
 
 
-def update_pcb(path, changes):
+def update_pcb(path, changes, bead_model):
     source = path.read_text(encoding='utf-8')
     updated = set()
     for match in reversed(list(re.finditer(r'\n\t\(footprint "', source))):
@@ -27,14 +29,18 @@ def update_pcb(path, changes):
         revised = block
         for field, value in changes[ref].items():
             revised, count = re.subn(rf'(\(property "{field}" ")[^"]*"', rf'\g<1>{value}"', revised)
-            assert count == 1 or (count == 0 and field == 'Datasheet'), (ref, field)
+            assert count == 1 or (count == 0 and field in ('Datasheet', 'HeightMax_mm')), (ref, field)
+        if bead_model and ref in PARTS:
+            assert ORIGINAL in block
+            revised, count = re.subn(r'(\(model ")[^"]+"', rf'\g<1>{bead_model}"', revised)
+            assert count == 1
         source = source[:start] + revised + source[start + len(block):]
         updated.add(ref)
     assert updated == changes.keys()
     path.write_text(source, encoding='utf-8', newline='\n')
 
 
-def stage(output):
+def stage(output, use_60ohm=False):
     if output.exists() or not output.is_relative_to(ROOT / 'build'):
         raise ValueError('Choose a new output directory under build/.')
     with ZipFile(BASE) as source:
@@ -68,11 +74,22 @@ def stage(output):
         'R168-R170 also supply the 1 mA minimum load for U45 output accuracy.',
         310, 91.44, 'thermal-window-minimum-load') + '\n)\n'
     sequence.write_text(sheet, encoding='utf-8', newline='\n')
-    update_pcb(project / 'x61_accel.kicad_pcb', resistor_changes)
+    changes = resistor_changes
+    model_ref = None
+    if use_60ohm:
+        fields = {'Value': COMPARISON, 'MPN': COMPARISON, 'Datasheet': TDK,
+                  'HeightMax': '0.95', 'HeightMax_mm': '0.95'}
+        beads = dict.fromkeys(PARTS, fields)
+        update_schematic(project / 'filters.kicad_sch', beads)
+        changes = changes | beads
+        (output / BEAD_MODEL).write_bytes((ROOT / BEAD_MODEL).read_bytes())
+        model_ref = f'${{KIPRJMOD}}/../../{BEAD_MODEL.as_posix()}'
+    update_pcb(project / 'x61_accel.kicad_pcb', changes, model_ref)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--60ohm', dest='use_60ohm', action='store_true')
     args = parser.parse_args()
-    stage(args.output.resolve())
+    stage(args.output.resolve(), args.use_60ohm)
