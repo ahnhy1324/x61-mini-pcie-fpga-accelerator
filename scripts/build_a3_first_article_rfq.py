@@ -9,6 +9,9 @@ import tempfile
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
+from check_card_core_monitor_connectivity import read_netlist
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FAB_SOURCE = ROOT / 'review/a3-tps3898-cam-assembly-rfq.zip'
@@ -21,6 +24,8 @@ REFERENCE = 'MPZ1608S121ATDH5'
 BOM = 'Assembly/A3-BOM-QUOTATION.csv'
 CPL = 'Assembly/A3-CPL-QUOTATION.csv'
 PAD_COUNT = 168
+SOURCING_DIR = ROOT / 'build/a3-first-article-sourcing'
+SOURCING_NOTE = ROOT / 'docs/manufacturing/a3-small-lot-factory-option.md'
 
 
 def parse_csv(blob, field):
@@ -90,7 +95,70 @@ def fabrication_files(fab, assembly):
     return source_cam, proof
 
 
-def build(output=OUTPUT):
+def csv_bytes(rows):
+    target = StringIO(newline='')
+    writer = csv.DictWriter(target, fieldnames=next(iter(rows.values())).keys(), lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(rows.values())
+    return target.getvalue().encode('utf-8-sig')
+
+
+def sourcing_files(directory, baseline):
+    evidence = json.loads(SOURCING_RESULT.read_bytes())
+    assert evidence == analyze(), 'Regenerate the small-lot voltage screen'
+    assert evidence['variants']['quote_as_built']['limiting_load_margin']['mV'] > 0
+    assert all(value > 0 for value in evidence['variants']['quote_as_built']['slow_fault_margin_mV'].values())
+
+    erc, drc = (json.loads((directory / name).read_bytes()) for name in ('erc.json', 'drc.json'))
+    assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
+    assert all(not drc[name] for name in ('violations', 'unconnected_items', 'schematic_parity'))
+    nets, parts = read_netlist(directory / 'net.xml')
+    prior_xml = BytesIO(baseline['Checks/net.xml'])
+    prior_nets, prior_parts = read_netlist(prior_xml)
+    assert nets == prior_nets and len(nets) == 425 and parts.keys() == prior_parts.keys()
+    assert {ref for ref in parts if parts[ref] != prior_parts[ref]} == REPLACEMENTS.keys()
+
+    bom = parse_csv(baseline[BOM], 'Reference')
+    baseline_places = parse_csv(baseline[CPL], 'Ref')
+    placements = parse_csv((directory / 'pos.csv').read_bytes(), 'Ref')
+    assert placements.keys() - {'J1', 'J2'} == bom.keys() == baseline_places.keys()
+    placements = {ref: placements[ref] for ref in baseline_places}
+    for ref, point in placements.items():
+        assert {key: value for key, value in point.items() if key != 'Val'} == {
+            key: value for key, value in baseline_places[ref].items() if key != 'Val'}
+        if ref in REPLACEMENTS:
+            old, mpn, value, manufacturer, _ = REPLACEMENTS[ref]
+            assert bom[ref]['Quote MPN'] == old == prior_parts[ref][2]
+            assert (value, prior_parts[ref][1], mpn) == parts[ref]
+            bom[ref].update(Value=value, Manufacturer=manufacturer, MPN=mpn,
+                            **{'Quote MPN': mpn, 'Quote MPN Source': 'KiCad small-lot quote'})
+        assert bom[ref]['Value'] == point['Val']
+
+    cam = {Path(name).name: data for name, data in baseline.items()
+           if name.startswith('CAM/') and Path(name).suffix in ('.gbr', '.drl')}
+    assert len(cam) == 17
+    assert all(manufacturing_commands(data) == manufacturing_commands((directory / 'cam' / name).read_bytes())
+               for name, data in cam.items())
+    proof = {
+        'status': 'SEPARATE_PROTOTYPE_QUOTE_PENDING_MEASUREMENT_AND_TIMING_APPROVAL',
+        'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0, 'schematic_sheets': 17,
+        'matching_nets': len(nets), 'matching_placement_positions': len(placements),
+        'matching_gerber_plot_commands': 15, 'matching_drill_commands': 2,
+        'changed_references': {ref: data[1] for ref, data in REPLACEMENTS.items()},
+    }
+    files = {
+        'READ-ME-FIRST.md': SOURCING_NOTE.read_bytes(),
+        'A3-small-lot-BOM-QUOTE-ONLY.csv': csv_bytes(bom),
+        'A3-small-lot-CPL-QUOTE-ONLY.csv': csv_bytes(placements),
+        'voltage-screen.json': SOURCING_RESULT.read_bytes(),
+        'verification.json': (json.dumps(proof, indent=2) + '\n').encode('utf-8'),
+    }
+    for name in ('A3-small-lot-schematic.pdf', 'net.xml', 'erc.json', 'drc.json'):
+        files[name] = (directory / name).read_bytes()
+    return {'Quote-Option-Small-Lot/' + name: data for name, data in files.items()}
+
+
+def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
     with ZipFile(FAB_SOURCE) as fab, ZipFile(ASSEMBLY_SOURCE) as assembly:
         components = verify_parts(fab, assembly)
         files, proof = fabrication_files(fab, assembly)
@@ -131,6 +199,7 @@ def build(output=OUTPUT):
         request = FACTORY_DOC.read_bytes()
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
         files['START-HERE-A3-60R-RFQ.md'] = request
+        files.update(sourcing_files(sourcing_directory, files))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({
                 'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',

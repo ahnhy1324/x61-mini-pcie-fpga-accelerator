@@ -8,6 +8,8 @@ import json
 from pathlib import Path
 from zipfile import ZipFile
 
+from check_a3_first_article_sourcing import REPLACEMENTS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/manufacturing'
@@ -104,6 +106,35 @@ def estimate_assembly(board, quantity, groups, fees):
     )
 
 
+def small_lot_option(snapshots, a3_lots):
+    options = {option['mpn']: option for option in snapshots['prototype_options']}
+    with ZipFile(ROOT / 'review' / PACKAGES['A3'][0]) as archive:
+        member = 'Quote-Option-Small-Lot/A3-small-lot-BOM-QUOTE-ONLY.csv'
+        bom = csv.DictReader(StringIO(archive.read(member).decode('utf-8-sig')))
+        selected = {row['Reference']: row['Quote MPN'] for row in bom if row['Reference'] in REPLACEMENTS}
+    assert selected == {ref: part[1] for ref, part in REPLACEMENTS.items()}
+    groups = defaultdict(list)
+    for ref, mpn in selected.items():
+        groups[mpn].append(ref)
+    expected_reels = {part[0] for ref, part in REPLACEMENTS.items() if ref != 'U1'}
+    rows = []
+    for lot in a3_lots:
+        quantity = lot['quantity']
+        assert {row['mpn'] for row in lot['lines'] if row['basis'] == 'reel_only'} == expected_reels
+        reference_u1 = next(row for row in lot['lines'] if row['references'] == ['U1'])
+        assert reference_u1['low_usd'] == reference_u1['high_usd']
+        costs = {}
+        for mpn, refs in groups.items():
+            offer = next(offer for offer in options[mpn]['offers'] if offer['currency'] == 'USD')
+            _, _, costs[mpn] = line_price(offer['tiers'], quantity * len(refs))
+        resistor_cost = sum(cost for mpn, cost in costs.items() if mpn != selected['U1'])
+        delta = sum(costs.values()) - usd(reference_u1['low_usd'])
+        rows.append({'quantity': quantity, 'resistor_basket_usd': float(resistor_cost),
+                     'increment_vs_planning_usd': float(delta),
+                     'planning_usd_range': [float(cents(usd(value) + delta)) for value in lot['planning_usd_range']]})
+    return rows
+
+
 def build():
     snapshots = read('current-bom-price-observations.json')
     offers, anchors = price_records(snapshots)
@@ -151,6 +182,7 @@ def build():
                                      planning_usd_range=[float(p + assembly + pcb + ship) for p in part_range],
                                      lines=lines))
         result['boards'][board] = data
+    result['a3_small_lot_option'] = small_lot_option(snapshots, result['boards']['A3']['lots'])
     return result
 
 

@@ -4,7 +4,7 @@
 
 현행 실장 BOM에 적용한 [5·10·20장 부품비 및 합산 예산](current-board-budget.md)에는 FPGA 백오더 가격과 정밀저항 3종의 소량 조달 제약이 있다.
 
-정밀저항은 현행 품번 견적과 함께 R9 컷테이프 후보 및 Stackpole 조합별 견적을 받도록 영문 명세에 적었다. R9 대체가 U3 전압에 주는 영향과 U43 저전압 검출 여유는 [소량 조달·전압 검토](a3-precision-resistor-options.md)에 기재했다.
+정밀저항은 현행 품번 및 R9·Stackpole 후보와 함께 소량 초도 옵션 D를 별도 견적한다. 옵션 D는 −7I FPGA, Panasonic R9와 두 Vishay 분압기 쌍을 사용한다. ZIP의 `Quote-Option-Small-Lot/`에서 해당 회로도·BOM·CPL과 60 Ω 전압 검토를 함께 확인할 수 있다. [소량 조달·전압 검토](a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d) · [옵션 D 수량별 예산](current-board-budget.md#소량-초도-옵션-d)
 
 C25 유효 17.03 µF에서 초도 60 Ω 조립의 최저 감시·전압 상한 여유는 **+5.32 / +4.03 mV**다. 120 Ω은 동일 조건의 비교용 한 장으로 별도 견적하며, 고유 시리얼로 식별한다. 60 Ω은 Lattice의 120 Ω 권장 회로에서 달라진 실장이므로 정상·온도 조건의 전압 극값과 2.2 MHz 리플·고조파, PCIe Gen1 x1을 초도품에서 확인한다. [동박·전압·노이즈 비교](../a3-current-pdn.md#실제-c25-품번의-용량과-부하-여유) · [120 Ω 제작 공정 참조 자료](../../review/a3-tps3898-cam-assembly-rfq.zip)
 

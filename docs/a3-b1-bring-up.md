@@ -82,6 +82,8 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 운용 중 1.1 V CORE·SERDES·TX는 계측 불확도를 포함해 1.045–1.155 V 안에 있어야 한다. RX의 Lattice 하한은 0.30 V이며 A3는 RX에도 설계 목표 1.045 V를 적용한다. 계측 오차가 한계에 걸치는 결과는 재측정으로 판정하며, 정상 부하 스텝에서 TP37·TP5·TP1이 내려가는 경우는 별도 실패로 기록한다. U43 자체의 저전압 차단은 느린 전압 하강 및 복귀 시험으로 확인한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [U43 감시 문턱](a3-power-monitor-review.md#저전압-문턱과-pcb-감지점)
 
+소량 초도 옵션 D에서는 NT3와 NT6의 전압을 국소 GND 기준으로 TP37과 같이 기록한다. 저전압을 천천히 내리고 올려 하강 문턱과 복귀 문턱을 확인한 뒤 C12·C81·C80·C161의 부하 스텝과 TP37·TP5·TP1을 대조한다. 초기 저항 코너의 하강 문턱은 1.05485–1.07018 V다. 이 범위는 감시기 기준이며 FPGA 전원 볼 판정에는 국소 GND 차이도 적용한다. 동일한 DUT에서 전원 재인가와 U43 복귀 시간을 기록한다. [옵션 D 전압 모델](manufacturing/a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d)
+
 ## 3. 외부 USB-C와 JTAG
 
 A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`, `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)

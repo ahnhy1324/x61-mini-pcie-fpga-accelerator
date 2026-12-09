@@ -31,6 +31,31 @@ U3에 초기 저항 공차, 65 K 온도 변화, R9의 납땜 시험 최대 변�
 
 Panasonic 10 ppm R9와 Stackpole TX 쌍을 조합하면 계산상 **0.097 mV**만 남아 견적 후보에서 제외했다. 현행 BOM을 포함해 모든 조합이 45 mΩ 민감도에서 TX 문턱 아래로 내려간다. 이 모델에는 U3의 능동 제어 루프, U43의 펄스 응답, 부품 노화와 실측 오차가 남아 있다. 최신 PCB의 실제 시험에서 C12·C80·C161과 TP37·TP5·TP1을 공통 트리거로 잡고, 부하 스텝 중 전압 극값과 의도치 않은 리셋을 확인한다. [브링업 및 판정 절차](../a3-b1-bring-up.md#11-v-부하-스텝-판정)
 
+## 60 Ω 초도 소량 조립 옵션 D
+
+U1은 `LFE5UM-25F-7BG381I`, R9는 `ERA-2ARB8661X`를 견적에 넣었다. U43의 두 분압기는 상단 R104/R110에 Vishay `TNPW04022K70BYEP` 2.70 kΩ, 하단 R105/R111에 `TNPW04022K40BYEP` 2.40 kΩ을 쓴다. 두 저항은 각각 ±0.10%, ±10 ppm/°C, 0402, 최대 0.40 mm다. 명목 문턱은 1.0625 V다. 공개 컷테이프 표시에서 상단 2,674개, 하단 1,000개, R9 17,174개가 확인된 경로를 가격 계산에 사용했다. 한국 공급·로트·실장 여유분은 업체 회신으로 확인한다. [Vishay 상단 Mouser](https://www.mouser.com/en/c/passive-components/resistors/?maximum+operating+temperature=%2B+155+C&packaging=Cut+Tape&temperature+coefficient=10+PPM+%2F+C&tolerance=0.1+%25) · [Vishay 하단 DigiKey](https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K40BYEP/18891210) · [Panasonic R9 DigiKey](https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2ARB8661X/5695901) · [U1 핀과 등급](../a3-fpga-ball-review.md#같은-핀맵의-구매-후보)
+
+출력 1.045–1.155 V, 시차 부하 최대 300 mA, 소스 5·35·45 mΩ 및 C25 유효 12·17.03·19.25 µF를 대조했다. 저항은 초기 공차, 65 K 온도 변화, 리플로 2회 각각의 납땜 내열 시험 변화량을 더했다. 1,000시간 행은 Vishay 정격 시험 ±(0.05% + 0.01 Ω)과 Panasonic R9의 85°C 정격 시험 ±0.10%를 추가한 민감도다. 8,000시간 행은 Vishay를 ±(0.10% + 0.02 Ω)로 확대하고 Panasonic은 1,000시간 값으로 고정했다. GND 모델의 분압비 변화 영향을 이전 두 메시에서 대조한 뒤 0.05 mV를 배정했다. 부하 모델에는 새 분압기 전류의 영향을 위해 0.02 mV를 더 차감했다. [Vishay 시험값](https://www.vishay.com/docs/28758/tnpw_e3.pdf#page=12) · [Panasonic 시험값](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf#page=3) · [계산 코드](../../scripts/check_a3_first_article_sourcing.py) · [채널별 코너](../data/a3-first-article-sourcing.json)
+
+| 60 Ω 옵션 D | TX 느린 저전압 검출 여유 | 정상 부하 감시 최저 여유 | 정상 부하 상한 최저 여유 |
+| --- | ---: | ---: | ---: |
+| 초기 조립 | +3.838 mV | +1.580 mV | +2.731 mV |
+| 변경 저항 1,000시간 민감도 | +3.277 mV | +0.494 mV | +2.205 mV |
+| Vishay 8,000시간 민감도 | +2.716 mV | −0.079 mV | +2.205 mV |
+
+감시 최저값은 C25 12 µF 및 45 mΩ의 TX T10이다. 같은 저항값의 ±25 ppm/°C Vishay와 Yageo는 TX 저속 검출에서 각각 −1.557 mV, −6.626 mV여서 견적 옵션에서 제외했다. 이전 120 Ω 복귀 파형을 재사용한 경우 옵션 D의 TX 여유는 −5.692 mV라서, 60 Ω 실물에서 느린 하강·복귀와 기동 지연을 별도 계측한다. 장기 드리프트, 동작 온도에서의 능동 루프와 리플로 후 편차는 첫 제품에서 확인해야 한다. [복귀 및 부하 시험](../a3-b1-bring-up.md#11-v-부하-스텝-판정) · [이전 120 Ω 모형](../data/a3-routed-review.json)
+
+별도 17장 회로도와 PCB에서 ERC·DRC·미연결·회로도 대조 각 0건, 넷 425개 일치, 실장 좌표·면·회전 273개 일치를 확인했다. Gerber 15개와 PTH/NPTH 2개의 플롯·가공 명령이 기본 60 Ω CAM과 일치해 같은 CAM과 기구 모델을 사용한다. 견적 ZIP의 `Quote-Option-Small-Lot/`에 해당 회로도, BOM/CPL, 판정 및 품번별 검사 조건을 넣었다. [60 Ω 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [업체용 옵션 D 설명](a3-small-lot-factory-option.md) · [수량별 계획값](current-board-budget.md#소량-초도-옵션-d)
+
+KiCad Python 3.11에서 아래 순서로 회로도·PCB와 검증 자료를 재생성할 수 있다. 각 명령은 저장소 루트에서 실행한다. [옵션 D KiCad 생성 코드](../../scripts/stage_a3_first_article_sourcing.py)
+
+```text
+python scripts/check_a3_first_article_sourcing.py
+python scripts/stage_a3_first_article_sourcing.py build/a3-first-article-sourcing --kicad-cli kicad-cli
+python scripts/build_a3_first_article_rfq.py
+python scripts/build_manufacturing_review.py
+```
+
 ## 실장 확인
 
 R9는 상면, 감시 저항 네 개는 하면이다. KiCad의 0402 패드는 각각 **0.54 × 0.64 mm**, 패드 사이 **0.48 mm**, 전체 길이 **1.56 mm**다. Panasonic ERA-2A와 Stackpole RNCF0402의 최대 몸체 높이는 각각 **0.40 mm**, **0.35 mm**다. Panasonic 후보의 몸체 높이와 Mini Card 상면 높이 한도 2.40 mm의 차이는 2.00 mm다. Panasonic의 일반 0402 권장 예시보다 현행 패드 바깥 길이와 폭이 크므로, 첫 제품의 0402 필렛과 양면 리플로 뒤 부품 위치를 검사한다. [A3 상·하면 높이](../a3-x61-fit.md) · [Panasonic 0402 본체 도면](https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/1101#page=3) · [Panasonic 권장 랜드](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL17.pdf#page=1) · [Stackpole 0402 본체 도면](https://www.mouser.com/datasheet/2/385/SEI_RNCF-3077647.pdf#page=3)

@@ -1,0 +1,1906 @@
+{
+  "scope": "Passive load envelope, engineering quote only. Fixed saved return and copper models. The prior conditional recovery row uses the historical 120-ohm pickup, not the 60-ohm load envelope. Measure fault recovery, release timing and actual capacitor and U3 loop response. Endurance rows vary changed resistors only.",
+  "temperature_excursion_K": 65,
+  "allowances_mV": {
+    "divider_load": 0.02,
+    "divider_return": 0.05
+  },
+  "copper_criterion_V": [
+    1.045,
+    1.155
+  ],
+  "replacements": {
+    "U1": {
+      "baseline_MPN": "LFE5UM-25F-8BG381C",
+      "quote_MPN": "LFE5UM-25F-7BG381I",
+      "value": "LFE5UM-25F-7BG381I",
+      "manufacturer": "Lattice",
+      "datasheet": "https://www.latticesemi.com/api/document/download?id=50461"
+    },
+    "R9": {
+      "baseline_MPN": "ERA-2VRW8661X",
+      "quote_MPN": "ERA-2ARB8661X",
+      "value": "8.66k 0.10% 10ppm",
+      "manufacturer": "Panasonic",
+      "datasheet": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+    },
+    "R104": {
+      "baseline_MPN": "RG1005V-242-P-T1",
+      "quote_MPN": "TNPW04022K70BYEP",
+      "value": "2.70k 0.10% 10ppm",
+      "manufacturer": "Vishay Dale",
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R110": {
+      "baseline_MPN": "RG1005V-242-P-T1",
+      "quote_MPN": "TNPW04022K70BYEP",
+      "value": "2.70k 0.10% 10ppm",
+      "manufacturer": "Vishay Dale",
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R105": {
+      "baseline_MPN": "RG1005V-2151-P-T1",
+      "quote_MPN": "TNPW04022K40BYEP",
+      "value": "2.40k 0.10% 10ppm",
+      "manufacturer": "Vishay Dale",
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    },
+    "R111": {
+      "baseline_MPN": "RG1005V-2151-P-T1",
+      "quote_MPN": "TNPW04022K40BYEP",
+      "value": "2.40k 0.10% 10ppm",
+      "manufacturer": "Vishay Dale",
+      "datasheet": "https://www.vishay.com/docs/28758/tnpw_e3.pdf"
+    }
+  },
+  "variants": {
+    "original_parts": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.110088384755934,
+        "maximum_dc": 1.1369381739346247,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.0516511426788562,
+        "maximum": 1.0646421407336395
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": 1.069964915132407,
+        "TX_1V1": 0.691053110202149
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": 4.06637151929858,
+        "TX_1V1": 0.6923857933958668
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 48.356087,
+              "operating_upper": 12.686156,
+              "monitor": 20.658579
+            },
+            "SERDES_1V1": {
+              "operating_lower": 41.594054,
+              "operating_upper": 3.539316,
+              "monitor": 21.951914
+            },
+            "RX_1V1": {
+              "operating_lower": 40.423215,
+              "operating_upper": 5.285815,
+              "monitor": 19.862097
+            },
+            "T10": {
+              "operating_lower": 39.829063,
+              "operating_upper": 3.907203,
+              "monitor": 20.186922
+            },
+            "T7": {
+              "operating_lower": 39.373283,
+              "operating_upper": 3.907203,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 37.123603,
+              "operating_upper": 12.711926,
+              "monitor": 9.426095
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.854111,
+              "operating_upper": 6.045722,
+              "monitor": 13.21197
+            },
+            "RX_1V1": {
+              "operating_lower": 28.941522,
+              "operating_upper": 6.202863,
+              "monitor": 8.380403
+            },
+            "T10": {
+              "operating_lower": 30.742103,
+              "operating_upper": 5.64361,
+              "monitor": 11.099962
+            },
+            "T7": {
+              "operating_lower": 30.286323,
+              "operating_upper": 5.64361,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.77138,
+              "operating_upper": 13.025775,
+              "monitor": 6.073872
+            },
+            "SERDES_1V1": {
+              "operating_lower": 30.408337,
+              "operating_upper": 7.417067,
+              "monitor": 10.766197
+            },
+            "RX_1V1": {
+              "operating_lower": 25.528825,
+              "operating_upper": 6.707825,
+              "monitor": 4.967707
+            },
+            "T10": {
+              "operating_lower": 27.606386,
+              "operating_upper": 6.844547,
+              "monitor": 7.964245
+            },
+            "T7": {
+              "operating_lower": 27.150606,
+              "operating_upper": 6.844547,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 48.494452,
+              "operating_upper": 12.822085,
+              "monitor": 20.796944
+            },
+            "SERDES_1V1": {
+              "operating_lower": 44.327222,
+              "operating_upper": 6.180121,
+              "monitor": 24.685081
+            },
+            "RX_1V1": {
+              "operating_lower": 40.588811,
+              "operating_upper": 5.454886,
+              "monitor": 20.027692
+            },
+            "T10": {
+              "operating_lower": 40.076011,
+              "operating_upper": 4.030683,
+              "monitor": 20.433871
+            },
+            "T7": {
+              "operating_lower": 39.620231,
+              "operating_upper": 4.030683,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 37.397803,
+              "operating_upper": 12.876135,
+              "monitor": 9.700295
+            },
+            "SERDES_1V1": {
+              "operating_lower": 35.668929,
+              "operating_upper": 8.567325,
+              "monitor": 16.026788
+            },
+            "RX_1V1": {
+              "operating_lower": 29.266796,
+              "operating_upper": 5.995833,
+              "monitor": 8.705677
+            },
+            "T10": {
+              "operating_lower": 31.109441,
+              "operating_upper": 6.265087,
+              "monitor": 11.4673
+            },
+            "T7": {
+              "operating_lower": 30.653661,
+              "operating_upper": 6.265087,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 34.061463,
+              "operating_upper": 13.124067,
+              "monitor": 6.363955
+            },
+            "SERDES_1V1": {
+              "operating_lower": 33.259173,
+              "operating_upper": 9.905965,
+              "monitor": 13.617032
+            },
+            "RX_1V1": {
+              "operating_lower": 25.885026,
+              "operating_upper": 6.436423,
+              "monitor": 5.323907
+            },
+            "T10": {
+              "operating_lower": 28.022603,
+              "operating_upper": 7.295464,
+              "monitor": 8.380463
+            },
+            "T7": {
+              "operating_lower": 27.566823,
+              "operating_upper": 7.295464,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 48.544602,
+              "operating_upper": 12.805408,
+              "monitor": 20.847094
+            },
+            "SERDES_1V1": {
+              "operating_lower": 44.793623,
+              "operating_upper": 7.024399,
+              "monitor": 25.151482
+            },
+            "RX_1V1": {
+              "operating_lower": 40.650328,
+              "operating_upper": 5.511708,
+              "monitor": 20.08921
+            },
+            "T10": {
+              "operating_lower": 40.133428,
+              "operating_upper": 4.089077,
+              "monitor": 20.491287
+            },
+            "T7": {
+              "operating_lower": 39.677648,
+              "operating_upper": 4.089077,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 37.498133,
+              "operating_upper": 12.842816,
+              "monitor": 9.800625
+            },
+            "SERDES_1V1": {
+              "operating_lower": 36.301468,
+              "operating_upper": 9.39729,
+              "monitor": 16.659327
+            },
+            "RX_1V1": {
+              "operating_lower": 29.38864,
+              "operating_upper": 5.924318,
+              "monitor": 8.827522
+            },
+            "T10": {
+              "operating_lower": 31.252107,
+              "operating_upper": 6.513655,
+              "monitor": 11.609967
+            },
+            "T7": {
+              "operating_lower": 30.796327,
+              "operating_upper": 6.513655,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 34.168958,
+              "operating_upper": 13.131026,
+              "monitor": 6.47145
+            },
+            "SERDES_1V1": {
+              "operating_lower": 33.686434,
+              "operating_upper": 10.73303,
+              "monitor": 14.044293
+            },
+            "RX_1V1": {
+              "operating_lower": 26.018719,
+              "operating_upper": 6.349956,
+              "monitor": 5.457601
+            },
+            "T10": {
+              "operating_lower": 28.182668,
+              "operating_upper": 7.434343,
+              "monitor": 8.540527
+            },
+            "T7": {
+              "operating_lower": 27.726888,
+              "operating_upper": 7.434343,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": 3.539316,
+        "source_mOhm": 5,
+        "C25_effective_uF": 12.0,
+        "channel": "SERDES_1V1",
+        "criterion": "operating_upper"
+      }
+    },
+    "yageo_same_ratio_as_built": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.109316900091099,
+        "maximum_dc": 1.1377268054166065,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.0443840256473964,
+        "maximum": 1.0721115442404476
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": -6.247152116327362,
+        "TX_1V1": -6.62606392125762
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": -4.244516652344565,
+        "TX_1V1": -7.618502378247278
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.56460233516499,
+              "operating_upper": 11.877524518018173,
+              "monitor": 19.86709433516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 40.80256933516499,
+              "operating_upper": 2.7306845180181725,
+              "monitor": 13.641025828356852
+            },
+            "RX_1V1": {
+              "operating_lower": 39.63173033516499,
+              "operating_upper": 4.477183518018173,
+              "monitor": 19.07061233516499
+            },
+            "T10": {
+              "operating_lower": 39.03757833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": 11.876033828356853
+            },
+            "T7": {
+              "operating_lower": 38.58179833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.33211833516499,
+              "operating_upper": 11.903294518018173,
+              "monitor": 8.634610335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.06262633516499,
+              "operating_upper": 5.237090518018173,
+              "monitor": 4.901081828356856
+            },
+            "RX_1V1": {
+              "operating_lower": 28.150037335164992,
+              "operating_upper": 5.394231518018173,
+              "monitor": 7.5889183351649905
+            },
+            "T10": {
+              "operating_lower": 29.950618335164993,
+              "operating_upper": 4.834978518018173,
+              "monitor": 2.7890738283568544
+            },
+            "T7": {
+              "operating_lower": 29.49483833516499,
+              "operating_upper": 4.834978518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.97989533516499,
+              "operating_upper": 12.217143518018172,
+              "monitor": 5.282387335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 29.61685233516499,
+              "operating_upper": 6.608435518018173,
+              "monitor": 2.4553088283568547
+            },
+            "RX_1V1": {
+              "operating_lower": 24.73734033516499,
+              "operating_upper": 5.899193518018173,
+              "monitor": 4.176222335164991
+            },
+            "T10": {
+              "operating_lower": 26.814901335164993,
+              "operating_upper": 6.035915518018173,
+              "monitor": -0.3466431716431453
+            },
+            "T7": {
+              "operating_lower": 26.35912133516499,
+              "operating_upper": 6.035915518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.70296733516499,
+              "operating_upper": 12.013453518018173,
+              "monitor": 20.00545933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.53573733516499,
+              "operating_upper": 5.371489518018173,
+              "monitor": 16.374192828356854
+            },
+            "RX_1V1": {
+              "operating_lower": 39.79732633516499,
+              "operating_upper": 4.646254518018173,
+              "monitor": 19.236207335164988
+            },
+            "T10": {
+              "operating_lower": 39.28452633516499,
+              "operating_upper": 3.2220515180181724,
+              "monitor": 12.122982828356854
+            },
+            "T7": {
+              "operating_lower": 38.828746335164986,
+              "operating_upper": 3.2220515180181724,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.60631833516499,
+              "operating_upper": 12.067503518018173,
+              "monitor": 8.908810335164992
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.87744433516499,
+              "operating_upper": 7.758693518018173,
+              "monitor": 7.7158998283568545
+            },
+            "RX_1V1": {
+              "operating_lower": 28.475311335164992,
+              "operating_upper": 5.187201518018173,
+              "monitor": 7.914192335164991
+            },
+            "T10": {
+              "operating_lower": 30.31795633516499,
+              "operating_upper": 5.456455518018173,
+              "monitor": 3.1564118283568545
+            },
+            "T7": {
+              "operating_lower": 29.862176335164992,
+              "operating_upper": 5.456455518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.26997833516499,
+              "operating_upper": 12.315435518018173,
+              "monitor": 5.572470335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.467688335164986,
+              "operating_upper": 9.097333518018173,
+              "monitor": 5.306143828356855
+            },
+            "RX_1V1": {
+              "operating_lower": 25.09354133516499,
+              "operating_upper": 5.627791518018173,
+              "monitor": 4.532422335164991
+            },
+            "T10": {
+              "operating_lower": 27.23111833516499,
+              "operating_upper": 6.486832518018173,
+              "monitor": 0.06957482835685536
+            },
+            "T7": {
+              "operating_lower": 26.775338335164992,
+              "operating_upper": 6.486832518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.75311733516499,
+              "operating_upper": 11.996776518018173,
+              "monitor": 20.05560933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 44.002138335164986,
+              "operating_upper": 6.215767518018173,
+              "monitor": 16.84059382835686
+            },
+            "RX_1V1": {
+              "operating_lower": 39.85884333516499,
+              "operating_upper": 4.703076518018173,
+              "monitor": 19.297725335164994
+            },
+            "T10": {
+              "operating_lower": 39.34194333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": 12.180398828356857
+            },
+            "T7": {
+              "operating_lower": 38.88616333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.70664833516499,
+              "operating_upper": 12.034184518018172,
+              "monitor": 9.009140335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 35.50998333516499,
+              "operating_upper": 8.588658518018173,
+              "monitor": 8.348438828356855
+            },
+            "RX_1V1": {
+              "operating_lower": 28.597155335164988,
+              "operating_upper": 5.115686518018173,
+              "monitor": 8.036037335164991
+            },
+            "T10": {
+              "operating_lower": 30.460622335164988,
+              "operating_upper": 5.705023518018173,
+              "monitor": 3.299078828356854
+            },
+            "T7": {
+              "operating_lower": 30.00484233516499,
+              "operating_upper": 5.705023518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.37747333516499,
+              "operating_upper": 12.322394518018173,
+              "monitor": 5.679965335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.89494933516499,
+              "operating_upper": 9.924398518018172,
+              "monitor": 5.733404828356854
+            },
+            "RX_1V1": {
+              "operating_lower": 25.22723433516499,
+              "operating_upper": 5.541324518018173,
+              "monitor": 4.6661163351649915
+            },
+            "T10": {
+              "operating_lower": 27.391183335164992,
+              "operating_upper": 6.625711518018173,
+              "monitor": 0.22963882835685556
+            },
+            "T7": {
+              "operating_lower": 26.935403335164988,
+              "operating_upper": 6.625711518018173,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": -0.3466431716431453,
+        "source_mOhm": 45,
+        "C25_effective_uF": 12.0,
+        "channel": "T10",
+        "criterion": "monitor"
+      }
+    },
+    "vishay_same_ratio_as_built": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.109316900091099,
+        "maximum_dc": 1.1377268054166065,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.0494534856211961,
+        "maximum": 1.0668802207804293
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": -1.1776921425276559,
+        "TX_1V1": -1.556603947457914
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": 0.9868068076737455,
+        "TX_1V1": -2.3871789182289676
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.56460233516499,
+              "operating_upper": 11.877524518018173,
+              "monitor": 19.86709433516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 40.80256933516499,
+              "operating_upper": 2.7306845180181725,
+              "monitor": 18.872349288375162
+            },
+            "RX_1V1": {
+              "operating_lower": 39.63173033516499,
+              "operating_upper": 4.477183518018173,
+              "monitor": 19.07061233516499
+            },
+            "T10": {
+              "operating_lower": 39.03757833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": 17.107357288375162
+            },
+            "T7": {
+              "operating_lower": 38.58179833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.33211833516499,
+              "operating_upper": 11.903294518018173,
+              "monitor": 8.634610335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.06262633516499,
+              "operating_upper": 5.237090518018173,
+              "monitor": 10.132405288375168
+            },
+            "RX_1V1": {
+              "operating_lower": 28.150037335164992,
+              "operating_upper": 5.394231518018173,
+              "monitor": 7.5889183351649905
+            },
+            "T10": {
+              "operating_lower": 29.950618335164993,
+              "operating_upper": 4.834978518018173,
+              "monitor": 8.020397288375165
+            },
+            "T7": {
+              "operating_lower": 29.49483833516499,
+              "operating_upper": 4.834978518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.97989533516499,
+              "operating_upper": 12.217143518018172,
+              "monitor": 5.282387335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 29.61685233516499,
+              "operating_upper": 6.608435518018173,
+              "monitor": 7.686632288375166
+            },
+            "RX_1V1": {
+              "operating_lower": 24.73734033516499,
+              "operating_upper": 5.899193518018173,
+              "monitor": 4.176222335164991
+            },
+            "T10": {
+              "operating_lower": 26.814901335164993,
+              "operating_upper": 6.035915518018173,
+              "monitor": 4.884680288375166
+            },
+            "T7": {
+              "operating_lower": 26.35912133516499,
+              "operating_upper": 6.035915518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.70296733516499,
+              "operating_upper": 12.013453518018173,
+              "monitor": 20.00545933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.53573733516499,
+              "operating_upper": 5.371489518018173,
+              "monitor": 21.605516288375163
+            },
+            "RX_1V1": {
+              "operating_lower": 39.79732633516499,
+              "operating_upper": 4.646254518018173,
+              "monitor": 19.236207335164988
+            },
+            "T10": {
+              "operating_lower": 39.28452633516499,
+              "operating_upper": 3.2220515180181724,
+              "monitor": 17.354306288375163
+            },
+            "T7": {
+              "operating_lower": 38.828746335164986,
+              "operating_upper": 3.2220515180181724,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.60631833516499,
+              "operating_upper": 12.067503518018173,
+              "monitor": 8.908810335164992
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.87744433516499,
+              "operating_upper": 7.758693518018173,
+              "monitor": 12.947223288375167
+            },
+            "RX_1V1": {
+              "operating_lower": 28.475311335164992,
+              "operating_upper": 5.187201518018173,
+              "monitor": 7.914192335164991
+            },
+            "T10": {
+              "operating_lower": 30.31795633516499,
+              "operating_upper": 5.456455518018173,
+              "monitor": 8.387735288375165
+            },
+            "T7": {
+              "operating_lower": 29.862176335164992,
+              "operating_upper": 5.456455518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.26997833516499,
+              "operating_upper": 12.315435518018173,
+              "monitor": 5.572470335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.467688335164986,
+              "operating_upper": 9.097333518018173,
+              "monitor": 10.537467288375165
+            },
+            "RX_1V1": {
+              "operating_lower": 25.09354133516499,
+              "operating_upper": 5.627791518018173,
+              "monitor": 4.532422335164991
+            },
+            "T10": {
+              "operating_lower": 27.23111833516499,
+              "operating_upper": 6.486832518018173,
+              "monitor": 5.3008982883751665
+            },
+            "T7": {
+              "operating_lower": 26.775338335164992,
+              "operating_upper": 6.486832518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.75311733516499,
+              "operating_upper": 11.996776518018173,
+              "monitor": 20.05560933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 44.002138335164986,
+              "operating_upper": 6.215767518018173,
+              "monitor": 22.071917288375168
+            },
+            "RX_1V1": {
+              "operating_lower": 39.85884333516499,
+              "operating_upper": 4.703076518018173,
+              "monitor": 19.297725335164994
+            },
+            "T10": {
+              "operating_lower": 39.34194333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": 17.411722288375167
+            },
+            "T7": {
+              "operating_lower": 38.88616333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.70664833516499,
+              "operating_upper": 12.034184518018172,
+              "monitor": 9.009140335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 35.50998333516499,
+              "operating_upper": 8.588658518018173,
+              "monitor": 13.579762288375168
+            },
+            "RX_1V1": {
+              "operating_lower": 28.597155335164988,
+              "operating_upper": 5.115686518018173,
+              "monitor": 8.036037335164991
+            },
+            "T10": {
+              "operating_lower": 30.460622335164988,
+              "operating_upper": 5.705023518018173,
+              "monitor": 8.530402288375164
+            },
+            "T7": {
+              "operating_lower": 30.00484233516499,
+              "operating_upper": 5.705023518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.37747333516499,
+              "operating_upper": 12.322394518018173,
+              "monitor": 5.679965335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.89494933516499,
+              "operating_upper": 9.924398518018172,
+              "monitor": 10.964728288375166
+            },
+            "RX_1V1": {
+              "operating_lower": 25.22723433516499,
+              "operating_upper": 5.541324518018173,
+              "monitor": 4.6661163351649915
+            },
+            "T10": {
+              "operating_lower": 27.391183335164992,
+              "operating_upper": 6.625711518018173,
+              "monitor": 5.460962288375167
+            },
+            "T7": {
+              "operating_lower": 26.935403335164988,
+              "operating_upper": 6.625711518018173,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": 2.7306845180181725,
+        "source_mOhm": 5,
+        "C25_effective_uF": 12.0,
+        "channel": "SERDES_1V1",
+        "criterion": "operating_upper"
+      }
+    },
+    "quote_as_built": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.109316900091099,
+        "maximum_dc": 1.1377268054166065,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.0548482863695665,
+        "maximum": 1.0701845619727164
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": 4.217108605842743,
+        "TX_1V1": 3.8381968009124847
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": -2.317534384613318,
+        "TX_1V1": -5.691520110516031
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.56460233516499,
+              "operating_upper": 11.877524518018173,
+              "monitor": 19.86709433516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 40.80256933516499,
+              "operating_upper": 2.7306845180181725,
+              "monitor": 15.5680080960881
+            },
+            "RX_1V1": {
+              "operating_lower": 39.63173033516499,
+              "operating_upper": 4.477183518018173,
+              "monitor": 19.07061233516499
+            },
+            "T10": {
+              "operating_lower": 39.03757833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": 13.8030160960881
+            },
+            "T7": {
+              "operating_lower": 38.58179833516499,
+              "operating_upper": 3.0985715180181725,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.33211833516499,
+              "operating_upper": 11.903294518018173,
+              "monitor": 8.634610335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.06262633516499,
+              "operating_upper": 5.237090518018173,
+              "monitor": 6.828064096088103
+            },
+            "RX_1V1": {
+              "operating_lower": 28.150037335164992,
+              "operating_upper": 5.394231518018173,
+              "monitor": 7.5889183351649905
+            },
+            "T10": {
+              "operating_lower": 29.950618335164993,
+              "operating_upper": 4.834978518018173,
+              "monitor": 4.716056096088102
+            },
+            "T7": {
+              "operating_lower": 29.49483833516499,
+              "operating_upper": 4.834978518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.97989533516499,
+              "operating_upper": 12.217143518018172,
+              "monitor": 5.282387335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 29.61685233516499,
+              "operating_upper": 6.608435518018173,
+              "monitor": 4.382291096088102
+            },
+            "RX_1V1": {
+              "operating_lower": 24.73734033516499,
+              "operating_upper": 5.899193518018173,
+              "monitor": 4.176222335164991
+            },
+            "T10": {
+              "operating_lower": 26.814901335164993,
+              "operating_upper": 6.035915518018173,
+              "monitor": 1.5803390960881023
+            },
+            "T7": {
+              "operating_lower": 26.35912133516499,
+              "operating_upper": 6.035915518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.70296733516499,
+              "operating_upper": 12.013453518018173,
+              "monitor": 20.00545933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.53573733516499,
+              "operating_upper": 5.371489518018173,
+              "monitor": 18.3011750960881
+            },
+            "RX_1V1": {
+              "operating_lower": 39.79732633516499,
+              "operating_upper": 4.646254518018173,
+              "monitor": 19.236207335164988
+            },
+            "T10": {
+              "operating_lower": 39.28452633516499,
+              "operating_upper": 3.2220515180181724,
+              "monitor": 14.049965096088101
+            },
+            "T7": {
+              "operating_lower": 38.828746335164986,
+              "operating_upper": 3.2220515180181724,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.60631833516499,
+              "operating_upper": 12.067503518018173,
+              "monitor": 8.908810335164992
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.87744433516499,
+              "operating_upper": 7.758693518018173,
+              "monitor": 9.642882096088101
+            },
+            "RX_1V1": {
+              "operating_lower": 28.475311335164992,
+              "operating_upper": 5.187201518018173,
+              "monitor": 7.914192335164991
+            },
+            "T10": {
+              "operating_lower": 30.31795633516499,
+              "operating_upper": 5.456455518018173,
+              "monitor": 5.083394096088102
+            },
+            "T7": {
+              "operating_lower": 29.862176335164992,
+              "operating_upper": 5.456455518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.26997833516499,
+              "operating_upper": 12.315435518018173,
+              "monitor": 5.572470335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.467688335164986,
+              "operating_upper": 9.097333518018173,
+              "monitor": 7.233126096088102
+            },
+            "RX_1V1": {
+              "operating_lower": 25.09354133516499,
+              "operating_upper": 5.627791518018173,
+              "monitor": 4.532422335164991
+            },
+            "T10": {
+              "operating_lower": 27.23111833516499,
+              "operating_upper": 6.486832518018173,
+              "monitor": 1.996557096088103
+            },
+            "T7": {
+              "operating_lower": 26.775338335164992,
+              "operating_upper": 6.486832518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.75311733516499,
+              "operating_upper": 11.996776518018173,
+              "monitor": 20.05560933516499
+            },
+            "SERDES_1V1": {
+              "operating_lower": 44.002138335164986,
+              "operating_upper": 6.215767518018173,
+              "monitor": 18.767576096088106
+            },
+            "RX_1V1": {
+              "operating_lower": 39.85884333516499,
+              "operating_upper": 4.703076518018173,
+              "monitor": 19.297725335164994
+            },
+            "T10": {
+              "operating_lower": 39.34194333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": 14.107381096088105
+            },
+            "T7": {
+              "operating_lower": 38.88616333516499,
+              "operating_upper": 3.280445518018172,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.70664833516499,
+              "operating_upper": 12.034184518018172,
+              "monitor": 9.009140335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 35.50998333516499,
+              "operating_upper": 8.588658518018173,
+              "monitor": 10.275421096088103
+            },
+            "RX_1V1": {
+              "operating_lower": 28.597155335164988,
+              "operating_upper": 5.115686518018173,
+              "monitor": 8.036037335164991
+            },
+            "T10": {
+              "operating_lower": 30.460622335164988,
+              "operating_upper": 5.705023518018173,
+              "monitor": 5.2260610960881015
+            },
+            "T7": {
+              "operating_lower": 30.00484233516499,
+              "operating_upper": 5.705023518018173,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 33.37747333516499,
+              "operating_upper": 12.322394518018173,
+              "monitor": 5.679965335164991
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.89494933516499,
+              "operating_upper": 9.924398518018172,
+              "monitor": 7.660387096088102
+            },
+            "RX_1V1": {
+              "operating_lower": 25.22723433516499,
+              "operating_upper": 5.541324518018173,
+              "monitor": 4.6661163351649915
+            },
+            "T10": {
+              "operating_lower": 27.391183335164992,
+              "operating_upper": 6.625711518018173,
+              "monitor": 2.156621096088103
+            },
+            "T7": {
+              "operating_lower": 26.935403335164988,
+              "operating_upper": 6.625711518018173,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": 1.5803390960881023,
+        "source_mOhm": 45,
+        "C25_effective_uF": 12.0,
+        "channel": "T10",
+        "criterion": "monitor"
+      }
+    },
+    "quote_1000h_resistor_sensitivity": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1088025769812089,
+        "maximum_dc": 1.1382525597379278,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.054286812128466,
+        "maximum": 1.0707569863304265
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": 3.655634364742319,
+        "TX_1V1": 3.276722559812061
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": -3.4042818522134977,
+        "TX_1V1": -6.7782675781162105
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.05027922527491,
+              "operating_upper": 11.351770196696881,
+              "monitor": 19.35277122527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 40.28824622527491,
+              "operating_upper": 2.20493019669688,
+              "monitor": 14.48126062848792
+            },
+            "RX_1V1": {
+              "operating_lower": 39.11740722527491,
+              "operating_upper": 3.9514291966968806,
+              "monitor": 18.55628922527491
+            },
+            "T10": {
+              "operating_lower": 38.5232552252749,
+              "operating_upper": 2.5728171966968802,
+              "monitor": 12.71626862848792
+            },
+            "T7": {
+              "operating_lower": 38.06747522527491,
+              "operating_upper": 2.5728171966968802,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 35.817795225274914,
+              "operating_upper": 11.37754019669688,
+              "monitor": 8.120287225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 31.548303225274914,
+              "operating_upper": 4.71133619669688,
+              "monitor": 5.741316628487923
+            },
+            "RX_1V1": {
+              "operating_lower": 27.63571422527491,
+              "operating_upper": 4.8684771966968805,
+              "monitor": 7.07459522527491
+            },
+            "T10": {
+              "operating_lower": 29.43629522527491,
+              "operating_upper": 4.3092241966968805,
+              "monitor": 3.629308628487922
+            },
+            "T7": {
+              "operating_lower": 28.98051522527491,
+              "operating_upper": 4.3092241966968805,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.465572225274904,
+              "operating_upper": 11.69138919669688,
+              "monitor": 4.768064225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 29.10252922527491,
+              "operating_upper": 6.082681196696881,
+              "monitor": 3.2955436284879225
+            },
+            "RX_1V1": {
+              "operating_lower": 24.223017225274912,
+              "operating_upper": 5.37343919669688,
+              "monitor": 3.6618992252749103
+            },
+            "T10": {
+              "operating_lower": 26.30057822527491,
+              "operating_upper": 5.510161196696881,
+              "monitor": 0.4935916284879225
+            },
+            "T7": {
+              "operating_lower": 25.84479822527491,
+              "operating_upper": 5.510161196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.188644225274906,
+              "operating_upper": 11.48769919669688,
+              "monitor": 19.49113622527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.0214142252749,
+              "operating_upper": 4.8457351966968805,
+              "monitor": 17.214427628487922
+            },
+            "RX_1V1": {
+              "operating_lower": 39.2830032252749,
+              "operating_upper": 4.120500196696881,
+              "monitor": 18.72188422527491
+            },
+            "T10": {
+              "operating_lower": 38.770203225274905,
+              "operating_upper": 2.69629719669688,
+              "monitor": 12.963217628487921
+            },
+            "T7": {
+              "operating_lower": 38.3144232252749,
+              "operating_upper": 2.69629719669688,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.09199522527491,
+              "operating_upper": 11.54174919669688,
+              "monitor": 8.394487225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.3631212252749,
+              "operating_upper": 7.232939196696881,
+              "monitor": 8.556134628487921
+            },
+            "RX_1V1": {
+              "operating_lower": 27.96098822527491,
+              "operating_upper": 4.661447196696881,
+              "monitor": 7.3998692252749105
+            },
+            "T10": {
+              "operating_lower": 29.80363322527491,
+              "operating_upper": 4.930701196696881,
+              "monitor": 3.9966466284879223
+            },
+            "T7": {
+              "operating_lower": 29.34785322527491,
+              "operating_upper": 4.930701196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.755655225274914,
+              "operating_upper": 11.78968119669688,
+              "monitor": 5.058147225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 31.953365225274908,
+              "operating_upper": 8.57157919669688,
+              "monitor": 6.1463786284879225
+            },
+            "RX_1V1": {
+              "operating_lower": 24.57921822527491,
+              "operating_upper": 5.10203719669688,
+              "monitor": 4.018099225274911
+            },
+            "T10": {
+              "operating_lower": 26.71679522527491,
+              "operating_upper": 5.961078196696881,
+              "monitor": 0.9098096284879231
+            },
+            "T7": {
+              "operating_lower": 26.26101522527491,
+              "operating_upper": 5.961078196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.23879422527491,
+              "operating_upper": 11.47102219669688,
+              "monitor": 19.54128622527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.48781522527491,
+              "operating_upper": 5.6900131966968805,
+              "monitor": 17.680828628487923
+            },
+            "RX_1V1": {
+              "operating_lower": 39.34452022527491,
+              "operating_upper": 4.17732219669688,
+              "monitor": 18.783402225274912
+            },
+            "T10": {
+              "operating_lower": 38.827620225274906,
+              "operating_upper": 2.75469119669688,
+              "monitor": 13.020633628487921
+            },
+            "T7": {
+              "operating_lower": 38.3718402252749,
+              "operating_upper": 2.75469119669688,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.19232522527491,
+              "operating_upper": 11.50843019669688,
+              "monitor": 8.494817225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.99566022527491,
+              "operating_upper": 8.06290419669688,
+              "monitor": 9.188673628487923
+            },
+            "RX_1V1": {
+              "operating_lower": 28.08283222527491,
+              "operating_upper": 4.589932196696881,
+              "monitor": 7.521714225274911
+            },
+            "T10": {
+              "operating_lower": 29.94629922527491,
+              "operating_upper": 5.179269196696881,
+              "monitor": 4.139313628487922
+            },
+            "T7": {
+              "operating_lower": 29.490519225274912,
+              "operating_upper": 5.179269196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.863150225274914,
+              "operating_upper": 11.796640196696881,
+              "monitor": 5.165642225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.3806262252749,
+              "operating_upper": 9.39864419669688,
+              "monitor": 6.573639628487922
+            },
+            "RX_1V1": {
+              "operating_lower": 24.71291122527491,
+              "operating_upper": 5.01557019669688,
+              "monitor": 4.151793225274911
+            },
+            "T10": {
+              "operating_lower": 26.87686022527491,
+              "operating_upper": 6.099957196696881,
+              "monitor": 1.0698736284879233
+            },
+            "T7": {
+              "operating_lower": 26.42108022527491,
+              "operating_upper": 6.099957196696881,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": 0.4935916284879225,
+        "source_mOhm": 45,
+        "C25_effective_uF": 12.0,
+        "channel": "T10",
+        "criterion": "monitor"
+      }
+    },
+    "quote_8000h_divider_sensitivity": {
+      "u3_corners_V": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1088025769812089,
+        "maximum_dc": 1.1382525597379278,
+        "allowed_ripple_peak": 0.004
+      },
+      "u43_threshold_V": {
+        "minimum": 1.0537259023301706,
+        "maximum": 1.0713299896375716
+      },
+      "slow_fault_margin_mV": {
+        "SERDES_1V1": 3.0947245664468355,
+        "TX_1V1": 2.7158127615165775
+      },
+      "prior_120ohm_conditional_recovery_mV": {
+        "SERDES_1V1": -3.9772851593586567,
+        "TX_1V1": -7.3512708852613695
+      },
+      "staggered_loads": [
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.05027922527491,
+              "operating_upper": 11.351770196696881,
+              "monitor": 19.35277122527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 40.28824622527491,
+              "operating_upper": 2.20493019669688,
+              "monitor": 13.908257321342763
+            },
+            "RX_1V1": {
+              "operating_lower": 39.11740722527491,
+              "operating_upper": 3.9514291966968806,
+              "monitor": 18.55628922527491
+            },
+            "T10": {
+              "operating_lower": 38.5232552252749,
+              "operating_upper": 2.5728171966968802,
+              "monitor": 12.143265321342763
+            },
+            "T7": {
+              "operating_lower": 38.06747522527491,
+              "operating_upper": 2.5728171966968802,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 35.817795225274914,
+              "operating_upper": 11.37754019669688,
+              "monitor": 8.120287225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 31.548303225274914,
+              "operating_upper": 4.71133619669688,
+              "monitor": 5.168313321342764
+            },
+            "RX_1V1": {
+              "operating_lower": 27.63571422527491,
+              "operating_upper": 4.8684771966968805,
+              "monitor": 7.07459522527491
+            },
+            "T10": {
+              "operating_lower": 29.43629522527491,
+              "operating_upper": 4.3092241966968805,
+              "monitor": 3.056305321342763
+            },
+            "T7": {
+              "operating_lower": 28.98051522527491,
+              "operating_upper": 4.3092241966968805,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 12.0,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.465572225274904,
+              "operating_upper": 11.69138919669688,
+              "monitor": 4.768064225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 29.10252922527491,
+              "operating_upper": 6.082681196696881,
+              "monitor": 2.7225403213427635
+            },
+            "RX_1V1": {
+              "operating_lower": 24.223017225274912,
+              "operating_upper": 5.37343919669688,
+              "monitor": 3.6618992252749103
+            },
+            "T10": {
+              "operating_lower": 26.30057822527491,
+              "operating_upper": 5.510161196696881,
+              "monitor": -0.07941167865723653
+            },
+            "T7": {
+              "operating_lower": 25.84479822527491,
+              "operating_upper": 5.510161196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.188644225274906,
+              "operating_upper": 11.48769919669688,
+              "monitor": 19.49113622527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.0214142252749,
+              "operating_upper": 4.8457351966968805,
+              "monitor": 16.641424321342765
+            },
+            "RX_1V1": {
+              "operating_lower": 39.2830032252749,
+              "operating_upper": 4.120500196696881,
+              "monitor": 18.72188422527491
+            },
+            "T10": {
+              "operating_lower": 38.770203225274905,
+              "operating_upper": 2.69629719669688,
+              "monitor": 12.390214321342764
+            },
+            "T7": {
+              "operating_lower": 38.3144232252749,
+              "operating_upper": 2.69629719669688,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.09199522527491,
+              "operating_upper": 11.54174919669688,
+              "monitor": 8.394487225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.3631212252749,
+              "operating_upper": 7.232939196696881,
+              "monitor": 7.983131321342763
+            },
+            "RX_1V1": {
+              "operating_lower": 27.96098822527491,
+              "operating_upper": 4.661447196696881,
+              "monitor": 7.3998692252749105
+            },
+            "T10": {
+              "operating_lower": 29.80363322527491,
+              "operating_upper": 4.930701196696881,
+              "monitor": 3.4236433213427633
+            },
+            "T7": {
+              "operating_lower": 29.34785322527491,
+              "operating_upper": 4.930701196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 17.030675,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.755655225274914,
+              "operating_upper": 11.78968119669688,
+              "monitor": 5.058147225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 31.953365225274908,
+              "operating_upper": 8.57157919669688,
+              "monitor": 5.5733753213427635
+            },
+            "RX_1V1": {
+              "operating_lower": 24.57921822527491,
+              "operating_upper": 5.10203719669688,
+              "monitor": 4.018099225274911
+            },
+            "T10": {
+              "operating_lower": 26.71679522527491,
+              "operating_upper": 5.961078196696881,
+              "monitor": 0.3368063213427641
+            },
+            "T7": {
+              "operating_lower": 26.26101522527491,
+              "operating_upper": 5.961078196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 5,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 47.23879422527491,
+              "operating_upper": 11.47102219669688,
+              "monitor": 19.54128622527491
+            },
+            "SERDES_1V1": {
+              "operating_lower": 43.48781522527491,
+              "operating_upper": 5.6900131966968805,
+              "monitor": 17.107825321342766
+            },
+            "RX_1V1": {
+              "operating_lower": 39.34452022527491,
+              "operating_upper": 4.17732219669688,
+              "monitor": 18.783402225274912
+            },
+            "T10": {
+              "operating_lower": 38.827620225274906,
+              "operating_upper": 2.75469119669688,
+              "monitor": 12.447630321342764
+            },
+            "T7": {
+              "operating_lower": 38.3718402252749,
+              "operating_upper": 2.75469119669688,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 35,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 36.19232522527491,
+              "operating_upper": 11.50843019669688,
+              "monitor": 8.494817225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 34.99566022527491,
+              "operating_upper": 8.06290419669688,
+              "monitor": 8.615670321342765
+            },
+            "RX_1V1": {
+              "operating_lower": 28.08283222527491,
+              "operating_upper": 4.589932196696881,
+              "monitor": 7.521714225274911
+            },
+            "T10": {
+              "operating_lower": 29.94629922527491,
+              "operating_upper": 5.179269196696881,
+              "monitor": 3.5663103213427627
+            },
+            "T7": {
+              "operating_lower": 29.490519225274912,
+              "operating_upper": 5.179269196696881,
+              "monitor": null
+            }
+          }
+        },
+        {
+          "C25_effective_uF": 19.246459,
+          "source_mOhm": 45,
+          "margins_mV": {
+            "CORE_1V1": {
+              "operating_lower": 32.863150225274914,
+              "operating_upper": 11.796640196696881,
+              "monitor": 5.165642225274911
+            },
+            "SERDES_1V1": {
+              "operating_lower": 32.3806262252749,
+              "operating_upper": 9.39864419669688,
+              "monitor": 6.000636321342763
+            },
+            "RX_1V1": {
+              "operating_lower": 24.71291122527491,
+              "operating_upper": 5.01557019669688,
+              "monitor": 4.151793225274911
+            },
+            "T10": {
+              "operating_lower": 26.87686022527491,
+              "operating_upper": 6.099957196696881,
+              "monitor": 0.4968703213427643
+            },
+            "T7": {
+              "operating_lower": 26.42108022527491,
+              "operating_upper": 6.099957196696881,
+              "monitor": null
+            }
+          }
+        }
+      ],
+      "limiting_load_margin": {
+        "mV": -0.07941167865723653,
+        "source_mOhm": 45,
+        "C25_effective_uF": 12.0,
+        "channel": "T10",
+        "criterion": "monitor"
+      }
+    }
+  }
+}
