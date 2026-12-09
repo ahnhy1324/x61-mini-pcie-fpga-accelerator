@@ -1,0 +1,400 @@
+{
+  "source_PCB_sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7",
+  "csv_sha256": "9146d65abca9eac4f6cabd09ab93f655ee68f1e8e31f91888c3b8862038e2935",
+  "source_CAM_sha256": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "8ce3f04bca9e4b1c2e443f54273dbc5f3f9a13d0646bb8e541ca3eb5f9fd9b77",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "d373a32ef1cb9daaf482566aad542db7b39e607a39f079b95c45f7d2e42184d1",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "5251b2262e96d1c54ce60018b20e4404066dcedeaec26faa55d1c1f1e99e208a",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "10fb9d778b4ec0da9e64e6fb11b04de8c81d7fa3ceaa559b6d95f4aae0da6382",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "9c79ea9f970430005ca9fec945bb9a6d2ce5e9063cd1a3c67e24733985a4a964",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "3484ab6388a1378e064f137cecf09fdc67b0366769d166262d434cdd4be881ac",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "680303d08c6c20c3d8023df1715080db6232cc5ff2f88ba740e6ace2a9cac902",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "b20df2b536b7bac2cb0971f7f55f869f51fd164c8f89c03868290d0da90dcdd2",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "2b7be69152659fbad4ab15b6983d2cedc53c8894f36e1ff9dc38c04f79ff8d3b",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "baf048c8bdb0595366fe69ae7d54752ac77e276aaa3e17efa3b7049859361ba5"
+  },
+  "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
+  "small_via_count": 144,
+  "type_vii_count": 40,
+  "cam_copper_layers_cross_checked": 8,
+  "excellon_holes_and_slots": 656,
+  "largest_native_to_excellon_center_delta_mm": 0.000675,
+  "illustrative_radial_loss_mm": 0.02,
+  "source_capability": "https://www.pcbway.com/advanced-pcb-capabilities.html",
+  "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
+  "scenarios": [
+    {
+      "tool_diameter_mm": 0.15,
+      "open_bore_for_16_20_25um_wall_mm": [
+        0.118,
+        0.11,
+        0.1
+      ],
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 86,
+          "type_vii_positions": 19,
+          "nominal_tool_reference_ring_mm": 0.1,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+        },
+        {
+          "land_od_mm": 0.38,
+          "positions": 10,
+          "type_vii_positions": 0,
+          "nominal_tool_reference_ring_mm": 0.115,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.038556
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 48,
+          "type_vii_positions": 21,
+          "nominal_tool_reference_ring_mm": 0.12,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0433
+        }
+      ],
+      "land_od_required_with_illustrative_radial_loss_mm": 0.3424,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 0,
+      "type_vii_positions_without_space_for_that_land": 0,
+      "positions_below_0p1524mm_copper_gap": 0,
+      "positions_below_0p1524mm_copper_gap_type_vii": 0,
+      "minimum_foreign_copper_gap_mm": 0.23,
+      "minimum_foreign_copper_cam_xy_mm": [
+        127.65,
+        -93.75
+      ],
+      "minimum_foreign_copper_layer": "In5.Cu",
+      "hole_spacing": {
+        "small_class_only": {
+          "minimum_hole_gap_mm": 0.304427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        },
+        "both_via_classes": {
+          "minimum_hole_gap_mm": 0.304427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        }
+      },
+      "whole_board_both_via_classes": {
+        "minimum_hole_gap_mm": 0.3,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
+      }
+    },
+    {
+      "tool_diameter_mm": 0.182,
+      "open_bore_for_16_20_25um_wall_mm": [
+        0.15,
+        0.142,
+        0.132
+      ],
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 86,
+          "type_vii_positions": 19,
+          "nominal_tool_reference_ring_mm": 0.084,
+          "positions_below_project_0p100mm_ring": 86,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0073
+        },
+        {
+          "land_od_mm": 0.38,
+          "positions": 10,
+          "type_vii_positions": 0,
+          "nominal_tool_reference_ring_mm": 0.099,
+          "positions_below_project_0p100mm_ring": 10,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.022556
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 48,
+          "type_vii_positions": 21,
+          "nominal_tool_reference_ring_mm": 0.104,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0273
+        }
+      ],
+      "land_od_required_with_illustrative_radial_loss_mm": 0.3744,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 47,
+      "type_vii_positions_without_space_for_that_land": 8,
+      "positions_below_0p1524mm_copper_gap": 0,
+      "positions_below_0p1524mm_copper_gap_type_vii": 0,
+      "minimum_foreign_copper_gap_mm": 0.214,
+      "minimum_foreign_copper_cam_xy_mm": [
+        127.65,
+        -93.75
+      ],
+      "minimum_foreign_copper_layer": "In5.Cu",
+      "hole_spacing": {
+        "small_class_only": {
+          "minimum_hole_gap_mm": 0.288427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        },
+        "both_via_classes": {
+          "minimum_hole_gap_mm": 0.272427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        }
+      },
+      "whole_board_both_via_classes": {
+        "minimum_hole_gap_mm": 0.268,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
+      }
+    },
+    {
+      "tool_diameter_mm": 0.19,
+      "open_bore_for_16_20_25um_wall_mm": [
+        0.158,
+        0.15,
+        0.14
+      ],
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 86,
+          "type_vii_positions": 19,
+          "nominal_tool_reference_ring_mm": 0.08,
+          "positions_below_project_0p100mm_ring": 86,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0033
+        },
+        {
+          "land_od_mm": 0.38,
+          "positions": 10,
+          "type_vii_positions": 0,
+          "nominal_tool_reference_ring_mm": 0.095,
+          "positions_below_project_0p100mm_ring": 10,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.018556
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 48,
+          "type_vii_positions": 21,
+          "nominal_tool_reference_ring_mm": 0.1,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+        }
+      ],
+      "land_od_required_with_illustrative_radial_loss_mm": 0.3824,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 60,
+      "type_vii_positions_without_space_for_that_land": 11,
+      "positions_below_0p1524mm_copper_gap": 0,
+      "positions_below_0p1524mm_copper_gap_type_vii": 0,
+      "minimum_foreign_copper_gap_mm": 0.21,
+      "minimum_foreign_copper_cam_xy_mm": [
+        127.65,
+        -93.75
+      ],
+      "minimum_foreign_copper_layer": "In5.Cu",
+      "hole_spacing": {
+        "small_class_only": {
+          "minimum_hole_gap_mm": 0.284427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        },
+        "both_via_classes": {
+          "minimum_hole_gap_mm": 0.264427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        }
+      },
+      "whole_board_both_via_classes": {
+        "minimum_hole_gap_mm": 0.26,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
+      }
+    },
+    {
+      "tool_diameter_mm": 0.2,
+      "open_bore_for_16_20_25um_wall_mm": [
+        0.168,
+        0.16,
+        0.15
+      ],
+      "land_classes": [
+        {
+          "land_od_mm": 0.35,
+          "positions": 86,
+          "type_vii_positions": 19,
+          "nominal_tool_reference_ring_mm": 0.075,
+          "positions_below_project_0p100mm_ring": 86,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": -0.0017
+        },
+        {
+          "land_od_mm": 0.38,
+          "positions": 10,
+          "type_vii_positions": 0,
+          "nominal_tool_reference_ring_mm": 0.09,
+          "positions_below_project_0p100mm_ring": 10,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.013556
+        },
+        {
+          "land_od_mm": 0.39,
+          "positions": 48,
+          "type_vii_positions": 21,
+          "nominal_tool_reference_ring_mm": 0.095,
+          "positions_below_project_0p100mm_ring": 48,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0183
+        }
+      ],
+      "land_od_required_with_illustrative_radial_loss_mm": 0.3924,
+      "positions_without_space_for_that_land_at_0p130mm_copper_gap": 88,
+      "type_vii_positions_without_space_for_that_land": 18,
+      "positions_below_0p1524mm_copper_gap": 0,
+      "positions_below_0p1524mm_copper_gap_type_vii": 0,
+      "minimum_foreign_copper_gap_mm": 0.205,
+      "minimum_foreign_copper_cam_xy_mm": [
+        127.65,
+        -93.75
+      ],
+      "minimum_foreign_copper_layer": "In5.Cu",
+      "hole_spacing": {
+        "small_class_only": {
+          "minimum_hole_gap_mm": 0.279427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        },
+        "both_via_classes": {
+          "minimum_hole_gap_mm": 0.254427,
+          "limiting_excellon_pair_mm": [
+            [
+              121.435,
+              -84.125
+            ],
+            [
+              121.91,
+              -84.19
+            ]
+          ],
+          "pairs_below_project_0p250mm": 0,
+          "pair_details": []
+        }
+      },
+      "whole_board_both_via_classes": {
+        "minimum_hole_gap_mm": 0.25,
+        "limiting_excellon_pair_mm": [
+          [
+            105.5,
+            -81.6
+          ],
+          [
+            106.0,
+            -81.6
+          ]
+        ],
+        "pairs_below_project_0p250mm": 0,
+        "pairs_by_nominal_size_mm": {},
+        "pair_details": []
+      }
+    }
+  ],
+  "diagram_sha256": "de283338bdd3d0aa3c7d17cc3cedaef33f846505d6cef66f0012bd79ab227da8"
+}

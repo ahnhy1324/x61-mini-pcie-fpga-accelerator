@@ -189,9 +189,9 @@ def contact_mask_checks(archive, hashes, folder, board, faces, spans, edge_y, pa
     return mask
 
 
-def audit(package):
-    board = pcb.LoadBoard(str(BOARD))
-    stack = read_stack(BOARD)
+def audit(package, pcb_path=BOARD):
+    board = pcb.LoadBoard(str(pcb_path))
+    stack = read_stack(pcb_path)
     outline_set = pcb.SHAPE_POLY_SET()
     assert board.GetBoardPolygonOutlines(outline_set)
     outline = polyset(outline_set)
@@ -211,7 +211,7 @@ def audit(package):
     with ZipFile(package) as archive, TemporaryDirectory() as temp:
         source, hashes, expected_fill = fabrication_evidence(archive)
         assert stack['source_sha256'] == source
-        assert BOARD.read_bytes() == archive.read(f'Hardware/Card/{BOARD.name}')
+        assert pcb_path.read_bytes() == archive.read(f'Hardware/Card/{pcb_path.name}')
         key = check_key(cam_outline(archive, Path(temp), hashes), spans, edge_y)
         assert key == {'center_cam_x_mm': 111.15, 'arc_center_cam_y_mm': -117.7,
                        'root_radius_mm': .75, 'depth_from_leading_edge_mm': 4.0}
@@ -356,6 +356,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--package', type=Path, default=REVIEW)
+    parser.add_argument('--pcb', type=Path, default=BOARD)
     args = parser.parse_args()
-    result = audit(args.package)
+    result = audit(args.package, args.pcb)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')

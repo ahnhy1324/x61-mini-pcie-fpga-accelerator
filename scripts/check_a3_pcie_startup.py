@@ -40,11 +40,17 @@ DIVIDERS = (
 )
 A3_NETS = {
     '/CLKREQ_N': 'J1.7 R3.1',
-    '/REFCLK_P': 'J1.13 C3.1',
-    '/REFCLK_N': 'J1.11 C4.1',
+    '/REFCLK_P': 'J1.13 C3.1 R1.1',
+    '/REFCLK_N': 'J1.11 C4.1 R2.1',
+    '/FPGA_TX_P': 'U1.W4 C1.1',
+    '/FPGA_TX_N': 'U1.W5 C2.1',
+    '/HOST_RX_P': 'C1.2 J1.25',
+    '/HOST_RX_N': 'C2.2 J1.23',
+    '/HOST_TX_P': 'J1.33 U1.Y5',
+    '/HOST_TX_N': 'J1.31 U1.Y6',
     '/CLK_AC_P': 'C3.2 U1.Y11',
     '/CLK_AC_N': 'C4.2 U1.Y12',
-    'GND': 'R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.2 U42.4 U43.3 U43.6 U43.17 '
+    'GND': 'R1.2 R2.2 R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.2 U42.4 U43.3 U43.6 U43.17 '
            'U44.1 U44.2 C169.2',
     'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 R167.1 U20.1 U20.14 U22.14 '
                      'U42.1 U42.5 U42.6 U43.1 U43.2 U43.4 U44.6 C169.1 U8.1',
@@ -73,7 +79,9 @@ A3_NETS = {
     'CFG2': 'R17.2 U1.R4',
 }
 A3_EXACT = {
-    '/CLKREQ_N', 'MONITOR_PG_REF', 'INPUT_OK', 'IO_OK', 'CORE_EN', 'CORE_GROUP_OK', 'AUX_EN',
+    '/CLKREQ_N', '/REFCLK_P', '/REFCLK_N', '/CLK_AC_P', '/CLK_AC_N',
+    '/HOST_RX_P', '/HOST_RX_N', '/HOST_TX_P', '/HOST_TX_N', '/FPGA_TX_P', '/FPGA_TX_N',
+    'MONITOR_PG_REF', 'INPUT_OK', 'IO_OK', 'CORE_EN', 'CORE_GROUP_OK', 'AUX_EN',
     'AUX_GROUP_OK', 'PROGRAM_N', 'INIT_N', 'DONE', 'PERST_N', 'PERST_1V8_N', 'SPI_CS_N',
     'THERMAL_FAULT_H', 'unconnected-(U44-CT-Pad5)', 'SENSE_VIN_PROTECTED',
 }
@@ -128,7 +136,11 @@ def inspect_a3(nets, parts, dnp):
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
             raise ValueError(f'{ref}: expected {mpn}, observed {fitted_mpn or value}')
-    for ref, expected in {'R3': 0, 'R4': 4700, 'R5': 100000, 'R20': 10000, 'R23': 4700,
+    if not {'R1', 'R2'} <= dnp or any(ref in dnp for ref in ('C1', 'C2', 'C3', 'C4', 'R3')):
+        raise ValueError('A3 requires fitted coupling capacitors and CLKREQ strap, with R1/R2 unpopulated')
+    if any(parts[ref][0].split()[0] != '100n' for ref in ('C1', 'C2', 'C3', 'C4')):
+        raise ValueError('A3 expects 100 nF for each data TX and reference clock coupling capacitor')
+    for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 100000, 'R20': 10000, 'R23': 4700,
                           'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000,
                           'R167': 100000}.items():
         if resistance(parts, ref) != expected:
@@ -166,7 +178,7 @@ def inspect_a3(nets, parts, dnp):
                        if row['net'] == 'CT_VIN_MONITOR' and row['fitted']) / 1000
     timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf)
     del timing['tmp302_typical_startup_ms']
-    sensor_valid_min, sensor_valid_max = 20, 35  # TMP303 §7.5, after U42 VS crosses 1.4 V.
+    sensor_valid_min, sensor_valid_max = 20, 35  # TMP303 짠7.5, after U42 VS crosses 1.4 V.
     later_stages = timing['serial_subtotal_with_u43_estimate_ms'] - timing['u20_input_model_max_ms']
     # The clocks run in parallel and start at different voltage thresholds. This
     # comparison aligns their start times and excludes U44 propagation/settling.

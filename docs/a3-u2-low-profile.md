@@ -2,6 +2,9 @@
 
 [현행 TMP303C + TPS3898A 시험판](#tmp303c--tps3898a-개선-시험판) · [같은 판본의 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
 
+
+현행 보드의 REFCLK 수정과 클럭·데이터 기준면, 접지 귀환, X61 종단 검토를 추가했다. [배선 전후와 계측 조건](a3-pcie-signal-review.md)
+
 ## 이전 TMP302 시험판과 U2 변경
 
 U2를 TI TPS259470ARPWR로 바꾸고 Sheet 2와 8층 PCB를 갱신했다. 조립 STEP의 U2 높이는 **1.00 mm**로 하면 한도 1.35 mm까지 **0.35 mm**가 남는다. C167 680 pF는 보호 출력의 상승 속도를 설정하고, C168 220 nF는 하면에서 IN–GND의 바이패스를 보강한다. IO_OK 비아를 0.30 mm 옮겼다. 카드 실물 삽입 여유는 X61 소켓과 하부 섀시에서 확인한다. [TI 전기 특성과 RPW0010A 도면](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [TDK C168 규격](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X6S1A224K030BC)

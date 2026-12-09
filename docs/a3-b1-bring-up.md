@@ -46,7 +46,7 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 ## 4. PCIe 시간과 X61 교차 확인
 
-공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. REFCLK는 차동 프로빙 가능한 인터포저나 계측되는 픽스처에서 관측한다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. B1에는 PERST# 지연 회로가 없으므로 DUT 선행 투입과 호스트 동시 투입을 시험 기록에서 구별한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
+공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. REFCLK는 차동 프로빙 가능한 인터포저나 계측되는 픽스처에서 관측한다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1에는 PERST# 지연 회로가 없으므로 DUT 선행 투입과 호스트 동시 투입을 시험 기록에서 구별한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
 B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 CN10 옵션을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
 

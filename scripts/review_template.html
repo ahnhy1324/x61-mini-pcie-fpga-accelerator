@@ -19,11 +19,11 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#overview">B1 벤치</a><a href="#visual">B1 도면</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·열 검토 이력</a><a href="manufacturing.html">제작 견적</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#overview">B1 벤치</a><a href="#visual">B1 도면</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="current-a3" aria-labelledby="current-a3-title">
 <div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
-<p class="muted small">상·하면 인출 19곳을 수정했습니다. <a href="a3-direct-monitor/a3-tps3898-escape-comparison.svg">45° 배선 수정 전후</a></p>
+<p class="muted small">C4·R1 근처 REFCLK 최소 트랙 간격 0.156 → 0.200 mm. <a href="assets/artwork/card-tps3898/A3-REFCLK-spacing.svg">상면 배선 전후</a> · <a href="../docs/a3-pcie-signal-review.md">PCIe 귀환·종단·측정</a> · <a href="a3-direct-monitor/a3-tps3898-escape-comparison.svg">이전 인출 19곳 수정</a></p>
 <div class="summary">
 <article class="summary-card" id="current-schematic">
 <div class="intro"><div><h3>17장 회로도와 KiCad 원본</h3><label for="currentSchematicView">시트</label> <select id="currentSchematicView"></select></div></div>

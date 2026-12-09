@@ -22,7 +22,7 @@
       "hardware/x61_accel_a3/x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
       "hardware/x61_accel_a3/x61_hw.kicad_sym": "e05c75670348a4cce853d322d069f57bc1cb26eb672307644388664fad9e00a3"
     },
-    "pcb_sha256": "4cf4e0d71b1aa60e8cf3002e54cb082a79fd0843a7169d0fb10dc49b1346ccc1",
+    "pcb_sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7",
     "net_membership_sha256": "0faa71b8656d2cdbdac2495bb0beb1a985d687609266b15a91747ff488d4feaf",
     "net_count": 425,
     "connections": {
@@ -32,11 +32,37 @@
       ],
       "/REFCLK_P": [
         "C3.1",
-        "J1.13"
+        "J1.13",
+        "R1.1"
       ],
       "/REFCLK_N": [
         "C4.1",
-        "J1.11"
+        "J1.11",
+        "R2.1"
+      ],
+      "/FPGA_TX_P": [
+        "C1.1",
+        "U1.W4"
+      ],
+      "/FPGA_TX_N": [
+        "C2.1",
+        "U1.W5"
+      ],
+      "/HOST_RX_P": [
+        "C1.2",
+        "J1.25"
+      ],
+      "/HOST_RX_N": [
+        "C2.2",
+        "J1.23"
+      ],
+      "/HOST_TX_P": [
+        "J1.33",
+        "U1.Y5"
+      ],
+      "/HOST_TX_N": [
+        "J1.31",
+        "U1.Y6"
       ],
       "/CLK_AC_P": [
         "C3.2",
@@ -48,8 +74,10 @@
       ],
       "GND": [
         "C169.2",
+        "R1.2",
         "R17.1",
         "R19.1",
+        "R2.2",
         "R3.2",
         "R5.2",
         "U20.6",

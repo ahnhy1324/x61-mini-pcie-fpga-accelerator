@@ -70,7 +70,6 @@
     ],
     "new_track_angles_off_45": 0,
     "sharp_track_joins": 0,
-    "matching_reference_plane_windows": 24,
     "ground_footprint_area_mm2": {
       "In1.Cu": [
         1006.0491678,
@@ -134,7 +133,24 @@
       "changed_ipc_land_records": 10
     },
     "actual_drill_and_slot_count": 656,
-    "Type_VII_count": 168
+    "Type_VII_count": 168,
+    "refclk_escape": {
+      "prior_minimum_F_Cu_track_spacing_mm": 0.156048,
+      "minimum_F_Cu_track_spacing_mm": 0.2,
+      "changed_layer": "F.Cu",
+      "new_vertices_mm": [
+        [
+          116.025,
+          111.6
+        ],
+        [
+          116.375,
+          111.95
+        ]
+      ],
+      "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place."
+    },
+    "reference_plane_windows": 60
   },
   "edge": {
     "outline_mm": [
@@ -223,15 +239,205 @@
       "depth_from_leading_edge_mm": 4.0
     },
     "contact_mask_cam": {
-      "nominal_mask_openings_each_face": 26,
-      "nominal_web_mm": 0.2,
-      "paste_openings_each_face": 0,
-      "full_depth_ganged_opening_mm": 2.55,
-      "maximum_additional_copper_exposure_at_full_depth_mm2": 0.118553,
-      "modeled_front_only_opening_mm": 1.6,
-      "opening_screen_margin_mm": 0.05,
-      "front_only_additional_exposure_mm2": 0,
-      "details": "Checks/A3-TPS3898-contact-edge-audit.json"
+      "F.Cu": {
+        "individual_mask_openings": 26,
+        "minimum_intra_bank_mask_web_mm": 0.2,
+        "paste_openings": 0,
+        "optional_cam_windows": [
+          {
+            "pin_count": 8,
+            "cases": [
+              {
+                "cam_xy_mm": [
+                  102.8,
+                  -120.95,
+                  109.2,
+                  -118.4
+                ],
+                "depth_from_leading_edge_mm": 2.55,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0325,
+                "affected_nets": [
+                  "/CLKREQ_N",
+                  "/REFCLK_N",
+                  "/REFCLK_P",
+                  "GND"
+                ]
+              },
+              {
+                "cam_xy_mm": [
+                  102.8,
+                  -120.95,
+                  109.2,
+                  -118.85
+                ],
+                "depth_from_leading_edge_mm": 2.1,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              },
+              {
+                "cam_xy_mm": [
+                  102.8,
+                  -120.95,
+                  109.2,
+                  -119.35
+                ],
+                "depth_from_leading_edge_mm": 1.6,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              }
+            ]
+          },
+          {
+            "pin_count": 18,
+            "cases": [
+              {
+                "cam_xy_mm": [
+                  112.4,
+                  -120.95,
+                  126.8,
+                  -118.4
+                ],
+                "depth_from_leading_edge_mm": 2.55,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.115,
+                "affected_nets": [
+                  "/HOST_RX_N",
+                  "/HOST_RX_P",
+                  "/HOST_TX_N",
+                  "/HOST_TX_P",
+                  "GND",
+                  "SLOT_3V3"
+                ]
+              },
+              {
+                "cam_xy_mm": [
+                  112.4,
+                  -120.95,
+                  126.8,
+                  -118.85
+                ],
+                "depth_from_leading_edge_mm": 2.1,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              },
+              {
+                "cam_xy_mm": [
+                  112.4,
+                  -120.95,
+                  126.8,
+                  -119.35
+                ],
+                "depth_from_leading_edge_mm": 1.6,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              }
+            ]
+          }
+        ]
+      },
+      "B.Cu": {
+        "individual_mask_openings": 26,
+        "minimum_intra_bank_mask_web_mm": 0.2,
+        "paste_openings": 0,
+        "optional_cam_windows": [
+          {
+            "pin_count": 8,
+            "cases": [
+              {
+                "cam_xy_mm": [
+                  103.2,
+                  -120.95,
+                  109.6,
+                  -118.4
+                ],
+                "depth_from_leading_edge_mm": 2.55,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.03125,
+                "affected_nets": [
+                  "GND",
+                  "SLOT_3V3"
+                ]
+              },
+              {
+                "cam_xy_mm": [
+                  103.2,
+                  -120.95,
+                  109.6,
+                  -118.85
+                ],
+                "depth_from_leading_edge_mm": 2.1,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              },
+              {
+                "cam_xy_mm": [
+                  103.2,
+                  -120.95,
+                  109.6,
+                  -119.35
+                ],
+                "depth_from_leading_edge_mm": 1.6,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              }
+            ]
+          },
+          {
+            "pin_count": 18,
+            "cases": [
+              {
+                "cam_xy_mm": [
+                  112.8,
+                  -120.95,
+                  127.2,
+                  -118.4
+                ],
+                "depth_from_leading_edge_mm": 2.55,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.118553,
+                "affected_nets": [
+                  "GND",
+                  "PERST_N",
+                  "SLOT_3V3"
+                ]
+              },
+              {
+                "cam_xy_mm": [
+                  112.8,
+                  -120.95,
+                  127.2,
+                  -118.85
+                ],
+                "depth_from_leading_edge_mm": 2.1,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.009147,
+                "affected_nets": [
+                  "SLOT_3V3"
+                ]
+              },
+              {
+                "cam_xy_mm": [
+                  112.8,
+                  -120.95,
+                  127.2,
+                  -119.35
+                ],
+                "depth_from_leading_edge_mm": 1.6,
+                "screen_margin_mm": 0.05,
+                "extra_copper_exposure_mm2": 0.0,
+                "affected_nets": []
+              }
+            ]
+          }
+        ]
+      }
     },
     "continuous_bevel_before_key_routing": {
       "cam_x_mm": [
@@ -633,7 +839,7 @@
       "modified": 144,
       "violations": {
         "annular_width": 96,
-        "hole_clearance": 207
+        "hole_clearance": 205
       },
       "opens": 0,
       "parity": 0,
@@ -656,7 +862,7 @@
       "modified": 144,
       "violations": {
         "annular_width": 96,
-        "hole_clearance": 208
+        "hole_clearance": 209
       },
       "opens": 0,
       "parity": 0,
@@ -679,7 +885,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 211
+        "hole_clearance": 208
       },
       "opens": 0,
       "parity": 0,
@@ -707,7 +913,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 214
+        "hole_clearance": 207
       },
       "opens": 0,
       "parity": 0,
@@ -735,7 +941,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 207
+        "hole_clearance": 209
       },
       "opens": 0,
       "parity": 0,
@@ -767,14 +973,14 @@
     "basis": "All via drill centers from Excellon matched to physical KiCad copper on all eight layers. Nearest foreign copper uses pad, trace, via land and filled zone geometry.",
     "registration_basis": "Ring includes nominal design-to-export center offset. The separate 20 um radial allowance is a sensitivity case.",
     "compensated_kiCad_hole_clearance_records": {
-      "pad / via": 22,
-      "via / via": 107,
-      "via / zone": 82
+      "pad / via": 23,
+      "via / via": 108,
+      "via / zone": 77
     },
     "compensated_kiCad_distinct_item_pairs": {
-      "pad / via": 22,
-      "via / via": 14,
-      "via / zone": 82
+      "pad / via": 23,
+      "via / via": 15,
+      "via / zone": 77
     },
     "cases": [
       {
@@ -1110,5 +1316,24 @@
     "schematic_parity": 0,
     "schematic_components": 313,
     "schematic_nets": 425
+  },
+  "refclk_routing_check": {
+    "prior_minimum_F_Cu_track_spacing_mm": 0.156048,
+    "minimum_F_Cu_track_spacing_mm": 0.2,
+    "changed_layer": "F.Cu",
+    "new_vertices_mm": [
+      [
+        116.025,
+        111.6
+      ],
+      [
+        116.375,
+        111.95
+      ]
+    ],
+    "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place.",
+    "all_via_locations_rechecked": 650,
+    "nearest_foreign_copper_distances_changed": 0,
+    "compensated_drc_basis": "KiCad 9.0.7 reports on copies with the original fill and changed via drill sizes. Counts are tool observations. Geometry thresholds use the separate exact distance tables."
   }
 }

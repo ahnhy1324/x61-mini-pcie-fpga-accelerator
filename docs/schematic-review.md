@@ -75,7 +75,7 @@ TP4의 `PG_IO` 등 raw PG는 진단용으로 남고 TP5와 PG LED는 `ALL_RAILS_
 
 ## 유지한 인터페이스 수정
 
-R1/R2 REFCLK shunt는 기본 DNP이며 C3/C4 AC coupling은 유지합니다. source-terminated PCIe 호스트를 기준으로 EXTREF bias 활성화·내부 종단 Hi-Z 조건을 요구합니다. 이를 FPGA 설정 코드 구현 완료로 해석하지 않습니다. 데이터 RX 종단과 REFCLK 종단도 구분합니다. [PCI-SIG slide 17](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/639/7851.PCIe_5F00_designGuides.pdf), [ECP5 SERDES 지침](https://www.latticesemi.com/view_document?document_id=50463).
+R1/R2 REFCLK 션트는 기본 DNP이며, C3/C4 100 nF는 실장합니다. EXTREF 내부 bias를 사용합니다. 소스에서 종단되는 출력이 확인되면 입력 Hi-Z부터 계측하고, 필요하면 100 Ω 내부 차동 종단의 파형을 비교합니다. R1/R2를 실장할 경우 커패시터 앞의 호스트 쪽에 DC 귀환을 제공합니다. [X61 클럭 경로와 종단 판단](a3-pcie-signal-review.md#x61-wwan-클럭과-종단)
 
 벤치 DET_WAKE는 host FFC 5 V의 3.6 kΩ/6.8 kΩ 분압으로 외부 DUT 전원과 독립합니다. host 5 V는 이 검출 회로만 공급하며 DUT rail에 연결하지 않습니다. DUT 전원은 전류 제한형 외부 PSU에서 공급하고 passive shunt로 측정합니다. PWR_EN은 감시 신호이며 전원 스위치가 아닙니다. 두 FFC의 고속 경로는 분리되어 있고 케이블을 전원이 꺼진 상태에서 이동합니다. [Raspberry Pi PCIe 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf), [B1 배선·전력 조건](bench-routing.md).
 

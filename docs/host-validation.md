@@ -39,6 +39,8 @@ Wistron **06216-1 / KS note-3, Rev -1** 공개 회로도의 23·42·73장을 대
 | 36/38 | ICH8-M USB Port 2 −/+ | Mini Card 접점의 USB와 카드 분리 상태에서 쓰는 프로그래밍용 USB-C는 별개 |
 | 2/24/52 | VCC3WAN | 세 3.3 V 접점. 73장의 Q75 전원 스위치와 WWAN 장착 옵션을 확인 |
 
+공개 X61 회로도에서 CN10.13/11은 U67의 SRC0+/−에 직접 연결된다. CN10.7은 R855를 거쳐 SRC4의 OE4#에 해당하는 CLKREQ_ROBSON 넷과 이어진다. WWAN 클럭의 존재와 CN10.7 상태를 각각 계측한다. [U67 회로](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=18) · [A3 종단과 시험 절차](a3-pcie-signal-review.md)
+
 CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵션이 표시돼 있다. 06216-1의 회로상 근거를 확보했으며 사용자 기기의 FRU와 옵션은 아직 미확인이다. 실물 검증은 해당 슬롯의 3.3 V와 PERST#/REFCLK 파형, 알려진 PCIe 카드의 POST·열거, 실제 부하에서 전압 강하 순으로 기록한다. [WWAN 전원 스위치, 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
 
 CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. 카드는 Mini Card 규격에 따라 39·41을 2·24·52와 묶으므로 X61 삽입 전 두 핀의 실제 상태를 확인한다. 최신 85°C 배선 모델에서 주 전원 2·24·52만 공급할 때, 5개 접점 대비 접점부터 전원 선택기까지 저항은 30.897→39.877 mΩ, 입력 전류는 450.73→451.41 mA, 부하 인가 후 저전압 복귀 여유는 **15.569→11.325 mV**다. 세 접점 모델에서 공급 전압이 추가로 **10.799 mV** 낮아지거나 직렬 저항이 추가로 **23.826 mΩ** 높아지면 각각 여유가 0이 된다. Q75, 메인보드 배선, 노후 접점, 실제 기동 파형을 포함한 공급 경계는 실기기에서 확인한다. [3핀·5핀 모델](data/card-manual-review/x61-cn10-contact-sensitivity.json) · [공급 전압·직렬 저항 민감도](data/a3-review-findings.json)

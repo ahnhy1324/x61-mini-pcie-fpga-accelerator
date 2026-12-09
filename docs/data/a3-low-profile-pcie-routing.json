@@ -1,0 +1,685 @@
+{
+  "scope": "KiCad track centerlines and saved copper geometry. No extracted delay, impedance, eye or jitter result.",
+  "pairs": {
+    "FPGA_TX": {
+      "P_mm": 3.759928,
+      "N_mm": 3.759928,
+      "length_difference_mm": 0.0,
+      "signal_vias_per_leg": 2,
+      "same_layer_track_copper_clearances": {
+        "B.Cu": {
+          "distance_mm": 0.492936,
+          "nearest_xy_mm": [
+            [
+              109.684809,
+              108.106857
+            ],
+            [
+              110.140215,
+              107.918201
+            ]
+          ]
+        },
+        "F.Cu": {
+          "distance_mm": 0.2,
+          "nearest_xy_mm": [
+            [
+              109.925,
+              109.4
+            ],
+            [
+              110.125,
+              109.4
+            ]
+          ]
+        }
+      }
+    },
+    "HOST_RX": {
+      "P_mm": 13.457984,
+      "N_mm": 13.457985,
+      "length_difference_mm": 1e-06,
+      "signal_vias_per_leg": 2,
+      "same_layer_track_copper_clearances": {
+        "B.Cu": {
+          "distance_mm": 0.299566,
+          "nearest_xy_mm": [
+            [
+              115.23965,
+              117.498312
+            ],
+            [
+              115.451475,
+              117.710137
+            ]
+          ]
+        },
+        "F.Cu": {
+          "distance_mm": 0.199999,
+          "nearest_xy_mm": [
+            [
+              115.5,
+              116.25
+            ],
+            [
+              115.699999,
+              116.25
+            ]
+          ]
+        }
+      }
+    },
+    "HOST_TX": {
+      "P_mm": 22.793136,
+      "N_mm": 22.793127,
+      "length_difference_mm": 9e-06,
+      "signal_vias_per_leg": 2,
+      "same_layer_track_copper_clearances": {
+        "B.Cu": {
+          "distance_mm": 0.199999,
+          "nearest_xy_mm": [
+            [
+              111.181689,
+              109.42311
+            ],
+            [
+              111.32311,
+              109.28169
+            ]
+          ]
+        },
+        "F.Cu": {
+          "distance_mm": 0.2,
+          "nearest_xy_mm": [
+            [
+              119.1,
+              109.28
+            ],
+            [
+              118.9,
+              109.28
+            ]
+          ]
+        }
+      }
+    },
+    "REFCLK": {
+      "P_mm": 21.031878,
+      "N_mm": 21.119747,
+      "length_difference_mm": 0.087869,
+      "signal_vias_per_leg": 2,
+      "same_layer_track_copper_clearances": {
+        "B.Cu": {
+          "distance_mm": 0.199999,
+          "nearest_xy_mm": [
+            [
+              107.699999,
+              115.937501
+            ],
+            [
+              107.5,
+              115.937501
+            ]
+          ]
+        },
+        "F.Cu": {
+          "distance_mm": 0.2,
+          "nearest_xy_mm": [
+            [
+              116.9,
+              115.575
+            ],
+            [
+              117.1,
+              115.575
+            ]
+          ]
+        }
+      }
+    },
+    "CLK_AC": {
+      "P_mm": 2.901076,
+      "N_mm": 2.901076,
+      "length_difference_mm": 0.0,
+      "signal_vias_per_leg": 0,
+      "same_layer_track_copper_clearances": {
+        "F.Cu": {
+          "distance_mm": 0.2,
+          "nearest_xy_mm": [
+            [
+              115.7025,
+              109.12
+            ],
+            [
+              115.9025,
+              109.12
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "routes": {
+    "CLK_AC_N": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 2.901076
+      },
+      "vias": [],
+      "ends": [
+        "C4.2",
+        "U1.Y12"
+      ]
+    },
+    "CLK_AC_P": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 2.901076
+      },
+      "vias": [],
+      "ends": [
+        "C3.2",
+        "U1.Y11"
+      ]
+    },
+    "FPGA_TX_N": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 2.46673,
+        "B.Cu": 1.293198
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            110.2,
+            107.2
+          ],
+          "common_ground_via_xy_mm": [
+            109.225,
+            108.8
+          ],
+          "center_distance_mm": 1.873666,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        },
+        {
+          "xy_mm": [
+            110.425,
+            108.4
+          ],
+          "common_ground_via_xy_mm": [
+            109.225,
+            108.8
+          ],
+          "center_distance_mm": 1.264911,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        }
+      ],
+      "ends": [
+        "C2.1",
+        "U1.W5"
+      ]
+    },
+    "FPGA_TX_P": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 2.46673,
+        "B.Cu": 1.293198
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            109.4,
+            107.2
+          ],
+          "common_ground_via_xy_mm": [
+            109.225,
+            108.8
+          ],
+          "center_distance_mm": 1.609542,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        },
+        {
+          "xy_mm": [
+            109.625,
+            108.4
+          ],
+          "common_ground_via_xy_mm": [
+            109.225,
+            108.8
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        }
+      ],
+      "ends": [
+        "C1.1",
+        "U1.W4"
+      ]
+    },
+    "HOST_RX_N": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 11.926614,
+        "B.Cu": 1.531371
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            115.2,
+            118.05
+          ],
+          "common_ground_via_xy_mm": [
+            114.7,
+            117.15
+          ],
+          "center_distance_mm": 1.029563,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.090278,
+            "In6.Cu": 0.090278
+          }
+        },
+        {
+          "xy_mm": [
+            116.0,
+            116.85
+          ],
+          "common_ground_via_xy_mm": [
+            114.7,
+            117.15
+          ],
+          "center_distance_mm": 1.334166,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.090278,
+            "In6.Cu": 0.090278
+          }
+        }
+      ],
+      "ends": [
+        "C2.2",
+        "J1.23"
+      ]
+    },
+    "HOST_RX_P": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 12.857985,
+        "B.Cu": 0.599999
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            115.2,
+            116.85
+          ],
+          "common_ground_via_xy_mm": [
+            114.7,
+            117.15
+          ],
+          "center_distance_mm": 0.583095,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.090278,
+            "In6.Cu": 0.090278
+          }
+        },
+        {
+          "xy_mm": [
+            115.2,
+            117.449999
+          ],
+          "common_ground_via_xy_mm": [
+            114.7,
+            117.15
+          ],
+          "center_distance_mm": 0.583095,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.090278,
+            "In6.Cu": 0.090278
+          }
+        }
+      ],
+      "ends": [
+        "C1.2",
+        "J1.25"
+      ]
+    },
+    "HOST_TX_N": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 13.916064,
+        "B.Cu": 8.877063
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            111.6,
+            108.82
+          ],
+          "common_ground_via_xy_mm": [
+            112.825,
+            107.695
+          ],
+          "center_distance_mm": 1.663205,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.090612,
+            "In6.Cu": 0.090612
+          }
+        },
+        {
+          "xy_mm": [
+            118.6,
+            108.4
+          ],
+          "common_ground_via_xy_mm": [
+            119.0,
+            108.0
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.084851,
+            "In6.Cu": 0.084851
+          }
+        }
+      ],
+      "ends": [
+        "J1.31",
+        "U1.Y6"
+      ]
+    },
+    "HOST_TX_P": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 12.839118,
+        "B.Cu": 9.954018
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            110.8,
+            108.82
+          ],
+          "common_ground_via_xy_mm": [
+            109.225,
+            108.8
+          ],
+          "center_distance_mm": 1.575127,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        },
+        {
+          "xy_mm": [
+            119.4,
+            108.4
+          ],
+          "common_ground_via_xy_mm": [
+            119.0,
+            108.0
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.084851,
+            "In6.Cu": 0.084851
+          }
+        }
+      ],
+      "ends": [
+        "J1.33",
+        "U1.Y5"
+      ]
+    },
+    "REFCLK_N": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 10.391625,
+        "B.Cu": 10.728122
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            107.2,
+            115.7
+          ],
+          "common_ground_via_xy_mm": [
+            107.6,
+            115.3
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.077791,
+            "In6.Cu": 0.077791
+          }
+        },
+        {
+          "xy_mm": [
+            117.4,
+            116.65
+          ],
+          "common_ground_via_xy_mm": [
+            117.6,
+            117.6
+          ],
+          "center_distance_mm": 0.970824,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.094238,
+            "In6.Cu": 0.094238
+          }
+        }
+      ],
+      "ends": [
+        "C4.1",
+        "J1.11"
+      ],
+      "dnp_pad_in_through_route": "R2.1"
+    },
+    "REFCLK_P": {
+      "width_mm": 0.125,
+      "layer_lengths_mm": {
+        "F.Cu": 11.662943,
+        "B.Cu": 9.368935
+      },
+      "vias": [
+        {
+          "xy_mm": [
+            108.0,
+            115.7
+          ],
+          "common_ground_via_xy_mm": [
+            107.6,
+            115.3
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.077791,
+            "In6.Cu": 0.077791
+          }
+        },
+        {
+          "xy_mm": [
+            116.6,
+            115.85
+          ],
+          "common_ground_via_xy_mm": [
+            116.2,
+            115.45
+          ],
+          "center_distance_mm": 0.565685,
+          "ground_ring_overlap_with_saved_fill_mm2": {
+            "In1.Cu": 0.089586,
+            "In6.Cu": 0.089586
+          }
+        }
+      ],
+      "ends": [
+        "C3.1",
+        "J1.13"
+      ],
+      "dnp_pad_in_through_route": "R1.1"
+    }
+  },
+  "reference_check": {
+    "nets": [
+      {
+        "net": "FPGA_TX_P",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 1.6095418602819829,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 1.6941123826804827,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 1.6941123826804827,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "FPGA_TX_N",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 1.873666192255173,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 1.6889944452366572,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 1.6889944452366572,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "HOST_RX_P",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 0.5830951894845359,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 3.057318719186091,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 3.057318719186091,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "HOST_RX_N",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 1.334166406412633,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 2.775184934687014,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 2.775184934687014,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "HOST_TX_P",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 1.575126979008362,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 3.189570861043041,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 3.189570861043041,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "HOST_TX_N",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 1.663204737847996,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 3.1895708145763644,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 3.1895708145763644,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "CLK_AC_P",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 0,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 0.0,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 0.0,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "CLK_AC_N",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 0,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 0.0,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 0.0,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "REFCLK_P",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 0.565685424949246,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 3.5719814979380344,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 3.5719814979380344,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      },
+      {
+        "net": "REFCLK_N",
+        "graph": "one unbranched continuous path, exactly two ends",
+        "maximum_return_via_distance_mm": 0.9708243919473665,
+        "reference_gap_outside_launch_mm": 0,
+        "total_launch_reference_gap_mm": 3.1827283972294724,
+        "zone_only_reference_gap_outside_launch_mm": 0,
+        "zone_only_total_reference_gap_mm": 3.1827283972294724,
+        "zone_only_gap_geometry": [],
+        "ground_track_or_pad_closes_zone_gap_mm": 0
+      }
+    ],
+    "ground_stitch_vias_mm": [],
+    "stack_profile": "a3_8l_custom_1oz_v1",
+    "reference_method": "Saved fill plus actual same-layer GND tracks/pads/vias; all physical drill interiors subtracted. Zone-only gaps retained separately; no new pad launch exception.",
+    "limitations": [
+      "Narrow GND copper can be topologically connected without providing a qualified broadband return. No impedance, eye, jitter or EM simulation is performed.",
+      "Eight-layer In3/In4 are not adjacent to GND and are not permitted by this outer-layer high-speed audit."
+    ],
+    "reference_planes": {
+      "In1.Cu": {
+        "connected_regions": 1,
+        "filled_area_mm2": 1004.2250221055308,
+        "zone_only_connected_regions": 2,
+        "positive_ground_copper_area_mm2": 997.4235339234913,
+        "ground_copper_outside_saved_zone_mm2": 1.9384543121769104
+      },
+      "In6.Cu": {
+        "connected_regions": 1,
+        "filled_area_mm2": 995.9609605520324,
+        "zone_only_connected_regions": 1,
+        "positive_ground_copper_area_mm2": 989.1109658297366,
+        "ground_copper_outside_saved_zone_mm2": 1.8899477719239275
+      }
+    }
+  },
+  "refclk_revision": {
+    "prior_minimum_F_Cu_track_spacing_mm": 0.156048,
+    "minimum_F_Cu_track_spacing_mm": 0.2,
+    "changed_layer": "F.Cu",
+    "new_vertices_mm": [
+      [
+        116.025,
+        111.6
+      ],
+      [
+        116.375,
+        111.95
+      ]
+    ],
+    "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place."
+  }
+}

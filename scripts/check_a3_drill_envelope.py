@@ -172,7 +172,7 @@ def board_hole_pairs(holes):
     return {tool: (minima[tool], sorted(pairs)) for tool, pairs in cases.items()}
 
 
-def measure(board, pcb_sha):
+def measure(board, pcb_sha, package=REVIEW):
     assert board.GetCopperLayerCount() == 8
     layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
     tracks = list(board.GetTracks())
@@ -202,7 +202,7 @@ def measure(board, pcb_sha):
         assert center not in native_holes
         native_holes[center] = (width, kind, axis)
         hole_labels[center] = (pad.GetNetname(), label(pad))
-    with ZipFile(REVIEW) as archive, TemporaryDirectory() as temp:
+    with ZipFile(package) as archive, TemporaryDirectory() as temp:
         source, hashes, expected_fill = fabrication_evidence(archive)
         assert pcb_sha == source == digest(archive.read('Hardware/Card/' + BOARD.name))
         evidence = {'board_sha256': source, 'CAM': {'gerber_drill_sha256': hashes}}
@@ -417,9 +417,11 @@ def main():
     parser.add_argument('--csv', required=True, type=Path)
     parser.add_argument('--json', required=True, type=Path)
     parser.add_argument('--svg', required=True, type=Path)
+    parser.add_argument('--pcb', type=Path, default=BOARD)
+    parser.add_argument('--package', type=Path, default=REVIEW)
     args = parser.parse_args()
-    board = pcb.LoadBoard(str(BOARD))
-    rows, evidence, residual, pairs, board_pairs, hole_count = measure(board, digest(BOARD.read_bytes()))
+    board = pcb.LoadBoard(str(args.pcb))
+    rows, evidence, residual, pairs, board_pairs, hole_count = measure(board, digest(args.pcb.read_bytes()), args.package)
     table = csv_bytes(list(rows[0]), rows)
     args.csv.write_bytes(table)
     report = summary(rows, evidence, digest(table), residual, pairs, board_pairs, hole_count)

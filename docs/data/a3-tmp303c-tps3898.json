@@ -53,7 +53,6 @@
     ],
     "new_track_angles_off_45": 0,
     "sharp_track_joins": 0,
-    "matching_reference_plane_windows": 24,
     "ground_footprint_area_mm2": {
       "In1.Cu": [
         1006.0491678,
@@ -115,7 +114,24 @@
         "In6_Cu.gbr"
       ],
       "changed_ipc_land_records": 10
-    }
+    },
+    "refclk_escape": {
+      "prior_minimum_F_Cu_track_spacing_mm": 0.156048,
+      "minimum_F_Cu_track_spacing_mm": 0.2,
+      "changed_layer": "F.Cu",
+      "new_vertices_mm": [
+        [
+          116.025,
+          111.6
+        ],
+        [
+          116.375,
+          111.95
+        ]
+      ],
+      "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place."
+    },
+    "reference_plane_windows": 60
   },
   "fabrication": {
     "gerbers": 15,

@@ -4,7 +4,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **편집 원본은 TPS259470A와 TMP303C + TPS3898A를 쓰는 저상형 8층 A3입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 저상형 A3 견적 자료는 최신 PCB의 168개 Type VII 좌표와 273개 실장 Ref를 사용합니다. EMI·노이즈 화면의 PCB 기하는 최신 보드에서 다시 측정했고, TPS2553 기준판의 열·기동 계산은 이력으로 표시합니다. [메인 브랜치 검토 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main) · [견적 화면](review/manufacturing.html#current-a3-rfq) · [저상형 A3 제작·조립 ZIP](review/a3-tps3898-cam-assembly-rfq.zip)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 저상형 A3 견적 자료는 최신 PCB의 168개 Type VII 좌표와 273개 실장 Ref를 사용합니다. EMI·노이즈 화면의 PCB 기하는 최신 보드에서 다시 측정했고, TPS2553 기준판의 열·기동 계산은 이력으로 표시합니다. [현행 저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile) · [견적 화면](review/manufacturing.html#current-a3-rfq) · [저상형 A3 제작·조립 ZIP](review/a3-tps3898-cam-assembly-rfq.zip)
 
 **[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. 일반 PCIe 소켓의 접지 수정 전후도 담았습니다. [접지 기준면 확대](review/assets/artwork/bench-launch-comparison.png) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
@@ -31,6 +31,7 @@ KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_
 | [정밀 전원 설계](docs/card-power-design.md) · [과열 보호](docs/thermal-environment-design.md) | 전원 감시, U42 국부 60°C 차단·50°C 복귀, FPGA 접합 75°C 검증 목표 |
 | [EMI·노이즈 기하 검사](docs/emi-noise-layout.md) · [전원 기동 시간](docs/power-startup-timing.md) | SW/감지선·기준면·실제 접지 경로 및 cold-boot 확인 조건 |
 | [저상형 A3 제작·조립 견적](docs/manufacturing/a3-tps3898-rfq.md) · [TPS2553·B1 가격 기록](docs/manufacturing-estimate.md) | 5·10·20장 예산과 가공·조립 검토 범위 |
+| [A3 PCIe 배선·REFCLK](docs/a3-pcie-signal-review.md) | 외층 차동 거리, 접지 귀환 비아, X61 종단과 계측 |
 | [B1 배선 설계](docs/bench-routing.md) | 실제 공급업체 적층, 임피던스 계산, 차동·귀환·Kelvin·전압강하 |
 | [검토 화면](docs/review-guide.md) · [회로도 검토](docs/schematic-review.md) | 현재 산출물과 회로 읽는 방법 |
 | [3D·기구 검토](docs/3d-review.md) · [모델 출처](docs/library-sources.md) | 제조사/동일 패키지 모델 및 추가 IC 모델 확보 상태 |
