@@ -126,24 +126,30 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
     return matched, filled, max(residuals)
 
 
-def foreign_copper(board, layers, targets):
-    """Find the nearest foreign copper to each target center, including saved zones."""
+def foreign_copper(board, layers, targets, *, search_radius=.7, include_zones=True):
+    """Find nearest foreign copper within the search radius on each copper layer.
+
+    At the default, include saved zones and require a finite minimum.
+    Exclude zones only to evaluate fixed lands and tracks before a refill.
+    """
     items = [*board.GetPads(), *board.GetTracks()]
     minima = {center: (float('inf'), '', '', '') for center in targets}
     for layer, layer_name in layers:
         copper = [(geom, item.GetNetname(), label(item)) for item in items
                   if item.IsOnLayer(layer) and not (geom := positive_copper(item, layer)).is_empty]
-        copper.extend((geom, zone.GetNetname(), label(zone)) for zone in board.Zones()
-                      if zone.IsOnLayer(layer) and not zone.GetIsRuleArea()
-                      and not (geom := polyset(zone.GetFilledPolysList(layer))).is_empty)
+        if include_zones:
+            copper.extend((geom, zone.GetNetname(), label(zone)) for zone in board.Zones()
+                          if zone.IsOnLayer(layer) and not zone.GetIsRuleArea()
+                          and not (geom := polyset(zone.GetFilledPolysList(layer))).is_empty)
         spatial = STRtree([geom for geom, _, _ in copper])
         for center, net in targets.items():
             point = Point(center)
-            for i in spatial.query(point.buffer(.7)):
+            for i in spatial.query(point.buffer(search_radius)):
                 geom, other_net, other_label = copper[i]
                 if other_net != net:
                     minima[center] = min(minima[center], (point.distance(geom), layer_name, other_net, other_label))
-    assert all(distance < .7 for distance, *_ in minima.values())
+    if include_zones:
+        assert all(distance < search_radius for distance, *_ in minima.values())
     return minima
 
 

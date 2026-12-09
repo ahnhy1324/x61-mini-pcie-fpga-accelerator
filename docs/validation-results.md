@@ -2,6 +2,8 @@
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+Ø0.200 mm 비아 51곳에서 동박 랜드를 Ø0.400 → Ø0.430 mm로 확대했다. Gerber 15개, PTH·NPTH와 IPC-D-356을 다시 출력해 8개 동박층의 랜드와 드릴 656개를 대조했다. PCB 기하에 대한 ERC·DRC·회로도 대조·미연결은 각각 0건이다. B1.1의 DUT WAKE#와 Pi 검출선을 따로 검사하도록 기동 감사도 갱신했다. [비아 공정 검토](manufacturing/a3-tps3898-rfq.md#pcbway에-확인할-가공-조건) · [A3·B1 기동 감사](data/a3-low-profile-pcie-startup-audit.json)
+
 Ø0.150 mm 비아의 랜드 10곳을 Ø0.350 → Ø0.380 mm로 확대했다. 내·외층 Gerber 8개에서 변경된 플래시를 확인했고 드릴 홀·슬롯 656개, Type VII 168개, 실장 273개는 동일 좌표로 대조했다. IPC-D-356은 10개 비아의 랜드 직경 변경을 반영한다. PCIe·REFCLK·USB 24개 검사 구간에서 기준면 중심선 공백 증가는 0 mm였다. [수정 위치와 제조 여유](manufacturing/a3-tps3898-rfq.md)
 
 편집 원본의 17장 ERC, PCB DRC, 회로도–PCB 대조·미연결 및 외곽·접점 검사를 다시 실행했다. ERC·DRC·불일치·미연결은 각각 0건이다. XML 넷리스트에서 313개 부품과 425개 넷의 핀 집합이 검토 ZIP과 일치했고, J2–U16–FPGA 분리, R59, USB D−/VBUS 분리, U12 OUT1–U30 경로를 확인했다. 15개 Gerber·홀과 슬롯 656개·Type VII 168곳 및 실장 BOM/CPL/STEP 273개는 같은 8층 PCB 기준이다. [KiCad·검사·CAM ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [제작·조립 검토](manufacturing/a3-tps3898-rfq.md)

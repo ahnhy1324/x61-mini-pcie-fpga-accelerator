@@ -22,7 +22,7 @@
       "hardware/x61_accel_a3/x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
       "hardware/x61_accel_a3/x61_hw.kicad_sym": "e05c75670348a4cce853d322d069f57bc1cb26eb672307644388664fad9e00a3"
     },
-    "pcb_sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7",
+    "pcb_sha256": "ba252a36822610d9c0033eda6d90dc042bfd4a2703bb97363f4dd7f5ffb4ef17",
     "net_membership_sha256": "0faa71b8656d2cdbdac2495bb0beb1a985d687609266b15a91747ff488d4feaf",
     "net_count": 425,
     "connections": {
@@ -507,16 +507,16 @@
   "B1": {
     "schematic_sources_sha256": {
       "hardware/pcie_interface_bench/bench_hw.kicad_sym": "016f255505b127ce7c21e00c43c8ae529e1912f93dad3b5290ce1397551aae86",
-      "hardware/pcie_interface_bench/bench_power.kicad_sch": "8f7b0b876ad68d59ba9c22b6defa2142a94e666af28770fdd6e765b4dc5dc986",
-      "hardware/pcie_interface_bench/mini_socket.kicad_sch": "bbd1d384ae112bc9957eabd1e69a17d57fc280bf6f06b4a626a966a6f264deaf",
-      "hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch": "6f4c0199553684bdb9967dc8eb012e18e24d4697684c9ca888c3c84a1a65c5b3",
-      "hardware/pcie_interface_bench/pcie_socket.kicad_sch": "3a5925e281db8b53898d23fe9cbfb17b3d7850f76a2b9a4563c4fa02aac1874a",
+      "hardware/pcie_interface_bench/bench_power.kicad_sch": "253ca8c069c4e6ac167f6c834a2248e0d917eed61f5442ed9dde8c4dbe54fb2a",
+      "hardware/pcie_interface_bench/mini_socket.kicad_sch": "947391b99b751872e950f2a494a59f155f7d8dfea335e00d0ded45fe2e1f96d1",
+      "hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch": "d2d92ece30af5136429d0f65aae8f1a28f909fd024982b217d7b91f66fdcb173",
+      "hardware/pcie_interface_bench/pcie_socket.kicad_sch": "c05ba27116017458d55ce7fb1c2fa6722611a5bfd7d39d94a422f43547c49f32",
       "hardware/pcie_interface_bench/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
-      "hardware/pcie_interface_bench/unused_connectors.kicad_sch": "fa975bea167135a743413b4ba561a3efc2c88127312be5ae05eff8a6a4d58794"
+      "hardware/pcie_interface_bench/unused_connectors.kicad_sch": "6106a4c319b03e9e5fb170895fc8966fdb0a0943407c39501fb7286968b10049"
     },
-    "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
-    "net_membership_sha256": "ef3798b0f670e04055bb98d2e62e120debff387b48a9dcaf4823dd431ec263bd",
-    "net_count": 132,
+    "pcb_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
+    "net_membership_sha256": "8d0271ec79dbef756d3a1517cecde39ceeee0f14f1c5a5edb61d21f71e5d05c3",
+    "net_count": 136,
     "mini": {
       "perst": [
         "JH1.16",
@@ -531,16 +531,37 @@
         "JH1.5",
         "JM1.11"
       ],
-      "wake": [
-        "JH1.14",
+      "wake_buffer": {
+        "reference": "U1",
+        "mpn": "74LVC1G07GV,125"
+      },
+      "wake_dut_net": [
         "JM1.1",
+        "R16.2",
+        "U1.2"
+      ],
+      "wake_host_net": [
+        "JH1.14",
         "R14.1",
-        "R2.2"
+        "R2.2",
+        "TP3.1",
+        "U1.4"
+      ],
+      "wake_dut_supply": [
+        "C6.1",
+        "JM1.2",
+        "R16.1",
+        "U1.5"
       ],
       "wake_divider_supply": [
         "JH1.1",
         "JH1.2",
         "R2.1"
+      ],
+      "wake_ground": [
+        "C6.2",
+        "R14.2",
+        "U1.3"
       ],
       "3v3_probe": [
         "TP9.1"
@@ -560,16 +581,37 @@
         "JC1.A14",
         "JH2.5"
       ],
-      "wake": [
+      "wake_buffer": {
+        "reference": "U2",
+        "mpn": "74LVC1G07GV,125"
+      },
+      "wake_dut_net": [
         "JC1.B11",
+        "R17.2",
+        "U2.2"
+      ],
+      "wake_host_net": [
         "JH2.14",
         "R15.1",
-        "R4.2"
+        "R4.2",
+        "TP6.1",
+        "U2.4"
+      ],
+      "wake_dut_supply": [
+        "C7.1",
+        "JC1.B10",
+        "R17.1",
+        "U2.5"
       ],
       "wake_divider_supply": [
         "JH2.1",
         "JH2.2",
         "R4.1"
+      ],
+      "wake_ground": [
+        "C7.2",
+        "R15.2",
+        "U2.3"
       ],
       "3v3_probe": [
         "TP13.1"

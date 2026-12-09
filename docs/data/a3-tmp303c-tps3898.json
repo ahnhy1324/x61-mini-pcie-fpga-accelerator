@@ -131,7 +131,51 @@
       ],
       "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place."
     },
-    "reference_plane_windows": 60
+    "reference_plane_windows": 60,
+    "annular_lands_0p20": {
+      "updated_land_count": 51,
+      "design_drill_mm": 0.2,
+      "land_before_mm": 0.4,
+      "land_after_mm": 0.43,
+      "min_remaining_ring_loss_budget_um": 22.163,
+      "minimum_changed_land_to_foreign_copper_mm": 0.1440127,
+      "minimum_changed_drill_to_foreign_copper_mm_at_0p232": 0.2430127,
+      "ring_screen_below_before_after_plus32um_20um": [
+        592,
+        541
+      ],
+      "type_vii_below_ring_screen_at_plus32um_20um": 147,
+      "reference_windows_compared": 60,
+      "reference_planes_mm2_before_after": [
+        {
+          "In1.Cu": 997.4235339,
+          "In6.Cu": 989.1109658
+        },
+        {
+          "In1.Cu": 996.4282181,
+          "In6.Cu": 988.1181158
+        }
+      ],
+      "minimum_nominal_foreign_copper_to_tool_at_plus32um_mm": 0.21394451,
+      "cam_verified": {
+        "copper_layers": [
+          "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In6_Cu.gbr"
+        ],
+        "noncopper_layers": 7,
+        "drills_and_slots": 656,
+        "BGA_copper_flashes": 381,
+        "ipc_land_width_records_changed": 51
+      },
+      "assembly_step_entities_equivalent": 173993,
+      "scope": "Tool diameter and radial registration/etch allowances are analysis cases. Supplier CAM and acceptance are pending."
+    }
   },
   "fabrication": {
     "gerbers": 15,

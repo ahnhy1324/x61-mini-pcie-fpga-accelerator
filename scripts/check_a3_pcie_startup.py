@@ -287,26 +287,41 @@ def inspect_a3(nets, parts, dnp):
     return result
 
 
-def inspect_b1(nets, _parts):
+def inspect_b1(nets, parts):
     evidence = {}
-    for variant, prefix, ffc, slot, reset, clock_p, clock_n, probe, wake, upper, lower in (
+    for variant, prefix, ffc, slot, reset, clock_p, clock_n, probe, wake, upper, lower, buffer, pullup, decoupler in (
         ('mini', '/Mini PCIe path - host to DUT, power and sideband/M_', 'JH1', 'JM1',
-         '22', '13', '11', 'TP2', '1', 'R2', 'R14'),
+         '22', '13', '11', 'TP2', '1', 'R2', 'R14', 'U1', 'R16', 'C6'),
         ('cem', '/PCIe lane 0 path - physical x16 socket/C_', 'JH2', 'JC1',
-         'A11', 'A13', 'A14', 'TP5', 'B11', 'R4', 'R15'),
+         'A11', 'A13', 'A14', 'TP5', 'B11', 'R4', 'R15', 'U2', 'R17', 'C7'),
     ):
-        power_net = 'M_3V3' if variant == 'mini' else 'C_3V3'
-        power_probe = 'TP9' if variant == 'mini' else 'TP13'
+        mini = variant == 'mini'
+        stem = 'M' if mini else 'C'
+        power_net = stem + '_3V3'
+        power_probe = 'TP9' if mini else 'TP13'
+        wake_probe = 'TP3' if mini else 'TP6'
+        wake_supply = 'M_3V3' if mini else 'C_AUX'
+        aux_pin = 'JM1.2' if mini else 'JC1.B10'
+        if parts[buffer][2] != '74LVC1G07GV,125':
+            raise ValueError(f'{buffer}: expected the partial-power-down open-drain buffer')
+        for ref, value in ((upper, '3.6k 1%'), (lower, '6.8k 1%'), (pullup, '10k 1%')):
+            if parts[ref][0] != value:
+                raise ValueError(f'{ref}: expected {value}, observed {parts[ref][0]}')
         evidence[variant] = {
             'perst': require_pins(nets, prefix + 'PERST_N', f'{ffc}.16 {slot}.{reset} {probe}.1', exact=True),
             'refclk_p': require_pins(nets, prefix + 'CLK_P', f'{ffc}.4 {slot}.{clock_p}', exact=True),
             'refclk_n': require_pins(nets, prefix + 'CLK_N', f'{ffc}.5 {slot}.{clock_n}', exact=True),
-            'wake': require_pins(nets, prefix + 'WAKE_N', f'{ffc}.14 {slot}.{wake} {upper}.2 {lower}.1'),
-            'wake_divider_supply': require_pins(
-                nets, 'PI5V_' + ('M' if variant == 'mini' else 'C'), f'{ffc}.1 {ffc}.2 {upper}.1', exact=True),
+            'wake_buffer': {'reference': buffer, 'mpn': parts[buffer][2]},
+            'wake_dut_net': require_pins(nets, stem + '_DUT_WAKE_N',
+                                         f'{slot}.{wake} {pullup}.2 {buffer}.2', exact=True),
+            'wake_host_net': require_pins(nets, prefix + 'DET_WAKE',
+                                          f'{ffc}.14 {upper}.2 {lower}.1 {wake_probe}.1 {buffer}.4', exact=True),
+            'wake_dut_supply': require_pins(nets, wake_supply,
+                                            f'{aux_pin} {pullup}.1 {decoupler}.1 {buffer}.5'),
+            'wake_divider_supply': require_pins(nets, 'PI5V_' + stem, f'{ffc}.1 {ffc}.2 {upper}.1', exact=True),
+            'wake_ground': require_pins(nets, 'GND', f'{lower}.2 {decoupler}.2 {buffer}.3'),
             '3v3_probe': require_pins(nets, power_net, f'{power_probe}.1'),
         }
-        require_pins(nets, 'GND', {f'{lower}.2'})
     return evidence
 
 

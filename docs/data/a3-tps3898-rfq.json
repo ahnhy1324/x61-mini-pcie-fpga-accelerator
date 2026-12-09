@@ -150,7 +150,51 @@
       ],
       "note": "Three connected segments were adjusted at two vertices. C3/C4 and R1/R2 lands stay in place."
     },
-    "reference_plane_windows": 60
+    "reference_plane_windows": 60,
+    "annular_lands_0p20": {
+      "updated_land_count": 51,
+      "design_drill_mm": 0.2,
+      "land_before_mm": 0.4,
+      "land_after_mm": 0.43,
+      "min_remaining_ring_loss_budget_um": 22.163,
+      "minimum_changed_land_to_foreign_copper_mm": 0.1440127,
+      "minimum_changed_drill_to_foreign_copper_mm_at_0p232": 0.2430127,
+      "ring_screen_below_before_after_plus32um_20um": [
+        592,
+        541
+      ],
+      "type_vii_below_ring_screen_at_plus32um_20um": 147,
+      "reference_windows_compared": 60,
+      "reference_planes_mm2_before_after": [
+        {
+          "In1.Cu": 997.4235339,
+          "In6.Cu": 989.1109658
+        },
+        {
+          "In1.Cu": 996.4282181,
+          "In6.Cu": 988.1181158
+        }
+      ],
+      "minimum_nominal_foreign_copper_to_tool_at_plus32um_mm": 0.21394451,
+      "cam_verified": {
+        "copper_layers": [
+          "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In6_Cu.gbr"
+        ],
+        "noncopper_layers": 7,
+        "drills_and_slots": 656,
+        "BGA_copper_flashes": 381,
+        "ipc_land_width_records_changed": 51
+      },
+      "assembly_step_entities_equivalent": 173993,
+      "scope": "Tool diameter and radial registration/etch allowances are analysis cases. Supplier CAM and acceptance are pending."
+    }
   },
   "edge": {
     "outline_mm": [
@@ -862,7 +906,7 @@
       "modified": 144,
       "violations": {
         "annular_width": 96,
-        "hole_clearance": 209
+        "hole_clearance": 205
       },
       "opens": 0,
       "parity": 0,
@@ -885,7 +929,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 209
       },
       "opens": 0,
       "parity": 0,
@@ -903,7 +947,12 @@
         [
           0.232,
           0.4,
-          506
+          455
+        ],
+        [
+          0.232,
+          0.43,
+          51
         ]
       ]
     },
@@ -913,7 +962,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 207
+        "hole_clearance": 210
       },
       "opens": 0,
       "parity": 0,
@@ -931,7 +980,12 @@
         [
           0.24,
           0.4,
-          506
+          455
+        ],
+        [
+          0.24,
+          0.43,
+          51
         ]
       ]
     },
@@ -941,7 +995,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 207
       },
       "opens": 0,
       "parity": 0,
@@ -964,7 +1018,12 @@
         [
           0.25,
           0.4,
-          506
+          455
+        ],
+        [
+          0.25,
+          0.43,
+          51
         ]
       ]
     }
@@ -974,13 +1033,13 @@
     "registration_basis": "Ring includes nominal design-to-export center offset. The separate 20 um radial allowance is a sensitivity case.",
     "compensated_kiCad_hole_clearance_records": {
       "pad / via": 23,
-      "via / via": 108,
-      "via / zone": 77
+      "via / via": 106,
+      "via / zone": 80
     },
     "compensated_kiCad_distinct_item_pairs": {
       "pad / via": 23,
-      "via / via": 15,
-      "via / zone": 77
+      "via / via": 14,
+      "via / zone": 80
     },
     "cases": [
       {
@@ -1007,8 +1066,8 @@
         "via_count": 506,
         "minimum_hole_to_foreign_copper_mm": 0.22994451,
         "limiting_location_cam_mm": [
-          125.338,
-          -98.838
+          125.338477,
+          -98.838477
         ],
         "limiting_layer": "In5.Cu",
         "via_net": "GND",
@@ -1043,8 +1102,8 @@
         "via_count": 506,
         "minimum_hole_to_foreign_copper_mm": 0.21394451,
         "limiting_location_cam_mm": [
-          125.338,
-          -98.838
+          125.338477,
+          -98.838477
         ],
         "limiting_layer": "In5.Cu",
         "via_net": "GND",
@@ -1053,7 +1112,7 @@
         "positions_below_6_mil_plus_20um": 0,
         "minimum_center_offset_adjusted_ring_mm": 0.08332471,
         "positions_below_3_mil": 0,
-        "positions_below_3_mil_plus_20um": 506
+        "positions_below_3_mil_plus_20um": 455
       },
       {
         "added_tool_diameter_um": 40,
@@ -1079,8 +1138,8 @@
         "via_count": 506,
         "minimum_hole_to_foreign_copper_mm": 0.20994451,
         "limiting_location_cam_mm": [
-          125.338,
-          -98.838
+          125.338477,
+          -98.838477
         ],
         "limiting_layer": "In5.Cu",
         "via_net": "GND",
@@ -1115,8 +1174,8 @@
         "via_count": 506,
         "minimum_hole_to_foreign_copper_mm": 0.20494451,
         "limiting_location_cam_mm": [
-          125.338,
-          -98.838
+          125.338477,
+          -98.838477
         ],
         "limiting_layer": "In5.Cu",
         "via_net": "GND",
@@ -1124,7 +1183,7 @@
         "positions_below_6_mil": 0,
         "positions_below_6_mil_plus_20um": 0,
         "minimum_center_offset_adjusted_ring_mm": 0.07432471,
-        "positions_below_3_mil": 506,
+        "positions_below_3_mil": 455,
         "positions_below_3_mil_plus_20um": 506
       }
     ]
