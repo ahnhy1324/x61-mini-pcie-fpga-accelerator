@@ -97,6 +97,42 @@
       "minimum_foreign_drill_mm": 0.260122,
       "min_clearance_local_check_only": true
     },
+    "via_land_update": {
+      "changed_count": 10,
+      "nominal_drill_mm": 0.15,
+      "land_before_mm": 0.35,
+      "land_after_mm": 0.38,
+      "minimum_screened_artwork_clearance_mm": 0.13475600000000001,
+      "min_assumed_ring_loss_budget_um": 22.556,
+      "high_speed_reference_windows_compared": 24,
+      "new_high_speed_centerline_gaps": 0,
+      "largest_reference_window_difference_mm2": 1.0000000000287557e-07,
+      "areas_mm2_before_after": {
+        "F.Cu": [
+          11.1441085,
+          11.1407624
+        ],
+        "In1.Cu": [
+          1004.508377,
+          1004.2250221
+        ],
+        "In6.Cu": [
+          996.2576476,
+          995.9609606
+        ]
+      },
+      "changed_cam_files": [
+        "B_Cu.gbr",
+        "F_Cu.gbr",
+        "In1_Cu.gbr",
+        "In2_Cu.gbr",
+        "In3_Cu.gbr",
+        "In4_Cu.gbr",
+        "In5_Cu.gbr",
+        "In6_Cu.gbr"
+      ],
+      "changed_ipc_land_records": 10
+    },
     "actual_drill_and_slot_count": 656,
     "Type_VII_count": 168
   },
@@ -198,11 +234,19 @@
         "land_classes": [
           {
             "land_od_mm": 0.35,
-            "positions": 96,
+            "positions": 86,
             "type_vii_positions": 19,
             "nominal_tool_reference_ring_mm": 0.1,
             "positions_below_project_0p100mm_ring": 0,
             "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+          },
+          {
+            "land_od_mm": 0.38,
+            "positions": 10,
+            "type_vii_positions": 0,
+            "nominal_tool_reference_ring_mm": 0.115,
+            "positions_below_project_0p100mm_ring": 0,
+            "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.038556
           },
           {
             "land_od_mm": 0.39,
@@ -283,11 +327,19 @@
         "land_classes": [
           {
             "land_od_mm": 0.35,
-            "positions": 96,
+            "positions": 86,
             "type_vii_positions": 19,
             "nominal_tool_reference_ring_mm": 0.084,
-            "positions_below_project_0p100mm_ring": 96,
+            "positions_below_project_0p100mm_ring": 86,
             "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0073
+          },
+          {
+            "land_od_mm": 0.38,
+            "positions": 10,
+            "type_vii_positions": 0,
+            "nominal_tool_reference_ring_mm": 0.099,
+            "positions_below_project_0p100mm_ring": 10,
+            "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.022556
           },
           {
             "land_od_mm": 0.39,
@@ -368,11 +420,19 @@
         "land_classes": [
           {
             "land_od_mm": 0.35,
-            "positions": 96,
+            "positions": 86,
             "type_vii_positions": 19,
             "nominal_tool_reference_ring_mm": 0.08,
-            "positions_below_project_0p100mm_ring": 96,
+            "positions_below_project_0p100mm_ring": 86,
             "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0033
+          },
+          {
+            "land_od_mm": 0.38,
+            "positions": 10,
+            "type_vii_positions": 0,
+            "nominal_tool_reference_ring_mm": 0.095,
+            "positions_below_project_0p100mm_ring": 10,
+            "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.018556
           },
           {
             "land_od_mm": 0.39,
@@ -453,11 +513,19 @@
         "land_classes": [
           {
             "land_od_mm": 0.35,
-            "positions": 96,
+            "positions": 86,
             "type_vii_positions": 19,
             "nominal_tool_reference_ring_mm": 0.075,
-            "positions_below_project_0p100mm_ring": 96,
+            "positions_below_project_0p100mm_ring": 86,
             "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": -0.0017
+          },
+          {
+            "land_od_mm": 0.38,
+            "positions": 10,
+            "type_vii_positions": 0,
+            "nominal_tool_reference_ring_mm": 0.09,
+            "positions_below_project_0p100mm_ring": 10,
+            "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.013556
           },
           {
             "land_od_mm": 0.39,
@@ -469,7 +537,7 @@
           }
         ],
         "land_od_required_with_illustrative_radial_loss_mm": 0.3924,
-        "positions_without_space_for_that_land_at_0p130mm_copper_gap": 93,
+        "positions_without_space_for_that_land_at_0p130mm_copper_gap": 88,
         "type_vii_positions_without_space_for_that_land": 18,
         "positions_below_0p1524mm_copper_gap": 0,
         "positions_below_0p1524mm_copper_gap_type_vii": 0,
@@ -545,7 +613,12 @@
         [
           0.182,
           0.35,
-          96
+          86
+        ],
+        [
+          0.182,
+          0.38,
+          10
         ]
       ]
     },
@@ -555,7 +628,7 @@
       "modified": 144,
       "violations": {
         "annular_width": 96,
-        "hole_clearance": 205
+        "hole_clearance": 208
       },
       "opens": 0,
       "parity": 0,
@@ -563,7 +636,12 @@
         [
           0.19,
           0.35,
-          96
+          86
+        ],
+        [
+          0.19,
+          0.38,
+          10
         ]
       ]
     },
@@ -573,7 +651,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 207
+        "hole_clearance": 211
       },
       "opens": 0,
       "parity": 0,
@@ -581,7 +659,12 @@
         [
           0.182,
           0.35,
-          96
+          86
+        ],
+        [
+          0.182,
+          0.38,
+          10
         ],
         [
           0.232,
@@ -596,7 +679,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 214
       },
       "opens": 0,
       "parity": 0,
@@ -604,7 +687,12 @@
         [
           0.19,
           0.35,
-          96
+          86
+        ],
+        [
+          0.19,
+          0.38,
+          10
         ],
         [
           0.24,
@@ -619,7 +707,7 @@
       "modified": 650,
       "violations": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 207
       },
       "opens": 0,
       "parity": 0,
@@ -627,7 +715,12 @@
         [
           0.2,
           0.35,
-          96
+          86
+        ],
+        [
+          0.2,
+          0.38,
+          10
         ],
         [
           0.2,
@@ -642,6 +735,166 @@
       ]
     }
   ],
+  "all_via_process_screen": {
+    "basis": "All via drill centers from Excellon matched to physical KiCad copper on all eight layers. Nearest foreign copper uses pad, trace, via land and filled zone geometry.",
+    "registration_basis": "Ring includes nominal design-to-export center offset. The separate 20 um radial allowance is a sensitivity case.",
+    "compensated_kiCad_hole_clearance_records": {
+      "pad / via": 22,
+      "via / via": 107,
+      "via / zone": 82
+    },
+    "compensated_kiCad_distinct_item_pairs": {
+      "pad / via": 22,
+      "via / via": 14,
+      "via / zone": 82
+    },
+    "cases": [
+      {
+        "added_tool_diameter_um": 0,
+        "nominal_drill_mm": 0.15,
+        "via_count": 144,
+        "minimum_hole_to_foreign_copper_mm": 0.23,
+        "limiting_location_cam_mm": [
+          127.65,
+          -93.75
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "USB_JTAG_OE_N",
+        "foreign_copper_net": "J2_TCK",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.0995,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 0
+      },
+      {
+        "added_tool_diameter_um": 0,
+        "nominal_drill_mm": 0.2,
+        "via_count": 506,
+        "minimum_hole_to_foreign_copper_mm": 0.22994451,
+        "limiting_location_cam_mm": [
+          125.338,
+          -98.838
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "GND",
+        "foreign_copper_net": "SENSE_CORE_1V1",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.09932471,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 0
+      },
+      {
+        "added_tool_diameter_um": 32,
+        "nominal_drill_mm": 0.15,
+        "via_count": 144,
+        "minimum_hole_to_foreign_copper_mm": 0.214,
+        "limiting_location_cam_mm": [
+          127.65,
+          -93.75
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "USB_JTAG_OE_N",
+        "foreign_copper_net": "J2_TCK",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.0835,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 86
+      },
+      {
+        "added_tool_diameter_um": 32,
+        "nominal_drill_mm": 0.2,
+        "via_count": 506,
+        "minimum_hole_to_foreign_copper_mm": 0.21394451,
+        "limiting_location_cam_mm": [
+          125.338,
+          -98.838
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "GND",
+        "foreign_copper_net": "SENSE_CORE_1V1",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.08332471,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 506
+      },
+      {
+        "added_tool_diameter_um": 40,
+        "nominal_drill_mm": 0.15,
+        "via_count": 144,
+        "minimum_hole_to_foreign_copper_mm": 0.21,
+        "limiting_location_cam_mm": [
+          127.65,
+          -93.75
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "USB_JTAG_OE_N",
+        "foreign_copper_net": "J2_TCK",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.0795,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 96
+      },
+      {
+        "added_tool_diameter_um": 40,
+        "nominal_drill_mm": 0.2,
+        "via_count": 506,
+        "minimum_hole_to_foreign_copper_mm": 0.20994451,
+        "limiting_location_cam_mm": [
+          125.338,
+          -98.838
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "GND",
+        "foreign_copper_net": "SENSE_CORE_1V1",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.07932471,
+        "positions_below_3_mil": 0,
+        "positions_below_3_mil_plus_20um": 506
+      },
+      {
+        "added_tool_diameter_um": 50,
+        "nominal_drill_mm": 0.15,
+        "via_count": 144,
+        "minimum_hole_to_foreign_copper_mm": 0.205,
+        "limiting_location_cam_mm": [
+          127.65,
+          -93.75
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "USB_JTAG_OE_N",
+        "foreign_copper_net": "J2_TCK",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.0745,
+        "positions_below_3_mil": 86,
+        "positions_below_3_mil_plus_20um": 144
+      },
+      {
+        "added_tool_diameter_um": 50,
+        "nominal_drill_mm": 0.2,
+        "via_count": 506,
+        "minimum_hole_to_foreign_copper_mm": 0.20494451,
+        "limiting_location_cam_mm": [
+          125.338,
+          -98.838
+        ],
+        "limiting_layer": "In5.Cu",
+        "via_net": "GND",
+        "foreign_copper_net": "SENSE_CORE_1V1",
+        "positions_below_6_mil": 0,
+        "positions_below_6_mil_plus_20um": 0,
+        "minimum_center_offset_adjusted_ring_mm": 0.07432471,
+        "positions_below_3_mil": 506,
+        "positions_below_3_mil_plus_20um": 506
+      }
+    ]
+  },
   "benchmarks": {
     "PCBWay_calculator_reference_TPS2553_2026_12_05": [
       {
