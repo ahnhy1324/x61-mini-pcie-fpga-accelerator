@@ -10,7 +10,7 @@
 
 ## TPS2553 기준판의 기구 측정
 
-현재 리뷰 ZIP의 조립 STEP 269개 모델을 CPL과 비교했다. 하면 IC U2는 부품 도면 최대 1.45 mm로 Full-Mini 높이 한도 1.35 mm를 초과한다. U14는 상면으로 이동했고 Microchip 도면에서 만든 STEP 모델은 0.75 mm, 도면 상한은 0.80 mm다. U8은 WSON으로 변경했다. 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U31도 WSON으로 변경해 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U40 SC-70은 조립 STEP과 제조사 도면에서 1.10 mm다. J3 쉘은 현행 조립 STEP의 라미네이트 하면에서 0.3512 mm 돌출된다. [장착 검토](a3-x61-fit.md) · [부품별 STEP 측정](data/a3-x61-fit.json)
+TPS2553 기준판 리뷰 ZIP의 조립 STEP 269개 모델을 CPL과 비교했다. 하면 IC U2는 부품 도면 최대 1.45 mm로 Full-Mini 높이 한도 1.35 mm를 초과한다. U14는 상면으로 이동했고 Microchip 도면에서 만든 STEP 모델은 0.75 mm, 도면 상한은 0.80 mm다. U8은 WSON으로 변경했다. 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U31도 WSON으로 변경해 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U40 SC-70은 조립 STEP과 제조사 도면에서 1.10 mm다. J3 쉘은 기준판 조립 STEP의 라미네이트 하면에서 0.3512 mm 돌출된다. [장착 검토](a3-x61-fit.md) · [부품별 STEP 측정](data/a3-x61-fit.json)
 
 ## 실제 산출물과 모델 범위
 
@@ -19,6 +19,7 @@ B1의 MINI 조립에는 현행 저상형 A3를 장착했다. JM1 인서션 형�
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
 | 저상형 A3 | [열 보호 회로 하면](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png) | [현행 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)의 `Evidence/assembly.step` |
+| LP5912 A3 검토본 | [하면 국소 배치](../review/a3-direct-monitor/a3-lp5912-east-3d.png) | [LP5912 검토 ZIP](../review/a3-direct-monitor/A3-LP5912-routed-review.zip)의 `Evidence/A3-LP5912-assembly.step`. 실장 모델 276개. |
 | TPS2553 기준판 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [TPS2553 기준판 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
 | 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
