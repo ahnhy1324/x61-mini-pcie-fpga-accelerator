@@ -9,6 +9,8 @@ The B1 carrier is a 150 × 108 mm, nominal 1.60 mm, four-layer FR-4 board. The C
 
 The package contains 11 Gerbers, separate PTH and NPTH Excellon files, and an IPC-D-356 test netlist. Use the native artwork coordinate origin. Keep the mounting and connector locating holes non-plated. No via fill and cap is requested for B1. Report any finish, stackup or registration changes affecting the drawing, the Samtec locating pegs, the TE Mini connector, or the differential pairs.
 
+The IPC-D-356 file includes 107 via records. Their soldermask fields follow the KiCad PCB tenting settings. Use the Gerber masks and fabrication notes for the actual openings and via process.
+
 ## Assembly files
 
 - The quotation BOM covers **29 fitted references**. The top-side SMT file contains **25 placements**, including the two Hirose FFC connectors and the TE Mini PCIe socket.

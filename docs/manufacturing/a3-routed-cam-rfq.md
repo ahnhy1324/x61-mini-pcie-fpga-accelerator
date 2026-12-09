@@ -22,6 +22,8 @@ Seven existing vias were repositioned to improve the tool-to-tool spacing. Apply
 
 The project run range reserves 0.05 mm for excess setback after a 0.20 mm cut. PCBWay publishes a ±5 mil chamfer-height tolerance. Applying it to longitudinal run leaves no nominal value that guarantees both a positive bevel and a setback of 0.25 mm or less. Provide the achievable tolerance for this exact setup and the first-article plan. Measure plated thickness, bevel run/angle and finished contact setback through both banks, with photos at the key and shoulders. The controlled dimensions and CAM coordinates are in the enclosed `A3-contact-bevel.svg`.
 
+The IPC-D-356 file includes 645 via records. Their soldermask fields follow the KiCad PCB tenting settings. Use the Gerber masks and fabrication notes for the actual openings and via process.
+
 Use the supplied artwork and exact dimensions for this quotation. Confirm any departure with a marked-up CAM drawing and separate charges. Gerber, Excellon and the drill CSV use the KiCad absolute origin. CAM coordinates are X right and Y up. The CSV also lists KiCad coordinates with Y down. Please quote any assembly, stencil and test-fixture charges separately and report all geometry or process departures before fabrication.
 
 [Mini Card electromechanical drawing, Figures 2-5 and 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=17) · [PCBWay bevel dimensions](https://www.pcbway.com/helpcenter/ordering_parameter_instruction/Edge_Connector.html) · [PCBWay via filling and capping process](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)

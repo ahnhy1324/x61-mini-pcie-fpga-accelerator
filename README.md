@@ -1,7 +1,5 @@
 # X61 Mini PCIe FPGA Accelerator
 
-**A3 U2 저상형 검토 브랜치**에서 회로도·PCB와 이 브랜치에서 내보낸 [시험판 ZIP](review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip)을 확인할 수 있습니다. [검증 수치와 그림](docs/a3-u2-low-profile.md). 아래 정식 A3 검토 패키지와 견적은 기준 설계 자료입니다.
-
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
 **현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
@@ -13,6 +11,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 **[PCBWay 제조 견적용 CAM](review/a3-routed-cam-rfq.zip)**에 8층 적층표, 골드핑거 베벨·키 홈 확대 도면, IPC-D-356, 충전·캡 도금 좌표 166개와 동일 판본의 Gerber/Drill을 담았습니다. [골드핑거 가공 도면](review/assets/manufacturing/a3-contact-bevel.svg) · [제조사 전달용 요구사항](docs/manufacturing/a3-routed-cam-rfq.md)
 
 **[현행 A3 조립 견적 ZIP](review/a3-routed-assembly-quote.zip)**에는 구매 BOM과 실장 좌표 269개 및 확인한 부품 공급 상태가 있습니다. [부품 조달과 실장비](docs/manufacturing/a3-routed-procurement.md)
+
+현행 검토 자료와 이전 판본은 Git의 변경 이력과 [검토 화면 안내](docs/review-guide.md)에서 찾을 수 있습니다. X61의 U2 높이를 낮춘 시험판은 별도 브랜치에서 확인합니다. [시험판 상세와 검토 ZIP](docs/a3-x61-fit.md#남은-하면-부품)
 
 **[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. 일반 PCIe 소켓의 접지 수정 전후도 담았습니다. [접지 기준면 확대](review/assets/artwork/bench-launch-comparison.png) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

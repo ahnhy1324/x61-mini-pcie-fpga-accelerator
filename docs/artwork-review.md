@@ -9,7 +9,7 @@
 | 배선 상태 | 배선 완료, ERC·DRC·회로도 대조·미연결 0건 | 배선 완료, ERC·DRC·회로도 대조·미연결 0건 |
 | 공급업체 기준 | PCBWay 맞춤 8층 견적, 최종 적층 승인 대기 | JLC04161H-3313 |
 
-트랙·비아·드릴 통계와 출력 옵션은 A3 검토 ZIP의 `Evidence/fabrication.json`과 B1 검토 ZIP의 `Checks/fabrication.json`에서 확인합니다. 통합 화면의 이전 A3 기준판에 사용한 거버는 배선 이력에서 볼 수 있습니다.
+트랙·비아·드릴 통계와 출력 옵션은 A3 검토 ZIP의 `Evidence/fabrication.json`과 B1 검토 ZIP의 `Checks/fabrication.json`에서 확인합니다. 이전 A3 기준판의 거버는 [배선 이력](../review/routing.html)과 [기준판 보관 자료](archive/a3-baseline/)에서 볼 수 있습니다.
 
 ## 출력과 비교 방법
 

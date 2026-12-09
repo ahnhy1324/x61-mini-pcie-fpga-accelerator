@@ -57,7 +57,6 @@ def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
     sheet_index=read(REVIEW/'data/schematics.json')
     sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
-    card_history=next(project for project in sheet_index['projects'] if project['id']=='card')
     with zipfile.ZipFile(current / 'A3-8L-ROUTED-REVIEW-ONLY.zip') as archive:
         evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
         angles = json.loads(archive.read('Evidence/track-angle-inventory.json'))
@@ -71,9 +70,8 @@ def write_index(data):
         assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
     assembly_maps = {project['id']: project for project in read(REVIEW / 'data/assembly.json')['projects']}
     assert assembly_maps['card-a3']['source_sha256'] == evidence['board_sha256'], 'Refresh the A3 assembly map'
-    data={**data,'currentA3Schematics':sheets, 'currentA3Artwork': artwork}
-    baseline=next(project for project in data['projects'] if project['id']=='card')
-    assert baseline['pdf']==card_history['pdf'] and baseline['title']==card_history['title']
+    data={**data,'projects':[project for project in data['projects'] if project['id']=='bench'],
+          'currentA3Schematics':sheets, 'currentA3Artwork': artwork}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     template = template.replace('__A3_OFF_ANGLE_COUNT__', str(angles['off_angle_count']))
     template = template.replace('__A3_SHARP_JOIN_COUNT__', str(angles['sharp_joins']['count']))
@@ -174,6 +172,7 @@ for key,fb in fabrication['boards'].items():
             for mode,label in [('mini','Mini PCIe'),('cem','일반 PCIe')]:
                 for angle,angle_label in [('oblique','사선'),('top','평면')]:
                     p['views'].append({'label':label+' 시험 위치 · 전체 조립 '+angle_label,'path':f'3d/bench-mechanics/assembly-{mode}-{angle}.png',
+                      'step':f'3d/bench-mechanics/assembly-{mode}.step.zip',
                       'note':'공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오.'})
             for name,label in [('baseplate','베이스 가공 도면'),('bracket','브래킷 가공 도면'),('ffc-route','50 mm FFC 경로')]:
                 p['views'].append({'label':label,'path':f'3d/bench-mechanics/{name}-drawing.svg','note':'기구 문서의 치수·공차·조립 순서와 함께 검토하십시오.'})
@@ -276,7 +275,7 @@ for key,fb in fabrication['boards'].items():
                 files.append(file_entry(file.relative_to(REVIEW),'벤치 기구'))
     unique={f['path']:f for f in files if f}
     p['files']=list(unique.values())
-    p['archive'] = 'card-REVIEW_ONLY-gerber-drill.zip' if card else 'b1-cam-assembly-rfq.zip'
+    p['archive'] = '../docs/archive/a3-baseline/card-REVIEW_ONLY-gerber-drill.zip' if card else 'b1-cam-assembly-rfq.zip'
     p['files'].append(file_entry(p['archive'],'검토용 CAM ZIP'))
     projects.append(p)
 
@@ -287,6 +286,7 @@ paths += ['../docs/review-guide.md','../docs/schematic-review.md']
 for p in projects:
     paths += [p['project'],p['pdf'],p['step'],p['archive']]
     paths += [x['path'] for x in p['views']+p['pages']+p['reportLinks']]
+    paths += [view['step'] for view in p['views'] if 'step' in view]
     for a in p['artwork']:paths.extend(a[k] for k in ('path','cadPath','file') if a.get(k))
 missing=sorted({path for path in paths if not (REVIEW/path.split('?', 1)[0]).is_file()})
 if missing and not draft:raise FileNotFoundError('Review assets missing: '+str(missing))

@@ -2,17 +2,17 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. [A3 층별 거버와 드릴 맵](../review/index.html#current-artwork)과 [부품·핀 지도](../review/assembly.html)도 여기서 엽니다. 아래 비교 도면에는 B1 벤치와 이전 A3 기준판이 있습니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [A3 넷리스트·CAM 검사 결과](data/a3-routed-review.json)
+첫 화면의 [A3 8층 배선 완료판](../review/index.html#current-a3)에서 최신 17장 회로도, BGA 좌표 오버레이, 양면 CAM, 조립 STEP 및 269개 실장 Ref의 견적 BOM·CPL을 엽니다. 해당 PCB의 미연결·ERC·DRC·회로도 대조 오류는 0건입니다. [A3 층별 거버와 드릴 맵](../review/index.html#current-artwork)과 [부품·핀 지도](../review/assembly.html)도 여기서 엽니다. 이전 A3 도면과 수정 전후 그림은 [배선 수정 이력](../review/routing.html)에서 확인합니다. 벤치의 배선 규모는 [B1 원본 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)에 있습니다. [A3 넷리스트·CAM 검사 결과](data/a3-routed-review.json)
 
 [B1 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 29개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다.
 
 ## 화면에서 확인하는 순서
 
 1. 전체 현황의 보드 리비전, DRC와 미연결 결과를 읽습니다. DRC 0과 배선 완료는 서로 다른 검사입니다.
-2. 도면·3D 비교에서 보드, 시점, CAM 층과 회로도 페이지를 바꿉니다. 확대해서 net·부품 번호·핀1·실장면을 확인합니다.
+2. A3와 B1 항목에서 각각 시점, CAM 층, 회로도 페이지를 바꿉니다. 확대해서 net·부품 번호·핀1·실장면을 확인합니다.
 3. 3D 모델 목록에서 `stock`, `package_match`, `vendor`, 미확보·비대상·DNP 상태를 구분합니다. 미확보 모델을 실제 부품 형상처럼 표시하지 않습니다. 정밀 회전·치수 검토에는 연결된 STEP을 사용합니다.
 4. Gerber와 KiCad CAD 층을 비교합니다. mask는 개구, copper는 도체이며 paste·silk·drill도 각각 의미가 다릅니다.
-5. [현행 A3 회로도](../review/index.html#current-schematic)에서 카드 17장을 선택하고 기준판·벤치 비교 도면에서 벤치 5장을 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
+5. [현행 A3 회로도](../review/index.html#current-schematic)에서 카드 17장을 선택하고 [B1 도면](../review/index.html#visual)에서 벤치 5장을 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
 6. 기구 자료의 MINI/CEM 두 Pi 고정 위치와 카드 지지·케이블 경로를 확인합니다. 파란 FFC와 반투명 CEM 카드는 명시된 공간 모델이며 실제 선정 케이블·DUT CAD와 구분합니다.
 7. 남은 항목과 검토 파일의 원본 보고서를 읽습니다. 화면은 제조 승인이나 실제 링크 성공 보고서가 아닙니다.
 
@@ -46,12 +46,12 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | 위치 | 용도 |
 |---|---|
 | `hardware/x61_accel_a3/`, `hardware/pcie_interface_bench/` | 현행 A3 및 B1 KiCad 편집 원본 |
-| `hardware/x61_accel/`, `docs/schematics/history/` | 이전 A3 기준판과 당시 PDF |
+| `hardware/x61_accel/`, `docs/schematics/history/`, `docs/archive/a3-baseline/` | 이전 A3 기준판, 당시 회로도와 CAM |
 | `review/data/schematics.json` | PDF·페이지·이미지·KiCad 원본 연결 |
 | `review/data/models.json` | B1·이전 A3 모델 분류·경로·변환·DNP |
 | `review/data/fabrication.json` | B1·이전 A3의 CAD 통계·DRC·CAM 재읽기 |
 | 현행 A3·B1 검토 ZIP | 현재 CAM·검사 결과, A3는 `Evidence/fabrication.json`, B1은 `Checks/fabrication.json` |
-| `review/data/review.json` | 비교 화면 데이터 |
+| `review/data/review.json` | B1 비교 화면과 이전 기준판의 데이터 |
 | `review/3d/bench-mechanics/mechanics.json` | 기구 좌표·부품·FFC 계산·입력 모델 |
 | `docs/schematics/`, `review/3d/`, `review/fabrication/` | PDF, 실제 STEP·모델 근거, 검토용 CAM |
 | `review/assets/` | PDF 페이지, 실제 3D, CAM 재읽기·CAD 비교 이미지 |
@@ -75,9 +75,9 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 
 `validate.ps1`은 현행 `hardware/x61_accel_a3/x61_accel.kicad_sch`와 같은 프로젝트의 8층 PCB를 검사합니다. ERC, PCB DRC·회로도 대조 및 XML 넷리스트는 `build/a3-validation/`에 출력합니다. 이전 A3 기준판 검사를 재현할 때는 `validate.ps1 -Baseline`을 사용합니다.
 
-CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 회로도 exporter가 실제 KiCad PDF와 Poppler 페이지 이미지, 실제 페이지 목록을 함께 갱신합니다.
+CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 회로도 exporter는 A3 검토 ZIP의 벡터 PDF와 페이지 이미지·목록을 함께 갱신합니다. B1은 KiCad PDF로 다시 출력하고 변경된 PDF를 B1 검토 ZIP에도 넣습니다.
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [기구 재현 조건](bench-mechanical-design.md).
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 현행 A3와 B1이 들어간 조립입니다. [기구 재현 조건](bench-mechanical-design.md).
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. 현재 프로젝트와 대응하는 출력이 필요합니다. 화면 개발용 `--draft` 결과를 최신 검토본으로 발표하지 않습니다.
 

@@ -10,6 +10,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from repair_ipcd356_via_mask import repair_with_kicad
+
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / 'hardware/pcie_interface_bench'
@@ -41,7 +43,7 @@ def csv_data(rows):
     return output.getvalue().encode('utf-8')
 
 
-def export_checks(cli, work):
+def export_checks(cli, work, kicad_python):
     sch = BOARD.with_suffix('.kicad_sch')
     jobs = (
         ('erc.json', sch, ['sch', 'erc', '--format', 'json', '--severity-all', '--exit-code-violations']),
@@ -57,6 +59,7 @@ def export_checks(cli, work):
     )
     for filename, source, command in jobs:
         subprocess.run([str(cli), *command, '-o', str(work / filename), str(source)], check=True, cwd=ROOT)
+    repair_with_kicad(cli, BOARD, work / 'B1.ipc', kicad_python)
     erc, drc = (read_json(work / name) for name in ('erc.json', 'drc.json'))
     assert len(erc['sheets']) == 5 and not any(s['violations'] for s in erc['sheets'])
     assert not any(drc[key] for key in ('violations', 'unconnected_items', 'schematic_parity'))
@@ -107,7 +110,7 @@ def assembly_outputs(work, source_sha):
     }
 
 
-def build(cli, output):
+def build(cli, output, kicad_python=None):
     source_sha = digest(BOARD.read_bytes())
     fab = read_json(REVIEW / 'data/fabrication.json')['boards']['bench']
     assert fab['source_sha256'] == fab['snapshot_sha256'] == source_sha
@@ -118,7 +121,7 @@ def build(cli, output):
     assert all(not fab['checks'][k] for k in ('drc_errors', 'drc_warnings', 'unconnected_items', 'schematic_parity'))
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        attachments = export_checks(cli, work)
+        attachments = export_checks(cli, work, kicad_python)
         attachments.update(assembly_outputs(work, source_sha))
 
     for item in fab['outputs']:
@@ -174,5 +177,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--kicad-cli', type=Path, default=DEFAULT_CLI)
+    parser.add_argument('--kicad-python', type=Path, help='Python interpreter with pcbnew')
     args = parser.parse_args()
-    build(args.kicad_cli.resolve(), args.output.resolve())
+    build(args.kicad_cli.resolve(), args.output.resolve(), args.kicad_python)
