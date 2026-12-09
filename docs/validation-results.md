@@ -2,6 +2,8 @@
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+In5.Cu의 CORE 1.1 V 인입을 구리 포어로 바꾼 뒤 17장 ERC와 PCB DRC·회로도 대조·미연결을 재실행했다. 각각 0건이다. Gerber 15개와 PTH·NPTH 두 파일을 다시 읽었으며 변경 형상은 In5.Cu에 있다. 홀·슬롯 656개와 기준면 검사 창 60개, IPC-D-356 레코드 1,950개, FPGA 381볼, BOM/CPL 및 조립 STEP을 대조했다. [변경 전후 확대](../review/a3-direct-monitor/a3-core-in5-comparison.png) · [좌표와 검사 결과](data/a3-core-in5-review.json)
+
 In1 및 In6에서 Type VII 비아 65곳의 랜드 104개를 보강했다. 독립 거버에서 변경 직경을 확인했고 나머지 13개 거버 층과 홀·슬롯 656개는 형상이 일치한다. 60개 검사 구간의 동박 면적 비율은 일치하고 새 중심선 공백은 없다. In1·In6의 양의 GND 영역은 각각 하나다. `HOST_TX_N`의 보조 GND 비아와 기준면의 겹침은 각 층에서 0.090612 → 0.110498 mm²로 늘었다. 전후 PCIe 길이·쌍 내 편차, FPGA 381개 볼 넷과 부품 실장 정보를 대조했다. [보강 위치](../review/assets/manufacturing/a3-tps3898-reference-ring-map.svg) · [검증 수치](data/a3-tps3898-type-vii-layer-rings.json)
 
 In2–In5에서 Type VII 82곳의 동박 랜드 221개를 보강했다. 4개 내층 거버의 ViaPad 직경을 대조했고 양면 동박, In1·In6 기준면, 마스크·페이스트·실크·외곽 및 홀·슬롯 656개는 이전 형상과 일치한다. 보정 공구 +40 µm와 반경 손실 20 µm를 적용한 연결 동박 모델의 미달 비아는 101 → 93곳이다. 기준면 60개 구간, PCIe 배선 길이·쌍간 편차, U1 381개 볼의 연결 및 ERC·DRC·미연결·회로도 대조를 확인했다. [층별 보강 지도](../review/assets/manufacturing/a3-tps3898-inner-ring-map.svg) · [층별 제조 검토](manufacturing/a3-tps3898-rfq.md#층별-환형-링)
@@ -18,7 +20,7 @@ Type VII 비아 30곳의 동박 랜드를 보강했다. Ø0.190/0.240 mm 공구 
 
 U1의 Ø0.40 mm 동박과 381개 볼 중심을 유지하고 마스크·페이스트 개구를 Ø0.30 mm로 수정했다. 독립 Gerber 재읽기에서 개구가 변경된 위치는 U1의 마스크 및 페이스트 각 381개다. Type VII 환형 동박 21곳을 추가 보강하고 같은 설계의 양면 배치·드릴·고속 기준면을 검증했다. [볼 랜드 설계와 스텐실](a3-fpga-ball-review.md#pcb-납땜-랜드) · [제조 검토 ZIP](../review/a3-tps3898-cam-assembly-rfq.zip)
 
-두 ZIP에 이번에 내보낸 동일한 Gerber 15개와 Excellon 2개를 담았다. Gerbonara는 두 Excellon 파일에서 절대좌표 명령 `G90`의 헤더 위치를 경고했다. 독립 파서로 PTH 654개·NPTH 2개를 읽어 KiCad 원본의 위치, 크기, 슬롯 형상과 대조해 656개가 모두 일치했다. 검토 ZIP을 푼 뒤 실행한 ERC·DRC·미연결·회로도–PCB 대조는 각각 0건이다. [CAD·CAM 검토 페이지](../review/index.html#current-a3)
+현행 설계 ZIP과 견적 ZIP에는 같은 Gerber 15개와 Excellon 2개가 들어 있다. Gerbonara는 두 Excellon 파일에서 절대좌표 명령 `G90`의 헤더 위치를 경고했다. 독립 파서로 PTH 654개·NPTH 2개를 읽어 KiCad 원본의 위치, 크기, 슬롯 형상과 대조해 656개가 모두 일치했다. [CAD·CAM 검토 페이지](../review/index.html#current-a3)
 
 Ø0.200 mm 비아 51곳에서 동박 랜드를 Ø0.400 → Ø0.430 mm로 확대했다. Gerber 15개, PTH·NPTH와 IPC-D-356을 다시 출력해 8개 동박층의 랜드와 드릴 656개를 대조했다. PCB 기하에 대한 ERC·DRC·회로도 대조·미연결은 각각 0건이다. B1.1의 DUT WAKE#와 Pi 검출선을 따로 검사하도록 기동 감사도 갱신했다. [비아 공정 검토](manufacturing/a3-tps3898-rfq.md#pcbway에-확인할-가공-조건) · [A3·B1 기동 감사](data/a3-low-profile-pcie-startup-audit.json)
 

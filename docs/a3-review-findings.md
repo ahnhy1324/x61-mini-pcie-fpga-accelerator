@@ -19,6 +19,8 @@
 | P2 Sheet 4·7–8 | 381개 볼·랜드 대조. 공급원에 연결된 전원 49개와 GND 87개, 고립 랜드 222개를 확인했다. 모든 패키지 VCCIO 뱅크는 1.8 V이고 RESERVED W10/W11은 개방이다. | [볼별 판정과 5구역 벡터 확대](a3-fpga-ball-review.md) |
 | P2 Sheet 14–15 | U20의 0.400 V와 U43의 0.500 V 분압 공식, 7개 넷타이와 CORE 부하 감지점을 검증했다. 주요 FPGA 레일 과전압은 레귤레이터 한계와 과도응답으로 평가한다. U46의 별도 창 감시는 센서 1.8 V에 적용된다. 동일 시작점 가정의 저상형 아날로그 지연 소계는 55.751 ms다. U46 검토본은 센서 1.4 V 교차부터 SPI 예시까지 78.180–83.070 ms로, 전원 상승 및 SERDES 준비가 추가된다. | [문턱과 Kelvin 감지점](a3-power-monitor-review.md) · [Mini Card 및 CEM timing과 실제 파형 판정](power-startup-timing.md) · [전체 17장 벡터 회로도 14–15쪽](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14) |
 
+현행 저상형 A3의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 시제품 장착, 전원 과도응답, 열, EMC 및 공급사 CAM을 확인해야 제조 출도할 수 있다. [현행 KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [현행 PCB 검증 결과](validation-results.md#현행-저상형-a3--tmp303c--tps3898a)
+
 ## X61 장착 기구 검증
 
 TPS2553 기준판의 하면 U2는 도면 최대 1.45 mm로 Mini Card 하면 한도 1.35 mm를 넘었다. 현행 TPS259470ARPWR의 조립 STEP 높이는 1.00 mm로 명목 여유 0.35 mm다. U8·U31은 WSON, U14는 상면 TDFN, U40은 SC-70을 사용한다. 실제 X61 소켓·섀시·절연 시트 여유를 확인해야 장착을 승인할 수 있다. [현행 STEP과 U2 검증](a3-u2-low-profile.md) [장착 검토와 수정 경로](a3-x61-fit.md) · [실장 위치·높이 비교](../review/a3-direct-monitor/a3-x61-fit.svg)
@@ -29,7 +31,7 @@ TPS2553 기준판의 하면 U2는 도면 최대 1.45 mm로 Mini Card 하면 한�
 
 수정 구리의 다른 넷 동박·드릴 최소 이격은 **0.150 / 0.250 mm**다. In3 `DONE`은 기존 비아 사이에서 각도를 맞추면 굽힘이 늘어 기존 통로를 유지했다. 새 Gerber는 F.Cu와 B.Cu에서만 형상이 달라졌다. 네 전원의 공급원 연결, 24개 PCIe·REFCLK·USB 기준면 창, 418개 넷, BGA의 동박·마스크 각 381곳, 홀·슬롯 657개를 대조했다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. [좌표·이격·CAM 검증](data/a3-debug-entry-review.json)
 
-A3 8층 현행판에서 남아 있던 1 mm 이상의 비정형 배선을 모두 정리하고 제조 출력을 다시 검증했다. **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건, 미연결 0건**이다. 실물 장착·전원 과도응답·열·EMC 및 공급사 CAM 검증을 마쳐야 제조 출도할 수 있다. [KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [검증 원자료](data/a3-routed-review.json)
+TPS2553을 사용한 당시 A3 8층판에서 1 mm 이상의 비정형 배선을 정리하고 제조 출력을 재검증했다. 해당 판의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. [TPS2553 판본 KiCad·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [당시 검증 원자료](data/a3-routed-review.json)
 
 ## USB-C 외부 전원 여유
 
