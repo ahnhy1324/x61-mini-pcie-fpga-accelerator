@@ -1,5 +1,21 @@
 # A3 페라이트 후단 부하 과도응답
 
+## 현행 U46의 CORE·SERDES 전압 여유
+
+U46 검토 ZIP의 KiCad PCB에서 C12, FB3–FB5 및 FPGA 인접 커패시터 사이의 양전원 동박 저항을 다시 추출했다. 최소 동박·85°C 조건의 두 FEM 메시에서 전달저항 행렬의 최대 차이는 **0.241 mΩ**였다. XML과 구매 BOM에서 TDK MPZ1608S121ATDH5, C25의 47 µF, C26/C27/C77/C78의 22 µF, C161의 100 nF, U43 LTC2962를 대조했다. U3 R9/R139/R10은 8.66 kΩ/64.9 Ω/10 kΩ이고 명목 전압은 **1.123494 V**다. Lattice의 CORE·VCCA·VCCHTX 권장 범위는 1.045–1.155 V다. [실장·동박·코너별 계산](data/a3-u46-pdn.json) · [Lattice 권장 전압](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [TDK 비드](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608S121ATDH5)
+
+합계 300 mA를 CORE·SERDES·RX·TX에 배분하고, 각 분기의 최대값을 300/100/30/60 mA로 뒀다. 0.5/10 µs 인가·해제, 4 mV 피크 리플, 비드 등가 L 180–390 nH와 DCR 15–60 mΩ을 적용했다. 넓은 비교는 유효 용량 두 조합마다 128조건이다. 아래 C161 포함 비교는 TX의 T10 감시점과 3개 L 분포, 2개 공통 DCR 가정을 사용했다. 직류 감시 문턱에 대한 순간 전압을 비교하며, U43의 펄스 응답 시간과 레귤레이터의 실제 제어 루프는 계측이 필요하다. [비교 모델과 감시 회로](a3-power-monitor-review.md) · [TI DCS-Control 및 출력 필터](https://www.ti.com/lit/ds/symlink/tps62825.pdf#page=12)
+
+| 낮은 유효 용량 · C161 적용 | TX 1.155 V 상한 여유 | TX 감시 문턱 여유 |
+| --- | ---: | ---: |
+| U3 등가 35 mΩ · 19.19 µF | +0.721 mV | +0.692 mV |
+| U3 등가 45 mΩ · 19.19 µF | +1.223 mV | −3.834 mV |
+| U3 등가 45 mΩ · 36 µF | +1.869 mV | −3.234 mV |
+
+낮은 용량 조합은 C25/C26/C27에 12/5/5 µF, C77/C78에 각각 5 µF를 적용했다. 같은 128조건 계산에서 R139 조정만으로 얻은 최선의 상·하한 균형은 현행 64.9 Ω이었다. 45 mΩ은 소스 모델의 민감도 시험점이다. U3 출력 용량을 36 µF까지 높여도 그 조건에서 TX 감시 여유가 음수였다. U3 설정 및 C10 1.2 nF와 기본 BOM은 유지한다. C10은 TI의 식 12 µs/R하단과 일치한다. 실물에서 U3의 C12 양단과 FPGA 인근 C81/C79/C80, U43의 TP37를 공통 트리거로 측정해 상류 응답과 각 비드 후단 링잉을 구분한다. [TX 여유 비교 그림](../review/a3-direct-monitor/a3-u46-tx-transient-margin.png) · [1.1 V 부하 스텝 계측 순서](a3-b1-bring-up.md#11-v-부하-스텝-판정) · [TI Cff 식 5](https://www.ti.com/lit/ds/symlink/tps62825.pdf#page=12)
+
+## 이전 직류 예산 기반 모델
+
 A3의 직류 전압 예산에 페라이트 후단의 부하 스텝을 더했다. 0.5 µs 부하 변화에서 `SERDES_1V1`과 `TX_1V1`이 최악 하강 문턱을 밑도는 모델 조건이 있다. 리셋 발생 여부와 상한 초과 여부는 실물에서 확인한다. [감도 그래프](../review/assets/artwork/card/coordinate-overlays/serdes-pdn-sensitivity.png) · [계산 결과](data/card-pdn-transient.json) · [전원 분기 모델](data/card-pdn-ports.json)
 
 | 레일 | 측정 지점 | 부하 스텝 | 시험한 유효 용량 | 가장 작은 하강 여유 |

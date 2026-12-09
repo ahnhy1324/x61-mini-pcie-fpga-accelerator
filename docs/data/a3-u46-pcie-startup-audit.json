@@ -1,0 +1,655 @@
+{
+  "A3": {
+    "schematic_sources_sha256": {
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/configuration.kicad_sch": "75d006439dc72cd73c270c240cf8594c57878b4ed0ee3b0b0974fafbe368005f",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/debug.kicad_sch": "e31612458d1cef0d5b14c141f11f3de2cacdb4c282d7faef7e4c0e2870d206c6",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/decoupling.kicad_sch": "e21bcbd4a9984e7d9d517944d2d82f8f8a9bce83ab53d9c05931c23e9595890e",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/filters.kicad_sch": "f7b25219239bdd1d55df1a4a426eaa624313e344441bd5efad58b65730e5d111",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/fpga_supply.kicad_sch": "bef61a6da5f0d10acf8daa866af229ceb8a3bb18580402341842f23422aba835",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/power.kicad_sch": "8736c324f58c066faa08ecabd59e0e959d18e406548f5c8ab204f9bccf6fe0ab",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/power_kelvin.kicad_sch": "ecd9f5b5452ca9b73c7f0b54be992ebcf79d2ab1e8d9db5f7ce5e980baefa43e",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/power_sense_analog.kicad_sch": "67a25cf3a91a95f491d2868a17f1f3fdadc7b5740608676926ee5df4efea50eb",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/power_sense_main.kicad_sch": "0ff33f61b0764f48f37ed882e174a3e1a73a18bd874ed709ca090aca6d12925e",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/power_sequence.kicad_sch": "15f8db8dcc82d5fa97ad4055ad08ddce81e8d3d2ad2b16bda59184b28eb3abf6",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/source_selection.kicad_sch": "15e492d5e8157641138b43b881662643e1cbe443b29e030cd3a33c9ee91318af",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/sym-lib-table": "a3cdf913a41e3870e0a52b77d573236735fe00192883a9778f95dc181f65b55d",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/unused_io.kicad_sch": "99f8f6905265950c28d2b59264b0d3333ff002a7974529457ec651967f706ed8",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/unused_io_2.kicad_sch": "abf0616d0e4a960b97c26f44f8bf8dba135ed1c3c4f0fff33c9d68c95694f5d8",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/usb_bridge.kicad_sch": "ea851203004e5cb72c1ed00f081040b965828b411d42076bf4cdd9fe84617294",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/usb_jtag.kicad_sch": "1ec6cb0b9719544d0d869d5a7a702aa997454a87af9d7f7a3583bd8be2948fc7",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/usb_port.kicad_sch": "2f5ae0e5cd31db7ef32fc280fcc59e4fb0320268d78cd7dff229c823f37c7875",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/x61_accel.kicad_sch": "fbc4a81d1edb74e69c7565d2b343bf0a2a73294fabcb8ec173579f34bf43b8cf",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/x61_fpga.kicad_sym": "cf323086d5ac875cb63a03011f0294d4ae13db575c2e344a930d4b8fa3daafe8",
+      "build/a3-validation/via-process-u46/reopened/Hardware/Card/x61_hw.kicad_sym": "26e2de17f7a9fede0d5d8e95b736e807ff3fd55ae24597629ab79ef0bd46200b"
+    },
+    "pcb_sha256": "f404d4c3bc307cf3d63b6d70a221cff06e1603f81100d1ec584c6251362fd071",
+    "net_membership_sha256": "e56e59fd3516820dff1716e80af0c9d908d522326843fc39f9d9f9879d343f73",
+    "net_count": 428,
+    "connections": {
+      "/CLKREQ_N": [
+        "J1.7",
+        "R3.1"
+      ],
+      "/REFCLK_P": [
+        "C3.1",
+        "J1.13",
+        "R1.1"
+      ],
+      "/REFCLK_N": [
+        "C4.1",
+        "J1.11",
+        "R2.1"
+      ],
+      "/FPGA_TX_P": [
+        "C1.1",
+        "U1.W4"
+      ],
+      "/FPGA_TX_N": [
+        "C2.1",
+        "U1.W5"
+      ],
+      "/HOST_RX_P": [
+        "C1.2",
+        "J1.25"
+      ],
+      "/HOST_RX_N": [
+        "C2.2",
+        "J1.23"
+      ],
+      "/HOST_TX_P": [
+        "J1.33",
+        "U1.Y5"
+      ],
+      "/HOST_TX_N": [
+        "J1.31",
+        "U1.Y6"
+      ],
+      "/CLK_AC_P": [
+        "C3.2",
+        "U1.Y11"
+      ],
+      "/CLK_AC_N": [
+        "C4.2",
+        "U1.Y12"
+      ],
+      "GND": [
+        "C151.2",
+        "C169.2",
+        "C170.2",
+        "C171.2",
+        "C172.2",
+        "R1.2",
+        "R13.2",
+        "R17.1",
+        "R170.2",
+        "R19.1",
+        "R2.2",
+        "R3.2",
+        "R5.2",
+        "U2.2",
+        "U2.8",
+        "U20.6",
+        "U42.2",
+        "U42.4",
+        "U43.17",
+        "U43.3",
+        "U43.6",
+        "U44.1",
+        "U44.2",
+        "U45.2",
+        "U45.5",
+        "U45.7",
+        "U46.5",
+        "U8.5",
+        "U8.7"
+      ],
+      "VIN_PROTECTED": [
+        "C169.1",
+        "C170.1",
+        "C172.1",
+        "R116.1",
+        "R117.1",
+        "R118.1",
+        "R119.1",
+        "TP7.1",
+        "U2.6",
+        "U20.1",
+        "U20.14",
+        "U22.14",
+        "U43.1",
+        "U43.2",
+        "U43.4",
+        "U44.6",
+        "U45.4",
+        "U45.6",
+        "U46.2",
+        "U8.1"
+      ],
+      "/power/ILIM": [
+        "R13.1",
+        "U2.9"
+      ],
+      "SELECTED_3V3": [
+        "R15.1",
+        "TP33.1",
+        "U2.1",
+        "U2.5"
+      ],
+      "INPUT_FAULT_N": [
+        "R15.2",
+        "TP6.1",
+        "U2.4"
+      ],
+      "THERMAL_FAULT_H": [
+        "R167.2",
+        "U42.3",
+        "U44.3"
+      ],
+      "unconnected-(U44-CT-Pad5)": [
+        "U44.5"
+      ],
+      "SENSE_VIN_PROTECTED": [
+        "R114.2",
+        "R115.1",
+        "U20.9"
+      ],
+      "IO_1V8": [
+        "R18.1",
+        "R20.1",
+        "R21.1",
+        "R22.1",
+        "R23.1",
+        "R4.1",
+        "TP9.1",
+        "U6.8",
+        "U7.5",
+        "U8.2"
+      ],
+      "CORE_1V1": [
+        "C71.1",
+        "TP8.1"
+      ],
+      "RAW_2V5": [
+        "TP10.1"
+      ],
+      "MONITOR_PG_REF": [
+        "U43.10",
+        "U43.11",
+        "U43.12",
+        "U43.8",
+        "U43.9"
+      ],
+      "INPUT_OK": [
+        "R116.2",
+        "TP35.1",
+        "U20.16",
+        "U22.1",
+        "U4.1",
+        "U44.4",
+        "U45.3",
+        "U46.1",
+        "U46.6"
+      ],
+      "IO_OK": [
+        "R117.2",
+        "TP36.1",
+        "U20.15",
+        "U22.2"
+      ],
+      "CORE_EN": [
+        "R120.1",
+        "U22.3",
+        "U22.4",
+        "U3.1"
+      ],
+      "CORE_GROUP_OK": [
+        "R118.2",
+        "TP37.1",
+        "U22.5",
+        "U43.5"
+      ],
+      "AUX_EN": [
+        "R121.1",
+        "U22.6",
+        "U22.9",
+        "U5.1"
+      ],
+      "AUX_GROUP_OK": [
+        "R119.2",
+        "TP38.1",
+        "U20.17",
+        "U20.18",
+        "U22.10"
+      ],
+      "ALL_RAILS_OK": [
+        "R122.1",
+        "TP5.1",
+        "U22.8",
+        "U8.4"
+      ],
+      "PROGRAM_N": [
+        "R20.2",
+        "TP1.1",
+        "U1.W3",
+        "U8.6"
+      ],
+      "INIT_N": [
+        "R21.2",
+        "TP2.1",
+        "U1.V3"
+      ],
+      "DONE": [
+        "R22.2",
+        "TP3.1",
+        "U1.Y3",
+        "U10.1"
+      ],
+      "PERST_N": [
+        "J1.22",
+        "R5.1",
+        "U7.2"
+      ],
+      "PERST_1V8_N": [
+        "R4.2",
+        "U1.R1",
+        "U7.4"
+      ],
+      "SPI_CS_N": [
+        "R23.2",
+        "U1.R2",
+        "U6.1"
+      ],
+      "CFG0": [
+        "R19.2",
+        "U1.U4"
+      ],
+      "CFG1": [
+        "R18.2",
+        "U1.T4"
+      ],
+      "CFG2": [
+        "R17.2",
+        "U1.R4"
+      ],
+      "THERMAL_1V8": [
+        "C151.1",
+        "C171.1",
+        "R167.1",
+        "R168.1",
+        "U42.1",
+        "U42.5",
+        "U42.6",
+        "U45.1"
+      ],
+      "THERMAL_UV_SENSE": [
+        "R168.2",
+        "R169.1",
+        "U46.4"
+      ],
+      "THERMAL_OV_SENSE": [
+        "R169.2",
+        "R170.1",
+        "U46.3"
+      ],
+      "CT_VIN_MONITOR": [
+        "C147.1",
+        "C166.1",
+        "U20.4"
+      ],
+      "CT_U20_1": [
+        "C140.1",
+        "U20.5"
+      ],
+      "CT_SERDES_AUX_MONITOR": [
+        "C146.1",
+        "U20.3"
+      ],
+      "CT_U20_4": [
+        "C143.1",
+        "U20.2"
+      ],
+      "CT_CORE_GROUP": [
+        "C144.1",
+        "U43.7"
+      ],
+      "CT_U8_RESET": [
+        "C152.1",
+        "U8.3"
+      ]
+    },
+    "timing_parts": {
+      "C147": {
+        "part": "GRM1555C1H222GA01D",
+        "capacitance_pf": 2200,
+        "net": "CT_VIN_MONITOR",
+        "fitted": true
+      },
+      "C166": {
+        "part": "GRM1555C1H682GE01D",
+        "capacitance_pf": 6800,
+        "net": "CT_VIN_MONITOR",
+        "fitted": false
+      },
+      "C140": {
+        "part": "GRM0335C1H102JE01D",
+        "capacitance_pf": 1000,
+        "net": "CT_U20_1",
+        "fitted": true
+      },
+      "C146": {
+        "part": "GRM0335C1H102JE01D",
+        "capacitance_pf": 1000,
+        "net": "CT_SERDES_AUX_MONITOR",
+        "fitted": true
+      },
+      "C143": {
+        "part": "GRM0335C1H102JE01D",
+        "capacitance_pf": 1000,
+        "net": "CT_U20_4",
+        "fitted": true
+      },
+      "C144": {
+        "part": "GRT1555C1H471FA02D",
+        "capacitance_pf": 470,
+        "net": "CT_CORE_GROUP",
+        "fitted": true
+      },
+      "C152": {
+        "part": "GRT1555C1H131FA02D",
+        "capacitance_pf": 130,
+        "net": "CT_U8_RESET",
+        "fitted": true
+      }
+    },
+    "undervoltage_dividers": {
+      "IO_1V8": {
+        "sense_pin": "U20.10",
+        "pickup": "NT1",
+        "upper": {
+          "R100": 33600.0
+        },
+        "lower": {
+          "R101": 10000.0
+        },
+        "nominal_fall_v": 1.7439999999999998,
+        "corner_fall_v": [
+          1.7203249878688693,
+          1.767794191205409
+        ],
+        "corner_release_max_v": 1.8115306160805427
+      },
+      "VIN_PROTECTED": {
+        "sense_pin": "U20.9",
+        "pickup": "NT8",
+        "upper": {
+          "R114": 58300.0
+        },
+        "lower": {
+          "R115": 10000.0
+        },
+        "nominal_fall_v": 2.732,
+        "corner_fall_v": [
+          2.6938629667913623,
+          2.770343790951063
+        ],
+        "corner_release_max_v": 2.8388804675603088
+      },
+      "CORE_1V1": {
+        "sense_pin": "U43.14",
+        "pickup": "CORE_1V1, R102.1",
+        "upper": {
+          "R102": 1130.0
+        },
+        "lower": {
+          "R103": 1000.0
+        },
+        "nominal_fall_v": 1.065,
+        "corner_fall_v": [
+          1.0573305805538358,
+          1.0726975078352634
+        ],
+        "corner_release_max_v": 1.0726975078352634
+      },
+      "SERDES_1V1": {
+        "sense_pin": "U43.15",
+        "pickup": "NT3",
+        "upper": {
+          "R104": 2400.0
+        },
+        "lower": {
+          "R105": 2150.0
+        },
+        "nominal_fall_v": 1.058139534883721,
+        "corner_fall_v": [
+          1.0516511426788562,
+          1.0646421407336395
+        ],
+        "corner_release_max_v": 1.0646421407336395
+      },
+      "RX_1V1": {
+        "sense_pin": "U43.16",
+        "pickup": "NT5",
+        "upper": {
+          "R108": 1000.0,
+          "R164": 118.0
+        },
+        "lower": {
+          "R109": 1000.0
+        },
+        "nominal_fall_v": 1.0590000000000002,
+        "corner_fall_v": [
+          1.0524537640309535,
+          1.0655611185006544
+        ],
+        "corner_release_max_v": 1.0655611185006544
+      },
+      "TX_1V1": {
+        "sense_pin": "U43.13",
+        "pickup": "NT6",
+        "upper": {
+          "R110": 2400.0
+        },
+        "lower": {
+          "R111": 2150.0
+        },
+        "nominal_fall_v": 1.058139534883721,
+        "corner_fall_v": [
+          1.0516511426788562,
+          1.0646421407336395
+        ],
+        "corner_release_max_v": 1.0646421407336395
+      },
+      "AUX_2V5": {
+        "sense_pin": "U20.7",
+        "pickup": "NT4",
+        "upper": {
+          "R106": 10000.0
+        },
+        "lower": {
+          "R107": 1980.0
+        },
+        "nominal_fall_v": 2.4202020202020202,
+        "corner_fall_v": [
+          2.3876148893698677,
+          2.4530059465233434
+        ],
+        "corner_release_max_v": 2.513717721622931
+      },
+      "SERDES_2V5": {
+        "sense_pin": "U20.8",
+        "pickup": "NT7",
+        "upper": {
+          "R112": 10000.0
+        },
+        "lower": {
+          "R113": 1980.0
+        },
+        "nominal_fall_v": 2.4202020202020202,
+        "corner_fall_v": [
+          2.3876148893698677,
+          2.4530059465233434
+        ],
+        "corner_release_max_v": 2.513717721622931
+      }
+    },
+    "divider_corner_basis": "Fitted resistance and schematic tolerance/TCR, 65 K excursion, 0.05% + 0.05 ohm solder-shift allowance per element, comparator threshold and sense current. Excludes spatial PCB voltage drops and transient filtering.",
+    "overvoltage": {
+      "U20_SENSE4H": "grounded",
+      "U43_inputs": "four +ADJ undervoltage channels",
+      "U2_OVLO": "grounded",
+      "independent_board_cutoff": false,
+      "independent_sensor_window_cutoff": true,
+      "voltage_ceiling_basis": "U46 inhibits FPGA start on sensor-rail OV. U45 does not clamp a failed regulator."
+    },
+    "timer_model_ms": {
+      "u20_protected_input_C_nF": 2.2,
+      "u20_input_model_min_ms": 6.95728,
+      "u20_input_model_max_ms": 12.425957617021279,
+      "u20_io_ct1_model_max_ms": 5.576686530612245,
+      "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+      "u8_max_ms": 1.75,
+      "u43_estimated_max_ms": 7.61,
+      "u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms": [
+        9.590909090909092,
+        4.632231404958678,
+        4.632231404958678
+      ],
+      "u43_nominal_estimate_ms": 5.662650602409639,
+      "tmp303_first_conversion_ms_after_1p4v": [
+        20,
+        35
+      ],
+      "stages_after_input_ok_model_ms": 20.75067887103778,
+      "aligned_start_analog_comparison_ms": 55.75067887103778,
+      "aligned_start_with_later_u20_offset_sensitivity_ms": 56.75067887103778,
+      "flash_payload_only_example_ms": [
+        22.429435483870968,
+        27.318548387096772
+      ],
+      "C151_1p4v_to_flash_payload_completion_example_ms": [
+        78.18011435490874,
+        83.06922725813455
+      ]
+    },
+    "input_ok_release_model": "U20 CT2, U44 temperature permission, LP5912 PG and the U46 window must all release. C151.1 crossing 1.4 V starts the temperature conversion. The unmeasured VIN-to-C151 delay, rail ramps and SERDES readiness are outside the subtotal.",
+    "flash_characterized_limits": {
+      "read_supply_min_v": 1.7,
+      "supply_valid_to_first_cs_min_us": 20,
+      "power_cycle_below_v": 0.8,
+      "power_cycle_min_us": 100
+    },
+    "reset_relationship": "U7 follows host PERST_N when powered; U8 PROGRAM_N independently follows IO_1V8 SENSE and ALL_RAILS_OK at MR.",
+    "thermal_window": {
+      "device": "TPS3700DSER",
+      "resistance_ohms": {
+        "R168": 30900,
+        "R169": 1910,
+        "R170": 8060
+      },
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+      "resistor_relative_error_model": 0.0165,
+      "bias_current_allowance_amps": {
+        "INA+": 2.5e-08,
+        "INB-": 1.5e-08
+      },
+      "thermal_rail_thresholds_v": {
+        "uv_fall": [
+          1.546361,
+          1.682482
+        ],
+        "uv_rise": [
+          1.582349,
+          1.699296
+        ],
+        "ov_rise": [
+          1.954429,
+          2.105038
+        ],
+        "ov_fall_conservative": [
+          1.895166,
+          2.105038
+        ]
+      },
+      "input_ok_low_limiting_v": 0.4,
+      "window_open_drain_max_v": 0.25,
+      "window_ready_after_power_valid_max_ms": 0.45,
+      "review_limitations": [
+        "DC corners. Bias-current allowances use the datasheet test points.",
+        "Overvoltage comparator inhibits FPGA power. It does not clamp the sensor rail.",
+        "Ripple, faults, power ramps and PCIe need physical capture."
+      ]
+    }
+  },
+  "B1": {
+    "schematic_sources_sha256": {
+      "hardware/pcie_interface_bench/bench_hw.kicad_sym": "016f255505b127ce7c21e00c43c8ae529e1912f93dad3b5290ce1397551aae86",
+      "hardware/pcie_interface_bench/bench_power.kicad_sch": "8f7b0b876ad68d59ba9c22b6defa2142a94e666af28770fdd6e765b4dc5dc986",
+      "hardware/pcie_interface_bench/mini_socket.kicad_sch": "bbd1d384ae112bc9957eabd1e69a17d57fc280bf6f06b4a626a966a6f264deaf",
+      "hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch": "6f4c0199553684bdb9967dc8eb012e18e24d4697684c9ca888c3c84a1a65c5b3",
+      "hardware/pcie_interface_bench/pcie_socket.kicad_sch": "3a5925e281db8b53898d23fe9cbfb17b3d7850f76a2b9a4563c4fa02aac1874a",
+      "hardware/pcie_interface_bench/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
+      "hardware/pcie_interface_bench/unused_connectors.kicad_sch": "fa975bea167135a743413b4ba561a3efc2c88127312be5ae05eff8a6a4d58794"
+    },
+    "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
+    "net_membership_sha256": "ef3798b0f670e04055bb98d2e62e120debff387b48a9dcaf4823dd431ec263bd",
+    "net_count": 132,
+    "mini": {
+      "perst": [
+        "JH1.16",
+        "JM1.22",
+        "TP2.1"
+      ],
+      "refclk_p": [
+        "JH1.4",
+        "JM1.13"
+      ],
+      "refclk_n": [
+        "JH1.5",
+        "JM1.11"
+      ],
+      "wake": [
+        "JH1.14",
+        "JM1.1",
+        "R14.1",
+        "R2.2"
+      ],
+      "wake_divider_supply": [
+        "JH1.1",
+        "JH1.2",
+        "R2.1"
+      ],
+      "3v3_probe": [
+        "TP9.1"
+      ]
+    },
+    "cem": {
+      "perst": [
+        "JC1.A11",
+        "JH2.16",
+        "TP5.1"
+      ],
+      "refclk_p": [
+        "JC1.A13",
+        "JH2.4"
+      ],
+      "refclk_n": [
+        "JC1.A14",
+        "JH2.5"
+      ],
+      "wake": [
+        "JC1.B11",
+        "JH2.14",
+        "R15.1",
+        "R4.2"
+      ],
+      "wake_divider_supply": [
+        "JH2.1",
+        "JH2.2",
+        "R4.1"
+      ],
+      "3v3_probe": [
+        "TP13.1"
+      ]
+    }
+  }
+}

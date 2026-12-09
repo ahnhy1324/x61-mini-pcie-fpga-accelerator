@@ -4,6 +4,14 @@
 
 60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
+## U46 센서 전원 검토본의 기동
+
+U46 검토 ZIP에서 새로 내보낸 넷리스트로 U45 PG와 U46 OUTA/OUTB가 `INPUT_OK`에 연결되고 U46 VDD가 `VIN_PROTECTED`에서 공급되는 것을 확인했다. `THERMAL_1V8`에는 U42 VS 및 두 HYSTSET, C151, R167, R168, U45 OUT과 C171이 연결된다. B1의 Mini 및 CEM 리셋·REFCLK 경로와 A3의 U7/U8 경로도 같이 검사했다. [KiCad 넷·문턱·타이머 계산](data/a3-u46-pcie-startup-audit.json) · [센서 레일과 감지점](a3-thermal-rail-trial.md)
+
+C151.1에서 센서 전압이 1.4 V를 지난 때부터 센서 변환 35 ms, 후속 지연 모델 20.751 ms, SPI 페이로드 전송 예 22.429–27.319 ms를 합하면 **78.180–83.069 ms**다. 실제 합계에는 C151.1이 1.4 V가 되기까지의 시간, 각 레일 상승과 풀업, SPI 초기화와 SERDES 준비를 더한다. 실제 X61의 PERST#와 LTSSM Detect를 같은 시간축에서 계측해야 한다. Mini Card의 전원 유효→PERST# 1 ms와 Gen1의 Fundamental Reset 종료→Detect 20 ms는 별개다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 요구](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실물 파형 판정](a3-b1-bring-up.md#시간-기록과-판정)
+
+U46 ZIP을 저장소 아래에 푼 상태에서 `scripts/check_a3_pcie_startup.py audit --a3-project <U46의 x61_accel.kicad_pro> <결과.json>`을 실행한다. 기본 `audit`는 편집 원본 저상형 A3와 B1을 검사한다.
+
 ## TPS2553/TMP302 기준판의 설정과 연결
 
 기준판의 아날로그 지연 모델은 90.788 ms다. 뒤에 나오는 86.309 ms는 그 이전 12 nF 단일 커패시터 시험판의 비교값이다. [기준판 Sheet 14–17](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf) · [기준판 넷리스트 계산](data/a3-pcie-startup-audit.json)

@@ -4,7 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
-from math import isfinite
+from math import isclose, isfinite
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 from check_card_core_monitor_connectivity import read_netlist
 from card_power_design import threshold_limits
 from check_card_direct_monitor import resistance_corner, startup_timing, threshold_from_resistances
+from stage_a3_thermal_window import thresholds as thermal_window_thresholds
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +95,12 @@ MPNS = {
     'U8': 'TPS3808G18DRVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
     'U42': 'TMP303CDRLR', 'U43': 'LTC2962HUD#PBF', 'U44': 'TPS3898ADRYR',
 }
+THERMAL_SENSOR_PINS = 'C151.1 R167.1 U42.1 U42.5 U42.6'
+THERMAL_WINDOW_PINS = {
+    'THERMAL_1V8': f'{THERMAL_SENSOR_PINS} C171.1 R168.1 U45.1',
+    'THERMAL_UV_SENSE': 'R168.2 R169.1 U46.4',
+    'THERMAL_OV_SENSE': 'R169.2 R170.1 U46.3',
+}
 PROFILES = {
     'x61_mini_a3': (1.0, True),
     'b1_mini_a3': (1.0, True),
@@ -171,8 +178,32 @@ def inspect_a3(nets, parts, dnp):
                           'R167': 100000}.items():
         if resistance(parts, ref) != expected:
             raise ValueError(f'{ref}: expected {expected} ohms')
-    connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT)
-                   for net, pins in A3_NETS.items()}
+    expected = dict(A3_NETS)
+    thermal_window = 'U45' in parts or 'U46' in parts
+    if thermal_window:
+        thermal_parts = {
+            'U45': 'LP5912Q1.8DRVRQ1', 'U46': 'TPS3700DSER',
+            'R168': 'RC0402FR-0730K9L', 'R169': 'RC0402FR-071K91L',
+            'R170': 'RC0402FR-078K06L', 'C170': 'GRM155R61A106ME21D',
+            'C171': 'GRM155R61A106ME21D', 'C172': 'C0402C104K8RACTU',
+        }
+        for ref, mpn in thermal_parts.items():
+            if ref not in parts or parts[ref][2] != mpn or ref in dnp:
+                raise ValueError(f'{ref}: expected fitted {mpn} in the U46 thermal window')
+        if any(not isclose(resistance(parts, ref), value, abs_tol=1e-6)
+               for ref, value in {'R168': 30900, 'R169': 1910, 'R170': 8060}.items()):
+            raise ValueError('Unexpected U46 divider resistance')
+        direct_supply_pins = set(THERMAL_SENSOR_PINS.split())
+        if direct_supply_pins & pin_names(nets.get('VIN_PROTECTED', ())):
+            raise ValueError('U46 sensor load and pickup must be supplied by the 1.8 V LDO')
+        expected['VIN_PROTECTED'] = set(expected['VIN_PROTECTED'].split()) - direct_supply_pins
+        expected['VIN_PROTECTED'].update('C170.1 C172.1 U45.4 U45.6 U46.2'.split())
+        expected['INPUT_OK'] += ' U45.3 U46.1 U46.6'
+        expected['GND'] += ' C151.2 C170.2 C171.2 C172.2 R170.2 U45.2 U45.5 U45.7 U46.5'
+        expected.update(THERMAL_WINDOW_PINS)
+
+    connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT or net in THERMAL_WINDOW_PINS)
+                   for net, pins in expected.items()}
     timing_parts = {}
     for net, (pin, capacitors) in CAPACITORS.items():
         connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
@@ -212,7 +243,7 @@ def inspect_a3(nets, parts, dnp):
     # comparison aligns their start times and excludes U44 propagation/settling.
     aligned_subtotal = max(sensor_valid_max, timing['u20_input_model_max_ms']) + later_stages
     quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
-    return {
+    result = {
         'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
         'divider_corner_basis': 'Fitted resistance and schematic tolerance/TCR, 65 K excursion, '
                                 '0.05% + 0.05 ohm solder-shift allowance per element, comparator '
@@ -238,6 +269,22 @@ def inspect_a3(nets, parts, dnp):
         'reset_relationship': 'U7 follows host PERST_N when powered; U8 PROGRAM_N independently '
                               'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
     }
+    if thermal_window:
+        window = thermal_window_thresholds()
+        result['thermal_window'] = window
+        result['overvoltage'] = {
+            'U20_SENSE4H': 'grounded', 'U43_inputs': 'four +ADJ undervoltage channels',
+            'U2_OVLO': 'grounded', 'independent_board_cutoff': False,
+            'independent_sensor_window_cutoff': True,
+            'voltage_ceiling_basis': 'U46 inhibits FPGA start on sensor-rail OV. U45 does not clamp a failed regulator.',
+        }
+        result['timer_model_ms']['C151_1p4v_to_flash_payload_completion_example_ms'] = [
+            aligned_subtotal + flash for flash in quad_examples]
+        result['input_ok_release_model'] = (
+            'U20 CT2, U44 temperature permission, LP5912 PG and the U46 window must all release. '
+            'C151.1 crossing 1.4 V starts the temperature conversion. The unmeasured '
+            'VIN-to-C151 delay, rail ramps and SERDES readiness are outside the subtotal.')
+    return result
 
 
 def inspect_b1(nets, _parts):
@@ -263,11 +310,14 @@ def inspect_b1(nets, _parts):
     return evidence
 
 
-def audit(cli):
+def audit(cli, a3_project=None):
     result = {}
     with TemporaryDirectory() as temp:
-        for key in PROJECTS:
-            project = PROJECTS[key]
+        for key, project in PROJECTS.items():
+            if key == 'A3' and a3_project is not None:
+                project = a3_project.resolve().with_suffix('')
+                if not project.is_relative_to(ROOT):
+                    raise ValueError('Extract the A3 KiCad project inside the repository before auditing')
             xml = Path(temp) / (key + '.xml')
             subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
                             str(project.with_suffix('.kicad_sch'))], check=True)
@@ -393,6 +443,8 @@ def main():
     commands = parser.add_subparsers(dest='command', required=True)
     hardware = commands.add_parser('audit', help='export and check current KiCad netlists')
     hardware.add_argument('--kicad-cli', default='kicad-cli')
+    hardware.add_argument('--a3-project', type=Path,
+                          help='A3 KiCad project or root schematic extracted from a review ZIP')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)
@@ -405,7 +457,7 @@ def main():
             with args.output.open('w', encoding='utf-8', newline='') as stream:
                 csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS)
             return
-        result = audit(args.kicad_cli) if args.command == 'audit' else assess(args.csv)
+        result = audit(args.kicad_cli, args.a3_project) if args.command == 'audit' else assess(args.csv)
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
         if args.command == 'assess':
             states = {run['state'] for run in result['runs']}
