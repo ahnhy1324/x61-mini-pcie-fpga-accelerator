@@ -31,7 +31,7 @@
   },
   "board": {
     "layers": 8,
-    "tracks": 5526,
+    "tracks": 5529,
     "vias": 650,
     "moved_existing_via_mm": [
       [
@@ -245,7 +245,37 @@
       },
       "scope": "Dimensional assessment of A3 plots and the Type VII CAM list, pending supplier process and assembled board tests.",
       "mechanical_step_entities_matched": 173993
-    }
+    },
+    "compensated_hole_spacing": [
+      {
+        "compensation_um": 0,
+        "before_minimum_gap_mm": 0.3,
+        "after_minimum_gap_mm": 0.334655,
+        "before_below_11_mil": 0,
+        "after_below_11_mil": 0
+      },
+      {
+        "compensation_um": 32,
+        "before_minimum_gap_mm": 0.268,
+        "after_minimum_gap_mm": 0.302655,
+        "before_below_11_mil": 8,
+        "after_below_11_mil": 0
+      },
+      {
+        "compensation_um": 40,
+        "before_minimum_gap_mm": 0.26,
+        "after_minimum_gap_mm": 0.294655,
+        "before_below_11_mil": 10,
+        "after_below_11_mil": 0
+      },
+      {
+        "compensation_um": 50,
+        "before_minimum_gap_mm": 0.25,
+        "after_minimum_gap_mm": 0.284655,
+        "before_below_11_mil": 12,
+        "after_below_11_mil": 0
+      }
+    ]
   },
   "fabrication": {
     "gerbers": 15,

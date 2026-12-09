@@ -65,7 +65,10 @@ def write_index(data):
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
             'currentA3Schematics': sheets,
             'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}
-                                 for label, filename in files]}
+                                 for label, filename in files] + [{
+                                     'label': '보정 드릴 간격 전후 비교',
+                                     'path': 'assets/manufacturing/a3-tps3898-hole-spacing.svg',
+                                 }]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for link in re.findall(r'(?:href|src)="([^"]+)"', current_section):
