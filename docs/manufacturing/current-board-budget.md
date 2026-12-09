@@ -1,0 +1,31 @@
+# 현행 A3와 B1.1 제작·조달 예산
+
+2026-12-09에 저상형 A3(TPS259470A·TMP303C·TPS3898A)와 B1.1 독립 호스트 캐리어의 견적 ZIP에서 구매 BOM을 읽고, 모든 실장 Ref와 값을 CPL과 대조했다. A3는 장당 **273개 실장·89개 주문 품번**, B1.1은 **35개 실장·17개 주문 품번**이다. 동일 품번은 보드 수량 전체로 합쳐 MOQ, 주문 배수와 단가 구간을 적용했다. [A3 견적 패키지](../../review/a3-tps3898-cam-assembly-rfq.zip) · [B1.1 견적 패키지](../../review/b1-cam-assembly-rfq.zip) · [공개 단가 기록](current-bom-price-observations.json)
+
+## 수량별 계획값
+
+금액은 주문 전체의 USD다. 기판가는 A3의 2026-12-05 PCBWay Advanced 옵션 입력값과 B1의 2026-09-05 JLCPCB 관측값이다. A3에는 당시 한국 DHL $22를 반영했다. 실장비는 공개 Standard PCBA 요율을 사용한 비교값이다. A3에는 양면 SMT 1,184접점·수작업 4접점 및 장당 X-ray 21부품을, B1.1에는 단면 SMT 152접점·수작업 175접점을 적용했다. 표의 실장비에는 두 지그, 품번당 피더 1개와 스텐실이 들어가며, 업체가 청구할 추가 취급비는 별도다. [기판 가격 이력](quote-observations.json) · [JLCPCB 실장 요율](https://jlcpcb.com/help/article/pcb-assembly-price#fee-details-and-explanations)
+
+| 보드 | 수량 | 기판과 확인된 운임 이력 | 실장 모델 | 부품 예산 | 합산 계획값 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A3 | 5장 | $968.58 | $285.41 | $529.99–565.67 | **$1,783.98–1,819.66** |
+| A3 | 10장 | $976.25 | $313.06 | $934.28–1,016.24 | **$2,223.59–2,305.55** |
+| A3 | 20장 | $991.58 | $401.96 | $1,831.52–1,998.19 | **$3,225.06–3,391.73** |
+| B1.1 | 5장 | $87.18 | $96.98 | $83.16–86.16 | **$267.32–270.32** |
+| B1.1 | 10장 | $98.98 | $113.73 | $160.48–167.23 | **$373.19–379.94** |
+| B1.1 | 20장 | $122.48 | $147.23 | $311.88–326.38 | **$581.59–596.09** |
+
+A3 장당 198개는 동일 품번의 공개 단가, 일반 수동소자 70개는 대표 단가 범위를 사용했다. 고정밀 저항 5개는 소량 공급 미확인으로 표에서 뺐다. B1.1은 동일 품번 가격 26개와 일반 수동소자 대표 단가 9개를 합쳤다. 공개 단가에는 이전에 기록한 가격과 백오더 표시가가 포함된다. PCBWay의 모따기·Type VII·C1 별도 가공 및 계측, B1.1 운임, 부품 배송, 세금, 추가 검사와 외부 호스트 장비는 추가 비용이다. 양산 견적은 각 업체가 실제 파일과 자재를 검토한 뒤 확정한다. [통합 가격 비교](../../review/manufacturing.html#current-budget) · [재계산 코드](../../scripts/current_manufacturing_budget.py)
+
+## A3 조달 제약
+
+- **U1 FPGA** `LFE5UM-25F-8BG381C`는 Mouser에서 소량 최소 1개·비재고·공장 리드타임 약 40주가 표시됐다. 이번 재확인에서 Mouser 가격표는 비어 있어 $34.92/개는 기존 표시가를 조건부로 반영했다. DigiKey는 MOQ 90개, $45.199/개로 트레이 비용 $4,067.91이며 제조사 리드타임 40주다. [Mouser U1](https://www.mouser.com/en/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D) · [DigiKey U1](https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097)
+- **R104·R110 / R105·R111** 저항의 5·10·20장 필요량은 품번별 10·20·40개다. 2.40 kΩ `RG1005V-242-P-T1`의 지역별 MOQ와 USD 표시 단가를 조합한 릴 예산은 **약 $1,047.82**다. 2.15 kΩ `RG1005V-2151-P-T1`의 미국 DigiKey 표시는 **3,000개·$3,856.80·22주**다. 정밀 저항의 컷테이프·공장 잔량 공급을 확인할 때 저항값, **±0.02%, ±5 ppm/°C**와 로트 추적성을 확인한다. [2.40 kΩ MOQ](https://www.digikey.in/en/products/detail/susumu/RG1005V-242-P-T1/1248654) · [2.40 kΩ USD 가격](https://www.digikey.com/en/products/detail/vishay/MCS04020D2401BE100/2801722) · [2.15 kΩ MOQ·가격](https://www.digikey.com/en/products/detail/susumu/RG1005V-2151-P-T1/1250771)
+- **R9** `ERA-2VRW8661X`(8.66 kΩ, ±0.05%, ±10 ppm/°C)는 Newark에 구분자 없는 동일 주문 코드로 등록됐다. 10,000개 릴은 **$2,800**, 같은 MOQ의 컷테이프 표시는 **$7,770**이다. 공개 소량 재고를 확인하지 못했다. 릴 3건을 각각 구매하는 공개 가격 사례는 **$7,704.62**가 추가된다. 공급 보장이나 최종 견적에는 해당하지 않는다. [Newark R9](https://www.newark.com/panasonic/era2vrw8661x/res-8k66-0-05-63mw-0402-thin-film/dp/67AH6070)
+- **A3 전원·열 부품**의 기준은 정확한 U2 `TPS259470ARPWR`, U42 `TMP303CDRLR`, U44 `TPS3898ADRYR`다. U2와 U42는 컷테이프 표시 가격을 확인했다. U8 `TPS3808G18DRVR`은 공개 재고 스냅샷이 서로 다르다. U44는 TI 가격 이력이 있으나 직접 페이지에서 비재고이며, TI는 250개 포장 `TPS3898ADRYT`를 동일 부품의 포장 옵션으로 기재한다. 생산용 소량 납기는 별도 확인한다. [DigiKey U2](https://www.digikey.com/en/products/detail/texas-instruments/TPS259470ARPWR/14123984) · [Mouser U42](https://www.mouser.com/en/ProductDetail/Texas-Instruments/TMP303CDRLR?qs=yajEpaT76uRQVC3SRE6%2Fkw%3D%3D) · [TI U44](https://www.ti.com/product/TPS3898/part-details/TPS3898ADRYR)
+
+## B1.1 캐리어와 독립 호스트
+
+B1.1의 C1–C5에 지정된 TDK `C2012X7R1H105K125AB`는 DigiKey 공개 스냅샷에서 백오더로 표시됐다. Newark에 **같은 품번**의 컷테이프 MOQ 5·배수 5와 재고가 표시돼 예산에 적용했다. 한국 구매 비교 경로는 element14 Korea다. [Newark USD 단가](https://www.newark.com/tdk/c2012x7r1h105k125ab/multilayer-ceramic-capacitor-c/dp/05X9890) · [element14 Korea](https://kr.element14.com/tdk/c2012x7r1h105k125ab/cap-1-f-50v-10-x7r-0805/dp/2346944)
+
+호스트 한 세트 국내 표시가 기준은 **159,200원(부가세 전)**이다. Pi 5 2GB 127,000원, Pi 전용 27 W 전원 16,400원, 검증용 PCIe FFC가 포함된 표준 SC1166 15,800원을 더했다. 한 대의 Pi에서 소켓을 번갈아 시험한다. 별도 전류 제한형 DUT 전원, 부팅용 microSD, 베이스와 체결 부품, 배송 비용은 이 소계에 추가된다. [Pi 5 2GB](https://www.devicemart.co.kr/goods/view?no=15521158) · [27 W 전원](https://www.devicemart.co.kr/goods/view?no=15502416) · [SC1166](https://www.devicemart.co.kr/goods/view?no=15467195) · [벤치 전원과 기구](../bench-mechanical-design.md)

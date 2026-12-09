@@ -2,6 +2,8 @@
 
 대상은 **TPS259470A · TMP303C · TPS3898A**를 쓰는 8층 가속카드다. KiCad 원본의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 같은 보드의 Gerber 15개, PTH·NPTH, 홀·슬롯 656개, Type VII 168곳, 구매 BOM·실장 좌표·STEP 각 273개를 묶었다. [제작·조립 견적 ZIP](../../review/a3-tps3898-cam-assembly-rfq.zip) · [업체 전달용 영문 명세](a3-tps3898-factory-rfq.md) · [회로·배선 검증](../a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판)
 
+현행 실장 BOM에 적용한 [5·10·20장 부품비 및 합산 예산](current-board-budget.md)에는 FPGA 백오더 가격과 정밀저항 3종의 소량 조달 제약이 있다.
+
 ## PCBWay에 확인할 가공 조건
 
 PCBWay Advanced를 우선 검토한다. 핵심은 **1.50 mm 키를 사이에 둔 두 접점 구간의 모따기**와 **Ø0.15 mm 설계 비아의 도금 및 충전**이다. 키 양쪽의 접점을 경질 금도금하고, 각 면의 삽입축 모따기 길이 0.15 ±0.05 mm와 완성 접점 이격 최대 0.25 mm를 동시에 만족해야 한다. 압착·도금 후 접점 두께 허용 범위는 0.90–1.10 mm다. 모따기 경로와 완성 치수 검사, 보정 드릴과 남는 환형 링을 업체 CAM 회신에서 확인한다. [가공 도면](../../review/assets/manufacturing/a3-tps3898-contact-bevel.svg) · [PCBWay 가공 조건](https://www.pcbway.com/advanced-pcb-capabilities.html)

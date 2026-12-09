@@ -1,0 +1,158 @@
+"""Calculate planning costs for the two current quote BOMs."""
+
+from collections import defaultdict
+import csv
+from decimal import Decimal, ROUND_HALF_UP
+from io import StringIO
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'docs/manufacturing'
+QUANTITIES = (5, 10, 20)
+PACKAGES = {
+    'A3': ('a3-tps3898-cam-assembly-rfq.zip', ('A3-CPL-QUOTATION.csv',)),
+    'B1': ('b1-cam-assembly-rfq.zip', ('B1-CPL-SMT.csv', 'B1-CPL-TH-REFERENCE.csv')),
+}
+ASSEMBLY = {
+    'A3': {'sides': 2, 'smt_joints': 1184, 'manual_joints': 4, 'xray_per_board': 21},
+    'B1': {'sides': 1, 'smt_joints': 152, 'manual_joints': 175, 'xray_per_board': 0},
+}
+
+
+def read(name):
+    return json.loads((DATA / name).read_text(encoding='utf-8'))
+
+
+def cents(value):
+    return value.quantize(Decimal('.01'), rounding=ROUND_HALF_UP)
+
+
+def usd(value):
+    return Decimal(str(value))
+
+
+def csv_rows(package, filename):
+    return list(csv.DictReader(StringIO(package.read('Assembly/' + filename).decode('utf-8-sig'))))
+
+
+def current_parts(board):
+    archive, cpls = PACKAGES[board]
+    with ZipFile(ROOT / 'review' / archive) as package:
+        bom = csv_rows(package, f'{board}-BOM-QUOTATION.csv')
+        placements = [row for cpl in cpls for row in csv_rows(package, cpl)]
+    refs = [row['Reference'] for row in bom]
+    assert len(set(refs)) == len(refs) == len(placements)
+    assert {(r['Reference'], r['Value']) for r in bom} == {(r['Ref'], r['Val']) for r in placements}
+    groups = defaultdict(list)
+    for row in bom:
+        assert row['Qty'] == '1' and not row['DNP'] and row['Quote MPN']
+        assert not row['MPN'] or row['MPN'] == row['Quote MPN']
+        groups[row['Quote MPN']].append(row['Reference'])
+    return groups
+
+
+def price_records(snapshots):
+    older = read('card-price-observations-20260906.json')
+    offers = {}
+
+    def put(mpn, tiers, source, status, minimum=1, multiple=1):
+        if tiers:
+            offers[mpn] = (tiers, source, status, minimum, multiple)
+
+    for row in older['offers']:
+        put(row['mpn'], row['usd_tiers'], row['source_url'], 'historical_sep', row['minimum_order'], row['order_multiple'])
+    for row in read('card-price-updates-20261205.json')['priceUpdates'].values():
+        put(row['MPN'], row['priceTiersUsd'], row['source'], 'historical_dec')
+    for row in read('a3-routed-procurement-observations.json')['offers']:
+        if row['state'] != 'reel_only':
+            put(row['mpn'], row['usd'], row['source'], 'historical_dec_' + row['state'], row['minimum'], row['step'])
+    for row in snapshots['offers']:
+        put(row['mpn'], row['tiers_usd'], row['source'], row['availability'], row['minimum'], row['multiple'])
+    cx = next(row for row in older['allowance_anchors'] if row['id'] == 'c0402_c0g')
+    rx = next(row for row in older['allowance_anchors'] if row['id'] == 'r0402_1pct')
+    return offers, (
+        (('RC0402', 'RC0201'), rx['usd_tiers'], '.10', rx['source_url']),
+        (('RC0603',), offers['RC0603FR-0710KL'][0], '.10', offers['RC0603FR-0710KL'][1]),
+        (('CL05B', 'GRM1555', 'GJM1555'), cx['usd_tiers'], '.22', cx['source_url']),
+        (('C0603X6S', 'CL21A475'), offers['885012206095'][0], '.72', offers['885012206095'][1]),
+        (('CRCW0402100RFKEDHP',), [[1, '.10']], '.52', rx['source_url']),
+    )
+
+
+def line_price(tiers, units, minimum=1, multiple=1):
+    purchased = (max(units, minimum) + multiple - 1) // multiple * multiple
+    price = next(usd(rate) for start, rate in sorted(tiers, reverse=True) if start <= purchased)
+    return purchased, price, cents(price * purchased)
+
+
+def estimate_assembly(board, quantity, groups, fees):
+    cfg = ASSEMBLY[board]
+    k = lambda name: usd(fees[name])
+    inspections = cfg['xray_per_board'] * quantity
+    xray = Decimal(0)
+    if inspections:
+        xray = usd(next(price for cap, price in fees['xray_component_tiers'] if inspections <= cap)) * inspections
+    return cents(
+        (k('setup_per_smt_side_usd') + k('stencil_per_smt_side_usd')) * cfg['sides']
+        + groups * k('feeder_per_group_usd') + fees['rigid_fixtures_assumed'] * k('rigid_fixture_each_usd')
+        + k('placement_confirmation_usd') + k('hand_soldering_labor_per_order_usd')
+        + max(cfg['smt_joints'] * k('smt_per_joint_usd_up_to50000'), k('minimum_smt_per_board_assumed_usd')) * quantity
+        + cfg['manual_joints'] * k('manual_per_joint_usd_up_to10000') * quantity + xray
+    )
+
+
+def build():
+    snapshots = read('current-bom-price-observations.json')
+    offers, anchors = price_records(snapshots)
+    reel = {r['mpn']: dict(r, basket_usd=float(cents(usd(r['unit_usd']) * r['minimum'])))
+            for r in snapshots['reel_exposure']}
+    rates = read('assembly-cost-model.json')
+    quotes = read('quote-observations.json')['quotes']
+    result = {'observed_on': snapshots['observed_on'], 'boards': {},
+              'assembly_basis': ASSEMBLY, 'assembly_fee_source': rates['fee_source'],
+              'host_reference': snapshots['host_reference'], 'reel_only_offers': list(reel.values())}
+    for board in PACKAGES:
+        groups = current_parts(board)
+        quote_board, vendor = ('card', 'PCBWay') if board == 'A3' else ('bench', 'JLCPCB')
+        prior = next(p for p in quotes if (p['board'], p['vendor']) == (quote_board, vendor))
+        data = {'placements': sum(map(len, groups.values())), 'unique_mpns': len(groups), 'lots': []}
+        for count in QUANTITIES:
+            lines = []
+            for mpn, refs in sorted(groups.items()):
+                needed = len(refs) * count
+                row = dict(mpn=mpn, references=refs, required=needed)
+                if mpn in reel:
+                    row.update(basis='reel_only', source=reel[mpn]['source'])
+                elif mpn in offers:
+                    tiers, source, status, minimum, multiple = offers[mpn]
+                    purchased, price, cost = line_price(tiers, needed, minimum, multiple)
+                    row.update(basis='exact_mpn', availability=status, source=source, purchased=purchased,
+                               unit_usd=float(price), low_usd=float(cost), high_usd=float(cost))
+                else:
+                    anchor = next((a for a in anchors if mpn.startswith(a[0])), None)
+                    if anchor is None:
+                        raise ValueError(f'Price basis missing for {board} {mpn} at {refs}')
+                    _, tiers, upper, source = anchor
+                    _, _, cost = line_price(tiers, needed)
+                    row.update(basis='representative_passive', source=source, low_usd=float(cost),
+                               high_usd=float(cents(usd(upper) * needed)))
+                lines.append(row)
+            price_basis = [x for x in lines if x['basis'] != 'reel_only']
+            part_range = [sum(usd(r[key]) for r in price_basis) for key in ('low_usd', 'high_usd')]
+            prior_option = next(r for r in prior['quantities'] if r['quantity'] == count)
+            pcb, ship = usd(prior_option['pcbUsd']), sum((usd(s['usd']) for s in prior_option['shipments']), Decimal(0))
+            assembly = estimate_assembly(board, count, len(groups), rates['fee_assumptions'])
+            data['lots'].append(dict(quantity=count, parts_usd_range=list(map(float, part_range)),
+                                     historical_pcb_usd=float(pcb), historical_shipping_usd=float(ship) if ship else None,
+                                     assembly_model_usd=float(assembly),
+                                     planning_usd_range=[float(p + assembly + pcb + ship) for p in part_range],
+                                     lines=lines))
+        result['boards'][board] = data
+    return result
+
+
+if __name__ == '__main__':
+    print(json.dumps(build(), indent=2, ensure_ascii=True))

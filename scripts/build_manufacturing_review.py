@@ -11,6 +11,8 @@ import hashlib
 import json
 import re
 
+from current_manufacturing_budget import build as current_budget
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -121,7 +123,15 @@ def main():
     summary_fees = {k: v for k, v in fees.items() if k != 'boards'}
     summary_fees['boards'] = [{k: v for k, v in b.items() if k not in ('smts', 'through_hole')}
                              for b in fees['boards']]
-    payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts,
+    budget = current_budget()
+    for board in budget['boards'].values():
+        board['price_coverage'] = {
+            basis: sum(len(row['references']) for row in board['lots'][0]['lines'] if row['basis'] == basis)
+            for basis in ('exact_mpn', 'representative_passive', 'reel_only')
+        }
+        for lot in board['lots']:
+            del lot['lines']
+    payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path, routed_assembly_path)}}
