@@ -43,6 +43,12 @@ CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵
 
 CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. 카드는 Mini Card 규격에 따라 39·41을 2·24·52와 묶으므로 X61 삽입 전 두 핀의 실제 상태를 확인한다. 최신 85°C 배선 모델에서 주 전원 2·24·52만 공급할 때, 5개 접점 대비 접점부터 전원 선택기까지 저항은 30.897→39.877 mΩ, 입력 전류는 450.73→451.41 mA, 부하 인가 후 저전압 복귀 여유는 **15.569→11.325 mV**다. 세 접점 모델에서 공급 전압이 추가로 **10.799 mV** 낮아지거나 직렬 저항이 추가로 **23.826 mΩ** 높아지면 각각 여유가 0이 된다. Q75, 메인보드 배선, 노후 접점, 실제 기동 파형을 포함한 공급 경계는 실기기에서 확인한다. [3핀·5핀 모델](data/card-manual-review/x61-cn10-contact-sensitivity.json) · [공급 전압·직렬 저항 민감도](data/a3-review-findings.json)
 
+## X61 WWAN 슬롯 사용자 실물 사례
+
+- **Middleton BIOS와 Linux의 X61에서 PCIe Wi‑Fi가 동작했다.** 한 사용자는 WWAN 슬롯에 AX210 기반 Mini PCIe 카드를 꽂은 최종 구성과 Xubuntu의 `lspci` 출력, 실제 네트워크 사용을 공개했다. 동일 모델군에서 WWAN 슬롯의 PCIe가 실제로 사용된 사례이며, 이 프로젝트의 X61은 BIOS 배포명과 메인보드 FRU를 확인한 뒤 자체 열거를 기록한다. [AX210 장착·Linux 열거 기록](https://www.reddit.com/r/thinkpad/comments/zevxf6/)
+- **다른 X61에서는 2230 NVMe도 동작했다.** 글쓴이는 Mini PCIe–M.2 어댑터와 SSD의 장착 사진을 공개했고 댓글에서 디스크 벤치마크와 사용 속도를 설명했다. 해당 조합에서 2230은 들어갔고 2242는 길다고 했으며 NVMe 부팅은 되지 않았다고 답했다. 물리적인 높이와 길이는 어댑터·부품 배치에 따라 달라지므로 A3는 자체 STEP과 실물로 대조한다. [NVMe 장착과 사용기](https://www.reddit.com/r/thinkpad/comments/1yadzmw/nvme_ssd_in_my_x61/)
+- **WWAN 가속카드의 팜레스트 발열 후기가 있다.** X61 사용자는 H.264 가속카드 운전 중 손을 얹기 불편할 만큼 뜨거웠다고 보고했다. 카드 품번, 소비전력과 표면 온도 수치는 공개되지 않았다. Lenovo HMM §1150은 WWAN 장착형 X61/X61s의 보조 팬을 별도로 다룬다. 보조 팬 유무와 동작을 기록하고, 같은 조건에서 카드 장착 전후 팜레스트 온도를 함께 잰다. [H.264 가속카드 사용기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [Lenovo HMM §1150](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=89)
+
 ## Linux에서 수집
 
 최종 A3와 B1의 전원·리셋 접점, 측정 순서 및 기준 DUT 사용법은 [초기 검증 절차](a3-b1-bring-up.md)에 정리했다. 직전 문단의 R114·픽업 변경 전 수치에 더해, [최종 A3 동박 및 실제 BOM을 적용한 입력 계산](card-input-operating-envelope.md#배선-완료판의-입력-여유)을 사용한다.
@@ -63,7 +69,7 @@ BIOS 패치 및 카드 ID 위장은 이 검증 절차에 포함하지 않습니�
 
 ## 전원/기구 측정
 
-현행 A3는 하면 IC 네 개의 발주 도면 최대 높이가 Mini Card 한도를 초과한다. 위치 또는 패키지 수정과 함께 목표 WWAN 소켓의 몸체 깊이, 체결 높이, 하부 절연 시트·구조물, 삽입 궤적을 확인한다. Lenovo HMM은 X61의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개를 명시한다. [현행 STEP 치수와 시각화](a3-x61-fit.md) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+현행 저상형 A3는 U2 등을 저상형 패키지로 조정했다. U2의 높이 1.00 mm와 Mini Card의 하면 한도 1.35 mm를 대조했다. 목표 WWAN 소켓의 몸체 깊이, 체결 높이, 하부 절연 시트·구조물과 삽입 궤적은 X61에서 직접 확인한다. Lenovo HMM은 X61의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개를 명시한다. [현행 저상형 A3와 STEP](a3-u2-low-profile.md) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 소켓 전류 한계는 유지보수 문서만으로 충분하지 않을 수 있습니다. 메인보드 회로/전원부 부품 근거 및 적절한 전류 측정 fixture로 확인합니다. 확인 전 임의 부하를 슬롯에 연결하지 않습니다. 입력 전압 droop, cold boot 돌입전류, 부하 과도전류, shutdown 시 역급전을 측정합니다.
 

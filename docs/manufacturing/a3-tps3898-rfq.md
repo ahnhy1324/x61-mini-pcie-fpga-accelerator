@@ -20,6 +20,23 @@ PCBWay Advanced를 우선 검토한다. 핵심은 **1.50 mm 키를 사이에 둔
 
 공구·동박 위치 오차에 반경 20 µm를 배정하면 Ø0.182/0.232 mm 공구에 필요한 원형 랜드는 각각 Ø0.3744/0.4244 mm에 호칭 좌표차 여유를 더한 값이다. 이 가정에서 3 mil 링 여유가 부족한 비아는 Ø0.15 mm 설계 홀 **86곳**, Ø0.20 mm 설계 홀 **506곳**이다. 작은 비아 중 0.130 mm 동박 간격을 유지하면서 단순 원형 랜드를 키우기 어려운 위치는 47곳이며 Type VII 8곳을 포함한다. 업체가 제시하는 실제 공구와 공차를 받아 환형 링과 수지 충전 요건을 확인한다. [작은 비아 지도](../../review/assets/manufacturing/a3-tps3898-small-vias.svg)
 
+## 공개 제작 후기와 업체 후보
+
+2026-12-09 기준으로 실제 제작자가 납품품이나 주문 과정을 설명한 사례를 대조했다. A3의 조건은 30.00 × 50.95 mm, 8층, 약 1.0 mm, 선택 전해 하드골드 Au ≥30 µin, 1.50 mm 키 양쪽의 분리 모따기와 Ø0.15/0.20 mm Type VII다. 아래 공개 사례에서는 이 조합 전체를 재현한 납품품을 확인하지 못했다.
+
+| 실제 사용자 사례 | A3에 적용할 판단 |
+| --- | --- |
+| **PCBWay · MISRC 비디오 캡처 보드**. 주문자가 수지 충전과 동 캡을 제안받은 내용을 공개했다. 프로젝트 쪽에서는 앞서 출고된 주문을 참조해 SMT 랜드에 걸치는 비아를 전부 충전하라고 답했다. | 충전 대상 좌표와 동 캡을 명시하는 데 직접 참고했다. 해당 게시물에는 가공 홀 지름과 충전 단면 사진이 없다. [MISRC 주문자와 프로젝트 답변](https://www.reddit.com/r/vhsdecode/comments/1hsfo8r/) |
+| **PCBWay · USB 엣지 카드**. 구매자가 수령한 기판의 삽입과 두께를 확인했다. 주문 화면에서 골드핑거를 선택했지만 실제 마감 종류는 확인하지 못했다고 기록했고, 일부 마스크 끝과 노출 동박을 사진으로 남겼다. | 옵션명이나 금색 외관으로 도금 종류를 판정하지 않는다. A3 도면에는 양면 26개 접점과 Au/Ni 하한이 있으며, 초도품에서 양면 마감을 확인한다. [irq5.io 실물 사진과 구매 후기](https://irq5.io/2018/04/07/pcbway-pcb-review/) |
+| **JLCPCB · FPGA BGA와 엣지 모따기**. 설계자는 FPGA BGA via-in-pad 두 설계의 제작 결과가 좋았다고 보고했다. 다른 제작자는 PCI→AGP 어댑터를 4층·1.6 mm·ENIG·30° 모따기로 제작했다. 같은 글에 PCBWay 주문에서 모따기 문의가 있었다는 별도 구매자 후기도 있다. | 비용과 공정 대응의 참고 사례다. 일반 엣지의 ENIG 모따기와 키가 있는 A3의 하드골드 모따기는 적용 치수와 공정이 다르다. [FPGA 사용자 후기](https://www.reddit.com/r/PrintedCircuitBoard/comments/1e9ytjk/) · [PCI 어댑터 제작자와 주문자 기록](https://sdz-mods.com/index.php/2020/06/22/pci-to-agp-adapter/#comments) |
+| **Bittele / 7PCB · 소량 실장**. 한 실무 사용자는 가격·품질은 합리적이었고 납기 오차는 수 주에 이르렀다고 기록했다. 같은 글의 소량 혼합 실장 후기는 업체가 맡긴 리뷰였으며 인덕터 풋프린트를 DFM에서 찾아낸 과정을 보여준다. | 비교 후보의 실장 이력이다. A3 기판의 모따기 공차와 금도금 실측을 공개한 납품 사례는 찾지 못했다. [Contextual Electronics 사용자 기록](https://forum.contextualelectronics.com/t/bittele-7pcb-for-mixed-smt-th-assembly/2107) |
+
+- **PCBWay Advanced는 주문 조건을 검토할 1차 후보**다. 공개표에 CNC Ø0.15 mm 비아 충전과 전해 하드골드가 있으나, 분리 모따기 구간 간격은 최소 **5 mm**이고 A3의 키는 **1.50 mm**다. 일반 생산 라인 안내에서도 기판 두께 1.2 mm 이상을 요구한다. A3는 키 치수나 접점 두께를 바꾸지 않고 특수 공구 경로와 초도 치수 성적서를 기준으로 판단할 사양이다. [PCBWay Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 일반 라인 모따기 조건](https://www.pcbway.com/helpcenter/Engineering_Questions/The_requirement_of_beveling_on_gold_finger_area.html)
+- **Bittele은 동일 도면으로 비교할 후보**다. 공개 규격에 8층 1.0 mm부터, 완성 홀 Ø0.15 mm부터, via-in-pad 및 전해 하드골드 엣지 도금이 있고, DFM 가이드에 45° 모따기가 있다. A3 키 형상, 면당 0.15 ±0.05 mm 모따기 길이, 수지 충전 후 링·캡 두께와 조합 가격은 미확인이다. [Bittele 기판 규격](https://www.7pcb.com/Upload_file/PCB-specifications.pdf#page=1) · [모따기 §4.13](https://www.7pcb.com/Upload_file/DFM_Guidelines.pdf#page=31) · [엣지 도금 §6.7](https://www.7pcb.com/Upload_file/DFM_Guidelines.pdf#page=41)
+- **JLCPCB는 현행 A3 하드골드 기판 후보에서 제외**한다. 업체가 전해 하드골드를 제공하지 않는다고 명시하고, 일반 모따기는 단품 또는 패널 가로·세로 50 mm 이상이라고 안내한다. 4층 B1과 같이 엣지 하드골드가 필요 없는 보드에는 기존 비교를 적용한다. [JLCPCB 마감 정책](https://jlcpcb.com/blog/pcb-gold-plating-hard-gold-vs-enig#how-jlcpcb-supports-pcb-surface-finish-requirements) · [JLCPCB 모따기·최소 크기](https://jlcpcb.com/help/article/jlcpcb-gold-fingers)
+
+첫 기판에서는 출고 검사에 두 구간 양면의 모따기 길이·각도, 골드핑거 시작점 이격, 완성 두께 및 Au/Ni 도금 두께를 포함한다. Type VII는 두 홀 지름의 단면과 캡 평탄도를 확인한다. 이 기록이 있어야 기판 가공과 조립 불량을 구분할 수 있다. 기존 5·10·20장 계산기 가격은 아래의 예산 이력이며, 이 조건을 적용한 새 업체 가격은 공개 후기로 확인할 수 없다. [초도 검사 항목과 공정 명세](a3-tps3898-factory-rfq.md)
+
 ## 수량별 예산 기준
 
 기판·운임은 **2026-12-05 PCBWay 공개 계산기의 TPS2553 A3** 기록이다. 같은 외곽·8층·마감·운임 옵션의 예산 기준으로 사용한다. 아래 실장비는 새 보드에서 센 양면 SMT 273개, 납땜 접점 1,184개, 페이스트 개구 1,229개, J3 관통 탭 4개를 기존 JLCPCB 공개 요금 모형에 넣은 값이다. 두 출처의 값이므로 각 열을 별도로 읽는다. [PCBWay 계산기](https://www.pcbway.com/HighQualityOrderOnline.aspx) · [JLCPCB 실장 요금표](https://jlcpcb.com/help/article/pcb-assembly-price)
