@@ -1,6 +1,6 @@
 # 8층 카드의 요청 적층과 검토 표시
 
-현재 A3 PCB는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. [배선 완료 KiCad 원본](../hardware/x61_accel_a3/x61_accel.kicad_pcb)에서 적층을 추출했고, 같은 PCB의 Gerber 동박 8개 층과 드릴·슬롯 657개를 대조했다. 제조사 승인 적층과 쿠폰은 주문 검토 항목이다. [현행 단면 도면](../review/assets/manufacturing/a3-routed-stackup-and-edge.svg) · [PCB와 도면 검증 기록](data/a3-routed-fabrication-stack.json) · [동일 PCB의 CAM](../review/a3-routed-cam-rfq.zip)
+현재 A3 PCB는 `card_stack_profiles.EIGHT_LAYER`의 **8층 맞춤 설계 단면**을 사용한다. [배선 완료 KiCad 원본](../hardware/x61_accel_a3/x61_accel.kicad_pcb)에서 적층을 추출했고, 같은 PCB의 Gerber 동박 8개 층과 드릴·슬롯 651개를 대조했다. 제조사 승인 적층과 쿠폰은 주문 검토 항목이다. [현행 단면 도면](../review/assets/manufacturing/a3-routed-stackup-and-edge.svg) · [PCB와 도면 검증 기록](data/a3-routed-fabrication-stack.json) · [동일 PCB의 CAM](../review/a3-routed-cam-rfq.zip)
 
 ## 요청하는 8층 단면
 

@@ -15,7 +15,7 @@
 
 [현행 카드 CAM](../review/a3-routed-cam-rfq.zip)과 [현행 벤치 CAM](../review/b1-cam-assembly-rfq.zip)은 동박, 양면 마스크·실크·페이스트와 Edge.Cuts의 Gerber X2 및 PTH/NPTH Excellon을 포함합니다. Gerbonara로 Gerber·Excellon을 다시 읽어 층별 이미지와 합성도를 만들었습니다. KiCad에서 직접 출력한 CAD 도면도 옆에서 확인할 수 있습니다.
 
-현행 A3의 15개 거버와 PTH·NPTH, 현행 B1의 11개 거버와 PTH·NPTH를 KiCad에서 다시 출력했습니다. 양쪽에서 외곽 위치는 CAD와 0.01 mm 이내로 일치했고, 드릴 홀·슬롯도 대조했습니다. [A3 층별 거버 및 드릴](../review/index.html#current-artwork)
+현행 A3의 15개 거버와 PTH·NPTH, 현행 B1의 11개 거버와 PTH·NPTH를 KiCad에서 다시 출력했습니다. 양쪽에서 외곽 위치는 CAD와 0.01 mm 이내로 일치했고, 드릴 홀·슬롯은 A3 651개와 B1 292개를 각각 대조했습니다. [A3 층별 거버 및 드릴](../review/index.html#current-artwork)
 
 색상은 렌더러의 레이어 표시입니다. 실제 기판색과 표면처리는 제조 명세에서 확인합니다. [A3 상면 비교](../review/a3-direct-monitor/a3-routed-top-cam.png) · [A3 하면 비교](../review/a3-direct-monitor/a3-routed-bottom-cam.png) · [B1 상면 비교](../review/assets/artwork/bench/REVIEW_ONLY_top-comparison.png) · [B1 하면 비교](../review/assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png)
 
