@@ -100,6 +100,12 @@ KiCad 9.0.7의 전체 17장 ERC, DRC, 미연결, 회로도–PCB 대조는 모�
 
 BOM과 CPL에서 U46 주변 5개가 상면 실장으로 일치한다. KiCad CPL 283건 중 J1/J2는 PCB 접점 구조다. 구매 BOM과 실장 CPL 각각 281개를 조립 STEP의 실제 몸체와 대조했다. 신규 부품 인접 몸체는 교차하지 않으며 확인한 최소 간격은 C172–U46의 0.730 mm다. R1·R2·C166은 DNP다. 도금 홀과 SMT 랜드 동박이 겹치는 167곳은 별도 Type VII 요청 CSV에 담았다. 견적 기준인 저상형 A3의 168곳과 구별한다. [상면 3D](../review/a3-direct-monitor/a3-thermal-window-top-3d.png) · [STEP·BOM·CPL·홀 목록](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
+### 관통 비아의 환형 링 여유
+
+U46 검토본에서 Ø0.150 mm 홀 한 곳의 랜드를 **Ø0.350 → Ø0.380 mm**, Ø0.200 mm 홀 101곳의 랜드를 **Ø0.400 → Ø0.430 mm**로 넓혔다. 배선 폭, 홀·부품 위치와 Type VII 167곳의 랜드는 유지했다. 첫 시험에서는 랜드 확대로 PCIe 수신선의 기준면 공백이 늘어났다. 해당 구역을 빼고 다시 검사한 최종판에서 PCIe·REFCLK·USB·전압 감지 등 **60개 기준면 검사창**의 중심선 공백과 구리 커버리지가 이전 U46과 일치했다. In1 및 In6의 양의 접지 동박은 각각 974.020 → 971.838 mm²와 967.693 → 965.540 mm²이며 각 층에서 한 영역으로 이어진다. [102개 변경 위치](../review/a3-direct-monitor/a3-u46-via-land-map.png)
+
+독립 CAM 파서로 8개 동박층에서 각각 같은 102개 랜드의 변경을 확인했다. 마스크·페이스트·실크·외곽 7개 층과 홀·슬롯 663개의 형상이 일치한다. ZIP을 다시 열어 17장 ERC·DRC·미연결·회로도 대조 0건, 공급·감지선 각 선분의 단선 검사, STEP·CPL 281개를 재확인했다. `Evidence/via-process.csv`에는 657개 비아의 위치와 예상 공구 여유를 넣었다. [CAM·STEP·CSV·검사 ZIP](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip) · [공구와 등록 오차 계산](manufacturing/a3-tps3898-rfq.md#u46-검토본의-비아-공정-여유)
+
 ### 센서 쪽 전원 단선 검증
 
 U45 출력에서 U42로 가는 공급선과 U42 근처에서 R168로 돌아오는 감지선을 In1.Cu에 따로 그렸다. 두 선은 회로도에서 `THERMAL_1V8`이고 실제 PCB에서는 U42.5/C151.1에 인접한 비아 X 115.80, Y 100.00 mm에서 만난다. In1의 두 경로는 **0.125 mm 일정 폭**이며 공급 **18.848 mm**, 감지 **17.079 mm**다. 35 µm·20°C 동박에서 분압 전류 44 µA에 의한 감지선 전압 강하 추정은 3 µV다. [In1.Cu 두 경로 확대](../review/a3-direct-monitor/a3-thermal-window-routing.png)
