@@ -109,7 +109,7 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
             if (center in targets and flash.polarity_dark
                     and dict(flash.aperture.attrs or ()).get('.AperFunction') == ('ViaPad',)):
                 assert center not in flashes
-                assert round(flash.aperture.diameter, 6) == land_sizes[center], (layer, center, flash.aperture)
+                assert round(flash.aperture.diameter, 6) == land_sizes[center][layer], (layer, center, flash.aperture)
                 flashes[center] = flash.attrs['.N'][0]
         assert flashes == targets, (layer, len(flashes), len(targets))
 
@@ -123,7 +123,8 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
         assert center in native_holes and center not in filled
         if float(row['CAD hole mm']) == SMALL:
             assert center in targets
-            assert float(row['Cu OD mm']) == land_sizes[center] and row['operation'] == 'IPC-4761 Type VII'
+            assert float(row['Cu OD mm']) == land_sizes[center]['F.Cu']
+            assert row['operation'] == 'IPC-4761 Type VII'
         filled[center] = row['SMT lands']
     return matched, filled, max(residuals)
 
@@ -188,14 +189,22 @@ def board_copper_screen(board, layers, vias, holes, filled):
     centered = []
     for center, via in vias.items():
         tool_radius = pcb.ToMM(via.GetDrillValue()) / 2
-        land_radius = min(pcb.ToMM(via.GetWidth(layer)) for layer, _ in layers) / 2
+        inner_radius = min(pcb.ToMM(via.GetWidth(layer)) for layer, _ in layers[1:-1]) / 2
+        outer_radius = min(pcb.ToMM(via.GetWidth(layer)) for layer, _ in (layers[0], layers[-1])) / 2
         center_delta = dist(center, holes[center][0])
         centered.append((inner[center][0] - tool_radius - center_delta,
-                         land_radius - tool_radius - center_delta, center in filled))
+                         inner_radius - tool_radius - center_delta,
+                         outer_radius - tool_radius - center_delta, center in filled))
 
     def below(field, limit):
         failing = [row for row in centered if row[field] < limit - 1e-9]
-        return {'count': len(failing), 'type_vii_count': sum(row[2] for row in failing)}
+        return {'count': len(failing), 'type_vii_count': sum(row[3] for row in failing)}
+
+    def ring_screen(tool_offset, limit, loss, use_finished_outer_bore):
+        failing = [row for row in centered
+                   if min(row[1] - tool_offset, row[2] - (0 if use_finished_outer_bore else tool_offset))
+                   < limit + loss - 1e-9]
+        return {'count': len(failing), 'type_vii_count': sum(row[3] for row in failing)}
 
     return [{
         'additional_tool_diameter_um': round(1000 * (tool - SMALL)),
@@ -206,9 +215,13 @@ def board_copper_screen(board, layers, vias, holes, filled):
         ],
         'via_annular_ring': [
             {'minimum_ring_mm': limit, 'radial_process_loss_mm': loss,
-             **below(1, limit + loss + (tool - SMALL) / 2)}
+             **ring_screen((tool - SMALL) / 2, limit, loss, False)}
             for limit, loss in ((ANNULUS, ILLUSTRATIVE_RADIAL_LOSS), (.1016, 0), (.127, 0))
         ],
+        'via_annular_ring_finished_outer_bore': {
+            'minimum_ring_mm': ANNULUS, 'radial_process_loss_mm': ILLUSTRATIVE_RADIAL_LOSS,
+            **ring_screen((tool - SMALL) / 2, ANNULUS, ILLUSTRATIVE_RADIAL_LOSS, True),
+        },
     } for tool in TOOLS]
 
 
@@ -218,9 +231,8 @@ def measure(board, pcb_sha, package=REVIEW):
     tracks = list(board.GetTracks())
     vias = [pcb.Cast_to_PCB_VIA(item) for item in tracks if item.Type() == pcb.PCB_VIA_T]
     small = {xy(via.GetPosition()): via for via in vias if pcb.ToMM(via.GetDrillValue()) == SMALL}
-    land_sizes = {center: pcb.ToMM(via.GetWidth(pcb.F_Cu)) for center, via in small.items()}
-    assert all(all(pcb.ToMM(via.GetWidth(layer)) == land_sizes[center] for layer, _ in layers)
-               for center, via in small.items())
+    land_sizes = {center: {name: pcb.ToMM(via.GetWidth(layer)) for layer, name in layers}
+                  for center, via in small.items()}
     targets = {center: via.GetNetname() for center, via in small.items()}
     via_by_center = {xy(via.GetPosition()): via for via in vias}
     native_holes = {center: (pcb.ToMM(via.GetDrillValue()), 'PTH', Point(center))
@@ -258,7 +270,8 @@ def measure(board, pcb_sha, package=REVIEW):
         row = {'via_uuid': label(via), 'net': via.GetNetname(), 'cam_x_mm': center[0], 'cam_y_mm': -center[1],
                'excellon_x_mm': drill_center[0], 'excellon_y_mm': -drill_center[1],
                'nominal_gerber_to_drill_center_delta_mm': round(delta, 6),
-               'type_vii_lands': filled.get(center, ''), 'land_od_mm': land_sizes[center],
+               'type_vii_lands': filled.get(center, ''), 'land_od_mm': land_sizes[center]['F.Cu'],
+               'minimum_inner_land_od_mm': min(land_sizes[center][name] for _, name in layers[1:-1]),
                'foreign_copper_layer': layer, 'foreign_copper_net': net, 'foreign_copper_feature': feature,
                'center_to_foreign_copper_mm': round(distance, 6),
                'max_land_od_at_0p130mm_foreign_copper_gap_mm': round(2 * (distance - PROJECT_COPPER_GAP), 6)}
@@ -375,7 +388,11 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, copper_cases,
                       '0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes '
                       'keep the exported size in both cases. The 11 mil screen applies only to pairs of vias '
                       'and compares tool-edge gaps with PCBWay’s separately published via spacing figure. '
+                      'The small-via land classes and fill register report the front flash. '
+                      'The board copper scenarios use the smallest land on each side of the outer/inner split. '
                       'The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. '
+                      'The finished-outer-bore sensitivity uses CAD hole diameters on the external layers and '
+                      'compensated tools internally. '
                       'Tool reference, process tolerances and Type VII acceptance require CAM confirmation.'),
             'scenarios': cases, 'board_copper_scenarios': copper_cases}
 

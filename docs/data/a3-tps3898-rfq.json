@@ -328,7 +328,156 @@
         "before_type_vii_below_3mil": 168,
         "after_type_vii_below_3mil": 144
       }
-    ]
+    ],
+    "type_vii_inner_layer_rings": {
+      "uniform_tool_flash": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106,
+            "B.Cu": 117
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106,
+            "B.Cu": 117
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "F.Cu": 144,
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144,
+            "B.Cu": 144
+          }
+        }
+      ],
+      "flash_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 111,
+          "after_by_layer": {
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 111,
+          "after_by_layer": {
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144
+          }
+        }
+      ],
+      "connected_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 101,
+          "after_by_layer": {
+            "In1.Cu": 79,
+            "In2.Cu": 94,
+            "In3.Cu": 90,
+            "In4.Cu": 90,
+            "In5.Cu": 99,
+            "In6.Cu": 76
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 101,
+          "after_by_layer": {
+            "In1.Cu": 79,
+            "In2.Cu": 94,
+            "In3.Cu": 90,
+            "In4.Cu": 90,
+            "In5.Cu": 99,
+            "In6.Cu": 76
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 112,
+            "In2.Cu": 136,
+            "In3.Cu": 132,
+            "In4.Cu": 131,
+            "In5.Cu": 140,
+            "In6.Cu": 109
+          }
+        }
+      ]
+    }
   },
   "edge": {
     "outline_mm": [
@@ -630,7 +779,7 @@
     }
   },
   "small_via_analysis": {
-    "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 11 mil screen applies only to pairs of vias and compares tool-edge gaps with PCBWay’s separately published via spacing figure. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
+    "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 11 mil screen applies only to pairs of vias and compares tool-edge gaps with PCBWay’s separately published via spacing figure. The small-via land classes and fill register report the front flash. The board copper scenarios use the smallest land on each side of the outer/inner split. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. The finished-outer-bore sensitivity uses CAD hole diameters on the external layers and compensated tools internally. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
     "source_capability": "https://www.pcbway.com/advanced-pcb-capabilities.html",
     "small_via_count": 144,
     "type_vii_count": 40,
@@ -1101,7 +1250,13 @@
             "count": 650,
             "type_vii_count": 168
           }
-        ]
+        ],
+        "via_annular_ring_finished_outer_bore": {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 0,
+          "type_vii_count": 0
+        }
       },
       {
         "additional_tool_diameter_um": 32,
@@ -1142,7 +1297,13 @@
             "count": 650,
             "type_vii_count": 168
           }
-        ]
+        ],
+        "via_annular_ring_finished_outer_bore": {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 505,
+          "type_vii_count": 111
+        }
       },
       {
         "additional_tool_diameter_um": 40,
@@ -1183,7 +1344,13 @@
             "count": 650,
             "type_vii_count": 168
           }
-        ]
+        ],
+        "via_annular_ring_finished_outer_bore": {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 566,
+          "type_vii_count": 111
+        }
       },
       {
         "additional_tool_diameter_um": 50,
@@ -1201,8 +1368,8 @@
           },
           {
             "minimum_gap_mm": 0.2286,
-            "count": 487,
-            "type_vii_count": 115
+            "count": 477,
+            "type_vii_count": 105
           }
         ],
         "via_annular_ring": [
@@ -1224,7 +1391,13 @@
             "count": 650,
             "type_vii_count": 168
           }
-        ]
+        ],
+        "via_annular_ring_finished_outer_bore": {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 626,
+          "type_vii_count": 144
+        }
       }
     ],
     "source_detailed_via_spacing": "https://www.pcbway.com/capabilities.html"
@@ -1544,7 +1717,8 @@
         "positions_below_3_mil": 427,
         "positions_below_3_mil_plus_20um": 484
       }
-    ]
+    ],
+    "reference": "Front via flash and nominal copper clearances from the preceding external-land study. See the current per-layer study for inner land results."
   },
   "benchmarks": {
     "PCBWay_calculator_reference_TPS2553_2026_12_05": [
@@ -1840,6 +2014,156 @@
         "before_type_vii_below_3mil": 168,
         "after_type_vii_below_3mil": 144
       }
-    ]
-  }
+    ],
+    "type_vii_inner_layer_rings": {
+      "uniform_tool_flash": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106,
+            "B.Cu": 117
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106,
+            "B.Cu": 117
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "F.Cu": 144,
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144,
+            "B.Cu": 144
+          }
+        }
+      ],
+      "flash_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 111,
+          "after_by_layer": {
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 111,
+          "after_by_layer": {
+            "In1.Cu": 106,
+            "In2.Cu": 102,
+            "In3.Cu": 102,
+            "In4.Cu": 103,
+            "In5.Cu": 103,
+            "In6.Cu": 106
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144
+          }
+        }
+      ],
+      "connected_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 101,
+          "after_by_layer": {
+            "In1.Cu": 79,
+            "In2.Cu": 94,
+            "In3.Cu": 90,
+            "In4.Cu": 90,
+            "In5.Cu": 99,
+            "In6.Cu": 76
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 101,
+          "after_by_layer": {
+            "In1.Cu": 79,
+            "In2.Cu": 94,
+            "In3.Cu": 90,
+            "In4.Cu": 90,
+            "In5.Cu": 99,
+            "In6.Cu": 76
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 112,
+            "In2.Cu": 136,
+            "In3.Cu": 132,
+            "In4.Cu": 131,
+            "In5.Cu": 140,
+            "In6.Cu": 109
+          }
+        }
+      ]
+    }
+  },
+  "compensated_drill_trials_basis": "Uniform-padstack PCB before the inner-layer reinforcement. Current Excellon and inner flash checks are recorded in the two drill-envelope and per-layer reports."
 }

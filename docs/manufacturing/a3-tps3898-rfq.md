@@ -49,6 +49,18 @@ PCBWay의 상세 Advanced 표는 Ø0.45 mm 이하 비아의 홀 간격 11 mil과
 
 비아 12곳을 옮긴 뒤 +40 µm 공구에서 11 mil 미만은 **10 → 0쌍**이다. +50 µm 공구에서도 **12 → 0쌍**이고 최소 간격은 0.284655 mm다. 이동한 충전 비아 4곳의 기존 SMT 랜드 중첩을 앞뒷면에서 다시 확인했다. PCBWay 품질표의 Advanced PTH 동박은 최소 20 µm다. +40 µm 사례에서 3 mil 환형 링과 반경 여유 20 µm를 함께 확보하려면 호칭 좌표차를 빼기 전에 Ø0.3824/0.4324 mm 이상인 랜드가 필요하다. 실제 공구, 도금 편차, 충전 전 내경, 내층 등록과 검사 기준을 CAM에서 확인한다. [PCBWay Advanced 품질표](https://www.pcbway.com/oem/quality-control.html) · [이동한 12곳과 수정 전후 결과](../data/a3-tps3898-hole-spacing.json) · [Excellon 전체 검증](../data/a3-tps3898-drill-envelope.json)
 
+#### 층별 환형 링
+
+Type VII 16개 비아의 내층 플래시 80개를 Ø0.386 mm 또는 Ø0.436 mm로 보강했다. 외층 동박 플래시, SMT 랜드, 마스크·페이스트, 드릴 형상은 이전과 같다. PCBWay 공개 3 mil 값을 사용해 세 가지 계산을 비교했다. 일반적인 완성 외층 링과 내층 링의 측정 기준은 각각 도금 후 홀 가장자리와 드릴 가장자리다. 충전·캡 가공의 합격 기준은 PCBWay CAM에 확인한다. [외층·내층 환형 링 측정 설명](https://resources.altium.com/p/pcb-size-and-pad-size-guidelines) · [PCBWay Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
+
+| +40 µm 공구와 반경 손실 20 µm를 적용한 모델 | Type VII 3 mil 미달 전 → 후 |
+| --- | ---: |
+| 모든 층에서 보정 공구와 비아 플래시 사용 | 117 → 117곳 |
+| 외층은 설계 완성 홀, 내층은 보정 공구, 동박은 비아 플래시 사용 | 117 → 111곳 |
+| 같은 홀 기준에서 같은 넷의 연결 동박이 홀 둘레 전체를 덮는 범위까지 반영 | 117 → 101곳 |
+
+마지막 모델은 포어와 트랙, SMT 랜드를 포함한 실제 구리 형상을 평가한다. 내층 플래시와 연결된 구리의 조합을 가공 판정에 인정하는지는 제조사에 확인한다. 제작 ZIP의 `CAM/A3-Type-VII-layer-study.csv`에서 168개 비아 × 8층의 좌표별 결과를 확인할 수 있다. [층별 검증과 수정 좌표](../data/a3-tps3898-type-vii-layer-rings.json) · [제작·조립 검토 ZIP](../../review/a3-tps3898-cam-assembly-rfq.zip)
+
 U1의 동박과 마스크 사이 명목 반경 여유는 50 µm다. PCBWay의 공개 정합 ±2 mil을 반경 편차 50.8 µm로 단순 대입하면 식각 이전부터 최악 방향 여유가 −0.8 µm이며, 동박 반경 손실 10 µm를 더하면 −10.8 µm다. CAM에 U1의 25 µm 반경 정합 조건과 10 µm 식각 조건을 전달하고 이 두 값이 합쳐 50 µm 미만인지 확인한다. U1 동박을 일괄 Ø0.42 mm로 확대해 본 별도 PCB에서는 기존 트랙과의 동박 이격 13건과 홀 이격 30건이 나타났다. 해당 형상은 견적판에 적용하지 않았다. [PCBWay Advanced 마스크 정합](https://www.pcbway.com/oem/quality-control.html) · [U1 동박·마스크·페이스트](../a3-fpga-ball-review.md#pcb-납땜-랜드)
 
 ## 공개 제작 후기와 업체 후보
