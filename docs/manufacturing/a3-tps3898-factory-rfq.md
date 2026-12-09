@@ -23,6 +23,18 @@ Gerber, Excellon, IPC-D-356 and the drill and fill lists use the KiCad absolute 
 
 For 5, 10 and 20 assemblies, identify exact-part supply, MOQ, lead time and packaging for U1 LFE5UM-25F-8BG381C, R9 ERA-2VRW8661X, R104/R110 RG1005V-242-P-T1, R105/R111 RG1005V-2151-P-T1, U8 TPS3808G18DRVR and U44 TPS3898ADRYR. For the four Susumu positions, retain ±0.02% resistance and ±5 ppm/°C TCR and report the supplied lot. For R9 retain ±0.05% and ±10 ppm/°C. List any customer-supplied quantity and machine-loading allowance separately. Obtain approval for a substitute before assembly.
 
+### Small-quantity resistor quote options
+
+Price the following options separately from the base BOM. All three use the existing 0402 lands. Report manufacturer, exact MPN, lot/date code, cut-tape availability, lead time, loading allowance, and any first-article cost. Substitution requires written engineering approval after review of the assembled prototype.
+
+| Option | References and substitute MPNs |
+| --- | --- |
+| A | R9 only, Panasonic ERA-2ARB8661X, 8.66 kΩ ±0.10%, ±10 ppm/°C. Retain the Susumu dividers. The specified body height is at most 0.40 mm. |
+| B | R104 and R105 only, Stackpole RNCF0402AKY2K40 and RNCF0402AKY2K15. Both are ±0.05%, ±5 ppm/°C. Retain the baseline R9 and TX divider. |
+| C | Stackpole RNCF0402AKY8K66 for R9, RNCF0402AKY2K40 for R104/R110, and RNCF0402AKY2K15 for R105/R111. All are ±0.05%, ±5 ppm/°C. Quote the five positions as a single alternative configuration. |
+
+Review solder fillets and placement on the dual-reflow first article. The power validation captures C12, C80 and C161 with TP37, TP5 and TP1 during load application and release. Do not mix option A with a substituted TX divider. The ±25 ppm/°C Panasonic ERA-2AEB8661X does not meet the TX voltage screen. The base assembly CSV controls production material pending written approval.
+
 Return the proposed panel drawing, finished contact thickness, bevel run/angle/setback measured on both contact banks, impedance report, electrical test report and representative via sections. Report process exceptions and price differences before work begins. The geometry cases in the Checks folder show the sensitivity to tool diameter. `CAM/A3-all-via-process-screen.csv` lists all 650 via locations, the nearest foreign copper and the centered-tool annulus with nominal export offset. A 20 µm radial process allowance in the report is a sensitivity input. Confirm your actual allowances and measurement reference.
 
 Please state whether the Advanced 11 mil via-to-via spacing applies before or after mechanical drill compensation. The current drill file shows zero pairs below 11 mil in the nominal, +32, +40 and +50 µm tool-diameter cases. With 20 µm wall copper and Ø0.190/0.240 mm tools, the minimum nominal gap is 0.294655 mm, and 117 Type VII locations are below the 3 mil ring screen after the illustrative 20 µm radial allowance. Send the proposed drill compensation and CAM clearance/ring exceptions for the locations in `CAM/A3-all-via-process-screen.csv`. State the pre-fill bore, minimum wall copper and remaining laminate between the limiting drill locations.

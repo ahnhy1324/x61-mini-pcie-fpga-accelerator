@@ -1,0 +1,475 @@
+{
+  "fitted_mpn_verified_against_netlist": {
+    "R9": "ERA-2VRW8661X",
+    "R139": "RC0201FR-0764R9L",
+    "R10": "RNCF0402TKY10K0",
+    "R104": "RG1005V-242-P-T1",
+    "R105": "RG1005V-2151-P-T1",
+    "R110": "RG1005V-242-P-T1",
+    "R111": "RG1005V-2151-P-T1",
+    "U43": "LTC2962HUD#PBF",
+    "FB3": "MPZ1608S121ATDH5",
+    "FB4": "MPZ1608S121ATDH5",
+    "FB5": "MPZ1608S121ATDH5"
+  },
+  "source_pdn": "docs/data/a3-u46-pdn.json",
+  "source_pdn_board": "A3 U46 sensor pickup with 102 enlarged via lands, Git 63d65e3",
+  "slow_detection_reference": "docs/data/a3-routed-review.json",
+  "model_scope": "Hold the saved passive PDN and ground allowances fixed. Shift each voltage envelope by the U3 DC corner delta and each applicable monitor margin by its U43 high threshold delta. Positive margins qualify a sourcing comparison only. Active loop, actual copper and PDN test uncertainty, and service-life drift are outside this sensitivity calculation.",
+  "comparison_source_mOhm": [
+    5,
+    35
+  ],
+  "stress_source_mOhm": 45,
+  "reservoir_uF": 19.19,
+  "variants": {
+    "fitted": {
+      "R9": "ERA-2VRW8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.05,
+        "TCR_ppm_per_C": 10,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.110088384755934,
+        "maximum_dc": 1.1369381739346247,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 1.069964915132407
+        },
+        "TX_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.691053110202149
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.48658063146732,
+          "monitor_5_35_mOhm": 3.7235597164837255,
+          "monitor_45_mOhm": -1.0769456279973197
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.7849897509351553,
+          "monitor_5_35_mOhm": 3.9968772468514215,
+          "monitor_45_mOhm": -0.0016511065410373948
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.7920757374189744,
+          "monitor_5_35_mOhm": 1.0823582178863664,
+          "monitor_45_mOhm": -3.4345745147417825
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 0.7214663328700173,
+          "monitor_5_35_mOhm": 0.6915289090553933,
+          "monitor_45_mOhm": -3.834132865050889
+        }
+      }
+    },
+    "panasonic_R9_10ppm": {
+      "R9": "ERA-2ARB8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.1,
+        "TCR_ppm_per_C": 10,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1098312232009888,
+        "maximum_dc": 1.1372010510952852,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 1.069964915132407
+        },
+        "TX_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.691053110202149
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.223703470806784,
+          "monitor_5_35_mOhm": 3.4663981615385744,
+          "monitor_45_mOhm": -1.3341071829424709
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.5221125902746202,
+          "monitor_5_35_mOhm": 3.7397156919062704,
+          "monitor_45_mOhm": -0.25881266148618853
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.5291985767584393,
+          "monitor_5_35_mOhm": 0.8251966629412153,
+          "monitor_45_mOhm": -3.6917360696869337
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 0.45858917220948214,
+          "monitor_5_35_mOhm": 0.4343673541102422,
+          "monitor_45_mOhm": -4.09129441999604
+        }
+      }
+    },
+    "stackpole_R9": {
+      "R9": "RNCF0402AKY8K66",
+      "R9_parameters": {
+        "tolerance_pct": 0.05,
+        "TCR_ppm_per_C": 5,
+        "solder_shift_pct": 0.05
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1105127013215934,
+        "maximum_dc": 1.1365044266195345,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 1.069964915132407
+        },
+        "TX_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.691053110202149
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.92032794655748,
+          "monitor_5_35_mOhm": 4.147876282143169,
+          "monitor_45_mOhm": -0.6526290623378759
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 1.2187370660253158,
+          "monitor_5_35_mOhm": 4.421193812510865,
+          "monitor_45_mOhm": 0.4226654591184065
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 2.225823052509135,
+          "monitor_5_35_mOhm": 1.5066747835458103,
+          "monitor_45_mOhm": -3.0102579490823387
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 1.1552136479601778,
+          "monitor_5_35_mOhm": 1.1158454747148372,
+          "monitor_45_mOhm": -3.409816299391445
+        }
+      }
+    },
+    "stackpole_SERDES_pair": {
+      "R9": "ERA-2VRW8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.05,
+        "TCR_ppm_per_C": 10,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.110088384755934,
+        "maximum_dc": 1.1369381739346247,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.7375631096890463
+        },
+        "TX_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.691053110202149
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.48658063146732,
+          "monitor_5_35_mOhm": 3.7235597164837255,
+          "monitor_45_mOhm": -1.0769456279973197
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.7849897509351553,
+          "monitor_5_35_mOhm": 3.659500690817036,
+          "monitor_45_mOhm": -0.33902766257542294
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.7920757374189744,
+          "monitor_5_35_mOhm": 1.0823582178863664,
+          "monitor_45_mOhm": -3.4345745147417825
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 0.7214663328700173,
+          "monitor_5_35_mOhm": 0.6915289090553933,
+          "monitor_45_mOhm": -3.834132865050889
+        }
+      }
+    },
+    "stackpole_both_pairs": {
+      "R9": "ERA-2VRW8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.05,
+        "TCR_ppm_per_C": 10,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.110088384755934,
+        "maximum_dc": 1.1369381739346247,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.7375631096890463
+        },
+        "TX_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.35865130475878815
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.48658063146732,
+          "monitor_5_35_mOhm": 3.7235597164837255,
+          "monitor_45_mOhm": -1.0769456279973197
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.7849897509351553,
+          "monitor_5_35_mOhm": 3.659500690817036,
+          "monitor_45_mOhm": -0.33902766257542294
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.7920757374189744,
+          "monitor_5_35_mOhm": 1.0823582178863664,
+          "monitor_45_mOhm": -3.4345745147417825
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 0.7214663328700173,
+          "monitor_5_35_mOhm": 0.3541523530210078,
+          "monitor_45_mOhm": -4.171509421085275
+        }
+      }
+    },
+    "panasonic_R9_with_stackpole_both_pairs": {
+      "R9": "ERA-2ARB8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.1,
+        "TCR_ppm_per_C": 10,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1098312232009888,
+        "maximum_dc": 1.1372010510952852,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.7375631096890463
+        },
+        "TX_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.35865130475878815
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.223703470806784,
+          "monitor_5_35_mOhm": 3.4663981615385744,
+          "monitor_45_mOhm": -1.3341071829424709
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.5221125902746202,
+          "monitor_5_35_mOhm": 3.402339135871885,
+          "monitor_45_mOhm": -0.5961892175205741
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.5291985767584393,
+          "monitor_5_35_mOhm": 0.8251966629412153,
+          "monitor_45_mOhm": -3.6917360696869337
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 0.45858917220948214,
+          "monitor_5_35_mOhm": 0.09699079807585664,
+          "monitor_45_mOhm": -4.428670976030426
+        }
+      }
+    },
+    "stackpole_R9_with_stackpole_both_pairs": {
+      "R9": "RNCF0402AKY8K66",
+      "R9_parameters": {
+        "tolerance_pct": 0.05,
+        "TCR_ppm_per_C": 5,
+        "solder_shift_pct": 0.05
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.1105127013215934,
+        "maximum_dc": 1.1365044266195345,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.7375631096890463
+        },
+        "TX_1V1": {
+          "upper_mpn": "RNCF0402AKY2K40",
+          "lower_mpn": "RNCF0402AKY2K15",
+          "tolerance_pct": 0.05,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0513187408734128,
+          "threshold_max_v": 1.0649795172896739,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.35865130475878815
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 11.92032794655748,
+          "monitor_5_35_mOhm": 4.147876282143169,
+          "monitor_45_mOhm": -0.6526290623378759
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 1.2187370660253158,
+          "monitor_5_35_mOhm": 4.08381725647648,
+          "monitor_45_mOhm": 0.08528890308402093
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 2.225823052509135,
+          "monitor_5_35_mOhm": 1.5066747835458103,
+          "monitor_45_mOhm": -3.0102579490823387
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": 1.1552136479601778,
+          "monitor_5_35_mOhm": 0.7784689186804516,
+          "monitor_45_mOhm": -3.7471928554258307
+        }
+      }
+    },
+    "panasonic_R9_25ppm": {
+      "R9": "ERA-2AEB8661X",
+      "R9_parameters": {
+        "tolerance_pct": 0.1,
+        "TCR_ppm_per_C": 25,
+        "solder_shift_pct": 0.1
+      },
+      "regulator_corners_v": {
+        "nominal": 1.123494,
+        "minimum_dc": 1.109329758168846,
+        "maximum_dc": 1.1377136615585737,
+        "allowed_ripple_peak": 0.004
+      },
+      "divider_pairs": {
+        "SERDES_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 1.069964915132407
+        },
+        "TX_1V1": {
+          "upper_mpn": "RG1005V-242-P-T1",
+          "lower_mpn": "RG1005V-2151-P-T1",
+          "tolerance_pct": 0.02,
+          "TCR_ppm_per_C": 5,
+          "threshold_min_v": 1.0516511426788562,
+          "threshold_max_v": 1.0646421407336395,
+          "prior_slow_detection_margin_with_fixed_return_mV": 0.691053110202149
+        }
+      },
+      "margins_mV": {
+        "CORE_1V1": {
+          "upper_5_35_mOhm": 10.711093007518352,
+          "monitor_5_35_mOhm": 2.964933129395696,
+          "monitor_45_mOhm": -1.835572215085349
+        },
+        "SERDES_1V1": {
+          "upper_5_35_mOhm": 0.00950212698618813,
+          "monitor_5_35_mOhm": 3.238250659763392,
+          "monitor_45_mOhm": -0.7602776936290667
+        },
+        "RX_1V1": {
+          "upper_5_35_mOhm": 1.0165881134700072,
+          "monitor_5_35_mOhm": 0.3237316307983371,
+          "monitor_45_mOhm": -4.193201101829812
+        },
+        "TX_1V1": {
+          "upper_5_35_mOhm": -0.05402129107894993,
+          "monitor_5_35_mOhm": -0.067097678032636,
+          "monitor_45_mOhm": -4.592759452138918
+        }
+      }
+    }
+  }
+}

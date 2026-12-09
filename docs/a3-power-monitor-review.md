@@ -23,6 +23,8 @@ PCB 저장 동박에서 16개 감지 관련 넷의 패드 연속성을 확인했
 
 [U42 전용 1.8 V 회로 시험과 PCB 배치 검토](a3-thermal-rail-trial.md)
 
+R9와 SERDES·TX 감시 저항의 소량 견적 후보를 넷리스트와 전압 코너에 대조했다. R9의 TCR을 10에서 25 ppm/°C로 넓힌 후보는 TX의 1.155 V 상한과 U43 감시 여유를 모두 소진해 제외했다. [0402 후보별 전압 코너와 공급 조건](manufacturing/a3-precision-resistor-options.md)
+
 ## 전원과 PERST#의 시간 기준
 
 `INPUT_OK`가 풀리는 시점은 U42의 현행 온도 조건을 U44가 확인한 시점과 U20의 VIN 복귀 확인 시점 중 늦은 쪽이다. U42 최초 변환 **20–35 ms**는 C151 양단에서 VS가 1.4 V를 넘은 시점부터, U20 CT2의 **6.957–12.426 ms** 모델은 NT8에서 입력 복귀 문턱을 넘은 시점부터 계산한다. 출력 허가 뒤 IO → CORE 그룹 → AUX 그룹 → U8 RESET 해제의 지연 비교 합계는 **20.751 ms**다. 두 시작점을 같게 놓은 비교는 **55.751 ms**이며, 후속 U20 두 단계에 0.5 ms씩 더한 예시는 **56.751 ms**다. 이 수치에 실제 전원·레일 상승, U44, 풀업, 구성 및 SERDES 준비 시간이 더해진다. U8 C152는 TI Rev. N의 **130 pF** 시험값으로, 시험 조건의 RESET 해제 범위는 **0.75–1.75 ms**다. C152에 프로브를 직접 대면 기생 용량이 추가되므로 TP5와 TP1의 시간차를 측정한다. [현행 기동 모델](power-startup-timing.md) · [TMP303 최초 변환](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10) · [TPS3808 §6.6](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7)
