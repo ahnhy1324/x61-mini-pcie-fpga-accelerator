@@ -13592,6 +13592,50 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 68.4375 143)
+		(end 68.637499 143.8)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "38681db9-dfea-409d-bb59-50b148564ee1")
+	)
+	(gr_rect
+		(start 68.7625 143)
+		(end 68.962499 143.8)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "938b9aa2-a7e8-4383-9a77-c8e147fc24b2")
+	)
+	(gr_rect
+		(start 172.7 143.7375)
+		(end 173.5 143.9375)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "0b11d853-175a-4757-b4bb-32bb30aa2799")
+	)
+	(gr_rect
+		(start 172.7 144.0625)
+		(end 173.5 144.2625)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "e28d6b07-1229-453b-9933-ab52ecbd5524")
+	)
 	(gr_line
 		(start 67 81.05)
 		(end 67 130)
@@ -13805,6 +13849,17 @@
 			)
 		)
 	)
+	(gr_text "M CLK"
+		(at 67.3 143.4 90)
+		(layer "F.SilkS")
+		(uuid "cba8bfd1-a5a4-4678-b28a-f86f4c554e93")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.14)
+			)
+		)
+	)
 	(gr_text "GND 3V3 1V5"
 		(at 120 82.5 0)
 		(layer "F.SilkS")
@@ -13980,6 +14035,18 @@
 			(font
 				(size 1 1)
 				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "CEM CLK"
+		(at 173.1 146.1 0)
+		(layer "B.SilkS")
+		(uuid "b844cef9-ca7c-4351-be88-513a202254c5")
+		(effects
+			(font
+				(size 0.95 0.95)
+				(thickness 0.14)
 			)
 			(justify mirror)
 		)

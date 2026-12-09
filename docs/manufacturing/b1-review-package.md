@@ -11,6 +11,8 @@ The package contains 11 Gerbers, separate PTH and NPTH Excellon files, and an IP
 
 The IPC-D-356 file includes 135 via records. Their soldermask fields follow the KiCad PCB tenting settings. Use the Gerber masks and fabrication notes for the actual openings and via process.
 
+Preserve the two intentional 0.20 × 0.80 mm rectangular probe openings on each outer solder mask. Center pitch is 0.325 mm with a 0.125 mm nominal mask web. Use green solder mask and the specified exposed-copper finish. Review the four locations at a relative artwork-to-mask registration of ±0.05 mm per axis and report the shop's achievable registration and finished web before confirmation. Keep the windows free of stencil paste and inspect their actual width and the mask web on the first article. [Probe locations and checks](../interface-bench.md#refclk-계측)
+
 ## Assembly files
 
 - The quotation BOM covers **43 fitted references**. The top-side SMT file contains **39 placements**, including the two Hirose FFC connectors and the TE Mini PCIe socket.

@@ -208,6 +208,11 @@ for key,fb in fabrication['boards'].items():
             p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},
                                  {'label':'JC1 접지 기준면 수정 전후','path':'assets/artwork/bench-launch-comparison.png'},
                                  {'label':'전체 기구 설계','path':'../docs/bench-mechanical-design.md'}]
+        p['reportLinks'].append({'label':'REFCLK 프로브 좌표와 측정 방법',
+                                 'path':'../docs/interface-bench.md#refclk-계측'})
+        p['views'].append({'label':'Mini·CEM REFCLK 측정점 확대',
+                           'path':'assets/artwork/bench/b1-refclk-probe-locations.png',
+                           'note':'Mini는 상면, CEM은 하면입니다. 저부하 차동 프로브를 사용합니다.'})
     else:
         p['reportLinks'] += [{'label':'USB-C 회로·조립','path':'../docs/usb-c-hardware-design.md'},{'label':'정밀 전원 감시','path':'../docs/card-power-design.md'},{'label':'전원 커패시터 품번·유효 용량','path':'../docs/card-capacitor-selection.md'},{'label':'새 IC 모델 제공처','path':'../docs/card-model-sources.md'}]
         p['reportLinks'] += [
@@ -317,7 +322,7 @@ for p in projects:
     paths += [x['path'] for x in p['views']+p['pages']+p['reportLinks']]
     paths += [view['step'] for view in p['views'] if 'step' in view]
     for a in p['artwork']:paths.extend(a[k] for k in ('path','cadPath','file') if a.get(k))
-missing=sorted({path for path in paths if not (REVIEW/path.split('?', 1)[0]).is_file()})
+missing=sorted({path for path in paths if not (REVIEW/urlsplit(path).path).is_file()})
 if missing and not draft:raise FileNotFoundError('Review assets missing: '+str(missing))
 data['assetCheck']={'pathsChecked':len(set(paths)),'missing':missing}
 (REVIEW/'data/review.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')

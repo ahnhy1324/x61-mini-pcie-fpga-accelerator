@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T23:30:03+09:00",
+  "generatedAt": "2026-12-10T02:09:12+09:00",
   "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
   "draft": false,
   "kicadVersion": "9.0.7",
@@ -4533,7 +4533,7 @@
           "pdf_text_characters": 1080
         }
       ],
-      "sourceSha256": "5838bee0e8f0e2a95de1ceded55d2060245eacf18ecf48631aaff9c0a4d11202",
+      "sourceSha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
       "metrics": {
         "parts": 67,
         "layers": 4,
@@ -4607,6 +4607,11 @@
           "label": "50 mm FFC 경로",
           "path": "3d/bench-mechanics/ffc-route-drawing.svg",
           "note": "기구 문서의 치수·공차·조립 순서와 함께 검토하십시오."
+        },
+        {
+          "label": "Mini·CEM REFCLK 측정점 확대",
+          "path": "assets/artwork/bench/b1-refclk-probe-locations.png",
+          "note": "Mini는 상면, CEM은 하면입니다. 저부하 차동 프로브를 사용합니다."
         }
       ],
       "models": [
@@ -5342,7 +5347,7 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
           "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
           "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
-          "note": "실제 F.Mask 거버 · 379개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "note": "실제 F.Mask 거버 · 381개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
         },
         {
           "label": "B.Mask",
@@ -5350,7 +5355,7 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
           "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
           "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
-          "note": "실제 B.Mask 거버 · 185개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "note": "실제 B.Mask 거버 · 187개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
         },
         {
           "label": "F.Silkscreen",
@@ -5358,7 +5363,7 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
           "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
           "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
-          "note": "실제 F.Silkscreen 거버 · 3676개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "note": "실제 F.Silkscreen 거버 · 3700개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
         },
         {
           "label": "B.Silkscreen",
@@ -5366,7 +5371,7 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
           "cadPath": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
           "file": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
-          "note": "실제 B.Silkscreen 거버 · 1222개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
+          "note": "실제 B.Silkscreen 거버 · 1265개 도형. 마스크 층은 개구부이며 구리와 의미가 다릅니다."
         },
         {
           "label": "F.Paste",
@@ -5437,7 +5442,7 @@
           "path": "3d/bench-assembly.step",
           "kind": "3D STEP",
           "label": "bench-assembly.step",
-          "sha256": "989baea820fe851634ac7096a692017f2c61a688a1d136a0548946cf2858c5ff",
+          "sha256": "2bc2f681961e64a20ed68c008939849dfa3286f50845ce9ae8cd2961fb3a5014",
           "bytes": 30805034
         },
         {
@@ -5451,22 +5456,22 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
-          "sha256": "9ca5995fa4d104d9942ee407fd500f5e057f4c36f42aaf78a2009aa7925f7eb9",
+          "sha256": "bd2eed3bb64fd0e5fbe07b184faf299235f1062b3c1b4e8427a66fb3425839bd",
           "bytes": 121557
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.png",
-          "sha256": "49fb70e91463dac7ef51d1afa0aab2a1b3be70422ff535263aeeb64d1869d177",
-          "bytes": 29552
+          "sha256": "2129d0226bcb7a6ea805bbab67048e1f2cf6a639acc061f655c573473e6e735c",
+          "bytes": 29615
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
-          "sha256": "f982eae4fc29a3aef3b1999eb09e6557d0ef213cebe6a4d8c0cd538318815ccd",
-          "bytes": 44931
+          "sha256": "b8ae317bb18bd0faebe86c9a6ea273dec7e715ec64d486b9a1c122546e014e7b",
+          "bytes": 45263
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.png",
@@ -5479,22 +5484,22 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
-          "sha256": "eb919647e7aea121f9e368709aed18ef527cdb88e11b31a39748c06bc03e0070",
+          "sha256": "4fd62cf13f9db0aca3b1449a9af973e239c21e89746de0c934f84c4b6ee6e969",
           "bytes": 22432
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.png",
-          "sha256": "6de2b834f476e8099c57088a40a824476f152ed9a5b08e208c0ab8617d5a5e2d",
-          "bytes": 47516
+          "sha256": "56a491113f807dfd2426eb335465027d6c40782c041d458f4b64d35138b2fd50",
+          "bytes": 48557
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
-          "sha256": "ba35139a4837505e552a9e6af3cac1ab236db94aa464a36516b1755068f8f875",
-          "bytes": 90510
+          "sha256": "4b2d89297804ffb14c637d43799644777256fe8a3cda52da1338e23754b2c7f5",
+          "bytes": 93329
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.png",
@@ -5507,7 +5512,7 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
-          "sha256": "12dd4a8604829c8ca7ef436155c75057784c6de6467f626e62fe88dee9bb5ff9",
+          "sha256": "a5eb7c8e65d689fa2dfdee7314039a4c63a07e4cac8c840db7a79f68c782312a",
           "bytes": 22772
         },
         {
@@ -5521,22 +5526,22 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
-          "sha256": "38aa202ee3da772e77b72855087ea7650886d2ca63c081333c40841919491da2",
+          "sha256": "cfe54ed0536df73b34651d52fe46dcb9b18264f11d5cadd6f32171cb01db9501",
           "bytes": 286291
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.png",
-          "sha256": "de2d0768dbacbb3b795b712bae3feb6aebee931c8dd011acd65318b4eed76e4c",
-          "bytes": 38666
+          "sha256": "74ff79be93d2951996b316f204c656f1c6d471c6f37b8ae2eb20a88e332c4bbf",
+          "bytes": 38728
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
-          "sha256": "ef1f2777bf8b7d6de71a5267a1abef70a796d873fc24f66393338ca090af1e5d",
-          "bytes": 100511
+          "sha256": "613025366f25247a1e39548ecf70a4747840d0ad46f1c65d77c350edc48b09c2",
+          "bytes": 100827
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.png",
@@ -5549,22 +5554,22 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
-          "sha256": "a16f1719bbe36d14bc3c4e70df4cace45ea2d00e4161dc9fdea132a3121e683c",
+          "sha256": "457a2289a4037eb5a5c015ee7cd96b3092b8fe757cd0c37cbd005d583c312c1f",
           "bytes": 75900
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.png",
-          "sha256": "c13f8cee5713ff3f941fc4e1e70f433fd45b3db442c95a3e9f645b76a25f682c",
-          "bytes": 87413
+          "sha256": "c7a2c698b7444800dc05c17d941dbed57eda580c6bf26d3dbc12527eafd88724",
+          "bytes": 88080
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
-          "sha256": "3d12b1d2330b10c3136b11719b46cef8c48c8db6e84b387b806ffcfd7475aa14",
-          "bytes": 235527
+          "sha256": "a26f9d478fdd9d9514380b63a4dedb0dc908a4be737289c34839377fdbb691b2",
+          "bytes": 237244
         },
         {
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.png",
@@ -5577,7 +5582,7 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
-          "sha256": "8d43408ceff1faa363fac9ac43119f716ee285c44927a32e2176cc6f2ee24557",
+          "sha256": "a4028c2221ed6bb5ccaa8195f49fb8f0f0f26889e67755e1a3051f7b629abcb0",
           "bytes": 291141
         },
         {
@@ -5591,57 +5596,57 @@
           "path": "assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
-          "sha256": "b84b836ece3d5dd55204ffe3d5b8668ae97718084992e90a07edc4f36620204f",
+          "sha256": "20aecc7ae2a6e6f3e4d13366d4e0be4d169a27f71d56be97e4b83f39195689b4",
           "bytes": 291141
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_back-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.png",
-          "sha256": "6fd975e40c2d3e8678de7fe3996a2c3df20498b046fae48c00d242d3e83d7bda",
-          "bytes": 115031
+          "sha256": "6c3b4677e29964af15aa3407637a1ca00efc3492ecc31f02ca8fc88cddf42594",
+          "bytes": 116164
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_back-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_back-CAD.svg",
-          "sha256": "be51e870ead9f517c1104f82d296bc50841a9f7af063e85a9eda54e04431a6d0",
-          "bytes": 211875
+          "sha256": "5ad992e2112e4440c8e52153c35d34efbf926b556881256bd4148bee99e5c7ee",
+          "bytes": 214881
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-comparison.png",
-          "sha256": "f57355ac18084377a27709efd0666e8d170ebc755c051fcc7d2628e4b81a56ae",
-          "bytes": 211986
+          "sha256": "fe19da5b579a42aaf220957af9510906393c4126a331c73b5a07b8add1baa4af",
+          "bytes": 213871
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.png",
-          "sha256": "1c8efc330cbe906c5fd4b12747dc4642c742da606d268467497813c2564fb20f",
-          "bytes": 114629
+          "sha256": "c54bad8b08f78cf237fdc996d57e02f60372f3c7766f3aa802086c1d28daf8c9",
+          "bytes": 115977
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_bottom-GERBER.svg",
-          "sha256": "b3aa2d7eab7f3cfeaebd01767f676d4f63c836d8bb7f68a59f26bd2462dd205a",
-          "bytes": 202214
+          "sha256": "e3e08b36661dc4b57eee0a5dd3f5bb60fa3c0653a81c9840efb0bbeba900c531",
+          "bytes": 204264
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_front-CAD.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.png",
-          "sha256": "3696a443745f73abb0b2eedd2ee91b601c8b98ac86e70ed725e6c44da7ba3081",
-          "bytes": 198595
+          "sha256": "f67fea2b7915fa644ed8acd0f1e83bea123689a3a495420cc2a151f95e87936d",
+          "bytes": 199267
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_front-CAD.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_front-CAD.svg",
-          "sha256": "3194fe5834fd80370c4617c711e93c55dd7bb936033b227e0a842ecca62c1a2e",
-          "bytes": 577783
+          "sha256": "f48e10ecae5be2f561e2b21c80d6ce703c728a0fe6359aced6f87137ce3c972f",
+          "bytes": 579816
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.png",
@@ -5661,15 +5666,15 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
-          "sha256": "49601c82de3b4c96820d45878e4f870ce0f9e7d04c03858e315e09e18404e3c2",
-          "bytes": 29377
+          "sha256": "9730ed743b0faacb81edc62d05562533da7547db3428d2047044ee34ac13d7d4",
+          "bytes": 29465
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.svg",
-          "sha256": "3d00e14e63bb9b3fb0bcdeab249c669e316216ac83e34244f84b616f18b0440a",
-          "bytes": 13262
+          "sha256": "5419f9fbb57581d5452c7fb4a42bbd7fda236157bd8d15c0dda3fad296ee363a",
+          "bytes": 13496
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.png",
@@ -5689,15 +5694,15 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
-          "sha256": "eb966543daf3222d0b4f27fc7f5cf0f142d5aa048451385f5cdbed92091d5a80",
-          "bytes": 40244
+          "sha256": "50849870b55a51d6163bb8f92714d1f9f15f64e10c385c9282a2c4899091dcba",
+          "bytes": 41186
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.svg",
-          "sha256": "aa1a5474cb20bd77c43b8dbc9a0640574abe7bf18fd2c66fb8eea8887d898d6a",
-          "bytes": 55981
+          "sha256": "67763d89f798164ea153e82b08e7b9b279b0409d30f35616db48691e7668764c",
+          "bytes": 57981
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.png",
@@ -5731,15 +5736,15 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
-          "sha256": "2137b955b1b0ee40062b94a1bbb8f7216feec4a982f9771c9694aca9c4e131fc",
-          "bytes": 43786
+          "sha256": "03d857d6c71bf534f315752406a4580395f77d969c3b44d07c5bf95b738f3e1d",
+          "bytes": 43849
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.svg",
-          "sha256": "5d9a867c83d702e35b2d06b038565cc8a843f7a3b39ee6737fc1ac95ab46e221",
-          "bytes": 90934
+          "sha256": "efccedec0a42fce1751d43e9f597ed4501678e5f6a2da0f010bdd865f7d2af2f",
+          "bytes": 91168
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.png",
@@ -5759,15 +5764,15 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
-          "sha256": "adb76ea64c924524c16f7c61cc25460c05665113a7f89fb27a7b10a0039704da",
-          "bytes": 70883
+          "sha256": "ae46662c0bc113fb466bff4cb27e998f500b66f058eedb0477a4ceb0d9056e25",
+          "bytes": 71570
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.svg",
-          "sha256": "38450ddbfb54fbb6130296ba42f56d111924479dbc8020d10fd9542e6711595f",
-          "bytes": 170691
+          "sha256": "701b7b9c0c7f0668c6749771d368333fe0a2a6d54c5327270b5ca428ec96eefd",
+          "bytes": 171934
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.png",
@@ -5801,28 +5806,28 @@
           "path": "assets/artwork/bench/REVIEW_ONLY_top-comparison.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-comparison.png",
-          "sha256": "e8b578fba4eb39ebd6341542569e8c2b6ded31bb41433cd03a32e45ad84a058a",
-          "bytes": 344470
+          "sha256": "8f9b8984443cb0e142c964e09e90f3ed7a2a0179a500ce5992ed94cdbf414ba7",
+          "bytes": 345801
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.png",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.png",
-          "sha256": "3f68f913125fc285067d22e46e97c36e55a9bc216150d4973f35f271860e16cd",
-          "bytes": 197453
+          "sha256": "945d83b319f450708fc4244bd03aa803693f2c44a16147eb6869c6b34bf474ee",
+          "bytes": 198313
         },
         {
           "path": "assets/artwork/bench/REVIEW_ONLY_top-GERBER.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_top-GERBER.svg",
-          "sha256": "82a309e60082d713e496e0db7891e31f549faf359811bab2affc35a58f50c218",
-          "bytes": 622722
+          "sha256": "826d5b4cbb5b2e37276da2dfe6d7c976cefc170e96a71c121a0be4efa8c7a895",
+          "bytes": 624096
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_drc.json",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_drc.json",
-          "sha256": "dfc6ea26286103806551cda7bf62ae5456ca4fa1491092188b6577839b185abc",
+          "sha256": "5a2d1be55ab2b7c5ee11e17014fd671a3be3242419d67223fe933bd03705476b",
           "bytes": 296
         },
         {
@@ -5836,134 +5841,134 @@
           "path": "fabrication/bench/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
-          "sha256": "596cc4b0fa21ebb241769fc2b778a856a692b6199b93273f236aa3a20ad58edc",
+          "sha256": "98937680be2bee01c725c733ea3b0a5e020287de1213197ed64d7a08666e9b2f",
           "bytes": 240
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
-          "sha256": "36003e40d33c10e500f59018352bab5413c0113d99b584bca10c5027be4b47a8",
+          "sha256": "5c71cb0439bec3cc9c8f290676438f3ab3520bd2258748983f1e52af08369f39",
           "bytes": 58116
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
-          "sha256": "04accd440b137bc896cf92bf13380f947d5ff102e793eb5ef9e383184723935d",
-          "bytes": 6737
+          "sha256": "c3b11bb9706b074402b6b8e11a5af23d90f682a6fb47da39b361a93ab6c8bed3",
+          "bytes": 7043
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
-          "sha256": "32869db888a45ad96b24c48f7f248a404889b3618a3f93046bf064e49389b3bd",
+          "sha256": "6f6bf9f9a8b60e7aff68289f3fe7fe1f418030284b4d7ce33f7ef9817ad929cc",
           "bytes": 551
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
-          "sha256": "1c333f2258e239dbf5ea626e6bf7334860b429280f06ff98865f99447b9f25f5",
-          "bytes": 64410
+          "sha256": "f212e9a800a42ae276408006d9cc13c1eb7d1676cf26eae6892f399147eb831e",
+          "bytes": 66764
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
-          "sha256": "cea48d7f63cbe715971383255e3fe42ff96e68074d96e6b3e83d5a0b2bd5e0da",
+          "sha256": "c5be323b73066149918965289df7269a5ba9a40d515bd018909c008d158db70f",
           "bytes": 792
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
-          "sha256": "66be3c17a45f7df23f438a911065c4444a41bab32e4f4642242e4177e02ea1c6",
+          "sha256": "2c8c216e175732f6c8aa9fba01d1499141721e45139bbdc919c51cd501354ea9",
           "bytes": 116107
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
-          "sha256": "609b3c96f9fad6b5ad434b01e56f690813291044506c737cfec3a566818d7cd2",
-          "bytes": 14371
+          "sha256": "30afb01fa9265e6652a695d9e7a95a68453893f2eedc5b44a4d356d2193384e7",
+          "bytes": 14667
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
-          "sha256": "e197bea0791a21fcc7ecd457c142f5e9a5f867fd3229ba5f3cf8703f51a1316b",
+          "sha256": "0e7a90a3e1fedc6f987b79fc593b2dfae7148a66498801480954fb6ecde32e10",
           "bytes": 7795
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
-          "sha256": "8412d622ab0914a9a655b0b058c43865c8daafc9f94b1b4800a2f3b8d9f8889c",
-          "bytes": 196939
+          "sha256": "27135b0fe91867f1398ce2cfc699a5dec79566935de7ad98beaac85fca01b0ff",
+          "bytes": 198219
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
-          "sha256": "5c259f0a23e885f51c41ab68bf2a9b6da75a6a6bf32dc8c3fceb232def519372",
+          "sha256": "9f9039b54209bf1feab6d391bd3f827b02cc17c4a5309c7952d6fb73670c4cfc",
           "bytes": 348541
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
-          "sha256": "35611d67be979f1fe322dbf66f5f289864d40260e412f21e01a646d30600171e",
+          "sha256": "b25ca3b3a1bff028954f3a6171e5727ba92b0a9add25a5eedf76d228f72e827d",
           "bytes": 348541
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-job.gbrjob",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-job.gbrjob",
-          "sha256": "36bf27c81ad1afbef532c754ebe3680b02661b90635ca3183cac4a9c2cb7fdb8",
+          "sha256": "991555ccc115226d6fef6b9d87c3c215abfc0c9035fc39b6be8fa9f3f30a531e",
           "bytes": 4298
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
-          "sha256": "dd48ee3791da63ba9797985cfe88cbbab1fa2aff6d8be6253985dfb67710a464",
+          "sha256": "b70cfe21a290862ac7c21376f4613456cddf1528577e57fd59d5f6aac240e8b9",
           "bytes": 107835
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
-          "sha256": "4f183069e5145d00e492387c10d5b18c1627ff2aa6d28dc06c589c2199e80f1a",
+          "sha256": "5f3518c5bf4005458246de7786ceea1f99fe854930f59dea00ef189cbabcbe6f",
           "bytes": 817
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
-          "sha256": "2d46a144eddb3e71f70924876106f178a0ff7cf2f1df54dcb68fc5377765e462",
+          "sha256": "175f6f26e486c7a5e2c8648b6b422e09ed7d965329fe4b56f2db4f693e19df42",
           "bytes": 90410
         },
         {
           "path": "fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH.drl",
           "kind": "CAM / 검사 보고",
           "label": "REVIEW_ONLY_pcie_interface_bench-PTH.drl",
-          "sha256": "41cdefc090ac18bc7c4841d0a39e4ef12ede84089d09b161e697565ee2f15980",
+          "sha256": "bd4aea4452ad8d846721dab7053ce5012744f6c325369a5aa52ee067c5d272ca",
           "bytes": 5499
         },
         {
           "path": "3d/bench-mechanics/assembly-cem.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-cem.step.zip",
-          "sha256": "585cbf1c0ff4cd7c0d9655040f1aa575e0ecd703c626f0fe03016da1e881f9aa",
+          "sha256": "95ee8da8c88fa339596da5824ccc3cd5fd658f6232b294bdb4f22b04d74a38cb",
           "bytes": 38901259
         },
         {
           "path": "3d/bench-mechanics/assembly-mini.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-mini.step.zip",
-          "sha256": "2b26d514a4e692a30ff0c13aa6141e2fb9813a4649bdfd1187bd9a56c4ca1743",
-          "bytes": 47246440
+          "sha256": "d7b0c821af6b828afd6ae8213a5c866222eac98f9283ed1304194cc40599913e",
+          "bytes": 47246445
         },
         {
           "path": "3d/bench-mechanics/baseplate-drawing.svg",
@@ -6018,7 +6023,7 @@
           "path": "3d/bench-mechanics/mechanics.json",
           "kind": "벤치 기구",
           "label": "mechanics.json",
-          "sha256": "7029e02b68a6869734bd5b0636efbbd388ab59c9041d47b43b74a999ee9261de",
+          "sha256": "b85571aac719b1e9e1d55ccba23fb48b36dfda3734a116b5317dca3c94e30232",
           "bytes": 13060
         },
         {
@@ -6039,13 +6044,13 @@
           "path": "b1-cam-assembly-rfq.zip",
           "kind": "검토용 CAM ZIP",
           "label": "b1-cam-assembly-rfq.zip",
-          "sha256": "15cfc9a0f72d4d800567e570af31f3f50455bcddb0189f04d251f892ecb6641d",
-          "bytes": 6580832
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
         }
       ],
       "stack": {
         "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-        "source_sha256": "5838bee0e8f0e2a95de1ceded55d2060245eacf18ecf48631aaff9c0a4d11202",
+        "source_sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
         "profile": "bench_4l",
         "copper_order": [
           "F.Cu",
@@ -6172,6 +6177,10 @@
           "path": "../docs/bench-mechanical-design.md"
         },
         {
+          "label": "REFCLK 프로브 좌표와 측정 방법",
+          "path": "../docs/interface-bench.md#refclk-계측"
+        },
+        {
           "label": "클릭으로 부품·핀·네트 검사",
           "path": "assembly.html?board=bench"
         },
@@ -6213,12 +6222,12 @@
     }
   ],
   "auditSources": {
-    "fabricationSha256": "2c885c0b231ecdc42d9a9a0a2300e2cfa215754efc8829727445a78190dfae28",
-    "modelsSha256": "968b366aa2e1d07f1b3d9c9186f539a8d2f6ba48b2614dffdc67985073c22dd0",
+    "fabricationSha256": "1d03367cd011831e1ba5a0381bf528fc8088e34eddc62633f8d0f89088f34d04",
+    "modelsSha256": "50f3b37180a7654d73f6f848719fb836e1d5b9662c3157d112c95ed9ac305862",
     "schematicsSha256": "7eb1cf21f461b5044777f793ee4e2aab5b604f748aedbf6874ce1c7fa8ca0ef2"
   },
   "assetCheck": {
-    "pathsChecked": 164,
+    "pathsChecked": 166,
     "missing": []
   }
 }

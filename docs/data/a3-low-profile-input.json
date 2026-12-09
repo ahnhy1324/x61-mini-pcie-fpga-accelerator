@@ -1,0 +1,218 @@
+{
+  "board_sha256": "567266a05909e69540c05088e492d9c672b71ae00abb626bd3d7536481dbc089",
+  "net_connectivity_sha256": "1ecb41894f876794d78b11b28b9dc70bda530fa4e95805bdb9cc8e8680057f4e",
+  "fitted_input_parts": {
+    "U2": "TPS259470ARPWR",
+    "U33": "TPS2117DRLR",
+    "R13": "RC0402FR-073K92L",
+    "R114": "RN73R1ETTP5832B25",
+    "R115": "RNCF0402TKY10K0"
+  },
+  "supply_corners": {
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_factor": 0.95,
+    "source_V": 3.003,
+    "separate_GND_ripple_other_V": 0.04,
+    "contact_per_pin_ohm": 0.05,
+    "TPS2117_Ron_engineering_ceiling_ohm": 0.05,
+    "efficiency_floor": 0.75,
+    "overhead_W": 0.15,
+    "relative_C11_U5_GND_other_V": 0.005,
+    "sense_wire_allocation_V": 1e-05,
+    "input_switch_maximum_Ron_ohm": 0.045
+  },
+  "regulator_voltage_corners": {
+    "CORE": {
+      "nominal": 1.123494,
+      "minimum_dc": 1.110088384755934,
+      "maximum_dc": 1.1369381739346247,
+      "allowed_ripple_peak": 0.004
+    },
+    "IO": {
+      "nominal": 1.8479999999999999,
+      "minimum_dc": 1.8247105348624337,
+      "maximum_dc": 1.8713688285919017,
+      "allowed_ripple_peak": 0.008
+    },
+    "AUX": {
+      "nominal": 2.574489795918367,
+      "minimum_dc": 2.5378011619103726,
+      "maximum_dc": 2.6114317121048116,
+      "allowed_ripple_peak": 0.008
+    }
+  },
+  "uv_thresholds_V": {
+    "nominal_fall": 2.732,
+    "minimum_fall": 2.6938744527919254,
+    "maximum_fall": 2.770331955594683,
+    "maximum_release": 2.8388683392495637
+  },
+  "transfer_ports": [
+    [
+      "U3",
+      "6"
+    ],
+    [
+      "U4",
+      "6"
+    ],
+    [
+      "U5",
+      "6"
+    ],
+    [
+      "NT8",
+      "1"
+    ]
+  ],
+  "constant_power_load_W": [
+    0.4922752695738498,
+    0.28701584381225353,
+    0.4553290739367698,
+    0.0375
+  ],
+  "VIN_positive_copper_transfer_mOhm": [
+    [
+      73.55983001291115,
+      64.26875736326701,
+      70.4482964840475,
+      35.392135026962784
+    ],
+    [
+      64.26875736326696,
+      70.72497981534679,
+      64.26875744369393,
+      35.39213492065244
+    ],
+    [
+      70.44829648404742,
+      64.26875744369391,
+      79.549689465532,
+      35.39213507136878
+    ],
+    [
+      35.392135026963444,
+      35.392134920653056,
+      35.39213507136942,
+      50.786040678529254
+    ]
+  ],
+  "VIN_distribution_model": "copper_sheet_with_via_barrels",
+  "SELECTED_3V3_copper_mOhm": 16.27710651402317,
+  "cases": {
+    "X61_three_power_contacts": {
+      "contact_ports": [
+        [
+          "J1",
+          "2"
+        ],
+        [
+          "J1",
+          "24"
+        ],
+        [
+          "J1",
+          "52"
+        ]
+      ],
+      "slot_contact_and_copper_mOhm": 32.72179077120922,
+      "loads": {
+        "currents_A": [
+          0.17161696336701437,
+          0.09999215535018144,
+          0.1587872240835041,
+          0.013006123051878057
+        ],
+        "total_A": 0.443402465852578,
+        "VIN_V": {
+          "U3.6": 2.8684534437372964,
+          "U4.6": 2.870383609665163,
+          "U5.6": 2.867542250737492,
+          "NT8.1": 2.883257358893362
+        },
+        "hold_margin_mV": 112.92540329867906,
+        "loaded_recovery_margin_mV": 44.37901964379837,
+        "U5_steady_dropout_headroom_mV": 229.98523475268007,
+        "input_allocation_remaining_A": 0.256597534147422,
+        "solver_residual_V": 3.9968028886505635e-15,
+        "iterations": 9
+      }
+    },
+    "B1_five_power_contacts": {
+      "contact_ports": [
+        [
+          "J1",
+          "2"
+        ],
+        [
+          "J1",
+          "24"
+        ],
+        [
+          "J1",
+          "39"
+        ],
+        [
+          "J1",
+          "41"
+        ],
+        [
+          "J1",
+          "52"
+        ]
+      ],
+      "slot_contact_and_copper_mOhm": 24.72395514350959,
+      "loads": {
+        "currents_A": [
+          0.17139813316460958,
+          0.09986482574217756,
+          0.15858462469407106,
+          0.012989708825110188
+        ],
+        "total_A": 0.44283729242596837,
+        "VIN_V": {
+          "U3.6": 2.872115702106697,
+          "U4.6": 2.874043404964691,
+          "U5.6": 2.871205672146053,
+          "NT8.1": 2.8869007384914878
+        },
+        "hold_margin_mV": 116.56878289680472,
+        "loaded_recovery_margin_mV": 48.022399241924035,
+        "U5_steady_dropout_headroom_mV": 233.64865616124098,
+        "input_allocation_remaining_A": 0.2571627075740316,
+        "solver_residual_V": 2.6645352591003757e-15,
+        "iterations": 9
+      }
+    }
+  },
+  "maximum_0p70A_pickup_to_U5_drop_mV": 30.910288075913805,
+  "minimum_U5_VIN_for_modeled_AUX_load_V": 2.637557015984812,
+  "minimum_falling_dropout_margin_mV": 20.3971487311998,
+  "inrush_comparison": {
+    "fitted_bank_nominal_uF": {
+      "C7": 22.0,
+      "C11": 22.0,
+      "C16": 22.0,
+      "C20": 10.0,
+      "C148": 0.1,
+      "C149": 0.22,
+      "C150": 0.1,
+      "C151": 0.1
+    },
+    "comparison_capacitance_uF": [
+      76.51999999999998,
+      91.82399999999997
+    ],
+    "full_steady_load_A": 0.443402465852578,
+    "scope": "The bank starts charging before the bucks enable. Effective capacitance, overlap with other loads, and host impedance are unmeasured. TI \u00a77.3.5.1 slew approximation. Measure the power-on delay, low-voltage foldback, and startup with the actual host.",
+    "current_limit_nominal_A": 0.8505102040816327,
+    "current_limit_at_fitted_R13_requires_measurement": true,
+    "TI_typical_Slew_V_per_ms": 2.9411764705882355,
+    "nominal_capacitor_charge_A": 0.22505882352941173,
+    "cap_only_A_with_Cout_plus_20pct_CdVdt_minus_5pct": 0.2842848297213622
+  },
+  "scope": "VIN sheet extraction when supplied, otherwise trace centerlines. Slot and mux use trace centerlines. Both models idealize pad and annulus contacts and use bounded static constant-power loads and allocated return and ripple drops. These are calculated host scenarios."
+}

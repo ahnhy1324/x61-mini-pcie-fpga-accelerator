@@ -1,0 +1,81 @@
+{
+  "contacts": [
+    {
+      "path": "Mini",
+      "signal": "M_CLK_N",
+      "center_mm": [
+        68.5375,
+        143.4
+      ],
+      "layer": "F.Cu",
+      "window_mm": [
+        0.2,
+        0.8
+      ],
+      "inline_trace_width_mm": 0.125,
+      "worst_exposed_target_area_mm2": 0.09,
+      "min_shifted_mask_to_other_copper_mm": 0.1125
+    },
+    {
+      "path": "Mini",
+      "signal": "M_CLK_P",
+      "center_mm": [
+        68.8625,
+        143.4
+      ],
+      "layer": "F.Cu",
+      "window_mm": [
+        0.2,
+        0.8
+      ],
+      "inline_trace_width_mm": 0.125,
+      "worst_exposed_target_area_mm2": 0.09,
+      "min_shifted_mask_to_other_copper_mm": 0.1125
+    },
+    {
+      "path": "CEM",
+      "signal": "C_CLK_N",
+      "center_mm": [
+        173.1,
+        143.8375
+      ],
+      "layer": "B.Cu",
+      "window_mm": [
+        0.8,
+        0.2
+      ],
+      "inline_trace_width_mm": 0.125,
+      "worst_exposed_target_area_mm2": 0.09,
+      "min_shifted_mask_to_other_copper_mm": 0.1125
+    },
+    {
+      "path": "CEM",
+      "signal": "C_CLK_P",
+      "center_mm": [
+        173.1,
+        144.1625
+      ],
+      "layer": "B.Cu",
+      "window_mm": [
+        0.8,
+        0.2
+      ],
+      "inline_trace_width_mm": 0.125,
+      "worst_exposed_target_area_mm2": 0.09,
+      "min_shifted_mask_to_other_copper_mm": 0.1125
+    }
+  ],
+  "mask_registration_sensitivity_mm_per_axis": 0.05,
+  "mask_web_within_each_pair_mm": 0.125,
+  "artwork_changes": {
+    "B_Mask": 2,
+    "B_Silkscreen": 43,
+    "F_Mask": 2,
+    "F_Silkscreen": 24
+  },
+  "layers_with_identical_geometry": 7,
+  "drills_matching_geometry_and_plating_file": {
+    "NPTH": 10,
+    "PTH": 310
+  }
+}

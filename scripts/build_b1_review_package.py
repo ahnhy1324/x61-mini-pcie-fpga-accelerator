@@ -152,11 +152,20 @@ def build(cli, output, kicad_python=None):
             REVIEW / 'assets/artwork/bench-launch-comparison.png').read_bytes()
     attachments.update({
         'Checks/b1-reset-cam.json': (ROOT / 'docs/data/b1-reset-cam.json').read_bytes(),
+        'Checks/b1-refclk-probe.json': (ROOT / 'docs/data/b1-refclk-probe.json').read_bytes(),
         'Checks/routing-report.json': (PROJECT / 'routing-report.json').read_bytes(),
         'Checks/fabrication.json': (json.dumps(fab, indent=2) + '\n').encode('utf-8'),
         'Checks/schematics.pdf': schematic_pdf,
+        'Artwork/b1-refclk-probe-locations.png': (
+            REVIEW / 'assets/artwork/bench/b1-refclk-probe-locations.png').read_bytes(),
         'Fabrication-notes.md': (ROOT / 'docs/manufacturing/b1-review-package.md').read_bytes(),
     })
+    for source in sorted(PROJECT.rglob('*')):
+        if source.suffix in {'.kicad_pcb', '.kicad_sch', '.kicad_pro', '.kicad_dru', '.kicad_sym', '.kicad_mod'} or (
+                source.name in {'fp-lib-table', 'sym-lib-table'}):
+            attachments['Hardware/Bench/' + source.relative_to(PROJECT).as_posix()] = source.read_bytes()
+    for name in ('PCIE-164-02-F-D-TH.stp', 'c-2041262-1-d-3d.stp'):
+        attachments['review/3d/vendor/' + name] = (REVIEW / '3d/vendor' / name).read_bytes()
     for name in ('README.md', '4layer.json', 'data100_125_200.json', 'data90_143_150.json'):
         attachments['Stackup/' + name] = (PROJECT / 'jlc-primary-sources' / name).read_bytes()
     assert digest(BOARD.read_bytes()) == source_sha

@@ -64,6 +64,8 @@ JC1용 수동 계측 카드 P1은 ERC, DRC, 회로도 대조, 미연결 각 0건
 
 B1.2의 5장 ERC, DRC, 미연결과 회로도–PCB 대조는 각각 0건이다. 부품 67개와 패드 369개, Kelvin 접속 10개, 두 WAKE# 경로와 두 PERST# 게이트를 대조했다. Gerber 11개, PTH 310개·NPTH 10개 및 리셋용 신규 랜드 24개의 상면 동박·마스크·페이스트를 독립 파서로 대조했다. B1.1 대비 고속 구리 요소 192개와 기판 외곽이 일치한다. 두 소켓은 각각 전기 x1이며 Pi 5와 FFC 한 개로 선택한다. 먼저 검증된 Endpoint로 두 경로를 따로 시험한다. [B1.2 거버·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip) · [실물 기동 순서](a3-b1-bring-up.md) · [고속 배선과 새 랜드 CAM 대조](data/b1-reset-cam.json)
 
+REFCLK 계측을 위해 기존 트랙에 솔더마스크 개구 네 곳과 실크 두 곳을 추가했다. 다시 내보낸 11개 거버 중 동박 4층, 페이스트 양면 및 외곽의 형상은 이전판과 일치한다. PTH 310개, NPTH 10개와 기존 43개 실장 위치도 일치한다. KiCad ERC·DRC·미연결·회로도 대조는 각각 0건이다. [상·하면 계측 위치](interface-bench.md#refclk-계측) · [마스크 정합 민감도와 CAM 대조](data/b1-refclk-probe.json)
+
 ## 메인 브랜치 TPS2553 A3와 B1 검사 이력
 
 이 절의 A3 수치는 TPS2553가 실장된 메인 브랜치 판본에 해당합니다. 이 브랜치의 TPS259470A 저상형 및 TMP303C 시험판 검증은 각 검토 ZIP과 문서에 있습니다. [저상형 A3와 TMP303C 결과](a3-u2-low-profile.md)

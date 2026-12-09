@@ -35,7 +35,7 @@ flowchart LR
 
 ## 현재 CAD
 
-캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 부품 59개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다. B0.1에서는 DET_WAKE 검출 분압기를 수정하고 미사용 커넥터 핀을 별도 시트로 분리했다. 주요 연결은 연속된 wire로 다시 그렸다. [회로도 재검토](schematic-review.md)를 참조한다.
+캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 풋프린트 67개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓, 독립 FFC 두 개, 외부 전원 입력, 션트 5개, TP 18개, 3.3 V 표시 LED 두 개, Full-Mini 및 베이스 고정홀이 있다. Mini와 CEM의 REFCLK는 각각 기존 차동 트랙 위의 솔더마스크 개구 두 개에서 관측한다. [회로도 재검토](schematic-review.md) · [REFCLK 좌표와 프로브 방향](#refclk-계측)
 
 PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을 추가했다. 상세 배선 규칙, 전압 강하와 최종 검사 수치는 [배선 검토](bench-routing.md)를 기준으로 한다. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer를 이 PCB에 구현한 것으로 해석하지 않는다.
 
@@ -64,6 +64,17 @@ PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을
 U3/U4는 TI SN74LVC1G57DBVR이다. IN0을 GND에 두면 IN1과 IN2의 AND가 된다. 소켓 주 3.3 V가 유효할 때 호스트 RST_B와 PWR_EN 모두 HIGH이면 PERST#를 해제한다. RST_B 입력에는 10 kΩ, PWR_EN에는 기존 100 kΩ 풀다운을 둔다. 출력도 10 kΩ으로 당겨 카드 전원이 0 V일 때 LOW를 배정한다. 카드 쪽 누설이 0인 조건에서 게이트의 최대 10 µA Ioff로 인한 출력은 101 mV 이하다. 별도 AUX로 살아 있는 CEM 카드의 입력 바이어스가 있으면 완성 보드에서 추가로 측정한다. [TI 핀 배치·Ioff·AND 구성](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf) · [Pi 5 RST_B와 PWR_EN](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
 DUT의 주전원과 추가 레일이 정상인 상태에서 Pi를 켜는 운용이다. Pi의 PWR_EN은 해당 슬롯 PERST#에만 관여하며 외부 전원 조절은 수동이다. 게이트의 명목 지연은 ns 범위이므로 CEM 전원 안정→PERST# 해제 100 ms와 REFCLK 안정→해제 100 µs를 생성하지 않는다. 이 두 구간은 TP5와 기준 클럭에서 실측한다. 3.3 V 램프 또는 브라운아웃 중 임계값도 실물에서 확인한다. [CEM §2.6.2](https://forums.developer.nvidia.com/uploads/short-url/4ERQj5sznwwmtCOkHFKBSFeAuko.pdf#page=40) · [전원과 링크 시험](a3-b1-bring-up.md)
+
+### REFCLK 계측
+
+| 경로 | 외층·실크 | REFCLK− (KiCad X, Y mm) | REFCLK+ (KiCad X, Y mm) | 리셋 측정점 |
+| --- | --- | --- | --- | --- |
+| Mini | 상면 `M CLK`, − 왼쪽 / + 오른쪽 | 68.5375, 143.4000 | 68.8625, 143.4000 | Pi 입력 R18.1, 소켓 출력 TP2 |
+| CEM | 하면 `CEM CLK`, − 위 / + 아래 | 173.1000, 143.8375 | 173.1000, 144.1625 | Pi 입력 R20.1, 소켓 출력 TP5 |
+
+접점 중심 피치는 **0.325 mm**다. 0.125 mm 트랙 위에 각 **0.20 × 0.80 mm** 마스크 개구를 두었다. 같은 쌍 두 개구 사이의 명목 마스크 폭은 0.125 mm다. X/Y 정합 오차를 각각 ±0.05 mm로 가정하면 최소 0.090 mm²의 목표 동박이 노출되고, 가장 가까운 다른 넷 동박까지 0.1125 mm가 남는다. 실제 마스크 위치와 개구 치수는 제조사 CAM과 초도품에서 확인한다. 배선, 비아, 기준면, 스텐실 개구와 드릴은 이전판과 같은 형상이다. [상·하면 실물 방향 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png) · [Gerber·Excellon 대조 결과](data/b1-refclk-probe.json) · [JLCPCB 마스크 공정](https://jlcpcb.com/capabilities/pcb-capabilities/)
+
+0.325 mm 간격까지 접근하는 저용량 능동 차동 프로브를 사용한다. 예를 들어 Tektronix P77BRWSR의 조절 피치는 0.2 mm부터다. 전원과 FFC를 분리한 상태에서 팁을 위치시키고, CEM은 하면을 향해 접근할 수 있도록 캐리어를 절연 지그에 지지한다. 먼저 알려진 정상 DUT로 Pi RST_B, PWR_EN, 소켓 PERST#와 REFCLK를 기록한다. 같은 설정에서 프로브를 뗀 뒤 열거 및 링크 속도·폭을 비교해 계측 부하의 영향을 확인한다. 이 지점은 B1 보드상의 클럭과 리셋 시점을 확인하는 위치다. 수신기 입력 파형이나 PCIe 적합성 시험은 그 위치에 맞는 별도 계측이 필요하다. [Tektronix 차동 팁 사양](https://www.tek.com/en/datasheet/trimode-probe-family)
 
 ## FFC 계약과 기구
 
@@ -105,7 +116,7 @@ TP 앞뒤 전압차를 DMM 차동 측정해 `I=(V_in−V_out)/0.01Ω`로 구한�
 
 JC1의 전원·Presence·PERST#·WAKE#는 수동 x1 계측 카드 P1으로 확인한다. 부하를 P1에 연결하면 소켓 접점을 포함한 전압 강하를 직접 읽을 수 있다. 레일별 제한과 시험 단자, 접점 가공 조건을 한 문서에 정리했다. [P1 계측 카드 설계와 브링업](manufacturing/b1-cem-power-probe.md)
 
-A3 장착 모델의 접점 저항 비대칭 조건에서 한 핀에 0.635 A까지 집중됐다. JM1의 접점당 한계는 0.50 A이므로, Mini 초기 시험은 R7의 총전류를 0.50 A 이하로 제한한다. 1.0 A PCB 동박 검토값으로 소켓의 실물 전류 분배를 판정할 수 없다. [A3 장착 계산과 측정점](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TE 접점 사양](https://www.te.com/en/product-2041262-1.html)
+A3 장착 모델의 접점 저항 비대칭 조건에서 한 핀에 0.634 A까지 집중됐다. JM1의 접점당 한계는 0.50 A이므로, Mini 초기 시험은 R7의 총전류를 0.50 A 이하로 제한한다. 1.0 A PCB 동박 검토값으로 소켓의 실물 전류 분배를 판정할 수 없다. [A3 장착 계산과 측정점](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TE 접점 사양](https://www.te.com/en/product-2041262-1.html)
 
 B1은 수동 cold-boot 벤치다. Pi의 PWR_EN은 TP에서 관찰하고 PERST# 게이트에 사용한다. DUT는 외부 DC에서 수동으로 공급한다. 필요한 모든 DUT rail을 준비한 뒤 호스트를 켜며, 전원/카드/FFC를 바꾸기 전 호스트까지 완전히 끈다. 이 제한은 Pi HAT+ 자동 전원 관리 구현과 다르다. 자동 시험·suspend·hot-plug를 위해서는 rail enable, reverse blocking, discharge 및 전원 감시를 추가해야 한다.
 

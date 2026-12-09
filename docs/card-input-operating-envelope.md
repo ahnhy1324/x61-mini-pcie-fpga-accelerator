@@ -1,6 +1,17 @@
 # 입력 전원과 계산상 운전 범위
 
-## 배선 완료판의 입력 여유
+## 저상형 A3의 입력 여유
+
+현행 U2는 TPS259470ARPWR이며 R13은 3.92 kΩ이다. 85°C 동박, U2 45 mΩ, U33 50 mΩ, 각 전원 접점 50 mΩ, 귀환·리플 여유 40 mV와 효율 하한 75%를 사용했다. `VIN_PROTECTED`의 네 포트를 현행 8층 기판에서 다시 계산했다. 두 메시 해상도의 전달 저항 차이는 최대 0.232 mΩ다. 0.70 A 집중 부하에서 NT8–U5 강하와 AUX 차단 여유는 각각 30.91 mV, 20.40 mV다. [현행 면저항 추출](data/a3-low-profile-vin-sheet.json) · [전압 및 부하 모델](data/a3-low-profile-input.json) · [TI TPS25947](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
+
+| 3.003 V 입력 가정 | 슬롯 구리와 접점 | 카드 입력 전류 | NT8.1 예상 전압 | 부하 복귀 여유 |
+| --- | ---: | ---: | ---: | ---: |
+| X61 CN10의 2·24·52 전원 접점 | 32.72 mΩ | 0.443 A | 2.883 V | +44.38 mV |
+| 5개 전원 접점 | 24.72 mΩ | 0.443 A | 2.887 V | +48.02 mV |
+
+이 표는 슬롯을 직접 공급하는 모델이다. B1 단자부터 A3까지의 결합 손실은 아래 별도 표에 포함했다. 76.52 µF 명목 보호 입력 용량과 명목 슬루율 2.94 V/ms의 커패시터 충전 전류 추정은 225 mA다. 커패시터 +20%, 슬루 제어 커패시터 −5% 비교에서는 284 mA다. 이 값은 부하 과도 또는 합산 피크의 상한으로 쓰지 않는다. 전류 제한의 실물 문턱과 시동 파형을 JP1·TP7·R7에서 확인한다. [저상형 U2 입력 검토](a3-u2-low-profile.md#입력-복귀와-pcie)
+
+## TPS2553 사용 이력의 입력 여유
 
 현행 R114는 **58.3 kΩ, KOA Speer RN73R1ETTP5832B25**다. R115 10 kΩ과 U20.9의 0.400 V 기준에서 NT8의 명목 차단점은 **2.732 V**, 공차를 포함한 하강 범위는 **2.694–2.770 V**, 상승 상한은 **2.839 V**다. 감지점은 TP7에 연결된 `NT8.1`이다. R114의 초기 0.1%, 65 K에 대한 25 ppm/K, 납땜열 시험값 ±(0.05% + 0.05 Ω)를 적용했다. KOA는 납땜열 편차가 저항값에 따라 달라질 수 있다고 명시한다. 납땜열 항을 두 배로 잡으면 계산 여유는 하강 약 **+19.42 mV**, X61 부하 재기동 약 **+4.31 mV**다. [KOA RN73R 규격](https://www.koaspeer.com/pdfs/RN73R.pdf#page=2) · [TI TPS386000 문턱과 히스테리시스](https://www.ti.com/lit/ds/symlink/tps386000.pdf) · [회로도와 PCB의 계산 증빙](data/a3-buck-input-review.json)
 
@@ -21,21 +32,21 @@ B1에서 `JP1.2–JP1.1`의 PCB 납땜 랜드를 공급 기준으로 삼았다. 
 
 | B1 조건 | JP1 | A3 C134 입력 | A3 전류 | NT8 복귀 여유 |
 | --- | ---: | ---: | ---: | ---: |
-| 3.35 V ±1% 하한, 전원 접점 5개, 55 mΩ | 3.3165 V | 3.229 V | 0.408 A | +295 mV |
-| 같은 설정, 접점 5개를 75 mΩ로 가정 | 3.3165 V | 3.219 V | 0.409 A | +285 mV |
-| 같은 설정, 전원 접점 하나 개방, 복귀 여유 최저 | 3.3165 V | 3.227 V | 0.407 A | +325 mV |
-| JP1을 3.003 V로 낮춘 계산 조건 | 3.003 V | 2.910 V | 0.456 A | −35.063 mV |
+| 3.35 V ±1% 하한, 전원 접점 5개, 55 mΩ | 3.3165 V | 3.230 V | 0.403 A | +331 mV |
+| 같은 설정, 접점 5개를 75 mΩ로 가정 | 3.3165 V | 3.220 V | 0.404 A | +321 mV |
+| 같은 설정, 전원 접점 하나 개방, 복귀 여유 최저 | 3.3165 V | 3.227 V | 0.403 A | +328 mV |
+| JP1을 3.003 V로 낮춘 계산 조건 | 3.003 V | 2.911 V | 0.450 A | +4.98 mV |
 
 C134 양단은 카드 측 슬롯 입력이고, A3 TP7은 보호 스위치 이후의 입력이다. B1 TP9는 R7 출력이며 그 뒤에 소켓까지의 동박과 접점이 있다. JP1의 nominal 설정은 **3.35 V**, 허용 범위는 **3.3165–3.3835 V**로 잡아 납땜 랜드에서 무부하와 부하 중 확인한다. **3.003 V는 카드 쪽 저전압 시험의 기준점**이다. B1에서 저전압을 재현할 때는 JP1을 낮추면서 C134 양단의 실제 전압을 기록한다. [Mini Card Rev. 1.2 §3.4.3](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=55)
 
-접점별 전류를 따로 계산했다. 전원 접점 하나가 개방되고 나머지 접점들의 저항이 0–75 mΩ로 크게 다른 계산에서, A3의 0.70 A 입력 할당 중 최대 **0.635 A**가 한 접점에 집중됐다. 이는 JM1의 접점당 **0.50 A**보다 높다. B1 Mini의 초기 시험 한계는 R7을 흐르는 전류 **0.50 A 이하**로 잡는다. 션트는 표준값 10 mΩ이며 60°C, 초기 공차 및 납땜열 시험 편차를 적용한 비교 상한은 **10.676 mΩ**다. 정상 모형의 R7 양단은 약 **4.36 mV**이며 실제 전류 환산에는 조립 후 션트 측정값 또는 별도 전류 프로브를 사용한다. 초기 제한에서 기동이 실패하면 JP1·R7·TP7의 파형을 기록한다. [TE JM1 접점 전류](https://www.te.com/en/product-2041262-1.html) · [Vishay R7 공차와 납땜열 시험](https://www.vishay.com/docs/30122/wslp.pdf) · [초기 시험 절차](a3-b1-bring-up.md)
+접점별 전류를 따로 계산했다. 전원 접점 하나가 개방되고 나머지 접점들의 저항이 0–75 mΩ로 크게 다른 계산에서, A3의 0.70 A 입력 할당 중 최대 **0.634 A**가 한 접점에 집중됐다. 이는 JM1의 접점당 **0.50 A**보다 높다. B1 Mini의 초기 시험 한계는 R7을 흐르는 전류 **0.50 A 이하**로 잡는다. 션트는 표준값 10 mΩ이며 60°C, 초기 공차 및 납땜열 시험 편차를 적용한 비교 상한은 **10.676 mΩ**다. 정상 모델의 R7 양단은 약 **4.32 mV**이며 실제 전류 환산에는 조립 후 션트 측정값 또는 별도 전류 프로브를 사용한다. 초기 제한에서 기동이 실패하면 JP1·R7·TP7의 파형을 기록한다. [TE JM1 접점 전류](https://www.te.com/en/product-2041262-1.html) · [Vishay R7 공차와 납땜열 시험](https://www.vishay.com/docs/30122/wslp.pdf) · [초기 시험 절차](a3-b1-bring-up.md)
 
 ```powershell
 $kicad = 'C:/Program Files/KiCad/9.0/bin'
 New-Item -Force -ItemType Directory build | Out-Null
 & "$kicad/kicad-cli.exe" sch export netlist --format kicadxml -o build/a3-routed.xml hardware/x61_accel_a3/x61_accel.kicad_sch
-& "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --sheet-receipt docs/data/a3-vin-sheet.json --output build/a3-routed-input.json
-& "$kicad/python.exe" scripts/check_b1_a3_supply.py --a3-netlist build/a3-routed.xml --a3-sheet-receipt docs/data/a3-vin-sheet.json --output build/b1-a3-supply.json
+& "$kicad/python.exe" scripts/check_routed_card_input.py --netlist build/a3-routed.xml --sheet-receipt docs/data/a3-low-profile-vin-sheet.json --output build/a3-low-profile-input.json
+& "$kicad/python.exe" scripts/check_b1_a3_supply.py --a3-netlist build/a3-routed.xml --a3-sheet-receipt docs/data/a3-low-profile-vin-sheet.json --output build/b1-a3-supply.json
 ```
 
 ## 기존 입력 모델과 조건

@@ -64937,9 +64937,9 @@
     "bench": {
       "status": "REVIEW_ONLY / NOT_FOR_FABRICATION",
       "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "source_sha256": "5838bee0e8f0e2a95de1ceded55d2060245eacf18ecf48631aaff9c0a4d11202",
+      "source_sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
       "source_unchanged_during_export": true,
-      "snapshot_sha256": "5838bee0e8f0e2a95de1ceded55d2060245eacf18ecf48631aaff9c0a4d11202",
+      "snapshot_sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
       "stats": {
         "footprints": 67,
         "pads_all": 379,
@@ -75291,6 +75291,12 @@
             "stroke_mm": 0.15
           },
           {
+            "text": "M CLK",
+            "layer": "F.Silkscreen",
+            "height_mm": 0.95,
+            "stroke_mm": 0.14
+          },
+          {
             "text": "GND 3V3 1V5",
             "layer": "F.Silkscreen",
             "height_mm": 1.0,
@@ -75379,6 +75385,12 @@
             "layer": "B.Silkscreen",
             "height_mm": 1.0,
             "stroke_mm": 0.15
+          },
+          {
+            "text": "CEM CLK",
+            "layer": "B.Silkscreen",
+            "height_mm": 0.95,
+            "stroke_mm": 0.14
           },
           {
             "text": "TP3 M_WAKE_N",
@@ -76003,7 +76015,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76029,7 +76041,7 @@
           },
           {
             "file": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
-            "objects": 185,
+            "objects": 187,
             "bounds_mm": [
               [
                 62.4,
@@ -76047,7 +76059,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76081,7 +76093,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76106,14 +76118,14 @@
           },
           {
             "file": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
-            "objects": 1222,
+            "objects": 1265,
             "bounds_mm": [
               [
                 79.258332,
-                -126.625057
+                -146.602208
               ],
               [
-                165.646428,
+                176.133095,
                 -89.379819
               ]
             ],
@@ -76124,7 +76136,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76167,7 +76179,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76207,7 +76219,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76233,7 +76245,7 @@
           },
           {
             "file": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
-            "objects": 379,
+            "objects": 381,
             "bounds_mm": [
               [
                 62.4,
@@ -76251,7 +76263,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76294,7 +76306,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76319,7 +76331,7 @@
           },
           {
             "file": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
-            "objects": 3676,
+            "objects": 3700,
             "bounds_mm": [
               [
                 63.340476,
@@ -76337,7 +76349,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76380,7 +76392,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -76424,7 +76436,7 @@
                 "9.0.7"
               ],
               ".CreationDate": [
-                "2026-12-09T23:13:43+09:00"
+                "2026-12-10T02:03:25+09:00"
               ],
               ".ProjectId": [
                 "REVIEW_ONLY_pcie_interface_bench",
@@ -96615,17 +96627,17 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Cu.svg",
           "bytes": 121557,
-          "sha256": "9ca5995fa4d104d9942ee407fd500f5e057f4c36f42aaf78a2009aa7925f7eb9"
+          "sha256": "bd2eed3bb64fd0e5fbe07b184faf299235f1062b3c1b4e8427a66fb3425839bd"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.png",
-          "bytes": 29552,
-          "sha256": "49fb70e91463dac7ef51d1afa0aab2a1b3be70422ff535263aeeb64d1869d177"
+          "bytes": 29615,
+          "sha256": "2129d0226bcb7a6ea805bbab67048e1f2cf6a639acc061f655c573473e6e735c"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Mask.svg",
-          "bytes": 44931,
-          "sha256": "f982eae4fc29a3aef3b1999eb09e6557d0ef213cebe6a4d8c0cd538318815ccd"
+          "bytes": 45263,
+          "sha256": "b8ae317bb18bd0faebe86c9a6ea273dec7e715ec64d486b9a1c122546e014e7b"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.png",
@@ -96635,17 +96647,17 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Paste.svg",
           "bytes": 22432,
-          "sha256": "eb919647e7aea121f9e368709aed18ef527cdb88e11b31a39748c06bc03e0070"
+          "sha256": "4fd62cf13f9db0aca3b1449a9af973e239c21e89746de0c934f84c4b6ee6e969"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.png",
-          "bytes": 47516,
-          "sha256": "6de2b834f476e8099c57088a40a824476f152ed9a5b08e208c0ab8617d5a5e2d"
+          "bytes": 48557,
+          "sha256": "56a491113f807dfd2426eb335465027d6c40782c041d458f4b64d35138b2fd50"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.svg",
-          "bytes": 90510,
-          "sha256": "ba35139a4837505e552a9e6af3cac1ab236db94aa464a36516b1755068f8f875"
+          "bytes": 93329,
+          "sha256": "4b2d89297804ffb14c637d43799644777256fe8a3cda52da1338e23754b2c7f5"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.png",
@@ -96655,7 +96667,7 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.svg",
           "bytes": 22772,
-          "sha256": "12dd4a8604829c8ca7ef436155c75057784c6de6467f626e62fe88dee9bb5ff9"
+          "sha256": "a5eb7c8e65d689fa2dfdee7314039a4c63a07e4cac8c840db7a79f68c782312a"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.png",
@@ -96665,17 +96677,17 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Cu.svg",
           "bytes": 286291,
-          "sha256": "38aa202ee3da772e77b72855087ea7650886d2ca63c081333c40841919491da2"
+          "sha256": "cfe54ed0536df73b34651d52fe46dcb9b18264f11d5cadd6f32171cb01db9501"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.png",
-          "bytes": 38666,
-          "sha256": "de2d0768dbacbb3b795b712bae3feb6aebee931c8dd011acd65318b4eed76e4c"
+          "bytes": 38728,
+          "sha256": "74ff79be93d2951996b316f204c656f1c6d471c6f37b8ae2eb20a88e332c4bbf"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Mask.svg",
-          "bytes": 100511,
-          "sha256": "ef1f2777bf8b7d6de71a5267a1abef70a796d873fc24f66393338ca090af1e5d"
+          "bytes": 100827,
+          "sha256": "613025366f25247a1e39548ecf70a4747840d0ad46f1c65d77c350edc48b09c2"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.png",
@@ -96685,17 +96697,17 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Paste.svg",
           "bytes": 75900,
-          "sha256": "a16f1719bbe36d14bc3c4e70df4cace45ea2d00e4161dc9fdea132a3121e683c"
+          "sha256": "457a2289a4037eb5a5c015ee7cd96b3092b8fe757cd0c37cbd005d583c312c1f"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.png",
-          "bytes": 87413,
-          "sha256": "c13f8cee5713ff3f941fc4e1e70f433fd45b3db442c95a3e9f645b76a25f682c"
+          "bytes": 88080,
+          "sha256": "c7a2c698b7444800dc05c17d941dbed57eda580c6bf26d3dbc12527eafd88724"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.svg",
-          "bytes": 235527,
-          "sha256": "3d12b1d2330b10c3136b11719b46cef8c48c8db6e84b387b806ffcfd7475aa14"
+          "bytes": 237244,
+          "sha256": "a26f9d478fdd9d9514380b63a4dedb0dc908a4be737289c34839377fdbb691b2"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.png",
@@ -96705,7 +96717,7 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In1_Cu.svg",
           "bytes": 291141,
-          "sha256": "8d43408ceff1faa363fac9ac43119f716ee285c44927a32e2176cc6f2ee24557"
+          "sha256": "a4028c2221ed6bb5ccaa8195f49fb8f0f0f26889e67755e1a3051f7b629abcb0"
         },
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.png",
@@ -96715,42 +96727,42 @@
         {
           "path": "review/assets/artwork/bench/cad-layers/REVIEW_ONLY_pcie_interface_bench-In2_Cu.svg",
           "bytes": 291141,
-          "sha256": "b84b836ece3d5dd55204ffe3d5b8668ae97718084992e90a07edc4f36620204f"
+          "sha256": "20aecc7ae2a6e6f3e4d13366d4e0be4d169a27f71d56be97e4b83f39195689b4"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_back-CAD.png",
-          "bytes": 115031,
-          "sha256": "6fd975e40c2d3e8678de7fe3996a2c3df20498b046fae48c00d242d3e83d7bda"
+          "bytes": 116164,
+          "sha256": "6c3b4677e29964af15aa3407637a1ca00efc3492ecc31f02ca8fc88cddf42594"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_back-CAD.svg",
-          "bytes": 211875,
-          "sha256": "be51e870ead9f517c1104f82d296bc50841a9f7af063e85a9eda54e04431a6d0"
+          "bytes": 214881,
+          "sha256": "5ad992e2112e4440c8e52153c35d34efbf926b556881256bd4148bee99e5c7ee"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png",
-          "bytes": 211986,
-          "sha256": "f57355ac18084377a27709efd0666e8d170ebc755c051fcc7d2628e4b81a56ae"
+          "bytes": 213871,
+          "sha256": "fe19da5b579a42aaf220957af9510906393c4126a331c73b5a07b8add1baa4af"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.png",
-          "bytes": 114629,
-          "sha256": "1c8efc330cbe906c5fd4b12747dc4642c742da606d268467497813c2564fb20f"
+          "bytes": 115977,
+          "sha256": "c54bad8b08f78cf237fdc996d57e02f60372f3c7766f3aa802086c1d28daf8c9"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_bottom-GERBER.svg",
-          "bytes": 202214,
-          "sha256": "b3aa2d7eab7f3cfeaebd01767f676d4f63c836d8bb7f68a59f26bd2462dd205a"
+          "bytes": 204264,
+          "sha256": "e3e08b36661dc4b57eee0a5dd3f5bb60fa3c0653a81c9840efb0bbeba900c531"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_front-CAD.png",
-          "bytes": 198595,
-          "sha256": "3696a443745f73abb0b2eedd2ee91b601c8b98ac86e70ed725e6c44da7ba3081"
+          "bytes": 199267,
+          "sha256": "f67fea2b7915fa644ed8acd0f1e83bea123689a3a495420cc2a151f95e87936d"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_front-CAD.svg",
-          "bytes": 577783,
-          "sha256": "3194fe5834fd80370c4617c711e93c55dd7bb936033b227e0a842ecca62c1a2e"
+          "bytes": 579816,
+          "sha256": "f48e10ecae5be2f561e2b21c80d6ce703c728a0fe6359aced6f87137ce3c972f"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu-GERBER.png",
@@ -96764,13 +96776,13 @@
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.png",
-          "bytes": 29377,
-          "sha256": "49601c82de3b4c96820d45878e4f870ce0f9e7d04c03858e315e09e18404e3c2"
+          "bytes": 29465,
+          "sha256": "9730ed743b0faacb81edc62d05562533da7547db3428d2047044ee34ac13d7d4"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask-GERBER.svg",
-          "bytes": 13262,
-          "sha256": "3d00e14e63bb9b3fb0bcdeab249c669e316216ac83e34244f84b616f18b0440a"
+          "bytes": 13496,
+          "sha256": "5419f9fbb57581d5452c7fb4a42bbd7fda236157bd8d15c0dda3fad296ee363a"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste-GERBER.png",
@@ -96784,13 +96796,13 @@
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.png",
-          "bytes": 40244,
-          "sha256": "eb966543daf3222d0b4f27fc7f5cf0f142d5aa048451385f5cdbed92091d5a80"
+          "bytes": 41186,
+          "sha256": "50849870b55a51d6163bb8f92714d1f9f15f64e10c385c9282a2c4899091dcba"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen-GERBER.svg",
-          "bytes": 55981,
-          "sha256": "aa1a5474cb20bd77c43b8dbc9a0640574abe7bf18fd2c66fb8eea8887d898d6a"
+          "bytes": 57981,
+          "sha256": "67763d89f798164ea153e82b08e7b9b279b0409d30f35616db48691e7668764c"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts-GERBER.png",
@@ -96814,13 +96826,13 @@
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.png",
-          "bytes": 43786,
-          "sha256": "2137b955b1b0ee40062b94a1bbb8f7216feec4a982f9771c9694aca9c4e131fc"
+          "bytes": 43849,
+          "sha256": "03d857d6c71bf534f315752406a4580395f77d969c3b44d07c5bf95b738f3e1d"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask-GERBER.svg",
-          "bytes": 90934,
-          "sha256": "5d9a867c83d702e35b2d06b038565cc8a843f7a3b39ee6737fc1ac95ab46e221"
+          "bytes": 91168,
+          "sha256": "efccedec0a42fce1751d43e9f597ed4501678e5f6a2da0f010bdd865f7d2af2f"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste-GERBER.png",
@@ -96834,13 +96846,13 @@
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.png",
-          "bytes": 70883,
-          "sha256": "adb76ea64c924524c16f7c61cc25460c05665113a7f89fb27a7b10a0039704da"
+          "bytes": 71570,
+          "sha256": "ae46662c0bc113fb466bff4cb27e998f500b66f058eedb0477a4ceb0d9056e25"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen-GERBER.svg",
-          "bytes": 170691,
-          "sha256": "38450ddbfb54fbb6130296ba42f56d111924479dbc8020d10fd9542e6711595f"
+          "bytes": 171934,
+          "sha256": "701b7b9c0c7f0668c6749771d368333fe0a2a6d54c5327270b5ca428ec96eefd"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu-GERBER.png",
@@ -96864,23 +96876,23 @@
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_top-comparison.png",
-          "bytes": 344470,
-          "sha256": "e8b578fba4eb39ebd6341542569e8c2b6ded31bb41433cd03a32e45ad84a058a"
+          "bytes": 345801,
+          "sha256": "8f9b8984443cb0e142c964e09e90f3ed7a2a0179a500ce5992ed94cdbf414ba7"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_top-GERBER.png",
-          "bytes": 197453,
-          "sha256": "3f68f913125fc285067d22e46e97c36e55a9bc216150d4973f35f271860e16cd"
+          "bytes": 198313,
+          "sha256": "945d83b319f450708fc4244bd03aa803693f2c44a16147eb6869c6b34bf474ee"
         },
         {
           "path": "review/assets/artwork/bench/REVIEW_ONLY_top-GERBER.svg",
-          "bytes": 622722,
-          "sha256": "82a309e60082d713e496e0db7891e31f549faf359811bab2affc35a58f50c218"
+          "bytes": 624096,
+          "sha256": "826d5b4cbb5b2e37276da2dfe6d7c976cefc170e96a71c121a0be4efa8c7a895"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_drc.json",
           "bytes": 296,
-          "sha256": "dfc6ea26286103806551cda7bf62ae5456ca4fa1491092188b6577839b185abc"
+          "sha256": "5a2d1be55ab2b7c5ee11e17014fd671a3be3242419d67223fe933bd03705476b"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_export-log.json",
@@ -96890,93 +96902,93 @@
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_NOT_FOR_FABRICATION.txt",
           "bytes": 240,
-          "sha256": "596cc4b0fa21ebb241769fc2b778a856a692b6199b93273f236aa3a20ad58edc"
+          "sha256": "98937680be2bee01c725c733ea3b0a5e020287de1213197ed64d7a08666e9b2f"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Cu.gbr",
           "bytes": 58116,
-          "sha256": "36003e40d33c10e500f59018352bab5413c0113d99b584bca10c5027be4b47a8"
+          "sha256": "5c71cb0439bec3cc9c8f290676438f3ab3520bd2258748983f1e52af08369f39"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Mask.gbr",
-          "bytes": 6737,
-          "sha256": "04accd440b137bc896cf92bf13380f947d5ff102e793eb5ef9e383184723935d"
+          "bytes": 7043,
+          "sha256": "c3b11bb9706b074402b6b8e11a5af23d90f682a6fb47da39b361a93ab6c8bed3"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Paste.gbr",
           "bytes": 551,
-          "sha256": "32869db888a45ad96b24c48f7f248a404889b3618a3f93046bf064e49389b3bd"
+          "sha256": "6f6bf9f9a8b60e7aff68289f3fe7fe1f418030284b4d7ce33f7ef9817ad929cc"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-B_Silkscreen.gbr",
-          "bytes": 64410,
-          "sha256": "1c333f2258e239dbf5ea626e6bf7334860b429280f06ff98865f99447b9f25f5"
+          "bytes": 66764,
+          "sha256": "f212e9a800a42ae276408006d9cc13c1eb7d1676cf26eae6892f399147eb831e"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-Edge_Cuts.gbr",
           "bytes": 792,
-          "sha256": "cea48d7f63cbe715971383255e3fe42ff96e68074d96e6b3e83d5a0b2bd5e0da"
+          "sha256": "c5be323b73066149918965289df7269a5ba9a40d515bd018909c008d158db70f"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Cu.gbr",
           "bytes": 116107,
-          "sha256": "66be3c17a45f7df23f438a911065c4444a41bab32e4f4642242e4177e02ea1c6"
+          "sha256": "2c8c216e175732f6c8aa9fba01d1499141721e45139bbdc919c51cd501354ea9"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Mask.gbr",
-          "bytes": 14371,
-          "sha256": "609b3c96f9fad6b5ad434b01e56f690813291044506c737cfec3a566818d7cd2"
+          "bytes": 14667,
+          "sha256": "30afb01fa9265e6652a695d9e7a95a68453893f2eedc5b44a4d356d2193384e7"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Paste.gbr",
           "bytes": 7795,
-          "sha256": "e197bea0791a21fcc7ecd457c142f5e9a5f867fd3229ba5f3cf8703f51a1316b"
+          "sha256": "0e7a90a3e1fedc6f987b79fc593b2dfae7148a66498801480954fb6ecde32e10"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-F_Silkscreen.gbr",
-          "bytes": 196939,
-          "sha256": "8412d622ab0914a9a655b0b058c43865c8daafc9f94b1b4800a2f3b8d9f8889c"
+          "bytes": 198219,
+          "sha256": "27135b0fe91867f1398ce2cfc699a5dec79566935de7ad98beaac85fca01b0ff"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In1_Cu.gbr",
           "bytes": 348541,
-          "sha256": "5c259f0a23e885f51c41ab68bf2a9b6da75a6a6bf32dc8c3fceb232def519372"
+          "sha256": "9f9039b54209bf1feab6d391bd3f827b02cc17c4a5309c7952d6fb73670c4cfc"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-In2_Cu.gbr",
           "bytes": 348541,
-          "sha256": "35611d67be979f1fe322dbf66f5f289864d40260e412f21e01a646d30600171e"
+          "sha256": "b25ca3b3a1bff028954f3a6171e5727ba92b0a9add25a5eedf76d228f72e827d"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-job.gbrjob",
           "bytes": 4298,
-          "sha256": "36bf27c81ad1afbef532c754ebe3680b02661b90635ca3183cac4a9c2cb7fdb8"
+          "sha256": "991555ccc115226d6fef6b9d87c3c215abfc0c9035fc39b6be8fa9f3f30a531e"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH-drl_map.svg",
           "bytes": 107835,
-          "sha256": "dd48ee3791da63ba9797985cfe88cbbab1fa2aff6d8be6253985dfb67710a464"
+          "sha256": "b70cfe21a290862ac7c21376f4613456cddf1528577e57fd59d5f6aac240e8b9"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-NPTH.drl",
           "bytes": 817,
-          "sha256": "4f183069e5145d00e492387c10d5b18c1627ff2aa6d28dc06c589c2199e80f1a"
+          "sha256": "5f3518c5bf4005458246de7786ceea1f99fe854930f59dea00ef189cbabcbe6f"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH-drl_map.svg",
           "bytes": 90410,
-          "sha256": "2d46a144eddb3e71f70924876106f178a0ff7cf2f1df54dcb68fc5377765e462"
+          "sha256": "175f6f26e486c7a5e2c8648b6b422e09ed7d965329fe4b56f2db4f693e19df42"
         },
         {
           "path": "review/fabrication/bench/REVIEW_ONLY_pcie_interface_bench-PTH.drl",
           "bytes": 5499,
-          "sha256": "41cdefc090ac18bc7c4841d0a39e4ef12ede84089d09b161e697565ee2f15980"
+          "sha256": "bd4aea4452ad8d846721dab7053ce5012744f6c325369a5aa52ee067c5d272ca"
         }
       ]
     }
   },
   "status": "REVIEW_ONLY / NOT_FOR_FABRICATION",
-  "generated_utc": "2026-12-09T14:13:42.886068+00:00",
+  "generated_utc": "2026-12-09T17:03:24.794344+00:00",
   "audit_script": "scripts/audit_fabrication.py",
   "schema_version": 1
 }
