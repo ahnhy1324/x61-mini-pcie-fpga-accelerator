@@ -14,14 +14,14 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>PCB에서 측정한 구리와 귀환 경로, 전력 예산에서 역산한 열저항 요구를 함께 검토합니다. 실제 온도 예측·전자장 시뮬레이션·EMC 시험 결과는 아직 없습니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
+<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>A3 측정 그림은 메인 브랜치의 TPS2553 보드에 해당합니다. <a href="../docs/a3-u2-low-profile.md">저상형 A3의 전원·장착·열 보호 시험</a></p><p>PCB에서 측정한 구리와 귀환 경로, 전력 예산에서 역산한 열저항 요구를 함께 검토합니다. 실제 온도 예측·전자장 시뮬레이션·EMC 시험 결과는 아직 없습니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
 <main>
 <div class="notice" id="freshness"></div>
 <div class="metrics" id="metrics"></div>
 <section id="a3-direct-monitor" style="max-width:1150px;margin:24px auto;padding:16px 24px;border:1px solid #7e8a97;border-radius:8px">
 <h2>A3 최근 수정과 제작 검토</h2>
 <p>A3 8층 · ERC 0 · DRC 0 · 회로도–PCB 대조 0 · 미연결 0. 실물·제조사 CAM 검증 전 출도 보류.</p>
-<p><a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">현행 KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="../docs/schematics/x61-accelerator-A3-current.pdf#page=14">현행 A3 전압 감시 회로도</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="../docs/data/a3-routed-review.json">PCB·CAM 검사</a></p>
+<p><a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">현행 KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="../docs/schematics/history/x61-accelerator-A3-TPS2553.pdf#page=14">현행 A3 전압 감시 회로도</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="../docs/data/a3-routed-review.json">PCB·CAM 검사</a></p>
 <figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-1v1-final.png"><img src="a3-direct-monitor/serdes-1v1-final.png" alt="SERDES 1.1 V 감시선의 하면 분압기, In1 접지 포어와 U43.15 접속부" style="display:block;width:100%" loading="lazy"></a><figcaption>SERDES 1.1 V 감시의 In1 트랙은 18.380 mm, 폭 0.125 mm입니다. U43.15의 관통 비아는 충전·동도금 캡을 지정했습니다.</figcaption></figure>
 <figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-aux-coexist.png"><img src="a3-direct-monitor/serdes-aux-coexist.png" alt="SERDES AUX 감시선과 보호 입력 및 CORE 분기의 F.Cu, In4.Cu, In5.Cu 동박" style="display:block;width:100%" loading="lazy"></a><figcaption>이 감시선 변경 당시 새 트랙의 폭은 0.125 mm입니다. In4 IO 전원 구리 손실은 29.166 mm²입니다.</figcaption></figure>
 <figure style="margin:12px 0"><a href="a3-direct-monitor/a3-routed-cam-registration.png"><img src="a3-direct-monitor/a3-routed-cam-registration.png" alt="공통 좌표의 A3 앞면 거버와 U1 랜드 381개, 도금 및 비도금 드릴" style="display:block;width:100%;max-width:790px" loading="lazy"></a><figcaption>전면 동박·마스크·실크·외곽과 드릴을 같은 좌표에 겹쳤습니다. 청록색 원은 KiCad의 U1 랜드입니다.</figcaption></figure>

@@ -18,13 +18,13 @@ U8의 핀은 `1 VIN_PROTECTED`, `2 IO_1V8`, `3 CT_U8_RESET`, `4 ALL_RAILS_OK`, `
 
 ## U14 TDFN 상면 배치
 
-U14를 상면 (116.50, 89.20) mm에 180°로 옮겼다. Sheet 12는 CS 1번, CLK 2번, DI 3번, DO 4번, GND 5번, VCC 8번, EP 9번을 표시한다. 6번과 7번에는 개별 NC 표시를 넣었고 EP는 별도 GND 배선으로 보인다. XML 넷리스트의 기능 연결 418개를 직전 판본과 비교했다. U14 핀 재배정만 바뀌었으며 ERC·DRC·미연결·회로도 대조는 모두 0건이다. [현행 회로도 12쪽](schematics/x61-accelerator-A3-current.pdf#page=12) · [핀·배선 검사](data/a3-u14-top-review.json)
+U14를 상면 (116.50, 89.20) mm에 180°로 옮겼다. Sheet 12는 CS 1번, CLK 2번, DI 3번, DO 4번, GND 5번, VCC 8번, EP 9번을 표시한다. 6번과 7번에는 개별 NC 표시를 넣었고 EP는 별도 GND 배선으로 보인다. XML 넷리스트의 기능 연결 418개를 직전 판본과 비교했다. U14 핀 재배정만 바뀌었으며 ERC·DRC·미연결·회로도 대조는 모두 0건이다. [현행 회로도 12쪽](schematics/history/x61-accelerator-A3-TPS2553.pdf#page=12) · [핀·배선 검사](data/a3-u14-top-review.json)
 
 EEPROM 신호는 0.10 mm로 연결했다. 네 신호 중 CLK만 In3로 넘어가며 나머지는 각 기존 접속점까지 전면 경로를 사용한다. USB 3.3 V 본선은 패키지 남쪽 F.Cu에서 0.30 mm 폭으로 통과한다. D3를 좌측 0.12 mm, 아래쪽 0.32 mm 옮겨 LED와 DO가 교차하지 않게 했다. PG·DONE·D3·U14 실크와 핀 1 표시를 Gerber 확대에서 확인했다. (114.85, 88.475) mm의 Ø0.15 mm 비아 하나가 U14.5와 USB 브리지 U11.49 랜드에 걸친다. 양면 충전·평탄화·캡 대상으로 제조 자료에 포함했다. [Gerber 확대](../review/a3-direct-monitor/a3-u14-cam.png) · [FT232H EEPROM 사양](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=49)
 
 ## U31 USB 주 전원 스위치
 
-U31을 하면 (105.800, 91.050) mm에 놓았다. Sheet 10의 실제 핀은 1 OUT, 2 ILIM, 3 FAULT_N, 4 EN, 5 GND, 6 IN, 7 EP/GND다. TI의 Active High, 자동 복귀와 역전압 차단 기능을 유지하는 소형 릴 품번이다. U31을 제외한 XML 넷리스트의 단자 연결이 직전 판본과 모두 같다. GND 핀과 EP를 하면 0.20 mm 동박으로 연결했다. 입력과 출력의 국부 배선은 0.30 mm이며, 주분기 기존 0.50 mm 인출에 연결한다. C131의 입력 배선과 C94의 접지 복귀를 조정했다. 기존 8층에서 변경한 선분은 수평·수직·45°이고 변경한 접합부는 모두 45° 이하다. [회로도 10쪽](schematics/x61-accelerator-A3-current.pdf#page=10) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-u31-cam.png) · [배선·넷리스트 대조](data/a3-u31-wson-review.json)
+U31을 하면 (105.800, 91.050) mm에 놓았다. Sheet 10의 실제 핀은 1 OUT, 2 ILIM, 3 FAULT_N, 4 EN, 5 GND, 6 IN, 7 EP/GND다. TI의 Active High, 자동 복귀와 역전압 차단 기능을 유지하는 소형 릴 품번이다. U31을 제외한 XML 넷리스트의 단자 연결이 직전 판본과 모두 같다. GND 핀과 EP를 하면 0.20 mm 동박으로 연결했다. 입력과 출력의 국부 배선은 0.30 mm이며, 주분기 기존 0.50 mm 인출에 연결한다. C131의 입력 배선과 C94의 접지 복귀를 조정했다. 기존 8층에서 변경한 선분은 수평·수직·45°이고 변경한 접합부는 모두 45° 이하다. [회로도 10쪽](schematics/history/x61-accelerator-A3-TPS2553.pdf#page=10) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-u31-cam.png) · [배선·넷리스트 대조](data/a3-u31-wson-review.json)
 
 Gerber에서 U31의 구리와 마스크 랜드 7곳을 각각 대조했다. 6번·7번의 Ø0.20 mm 및 2번의 Ø0.15 mm 관통 비아가 랜드에 걸치므로 충전·평탄화·동 캡을 지정했다. U31 EP의 두 스텐실 개구는 구리 랜드 면적의 약 62%다. 조립 STEP에서 WSON 높이는 0.82 mm다. [제조 검토](manufacturing/a3-routed-cam-rfq.md) · [TI 부품 도면](https://www.ti.com/lit/ds/symlink/tps2553.pdf)
 
@@ -32,7 +32,7 @@ Gerber에서 U31의 구리와 마스크 랜드 7곳을 각각 대조했다. 6번
 
 ## U40 USB 브리지 전원 스위치
 
-U40은 기존 PCB의 하면 (123.700, 78.100) mm에 TPS22919DCKR로 실장한다. Sheet 11에서 1 VIN과 3 ON은 VBUS, 2는 GND, 5는 QOD, 6은 브리지 전원이다. 4번은 제조사 지정 NC이며 회로도와 PCB에 접속을 남기지 않았다. C93은 기존 램프 커패시터 자리에서 VBUS–GND 1 µF, 16 V X7R 바이패스로 변경했다. VBUS 직접 연결은 명목 3.3 µF다. 상면 기존 전원과 D5 분기 사이에 0.50 mm 경로를 만들고 U40 하면 입력·출력은 0.30–0.35 mm로 그렸다. R43 100 Ω의 방전 연결은 유지한다. [회로도 11쪽](schematics/x61-accelerator-A3-current.pdf#page=11) · [TPS22919 데이터시트](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
+U40은 기존 PCB의 하면 (123.700, 78.100) mm에 TPS22919DCKR로 실장한다. Sheet 11에서 1 VIN과 3 ON은 VBUS, 2는 GND, 5는 QOD, 6은 브리지 전원이다. 4번은 제조사 지정 NC이며 회로도와 PCB에 접속을 남기지 않았다. C93은 기존 램프 커패시터 자리에서 VBUS–GND 1 µF, 16 V X7R 바이패스로 변경했다. VBUS 직접 연결은 명목 3.3 µF다. 상면 기존 전원과 D5 분기 사이에 0.50 mm 경로를 만들고 U40 하면 입력·출력은 0.30–0.35 mm로 그렸다. R43 100 Ω의 방전 연결은 유지한다. [회로도 11쪽](schematics/history/x61-accelerator-A3-TPS2553.pdf#page=11) · [TPS22919 데이터시트](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
 
 핀 4를 제외한 U40 기능과 C93.2의 넷이 유지됐다. U40의 6개 랜드와 C93의 2개 랜드를 각각 하면 Gerber 구리·마스크와 대조했다. U40.3에 겹치는 기존 Ø0.20 mm 관통 비아를 제조사 충전·평탄화·동 캡 요청에 포함했다. U40과 C93의 식별 문자를 실제 실크에서 확인했다. [하면 Gerber 확대](../review/a3-direct-monitor/a3-u40-cam.png) · [넷리스트·전원 계산](data/a3-u40-sc70-review.json)
 

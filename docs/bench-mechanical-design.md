@@ -1,5 +1,7 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
+이 브랜치에 표시되는 벤치 MINI 조립 STEP에는 메인 브랜치의 TPS2553 A3가 들어 있습니다. 저상형 카드 자체의 조립 STEP은 [저상형 A3 자료](a3-u2-low-profile.md)에서 엽니다.
+
 캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
 
 실제 형상은 [기구 생성기](../scripts/build_bench_mechanics.py)가 만들며, KiCad 원본 PCB는 읽기만 한다. [베이스 도면](../review/3d/bench-mechanics/baseplate-drawing.svg), [기구 데이터](../review/3d/bench-mechanics/mechanics.json), [홀 좌표 CSV](../review/3d/bench-mechanics/baseplate-hole-table.csv)를 함께 제공한다.

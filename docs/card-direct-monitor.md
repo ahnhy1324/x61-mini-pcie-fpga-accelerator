@@ -2,7 +2,7 @@
 
 U43 LTC2962가 CORE, SERDES, RX, TX 1.1 V를 각각 감시한다. 네 레일이 복귀 문턱을 넘고 RT 지연이 끝나야 U43의 오픈 드레인 출력이 `CORE_GROUP_OK`를 해제한다. 외부 1.2 V 기준전압이 서서히 떨어질 때 검출 문턱도 함께 낮아졌던 회로를 이 방식으로 교체했다. U20은 IO, 보호 입력, SERDES AUX, AUX를 담당하며 U21 자리를 U43에 재사용했다. [ADI LTC2962 전기 특성과 설정 표](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=13) · [이전 기준전압 검토](card-core-monitor-placement.md)
 
-[현행 KiCad·CAM·검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 회로도 14쪽](schematics/x61-accelerator-A3-current.pdf#page=14) · [원래 문턱 모델](data/card-direct-monitor.json)
+[현행 KiCad·CAM·검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 회로도 14쪽](schematics/history/x61-accelerator-A3-TPS2553.pdf#page=14) · [원래 문턱 모델](data/card-direct-monitor.json)
 
 ## 1.1 V 감시선을 연결한 당시의 A3 8층 배선판
 

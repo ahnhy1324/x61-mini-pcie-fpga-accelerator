@@ -2,21 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
+**이 브랜치의 A3는 U2가 TPS259470A인 저상형 8층 시험판입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
-**[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. 현행 A3의 [층별 거버·드릴](review/index.html#current-artwork)과 [부품·핀·네트 지도](review/assembly.html)를 같은 화면에서 엽니다. [화면 사용법](docs/review-guide.md)
-
-**[A3 8층 KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)**를 KiCad 9에서 엽니다. [검토 패키지](review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH, 조립 STEP과 BOM·CPL이 있습니다. [P0–P2 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [넷리스트·CAM 검사 결과](docs/data/a3-routed-review.json)
-
-**[PCBWay 제조 견적용 CAM](review/a3-routed-cam-rfq.zip)**에 8층 적층표, 골드핑거 베벨·키 홈 확대 도면, IPC-D-356, 충전·캡 도금 좌표 166개와 동일 판본의 Gerber/Drill을 담았습니다. [골드핑거 가공 도면](review/assets/manufacturing/a3-contact-bevel.svg) · [제조사 전달용 요구사항](docs/manufacturing/a3-routed-cam-rfq.md)
-
-**[현행 A3 조립 견적 ZIP](review/a3-routed-assembly-quote.zip)**에는 구매 BOM과 실장 좌표 269개 및 확인한 부품 공급 상태가 있습니다. [부품 조달과 실장비](docs/manufacturing/a3-routed-procurement.md)
-
-현행 검토 자료와 이전 판본은 Git의 변경 이력과 [검토 화면 안내](docs/review-guide.md)에서 찾을 수 있습니다. X61의 U2 높이를 낮춘 시험판은 별도 브랜치에서 확인합니다. [시험판 상세와 검토 ZIP](docs/a3-x61-fit.md#남은-하면-부품)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 배선 수정 이력, EMI·열·노이즈 상세 화면, PCBWay 카드 견적은 TPS2553을 쓰는 메인 브랜치의 설계 기록입니다. [메인 브랜치 검토 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main) · [견적 화면](review/manufacturing.html)
 
 **[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. 일반 PCIe 소켓의 접지 수정 전후도 담았습니다. [접지 기준면 확대](review/assets/artwork/bench-launch-comparison.png) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
-**[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [최종 PCB의 입력 전원 계산](docs/data/a3-routed-input.json) · [현행 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
+**[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [저상형 입력 전원 계산](docs/a3-u2-low-profile.md#입력-복귀와-pcie) · [메인 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
 
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 
@@ -31,7 +23,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)를 엽니다. [현행 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-current.pdf)와 [B1 회로도 PDF](docs/schematics/pcie-interface-bench-B1-review.pdf)를 함께 볼 수 있습니다.
+KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)를 엽니다. [저상형 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf)와 [B1 회로도 PDF](docs/schematics/pcie-interface-bench-B1-review.pdf)를 함께 볼 수 있습니다.
 
 | 자료 | 내용 |
 |---|---|
@@ -45,14 +37,14 @@ KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro
 | [Gerber·아트워크 검토](docs/artwork-review.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [A3 BOM·실장 좌표 ZIP](review/a3-routed-assembly-quote.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 현행 부품 목록과 A3 실장 좌표 |
+| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.
 
 ## 검증과 남은 범위
 
-현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, PCBWay 공개 계산에서 현행 8층 A3 기판 5장과 한국 DHL은 $968.58입니다. CAM 승인 후 단면과 금액을 확정합니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md) · [A3 현행 제작 검토 ZIP](review/a3-routed-cam-rfq.zip).
+현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, PCBWay 공개 계산에서 메인 브랜치의 TPS2553 A3 기판 5장과 한국 DHL은 $968.58입니다. 제조사 CAM 검토 뒤 단면과 금액을 확정합니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md) · [메인 A3 제작 검토 ZIP](review/a3-routed-cam-rfq.zip).
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 

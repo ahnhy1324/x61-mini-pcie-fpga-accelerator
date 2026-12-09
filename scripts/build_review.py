@@ -19,7 +19,7 @@ DRAFT.add_argument('--draft',action='store_true')
 DRAFT.add_argument('--stack-preview',type=Path,help='Inspect saved card/bench stack without building review assets')
 DRAFT.add_argument('--bench',action='store_true',help='Use the existing four-layer bench profile for --stack-preview')
 DRAFT.add_argument('--output',type=Path,help='Write --stack-preview JSON here')
-DRAFT.add_argument('--refresh-index',action='store_true',help='Rebuild the page from the saved board comparison and current A3 review package')
+DRAFT.add_argument('--refresh-index',action='store_true',help='Rebuild the page from the saved bench data and low-profile A3 package')
 args=DRAFT.parse_args();draft=args.draft
 if args.stack_preview:
     stack=read_stack(args.stack_preview,card=not args.bench)
@@ -31,62 +31,34 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def publish_a3_artwork(archive):
-    """Publish the re-imported layer views and drill maps from the current review ZIP."""
-    destination = REVIEW / 'assets/artwork/card-a3'
-    destination.mkdir(parents=True, exist_ok=True)
-    layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu',
-              'F.Mask', 'B.Mask', 'F.Silkscreen', 'B.Silkscreen', 'F.Paste', 'B.Paste', 'Edge.Cuts']
-    exports = [
-        (layer, f'Evidence/CAM/layers/REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}-GERBER.svg')
-        for layer in layers
-    ]
-    exports.extend(
-        (f'{kind} 드릴 맵', f'CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-{kind}-drl_map.svg')
-        for kind in ('PTH', 'NPTH')
-    )
-    views = []
-    for label, member in exports:
-        path = destination / Path(member).name.removeprefix('REVIEW_ONLY_x61_accel-')
-        path.write_bytes(archive.read(member))
-        views.append({'label': label, 'path': path.relative_to(REVIEW).as_posix()})
-    return views
-
-
 def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
-    sheet_index=read(REVIEW/'data/schematics.json')
-    sheets=next(project for project in sheet_index['projects'] if project['id']=='card-a3')
-    with zipfile.ZipFile(current / 'A3-8L-ROUTED-REVIEW-ONLY.zip') as archive:
-        evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
-        angles = json.loads(archive.read('Evidence/track-angle-inventory.json'))
-        assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
-        assert angles['board_sha256'] == evidence['board_sha256']
-        pdf_hash=hashlib.sha256(archive.read('Evidence/sheets.pdf')).hexdigest()
-        artwork = publish_a3_artwork(archive)
-    assert sha(REVIEW/sheets['pdf'])==sheets['pdf_sha256']==pdf_hash==evidence['schematics_review_pdf_sha256']['full']
+    project = ROOT / 'hardware/x61_accel_a3'
+    pdf = ROOT / 'docs/schematics/x61-accelerator-A3-U2-low-profile.pdf'
+    with zipfile.ZipFile(current / 'A3-U2-LOW-PROFILE-ENGINEERING.zip') as archive:
+        for native in sorted(project.glob('*.kicad_sch')) + [project / 'x61_accel.kicad_pcb']:
+            if (native.read_bytes().replace(b'\r\n', b'\n')
+                    != archive.read('Hardware/Card/' + native.name).replace(b'\r\n', b'\n')):
+                raise ValueError(f'Rebuild the low-profile A3 package after editing {native.name}')
+        if pdf.read_bytes() != archive.read('Evidence/a3-schematic.pdf'):
+            raise ValueError('The low-profile PDF differs from the copy in the review package')
+    sheet_index = read(REVIEW / 'data/schematics.json')
+    sheets = next(project for project in sheet_index['projects'] if project['id'] == 'card-a3')
+    if (REVIEW / sheets['pdf']).resolve() != pdf or len(sheets['pages']) != 17:
+        raise ValueError('Regenerate the sheet index for the low-profile A3')
     for page in sheets['pages']:
-        assert sha(REVIEW/page['source'])==page['source_sha256'],f"stale A3 schematic page {page['page']}"
-        assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
-    assembly_maps = {project['id']: project for project in read(REVIEW / 'data/assembly.json')['projects']}
-    assert assembly_maps['card-a3']['source_sha256'] == evidence['board_sha256'], 'Refresh the A3 assembly map'
-    data={**data,'projects':[project for project in data['projects'] if project['id']=='bench'],
-          'currentA3Schematics':sheets, 'currentA3Artwork': artwork}
+        if not (REVIEW / page['source']).is_file() or not (REVIEW / page['path']).is_file():
+            raise FileNotFoundError(f'Low-profile sheet {page["page"]}')
+    data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
+            'currentA3Schematics': sheets}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
-    template = template.replace('__A3_OFF_ANGLE_COUNT__', str(angles['off_angle_count']))
-    template = template.replace('__A3_SHARP_JOIN_COUNT__', str(angles['sharp_joins']['count']))
-    fit = read(ROOT / 'docs/data/a3-x61-fit.json')
-    if fit['board_sha256'] != evidence['board_sha256'] or fit['assembly_step_sha256'] != evidence['output_sha256']['assembly.step']:
-        fit_status = 'X61 장착 검토 갱신 필요'
-    elif fit['height_over_limit_by_datasheet']:
-        fit_status = f'X61 하면 높이 수정 {len(fit["height_over_limit_by_datasheet"])}개 및 실물 검증 필요'
-    else:
-        fit_status = 'X61 장착 실물 검증 필요'
-    template = template.replace('__A3_X61_FIT_STATUS__', fit_status)
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
-    for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
-        filename, _, anchor = path.partition('#')
-        assert (REVIEW / filename).is_file() if filename else f'id="{anchor}"' in template, path
+    for link in re.findall(r'(?:href|src)="([^"]+)"', current_section):
+        if link.startswith('https://'):
+            continue
+        filename, _, _ = link.partition('#')
+        if not (REVIEW / filename).is_file():
+            raise FileNotFoundError(link)
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
     (REVIEW / 'index.html').write_text(template.replace('__REVIEW_DATA__', blob), encoding='utf-8', newline='\n')
 

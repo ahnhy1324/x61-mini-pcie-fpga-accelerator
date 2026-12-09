@@ -1,6 +1,6 @@
 # 카드 USB-C / Mini PCIe 전원 선택 회로
 
-현행 카드 전원 회로의 부품·핀·넷은 [KiCad 전원 선택 회로도](../hardware/x61_accel_a3/source_selection.kicad_sch)와 [회로도 PDF 10쪽](schematics/x61-accelerator-A3-current.pdf#page=10)에 있다. FPGA 애플리케이션을 실행하지 않아도 USB 브리지가 열거되고 전원 허가를 처리한다. USB-C 케이블은 X61에서 **분리한 카드의 외부 시험**에 사용한다.
+현행 카드 전원 회로의 부품·핀·넷은 [KiCad 전원 선택 회로도](../hardware/x61_accel_a3/source_selection.kicad_sch)와 [회로도 PDF 10쪽](schematics/history/x61-accelerator-A3-TPS2553.pdf#page=10)에 있다. FPGA 애플리케이션을 실행하지 않아도 USB 브리지가 열거되고 전원 허가를 처리한다. USB-C 케이블은 X61에서 **분리한 카드의 외부 시험**에 사용한다.
 
 | 조건 | USB 브리지 | USB 경유 FPGA 전원 |
 |---|---|---|

@@ -1,0 +1,127 @@
+{
+  "status": "PARTIAL_PCB_ROUTING_ENGINEERING_TRIAL",
+  "checks": {
+    "erc": 0,
+    "drc": 0,
+    "schematic_parity": 0,
+    "unconnected": 3
+  },
+  "layer_count": 8,
+  "new_non_octilinear_tracks": 0,
+  "new_turns_above_45_1_degrees": 0,
+  "timing_model_ms": {
+    "prior_analog_subtotal": 90.788,
+    "prior_input_CT2_max": 70.037,
+    "proposed_input_CT2_min": 6.957,
+    "proposed_input_CT2_max": 12.426,
+    "sensor_initial_conversion_max_from_1_4V": 35.0,
+    "proposed_analog_subtotal_common_datum": 55.751,
+    "proposed_analog_subtotal_with_two_CT_nominal_fixed_terms": 56.751,
+    "scope": "Includes neither eFuse ramp nor rail rise, FPGA configuration or PCIe link training. The CT2 and sensor clocks use different voltage thresholds."
+  },
+  "components": {
+    "U42": {
+      "value": "TMP303CDRLR",
+      "footprint": "x61:Texas_TMP302_DRL0006A_SOT563",
+      "mpn": "TMP303CDRLR",
+      "dnp": false
+    },
+    "Q1": {
+      "value": "SSM3K56MFV,L3F",
+      "footprint": "Package_TO_SOT_SMD:SOT-723",
+      "mpn": "SSM3K56MFV,L3F",
+      "dnp": false
+    },
+    "R167": {
+      "value": "100k 1%",
+      "footprint": "Resistor_SMD:R_0201_0603Metric",
+      "mpn": "RC0201FR-07100KL",
+      "dnp": false
+    },
+    "C147": {
+      "value": "2.2n 50V C0G 2%",
+      "footprint": "x61:C_0402_1005Metric_Timer",
+      "mpn": "GRM1555C1H222GA01D",
+      "dnp": false
+    },
+    "C166": {
+      "value": "6.8n 50V C0G 2%",
+      "footprint": "x61:C_0402_1005Metric_Timer",
+      "mpn": "GRM1555C1H682GE01D",
+      "dnp": true
+    }
+  },
+  "netlist_differences": {
+    "GND": {
+      "added": [
+        [
+          "Q1",
+          "2"
+        ],
+        [
+          "U42",
+          "4"
+        ]
+      ],
+      "removed": [
+        [
+          "U42",
+          "1"
+        ]
+      ]
+    },
+    "INPUT_OK": {
+      "added": [
+        [
+          "Q1",
+          "3"
+        ]
+      ],
+      "removed": [
+        [
+          "U42",
+          "3"
+        ]
+      ]
+    },
+    "THERMAL_FAULT_H": {
+      "added": [
+        [
+          "Q1",
+          "1"
+        ],
+        [
+          "R167",
+          "2"
+        ],
+        [
+          "U42",
+          "3"
+        ]
+      ],
+      "removed": []
+    },
+    "VIN_PROTECTED": {
+      "added": [
+        [
+          "R167",
+          "1"
+        ],
+        [
+          "U42",
+          "1"
+        ]
+      ],
+      "removed": [
+        [
+          "U42",
+          "4"
+        ]
+      ]
+    }
+  },
+  "references": {
+    "sensor": "https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10",
+    "fet": "https://toshiba.semicon-storage.com/info/docget.jsp?did=13823&prodName=SSM3K56MFV"
+  }
+}

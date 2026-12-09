@@ -19,7 +19,7 @@ CLI=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe')
 POPPLER=Path('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependencies/native/poppler/Library/bin/pdftoppm.exe')
 PROJECTS={
     'card':('hardware/x61_accel/x61_accel.kicad_sch','X61 가속카드','x61-accelerator'),
-    'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','현행 X61 가속카드','x61-accelerator-current'),
+    'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','저상형 X61 가속카드','x61-accelerator-U2-low-profile'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
 }
 DESCRIPTIONS={
@@ -83,12 +83,12 @@ def export(key):
     if key=='card':
         pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-baseline.pdf'
     if key=='card-a3':
-        pdf=ROOT/f'docs/schematics/x61-accelerator-{rev}-current.pdf'
-        package_path=ROOT/'review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip'
+        pdf=ROOT/f'docs/schematics/x61-accelerator-{rev}-U2-low-profile.pdf'
+        package_path=ROOT/'review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip'
         with ZipFile(package_path) as package:
             for _,path in sheets:
-                assert hashlib.sha256(package.read('Hardware/Card/'+path.name)).hexdigest()==snapshots[path], path
-            pdf.write_bytes(package.read('Evidence/sheets.pdf'))
+                assert package.read('Hardware/Card/'+path.name).replace(b'\r\n', b'\n') == path.read_bytes().replace(b'\r\n', b'\n'), path
+            pdf.write_bytes(package.read('Evidence/a3-schematic.pdf'))
     else:
         pdf.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)
