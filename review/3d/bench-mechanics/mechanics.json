@@ -16,12 +16,12 @@
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
-      "step_sha256": "091a34d02ff816ce852fd8ecaf600e57bd2c7f43fbf048e2971afa7e330a5f59"
+      "step_sha256": "0d29c76c51fe53bd127bd9fa7e610ea1721cb5c485076191809266d5ffabeefa"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "pcb_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
-      "step_sha256": "31fa3b5c829f4551a6ac53d7a9152b18d1fdca45dd13bdb9839eadf3e08bc1ab"
+      "pcb_sha256": "4cf4e0d71b1aa60e8cf3002e54cb082a79fd0843a7169d0fb10dc49b1346ccc1",
+      "step_sha256": "fb5f54fb19d4ae0ad6599c8aa1d3d2df3dcd6543639503ab873be46d00dad20f"
     }
   },
   "bench_footprint_locations": {
@@ -381,7 +381,7 @@
       "card": 1.0
     },
     "step_body_note": "Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.",
-    "validation_scope": "OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification.",
+    "validation_scope": "OCP solid validity, mounting datums and vertical base clearance. Local Mini interface results exclude production tolerances and physical fit.",
     "mini_card_support_alignment": {
       "source_holes_kicad_mm": [
         {
@@ -419,18 +419,80 @@
         -73.0,
         268.95
       ],
-      "design_screw_diameter_mm": 2.5,
-      "minimum_nominal_radial_clearance_mm": 0.05
+      "design_screw_diameter_mm": 2.0,
+      "minimum_nominal_radial_clearance_mm": 0.3,
+      "minimum_radial_clearance_at_card_hole_size_limit_mm": 0.25
+    },
+    "mini_mated_interface": {
+      "scope": "Nominal STEP geometry. JM1 is one solid in the vendor model; contact spring travel and cam-in fit require a physical check.",
+      "te_card_centerline_from_carrier_mm": 4.85,
+      "card_lowest_to_carrier_laminate_plane_mm": 3.015,
+      "card_edge_depth_past_modeled_mouth_mm": 4.5,
+      "card_dielectric_to_jm1_common_volume_mm3": 2.2478,
+      "card_components_to_jm1": {
+        "probe": "R120",
+        "obstacle": "JM1",
+        "distance_mm": 1.2007
+      },
+      "card_to_other_carrier_components": {
+        "probe": "laminate",
+        "obstacle": "JU1",
+        "distance_mm": 6.9476
+      },
+      "support_hardware": {
+        "H1": {
+          "spacer_to_card_components": {
+            "probe": "spacer",
+            "obstacle": "R133",
+            "distance_mm": 1.2947
+          },
+          "head_and_washer_envelope_to_card_components": {
+            "probe": "cap",
+            "obstacle": "U9",
+            "distance_mm": 1.1437
+          },
+          "nut_and_washer_envelope_to_carrier_components": {
+            "probe": "nut",
+            "obstacle": "R7",
+            "distance_mm": 39.0951
+          }
+        },
+        "H2": {
+          "spacer_to_card_components": {
+            "probe": "spacer",
+            "obstacle": "C130",
+            "distance_mm": 1.6835
+          },
+          "head_and_washer_envelope_to_card_components": {
+            "probe": "cap",
+            "obstacle": "U30",
+            "distance_mm": 0.9462
+          },
+          "nut_and_washer_envelope_to_carrier_components": {
+            "probe": "nut",
+            "obstacle": "R7",
+            "distance_mm": 15.0345
+          }
+        }
+      },
+      "top_fastener_envelope_mm": {
+        "diameter": 5.0,
+        "height": 2.4
+      },
+      "underside_fastener_envelope_mm": {
+        "diameter": 5.0,
+        "height": 3.0
+      }
     }
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "21ce560bb6e1bd0af6c18771ac2c045390578058460100ab7ef16f07ea005dcf",
-    "assembly-cem.step.zip": "ee5397f902af0e160de988288912c734958c3864a1d9ed339eede8102a1e2443",
-    "assembly-mini-oblique.png": "356a285e0bc1254a64ce9408be57fa66b018d2ccc2b19752fa4a30465d581d3e",
-    "assembly-mini-top.png": "f69e15f11767c879ad2d22a78272a9fc5b36ffaa9492ac3021986dc16fc152be",
+    "assembly-mini-oblique.png": "3a1722bde32dc089fa24406114cb2d8421715ee0fe44128362b02d961a44c663",
+    "assembly-mini-top.png": "ed8a859cf527303d2df5c2b455036eaf0ccea3fa2b31e9f91eb3cf58388d5fd3",
     "assembly-cem-oblique.png": "d6b8eef4f5f0d3b128f25d8bca1092f2527107652c9a3039a835c48229ee5d35",
-    "assembly-cem-top.png": "3b7e3a9c5dd60123e152b6c8d65a8f21bffc0f0d2f6e429eb40e79e3e24585a2"
+    "assembly-cem-top.png": "3b7e3a9c5dd60123e152b6c8d65a8f21bffc0f0d2f6e429eb40e79e3e24585a2",
+    "assembly-mini.step.zip": "41c4d2e28267b1e53f6fcbf883e8bd297298969fb68f57414cf7b95d5e9da4e7",
+    "assembly-cem.step.zip": "98144b7d33a506903c36fdd52e995c772ba8bd859a4b090f3fd46bfc032edcf6"
   },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

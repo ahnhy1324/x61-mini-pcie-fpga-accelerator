@@ -1,6 +1,6 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-이 브랜치에 표시되는 벤치 MINI 조립 STEP에는 메인 브랜치의 TPS2553 A3가 들어 있습니다. 저상형 카드 자체의 조립 STEP은 [저상형 A3 자료](a3-u2-low-profile.md)에서 엽니다.
+벤치 MINI 조립 STEP과 렌더는 TPS259470A, TMP303C, TPS3898A가 실장된 현행 저상형 A3를 사용한다. [카드 단독 STEP과 검토 자료](a3-u2-low-profile.md)
 
 캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
 
@@ -15,7 +15,7 @@
 | M3 슬라이딩 jaw | 6061-T6,40×15×30mm 소재,6mm 벽, M4 고정2개·M3 상부 slot | [STEP](../review/3d/bench-mechanics/jaw-M3.step) |
 | 캐리어 지지 | M3 female/female spacer10mm, 외경 또는 대변6mm,4개 | H3…H6 |
 | Pi 지지 | M2.5 spacer10mm, 외경5mm,4개를 선택 위치에 설치 | MINI-P1…P4 또는 CEM-P1…P4 |
-| Full-Mini 지지 | PEEK 또는 절연 spacer, 높이4.35±0.05·OD4.5·ID2.7mm,2개 | H1/H2, M2.5 screw/washer/nut |
+| Full-Mini 지지 | PEEK 또는 절연 spacer, 높이4.35±0.05·OD4.5·ID2.7mm,2개 | H1/H2, M2 관통 나사·절연 와셔·너트 |
 | 바닥 받침 | M4 고정 rubber foot, 명목 높이8·외경12mm,4개 | F1…F4 |
 | 케이블 고정 | M3로 고정하는 strain-relief anchor | T1…T4; FFC stiffener/latch에는 하중을 걸지 않음 |
 
@@ -23,7 +23,7 @@
 
 M2는 **성형 후 STEP 형상**이 기준이다. K=0.40 및 Ri3로 계산한 전개 길이169.597mm는 reference이며, 실제 절곡 공구·springback에 맞는 전개 보정은 가공업체의 공정값을 사용한다. 조립물의 높은 수직판을 단지 소켓에 매달지 않고 베이스에 M4 두 점으로 체결한다. M3 jaw의 내부 가공 필렛은 체결면과 상부 slot을 침범하지 않는 범위에서 공구 반경으로 추가할 수 있다.
 
-체결용 기본 BOM은 캐리어용 M3×6 나사 8개, Pi용 M2.5×6 나사 8개, Mini 고정용 M2.5×12 관통 나사·너트 2조, M2 베이스 고정용 M4×16 나사·너트 2조, jaw 고정용 M4×16 나사·너트 2조, DUT flange용 M3 나사·와셔·너트 1조다. Pi와 PCB에는 절연 와셔를 사용하고 제조사 허용 토크를 따른다. 실제 나사 길이는 선택한 와셔·너트 두께와 spacer의 유효 암나사 깊이를 확인해 최종 발주한다. 베이스를 신호 접지에 임의로 연결하지 않는다.
+체결용 기본 BOM은 캐리어용 M3×6 나사 8개, Pi용 M2.5×6 나사 8개, Mini 고정용 M2 관통 나사·양면 절연 와셔·너트 2조, M2 베이스 고정용 M4×16 나사·너트 2조, jaw 고정용 M4×16 나사·너트 2조, DUT flange용 M3 나사·와셔·너트 1조다. Pi와 PCB에는 절연 와셔를 사용하고 제조사 허용 토크를 따른다. 실제 나사 길이는 선택한 와셔·너트 두께와 spacer의 유효 암나사 깊이를 확인해 최종 발주한다. 베이스를 신호 접지에 임의로 연결하지 않는다.
 
 ## 실제 PCB와 Pi 기준
 
@@ -47,7 +47,18 @@ STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀�
 
 ## DUT 지지와 접근
 
-Full-Mini 지지는 JM1 대비x=±12.1, y=−48.05mm에 있는 H1/H2를 사용한다. 캐리어 상면에서4.35mm 높은 spacer가 Mini Card 하면을 받치고 M2.5 체결부가 카드를 유지한다. 모델의 카드 삽입 위치는 실제 accelerator의 두 홀과 JM1 datum으로 계산했다. 카드의 USB-C 포트는 위쪽으로 향해 슬롯에서 분리한 뒤 케이블을 연결할 수 있다. Mini 규격의 고정홀 간격과 총 길이는 표준에 따른다. [Mini Card 기구 검토](a2-pcb-design.md), [TE 2041262-1 제품 도면](https://www.te.com/en/product-2041262-1.html).
+Full-Mini 지지는 JM1 기준 x=±12.1 mm, y=−48.05 mm의 H1/H2를 사용한다. TE 2041262-1의 카드 중심면은 캐리어 상면에서 명목 4.85 mm다. 1.00 mm 카드의 절반을 빼면 지지면 4.35 mm가 된다. 실제 카드를 먼저 삽입한 후 두 받침에 평행하게 내려앉는지 본다. 4.35±0.05 mm 받침은 첫 조립 기준이며, 소켓과 실장 높이 및 완성 카드 두께를 측정해 필요하면 받침 높이를 맞춘다. [TE 52극 소켓 치수표](https://static6.arrow.com/aropdfconversion/19ee360ad38c4606e8df1da0e81371830c05ff04/608253314291809608246538949622eng_ds_8-1773459-7_express_mini_card_qrg_0816.pdf#page=3) · [Mini Card 기구 규격 그림 2-3 및 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=15)
+
+A3의 두 Ø2.60 ±0.10 mm 홀과 B1의 Ø2.70 mm 홀은 명목 중심이 일치한다. A3 홀 지름 하한 2.50 mm에서 M2.5 나사의 반경 여유는 0 mm이고, M2는 **0.25 mm**다. 이는 홀의 위치 오차를 적용하기 전 값이다. B1 CAD에서 `M2.5 SUPPORT`로 보이는 표기는 Ø2.70 mm 홀을 가진 풋프린트 이름에 따른다. 벤치에 장착할 때는 M2 체결부를 사용한다. 카드 상면의 머리·절연 와셔는 지름 5.0 mm, 합계 높이 2.4 mm 이내로 선정한다. 캐리어 하면의 너트·와셔·나사 끝은 지름 5.0 mm, 높이 3.0 mm 이내로 맞춘다. 카드를 누르거나 당겨 정렬하는 데 나사를 사용하지 않는다.
+
+모델의 카드 끝은 JM1 입구 형상을 기준으로 4.50 mm 들어간다. 제조사 STEP에서 JM1 접점과 하우징을 하나의 solid로 제공한다. A3 라미네이트와 이 solid가 **2.2478 mm³** 겹치므로, 이 구간의 실제 접점 압축과 삽입 간섭 여부는 무전원 시험 조립으로 확인한다. 삽입 자국과 키의 맞물림을 조사하고, 두 받침을 체결하기 전후 카드가 휘지 않는지 확인한다. USB-C는 카드를 분리한 외부 시험에서만 연결한다. [TE 제품 도면](https://www.te.com/en/product-2041262-1.html) · [STEP 치수 대조](../review/3d/bench-mechanics/mechanics.json)
+
+| 확인 위치 | STEP의 최소 간격 | 가장 가까운 부품 |
+|---|---:|---|
+| JM1과 A3 실장 부품 | 1.201 mm | R120 |
+| H1 상면 머리·와셔 외형 | 1.144 mm | U9 |
+| H2 상면 머리·와셔 외형 | 0.946 mm | U30 |
+| H1/H2 받침과 A3 실장 부품 | 1.295 / 1.684 mm | R133 / C130 |
 
 일반 PCIe 카드는 **자신의 원래 I/O 브래킷** 상단 flange를 M3 jaw에 고정한다. M4 볼트 두 개를12mm 간격으로 수직 슬롯에 조여 높이를 맞추고, jaw 상부3.5×19.5mm 장공으로 flange 위치를 조절한다. 비표준 카드의 나사·탭 위치를 소켓에 맞춰 힘으로 휘지 않는다. 지지대는 소켓 밖에 고정되어 소켓 납땜부에 브래킷 하중이 집중되는 것을 줄인다.
 
@@ -60,7 +71,7 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 - [MINI 위치 조립 STEP ZIP](../review/3d/bench-mechanics/assembly-mini.step.zip), [앞사선 이미지](../review/3d/bench-mechanics/assembly-mini-oblique.png), [평면 이미지](../review/3d/bench-mechanics/assembly-mini-top.png)
 - [CEM 위치 조립 STEP ZIP](../review/3d/bench-mechanics/assembly-cem.step.zip), [앞사선 이미지](../review/3d/bench-mechanics/assembly-cem-oblique.png), [평면 이미지](../review/3d/bench-mechanics/assembly-cem-top.png)
 
-조립물은 공식 Pi STEP, 생성 시점의 실제 KiCad 캐리어·가속카드 STEP, 프로젝트가 설계한 기구 solid를 사용한다. 이력 JSON에 입력 PCB hash와 모델 hash를 기록한다. spacer·rubber foot은 명목 크기의 단순 형상이고, 나사산·와셔·볼트 머리·solder fillet·능동 냉각기·외부 케이블의 세부 제조 형상은 생략했다. 모델의 시각적 겹침 검사와 간격 계산은 전기 DRC, 인서션 시험, 절연·접지 검토 및 실제 체결·하중 시험을 대체하지 않는다.
+조립물은 공식 Pi STEP, 실제 KiCad 캐리어·가속카드 STEP 및 베이스·지지대 solid를 사용한다. 스페이서와 바닥 받침은 명목 형상이다. 나사 머리와 와셔는 체결부 간격 계산에 지정된 외형을 적용했다. 실제 체결·절연·하중, JM1 삽입, 냉각기와 외부 케이블 여유는 시험 조립에서 확인한다.
 
 조립 순서는 베이스에 받침·10 mm spacer·브래킷 지지대를 체결하고, 캐리어와 선택 위치의 Pi를 얹은 뒤, 전원을 끈 상태에서 FFC를 연결하는 순서다. Mini 카드는 소켓에 먼저 삽입한 다음 두 지지점에 고정한다. 일반 PCIe 카드는 소켓에 수직 삽입한 상태를 유지하면서 jaw 높이를 맞추고 원래 브래킷 flange를 체결한다. 소켓 위치를 맞추기 위해 카드 PCB를 구부리지 않는다. 마지막으로 latch 접근성, 카드 분리 동작, 케이블 pin 1, 나사 끝과 PCB 사이 절연 및 외부 케이블 여유를 확인한다.
 
@@ -68,4 +79,4 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 
 재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.
 
-현행 A3와 B1에서 Mini와 CEM 조립 STEP을 다시 생성해 OpenCascade 형상 검사를 통과했다. STEP DATA가 기존 ZIP과 바이트 단위로 일치해 기존 다운로드를 유지했으며, 비교 해시와 현행 PCB 해시를 기록했다. 베이스의 22개 홀과 두 FFC 경로의 명목 할당 47.018 mm를 대조했다. A3의 두 Ø2.60 mm 홀은 Mini 지지대의 명목 중심과 일치한다. M2.5 나사의 명목 반경 여유는 0.05 mm다. 이 체결부는 홀 가공·실제 나사 치수 및 소켓의 움직임을 포함해 시험 조립한다. 현재 A3 모델의 유전체 몸체는 0.9488 mm다. [기구 데이터와 PCB·STEP·렌더 해시](../review/3d/bench-mechanics/mechanics.json)
+현행 A3와 B1에서 MINI/CEM 조립 STEP을 새로 내보내 OpenCascade의 solid 유효성 검사를 통과했다. 베이스 22개 홀, A3 지지점 2개, Pi 고정홀 4개, 양쪽 Pi 배치의 FFC 길이 47.018 mm를 대조했다. [기구 측정 데이터](../review/3d/bench-mechanics/mechanics.json)

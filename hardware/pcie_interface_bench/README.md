@@ -15,7 +15,7 @@
 | JP1 | Mini 시험 전원: 1 GND / 2 3.3V / 3 1.5V |
 | JP2 | 일반 PCIe 시험 전원: 1 GND / 2 3.3V / 3 12V / 4 3.3Vaux |
 | JU1 | 선택적 USB 호스트: 1 NC / 2 D− / 3 D+ / 4 GND |
-| H1/H2 | Full-Mini 고정점, M2.5, 지지면 PCB 위 4.35mm 목표 |
+| H1/H2 | Full-Mini Ø2.70 mm 고정홀, 벤치 체결 M2, 지지면 PCB 위 4.35 mm 목표 |
 | H3–H6 | 베이스플레이트 M3 고정점 |
 
 두 소켓의 고속 신호는 서로 분리돼 있다. **호스트와 모든 DUT 전원을 끈 뒤 하나의 FFC를 JH1 또는 JH2로 옮긴다.** 두 DUT 동시 시험, hot-plug, 자동 slot power 제어는 구현하지 않았다. Pi 5의 FFC 5V 접점은 DET_WAKE 검출 분압기 위쪽 R2/R4=3.6kΩ에만 연결한다. 아래쪽 R14/R15=6.8kΩ은 GND이며 네 저항은 모두 1%다. Pi 5는 별도 USB-C 전원장치로 구동하고, DUT 전원은 전류 제한형 외부 전원장치를 쓴다. 호스트 5V와 DUT rail을 연결하지 않는다.

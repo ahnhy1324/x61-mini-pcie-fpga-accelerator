@@ -158,7 +158,8 @@ for key,fb in fabrication['boards'].items():
                 for angle,angle_label in [('oblique','사선'),('top','평면')]:
                     p['views'].append({'label':label+' 시험 위치 · 전체 조립 '+angle_label,'path':f'3d/bench-mechanics/assembly-{mode}-{angle}.png',
                       'step':f'3d/bench-mechanics/assembly-{mode}.step.zip',
-                      'note':'공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오.'})
+                      'note':('현행 저상형 A3와 B1, 공식 Pi 5 조립. H1/H2 M2 체결과 JM1 삽입은 기구 문서의 치수와 대조하십시오.'
+                              if mode == 'mini' else 'B1과 공식 Pi 5 조립. 반투명 카드는 DUT 공간 확인용 외형입니다.')})
             for name,label in [('baseplate','베이스 가공 도면'),('bracket','브래킷 가공 도면'),('ffc-route','50 mm FFC 경로')]:
                 p['views'].append({'label':label,'path':f'3d/bench-mechanics/{name}-drawing.svg','note':'기구 문서의 치수·공차·조립 순서와 함께 검토하십시오.'})
             p['reportLinks'] += [{'label':'배선·임피던스 검증','path':'../docs/bench-routing.md'},
@@ -249,7 +250,7 @@ for key,fb in fabrication['boards'].items():
         if any(x['ref']=='JC1' and x['status']=='approximate' for x in p['models']):
             p['issues'].append({'severity':'review','title':'PCIe JC1은 치수 기반 근사 외형','detail':'Samtec 도면에 근거한 주황색 외형입니다. 내부 접점·카드 삽입 공간·위치결정 핀의 상세 모델은 아닙니다.','basis':'Samtec 제품 도면 / 모델 보고서'})
         p['issues'] += [
-          {'severity':'review','title':'벤치 기구의 실물 검증','detail':'Pi 5 두 고정 위치, 베이스·지지대·브래킷, 명목 47.02 mm FFC 경로를 모델링했습니다. 실제 케이블 삽입·굽힘 공차, 체결 및 DUT 하중은 시험 조립으로 확인해야 합니다.','basis':'docs/bench-mechanical-design.md / mechanics.json'}]
+          {'severity':'review','title':'벤치 기구의 실물 검증','detail':'현행 A3를 포함한 MINI 조립과 CEM 조립을 검토했습니다. JM1 접점부는 삽입 시험이 필요합니다. FFC 굽힘, M2 체결 및 DUT 하중은 실제 조립으로 확인합니다.','basis':'docs/bench-mechanical-design.md / mechanics.json'}]
     if any(x['status']=='missing' for x in p['models']):p['issues'].append({'severity':'review','title':'누락된 부품 3D 모델','detail':'부품별 모델 목록의 누락 분류를 확인하십시오.','basis':'모델 파일 경로 검사'})
     files=[file_entry(s['pdf'],'회로도 PDF'),file_entry(p['step'],'3D STEP')]
     for f in fb['outputs']:files.append(file_entry(f['path'],'CAM / 검사 보고'))

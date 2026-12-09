@@ -85,7 +85,7 @@ def bounds(shape):
     return [round(float(value), 6) for value in box.Get()]
 
 
-def read_step(path):
+def read_step_instances(path):
     reader = STEPCAFControl_Reader()
     reader.SetNameMode(True)
     if reader.ReadFile(str(path)) != IFSelect_RetDone:
@@ -107,14 +107,19 @@ def read_step(path):
         shape_tool.GetReferredShape_s(instance, model)
         ref, part = name(instance), name(model)
         if part.endswith('_PCB'):
-            board = bounds(shape_tool.GetShape_s(instance))
+            board = shape_tool.GetShape_s(instance)
         elif ref and not ref.startswith('=>'):
             if ref in result:
                 raise ValueError(f'Duplicate STEP component reference {ref}')
-            result[ref] = (part, bounds(shape_tool.GetShape_s(instance)))
+            result[ref] = (part, shape_tool.GetShape_s(instance))
     if board is None:
         raise ValueError('Missing laminate in assembly STEP')
     return board, result
+
+
+def read_step(path):
+    board, models = read_step_instances(path)
+    return bounds(board), {ref: (part, bounds(shape)) for ref, (part, shape) in models.items()}
 
 
 def main_report(path):

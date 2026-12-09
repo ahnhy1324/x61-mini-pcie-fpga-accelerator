@@ -14,6 +14,8 @@
 
 ## 실제 산출물과 모델 범위
 
+B1의 MINI 조립에는 현행 저상형 A3를 장착했다. JM1 인서션 형상과 H1/H2 체결 공간의 STEP 측정은 [벤치 기구 설계](bench-mechanical-design.md#dut-지지와-접근)에 있다.
+
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
 | 저상형 A3 | [열 보호 회로 하면](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png) | [현행 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)의 `Evidence/assembly.step` |

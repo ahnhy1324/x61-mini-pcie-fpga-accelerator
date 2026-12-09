@@ -17,7 +17,10 @@ from OCP.TopoDS import TopoDS_Shape,TopoDS_Compound,TopoDS
 from OCP.Bnd import Bnd_Box
 from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox,BRepPrimAPI_MakeCylinder,BRepPrimAPI_MakePrism
-from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut,BRepAlgoAPI_Fuse
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Common,BRepAlgoAPI_Cut,BRepAlgoAPI_Fuse
+from OCP.BRepExtrema import BRepExtrema_DistShapeShape
+from OCP.BRepGProp import BRepGProp
+from OCP.GProp import GProp_GProps
 from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform,BRepBuilderAPI_MakeEdge,BRepBuilderAPI_MakeWire,BRepBuilderAPI_MakeFace
 from OCP.GC import GC_MakeArcOfCircle
 from OCP.gp import gp_Pnt,gp_Vec,gp_Trsf,gp_Ax1,gp_Ax2,gp_Dir
@@ -29,6 +32,8 @@ from OCP.TopLoc import TopLoc_Location
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.GeomAbs import GeomAbs_Cylinder
 import vtk
+
+from check_a3_x61_fit import read_step_instances
 
 OUT=ROOT/'review/3d/bench-mechanics'
 TMP=ROOT/'build/bench-mechanics'
@@ -43,6 +48,11 @@ PI_DRAWING='https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-dr
 PI_PCIE='https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf'
 PLATE_W,PLATE_H,PLATE_T=190.0,235.0,3.0
 PCB_TOP=14.6
+MINI_SUPPORT_MM = 4.35
+MINI_SUPPORT_TOLERANCE_MM = .05
+MINI_SCREW_DIAMETER_MM = 2.0
+MINI_CARD_HOLE_DIAMETER_TOLERANCE_MM = .10
+MINI_CARD_CENTERLINE_FROM_CARRIER_MM = 4.85
 PI_OFFSET_Z=12.97 # source board bottom z=.03 -> 10mm above 3mm plate
 PI_NORTH_Y=100.0
 PI_PCIE_X,PI_PCIE_Y,PI_PCIE_Z=3.0,30.0,5.286
@@ -110,9 +120,73 @@ print(json.dumps(holes))
     offsets = [(round(x - hole['xy'][0], 6), round(y + hole['xy'][1], 6))
                for (x, y), hole in zip(supports, holes)]
     assert offsets[0] == offsets[1], (holes, supports)
+    nominal_hole = min(min(hole['drill']) for hole in holes)
+    radial = (nominal_hole - MINI_SCREW_DIAMETER_MM) / 2
     return {'source_holes_kicad_mm': holes, 'support_centers_plate_mm': supports,
-            'translation_xy_mm': list(offsets[0]), 'design_screw_diameter_mm': 2.5,
-            'minimum_nominal_radial_clearance_mm': round(min(min(hole['drill']) for hole in holes) / 2 - 1.25, 4)}
+            'translation_xy_mm': list(offsets[0]), 'design_screw_diameter_mm': MINI_SCREW_DIAMETER_MM,
+            'minimum_nominal_radial_clearance_mm': round(radial, 4),
+            'minimum_radial_clearance_at_card_hole_size_limit_mm':
+                round(radial - MINI_CARD_HOLE_DIAMETER_TOLERANCE_MM / 2, 4)}
+
+
+def nearest_clearance(probes, obstacles):
+    """Find the nearest modeled pair using bounding boxes to skip distant solids."""
+    probe_boxes = {ref: bbox(shape) for ref, shape in probes.items()}
+    obstacle_boxes = {ref: bbox(shape) for ref, shape in obstacles.items()}
+    pairs = []
+    for probe, a in probe_boxes.items():
+        for obstacle, b in obstacle_boxes.items():
+            lower_bound = math.hypot(*(max(0, a[i] - b[i+3], b[i] - a[i+3]) for i in range(3)))
+            pairs.append((lower_bound, probe, obstacle))
+    best, closest = float('inf'), None
+    for lower_bound, probe, obstacle in sorted(pairs):
+        if lower_bound > best + .000002:
+            break
+        distance = BRepExtrema_DistShapeShape(probes[probe], obstacles[obstacle])
+        if not distance.IsDone():
+            raise ValueError(f'STEP distance failed for {probe} and {obstacle}')
+        if distance.Value() < best:
+            best, closest = distance.Value(), (probe, obstacle)
+    return {'probe': closest[0], 'obstacle': closest[1], 'distance_mm': round(best, 4)}
+
+
+def mini_interface_checks(alignment, carrier_offset, card_offset):
+    carrier_board, carrier_models = read_step_instances(TMP/'carrier-actual.step')
+    card_board, card_models = read_step_instances(TMP/'card-actual.step')
+    carrier = {ref: transform(solid, carrier_offset) for ref, (_, solid) in carrier_models.items()}
+    card = {ref: transform(solid, card_offset) for ref, (_, solid) in card_models.items()}
+    card_body = transform(card_board, card_offset)
+    sheet = bbox(card_body)
+    socket = carrier.pop('JM1')
+    socket_bounds = bbox(socket)
+    overlap = BRepAlgoAPI_Common(card_body, socket)
+    if not overlap.IsDone():
+        raise ValueError('STEP solid intersection failed at JM1')
+    props = GProp_GProps()
+    BRepGProp.VolumeProperties_s(overlap.Shape(), props)
+    carrier_bottom = bbox(transform(carrier_board, carrier_offset))[2]
+    supports = {}
+    for ref, (x, y) in zip(('H1', 'H2'), alignment['support_centers_plate_mm']):
+        spacer = ring(x, y, PCB_TOP, 4.5, 2.7, MINI_SUPPORT_MM)
+        cap = cyl(x, y, sheet[5], 2.5, 2.4)
+        lower = cyl(x, y, carrier_bottom - 3.0, 2.5, 3.0)
+        supports[ref] = {
+            'spacer_to_card_components': nearest_clearance({'spacer': spacer}, card),
+            'head_and_washer_envelope_to_card_components': nearest_clearance({'cap': cap}, card),
+            'nut_and_washer_envelope_to_carrier_components': nearest_clearance({'nut': lower}, carrier),
+        }
+    return {
+        'scope': 'Nominal STEP geometry. JM1 is one solid in the vendor model; contact spring travel and cam-in fit require a physical check.',
+        'te_card_centerline_from_carrier_mm': MINI_CARD_CENTERLINE_FROM_CARRIER_MM,
+        'card_lowest_to_carrier_laminate_plane_mm': round(min(bbox(s)[2] for s in card.values()) - PCB_TOP, 4),
+        'card_edge_depth_past_modeled_mouth_mm': round(socket_bounds[4] - sheet[1], 4),
+        'card_dielectric_to_jm1_common_volume_mm3': round(props.Mass(), 4),
+        'card_components_to_jm1': nearest_clearance(card, {'JM1': socket}),
+        'card_to_other_carrier_components': nearest_clearance({'laminate': card_body, **card}, carrier),
+        'support_hardware': supports,
+        'top_fastener_envelope_mm': {'diameter': 5.0, 'height': 2.4},
+        'underside_fastener_envelope_mm': {'diameter': 5.0, 'height': 3.0},
+    }
 
 
 def pi_pose(port):return (port['xy'][0]-40-PI_PCIE_Y,PI_NORTH_Y,PI_OFFSET_Z)
@@ -246,7 +320,8 @@ def annotate_render(path):
     small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
     draw.rectangle((55,30,1745,135),fill=(245,247,252))
     draw.text((75,42),'B1 / '+mode+' DOCK ASSEMBLY',font=title,fill='#23364b')
-    line='Actual Pi5 + KiCad geometry | blue FFC: route envelope | nominal spacer geometry'
+    line = ('Low-profile A3 + B1 + Pi 5 | blue FFC: route envelope | nominal spacer geometry'
+            if mode == 'MINI' else 'Actual Pi5 + KiCad geometry | blue FFC: route envelope | nominal spacer geometry')
     draw.text((75,87),line,font=small,fill='#42566d')
     if mode=='CEM':
         draw.text((75,125),'Transparent card: planning envelope only; actual DUT bracket must be fitted.',font=small,fill='#42566d')
@@ -339,7 +414,7 @@ def model_geometry_checks(pi,carrier,card):
             'card_exported_dielectric_body_mm':round(find_pcb_z(card,30,50.95)[1]-find_pcb_z(card,30,50.95)[0],4),
             'nominal_finished_pcb_thickness_mm':{'carrier':1.6,'card':1.0},
             'step_body_note':'Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.',
-            'validation_scope':'OCP solid validity, mounting datums and vertical base clearance. Not a tolerance-stack, fastener, full collision or physical fit certification.'}
+            'validation_scope':'OCP solid validity, mounting datums and vertical base clearance. Local Mini interface results exclude production tolerances and physical fit.'}
 
 def main():
     global OUT
@@ -380,17 +455,21 @@ def main():
     pi=read_step(pi_file);carrier=read_step(TMP/'carrier-actual.step');card=read_step(TMP/'card-actual.step')
     geometry_checks=model_geometry_checks(pi,carrier,card)
     carrier_z=find_pcb_z(carrier,150,108);card_z=find_pcb_z(card,30,50.95)
-    carrier=transform(carrier,(-40,280,PCB_TOP-carrier_z[1]))
+    carrier_offset = (-40, 280, PCB_TOP - carrier_z[1])
+    carrier=transform(carrier,carrier_offset)
     # Card holes and socket datum establish insertion transform, not visual alignment.
     alignment = mini_card_support_alignment(meta)
-    card_dz=PCB_TOP+4.35-card_z[0]
-    card=transform(card,(*alignment['translation_xy_mm'],card_dz))
+    card_dz = PCB_TOP + MINI_SUPPORT_MM - card_z[0]
+    card_offset = (*alignment['translation_xy_mm'], card_dz)
+    card=transform(card,card_offset)
+    geometry_checks['mini_card_support_alignment'] = alignment
+    geometry_checks['mini_mated_interface'] = mini_interface_checks(alignment, carrier_offset, card_offset)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]
     for ref in ('H3','H4','H5','H6'):
         x,y=to_plate(*meta[ref]['xy']);hardware.append(ring(x,y,3,6,3.2,10))
     for ref in ('H1','H2'):
-        x,y=to_plate(*meta[ref]['xy']);hardware.append(ring(x,y,PCB_TOP,4.5,2.7,4.35))
+        x,y=to_plate(*meta[ref]['xy']);hardware.append(ring(x,y,PCB_TOP,4.5,2.7,MINI_SUPPORT_MM))
     for x,y in [(8,8),(182,8),(8,227),(182,227)]:hardware.append(cyl(x,y,-8,6,8))
     fixed.append(('hardware',compound(hardware)))
     shared_mesh=[(mesh(s),COLORS[k],1) for k,s in fixed] if not args.skip_render else []
@@ -413,9 +492,8 @@ def main():
             render(items,OUT/('assembly-'+mode+'-oblique.png'))
             render(items,OUT/('assembly-'+mode+'-top.png'),top=True)
         results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
-    report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':4.35,'mini_support_tolerance':.05,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
+    report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':MINI_SUPPORT_MM,'mini_support_tolerance':MINI_SUPPORT_TOLERANCE_MM,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
     report['geometry_checks']=geometry_checks
-    report['geometry_checks']['mini_card_support_alignment'] = alignment
     report['assembly_step_validity']='OCP BRepCheck_Analyzer passed for both exported assembly compounds' if not args.skip_assembly_step else 'Assembly STEP export/validation not run during this invocation'
     files = [file for mode in ('mini','cem') for file in (
         ([] if args.skip_assembly_step else [f'assembly-{mode}.step.zip'])

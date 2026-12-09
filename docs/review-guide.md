@@ -31,7 +31,7 @@
 
 U1은 DigiKey/Ultra Librarian에서 취득한 동일 BG381 패키지의 모델이며 전기 품번은 `LFE5UM-25F-8BG381C`를 유지합니다. J3은 Hirose, JM1은 TE, JC1은 Samtec의 실제 제조사 모델입니다. A3 추가 IC의 모델은 유통사 패키지 CAD 또는 제조사 도면 기반 STEP입니다. 카드의 기계 검토에는 사용한 모델의 종류와 치수 범위를 함께 확인합니다. 현재 reference별 상태와 DNP·회전·offset은 [TPS2553 기준판 높이·모델 대조](data/a3-x61-fit.json)와 [B1·이전 A3 모델 목록](../review/data/models.json)를 확인합니다.
 
-[벤치 기구 M1](bench-mechanical-design.md)은 공식 Pi 5 모델, 실제 KiCad 보드, 베이스플레이트·지지대·슬라이딩 jaw와 명목 spacer를 조립했습니다. MINI/CEM 두 위치의 STEP·이미지·DXF 및 FFC 길이 계산이 있습니다. X61 내부 구조, 실제 선정 DUT 브래킷·케이블 공차, 나사산·와셔·볼트 머리·냉각기는 전체 실물 조립 검증 범위로 남습니다. [모델 근거와 높이 한계](3d-review.md).
+[벤치 기구 M1](bench-mechanical-design.md)은 공식 Pi 5 모델, 실제 KiCad 보드, 베이스플레이트·지지대·슬라이딩 jaw와 명목 spacer를 조립했습니다. MINI 조립 STEP과 렌더에 현행 저상형 A3가 포함됩니다. H1/H2의 M2 체결 공간과 JM1 접점부 모델의 겹침을 측정했습니다. 각 위치의 STEP·DXF와 FFC 길이 계산을 함께 제공하며 실제 삽입·체결·케이블 공차는 시험 조립에서 확인합니다. [모델 근거와 높이 한계](3d-review.md).
 
 ## 전기·제조 상태를 읽는 기준
 

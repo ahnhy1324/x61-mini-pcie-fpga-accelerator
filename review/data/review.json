@@ -4573,25 +4573,25 @@
           "label": "Mini PCIe 시험 위치 · 전체 조립 사선",
           "path": "3d/bench-mechanics/assembly-mini-oblique.png",
           "step": "3d/bench-mechanics/assembly-mini.step.zip",
-          "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
+          "note": "현행 저상형 A3와 B1, 공식 Pi 5 조립. H1/H2 M2 체결과 JM1 삽입은 기구 문서의 치수와 대조하십시오."
         },
         {
           "label": "Mini PCIe 시험 위치 · 전체 조립 평면",
           "path": "3d/bench-mechanics/assembly-mini-top.png",
           "step": "3d/bench-mechanics/assembly-mini.step.zip",
-          "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
+          "note": "현행 저상형 A3와 B1, 공식 Pi 5 조립. H1/H2 M2 체결과 JM1 삽입은 기구 문서의 치수와 대조하십시오."
         },
         {
           "label": "일반 PCIe 시험 위치 · 전체 조립 사선",
           "path": "3d/bench-mechanics/assembly-cem-oblique.png",
           "step": "3d/bench-mechanics/assembly-cem.step.zip",
-          "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
+          "note": "B1과 공식 Pi 5 조립. 반투명 카드는 DUT 공간 확인용 외형입니다."
         },
         {
           "label": "일반 PCIe 시험 위치 · 전체 조립 평면",
           "path": "3d/bench-mechanics/assembly-cem-top.png",
           "step": "3d/bench-mechanics/assembly-cem.step.zip",
-          "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
+          "note": "B1과 공식 Pi 5 조립. 반투명 카드는 DUT 공간 확인용 외형입니다."
         },
         {
           "label": "베이스 가공 도면",
@@ -5287,7 +5287,7 @@
         {
           "severity": "review",
           "title": "벤치 기구의 실물 검증",
-          "detail": "Pi 5 두 고정 위치, 베이스·지지대·브래킷, 명목 47.02 mm FFC 경로를 모델링했습니다. 실제 케이블 삽입·굽힘 공차, 체결 및 DUT 하중은 시험 조립으로 확인해야 합니다.",
+          "detail": "현행 A3를 포함한 MINI 조립과 CEM 조립을 검토했습니다. JM1 접점부는 삽입 시험이 필요합니다. FFC 굽힘, M2 체결 및 DUT 하중은 실제 조립으로 확인합니다.",
           "basis": "docs/bench-mechanical-design.md / mechanics.json"
         }
       ],
@@ -5821,15 +5821,15 @@
           "path": "3d/bench-mechanics/assembly-cem.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-cem.step.zip",
-          "sha256": "ee5397f902af0e160de988288912c734958c3864a1d9ed339eede8102a1e2443",
-          "bytes": 38466260
+          "sha256": "98144b7d33a506903c36fdd52e995c772ba8bd859a4b090f3fd46bfc032edcf6",
+          "bytes": 38479783
         },
         {
           "path": "3d/bench-mechanics/assembly-mini.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-mini.step.zip",
-          "sha256": "21ce560bb6e1bd0af6c18771ac2c045390578058460100ab7ef16f07ea005dcf",
-          "bytes": 46469094
+          "sha256": "41c4d2e28267b1e53f6fcbf883e8bd297298969fb68f57414cf7b95d5e9da4e7",
+          "bytes": 46825114
         },
         {
           "path": "3d/bench-mechanics/baseplate-drawing.svg",
@@ -5884,8 +5884,8 @@
           "path": "3d/bench-mechanics/mechanics.json",
           "kind": "벤치 기구",
           "label": "mechanics.json",
-          "sha256": "fdec8457a1d260239c432019dd7e373b9826f51da6170a68a883fd8561dfcac2",
-          "bytes": 10596
+          "sha256": "c59d04f1c4ed522ee1bc2bd5b7dbb1d59c14e06d470b94c5af7589c77e7fe0b3",
+          "bytes": 12562
         },
         {
           "path": "3d/bench-mechanics/REFERENCE-cem-short-card-envelope.step",
