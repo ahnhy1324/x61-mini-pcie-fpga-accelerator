@@ -22,29 +22,23 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#overview">B1 벤치</a><a href="#visual">B1 도면</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·열 검토 이력</a><a href="manufacturing.html">제작 견적</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="current-a3" aria-labelledby="current-a3-title">
-<div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md">변경 내용과 검증 결과</a></div>
+<div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
 <div class="summary">
 <article class="summary-card" id="current-schematic">
 <div class="intro"><div><h3>17장 회로도와 KiCad 원본</h3><label for="currentSchematicView">시트</label> <select id="currentSchematicView"></select></div></div>
 <div class="mini-images">
 <figure><img id="currentSchematicImage" alt=""><figcaption id="currentSchematicCaption"></figcaption></figure>
-<figure><img src="a3-direct-monitor/a3-u2-low-profile-3d.png" alt="저상형 U2와 주변 부품의 하면 3D" data-zoom="저상형 A3 · 하면 3D"><figcaption>U2 하면 조립 3D</figcaption></figure>
+<figure><img src="a3-direct-monitor/a3-tmp303c-tps3898-3d.png" alt="저상형 A3의 U42와 U44 주변 하면 3D" data-zoom="저상형 A3 · U42/U44 하면 3D"><figcaption>열 보호 회로 하면 조립 3D</figcaption></figure>
 </div>
 <div class="card-note"><a href="../docs/schematics/x61-accelerator-A3-U2-low-profile.pdf">전체 벡터 PDF</a><a href="../hardware/x61_accel_a3/x61_accel.kicad_pro">KiCad 프로젝트</a><a href="../hardware/x61_accel_a3/x61_accel.kicad_pcb">KiCad PCB</a></div>
 </article>
 <article class="summary-card" id="current-artwork">
-<div class="intro"><h3>Gerber·드릴·실장 검토</h3></div>
-<div class="mini-images"><figure><img src="a3-direct-monitor/a3-u2-low-profile-cam.png" alt="저상형 U2 랜드의 하면 Gerber 재읽기" data-zoom="저상형 A3 · U2 하면 Gerber"><figcaption>U2 하면 거버 재읽기</figcaption></figure></div>
-<div class="card-note"><a href="a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip">KiCad·Gerber·PTH/NPTH·BOM/CPL·조립 STEP ZIP</a><a href="../docs/data/a3-u2-low-profile.json">넷리스트·CAM·설치 검사</a></div>
+<div class="intro"><div><h3>Gerber·드릴·실장 검토</h3><label for="currentArtworkView">아트웍</label> <select id="currentArtworkView"></select></div></div>
+<div class="mini-images"><figure><img id="currentArtworkImage" alt=""><figcaption id="currentArtworkCaption"></figcaption></figure><figure><img src="a3-direct-monitor/a3-tmp303c-tps3898-cam.png" alt="U42와 U44 랜드의 하면 Gerber 재읽기" data-zoom="저상형 A3 · U42/U44 하면 Gerber"><figcaption>U42/U44 하면 거버 확대</figcaption></figure></div>
+<div class="card-note"><a href="a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip">KiCad·Gerber·PTH/NPTH·BOM/CPL·조립 STEP ZIP</a><a href="a3-tps3898-cam-assembly-rfq.zip">제작·조립 견적 자료</a><a href="assembly.html?board=card-a3&amp;ref=U44">부품·핀·네트 지도</a><a href="../docs/data/a3-tmp303c-tps3898.json">넷리스트·배선·CAM 검사</a></div>
 </article>
 </div>
 <p class="info-strip" id="current-x61-fit">U2 최대 높이는 1.00 mm입니다. X61 장착과 첫 링크 기동은 실물 확인이 필요합니다. <a href="../docs/a3-u2-low-profile.md#입력-복귀와-pcie">입력 전원과 타이밍</a></p>
-<article class="pane">
-<h3>TMP303C + TPS3898A 열 보호 시험판</h3>
-<p>8층 배선 완료 · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p>
-<p>U44가 온도 센서의 출력을 받아 INPUT_OK를 제어합니다. X61·B1 첫 기동과 저전압 복귀 파형은 실물에서 확인합니다.</p>
-<div class="card-note"><a href="a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip">KiCad·17장 회로도·Gerber·BOM/CPL·STEP</a><a href="a3-direct-monitor/A3-TMP303C-TPS3898-sheets.pdf">전원 감시와 시퀀서 15–16쪽</a><a href="a3-direct-monitor/a3-tmp303c-tps3898-cam.png">하면 Gerber 확대</a><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">회로 계산과 검사 결과</a></div>
-</article>
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1-review.pdf">B1 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">Mini 조립 STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a></div></section>
@@ -89,9 +83,18 @@ function showCardSchematic(){
   $('currentSchematicCaption').innerHTML=link(cardSheets.pdf+'#page='+page.page,'이 페이지 PDF')+link(page.source,'KiCad 원본');
 }
 options($('currentSchematicView'),cardSheets.pages,page=>String(page.page).padStart(2,'0')+' · '+page.title);
-$('currentSchematicView').value='1';
+$('currentSchematicView').value='15';
 $('currentSchematicView').addEventListener('change',showCardSchematic);
 showCardSchematic();
+const cardArtwork=review.currentA3Artwork;
+function showCardArtwork(){
+  const artwork=cardArtwork[Number($('currentArtworkView').value)];
+  setImage('currentArtworkImage',artwork.path,'저상형 A3 · '+artwork.label);
+  $('currentArtworkCaption').textContent=artwork.label;
+}
+options($('currentArtworkView'),cardArtwork,artwork=>artwork.label);
+$('currentArtworkView').addEventListener('change',showCardArtwork);
+showCardArtwork();
 function showSchematic(){const p=bench,s=p.pages[Number($('schematicView').value)||0];setImage('schematicImage',s?.path,`${p.shortTitle} · ${s?.page||''}페이지 ${s?.title||''}`);$('schematicCaption').innerHTML=escapeHTML(s?.role||'')+link(p.pdf+'#page='+s.page,'이 페이지의 벡터 PDF')+link(s.source,'KiCad 원본')}
 function showModels(){const p=bench,query=$('modelSearch').value.trim().toLowerCase(),filter=$('modelFilter').value;const rows=p.models.filter(m=>(filter==='all'||m.status===filter)&&JSON.stringify(m).toLowerCase().includes(query));$('modelRows').innerHTML=rows.map(m=>`<tr><td class="nowrap"><strong>${escapeHTML(m.ref)}</strong>${m.dnp?' '+badge('DNP'):''}<br><span class="muted">${escapeHTML(m.side||'')}</span></td><td>${badge(statusNames[m.status]||m.status,m.status==='missing'?'blocked':m.status==='approximate'?'review':'neutral')}</td><td><code>${escapeHTML(m.model||m.footprint||'')}</code>${m.note?`<br>${escapeHTML(m.note)}`:''}${m.source?`<br>${link(m.source,'모델 근거')}`:''}</td></tr>`).join('')||'<tr><td colspan="3">조건에 맞는 부품이 없습니다.</td></tr>'}
 function initializeBench(){const p=bench;options($('modelView'),p.views,x=>x.label);options($('artworkView'),p.artwork,x=>x.label);options($('schematicView'),p.pages,x=>`${String(x.page).padStart(2,'0')} · ${x.title}`);$('stackCaption').textContent=p.stackNote;$('stack').innerHTML=p.copperLayers.map(layer=>`<button data-layer="${escapeHTML(layer)}"><span>${escapeHTML(layer)}</span><small>층 보기</small></button>`).join('');$('processFacts').innerHTML=p.processFacts.map(f=>`<p class="small"><strong>${escapeHTML(f.label)}</strong> · ${escapeHTML(f.value)}</p>`).join('');$('modelCounts').innerHTML=Object.keys(statusNames).map(s=>{const n=p.models.filter(m=>m.status===s).length;return n?`<span>${statusNames[s]} <strong>${n}</strong></span>`:''}).join('');$('assemblyNote').textContent=p.assemblyNote;$('modelSearch').value='';$('modelFilter').value='all';showModel();showArt();showSchematic();showModels()}

@@ -1,6 +1,6 @@
 # Gerber·아트워크 검토 — A3 / B1
 
-현행 가속카드 A3 8층과 벤치 B1 4층의 배선을 완료했습니다. KiCad ERC, DRC, 회로도–PCB 대조 및 미연결은 양쪽 모두 0건입니다. 제조 승인과 실물 시험은 남아 있습니다. [A3 현행 CAM·검사 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [B1 CAM·검사 ZIP](../review/b1-cam-assembly-rfq.zip)
+현행 가속카드 A3 8층과 벤치 B1 4층의 배선을 완료했습니다. KiCad ERC, DRC, 회로도–PCB 대조 및 미연결은 양쪽 모두 0건입니다. 제조 승인과 실물 시험은 남아 있습니다. [A3 현행 CAM·검사 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1 CAM·검사 ZIP](../review/b1-cam-assembly-rfq.zip)
 
 | 항목 | 가속카드 A3 | 인터페이스 벤치 B1 |
 |---|---|---|
@@ -13,11 +13,11 @@
 
 ## 출력과 비교 방법
 
-[현행 카드 CAM](../review/a3-routed-cam-rfq.zip)과 [현행 벤치 CAM](../review/b1-cam-assembly-rfq.zip)은 동박, 양면 마스크·실크·페이스트와 Edge.Cuts의 Gerber X2 및 PTH/NPTH Excellon을 포함합니다. Gerbonara로 Gerber·Excellon을 다시 읽어 층별 이미지와 합성도를 만들었습니다. KiCad에서 직접 출력한 CAD 도면도 옆에서 확인할 수 있습니다.
+[현행 카드 CAM](../review/a3-tps3898-cam-assembly-rfq.zip)과 [현행 벤치 CAM](../review/b1-cam-assembly-rfq.zip)은 동박, 양면 마스크·실크·페이스트와 Edge.Cuts의 Gerber X2 및 PTH/NPTH Excellon을 포함합니다. Gerbonara로 Gerber·Excellon을 다시 읽어 층별 이미지와 합성도를 만들었습니다. KiCad에서 직접 출력한 CAD 도면도 옆에서 확인할 수 있습니다.
 
-현행 A3의 15개 거버와 PTH·NPTH, 현행 B1의 11개 거버와 PTH·NPTH를 KiCad에서 다시 출력했습니다. 양쪽에서 외곽 위치는 CAD와 0.01 mm 이내로 일치했고, 드릴 홀·슬롯은 A3 651개와 B1 292개를 각각 대조했습니다. [A3 층별 거버 및 드릴](../review/index.html#current-artwork)
+현행 A3의 15개 거버와 PTH·NPTH, 현행 B1의 11개 거버와 PTH·NPTH를 KiCad에서 다시 출력했습니다. 양쪽에서 외곽 위치는 CAD와 0.01 mm 이내로 일치했고, 드릴 홀·슬롯은 A3 656개와 B1 292개를 각각 대조했습니다. [A3 층별 거버 및 드릴](../review/index.html#current-artwork)
 
-색상은 렌더러의 레이어 표시입니다. 실제 기판색과 표면처리는 제조 명세에서 확인합니다. [A3 상면 비교](../review/a3-direct-monitor/a3-routed-top-cam.png) · [A3 하면 비교](../review/a3-direct-monitor/a3-routed-bottom-cam.png) · [B1 상면 비교](../review/assets/artwork/bench/REVIEW_ONLY_top-comparison.png) · [B1 하면 비교](../review/assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png)
+색상은 렌더러의 레이어 표시입니다. 실제 기판색과 표면처리는 제조 명세에서 확인합니다. [A3 열 보호 회로의 하면 거버](../review/a3-direct-monitor/a3-tmp303c-tps3898-cam.png) · [TPS2553 기준판 상면 비교](../review/a3-direct-monitor/a3-routed-top-cam.png) · [B1 상면 비교](../review/assets/artwork/bench/REVIEW_ONLY_top-comparison.png) · [B1 하면 비교](../review/assets/artwork/bench/REVIEW_ONLY_bottom-comparison.png)
 
 ## 적층·임피던스·배선
 

@@ -38,7 +38,7 @@ DESCRIPTIONS={
     'usb_jtag':('JTAG 전압 변환과 선택','1.8V 변환, 외부 JTAG/USB 경로 선택 및 전원 정상 상태 격리'),
     'power_sense_main':('입력·IO·core 전압 감시','TPS386000 정밀 전압 감시 및 전원 안정 지연'),
     'power_sense_analog':('아날로그 전압 감시','SERDES 및 보조 아날로그 전원의 정밀 저전압 감시'),
-    'power_sequence':('전원 순서와 전체 정상 판정','입력 → IO → core → aux 순서와 전체 전원 정상 판정'),
+    'power_sequence':('전원 순서와 전체 정상 판정','전원 순서, U42/U44 열 보호, 전체 전원 정상 판정'),
     'power_kelvin':('부하 전압 감지 지점','구리 net-tie와 전용 전압 감지선'),
     'pcie_interface_bench':('벤치 구성과 시트 안내','Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내'),
     'mini_socket':('Mini PCIe 시험 경로','JH1–JM1 lane·clock·sideband, DET_WAKE와 선택적 USB 데이터'),
@@ -84,11 +84,11 @@ def export(key):
         pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-baseline.pdf'
     if key=='card-a3':
         pdf=ROOT/f'docs/schematics/x61-accelerator-{rev}-U2-low-profile.pdf'
-        package_path=ROOT/'review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip'
+        package_path=ROOT/'review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip'
         with ZipFile(package_path) as package:
             for _,path in sheets:
                 assert package.read('Hardware/Card/'+path.name).replace(b'\r\n', b'\n') == path.read_bytes().replace(b'\r\n', b'\n'), path
-            pdf.write_bytes(package.read('Evidence/a3-schematic.pdf'))
+            pdf.write_bytes(package.read('Evidence/sheets.pdf'))
     else:
         pdf.parent.mkdir(parents=True,exist_ok=True)
         subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)

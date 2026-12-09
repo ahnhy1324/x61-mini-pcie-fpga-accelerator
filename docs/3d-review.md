@@ -4,7 +4,11 @@
 
 현행 A3의 패키지·장착면·높이는 아래 STEP 측정표에서 확인합니다. `review/data/models.json`의 카드 항목은 이전 A3 기준판의 모델 기록입니다.
 
-## 현행 A3 X61 장착 공간
+## 저상형 A3 X61 장착 공간
+
+저상형 시험판의 CPL과 조립 STEP에는 실장 Ref 273개가 일치한다. U2의 명목 모델 높이는 1.00 mm이고, U44의 모델은 0.63 mm, 제조사 패키지 높이 상한은 0.60 mm다. R1·R2·C166은 미실장이다. 아래 TPS2553 판본의 U2 초과 높이는 변경 전 측정값이며, X61 실삽입 및 하부 섀시 여유는 확인이 필요하다. [저상형 STEP와 검증 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [하면 조립 3D](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png)
+
+## TPS2553 기준판의 기구 측정
 
 현재 리뷰 ZIP의 조립 STEP 269개 모델을 CPL과 비교했다. 하면 IC U2는 부품 도면 최대 1.45 mm로 Full-Mini 높이 한도 1.35 mm를 초과한다. U14는 상면으로 이동했고 Microchip 도면에서 만든 STEP 모델은 0.75 mm, 도면 상한은 0.80 mm다. U8은 WSON으로 변경했다. 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U31도 WSON으로 변경해 제조사 최대 0.80 mm, 공용 조립 모델에서 0.82 mm다. U40 SC-70은 조립 STEP과 제조사 도면에서 1.10 mm다. J3 쉘은 현행 조립 STEP의 라미네이트 하면에서 0.3512 mm 돌출된다. [장착 검토](a3-x61-fit.md) · [부품별 STEP 측정](data/a3-x61-fit.json)
 
@@ -12,12 +16,13 @@
 
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
-| X61 가속카드 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [현행 A3 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
+| 저상형 A3 | [열 보호 회로 하면](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png) | [현행 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)의 `Evidence/assembly.step` |
+| TPS2553 기준판 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [TPS2553 기준판 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
 | 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
-이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 현행 카드의 실장면·명목 모델 높이·부품 도면 상한은 [A3 STEP 측정 기록](data/a3-x61-fit.json)에 있다. [B1과 이전 A3의 모델 경로·변환·DNP 및 분류](../review/data/models.json)
+이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. TPS2553 기준판의 실장면·명목 모델 높이·부품 도면 상한은 [A3 STEP 측정 기록](data/a3-x61-fit.json)에 있다. [B1과 이전 A3의 모델 경로·변환·DNP 및 분류](../review/data/models.json)
 
-현행 PCB에는 A3 풋프린트 308개, B1 풋프린트 53개가 있습니다. 이 수에 접점·장착홀·넷타이·미실장 부품이 포함됩니다. 각 실장 위치와 패드는 [부품 지도](../review/assembly.html)에서, A3 실장 대상 모델 269개는 위 STEP에서 확인할 수 있습니다.
+저상형 A3 PCB의 풋프린트는 313개, TPS2553 기준판은 308개, B1은 53개입니다. 이 수에 접점·장착홀·넷타이·미실장 부품이 포함됩니다. 각 실장 위치와 패드는 [부품 지도](../review/assembly.html)에서, TPS2553 기준판 실장 대상 모델 269개와 저상형 273개는 해당 STEP에서 확인할 수 있습니다.
 
 | 분류 | 의미 |
 |---|---|

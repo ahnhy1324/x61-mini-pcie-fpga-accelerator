@@ -2,9 +2,9 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**이 브랜치의 A3는 U2가 TPS259470A인 저상형 8층 시험판입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
+**편집 원본은 TPS259470A와 TMP303C + TPS3898A를 쓰는 저상형 8층 A3입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 배선 수정 이력, EMI·열·노이즈 상세 화면, PCBWay 카드 견적은 TPS2553을 쓰는 메인 브랜치의 설계 기록입니다. [메인 브랜치 검토 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main) · [견적 화면](review/manufacturing.html)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 저상형 A3 견적 자료는 최신 PCB의 168개 Type VII 좌표와 273개 실장 Ref를 사용합니다. EMI·노이즈 화면의 PCB 기하는 최신 보드에서 다시 측정했고, TPS2553 기준판의 열·기동 계산은 이력으로 표시합니다. [메인 브랜치 검토 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main) · [견적 화면](review/manufacturing.html#current-a3-rfq) · [저상형 A3 제작·조립 ZIP](review/a3-tps3898-cam-assembly-rfq.zip)
 
 **[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. 일반 PCIe 소켓의 접지 수정 전후도 담았습니다. [접지 기준면 확대](review/assets/artwork/bench-launch-comparison.png) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
@@ -30,21 +30,21 @@ KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_
 | [USB-C 하드웨어](docs/usb-c-hardware-design.md) · [전원 선택](docs/card-source-selection.md) | 카드 내 포트·브리지·보호·전류 허가·역류 방지 |
 | [정밀 전원 설계](docs/card-power-design.md) · [과열 보호](docs/thermal-environment-design.md) | 감시 임계값, 60°C 차단·50°C 복귀, 기동 순서와 동적 검증 |
 | [EMI·노이즈 기하 검사](docs/emi-noise-layout.md) · [전원 기동 시간](docs/power-startup-timing.md) | SW/감지선·기준면·실제 접지 경로 및 cold-boot 확인 조건 |
-| [제작 견적](docs/manufacturing-estimate.md) | PCBWay 카드 / JLCPCB 벤치 5·10·20장 가격과 미포함 항목 |
+| [저상형 A3 제작·조립 견적](docs/manufacturing/a3-tps3898-rfq.md) · [TPS2553·B1 가격 기록](docs/manufacturing-estimate.md) | 5·10·20장 예산과 가공·조립 검토 범위 |
 | [B1 배선 설계](docs/bench-routing.md) | 실제 공급업체 적층, 임피던스 계산, 차동·귀환·Kelvin·전압강하 |
 | [검토 화면](docs/review-guide.md) · [회로도 검토](docs/schematic-review.md) | 현재 산출물과 회로 읽는 방법 |
 | [3D·기구 검토](docs/3d-review.md) · [모델 출처](docs/library-sources.md) | 제조사/동일 패키지 모델 및 추가 IC 모델 확보 상태 |
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
+| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.
 
 ## 검증과 남은 범위
 
-현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, PCBWay 공개 계산에서 메인 브랜치의 TPS2553 A3 기판 5장과 한국 DHL은 $968.58입니다. 제조사 CAM 검토 뒤 단면과 금액을 확정합니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md) · [메인 A3 제작 검토 ZIP](review/a3-routed-cam-rfq.zip).
+현재 카드 작업 파일은 [8층 맞춤 요청 단면](docs/card-eight-layer-stack.md), 벤치는 [JLC04161H-3313, 4층 nominal 1.6 mm](hardware/pcie_interface_bench/jlc-primary-sources/README.md)을 사용합니다. 카드 외층 임피던스 계산의 출발점인 기존 JLC 6층 기록은 제조사 승인값이 아닙니다. 실제 압착 단면·동박·완성 접점 두께와 공정별 임피던스는 제조사 확인 대상이며, PCBWay 공개 계산에서 메인 브랜치의 TPS2553 A3 기판 5장과 한국 DHL은 $968.58입니다. 제조사 CAM 검토 뒤 단면과 금액을 확정합니다. [견적·전체 부품비 예산](docs/manufacturing-estimate.md) · [저상형 A3 가공 조건과 견적](docs/manufacturing/a3-tps3898-rfq.md).
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 

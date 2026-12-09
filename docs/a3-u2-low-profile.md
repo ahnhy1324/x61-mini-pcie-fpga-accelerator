@@ -1,5 +1,9 @@
 # A3 U2 저상형 시험판과 X61 첫 기동 조건
 
+[현행 TMP303C + TPS3898A 시험판](#tmp303c--tps3898a-개선-시험판) · [같은 판본의 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
+
+## 이전 TMP302 시험판과 U2 변경
+
 U2를 TI TPS259470ARPWR로 바꾸고 Sheet 2와 8층 PCB를 갱신했다. 조립 STEP의 U2 높이는 **1.00 mm**로 하면 한도 1.35 mm까지 **0.35 mm**가 남는다. C167 680 pF는 보호 출력의 상승 속도를 설정하고, C168 220 nF는 하면에서 IN–GND의 바이패스를 보강한다. IO_OK 비아를 0.30 mm 옮겼다. 카드 실물 삽입 여유는 X61 소켓과 하부 섀시에서 확인한다. [TI 전기 특성과 RPW0010A 도면](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [TDK C168 규격](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X6S1A224K030BC)
 
 [시험판 KiCad·회로도·3D·Gerber·Drill·IPC-D-356·BOM/CPL](../review/a3-direct-monitor/A3-U2-LOW-PROFILE-ENGINEERING.zip) · [Sheet 2 확대](../review/a3-direct-monitor/a3-u2-low-profile-schematic.png) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-u2-low-profile-cam.png) · [하면 조립 3D 확대](../review/a3-direct-monitor/a3-u2-low-profile-3d.png)
@@ -40,11 +44,11 @@ TMP303CDRLR은 전원 투입 직후 `THERMAL_FAULT_H`를 HIGH로 두고 온도 �
 
 독립 거버 재읽기에서 15개 레이어와 드릴·장공 656개를 대조했다. U1 구리·마스크 381개와 U42/Q1/R167의 랜드 6/3/2개가 PCB 좌표에 맞는다. C166은 미실장으로 표시하며 재시험용 구리·마스크 두 곳은 남기고 페이스트 개구는 제거했다. 새 관통 비아 3곳은 SMT 랜드 밖에 있다. CPL과 STEP의 실장 부품은 각각 272개이며, Q1은 Toshiba VESM 치수를 바탕으로 작성한 0.50 mm 명목 모델이다. [Toshiba 패키지 치수](https://toshiba.semicon-storage.com/ap-en/semiconductor/design-development/package/detail.VESM.html) · [시험판 하면 CAM 확대](../review/a3-direct-monitor/a3-tmp303c-cam.png) · [Sheet 15–16 벡터 PDF](../review/a3-direct-monitor/A3-TMP303C-sheets.pdf)
 
-**[TMP303C 배선 완료 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-ROUTED-ENGINEERING.zip)**에서 시험판 KiCad 원본, 17장 회로도, Gerber·Drill·IPC-D-356, BOM/CPL, 조립 STEP과 검사 보고서를 함께 엽니다. 이 페이지 상단의 저상형 ZIP은 TMP302 열 보호 구성을 사용한다. TMP303C 시험판의 출도 전에는 Q1이 완전히 열릴 때 `INPUT_OK`가 실제 상승하는지, 고온 투입과 brownout 중 전체 I/O Enable이 LOW로 유지되는지, X61에서 첫 링크가 기동하는지 확인한다.
+**[TMP303C 배선 완료 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-ROUTED-ENGINEERING.zip)**에서 시험판 KiCad 원본, 17장 회로도, Gerber·Drill·IPC-D-356, BOM/CPL, 조립 STEP과 검사 보고서를 함께 엽니다. U2 변경을 처음 확인한 TMP302 판본은 위의 이력에 있다. TMP303C 시험판의 출도 전에는 Q1이 완전히 열릴 때 `INPUT_OK`가 실제 상승하는지, 고온 투입과 brownout 중 전체 I/O Enable이 LOW로 유지되는지, X61에서 첫 링크가 기동하는지 확인한다.
 
 ## TMP303C + TPS3898A 개선 시험판
 
-**[KiCad·17장 회로도·Gerber/Drill·IPC-D-356·BOM/CPL·STEP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)** · [전원 감시·시퀀서 15–16쪽](../review/a3-direct-monitor/A3-TMP303C-TPS3898-sheets.pdf) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-tmp303c-tps3898-cam.png)
+**[KiCad·17장 회로도·Gerber/Drill·IPC-D-356·BOM/CPL·STEP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)** · [전원 감시·시퀀서 15–16쪽](../review/a3-direct-monitor/A3-TMP303C-TPS3898-sheets.pdf) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-tmp303c-tps3898-cam.png) · [하면 조립 3D 확대](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png) · [제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
 
 U42 TMP303C의 출력과 X61 입력 감시기 U20 사이에 U44 TPS3898ADRYR을 쓴다. U44의 SENSE는 U42.3, EN_N은 GND, OUT_N은 INPUT_OK에 연결한다. CT는 개방하고 C169 100 nF를 VCC–GND에 추가했다. TPS3898A는 SENSE가 0.5 V를 넘으면 INPUT_OK를 당기고, U20도 입력 저전압이나 자기 CT2 지연 중 같은 망을 LOW로 유지한다. R167은 U42 출력이 끊어졌을 때 SENSE를 HIGH로 당긴다. [TI TPS3898 표 2와 핀 기능](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=12) · [C169 규격](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC)
 
@@ -58,5 +62,7 @@ U42 TMP303C의 출력과 X61 입력 감시기 U20 사이에 U44 TPS3898ADRYR을 
 TMP303C의 60/50°C 및 −20/−10°C 조건과 U20의 C147 2.2 nF·C166 미실장 설정을 적용했다. U44 CT 개방의 전형 지연은 차단 약 40 µs, 해제 약 16 µs이며 센서 최초 변환 20–35 ms와 구분한다. 이 수치는 최악 기동 시간의 보증이 아니다. U44 전원 초기화가 지연되거나 저전압으로 들어가면 U20의 입력 감시와 CT2가 선행 억제를 담당한다. 빠른 재인가에서도 TP7·TP35·U42 OUT·U4 EN을 동시 측정해 유효 EN 펄스가 없는지 확인한다. 고온 운전 중 센서 변환은 약 1초 간격이므로 U1과 센서의 온도차 및 차단 후 상승량도 측정한다. [TI TMP303 §7.5·§8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=5) · [TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6) · [TPS386000 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=7) · [TPS62825A EN 규격](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=6)
 
 8층 PCB에서 U44와 C169의 배선을 마쳤다. GND 비아 한 곳을 (105.550, 102.660) → (105.570, 102.690) mm로 옮겨 센서 출력에 썼고 인접 저항의 접지는 기존 접지 경로로 이었다. 새 구멍은 없다. 추가 배선은 수평·수직·45°이며, PCIe·REFCLK·USB의 기준면 검토 구간 24곳은 직전 Q1 시험판과 일치했다. 전체 기준면 동박은 In1에서 1.54 mm², In6에서 0.51 mm² 줄었다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. [배선·넷리스트·제조 검사 수치](data/a3-tmp303c-tps3898.json)
+
+기존 배선에는 수평·수직·45°에 해당하지 않는 국부 인출 선분이 451개 남아 있다. F.Cu 116개, B.Cu 204개와 네 개 내층의 131개다. 45.1°를 초과하는 두 직선 트랙의 꺾임은 0곳이다. 전체 각도 목록은 검토 ZIP의 `Evidence/angles.json`에 있다.
 
 독립 거버 재읽기에서 15개 레이어와 홀·슬롯 656개를 대조했다. U1·U44·C169의 동박과 마스크는 381/6/2개이며, C166의 페이스트 개구는 0개다. CPL과 STEP의 실장 참조번호는 273개로 일치한다. U44의 제조사 높이 상한은 0.60 mm이고, 같은 패키지의 KiCad STEP 외형은 0.63 mm다. X61에서의 실제 하면 여유, 온도 차단·brownout 및 PCIe 첫 링크는 시제품에서 확인한다. [TI DRY0006A 기구도](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=32)

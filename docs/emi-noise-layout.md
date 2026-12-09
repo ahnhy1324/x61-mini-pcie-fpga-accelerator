@@ -1,6 +1,6 @@
 # A3 EMI·노이즈·환경 기하 검토
 
-현행 A3의 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 전체 배선과 함께 다시 대조했다. U40·C93 전원 수정 때의 검사도 따로 남겼다. [현행 배선 검사](data/a3-routed-review.json) · [U40 수정 당시 검사](data/a3-u40-sc70-review.json)
+현행 저상형 A3에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 대조했다. U44와 C169을 추가한 뒤 창 안의 동박 공백과 중심선 검사는 직전 시험판과 일치했다. 아래 U40과 U32 변경 수치는 TPS2553 기준판의 작업 기록이다. [현행 배선과 열 보호](data/a3-tmp303c-tps3898.json) · [U40 수정 당시 검사](data/a3-u40-sc70-review.json)
 
 앞선 U31 변경에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳이 직전 판과 동일했다. [U31 실측 대상과 동박 검토](data/a3-u31-wson-review.json)
 
@@ -8,7 +8,7 @@
 
 In3 전원 배선 수정 뒤 `CORE_1V1` 포어를 다시 채웠다. PCIe·REFCLK·USB 2.0의 기준면 창 24곳과 U32 스위칭 배선 기하는 직전 판본과 일치한다. 전원 순시 여유와 X61 내부 온도는 시제품에서 측정한다. [배선·전원 모델 비교](data/a3-feed-corridor-review.json)
 
-## 현행 U32 스위칭 노드와 VOS 배선
+## U32 스위칭 노드와 VOS 배선 수정 이력
 
 TI는 노이즈 결합을 줄이도록 TPS62162의 VOS를 짧게 연결하고 스위칭 노드와 인덕터에서 이격할 것을 권한다. B.Cu에서 U32.7–L4.1의 폭 0.30 mm 스위칭 배선과 U32.6–C138.1의 폭 0.15 mm 출력 감지선을 수평·수직·45°로 다시 그렸다. 감지점은 C138 출력 랜드다. 두 경로는 B.Cu 안에서 연결된다. [TPS62162 §11.1](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=26) · [동박 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)
 

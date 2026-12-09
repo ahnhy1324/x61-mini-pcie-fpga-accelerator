@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 [저상형 A3](../review/index.html#current-a3)에 U2가 TPS259470A인 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 양면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
+첫 화면의 [저상형 A3](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A를 적용한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
 
 [B1 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 29개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다.
 
@@ -29,7 +29,7 @@
 
 ## 모델과 기구의 범위
 
-U1은 DigiKey/Ultra Librarian에서 취득한 동일 BG381 패키지의 모델이며 전기 품번은 `LFE5UM-25F-8BG381C`를 유지합니다. J3은 Hirose, JM1은 TE, JC1은 Samtec의 실제 제조사 모델입니다. A3 추가 IC의 모델은 유통사 패키지 CAD 또는 제조사 도면 기반 STEP입니다. 카드의 기계 검토에는 사용한 모델의 종류와 치수 범위를 함께 확인합니다. 현재 reference별 상태와 DNP·회전·offset은 [현행 A3 높이·모델 대조](data/a3-x61-fit.json)와 [B1·이전 A3 모델 목록](../review/data/models.json)를 확인합니다.
+U1은 DigiKey/Ultra Librarian에서 취득한 동일 BG381 패키지의 모델이며 전기 품번은 `LFE5UM-25F-8BG381C`를 유지합니다. J3은 Hirose, JM1은 TE, JC1은 Samtec의 실제 제조사 모델입니다. A3 추가 IC의 모델은 유통사 패키지 CAD 또는 제조사 도면 기반 STEP입니다. 카드의 기계 검토에는 사용한 모델의 종류와 치수 범위를 함께 확인합니다. 현재 reference별 상태와 DNP·회전·offset은 [TPS2553 기준판 높이·모델 대조](data/a3-x61-fit.json)와 [B1·이전 A3 모델 목록](../review/data/models.json)를 확인합니다.
 
 [벤치 기구 M1](bench-mechanical-design.md)은 공식 Pi 5 모델, 실제 KiCad 보드, 베이스플레이트·지지대·슬라이딩 jaw와 명목 spacer를 조립했습니다. MINI/CEM 두 위치의 STEP·이미지·DXF 및 FFC 길이 계산이 있습니다. X61 내부 구조, 실제 선정 DUT 브래킷·케이블 공차, 나사산·와셔·볼트 머리·냉각기는 전체 실물 조립 검증 범위로 남습니다. [모델 근거와 높이 한계](3d-review.md).
 
@@ -43,7 +43,7 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 
 ## 산출물과 정본
 
-이 브랜치의 A3 기본 검토본은 TPS259470A 저상형 카드다. TMP303C + TPS3898A 개선 회로는 별도 시험 ZIP에서 열 수 있다. [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md) · [TPS2553 A3의 제작·조립 견적](../review/manufacturing.html)
+이 브랜치의 A3 편집 원본과 검토본에는 TPS259470A · TMP303C · TPS3898A가 들어 있다. 처음의 TMP302 판본과 Q1 중간 시험판은 변경 이력에서 확인할 수 있다. [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md) · [저상형 A3 제작·조립 견적](manufacturing/a3-tps3898-rfq.md)
 
 | 위치 | 용도 |
 |---|---|
@@ -78,7 +78,9 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 
 `validate.ps1`은 현행 `hardware/x61_accel_a3/x61_accel.kicad_sch`와 같은 프로젝트의 8층 PCB를 검사합니다. ERC, PCB DRC·회로도 대조 및 XML 넷리스트는 `build/a3-validation/`에 출력합니다. 이전 A3 기준판 검사를 재현할 때는 `validate.ps1 -Baseline`을 사용합니다.
 
-CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 저상형 A3의 PDF와 시트 미리보기는 검토 ZIP의 `Evidence/a3-schematic.pdf`에서 내보냅니다. B1은 KiCad PDF로 다시 출력하고 변경된 PDF를 B1 검토 ZIP에도 넣습니다.
+CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 저상형 A3의 PDF와 시트 미리보기는 검토 ZIP의 `Evidence/sheets.pdf`에서 내보냅니다. B1은 KiCad PDF로 다시 출력하고 변경된 PDF를 B1 검토 ZIP에도 넣습니다.
+
+저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
 
 기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 메인 브랜치의 TPS2553 A3와 B1을 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
 

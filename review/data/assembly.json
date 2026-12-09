@@ -4,7 +4,7 @@
       "id": "card-a3",
       "title": "A3 가속카드",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "source_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+      "source_sha256": "43c5b953503f141381bf7ff1f8d6f2c1dde2601394686fd9d56248b0f7f0d098",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -3018,7 +3018,7 @@
         },
         {
           "ref": "C147",
-          "value": "5.6n 50V C0G 2%",
+          "value": "2.2n 50V C0G 2%",
           "footprint": "x61:C_0402_1005Metric_Timer",
           "side": "bottom",
           "x": 108.7,
@@ -3026,7 +3026,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "Murata",
-          "mpn": "GRM1555C1H562GE01D",
+          "mpn": "GRM1555C1H222GA01D",
           "height_max": "0.65",
           "height_max_field": "HeightMax_mm",
           "pads": [
@@ -3187,12 +3187,12 @@
         {
           "ref": "C166",
           "value": "6.8n 50V C0G 2%",
-          "footprint": "x61:C_0402_1005Metric_Timer",
+          "footprint": "x61:C_0402_1005Metric_Timer_NoPaste",
           "side": "bottom",
           "x": 108.7,
           "y": 97.0,
           "angle": 0.0,
-          "dnp": false,
+          "dnp": true,
           "manufacturer": "Murata",
           "mpn": "GRM1555C1H682GE01D",
           "height_max": "0.65",
@@ -3201,6 +3201,78 @@
             {
               "pin": "1",
               "net": "CT_VIN_MONITOR"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C167",
+          "value": "680p 50V C0G 5%",
+          "footprint": "Capacitor_SMD:C_0402_1005Metric",
+          "side": "bottom",
+          "x": 126.6,
+          "y": 113.9,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "Murata",
+          "mpn": "GRM1555C1H681JA01D",
+          "height_max": "0.65",
+          "height_max_field": "HeightMax",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/power/U2_DVDT"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C168",
+          "value": "220n 10V X6S",
+          "footprint": "Capacitor_SMD:C_0201_0603Metric",
+          "side": "bottom",
+          "x": 129.275,
+          "y": 110.125,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "TDK",
+          "mpn": "C0603X6S1A224K030BC",
+          "height_max": "0.35",
+          "height_max_field": "HeightMax",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "SELECTED_3V3"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C169",
+          "value": "100n 10V X7S",
+          "footprint": "Capacitor_SMD:C_0201_0603Metric",
+          "side": "bottom",
+          "x": 104.35,
+          "y": 105.35,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "TDK",
+          "mpn": "C0603X7S1A104K030BC",
+          "height_max": "0.33",
+          "height_max_field": "HeightMax_mm",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "VIN_PROTECTED"
             },
             {
               "pin": "2",
@@ -4450,7 +4522,7 @@
         },
         {
           "ref": "R13",
-          "value": "30.1k 1%",
+          "value": "3.92k 1%",
           "footprint": "Resistor_SMD:R_0402_1005Metric",
           "side": "bottom",
           "x": 123.652499,
@@ -4458,7 +4530,7 @@
           "angle": 180.0,
           "dnp": false,
           "manufacturer": "YAGEO",
-          "mpn": "RC0402FR-0730K1L",
+          "mpn": "RC0402FR-073K92L",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -6341,6 +6413,30 @@
             {
               "pin": "2",
               "net": "SENSE_RX_1V1"
+            }
+          ]
+        },
+        {
+          "ref": "R167",
+          "value": "100k 1%",
+          "footprint": "Resistor_SMD:R_0201_0603Metric",
+          "side": "bottom",
+          "x": 103.25,
+          "y": 104.67,
+          "angle": 90.0,
+          "dnp": false,
+          "manufacturer": "YAGEO",
+          "mpn": "RC0201FR-07100KL",
+          "height_max": "0.26",
+          "height_max_field": "HeightMax_mm",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "VIN_PROTECTED"
+            },
+            {
+              "pin": "2",
+              "net": "THERMAL_FAULT_H"
             }
           ]
         },
@@ -8456,18 +8552,22 @@
         },
         {
           "ref": "U2",
-          "value": "TPS2553DBVR",
-          "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "value": "TPS259470ARPWR",
+          "footprint": "x61:Texas_RPW0010A_VQFN-HR-10_2x2mm",
           "side": "bottom",
-          "x": 126.8,
-          "y": 111.0,
+          "x": 126.85,
+          "y": 111.05,
           "angle": 180.0,
           "dnp": false,
           "manufacturer": "Texas Instruments",
-          "mpn": "TPS2553DBVR",
-          "height_max": "",
-          "height_max_field": "",
+          "mpn": "TPS259470ARPWR",
+          "height_max": "1.0",
+          "height_max_field": "HeightMax",
           "pads": [
+            {
+              "pin": "1",
+              "net": "SELECTED_3V3"
+            },
             {
               "pin": "1",
               "net": "SELECTED_3V3"
@@ -8478,7 +8578,11 @@
             },
             {
               "pin": "3",
-              "net": "SELECTED_3V3"
+              "net": "unconnected-(U2-AUXOFF-Pad3)"
+            },
+            {
+              "pin": "4",
+              "net": "INPUT_FAULT_N"
             },
             {
               "pin": "4",
@@ -8486,11 +8590,35 @@
             },
             {
               "pin": "5",
-              "net": "/power/ILIM"
+              "net": "SELECTED_3V3"
             },
             {
               "pin": "6",
               "net": "VIN_PROTECTED"
+            },
+            {
+              "pin": "7",
+              "net": "/power/U2_DVDT"
+            },
+            {
+              "pin": "7",
+              "net": "/power/U2_DVDT"
+            },
+            {
+              "pin": "8",
+              "net": "GND"
+            },
+            {
+              "pin": "9",
+              "net": "/power/ILIM"
+            },
+            {
+              "pin": "10",
+              "net": "unconnected-(U2-ITIMER-Pad10)"
+            },
+            {
+              "pin": "10",
+              "net": "unconnected-(U2-ITIMER-Pad10)"
             }
           ]
         },
@@ -9904,7 +10032,7 @@
         },
         {
           "ref": "U42",
-          "value": "TMP302ADRLR",
+          "value": "TMP303CDRLR",
           "footprint": "x61:Texas_TMP302_DRL0006A_SOT563",
           "side": "bottom",
           "x": 115.0,
@@ -9912,13 +10040,13 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "Texas Instruments",
-          "mpn": "TMP302ADRLR",
+          "mpn": "TMP303CDRLR",
           "height_max": "0.6",
           "height_max_field": "HeightMax_mm",
           "pads": [
             {
               "pin": "1",
-              "net": "GND"
+              "net": "VIN_PROTECTED"
             },
             {
               "pin": "2",
@@ -9926,11 +10054,11 @@
             },
             {
               "pin": "3",
-              "net": "INPUT_OK"
+              "net": "THERMAL_FAULT_H"
             },
             {
               "pin": "4",
-              "net": "VIN_PROTECTED"
+              "net": "GND"
             },
             {
               "pin": "5",
@@ -10023,6 +10151,46 @@
             {
               "pin": "17",
               "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "U44",
+          "value": "TPS3898ADRYR",
+          "footprint": "Package_SON:Texas_USON-6_1x1.45mm_P0.5mm_SMD",
+          "side": "bottom",
+          "x": 105.3,
+          "y": 103.57,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "Texas Instruments",
+          "mpn": "TPS3898ADRYR",
+          "height_max": "0.60",
+          "height_max_field": "HeightMax_mm",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "GND"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            },
+            {
+              "pin": "3",
+              "net": "THERMAL_FAULT_H"
+            },
+            {
+              "pin": "4",
+              "net": "INPUT_OK"
+            },
+            {
+              "pin": "5",
+              "net": "unconnected-(U44-CT-Pad5)"
+            },
+            {
+              "pin": "6",
+              "net": "VIN_PROTECTED"
             }
           ]
         },

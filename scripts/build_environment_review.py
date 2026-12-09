@@ -92,6 +92,8 @@ def build(emi_path, thermal_path, live_path, output):
                             (thermal['project_junction_target_c'], 'maximum_effective_rtheta_for_75C_target_K_per_W')]:
             assert abs(row[key] - (target - row['ambient_c']) / heat) < 1e-8
     candidate = Path(emi['candidate'])
+    if not candidate.is_absolute():
+        candidate = ROOT / candidate
     # Stored absolute paths can originate from another checkout. Prefer a local
     # repo-relative suffix if it is present, without substituting a different PCB.
     if not candidate.is_file():

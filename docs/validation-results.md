@@ -1,12 +1,16 @@
 # 검증 결과
 
+## 현행 저상형 A3 · TMP303C + TPS3898A
+
+편집 원본의 17장 ERC, PCB DRC, 회로도–PCB 대조·미연결 및 외곽·접점 검사를 다시 실행했다. ERC·DRC·불일치·미연결은 각각 0건이다. XML 넷리스트에서 313개 부품과 425개 넷의 핀 집합이 검토 ZIP과 일치했고, J2–U16–FPGA 분리, R59, USB D−/VBUS 분리, U12 OUT1–U30 경로를 확인했다. 15개 Gerber·홀과 슬롯 656개·Type VII 168곳 및 실장 BOM/CPL/STEP 273개는 같은 8층 PCB 기준이다. [KiCad·검사·CAM ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
+
 ## 메인 브랜치 TPS2553 A3와 B1
 
 이 절의 A3 수치는 TPS2553가 실장된 메인 브랜치 판본에 해당합니다. 이 브랜치의 TPS259470A 저상형 및 TMP303C 시험판 검증은 각 검토 ZIP과 문서에 있습니다. [저상형 A3와 TMP303C 결과](a3-u2-low-profile.md)
 
 KiCad 9.0.7에서 A3 17장과 B1 5장의 ERC, DRC, 회로도–PCB 대조 및 미연결을 다시 검사했습니다. 두 프로젝트 모두 각 항목 0건입니다. A3 현행 Sheet 2와 조립 BOM은 U8을 `TPS3808G18DRVR`로 지정하며, 조립 STEP에서 하면 WSON 몸체 높이는 0.82 mm입니다. Sheet 10과 조립 BOM의 U31은 TPS2553DRVT입니다. U31의 하면 동박 및 마스크 랜드 7곳을 대조했습니다. Sheet 11과 BOM의 U40은 TPS22919DCKR이고 U40·C93 랜드 8곳을 하면 Gerber 구리와 마스크에서 대조했습니다. Sheet 12와 조립 BOM의 U14는 93LC56BT-E/MNY입니다. U14의 동박 및 마스크 랜드 아홉 곳, U1 랜드 381곳, 드릴과 장공 651곳을 각각 대조했습니다. B1은 실제 JC1 164개 핀의 넷을 검토 ZIP과 대조했습니다. X61 장착 공간, PCB 제조 공정, 벤치 채널과 전력은 실물 검증이 남아 있습니다. [현행 A3 원본·검사](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 B1 원본·검사](../review/b1-cam-assembly-rfq.zip) · [검증 재실행](review-guide.md#재생성)
 
-## 2026-12-09 검토 자료 대조
+## 2026-12-09 메인 브랜치 자료 대조
 
 | 원본에서 다시 내보낸 항목 | A3 | B1 |
 |---|---|---|

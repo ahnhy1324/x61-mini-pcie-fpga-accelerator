@@ -5,6 +5,7 @@ Normal builds reject stale exports, absent assets and mismatched model counts.
 """
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+from urllib.parse import urlsplit
 import argparse
 import hashlib
 import json
@@ -35,12 +36,12 @@ def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
     project = ROOT / 'hardware/x61_accel_a3'
     pdf = ROOT / 'docs/schematics/x61-accelerator-A3-U2-low-profile.pdf'
-    with zipfile.ZipFile(current / 'A3-U2-LOW-PROFILE-ENGINEERING.zip') as archive:
+    with zipfile.ZipFile(current / 'A3-TMP303C-TPS3898-ENGINEERING.zip') as archive:
         for native in sorted(project.glob('*.kicad_sch')) + [project / 'x61_accel.kicad_pcb']:
             if (native.read_bytes().replace(b'\r\n', b'\n')
                     != archive.read('Hardware/Card/' + native.name).replace(b'\r\n', b'\n')):
                 raise ValueError(f'Rebuild the low-profile A3 package after editing {native.name}')
-        if pdf.read_bytes() != archive.read('Evidence/a3-schematic.pdf'):
+        if pdf.read_bytes() != archive.read('Evidence/sheets.pdf'):
             raise ValueError('The low-profile PDF differs from the copy in the review package')
     sheet_index = read(REVIEW / 'data/schematics.json')
     sheets = next(project for project in sheet_index['projects'] if project['id'] == 'card-a3')
@@ -49,14 +50,26 @@ def write_index(data):
     for page in sheets['pages']:
         if not (REVIEW / page['source']).is_file() or not (REVIEW / page['path']).is_file():
             raise FileNotFoundError(f'Low-profile sheet {page["page"]}')
+    artwork_dir = 'assets/artwork/card-tps3898'
+    layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
+              'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
+    files = [('상면 CAD / Gerber 대조', 'REVIEW_ONLY_top-comparison.png'),
+             ('하면 CAD / Gerber 대조', 'REVIEW_ONLY_bottom-comparison.png')]
+    files += [(layer, f'REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}-GERBER.png') for layer in layers]
+    files += [(f'{kind} 드릴', f'REVIEW_ONLY_x61_accel-{kind}-drl_map.svg') for kind in ('PTH', 'NPTH')]
+    for _, filename in files:
+        if not (REVIEW / artwork_dir / filename).is_file():
+            raise FileNotFoundError(f'Low-profile CAM preview {filename}')
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
-            'currentA3Schematics': sheets}
+            'currentA3Schematics': sheets,
+            'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}
+                                 for label, filename in files]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for link in re.findall(r'(?:href|src)="([^"]+)"', current_section):
         if link.startswith('https://'):
             continue
-        filename, _, _ = link.partition('#')
+        filename = urlsplit(link).path
         if not (REVIEW / filename).is_file():
             raise FileNotFoundError(link)
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
