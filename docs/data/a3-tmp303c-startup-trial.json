@@ -1,10 +1,10 @@
 {
-  "status": "PARTIAL_PCB_ROUTING_ENGINEERING_TRIAL",
+  "status": "ROUTED_ENGINEERING_TRIAL_HARDWARE_QUALIFICATION_PENDING",
   "checks": {
     "erc": 0,
     "drc": 0,
     "schematic_parity": 0,
-    "unconnected": 3
+    "unconnected": 0
   },
   "layer_count": 8,
   "new_non_octilinear_tracks": 0,
@@ -46,7 +46,7 @@
     },
     "C166": {
       "value": "6.8n 50V C0G 2%",
-      "footprint": "x61:C_0402_1005Metric_Timer",
+      "footprint": "x61:C_0402_1005Metric_Timer_NoPaste",
       "mpn": "GRM1555C1H682GE01D",
       "dnp": true
     }
@@ -122,6 +122,101 @@
   },
   "references": {
     "sensor": "https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10",
-    "fet": "https://toshiba.semicon-storage.com/info/docget.jsp?did=13823&prodName=SSM3K56MFV"
+    "fet": "https://toshiba.semicon-storage.com/info/docget.jsp?did=13823&prodName=SSM3K56MFV",
+    "fet_package": "https://toshiba.semicon-storage.com/ap-en/semiconductor/design-development/package/detail.VESM.html"
+  },
+  "pcb": {
+    "checked_high_speed_ground_windows_unchanged": 24,
+    "vias_added_no_via_in_pad": [
+      [
+        103.125,
+        104
+      ],
+      [
+        103.2,
+        106.05
+      ],
+      [
+        105.225,
+        105.55
+      ]
+    ]
+  },
+  "fabrication": {
+    "gerbers": 15,
+    "matching_drills_or_slots": 656,
+    "type_vii_schedule_rows": 168,
+    "placement_rows": 272,
+    "step_matching_placement": 272,
+    "selected_step_parts": {
+      "U42": {
+        "z_size_mm": 0.63,
+        "xy_bbox_mm": [
+          114.2,
+          -100.8,
+          115.8,
+          -99.2
+        ]
+      },
+      "Q1": {
+        "z_size_mm": 0.5,
+        "xy_bbox_mm": [
+          104.7,
+          -104.1,
+          105.9,
+          -102.9
+        ]
+      },
+      "R167": {
+        "z_size_mm": 0.23,
+        "xy_bbox_mm": [
+          103.1,
+          -104.97,
+          103.4,
+          -104.37
+        ]
+      },
+      "C147": {
+        "z_size_mm": 0.5,
+        "xy_bbox_mm": [
+          108.2,
+          -96.31,
+          109.2,
+          -95.81
+        ]
+      }
+    },
+    "land_flash_check": {
+      "U1": {
+        "copper_and_mask_land_count": 381,
+        "paste_land_count": 381,
+        "dnp": false
+      },
+      "U42": {
+        "copper_and_mask_land_count": 6,
+        "paste_land_count": 6,
+        "dnp": false
+      },
+      "Q1": {
+        "copper_and_mask_land_count": 3,
+        "paste_land_count": 3,
+        "dnp": false
+      },
+      "R167": {
+        "copper_and_mask_land_count": 2,
+        "paste_land_count": 2,
+        "dnp": false
+      },
+      "C147": {
+        "copper_and_mask_land_count": 2,
+        "paste_land_count": 2,
+        "dnp": false
+      },
+      "C166": {
+        "copper_and_mask_land_count": 2,
+        "paste_land_count": 0,
+        "dnp": true
+      }
+    }
   }
 }

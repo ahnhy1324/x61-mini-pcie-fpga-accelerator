@@ -39,7 +39,12 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </article>
 </div>
 <p class="info-strip" id="current-x61-fit">U2 최대 높이는 1.00 mm입니다. X61 장착과 첫 링크 기동은 실물 확인이 필요합니다. <a href="../docs/a3-u2-low-profile.md#입력-복귀와-pcie">입력 전원과 타이밍</a></p>
-<p class="muted small">기존 TMP302 열 보호 회로가 저상형 보드에 실장됩니다. <a href="../docs/a3-u2-low-profile.md#tmp303c-기동-시험">TMP303C 기동 시험의 변경 도면과 검증 상태</a></p>
+<article class="pane">
+<h3>TMP303C 열 보호 기동 시험</h3>
+<p>8층 배선 완료 · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p>
+<p>아날로그 기동 지연 계산 약 55.8 ms. X61·B1 기동 파형과 Q1의 고온 동작 확인이 남아 있습니다.</p>
+<div class="card-note"><a href="a3-direct-monitor/A3-TMP303C-ROUTED-ENGINEERING.zip">시험판 KiCad·17장 회로도·Gerber·BOM/CPL·STEP</a><a href="a3-direct-monitor/A3-TMP303C-sheets.pdf">전원 감시와 순서 회로도 15–16쪽</a><a href="a3-direct-monitor/a3-tmp303c-cam.png">하면 Gerber 확대</a><a href="../docs/a3-u2-low-profile.md#tmp303c-기동-시험">계산과 검사 범위</a></div>
+</article>
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1-review.pdf">B1 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">Mini 조립 STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a></div></section>
