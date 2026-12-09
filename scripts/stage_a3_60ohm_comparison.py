@@ -26,7 +26,9 @@ def stage(output):
     hardware = output / 'Hardware/Card'
     pcb = hardware / 'x61_accel.kicad_pcb'
     assert pcb.read_bytes() == (ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb').read_bytes()
-    model_ref = '${KIPRJMOD}/../../review/3d/vendor/TDK_MPZ1608Y600_ENVELOPE.step'
+    model = Path('review/3d/vendor/TDK_MPZ1608Y600_ENVELOPE.step')
+    (output / model).write_bytes((ROOT / model).read_bytes())
+    model_ref = f'${{KIPRJMOD}}/../../{model.as_posix()}'
     fields = {'Value': COMPARISON, 'MPN': COMPARISON, 'Datasheet': TDK,
               'HeightMax': '0.95', 'HeightMax_mm': '0.95'}
     native = pcb.read_text(encoding='utf-8')
