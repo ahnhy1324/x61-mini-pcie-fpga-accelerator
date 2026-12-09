@@ -80,7 +80,11 @@ def main():
     drawing = json.loads(drawing_path.read_text(encoding='utf8'))
     assert len(drawing['copper_order']) == 8, 'Current manufacturing screen requires the saved eight-layer drawing'
     assert drawing['drawing_sha256'] == hashlib.sha256((ROOT/drawing['drawing_path']).read_bytes()).hexdigest(), 'Stack drawing differs from its source record'
-    assert drawing['stack_source_sha256'] == hashlib.sha256((ROOT/drawing['stack_source']).read_bytes()).hexdigest(), 'Stack drawing source PCB changed'
+    # This branch displays the TPS2553 quotation alongside the low-profile engineering package.
+    reference_package = ROOT / 'review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip'
+    with ZipFile(reference_package) as archive:
+        reference_board = archive.read('Hardware/Card/x61_accel.kicad_pcb')
+    assert drawing['stack_source_sha256'] == hashlib.sha256(reference_board).hexdigest(), 'TPS2553 quotation PCB differs from its stack drawing'
     quotes = json.loads(quote_path.read_text(encoding='utf8'))
     fees = json.loads(fee_path.read_text(encoding='utf8'))
     parts = json.loads(parts_path.read_text(encoding='utf8'))

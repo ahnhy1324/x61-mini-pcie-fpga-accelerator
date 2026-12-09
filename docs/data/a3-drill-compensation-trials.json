@@ -2,7 +2,7 @@
   "source_PCB_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
   "trial_source_PCB_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
   "previous_trial_source_PCB_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
-  "note": "Unreleased tool-size copies, fixed native copper and saved pours. KiCad report counts are observations. The mixed-size reports contain only a subset of all undersized lands. Exhaustive counts use the native circular lands and the 0.100 mm nominal project CAD ring. These are distinct from the factory residual-ring screen.",
+  "note": "Unreleased tool-size copies of the current routed A3. Saved copper and via centers are fixed. KiCad counts its DRC observations; the separate inventory counts every circular via whose nominal tool-reference ring is below 0.100 mm.",
   "scenarios": [
     {
       "trial_CAD_drill_mm": 0.182,
@@ -10,7 +10,7 @@
       "modified_via_count": 140,
       "violation_counts": {
         "annular_width": 90,
-        "hole_clearance": 169
+        "hole_clearance": 207
       },
       "previous_CAD_violation_counts": {
         "annular_width": 90,
@@ -21,7 +21,7 @@
           "trial_hole_mm": 0.182,
           "land_mm": 0.35,
           "radial_ring_mm": 0.084,
-          "positions": 86
+          "positions": 90
         }
       ],
       "hole_to_hole": 0,
@@ -35,7 +35,7 @@
       "modified_via_count": 140,
       "violation_counts": {
         "annular_width": 90,
-        "hole_clearance": 176
+        "hole_clearance": 205
       },
       "previous_CAD_violation_counts": {
         "annular_width": 90,
@@ -46,7 +46,7 @@
           "trial_hole_mm": 0.19,
           "land_mm": 0.35,
           "radial_ring_mm": 0.08,
-          "positions": 86
+          "positions": 90
         }
       ],
       "hole_to_hole": 0,
@@ -62,24 +62,24 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 213
+        "hole_clearance": 209
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 213
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
           "trial_hole_mm": 0.182,
           "land_mm": 0.35,
           "radial_ring_mm": 0.084,
-          "positions": 86
+          "positions": 90
         },
         {
           "trial_hole_mm": 0.232,
           "land_mm": 0.4,
           "radial_ring_mm": 0.084,
-          "positions": 509
+          "positions": 505
         }
       ],
       "hole_to_hole": 0,
@@ -94,24 +94,24 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 208
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 209
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
           "trial_hole_mm": 0.19,
           "land_mm": 0.35,
           "radial_ring_mm": 0.08,
-          "positions": 86
+          "positions": 90
         },
         {
           "trial_hole_mm": 0.24,
           "land_mm": 0.4,
           "radial_ring_mm": 0.08,
-          "positions": 509
+          "positions": 505
         }
       ],
       "hole_to_hole": 0,
@@ -126,18 +126,18 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 210
+        "hole_clearance": 209
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 210
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
           "trial_hole_mm": 0.2,
           "land_mm": 0.35,
           "radial_ring_mm": 0.075,
-          "positions": 86
+          "positions": 90
         },
         {
           "trial_hole_mm": 0.2,
@@ -149,7 +149,7 @@
           "trial_hole_mm": 0.25,
           "land_mm": 0.4,
           "radial_ring_mm": 0.075,
-          "positions": 509
+          "positions": 505
         }
       ],
       "hole_to_hole": 0,
@@ -158,5 +158,10 @@
       "trial_PCB_sha256": "1886bfb11ecc239b334168452186b5e1f198faf3f74b12e9c0ac9d43006e76bd",
       "minimum_tool_hole_gap_mm_from_excellon": 0.25
     }
+  ],
+  "drc_options": [
+    "--severity-all",
+    "--all-track-errors",
+    "--schematic-parity"
   ]
 }

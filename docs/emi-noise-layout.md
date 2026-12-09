@@ -1,6 +1,6 @@
 # A3 EMI·노이즈·환경 기하 검토
 
-현행 A3의 U40·C93 전원 수정 후 PCIe·REFCLK·USB 2.0의 기준면 창 24곳이 직전 판과 동일했다. [배선 검사](data/a3-u40-sc70-review.json)
+현행 A3의 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 전체 배선과 함께 다시 대조했다. U40·C93 전원 수정 때의 검사도 따로 남겼다. [현행 배선 검사](data/a3-routed-review.json) · [U40 수정 당시 검사](data/a3-u40-sc70-review.json)
 
 앞선 U31 변경에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳이 직전 판과 동일했다. [U31 실측 대상과 동박 검토](data/a3-u31-wson-review.json)
 

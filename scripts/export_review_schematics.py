@@ -39,7 +39,7 @@ DESCRIPTIONS={
     'power_sense_main':('입력·IO·core 전압 감시','TPS386000 정밀 전압 감시 및 전원 안정 지연'),
     'power_sense_analog':('아날로그 전압 감시','SERDES 및 보조 아날로그 전원의 정밀 저전압 감시'),
     'power_sequence':('전원 순서와 전체 정상 판정','입력 → IO → core → aux 순서와 전체 전원 정상 판정'),
-    'power_kelvin':('부하 전압 감지 지점','FPGA 부하에서 분리한 8개 구리 net-tie와 전용 전압 감지선'),
+    'power_kelvin':('부하 전압 감지 지점','구리 net-tie와 전용 전압 감지선'),
     'pcie_interface_bench':('벤치 구성과 시트 안내','Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내'),
     'mini_socket':('Mini PCIe 시험 경로','JH1–JM1 lane·clock·sideband, DET_WAKE와 선택적 USB 데이터'),
     'pcie_socket':('일반 PCIe 시험 경로','JH2–JC1 lane 0·clock·sideband 및 presence 검출'),

@@ -43,6 +43,8 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 
 ## 산출물과 정본
 
+이 브랜치의 A3 기본 검토본은 TPS259470A 저상형 카드다. TMP303C 기동 회로의 설계와 산출물은 별도 시험 ZIP에 있다. [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md) · [TPS2553 A3의 제작·조립 견적](../review/manufacturing.html)
+
 | 위치 | 용도 |
 |---|---|
 | `hardware/x61_accel_a3/`, `hardware/pcie_interface_bench/` | 저상형 A3 및 B1 KiCad 편집 원본 |
@@ -53,7 +55,8 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | 현행 A3·B1 검토 ZIP | 저상형 A3는 저상형 ZIP의 `Evidence/fabrication.json`, B1은 벤치 ZIP의 `Checks/fabrication.json` |
 | `review/data/review.json` | B1 비교 화면과 이전 기준판의 데이터 |
 | `review/3d/bench-mechanics/mechanics.json` | 기구 좌표·부품·FFC 계산·입력 모델 |
-| `docs/schematics/`, `review/3d/`, `review/fabrication/` | PDF, 실제 STEP·모델 근거, 검토용 CAM |
+| `docs/schematics/` | 현행 A3·B1 PDF. 이전 회로도는 `history/`에 보관 |
+| `review/3d/`, `review/fabrication/` | B1 STEP·CAM과 이전 A3 기준판 자료. 이 경로의 `card-assembly.step`과 `card-review-*`는 기준판의 검증 재현에 사용 |
 | `review/assets/` | PDF 페이지, 실제 3D, CAM 재읽기·CAD 비교 이미지 |
 
 `hardware/x61_accel_a3`에서 A3를 편집하고 `hardware/pcie_interface_bench`에서 B1을 편집합니다. 이전 설계의 변경 이유와 원본은 Git 이력과 해당 시점의 검토 문서에서 볼 수 있습니다. `A3-8L-ROUTED-REVIEW-ONLY.zip` 및 연결된 기존 CAM·3D 데이터는 메인 브랜치의 TPS2553 A3 자료입니다.
@@ -79,6 +82,6 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 메인 브랜치의 TPS2553 A3와 B1을 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
 
-`audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. 현재 프로젝트와 대응하는 출력이 필요합니다. 화면 개발용 `--draft` 결과를 최신 검토본으로 발표하지 않습니다.
+`audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. 현행 ZIP과 같은 자료로 첫 화면을 재생성할 때는 `build_review.py --refresh-index`를 사용합니다.
 
 CAD 생성·배치·라우팅 스크립트는 편집 정본을 바꾸므로 단순 미리보기 갱신에 실행하지 않습니다.

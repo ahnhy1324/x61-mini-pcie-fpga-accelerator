@@ -1,4 +1,6 @@
-# A3 SERDES 전원 필터 검증
+# A3 SERDES 전원 필터 검증 이력
+
+아래는 필터·비드 교체 시험의 기준판이다. 현행 A3의 실장 부품과 위치는 조립 견적용 BOM·CPL에서 확인한다. [현행 A3 조립 BOM·CPL](../review/a3-routed-assembly-quote.zip)
 
 `SERDES_1V1`과 `TX_1V1`의 47 µF·22 µF 교체 후보는 하강 여유를 개선한다. 부하 해제 시의 최악 상한 여유는 각각 **−18.72 mV, −18.77 mV**다. 같은 모델에서 비드 교체, U3 분압 조정, 세 분기의 RC 감쇠도 전 조건에서 요구 범위를 충족하지 못했다. 시험용 변경표를 작성했고 A3 기본 실장에는 변경 후보를 반영할 전기적 근거가 아직 부족하다. [부품과 작업 위치](../hardware/x61_accel/a3-serdes-filter-bench-rework.csv) · [모델 원자료](data/card-serdes-filter-comparison.json)
 
@@ -33,7 +35,7 @@
 | C25 · B.Cu (120.50, 83.75) mm | Murata GRM188R60J476ME15D, 0603 | 16.179 / 18.428 µF | 1.00 mm |
 | C27 · B.Cu (113.30, 107.75) mm | Murata GRM155R60J226ME11D, 0402 | 7.025 / 7.588 µF | 0.70 mm |
 
-두 후보는 현재의 명목 풋프린트 크기와 일치한다. 실장 랜드는 패드 간격/길이/폭 순서로 C25 **0.65/0.90/0.95 mm**, C27 **0.40/0.56/0.62 mm**다. 제조사 리플로 권장 범위 C25 0.70–0.90/0.70–0.80/0.80–1.00 mm, C27 0.40–0.60/0.40–0.50/0.50–0.70 mm와 일부 차이가 있다. C25의 Mini Card 하면 높이 잔여 0.35 mm에는 솔더·기판 휨·케이스 공차가 들어가야 한다. 벤치 교체 직후 양단 젖음과 들뜸을 확인하고, X61에 적용할 부품은 실장 공정 및 장착 상태에서 확인한다. [Murata 실장 랜드 표](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=27) · [C27 주문 품번 사양](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7201/GRM155R60J226ME11D.pdf) · [CPL](../review/fabrication/card-review-cpl.csv)
+두 후보는 현재의 명목 풋프린트 크기와 일치한다. 실장 랜드는 패드 간격/길이/폭 순서로 C25 **0.65/0.90/0.95 mm**, C27 **0.40/0.56/0.62 mm**다. 제조사 리플로 권장 범위 C25 0.70–0.90/0.70–0.80/0.80–1.00 mm, C27 0.40–0.60/0.40–0.50/0.50–0.70 mm와 일부 차이가 있다. C25의 Mini Card 하면 높이 잔여 0.35 mm에는 솔더·기판 휨·케이스 공차가 들어가야 한다. 벤치 교체 직후 양단 젖음과 들뜸을 확인하고, X61에 적용할 부품은 실장 공정 및 장착 상태에서 확인한다. [Murata 실장 랜드 표](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=27) · [C27 주문 품번 사양](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7201/GRM155R60J226ME11D.pdf) · [시험 기준판 CPL](../review/fabrication/card-review-cpl.csv)
 
 ## 시험 위치와 통과 조건
 
