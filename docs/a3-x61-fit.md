@@ -34,7 +34,11 @@ Gerber에서 U31의 구리와 마스크 랜드 7곳을 각각 대조했다. 6번
 
 U2 DBV 온저항 상한 135 mΩ 조건에서 계산한 X61 3접점 입력 복귀 여유는 +5.480 mV다. 같은 PCB에서 WSON 온저항 140 mΩ를 적용하면 +3.131 mV, 150 mΩ를 적용하면 −1.578 mV다. 기존 도면과 저항을 유지할 수 있는 상면 이설을 우선 검토한다. [TI Table 6-4·6-5](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) · [입력 조건 및 계산](data/a3-routed-input.json)
 
+U2의 저상 후보 `TPS259470ARPWR`는 높이 최대 1.00 mm, 최대 온저항 45 mΩ, 상시 역류 차단, 조정식 전류 제한 및 open-drain FAULT를 제공한다. 현행 동박에서 소자 온저항만 대입한 X61 3접점 복귀 여유는 +47.076 mV이고 B1 5접점 조건에서는 +50.713 mV다. R_ILM 3.92 kΩ의 계산상 공칭 한도는 0.850 A다. 부품 데이터시트의 한계값은 인접한 0.50 A와 1.007 A 시험점에 제시되므로 0.850 A에서 기존 부품과 같은 한계 범위라고 가정할 수 없다. DVDT, 시동 중 foldback, 전원 감소 시 차단, 역전압 FAULT와 100 ms 안의 PCIe 기동을 다시 검증해야 한다. RPW는 5·6번 전류 랜드가 길어 현행 위치의 IO_OK와 내층 비아 인출을 정리할 공간이 필요하다. [TI 전기 특성·RPW 도면](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [DigiKey 품번](https://www.digikey.com/en/products/detail/texas-instruments/TPS259470ARPWR/14123984)
+
 U40의 `SLG59M1658VTR`은 1.0 × 1.6 mm STDFN이고 높이는 공칭 0.55 mm, 최대 0.60 mm다. 외부 램프 커패시터와 내부 방전을 제공한다. 브리지 4.8 µF에서 방전 저항 100–300 Ω를 적용한 90→10%의 무부하 RC 계산은 1.05–3.16 ms다. 제조사는 VDD·드레인 안정 후 ON을 올리는 순서를 제시한다. 현행 U40은 ON과 IN이 모두 VBUS에 묶여 있어 해당 순서를 만족하려면 제어 회로를 추가해야 한다. 출력 커패시터를 바꾸면 USB 돌입을 다시 검증해야 한다. [Renesas 패키지 도면](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=12) · [Renesas 전원 순서](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=10) · [현행 USB 브리지 전원](usb-c-hardware-design.md#전원-허용-조건과-전류)
+
+U40의 현행 SOT-23 풋프린트를 단순히 상면으로 옮기는 경우, 상면 후보 위치에서 기존 부품 외곽 또는 동박에 걸린다. `TPS22975DSGT`는 최대 높이 0.80 mm와 조정 가능한 상승 시간, 방전 경로가 있지만, 데이터시트의 전압 상승 시간을 적용하려면 입력과 바이어스를 먼저 안정시킨 뒤 ON을 올려야 한다. VBUS 제거 때 4.8 µF 부하의 역전류와 방전도 다시 설계해야 하므로 기존 스위치와 주변 부품을 같이 재배치하는 방법을 우선 검토한다. [TI TPS22975 §9.3–10.2](https://www.ti.com/lit/ds/symlink/tps22975.pdf#page=15)
 
 ## 삽입부·체결부·USB-C
 
