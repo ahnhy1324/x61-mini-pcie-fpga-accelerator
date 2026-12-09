@@ -68,6 +68,9 @@ def write_index(data):
                                  for label, filename in files] + [{
                                      'label': '보정 드릴 간격 전후 비교',
                                      'path': 'assets/manufacturing/a3-tps3898-hole-spacing.svg',
+                                 }, {
+                                     'label': 'Type VII 환형 동박 보강',
+                                     'path': 'assets/manufacturing/a3-tps3898-type-vii-rings.svg',
                                  }]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]

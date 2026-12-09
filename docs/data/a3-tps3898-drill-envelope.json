@@ -1,17 +1,17 @@
 {
-  "source_PCB_sha256": "6e947933db7c98c945923d9dc25fe1fe3445e8f9123f7f1a7e78a68b1c1febd5",
-  "csv_sha256": "4a89eace166e7eac9f56828d02ddef3dfc3d0d71413a5c2ad46b667acf78ff58",
+  "source_PCB_sha256": "a7a5fe87228b767308b4e8e835e5c3ff8446489629f7ff3811a89896c907e3c9",
+  "csv_sha256": "1c58d69891df92a38e32367c1bbed854df787e3ce4e70d3d6520fca8a3b604cc",
   "source_CAM_sha256": {
-    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "15b75d64509e53be97a1b1cd683669e037b5cbc586eddec85549bc6779199e1d",
-    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "dbdb92ff251988772be3afb906ebb6fe858b091d4724c853816169ee2456602a",
-    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "9606f9bf6e20671f7ecedfa80629bd9618359d8454ff5c28549f41a863706b4a",
-    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "8087ccd8d30b34f884b4a78e6745feadb3657cff344a509b12d95050b54cbd6b",
-    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "d06604a186fa123bd60bb25f35f6a282f0cc425c6825321db91637d44787c6b9",
-    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "665cdd22007e32938dfcb195bfb80ce68448e6981f81904f9e63dbf8659e9943",
-    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "77ff60e0376cb80a0074650980b9f19f022981bf1aec28a42be3aa12a31afbd9",
-    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "f05ab375b9c2e7422277526f4e5f78c0bd26ac90603d3ca9ec37ba9956e038f6",
-    "REVIEW_ONLY_x61_accel-NPTH.drl": "a27814292a118a81025ac2837c46904722a06efd75f77fd634f438322ad29739",
-    "REVIEW_ONLY_x61_accel-PTH.drl": "7de9d8c5ec3544a94ef8f267dd02e596853cbb3ae2e909f72ba90b64e17dd6c8"
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": "ea6f83b7e1df4fbe78bbcc7e5308d8ec4f65c2ac8472c0d292e95a8bbfb76952",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": "689cd3b29342791ac7290fd399faf3fd89779700d858b7437598e1808b0fa0e2",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": "c3635bd5b0cf767d83b935ca182a50b3a099a4f902919ef52c9fe95d4d2c8d1f",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": "2c422aead4de59a6f15dc87649dd3a790fcd9d620f6f4018d5e36d4a3245febe",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": "f4b4751ca2829dd81e766158abb3d14a94f8ff07615596997a73690a7f08883e",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": "91f3404540367387510ea57fffce3dda9d84be896d725d936632969a49770294",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": "8655567a83d167fedd73ed871e92268c15d051ce3c1a5e9bc1787be5d2ca1b3f",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": "0e4323a69b77dca5c46913953768443ffb4ca8ed9ffab4665bc21e6929a214ab",
+    "REVIEW_ONLY_x61_accel-NPTH.drl": "b9b5630965cde9c8b00957eeef795244051082d1328951e7228f6177d177fc64",
+    "REVIEW_ONLY_x61_accel-PTH.drl": "e0d6bb52eaaacd36667e12dbb50ae879e043b0ef542c6e64f290232c7cd50007"
   },
   "cam_coordinate_convention": "KiCad absolute X, negated KiCad Y, millimeters",
   "small_via_count": 144,
@@ -42,8 +42,8 @@
         },
         {
           "land_od_mm": 0.38,
-          "positions": 12,
-          "type_vii_positions": 2,
+          "positions": 10,
+          "type_vii_positions": 0,
           "nominal_tool_reference_ring_mm": 0.115,
           "positions_below_project_0p100mm_ring": 0,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.038556
@@ -55,6 +55,14 @@
           "nominal_tool_reference_ring_mm": 0.12,
           "positions_below_project_0p100mm_ring": 0,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0433
+        },
+        {
+          "land_od_mm": 0.4,
+          "positions": 2,
+          "type_vii_positions": 2,
+          "nominal_tool_reference_ring_mm": 0.125,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0488
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3424,
@@ -140,10 +148,10 @@
         },
         {
           "land_od_mm": 0.38,
-          "positions": 12,
-          "type_vii_positions": 2,
+          "positions": 10,
+          "type_vii_positions": 0,
           "nominal_tool_reference_ring_mm": 0.099,
-          "positions_below_project_0p100mm_ring": 12,
+          "positions_below_project_0p100mm_ring": 10,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.022556
         },
         {
@@ -153,6 +161,14 @@
           "nominal_tool_reference_ring_mm": 0.104,
           "positions_below_project_0p100mm_ring": 0,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0273
+        },
+        {
+          "land_od_mm": 0.4,
+          "positions": 2,
+          "type_vii_positions": 2,
+          "nominal_tool_reference_ring_mm": 0.109,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0328
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3744,
@@ -238,10 +254,10 @@
         },
         {
           "land_od_mm": 0.38,
-          "positions": 12,
-          "type_vii_positions": 2,
+          "positions": 10,
+          "type_vii_positions": 0,
           "nominal_tool_reference_ring_mm": 0.095,
-          "positions_below_project_0p100mm_ring": 12,
+          "positions_below_project_0p100mm_ring": 10,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.018556
         },
         {
@@ -251,6 +267,14 @@
           "nominal_tool_reference_ring_mm": 0.1,
           "positions_below_project_0p100mm_ring": 0,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0233
+        },
+        {
+          "land_od_mm": 0.4,
+          "positions": 2,
+          "type_vii_positions": 2,
+          "nominal_tool_reference_ring_mm": 0.105,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0288
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3824,
@@ -336,10 +360,10 @@
         },
         {
           "land_od_mm": 0.38,
-          "positions": 12,
-          "type_vii_positions": 2,
+          "positions": 10,
+          "type_vii_positions": 0,
           "nominal_tool_reference_ring_mm": 0.09,
-          "positions_below_project_0p100mm_ring": 12,
+          "positions_below_project_0p100mm_ring": 10,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.013556
         },
         {
@@ -349,6 +373,14 @@
           "nominal_tool_reference_ring_mm": 0.095,
           "positions_below_project_0p100mm_ring": 48,
           "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0183
+        },
+        {
+          "land_od_mm": 0.4,
+          "positions": 2,
+          "type_vii_positions": 2,
+          "nominal_tool_reference_ring_mm": 0.1,
+          "positions_below_project_0p100mm_ring": 0,
+          "minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm": 0.0238
         }
       ],
       "land_od_required_with_illustrative_radial_loss_mm": 0.3924,
@@ -448,8 +480,8 @@
         {
           "minimum_ring_mm": 0.1016,
           "radial_process_loss_mm": 0,
-          "count": 520,
-          "type_vii_count": 126
+          "count": 511,
+          "type_vii_count": 117
         },
         {
           "minimum_ring_mm": 0.127,
@@ -483,14 +515,14 @@
         {
           "minimum_ring_mm": 0.0762,
           "radial_process_loss_mm": 0.02,
-          "count": 520,
-          "type_vii_count": 126
+          "count": 511,
+          "type_vii_count": 117
         },
         {
           "minimum_ring_mm": 0.1016,
           "radial_process_loss_mm": 0,
-          "count": 602,
-          "type_vii_count": 147
+          "count": 572,
+          "type_vii_count": 117
         },
         {
           "minimum_ring_mm": 0.127,
@@ -524,14 +556,14 @@
         {
           "minimum_ring_mm": 0.0762,
           "radial_process_loss_mm": 0.02,
-          "count": 602,
-          "type_vii_count": 147
+          "count": 572,
+          "type_vii_count": 117
         },
         {
           "minimum_ring_mm": 0.1016,
           "radial_process_loss_mm": 0,
-          "count": 650,
-          "type_vii_count": 168
+          "count": 626,
+          "type_vii_count": 144
         },
         {
           "minimum_ring_mm": 0.127,
@@ -557,16 +589,16 @@
         },
         {
           "minimum_gap_mm": 0.2286,
-          "count": 495,
-          "type_vii_count": 123
+          "count": 487,
+          "type_vii_count": 115
         }
       ],
       "via_annular_ring": [
         {
           "minimum_ring_mm": 0.0762,
           "radial_process_loss_mm": 0.02,
-          "count": 650,
-          "type_vii_count": 168
+          "count": 626,
+          "type_vii_count": 144
         },
         {
           "minimum_ring_mm": 0.1016,
@@ -583,5 +615,5 @@
       ]
     }
   ],
-  "diagram_sha256": "11cfeedeece45b03c02e34226e6f3e2e6e9342269a467640a1e5fdb2b1b0f269"
+  "diagram_sha256": "4cef5df08deef285862ec8e32f82116a286dc6a174341ec0c77ea82bae2b8785"
 }
