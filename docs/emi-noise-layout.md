@@ -10,6 +10,8 @@
 
 In3 전원 배선 수정 뒤 `CORE_1V1` 포어를 다시 채웠다. PCIe·REFCLK·USB 2.0의 기준면 창 24곳과 U32 스위칭 배선 기하는 직전 판본과 일치한다. 전원 순시 여유와 X61 내부 온도는 시제품에서 측정한다. [배선·전원 모델 비교](data/a3-feed-corridor-review.json)
 
+1.1 V 필터는 최신 PCB에서 동박 저항을 재추출해 부하 스텝 여유와 2.2 MHz 노이즈 전달을 함께 비교했다. FB4·FB5의 60 Ω 초도 시험안은 T7·T10의 강하가 작지만 RX·TX의 스위칭 성분 감쇠가 감소한다. 기본 조립과 시험 조립을 비교하는 계측 방법을 기록했다. [현행 PDN과 비드 비교](a3-current-pdn.md)
+
 ## U32 스위칭 노드와 VOS 배선 수정 이력
 
 TI는 노이즈 결합을 줄이도록 TPS62162의 VOS를 짧게 연결하고 스위칭 노드와 인덕터에서 이격할 것을 권한다. B.Cu에서 U32.7–L4.1의 폭 0.30 mm 스위칭 배선과 U32.6–C138.1의 폭 0.15 mm 출력 감지선을 수평·수직·45°로 다시 그렸다. 감지점은 C138 출력 랜드다. 두 경로는 B.Cu 안에서 연결된다. [TPS62162 §11.1](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=26) · [동박 전후](../review/a3-direct-monitor/a3-u32-switch-sense-comparison.png)

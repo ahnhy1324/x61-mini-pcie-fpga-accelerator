@@ -6,6 +6,8 @@
 
 정밀저항은 현행 품번 견적과 함께 R9 컷테이프 후보 및 Stackpole 조합별 견적을 받도록 영문 명세에 적었다. R9 대체가 U3 전압에 주는 영향과 U43 저전압 검출 여유는 [소량 조달·전압 검토](a3-precision-resistor-options.md)에 기재했다.
 
+FB4·FB5의 60 Ω 비교용 자재와 재작업은 시제품 선택 견적에 넣었다. 해당 조립은 기본 120 Ω 장착 상태에서 전압과 노이즈를 계측한 뒤 비교한다. [동박·전압·노이즈 비교](../a3-current-pdn.md)
+
 ## PCBWay에 확인할 가공 조건
 
 PCBWay Advanced를 우선 검토한다. 핵심은 **1.50 mm 키를 사이에 둔 두 접점 구간의 모따기**와 **Ø0.15 mm 설계 비아의 도금 및 충전**이다. 키 양쪽의 접점을 경질 금도금하고, 각 면의 삽입축 모따기 길이 0.15 ±0.05 mm와 완성 접점 이격 최대 0.25 mm를 동시에 만족해야 한다. 압착·도금 후 접점 두께 허용 범위는 0.90–1.10 mm다. 모따기 경로와 완성 치수 검사, 보정 드릴과 남는 환형 링을 업체 CAM 회신에서 확인한다. [가공 도면](../../review/assets/manufacturing/a3-tps3898-contact-bevel.svg) · [PCBWay 가공 조건](https://www.pcbway.com/advanced-pcb-capabilities.html)

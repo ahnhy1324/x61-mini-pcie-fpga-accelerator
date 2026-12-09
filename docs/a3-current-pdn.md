@@ -1,0 +1,57 @@
+# 저상형 A3의 1.1 V 전원·노이즈 검토
+
+최신 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=2) · [감시 회로 Sheet 15](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=15)
+
+## PCB에서 확인한 전원 경로
+
+85°C, 외층 28 µm·내층 24.9 µm·홀 벽동 16 µm를 사용했다. 트랙이 포어와 겹치는 부분은 하나의 도체로 계산했다. 0.024 mm²와 0.012 mm² 두 메시의 전달저항 원소 최대 차이는 **0.241 mΩ**이다. 이전 U46 PCB 모델과 현행 PCB의 같은 포트를 비교한 최대 차이는 **0.083 mΩ**다. 아래는 미세 메시에서 해당 볼이나 비드에만 1 A를 인가했을 때의 전압강하를 저항으로 표시한 값이다.
+
+| 전원 경로 | 동박 저항 |
+| --- | ---: |
+| C12.1 → FB3.1 / FB4.1 / FB5.1 | 9.915 / 37.427 / 31.747 mΩ |
+| FB3.2 → U1.U6 | 15.390 mΩ |
+| FB4.2 → U1.T8 | 21.917 mΩ |
+| FB5.2 → U1.T10 / U1.T7 | 4.936 / 12.532 mΩ |
+
+T7과 T10의 TX 동박 경로 차이 **7.596 mΩ**는 TX에 60 mA를 배정한 단일 볼 모델에서 **0.456 mV**에 해당한다. T10은 NT6가 U43으로 읽는 위치다. T7은 C161 가까이에서 별도로 계측한다. [C161 실장 위치](../review/assembly.html?board=card-a3&ref=C161) · [이전 PCB 모델](data/a3-u46-pdn.json)
+
+## 비드의 전압과 노이즈 비교
+
+동시에 허용한 총 부하는 300 mA이며 각 분기의 상한은 CORE/SERDES/RX/TX 순서로 300/100/30/60 mA다. 서로 다른 시점의 부하 인가·해제를 포괄하도록 0.5/10 µs 에지 응답을 조합했다. 각 구성과 소스 저항에서 세 비드의 L·DCR 독립 상하 조합 64개를 계산했다. 19.19 µF 상류 저장 용량, 부하측 유효 벌크 12/5/5 µF, C77/C78 각각 5 µF와 U3 피크 리플 4 mV를 적용했다. U43 최대 하강 문턱과 기존 접지 전압차 예산 및 0.5 mV 추가 예산을 적용했다. 45 mΩ은 민감도 조건이며 U3의 실제 출력 임피던스는 주파수·동작점·온도에 따라 달라진다. [재현 코드](../scripts/check_a3_pdn_options.py) · [모델 입력과 코너별 결과](data/a3-current-pdn-comparison.json) · [TI 출력 LC 및 과도응답](https://www.ti.com/lit/ds/symlink/tps62825.pdf#page=13)
+
+![A3 필터별 TX 감시 여유와 2.2 MHz 전달량](../review/assets/artwork/card-tps3898/a3-current-pdn-options.png)
+
+| 비드 구성 | TX 상한 여유¹ | T10 감시 여유 35 / 45 mΩ | 45 mΩ에서 네 레일 중 최저 감시 여유 | RX / TX 2.2 MHz 전달량² |
+| --- | ---: | ---: | ---: | ---: |
+| 현행 FB3–FB5 120 Ω | +0.723 mV | +0.720 / −3.806 mV | −3.806 mV · TX | −44.64 / −52.45 dB |
+| FB5만 100 Ω Y101 | +2.368 mV | +1.956 / −2.511 mV | −3.390 mV · RX | −44.64 / −51.02 dB |
+| FB4·FB5 100 Ω Y101 | +2.366 mV | +2.036 / −2.429 mV | −2.429 mV · TX | −43.21 / −51.02 dB |
+| FB4·FB5 60 Ω Y600 | +5.790 mV | +6.083 / +1.806 mV | −0.884 mV · CORE | −38.06 / −45.85 dB |
+| FB3–FB5 60 Ω Y600 | +5.837 mV | +6.550 / +2.454 mV | +0.360 mV · CORE | −38.06 / −45.85 dB |
+
+¹ 등가 소스 5/35 mΩ에서 TX 권장 상한 1.155 V까지의 최소 거리. ² TDK의 상온 전형 등가회로와 PCB 저항으로 계산한 전압 전달량. 더 음수인 값이 감쇠가 크다. 이 계산은 필터 간 노이즈 전달 차이를 보여 주며 방사 EMI·PCIe 오차율이나 U43 펄스 검출을 예측하지 않는다. [TDK 등가회로](https://product.tdk.com/system/files/dam/technicalsupport/tvcl/pdf/beads_automotive_power_mpz1608_ecm.pdf#page=1) · [Lattice 권장 120 Ω 필터](https://www.latticesemi.com/api/document/download?id=50482#page=10) · [LTC2962 펄스 응답](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=15)
+
+## 초도 비교 조립
+
+기본 A3는 Lattice 권장 구성인 FB3–FB5의 120 Ω을 적용한다. 초도 비교에는 **FB4·FB5만 `MPZ1608Y600BTD25`로 교체**한다. 이 조합은 FB3의 SERDES 아날로그 필터를 유지하고 45 mΩ 모델에서 RX·TX 여유를 양수로 만든다. 같은 조건의 CORE는 −0.884 mV이고 RX·TX의 2.2 MHz 전달은 각각 약 6.58 dB, 6.60 dB 증가한다. 세 곳을 60 Ω으로 바꾸는 구성은 CORE까지 양수지만 SERDES 아날로그 필터 감쇠도 약 6.59 dB 줄어 이번 초도 비교에서 제외했다. [TDK Y600 치수·정격](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25) · [DigiKey 소량 공급](https://www.digikey.com/en/products/detail/tdk/MPZ1608Y600BTD25/5040325)
+
+FB4·FB5는 현행 하면에 각각 **0.60 × 0.80 mm 두 랜드, 0.80 mm 간격**을 사용한다. Y600의 권장 랜드와 일치한다. 최대 본체 높이는 **0.95 mm**로 하면 Mini Card 높이 한도까지 몸체 기준 0.40 mm가 남는다. 시제품에서 C12·C79·C80·C161의 로컬 접지 기준 전압과 TP37·TP5·TP1을 부하 파형과 함께 기록한다. 2.2 MHz 및 고조파, 1.1 V 극값, 기동·재기동, 그리고 B1과 X61의 PCIe 상태를 두 실장 구성에서 비교한다. [TDK 권장 랜드](https://product.tdk.com/en/system/files/dam/doc/product/emc/emc/beads/catalog/beads_automotive_power_mpz1608_en.pdf#page=6) · [초도 계측 순서와 합격 기준](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+
+| 관측점 | 면 | KiCad 절대 좌표 (mm), 전원 패드 / 인접 GND 패드 |
+| --- | --- | --- |
+| C12 · U3 출력 | 상면 | (115.300, 83.425) / (115.300, 84.975) |
+| C81 · SERDES | 하면 | (111.400, 105.200) / (112.360, 105.200) |
+| C79 · RX | 하면 | (109.000, 107.725) / (109.000, 108.275) |
+| C80 · TX T10 인접 | 하면 | (118.170, 106.980) / (119.130, 106.980) |
+| C161 · TX T7 인접 | 하면 | (114.350, 107.405) / (114.350, 106.855) |
+
+TX 부하·관측을 모두 T7로 옮긴 민감도에서 35 mΩ 조건의 T10과 같은 문턱을 적용하면 현행 구성 **+0.265 mV**, 60 Ω RX·TX 구성 **+5.627 mV**다. 이는 T7의 국부 전압을 비교하는 계산이며 실제 U43 감시 입력은 T10에서 읽는다. 금속 프로브의 접지 루프나 계측 노이즈가 극값에 영향을 주므로 전압 범위와 U43 동작은 같은 시간축에서 별도로 판정한다.
+
+## 재계산
+
+저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)
+
+```sh
+kicad-cli sch export netlist --format kicadxml --output /tmp/a3-pdn.xml hardware/x61_accel_a3/x61_accel.kicad_sch
+OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_options.py --ports docs/data/a3-current-pdn-ports.json --netlist /tmp/a3-pdn.xml --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output /tmp/a3-pdn-comparison.json --jobs 4
+```

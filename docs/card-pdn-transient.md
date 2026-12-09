@@ -1,6 +1,8 @@
 # A3 페라이트 후단 부하 과도응답
 
-## 현행 U46의 CORE·SERDES 전압 여유
+[현행 저상형 A3의 동박 재추출, 양쪽 TX 볼과 비드 비교](a3-current-pdn.md)
+
+## U46 시험판의 CORE·SERDES 전압 여유
 
 U46 검토 ZIP의 KiCad PCB에서 C12, FB3–FB5 및 FPGA 인접 커패시터 사이의 양전원 동박 저항을 다시 추출했다. 최소 동박·85°C 조건의 두 FEM 메시에서 전달저항 행렬의 최대 차이는 **0.241 mΩ**였다. XML과 구매 BOM에서 TDK MPZ1608S121ATDH5, C25의 47 µF, C26/C27/C77/C78의 22 µF, C161의 100 nF, U43 LTC2962를 대조했다. U3 R9/R139/R10은 8.66 kΩ/64.9 Ω/10 kΩ이고 명목 전압은 **1.123494 V**다. Lattice의 CORE·VCCA·VCCHTX 권장 범위는 1.045–1.155 V다. [실장·동박·코너별 계산](data/a3-u46-pdn.json) · [Lattice 권장 전압](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [TDK 비드](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608S121ATDH5)
 
