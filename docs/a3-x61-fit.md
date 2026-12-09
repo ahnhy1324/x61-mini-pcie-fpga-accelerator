@@ -2,6 +2,19 @@
 
 현행 저상형 A3의 하면 U2는 TPS259470ARPWR이다. 조립 STEP 높이 1.00 mm로 PCI Express Mini Card 하면 한도 1.35 mm까지 명목 여유 0.35 mm가 있다. 장착 검증은 X61 소켓·섀시·절연 시트를 실측한 뒤 마친다. [현행 저상형 변경과 검증](a3-u2-low-profile.md) Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
+## 저상형 A3와 U46 조립 STEP 비교
+
+| 두 모델에서 일치한 측정 | 명목 치수 |
+| --- | ---: |
+| 골드핑거 끝단부터 상면 R5 몸체 | 4.900 mm |
+| 골드핑거 끝단부터 하면 R120 몸체 | 5.700 mm |
+| 좌측 체결 5.80 mm 사각 구역부터 R133 몸체 | 0.515 mm |
+| 우측 체결 5.80 mm 사각 구역부터 U30 몸체 | 0.500 mm |
+| 하면 착좌면부터 U2 최저점 | 1.000 mm |
+| 하면 라미네이트부터 J3 쉘 최저점 | 0.3512 mm |
+
+STEP에서 저상형 A3 273개와 U46 검토본 281개 몸체를 읽고 각 CPL에 대조했다. 위 체결 여유는 조립 STEP 몸체의 바운딩 박스와 Ø5.80 mm 원을 감싸는 사각형 사이의 거리다. CAD 코트야드, 납땜, 나사 머리·와셔와 실물 삽입 각도는 기판과 소켓의 조립 상태에서 확인한다. U46 검토본의 J3 도금 슬롯 4곳과 SMT 랜드 사이에서 0.15 mm 미만은 없었다. [저상형 A3 조립·기구 자료](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U46 조립 STEP과 검사](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+
 ## TPS2553 기준판의 실장 높이와 수정 이력
 
 | 부품 | 기준판 발주 품번 | 기준판 STEP | 도면 최대 | 수정 경로 |

@@ -1,6 +1,23 @@
 # A3 하드웨어·PCB 검토 결과
 
-아래 P0–P2 변경 이력은 TPS2553/TMP302 기준판에서 작성했다. P2의 현행 검사 결과는 [저상형 A3 전원 감시](a3-power-monitor-review.md)와 [U1 전원·NC 볼 검토](a3-fpga-ball-review.md)에 있다. 현행 저상형 시험판은 TPS259470A와 TMP303C + TPS3898A를 사용한다. U2는 최대 높이 1.00 mm 패키지이며 X61 실장 여유는 실물에서 확인한다. 열 차단은 명목 60/50°C를 유지하며, 70°C 센서 후보에 필요한 온도차·과도 상승·계측 여유를 다시 계산했다. [현행 A3 검증 기록](validation-results.md) · [현행 온도 설정과 검증](thermal-environment-design.md#현행-u42u44의-과열-차단과-설정-비교)
+편집 원본의 저상형 A3는 TPS259470A와 TMP303C + TPS3898A를 사용한다. U46 센서 전원 검토본은 같은 8층 외곽에 LP5912와 센서 쪽에서 감지하는 TPS3700을 적용했다. 아래 판정표에서 두 산출물의 수치와 실물 검증 항목을 확인할 수 있다. [저상형 A3 검증 기록](validation-results.md) · [U46 검토본](a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시)
+
+## 현행 P0–P2 항목별 판정
+
+| 항목 | 현행 확인 결과 | 증빙과 실물 확인 |
+| --- | --- | --- |
+| P0-1 JTAG MUX | J2.3–6은 U16.16/3/9/12의 전용 넷으로 이어진다. FPGA 쪽 JTAG 넷과 분리되며 TDO 복귀는 R59를 경유한다. U16.13은 `JTAG_ISOLATE_N`이다. 두 판본의 해당 넷이 일치한다. | [Sheet 3](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=3) · [Sheet 13](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=13) · [외부 JTAG 경로 시험](a3-b1-bring-up.md#3-외부-usb-c와-jtag) |
+| P0-2 USB D− 및 VBUS | R45.1은 `USB_DM_PORT`, R45.2는 `USB_DM`이다. VBUS는 두 넷과 독립이다. | [Sheet 11](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=11) · [넷리스트·ERC와 CAM](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) |
+| P0-3 USB 1.5 A | TUSB320LAI GPIO 싱크 모드에서 1.5 A 광고는 OUT1/OUT2=L/H, 3 A는 L/L, 기본 전류는 H/L이다. U30에는 OUT1과 FT232H의 `USB_PWREN_N`이 들어가며 두 입력이 LOW일 때 주전원을 허용한다. | [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [광고·열거·suspend 시험](a3-b1-bring-up.md#3-외부-usb-c와-jtag) |
+| P0-4 CAM | 두 판본 모두 8개 동박층과 Gerber 15개를 재읽었다. U1의 상면 Cu·마스크·페이스트에 각 381개 좌표가 맞는다. 저상형 A3의 드릴·슬롯은 656개, U46 검토본은 663개다. 각각 J3 슬롯 네 개와 체결용 NPTH 두 개가 포함된다. | [저상형 A3 CAM](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U46 거버·드릴 오버레이](../review/a3-direct-monitor/a3-thermal-window-registration.png) |
+| P0-5 내층 배선 | `VIN_PROTECTED`, `SLOT_3V3`, CORE 및 SERDES 공급 분기를 균일 폭 또는 포어로 정리했다. U46 신규 공급·감지선은 각각 0.125 mm다. 각 판본에서 전체 DRC와 미연결은 0건이다. BGA 인출부에는 짧은 기존 비정각 선분이 남아 있다. | [전원 선폭과 목 구간](pcb-trace-width-review.md) · [각도 검토](a3-track-angle-review.md) · [U46 동박 경로](a3-thermal-rail-trial.md#센서-쪽-전원-단선-검증) |
+| P1-6 열 보호 | TMP303C 센서 위치에서 60°C 차단, 50°C 명목 복귀다. 차단 허용 범위 58–62°C와 U1 접합 검증 목표 75°C를 사용한다. 85°C 센서 후보는 허용 오차만으로 접합 정격 85°C를 넘길 수 있다. U46 검토본은 센서 전원 단선과 저전압·과전압도 감시한다. | [열 설정과 X61 사용자 관찰](thermal-environment-design.md) · [U46 문턱과 단선 검사](a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [장착 계측](a3-b1-bring-up.md#2-a3-전원과도온도-측정) |
+| P1-7 U2와 전류 한계 | 두 저상형 판본은 U2 `TPS259470ARPWR`·R13 3.92 kΩ이며 계산의 명목 한계는 0.850 A다. 실제 X61 슬롯 전력과 기동 여유가 미계측이므로 1.2–1.5 A로 상향하지 않았다. | [저상형 입력 강하와 돌입 계산](a3-u2-low-profile.md#입력-복귀와-pcie) · [Sheet 2](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=2) |
+| P1-8 Cff, CT, FAULT | C6/C10은 1.2 nF, C15는 3.3 nF다. C152는 TPS3808의 직접 특성 시험점인 130 pF C0G ±1%이며 지연 0.75–1.75 ms다. R15는 `SELECTED_3V3`에 풀업되고 U2 폴트 및 TP6에 이어진다. | [Cff와 전압·과도 검토](card-pdn-transient.md) · [CT와 계측 지점](a3-power-monitor-review.md#전원과-perst의-시간-기준) · [TP6 및 부하 스텝 시험](a3-b1-bring-up.md#2-a3-전원과도온도-측정) |
+| P1-9 REFCLK·FT232H | R1/R2는 DNP이고, C3/C4 뒤는 U1.Y11/Y12다. C4 옆 REFCLK 선간격을 0.200 mm로 확보했다. FT232H VPHY/VPLL은 FB20/FB21 뒤의 C100/C101 100 nF를 사용한다. FTDI의 5 V 버스 전원 예제 v1.82 도면에는 해당 4.7 µF 두 곳에 N.F. 표시가 있다. | [X61 REFCLK 소스·바이어스·100 Ω 종단 측정](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) · [FTDI Figure 6.1 v1.82 도면](https://datasheet.lcsc.com/datasheet/pdf/a5477c06d1b04eeabd99a41787031fb7.pdf?productCode=C82158#page=52) |
+| P1-10 장착·실크·실장 | 두 조립 STEP에서 골드핑거 끝단부터 가장 가까운 몸체는 상면 R5 4.900 mm와 하면 R120 5.700 mm다. Ø5.80 mm를 외접하는 체결 사각형에서 STEP 몸체 여유는 좌측 R133 0.515 mm, 우측 U30 0.500 mm다. 하면 U2 높이 1.000 mm와 J3 하면 돌출 0.3512 mm를 각각 실측용 도면에 기록했다. D1–D3 및 VBUS 부근 D5·U30은 실장 대상이다. R1/R2/C166은 DNP다. | [양면 배치·체결 치수](a3-x61-fit.md) · [U46 실크와 LED의 상면 3D](../review/a3-direct-monitor/a3-thermal-window-top-3d.png) · [BOM/CPL과 실제 마스크](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip) |
+| P2 Sheet 4·7–8 | 381개 볼·랜드 대조. 공급원에 연결된 전원 49개와 GND 87개, 고립 랜드 222개를 확인했다. 모든 패키지 VCCIO 뱅크는 1.8 V이고 RESERVED W10/W11은 개방이다. | [볼별 판정과 5구역 벡터 확대](a3-fpga-ball-review.md) |
+| P2 Sheet 14–15 | U20의 0.400 V와 U43의 0.500 V 분압 공식, 7개 넷타이와 CORE 부하 감지점을 검증했다. 주요 FPGA 레일 과전압은 레귤레이터 한계와 과도응답으로 평가한다. U46의 별도 창 감시는 센서 1.8 V에 적용된다. 동일 시작점 가정의 저상형 아날로그 지연 소계는 55.751 ms다. U46 검토본은 센서 1.4 V 교차부터 SPI 예시까지 78.180–83.070 ms로, 전원 상승 및 SERDES 준비가 추가된다. | [문턱과 Kelvin 감지점](a3-power-monitor-review.md) · [Mini Card 및 CEM timing과 실제 파형 판정](power-startup-timing.md) · [전체 17장 벡터 회로도 14–15쪽](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14) |
 
 ## X61 장착 기구 검증
 
@@ -116,7 +133,7 @@ Sheet 10–13에서는 외부 USB-C 전원 허가, 전류 제한, 벅 출력과 
 
 Sheet 14–17의 제목, 넷 라벨 방향과 본문 글자 크기를 통일했다. U20의 감지 입력을 왼쪽, 출력과 타이머를 오른쪽에 배치했다. U22의 입력 쌍과 해당 출력은 같은 높이에서 읽히며, 네 감시 출력과 TP35–TP38 사이를 선으로 연결했다. U43의 REF·PG 묶음과 CT2의 C147/C166 병렬은 실제 연결선과 접속점으로 표현했다. Sheet 17에서 일곱 넷타이의 픽업 핀과 각각의 분압기 입력을 확인할 수 있다. CORE의 같은 넷 분기는 C71.1, 전용 비아 위치와 R102.1을 표시했다. KiCad XML에서 기존 418개 넷과 308개 부품 기록을 전수 대조했으며 ERC, DRC, 미연결, 회로도 대조는 각 0건이다. [4장 벡터 PDF](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf) · [수정 전후](../review/a3-direct-monitor/a3-power-schematic-comparison.png) · [검증 파일 해시](data/a3-power-schematic-layout-review.json)
 
-## 현행 A3 항목별 판정
+## TPS2553 기준판의 항목별 판정 이력
 
 [확대 도면과 양면 3D 검토 화면](../review/index.html#current-a3) · [현행 넷리스트와 CAM 검증](data/a3-routed-review.json) · [PCBWay 견적용 CAM](../review/a3-routed-cam-rfq.zip)
 
@@ -161,7 +178,7 @@ P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지
 - **입력 전류와 Cff.** R13 = 20 kΩ이면 제한은 1.190–1.388 A, 16.9 kΩ이면 1.413–1.626 A다. 슬롯의 3.3 V 공급과 케이블을 뺀 상태의 전원 투입에서 돌입 및 U2 제한을 계측한다. C6/C10/C15는 데이터시트 식에 근거한 초기 실장값이다. 각 레일의 부하 인가·해제와 전원 상승에서 오버슈트·링잉을 확인하고, 같은 패드에서 용량 변경 및 DNP 결과를 비교할 수 있다. [입력 돌입과 테스트 포인트](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI TPS62825A](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
 - **장착.** X61 WWAN 추정 슬롯의 FRU, 실장 옵션, 스탠드오프 높이, 소켓 몸체, 나사 머리와 와셔를 확인한다. 현행 STEP의 J3 쉘 돌출 0.3512 mm와 하면 5.60 mm 삽입 여유 가정이 실물 검사 대상이다. USB-C 시험은 카드를 X61에서 분리해 수행한다. [X61 슬롯 근거](host-validation.md) · [장착 및 브링업 계측](a3-b1-bring-up.md)
 
-### 최신 Sheet 14–15의 저전압 설정과 PCB 연결
+### TPS2553 기준판 Sheet 14–15의 저전압 설정과 PCB 연결
 
 명목 문턱은 `Vref × (1 + R상단/R하단)`이다. CORE는 C71.1 분기 비아에서 직접 감지하고 나머지 레일은 넷타이로 분리한 부하 감지점을 사용한다.
 
@@ -271,4 +288,4 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 
 - 열간 저항과 빠른 부하 스텝, 과열 차단 및 복귀, USB 전류 광고·suspend, 정상 X61 cold boot를 계측한다. 60°C 보호 설정의 변경에는 FPGA 접합 온도와 센서 온도의 상관이 필요하다.
 - 최신판의 Ø5.8 mm 체결 검토에서 왼쪽 R133 조립 외곽의 명목 방사 여유는 0.143 mm다. 오른쪽 D5의 명목 방사 여유는 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 현행 조립 STEP에서 라미네이트 하면보다 0.3512 mm 낮다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
-- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 [현행 CAM 견적 패키지](../review/a3-routed-cam-rfq.zip)에 들어 있다. 지름 0.15 mm의 U43.15 비아에서 솔더 유입을 막도록 평탄화와 동도금 캡을 지정했다. 현재 패키지는 검토·견적용이다.
+- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 저상형 A3의 **168개** 대상은 [저상형 A3 견적 패키지](../review/a3-tps3898-cam-assembly-rfq.zip), U46의 **167개** 대상은 [U46 검토 패키지](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)의 좌표 목록에 있다. Ø0.15 mm U43.15 비아의 평탄화와 동 캡을 지정했다.

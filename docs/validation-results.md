@@ -10,7 +10,15 @@
 
 U1의 381개 볼과 공급원에서 연결된 전원·접지 136개, 고립 랜드 222개를 현행 저상형 PCB에서 다시 검사했다. 4·7·8·14–17쪽 벡터 도면은 현행 검토 ZIP에 있다. [FPGA 연결과 NC·RESERVED](a3-fpga-ball-review.md)
 
-## 메인 브랜치 TPS2553 A3와 B1
+## U46 센서 쪽 감지 검토본의 재검사
+
+별도 U46 패키지를 푼 뒤 KiCad 9.0.7에서 17장 ERC, DRC, 미연결 및 회로도–PCB 대조를 재실행했다. 각각 0건이다. 공급·감지 트랙 25개 개별 개방, Gerber 15개와 드릴·슬롯 663개, 실제 SMT 랜드에 걸친 홀 167개, 구매 BOM/CPL/STEP의 실장 부품 281개를 확인했다. J3 슬롯과 SMT 랜드의 0.15 mm 미만 간격은 0건이다. 검토한 PCIe·USB·REFCLK 트랙과 비아 187개 및 기준면 검사가 유지됐다. [U46 회로·배선·CAM 검증](a3-thermal-rail-trial.md#센서-쪽-전원-단선-검증) · [검토 ZIP](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+
+## B1 독립 호스트 벤치의 재검사
+
+현재 B1의 5장 ERC, DRC, 미연결과 회로도–PCB 대조는 각각 0건이다. 부품 53개, 핀 327개, Kelvin 접속 10개와 전체 접지 연결을 다시 검사했다. 두 소켓은 각각 전기 x1이며 Pi 5와 FFC 한 개로 선택한다. 먼저 검증된 Endpoint로 두 경로를 따로 시험한다. [B1 KiCad·거버·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip) · [실물 기동 순서](a3-b1-bring-up.md)
+
+## 메인 브랜치 TPS2553 A3와 B1 검사 이력
 
 이 절의 A3 수치는 TPS2553가 실장된 메인 브랜치 판본에 해당합니다. 이 브랜치의 TPS259470A 저상형 및 TMP303C 시험판 검증은 각 검토 ZIP과 문서에 있습니다. [저상형 A3와 TMP303C 결과](a3-u2-low-profile.md)
 
