@@ -53,7 +53,8 @@
 <h2 id="current-trip-title">저상형 A3의 열 차단과 복귀</h2>
 <div class="thermal-grid">
 <article class="panel"><div class="panelhead"><h3>TMP303C · 60°C 차단 / 50°C 복귀</h3></div><div class="textpanel">
-<p>U42 센서는 FPGA 반대면에 있습니다. 개별 부품의 온도 정격과 A3 차단 설정은 별개입니다. FPGA 접합 온도는 75°C 이하를 설계 목표로 삼습니다.</p>
+<p>60°C와 50°C는 FPGA 아래 PCB 하면의 U42가 감지한 온도입니다. TMP303C가 60°C 부근에서 FPGA 전원을 끄고, 10°C 히스테리시스로 약 50°C에서 복귀합니다. 냉각 간격은 반복적인 전원 차단을 줄이기 위한 설정입니다.</p>
+<p>U42의 사양 온도 범위는 −40~125°C입니다. U1의 권장 접합 온도는 0~85°C이고, 시제품의 접합 온도 검증 목표는 75°C 이하입니다. <a href="https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8">TI TMP303 설정</a> · <a href="https://www.latticesemi.com/api/document/download?id=50461#page=51">Lattice FPGA 정격</a></p>
 <p>현재 설정의 늦은 차단점 62°C에서는 센서–접합 온도차, 과도 상승, 계측 불확도에 13°C가 남습니다. 70°C 후보는 3°C가 남아 X61 실측 결과로 판정해야 합니다.</p>
 <p><a href="../docs/thermal-environment-design.md">설정별 온도 여유와 X61 검증 조건</a> · <a href="../docs/power-startup-timing.md">현재 타이머와 호스트 리셋 측정</a></p>
 </div></article>

@@ -2,7 +2,7 @@
 
 선정 FPGA **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
 
-현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 첫 시제품의 명목 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했으며, 아래에는 열 차단과 기동의 현행 넷리스트 검사를 따로 제시한다. [현행 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [현행 기동 검사](data/a3-low-profile-pcie-startup-audit.json) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
+현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 PCB 하면의 센서 U42에서 판단하는 첫 시제품의 명목 보호 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했으며, 아래에는 열 차단과 기동의 현행 넷리스트 검사를 따로 제시한다. [현행 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [현행 기동 검사](data/a3-low-profile-pcie-startup-audit.json) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
 현행 타이머와 핀 검사는 `python scripts/check_a3_pcie_startup.py audit docs/data/a3-low-profile-pcie-startup-audit.json`으로 재생성한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다.
 
@@ -55,7 +55,9 @@ Lattice의 정확한 LFE5UM-25F/caBGA 17×17mm/381 행에는 θJA 21.5K/W(0lfm),
 
 ## 현행 U42·U44의 과열 차단과 설정 비교
 
-U42 `TMP303CDRLR`는 U1 바로 반대면의 **(115.00, 100.00) mm**에 있다. U42.1과 .6을 VS에 묶어 히스테리시스 10°C를 선택했다. .4 SOH는 GND다. U42.3이 HIGH가 되면 U44.3에 전달되고, U44.4가 TP35 `INPUT_OK`를 당겨 IO와 후속 CORE·AUX 전원 허가를 끈다. R167이 센서 출력 단선을 HIGH로 당긴다. U42 사양 온도 범위는 −40~125°C이며, 60/50°C는 U42 위치의 보호 설정이다. [현행 회로도 16쪽](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=16) · [현재 PCB의 측정 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [TI TMP303 §7.3·8.1–8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [TI TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6)
+기존 TMP302A 기준판의 60°C 차단과 10°C 히스테리시스를 TMP303C로 이어받았다. 60°C는 센서가 FPGA 접합보다 늦게 가열될 때의 여유를 둔 초기 설정이다. 50°C는 차단 후 냉각 복귀점이며, 10°C 간격은 경계 부근에서 전원이 짧은 주기로 반복 차단되는 일을 줄인다. U42의 사양 온도 범위는 −40~125°C, U1의 권장 접합 온도는 0~85°C다. 덮개를 닫은 X61에서 정상 부하와 과도 응답을 측정한 뒤 최종 설정을 판정한다. [TI TMP303 §7.5 및 표 1](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+
+U42 `TMP303CDRLR`는 U1 바로 반대면의 **(115.00, 100.00) mm**에 있다. U42.1과 .6을 VS에 묶어 히스테리시스 10°C를 선택했다. .4 SOH는 GND다. U42.3이 HIGH가 되면 U44.3에 전달되고, U44.4가 TP35 `INPUT_OK`를 당겨 IO와 후속 CORE·AUX 전원 허가를 끈다. R167이 센서 출력 단선을 HIGH로 당긴다. 슬롯 전원이 유지된 상태에서 냉각 복귀하면 A3의 전원 시퀀스가 다시 시작된다. 호스트에서 PCIe 링크 복구 여부도 확인한다. [현행 회로도 16쪽](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=16) · [현재 PCB의 측정 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [TI TMP303 §7.3·8.1–8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [TI TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6)
 
 | 센서 후보 | 고온 차단 / 냉각 복귀 명목값 | 저온 차단 / 가열 복귀 명목값 | 고온 차단 검토 범위¹ | FPGA 75°C 목표 / 85°C 한계까지 여유² |
 | --- | ---: | ---: | ---: | ---: |
