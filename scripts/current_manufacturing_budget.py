@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/manufacturing'
 QUANTITIES = (5, 10, 20)
 PACKAGES = {
-    'A3': ('a3-tps3898-cam-assembly-rfq.zip', ('A3-CPL-QUOTATION.csv',)),
+    'A3': ('a3-60r-first-article-rfq.zip', ('A3-CPL-QUOTATION.csv',)),
     'B1': ('b1-cam-assembly-rfq.zip', ('B1-CPL-SMT.csv', 'B1-CPL-TH-REFERENCE.csv')),
 }
 ASSEMBLY = {

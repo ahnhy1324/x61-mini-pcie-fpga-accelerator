@@ -1,0 +1,157 @@
+"""Build the A3 60-ohm first-article RFQ from verified CAD and process evidence."""
+
+import csv
+from collections import Counter
+from io import BytesIO, StringIO
+import json
+from pathlib import Path
+import tempfile
+from xml.etree import ElementTree
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+
+ROOT = Path(__file__).resolve().parents[1]
+FAB_SOURCE = ROOT / 'review/a3-tps3898-cam-assembly-rfq.zip'
+ASSEMBLY_SOURCE = ROOT / 'review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip'
+OUTPUT = ROOT / 'review/a3-60r-first-article-rfq.zip'
+FACTORY_DOC = ROOT / 'docs/manufacturing/a3-tps3898-factory-rfq.md'
+BEADS = {'FB3', 'FB4', 'FB5'}
+FIRST_ARTICLE = 'MPZ1608Y600BTD25'
+REFERENCE = 'MPZ1608S121ATDH5'
+BOM = 'Assembly/A3-BOM-QUOTATION.csv'
+CPL = 'Assembly/A3-CPL-QUOTATION.csv'
+PAD_COUNT = 168
+
+
+def parse_csv(blob, field):
+    rows = list(csv.DictReader(StringIO(blob.decode('utf-8-sig'))))
+    index = {row[field]: row for row in rows}
+    assert len(index) == len(rows), field
+    return index
+
+
+def verify_parts(fab, assembly):
+    before = parse_csv(fab.read(BOM), 'Reference')
+    after = parse_csv(assembly.read('Assembly/A3-60R-BOM.csv'), 'Reference')
+    old_places = parse_csv(fab.read(CPL), 'Ref')
+    places = parse_csv(assembly.read('Assembly/A3-60R-CPL.csv'), 'Ref')
+    assert len(before) == 273 and before.keys() == after.keys() == old_places.keys() == places.keys()
+    assert {ref for ref in before if before[ref] != after[ref]} == BEADS
+    for ref, row in after.items():
+        point = places[ref]
+        assert row['Value'] == point['Val'] and row['Footprint'].endswith(':' + point['Package'])
+        assert row['Qty'] == '1' and not row['DNP'] and row['Quote MPN']
+        assert {k:v for k,v in point.items() if k != 'Val'} == {
+            k:v for k,v in old_places[ref].items() if k != 'Val'}
+        if ref in BEADS:
+            assert before[ref]['Quote MPN'] == REFERENCE
+            assert row['Value'] == row['MPN'] == row['Quote MPN'] == FIRST_ARTICLE
+    native = ElementTree.fromstring(assembly.read('Review/net.xml'))
+    netlist_mpn = {node.get('ref'):node.findtext("./fields/field[@name='MPN']")
+                   for node in native.findall('./components/comp')}
+    assert all(after[ref]['MPN'] == netlist_mpn.get(ref) for ref in after if after[ref]['MPN'])
+    return len(after)
+
+
+def manufacturing_commands(data):
+    header_prefixes = (b'G04 Created by', b'G04 REVIEW_ONLY', b'%TF.CreationDate,', b'%TF.ProjectId,',
+                       b'; REVIEW_ONLY', b'; DRILL file ', b'; #@! TF.CreationDate,')
+    return [line for line in data.splitlines() if not line.startswith(header_prefixes)]
+
+
+def fabrication_files(fab, assembly):
+    proof = json.loads(assembly.read('Evidence/verification.json'))
+    source_cam = {key:assembly.read(key) for key in assembly.namelist()
+                  if key.startswith('CAM/') and Path(key).suffix in ('.gbr','.gbrjob','.drl')}
+    assert Counter(Path(k).suffix for k in source_cam) == {'.gbr':15, '.gbrjob':1, '.drl':2}
+    plot_names = {Path(key).name for key in source_cam if key.endswith('.gbr')}
+    job = json.loads(source_cam['CAM/x61_accel-job.gbrjob'])
+    assert job['GeneralSpecs']['LayerNumber'] == 8
+    assert {row['Path'] for row in job['FilesAttributes']} == plot_names
+    audited = {name for name in proof['cam_primitive_count']}
+    assert audited == {Path(key).name for key in source_cam if not key.endswith('.gbrjob')}
+    assert all(proof[k] == 0 for k in ('erc','drc','schematic_parity','unconnected'))
+    assert proof['nets_matched'] == 425 and proof['placements_matched'] == 273
+    assert proof['replacements'] == dict.fromkeys(BEADS, FIRST_ARTICLE)
+    assert proof['drill_and_slot_count'] == 656 and proof['type_vii_count'] == PAD_COUNT
+    x2_reference = {
+        Path(key).name.removeprefix('REVIEW_ONLY_'):fab.read(key)
+        for key in fab.namelist() if key.startswith('CAM/') and Path(key).suffix in ('.gbr','.drl')}
+    assert set(x2_reference) == audited
+    # The independent Gerber/Excellon comparison is in the assembly evidence.
+    # Confirm every current output carries the same actual plotting commands.
+    for name in audited:
+        assert manufacturing_commands(source_cam['CAM/'+name]) == manufacturing_commands(x2_reference[name]), name
+    source_cam['CAM/A3-60R.ipc'] = assembly.read('CAM/A3-60R.ipc')
+    assert source_cam['CAM/A3-60R.ipc'].splitlines() == fab.read('CAM/A3-TPS3898.ipc').splitlines()
+    source_cam['CAM/A3-via-in-pad.csv'] = fab.read('CAM/A3-via-in-pad.csv')
+    assert source_cam['CAM/A3-via-in-pad.csv'] == assembly.read('CAM/A3-via-in-pad.csv')
+    assert len(list(csv.DictReader(StringIO(source_cam['CAM/A3-via-in-pad.csv'].decode('utf-8-sig'))))) == PAD_COUNT
+    return source_cam, proof
+
+
+def build(output=OUTPUT):
+    with ZipFile(FAB_SOURCE) as fab, ZipFile(ASSEMBLY_SOURCE) as assembly:
+        components = verify_parts(fab, assembly)
+        files, proof = fabrication_files(fab, assembly)
+        files.update({name:fab.read(name) for name in (
+            'CAM/A3-small-via-review.csv', 'CAM/A3-all-via-process-screen.csv', 'CAM/A3-Type-VII-layer-study.csv',
+            'Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip',
+            'Checks/A3-TPS3898-contact-edge-audit.json', 'Checks/A3-TPS3898-drill-envelope.json',
+            'Checks/A3-REFCLK-routing-audit.json', 'Checks/A3-Type-VII-inner-layer-rings.json',
+            'Checks/A3-BG381-and-Type-VII.json',
+        )})
+        files.update({name:fab.read(name) for name in fab.namelist()
+                      if name.startswith('Drawings/')})
+        transfers = {
+            BOM: 'Assembly/A3-60R-BOM.csv',
+            CPL: 'Assembly/A3-60R-CPL.csv',
+            'Assembly/A3-60R-assembly.step': 'Review/A3-60R-assembly.step',
+            'Assembly/A3-60R-bottom-3D.png': 'Review/A3-60R-bottom.png',
+            'Assembly/A3-60R-schematic-17-sheets.pdf': 'Review/A3-60R-schematic.pdf',
+            'Checks/net.xml': 'Review/net.xml',
+            'Checks/erc.json': 'Evidence/erc.json',
+            'Checks/drc.json': 'Evidence/drc.json',
+            'Checks/A3-60R-assembly-verification.json': 'Evidence/verification.json',
+            'Checks/A3-C25-load-margins.json': 'Evidence/C25-load-margins.json',
+        }
+        files.update({dest:assembly.read(src) for dest,src in transfers.items()})
+        erc = json.loads(files['Checks/erc.json'])
+        drc = json.loads(files['Checks/drc.json'])
+        assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
+        assert all(not drc[name] for name in ('violations','unconnected_items','schematic_parity'))
+        for member in ('Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip'):
+            with ZipFile(BytesIO(files[member])) as coupon:
+                assert coupon.testzip() is None
+        margins = json.loads(files['Checks/A3-C25-load-margins.json'])
+        selected = [row for row in margins['curve_based_comparison'] if row['assembly'] == 'base_all_60R']
+        assert len(selected) == 2
+        assert all(row['margins'][key]['margin_mV'] > 0 for row in selected
+                   for key in ('monitor_margin_mV','operating_upper_margin_mV'))
+        request = FACTORY_DOC.read_bytes()
+        assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
+        files['START-HERE-A3-60R-RFQ.md'] = request
+        files['Checks/first-article-configuration.json'] = (
+            json.dumps({
+                'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',
+                'fitted_beads': proof['replacements'], 'smt_positions': components,
+                'schematic_pages': 17, 'verified_nets': proof['nets_matched'],
+                'gerbers': 15, 'drill_features': 656, 'type_vii': PAD_COUNT,
+                'ipc_test_records': proof['ipc_d356_records_matched'],
+                'bare_board_process_source': FAB_SOURCE.name, 'assembly_source': ASSEMBLY_SOURCE.name,
+            }, indent=2) + '\n').encode('utf-8')
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output.parent) as temp:
+        candidate = Path(temp)/output.name
+        with ZipFile(candidate,'w',ZIP_DEFLATED) as archive:
+            for member, content in sorted(files.items()):
+                entry = ZipInfo(member)
+                archive.writestr(entry, content, compress_type=ZIP_DEFLATED)
+        with ZipFile(candidate) as archive:
+            assert archive.testzip() is None and set(archive.namelist()) == files.keys()
+        candidate.replace(output)
+    print(f'{components} SMT positions, 425 nets, 15 Gerbers, 656 drills/slots and {PAD_COUNT} Type VII vias')
+
+
+if __name__ == '__main__':
+    build()

@@ -1,6 +1,6 @@
 # A3 60 Ω 비드 비교 조립본
 
-현행 A3와 같은 8층 기판의 FB3·FB4·FB5에 **TDK MPZ1608Y600BTD25**를 실장하는 비교용 조립본이다. 100 MHz 정격 임피던스 60 Ω, 상온 DCR 최대 30 mΩ, 본체 최대 높이 0.95 mm다. 동일한 패드 0.60 × 0.80 mm와 패드 사이 0.80 mm 간격을 쓴다. 이 비교본에 대응하는 BOM과 CPL을 ZIP 안의 Assembly 폴더에서 사용한다. [TDK 제품 사양](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25) · [TDK 권장 랜드](https://product.tdk.com/en/system/files/dam/doc/product/emc/emc/beads/catalog/beads_automotive_power_mpz1608_en.pdf#page=6)
+공통 A3 8층 기판의 FB3·FB4·FB5에 **TDK MPZ1608Y600BTD25**를 실장한다. 이 구성을 첫 제작 견적의 기준으로 사용한다. 100 MHz 정격 임피던스 60 Ω, 상온 DCR 최대 30 mΩ, 본체 최대 높이 0.95 mm다. 패드는 0.60 × 0.80 mm, 패드 사이 간격은 0.80 mm다. 업체에는 가공 명세와 C1·C2 쿠폰이 포함된 초도 견적 ZIP의 Assembly 폴더를 사용한다. [초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [TDK 제품 사양](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25) · [TDK 권장 랜드](https://product.tdk.com/system/files/dam/doc/product/emc/emc/beads/catalog/beads_automotive_power_mpz1608_en.pdf#page=6)
 
 ## 회로·제조 출력·기구
 

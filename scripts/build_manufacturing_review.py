@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 
-from current_manufacturing_budget import build as current_budget
+from current_manufacturing_budget import PACKAGES, build as current_budget
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -131,10 +131,13 @@ def main():
         }
         for lot in board['lots']:
             del lot['lines']
+    budget_sources = [ROOT/'docs/manufacturing/current-bom-price-observations.json',
+                      *(ROOT/'review'/path for path, _ in PACKAGES.values())]
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
-                                for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path, routed_assembly_path)}}
+                                for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path,
+                                          routed_assembly_path, *budget_sources)}}
     encoded = json.dumps(payload, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     template = (ROOT / 'scripts/manufacturing_template.html').read_text(encoding='utf8')
     assert template.count('@@DATA@@') == 1

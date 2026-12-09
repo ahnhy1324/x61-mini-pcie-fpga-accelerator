@@ -2,11 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**편집 원본은 TPS259470A와 TMP303C + TPS3898A를 쓰는 저상형 8층 A3입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
+**저상형 8층 A3의 초도 견적은 FB3–FB5에 60 Ω 비드를 실장하는 구성입니다.** [초도 제작·조립 견적 ZIP](review/a3-60r-first-article-rfq.zip) · [초도 조립 KiCad와 증빙](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [초도 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf)
+
+TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 저상형 A3 견적 자료는 최신 PCB의 168개 Type VII 좌표와 273개 실장 Ref를 사용합니다. EMI·노이즈 화면의 PCB 기하는 최신 보드에서 다시 측정했고, TPS2553 기준판의 열·기동 계산은 이력으로 표시합니다. [현행 저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile) · [견적 화면](review/manufacturing.html#current-a3-rfq) · [저상형 A3 제작·조립 ZIP](review/a3-tps3898-cam-assembly-rfq.zip)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 초도 견적 자료에는 Type VII 168개와 실장 위치 273개, C1 마스크 및 C2 단면 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

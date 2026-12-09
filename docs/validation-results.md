@@ -52,6 +52,8 @@ FB3–FB5를 TDK MPZ1608Y600BTD25로 교체한 조립본에서 17장 ERC, PCB DR
 
 현행 C25 품번의 전형 곡선을 반영한 17.03 / 19.25 µF에서 세 비드 60 Ω 비교 조립의 최저 U43 감시 여유는 +5.32 / +5.46 mV, 1.155 V 상한 여유는 +4.03 / +4.09 mV다. 기본 120 Ω의 두 여유는 모두 음수다. 18개의 최악 부하 파형을 직접 다시 적분했고 총 300 mA 및 TX 합 60 mA 제한을 확인했다. 비교 조립 패키지에 새 계산을 포함했으며, 425개 넷과 실장 273개, 거버 15개 및 홀·슬롯 656개를 재대조했다. 실물 리플과 링크 확인은 초도품에서 수행한다. [계산 결과](data/a3-c25-load-margins.json) · [비교판 KiCad·CAM ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)
 
+초도 제작 견적 ZIP은 FB3–FB5를 모두 60 Ω으로 지정했다. XML 넷리스트와 구매 BOM을 대조하고 실장 273개의 좌표·회전을 확인했다. 비교 기준과 15개 거버의 좌표·형상 명령, Excellon의 도구·좌표, IPC-D-356을 대조했다. C1·C2 쿠폰을 같은 파일에 담았다. [초도 제작·조립 견적 ZIP](../review/a3-60r-first-article-rfq.zip) · [업체 전달 명세](manufacturing/a3-tps3898-factory-rfq.md)
+
 ### A3 부하 스텝 보드 L1
 
 ERC, DRC, 회로도 대조, 미연결이 각각 0건이다. 17개 동박 랜드·마스크, 11개 페이스트 개구, Ø0.30 mm 도금홀 5개 및 외곽 8개 구간을 거버·드릴에서 독립 판독했다. 조립 STEP에서 FR-4 본체와 SMT 표준 모델 5개의 위치 및 보드 홀을 대조했다. 현행 A3와 60 Ω 비교판의 부하·전압 계측 패드 9쌍도 대조했다. 실제 펄스의 10–90% 시간과 계측 리드의 영향은 실물에서 확인한다. [L1 검사 결과](../review/a3-pulse-load/validation.json) · [KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-pulse-load/A3-L1-PULSE-LOAD-ENGINEERING.zip)

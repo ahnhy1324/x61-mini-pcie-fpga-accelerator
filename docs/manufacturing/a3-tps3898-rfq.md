@@ -1,12 +1,12 @@
 # 저상형 A3 제작·조립 견적 검토
 
-대상은 **TPS259470A · TMP303C · TPS3898A**를 쓰는 8층 가속카드다. KiCad 원본의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 같은 보드의 Gerber 15개, PTH·NPTH, 홀·슬롯 656개, Type VII 168곳, 구매 BOM·실장 좌표·STEP 각 273개를 묶었다. [제작·조립 견적 ZIP](../../review/a3-tps3898-cam-assembly-rfq.zip) · [업체 전달용 영문 명세](a3-tps3898-factory-rfq.md) · [회로·배선 검증](../a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판)
+대상은 **TPS259470A · TMP303C · TPS3898A**를 쓰는 8층 가속카드다. 첫 견적 BOM은 **FB3·FB4·FB5에 TDK MPZ1608Y600BTD25**를 지정한다. 17장 회로도와 PCB의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. Gerber 15개, PTH·NPTH, 홀·슬롯 656개, Type VII 168곳, 구매 BOM·실장 좌표·STEP 각 273개, C1·C2 쿠폰을 한 ZIP에 묶었다. [초도 제작·조립 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [업체 전달용 영문 명세](a3-tps3898-factory-rfq.md) · [초도 조립 회로도 17장](../../review/a3-direct-monitor/A3-60R-schematic.pdf)
 
 현행 실장 BOM에 적용한 [5·10·20장 부품비 및 합산 예산](current-board-budget.md)에는 FPGA 백오더 가격과 정밀저항 3종의 소량 조달 제약이 있다.
 
 정밀저항은 현행 품번 견적과 함께 R9 컷테이프 후보 및 Stackpole 조합별 견적을 받도록 영문 명세에 적었다. R9 대체가 U3 전압에 주는 영향과 U43 저전압 검출 여유는 [소량 조달·전압 검토](a3-precision-resistor-options.md)에 기재했다.
 
-FB4·FB5의 60 Ω 비교용 자재와 재작업은 시제품 선택 견적에 넣었다. 해당 조립은 기본 120 Ω 장착 상태에서 전압과 노이즈를 계측한 뒤 비교한다. [동박·전압·노이즈 비교](../a3-current-pdn.md)
+C25 유효 17.03 µF에서 초도 60 Ω 조립의 최저 감시·전압 상한 여유는 **+5.32 / +4.03 mV**다. 120 Ω은 동일 조건의 비교용 한 장으로 별도 견적하며, 고유 시리얼로 식별한다. 60 Ω은 Lattice의 120 Ω 권장 회로에서 달라진 실장이므로 정상·온도 조건의 전압 극값과 2.2 MHz 리플·고조파, PCIe Gen1 x1을 초도품에서 확인한다. [동박·전압·노이즈 비교](../a3-current-pdn.md#실제-c25-품번의-용량과-부하-여유) · [120 Ω 제작 공정 참조 자료](../../review/a3-tps3898-cam-assembly-rfq.zip)
 
 ## PCBWay에 확인할 가공 조건
 
@@ -28,7 +28,7 @@ PCBWay Advanced를 우선 검토한다. 핵심은 **1.50 mm 키를 사이에 둔
 
 Ø0.35 mm 랜드 10곳을 Ø0.38 mm로 넓혔다. 대상은 Type VII 밖의 소구경 비아다. 홀 지름과 위치는 그대로다. 동박 간격이 줄거나 PCIe·REFCLK 기준면의 동박 공백이 늘어난 후보는 제외했다. 최종 보드에서 ERC·DRC·회로도 대조·미연결 각각 0건이다. [수정 위치 도면](../../review/assets/manufacturing/a3-tps3898-via-land-update.svg) · [내층과 기준면 비교](../data/a3-tmp303c-tps3898.json)
 
-Ø0.200 mm 비아 51곳의 랜드를 Ø0.400 → Ø0.430 mm로 보강했다. PCB 레이어, 선폭, 트랙 및 비아 위치는 기존과 같다. 보강한 랜드에서 다른 넷까지 최소 동박 간격은 **0.1440 mm**, Ø0.232 mm 예시 공구에서 다른 넷까지는 **0.2430 mm**다. 3 mil 링을 확보하고 남는 공정 반경 예산은 보강한 51곳 중 최소 **22.16 µm**다. In1·In6의 실제 GND는 각각 한 영역으로 이어지고 민감 신호 60개 기준면 검사 구간의 중심선 공백과 면적 비율은 일치했다. 8개 동박 Gerber와 IPC-D-356에서 변경한 랜드를 대조했고, BGA 상면 동박 381곳과 드릴·장공 656곳을 다시 읽었다. 조립 STEP 비교는 173,993개 요소가 일치했다. [51곳 위치 도면](../../review/assets/manufacturing/a3-tps3898-0p20-via-lands.svg) · [제작 및 검사 ZIP](../../review/a3-tps3898-cam-assembly-rfq.zip)
+Ø0.200 mm 비아 51곳의 랜드를 Ø0.400 → Ø0.430 mm로 보강했다. PCB 레이어, 선폭, 트랙 및 비아 위치는 기존과 같다. 보강한 랜드에서 다른 넷까지 최소 동박 간격은 **0.1440 mm**, Ø0.232 mm 예시 공구에서 다른 넷까지는 **0.2430 mm**다. 3 mil 링을 확보하고 남는 공정 반경 예산은 보강한 51곳 중 최소 **22.16 µm**다. In1·In6의 실제 GND는 각각 한 영역으로 이어지고 민감 신호 60개 기준면 검사 구간의 중심선 공백과 면적 비율은 일치했다. 8개 동박 Gerber와 IPC-D-356에서 변경한 랜드를 대조했고, BGA 상면 동박 381곳과 드릴·장공 656곳을 다시 읽었다. 조립 STEP 비교는 173,993개 요소가 일치했다. [51곳 위치 도면](../../review/assets/manufacturing/a3-tps3898-0p20-via-lands.svg) · [제작 및 검사 ZIP](../../review/a3-60r-first-article-rfq.zip)
 
 **현행 Excellon 좌표와 KiCad 내층 동박을 대조했다.** Ø0.182/0.232 mm 공구에서 명목 CAD–Excellon 중심차를 차감한 최솟값은 **0.21327 mm**이고, 6 mil과 예시 등록 오차 20 µm를 합한 0.1724 mm 미만은 0곳이다. 공구 사이 최소 간격은 0.302655 mm다. ZIP의 `A3-all-via-process-screen.csv`에서 나오는 0.21394 mm는 이전 공칭 동박 거리의 최소값이다. 그 CSV는 위치를 찾는 데 사용하고, 제조 판정은 현행 거버와 `A3-TPS3898-drill-envelope.json`을 사용한다. [내층 검사와 공구별 수치](../data/a3-tps3898-drill-envelope.json) · [144개 소구경 비아의 좌표별 CSV](../data/a3-tps3898-drill-envelope.csv)
 
@@ -69,7 +69,7 @@ Type VII 16개 비아의 내층 플래시 80개를 Ø0.386 mm 또는 Ø0.436 mm�
 
 현행판은 In1에서 47개, In6에서 57개를 추가로 보강했다. 연결 동박 모델에서 두 층의 미달 랜드는 각각 **79 → 32개**, **76 → 19개**이며 전체 미달 비아는 **93 → 86곳**이다. 혼합 홀·플래시 모델은 **111 → 107곳**, 전층 보정 공구·플래시 모델은 **117곳**이다. 기준면 60개 구간에서 동박 면적 비율에 차이가 없고 새 중심선 공백은 없었다. FB4.2의 In6 랜드는 확대할 때 `SENSE_SERDES_2V5`의 투영 접지 면적이 약 0.0095 mm² 줄어 기존 직경을 유지했다. [기준면 보강 지도](../../review/assets/manufacturing/a3-tps3898-reference-ring-map.svg) · [현행 층별 검증과 수정 좌표](../data/a3-tps3898-type-vii-layer-rings.json)
 
-연결 동박 모델은 포어와 트랙, SMT 랜드를 포함해 홀 둘레를 전부 감싸는 동박을 측정한다. 제조사에 해당 동박의 가공 판정 기준을 확인한다. 제작 ZIP의 `CAM/A3-Type-VII-layer-study.csv`에 현행 168개 비아 × 8층의 좌표별 결과가 있다. [제작·조립 검토 ZIP](../../review/a3-tps3898-cam-assembly-rfq.zip)
+연결 동박 모델은 포어와 트랙, SMT 랜드를 포함해 홀 둘레를 전부 감싸는 동박을 측정한다. 제조사에 해당 동박의 가공 판정 기준을 확인한다. 제작 ZIP의 `CAM/A3-Type-VII-layer-study.csv`에 현행 168개 비아 × 8층의 좌표별 결과가 있다. [제작·조립 검토 ZIP](../../review/a3-60r-first-article-rfq.zip)
 
 같은 패널에 **C2 비아 단면검사 쿠폰**을 추가 견적한다. 본품에서 사용하는 Ø0.150/0.200 mm 홀과 Ø0.350/0.400 mm 최소 랜드를 열린 도금홀과 Type VII 각각으로 재현했다. Type VII 중 내층 Ø0.386/0.436 mm 보강형도 따로 둔다. 6개 형상마다 4개씩 총 24개 도금홀을 두었으며, 이 중 16개가 충전·캡 대상이다. 보정 공구 Ø0.190/0.240 mm 예시에서 좁은 두 랜드의 명목 환형 링은 중심 정렬 시 80 µm다. 3 mil 대비 공정 오차 전 여유는 3.8 µm다. 업체가 같은 패널에서 두 방향 단면으로 벽동·층별 잔류 링·동 캡을 측정하고 제품 CAM 예외 위치와 함께 회신하도록 명세했다. [C2 단면 위치와 Gerber](../../review/assets/manufacturing/a3-c2-section-map.png) · [C2 KiCad·CAM·STEP ZIP](../../review/a3-c2-via-coupon.zip) · [영문 검사 명세](a3-c2-via-microsection.md)
 

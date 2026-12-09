@@ -36,6 +36,9 @@ def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
     project = ROOT / 'hardware/x61_accel_a3'
     pdf = ROOT / 'docs/schematics/x61-accelerator-A3-U2-low-profile.pdf'
+    first_article = 'a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip'
+    first_pdf = 'a3-direct-monitor/A3-60R-schematic.pdf'
+    first_filters_image = 'a3-direct-monitor/A3-60R-sheet5.png'
     with zipfile.ZipFile(current / 'A3-TMP303C-TPS3898-ENGINEERING.zip') as archive:
         for native in sorted(project.glob('*.kicad_sch')) + [project / 'x61_accel.kicad_pcb']:
             if (native.read_bytes().replace(b'\r\n', b'\n')
@@ -50,6 +53,23 @@ def write_index(data):
     for page in sheets['pages']:
         if not (REVIEW / page['source']).is_file() or not (REVIEW / page['path']).is_file():
             raise FileNotFoundError(f'Low-profile sheet {page["page"]}')
+    with zipfile.ZipFile(REVIEW / first_article) as archive:
+        for path in (first_pdf, first_filters_image):
+            if (REVIEW / path).read_bytes() != archive.read('Review/' + Path(path).name):
+                raise ValueError(f'First-article sheet differs from the packaged output: {path}')
+        changed_sheets = {
+            native.name for native in project.glob('*.kicad_sch')
+            if native.read_bytes().replace(b'\r\n', b'\n')
+            != archive.read('Hardware/Card/' + native.name).replace(b'\r\n', b'\n')
+        }
+        if changed_sheets != {'filters.kicad_sch'}:
+            raise ValueError(f'Render each changed first-article sheet: {changed_sheets}')
+    first_pages = [
+        {**page, 'path': first_filters_image, 'source': first_article,
+         'sourceLabel': '초도 KiCad ZIP'} if page['page'] == 5 else page
+        for page in sheets['pages']
+    ]
+    sheets = {**sheets, 'pdf': first_pdf, 'pages': first_pages}
     artwork_dir = 'assets/artwork/card-tps3898'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
