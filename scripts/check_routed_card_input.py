@@ -26,6 +26,10 @@ INPUT_TOP = {
     'TNPW040257K6BEED': (57600, .0002, .01),
     'RN73R1ETTP5832B25': (58300, .0005, .05),
 }
+INPUT_SWITCHES = {
+    'TPS2553DBVR': ('1', 'RC0402FR-0730K1L', .135),
+    'TPS259470ARPWR': ('5', 'RC0402FR-073K92L', .045),
+}
 
 
 def check_input(source, netlist, sheet_receipt=None):
@@ -38,7 +42,9 @@ def check_input(source, netlist, sheet_receipt=None):
     components = {node.get('ref'): node for node in xml.findall('./components/comp')}
     top_mpn = components['R114'].findtext("./fields/field[@name='MPN']")
     top_ohm, solder_fraction, solder_ohm = INPUT_TOP[top_mpn]
-    fitted = {'U2': 'TPS2553DBVR', 'U33': 'TPS2117DRLR', 'R13': 'RC0402FR-0730K1L',
+    switch = components['U2'].findtext("./fields/field[@name='MPN']")
+    input_pin, current_set_resistor, switch_r_on = INPUT_SWITCHES[switch]
+    fitted = {'U2': switch, 'U33': 'TPS2117DRLR', 'R13': current_set_resistor,
               'R114': top_mpn, 'R115': 'RNCF0402TKY10K0'}
     for ref, mpn in fitted.items():
         component = components[ref]
@@ -46,7 +52,7 @@ def check_input(source, netlist, sheet_receipt=None):
         assert component.findtext("./fields/field[@name='MPN']") == mpn, ref
         assert component.findtext('value') == footprint.GetValue(), ref
 
-    selected = solve(board, 'SELECTED_3V3', ('U33', '2'), [('U2', '1')], layers)
+    selected = solve(board, 'SELECTED_3V3', ('U33', '2'), [('U2', input_pin)], layers)
     assert components['R114'].findtext('value').split()[0] == f'{top_ohm / 1000:g}k'
     if sheet_receipt is None:
         if any(zone.GetNetname() == 'VIN_PROTECTED' and not zone.GetIsRuleArea() for zone in board.Zones()):
@@ -90,7 +96,7 @@ def check_input(source, netlist, sheet_receipt=None):
             assert network['all_net_pad_nodes_in_resistor_model']
             assert network['native_source_connected'] == network['native_total']
         slot_copper = slot['transfer_mOhm'][0][0]
-        common = (slot_copper + selected_copper) * .001 + .050 + .135
+        common = (slot_copper + selected_copper) * .001 + CONDITIONS['TPS2117_Ron_engineering_ceiling_ohm'] + switch_r_on
         point = loaded(transfer + common, powers, threshold, required_aux)
         # The legacy solver labels port four C11. This board senses it at NT8.
         point['VIN_V']['NT8.1'] = point['VIN_V'].pop('C11.1')
@@ -105,8 +111,37 @@ def check_input(source, netlist, sheet_receipt=None):
         assert abs(actual - capacitance) < 1e-10
         assert footprint.FindPadByNumber('1').GetNetname() == 'VIN_PROTECTED'
     nominal_uF = sum(bank.values())
-    limit_A = .786
     full_load_A = max(case['loads']['total_A'] for case in cases.values())
+    inrush = {
+        'fitted_bank_nominal_uF': bank,
+        'comparison_capacitance_uF': [nominal_uF, 1.2 * nominal_uF],
+        'full_steady_load_A': full_load_A,
+        'scope': 'The bank starts charging before the bucks enable. Effective capacitance, '
+                 'overlap with other loads, and host impedance are unmeasured.',
+    }
+    if switch == 'TPS259470ARPWR':
+        timing_cap = components['C167']
+        assert timing_cap.findtext("./fields/field[@name='MPN']") == 'GRM1555C1H681JA01D'
+        cap_pF = float(timing_cap.findtext('value').split()[0].removesuffix('p'))
+        assert board.FindFootprintByReference('C167').GetValue() == timing_cap.findtext('value')
+        slew = 2000 / cap_pF
+        inrush.update({
+            'current_limit_nominal_A': 3334 / 3920,
+            'current_limit_at_fitted_R13_requires_measurement': True,
+            'TI_typical_Slew_V_per_ms': slew,
+            'nominal_capacitor_charge_A': nominal_uF * slew / 1000,
+            'cap_only_A_with_Cout_plus_20pct_CdVdt_minus_5pct': 1.2 * nominal_uF * slew / .95 / 1000,
+            'scope': inrush['scope'] + ' TI §7.3.5.1 slew approximation. Measure the power-on delay, '
+                     'low-voltage foldback, and startup with the actual host.',
+        })
+    else:
+        limit_A = .786
+        inrush.update({
+            'minimum_switch_limit_A': limit_A,
+            'slew_mV_per_us_at_limit_plus_steady_load': [(limit_A - full_load_A) * 1000 / cap
+                                                        for cap in (nominal_uF, 1.2 * nominal_uF)],
+            'ideal_charge_ms_to_3p3V_at_minimum_limit_no_other_load': 3.3 * nominal_uF / limit_A / 1000,
+        })
     mismatch = float(.7 * max(transfer[2] - transfer[3]))
     assert sha256(source.read_bytes()).hexdigest() == digest
     # Hash the input pin assignments, independent of the XML export timestamp and path.
@@ -114,7 +149,10 @@ def check_input(source, netlist, sheet_receipt=None):
                       for net in xml.findall('./nets/net'))
     return {
         'board_sha256': digest, 'net_connectivity_sha256': sha256(json.dumps(net_pins).encode()).hexdigest(),
-        'fitted_input_parts': fitted, 'supply_corners': CONDITIONS,
+        'fitted_input_parts': fitted,
+        'supply_corners': {**{key: value for key, value in CONDITIONS.items()
+                              if key != 'TPS2553_DBV_maximum_Ron_ohm'},
+                           'input_switch_maximum_Ron_ohm': switch_r_on},
         'regulator_voltage_corners': regulators, 'uv_thresholds_V': threshold, 'transfer_ports': PORTS,
         'constant_power_load_W': powers.tolist(),
         'VIN_positive_copper_transfer_mOhm': transfer_mohm.tolist(),
@@ -124,15 +162,7 @@ def check_input(source, netlist, sheet_receipt=None):
         'minimum_U5_VIN_for_modeled_AUX_load_V': required_aux,
         'minimum_falling_dropout_margin_mV': (threshold['minimum_fall'] - mismatch - .005 - .000010
                                               - required_aux) * 1000,
-        'inrush_comparison': {
-            'fitted_bank_nominal_uF': bank, 'comparison_capacitance_uF': [nominal_uF, 1.2 * nominal_uF],
-            'minimum_switch_limit_A': limit_A, 'full_steady_load_A': full_load_A,
-            'slew_mV_per_us_at_limit_plus_steady_load': [(limit_A - full_load_A) * 1000 / cap
-                                                        for cap in (nominal_uF, 1.2 * nominal_uF)],
-            'ideal_charge_ms_to_3p3V_at_minimum_limit_no_other_load': 3.3 * nominal_uF / limit_A / 1000,
-            'scope': 'C*dV/dt sensitivity only. The bank starts charging before the bucks enable. '
-                     'Effective capacitance, switch current, overlap with other loads and host impedance are unmeasured.',
-        },
+        'inrush_comparison': inrush,
         'scope': ('VIN sheet extraction when supplied, otherwise trace centerlines. Slot and mux use trace centerlines. '
                  'Both models idealize pad and annulus contacts and use bounded static constant-power loads and '
                   'allocated return and ripple drops. These are calculated host scenarios.'),

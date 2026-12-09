@@ -88,7 +88,7 @@ def check_bench(a3_netlist, sheet_receipt=None):
     vin_transfer = np.array(card['VIN_positive_copper_transfer_mOhm']) * .001
     conditions = card['supply_corners']
     selected_ohm = (conditions['TPS2117_Ron_engineering_ceiling_ohm']
-                    + conditions['TPS2553_DBV_maximum_Ron_ohm']
+                    + conditions['input_switch_maximum_Ron_ohm']
                     + card['SELECTED_3V3_copper_mOhm'] * .001)
     b1_copper_and_shunt_ohm = jp1_ohm + shunt_budget_ohm + ground_copper_ohm
     led_drop_V = LED_A * (conservative_led_ohm + shunt_budget_ohm + ground_copper_ohm)
