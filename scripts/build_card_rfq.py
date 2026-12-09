@@ -3,6 +3,7 @@ from collections import Counter
 from io import StringIO
 from zipfile import ZIP_DEFLATED, ZipFile
 from render_a3_bevel import render as render_contact_edge
+from repair_ipcd356_via_mask import repair_with_kicad
 import argparse
 import csv
 import hashlib
@@ -32,7 +33,7 @@ def checked_file(path, sha256):
         raise ValueError(f'Source mismatch: {path}')
     return data
 
-def make_reference_archive(output, cli):
+def make_reference_archive(output, cli, kicad_python):
     card = read('review/data/fabrication.json')['boards']['card']
     stack = read('docs/data/card-fabrication-requirements.json')
     via = read('docs/data/card-manual-review/via-process-inventory.json')
@@ -90,6 +91,7 @@ def make_reference_archive(output, cli):
     with tempfile.TemporaryDirectory() as temp:
         netlist = Path(temp) / 'A3.ipc'
         subprocess.run([cli, 'pcb', 'export', 'ipcd356', '--output', str(netlist), str(ROOT / source)], check=True)
+        repair_with_kicad(cli, ROOT / source, netlist, kicad_python)
         code = netlist.read_bytes()
         if not code.strip().endswith(b'999') or not code.startswith(b'P  CODE '):
             raise ValueError('Incomplete IPC-D-356 output')
@@ -213,11 +215,12 @@ if __name__ == '__main__':
     parser.add_argument('--reference-board', action='store_true', help='Package the older reference board instead.')
     parser.add_argument('--assembly-output', type=Path, help='Also package the reference board BOM and CPL.')
     parser.add_argument('--kicad-cli', default=KICAD_CLI)
+    parser.add_argument('--kicad-python', type=Path, help='Python interpreter with pcbnew')
     args = parser.parse_args()
     if args.assembly_output and not args.reference_board:
         parser.error('--assembly-output requires --reference-board. The routed review ZIP contains the current BOM and CPL.')
     if args.reference_board:
-        make_reference_archive(args.output, args.kicad_cli)
+        make_reference_archive(args.output, args.kicad_cli, args.kicad_python)
         if args.assembly_output:
             make_assembly_archive(args.assembly_output)
     else:
