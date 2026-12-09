@@ -1,0 +1,214 @@
+{
+  "status": "A3_U2_ENGINEERING_CANDIDATE_BOOT_TIMING_UNVERIFIED",
+  "ERC_DRC": {
+    "Kicad_ERC": 0,
+    "Kicad_DRC": 0,
+    "schematic_comparison": 0,
+    "unconnected": 0
+  },
+  "mechanical": {
+    "U2_max_body_mm": 1.0,
+    "Mini_Card_limit_mm": 1.35,
+    "body_margin_mm": 0.35,
+    "STEP_models": 271,
+    "X61_cavity_measured": false
+  },
+  "footprint": {
+    "U2": {
+      "numbered_lands": 10,
+      "copper_flashes": 14,
+      "mask_flashes": 14,
+      "paste_flashes": 16
+    },
+    "C167": {
+      "numbered_lands": 2,
+      "copper_flashes": 2,
+      "mask_flashes": 2,
+      "paste_flashes": 2
+    },
+    "C168": {
+      "numbered_lands": 2,
+      "copper_flashes": 2,
+      "mask_flashes": 2,
+      "paste_flashes": 2
+    },
+    "Type_VII_before_after": [
+      166,
+      168
+    ],
+    "new_Type_VII": [
+      {
+        "xy_mm": [
+          125.775,
+          111.275
+        ],
+        "overlapping_lands": [
+          "B.Cu U2.8"
+        ]
+      },
+      {
+        "xy_mm": [
+          128.65,
+          113.5
+        ],
+        "overlapping_lands": [
+          "B.Cu R136.1"
+        ]
+      },
+      {
+        "xy_mm": [
+          128.65,
+          110.15
+        ],
+        "overlapping_lands": [
+          "F.Cu TP36.1"
+        ]
+      }
+    ]
+  },
+  "pcb": {
+    "copper_layers": 8,
+    "off_angle_segment_count_before_after": [
+      461,
+      451
+    ],
+    "added_off_angle_segments": 0,
+    "sharp_track_joins": 0,
+    "matched_high_speed_return_windows": 24,
+    "drill_or_slot_count": 653
+  },
+  "BOM": {
+    "C167": {
+      "Reference": "C167",
+      "Value": "680p 50V C0G 5%",
+      "Footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "Manufacturer": "Murata",
+      "MPN": "GRM1555C1H681JA01D",
+      "Qty": "1",
+      "DNP": ""
+    },
+    "C168": {
+      "Reference": "C168",
+      "Value": "220n 10V X6S",
+      "Footprint": "Capacitor_SMD:C_0201_0603Metric",
+      "Manufacturer": "TDK",
+      "MPN": "C0603X6S1A224K030BC",
+      "Qty": "1",
+      "DNP": ""
+    },
+    "R13": {
+      "Reference": "R13",
+      "Value": "3.92k 1%",
+      "Footprint": "Resistor_SMD:R_0402_1005Metric",
+      "Manufacturer": "YAGEO",
+      "MPN": "RC0402FR-073K92L",
+      "Qty": "1",
+      "DNP": ""
+    },
+    "U2": {
+      "Reference": "U2",
+      "Value": "TPS259470ARPWR",
+      "Footprint": "x61:Texas_RPW0010A_VQFN-HR-10_2x2mm",
+      "Manufacturer": "Texas Instruments",
+      "MPN": "TPS259470ARPWR",
+      "Qty": "1",
+      "DNP": ""
+    }
+  },
+  "placements": {
+    "C167": {
+      "Ref": "C167",
+      "Val": "680p 50V C0G 5%",
+      "Package": "C_0402_1005Metric",
+      "PosX": "126.600000",
+      "PosY": "-113.900000",
+      "Rot": "-90.000000",
+      "Side": "bottom"
+    },
+    "C168": {
+      "Ref": "C168",
+      "Val": "220n 10V X6S",
+      "Package": "C_0201_0603Metric",
+      "PosX": "129.275000",
+      "PosY": "-110.125000",
+      "Rot": "-90.000000",
+      "Side": "bottom"
+    },
+    "R13": {
+      "Ref": "R13",
+      "Val": "3.92k 1%",
+      "Package": "R_0402_1005Metric",
+      "PosX": "123.652499",
+      "PosY": "-109.950000",
+      "Rot": "180.000000",
+      "Side": "bottom"
+    },
+    "U2": {
+      "Ref": "U2",
+      "Val": "TPS259470ARPWR",
+      "Package": "Texas_RPW0010A_VQFN-HR-10_2x2mm",
+      "PosX": "126.850000",
+      "PosY": "-111.050000",
+      "Rot": "180.000000",
+      "Side": "bottom"
+    }
+  },
+  "pins": {
+    "C167": {
+      "1": "/power/U2_DVDT",
+      "2": "GND"
+    },
+    "C168": {
+      "2": "GND",
+      "1": "SELECTED_3V3"
+    },
+    "R13": {
+      "1": "/power/ILIM",
+      "2": "GND"
+    },
+    "U2": {
+      "9": "/power/ILIM",
+      "7": "/power/U2_DVDT",
+      "8": "GND",
+      "2": "GND",
+      "4": "INPUT_FAULT_N",
+      "1": "SELECTED_3V3",
+      "5": "SELECTED_3V3",
+      "6": "VIN_PROTECTED",
+      "3": "unconnected-(U2-AUXOFF-Pad3)",
+      "10": "unconnected-(U2-ITIMER-Pad10)"
+    }
+  },
+  "dc_input_recovery": {
+    "X61_three_power_contacts": {
+      "previous_recovery_mV": 5.47973055094848,
+      "trial_recovery_mV": 44.36739640249649,
+      "trial_load_A": 0.4434131010748558
+    },
+    "B1_five_power_contacts": {
+      "previous_recovery_mV": 9.228022394362222,
+      "trial_recovery_mV": 48.01088284778216,
+      "trial_load_A": 0.44284787261174413
+    }
+  },
+  "slew_model": {
+    "ramp_cap_pF": 680,
+    "typical_V_per_ms": 2.9411764705882355,
+    "typical_capacitor_current_A": 0.22505882352941178,
+    "capacitor_only_A_at_C167_minus_5_percent_Cout_plus_20_percent": 0.2842848297213622,
+    "typical_ramp_to_2p839V_ms_after_delay": 0.9652599999999999,
+    "hot_limit_measurement_required": true
+  },
+  "PCIe_timing": {
+    "remaining_ms_before_U2_ramp_and_other_nonoverlap_example": [
+      0.393557,
+      5.28267
+    ],
+    "TI_efuse_retry_typ_ms": 110,
+    "qualification": "X61 cold boot, rail waveforms, PERST and receiver detect required"
+  },
+  "references": {
+    "U2": "https://www.ti.com/lit/ds/symlink/tps25947.pdf",
+    "C168": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X6S1A224K030BC"
+  }
+}

@@ -100,6 +100,17 @@ SPECS={
   'exposed_pad_xy_mm':[1.3,1.4],
   'pin1':'Upper-left pin 1 in KiCad top view. Lead rows at the two short ends.',
   'simplifications':['Rectangular contacts and illustrative top index. Mold draft, tie bars and solder omitted.']},
+ 'RPW0010A':{
+  'file':'DRAWING_TI_RPW0010A.step','refs':['U2'],
+  'source':'https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=72',
+  'drawing':'TI RPW0010A 4225183/A, package outline',
+  'body_xy_mm':[2.0,2.0],'body_xy_range_mm':[1.9,2.1],
+  'height_mm':1.0,'height_max_mm':1.0,'standoff_mm':.025,
+  'standoff_range_mm':[0,.05],'leadframe_thickness_mm':.10,
+  'leadframe_basis':'Package-drawing reference dimension',
+  'pin1':'Top-view upper left, with the bottom-view Y axis reflected.',
+  'simplifications':['The rounded inner lead ends use half the nominal lead width.',
+                    'The top dot is illustrative. Maximum package height is modeled.']},
 }
 
 def box(x,y,z,w,h,d):return BRepPrimAPI_MakeBox(gp_Pnt(x,y,z),w,h,d).Shape()
@@ -145,6 +156,17 @@ def contacts(name):
             out[str(1+i)]=rect(-1.35,-.75+.5*i,.30,.25)
             out[str(5+i)]=rect(1.35,.75-.5*i,.30,.25)
         out['9']=rect(0,0,*d['exposed_pad_xy_mm'])
+    elif name=='RPW0010A':
+        for pin,side,y in [(2,1,-.225),(3,1,.225),(8,-1,.225),(9,-1,-.225)]:
+            out[str(pin)]=[(side*x,py) for x,py in ft_contact(-1,y,.4,.25)]
+        for pin,sx,sy in [(1,-1,-1),(4,-1,1),(7,1,1),(10,1,-1)]:
+            corner=[(.60,.70),(.75,.55),(1,.55),(1,.85),(.85,.85),(.85,1),(.60,1)]
+            if pin!=1:
+                corner[0:2]=[(.75+.15*math.cos(math.radians(angle)),
+                              .70+.15*math.sin(math.radians(angle))) for angle in range(180,271,5)]
+            out[str(pin)]=[(sx*x,sy*y) for x,y in corner]
+        out['5']=rect(-.25,0,.30,2.0)
+        out['6']=rect(.25,0,.30,2.0)
     return out
 
 def build(name):
@@ -192,6 +214,6 @@ if __name__=='__main__':
     if args.package:
         report={args.package:build(args.package)}
     else:
-        report={name:build(name) for name in SPECS if name!='MICROCHIP_MN'}
+        report={name:build(name) for name in SPECS if name not in ('MICROCHIP_MN', 'RPW0010A')}
         (OUT/'A3-USB-drawing-model-dimensions.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:{f:v[f] for f in ['file','sha256','contact_count']} for k,v in report.items()},indent=2))
