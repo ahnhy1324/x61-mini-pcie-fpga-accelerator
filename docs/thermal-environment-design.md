@@ -6,6 +6,11 @@
 
 현행 타이머와 핀 검사는 `python scripts/check_a3_pcie_startup.py audit docs/data/a3-low-profile-pcie-startup-audit.json`으로 재생성한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다.
 
+## X61 장착 사용 사례
+
+- X61 WWAN 슬롯에 H.264 가속카드를 장착해 본 사용자는 팜레스트가 불편할 정도로 따뜻해졌다고 기록했다. 기본 WLAN과 WWAN 카드를 함께 쓰는 X61 사용자도 고부하 WLAN 설정에서 발열이 커졌다고 보고했다. 두 기록에는 슬롯 공기, 카드 PCB, 가속기 접합 온도 측정이 없어 U42 온도 문턱으로 환산할 수 없다. [H.264 가속카드 장착 후기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [WLAN·WWAN 동시 사용 후기](https://forum.thinkpads.com/viewtopic.php?f=30&t=99086)
+- 따라서 U42의 60°C 차단과 50°C 복귀를 시제품 명목값으로 사용하고, 커버를 닫은 상태에서 U42 몸체·U1 상면·팜레스트 외부·카드 주변 공기를 비교한다. WLAN 유휴/전송 조건을 나눠 기록한다. 사용자의 X61에서 보조 팬 유무도 사진과 함께 남긴다. [X61의 WWAN·보조 팬과 통풍에 관한 사용자 토론](https://forum.thinkpads.com/viewtopic.php?t=56183)
+
 ## 발열 예산
 
 슬롯 장착과 외부 USB 시험을 구분한다. USB-C는 카드를 노트북에서 분리한 외부 시험용이다. 슬롯 운전에서는 USB 브리지가 꺼져 있고, 외부 USB 운전에서는 브리지와 U32의 손실이 추가된다.

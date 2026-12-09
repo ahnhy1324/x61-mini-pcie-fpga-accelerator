@@ -1,4 +1,4 @@
-"""Stage the A3 right-side LP5912 placement and hand-routed supply branches."""
+"""Stage the hand-routed A3 LP5912 circuit in the existing eight-layer stack."""
 
 import argparse
 from pathlib import Path
@@ -150,6 +150,70 @@ def main():
               (125.399, 97.849), (126.2, 98.65))
     add_track(VIN, pcb.In3_Cu, 0.24, (125.25, 95.55), (124.60, 96.2),
               (120.06, 96.2), (119.735999, 96.524001))
+
+    # Move the front probe clear of the regulator PG via.
+    probe = board.FindFootprintByReference('TP30')
+    probe.SetPosition(mm((128.9, 97.5)))
+    board.Delete(tracks['3e6e6114'])
+    add_track('USB_MAIN_EN', pcb.F_Cu, 0.10, (128.6, 96.95), (128.6, 97.2), (128.9, 97.5))
+    add_track('INPUT_OK', outer, 0.125, (128.0, 96.90), (128.0, 97.08), (127.7, 97.38))
+    add_via('INPUT_OK', (127.7, 97.38), diameter=0.35, drill=0.15)
+    add_track('INPUT_OK', pcb.In2_Cu, 0.125, (127.7, 97.38), (127.7, 97.585),
+              (127.39, 97.895), (127.39, 101.775), (127.73, 102.115), (127.73, 102.17),
+              (127.95, 102.39), (127.95, 105.55), (127.66, 105.84), (127.66, 108.39))
+    add_track(SENSOR, outer, 0.15, (128.0, 95.6), (128.47, 95.6), (129.02, 96.15))
+    add_via(SENSOR, (129.02, 96.15), diameter=0.35, drill=0.15)
+    add_track(SENSOR, outer, 0.125, (103.25, 104.99), (102.95, 104.99), (102.71, 104.75), (102.71, 103.61))
+    add_via(SENSOR, (102.71, 103.61), diameter=0.35, drill=0.15)
+    for key in ('202e33d6', '3680b226'):
+        board.Delete(tracks[key])
+    add_track('USB_JTAG_SELECT', pcb.In5_Cu, 0.10, (128.5, 94.2),
+              (129.43, 95.13), (129.43, 100.27), (129.0, 100.7))
+
+    # Smooth bypasses of the existing low-speed lines at the new feed vias.
+    for key in ('4740dd4d', 'e83a9ae4'):
+        board.Delete(tracks[key])
+    add_track('SELECTED_3V3', pcb.In4_Cu, 0.125, (127.85, 95.375),
+              (128.19, 95.715), (128.19, 96.055), (128.71, 96.575), (128.83, 96.575),
+              (129.05, 96.795), (129.05, 101.8))
+    for key in ('eca806ed', '4799d5d2', '5176201a'):
+        board.Delete(tracks[key])
+    add_track('RAW_2V5', pcb.In3_Cu, 0.18, (103.85, 101.6),
+              (102.45, 103.0), (102.45, 103.09), (102.31, 103.23),
+              (102.31, 103.99), (102.45, 104.13), (102.45, 105.7), (102.1, 106.05))
+
+    # Supply U42 from the east and the fault pull-up from the west. The west
+    # detour keeps In1 ground continuous and clears the B.Cu AUX sense trace.
+    add_track(SENSOR, pcb.In1_Cu, 0.125, (129.02, 96.15), (120.45, 96.15),
+              (120.02, 95.72), (116.82, 95.72), (116.30, 96.24), (116.30, 99.50),
+              (115.8, 100.0))
+
+    add_track(SENSOR, pcb.In6_Cu, 0.125, (102.71, 103.61), (102.71, 101.45),
+              (102.46, 101.20), (101.75, 101.20), (101.42, 100.87), (101.42, 97.10),
+              (102.18, 96.34), (102.18, 93.55), (102.53, 93.20), (105.51, 93.20),
+              (106.03, 93.72), (106.03, 94.50), (106.80, 95.27),
+              (107.20, 95.27), (107.40, 95.47), (107.40, 99.10), (107.72, 99.42), (107.72, 101.60), (108.07, 101.95),
+              (109.09, 101.95), (110.07, 100.97), (113.88, 100.97), (114.18, 100.67),
+              (114.77, 100.67), (115.44, 100), (115.8, 100))
+
+    # Print the new assembled references on the underside.
+    for ref, location in (
+        ('U45', (129.16, 98.92)),
+        ('C171', (129.18, 96.25)),
+    ):
+        legend = board.FindFootprintByReference(ref).Reference()
+        legend.SetPosition(mm(location))
+        legend.SetTextAngle(pcb.EDA_ANGLE(90, pcb.DEGREES_T))
+        legend.SetTextSize(mm((0.8, 0.8)))
+        legend.SetTextThickness(pcb.FromMM(0.12))
+        legend.SetVisible(True)
+
+    # C170 sits between three assemblies. Keep its individual identifier on
+    # B.Fab, and use the intact capacitor outline for visual placement.
+    legend = board.FindFootprintByReference('C170').Reference()
+    legend.SetLayer(pcb.B_Fab)
+    legend.SetPosition(mm((124.75, 94.95)))
+    legend.SetVisible(True)
 
     assert board.GetCopperLayerCount() == 8
     fill_zones_guarded(board)
