@@ -16,7 +16,7 @@ U1의 381개 볼과 공급원에서 연결된 전원·접지 136개, 고립 랜�
 
 ## B1 독립 호스트 벤치의 재검사
 
-현재 B1의 5장 ERC, DRC, 미연결과 회로도–PCB 대조는 각각 0건이다. 부품 53개, 핀 327개, Kelvin 접속 10개와 전체 접지 연결을 다시 검사했다. 두 소켓은 각각 전기 x1이며 Pi 5와 FFC 한 개로 선택한다. 먼저 검증된 Endpoint로 두 경로를 따로 시험한다. [B1 KiCad·거버·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip) · [실물 기동 순서](a3-b1-bring-up.md)
+현재 B1의 5장 ERC, DRC, 미연결과 회로도–PCB 대조는 각각 0건이다. 부품 53개, 핀 327개, Kelvin 접속 10개와 전체 접지 연결을 다시 검사했다. PCB에서 내보낸 Gerber 11개, PTH 282개, NPTH 10개를 독립 파서로 읽고 공개 ZIP의 동박·마스크·실크·외곽과 드릴 도형에 대조했다. 두 소켓은 각각 전기 x1이며 Pi 5와 FFC 한 개로 선택한다. 먼저 검증된 Endpoint로 두 경로를 따로 시험한다. [B1 KiCad·거버·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip) · [실물 기동 순서](a3-b1-bring-up.md)
 
 ## 메인 브랜치 TPS2553 A3와 B1 검사 이력
 
