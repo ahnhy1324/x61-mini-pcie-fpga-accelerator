@@ -64,6 +64,23 @@ C12를 47 µF로 바꾼 조합도 계산했다. 상류 유효 용량 25.75 µF, 
 
 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷을 대조해 C170.1이 TX_1V1, C170.2가 GND에 추가된 것을 확인했다. 독립 Gerber에서 하면 동박·마스크·페이스트만 형상이 달라졌다. 홀·슬롯 656개와 접지 기준면 검사 창 60곳이 일치한다. [회로도 6쪽·Gerber·BOM/CPL·STEP 포함 ZIP](../review/a3-direct-monitor/A3-TX-C80-C170-REVIEW-ONLY.zip) · [검토 화면](../review/environment.html#a3-tx-local-caps) · [코너 계산 스크립트](../scripts/check_a3_tx_local_capacitors.py)
 
+## RX 1.1 V C171 추가 시험판
+
+RX 전원 트랙에 C171을 추가했다. 하면의 0201 삼성전기 **CL03X106MS5C6WC**는 명목 **10 µF·2.5 V X6S**, 몸체 높이 최대 0.55 mm다. 랜드는 0.34 × 0.38 mm, 중심 간 0.62 mm다. C171 양전원 랜드는 기존 RX 트랙 위에 있고, 접지는 C26.2까지 **0.15 mm 폭과 0.804 mm 길이**로 이어진다. C26과 코트야드가 0.040 mm 떨어져 있어 초도 조립에서 납땜 상태를 확인한다. [삼성전기 부품 사양](https://product.samsungsem.com/mlcc/CL03X106MS5C6W.do) · [삼성전기 리플로우 접지 랜드 표](https://www.mouser.com/catalog/specsheets/Samsung_10-17-2024_SpecSheet_CL03Z105MSR6PN_20241017.pdf#page=34) · [배치 전후](../review/environment.html#a3-rx-bypass)
+
+저장된 PCB를 메시로 추출하니 FB4.2에서 U1.T8까지 **21.917 mΩ**, C171 전류의 T8 전달저항은 양전원 모델에서 약 0 mΩ다. C171과 기존 C79가 연결된 하면 가지는 FB4.2를 지난 뒤 T8로 향하는 내층 경로와 갈라진다. T8 비아 바로 아래 후보는 CORE·GND 구리와 충돌했다. C171은 FB4 뒤의 전원 변동을 줄이는 위치이며 T8 직결 바이패스의 효과는 이 결과에 포함되지 않는다. [동박·CAM·전압 모델](data/a3-rx-c171-review.json)
+
+| 45 mΩ 소스와 120 Ω 비드 | RX T8 감시 여유 | TX T7 국부 여유 | RX 2.2 MHz 전달 |
+| --- | ---: | ---: | ---: |
+| C80·C170 TX 시험판, C171 없음 | −2.199 mV | −1.356 mV | −44.64 dB |
+| C171 유효 1 µF | −1.791 mV | −1.346 mV | −44.99 dB |
+| C171 유효 2 µF | −1.364 mV | −1.277 mV | −45.98 dB |
+| C171 유효 4 µF | −0.802 mV | −1.053 mV | −47.12 dB |
+
+위 표는 U3 상류 유효 19.19 µF, C26·C80 유효 5 µF를 적용했다. 삼성전기의 명목 10 µF에서 실제 유효 용량은 확인되지 않아 1/2/4 µF로 비교했다. C26 유효 10 µF, C171 유효 4 µF, U3 상류 유효 25.75 µF를 함께 가정해도 TX T7은 −0.268 mV다. FB4·FB5만 60 Ω, C171 유효 2 µF 조건에서는 RX와 TX T7이 각각 +2.775 / +3.375 mV이지만 CORE는 +0.007 mV다. 전압 여유와 조립·조달 결과를 확인할 때까지 기본 제작판과 함께 비교할 별도 시험판으로 보관한다. [커패시터 바이어스 자료](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL03X106MS5C6W) · [전체 코너와 기준판](data/a3-rx-c171-review.json)
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추가된 핀은 C171.1의 RX_1V1과 C171.2의 GND다. Gerber 15개를 독립 파서로 대조했고, 변경은 하면 동박·마스크·페이스트에 국한됐다. 기존 접지 기준면 검사 창 60개와 드릴·슬롯 656개가 일치한다. [275개 실장 BOM/CPL·KiCad·CAM·회로도·STEP ZIP](../review/a3-direct-monitor/A3-RX-TX-C171-REVIEW-ONLY.zip)
+
 ## 재계산
 
 저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)

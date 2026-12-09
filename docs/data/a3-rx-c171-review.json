@@ -1,0 +1,874 @@
+{
+  "board_sha256": "85e157596715f29e97816874932e31b5064b42f4ab1cf562bab5e5a79b0353c1",
+  "erc_violations": 0,
+  "drc": {
+    "drc_violations": 0,
+    "drc_errors": 0,
+    "drc_warnings": 0,
+    "unconnected_items": 0,
+    "unconnected_drc_items_reported": 0,
+    "unconnected_count_basis": "KiCad connectivity ratsnest graph; independent of DRC issue display cap",
+    "schematic_parity": 0,
+    "schematic_parity_performed": true
+  },
+  "changed_artwork": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 0,
+      "added": 20
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "removed": 0,
+      "added": 18
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "removed": 0,
+      "added": 18
+    }
+  },
+  "gerbers_reimported": 15,
+  "drill_files_reimported": 2,
+  "drills_and_slots_matched": 656,
+  "netlist_components": 315,
+  "netlist_nets": 425,
+  "new_pins": {
+    "RX_1V1": "C171.1",
+    "GND": "C171.2"
+  },
+  "ipcd356_new_records": 2,
+  "reference_windows_matched": 60,
+  "environment_fields_matched": [
+    "saved_ground_planes",
+    "sensitive_reference_plane_windows",
+    "sensitive_coplanar_ground_windows",
+    "switch_to_sensitive_clearance",
+    "kelvin_sense_paths",
+    "local_ground_returns"
+  ],
+  "off_angle_tracks": 425,
+  "sharp_two_track_turns": 0,
+  "physical_layout": {
+    "C171_bottom_courtyard_gaps_mm": {
+      "C26": 0.04000000000000625,
+      "C79": 0.5900000000000034,
+      "R16": 0.5499999999999972,
+      "U6": 1.299999999999997
+    },
+    "C171_height_max_mm": 0.55,
+    "C171_RX_copper_gap_mm": 0.28000000000000114,
+    "C171_RX_copper_gap_net": "GND",
+    "C171_RX_drill_gap_mm": 0.5926073031022562,
+    "C171_RX_drill_gap_net": "SPI_IO3",
+    "C171_power_pad_center_mm": [
+      107.8,
+      107.65
+    ],
+    "C171_ground_pad_center_mm": [
+      107.18,
+      107.65
+    ],
+    "ground_track_length_mm": 0.8041421356237309,
+    "ground_track_width_mm": 0.15
+  },
+  "power_model": {
+    "120R_RX_1uF": {
+      "C26_uF": 5.0,
+      "C171_uF": 1.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.432156,
+            0.901292,
+            3.982305,
+            3.597154
+          ],
+          "monitor_margin_mV": [
+            19.638502,
+            17.049457,
+            17.721307,
+            18.454725
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.744459,
+            1.997452,
+            2.933231,
+            3.24551
+          ],
+          "monitor_margin_mV": [
+            4.42767,
+            4.064062,
+            2.801955,
+            3.598003
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.974281,
+            2.988034,
+            3.314799,
+            3.884848
+          ],
+          "monitor_margin_mV": [
+            -0.231388,
+            0.042501,
+            -1.791099,
+            -0.890575
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.744459,
+            1.997452,
+            2.933231,
+            3.24551
+          ],
+          "monitor_margin_mV": [
+            4.42767,
+            4.064062,
+            2.801955,
+            3.142222
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.974281,
+            2.988034,
+            3.314799,
+            3.884848
+          ],
+          "monitor_margin_mV": [
+            -0.231388,
+            0.042501,
+            -1.791099,
+            -1.346355
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -44.992994725307014,
+        "load_Z_2p2MHz_mOhm": 42.24937772874124,
+        "maximum_transfer_1_to_8MHz_dB": -36.082468637156396,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "120R_RX_2uF": {
+      "C26_uF": 5.0,
+      "C171_uF": 2.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.455159,
+            0.9147,
+            4.420039,
+            3.628659
+          ],
+          "monitor_margin_mV": [
+            19.65918,
+            17.047605,
+            18.140227,
+            18.440575
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.812733,
+            2.062037,
+            3.458985,
+            3.393185
+          ],
+          "monitor_margin_mV": [
+            4.586919,
+            4.072947,
+            3.086566,
+            3.648167
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.157374,
+            3.06208,
+            3.825698,
+            4.059482
+          ],
+          "monitor_margin_mV": [
+            -0.063348,
+            0.07101,
+            -1.364173,
+            -0.820934
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.812733,
+            2.062037,
+            3.458985,
+            3.393185
+          ],
+          "monitor_margin_mV": [
+            4.586919,
+            4.072947,
+            3.086566,
+            3.192387
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.157374,
+            3.06208,
+            3.825698,
+            4.059482
+          ],
+          "monitor_margin_mV": [
+            -0.063348,
+            0.07101,
+            -1.364173,
+            -1.276715
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -45.97514464164651,
+        "load_Z_2p2MHz_mOhm": 40.16288524168087,
+        "maximum_transfer_1_to_8MHz_dB": -37.06911790471884,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "120R_RX_4uF": {
+      "C26_uF": 5.0,
+      "C171_uF": 4.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.538315,
+            0.958818,
+            5.196848,
+            3.738926
+          ],
+          "monitor_margin_mV": [
+            19.718805,
+            17.058512,
+            18.837071,
+            18.455233
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.914838,
+            2.254131,
+            4.540112,
+            3.710182
+          ],
+          "monitor_margin_mV": [
+            4.648081,
+            4.131082,
+            3.67662,
+            3.825084
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.259437,
+            3.288487,
+            4.904414,
+            4.432163
+          ],
+          "monitor_margin_mV": [
+            0.065821,
+            0.144036,
+            -0.8016,
+            -0.597133
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.914838,
+            2.254131,
+            4.540112,
+            3.710182
+          ],
+          "monitor_margin_mV": [
+            4.648081,
+            4.131082,
+            3.67662,
+            3.369304
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.259437,
+            3.288487,
+            4.904414,
+            4.432163
+          ],
+          "monitor_margin_mV": [
+            0.065821,
+            0.144036,
+            -0.8016,
+            -1.052914
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -47.11533403645126,
+        "load_Z_2p2MHz_mOhm": 37.879694157774715,
+        "maximum_transfer_1_to_8MHz_dB": -38.249036943041204,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "120R_RX_2uF_C26_10uF": {
+      "C26_uF": 10.0,
+      "C171_uF": 2.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.675907,
+            1.027312,
+            6.108479,
+            3.930176
+          ],
+          "monitor_margin_mV": [
+            19.814105,
+            17.087658,
+            19.673628,
+            18.52007
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.230709,
+            2.456927,
+            5.90898,
+            4.06099
+          ],
+          "monitor_margin_mV": [
+            4.852731,
+            4.25078,
+            4.491328,
+            4.140144
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.605075,
+            3.561384,
+            6.287649,
+            4.847849
+          ],
+          "monitor_margin_mV": [
+            0.288135,
+            0.291983,
+            0.000494,
+            -0.210722
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.230709,
+            2.456927,
+            5.90898,
+            4.06099
+          ],
+          "monitor_margin_mV": [
+            4.852731,
+            4.25078,
+            4.491328,
+            3.684364
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.605075,
+            3.561384,
+            6.287649,
+            4.847849
+          ],
+          "monitor_margin_mV": [
+            0.288135,
+            0.291983,
+            0.000494,
+            -0.666502
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 10.0,
+        "transfer_2p2MHz_dB": -44.06084476547096,
+        "load_Z_2p2MHz_mOhm": 44.422672174177286,
+        "maximum_transfer_1_to_8MHz_dB": -39.09389101002357,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "120R_RX_4uF_C26_10uF": {
+      "C26_uF": 10.0,
+      "C171_uF": 4.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.764724,
+            1.06452,
+            6.531503,
+            4.045879
+          ],
+          "monitor_margin_mV": [
+            19.881675,
+            17.106898,
+            20.084247,
+            18.56568
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.453287,
+            2.599742,
+            6.418094,
+            4.3365
+          ],
+          "monitor_margin_mV": [
+            5.010698,
+            4.327717,
+            4.914441,
+            4.335141
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.852684,
+            3.731705,
+            6.95899,
+            5.170271
+          ],
+          "monitor_margin_mV": [
+            0.462675,
+            0.387421,
+            0.421484,
+            0.026874
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.453287,
+            2.599742,
+            6.418094,
+            4.3365
+          ],
+          "monitor_margin_mV": [
+            5.010698,
+            4.327717,
+            4.914441,
+            3.879361
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.852684,
+            3.731705,
+            6.95899,
+            5.170271
+          ],
+          "monitor_margin_mV": [
+            0.462675,
+            0.387421,
+            0.421484,
+            -0.428906
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 10.0,
+        "transfer_2p2MHz_dB": -45.81626580321696,
+        "load_Z_2p2MHz_mOhm": 40.2412354613598,
+        "maximum_transfer_1_to_8MHz_dB": -39.92355071845673,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "120R_RX_4uF_C26_10uF_C12": {
+      "C26_uF": 10.0,
+      "C171_uF": 4.0,
+      "C12_C13_C14_uF": 25.75,
+      "beads": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.766278,
+            1.068491,
+            6.534514,
+            4.049281
+          ],
+          "monitor_margin_mV": [
+            19.883084,
+            17.109885,
+            20.086573,
+            18.568096
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.56554,
+            2.758756,
+            6.604193,
+            4.512675
+          ],
+          "monitor_margin_mV": [
+            5.100633,
+            4.431405,
+            5.024179,
+            4.442525
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            13.034855,
+            3.969578,
+            7.142488,
+            5.437417
+          ],
+          "monitor_margin_mV": [
+            0.583434,
+            0.539972,
+            0.587764,
+            0.187364
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.56554,
+            2.758756,
+            6.604193,
+            4.512675
+          ],
+          "monitor_margin_mV": [
+            5.100633,
+            4.431405,
+            5.024179,
+            3.986745
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            13.034855,
+            3.969578,
+            7.142488,
+            5.437417
+          ],
+          "monitor_margin_mV": [
+            0.583434,
+            0.539972,
+            0.587764,
+            -0.268416
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 10.0,
+        "transfer_2p2MHz_dB": -45.81626580321696,
+        "load_Z_2p2MHz_mOhm": 40.2412354613598,
+        "maximum_transfer_1_to_8MHz_dB": -39.92355071845673,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "FB4_60R_RX_2uF": {
+      "C26_uF": 5.0,
+      "C171_uF": 2.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "Y600",
+        "S121"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.444857,
+            0.981864,
+            7.866609,
+            3.843787
+          ],
+          "monitor_margin_mV": [
+            19.651211,
+            17.137018,
+            21.403909,
+            18.743971
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.795545,
+            2.246162,
+            8.238283,
+            3.585989
+          ],
+          "monitor_margin_mV": [
+            4.586091,
+            4.194375,
+            7.16935,
+            4.035881
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.139575,
+            3.304705,
+            8.840009,
+            4.275882
+          ],
+          "monitor_margin_mV": [
+            0.005784,
+            0.122307,
+            2.840193,
+            -0.41918
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.795545,
+            2.246162,
+            8.238283,
+            3.585989
+          ],
+          "monitor_margin_mV": [
+            4.586091,
+            4.194375,
+            7.16935,
+            3.5801
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.139575,
+            3.304705,
+            8.840009,
+            4.275882
+          ],
+          "monitor_margin_mV": [
+            0.005784,
+            0.122307,
+            2.840193,
+            -0.87496
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -39.38389408562877,
+        "load_Z_2p2MHz_mOhm": 40.14562029911414,
+        "maximum_transfer_1_to_8MHz_dB": -30.383495279476612,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "FB4_FB5_60R_RX_2uF": {
+      "C26_uF": 5.0,
+      "C171_uF": 2.0,
+      "C12_C13_C14_uF": 19.19,
+      "beads": [
+        "S121",
+        "Y600",
+        "Y600"
+      ],
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.747244,
+            1.132164,
+            7.918954,
+            7.475731
+          ],
+          "monitor_margin_mV": [
+            19.880679,
+            17.322927,
+            21.365971,
+            22.122681
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.332785,
+            2.476823,
+            8.268599,
+            8.223181
+          ],
+          "monitor_margin_mV": [
+            4.802387,
+            4.709395,
+            7.111502,
+            8.079678
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.415297,
+            3.505977,
+            8.944907,
+            8.851601
+          ],
+          "monitor_margin_mV": [
+            0.007481,
+            0.77255,
+            2.77488,
+            3.831152
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.332785,
+            2.476823,
+            8.268599,
+            8.223181
+          ],
+          "monitor_margin_mV": [
+            4.802387,
+            4.709395,
+            7.111502,
+            7.623897
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.415297,
+            3.505977,
+            8.944907,
+            8.851601
+          ],
+          "monitor_margin_mV": [
+            0.007481,
+            0.77255,
+            2.77488,
+            3.375372
+          ]
+        }
+      },
+      "RX_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -39.38389408562877,
+        "load_Z_2p2MHz_mOhm": 40.14562029911414,
+        "maximum_transfer_1_to_8MHz_dB": -30.383495279476612,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    }
+  },
+  "RX_positive_copper_milliohm": {
+    "from_FB4_2_to_T8": 21.916767112080734,
+    "C171_to_T8_transfer": 0.0,
+    "C171_to_C26_transfer": 6.19557782245568,
+    "FEM_delta_max": 0.2410339252205489
+  },
+  "C171_copper_land_mm": [
+    0.34,
+    0.38
+  ],
+  "C171_copper_pad_center_pitch_mm": 0.62,
+  "physical_placement_count": 275,
+  "C171_purchase_bom": {
+    "Reference": "C171",
+    "Value": "10u 2.5V X6S",
+    "Footprint": "x61:C_0201_Samsung_CL03_RX",
+    "Manufacturer": "Samsung Electro-Mechanics",
+    "MPN": "CL03X106MS5C6WC",
+    "DNP": "",
+    "Qty": "1",
+    "Quote MPN": "CL03X106MS5C6WC",
+    "Quote MPN Source": "https://product.samsungsem.com/mlcc/CL03X106MS5C6W.do"
+  },
+  "C171_position": {
+    "Ref": "C171",
+    "Val": "10u 2.5V X6S",
+    "Package": "C_0201_Samsung_CL03_RX",
+    "PosX": "107.490000",
+    "PosY": "-107.650000",
+    "Rot": "180.000000",
+    "Side": "bottom"
+  }
+}
