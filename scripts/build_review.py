@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import zipfile
+from urllib.parse import urlsplit
 from card_stack_display import read_stack,stack_note
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -85,8 +86,10 @@ def write_index(data):
     template = template.replace('__A3_X61_FIT_STATUS__', fit_status)
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
     for path in re.findall(r'(?:href|src)="([^"]+)"', current_section):
-        filename, _, anchor = path.partition('#')
-        assert (REVIEW / filename).is_file() if filename else f'id="{anchor}"' in template, path
+        link = urlsplit(path)
+        if link.scheme == 'https':
+            continue
+        assert (REVIEW / link.path).is_file() if link.path else f'id="{link.fragment}"' in template, path
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
     (REVIEW / 'index.html').write_text(template.replace('__REVIEW_DATA__', blob), encoding='utf-8', newline='\n')
 

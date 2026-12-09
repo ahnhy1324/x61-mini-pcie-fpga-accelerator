@@ -2,6 +2,8 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**최신 저상형 A3 시험판은 `a3-u2-low-profile` 브랜치에서 확인할 수 있습니다.** 편집용 KiCad 원본·17장 회로도·Gerber·드릴·3D·조립 견적 자료는 TPS259470A + TMP303C + TPS3898A 보드에 맞춰져 있습니다. 이 페이지 아래 A3 자료는 메인 브랜치의 TPS2553 기준판에 해당합니다. [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile) · [저상형 A3 제작·조립 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-tps3898-rfq.md)
+
 **현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
 
 **[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. 현행 A3의 [층별 거버·드릴](review/index.html#current-artwork)과 [부품·핀·네트 지도](review/assembly.html)를 같은 화면에서 엽니다. [화면 사용법](docs/review-guide.md)
