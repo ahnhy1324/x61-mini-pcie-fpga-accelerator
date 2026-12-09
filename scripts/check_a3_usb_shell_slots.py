@@ -1,59 +1,56 @@
 """Check A3 surface-mount copper lands against J3's plated shell slots.
 
-Slots are mechanical openings even when the nearby SMT pad and USB shell
-share GND. KiCad's electrical clearance check can allow the same-net overlap.
+The slot is a mechanical opening even when it shares a net with an SMT pad.
+This inspection runs on KiCad's pad and drill polygons, without a Python
+package beyond KiCad's own API.
 """
 import argparse
 import json
+import math
 from pathlib import Path
 
 import pcbnew as pcb
 
-from audit_card_environment import copper, drill_geometry
-
 
 def scan(board, minimum_gap_mm):
-    results = []
     connector = board.FindFootprintByReference('J3')
+    if connector is None:
+        raise ValueError('Missing USB-C connector J3')
+
+    tolerance = pcb.FromMM(0.0005)
+    clearance = pcb.FromMM(minimum_gap_mm)
+    slots = []
     for pad in connector.Pads():
         if pad.GetNumber() != 'SH' or pad.GetDrillShape() != pcb.PAD_DRILL_SHAPE_OBLONG:
             continue
-        slot = drill_geometry(pad)
-        if not slot.is_empty:
-            results.append(slot)
-    if len(results) != 4:
-        raise ValueError(f'Expected four plated J3 shell slots, found {len(results)}')
+        hole = pcb.SHAPE_POLY_SET()
+        if pad.TransformHoleToPolygon(hole, 0, tolerance, pcb.ERROR_OUTSIDE):
+            center = pad.GetPosition()
+            slots.append((hole, [pcb.ToMM(center.x), pcb.ToMM(center.y)]))
+    if len(slots) != 4:
+        raise ValueError(f'Expected four plated J3 shell slots, found {len(slots)}')
 
     violations = []
-    nearest = None
     for pad in board.GetPads():
         if pad.GetAttribute() != pcb.PAD_ATTRIB_SMD or not pad.GetNumber():
             continue
-        side = pcb.B_Cu if pad.IsOnLayer(pcb.B_Cu) else pcb.F_Cu
-        land = copper(pad, side)
-        if land.is_empty:
-            continue
-        slot = min(results, key=land.distance)
-        gap = land.distance(slot)
-        row = {
-            'ref': pad.GetParentFootprint().GetReference(),
-            'pad': pad.GetNumber(),
-            'net': pad.GetNetname(),
-            'side': board.GetLayerName(side),
-            'slot_center_mm': [round(value, 6) for value in slot.centroid.coords[0]],
-            'gap_mm': round(gap, 6),
-            'copper_in_slot_mm2': round(land.intersection(slot).area, 6),
-        }
-        if nearest is None or gap < nearest['gap_mm']:
-            nearest = row
-        if gap < minimum_gap_mm:
-            violations.append(row)
+        layer = pcb.B_Cu if pad.IsOnLayer(pcb.B_Cu) else pcb.F_Cu
+        land = pcb.SHAPE_POLY_SET()
+        pad.TransformShapeToPolygon(land, layer, 0, tolerance, pcb.ERROR_OUTSIDE)
+        for hole, center in slots:
+            if land.Collide(hole, clearance):
+                violations.append({
+                    'ref': pad.GetParentFootprint().GetReference(),
+                    'pad': pad.GetNumber(),
+                    'net': pad.GetNetname(),
+                    'side': board.GetLayerName(layer),
+                    'slot_center_mm': center,
+                    'touches_or_enters_slot': land.Collide(hole),
+                })
     return {
         'minimum_gap_mm': minimum_gap_mm,
-        'basis': 'Native copper land polygon and physical oblong drill opening. Net identity does not exempt a land.',
-        'slot_count': len(results),
-        'nearest_land': nearest,
-        'violations': violations,
+        'slot_count': len(slots),
+        'violations': sorted(violations, key=lambda row: (row['ref'], row['pad'], row['slot_center_mm'])),
     }
 
 
@@ -63,8 +60,8 @@ def main():
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--minimum-gap-mm', type=float, required=True)
     args = parser.parse_args()
-    if args.minimum_gap_mm <= 0:
-        parser.error('Supply a positive land-to-slot clearance.')
+    if not math.isfinite(args.minimum_gap_mm) or args.minimum_gap_mm <= 0:
+        parser.error('Supply a positive finite land-to-slot clearance.')
     report = scan(pcb.LoadBoard(str(args.board.resolve())), args.minimum_gap_mm)
     args.output.write_text(json.dumps(report, indent=2) + '\n', encoding='utf-8')
     print(f'J3 slot-to-SMT-land violations: {len(report["violations"])}')

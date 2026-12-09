@@ -29,7 +29,9 @@ if (-not $Baseline) {
     $cadPython = Join-Path (Split-Path -Parent $KiCadCli) 'python.exe'
     & $cadPython (Join-Path $PSScriptRoot 'check_card_geometry.py') --board $board
     if ($LASTEXITCODE -ne 0) { throw 'Current A3 geometry check failed.' }
-    Write-Output 'Current A3 ERC, DRC, schematic parity and board geometry checks passed.'
+    & $cadPython (Join-Path $PSScriptRoot 'check_a3_usb_shell_slots.py') $board --minimum-gap-mm 0.15 --output (Join-Path $buildRoot 'usb-shell-slots.json')
+    if ($LASTEXITCODE -ne 0) { throw 'Current A3 USB shell slot clearance check failed.' }
+    Write-Output 'Current A3 ERC, DRC, schematic parity, and board geometry checks passed.'
     return
 }
 
