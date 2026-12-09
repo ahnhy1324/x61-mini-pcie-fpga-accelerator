@@ -21,6 +21,8 @@ PCB 저장 동박에서 16개 감지 관련 넷의 패드 연속성을 확인했
 
 **과전압 검증 범위.** U20 SENSE4H와 U2 OVLO는 GND에 연결돼 있고 U43은 네 채널 모두 +ADJ 저전압 모드다. 현행 PCB에는 별도 과전압 차단 문턱이 없다. 1.1 V 계열 1.155 V, IO 1.890 V, 2.5 V 계열 2.625 V 상한은 레귤레이터 공차와 과도 응답을 포함해 시험한다. U42 TMP303C의 권장 전원 상한은 **3.600 V**이고 Mini Card 3.3 V +9%는 **3.597 V**다. 차이가 커넥터 기준 **3 mV**이므로 eFuse와 MUX의 명목 전압 강하만으로 U42 전원 여유를 인정하지 않는다. 상한 입력 시험은 B1 전류 제한 하에서 시작하고 C151 양단의 시동과 부하 해제 피크를 함께 확인한다. C151에서 계측 불확도를 포함한 피크가 3.600 V를 넘으면 상한 입력 조건을 통과 처리하지 않는다. U2의 명목 0.85 A 전류 제한은 입력 전압을 제한하는 기능과 별개다. [Mini Card Table 3-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=52) · [TMP303 §7.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=4) · [TPS25947 §7.3.3](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=26) · [Lattice 동작 조건](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
+[U42 전용 1.8 V 회로 시험과 PCB 배치 검토](a3-thermal-rail-trial.md)
+
 ## 전원과 PERST#의 시간 기준
 
 `INPUT_OK`가 풀리는 시점은 U42의 현행 온도 조건을 U44가 확인한 시점과 U20의 VIN 복귀 확인 시점 중 늦은 쪽이다. U42 최초 변환 **20–35 ms**는 C151 양단에서 VS가 1.4 V를 넘은 시점부터, U20 CT2의 **6.957–12.426 ms** 모델은 NT8에서 입력 복귀 문턱을 넘은 시점부터 계산한다. 출력 허가 뒤 IO → CORE 그룹 → AUX 그룹 → U8 RESET 해제의 지연 비교 합계는 **20.751 ms**다. 두 시작점을 같게 놓은 비교는 **55.751 ms**이며, 후속 U20 두 단계에 0.5 ms씩 더한 예시는 **56.751 ms**다. 이 수치에 실제 전원·레일 상승, U44, 풀업, 구성 및 SERDES 준비 시간이 더해진다. U8 C152는 TI Rev. N의 **130 pF** 시험값으로, 시험 조건의 RESET 해제 범위는 **0.75–1.75 ms**다. C152에 프로브를 직접 대면 기생 용량이 추가되므로 TP5와 TP1의 시간차를 측정한다. [현행 기동 모델](power-startup-timing.md) · [TMP303 최초 변환](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10) · [TPS3808 §6.6](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7)
