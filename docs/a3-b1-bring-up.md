@@ -99,7 +99,7 @@ B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 C
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | X61 인터포저 또는 B1 TP2/TP5의 호스트 해제, A3 R4.2의 1.8 V 해제. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.2는 게이트 출력 TP2/TP5에서, X61은 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 

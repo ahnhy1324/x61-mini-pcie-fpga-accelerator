@@ -83,6 +83,9 @@ def write_index(data):
                                  }, {
                                      'label': 'C1 솔더마스크 정합 검사 쿠폰',
                                      'path': 'assets/manufacturing/a3-c1-mask-coupon.svg',
+                                 }, {
+                                     'label': 'C2 비아 단면 검사 위치',
+                                     'path': 'assets/manufacturing/a3-c2-section-map.png',
                                  }]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]

@@ -1,0 +1,325 @@
+{
+  "meta": {
+    "filename": "A3-C2-via-coupon.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rule_severities": {
+        "annular_width": "error",
+        "clearance": "error",
+        "connection_width": "warning",
+        "copper_edge_clearance": "error",
+        "copper_sliver": "warning",
+        "courtyards_overlap": "error",
+        "creepage": "error",
+        "diff_pair_gap_out_of_range": "error",
+        "diff_pair_uncoupled_length_too_long": "error",
+        "drill_out_of_range": "error",
+        "duplicate_footprints": "warning",
+        "extra_footprint": "warning",
+        "footprint": "error",
+        "footprint_filters_mismatch": "ignore",
+        "footprint_symbol_mismatch": "warning",
+        "footprint_type_mismatch": "ignore",
+        "hole_clearance": "error",
+        "hole_to_hole": "warning",
+        "holes_co_located": "warning",
+        "invalid_outline": "error",
+        "isolated_copper": "warning",
+        "item_on_disabled_layer": "error",
+        "items_not_allowed": "error",
+        "length_out_of_range": "error",
+        "lib_footprint_issues": "ignore",
+        "lib_footprint_mismatch": "ignore",
+        "malformed_courtyard": "error",
+        "microvia_drill_out_of_range": "error",
+        "mirrored_text_on_front_layer": "warning",
+        "missing_courtyard": "ignore",
+        "missing_footprint": "warning",
+        "net_conflict": "warning",
+        "nonmirrored_text_on_back_layer": "warning",
+        "npth_inside_courtyard": "ignore",
+        "padstack": "warning",
+        "pth_inside_courtyard": "ignore",
+        "shorting_items": "error",
+        "silk_edge_clearance": "warning",
+        "silk_over_copper": "warning",
+        "silk_overlap": "warning",
+        "skew_out_of_range": "error",
+        "solder_mask_bridge": "error",
+        "starved_thermal": "error",
+        "text_height": "warning",
+        "text_on_edge_cuts": "error",
+        "text_thickness": "warning",
+        "through_hole_pad_without_hole": "error",
+        "too_many_vias": "error",
+        "track_angle": "error",
+        "track_dangling": "warning",
+        "track_segment_length": "error",
+        "track_width": "error",
+        "tracks_crossing": "error",
+        "unconnected_items": "error",
+        "unresolved_variable": "error",
+        "via_dangling": "warning",
+        "zones_intersect": "error"
+      },
+      "rules": {
+        "max_error": 0.005,
+        "min_clearance": 0.125,
+        "min_connection": 0.0,
+        "min_copper_edge_clearance": 0.5,
+        "min_groove_width": 0.0,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_microvia_diameter": 0.2,
+        "min_microvia_drill": 0.1,
+        "min_resolved_spokes": 2,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 0.8,
+        "min_text_thickness": 0.1,
+        "min_through_hole_diameter": 0.15,
+        "min_track_width": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.35,
+        "solder_mask_to_copper_clearance": 0.0,
+        "use_height_for_length_calcs": true
+      },
+      "drc_exclusions": []
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Default",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.3,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "LOCAL_SUPPLY",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 4,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.125,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "PCIE_GEN1_100R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.5,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "POWER",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.125,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "REFCLK_100R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.125,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.143,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB2_90R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.143,
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "net_colors": null,
+    "netclass_assignments": null,
+    "netclass_patterns": [
+      {
+        "netclass": "PCIE_GEN1_100R",
+        "pattern": "*HOST_TX_*"
+      },
+      {
+        "netclass": "PCIE_GEN1_100R",
+        "pattern": "*HOST_RX_*"
+      },
+      {
+        "netclass": "PCIE_GEN1_100R",
+        "pattern": "*FPGA_TX_*"
+      },
+      {
+        "netclass": "REFCLK_100R",
+        "pattern": "*REFCLK_*"
+      },
+      {
+        "netclass": "REFCLK_100R",
+        "pattern": "*CLK_AC_*"
+      },
+      {
+        "netclass": "USB2_90R",
+        "pattern": "*USB_DP*"
+      },
+      {
+        "netclass": "USB2_90R",
+        "pattern": "*USB_DM*"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "SLOT_3V3"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "SELECTED_3V3"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "VIN_PROTECTED"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "USB_VBUS_5V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "USB_SWITCHED_5V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "USB_MAIN_3V3"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "CORE_1V1"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "IO_1V8"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "RAW_2V5"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "AUX_2V5"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "SERDES_1V1"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "RX_1V1"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "TX_1V1"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "SERDES_2V5"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_AUX3V3"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_BRIDGE_5V"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_FT3V3"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_VPHY3V3"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_VPLL3V3"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_FT_VCCA1V8"
+      },
+      {
+        "netclass": "LOCAL_SUPPLY",
+        "pattern": "USB_FT_CORE1V8"
+      }
+    ]
+  }
+}
