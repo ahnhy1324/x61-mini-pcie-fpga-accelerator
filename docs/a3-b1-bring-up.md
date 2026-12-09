@@ -36,6 +36,10 @@ B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 �
 
 U42와 U1의 온도를 같은 시간축에 기록한다. 첫 조립품은 B1에서 정상 기동, 60°C 부근 차단과 50°C 부근 냉각 복귀, 50–60°C 구간의 완전 전원 재인가, 62°C를 넘는 고온 기동, 정상 온도의 입력 저전압 복귀를 각각 확인한다. U42 OUT, TP7, TP35와 U4 EN을 동시에 잡고 TP9·TP5·TP1로 후속 레일과 리셋을 본다. 고온 기동 중 TP35는 U4의 확정 LOW 범위인 0.40 V 이하인지 확인한다. 0.40–1.0 V의 과도는 U4 EN과 IO 상승 여부까지 함께 검토하며, 유효 EN 펄스나 IO 상승이 관측되면 통과 처리하지 않는다. X61 덮개를 닫은 정상 부하에서 온도 변동·측정 오차를 포함한 U42 상한은 58°C 미만, U1 접합 온도 추정 상한은 75°C 이하인지 확인한다. 보조 팬 유무와 동작을 기록하고, 같은 주변 온도·전원 모드·CPU/WLAN 부하에서 A3 장착 전후 우측 팜레스트 표면 온도를 비교한다. [현행 PCB의 온도·시험점 도면](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [열 검증 방법과 기준](thermal-environment-design.md#조립품-시험과-합격-조건) · [TI U4 EN 입력 사양](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=5)
 
+### U46 센서 전원 검토본
+
+이 판에서는 C151.1의 센서 전압과 R168.1의 감지 전압을 따로 기록한다. 전원을 끈 뒤 C171.1에서 공급선 비아로 가는 하면 경로를 개방한 시험판과 R168.1을 감지선에서 분리한 시험판을 각각 사용한다. 정상 온도에서 VIN을 인가해 U46 VDD가 유효한 동안 TP35 및 U4 EN이 LOW인지, IO 전압이 올라가는지 확인한다. 복구 후에는 같은 보드에서 초도 기동과 열 차단·복귀 파형을 비교한다. 다른 A3 판본과 측정값을 구별하도록 보드 판본을 기록한다. [센서 전원 배선·단선 검증](a3-thermal-rail-trial.md#센서-쪽-전원-단선-검증)
+
 ## 3. 외부 USB-C와 JTAG
 
 A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`, `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)
@@ -57,7 +61,7 @@ B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 C
 | CSV 신호 | 계측 위치 및 시점 |
 | --- | --- |
 | `connector_power_valid_ms` | X61 인터포저 또는 B1 Mini TP9/CEM TP13·15·17에서 DUT가 사용하는 공급이 정격 범위에 들어가 유지된 시점. |
-| `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | A3 C151.1 또는 TP7에서 VIN이 1.4 V에 도달한 시점, TP35 및 TP36 상승. |
+| `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | C151.1에서 U42 공급이 1.4 V에 도달한 시점, TP35 및 TP36 상승. 센서가 보호 입력에 직결된 저상형 A3에서는 TP7도 사용할 수 있다. |
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |

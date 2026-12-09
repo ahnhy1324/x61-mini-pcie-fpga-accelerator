@@ -132,6 +132,12 @@ def edit_sequence(path):
     tag('GND', cx, 81.28, 270, 'bypass-ground-label')
     items.append(note('U46 blocks INPUT_OK if the sensor supply is lost or rises out of range.',
                       310, 83.82, 'thermal-window-purpose'))
+    items.append(note('Route R168 separately to the sensor supply at U42.5 / C151.1.',
+                      310, 88.9, 'thermal-window-pickup'))
+    # Leave a clear gap between the enable chain and the divider ground label.
+    source = source.replace('(xy 276.86 77.47) (xy 299.72 77.47)',
+                            '(xy 276.86 77.47) (xy 292.10 77.47)')
+    source = source.replace('(at 299.72 77.47 0)', '(at 292.10 77.47 0)')
     path.write_text(source.rstrip()[:-1] + '\n' + '\n'.join(items) + '\n)\n', encoding='utf-8')
 
 

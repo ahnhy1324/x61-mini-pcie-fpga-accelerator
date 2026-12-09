@@ -92,14 +92,18 @@ R168/R169/R170은 30.9 kΩ/1.91 kΩ/8.06 kΩ이다. 입력 전류를 무시한 I
 
 ### 8층 배선과 CAM 검증
 
-동쪽 상면에 U46과 0402 네 개를 배치했다. USB 보조전원은 패키지 아래를 통과시키던 시험을 폐기하고, 부품 왼쪽으로 **0.18 mm 일정 폭**으로 우회했다. U46 분압 탭과 허가 신호는 **0.125 mm**, 전원과 접지는 **0.15 mm** 일정 폭의 상면 경로다. 기존 JTAG TDO MUX 경로는 In6.Cu, USB 주 전원 허가 시험점 경로는 In2.Cu로 일부 옮겼다. 새 비정각 선분과 45.1°를 넘는 신규 배선 코너는 0건이다. [상면 배선 확대](../review/a3-direct-monitor/a3-thermal-window-routing.png)
+동쪽 상면에 U46과 0402 네 개를 배치했다. USB 보조전원은 부품 왼쪽으로 **0.18 mm 일정 폭**으로 우회했다. U46 분압 탭과 허가 신호는 **0.125 mm**, 전원과 접지는 **0.15 mm** 일정 폭의 상면 경로다. 기존 JTAG TDO MUX 경로는 In6.Cu, USB 주 전원 허가 시험점 경로는 In2.Cu로 일부 옮겼다. 공급 비아의 이격을 위해 JTAG 선택선의 In5.Cu 구간도 조정했다. 변경한 구간의 비정각 선분과 45.1°를 넘는 신규 배선 코너는 0건이다.
 
-KiCad 9.0.7의 전체 17장 ERC, DRC, 미연결, 회로도–PCB 대조는 모두 **0건**이다. LP5912 배선 검토본의 XML과 비교해 기존 핀의 넷 소속 1,302건이 일치하며 14건이 추가됐다. PCIe·REFCLK·USB 차동 트랙 및 비아 187개가 일치한다. In1·In6 접지는 각각 한 영역으로 이어지고, USB 차동선과 기존 감지선의 기준면 투영 공백은 LP5912 배선 검토본과 같다. [KiCad·전체 회로도·XML·검사 ZIP](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+KiCad 9.0.7의 전체 17장 ERC, DRC, 미연결, 회로도–PCB 대조는 모두 **0건**이다. LP5912 배선 검토본의 XML 대비 1,302개 핀의 넷 소속이 일치하며 14개가 추가됐다. 센서 쪽으로 감지점을 옮긴 전후에는 1,316개 전체가 일치한다. PCIe·REFCLK·USB 차동 트랙 및 비아 187개를 대조했다. U46의 이전 배선 대비 In1·In6의 실제 접지 동박은 각각 한 영역으로 이어지며, 검토한 고속선과 감지선의 기준면 투영 공백은 변하지 않았다. In1 양의 접지 면적은 986.209→974.020 mm²다. 상위 비교인 LP5912 판에서 U46 판으로 넘어올 때는 In4 `SENSE_SERDES_2V5` 공백이 약 0.04 mm 늘었다. [KiCad·전체 회로도·XML·검사 ZIP](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-최종 CAD를 새로 출력해 독립 뷰어에서 Gerber **15개**, PTH **660개**, NPTH **2개**를 읽었다. J3 도금 슬롯 네 개는 PTH에 포함된다. U1 상면 동박·마스크·페이스트는 각각 381개, 신규 부품의 세 층은 각각 14개가 일치한다. 육안 대조 중 R168.1에 겹치던 드릴을 발견해 저항을 옮겼고, 새 좌표에서 같은 넷 드릴과 랜드 사이 간격은 **0.065 mm**다. TP19는 Ø0.5 mm의 미실장 노출 접점으로 `OE`를 표기했다. TP30은 Ø1.0 mm를 유지하고 `EN`을 표기했다. 두 접점의 마스크는 열려 있고 페이스트는 없다. 두 표기는 Gerber의 실제 마스크 및 실크로 확인했다. [국소 Gerber 확대](../review/a3-direct-monitor/a3-thermal-window-cam-local.png) · [기판 전체 Gerber·드릴 대조](../review/a3-direct-monitor/a3-thermal-window-registration.png)
+최종 CAD에서 Gerber **15개**, PTH **661개**, NPTH **2개**를 다시 출력해 독립 파서에서 대조했다. PTH 수에는 J3 슬롯 네 개가 포함된다. U1 상면 동박·마스크·페이스트는 각각 381개, U46과 그 주변 새 부품은 각각 14개가 일치한다. R168.1의 랜드와 같은 넷 드릴 사이 간격은 **0.065 mm**다. 새 공급 비아는 X 129.00, Y 94.64 mm, Ø0.38 mm 랜드·Ø0.15 mm 설계 홀이다. 가장 가까운 SMT 랜드는 하면 C171.1이고 랜드 사이 간격은 0.201 mm다. 해당 홀 위의 마스크·페이스트 개구는 없다. TP19 `OE` Ø0.5 mm와 TP30 `EN` Ø1.0 mm를 실제 마스크와 실크에서 확인했다. 두 접점은 마스크가 열리고 페이스트 개구가 없다. [국소 Gerber 확대](../review/a3-direct-monitor/a3-thermal-window-cam-local.png) · [기판 전체 Gerber·드릴 대조](../review/a3-direct-monitor/a3-thermal-window-registration.png)
 
-BOM과 CPL에서 신규 5개가 모두 상면 실장으로 일치한다. CPL 283건 중 J1/J2는 PCB의 접점 구조이며, 조립 STEP을 다시 읽어 281개 실장 몸체를 대조했다. 신규 부품 인접 몸체에서 교차는 없고, 확인한 최소 간격은 C172–U46의 0.730 mm다. R1·R2·C166은 DNP다. [상면 3D](../review/a3-direct-monitor/a3-thermal-window-top-3d.png) · [STEP·BOM·CPL](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+BOM과 CPL에서 U46 주변 5개가 상면 실장으로 일치한다. KiCad CPL 283건 중 J1/J2는 PCB 접점 구조다. 구매 BOM과 실장 CPL 각각 281개를 조립 STEP의 실제 몸체와 대조했다. 신규 부품 인접 몸체는 교차하지 않으며 확인한 최소 간격은 C172–U46의 0.730 mm다. R1·R2·C166은 DNP다. 도금 홀과 SMT 랜드 동박이 겹치는 167곳은 별도 Type VII 요청 CSV에 담았다. 견적 기준인 저상형 A3의 168곳과 구별한다. [상면 3D](../review/a3-direct-monitor/a3-thermal-window-top-3d.png) · [STEP·BOM·CPL·홀 목록](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-R168의 감지점은 U45 쪽 THERMAL_1V8 비아다. U45 입력 개방으로 이 지점의 전압이 떨어지는 고장은 감시 범위에 들어간다. 이 지점과 U42 사이의 배선만 단선되는 경우에는 U46이 여전히 정상 전압을 볼 수 있다. 센서에 전원이 끊겼을 때 U42 OUT과 R167의 실제 상태를 시험하고 판정하며, 센서 VS까지 단선 감시가 필요하면 C151.1에서 되돌아오는 전용 감지 경로가 필요하다.
+### 센서 쪽 전원 단선 검증
 
-시제품에서는 C151.1, U45 IN과 PG, U46 VDD, R167.2, TP35, U4 EN, TP1, DONE, REFCLK, 호스트 PERST#를 같은 기동 기록에 놓는다. U45 입력만 개방, 제한된 전류로 센서 전원 저전압·과전압 주입, 50–60°C 재인가와 62°C 초과 기동, 짧은 공통 VIN 하강에서 TP35의 순간 허가와 IO 레일 상승을 확인한다. 60°C 차단·50°C 복귀는 시제품 센서 위치의 설정이며, X61 내부 열 거동과 U1 접합 온도 정격은 별도로 평가한다.
+U45 출력에서 U42로 가는 공급선과 U42 근처에서 R168로 돌아오는 감지선을 In1.Cu에 따로 그렸다. 두 선은 회로도에서 `THERMAL_1V8`이고 실제 PCB에서는 U42.5/C151.1에 인접한 비아 X 115.80, Y 100.00 mm에서 만난다. In1의 두 경로는 **0.125 mm 일정 폭**이며 공급 **18.848 mm**, 감지 **17.079 mm**다. 35 µm·20°C 동박에서 분압 전류 44 µA에 의한 감지선 전압 강하 추정은 3 µV다. [In1.Cu 두 경로 확대](../review/a3-direct-monitor/a3-thermal-window-routing.png)
+
+저장된 PCB 동박에서 공급선 16개와 감지선 9개 선분을 하나씩 제거했다. 공급선 개방 때마다 U45와 C171만 연결 상태였고 U42·C151·R167·R168은 함께 분리됐다. 감지선 개방 때마다 U42의 공급은 유지되고 R168만 분리됐다. 두 경우 모두 R168 분압 입력이 U45에서 끊겨 U46의 저전압 감시가 동작하도록 설계했다. 감지 지점 이후 U42 납땜 접점·짧은 스텁의 단선, 두 평행선 사이 단락과 감시기 자체 고장은 별도 고장 모드다. [동박 단선 검증 코드](../scripts/check_a3_thermal_pickup.py) · [선분별 결과와 CAM·DRC](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+
+시제품에서는 C151.1, U45 IN과 PG, U46 VDD, R168.1, R167.2, TP35, U4 EN, TP1, DONE, REFCLK, 호스트 PERST#를 같은 기동 기록에 놓는다. U45 입력 개방, 센서 공급선과 감지선의 개별 개방, 전류 제한을 둔 저전압·과전압 주입, 50–60°C 재인가, 62°C 초과 기동, 짧은 공통 VIN 하강에서 TP35의 순간 허가와 IO 레일 상승을 확인한다. 60°C 차단·50°C 복귀는 시제품 센서 위치의 설정이다. X61 내부에서 센서와 접합 온도의 차이를 평가한다. [A3·B1 실물 시험](a3-b1-bring-up.md#2-a3-전원과도온도-측정)

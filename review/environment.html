@@ -57,8 +57,8 @@
 <p>U42의 사양 온도 범위는 −40~125°C입니다. U1의 권장 접합 온도는 0~85°C이고, 시제품의 접합 온도 검증 목표는 75°C 이하입니다. <a href="https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8">TI TMP303 설정</a> · <a href="https://www.latticesemi.com/api/document/download?id=50461#page=51">Lattice FPGA 정격</a></p>
 <p>현재 설정의 늦은 차단점 62°C에서는 센서–접합 온도차, 과도 상승, 계측 불확도에 13°C가 남습니다. 70°C 후보는 3°C가 남아 X61 실측 결과로 판정해야 합니다.</p>
 <p><a href="../docs/thermal-environment-design.md">설정별 온도 여유와 X61 검증 조건</a> · <a href="../docs/power-startup-timing.md">현재 타이머와 호스트 리셋 측정</a></p>
-<p><a href="../docs/a3-thermal-rail-trial.md">U42 전원 여유와 전용 1.8 V 검토</a> · <a href="a3-direct-monitor/a3-lp5912-routed-paths.png">8층 배선</a> · <a href="a3-direct-monitor/a3-lp5912-east-3d.png">하면 3D</a> · <a href="a3-direct-monitor/a3-lp5912-routed-cam.png">Gerber·드릴 대조</a> · <a href="a3-direct-monitor/A3-LP5912-routed-review.zip">LP5912 KiCad·회로도·CAM 검토본</a></p>
-<p>센서 1.8 V 이상을 감시하는 U46의 8층 배선을 완료했습니다. ERC, DRC, 미연결과 회로도 대조는 모두 0건입니다. <a href="a3-direct-monitor/A3-thermal-window-sheet16.pdf">변경한 Sheet 16</a> · <a href="a3-direct-monitor/A3-thermal-window-routed-review.zip">U46 KiCad·전체 회로도·CAM·STEP·BOM/CPL</a></p>
+<p>U46은 U42 옆의 1.8 V를 감지합니다. 8층에서 공급선과 감지선을 나눠 그렸고 25개 선분의 개별 단선을 검사했습니다. ERC, DRC, 미연결과 회로도 대조는 모두 0건입니다. <a href="../docs/a3-thermal-rail-trial.md#센서-쪽-전원-단선-검증">검증 근거</a> · <a href="a3-direct-monitor/A3-thermal-window-sheet16.pdf">Sheet 16</a> · <a href="a3-direct-monitor/A3-thermal-window-routed-review.zip">U46 KiCad·전체 회로도·CAM·STEP·BOM/CPL</a></p>
+<figure style="margin:12px 0"><a href="a3-direct-monitor/a3-thermal-window-routing.png"><img src="a3-direct-monitor/a3-thermal-window-routing.png" alt="In1에서 U42에 이르는 파란색 공급선과 U42에서 U46으로 돌아가는 주황색 감지선" style="display:block;width:100%" loading="lazy"></a></figure>
 <p><a href="a3-direct-monitor/a3-thermal-window-cam-local.png">U46 Gerber와 시험점 실크 확대</a> · <a href="a3-direct-monitor/a3-thermal-window-top-3d.png">U46 실장 3D</a></p>
 </div></article>
 <article class="panel"><div class="panelhead"><h3>현행 PCB의 온도와 전원 측정점</h3></div><div class="textpanel">
