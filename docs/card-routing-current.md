@@ -1,8 +1,10 @@
-# 카드 배선 후보의 통합 검토
+# 카드 배선 후보 이력 — 2026-09-06
+
+당시 6층 후보의 작업 기록이다. 현행 8층 A3의 회로도·PCB·CAM은 [통합 검토](../review/index.html#current-a3)에서 확인한다.
 
 2026-09-06 고정본은 [x61_accel-routing-review.kicad_pcb](../hardware/x61_accel/x61_accel-routing-review.kicad_pcb), SHA256 `6dc855baea121194b10faa1e2b00f706b05445c8df32ee6d86319b175d541799`다. **1,756 tracks / 375 vias / 미연결 150개로, 1차 전체 배선은 미완료다.** Native DRC는 오류0·via_dangling 21개·track_dangling 11개다.
 
-[현재 구리층과 수정 전후](../review/routing.html), [연결 감사](data/card-routing-current-audit.json), [native DRC](data/card-routing-current-drc.json), [실제 기준면·환경 기하](data/card-routing-current-environment.json)를 같은 SHA로 읽는다. 기본 `x61_accel.kicad_pcb` 및 기존 통합 화면의 3D·CAM은 배치본이다. 새 후보 파일은 모델의 `${KIPRJMOD}` 상대 경로가 유지되도록 기본 PCB와 같은 폴더에 보관했다. 함께 둔 `.kicad_pro/.kicad_dru`는 후보 PCB의 규칙을 위한 파일이며 별도의 새 회로도를 만들었다는 뜻은 아니다.
+[당시 구리층과 수정 전후](../review/routing.html), [연결 감사](data/card-routing-current-audit.json), [native DRC](data/card-routing-current-drc.json), [실제 기준면·환경 기하](data/card-routing-current-environment.json)를 같은 SHA로 읽는다. 기본 `x61_accel.kicad_pcb` 및 당시 통합 화면의 3D·CAM은 배치본이었다. 새 후보 파일은 모델의 `${KIPRJMOD}` 상대 경로가 유지되도록 기본 PCB와 같은 폴더에 보관했다. 함께 둔 `.kicad_pro/.kicad_dru`는 후보 PCB의 규칙을 위한 파일이며 별도의 새 회로도를 만들었다는 뜻은 아니다.
 
 ## 이번에 연결하고 수정한 부분
 

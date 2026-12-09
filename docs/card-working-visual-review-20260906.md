@@ -19,4 +19,4 @@
 
 [통합 검토 화면](../review/index.html), [8층 EMI·열 검토](../review/environment.html), [부품·핀·네트 보기](../review/assembly.html), [출력 파일별 SHA와 검토 범위](data/card-working-export-review.json)를 함께 제공한다. 이 문서는 중간 판본의 출력 기록이다. 통합 화면은 현행 A3 PCB의 CAM과 3D를 사용한다. 화면에 최종 제작 승인이나 실물 합격을 표시하지 않는다.
 
-이 작업본의 파일명에 `-working-`이 있는 거버·드릴·렌더는 `docs/archive/a3-working-20260906/`에 보관한다. 최신 제조 출력은 [A3 검토 패키지](../review/a3-cam-rfq.zip)를 사용한다.
+이 작업본의 파일명에 `-working-`이 있는 거버·드릴·렌더는 `docs/archive/a3-working-20260906/`에 보관한다. 최신 제조 출력은 [현행 A3 CAM 패키지](../review/a3-routed-cam-rfq.zip)를 사용한다.

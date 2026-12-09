@@ -4,9 +4,9 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
 
-**[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. A3의 현행 CAM 원본과 해시는 [A3 검증 기록](docs/data/a3-routed-review.json), B1은 [제조 출력 감사의 bench 기록](review/data/fabrication.json)에 있습니다. [화면 사용법](docs/review-guide.md)
+**[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. 현행 A3의 [층별 거버·드릴](review/index.html#current-artwork)과 [부품·핀·네트 지도](review/assembly.html)를 같은 화면에서 엽니다. [화면 사용법](docs/review-guide.md)
 
-**[A3 8층 KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)**를 KiCad 9에서 엽니다. [검토 패키지](review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH, 조립 STEP과 BOM·CPL이 있습니다. [P0–P2 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [원본과 해시](docs/data/a3-routed-review.json)
+**[A3 8층 KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)**를 KiCad 9에서 엽니다. [검토 패키지](review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH, 조립 STEP과 BOM·CPL이 있습니다. [P0–P2 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [넷리스트·CAM 검사 결과](docs/data/a3-routed-review.json)
 
 **[PCBWay 제조 견적용 CAM](review/a3-routed-cam-rfq.zip)**에 8층 적층표, 골드핑거 베벨·키 홈 확대 도면, IPC-D-356, 충전·캡 도금 좌표 166개와 동일 판본의 Gerber/Drill을 담았습니다. [골드핑거 가공 도면](review/assets/manufacturing/a3-contact-bevel.svg) · [제조사 전달용 요구사항](docs/manufacturing/a3-routed-cam-rfq.md)
 
@@ -44,9 +44,9 @@ KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
 | [A3 BOM·실장 좌표 ZIP](review/a3-routed-assembly-quote.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 현행 부품 목록과 A3 실장 좌표 |
-| [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | 검사 이력과 출처; 각 항목의 리비전·원본 hash 확인 |
+| [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
-[A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), A2/B0.1 PDF는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.
+[A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.
 
 ## 검증과 남은 범위
 
@@ -54,6 +54,6 @@ KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 
-PowerShell에서 `./scripts/validate.ps1`과 `./scripts/validate_interface_bench.ps1`을 실행합니다. 보고서와 원본 hash를 함께 확인하며 정상 종료를 제조 승인으로 사용하지 않습니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
+PowerShell에서 `./scripts/validate.ps1`과 `./scripts/validate_interface_bench.ps1`을 실행합니다. 보고서에서 ERC, DRC, 미연결과 회로도 대조를 확인합니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
 
 원본 작업의 배포 라이선스는 아직 정하지 않았습니다. 포함된 심볼·모델의 출처와 권리 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)를 확인합니다.

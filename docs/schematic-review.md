@@ -1,6 +1,6 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-현행 가속카드 A3는 17장, 벤치 B1은 5장입니다. 통합 검토 화면의 **현행 A3 회로도**에서 시트별 이미지, 벡터 PDF와 같은 판본의 KiCad 원본을 엽니다. [검토 화면](../review/index.html#current-schematic) · [현행 A3 벡터 PDF](schematics/x61-accelerator-A3-current.pdf) · [B1 PDF](schematics/pcie-interface-bench-B1-review.pdf) · [시트별 원본 SHA-256](../review/data/schematics.json)
+현행 가속카드 A3는 17장, 벤치 B1은 5장입니다. 통합 검토 화면의 **현행 A3 회로도**에서 시트별 이미지, 벡터 PDF와 같은 판본의 KiCad 원본을 엽니다. [검토 화면](../review/index.html#current-schematic) · [현행 A3 벡터 PDF](schematics/x61-accelerator-A3-current.pdf) · [B1 PDF](schematics/pcie-interface-bench-B1-review.pdf) · [시트별 KiCad 원본·미리보기 목록](../review/data/schematics.json)
 
 KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `docs/schematics/history`는 초기 A3 전체 17장과 당시 전원·미사용 핀 발췌 5장을 보관합니다. 현행 전원·FPGA·USB 회로를 검토할 때는 위 현행 PDF의 해당 시트 번호로 이동합니다. [현행 A3 KiCad 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro) · [이전 A3 전체본](schematics/history/x61-accelerator-A3-baseline.pdf)
 
@@ -81,6 +81,6 @@ R1/R2 REFCLK shunt는 기본 DNP이며 C3/C4 AC coupling은 유지합니다. sou
 
 ## 현재 검증과 출력
 
-현행 카드의 KiCad·ERC·DRC·CAM은 [검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)과 [제조 출력 해시](data/a3-routed-review.json)에서 확인합니다. 벤치의 연결 그래프·차동·귀환·Kelvin·전압강하와 DRC 통과는 [B1 보고서](../hardware/pcie_interface_bench/routing-report.json)에 기록되어 있습니다. 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
+현행 카드의 KiCad·ERC·DRC·CAM은 [검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)과 [넷리스트·CAM 검사 결과](data/a3-routed-review.json)에서 확인합니다. 벤치의 연결 그래프·차동·귀환·Kelvin·전압강하와 DRC 통과는 [B1 보고서](../hardware/pcie_interface_bench/routing-report.json)에 기록되어 있습니다. 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
 
-`scripts/export_review_schematics.py`가 실제 KiCad PDF·페이지 PNG·시트 목록·원본 SHA를 함께 생성합니다. 예전 9장/5장 범위를 수동 복사하는 절차를 사용하지 않습니다. [전체 재생성 절차](review-guide.md#재생성), [기구 M1](bench-mechanical-design.md), [3D 모델 상태](3d-review.md), [Gerber 검토](artwork-review.md).
+`scripts/export_review_schematics.py`가 실제 KiCad PDF·페이지 PNG·시트 목록·KiCad 원본 목록을 갱신합니다. [전체 재생성 절차](review-guide.md#재생성), [기구 M1](bench-mechanical-design.md), [3D 모델 상태](3d-review.md), [Gerber 검토](artwork-review.md).

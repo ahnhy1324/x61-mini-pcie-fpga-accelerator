@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T08:32:11+09:00",
+  "generatedAt": "2026-12-09T09:56:45+09:00",
   "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
   "draft": false,
   "kicadVersion": "9.0.7",
@@ -4431,7 +4431,7 @@
         },
         {
           "label": "클릭으로 부품·핀·네트 검사",
-          "path": "assembly.html"
+          "path": "assembly.html?board=card"
         },
         {
           "label": "배선 방식과 1차 배선 후 직접 검토",
@@ -5817,15 +5817,15 @@
           "path": "3d/bench-mechanics/assembly-cem.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-cem.step.zip",
-          "sha256": "587e83100cefd56831be3512e636af9877200a7d30ba859a96877e0f303c8b75",
-          "bytes": 38466191
+          "sha256": "ee5397f902af0e160de988288912c734958c3864a1d9ed339eede8102a1e2443",
+          "bytes": 38466260
         },
         {
           "path": "3d/bench-mechanics/assembly-mini.step.zip",
           "kind": "벤치 기구",
           "label": "assembly-mini.step.zip",
-          "sha256": "0d2956a595637f40b96576256269d6cd99bc1eceeeaf801a0a3c76395833f89c",
-          "bytes": 46510954
+          "sha256": "21ce560bb6e1bd0af6c18771ac2c045390578058460100ab7ef16f07ea005dcf",
+          "bytes": 46469094
         },
         {
           "path": "3d/bench-mechanics/baseplate-drawing.svg",
@@ -5880,8 +5880,8 @@
           "path": "3d/bench-mechanics/mechanics.json",
           "kind": "벤치 기구",
           "label": "mechanics.json",
-          "sha256": "05d31ac2596e8b93b075ddbf56fd6983a74360135b326c213ba9a5055ecbf0fc",
-          "bytes": 11032
+          "sha256": "fdec8457a1d260239c432019dd7e373b9826f51da6170a68a883fd8561dfcac2",
+          "bytes": 10596
         },
         {
           "path": "3d/bench-mechanics/REFERENCE-cem-short-card-envelope.step",
@@ -5898,11 +5898,11 @@
           "bytes": 59773
         },
         {
-          "path": "bench-REVIEW_ONLY-gerber-drill.zip",
+          "path": "b1-cam-assembly-rfq.zip",
           "kind": "검토용 CAM ZIP",
-          "label": "bench-REVIEW_ONLY-gerber-drill.zip",
-          "sha256": "a28fd5d5bfefeb087bb4a1a74c6d8939729f6a9986d804a24d872b2a25d955bf",
-          "bytes": 201206
+          "label": "b1-cam-assembly-rfq.zip",
+          "sha256": "ed24843a4027b44adb9688613e601540239ebb9e536a52791c084b3fe61ec6b1",
+          "bytes": 6209595
         }
       ],
       "stack": {
@@ -6035,7 +6035,7 @@
         },
         {
           "label": "클릭으로 부품·핀·네트 검사",
-          "path": "assembly.html"
+          "path": "assembly.html?board=bench"
         },
         {
           "label": "배선 방식과 1차 배선 후 직접 검토",
@@ -6071,16 +6071,16 @@
           "value": "전체 KiCad 연결 그래프 사용. DRC 보고서 표시 상한과 별도로 집계합니다."
         }
       ],
-      "archive": "bench-REVIEW_ONLY-gerber-drill.zip"
+      "archive": "b1-cam-assembly-rfq.zip"
     }
   ],
   "auditSources": {
     "fabricationSha256": "80318488f1769e87f534f48bdeb21dc9c6f565317b2cb15d97db758311e89ab1",
     "modelsSha256": "4d0a7ce4f0913b49d3b5fe3a17e0de2b7fe777f57496b87e45047a5e05f4ebef",
-    "schematicsSha256": "374385ab151a310029927d5700e47a13b880dccecd316c68be67039b4a8da795"
+    "schematicsSha256": "4644bbd356f4c887d544a147146fc352c2521d48565f17c340d9f09621b725fc"
   },
   "assetCheck": {
-    "pathsChecked": 161,
+    "pathsChecked": 162,
     "missing": []
   }
 }

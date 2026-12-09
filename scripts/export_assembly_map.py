@@ -5,30 +5,49 @@ This is a location/inspection aid; the native Gerbers remain manufacturing data.
 """
 from pathlib import Path
 import argparse, hashlib, html, json, re
+import shutil
+import subprocess
+import tempfile
+from xml.etree import ElementTree
 import pcbnew as p
 from pcb_drill_geometry import has_drilled_hole
 
 ROOT=Path(__file__).resolve().parents[1]
 REVIEW=ROOT/'review'
-BOARDS={'card':ROOT/'hardware/x61_accel/x61_accel.kicad_pcb','bench':ROOT/'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'}
+BOARDS = {
+    'card-a3': ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb',
+    'bench': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb',
+    'card': ROOT / 'hardware/x61_accel/x61_accel-manual-review.kicad_pcb',
+}
+BOARD_TITLES = {'card-a3': 'A3 가속카드', 'bench': 'B1 벤치', 'card': '이전 A3 기준판'}
 mm=p.ToMM
 esc=lambda x:html.escape(str(x),quote=True)
 
 
-def assembly_metadata(footprint):
-    """Read only saved PCB fields; do not infer MPN from Value or the BOM.
-
-    HeightMax_mm is the current generator field. HeightMax is supported for
-    older footprints; retain the original field name and text in the JSON.
-    Empty values stay empty so unselected/uncopied metadata remains visible.
-    """
+def assembly_metadata(footprint, schematic_fields):
+    """Use explicit part fields from the schematic and PCB."""
     def field(name):
         value=footprint.GetFieldByName(name)
-        return value.GetText() if value is not None else ''
+        return schematic_fields.get(name) or (value.GetText() if value is not None else '')
     height_name=next((name for name in ('HeightMax_mm','HeightMax') if field(name).strip()),'')
     return {'manufacturer':field('Manufacturer'),'mpn':field('MPN'),
             'height_max':field(height_name) if height_name else '',
             'height_max_field':height_name}
+
+
+def schematic_metadata(path):
+    cli = shutil.which('kicad-cli')
+    if cli is None:
+        cli = Path(p.__file__).resolve().parents[2] / 'kicad-cli.exe'
+    with tempfile.TemporaryDirectory() as temporary:
+        output = Path(temporary) / 'schematic.xml'
+        subprocess.run([str(cli), 'sch', 'export', 'netlist', '--format', 'kicadxml',
+                        '--output', str(output), str(path)], check=True, capture_output=True)
+        components = ElementTree.parse(output).findall('./components/comp')
+    return {
+        component.get('ref'): {field.get('name'): field.text for field in component.findall('./fields/field')}
+        for component in components
+    }
 
 
 def probe_legends(key,board):
@@ -37,7 +56,7 @@ def probe_legends(key,board):
     Historical boards still show their actual U33 legend until the approved
     3V3 drawing delta is merged. The U33 power-mux component is not a probe.
     """
-    if key!='card':return {}
+    if key not in ('card', 'card-a3'):return {}
     specs=json.loads((ROOT/'docs/data/card-probe-legends.json').read_text(encoding='utf-8'))['probes']
     drawings={q.m_Uuid.AsString():q for q in board.GetDrawings() if isinstance(q,p.PCB_TEXT)}
     footprints={f.GetReference():f for f in board.GetFootprints()}
@@ -63,8 +82,9 @@ def export(key,path,output_root=None):
     board=p.LoadBoard(str(path));poly=p.SHAPE_POLY_SET();assert board.GetBoardPolygonOutlines(poly)
     bbox=poly.BBox();x0,y0,x1,y1=map(mm,(bbox.GetLeft(),bbox.GetTop(),bbox.GetRight(),bbox.GetBottom()))
     parts=[];legends=probe_legends(key,board)
+    fields = schematic_metadata(path.with_suffix('.kicad_sch')) if path == BOARDS['card-a3'] else {}
     for f in board.GetFootprints():
-        parts.append({'ref':f.GetReference(),'value':f.GetValue(),'footprint':str(f.GetFPID().GetLibNickname())+':'+str(f.GetFPID().GetLibItemName()),'side':'bottom' if f.IsFlipped() else 'top','x':mm(f.GetPosition().x),'y':mm(f.GetPosition().y),'angle':f.GetOrientationDegrees(),'dnp':f.IsDNP(),**assembly_metadata(f),'pads':[{'pin':a.GetNumber(),'net':a.GetNetname()} for a in f.Pads() if a.GetNumber()]})
+        parts.append({'ref':f.GetReference(),'value':f.GetValue(),'footprint':str(f.GetFPID().GetLibNickname())+':'+str(f.GetFPID().GetLibItemName()),'side':'bottom' if f.IsFlipped() else 'top','x':mm(f.GetPosition().x),'y':mm(f.GetPosition().y),'angle':f.GetOrientationDegrees(),'dnp':f.IsDNP(),**assembly_metadata(f, fields.get(f.GetReference(), {})),'pads':[{'pin':a.GetNumber(),'net':a.GetNetname()} for a in f.Pads() if a.GetNumber()]})
         parts[-1].update(legends.get(f.GetReference(),{}))
     parts.sort(key=lambda q:(re.sub(r'\d','',q['ref']),int(re.sub(r'\D','',q['ref']) or 0)))
     output=review/'assets/assembly'/key;output.mkdir(parents=True,exist_ok=True)
@@ -109,15 +129,20 @@ def export(key,path,output_root=None):
         file=output/f'{key}-{side}-assembly.svg';file.write_text(text,encoding='utf-8')
         views.append({'side':side,'path':file.relative_to(review).as_posix(),'svg':text})
     assert hashlib.sha256(path.read_bytes()).hexdigest()==source_hash,'Assembly export changed source PCB'
-    return {'id':key,'source':path.relative_to(ROOT).as_posix(),'source_sha256':source_hash,'copper_layers':[board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack()],'parts':parts,'views':views}
+    return {'id':key,'title':BOARD_TITLES[key],'source':path.relative_to(ROOT).as_posix(),'source_sha256':source_hash,'copper_layers':[board.GetLayerName(l) for l in board.GetEnabledLayers().CuStack()],'parts':parts,'views':views}
 
 def render_html(projects):
     """Render supplied assembly data, also allowing a small isolated fixture."""
     data=json.dumps(projects,ensure_ascii=False).replace('</','<\\/')
     template=r'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PCB 부품 위치·조립 검토</title><style>
     body{margin:0;font:15px/1.5 system-ui;background:#eff3f6;color:#15384c}header{padding:18px 25px;background:#123247;color:white;display:flex;gap:14px;align-items:center;flex-wrap:wrap}header a{color:#9de3ec}button,input,select{font:inherit;padding:6px 10px}main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;padding:18px}.map{background:white;overflow:hidden;height:76vh;touch-action:none}.map svg{display:block;width:100%;height:100%;user-select:none}.map svg:active{cursor:grabbing}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px;background:#dce8ee}.controls small{margin-left:auto}.detail{background:white;padding:18px;overflow:auto;max-height:80vh}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;border-bottom:1px solid #dbe4e9;padding:6px;overflow-wrap:anywhere}h2{font-size:20px}small{display:block;color:#536e7e}#parts button{width:100%;text-align:left;background:white;border:0;border-bottom:1px solid #dbe4e9;font-size:12px;cursor:pointer}#parts button:hover{background:#d1f1f1}@media(max-width:850px){main{grid-template-columns:1fr}.map{height:65vh}.detail{max-height:50vh}}
-    </style><header><strong>PCB 부품 위치·조립 검토</strong><select id="board" aria-label="보드"></select><select id="side" aria-label="보드 면"><option value="top">앞면</option><option value="bottom">뒷면 · 뒤집어서 보기</option></select><input id="search" placeholder="부품 번호·제조사·품번·높이 검색" aria-label="부품 번호·제조사·품번·높이 검색"><a href="index.html">통합 검토로 돌아가기</a></header><main><section><div class="controls"><button id="zoom-in">확대 +</button><button id="zoom-out">축소 −</button><button id="fit">전체 보기</button><button id="focus">선택 부품 확대</button><small>드래그로 이동 · 휠로 확대</small></div><div class="map" id="map"></div></section><aside class="detail"><p>실제 KiCad 좌표와 패드를 표시합니다. 실크에 생략된 부품 번호도 모두 볼 수 있습니다. 제조사·품번·높이는 PCB 필드의 원본 값이며, 빈 값은 미입력으로 표시합니다. 프로브 실크 표기는 해당 PCB에 저장된 실제 텍스트를 읽습니다.</p><div id="selection"></div><div id="parts"></div></aside></main><script id="data" type="application/json">__DATA__</script><script>
-    const data=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let key=data[0].id,selected='';$('board').innerHTML=data.map(p=>`<option>${p.id}</option>`).join('');const project=()=>data.find(p=>p.id===key);
+    </style><header><strong>PCB 부품 위치·조립 검토</strong><select id="board" aria-label="보드"></select><select id="side" aria-label="보드 면"><option value="top">앞면</option><option value="bottom">뒷면 · 뒤집어서 보기</option></select><input id="search" placeholder="부품 번호·제조사·품번·높이 검색" aria-label="부품 번호·제조사·품번·높이 검색"><a href="index.html">통합 검토로 돌아가기</a></header><main><section><div class="controls"><button id="zoom-in">확대 +</button><button id="zoom-out">축소 −</button><button id="fit">전체 보기</button><button id="focus">선택 부품 확대</button><small>드래그로 이동 · 휠로 확대</small></div><div class="map" id="map"></div></section><aside class="detail"><p>실제 KiCad 좌표와 패드를 표시합니다. 실크에 생략된 부품 번호도 모두 볼 수 있습니다. 제조사·품번·높이는 PCB 또는 현행 A3 회로도의 지정값입니다. 프로브 실크 표기는 해당 PCB에 저장된 실제 텍스트를 읽습니다.</p><div id="selection"></div><div id="parts"></div></aside></main><script id="data" type="application/json">__DATA__</script><script>
+    const data=JSON.parse(document.getElementById('data').textContent),$=id=>document.getElementById(id),escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const params=new URLSearchParams(window.location.search);
+    let key=data.find(p=>p.id===params.get('board'))?.id??data[0].id,selected='';
+    $('board').innerHTML=data.map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.title??p.id)}</option>`).join('');
+    $('board').value=key;
+    const project=()=>data.find(p=>p.id===key);
     let fullView=[],drag=null,moved=false;const svg=()=>$('map').querySelector('svg'),view=()=>svg().getAttribute('viewBox').split(/\s+/).map(Number),setView=v=>svg().setAttribute('viewBox',v.join(' '));
     function draw(){let p=project();$('map').innerHTML=p.views.find(v=>v.side===$('side').value).svg;fullView=view();list();select(selected,false)}
     function zoom(factor,center){let v=view(),c=center||[v[0]+v[2]/2,v[1]+v[3]/2],w=Math.max(fullView[2]/12,Math.min(fullView[2]*1.1,v[2]*factor)),h=w*fullView[3]/fullView[2];setView([c[0]-(c[0]-v[0])*w/v[2],c[1]-(c[1]-v[1])*h/v[3],w,h])}
@@ -130,13 +155,14 @@ def render_html(projects):
     $('board').onchange=()=>{key=$('board').value;selected='';draw()};$('side').onchange=draw;$('search').oninput=list;$('parts').onclick=e=>{let p=e.target.closest('[data-part]');if(p)select(p.dataset.part)};
     $('zoom-in').onclick=()=>zoom(.65);$('zoom-out').onclick=()=>zoom(1/.65);$('fit').onclick=()=>setView(fullView);$('focus').onclick=focus;
     $('map').onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?.8:1.25,point(e))};$('map').onpointerdown=e=>{if(e.button!==0)return;moved=false;drag={x:e.clientX,y:e.clientY,view:view(),scale:svg().getScreenCTM().a,ref:e.target.closest('[data-ref]')?.dataset.ref};$('map').setPointerCapture(e.pointerId)};$('map').onpointermove=e=>{if(!drag)return;let dx=(e.clientX-drag.x)/drag.scale,dy=(e.clientY-drag.y)/drag.scale;if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>3)moved=true;if(moved)setView([drag.view[0]-dx,drag.view[1]-dy,drag.view[2],drag.view[3]])};$('map').onpointerup=e=>{let ref=drag?.ref;drag=null;$('map').releasePointerCapture(e.pointerId);if(!moved&&ref)select(ref)};$('map').onpointercancel=()=>{drag=null};draw();
+    select(params.get('ref'));
     </script></html>'''
     return template.replace('__DATA__',data)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--board',choices=['all','card','bench'],default='all')
+    parser.add_argument('--board',choices=['all', *BOARDS],default='all')
     parser.add_argument('--pcb',type=Path,help='Read-only source override; requires one --board and isolated --output-root')
     parser.add_argument('--output-root',type=Path,help='Alternative artifact root under build/; defaults to review/')
     args=parser.parse_args()

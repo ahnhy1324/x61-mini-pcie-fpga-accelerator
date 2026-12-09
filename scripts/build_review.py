@@ -30,6 +30,29 @@ if args.stack_preview:
 read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
+
+def publish_a3_artwork(archive):
+    """Publish the re-imported layer views and drill maps from the current review ZIP."""
+    destination = REVIEW / 'assets/artwork/card-a3'
+    destination.mkdir(parents=True, exist_ok=True)
+    layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu',
+              'F.Mask', 'B.Mask', 'F.Silkscreen', 'B.Silkscreen', 'F.Paste', 'B.Paste', 'Edge.Cuts']
+    exports = [
+        (layer, f'Evidence/CAM/layers/REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}-GERBER.svg')
+        for layer in layers
+    ]
+    exports.extend(
+        (f'{kind} 드릴 맵', f'CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-{kind}-drl_map.svg')
+        for kind in ('PTH', 'NPTH')
+    )
+    views = []
+    for label, member in exports:
+        path = destination / Path(member).name.removeprefix('REVIEW_ONLY_x61_accel-')
+        path.write_bytes(archive.read(member))
+        views.append({'label': label, 'path': path.relative_to(REVIEW).as_posix()})
+    return views
+
+
 def write_index(data):
     current = REVIEW / 'a3-direct-monitor'
     sheet_index=read(REVIEW/'data/schematics.json')
@@ -41,11 +64,14 @@ def write_index(data):
         assert evidence['board_sha256'] == sha(ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
         assert angles['board_sha256'] == evidence['board_sha256']
         pdf_hash=hashlib.sha256(archive.read('Evidence/sheets.pdf')).hexdigest()
+        artwork = publish_a3_artwork(archive)
     assert sha(REVIEW/sheets['pdf'])==sheets['pdf_sha256']==pdf_hash==evidence['schematics_review_pdf_sha256']['full']
     for page in sheets['pages']:
         assert sha(REVIEW/page['source'])==page['source_sha256'],f"stale A3 schematic page {page['page']}"
         assert sha(REVIEW/page['path'])==page['preview_sha256'],f"altered A3 schematic preview {page['page']}"
-    data={**data,'currentA3Schematics':sheets}
+    assembly_maps = {project['id']: project for project in read(REVIEW / 'data/assembly.json')['projects']}
+    assert assembly_maps['card-a3']['source_sha256'] == evidence['board_sha256'], 'Refresh the A3 assembly map'
+    data={**data,'currentA3Schematics':sheets, 'currentA3Artwork': artwork}
     baseline=next(project for project in data['projects'] if project['id']=='card')
     assert baseline['pdf']==card_history['pdf'] and baseline['title']==card_history['title']
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
@@ -187,7 +213,7 @@ for key,fb in fabrication['boards'].items():
     p['overviewArtwork']=p['artwork'][0]['path']
     for side,label in [('top','앞면'),('bottom','뒷면')]:
         p['artwork'].append({'label':label+' 부품 위치·전체 참조','path':f'assets/assembly/{key}/{key}-{side}-assembly.svg','note':'실제 KiCad 좌표와 패드로 만든 조립 지도. 실크에서 생략한 부품 번호도 표시합니다.'})
-    p['reportLinks'].append({'label':'클릭으로 부품·핀·네트 검사','path':'assembly.html'})
+    p['reportLinks'].append({'label':'클릭으로 부품·핀·네트 검사','path':f'assembly.html?board={key}'})
     p['reportLinks'].append({'label':'배선 방식과 1차 배선 후 직접 검토','path':'../docs/routing-review-process.md'})
     if card:p['reportLinks'].append({'label':'진행 중인 배선 후보와 수정 전후','path':'routing.html'})
     layer_order=stats['copper_layers']+['F.Mask','B.Mask','F.Silkscreen','B.Silkscreen','F.Paste','B.Paste','Edge.Cuts']
@@ -250,16 +276,7 @@ for key,fb in fabrication['boards'].items():
                 files.append(file_entry(file.relative_to(REVIEW),'벤치 기구'))
     unique={f['path']:f for f in files if f}
     p['files']=list(unique.values())
-    outzip=REVIEW/f'{key}-REVIEW_ONLY-gerber-drill.zip'
-    fabrication_dir=REVIEW/'fabrication'/key
-    archive_files=sorted(ROOT/output['path'] for output in fb['outputs']
-                         if (ROOT/output['path']).parent == fabrication_dir)
-    assert archive_files, f'{key}: no audited fabrication files'
-    with zipfile.ZipFile(outzip,'w',zipfile.ZIP_DEFLATED) as z:
-        for file in archive_files:
-            z.write(file,'REVIEW_ONLY/'+file.name)
-        z.writestr('REVIEW_ONLY/SOURCE_SHA256.txt',fb['source']+'\n'+fb['source_sha256']+'\n')
-    p['archive']=outzip.name
+    p['archive'] = 'card-REVIEW_ONLY-gerber-drill.zip' if card else 'b1-cam-assembly-rfq.zip'
     p['files'].append(file_entry(p['archive'],'검토용 CAM ZIP'))
     projects.append(p)
 
@@ -271,7 +288,7 @@ for p in projects:
     paths += [p['project'],p['pdf'],p['step'],p['archive']]
     paths += [x['path'] for x in p['views']+p['pages']+p['reportLinks']]
     for a in p['artwork']:paths.extend(a[k] for k in ('path','cadPath','file') if a.get(k))
-missing=sorted({path for path in paths if not (REVIEW/path).is_file()})
+missing=sorted({path for path in paths if not (REVIEW/path.split('?', 1)[0]).is_file()})
 if missing and not draft:raise FileNotFoundError('Review assets missing: '+str(missing))
 data['assetCheck']={'pathsChecked':len(set(paths)),'missing':missing}
 (REVIEW/'data/review.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')

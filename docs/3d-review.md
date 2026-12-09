@@ -15,9 +15,9 @@
 | X61 가속카드 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [현행 A3 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
 | 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
-이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 모든 reference의 모델 경로, 파일 SHA256, 표시 상태, 회전, offset, scale, 장착면, DNP, source 좌표의 형상 정점 범위와 분류는 [models.json](../review/data/models.json)에 있다.
+이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. 현행 카드의 실장면·명목 모델 높이·부품 도면 상한은 [A3 STEP 측정 기록](data/a3-x61-fit.json)에 있다. [B1과 이전 A3의 모델 경로·변환·DNP 및 분류](../review/data/models.json)
 
-모델 분류별 개수는 변동 중이므로 JSON의 현재 reference 목록을 기준으로 읽습니다. A3는 301개 부품과 8개 구리 net-tie, B1은 53개 부품이며 부품 수와 실제 3D 모델 대상 수는 다릅니다.
+현행 PCB에는 A3 풋프린트 308개, B1 풋프린트 53개가 있습니다. 이 수에 접점·장착홀·넷타이·미실장 부품이 포함됩니다. 각 실장 위치와 패드는 [부품 지도](../review/assembly.html)에서, A3 실장 대상 모델 269개는 위 STEP에서 확인할 수 있습니다.
 
 | 분류 | 의미 |
 |---|---|
