@@ -1,8 +1,8 @@
-# Bench B1 routing decision and verification
+# Bench B1.1 routing decision and verification
 
-B1 has **2019 routed track segments, 107 through vias, 0 unrouted items, 0 DRC findings at all severities, and 0 schematic parity findings**. The independent report is [routing-report.json](../hardware/pcie_interface_bench/routing-report.json); its SHA-256 identifies the exact PCB. These are engineering layout checks. This is not a statement of fabricated channel or complete bench qualification.
+B1.1 has **1,996 routed track segments, 117 through vias, 0 unrouted items, 0 DRC findings at all severities, and 0 schematic parity findings**. The independent report is [routing-report.json](../hardware/pcie_interface_bench/routing-report.json); its SHA-256 identifies the exact PCB. These are engineering layout checks. This is not a statement of fabricated channel or complete bench qualification.
 
-The two Pi 5 FFC links remain separate. A powered-off cable move selects either Mini PCIe or the physical x16 / electrical x1 socket. There is no passive high-speed branch, switch, hot-plug controller or PWR_EN-controlled supply switch. PWR_EN remains a monitor signal. Host FFC 5V feeds only its own DET_WAKE divider.
+The two Pi 5 FFC links remain separate. A powered-off cable move selects either Mini PCIe or the physical x16 / electrical x1 socket. There is no passive high-speed branch, switch, hot-plug controller or PWR_EN-controlled supply switch. PWR_EN remains a monitor signal. Host FFC 5 V feeds only its DET_WAKE divider. The two WAKE# buffers use independent slot-side 10 kΩ pull-ups and local bypass capacitors. The new sideband tracks use uniform 0.20 mm geometry on the existing outer layers. [WAKE# nets and probe points](interface-bench.md#wake-격리와-측정)
 
 ## Stackup and actual impedance model
 
@@ -25,7 +25,7 @@ Pair lengths are31.38–73.19mm. Each pair passes the0.127mm intra-pair skew lim
 
 The CEM connector's ground pads B16, A18 and A12 now connect directly to both inner GND layers. Each pad previously had thermal relief that interrupted the adjacent reference beneath TX−, RX− or REFCLK+. The measured centerline gaps outside the existing launch windows each fell from about 1.046 mm to 0 mm. Both planes remain single connected regions. All signal tracks and transition vias retain their previous geometry.
 
-The change adds roughly 8.12 mm² of ground copper per plane near JC1. Use a suitable through-hole soldering profile and check barrel fill and wetting at the three solid-plane connections. Check the assembled connector barrels and FFC in the channel measurement. Signal transition vias have GND returns within 2.13 mm. Through vias are 0.55/0.30 mm and use at least 0.15 mm extra clearance from solderable pads. [Before and after](../review/assets/artwork/bench-launch-comparison.png) · [CAD and CAM evidence](data/b1-launch-review.json) · [Samtec vertical connector](https://www.samtec.com/products/pcie-164-02-f-d-th)
+The change adds roughly 8.12 mm² of ground copper per plane near JC1. Use a suitable through-hole soldering profile and check barrel fill and wetting at the three solid-plane connections. Check the assembled connector barrels and FFC in the channel measurement. Signal transition vias have GND returns within 2.13 mm. Signal transition vias are 0.55/0.30 mm. Added sideband and local bypass vias are 0.60/0.30 mm. The pad-to-via copper clearance check uses a 0.15 mm design margin. [Before and after](../review/assets/artwork/bench-launch-comparison.png) · [CAD and CAM evidence](data/b1-launch-review.json) · [Samtec vertical connector](https://www.samtec.com/products/pcie-164-02-f-d-th)
 
 ## Power and current measurement
 
@@ -33,8 +33,8 @@ Power tracks range from 0.5 mm at constrained connector escapes to 2.5 mm in ope
 
 | Rail | Retained current profile | Estimated maximum PCB drop including return |
 |---|---|---|
-| Mini3.3V | 1.0A | 88.48mV |
-| Mini1.5V | 0.375A | 39.87mV |
+| Mini3.3V | 1.0A | 91.64mV |
+| Mini1.5V | 0.375A | 39.88mV |
 | CEM3.3V | 1.0A | 93.39mV |
 | CEM12V | 0.5A | 29.22mV |
 | CEM3.3Vaux | 0.075A | 12.71mV |
@@ -47,6 +47,6 @@ For initial Mini bench tests, limit measured R7 current to 0.50 A, including sup
 
 ## Reproduction and remaining work
 
-Use KiCad9's bundled Python. Install the local dependencies with `python -m pip install --target build/routing-deps -r hardware/pcie_interface_bench/routing-requirements.txt`. `scripts/route_interface_bench.py` regenerates hash-protected routing; `scripts/check_interface_bench.py` independently checks pad contracts, graphs, Kelvin geometry, return copper, power bounds and actual KiCad DRC. `route_interface_bench.py --verify-impedance` replays only the two public manufacturer calculations. The obsolete B0 bootstrap refuses B1. A schematic redraw retains routed copper; run the route helper only after reviewing its changes.
+Use KiCad9's bundled Python. Install the local dependencies with `python -m pip install --target build/routing-deps -r hardware/pcie_interface_bench/routing-requirements.txt`. `scripts/route_interface_bench.py` regenerates hash-protected routing; `scripts/check_interface_bench.py` independently checks pad contracts, graphs, Kelvin geometry, return copper, power bounds and actual KiCad DRC. `route_interface_bench.py --verify-impedance` replays only the two public manufacturer calculations. The obsolete B0 bootstrap refuses B1. Edit the B1.1 KiCad source directly. The previous routing and schematic generation scripts document the earlier revision.
 
 The current front/back copper previews, Gerber, drill and PCB assembly STEP share the original board hash in the [CAM report](../review/data/fabrication.json). Remaining physical work is final supplier stackup/impedance approval, connector/FFC launch qualification, actual power/thermal/inrush measurement, and the separately documented baseplate/host/card fit check. No FPGA software is included.

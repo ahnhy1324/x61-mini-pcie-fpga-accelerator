@@ -1,12 +1,12 @@
-# B1 벤치 EMI·열·사용 환경 검토
+# B1.1 벤치 EMI·열·사용 환경 검토
 
-현행 B1은 JC1의 접지 핀 세 개를 내부 GND 포어에 직접 연결한 판본이다. 부품 53개, 트랙 2019개, 비아 107개, 4층이다. KiCad DRC·미연결·회로도 대조는 각각 0건이다. [현행 PCB 해시와 접지 수정 대조](data/b1-launch-review.json)
+현행 B1.1은 두 소켓의 WAKE#를 Pi 감지선에서 분리하고 JC1의 직접 접지 세 곳을 유지한다. 부품 59개, 트랙 1,996개, 비아 117개, 4층이다. KiCad DRC·미연결·회로도 대조는 각각 0건이다. [WAKE# 연결](interface-bench.md#wake-격리와-측정) · [B1 접지 수정 이력](data/b1-launch-review.json)
 
 현행 PCB에서 고속선과 커넥터 접지를 독립적으로 측정했다. 이 환경 보고서의 DC 전압강하는 같은 PCB로 다시 계산한 배선 보고서의 저항과 GND mesh를 사용한다. 실제 열·EMC와 호스트 동작은 조립 후 시험한다. [기하·계산 JSON](bench-environment-review.json) · [DC 모델](../hardware/pcie_interface_bench/routing-report.json) · [재실행 코드](../scripts/audit_bench_environment.py)
 
 ## 고속 채널과 GND 기준면
 
-In1.Cu와 In2.Cu의 GND 포어는 각각 연결 영역 1개, 면적 15,260.25549 mm²다. 외층에서 인접 GND까지 유전체는 각각 0.0994 mm다. F.Cu는 In1.Cu, B.Cu는 In2.Cu를 기준으로 검사한다. [B1 적층·임피던스 계산](bench-routing.md)
+In1.Cu와 In2.Cu의 GND 포어는 각각 연결 영역 1개, 면적 15,255.04301 mm²다. 외층에서 인접 GND까지 유전체는 각각 0.0994 mm다. F.Cu는 In1.Cu, B.Cu는 In2.Cu를 기준으로 검사한다. [B1 적층·임피던스 계산](bench-routing.md)
 
 | 채널 | 극성당 명목 PCB 경로 mm | 극성당 via | PCB 목표 |
 | --- | ---: | ---: | --- |
@@ -51,26 +51,26 @@ In1.Cu와 In2.Cu의 GND 포어는 각각 연결 영역 1개, 면적 15,260.25549
 
 ## 외부 전원, 1A 경로와 shunt 발열
 
-B1에는 buck, 전류 제한 IC, fuse, 자동 열 차단기가 없다. 이미 조정되고 전류 제한된 외부 DC를 JP별 핀에 공급한다. JP1은 pin1 GND/pin2 Mini3.3V/pin3 Mini1.5V, JP2는 pin1 GND/pin2 CEM3.3V/pin3 CEM12V/pin4 AUX다. 모든 PSU return은 공통 GND이며 **12V를3.3V 또는1.5V 입력으로 변환하지 않는다**. JP에서 검증한 전압·극성·전류 제한 조건을 기록한다.
+B1.1의 U1/U2는 3.3 Vaux로 구동하는 WAKE# 버퍼다. 전원 보호와 제한은 외부 DC 전원에서 제공한다. 이미 조정되고 전류 제한된 외부 DC를 JP별 핀에 공급한다. JP1은 pin1 GND/pin2 Mini3.3V/pin3 Mini1.5V, JP2는 pin1 GND/pin2 CEM3.3V/pin3 CEM12V/pin4 AUX다. 모든 PSU return은 공통 GND이며 **12V를3.3V 또는1.5V 입력으로 변환하지 않는다**. JP에서 검증한 전압·극성·전류 제한 조건을 기록한다.
 
-Pi FFC의5V net은 JH1.1/.2/R2.1 또는 JH2.1/.2/R4.1에만 연결됨을 실제 pin partition으로 재확인했다. 각5V 검출 분압기의 명목 전류는0.48077mA, 총저항 발열은2.40385mW다. DUT 동작 전력을 FFC에서 공급하지 않으며 PWR_EN은 관찰 신호다. JU1 pin1 VBUS도 실제 NC다.
+Pi FFC의5V net은 JH1.1/.2/R2.1 또는 JH2.1/.2/R4.1에만 연결됨을 실제 pin partition으로 재확인했다. 각5V 검출 분압기의 명목 전류는0.48077mA, 총저항 발열은2.40385mW다. 10 kΩ 슬롯 풀업의 LOW 시 전류는 최대 약 0.35 mA로 계산했다. 버퍼 전환의 실제 파형은 TP3/TP6에서 관측한다. DUT 동작 전력을 FFC에서 공급하지 않으며 PWR_EN은 관찰 신호다. JU1 pin1 VBUS도 실제 NC다.
 
 | Rail / shunt | 전류 프로파일 A | shunt 명목 전압 mV | shunt 최대 배정 발열 mW,60°C | PCB 왕복 강하 mV |
 | --- | ---: | ---: | ---: | ---: |
-| Mini3.3V / R7 | 1.000 | 10.00 | 10.1303 | 88.4784 |
-| Mini1.5V / R8 | 0.375 | 3.75 | 1.4246 | 39.8680 |
-| CEM3.3V / R9 | 1.000 | 10.00 | 10.1303 | 93.3902 |
-| CEM12V / R10 | 0.500 | 5.00 | 2.5326 | 29.2151 |
+| Mini3.3V / R7 | 1.000 | 10.00 | 10.1303 | 91.6448 |
+| Mini1.5V / R8 | 0.375 | 3.75 | 1.4246 | 39.8844 |
+| CEM3.3V / R9 | 1.000 | 10.00 | 10.1303 | 93.3903 |
+| CEM12V / R10 | 0.500 | 5.00 | 2.5326 | 29.2152 |
 | CEM3.3Vaux / R11 | 0.075 | 0.75 | 0.0570 | 12.7124 |
 
 WSLP1206R0100FEA는10mΩ·1%·1W(P70°C)이며 이 값 범위의 component TCR은±75ppm/K다. `Rmax=0.01×1.01×(1+75ppm×40K)=0.0101303Ω`, `P=I²R`를 사용했다. 1A의 shunt 발열 배정은 약10mW로1W 명목보다 작지만, 이를 보드의 온도 상승 계산이나 전체 커넥터 전류 정격으로 바꾸지 않는다. 제조사 derating과 실제 단자 온도를 함께 확인한다. [Vishay30122 p1–2](https://www.vishay.com/docs/30122/wslp.pdf).
 
-PCB 강하는60°C 구리, 외층30µm/선폭−5%, via도금20µm, 보수적 최악 소켓 핀 전류 배정과 두 실제 GND plane의 return mesh를 사용한 기존 모델이다. 공통 귀환 전류 Mini1.375A/CEM1.575A를 포함하며 소켓 접촉·전원 케이블·순간 과도는 제외한다. 이 강하에 각 rail 전류를 곱한 캐리어 손실 상한 배정 합계는 Mini 약 0.10343 W, CEM 약 0.10895 W다. DUT·Pi의 발열이나 모든 소자 손실을 포함한 총 조립물 전력은 아니다.
+PCB 강하는60°C 구리, 외층30µm/선폭−5%, via도금20µm, 보수적 최악 소켓 핀 전류 배정과 두 실제 GND plane의 return mesh를 사용한 기존 모델이다. 공통 귀환 전류 Mini1.375A/CEM1.575A를 포함하며 소켓 접촉·전원 케이블·순간 과도는 제외한다. 이 강하에 각 rail 전류를 곱한 캐리어 손실 상한 배정 합계는 Mini 약 0.10660 W, CEM 약 0.10895 W다. DUT·Pi의 발열이나 모든 소자 손실을 포함한 총 조립물 전력은 아니다.
 
 | JP에서의 프로젝트 설정 조건 | PCB 강하 적용 후 DUT pad 하한 V | JP 무부하 상한 V |
 | --- | ---: | ---: |
-| Mini3.3V: 3.35V±1% | 3.22802 | 3.38350 |
-| Mini1.5V: 1.50V±1% | 1.44513 | 1.51500 |
+| Mini3.3V: 3.35V±1% | 3.22486 | 3.38350 |
+| Mini1.5V: 1.50V±1% | 1.44512 | 1.51500 |
 | CEM3.3V: 3.35V±1% | 3.22311 | 3.38350 |
 | CEM12V: 12.00V±1% | 11.85078 | 12.12000 |
 | CEM3.3Vaux: 3.35V±1% | 3.30379 | 3.38350 |
@@ -89,9 +89,9 @@ C1–C5는 TDK `C2012X7R1H105K125AB`, 각각1µF50V X7R(±10%, −55…125°C, �
 
 Pi와 시험 카드의 열원은 캐리어의 약0.1W 도체 손실보다 별도로 다뤄야 한다. 긴 부하 시험에서는 공식 Active Cooler 또는 동등하게 검증된 냉각을 사용하고, FFC·fan cable·계측 리드로 흡기와 배출을 막지 않는다. Pi 제품의 operating range0–70°C와 SoC의80–85°C throttling 설명은 서로 다른 조건이다. Pi의 내부 throttling은 DUT 과열을 막지 않는다. [Pi5 제품 요약](https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-4-raspberry-pi-5-product-brief.pdf), [공식 냉각·throttling 설명](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#frequency-management-and-thermal-control).
 
-M1의 Pi CPU 위 공간과 FFC 접근 공간을 보존한다. 기구 파일은 현재 B1 hash와 일치하지만 Active Cooler 세부 모델·fan 케이블은 포함하지 않았으므로 냉각기와 ribbon의 실제 간섭을 시험 조립한다. Mini/CEM 두 배치에서 Pi SoC, PSU 단자, shunt, DUT hotspot과 DUT 주변 공기 온도를 각각 기록한다. IR 영상의 표면 온도만으로 FPGA 접합온도를 확정하지 않는다.
+M1의 Pi CPU 위 공간과 FFC 접근 공간을 보존한다. B1.1 조립 모델에서 Active Cooler 세부 모델·fan 케이블은 포함하지 않았으므로 냉각기와 ribbon의 실제 간섭을 시험 조립한다. Mini/CEM 두 배치에서 Pi SoC, PSU 단자, shunt, DUT hotspot과 DUT 주변 공기 온도를 각각 기록한다. IR 영상의 표면 온도만으로 FPGA 접합온도를 확정하지 않는다.
 
-A3의 U42 TMP302는 로컬 센서60°C에서 `INPUT_OK`를 낮춰 그 카드의 FPGA 전원 시퀀스를 억제하고, 명목50°C에서 자동 재시작하는 설계다. **Pi·다른 DUT·외부 PSU·별도 USB 브리지의 전원을 차단하는 벤치 보호기가 아니다.** 센서–접합 온도차와 dynamic overshoot는 검증 전이다. 열로 링크가 사라지는 상태와 signal-integrity 실패를 구분해 시험 로그를 남긴다. [카드 열 조건·현재 계산](thermal-environment-design.md).
+현행 저상형 A3의 U42 TMP303C와 U44 TPS3898A는 로컬 센서60°C에서 `INPUT_OK`를 낮춰 그 카드의 FPGA 전원 시퀀스를 억제하고, 명목50°C에서 자동 재시작하는 설계다. **Pi·다른 DUT·외부 PSU·별도 USB 브리지의 전원을 차단하는 벤치 보호기가 아니다.** 센서–접합 온도차와 dynamic overshoot는 검증 전이다. 열로 링크가 사라지는 상태와 signal-integrity 실패를 구분해 시험 로그를 남긴다. [카드 열 조건·현재 계산](thermal-environment-design.md).
 
 초기 환경 기록은 주변35°C의 기준 부하,50°C에서 목표 부하 유지 가능성,60/70°C에서 A3의 차단·뜨거운 상태 기동 억제를 나눈다. 60/70°C에서 A3의 연속 연산을 요구하지 않는다. 모든 조립 부품의 허용 환경과 결로 조건을 확인한 뒤 시험 범위를 정하며, Pi의70°C 표기를 전체 벤치의 승인 주변 온도로 사용하지 않는다. 시험 장비·부하·시간·fan 상태·호스트 throttling·DUT rail·복귀 동작을 기록한다.
 

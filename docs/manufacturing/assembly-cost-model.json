@@ -4963,17 +4963,17 @@
     {
       "board": "bench",
       "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
-      "footprints_total": 53,
-      "pad_objects_total": 337,
-      "fitted_component_count": 29,
-      "smd_components": 25,
+      "sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
+      "footprints_total": 59,
+      "pad_objects_total": 355,
+      "fitted_component_count": 35,
+      "smd_components": 31,
       "smd_sides": 1,
-      "smt_joints": 134,
-      "paste_apertures": 134,
+      "smt_joints": 152,
+      "paste_apertures": 152,
       "th_components": 4,
       "manual_joints": 175,
-      "feeder_groups_provisional": 11,
+      "feeder_groups_provisional": 14,
       "leadless_components_assumed": 0,
       "leadless_refs_assumed": [],
       "excluded_items": [
@@ -5177,10 +5177,26 @@
           ]
         },
         {
+          "identity": "100nF 50V X7R",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C6",
+            "C7"
+          ]
+        },
+        {
           "identity": "10k",
           "fp": "R_0603_1608Metric",
           "refs": [
             "R6"
+          ]
+        },
+        {
+          "identity": "10k 1%",
+          "fp": "R_0603_1608Metric",
+          "refs": [
+            "R16",
+            "R17"
           ]
         },
         {
@@ -5213,6 +5229,14 @@
           "refs": [
             "R14",
             "R15"
+          ]
+        },
+        {
+          "identity": "74LVC1G07",
+          "fp": "SOT-23-5",
+          "refs": [
+            "U1",
+            "U2"
           ]
         },
         {
@@ -5294,6 +5318,28 @@
           "mpn_verified_field": "C2012X7R1H105K125AB",
           "value": "1u 50V X7R",
           "fp": "C_0805_2012Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C6",
+          "mpn": "100nF 50V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100nF 50V X7R",
+          "fp": "C_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "C7",
+          "mpn": "100nF 50V X7R",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "100nF 50V X7R",
+          "fp": "C_0603_1608Metric",
           "shape_joints": 2,
           "paste_apertures": 2,
           "side": "F"
@@ -5517,6 +5563,50 @@
           "shape_joints": 2,
           "paste_apertures": 2,
           "side": "F"
+        },
+        {
+          "ref": "R16",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "R17",
+          "mpn": "10k 1%",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "10k 1%",
+          "fp": "R_0603_1608Metric",
+          "shape_joints": 2,
+          "paste_apertures": 2,
+          "side": "F"
+        },
+        {
+          "ref": "U1",
+          "mpn": "74LVC1G07",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "74LVC1G07",
+          "fp": "SOT-23-5",
+          "shape_joints": 5,
+          "paste_apertures": 5,
+          "side": "F"
+        },
+        {
+          "ref": "U2",
+          "mpn": "74LVC1G07",
+          "identity_source": "PCB_value_fallback",
+          "mpn_verified_field": "",
+          "value": "74LVC1G07",
+          "fp": "SOT-23-5",
+          "shape_joints": 5,
+          "paste_apertures": 5,
+          "side": "F"
         }
       ],
       "through_hole": [
@@ -5725,46 +5815,46 @@
           "quantity": 5,
           "setup": 25.56,
           "stencil": 8.21,
-          "feeder": 16.83,
+          "feeder": 21.42,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 1.072,
+          "smt": 1.216,
           "manual": 14.35,
           "xray": 0.0,
-          "minimum_smt_surcharge_assumed": 1.328,
-          "partial_cost_usd": 87.8,
-          "partial_cost_krw": 118561
+          "minimum_smt_surcharge_assumed": 1.184,
+          "partial_cost_usd": 92.39,
+          "partial_cost_krw": 124759
         },
         {
           "quantity": 10,
           "setup": 25.56,
           "stencil": 8.21,
-          "feeder": 16.83,
+          "feeder": 21.42,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 2.144,
+          "smt": 2.432,
           "manual": 28.7,
           "xray": 0.0,
-          "minimum_smt_surcharge_assumed": 2.656,
-          "partial_cost_usd": 104.55,
-          "partial_cost_krw": 141179
+          "minimum_smt_surcharge_assumed": 2.368,
+          "partial_cost_usd": 109.14,
+          "partial_cost_krw": 147378
         },
         {
           "quantity": 20,
           "setup": 25.56,
           "stencil": 8.21,
-          "feeder": 16.83,
+          "feeder": 21.42,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 4.288,
+          "smt": 4.864,
           "manual": 57.4,
           "xray": 0.0,
-          "minimum_smt_surcharge_assumed": 5.312,
-          "partial_cost_usd": 138.05,
-          "partial_cost_krw": 186416
+          "minimum_smt_surcharge_assumed": 4.736,
+          "partial_cost_usd": 142.64,
+          "partial_cost_krw": 192614
         }
       ]
     }

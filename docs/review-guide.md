@@ -23,7 +23,7 @@
 | PDF | 내용 |
 |---|---|
 | [저상형 A3](schematics/x61-accelerator-A3-U2-low-profile.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
-| [벤치 B1](schematics/pcie-interface-bench-B1-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
+| [벤치 B1.1](schematics/pcie-interface-bench-B1.1-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
 [회로도·파일 안내](schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 편집 정본을 대응합니다. 과거 A2/B0.1 PDF는 설계 이력이며 현재 22장 구조와 혼동하지 않습니다.
 
@@ -82,7 +82,7 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 메인 브랜치의 TPS2553 A3와 B1을 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 이 브랜치에서 저상형 A3와 현행 B1.1 캐리어를 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. 현행 ZIP과 같은 자료로 첫 화면을 재생성할 때는 `build_review.py --refresh-index`를 사용합니다.
 

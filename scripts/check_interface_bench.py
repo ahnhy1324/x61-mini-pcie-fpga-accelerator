@@ -32,12 +32,12 @@ def check(ref, mapping):
 
 check('JM1', {'33':'M_HOST_TX_P', '31':'M_HOST_TX_N', '25':'M_HOST_RX_P',
              '23':'M_HOST_RX_N', '13':'M_CLK_P', '11':'M_CLK_N',
-             '22':'M_PERST_N', '7':'M_CLKREQ_N', '1':'M_WAKE_N',
+             '22':'M_PERST_N', '7':'M_CLKREQ_N', '1':'M_DUT_WAKE_N',
              '6':'M_1V5', '28':'M_1V5', '48':'M_1V5',
              '36':'M_USB_N', '38':'M_USB_P'})
 check('JC1', {'B14':'C_HOST_TX_P', 'B15':'C_HOST_TX_N', 'A16':'C_HOST_RX_P',
              'A17':'C_HOST_RX_N', 'A13':'C_CLK_P', 'A14':'C_CLK_N',
-             'A11':'C_PERST_N', 'B11':'C_WAKE_N', 'A1':'GND',
+             'A11':'C_PERST_N', 'B11':'C_DUT_WAKE_N', 'A1':'GND',
              'B17':'C_PRSNT_N', 'B31':'C_PRSNT_N', 'B48':'C_PRSNT_N', 'B81':'C_PRSNT_N',
              'A9':'C_3V3', 'A10':'C_3V3', 'B8':'C_3V3', 'B10':'C_AUX',
              'A2':'C_12V', 'A3':'C_12V', 'B1':'C_12V', 'B2':'C_12V', 'B3':'C_12V'})
@@ -47,19 +47,19 @@ for ref, prefix in [('JH1','M'), ('JH2','C')]:
                 '4':prefix+'_CLK_P', '5':prefix+'_CLK_N',
                 '7':prefix+'_HOST_RX_P', '8':prefix+'_HOST_RX_N',
                 '10':prefix+'_HOST_TX_P', '11':prefix+'_HOST_TX_N',
-                '13':prefix+'_PWR_EN', '14':prefix+'_WAKE_N',
+                '13':prefix+'_PWR_EN', '14':prefix+'_DET_WAKE',
                 '15':prefix+'_CLKREQ_N', '16':prefix+'_PERST_N'})
     check(ref, {'1':'PI5V_'+prefix,'2':'PI5V_'+prefix})
 for top,bottom,prefix in [('R2','R14','M'),('R4','R15','C')]:
-    check(top, {'1':'PI5V_'+prefix,'2':prefix+'_WAKE_N'})
-    check(bottom, {'1':prefix+'_WAKE_N','2':'GND'})
+    check(top, {'1':'PI5V_'+prefix,'2':prefix+'_DET_WAKE'})
+    check(bottom, {'1':prefix+'_DET_WAKE','2':'GND'})
     assert fps[top].GetValue() == '3.6k 1%'
     assert fps[bottom].GetValue() == '6.8k 1%'
 assert net('JU1','1').startswith('unconnected-')
-assert net('JC1','B12').startswith('unconnected-'), 'B0 uses explicit static host clock request'
+assert net('JC1','B12').startswith('unconnected-'), 'CEM uses explicit static host clock request'
 assert len([p for p in fps['JC1'].Pads() if p.GetNumber()]) == 164
 assert {p.GetNumber() for p in fps['JM1'].Pads() if p.GetNumber()} == {str(n) for n in range(1,53)} | {'MP'}
-assert len(fps) == 53
+assert len(fps) == 59
 assert len(tree.findall('.//design/sheet')) == 5
 assert all(fps[r].GetValue()=='0.01 1% 1W' for r in ['R7','R8','R9','R10','R11'])
 assert len(list(board.GetTracks())) > 0, 'B1 requires actual routed copper'
@@ -69,7 +69,6 @@ for prefix in ('M','C'):
         nodes = [n for n in tree.findall('.//nets/net') if n.get('name').rsplit('/',1)[-1] == prefix+'_'+signal][0].findall('node')
         assert len(nodes) == 2, 'No raw high-speed testpoint stub or passive fanout'
 # Compare complete pin membership, including all supply/ground and intended NC pins.
-# Manifest pin contracts were retained from B0, with only the reviewed divider deltas.
 contracts=json.loads((cad/'connectivity.json').read_text())['parts']
 groups={};actual={}
 for part in contracts:
@@ -82,8 +81,26 @@ for part in contracts:
 for key,name in expected.items():
     if not name.startswith('unconnected-'):actual.setdefault(name,set()).add(key)
 assert {frozenset(v) for v in groups.values()} == {frozenset(v) for v in actual.values()}, 'Physical pin partition changed'
-for prefix,href,top in [('M','JH1','R2'),('C','JH2','R4')]:
-    assert groups['PI5V_'+prefix] == {(href,'1'),(href,'2'),(top,'1')}, 'Host 5V may only feed detector divider'
+wake_paths = []
+for prefix, host, socket, pin, top, bottom, probe, buffer, pull, cap, rail in (
+    ('M', 'JH1', 'JM1', '1', 'R2', 'R14', 'TP3', 'U1', 'R16', 'C6', 'M_3V3'),
+    ('C', 'JH2', 'JC1', 'B11', 'R4', 'R15', 'TP6', 'U2', 'R17', 'C7', 'C_AUX'),
+):
+    host_wake = prefix + '_DET_WAKE'
+    dut_wake = prefix + '_DUT_WAKE_N'
+    assert groups['PI5V_' + prefix] == {(host, '1'), (host, '2'), (top, '1')}
+    assert groups[host_wake] == {(host, '14'), (top, '2'), (bottom, '1'), (probe, '1'), (buffer, '4')}
+    assert groups[dut_wake] == {(socket, pin), (buffer, '2'), (pull, '2')}
+    assert net(buffer, '1').startswith('unconnected-')
+    check(buffer, {'3': 'GND', '5': rail})
+    check(pull, {'1': rail})
+    check(cap, {'1': rail, '2': 'GND'})
+    assert fps[pull].GetValue() == '10k 1%'
+    assert fps[cap].GetValue() == '100nF 50V X7R'
+    assert tree.findtext(f'.//components/comp[@ref="{buffer}"]/fields/field[@name="MPN"]') == '74LVC1G07GV,125'
+    wake_paths.append({'host': host, 'socket': socket, 'socket_pin': pin,
+                       'host_net': host_wake, 'dut_net': dut_wake, 'bias_rail': rail,
+                       'buffer': buffer, 'pullup': pull, 'bypass': cap, 'host_probe': probe})
 mm=pcb.ToMM
 def xy(p):return (mm(p.x),mm(p.y))
 def short(t):return t.GetNetname().rsplit('/',1)[-1]
@@ -197,11 +214,24 @@ from shapely.geometry import box
 for shunt,lo,hi in [('R7','TP8','TP9'),('R8','TP10','TP11'),('R9','TP12','TP13'),('R10','TP14','TP15'),('R11','TP16','TP17')]:
     for pin,tp in [('1',lo),('2',hi)]:
         p=next(p for p in fps[shunt].Pads() if p.GetNumber()==pin);n=short(p)
-        sense=[t for t in tracks if not isinstance(t,pcb.PCB_VIA) and short(t)==n and abs(mm(t.GetWidth())-.2)<.0001]
-        assert len(sense)==2,(shunt,pin,'Kelvin branch unexpectedly changed')
-        nodes=collections.Counter(tuple(round(v,5) for v in xy(q)) for t in sense for q in [t.GetStart(),t.GetEnd()])
-        ends={q for q,count in nodes.items() if count==1};tpq=xy(next(iter(fps[tp].Pads())).GetPosition())
-        assert ends=={tuple(round(v,5) for v in xy(p.GetPosition())),tuple(round(v,5) for v in tpq)},(shunt,pin,tp,ends,xy(p.GetPosition()),tpq)
+        # Start at the probe to distinguish its trace from other 0.20 mm rail branches.
+        def at(point):
+            return tuple(round(value,5) for value in xy(point))
+        narrow = {}
+        for track in tracks:
+            if isinstance(track,pcb.PCB_VIA) or short(track)!=n or abs(mm(track.GetWidth())-.2)>=.0001:
+                continue
+            a,z=at(track.GetStart()),at(track.GetEnd())
+            narrow.setdefault(a,[]).append((z,track))
+            narrow.setdefault(z,[]).append((a,track))
+        key=at(next(iter(fps[tp].Pads())).GetPosition())
+        target=at(p.GetPosition())
+        sense=[]
+        while key!=target:
+            next_steps=[(point,track) for point,track in narrow.get(key,[]) if track not in sense]
+            assert len(next_steps)==1,(shunt,pin,tp,key,'Kelvin sense is open or branched')
+            key,track=next_steps[0]
+            sense.append(track)
         sense_shape=union_all([LineString([xy(t.GetStart()),xy(t.GetEnd())]).buffer(.1) for t in sense]);bb=p.GetBoundingBox();pad_shape=box(mm(bb.GetX()),mm(bb.GetY()),mm(bb.GetRight()),mm(bb.GetBottom()))
         other=[t for t in tracks if not isinstance(t,pcb.PCB_VIA) and short(t)==n and t not in sense]
         load=union_all([LineString([xy(t.GetStart()),xy(t.GetEnd())]).buffer(mm(t.GetWidth())/2) for t in other]);overlap=sense_shape.intersection(load).difference(pad_shape)
@@ -267,7 +297,7 @@ if not drc_path.exists() or drc_path.stat().st_mtime<pcb_path.stat().st_mtime:
     subprocess.run(['C:/Program Files/KiCad/9.0/bin/kicad-cli.exe','pcb','drc','--format','json','--severity-all','--all-track-errors','--schematic-parity','-o',str(drc_path),str(pcb_path)],check=True)
 drc=json.loads(drc_path.read_text(encoding='utf-8'))
 assert not drc['violations'] and not drc['unconnected_items'] and not drc['schematic_parity'],'KiCad DRC or parity failed'
-report={'status':'B1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED','parts':len(fps),'sheets':5,'pads_compared':checked,'tracks':len(tracks)-len(vias),'vias':len(vias),'host_links':2,'simultaneous_duts':1,'electrical_lanes_per_port':1,'source_sha256':hashlib.sha256((cad/'pcie_interface_bench.kicad_pcb').read_bytes()).hexdigest(),'pairs':pair_reports,'ground_planes':{board.GetLayerName(k):{'connected_regions':1,'filled_area_mm2':v.area} for k,v in planes.items()},'power':power,'kelvin':kelvin_report,'return_plane':returns,'drc':{'violations':0,'unconnected':0,'schematic_parity':0},'remaining_qualification':['Supplier final impedance/stackup/coupon confirmation','Connector launch/barrel and FFC channel SI','Physical load/thermal/inrush testing']}
+report={'status':'B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED','parts':len(fps),'sheets':5,'pads_compared':checked,'tracks':len(tracks)-len(vias),'vias':len(vias),'host_links':2,'simultaneous_duts':1,'electrical_lanes_per_port':1,'source_sha256':hashlib.sha256((cad/'pcie_interface_bench.kicad_pcb').read_bytes()).hexdigest(),'pairs':pair_reports,'wake_paths':wake_paths,'ground_planes':{board.GetLayerName(k):{'connected_regions':1,'filled_area_mm2':v.area} for k,v in planes.items()},'power':power,'kelvin':kelvin_report,'return_plane':returns,'drc':{'violations':0,'unconnected':0,'schematic_parity':0},'remaining_qualification':['Supplier final impedance/stackup/coupon confirmation','Connector launch/barrel and FFC channel SI','Physical load/thermal/inrush testing']}
 (root/'build/bench/check.json').write_text(json.dumps(report,indent=2)+'\n')
 (cad/'routing-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k not in ['pairs','power','return_plane']},indent=2))

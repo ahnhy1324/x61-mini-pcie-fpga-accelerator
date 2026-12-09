@@ -104,7 +104,19 @@ def audit(path,report_path):
         contracts.append({'host':ref,'net':net,'pin_membership':actual,'only_detector_divider':True,
                           'detector_current_nominal_5V_A':5/10400,'detector_total_power_nominal_W':25/10400})
     assert short(m.pad('JU1','1')).startswith('unconnected')
-    assert all(f.GetReference()[0]!='U' for f in b.GetFootprints()),'Revisit passive-carrier conclusions after adding an IC'
+    # The logic is powered from the socket auxiliary rails and adds no switching regulator.
+    active = {ref for ref in fps if ref.startswith('U')}
+    assert active == {wake['buffer'] for wake in report['wake_paths']}
+    logic = []
+    for wake in report['wake_paths']:
+        u = wake['buffer']
+        assert fps[u].GetValue() == '74LVC1G07', u
+        assert short(m.pad(u, '5')) == wake['bias_rail'], u
+        assert short(m.pad(u, '2')) == wake['dut_net'], u
+        assert short(m.pad(u, '4')) == wake['host_net'], u
+        logic.append({'ref': u, 'bias_rail': wake['bias_rail'],
+                      'wake_sink_current_upper_A': 3.465 / 9900,
+                      'series_detector_source_current_upper_A': 5.25 / 3564})
     assert all(f.GetReference() in ('D1','D2') for f in b.GetFootprints() if f.GetReference().startswith('D'))
     power=[]
     specs=[('M_3V3','R7','JP1','2',3.35),('M_1V5','R8','JP1','3',1.5),('C_3V3','R9','JP2','2',3.35),('C_12V','R10','JP2','3',12),('C_AUX','R11','JP2','4',3.35)]
@@ -137,7 +149,7 @@ def audit(path,report_path):
           'planes':[{'layer':b.GetLayerName(l),'area_mm2':rounded(m.planes[l].area),'connected_regions':1 if m.planes[l].geom_type=='Polygon' else len(m.planes[l].geoms),'geometry':mapping(m.planes[l])} for l in refmap.values()],
           'outline_geometry':mapping(polyset(outline)),'high_speed_reference':paths,'signal_transitions':transitions,
           'connector_grounds':connector_grounds,'host_5V_contract':contracts,'power':power,'kelvin':kelvin,
-          'passive_carrier':{'switching_regulators':0,'active_thermal_shutdown':False,'dedicated_TVS_present':False,'PWR_EN_is_monitor_only':True,'JU1_VBUS_NC':True},
+          'carrier_circuits':{'wake_buffers':logic,'switching_regulators':0,'active_thermal_shutdown':False,'dedicated_TVS_present':False,'PWR_EN_is_monitor_only':True,'JU1_VBUS_NC':True},
           'power_loss_allocation_W':{prefix:sum(r['pcb_loss_upper_allocation_W'] for r in power if r['rail'].startswith(prefix)) for prefix in ('M','C')},
           'measurement_error_example':{'shunt_thermal_EMF_upper_uV_per_K':3,'assumed_terminal_temperature_difference_K':5,'equivalent_current_offset_upper_A':3e-6*5/.01,'not_measured':True},
           'mechanics_reference':{'file':str(mech_path.relative_to(ROOT)),'file_sha256':sha(mech_path),'bench_pcb_hash_matches':mech['input_pcbs']['carrier']['pcb_sha256']==digest,

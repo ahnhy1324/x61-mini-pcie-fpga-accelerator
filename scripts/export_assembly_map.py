@@ -19,7 +19,7 @@ BOARDS = {
     'bench': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb',
     'card': ROOT / 'hardware/x61_accel/x61_accel-manual-review.kicad_pcb',
 }
-BOARD_TITLES = {'card-a3': 'A3 가속카드', 'bench': 'B1 벤치', 'card': '이전 A3 기준판'}
+BOARD_TITLES = {'card-a3': 'A3 가속카드', 'bench': 'B1.1 벤치', 'card': '이전 A3 기준판'}
 mm=p.ToMM
 esc=lambda x:html.escape(str(x),quote=True)
 
@@ -82,7 +82,7 @@ def export(key,path,output_root=None):
     board=p.LoadBoard(str(path));poly=p.SHAPE_POLY_SET();assert board.GetBoardPolygonOutlines(poly)
     bbox=poly.BBox();x0,y0,x1,y1=map(mm,(bbox.GetLeft(),bbox.GetTop(),bbox.GetRight(),bbox.GetBottom()))
     parts=[];legends=probe_legends(key,board)
-    fields = schematic_metadata(path.with_suffix('.kicad_sch')) if path == BOARDS['card-a3'] else {}
+    fields = schematic_metadata(path.with_suffix('.kicad_sch')) if path in (BOARDS['card-a3'], BOARDS['bench']) else {}
     for f in board.GetFootprints():
         parts.append({'ref':f.GetReference(),'value':f.GetValue(),'footprint':str(f.GetFPID().GetLibNickname())+':'+str(f.GetFPID().GetLibItemName()),'side':'bottom' if f.IsFlipped() else 'top','x':mm(f.GetPosition().x),'y':mm(f.GetPosition().y),'angle':f.GetOrientationDegrees(),'dnp':f.IsDNP(),**assembly_metadata(f, fields.get(f.GetReference(), {})),'pads':[{'pin':a.GetNumber(),'net':a.GetNetname()} for a in f.Pads() if a.GetNumber()]})
         parts[-1].update(legends.get(f.GetReference(),{}))

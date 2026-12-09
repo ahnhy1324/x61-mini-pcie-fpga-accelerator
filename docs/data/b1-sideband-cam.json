@@ -1,0 +1,60 @@
+{
+  "revision": "B1.1",
+  "native_high_speed_track_and_via_primitives_compared": 192,
+  "native_high_speed_geometry_matches_prior_b1": true,
+  "runs": {
+    "F_Cu": {
+      "matched_land_centers": 23,
+      "refs": [
+        "C6",
+        "C7",
+        "R15",
+        "R16",
+        "R17",
+        "R4",
+        "TP6",
+        "U1",
+        "U2"
+      ]
+    },
+    "F_Mask": {
+      "matched_land_centers": 23,
+      "refs": [
+        "C6",
+        "C7",
+        "R15",
+        "R16",
+        "R17",
+        "R4",
+        "TP6",
+        "U1",
+        "U2"
+      ]
+    },
+    "F_Paste": {
+      "matched_land_centers": 22,
+      "refs": [
+        "C6",
+        "C7",
+        "R15",
+        "R16",
+        "R17",
+        "R4",
+        "U1",
+        "U2"
+      ]
+    }
+  },
+  "cam_drills": [
+    {
+      "plating_from_kicad_filename": "NPTH",
+      "hits_or_slots": 10
+    },
+    {
+      "plating_from_kicad_filename": "PTH",
+      "hits_or_slots": 292
+    }
+  ],
+  "geometry_report": "review/data/fabrication.json",
+  "native_netlist_and_return_report": "hardware/pcie_interface_bench/routing-report.json"
+}

@@ -1,14 +1,14 @@
 {
-  "status": "B1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
-  "parts": 53,
+  "status": "B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
+  "parts": 59,
   "sheets": 5,
-  "pads_compared": 327,
-  "tracks": 2019,
-  "vias": 107,
+  "pads_compared": 345,
+  "tracks": 1996,
+  "vias": 117,
   "host_links": 2,
   "simultaneous_duts": 1,
   "electrical_lanes_per_port": 1,
-  "source_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
+  "source_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
   "pairs": [
     {
       "name": "M_HOST_TX",
@@ -165,14 +165,40 @@
       "skew_mm": 5.425695519534202e-07
     }
   ],
+  "wake_paths": [
+    {
+      "host": "JH1",
+      "socket": "JM1",
+      "socket_pin": "1",
+      "host_net": "M_DET_WAKE",
+      "dut_net": "M_DUT_WAKE_N",
+      "bias_rail": "M_3V3",
+      "buffer": "U1",
+      "pullup": "R16",
+      "bypass": "C6",
+      "host_probe": "TP3"
+    },
+    {
+      "host": "JH2",
+      "socket": "JC1",
+      "socket_pin": "B11",
+      "host_net": "C_DET_WAKE",
+      "dut_net": "C_DUT_WAKE_N",
+      "bias_rail": "C_AUX",
+      "buffer": "U2",
+      "pullup": "R17",
+      "bypass": "C7",
+      "host_probe": "TP6"
+    }
+  ],
   "ground_planes": {
     "In1.Cu": {
       "connected_regions": 1,
-      "filled_area_mm2": 15260.255490030726
+      "filled_area_mm2": 15255.043006686592
     },
     "In2.Cu": {
       "connected_regions": 1,
-      "filled_area_mm2": 15260.255490030726
+      "filled_area_mm2": 15255.043006686592
     }
   },
   "power": [
@@ -183,7 +209,7 @@
       "socket_paths": [
         {
           "pin": "2",
-          "copper_resistance_20C_ohm": 0.04347017546740024
+          "copper_resistance_20C_ohm": 0.045686746895971665
         },
         {
           "pin": "24",
@@ -202,11 +228,11 @@
           "copper_resistance_20C_ohm": 0.018976834477166367
         }
       ],
-      "worst_copper_20C_ohm": 0.04628123369570122,
-      "worst_forward_drop_60C_V": 0.06368694363266544,
-      "worst_forward_drop_60C_30um_V": 0.07261305090477636,
+      "worst_copper_20C_ohm": 0.04849780512427264,
+      "worst_forward_drop_60C_V": 0.0662519600898083,
+      "worst_forward_drop_60C_30um_V": 0.07560557010477635,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.0884783651861127
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.09164477738581822
     },
     {
       "rail": "M_1V5",
@@ -230,7 +256,7 @@
       "worst_forward_drop_60C_V": 0.022928405738173962,
       "worst_forward_drop_60C_30um_V": 0.02611666294453629,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.03986803246480737
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.039884424453986586
     },
     {
       "rail": "C_3V3",
@@ -254,7 +280,7 @@
       "worst_forward_drop_60C_V": 0.07009768777406356,
       "worst_forward_drop_60C_30um_V": 0.08009225240307416,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.09339021354436998
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.09339028071820063
     },
     {
       "rail": "C_12V",
@@ -286,7 +312,7 @@
       "worst_forward_drop_60C_V": 0.016900152832520443,
       "worst_forward_drop_60C_30um_V": 0.018872653304607186,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.029215117124931043
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.0292151842987617
     },
     {
       "rail": "C_AUX",
@@ -302,7 +328,7 @@
       "worst_forward_drop_60C_V": 0.002662640588387823,
       "worst_forward_drop_60C_30um_V": 0.0029797852697857935,
       "basis": "All rail current assigned to worst socket pin; Cu35um/20um barrel plating assumed; shunt10mR+1%+75ppm/K@60C; forward PCB only; excludes ground, cable, contacts.",
-      "pcb_drop_60C_min_copper_5pct_width_V": 0.012712381167224316
+      "pcb_drop_60C_min_copper_5pct_width_V": 0.01271244834105497
     }
   ],
   "kelvin": [
@@ -385,8 +411,8 @@
       "plane_mesh": [
         {
           "grid_mm": 0.25,
-          "nodes": 244139,
-          "plane_resistance_60C_ohm": 0.0023088540545282096,
+          "nodes": 244044,
+          "plane_resistance_60C_ohm": 0.0023168016856454066,
           "source_mesh_mm": [
             115.0,
             75.0
@@ -398,8 +424,8 @@
         },
         {
           "grid_mm": 0.2,
-          "nodes": 383567,
-          "plane_resistance_60C_ohm": 0.0020036598440765305,
+          "nodes": 383436,
+          "plane_resistance_60C_ohm": 0.002012340546236858,
           "source_mesh_mm": [
             114.98012048192851,
             74.98012048192788
@@ -410,9 +436,9 @@
           ]
         }
       ],
-      "plane_R_upper_ohm": 0.0034632810817923146,
+      "plane_R_upper_ohm": 0.0034752025284681097,
       "maximum_ground_escape_mm": 1.5,
-      "bound_total_ground_drop_V": 0.012576748444242853,
+      "bound_total_ground_drop_V": 0.012593140433422072,
       "basis": "Conservative full aggregate current to farthest ground; 1.5x max mesh R; 13um per inner plane/30um outer at60C; max0.25mm ground escape plus full1.6mm barrel,20um plating. Engineering DC estimate; excludes connector/cable contacts."
     },
     {
@@ -422,8 +448,8 @@
       "plane_mesh": [
         {
           "grid_mm": 0.25,
-          "nodes": 244139,
-          "plane_resistance_60C_ohm": 0.0029412137445112853,
+          "nodes": 244044,
+          "plane_resistance_60C_ohm": 0.002941242177878758,
           "source_mesh_mm": [
             160.0,
             75.0
@@ -435,8 +461,8 @@
         },
         {
           "grid_mm": 0.2,
-          "nodes": 383567,
-          "plane_resistance_60C_ohm": 0.002515071808533686,
+          "nodes": 383436,
+          "plane_resistance_60C_ohm": 0.00251514364821499,
           "source_mesh_mm": [
             159.9801204819291,
             74.98012048192788
@@ -447,9 +473,9 @@
           ]
         }
       ],
-      "plane_R_upper_ohm": 0.004411820616766928,
+      "plane_R_upper_ohm": 0.004411863266818137,
       "maximum_ground_escape_mm": 0,
-      "bound_total_ground_drop_V": 0.009615753120081375,
+      "bound_total_ground_drop_V": 0.009615820293912029,
       "basis": "Conservative full aggregate current to farthest ground; 1.5x max mesh R; 13um per inner plane/30um outer at60C; max0.25mm ground escape plus full1.6mm barrel,20um plating. Engineering DC estimate; excludes connector/cable contacts."
     }
   ],

@@ -1,6 +1,6 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-이 절차는 [현재 A3 8층 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 캐리어](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 적용한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거의 기준 장비에는 동작이 확인된 별도 Endpoint를 사용하고, A3 자체의 열거 단계에서는 이미 검증된 구성 이미지를 사용한다. 아래 항목의 실측값은 아직 없다.
+이 절차는 [현재 A3 8층 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1.1 캐리어](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 적용한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거의 기준 장비에는 동작이 확인된 별도 Endpoint를 사용하고, A3 자체의 열거 단계에서는 이미 검증된 구성 이미지를 사용한다. 아래 항목의 실측값은 아직 없다.
 
 ## 1. 전원 연결과 기준 DUT 확인
 
@@ -13,6 +13,8 @@
 | Mini | TP1 PWR_EN, TP2 PERST#, TP3 DET_WAKE | 3.3 V `TP8−TP9` (R7), 1.5 V `TP10−TP11` (R8) |
 | CEM | TP4 PWR_EN, TP5 PERST#, TP6 DET_WAKE, TP7 PRSNT# | 3.3 V `TP12−TP13` (R9), 12 V `TP14−TP15` (R10), 3.3 Vaux `TP16−TP17` (R11) |
 | 기준 접지 | TP18 GND | 션트 양단은 차동 측정한다. |
+
+DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 TP6을 각각 관측한다. 정상 전원 상태에서 카드에 규격에 맞는 open-drain LOW를 인가해 TP3 또는 TP6에서 LOW 전달과 해제를 확인한다. CEM WAKE# 시험에는 JP2.4의 3.3 Vaux가 필요하다. 다시 모든 전원을 끈 뒤 다른 소켓으로 옮긴다. [WAKE# 동작 범위와 회로](interface-bench.md#wake-격리와-측정)
 
 션트 10 mΩ의 감도는 10 mV/A다. 저전류에서는 오프셋을 기록하고, 빠른 돌입은 대역폭을 기록한 전류 프로브나 차동 계측으로 확인한다. 일반 접지 클립을 션트의 어느 전원 단자에 연결하면 공급원을 단락시킬 수 있다. `PWR_EN`은 모니터 지점이며 현재 B1은 이 신호로 DUT 전원을 자동 제어하지 않는다.
 

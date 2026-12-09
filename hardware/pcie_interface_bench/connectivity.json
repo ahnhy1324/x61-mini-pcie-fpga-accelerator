@@ -1,5 +1,5 @@
 {
-  "status": "B1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
+  "status": "B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
   "parts": [
     {
       "ref": "JH1",
@@ -19,7 +19,7 @@
         "11": "M_HOST_TX_N",
         "12": "GND",
         "13": "M_PWR_EN",
-        "14": "M_WAKE_N",
+        "14": "M_DET_WAKE",
         "15": "M_CLKREQ_N",
         "16": "M_PERST_N",
         "MP": "GND"
@@ -54,7 +54,7 @@
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "PI5V_M",
-        "2": "M_WAKE_N"
+        "2": "M_DET_WAKE"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/47fb3aa4-736c-520c-a906-1fed57485769",
       "place": [
@@ -96,10 +96,10 @@
     },
     {
       "ref": "TP3",
-      "value": "M_WAKE_N",
+      "value": "M_DET_WAKE",
       "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
       "pins": {
-        "1": "M_WAKE_N"
+        "1": "M_DET_WAKE"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/6f73e802-7b58-5e13-b1cf-13147a00d1ca",
       "place": [
@@ -127,7 +127,7 @@
         "11": "C_HOST_TX_N",
         "12": "GND",
         "13": "C_PWR_EN",
-        "14": "C_WAKE_N",
+        "14": "C_DET_WAKE",
         "15": "C_CLKREQ_N",
         "16": "C_PERST_N",
         "MP": "GND"
@@ -162,7 +162,7 @@
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "PI5V_C",
-        "2": "C_WAKE_N"
+        "2": "C_DET_WAKE"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/3d4e38e5-d2ef-5121-ab89-fed4b4ade1a4",
       "place": [
@@ -220,10 +220,10 @@
     },
     {
       "ref": "TP6",
-      "value": "C_WAKE_N",
+      "value": "C_DET_WAKE",
       "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
       "pins": {
-        "1": "C_WAKE_N"
+        "1": "C_DET_WAKE"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/184376a0-b918-5edb-b557-fec8efbdee19",
       "place": [
@@ -248,7 +248,7 @@
         "11": "M_CLK_N",
         "32": null,
         "30": null,
-        "1": "M_WAKE_N",
+        "1": "M_DUT_WAKE_N",
         "7": "M_CLKREQ_N",
         "20": null,
         "22": "M_PERST_N",
@@ -448,7 +448,7 @@
         "A32": null,
         "A19": null,
         "B12": null,
-        "B11": "C_WAKE_N",
+        "B11": "C_DUT_WAKE_N",
         "A11": "C_PERST_N",
         "B9": null,
         "A5": null,
@@ -1084,7 +1084,7 @@
       "value": "6.8k 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
-        "1": "M_WAKE_N",
+        "1": "M_DET_WAKE",
         "2": "GND"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/4d01333b-4113-5e18-8775-1663475916cd",
@@ -1100,7 +1100,7 @@
       "value": "6.8k 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
-        "1": "C_WAKE_N",
+        "1": "C_DET_WAKE",
         "2": "GND"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/60595137-70ef-5d17-8e19-b9594dee39c7",
@@ -1110,6 +1110,90 @@
         0
       ],
       "sheet": "pcie_socket"
+    },
+    {
+      "ref": "U1",
+      "value": "74LVC1G07",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "M_DUT_WAKE_N",
+        "3": "GND",
+        "4": "M_DET_WAKE",
+        "5": "M_3V3"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/d48f8735-8402-5e7c-b0dd-534a0e71248a",
+      "sheet": "mini_socket",
+      "mpn": "74LVC1G07GV,125",
+      "datasheet": "https://assets.nexperia.com/documents/data-sheet/74LVC1G07.pdf"
+    },
+    {
+      "ref": "R16",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_3V3",
+        "2": "M_DUT_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/297ee89d-2409-5545-b877-543b5227744b",
+      "sheet": "mini_socket",
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL"
+    },
+    {
+      "ref": "C6",
+      "value": "100nF 50V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/65ad0a20-7f55-5816-a0fc-4c5b85ca6303",
+      "sheet": "mini_socket",
+      "mpn": "885012206095",
+      "datasheet": "https://www.exc.de/files/pdf/885012206095.pdf"
+    },
+    {
+      "ref": "U2",
+      "value": "74LVC1G07",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "C_DUT_WAKE_N",
+        "3": "GND",
+        "4": "C_DET_WAKE",
+        "5": "C_AUX"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/18ecf13c-c4cc-5b91-a472-dfb01c9654e0",
+      "sheet": "pcie_socket",
+      "mpn": "74LVC1G07GV,125",
+      "datasheet": "https://assets.nexperia.com/documents/data-sheet/74LVC1G07.pdf"
+    },
+    {
+      "ref": "R17",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_AUX",
+        "2": "C_DUT_WAKE_N"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/05bec2c7-3336-510d-9339-cf1ea6858d48",
+      "sheet": "pcie_socket",
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL"
+    },
+    {
+      "ref": "C7",
+      "value": "100nF 50V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "C_AUX",
+        "2": "GND"
+      },
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/f4ceade8-8f62-59a7-831f-dbcf6902aadd",
+      "sheet": "pcie_socket",
+      "mpn": "885012206095",
+      "datasheet": "https://www.exc.de/files/pdf/885012206095.pdf"
     }
   ]
 }

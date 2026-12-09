@@ -15884,9 +15884,9 @@
     },
     {
       "id": "bench",
-      "title": "PCIe interface bench B1",
+      "title": "PCIe interface bench B1.1",
       "board": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "board_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
+      "board_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -15895,7 +15895,7 @@
       ],
       "board_thickness_mm": 1.6,
       "counts": {
-        "stock": 27,
+        "stock": 33,
         "not_applicable": 24,
         "vendor": 2
       },
@@ -16193,6 +16193,118 @@
                   [
                     0.0,
                     1.25
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "C6",
+          "value": "100nF 50V X7R",
+          "footprint": "C_0603_1608Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 0.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.8,
+                    0.8
+                  ],
+                  [
+                    -0.4,
+                    0.4
+                  ],
+                  [
+                    0.0,
+                    0.8
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "C7",
+          "value": "100nF 50V X7R",
+          "footprint": "C_0603_1608Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 90.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0603_1608Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "4857b3dc717675bf1fb22edda622ac3b3ae03cf44d81eefaf3fa3ba3a86d84c1",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.8,
+                    0.8
+                  ],
+                  [
+                    -0.4,
+                    0.4
+                  ],
+                  [
+                    0.0,
+                    0.8
                   ]
                 ]
               }
@@ -17637,6 +17749,118 @@
           "geometry_proof": null
         },
         {
+          "ref": "R16",
+          "value": "10k 1%",
+          "footprint": "R_0603_1608Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 0.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.8,
+                    0.8
+                  ],
+                  [
+                    -0.4,
+                    0.4
+                  ],
+                  [
+                    -0.0,
+                    0.45
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "R17",
+          "value": "10k 1%",
+          "footprint": "R_0603_1608Metric",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": -90.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0603_1608Metric.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "1875571c326d0d9e96f36b4efeb8094068ef7619f0a449c781caf0b49c2e5861",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -0.8,
+                    0.8
+                  ],
+                  [
+                    -0.4,
+                    0.4
+                  ],
+                  [
+                    -0.0,
+                    0.45
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
           "ref": "TP1",
           "value": "M_PWR_EN",
           "footprint": "TestPoint_Pad_D1.5mm",
@@ -17668,7 +17892,7 @@
         },
         {
           "ref": "TP3",
-          "value": "M_WAKE_N",
+          "value": "M_DET_WAKE",
           "footprint": "TestPoint_Pad_D1.5mm",
           "status": "not_applicable",
           "dnp": false,
@@ -17713,7 +17937,7 @@
         },
         {
           "ref": "TP6",
-          "value": "C_WAKE_N",
+          "value": "C_DET_WAKE",
           "footprint": "TestPoint_Pad_D1.5mm",
           "status": "not_applicable",
           "dnp": false,
@@ -17903,6 +18127,118 @@
           "board_rotation_deg": 0.0,
           "models": [],
           "note": "Bare board feature: native PCB/pad/hole geometry; no installed component body.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "U1",
+          "value": "74LVC1G07",
+          "footprint": "SOT-23-5",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 0.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -1.4,
+                    1.4
+                  ],
+                  [
+                    -1.45,
+                    1.45
+                  ],
+                  [
+                    0.0,
+                    1.55
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
+          "source": null,
+          "geometry_proof": null
+        },
+        {
+          "ref": "U2",
+          "value": "74LVC1G07",
+          "footprint": "SOT-23-5",
+          "status": "stock",
+          "dnp": false,
+          "rendered": true,
+          "stock_model_binding_matches_library": true,
+          "board_side": "top",
+          "board_rotation_deg": 0.0,
+          "models": [
+            {
+              "path": "${KICAD9_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step",
+              "exists": true,
+              "show": true,
+              "opacity": 1.0,
+              "offset_mm": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "rotation_deg": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "scale": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "sha256": "720a6eab0024069bbee68e7cb4c3ff1149468a34611225cdc852662c5d0ec2b7",
+              "source_vertex_extent": {
+                "method": "topological vertices in source coordinates; excludes curve extrema and placement transforms; not a certified bounding box",
+                "declares_mm": true,
+                "xyz_ranges": [
+                  [
+                    -1.4,
+                    1.4
+                  ],
+                  [
+                    -1.45,
+                    1.45
+                  ],
+                  [
+                    0.0,
+                    1.55
+                  ]
+                ]
+              }
+            }
+          ],
+          "note": "Model supplied with this KiCad footprint/package; not verified exact manufacturer part CAD.",
           "source": null,
           "geometry_proof": null
         }

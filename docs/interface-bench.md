@@ -35,11 +35,24 @@ flowchart LR
 
 ## 현재 CAD
 
-캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 부품 53개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다. B0.1에서는 DET_WAKE 검출 분압기를 수정하고 미사용 커넥터 핀을 별도 시트로 분리했다. 주요 연결은 연속된 wire로 다시 그렸다. [회로도 재검토](schematic-review.md)를 참조한다.
+캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 부품 59개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓 풋프린트, 독립 FFC 2개, 외부 전원 입력, 측정 저항 5개, TP 18개, 3.3V 표시 LED 2개, Full-Mini 및 베이스 고정홀을 포함한다. B0.1에서는 DET_WAKE 검출 분압기를 수정하고 미사용 커넥터 핀을 별도 시트로 분리했다. 주요 연결은 연속된 wire로 다시 그렸다. [회로도 재검토](schematic-review.md)를 참조한다.
 
 PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을 추가했다. 상세 배선 규칙, 전압 강하와 최종 검사 수치는 [배선 검토](bench-routing.md)를 기준으로 한다. Pi 5를 위한 CPU 회로도/보드, 독립 전원 변환기, 자동 전원 차단기나 protocol analyzer를 이 PCB에 구현한 것으로 해석하지 않는다.
 
-일반 PCIe 소켓은 164접점 중 lane 0만 쓴다. 나머지 데이터 레인은 NC지만 GND 접점은 모두 GND에 연결했다. PRSNT1 A1은 접지하고 B17/B31/B48/B81은 10kΩ pull-up의 공통 검출 노드로 만든다. 카드가 접점을 연결해야 presence가 low가 된다. B0에서는 일반 소켓 B12를 NC로 남기고, Pi 측 CLKREQ#은 R5=0Ω로 지속 요청한다. Mini CLKREQ#은 실제 카드 핀 7로 연결한다. 동적 PCIe 전원 관리 적합성을 주장하지 않는다.
+일반 PCIe 소켓은 164접점 중 lane 0만 쓴다. 나머지 데이터 레인은 NC지만 GND 접점은 모두 GND에 연결했다. PRSNT1 A1은 접지하고 B17/B31/B48/B81은 10kΩ pull-up의 공통 검출 노드로 만든다. 카드가 접점을 연결해야 presence가 low가 된다. B1.1에서는 일반 소켓 B12를 NC로 남기고, Pi 측 CLKREQ#은 R5=0Ω로 지속 요청한다. Mini CLKREQ#은 실제 카드 핀 7로 연결한다. 동적 PCIe 전원 관리 적합성을 주장하지 않는다.
+
+## WAKE# 격리와 측정
+
+기존 B1은 Pi가 요구하는 약 2.35 kΩ 분압을 소켓 측 WAKE#에도 직접 연결했다. B1.1은 Mini Card §3.2.4.4의 5 kΩ 이상 요구를 맞추기 위해 슬롯 측에 별도 10 kΩ ±1% 풀업을 둔다. CEM에서도 3.3 Vaux로 별도 바이어스한다. 버퍼는 Schmitt 입력과 전원 차단 시 출력 격리를 갖는 74LVC1G07GV,125다. [Mini Card §3.2.4.4](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=46) · [CEM WAKE# §2.2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=29) · [Nexperia 데이터시트 §8](https://assets.nexperia.com/documents/data-sheet/74LVC1G07.pdf#page=5)
+
+| 경로 | 카드 측 및 전원 | Pi 감지선과 프로브 |
+| --- | --- | --- |
+| Mini | JM1.1 → U1.2, R16을 통해 슬롯 3.3 Vaux에 풀업, C6 100 nF | U1.4 → JH1.14 및 TP3 |
+| CEM | JC1.B11 → U2.2, R17을 통해 C_AUX에 풀업, C7 100 nF | U2.4 → JH2.14 및 TP6 |
+
+호스트 5 V를 4.75–5.25 V로 놓고 분압 저항의 오차를 포함하면, 버퍼가 풀려 있을 때 검출선은 무부하 3.084–3.456 V다. 카드 전원을 0 V로 유지했을 때 버퍼 출력의 데이터시트 누설 상한은 ±2 µA이고, 분압기 위쪽 저항이 LOW에서 요구하는 최대 싱크 전류는 약 1.47 mA다. 카드 쪽 풀업의 최대 전류는 슬롯 3.465 V에서 약 0.35 mA다. Pi의 실제 입력 임계값과 부하를 두 TP에서 계측한다. DUT가 WAKE#를 당기거나 슬롯 바이어스가 램프 중인 상태에서 Pi가 검출선을 읽는 경우도 별도로 기록한다. [Pi 커넥터 규격 §2.1.2](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) · [Nexperia 오프상태 전류](https://assets.nexperia.com/documents/data-sheet/74LVC1G07.pdf#page=5)
+
+두 링크와 두 소켓은 별도 경로이며, B1.1의 WAKE# 전달 방향은 DUT에서 Pi다. CEM 3.3 Vaux를 생략한 시험에서는 WAKE# 전달이 비활성이고 Pi 분압 검출은 동작한다. OBFF·절전 복귀 전체 동작 및 실물 전원 순서는 별도로 검증한다. PERST#는 Pi에서 두 소켓으로 각각 직결되며 PWR_EN은 계측용이다. 일반 CEM 기준 DUT에서 전원 안정→PERST# 해제 100 ms와 REFCLK 안정→해제 100 µs를 각각 측정한다. [CEM §2.6.2](https://forums.developer.nvidia.com/uploads/short-url/4ERQj5sznwwmtCOkHFKBSFeAuko.pdf#page=40) · [전원과 링크 시험](a3-b1-bring-up.md)
 
 ## FFC 계약과 기구
 
@@ -53,11 +66,11 @@ PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을
 | 7, 8 | HOST_RX +/− | DUT TX에서 수신 |
 | 10, 11 | HOST_TX +/− | DUT RX로 송신 |
 | 13 | PWR_EN | 100kΩ pulldown + 측정 TP |
-| 14 | DET_WAKE | 호스트 5V에서 3.6kΩ/6.8kΩ 분압, DUT open-drain WAKE# |
+| 14 | DET_WAKE | 호스트 5 V에서 3.6 kΩ/6.8 kΩ 분압. 버퍼가 DUT의 WAKE# LOW를 전달 |
 | 15 | CLKREQ# | Mini 직결 / CEM 경로는 지속 요청 |
 | 16 | PERST# | 소켓 reset + 측정 TP |
 
-DET_WAKE는 JH1 경로의 R2=3.6kΩ / R14=6.8kΩ, JH2 경로의 R4=3.6kΩ / R15=6.8kΩ로 만든다. 모두 1%이며 아래쪽 저항은 GND로 연결한다. 5.0V 기준 무부하 nominal 검출 전압은 `5×6.8/(3.6+6.8)≈3.27V`, 출력 저항은 약 2.35kΩ다. R2/R4 위쪽만 해당 FFC 1/2번의 호스트 5V를 사용하고, 외부 DUT 3.3V·3.3Vaux와 묶지 않는다. 따라서 호스트 검출을 외부 DUT 전원에 의존시키지 않으며, 이 분압기가 DUT에 동작 전원을 공급하지도 않는다. 규격이 허용하는 상시 3.3V / 2.2kΩ 대안과 달리 B0.1은 호스트 5V 분압 방식을 선택했다. 실제 DET_WAKE의 부하·입력 임계값·기동 파형은 실물 검증 항목이다. [공식 PCIe 커넥터 규격 §2.1.2, p6](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
+DET_WAKE는 JH1 경로의 R2=3.6kΩ / R14=6.8kΩ, JH2 경로의 R4=3.6kΩ / R15=6.8kΩ로 만든다. 모두 1%이며 아래쪽 저항은 GND로 연결한다. 5.0V 기준 무부하 nominal 검출 전압은 `5×6.8/(3.6+6.8)≈3.27V`, 출력 저항은 약 2.35kΩ다. R2/R4 위쪽만 해당 FFC 1/2번의 호스트 5V를 사용하고, 외부 DUT 3.3V·3.3Vaux와 묶지 않는다. 따라서 호스트 검출을 외부 DUT 전원에 의존시키지 않으며, 이 분압기가 DUT에 동작 전원을 공급하지도 않는다. 실제 DET_WAKE의 부하·입력 임계값·기동 파형은 실물 검증 항목이다. [공식 PCIe 커넥터 규격 §2.1.2, p6](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf).
 
 Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방향과 실제 pin 1→pin 1 연속성을 조립 전 대조한다. 반대 면 접촉형, 50mm 이하, GND plane을 가진 90Ω±10% FFC를 기준으로 한다. 카메라용 범용 FFC로 대체하지 않는다. PCB 배선 임피던스는 이 케이블 숫자를 그대로 복사하지 않고 카드 인터페이스와 제조 stackup에 맞춰 정한다.
 
@@ -97,6 +110,6 @@ CAD 연결·배선 검사와 함께 실제 전원 과도/고장, Gen1 x1 링크,
 
 ## 현재 검사 결과
 
-이전 B0.1의 배선 0개·미배선 124건은 B1 상태를 나타내지 않는다. B1에는 실제 copper 배선과 Kelvin 측정 경로가 있으며 [배선 검토](bench-routing.md)에 마지막 검사 결과와 검사한 CAD hash를 기록한다. 부품 53개·numbered pad 327개·회로도 5장 구조는 유지한다. `scripts/validate_interface_bench.ps1`로 ERC·DRC·parity·경로 구조를 재검사한다. CAD 검사 통과를 실물 호스트 동작 또는 PCIe 전기 적합성 시험 통과로 표시하지 않는다.
+이전 B0.1의 배선 0개·미배선 124건은 B1 상태를 나타내지 않는다. B1에는 실제 copper 배선과 Kelvin 측정 경로가 있으며 [배선 검토](bench-routing.md)에 마지막 검사 결과와 검사한 CAD hash를 기록한다. B1.1은 부품 59개, 번호가 있는 패드 345개, 회로도 5장이다. `scripts/validate_interface_bench.ps1`로 ERC·DRC·parity·경로 구조를 재검사한다. CAD 검사 통과를 실물 호스트 동작 또는 PCIe 전기 적합성 시험 통과로 표시하지 않는다.
 
 [실제 보드·Gerber·3D 통합 검토 화면](../review/index.html)에서 최신 결과를 확인한다.

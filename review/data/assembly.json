@@ -4,7 +4,7 @@
       "id": "card-a3",
       "title": "A3 가속카드",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "source_sha256": "4cf4e0d71b1aa60e8cf3002e54cb082a79fd0843a7169d0fb10dc49b1346ccc1",
+      "source_sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -10240,9 +10240,9 @@
     },
     {
       "id": "bench",
-      "title": "B1 벤치",
+      "title": "B1.1 벤치",
       "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "source_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
+      "source_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -10359,6 +10359,54 @@
           "mpn": "C2012X7R1H105K125AB",
           "height_max": "1.45",
           "height_max_field": "HeightMax_mm",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "C_AUX"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C6",
+          "value": "100nF 50V X7R",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "side": "top",
+          "x": 76.7,
+          "y": 140.6,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "885012206095",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "M_3V3"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C7",
+          "value": "100nF 50V X7R",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "side": "top",
+          "x": 199.7,
+          "y": 120.95,
+          "angle": 90.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "885012206095",
+          "height_max": "",
+          "height_max_field": "",
           "pads": [
             {
               "pin": "1",
@@ -10892,7 +10940,7 @@
             },
             {
               "pin": "B11",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_WAKE_N"
+              "net": "C_DUT_WAKE_N"
             },
             {
               "pin": "B12",
@@ -11248,7 +11296,7 @@
             },
             {
               "pin": "14",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_WAKE_N"
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_DET_WAKE"
             },
             {
               "pin": "15",
@@ -11336,7 +11384,7 @@
             },
             {
               "pin": "14",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_WAKE_N"
+              "net": "/PCIe lane 0 path - physical x16 socket/C_DET_WAKE"
             },
             {
               "pin": "15",
@@ -11372,7 +11420,7 @@
           "pads": [
             {
               "pin": "1",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_WAKE_N"
+              "net": "M_DUT_WAKE_N"
             },
             {
               "pin": "2",
@@ -11724,7 +11772,7 @@
             },
             {
               "pin": "2",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_WAKE_N"
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_DET_WAKE"
             }
           ]
         },
@@ -11757,8 +11805,8 @@
           "value": "3.6k 1%",
           "footprint": "Resistor_SMD:R_0603_1608Metric",
           "side": "top",
-          "x": 162.0,
-          "y": 100.0,
+          "x": 202.5,
+          "y": 119.5,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -11772,7 +11820,7 @@
             },
             {
               "pin": "2",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_WAKE_N"
+              "net": "/PCIe lane 0 path - physical x16 socket/C_DET_WAKE"
             }
           ]
         },
@@ -11834,7 +11882,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
-          "mpn": "",
+          "mpn": "WSLP1206R0100FEA",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -11858,7 +11906,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
-          "mpn": "",
+          "mpn": "WSLP1206R0100FEA",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -11882,7 +11930,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
-          "mpn": "",
+          "mpn": "WSLP1206R0100FEA",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -11906,7 +11954,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
-          "mpn": "",
+          "mpn": "WSLP1206R0100FEA",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -11930,7 +11978,7 @@
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
-          "mpn": "",
+          "mpn": "WSLP1206R0100FEA",
           "height_max": "",
           "height_max_field": "",
           "pads": [
@@ -12008,7 +12056,7 @@
           "pads": [
             {
               "pin": "1",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_WAKE_N"
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_DET_WAKE"
             },
             {
               "pin": "2",
@@ -12021,8 +12069,8 @@
           "value": "6.8k 1%",
           "footprint": "Resistor_SMD:R_0603_1608Metric",
           "side": "top",
-          "x": 182.0,
-          "y": 100.0,
+          "x": 204.0,
+          "y": 124.95,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -12032,11 +12080,59 @@
           "pads": [
             {
               "pin": "1",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_WAKE_N"
+              "net": "/PCIe lane 0 path - physical x16 socket/C_DET_WAKE"
             },
             {
               "pin": "2",
               "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R16",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 71.8,
+          "y": 143.1,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "M_3V3"
+            },
+            {
+              "pin": "2",
+              "net": "M_DUT_WAKE_N"
+            }
+          ]
+        },
+        {
+          "ref": "R17",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 195.7,
+          "y": 120.45,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "C_AUX"
+            },
+            {
+              "pin": "2",
+              "net": "C_DUT_WAKE_N"
             }
           ]
         },
@@ -12082,7 +12178,7 @@
         },
         {
           "ref": "TP3",
-          "value": "M_WAKE_N",
+          "value": "M_DET_WAKE",
           "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
           "side": "top",
           "x": 122.0,
@@ -12096,7 +12192,7 @@
           "pads": [
             {
               "pin": "1",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_WAKE_N"
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_DET_WAKE"
             }
           ]
         },
@@ -12142,11 +12238,11 @@
         },
         {
           "ref": "TP6",
-          "value": "C_WAKE_N",
+          "value": "C_DET_WAKE",
           "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
           "side": "top",
-          "x": 167.0,
-          "y": 106.0,
+          "x": 201.0,
+          "y": 124.95,
           "angle": 0.0,
           "dnp": false,
           "manufacturer": "",
@@ -12156,7 +12252,7 @@
           "pads": [
             {
               "pin": "1",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_WAKE_N"
+              "net": "/PCIe lane 0 path - physical x16 socket/C_DET_WAKE"
             }
           ]
         },
@@ -12397,6 +12493,78 @@
             {
               "pin": "1",
               "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "U1",
+          "value": "74LVC1G07",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "side": "top",
+          "x": 75.5,
+          "y": 144.0,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "74LVC1G07GV,125",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "unconnected-(U1-NC-Pad1)"
+            },
+            {
+              "pin": "2",
+              "net": "M_DUT_WAKE_N"
+            },
+            {
+              "pin": "3",
+              "net": "GND"
+            },
+            {
+              "pin": "4",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_DET_WAKE"
+            },
+            {
+              "pin": "5",
+              "net": "M_3V3"
+            }
+          ]
+        },
+        {
+          "ref": "U2",
+          "value": "74LVC1G07",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "side": "top",
+          "x": 197.3,
+          "y": 124.0,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "74LVC1G07GV,125",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "unconnected-(U2-NC-Pad1)"
+            },
+            {
+              "pin": "2",
+              "net": "C_DUT_WAKE_N"
+            },
+            {
+              "pin": "3",
+              "net": "GND"
+            },
+            {
+              "pin": "4",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_DET_WAKE"
+            },
+            {
+              "pin": "5",
+              "net": "C_AUX"
             }
           ]
         }

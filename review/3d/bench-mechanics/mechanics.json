@@ -15,14 +15,13 @@
   "input_pcbs": {
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "pcb_sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be",
-      "step_sha256": "0d29c76c51fe53bd127bd9fa7e610ea1721cb5c485076191809266d5ffabeefa"
+      "pcb_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
+      "step_sha256": "a6112454957d8596fe190bf7c5187232a8e5420ec01ee9cee53471e69da0069f"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
       "pcb_sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7",
-      "step_sha256": "fb5f54fb19d4ae0ad6599c8aa1d3d2df3dcd6543639503ab873be46d00dad20f",
-      "geometry_recheck": "Before and after exports in KiCad 9.0.7 match all 173,993 STEP entities after resolving symbol references and ignoring export order. Both exports omit copper and use the same footprints, solids and placement."
+      "step_sha256": "b685a2ddf464b45cea79c09fcb45ece45ee2a63c2fb72ac5bb99a4a3001528ba"
     }
   },
   "bench_footprint_locations": {
@@ -488,12 +487,12 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini-oblique.png": "3a1722bde32dc089fa24406114cb2d8421715ee0fe44128362b02d961a44c663",
-    "assembly-mini-top.png": "ed8a859cf527303d2df5c2b455036eaf0ccea3fa2b31e9f91eb3cf58388d5fd3",
-    "assembly-cem-oblique.png": "d6b8eef4f5f0d3b128f25d8bca1092f2527107652c9a3039a835c48229ee5d35",
-    "assembly-cem-top.png": "3b7e3a9c5dd60123e152b6c8d65a8f21bffc0f0d2f6e429eb40e79e3e24585a2",
-    "assembly-mini.step.zip": "41c4d2e28267b1e53f6fcbf883e8bd297298969fb68f57414cf7b95d5e9da4e7",
-    "assembly-cem.step.zip": "98144b7d33a506903c36fdd52e995c772ba8bd859a4b090f3fd46bfc032edcf6"
+    "assembly-mini.step.zip": "fea7341ad7e0efd0c3ea311e660680f22cb7026b1248a38e49bb41b19fbfbb29",
+    "assembly-mini-oblique.png": "df62c324a15530f2bfc3c165e8a9f541f7a6a1c9c03d49bc58aab0db78676492",
+    "assembly-mini-top.png": "f0858465b34dac8ab976754f2ca8f61e7bbeae4675257d4e3822aec75b3fecd9",
+    "assembly-cem.step.zip": "9802fdc53eed47708c5cf925093331c3c476d8880187545f2f8ad724bcba46a6",
+    "assembly-cem-oblique.png": "3015e6502799b8f45d657ed99d1e35c9a991f9c5bb0e9066463e4b49dd2effe6",
+    "assembly-cem-top.png": "f45ff70f9d82e7ec755c210fc74013d927dbd082e95e1b69c6fea34ad91de5f5"
   },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

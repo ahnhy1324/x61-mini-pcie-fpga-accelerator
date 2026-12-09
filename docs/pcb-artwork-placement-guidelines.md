@@ -31,7 +31,7 @@
 
 - X61 A3에서 SPI_IO0, USB_CC2, USB_EEDO, USB_JTAG_SELECT, IO_OK의 0.10 mm 분기 7개(합계 4.753 mm)를 삭제했다. 각 구간은 같은 넷의 보존 트랙 하나에만 접촉했고, 패드·비아·저장된 동박면 접촉은 없었다. KiCad 연결 그래프로 해당 5개 넷의 패드 연결 그룹이 전후 동일함을 확인했다. [전후 확대 아트웍](../review/assets/routing/manual/signal-stub-review.png), [제거 및 연결 근거](data/card-manual-review/artwork-stub-evidence.json)
 - 당시 A3는 8층, 트랙 5,696개, 비아 665개다. KiCad DRC의 규칙 오류는 0건, 미연결은 7건이다. 트랙 끝 경고 30건 중 7건은 바로 앞 트랙으로 이어졌고 비아 끝 경고는 27건이다. 패드 넷 매핑 1,273개와 GND 접점 340개의 두 주 기준면 연결을 검사했다.
-- PCIe 시험 벤치 B1은 KiCad 전체 DRC·미연결·회로도 대조가 각각 0건이다. 슬롯 스루홀 기준면 공극과 FFC·조립 높이는 기존 검토 기록에 따른다. [벤치 환경 검토](bench-environment-review.md)
+- PCIe 시험 벤치 B1.1은 KiCad 전체 DRC·미연결·회로도 대조가 각각 0건이다. 슬롯 스루홀 기준면 공극과 FFC·조립 높이는 기존 검토 기록에 따른다. [벤치 환경 검토](bench-environment-review.md)
 - 이 단계에서는 카드 미연결 해소와 Gerber 재검사가 남아 있었다.
 
 ## AUX_GROUP_OK 연결 당시 원본 재검사

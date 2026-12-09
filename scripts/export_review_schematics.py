@@ -41,8 +41,8 @@ DESCRIPTIONS={
     'power_sequence':('전원 순서와 전체 정상 판정','전원 순서, U42/U44 열 보호, 전체 전원 정상 판정'),
     'power_kelvin':('부하 전압 감지 지점','구리 net-tie와 전용 전압 감지선'),
     'pcie_interface_bench':('벤치 구성과 시트 안내','Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내'),
-    'mini_socket':('Mini PCIe 시험 경로','JH1–JM1 lane·clock·sideband, DET_WAKE와 선택적 USB 데이터'),
-    'pcie_socket':('일반 PCIe 시험 경로','JH2–JC1 lane 0·clock·sideband 및 presence 검출'),
+    'mini_socket':('Mini PCIe 시험 경로','JH1–JM1 lane·clock·sideband, WAKE# 버퍼·DET_WAKE와 선택적 USB 데이터'),
+    'pcie_socket':('일반 PCIe 시험 경로','JH2–JC1 lane 0·clock·WAKE# 버퍼·presence 검출'),
     'unused_connectors':('미사용 커넥터 핀과 기구','미사용 lane의 개별 NC, 나머지 GND 핀 및 장착홀'),
     'bench_power':('DUT 전원과 전류 측정','외부 DC 입력, shunt의 Kelvin 측정점, 전원 bypass와 LED'),
 }
