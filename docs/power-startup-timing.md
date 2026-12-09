@@ -1,10 +1,12 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-**현행 A3의 계산된 아날로그 지연 소계는 90.788 ms다.** 이 소계에는 U20의 CT2·CT1·병렬 CT3/CT4, U43의 RT 및 U8의 CT가 들어간다. 시작 기준은 카드 접점 전원 유효 시점과 별도로 관측하는 보호 입력 감시의 자격 충족 시점이다. 레귤레이터 기동·레일 상승, 감시기 출력의 전파·풀업 상승, FPGA 구성 및 링크 준비 시간은 따로 확인한다. 아래의 86.309 ms 표는 이전 12 nF 단일 커패시터 회로의 비교 기록이다. [현행 A3·B1 넷리스트 계산 증빙](data/a3-pcie-startup-audit.json)
+**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. 이 비교로 호스트 타이밍 합격을 판정할 수 없다. [현행 A3·B1 넷리스트와 타이머 계산](data/a3-low-profile-pcie-startup-audit.json) · [현행 17장 회로도](schematics/x61-accelerator-A3-U2-low-profile.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
 
-[현행 Sheet 14–17 벡터 PDF](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf)에서 U20·U43의 감지 입력과 타이머, U22 전원 허가와 TP35–TP38, 두 시트의 분압기와 Kelvin 감지점을 대조할 수 있다.
+60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
-## 현행판의 설정 시간과 실제 연결
+## TPS2553/TMP302 기준판의 설정과 연결
+
+기준판의 아날로그 지연 모델은 90.788 ms다. 뒤에 나오는 86.309 ms는 그 이전 12 nF 단일 커패시터 시험판의 비교값이다. [기준판 Sheet 14–17](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf) · [기준판 넷리스트 계산](data/a3-pcie-startup-audit.json)
 
 | 동작 | 연결 및 계산 근거 |
 | --- | --- |
@@ -28,9 +30,9 @@ J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW이며, 호스트의 동적 클럭 제
 
 8층 시험 PCB에서 TH1을 같은 좌표에서 180° 회전해 R167.2까지 **0.125 mm 일정 폭, 2.646 mm**로 연결했다. 인접 동박과 드릴의 최단 거리는 각각 **0.138 mm, 0.238 mm**다. R167.1은 U42 자리에 쓰였던 좌표의 Ø0.40/0.20 mm 비아에 **0.15 mm**로 연결했다. C168을 180° 돌려 필터의 접지 단자를 인접 비아에 연결했고, C151 접지는 U44 출력 배선을 조금 옮겨 기존 접지 비아를 사용했다. R170·R172의 접지는 같은 Ø0.40 mm 기존 비아에서 합류한다. [하면 배선 확대](../review/a3-direct-monitor/A3-NTC-sensor-routing.png) · [전면 배선 확대](../review/a3-direct-monitor/A3-NTC-comparator-routing.png)
 
-구리면을 다시 채운 PCB는 **ERC 0건, 형상 DRC 0건, 회로도–PCB 불일치 0건, 미연결 16건**이다. 미연결은 TH1과 U44의 감지선, 문턱 기준선, INPUT_OK와 VIN_PROTECTED에 있다. 현행판과 비교한 PCIe·REFCLK·USB의 접지 기준면 검사 구간 24개는 일치했다. 이 결과는 아날로그 입력의 실제 결합 노이즈나 열 차단 성능을 포함하지 않는다. U44 근처에 입력 저항과 바이패스 커패시터를 모을 공간이 필요하며 C151의 전원 연결과 U44의 두 감지 입력을 짧게 닫아야 한다. [TI 비교기 배치 지침](https://www.ti.com/lit/ds/symlink/tlv9022-q1.pdf#page=35) · [검사 및 원본 해시](data/a3-ntc-routing-checkpoint.json)
+구리면을 다시 채운 PCB는 **ERC 0건, 형상 DRC 0건, 회로도–PCB 불일치 0건, 미연결 16건**이다. 미연결은 TH1과 U44의 감지선, 문턱 기준선, INPUT_OK와 VIN_PROTECTED에 있다. 당시 기준판과 비교한 PCIe·REFCLK·USB의 접지 기준면 검사 구간 24개는 일치했다. 이 결과는 아날로그 입력의 실제 결합 노이즈나 열 차단 성능을 포함하지 않는다. U44 근처에 입력 저항과 바이패스 커패시터를 모을 공간이 필요하며 C151의 전원 연결과 U44의 두 감지 입력을 짧게 닫아야 한다. [TI 비교기 배치 지침](https://www.ti.com/lit/ds/symlink/tlv9022-q1.pdf#page=35) · [검사 및 원본 해시](data/a3-ntc-routing-checkpoint.json)
 
-시험 출력으로 Gerber 15개, PTH·NPTH Drill 2개를 다시 내보냈다. 독립 파서에서 U1의 동박·마스크 381개와 홀·슬롯 657개를 대조했다. 현행 TMP302 제조 검토본과 비교해 내층 동박 6장, 양쪽 드릴 형상과 기판 외곽이 일치했다. BOM·실장 좌표에서 C166 DNP와 TH1·C168 회전을 확인했다. 이 PCB와 CAM은 연결이 남은 시험본이다. [시험 KiCad·STEP·BOM/CPL·CAM 및 ERC/DRC](../review/a3-direct-monitor/A3-NTC-routing-checkpoint.zip)
+시험 출력으로 Gerber 15개, PTH·NPTH Drill 2개를 다시 내보냈다. 독립 파서에서 U1의 동박·마스크 381개와 홀·슬롯 657개를 대조했다. 당시 TMP302 제조 검토본과 비교해 내층 동박 6장, 양쪽 드릴 형상과 기판 외곽이 일치했다. BOM·실장 좌표에서 C166 DNP와 TH1·C168 회전을 확인했다. 이 PCB와 CAM은 연결이 남은 시험본이다. [시험 KiCad·STEP·BOM/CPL·CAM 및 ERC/DRC](../review/a3-direct-monitor/A3-NTC-routing-checkpoint.zip)
 
 ## 오픈드레인 비교기 한 개를 쓰는 NTC 배치·배선 시험
 
@@ -48,7 +50,7 @@ U44 TLV9022DSGR의 오픈드레인 두 개를 U20.16과 같은 INPUT_OK에 연�
 
 VIN 2.667–3.600 V, 근사 베타식, ±6 mV 차동 오류, 감지 누설 ±0.1 µA, 출력 부하 누설 5 µA, 비교기 LOW 최대 0.175 V를 적용했다. 0.175 V는 데이터시트의 4 mA 조건이며 모델의 총 싱크 상한은 115 µA 미만이다. 기동 RC 계산은 이미 안정된 VIN에서 각 출력 상태의 충전 시간을 더한 배정이다. TI Rev H는 POR 기능 명시를 삭제했고, 듀얼 비교기 기동 시간은 **20 µs typical**만 제시한다. CT2 하한을 사용해도 고온 투입과 brownout에서 순간 INPUT_OK 해제가 없는지 파형 확인이 필요하다. [TI Rev H 듀얼 비교기 특성](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=12) · [Rev H 변경 이력](https://www.ti.com/lit/ds/symlink/tlv9022.pdf#page=36) · [계산 및 원본 해시](data/a3-ntc-direct-trial.json)
 
-8층 시험 PCB에는 TH1과 U44 및 모든 부품을 배치했다. U44의 두 출력은 전면 0.125 mm 일정 폭으로 묶었고, 4번 및 EP 접지는 0.15 mm로 기존 GND 비아에 연결했다. 비교기는 분리 게이트가 필요했던 안과 같은 전면 빈 공간을 쓴다. 겹쳤던 실크 문구를 옮겨 KiCad에서 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건**을 확인했다. **미연결 22건**은 보호 입력·접지·공통 출력 및 세 아날로그 넷에 남아 있다. STEP에는 KiCad의 동일 치수 WSON 패키지 모델을 사용했다. 현행 A3 제조 검토본은 TMP302 회로를 사용한다. [시험 회로도·PCB·STEP·BOM·ERC/DRC](../review/a3-direct-monitor/A3-NTC-open-drain-placement.zip) · [비교기 전면 배선 확대](../review/a3-direct-monitor/A3-NTC-open-drain-layout.png)
+8층 시험 PCB에는 TH1과 U44 및 모든 부품을 배치했다. U44의 두 출력은 전면 0.125 mm 일정 폭으로 묶었고, 4번 및 EP 접지는 0.15 mm로 기존 GND 비아에 연결했다. 비교기는 분리 게이트가 필요했던 안과 같은 전면 빈 공간을 쓴다. 겹쳤던 실크 문구를 옮겨 KiCad에서 **ERC 0건, DRC 형상 위반 0건, 회로도–PCB 불일치 0건**을 확인했다. **미연결 22건**은 보호 입력·접지·공통 출력 및 세 아날로그 넷에 남아 있다. STEP에는 KiCad의 동일 치수 WSON 패키지 모델을 사용했다. 당시 제조 검토본에는 TMP302를 사용했다. [시험 회로도·PCB·STEP·BOM·ERC/DRC](../review/a3-direct-monitor/A3-NTC-open-drain-placement.zip) · [비교기 전면 배선 확대](../review/a3-direct-monitor/A3-NTC-open-drain-layout.png)
 
 ## NTC 센서의 과열·단선·단락 검출 시험
 
@@ -68,17 +70,17 @@ TH1은 100 kΩ Murata NCU15WF104F6SRC이고 U44의 A가 과열·단락, B가 단
 
 온도 범위 계산은 근사 베타식, ±8 mV 오프셋 배정, 2–15 mV 히스테리시스, 각 출력에서 전원 레일과 0.35 V 이내 차이, 감지 노드 ±0.1 µA 누설 배정을 사용했다. 0.35 V는 비교기의 5 V 시험 규격을 가져온 설계 배정이다. 비교기의 기동은 명목 20 µs이며 최악 한계는 데이터시트에 없다. 단선 RC 모델은 비교기 A가 높은 상태에서 계산했다. 급격한 전원 투입과 brownout에서 C168과 두 출력이 천이하는 동안 순간 허가가 나오는지 측정해야 한다. 채택 전에는 온도 챔버에서 실제 TH1 저항 곡선과 FPGA 접합–센서 온도차를 확인하고, 스위칭 노드와 멀리 연속 접지면을 따라 감지선을 배선한 뒤 EMI 중 오동작을 확인한다. 기동 소계에는 레귤레이터 상승, 구성, PCIe 초기화가 포함되지 않는다.
 
-시험의 **ERC 0건**과 **423개 넷**을 확인했다. 기존 418개 넷 가운데 GND, VIN_PROTECTED, INPUT_OK의 관련 핀만 교체하고 감지용 넷 5개를 추가했다. C151·C167의 주문 품번과 C166 DNP를 시험 BOM에 반영했다. 배선 완료 A3는 기존 TMP302 과열 회로를 사용한다. [시험 Sheet 15–16 벡터 PDF](../review/a3-direct-monitor/A3-NTC-thermal-sheets.pdf) · [시험 KiCad·BOM·ERC·넷리스트·국부 DRC ZIP](../review/a3-direct-monitor/A3-NTC-thermal-trial.zip) · [계산 및 검증 JSON](data/a3-ntc-thermal-trial.json)
+시험의 **ERC 0건**과 **423개 넷**을 확인했다. 기존 418개 넷 가운데 GND, VIN_PROTECTED, INPUT_OK의 관련 핀만 교체하고 감지용 넷 5개를 추가했다. C151·C167의 주문 품번과 C166 DNP를 시험 BOM에 반영했다. 당시 배선 완료판에는 TMP302를 사용했다. [시험 Sheet 15–16 벡터 PDF](../review/a3-direct-monitor/A3-NTC-thermal-sheets.pdf) · [시험 KiCad·BOM·ERC·넷리스트·국부 DRC ZIP](../review/a3-direct-monitor/A3-NTC-thermal-trial.zip) · [계산 및 검증 JSON](data/a3-ntc-thermal-trial.json)
 
 ## LM57 열 차단 및 입력 지연 시험 회로
 
 `LM57BISDX-10/NOPB`를 사용한 시험 회로는 U42의 open-drain 과열 출력을 같은 `INPUT_OK`에 연결한다. TI 표 4에 따라 SENSE1 226 kΩ, SENSE2 499 kΩ이면 **60.27°C**에 차단하며 LM57B의 ±1.5°C 오차와 9.6–10.6°C 히스테리시스를 적용한 복귀 범위는 **48.17–52.17°C**다. LM57은 2.4–5.5 V에서 동작하며 기존 입력 감시의 상승 문턱 하한보다 낮다. TRIP_TEST는 GND에 두고 NC 두 개는 각각 표시했다. 91 kΩ 풀업의 최대 전류는 3.6 V에서도 약 40 µA로, LM57의 0.2 V 최대 저출력 규격 조건인 600 µA 이하다. [TI LM57 핀·전기 규격](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=4) · [온도 설정 표](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=20)
 
-TI 전기 특성의 디지털 출력 활성화 최대값은 **2.9 ms**다. 이 조건에서 C147을 2.2 nF C0G ±2%로 바꾸고 C166을 DNP로 지정해 CT2 시간을 **6.957–12.426 ms**로 계산했다. 하한은 온도 스위치의 2.9 ms보다 4.057 ms 길다. U20 입력 감시와 U8·U43 등의 기존 직렬 지연을 합친 외부 지연 추정 상한은 **33.177 ms**, 현행판 대비 **57.611 ms 감소**다. U43의 470 pF 지연은 기존 추정치이며, 이 계산은 레일 상승·FPGA 구성·링크 진입을 포함하지 않는다. 고온 전원 투입에서 센서 전원·OUT·INPUT_OK를 함께 측정해 CT2 동안 실제로 허가가 차단되는지 확인해야 한다. [LM57 tEN](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=9) · [시험 Sheet 15–16](../review/a3-direct-monitor/A3-fast-thermal-sheets.pdf) · [넷리스트·계산·배치 검사](data/a3-fast-thermal-trial.json)
+TI 전기 특성의 디지털 출력 활성화 최대값은 **2.9 ms**다. 이 조건에서 C147을 2.2 nF C0G ±2%로 바꾸고 C166을 DNP로 지정해 CT2 시간을 **6.957–12.426 ms**로 계산했다. 하한은 온도 스위치의 2.9 ms보다 4.057 ms 길다. U20 입력 감시와 U8·U43 등의 기존 직렬 지연을 합친 외부 지연 추정 상한은 **33.177 ms**, TMP302 기준판 대비 **57.611 ms 감소**다. U43의 470 pF 지연은 기존 추정치이며, 이 계산은 레일 상승·FPGA 구성·링크 진입을 포함하지 않는다. 고온 전원 투입에서 센서 전원·OUT·INPUT_OK를 함께 측정해 CT2 동안 실제로 허가가 차단되는지 확인해야 한다. [LM57 tEN](https://www.ti.com/lit/ds/symlink/lm57.pdf#page=9) · [시험 Sheet 15–16](../review/a3-direct-monitor/A3-fast-thermal-sheets.pdf) · [넷리스트·계산·배치 검사](data/a3-fast-thermal-trial.json)
 
 시험안은 **ERC 0건**이다. 418 → 422개 넷의 차이는 U42의 전원·접지·출력 핀 변경, 두 설정 저항, U42의 두 NC에 한정했다. WSON의 0.60 × 0.25 mm 랜드, 0.50 mm 피치, 2.30 mm 행 간격, 1.10 × 1.50 mm EP는 NGR0008B 도면에서 대조했다. 기준점에서 가장 가까운 하면 무간섭 위치는 **12.84 mm** 떨어져 있다. 현재 센서에서 1 mm 이내의 최선 후보는 C47·C70 실장 외곽과 간섭하며 C151의 위치도 함께 조정해야 한다. 위치 이동 시 코어 디커플링 연결과 열 결합을 다시 확보해야 하므로 배선 완료판에는 이 변경을 적용하지 않았다. LM57B WSON은 TI에서 활성 품번이지만 공식 재고 화면과 DigiKey 대포장 목록만 확인돼 소량 인도는 미확정이다. [시험 KiCad 회로도·풋프린트·ERC·넷리스트](../review/a3-direct-monitor/A3-fast-thermal-schematic-trial.zip) · [NGR0008B 기계 도면](https://static.chipdip.ru/lib/783/DOC059783035.pdf#page=36) · [TI 주문 정보](https://www.ti.com/product/LM57/part-details/LM57BISDX-10/NOPB) · [DigiKey 품번](https://www.digikey.in/en/products/detail/texas-instruments/LM57BISDX-10-NOPB/2075513)
 
-FPGA 중심에서 1.41 mm 떨어진 하면에 LM57을 옮기는 8층 시험도 수행했다. C37을 0201로 줄여도 새 랜드가 CORE_1V1 및 INPUT_OK 비아와 충돌했고 C38·C151의 배치와 설정 저항의 연결에도 이격 문제가 남았다. 이 시험은 DRC 57건, 미연결 5건이었다. 현행 PCB와 제조 검토본은 기존 TMP302 회로 및 60°C/50°C 명목값을 적용한다. [배치 시험과 현행 하면 수정 기록](data/a3-core-bottom-width.json)
+FPGA 중심에서 1.41 mm 떨어진 하면에 LM57을 옮기는 8층 시험도 수행했다. C37을 0201로 줄여도 새 랜드가 CORE_1V1 및 INPUT_OK 비아와 충돌했고 C38·C151의 배치와 설정 저항의 연결에도 이격 문제가 남았다. 이 시험은 DRC 57건, 미연결 5건이었다. 당시 PCB와 제조 검토본은 TMP302의 60°C/50°C 명목값을 적용했다. [배치 시험과 현행 하면 수정 기록](data/a3-core-bottom-width.json)
 
 ## 기준이 되는 reset 관계
 
@@ -126,6 +128,6 @@ Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 �
 
 ## 현행 A3의 리셋 연결과 파형 검증
 
-C147.1과 C166.1은 CT_VIN_MONITOR에서 U20.4 CT2에 연결되며 두 커패시터의 반대편은 GND다. WSON U8.3에는 C152 130 pF를 사용한다. 현행 회로도의 핀과 설치 품번을 확인하는 [계산 JSON](thermal-environment-calculation.json)에 이 연결과 외부 지연 계산을 함께 기록했다.
+C147과 C166의 랜드는 U20.4 CT2와 GND에 연결된다. C147 2.2 nF만 실장하며 C166은 DNP다. WSON U8.3에는 C152 130 pF를 사용한다. [현행 회로 핀·실장 및 타이머 계산](data/a3-low-profile-pcie-startup-audit.json)
 
-전원 유효, U42 공급, INPUT_OK, 각 레일, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST#, REFCLK와 링크 상태를 동일 시간축에 기록한다. 온도만 낮아져 U42가 공통 출력 INPUT_OK를 놓고 U20 공급과 SENSE2가 정상인 경우 입력 CT2를 다시 시작하지 않는다. 보호 입력도 하강한 경우에는 SENSE2의 상승과 CT2 복귀가 추가된다. 정상 기동, 고온 기동, brownout 복귀 및 온도 차단 후 복귀를 각각 시험한다. X61과 B1에서 호스트 리셋 파형을 각각 기록하고 구성·Detect 완료 시점을 비교한다. [현행 온도 시험 절차](thermal-environment-design.md#조립품-시험과-합격-조건) · [실제 측정 위치](../review/a3-direct-monitor/a3-thermal-probe-map.svg)
+전원 유효, U42 공급과 OUT, INPUT_OK, 각 레일, ALL_RAILS_OK, PROGRAM_N, INIT_N, DONE, 호스트 PERST#, REFCLK와 링크 상태를 동일 시간축에 기록한다. U20 공급과 SENSE2가 계속 정상이면 냉각 시 U44가 INPUT_OK를 놓으며 입력 CT2는 다시 시작되지 않는다. 보호 입력도 하강한 경우에는 SENSE2의 상승과 CT2 복귀가 추가된다. 정상 기동, 고온 기동, brownout 복귀 및 온도 차단 후 복귀를 각각 시험한다. X61과 B1에서 호스트 리셋 파형을 각각 기록하고 구성·Detect 완료 시점을 비교한다. [현행 온도 시험 절차](thermal-environment-design.md#조립품-시험과-합격-조건) · [실제 측정 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)

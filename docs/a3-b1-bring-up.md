@@ -21,18 +21,18 @@
 | 관측할 신호 | 최종 A3 측정점 |
 | --- | --- |
 | 슬롯 입력, 선택 전원, 보호 입력 | B1 `JP1.2–JP1.1` 납땜 랜드에서 보드 입력, `TP9`에서 션트 후단, A3 하면 `C134.1–C134.2`에서 카드 슬롯 입력을 측정한다. A3 TP33 `SELECTED_3V3`, TP7 `VIN_PROTECTED`, TP34 전원 선택 상태. A3 기준 GND는 TP11이다. |
-| 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. 과열 진단은 U42.5의 VS·국부 온도와 입력 전압을 함께 본다. |
+| 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. 과열 진단은 U42.5의 VS(C151.1), U42.3과 이어진 R167.2의 `THERMAL_FAULT_H`, 국부 온도를 함께 본다. |
 | 레귤레이터 출력과 감시 상태 | TP9 IO, TP8 CORE, TP10 RAW AUX. TP36 IO_OK, TP37 CORE_GROUP_OK, TP38 AUX_GROUP_OK, TP5 ALL_RAILS_OK. |
 | FPGA 인접 부하 레일 | CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
 | 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. PERST#는 B1 TP2 또는 X61 인터포저에서, FPGA 쪽 1.8 V PERST는 R4.2에서 관측한다. |
 
 C134는 A3 하면 0402다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
 
-B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 포함해 **R7 전류 0.50 A 이하**에서 시작한다. 먼저 무부하 전압을 기록하고 카드 기동 시 JP1, R7 양단, TP7·TP35·TP1을 캡처한다. JP1 설정 하한에서 정적 모델은 A3 **0.407 A**, R7 **약 4.36 mV**를 예측한다. A3 0.70 A 설계 할당에는 별도 접점 전류 분배 검증이 필요하다. B1 초기 시험에서 공급 제한으로 기동이 멈추면 전류 제한·JP1 강하·TP7의 상승을 먼저 구분한다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [B1에서의 입력 전압과 접점 전류 계산](card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유) · [TPS2553 §8.3](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=14)
+B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 포함해 **R7 전류 0.50 A 이하**에서 시작한다. 먼저 무부하 전압을 기록하고 카드 기동 시 JP1, R7 양단, TP7·TP35·TP1을 캡처한다. JP1 설정 하한 3.3165 V, 슬롯 5접점에 55 mΩ을 적용한 저상형 정적 모델은 R7 약 **0.405 A**를 예측한다. A3 0.70 A 설계 할당에는 별도 접점 전류 분배 검증이 필요하다. B1 초기 시험에서 공급 제한으로 기동이 멈추면 전류 제한·JP1 강하·TP7의 상승을 먼저 구분한다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [저상형 A3 B1 입력 계산](a3-u2-low-profile.md#입력-복귀와-pcie) · [TI TPS25947 §7.3](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
 
 시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. 1.1 V CORE·SERDES·TX의 권장 범위는 1.045–1.155 V다. RX는 1.1 V를 공급하는 이 설계의 감시 조건도 적용한다. 모델상 TX 상한 여유가 1 mV보다 작으므로, 원거리 테스트포인트만으로 판단하지 않고 FPGA 근처 소자의 짧은 차동 프로브와 계측 불확도를 사용한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [64개 부하 스텝 모델](data/a3-routed-pdn-transient.json)
 
-명목 60°C 차단과 50°C 복귀는 U42 국부 온도에서 확인한다. U42는 U1 바로 반대면의 같은 X/Y 위치에 있다. U42 공급 전압은 C151.1에서 관찰한다. 고온 기동, 공급이 정상인 상태의 냉각 복귀, 입력 저전압 복귀를 각각 유도하고 TP7·TP35·TP6·TP9·TP5·TP1의 시간차를 남긴다. X61 장착 검증에서는 덮개를 닫고 U42 온도 상한이 온도 변동과 불확도를 포함해 58°C 미만인지, U1의 접합 온도 추정 상한이 75°C 이하인지 기록한다. [상·하면 온도와 시험점 도면](../review/a3-direct-monitor/a3-thermal-probe-map.svg) · [열 검증 방법과 기준](thermal-environment-design.md#조립품-시험과-합격-조건)
+U42와 U1의 온도를 같은 시간축에 기록한다. 첫 조립품은 B1에서 정상 기동, 60°C 부근 차단과 50°C 부근 냉각 복귀, 50–60°C 구간의 완전 전원 재인가, 62°C를 넘는 고온 기동, 정상 온도의 입력 저전압 복귀를 각각 확인한다. U42 OUT, TP7, TP35와 U4 EN을 동시에 잡고 TP9·TP5·TP1로 후속 레일과 리셋을 본다. 고온 기동 중 TP35는 U4의 확정 LOW 범위인 0.40 V 이하인지 확인한다. 0.40–1.0 V의 과도는 U4 EN과 IO 상승 여부까지 함께 검토하며, 유효 EN 펄스나 IO 상승이 관측되면 통과 처리하지 않는다. X61 덮개를 닫은 정상 부하에서 온도 변동·측정 오차를 포함한 U42 상한은 58°C 미만, U1 접합 온도 추정 상한은 75°C 이하인지 확인한다. [현행 PCB의 온도·시험점 도면](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [열 검증 방법과 기준](thermal-environment-design.md#조립품-시험과-합격-조건) · [TI U4 EN 입력 사양](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=5)
 
 ## 3. 외부 USB-C와 JTAG
 
@@ -72,4 +72,4 @@ python3 scripts/check_a3_pcie_startup.py template captures.csv
 python3 scripts/check_a3_pcie_startup.py assess captures.csv capture-results.json
 ```
 
-종료 코드 0은 입력한 모든 시험의 해당 시간 항목 통과, 1은 판정 가능한 위반, 2는 미계측·불확도 겹침 또는 입력 오류다. 결과 JSON의 `runs[].checks`에서 개별 판정을 확인한다. 파형 진폭·SI, 시동 중 순간 과열 허가, 전원 한계 및 반복 열거 전체 판정은 원본 파형과 시험 기록에서 확인한다. [현재 회로 감사 및 모델](data/a3-pcie-startup-audit.json)
+종료 코드 0은 입력한 모든 시험의 해당 시간 항목 통과, 1은 판정 가능한 위반, 2는 미계측·불확도 겹침 또는 입력 오류다. 결과 JSON의 `runs[].checks`에서 개별 판정을 확인한다. 파형 진폭·SI, 시동 중 순간 과열 허가, 전원 한계 및 반복 열거 전체 판정은 원본 파형과 시험 기록에서 확인한다. [현행 회로 감사 및 모델](data/a3-low-profile-pcie-startup-audit.json)

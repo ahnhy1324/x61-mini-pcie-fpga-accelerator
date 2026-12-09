@@ -33,7 +33,7 @@ IO 또는 입력 고장은 CORE와 AUX를 함께 비활성화한다. CORE 계열
 
 IO를 먼저 올리는 조건과 SERDES VCCA를 VCCAUXA보다 먼저 올리는 조건은 Lattice의 전원 요구 사항에서 정했다. 이 자료가 요구하지 않는 고정된 역순 방전 시간이나 전원 간 시간 간격을 규격인 것처럼 만들지 않는다. 이 회로는 하위 단계의 **enable을 차단**하지만 모든 부하·잔류전압 조건에서 전압이 일정한 역순으로 0V가 된다고 주장하지 않는다. [Lattice ECP5/ECP5-5G 데이터시트, §2.14.2 및 §3.5](https://www.latticesemi.com/view_document?document_id=50461)
 
-U42 TMP302A는 명목 60°C에서 INPUT_OK를 low로 만들고 50°C에서 자동 복귀한다. 센서의 위치·FPGA 접합온도 차이와 응답 지연을 확인해야 하며, 상세 연결과 기동 조건은 [열 설계](thermal-environment-design.md)에 기록했다. 부하 전압 감시는 [8개 구리 net-tie](card-monitor-kelvin.md)를 통해 지정한 FPGA 부하 지점에서 가져온다.
+저상형 A3의 U42 TMP303C가 명목 60°C에서 과열 신호를 내면 U44 TPS3898A가 INPUT_OK를 LOW로 당긴다. 명목 50°C에서 냉각 복귀한다. 기존 TPS2553 기준판은 TMP302A가 INPUT_OK를 직접 구동했다. 센서의 위치·FPGA 접합온도 차이와 응답 지연을 확인해야 하며, 상세 연결과 기동 조건은 [열 설계](thermal-environment-design.md)에 기록했다. 부하 전압 감시는 [8개 구리 net-tie](card-monitor-kelvin.md)를 통해 지정한 FPGA 부하 지점에서 가져온다.
 
 ## 정밀 감시 부품과 실제 핀
 

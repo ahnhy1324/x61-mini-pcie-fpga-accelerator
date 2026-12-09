@@ -96,10 +96,9 @@ def check_review_nets(nets):
             'input_fault_pullup': 'R15.1 SELECTED_3V3'}
 
 
-def startup_timing(nets, supervisor_mr_pin='3'):
+def startup_timing(nets, supervisor_mr_pin='3', *, input_nominal_nF=12.4):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
-    input_nominal_nF = 12.4
     input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
     input_max_ms = input_nominal_nF * (1 + .02 + temperature_fraction) * 1.299 / .235
     u20_ct1_max_ms = (1 + .05 + temperature_fraction) * 1.299 / .245

@@ -1,4 +1,4 @@
-"""Engineering thermal/power envelopes, never a claim of measured temperatures.
+"""Reproduce the TPS2553/TMP302 baseline thermal and power envelope.
 
 Uses no PCB mutation or FPGA software. Run with --output to write the report.
 All efficiencies and load profiles are explicit assumptions, not IC guarantees.
@@ -13,7 +13,6 @@ from zipfile import ZipFile
 from check_card_direct_monitor import read_netlist, startup_timing
 
 ROOT = Path(__file__).resolve().parents[1]
-PROJECT = ROOT / 'hardware/x61_accel_a3'
 REVIEW = ROOT / 'review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip'
 PROJECT_TARGET_C = 75
 FPGA_LIMIT_C = 85
@@ -51,9 +50,8 @@ def checked_thermal_circuit(fresh_netlist):
                          if name.endswith(('.kicad_sch', '.kicad_sym')) or name == 'sym-lib-table'}
         assert sum(name.endswith('.kicad_sch') for name in source_hashes) == 17
         for name, digest in source_hashes.items():
-            live = (PROJECT / name).read_bytes()
-            assert live == archive.read(f'Hardware/Card/{name}')
-            assert hashlib.sha256(live).hexdigest() == digest, name
+            source = archive.read(f'Hardware/Card/{name}')
+            assert hashlib.sha256(source).hexdigest() == digest, name
         archive_netlist = archive.read('Evidence/net.xml')
         assert hashlib.sha256(archive_netlist).hexdigest() == manifest['output_sha256']['net.xml']
     nets, parts = read_netlist(BytesIO(archive_netlist))
@@ -211,7 +209,7 @@ def calculate(fresh_netlist=None):
 if __name__ == '__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--output', type=Path)
-    ap.add_argument('--netlist', type=Path, help='Also compare a fresh KiCad XML netlist with the reviewed netlist.')
+    ap.add_argument('--netlist', type=Path, help='Compare a KiCad XML export of the TPS2553/TMP302 baseline.')
     args=ap.parse_args()
     result=calculate(args.netlist)
     assert result['startup_timing']['hot_start_mask_model_margin_ms'] > 0

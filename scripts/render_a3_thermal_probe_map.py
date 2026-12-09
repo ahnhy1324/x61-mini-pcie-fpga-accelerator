@@ -35,9 +35,17 @@ def render(board_path):
 
     draw('rect', x=0, y=0, width=1510, height=755, fill='#f3f6fa')
     label(28, 43, 'A3  |  Thermal and power probe locations', 31, bold=True)
-    label(29, 70, 'Bare-board coordinates (mm) · underside mirrored left-to-right · PCB ' + digest[:12], 16, '#486077')
+    label(29, 70, 'Bare-board coordinates (mm) · underside mirrored left-to-right', 16, '#486077')
     scale = 10
     colors = {'thermal': '#b44821', 'power': '#16648a', 'logic': '#644592', 'ground': '#46596b'}
+    sensor = board.FindFootprintByReference('U42')
+    supervisor = board.FindFootprintByReference('U44')
+    thermal_signal_probes = [
+        ('R167', '2', 'THERMAL_FAULT_H', 'R167.2 · sensor output', 'logic', 1323, 452),
+        ('U44', '4', 'INPUT_OK', 'U44.4 · INPUT_OK', 'logic', 1323, 494),
+    ] if supervisor else [
+        ('C166', '1', 'CT_VIN_MONITOR', 'C166.1 · CT2', 'logic', 1323, 410),
+    ]
     faces = [
         (False, 196, 'Top view · U1', [
             ('U1', None, None, 'Package-center thermocouple', 'thermal', 529, 415),
@@ -55,14 +63,13 @@ def render(board_path):
             ('U11', None, None, 'U11 · USB bridge temperature', 'thermal', 970, 269),
             ('U20', None, None, 'U20 · input monitor', 'logic', 1323, 323),
             ('C147', '1', 'CT_VIN_MONITOR', 'C147.1 · CT2', 'logic', 1323, 366),
-            ('C166', '1', 'CT_VIN_MONITOR', 'C166.1 · CT2', 'logic', 1323, 410),
+            *thermal_signal_probes,
             ('U42', None, None, 'Sensor-center thermocouple', 'thermal', 970, 399),
             ('C151', '1', 'VIN_PROTECTED', 'C151.1 · local U42 supply', 'power', 970, 443),
             ('C134', '1', 'SLOT_3V3', 'C134.1 · slot input', 'power', 970, 522),
         ]),
     ]
     fpga = board.FindFootprintByReference('U1')
-    sensor = board.FindFootprintByReference('U42')
     center = xy(fpga.GetPosition())
     assert center == xy(sensor.GetPosition())
     for back, left, heading, points in faces:

@@ -8,6 +8,7 @@ from math import isfinite
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+from xml.etree import ElementTree
 
 from check_card_core_monitor_connectivity import read_netlist
 from check_card_direct_monitor import startup_timing
@@ -20,7 +21,7 @@ PROJECTS = {
 }
 CAPACITORS = {
     'CT_VIN_MONITOR': ('U20.4', {
-        'C147': ('GRM1555C1H562GE01D', 5600), 'C166': ('GRM1555C1H682GE01D', 6800)}),
+        'C147': ('GRM1555C1H222GA01D', 2200), 'C166': ('GRM1555C1H682GE01D', 6800)}),
     'CT_U20_1': ('U20.5', {'C140': ('GRM0335C1H102JE01D', 1000)}),
     'CT_SERDES_AUX_MONITOR': ('U20.3', {'C146': ('GRM0335C1H102JE01D', 1000)}),
     'CT_U20_4': ('U20.2', {'C143': ('GRM0335C1H102JE01D', 1000)}),
@@ -43,14 +44,18 @@ A3_NETS = {
     '/REFCLK_N': 'J1.11 C4.1',
     '/CLK_AC_P': 'C3.2 U1.Y11',
     '/CLK_AC_N': 'C4.2 U1.Y12',
-    'GND': 'R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.1 U42.2 U43.3 U43.6 U43.17',
-    'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 U20.1 U20.14 U22.14 '
-                     'U42.4 U42.5 U42.6 U43.1 U43.2 U43.4 U8.1',
+    'GND': 'R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.2 U42.4 U43.3 U43.6 U43.17 '
+           'U44.1 U44.2 C169.2',
+    'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 R167.1 U20.1 U20.14 U22.14 '
+                     'U42.1 U42.5 U42.6 U43.1 U43.2 U43.4 U44.6 C169.1 U8.1',
+    'THERMAL_FAULT_H': 'U42.3 U44.3 R167.2',
+    'unconnected-(U44-CT-Pad5)': 'U44.5',
+    'SENSE_VIN_PROTECTED': 'U20.9 R114.2 R115.1',
     'IO_1V8': 'TP9.1 U6.8 U7.5 U8.2 R4.1 R18.1 R20.1 R21.1 R22.1 R23.1',
     'CORE_1V1': 'TP8.1 C71.1',
     'RAW_2V5': 'TP10.1',
     'MONITOR_PG_REF': 'U43.8 U43.9 U43.10 U43.11 U43.12',
-    'INPUT_OK': 'R116.2 TP35.1 U20.16 U42.3 U4.1 U22.1',
+    'INPUT_OK': 'R116.2 TP35.1 U20.16 U44.4 U4.1 U22.1',
     'IO_OK': 'R117.2 TP36.1 U20.15 U22.2',
     'CORE_EN': 'R120.1 U22.3 U22.4 U3.1',
     'CORE_GROUP_OK': 'R118.2 TP37.1 U43.5 U22.5',
@@ -70,11 +75,12 @@ A3_NETS = {
 A3_EXACT = {
     '/CLKREQ_N', 'MONITOR_PG_REF', 'INPUT_OK', 'IO_OK', 'CORE_EN', 'CORE_GROUP_OK', 'AUX_EN',
     'AUX_GROUP_OK', 'PROGRAM_N', 'INIT_N', 'DONE', 'PERST_N', 'PERST_1V8_N', 'SPI_CS_N',
+    'THERMAL_FAULT_H', 'unconnected-(U44-CT-Pad5)', 'SENSE_VIN_PROTECTED',
 }
 MPNS = {
     'U1': 'LFE5UM-25F-8BG381C', 'U6': 'W25Q32JWZPIQ', 'U7': 'SN74LVC1G07DCKR',
     'U8': 'TPS3808G18DRVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
-    'U42': 'TMP302ADRLR', 'U43': 'LTC2962HUD#PBF',
+    'U42': 'TMP303CDRLR', 'U43': 'LTC2962HUD#PBF', 'U44': 'TPS3898ADRYR',
 }
 PROFILES = {
     'x61_mini_a3': (1.0, True),
@@ -117,25 +123,28 @@ def resistance(parts, ref):
     return float(token.removesuffix('R'))
 
 
-def inspect_a3(nets, parts):
+def inspect_a3(nets, parts, dnp):
     for ref, mpn in MPNS.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
             raise ValueError(f'{ref}: expected {mpn}, observed {fitted_mpn or value}')
     for ref, expected in {'R3': 0, 'R4': 4700, 'R5': 100000, 'R20': 10000, 'R23': 4700,
-                          'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000}.items():
+                          'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000,
+                          'R167': 100000}.items():
         if resistance(parts, ref) != expected:
             raise ValueError(f'{ref}: expected {expected} ohms')
     connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT)
                    for net, pins in A3_NETS.items()}
     timing_parts = {}
-    for net, (pin, fitted) in CAPACITORS.items():
-        connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in fitted)}, exact=True)
-        for ref, (mpn, pf) in fitted.items():
+    for net, (pin, capacitors) in CAPACITORS.items():
+        connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
+        for ref, (mpn, pf) in capacitors.items():
             require_pins(nets, 'GND', {f'{ref}.2'})
             if parts[ref][2] != mpn:
                 raise ValueError(f'{ref}: expected {mpn}, observed {parts[ref][2]}')
-            timing_parts[ref] = {'part': mpn, 'capacitance_pf': pf, 'net': net}
+            if (ref in dnp) != (ref == 'C166'):
+                raise ValueError(f'{ref}: unexpected assembly status')
+            timing_parts[ref] = {'part': mpn, 'capacitance_pf': pf, 'net': net, 'fitted': ref not in dnp}
     dividers = {}
     for rail, tie, pin, upper, lower in DIVIDERS:
         sense = f'SENSE_{rail}'
@@ -153,22 +162,30 @@ def inspect_a3(nets, parts):
         dividers[rail] = {'sense_pin': pin, 'pickup': tie or 'CORE_1V1, R102.1',
                           'upper': {ref: resistance(parts, ref) for ref in upper},
                           'lower': {lower: resistance(parts, lower)}, 'nominal_fall_v': nominal_ref * ratio}
-    timing = startup_timing(nets, supervisor_mr_pin='4')
-    subtotal = timing['serial_subtotal_with_u43_estimate_ms']
-    # Equation 8 is a nominal curve. Adding its fixed term to the current-corner model
-    # is a sensitivity calculation, rather than a specification for the corner.
-    sensitivity = subtotal + 3 * .5
+    input_cap_nf = sum(row['capacitance_pf'] for row in timing_parts.values()
+                       if row['net'] == 'CT_VIN_MONITOR' and row['fitted']) / 1000
+    timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf)
+    del timing['tmp302_typical_startup_ms']
+    sensor_valid_min, sensor_valid_max = 20, 35  # TMP303 §7.5, after U42 VS crosses 1.4 V.
+    later_stages = timing['serial_subtotal_with_u43_estimate_ms'] - timing['u20_input_model_max_ms']
+    # The clocks run in parallel and start at different voltage thresholds. This
+    # comparison aligns their start times and excludes U44 propagation/settling.
+    aligned_subtotal = max(sensor_valid_max, timing['u20_input_model_max_ms']) + later_stages
     quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
     return {
         'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
         'timer_model_ms': {
-            **timing,
-            'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [.5 + c / .242 for c in (12.4, 1, 1)],
+            **{key: value for key, value in timing.items() if not key.startswith('serial_subtotal')},
+            'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [.5 + c / .242 for c in (input_cap_nf, 1, 1)],
             'u43_nominal_estimate_ms': 470 / 83,
-            'three_u20_fixed_terms_sensitivity_ms': sensitivity,
+            'tmp303_first_conversion_ms_after_1p4v': [sensor_valid_min, sensor_valid_max],
+            'stages_after_input_ok_model_ms': later_stages,
+            'aligned_start_analog_comparison_ms': aligned_subtotal,
+            'aligned_start_with_later_u20_offset_sensitivity_ms': aligned_subtotal + 2 * .5,
             'flash_payload_only_example_ms': quad_examples,
-            'illustrative_120ms_remaining_ms': [120 - sensitivity - x for x in reversed(quad_examples)],
         },
+        'input_ok_release_model': 'U20 CT2 and U42/U44 thermal permission must both release. '
+                                  'Their start voltages differ. Capture U42 OUT, TP7, TP35 and IO enable.',
         'flash_characterized_limits': {'read_supply_min_v': 1.7, 'supply_valid_to_first_cs_min_us': 20,
                                        'power_cycle_below_v': .8, 'power_cycle_min_us': 100},
         'reset_relationship': 'U7 follows host PERST_N when powered; U8 PROGRAM_N independently '
@@ -202,12 +219,18 @@ def inspect_b1(nets, _parts):
 def audit(cli):
     result = {}
     with TemporaryDirectory() as temp:
-        for key, inspector in (('A3', inspect_a3), ('B1', inspect_b1)):
+        for key in PROJECTS:
             project = PROJECTS[key]
             xml = Path(temp) / (key + '.xml')
             subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
                             str(project.with_suffix('.kicad_sch'))], check=True)
             nets, parts = read_netlist(xml)
+            if key == 'A3':
+                dnp = {comp.get('ref') for comp in ElementTree.parse(xml).findall('./components/comp')
+                       if comp.find("property[@name='dnp']") is not None}
+                inspection = inspect_a3(nets, parts, dnp)
+            else:
+                inspection = inspect_b1(nets, parts)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
             sources = sorted([*project.parent.glob('*.kicad_sch'), *project.parent.glob('*.kicad_sym'),
                               project.parent / 'sym-lib-table'])
@@ -216,7 +239,7 @@ def audit(cli):
                 'pcb_sha256': sha(project.with_suffix('.kicad_pcb').read_bytes()),
                 'net_membership_sha256': sha(json.dumps(canonical, sort_keys=True).encode()),
                 'net_count': len(nets),
-                **inspector(nets, parts),
+                **inspection,
             }
     return result
 
