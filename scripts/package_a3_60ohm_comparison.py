@@ -125,6 +125,7 @@ def package(work, review):
                 out.write(work/file,'Review/'+file)
             out.write(ROOT/'docs/manufacturing/a3-60ohm-comparison.md','START-HERE.md')
             out.write(ROOT/'docs/data/a3-pdn-staggered.json','Evidence/PDN-staggered.json')
+            out.write(ROOT/'docs/data/a3-c25-load-margins.json','Evidence/C25-load-margins.json')
             for file in ('erc.json','drc.json'):
                 out.write(snap/file,'Evidence/'+file)
             out.writestr('Evidence/verification.json',json.dumps(results,indent=2)+'\n')

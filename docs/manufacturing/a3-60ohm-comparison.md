@@ -14,6 +14,8 @@ Murata의 10 mVrms 전형 곡선에 0.80 × 0.95를 적용한 값은 1.155 V에�
 
 총 300 mA 및 TX 합계 60 mA 시차 부하 모델의 최저 감시·상한 여유는 비교본이 **+4.97 / +3.54 mV**다. 같은 동박의 120 Ω 구성은 **−4.22 / −4.98 mV**다. FB3의 2.2 MHz 감쇠는 60 Ω 사용 시 모델상 약 6.6 dB 줄어든다. 전류 한도·온도 조건에서 실제 C79/C81/C80/C161, TP37, U3 출력과 PCIe를 함께 시험한다. 비교본은 프로토타입 조립 및 계측용이다. [파형과 부품 조합](../a3-current-pdn.md#전류-제한을-유지한-시차-부하) · [초도 계측](../a3-b1-bring-up.md#11-v-부하-스텝-판정) · [제조사 곡선 판독값](../data/a3-c25-capacitance-screen.json)
 
+기존 C25의 17.03 / 19.25 µF 유효 용량으로 다시 계산한 세 비드 비교본의 최저 감시 여유는 **+5.32 / +5.46 mV**, 상한 여유는 **+4.03 / +4.09 mV**다. 17.03 µF에서 FB4·FB5만 변경한 판의 상한 여유는 **−0.79 mV**다. 세 비드 시험판을 기본판 옆에 비교할 초도 조립안으로 사용하고, 실물에서 2.2 MHz 스위칭 리플·전압 극값과 링크를 확인한다. [용량별 비교와 한계](../a3-current-pdn.md#실제-c25-품번의-용량과-부하-여유) · [전체 코너 데이터](../data/a3-c25-load-margins.json)
+
 공개 DigiKey 컷테이프 단가로 **5·10·20장에 필요한 15·30·60개는 약 $1.02, $1.79, $3.20**이다. 같은 PCB의 기판 가격과 조립비에는 기존 견적을 적용하고, 이 비교에 쓰는 부품 공급·교체 공임·배송·세금은 업체 견적에서 확인한다. [DigiKey 컷테이프](https://www.digikey.com/en/products/detail/tdk/MPZ1608Y600BTD25/5040325)
 
 [KiCad·BOM/CPL·CAM·STEP ZIP](../../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [상세 회로도](../../review/a3-direct-monitor/A3-60R-schematic.pdf#page=5) · [하면 3D](../../review/a3-direct-monitor/A3-60R-bottom.png) · [검사 결과](../../review/a3-direct-monitor/a3-60r-fab-check.json)

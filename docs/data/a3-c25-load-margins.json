@@ -1,0 +1,1839 @@
+{
+  "prior_conservative_C25_uF": 12.0,
+  "replacement_used": false,
+  "manufacturer_capacitance_curve": "docs/data/a3-c25-capacitance-screen.json",
+  "curve_bias_V": 1.155,
+  "curve_signal_rms_mV": 10,
+  "temperature_ranges_C": {
+    "-55_to_85": 17.030675,
+    "-20_to_85": 19.246459
+  },
+  "other_capacitors_and_regulator": "Same as saved A3 staggered-load model. 19.19 uF at U3 output.",
+  "measurements": [
+    "CORE_1V1",
+    "SERDES_1V1",
+    "RX_1V1",
+    "T10",
+    "T7"
+  ],
+  "source_resistances_mOhm": [
+    5,
+    35,
+    45
+  ],
+  "load_constraints_mA": {
+    "CORE_1V1": 300.0,
+    "SERDES_1V1": 100.0,
+    "RX_1V1": 30.0,
+    "T10": 60.0,
+    "T7": 60.0,
+    "TX_T7_plus_T10": 60.0,
+    "total": 300.0
+  },
+  "bead_corners_per_source_and_case": 64,
+  "ramp_edge_us": [
+    0.5,
+    10.0
+  ],
+  "ramp_start_delays_us": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    4.0,
+    8.0,
+    12.0,
+    16.0,
+    24.0,
+    32.0,
+    48.0,
+    64.0
+  ],
+  "published_comparison": {
+    "values": {
+      "base_120R": {
+        "monitor_margin_mV": [
+          -4.220461,
+          45,
+          "RX_1V1"
+        ],
+        "operating_upper_margin_mV": [
+          -4.984694,
+          5,
+          "SERDES_1V1"
+        ],
+        "operating_lower_margin_mV": [
+          16.340658,
+          45,
+          "RX_1V1"
+        ]
+      },
+      "base_RX_TX_60R": {
+        "monitor_margin_mV": [
+          2.10269,
+          45,
+          "SERDES_1V1"
+        ],
+        "operating_upper_margin_mV": [
+          -4.489784,
+          5,
+          "SERDES_1V1"
+        ],
+        "operating_lower_margin_mV": [
+          21.744831,
+          45,
+          "SERDES_1V1"
+        ]
+      },
+      "base_all_60R": {
+        "monitor_margin_mV": [
+          4.967707,
+          45,
+          "RX_1V1"
+        ],
+        "operating_upper_margin_mV": [
+          3.539316,
+          5,
+          "SERDES_1V1"
+        ],
+        "operating_lower_margin_mV": [
+          25.528825,
+          45,
+          "RX_1V1"
+        ]
+      }
+    },
+    "tuple": [
+      "margin_mV",
+      "source_mOhm",
+      "channel"
+    ]
+  },
+  "ideal_dc_shift_windows_relative_to_existing_U3": {
+    "base_120R": {
+      "curve_based": {
+        "lower_shift_mV": 3.909077,
+        "upper_shift_mV": -2.171133,
+        "nonempty": false
+      },
+      "including_12_uF": {
+        "lower_shift_mV": 4.220461,
+        "upper_shift_mV": -4.984694,
+        "nonempty": false
+      }
+    },
+    "base_RX_TX_60R": {
+      "curve_based": {
+        "lower_shift_mV": -5.386607,
+        "upper_shift_mV": -0.790649,
+        "nonempty": true
+      },
+      "including_12_uF": {
+        "lower_shift_mV": -2.10269,
+        "upper_shift_mV": -4.489784,
+        "nonempty": false
+      }
+    },
+    "base_all_60R": {
+      "curve_based": {
+        "lower_shift_mV": -5.323907,
+        "upper_shift_mV": 4.030683,
+        "nonempty": true
+      },
+      "including_12_uF": {
+        "lower_shift_mV": -4.967707,
+        "upper_shift_mV": 3.539316,
+        "nonempty": true
+      }
+    }
+  },
+  "curve_based_comparison": [
+    {
+      "assembly": "base_120R",
+      "c25_effective_uF": 17.030675,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": -3.909077,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -43.079573938057244,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.600000000000001,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -43.083343,
+            "maximum_delta_mV": 0.126367
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": -2.171133,
+          "source_mOhm": 35,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": 16.23295859525843,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.8,
+            "load_states_mA": [
+              [
+                0.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 35,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -27.349528,
+            "maximum_delta_mV": 16.237504
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 16.652042,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -43.079573938057244,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.600000000000001,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -43.083343,
+            "maximum_delta_mV": 0.126367
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.071025,
+            "operating_upper_margin_mV": 12.287413,
+            "monitor_margin_mV": 20.373518
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 36.601375,
+            "operating_upper_margin_mV": -1.17881,
+            "monitor_margin_mV": 16.959234
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 33.834993,
+            "operating_upper_margin_mV": -1.352393,
+            "monitor_margin_mV": 13.273875
+          },
+          "T10": {
+            "operating_lower_margin_mV": 34.108156,
+            "operating_upper_margin_mV": -1.93913,
+            "monitor_margin_mV": 14.466015
+          },
+          "T7": {
+            "operating_lower_margin_mV": 33.652376,
+            "operating_upper_margin_mV": -1.93913,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 35.854639,
+            "operating_upper_margin_mV": 11.163294,
+            "monitor_margin_mV": 8.157131
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 27.263752,
+            "operating_upper_margin_mV": 0.886866,
+            "monitor_margin_mV": 7.621611
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 20.486673,
+            "operating_upper_margin_mV": -2.171133,
+            "monitor_margin_mV": -0.074446
+          },
+          "T10": {
+            "operating_lower_margin_mV": 24.136583,
+            "operating_upper_margin_mV": -1.208734,
+            "monitor_margin_mV": 4.494442
+          },
+          "T7": {
+            "operating_lower_margin_mV": 23.680803,
+            "operating_upper_margin_mV": -1.208734,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 32.199631,
+            "operating_upper_margin_mV": 11.356438,
+            "monitor_margin_mV": 4.502123
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 24.369097,
+            "operating_upper_margin_mV": 1.866883,
+            "monitor_margin_mV": 4.726956
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 16.652042,
+            "operating_upper_margin_mV": -1.722451,
+            "monitor_margin_mV": -3.909077
+          },
+          "T10": {
+            "operating_lower_margin_mV": 21.305726,
+            "operating_upper_margin_mV": -0.222728,
+            "monitor_margin_mV": 1.663585
+          },
+          "T7": {
+            "operating_lower_margin_mV": 20.849946,
+            "operating_upper_margin_mV": -0.222728,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    },
+    {
+      "assembly": "base_120R",
+      "c25_effective_uF": 19.246459,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": -3.790039,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -42.960536027277904,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.600000000000001,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -42.965813,
+            "maximum_delta_mV": 0.152616
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": -2.027709,
+          "source_mOhm": 35,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": 16.089534734078786,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.8,
+            "load_states_mA": [
+              [
+                0.0,
+                100.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 35,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -27.371621,
+            "maximum_delta_mV": 16.093566
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 16.77108,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -42.960536027277904,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 12.600000000000001,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              390,
+              390
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              15,
+              15
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_120R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -42.965813,
+            "maximum_delta_mV": 0.152616
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.135851,
+            "operating_upper_margin_mV": 12.288398,
+            "monitor_margin_mV": 20.438343
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 37.996835,
+            "operating_upper_margin_mV": 0.160872,
+            "monitor_margin_mV": 18.354695
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 33.902765,
+            "operating_upper_margin_mV": -1.318463,
+            "monitor_margin_mV": 13.341647
+          },
+          "T10": {
+            "operating_lower_margin_mV": 34.169107,
+            "operating_upper_margin_mV": -1.851375,
+            "monitor_margin_mV": 14.526966
+          },
+          "T7": {
+            "operating_lower_margin_mV": 33.713327,
+            "operating_upper_margin_mV": -1.851375,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 35.924704,
+            "operating_upper_margin_mV": 11.280289,
+            "monitor_margin_mV": 8.227196
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 28.637092,
+            "operating_upper_margin_mV": 2.135437,
+            "monitor_margin_mV": 8.994952
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 20.599608,
+            "operating_upper_margin_mV": -2.027709,
+            "monitor_margin_mV": 0.03849
+          },
+          "T10": {
+            "operating_lower_margin_mV": 24.403936,
+            "operating_upper_margin_mV": -0.889373,
+            "monitor_margin_mV": 4.761795
+          },
+          "T7": {
+            "operating_lower_margin_mV": 23.948155,
+            "operating_upper_margin_mV": -0.889373,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 32.27312,
+            "operating_upper_margin_mV": 11.490201,
+            "monitor_margin_mV": 4.575612
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 25.755178,
+            "operating_upper_margin_mV": 3.111585,
+            "monitor_margin_mV": 6.113037
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 16.77108,
+            "operating_upper_margin_mV": -1.571375,
+            "monitor_margin_mV": -3.790039
+          },
+          "T10": {
+            "operating_lower_margin_mV": 21.455171,
+            "operating_upper_margin_mV": 0.164513,
+            "monitor_margin_mV": 1.813031
+          },
+          "T7": {
+            "operating_lower_margin_mV": 20.999391,
+            "operating_upper_margin_mV": 0.164513,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    },
+    {
+      "assembly": "base_RX_TX_60R",
+      "c25_effective_uF": 17.030675,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": 5.386607,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.78388990298055,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              13,
+              13
+            ],
+            "L_corner": [
+              0,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.78389,
+            "maximum_delta_mV": -10.25252
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": -0.790649,
+          "source_mOhm": 5,
+          "channel": "SERDES_1V1",
+          "corner": {
+            "value_mV": 14.852475086118858,
+            "edge_us": 0.5,
+            "delay_us": 8.0,
+            "observation_us": 17.6,
+            "load_states_mA": [
+              [
+                210.0,
+                0.0,
+                30.0,
+                60.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              39,
+              39
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              1,
+              1
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 5,
+            "channel": "SERDES_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -15.514214,
+            "maximum_delta_mV": 14.852475
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 25.494678,
+          "source_mOhm": 45,
+          "channel": "SERDES_1V1",
+          "corner": {
+            "value_mV": -34.202874666898005,
+            "edge_us": 0.5,
+            "delay_us": 8.0,
+            "observation_us": 16.8,
+            "load_states_mA": [
+              [
+                0.0,
+                100.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                210.0,
+                0.0,
+                30.0,
+                60.0,
+                0.0
+              ],
+              [
+                200.0,
+                100.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              13,
+              13
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 45,
+            "channel": "SERDES_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -34.203458,
+            "maximum_delta_mV": 0.98333
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.508072,
+            "operating_upper_margin_mV": 12.485254,
+            "monitor_margin_mV": 20.810564
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 37.150124,
+            "operating_upper_margin_mV": -0.790649,
+            "monitor_margin_mV": 17.507983
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 40.611543,
+            "operating_upper_margin_mV": 5.474499,
+            "monitor_margin_mV": 20.050424
+          },
+          "T10": {
+            "operating_lower_margin_mV": 40.096621,
+            "operating_upper_margin_mV": 4.197413,
+            "monitor_margin_mV": 20.45448
+          },
+          "T7": {
+            "operating_lower_margin_mV": 39.64084,
+            "operating_upper_margin_mV": 4.197413,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 36.713688,
+            "operating_upper_margin_mV": 11.777007,
+            "monitor_margin_mV": 9.01618
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 28.369478,
+            "operating_upper_margin_mV": 1.772403,
+            "monitor_margin_mV": 8.727337
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 29.321956,
+            "operating_upper_margin_mV": 5.735023,
+            "monitor_margin_mV": 8.760837
+          },
+          "T10": {
+            "operating_lower_margin_mV": 31.169858,
+            "operating_upper_margin_mV": 5.715262,
+            "monitor_margin_mV": 11.527717
+          },
+          "T7": {
+            "operating_lower_margin_mV": 30.714078,
+            "operating_upper_margin_mV": 5.715262,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 33.203396,
+            "operating_upper_margin_mV": 11.742815,
+            "monitor_margin_mV": 5.505889
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 25.494678,
+            "operating_upper_margin_mV": 2.792629,
+            "monitor_margin_mV": 5.852538
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 25.947726,
+            "operating_upper_margin_mV": 6.147525,
+            "monitor_margin_mV": 5.386607
+          },
+          "T10": {
+            "operating_lower_margin_mV": 28.0908,
+            "operating_upper_margin_mV": 5.983822,
+            "monitor_margin_mV": 8.448659
+          },
+          "T7": {
+            "operating_lower_margin_mV": 27.635019,
+            "operating_upper_margin_mV": 5.983822,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    },
+    {
+      "assembly": "base_RX_TX_60R",
+      "c25_effective_uF": 19.246459,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": 5.520458,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.65003982809109,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              13,
+              13
+            ],
+            "L_corner": [
+              0,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.65004,
+            "maximum_delta_mV": -10.24159
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": 0.511261,
+          "source_mOhm": 5,
+          "channel": "SERDES_1V1",
+          "corner": {
+            "value_mV": 13.550565354285283,
+            "edge_us": 0.5,
+            "delay_us": 8.0,
+            "observation_us": 17.900000000000002,
+            "load_states_mA": [
+              [
+                210.0,
+                0.0,
+                30.0,
+                60.0,
+                0.0
+              ],
+              [
+                0.0,
+                100.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              390,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              39,
+              39
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              1,
+              1
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 5,
+            "channel": "SERDES_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -14.920577,
+            "maximum_delta_mV": 13.550801
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 26.081576,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.65003982809109,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              15,
+              13,
+              13
+            ],
+            "L_corner": [
+              0,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_RX_TX_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.65004,
+            "maximum_delta_mV": -10.24159
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.553806,
+            "operating_upper_margin_mV": 12.527918,
+            "monitor_margin_mV": 20.856298
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 38.508197,
+            "operating_upper_margin_mV": 0.511261,
+            "monitor_margin_mV": 18.866056
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 40.67285,
+            "operating_upper_margin_mV": 5.531077,
+            "monitor_margin_mV": 20.111731
+          },
+          "T10": {
+            "operating_lower_margin_mV": 40.186671,
+            "operating_upper_margin_mV": 4.293245,
+            "monitor_margin_mV": 20.54453
+          },
+          "T7": {
+            "operating_lower_margin_mV": 39.730891,
+            "operating_upper_margin_mV": 4.293245,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 36.815596,
+            "operating_upper_margin_mV": 11.947321,
+            "monitor_margin_mV": 9.118088
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 29.718112,
+            "operating_upper_margin_mV": 2.991143,
+            "monitor_margin_mV": 10.075971
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 29.443885,
+            "operating_upper_margin_mV": 5.70898,
+            "monitor_margin_mV": 8.882767
+          },
+          "T10": {
+            "operating_lower_margin_mV": 31.127966,
+            "operating_upper_margin_mV": 5.813771,
+            "monitor_margin_mV": 11.485826
+          },
+          "T7": {
+            "operating_lower_margin_mV": 30.672186,
+            "operating_upper_margin_mV": 5.813771,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 33.315773,
+            "operating_upper_margin_mV": 11.910157,
+            "monitor_margin_mV": 5.618265
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 26.865,
+            "operating_upper_margin_mV": 4.018673,
+            "monitor_margin_mV": 7.222859
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 26.081576,
+            "operating_upper_margin_mV": 6.116032,
+            "monitor_margin_mV": 5.520458
+          },
+          "T10": {
+            "operating_lower_margin_mV": 28.218658,
+            "operating_upper_margin_mV": 6.05239,
+            "monitor_margin_mV": 8.576517
+          },
+          "T7": {
+            "operating_lower_margin_mV": 27.762878,
+            "operating_upper_margin_mV": 6.05239,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    },
+    {
+      "assembly": "base_all_60R",
+      "c25_effective_uF": 17.030675,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": 5.323907,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.84659028296312,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.84659,
+            "maximum_delta_mV": -10.255948
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": 4.030683,
+          "source_mOhm": 5,
+          "channel": "T10",
+          "corner": {
+            "value_mV": 10.031142875278022,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 11.3,
+            "load_states_mA": [
+              [
+                170.0,
+                100.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              80,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              0,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 5,
+            "channel": "T10",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -11.545436,
+            "maximum_delta_mV": 10.037996
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 25.885026,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.84659028296312,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.84659,
+            "maximum_delta_mV": -10.255948
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.494452,
+            "operating_upper_margin_mV": 12.822085,
+            "monitor_margin_mV": 20.796944
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 44.327222,
+            "operating_upper_margin_mV": 6.180121,
+            "monitor_margin_mV": 24.685081
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 40.588811,
+            "operating_upper_margin_mV": 5.454886,
+            "monitor_margin_mV": 20.027692
+          },
+          "T10": {
+            "operating_lower_margin_mV": 40.076011,
+            "operating_upper_margin_mV": 4.030683,
+            "monitor_margin_mV": 20.433871
+          },
+          "T7": {
+            "operating_lower_margin_mV": 39.620231,
+            "operating_upper_margin_mV": 4.030683,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 37.397803,
+            "operating_upper_margin_mV": 12.876135,
+            "monitor_margin_mV": 9.700295
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 35.668929,
+            "operating_upper_margin_mV": 8.567325,
+            "monitor_margin_mV": 16.026788
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 29.266796,
+            "operating_upper_margin_mV": 5.995833,
+            "monitor_margin_mV": 8.705677
+          },
+          "T10": {
+            "operating_lower_margin_mV": 31.109441,
+            "operating_upper_margin_mV": 6.265087,
+            "monitor_margin_mV": 11.4673
+          },
+          "T7": {
+            "operating_lower_margin_mV": 30.653661,
+            "operating_upper_margin_mV": 6.265087,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 34.061463,
+            "operating_upper_margin_mV": 13.124067,
+            "monitor_margin_mV": 6.363955
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 33.259173,
+            "operating_upper_margin_mV": 9.905965,
+            "monitor_margin_mV": 13.617032
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 25.885026,
+            "operating_upper_margin_mV": 6.436423,
+            "monitor_margin_mV": 5.323907
+          },
+          "T10": {
+            "operating_lower_margin_mV": 28.022603,
+            "operating_upper_margin_mV": 7.295464,
+            "monitor_margin_mV": 8.380463
+          },
+          "T7": {
+            "operating_lower_margin_mV": 27.566823,
+            "operating_upper_margin_mV": 7.295464,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    },
+    {
+      "assembly": "base_all_60R",
+      "c25_effective_uF": 19.246459,
+      "margins": {
+        "monitor_margin_mV": {
+          "margin_mV": 5.457601,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.71289661251864,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.712897,
+            "maximum_delta_mV": -10.244982
+          }
+        },
+        "operating_upper_margin_mV": {
+          "margin_mV": 4.089077,
+          "source_mOhm": 5,
+          "channel": "T10",
+          "corner": {
+            "value_mV": 9.972748659626221,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 11.4,
+            "load_states_mA": [
+              [
+                170.0,
+                100.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                60.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              80,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              0,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 5,
+            "channel": "T10",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -11.576292,
+            "maximum_delta_mV": 9.979083
+          }
+        },
+        "operating_lower_margin_mV": {
+          "margin_mV": 26.018719,
+          "source_mOhm": 45,
+          "channel": "RX_1V1",
+          "corner": {
+            "value_mV": -33.71289661251864,
+            "edge_us": 0.5,
+            "delay_us": 4.0,
+            "observation_us": 10.8,
+            "load_states_mA": [
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ],
+              [
+                140.0,
+                100.0,
+                0.0,
+                0.0,
+                60.0
+              ],
+              [
+                270.0,
+                0.0,
+                30.0,
+                0.0,
+                0.0
+              ]
+            ],
+            "bead_inductance_nH": [
+              180,
+              180,
+              180
+            ],
+            "bead_DCR_mOhm": [
+              13,
+              13,
+              13
+            ],
+            "L_corner": [
+              1,
+              1,
+              1
+            ],
+            "DCR_corner": [
+              0,
+              0,
+              0
+            ]
+          },
+          "witness": {
+            "name": "base_all_60R",
+            "source_mOhm": 45,
+            "channel": "RX_1V1",
+            "waveform": null,
+            "worst_load_total_mA": 300.0,
+            "worst_TX_load_mA": 60.0,
+            "minimum_delta_mV": -33.712897,
+            "maximum_delta_mV": -10.244982
+          }
+        }
+      },
+      "summary_by_source_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 48.544602,
+            "operating_upper_margin_mV": 12.805408,
+            "monitor_margin_mV": 20.847094
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 44.793623,
+            "operating_upper_margin_mV": 7.024399,
+            "monitor_margin_mV": 25.151482
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 40.650328,
+            "operating_upper_margin_mV": 5.511708,
+            "monitor_margin_mV": 20.08921
+          },
+          "T10": {
+            "operating_lower_margin_mV": 40.133428,
+            "operating_upper_margin_mV": 4.089077,
+            "monitor_margin_mV": 20.491287
+          },
+          "T7": {
+            "operating_lower_margin_mV": 39.677648,
+            "operating_upper_margin_mV": 4.089077,
+            "monitor_margin_mV": null
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 37.498133,
+            "operating_upper_margin_mV": 12.842816,
+            "monitor_margin_mV": 9.800625
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 36.301468,
+            "operating_upper_margin_mV": 9.39729,
+            "monitor_margin_mV": 16.659327
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 29.38864,
+            "operating_upper_margin_mV": 5.924318,
+            "monitor_margin_mV": 8.827522
+          },
+          "T10": {
+            "operating_lower_margin_mV": 31.252107,
+            "operating_upper_margin_mV": 6.513655,
+            "monitor_margin_mV": 11.609967
+          },
+          "T7": {
+            "operating_lower_margin_mV": 30.796327,
+            "operating_upper_margin_mV": 6.513655,
+            "monitor_margin_mV": null
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "operating_lower_margin_mV": 34.168958,
+            "operating_upper_margin_mV": 13.131026,
+            "monitor_margin_mV": 6.47145
+          },
+          "SERDES_1V1": {
+            "operating_lower_margin_mV": 33.686434,
+            "operating_upper_margin_mV": 10.73303,
+            "monitor_margin_mV": 14.044293
+          },
+          "RX_1V1": {
+            "operating_lower_margin_mV": 26.018719,
+            "operating_upper_margin_mV": 6.349956,
+            "monitor_margin_mV": 5.457601
+          },
+          "T10": {
+            "operating_lower_margin_mV": 28.182668,
+            "operating_upper_margin_mV": 7.434343,
+            "monitor_margin_mV": 8.540527
+          },
+          "T7": {
+            "operating_lower_margin_mV": 27.726888,
+            "operating_upper_margin_mV": 7.434343,
+            "monitor_margin_mV": null
+          }
+        }
+      }
+    }
+  ],
+  "scope": "Typical C25 curves with engineering derating. Passive model with bounded source resistance; hardware loop impedance, capacitive tolerance and aging remain first-article measurements."
+}

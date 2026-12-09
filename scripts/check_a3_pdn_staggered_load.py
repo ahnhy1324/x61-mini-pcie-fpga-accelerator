@@ -89,12 +89,19 @@ def find_extrema(dc, step, delay):
     return best
 
 
-def scan(task):
-    mesh, name, source, lc, rc = task
+def configured_model(mesh, name, source, lc, rc, c25_uF=None):
     supply, local, l, r = passive_model(mesh, CONFIGURATIONS[name], source, lc, rc)
-    if name in C25_EFFECTIVE_UF:
+    if c25_uF is None:
+        c25_uF = C25_EFFECTIVE_UF.get(name)
+    if c25_uF is not None:
         core, branches, bulk, *regulator = supply
-        supply = core, branches, (C25_EFFECTIVE_UF[name], *bulk[1:]), *regulator
+        supply = core, branches, (c25_uF, *bulk[1:]), *regulator
+    return supply, local, l, r
+
+
+def scan(task):
+    mesh, name, source, lc, rc, *capacitance = task
+    supply, local, l, r = configured_model(mesh, name, source, lc, rc, *capacitance)
     # Each entry retains the voltage plus a legal witness: A, B and C load,
     # common ramp time, offset of ramp starts and observation time.
     high = [None] * len(MEASUREMENTS)
@@ -145,8 +152,9 @@ def summarize(corners, target):
     return result
 
 
-def witness(mesh, name, source, row, channel, csv_path):
-    supply, local, _, _ = passive_model(mesh, CONFIGURATIONS[name], source, row['L_corner'], row['DCR_corner'])
+def witness(mesh, name, source, row, channel, csv_path=None, *, c25_uF=None):
+    supply, local, _, _ = configured_model(
+        mesh, name, source, row['L_corner'], row['DCR_corner'], c25_uF)
     a, b, c = np.asarray(row['load_states_mA']) * .001
     edge, delay = row['edge_us'], row['delay_us']
     _, _, time, voltage = simulate(*supply, a, b, edge, duration_us=SIMULATION_US,
@@ -159,14 +167,15 @@ def witness(mesh, name, source, row, channel, csv_path):
     i = MEASUREMENTS.index(channel)
     at = round(row['observation_us'] / MODEL_STEP_US)
     assert abs(row['value_mV'] - voltage[at, i]) < 1e-7, (name, source, channel)
-    with csv_path.open('w', encoding='utf-8', newline='') as stream:
-        writer = csv.writer(stream)
-        writer.writerow(['time_us', *(f'load_{name}_mA' for name in MEASUREMENTS), 'load_total_mA',
-                         *(f'delta_{name}_mV' for name in MEASUREMENTS)])
-        for t, amps, dp in zip(time[::4], load[::4], voltage[::4, :5]):
-            writer.writerow([round(t, 2), *np.round(amps * 1e3, 6), round(amps.sum() * 1e3, 6),
-                             *np.round(dp, 9)])
-    return {'name': name, 'source_mOhm': source, 'channel': channel, 'waveform': csv_path.name,
+    if csv_path is not None:
+        with csv_path.open('w', encoding='utf-8', newline='') as stream:
+            writer = csv.writer(stream)
+            writer.writerow(['time_us', *(f'load_{name}_mA' for name in MEASUREMENTS), 'load_total_mA',
+                             *(f'delta_{name}_mV' for name in MEASUREMENTS)])
+            for t, amps, dp in zip(time[::4], load[::4], voltage[::4, :5]):
+                writer.writerow([round(t, 2), *np.round(amps * 1e3, 6), round(amps.sum() * 1e3, 6),
+                                 *np.round(dp, 9)])
+    return {'name': name, 'source_mOhm': source, 'channel': channel, 'waveform': csv_path.name if csv_path else None,
             'worst_load_total_mA': round(float(load.sum(axis=1).max()*1e3), 6),
             'worst_TX_load_mA': round(float(load[:, 3:].sum(axis=1).max()*1e3), 6),
             'minimum_delta_mV': round(float(voltage[:, i].min()), 6),

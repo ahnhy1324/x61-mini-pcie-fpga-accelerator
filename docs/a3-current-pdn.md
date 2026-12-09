@@ -119,6 +119,20 @@ ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추
 
 기본 PCB에서 세 비드를 60 Ω으로 바꾸는 실장과 **FB3 120 Ω을 유지하면서 C25 용량을 확보**하는 실장을 비교한다. 전자는 기존 랜드를 사용하고 FB3의 2.2 MHz 감쇠가 약 6.6 dB 줄어든다. 후자의 24 µF는 **1.1 V 바이어스, 온도, 실장 후 상태의 유효 용량 목표**다. 현재 C25의 47 µF 명목값만으로 충족을 판단할 수 없다. 현행 C25는 제조사 전형 곡선에 공차와 감산을 적용하면 1.155 V·10 mVrms·−20~85°C에서 19.25 µF다. FB3–FB5 60 Ω 비교 조립본의 KiCad·CAM·BOM/CPL과 3D를 준비했다. 실제 C25 유효 용량, U3 루프 응답, U43 감시, EMI와 PCIe를 계측한 뒤 실장을 확정한다. [비교 조립본과 C25 검토](manufacturing/a3-60ohm-comparison.md) · [Murata 수치](data/a3-c25-capacitance-screen.json) [Lattice 권장 FB3 필터](https://www.latticesemi.com/api/document/download?id=50482#page=11) · [C25 Murata 바이어스 자료](https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM188R60J476ME15D%22%5D&partnumbers=%5B%22GRM188R60J476ME15%22%5D&rgear=suaykx&rgearinfo=com)
 
+## 실제 C25 품번의 용량과 부하 여유
+
+현행 BOM의 C25는 Murata GRM188R60J476ME15D다. −55~85°C 및 −20~85°C에서 1.155 V 바이어스, 10 mVrms 전형 데이터에 공차 20%와 추가 여유 5%를 곱하면 유효 용량은 **17.03 / 19.25 µF**다. 12 µF는 기존 보수 시험값이다. 이 값들은 FB3 뒤의 C25에만 적용하며, U3 출력의 C12·C13·C14 저장 용량은 기존 **19.19 µF**로 유지했다. 전류 상한 300 mA, TX 합 60 mA와 같은 동박·시차 조건에서 비드 조합별 64개 코너 및 소스 5/35/45 mΩ을 대조했다. [제조사 곡선 판독값](data/a3-c25-capacitance-screen.json) · [코너와 직접 재적분한 부하 상태](data/a3-c25-load-margins.json) · [Murata 부품 사양](https://www.mouser.com/datasheet/2/281/1/GRM188R60J476ME15_01A-1985737.pdf#page=1)
+
+| 비교 조립 | 최저 U43 하강 문턱 여유 · 17.03 / 19.25 µF | 최저 1.155 V 상한 여유 · 17.03 / 19.25 µF |
+| --- | ---: | ---: |
+| 기본 FB3–FB5 120 Ω | −3.91 / −3.79 mV · RX | −2.17 / −2.03 mV · RX |
+| FB4·FB5만 60 Ω | +5.39 / +5.52 mV · RX | −0.79 / +0.51 mV · SERDES |
+| FB3–FB5 60 Ω | +5.32 / +5.46 mV · RX | +4.03 / +4.09 mV · TX T10 |
+
+12 µF까지 포함하면 기본 조립은 최저 전압을 보호하는 데 U3를 **4.22 mV 이상 올려야** 하고, 상한을 지키는 데 **4.98 mV 이상 내려야** 한다. FB4·FB5만 60 Ω으로 바꿔도 12 µF에서는 저전압 여유가 허용하는 하향 폭이 2.10 mV인 데 비해 상한에 필요한 하향 폭은 4.49 mV다. U3 출력의 이상적 DC 오프셋을 옮기는 민감도에서 두 조합 모두 가능한 범위가 없다. 이 계산은 기존 전압·리플 여유를 일괄 이동시키며, 저항 변경 후 루프 응답은 별도 변수다.
+
+세 비드를 60 Ω으로 실장한 시험판은 세 C25 조건 모두에서 두 여유가 양수다. 현행 C25 그대로 사용할 비교 조립은 이 판을 우선한다. 초도품에서는 C79의 저전압과 TP37, C80의 T10 피크, C81의 2.2 MHz 리플·고조파를 같이 기록한다. 기본판의 120 Ω 구성과 같은 부하·온도에서 비교하고, X61 장착 상태에서 PCIe 재기동과 오류를 확인한다. [60 Ω 비교 조립 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [실물 판정과 측정점](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+
 ## 재계산
 
 저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)
@@ -128,4 +142,5 @@ kicad-cli sch export netlist --format kicadxml --output /tmp/a3-pdn.xml hardware
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_options.py --ports docs/data/a3-current-pdn-ports.json --netlist /tmp/a3-pdn.xml --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output /tmp/a3-pdn-comparison.json --jobs 4
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_tx_shared_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-tx-shared-load.json --jobs 4
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_staggered_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-pdn-staggered.json --waveforms /tmp/a3-pdn-waves --jobs 4
+OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_c25_margin.py --output /tmp/a3-c25-load-margins.json --jobs 4
 ```
