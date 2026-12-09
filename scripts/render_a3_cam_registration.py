@@ -23,24 +23,35 @@ def render(board_path, cam_dir, output):
     stack = LayerStack.from_files([*cam_dir.glob('*.gbr'), *cam_dir.glob('*.drl')])
     copper = stack.graphic_layers['top', 'copper']
     mask = stack.graphic_layers['top', 'mask']
+    paste = stack.graphic_layers['top', 'paste']
     board = pcbnew.LoadBoard(str(board_path))
+    bga = board.FindFootprintByReference('U1')
     lands = {
-        (round(pcbnew.ToMM(pad.GetPosition().x), 6), round(pcbnew.ToMM(pad.GetPosition().y), 6))
-        for pad in board.FindFootprintByReference('U1').Pads()
+        tuple(round(value, 6) for value in pcbnew.ToMM(pad.GetPosition())): pad
+        for pad in bga.Pads()
     }
     assert len(lands) == 381
-    for layer, attribute, diameter in [(copper, '.P', .40), (mask, '.C', .55)]:
+
+    diameters = {}
+    for name, layer, margin in (
+        ('Cu', copper, lambda pad: 0),
+        ('mask', mask, lambda pad: pad.GetSolderMaskExpansion(pcbnew.F_Mask)),
+        ('paste', paste, lambda pad: pad.GetSolderPasteMargin(pcbnew.F_Paste).x),
+    ):
+        sizes = {round(pcbnew.ToMM(pad.GetSize().x + 2 * margin(pad)), 6) for pad in lands.values()}
+        assert len(sizes) == 1, (name, sizes)
+        diameter = diameters[name] = sizes.pop()
         hits = Counter()
         for shape in layer.objects:
             if not isinstance(shape, Flash) or not isinstance(shape.aperture, CircleAperture):
                 continue
-            if shape.attrs.get(attribute, (None,))[0] != 'U1':
+            if name == 'Cu' and shape.attrs.get('.P', (None,))[0] != 'U1':
                 continue
             flash = shape.converted(MM)
             center = (round(flash.x, 6), round(-flash.y, 6))
             if center in lands and abs(flash.aperture.equivalent_width(MM) - diameter) < 1e-6:
                 hits[center] += 1
-        assert hits == Counter(lands), (layer, hits.total())
+        assert hits == Counter(lands.keys()), (name, hits.total())
 
     layers = [
         ('F.Cu', copper, '#dd824f'),
@@ -56,7 +67,8 @@ def render(board_path, cam_dir, output):
         for label, layer, color in layers
     )
     drill_count = len(stack.drill_pth.objects) + len(stack.drill_npth.objects)
-    marks = ''.join(f'<circle cx="{x}" cy="{y}" r="0.20"/>' for x, y in sorted(lands))
+    radius = diameters['Cu'] / 2
+    marks = ''.join(f'<circle cx="{x}" cy="{y}" r="{radius}"/>' for x, y in sorted(lands))
     legend_items = [(label, color) for label, _, color in layers] + [('U1 KiCad pad outline', '#94f5ff')]
     legend = ''.join(
         f'<text x="132" y="{75.6 + index * 1.32}" font-size="0.66" fill="{color}">{label}</text>'
@@ -71,8 +83,8 @@ def render(board_path, cam_dir, output):
 <text x="100" y="68.4" font-size="0.66">8-layer routed PCB · shared absolute coordinates in mm</text>
 <text x="132" y="73.8" font-size="0.8" font-weight="700">Overlaid layers</text>
 {legend}
-<text x="132" y="86.5" font-size="0.62">381 U1 pad and mask centers</text>
-<text x="132" y="87.8" font-size="0.62">0.40 mm Cu / 0.55 mm mask</text>
+<text x="132" y="86.5" font-size="0.62">381 U1 Cu / mask / paste centers</text>
+<text x="132" y="87.8" font-size="0.62">{diameters['Cu']:.2f} Cu / {diameters['mask']:.2f} mask / {diameters['paste']:.2f} paste</text>
 <text x="132" y="89.1" font-size="0.62">{drill_count} drill / slot records</text>
 </g></svg>'''
     output.write_bytes(svg_to_bytes(svg_string=svg, width=1600))

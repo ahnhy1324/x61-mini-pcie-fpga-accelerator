@@ -175,6 +175,76 @@
       },
       "assembly_step_entities_equivalent": 173993,
       "scope": "Tool diameter and radial registration/etch allowances are analysis cases. Supplier CAM and acceptance are pending."
+    },
+    "type_vii_update": {
+      "updated_land_count": 21,
+      "enlarged_by_drill": {
+        "0.2": 19,
+        "0.15": 2
+      },
+      "updated_land_count_over_u1": 3,
+      "min_remaining_ring_loss_budget_um": 22.3,
+      "minimum_changed_land_to_foreign_copper_mm": 0.1426524,
+      "ring_screen_below_before_after_plus32um_20um": [
+        541,
+        520
+      ],
+      "type_vii_below_before_after_plus32um_20um": [
+        147,
+        126
+      ],
+      "reference_windows_compared": 60,
+      "reference_planes_mm2_before_after": [
+        {
+          "In1.Cu": 996.4282181,
+          "In6.Cu": 988.1181158
+        },
+        {
+          "In1.Cu": 995.9287994,
+          "In6.Cu": 987.6358131
+        }
+      ],
+      "minimum_nominal_foreign_copper_to_tool_at_plus32um_mm": 0.21394451,
+      "cam_verified": {
+        "copper_layers": [
+          "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+          "REVIEW_ONLY_x61_accel-In6_Cu.gbr"
+        ],
+        "matching_noncopper_layers": 5,
+        "drills_and_slots": 656,
+        "BGA_copper_flashes": 381,
+        "BGA_copper_diameter_mm": 0.4,
+        "BGA_apertures": {
+          "F_Mask": {
+            "old_diameter_mm": 0.55,
+            "new_diameter_mm": 0.3,
+            "count": 381
+          },
+          "F_Paste": {
+            "old_diameter_mm": 0.4,
+            "new_diameter_mm": 0.3,
+            "count": 381
+          }
+        },
+        "ipc_land_width_records_changed": 21
+      },
+      "bga_stencil": {
+        "thickness_mm_example": 0.1,
+        "circular_aperture_area_ratio": 0.7499999999999999,
+        "screened_mask_registration_mm": 0.025,
+        "screened_copper_edge_loss_mm": 0.01,
+        "minimum_overlap_radial_mm": 0.015,
+        "minimum_shifted_mask_edge_to_foreign_top_copper_mm": 0.1525,
+        "mask_web_mm": 0.5
+      },
+      "scope": "Dimensional assessment of A3 plots and the Type VII CAM list, pending supplier process and assembled board tests.",
+      "mechanical_step_entities_matched": 173993
     }
   },
   "fabrication": {
@@ -192,7 +262,10 @@
       "U1": {
         "copper_and_mask_land_count": 381,
         "paste_land_count": 381,
-        "dnp": false
+        "dnp": false,
+        "copper_diameter_mm": 0.4,
+        "mask_diameter_mm": 0.3,
+        "paste_diameter_mm": 0.3
       },
       "U42": {
         "copper_and_mask_land_count": 6,

@@ -2,6 +2,8 @@
 
 The schematic embeds KiCad 9.0.7 library assets. A2 derives `Mini_PCIe_Card_A2` from `Connector:Bus_PCI_Express_Mini`, correcting host-facing pin directions and removing the socket-specific MP pin. Device R/C/L/FerriteBead, Connector TestPoint and power PWR_FLAG symbols are also embedded. Standard KiCad footprints are embedded in the PCB.
 
+The A3 local Lattice_BG381_17x17_P0.8mm_SMD_Mask0.30_Paste0.30 footprint is derived from the KiCad 9.0.7 caBGA-381 library footprint. The project adds solder mask and stencil allowances for the exact Lattice package and uses the same package STEP placement. Attribution and the KiCad libraries exception apply to the derivative footprint. [KiCad footprint source](https://gitlab.com/kicad/libraries/kicad-footprints) · [Lattice assembly geometry](https://www.latticesemi.com/api/document/download?id=671#page=13)
+
 Source: https://gitlab.com/kicad/libraries/kicad-symbols
 
 KiCad library assets are distributed under CC-BY-SA 4.0 with the KiCad libraries exception. See the upstream license and exception:

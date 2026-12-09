@@ -1,0 +1,371 @@
+{
+  "updated_land_count": 21,
+  "enlarged_by_drill": {
+    "0.2": 19,
+    "0.15": 2
+  },
+  "updated_land_count_over_u1": 3,
+  "min_remaining_ring_loss_budget_um": 22.3,
+  "minimum_changed_land_to_foreign_copper_mm": 0.1426524,
+  "ring_screen_below_before_after_plus32um_20um": [
+    541,
+    520
+  ],
+  "type_vii_below_before_after_plus32um_20um": [
+    147,
+    126
+  ],
+  "reference_windows_compared": 60,
+  "reference_planes_mm2_before_after": [
+    {
+      "In1.Cu": 996.4282181,
+      "In6.Cu": 988.1181158
+    },
+    {
+      "In1.Cu": 995.9287994,
+      "In6.Cu": 987.6358131
+    }
+  ],
+  "minimum_nominal_foreign_copper_to_tool_at_plus32um_mm": 0.21394451,
+  "cam_verified": {
+    "copper_layers": [
+      "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+      "REVIEW_ONLY_x61_accel-In6_Cu.gbr"
+    ],
+    "matching_noncopper_layers": 5,
+    "drills_and_slots": 656,
+    "BGA_copper_flashes": 381,
+    "BGA_copper_diameter_mm": 0.4,
+    "BGA_apertures": {
+      "F_Mask": {
+        "old_diameter_mm": 0.55,
+        "new_diameter_mm": 0.3,
+        "count": 381
+      },
+      "F_Paste": {
+        "old_diameter_mm": 0.4,
+        "new_diameter_mm": 0.3,
+        "count": 381
+      }
+    },
+    "ipc_land_width_records_changed": 21
+  },
+  "bga_stencil": {
+    "thickness_mm_example": 0.1,
+    "circular_aperture_area_ratio": 0.7499999999999999,
+    "screened_mask_registration_mm": 0.025,
+    "screened_copper_edge_loss_mm": 0.01,
+    "minimum_overlap_radial_mm": 0.015,
+    "minimum_shifted_mask_edge_to_foreign_top_copper_mm": 0.1525,
+    "mask_web_mm": 0.5
+  },
+  "land_locations_mm": [
+    {
+      "point_mm": [
+        101.0,
+        111.09
+      ],
+      "uuid": "a3caf5bd-63ab-458e-90b9-ca091c5e4f11",
+      "net": "GND",
+      "land": "B.Cu R19.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.23002242141195,
+      "foreign_fixed_copper_gap_mm": 0.2687541514441367,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        101.51,
+        83.75
+      ],
+      "uuid": "4cda64b0-e840-426c-82a5-3ea109e4897e",
+      "net": "USB_MAIN_3V3",
+      "land": "B.Cu C133.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.8808774548066598,
+      "foreign_fixed_copper_gap_mm": 0.3635015513488291,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        103.6625,
+        91.29
+      ],
+      "uuid": "af2aec49-8d46-4d55-9cb9-f0d4e899a4d7",
+      "net": "USB_ILIM",
+      "land": "F.Cu R131.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 5.1149786167686,
+      "foreign_fixed_copper_gap_mm": 0.17250000000000285,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.36632023433686767
+    },
+    {
+      "point_mm": [
+        103.87,
+        113.0875
+      ],
+      "uuid": "559bfcd5-8de5-49b2-a723-4dfe2f01689c",
+      "net": "IO_1V8",
+      "land": "B.Cu U10.5 / F.Cu C5.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.0880029334270693,
+      "foreign_fixed_copper_gap_mm": 0.14688971739896603,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        103.882683,
+        108.786379
+      ],
+      "uuid": "6621a914-064a-45c3-b871-ecab0f9fa996",
+      "net": "GND",
+      "land": "B.Cu U8.7",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.355979179460365,
+      "foreign_fixed_copper_gap_mm": 0.1551829999999972,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.3294367386563213
+    },
+    {
+      "point_mm": [
+        104.8831,
+        90.3747
+      ],
+      "uuid": "81d867a5-6c2f-4685-b9d9-25c02b0673a7",
+      "net": "USB_VBUS_5V",
+      "land": "B.Cu U31.6",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 5.00795364395478,
+      "foreign_fixed_copper_gap_mm": 0.19310000000000463,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        110.825,
+        88.8
+      ],
+      "uuid": "0351fc5f-3ff4-45af-9812-6e8f54a6f074",
+      "net": "USB_FT_CORE1V8",
+      "land": "B.Cu U11.38",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 5.901188439628069,
+      "foreign_fixed_copper_gap_mm": 0.16,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.2680951894845286
+    },
+    {
+      "point_mm": [
+        111.4,
+        98.0
+      ],
+      "uuid": "9e1f094f-e4e8-4490-bf02-34523edb56b4",
+      "net": "IO_1V8",
+      "land": "B.Cu C41.1 / F.Cu U1.H6",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.9999999999999998,
+      "foreign_fixed_copper_gap_mm": 0.1667330255216187,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        112.3,
+        98.55
+      ],
+      "uuid": "cbee595a-cafb-4822-9a3f-9d3a3e89f776",
+      "net": "GND",
+      "land": "F.Cu U1.J7",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.4500000000000028,
+      "foreign_fixed_copper_gap_mm": 0.1440594281912088,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        113.3,
+        107.27
+      ],
+      "uuid": "9f3ef1e9-8537-412f-87d2-c8f1d079bc8b",
+      "net": "GND",
+      "land": "B.Cu C27.2",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.589024858207069,
+      "foreign_fixed_copper_gap_mm": 0.14265242265640163,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        113.4,
+        91.65
+      ],
+      "uuid": "b8b53411-109f-4122-baf9-af8eeb4a1fa3",
+      "net": "USB_FT_RESET_N",
+      "land": "B.Cu C106.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 5.721136250780956,
+      "foreign_fixed_copper_gap_mm": 0.1649999999999955,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.3567326477111207
+    },
+    {
+      "point_mm": [
+        113.75,
+        90.425
+      ],
+      "uuid": "4da4706f-e222-488d-be13-2c2efb32152a",
+      "net": "USB_SLEEP_N",
+      "land": "B.Cu U11.33",
+      "old_mm": 0.35,
+      "wanted_mm": 0.38,
+      "sensitive_trace_distance_mm": 6.631442150844712,
+      "foreign_fixed_copper_gap_mm": 0.17265244065358049,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.3453277807866901
+    },
+    {
+      "point_mm": [
+        115.05,
+        84.975
+      ],
+      "uuid": "4c301529-5084-4f32-abe4-281050a51b6f",
+      "net": "GND",
+      "land": "B.Cu U11.49 / F.Cu C12.2",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.278491825747901,
+      "foreign_fixed_copper_gap_mm": 0.17694263458774304,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        117.299999,
+        97.7
+      ],
+      "uuid": "5867c32a-6c93-4ed6-99af-414224b848af",
+      "net": "CORE_1V1",
+      "land": "B.Cu C45.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.0194420878056856,
+      "foreign_fixed_copper_gap_mm": 0.15500100000000203,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        119.4,
+        101.2
+      ],
+      "uuid": "1d9080fa-8047-4dba-9be2-77ea9ce3cbd4",
+      "net": "GND",
+      "land": "B.Cu C62.2 / F.Cu U1.M16",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 1.5960000000000036,
+      "foreign_fixed_copper_gap_mm": 0.22584289430362917,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        121.85,
+        89.6
+      ],
+      "uuid": "fc9bf2f5-3846-4025-8b24-5036782a3681",
+      "net": "GND",
+      "land": "B.Cu U15.8",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 6.341293243495379,
+      "foreign_fixed_copper_gap_mm": 0.14733790973758845,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        122.05,
+        73.1125
+      ],
+      "uuid": "9b8652f2-9299-4b89-a270-7c2208515e88",
+      "net": "USB_PWREN_N",
+      "land": "F.Cu U30.6",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 7.138823870218397,
+      "foreign_fixed_copper_gap_mm": 0.23500000000000285,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        125.5,
+        82.125
+      ],
+      "uuid": "e1b2c247-8ca0-4a5a-bdc7-b12b67023d94",
+      "net": "USB_AUX3V3",
+      "land": "B.Cu C92.1",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.2445545215030993,
+      "foreign_fixed_copper_gap_mm": 0.1438057056541859,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        125.97,
+        93.37
+      ],
+      "uuid": "798a405a-d858-4b1c-9c7f-0ffab4363131",
+      "net": "JTAG_TMS",
+      "land": "B.Cu U16.5",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 2.6043233286210836,
+      "foreign_fixed_copper_gap_mm": 0.1521931268475297,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.2663776741499406
+    },
+    {
+      "point_mm": [
+        126.6,
+        88.35
+      ],
+      "uuid": "c160e63d-6c87-4b45-92d6-4ba165dc0534",
+      "net": "USB_TCK_1V8",
+      "land": "B.Cu R56.2",
+      "old_mm": 0.4,
+      "wanted_mm": 0.43,
+      "sensitive_trace_distance_mm": 6.655704320355585,
+      "foreign_fixed_copper_gap_mm": 0.17250000000000285,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.785
+    },
+    {
+      "point_mm": [
+        128.65,
+        113.5
+      ],
+      "uuid": "0fa1a54b-1998-44fe-b0fc-c1c642614faa",
+      "net": "SELECTED_3V3",
+      "land": "B.Cu R136.1",
+      "old_mm": 0.35,
+      "wanted_mm": 0.38,
+      "sensitive_trace_distance_mm": 6.787238024410224,
+      "foreign_fixed_copper_gap_mm": 0.14750000000000568,
+      "nearest_foreign_via_hole_to_new_copper_mm": 0.81
+    }
+  ],
+  "scope": "Dimensional assessment of A3 plots and the Type VII CAM list, pending supplier process and assembled board tests.",
+  "references": {
+    "package": "https://www.latticesemi.com/api/document/download?id=671#page=13",
+    "stencil_example": "https://www.ti.com/lit/an/spraav2a/spraav2a.pdf#page=7",
+    "fabricator": "https://www.pcbway.com/advanced-pcb-capabilities.html"
+  },
+  "mechanical_step_entities_matched": 173993
+}

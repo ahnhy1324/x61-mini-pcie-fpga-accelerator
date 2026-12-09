@@ -3,7 +3,7 @@
 <desc id="desc">0.182 및 0.232 mm 공구의 제조 민감 위치를 A3 기판 좌표에 표시합니다.</desc>
 <style>text{font-family:Malgun Gothic,Arial,sans-serif;fill:#163247}.title{font-size:31px;font-weight:bold}.head{font-size:21px;font-weight:bold}.body{font-size:17px}.small{font-size:15px}.index{font-size:13px;font-weight:bold;fill:#8c2030}</style><rect width="1210" height="820" fill="#f1f5f8"/><rect x="45" y="107" width="425" height="665" rx="8" fill="#fff" stroke="#c1d0dc"/><rect x="490" y="107" width="676" height="665" rx="8" fill="#fff" stroke="#c1d0dc"/>
 <text x="45.0" y="49.0" class="title">A3 비아 드릴 보정 검토</text>
-<text x="45.0" y="82.0" class="body">Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   PCB ba252a368226</text>
+<text x="45.0" y="82.0" class="body">Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   PCB 3df71ad4e507</text>
 <polygon points="201.900,197.640 201.900,132.000 78.000,132.000 78.000,705.000 97.800,705.000 98.587,705.026 100.106,705.433 101.468,706.219 102.581,707.332 103.367,708.694 103.774,710.213 103.800,711.000 103.800,743.400 202.800,743.400 202.800,704.400 202.828,703.389 203.278,701.418 204.155,699.597 205.416,698.016 206.997,696.755 208.818,695.878 210.789,695.428 212.811,695.428 214.782,695.878 216.603,696.755 218.184,698.016 219.445,699.597 220.322,701.418 220.772,703.389 220.800,704.400 220.800,743.400 412.200,743.400 412.200,711.000 412.226,710.213 412.633,708.694 413.419,707.332 414.532,706.219 415.894,705.433 417.413,705.026 418.200,705.000 438.000,705.000 438.000,132.000 314.100,132.000 314.100,197.640 314.071,198.231 313.619,199.323 312.783,200.159 311.691,200.611 311.100,200.640 204.900,200.640 204.309,200.611 203.217,200.159 202.381,199.323 201.929,198.231 201.900,197.640" fill="#edf3f7" stroke="#526c80" stroke-width="1.5"/>
 <circle cx="86.28" cy="474.72" r="2.3" fill="#297050"><title>SENSE_SERDES_2V5 · 100.690, -98.560</title></circle>
 <circle cx="87.00" cy="329.40" r="2.3" fill="#275c84"><title>/debug/LED_DONE_K · 100.750, -86.450</title></circle>
@@ -79,7 +79,7 @@
 <circle cx="238.80" cy="472.80" r="2.3" fill="#297050"><title>THERMAL_FAULT_H · 113.400, -98.400</title></circle>
 <circle cx="242.40" cy="234.90" r="2.3" fill="#b5650d"><title>USB_CC1 · 113.700, -78.575</title></circle>
 <rect x="240.50" y="207.20" width="5" height="5" fill="#275c84"><title>USB_CC2 · 113.750, -76.475</title></rect>
-<rect x="240.50" y="374.60" width="5" height="5" fill="#275c84"><title>USB_SLEEP_N · 113.750, -90.425</title></rect>
+<rect x="240.50" y="374.60" width="5" height="5" fill="#297050"><title>USB_SLEEP_N · 113.750, -90.425</title></rect>
 <circle cx="246.84" cy="595.92" r="2.3" fill="#b5650d"><title>SENSE_SERDES_2V5 · 114.070, -108.660</title></circle>
 <rect x="245.75" y="431.90" width="5" height="5" fill="#297050"><title>JTAG_ISOLATE_N · 114.188, -95.200</title></rect>
 <rect x="245.75" y="631.76" width="5" height="5" fill="#275c84"><title>CORE_GROUP_OK · 114.188, -111.855</title></rect>
@@ -146,7 +146,7 @@
 <rect x="418.70" y="452.90" width="5" height="5" fill="#297050"><title>USB_MAIN_EN · 128.600, -96.950</title></rect>
 <circle cx="421.50" cy="628.80" r="2.3" fill="#b5650d"><title>INPUT_FAULT_N · 128.625, -111.400</title></circle>
 <rect x="419.30" y="640.40" width="5" height="5" fill="#297050"><title>CORE_GROUP_OK · 128.650, -112.575</title></rect>
-<rect x="419.30" y="651.50" width="5" height="5" fill="#275c84"><title>SELECTED_3V3 · 128.650, -113.500</title></rect>
+<rect x="419.30" y="651.50" width="5" height="5" fill="#297050"><title>SELECTED_3V3 · 128.650, -113.500</title></rect>
 <circle cx="425.40" cy="343.20" r="2.3" fill="#297050"><title>SELECTED_3V3 · 128.950, -87.600</title></circle>
 <circle cx="429.60" cy="518.64" r="2.3" fill="#b5650d"><title>SPI_IO2 · 129.300, -102.220</title></circle>
 <text x="511.0" y="146.0" class="head">구리 랜드를 확대할 때 이격이 부족한 위치</text>
@@ -162,8 +162,8 @@
 <text x="511.0" y="411.0" class="body">최소 홀 간격 0.26800 mm</text>
 <text x="511.0" y="448.0" class="small">(105.500, -81.600)  ↔  (106.000, -81.600)</text>
 <text x="511.0" y="517.0" class="head">현행 팔층의 소구경 비아 랜드</text>
-<text x="511.0" y="552.0" class="body">Ø0.350 mm · 86개 · Type VII 19개</text>
-<text x="511.0" y="582.0" class="body">Ø0.380 mm · 10개 · Type VII 0개</text>
+<text x="511.0" y="552.0" class="body">Ø0.350 mm · 84개 · Type VII 17개</text>
+<text x="511.0" y="582.0" class="body">Ø0.380 mm · 12개 · Type VII 2개</text>
 <text x="511.0" y="612.0" class="body">Ø0.390 mm · 48개 · Type VII 21개</text>
 <text x="511.0" y="663.0" class="head">Ø0.182 mm 공구에서 3 mil 링까지 남는 반경 여유</text>
 <text x="511.0" y="696.0" class="body">Ø0.350 mm 랜드 7.3 µm  /  Ø0.380 mm 랜드 22.6 µm  /  Ø0.390 mm 랜드 27.3 µm</text>

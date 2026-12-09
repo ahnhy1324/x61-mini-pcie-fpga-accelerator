@@ -1,8 +1,14 @@
 # A3 FPGA 전원·NC 볼 검토
 
-U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열과 두 가지 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 동일한 381개 볼을 KiCad XML과 PCB 랜드에서 대조했고, PCB 상면 0.80 mm 그리드와 Ø0.40 mm 무드릴 랜드를 확인했다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [UM·UM5G 이전표 52309](https://www.latticesemi.com/api/document/download?id=52309)
+U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열과 두 가지 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 동일한 381개 볼을 KiCad XML과 PCB 랜드에서 대조했고, PCB 상면 0.80 mm 그리드와 Ø0.40 mm 표면실장 동박 랜드를 확인했다. 랜드와 겹치는 관통 비아는 Type VII 수지 충전·평탄화·동도금 캡을 적용한다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [가공 좌표가 포함된 제작 검토 ZIP](../review/a3-tps3898-cam-assembly-rfq.zip)
 
 [PCB 상면 381볼 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg) · [Sheet 4·7·8의 5구역 벡터 확대](../review/a3-direct-monitor/A3-FPGA-power-unused-detail.pdf) · [현행 저상형 A3의 볼별 검사](data/a3-low-profile-fpga-balls.json)
+
+## PCB 납땜 랜드
+
+Lattice는 381/554/756볼 0.80 mm caBGA의 패키지 측을 솔더마스크 정의(SMD)로 기재하고, PCB도 같은 SMD 형태에 Ø0.30 mm 개구를 우선 권장한다. 같은 표의 NSMD 권장 동박 랜드는 Ø0.26 mm다. 이전 KiCad NSMD 랜드는 동박 Ø0.40 mm·마스크 Ø0.55 mm였다. 현행은 동박 Ø0.40 mm를 유지하고 PCB 마스크가 둘레를 덮도록 Ø0.30 mm로 수정했다. 인접 볼 사이의 명목 마스크 폭은 0.50 mm다. [Lattice FPGA-TN-02024-5.7 표 3.1–3.2](https://www.latticesemi.com/api/document/download?id=671#page=13) · [거버 전후 비교](../review/assets/artwork/card-tps3898/A3-BG381-apertures.png)
+
+마스크 등록 25 µm와 동박 가장자리 손실 10 µm를 가정하면 마스크가 동박을 덮는 반경이 최소 15 µm다. 0.10 mm 스텐실에서 원형 Ø0.30 mm 개구의 면적비는 0.75다. 이 직경에서 0.66 면적비에 해당하는 두께는 약 0.114 mm다. 스텐실과 페이스트 전사량은 실장사와 확인하고, 첫 판에서 인쇄량과 BGA 접합을 SPI 및 X-ray로 확인한다. [TI 원형 개구의 면적비](https://www.ti.com/lit/an/spraav2a/spraav2a.pdf#page=7) · [수치와 Type VII 위치](data/a3-low-profile-bga-assembly.json)
 
 ## 전원과 접지
 
@@ -34,6 +40,6 @@ U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열
 
 ## 검증 재현
 
-현행 저상형 A3의 **425개 넷**을 담은 KiCad XML과 편집 원본 PCB에서 검사를 재실행했다. 이전 시험판과 현행판에서 U1 381개 볼의 기능·핀 연결 및 랜드 중심이 일치한다. 17개 시트의 ERC, PCB DRC, 미연결, 회로도–PCB 차이는 각각 0건이다. 독립 Gerber 파서에서 U1의 F.Cu 랜드와 F.Mask 개구가 각 381개이며, 동일 위치에서 Ø0.40 mm 동박·Ø0.55 mm 마스크 개구를 대조했다. 확대 PDF는 원본 벡터 회로도에서 Sheet 4의 GND·전원, Sheet 7의 미사용 뱅크, Sheet 8의 미사용 뱅크·NC를 잘라 만든 5페이지다. 현행 검토 ZIP의 `Evidence/P2-sheets-4-7-8-14-17.pdf`에서 제목란이 있는 원본 벡터 시트 7장을 열 수 있다. [현행 KiCad·회로도·Gerber 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)
+현행 저상형 A3의 **425개 넷**을 담은 KiCad XML과 편집 원본 PCB에서 검사를 재실행했다. 이전 시험판과 현행판에서 U1 381개 볼의 기능·핀 연결 및 랜드 중심이 일치한다. 17개 시트의 ERC, PCB DRC, 미연결, 회로도–PCB 차이는 각각 0건이다. 독립 Gerber 파서로 U1의 동박·마스크·페이스트 공통 좌표 381개를 각각 대조했다. 현행은 동박 Ø0.40 mm, 솔더마스크 정의 개구 Ø0.30 mm, 페이스트 개구 Ø0.30 mm다. 확대 PDF는 원본 벡터 회로도에서 Sheet 4의 GND·전원, Sheet 7의 미사용 뱅크, Sheet 8의 미사용 뱅크·NC를 잘라 만든 5페이지다. 현행 검토 ZIP의 `Evidence/P2-sheets-4-7-8-14-17.pdf`에서 제목란이 있는 원본 벡터 시트 7장을 열 수 있다. [현행 KiCad·회로도·Gerber 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)
 
 KiCad Python과 기존 PCB 감사 도구의 Shapely 의존성으로 감사 스크립트를 실행한다. --netlist에는 검토 ZIP의 XML이나 KiCad에서 내보낸 XML을 지정하고 세 Lattice CSV 경로를 함께 전달한다. --help에서 전체 인수를 확인할 수 있다. [볼 검사 도구](../scripts/check_a3_fpga_balls.py)

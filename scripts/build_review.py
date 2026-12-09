@@ -54,7 +54,9 @@ def write_index(data):
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
     files = [('상면 CAD / Gerber 대조', 'REVIEW_ONLY_top-comparison.png'),
-             ('하면 CAD / Gerber 대조', 'REVIEW_ONLY_bottom-comparison.png')]
+             ('하면 CAD / Gerber 대조', 'REVIEW_ONLY_bottom-comparison.png'),
+             ('U1 패드 좌표 검증과 상면 Gerber 중첩', 'A3-BG381-registration.png'),
+             ('U1 솔더마스크·페이스트 전후 비교', 'A3-BG381-apertures.png')]
     files += [(layer, f'REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}-GERBER.png') for layer in layers]
     files += [(f'{kind} 드릴', f'REVIEW_ONLY_x61_accel-{kind}-drl_map.svg') for kind in ('PTH', 'NPTH')]
     for _, filename in files:
