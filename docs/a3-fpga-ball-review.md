@@ -10,6 +10,8 @@ Lattice는 381/554/756볼 0.80 mm caBGA의 패키지 측을 솔더마스크 정�
 
 마스크 등록 25 µm와 동박 가장자리 손실 10 µm를 가정하면 마스크가 동박을 덮는 반경이 최소 15 µm다. 0.10 mm 스텐실에서 원형 Ø0.30 mm 개구의 면적비는 0.75다. 이 직경에서 0.66 면적비에 해당하는 두께는 약 0.114 mm다. 스텐실과 페이스트 전사량은 실장사와 확인하고, 첫 판에서 인쇄량과 BGA 접합을 SPI 및 X-ray로 확인한다. [TI 원형 개구의 면적비](https://www.ti.com/lit/an/spraav2a/spraav2a.pdf#page=7) · [수치와 Type VII 위치](data/a3-low-profile-bga-assembly.json)
 
+PCBWay Advanced 공개 마스크 정합 ±2 mil을 반경 50.8 µm로 대입하고 식각 반경 손실 10 µm를 더하면 마스크가 동박을 덮는 여유가 최악 방향에서 −10.8 µm다. PCBWay에 전달할 명세에 U1 정합 25 µm와 식각 손실 10 µm 조건을 넣었다. [공정별 수치와 견적 명세](manufacturing/a3-tps3898-rfq.md#pcbway-상세-공정과-보정-공구-대조) · [PCBWay Advanced 마스크 정합](https://www.pcbway.com/oem/quality-control.html)
+
 ## 전원과 접지
 
 | KiCad 넷 | U1 볼 | 확인한 공급원·기준점 | 전원–GND를 함께 확인한 바이패스 |

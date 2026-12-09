@@ -566,7 +566,7 @@
     }
   },
   "small_via_analysis": {
-    "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
+    "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 11 mil screen applies only to pairs of vias and compares tool-edge gaps with PCBWay’s separately published via spacing figure. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
     "source_capability": "https://www.pcbway.com/advanced-pcb-capabilities.html",
     "small_via_count": 144,
     "type_vii_count": 40,
@@ -662,7 +662,12 @@
           ],
           "pairs_below_project_0p250mm": 0,
           "pairs_by_nominal_size_mm": {},
-          "pair_details": []
+          "pair_details": [],
+          "pcbway_via_spacing_screen": {
+            "minimum_gap_mm": 0.2794,
+            "pairs_below_screen": 0,
+            "pair_details": []
+          }
         }
       },
       {
@@ -755,7 +760,149 @@
           ],
           "pairs_below_project_0p250mm": 0,
           "pairs_by_nominal_size_mm": {},
-          "pair_details": []
+          "pair_details": [],
+          "pcbway_via_spacing_screen": {
+            "minimum_gap_mm": 0.2794,
+            "pairs_below_screen": 8,
+            "pair_details": [
+              {
+                "gap_mm": 0.268,
+                "excellon_xy_pair_mm": [
+                  [
+                    105.5,
+                    -81.6
+                  ],
+                  [
+                    106.0,
+                    -81.6
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.268,
+                "excellon_xy_pair_mm": [
+                  [
+                    115.05,
+                    -84.975
+                  ],
+                  [
+                    115.55,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.268,
+                "excellon_xy_pair_mm": [
+                  [
+                    116.65,
+                    -84.975
+                  ],
+                  [
+                    117.15,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.271945,
+                "excellon_xy_pair_mm": [
+                  [
+                    122.975,
+                    -114.907
+                  ],
+                  [
+                    123.306,
+                    -114.527
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.272427,
+                "excellon_xy_pair_mm": [
+                  [
+                    121.435,
+                    -84.125
+                  ],
+                  [
+                    121.91,
+                    -84.19
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.15,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.275607,
+                "excellon_xy_pair_mm": [
+                  [
+                    112.26,
+                    -77.875
+                  ],
+                  [
+                    112.491,
+                    -77.423
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.277902,
+                "excellon_xy_pair_mm": [
+                  [
+                    106.6,
+                    -115.328
+                  ],
+                  [
+                    106.7,
+                    -114.828
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.278,
+                "excellon_xy_pair_mm": [
+                  [
+                    101.325,
+                    -84.865
+                  ],
+                  [
+                    101.835,
+                    -84.865
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              }
+            ]
+          }
         }
       },
       {
@@ -848,7 +995,183 @@
           ],
           "pairs_below_project_0p250mm": 0,
           "pairs_by_nominal_size_mm": {},
-          "pair_details": []
+          "pair_details": [],
+          "pcbway_via_spacing_screen": {
+            "minimum_gap_mm": 0.2794,
+            "pairs_below_screen": 10,
+            "pair_details": [
+              {
+                "gap_mm": 0.26,
+                "excellon_xy_pair_mm": [
+                  [
+                    105.5,
+                    -81.6
+                  ],
+                  [
+                    106.0,
+                    -81.6
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.26,
+                "excellon_xy_pair_mm": [
+                  [
+                    115.05,
+                    -84.975
+                  ],
+                  [
+                    115.55,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.26,
+                "excellon_xy_pair_mm": [
+                  [
+                    116.65,
+                    -84.975
+                  ],
+                  [
+                    117.15,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.263945,
+                "excellon_xy_pair_mm": [
+                  [
+                    122.975,
+                    -114.907
+                  ],
+                  [
+                    123.306,
+                    -114.527
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.264427,
+                "excellon_xy_pair_mm": [
+                  [
+                    121.435,
+                    -84.125
+                  ],
+                  [
+                    121.91,
+                    -84.19
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.15,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.267607,
+                "excellon_xy_pair_mm": [
+                  [
+                    112.26,
+                    -77.875
+                  ],
+                  [
+                    112.491,
+                    -77.423
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.269902,
+                "excellon_xy_pair_mm": [
+                  [
+                    106.6,
+                    -115.328
+                  ],
+                  [
+                    106.7,
+                    -114.828
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.27,
+                "excellon_xy_pair_mm": [
+                  [
+                    101.325,
+                    -84.865
+                  ],
+                  [
+                    101.835,
+                    -84.865
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.274004,
+                "excellon_xy_pair_mm": [
+                  [
+                    101.2,
+                    -84.16
+                  ],
+                  [
+                    101.51,
+                    -83.75
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.276,
+                "excellon_xy_pair_mm": [
+                  [
+                    105.19,
+                    -78.835
+                  ],
+                  [
+                    105.706,
+                    -78.835
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              }
+            ]
+          }
         }
       },
       {
@@ -941,10 +1264,387 @@
           ],
           "pairs_below_project_0p250mm": 0,
           "pairs_by_nominal_size_mm": {},
-          "pair_details": []
+          "pair_details": [],
+          "pcbway_via_spacing_screen": {
+            "minimum_gap_mm": 0.2794,
+            "pairs_below_screen": 12,
+            "pair_details": [
+              {
+                "gap_mm": 0.25,
+                "excellon_xy_pair_mm": [
+                  [
+                    105.5,
+                    -81.6
+                  ],
+                  [
+                    106.0,
+                    -81.6
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.25,
+                "excellon_xy_pair_mm": [
+                  [
+                    115.05,
+                    -84.975
+                  ],
+                  [
+                    115.55,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.25,
+                "excellon_xy_pair_mm": [
+                  [
+                    116.65,
+                    -84.975
+                  ],
+                  [
+                    117.15,
+                    -84.975
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.253945,
+                "excellon_xy_pair_mm": [
+                  [
+                    122.975,
+                    -114.907
+                  ],
+                  [
+                    123.306,
+                    -114.527
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.254427,
+                "excellon_xy_pair_mm": [
+                  [
+                    121.435,
+                    -84.125
+                  ],
+                  [
+                    121.91,
+                    -84.19
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.15,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.257607,
+                "excellon_xy_pair_mm": [
+                  [
+                    112.26,
+                    -77.875
+                  ],
+                  [
+                    112.491,
+                    -77.423
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.259902,
+                "excellon_xy_pair_mm": [
+                  [
+                    106.6,
+                    -115.328
+                  ],
+                  [
+                    106.7,
+                    -114.828
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.26,
+                "excellon_xy_pair_mm": [
+                  [
+                    101.325,
+                    -84.865
+                  ],
+                  [
+                    101.835,
+                    -84.865
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.264004,
+                "excellon_xy_pair_mm": [
+                  [
+                    101.2,
+                    -84.16
+                  ],
+                  [
+                    101.51,
+                    -83.75
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.266,
+                "excellon_xy_pair_mm": [
+                  [
+                    105.19,
+                    -78.835
+                  ],
+                  [
+                    105.706,
+                    -78.835
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.271311,
+                "excellon_xy_pair_mm": [
+                  [
+                    118.716,
+                    -82.109
+                  ],
+                  [
+                    118.933,
+                    -82.583
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              },
+              {
+                "gap_mm": 0.271794,
+                "excellon_xy_pair_mm": [
+                  [
+                    115.4,
+                    -96.4
+                  ],
+                  [
+                    115.787,
+                    -96.05
+                  ]
+                ],
+                "nominal_sizes_mm": [
+                  0.2,
+                  0.2
+                ]
+              }
+            ]
+          }
         }
       }
-    ]
+    ],
+    "board_copper_scenarios": [
+      {
+        "additional_tool_diameter_um": 0,
+        "minimum_inner_hole_to_foreign_copper_mm": 0.22926993,
+        "inner_hole_to_foreign_copper": [
+          {
+            "minimum_gap_mm": 0.1524,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.1778,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.2286,
+            "count": 0,
+            "type_vii_count": 0
+          }
+        ],
+        "via_annular_ring": [
+          {
+            "minimum_ring_mm": 0.0762,
+            "radial_process_loss_mm": 0.02,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_ring_mm": 0.1016,
+            "radial_process_loss_mm": 0,
+            "count": 520,
+            "type_vii_count": 126
+          },
+          {
+            "minimum_ring_mm": 0.127,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          }
+        ]
+      },
+      {
+        "additional_tool_diameter_um": 32,
+        "minimum_inner_hole_to_foreign_copper_mm": 0.21326993,
+        "inner_hole_to_foreign_copper": [
+          {
+            "minimum_gap_mm": 0.1524,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.1778,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.2286,
+            "count": 235,
+            "type_vii_count": 58
+          }
+        ],
+        "via_annular_ring": [
+          {
+            "minimum_ring_mm": 0.0762,
+            "radial_process_loss_mm": 0.02,
+            "count": 520,
+            "type_vii_count": 126
+          },
+          {
+            "minimum_ring_mm": 0.1016,
+            "radial_process_loss_mm": 0,
+            "count": 602,
+            "type_vii_count": 147
+          },
+          {
+            "minimum_ring_mm": 0.127,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          }
+        ]
+      },
+      {
+        "additional_tool_diameter_um": 40,
+        "minimum_inner_hole_to_foreign_copper_mm": 0.20926993,
+        "inner_hole_to_foreign_copper": [
+          {
+            "minimum_gap_mm": 0.1524,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.1778,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.2286,
+            "count": 276,
+            "type_vii_count": 71
+          }
+        ],
+        "via_annular_ring": [
+          {
+            "minimum_ring_mm": 0.0762,
+            "radial_process_loss_mm": 0.02,
+            "count": 602,
+            "type_vii_count": 147
+          },
+          {
+            "minimum_ring_mm": 0.1016,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          },
+          {
+            "minimum_ring_mm": 0.127,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          }
+        ]
+      },
+      {
+        "additional_tool_diameter_um": 50,
+        "minimum_inner_hole_to_foreign_copper_mm": 0.20426993,
+        "inner_hole_to_foreign_copper": [
+          {
+            "minimum_gap_mm": 0.1524,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.1778,
+            "count": 0,
+            "type_vii_count": 0
+          },
+          {
+            "minimum_gap_mm": 0.2286,
+            "count": 494,
+            "type_vii_count": 123
+          }
+        ],
+        "via_annular_ring": [
+          {
+            "minimum_ring_mm": 0.0762,
+            "radial_process_loss_mm": 0.02,
+            "count": 650,
+            "type_vii_count": 168
+          },
+          {
+            "minimum_ring_mm": 0.1016,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          },
+          {
+            "minimum_ring_mm": 0.127,
+            "radial_process_loss_mm": 0,
+            "count": 650,
+            "type_vii_count": 168
+          }
+        ]
+      }
+    ],
+    "source_detailed_via_spacing": "https://www.pcbway.com/capabilities.html"
   },
   "compensated_drill_trials": [
     {
@@ -1464,5 +2164,30 @@
     "all_via_locations_rechecked": 650,
     "nearest_foreign_copper_distances_changed": 0,
     "compensated_drc_basis": "KiCad 9.0.7 reports on copies with the original fill and changed via drill sizes. Counts are tool observations. Geometry thresholds use the separate exact distance tables."
+  },
+  "pcbway_advanced_process_screen": {
+    "mask_copper_radial_overlap_mm": 0.05,
+    "pcbway_general_radial_mask_registration_screen_mm": 0.0508,
+    "screening_radial_etch_loss_mm": 0.01,
+    "minimum_mask_overlap_under_general_screen_mm": -0.0108,
+    "requested_radial_mask_registration_mm": 0.025,
+    "minimum_mask_overlap_under_requested_screen_mm": 0.015,
+    "method": "Compare radial allowance against the inside copper diameter after etch. The actual supplier tolerance definition and mask compensation require CAM confirmation.",
+    "U1_uniform_copper_expansion_trial": {
+      "420": {
+        "copper_clearance": 13,
+        "hole_clearance": 30
+      },
+      "430": {
+        "copper_clearance": 63,
+        "hole_clearance": 38
+      },
+      "440": {
+        "copper_clearance": 66,
+        "hole_clearance": 173
+      }
+    },
+    "source_capabilities": "https://www.pcbway.com/capabilities.html",
+    "source_quality_control": "https://www.pcbway.com/oem/quality-control.html"
   }
 }

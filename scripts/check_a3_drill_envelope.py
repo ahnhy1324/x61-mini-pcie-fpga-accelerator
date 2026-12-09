@@ -30,6 +30,7 @@ COPPER_GAP = .1524  # PCBWay published advanced hole-to-conductor spacing.
 ANNULUS = .0762  # PCBWay published advanced via annular ring.
 PROJECT_COPPER_GAP = .130
 PROJECT_DRILL_GAP = .250
+PCBWAY_VIA_SPACING = 11 * .0254
 ILLUSTRATIVE_RADIAL_LOSS = .020  # Combined registration and land/tool allowance.
 CAD_ANNULUS = .100
 
@@ -117,12 +118,13 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
     assert len(fill_rows) == expected_fill
     filled = {}
     for row in fill_rows:
+        center = (float(row['CAD X mm']), float(row['CAD Y mm']))
+        assert center == (float(row['CAM X mm']), -float(row['CAM Y mm']))
+        assert center in native_holes and center not in filled
         if float(row['CAD hole mm']) == SMALL:
-            center = (float(row['CAD X mm']), float(row['CAD Y mm']))
-            assert center == (float(row['CAM X mm']), -float(row['CAM Y mm']))
-            assert center in targets and center not in filled
+            assert center in targets
             assert float(row['Cu OD mm']) == land_sizes[center] and row['operation'] == 'IPC-4761 Type VII'
-            filled[center] = row['SMT lands']
+        filled[center] = row['SMT lands']
     return matched, filled, max(residuals)
 
 
@@ -160,7 +162,7 @@ def board_hole_pairs(holes):
     cases = {tool: [] for tool in TOOLS}
     minima = {tool: (float('inf'),) for tool in TOOLS}
     for i, (center, diameter, kind, axis) in enumerate(holes):
-        for j in tree.query(axis, predicate='dwithin', distance=PROJECT_DRILL_GAP + 2.6):
+        for j in tree.query(axis, predicate='dwithin', distance=PCBWAY_VIA_SPACING + 2.6):
             if int(j) <= i:
                 continue
             other, other_od, other_kind, other_axis = holes[j]
@@ -171,11 +173,43 @@ def board_hole_pairs(holes):
             raw_gap = axis.distance(other_axis) - (diameter + other_od) / 2
             for tool in TOOLS:
                 gap = raw_gap - (tool - SMALL) * (is_via + other_is_via) / 2
-                pair = (round(gap, 6), center, other, diameter, other_od)
+                pair = (gap, center, other, diameter, other_od)
                 minima[tool] = min(minima[tool], pair)
-                if gap < PROJECT_DRILL_GAP - 1e-9:
+                if gap < PCBWAY_VIA_SPACING - 1e-9:
                     cases[tool].append(pair)
     return {tool: (minima[tool], sorted(pairs)) for tool, pairs in cases.items()}
+
+
+def board_copper_screen(board, layers, vias, holes, filled):
+    """Use the six inner layers for isolation and all via lands for ring limits."""
+    names = {center: via.GetNetname() for center, via in vias.items()}
+    # Some ground vias are far from the nearest foreign net when outer layers are omitted.
+    inner = foreign_copper(board, layers[1:-1], names, search_radius=12)
+    centered = []
+    for center, via in vias.items():
+        tool_radius = pcb.ToMM(via.GetDrillValue()) / 2
+        land_radius = min(pcb.ToMM(via.GetWidth(layer)) for layer, _ in layers) / 2
+        center_delta = dist(center, holes[center][0])
+        centered.append((inner[center][0] - tool_radius - center_delta,
+                         land_radius - tool_radius - center_delta, center in filled))
+
+    def below(field, limit):
+        failing = [row for row in centered if row[field] < limit - 1e-9]
+        return {'count': len(failing), 'type_vii_count': sum(row[2] for row in failing)}
+
+    return [{
+        'additional_tool_diameter_um': round(1000 * (tool - SMALL)),
+        'minimum_inner_hole_to_foreign_copper_mm': round(min(centered)[0] - (tool - SMALL) / 2, 8),
+        'inner_hole_to_foreign_copper': [
+            {'minimum_gap_mm': limit, **below(0, limit + (tool - SMALL) / 2)}
+            for limit in (.1524, .1778, .2286)
+        ],
+        'via_annular_ring': [
+            {'minimum_ring_mm': limit, 'radial_process_loss_mm': loss,
+             **below(1, limit + loss + (tool - SMALL) / 2)}
+            for limit, loss in ((ANNULUS, ILLUSTRATIVE_RADIAL_LOSS), (.1016, 0), (.127, 0))
+        ],
+    } for tool in TOOLS]
 
 
 def measure(board, pcb_sha, package=REVIEW):
@@ -251,10 +285,11 @@ def measure(board, pcb_sha, package=REVIEW):
                         pair = tuple(sorted((drill_center, holes[other_center][0])))
                         pairs[tool][mode][pair] = round(other_gap, 6)
         rows.append(row)
-    return rows, evidence, residual, pairs, board_hole_pairs(list(holes.values())), len(holes)
+    copper_cases = board_copper_screen(board, layers, via_by_center, holes, filled)
+    return rows, evidence, residual, pairs, board_hole_pairs(list(holes.values())), copper_cases, len(holes)
 
 
-def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, hole_count):
+def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, copper_cases, hole_count):
     cases = []
     land_counts = Counter(row['land_od_mm'] for row in rows)
     for tool in TOOLS:
@@ -280,6 +315,8 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, hole_count):
             }
         whole_board_minimum, whole_board_pairs = board_pairs[tool]
         smallest_gap, center_a, center_b, _, _ = whole_board_minimum
+        project_pairs = [pair for pair in whole_board_pairs if pair[0] < PROJECT_DRILL_GAP - 1e-9]
+        vendor_via_pairs = [pair for pair in whole_board_pairs if all(width in (SMALL, .200) for width in pair[3:])]
         cases.append({
             'tool_diameter_mm': tool,
             'open_bore_for_16_20_25um_wall_mm': [round(tool - 2 * wall, 6) for wall in (.016, .020, .025)],
@@ -303,15 +340,22 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, hole_count):
             'minimum_foreign_copper_layer': minimum_copper['foreign_copper_layer'],
             'hole_spacing': hole_cases,
             'whole_board_both_via_classes': {
-                'minimum_hole_gap_mm': smallest_gap,
+                'minimum_hole_gap_mm': round(smallest_gap, 6),
                 'limiting_excellon_pair_mm': [[x, -y] for x, y in (center_a, center_b)],
-                'pairs_below_project_0p250mm': len(whole_board_pairs),
+                'pairs_below_project_0p250mm': len(project_pairs),
                 'pairs_by_nominal_size_mm': dict(sorted(Counter(
                     ' / '.join(f'{v:.3f}' for v in sorted((diameter, other_od)))
-                    for _, _, _, diameter, other_od in whole_board_pairs).items())),
-                'pair_details': [{'gap_mm': gap, 'excellon_xy_pair_mm': [[x, -y] for x, y in (center, other)],
+                    for _, _, _, diameter, other_od in project_pairs).items())),
+                'pair_details': [{'gap_mm': round(gap, 6), 'excellon_xy_pair_mm': [[x, -y] for x, y in (center, other)],
                                   'nominal_sizes_mm': [diameter, other_od]}
-                                 for gap, center, other, diameter, other_od in whole_board_pairs],
+                                 for gap, center, other, diameter, other_od in project_pairs],
+                'pcbway_via_spacing_screen': {
+                    'minimum_gap_mm': PCBWAY_VIA_SPACING,
+                    'pairs_below_screen': len(vendor_via_pairs),
+                    'pair_details': [{'gap_mm': round(gap, 6), 'excellon_xy_pair_mm': [[x, -y] for x, y in (center, other)],
+                                      'nominal_sizes_mm': [diameter, other_od]}
+                                     for gap, center, other, diameter, other_od in vendor_via_pairs],
+                },
             },
         })
     return {'source_PCB_sha256': evidence['board_sha256'], 'csv_sha256': csv_sha,
@@ -323,15 +367,17 @@ def summary(rows, evidence, csv_sha, residual, pairs, board_pairs, hole_count):
             'largest_native_to_excellon_center_delta_mm': round(residual, 6),
             'illustrative_radial_loss_mm': ILLUSTRATIVE_RADIAL_LOSS,
             'source_capability': 'https://www.pcbway.com/advanced-pcb-capabilities.html',
+            'source_detailed_via_spacing': 'https://www.pcbway.com/capabilities.html',
             'scope': ('X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. '
                       'Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole '
                       'nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. '
                       'The small-via table covers pairs with at least one small via. The whole-board summary also covers '
                       '0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes '
-                      'keep the exported size in both cases. '
+                      'keep the exported size in both cases. The 11 mil screen applies only to pairs of vias '
+                      'and compares tool-edge gaps with PCBWay’s separately published via spacing figure. '
                       'The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. '
                       'Tool reference, process tolerances and Type VII acceptance require CAM confirmation.'),
-            'scenarios': cases}
+            'scenarios': cases, 'board_copper_scenarios': copper_cases}
 
 
 def render_map(board, rows, report):
@@ -393,6 +439,8 @@ def render_map(board, rows, report):
         label(511, 375, '0쌍', 'head')
         label(511, 411, f'최소 홀 간격 {board_case["minimum_hole_gap_mm"]:.5f} mm')
         label(511, 448, f'({a[0]:.3f}, {a[1]:.3f})  ↔  ({z[0]:.3f}, {z[1]:.3f})', 'small')
+        supplier = board_case['pcbway_via_spacing_screen']
+        label(511, 479, f'같은 공구 조건에서 PCBWay 11 mil 미만 비아 쌍 {supplier["pairs_below_screen"]}곳', 'small')
         if len(case['land_classes']) > 1:
             label(511, 517, '현행 팔층의 소구경 비아 랜드', 'head')
             for index, land in enumerate(case['land_classes']):
@@ -427,10 +475,11 @@ def main():
     parser.add_argument('--package', type=Path, default=REVIEW)
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.pcb))
-    rows, evidence, residual, pairs, board_pairs, hole_count = measure(board, digest(args.pcb.read_bytes()), args.package)
+    rows, evidence, residual, pairs, board_pairs, copper_cases, hole_count = measure(
+        board, digest(args.pcb.read_bytes()), args.package)
     table = csv_bytes(list(rows[0]), rows)
     args.csv.write_bytes(table)
-    report = summary(rows, evidence, digest(table), residual, pairs, board_pairs, hole_count)
+    report = summary(rows, evidence, digest(table), residual, pairs, board_pairs, copper_cases, hole_count)
     diagram = render_map(board, rows, report)
     args.svg.write_bytes(diagram)
     report['diagram_sha256'] = digest(diagram)
