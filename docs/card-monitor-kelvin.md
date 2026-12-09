@@ -2,7 +2,11 @@
 
 일반 전원 net에 Rtop을 연결하면 autorouter가 감시기를 임의의 공급 비아나 plane에 붙일 수 있다. 이를 막기 위해 전원과 감지선을 별도 net으로 나누고 **지정 부하 land에서만 구리 net-tie로 연결**한다. KiCad는 net-tie의 각 net을 별도 pad에 배정하고, 지정 pad group의 의도적인 구리 접속만 허용한다. 따라서 다른 곳에서 전원에 붙는 감지선은 정상 연결이 아니라 DRC 대상이 된다. [KiCad 9 공식 net-tie 설명](https://docs.kicad.org/9.0/en/pcbnew/pcbnew.html#creating-net-ties).
 
-## 8개 연결점
+## 현행 저상형 A3의 감지점
+
+현행 PCB에서는 구리 넷타이 **7개**와 CORE 전용 분기 **1개**를 쓴다. NT8은 C11에서 TP7 근처의 상면 보호 입력 분기로 옮겨졌고, CORE는 C71.1 쪽의 관통 비아를 통해 R102.1에 이어진다. U20과 U43의 현재 핀 연결, 문턱, 보드 좌표는 현행 검토 문서에 기록했다. [현행 감지점과 저전압 문턱](a3-power-monitor-review.md) · [현행 PCB 연결 검증](data/a3-low-profile-power-probes.json)
+
+## 초기판의 8개 연결점
 
 | Tie | 전원 rail | 실제 pickup | 감시 입력 |
 |---|---|---|---|

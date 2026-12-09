@@ -18,6 +18,8 @@
 
 ## 2. A3 전원·과도·온도 측정
 
+[현행 8채널 전압 문턱과 계측 묶음](a3-power-monitor-review.md) · [상·하면 프로브 지도](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
+
 | 관측할 신호 | 최종 A3 측정점 |
 | --- | --- |
 | 슬롯 입력, 선택 전원, 보호 입력 | B1 `JP1.2–JP1.1` 납땜 랜드에서 보드 입력, `TP9`에서 션트 후단, A3 하면 `C134.1–C134.2`에서 카드 슬롯 입력을 측정한다. A3 TP33 `SELECTED_3V3`, TP7 `VIN_PROTECTED`, TP34 전원 선택 상태. A3 기준 GND는 TP11이다. |
@@ -26,7 +28,7 @@
 | FPGA 인접 부하 레일 | CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
 | 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. PERST#는 B1 TP2 또는 X61 인터포저에서, FPGA 쪽 1.8 V PERST는 R4.2에서 관측한다. |
 
-C134는 A3 하면 0402다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
+C134는 A3 하면 0603이다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
 
 B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 포함해 **R7 전류 0.50 A 이하**에서 시작한다. 먼저 무부하 전압을 기록하고 카드 기동 시 JP1, R7 양단, TP7·TP35·TP1을 캡처한다. JP1 설정 하한 3.3165 V, 슬롯 5접점에 55 mΩ을 적용한 저상형 정적 모델은 R7 약 **0.405 A**를 예측한다. A3 0.70 A 설계 할당에는 별도 접점 전류 분배 검증이 필요하다. B1 초기 시험에서 공급 제한으로 기동이 멈추면 전류 제한·JP1 강하·TP7의 상승을 먼저 구분한다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [저상형 A3 B1 입력 계산](a3-u2-low-profile.md#입력-복귀와-pcie) · [TI TPS25947 §7.3](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
 
@@ -57,7 +59,7 @@ B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 C
 | `connector_power_valid_ms` | X61 인터포저 또는 B1 Mini TP9/CEM TP13·15·17에서 DUT가 사용하는 공급이 정격 범위에 들어가 유지된 시점. |
 | `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | A3 C151.1 또는 TP7에서 VIN이 1.4 V에 도달한 시점, TP35 및 TP36 상승. |
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
-| `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6.1과 같은 넷인 R23.2도 사용 가능하다. |
+| `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
 | `host_perst_release_ms`, `endpoint_perst_release_ms` | X61 인터포저 또는 B1 TP2/TP5의 호스트 해제, A3 R4.2의 1.8 V 해제. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |

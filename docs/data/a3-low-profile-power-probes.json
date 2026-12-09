@@ -1,0 +1,731 @@
+{
+  "scope": "Saved KiCad copper connectivity and nominal probe locations. Fixture clearance and measured voltages are separate.",
+  "source_pcbs": {
+    "A3": {
+      "file": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
+      "sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7"
+    },
+    "B1": {
+      "file": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
+      "sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be"
+    }
+  },
+  "probes": {
+    "A3": {
+      "C134.1": {
+        "net": "SLOT_3V3",
+        "face": "B.Cu",
+        "xy_mm": [
+          126.589999,
+          108.2
+        ],
+        "footprint": "C_0603_1608Metric"
+      },
+      "C134.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          125.039999,
+          108.2
+        ],
+        "footprint": "C_0603_1608Metric"
+      },
+      "TP33.1": {
+        "net": "SELECTED_3V3",
+        "face": "F.Cu",
+        "xy_mm": [
+          128.35,
+          103.7
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP34.1": {
+        "net": "SLOT_SELECTED",
+        "face": "F.Cu",
+        "xy_mm": [
+          128.35,
+          105.85
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP7.1": {
+        "net": "VIN_PROTECTED",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          99.4
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP11.1": {
+        "net": "GND",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          86.5
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP6.1": {
+        "net": "INPUT_FAULT_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          119.675,
+          112.46
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "C151.1": {
+        "net": "VIN_PROTECTED",
+        "face": "B.Cu",
+        "xy_mm": [
+          116.789999,
+          100.0
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C151.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          116.789999,
+          99.04
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "R167.2": {
+        "net": "THERMAL_FAULT_H",
+        "face": "B.Cu",
+        "xy_mm": [
+          103.25,
+          104.35
+        ],
+        "footprint": "R_0201_0603Metric"
+      },
+      "U44.4": {
+        "net": "INPUT_OK",
+        "face": "B.Cu",
+        "xy_mm": [
+          105.8,
+          103.87
+        ],
+        "footprint": "Texas_USON-6_1x1.45mm_P0.5mm_SMD"
+      },
+      "TP35.1": {
+        "net": "INPUT_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          128.35,
+          108.0
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "U4.1": {
+        "net": "INPUT_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          103.85,
+          80.0
+        ],
+        "footprint": "Texas_DMQ0006A_VSON-HR-6_1.5x1.5mm"
+      },
+      "C147.1": {
+        "net": "CT_VIN_MONITOR",
+        "face": "B.Cu",
+        "xy_mm": [
+          108.22,
+          96.06
+        ],
+        "footprint": "C_0402_1005Metric_Timer"
+      },
+      "TP8.1": {
+        "net": "CORE_1V1",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          101.55
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP9.1": {
+        "net": "IO_1V8",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          103.7
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP10.1": {
+        "net": "RAW_2V5",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          105.85
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP36.1": {
+        "net": "IO_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          128.35,
+          110.15
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP37.1": {
+        "net": "CORE_GROUP_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          128.35,
+          112.3
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP38.1": {
+        "net": "AUX_GROUP_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          126.0,
+          113.825
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP5.1": {
+        "net": "ALL_RAILS_OK",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          95.1
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP1.1": {
+        "net": "PROGRAM_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          102.75,
+          108.1
+        ],
+        "footprint": "TestPoint_Pad_D0.5mm_FineProbe"
+      },
+      "TP2.1": {
+        "net": "INIT_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          88.65
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "TP3.1": {
+        "net": "DONE",
+        "face": "F.Cu",
+        "xy_mm": [
+          101.65,
+          90.8
+        ],
+        "footprint": "TestPoint_Pad_D1.0mm"
+      },
+      "U6.8": {
+        "net": "IO_1V8",
+        "face": "B.Cu",
+        "xy_mm": [
+          107.1,
+          110.095
+        ],
+        "footprint": "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
+      },
+      "C22.1": {
+        "net": "IO_1V8",
+        "face": "B.Cu",
+        "xy_mm": [
+          105.899999,
+          110.095
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C22.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          105.899999,
+          111.055
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "U6.1": {
+        "net": "SPI_CS_N",
+        "face": "B.Cu",
+        "xy_mm": [
+          112.5,
+          110.095
+        ],
+        "footprint": "WSON-8-1EP_6x5mm_P1.27mm_EP3.4x4.3mm"
+      },
+      "R23.2": {
+        "net": "SPI_CS_N",
+        "face": "B.Cu",
+        "xy_mm": [
+          127.5,
+          101.81
+        ],
+        "footprint": "R_0402_1005Metric"
+      },
+      "R4.2": {
+        "net": "PERST_1V8_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          121.75,
+          113.79
+        ],
+        "footprint": "R_0402_1005Metric"
+      }
+    },
+    "B1": {
+      "JP1.1": {
+        "net": "GND",
+        "face": "F.Cu",
+        "xy_mm": [
+          115.0,
+          75.0
+        ],
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal"
+      },
+      "JP1.2": {
+        "net": "M_3V3_IN",
+        "face": "F.Cu",
+        "xy_mm": [
+          120.0,
+          75.0
+        ],
+        "footprint": "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal"
+      },
+      "TP8.1": {
+        "net": "M_3V3_IN",
+        "face": "F.Cu",
+        "xy_mm": [
+          111.0,
+          94.0
+        ],
+        "footprint": "TestPoint_Pad_D1.5mm"
+      },
+      "TP9.1": {
+        "net": "M_3V3",
+        "face": "F.Cu",
+        "xy_mm": [
+          116.0,
+          94.0
+        ],
+        "footprint": "TestPoint_Pad_D1.5mm"
+      },
+      "TP18.1": {
+        "net": "GND",
+        "face": "F.Cu",
+        "xy_mm": [
+          110.0,
+          120.0
+        ],
+        "footprint": "TestPoint_Pad_D1.5mm"
+      },
+      "TP1.1": {
+        "net": "M_PWR_EN",
+        "face": "F.Cu",
+        "xy_mm": [
+          112.0,
+          106.0
+        ],
+        "footprint": "TestPoint_Pad_D1.5mm"
+      },
+      "TP2.1": {
+        "net": "M_PERST_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          117.0,
+          106.0
+        ],
+        "footprint": "TestPoint_Pad_D1.5mm"
+      },
+      "JM1.22": {
+        "net": "M_PERST_N",
+        "face": "F.Cu",
+        "xy_mm": [
+          81.8,
+          127.9
+        ],
+        "footprint": "MiniPCIe_TE_2041262_1_H6_8"
+      }
+    }
+  },
+  "precision_signal_routes": {
+    "SENSE_IO_1V8": {
+      "pads": [
+        "R100.2",
+        "R101.1",
+        "U20.10"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 4.678097
+      }
+    },
+    "KELVIN_IO_1V8": {
+      "pads": [
+        "NT1.2",
+        "R100.1"
+      ],
+      "via_count": 2,
+      "track_lengths_mm": {
+        "F.Cu": 0.902455,
+        "In4.Cu": 11.879992
+      }
+    },
+    "SENSE_VIN_PROTECTED": {
+      "pads": [
+        "R114.2",
+        "R115.1",
+        "U20.9"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 4.356346
+      }
+    },
+    "KELVIN_VIN_PROTECTED": {
+      "pads": [
+        "NT8.2",
+        "R114.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "F.Cu": 1.815072
+      }
+    },
+    "SENSE_CORE_1V1": {
+      "pads": [
+        "R102.2",
+        "R103.1",
+        "U43.14"
+      ],
+      "via_count": 2,
+      "track_lengths_mm": {
+        "B.Cu": 2.152254,
+        "In5.Cu": 5.936503
+      }
+    },
+    "SENSE_SERDES_1V1": {
+      "pads": [
+        "R104.2",
+        "R105.1",
+        "U43.15"
+      ],
+      "via_count": 2,
+      "track_lengths_mm": {
+        "B.Cu": 1.328007,
+        "In1.Cu": 18.379869
+      }
+    },
+    "KELVIN_SERDES_1V1": {
+      "pads": [
+        "NT3.2",
+        "R104.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "F.Cu": 12.243317
+      }
+    },
+    "SENSE_RX_1V1": {
+      "pads": [
+        "R109.1",
+        "R164.2",
+        "U43.16"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 5.89328
+      }
+    },
+    "KELVIN_RX_1V1": {
+      "pads": [
+        "NT5.2",
+        "R108.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "B.Cu": 1.286396,
+        "F.Cu": 12.348478
+      }
+    },
+    "Net-(R108-Pad2)": {
+      "pads": [
+        "R108.2",
+        "R164.1"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 2.426346
+      }
+    },
+    "SENSE_TX_1V1": {
+      "pads": [
+        "R110.2",
+        "R111.1",
+        "U43.13"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 4.767056
+      }
+    },
+    "KELVIN_TX_1V1": {
+      "pads": [
+        "NT6.2",
+        "R110.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "B.Cu": 0.265208,
+        "F.Cu": 11.888245
+      }
+    },
+    "SENSE_AUX_2V5": {
+      "pads": [
+        "R106.2",
+        "R107.1",
+        "U20.7"
+      ],
+      "via_count": 0,
+      "track_lengths_mm": {
+        "B.Cu": 4.356346
+      }
+    },
+    "KELVIN_AUX_2V5": {
+      "pads": [
+        "NT4.2",
+        "R106.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "B.Cu": 0.559017,
+        "F.Cu": 13.909895
+      }
+    },
+    "SENSE_SERDES_2V5": {
+      "pads": [
+        "R112.2",
+        "R113.1",
+        "U20.8"
+      ],
+      "via_count": 4,
+      "track_lengths_mm": {
+        "B.Cu": 2.145624,
+        "F.Cu": 4.629239,
+        "In4.Cu": 28.86847,
+        "In5.Cu": 19.163109
+      }
+    },
+    "KELVIN_SERDES_2V5": {
+      "pads": [
+        "NT7.2",
+        "R112.1"
+      ],
+      "via_count": 1,
+      "track_lengths_mm": {
+        "F.Cu": 12.866245
+      }
+    }
+  },
+  "bga_kelvin_pickups": {
+    "NT1": {
+      "load": "U1.P9",
+      "xy_mm": [
+        113.8,
+        102.8
+      ],
+      "copper_overlap_mm2": 0.017558
+    },
+    "NT3": {
+      "load": "U1.U6",
+      "xy_mm": [
+        111.4,
+        105.2
+      ],
+      "copper_overlap_mm2": 0.017558
+    },
+    "NT4": {
+      "load": "U1.P15",
+      "xy_mm": [
+        118.6,
+        102.8
+      ],
+      "copper_overlap_mm2": 0.017558
+    },
+    "NT5": {
+      "load": "U1.T8",
+      "xy_mm": [
+        113.0,
+        104.4
+      ],
+      "copper_overlap_mm2": 0.017558
+    },
+    "NT6": {
+      "load": "U1.T10",
+      "xy_mm": [
+        114.6,
+        104.4
+      ],
+      "copper_overlap_mm2": 0.017558
+    },
+    "NT7": {
+      "load": "U1.V11",
+      "xy_mm": [
+        115.4,
+        106.0
+      ],
+      "copper_overlap_mm2": 0.017558
+    }
+  },
+  "direct_supply_branches": {
+    "CORE_1V1": {
+      "from": "R102.1",
+      "to": "C71.1",
+      "via_xy_mm": [
+        121.4,
+        104.8
+      ],
+      "copper_path": [
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            125.15,
+            100.29
+          ]
+        },
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            124.9,
+            100.04
+          ]
+        },
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            124.9,
+            99.64
+          ]
+        },
+        {
+          "layer": "In5.Cu",
+          "xy_mm": [
+            124.9,
+            99.64
+          ]
+        },
+        {
+          "layer": "In5.Cu",
+          "xy_mm": [
+            124.9,
+            100.512
+          ]
+        },
+        {
+          "layer": "In5.Cu",
+          "xy_mm": [
+            122.218,
+            103.194
+          ]
+        },
+        {
+          "layer": "In5.Cu",
+          "xy_mm": [
+            122.218,
+            103.982
+          ]
+        },
+        {
+          "layer": "In5.Cu",
+          "xy_mm": [
+            121.4,
+            104.8
+          ]
+        },
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            121.4,
+            104.8
+          ]
+        },
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            121.4,
+            104.2
+          ]
+        },
+        {
+          "layer": "B.Cu",
+          "xy_mm": [
+            120.7,
+            103.5
+          ]
+        }
+      ]
+    },
+    "VIN_PROTECTED": {
+      "from": "NT8.1",
+      "to": "TP7.1",
+      "via_xy_mm": [
+        102.35,
+        99.3
+      ],
+      "copper_path": [
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            102.468,
+            98.943
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            102.35,
+            99.061
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            102.35,
+            99.3
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            102.116667,
+            99.333333
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            101.883333,
+            99.366667
+          ]
+        },
+        {
+          "layer": "F.Cu",
+          "xy_mm": [
+            101.65,
+            99.4
+          ]
+        }
+      ]
+    }
+  }
+}

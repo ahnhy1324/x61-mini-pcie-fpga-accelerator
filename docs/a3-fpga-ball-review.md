@@ -2,7 +2,7 @@
 
 U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열과 두 가지 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 동일한 381개 볼을 KiCad XML과 PCB 랜드에서 대조했고, PCB 상면 0.80 mm 그리드와 Ø0.40 mm 무드릴 랜드를 확인했다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [UM·UM5G 이전표 52309](https://www.latticesemi.com/api/document/download?id=52309)
 
-[PCB 상면 381볼 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg) · [Sheet 4·7·8의 5구역 벡터 확대](../review/a3-direct-monitor/A3-FPGA-power-unused-detail.pdf) · [볼별 연결·출처·원본 해시](data/a3-fpga-balls.json)
+[PCB 상면 381볼 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg) · [Sheet 4·7·8의 5구역 벡터 확대](../review/a3-direct-monitor/A3-FPGA-power-unused-detail.pdf) · [현행 저상형 A3의 볼별 검사](data/a3-low-profile-fpga-balls.json)
 
 ## 전원과 접지
 
@@ -34,6 +34,6 @@ U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열
 
 ## 검증 재현
 
-최신 회로도에서 생성한 XML과 검토 ZIP의 XML에서 넷 이름과 노드 속성 418개 넷이 일치한다. 17개 시트의 ERC, PCB DRC, 미연결, 회로도–PCB 차이는 각각 0건이다. 독립 Gerber 파서에서 U1의 F.Cu 랜드와 F.Mask 개구가 각 381개이며, 동일 위치에서 Ø0.40 mm 동박·Ø0.55 mm 마스크 개구를 대조했다. 확대 PDF는 원본 벡터 회로도에서 Sheet 4의 GND·전원, Sheet 7의 미사용 뱅크, Sheet 8의 미사용 뱅크·NC를 잘라 만든 5페이지다. ZIP에는 제목란을 포함한 원본 크기 3페이지도 들어 있다. [KiCad·회로도·Gerber 검토 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)
+현행 저상형 A3의 **425개 넷**을 담은 KiCad XML과 편집 원본 PCB에서 검사를 재실행했다. 이전 시험판과 현행판에서 U1 381개 볼의 기능·핀 연결 및 랜드 중심이 일치한다. 17개 시트의 ERC, PCB DRC, 미연결, 회로도–PCB 차이는 각각 0건이다. 독립 Gerber 파서에서 U1의 F.Cu 랜드와 F.Mask 개구가 각 381개이며, 동일 위치에서 Ø0.40 mm 동박·Ø0.55 mm 마스크 개구를 대조했다. 확대 PDF는 원본 벡터 회로도에서 Sheet 4의 GND·전원, Sheet 7의 미사용 뱅크, Sheet 8의 미사용 뱅크·NC를 잘라 만든 5페이지다. 현행 검토 ZIP의 `Evidence/P2-sheets-4-7-8-14-17.pdf`에서 제목란이 있는 원본 벡터 시트 7장을 열 수 있다. [현행 KiCad·회로도·Gerber 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)
 
 KiCad Python과 기존 PCB 감사 도구의 Shapely 의존성으로 감사 스크립트를 실행한다. --netlist에는 검토 ZIP의 XML이나 KiCad에서 내보낸 XML을 지정하고 세 Lattice CSV 경로를 함께 전달한다. --help에서 전체 인수를 확인할 수 있다. [볼 검사 도구](../scripts/check_a3_fpga_balls.py)

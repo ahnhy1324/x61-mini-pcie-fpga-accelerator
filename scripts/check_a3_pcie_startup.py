@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 
 from check_card_core_monitor_connectivity import read_netlist
-from check_card_direct_monitor import startup_timing
+from card_power_design import threshold_limits
+from check_card_direct_monitor import resistance_corner, startup_timing, threshold_from_resistances
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,10 +51,13 @@ A3_NETS = {
     '/HOST_TX_N': 'J1.31 U1.Y6',
     '/CLK_AC_P': 'C3.2 U1.Y11',
     '/CLK_AC_N': 'C4.2 U1.Y12',
-    'GND': 'R1.2 R2.2 R3.2 R5.2 R17.1 R19.1 U8.5 U8.7 U20.6 U42.2 U42.4 U43.3 U43.6 U43.17 '
+    'GND': 'R1.2 R2.2 R3.2 R5.2 R13.2 R17.1 R19.1 U2.2 U2.8 U8.5 U8.7 U20.6 U42.2 U42.4 U43.3 U43.6 U43.17 '
            'U44.1 U44.2 C169.2',
-    'VIN_PROTECTED': 'C151.1 TP7.1 R116.1 R117.1 R118.1 R119.1 R167.1 U20.1 U20.14 U22.14 '
+    'VIN_PROTECTED': 'C151.1 TP7.1 U2.6 R116.1 R117.1 R118.1 R119.1 R167.1 U20.1 U20.14 U22.14 '
                      'U42.1 U42.5 U42.6 U43.1 U43.2 U43.4 U44.6 C169.1 U8.1',
+    '/power/ILIM': 'R13.1 U2.9',
+    'SELECTED_3V3': 'TP33.1 R15.1 U2.1 U2.5',
+    'INPUT_FAULT_N': 'TP6.1 R15.2 U2.4',
     'THERMAL_FAULT_H': 'U42.3 U44.3 R167.2',
     'unconnected-(U44-CT-Pad5)': 'U44.5',
     'SENSE_VIN_PROTECTED': 'U20.9 R114.2 R115.1',
@@ -83,10 +87,10 @@ A3_EXACT = {
     '/HOST_RX_P', '/HOST_RX_N', '/HOST_TX_P', '/HOST_TX_N', '/FPGA_TX_P', '/FPGA_TX_N',
     'MONITOR_PG_REF', 'INPUT_OK', 'IO_OK', 'CORE_EN', 'CORE_GROUP_OK', 'AUX_EN',
     'AUX_GROUP_OK', 'PROGRAM_N', 'INIT_N', 'DONE', 'PERST_N', 'PERST_1V8_N', 'SPI_CS_N',
-    'THERMAL_FAULT_H', 'unconnected-(U44-CT-Pad5)', 'SENSE_VIN_PROTECTED',
+    'THERMAL_FAULT_H', 'INPUT_FAULT_N', '/power/ILIM', 'unconnected-(U44-CT-Pad5)', 'SENSE_VIN_PROTECTED',
 }
 MPNS = {
-    'U1': 'LFE5UM-25F-8BG381C', 'U6': 'W25Q32JWZPIQ', 'U7': 'SN74LVC1G07DCKR',
+    'U1': 'LFE5UM-25F-8BG381C', 'U2': 'TPS259470ARPWR', 'U6': 'W25Q32JWZPIQ', 'U7': 'SN74LVC1G07DCKR',
     'U8': 'TPS3808G18DRVR', 'U20': 'TPS386000RGPR', 'U22': 'SN74HCS08PWR',
     'U42': 'TMP303CDRLR', 'U43': 'LTC2962HUD#PBF', 'U44': 'TPS3898ADRYR',
 }
@@ -131,6 +135,27 @@ def resistance(parts, ref):
     return float(token.removesuffix('R'))
 
 
+def divider_thresholds(parts, upper, lower, *, u20):
+    # Reuse the project's 65 K screen with a 0.05% + 0.05 ohm
+    # solder-shift allocation per resistor. This is a design budget.
+    def corner(ref, sign):
+        _, tolerance, tcr = parts[ref][0].split()
+        return resistance_corner(resistance(parts, ref), float(tolerance.removesuffix('%')),
+                                 float(tcr.removesuffix('ppm')), sign)
+
+    rtop, rbottom = sum(resistance(parts, ref) for ref in upper), resistance(parts, lower)
+    if u20:
+        return threshold_limits(rtop, rbottom,
+                                top_error=corner(upper[0], 1) / rtop - 1,
+                                bottom_error=corner(lower, 1) / rbottom - 1)
+    limits = {}
+    for sign, key in ((-1, 'minimum_fall'), (1, 'maximum_fall')):
+        limits[key] = threshold_from_resistances(sum(corner(ref, sign) for ref in upper),
+                                                corner(lower, -sign), sign)
+    return {'nominal_fall': .5 * (1 + rtop / rbottom), **limits,
+            'maximum_release': limits['maximum_fall']}
+
+
 def inspect_a3(nets, parts, dnp):
     for ref, mpn in MPNS.items():
         value, _, fitted_mpn = parts[ref]
@@ -140,7 +165,8 @@ def inspect_a3(nets, parts, dnp):
         raise ValueError('A3 requires fitted coupling capacitors and CLKREQ strap, with R1/R2 unpopulated')
     if any(parts[ref][0].split()[0] != '100n' for ref in ('C1', 'C2', 'C3', 'C4')):
         raise ValueError('A3 expects 100 nF for each data TX and reference clock coupling capacitor')
-    for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 100000, 'R20': 10000, 'R23': 4700,
+    for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 100000,
+                          'R13': 3920, 'R15': 10000, 'R20': 10000, 'R23': 4700,
                           'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000,
                           'R167': 100000}.items():
         if resistance(parts, ref) != expected:
@@ -169,11 +195,13 @@ def inspect_a3(nets, parts, dnp):
             require_pins(nets, rail, {f'{upper[0]}.1'})
         if len(upper) == 2:
             require_pins(nets, f'Net-({upper[0]}-Pad2)', {f'{upper[0]}.2', f'{upper[1]}.1'}, exact=True)
-        nominal_ref = .4 if pin.startswith('U20.') else .5
-        ratio = 1 + sum(resistance(parts, ref) for ref in upper) / resistance(parts, lower)
+        thresholds = divider_thresholds(parts, upper, lower, u20=pin.startswith('U20.'))
         dividers[rail] = {'sense_pin': pin, 'pickup': tie or 'CORE_1V1, R102.1',
                           'upper': {ref: resistance(parts, ref) for ref in upper},
-                          'lower': {lower: resistance(parts, lower)}, 'nominal_fall_v': nominal_ref * ratio}
+                          'lower': {lower: resistance(parts, lower)},
+                          'nominal_fall_v': thresholds['nominal_fall'],
+                          'corner_fall_v': [thresholds['minimum_fall'], thresholds['maximum_fall']],
+                          'corner_release_max_v': thresholds['maximum_release']}
     input_cap_nf = sum(row['capacitance_pf'] for row in timing_parts.values()
                        if row['net'] == 'CT_VIN_MONITOR' and row['fitted']) / 1000
     timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf)
@@ -186,6 +214,13 @@ def inspect_a3(nets, parts, dnp):
     quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
     return {
         'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
+        'divider_corner_basis': 'Fitted resistance and schematic tolerance/TCR, 65 K excursion, '
+                                '0.05% + 0.05 ohm solder-shift allowance per element, comparator '
+                                'threshold and sense current. Excludes spatial PCB voltage drops and transient filtering.',
+        'overvoltage': {'U20_SENSE4H': 'grounded', 'U43_inputs': 'four +ADJ undervoltage channels',
+                        'U2_OVLO': 'grounded', 'independent_board_cutoff': False,
+                        'VIN_PROTECTED_operating_ceiling_v': 3.6,
+                        'voltage_ceiling_basis': 'TMP303C recommended operating supply maximum'},
         'timer_model_ms': {
             **{key: value for key, value in timing.items() if not key.startswith('serial_subtotal')},
             'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [.5 + c / .242 for c in (input_cap_nf, 1, 1)],

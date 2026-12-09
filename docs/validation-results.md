@@ -6,6 +6,10 @@
 
 편집 원본의 17장 ERC, PCB DRC, 회로도–PCB 대조·미연결 및 외곽·접점 검사를 다시 실행했다. ERC·DRC·불일치·미연결은 각각 0건이다. XML 넷리스트에서 313개 부품과 425개 넷의 핀 집합이 검토 ZIP과 일치했고, J2–U16–FPGA 분리, R59, USB D−/VBUS 분리, U12 OUT1–U30 경로를 확인했다. 15개 Gerber·홀과 슬롯 656개·Type VII 168곳 및 실장 BOM/CPL/STEP 273개는 같은 8층 PCB 기준이다. [KiCad·검사·CAM ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
 
+현행 8채널 저전압 문턱과 감지점의 동박 경로를 다시 확인했다. BGA 감지점 6개의 실제 중첩, NT8의 TP7 쪽 분기 및 CORE의 C71.1 분기를 검증했다. A3 30곳과 B1 8곳의 프로브 넷·면·좌표를 대조했다. [전원 감시와 계측](a3-power-monitor-review.md)
+
+U1의 381개 볼과 공급원에서 연결된 전원·접지 136개, 고립 랜드 222개를 현행 저상형 PCB에서 다시 검사했다. 4·7·8·14–17쪽 벡터 도면은 현행 검토 ZIP에 있다. [FPGA 연결과 NC·RESERVED](a3-fpga-ball-review.md)
+
 ## 메인 브랜치 TPS2553 A3와 B1
 
 이 절의 A3 수치는 TPS2553가 실장된 메인 브랜치 판본에 해당합니다. 이 브랜치의 TPS259470A 저상형 및 TMP303C 시험판 검증은 각 검토 ZIP과 문서에 있습니다. [저상형 A3와 TMP303C 결과](a3-u2-low-profile.md)

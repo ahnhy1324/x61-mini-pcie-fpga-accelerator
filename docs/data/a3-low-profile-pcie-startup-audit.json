@@ -75,11 +75,14 @@
       "GND": [
         "C169.2",
         "R1.2",
+        "R13.2",
         "R17.1",
         "R19.1",
         "R2.2",
         "R3.2",
         "R5.2",
+        "U2.2",
+        "U2.8",
         "U20.6",
         "U42.2",
         "U42.4",
@@ -100,6 +103,7 @@
         "R119.1",
         "R167.1",
         "TP7.1",
+        "U2.6",
         "U20.1",
         "U20.14",
         "U22.14",
@@ -111,6 +115,21 @@
         "U43.4",
         "U44.6",
         "U8.1"
+      ],
+      "/power/ILIM": [
+        "R13.1",
+        "U2.9"
+      ],
+      "SELECTED_3V3": [
+        "R15.1",
+        "TP33.1",
+        "U2.1",
+        "U2.5"
+      ],
+      "INPUT_FAULT_N": [
+        "R15.2",
+        "TP6.1",
+        "U2.4"
       ],
       "THERMAL_FAULT_H": [
         "R167.2",
@@ -320,7 +339,12 @@
         "lower": {
           "R101": 10000.0
         },
-        "nominal_fall_v": 1.7439999999999998
+        "nominal_fall_v": 1.7439999999999998,
+        "corner_fall_v": [
+          1.7203249878688693,
+          1.767794191205409
+        ],
+        "corner_release_max_v": 1.8115306160805427
       },
       "VIN_PROTECTED": {
         "sense_pin": "U20.9",
@@ -331,7 +355,12 @@
         "lower": {
           "R115": 10000.0
         },
-        "nominal_fall_v": 2.732
+        "nominal_fall_v": 2.732,
+        "corner_fall_v": [
+          2.6938629667913623,
+          2.770343790951063
+        ],
+        "corner_release_max_v": 2.8388804675603088
       },
       "CORE_1V1": {
         "sense_pin": "U43.14",
@@ -342,7 +371,12 @@
         "lower": {
           "R103": 1000.0
         },
-        "nominal_fall_v": 1.065
+        "nominal_fall_v": 1.065,
+        "corner_fall_v": [
+          1.0573305805538358,
+          1.0726975078352634
+        ],
+        "corner_release_max_v": 1.0726975078352634
       },
       "SERDES_1V1": {
         "sense_pin": "U43.15",
@@ -353,7 +387,12 @@
         "lower": {
           "R105": 2150.0
         },
-        "nominal_fall_v": 1.058139534883721
+        "nominal_fall_v": 1.058139534883721,
+        "corner_fall_v": [
+          1.0516511426788562,
+          1.0646421407336395
+        ],
+        "corner_release_max_v": 1.0646421407336395
       },
       "RX_1V1": {
         "sense_pin": "U43.16",
@@ -365,7 +404,12 @@
         "lower": {
           "R109": 1000.0
         },
-        "nominal_fall_v": 1.0590000000000002
+        "nominal_fall_v": 1.0590000000000002,
+        "corner_fall_v": [
+          1.0524537640309535,
+          1.0655611185006544
+        ],
+        "corner_release_max_v": 1.0655611185006544
       },
       "TX_1V1": {
         "sense_pin": "U43.13",
@@ -376,7 +420,12 @@
         "lower": {
           "R111": 2150.0
         },
-        "nominal_fall_v": 1.058139534883721
+        "nominal_fall_v": 1.058139534883721,
+        "corner_fall_v": [
+          1.0516511426788562,
+          1.0646421407336395
+        ],
+        "corner_release_max_v": 1.0646421407336395
       },
       "AUX_2V5": {
         "sense_pin": "U20.7",
@@ -387,7 +436,12 @@
         "lower": {
           "R107": 1980.0
         },
-        "nominal_fall_v": 2.4202020202020202
+        "nominal_fall_v": 2.4202020202020202,
+        "corner_fall_v": [
+          2.3876148893698677,
+          2.4530059465233434
+        ],
+        "corner_release_max_v": 2.513717721622931
       },
       "SERDES_2V5": {
         "sense_pin": "U20.8",
@@ -398,8 +452,22 @@
         "lower": {
           "R113": 1980.0
         },
-        "nominal_fall_v": 2.4202020202020202
+        "nominal_fall_v": 2.4202020202020202,
+        "corner_fall_v": [
+          2.3876148893698677,
+          2.4530059465233434
+        ],
+        "corner_release_max_v": 2.513717721622931
       }
+    },
+    "divider_corner_basis": "Fitted resistance and schematic tolerance/TCR, 65 K excursion, 0.05% + 0.05 ohm solder-shift allowance per element, comparator threshold and sense current. Excludes spatial PCB voltage drops and transient filtering.",
+    "overvoltage": {
+      "U20_SENSE4H": "grounded",
+      "U43_inputs": "four +ADJ undervoltage channels",
+      "U2_OVLO": "grounded",
+      "independent_board_cutoff": false,
+      "VIN_PROTECTED_operating_ceiling_v": 3.6,
+      "voltage_ceiling_basis": "TMP303C recommended operating supply maximum"
     },
     "timer_model_ms": {
       "u20_protected_input_C_nF": 2.2,

@@ -18,8 +18,8 @@ def render(board_path):
         return pcb.ToMM(vec.x), pcb.ToMM(vec.y)
 
     boundary = [xy(outline.CPoint(i)) for i in range(outline.PointCount())]
-    svg = Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'viewBox': '0 0 1510 755',
-                          'width': '1510', 'height': '755',
+    svg = Element('svg', {'xmlns': 'http://www.w3.org/2000/svg', 'viewBox': '0 0 1540 755',
+                          'width': '1540', 'height': '755',
                           'role': 'img', 'aria-labelledby': 'title description'})
     SubElement(svg, 'title', {'id': 'title'}).text = 'A3 thermal and power probe locations'
     SubElement(svg, 'desc', {'id': 'description'}).text = (
@@ -33,7 +33,7 @@ def render(board_path):
         draw('text', x=x, y=y, fill=color, font_family='Segoe UI,Arial,sans-serif',
              font_size=size, font_weight=600 if bold else 400).text = value
 
-    draw('rect', x=0, y=0, width=1510, height=755, fill='#f3f6fa')
+    draw('rect', x=0, y=0, width=1540, height=755, fill='#f3f6fa')
     label(28, 43, 'A3  |  Thermal and power probe locations', 31, bold=True)
     label(29, 70, 'Bare-board coordinates (mm) · underside mirrored left-to-right', 16, '#486077')
     scale = 10
@@ -43,6 +43,8 @@ def render(board_path):
     thermal_signal_probes = [
         ('R167', '2', 'THERMAL_FAULT_H', 'R167.2 · sensor output', 'logic', 1323, 452),
         ('U44', '4', 'INPUT_OK', 'U44.4 · INPUT_OK', 'logic', 1323, 494),
+        ('R23', '2', 'SPI_CS_N', 'R23.2 · SPI CS#', 'logic', 970, 480),
+        ('C22', '1', 'IO_1V8', 'C22.1 · Flash 1.8 V', 'power', 1323, 535),
     ] if supervisor else [
         ('C166', '1', 'CT_VIN_MONITOR', 'C166.1 · CT2', 'logic', 1323, 410),
     ]
@@ -54,9 +56,15 @@ def render(board_path):
             ('TP7', '1', 'VIN_PROTECTED', 'TP7 · VIN_PROTECTED', 'power', 166, 390),
             ('TP9', '1', 'IO_1V8', 'TP9 · IO_1V8', 'power', 166, 445),
             ('TP1', '1', 'PROGRAM_N', 'TP1 · PROGRAM_N', 'logic', 166, 495),
+            ('TP2', '1', 'INIT_N', 'TP2 · INIT_N', 'logic', 166, 307),
+            ('TP3', '1', 'DONE', 'TP3 · DONE', 'logic', 166, 327),
             ('TP33', '1', 'SELECTED_3V3', 'TP33 · SELECTED_3V3', 'power', 529, 469),
             ('TP35', '1', 'INPUT_OK', 'TP35 · INPUT_OK', 'logic', 529, 520),
             ('TP6', '1', 'INPUT_FAULT_N', 'TP6 · INPUT_FAULT_N', 'logic', 529, 571),
+            ('TP36', '1', 'IO_OK', 'TP36 · IO_OK', 'logic', 529, 552),
+            ('TP37', '1', 'CORE_GROUP_OK', 'TP37 · CORE_GROUP_OK', 'logic', 529, 592),
+            ('TP38', '1', 'AUX_GROUP_OK', 'TP38 · AUX_GROUP_OK', 'logic', 529, 614),
+            ('R4', '2', 'PERST_1V8_N', 'R4.2 · FPGA PERST#', 'logic', 166, 590),
         ]),
         (True, 1000, 'Underside view · U42', [
             ('U32', None, None, 'U32 · USB buck temperature', 'thermal', 1323, 191),
