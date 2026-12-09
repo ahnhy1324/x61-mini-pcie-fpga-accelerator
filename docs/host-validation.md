@@ -49,6 +49,7 @@ CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으�
 
 - **Middleton BIOS와 Linux의 X61에서 PCIe Wi‑Fi가 동작했다.** 한 사용자는 WWAN 슬롯에 AX210 기반 Mini PCIe 카드를 꽂은 최종 구성과 Xubuntu의 `lspci` 출력, 실제 네트워크 사용을 공개했다. 동일 모델군에서 WWAN 슬롯의 PCIe가 실제로 사용된 사례이며, 이 프로젝트의 X61은 BIOS 배포명과 메인보드 FRU를 확인한 뒤 자체 열거를 기록한다. [AX210 장착·Linux 열거 기록](https://www.reddit.com/r/thinkpad/comments/zevxf6/)
 - **다른 X61에서는 2230 NVMe도 동작했다.** 글쓴이는 Mini PCIe–M.2 어댑터와 SSD의 장착 사진을 공개했고 댓글에서 디스크 벤치마크와 사용 속도를 설명했다. 해당 조합에서 2230은 들어갔고 2242는 길다고 했으며 NVMe 부팅은 되지 않았다고 답했다. 물리적인 높이와 길이는 어댑터·부품 배치에 따라 달라지므로 A3는 자체 STEP과 실물로 대조한다. [NVMe 장착과 사용기](https://www.reddit.com/r/thinkpad/comments/1yadzmw/nvme_ssd_in_my_x61/)
+- **WLAN을 유지한 채 WWAN에 두 번째 Wi‑Fi 카드를 넣은 사례도 있다.** 일반 X61에 Middleton BIOS와 Debian 13을 사용한 작성자는 WWAN에 AC8265를 추가하고 장시간 부하에서 시스템이 따뜻해졌다고 적었다. 댓글의 70°C는 오버클럭한 CPU 이야기로, WWAN 슬롯이나 가속카드의 측정 온도로 사용하지 않는다. [두 번째 AC8265 장착 기록](https://www.reddit.com/r/thinkpad/comments/1qllov4/my_upgraded_x61/)
 - **WWAN 가속카드의 팜레스트 발열 후기가 있다.** X61 사용자는 H.264 가속카드 운전 중 손을 얹기 불편할 만큼 뜨거웠다고 보고했다. 카드 품번, 소비전력과 표면 온도 수치는 공개되지 않았다. Lenovo HMM §1150은 WWAN 장착형 X61/X61s의 보조 팬을 별도로 다룬다. 보조 팬 유무와 동작을 기록하고, 같은 조건에서 카드 장착 전후 팜레스트 온도를 함께 잰다. [H.264 가속카드 사용기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [Lenovo HMM §1150](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=89)
 
 ## Linux에서 수집
