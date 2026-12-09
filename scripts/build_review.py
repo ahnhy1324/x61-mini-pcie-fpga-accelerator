@@ -71,6 +71,9 @@ def write_index(data):
                                  }, {
                                      'label': 'Type VII 환형 동박 보강',
                                      'path': 'assets/manufacturing/a3-tps3898-type-vii-rings.svg',
+                                 }, {
+                                     'label': 'C1 솔더마스크 정합 검사 쿠폰',
+                                     'path': 'assets/manufacturing/a3-c1-mask-coupon.svg',
                                  }]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]

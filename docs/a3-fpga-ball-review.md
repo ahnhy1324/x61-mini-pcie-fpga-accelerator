@@ -8,9 +8,9 @@ U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열
 
 Lattice는 381/554/756볼 0.80 mm caBGA의 패키지 측을 솔더마스크 정의(SMD)로 기재하고, PCB도 같은 SMD 형태에 Ø0.30 mm 개구를 우선 권장한다. 같은 표의 NSMD 권장 동박 랜드는 Ø0.26 mm다. 이전 KiCad NSMD 랜드는 동박 Ø0.40 mm·마스크 Ø0.55 mm였다. 현행은 동박 Ø0.40 mm를 유지하고 PCB 마스크가 둘레를 덮도록 Ø0.30 mm로 수정했다. 인접 볼 사이의 명목 마스크 폭은 0.50 mm다. [Lattice FPGA-TN-02024-5.7 표 3.1–3.2](https://www.latticesemi.com/api/document/download?id=671#page=13) · [거버 전후 비교](../review/assets/artwork/card-tps3898/A3-BG381-apertures.png)
 
-마스크 등록 25 µm와 동박 가장자리 손실 10 µm를 가정하면 마스크가 동박을 덮는 반경이 최소 15 µm다. 0.10 mm 스텐실에서 원형 Ø0.30 mm 개구의 면적비는 0.75다. 이 직경에서 0.66 면적비에 해당하는 두께는 약 0.114 mm다. 스텐실과 페이스트 전사량은 실장사와 확인하고, 첫 판에서 인쇄량과 BGA 접합을 SPI 및 X-ray로 확인한다. [TI 원형 개구의 면적비](https://www.ti.com/lit/an/spraav2a/spraav2a.pdf#page=7) · [수치와 Type VII 위치](data/a3-low-profile-bga-assembly.json)
+개구 지름이 명목값일 때 마스크 정합 25 µm와 동박 가장자리 손실 10 µm를 가정하면 마스크가 동박을 덮는 반경이 최소 15 µm다. 0.10 mm 스텐실에서 원형 Ø0.30 mm 개구의 면적비는 0.75다. 이 직경에서 0.66 면적비에 해당하는 두께는 약 0.114 mm다. 스텐실과 페이스트 전사량은 실장사와 확인하고, 첫 판에서 인쇄량과 BGA 접합을 SPI 및 X-ray로 확인한다. [TI 원형 개구의 면적비](https://www.ti.com/lit/an/spraav2a/spraav2a.pdf#page=7) · [수치와 Type VII 위치](data/a3-low-profile-bga-assembly.json)
 
-PCBWay Advanced 공개 마스크 정합 ±2 mil을 반경 50.8 µm로 대입하고 식각 반경 손실 10 µm를 더하면 마스크가 동박을 덮는 여유가 최악 방향에서 −10.8 µm다. PCBWay에 전달할 명세에 U1 정합 25 µm와 식각 손실 10 µm 조건을 넣었다. [공정별 수치와 견적 명세](manufacturing/a3-tps3898-rfq.md#pcbway-상세-공정과-보정-공구-대조) · [PCBWay Advanced 마스크 정합](https://www.pcbway.com/oem/quality-control.html)
+PCBWay Advanced 공개 마스크 정합 ±2 mil을 반경 50.8 µm로 대입하고 식각 반경 손실 10 µm와 개구의 반경 증가 5 µm를 더하면 최악 방향에서 동박을 덮는 여유가 **−15.8 µm**다. 초도 검사 목표는 식각 후 동박 외경 **0.380 mm 이상**, 개구 지름 **0.290–0.310 mm**, 두 중심의 **반경 편차 25 µm 이하**다. 세 조건을 동시에 만족하면 계산상 둘레 전체에 **최소 10 µm** 겹침이 남는다. 같은 생산 패널에서 일반 랜드와 Type VII 동 캡을 재현하는 C1 쿠폰과 실제 U1 위치를 각각 검사한다. [층별 쿠폰과 측정 절차](manufacturing/a3-c1-mask-coupon.md) · [PCBWay Advanced 마스크 정합](https://www.pcbway.com/oem/quality-control.html)
 
 ## 전원과 접지
 

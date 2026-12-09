@@ -1,0 +1,119 @@
+{
+  "size_mm": [
+    16.2,
+    12.0
+  ],
+  "board_copper_layers": 8,
+  "plain_targets": 16,
+  "capped_targets": 16,
+  "top_copper_diameter_mm": 0.4,
+  "top_test_opening_mm": 0.3,
+  "grid_pitch_mm": 0.8,
+  "open_etch_witnesses": 10,
+  "witness_opening_mm": 0.7,
+  "split_edge_targets": 8,
+  "front_paste_objects": 0,
+  "back_paste_objects": 0,
+  "back_mask_openings": 0,
+  "type_vii_tools_cad_mm": {
+    ".15": 8,
+    ".20": 8
+  },
+  "inner_flash_diameters_mm": [
+    0.386,
+    0.436
+  ],
+  "nominal_photoplot_capture_radial_mm": 0.05,
+  "mask_screen": [
+    {
+      "registration_um": 25.0,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 0,
+      "remaining_radial_overlap_um": 15.0
+    },
+    {
+      "registration_um": 25.0,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 5.0,
+      "remaining_radial_overlap_um": 10.0
+    },
+    {
+      "registration_um": 25.0,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 10.0,
+      "remaining_radial_overlap_um": 5.0
+    },
+    {
+      "registration_um": 50.8,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 0,
+      "remaining_radial_overlap_um": -10.8
+    },
+    {
+      "registration_um": 50.8,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 5.0,
+      "remaining_radial_overlap_um": -15.8
+    },
+    {
+      "registration_um": 50.8,
+      "etch_loss_um": 10.0,
+      "opening_growth_radial_um": 10.0,
+      "remaining_radial_overlap_um": -20.8
+    }
+  ],
+  "coupon_qualification_proposed": {
+    "opening_diameter_mm": [
+      0.29,
+      0.31
+    ],
+    "maximum_radial_center_offset_um": 25,
+    "minimum_etched_copper_od_mm": 0.38,
+    "minimum_predicted_radial_overlap_um": 10
+  },
+  "product_uniform_copper_increase_trials": {
+    "CU420": {
+      "clearance": 12,
+      "hole_clearance": 30,
+      "lib_footprint_mismatch": 1
+    },
+    "CU425": {
+      "clearance": 16,
+      "hole_clearance": 31,
+      "lib_footprint_mismatch": 1
+    },
+    "CU440": {
+      "clearance": 67,
+      "hole_clearance": 170,
+      "lib_footprint_mismatch": 1
+    },
+    "CU450": {
+      "clearance": 89,
+      "hole_clearance": 179,
+      "lib_footprint_mismatch": 1
+    }
+  },
+  "coupon_minimum_drill_pair_gap_mm": 0.6,
+  "limitations": [
+    "The panel coupon is cut off and measured separately; supplier panel position and actual results are pending.",
+    "Registration is a radial mask-to-copper center displacement. An X/Y specification requires conversion.",
+    "Coupon captures a process condition and requires cross-checking U1 registration on the same panel. It does not qualify product solder joints.",
+    "Clearance estimate uses nominal foreign copper, a 50.8 \u00b5m mask displacement and 5 \u00b5m radial mask opening growth."
+  ],
+  "measurement_datum_table_rows": 8,
+  "synthetic_edge_method_validation": {
+    "x_shift_um": 20,
+    "y_shift_um": -10,
+    "radial_etch_loss_um": 10,
+    "radial_aperture_growth_um": 5,
+    "recovered_radial_offset_um": 22.36068
+  },
+  "nearest_product_foreign_copper_from_land_center_mm": 0.3275,
+  "estimated_minimum_opening_to_nominal_foreign_copper_mm": 0.1217,
+  "minimum_mask_web_mm": {
+    "nominal": 0.5,
+    "two_neighbor_centers_shift_toward_each_other_and_max_opening": 0.44
+  },
+  "coupon_geometry_status": "KiCad DRC and unconnected zero. Independent Gerber and Excellon geometry matched.",
+  "coupon_measured_status": "Pending panel fabrication and supplier optical inspection."
+}
