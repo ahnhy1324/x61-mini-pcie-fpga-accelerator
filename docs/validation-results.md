@@ -2,6 +2,8 @@
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+In1 및 In6에서 Type VII 비아 65곳의 랜드 104개를 보강했다. 독립 거버에서 변경 직경을 확인했고 나머지 13개 거버 층과 홀·슬롯 656개는 형상이 일치한다. 60개 검사 구간의 동박 면적 비율은 일치하고 새 중심선 공백은 없다. In1·In6의 양의 GND 영역은 각각 하나다. `HOST_TX_N`의 보조 GND 비아와 기준면의 겹침은 각 층에서 0.090612 → 0.110498 mm²로 늘었다. 전후 PCIe 길이·쌍 내 편차, FPGA 381개 볼 넷과 부품 실장 정보를 대조했다. [보강 위치](../review/assets/manufacturing/a3-tps3898-reference-ring-map.svg) · [검증 수치](data/a3-tps3898-type-vii-layer-rings.json)
+
 In2–In5에서 Type VII 82곳의 동박 랜드 221개를 보강했다. 4개 내층 거버의 ViaPad 직경을 대조했고 양면 동박, In1·In6 기준면, 마스크·페이스트·실크·외곽 및 홀·슬롯 656개는 이전 형상과 일치한다. 보정 공구 +40 µm와 반경 손실 20 µm를 적용한 연결 동박 모델의 미달 비아는 101 → 93곳이다. 기준면 60개 구간, PCIe 배선 길이·쌍간 편차, U1 381개 볼의 연결 및 ERC·DRC·미연결·회로도 대조를 확인했다. [층별 보강 지도](../review/assets/manufacturing/a3-tps3898-inner-ring-map.svg) · [층별 제조 검토](manufacturing/a3-tps3898-rfq.md#층별-환형-링)
 
 U1의 솔더마스크 정합을 확인할 C1 패널 쿠폰을 추가했다. 제품 회로도와 PCB는 유지했다. 쿠폰 DRC와 미연결은 0건이다. 독립 Gerber·Excellon 검사에서 Ø0.300 mm 개구 32개, Type VII 드릴 16개, 내층 플래시 96개와 에지 센서 8개를 확인했다. 합성 X·Y 오프셋으로 계측식과 부호를 검산했다. 실제 패널 쿠폰 및 A3의 광학 검사값은 초도품에서 기록한다. [C1 측정 절차](manufacturing/a3-c1-mask-coupon.md) · [C1 거버·드릴·KiCad ZIP](../review/a3-c1-mask-coupon.zip)

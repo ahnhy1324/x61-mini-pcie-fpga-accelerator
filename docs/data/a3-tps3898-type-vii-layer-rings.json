@@ -1,7 +1,7 @@
 {
   "type_vii_locations": 168,
-  "vias_with_inner_layer_land_changes": 82,
-  "inner_layer_land_changes": 221,
+  "vias_with_inner_layer_land_changes": 65,
+  "inner_layer_land_changes": 104,
   "check_window_count": 60,
   "minimum_annular_ring_mm": 0.0762,
   "illustrative_radial_process_loss_mm": 0.02,
@@ -24,12 +24,12 @@
         "after_type_vii_below_minimum": 117,
         "after_by_layer": {
           "F.Cu": 117,
-          "In1.Cu": 106,
           "In2.Cu": 55,
           "In4.Cu": 49,
           "In5.Cu": 47,
-          "In6.Cu": 106,
           "B.Cu": 117,
+          "In1.Cu": 59,
+          "In6.Cu": 49,
           "In3.Cu": 38
         }
       },
@@ -39,12 +39,12 @@
         "after_type_vii_below_minimum": 117,
         "after_by_layer": {
           "F.Cu": 117,
-          "In1.Cu": 106,
           "In2.Cu": 55,
           "In4.Cu": 49,
           "In5.Cu": 47,
-          "In6.Cu": 106,
           "B.Cu": 117,
+          "In1.Cu": 59,
+          "In6.Cu": 49,
           "In3.Cu": 38
         }
       },
@@ -74,26 +74,26 @@
       {
         "tool_diameter_increment_um": 32,
         "before_type_vii_below_minimum": 111,
-        "after_type_vii_below_minimum": 111,
+        "after_type_vii_below_minimum": 107,
         "after_by_layer": {
-          "In1.Cu": 106,
           "In2.Cu": 55,
           "In4.Cu": 49,
           "In5.Cu": 47,
-          "In6.Cu": 106,
+          "In1.Cu": 59,
+          "In6.Cu": 49,
           "In3.Cu": 38
         }
       },
       {
         "tool_diameter_increment_um": 40,
         "before_type_vii_below_minimum": 111,
-        "after_type_vii_below_minimum": 111,
+        "after_type_vii_below_minimum": 107,
         "after_by_layer": {
-          "In1.Cu": 106,
           "In2.Cu": 55,
           "In4.Cu": 49,
           "In5.Cu": 47,
-          "In6.Cu": 106,
+          "In1.Cu": 59,
+          "In6.Cu": 49,
           "In3.Cu": 38
         }
       },
@@ -120,28 +120,28 @@
       },
       {
         "tool_diameter_increment_um": 32,
-        "before_type_vii_below_minimum": 101,
-        "after_type_vii_below_minimum": 93,
+        "before_type_vii_below_minimum": 93,
+        "after_type_vii_below_minimum": 86,
         "after_by_layer": {
-          "In1.Cu": 79,
           "In2.Cu": 47,
           "In4.Cu": 36,
           "In5.Cu": 43,
-          "In6.Cu": 76,
-          "In3.Cu": 26
+          "In1.Cu": 32,
+          "In3.Cu": 26,
+          "In6.Cu": 19
         }
       },
       {
         "tool_diameter_increment_um": 40,
-        "before_type_vii_below_minimum": 101,
-        "after_type_vii_below_minimum": 93,
+        "before_type_vii_below_minimum": 93,
+        "after_type_vii_below_minimum": 86,
         "after_by_layer": {
-          "In1.Cu": 79,
           "In2.Cu": 47,
           "In4.Cu": 36,
           "In5.Cu": 43,
-          "In6.Cu": 76,
-          "In3.Cu": 26
+          "In1.Cu": 32,
+          "In3.Cu": 26,
+          "In6.Cu": 19
         }
       },
       {
@@ -173,7 +173,8 @@
       "pad_refs": "B.Cu C133.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -189,25 +190,8 @@
       "pad_refs": "F.Cu TP3.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        102.0,
-        86.55
-      ],
-      "coord_drill_mm": [
-        102.0,
-        86.55
-      ],
-      "net": "GND",
-      "pad_refs": "F.Cu TP11.1",
-      "drill_mm": 0.15,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.386,
-        "In5.Cu": 0.386
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -223,63 +207,8 @@
       "pad_refs": "F.Cu TP1.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        102.85,
-        78.75
-      ],
-      "coord_drill_mm": [
-        102.85,
-        78.75
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U32.9",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        102.85,
-        79.4
-      ],
-      "coord_drill_mm": [
-        102.85,
-        79.4
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U32.9",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        103.05,
-        109.2125
-      ],
-      "coord_drill_mm": [
-        103.05,
-        109.212
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U8.7",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -295,9 +224,8 @@
       "pad_refs": "F.Cu U9.4",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -313,25 +241,8 @@
       "pad_refs": "F.Cu U9.5",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        103.35,
-        99.04
-      ],
-      "coord_drill_mm": [
-        103.35,
-        99.04
-      ],
-      "net": "KELVIN_IO_1V8",
-      "pad_refs": "B.Cu R100.1",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -347,44 +258,7 @@
       "pad_refs": "F.Cu U7.4",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        103.4575,
-        88.85
-      ],
-      "coord_drill_mm": [
-        103.457,
-        88.85
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu C131.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        104.45,
-        99.04
-      ],
-      "coord_drill_mm": [
-        104.45,
-        99.04
-      ],
-      "net": "KELVIN_VIN_PROTECTED",
-      "pad_refs": "B.Cu R114.1",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -400,7 +274,8 @@
       "pad_refs": "F.Cu U9.3",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -416,44 +291,8 @@
       "pad_refs": "F.Cu U7.5",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        104.83,
-        113.0875
-      ],
-      "coord_drill_mm": [
-        104.83,
-        113.087
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U10.2 / F.Cu C5.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        104.8875,
-        77.5
-      ],
-      "coord_drill_mm": [
-        104.887,
-        77.5
-      ],
-      "net": "GND",
-      "pad_refs": "F.Cu U9.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -469,44 +308,8 @@
       "pad_refs": "B.Cu U10.1",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386
-      }
-    },
-    {
-      "coord_cad_mm": [
-        105.3875,
-        113.0
-      ],
-      "coord_drill_mm": [
-        105.387,
-        113.0
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U10.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In4.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        105.5,
-        81.6
-      ],
-      "coord_drill_mm": [
-        105.5,
-        81.6
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu C139.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
       }
     },
     {
@@ -522,9 +325,7 @@
       "pad_refs": "B.Cu R104.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -540,28 +341,8 @@
       "pad_refs": "B.Cu U10.3",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386
-      }
-    },
-    {
-      "coord_cad_mm": [
-        105.9375,
-        91.3
-      ],
-      "coord_drill_mm": [
-        105.938,
-        91.3
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U31.7",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
       }
     },
     {
@@ -577,9 +358,8 @@
       "pad_refs": "F.Cu C90.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -595,9 +375,8 @@
       "pad_refs": "B.Cu U31.2",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In4.Cu": 0.386,
-        "In5.Cu": 0.386
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
       }
     },
     {
@@ -613,10 +392,7 @@
       "pad_refs": "F.Cu U1.R2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -632,26 +408,24 @@
       "pad_refs": "F.Cu R42.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
       "coord_cad_mm": [
-        108.45,
-        101.3
+        108.6,
+        105.6
       ],
       "coord_drill_mm": [
-        108.45,
-        101.3
+        108.6,
+        105.6
       ],
-      "net": "GND",
-      "pad_refs": "F.Cu U1.M2",
+      "net": "RX_1V1",
+      "pad_refs": "B.Cu FB4.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -667,9 +441,7 @@
       "pad_refs": "F.Cu U1.U3",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -685,9 +457,7 @@
       "pad_refs": "F.Cu U1.T4",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -703,10 +473,7 @@
       "pad_refs": "B.Cu C43.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -722,9 +489,7 @@
       "pad_refs": "F.Cu U1.U5",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -740,9 +505,8 @@
       "pad_refs": "B.Cu U11.44",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
       }
     },
     {
@@ -758,9 +522,8 @@
       "pad_refs": "F.Cu U1.R5",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -776,62 +539,40 @@
       "pad_refs": "B.Cu U11.46",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
+      }
+    },
+    {
+      "coord_cad_mm": [
+        111.4,
+        104.4
+      ],
+      "coord_drill_mm": [
+        111.4,
+        104.4
+      ],
+      "net": "SERDES_1V1",
+      "pad_refs": "B.Cu C77.1 / F.Cu U1.T6",
+      "drill_mm": 0.2,
+      "enlarged_by_layer_mm": {
+        "In6.Cu": 0.436
       }
     },
     {
       "coord_cad_mm": [
         112.2,
-        96.4
+        100.4
       ],
       "coord_drill_mm": [
         112.2,
-        96.4
+        100.4
       ],
-      "net": "GND",
-      "pad_refs": "B.Cu C35.2 / F.Cu U1.F7",
+      "net": "IO_1V8",
+      "pad_refs": "B.Cu C42.1 / F.Cu U1.L7",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        112.2,
-        105.2
-      ],
-      "coord_drill_mm": [
-        112.2,
-        105.2
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu C81.2 / F.Cu U1.U7",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        112.4,
-        102.8
-      ],
-      "coord_drill_mm": [
-        112.4,
-        102.8
-      ],
-      "net": "GND",
-      "pad_refs": "F.Cu U1.P7",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -847,9 +588,7 @@
       "pad_refs": "B.Cu U6.3",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386,
-        "In5.Cu": 0.386
+        "In6.Cu": 0.386
       }
     },
     {
@@ -865,9 +604,8 @@
       "pad_refs": "F.Cu U1.Y8",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -883,9 +621,8 @@
       "pad_refs": "B.Cu U6.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -901,7 +638,7 @@
       "pad_refs": "B.Cu C64.1 / F.Cu U1.L8",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -917,7 +654,23 @@
       "pad_refs": "F.Cu U1.N8",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
+      }
+    },
+    {
+      "coord_cad_mm": [
+        113.75,
+        76.475
+      ],
+      "coord_drill_mm": [
+        113.75,
+        76.475
+      ],
+      "net": "USB_CC2",
+      "pad_refs": "F.Cu J3.B5",
+      "drill_mm": 0.15,
+      "enlarged_by_layer_mm": {
+        "In6.Cu": 0.386
       }
     },
     {
@@ -933,8 +686,8 @@
       "pad_refs": "B.Cu C36.1 / F.Cu U1.F9",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -950,8 +703,7 @@
       "pad_refs": "F.Cu U1.N9",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -967,26 +719,7 @@
       "pad_refs": "B.Cu C74.1 / F.Cu NT1.1 / F.Cu U1.P9",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        114.06,
-        91.774999
-      ],
-      "coord_drill_mm": [
-        114.06,
-        91.775
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu C106.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1002,7 +735,7 @@
       "pad_refs": "B.Cu C68.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In4.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1018,45 +751,23 @@
       "pad_refs": "B.Cu U22.5",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386,
-        "In5.Cu": 0.386
+        "In6.Cu": 0.386
       }
     },
     {
       "coord_cad_mm": [
-        114.65,
-        105.25
+        114.6,
+        102.0
       ],
       "coord_drill_mm": [
-        114.65,
-        105.25
+        114.6,
+        102.0
       ],
-      "net": "GND",
-      "pad_refs": "F.Cu U1.U10",
+      "net": "CORE_1V1",
+      "pad_refs": "F.Cu U1.N10",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        114.85,
-        88.475
-      ],
-      "coord_drill_mm": [
-        114.85,
-        88.475
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U11.49 / F.Cu U14.5",
-      "drill_mm": 0.15,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In4.Cu": 0.386,
-        "In5.Cu": 0.386
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1072,8 +783,8 @@
       "pad_refs": "F.Cu U1.F11",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1089,27 +800,8 @@
       "pad_refs": "B.Cu FB3.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        115.55,
-        84.975
-      ],
-      "coord_drill_mm": [
-        115.55,
-        84.975
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U11.49 / F.Cu C12.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1125,28 +817,23 @@
       "pad_refs": "B.Cu U11.8",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
       "coord_cad_mm": [
-        116.649999,
-        84.975
+        116.6,
+        108.1
       ],
       "coord_drill_mm": [
-        116.65,
-        84.975
+        116.6,
+        108.1
       ],
-      "net": "GND",
-      "pad_refs": "B.Cu U11.49 / F.Cu C13.2",
-      "drill_mm": 0.2,
+      "net": "INPUT_OK",
+      "pad_refs": "B.Cu R116.2",
+      "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.386
       }
     },
     {
@@ -1162,27 +849,8 @@
       "pad_refs": "B.Cu C101.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        117.0,
-        96.4
-      ],
-      "coord_drill_mm": [
-        117.0,
-        96.4
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu C39.2 / F.Cu U1.F13",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1198,44 +866,7 @@
       "pad_refs": "F.Cu U1.M13",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        117.204999,
-        84.92
-      ],
-      "coord_drill_mm": [
-        117.205,
-        84.92
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu U11.49 / F.Cu C13.2",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        117.8,
-        98.8
-      ],
-      "coord_drill_mm": [
-        117.8,
-        98.8
-      ],
-      "net": "GND",
-      "pad_refs": "F.Cu U1.J14",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1251,9 +882,8 @@
       "pad_refs": "B.Cu FB21.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1269,8 +899,8 @@
       "pad_refs": "B.Cu C102.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1286,8 +916,8 @@
       "pad_refs": "B.Cu C62.1 / F.Cu U1.M15",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1303,8 +933,7 @@
       "pad_refs": "B.Cu C76.1 / F.Cu NT4.1 / F.Cu U1.P15",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1320,9 +949,24 @@
       "pad_refs": "B.Cu C53.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In6.Cu": 0.436
+      }
+    },
+    {
+      "coord_cad_mm": [
+        119.81,
+        96.8
+      ],
+      "coord_drill_mm": [
+        119.81,
+        96.8
+      ],
+      "net": "VIN_PROTECTED",
+      "pad_refs": "B.Cu C149.1",
+      "drill_mm": 0.2,
+      "enlarged_by_layer_mm": {
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1338,8 +982,8 @@
       "pad_refs": "B.Cu R47.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1355,26 +999,8 @@
       "pad_refs": "F.Cu R14.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436
-      }
-    },
-    {
-      "coord_cad_mm": [
-        121.8,
-        103.58
-      ],
-      "coord_drill_mm": [
-        121.8,
-        103.58
-      ],
-      "net": "GND",
-      "pad_refs": "B.Cu R109.2 / F.Cu U1.R19",
-      "drill_mm": 0.2,
-      "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1390,9 +1016,24 @@
       "pad_refs": "B.Cu R57.1",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
+      }
+    },
+    {
+      "coord_cad_mm": [
+        124.05,
+        100.29
+      ],
+      "coord_drill_mm": [
+        124.05,
+        100.29
+      ],
+      "net": "KELVIN_SERDES_2V5",
+      "pad_refs": "B.Cu R112.1",
+      "drill_mm": 0.2,
+      "enlarged_by_layer_mm": {
+        "In1.Cu": 0.436
       }
     },
     {
@@ -1408,9 +1049,8 @@
       "pad_refs": "B.Cu U40.3",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1426,9 +1066,8 @@
       "pad_refs": "B.Cu U16.8",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1444,9 +1083,7 @@
       "pad_refs": "B.Cu U33.6",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436
       }
     },
     {
@@ -1462,8 +1099,8 @@
       "pad_refs": "B.Cu U16.16",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1479,9 +1116,8 @@
       "pad_refs": "B.Cu U16.4",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1497,9 +1133,8 @@
       "pad_refs": "B.Cu R56.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1515,9 +1150,8 @@
       "pad_refs": "B.Cu R60.2",
       "drill_mm": 0.15,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.386,
-        "In3.Cu": 0.386,
-        "In4.Cu": 0.386
+        "In1.Cu": 0.386,
+        "In6.Cu": 0.386
       }
     },
     {
@@ -1533,9 +1167,8 @@
       "pad_refs": "F.Cu TP32.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1551,10 +1184,8 @@
       "pad_refs": "F.Cu TP18.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1570,9 +1201,8 @@
       "pad_refs": "F.Cu TP36.1",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1588,8 +1218,8 @@
       "pad_refs": "F.Cu L3.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     },
     {
@@ -1605,10 +1235,8 @@
       "pad_refs": "B.Cu R29.2",
       "drill_mm": 0.2,
       "enlarged_by_layer_mm": {
-        "In2.Cu": 0.436,
-        "In3.Cu": 0.436,
-        "In4.Cu": 0.436,
-        "In5.Cu": 0.436
+        "In1.Cu": 0.436,
+        "In6.Cu": 0.436
       }
     }
   ],
@@ -1617,508 +1245,32 @@
     "connected_radius_mm": "Distance from the imported hole center to the boundary of the same-net local copper union, clipped to a 1.2 mm square.",
     "other_copper_radius_mm": "Distance from the imported hole center to a foreign copper feature inside the 1.2 mm search rectangle; default 0.6 mm when absent."
   },
-  "previous_16_via_revision": {
-    "type_vii_locations": 168,
-    "vias_with_inner_layer_land_changes": 16,
-    "inner_layer_land_changes": 80,
-    "check_window_count": 60,
-    "minimum_annular_ring_mm": 0.0762,
-    "illustrative_radial_process_loss_mm": 0.02,
-    "screening_basis": {
-      "uniform_tool_flash": "Copper flash and compensated tool on all layers.",
-      "flash_mixed": "Copper flash, CAD finished bore as outer proxy and compensated tool on inner layers.",
-      "connected_mixed": "Same split of drill references using connected, full-circle copper around the hole; does not infer supplier inspection criteria."
-    },
-    "screening_results": {
-      "uniform_tool_flash": [
-        {
-          "tool_diameter_increment_um": 0,
-          "before_type_vii_below_minimum": 0,
-          "after_type_vii_below_minimum": 0,
-          "after_by_layer": {}
-        },
-        {
-          "tool_diameter_increment_um": 32,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 117,
-          "after_by_layer": {
-            "F.Cu": 117,
-            "In1.Cu": 106,
-            "In2.Cu": 102,
-            "In3.Cu": 102,
-            "In4.Cu": 103,
-            "In5.Cu": 103,
-            "In6.Cu": 106,
-            "B.Cu": 117
-          }
-        },
-        {
-          "tool_diameter_increment_um": 40,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 117,
-          "after_by_layer": {
-            "F.Cu": 117,
-            "In1.Cu": 106,
-            "In2.Cu": 102,
-            "In3.Cu": 102,
-            "In4.Cu": 103,
-            "In5.Cu": 103,
-            "In6.Cu": 106,
-            "B.Cu": 117
-          }
-        },
-        {
-          "tool_diameter_increment_um": 50,
-          "before_type_vii_below_minimum": 144,
-          "after_type_vii_below_minimum": 144,
-          "after_by_layer": {
-            "F.Cu": 144,
-            "In1.Cu": 144,
-            "In2.Cu": 144,
-            "In3.Cu": 144,
-            "In4.Cu": 144,
-            "In5.Cu": 144,
-            "In6.Cu": 144,
-            "B.Cu": 144
-          }
-        }
-      ],
-      "flash_mixed": [
-        {
-          "tool_diameter_increment_um": 0,
-          "before_type_vii_below_minimum": 0,
-          "after_type_vii_below_minimum": 0,
-          "after_by_layer": {}
-        },
-        {
-          "tool_diameter_increment_um": 32,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 111,
-          "after_by_layer": {
-            "In1.Cu": 106,
-            "In2.Cu": 102,
-            "In3.Cu": 102,
-            "In4.Cu": 103,
-            "In5.Cu": 103,
-            "In6.Cu": 106
-          }
-        },
-        {
-          "tool_diameter_increment_um": 40,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 111,
-          "after_by_layer": {
-            "In1.Cu": 106,
-            "In2.Cu": 102,
-            "In3.Cu": 102,
-            "In4.Cu": 103,
-            "In5.Cu": 103,
-            "In6.Cu": 106
-          }
-        },
-        {
-          "tool_diameter_increment_um": 50,
-          "before_type_vii_below_minimum": 144,
-          "after_type_vii_below_minimum": 144,
-          "after_by_layer": {
-            "In1.Cu": 144,
-            "In2.Cu": 144,
-            "In3.Cu": 144,
-            "In4.Cu": 144,
-            "In5.Cu": 144,
-            "In6.Cu": 144
-          }
-        }
-      ],
-      "connected_mixed": [
-        {
-          "tool_diameter_increment_um": 0,
-          "before_type_vii_below_minimum": 0,
-          "after_type_vii_below_minimum": 0,
-          "after_by_layer": {}
-        },
-        {
-          "tool_diameter_increment_um": 32,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 101,
-          "after_by_layer": {
-            "In1.Cu": 79,
-            "In2.Cu": 94,
-            "In3.Cu": 90,
-            "In4.Cu": 90,
-            "In5.Cu": 99,
-            "In6.Cu": 76
-          }
-        },
-        {
-          "tool_diameter_increment_um": 40,
-          "before_type_vii_below_minimum": 117,
-          "after_type_vii_below_minimum": 101,
-          "after_by_layer": {
-            "In1.Cu": 79,
-            "In2.Cu": 94,
-            "In3.Cu": 90,
-            "In4.Cu": 90,
-            "In5.Cu": 99,
-            "In6.Cu": 76
-          }
-        },
-        {
-          "tool_diameter_increment_um": 50,
-          "before_type_vii_below_minimum": 144,
-          "after_type_vii_below_minimum": 144,
-          "after_by_layer": {
-            "In1.Cu": 112,
-            "In2.Cu": 136,
-            "In3.Cu": 132,
-            "In4.Cu": 131,
-            "In5.Cu": 140,
-            "In6.Cu": 109
-          }
-        }
-      ]
-    },
-    "via_changes": [
-      {
-        "coord_cad_mm": [
-          110.925,
-          87.8
-        ],
-        "coord_drill_mm": [
-          110.925,
-          87.8
-        ],
-        "net": "USB_BRIDGE_5V",
-        "pad_refs": "B.Cu U11.40",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          111.36,
-          101.98
-        ],
-        "coord_drill_mm": [
-          111.36,
-          101.98
-        ],
-        "net": "GND",
-        "pad_refs": "B.Cu C67.2 / F.Cu U1.N6",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          111.375,
-          85.3
-        ],
-        "coord_drill_mm": [
-          111.375,
-          85.3
-        ],
-        "net": "USB_EECS",
-        "pad_refs": "B.Cu U11.45",
-        "drill_mm": 0.15,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.386,
-          "In2.Cu": 0.386,
-          "In3.Cu": 0.386,
-          "In4.Cu": 0.386,
-          "In5.Cu": 0.386,
-          "In6.Cu": 0.386
-        }
-      },
-      {
-        "coord_cad_mm": [
-          111.4,
-          96.4
-        ],
-        "coord_drill_mm": [
-          111.4,
-          96.4
-        ],
-        "net": "AUX_2V5",
-        "pad_refs": "B.Cu C35.1 / F.Cu U1.F6",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          111.81,
-          92.8
-        ],
-        "coord_drill_mm": [
-          111.81,
-          92.8
-        ],
-        "net": "IO_1V8",
-        "pad_refs": "B.Cu R18.1",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          114.25,
-          90.775
-        ],
-        "coord_drill_mm": [
-          114.25,
-          90.775
-        ],
-        "net": "FT_PWREN_N",
-        "pad_refs": "B.Cu U11.32",
-        "drill_mm": 0.15,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.386,
-          "In2.Cu": 0.386,
-          "In3.Cu": 0.386,
-          "In4.Cu": 0.386,
-          "In5.Cu": 0.386,
-          "In6.Cu": 0.386
-        }
-      },
-      {
-        "coord_cad_mm": [
-          114.6,
-          106.0
-        ],
-        "coord_drill_mm": [
-          114.6,
-          106.0
-        ],
-        "net": "SERDES_2V5",
-        "pad_refs": "B.Cu C82.1 / F.Cu U1.V10",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          115.0,
-          86.55
-        ],
-        "coord_drill_mm": [
-          115.0,
-          86.55
-        ],
-        "net": "GND",
-        "pad_refs": "B.Cu U11.49",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          115.5,
-          102.7
-        ],
-        "coord_drill_mm": [
-          115.5,
-          102.7
-        ],
-        "net": "GND",
-        "pad_refs": "F.Cu U1.P11",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          115.8,
-          100.0
-        ],
-        "coord_drill_mm": [
-          115.8,
-          100.0
-        ],
-        "net": "VIN_PROTECTED",
-        "pad_refs": "B.Cu U42.5",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          116.2,
-          106.02
-        ],
-        "coord_drill_mm": [
-          116.2,
-          106.02
-        ],
-        "net": "GND",
-        "pad_refs": "F.Cu U1.V12",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          118.6,
-          96.4
-        ],
-        "coord_drill_mm": [
-          118.6,
-          96.4
-        ],
-        "net": "AUX_2V5",
-        "pad_refs": "B.Cu C40.1 / F.Cu U1.F15",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          118.6,
-          98.0
-        ],
-        "coord_drill_mm": [
-          118.6,
-          98.0
-        ],
-        "net": "IO_1V8",
-        "pad_refs": "B.Cu C50.1 / F.Cu U1.H15",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          119.15,
-          84.3
-        ],
-        "coord_drill_mm": [
-          119.15,
-          84.3
-        ],
-        "net": "FT_TDI",
-        "pad_refs": "B.Cu U11.14",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          119.375,
-          85.3
-        ],
-        "coord_drill_mm": [
-          119.375,
-          85.3
-        ],
-        "net": "FT_TMS",
-        "pad_refs": "B.Cu U11.16",
-        "drill_mm": 0.2,
-        "enlarged_by_layer_mm": {
-          "In1.Cu": 0.436,
-          "In2.Cu": 0.436,
-          "In3.Cu": 0.436,
-          "In4.Cu": 0.436,
-          "In5.Cu": 0.436,
-          "In6.Cu": 0.436
-        }
-      },
-      {
-        "coord_cad_mm": [
-          125.775,
-          111.275
-        ],
-        "coord_drill_mm": [
-          125.775,
-          111.275
-        ],
-        "net": "GND",
-        "pad_refs": "B.Cu U2.8",
-        "drill_mm": 0.15,
-        "enlarged_by_layer_mm": {
-          "In2.Cu": 0.386,
-          "In3.Cu": 0.386,
-          "In4.Cu": 0.386,
-          "In5.Cu": 0.386
-        }
-      }
+  "reference_plane_check": {
+    "reference_layers": [
+      "In1.Cu",
+      "In6.Cu"
     ],
-    "field_description": {
-      "flash_radius_mm": "Nominal radius from the imported Excellon center to the circular KiCad/Gerber via flash edge, deducting center offset conservatively.",
-      "connected_radius_mm": "Distance from the imported hole center to the boundary of the same-net local copper union, clipped to a 1.2 mm square.",
-      "other_copper_radius_mm": "Distance from the imported hole center to a foreign copper feature inside the 1.2 mm search rectangle; default 0.6 mm when absent."
+    "compared_windows": 60,
+    "maximum_absolute_centerline_gap_difference_mm": 1.5e-06,
+    "maximum_coverage_fraction_difference": 0.0,
+    "main_GND_connected_regions_by_layer": {
+      "In1.Cu": 1,
+      "In6.Cu": 1
+    },
+    "excluded_reference_encroachment": {
+      "via_cad_xy_mm": [
+        108.6,
+        105.6
+      ],
+      "via_net": "RX_1V1",
+      "via_land": "B.Cu FB4.2",
+      "reference_layer": "In6.Cu",
+      "projected_net": "SENSE_SERDES_2V5",
+      "removed_ground_area_in_rejected_trial_mm2": 0.009477
     }
   },
-  "thin_windows_preserved": [
-    "In1.Cu",
-    "In6.Cu"
-  ],
-  "retained_exact_signal_geometry": true,
   "sum_of_changed_flashes_by_layer": {
-    "In3.Cu": 64,
-    "In4.Cu": 54,
-    "In5.Cu": 56,
-    "In2.Cu": 47
-  },
-  "in2_to_in5_connected_layer_below_minimum_before_after": [
-    373,
-    152
-  ]
+    "In1.Cu": 47,
+    "In6.Cu": 57
+  }
 }

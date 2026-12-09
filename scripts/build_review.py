@@ -75,6 +75,9 @@ def write_index(data):
                                      'label': 'Type VII In2–In5 보강 위치',
                                      'path': 'assets/manufacturing/a3-tps3898-inner-ring-map.svg',
                                  }, {
+                                     'label': 'Type VII In1·In6 기준면 보강 위치',
+                                     'path': 'assets/manufacturing/a3-tps3898-reference-ring-map.svg',
+                                 }, {
                                      'label': 'C1 솔더마스크 정합 검사 쿠폰',
                                      'path': 'assets/manufacturing/a3-c1-mask-coupon.svg',
                                  }]}
