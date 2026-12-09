@@ -1,7 +1,7 @@
 {
-  "board_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
-  "assembly_step_sha256": "d3a0f6c62192866a9dcb8179e8ca2e6accda3bc2db401dd69a48efa114f65304",
-  "mounting_drill_sha256": "1eaeea04f9b2eca135e89602dbde8a4e248cb4fda5c006d87460623265480bd1",
+  "board_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+  "assembly_step_sha256": "f94a9b1a22500a4dbe54dfb66d0cba0ea9d43396571ccd3b2a768029b0a88180",
+  "mounting_drill_sha256": "2f946ebee2b1b0e4920b3a1c9a079a00b3b694581b44584d5471bc4b48a1e631",
   "component_models": 269,
   "laminate_step_bounds_mm": [
     100.0,
@@ -65,12 +65,10 @@
   "X61_screw_torque_Nm": 0.157,
   "X61_host_cavity_measured": false,
   "height_over_limit_by_STEP": [
-    "U2",
-    "U40"
+    "U2"
   ],
   "height_over_limit_by_datasheet": [
-    "U2",
-    "U40"
+    "U2"
   ],
   "j3_below_laminate_mm": 0.3512,
   "j3_below_seating_datum_mm": 0.2662,
@@ -679,8 +677,8 @@
       ],
       "body_height_from_seating_mm": 0.8,
       "limit_mm": 2.4,
-      "datasheet_max_height_mm": null,
-      "datasheet": null,
+      "datasheet_max_height_mm": 0.9,
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
       "edge_backset_mm": 35.95
     },
     {
@@ -2472,21 +2470,21 @@
     {
       "ref": "C93",
       "side": "bottom",
-      "mpn_or_value": "1n 50V C0G",
-      "step_model": "C_0402_1005Metric",
+      "mpn_or_value": "C1608X7R1C105K080AC",
+      "step_model": "C_0603_1608Metric",
       "step_bounds_mm": [
-        122.6925,
-        -80.649999,
-        -0.585,
-        123.6925,
-        -80.149999,
+        122.7,
+        -80.95,
+        -0.885,
+        124.3,
+        -80.15,
         -0.085
       ],
-      "body_height_from_seating_mm": 0.5,
+      "body_height_from_seating_mm": 0.8,
       "limit_mm": 1.35,
-      "datasheet_max_height_mm": null,
-      "datasheet": null,
-      "edge_backset_mm": 40.300001
+      "datasheet_max_height_mm": 0.9,
+      "datasheet": "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC",
+      "edge_backset_mm": 40.0
     },
     {
       "ref": "C94",
@@ -4999,21 +4997,21 @@
     {
       "ref": "U40",
       "side": "bottom",
-      "mpn_or_value": "TPS22918DBVR",
-      "step_model": "SOT-23-6",
+      "mpn_or_value": "TPS22919DCKR",
+      "step_model": "SOT-363_SC-70-6",
       "step_bounds_mm": [
-        122.3,
-        -79.55,
-        -1.635,
-        125.1,
-        -76.65,
+        122.65,
+        -79.1,
+        -1.185,
+        124.75,
+        -77.1,
         -0.085
       ],
-      "body_height_from_seating_mm": 1.55,
+      "body_height_from_seating_mm": 1.1,
       "limit_mm": 1.35,
-      "datasheet_max_height_mm": 1.45,
-      "datasheet": "https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR",
-      "edge_backset_mm": 41.4
+      "datasheet_max_height_mm": 1.1,
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps22919.pdf#page=24",
+      "edge_backset_mm": 41.85
     },
     {
       "ref": "U41",

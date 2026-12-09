@@ -20,7 +20,7 @@
     {
       "board": "card",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
+      "sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
       "footprints_total": 308,
       "pad_objects_total": 1349,
       "fitted_component_count": 269,
@@ -554,13 +554,6 @@
           ]
         },
         {
-          "identity": "1n 50V C0G",
-          "fp": "C_0402_1005Metric",
-          "refs": [
-            "C93"
-          ]
-        },
-        {
           "identity": "1u 10V X7R",
           "fp": "C_0402_1005Metric",
           "refs": [
@@ -572,6 +565,13 @@
             "C32",
             "C33",
             "C136"
+          ]
+        },
+        {
+          "identity": "1u 16V X7R",
+          "fp": "C_0603_1608Metric",
+          "refs": [
+            "C93"
           ]
         },
         {
@@ -1083,8 +1083,8 @@
           ]
         },
         {
-          "identity": "TPS22918DBVR",
-          "fp": "SOT-23-6",
+          "identity": "TPS22919DCKR",
+          "fp": "SOT-363_SC-70-6",
           "refs": [
             "U40"
           ]
@@ -2126,11 +2126,11 @@
         },
         {
           "ref": "C93",
-          "mpn": "1n 50V C0G",
+          "mpn": "1u 16V X7R",
           "identity_source": "PCB_value_fallback",
           "mpn_verified_field": "",
-          "value": "1n 50V C0G",
-          "fp": "C_0402_1005Metric",
+          "value": "1u 16V X7R",
+          "fp": "C_0603_1608Metric",
           "shape_joints": 2,
           "paste_apertures": 2,
           "side": "B"
@@ -4742,11 +4742,11 @@
         },
         {
           "ref": "U40",
-          "mpn": "TPS22918DBVR",
+          "mpn": "TPS22919DCKR",
           "identity_source": "PCB_value_fallback",
           "mpn_verified_field": "",
-          "value": "TPS22918DBVR",
-          "fp": "SOT-23-6",
+          "value": "TPS22919DCKR",
+          "fp": "SOT-363_SC-70-6",
           "shape_joints": 6,
           "paste_apertures": 6,
           "side": "B"
@@ -5811,7 +5811,7 @@
       ]
     ]
   },
-  "recalculated_at_utc": "2026-12-09T00:04:07.540832+00:00",
+  "recalculated_at_utc": "2026-12-09T00:26:41.701487+00:00",
   "counter_version": 1,
   "counting_basis": {
     "SMT": "Physical copper lands served by actual saved F/B.Paste geometry. Overlapping same-number copper primitives merge; separate connector anchors do not. Multiple EP paste windows count as one joint.",

@@ -1,6 +1,8 @@
 # A3 EMI·노이즈·환경 기하 검토
 
-현행 A3의 U31 이설에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳이 직전 판과 동일했다. [U31 실측 대상과 동박 검토](data/a3-u31-wson-review.json)
+현행 A3의 U40·C93 전원 수정 후 PCIe·REFCLK·USB 2.0의 기준면 창 24곳이 직전 판과 동일했다. [배선 검사](data/a3-u40-sc70-review.json)
+
+앞선 U31 변경에서 PCIe·REFCLK·USB 2.0 기준면 창 24곳이 직전 판과 동일했다. [U31 실측 대상과 동박 검토](data/a3-u31-wson-review.json)
 
 앞선 U14 이설 후 PCIe·REFCLK·USB 2.0 기준면 창 24곳을 다시 계산했다. 21곳은 동일하며 나머지 3곳의 HOST_TX 창에서는 중심선 기준면 공백이 추가되지 않았다. 변화가 가장 큰 창의 인접 구리 커버리지는 92.47%에서 95.63%로 늘었다. 전원·신호 인출을 바꾼 뒤 USB_FT3V3의 20개 랜드와 GND의 340개 랜드가 각각 연결되는 것을 확인했다. [환경 검토 화면](../review/environment.html) · [측정 원자료](emi-noise-layout.json) · [U14 변경 내역](data/a3-u14-top-review.json)
 

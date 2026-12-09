@@ -1,6 +1,6 @@
 # A3 X61 WWAN 장착 검토
 
-현행 A3의 하면 IC U2·U40은 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+현행 A3의 하면 IC U2는 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 ## 실장 높이와 수정 방향
 
@@ -10,7 +10,7 @@
 | U31 | TPS2553DRVT | 0.820 mm | 0.800 mm | WSON으로 변경했다. 제조사 도면 기준 하면 한도까지 0.550 mm 여유다. [TI 부품과 포장](https://www.ti.com/product/TPS2553/part-details/TPS2553DRVT) |
 | U8 | TPS3808G18DRVR | 0.820 mm | 0.800 mm | WSON을 현행 PCB와 BOM에 반영했다. 데이터시트 기준 하면 한도까지 0.550 mm 여유다. [TI 핀 표와 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
 | U14 | 93LC56BT-E/MNY | 0.750 mm, 상면 | 0.800 mm | 128×16 Microwire TDFN-8. 상면 개별 높이 한도 2.40 mm까지 1.60 mm 여유. [Microchip MN 도면](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32) |
-| U40 | TPS22918DBVR | 1.550 mm | 1.450 mm | 현행 부품의 상면 이설을 우선 검토한다. STDFN 저상 후보를 검토했으며 아래에 USB 전원 투입·차단 순서의 차이를 기록했다. [TI 부품 정보](https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR) |
+| U40 | TPS22919DCKR | 1.100 mm | 1.100 mm | SC-70-6으로 변경했다. 하면 한도까지 0.250 mm 여유다. [TI DCK0006A 도면](https://www.ti.com/lit/ds/symlink/tps22919.pdf#page=24) |
 
 C94와 C132·C133·C137·C138·C139의 KiCad 공용 0805 모델은 1.250 mm로 표시된다. 두 발주 품번의 몸체 두께는 0.85 ± 0.10 mm다. 최대 몸체 0.95 mm 기준으로 하면 한도까지 0.40 mm가 남는다. 패키지 도면 최대 높이와 STEP 공용 모델의 형상을 각각 기록했고, 최종 장착 판정에는 납땜 및 기판 공차와 굽힘을 적용한다. [Samsung 4.7 µF 품번](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [Samsung 22 µF 품번](https://product.samsungsem.com/mlcc/CL21A226MOCLRN.do)
 
@@ -30,15 +30,17 @@ Gerber에서 U31의 구리와 마스크 랜드 7곳을 각각 대조했다. 6번
 
 새 동박의 커넥터 VBUS→U31 입력은 37.72 mΩ, U31 출력→U32 입력은 34.75 mΩ다. 스위치 최대 150 mΩ, 75% 벅 효율, 0.70 A 출력 모델에서 J3 4.75 V이면 U32에 4.555 V가 들어와 PWM 정확도 조건 4.399 V 대비 156 mV 여유가 있다. J3 4.40 V이면 U32 입력은 4.192 V로 같은 조건보다 낮다. C131 접지·입력 루프의 과도 파형, USB 케이블 강하와 기동 전류는 분리된 카드에서 측정한다. [전류 및 전압 계산](usb-c-hardware-design.md#전원-허용-조건과-전류) · [동박 수치](data/a3-u31-wson-review.json)
 
+## U40 USB 브리지 전원 스위치
+
+U40은 기존 PCB의 하면 (123.700, 78.100) mm에 TPS22919DCKR로 실장한다. Sheet 11에서 1 VIN과 3 ON은 VBUS, 2는 GND, 5는 QOD, 6은 브리지 전원이다. 4번은 제조사 지정 NC이며 회로도와 PCB에 접속을 남기지 않았다. C93은 기존 램프 커패시터 자리에서 VBUS–GND 1 µF, 16 V X7R 바이패스로 변경했다. VBUS 직접 연결은 명목 3.3 µF다. 상면 기존 전원과 D5 분기 사이에 0.50 mm 경로를 만들고 U40 하면 입력·출력은 0.30–0.35 mm로 그렸다. R43 100 Ω의 방전 연결은 유지한다. [회로도 11쪽](schematics/x61-accelerator-A3-current.pdf#page=11) · [TPS22919 데이터시트](https://www.ti.com/lit/ds/symlink/tps22919.pdf)
+
+핀 4를 제외한 U40 기능과 C93.2의 넷이 유지됐다. U40의 6개 랜드와 C93의 2개 랜드를 각각 하면 Gerber 구리·마스크와 대조했다. U40.3에 겹치는 기존 Ø0.20 mm 관통 비아를 제조사 충전·평탄화·동 캡 요청에 포함했다. U40과 C93의 식별 문자를 실제 실크에서 확인했다. [하면 Gerber 확대](../review/a3-direct-monitor/a3-u40-cam.png) · [넷리스트·전원 계산](data/a3-u40-sc70-review.json)
+
 ## 남은 하면 부품
 
 U2 DBV 온저항 상한 135 mΩ 조건에서 계산한 X61 3접점 입력 복귀 여유는 +5.480 mV다. 같은 PCB에서 WSON 온저항 140 mΩ를 적용하면 +3.131 mV, 150 mΩ를 적용하면 −1.578 mV다. 기존 도면과 저항을 유지할 수 있는 상면 이설을 우선 검토한다. [TI Table 6-4·6-5](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) · [입력 조건 및 계산](data/a3-routed-input.json)
 
 U2의 저상 후보 `TPS259470ARPWR`는 높이 최대 1.00 mm, 최대 온저항 45 mΩ, 상시 역류 차단, 조정식 전류 제한 및 open-drain FAULT를 제공한다. 현행 동박에서 소자 온저항만 대입한 X61 3접점 복귀 여유는 +47.076 mV이고 B1 5접점 조건에서는 +50.713 mV다. R_ILM 3.92 kΩ의 계산상 공칭 한도는 0.850 A다. 부품 데이터시트의 한계값은 인접한 0.50 A와 1.007 A 시험점에 제시되므로 0.850 A에서 기존 부품과 같은 한계 범위라고 가정할 수 없다. DVDT, 시동 중 foldback, 전원 감소 시 차단, 역전압 FAULT와 100 ms 안의 PCIe 기동을 다시 검증해야 한다. RPW는 5·6번 전류 랜드가 길어 현행 위치의 IO_OK와 내층 비아 인출을 정리할 공간이 필요하다. [TI 전기 특성·RPW 도면](https://www.ti.com/lit/ds/symlink/tps25947.pdf) · [DigiKey 품번](https://www.digikey.com/en/products/detail/texas-instruments/TPS259470ARPWR/14123984)
-
-U40의 `SLG59M1658VTR`은 1.0 × 1.6 mm STDFN이고 높이는 공칭 0.55 mm, 최대 0.60 mm다. 외부 램프 커패시터와 내부 방전을 제공한다. 브리지 4.8 µF에서 방전 저항 100–300 Ω를 적용한 90→10%의 무부하 RC 계산은 1.05–3.16 ms다. 제조사는 VDD·드레인 안정 후 ON을 올리는 순서를 제시한다. 현행 U40은 ON과 IN이 모두 VBUS에 묶여 있어 해당 순서를 만족하려면 제어 회로를 추가해야 한다. 출력 커패시터를 바꾸면 USB 돌입을 다시 검증해야 한다. [Renesas 패키지 도면](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=12) · [Renesas 전원 순서](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=10) · [현행 USB 브리지 전원](usb-c-hardware-design.md#전원-허용-조건과-전류)
-
-U40의 현행 SOT-23 풋프린트를 단순히 상면으로 옮기는 경우, 상면 후보 위치에서 기존 부품 외곽 또는 동박에 걸린다. `TPS22975DSGT`는 최대 높이 0.80 mm와 조정 가능한 상승 시간, 방전 경로가 있지만, 데이터시트의 전압 상승 시간을 적용하려면 입력과 바이어스를 먼저 안정시킨 뒤 ON을 올려야 한다. VBUS 제거 때 4.8 µF 부하의 역전류와 방전도 다시 설계해야 하므로 기존 스위치와 주변 부품을 같이 재배치하는 방법을 우선 검토한다. [TI TPS22975 §9.3–10.2](https://www.ti.com/lit/ds/symlink/tps22975.pdf#page=15)
 
 ## 삽입부·체결부·USB-C
 

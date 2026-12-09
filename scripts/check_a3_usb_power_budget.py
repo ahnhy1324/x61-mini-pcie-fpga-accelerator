@@ -68,6 +68,32 @@ def calculate(board, netlist, copper):
     upstream_misc_drop = bridge_reserve * max(matrix[0][1:]) / 1000
     main_cap = nominal_uf(components, ('C132', 'C137', 'C139'))
     output_cap = nominal_uf(components, ('C133', 'C135', 'C138'))
+    direct_attach = ('C90', 'C131')
+    bridge_switch = components['U40'].findtext('value')
+    bridge_details = {}
+    if bridge_switch == 'TPS22919DCKR':
+        assert {('U40', '1'), ('U40', '3'), ('C93', '1')} <= nets['USB_VBUS_5V']
+        assert {('U40', '2'), ('C93', '2')} <= nets['GND']
+        assert {('U40', '5'), ('R43', '2')} == nets['USB_BRIDGE_QOD']
+        assert {('U40', '6'), ('U11', '40'), ('R43', '1')} <= nets['USB_BRIDGE_5V']
+        assert any(name.startswith('unconnected-') and pins == {('U40', '4')}
+                   for name, pins in nets.items())
+        direct_attach += ('C93',)
+        # Use the larger of the two datasheet RON limits at 5.0 V and 3.6 V.
+        bridge_ron = .250
+        bridge_copper = (matrix[1][1] + copper['U40_output_to_FT232H_VREGIN_mOhm']) / 1000
+        bridge_cap = nominal_uf(components, ('C94', 'C95'))
+        bridge_details = {
+            'U40_orderable_mpn': bridge_switch,
+            'U40_Ron_screen_ohm': bridge_ron,
+            'U40_typical_5V_slew_V_per_ms': 3.2,
+            'U40_typical_capacitor_charge_A': .0032 * bridge_cap,
+            'R43_QOD_ohm': 100,
+            'U40_typical_QOD_ohm': 24,
+            'U40_nominal_powered_QOD_90_to_10_ms': 2.2 * 124 * bridge_cap / 1000,
+        }
+    else:
+        assert bridge_switch == 'TPS22918DBVR', bridge_switch
     cases = []
     for vbus in (4.4, 4.5, 4.75, 5.0):
         available = vbus - return_reserve - upstream_misc_drop
@@ -77,19 +103,25 @@ def calculate(board, netlist, copper):
             assert discriminant > 0
             current = 2 * power / (available + sqrt(discriminant))
             vin = available - current * upstream_r
-            cases.append({'J3_VBUS_V': vbus, 'assumed_buck_efficiency': efficiency,
+            case = {'J3_VBUS_V': vbus, 'assumed_buck_efficiency': efficiency,
                           'buck_input_V': vin, 'U31_input_branch_A': current,
                           'port_with_bridge_allocation_A': current + bridge_reserve,
                           'U31_minimum_limit_margin_A': limit_min - current,
                           'U32_PWM_accuracy_condition_met': vin >= output_max + 1.0,
-                          'U33_VIN2_screen_V': output_min - output_current * output_r - return_reserve})
+                          'U33_VIN2_screen_V': output_min - output_current * output_r - return_reserve}
+            if bridge_details:
+                case['FT232H_VREGIN_screen_V'] = (vbus - return_reserve
+                    - bridge_reserve * (bridge_copper + bridge_ron)
+                    - current * matrix[1][0] / 1000)
+            cases.append(case)
     return {
         'board_sha256': digest, 'output_allocation_A': output_current,
         'U31_orderable_mpn': switch, 'U31_max_Ron_ohm': switch_ron,
         'bridge_and_CC_allocation_A': bridge_reserve, 'return_and_ripple_allowance_each_side_V': return_reserve,
         'U31_IOS_A': [limit_min, limit_nom, limit_max], 'U31_fault_limit_plus_bridge_allocation_A': limit_max + bridge_reserve,
         'U32_output_voltage_PWM_screen_V': [output_min, output_max], 'U32_PWM_accuracy_required_input_V': output_max + 1.0,
-        'direct_attach_nominal_uF': nominal_uf(components, ('C90', 'C131')),
+        'direct_attach_nominal_uF': nominal_uf(components, direct_attach),
+        **bridge_details,
         'bridge_after_U40_nominal_uF': nominal_uf(components, ('C94', 'C95')),
         'main_after_U31_nominal_uF': main_cap, 'buck_output_nominal_uF': output_cap,
         'typical_U32_capacitor_only_charge_demand_A': output_cap * .025,

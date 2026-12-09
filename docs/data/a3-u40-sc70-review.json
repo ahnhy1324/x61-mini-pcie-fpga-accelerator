@@ -1,0 +1,390 @@
+{
+  "schematic_sheet": 11,
+  "MPN": "TPS22919DCKR",
+  "datasheet_max_height_mm": 1.1,
+  "pins": {
+    "2": "GND",
+    "6": "USB_BRIDGE_5V",
+    "5": "USB_BRIDGE_QOD",
+    "1": "USB_VBUS_5V",
+    "3": "USB_VBUS_5V",
+    "4": "unconnected-(U40-NC-Pad4)"
+  },
+  "placements": {
+    "U40": {
+      "Ref": "U40",
+      "Val": "TPS22919DCKR",
+      "Package": "SOT-363_SC-70-6",
+      "PosX": "123.700000",
+      "PosY": "-78.100000",
+      "Rot": "180.000000",
+      "Side": "bottom"
+    },
+    "C93": {
+      "Ref": "C93",
+      "Val": "1u 16V X7R",
+      "Package": "C_0603_1608Metric",
+      "PosX": "123.500000",
+      "PosY": "-80.550000",
+      "Rot": "180.000000",
+      "Side": "bottom"
+    }
+  },
+  "unchanged_other_components_pin_networks": true,
+  "ERC": 0,
+  "DRC": 0,
+  "missing_connections": 0,
+  "parity": 0,
+  "copper_layers": 8,
+  "off_angle_before_after": [
+    462,
+    461
+  ],
+  "new_off_angle": 0,
+  "sharp_joins": 0,
+  "Gerber_U40_and_C93_pad_centers": {
+    "U40": {
+      "B_Cu": 6,
+      "B_Mask": 6
+    },
+    "C93": {
+      "B_Cu": 2,
+      "B_Mask": 2
+    }
+  },
+  "Gerber_U1_pad_centers_per_layer": 381,
+  "drill_native_to_excellon": 651,
+  "via_sizes": [
+    {
+      "hole_mm": 0.15,
+      "land_mm": 0.35,
+      "count": 90
+    },
+    {
+      "hole_mm": 0.15,
+      "land_mm": 0.39,
+      "count": 50
+    },
+    {
+      "hole_mm": 0.2,
+      "land_mm": 0.4,
+      "count": 505
+    }
+  ],
+  "type_VII_before_after": [
+    165,
+    166
+  ],
+  "type_VII_overlap_U40_C93": [
+    {
+      "CAD X mm": 124.0625,
+      "CAD Y mm": 78.9,
+      "CAM X mm": 124.0625,
+      "CAM Y mm": -78.9,
+      "CAD hole mm": 0.2,
+      "Cu OD mm": 0.4,
+      "SMT lands": "B.Cu U40.3",
+      "operation": "IPC-4761 Type VII"
+    }
+  ],
+  "type_VII_new_sites": [
+    {
+      "CAD X mm": 124.0625,
+      "CAD Y mm": 78.9,
+      "CAM X mm": 124.0625,
+      "CAM Y mm": -78.9,
+      "CAD hole mm": 0.2,
+      "Cu OD mm": 0.4,
+      "SMT lands": "B.Cu U40.3",
+      "operation": "IPC-4761 Type VII"
+    }
+  ],
+  "high_speed_windows_unchanged": 24,
+  "high_speed_window_changes": [],
+  "USB_copper": {
+    "board_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+    "mesh": [
+      {
+        "mesh_area_mm2": 0.02,
+        "element_vertices": 30616,
+        "KCL_residual_A": 3.915907598184276e-10,
+        "matrix_mOhm": [
+          [
+            126.19433433193042,
+            0.6174300808800196,
+            125.6572893464806
+          ],
+          [
+            0.6174300808800217,
+            31.748066341245725,
+            0.6174300808897412
+          ],
+          [
+            125.65728934648041,
+            0.6174300808897412,
+            164.95386647392036
+          ]
+        ],
+        "effective_U32_VOS_to_U33_6_mOhm": 125.5769042510504
+      },
+      {
+        "mesh_area_mm2": 0.009,
+        "element_vertices": 39509,
+        "KCL_residual_A": 3.0019009500392713e-10,
+        "matrix_mOhm": [
+          [
+            127.0509461223187,
+            0.6102826187003115,
+            126.51390113668218
+          ],
+          [
+            0.6102826187003084,
+            31.840103303744613,
+            0.6102826187089512
+          ],
+          [
+            126.51390113668238,
+            0.6102826187089556,
+            166.03699441588864
+          ]
+        ],
+        "effective_U32_VOS_to_U33_6_mOhm": 126.4406635036184
+      }
+    ],
+    "VBUS_connector_to_main_and_aux_mOhm": [
+      [
+        37.7215892935864,
+        0.23455683476705677,
+        0.959782940020487
+      ],
+      [
+        0.23455683476705685,
+        17.04683493614359,
+        0.2345568347670442
+      ],
+      [
+        0.959782940020487,
+        0.2345568347670441,
+        18.715123167677802
+      ]
+    ],
+    "switched_5V_mOhm": 34.75358214710239,
+    "U40_output_to_FT232H_VREGIN_mOhm": 71.85450804730085
+  },
+  "USB_power_budget": {
+    "board_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+    "output_allocation_A": 0.7,
+    "U31_orderable_mpn": "TPS2553DRVT",
+    "U31_max_Ron_ohm": 0.15,
+    "bridge_and_CC_allocation_A": 0.1,
+    "return_and_ripple_allowance_each_side_V": 0.04,
+    "U31_IOS_A": [
+      0.7857839885931136,
+      0.8604904436696346,
+      0.9453669941061464
+    ],
+    "U31_fault_limit_plus_bridge_allocation_A": 1.0453669941061465,
+    "U32_output_voltage_PWM_screen_V": [
+      3.2009999999999996,
+      3.399
+    ],
+    "U32_PWM_accuracy_required_input_V": 4.399,
+    "direct_attach_nominal_uF": 3.3000000000000003,
+    "U40_orderable_mpn": "TPS22919DCKR",
+    "U40_Ron_screen_ohm": 0.25,
+    "U40_typical_5V_slew_V_per_ms": 3.2,
+    "U40_typical_capacitor_charge_A": 0.01536,
+    "R43_QOD_ohm": 100,
+    "U40_typical_QOD_ohm": 24,
+    "U40_nominal_powered_QOD_90_to_10_ms": 1.3094400000000002,
+    "bridge_after_U40_nominal_uF": 4.8,
+    "main_after_U31_nominal_uF": 66.0,
+    "buck_output_nominal_uF": 46.2,
+    "typical_U32_capacitor_only_charge_demand_A": 1.155,
+    "scope": "Static copper and efficiency sensitivity. The switch limit plus bridge allocation is a static sum. The 25 mV/us typical output ramp demands C*dV/dt at the output; it does not predict USB inrush. Measure cable droop, current-limit overshoot, U32 startup, native USB current and JTAG operation.",
+    "cases": [
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.191521183350826,
+        "U31_input_branch_A": 0.7568612590104792,
+        "port_with_bridge_allocation_A": 0.8568612590104792,
+        "U31_minimum_limit_margin_A": 0.02892272958263442,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.325932338720385
+      },
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.202455855190753,
+        "U31_input_branch_A": 0.7077111818620165,
+        "port_with_bridge_allocation_A": 0.8077111818620165,
+        "U31_minimum_limit_margin_A": 0.07807280673109707,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.3259438672069095
+      },
+      {
+        "J3_VBUS_V": 4.4,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.212055232747786,
+        "U31_input_branch_A": 0.6645630970898161,
+        "port_with_bridge_allocation_A": 0.7645630970898161,
+        "U31_minimum_limit_margin_A": 0.12122089150329751,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.325953987885099
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.295600997691976,
+        "U31_input_branch_A": 0.7385229684285223,
+        "port_with_bridge_allocation_A": 0.8385229684285223,
+        "U31_minimum_limit_margin_A": 0.04726102016459133,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.425936640091778
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.30625088178808,
+        "U31_input_branch_A": 0.6906529790398687,
+        "port_with_bridge_allocation_A": 0.7906529790398686,
+        "U31_minimum_limit_margin_A": 0.09513100955324494,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.425947868324969
+      },
+      {
+        "J3_VBUS_V": 4.5,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.315602678035899,
+        "U31_input_branch_A": 0.6486177434346636,
+        "port_with_bridge_allocation_A": 0.7486177434346636,
+        "U31_minimum_limit_margin_A": 0.13716624515845,
+        "U32_PWM_accuracy_condition_met": false,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.425957727976781
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.554956269835727,
+        "U31_input_branch_A": 0.6964721090756841,
+        "port_with_bridge_allocation_A": 0.7964721090756841,
+        "U31_minimum_limit_margin_A": 0.08931187951742947,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.675946503408247
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.564958799113963,
+        "U31_input_branch_A": 0.6515119042426545,
+        "port_with_bridge_allocation_A": 0.7515119042426545,
+        "U31_minimum_limit_margin_A": 0.13427208435045912,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.675957049131584
+      },
+      {
+        "J3_VBUS_V": 4.75,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.573747113658511,
+        "U31_input_branch_A": 0.6120094533056052,
+        "port_with_bridge_allocation_A": 0.7120094533056052,
+        "U31_minimum_limit_margin_A": 0.1737745352875084,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.675966314701441
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.75,
+        "buck_input_V": 4.813271907964278,
+        "U31_input_branch_A": 0.6590942836100303,
+        "port_with_bridge_allocation_A": 0.7590942836100303,
+        "U31_minimum_limit_margin_A": 0.1266897049830833,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.925955270632679
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.8,
+        "buck_input_V": 4.822705307056591,
+        "U31_input_branch_A": 0.6166922527172155,
+        "port_with_bridge_allocation_A": 0.7166922527172155,
+        "U31_minimum_limit_margin_A": 0.1690917358758981,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.925965216318833
+      },
+      {
+        "J3_VBUS_V": 5.0,
+        "assumed_buck_efficiency": 0.85,
+        "buck_input_V": 4.83099746148703,
+        "U31_input_branch_A": 0.5794199837411259,
+        "port_with_bridge_allocation_A": 0.6794199837411259,
+        "U31_minimum_limit_margin_A": 0.2063640048519877,
+        "U32_PWM_accuracy_condition_met": true,
+        "U33_VIN2_screen_V": 3.0724915355474667,
+        "FT232H_VREGIN_screen_V": 4.925973958784269
+      }
+    ]
+  },
+  "changed_CAM_geometry": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 168,
+      "added": 162
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "removed": 68,
+      "added": 68
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "removed": 68,
+      "added": 68
+    },
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": {
+      "removed": 28,
+      "added": 105
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "removed": 13,
+      "added": 15
+    },
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": {
+      "removed": 7,
+      "added": 7
+    },
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": {
+      "removed": 2,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "removed": 2,
+      "added": 2
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "removed": 13,
+      "added": 13
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "removed": 19,
+      "added": 19
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "removed": 4,
+      "added": 4
+    },
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": {
+      "removed": 1,
+      "added": 1
+    }
+  }
+}

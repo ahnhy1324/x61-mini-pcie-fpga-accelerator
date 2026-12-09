@@ -1,7 +1,7 @@
 {
-  "source_PCB_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
-  "trial_source_PCB_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
-  "previous_trial_source_PCB_sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
+  "source_PCB_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+  "trial_source_PCB_sha256": "02f2e11fecd7f557acc208eb68c801c4e91f2683a049a8a0b85648349457120a",
+  "previous_trial_source_PCB_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
   "note": "Unreleased tool-size copies, fixed native copper and saved pours. KiCad report counts are observations. The mixed-size reports contain only a subset of all undersized lands. Exhaustive counts use the native circular lands and the 0.100 mm nominal project CAD ring. These are distinct from the factory residual-ring screen.",
   "scenarios": [
     {
@@ -13,8 +13,8 @@
         "hole_clearance": 169
       },
       "previous_CAD_violation_counts": {
-        "annular_width": 86,
-        "hole_clearance": 165
+        "annular_width": 90,
+        "hole_clearance": 169
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
@@ -27,7 +27,7 @@
       "hole_to_hole": 0,
       "schematic_parity": 0,
       "unconnected_items": 0,
-      "trial_PCB_sha256": "04b92029dfdd45b78a005276bc4849e7bbe6ceb0c7c179fd0bc2b10363a15ba4"
+      "trial_PCB_sha256": "a8d944d12c5fdb00109995fd75da92f244e94a0edb6b8b45b7e1a128157494c0"
     },
     {
       "trial_CAD_drill_mm": 0.19,
@@ -38,8 +38,8 @@
         "hole_clearance": 176
       },
       "previous_CAD_violation_counts": {
-        "annular_width": 86,
-        "hole_clearance": 172
+        "annular_width": 90,
+        "hole_clearance": 176
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
@@ -52,7 +52,7 @@
       "hole_to_hole": 0,
       "schematic_parity": 0,
       "unconnected_items": 0,
-      "trial_PCB_sha256": "a022567fd806b55af6ce351881901e60fb5c04164b8ca3001e1e346b28072b9e"
+      "trial_PCB_sha256": "a263cbe64f1632b637a663e0aea8bf51be96c84a3347555acc76b3ae58714cc4"
     }
   ],
   "both_via_classes_trials": [
@@ -62,11 +62,11 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 209
+        "hole_clearance": 213
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 213
+        "hole_clearance": 209
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
@@ -85,7 +85,7 @@
       "hole_to_hole": 0,
       "schematic_parity": 0,
       "unconnected_items": 0,
-      "trial_PCB_sha256": "5e6f12d9e8b13dbf773f9dfa9bd79a805294b616c99cf62f8dd305194e59084d",
+      "trial_PCB_sha256": "c97fe69326e0fc6b8201a3b34f8bdf98f55cc613a8336254eb0b364577bb168e",
       "minimum_tool_hole_gap_mm_from_excellon": 0.268
     },
     {
@@ -94,11 +94,11 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 209
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 206
+        "hole_clearance": 208
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
@@ -117,7 +117,7 @@
       "hole_to_hole": 0,
       "schematic_parity": 0,
       "unconnected_items": 0,
-      "trial_PCB_sha256": "ff79d04de002e575dfa20f01e464d4013bdf7ad9e907e1b4bd253180b934fac5",
+      "trial_PCB_sha256": "892d4d91fd2036be3b89cc5b05dabd9bbb719ef51be0f0fef664f487d6d1555b",
       "minimum_tool_hole_gap_mm_from_excellon": 0.26
     },
     {
@@ -126,11 +126,11 @@
       "modified_via_count": 645,
       "violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 208
+        "hole_clearance": 210
       },
       "previous_CAD_violation_counts": {
         "annular_width": 199,
-        "hole_clearance": 210
+        "hole_clearance": 208
       },
       "all_positions_below_0p100mm_nominal_ring": [
         {
@@ -155,7 +155,7 @@
       "hole_to_hole": 0,
       "schematic_parity": 0,
       "unconnected_items": 0,
-      "trial_PCB_sha256": "e19ac71ce7add391fbc78bd6d71b25a1aea7c34f7982ead278a3610ca2f4911a",
+      "trial_PCB_sha256": "1886bfb11ecc239b334168452186b5e1f198faf3f74b12e9c0ac9d43006e76bd",
       "minimum_tool_hole_gap_mm_from_excellon": 0.25
     }
   ]

@@ -9,7 +9,7 @@
 | USB2 Type-C | J3 Hirose CX90M-16P | USB2 D+/D− 양 방향 결합, SBU NC, shield/MID 접지, mid-mount |
 | CC 검출 | U12 TUSB320LAIRWBR | PORT=GND(UFP), ADDR=NC(GPIO), EN_N=GND, 내부 Rd 사용 |
 | 독립 보조전원 | U13 TPS7A2033PDQNR | VBUS→USB_AUX3V3, CC·제어 회로 공급 |
-| 브리지 돌입 완화 | U40 TPS22918DBVR | VBUS→USB_BRIDGE_5V, CT=1nF, QOD–출력 100Ω |
+| 브리지 돌입 완화 | U40 TPS22919DCKR | VBUS→USB_BRIDGE_5V, 고정 소프트스타트, QOD–출력 100Ω |
 | USB MPSSE | U11 FT232HQ | USB2 High-Speed, QFN48+EP 8×8mm, 내부 3.3V/1.8V 전원 사용 |
 | 생산 설정 | U14 93LC56BT-E/MNY | x16 EEPROM, AC8 PWREN#, AC9 SLEEP#, 100mA descriptor |
 | 클럭 | Y1 ABM8N-12.0000MHZ-8-B1U-T3 | 12MHz, CL8pF, C107/C108 각 12pF C0G 1% |
@@ -38,7 +38,7 @@ FPGA 주전원 경로는 별도 [card_source_design.py](../scripts/card_source_d
 
 주전원은 TPS2553 제한기→TPS62162 3.3V buck→TPS2117의 U33.6 USB 입력으로 연결된다. FPGA rail 예산, TPS2553 한계, 슬롯 우선 및 역류 조건은 해당 전원 문서와 회로를 따른다. 500mA USB 열거 자체를 FPGA 전원 허가로 사용하지 않는다.
 
-현행 회로에서 VBUS에 직접 연결된 C90 2.2 µF와 C131 0.1 µF의 명목 합계는 **2.3 µF**다. 브리지 전원은 U40 뒤의 C94 4.7 µF와 C95 0.1 µF로 **4.8 µF**, 주전원은 U31 뒤의 C132·C137·C139 각 22 µF로 **66 µF**다. U32의 VIN과 EN은 같은 스위칭 후 5 V 넷에 연결돼 주전원 시동과 벌크 충전이 겹칠 수 있다. U40의 CT 1 nF에 대한 2.54 ms는 5 V, 10 Ω, 출력 0.1 µF 조건의 전형값이다. 두 분기의 실제 돌입 파형은 각 부하를 연결한 상태에서 측정한다. R43 100 Ω는 U40 QOD의 출력 방전 저항이다. [TPS22918 스위칭 특성](https://www.ti.com/lit/ds/symlink/tps22918.pdf#page=6)
+현행 회로에서 VBUS에 직접 연결된 C90 2.2 µF, C93 1.0 µF와 C131 0.1 µF의 명목 합계는 **3.3 µF**다. 브리지 전원은 U40 뒤의 C94 4.7 µF와 C95 0.1 µF로 **4.8 µF**, 주전원은 U31 뒤의 C132·C137·C139 각 22 µF로 **66 µF**다. U32의 VIN과 EN은 같은 스위칭 후 5 V 넷에 연결돼 주전원 시동과 벌크 충전이 겹칠 수 있다. TPS22919의 5 V 전형 슬루율 3.2 V/ms와 4.8 µF를 곱한 커패시터 충전 전류는 15.4 mA다. 이 수치는 전형 특성으로 케이블 연결 순간의 직접 충전과 FT232H 부하 전류가 추가된다. R43 100 Ω와 내부 QOD 공칭 24 Ω에서 스위치가 바이어스된 동안의 90→10% 무부하 방전은 약 1.31 ms다. VBUS를 뽑으면 내부 방전 경로가 약해질 수 있으므로 재연결 전 잔류 전압을 측정한다. 새 동박과 온저항 0.25 Ω, 100 mA 브리지 예산, 40 mV 귀환 여유로 계산한 U11.40은 J3 4.40 V에서 약 4.326 V다. FT232H의 5 V 모드 입력 하한은 3.6 V다. [TI 스위칭과 방전 특성](https://www.ti.com/lit/ds/symlink/tps22919.pdf#page=5) · [FT232H 전기 특성](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=42) · [계산 원자료](data/a3-u40-sc70-review.json)
 
 U32의 VOS는 L4 출력 쪽에 있다. 전면·In2에 포어를 추가하고 트랙 네 곳을 넓힌 뒤, 85°C·0.70 A 동박 모델에서 VOS–U33.6 전압강하는 **95.35 → 88.51 mV**다. 수정 동박과 다른 넷·드릴까지의 최소 이격은 각각 0.135/0.235 mm다. [수정 전후 확대](../review/a3-direct-monitor/a3-usb-envelope-comparison.png) · [전류 경로와 거버 검증](data/a3-usb-envelope-review.json)
 
@@ -70,7 +70,7 @@ TP12…TP19는 VBUS, AUX3V3, CC_HIGH_N, CC_OUT2, PWREN_N, ARM, SELECT, OE_N 순�
 
 CX90M-16P는 11.00×6.55mm, 전체 높이 약2.96mm의 mid-mount다. 제조사 top-view PCB pattern을 custom KiCad footprint로 구현했다. 좌표 원점은 전방 고정탭 중심이고 +Y가 케이블 방향이다. 패드열 Y=−3.85, 컷아웃 뒤쪽 Y=−3.10, 컷아웃 폭9.35±0.05mm, 고정탭 X=±5.40mm, 후방탭 Y=−3.23이다. 포트 쪽 고정탭 drill은0.50×1.80mm, 후방은0.50×2.05mm의 plated slot이다. 원본 그림의 R0.25/R0.55는 **고정탭 slot/pad의 반경**이며 보드 컷아웃 코너 반경의 지시로 혼동하지 않는다. 컷아웃 코너는 제조 공구와 실제 shell 간섭을 추가 검증한다. [Hirose 설계 지침 rev4.10 §3.3·§4.2](https://www.hirose.com/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=Guideline&lang=en&documentid=CX90M-16P_4800513000_Design%20Guide_En).
 
-표준 추천 PCB는0.8mm이지만 제조사 §4.4는 더 두꺼운 PCB에서 PIP 홀의 solder 부족을 피하도록 stencil opening을 조정하라고 안내한다. 카드 PCB는1.0mm를 유지한다. 신호 SMT paste는 footprint에 있고, PTH paste는 의도적으로 자동 생성하지 않는다. 조립업체가0.1mm stencil 기준의 PIP paste량·개구를1.0mm PCB에 맞춰 승인해야 한다. 포트 몸체는 nominal 높이만으로 Mini Card 상면2.4mm/하면1.35mm와 실제 X61 간섭 검사를 대체할 수 없다. U11의 패키지는 최대 0.90 mm다. 현행 조립 STEP과 CPL에서 U14 EEPROM은 상면에 있고 도면 최대 높이는 0.80 mm다. U40은 하면에 있으며 도면 최대 1.45 mm가 1.35 mm 한도를 초과한다. U40의 배치 수정과 X61 실측이 남아 있다. [현행 하면 높이 검사](a3-x61-fit.md)
+표준 추천 PCB는0.8mm이지만 제조사 §4.4는 더 두꺼운 PCB에서 PIP 홀의 solder 부족을 피하도록 stencil opening을 조정하라고 안내한다. 카드 PCB는1.0mm를 유지한다. 신호 SMT paste는 footprint에 있고, PTH paste는 의도적으로 자동 생성하지 않는다. 조립업체가0.1mm stencil 기준의 PIP paste량·개구를1.0mm PCB에 맞춰 승인해야 한다. 포트 몸체는 nominal 높이만으로 Mini Card 상면2.4mm/하면1.35mm와 실제 X61 간섭 검사를 대체할 수 없다. U11의 패키지는 최대 0.90 mm다. 현행 조립 STEP과 CPL에서 U14 EEPROM은 상면에 있고 도면 최대 높이는 0.80 mm다. 하면 U40 도면 상한은 1.10 mm이며 하면 한도까지 0.25 mm를 확보했다. X61 실측이 남아 있다. [현행 하면 높이 검사](a3-x61-fit.md)
 
 전방 고정탭 copper 폭은 제조사1.10±0.05mm 범위의 하단인 **1.05mm**로 정했다. drill 0.50mm와 중심을 유지하여 slot의 좌우 copper 폭은0.275mm이고, 공칭 보드 컷아웃과 copper 간격은0.20mm다. 이는 선택한 제조 간격을 확보하기 위한 조정이며 stencil 수정과 함께 조립 검토에 기록한다. Y=+2.62는 추천 PCB edge 위치이고, 부품 입구는 전방탭에서+2.45±0.10mm이므로 혼동하지 않는다. [Hirose 2D 도면 EDC-632317](https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=2DDrawing&lang=en&documentid=D174082_en).
 

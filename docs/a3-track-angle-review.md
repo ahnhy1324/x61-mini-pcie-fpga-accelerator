@@ -1,6 +1,10 @@
 # A3 배선 각도 검토
 
-## 현행 A3 U31 WSON 배선
+## 현행 A3 U40 USB 브리지 전원
+
+U40과 C93 주변 전원·접지·방전 배선을 기존 8층에서 수평·수직·45°로 연결했다. 0.50 mm 상면 VBUS 분기와 0.30–0.35 mm 하면 전원 인출을 사용한다. 기존 비정형 선분은 462 → 461개, 새 비정형 선분과 45°를 초과하는 검사 대상 굽힘은 0개다. [하면 Gerber 확대](../review/a3-direct-monitor/a3-u40-cam.png) · [배선 검사](data/a3-u40-sc70-review.json)
+
+## 이전 A3 U31 WSON 배선
 
 U31 전원 인출은 0.30 mm로 연결했다. EN·FAULT와 JTAG 클럭 및 DONE LED는 접속 위치를 바꾸고 직각으로 접던 곳 세 군데를 정리했다. 새 비정형 선분과 45°를 초과하는 트랙 턴은 0개다. 기존 비정형 선분은 465 → 462개다. [하면 Gerber 확대](../review/a3-direct-monitor/a3-u31-cam.png) · [배선 검사](data/a3-u31-wson-review.json)
 
