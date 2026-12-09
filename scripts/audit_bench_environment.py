@@ -93,7 +93,7 @@ def audit(path,report_path):
                 route=m.path('GND',layer,xy(pad.GetPosition()),ground_plane_contacts[reference])
                 row.update(layer=b.GetLayerName(layer),reference_layer=b.GetLayerName(reference),copper_path=route,connected_to_adjacent_plane=route is not None)
             connector_grounds.append(row)
-    # Independent electrical pin-partition checks for isolated host 5V and monitor PWR_EN.
+    # Independent electrical pin-partition checks for isolated host 5V and connector power domains.
     contracts=[]
     for ref,prefix,divider in [('JH1','M','R2'),('JH2','C','R4')]:
         net='PI5V_'+prefix
@@ -106,7 +106,7 @@ def audit(path,report_path):
     assert short(m.pad('JU1','1')).startswith('unconnected')
     # The logic is powered from the socket auxiliary rails and adds no switching regulator.
     active = {ref for ref in fps if ref.startswith('U')}
-    assert active == {wake['buffer'] for wake in report['wake_paths']}
+    assert active == ({wake['buffer'] for wake in report['wake_paths']} | {reset['gate'] for reset in report['reset_paths']})
     logic = []
     for wake in report['wake_paths']:
         u = wake['buffer']
@@ -149,7 +149,7 @@ def audit(path,report_path):
           'planes':[{'layer':b.GetLayerName(l),'area_mm2':rounded(m.planes[l].area),'connected_regions':1 if m.planes[l].geom_type=='Polygon' else len(m.planes[l].geoms),'geometry':mapping(m.planes[l])} for l in refmap.values()],
           'outline_geometry':mapping(polyset(outline)),'high_speed_reference':paths,'signal_transitions':transitions,
           'connector_grounds':connector_grounds,'host_5V_contract':contracts,'power':power,'kelvin':kelvin,
-          'carrier_circuits':{'wake_buffers':logic,'switching_regulators':0,'active_thermal_shutdown':False,'dedicated_TVS_present':False,'PWR_EN_is_monitor_only':True,'JU1_VBUS_NC':True},
+          'carrier_circuits':{'wake_buffers':logic,'switching_regulators':0,'active_thermal_shutdown':False,'dedicated_TVS_present':False,'reset_gates':report['reset_paths'],'PWR_EN_controls_slot_supply':False,'JU1_VBUS_NC':True},
           'power_loss_allocation_W':{prefix:sum(r['pcb_loss_upper_allocation_W'] for r in power if r['rail'].startswith(prefix)) for prefix in ('M','C')},
           'measurement_error_example':{'shunt_thermal_EMF_upper_uV_per_K':3,'assumed_terminal_temperature_difference_K':5,'equivalent_current_offset_upper_A':3e-6*5/.01,'not_measured':True},
           'mechanics_reference':{'file':str(mech_path.relative_to(ROOT)),'file_sha256':sha(mech_path),'bench_pcb_hash_matches':mech['input_pcbs']['carrier']['pcb_sha256']==digest,

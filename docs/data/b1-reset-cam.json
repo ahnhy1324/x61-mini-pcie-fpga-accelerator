@@ -1,0 +1,76 @@
+{
+  "revision": "B1.2",
+  "native_high_speed_primitives_compared": 192,
+  "native_high_speed_geometry_matches_b1_1": true,
+  "outline_matches_b1_1": true,
+  "layers": 4,
+  "gerber_layers": 11,
+  "runs": {
+    "F_Cu": {
+      "matched_reset_land_centers": 24,
+      "refs": [
+        "C8",
+        "C9",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "U3",
+        "U4"
+      ]
+    },
+    "F_Mask": {
+      "matched_reset_land_centers": 24,
+      "refs": [
+        "C8",
+        "C9",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "U3",
+        "U4"
+      ]
+    },
+    "F_Paste": {
+      "matched_reset_land_centers": 24,
+      "refs": [
+        "C8",
+        "C9",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "U3",
+        "U4"
+      ]
+    }
+  },
+  "cam_drills": [
+    {
+      "plating_from_kicad_filename": "NPTH",
+      "hits_or_slots": 10
+    },
+    {
+      "plating_from_kicad_filename": "PTH",
+      "hits_or_slots": 310
+    }
+  ],
+  "cam_report": "review/data/fabrication.json",
+  "routing_report": "hardware/pcie_interface_bench/routing-report.json",
+  "new_trace_geometry": {
+    "segments": 82,
+    "width_mm": 0.2,
+    "headings_degrees_mod_180": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "copper_layers": [
+      "F.Cu",
+      "B.Cu"
+    ],
+    "check": "native coordinate difference against B1.1"
+  }
+}

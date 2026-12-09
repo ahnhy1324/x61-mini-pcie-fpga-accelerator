@@ -10240,9 +10240,9 @@
     },
     {
       "id": "bench",
-      "title": "B1.1 벤치",
+      "title": "B1.2 벤치",
       "source": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "source_sha256": "e25b2a3851312e541277b6c3141eaf42bf86c2b6e2a48d80dd507d8fc40d683b",
+      "source_sha256": "5838bee0e8f0e2a95de1ceded55d2060245eacf18ecf48631aaff9c0a4d11202",
       "copper_layers": [
         "F.Cu",
         "In1.Cu",
@@ -10411,6 +10411,54 @@
             {
               "pin": "1",
               "net": "C_AUX"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C8",
+          "value": "100nF 50V X7R",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "side": "top",
+          "x": 93.15,
+          "y": 146.9,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "885012206095",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "M_3V3"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "C9",
+          "value": "100nF 50V X7R",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric",
+          "side": "top",
+          "x": 206.0,
+          "y": 150.5,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "885012206095",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "C_3V3"
             },
             {
               "pin": "2",
@@ -11304,7 +11352,7 @@
             },
             {
               "pin": "16",
-              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PERST_N"
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PI_PERST_N"
             },
             {
               "pin": "MP",
@@ -11392,7 +11440,7 @@
             },
             {
               "pin": "16",
-              "net": "/PCIe lane 0 path - physical x16 socket/C_PERST_N"
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PI_PERST_N"
             },
             {
               "pin": "MP",
@@ -12137,6 +12185,102 @@
           ]
         },
         {
+          "ref": "R18",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 86.9,
+          "y": 142.8,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PI_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R19",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 91.7,
+          "y": 152.15,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R20",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 198.5,
+          "y": 152.5,
+          "angle": -90.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PI_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
+          "ref": "R21",
+          "value": "10k 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric",
+          "side": "top",
+          "x": 206.4,
+          "y": 153.9,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "RC0603FR-0710KL",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            }
+          ]
+        },
+        {
           "ref": "TP1",
           "value": "M_PWR_EN",
           "footprint": "TestPoint:TestPoint_Pad_D1.5mm",
@@ -12565,6 +12709,86 @@
             {
               "pin": "5",
               "net": "C_AUX"
+            }
+          ]
+        },
+        {
+          "ref": "U3",
+          "value": "SN74LVC1G57DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "side": "top",
+          "x": 89.4,
+          "y": 148.2,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "SN74LVC1G57DBVR",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PI_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            },
+            {
+              "pin": "3",
+              "net": "GND"
+            },
+            {
+              "pin": "4",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PERST_N"
+            },
+            {
+              "pin": "5",
+              "net": "M_3V3"
+            },
+            {
+              "pin": "6",
+              "net": "/Mini PCIe path - host to DUT, power and sideband/M_PWR_EN"
+            }
+          ]
+        },
+        {
+          "ref": "U4",
+          "value": "SN74LVC1G57DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "side": "top",
+          "x": 202.4,
+          "y": 151.5,
+          "angle": 0.0,
+          "dnp": false,
+          "manufacturer": "",
+          "mpn": "SN74LVC1G57DBVR",
+          "height_max": "",
+          "height_max_field": "",
+          "pads": [
+            {
+              "pin": "1",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PI_PERST_N"
+            },
+            {
+              "pin": "2",
+              "net": "GND"
+            },
+            {
+              "pin": "3",
+              "net": "GND"
+            },
+            {
+              "pin": "4",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PERST_N"
+            },
+            {
+              "pin": "5",
+              "net": "C_3V3"
+            },
+            {
+              "pin": "6",
+              "net": "/PCIe lane 0 path - physical x16 socket/C_PWR_EN"
             }
           ]
         }
@@ -19521,7 +19745,7 @@
         {
           "ref": "U1",
           "value": "LFE5UM-25F-8BG381C",
-          "footprint": "x61:Lattice_BG381_17x17_P0.8mm_SMD_Mask0.30_Paste0.30",
+          "footprint": "Package_BGA:Lattice_caBGA-381_17x17mm_Layout20x20_P0.8mm",
           "side": "top",
           "x": 115.0,
           "y": 100.0,

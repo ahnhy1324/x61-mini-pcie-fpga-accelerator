@@ -18,7 +18,7 @@ PACKAGES = {
 }
 ASSEMBLY = {
     'A3': {'sides': 2, 'smt_joints': 1184, 'manual_joints': 4, 'xray_per_board': 21},
-    'B1': {'sides': 1, 'smt_joints': 152, 'manual_joints': 175, 'xray_per_board': 0},
+    'B1': {'sides': 1, 'smt_joints': 176, 'manual_joints': 175, 'xray_per_board': 0},
 }
 
 

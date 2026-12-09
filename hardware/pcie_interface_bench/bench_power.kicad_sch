@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "c36b7eb5-94f9-5d1a-baf0-3980e03e80b0") (paper "A3")
-     (title_block (title "DUT power distribution - shunts and Kelvin measurement") (rev "B1.1") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
+     (title_block (title "DUT power distribution - shunts and Kelvin measurement") (rev "B1.2") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
      (lib_symbols (symbol "power:PWR_FLAG"
 		(power)
 		(pin_numbers
@@ -666,7 +666,7 @@
 (pin passive line (at 20.32 -71.12 180) (length 2.54) (name "3.3Vaux IN" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
 (pin passive line (at 20.32 -93.98 180) (length 2.54) (name "RETURN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
 )
-)) (text "DUT power distribution - shunts and Kelvin measurement" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "37e4db5c-b455-59b1-990a-033b06b2288d"))(text "B1.1 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "abd3dfde-54a0-5fa0-8eab-e1f9f299bfd2"))(symbol (lib_id "x61_hw:JP1_Regulated_Input") (at 45.72 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
+)) (text "DUT power distribution - shunts and Kelvin measurement" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "37e4db5c-b455-59b1-990a-033b06b2288d"))(text "B1.2 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "abd3dfde-54a0-5fa0-8eab-e1f9f299bfd2"))(symbol (lib_id "x61_hw:JP1_Regulated_Input") (at 45.72 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
      (property "Reference" "JP1" (at 45.72 40.64 0) (effects (font (size 1.1 1.1)) ))
      (property "Value" "DC_3PIN" (at 45.72 44.449999999999996 0) (effects (font (size .95 .95)) ))
      (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal" (at 45.72 50.8 0) (effects (font (size 1 1)) (hide yes)))
@@ -926,4 +926,7 @@
 (wire (pts (xy 276.86 104.14) (xy 284.48 104.14)) (stroke (width 0) (type default)) (uuid "8ecd53c5-3aa6-5840-bcf6-827c423e9187"))
 (global_label "C_AUX" (shape passive) (at 284.48 104.14 180) (effects (font (size 1 1)) (justify left)) (uuid "728aec4a-7da8-500f-9730-9860e9a28839"))
 (text "External PSU / shunt output power sources" (at 262.89 50.8 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8faf90b9-e167-5ccc-aea3-12d181bda987"))
+(symbol (lib_id "power:PWR_FLAG") (at 276.86 124.46 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "77fb4324-72d6-5f24-86e5-e799a4734da9") (property "Reference" "#FLG04" (at 276.86 124.46 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 276.86 120.64999999999999 0) (effects (font (size .95 .95)))) (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "#FLG04") (unit 1)))))
+(wire (pts (xy 276.86 124.46) (xy 284.48 124.46)) (stroke (width 0) (type default)) (uuid "c1674a44-84d2-5407-9018-6897b070bd51"))
+(global_label "C_3V3" (shape passive) (at 284.48 124.46 180) (effects (font (size 1 1)) (justify left)) (uuid "e4044e6e-209d-5ce5-a955-9342e954768d"))
 (embedded_fonts no))

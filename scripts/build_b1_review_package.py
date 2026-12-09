@@ -79,7 +79,7 @@ def assembly_outputs(work, source_sha):
     checked_bom = csv_rows(PROJECT / 'bom.csv', 'Reference')
     exclusions = {r['ref'] for r in costs['excluded_items']}
     assert fitted == positions.keys() == (bom.keys() - exclusions)
-    assert (len(smd), len(through_hole), len(exclusions)) == (31, 4, 24)
+    assert (len(smd), len(through_hole), len(exclusions)) == (39, 4, 24)
     for ref in fitted:
         assert all(bom[ref][key] == checked_bom[ref][key] for key in ('Value', 'Footprint', 'MPN')), ref
         assert bom[ref]['Qty'] == '1' and not bom[ref]['DNP'], ref
@@ -151,7 +151,7 @@ def build(cli, output, kicad_python=None):
         attachments['Artwork/bench-launch-comparison.png'] = (
             REVIEW / 'assets/artwork/bench-launch-comparison.png').read_bytes()
     attachments.update({
-        'Checks/sideband-cam.json': (ROOT / 'docs/data/b1-sideband-cam.json').read_bytes(),
+        'Checks/b1-reset-cam.json': (ROOT / 'docs/data/b1-reset-cam.json').read_bytes(),
         'Checks/routing-report.json': (PROJECT / 'routing-report.json').read_bytes(),
         'Checks/fabrication.json': (json.dumps(fab, indent=2) + '\n').encode('utf-8'),
         'Checks/schematics.pdf': schematic_pdf,
@@ -160,7 +160,7 @@ def build(cli, output, kicad_python=None):
     for name in ('README.md', '4layer.json', 'data100_125_200.json', 'data90_143_150.json'):
         attachments['Stackup/' + name] = (PROJECT / 'jlc-primary-sources' / name).read_bytes()
     assert digest(BOARD.read_bytes()) == source_sha
-    manifest = {'purpose': 'B1.1 engineering review and RFQ', 'board_sha256': source_sha,
+    manifest = {'purpose': 'B1.2 engineering review and RFQ', 'board_sha256': source_sha,
                 'schematics_sha256': {Path(s['source']).name: s['source_sha256'] for s in schematics['pages']},
                 'placement_coordinates': 'Native KiCad origin, mm, Y up, rotation in degrees',
                 'files': {name: digest(data) for name, data in sorted(attachments.items())}}

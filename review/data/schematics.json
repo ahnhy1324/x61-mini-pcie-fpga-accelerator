@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-09T10:51:52.167265+00:00",
+  "generatedAt": "2026-12-09T14:14:27.826019+00:00",
   "projects": [
     {
       "id": "card",
@@ -185,10 +185,10 @@
     },
     {
       "id": "bench",
-      "title": "PCIe 인터페이스 벤치 B1.1",
-      "revision": "B1.1",
-      "pdf": "../docs/schematics/pcie-interface-bench-B1.1-review.pdf",
-      "pdf_sha256": "8285a8246e8c82694d4a4e6b1e1804fd2e8b8d8c35cfda2856077f52695b46ee",
+      "title": "PCIe 인터페이스 벤치 B1.2",
+      "revision": "B1.2",
+      "pdf": "../docs/schematics/pcie-interface-bench-B1.2-review.pdf",
+      "pdf_sha256": "0e9ca9150323b8875f5dc328187576a0203b9bba85ba4b7733ff2fc1d2633dbe",
       "schematic": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch",
       "pages": [
         {
@@ -197,29 +197,29 @@
           "role": "Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내",
           "path": "assets/schematic/bench-01.png",
           "source": "../hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch",
-          "source_sha256": "d2d92ece30af5136429d0f65aae8f1a28f909fd024982b217d7b91f66fdcb173",
-          "preview_sha256": "a4fbe870ed8a65fdfe3eb87ddec708df9798cdce95f09d0aaed8989c3318ce8a",
+          "source_sha256": "5f20fa220337e2723ae5f480a7f826dbebe4c13fb99a86cbd72442bc866bc629",
+          "preview_sha256": "cfe92957275923d43370d10f128cf34860cc477a01ce64b4aa53daf9e59020ee",
           "pdf_text_characters": 1352
         },
         {
           "page": 2,
           "title": "Mini PCIe 시험 경로",
-          "role": "JH1–JM1 lane·clock·sideband, WAKE# 버퍼·DET_WAKE와 선택적 USB 데이터",
+          "role": "JH1–JM1 lane·clock·sideband, WAKE# 버퍼·DET_WAKE, PERST# 게이트와 선택적 USB 데이터",
           "path": "assets/schematic/bench-02.png",
           "source": "../hardware/pcie_interface_bench/mini_socket.kicad_sch",
-          "source_sha256": "947391b99b751872e950f2a494a59f155f7d8dfea335e00d0ded45fe2e1f96d1",
-          "preview_sha256": "7ed5999f6b69476b2e0fdb7cd422fb6dcde9b7591c11b1bf093a95de49859907",
-          "pdf_text_characters": 1533
+          "source_sha256": "e143e03abd7e7b520c2ff10858a0f5afb2b3637ada23f5b743eb11b8f70dbf3b",
+          "preview_sha256": "78276e05a5f6e2fc6026732331d903e7aaf43c8d8b34eeedcdfee58c2c325ee8",
+          "pdf_text_characters": 1844
         },
         {
           "page": 3,
           "title": "일반 PCIe 시험 경로",
-          "role": "JH2–JC1 lane 0·clock·WAKE# 버퍼·presence 검출",
+          "role": "JH2–JC1 lane 0·clock·WAKE# 버퍼·PERST# 게이트·presence 검출",
           "path": "assets/schematic/bench-03.png",
           "source": "../hardware/pcie_interface_bench/pcie_socket.kicad_sch",
-          "source_sha256": "c05ba27116017458d55ce7fb1c2fa6722611a5bfd7d39d94a422f43547c49f32",
-          "preview_sha256": "4b9180ed3e0e947ef6062263832b4c07083c3d903084112206f4f58abf7c9aee",
-          "pdf_text_characters": 1533
+          "source_sha256": "8d4d2c51146466640633f882019875e6e68872f0fa22e9697defb895ff967cd8",
+          "preview_sha256": "87461bc2745111e54b198bdbcc76a13612e7a18bc488114750675742c6333405",
+          "pdf_text_characters": 1835
         },
         {
           "page": 4,
@@ -227,8 +227,8 @@
           "role": "미사용 lane의 개별 NC, 나머지 GND 핀 및 장착홀",
           "path": "assets/schematic/bench-04.png",
           "source": "../hardware/pcie_interface_bench/unused_connectors.kicad_sch",
-          "source_sha256": "6106a4c319b03e9e5fb170895fc8966fdb0a0943407c39501fb7286968b10049",
-          "preview_sha256": "cf91bba35a8d41c9c73ebfe82b0514c777f27af7763353dc1f02b7a037fcadcc",
+          "source_sha256": "07989ab88da454246d8ab426dfb021148876b842a94951223c781b35fef1fab3",
+          "preview_sha256": "2125bdd943bfc036d2a3f095c8d9b0e7cab8ee13b88a5a2bd75d0d8ca62721d4",
           "pdf_text_characters": 1821
         },
         {
@@ -237,9 +237,9 @@
           "role": "외부 DC 입력, shunt의 Kelvin 측정점, 전원 bypass와 LED",
           "path": "assets/schematic/bench-05.png",
           "source": "../hardware/pcie_interface_bench/bench_power.kicad_sch",
-          "source_sha256": "253ca8c069c4e6ac167f6c834a2248e0d917eed61f5442ed9dde8c4dbe54fb2a",
-          "preview_sha256": "f4cb343a103017f6012390649295eb63c12fd37256c701af9c28720886e80219",
-          "pdf_text_characters": 1066
+          "source_sha256": "8dec11c743ef18ed9b8d3898a53a89364140bf05d030d089a36ab0cc334c7e95",
+          "preview_sha256": "37f22d68c4f13becb0f1d82b4566ccb5e2908e0ad05be9e2efe7cd679af080fa",
+          "pdf_text_characters": 1080
         }
       ],
       "contactSheet": "assets/schematic/bench-contact-sheet.png"

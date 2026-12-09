@@ -19,7 +19,7 @@ BOARDS = {
     'bench': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb',
     'card': ROOT / 'hardware/x61_accel/x61_accel-manual-review.kicad_pcb',
 }
-BOARD_TITLES = {'card-a3': 'A3 가속카드', 'bench': 'B1.1 벤치', 'card': '이전 A3 기준판'}
+BOARD_TITLES = {'card-a3': 'A3 가속카드', 'bench': 'B1.2 벤치', 'card': '이전 A3 기준판'}
 mm=p.ToMM
 esc=lambda x:html.escape(str(x),quote=True)
 

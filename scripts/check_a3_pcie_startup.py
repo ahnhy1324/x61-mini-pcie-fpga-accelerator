@@ -302,13 +302,26 @@ def inspect_b1(nets, parts):
         wake_probe = 'TP3' if mini else 'TP6'
         wake_supply = 'M_3V3' if mini else 'C_AUX'
         aux_pin = 'JM1.2' if mini else 'JC1.B10'
+        gate, reset_in_pull, reset_out_pull, reset_bypass, en_pull, en_probe = (
+            ('U3', 'R18', 'R19', 'C8', 'R1', 'TP1') if mini
+            else ('U4', 'R20', 'R21', 'C9', 'R3', 'TP4'))
+        if parts[gate][2] != 'SN74LVC1G57DBVR':
+            raise ValueError(f'{gate}: expected the Schmitt reset gate')
         if parts[buffer][2] != '74LVC1G07GV,125':
             raise ValueError(f'{buffer}: expected the partial-power-down open-drain buffer')
         for ref, value in ((upper, '3.6k 1%'), (lower, '6.8k 1%'), (pullup, '10k 1%')):
             if parts[ref][0] != value:
                 raise ValueError(f'{ref}: expected {value}, observed {parts[ref][0]}')
         evidence[variant] = {
-            'perst': require_pins(nets, prefix + 'PERST_N', f'{ffc}.16 {slot}.{reset} {probe}.1', exact=True),
+            'perst_host': require_pins(nets, prefix + 'PI_PERST_N',
+                                       f'{ffc}.16 {gate}.1 {reset_in_pull}.1', exact=True),
+            'perst': require_pins(nets, prefix + 'PERST_N',
+                                  f'{slot}.{reset} {probe}.1 {gate}.4 {reset_out_pull}.1', exact=True),
+            'perst_enable': require_pins(nets, prefix + 'PWR_EN',
+                                         f'{ffc}.13 {gate}.6 {en_pull}.1 {en_probe}.1', exact=True),
+            'perst_supply': require_pins(nets, power_net, f'{gate}.5 {reset_bypass}.1'),
+            'perst_ground': require_pins(nets, 'GND',
+                                         f'{gate}.2 {gate}.3 {reset_in_pull}.2 {reset_out_pull}.2 {reset_bypass}.2'),
             'refclk_p': require_pins(nets, prefix + 'CLK_P', f'{ffc}.4 {slot}.{clock_p}', exact=True),
             'refclk_n': require_pins(nets, prefix + 'CLK_N', f'{ffc}.5 {slot}.{clock_n}', exact=True),
             'wake_buffer': {'reference': buffer, 'mpn': parts[buffer][2]},

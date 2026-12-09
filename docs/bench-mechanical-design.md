@@ -79,4 +79,4 @@ CEM 이미지의 반투명 판은 높이111.15mm·두께1.6mm의 표준 높이 �
 
 재생성은 Python3.12, `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2`와 KiCad9를 사용한다. `scripts/build_bench_mechanics.py`는 원본 PCB를 수정하지 않고 그때의 STEP을 읽기 전용으로 내보낸다. 커다란 조립 STEP은 ZIP으로 제공해 원본을 추출해 CAD 도구에서 검토할 수 있게 했다.
 
-현행 A3와 B1.1에서 MINI/CEM 조립 STEP을 새로 내보내 OpenCascade의 solid 유효성 검사를 통과했다. 베이스 22개 홀, A3 지지점 2개, Pi 고정홀 4개, 양쪽 Pi 배치의 FFC 길이 47.018 mm를 대조했다. [기구 측정 데이터](../review/3d/bench-mechanics/mechanics.json)
+현행 A3와 B1.2에서 MINI/CEM 조립 STEP을 새로 내보내 OpenCascade의 solid 유효성 검사를 통과했다. 베이스 22개 홀, A3 지지점 2개, Pi 고정홀 4개, 양쪽 Pi 배치의 FFC 길이 47.018 mm를 대조했다. [기구 측정 데이터](../review/3d/bench-mechanics/mechanics.json)

@@ -1,6 +1,6 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-이 브랜치의 저상형 가속카드 A3는 17장, 벤치 B1.1은 5장입니다. 저상형 A3의 2쪽에서 U2 TPS259470A, R13, C167과 C168을 확인하고, 15–16쪽에서 C147, TMP303C와 TPS3898A를 확인합니다. [저상형 A3 벡터 PDF](schematics/x61-accelerator-A3-U2-low-profile.pdf) · [저상형 A3 KiCad 원본과 CAM](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1.1 PDF](schematics/pcie-interface-bench-B1.1-review.pdf)
+이 브랜치의 저상형 가속카드 A3는 17장, 벤치 B1.2은 5장입니다. 저상형 A3의 2쪽에서 U2 TPS259470A, R13, C167과 C168을 확인하고, 15–16쪽에서 C147, TMP303C와 TPS3898A를 확인합니다. [저상형 A3 벡터 PDF](schematics/x61-accelerator-A3-U2-low-profile.pdf) · [저상형 A3 KiCad 원본과 CAM](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1.2 PDF](schematics/pcie-interface-bench-B1.2-review.pdf)
 
 KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `docs/schematics/history`는 초기 A3 전체 17장과 당시 전원·미사용 핀 발췌 5장을 보관합니다. 현행 전원·FPGA·USB 회로를 검토할 때는 위 현행 PDF의 해당 시트 번호로 이동합니다. [현행 A3 KiCad 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro) · [이전 A3 전체본](schematics/history/x61-accelerator-A3-baseline.pdf)
 

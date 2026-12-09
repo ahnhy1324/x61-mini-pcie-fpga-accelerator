@@ -1,5 +1,5 @@
 {
-  "status": "B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
+  "status": "B1_2_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED",
   "parts": [
     {
       "ref": "JH1",
@@ -21,7 +21,7 @@
         "13": "M_PWR_EN",
         "14": "M_DET_WAKE",
         "15": "M_CLKREQ_N",
-        "16": "M_PERST_N",
+        "16": "M_PI_PERST_N",
         "MP": "GND"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/f3089a17-55a0-528b-a72d-d53e9977f904",
@@ -129,7 +129,7 @@
         "13": "C_PWR_EN",
         "14": "C_DET_WAKE",
         "15": "C_CLKREQ_N",
-        "16": "C_PERST_N",
+        "16": "C_PI_PERST_N",
         "MP": "GND"
       },
       "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/844d53ae-8fd5-5d7d-a32c-9fc94fb0473c",
@@ -1194,6 +1194,118 @@
       "sheet": "pcie_socket",
       "mpn": "885012206095",
       "datasheet": "https://www.exc.de/files/pdf/885012206095.pdf"
+    },
+    {
+      "ref": "U3",
+      "value": "SN74LVC1G57DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "M_PI_PERST_N",
+        "2": "GND",
+        "3": "GND",
+        "4": "M_PERST_N",
+        "5": "M_3V3",
+        "6": "M_PWR_EN"
+      },
+      "mpn": "SN74LVC1G57DBVR",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/57ca43bb-3a2b-5210-bc7b-418e522b5c5f",
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "R18",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_PI_PERST_N",
+        "2": "GND"
+      },
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/1bbbc1e3-0add-500f-8422-a5a8f3c41eae",
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "R19",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "M_PERST_N",
+        "2": "GND"
+      },
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/fc5dd48c-4d70-5ba8-9005-fb1c7e4aa4b0",
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "C8",
+      "value": "100nF 50V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "M_3V3",
+        "2": "GND"
+      },
+      "mpn": "885012206095",
+      "datasheet": "https://www.exc.de/files/pdf/885012206095.pdf",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd454681-0eac-5649-a34d-a52e69838be3/4e747f44-9883-5a79-bf03-61ccc3957bd4",
+      "sheet": "mini_socket"
+    },
+    {
+      "ref": "U4",
+      "value": "SN74LVC1G57DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "C_PI_PERST_N",
+        "2": "GND",
+        "3": "GND",
+        "4": "C_PERST_N",
+        "5": "C_3V3",
+        "6": "C_PWR_EN"
+      },
+      "mpn": "SN74LVC1G57DBVR",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/ea71a413-879f-5ad8-a95c-f2c9449f1dd7",
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "R20",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_PI_PERST_N",
+        "2": "GND"
+      },
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/64cf526e-940c-55b1-b84e-b71da5f634fe",
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "R21",
+      "value": "10k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "C_PERST_N",
+        "2": "GND"
+      },
+      "mpn": "RC0603FR-0710KL",
+      "datasheet": "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-0710KL",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/1282db14-802f-54a9-a68e-6f17aa0f0412",
+      "sheet": "pcie_socket"
+    },
+    {
+      "ref": "C9",
+      "value": "100nF 50V X7R",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "C_3V3",
+        "2": "GND"
+      },
+      "mpn": "885012206095",
+      "datasheet": "https://www.exc.de/files/pdf/885012206095.pdf",
+      "path": "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264/edf28e67-fcce-53f4-8c10-fd113ca625b5",
+      "sheet": "pcie_socket"
     }
   ]
 }

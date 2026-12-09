@@ -1,6 +1,6 @@
 # 제작업체 비교와 잠정 견적
 
-저상형 A3와 B1.1의 최신 구매 BOM에 적용한 5·10·20장 합산 계획값, FPGA·정밀저항 조달 제약과 독립 호스트 비용은 [현행 A3와 B1.1 예산](manufacturing/current-board-budget.md)에 있다.
+저상형 A3와 B1.2의 최신 구매 BOM에 적용한 5·10·20장 합산 계획값, FPGA·정밀저항 조달 제약과 독립 호스트 비용은 [현행 A3와 B1.2 예산](manufacturing/current-board-budget.md)에 있다.
 
 
 현행 **TPS259470A 저상형 A3**의 공구 직경과 144개 소구경 비아·40개 Type VII 검사에는 [현행 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)와 [현행 비아 원자료](data/a3-tps3898-drill-envelope.json)를 사용한다. 아래 140개 비아·39개 Type VII 표는 이전 TPS2553 시험판의 계산 기록이다.
@@ -21,7 +21,7 @@ A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마
 
 **[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 166개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
 
-**[현행 B1.1 CAM·조립 견적 ZIP](../review/b1-cam-assembly-rfq.zip)**에 4층 Gerber, PTH/NPTH Drill, IPC-D-356, BOM 35개와 SMT·관통홀 배치 좌표를 담았다. B1.1은 단면 SMT 31부품/152접점, PTH 4부품/175접점과 임시 feeder 14종이다. 기존 공개 조립 요율에 대입한 작업비 소계는 5/10/20장에 $92.39/$109.14/$142.64다. 기판·부품·배송·세금은 별도다. 위 표의 기판값은 기존 가격 이력이다. [B1.1 계산 입력](manufacturing/assembly-cost-model.json) [영문 제작·실장 명세](manufacturing/b1-review-package.md)
+**[현행 B1.2 CAM·조립 견적 ZIP](../review/b1-cam-assembly-rfq.zip)**에 4층 Gerber, PTH/NPTH Drill, IPC-D-356, BOM 35개와 SMT·관통홀 배치 좌표를 담았다. B1.2은 단면 SMT 31부품/152접점, PTH 4부품/175접점과 임시 feeder 14종이다. 기존 공개 조립 요율에 대입한 작업비 소계는 5/10/20장에 $92.39/$109.14/$142.64다. 기판·부품·배송·세금은 별도다. 위 표의 기판값은 기존 가격 이력이다. [B1.2 계산 입력](manufacturing/assembly-cost-model.json) [영문 제작·실장 명세](manufacturing/b1-review-package.md)
 
 ## 실제 도면 기준으로 확인할 가공 조건
 

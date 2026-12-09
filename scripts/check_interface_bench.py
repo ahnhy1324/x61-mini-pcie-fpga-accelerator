@@ -48,7 +48,7 @@ for ref, prefix in [('JH1','M'), ('JH2','C')]:
                 '7':prefix+'_HOST_RX_P', '8':prefix+'_HOST_RX_N',
                 '10':prefix+'_HOST_TX_P', '11':prefix+'_HOST_TX_N',
                 '13':prefix+'_PWR_EN', '14':prefix+'_DET_WAKE',
-                '15':prefix+'_CLKREQ_N', '16':prefix+'_PERST_N'})
+                '15':prefix+'_CLKREQ_N', '16':prefix+'_PI_PERST_N'})
     check(ref, {'1':'PI5V_'+prefix,'2':'PI5V_'+prefix})
 for top,bottom,prefix in [('R2','R14','M'),('R4','R15','C')]:
     check(top, {'1':'PI5V_'+prefix,'2':prefix+'_DET_WAKE'})
@@ -59,7 +59,7 @@ assert net('JU1','1').startswith('unconnected-')
 assert net('JC1','B12').startswith('unconnected-'), 'CEM uses explicit static host clock request'
 assert len([p for p in fps['JC1'].Pads() if p.GetNumber()]) == 164
 assert {p.GetNumber() for p in fps['JM1'].Pads() if p.GetNumber()} == {str(n) for n in range(1,53)} | {'MP'}
-assert len(fps) == 59
+assert len(fps) == 67
 assert len(tree.findall('.//design/sheet')) == 5
 assert all(fps[r].GetValue()=='0.01 1% 1W' for r in ['R7','R8','R9','R10','R11'])
 assert len(list(board.GetTracks())) > 0, 'B1 requires actual routed copper'
@@ -101,6 +101,27 @@ for prefix, host, socket, pin, top, bottom, probe, buffer, pull, cap, rail in (
     wake_paths.append({'host': host, 'socket': socket, 'socket_pin': pin,
                        'host_net': host_wake, 'dut_net': dut_wake, 'bias_rail': rail,
                        'buffer': buffer, 'pullup': pull, 'bypass': cap, 'host_probe': probe})
+reset_paths = []
+for prefix, host, socket, pin, gate, input_pull, output_pull, cap, probe, en_probe, en_pull in (
+    ('M', 'JH1', 'JM1', '22', 'U3', 'R18', 'R19', 'C8', 'TP2', 'TP1', 'R1'),
+    ('C', 'JH2', 'JC1', 'A11', 'U4', 'R20', 'R21', 'C9', 'TP5', 'TP4', 'R3'),
+):
+    host_reset, dut_reset, enable, supply = (
+        prefix + suffix for suffix in ('_PI_PERST_N', '_PERST_N', '_PWR_EN', '_3V3'))
+    assert groups[host_reset] == {(host, '16'), (input_pull, '1'), (gate, '1')}
+    assert groups[dut_reset] == {(socket, pin), (output_pull, '1'), (gate, '4'), (probe, '1')}
+    assert groups[enable] == {(host, '13'), (en_pull, '1'), (en_probe, '1'), (gate, '6')}
+    check(gate, {'2': 'GND', '3': 'GND', '5': supply})
+    check(cap, {'1': supply, '2': 'GND'})
+    for resistor in (input_pull, output_pull):
+        check(resistor, {'2': 'GND'})
+        assert fps[resistor].GetValue() == '10k 1%'
+    assert fps[cap].GetValue() == '100nF 50V X7R'
+    assert tree.findtext(f'.//components/comp[@ref="{gate}"]/fields/field[@name="MPN"]') == 'SN74LVC1G57DBVR'
+    reset_paths.append({'host': host, 'socket': socket, 'socket_pin': pin,
+                        'host_net': host_reset, 'dut_net': dut_reset, 'enable': enable,
+                        'supply': supply, 'gate': gate, 'bypass': cap, 'dut_probe': probe,
+                        'input_pulldown': input_pull, 'output_pulldown': output_pull})
 mm=pcb.ToMM
 def xy(p):return (mm(p.x),mm(p.y))
 def short(t):return t.GetNetname().rsplit('/',1)[-1]
@@ -297,7 +318,7 @@ if not drc_path.exists() or drc_path.stat().st_mtime<pcb_path.stat().st_mtime:
     subprocess.run(['C:/Program Files/KiCad/9.0/bin/kicad-cli.exe','pcb','drc','--format','json','--severity-all','--all-track-errors','--schematic-parity','-o',str(drc_path),str(pcb_path)],check=True)
 drc=json.loads(drc_path.read_text(encoding='utf-8'))
 assert not drc['violations'] and not drc['unconnected_items'] and not drc['schematic_parity'],'KiCad DRC or parity failed'
-report={'status':'B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED','parts':len(fps),'sheets':5,'pads_compared':checked,'tracks':len(tracks)-len(vias),'vias':len(vias),'host_links':2,'simultaneous_duts':1,'electrical_lanes_per_port':1,'source_sha256':hashlib.sha256((cad/'pcie_interface_bench.kicad_pcb').read_bytes()).hexdigest(),'pairs':pair_reports,'wake_paths':wake_paths,'ground_planes':{board.GetLayerName(k):{'connected_regions':1,'filled_area_mm2':v.area} for k,v in planes.items()},'power':power,'kelvin':kelvin_report,'return_plane':returns,'drc':{'violations':0,'unconnected':0,'schematic_parity':0},'remaining_qualification':['Supplier final impedance/stackup/coupon confirmation','Connector launch/barrel and FFC channel SI','Physical load/thermal/inrush testing']}
+report={'status':'B1_2_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED','parts':len(fps),'sheets':5,'pads_compared':checked,'tracks':len(tracks)-len(vias),'vias':len(vias),'host_links':2,'simultaneous_duts':1,'electrical_lanes_per_port':1,'source_sha256':hashlib.sha256((cad/'pcie_interface_bench.kicad_pcb').read_bytes()).hexdigest(),'pairs':pair_reports,'wake_paths':wake_paths,'reset_paths':reset_paths,'ground_planes':{board.GetLayerName(k):{'connected_regions':1,'filled_area_mm2':v.area} for k,v in planes.items()},'power':power,'kelvin':kelvin_report,'return_plane':returns,'drc':{'violations':0,'unconnected':0,'schematic_parity':0},'remaining_qualification':['Supplier final impedance/stackup/coupon confirmation','Connector launch/barrel and FFC channel SI','Physical load/thermal/inrush and PERST# timing tests']}
 (root/'build/bench/check.json').write_text(json.dumps(report,indent=2)+'\n')
 (cad/'routing-report.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k not in ['pairs','power','return_plane']},indent=2))
