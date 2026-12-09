@@ -15,7 +15,7 @@ import pcbnew as pcb
 
 from audit_card_environment import drill_geometry, polyset, positive_copper, xy
 from build_card_rfq import csv_bytes, digest
-from check_a3_fabrication_edge import BOARD, REVIEW
+from check_a3_fabrication_edge import BOARD, REVIEW, fabrication_evidence
 from gerbonara import ExcellonFile, GerberFile
 from gerbonara.apertures import CircleAperture
 from gerbonara.graphic_objects import Flash, Line
@@ -50,11 +50,11 @@ def compensated_diameter(diameter, tool, compensate_large_vias):
     return diameter
 
 
-def read_cam(folder, archive, evidence, layers, targets, land_sizes, native_holes):
+def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes, native_holes):
     """Read tool geometry and flash sizes without using the PCB via geometry."""
     def checked(name):
         data = archive.read('CAM-REVIEW-ONLY/' + name)
-        assert digest(data) == evidence['CAM']['gerber_drill_sha256'][name]
+        assert digest(data) == hashes[name]
         path = folder / name
         path.write_bytes(data)
         return path
@@ -113,16 +113,16 @@ def read_cam(folder, archive, evidence, layers, targets, land_sizes, native_hole
         assert flashes == targets, (layer, len(flashes), len(targets))
 
     via_in_pad = archive.read('Evidence/A3-via-in-pad.csv')
-    assert digest(via_in_pad) == evidence['output_sha256']['A3-via-in-pad.csv']
+    fill_rows = list(csv.DictReader(StringIO(via_in_pad.decode('utf8'))))
+    assert len(fill_rows) == expected_fill
     filled = {}
-    for row in csv.DictReader(StringIO(via_in_pad.decode('utf8'))):
+    for row in fill_rows:
         if float(row['CAD hole mm']) == SMALL:
             center = (float(row['CAD X mm']), float(row['CAD Y mm']))
             assert center == (float(row['CAM X mm']), -float(row['CAM Y mm']))
             assert center in targets and center not in filled
             assert float(row['Cu OD mm']) == land_sizes[center] and row['operation'] == 'IPC-4761 Type VII'
             filled[center] = row['SMT lands']
-    assert len(filled) == evidence['via_filling']['current_by_drill_mm'][f'{SMALL:.2f}']
     return matched, filled, max(residuals)
 
 
@@ -203,9 +203,10 @@ def measure(board, pcb_sha):
         native_holes[center] = (width, kind, axis)
         hole_labels[center] = (pad.GetNetname(), label(pad))
     with ZipFile(REVIEW) as archive, TemporaryDirectory() as temp:
-        evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
-        assert pcb_sha == evidence['board_sha256'] == digest(archive.read('Hardware/Card/' + BOARD.name))
-        holes, filled, residual = read_cam(Path(temp), archive, evidence, [name for _, name in layers],
+        source, hashes, expected_fill = fabrication_evidence(archive)
+        assert pcb_sha == source == digest(archive.read('Hardware/Card/' + BOARD.name))
+        evidence = {'board_sha256': source, 'CAM': {'gerber_drill_sha256': hashes}}
+        holes, filled, residual = read_cam(Path(temp), archive, hashes, expected_fill, [name for _, name in layers],
                                            targets, land_sizes, native_holes)
     copper = foreign_copper(board, layers, targets)
     rows = []

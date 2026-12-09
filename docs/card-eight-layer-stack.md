@@ -40,11 +40,13 @@ F→In1, B→In6, In2→In1, In5→In6은 인접 GND 관계다. **In3/In4와 GND
 
 ## 골드핑거와 키 홈의 가공 공차
 
-Gerber의 윤곽 중심선에서 키 폭 **1.50 mm**, 깊이 **4.00 mm**, 반원 끝 **R0.75 mm**를 확인했다. 양면 접점은 각 26개이며 폭 0.60 mm, 피치 0.80 mm, 끝 이격 0.15 mm다. 가공 후 키 폭과 깊이 공차는 각각 ±0.10 mm다. 베벨 구간은 CAM Y=−120.95 mm에서 X=102.15–110.40 및 111.90–127.85 mm다. 두 구간 끝에서 가장 가까운 접점까지의 횡방향 거리는 최소 0.60 mm다. [접점 확대 도면](../review/assets/manufacturing/a3-contact-bevel.svg) · [Gerber 대조 원자료](data/a3-routed-fabrication-edge.json) · [Mini Card Rev. 1.2 Fig. 2-5·2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=17)
+Gerber의 윤곽 중심선에서 키 폭 **1.50 mm**, 깊이 **4.00 mm**, 반원 끝 **R0.75 mm**를 확인했다. 양면 접점은 각 26개이며 폭 0.60 mm, 피치 0.80 mm, 끝 이격 0.15 mm다. 가공 후 키 폭과 깊이 공차는 각각 ±0.10 mm다. 베벨 구간은 CAM Y=−120.95 mm에서 X=102.15–110.40 및 111.90–127.85 mm다. 두 구간 끝에서 가장 가까운 접점까지의 횡방향 거리는 최소 0.60 mm다. [접점 확대 도면](../review/assets/manufacturing/a3-tps3898-contact-bevel.svg) · [현행 Gerber 대조 원자료](data/a3-tps3898-fabrication-edge.json) · [Mini Card Rev. 1.2 Fig. 2-5·2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=17)
 
 베벨은 기판 면에서 45°±7°다. 삽입축 기준 베벨 길이의 **견적 목표**는 각 면 0.15±0.05 mm로 잡았다. 컷이 0.20 mm일 때 완성 접점 이격 상한 0.25 mm까지 0.05 mm가 남는다. 완성 이격은 가공 길이와 별도로 양면을 측정한다. 가장 가까운 내층 동박은 베벨 전 끝에서 1.55 mm 떨어져 있어, 0.20 mm 가공 투영 뒤에도 1.35 mm가 남는다. 가장 가까운 외층 비접점 패드는 접점 뿌리선에서 2.28 mm, 최근접 도금 비아 홀 가장자리는 0.25 mm다. 후자는 베벨 전 끝에서는 2.80 mm다.
 
 PCBWay 공개 공차 ±5 mil(±0.127 mm)을 삽입축 가공 길이에 적용하면, 베벨 길이가 양수가 되려면 목표가 0.127 mm보다 커야 하고 0.25 mm를 넘지 않으려면 목표가 0.123 mm 이하여야 한다. 공개 조건만으로 두 요구를 함께 보증할 수 없다. 또한 키 홈 1.50 mm는 공개 분리 베벨 간격 5 mm보다 좁다. 두 구간에 적용할 공정과 공구 경로를 회신받고, 첫 제품에서 도금 포함 두께·베벨 각도·완성 접점 이격·키 치수와 버를 확인한다. [PCBWay 베벨 공차](https://www.pcbway.com/helpcenter/ordering_parameter_instruction/Edge_Connector.html) · [PCBWay 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
+
+발주 검토에는 면당 25.70 mm를 먼저 모따기한 뒤 키를 라우팅하는 순서와, 마스크를 연속 개구로 바꿀 경우의 배선 노출 검사도 포함한다. [현행 A3 가공 순서와 마스크 검토](manufacturing/a3-tps3898-rfq.md#키를-나중에-가공하는-모따기-순서)
 
 ## 표시·도면 재생성
 

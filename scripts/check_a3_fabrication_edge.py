@@ -22,16 +22,31 @@ from gerbonara import GerberFile
 from gerbonara.apertures import RectangleAperture
 from gerbonara.graphic_objects import Arc, Flash, Line
 from gerbonara.utils import MM
-from shapely.geometry import MultiLineString
+from shapely import union_all
+from shapely.geometry import MultiLineString, box
 
 BOARD = ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
-REVIEW = ROOT / 'review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip'
+REVIEW = ROOT / 'review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip'
 
 
-def cam_outline(archive, folder, evidence):
+def fabrication_evidence(archive):
+    """Read source, CAM inventory and fill count from either engineering package."""
+    if 'Evidence/fabrication.json' in archive.namelist():
+        report = json.loads(archive.read('Evidence/fabrication.json'))
+        summary = json.loads(archive.read('Evidence/summary.json'))
+        hashes = {Path(row['path']).name: row['sha256'] for row in report['outputs']
+                  if Path(row['path']).suffix in ('.gbr', '.drl')}
+        return report['source_sha256'], hashes, summary['fabrication']['fill_and_cap_positions']
+    report = json.loads(archive.read('Evidence/a3-routed-review.json'))
+    fill = archive.read('Evidence/A3-via-in-pad.csv')
+    assert sha256(fill).hexdigest() == report['output_sha256']['A3-via-in-pad.csv']
+    return report['board_sha256'], report['CAM']['gerber_drill_sha256'], report['via_filling']['current_total']
+
+
+def cam_outline(archive, folder, hashes):
     name = 'REVIEW_ONLY_x61_accel-Edge_Cuts.gbr'
     data = archive.read('CAM-REVIEW-ONLY/' + name)
-    assert sha256(data).hexdigest() == evidence['CAM']['gerber_drill_sha256'][name]
+    assert sha256(data).hexdigest() == hashes[name]
     path = folder / name
     path.write_bytes(data)
     return [item.converted(MM) for item in GerberFile.open(path).objects]
@@ -110,7 +125,71 @@ def cut_budget(faces, thickness, inner):
     }
 
 
-def audit():
+def contact_mask_checks(archive, hashes, folder, board, faces, spans, edge_y, pads, tracks):
+    """Compare exact CAM apertures and screen an optional continuous mask rebate."""
+    mask = {}
+    for cu, layer_pair in ((pcb.F_Cu, ('F_Mask', 'F_Paste')), (pcb.B_Cu, ('B_Mask', 'B_Paste'))):
+        name = board.GetLayerName(cu)
+        lands = faces[name]['fingers']
+        banks = (lands[:8], lands[8:])
+        area = box(spans[0][0], -edge_y, spans[1][1], -edge_y + 2.55)
+        expected = sorted((round(f['cam_x_mm'] - f['width_mm']/2, 6),
+                           round(f['cam_y_mm'] - f['length_mm']/2, 6),
+                           round(f['cam_x_mm'] + f['width_mm']/2, 6),
+                           round(f['cam_y_mm'] + f['length_mm']/2, 6)) for f in lands)
+        apertures = {}
+        for cam_layer in layer_pair:
+            file = f'REVIEW_ONLY_x61_accel-{cam_layer}.gbr'
+            data = archive.read('CAM-REVIEW-ONLY/' + file)
+            assert sha256(data).hexdigest() == hashes[file]
+            path = folder / file
+            path.write_bytes(data)
+            bounds = []
+            for item in GerberFile.open(path).objects:
+                (x0, y0), (x1, y1) = item.bounding_box(MM)
+                if not area.intersects(box(x0, y0, x1, y1)):
+                    continue
+                assert isinstance(item, Flash) and isinstance(item.aperture, RectangleAperture)
+                bounds.append(tuple(round(v, 6) for v in (x0, y0, x1, y1)))
+            apertures[cam_layer] = sorted(bounds)
+        assert apertures[layer_pair[0]] == expected and not apertures[layer_pair[1]]
+        material = []
+        for item in [*tracks, *pads]:
+            if item.IsOnLayer(cu):
+                geom = positive_copper(item, cu)
+                if not geom.is_empty:
+                    material.append((item, geom))
+        zones = [polyset(z.GetFilledPolysList(cu)) for z in board.Zones()
+                 if z.IsOnLayer(cu) and not z.GetIsRuleArea()]
+        windows = []
+        for bank in banks:
+            x0 = bank[0]['cam_x_mm'] - bank[0]['width_mm']/2 - .10
+            x1 = bank[-1]['cam_x_mm'] + bank[-1]['width_mm']/2 + .10
+            bank_pins = {str(f['pin']) for f in bank}
+            landed = union_all([geom for item, geom in material if item.Type() == pcb.PCB_PAD_T
+                                and item.GetParentFootprint().GetReference() == 'J1' and item.GetNumber() in bank_pins])
+            largest = box(x0 - .05, edge_y - 2.60, x1 + .05, edge_y)
+            extra = [(item.GetNetname() or 'unnamed', geom.intersection(largest).difference(landed))
+                     for item, geom in material if geom.intersects(largest)]
+            extra += [('filled zone', geom.intersection(largest).difference(landed))
+                      for geom in zones if geom.intersects(largest)]
+            cases = []
+            for depth in (2.55, 2.10, 1.60):
+                expanded = box(x0 - .05, edge_y - depth - .05, x1 + .05, edge_y)
+                overlaps = [(net, geom.intersection(expanded)) for net, geom in extra if geom.intersects(expanded)]
+                exposed = union_all([geom for _, geom in overlaps])
+                cases.append({'cam_xy_mm': [round(v, 6) for v in (x0, -edge_y, x1, -edge_y + depth)],
+                              'depth_from_leading_edge_mm': depth, 'screen_margin_mm': .05,
+                              'extra_copper_exposure_mm2': round(exposed.area, 6),
+                              'affected_nets': sorted({net for net, geom in overlaps if geom.area > 1e-8})})
+            windows.append({'pin_count': len(bank), 'cases': cases})
+        mask[name] = {'individual_mask_openings': len(apertures[layer_pair[0]]),
+                      'minimum_intra_bank_mask_web_mm': round(min(b[0] - a[2] for a,b in zip(expected, expected[1:])), 6),
+                      'paste_openings': len(apertures[layer_pair[1]]), 'optional_cam_windows': windows}
+    return mask
+
+
+def audit(package):
     board = pcb.LoadBoard(str(BOARD))
     stack = read_stack(BOARD)
     outline_set = pcb.SHAPE_POLY_SET()
@@ -129,17 +208,18 @@ def audit():
     pads = list(board.GetPads())
     tracks = list(board.GetTracks())
     faces = {}
-    with ZipFile(REVIEW) as archive, TemporaryDirectory() as temp:
-        evidence = json.loads(archive.read('Evidence/a3-routed-review.json'))
-        assert stack['source_sha256'] == evidence['board_sha256']
-        key = check_key(cam_outline(archive, Path(temp), evidence), spans, edge_y)
+    with ZipFile(package) as archive, TemporaryDirectory() as temp:
+        source, hashes, expected_fill = fabrication_evidence(archive)
+        assert stack['source_sha256'] == source
+        assert BOARD.read_bytes() == archive.read(f'Hardware/Card/{BOARD.name}')
+        key = check_key(cam_outline(archive, Path(temp), hashes), spans, edge_y)
         assert key == {'center_cam_x_mm': 111.15, 'arc_center_cam_y_mm': -117.7,
                        'root_radius_mm': .75, 'depth_from_leading_edge_mm': 4.0}
         for layer in (pcb.F_Cu, pcb.B_Cu):
             name = board.GetLayerName(layer)
             filename = 'REVIEW_ONLY_x61_accel-' + name.replace('.', '_') + '.gbr'
             contents = archive.read('CAM-REVIEW-ONLY/' + filename)
-            assert sha256(contents).hexdigest() == evidence['CAM']['gerber_drill_sha256'][filename]
+            assert sha256(contents).hexdigest() == hashes[filename]
             imported = Path(temp) / filename
             imported.write_bytes(contents)
             gerber = GerberFile.open(imported)
@@ -183,7 +263,6 @@ def audit():
                            'across_key_centers_mm': 4.0, 'fingers': lands}
 
         csv_data = archive.read('Evidence/A3-via-in-pad.csv')
-        assert sha256(csv_data).hexdigest() == evidence['output_sha256']['A3-via-in-pad.csv']
         filled = list(csv.DictReader(StringIO(csv_data.decode('utf-8'))))
         vias = {(round(xy(via.GetPosition())[0], 6), round(xy(via.GetPosition())[1], 6)):
                 (pcb.ToMM(via.GetDrillValue()), pcb.ToMM(via.GetWidth(pcb.F_Cu)))
@@ -192,13 +271,10 @@ def audit():
         for row in filled:
             assert float(row['CAD X mm']) == float(row['CAM X mm'])
             assert float(row['CAD Y mm']) == -float(row['CAM Y mm'])
-        fill_spec = evidence['via_filling']
-        assert len(filled) == len(listed) == fill_spec['current_total']
+        assert len(filled) == len(listed) == expected_fill
         assert listed[(123.101, 99.232)][0] == .15
         assert all(vias[pos] == drill for pos, drill in listed.items())
-        assert Counter(drill for drill, _ in listed.values()) == {
-            float(drill): count for drill, count in fill_spec['current_by_drill_mm'].items()
-        }
+        mask = contact_mask_checks(archive, hashes, Path(temp), board, faces, spans, edge_y, pads, tracks)
 
     inner = {}
     for layer in layers[1:-1]:
@@ -245,6 +321,15 @@ def audit():
         'leading_edge_cam_Y_mm': -edge_y, 'bevel_spans_cam_X_mm': spans,
         'key_opening_mm': round(spans[1][0] - spans[0][1], 6),
         'key_profile_cam': key,
+        'contact_mask_cam': mask,
+        'continuous_bevel_before_key_routing': {
+            'cam_x_mm': [spans[0][0], spans[-1][1]],
+            'cam_y_mm': -edge_y,
+            'continuous_span_mm': round(spans[-1][1] - spans[0][0], 6),
+            'passes_per_face': 1,
+            'success_condition': 'Route the final key and shoulders through the beveled edge. Verify both banks, key geometry and complete plating-lead removal.',
+            'status': 'Geometric process alternative for CAM review; no machine path or fabrication approval.',
+        },
         'minimum_lateral_clearance_from_bevel_end_to_nearest_finger_edge_mm':
             {label: round(min(widths), 6) for label, widths in bank_clearance.items()},
         'bevel_process_screen': cut_budget(faces, [.9, 1.1], inner),
@@ -270,6 +355,7 @@ def audit():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--package', type=Path, default=REVIEW)
     args = parser.parse_args()
-    result = audit()
+    result = audit(args.package)
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')

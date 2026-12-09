@@ -19,8 +19,10 @@ def render(audit):
     edge_clearance = process['minimum_inner_copper_clearance_to_leading_edge_mm']
     allowance = process['remaining_recession_budget_after_0p20_mm_cut_mm']
 
-    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="1220"
- viewBox="0 0 1260 1220" role="img" aria-labelledby="title description">
+    sequence = audit.get('continuous_bevel_before_key_routing')
+    height = 1550 if sequence else 1220
+    parts = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="@HEIGHT@"
+ viewBox="0 0 1260 @HEIGHT@" role="img" aria-labelledby="title description">
 <title id="title">X61 A3 Mini Card contact edge and beveled profile</title>
 <desc id="description">Both contact banks and the key in native CAM coordinates. The lower panels show
 the per-face bevel run, finished setback, and dimensions required for a fabrication review.</desc>
@@ -31,11 +33,11 @@ text{font-family:Arial, sans-serif;fill:#19374d}.title{font-weight:700;font-size
 .head{font-weight:700;font-size:24px}.note{font-size:19px}.small{font-size:16px}
 .axis{stroke:#71899b;stroke-width:1.45;fill:none}.dim{stroke:#19374d;stroke-width:1.6;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
 .datum{stroke:#71899b;stroke-width:1.4;stroke-dasharray:5 4;fill:none}.copper{fill:#e3a735;stroke:#854c03;stroke-width:.7}
-</style><rect width="1260" height="1220" fill="#f0f4f7"/>
+</style><rect width="1260" height="@HEIGHT@" fill="#f0f4f7"/>
 <rect x="28" y="106" width="1204" height="548" rx="10" fill="#fff" stroke="#c5d3de"/>
 <rect x="28" y="680" width="710" height="446" rx="10" fill="#fff" stroke="#c5d3de"/>
 <rect x="758" y="680" width="474" height="446" rx="10" fill="#fff" stroke="#c5d3de"/>
-''']
+'''.replace('@HEIGHT@', str(height))]
 
     def label(x, y, value, style='note'):
         parts.append(f'<text x="{x}" y="{y}" class="{style}">{escape(value)}</text>')
@@ -44,7 +46,10 @@ text{font-family:Arial, sans-serif;fill:#19374d}.title{font-weight:700;font-size
         parts.append(f'<path d="M{x1:.3f},{y1:.3f} L{x2:.3f},{y2:.3f}" class="{style}"/>')
 
     label(38, 49, 'A3 contact edge and key', 'title')
-    label(40, 81, f'CAM quote and first-article review    ·    PCB {audit["source_PCB_sha256"][:12]}    ·    mm')
+    if sequence:
+        label(40, 81, 'Low-profile A3 · TPS259470A / TMP303C / TPS3898A · dimensions in mm')
+    else:
+        label(40, 81, f'CAM quote and first-article review    ·    PCB {audit["source_PCB_sha256"][:12]}    ·    mm')
 
     def px(v):
         return 145 + (v - spans[0][0]) * 31
@@ -118,6 +123,21 @@ text{font-family:Arial, sans-serif;fill:#19374d}.title{font-weight:700;font-size
     label(785, 1098, 'Show the cutters and their approach in CAM.', 'small')
     label(38, 1171, 'PCI Express Mini Card Electromechanical Specification, Rev. 1.2, Figures 2-5 and 2-6.', 'small')
     label(38, 1197, 'Project bevel run is a quotation target. Manufacturing process confirmation remains open.', 'small')
+    if sequence:
+        parts.append('<rect x="28" y="1223" width="1204" height="294" rx="10" fill="#fff" stroke="#c5d3de"/>')
+        label(55, 1260, 'CAM option: bevel first, then route the key', 'head')
+        first, last = map(px, sequence['cam_x_mm'])
+        notch_left, notch_right = px(spans[0][1]), px(spans[1][0])
+        line(first, 1298, last, 1298, 'dim')
+        parts.append(f'<rect x="{notch_left:.3f}" y="1285" width="{notch_right-notch_left:.3f}" height="25" '
+                     'fill="#efb65b" fill-opacity=".7" stroke="#854c03"/>')
+        label(952, 1305, f'{sequence["continuous_span_mm"]:.2f} mm span', 'small')
+        label(55, 1342, 'One straight bevel per face while key stock is present. Route the key and shoulders to final profile.', 'small')
+        label(55, 1372, 'Return tool approach, panel supports and proof of plating-lead removal. Do not leave conductive stubs.', 'small')
+        label(55, 1414, 'Mask CAM: retain 26 separate apertures per face and zero paste on J1.', 'note')
+        front_depth = audit['contact_mask_cam']['F.Cu']['optional_cam_windows'][0]['cases'][-1]['depth_from_leading_edge_mm']
+        label(55, 1446, f'Full-depth ganged windows expose traces. A {front_depth:.2f} mm front-only rebate is a review option.', 'small')
+        label(55, 1479, 'Keep the original heel openings. Use the audit coordinates and verify mask registration and contact wipe.', 'small')
     parts.append('</svg>')
     return '\n'.join(parts) + '\n'
 

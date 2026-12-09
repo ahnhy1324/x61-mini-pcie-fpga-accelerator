@@ -4,7 +4,7 @@
 
 6층 단계에서는 **내층 nominal 1 oz, 중앙 2116 절연재 0.109 mm의 PCBWay custom stackup**을 설계 요구로 채택했다. 아래 6층 수치와 견적은 그 이력이다. 현재 A3의 **8층 요청 단면은 [별도 문서](card-eight-layer-stack.md)**를 따른다. 8층의 Cu+유전체 1.0188 mm, mask 포함 모델 1.0492 mm와 접점 완성 1.00±0.10 mm는 서로 다른 값이다. 접점·베벨·도금 조건은 두 설계에 공통 적용한다. 어느 단면도 공장 승인 또는 제조 release를 뜻하지 않는다. [6층 선택 근거와 최소 Cu](card-stackup-selection.md)
 
-현행 8층에는 요청 단면도와 접점·키 홈의 가공 확대 도면이 있다. 아래 6층 표 및 비교 견적은 당시 설계의 기록이다. [현행 단면도](../review/assets/manufacturing/a3-routed-stackup-and-edge.svg) · [현행 접점 가공 도면](../review/assets/manufacturing/a3-contact-bevel.svg)
+현행 8층에는 요청 단면도와 접점·키 홈의 가공 확대 도면이 있다. 아래 6층 표 및 비교 견적은 당시 설계의 기록이다. [현행 단면도](../review/assets/manufacturing/a3-routed-stackup-and-edge.svg) · [현행 접점 가공 도면](../review/assets/manufacturing/a3-tps3898-contact-bevel.svg)
 
 ## 이전 6층 요구 단면
 
@@ -45,9 +45,9 @@ Cu 중심 z(F/In1/In2/In3/In4/B)는 **0.0175 / 0.1519 / 0.4369 / 0.5809 / 0.8659
 
 ### 현행 8층 A3 드릴 및 충전
 
-완성 외곽 30 × 50.95 mm에 USB-C 노치, 고정홀과 골드핑거 키 홈을 둔다. 관통 비아는 **Ø0.20 mm 홀 505개**와 **Ø0.15 mm 홀 140개**다. 큰 홀의 랜드는 Ø0.40 mm이며, 작은 홀의 랜드는 Ø0.35 mm 90개와 Ø0.39 mm 50개다. 이외에 USB-C 도금 슬롯 네 곳과 Ø2.60 mm 비도금 고정홀 두 곳이 있다. [현행 8층 Gerber·드릴 및 가공 명세](../review/a3-routed-cam-rfq.zip)
+완성 외곽 30 × 50.95 mm에 USB-C 노치, 고정홀과 골드핑거 키 홈을 둔다. 관통 비아는 **Ø0.20 mm 홀 506개**와 **Ø0.15 mm 홀 144개**다. 큰 홀의 랜드는 Ø0.40 mm이며, 작은 홀의 랜드는 Ø0.35 mm 86개, Ø0.38 mm 10개, Ø0.39 mm 48개다. 이외에 USB-C 도금 슬롯 네 곳과 Ø2.60 mm 비도금 고정홀 두 곳이 있다. [현행 8층 Gerber·드릴 및 가공 명세](../review/a3-tps3898-cam-assembly-rfq.zip)
 
-**Type VII 충전·평탄화·동 캡 대상은 166개**이며, 이 중 Ø0.15 mm 설계 홀이 39개다. `A3-via-in-pad.csv`에서 양면 랜드 중첩과 좌표를 확인한다. 업체에는 CAD 홀과 적용 공구, 도금 직후의 개방 내경, 동 캡·마스크 개구 및 등록 공차의 기준을 회신받는다. [현행 영문 제작 명세](manufacturing/a3-routed-cam-rfq.md) · [드릴 좌표와 공구 여유](data/a3-drill-envelope.csv) · [기준판 검사 이력](../review/routing.html#manufacturability)
+**Type VII 충전·평탄화·동 캡 대상은 168개**이며, 이 중 Ø0.15 mm 설계 홀은 40개다. `A3-via-in-pad.csv`에서 양면 랜드 중첩과 좌표를 확인한다. 업체에는 CAD 홀과 적용 공구, 도금 직후의 개방 내경, 동 캡·마스크 개구 및 등록 공차의 기준을 회신받는다. [현행 영문 제작 명세](manufacturing/a3-tps3898-factory-rfq.md) · [드릴 좌표와 공구 여유](data/a3-tps3898-rfq.json) · [기준판 검사 이력](../review/routing.html#manufacturability)
 
 ## Mini Card 접점 가공
 

@@ -215,7 +215,35 @@
         0.5,
         2.05
       ]
-    ]
+    ],
+    "key_profile_cam": {
+      "center_cam_x_mm": 111.15,
+      "arc_center_cam_y_mm": -117.7,
+      "root_radius_mm": 0.75,
+      "depth_from_leading_edge_mm": 4.0
+    },
+    "contact_mask_cam": {
+      "nominal_mask_openings_each_face": 26,
+      "nominal_web_mm": 0.2,
+      "paste_openings_each_face": 0,
+      "full_depth_ganged_opening_mm": 2.55,
+      "maximum_additional_copper_exposure_at_full_depth_mm2": 0.118553,
+      "modeled_front_only_opening_mm": 1.6,
+      "opening_screen_margin_mm": 0.05,
+      "front_only_additional_exposure_mm2": 0,
+      "details": "Checks/A3-TPS3898-contact-edge-audit.json"
+    },
+    "continuous_bevel_before_key_routing": {
+      "cam_x_mm": [
+        102.15,
+        127.85
+      ],
+      "cam_y_mm": -120.95,
+      "continuous_span_mm": 25.7,
+      "passes_per_face": 1,
+      "success_condition": "Route the final key and shoulders through the beveled edge. Verify both banks, key geometry and complete plating-lead removal.",
+      "status": "Geometric process alternative for CAM review; no machine path or fabrication approval."
+    }
   },
   "small_via_analysis": {
     "scope": "X2 confirms the centered land on all eight layers. Excellon hole/slot axes determine hole spacing. Foreign-copper distances use fixed KiCad tracks, lands and saved zone fills, with the whole nominal Excellon center delta deducted. Hole spacing compares with the nominal 0.250 mm project target. The small-via table covers pairs with at least one small via. The whole-board summary also covers 0.200 mm via pairs when both via classes receive the same diameter increment. Slots and mounting holes keep the exported size in both cases. The 0.1524 mm copper gap and 0.0762 mm ring screens use public capability values. Tool reference, process tolerances and Type VII acceptance require CAM confirmation.",
@@ -900,14 +928,14 @@
       {
         "quantity": 5,
         "pcbUsd": 946.58,
-        "productionDays": "11\u201312\uc77c",
+        "productionDays": "11–12일",
         "shippingStatus": "observed",
         "shipments": [
           {
             "carrier": "DHL",
             "country": "South Korea",
             "usd": 22.0,
-            "transitBusinessDays": "3\u20135"
+            "transitBusinessDays": "3–5"
           }
         ],
         "optionsVerified": {
@@ -917,7 +945,7 @@
             "radLineWeight": "3/3mil",
             "radVias": "0.15",
             "radGoldfingers": "Yes",
-            "hidChamferedborder": "Yes (45\u00b0)",
+            "hidChamferedborder": "Yes (45°)",
             "radPlatingType": "Immersion gold+Selective Hard gold",
             "radGoldHoldSelective": "2",
             "radAuGoldHoldSelective": "30",
@@ -943,14 +971,14 @@
       {
         "quantity": 10,
         "pcbUsd": 954.25,
-        "productionDays": "11\u201312\uc77c",
+        "productionDays": "11–12일",
         "shippingStatus": "observed",
         "shipments": [
           {
             "carrier": "DHL",
             "country": "South Korea",
             "usd": 22.0,
-            "transitBusinessDays": "3\u20135"
+            "transitBusinessDays": "3–5"
           }
         ],
         "optionsVerified": {
@@ -960,7 +988,7 @@
             "radLineWeight": "3/3mil",
             "radVias": "0.15",
             "radGoldfingers": "Yes",
-            "hidChamferedborder": "Yes (45\u00b0)",
+            "hidChamferedborder": "Yes (45°)",
             "radPlatingType": "Immersion gold+Selective Hard gold",
             "radGoldHoldSelective": "2",
             "radAuGoldHoldSelective": "30",
@@ -986,14 +1014,14 @@
       {
         "quantity": 20,
         "pcbUsd": 969.58,
-        "productionDays": "11\u201312\uc77c",
+        "productionDays": "11–12일",
         "shippingStatus": "observed",
         "shipments": [
           {
             "carrier": "DHL",
             "country": "South Korea",
             "usd": 22.0,
-            "transitBusinessDays": "3\u20135"
+            "transitBusinessDays": "3–5"
           }
         ],
         "optionsVerified": {
@@ -1003,7 +1031,7 @@
             "radLineWeight": "3/3mil",
             "radVias": "0.15",
             "radGoldfingers": "Yes",
-            "hidChamferedborder": "Yes (45\u00b0)",
+            "hidChamferedborder": "Yes (45°)",
             "radPlatingType": "Immersion gold+Selective Hard gold",
             "radGoldHoldSelective": "2",
             "radAuGoldHoldSelective": "30",
