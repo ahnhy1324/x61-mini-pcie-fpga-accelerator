@@ -1,0 +1,211 @@
+{
+  "scope": "Schematic and placement study; no matching production PCB",
+  "base": "U46 routed 8-layer review",
+  "netlist": {
+    "kicad": "9.0.7",
+    "sheets": 17,
+    "erc_violations": 0,
+    "unchanged_non_U42_pins": 1310,
+    "changed_U42_pins": {
+      "1": [
+        "THERMAL_1V8",
+        "GND"
+      ],
+      "3": [
+        "THERMAL_FAULT_H",
+        "unconnected-(U42-OVERTEMP_N-Pad3)"
+      ],
+      "4": [
+        "GND",
+        "THERMAL_1V8"
+      ],
+      "5": [
+        "THERMAL_1V8",
+        "THERMAL_FAULT_H"
+      ],
+      "6": [
+        "THERMAL_1V8",
+        "unconnected-(U42-VTEMP-Pad6)"
+      ],
+      "7": [
+        null,
+        "GND"
+      ]
+    }
+  },
+  "land": {
+    "body_mm": [
+      2.2,
+      2.5,
+      0.8
+    ],
+    "pitch_mm": 0.65,
+    "exposed_pad_paste_fraction": 0.6187
+  },
+  "placement": {
+    "original_center_mm": [
+      115.0,
+      100.0
+    ],
+    "candidates": [
+      {
+        "center_mm": [
+          115,
+          100
+        ],
+        "rotation_deg": 0,
+        "courtyard_bounds_mm": [
+          113.355,
+          98.455,
+          116.645,
+          101.545
+        ],
+        "courtyard_intersections_mm": {
+          "C151": [
+            0.36,
+            1.91
+          ],
+          "C38": [
+            1.01,
+            0.38
+          ],
+          "C37": [
+            1.01,
+            0.38
+          ],
+          "C64": [
+            0.15,
+            1.78
+          ],
+          "C45": [
+            0.48,
+            0.05
+          ],
+          "C70": [
+            1.72,
+            0.05
+          ],
+          "C59": [
+            0.28,
+            1.01
+          ]
+        }
+      },
+      {
+        "center_mm": [
+          115,
+          100
+        ],
+        "rotation_deg": 90,
+        "courtyard_bounds_mm": [
+          113.455,
+          98.355,
+          116.545,
+          101.645
+        ],
+        "courtyard_intersections_mm": {
+          "C151": [
+            0.26,
+            1.91
+          ],
+          "C38": [
+            1.01,
+            0.48
+          ],
+          "C37": [
+            1.01,
+            0.48
+          ],
+          "C64": [
+            0.05,
+            1.88
+          ],
+          "C45": [
+            0.38,
+            0.15
+          ],
+          "C70": [
+            1.62,
+            0.15
+          ],
+          "C59": [
+            0.18,
+            1.01
+          ]
+        }
+      },
+      {
+        "center_mm": [
+          115.25,
+          100.7
+        ],
+        "rotation_deg": 90,
+        "courtyard_bounds_mm": [
+          113.705,
+          99.055,
+          116.795,
+          102.345
+        ],
+        "courtyard_intersections_mm": {
+          "C151": [
+            0.51,
+            1.42
+          ],
+          "C74": [
+            0.57,
+            0.05
+          ],
+          "C70": [
+            1.87,
+            0.85
+          ]
+        }
+      },
+      {
+        "center_mm": [
+          115.2,
+          100.45
+        ],
+        "rotation_deg": 0,
+        "courtyard_bounds_mm": [
+          113.555,
+          98.905,
+          116.845,
+          101.995
+        ],
+        "courtyard_intersections_mm": {
+          "C151": [
+            0.56,
+            1.57
+          ],
+          "C70": [
+            1.91,
+            0.5
+          ],
+          "C59": [
+            0.08,
+            0.85
+          ]
+        }
+      }
+    ],
+    "example_core_via_collision": {
+      "candidate": [
+        115.25,
+        100.7,
+        90
+      ],
+      "nc_pad": 3,
+      "pad_center_mm": [
+        114.6,
+        101.85
+      ],
+      "via_center_mm": [
+        114.6,
+        102.0
+      ],
+      "via_diameter_mm": 0.4,
+      "signed_clearance_along_pad_via_axis_mm": -0.35
+    }
+  }
+}

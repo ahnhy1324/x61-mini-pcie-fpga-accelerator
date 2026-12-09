@@ -19,15 +19,14 @@
 <div class="notice" id="freshness"></div>
 <div class="metrics" id="metrics"></div>
 <section id="a3-direct-monitor" style="max-width:1150px;margin:24px auto;padding:16px 24px;border:1px solid #7e8a97;border-radius:8px">
-<h2>A3 최근 수정과 제작 검토</h2>
-<p>A3 8층 · ERC 0 · DRC 0 · 회로도–PCB 대조 0 · 미연결 0. 실물·제조사 CAM 검증 전 출도 보류.</p>
-<p><a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">현행 KiCad, Gerber/Drill, BOM/CPL, STEP과 검사 원본</a> · <a href="../docs/schematics/history/x61-accelerator-A3-TPS2553.pdf#page=14">현행 A3 전압 감시 회로도</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="../docs/data/a3-routed-review.json">PCB·CAM 검사</a></p>
-<figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-1v1-final.png"><img src="a3-direct-monitor/serdes-1v1-final.png" alt="SERDES 1.1 V 감시선의 하면 분압기, In1 접지 포어와 U43.15 접속부" style="display:block;width:100%" loading="lazy"></a><figcaption>SERDES 1.1 V 감시의 In1 트랙은 18.380 mm, 폭 0.125 mm입니다. U43.15의 관통 비아는 충전·동도금 캡을 지정했습니다.</figcaption></figure>
-<figure style="margin:12px 0"><a href="a3-direct-monitor/serdes-aux-coexist.png"><img src="a3-direct-monitor/serdes-aux-coexist.png" alt="SERDES AUX 감시선과 보호 입력 및 CORE 분기의 F.Cu, In4.Cu, In5.Cu 동박" style="display:block;width:100%" loading="lazy"></a><figcaption>이 감시선 변경 당시 새 트랙의 폭은 0.125 mm입니다. In4 IO 전원 구리 손실은 29.166 mm²입니다.</figcaption></figure>
-<figure style="margin:12px 0"><a href="a3-direct-monitor/a3-routed-cam-registration.png"><img src="a3-direct-monitor/a3-routed-cam-registration.png" alt="공통 좌표의 A3 앞면 거버와 U1 랜드 381개, 도금 및 비도금 드릴" style="display:block;width:100%;max-width:790px" loading="lazy"></a><figcaption>전면 동박·마스크·실크·외곽과 드릴을 같은 좌표에 겹쳤습니다. 청록색 원은 KiCad의 U1 랜드입니다.</figcaption></figure>
-<p><a href="a3-direct-monitor/a3-routed-top-cam.png">현행 전면 Gerber·CAD</a> · <a href="a3-direct-monitor/a3-routed-bottom-cam.png">현행 하면 Gerber·CAD</a> · <a href="a3-direct-monitor/a3-routed-assembly-bottom.png">현행 하면 3D</a> · <a href="a3-routed-cam-rfq.zip">PCBWay용 견적 CAM</a></p>
-<p>B1 Mini에서 A3를 처음 기동할 때는 JP1을 3.35 V ±1%로 맞추고 R7 총전류를 0.50 A 이하로 제한합니다. A3 C134 양단에서 카드 입력을 측정합니다. <a href="../docs/card-input-operating-envelope.md#b1에-장착한-a3의-전원-여유">결합 전원 계산</a> · <a href="../docs/a3-b1-bring-up.md">A3·B1 시험 절차</a></p>
-<h3>이전 판본의 비교 자료</h3>
+<h2>저상형 A3 제작 자료</h2>
+<p>편집 원본의 저상형 A3는 TPS259470A와 TMP303C 및 TPS3898A를 사용합니다. KiCad 9에서 ERC, DRC, 회로도–PCB 대조, 미연결은 각각 0건입니다. 시제품 측정과 제조사 CAM 검토가 남아 있습니다.</p>
+<p><a href="a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip">현행 KiCad·Gerber/Drill·BOM/CPL·STEP·검사</a> · <a href="../docs/schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14">현행 A3 전원 감시 회로도</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a> · <a href="a3-tps3898-cam-assembly-rfq.zip">PCBWay 견적 자료</a></p>
+<figure style="margin:12px 0"><a href="a3-direct-monitor/a3-tmp303c-tps3898-cam.png"><img src="a3-direct-monitor/a3-tmp303c-tps3898-cam.png" alt="기판 하면의 열 보호 회로 Gerber와 드릴 확대" style="display:block;width:100%;max-width:790px" loading="lazy"></a><figcaption>저상형 A3 하면의 열 보호 회로 Gerber와 드릴 위치를 같은 좌표에서 확인합니다.</figcaption></figure>
+<p><a href="assets/artwork/card-tps3898/REVIEW_ONLY_top-comparison.png">전면 Gerber·CAD</a> · <a href="assets/artwork/card-tps3898/REVIEW_ONLY_bottom-comparison.png">하면 Gerber·CAD</a> · <a href="a3-direct-monitor/a3-tmp303c-tps3898-3d.png">하면 3D</a></p>
+<p>B1 Mini에서 A3를 처음 기동할 때는 JP1을 3.35 V ±1%로 맞추고 R7 총전류를 0.50 A 이하로 제한합니다. A3 C134 양단에서 카드 입력을 측정합니다. <a href="../docs/a3-u2-low-profile.md#입력-복귀와-pcie">저상형 A3의 입력 전압 계산</a> · <a href="../docs/a3-b1-bring-up.md">A3·B1 시험 절차</a></p>
+<h3>TPS2553 기준판의 비교 자료</h3>
+<p><a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">8층 기준판 ZIP</a> · <a href="../docs/schematics/history/x61-accelerator-A3-TPS2553.pdf#page=14">기준판 전원 감시 회로도</a> · <a href="../docs/data/a3-routed-review.json">기준판 PCB·CAM 검사</a></p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px">
 <figure style="margin:0"><a href="a3-direct-monitor/registered-cam.png"><img src="a3-direct-monitor/registered-cam.png" alt="전면 Gerber와 드릴 위 U1 CAD 랜드 381개의 공통 좌표 대조" style="display:block;width:100%" loading="lazy"></a><figcaption>전면 구리·마스크·실크·외곽·드릴 합성</figcaption></figure>
 <figure style="margin:0"><a href="a3-direct-monitor/slot-core-width.png"><img src="a3-direct-monitor/slot-core-width.png" alt="In3 슬롯 전원과 In5 CORE 전원의 수정 전후 동박" style="display:block;width:100%" loading="lazy"></a><figcaption>In3 슬롯 전원 1.00 mm · In5 CORE 접합 1.10 mm</figcaption></figure>
@@ -65,6 +64,13 @@
 <a href="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg"><img style="display:block;width:100%" src="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg" alt="FPGA와 U42의 온도 센서 위치 및 R167.2, TP35 전원 허가 측정점" loading="lazy"></a>
 <p><a href="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg">측정 위치 확대</a> · <a href="../docs/a3-b1-bring-up.md">초기 검증 절차</a> · <a href="../docs/a3-power-monitor-review.md">저전압 문턱과 감지점</a></p></div></article>
 </div></section>
+<section class="section panel textpanel" id="a3-thermal-65" aria-labelledby="thermal-65-title">
+<h2 id="thermal-65-title">65°C 열 차단 회로와 배치 검토</h2>
+<p>LM26LV의 명목 차단은 65°C, 명목 복귀는 60°C입니다. 1.8 V에서의 문턱은 실물로 확인해야 합니다. 늦은 차단점 68°C를 가정하면 U42와 U1의 차이, 차단 뒤 상승, 계측 불확도에 합계 7°C가 남습니다.</p>
+<p>회로도 17장 ERC 0건 · U42 이외 1,310개 핀의 넷 소속 일치. 기존 센서 주변에서 CORE 디커플링 및 비아 간섭을 확인했습니다. 현행 시제품은 60/50°C 설정입니다.</p>
+<a href="a3-direct-monitor/a3-lm26lv-65-placement.svg"><img style="display:block;width:100%;max-width:1050px" src="a3-direct-monitor/a3-lm26lv-65-placement.svg" alt="실제 PCB의 하면 좌표에서 65°C 후보의 코트야드와 CORE 비아 간섭 비교" loading="lazy"></a>
+<p><a href="a3-direct-monitor/A3-LM26LV-65-sheet16.pdf">후보 Sheet 16</a> · <a href="a3-direct-monitor/A3-LM26LV-65-schematic-study.zip">편집 회로도·랜드·ERC·넷리스트</a> · <a href="../docs/thermal-environment-design.md">전원·배치·온도 수치</a> · <a href="../docs/a3-b1-bring-up.md">시험과 수치 판정</a></p>
+</section>
 <section class="section" aria-labelledby="trip-title">
 <h2 id="trip-title">TPS2553 기준판의 U42 과열 차단과 입력 기동 기록</h2>
 <div class="tripgrid" id="trip-cards"></div>
