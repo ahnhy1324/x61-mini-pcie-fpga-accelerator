@@ -42,7 +42,7 @@ KiCad 9에서 [현행 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro
 | [B1 배선 설계](docs/bench-routing.md) | 실제 공급업체 적층, 임피던스 계산, 차동·귀환·Kelvin·전압강하 |
 | [검토 화면](docs/review-guide.md) · [회로도 검토](docs/schematic-review.md) | 현재 산출물과 회로 읽는 방법 |
 | [3D·기구 검토](docs/3d-review.md) · [모델 출처](docs/library-sources.md) | 제조사/동일 패키지 모델 및 추가 IC 모델 확보 상태 |
-| [Gerber·아트워크 검토](docs/artwork-review.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
+| [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
 | [A3 BOM·실장 좌표 ZIP](review/a3-routed-assembly-quote.zip) · [B1 BOM](hardware/pcie_interface_bench/bom.csv) | 현행 부품 목록과 A3 실장 좌표 |
