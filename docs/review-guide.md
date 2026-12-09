@@ -43,7 +43,7 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 
 ## 산출물과 정본
 
-이 브랜치의 A3 기본 검토본은 TPS259470A 저상형 카드다. TMP303C 기동 회로의 설계와 산출물은 별도 시험 ZIP에 있다. [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md) · [TPS2553 A3의 제작·조립 견적](../review/manufacturing.html)
+이 브랜치의 A3 기본 검토본은 TPS259470A 저상형 카드다. TMP303C + TPS3898A 개선 회로는 별도 시험 ZIP에서 열 수 있다. [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md) · [TPS2553 A3의 제작·조립 견적](../review/manufacturing.html)
 
 | 위치 | 용도 |
 |---|---|

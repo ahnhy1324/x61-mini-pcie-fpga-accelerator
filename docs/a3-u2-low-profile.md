@@ -22,7 +22,7 @@ C167을 680 pF로 두면 TI 전형식의 출력 슬루율은 약 2.94 V/ms다. 7
 
 현행 공개 제조 견적은 기존 U2가 들어간 A3에 해당한다. 이 시험판의 출력은 첫 기동·실물 장착 및 제조사 공정 검토에 사용한다.
 
-## TMP303C 기동 시험
+## TMP303C 기동 시험 — 초기 Q1 배선판
 
 TMP303CDRLR은 전원 투입 직후 `THERMAL_FAULT_H`를 HIGH로 두고 온도 변환을 시작한다. Q1이 이를 받아 `INPUT_OK`를 LOW로 유지한다. 온도가 허용 범위에 들어와 센서가 LOW를 내고 U20의 입력 감시도 통과하면 R116이 `INPUT_OK`를 올린다. R167은 센서 출력이 열렸을 때 Q1 입력을 VIN 쪽으로 당긴다. U42는 기존 FPGA 아래의 DRL0006A 자리를 쓴다. C151 100 nF 및 FPGA 디커플링의 위치를 유지했다. Toshiba 도면에서 Q1의 핀은 1 게이트, 2 소스, 3 드레인이다. [TI TMP303 §7.5·§8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10) · [Toshiba Q1 핀과 전기 특성](https://toshiba.semicon-storage.com/info/docget.jsp?did=13823&prodName=SSM3K56MFV)
 
@@ -41,3 +41,22 @@ TMP303CDRLR은 전원 투입 직후 `THERMAL_FAULT_H`를 HIGH로 두고 온도 �
 독립 거버 재읽기에서 15개 레이어와 드릴·장공 656개를 대조했다. U1 구리·마스크 381개와 U42/Q1/R167의 랜드 6/3/2개가 PCB 좌표에 맞는다. C166은 미실장으로 표시하며 재시험용 구리·마스크 두 곳은 남기고 페이스트 개구는 제거했다. 새 관통 비아 3곳은 SMT 랜드 밖에 있다. CPL과 STEP의 실장 부품은 각각 272개이며, Q1은 Toshiba VESM 치수를 바탕으로 작성한 0.50 mm 명목 모델이다. [Toshiba 패키지 치수](https://toshiba.semicon-storage.com/ap-en/semiconductor/design-development/package/detail.VESM.html) · [시험판 하면 CAM 확대](../review/a3-direct-monitor/a3-tmp303c-cam.png) · [Sheet 15–16 벡터 PDF](../review/a3-direct-monitor/A3-TMP303C-sheets.pdf)
 
 **[TMP303C 배선 완료 검토 ZIP](../review/a3-direct-monitor/A3-TMP303C-ROUTED-ENGINEERING.zip)**에서 시험판 KiCad 원본, 17장 회로도, Gerber·Drill·IPC-D-356, BOM/CPL, 조립 STEP과 검사 보고서를 함께 엽니다. 이 페이지 상단의 저상형 ZIP은 TMP302 열 보호 구성을 사용한다. TMP303C 시험판의 출도 전에는 Q1이 완전히 열릴 때 `INPUT_OK`가 실제 상승하는지, 고온 투입과 brownout 중 전체 I/O Enable이 LOW로 유지되는지, X61에서 첫 링크가 기동하는지 확인한다.
+
+## TMP303C + TPS3898A 개선 시험판
+
+**[KiCad·17장 회로도·Gerber/Drill·IPC-D-356·BOM/CPL·STEP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)** · [전원 감시·시퀀서 15–16쪽](../review/a3-direct-monitor/A3-TMP303C-TPS3898-sheets.pdf) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-tmp303c-tps3898-cam.png)
+
+U42 TMP303C의 출력과 X61 입력 감시기 U20 사이에 U44 TPS3898ADRYR을 쓴다. U44의 SENSE는 U42.3, EN_N은 GND, OUT_N은 INPUT_OK에 연결한다. CT는 개방하고 C169 100 nF를 VCC–GND에 추가했다. TPS3898A는 SENSE가 0.5 V를 넘으면 INPUT_OK를 당기고, U20도 입력 저전압이나 자기 CT2 지연 중 같은 망을 LOW로 유지한다. R167은 U42 출력이 끊어졌을 때 SENSE를 HIGH로 당긴다. [TI TPS3898 표 2와 핀 기능](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=12) · [C169 규격](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC)
+
+| 전기 검토 | 계산 결과 |
+| --- | --- |
+| U42 정상 출력 | LOW 최대 0.400 V. U44 상승 문턱 하한 0.495 V까지 95 mV이며, 전형 히스테리시스 5 mV를 뺀 복귀 여유는 약 90 mV다. |
+| U42 열 차단과 기동 중 출력 | VIN 2.667 V에서 최소 2.267 V. U44 상승 문턱 상한 0.505 V보다 1.762 V 높다. |
+| INPUT_OK 억제 | R116 91 kΩ ±1%와 입력 누설로 약 41.4 µA 이하를 싱크한다. U44의 0.5 mA 시험에서 VOL 최대 0.30 V이며 U4 EN의 LOW 한계 0.40 V까지 0.10 V다. |
+| INPUT_OK 허가 | U44·U20·U22·U4의 누설을 같은 방향으로 1.7 µA 잡으면 VIN 2.667 V에서 약 2.511 V다. U4 EN의 HIGH 요건은 1.0 V다. U22의 실제 3.3 V 전환점과 보드 누설은 시제품에서 본다. |
+
+TMP303C의 60/50°C 및 −20/−10°C 조건과 U20의 C147 2.2 nF·C166 미실장 설정을 적용했다. U44 CT 개방의 전형 지연은 차단 약 40 µs, 해제 약 16 µs이며 센서 최초 변환 20–35 ms와 구분한다. 이 수치는 최악 기동 시간의 보증이 아니다. U44 전원 초기화가 지연되거나 저전압으로 들어가면 U20의 입력 감시와 CT2가 선행 억제를 담당한다. 빠른 재인가에서도 TP7·TP35·U42 OUT·U4 EN을 동시 측정해 유효 EN 펄스가 없는지 확인한다. 고온 운전 중 센서 변환은 약 1초 간격이므로 U1과 센서의 온도차 및 차단 후 상승량도 측정한다. [TI TMP303 §7.5·§8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=5) · [TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6) · [TPS386000 특성](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=7) · [TPS62825A EN 규격](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=6)
+
+8층 PCB에서 U44와 C169의 배선을 마쳤다. GND 비아 한 곳을 (105.550, 102.660) → (105.570, 102.690) mm로 옮겨 센서 출력에 썼고 인접 저항의 접지는 기존 접지 경로로 이었다. 새 구멍은 없다. 추가 배선은 수평·수직·45°이며, PCIe·REFCLK·USB의 기준면 검토 구간 24곳은 직전 Q1 시험판과 일치했다. 전체 기준면 동박은 In1에서 1.54 mm², In6에서 0.51 mm² 줄었다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. [배선·넷리스트·제조 검사 수치](data/a3-tmp303c-tps3898.json)
+
+독립 거버 재읽기에서 15개 레이어와 홀·슬롯 656개를 대조했다. U1·U44·C169의 동박과 마스크는 381/6/2개이며, C166의 페이스트 개구는 0개다. CPL과 STEP의 실장 참조번호는 273개로 일치한다. U44의 제조사 높이 상한은 0.60 mm이고, 같은 패키지의 KiCad STEP 외형은 0.63 mm다. X61에서의 실제 하면 여유, 온도 차단·brownout 및 PCIe 첫 링크는 시제품에서 확인한다. [TI DRY0006A 기구도](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=32)
