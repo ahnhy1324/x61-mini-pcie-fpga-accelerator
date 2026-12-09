@@ -1,12 +1,13 @@
 # A3 X61 WWAN 장착 검토
 
-현행 A3의 하면 IC U2·U31·U40은 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+현행 A3의 하면 IC U2·U40은 발주 품번 도면의 최대 높이 1.45 mm가 PCI Express Mini Card의 1.35 mm 한도를 0.10 mm 넘는다. 장착 승인에는 패키지·배치 수정과 X61 하부 실측이 필요하다. Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 ## 실장 높이와 수정 방향
 
 | 부품 | 현행 발주 품번 | 현행 STEP | 도면 최대 | 수정 경로 |
 | --- | --- | ---: | ---: | --- |
-| U2·U31 | TPS2553DBVR | 1.550 mm | 1.450 mm | DRV 0.80 mm 후보의 핀·전압강하를 검토했다. U2는 X61 입력 복귀 여유 때문에 상면 이설 또는 입력 경로 재설계가 필요하다. U31은 USB 분기의 DRV 국부 배치를 검토한다. [TI 핀 배정과 전기 특성](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=4) |
+| U2 | TPS2553DBVR | 1.550 mm | 1.450 mm | 상면 이설 또는 입력 경로 재설계가 필요하다. [TI 전기 특성](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) |
+| U31 | TPS2553DRVT | 0.820 mm | 0.800 mm | WSON으로 변경했다. 제조사 도면 기준 하면 한도까지 0.550 mm 여유다. [TI 부품과 포장](https://www.ti.com/product/TPS2553/part-details/TPS2553DRVT) |
 | U8 | TPS3808G18DRVR | 0.820 mm | 0.800 mm | WSON을 현행 PCB와 BOM에 반영했다. 데이터시트 기준 하면 한도까지 0.550 mm 여유다. [TI 핀 표와 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3808.pdf) |
 | U14 | 93LC56BT-E/MNY | 0.750 mm, 상면 | 0.800 mm | 128×16 Microwire TDFN-8. 상면 개별 높이 한도 2.40 mm까지 1.60 mm 여유. [Microchip MN 도면](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=32) |
 | U40 | TPS22918DBVR | 1.550 mm | 1.450 mm | 현행 부품의 상면 이설을 우선 검토한다. STDFN 저상 후보를 검토했으며 아래에 USB 전원 투입·차단 순서의 차이를 기록했다. [TI 부품 정보](https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR) |
@@ -21,18 +22,17 @@ U14를 상면 (116.50, 89.20) mm에 180°로 옮겼다. Sheet 12는 CS 1번, CLK
 
 EEPROM 신호는 0.10 mm로 연결했다. 네 신호 중 CLK만 In3로 넘어가며 나머지는 각 기존 접속점까지 전면 경로를 사용한다. USB 3.3 V 본선은 패키지 남쪽 F.Cu에서 0.30 mm 폭으로 통과한다. D3를 좌측 0.12 mm, 아래쪽 0.32 mm 옮겨 LED와 DO가 교차하지 않게 했다. PG·DONE·D3·U14 실크와 핀 1 표시를 Gerber 확대에서 확인했다. (114.85, 88.475) mm의 Ø0.15 mm 비아 하나가 U14.5와 USB 브리지 U11.49 랜드에 걸친다. 양면 충전·평탄화·캡 대상으로 제조 자료에 포함했다. [Gerber 확대](../review/a3-direct-monitor/a3-u14-cam.png) · [FT232H EEPROM 사양](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=49)
 
-## 입력 스위치의 저상 패키지 검토
+## U31 USB 주 전원 스위치
 
-`TPS2553DRVR`의 핀은 `1 OUT`, `2 ILIM`, `3 FAULT_N`, `4 EN`, `5 GND`, `6 IN`, `7 EP/GND`다. TPS2553의 Active High와 자동 복귀를 유지하는 품번이다. TI 최대 온저항은 DBV 135 mΩ, DRV 140 mΩ(105°C) / 150 mΩ(125°C)다. 아래 값은 **현행 동박과 전원 조건에서 스위치 온저항만 바꾼 계산**이다. 새 랜드와 인출의 동박 저항은 아직 포함하지 않았다. [TI Table 6-4·6-5 및 DRV 도면](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) · [현행 입력 계산 조건](data/a3-routed-input.json) · [현행 USB 계산 조건](data/a3-usb-envelope-review.json)
+U31을 하면 (105.800, 91.050) mm에 놓았다. Sheet 10의 실제 핀은 1 OUT, 2 ILIM, 3 FAULT_N, 4 EN, 5 GND, 6 IN, 7 EP/GND다. TI의 Active High, 자동 복귀와 역전압 차단 기능을 유지하는 소형 릴 품번이다. U31을 제외한 XML 넷리스트의 단자 연결이 직전 판본과 모두 같다. GND 핀과 EP를 하면 0.20 mm 동박으로 연결했다. 입력과 출력의 국부 배선은 0.30 mm이며, 주분기 기존 0.50 mm 인출에 연결한다. C131의 입력 배선과 C94의 접지 복귀를 조정했다. 기존 8층에서 변경한 선분은 수평·수직·45°이고 변경한 접합부는 모두 45° 이하다. [회로도 10쪽](schematics/x61-accelerator-A3-current.pdf#page=10) · [하면 Gerber 확대](../review/a3-direct-monitor/a3-u31-cam.png) · [배선·넷리스트 대조](data/a3-u31-wson-review.json)
 
-| 검토 조건 | DBV 135 mΩ | DRV 140 mΩ | DRV 150 mΩ |
-| --- | ---: | ---: | ---: |
-| U2, X61 3접점 부하 시 입력 복귀 여유 | +5.480 mV | +3.131 mV | −1.578 mV |
-| U2, B1 5접점 부하 시 입력 복귀 여유 | +9.228 mV | +6.886 mV | +2.189 mV |
-| U31, USB 입력 4.75 V에서 U32 입력 전압 | 4.574 V | 4.571 V | 4.564 V |
-| U31, USB 입력 4.40 V에서 U32 입력 전압 | 4.213 V | 4.209 V | 4.201 V |
+Gerber에서 U31의 구리와 마스크 랜드 7곳을 각각 대조했다. 6번·7번의 Ø0.20 mm 및 2번의 Ø0.15 mm 관통 비아가 랜드에 걸치므로 충전·평탄화·동 캡을 지정했다. U31 EP의 두 스텐실 개구는 구리 랜드 면적의 약 62%다. 조립 STEP에서 WSON 높이는 0.82 mm다. [제조 검토](manufacturing/a3-routed-cam-rfq.md) · [TI 부품 도면](https://www.ti.com/lit/ds/symlink/tps2553.pdf)
 
-U31 계산은 3.3 V에서 0.70 A, 벅 효율 75% 조건이다. 4.40 V 입력에서는 현행 DBV부터 U32의 4.399 V PWM 정확도 조건 아래에 있다. U2는 105°C 상한에서도 현행 복귀 여유가 2.349 mV 줄어든다. 두 위치에서 기존 SOT-23의 인출만 지우고 DRV를 놓은 시험은 외부 넷의 동박과 겹쳐 국부 재배치가 필요하다.
+새 동박의 커넥터 VBUS→U31 입력은 37.72 mΩ, U31 출력→U32 입력은 34.75 mΩ다. 스위치 최대 150 mΩ, 75% 벅 효율, 0.70 A 출력 모델에서 J3 4.75 V이면 U32에 4.555 V가 들어와 PWM 정확도 조건 4.399 V 대비 156 mV 여유가 있다. J3 4.40 V이면 U32 입력은 4.192 V로 같은 조건보다 낮다. C131 접지·입력 루프의 과도 파형, USB 케이블 강하와 기동 전류는 분리된 카드에서 측정한다. [전류 및 전압 계산](usb-c-hardware-design.md#전원-허용-조건과-전류) · [동박 수치](data/a3-u31-wson-review.json)
+
+## 남은 하면 부품
+
+U2 DBV 온저항 상한 135 mΩ 조건에서 계산한 X61 3접점 입력 복귀 여유는 +5.480 mV다. 같은 PCB에서 WSON 온저항 140 mΩ를 적용하면 +3.131 mV, 150 mΩ를 적용하면 −1.578 mV다. 기존 도면과 저항을 유지할 수 있는 상면 이설을 우선 검토한다. [TI Table 6-4·6-5](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=6) · [입력 조건 및 계산](data/a3-routed-input.json)
 
 U40의 `SLG59M1658VTR`은 1.0 × 1.6 mm STDFN이고 높이는 공칭 0.55 mm, 최대 0.60 mm다. 외부 램프 커패시터와 내부 방전을 제공한다. 브리지 4.8 µF에서 방전 저항 100–300 Ω를 적용한 90→10%의 무부하 RC 계산은 1.05–3.16 ms다. 제조사는 VDD·드레인 안정 후 ON을 올리는 순서를 제시한다. 현행 U40은 ON과 IN이 모두 VBUS에 묶여 있어 해당 순서를 만족하려면 제어 회로를 추가해야 한다. 출력 커패시터를 바꾸면 USB 돌입을 다시 검증해야 한다. [Renesas 패키지 도면](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=12) · [Renesas 전원 순서](https://www.renesas.com/en/document/dst/slg59m1658v-datasheet#page=10) · [현행 USB 브리지 전원](usb-c-hardware-design.md#전원-허용-조건과-전류)
 
@@ -44,4 +44,4 @@ U40의 `SLG59M1658VTR`은 1.0 × 1.6 mm STDFN이고 높이는 공칭 0.55 mm, �
 
 ## 재현 자료
 
-현행 리뷰 ZIP의 STEP SHA와 PCB SHA를 먼저 대조했다. OpenCascade에서 269개 실장 모델을 직접 불러와 참조번호를 CPL에 대조하고, STEP의 라미네이트와 모델 착좌면을 따로 사용했다. J1과 J2는 구리 접점 구조다. J3처럼 양면에 걸치는 부품의 돌출량은 양면을 확인했다. 부품 몸체를 비교하므로 커넥터 삽입 각도, 휨, 절연 시트와 실장 공차는 X61에서 측정한다. [위치와 높이 그림](../review/a3-direct-monitor/a3-x61-fit.svg) · [부품별 모델 좌표와 출처](data/a3-x61-fit.json) · [STEP 검사 스크립트](../scripts/check_a3_x61_fit.py)
+OpenCascade에서 269개 실장 모델을 직접 불러와 참조번호를 CPL에 대조하고, STEP의 라미네이트와 모델 착좌면을 따로 사용했다. J1과 J2는 구리 접점 구조다. J3처럼 양면에 걸치는 부품의 돌출량은 양면을 확인했다. 부품 몸체를 비교하므로 커넥터 삽입 각도, 휨, 절연 시트와 실장 공차는 X61에서 측정한다. [위치와 높이 그림](../review/a3-direct-monitor/a3-x61-fit.svg) · [부품별 모델 좌표와 출처](data/a3-x61-fit.json) · [STEP 검사 스크립트](../scripts/check_a3_x61_fit.py)

@@ -20,18 +20,18 @@
     {
       "board": "card",
       "source": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
+      "sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
       "footprints_total": 308,
-      "pad_objects_total": 1346,
+      "pad_objects_total": 1349,
       "fitted_component_count": 269,
       "smd_components": 269,
       "smd_sides": 2,
-      "smt_joints": 1167,
-      "paste_apertures": 1205,
+      "smt_joints": 1168,
+      "paste_apertures": 1207,
       "th_components": 1,
       "manual_joints": 4,
-      "feeder_groups_provisional": 91,
-      "leadless_components_assumed": 16,
+      "feeder_groups_provisional": 92,
+      "leadless_components_assumed": 17,
       "leadless_refs_assumed": [
         "D4",
         "U1",
@@ -47,6 +47,7 @@
         "U15",
         "U16",
         "U20",
+        "U31",
         "U32",
         "U43"
       ],
@@ -1092,7 +1093,13 @@
           "identity": "TPS2553DBVR",
           "fp": "SOT-23-6",
           "refs": [
-            "U2",
+            "U2"
+          ]
+        },
+        {
+          "identity": "TPS2553DRVT",
+          "fp": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+          "refs": [
             "U31"
           ]
         },
@@ -4602,14 +4609,58 @@
         },
         {
           "ref": "U31",
-          "mpn": "TPS2553DBVR",
+          "mpn": "TPS2553DRVT",
           "identity_source": "PCB_value_fallback",
           "mpn_verified_field": "",
-          "value": "TPS2553DBVR",
-          "fp": "SOT-23-6",
-          "shape_joints": 6,
-          "paste_apertures": 6,
-          "side": "B"
+          "value": "TPS2553DRVT",
+          "fp": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+          "shape_joints": 7,
+          "paste_apertures": 8,
+          "side": "B",
+          "windowed_paste_land_mapping": [
+            {
+              "side": "B",
+              "pin_numbers": [
+                "1"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "2"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "3"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "4"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "5"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "6"
+              ]
+            },
+            {
+              "side": "B",
+              "pin_numbers": [
+                "7"
+              ]
+            }
+          ]
         },
         {
           "ref": "U32",
@@ -4866,46 +4917,46 @@
           "quantity": 5,
           "setup": 51.12,
           "stencil": 16.42,
-          "feeder": 139.23,
+          "feeder": 140.76,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 9.336,
+          "smt": 9.344,
           "manual": 0.328,
-          "xray": 39.2,
+          "xray": 41.65,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 276.08,
-          "partial_cost_krw": 372805
+          "partial_cost_usd": 280.07,
+          "partial_cost_krw": 378193
         },
         {
           "quantity": 10,
           "setup": 51.12,
           "stencil": 16.42,
-          "feeder": 139.23,
+          "feeder": 140.76,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 18.672,
+          "smt": 18.688,
           "manual": 0.656,
-          "xray": 78.4,
+          "xray": 83.3,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 324.95,
-          "partial_cost_krw": 438797
+          "partial_cost_usd": 331.39,
+          "partial_cost_krw": 447493
         },
         {
           "quantity": 20,
           "setup": 51.12,
           "stencil": 16.42,
-          "feeder": 139.23,
+          "feeder": 140.76,
           "fixtures_assumed": 16.42,
           "placement_confirmation": 0.45,
           "hand_soldering_labor": 3.58,
-          "smt": 37.344,
+          "smt": 37.376,
           "manual": 1.312,
-          "xray": 105.6,
+          "xray": 112.2,
           "minimum_smt_surcharge_assumed": 0,
-          "partial_cost_usd": 371.48,
-          "partial_cost_krw": 501629
+          "partial_cost_usd": 379.64,
+          "partial_cost_krw": 512648
         }
       ]
     },
@@ -5760,7 +5811,7 @@
       ]
     ]
   },
-  "recalculated_at_utc": "2026-12-08T23:23:43.290763+00:00",
+  "recalculated_at_utc": "2026-12-09T00:04:07.540832+00:00",
   "counter_version": 1,
   "counting_basis": {
     "SMT": "Physical copper lands served by actual saved F/B.Paste geometry. Overlapping same-number copper primitives merge; separate connector anchors do not. Multiple EP paste windows count as one joint.",

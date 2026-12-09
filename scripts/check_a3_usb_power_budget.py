@@ -22,21 +22,31 @@ def calculate(board, netlist, copper):
     components = {x.get('ref'): x for x in xml.findall('components/comp')}
     nets = {x.get('name'): {(p.get('ref'), p.get('pin')) for p in x.findall('node')}
             for x in xml.findall('nets/net')}
-    assert components['U31'].findtext('value') == 'TPS2553DBVR'
+    switch = components['U31'].findtext('value')
+    if switch == 'TPS2553DBVR':
+        pin_in, pin_out, pin_en, pin_ilim, pin_fault, pin_gnd = '1', '6', '3', '5', '4', '2'
+        switch_ron = .135
+    else:
+        assert switch in {'TPS2553DRVR', 'TPS2553DRVT'}, switch
+        pin_in, pin_out, pin_en, pin_ilim, pin_fault, pin_gnd = '6', '1', '4', '2', '3', '5'
+        switch_ron = .150
+        assert ('U31', '7') in nets['GND']
     assert components['U32'].findtext('value') == 'TPS62162DSGR'
     assert components['U33'].findtext('value') == 'TPS2117DRLR'
     for name, connections in {
         'USB_CC_HIGH_N': [('U12', '7'), ('U30', '1')],
         'USB_PWREN_N': [('U41', '4'), ('U30', '6')],
-        'USB_MAIN_EN': [('U30', '4'), ('U31', '3')],
-        'USB_ILIM': [('R131', '1'), ('U31', '5')],
-        'USB_SWITCHED_5V': [('U31', '6'), ('U32', '2'), ('U32', '3'),
+        'USB_VBUS_5V': [('U31', pin_in)],
+        'USB_MAIN_EN': [('U30', '4'), ('U31', pin_en)],
+        'USB_MAIN_FAULT_N': [('U31', pin_fault)],
+        'USB_ILIM': [('R131', '1'), ('U31', pin_ilim)],
+        'USB_SWITCHED_5V': [('U31', pin_out), ('U32', '2'), ('U32', '3'),
                             ('C132', '1'), ('C137', '1'), ('C139', '1')],
         'USB_MAIN_3V3': [('L4', '2'), ('U32', '6'), ('U33', '6'),
                         ('C133', '1'), ('C138', '1')],
     }.items():
         assert set(connections) <= nets[name], name
-    assert ('R131', '2') in nets['GND']
+    assert {('R131', '2'), ('U31', pin_gnd)} <= nets['GND']
     resistance, tolerance = components['R131'].findtext('value').split()[:2]
     r_kohm = float(resistance.removesuffix('k'))
     fraction = float(tolerance.removesuffix('%')) / 100
@@ -53,7 +63,7 @@ def calculate(board, netlist, copper):
     return_reserve = .040
     output_r = min(copper['mesh'], key=lambda x: x['mesh_area_mm2'])['effective_U32_VOS_to_U33_6_mOhm'] / 1000
     matrix = copper['VBUS_connector_to_main_and_aux_mOhm']
-    upstream_r = (matrix[0][0] + copper['switched_5V_mOhm']) / 1000 + .135
+    upstream_r = (matrix[0][0] + copper['switched_5V_mOhm']) / 1000 + switch_ron
     # Place the separate bridge/CC allocation on the larger shared forward drop.
     upstream_misc_drop = bridge_reserve * max(matrix[0][1:]) / 1000
     main_cap = nominal_uf(components, ('C132', 'C137', 'C139'))
@@ -75,6 +85,7 @@ def calculate(board, netlist, copper):
                           'U33_VIN2_screen_V': output_min - output_current * output_r - return_reserve})
     return {
         'board_sha256': digest, 'output_allocation_A': output_current,
+        'U31_orderable_mpn': switch, 'U31_max_Ron_ohm': switch_ron,
         'bridge_and_CC_allocation_A': bridge_reserve, 'return_and_ripple_allowance_each_side_V': return_reserve,
         'U31_IOS_A': [limit_min, limit_nom, limit_max], 'U31_fault_limit_plus_bridge_allocation_A': limit_max + bridge_reserve,
         'U32_output_voltage_PWM_screen_V': [output_min, output_max], 'U32_PWM_accuracy_required_input_V': output_max + 1.0,

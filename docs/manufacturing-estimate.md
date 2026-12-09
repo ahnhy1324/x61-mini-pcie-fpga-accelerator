@@ -12,7 +12,7 @@ A3는 **PCBWay Advanced PCB**, B1은 **JLCPCB**를 기준으로 비교했다. PC
 
 A3 계산기 표시는 생산 11–12일과 DHL 운송 3–5영업일이다. 마감은 접점 Au 30 µin/Ni 120 µin과 실장부 ENIG 2 µin이며, 45° 베벨, 내·외층 1 oz, 맞춤 적층, 임피던스 관리, Via in pad, 임피던스 및 단면 검사 보고서를 선택했다. 최종 도면을 검토한 업체 가격, 부품·실장·세금은 별도다. 제조 데이터는 로컬에서 준비했다. [수량별 검토 화면](../review/manufacturing.html) · [옵션과 체크 내역](manufacturing/quote-observations.json)
 
-**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 167개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
+**[현행 A3 CAM·견적 ZIP](../review/a3-routed-cam-rfq.zip)**은 현재 원본의 Gerber 15개, Excellon 2개, IPC-D-356, 적층도 및 Type VII 검토 대상 165개 좌표를 담는다. 업체에서 도금 후 0.90–1.10 mm 접점 두께, 베벨 단면, 완성 동박, 0.15 mm 홀 충전·동 캡과 임피던스 실측을 회신하도록 [영문 가공 명세](manufacturing/a3-routed-cam-rfq.md)에 기록했다.
 
 **[현행 B1 CAM·조립 견적 ZIP](../review/b1-cam-assembly-rfq.zip)**에 4층 Gerber, PTH/NPTH Drill, IPC-D-356, BOM 29개와 SMT·관통홀 배치 좌표를 담았다. 표의 B1 금액은 기존 가격 이력이다. [영문 제작·실장 명세](manufacturing/b1-review-package.md)
 
@@ -132,7 +132,7 @@ JLCPCB의 2026-08-20 공개 요금표에서 Standard 양면 조립의 setup $51.
 
 소계에는 setup, stencil, feeder, rigid fixture 2개, placement 확인, SMT, 수작업 및 해당 X-ray를 넣었다. 최소 SMT $0.48/장을 적용했고 feeder 종류는 PCB의 MPN 필드가 있으면 해당 품번, 없으면 값과 footprint로 묶었다. 양면별 feeder 재설정이나 실제 조달 reel 분류는 아직 확정하지 않았다. **부품, 기판, pre-reflow·취급·포장·보관 비용의 추가 적용, 배송, 세금은 제외**했다. 패널·공정·부품 승인 후 달라진다. 계산 입력과 소계는 [assembly-cost-model.json](manufacturing/assembly-cost-model.json)에 보관한다. **PCBWay 기판값과 JLC 실장비를 합쳐 동일 업체의 완성품 견적으로 만들지 않는다.**
 
-조립비 재계산의 카드 SHA-256은 `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04`, 벤치는 `c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`다. [재현 스크립트](../scripts/calculate_assembly_cost.py)는 기존 6개 비용 시나리오를 먼저 재현한 뒤 실제 CAD를 다시 센다. `--verify-model-only`로 요금 계산만 확인할 수 있고, KiCad Python에서 `--output docs/manufacturing/assembly-cost-model.json`을 주면 수량·원본 SHA를 갱신한다. 벤치의 커패시터 품번·높이 필드 변경은 실장 수와 납땜 접점 수를 바꾸지 않았고 계산 금액도 같다. 위 9월 이력은 당시 PCB의 수치다. 현행 A3에서 SMT 269부품, 1,167접점, 페이스트 개구 1,205개, 수작업 PTH 4접점, 임시 feeder 91종을 확인했다. 같은 공개 요금 모형의 공정 일부 소계는 5/10/20장 기준 **$276.08 / $324.95 / $371.48**다. [현행 계산](manufacturing/assembly-cost-model.json) · [조립 견적 BOM·CPL 및 조달 검토](manufacturing/a3-routed-procurement.md)
+조립비 재계산의 카드 SHA-256은 `8ec413adcd1a2238f2f830ecb2f4c0da6b9566ba4e9c3749aed8a7811e181d04`, 벤치는 `c052e161d1450efefd093163056535b0d9e39da75821e7f3c348db3ba2a30252`다. [재현 스크립트](../scripts/calculate_assembly_cost.py)는 기존 6개 비용 시나리오를 먼저 재현한 뒤 실제 CAD를 다시 센다. `--verify-model-only`로 요금 계산만 확인할 수 있고, KiCad Python에서 `--output docs/manufacturing/assembly-cost-model.json`을 주면 수량·원본 SHA를 갱신한다. 벤치의 커패시터 품번·높이 필드 변경은 실장 수와 납땜 접점 수를 바꾸지 않았고 계산 금액도 같다. 위 9월 이력은 당시 PCB의 수치다. 현행 A3에서 SMT 269부품, 1,168접점, 페이스트 개구 1,207개, 수작업 PTH 4접점, 임시 feeder 92종을 확인했다. 같은 공개 요금 모형의 공정 일부 소계는 5/10/20장 기준 **$280.07 / $331.39 / $379.64**다. [현행 계산](manufacturing/assembly-cost-model.json) · [조립 견적 BOM·CPL 및 조달 검토](manufacturing/a3-routed-procurement.md)
 
 부품 가격은 실제 주문 수량 단계에 맞춘다. FPGA의DigiKey90개 가격을5개 단가로 쓰지 않으며, 아래 전체 부품비 범위에서는 Mouser의MOQ1 색인 가격을 조건부 계획값으로 사용했다. 품절·이전 색인과 대표 수동소자 예산을 분리해 계산하며, 조달 가능한 확정 견적이나 상한으로 표시하지 않는다. [현재 부품 가격·범위 근거](manufacturing/component-price-check.md)
 

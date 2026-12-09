@@ -1,7 +1,7 @@
 {
-  "board_sha256": "9b6d65b16449febb3fa8c3024e604f4326e50eeaddae701b7b056b21926883f2",
-  "assembly_step_sha256": "86a104543a2501a36974c69bcd0d85c2f2505203d12764a531a830ddcc020457",
-  "mounting_drill_sha256": "27b2fec54f2f1b3468da93fd8527431001e59dae2c8a9fc28e5615c181598f43",
+  "board_sha256": "d149a038c30cc43418bb6503f0888d056afbbd480ac39cf8071bf335f0f01cc8",
+  "assembly_step_sha256": "d3a0f6c62192866a9dcb8179e8ca2e6accda3bc2db401dd69a48efa114f65304",
+  "mounting_drill_sha256": "1eaeea04f9b2eca135e89602dbde8a4e248cb4fda5c006d87460623265480bd1",
   "component_models": 269,
   "laminate_step_bounds_mm": [
     100.0,
@@ -66,12 +66,10 @@
   "X61_host_cavity_measured": false,
   "height_over_limit_by_STEP": [
     "U2",
-    "U31",
     "U40"
   ],
   "height_over_limit_by_datasheet": [
     "U2",
-    "U31",
     "U40"
   ],
   "j3_below_laminate_mm": 0.3512,
@@ -4925,21 +4923,21 @@
     {
       "ref": "U31",
       "side": "bottom",
-      "mpn_or_value": "TPS2553DBVR",
-      "step_model": "SOT-23-6",
+      "mpn_or_value": "TPS2553DRVT",
+      "step_model": "WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
       "step_bounds_mm": [
-        103.4,
-        -92.75,
-        -1.635,
-        106.2,
-        -89.85,
+        104.8,
+        -92.04,
+        -0.905,
+        106.8,
+        -90.06,
         -0.085
       ],
-      "body_height_from_seating_mm": 1.55,
+      "body_height_from_seating_mm": 0.82,
       "limit_mm": 1.35,
-      "datasheet_max_height_mm": 1.45,
+      "datasheet_max_height_mm": 0.8,
       "datasheet": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
-      "edge_backset_mm": 28.2
+      "edge_backset_mm": 28.91
     },
     {
       "ref": "U32",

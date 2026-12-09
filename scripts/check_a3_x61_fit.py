@@ -37,6 +37,7 @@ MINI_CARD = 'https://e2e.ti.com/cfs-file/__key/communityserver-discussions-compo
 HMM = 'https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83'
 HEIGHTS = {
     'TPS2553DBVR': (1.45, 'https://www.ti.com/lit/ds/symlink/tps2553.pdf'),
+    'TPS2553DRVT': (0.80, 'https://www.ti.com/lit/ds/symlink/tps2553.pdf'),
     'TPS3808G18DBVR': (1.45, 'https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=36'),
     'TPS3808G18DRVR': (0.80, 'https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=33'),
     'TPS22918DBVR': (1.45, 'https://www.ti.com/product/TPS22918/part-details/TPS22918DBVR'),

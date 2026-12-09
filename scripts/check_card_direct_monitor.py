@@ -85,7 +85,10 @@ def check_review_nets(nets):
     assert {('U12', '7'), ('U30', '1')} <= nets['USB_CC_HIGH_N']
     assert ('U12', '8') in nets['USB_CC_OUT2'] and all(ref != 'U30' for ref, _ in nets['USB_CC_OUT2'])
     assert ('U30', '6') in nets['USB_PWREN_N']
-    assert {('U30', '4'), ('U31', '3')} <= nets['USB_MAIN_EN']
+    assert ('U30', '4') in nets['USB_MAIN_EN']
+    main_gate = nets['USB_MAIN_EN'] & {('U31', '3'), ('U31', '4')}
+    assert len(main_gate) == 1
+    assert ({('U31', '4'), ('U31', '3')} - main_gate) <= nets['USB_MAIN_FAULT_N']
     assert ('R15', '1') in nets['SELECTED_3V3']
     assert nets['INPUT_FAULT_N'] == {('U2', '4'), ('R15', '2'), ('TP6', '1')}
     return {'jtag_mux_paths': reports, 'jtag_enable': 'JTAG_ISOLATE_N',

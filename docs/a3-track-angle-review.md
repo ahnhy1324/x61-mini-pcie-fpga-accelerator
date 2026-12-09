@@ -1,6 +1,10 @@
 # A3 배선 각도 검토
 
-## 현행 A3 U14 상면 배선
+## 현행 A3 U31 WSON 배선
+
+U31 전원 인출은 0.30 mm로 연결했다. EN·FAULT와 JTAG 클럭 및 DONE LED는 접속 위치를 바꾸고 직각으로 접던 곳 세 군데를 정리했다. 새 비정형 선분과 45°를 초과하는 트랙 턴은 0개다. 기존 비정형 선분은 465 → 462개다. [하면 Gerber 확대](../review/a3-direct-monitor/a3-u31-cam.png) · [배선 검사](data/a3-u31-wson-review.json)
+
+## 이전 A3 U14 상면 배선
 
 EEPROM 네 신호와 3.3 V 공급, DONE LED 인출을 기존 8층에서 수평·수직·45°로 연결했다. 새 비정형 선분은 0개, 앞선 판본부터 남아 있던 비정형 선분은 468 → 465개다. 두 트랙의 급각 접합은 0곳이다. [전면 Gerber 확대](../review/a3-direct-monitor/a3-u14-cam.png) · [넷리스트·CAM 검사](data/a3-u14-top-review.json)
 

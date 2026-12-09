@@ -1,6 +1,6 @@
 # 카드 USB-C / Mini PCIe 전원 선택 회로
 
-`scripts/card_source_design.py`는 카드에 실장할 전원 회로의 부품·핀·넷 정의다. FPGA 애플리케이션을 실행하지 않아도 USB 브리지가 열거되고 전원 허가를 처리한다. USB-C 케이블은 X61에서 **분리한 카드의 외부 시험**에 사용한다.
+현행 카드 전원 회로의 부품·핀·넷은 [KiCad 전원 선택 회로도](../hardware/x61_accel_a3/source_selection.kicad_sch)와 [회로도 PDF 10쪽](schematics/x61-accelerator-A3-current.pdf#page=10)에 있다. FPGA 애플리케이션을 실행하지 않아도 USB 브리지가 열거되고 전원 허가를 처리한다. USB-C 케이블은 X61에서 **분리한 카드의 외부 시험**에 사용한다.
 
 | 조건 | USB 브리지 | USB 경유 FPGA 전원 |
 |---|---|---|
@@ -12,7 +12,7 @@
 
 U30 `SN74LVC1G98DCKR`의 In0=High, In1=`USB_CC_HIGH_N`, In2=`USB_PWREN_N`으로 NOR를 구성한다. Schmitt 입력으로 느린 pull-up 에지를 받는다. USB 전용 보조 3.3 V에서 급전하고, 출력 4.7 kΩ pull-down으로 전원 차단 시 main enable을 Low로 유지한다. [TI 핀표·진리표](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf).
 
-허가 후 U31 `TPS2553DBVR`가 USB 주 분기에 전원을 공급한다. R131 30.1 kΩ ±1%에서 전류 제한은 0.786–0.945 A, 공칭 0.860 A다. 브리지는 스위치 앞에서 전원을 받아 FPGA 주전원이 켜지기 전에 열거할 수 있다. 스위치 뒤에는 C132·C137·C139 각 22 µF가 있다. [TI 전류 제한 계산식](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [USB 전압과 돌입 조건](usb-c-hardware-design.md#전원-허용-조건과-전류)
+허가 후 U31 `TPS2553DRVT`가 USB 주 분기에 전원을 공급한다. R131 30.1 kΩ ±1%에서 전류 제한은 0.786–0.945 A, 공칭 0.860 A다. 브리지는 스위치 앞에서 전원을 받아 FPGA 주전원이 켜지기 전에 열거할 수 있다. 스위치 뒤에는 C132·C137·C139 각 22 µF가 있다. [TI 전류 제한 계산식](https://www.ti.com/lit/ds/symlink/tps2553.pdf) · [USB 전압과 돌입 조건](usb-c-hardware-design.md#전원-허용-조건과-전류)
 
 U32 `TPS62162DSGR`는 3.3 V 고정 출력이다. EN은 자기 VIN에 연결하고 FB와 노출 패드는 GND에 연결한다. VOS는 L4 출력 쪽의 전압을 감지한다. L4 2.2 µH와 출력의 C133·C138 각 22 µF, C135 2.2 µF를 사용한다. 10 kΩ 출력 bleeder는 무부하 잔류 전하를 줄인다. L4 `DFE201610P-2R2M=P2`는 높이 1 mm, DCR 최대 168 mΩ이다. [TI 회로·LC 표](https://www.ti.com/lit/ds/symlink/tps62160.pdf) · [Murata 도면·정격](https://www.murata.com/~/media/webrenewal/products/inductor/chip/tokoproducts/wirewoundmetalalloychiptype/m_dfe201610p.ashx)
 

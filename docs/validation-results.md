@@ -2,7 +2,7 @@
 
 ## 현행 A3와 B1
 
-KiCad 9.0.7에서 A3 17장과 B1 5장의 ERC, DRC, 회로도–PCB 대조 및 미연결을 다시 검사했습니다. 두 프로젝트 모두 각 항목 0건입니다. A3 현행 Sheet 2와 조립 BOM은 U8을 `TPS3808G18DRVR`로 지정하며, 조립 STEP에서 하면 WSON 몸체 높이는 0.82 mm입니다. Sheet 12와 조립 BOM의 U14는 93LC56BT-E/MNY입니다. U14의 동박 및 마스크 랜드 아홉 곳, U1 랜드 381곳, 드릴과 장공 651곳을 각각 대조했습니다. B1은 실제 JC1 164개 핀의 넷을 검토 ZIP과 대조했습니다. X61 장착 공간, PCB 제조 공정, 벤치 채널과 전력은 실물 검증이 남아 있습니다. [현행 A3 원본·검사](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 B1 원본·검사](../review/b1-cam-assembly-rfq.zip) · [검증 재실행](review-guide.md#재생성)
+KiCad 9.0.7에서 A3 17장과 B1 5장의 ERC, DRC, 회로도–PCB 대조 및 미연결을 다시 검사했습니다. 두 프로젝트 모두 각 항목 0건입니다. A3 현행 Sheet 2와 조립 BOM은 U8을 `TPS3808G18DRVR`로 지정하며, 조립 STEP에서 하면 WSON 몸체 높이는 0.82 mm입니다. Sheet 10과 조립 BOM의 U31은 TPS2553DRVT입니다. U31의 하면 동박 및 마스크 랜드 7곳을 대조했습니다. Sheet 12와 조립 BOM의 U14는 93LC56BT-E/MNY입니다. U14의 동박 및 마스크 랜드 아홉 곳, U1 랜드 381곳, 드릴과 장공 651곳을 각각 대조했습니다. B1은 실제 JC1 164개 핀의 넷을 검토 ZIP과 대조했습니다. X61 장착 공간, PCB 제조 공정, 벤치 채널과 전력은 실물 검증이 남아 있습니다. [현행 A3 원본·검사](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [현행 B1 원본·검사](../review/b1-cam-assembly-rfq.zip) · [검증 재실행](review-guide.md#재생성)
 
 ## 2026-09-05 A2·B0.1 통합 시각·CAM·3D 검토 이력
 
