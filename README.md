@@ -4,6 +4,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **편집 원본은 TPS259470A와 TMP303C + TPS3898A를 쓰는 저상형 8층 A3입니다.** [KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro) · [전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [거버·드릴·BOM/CPL·조립 STEP·ERC/DRC ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
+U46을 추가한 센서 전원 감시안은 동일 8층에서 배선을 마쳤습니다. 실제 X61 시험과 제조사 공정 확인 전의 검토본입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+
 **[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 저상형 A3 견적 자료는 최신 PCB의 168개 Type VII 좌표와 273개 실장 Ref를 사용합니다. EMI·노이즈 화면의 PCB 기하는 최신 보드에서 다시 측정했고, TPS2553 기준판의 열·기동 계산은 이력으로 표시합니다. [현행 저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile) · [견적 화면](review/manufacturing.html#current-a3-rfq) · [저상형 A3 제작·조립 ZIP](review/a3-tps3898-cam-assembly-rfq.zip)
 
 **[B1 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 29개, SMT 좌표 25개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. 일반 PCIe 소켓의 접지 수정 전후도 담았습니다. [접지 기준면 확대](review/assets/artwork/bench-launch-comparison.png) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
