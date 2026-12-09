@@ -6,6 +6,8 @@ ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. A3와 같은 접점 
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+TX T7·T10의 동시 부하 전달행렬을 실제 PCB에서 두 메시로 추출했다. 6개 실장 구성과 소스 5/35/45 mΩ, 각각 64개 비드 조합을 검증했다. 45 mΩ 기본판의 T10 감시 여유는 동기 램프 +7.62 mV, 분기별 최악 시점 상계 −7.86 mV다. T7의 1.045 V 하한 여유는 보수 상계에서 +11.32 mV다. 이 비교판의 회로·PCB와 제조 자료는 기존 시험 ZIP에서 열 수 있다. [두 볼 계산·그래프](a3-current-pdn.md#t7t10-분산-부하와-감시-판정) · [환경 검토](../review/environment.html#a3-tx-shared)
+
 In5.Cu의 CORE 1.1 V 인입을 구리 포어로 바꾼 뒤 17장 ERC와 PCB DRC·회로도 대조·미연결을 재실행했다. 각각 0건이다. Gerber 15개와 PTH·NPTH 두 파일을 다시 읽었으며 변경 형상은 In5.Cu에 있다. 홀·슬롯 656개와 기준면 검사 창 60개, IPC-D-356 레코드 1,950개, FPGA 381볼, BOM/CPL 및 조립 STEP을 대조했다. [변경 전후 확대](../review/a3-direct-monitor/a3-core-in5-comparison.png) · [좌표와 검사 결과](data/a3-core-in5-review.json)
 
 In1 및 In6에서 Type VII 비아 65곳의 랜드 104개를 보강했다. 독립 거버에서 변경 직경을 확인했고 나머지 13개 거버 층과 홀·슬롯 656개는 형상이 일치한다. 60개 검사 구간의 동박 면적 비율은 일치하고 새 중심선 공백은 없다. In1·In6의 양의 GND 영역은 각각 하나다. `HOST_TX_N`의 보조 GND 비아와 기준면의 겹침은 각 층에서 0.090612 → 0.110498 mm²로 늘었다. 전후 PCIe 길이·쌍 내 편차, FPGA 381개 볼 넷과 부품 실장 정보를 대조했다. [보강 위치](../review/assets/manufacturing/a3-tps3898-reference-ring-map.svg) · [검증 수치](data/a3-tps3898-type-vii-layer-rings.json)

@@ -24,43 +24,82 @@ R9_VALUES = (8660, 8690, 8720, 8760, 8800, 8870)
 FEEDBACK_CHOICES_OHM = tuple((r9, 64.9) for r9 in R9_VALUES) + ((8660, 24.9),)
 
 
-def voltage_envelope(coefficients):
-    """Maximize voltage over 0 <= branch current <= limit and sum <= 300 mA."""
+def voltage_envelope(coefficients, load_caps=LOAD_CAP_A):
+    """Maximize each voltage with aggregate current limits of 300 mA and 60 mA TX."""
     maxima = np.zeros(coefficients.shape[1])
     for out, row in enumerate(coefficients.T):
         available = TOTAL_CAP_A
+        tx_available = LOAD_CAP_A[-1]
         for branch in np.argsort(-row):
             if available <= 0 or row[branch] <= 0:
                 break
-            current = min(available, LOAD_CAP_A[branch])
+            current = min(available, load_caps[branch])
+            if branch >= 3:
+                current = min(current, tx_available)
+                tx_available -= current
             maxima[out] += row[branch] * current
             available -= current
     return maxima
 
 
-def bounds(core, meshes, caps, inductance, resistance, source, reservoir, damper, **simulation_options):
-    dc = np.empty((4, 4))
-    step_min = np.full((4, 4), np.inf)
-    step_max = np.full((4, 4), -np.inf)
-    for branch, full_step in enumerate(np.diag(LOAD_CAP_A)):
+def synchronous_envelope(dc, step, load_caps):
+    """Voltage bounds with one ramp shared by all changing loads."""
+    def maximum(coefficients):
+        order = np.argsort(-coefficients, axis=1)
+        chosen = np.take_along_axis(coefficients, order, axis=1)
+        available = np.full((chosen.shape[0], chosen.shape[2]), TOTAL_CAP_A)
+        tx_available = np.full_like(available, LOAD_CAP_A[-1])
+        result = np.zeros_like(available)
+        for i in range(chosen.shape[1]):
+            port = order[:, i, :]
+            current = np.minimum(available, load_caps[port])
+            current = np.where(chosen[:, i, :] > 0, current, 0)
+            is_tx = port >= 3
+            current = np.where(is_tx, np.minimum(current, tx_available), current)
+            tx_available -= np.where(is_tx, current, 0)
+            result += chosen[:, i, :] * current
+            available -= current
+        return result
+
+    initial = dc - step
+    rise = (maximum(initial) + maximum(step)).max(axis=0)
+    dip = (maximum(-initial) + maximum(-step)).max(axis=0)
+    return rise, dip
+
+
+def bounds(core, meshes, caps, inductance, resistance, source, reservoir, damper,
+           *, dual_tx=False, synchronous=False, **simulation_options):
+    load_caps = np.r_[LOAD_CAP_A, LOAD_CAP_A[-1]] if dual_tx else LOAD_CAP_A
+    load_count = len(load_caps)
+    dc = np.empty((load_count, load_count))
+    step_min = np.full_like(dc, np.inf)
+    step_max = np.full_like(dc, -np.inf)
+    steps = {} if synchronous else None
+    for branch, full_step in enumerate(np.diag(load_caps)):
         for edge in (.5, 10):
             _, _, _, v = simulate(core, meshes, caps, np.broadcast_to(resistance, (3,)), inductance,
-                                   source, reservoir, full_step, np.zeros(4), edge,
+                                   source, reservoir, full_step, np.zeros(load_count), edge,
                                    damping=damper, duration_us=310, **simulation_options)
-            release = v[:, :4] / LOAD_CAP_A[branch]
+            release = v[:, :load_count] / load_caps[branch]
             dc[branch] = release[0]
             step = dc[branch] - release
+            if synchronous:
+                steps.setdefault(edge, []).append(step)
             step_min[branch] = np.minimum(step_min[branch], step.min(axis=0))
             step_max[branch] = np.maximum(step_max[branch], step.max(axis=0))
     # For each branch the contribution is dc*initial + step*(final-initial).
     # Maxima over arbitrary timing occur at a low or high step coefficient.
     # Using the same coefficient for both endpoints prevents counting a
     # transient on a branch whose current never changes.
-    upper, drop = np.zeros(4), np.zeros(4)
-    for limit in product((False, True), repeat=4):
+    upper, drop = np.zeros(load_count), np.zeros(load_count)
+    for limit in product((False, True), repeat=load_count):
         step = np.where(np.array(limit)[:, None], step_max, step_min)
-        upper = np.maximum(upper, voltage_envelope(dc - step) + voltage_envelope(step))
-        drop = np.maximum(drop, voltage_envelope(step - dc) + voltage_envelope(-step))
+        upper = np.maximum(upper, voltage_envelope(dc - step, load_caps) + voltage_envelope(step, load_caps))
+        drop = np.maximum(drop, voltage_envelope(step - dc, load_caps) + voltage_envelope(-step, load_caps))
+    if synchronous:
+        phase_results = [synchronous_envelope(dc, np.stack(samples, axis=1), load_caps)
+                         for samples in steps.values()]
+        return upper, drop, *np.max(phase_results, axis=0)
     return upper, drop
 
 

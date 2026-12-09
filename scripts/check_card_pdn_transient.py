@@ -93,19 +93,20 @@ def branch_transient(copper, capacitances, resistance, inductance, step, rise_us
 
 
 def capacitive_ports(copper, esr):
-    """Reduce a local copper mesh with shunt capacitor ports and one load port."""
+    """Reduce local copper with shunt capacitor ports followed by load ports."""
     n = len(esr)
     conductance = np.linalg.inv(copper[:n, :n] + np.diag(esr))
     source_row = conductance.sum(axis=0)
-    port_coupling = copper[:n, -1]
+    port_coupling = copper[:n, n:]
 
     def evaluate(bead_current, cap_voltage, load):
-        uncoupled = cap_voltage + port_coupling * load
-        v_bead = (bead_current - load + source_row @ uncoupled) / source_row.sum()
+        load = np.atleast_1d(load)
+        uncoupled = cap_voltage + port_coupling @ load
+        v_bead = (bead_current - load.sum() + source_row @ uncoupled) / source_row.sum()
         currents = conductance @ (v_bead - uncoupled)
-        assert abs(bead_current - currents.sum() - load) < 1e-8
-        v_load = v_bead - copper[-1, :n] @ currents - copper[-1, -1] * load
-        return v_bead, currents, v_load
+        assert abs(bead_current - currents.sum() - load.sum()) < 1e-8
+        v_load = v_bead - copper[n:, :n] @ currents - copper[n:, n:] @ load
+        return v_bead, currents, v_load.squeeze()
 
     return evaluate
 

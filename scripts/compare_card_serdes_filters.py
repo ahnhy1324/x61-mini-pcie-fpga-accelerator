@@ -71,8 +71,12 @@ def plot_release(output, waves, high_budget):
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
              source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140,
              bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None, local_caps=None):
-    """Solve shared local reservoir and three filtered branches over one step."""
-    sizes = [len(mesh) - 1 for mesh in rail_copper]
+    """Solve the shared regulator reservoir and three post-bead branches."""
+    tx_load_count = len(initial_A) - 3
+    assert tx_load_count in (1, 2) and len(initial_A) == len(final_A)
+    if tx_load_count == 2 and damping is not None:
+        raise ValueError('The two-port TX model expects the native PCB capacitor ports')
+    sizes = [len(mesh) - count for mesh, count in zip(rail_copper, (1, 1, tx_load_count))]
     local = local_caps if local_caps is not None else [[(.070, .035)] * (n - 1) for n in sizes]
     assert [len(row) + 1 for row in local] == sizes
     caps = [np.r_[bulk, [c for c, _ in row]] for bulk, row in zip(bulk_uF, local)]
@@ -114,7 +118,8 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
             source_ohm + capacitor_esr_ohm)
         upstream = v_reg - core_copper @ np.r_[bead_currents, loads[0]]
         bias = state[-6:-3] if has_series_damper else np.zeros(3)
-        args = zip(ports, bead_currents, blocks, loads[1:], bias)
+        tx_load = loads[3] if tx_load_count == 1 else loads[3:]
+        args = zip(ports, bead_currents, blocks, (loads[1], loads[2], tx_load), bias)
         if has_series_damper:
             local = [port(ib, state[branch], iout, damper_i) for port, ib, branch, iout, damper_i in args]
         else:
@@ -128,11 +133,13 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
             tap_voltage = np.array([branch[3] for branch in local])
             derivatives = np.r_[derivatives, (tap_voltage - resistance * bias - state[-3:]) / inductance,
                                 bias / (capacitance * 1e-6)]
-        return derivatives, np.r_[upstream[-1], [branch[2] for branch in local], v_reg]
+        load_voltages = np.concatenate([np.atleast_1d(branch[2]) for branch in local])
+        return derivatives, np.r_[upstream[-1], load_voltages, v_reg]
 
     n_states = int(ends[-1] + 1 + (6 if has_series_damper else 0))
-    with_state = [evaluate(s, np.zeros(4)) for s in np.eye(n_states)]
-    with_load = [evaluate(np.zeros(n_states), u) for u in np.eye(4)]
+    load_count = len(initial_A)
+    with_state = [evaluate(s, np.zeros(load_count)) for s in np.eye(n_states)]
+    with_load = [evaluate(np.zeros(n_states), u) for u in np.eye(load_count)]
     a, c = (np.column_stack(values) for values in zip(*with_state))
     b, d = (np.column_stack(values) for values in zip(*with_load))
     assert np.all(np.linalg.eigvals(a).real < 0)

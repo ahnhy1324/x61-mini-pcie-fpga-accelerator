@@ -284,7 +284,7 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 
 8개 비교기 회로가 제공하는 것은 저전압 감시다. 과전압에는 독립 감시 문턱이 없으며, FPGA 권장 상한 1.155 V(1.1 V 계열), 1.890 V(IO 1.8 V), 2.625 V(2.5 V 계열)에 대해 리플을 포함한 최대 전압을 확인한다. 외부 지연 상한 소계는 67.116 + 17.443 + 1.750 = **86.309 ms**다. 여기에 전원 상승과 FPGA 구성·SERDES 기동의 실제 시점 관계를 더해야 한다. 데스크톱 CEM의 전원 유효→PERST# 100 ms와 Mini Card 표 3-2의 1 ms 및 REFCLK 안정→PERST# 100 µs는 각각 해당 신호 관계에 적용한다. X61과 벤치에서 `PERST_N`, REFCLK, `PROGRAM_N`, INIT_N, DONE, 링크 Detect를 동일 시간축에서 관측해야 한다. [전압 공차](card-power-design.md) · [타이밍 계산](power-startup-timing.md) · [Mini Card 원문 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44)
 
-현행 U3와 감시 회로에서 계산한 SERDES/TX 부하 과도 전압에는 기준 밖 조건이 있다. 감쇠 부품 후보를 본체에서 짧게 연결할 동박 경로를 확인하지 못했다. 벤치에서 영향과 연결 임피던스를 측정할 [시험 PCB](../hardware/a3_damper_fixture/README.md)를 추가했다.
+현행 U3와 U43의 1.1 V 과도 모형을 TX T7·T10 분산 부하로 다시 계산했다. 45 mΩ에서 기본판의 T10 감시 여유는 동기 +7.62 mV, 분기별 최악 시점 상계 −7.86 mV다. C80·C170·C171이 배선된 시험판에서 FB4·FB5를 60 Ω으로 두면 같은 상계의 T10이 +0.45 mV, CORE는 +0.006 mV다. 시제품에서 C80·C161, 실제 부하, TP37과 PCIe를 동시 계측해 기본판과 비교한다. 별도 폴리머 감쇠는 외부 시험 PCB로 비교할 수 있다. [분산 부하 계산과 실제 배치](a3-current-pdn.md#t7t10-분산-부하와-감시-판정) · [외부 감쇠 시험 PCB](../hardware/a3_damper_fixture/README.md)
 
 ## 제작 승인 전 남은 확인
 

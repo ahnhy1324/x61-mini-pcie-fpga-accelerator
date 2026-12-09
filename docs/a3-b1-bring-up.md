@@ -30,7 +30,7 @@ Mini는 U3.1과 U3.6, CEM은 U4.1과 U4.6에서 호스트 RST_B와 PWR_EN을 확
 | 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. 과열 진단은 U42.5의 VS(C151.1), U42.3과 이어진 R167.2의 `THERMAL_FAULT_H`, 국부 온도를 함께 본다. |
 | 레귤레이터 출력과 감시 상태 | TP9 IO, TP8 CORE, TP10 RAW AUX. TP36 IO_OK, TP37 CORE_GROUP_OK, TP38 AUX_GROUP_OK, TP5 ALL_RAILS_OK. |
 | FPGA 인접 부하 레일 | CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
-| 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. PERST#는 B1 TP2 또는 X61 인터포저에서, FPGA 쪽 1.8 V PERST는 R4.2에서 관측한다. |
+| 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. 호스트 PERST#는 B1 TP2 또는 X61에 꽂은 A3의 U7.2(F.Cu)에서 읽는다. FPGA 쪽 1.8 V PERST는 R4.2에서 읽는다. |
 
 C134는 A3 하면 0603이다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
 
@@ -68,7 +68,7 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 ### 1.1 V 부하 스텝 판정
 
-상류 C12.1/C12.2와 후단 C81.1/C81.2, C79.1/C79.2, C80.1/C80.2를 차동 측정한다. TX는 C161의 T7 쪽도 확인한다. 각 스텝에서 실제 전류 파형, U43의 TP37, TP5 및 TP1을 함께 잡는다. 개별 분기 스텝에서 시작해 총 부하를 기록한다. 인가와 해제는 0.5 µs와 10 µs 조건을 별도로 기록한다. [현행 A3의 전압·노이즈 계산](a3-current-pdn.md)
+상류 C12.1/C12.2와 후단 C81.1/C81.2, C79.1/C79.2, C80.1/C80.2를 차동 측정한다. TX는 C80(T10)과 C161(T7)을 같은 획득에서 관측한다. 각 스텝에서 실제 전류 파형, U43의 TP37, TP5 및 TP1을 함께 기록한다. 개별 분기 스텝 이후 같은 에지의 가감과 시차를 둔 가감을 비교한다. 총 전류와 TX 분기 전류의 최대값을 기록하고, T7·T10 배분을 직접 계측하지 못하면 부하 상태와 양쪽 전압을 기록한다. 인가와 해제는 0.5 µs와 10 µs 조건을 별도로 기록한다. [현행 A3의 전압·노이즈 계산](a3-current-pdn.md)
 
 기본 120 Ω을 실장한 초도품에서 동일 부하와 온도의 파형을 먼저 저장한다. RX·TX에 60 Ω을 비교할 때는 FB4·FB5만 교체하고 FB3는 120 Ω으로 둔다. PCB와 B1의 입력 전압, 스텝 전류, 1.1 V 레일 극값 및 TP37·TP5·TP1을 같은 조건에서 다시 측정한다. 큰 신호 과도 측정과 별도로, 같은 프로브와 설정으로 C12·C79·C80의 2.2 MHz 및 고조파와 PCIe 링크 속도·폭·오류 카운터를 기록한다. 낮은 입력, 정상 및 열 안정 상태와 과열 복귀에서도 비교한다. [시험용 비드 사양과 배치](a3-current-pdn.md#초도-비교-조립)
 
@@ -94,7 +94,7 @@ B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1
 
 | CSV 신호 | 계측 위치 및 시점 |
 | --- | --- |
-| `connector_power_valid_ms` | A3가 실장된 X61에서는 C134.1(F.Cu, SLOT_3V3) 또는 계측용 통과 픽스처에서 읽는다. B1은 Mini TP9 또는 CEM TP13·15·17을 사용한다. DUT의 공급이 정격에 들어가 유지된 시점을 기록한다. |
+| `connector_power_valid_ms` | A3가 실장된 X61에서는 C134.1(B.Cu, SLOT_3V3) 또는 계측용 통과 픽스처에서 읽는다. B1은 Mini TP9 또는 CEM TP13·15·17을 사용한다. DUT의 공급이 정격에 들어가 유지된 시점을 기록한다. |
 | `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | C151.1에서 U42 공급이 1.4 V에 도달한 시점, TP35 및 TP36 상승. 센서가 보호 입력에 직결된 저상형 A3에서는 TP7도 사용할 수 있다. |
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |

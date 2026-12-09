@@ -1,0 +1,3425 @@
+{
+  "configuration": "A3 low-profile base and routed C80/C170/C171 comparison",
+  "rails_and_tx_ball_order": [
+    "CORE_1V1",
+    "SERDES_1V1",
+    "RX_1V1",
+    "T10",
+    "T7"
+  ],
+  "shared_limit_mA": 300.0,
+  "individual_limit_mA": {
+    "CORE_1V1": 300.0,
+    "SERDES_1V1": 100.0,
+    "RX_1V1": 30.0
+  },
+  "TX_T7_plus_T10_limit_mA": 60.0,
+  "transient_edge_us": [
+    0.5,
+    10
+  ],
+  "source_reservoir_effective_uF": 19.19,
+  "bead_L_DCR_corner_combinations_per_source": 64,
+  "fine_to_coarse_mesh_maximum_difference_mOhm": {
+    "base": 0.04473895449504717,
+    "trial": 0.04473895701958597
+  },
+  "T7_monitor": "T7 has no separate U43 input. T10 threshold comparison is for location sensitivity.",
+  "method": {
+    "independent_phases": "Independent load phases with constrained initial and final currents. Intermediate aggregate current may exceed the endpoint limits.",
+    "synchronous": "One ramp on a common timebase preserves the 300 mA total and 60 mA TX constraints throughout the transition.",
+    "model_limits": "Passive bounds. Monitor trip dynamics, the active regulator control loop and package parasitics are not modeled."
+  },
+  "results": {
+    "base_120R": {
+      "board": "base",
+      "C171_effective_uF": 0,
+      "bead_codes": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.322308,
+            "operating_lower_margin_mV": 47.203888,
+            "monitor_margin_mV": 19.506381,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 0.814525,
+            "operating_lower_margin_mV": 36.698378,
+            "monitor_margin_mV": 17.056237,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 2.834265,
+            "operating_lower_margin_mV": 781.24211,
+            "monitor_margin_mV": 15.680991,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": -1.059565,
+            "operating_lower_margin_mV": 30.972644,
+            "monitor_margin_mV": 11.330503,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": -1.059565,
+            "operating_lower_margin_mV": 30.516864,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 10.874723,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.491915,
+            "operating_lower_margin_mV": 31.825352,
+            "monitor_margin_mV": 4.127844,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 1.520252,
+            "operating_lower_margin_mV": 23.663509,
+            "monitor_margin_mV": 4.021368,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 1.797582,
+            "operating_lower_margin_mV": 766.110701,
+            "monitor_margin_mV": 0.549583,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 0.708253,
+            "operating_lower_margin_mV": 16.235605,
+            "monitor_margin_mV": -3.406536,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 0.708253,
+            "operating_lower_margin_mV": 15.779825,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -3.862316,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.634463,
+            "operating_lower_margin_mV": 27.025979,
+            "monitor_margin_mV": -0.671529,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.370746,
+            "operating_lower_margin_mV": 19.63333,
+            "monitor_margin_mV": -0.008811,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 2.075993,
+            "operating_lower_margin_mV": 761.545325,
+            "monitor_margin_mV": -4.015793,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 1.211775,
+            "operating_lower_margin_mV": 11.779791,
+            "monitor_margin_mV": -7.86235,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 1.211775,
+            "operating_lower_margin_mV": 11.324011,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -8.31813,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.793485,
+            "operating_lower_margin_mV": 49.110049,
+            "monitor_margin_mV": 21.412541,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.766257,
+            "operating_lower_margin_mV": 39.340642,
+            "monitor_margin_mV": 19.698501,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.301231,
+            "operating_lower_margin_mV": 787.034228,
+            "monitor_margin_mV": 21.47311,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 5.170124,
+            "operating_lower_margin_mV": 40.226251,
+            "monitor_margin_mV": 20.58411,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 5.170124,
+            "operating_lower_margin_mV": 39.770471,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 20.12833,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.281487,
+            "operating_lower_margin_mV": 37.504481,
+            "monitor_margin_mV": 9.806974,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.362766,
+            "operating_lower_margin_mV": 30.642462,
+            "monitor_margin_mV": 11.000322,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.995382,
+            "operating_lower_margin_mV": 776.091983,
+            "monitor_margin_mV": 10.530865,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 6.763387,
+            "operating_lower_margin_mV": 30.440879,
+            "monitor_margin_mV": 10.798738,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 6.763387,
+            "operating_lower_margin_mV": 29.985098,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 10.342958,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.428233,
+            "operating_lower_margin_mV": 33.96113,
+            "monitor_margin_mV": 6.263623,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 6.277536,
+            "operating_lower_margin_mV": 27.702696,
+            "monitor_margin_mV": 8.060555,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.888991,
+            "operating_lower_margin_mV": 772.666623,
+            "monitor_margin_mV": 7.105504,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.322618,
+            "operating_lower_margin_mV": 27.26286,
+            "monitor_margin_mV": 7.620719,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.322618,
+            "operating_lower_margin_mV": 26.80708,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 7.164939,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        }
+      }
+    },
+    "base_RX_TX_60R": {
+      "board": "base",
+      "C171_effective_uF": 0,
+      "bead_codes": [
+        "S121",
+        "Y600",
+        "Y600"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.597495,
+            "operating_lower_margin_mV": 47.402163,
+            "monitor_margin_mV": 19.704655,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                80,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 1.07381,
+            "operating_lower_margin_mV": 36.976295,
+            "monitor_margin_mV": 17.334155,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 6.702315,
+            "operating_lower_margin_mV": 784.933385,
+            "monitor_margin_mV": 19.372267,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                39,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 5.82912,
+            "operating_lower_margin_mV": 36.721058,
+            "monitor_margin_mV": 17.078917,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 5.82912,
+            "operating_lower_margin_mV": 36.265278,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 16.623137,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.767676,
+            "operating_lower_margin_mV": 32.109892,
+            "monitor_margin_mV": 4.412384,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.015002,
+            "operating_lower_margin_mV": 24.291579,
+            "monitor_margin_mV": 4.649438,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 6.519671,
+            "operating_lower_margin_mV": 770.132421,
+            "monitor_margin_mV": 4.571303,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 6.468173,
+            "operating_lower_margin_mV": 22.590918,
+            "monitor_margin_mV": 2.948777,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 6.468173,
+            "operating_lower_margin_mV": 22.135138,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 2.492997,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.711187,
+            "operating_lower_margin_mV": 27.201754,
+            "monitor_margin_mV": -0.495754,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.905392,
+            "operating_lower_margin_mV": 20.330603,
+            "monitor_margin_mV": 0.688463,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 6.884139,
+            "operating_lower_margin_mV": 765.661877,
+            "monitor_margin_mV": 0.100758,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.0753,
+            "operating_lower_margin_mV": 18.309895,
+            "monitor_margin_mV": -1.332246,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.0753,
+            "operating_lower_margin_mV": 17.854115,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -1.788026,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.150831,
+            "operating_lower_margin_mV": 49.245863,
+            "monitor_margin_mV": 21.548355,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.773552,
+            "operating_lower_margin_mV": 39.533051,
+            "monitor_margin_mV": 19.890911,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.089194,
+            "operating_lower_margin_mV": 789.910763,
+            "monitor_margin_mV": 24.349645,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.754499,
+            "operating_lower_margin_mV": 44.229768,
+            "monitor_margin_mV": 24.587627,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.754499,
+            "operating_lower_margin_mV": 43.773988,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 24.131847,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.552928,
+            "operating_lower_margin_mV": 38.264439,
+            "monitor_margin_mV": 10.566931,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.403501,
+            "operating_lower_margin_mV": 31.050816,
+            "monitor_margin_mV": 11.408676,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.89798,
+            "operating_lower_margin_mV": 779.21893,
+            "monitor_margin_mV": 13.657811,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 10.451201,
+            "operating_lower_margin_mV": 34.466607,
+            "monitor_margin_mV": 14.824467,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 10.451201,
+            "operating_lower_margin_mV": 34.010827,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 14.368686,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.606492,
+            "operating_lower_margin_mV": 34.886427,
+            "monitor_margin_mV": 7.188919,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 6.328672,
+            "operating_lower_margin_mV": 28.146934,
+            "monitor_margin_mV": 8.504793,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 11.244994,
+            "operating_lower_margin_mV": 775.886026,
+            "monitor_margin_mV": 10.324907,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 11.018152,
+            "operating_lower_margin_mV": 31.307258,
+            "monitor_margin_mV": 11.665117,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 11.018152,
+            "operating_lower_margin_mV": 30.851478,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 11.209337,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        }
+      }
+    },
+    "base_all_60R": {
+      "board": "base",
+      "C171_effective_uF": 0,
+      "bead_codes": [
+        "Y600",
+        "Y600",
+        "Y600"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.80471,
+            "operating_lower_margin_mV": 47.669455,
+            "monitor_margin_mV": 19.971947,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                80,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.861453,
+            "operating_lower_margin_mV": 42.143099,
+            "monitor_margin_mV": 22.500959,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 6.854634,
+            "operating_lower_margin_mV": 785.039716,
+            "monitor_margin_mV": 19.478597,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 5.867539,
+            "operating_lower_margin_mV": 36.796273,
+            "monitor_margin_mV": 17.154133,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 5.867539,
+            "operating_lower_margin_mV": 36.340493,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 16.698352,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.961613,
+            "operating_lower_margin_mV": 33.075083,
+            "monitor_margin_mV": 5.377575,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 8.044796,
+            "operating_lower_margin_mV": 29.734823,
+            "monitor_margin_mV": 10.092682,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                80,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.527728,
+            "operating_lower_margin_mV": 771.23271,
+            "monitor_margin_mV": 5.671592,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.053516,
+            "operating_lower_margin_mV": 23.188808,
+            "monitor_margin_mV": 3.546667,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.053516,
+            "operating_lower_margin_mV": 22.733028,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 3.090887,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.246115,
+            "operating_lower_margin_mV": 28.425231,
+            "monitor_margin_mV": 0.727723,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 9.375899,
+            "operating_lower_margin_mV": 25.880766,
+            "monitor_margin_mV": 6.238625,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.324753,
+            "operating_lower_margin_mV": 767.116941,
+            "monitor_margin_mV": 1.555823,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                80,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.836349,
+            "operating_lower_margin_mV": 19.110616,
+            "monitor_margin_mV": -0.531525,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.836349,
+            "operating_lower_margin_mV": 18.654836,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -0.987305,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                13,
+                13,
+                39
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.132884,
+            "operating_lower_margin_mV": 49.28257,
+            "monitor_margin_mV": 21.585062,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 7.29434,
+            "operating_lower_margin_mV": 44.508075,
+            "monitor_margin_mV": 24.865934,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.134177,
+            "operating_lower_margin_mV": 790.034046,
+            "monitor_margin_mV": 24.472928,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.843099,
+            "operating_lower_margin_mV": 44.387212,
+            "monitor_margin_mV": 24.745071,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.843099,
+            "operating_lower_margin_mV": 43.931432,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 24.289291,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.403152,
+            "operating_lower_margin_mV": 38.481203,
+            "monitor_margin_mV": 10.783695,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 9.954703,
+            "operating_lower_margin_mV": 35.703288,
+            "monitor_margin_mV": 16.061147,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.876637,
+            "operating_lower_margin_mV": 779.583601,
+            "monitor_margin_mV": 14.022483,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 10.462798,
+            "operating_lower_margin_mV": 34.816772,
+            "monitor_margin_mV": 15.174631,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 10.462798,
+            "operating_lower_margin_mV": 34.360992,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 14.718851,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.614861,
+            "operating_lower_margin_mV": 35.157529,
+            "monitor_margin_mV": 7.460021,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 10.889989,
+            "operating_lower_margin_mV": 32.736906,
+            "monitor_margin_mV": 13.094765,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 11.248757,
+            "operating_lower_margin_mV": 776.309933,
+            "monitor_margin_mV": 10.748814,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 11.031953,
+            "operating_lower_margin_mV": 31.702072,
+            "monitor_margin_mV": 12.059931,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 11.031953,
+            "operating_lower_margin_mV": 31.246292,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 11.604151,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                180,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                39,
+                39,
+                39
+              ]
+            }
+          }
+        }
+      }
+    },
+    "TX_C80_C170_120R": {
+      "board": "trial",
+      "C171_effective_uF": 0,
+      "bead_codes": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.430348,
+            "operating_lower_margin_mV": 47.291906,
+            "monitor_margin_mV": 19.594398,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 0.893024,
+            "operating_lower_margin_mV": 36.70309,
+            "monitor_margin_mV": 17.060949,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 3.4969,
+            "operating_lower_margin_mV": 781.783185,
+            "monitor_margin_mV": 16.222067,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 3.172669,
+            "operating_lower_margin_mV": 33.387021,
+            "monitor_margin_mV": 13.74488,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 3.172669,
+            "operating_lower_margin_mV": 32.93124,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 13.2891,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.547886,
+            "operating_lower_margin_mV": 32.012926,
+            "monitor_margin_mV": 4.315418,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 1.977985,
+            "operating_lower_margin_mV": 23.723488,
+            "monitor_margin_mV": 4.081348,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 2.452469,
+            "operating_lower_margin_mV": 766.851336,
+            "monitor_margin_mV": 1.290218,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 3.170984,
+            "operating_lower_margin_mV": 18.906967,
+            "monitor_margin_mV": -0.735173,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 3.170984,
+            "operating_lower_margin_mV": 18.451187,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -1.190954,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.774878,
+            "operating_lower_margin_mV": 27.35379,
+            "monitor_margin_mV": -0.343717,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.967833,
+            "operating_lower_margin_mV": 19.620391,
+            "monitor_margin_mV": -0.02175,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 2.661709,
+            "operating_lower_margin_mV": 762.460576,
+            "monitor_margin_mV": -3.100542,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 3.793283,
+            "operating_lower_margin_mV": 14.510328,
+            "monitor_margin_mV": -5.131813,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 3.793283,
+            "operating_lower_margin_mV": 14.054547,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -5.587593,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.753426,
+            "operating_lower_margin_mV": 49.104814,
+            "monitor_margin_mV": 21.407306,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.766493,
+            "operating_lower_margin_mV": 39.270968,
+            "monitor_margin_mV": 19.628827,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.326744,
+            "operating_lower_margin_mV": 786.92939,
+            "monitor_margin_mV": 21.368271,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 6.923347,
+            "operating_lower_margin_mV": 42.389164,
+            "monitor_margin_mV": 22.747023,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 6.923347,
+            "operating_lower_margin_mV": 41.933383,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 22.291243,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.503437,
+            "operating_lower_margin_mV": 37.457282,
+            "monitor_margin_mV": 9.759774,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.364065,
+            "operating_lower_margin_mV": 30.493098,
+            "monitor_margin_mV": 10.850957,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.558532,
+            "operating_lower_margin_mV": 775.914396,
+            "monitor_margin_mV": 10.353277,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.546671,
+            "operating_lower_margin_mV": 32.997184,
+            "monitor_margin_mV": 13.355044,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.546671,
+            "operating_lower_margin_mV": 32.541404,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 12.899263,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.48098,
+            "operating_lower_margin_mV": 33.901087,
+            "monitor_margin_mV": 6.203579,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 6.279167,
+            "operating_lower_margin_mV": 27.539535,
+            "monitor_margin_mV": 7.897394,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.443641,
+            "operating_lower_margin_mV": 772.470672,
+            "monitor_margin_mV": 6.909554,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.833079,
+            "operating_lower_margin_mV": 29.858784,
+            "monitor_margin_mV": 10.216644,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.833079,
+            "operating_lower_margin_mV": 29.403004,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 9.760863,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        }
+      }
+    },
+    "RX_C171_TX_C80_C170_120R": {
+      "board": "trial",
+      "C171_effective_uF": 2,
+      "bead_codes": [
+        "S121",
+        "S121",
+        "S121"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.453178,
+            "operating_lower_margin_mV": 47.355165,
+            "monitor_margin_mV": 19.657657,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 0.914145,
+            "operating_lower_margin_mV": 36.689309,
+            "monitor_margin_mV": 17.047169,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 4.403765,
+            "operating_lower_margin_mV": 782.806666,
+            "monitor_margin_mV": 17.245548,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 3.110927,
+            "operating_lower_margin_mV": 33.330265,
+            "monitor_margin_mV": 13.688125,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 3.110927,
+            "operating_lower_margin_mV": 32.874485,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 13.232344,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 11.809409,
+            "operating_lower_margin_mV": 32.281973,
+            "monitor_margin_mV": 4.584465,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.06034,
+            "operating_lower_margin_mV": 23.714033,
+            "monitor_margin_mV": 4.071893,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 3.436685,
+            "operating_lower_margin_mV": 767.749813,
+            "monitor_margin_mV": 2.188694,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 3.390124,
+            "operating_lower_margin_mV": 18.921621,
+            "monitor_margin_mV": -0.72052,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 3.390124,
+            "operating_lower_margin_mV": 18.46584,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -1.1763,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.153941,
+            "operating_lower_margin_mV": 27.631265,
+            "monitor_margin_mV": -0.066242,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 3.060031,
+            "operating_lower_margin_mV": 19.71196,
+            "monitor_margin_mV": 0.069819,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                15,
+                15
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 3.802424,
+            "operating_lower_margin_mV": 763.298561,
+            "monitor_margin_mV": -2.262557,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                15
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 4.055952,
+            "operating_lower_margin_mV": 14.547753,
+            "monitor_margin_mV": -5.094388,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 4.055952,
+            "operating_lower_margin_mV": 14.091973,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -5.550168,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                15,
+                60
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.817607,
+            "operating_lower_margin_mV": 49.098373,
+            "monitor_margin_mV": 21.400865,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.766887,
+            "operating_lower_margin_mV": 39.227913,
+            "monitor_margin_mV": 19.585772,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.403108,
+            "operating_lower_margin_mV": 788.245602,
+            "monitor_margin_mV": 22.684483,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.178033,
+            "operating_lower_margin_mV": 42.447121,
+            "monitor_margin_mV": 22.80498,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.178033,
+            "operating_lower_margin_mV": 41.991341,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 22.3492,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.527527,
+            "operating_lower_margin_mV": 37.413675,
+            "monitor_margin_mV": 9.716167,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.366239,
+            "operating_lower_margin_mV": 30.393336,
+            "monitor_margin_mV": 10.751196,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.312853,
+            "operating_lower_margin_mV": 777.376694,
+            "monitor_margin_mV": 11.815575,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.653997,
+            "operating_lower_margin_mV": 32.846234,
+            "monitor_margin_mV": 13.204093,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.653997,
+            "operating_lower_margin_mV": 32.390454,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 12.748313,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.7775,
+            "operating_lower_margin_mV": 33.847384,
+            "monitor_margin_mV": 6.149876,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 6.281896,
+            "operating_lower_margin_mV": 27.428911,
+            "monitor_margin_mV": 7.78677,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.150641,
+            "operating_lower_margin_mV": 773.952951,
+            "monitor_margin_mV": 8.391833,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.962122,
+            "operating_lower_margin_mV": 29.700127,
+            "monitor_margin_mV": 10.057986,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.962122,
+            "operating_lower_margin_mV": 29.244347,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 9.602206,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                390,
+                390
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                60,
+                60
+              ]
+            }
+          }
+        }
+      }
+    },
+    "RX_C171_TX_C80_C170_RX_TX_60R": {
+      "board": "trial",
+      "C171_effective_uF": 2,
+      "bead_codes": [
+        "S121",
+        "Y600",
+        "Y600"
+      ],
+      "independent_phase_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.745912,
+            "operating_lower_margin_mV": 47.576993,
+            "monitor_margin_mV": 19.879485,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 1.131965,
+            "operating_lower_margin_mV": 36.964985,
+            "monitor_margin_mV": 17.322844,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                80,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 7.904153,
+            "operating_lower_margin_mV": 786.034124,
+            "monitor_margin_mV": 20.473006,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 7.473526,
+            "operating_lower_margin_mV": 38.272069,
+            "monitor_margin_mV": 18.629928,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 7.473526,
+            "operating_lower_margin_mV": 37.816289,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 18.174148,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.330226,
+            "operating_lower_margin_mV": 32.497631,
+            "monitor_margin_mV": 4.800123,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.476673,
+            "operating_lower_margin_mV": 24.351233,
+            "monitor_margin_mV": 4.709092,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.252168,
+            "operating_lower_margin_mV": 771.779842,
+            "monitor_margin_mV": 6.218724,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.219038,
+            "operating_lower_margin_mV": 24.31926,
+            "monitor_margin_mV": 4.677119,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.219038,
+            "operating_lower_margin_mV": 23.86348,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 4.221339,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.413197,
+            "operating_lower_margin_mV": 27.703298,
+            "monitor_margin_mV": 0.00579,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 3.505818,
+            "operating_lower_margin_mV": 20.41427,
+            "monitor_margin_mV": 0.77213,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                13,
+                13
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 8.930449,
+            "operating_lower_margin_mV": 767.443014,
+            "monitor_margin_mV": 1.881895,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                13
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 8.847146,
+            "operating_lower_margin_mV": 20.094196,
+            "monitor_margin_mV": 0.452055,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 8.847146,
+            "operating_lower_margin_mV": 19.638415,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": -0.003725,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                15,
+                13,
+                39
+              ]
+            }
+          }
+        }
+      },
+      "synchronous_ramp_bounds_mOhm": {
+        "5": {
+          "CORE_1V1": {
+            "upper_margin_mV": 13.126958,
+            "operating_lower_margin_mV": 49.227326,
+            "monitor_margin_mV": 21.529819,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 2.775403,
+            "operating_lower_margin_mV": 39.403016,
+            "monitor_margin_mV": 19.760876,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.848814,
+            "operating_lower_margin_mV": 790.704042,
+            "monitor_margin_mV": 25.142924,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 10.078578,
+            "operating_lower_margin_mV": 45.703383,
+            "monitor_margin_mV": 26.061242,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 10.078578,
+            "operating_lower_margin_mV": 45.247603,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 25.605462,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "35": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.790412,
+            "operating_lower_margin_mV": 38.168655,
+            "monitor_margin_mV": 10.471147,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 5.412942,
+            "operating_lower_margin_mV": 30.765336,
+            "monitor_margin_mV": 11.123195,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 10.942118,
+            "operating_lower_margin_mV": 780.031495,
+            "monitor_margin_mV": 14.470376,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 11.797134,
+            "operating_lower_margin_mV": 36.083186,
+            "monitor_margin_mV": 16.441045,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 11.797134,
+            "operating_lower_margin_mV": 35.627406,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 15.985265,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        },
+        "45": {
+          "CORE_1V1": {
+            "upper_margin_mV": 12.855814,
+            "operating_lower_margin_mV": 34.770365,
+            "monitor_margin_mV": 7.072857,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "SERDES_1V1": {
+            "upper_margin_mV": 6.340409,
+            "operating_lower_margin_mV": 27.834688,
+            "monitor_margin_mV": 8.192548,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "RX_1V1": {
+            "upper_margin_mV": 11.394244,
+            "operating_lower_margin_mV": 776.687944,
+            "monitor_margin_mV": 11.126825,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T10": {
+            "upper_margin_mV": 11.783058,
+            "operating_lower_margin_mV": 32.937165,
+            "monitor_margin_mV": 13.295024,
+            "T10_threshold_comparison_mV": null,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          },
+          "T7": {
+            "upper_margin_mV": 11.783058,
+            "operating_lower_margin_mV": 32.481385,
+            "monitor_margin_mV": null,
+            "T10_threshold_comparison_mV": 12.839244,
+            "greatest_dip_corner": {
+              "bead_L_nH": [
+                390,
+                180,
+                180
+              ],
+              "bead_DCR_mOhm": [
+                60,
+                39,
+                39
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -81,6 +81,25 @@ RX 전원 트랙에 C171을 추가했다. 하면의 0201 삼성전기 **CL03X106
 
 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추가된 핀은 C171.1의 RX_1V1과 C171.2의 GND다. Gerber 15개를 독립 파서로 대조했고, 변경은 하면 동박·마스크·페이스트에 국한됐다. 기존 접지 기준면 검사 창 60개와 드릴·슬롯 656개가 일치한다. [275개 실장 BOM/CPL·KiCad·CAM·회로도·STEP ZIP](../review/a3-direct-monitor/A3-RX-TX-C171-REVIEW-ONLY.zip)
 
+## T7·T10 분산 부하와 감시 판정
+
+현행 A3와 C80·C170·C171 시험판의 실제 동박에서 두 TX 볼을 하나의 전달행렬로 추출했다. 메시 간 차이는 최대 0.04474 mΩ이며, 한 볼의 부하를 0으로 두면 기존 한 볼 모델의 전달행렬과 맞는다. 총 CORE 계통 부하 한도는 300 mA, **T7+T10의 TX 합은 60 mA**다. 소스 등가 저항은 5/35/45 mΩ, U3 상류 유효 용량은 19.19 µF, 에지는 0.5/10 µs로 두었다. 각 구성과 소스에서 비드의 L·열간 DCR 끝값 64개 조합을 계산했다. [동박 포트 행렬](data/a3-tx-shared-copper.json) · [채널·코너별 결과](data/a3-tx-shared-load.json)
+
+**동기 램프**는 두 전류 한도를 전환 중에도 지킨다. **분기별 최악 시점 상계**는 인가 전과 인가 후의 전류에 한도를 적용하고, 분기마다 각자 가장 불리한 시점을 허용한다. 이 상계에서는 전환 중 총전류가 순간적으로 한도를 넘을 수 있다. TP37이 실제로 내려가는지는 파형으로 판정한다. 아래 T10 값은 정적 감시 문턱에 대한 여유이며, T7은 U43 감시 입력에서 떨어져 있어 FPGA의 1.045 V 하한과 비교한다. [Lattice ECP5 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [LTC2962 과도 감지 특성](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=15)
+
+| 45 mΩ 소스 | 동기 T10 감시 여유 | 분기별 상계 T10 감시 여유 | 분기별 상계 T7 동작 하한 여유 | 분기별 상계 최저 감시 여유 |
+| --- | ---: | ---: | ---: | ---: |
+| 현행 기본판, 120 Ω | +7.62 mV | −7.86 mV | +11.32 mV | −7.86 mV · T10 |
+| 기본판, FB4·FB5 60 Ω | +11.67 mV | −1.33 mV | +17.85 mV | −1.33 mV · T10 |
+| 기본판, FB3–FB5 60 Ω | +12.06 mV | −0.53 mV | +18.65 mV | −0.53 mV · T10 |
+| C80·C170, 120 Ω | +10.22 mV | −5.13 mV | +14.05 mV | −5.13 mV · T10 |
+| C80·C170·C171, 120 Ω | +10.06 mV | −5.09 mV | +14.09 mV | −5.09 mV · T10 |
+| C80·C170·C171, FB4·FB5 60 Ω | +13.30 mV | +0.45 mV | +19.64 mV | +0.006 mV · CORE |
+
+![TX 두 볼 부하의 동기 램프와 분기별 최악 시점 감시 여유](../review/assets/artwork/card-tps3898/a3-tx-shared-load.png)
+
+현행 120 Ω 기본판의 **5 mΩ 소스**에서도 확인할 조건이 있다. 동기 램프에서 전체 레일 상한까지 최소 +2.77 mV가 남는다. 분기별 최악 시점 상계에서는 TX가 1.155 V를 최대 1.06 mV 넘는 것으로 묶인다. 비교 시험판은 이 상계의 TX 최저 여유를 개선하지만, 45 mΩ에서 가장 유리한 시험 구성도 CORE에 0.006 mV만 남는다. U3 실제 루프 응답, 패키지 기생 성분, 감시 펄스 폭, 실물 EMI·PCIe를 계측한 뒤 기본 실장 변경을 판단한다. FB4·FB5를 60 Ω으로 바꾸면 같은 랜드를 쓰며 스위칭 리플 전달이 늘어나는 비교 결과도 적용한다. [TDK MPZ1608Y600BTD25](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25) · [초도 부하 시험](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+
 ## 재계산
 
 저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)
@@ -88,4 +107,5 @@ ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추
 ```sh
 kicad-cli sch export netlist --format kicadxml --output /tmp/a3-pdn.xml hardware/x61_accel_a3/x61_accel.kicad_sch
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_options.py --ports docs/data/a3-current-pdn-ports.json --netlist /tmp/a3-pdn.xml --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output /tmp/a3-pdn-comparison.json --jobs 4
+OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_tx_shared_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-tx-shared-load.json --jobs 4
 ```
