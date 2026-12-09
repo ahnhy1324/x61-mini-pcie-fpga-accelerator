@@ -4,6 +4,12 @@ U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열
 
 [PCB 상면 381볼 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg) · [Sheet 4·7·8의 5구역 벡터 확대](../review/a3-direct-monitor/A3-FPGA-power-unused-detail.pdf) · [현행 저상형 A3의 볼별 검사](data/a3-low-profile-fpga-balls.json)
 
+## 같은 핀맵의 구매 후보
+
+Lattice 주문표에서 `LFE5UM-25F-8BG381I`와 `LFE5UM-25F-7BG381I`는 기준품과 같은 **LFE5UM-25** 소자 및 **BG381** 핀맵을 사용한다. 새 KiCad XML의 U1 핀 381개를 볼 검토표와 대조했다. 이 계열은 CORE·VCCA·VCCHTX에 모두 1.045–1.155 V를 사용한다. 산업용 I 등급의 권장 접합 온도는 −40–100°C이고 기준품 C는 0–85°C다. 카드의 열 보호 및 최초 시제품 판정 온도는 기존 기준을 적용한다. [Lattice 전원 및 접합 온도](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [Lattice 주문 코드](https://www.latticesemi.com/api/document/download?id=50461#page=99) · [산업용 주문표](https://www.latticesemi.com/api/document/download?id=50461#page=103)
+
+속도 등급이 같은 **−8I**는 우선 대체 견적 대상이다. 재고가 표시된 **−7I**는 PCB 변경 없이 장착 가능한 시제품 후보이며, ECP5UM의 PCIe 2.5 GT/s 전기 규격을 적용한다. Lattice의 PCIe x1 예시도 −7에서 평가했으나 다른 용량의 소자다. 대상 −7I에서 시험용 구성의 타이밍, B1/X61 첫 열거, 반복 기동과 전원·열 파형이 확인되면 해당 품번을 적용할 수 있다. `LFE5U` 계열은 SERDES가 없고 `LFE5UM5G` 계열은 CORE·VCCA 전압이 달라 현행 A3에는 적용할 수 없다. [Lattice PCIe 전기 사양](https://www.latticesemi.com/api/document/download?id=50461#page=78) · [Lattice IP Guide 표 A.3](https://www.latticesemi.com/api/document/download?id=50509#page=79) · [가격과 수급](manufacturing/current-board-budget.md#a3-조달-제약)
+
 ## PCB 납땜 랜드
 
 Lattice는 381/554/756볼 0.80 mm caBGA의 패키지 측을 솔더마스크 정의(SMD)로 기재하고, PCB도 같은 SMD 형태에 Ø0.30 mm 개구를 우선 권장한다. 같은 표의 NSMD 권장 동박 랜드는 Ø0.26 mm다. 이전 KiCad NSMD 랜드는 동박 Ø0.40 mm·마스크 Ø0.55 mm였다. 현행은 동박 Ø0.40 mm를 유지하고 PCB 마스크가 둘레를 덮도록 Ø0.30 mm로 수정했다. 인접 볼 사이의 명목 마스크 폭은 0.50 mm다. [Lattice FPGA-TN-02024-5.7 표 3.1–3.2](https://www.latticesemi.com/api/document/download?id=671#page=13) · [거버 전후 비교](../review/assets/artwork/card-tps3898/A3-BG381-apertures.png)

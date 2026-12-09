@@ -27,7 +27,7 @@
 <p class="sectionlead">현행 구매 BOM과 배치 좌표를 대조했습니다. 기판가는 이전 공개 계산기, 실장비는 공개 요금 모델, 부품비는 동일 품번의 표시 단가와 일부 수동소자의 대표 단가를 반영했습니다.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">보드</th><th scope="col">기판·운임 이력</th><th scope="col">실장 모델</th><th scope="col">부품 예산</th><th scope="col">합산 계획값</th></tr></thead><tbody id="current-cost-rows"></tbody></table></div>
 <p class="fee-note">A3 합계에는 조달 확인이 필요한 정밀저항 3종의 릴 비용과 C1 제작·계측이 빠져 있습니다. FPGA는 백오더 표시가로 포함했습니다. B1.1의 운임과 외부 호스트 장비비, 두 보드의 세금·부품 배송·별도 검사 비용은 추가입니다.</p>
-<p><a href="../docs/manufacturing/current-board-budget.md">수량별 상세 계산과 조달 확인 항목</a> · <a href="../docs/manufacturing/a3-precision-resistor-options.md">A3 정밀저항 대체 견적과 전압 여유</a> · <a href="../docs/manufacturing/current-bom-price-observations.json">공개 단가와 출처</a></p>
+<p><a href="../docs/manufacturing/current-board-budget.md">수량별 상세 계산과 조달 확인 항목</a> · <a href="../docs/a3-fpga-ball-review.md#같은-핀맵의-구매-후보">A3 FPGA 재고와 핀 호환</a> · <a href="../docs/manufacturing/a3-precision-resistor-options.md">A3 정밀저항 대체 견적과 전압 여유</a> · <a href="../docs/manufacturing/current-bom-price-observations.json">공개 단가와 출처</a></p>
 </section>
 <div class="notice"><strong>A3 8층의 공개 견적은 이전 옵션 관측값입니다.</strong> PCBWay의 공개 공정표는 분리 모따기 간격 5 mm를 제시합니다. TPS2553 A3의 키 간격 1.50 mm, 완성 접점 두께, Ø0.15 mm Type VII 및 0.50 mm 도금 슬롯을 CAM에서 확인해야 합니다. <a href="a3-routed-cam-rfq.zip">TPS2553 A3 견적·CAM 검토 ZIP</a> · <a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">TPS2553 KiCad·Gerber·STEP</a> · <a href="../docs/manufacturing/a3-routed-cam-rfq.md">가공 명세</a></div>
 <p>아래 기판 옵션과 과거 부품 표에서 A3는 TPS2553이 들어간 메인 브랜치 판본입니다. 현행 273개 실장 BOM의 예산은 위 표에 있습니다.</p>

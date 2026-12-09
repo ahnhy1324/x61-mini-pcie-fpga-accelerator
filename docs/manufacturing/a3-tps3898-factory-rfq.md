@@ -23,6 +23,8 @@ Gerber, Excellon, IPC-D-356 and the drill and fill lists use the KiCad absolute 
 
 For 5, 10 and 20 assemblies, identify exact-part supply, MOQ, lead time and packaging for U1 LFE5UM-25F-8BG381C, R9 ERA-2VRW8661X, R104/R110 RG1005V-242-P-T1, R105/R111 RG1005V-2151-P-T1, U8 TPS3808G18DRVR and U44 TPS3898ADRYR. For the four Susumu positions, retain ±0.02% resistance and ±5 ppm/°C TCR and report the supplied lot. For R9 retain ±0.05% and ±10 ppm/°C. List any customer-supplied quantity and machine-loading allowance separately. Obtain approval for a substitute before assembly.
 
+Quote U1 `LFE5UM-25F-8BG381I` separately as the equivalent speed-grade option, and `LFE5UM-25F-7BG381I` as a prototype option. Both require the 381-ball, 17 mm, 0.8 mm-pitch caBGA and the LFE5UM-25 pinout. Quote by exact grade from a traceable supply and report date/lot, dry-pack condition, and usable quantity including attrition. Release of a lot with the −7 grade requires approval of system timing and the prototype link test. For U44 the TI-confirmed packaging option `TPS3898ADRYT` may be quoted as the same device on 250-unit reel or cut tape. Preserve the TPS3898A timing suffix.
+
 ### Small-quantity resistor quote options
 
 Price the following options separately from the base BOM. All three use the existing 0402 lands. Report manufacturer, exact MPN, lot/date code, cut-tape availability, lead time, loading allowance, and any first-article cost. Substitution requires written engineering approval after review of the assembled prototype.
