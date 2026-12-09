@@ -10,6 +10,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
+**[일반 PCIe 슬롯 전원 계측 카드 P1](docs/manufacturing/b1-cem-power-probe.md)**은 JC1의 접점에서 12 V, 3.3 V와 AUX를 부하 시험하고 PERST#와 WAKE#를 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#b1-cem-power-p1) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
+
 **[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [저상형 입력 전원 계산](docs/a3-u2-low-profile.md#입력-복귀와-pcie) · [전원 감시와 시험점](docs/a3-power-monitor-review.md) · [저상형 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
 
 **[X61 CN10 수동 계측 카드 M1](docs/manufacturing/x61-cn10-probe.md)**은 WWAN 슬롯의 3.3 V 접점 5개, 1.5 V, CLKREQ#, PERST#를 각각 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#cn10-m1) · [KiCad·제조·STEP ZIP](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)

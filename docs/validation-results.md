@@ -52,6 +52,8 @@ FB3–FB5를 TDK MPZ1608Y600BTD25로 교체한 조립본에서 17장 ERC, PCB DR
 
 ## B1.2 독립 호스트 벤치의 재검사
 
+JC1용 수동 계측 카드 P1은 ERC, DRC, 회로도 대조, 미연결 각 0건이다. 거버에서 접점 36개, 양면 동박과 마스크, 하면 접지 포어, 외곽을 대조했다. Excellon의 도금홀 17개는 PCB와 STEP 모두에서 좌표와 지름이 일치한다. 세 레일 부하, 삽입과 온도는 초도 실물로 확인한다. [P1 검사 결과](../review/b1-cem-power-p1/validation.json) · [P1 제조 검토 ZIP](../review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
+
 B1.2의 5장 ERC, DRC, 미연결과 회로도–PCB 대조는 각각 0건이다. 부품 67개와 패드 369개, Kelvin 접속 10개, 두 WAKE# 경로와 두 PERST# 게이트를 대조했다. Gerber 11개, PTH 310개·NPTH 10개 및 리셋용 신규 랜드 24개의 상면 동박·마스크·페이스트를 독립 파서로 대조했다. B1.1 대비 고속 구리 요소 192개와 기판 외곽이 일치한다. 두 소켓은 각각 전기 x1이며 Pi 5와 FFC 한 개로 선택한다. 먼저 검증된 Endpoint로 두 경로를 따로 시험한다. [B1.2 거버·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip) · [실물 기동 순서](a3-b1-bring-up.md) · [고속 배선과 새 랜드 CAM 대조](data/b1-reset-cam.json)
 
 ## 메인 브랜치 TPS2553 A3와 B1 검사 이력

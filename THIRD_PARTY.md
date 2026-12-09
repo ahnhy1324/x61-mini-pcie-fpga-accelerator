@@ -16,6 +16,8 @@ The card-edge footprint is drawn from factual dimensions in PCI-SIG Mini Card CE
 
 B0 bench uses KiCad library symbols/embedded footprints under the library license described above. `MiniPCIe_TE_2041262_1_H6_8` derives from KiCad `Connector_PCBEdge:BUS_PCI_Express_Mini`, checked against TE C-2041262 Rev C; the unverified generic 3D model was removed. Samtec socket footprints were authored from factual manufacturer dimensions and pin numbers, with drawing URLs in the footprint descriptions and design research. Manufacturer PDFs are not redistributed.
 
+P1's project-local `cem_probe:PCIe_CEM_x1_3p91` derives from `Connector_PCBEdge:BUS_PCIexpress_x1` by the KiCad Library Team and contributors. The derivative shortens the 34 regular fingers to 3.91 mm and extends the outline sides to meet the P1 body. The footprint is distributed under CC-BY-SA 4.0 with the KiCad Libraries exception. [Original footprint](https://gitlab.com/kicad/libraries/kicad-footprints/-/blob/9.0.7/Connector_PCBEdge.pretty/BUS_PCIexpress_x1.kicad_mod) · [License and exception](https://www.kicad.org/libraries/license/) · [CEM Rev. 4 dimensions](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=94)
+
 ## 3D review assets
 
 The review renders and assembly STEP exports use package models from the installed KiCad 9.0.7 libraries. Attribution: KiCad Library Team and model contributors, including the authors identified in upstream model headers and `CREDITS.md` files. Model filenames and SHA256 identifiers are recorded per reference in [review/data/models.json](review/data/models.json). The stock model collection is not vendored here; the board references the KiCad installation, while generated assembly files include its geometry.
