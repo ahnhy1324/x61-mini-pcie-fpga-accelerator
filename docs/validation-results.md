@@ -1,5 +1,9 @@
 # 검증 결과
 
+## X61 CN10 수동 계측 카드 M1
+
+ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. A3와 같은 접점 52개를 사용하며 전원·제어 접점 8개, GND 12개, 개별 NC 32개를 넷리스트에서 검증했다. 거버 9개와 Excellon 2개를 다시 읽어 양면 동박과 마스크, 0.25 mm 트랙 32개, 외곽, Ø0.30 mm PTH 14개와 Ø2.60 mm NPTH 2개를 대조했다. 무부하 실물 계측과 초도품 검사는 남아 있다. [계측 절차와 결과](manufacturing/x61-cn10-probe.md) · [KiCad·CAM·STEP ZIP](../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
+
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
 In5.Cu의 CORE 1.1 V 인입을 구리 포어로 바꾼 뒤 17장 ERC와 PCB DRC·회로도 대조·미연결을 재실행했다. 각각 0건이다. Gerber 15개와 PTH·NPTH 두 파일을 다시 읽었으며 변경 형상은 In5.Cu에 있다. 홀·슬롯 656개와 기준면 검사 창 60개, IPC-D-356 레코드 1,950개, FPGA 381볼, BOM/CPL 및 조립 STEP을 대조했다. [변경 전후 확대](../review/a3-direct-monitor/a3-core-in5-comparison.png) · [좌표와 검사 결과](data/a3-core-in5-review.json)

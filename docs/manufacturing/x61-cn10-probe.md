@@ -1,0 +1,40 @@
+# X61 CN10 수동 계측 카드 M1
+
+M1은 X61 WWAN 슬롯에 꽂아 전원 접점과 리셋을 **무부하 상태에서** 확인하는 Full-Mini PCB다. A3의 J1은 3.3 V 접점 다섯 개를 내부에서 연결한다. M1은 접점마다 계측 패드를 따로 두어 X61의 보드 옵션을 확인할 수 있다. M1에는 실장 부품, 외부 전원 입력, 개별 접점 사이의 전원 연결이 없다. [KiCad 프로젝트](../../hardware/x61_cn10_probe/cn10_probe_card.kicad_pro) · [벡터 회로도](../../review/x61-cn10-m1/M1-schematic.pdf) · [제조·드릴·STEP·검증 ZIP](../../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
+
+![M1 상면 3D](../../review/x61-cn10-m1/M1-top.png)
+
+## 핀과 계측 대상
+
+PCB의 `Pnn`은 X61 소켓 CN10의 핀 번호다. GND 패드 세 곳은 모두 GND 넷으로 연결된다.
+
+| M1 패드 | CN10 핀 | 실크 | X61 공개 도면의 연결 |
+| --- | --- | --- | --- |
+| TP1 | 2 | P02 3V3 | Q75 뒤의 VCC3WAN |
+| TP2 | 7 | P07 CLKREQ | R855를 거친 CLKREQ_ROBSON. 고임피던스 계측 |
+| TP3 | 6 | P06 1V5 | VCC1R5B의 표본. 28·48번 접점에도 같은 이름의 전원 연결 |
+| TP4 | 22 | P22 PERST | -PLTRST_NEAR |
+| TP5 | 24 | P24 3V3 | Q75 뒤의 VCC3WAN |
+| TP6 | 39 | P39 OPT | Akita 옵션 VCC3WAN |
+| TP7 | 41 | P41 OPT | Akita 옵션 VCC3WAN |
+| TP8 | 52 | P52 3V3 | Q75 뒤의 VCC3WAN |
+| TP9, TP10, TP11 | 4·9·15·18·21·26·27·29·34·35·40·50 | GND | Akita 옵션에 의존하지 않는 GND 접점 |
+
+공개 Wistron 06216-1의 CN10에는 **39/41 전원과 37/43 접지**가 Akita 옵션으로 표시된다. M1은 37/43과 나머지 30개 미사용 접점을 각각 NC 처리한다. 11/13의 REFCLK와 23/25·31/33의 PCIe 데이터에는 프로브 배선을 달지 않았다. VCC3WAN 스위치와 클럭의 무부하 동작은 FRU, BIOS와 전원 상태에 따라 실제로 확인한다. [CN10 및 실장 옵션 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42) · [Q75 전원 스위치 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
+
+## X61 시험 순서
+
+1. AC와 배터리를 분리한다. X61 모델·FRU, CN10과 주변 부품 실제 위치를 확인한다. 첫 사용 전 M1을 기기 밖에서 검사해 측정 패드 8개의 접점 연속성, 측정 넷 상호 간 및 GND와의 절연, GND 패드의 연속성을 확인한다.
+2. M1을 무전원으로 삽입·체결한다. GND에 기준을 잡고 고임피던스 DMM으로 P02/P24/P52, P39/P41, P06을 각각 읽는다. 부팅 중에는 3.3 V 세 접점, 옵션 두 접점, PERST#와 CLKREQ#의 시작값과 상태 변화를 기록한다. 옵션 핀이 무전압일 때는 완전 무전원 상태에서 회로와 저항을 대조해 개방 여부를 판단한다. 미확인 또는 상이한 옵션 전압이 있으면 A3를 장착하기 전에 실제 배선을 확인한다.
+3. WWAN REFCLK는 메인보드 **TP85(+)·TP87(−)**에 저부하 차동 프로브를 사용한다. 위치는 실물 FRU와 보드 도면을 대조한다. **TP115는 -PLTRST_FAR**에 연결된다. CN10에 도달한 PERST#는 M1 TP4에서 읽는다. TP126은 상류 VCC3M 측정점이며 Q75 뒤 슬롯 전압은 M1의 P02/P24/P52에서 읽는다. [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78) · [CN10 회로 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)
+4. M1을 제거한 뒤 알려진 정상 PCIe 엔드포인트로 POST와 `lspci`를 기록한다. A3 실장 후에는 X61의 TP85/TP87과 카드의 **U7.2(F.Cu, PERST_N)** 또는 계측용 통과 픽스처를 사용한다. 부하 전압과 리셋·클럭은 같은 부팅에서 기록한다. M1 결과로 슬롯의 전류 능력이나 Gen1 링크를 판정하지 않는다. [A3·B1 기동 절차](../a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인) · [X61 호스트 검증](../host-validation.md)
+
+## 제작과 초도품 확인
+
+- **30.00 × 50.95 mm, FR-4 2층, 외층 동박 35 µm 목표, 패드 간 명목 두께 1.00 mm.** 완성 접점 두께는 도금 포함 0.90–1.10 mm를 요구한다. 상단 체결홀 2곳은 Ø2.60 mm NPTH다. 신호와 GND 비아는 Ø0.30 mm PTH 14개이며 양면 마스크를 덮고 하부 GND 영역을 둔다.
+- 접점 52개에 선택 전해 경질 Au **≥30 µin**, Ni **≥120 µin**을 요청한다. 계측 패드는 ENIG다. 삽입 기준선은 KiCad Y=120.95 mm, 키의 양쪽 벽은 X=110.40/111.90 mm다. 접점 뱅크마다 양면 **45° ±7°**, 삽입 방향 길이 **0.15 ±0.05 mm**, 완성 접점 이격 **≤0.25 mm**를 요청한다. 공정 순서와 1.50 mm 키 처리 방법을 협의하고, 초도품에서 두 뱅크의 두께·접점 이격·모따기를 검사한다. [A3와 공통인 삽입부 가공 도면](../../review/assets/manufacturing/a3-tps3898-contact-bevel.svg) · [Mini Card Rev 1.2 §2.2.3](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=17)
+- PCBWay Advanced는 비교견적 후보다. 공개 수치로는 이 키 위치와 완성 접점 공차를 한 번에 보증하기 어려워, 광학 검사와 모따기 공정이 가능한 조건의 **별도 2층 견적**이 필요하다. 보드는 무실장이며 BOM/CPL의 데이터 행과 페이스트 개구는 0개다. [PCBWay 제조 규격](https://www.pcbway.com/advanced-pcb-capabilities.html)
+
+## 출력 검증
+
+KiCad 9.0.7 ERC·DRC·미연결·회로도 대조 0건이다. 원본과 XML 넷리스트에서 GND 12개 접점, 독립 계측 접점 8개, NC 32개를 확인했다. Gerbonara에서 양면 동박·마스크 좌표, 트랙 32개, 외곽, Ø0.30 mm PTH 14개와 Ø2.60 mm NPTH 2개를 대조했다. 방향은 0°·45°·90°, 선폭은 0.25 mm다. A3와 J1의 52개 접점 좌표·크기·면이 같다. Open CASCADE로 STEP을 다시 열어 30.00 × 50.95 mm 외형, 0.93 mm FR-4 몸체, 드릴 16개의 위치를 확인했다. PCB 명목 두께 1.00 mm는 이 몸체와 양면 35 µm 동박을 포함한다. 실물 장착, 완성 접점 두께와 모따기는 초도품에서 확인한다. [상면 거버](../../review/x61-cn10-m1/M1-top-gerber.png) · [하면 거버](../../review/x61-cn10-m1/M1-bottom-gerber.png) · [검증 데이터](../../review/x61-cn10-m1/validation.json)

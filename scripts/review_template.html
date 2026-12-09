@@ -41,6 +41,14 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </article>
 </div>
 <p class="info-strip" id="current-x61-fit">U2 최대 높이는 1.00 mm입니다. X61 장착과 첫 링크 기동은 실물 확인이 필요합니다. <a href="../docs/a3-u2-low-profile.md#입력-복귀와-pcie">입력 전원과 타이밍</a></p>
+<details id="cn10-m1" open><summary>X61 CN10 수동 계측 카드 M1</summary>
+<p class="muted small">전원·제어 8접점 독립 계측 · 2층 · 0.25 mm · ERC/DRC 0건 · X61 무부하 시험용</p>
+<div class="mini-images">
+<figure><img src="x61-cn10-m1/M1-top.png" alt="M1의 상면 3D 모델과 계측 패드" data-zoom="M1 · 상면 3D"><figcaption>상면 3D와 패드 실크</figcaption></figure>
+<figure><img src="x61-cn10-m1/M1-top-gerber.png" alt="M1 상면 거버 독립 재임포트" data-zoom="M1 · 상면 거버"><figcaption>상면 거버 재읽기</figcaption></figure>
+</div>
+<div class="card-note"><a href="../docs/manufacturing/x61-cn10-probe.md">실측 지점과 가공 조건</a><a href="x61-cn10-m1/M1-schematic.pdf">벡터 회로도</a><a href="x61-cn10-m1/M1-bottom-gerber.png">하면 거버</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">KiCad·거버·드릴·STEP</a><a href="x61-cn10-m1/validation.json">검증 결과</a></div>
+</details>
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1.2 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>

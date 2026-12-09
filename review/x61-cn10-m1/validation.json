@@ -1,0 +1,80 @@
+{
+  "side_contact_counts": {
+    "front": 26,
+    "back": 26
+  },
+  "top_probe_pads": 11,
+  "trace_segments": 32,
+  "width_mm": 0.25,
+  "trace_directions_deg": [
+    0,
+    45,
+    90
+  ],
+  "pth": 14,
+  "npth": 2,
+  "outline_objects": 14,
+  "copper_layers": 2,
+  "paste_openings": 0,
+  "outline_mm": [
+    30,
+    50.95
+  ],
+  "min_contact_tip_setback_before_bevel_mm": 0.15,
+  "matching_pin_coordinates_to_A3": 52,
+  "revision": "M1",
+  "kicad": "9.0.7",
+  "independent_cam_reader": "Gerbonara",
+  "gerber_layers": 9,
+  "erc": 0,
+  "drc": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "isolated_nc_contacts": 32,
+  "ground_contacts": [
+    4,
+    9,
+    15,
+    18,
+    21,
+    26,
+    27,
+    29,
+    34,
+    35,
+    40,
+    50
+  ],
+  "independent_probe_contacts": [
+    2,
+    7,
+    6,
+    22,
+    24,
+    39,
+    41,
+    52
+  ],
+  "assembly_bom_rows": 0,
+  "placement_rows": 0,
+  "step": {
+    "reader": "Open CASCADE STEPControl",
+    "valid": true,
+    "solids": 1,
+    "bounds_mm": [
+      0.0,
+      -50.95,
+      0.0,
+      30.0,
+      0.0,
+      0.93
+    ],
+    "hole_centers_matched_to_excellon": {
+      "PTH": 14,
+      "NPTH": 2
+    },
+    "step_core_thickness_mm": 0.93,
+    "board_thickness_mm_before_mask_and_finish": 1.0,
+    "note": "Board-only body. Add 35 um copper per face. Bevel and plating require fabrication CAD."
+  }
+}

@@ -86,20 +86,20 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 ## 4. PCIe 시간과 X61 교차 확인
 
-공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. REFCLK는 차동 프로빙 가능한 인터포저나 계측되는 픽스처에서 관측한다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1에는 PERST# 지연 회로가 없으므로 DUT 선행 투입과 호스트 동시 투입을 시험 기록에서 구별한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
+공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 차동 프로빙 가능한 픽스처에서 REFCLK를 읽는다. A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.2의 PERST# 게이트는 호스트 요청과 전원 허가를 결합한다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
-B1에서 기준 DUT로 양쪽 소켓을 확인한 뒤, X61의 정확한 FRU와 CN10 옵션을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
+B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1으로 CN10 옵션 전원과 무부하 리셋을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [M1 접점별 측정](manufacturing/x61-cn10-probe.md) · [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
 
 ### 시간 기록과 판정
 
 | CSV 신호 | 계측 위치 및 시점 |
 | --- | --- |
-| `connector_power_valid_ms` | X61 인터포저 또는 B1 Mini TP9/CEM TP13·15·17에서 DUT가 사용하는 공급이 정격 범위에 들어가 유지된 시점. |
+| `connector_power_valid_ms` | A3가 실장된 X61에서는 C134.1(F.Cu, SLOT_3V3) 또는 계측용 통과 픽스처에서 읽는다. B1은 Mini TP9 또는 CEM TP13·15·17을 사용한다. DUT의 공급이 정격에 들어가 유지된 시점을 기록한다. |
 | `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | C151.1에서 U42 공급이 1.4 V에 도달한 시점, TP35 및 TP36 상승. 센서가 보호 입력에 직결된 저상형 A3에서는 TP7도 사용할 수 있다. |
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.2는 게이트 출력 TP2/TP5에서, X61은 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.2는 게이트 출력 TP2/TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 
