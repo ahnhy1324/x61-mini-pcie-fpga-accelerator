@@ -1,0 +1,330 @@
+{
+  "gerber_layers": 7,
+  "smd_copper_and_mask_lands": 17,
+  "stencil_openings": 11,
+  "plated_drills": 5,
+  "outline_segments": 8,
+  "ground_planes": 1,
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "copper_layers": 2,
+  "smt_placements": 5,
+  "outline_mm": [
+    18,
+    12.05
+  ],
+  "step": {
+    "reader": "Open CASCADE STEPControl",
+    "core_bounds_mm": [
+      0,
+      -12.05,
+      0,
+      18,
+      0,
+      0.93
+    ],
+    "bodies": {
+      "R3": [
+        10.9375,
+        -7.9,
+        0.8,
+        1.6,
+        0.45
+      ],
+      "Q1": [
+        10.0,
+        -4.45,
+        2.5,
+        3.0,
+        1.2
+      ],
+      "R1": [
+        5.3,
+        -3.5,
+        3.2,
+        1.6,
+        0.55
+      ],
+      "R4": [
+        14.25,
+        -6.6,
+        1.6,
+        0.8,
+        0.45
+      ],
+      "R2": [
+        14.55,
+        -3.5,
+        3.2,
+        1.6,
+        0.55
+      ]
+    },
+    "via_hole_centers_mm": [
+      [
+        1.9,
+        -7.0,
+        0.15
+      ],
+      [
+        8.3,
+        -9.15,
+        0.15
+      ],
+      [
+        16.2,
+        -6.6,
+        0.15
+      ],
+      [
+        16.8,
+        -4.55,
+        0.15
+      ],
+      [
+        17.1,
+        -3.8,
+        0.15
+      ]
+    ],
+    "component_geometry": "KiCad standard package models"
+  },
+  "a3_probe_and_load_sites": [
+    {
+      "use": "U3 output and CORE load",
+      "ref": "C12",
+      "positive_net": "CORE_1V1",
+      "side": "F.Cu",
+      "plus_xy_mm": [
+        115.3,
+        83.425
+      ],
+      "plus_size_mm": [
+        0.95,
+        0.9
+      ],
+      "return_xy_mm": [
+        115.3,
+        84.975
+      ],
+      "return_size_mm": [
+        0.95,
+        0.9
+      ],
+      "land_pitch_mm": 1.55
+    },
+    {
+      "use": "CORE local voltage",
+      "ref": "C71",
+      "positive_net": "CORE_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        120.7,
+        103.5
+      ],
+      "plus_size_mm": [
+        0.62,
+        0.56
+      ],
+      "return_xy_mm": [
+        120.7,
+        104.46
+      ],
+      "return_size_mm": [
+        0.62,
+        0.56
+      ],
+      "land_pitch_mm": 0.96
+    },
+    {
+      "use": "SERDES load",
+      "ref": "C25",
+      "positive_net": "SERDES_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        120.5,
+        82.975
+      ],
+      "plus_size_mm": [
+        0.95,
+        0.8
+      ],
+      "return_xy_mm": [
+        120.5,
+        84.525
+      ],
+      "return_size_mm": [
+        0.95,
+        0.8
+      ],
+      "land_pitch_mm": 1.55
+    },
+    {
+      "use": "SERDES local voltage",
+      "ref": "C81",
+      "positive_net": "SERDES_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        111.4,
+        105.2
+      ],
+      "plus_size_mm": [
+        0.56,
+        0.62
+      ],
+      "return_xy_mm": [
+        112.36,
+        105.2
+      ],
+      "return_size_mm": [
+        0.56,
+        0.62
+      ],
+      "land_pitch_mm": 0.96
+    },
+    {
+      "use": "RX load",
+      "ref": "C26",
+      "positive_net": "RX_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        108.13,
+        108.45
+      ],
+      "plus_size_mm": [
+        0.5,
+        0.62
+      ],
+      "return_xy_mm": [
+        107.17,
+        108.45
+      ],
+      "return_size_mm": [
+        0.5,
+        0.62
+      ],
+      "land_pitch_mm": 0.96
+    },
+    {
+      "use": "RX local voltage",
+      "ref": "C79",
+      "positive_net": "RX_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        109.0,
+        107.725
+      ],
+      "plus_size_mm": [
+        0.3,
+        0.25
+      ],
+      "return_xy_mm": [
+        109.0,
+        108.275
+      ],
+      "return_size_mm": [
+        0.3,
+        0.25
+      ],
+      "land_pitch_mm": 0.55
+    },
+    {
+      "use": "TX load",
+      "ref": "C27",
+      "positive_net": "TX_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        113.3,
+        108.23
+      ],
+      "plus_size_mm": [
+        0.62,
+        0.5
+      ],
+      "return_xy_mm": [
+        113.3,
+        107.27
+      ],
+      "return_size_mm": [
+        0.62,
+        0.5
+      ],
+      "land_pitch_mm": 0.96
+    },
+    {
+      "use": "TX T10 local voltage",
+      "ref": "C80",
+      "positive_net": "TX_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        118.17,
+        106.98
+      ],
+      "plus_size_mm": [
+        0.56,
+        0.62
+      ],
+      "return_xy_mm": [
+        119.13,
+        106.98
+      ],
+      "return_size_mm": [
+        0.56,
+        0.62
+      ],
+      "land_pitch_mm": 0.96
+    },
+    {
+      "use": "TX T7 local voltage",
+      "ref": "C161",
+      "positive_net": "TX_1V1",
+      "side": "B.Cu",
+      "plus_xy_mm": [
+        114.35,
+        107.405
+      ],
+      "plus_size_mm": [
+        0.3,
+        0.25
+      ],
+      "return_xy_mm": [
+        114.35,
+        106.855
+      ],
+      "return_size_mm": [
+        0.3,
+        0.25
+      ],
+      "land_pitch_mm": 0.55
+    }
+  ],
+  "external_load_options": {
+    "RX default": {
+      "R1_ohm": 42.2,
+      "fixture_only_max_mA": 27.006,
+      "rail_budget_mA": 30,
+      "load_resistor_max_W": 0.0305
+    },
+    "TX": {
+      "R1_ohm": 20.0,
+      "fixture_only_max_mA": 55.556,
+      "rail_budget_mA": 60,
+      "load_resistor_max_W": 0.0611
+    },
+    "SERDES": {
+      "R1_ohm": 11.3,
+      "fixture_only_max_mA": 94.851,
+      "rail_budget_mA": 100,
+      "load_resistor_max_W": 0.1006
+    },
+    "CORE only": {
+      "R1_ohm": 4.02,
+      "fixture_only_max_mA": 232.404,
+      "rail_budget_mA": 300,
+      "load_resistor_max_W": 0.215
+    }
+  },
+  "real_hardware_measured": false
+}

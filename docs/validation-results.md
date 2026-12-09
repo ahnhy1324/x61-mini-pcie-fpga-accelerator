@@ -52,6 +52,10 @@ FB3–FB5를 TDK MPZ1608Y600BTD25로 교체한 조립본에서 17장 ERC, PCB DR
 
 현행 C25 품번의 전형 곡선을 반영한 17.03 / 19.25 µF에서 세 비드 60 Ω 비교 조립의 최저 U43 감시 여유는 +5.32 / +5.46 mV, 1.155 V 상한 여유는 +4.03 / +4.09 mV다. 기본 120 Ω의 두 여유는 모두 음수다. 18개의 최악 부하 파형을 직접 다시 적분했고 총 300 mA 및 TX 합 60 mA 제한을 확인했다. 비교 조립 패키지에 새 계산을 포함했으며, 425개 넷과 실장 273개, 거버 15개 및 홀·슬롯 656개를 재대조했다. 실물 리플과 링크 확인은 초도품에서 수행한다. [계산 결과](data/a3-c25-load-margins.json) · [비교판 KiCad·CAM ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)
 
+### A3 부하 스텝 보드 L1
+
+ERC, DRC, 회로도 대조, 미연결이 각각 0건이다. 17개 동박 랜드·마스크, 11개 페이스트 개구, Ø0.30 mm 도금홀 5개 및 외곽 8개 구간을 거버·드릴에서 독립 판독했다. 조립 STEP에서 FR-4 본체와 SMT 표준 모델 5개의 위치 및 보드 홀을 대조했다. 현행 A3와 60 Ω 비교판의 부하·전압 계측 패드 9쌍도 대조했다. 실제 펄스의 10–90% 시간과 계측 리드의 영향은 실물에서 확인한다. [L1 검사 결과](../review/a3-pulse-load/validation.json) · [KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-pulse-load/A3-L1-PULSE-LOAD-ENGINEERING.zip)
+
 ## B1.2 독립 호스트 벤치의 재검사
 
 JC1용 수동 계측 카드 P1은 ERC, DRC, 회로도 대조, 미연결 각 0건이다. 거버에서 접점 36개, 양면 동박과 마스크, 하면 접지 포어, 외곽을 대조했다. Excellon의 도금홀 17개는 PCB와 STEP 모두에서 좌표와 지름이 일치한다. 세 레일 부하, 삽입과 온도는 초도 실물로 확인한다. [P1 검사 결과](../review/b1-cem-power-p1/validation.json) · [P1 제조 검토 ZIP](../review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)

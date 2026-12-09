@@ -1,0 +1,566 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "e76efe47-e6d0-5c25-8054-d266a7357a3e") (paper "A4") (title_block (title "A3 external rail load step") (rev "L1"))
+(lib_symbols (symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Transistor_FET:Q_NMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Q_NMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(symbol (lib_id "Connector:TestPoint") (at 72.39 62.23 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "2502cf53-2b3b-5ac4-bc7f-b17676510ccc") (property "Reference" "TP1" (at 74.930 57.150 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "DUT+" (at 74.930 59.690 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 72.39 62.23 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 72.39 62.23 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "03ab7134-a587-5c71-b702-198a554a3a47")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP1") (unit 1)))))
+(symbol (lib_id "Device:R") (at 99.06 62.23 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "03675ab7-a0cc-5050-864f-c3132995dcaa") (property "Reference" "R1" (at 99.060 55.880 90) (effects (font (size 1.27 1.27)) ))(property "Value" "42.2R 1%" (at 99.060 58.420 90) (effects (font (size 1.27 1.27)) ))(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 99.06 62.23 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "RC1206FR-0742R2L" (at 99.06 62.23 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "1e20d695-885c-5fa4-8b22-cbd7bf6e5dc6"))(pin "2" (uuid "bcff27c2-f4de-5417-a7e5-8fd73fc2d676")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "R1") (unit 1)))))
+(symbol (lib_id "Transistor_FET:Q_NMOS_GSD") (at 124.46 80.01 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "a4f8529c-3f79-5708-b72a-d91976c2993d") (property "Reference" "Q1" (at 132.080 78.740 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "AO3400A" (at 132.080 81.280 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 124.46 80.01 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "AO3400A" (at 124.46 80.01 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "d3d47efd-5eba-5c0d-9d0f-15da27c75042"))(pin "2" (uuid "fb82da45-f300-5459-8b90-1e064c6c43ce"))(pin "3" (uuid "969f2e6b-121e-5edd-9297-f1a39e6cfaa3")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "Q1") (unit 1)))))
+(symbol (lib_id "Device:R") (at 127 104.14 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "5550ce07-b4e2-5a70-918a-5069e2ca3e8b") (property "Reference" "R2" (at 130.810 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "1R 1%" (at 130.810 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 127 104.14 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "RC1206FR-071RL" (at 127 104.14 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "93034f96-55b4-5d45-b691-70249ed26fed"))(pin "2" (uuid "047da4e6-c024-5c95-a989-93fdb53a728e")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "R2") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 144.78 123.19 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "37498a1a-7d95-5cd3-9879-2e3c92fc899c") (property "Reference" "TP2" (at 147.320 118.110 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "DUT GND" (at 147.320 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 144.78 123.19 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 144.78 123.19 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "45483d48-64d5-56e4-bda4-79de2c02c779")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP2") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 72.39 80.01 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "5f441478-9448-572b-9662-4a044dae8ce4") (property "Reference" "TP3" (at 74.930 74.930 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "PULSE" (at 74.930 77.470 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 72.39 80.01 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 72.39 80.01 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "6d971de8-0645-596c-8296-8ccb459bd7d1")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP3") (unit 1)))))
+(symbol (lib_id "Device:R") (at 99.06 80.01 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9410673a-4eed-563b-82d4-af57c9a23db0") (property "Reference" "R3" (at 99.060 73.660 90) (effects (font (size 1.27 1.27)) ))(property "Value" "100R" (at 99.060 76.200 90) (effects (font (size 1.27 1.27)) ))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 99.06 80.01 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "RC0603FR-07100RL" (at 99.06 80.01 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "5b1045ef-9318-5420-bbe8-c8f3da2f6534"))(pin "2" (uuid "37b0790a-6595-56e4-b21a-5aaedfcd6d78")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "R3") (unit 1)))))
+(symbol (lib_id "Device:R") (at 110.49 104.14 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "995035ce-a1dd-5072-b5ca-63a663e29aae") (property "Reference" "R4" (at 114.300 102.870 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "10k" (at 114.300 105.410 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 110.49 104.14 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "RC0603FR-0710KL" (at 110.49 104.14 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "b00db043-ff83-508a-85a6-000eb0364a84"))(pin "2" (uuid "e365b706-9691-56da-8000-f70ff8294d76")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "R4") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 151.13 92.71 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "699d4832-5a3e-5a82-aecf-0dcb213d1012") (property "Reference" "TP4" (at 153.670 87.630 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "I+" (at 153.670 90.170 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 151.13 92.71 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 151.13 92.71 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "54f502fd-9a70-5a18-b580-d7c7ee3eada1")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP4") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 168.91 123.19 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "870706ec-2b11-5fc9-a609-2bb22d1d0d2d") (property "Reference" "TP5" (at 171.450 118.110 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "I-" (at 171.450 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 168.91 123.19 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 168.91 123.19 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "4e8b5cc8-fad6-504f-85fe-bac7630c3eea")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP5") (unit 1)))))
+(symbol (lib_id "Connector:TestPoint") (at 91.44 123.19 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid "1f2594b6-aaa9-551e-93ce-bf7cf5a1a9ec") (property "Reference" "TP6" (at 93.980 118.110 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Value" "PULSE GND" (at 93.980 120.650 0) (effects (font (size 1.27 1.27)) (justify left)))(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 91.44 123.19 0) (effects (font (size 1 1)) (hide yes)))(property "MPN" "" (at 91.44 123.19 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "8eba3122-09a0-54c7-93ee-6abb6c5420a0")) (instances (project "a3_pulse_load" (path "/e76efe47-e6d0-5c25-8054-d266a7357a3e" (reference "TP6") (unit 1)))))
+(wire (pts (xy 72.39 62.23) (xy 95.25 62.23)) (stroke (width 0) (type default)) (uuid "bbe04738-c757-53d9-8da2-3b0e5f12f93f"))
+(label "DUT_1V1" (at 72.39 62.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2ef4ae72-b083-56a0-bacc-02423b52b084"))
+(wire (pts (xy 102.87 62.23) (xy 127 62.23)) (stroke (width 0) (type default)) (uuid "73c27c58-6997-5f2f-9d31-40fd261dc455"))
+(wire (pts (xy 127 62.23) (xy 127 74.93)) (stroke (width 0) (type default)) (uuid "531c9551-2f89-51ab-978f-cd0707d00f80"))
+(label "DRAIN" (at 127 62.23 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a178db5e-86b2-5b5f-8938-d87cd9417708"))
+(wire (pts (xy 72.39 80.01) (xy 95.25 80.01)) (stroke (width 0) (type default)) (uuid "cabd9ce8-4e10-5a8b-a920-8b01276cf544"))
+(label "PULSE" (at 72.39 80.01 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e6bd0e5f-0b5d-5f84-bb70-42252276e4c1"))
+(wire (pts (xy 102.87 80.01) (xy 110.49 80.01)) (stroke (width 0) (type default)) (uuid "83763a65-5d23-5761-b0d0-9dcbd74c91a2"))
+(wire (pts (xy 110.49 80.01) (xy 119.38 80.01)) (stroke (width 0) (type default)) (uuid "93c85712-c140-5158-9b20-0cf49bd265f3"))
+(wire (pts (xy 110.49 80.01) (xy 110.49 100.33)) (stroke (width 0) (type default)) (uuid "86a2dea3-d02b-5661-b6c0-a8dd6ad08cfb"))
+(label "GATE" (at 110.49 80.01 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "08f3f473-4a71-5786-a403-f97098b9ac0f"))
+(wire (pts (xy 127 85.09) (xy 127 92.71)) (stroke (width 0) (type default)) (uuid "727c4bde-bf51-5d00-bd07-730ff6a7e9c7"))
+(wire (pts (xy 127 92.71) (xy 127 100.33)) (stroke (width 0) (type default)) (uuid "91e0a580-e904-5f4d-9da9-75319393001f"))
+(wire (pts (xy 127 92.71) (xy 151.13 92.71)) (stroke (width 0) (type default)) (uuid "d5ed6ca6-b9bc-5d67-b2cc-4d733fdb1ff8"))
+(label "SENSE_HI" (at 151.13 92.71 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "624b01a2-863e-52c0-a541-dbf6626200ed"))
+(wire (pts (xy 85.09 127) (xy 91.44 127)) (stroke (width 0) (type default)) (uuid "a9102720-2fe1-52c6-bf1c-678880140ac0"))
+(wire (pts (xy 91.44 127) (xy 110.49 127)) (stroke (width 0) (type default)) (uuid "67c5d609-4740-531a-b185-68c0f0e4de04"))
+(wire (pts (xy 110.49 127) (xy 127 127)) (stroke (width 0) (type default)) (uuid "3f66aab2-8d34-5f2d-b950-e7f40942d1c1"))
+(wire (pts (xy 127 127) (xy 144.78 127)) (stroke (width 0) (type default)) (uuid "7fb36d6e-55f1-556d-b64f-43232b698c88"))
+(wire (pts (xy 144.78 127) (xy 168.91 127)) (stroke (width 0) (type default)) (uuid "95fcd6f5-f9da-5e40-be22-f35b7dcd909a"))
+(label "GND" (at 85.09 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4292788f-ce14-5527-9def-ca3b3c8ce305"))
+(wire (pts (xy 91.44 123.19) (xy 91.44 127)) (stroke (width 0) (type default)) (uuid "a870464c-e8e7-5ff4-85d6-5c1a344b4503"))
+(wire (pts (xy 110.49 107.95) (xy 110.49 127)) (stroke (width 0) (type default)) (uuid "a42f5ef3-face-5f4c-a49d-d7c6ea369c09"))
+(wire (pts (xy 127 107.95) (xy 127 127)) (stroke (width 0) (type default)) (uuid "1d747920-f3cc-5fd4-a915-4f4c9a113af7"))
+(wire (pts (xy 144.78 123.19) (xy 144.78 127)) (stroke (width 0) (type default)) (uuid "ea6dca71-addc-540b-87c3-ac7c6e09bc25"))
+(wire (pts (xy 168.91 123.19) (xy 168.91 127)) (stroke (width 0) (type default)) (uuid "2a34c572-0e04-5f60-ac31-72688932db27"))
+(junction (at 110.49 80.01) (diameter 0) (color 0 0 0 0) (uuid "ce770c3f-a609-5d97-b2c8-62013c308a48"))
+(junction (at 127 92.71) (diameter 0) (color 0 0 0 0) (uuid "2d071ae2-6d8a-5fc2-8be7-842fdeb35794"))
+(junction (at 91.44 127) (diameter 0) (color 0 0 0 0) (uuid "d4d9e380-0827-5999-a571-9588330f8321"))
+(junction (at 110.49 127) (diameter 0) (color 0 0 0 0) (uuid "71e7f00e-af90-5205-88e3-2a572cb3de8e"))
+(junction (at 127 127) (diameter 0) (color 0 0 0 0) (uuid "614bfffd-cb36-5df9-aa44-743a398eb385"))
+(junction (at 144.78 127) (diameter 0) (color 0 0 0 0) (uuid "f1f4fa16-e9e3-554f-b6cf-4a2ce9fdd952"))
+(text "A3 1.1 V rail transient load" (at 44.45 40.64 0) (effects (font (size 1.8 1.8)) (justify left)) (uuid "c2156fe3-d277-5991-85ad-83250f89707f"))
+(text "Default R1 = 42.2 ohm. Check the rail current budget before fitting any other value." (at 44.45 47 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "a9b96376-ea56-5158-b6d6-57f83c7f365c"))
+(text "TP3: 0 to 3.3 V from the pulse generator. Tie its return to TP6." (at 44.45 144.78 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "e1b2e3a0-28a4-5823-878d-2714cd1666c5"))
+(text "Read TP4-TP5 with a differential probe. I = (TP4-TP5) / measured R2." (at 44.45 151.13 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "806e41f8-1298-5a9c-8976-76f09d48484a"))
+(text "TP1/TP2: short pair to the DUT. Leave the DUT decoupling fitted." (at 44.45 157.48 0) (effects (font (size 1.35 1.35)) (justify left)) (uuid "63e90ba1-8d9e-58f6-9337-e8179a38187f"))
+(embedded_fonts no))
