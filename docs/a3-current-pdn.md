@@ -100,6 +100,25 @@ ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추
 
 현행 120 Ω 기본판의 **5 mΩ 소스**에서도 확인할 조건이 있다. 동기 램프에서 전체 레일 상한까지 최소 +2.77 mV가 남는다. 분기별 최악 시점 상계에서는 TX가 1.155 V를 최대 1.06 mV 넘는 것으로 묶인다. 비교 시험판은 이 상계의 TX 최저 여유를 개선하지만, 45 mΩ에서 가장 유리한 시험 구성도 CORE에 0.006 mV만 남는다. U3 실제 루프 응답, 패키지 기생 성분, 감시 펄스 폭, 실물 EMI·PCIe를 계측한 뒤 기본 실장 변경을 판단한다. FB4·FB5를 60 Ω으로 바꾸면 같은 랜드를 쓰며 스위칭 리플 전달이 늘어나는 비교 결과도 적용한다. [TDK MPZ1608Y600BTD25](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25) · [초도 부하 시험](a3-b1-bring-up.md#11-v-부하-스텝-판정)
 
+## 전류 제한을 유지한 시차 부하
+
+전환 전·중간·전환 후 상태 세 곳에서 **총 300 mA와 T10+T7 60 mA**를 지킨다. 0.5 또는 10 µs의 같은 길이 램프 두 개에 0–64 µs의 시작 시차 12개를 적용했다. 두 램프가 겹칠 때도 순간 전류가 세 상태의 가중 평균이므로 두 한도를 유지한다. 가능한 전류 상태의 극점 24개에서 0.1 µs 간격으로 전압 극값을 찾았다. 실장별 소스 5/35/45 mΩ에서 비드 코너 64개를 적용했다. 대표 파형을 직접 다시 적분해 기본판의 RX·SERDES·T10 극값을 확인했다. [전체 계산과 전류 상태](data/a3-pdn-staggered.json)
+
+| 실장·유효 용량 조건 | 전체 소스의 최저 감시 여유 | 전체 소스의 최저 1.155 V 상한 여유 |
+| --- | ---: | ---: |
+| 현행 120 Ω | −4.22 mV · RX | −4.98 mV · SERDES |
+| 기본 PCB · FB4·FB5 60 Ω | +2.10 mV · SERDES | −4.49 mV · SERDES |
+| 기본 PCB · FB3 100 Ω 및 FB4·FB5 60 Ω | +4.76 mV · SERDES | −1.68 mV · SERDES |
+| 기본 PCB · FB3–FB5 60 Ω | +4.97 mV · RX | +3.54 mV · SERDES |
+| C80·C170·C171 시험 PCB · FB4·FB5 60 Ω | +1.69 mV · SERDES | −4.78 mV · SERDES |
+| 기본 PCB · FB4·FB5 60 Ω 및 C25 유효 24 µF 가정 | +5.53 mV · SERDES | +2.77 mV · SERDES |
+
+![총 300 mA와 TX 60 mA를 지키는 RX 저전압 및 SERDES 상한 초과 파형](../review/assets/artwork/card-tps3898/a3-pdn-staggered.png)
+
+현행 기본판의 45 mΩ T10 여유는 **+1.06 mV**이며, RX 채널은 **−4.22 mV**다. 5 mΩ에서는 부하가 해제될 때 SERDES가 **1.15998 V**까지 올라간다. 아래 CSV는 두 전류 한도를 지킨 시뮬레이션 파형이다. RX의 감시 문턱 미달과 실제 U43 차단은 펄스 폭을 포함해 판정한다. [RX 저전압 CSV](data/a3-pdn-staggered-rx-min.csv) · [SERDES 상한 CSV](data/a3-pdn-staggered-serdes-max.csv) · [T10 최저 전압 CSV](data/a3-pdn-staggered-tx-min.csv) · [LTC2962 펄스 응답](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=15)
+
+기본 PCB에서 세 비드를 60 Ω으로 바꾸는 실장과 **FB3 120 Ω을 유지하면서 C25 용량을 확보**하는 실장을 비교한다. 전자는 기존 랜드를 사용하고 FB3의 2.2 MHz 감쇠가 약 6.6 dB 줄어든다. 후자의 24 µF는 **1.1 V 바이어스, 온도, 실장 후 상태의 유효 용량 목표**다. 현재 C25의 47 µF 명목값만으로 충족을 판단할 수 없다. 실제 C25 유효 용량, U3 루프 응답, U43 감시, EMI와 PCIe를 계측한 뒤 실장을 확정한다. [Lattice 권장 FB3 필터](https://www.latticesemi.com/api/document/download?id=50482#page=11) · [C25 Murata 바이어스 자료](https://ds.murata.com/simsurfing/mlcc.html?oripartnumbers=%5B%22GRM188R60J476ME15D%22%5D&partnumbers=%5B%22GRM188R60J476ME15%22%5D&rgear=suaykx&rgearinfo=com)
+
 ## 재계산
 
 저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)
@@ -108,4 +127,5 @@ ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추
 kicad-cli sch export netlist --format kicadxml --output /tmp/a3-pdn.xml hardware/x61_accel_a3/x61_accel.kicad_sch
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_options.py --ports docs/data/a3-current-pdn-ports.json --netlist /tmp/a3-pdn.xml --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output /tmp/a3-pdn-comparison.json --jobs 4
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_tx_shared_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-tx-shared-load.json --jobs 4
+OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_staggered_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-pdn-staggered.json --waveforms /tmp/a3-pdn-waves --jobs 4
 ```

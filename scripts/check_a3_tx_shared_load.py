@@ -69,9 +69,8 @@ def rx_model(path):
     return matrix(rows, ['FB4.2', 'C26.1', 'C79.1', 'C171.1', 'U1.T8'])[0]
 
 
-def solve(task):
-    mesh_path, name, source, l_corner, r_corner = task
-    tx_key, extra_rx_cap, codes = CONFIGS[name]
+def passive_model(mesh_path, config, source, l_corner, r_corner):
+    tx_key, extra_rx_cap, codes = config
     copper = load_copper(BASE_PORTS)
     tx, _ = tx_model_from_file(mesh_path, tx_key)
     rx = rx_model(RX_ARCHIVE) if extra_rx_cap else copper['RX_1V1']
@@ -80,9 +79,17 @@ def solve(task):
     r = [model['estimate_DCR_mOhm'][end] for model, end in zip(models, r_corner)]
     rx_caps = (*LOCAL_CAPS[1], (extra_rx_cap, .020)) if extra_rx_cap else LOCAL_CAPS[1]
     tx_caps = ((5., .015), (5., .015), (.070, .035), (.070, .035)) if tx_key == 'trial' else LOCAL_CAPS[2]
-    limits = bounds(copper['CORE_1V1'], [copper['SERDES_1V1'], rx, tx], BULK_UF,
-                        np.asarray(l)*1e-9, np.asarray(r)*.001, source, 19.19, None,
-                        dual_tx=True, synchronous=True, local_caps=(LOCAL_CAPS[0], rx_caps, tx_caps))
+    supply = (copper['CORE_1V1'], [copper['SERDES_1V1'], rx, tx], BULK_UF,
+              np.asarray(r)*.001, np.asarray(l)*1e-9, source, 19.19)
+    return supply, (LOCAL_CAPS[0], rx_caps, tx_caps), l, r
+
+
+def solve(task):
+    mesh, name, source, l_corner, r_corner = task
+    supply, local, l, r = passive_model(mesh, CONFIGS[name], source, l_corner, r_corner)
+    core, branches, bulk, resistance, inductance, source, reservoir = supply
+    limits = bounds(core, branches, bulk, inductance, resistance, source, reservoir, None,
+                    dual_tx=True, synchronous=True, local_caps=local)
     return source, l, r, limits
 
 

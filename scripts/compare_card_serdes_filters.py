@@ -70,8 +70,13 @@ def plot_release(output, waves, high_budget):
 
 def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
              source_mOhm, core_uF, initial_A, final_A, edge_us, damping=None, duration_us=140,
-             bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None, local_caps=None):
-    """Solve the shared regulator reservoir and three post-bead branches."""
+             bulk_esr_ohm=.012, damper_taps=None, damper_series_nH=None, local_caps=None,
+             second_transition=None):
+    """Solve the shared reservoir and post-bead branches over one or two ramps.
+
+    second_transition is the delay after the first ramp starts and the final load
+    vector. Both ramps have the same duration.
+    """
     tx_load_count = len(initial_A) - 3
     assert tx_load_count in (1, 2) and len(initial_A) == len(final_A)
     if tx_load_count == 2 and damping is not None:
@@ -144,9 +149,14 @@ def simulate(core_copper, rail_copper, bulk_uF, series_r, series_l,
     b, d = (np.column_stack(values) for values in zip(*with_load))
     assert np.all(np.linalg.eigvals(a).real < 0)
     x0 = np.linalg.solve(a, -b @ initial_A)
-    x_end = np.linalg.solve(a, -b @ final_A)
     t_us = np.linspace(0, duration_us, round(duration_us / .025) + 1)
     loads = initial_A + np.clip((t_us - 5) / edge_us, 0, 1)[:, None] * (final_A - initial_A)
+    if second_transition is not None:
+        delay_us, settled_A = second_transition
+        assert delay_us >= 0 and 5 + delay_us + edge_us < duration_us
+        loads += np.clip((t_us - 5 - delay_us) / edge_us, 0, 1)[:, None] * (settled_A - final_A)
+        final_A = settled_A
+    x_end = np.linalg.solve(a, -b @ final_A)
     _, traces, _ = lsim(StateSpace(a, b, c, d), U=loads, T=t_us*1e-6, X0=x0)
     steady_start = c @ x0 + d @ initial_A
     steady_end = c @ x_end + d @ final_A

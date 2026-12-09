@@ -6,6 +6,8 @@ ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. A3와 같은 접점 
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+전환 중에도 총 300 mA와 TX 합계 60 mA를 지키는 두 램프를 계산하고 대표 파형을 직접 재생했다. 6개 구성에서 기본 120 Ω의 한계는 RX 감시 −4.22 mV, SERDES 상한 −4.98 mV다. FB3–FB5 60 Ω과 FB4·FB5 60 Ω에 C25 유효 24 µF를 가정한 구성은 계산 범위에서 양의 여유를 얻었다. 실제 소스 응답과 EMI·PCIe 시험으로 확인한다. [검토 화면과 원시 파형](../review/environment.html#a3-pdn-staggered)
+
 TX T7·T10의 동시 부하 전달행렬을 실제 PCB에서 두 메시로 추출했다. 6개 실장 구성과 소스 5/35/45 mΩ, 각각 64개 비드 조합을 검증했다. 45 mΩ 기본판의 T10 감시 여유는 동기 램프 +7.62 mV, 분기별 최악 시점 상계 −7.86 mV다. T7의 1.045 V 하한 여유는 보수 상계에서 +11.32 mV다. 이 비교판의 회로·PCB와 제조 자료는 기존 시험 ZIP에서 열 수 있다. [두 볼 계산·그래프](a3-current-pdn.md#t7t10-분산-부하와-감시-판정) · [환경 검토](../review/environment.html#a3-tx-shared)
 
 In5.Cu의 CORE 1.1 V 인입을 구리 포어로 바꾼 뒤 17장 ERC와 PCB DRC·회로도 대조·미연결을 재실행했다. 각각 0건이다. Gerber 15개와 PTH·NPTH 두 파일을 다시 읽었으며 변경 형상은 In5.Cu에 있다. 홀·슬롯 656개와 기준면 검사 창 60개, IPC-D-356 레코드 1,950개, FPGA 381볼, BOM/CPL 및 조립 STEP을 대조했다. [변경 전후 확대](../review/a3-direct-monitor/a3-core-in5-comparison.png) · [좌표와 검사 결과](data/a3-core-in5-review.json)
