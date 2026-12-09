@@ -48,6 +48,22 @@ FB4·FB5는 현행 하면에 각각 **0.60 × 0.80 mm 두 랜드, 0.80 mm 간격
 
 TX 부하·관측을 모두 T7로 옮긴 민감도에서 35 mΩ 조건의 T10과 같은 문턱을 적용하면 현행 구성 **+0.641 mV**, 60 Ω RX·TX 구성 **+5.984 mV**다. 이는 T7의 국부 전압을 비교하는 계산이며 실제 U43 감시 입력은 T10에서 읽는다. 금속 프로브의 접지 루프나 계측 노이즈가 극값에 영향을 주므로 전압 범위와 U43 동작은 같은 시간축에서 별도로 판정한다.
 
+## TX T10 볼 인접 커패시터 시험판
+
+C80을 **22 µF·6.3 V Murata GRM155R60J226ME11D**와 제조사 범위의 0.50 × 0.62 mm 랜드로 바꿨다. C170 **100 nF TDK C0603X7S1A104K030BC**를 바로 옆에 놓고 C80의 접지 귀환을 공유했다. T7의 C161은 100 nF다. 새 하면 전원 포어는 1.314 mm²이며 C170의 다른 홀까지 포어 기준 최단 이격은 0.2505 mm다. C80과 C170의 코트야드 간격은 **0.045 mm**고, 아래쪽 몸체 높이 상한은 각각 **0.70 / 0.33 mm**다. 조립업체가 해당 배치의 실장과 초도 검사 조건을 확인해야 한다. [Murata 리플로우 랜드 표](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R60J226ME11-01A.pdf#page=27) · [TDK 사양 및 랜드](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC) · [배치와 제조 검토 ZIP](../review/a3-direct-monitor/A3-TX-C80-C170-REVIEW-ONLY.zip)
+
+시험판에서 T10·T7 각각의 포트를 두 메시로 추출했다. 각 실장 조건은 소스 5/35/45 mΩ 각각에서 비드 L·DCR 독립 조합 64개를 계산했다. 표는 상류 19.19 µF, C80의 유효 용량 5 µF 조건이다. T7 여유는 T10과 같은 문턱으로 비교한 국부 전압이다. [동박·전압 원자료 및 재현 입력](../review/a3-direct-monitor/A3-TX-C80-C170-REVIEW-ONLY.zip)
+
+| 실장 | T10 감시 여유 35 / 45 mΩ | T7 국부 여유 35 / 45 mΩ | 45 mΩ 최저 채널 | T10 2.2 MHz 전달 |
+| --- | ---: | ---: | ---: | ---: |
+| 기본판 120 Ω | +1.097 / −3.442 mV | +0.641 / −3.898 mV | −3.898 mV · TX | −52.45 dB |
+| C80·C170 시험판 120 Ω | +3.602 / −0.900 mV | +3.146 / −1.356 mV | −2.199 mV · RX | −54.07 dB |
+| C80·C170 시험판, FB4·FB5만 60 Ω | +8.083 / +3.818 mV | +7.627 / +3.363 mV | −0.037 mV · CORE | −47.47 dB |
+
+C12를 47 µF로 바꾼 조합도 계산했다. 상류 유효 용량 25.75 µF, FB4·FB5 60 Ω에서 CORE의 최저 여유는 **+0.096 mV**로, 실물 오차를 감안하면 채택 근거가 부족하다. C80과 C12의 용량은 DC 바이어스와 온도를 고려한 수동 모델 입력이다. U3 제어 루프의 응답, U43의 실제 펄스 검출, 고주파 실장 기생 성분, 실물 PCIe·EMC 결과가 필요하다. 이 판은 기본판과 같은 조건에서 비교할 시제품 후보로 보관한다. [Murata C80 특성](https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM155R60J226ME11%22%5D) · [TI U3 출력 LC 표](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=13) · [초도 파형 판정](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+
+ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷을 대조해 C170.1이 TX_1V1, C170.2가 GND에 추가된 것을 확인했다. 독립 Gerber에서 하면 동박·마스크·페이스트만 형상이 달라졌다. 홀·슬롯 656개와 접지 기준면 검사 창 60곳이 일치한다. [회로도 6쪽·Gerber·BOM/CPL·STEP 포함 ZIP](../review/a3-direct-monitor/A3-TX-C80-C170-REVIEW-ONLY.zip) · [검토 화면](../review/environment.html#a3-tx-local-caps) · [코너 계산 스크립트](../scripts/check_a3_tx_local_capacitors.py)
+
 ## 재계산
 
 저장된 동박 포트에서 과도·소신호 계산을 재현하려면 NumPy와 SciPy가 설치된 Python과 KiCad CLI를 사용한다. 비교 결과는 T10 부하 960조건과 T7 부하 256조건을 포함한다. [포트 추출 기록](data/a3-current-pdn-ports.json) · [코너 및 결과](data/a3-current-pdn-comparison.json)

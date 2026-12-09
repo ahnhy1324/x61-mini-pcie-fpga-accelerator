@@ -1,0 +1,852 @@
+{
+  "gerber_geometry_changed": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "removed": 22,
+      "added": 38
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "removed": 18,
+      "added": 36
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "removed": 18,
+      "added": 36
+    }
+  },
+  "Gerbers_reimported": 15,
+  "Excellon_reimported": 2,
+  "holes_and_slots_matched": 656,
+  "fpga_reference_windows": 60,
+  "unchanged_environment_fields": [
+    "saved_ground_planes",
+    "sensitive_reference_plane_windows",
+    "sensitive_coplanar_ground_windows",
+    "switch_to_sensitive_clearance",
+    "switching_nodes",
+    "kelvin_sense_paths",
+    "local_ground_returns"
+  ],
+  "nets": 425,
+  "added_netlist_pins": {
+    "TX_1V1": "C170.1",
+    "GND": "C170.2"
+  },
+  "BOM_rows": 307,
+  "CPL_rows": 276,
+  "C80_and_C170_bom": {
+    "C80": {
+      "Reference": "C80",
+      "Value": "22u 6.3V X5R",
+      "Footprint": "x61:C_Murata_0402_0p50x0p62",
+      "Manufacturer": "Murata",
+      "MPN": "GRM155R60J226ME11D",
+      "MaxHeight_mm": "0.70",
+      "DNP": ""
+    },
+    "C170": {
+      "Reference": "C170",
+      "Value": "100n 10V X7S",
+      "Footprint": "x61:C_0201_TDK_C0603_dense",
+      "Manufacturer": "TDK",
+      "MPN": "C0603X7S1A104K030BC",
+      "MaxHeight_mm": "0.33",
+      "DNP": ""
+    }
+  },
+  "C80_and_C170_cpl": {
+    "C80": {
+      "Ref": "C80",
+      "Val": "22u 6.3V X5R",
+      "Package": "C_Murata_0402_0p50x0p62",
+      "PosX": "118.650000",
+      "PosY": "-106.980000",
+      "Rot": "0.000000",
+      "Side": "bottom"
+    },
+    "C170": {
+      "Ref": "C170",
+      "Val": "100n 10V X7S",
+      "Package": "C_0201_TDK_C0603_dense",
+      "PosX": "118.750000",
+      "PosY": "-107.750000",
+      "Rot": "0.000000",
+      "Side": "bottom"
+    }
+  },
+  "layout": {
+    "C170_bottom_courtyard_gaps_mm": {
+      "C80": 0.0450000000000017,
+      "R116": 0.3050000000000068,
+      "R117": 0.3650000000000091
+    },
+    "C80_max_height_mm": 0.7,
+    "C170_max_height_mm": 0.33,
+    "T10_pour_area_mm2": 1.3143901864795111,
+    "T10_power_copper_gap_mm": 0.14579981882753337,
+    "T10_power_copper_gap_net": "VIN_PROTECTED",
+    "T10_power_drill_gap_mm": 0.25050010351210383,
+    "T10_power_drill_gap_net": "VIN_PROTECTED"
+  },
+  "angle_screen": {
+    "before": 429,
+    "candidate": 425,
+    "new_sharp_two_track_joins": 0
+  },
+  "fabrication_only_CPL_records_excluded": [
+    "J1",
+    "J2"
+  ],
+  "quote_BOM_and_CPL_rows": 274,
+  "model": {
+    "comparison_source_mOhm": [
+      5,
+      35,
+      45
+    ],
+    "FEM_max_triangle_area_mm2": [
+      0.024,
+      0.012
+    ],
+    "total_load_mA": 300,
+    "load_upper_limits_mA": [
+      300,
+      100,
+      30,
+      60
+    ],
+    "edge_us": [
+      0.5,
+      10
+    ],
+    "baseline": {
+      "T10": {
+        "5": {
+          "cases": 64,
+          "upper_margin_mV": [
+            12.322308,
+            0.814525,
+            2.928564,
+            1.215965
+          ],
+          "monitor_margin_mV": [
+            19.506381,
+            17.056237,
+            16.729019,
+            16.081585
+          ]
+        },
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.491915,
+            1.520252,
+            1.797582,
+            0.708253
+          ],
+          "monitor_margin_mV": [
+            4.127844,
+            4.021368,
+            1.431374,
+            1.096688
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.634463,
+            2.370746,
+            2.075993,
+            1.211775
+          ],
+          "monitor_margin_mV": [
+            -0.671529,
+            -0.008811,
+            -3.134002,
+            -3.442243
+          ]
+        }
+      },
+      "T7": {
+        "35": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.491915,
+            1.520252,
+            1.797582,
+            0.708253
+          ],
+          "monitor_margin_mV": [
+            4.127844,
+            4.021368,
+            1.431374,
+            0.640908
+          ]
+        },
+        "45": {
+          "cases": 64,
+          "upper_margin_mV": [
+            11.634463,
+            2.370746,
+            2.075993,
+            1.211775
+          ],
+          "monitor_margin_mV": [
+            -0.671529,
+            -0.008811,
+            -3.134002,
+            -3.898023
+          ]
+        }
+      },
+      "T10_AC": {
+        "bulk_uF": 5.0,
+        "transfer_2p2MHz_dB": -52.450372202219945,
+        "load_Z_2p2MHz_mOhm": 10.852099556547639,
+        "maximum_transfer_1_to_8MHz_dB": -40.93125246842795,
+        "maximum_transfer_frequency_MHz": 1.0
+      }
+    },
+    "candidate": {
+      "T10_120R_low_C": {
+        "source_reservoir_uF": 19.19,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.430348,
+              0.901392,
+              3.4969,
+              3.601943
+            ],
+            "monitor_margin_mV": [
+              19.594398,
+              17.060949,
+              17.26585,
+              18.495961
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.547886,
+              1.977985,
+              2.452469,
+              3.170984
+            ],
+            "monitor_margin_mV": [
+              4.315418,
+              4.081348,
+              2.450795,
+              3.601922
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.774878,
+              2.967833,
+              2.661709,
+              3.793283
+            ],
+            "monitor_margin_mV": [
+              -0.343717,
+              -0.02175,
+              -2.19851,
+              -0.900234
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.06652180064745,
+          "load_Z_2p2MHz_mOhm": 9.229020486948665,
+          "maximum_transfer_1_to_8MHz_dB": -43.192363562177015,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T7_120R_low_C": {
+        "source_reservoir_uF": 19.19,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T7",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.430348,
+              0.901392,
+              3.4969,
+              3.601943
+            ],
+            "monitor_margin_mV": [
+              19.594398,
+              17.060949,
+              17.26585,
+              18.040181
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.547886,
+              1.977985,
+              2.452469,
+              3.170984
+            ],
+            "monitor_margin_mV": [
+              4.315418,
+              4.081348,
+              2.450795,
+              3.146142
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.774878,
+              2.967833,
+              2.661709,
+              3.793283
+            ],
+            "monitor_margin_mV": [
+              -0.343717,
+              -0.02175,
+              -2.19851,
+              -1.356014
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.066521800649774,
+          "load_Z_2p2MHz_mOhm": 16.823784675604898,
+          "maximum_transfer_1_to_8MHz_dB": -43.19236356217806,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_60R_low_C": {
+        "source_reservoir_uF": 19.19,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "Y600",
+          "Y600"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.658567,
+              1.132304,
+              7.233102,
+              7.443008
+            ],
+            "monitor_margin_mV": [
+              19.792097,
+              17.306197,
+              20.757883,
+              22.176696
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.254821,
+              2.371806,
+              7.488748,
+              8.319867
+            ],
+            "monitor_margin_mV": [
+              4.784596,
+              4.637941,
+              6.469158,
+              8.082914
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.306125,
+              3.357827,
+              8.217126,
+              8.939139
+            ],
+            "monitor_margin_mV": [
+              -0.036523,
+              0.691814,
+              2.115125,
+              3.818322
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -47.46905791350444,
+          "load_Z_2p2MHz_mOhm": 9.229526820465123,
+          "maximum_transfer_1_to_8MHz_dB": -36.554431282782666,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T7_60R_low_C": {
+        "source_reservoir_uF": 19.19,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "Y600",
+          "Y600"
+        ],
+        "ball": "T7",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.658567,
+              1.132304,
+              7.233102,
+              7.443008
+            ],
+            "monitor_margin_mV": [
+              19.792097,
+              17.306197,
+              20.757883,
+              21.720916
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.254821,
+              2.371806,
+              7.488748,
+              8.319867
+            ],
+            "monitor_margin_mV": [
+              4.784596,
+              4.637941,
+              6.469158,
+              7.627133
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.306125,
+              3.357827,
+              8.217126,
+              8.939139
+            ],
+            "monitor_margin_mV": [
+              -0.036523,
+              0.691814,
+              2.115125,
+              3.362542
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -47.46905791350671,
+          "load_Z_2p2MHz_mOhm": 16.824485593904107,
+          "maximum_transfer_1_to_8MHz_dB": -36.55443128278374,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_120R_low_output_high_C": {
+        "source_reservoir_uF": 19.19,
+        "C80_effective_uF": 13.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.537989,
+              1.077819,
+              4.217166,
+              6.200926
+            ],
+            "monitor_margin_mV": [
+              19.729293,
+              17.143696,
+              17.880139,
+              20.926012
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.017479,
+              2.639184,
+              3.863819,
+              6.29239
+            ],
+            "monitor_margin_mV": [
+              4.759281,
+              4.282131,
+              3.250168,
+              6.507486
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.396176,
+              3.793853,
+              4.310528,
+              7.021102
+            ],
+            "monitor_margin_mV": [
+              0.118332,
+              0.216389,
+              -1.280773,
+              2.11469
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.107999844138675,
+          "load_Z_2p2MHz_mOhm": 9.191350617129157,
+          "maximum_transfer_1_to_8MHz_dB": -43.26696286974403,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_120R_high_output_low_C": {
+        "source_reservoir_uF": 50.0,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.440208,
+              0.921939,
+              3.517722,
+              3.622959
+            ],
+            "monitor_margin_mV": [
+              19.603164,
+              17.076188,
+              17.28367,
+              18.509877
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.227662,
+              2.779778,
+              3.47826,
+              4.125648
+            ],
+            "monitor_margin_mV": [
+              4.833218,
+              4.558409,
+              2.997815,
+              4.249327
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.852676,
+              4.149804,
+              4.23575,
+              5.216796
+            ],
+            "monitor_margin_mV": [
+              0.453347,
+              0.669867,
+              -1.37726,
+              0.056788
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.06652180064745,
+          "load_Z_2p2MHz_mOhm": 9.229020486948665,
+          "maximum_transfer_1_to_8MHz_dB": -43.192363562177015,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_120R_high_C": {
+        "source_reservoir_uF": 50.0,
+        "C80_effective_uF": 13.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.546666,
+              1.096726,
+              4.245606,
+              6.217098
+            ],
+            "monitor_margin_mV": [
+              19.737058,
+              17.157948,
+              17.897794,
+              20.936822
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.614024,
+              3.345854,
+              4.80166,
+              7.047105
+            ],
+            "monitor_margin_mV": [
+              5.207967,
+              4.707027,
+              3.780836,
+              7.020845
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              13.044982,
+              4.50876,
+              5.694305,
+              8.1554
+            ],
+            "monitor_margin_mV": [
+              0.607073,
+              0.83546,
+              -0.502293,
+              2.878368
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.107999844138675,
+          "load_Z_2p2MHz_mOhm": 9.191350617129157,
+          "maximum_transfer_1_to_8MHz_dB": -43.26696286974403,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T7_120R_high_C": {
+        "source_reservoir_uF": 50.0,
+        "C80_effective_uF": 13.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T7",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.546666,
+              1.096726,
+              4.245606,
+              6.217098
+            ],
+            "monitor_margin_mV": [
+              19.737058,
+              17.157948,
+              17.897794,
+              20.481042
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.614024,
+              3.345854,
+              4.80166,
+              7.047105
+            ],
+            "monitor_margin_mV": [
+              5.207967,
+              4.707027,
+              3.780836,
+              6.565064
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              13.044982,
+              4.50876,
+              5.694305,
+              8.1554
+            ],
+            "monitor_margin_mV": [
+              0.607073,
+              0.83546,
+              -0.502293,
+              2.422587
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.10799984414088,
+          "load_Z_2p2MHz_mOhm": 16.78649383085289,
+          "maximum_transfer_1_to_8MHz_dB": -43.26696286974528,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_120R_C12_low_C": {
+        "source_reservoir_uF": 25.75,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "S121",
+          "S121"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.431909,
+              0.905426,
+              3.500228,
+              3.605801
+            ],
+            "monitor_margin_mV": [
+              19.595801,
+              17.064104,
+              17.268994,
+              18.498605
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.674115,
+              2.146565,
+              2.624868,
+              3.359715
+            ],
+            "monitor_margin_mV": [
+              4.412183,
+              4.195901,
+              2.549462,
+              3.730899
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              11.982867,
+              3.222639,
+              2.936711,
+              4.082664
+            ],
+            "monitor_margin_mV": [
+              -0.18895,
+              0.140344,
+              -2.046034,
+              -0.704656
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -54.06652180064745,
+          "load_Z_2p2MHz_mOhm": 9.229020486948665,
+          "maximum_transfer_1_to_8MHz_dB": -43.192363562177015,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      },
+      "T10_60R_C12_low_C": {
+        "source_reservoir_uF": 25.75,
+        "C80_effective_uF": 5.0,
+        "bead_codes": [
+          "S121",
+          "Y600",
+          "Y600"
+        ],
+        "ball": "T10",
+        "margins": {
+          "5": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.661042,
+              1.136371,
+              7.237658,
+              7.44798
+            ],
+            "monitor_margin_mV": [
+              19.794087,
+              17.309236,
+              20.760956,
+              22.180088
+            ]
+          },
+          "35": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.357958,
+              2.545066,
+              7.714519,
+              8.477403
+            ],
+            "monitor_margin_mV": [
+              4.872473,
+              4.747331,
+              6.600738,
+              8.227872
+            ]
+          },
+          "45": {
+            "cases": 64,
+            "upper_margin_mV": [
+              12.476905,
+              3.621291,
+              8.561548,
+              9.185003
+            ],
+            "monitor_margin_mV": [
+              0.09604,
+              0.853471,
+              2.314564,
+              4.032792
+            ]
+          }
+        },
+        "ac": {
+          "bulk_uF": 5.0,
+          "transfer_2p2MHz_dB": -47.46905791350444,
+          "load_Z_2p2MHz_mOhm": 9.229526820465123,
+          "maximum_transfer_1_to_8MHz_dB": -36.554431282782666,
+          "maximum_transfer_frequency_MHz": 1.0
+        }
+      }
+    }
+  }
+}
