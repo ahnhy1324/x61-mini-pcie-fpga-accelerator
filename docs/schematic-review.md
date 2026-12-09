@@ -4,13 +4,13 @@
 
 KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `docs/schematics/history`는 초기 A3 전체 17장과 당시 전원·미사용 핀 발췌 5장을 보관합니다. 현행 전원·FPGA·USB 회로를 검토할 때는 위 현행 PDF의 해당 시트 번호로 이동합니다. [현행 A3 KiCad 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro) · [이전 A3 전체본](schematics/history/x61-accelerator-A3-baseline.pdf)
 
-현행 A3의 회로도에서 418개 넷과 308개 부품 기록을 비교했습니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 검증 기록](data/a3-schematic-flow-review.json) · [B1 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)
+현행 A3의 XML 넷리스트에서 308개 부품과 420개 넷 항목을 대조했습니다. KiCad가 개별 NC 핀에 붙이는 항목 271개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [현행 A3 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) · [B1 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)
 
 ## 첫 페이지와 파일을 읽는 방법
 
 가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 16개 상자는 2–17페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
 
-[통합 검토 화면](../review/index.html)은 현행 카드 17장과 벤치 5장을 개별 선택할 수 있습니다. PNG는 실제 KiCad PDF의 각 페이지를 렌더하며, 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
+[통합 검토 화면](../review/index.html)은 현행 카드 17장과 벤치 5장을 개별 선택할 수 있습니다. 각 시트에서 해당 페이지의 벡터 PDF와 편집용 KiCad 원본으로 이동합니다. PNG는 실제 KiCad PDF에서 렌더합니다. 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
 
 | 카드 PDF | 회로 파일 | 내용 |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-09T09:56:45+09:00",
+  "generatedAt": "2026-12-09T10:40:52+09:00",
   "status": "REVIEW_ONLY_NOT_FOR_FABRICATION",
   "draft": false,
   "kicadVersion": "9.0.7",
@@ -4173,7 +4173,7 @@
           "bytes": 11270
         },
         {
-          "path": "card-REVIEW_ONLY-gerber-drill.zip",
+          "path": "../docs/archive/a3-baseline/card-REVIEW_ONLY-gerber-drill.zip",
           "kind": "검토용 CAM ZIP",
           "label": "card-REVIEW_ONLY-gerber-drill.zip",
           "sha256": "db2f67ac2db5ae36c349f563a2f5b448ff00d47f4f87116c26da905d7528a7f0",
@@ -4471,7 +4471,7 @@
           "value": "전체 KiCad 연결 그래프 사용. DRC 보고서 표시 상한과 별도로 집계합니다."
         }
       ],
-      "archive": "card-REVIEW_ONLY-gerber-drill.zip"
+      "archive": "../docs/archive/a3-baseline/card-REVIEW_ONLY-gerber-drill.zip"
     },
     {
       "id": "bench",
@@ -4572,21 +4572,25 @@
         {
           "label": "Mini PCIe 시험 위치 · 전체 조립 사선",
           "path": "3d/bench-mechanics/assembly-mini-oblique.png",
+          "step": "3d/bench-mechanics/assembly-mini.step.zip",
           "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
         },
         {
           "label": "Mini PCIe 시험 위치 · 전체 조립 평면",
           "path": "3d/bench-mechanics/assembly-mini-top.png",
+          "step": "3d/bench-mechanics/assembly-mini.step.zip",
           "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
         },
         {
           "label": "일반 PCIe 시험 위치 · 전체 조립 사선",
           "path": "3d/bench-mechanics/assembly-cem-oblique.png",
+          "step": "3d/bench-mechanics/assembly-cem.step.zip",
           "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
         },
         {
           "label": "일반 PCIe 시험 위치 · 전체 조립 평면",
           "path": "3d/bench-mechanics/assembly-cem-top.png",
+          "step": "3d/bench-mechanics/assembly-cem.step.zip",
           "note": "공식 Pi 5와 실제 KiCad PCB, 설계한 베이스·지지대의 명목 조립. FFC는 공간 모델이며 고정 나사·조립 공차는 도면을 확인하십시오."
         },
         {
@@ -6080,7 +6084,7 @@
     "schematicsSha256": "4644bbd356f4c887d544a147146fc352c2521d48565f17c340d9f09621b725fc"
   },
   "assetCheck": {
-    "pathsChecked": 162,
+    "pathsChecked": 164,
     "missing": []
   }
 }

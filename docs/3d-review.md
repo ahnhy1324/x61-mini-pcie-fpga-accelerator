@@ -2,7 +2,7 @@
 
 현행 카드 A3와 벤치 B1의 조립을 검토합니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 모델의 실제 패드 대응과 방향을 검사했습니다. [추가 모델 상태](card-model-sources.md)
 
-현행 A3의 패키지·장착면·높이는 아래 STEP 측정표에서 확인합니다. `review/data/models.json`의 카드 항목은 이전 A3 기준판의 3D 비교 화면에서 사용합니다.
+현행 A3의 패키지·장착면·높이는 아래 STEP 측정표에서 확인합니다. `review/data/models.json`의 카드 항목은 이전 A3 기준판의 모델 기록입니다.
 
 ## 현행 A3 X61 장착 공간
 
@@ -88,8 +88,8 @@ X61 본체·WWAN 슬롯 주변 구조·케이블은 모델링하지 않았습니
 
 첫 명령은 PCB를 저장하지 않고 모델 설정과 경로·기하 자료를 검사하여 JSON을 갱신합니다. `--render`는 실제 PNG와 DNP 제외 STEP을 출력하며 `--project`로 보드를 선택합니다. `--apply-models`는 설정된 reference의 모델 블록을 수정하는 별도 작업이므로 단순 출력 갱신과 구분합니다.
 
-[model-only-change-check.json](../review/3d/model-only-change-check.json)은 과거 모델 교체 당시 비모델 토큰 동일성을 기록한 자료입니다. 이후 A3 배선·회로·부품 추가가 없었다는 증거가 아닙니다. 현재 대응은 각 보고서의 원본 SHA로 확인합니다. 생성기는 공통 모델 binding을 적용하고 추가 모델은 저장소 상대 경로를 사용합니다. `APPROX_*.step` 초기 외곽 파일은 미사용 이력으로 보존하며 실제 채택 모델로 집계하지 않습니다.
+[model-only-change-check.json](../review/3d/model-only-change-check.json)은 과거 모델 교체 당시 비모델 토큰 동일성을 기록한 자료입니다. 이후 A3 배선·회로·부품 추가가 없었다는 증거가 아닙니다. 현행 A3 STEP과 부품 배치는 위 검토 패키지에서 엽니다. 생성기는 공통 모델 binding을 적용하고 추가 모델은 저장소 상대 경로를 사용합니다. `APPROX_*.step` 초기 외곽 파일은 미사용 이력으로 보존하며 실제 채택 모델로 집계하지 않습니다.
 
-일반 KiCad 모델 라이브러리는 설치되어 있습니다. 추가 IC는 유통사 CAD와 공식 도면 기반 패키지 모델을 사용하며, 출처·권리 조건·패드 대응·형상 검증을 별도로 기록했습니다. 카드의 최종 3D 모델 완성 상태는 [모델 목록](../review/data/models.json)을 기준으로 합니다.
+일반 KiCad 모델 라이브러리는 설치되어 있습니다. 추가 IC는 유통사 CAD와 공식 도면 기반 패키지 모델을 사용하며, 출처·권리 조건·패드 대응·형상 검증을 별도로 기록했습니다. 현행 A3 269개 실장 부품의 모델 위치와 높이는 [조립 STEP 검사](data/a3-x61-fit.json)에 있습니다. [B1 모델 목록](../review/data/models.json)에서 캐리어 부품별 모델을 확인합니다.
 
 원본 STEP/ZIP 및 출처·권리 고지는 [vendor/README.md](../review/3d/vendor/README.md)와 [THIRD_PARTY.md](../THIRD_PARTY.md)에 있다. 제조사 CAD의 명목 형상과 배포처 라이브러리를 구분하며, 다운로드한 원본 STEP은 변형하지 않았다.

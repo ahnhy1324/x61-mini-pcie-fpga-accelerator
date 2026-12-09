@@ -114,13 +114,13 @@ Sheet 10–13에서는 외부 USB-C 전원 허가, 전류 제한, 벅 출력과 
 
 Sheet 14–17의 제목, 넷 라벨 방향과 본문 글자 크기를 통일했다. U20의 감지 입력을 왼쪽, 출력과 타이머를 오른쪽에 배치했다. U22의 입력 쌍과 해당 출력은 같은 높이에서 읽히며, 네 감시 출력과 TP35–TP38 사이를 선으로 연결했다. U43의 REF·PG 묶음과 CT2의 C147/C166 병렬은 실제 연결선과 접속점으로 표현했다. Sheet 17에서 일곱 넷타이의 픽업 핀과 각각의 분압기 입력을 확인할 수 있다. CORE의 같은 넷 분기는 C71.1, 전용 비아 위치와 R102.1을 표시했다. KiCad XML에서 기존 418개 넷과 308개 부품 기록을 전수 대조했으며 ERC, DRC, 미연결, 회로도 대조는 각 0건이다. [4장 벡터 PDF](../review/a3-direct-monitor/A3-power-sheets-14-17.pdf) · [수정 전후](../review/a3-direct-monitor/a3-power-schematic-comparison.png) · [검증 파일 해시](data/a3-power-schematic-layout-review.json)
 
-## 최신 A3 항목별 판정
+## 현행 A3 항목별 판정
 
-[확대 도면과 양면 3D 검토 화면](../review/index.html#current-a3) · [검증 JSON과 각 파일의 해시](data/a3-p0-p2-reverification.json) · [PCBWay 견적용 CAM](../review/a3-routed-cam-rfq.zip)
+[확대 도면과 양면 3D 검토 화면](../review/index.html#current-a3) · [현행 넷리스트와 CAM 검증](data/a3-routed-review.json) · [PCBWay 견적용 CAM](../review/a3-routed-cam-rfq.zip)
 
 | 요청 | 수정·판정 | 검증 |
 |---|---|---|
-| P0-1 JTAG | Sheet 3에서 J2와 U1의 라벨 분리를 다시 확인하고 U16 경유를 주석에 명시했다. FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [JTAG·USB 벡터 PDF](../review/a3-direct-monitor/A3-JTAG-USB-sheets.pdf) |
+| P0-1 JTAG | Sheet 3에서 J2와 U1의 라벨 분리를 다시 확인하고 U16 경유를 주석에 명시했다. FPGA TDO 쪽에는 R59가 직렬이다. | J2.3/4/5/6 → U16.16/3/9/12, 격리 입력 U16.13까지 넷리스트 대조. [구성 시트 3](schematics/x61-accelerator-A3-current.pdf#page=3) · [JTAG MUX 시트 13](schematics/x61-accelerator-A3-current.pdf#page=13) |
 | P0-2 USB D− | Sheet 11에서 R45 주위의 VBUS 중복 라벨이 제거된 상태를 확인했다. VBUS 전원 라벨은 C90의 전원 쪽에 있다. | R45.1–J3.A7/B7는 `USB_DM_PORT`, R45.2–U11.6은 `USB_DM`. 양쪽 모두 VBUS 핀과 분리. |
 | P0-3 USB 1.5 A | U12.7 OUT1을 유지했다. 1.5 A에서 OUT1/OUT2는 **L/H**, 3.0 A에서 **L/L**, 기본 전류에서 **H/L**, 분리 상태에서 **H/H**다. | Sheet 11에 기본 전류에서도 OUT2가 LOW임을 명시했다. U30.1은 U12.7 OUT1, U30.6은 USB_PWREN_N, U30.3은 USB_AUX3V3에 연결된다. 두 LOW 조건은 OUT1과 USB_PWREN_N에 적용된다. 기본 전류와 USB suspend에서는 주 전원 허가가 꺼지는 설계다. [TUSB320LAI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [SN74LVC1G98 표 7-1](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf#page=10) |
 | P0-4 CAM | 최신 PCB에서 Gerber 15개와 PTH/NPTH 두 파일을 다시 출력했다. | 독립 파서에서 8층, U1 381개 구리 플래시와 마스크, 전면 X2 패드 플래시 654개, 홀·슬롯 651개를 대조했다. 동박 Ø0.40 mm와 마스크 개구 Ø0.55 mm가 공통 좌표에 맞는다. Gerbonara는 드릴의 G90 위치 두 곳과 RoundRect 아퍼처 매크로 인수에 경고를 냈다. 홀·슬롯 좌표와 U1 개구는 일치했다. [동일 좌표의 전면 오버레이](../review/a3-direct-monitor/a3-routed-cam-registration.png) · [CAM과 검사 원본](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip) |
@@ -130,8 +130,8 @@ Sheet 14–17의 제목, 넷 라벨 방향과 본문 글자 크기를 통일했�
 | P1-8 Cff·CT·FAULT | C6/C10 1.2 nF, C15 3.3 nF의 주문품번을 KiCad에서 확인했다. C152는 Rev. N의 시험점인 **130 pF C0G ±1%**를 채택했다. | C152 시험점 지연 0.75/1.25/1.75 ms. `R15.1=SELECTED_3V3`, `R15.2=U2.4=TP6.1` 확인. Cff 로드 스텝·시동 파형 계측은 남아 있다. [TI TPS3808 Rev. N](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) |
 | P1-9 REFCLK·FT232H | R1/R2 DNP, C3/C4 후단 U1.Y11/Y12를 확인했다. Sheet 12에 비드 후단 100 nF, 4.7 µF N.F. 및 USB 고속 열거 시 전원 계측을 명시했다. | 내부 REFCLK 종단·DC 바이어스 및 수신 파형을 브링업에서 확인한다. FTDI의 5 V 버스 전원 예에서 두 4.7 µF가 N.F.로 표시된 도면을 확인했다. [FTDI Figure 6.1](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) |
 | P1-10 기구·실크 | R133을 이동해 왼쪽 체결홀의 Ø5.80 mm 기준 방사 여유를 0.046→0.143 mm, R22의 끝단 이격을 5.395→5.455 mm로 확보했다. Full-Mini 전면 3.20 mm, 키 4.20 mm, 하면 5.10 mm 구역의 부품 간섭은 0건이다. | 최신 STEP에서 5.60 mm 가정의 최인접 몸체는 R120이며 여유는 0.100 mm다. 하면 U2 하나의 도면 최대 높이 1.45 mm가 1.35 mm 한도를 초과한다. J3는 라미네이트 하면에서 0.3512 mm 돌출된다. [현행 기구 판정](a3-x61-fit.md) 양쪽 5.80 mm 사각 체결 구역에서 실장 외곽과 8층 동박의 침범은 0건이다. VBUS 표기 부근 TP12는 노출 측정점이고 D5(2핀)와 U30(6핀)은 실장한다. D1/D2(PG)/D3도 실장하며 R1/R2는 DNP다. 조립 견적용 CPL은 J1·J2 동박 구조를 제외한 269개다. [조립 견적 자료](../review/a3-routed-assembly-quote.zip) [여유 전후 확대](../review/a3-direct-monitor/mechanical-clearance.png) · [전면 3D](../review/a3-direct-monitor/a3-routed-assembly-top.png) · [하면 3D](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) |
-| P2 Sheet 4·7–8 | U1 381개 볼을 Lattice 기종 핀표와 이전표 2종, 최신 XML 넷리스트, KiCad 실장 랜드까지 전수 대조했다. 모든 VCCIO 뱅크를 1.8 V에 연결했고 전원·접지 136개 볼이 공급원 또는 기준 접지까지 이어진다. 222개 의도적 미연결 랜드에는 동박 연결이 없다. | [FPGA 볼 지도와 공급원 확인](a3-fpga-ball-review.md) · [Sheet 4·7·8 확대 벡터 PDF](../review/a3-direct-monitor/A3-FPGA-power-unused-detail.pdf) · [볼별 검증 JSON](data/a3-fpga-balls.json) |
-| P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 7개 Kelvin 넷타이와 CORE 전용 감지선을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 현행 A3와 B1의 넷리스트로 전원·구성·리셋 경로를 대조했다. 아날로그 지연 소계 **90.788 ms**, TI 식 고정항에 대한 민감도 **92.288 ms**다. 실물 파형으로 SPI 플래시와 호스트별 Detect 시한을 확인한다. [지연 및 넷리스트 증빙](power-startup-timing.md) · [계측·판정 입력](a3-b1-bring-up.md#시간-기록과-판정) |
+| P2 Sheet 4·7–8 | U1 381개 볼을 Lattice 기종 핀표와 이전표 2종, 최신 XML 넷리스트, KiCad 실장 랜드까지 전수 대조했다. 모든 VCCIO 뱅크를 1.8 V에 연결했고 전원·접지 136개 볼이 공급원 또는 기준 접지까지 이어진다. 222개 의도적 미연결 랜드에는 동박 연결이 없다. | [FPGA 볼 지도와 공급원 확인](a3-fpga-ball-review.md) · [전원 시트 4](schematics/x61-accelerator-A3-current.pdf#page=4) · [미사용 핀 시트 7](schematics/x61-accelerator-A3-current.pdf#page=7) · [미사용 핀 시트 8](schematics/x61-accelerator-A3-current.pdf#page=8) · [볼별 검증 JSON](data/a3-fpga-balls.json) |
+| P2 Sheet 14–15 | U20의 0.400 V 및 U43의 0.500 V 문턱과 7개 Kelvin 넷타이와 CORE 전용 감지선을 확인했다. 과전압 한계는 각 레귤레이터의 출력 예산에 반영돼 있으며 독립 OV 비교기는 없다. | 현행 A3와 B1의 넷리스트로 전원·구성·리셋 경로를 대조했다. 아날로그 지연 소계 **90.788 ms**, TI 식 고정항에 대한 민감도 **92.288 ms**다. 실물 파형으로 SPI 플래시와 호스트별 Detect 시한을 확인한다. [감시 시트 14](schematics/x61-accelerator-A3-current.pdf#page=14) · [감시 시트 15](schematics/x61-accelerator-A3-current.pdf#page=15) · [지연 및 넷리스트 증빙](power-startup-timing.md) · [계측·판정 입력](a3-b1-bring-up.md#시간-기록과-판정) |
 
 8층 NTC 시험 PCB의 후속 배선은 센서 바이어스와 필터·바이패스·문턱 저항의 접지를 연결했다. 형상 DRC와 회로도 대조는 0건이며 미연결은 22 → 16건이다. [고정 폭 배선과 독립 CAM 검증](power-startup-timing.md#ntc-시험-pcb의-센서기준-저항-배선)
 
@@ -157,7 +157,7 @@ P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지
 
 - **열 보호.** 센서 85°C 명목 설정에서는 센서 자체 오차만 적용해도 차단점이 87°C에 이를 수 있다. U1의 접합 상한은 85°C이다. X61 장착 상태에서 연속 부하의 접합 온도 추정, U42 국부 온도, 차단까지의 과도 상승을 함께 재기 전에는 60/50°C를 적용한다. [열 측정 조건](thermal-environment-design.md)
 - **입력 전류와 Cff.** R13 = 20 kΩ이면 제한은 1.190–1.388 A, 16.9 kΩ이면 1.413–1.626 A다. 슬롯의 3.3 V 공급과 케이블을 뺀 상태의 전원 투입에서 돌입 및 U2 제한을 계측한다. C6/C10/C15는 데이터시트 식에 근거한 초기 실장값이다. 각 레일의 부하 인가·해제와 전원 상승에서 오버슈트·링잉을 확인하고, 같은 패드에서 용량 변경 및 DNP 결과를 비교할 수 있다. [입력 돌입과 테스트 포인트](card-input-operating-envelope.md#배선-완료판의-입력-여유) · [TI TPS62825A](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
-- **장착.** X61 WWAN 추정 슬롯의 FRU, 실장 옵션, 스탠드오프 높이, 소켓 몸체, 나사 머리와 와셔를 확인한다. J3 쉘의 0.385 mm 돌출과 하면 5.60 mm 삽입 여유 가정이 실물 검사 대상이다. USB-C 시험은 카드를 X61에서 분리해 수행한다. [X61 슬롯 근거](host-validation.md) · [장착 및 브링업 계측](a3-b1-bring-up.md)
+- **장착.** X61 WWAN 추정 슬롯의 FRU, 실장 옵션, 스탠드오프 높이, 소켓 몸체, 나사 머리와 와셔를 확인한다. 현행 STEP의 J3 쉘 돌출 0.3512 mm와 하면 5.60 mm 삽입 여유 가정이 실물 검사 대상이다. USB-C 시험은 카드를 X61에서 분리해 수행한다. [X61 슬롯 근거](host-validation.md) · [장착 및 브링업 계측](a3-b1-bring-up.md)
 
 ### 최신 Sheet 14–15의 저전압 설정과 PCB 연결
 
@@ -186,25 +186,25 @@ P1-6과 P2 기동 여유를 함께 개선하는 LM57 시험 회로의 외부 지
 
 ## 8층 기준판과 수정 이력
 
-아래 기록의 기준판은 트랙 5,789개, 비아 647개이며 해당 판본의 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [기준판 Gerber·PTH/NPTH·IPC-D-356](../review/a3-cam-rfq.zip) · [기준판 BOM·CPL](../review/a3-assembly-review.zip)
+아래 기록의 기준판은 트랙 5,789개, 비아 647개이며 해당 판본의 ERC, DRC, 미연결 및 회로도–PCB 불일치는 각 0건이다. [기준판 통합 검토](../review/routing.html#a3-review) · [기준판 Gerber·PTH/NPTH·IPC-D-356](archive/a3-baseline/a3-cam-rfq.zip) · [기준판 BOM·CPL](archive/a3-baseline/a3-assembly-review.zip)
 
 | 요청 | 8층 기준판의 판정과 증빙 |
 |---|---|
 | P0-1 JTAG | 4개 J2 넷과 4개 FPGA 넷을 별개로 검사했다. TDO에는 R59가 직렬이며 U16의 active-low EN에 격리 신호가 들어간다. Sheet 3에 U16 경유를 명시했다. |
 | P0-2 D− | R45 양쪽이 VBUS와 분리됐다. 기존에 옮긴 VBUS 전원 라벨 위치와 USB 전원 넷을 재확인했다. |
 | P0-3 USB 1.5 A | U12.7 OUT1 유지. TI Table 3에서 1.5 A는 **L/H**, 3 A는 **L/L**이다. 기본 전류 또는 미접속은 OUT1이 H다. U30에는 브리지의 PWREN_N도 들어간다. |
-| P0-4 CAM | 이전 작업본은 다른 Gerber 15개와 657개의 드릴·슬롯을 포함했다. 이 작업본을 현행 출력 폴더 밖으로 옮겼으며, 현행판을 재출력해 U1 동박·마스크 각 381개, 전면 X2 패드 위치 647개, 드릴·슬롯 653개를 독립 파서로 대조했다. |
-| P0-5 내층 배선 | `In2.Cu`의 `USB_MAIN_3V3` 3구간을 0.30 mm 균일 폭으로 재작성했다. 선분은 **54→18개**, 각 구간의 인접 동박 최소 간격은 **0.1350 / 0.1485 / 0.1310 mm**다. In2를 수정했을 때 Gerber/Drill 17개 가운데 형상이 바뀐 파일은 In2 한 장이었다. 이번 재출력의 17개 형상은 그 수정판과 일치한다. [전후 확대](../review/assets/artwork/card/coordinate-overlays/usb-inner-cleanup.png) |
+| P0-4 CAM | 이전 작업본은 다른 Gerber 15개와 657개의 드릴·슬롯을 포함했다. 기준판을 다시 출력해 U1 동박·마스크 각 381개, 전면 X2 패드 위치 647개, 드릴·슬롯 653개를 독립 파서로 대조했다. |
+| P0-5 내층 배선 | `In2.Cu`의 `USB_MAIN_3V3` 3구간을 0.30 mm 균일 폭으로 재작성했다. 선분은 **54→18개**, 각 구간의 인접 동박 최소 간격은 **0.1350 / 0.1485 / 0.1310 mm**다. In2를 수정했을 때 Gerber/Drill 17개 가운데 형상이 바뀐 파일은 In2 한 장이었다. 기준판 재출력의 17개 형상을 해당 수정판과 대조했다. [전후 확대](../review/assets/artwork/card/coordinate-overlays/usb-inner-cleanup.png) |
 | P1-6 열 | 60/50°C 명목을 유지했다. 85°C 센서 상한과 FPGA 접합 한계가 겹쳐 X61 장착 계측 전에는 상향 근거가 부족하다. |
 | P1-7 전류 | TPS2553DBVR, R13 30.1 kΩ을 유지하고 R13 주문 품번을 BOM에 지정했다. 부품과 저항 공차를 포함한 계산은 **0.786–0.945 A**다. |
 | P1-8 Cff·CT·FAULT | C6/C10의 주문 품번을 지정했다. C152는 130 pF C0G 1%를 유지한다. 보증 시험점으로 사용할 수 있고 최솟값 128.7 pF는 TI의 명목 100 pF 기준 위다. R15의 SELECTED_3V3 풀업은 TP6·U2.4까지 대조했다. 필터 커패시터 교체로 모델의 부하 인가 여유가 개선됐지만 해제 시 상한 초과가 남았다. U3 전압과 감시기를 바꾸는 후속 회로도는 ERC 0건이며, 용량·배치·실물 측정이 남아 제작 채택은 보류했다. [과도응답](card-pdn-transient.md) · [필터 후보](card-serdes-filter-qualification.md) · [8층 120 Ω 시험판과 TX 바이패스](card-serdes-compact-filter.md) · [감시 회로 후보](card-core-monitor-candidate.md) · [8층 배치·켈빈 배선 시험](card-core-monitor-placement.md) |
 | P1-9 REFCLK·FT232H | R1/R2는 기본 DNP이며 둘 다 AC 커플링 앞이다. 뒤쪽에는 수신기 내부 DC 바이어스와 100 Ω 종단의 설정 및 파형 확인이 필요하다. FTDI의 5 V 버스 전원 회로도에 따라 VPHY/VPLL에 100 nF를 각각 실장한다. |
-| P1-10 기구·실크 | Full-Mini 맞물림 구역과 체결 영역은 아래 수치를 참조한다. U1/J3가 누락되던 3D 경로를 수정해 STEP·렌더를 새로 생성했다. VBUS 옆 U30과 D5 및 D1–D3는 실장 대상이며 R1/R2는 DNP다. [조립 사시도](../review/assets/3d/card-oblique.png) |
+| P1-10 기구·실크 | Full-Mini 맞물림 구역과 체결 영역은 아래 수치를 참조한다. U1/J3가 누락되던 3D 경로를 수정해 STEP·렌더를 새로 생성했다. VBUS 옆 U30과 D5 및 D1–D3는 실장 대상이며 R1/R2는 DNP다. [기준판 조립 사시도](../review/assets/3d/card-oblique.png) |
 | P2 전원·NC·감시 | 원래 4·7·8·14·15번 시트를 벡터 PDF와 240 dpi PNG로 내보냈다. 381볼 매핑, 8개 Kelvin 입력과 저전압 문턱을 대조했다. 아날로그 지연 소계는 86.309 ms이며 X61 cold boot의 시간 검증은 열려 있다. [5장 확대 PDF](schematics/history/x61-accelerator-A3-baseline-power-and-io.pdf) |
 
-이 8층 기준판의 ERC 오류·경고와 DRC 오류·경고·미연결·회로도 불일치는 각각 0건이다. 새 Gerber 15개와 PTH/NPTH Drill을 독립 파서로 읽어 동박 8층과 드릴·슬롯 653개를 대조했다. [치수·해시·넷 노드·볼별 결과](data/a3-review-findings.json) · [별도 CAM 대조 기록](data/a3-review-findings.json)
+이 8층 기준판의 ERC 오류·경고와 DRC 오류·경고·미연결·회로도 불일치는 각각 0건이다. 새 Gerber 15개와 PTH/NPTH Drill을 독립 파서로 읽어 동박 8층과 드릴·슬롯 653개를 대조했다. [기준판 치수·넷 노드·볼별 결과](data/a3-review-findings.json)
 
-검사 원본은 [KiCad ERC JSON](../review/fabrication/card-review-erc.json), [KiCad DRC JSON](../review/fabrication/card/REVIEW_ONLY_drc.json), [KiCad XML 넷리스트](../review/fabrication/card-review-netlist.xml)에서 확인할 수 있다. [검토 BOM](../hardware/x61_accel/bom-a2.csv)과 [SMT 실장 좌표](../review/fabrication/card-review-cpl.csv)는 269개 SMT 실장 대상을 대조한 자료다. `scripts/validate.ps1`에서 현재 배선과 원본 회로도를 함께 검사해 422개 넷, 번호 있는 패드 1,277개 및 지정 품번 62개를 대조했다.
+기준판 검사 원본은 [KiCad ERC JSON](../review/fabrication/card-review-erc.json), [KiCad DRC JSON](../review/fabrication/card/REVIEW_ONLY_drc.json), [KiCad XML 넷리스트](../review/fabrication/card-review-netlist.xml)에서 확인할 수 있다. [검토 BOM](../hardware/x61_accel/bom-a2.csv)과 [SMT 실장 좌표](../review/fabrication/card-review-cpl.csv)는 269개 SMT 실장 대상을 대조한 자료다. 이 검토 단계에서는 422개 넷, 번호 있는 패드 1,277개, 지정 품번 62개를 대조했다.
 
 ## 배선 중간판 재검증 이력
 
@@ -224,10 +224,10 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 
 ## 기준판 P0 상세
 
-1. **JTAG MUX.** J2.3/4/5/6은 별개 J2_TCK/TMS/TDI/TDO 넷이며, 접점 이외의 노드는 각각 U16.16/3/9/12다. U1.T5/U5/R5는 U16.2/5/7에서 신호를 받는다. U16.10에서 U1.V4까지의 TDO에는 R59가 직렬로 있다. U16.13의 EN_N은 U19.4와 R61.2에 연결한다. 현행 Sheet 3의 와이어는 라벨 끝에서 서로 분리된다. [Sheet 3](schematics/history/x61-accelerator-A3-baseline.pdf#page=3) · [Sheet 13](schematics/history/x61-accelerator-A3-baseline.pdf#page=13)
+1. **JTAG MUX.** J2.3/4/5/6은 별개 J2_TCK/TMS/TDI/TDO 넷이며, 접점 이외의 노드는 각각 U16.16/3/9/12다. U1.T5/U5/R5는 U16.2/5/7에서 신호를 받는다. U16.10에서 U1.V4까지의 TDO에는 R59가 직렬로 있다. U16.13의 EN_N은 U19.4와 R61.2에 연결한다. 기준판 Sheet 3의 와이어는 라벨 끝에서 서로 분리된다. [Sheet 3](schematics/history/x61-accelerator-A3-baseline.pdf#page=3) · [Sheet 13](schematics/history/x61-accelerator-A3-baseline.pdf#page=13)
 2. **R45 인접 VBUS.** ERC 전원 선언용 PWR_FLAG를 C90의 VBUS 접점으로 옮기고 R45 근처 중복 라벨을 제거했다. R45.1/J3.A7/J3.B7의 USB_DM_PORT와 R45.2/U11.6의 USB_DM은 VBUS와 분리된다. 이동 전후 전체 넷의 이름과 핀 노드가 일치한다. C90의 실제 2.2 µF 값도 주석에 반영했다. [수정 Sheet 11](schematics/history/x61-accelerator-A3-baseline.pdf#page=11)
 3. **USB 1.5 A/3.0 A.** TUSB320LAI Table 3의 OUT1/OUT2는 미접속 H/H, 기본 H/L, 1.5 A L/H, 3.0 A L/L이다. U12.7 OUT1을 U30.1에 연결하고 OUT2는 관측용으로 유지했다. U30.3 IN0는 HIGH이며 U30.6은 PWREN_N이다. OUT1과 PWREN_N이 둘 다 LOW일 때 USB_MAIN_EN이 HIGH가 된다. 기본 광고·분리·suspend 조건은 실물에서 관측한다. [TI TUSB320LAI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [TI SN74LVC1G98](https://www.ti.com/lit/ds/symlink/sn74lvc1g98.pdf)
-4. **BGA와 CAM.** 이전 작업본이 검토 ZIP에 혼입되던 문제를 수정했다. F.Cu의 U1 플래시 381개는 이름·중심과 0.40 mm 원형 직경이 KiCad와 일치한다. 자체 드릴이 없는 SMD 플래시다. F.Mask 원형 개구 381개는 동일 중심에서 대조했고, 타 부품을 포함해 전면 X2 패드 플래시 647개 위치를 검사했다. F.Silkscreen·Edge.Cuts·PTH/NPTH를 겹쳐 VBUS, USB-C 및 장착홀을 확인했다. 분홍색은 실제 드릴 위치다. SMT 랜드를 침범하는 관통 비아 169개는 충전·평탄화·동 캡 대상이다. [BGA 및 장착홀 오버레이](../review/routing.html#a3-review) · [당시 A3 CAM·견적 ZIP](../review/a3-cam-rfq.zip)
+4. **BGA와 CAM.** 이전 작업본이 검토 ZIP에 혼입되던 문제를 수정했다. F.Cu의 U1 플래시 381개는 이름·중심과 0.40 mm 원형 직경이 KiCad와 일치한다. 자체 드릴이 없는 SMD 플래시다. F.Mask 원형 개구 381개는 동일 중심에서 대조했고, 타 부품을 포함해 전면 X2 패드 플래시 647개 위치를 검사했다. F.Silkscreen·Edge.Cuts·PTH/NPTH를 겹쳐 VBUS, USB-C 및 장착홀을 확인했다. 분홍색은 실제 드릴 위치다. SMT 랜드를 침범하는 관통 비아 169개는 충전·평탄화·동 캡 대상이다. [BGA 및 장착홀 오버레이](../review/routing.html#a3-review) · [기준판 A3 CAM·견적 ZIP](archive/a3-baseline/a3-cam-rfq.zip)
 5. **내층 선폭과 형상.** In2 CORE 0.8/1.0/1.2 mm 트랙 9개를 일정 폭 0.80 mm의 연속 3구간으로 다시 그렸다. 추가로 VIN_PROTECTED In3의 0.80→1.00 mm, RAW_2V5 In2 및 CORE_1V1 In2의 0.60→0.80 mm 구간을 정리했다. 추가 변경은 트랙 18개, 중심선 길이 합계 3.746 mm다. KiCad의 Clearance, Track Width, Copper Sliver 오류·경고는 0건이다. SLOT_3V3를 1.00 mm로 넓힌 시험본은 키 홈까지 0.403 mm로 0.500 mm 요구를 위반해 0.80 mm를 유지했다. VIN의 0.125→0.150 mm 후보도 CORE 영역과 0.138 mm까지 가까워져 0.150 mm 이격을 확보할 때까지 보류했다. 후속 검토에서 6개 전원 넷의 **47개 구간**을 고쳤다. In2 CORE의 한 묶음은 0.80 mm 12개 조각에서 1.00 mm 2개 직선·45° 구간으로 정리했다. In4 SERDES의 2.986 mm 목은 0.30→0.45 mm, In2 RAW_2V5의 2.705 mm 목은 0.18→0.30 mm로 넓혔다. 변경 구간 합계는 111→118개 선분, 54.574→58.216 mm다. 구리 모서리 이격을 위반한 SLOT 후보 1개는 제외했다. 이 판본에서 내층 전원 목은 **155개**이며 그중에는 넓어진 구간 양끝의 국부 전환이 포함된다. 85°C 최소 동박·35 mΩ 비드의 정적 재계산에서 TX 복귀 여유 +1.258 mV와 X61 세 접점 입력 복귀 여유 +9.971 mV를 얻었다. PCIe·REFCLK·USB 배선, 접지 구리 형상, 기판 외곽, 패드 및 홀 좌표가 일치한다. 후속 전류 경로 검토에서 3개 전원 넷의 13개 트랙을 넓히고, 겹친 선분 3개를 제거했다. 기존 비아 두 개를 연결하는 0.30 mm CORE 병렬 경로를 In2에 추가했다. 새 비아를 쓰지 않았다. FB5 앞 강하는 같은 모델에서 5.626→5.124 mV다. FB5 배선 수정 후 감시 저항의 납땜 편차까지 적용한 TX 정적 복귀 여유는 비드 35 mΩ에서 +1.394 mV, 45 mΩ에서 +0.794 mV, 55 mΩ에서 +0.194 mV다. 55 mΩ 조건에서 SERDES_1V1은 −0.167 mV다. 세 접점 입력 복귀 여유는 +11.325 mV다. 규칙으로 분류되는 내층 목은 156개다. [슬롯·CORE 전원 경로 확대](../review/assets/artwork/card/coordinate-overlays/power-feed-detail.png) [내층 배선 전후 비교](../review/assets/artwork/card/coordinate-overlays/inner-power-before-after.png) · [수정 좌표·잔여 구간·전원 모델](data/a3-review-findings.json) · [기존 선폭 조사](pcb-trace-width-review.md)
 
 ## 기준판 P1 상세
@@ -268,5 +268,5 @@ Sheet 1의 배선 상태와 REFCLK 시험 조건을 바로잡았다. Sheet 14·1
 ## 제작 승인 전 남은 확인
 
 - 열간 저항과 빠른 부하 스텝, 과열 차단 및 복귀, USB 전류 광고·suspend, 정상 X61 cold boot를 계측한다. 60°C 보호 설정의 변경에는 FPGA 접합 온도와 센서 온도의 상관이 필요하다.
-- 최신판의 Ø5.8 mm 체결 검토에서 왼쪽 R133 조립 외곽의 명목 방사 여유는 0.143 mm다. 오른쪽 D5의 명목 방사 여유는 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 명목 0.385 mm다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
-- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 169개 비아 충전 지점은 [현행 CAM 견적 패키지](../review/a3-routed-cam-rfq.zip)에 들어 있다. 지름 0.15 mm의 U43.15 비아에서 솔더 유입을 막도록 평탄화와 동도금 캡을 지정했다. 현재 패키지는 검토·견적용이다.
+- 최신판의 Ø5.8 mm 체결 검토에서 왼쪽 R133 조립 외곽의 명목 방사 여유는 0.143 mm다. 오른쪽 D5의 명목 방사 여유는 0.178 mm다. 두 홀 중심에서 J3의 가장 가까운 실드 탭 동박까지 각각 6.175 mm이며, 같은 Ø5.8 mm 원을 기준으로 탭까지 3.275 mm가 남는다. J3의 하면 돌출은 현행 조립 STEP에서 라미네이트 하면보다 0.3512 mm 낮다. X61의 실제 나사·와셔와 삽입 자세, 기판 아래 높이를 계측해 공차를 적용한다. USB 케이블은 카드 분리 상태에서 사용한다.
+- PCB 공급사와 적층·임피던스·비아 충전·골드핑거 사양을 확정한다. 166개 비아 충전 지점은 [현행 CAM 견적 패키지](../review/a3-routed-cam-rfq.zip)에 들어 있다. 지름 0.15 mm의 U43.15 비아에서 솔더 유입을 막도록 평탄화와 동도금 캡을 지정했다. 현재 패키지는 검토·견적용이다.
