@@ -6,6 +6,14 @@ KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `
 
 저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [저상형 A3 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1 배선 보고서](../hardware/pcie_interface_bench/routing-report.json)
 
+## 회로도와 견적본 선택
+
+| 검토 목적 | 열어 볼 자료 |
+| --- | --- |
+| 저상형 A3 편집과 120 Ω 비교 | [편집 기준 회로도 17장](schematics/x61-accelerator-A3-U2-low-profile.pdf) |
+| 60 Ω 초도 조립과 가공 견적 | [초도 조립 회로도 17장](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-60r-first-article-rfq.zip) |
+| 소량 조립 견적 | 초도 견적 ZIP의 `Quote-Option-Small-Lot/` 회로도와 BOM. U1과 저항 다섯 개를 별도 견적하며 그 문턱과 실측 조건을 함께 적용한다. [소량 견적 옵션](manufacturing/a3-small-lot-factory-option.md) |
+
 ## 첫 페이지와 파일을 읽는 방법
 
 가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 16개 상자는 2–17페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
@@ -53,6 +61,16 @@ KiCad 편집은 `hardware/x61_accel_a3`의 프로젝트에서 시작합니다. `
 - 벤치는 FFC→DUT의 lane·clock·제어를 경로별로 그리고 미사용 핀을 별도 시트로 분리합니다.
 
 NC를 지워 ERC를 맞추지 않습니다. 부품·핀·net 연결 집합과 PCB pad를 독립 대조하고 일반 DRC와 미연결을 따로 읽습니다. Sheet 5의 비드·출력 커패시터와 I/O 병렬 바이패스, Sheet 10의 U30→U31→U32→L4와 슬롯 우선 분압기, Sheet 16의 U22A–E 및 TP35–38을 실제 도선으로 그렸습니다. 나머지 시트도 같은 제목 계층과 관련 시트 표기를 사용합니다. 보드의 기존 넷 이름을 유지하기 위해 미사용 U22D 출력의 단독 라벨과 NC 표시를 함께 뒀습니다. [Sheet 1·5·10·16 수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png)
+
+## USB·전원 감시 시트 읽는 순서
+
+| 페이지 | 회로도에서 확인할 내용 |
+| --- | --- |
+| [11](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=11) | U12의 미연결·기본 전류·1.5 A·3 A 상태표, U30으로 가는 OUT1과 R44/R45 뒤 브리지 경로 |
+| [14](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14) | 0.400 V와 0.500 V 분압식, 레일별 U20/U43 입력 핀, U20 RESET1–4 출력 |
+| [15](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=15) | 나머지 분압기 입력 핀, U43 RT와 U20 CT2·CT3의 복귀 타이머, C166 DNP |
+| [16](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=16) | U20과 U44의 `INPUT_OK` 오픈드레인 결합, 센서 차단·복귀 문턱, U8 `PROGRAM_N`과 U7 호스트 리셋의 경로 |
+| [17](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=17) | 일곱 개 구리 넷타이와 CORE의 별도 감지 분기를 분압기 입력까지 추적 |
 
 ## A3의 실제 추가 회로
 

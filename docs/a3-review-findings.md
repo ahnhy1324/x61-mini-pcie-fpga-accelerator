@@ -53,6 +53,10 @@ U1 F7·F8과 G6–G10의 겹친 트랙 32개를 구리 포어와 45° 계열 트
 
 ## 회로도 가독성 재검토
 
+저상형 편집 기준판과 60 Ω 초도 조립본의 회로도 11·14–17쪽을 다시 배치했다. 전류 모드, 감시 IC의 입력 핀과 분압값, 복귀 타이머, 오픈드레인 차단 경로, 부하측 감지점이 각 시트에서 읽힌다. 각 판본에서 수정 전후 313개 부품과 425개 핀·넷 연결을 대조했다. 274개 NC와 모든 핀 기능·전기 유형이 일치하며, 17쪽 중 수정한 5쪽에서만 렌더 차이가 확인됐다. 새로 내보낸 Gerber 15개와 PTH·NPTH를 Gerbonara에서 재해석해 도형, 레이어 속성 및 홀·슬롯 656개를 대조했다. 실장 BOM과 좌표는 각 273곳이 일치한다. [회로도 페이지별 확인](schematic-review.md#usb전원-감시-시트-읽는-순서) · [넷·CAM 대조 결과](data/a3-late-schematic-review.json) · [초도 견적과 검사 결과](../review/a3-60r-first-article-rfq.zip)
+
+### 초기 회로 흐름 정리 내역
+
 현행 17장 벡터 PDF를 다시 출력했다. Sheet 1에는 후반 시트의 회로 역할과 출력 신호를 적었다. Sheet 5에는 비드와 출력 커패시터의 연결 및 I/O 병렬 바이패스를, Sheet 10에는 USB 전원 허가에서 전류 제한·벅 출력까지를, Sheet 16에는 U22의 단계별 AND 게이트와 TP35–38을 도선으로 표시했다. 수정 전후 418개 넷의 핀 집합과 308개 부품 기록, BOM 301행이 일치한다. ERC·DRC·회로도–PCB 불일치·미연결은 각각 0건이다. 검토 ZIP에서 Gerber·Drill 17개와 BOM/CPL 해시를 대조했다. [현행 시트별 검토](../review/index.html#current-schematic) · [수정 전후](../review/a3-direct-monitor/a3-schematic-flow-comparison.png) · [검증 기록](data/a3-schematic-flow-review.json)
 
 ## 배선 각도 추가 검토
