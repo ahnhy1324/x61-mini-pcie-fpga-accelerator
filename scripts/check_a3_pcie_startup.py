@@ -13,7 +13,7 @@ from xml.etree import ElementTree
 from check_card_core_monitor_connectivity import read_netlist
 from card_power_design import threshold_limits
 from check_card_direct_monitor import resistance_corner, startup_timing, threshold_from_resistances
-from stage_a3_thermal_window import thresholds as thermal_window_thresholds
+from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds as thermal_window_thresholds
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -183,16 +183,19 @@ def inspect_a3(nets, parts, dnp):
     if thermal_window:
         thermal_parts = {
             'U45': 'LP5912Q1.8DRVRQ1', 'U46': 'TPS3700DSER',
-            'R168': 'RC0402FR-0730K9L', 'R169': 'RC0402FR-071K91L',
-            'R170': 'RC0402FR-078K06L', 'C170': 'GRM155R61A106ME21D',
+            'C170': 'GRM155R61A106ME21D',
             'C171': 'GRM155R61A106ME21D', 'C172': 'C0402C104K8RACTU',
         }
         for ref, mpn in thermal_parts.items():
             if ref not in parts or parts[ref][2] != mpn or ref in dnp:
                 raise ValueError(f'{ref}: expected fitted {mpn} in the U46 thermal window')
-        if any(not isclose(resistance(parts, ref), value, abs_tol=1e-6)
-               for ref, value in {'R168': 30900, 'R169': 1910, 'R170': 8060}.items()):
-            raise ValueError('Unexpected U46 divider resistance')
+        for thermal_divider in (RESISTORS, LOADED_RESISTORS):
+            if all(ref in parts and ref not in dnp and parts[ref][2] == mpn
+                   and isclose(resistance(parts, ref), ohms, abs_tol=1e-6)
+                   for ref, ohms, mpn in thermal_divider):
+                break
+        else:
+            raise ValueError('Unexpected U46 divider parts or values')
         direct_supply_pins = set(THERMAL_SENSOR_PINS.split())
         if direct_supply_pins & pin_names(nets.get('VIN_PROTECTED', ())):
             raise ValueError('U46 sensor load and pickup must be supplied by the 1.8 V LDO')
@@ -270,7 +273,7 @@ def inspect_a3(nets, parts, dnp):
                               'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
     }
     if thermal_window:
-        window = thermal_window_thresholds()
+        window = thermal_window_thresholds(thermal_divider)
         result['thermal_window'] = window
         result['overvoltage'] = {
             'U20_SENSE4H': 'grounded', 'U43_inputs': 'four +ADJ undervoltage channels',

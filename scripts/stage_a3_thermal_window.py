@@ -33,6 +33,11 @@ RESISTORS = (
     ('R169', 1910, 'RC0402FR-071K91L'),
     ('R170', 8060, 'RC0402FR-078K06L'),
 )
+LOADED_RESISTORS = (
+    ('R168', 1130, 'RC0402FR-071K13L'),
+    ('R169', 69.8, 'RC0402FR-0769R8L'),
+    ('R170', 294, 'RC0402FR-07294RL'),
+)
 EXPECTED = {
     **{('U46', str(n)): net for n, _, _, _, _, net in PINS},
     ('R168', '1'): SENSOR, ('R168', '2'): LOW, ('R169', '1'): LOW,
@@ -141,13 +146,13 @@ def edit_sequence(path):
     path.write_text(source.rstrip()[:-1] + '\n' + '\n'.join(items) + '\n)\n', encoding='utf-8')
 
 
-def thresholds():
+def thresholds(resistors=RESISTORS):
     # Initial tolerance and 65 K at 100 ppm/K, added conservatively.
     # The INA+/INB- input-current allowances use the table's endpoint limits.
     tolerance = 0.0165
     corners = {key: [] for key in ('uv_fall', 'uv_rise', 'ov_rise', 'ov_fall_conservative')}
     for factors in product((1 - tolerance, 1 + tolerance), repeat=3):
-        top, mid, low = [ohms * f for (_, ohms, _), f in zip(RESISTORS, factors)]
+        top, mid, low = [ohms * f for (_, ohms, _), f in zip(resistors, factors)]
         total = top + mid + low
         for input_a, input_b in product((-1, 1), repeat=2):
             ia, ib = input_a * 25e-9, input_b * 15e-9
@@ -163,9 +168,9 @@ def thresholds():
     results = {key: [round(min(values), 6), round(max(values), 6)] for key, values in corners.items()}
     assert results['uv_fall'][0] > 1.4 and results['uv_rise'][1] < 1.746
     assert results['ov_fall_conservative'][0] > 1.854 and results['ov_rise'][1] < 3.6
-    return {
+    report = {
         'device': MONITOR,
-        'resistance_ohms': {ref: ohms for ref, ohms, _ in RESISTORS},
+        'resistance_ohms': {ref: ohms for ref, ohms, _ in resistors},
         'datasheet': TI,
         'resistor_relative_error_model': tolerance,
         'bias_current_allowance_amps': {'INA+': 25e-9, 'INB-': 15e-9},
@@ -179,6 +184,31 @@ def thresholds():
             'Ripple, faults, power ramps and PCIe need physical capture.',
         ],
     }
+    if resistors == LOADED_RESISTORS:
+        # Allow 1 ohm in the complete divider path. This includes both remote
+        # signal legs, the ground return and contacts, beyond the two modeled
+        # inner traces (approximately 0.14 ohm total at 20 C and 35 um).
+        vin_max, series_ohm = 3.597, 1.
+        total = sum(ohms for _, ohms, _ in resistors)
+        minimum = 1.746 / (total * (1 + tolerance) + series_ohm) - 40e-9
+        maximum = 1.854 / (total * (1 - tolerance)) + 40e-9
+        assert minimum > .001
+        # Budget up to the maximum healthy divider current times path R.
+        drop = maximum * series_ohm
+        assert 1.746 - drop > results['uv_rise'][1]
+        assert 1.854 + drop < results['ov_fall_conservative'][0]
+        report['lp5912_load'] = {
+            'guaranteed_output_limits_v_at_vin_2p3_to_6p5': [1.746, 1.854],
+            'minimum_datasheet_current_mA': 1.,
+            'divider_only_current_mA': [round(1000 * minimum, 6), round(1000 * maximum, 6)],
+            'divider_path_resistance_budget_ohm': series_ohm,
+            'divider_path_drop_budget_mV': round(1000 * drop, 6),
+            'uv_release_margin_after_path_drop_mV': round(1000 * (1.746 - drop - results['uv_rise'][1]), 6),
+            'ov_release_margin_after_path_drop_mV': round(
+                1000 * (results['ov_fall_conservative'][0] - 1.854 - drop), 6),
+            'divider_only_input_power_ceiling_mW_at_3p597_v': round(1000 * maximum * vin_max, 6),
+        }
+    return report
 
 
 def main():

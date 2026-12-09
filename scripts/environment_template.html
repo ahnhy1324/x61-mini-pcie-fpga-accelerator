@@ -84,7 +84,8 @@
 <p>현재 설정의 늦은 차단점 62°C에서는 센서–접합 온도차, 과도 상승, 계측 불확도에 13°C가 남습니다. 70°C 후보는 3°C가 남아 X61 실측 결과로 판정해야 합니다.</p>
 <p><a href="../docs/thermal-environment-design.md">설정별 온도 여유와 X61 검증 조건</a> · <a href="../docs/power-startup-timing.md">현재 타이머와 호스트 리셋 측정</a></p>
 <p><a href="../docs/a3-thermal-rail-trial.md">U42 전원 여유와 전용 1.8 V 검토</a> · <a href="a3-direct-monitor/a3-lp5912-routed-paths.png">8층 배선</a> · <a href="a3-direct-monitor/a3-lp5912-east-3d.png">하면 3D</a> · <a href="a3-direct-monitor/a3-lp5912-routed-cam.png">Gerber·드릴 대조</a> · <a href="a3-direct-monitor/A3-LP5912-routed-review.zip">LP5912 KiCad·회로도·CAM 검토본</a></p>
-<p>센서 1.8 V 이상을 감시하는 U46의 8층 배선을 완료했습니다. ERC, DRC, 미연결과 회로도 대조는 모두 0건입니다. <a href="a3-direct-monitor/A3-thermal-window-sheet16.pdf">변경한 Sheet 16</a> · <a href="a3-direct-monitor/A3-thermal-window-routed-review.zip">U46 KiCad·전체 회로도·CAM·STEP·BOM/CPL</a></p>
+<p>최신 U46 검토판은 1.8 V 레귤레이터의 최소 부하 1 mA를 분압 저항으로 확보합니다. 분압 전류는 1.149–1.262 mA이며 ERC, DRC, 미연결과 회로도 대조는 모두 0건입니다. <a href="a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf">최신 Sheet 16</a> · <a href="a3-direct-monitor/A3-thermal-window-loaded-review.zip">U46 KiCad·전체 회로도·CAM·STEP·BOM/CPL</a></p>
+<a href="a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf"><img style="display:block;width:100%" src="a3-direct-monitor/a3-u46-loaded-divider-sheet16.png" alt="U46 감시 회로와 R168 1.13 kΩ, R169 69.8 Ω, R170 294 Ω" loading="lazy"></a>
 <p><a href="a3-direct-monitor/a3-thermal-window-cam-local.png">U46 Gerber와 시험점 실크 확대</a> · <a href="a3-direct-monitor/a3-thermal-window-top-3d.png">U46 실장 3D</a></p>
 </div></article>
 <article class="panel"><div class="panelhead"><h3>현행 PCB의 온도와 전원 측정점</h3></div><div class="textpanel">

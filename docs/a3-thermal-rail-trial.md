@@ -2,6 +2,8 @@
 
 현행 A3에서 U42 TMP303C는 보호 입력에 직결된다. 센서의 권장 전원 상한 3.600 V와 Mini Card 3.3 V 입력 상한 3.597 V의 차이는 3 mV다. 이 차이는 커넥터 기준이며, 기동·부하 해제 과도와 계측 불확도를 포함한 센서 전원 여유는 아직 실측하지 않았다. [현행 전원 검토](a3-power-monitor-review.md) · [Mini Card Table 3-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=52) · [TMP303 §7.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=4)
 
+최신 U46 검토판은 기존 8층 기판에서 분압 저항 세 개를 조정해 LP5912의 출력 정확도 보증에 필요한 최소 부하를 확보한다. [1 mA 부하를 확보한 U46 검토판](#u46-검토판의-레귤레이터-최소-부하)
+
 [Sheet 16 확대 PDF](../review/a3-direct-monitor/A3-thermal-rail-trial.pdf) · [KiCad 회로도·넷리스트·ERC 시험본 ZIP](../review/a3-direct-monitor/A3-thermal-rail-schematic-trial.zip)
 
 ## 회로와 계산
@@ -113,3 +115,21 @@ U45 출력에서 U42로 가는 공급선과 U42 근처에서 R168로 돌아오�
 저장된 PCB 동박에서 공급선 16개와 감지선 9개 선분을 하나씩 제거했다. 공급선 개방 때마다 U45와 C171만 연결 상태였고 U42·C151·R167·R168은 함께 분리됐다. 감지선 개방 때마다 U42의 공급은 유지되고 R168만 분리됐다. 두 경우 모두 R168 분압 입력이 U45에서 끊겨 U46의 저전압 감시가 동작하도록 설계했다. 감지 지점 이후 U42 납땜 접점·짧은 스텁의 단선, 두 평행선 사이 단락과 감시기 자체 고장은 별도 고장 모드다. [동박 단선 검증 코드](../scripts/check_a3_thermal_pickup.py) · [선분별 결과와 CAM·DRC](../review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
 시제품에서는 C151.1, U45 IN과 PG, U46 VDD, R168.1, R167.2, TP35, U4 EN, TP1, DONE, REFCLK, 호스트 PERST#를 같은 기동 기록에 놓는다. U45 입력 개방, 센서 공급선과 감지선의 개별 개방, 전류 제한을 둔 저전압·과전압 주입, 50–60°C 재인가, 62°C 초과 기동, 짧은 공통 VIN 하강에서 TP35의 순간 허가와 IO 레일 상승을 확인한다. 60°C 차단·50°C 복귀는 시제품 센서 위치의 설정이다. X61 내부에서 센서와 접합 온도의 차이를 평가한다. [A3·B1 실물 시험](a3-b1-bring-up.md#2-a3-전원과도온도-측정)
+
+## U46 검토판의 레귤레이터 최소 부하
+
+LP5912-Q1의 1.8 V 출력 ±3% 사양은 입력 2.30–6.50 V와 출력 부하 1–500 mA에서 적용된다. 기존 분압기의 약 44 µA로는 최소 부하 조건을 충족할 수 없었다. R168/R169/R170은 **1.13 kΩ / 69.8 Ω / 294 Ω**의 0402를 사용한다. 이 조합은 기존 분압비에 가깝고 별도의 부하 부품 자리나 배선이 필요 없다. [TI LP5912-Q1 §7.5](https://www.ti.com/lit/ds/symlink/lp5912-q1.pdf#page=5) · [R168](https://www.digikey.com/en/products/detail/yageo/RC0402FR-071K13L/5281897) · [R169](https://jlcpcb.com/partdetail/YAGEO-RC0402FR0769R8L/C185401) · [R170](https://www.digikey.de/en/products/detail/yageo/RC0402FR-07294RL/5280953)
+
+| 계산 항목 | 최신 U46 검토판 |
+| --- | --- |
+| 정상 출력 | 1.746–1.854 V |
+| 분압기 단독 전류 | 1.149–1.262 mA. U42와 R167의 부하를 제외하고 계산 |
+| U46 저전압 차단 / 복귀 | 1.550–1.684 V / 1.586–1.701 V |
+| U46 과전압 차단 / 복귀 | 1.960–2.108 V / 보수적으로 1.900–2.108 V |
+| 배선·접점 전압강하 | 두 신호선·접점·접지 귀환 합계 1 Ω을 가정하면 최대 1.262 mV |
+| 정상 출력 대비 최악 복귀 여유 | 저전압 43.7 mV, 과전압 44.9 mV. 위 전압강하 포함 |
+| 분압 부하가 차지하는 입력 전력 | 3.597 V에서 최대 4.54 mW. 레귤레이터 자체 소비와 다른 부하는 별도 |
+
+저항 공차 ±1%와 65 K에서 온도계수 ±0.65%를 합산하고 비교기 입력 전류와 문턱 범위를 반영했다. 20°C·35 µm 가정에서 두 내층 선분의 합은 약 0.142 Ω으로, 약 0.18 mV의 강하를 예상한다. 저전압을 감지하는 위치는 U42 쪽이다. 계산한 전류는 정상 상태의 값이다. 기동·입력 하강, 부하가 늘어난 원격 가지의 리플, LP5912의 출력 용량과 PG, 열 차단 동작은 실물로 확인한다. [전체 계산과 검증 기록](data/a3-u46-loaded-divider.json) · [TI TPS3700 §6.5](https://www.ti.com/lit/ds/symlink/tps3700.pdf#page=6)
+
+최신 ZIP에서 ERC 17장, PCB DRC, 미연결, 회로도 대조는 모두 0건이다. 기존 U46의 1,316개 핀–넷 소속과 공급·감지선 25개 개방 시험 결과가 일치한다. 새 Gerber 15개와 PTH 661개·NPTH 2개를 독립 파서로 대조했다. 수정된 구매 BOM과 실장 좌표, 다시 내보낸 STEP의 실장 위치 281개도 일치한다. 이 판은 U46 엔지니어링 비교용이며 FB3–FB5는 120 Ω이다. 초도 견적은 별도 60 Ω 구성과 소량 옵션 D를 기준으로 한다. [최신 U46 KiCad·회로도 17장·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-thermal-window-loaded-review.zip) · [Sheet 16 PDF](../review/a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf) · [초도 견적 구성](manufacturing/a3-tps3898-rfq.md)

@@ -1,0 +1,104 @@
+{
+  "parts_changed": {
+    "R168": {
+      "value": "1.13k 1%",
+      "mpn": "RC0402FR-071K13L"
+    },
+    "R169": {
+      "value": "69.8R 1%",
+      "mpn": "RC0402FR-0769R8L"
+    },
+    "R170": {
+      "value": "294R 1%",
+      "mpn": "RC0402FR-07294RL"
+    }
+  },
+  "identical_pin_net_memberships": 1316,
+  "erc_sheets": 17,
+  "erc_violations": 0,
+  "drc_violations": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "matching_gerber_layers": [
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr",
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr",
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr",
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr",
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr",
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr",
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr",
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr",
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr"
+  ],
+  "drills_and_slots_matching": 663,
+  "slots": 4,
+  "drill_classes": {
+    "PTH": 661,
+    "NPTH": 2
+  },
+  "step_placements_matching_BOM_CPL_and_parent_geometry": 281,
+  "ipc_d356_electrical_records_identical": true,
+  "sensor_feed_and_sense_open_checks_repeated": 25,
+  "corner_results": {
+    "device": "TPS3700DSER",
+    "resistance_ohms": {
+      "R168": 1130,
+      "R169": 69.8,
+      "R170": 294
+    },
+    "datasheet": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+    "resistor_relative_error_model": 0.0165,
+    "bias_current_allowance_amps": {
+      "INA+": 2.5e-08,
+      "INB-": 1.5e-08
+    },
+    "thermal_rail_thresholds_v": {
+      "uv_fall": [
+        1.549996,
+        1.684172
+      ],
+      "uv_rise": [
+        1.586044,
+        1.701013
+      ],
+      "ov_rise": [
+        1.959547,
+        2.108072
+      ],
+      "ov_fall_conservative": [
+        1.900166,
+        2.108072
+      ]
+    },
+    "input_ok_low_limiting_v": 0.4,
+    "window_open_drain_max_v": 0.25,
+    "window_ready_after_power_valid_max_ms": 0.45,
+    "review_limitations": [
+      "DC corners. Bias-current allowances use the datasheet test points.",
+      "Overvoltage comparator inhibits FPGA power. It does not clamp the sensor rail.",
+      "Ripple, faults, power ramps and PCIe need physical capture."
+    ],
+    "lp5912_load": {
+      "guaranteed_output_limits_v_at_vin_2p3_to_6p5": [
+        1.746,
+        1.854
+      ],
+      "minimum_datasheet_current_mA": 1.0,
+      "divider_only_current_mA": [
+        1.149062,
+        1.261992
+      ],
+      "divider_path_resistance_budget_ohm": 1.0,
+      "divider_path_drop_budget_mV": 1.261992,
+      "uv_release_margin_after_path_drop_mV": 43.725008,
+      "ov_release_margin_after_path_drop_mV": 44.904008,
+      "divider_only_input_power_ceiling_mW_at_3p597_v": 4.539386
+    }
+  }
+}
