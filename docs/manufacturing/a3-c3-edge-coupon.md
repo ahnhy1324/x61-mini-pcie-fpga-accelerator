@@ -20,6 +20,14 @@ The coupon origin is the left rear corner. CAM axes are X right and Y up in mm. 
 3. Bare-board test all 52 coupon contacts for isolation to each other. Each contact is intentionally a single independent net in the enclosed IPC-D-356 file. Use the 52 locations to detect a retained temporary plating connection or metallic burr. The product uses its own IPC-D-356 test file. Record the coupon tool/program result alongside the product bare-board test.
 4. Use the surviving coupon to compare insertion with a representative socket, then inspect the contact wipe and the resulting surface. Check key registration and insertion of an A3 bare board using its actual rear outline and mounting holes. The coupon reproduces the insertion edge. C1 covers BGA mask registration and C2 covers drilled/filled via sections.
 
+## Machining model and measurement record
+
+The nominal modeled STEP removes 0.15 mm along the insertion axis on each face at 45°. The model uses the C3 dielectric solid with the checked Gerber outline. In OpenCascade, a 25.70 mm straight pass with temporary material in the key, followed by removal of that material, produced the same final geometry as separate bank passes for the three run/angle cases. All eight contact sections retained the expected nose thickness. At the 0.20 mm / 52° corner, the modeled dielectric nose is 0.437 mm and the nearest inner copper on the product is 1.35 mm beyond the modeled cut. Use the plated thickness requirement in the table for real specimens.
+
+Figures 2-5 and 2-6 each contain a 0.25 mm limit. Measure the metal tip setback and the laminate bevel run independently. A 0.20 mm run plus 0.05 mm of metal recession reaches the setback limit. In the worksheet enter the actual values and expanded measurement uncertainty for each point. For example, a 0.235 mm setback with 0.010 mm uncertainty clears the 0.25 mm limit, while 0.245 mm with the same uncertainty overlaps the limit. Resolve overlapping readings by improving the measurement or producing a replacement specimen. Apply the same principle to both ends of the ranges and the plating minima. Record the instrument or calibration reference, units, coverage factor and image references in the inspection report. The blank CSV is in the product RFQ. Duplicate the eight rows for each inspected product or C3 specimen and label the article type. Product X coordinates equal the C3 values plus 100.00 mm.
+
+[Mini Card Figure 2-5](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=17) · [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [ILAC-G8 §5.2](https://www.iasonline.org/wp-content/uploads/2025/09/ILAC_G8_09_2019.pdf#page=10)
+
 ## Files
 
 - `KiCad/` holds the editable coupon with the A3 stack definition.

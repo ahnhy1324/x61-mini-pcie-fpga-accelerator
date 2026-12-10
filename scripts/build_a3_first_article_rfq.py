@@ -232,6 +232,19 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert len(selected) == 2
         assert all(row['margins'][key]['margin_mV'] > 0 for row in selected
                    for key in ('monitor_margin_mV','operating_upper_margin_mV'))
+        bevel = {
+            'Drawings/A3-C3-bevel-nominal.step': ROOT/'review/assets/manufacturing/A3-C3-bevel-nominal.step',
+            'Drawings/A3-C3-bevel-3D.png': ROOT/'review/assets/manufacturing/a3-c3-bevel-3d.png',
+            'Checks/A3-C3-bevel-geometry.json': ROOT/'docs/data/a3-c3-bevel-geometry.json',
+            'Checks/A3-C3-bevel-measurement.csv': FACTORY_DOC.parent/'a3-c3-bevel-measurement.csv',
+        }
+        files.update({member:path.read_bytes() for member,path in bevel.items()})
+        model = json.loads(files['Checks/A3-C3-bevel-geometry.json'])
+        samples = parse_csv(files['Checks/A3-C3-bevel-measurement.csv'], 'Pin')
+        assert sorted(map(int,samples)) == edge['inspection_contact_numbers']
+        assert model['sampled_contact_sections'] == len(samples)
+        assert model['straight_bevel_before_key_machining_matches_finished_geometry']
+        assert files['Drawings/A3-C3-bevel-nominal.step'].startswith(b'ISO-10303-21;')
         request = FACTORY_DOC.read_bytes()
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
         assert ('Coupon/' + EDGE_COUPON.name).encode() in request

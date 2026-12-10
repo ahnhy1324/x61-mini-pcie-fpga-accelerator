@@ -1,0 +1,52 @@
+{
+  "scope": "Nominal 3D tool envelope on the existing C3 dielectric and project machining corners.",
+  "dielectric_thickness_mm": 0.9488,
+  "finished_plated_thickness_requirement_mm": [
+    0.9,
+    1.1
+  ],
+  "coupon_cam_spans_mm": [
+    [
+      2.15,
+      10.4
+    ],
+    [
+      11.9,
+      27.85
+    ]
+  ],
+  "coupon_cam_Y_mm": -15.0,
+  "straight_pass_length_mm": 25.7,
+  "equivalent_cut_volume_after_final_key_for_straight_and_split_passes": true,
+  "straight_bevel_before_key_machining_matches_finished_geometry": true,
+  "sampled_contact_sections": 8,
+  "minimum_inner_copper_margin_after_longest_run_mm": 1.35,
+  "CAM_copper_tip_setback_mm": 0.15,
+  "finish_recession_budget_mm": 0.05,
+  "maximum_finished_contact_setback_mm": 0.25,
+  "finished_setback_limit_mm": 0.25,
+  "cut_cases": {
+    "min_run_min_angle": {
+      "run_mm_each_face": 0.1,
+      "angle_deg": 38,
+      "depth_mm_each_face": 0.078129,
+      "coupon_dielectric_nose_mm": 0.792543,
+      "volume_removed_mm3": 0.189071
+    },
+    "nominal": {
+      "run_mm_each_face": 0.15,
+      "angle_deg": 45.0,
+      "depth_mm_each_face": 0.15,
+      "coupon_dielectric_nose_mm": 0.6488,
+      "volume_removed_mm3": 0.5445,
+      "reimported_STEP_verified": true
+    },
+    "max_run_max_angle": {
+      "run_mm_each_face": 0.2,
+      "angle_deg": 52,
+      "depth_mm_each_face": 0.255988,
+      "coupon_dielectric_nose_mm": 0.436823,
+      "volume_removed_mm3": 1.238983
+    }
+  }
+}
