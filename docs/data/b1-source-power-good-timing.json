@@ -477,5 +477,24 @@
       "The 75 ns total comparator-to-JC1 budget requires electrical characterization.",
       "The 30 pF input model is a design envelope, not measured. Related low-power and simultaneous rail-loss cases require connector and Pi supply captures."
     ]
+  },
+  "socket_12V_threshold_adjustment_screen": {
+    "status": "NO_R39_ONLY_SOLUTION_WITH_FITTED_ERROR_BUDGET",
+    "linear_slew_V_per_us": 0.5,
+    "normal_guard_allocation_mV": 20.0,
+    "fixed_R40_ohm": 464,
+    "fitted_R39_ohm": 1540,
+    "R39_search_step_ohm": 0.1,
+    "highest_R39_retaining_guard_ohm": 1540.1,
+    "delay_at_highest_R39_retaining_guard_ns": 898.64,
+    "lowest_R39_meeting_500ns_ohm": 1577.7,
+    "highest_trip_at_lowest_R39_meeting_500ns_V": 11.22724,
+    "required_static_trip_window_V_at_fitted_ratio": [
+      10.85468,
+      11.02
+    ],
+    "maximum_static_trip_spread_mV_at_socket": 165.32,
+    "maximum_combined_equivalent_analog_half_spread_mV_at_input": 18.99,
+    "fall_in_remaining_analog_time_with_example_bulk_mV": 0.69
   }
 }
