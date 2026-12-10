@@ -1,5 +1,5 @@
 {
-  "scope": "Current A3 slot-powered 60-ohm passive model. Trip is DC at rated load. Normal hold includes modeled staggered-load transients. Recovery is voltage headroom at already settled U3, without imposing FPGA load collapse or ramp timing.",
+  "scope": "Current A3 slot-powered 60-ohm passive model. Trip is DC at rated load. Normal hold includes modeled staggered-load transients. Recovery is voltage headroom at already settled U3, without imposing FPGA load collapse or ramp timing. Slow-fault limits use the current A3 board return model. Normal hold and settled recovery retain the prior transient sweep and its separate assumptions.",
   "beads": "FB3/FB4/FB5 MPZ1608Y600BTD25",
   "C25_effective_uF": [
     12.0,
@@ -112,8 +112,8 @@
         "minimum": 1.0516511426788562,
         "maximum": 1.0646421407336395
       },
-      "slow_trip_T7_margin_mV": 0.740543,
-      "slow_trip_SERDES_margin_mV": 1.145817,
+      "slow_trip_T7_margin_mV": 0.677189,
+      "slow_trip_SERDES_margin_mV": 1.082896,
       "TX_normal_hold_margin_mV": 7.961863,
       "limiting_normal_hold": {
         "margin_mV": 4.967707,
@@ -127,15 +127,15 @@
         "pickup": "CORE_1V1",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.070417
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.064393
     },
     "TX_only_as_built": {
       "TX_threshold_V": {
         "minimum": 1.0548482863695665,
         "maximum": 1.0701845619727164
       },
-      "slow_trip_T7_margin_mV": 3.887687,
-      "slow_trip_SERDES_margin_mV": 1.145817,
+      "slow_trip_T7_margin_mV": 3.824333,
+      "slow_trip_SERDES_margin_mV": 1.082896,
       "TX_normal_hold_margin_mV": 2.349442,
       "limiting_normal_hold": {
         "margin_mV": 2.349442,
@@ -149,15 +149,15 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.368554
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.362548
     },
     "TX_only_1000h_resistor_sensitivity": {
       "TX_threshold_V": {
         "minimum": 1.054286812128466,
         "maximum": 1.0707569863304265
       },
-      "slow_trip_T7_margin_mV": 3.326212,
-      "slow_trip_SERDES_margin_mV": 1.145817,
+      "slow_trip_T7_margin_mV": 3.262858,
+      "slow_trip_SERDES_margin_mV": 1.082896,
       "TX_normal_hold_margin_mV": 1.777017,
       "limiting_normal_hold": {
         "margin_mV": 1.777017,
@@ -171,15 +171,15 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.315494
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.309485
     },
     "TX_only_8000h_divider_sensitivity": {
       "TX_threshold_V": {
         "minimum": 1.0537259023301706,
         "maximum": 1.0713299896375716
       },
-      "slow_trip_T7_margin_mV": 2.765303,
-      "slow_trip_SERDES_margin_mV": 1.145817,
+      "slow_trip_T7_margin_mV": 2.701949,
+      "slow_trip_SERDES_margin_mV": 1.082896,
       "TX_normal_hold_margin_mV": 1.204014,
       "limiting_normal_hold": {
         "margin_mV": 1.204014,
@@ -193,15 +193,15 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.262431
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.256419
     },
     "option_D_as_built": {
       "TX_threshold_V": {
         "minimum": 1.0548482863695665,
         "maximum": 1.0701845619727164
       },
-      "slow_trip_T7_margin_mV": 3.887687,
-      "slow_trip_SERDES_margin_mV": 4.292961,
+      "slow_trip_T7_margin_mV": 3.824333,
+      "slow_trip_SERDES_margin_mV": 4.23004,
       "TX_normal_hold_margin_mV": 1.577957,
       "limiting_normal_hold": {
         "margin_mV": 1.577957,
@@ -215,15 +215,15 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.368554
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.362548
     },
     "option_D_1000h_resistor_sensitivity": {
       "TX_threshold_V": {
         "minimum": 1.054286812128466,
         "maximum": 1.0707569863304265
       },
-      "slow_trip_T7_margin_mV": 3.326212,
-      "slow_trip_SERDES_margin_mV": 3.731486,
+      "slow_trip_T7_margin_mV": 3.262858,
+      "slow_trip_SERDES_margin_mV": 3.668565,
       "TX_normal_hold_margin_mV": 0.49121,
       "limiting_normal_hold": {
         "margin_mV": 0.49121,
@@ -237,15 +237,15 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.315494
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.309485
     },
     "option_D_8000h_divider_sensitivity": {
       "TX_threshold_V": {
         "minimum": 1.0537259023301706,
         "maximum": 1.0713299896375716
       },
-      "slow_trip_T7_margin_mV": 2.765303,
-      "slow_trip_SERDES_margin_mV": 3.170577,
+      "slow_trip_T7_margin_mV": 2.701949,
+      "slow_trip_SERDES_margin_mV": 3.107656,
       "TX_normal_hold_margin_mV": -0.081794,
       "limiting_normal_hold": {
         "margin_mV": -0.081794,
@@ -259,7 +259,7 @@
         "pickup": "T10",
         "source_mOhm": 45
       },
-      "TX_comparator_overdrive_at_T7_floor_pct": 0.262431
+      "TX_comparator_overdrive_at_T7_floor_pct": 0.256419
     }
   }
 }

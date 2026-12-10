@@ -193,6 +193,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
             'Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip',
             'Checks/A3-TPS3898-contact-edge-audit.json', 'Checks/A3-TPS3898-drill-envelope.json',
             'Checks/A3-REFCLK-routing-audit.json', 'Checks/A3-Type-VII-inner-layer-rings.json',
+            'Checks/A3-Type-VII-final-inner-lands.json',
             'Checks/A3-BG381-and-Type-VII.json',
         )})
         files.update({name:fab.read(name) for name in fab.namelist()

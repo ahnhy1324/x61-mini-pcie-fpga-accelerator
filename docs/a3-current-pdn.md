@@ -1,17 +1,17 @@
 # 저상형 A3의 1.1 V 전원·노이즈 검토
 
-In5.Cu CORE 인입과 In2.Cu 중앙 SERDES 공급부를 포어로 정리한 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=2) · [감시 회로 Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15)
+현행 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=2) · [감시 회로 Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15)
 
 ## PCB에서 확인한 전원 경로
 
-85°C, 외층 28 µm·내층 24.9 µm·홀 벽동 16 µm를 사용했다. 트랙이 포어와 겹치는 부분은 하나의 도체로 계산했다. 0.024 mm²와 0.012 mm² 두 메시의 전달저항 원소 최대 차이는 **0.241 mΩ**이다. 직전 저상형 A3와 비교해 C12.1–U1.N9은 21.317 → 20.540 mΩ로 줄었다. In2.Cu 중앙 공급부를 정리하면서 FB3.2–U1.U6은 15.387 → 15.022 mΩ로 줄었다. 아래는 미세 메시에서 해당 볼이나 비드에만 1 A를 인가했을 때의 전압강하를 저항으로 표시한 값이다.
+85°C, 외층 28 µm·내층 24.9 µm·홀 벽동 16 µm를 사용했다. 트랙이 포어와 겹치는 부분은 하나의 도체로 계산했다. 0.024 mm²와 0.012 mm² 두 메시의 전달저항 원소 최대 차이는 **0.241 mΩ**이다. 직전 저상형 A3와 비교해 C12.1–U1.N9은 21.317 → 20.541 mΩ로 줄었다. In2.Cu 중앙 공급부를 정리하면서 FB3.2–U1.U6은 15.387 → 15.024 mΩ로 줄었다. 아래는 미세 메시에서 해당 볼이나 비드에만 1 A를 인가했을 때의 전압강하를 저항으로 표시한 값이다.
 
 | 전원 경로 | 동박 저항 |
 | --- | ---: |
-| C12.1 → FB3.1 / FB4.1 / FB5.1 | 9.138 / 36.650 / 30.970 mΩ |
-| C12.1 → U1.N9 | 20.540 mΩ |
-| FB3.2 → U1.U6 | 15.022 mΩ |
-| FB4.2 → U1.T8 | 21.917 mΩ |
+| C12.1 → FB3.1 / FB4.1 / FB5.1 | 9.138 / 36.650 / 30.971 mΩ |
+| C12.1 → U1.N9 | 20.541 mΩ |
+| FB3.2 → U1.U6 | 15.024 mΩ |
+| FB4.2 → U1.T8 | 21.865 mΩ |
 | FB5.2 → U1.T10 / U1.T7 | 4.936 / 12.532 mΩ |
 
 T7과 T10의 TX 동박 경로 차이 **7.596 mΩ**는 TX에 60 mA를 배정한 단일 볼 모델에서 **0.456 mV**에 해당한다. T10은 NT6가 U43으로 읽는 위치다. T7은 C161 가까이에서 별도로 계측한다. [C161 실장 위치](../review/assembly.html?board=card-a3&ref=C161) · [이전 PCB 모델](data/a3-u46-pdn.json)
@@ -25,16 +25,16 @@ T7과 T10의 TX 동박 경로 차이 **7.596 mΩ**는 TX에 60 mA를 배정한 �
 | 비드 구성 | TX 상한 여유¹ | T10 감시 여유 35 / 45 mΩ | 45 mΩ에서 네 레일 중 최저 감시 여유 | RX / TX 2.2 MHz 전달량² |
 | --- | ---: | ---: | ---: | ---: |
 | 현행 FB3–FB5 120 Ω | +0.707 mV | +1.096 / −3.443 mV | −3.443 mV · TX | −44.64 / −52.45 dB |
-| FB5만 100 Ω Y101 | +2.356 mV | +2.327 / −2.152 mV | −3.030 mV · RX | −44.64 / −51.02 dB |
+| FB5만 100 Ω Y101 | +2.356 mV | +2.327 / −2.152 mV | −3.028 mV · RX | −44.64 / −51.02 dB |
 | FB4·FB5 100 Ω Y101 | +2.343 mV | +2.407 / −2.070 mV | −2.070 mV · TX | −43.21 / −51.02 dB |
-| FB4·FB5 60 Ω Y600 | +5.829 mV | +6.439 / +2.154 mV | −0.496 mV · CORE | −38.06 / −45.85 dB |
+| FB4·FB5 60 Ω Y600 | +5.829 mV | +6.439 / +2.154 mV | −0.497 mV · CORE | −38.06 / −45.85 dB |
 | FB3–FB5 60 Ω Y600 | +5.867 mV | +6.895 / +2.787 mV | +0.727 mV · CORE | −38.06 / −45.85 dB |
 
 ¹ 등가 소스 5/35 mΩ에서 TX 권장 상한 1.155 V까지의 최소 거리. ² TDK의 상온 전형 등가회로와 PCB 저항으로 계산한 전압 전달량. 더 음수인 값이 감쇠가 크다. 이 계산은 필터 간 노이즈 전달 차이를 보여 주며 방사 EMI·PCIe 오차율이나 U43 펄스 검출을 예측하지 않는다. [TDK 등가회로](https://product.tdk.com/system/files/dam/technicalsupport/tvcl/pdf/beads_automotive_power_mpz1608_ecm.pdf#page=1) · [Lattice 권장 120 Ω 필터](https://www.latticesemi.com/api/document/download?id=50482#page=10) · [LTC2962 펄스 응답](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=15)
 
 ## 초도 비교 조립
 
-비교 기준 조립은 Lattice가 제시하는 FB3–FB5의 120 Ω을 사용한다. FB4·FB5만 60 Ω으로 교체한 초기 모델은 45 mΩ에서 RX·TX 여유가 양수이고 CORE 감시 여유는 −0.496 mV였다. RX·TX의 2.2 MHz 전달은 각각 약 6.58 dB, 6.60 dB 증가한다. 후속 시차 부하와 C25 비교는 아래에 있으며, 첫 제작 견적은 **세 비드를 모두 TDK MPZ1608Y600BTD25로 실장**하는 구성으로 정했다. SERDES 아날로그 필터 감쇠가 약 6.6 dB 줄어드는 계산이므로 실물 리플과 링크를 점검한다. [후속 시차 부하 결과](#실제-c25-품번의-용량과-부하-여유) · [첫 제작 견적](manufacturing/a3-tps3898-rfq.md) · [TDK Y600 치수·정격](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25)
+비교 기준 조립은 Lattice가 제시하는 FB3–FB5의 120 Ω을 사용한다. FB4·FB5만 60 Ω으로 교체한 초기 모델은 45 mΩ에서 RX·TX 여유가 양수이고 CORE 감시 여유는 −0.497 mV였다. RX·TX의 2.2 MHz 전달은 각각 약 6.58 dB, 6.60 dB 증가한다. 후속 시차 부하와 C25 비교는 아래에 있으며, 첫 제작 견적은 **세 비드를 모두 TDK MPZ1608Y600BTD25로 실장**하는 구성으로 정했다. SERDES 아날로그 필터 감쇠가 약 6.6 dB 줄어드는 계산이므로 실물 리플과 링크를 점검한다. [후속 시차 부하 결과](#실제-c25-품번의-용량과-부하-여유) · [첫 제작 견적](manufacturing/a3-tps3898-rfq.md) · [TDK Y600 치수·정격](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25)
 
 FB4·FB5는 현행 하면에 각각 **0.60 × 0.80 mm 두 랜드, 0.80 mm 간격**을 사용한다. Y600의 권장 랜드와 일치한다. 최대 본체 높이는 **0.95 mm**로 하면 Mini Card 높이 한도까지 몸체 기준 0.40 mm가 남는다. 시제품에서 C12·C79·C80·C161의 로컬 접지 기준 전압과 TP37·TP5·TP1을 부하 파형과 함께 기록한다. 2.2 MHz 및 고조파, 1.1 V 극값, 기동·재기동, 그리고 B1과 X61의 PCIe 상태를 두 실장 구성에서 비교한다. [TDK 권장 랜드](https://product.tdk.com/en/system/files/dam/doc/product/emc/emc/beads/catalog/beads_automotive_power_mpz1608_en.pdf#page=6) · [초도 계측 순서와 합격 기준](a3-b1-bring-up.md#11-v-부하-스텝-판정)
 

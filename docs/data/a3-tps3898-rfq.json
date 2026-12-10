@@ -481,7 +481,156 @@
     "core_in5_zone": "CORE_1V1 In5.Cu shaped feed U3 to FB3",
     "io_in5_zone": "IO_1V8 In5.Cu shaped feed west",
     "serdes_in2_zone": "SERDES_1V1 In2.Cu shaped central feed",
-    "aux_in5_zone": "AUX_2V5 In5.Cu shaped cross-FPGA feed"
+    "aux_in5_zone": "AUX_2V5 In5.Cu shaped cross-FPGA feed",
+    "type_vii_final_inner_lands": {
+      "uniform_tool_flash": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "B.Cu": 117,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "B.Cu": 117,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "F.Cu": 144,
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144,
+            "B.Cu": 144
+          }
+        }
+      ],
+      "flash_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 107,
+          "after_type_vii_below_minimum": 107,
+          "after_by_layer": {
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 107,
+          "after_type_vii_below_minimum": 107,
+          "after_by_layer": {
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144
+          }
+        }
+      ],
+      "connected_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 86,
+          "after_type_vii_below_minimum": 84,
+          "after_by_layer": {
+            "In2.Cu": 39,
+            "In4.Cu": 28,
+            "In5.Cu": 32,
+            "In1.Cu": 32,
+            "In3.Cu": 19,
+            "In6.Cu": 19
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 86,
+          "after_type_vii_below_minimum": 84,
+          "after_by_layer": {
+            "In2.Cu": 39,
+            "In4.Cu": 28,
+            "In5.Cu": 32,
+            "In1.Cu": 32,
+            "In3.Cu": 19,
+            "In6.Cu": 19
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 112,
+            "In2.Cu": 136,
+            "In3.Cu": 132,
+            "In4.Cu": 131,
+            "In5.Cu": 140,
+            "In6.Cu": 109
+          }
+        }
+      ]
+    }
   },
   "edge": {
     "outline_mm": [
@@ -1149,8 +1298,8 @@
           }
         ],
         "land_od_required_with_illustrative_radial_loss_mm": 0.3924,
-        "positions_without_space_for_that_land_at_0p130mm_copper_gap": 87,
-        "type_vii_positions_without_space_for_that_land": 17,
+        "positions_without_space_for_that_land_at_0p130mm_copper_gap": 85,
+        "type_vii_positions_without_space_for_that_land": 15,
         "positions_below_0p1524mm_copper_gap": 0,
         "positions_below_0p1524mm_copper_gap_type_vii": 0,
         "minimum_foreign_copper_gap_mm": 0.205,
@@ -1372,8 +1521,8 @@
           },
           {
             "minimum_gap_mm": 0.2286,
-            "count": 473,
-            "type_vii_count": 102
+            "count": 464,
+            "type_vii_count": 93
           }
         ],
         "via_annular_ring": [
@@ -2150,6 +2299,155 @@
             "In5.Cu": 43,
             "In1.Cu": 32,
             "In3.Cu": 26,
+            "In6.Cu": 19
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 112,
+            "In2.Cu": 136,
+            "In3.Cu": 132,
+            "In4.Cu": 131,
+            "In5.Cu": 140,
+            "In6.Cu": 109
+          }
+        }
+      ]
+    },
+    "type_vii_final_inner_lands": {
+      "uniform_tool_flash": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "B.Cu": 117,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 117,
+          "after_type_vii_below_minimum": 117,
+          "after_by_layer": {
+            "F.Cu": 117,
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "B.Cu": 117,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "F.Cu": 144,
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144,
+            "B.Cu": 144
+          }
+        }
+      ],
+      "flash_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 107,
+          "after_type_vii_below_minimum": 107,
+          "after_by_layer": {
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 107,
+          "after_type_vii_below_minimum": 107,
+          "after_by_layer": {
+            "In2.Cu": 47,
+            "In4.Cu": 41,
+            "In5.Cu": 36,
+            "In1.Cu": 59,
+            "In6.Cu": 49,
+            "In3.Cu": 31
+          }
+        },
+        {
+          "tool_diameter_increment_um": 50,
+          "before_type_vii_below_minimum": 144,
+          "after_type_vii_below_minimum": 144,
+          "after_by_layer": {
+            "In1.Cu": 144,
+            "In2.Cu": 144,
+            "In3.Cu": 144,
+            "In4.Cu": 144,
+            "In5.Cu": 144,
+            "In6.Cu": 144
+          }
+        }
+      ],
+      "connected_mixed": [
+        {
+          "tool_diameter_increment_um": 0,
+          "before_type_vii_below_minimum": 0,
+          "after_type_vii_below_minimum": 0,
+          "after_by_layer": {}
+        },
+        {
+          "tool_diameter_increment_um": 32,
+          "before_type_vii_below_minimum": 86,
+          "after_type_vii_below_minimum": 84,
+          "after_by_layer": {
+            "In2.Cu": 39,
+            "In4.Cu": 28,
+            "In5.Cu": 32,
+            "In1.Cu": 32,
+            "In3.Cu": 19,
+            "In6.Cu": 19
+          }
+        },
+        {
+          "tool_diameter_increment_um": 40,
+          "before_type_vii_below_minimum": 86,
+          "after_type_vii_below_minimum": 84,
+          "after_by_layer": {
+            "In2.Cu": 39,
+            "In4.Cu": 28,
+            "In5.Cu": 32,
+            "In1.Cu": 32,
+            "In3.Cu": 19,
             "In6.Cu": 19
           }
         },
