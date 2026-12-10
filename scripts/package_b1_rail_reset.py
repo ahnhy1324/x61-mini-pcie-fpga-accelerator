@@ -339,7 +339,7 @@ def package(work, output, evidence, mechanical, low_overdrive=False):
         files['Review/' + path.name] = path.read_bytes()
     timing_scripts = ['b1_rail_reset_timing.py', 'b1_fast_reset_timing.py']
     if low_overdrive:
-        timing_scripts.append('b1_cem_low_overdrive_timing.py')
+        timing_scripts.extend(('b1_cem_low_overdrive_timing.py', 'check_b1_cem_tfail.py'))
     for script in timing_scripts:
         files['Verification/' + script] = Path('scripts', script).read_bytes()
     output.parent.mkdir(parents=True, exist_ok=True)

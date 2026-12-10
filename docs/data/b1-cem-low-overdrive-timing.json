@@ -331,6 +331,59 @@
       2.905067
     ]
   },
+  "contact_discharge_screen": {
+    "12V": {
+      "input_pF": 30,
+      "overdrive_mV": 5,
+      "comparator_input_rc_ns": 10.823,
+      "voltage_gap_to_worst_static_trip_mV": 385.359,
+      "voltage_gap_to_worst_overdrive_mV": 406.939,
+      "sufficient_linear_slew_V_per_us": 0.95936,
+      "zero_delay_minimum_slew_to_worst_static_trip_V_per_us": 0.77072,
+      "shallow_test_V": 11.029678,
+      "bulk_case": {
+        "total_capacitance_uF": 300,
+        "constant_load_A": 0.5,
+        "fall_slew_V_per_us": 0.001666667,
+        "lower_limit_to_static_trip_us": 231.215,
+        "lower_limit_to_perst_us": 244.239
+      }
+    },
+    "3.3V": {
+      "input_pF": 30,
+      "overdrive_mV": 5,
+      "comparator_input_rc_ns": 2.405,
+      "voltage_gap_to_worst_static_trip_mV": 90.275,
+      "voltage_gap_to_worst_overdrive_mV": 96.16,
+      "sufficient_linear_slew_V_per_us": 0.22229,
+      "zero_delay_minimum_slew_to_worst_static_trip_V_per_us": 0.18055,
+      "shallow_test_V": 2.991909,
+      "bulk_case": {
+        "total_capacitance_uF": 1000,
+        "constant_load_A": 1.0,
+        "fall_slew_V_per_us": 0.001,
+        "lower_limit_to_static_trip_us": 90.275,
+        "lower_limit_to_perst_us": 96.228
+      }
+    },
+    "3.3Vaux_optional": {
+      "input_pF": 30,
+      "overdrive_mV": 50,
+      "comparator_input_rc_ns": 2.405,
+      "voltage_gap_to_worst_static_trip_mV": 88.481,
+      "voltage_gap_to_worst_overdrive_mV": 147.332,
+      "sufficient_linear_slew_V_per_us": 0.34058,
+      "zero_delay_minimum_slew_to_worst_static_trip_V_per_us": 0.17696,
+      "shallow_test_V": 2.990988,
+      "bulk_case": {
+        "total_capacitance_uF": 150,
+        "constant_load_A": 0.075,
+        "fall_slew_V_per_us": 0.0005,
+        "lower_limit_to_static_trip_us": 176.962,
+        "lower_limit_to_perst_us": 294.732
+      }
+    }
+  },
   "limits": [
     "The 12 ns comparator maximum is for a 100 mV input step. It does not guarantee ramp delay.",
     "The 65 ns total comparator-to-JC1 budget requires electrical characterization.",

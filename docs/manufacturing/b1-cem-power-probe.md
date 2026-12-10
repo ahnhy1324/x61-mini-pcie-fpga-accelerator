@@ -26,6 +26,10 @@ P1은 세 상한을 명목 전압에서 동시에 적용할 때 부하 합계 9.
 
 B1.2 PCB의 기존 전압 강하 모델은 3.3 V 93.39 mV, 12 V 29.22 mV, AUX 12.71 mV였다. P1 양의 경로 상한은 같은 순서로 28.91 mV, 18.37 mV, 3.05 mV다. P1의 실제 동박 트랙과 비아를 레일별로 모두 직렬 합산했다. 60 °C, 최소 외층 구리 30 µm, 폭 5% 감소, 비아 벽 20 µm를 가정한다. 접점·공통 GND 포어·리드는 현장 전압차에 포함해 측정한다. [B1.2 PCB 계산 조건](../bench-routing.md) · [P1 계산과 CAM 대조](../../review/b1-cem-power-p1/validation.json)
 
+## B1.8 리셋 시간 측정
+
+B1.8에서 전압을 급히 내리거나 PSU를 개방할 때, 해당 레일의 P1 전원·GND 쌍과 P1 하면 TP7(PERST#)을 동시 기록한다. 리셋 판정에는 B1 자체의 TP5와 P1의 TP7 가운데 DUT 쪽에 해당하는 P1 TP7을 사용한다. 12 V 11.04 V 및 3.3 V·AUX 3.00 V 교차 시점, 소켓 PERST# LOW, 실제 레일 하강률을 저장한다. [계측 순서와 CSV 분석](b1-cem-low-overdrive.md#전원-차단-파형과-판정)
+
 ## 기구와 제작
 
 기판 외곽은 29.70 × 34.05 mm다. 삽입 끝에서 양쪽 어깨까지 8.65 mm이며, 1.90 mm 폭의 키와 0.50 mm × 45° 평면 모서리를 포함한다. 접점간 피치는 1.00 mm, 폭은 0.70 mm다. 일반 접점의 길이는 3.91 mm이며 끝에서 1.69 mm 물린다. A1과 B17은 3.20 mm, 끝에서 2.40 mm 물린다. KiCad 기본 풋프린트의 일반 접점 4.30 mm를 CEM Rev. 4 치수로 변경해 프로젝트 로컬 라이브러리에 포함했다. 도금과 양면 20° 삽입 베벨은 가공 사양을 따르며, STEP에는 FR-4 본체와 홀을 담았다. 초도품에서는 JC1 키·후면 샤시 간섭, 삽입 깊이, 접점 흔적 및 마감 상태를 확인한다. [CEM Figure 37](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=94) · [Samtec JC1](https://www.samtec.com/products/pcie-164-02-f-d-th) · [가공 사양](b1-cem-power-probe-fab.txt)

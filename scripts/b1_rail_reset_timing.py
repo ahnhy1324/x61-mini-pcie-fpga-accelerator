@@ -18,24 +18,29 @@ PRECISION_RESISTOR_ERROR = .0005 + 165 * 10e-6 + .0005
 GENERAL_RESISTOR_ERROR = .001 + 165 * 25e-6 + .0005
 
 
+def divider_corners(top, bottom, top_error):
+    return [divider(*values) for values in product(
+        resistor_limits(top, top_error, .05),
+        resistor_limits(bottom, PRECISION_RESISTOR_ERROR, .05),
+        (97_000, 103_000), (0, 4.5))]
+
+
+def trip_limit(corners, error_v, current_a, sign, overdrive=0):
+    samples = [(REFERENCE_V + sign * (error_v + current_a * r) - overdrive) / ratio
+               for ratio, r in corners]
+    return min(samples) if sign < 0 else max(samples)
+
+
 def evaluate(top, bottom, top_error, nominal, start, lower, fault, *,
              error_v=ERROR_V, current_a=CURRENT_A, electronics_ns=ELECTRONICS_NS,
              overdrives_mv=(10, 50)):
     """Evaluate one rail using the specified comparator and analog tolerances."""
-    corners = [divider(*values) for values in product(
-        resistor_limits(top, top_error, .05),
-        resistor_limits(bottom, PRECISION_RESISTOR_ERROR, .05),
-        (97_000, 103_000), (0, 4.5))]
+    corners = divider_corners(top, bottom, top_error)
     resistance = max(r for _, r in corners)
-
-    def limit(sign, overdrive):
-        samples = [(REFERENCE_V + sign * (error_v + current_a * r) - overdrive) / ratio
-                   for ratio, r in corners]
-        return min(samples) if sign < 0 else max(samples)
 
     def timing(cap_pf, overdrive):
         tau = resistance * cap_pf / 1000
-        target = limit(-1, overdrive)
+        target = trip_limit(corners, error_v, current_a, -1, overdrive)
         return {
             'step_ns': round(tau * log((start - fault) / (target - fault)) + electronics_ns, 1),
             'ramp_ns': {
@@ -45,7 +50,7 @@ def evaluate(top, bottom, top_error, nominal, start, lower, fault, *,
             },
         }
 
-    bounds = [limit(-1, 0), limit(1, 0)]
+    bounds = [trip_limit(corners, error_v, current_a, sign) for sign in (-1, 1)]
     assert fault < bounds[0] < bounds[1] < lower
     max_power = start ** 2 / (top * (1 - top_error) + bottom * (1 - PRECISION_RESISTOR_ERROR))
     return {

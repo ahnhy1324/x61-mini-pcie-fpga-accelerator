@@ -1,8 +1,9 @@
 """B1.8 steady threshold and slew timing model, using extracted U8 connectivity."""
 import json
 
+from b1_fast_reset_timing import CEM_TFAIL_NS
 from b1_rail_reset_timing import (
-    GENERAL_RESISTOR_ERROR, PRECISION_RESISTOR_ERROR, evaluate, slow_threshold,
+    CURRENT_A, GENERAL_RESISTOR_ERROR, PRECISION_RESISTOR_ERROR, divider_corners, evaluate, slow_threshold, trip_limit,
 )
 
 
@@ -18,6 +19,37 @@ LT1715_AND_SWITCH_CURRENT_A = 12.05e-6
 RAIL_OUTPUT_PATH_NS = 65
 LT1715_SMALL_OVERDRIVE_MV = 5
 LT1715_STEP_SPEC_NS = 12
+
+
+def rail_boundary(channel, top_error, error_v, current_a, overdrive_mv, bulk_uf, load_A):
+    input_pf = 30
+    lower = channel['slot_valid_lower_V']
+    minimum, maximum = channel['trip_band_V']
+    gap = lower - minimum
+    corners = divider_corners(channel['divider_top_ohm'], channel['divider_bottom_ohm'], top_error)
+    tau = max(r for _, r in corners) * input_pf / 1000
+    budget = CEM_TFAIL_NS - RAIL_OUTPUT_PATH_NS - tau
+    assert budget > 0
+    # An RC charged to the initial value lags an ongoing falling ramp
+    # by at most one time constant.
+    target = trip_limit(corners, error_v, current_a, -1, overdrive_mv / 1000)
+    slew = load_A / bulk_uf  # V/us, continuous current sink after source opens
+    return {
+        'input_pF': input_pf,
+        'overdrive_mV': overdrive_mv,
+        'comparator_input_rc_ns': round(tau, 3),
+        'voltage_gap_to_worst_static_trip_mV': round(gap * 1000, 3),
+        'voltage_gap_to_worst_overdrive_mV': round((lower - target) * 1000, 3),
+        'sufficient_linear_slew_V_per_us': round((lower - target) * 1000 / budget, 5),
+        'zero_delay_minimum_slew_to_worst_static_trip_V_per_us': round(gap * 1000 / CEM_TFAIL_NS, 5),
+        'shallow_test_V': round((lower + maximum) / 2, 6),
+        'bulk_case': {
+            'total_capacitance_uF': bulk_uf, 'constant_load_A': load_A,
+            'fall_slew_V_per_us': round(slew, 9),
+            'lower_limit_to_static_trip_us': round(gap / slew, 3),
+            'lower_limit_to_perst_us': round((lower - target) / slew + (RAIL_OUTPUT_PATH_NS + tau) / 1000, 3),
+        },
+    }
 
 
 def calculate():
@@ -44,6 +76,13 @@ def calculate():
             'total_excluding_sense_bias': TOTAL_LT1715_ERROR_V}.items()},
         'U8_bias_and_mux_leakage_uA': LT1715_AND_SWITCH_CURRENT_A * 1e6,
         '12V': main, '3.3V': logic, '3.3Vaux_optional': aux, 'slow_U5_trip_band_V': slow,
+        'contact_discharge_screen': {
+            '12V': rail_boundary(main, PRECISION_RESISTOR_ERROR, TOTAL_LT1715_ERROR_V,
+                                 LT1715_AND_SWITCH_CURRENT_A, 5, 300, .5),
+            '3.3V': rail_boundary(logic, GENERAL_RESISTOR_ERROR, TOTAL_LT1715_ERROR_V,
+                                  LT1715_AND_SWITCH_CURRENT_A, 5, 1000, 1.0),
+            '3.3Vaux_optional': rail_boundary(aux, GENERAL_RESISTOR_ERROR, .026, CURRENT_A, 50, 150, .075),
+        },
         'limits': [
             'The 12 ns comparator maximum is for a 100 mV input step. It does not guarantee ramp delay.',
             'The 65 ns total comparator-to-JC1 budget requires electrical characterization.',
