@@ -65,6 +65,8 @@ U3/U4는 TI SN74LVC1G57DBVR이다. IN0을 GND에 두면 IN1과 IN2의 AND가 된
 
 DUT의 주전원과 추가 레일이 정상인 상태에서 Pi를 켜는 운용이다. Pi의 PWR_EN은 해당 슬롯 PERST#에만 관여하며 외부 전원 조절은 수동이다. 게이트의 명목 지연은 ns 범위이므로 CEM 전원 안정→PERST# 해제 100 ms와 REFCLK 안정→해제 100 µs를 생성하지 않는다. 이 두 구간은 TP5와 기준 클럭에서 실측한다. 3.3 V 램프 또는 브라운아웃 중 임계값도 실물에서 확인한다. [CEM §2.6.2](https://forums.developer.nvidia.com/uploads/short-url/4ERQj5sznwwmtCOkHFKBSFeAuko.pdf#page=40) · [전원과 링크 시험](a3-b1-bring-up.md)
 
+3.3 V를 유지한 채 12 V가 떨어지는 경우를 다루도록, 별도 B1.3 시제품에 CEM 주전원 감시와 복귀 타이머를 추가했다. B1.3은 JC1 출력에서 두 레일과 Pi 제어 신호를 함께 확인한다. [B1.3 회로와 시험 절차](manufacturing/b1-cem-monitor.md) · [B1.3 회로도·3D·CAM](../review/index.html#b1-cem-monitor)
+
 ### REFCLK 계측
 
 | 경로 | 외층·실크 | REFCLK− (KiCad X, Y mm) | REFCLK+ (KiCad X, Y mm) | 리셋 측정점 |
