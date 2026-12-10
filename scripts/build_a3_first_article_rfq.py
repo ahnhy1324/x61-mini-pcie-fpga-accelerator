@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
+from check_a3_usb_startup import run as check_usb_startup
 from check_card_core_monitor_connectivity import read_netlist
 
 
@@ -212,6 +213,12 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
         assert ('Coupon/' + EDGE_COUPON.name).encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
         files['outer-pair-tdr.md'] = (FACTORY_DOC.parent / 'outer-pair-tdr.md').read_bytes()
+        files['a3-usb-first-article.md'] = (FACTORY_DOC.parent / 'a3-usb-first-article.md').read_bytes()
+        usb_startup = (ROOT / 'docs/data/a3-usb-startup.json').read_bytes()
+        capacitor_data = (ROOT / 'docs/data/card-capacitor-characteristics.json').read_bytes()
+        assert check_usb_startup(BytesIO(files['Checks/net.xml']),
+                                 json.loads(capacitor_data)['parts']) == json.loads(usb_startup)
+        files['Checks/A3-USB-startup.json'] = usb_startup
         files.update(sourcing_files(sourcing_directory, files))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({

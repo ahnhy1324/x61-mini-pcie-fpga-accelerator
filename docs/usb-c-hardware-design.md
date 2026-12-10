@@ -42,7 +42,9 @@ FPGA 주전원 경로는 별도 [card_source_design.py](../scripts/card_source_d
 
 U32의 VOS는 L4 출력 쪽에 있다. 전면·In2에 포어를 추가하고 트랙 네 곳을 넓힌 뒤, 85°C·0.70 A 동박 모델에서 VOS–U33.6 전압강하는 **95.35 → 88.51 mV**다. 수정 동박과 다른 넷·드릴까지의 최소 이격은 각각 0.135/0.235 mm다. [수정 전후 확대](../review/a3-direct-monitor/a3-usb-envelope-comparison.png) · [전류 경로와 거버 검증](data/a3-usb-envelope-review.json)
 
-U31은 WSON `TPS2553DRVT`이며 온저항 최대 150 mΩ을 계산에 적용했다. U31의 R131 30.1 kΩ ±1%와 TI 식으로 계산한 전류 제한은 **최소 0.786 A, 공칭 0.860 A, 최대 0.945 A**다. 별도 브리지·CC 할당 0.100 A를 더한 정적 상한은 **1.045 A**다. 75% 벅 효율과 0.70 A 출력 부하를 가정하면, 커넥터 입력 4.75 V에서 주 분기 0.696 A, 포트 합계 0.796 A, U32 입력 4.555 V다. 커넥터 4.40 V에서는 주 분기 0.757 A, 포트 합계 0.857 A로 계산되지만, U32 입력 4.192 V는 PWM 출력 정확도 표의 `VIN ≥ VOUT + 1 V` 조건에 못 미친다. 같은 이유로 4.50 V에서도 U33.6 전압을 실측해야 한다. 정책은 1.5 A 광고를 지원하며, 광고 하향과 절전에서 TP30이 LOW로 돌아오는지 확인한다. [TI TPS2553 §8.3.4](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) · [TI TPS62162 전기적 특성](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=6)
+U31은 WSON `TPS2553DRVT`이며 온저항 최대 150 mΩ을 계산에 적용했다. U31의 R131 30.1 kΩ ±1%와 TI 식으로 계산한 전류 제한은 **최소 0.786 A, 공칭 0.860 A, 최대 0.945 A**다. 별도 브리지·CC 할당 0.100 A를 더한 정적 상한은 **1.045 A**다. 75% 벅 효율과 0.70 A 출력 부하를 가정하면, 커넥터 입력 4.75 V에서 주 분기 0.696 A, 포트 합계 0.796 A, U32 입력 4.555 V다. 커넥터 4.40 V에서는 주 분기 0.757 A, 포트 합계 0.857 A로 계산되지만, U32 입력 4.192 V는 PWM 출력 정확도 표의 `VIN ≥ VOUT + 1 V` 조건에 못 미친다. 같은 이유로 4.50 V에서도 U33.6 전압을 실측해야 한다. GPIO의 1.5 A에서 OUT1/OUT2는 LOW/HIGH, 3.0 A에서는 LOW/LOW다. 기본 전류에서는 OUT1이 HIGH다. U30은 OUT1과 FT232H PWREN#을 함께 사용한다. 광고 하향과 절전은 실제 CC·전류 파형을 기준으로 판정한다. [TI TPS2553 §8.3.4](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) · [TI TPS62162 전기적 특성](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=6)
+
+MLCC의 실제 DC 바이어스 곡선으로 계산한 전하량과 파형별 판정은 [외부 USB 초도 전원 시험](manufacturing/a3-usb-first-article.md)에 있다.
 
 U32 출력의 실장 커패시터는 C133·C138 각 22 µF와 C135 2.2 µF로 명목 **46.2 µF**다. 데이터시트의 약 25 mV/µs 전형 상승률을 그대로 대입하면 커패시터 충전에만 출력 측 **1.155 A**가 필요하다. 실제 MLCC 실효 용량과 입력 제한기에 따라 달라진다. 외부 시험에서는 VBUS·U31 OUT·U32 VOS·U33 VIN2와 포트 전류를 함께 기록해 U32 반복 기동, U31 전류 제한과 브리지 재열거를 확인한다. [TI TPS62162 소프트스타트](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=11) · [검토 수치와 계산 입력](data/a3-usb-envelope-review.json)
 
@@ -52,7 +54,7 @@ U32 출력의 실장 커패시터는 C133·C138 각 22 µF와 C135 2.2 µF로 �
 
 FT232H는 EEPROM이 없으면 기본 USB descriptor가 **500mA**이며 AC8이 자동으로 PWREN#가 되는 것도 아니다. 따라서 U14는 필수 실장이다. 생산 과정에서 VID 0403/PID 6014, bus-powered, 최대100mA descriptor, 고유 serial, AC8=PWREN#, AC9=SLEEP#, USB suspend 시 I/O pull-down, remote wakeup off, PWRSAV off를 기록하고 전원 재접속 후 read-back한다. EEPROM 이미지의 검증 전 기본 상태는 FPGA USB 주전원 off다. 이는 USB 브리지 생산 설정이며 FPGA 펌웨어가 아니다. FTDI VID/PID는 FTDI 칩과 해당 사용 조건을 따르며 별도 제품 VID를 발급했다고 주장하지 않는다. [FT232H §7·§8](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf).
 
-EEPROM 93LC56B의 DO(1)는 2kΩ를 거쳐 FT EEDATA(43)와 DI(3) 공통 노드에 연결한다. DO·CLK·CS는 각10kΩ로 FT3V3에 pull-up하며 VCC(6)를 100nF로 bypass한다. 칩의 B 형식은 x16 고정 조직이다. [Microchip 93AA56A/B/C·93LC56A/B/C 핀 배치와 조직](https://ww1.microchip.com/downloads/en/DeviceDoc/20001749K.pdf).
+현행 U14는 **93LC56BT-E/MNY**, 8핀 TDFN의 x16 고정 조직이다. U14의 CS는 1번, CLK는 2번, DI는 3번, DO는 4번이다. DO는 R48 2 kΩ을 거쳐 U11.43 EEDATA 및 U14.3 DI의 공통 노드에 연결된다. DO·CLK·CS에는 각각 10 kΩ 풀업을 사용한다. U14.8 VCC는 C109 100 nF로 바이패스하며 U14.5와 노출 패드 9는 GND, 6·7은 NC다. [Microchip 93xx56 패키지 핀 배치](https://ww1.microchip.com/downloads/aemDocuments/documents/MPD/ProductDocuments/DataSheets/93AA56X-93LC56X-93C56X-2-Kbit-Microwire-Compatible-Serial-EEPROM-Data-Sheet.pdf#page=2) · [현행 넷리스트 검사](data/a3-usb-startup.json)
 
 선택 crystal은 초기 ±10ppm, −20…70°C에서 ±10ppm 등급, 첫해 aging ±2ppm의 조합이다. FTDI의 ±30ppm 요구를 만족하도록 부하 오차까지 확인한다. 12pF 두 개는 기생용량 2pF 가정으로 CL≈8pF가 되는 시작값이며 실제 발진 주파수·기동·drive를 확인해야 한다. 늘 켜진 외부 oscillator를 사용해 suspend 전류를 소모하는 구조는 채택하지 않았다. [ABM8N 데이터시트와 부품번호 옵션](https://abracon.com/datasheets/ABM8N.pdf).
 

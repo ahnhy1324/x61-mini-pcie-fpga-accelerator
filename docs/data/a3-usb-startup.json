@@ -1,0 +1,188 @@
+{
+  "test_scope": "KiCad XML pin and part checks plus separate capacitor charging calculations.",
+  "model_assumptions": [
+    "Manufacturer typical differential capacitance vs DC voltage. Tolerance case scales typical curves.",
+    "25 mV/us is a TPS62162 typical output ramp. The converter supplies the actual ramp and load current.",
+    "Input charge time assumes zero buck draw and constant U31 current. It does not predict U31 timing.",
+    "Output-side model ignores U33/U2 loading and the simultaneous charging of U32 input caps.",
+    "3.0 V input rows at VOUT >= 3.0 V are arithmetic only; dropout prevents normal conversion there.",
+    "Efficiency 75% is a sensitivity at fixed switch input. Record actual waveform and current on hardware."
+  ],
+  "gate_states": [
+    {
+      "cc_state": "unattached",
+      "OUT1": 1,
+      "OUT2": 1,
+      "PWREN_N": 0,
+      "expected_U31_EN": 0
+    },
+    {
+      "cc_state": "unattached",
+      "OUT1": 1,
+      "OUT2": 1,
+      "PWREN_N": 1,
+      "expected_U31_EN": 0
+    },
+    {
+      "cc_state": "default",
+      "OUT1": 1,
+      "OUT2": 0,
+      "PWREN_N": 0,
+      "expected_U31_EN": 0
+    },
+    {
+      "cc_state": "default",
+      "OUT1": 1,
+      "OUT2": 0,
+      "PWREN_N": 1,
+      "expected_U31_EN": 0
+    },
+    {
+      "cc_state": "1.5 A",
+      "OUT1": 0,
+      "OUT2": 1,
+      "PWREN_N": 0,
+      "expected_U31_EN": 1
+    },
+    {
+      "cc_state": "1.5 A",
+      "OUT1": 0,
+      "OUT2": 1,
+      "PWREN_N": 1,
+      "expected_U31_EN": 0
+    },
+    {
+      "cc_state": "3.0 A",
+      "OUT1": 0,
+      "OUT2": 0,
+      "PWREN_N": 0,
+      "expected_U31_EN": 1
+    },
+    {
+      "cc_state": "3.0 A",
+      "OUT1": 0,
+      "OUT2": 0,
+      "PWREN_N": 1,
+      "expected_U31_EN": 0
+    }
+  ],
+  "verified_exact_nets": {
+    "USB_CC_HIGH_N": "R41.2 TP14.1 U12.7 U30.1",
+    "USB_CC_OUT2": "R42.2 TP15.1 U12.8",
+    "FT_PWREN_N": "R52.2 U11.32 U41.2",
+    "USB_PWREN_N": "R55.2 TP16.1 U30.6 U41.4",
+    "USB_SLEEP_N": "R53.1 U11.33 U17.6",
+    "USB_MAIN_EN": "R130.1 TP30.1 U30.4 U31.4",
+    "USB_DM_PORT": "D4.2 D4.9 J3.A7 J3.B7 R45.1",
+    "USB_DM": "R45.2 U11.6",
+    "USB_DP_PORT": "D4.1 D4.10 J3.A6 J3.B6 R44.1",
+    "USB_DP": "R44.2 U11.7",
+    "USB_EECS": "R51.2 U11.45 U14.1",
+    "USB_EECLK": "R50.2 U11.44 U14.2",
+    "USB_EEDATA": "R48.2 U11.43 U14.3",
+    "USB_EEDO": "R48.1 R49.2 U14.4",
+    "USB_SWITCHED_5V": "C132.1 C137.1 C139.1 U31.1 U32.2 U32.3",
+    "USB_BUCK_SW": "L4.1 U32.7",
+    "USB_MAIN_3V3": "C133.1 C135.1 C138.1 L4.2 R137.1 TP32.1 U32.6 U33.6",
+    "USB_MAIN_FAULT_N": "R132.2 TP31.1 U31.3",
+    "USB_ILIM": "R131.1 U31.2"
+  },
+  "U31_min_A_with_R131_tolerance": 0.7857839885931136,
+  "U32_Cin": [
+    {
+      "U32_VIN_V": 3.0,
+      "Cin_typical_uF": 39.430293408,
+      "Cin_charge_from_0_uC": 163.899932823,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 208.58141067044437
+    },
+    {
+      "U32_VIN_V": 3.4,
+      "Cin_typical_uF": 35.879311248,
+      "Cin_charge_from_0_uC": 178.9508326122,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 227.73540210789716
+    },
+    {
+      "U32_VIN_V": 3.8,
+      "Cin_typical_uF": 32.68090848000001,
+      "Cin_charge_from_0_uC": 192.6518614878,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 245.17152841549813
+    },
+    {
+      "U32_VIN_V": 4.2,
+      "Cin_typical_uF": 29.829961932632408,
+      "Cin_charge_from_0_uC": 205.14353577128793,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 261.0686126839792
+    },
+    {
+      "U32_VIN_V": 4.55,
+      "Cin_typical_uF": 27.629820080112204,
+      "Cin_charge_from_0_uC": 215.19044623367282,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 273.8544553687775
+    },
+    {
+      "U32_VIN_V": 4.75,
+      "Cin_typical_uF": 26.502246075176473,
+      "Cin_charge_from_0_uC": 220.60209162714088,
+      "Cin_ideal_charge_time_at_min_ILIM_us": 280.7413930921552
+    }
+  ],
+  "U32_Cout": [
+    {
+      "U32_VOUT_V": 0.5,
+      "Cout_typical_uF": 44.7814723384714,
+      "Cout_typical_current_A_at_25mV_per_us": 1.1195368084617852,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 1.3379431973179636,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.24878595743595225,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.17770425531139444
+    },
+    {
+      "U32_VOUT_V": 1.0,
+      "Cout_typical_uF": 42.85440243887231,
+      "Cout_typical_current_A_at_25mV_per_us": 1.071360060971808,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 1.2801288244489886,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.4761600270985813,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.3401143050704152
+    },
+    {
+      "U32_VOUT_V": 1.6,
+      "Cout_typical_uF": 38.51413081578274,
+      "Cout_typical_current_A_at_25mV_per_us": 0.9628532703945686,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 1.1500458858840255,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.6846956589472488,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.48906832781946336
+    },
+    {
+      "U32_VOUT_V": 2.0,
+      "Cout_typical_uF": 35.35143283672843,
+      "Cout_typical_current_A_at_25mV_per_us": 0.8837858209182108,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 1.0552486479900318,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.7855873963717429,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.5611338545512449
+    },
+    {
+      "U32_VOUT_V": 2.7,
+      "Cout_typical_uF": 30.271209627250457,
+      "Cout_typical_current_A_at_25mV_per_us": 0.7567802406812615,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 0.9030783639693875,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.9081362888175138,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.6486687777267955
+    },
+    {
+      "U32_VOUT_V": 3.0,
+      "Cout_typical_uF": 28.269433591524763,
+      "Cout_typical_current_A_at_25mV_per_us": 0.7067358397881192,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 0.843126579446931,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.9423144530508255,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.673081752179161
+    },
+    {
+      "U32_VOUT_V": 3.3,
+      "Cout_typical_uF": 26.429762318098586,
+      "Cout_typical_current_A_at_25mV_per_us": 0.6607440579524647,
+      "Cout_illustrative_upper_current_A_with_part_tolerance": 0.7880417885477112,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V": 0.9690912849969481,
+      "U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V": 0.6922080607121057
+    }
+  ],
+  "U32_Cout_typical_charge_from_0_to_3p3V_uC": 123.87888603010629
+}
