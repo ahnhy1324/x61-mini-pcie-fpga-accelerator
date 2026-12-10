@@ -34,7 +34,7 @@ B1.9는 Raspberry Pi 5 기반 4층 시험 벤치에 외부 전원 정상 신호 
 1. DUT 소켓에 [P2 계측 카드](b1-cem-power-probe-p2.md)를 장착한다. 기본 레일·PERST# 점검에는 P1도 사용할 수 있다. 모든 전원을 끈 상태에서 전원·귀환·JG1 핀을 확인한다. 각 공급 정상에서 JG1을 LOW, HIGH, 개방으로 바꾸며 JG1.1, U16.1, U12.3과 계측 카드 하면 TP7을 같은 트리거로 기록한다.
 2. 실제 공급원을 차단하고 JG1.1과 P2의 접점 12 V(TP13/TP14)·3.3 V·사용 중인 AUX를 TP7과 같은 시간축에 기록한다. 가장 먼저 하한을 벗어난 레일을 기준으로 TP7이 미리 0.8 V 이하에 도달하고 100 µs 이상 LOW를 유지하는지 확인한다. Pi 5 V 동시 상실은 별도 채널에 캡처한다. 파형 측정점은 [P2 계측 카드](b1-cem-power-probe-p2.md)에 있다.
 3. JG1이 HIGH인 상태에서 소켓 쪽의 전선·접점 저항·국부 저전압을 따로 시험한다. U8/U9의 출력은 U11과 U17을 거쳐 U13, U14 및 U15 경로로 전달된다. B1.8의 비교기→접점 65 ns 예산에 U17 10 ns를 더했다. U17의 데이터시트 최대 5.5 ns는 공급 4.5–5.5 V, 출력 50 pF, 입력 에지 2.5 ns 이하 조건이다. 75 ns는 Pi 전원이 유지되는 상태의 시험 예산으로 U15의 비활성 전환, U14의 싱크 전환과 실제 소켓 부하를 포함해 검증한다. [U17 동특성 Table 8·10](https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=6) · [CEM TFAIL Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
-4. 전원 복귀는 P2 하면 TP10/TP11에서 읽는 REFCLK를 포함해 장시간 동기 파형으로 수집한다. 12 V·3.3 V·사용 중인 AUX가 모두 유효 범위에 들어온 시점부터 해제까지 100 ms 이상, REFCLK가 안정된 시점부터 해제까지 100 µs 이상인지 확인한다. 공급원만 재인가하는 경우와 소켓 감지·JG1이 서로 다른 순서로 복구되는 경우를 기록한다. [CEM Figure 8과 Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+4. 전원 복귀는 P2 하면 TP10/TP11에서 읽는 REFCLK를 포함해 장시간 동기 파형으로 수집한다. 12 V·3.3 V·사용 중인 AUX가 모두 유효 범위에 들어온 시점부터 해제까지 100 ms 이상, REFCLK가 안정된 시점부터 해제까지 100 µs 이상인지 확인한다. 공급원만 재인가하는 경우와 소켓 감지·JG1이 서로 다른 순서로 복구되는 경우를 기록한다. R5는 Pi에 연속 클럭을 요청한다. U12의 지연은 전원 감시와 JG1에서 시작하므로 클럭이 늦게 나타나는 경우는 REFCLK·Pi RST_B·소켓 PERST#를 함께 캡처해 판정한다. [CEM Figure 8과 Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
 
 | 12 V 접점 하강 | B1.9 모델, 입력 30 pF·5 mV 오버드라이브 |
 | --- | ---: |
@@ -55,10 +55,10 @@ B1.9는 Raspberry Pi 5 기반 4층 시험 벤치에 외부 전원 정상 신호 
 
 ### 동기 파형 CSV 판정
 
-오실로스코프 원본과 함께 `time_ns,perst_V,jg1_V,v12_V,v33_V` 형식의 CSV를 보존한다. P2에서는 TP13/TP14를 `v12_V`로 내보낸다. AUX를 공급했다면 `aux_V` 열과 `--aux-error-v` 인자를 함께 사용한다. 한 번에 한 차단을 기록하고, 채널 간 지연을 보정한 같은 시간축에서 샘플 간격은 최대 20 ns로 둔다. 분석기는 측정 오차를 적용한 교차 구간 전체로 판정한다. 아래 수치는 명령 형식의 예이며 실제 채널·프로브·감쇠·스큐 오차를 입력한다.
+오실로스코프 원본과 함께 `time_ns,perst_V,jg1_V,v12_V,v33_V` 형식의 CSV를 보존한다. P2에서는 TP13/TP14를 `v12_V`로 내보내고 `--fixture P2`를 지정한다. P1을 사용한 이전 절차의 기본값은 P1이다. AUX를 공급했다면 `aux_V` 열과 `--aux-error-v` 인자를 함께 사용한다. 한 번에 한 차단을 기록하고, 채널 간 지연을 보정한 같은 시간축에서 샘플 간격은 최대 20 ns로 둔다. 분석기는 측정 오차를 적용한 교차 구간 전체로 판정한다. 아래 수치는 명령 형식의 예이며 실제 채널·프로브·감쇠·스큐 오차를 입력한다.
 
 ```sh
-python3 scripts/check_b19_power_loss.py capture.csv --mode source --rail-12v-error-v 0.005 --rail-33v-error-v 0.005 --perst-error-v 0.020 --jg1-error-v 0.050 --deskew-ns 2 --output result.json
+python3 scripts/check_b19_power_loss.py capture.csv --mode source --fixture P2 --rail-12v-error-v 0.005 --rail-33v-error-v 0.005 --perst-error-v 0.020 --jg1-error-v 0.050 --deskew-ns 2 --output result.json
 ```
 
 공급원 차단에는 `--mode source`를 사용한다. JG1의 LOW가 첫 레일 하한 이탈보다 50 µs 이상 빠르고, PERST#도 하한 이탈 전에 LOW에 도달해야 한다. 접점 자체의 지속 저전압에는 `--mode local`을 사용하며 JG1이 HIGH인 상태의 첫 레일 하한 이탈부터 500 ns를 적용한다. 두 경우 모두 PERST# LOW가 100 µs 이상 유지되어야 한다. 종료 코드는 통과 0, 확인된 기준 위반 1, 불확도·레일 복귀·파형 부족 등으로 판정할 수 없으면 2다. 전원 상승, 과전압 및 반복 펄스는 원본 파형에서 검토한다. [B1.9 분석기](../../scripts/check_b19_power_loss.py)

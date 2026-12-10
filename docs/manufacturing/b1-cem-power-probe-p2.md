@@ -24,4 +24,6 @@ TP13의 짧은 감지선은 A2 랜드에서 갈라지므로 TP1까지의 부하�
 
 ## 제작 및 검사 범위
 
-P1의 29.70 × 34.05 mm 외곽, 36개 접점, 1.57 mm 명목 두께, 20° 모따기와 하드골드 조건을 적용한다. Ø1.20 mm 부하 연결 홀 6개, Ø0.30 mm 접속 비아 11개를 사용한다. 프로브 랜드는 마스크가 열린 동박이며 실장품과 페이스트 개구는 없다. [공통 P1/P2 가공 치수](b1-cem-power-probe-fab.txt) · [P2 회로도](../../review/b1-cem-power-p2/P2-schematic.pdf) · [검증 기록](../../review/b1-cem-power-p2/validation.json)
+P1의 29.70 × 34.05 mm 외곽, 36개 접점, 1.57 mm 명목 두께, 20° 모따기와 하드골드 조건을 적용한다. Samtec 카탈로그의 명목 삽입 깊이 7.65 mm에서 TP13/TP14 랜드의 삽입 쪽 가장자리는 소켓 입구보다 **1.25 mm** 위에 있다. 깊이 8.00 mm를 적용해도 **0.90 mm**가 남는다. 규격서 명목값으로 계산한 축 방향 여유이므로 초도품에서 소켓 입구와 프로브 몸체 간격을 확인하고, 전원을 끈 상태에서 팁을 고정한다. [Samtec 카드 삽입 치수](https://www.hkjdwchip.com/image/files/samtec-pcie06402fdth-datasheets-2643.pdf#page=1) · [JC1 제조사 도면](https://suddendocs.samtec.com/prints/pcie-xxx-02-x-d-th-2-mkt.pdf)
+
+ Ø1.20 mm 부하 연결 홀 6개, Ø0.30 mm 접속 비아 11개를 사용한다. 프로브 랜드는 마스크가 열린 동박이며 실장품과 페이스트 개구는 없다. [공통 P1/P2 가공 치수](b1-cem-power-probe-fab.txt) · [P2 회로도](../../review/b1-cem-power-p2/P2-schematic.pdf) · [검증 기록](../../review/b1-cem-power-p2/validation.json)

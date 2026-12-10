@@ -14,6 +14,7 @@ from check_b1_cem_tfail import (
 
 
 RAIL_COLUMNS = {"12V": "v12_V", "3.3V": "v33_V", "3.3Vaux": "aux_V"}
+FIXTURE_RAILS = {"P1": P1_RAIL, "P2": {**P1_RAIL, "12V": "TP13-TP14"}}
 MAX_SAMPLE_GAP_NS = 20
 PERST = 1
 JG1 = 2
@@ -125,6 +126,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
     parser.add_argument("--mode", choices=("source", "local"), required=True)
+    parser.add_argument("--fixture", choices=FIXTURE_RAILS, default="P1",
+                        help="Select the probe card used for the capture (default P1)")
     for flag in ("rail-12v-error-v", "rail-33v-error-v", "perst-error-v", "jg1-error-v", "deskew-ns"):
         parser.add_argument("--" + flag, type=float, required=True)
     parser.add_argument("--aux-error-v", type=float, help="Include the installed 3.3 Vaux rail")
@@ -142,8 +145,9 @@ def main():
         findings = assess(samples, args.mode, rail_errors, args.perst_error_v, args.jg1_error_v, args.deskew_ns)
         data = {
             "capture": str(args.capture), "mode": args.mode, "sample_count": len(samples),
-            "rail_probes": {name: P1_RAIL[name] for name in rail_errors},
-            "perst_probe": "P1.TP7 / JC1.A11", "warning_probe": "JG1.1-JG1.2",
+            "fixture": args.fixture,
+            "rail_probes": {name: FIXTURE_RAILS[args.fixture][name] for name in rail_errors},
+            "perst_probe": f"{args.fixture}.TP7 / JC1.A11", "warning_probe": "JG1.1-JG1.2",
             "rail_error_V": rail_errors, "perst_error_V": args.perst_error_v,
             "jg1_error_V": args.jg1_error_v, "deskew_ns": args.deskew_ns, **findings,
         }
