@@ -65,7 +65,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1.2 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
 <details id="b1-fast-reset"><summary>B1.6 설계 검토 · CEM 고속 리셋과 부분 배선</summary>
-<p>ERC·DRC 위반·회로도 대조 0건, 미연결 52개입니다. 12 V가 2 V/µs로 떨어질 때의 모델 결과는 609 ns로, 목표 500 ns를 넘습니다.</p>
+<p>ERC·DRC 위반·회로도 대조 0건, 미연결 28개입니다. 12 V가 2 V/µs로 떨어질 때의 모델 결과는 609 ns로, 목표 500 ns를 넘습니다.</p>
 <figure><img src="b1-fast-reset/B1.6-top.png" alt="B1.6 상면 3D. 우상단 전원 감시부와 일반 PCIe 소켓 옆 리셋 구동부." data-zoom="B1.6 · 부분 배선 PCB 상면"><figcaption>4층 PCB 상면, 우상단 전원 감시와 JC1 옆 리셋 출력</figcaption></figure>
 <div class="card-note"><a href="b1-fast-reset/B1.6-schematic.pdf">8장 벡터 회로도</a><a href="b1-fast-reset/B1.6-schematic.pdf#page=8">고속 리셋 시트</a><a href="../hardware/b1-fast-reset/pcie_interface_bench.kicad_pro">KiCad 프로젝트</a><a href="../docs/manufacturing/b1-fast-reset.md">회로·타이밍·실측 항목</a><a href="../docs/data/b1-fast-reset-checks.json">ERC·DRC·넷리스트 결과</a></div>
 </details>
