@@ -200,6 +200,17 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         fit = {'Drawings/A3-first-article-fit.svg': ROOT / 'review/assets/manufacturing/a3-first-article-fit.svg',
                'Checks/A3-first-article-fit.json': ROOT / 'docs/data/a3-first-article-fit.json'}
         files.update({name: path.read_bytes() for name, path in fit.items()})
+        inspection = {
+            'Engineering-WWAN/a3-x61-inspection.svg': ROOT / 'review/assets/manufacturing/a3-x61-inspection.svg',
+            'Engineering-WWAN/a3-x61-inspection.step': ROOT / 'review/assets/manufacturing/a3-x61-inspection.step',
+            'Engineering-WWAN/a3-x61-inspection.csv': ROOT / 'docs/manufacturing/a3-x61-inspection.csv',
+            'Engineering-WWAN/a3-x61-inspection.json': ROOT / 'docs/data/a3-x61-inspection.json',
+        }
+        files.update({name: path.read_bytes() for name, path in inspection.items()})
+        fit_stations = json.loads(files['Engineering-WWAN/a3-x61-inspection.json'])
+        assert fit_stations['step_models_compared'] == components
+        assert fit_stations['shared_gold_finger_flashes'] == 52
+        assert fit_stations['inspection_STEP_solids_reimported'] == len(fit_stations['stations'])
         transfers = {
             BOM: 'Assembly/A3-60R-BOM.csv',
             CPL: 'Assembly/A3-60R-CPL.csv',

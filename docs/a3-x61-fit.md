@@ -18,6 +18,40 @@
 
 장착 실측은 AC와 배터리를 분리하고 진행한다. 양쪽 스탠드오프 안착면을 기준으로 CN10 플라스틱 하우징의 깊이와 높이, 나사 머리의 실제 외경, J3 셸과 하부 섀시·절연 시트의 최소 거리 및 PCB 휨을 기록한다. 처음에는 체결하지 않은 기판으로 삽입 궤적을 확인하고, 두 나사를 끼운 뒤 같은 지점의 여유를 다시 본다. TP12는 보드 밖 USB-C 시험에 사용한다. [X61 실물 확인](host-validation.md) · [Hirose 접합 및 스텐실 지침 §4.3–4.4](https://www.hirose.com/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=Guideline&lang=en&documentid=CX90M-16P_4800513000_Design%20Guide_En) · [Mini Card Figure 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19)
 
+## X61 실물 검사 위치와 판정 기준
+
+[겹쳐 보는 STEP](../review/assets/manufacturing/a3-x61-inspection.step) · [양면 위치 도면](../review/assets/manufacturing/a3-x61-inspection.svg) · [실측 기록 CSV](manufacturing/a3-x61-inspection.csv) · [좌표와 각도 계산](data/a3-x61-inspection.json)
+
+60 Ω 초도 조립 STEP의 273개 부품을 다시 읽었다. 검사 STEP의 274개 직육면체는 부품 위치에서 필요한 빈 공간을 표시한다. J3는 양면에 따로 표시했다. 각 직육면체의 XY는 몸체 또는 단자까지의 외곽이다. 두께는 라미네이트 표면 밖 돌출량에 **초도 검사 여유 0.20 mm**를 더한 값이다. 겹쳐 볼 때 조립 STEP과 검사 STEP을 모두 같은 절대 원점으로 가져온다. 기판 휨, 조립 오차, 납땜, 계측 오차는 완성 보드에서 확인한다. 0.20 mm는 초도 검사 목표이며 실제 기구 공차는 실측으로 결정한다.
+
+| 검사 위치 | 라미네이트 밖 검사 돌출 | 완성 보드에서 확인할 빈 깊이 |
+| --- | ---: | ---: |
+| 상면 U1 위 덮개 및 절연재 | 1.8454 mm | ≥2.0454 mm |
+| 상면 J3 위, 하면 J3 아래 | 1.665 / 0.3512 mm | ≥1.865 / ≥0.5512 mm |
+| 하면 U10·U19·U40·U41 아래 | 1.185 mm | ≥1.385 mm |
+| 하면 U22 아래 | 1.285 mm | ≥1.485 mm |
+| 하면 U2 아래 | 1.085 mm | ≥1.285 mm |
+| 하면 0805 6개 및 FB3–FB5 아래 | 1.035 mm | ≥1.235 mm |
+
+C94와 C132·C133·C137–C139의 몸체 상한은 길이 2.20, 폭 1.45, 두께 0.95 mm다. 검사 STEP에는 중심·회전을 유지하고 제조사 XY 상한과 두께 상한을 넣었다. 공용 STEP의 몸체 높이는 1.25 mm다. 현행 초도판의 조립 STEP은 부품별 위치·회전을 확인할 때 사용한다. 완성 보드의 표면에서 깊이를 재서 CSV에 기록하고, 실물 부품 돌출량을 얻으면 깊이에서 그 값을 빼 잔여 간격을 갱신한다. 측정 오차가 0.20 mm 여유를 잠식하면 동일 위치를 다시 측정한다. [삼성 CL21A475KOCLRNC 계열](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [삼성 CL21A226MOCLRNC 도면](https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21A226MOCLRNC_Spec.pdf#page=1)
+
+U22의 KiCad 공용 모델 몸체는 1.00 mm다. 발주 품번의 TI 도면은 1.20 mm 최대 높이를 지정한다. 검사 모델에서 1.285 mm가 라미네이트 밖으로 나오므로 **U22 주변 하면을 우선 측정**한다. 기판의 실제 J1 도금면, U22 단자와 납땜 높이를 함께 재고, 그 실측값으로 Mini Card 하면 1.35 mm 한도와 비교한다. U1은 Lattice 도면의 실장면 기준 1.76 mm 최대 높이를 적용했다. [TI SN74HCS08PWR 도면](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=30) · [Lattice 381볼 caBGA 도면](https://www.latticesemi.com/api/document/download?id=213#page=121)
+
+**삽입 중 접촉.** 접점 끝에서 카드 안쪽으로 향하는 좌표를 s, 라미네이트 아랫면을 z=0으로 잡았다. 카드가 접점 끝의 중앙선을 중심으로 들린다고 가정했다. 각도별로 회전된 몸체 단면을 z=0에서 잘라, 아래에 남은 단면이 시작되는 s를 구했다. 아래 수치는 카드 폭 방향에서 소켓이 해당 부품과 겹치고, 소켓 하단 립의 윗면이 z=0인 경우다. 각 부품의 최대 치수를 적용했다. [Yageo R120 도면](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL) · [Yageo R22 도면](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-074K7L)
+
+| 카드 뒤쪽을 든 각도 | R120 | R22 | U22 |
+| --- | ---: | ---: | ---: |
+| 0° | 5.675 mm | 5.885 mm | 5.970 mm |
+| 2° | 5.695 mm | 5.905 mm | 5.990 mm |
+| 5° | 립 윗면 위 | 립 윗면 위 | 6.034 mm |
+| 10° | 립 윗면 위 | 립 윗면 위 | 6.146 mm |
+
+착좌 직전에 R120·R22·U22를 우선 본다. 카드가 미끄러지는 거리, 실제 삽입 각도, 상부 립과 내부 접점의 움직임은 실물에서 확인한다. 상부는 R5 최대 몸체 시작 4.875 mm, 조립 외곽 시작 4.655 mm를 기준으로 소켓의 상단 플라스틱과 비교한다. X61 계열 사용자 개조 사례에는 CN10 교체 및 별도 지지대 제작이 기록되어 있어 FRU별 소켓과 지지대를 확인할 근거가 된다. 보고에서 출고 소켓의 높이와 노트북 내부 간극은 확인되지 않는다. [X61 계열 CN10 사용자 장착 기록](https://thinkpad-forum.de/threads/nachr%C3%BCstung-2-minipci-e-slot-f%C3%BCr-x60-und-x61.87437/page-3#post-853908) · [Mini Card 규격 Fig. 2-6, 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18)
+
+**체결.** 두 홀에서 외곽까지의 명목 거리는 각각 2.90 mm다. 홀에 대한 체결 축 이동을 예시로 최대 0.20 mm 적용하면, 바깥으로 돌출하지 않는 원형 접촉면의 상한은 Ø5.40 mm다. 실제 나사 머리·받침 외경과 중심 이동을 재서 외곽까지 남은 거리와 비교한다. 오른쪽 위 D5의 조립 외곽까지는 3.078 mm, 왼쪽 아래 R133까지는 3.043 mm다. 암나사 높이 차이, 절연재와 납땜 포함 간섭, 나사 머리 들뜸을 체결 상태에서 확인한다.
+
+먼저 AC와 배터리를 분리하고 M1을 꽂는다. Gerber를 직접 읽어 M1과 A3의 52개 접점 중심·크기·면, 삽입부 외곽 13개 요소, Ø2.60 mm NPTH 2곳이 일치함을 확인했다. M1 뒤쪽에는 A3의 J3 절개가 없으므로 J3 확인에는 A3 원본과 검사 STEP을 사용한다. M1으로 삽입 끝 위치, 하우징 입구의 높이·깊이, 스탠드오프 기준면을 얻은 후 A3의 양면 공간을 확인한다. 기록에 X61 보드 FRU, 하우징 입구의 상·하단 높이와 깊이, 두 나사 머리·받침의 외경과 축 이동, 덮개를 닫았을 때 양면 간격을 함께 남긴다. 현재 기록은 CAD 기준이며 X61 실측값은 비어 있다. 새 KiCad 출력의 ERC·DRC·미연결·회로도 대조는 0건이다. XML 넷 425개, 거버 15개 및 드릴·슬롯 656개를 견적 ZIP의 실제 형상과 대조했다. 검사 STEP을 별도로 열어 274개 직육면체의 좌표와 치수를 대조했다. [M1 KiCad·Gerber·STEP 및 시험 순서](manufacturing/x61-cn10-probe.md)
+
 ## 저상형 A3와 U46 조립 STEP 비교
 
 | 두 모델에서 일치한 측정 | 명목 치수 |

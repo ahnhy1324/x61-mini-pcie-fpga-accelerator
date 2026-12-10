@@ -29,6 +29,10 @@ PCB의 `Pnn`은 X61 소켓 CN10의 핀 번호다. GND 패드 세 곳은 모두 G
 3. WWAN REFCLK는 메인보드 **TP85(+)·TP87(−)**에 저부하 차동 프로브를 사용한다. 위치는 실물 FRU와 보드 도면을 대조한다. **TP115는 -PLTRST_FAR**에 연결된다. CN10에 도달한 PERST#는 M1 TP4에서 읽는다. TP126은 상류 VCC3M 측정점이며 Q75 뒤 슬롯 전압은 M1의 P02/P24/P52에서 읽는다. [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78) · [CN10 회로 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)
 4. M1을 제거한 뒤 알려진 정상 PCIe 엔드포인트로 POST와 `lspci`를 기록한다. A3 실장 후에는 X61의 TP85/TP87과 카드의 **U7.2(F.Cu, PERST_N)** 또는 계측용 통과 픽스처를 사용한다. 부하 전압과 리셋·클럭은 같은 부팅에서 기록한다. M1 결과로 슬롯의 전류 능력이나 Gen1 링크를 판정하지 않는다. [A3·B1 기동 절차](../a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인) · [60 Ω 초도판 접점별 부하 계산](../host-validation.md#60-ω-초도판-33-v-공급-여유)
 
+## A3 장착 기준면 확인
+
+M1의 접점 끝단·키·홈과 두 체결홀로 X61 소켓과 스탠드오프의 기준면을 잡고, A3 실장 부품의 간격은 60 Ω A3 검사 STEP과 양면 도면에서 대조한다. M1에는 A3 뒤쪽의 USB-C 절개와 실장 부품이 없다. [착좌·기울기 검사 도면 및 실측 기록표](../a3-x61-fit.md#x61-실물-검사-위치와-판정-기준)
+
 ## 제작과 초도품 확인
 
 - **30.00 × 50.95 mm, FR-4 2층, 외층 동박 35 µm 목표, 패드 간 명목 두께 1.00 mm.** 완성 접점 두께는 도금 포함 0.90–1.10 mm를 요구한다. 상단 체결홀 2곳은 Ø2.60 mm NPTH다. 신호와 GND 비아는 Ø0.30 mm PTH 14개이며 양면 마스크를 덮고 하부 GND 영역을 둔다.

@@ -24,7 +24,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [저상형 입력 전원 계산](docs/a3-u2-low-profile.md#입력-복귀와-pcie) · [전원 감시와 시험점](docs/a3-power-monitor-review.md) · [저상형 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
 
-**[X61 CN10 수동 계측 카드 M1](docs/manufacturing/x61-cn10-probe.md)**은 WWAN 슬롯의 3.3 V 접점 5개, 1.5 V, CLKREQ#, PERST#를 각각 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#cn10-m1) · [KiCad·제조·STEP ZIP](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
+**[X61 CN10 수동 계측 카드 M1](docs/manufacturing/x61-cn10-probe.md)**은 WWAN 슬롯의 3.3 V 접점 5개, 1.5 V, CLKREQ#, PERST#를 각각 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#cn10-m1) · [KiCad·제조·STEP ZIP](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [A3 삽입과 케이스 간격 검사](review/index.html#a3-x61-inspection)
 
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 
