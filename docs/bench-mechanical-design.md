@@ -6,6 +6,8 @@
 
 실제 형상은 [기구 생성기](../scripts/build_bench_mechanics.py)가 만들며, KiCad 원본 PCB는 읽기만 한다. [베이스 도면](../review/3d/bench-mechanics/baseplate-drawing.svg), [기구 데이터](../review/3d/bench-mechanics/mechanics.json), [홀 좌표 CSV](../review/3d/bench-mechanics/baseplate-hole-table.csv)를 함께 제공한다.
 
+B1.4에서는 캐리어의 새 Mini 감시 부품을 장착 A3, 체결 외형 및 FFC 공간과 대조했다. 커넥터 6개의 STEP 형상과 위치는 B1.3과 일치했다. 아래 베이스와 브래킷의 전체 조립 STEP은 B1.2 기준이며 B1.4 캐리어 STEP은 별도 ZIP에 수록했다. [B1.4 명목 간격](data/b1-mini-mechanical.json) · [B1.4 캐리어와 STEP](manufacturing/b1-mini-monitor.md)
+
 ## 부품과 제조 도면
 
 | 품목 | 설계 | 파일 |

@@ -1,0 +1,39 @@
+{
+  "revision": "B1.4",
+  "method": "OpenCascade distances using nominal STEP solids",
+  "fixtures_reference": "M1, nominal OCP solids, 6 mm carrier fastener and 8.5 mm FFC envelope",
+  "carrier_result": {
+    "valid_step": true,
+    "connector_component_bounds_equal_to_B1_3": [
+      "JM1",
+      "JC1",
+      "JH1",
+      "JH2",
+      "JP1",
+      "JP2"
+    ]
+  },
+  "new_component_count": 8,
+  "distance_to_A3": {
+    "probe": "R28",
+    "obstacle": "A3 dielectric",
+    "distance_mm": 18.023
+  },
+  "distance_to_bench_fasteners": {
+    "probe": "C11",
+    "obstacle": "H5",
+    "distance_mm": 35.2539
+  },
+  "distance_to_FFC_path_envelopes": {
+    "MINI": {
+      "probe": "C11",
+      "obstacle": "MINI",
+      "distance_mm": 15.75
+    },
+    "CEM": {
+      "probe": "R31",
+      "obstacle": "CEM",
+      "distance_mm": 57.7419
+    }
+  }
+}

@@ -42,6 +42,8 @@ ERC/DRC/미배선/회로도-기판 일치 검사는 모두 0건이다. Mini 구�
 
 Gerber 11장을 독립 재임포트했다. U6 랜드 17개, 마스크, 분할 페이스트 4개, R32 마스크와 페이스트 생략, PTH 348개 및 NPTH 10개를 대조했다. 기본 조립 BOM 58개와 SMT 좌표 54개, 관통홀 좌표 4개가 들어 있다. STEP에서도 U6, C12와 두 소켓 모델을 확인했다. [상면 3D](../../review/b1-mini-monitor/B1.4-top.png) · [Gerber와 드릴 확대](../../review/b1-mini-monitor/B1.4-MINI-GERBER.png) · [검증 결과](../data/b1-mini-monitor.json)
 
+B1.4 STEP 조립체는 OpenCascade의 형상 유효성 검사를 통과했다. B1.3과 소켓·FFC·전원 커넥터 6개의 배치와 형상이 일치했다. 새 실장 부품 8개에서 장착된 A3까지 최소 18.02 mm, 캐리어 Ø6 mm 체결 외형까지 35.25 mm, Mini FFC 예상 공간까지 15.75 mm다. 이 값은 명목 CAD 형상의 정적 간격이다. 소켓 접점의 탄성·공차와 FFC 장력은 실제 장착에서 확인한다. [STEP 기구 대조 결과](../data/b1-mini-mechanical.json) · [베이스와 카드 지지](../bench-mechanical-design.md)
+
 ## 제작 예산
 
 회로 변경분은 B1.3 기준 기본 실장 8곳과 U3 교체 1곳이다. B1.2 견적 모델과 비교하면 B1.4는 58개 부품, SMT 품번 23종 및 관통홀 실장 4개다. 두 QFN의 X-ray, 추가 피더 8종, 4층 B1.2 기판 가격을 적용했다. JLCPCB Standard PCBA를 캐리어의 비교 기준으로 사용했다. LTC2962 2개/장에는 공개 단가의 10·25개 구간을 적용했고, 나머지 변경 부품의 증분에는 장당 $1.20–2.80을 계획값으로 두었다. [JLCPCB Standard PCBA 요율](https://jlcpcb.com/help/article/pcb-assembly-price) · [LTC2962 공개 단가](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2962HUD-PBF/9555593) · [B1.2 기판·조립 기준 예산](current-board-budget.md)

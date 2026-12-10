@@ -57,6 +57,7 @@ def package(work, output):
         files['Review/'+name] = (work/name).read_bytes()
     files['Review/B1.4-MINI-GERBER.png'] = (REVIEW/'B1.4-MINI-GERBER.png').read_bytes()
     files['Checks/B1.4-verification.json'] = OUTPUT.read_bytes()
+    files['Checks/B1.4-mechanical.json'] = (ROOT/'docs/data/b1-mini-mechanical.json').read_bytes()
     files['START-HERE.md'] = (ROOT/'docs/manufacturing/b1-mini-monitor.md').read_bytes()
     with ZipFile(output, 'w', ZIP_DEFLATED) as archive:
         for name, data in sorted(files.items()):
