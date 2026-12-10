@@ -23,10 +23,10 @@
 <div class="controls"><div><div class="small muted" style="margin-bottom:7px">한 설계당 제작 수량</div><div class="quantity" role="group" aria-label="제작 수량"><button type="button" data-quantity="5" aria-pressed="true">5장</button><button type="button" data-quantity="10" aria-pressed="false">10장</button><button type="button" data-quantity="20" aria-pressed="false">20장</button></div></div><p id="fx"></p></div>
 <div id="selection-status" class="sr-only" aria-live="polite"></div>
 <section class="section" id="current-budget">
-<h2>A3와 B1.2 기준판 제작 예산</h2>
+<h2>현행 A3와 B1.9 제작 예산</h2>
 <p class="sectionlead">현행 구매 BOM과 배치 좌표를 대조했습니다. 기판가는 이전 공개 계산기, 실장비는 공개 요금 모델, 부품비는 동일 품번의 표시 단가와 일부 수동소자의 대표 단가를 반영했습니다.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">보드</th><th scope="col">기판·운임 이력</th><th scope="col">실장 모델</th><th scope="col">부품 예산</th><th scope="col">합산 계획값</th></tr></thead><tbody id="current-cost-rows"></tbody></table></div>
-<p class="fee-note">A3 합계에는 조달 확인이 필요한 정밀저항 3종의 릴 비용과 C1/C2 제작·계측이 빠져 있습니다. FPGA는 백오더 표시가로 포함했습니다. B1.2의 운임과 외부 호스트 장비비, 두 보드의 세금·부품 배송·별도 검사 비용은 추가입니다.</p>
+<p class="fee-note">기판비는 TPS2553 A3와 B1.2의 계산기 관측값을 사용했습니다. A3 합계에는 정밀저항 3종의 릴 비용과 C1/C2/C3 제작·계측이 빠져 있습니다. B1.9 운임과 외부 호스트 장비비, 두 보드의 세금·부품 배송·별도 검사 비용은 추가입니다.</p>
 <p id="small-lot-cost"></p>
 <p>옵션 D는 −7I FPGA와 컷테이프 저항을 사용합니다. 업체용 자료에는 별도 17장 회로도와 BOM·CPL이 있습니다. 초도품에서 전원 차단·복귀 및 PCIe 링크를 확인합니다. <a href="a3-60r-first-article-rfq.zip">옵션 D가 포함된 견적 ZIP</a> · <a href="../docs/manufacturing/current-board-budget.md#소량-초도-옵션-d">5·10·20장 예산</a></p>
 <p><a href="../docs/manufacturing/current-board-budget.md">수량별 상세 계산과 조달 확인 항목</a> · <a href="../docs/a3-fpga-ball-review.md#같은-핀맵의-구매-후보">A3 FPGA 재고와 핀 호환</a> · <a href="../docs/manufacturing/a3-precision-resistor-options.md">A3 정밀저항 대체 견적과 전압 여유</a> · <a href="../docs/manufacturing/current-bom-price-observations.json">공개 단가와 출처</a></p>
@@ -34,7 +34,7 @@
 <div class="notice"><strong>A3 8층의 공개 견적은 이전 옵션 관측값입니다.</strong> PCBWay의 공개 공정표는 분리 모따기 간격 5 mm를 제시합니다. TPS2553 A3의 키 간격 1.50 mm, 완성 접점 두께, Ø0.15 mm Type VII 및 0.50 mm 도금 슬롯을 CAM에서 확인해야 합니다. <a href="a3-routed-cam-rfq.zip">TPS2553 A3 견적·CAM 검토 ZIP</a> · <a href="a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip">TPS2553 KiCad·Gerber·STEP</a> · <a href="../docs/manufacturing/a3-routed-cam-rfq.md">가공 명세</a></div>
 <p>아래 기판 옵션과 과거 부품 표에서 A3는 TPS2553이 들어간 메인 브랜치 판본입니다. 현행 273개 실장 BOM의 예산은 위 표에 있습니다.</p>
 <div id="summaries" class="summary"></div>
-<p id="b1-cem-low-overdrive-budget"><strong>B1.8 초도 벤치 잠정 예산</strong> · 5장 $570–720 / 10장 $910–1,190 / 20장 $1,590–2,130. JLCPCB 4층 1 oz 및 단면 조립 기준입니다. <a href="../docs/manufacturing/b1-cem-low-overdrive.md#제조-검증과-초도-예산">조달·공정 근거</a> · <a href="b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip">B1.8 제조 검토 ZIP</a></p>
+<p id="b1-cem-low-overdrive-budget"><a href="b1-source-power-good/B1.9-CEM-ENGINEERING.zip">현행 B1.9 제조·조립 ZIP</a> · <a href="../docs/manufacturing/b1-9-price-observations.json">B1.9 추가 단가와 출처</a> · <a href="../docs/manufacturing/b1-cem-low-overdrive.md#제조-검증과-초도-예산">B1.8 예산 이력</a></p>
 <p><a href="b1-aux-monitor/B1.5-AUX-ENGINEERING.zip">B1.5 조립 검토 이력</a> · <a href="../docs/manufacturing/b1-aux-monitor.md#제작비-계획">B1.5 예산 근거</a></p>
 <p><a href="b1-cam-assembly-rfq.zip">B1.2 거버·드릴·구매 BOM·실장 좌표</a> · <a href="../docs/manufacturing/b1-review-package.md">B1 가공·조립 명세</a></p>
 <section class="section" aria-labelledby="drawing-title"><h2 id="drawing-title">카드 적층·접점 가공 지시</h2><p class="sectionlead">TPS2553 A3의 8층 PCB에서 추출한 단면입니다. Mini Card 접점 완성 두께 1.00 ±0.10mm, 모따기 45° ±7°와 맞춤 적층을 요구합니다. 제조사 CAM 승인 전입니다. 견적 ZIP의 Type VII 좌표는 166개입니다. <a href="../docs/data/a3-routed-fabrication-stack.json">단면·접점 치수 기록</a> <a href="../docs/manufacturing-estimate.md#실제-도면-기준으로-확인할-가공-조건">업체별 실제 가공 조건</a> · <a href="../docs/data/a3-routed-fabrication-edge.json">접점·비아 검사 수치</a> · <a href="assets/manufacturing/a3-routed-stackup-and-edge.svg">도면 원본</a></p><img src="assets/manufacturing/a3-routed-stackup-and-edge.svg" alt="카드 8층 요청 적층, 완성 두께 및 45도 접점 모따기 요구 도면" style="display:block;width:100%;height:auto;background:white;border:1px solid var(--line);border-radius:7px"></section>
@@ -88,15 +88,15 @@ function assembly(){
 }
 function componentBudget(){const s=parts.scenarios.find(x=>x.board_quantity===quantity),r=s.full_component_budget_display_usd_range,p=s.per_board_budget_usd_range;$('parts-budget').innerHTML=`<tr><th scope="row" style="background:white;color:var(--ink)">카드 ${quantity}장<span class="sub">${s.budget_covered_references_per_board} / ${parts.counts.fitted_per_board}개 실장 Ref</span></th><td><span class="money">${usd(r[0])}–${usd(r[1])}</span><span class="sub">약 ${krwShort(r[0])}–${krwShort(r[1])}</span></td><td><span class="money">${usd(p[0])}–${usd(p[1])}</span></td><td>가격 기반 ${s.priced_fitted_references_per_board}개 · 대표가격 예산 ${s.allowance_references_per_board}개<span class="sub">품절·색인 포함. 구매 가능 여부와 배송은 재확인 필요.</span></td></tr>`;}
 function currentCosts(){
+ const range=values=>values.map(usd).join('–');
  const option=payload.currentBudget.a3_small_lot_option.find(row=>row.quantity===quantity);
  $('small-lot-cost').textContent='A3 소량 옵션 D '+quantity+'장 예상 합계 '+range(option.planning_usd_range)+' · 정밀저항 5개 위치 주문 소계 '+usd(option.resistor_basket_usd);
- const range=values=>values.map(usd).join('–');
  $('current-cost-rows').innerHTML=Object.entries(payload.currentBudget.boards).map(([id,board])=>{
   const lot=board.lots.find(row=>row.quantity===quantity);
   const coverage=board.price_coverage;
   const freight=lot.historical_shipping_usd===null?'운임 미확인':usd(lot.historical_shipping_usd)+' 한국 DHL';
   const reel=coverage.reel_only?' · 릴 품목 '+coverage.reel_only+'개 별도':'';
-  return `<tr><th scope="row">${id==='A3'?'A3 저상형':'B1.2 캐리어'}<span class="sub">${quantity}장 · 실장 ${board.placements}개/장</span></th><td>${price(lot.historical_pcb_usd)}<span class="sub">${freight}</span></td><td>${price(lot.assembly_model_usd)}</td><td><span class="money">${range(lot.parts_usd_range)}</span><span class="sub">동일 품번 ${coverage.exact_mpn}개 · 대표 단가 ${coverage.representative_passive}개${reel}</span></td><td><span class="money">${range(lot.planning_usd_range)}</span></td></tr>`;
+  return `<tr><th scope="row">${id==='A3'?'A3 저상형':'B1.9 캐리어'}<span class="sub">${quantity}장 · 실장 ${board.placements}개/장</span></th><td>${price(lot.historical_pcb_usd)}<span class="sub">${freight}</span></td><td>${price(lot.assembly_model_usd)}<span class="sub">피더 ${board.assumed_feeders}종 가정</span></td><td><span class="money">${range(lot.parts_usd_range)}</span><span class="sub">동일 품번 ${coverage.exact_mpn}개 · 대표 단가 ${coverage.representative_passive}개${reel}</span></td><td><span class="money">${range(lot.planning_usd_range)}</span></td></tr>`;
  }).join('');
 }
 function render(){currentCosts();summaries();comparison();details();assembly();componentBudget();const routed=parts.routed.quantities.find(row=>row.boards===quantity);$('routed-parts-summary').textContent=quantity+'장 · '+parts.routed.purchase_and_placement_count+'개 실장 Ref 중 '+routed.priced_refs_in_subtotal_per_board+'개 가격 소계 '+usd(routed.conditional_subtotal_usd_excluding_full_reel)+' · 재고가 없는 가격 포함';document.querySelectorAll('[data-quantity]').forEach(button=>button.setAttribute('aria-pressed',Number(button.dataset.quantity)===quantity));$('selection-status').textContent=quantity+'장 기준 가격을 표시합니다.';}

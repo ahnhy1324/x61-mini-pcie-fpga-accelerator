@@ -16,11 +16,12 @@ DATA = ROOT / 'docs/manufacturing'
 QUANTITIES = (5, 10, 20)
 PACKAGES = {
     'A3': ('a3-60r-first-article-rfq.zip', ('A3-CPL-QUOTATION.csv',)),
-    'B1': ('b1-cam-assembly-rfq.zip', ('B1-CPL-SMT.csv', 'B1-CPL-TH-REFERENCE.csv')),
+    'B1': ('b1-source-power-good/B1.9-CEM-ENGINEERING.zip', ('B1.9-SMT-CPL.csv', 'B1.9-TH-reference.csv')),
 }
+BOM_FILES = {'A3': 'A3-BOM-QUOTATION.csv', 'B1': 'B1.9-BOM-FITTED.csv'}
 ASSEMBLY = {
     'A3': {'sides': 2, 'smt_joints': 1184, 'manual_joints': 4, 'xray_per_board': 21},
-    'B1': {'sides': 1, 'smt_joints': 176, 'manual_joints': 175, 'xray_per_board': 0},
+    'B1': {'sides': 1, 'smt_joints': 387, 'manual_joints': 177, 'xray_per_board': 2},
 }
 
 
@@ -43,17 +44,22 @@ def csv_rows(package, filename):
 def current_parts(board):
     archive, cpls = PACKAGES[board]
     with ZipFile(ROOT / 'review' / archive) as package:
-        bom = csv_rows(package, f'{board}-BOM-QUOTATION.csv')
-        placements = [row for cpl in cpls for row in csv_rows(package, cpl)]
+        bom = csv_rows(package, BOM_FILES[board])
+        placement_lists = [csv_rows(package, cpl) for cpl in cpls]
+    placements = [row for rows in placement_lists for row in rows]
     refs = [row['Reference'] for row in bom]
     assert len(set(refs)) == len(refs) == len(placements)
     assert {(r['Reference'], r['Value']) for r in bom} == {(r['Ref'], r['Val']) for r in placements}
     groups = defaultdict(list)
+    mpn_by_ref = {}
     for row in bom:
-        assert row['Qty'] == '1' and not row['DNP'] and row['Quote MPN']
-        assert not row['MPN'] or row['MPN'] == row['Quote MPN']
-        groups[row['Quote MPN']].append(row['Reference'])
-    return groups
+        mpn = row.get('Quote MPN', row['MPN'])
+        assert row.get('Qty', '1') == '1' and not row['DNP'] and mpn
+        assert not row['MPN'] or row['MPN'] == mpn
+        ref = row['Reference']
+        groups[mpn].append(ref)
+        mpn_by_ref[ref] = mpn
+    return groups, len({mpn_by_ref[row['Ref']] for row in placement_lists[0]})
 
 
 def price_records(snapshots):
@@ -137,19 +143,28 @@ def small_lot_option(snapshots, a3_lots):
 
 def build():
     snapshots = read('current-bom-price-observations.json')
+    bench = read('b1-9-price-observations.json')
     offers, anchors = price_records(snapshots)
+    bench_offers = {
+        row['mpn']: (row['tiers_usd'], row['source'], row['availability'], row.get('minimum', 1), 1)
+        for row in bench['offers']
+    }
+    bench_allowances = {mpn: row for row in bench['allowances'] for mpn in row['mpns']}
     reel = {r['mpn']: dict(r, basket_usd=float(cents(usd(r['unit_usd']) * r['minimum'])))
             for r in snapshots['reel_exposure']}
     rates = read('assembly-cost-model.json')
     quotes = read('quote-observations.json')['quotes']
     result = {'observed_on': snapshots['observed_on'], 'boards': {},
               'assembly_basis': ASSEMBLY, 'assembly_fee_source': rates['fee_source'],
-              'host_reference': snapshots['host_reference'], 'reel_only_offers': list(reel.values())}
+              'host_reference': snapshots['host_reference'], 'reel_only_offers': list(reel.values()),
+              'b1_price_observed_on': bench['observed_on']}
     for board in PACKAGES:
-        groups = current_parts(board)
+        groups, feeders = current_parts(board)
+        board_offers = offers | bench_offers if board == 'B1' else offers
         quote_board, vendor = ('card', 'PCBWay') if board == 'A3' else ('bench', 'JLCPCB')
         prior = next(p for p in quotes if (p['board'], p['vendor']) == (quote_board, vendor))
-        data = {'placements': sum(map(len, groups.values())), 'unique_mpns': len(groups), 'lots': []}
+        data = {'placements': sum(map(len, groups.values())), 'unique_mpns': len(groups),
+                'assumed_feeders': feeders, 'lots': []}
         for count in QUANTITIES:
             lines = []
             for mpn, refs in sorted(groups.items()):
@@ -157,11 +172,16 @@ def build():
                 row = dict(mpn=mpn, references=refs, required=needed)
                 if mpn in reel:
                     row.update(basis='reel_only', source=reel[mpn]['source'])
-                elif mpn in offers:
-                    tiers, source, status, minimum, multiple = offers[mpn]
+                elif mpn in board_offers:
+                    tiers, source, status, minimum, multiple = board_offers[mpn]
                     purchased, price, cost = line_price(tiers, needed, minimum, multiple)
                     row.update(basis='exact_mpn', availability=status, source=source, purchased=purchased,
                                unit_usd=float(price), low_usd=float(cost), high_usd=float(cost))
+                elif board == 'B1' and mpn in bench_allowances:
+                    allowance = bench_allowances[mpn]
+                    low, high = (cents(usd(rate) * needed) for rate in allowance['unit_usd_range'])
+                    row.update(basis='representative_passive', availability=allowance['availability'],
+                               source=allowance['source'], low_usd=float(low), high_usd=float(high))
                 else:
                     anchor = next((a for a in anchors if mpn.startswith(a[0])), None)
                     if anchor is None:
@@ -175,7 +195,7 @@ def build():
             part_range = [sum(usd(r[key]) for r in price_basis) for key in ('low_usd', 'high_usd')]
             prior_option = next(r for r in prior['quantities'] if r['quantity'] == count)
             pcb, ship = usd(prior_option['pcbUsd']), sum((usd(s['usd']) for s in prior_option['shipments']), Decimal(0))
-            assembly = estimate_assembly(board, count, len(groups), rates['fee_assumptions'])
+            assembly = estimate_assembly(board, count, feeders, rates['fee_assumptions'])
             data['lots'].append(dict(quantity=count, parts_usd_range=list(map(float, part_range)),
                                      historical_pcb_usd=float(pcb), historical_shipping_usd=float(ship) if ship else None,
                                      assembly_model_usd=float(assembly),

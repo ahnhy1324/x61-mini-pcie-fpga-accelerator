@@ -32,6 +32,7 @@ CHECKED_PADS = CHANGED_PARTS | {'R54', 'U9'} | DNP
 
 PERST_RESISTORS = {'R21': ('RC0603FR-071K5L', '1.5k 1%'),
                    'R36': ('RC0603FR-07200RL', '200R 1%')}
+SOURCE_PG_CHANGES = PERST_RESISTORS | {'C14': ('GRM188C71C475KE21J', '4.7uF 16V X7S')}
 
 
 SOURCE_PG_PARTS = {'JG1', 'D3', 'R55', 'R56', 'R57', 'R58', 'R59', 'U16', 'U17', 'C23', 'C24'}
@@ -40,7 +41,7 @@ SOURCE_PG_PARTS = {'JG1', 'D3', 'R55', 'R56', 'R57', 'R58', 'R59', 'U16', 'U17',
 def variant(low_overdrive, source_pg=False):
     if source_pg:
         return ('B1.9', 'B1.8', Path('hardware/b1-source-power-good'), Path('hardware/b1-cem-low-overdrive'),
-                Path('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip'), set(PERST_RESISTORS), SOURCE_PG_PARTS,
+                Path('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip'), set(SOURCE_PG_CHANGES), SOURCE_PG_PARTS,
                 'b1-source-power-good')
     if low_overdrive:
         return ('B1.8', 'B1.7', Path('hardware/b1-cem-low-overdrive'), CAD,
@@ -82,7 +83,7 @@ def check_native(work, archive, changed_parts, added_parts, low_overdrive, sourc
         }
         assert parts['U16'][2] == 'TLV9031DBVR' and parts['U17'][2] == '74LVC1G08GV,125'
         assert parts['D3'][2] == 'TPD1E05U06DYAR'
-        assert {ref: (parts[ref][2], parts[ref][0]) for ref in PERST_RESISTORS} == PERST_RESISTORS
+        assert {ref: (parts[ref][2], parts[ref][0]) for ref in SOURCE_PG_CHANGES} == SOURCE_PG_CHANGES
         assert nets['C_PERST_N'] == {('JC1', 'A11'), ('U14', '4'), ('R21', '1'), ('R36', '2'), ('TP5', '1')}
         assert nets['C_RESET_FEED'] == {('U15', '4'), ('R36', '1')}
         assert {('R21', '2'), ('U14', '3'), ('U15', '3')} <= nets['GND']

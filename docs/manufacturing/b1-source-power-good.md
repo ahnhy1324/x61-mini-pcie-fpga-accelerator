@@ -52,12 +52,9 @@ P1에서 3.3 V·12 V를 유지하고 Pi 전원만 끄며 U15 허가 입력, Pi 5
 
 - 4층 PCB의 검토 ZIP에는 KiCad 원본, 9장 회로도, X2 Gerber 11개, PTH·NPTH, IPC-D-356, 구매 BOM·실장 좌표, STEP과 검증 기록을 포함한다. 기본 실장은 108개이며 SMT 103개, 관통홀 5개다. JG1은 관통홀 실장표에 있다. [B1.9 제조 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [검증 기록](../data/b1-source-power-good-checks.json)
 - 9장 ERC, 4층 DRC, 미연결 및 회로도 대조 각각 0건이다. 새 외층 트랙은 0.20 mm로 수동 배선했다. PCIe·REFCLK와 USB 선분 및 그 주위 내층 기준면을 비교했다. STEP은 115개 유효 솔리드와 150 × 108 mm 캐리어 외곽을 포함한다. 독립 CAM에서 패드 중심 38개, PTH 489개·NPTH 10개를 확인했다. 저항 두 개를 변경한 뒤 176개 넷의 연결, Gerber 11개와 드릴 2개의 도형, STEP의 108개 실장 부품 형상·위치를 직전 B1.9와 대조했다. Excellon 파서의 G90 위치 알림은 새 비아 26개와 JG1 드릴 2개의 절대 좌표를 CAD에서 대조해 검증했다. JG1 케이블 굽힘과 커넥터 조작 공간은 조립품에서 확인한다. [상·하면 모델과 CAM](../../review/index.html#b1-source-power-good)
-### 초도 제작·조립 계획액
 
-| 수량 | JLCPCB 4층·단면 실장 추정 |
-| ---: | ---: |
-| 5장 | $590–765 |
-| 10장 | $945–1,255 |
-| 20장 | $1,650–2,235 |
+### 초도 부품과 제작 예산
 
-기존 B1.8 계획에 신규 SMT 피더 7종 × $1.53, SMT 접합 26점 × $0.0016/장, JG1 관통홀 2점 × $0.0164/장과 신규 부품·조달 여유 $2.25–4.50/장을 적용했다. U16의 DigiKey 미국 소량 가격은 1개 $1.40, 10개 기준 개당 $1.018이다. JG1은 기존 관통홀 작업과 같이 견적을 받는다고 가정했다. 단가는 공개 요율 기반이며 실제 업체 견적, 하네스·PSU, 배송과 세금은 별도다. [B1.8 계획액](b1-cem-low-overdrive.md#제조-검증과-초도-예산) · [JLCPCB 조립 요율](https://jlcpcb.com/help/article/pcb-assembly-price) · [DigiKey TLV9031DBVR](https://www.digikey.com/en/products/detail/texas-instruments/TLV9031DBVR/22255266)
+C14의 조달 품번을 Murata **GRM188C71C475KE21J**로 바꿨다. Murata는 기존 D와 새 J를 같은 4.7 µF·16 V·X7S·0603 부품의 포장 코드로 명시한다. D는 Ø180 mm/4,000개, J는 Ø330 mm/10,000개 종이 테이프 릴이다. DigiKey의 J 품번 공개 표시가를 예산에 사용했다. C14의 전압과 풋프린트는 동일하며, Pi 5 V의 실제 리플·기동 시험은 기존 절차를 적용한다. [Murata 포장과 전기 특성](https://www.farnell.com/datasheets/4098522.pdf) · [DigiKey C14](https://www.digikey.com/en/products/detail/murata-electronics/GRM188C71C475KE21J/17852822)
+
+108개 실장품의 BOM과 단면 실장비를 합산한 5·10·20장 계획값은 [현행 제작·조달 예산](current-board-budget.md#수량별-계획값)에 있다. 기판비는 같은 크기와 기본 적층을 사용한 B1.2의 공개 계산기 기록이며, B1.9 파일의 CAM 확인, 하네스·PSU, 배송과 세금은 별도다.

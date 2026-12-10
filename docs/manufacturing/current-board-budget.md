@@ -1,21 +1,21 @@
-# 현행 A3와 B1.2 제작·조달 예산
+# 현행 A3와 B1.9 제작·조달 예산
 
-2026-12-10에 A3 60 Ω 초도 조립과 B1.2 독립 호스트 캐리어의 구매 BOM을 CPL과 대조했다. A3는 장당 **273개 실장·89개 주문 품번**, B1.2는 **43개 실장·18개 주문 품번**이다. 수량별 구매액에는 MOQ, 주문 배수와 단가 구간을 적용했다. A3 FB3–FB5의 새 컷테이프 단가와 2026-12-09까지 기록한 다른 품목의 관측값을 사용했다. [A3 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [B1.2 견적 ZIP](../../review/b1-cam-assembly-rfq.zip) · [공개 단가 기록](current-bom-price-observations.json)
+현행 A3 60 Ω 초도판과 B1.9의 구매 BOM을 CPL과 대조했다. A3는 장당 **273개 실장·89개 주문 품번**, B1.9는 **108개 실장·55개 주문 품번**이다. 5·10·20장 구매액에는 확인된 MOQ, 주문 배수와 단가 구간을 적용했다. A3는 12월 9일까지 기록한 가격을, B1.9는 12월 11일에 추가 확인한 공개 단가와 기존 공통 부품 단가를 사용했다. [A3 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [B1.9 제작 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [A3 공개 단가](current-bom-price-observations.json) · [B1.9 추가 단가](b1-9-price-observations.json)
 
 ## 수량별 계획값
 
-금액은 주문 전체의 USD다. 기판가는 A3의 2026-12-05 PCBWay Advanced 옵션 입력값과 B1의 2026-09-05 JLCPCB 관측값이다. A3에는 당시 한국 DHL $22를 반영했다. 실장비는 공개 Standard PCBA 요율을 사용한 비교값이다. A3에는 양면 SMT 1,184접점·수작업 4접점 및 장당 X-ray 21부품을, B1.2에는 단면 SMT 176접점·수작업 175접점을 적용했다. 표의 실장비에는 두 지그, 품번당 피더 1개와 스텐실이 들어가며, 업체가 청구할 추가 취급비는 별도다. [기판 가격 이력](quote-observations.json) · [JLCPCB 실장 요율](https://jlcpcb.com/help/article/pcb-assembly-price#fee-details-and-explanations)
+금액은 주문 전체의 USD다. 기판비에는 A3의 2026-12-05 PCBWay Advanced **TPS2553 A3** 옵션 입력값과 B1의 2026-09-05 JLCPCB **B1.2** 관측값을 사용했다. A3에는 당시 한국 DHL $22를 반영했다. 실장비는 공개 Standard PCBA 요율 기준이다. A3는 양면 SMT 1,184접점·수작업 4접점과 장당 X-ray 21부품을 적용했다. B1.9는 단면 SMT 387접점·수작업 177접점과 장당 QFN 2개 X-ray를 적용했다. B1.9의 피더는 SMT 품번 50종을 세었으며, TH 5품번에는 피더 비용을 적용하지 않았다. 두 지그와 스텐실을 포함했다. [기판 가격 이력](quote-observations.json) · [JLCPCB 공개 실장 요율](https://jlcpcb.com/help/article/pcb-assembly-price#fee-details-and-explanations)
 
 | 보드 | 수량 | 기판과 확인된 운임 이력 | 실장 모델 | 부품 예산 | 합산 계획값 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A3 | 5장 | $968.58 | $285.41 | $530.00–565.68 | **$1,783.99–1,819.67** |
 | A3 | 10장 | $976.25 | $313.06 | $934.33–1,016.29 | **$2,223.64–2,305.60** |
 | A3 | 20장 | $991.58 | $401.96 | $1,831.60–1,998.27 | **$3,225.14–3,391.81** |
-| B1.2 | 5장 | $87.18 | $98.51 | $86.11–89.11 | **$271.80–274.80** |
-| B1.2 | 10장 | $98.98 | $115.26 | $166.31–173.06 | **$380.55–387.30** |
-| B1.2 | 20장 | $122.48 | $148.76 | $321.50–336.00 | **$592.74–607.24** |
+| B1.9 | 5장 | $87.18 | $164.73 | $339.44–364.85 | **$591.35–616.76** |
+| B1.9 | 10장 | $98.98 | $182.34 | $586.22–644.27 | **$867.54–925.59** |
+| B1.9 | 20장 | $122.48 | $233.96 | $1,142.05–1,259.50 | **$1,498.49–1,615.94** |
 
-A3 장당 198개는 동일 품번의 공개 단가, 일반 수동소자 70개는 대표 단가 범위를 사용했다. 고정밀 저항 5개는 소량 공급 미확인으로 표에서 뺐다. B1.2는 동일 품번 가격 34개와 일반 수동소자 대표 단가 9개를 합쳤다. 공개 단가에는 이전에 기록한 가격과 백오더 표시가가 포함된다. PCBWay의 모따기·Type VII·C1/C2 별도 가공 및 계측, B1.2 운임, 부품 배송, 세금, 추가 검사와 외부 호스트 장비는 추가 비용이다. 양산 견적은 각 업체가 실제 파일과 자재를 검토한 뒤 확정한다. [통합 가격 비교](../../review/manufacturing.html#current-budget) · [재계산 코드](../../scripts/current_manufacturing_budget.py)
+A3 장당 198개는 동일 품번의 공개 단가를, 70개는 대표 단가를 사용했다. 소량 공급을 확인하지 못한 고정밀 저항 5개는 기준 합계에서 제외했다. B1.9는 장당 72개에 동일 품번 단가를, 36개에 대표 단가를 적용했다. 공개 단가에는 과거 관측값도 포함되며 단가 표시는 실제 출고 가능 수량을 보장하지 않는다. PCBWay의 별도 모따기·Type VII·C1/C2/C3 가공과 계측, B1.9 운임, 공통 부품 배송과 세금, 추가 검사, 호스트와 DUT 전원은 별도다. [통합 가격 비교](../../review/manufacturing.html#current-budget) · [재계산 코드](../../scripts/current_manufacturing_budget.py)
 
 ## A3 조달 제약
 
@@ -38,13 +38,11 @@ A3 장당 198개는 동일 품번의 공개 단가, 일반 수동소자 70개는
 
 기판과 실장비에 같은 요율을 적용했다. 기준 A3 합계에 이미 들어간 U1 표시가와 −7I 표시가의 차액만 더했다. 이 옵션의 회로도, BOM 및 CPL은 초도 ZIP의 `Quote-Option-Small-Lot/`에서 함께 사용한다. 첫 제품의 전원 파형과 −7 타이밍 승인, 실제 자재 확보가 주문 조건이다. [통합 견적 비교](../../review/manufacturing.html#current-budget) · [초도 ZIP](../../review/a3-60r-first-article-rfq.zip)
 
-## B1.4 시제품
+## B1.9 조달 제약
 
-B1.5 최신 시제품의 JLCPCB Standard PCBA 계획 예산은 5장 $382–394, 10장 $572–596, 20장 $943–991이다. [B1.5 변경 부품·조립비 근거](b1-aux-monitor.md#제작비-계획)
+10장 부품 예산 중 U5/U6 LTC2962 두 개, U8 LT1715와 U9 TLV3602의 소계는 **$342.42**다. R38/R40/R42의 ±0.05% Susumu와 R39 Panasonic은 해당 품번의 초도 소량 공급과 납품 일정을 확정해야 한다. 이 자리의 대표 단가는 지출 계획에만 사용한다. 오차·온도계수가 다른 저항을 공급받으면 기존 문턱과 타이밍 계산을 다시 적용한다. [DigiKey LTC2962](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC2962HUD-PBF/9555593) · [Mouser LT1715](https://www.mouser.com/en/ProductDetail/Analog-Devices/LT1715IMSTRPBF?qs=ytflclh7QUVebH00vWASLg%3D%3D) · [Mouser TLV3602](https://www.mouser.com/en/ProductDetail/Texas-Instruments/TLV3602DGKR?qs=IPgv5n7u5QZ693tOyGXgLw%3D%3D) · [B1.9 BOM과 시험](b1-source-power-good.md)
 
-## B1.2 캐리어와 독립 호스트
-
-리셋 게이트 두 개는 TI SN74LVC1G57DBVR이다. DigiKey 공개 컷테이프 가격은 10개부터 $0.236, 25개부터 $0.2092다. 5·10·20장에 게이트만 각각 $2.36, $4.72, $8.37을 반영했다. [DigiKey 주문 품번](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G57DBVR/571187)
+## 독립 호스트 비용
 
 B1.2의 C1–C5에 지정된 TDK `C2012X7R1H105K125AB`는 DigiKey 공개 스냅샷에서 백오더로 표시됐다. Newark에 **같은 품번**의 컷테이프 MOQ 5·배수 5와 재고가 표시돼 예산에 적용했다. 한국 구매 비교 경로는 element14 Korea다. [Newark USD 단가](https://www.newark.com/tdk/c2012x7r1h105k125ab/multilayer-ceramic-capacitor-c/dp/05X9890) · [element14 Korea](https://kr.element14.com/tdk/c2012x7r1h105k125ab/cap-1-f-50v-10-x7r-0805/dp/2346944)
 

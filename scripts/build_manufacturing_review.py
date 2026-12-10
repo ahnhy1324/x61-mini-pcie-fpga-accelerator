@@ -132,6 +132,7 @@ def main():
         for lot in board['lots']:
             del lot['lines']
     budget_sources = [ROOT/'docs/manufacturing/current-bom-price-observations.json',
+                      ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):

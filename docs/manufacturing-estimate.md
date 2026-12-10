@@ -1,6 +1,6 @@
 # 제작업체 비교와 잠정 견적
 
-저상형 A3와 B1.2의 최신 구매 BOM에 적용한 5·10·20장 합산 계획값, FPGA·정밀저항 조달 제약과 독립 호스트 비용은 [현행 A3와 B1.2 예산](manufacturing/current-board-budget.md)에 있다.
+저상형 A3와 B1.9의 최신 구매 BOM에 적용한 5·10·20장 합산 계획값, FPGA·정밀저항 조달 제약과 독립 호스트 비용은 [현행 A3와 B1.9 예산](manufacturing/current-board-budget.md)에 있다.
 
 
 현행 **TPS259470A 저상형 A3**의 공구 직경과 144개 소구경 비아·40개 Type VII 검사에는 [현행 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)와 [현행 비아 원자료](data/a3-tps3898-drill-envelope.json)를 사용한다. 아래 140개 비아·39개 Type VII 표는 이전 TPS2553 시험판의 계산 기록이다.

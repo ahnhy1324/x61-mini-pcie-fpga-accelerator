@@ -107,6 +107,8 @@ U1 Ø0.400 mm 동박과 Ø0.300 mm 마스크 사이의 명목 겹침은 반경 5
 
 ## 수량별 예산 기준
 
+2026-12-11에 PCBWay Advanced 계산기에서 현행 외형 50.95 × 30 mm, 8층, 두께 1.0 mm, 최소 0.15 mm 드릴, ENIG와 접점부 경질 금도금 옵션을 확인했다. 계산 단계에 업체 정책 및 수출 통제 확인 문구가 표시되어 새 가격은 확보하지 못했다. 현행 압착, Type VII 범위와 두 구간 모따기는 실제 CAM 기준의 업체 확인을 기다린다. 아래 금액은 기존 판본의 공개 계산기 이력이다. [PCBWay Advanced 계산기](https://www.pcbway.com/HighQualityOrderOnline.aspx)
+
 기판·운임은 **2026-12-05 PCBWay 공개 계산기의 TPS2553 A3** 기록이다. 같은 외곽·8층·마감·운임 옵션의 예산 기준으로 사용한다. 아래 실장비는 새 보드에서 센 양면 SMT 273개, 납땜 접점 1,184개, 페이스트 개구 1,229개, J3 관통 탭 4개를 기존 JLCPCB 공개 요금 모형에 넣은 값이다. 두 출처의 값이므로 각 열을 별도로 읽는다. [PCBWay 계산기](https://www.pcbway.com/HighQualityOrderOnline.aspx) · [JLCPCB 실장 요금표](https://jlcpcb.com/help/article/pcb-assembly-price)
 
 | 수량 | 이전 PCBWay 기판·한국 DHL 계획값 | 최신 CAD 실장비 일부 추정 |
