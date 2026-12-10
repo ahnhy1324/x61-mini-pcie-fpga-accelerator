@@ -146,12 +146,49 @@ def output_checks():
     }
 
 
+def divider_screen(top_range, nominal, high, cem_minimum, deep_fault, slew):
+    """Find resistor-only limits with B1.6 tolerances and 30 pF input loading."""
+    cases = []
+    for top in top_range:
+        result = rail_result(top, nominal, high, cem_minimum, deep_fault)
+        times = result['timing_by_input_capacitance_pf']['30']
+        low, high_threshold = result['falling_threshold_range_v']
+        cases.append({
+            'top_ohm': top,
+            'falling_threshold_V': [low, high_threshold],
+            'threshold_only_ns': times[
+                'worst_corner_time_to_0mv_without_electronics_ns_by_slew_v_per_us'][str(slew)],
+            'overdrive_and_electronics_ns': times['ramp_ns_from_cem_minimum_by_slew_v_per_us'][str(slew)],
+        })
+    legal_thresholds = [case for case in cases if case['falling_threshold_V'][1] < cem_minimum]
+    latest_legal = legal_thresholds[-1]
+    earliest_ideal = next(case for case in cases if case['threshold_only_ns'] <= CEM_TFAIL_NS)
+    earliest_screen = next(case for case in cases if case['overdrive_and_electronics_ns'] <= CEM_TFAIL_NS)
+    return {
+        'slew_V_per_us': slew,
+        'divider_top_sweep_ohm': [top_range.start, top_range.stop - 1, top_range.step],
+        'highest_top_below_CEM_minimum': latest_legal,
+        'lowest_top_to_cross_in_500ns_even_with_ideal_electronics': earliest_ideal,
+        'lowest_top_for_50mV_overdrive_plus_60ns_in_500ns': earliest_screen,
+        'legal_threshold_and_500ns_to_cross': any(
+            case['threshold_only_ns'] <= CEM_TFAIL_NS for case in legal_thresholds),
+        'legal_threshold_and_500ns_full_screen': any(
+            case['overdrive_and_electronics_ns'] <= CEM_TFAIL_NS for case in legal_thresholds),
+        'latest_legal_threshold_crossing_ns_with_zero_input_RC': round(
+            (cem_minimum - latest_legal['falling_threshold_V'][0]) * 1000 / slew, 1),
+    }
+
+
 def main():
     data = {
         "cem_limit_ns": CEM_TFAIL_NS,
         "engineering_allowance_after_sense_ns": ELECTRONICS_ALLOWANCE_NS,
         "3v3_and_aux": rail_result(1300, 3.3, 3.6, 3.0, 2.5),
         "12v": rail_result(7500, 12.0, 12.96, 11.04, 9.70),
+        "top_resistor_screen_only": {
+            "12v": divider_screen(range(7400, 8351), 12.0, 12.96, 11.04, 9.70, 1),
+            "3v3_and_aux": divider_screen(range(1240, 1441), 3.3, 3.6, 3.0, 2.5, 0.5),
+        },
         "pi5v_uvlo": host_supply_thresholds(),
         "perst": output_checks(),
     }

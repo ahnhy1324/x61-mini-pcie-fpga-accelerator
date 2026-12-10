@@ -131,6 +131,84 @@
       }
     }
   },
+  "top_resistor_screen_only": {
+    "12v": {
+      "slew_V_per_us": 1,
+      "divider_top_sweep_ohm": [
+        7400,
+        8350,
+        1
+      ],
+      "highest_top_below_CEM_minimum": {
+        "top_ohm": 7512,
+        "falling_threshold_V": [
+          10.4347,
+          11.0388
+        ],
+        "threshold_only_ns": 631.8,
+        "overdrive_and_electronics_ns": 1116.8
+      },
+      "lowest_top_to_cross_in_500ns_even_with_ideal_electronics": {
+        "top_ohm": 7620,
+        "falling_threshold_V": [
+          10.567,
+          11.1792
+        ],
+        "threshold_only_ns": 499.5,
+        "overdrive_and_electronics_ns": 989.9
+      },
+      "lowest_top_for_50mV_overdrive_plus_60ns_in_500ns": {
+        "top_ohm": 8037,
+        "falling_threshold_V": [
+          11.0779,
+          11.7216
+        ],
+        "threshold_only_ns": -11.2,
+        "overdrive_and_electronics_ns": 500.0
+      },
+      "legal_threshold_and_500ns_to_cross": false,
+      "legal_threshold_and_500ns_full_screen": false,
+      "latest_legal_threshold_crossing_ns_with_zero_input_RC": 605.3
+    },
+    "3v3_and_aux": {
+      "slew_V_per_us": 0.5,
+      "divider_top_sweep_ohm": [
+        1240,
+        1440,
+        1
+      ],
+      "highest_top_below_CEM_minimum": {
+        "top_ohm": 1331,
+        "falling_threshold_V": [
+          2.8625,
+          2.9993
+        ],
+        "threshold_only_ns": 292.2,
+        "overdrive_and_electronics_ns": 585.1
+      },
+      "lowest_top_to_cross_in_500ns_even_with_ideal_electronics": {
+        "top_ohm": 1246,
+        "falling_threshold_V": [
+          2.7584,
+          2.8888
+        ],
+        "threshold_only_ns": 500.0,
+        "overdrive_and_electronics_ns": 784.4
+      },
+      "lowest_top_for_50mV_overdrive_plus_60ns_in_500ns": {
+        "top_ohm": 1368,
+        "falling_threshold_V": [
+          2.9078,
+          3.0475
+        ],
+        "threshold_only_ns": 201.8,
+        "overdrive_and_electronics_ns": 498.4
+      },
+      "legal_threshold_and_500ns_to_cross": true,
+      "legal_threshold_and_500ns_full_screen": false,
+      "latest_legal_threshold_crossing_ns_with_zero_input_RC": 275.0
+    }
+  },
   "pi5v_uvlo": {
     "falling_range_v": [
       3.9079,
