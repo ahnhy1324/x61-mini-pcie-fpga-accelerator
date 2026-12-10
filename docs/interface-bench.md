@@ -33,7 +33,11 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
-## 현재 CAD
+## B1.4 전원 감시 시제품
+
+최신 B1.4는 Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시한다. Mini 경로에는 A3용 3.3 V 전용 실장 선택이 있다. CEM WAKE#를 시험할 때는 JP2.4에 AUX를 별도로 공급한다. CEM AUX 상실 리셋과 500 ns TFAIL 적합성은 현재 판의 범위 밖이다. [B1.4 조립·초도 시험·제조 검증](manufacturing/b1-mini-monitor.md) · [B1.4 통합 검토 화면](../review/index.html#b1-mini-monitor)
+
+## B1.2 기준 CAD
 
 캐리어 [KiCad 프로젝트](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 회로도 5장과 풋프린트 67개를 넣었다. 실제 TE Mini PCIe 소켓과 Samtec PCIe x16 소켓, 독립 FFC 두 개, 외부 전원 입력, 션트 5개, TP 18개, 3.3 V 표시 LED 두 개, Full-Mini 및 베이스 고정홀이 있다. Mini와 CEM의 REFCLK는 각각 기존 차동 트랙 위의 솔더마스크 개구 두 개에서 관측한다. [회로도 재검토](schematic-review.md) · [REFCLK 좌표와 프로브 방향](#refclk-계측)
 

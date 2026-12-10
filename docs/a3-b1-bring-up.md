@@ -1,11 +1,11 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-이 절차는 [현재 A3 8층 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1.2 캐리어](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)에 적용한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거의 기준 장비에는 동작이 확인된 별도 Endpoint를 사용하고, A3 자체의 열거 단계에서는 이미 검증된 구성 이미지를 사용한다. 아래 항목의 실측값은 아직 없다.
+이 절차는 [현재 A3 8층 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro)와 B1 캐리어에 적용한다. [B1.4 최신 시제품](manufacturing/b1-mini-monitor.md) · [B1.2 기준 KiCad](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro). 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거의 기준 장비에는 동작이 확인된 별도 Endpoint를 사용하고, A3 자체의 열거 단계에서는 이미 검증된 구성 이미지를 사용한다. 아래 항목의 실측값은 아직 없다.
 
 ## 1. 전원 연결과 기준 DUT 확인
 
 1. 무전원 상태에서 베이스·지지대·보드 외곽을 확인하고, A3의 골드핑거, 상단 체결홀, USB-C 셸, U43.15 충전·캡 도금 지점을 검사한다. FFC의 1번 핀 연속성과 접점 방향을 확인한다. Pi 5는 Mini의 `JH1` 또는 CEM의 `JH2` 쪽 한 위치에 설치하고 선택하지 않은 소켓의 DUT와 전원은 분리한다. 삽입·FFC 변경 전에는 Pi와 DUT 전원을 모두 끈다. [B1 조립 STEP과 정렬 치수](bench-mechanical-design.md) · [Pi 5 FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
-2. Pi는 별도 USB-C 전원에 연결한다. B1의 DUT 전원은 조정된 전류 제한형 외부 전원으로 공급한다. Mini `JP1.1`은 GND, `.2`는 3.3 V, `.3`은 1.5 V다. A3는 Mini의 3.3 V에서 기동하며 `.3` 1.5 V는 공급하지 않아도 된다. CEM `JP2.1`은 GND, `.2`는 3.3 V, `.3`은 12 V, `.4`는 3.3 Vaux다. 기준 DUT의 사양에 따라 필요한 전압을 공급한다. [B1 전원 프로파일](interface-bench.md#전원측정-범위)
+2. Pi는 별도 USB-C 전원에 연결한다. B1의 DUT 전원은 조정된 전류 제한형 외부 전원으로 공급한다. Mini `JP1.1`은 GND, `.2`는 3.3 V, `.3`은 1.5 V다. A3는 Mini의 3.3 V에서 기동한다. B1.4에서 1.5 V 공급을 생략할 때는 먼저 R30을 제거하고 R32를 10 kΩ으로 실장한다. 기본 조립의 B1.4에는 1.5 V를 공급해야 PERST#가 해제된다. CEM `JP2.1`은 GND, `.2`는 3.3 V, `.3`은 12 V, `.4`는 3.3 Vaux다. 기준 DUT의 사양에 따라 필요한 전압을 공급한다. [B1 전원 프로파일](interface-bench.md#전원측정-범위)
 3. 선택한 소켓에 검증된 저전력 x1 호환 Endpoint를 장착한다. Mini는 무전원에서 JM1에 비스듬히 밀어 넣고 H1/H2 두 지지대에 무리 없이 내려앉는지 확인한다. 두 M2 관통 나사가 가볍게 통과해야 하며, 나사로 카드를 끌어당겨 수평을 맞추지 않는다. 양쪽 골드핑거의 삽입 자국과 카드 휨을 체결 전후 대조한다. DUT 전압을 안정화한 다음 Pi를 켠다. 기본 링크와 A3 목표인 Gen1 x1을 확인한다. B1은 명목 Gen2 x1 호스트와 두 소켓을 하나씩 시험하는 구조다. CEM 물리 x16 소켓도 전기적으로 lane 0만 사용한다. [B1 경로와 제약](interface-bench.md#목적과-기준-호스트)
 
 | 경로 | 호스트 제어와 상태 | 외부 입력–소켓 션트 측정점 |

@@ -1,0 +1,82 @@
+{
+  "revision": "B1.4 Mini PCIe and CEM engineering trial",
+  "schematic_sheets": 7,
+  "nets": 147,
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "Mini_rail_threshold_corner_V": {
+    "3.3 V": [
+      3.082982,
+      3.147289
+    ],
+    "1.5 V": [
+      1.441512,
+      1.468587
+    ],
+    "bypass_channel": [
+      0.991746,
+      1.008306
+    ]
+  },
+  "Mini_1500pF_reset_timeout_ms_datasheet": [
+    12,
+    18,
+    24
+  ],
+  "Mini_estimated_reset_timeout_with_capacitor_tolerance_ms": [
+    11.4,
+    25.2
+  ],
+  "at_10_percent_overdrive_fall_delay_us_max": 40,
+  "evidence": {
+    "copper_layers": 4,
+    "new_track_segments": 96,
+    "new_track_widths_mm": [
+      0.15,
+      0.18
+    ],
+    "high_speed_conductors_compared_in_CAD_and_Gerber": 14,
+    "ground_planes": [
+      {
+        "layer": "In1.Cu",
+        "changed_mm2": 13.385136,
+        "changed_in_0p5mm_signal_corridors_mm2": 0.0
+      },
+      {
+        "layer": "In2.Cu",
+        "changed_mm2": 13.385136,
+        "changed_in_0p5mm_signal_corridors_mm2": 0.0
+      }
+    ],
+    "gerber_files_read": 11,
+    "U6_matching_F_Cu_centers": 17,
+    "additional_front_mask_and_paste_flashes": {
+      "F_Mask": 33,
+      "F_Paste": 34
+    },
+    "R32_manual_land_without_paste": true,
+    "drill_objects": {
+      "PTH": {
+        "total": 348,
+        "added": 20
+      },
+      "NPTH": {
+        "total": 10,
+        "added": 0
+      }
+    },
+    "ipc_records": 614,
+    "ipc_via_records": 173,
+    "STEP_population_checked": [
+      "JM1",
+      "JC1",
+      "U6",
+      "C12"
+    ],
+    "STEP_DNP_excluded": [
+      "R32"
+    ]
+  }
+}

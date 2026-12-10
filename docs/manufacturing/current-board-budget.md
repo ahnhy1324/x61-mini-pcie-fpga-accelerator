@@ -38,6 +38,10 @@ A3 장당 198개는 동일 품번의 공개 단가, 일반 수동소자 70개는
 
 기판과 실장비에 같은 요율을 적용했다. 기준 A3 합계에 이미 들어간 U1 표시가와 −7I 표시가의 차액만 더했다. 이 옵션의 회로도, BOM 및 CPL은 초도 ZIP의 `Quote-Option-Small-Lot/`에서 함께 사용한다. 첫 제품의 전원 파형과 −7 타이밍 승인, 실제 자재 확보가 주문 조건이다. [통합 견적 비교](../../review/manufacturing.html#current-budget) · [초도 ZIP](../../review/a3-60r-first-article-rfq.zip)
 
+## B1.4 시제품
+
+B1 최신 시제품의 4층 외곽과 관통홀 실장 수량을 기존 캐리어 가격과 대조했다. 5장 $381–392, 10장 $570–593, 20장 $938–985를 계획 범위로 본다. 시제품 제작 파일과 적용한 부품·검사비 범위는 B1.4 문서에 있다. [B1.4 예산 근거](b1-mini-monitor.md#제작-예산)
+
 ## B1.2 캐리어와 독립 호스트
 
 리셋 게이트 두 개는 TI SN74LVC1G57DBVR이다. DigiKey 공개 컷테이프 가격은 10개부터 $0.236, 25개부터 $0.2092다. 5·10·20장에 게이트만 각각 $2.36, $4.72, $8.37을 반영했다. [DigiKey 주문 품번](https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G57DBVR/571187)

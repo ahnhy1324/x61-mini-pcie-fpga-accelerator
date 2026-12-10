@@ -14,6 +14,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[일반 PCIe 슬롯 전원 계측 카드 P1](docs/manufacturing/b1-cem-power-probe.md)**은 JC1의 접점에서 12 V, 3.3 V와 AUX를 부하 시험하고 PERST#와 WAKE#를 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#b1-cem-power-p1) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
 
+**[B1.4 독립 PCIe 인터페이스 벤치](docs/manufacturing/b1-mini-monitor.md)**는 Mini 소켓의 3.3 V·1.5 V와 CEM 소켓의 3.3 V·12 V를 감시하는 최신 시제품입니다. A3처럼 3.3 V만 쓰는 Mini 카드에는 수동 실장 선택을 제공합니다. [회로도·3D·Gerber 검토](review/index.html#b1-mini-monitor) · [B1.4 KiCad·제조·조립 ZIP](review/b1-mini-monitor/B1.4-MINI-CEM-ENGINEERING.zip)
+
 **[B1.3 CEM 주전원 감시 시제품](docs/manufacturing/b1-cem-monitor.md)**은 3.3 V와 12 V를 감시하고 전원 복귀 시 리셋 지연을 제공합니다. [회로도·3D·Gerber 검토](review/index.html#b1-cem-monitor) · [B1.3 KiCad·제조·조립 ZIP](review/b1-cem-monitor/B1.3-CEM-ENGINEERING.zip)
 
 **[A3 부하 스텝 보드 L1](hardware/a3_pulse_load/README.md)**은 A3의 1.1 V 레일에 짧은 리드로 부하를 걸고 션트 양단에서 실제 전류를 계측하는 2층 지그입니다. [3D·아트웍과 A3 패드 지도](review/environment.html#a3-pulse-load) · [KiCad·제조·BOM/CPL·STEP ZIP](review/a3-pulse-load/A3-L1-PULSE-LOAD-ENGINEERING.zip)
