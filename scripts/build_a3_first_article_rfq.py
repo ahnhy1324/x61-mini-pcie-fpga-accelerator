@@ -256,6 +256,13 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert check_usb_startup(BytesIO(files['Checks/net.xml']),
                                  json.loads(capacitor_data)['parts']) == json.loads(usb_startup)
         files['Checks/A3-USB-startup.json'] = usb_startup
+        slot_input = (ROOT / 'docs/data/a3-60r-slot-input.json').read_bytes()
+        slot_check = json.loads(slot_input)
+        quote_parts = parse_csv(files[BOM], 'Reference')
+        assert all(quote_parts[ref]['Quote MPN'] == part for ref, part in slot_check['components'].items())
+        assert slot_check['checks']['archived_nets_and_fitted_part_metadata_matched'] == proof['nets_matched']
+        assert slot_check['cases']['X61_3_pins']['baseline']['margins_mV']['NT8_loaded_recovery'] > 0
+        files['Checks/A3-60R-slot-input.json'] = slot_input
         rail_evidence = {
             'a3-rail-first-article.md': FACTORY_DOC.parent / 'a3-rail-first-article.md',
             'Drawings/A3-rail-sense-probes.svg': ROOT / 'review/assets/manufacturing/a3-rail-sense-probes.svg',

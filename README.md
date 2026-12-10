@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**저상형 8층 A3의 초도 견적은 FB3–FB5에 60 Ω 비드를 실장하는 구성입니다.** [초도 제작·조립 견적 ZIP](review/a3-60r-first-article-rfq.zip) · [초도 조립 KiCad와 증빙](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [초도 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf)
+**저상형 8층 A3의 초도 견적은 FB3–FB5에 60 Ω 비드를 실장하는 구성입니다.** [초도 제작·조립 견적 ZIP](review/a3-60r-first-article-rfq.zip) · [초도 조립 KiCad와 증빙](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [초도 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 

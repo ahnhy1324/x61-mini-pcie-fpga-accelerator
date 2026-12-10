@@ -1,11 +1,11 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-이 절차는 [현재 A3 8층 프로젝트](../hardware/x61_accel_a3/x61_accel.kicad_pro)와 B1 캐리어에 적용한다. [B1.5 최신 시제품](manufacturing/b1-aux-monitor.md) · [B1.2 기준 KiCad](../hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro). 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거의 기준 장비에는 동작이 확인된 별도 Endpoint를 사용하고, A3 자체의 열거 단계에서는 이미 검증된 구성 이미지를 사용한다. 아래 항목의 실측값은 아직 없다.
+가속카드는 [A3 60 Ω 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip), 캐리어는 [B1.6 KiCad 및 제조 검토 ZIP](../review/b1-fast-reset/B1.6-CEM-ENGINEERING.zip)을 기준으로 한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다.
 
 ## 1. 전원 연결과 기준 DUT 확인
 
 1. 무전원 상태에서 베이스·지지대·보드 외곽을 확인하고, A3의 골드핑거, 상단 체결홀, USB-C 셸, U43.15 충전·캡 도금 지점을 검사한다. FFC의 1번 핀 연속성과 접점 방향을 확인한다. Pi 5는 Mini의 `JH1` 또는 CEM의 `JH2` 쪽 한 위치에 설치하고 선택하지 않은 소켓의 DUT와 전원은 분리한다. 삽입·FFC 변경 전에는 Pi와 DUT 전원을 모두 끈다. [B1 조립 STEP과 정렬 치수](bench-mechanical-design.md) · [Pi 5 FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
-2. Pi는 별도 USB-C 전원에 연결한다. B1의 DUT 전원은 조정된 전류 제한형 외부 전원으로 공급한다. Mini `JP1.1`은 GND, `.2`는 3.3 V, `.3`은 1.5 V다. A3는 Mini의 3.3 V에서 기동한다. B1.5에서 1.5 V 공급을 생략할 때는 먼저 R30을 제거하고 R32를 10 kΩ으로 실장한다. 기본 조립의 B1.5에는 1.5 V를 공급해야 PERST#가 해제된다. CEM `JP2.1`은 GND, `.2`는 3.3 V, `.3`은 12 V, `.4`는 3.3 Vaux다. AUX가 필수인 일반 PCIe 카드는 전원을 끈 상태에서 R35를 제거하고 R33을 실장한 뒤 JP2.4에 3.3 Vaux를 공급한다. [B1 전원 프로파일](interface-bench.md#전원측정-범위)
+2. Pi는 별도 USB-C 전원에 연결한다. B1의 DUT 전원은 조정된 전류 제한형 외부 전원으로 공급한다. Mini `JP1.1`은 GND, `.2`는 3.3 V, `.3`은 1.5 V다. A3는 Mini의 3.3 V에서 기동한다. B1.6에서 1.5 V 공급을 생략할 때는 먼저 R30을 제거하고 R32를 10 kΩ으로 실장한다. 기본 조립에는 1.5 V를 공급해야 PERST#가 해제된다. CEM `JP2.1`은 GND, `.2`는 3.3 V, `.3`은 12 V, `.4`는 3.3 Vaux다. AUX가 필수인 일반 PCIe 카드는 전원을 끈 상태에서 R35와 R46을 제거하고 R33과 R47을 실장한 뒤 JP2.4에 3.3 Vaux를 공급한다. [B1.6 조립과 전원 조건](manufacturing/b1-fast-reset.md#회로-동작)
 3. 선택한 소켓에 검증된 저전력 x1 호환 Endpoint를 장착한다. Mini는 무전원에서 JM1에 비스듬히 밀어 넣고 H1/H2 두 지지대에 무리 없이 내려앉는지 확인한다. 두 M2 관통 나사가 가볍게 통과해야 하며, 나사로 카드를 끌어당겨 수평을 맞추지 않는다. 양쪽 골드핑거의 삽입 자국과 카드 휨을 체결 전후 대조한다. DUT 전압을 안정화한 다음 Pi를 켠다. 기본 링크와 A3 목표인 Gen1 x1을 확인한다. B1은 명목 Gen2 x1 호스트와 두 소켓을 하나씩 시험하는 구조다. CEM 물리 x16 소켓도 전기적으로 lane 0만 사용한다. [B1 경로와 제약](interface-bench.md#목적과-기준-호스트)
 
 | 경로 | 호스트 제어와 상태 | 외부 입력–소켓 션트 측정점 |
@@ -20,7 +20,7 @@ DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 T
 
 션트 10 mΩ의 감도는 10 mV/A다. 저전류에서는 오프셋을 기록하고, 빠른 돌입은 대역폭을 기록한 전류 프로브나 차동 계측으로 확인한다. 일반 접지 클립을 션트의 어느 전원 단자에 연결하면 공급원을 단락시킬 수 있다. `PWR_EN`은 TP1/TP4에서 관측하고 DUT 쪽 reset 게이트의 입력에도 사용한다. DUT 전원은 별도 PSU로 수동 제어한다.
 
-Mini는 U3.1과 U3.6, CEM은 U4.1과 U4.6에서 호스트 RST_B와 PWR_EN을 확인한다. TP2/TP5에서는 DUT가 받는 PERST#를 캡처한다. 먼저 DUT 없이 Pi만 켜서 슬롯 3.3 V가 0 V일 때 출력과 역급전 전류를 확인한다. 그 뒤 DUT 전원만 정상일 때, 두 전원이 켜져 RST_B가 LOW일 때, 두 입력 모두 HIGH일 때를 각각 캡처한다. CEM은 AUX만 살아 있는 경우도 따로 측정한다. 정상 전원 전환에서 DUT 쪽 PERST#의 짧은 오동작 펄스와 POR 타이밍을 확인한다. [B1.2 PERST# 회로](interface-bench.md#perst-게이트와-전원-순서)
+Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.6 CEM은 TP5와 실제 JC1.A11을 확인하고**, 급락에 대해서는 P1에서 전원 규격 하한부터 A11이 0.8 V 이하가 되는 시간을 잰다. [B1.6 고속 리셋과 접점 시험](manufacturing/b1-fast-reset.md#pcb와-실측)
 
 ## 2. A3 전원·과도·온도 측정
 
@@ -41,6 +41,12 @@ B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 �
 시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. C8·C12·C17에서 조정기 출력을, 하면의 C74·C71·C81·C79·C80·C161·C73·C83에서 부하 전압을 각각 읽는다. TX의 느린 저전압 검출 여유는 현행 PCB의 정적 모델에서 0.741 mV까지 줄어들어 C80과 C161을 함께 본다. [전원·접지 계측 위치](../review/assets/manufacturing/a3-rail-sense-probes.svg) · [전원 시험 기준](manufacturing/a3-rail-first-article.md) · [TX 단독 저전압과 복귀 절차](manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on) 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
 U42와 U1의 온도를 같은 시간축에 기록한다. 첫 조립품은 B1에서 정상 기동, 60°C 부근 차단과 50°C 부근 냉각 복귀, 50–60°C 구간의 완전 전원 재인가, 62°C를 넘는 고온 기동, 정상 온도의 입력 저전압 복귀를 각각 확인한다. U42 OUT, TP7, TP35와 U4 EN을 동시에 잡고 TP9·TP5·TP1로 후속 레일과 리셋을 본다. 고온 기동 중 TP35는 U4의 확정 LOW 범위인 0.40 V 이하인지 확인한다. 0.40–1.0 V의 과도는 U4 EN과 IO 상승 여부까지 함께 검토하며, 유효 EN 펄스나 IO 상승이 관측되면 통과 처리하지 않는다. X61 덮개를 닫은 정상 부하에서 온도 변동·측정 오차를 포함한 U42 상한은 58°C 미만, U1 접합 온도 추정 상한은 75°C 이하인지 확인한다. 보조 팬 유무와 동작을 기록하고, 같은 주변 온도·전원 모드·CPU/WLAN 부하에서 A3 장착 전후 우측 팜레스트 표면 온도를 비교한다. [현행 PCB의 온도·시험점 도면](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [열 검증 방법과 기준](thermal-environment-design.md#조립품-시험과-합격-조건) · [TI U4 EN 입력 사양](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=5)
+
+### X61 슬롯 전압 강하와 복귀
+
+1. B1.6에서 A3의 정상 전압·전류 파형을 먼저 잡는다. 전류 제한형 전원으로 JP1을 낮추고 다시 올리면서 C134 양단, TP33, TP7과 TP35의 정상·차단·복귀를 확인한다. B1 션트·캐리어의 전압 강하는 JP1과 TP9에서 기록한다. 공급 변화 시 TP1 PROGRAM_N과 벅 출력도 확인한다. 이 시험 도중 B1 자체의 Mini PERST#가 먼저 내려갈 수 있으므로 카드 전원 복귀와 링크 복귀를 따로 기록한다.
+2. X61에서는 M1으로 옵션 접점 전압을 확인한 뒤 전원을 끄고 A3로 교체한다. 부팅·정상 부하·재시작에서 C134.1–.2, TP33, TP7과 TP35를 같은 시간축에 저장한다. C134와 TP33이 함께 떨어지면 상류를, TP33은 유지되고 TP7이 떨어지면 U2와 이후 부하를 본다. TP6가 HIGH여도 U2의 UVP 가능성이 있으므로 TP33/TP7을 확인한다. X61에 장착된 상태에서는 카드의 USB-C를 분리해 둔다. [M1 핀과 순서](manufacturing/x61-cn10-probe.md) · [TI eFuse 상태표](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=38)
+3. 복귀 문턱은 B1에서 온도를 안정화한 뒤 작은 전압 단계로 찾는다. 각 단계에서 U20의 감시 지연과 센서의 초기화를 기다린 뒤 NT8.1과 TP35를 읽는다. 온도 경로의 차단은 U42 OUT도 함께 읽어 구별한다. 정상 부하 중 TP35·TP1 재차단 유무를 확인한다. 3접점 정적 모델은 0.443 A와 최악 복귀 문턱 2.839 V를 사용한다. 콜드 부팅 돌입·기동과 PCIe 첫 링크는 각각 파형으로 판정한다. [초도판 공급 여유](host-validation.md#60-ω-초도판-33-v-공급-여유)
 
 ### U46 센서 전원 검토본
 
@@ -98,7 +104,7 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 ## 4. PCIe 시간과 X61 교차 확인
 
-공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 Mini 상면 `M CLK` 또는 CEM 하면 `CEM CLK`에서 REFCLK를 읽는다. [극성과 프로브 위치](interface-bench.md#refclk-계측) A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.2의 PERST# 게이트는 호스트 요청과 전원 허가를 결합한다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
+공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 Mini 상면 `M CLK` 또는 CEM 하면 `CEM CLK`에서 REFCLK를 읽는다. [극성과 프로브 위치](interface-bench.md#refclk-계측) A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.6 CEM은 전원 감시를 통과하고 Pi의 호스트 요청과 고속 리셋 보류가 풀려야 해제된다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
 B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1으로 CN10 옵션 전원과 무부하 리셋을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [M1 접점별 측정](manufacturing/x61-cn10-probe.md) · [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
 
@@ -111,7 +117,7 @@ B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.2는 게이트 출력 TP2/TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.6은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 

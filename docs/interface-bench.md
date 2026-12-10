@@ -33,6 +33,10 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.6 일반 PCIe 고속 리셋
+
+현행 시제품은 B1.6이다. 일반 PCIe 슬롯은 3.3 V·12 V·선택형 3.3 Vaux의 저전압을 감시하고 Pi 전원으로 PERST#를 LOW로 유지한다. AUX 필수 카드에는 R35와 R46을 제거하고 R33과 R47을 실장한다. 12 V가 1 V/µs로 하강할 때 최악 문턱 도달만 647 ns로 계산되어 500 ns 조건은 미충족 상태다. B1.6의 회로도·BOM과 접점 시험 절차를 사용한다. [B1.6 설계·부품 선택](manufacturing/b1-fast-reset.md) · [B1.6 KiCad·CAM·STEP](../review/b1-fast-reset/B1.6-CEM-ENGINEERING.zip)
+
 ## B1.5 전원 감시 시제품
 
 B1.5는 Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시한다. A3용 Mini 3.3 V 전용 실장 선택과 CEM 3.3 Vaux 저전압에 따른 리셋 선택을 제공한다. CEM AUX 감시가 필요한 경우 R35 제거 후 R33을 실장하고 JP2.4에 3.3 Vaux를 공급한다. 500 ns TFAIL과 Pi 열거는 실물 검증 항목이다. [B1.5 조립·초도 시험](manufacturing/b1-aux-monitor.md) · [B1.5 통합 검토 화면](../review/index.html#b1-aux-monitor)

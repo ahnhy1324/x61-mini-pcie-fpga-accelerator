@@ -43,11 +43,28 @@ Wistron **06216-1 / KS note-3, Rev -1** 공개 회로도의 23·42·73장을 대
 
 CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵션이 표시돼 있다. 06216-1의 회로상 근거를 확보했으며 사용자 기기의 FRU와 옵션은 아직 미확인이다. 실물 검증은 해당 슬롯의 3.3 V와 PERST#/REFCLK 파형, 알려진 PCIe 카드의 POST·열거, 실제 부하에서 전압 강하 순으로 기록한다. [WWAN 전원 스위치, 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
 
-CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. 카드는 Mini Card 규격에 따라 39·41을 2·24·52와 묶으므로 X61 삽입 전 두 핀의 실제 상태를 확인한다. 최신 85°C 배선 모델에서 주 전원 2·24·52만 공급할 때, 5개 접점 대비 접점부터 전원 선택기까지 저항은 30.897→39.877 mΩ, 입력 전류는 450.73→451.41 mA, 부하 인가 후 저전압 복귀 여유는 **15.569→11.325 mV**다. 세 접점 모델에서 공급 전압이 추가로 **10.799 mV** 낮아지거나 직렬 저항이 추가로 **23.826 mΩ** 높아지면 각각 여유가 0이 된다. Q75, 메인보드 배선, 노후 접점, 실제 기동 파형을 포함한 공급 경계는 실기기에서 확인한다. [3핀·5핀 모델](data/card-manual-review/x61-cn10-contact-sensitivity.json) · [공급 전압·직렬 저항 민감도](data/a3-review-findings.json)
+CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. A3는 39·41을 2·24·52와 연결하므로 삽입 전 M1에서 두 옵션 접점을 각각 확인한다.
 
 ### 무부하 CN10 측정점
 
 M1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 39/41을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P39/P41이 개방인지, 같은 3.3 V 전원에 연결되는지 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
+
+### 60 Ω 초도판 3.3 V 공급 여유
+
+견적 ZIP과 짝을 이루는 60 Ω KiCad를 다시 열었다. 17장 ERC, PCB DRC, 미연결, 회로도 대조는 각각 0건이며 새 XML과 동봉 XML의 425개 넷·핀과 부품 값·품번을 대조했다. 양전원 경로는 85°C 동박과 비아, 접점당 50 mΩ, U33 50 mΩ, U2 45 mΩ으로 계산했다. 접지 전압차·리플·기타 강하에 별도로 40 mV를 잡았다. CORE 300 mA·IO 100 mA·AUX 120 mA, 벅 효율 75%, 기타 입력 전력 150 mW를 적용했다. [초도판 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [KiCad·동박·계산 데이터](data/a3-60r-slot-input.json) · [계산 스크립트](../scripts/check_a3_60r_slot_input.py)
+
+| 양전원 접점 조건 | 접점부터 U33까지 | 3.003 V에서 입력 전류 | 부하 상태 복귀 여유 | 여유가 0인 상류 전압 |
+| --- | ---: | ---: | ---: | ---: |
+| X61 주 전원 3접점, 각 50 mΩ | 32.7 mΩ | 443.4 mA | 44.4 mV | 2.960 V |
+| X61 주 전원 3접점, 각 100 mΩ | 49.7 mΩ | 444.6 mA | 36.6 mV | 2.968 V |
+| X61에서 2·24·52 중 하나 개방, 나머지 각 50 mΩ | 39.2–47.5 mΩ | 443.9–444.5 mA | 37.6–41.4 mV | 2.963–2.967 V |
+| B1 5접점, 각 50 mΩ, 카드 입력 경로만 | 24.7 mΩ | 442.8 mA | 48.0 mV | 2.956 V |
+
+3접점의 모델 전류는 2/24/52번에서 **118/147/179 mA**다. 접점 하나가 개방된 경우 나머지 접점 하나에 최대 약 **253 mA**가 걸린다. 개방과 100 mΩ 조건은 고장 민감도 비교다. X61의 노후 접점 허용 전류와 Q75의 공급 능력을 실측한다. 0.70 A는 카드 내부의 설계 할당이다. [Mini Card Rev 1.2 §3.4.3](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=55) · [X61 Q75 회로](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
+
+정적 모델에서 공급 여유를 먼저 소진하는 지점은 **NT8의 부하 상태 복귀 문턱 2.839 V**다. 이때 U33 슬롯 입력은 2.905 V, U2 입력은 2.875 V, U5 입력은 2.823 V다. 각 기준은 순서대로 약 2.740 V(우선 선택 분압기와 PR1 상한), 2.700 V(eFuse 권장 입력 하한), 2.638 V(AUX 벅 입력 하한 추정)다. [TPS386000 감시기](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=7) · [TPS2117 선택기](https://www.ti.com/lit/ds/symlink/tps2117.pdf#page=6) · [TPS25947 권장 조건](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=8) · [TPS62825A 듀티와 강하](https://www.ti.com/lit/ds/symlink/tps62825a.pdf)
+
+50 mΩ 접점 세 개를 기준으로 공통 상류 저항이 50 mΩ 추가되면 필요한 공급 전압은 **2.982 V**다. 상류 전압 3.003 V에서 추가 공통 저항이 **95.7 mΩ**이면 계산상 복귀 여유를 모두 쓴다. 두 수치는 정적 한계다. 상류 전압은 추가 저항 앞에서 정의한다. C134는 접점 뒤에 있으므로 TP33·TP7·TP35와 함께 계측한다. [계측과 기동 판정](a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀)
 
 ## X61 WWAN 슬롯 사용자 실물 사례
 
@@ -58,7 +75,7 @@ M1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 39/41을 
 
 ## Linux에서 수집
 
-최종 A3와 B1의 전원·리셋 접점, 측정 순서 및 기준 DUT 사용법은 [초기 검증 절차](a3-b1-bring-up.md)에 정리했다. 저상형 A3는 위의 CN10 접점 모델과 [현행 입력 전원 검증](a3-u2-low-profile.md#입력-복귀와-pcie)을 함께 사용한다.
+최종 A3와 B1의 전원·리셋 접점, 측정 순서 및 기준 DUT 사용법은 [초기 검증 절차](a3-b1-bring-up.md)에 정리했다. 60 Ω 초도판은 위의 [CN10 접점 계산](#60-ω-초도판-33-v-공급-여유)과 [전압 강하·복귀 계측 절차](a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀)를 함께 사용한다.
 
 `bash scripts/collect-host-info.sh`를 X61에서 실행합니다. 결과는 `host-results/`에 저장되며 Git에서 제외됩니다. 커널 로그는 권한 때문에 일부 누락될 수 있습니다. 스크립트는 PCI 구성 쓰기나 BIOS 변경을 하지 않습니다.
 

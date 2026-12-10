@@ -1,0 +1,479 @@
+{
+  "assembly": "A3 60-ohm first article, baseline quote BOM",
+  "checks": {
+    "sheets": 17,
+    "erc": 0,
+    "drc": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "archived_nets_and_fitted_part_metadata_matched": 425
+  },
+  "components": {
+    "U2": "TPS259470ARPWR",
+    "U33": "TPS2117DRLR",
+    "R13": "RC0402FR-073K92L",
+    "R114": "RN73R1ETTP5832B25",
+    "R115": "RNCF0402TKY10K0"
+  },
+  "load_A_by_regulator_output": {
+    "U3_CORE": 0.3,
+    "U4_IO": 0.1,
+    "U5_AUX": 0.12
+  },
+  "conditions": {
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_factor": 0.95,
+    "source_V": 3.003,
+    "separate_GND_ripple_other_V": 0.04,
+    "contact_per_pin_ohm": 0.05,
+    "TPS2117_Ron_engineering_ceiling_ohm": 0.05,
+    "efficiency_floor": 0.75,
+    "overhead_W": 0.15,
+    "sense_wire_allocation_V": 1e-05,
+    "input_switch_maximum_Ron_ohm": 0.045,
+    "relative_NT8_U5_GND_other_V": 0.005
+  },
+  "limits_V": {
+    "nominal_fall": 2.732,
+    "minimum_fall": 2.6938744527919254,
+    "maximum_fall": 2.770331955594683,
+    "maximum_release": 2.8388683392495637,
+    "U33_VIN1_priority_min": 2.740302272727273,
+    "U2_IN_min_recommended": 2.7,
+    "U5_VIN_min": 2.637557015984812
+  },
+  "U5_margin_at_latest_NT8_DC_trip_mV": 20.3971487311998,
+  "load_W_by_VIN_target": [
+    0.4922752695738498,
+    0.28701584381225353,
+    0.4553290739367698,
+    0.0375
+  ],
+  "selected_copper_mOhm": 16.27710651402317,
+  "vin_sheet": {
+    "board_sha256": "9147e1fdde75f6993ae07dceffcf8b07664e142416e03224005cf4f1e123c33b",
+    "net": "VIN_PROTECTED",
+    "source": [
+      "U2",
+      "6"
+    ],
+    "ports": [
+      [
+        "U3",
+        "6"
+      ],
+      [
+        "U4",
+        "6"
+      ],
+      [
+        "U5",
+        "6"
+      ],
+      [
+        "NT8",
+        "1"
+      ]
+    ],
+    "meshes": [
+      {
+        "max_triangle_area_mm2": 0.02,
+        "KCL_residual_A": 1.5011366372164048e-08,
+        "transfer_mOhm": [
+          [
+            73.55983001291115,
+            64.26875736326701,
+            70.4482964840475,
+            35.392135026962784
+          ],
+          [
+            64.26875736326696,
+            70.72497981534679,
+            64.26875744369393,
+            35.39213492065244
+          ],
+          [
+            70.44829648404742,
+            64.26875744369391,
+            79.549689465532,
+            35.39213507136878
+          ],
+          [
+            35.392135026963444,
+            35.392134920653056,
+            35.39213507136942,
+            50.786040678529254
+          ]
+        ],
+        "mesh_vertices": 84584
+      },
+      {
+        "max_triangle_area_mm2": 0.04,
+        "KCL_residual_A": 2.2351741790771484e-08,
+        "transfer_mOhm": [
+          [
+            73.32840418581115,
+            64.06760623656815,
+            70.2308011079716,
+            35.4177961222209
+          ],
+          [
+            64.06760623656702,
+            70.55133269615034,
+            64.06760629889317,
+            35.41779603440783
+          ],
+          [
+            70.23080110798038,
+            64.06760629890296,
+            79.43270923063292,
+            35.41779615680151
+          ],
+          [
+            35.41779612221846,
+            35.41779603440542,
+            35.41779615679907,
+            50.67183253003578
+          ]
+        ],
+        "mesh_vertices": 76211
+      }
+    ]
+  },
+  "vin_mesh_transfer_max_difference_mOhm": 0.23142582709999715,
+  "cases": {
+    "X61_3_pins": {
+      "pins": [
+        "2",
+        "24",
+        "52"
+      ],
+      "per_positive_contact_mOhm": 50.0,
+      "slot_copper_and_contacts_mOhm": 32.72179077120922,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.443402465852578,
+        "U33_VIN1_V": 2.9484910772849338,
+        "U2_IN_V": 2.9191036448270418,
+        "NT8_V": 2.883257358893362,
+        "U5_VIN_V": 2.867542250737492,
+        "margins_mV": {
+          "U33_priority": 208.18880455766075,
+          "U2_min_recommended": 219.1036448270416,
+          "U5_dropout": 229.98523475268007,
+          "NT8_hold": 112.91540329867905,
+          "NT8_loaded_recovery": 44.37901964379837
+        },
+        "positive_contact_A": {
+          "2": 0.11803815985022598,
+          "24": 0.14661176672062748,
+          "52": 0.1787525392817078
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.95988028936088,
+        "load_A": 0.4504049330397117,
+        "U33_VIN1_V": 2.9051422333796344,
+        "U2_IN_V": 2.87529069765812,
+        "NT8_V": 2.8388783385574294,
+        "U5_VIN_V": 2.822914910029824,
+        "margins_mV": {
+          "U33_priority": 164.83996065236138,
+          "U2_min_recommended": 175.29069765811965,
+          "U5_dropout": 185.35789404501202,
+          "NT8_hold": 68.5363829627464,
+          "NT8_loaded_recovery": -6.921342843221732e-07
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.95988028936088,
+        "25": 2.971140412686873,
+        "50": 2.982400536012866,
+        "75": 2.9936606593388584,
+        "100": 3.0049207826648514
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 95.73543155513815
+    },
+    "B1_5_pins": {
+      "pins": [
+        "2",
+        "24",
+        "39",
+        "41",
+        "52"
+      ],
+      "per_positive_contact_mOhm": 50.0,
+      "slot_copper_and_contacts_mOhm": 24.72395514350959,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.44283729242596837,
+        "U33_VIN1_V": 2.952051310646187,
+        "U2_IN_V": 2.9227013362476897,
+        "NT8_V": 2.886900738491488,
+        "U5_VIN_V": 2.871205672146053,
+        "margins_mV": {
+          "U33_priority": 211.74903791891398,
+          "U2_min_recommended": 222.7013362476895,
+          "U5_dropout": 233.64865616124098,
+          "NT8_hold": 116.55878289680517,
+          "NT8_loaded_recovery": 48.02239924192448
+        },
+        "positive_contact_A": {
+          "2": 0.0658369669113617,
+          "24": 0.08177418257493917,
+          "39": 0.08909529523404704,
+          "41": 0.0927477237184882,
+          "52": 0.1133831239871294
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.9562780239433044,
+        "load_A": 0.45040493317111974,
+        "U33_VIN1_V": 2.9051422325791663,
+        "U2_IN_V": 2.8752906968489422,
+        "NT8_V": 2.8388783377376274,
+        "U5_VIN_V": 2.8229149092053616,
+        "margins_mV": {
+          "U33_priority": 164.83995985189327,
+          "U2_min_recommended": 175.29069684894205,
+          "U5_dropout": 185.35789322054973,
+          "NT8_hold": 68.53638214294439,
+          "NT8_loaded_recovery": -1.5119362883816843e-06
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.9562780239433044,
+        "25": 2.9675381472725824,
+        "50": 2.9787982706018603,
+        "75": 2.9900583939311383,
+        "100": 3.001318517260416
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 103.73326892257836
+    },
+    "X61_3_pins_aged_contact_sensitivity": {
+      "pins": [
+        "2",
+        "24",
+        "52"
+      ],
+      "per_positive_contact_mOhm": 100.0,
+      "slot_copper_and_contacts_mOhm": 49.650284430719175,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.4446084829784666,
+        "U33_VIN1_V": 2.9409250623598084,
+        "U2_IN_V": 2.9114576985764065,
+        "NT8_V": 2.8755139191942636,
+        "U5_VIN_V": 2.8597560439089262,
+        "margins_mV": {
+          "U33_priority": 200.62278963253544,
+          "U2_min_recommended": 211.45769857640627,
+          "U5_dropout": 222.19902792411438,
+          "NT8_hold": 105.17196359958054,
+          "NT8_loaded_recovery": 36.635579944699856
+        },
+        "positive_contact_A": {
+          "2": 0.13151456772565145,
+          "24": 0.1476080464405834,
+          "52": 0.16548586881225222
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.96750496558845,
+        "load_A": 0.4504049331763589,
+        "U33_VIN1_V": 2.9051422325472447,
+        "U2_IN_V": 2.875290696816674,
+        "NT8_V": 2.838878337704942,
+        "U5_VIN_V": 2.8229149091724914,
+        "margins_mV": {
+          "U33_priority": 164.83995981997168,
+          "U2_min_recommended": 175.29069681667363,
+          "U5_dropout": 185.3578931876796,
+          "NT8_hold": 68.53638211025898,
+          "NT8_loaded_recovery": -1.5446216983158587e-06
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.96750496558845,
+        "25": 2.978765088917859,
+        "50": 2.990025212247268,
+        "75": 3.001285335576677,
+        "100": 3.012545458906086
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 78.80693970474744
+    },
+    "X61_open_pin_2": {
+      "pins": [
+        "24",
+        "52"
+      ],
+      "per_positive_contact_mOhm": 50.0,
+      "slot_copper_and_contacts_mOhm": 39.21773844590889,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.4438636736855402,
+        "U33_VIN1_V": 2.94559267053976,
+        "U2_IN_V": 2.916174670561198,
+        "NT8_V": 2.8802911009543752,
+        "U5_VIN_V": 2.8645596377172002,
+        "margins_mV": {
+          "U33_priority": 205.29039781248716,
+          "U2_min_recommended": 216.17467056119776,
+          "U5_dropout": 227.00262173238838,
+          "NT8_hold": 109.9491453596922,
+          "NT8_loaded_recovery": 41.412761704811516
+        },
+        "positive_contact_A": {
+          "24": 0.2118937300744452,
+          "52": 0.23196994361107132
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.9628060955554254,
+        "load_A": 0.4504049331525465,
+        "U33_VIN1_V": 2.9051422326923015,
+        "U2_IN_V": 2.875290696963309,
+        "NT8_V": 2.8388783378534983,
+        "U5_VIN_V": 2.822914909321892,
+        "margins_mV": {
+          "U33_priority": 164.83995996502853,
+          "U2_min_recommended": 175.2906969633088,
+          "U5_dropout": 185.35789333708007,
+          "NT8_hold": 68.53638225881527,
+          "NT8_loaded_recovery": -1.3960654199260256e-06
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.9628060955554254,
+        "25": 2.9740662188842393,
+        "50": 2.9853263422130527,
+        "75": 2.9965864655418666,
+        "100": 3.00784658887068
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 89.23948537428994
+    },
+    "X61_open_pin_24": {
+      "pins": [
+        "2",
+        "52"
+      ],
+      "per_positive_contact_mOhm": 50.0,
+      "slot_copper_and_contacts_mOhm": 41.76127243797137,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.4440447956338546,
+        "U33_VIN1_V": 2.9444561243148715,
+        "U2_IN_V": 2.915026120097649,
+        "NT8_V": 2.8791279087388206,
+        "U5_VIN_V": 2.863390022653921,
+        "margins_mV": {
+          "U33_priority": 204.15385158759847,
+          "U2_min_recommended": 215.02612009764866,
+          "U5_dropout": 225.83300666910898,
+          "NT8_hold": 108.7859531441376,
+          "NT8_loaded_recovery": 40.249569489256906
+        },
+        "positive_contact_A": {
+          "2": 0.19120687519539467,
+          "52": 0.2528379204384405
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.9639517145603893,
+        "load_A": 0.4504049333596143,
+        "U33_VIN1_V": 2.9051422314309523,
+        "U2_IN_V": 2.8752906956882356,
+        "NT8_V": 2.8388783365616868,
+        "U5_VIN_V": 2.822914908022737,
+        "margins_mV": {
+          "U33_priority": 164.8399587036793,
+          "U2_min_recommended": 175.29069568823542,
+          "U5_dropout": 185.35789203792507,
+          "NT8_hold": 68.53638096700371,
+          "NT8_loaded_recovery": -2.6878769665480826e-06
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.9639517145603893,
+        "25": 2.9752118378943795,
+        "50": 2.98647196122837,
+        "75": 2.9977320845623603,
+        "100": 3.008992207896351
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 86.69595412365011
+    },
+    "X61_open_pin_52": {
+      "pins": [
+        "2",
+        "24"
+      ],
+      "per_positive_contact_mOhm": 50.0,
+      "slot_copper_and_contacts_mOhm": 47.52626481296337,
+      "baseline": {
+        "source_V": 3.003,
+        "load_A": 0.4444564303801275,
+        "U33_VIN1_V": 2.94187664599193,
+        "U2_IN_V": 2.9124193598147836,
+        "NT8_V": 2.876487872239226,
+        "U5_VIN_V": 2.8607353889716305,
+        "margins_mV": {
+          "U33_priority": 201.57437326465688,
+          "U2_min_recommended": 212.41935981478343,
+          "U5_dropout": 223.17837298681863,
+          "NT8_hold": 106.14591664454315,
+          "NT8_loaded_recovery": 37.60953298966247
+        },
+        "positive_contact_A": {
+          "2": 0.19823477699556757,
+          "24": 0.24622165338452728
+        }
+      },
+      "at_loaded_recovery_boundary": {
+        "source_V": 2.9665482973307373,
+        "load_A": 0.45040493306777313,
+        "U33_VIN1_V": 2.9051422332086934,
+        "U2_IN_V": 2.875290697485319,
+        "NT8_V": 2.838878338382364,
+        "U5_VIN_V": 2.8229149098537643,
+        "margins_mV": {
+          "U33_priority": 164.83996048142035,
+          "U2_min_recommended": 175.2906974853188,
+          "U5_dropout": 185.3578938689524,
+          "NT8_hold": 68.53638278768109,
+          "NT8_loaded_recovery": -8.671995799155861e-07
+        }
+      },
+      "upstream_source_floor_by_extra_series_mOhm": {
+        "0": 2.9665482973307373,
+        "25": 2.9778084206574316,
+        "50": 2.989068543984126,
+        "75": 3.0003286673108205,
+        "100": 3.0115887906375147
+      },
+      "max_extra_shared_series_mOhm_at_baseline_V": 80.93095788490808
+    }
+  },
+  "inrush": {
+    "direct_fitted_VIN_to_GND_capacitors_nominal_uF": {
+      "C11": 22.0,
+      "C148": 0.1,
+      "C149": 0.22,
+      "C150": 0.1,
+      "C151": 0.1,
+      "C16": 22.0,
+      "C169": 0.1,
+      "C20": 10.0,
+      "C21": 0.1,
+      "C7": 22.0
+    },
+    "direct_VIN_nominal_uF": 76.72,
+    "TI_approximate_slew_V_per_ms": 2.9411764705882355,
+    "nominal_capacitor_A": 0.22564705882352942,
+    "cap_only_A_with_Cout_plus_20pct_CdVdt_minus_5pct": 0.2850278637770898,
+    "R13_nominal_current_limit_A": 0.8505102040816327
+  },
+  "scope": "Steady DC, constant-power load and positive contact paths. A separate 40 mV return, ripple and other loss budget is applied once. Extra series resistance is common and upstream of all contacts. The zero margin is a loaded recovery sizing corner, not a cold-start, transient, sustained current or firmware qualification."
+}

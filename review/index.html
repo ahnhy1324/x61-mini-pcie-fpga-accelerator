@@ -53,6 +53,15 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="A3-C3-edge-coupon.zip">C3 KiCad·Gerber·STEP·전기 검사 ZIP</a><a href="../docs/manufacturing/a3-c3-edge-coupon.md">가공 및 검사 명세</a><a href="assets/manufacturing/a3-c3-bevel-3d.png">완성 모따기 3D</a><a href="assets/manufacturing/A3-C3-bevel-nominal.step">명목 STEP</a></div>
 </details>
 <div class="card-note"><a href="environment.html#a3-pulse-load">1.1 V 스텝 계측용 L1 · 3D · 거버 · A3 접속 지도</a></div>
+<details id="a3-slot-input" open><summary>A3 60 Ω 초도판 · X61 3.3 V 부하와 복귀</summary>
+<p class="muted small">85°C 동박, 3.003 V 상류 공급, 40 mV 접지·리플 여유를 적용한 계산입니다.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">양전원 접점</th><th scope="col">부하 전류</th><th scope="col">NT8 복귀 여유</th><th scope="col">여유가 0인 상류 전압</th></tr></thead><tbody>
+<tr><th scope="row">X61 3접점 · 50 mΩ/핀</th><td>443.4 mA</td><td>44.4 mV</td><td>2.960 V</td></tr>
+<tr><th scope="row">X61 3접점 · 100 mΩ/핀</th><td>444.6 mA</td><td>36.6 mV</td><td>2.968 V</td></tr>
+<tr><th scope="row">B1 5접점 · 50 mΩ/핀</th><td>442.8 mA</td><td>48.0 mV</td><td>2.956 V</td></tr>
+</tbody></table></div>
+<div class="card-note"><a href="../docs/host-validation.md#60-ω-초도판-33-v-공급-여유">모델과 추가 직렬 저항 기준</a><a href="../docs/a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀">측정 지점과 복귀 절차</a><a href="../docs/data/a3-60r-slot-input.json">KiCad 재검사·계산 데이터</a></div>
+</details>
 <details id="cn10-m1" open><summary>X61 CN10 수동 계측 카드 M1</summary>
 <p class="muted small">전원·제어 8접점 독립 계측 · 2층 · 0.25 mm · ERC/DRC 0건 · X61 무부하 시험용</p>
 <div class="mini-images">

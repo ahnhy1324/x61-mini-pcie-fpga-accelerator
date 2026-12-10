@@ -27,7 +27,7 @@ PCB의 `Pnn`은 X61 소켓 CN10의 핀 번호다. GND 패드 세 곳은 모두 G
 1. AC와 배터리를 분리한다. X61 모델·FRU, CN10과 주변 부품 실제 위치를 확인한다. 첫 사용 전 M1을 기기 밖에서 검사해 측정 패드 8개의 접점 연속성, 측정 넷 상호 간 및 GND와의 절연, GND 패드의 연속성을 확인한다.
 2. M1을 무전원으로 삽입·체결한다. GND에 기준을 잡고 고임피던스 DMM으로 P02/P24/P52, P39/P41, P06을 각각 읽는다. 부팅 중에는 3.3 V 세 접점, 옵션 두 접점, PERST#와 CLKREQ#의 시작값과 상태 변화를 기록한다. 옵션 핀이 무전압일 때는 완전 무전원 상태에서 회로와 저항을 대조해 개방 여부를 판단한다. 미확인 또는 상이한 옵션 전압이 있으면 A3를 장착하기 전에 실제 배선을 확인한다.
 3. WWAN REFCLK는 메인보드 **TP85(+)·TP87(−)**에 저부하 차동 프로브를 사용한다. 위치는 실물 FRU와 보드 도면을 대조한다. **TP115는 -PLTRST_FAR**에 연결된다. CN10에 도달한 PERST#는 M1 TP4에서 읽는다. TP126은 상류 VCC3M 측정점이며 Q75 뒤 슬롯 전압은 M1의 P02/P24/P52에서 읽는다. [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78) · [CN10 회로 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)
-4. M1을 제거한 뒤 알려진 정상 PCIe 엔드포인트로 POST와 `lspci`를 기록한다. A3 실장 후에는 X61의 TP85/TP87과 카드의 **U7.2(F.Cu, PERST_N)** 또는 계측용 통과 픽스처를 사용한다. 부하 전압과 리셋·클럭은 같은 부팅에서 기록한다. M1 결과로 슬롯의 전류 능력이나 Gen1 링크를 판정하지 않는다. [A3·B1 기동 절차](../a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인) · [X61 호스트 검증](../host-validation.md)
+4. M1을 제거한 뒤 알려진 정상 PCIe 엔드포인트로 POST와 `lspci`를 기록한다. A3 실장 후에는 X61의 TP85/TP87과 카드의 **U7.2(F.Cu, PERST_N)** 또는 계측용 통과 픽스처를 사용한다. 부하 전압과 리셋·클럭은 같은 부팅에서 기록한다. M1 결과로 슬롯의 전류 능력이나 Gen1 링크를 판정하지 않는다. [A3·B1 기동 절차](../a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인) · [60 Ω 초도판 접점별 부하 계산](../host-validation.md#60-ω-초도판-33-v-공급-여유)
 
 ## 제작과 초도품 확인
 
