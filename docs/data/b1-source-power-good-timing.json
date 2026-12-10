@@ -27,6 +27,50 @@
   "driven_deassertion_us": 3.01,
   "open_signal_deassertion_us": 22.01,
   "minimum_measured_warning_lead_for_bench_use_us": 50,
+  "PERST_output": {
+    "scope": "Engineering limits for the contact after the drivers release",
+    "initial_contact_voltage_V": 3.597,
+    "contact_LOW_max_V": 0.8,
+    "contact_HIGH_min_V": 2.0,
+    "resistor_total_corner_percent": 2.0,
+    "B1.9_initial_BOM": {
+      "pulldown_R21_ohm": 3300,
+      "series_R36_ohm": 470,
+      "calculated_high_min_V": 2.0818,
+      "high_margin_mV": 81.81,
+      "overlap_current_limit_mA": 7.809,
+      "R36_zero_volt_overlap_dissipation_mW": 28.09,
+      "passive_leakage_floor_V": 0.101,
+      "both_outputs_high_impedance_to_LOW_ns": {
+        "15": 81.27,
+        "30": 162.55,
+        "50": 270.91,
+        "75": 406.37
+      }
+    },
+    "B1.9_updated_BOM": {
+      "pulldown_R21_ohm": 1500,
+      "series_R36_ohm": 200,
+      "calculated_high_min_V": 2.1039,
+      "high_margin_mV": 103.94,
+      "overlap_current_limit_mA": 18.352,
+      "R36_zero_volt_overlap_dissipation_mW": 66.012,
+      "passive_leakage_floor_V": 0.0459,
+      "both_outputs_high_impedance_to_LOW_ns": {
+        "15": 35.56,
+        "30": 71.12,
+        "50": 118.54,
+        "75": 177.8
+      }
+    },
+    "sources": {
+      "CEM_input_DC_limits": "https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=35",
+      "U14": "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf#page=6",
+      "U15": "https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf#page=6",
+      "R21": "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L",
+      "R36": "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07200RL"
+    }
+  },
   "socket_local_fault_without_source_warning": {
     "status": "TIMING_MODEL_REQUIRES_REAL_RAMP_AND_CONTACT_MEASUREMENT",
     "U8": {

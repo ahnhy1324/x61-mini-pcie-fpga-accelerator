@@ -9,6 +9,7 @@ import json
 from math import log
 
 from b1_cem_low_overdrive_timing import calculate as slot_model
+from b1_perst_output_margin import calculate as perst_output_margin
 
 
 # R55 series, R56 pull-down, R57/R58 reference divider, R59 feedback.
@@ -78,6 +79,7 @@ def calculate():
         'driven_deassertion_us': round(active_budget_us, 3),
         'open_signal_deassertion_us': round(unplug_budget_us, 3),
         'minimum_measured_warning_lead_for_bench_use_us': MINIMUM_WARNING_LEAD_US,
+        'PERST_output': perst_output_margin(),
         'socket_local_fault_without_source_warning': slot_model(),
     }
 

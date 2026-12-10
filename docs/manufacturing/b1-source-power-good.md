@@ -33,10 +33,25 @@ B1.9는 Raspberry Pi 5 기반 4층 시험 벤치에 외부 전원 정상 신호 
 2. 실제 공급원을 차단하고 JG1.1과 P1의 12 V·3.3 V·사용 중인 AUX를 동시에 본다. P1 TP7이 먼저 0.8 V 이하인지, 리셋이 100 µs 이상 이어지는지 확인한다. Pi 5 V 동시 상실, 공급원만 재인가, 접점 감지와 공급원 신호가 서로 다른 순서로 복구되는 경우도 캡처한다. 정상 레일에서 해제 100 ms 이상, REFCLK 안정부터 해제 100 µs 이상을 확인한다.
 3. JG1이 HIGH인 상태에서 소켓 쪽의 전선·접점 저항·국부 저전압을 따로 시험한다. 기존 U8/U9의 빠른 감지는 계속 동작하며, 접점 하한→PERST#의 CEM 500 ns 판정은 [기존 CSV 분석 절차](b1-cem-low-overdrive.md#전원-차단-파형과-판정)를 적용한다. 12 V 0.5 V/µs에서 로컬 감지만으로는 889.7 ns가 계산된다. 이 회로는 공급원이 예고하지 못하는 소켓 측의 느린 저전압과 접점 고장의 500 ns를 입증하지 못했다. [CEM 전원·리셋 조건](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
 
+## Pi 5 V 상실 시 PERST# 방전
+
+B1.9의 현행 BOM은 **R21 1.5 kΩ**과 **R36 200 Ω**을 사용한다. R21은 JC1.A11을 GND로 당기고, R36은 슬롯 3.3 V로 구동하는 U15의 출력을 A11에 연결한다. U14와 U15가 모두 고임피던스가 되었을 때 R21이 A11을 방전한다. Pi 5 V 상실부터 고임피던스 진입까지의 시간과 U15의 중간 전원 상태는 별도 실측 대상이다.
+
+| 항목 | 최초 B1.9 3.3 kΩ / 470 Ω | 현행 B1.9 1.5 kΩ / 200 Ω |
+| --- | ---: | ---: |
+| 정상 출력 HIGH 하한 계산 | 2.082 V | 2.104 V |
+| 두 출력 고임피던스 이후 A11이 0.8 V까지 내려가는 시간, 30 pF | 162.6 ns | 71.1 ns |
+| 같은 조건, 50 pF | 270.9 ns | 118.5 ns |
+| 전환 겹침 전류 상한 | 7.81 mA | 18.35 mA |
+
+HIGH 계산은 U15의 3 V 공급, 16 mA에서 보증된 2.4 V를 사용한다. 접점과 U14의 누설을 합쳐 20 µA로 두며 실제 정상 부하는 16 mA보다 작다. 방전 모델은 3.597 V에서 시작하고, 두 출력과 DUT가 A11로 공급할 수 있는 누설을 합해 30 µA를 적용한다. 표의 용량은 소켓·DUT·프로브를 포함한 시험 조건이다. R36의 겹침 전류는 3.597 V와 온도 포함 저항 −2%로 계산했다. U15의 24 mA 소스 및 정상 5 V에서 U14의 32 mA 싱크 시험 조건 이내다. R36의 겹침 손실 상한은 66.1 mW이고 발주품은 70°C 이하에서 100 mW 정격이다. [CEM 접점 전기 특성](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=35) · [U14 데이터시트 §5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf#page=6) · [U15 데이터시트 §5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf#page=6) · [R21](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L) · [R36](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07200RL)
+
+P1에서 3.3 V·12 V를 유지하고 Pi 전원만 끄며 U15 허가 입력, Pi 5 V, A11을 같은 시간축에 기록한다. 정상 복귀 시 3.003 V 슬롯에서 A11 HIGH ≥2.0 V를 다시 확인한다. 12 V 접점이 0.5 V/µs로 하강하는 국부 고장은 비교기 문턱 도달이 우선 병목이다. 위 방전 시간은 두 드라이버가 해제된 뒤의 시간이며 889.7 ns 국부 감지 결과와 별개다. [B1.9 공차 및 계산](../data/b1-source-power-good-timing.json)
+
 ## 제조 검토
 
 - 4층 PCB의 검토 ZIP에는 KiCad 원본, 9장 회로도, X2 Gerber 11개, PTH·NPTH, IPC-D-356, 구매 BOM·실장 좌표, STEP과 검증 기록을 포함한다. 기본 실장은 108개이며 SMT 103개, 관통홀 5개다. JG1은 관통홀 실장표에 있다. [B1.9 제조 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [검증 기록](../data/b1-source-power-good-checks.json)
-- 9장 ERC, 4층 DRC, 미연결 및 회로도 대조 각각 0건이다. 새 외층 트랙은 0.20 mm로 수동 배선했다. PCIe·REFCLK와 USB 선분 및 그 주위 내층 기준면을 비교했다. STEP은 115개 유효 솔리드와 150 × 108 mm 캐리어 외곽을 포함한다. 독립 CAM에서 패드 34개, PTH 489개·NPTH 10개를 확인했다. Excellon 파서의 G90 위치 알림은 새 비아 26개와 JG1 드릴 2개의 절대 좌표를 CAD에서 대조해 검증했다. JG1 케이블 굽힘과 커넥터 조작 공간은 조립품에서 확인한다. [상·하면 모델과 CAM](../../review/index.html#b1-source-power-good)
+- 9장 ERC, 4층 DRC, 미연결 및 회로도 대조 각각 0건이다. 새 외층 트랙은 0.20 mm로 수동 배선했다. PCIe·REFCLK와 USB 선분 및 그 주위 내층 기준면을 비교했다. STEP은 115개 유효 솔리드와 150 × 108 mm 캐리어 외곽을 포함한다. 독립 CAM에서 패드 중심 38개, PTH 489개·NPTH 10개를 확인했다. 저항 두 개를 변경한 뒤 176개 넷의 연결, Gerber 11개와 드릴 2개의 도형, STEP의 108개 실장 부품 형상·위치를 직전 B1.9와 대조했다. Excellon 파서의 G90 위치 알림은 새 비아 26개와 JG1 드릴 2개의 절대 좌표를 CAD에서 대조해 검증했다. JG1 케이블 굽힘과 커넥터 조작 공간은 조립품에서 확인한다. [상·하면 모델과 CAM](../../review/index.html#b1-source-power-good)
 ### 초도 제작·조립 계획액
 
 | 수량 | JLCPCB 4층·단면 실장 추정 |

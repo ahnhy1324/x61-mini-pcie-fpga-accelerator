@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from audit_card_environment import copper, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
+from b1_perst_output_margin import calculate as perst_output_margin
 from check_card_core_monitor_connectivity import read_netlist
 from gerbonara import ExcellonFile, GerberFile
 from gerbonara.graphic_objects import Flash, Line
@@ -29,13 +30,17 @@ CHANGED_PARTS = {'C15', 'R23', 'R25', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 
 CHECKED_PADS = CHANGED_PARTS | {'R54', 'U9'} | DNP
 
 
+PERST_RESISTORS = {'R21': ('RC0603FR-071K5L', '1.5k 1%'),
+                   'R36': ('RC0603FR-07200RL', '200R 1%')}
+
+
 SOURCE_PG_PARTS = {'JG1', 'D3', 'R55', 'R56', 'R57', 'R58', 'R59', 'U16', 'U17', 'C23', 'C24'}
 
 
 def variant(low_overdrive, source_pg=False):
     if source_pg:
         return ('B1.9', 'B1.8', Path('hardware/b1-source-power-good'), Path('hardware/b1-cem-low-overdrive'),
-                Path('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip'), set(), SOURCE_PG_PARTS,
+                Path('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip'), set(PERST_RESISTORS), SOURCE_PG_PARTS,
                 'b1-source-power-good')
     if low_overdrive:
         return ('B1.8', 'B1.7', Path('hardware/b1-cem-low-overdrive'), CAD,
@@ -77,6 +82,11 @@ def check_native(work, archive, changed_parts, added_parts, low_overdrive, sourc
         }
         assert parts['U16'][2] == 'TLV9031DBVR' and parts['U17'][2] == '74LVC1G08GV,125'
         assert parts['D3'][2] == 'TPD1E05U06DYAR'
+        assert {ref: (parts[ref][2], parts[ref][0]) for ref in PERST_RESISTORS} == PERST_RESISTORS
+        assert nets['C_PERST_N'] == {('JC1', 'A11'), ('U14', '4'), ('R21', '1'), ('R36', '2'), ('TP5', '1')}
+        assert nets['C_RESET_FEED'] == {('U15', '4'), ('R36', '1')}
+        assert {('R21', '2'), ('U14', '3'), ('U15', '3')} <= nets['GND']
+        assert ('U14', '5') in nets['PI5V_C'] and ('U15', '5') in nets['C_3V3']
     elif low_overdrive:
         moves = {
             'C_FAST_OK_3V3': ({('U8', '7')}, {('U8', '8')}),
@@ -359,6 +369,8 @@ def package(work, output, evidence, mechanical, low_overdrive=False, source_pg=F
                   **check_artwork(work, Path(temp) / 'CAM', cad, prior, reviewed_parts, revision)}
         files, placements = assembly(work, archive, revision, previous, changed | added)
         checks.update(placements)
+        if source_pg:
+            checks['PERST_output'] = perst_output_margin()
         checks['STEP'] = json.loads(mechanical.read_bytes())
         assert checks['STEP']['assembly_valid'] and checks['STEP'][f'same_assembly_bounds_as_{previous.replace(".", "_")}']
         evidence.write_text(json.dumps(checks, indent=2) + '\n', encoding='utf-8', newline='\n')
@@ -385,7 +397,7 @@ def package(work, output, evidence, mechanical, low_overdrive=False, source_pg=F
     if low_overdrive or source_pg:
         timing_scripts.extend(('b1_cem_low_overdrive_timing.py', 'check_b1_cem_tfail.py'))
     if source_pg:
-        timing_scripts.append('b1_source_power_good_timing.py')
+        timing_scripts.extend(('b1_source_power_good_timing.py', 'b1_perst_output_margin.py'))
     for script in timing_scripts:
         files['Verification/' + script] = Path('scripts', script).read_bytes()
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -1113,10 +1113,10 @@
      (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264" (reference "R20") (unit 1)))))
 (symbol (lib_id "Device:R") (at 240.03 246.38 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1282db14-802f-54a9-a68e-6f17aa0f0412")
      (property "Reference" "R21" (at 243.84 245.10999999999999 0) (effects (font (size 1.1 1.1)) (justify left)))
-     (property "Value" "3.3k 1%" (at 243.84 247.65 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Value" "1.5k 1%" (at 243.84 247.65 0) (effects (font (size .95 .95)) (justify left)))
      (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 240.03 246.38 0) (effects (font (size 1 1)) (hide yes)))
-     (property "MPN" "RC0603FR-073K3L" (at 240.03 246.38 0) (effects (font (size 1 1)) (hide yes)))
-     (property "Datasheet" "https://www.yageo.com/en/ProductSearch?keyword=RC0603FR-073K3L" (at 240.03 246.38 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "RC0603FR-071K5L" (at 240.03 246.38 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L" (at 240.03 246.38 0) (effects (font (size 1 1)) (hide yes)))
      (pin "1" (uuid "59e7058d-f2e6-58e0-b851-9bb2f4011b88"))(pin "2" (uuid "1171cc54-d81b-5b65-9354-6932fca25151"))
      (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/46a8a7c3-a407-5e3e-9b15-a05bb8b69264" (reference "R21") (unit 1)))))
 (symbol (lib_id "Device:C") (at 257.81 233.68 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "edf28e67-fcce-53f4-8c10-fd113ca625b5")
@@ -1153,7 +1153,7 @@
 (text "Power the DUT before the Pi. Observe REFCLK before reset release." (at 148.59 265.43 0) (effects (font (size 0.98 0.98)) (justify left)) (uuid "9de5a40f-8143-5ce9-9b8d-da21ea39f07e"))
 
 
-(wire (pts (xy 240.03 233.68) (xy 240.03 242.57)) (stroke (width 0) (type default)) (uuid "23aecee3-404f-517f-bd12-b568a0ff5a45"))
+(wire (pts (xy 240.03 240.03) (xy 240.03 242.57)) (stroke (width 0) (type default)) (uuid "23aecee3-404f-517f-bd12-b568a0ff5a45"))
 
 (symbol (lib_id "74xGxx:74LVC1G11") (at 205.74 233.68 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "ea71a413-879f-5ad8-a95c-f2c9449f1dd7")
      (property "Reference" "U4" (at 228.6 219.71 0) (effects (font (size 1.1 1.1)) ))
@@ -1173,5 +1173,5 @@
 (global_label "C_3V3" (shape passive) (at 205.74 217.17 270) (effects (font (size 1 1)) (justify left)) (uuid "5f5c1007-f18d-5df2-8b46-712489871b65"))
 (wire (pts (xy 190.5 238.76) (xy 181.61 238.76)) (stroke (width 0) (type default)) (uuid "d324b314-4b92-5745-9e03-416012d98491"))
 (global_label "C_RAILS_OK" (shape passive) (at 181.61 238.76 0) (effects (font (size 1 1)) (justify left)) (uuid "bada6d86-51f7-5bda-bc95-e9a21d053a8a"))
-(global_label "C_PERST_N" (shape passive) (at 240.03 233.68 180) (effects (font (size 1 1)) (justify left)) (uuid "c9e974d0-b4d5-5d86-9e7b-071d3bae9d4c"))
+(global_label "C_PERST_N" (shape passive) (at 240.03 240.03 180) (effects (font (size 1 1)) (justify left)) (uuid "c9e974d0-b4d5-5d86-9e7b-071d3bae9d4c"))
 (embedded_fonts no))
