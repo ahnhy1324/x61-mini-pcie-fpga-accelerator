@@ -33,9 +33,13 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.7 일반 PCIe 감지 정밀도 개선
+
+B1.7은 2.5 V 정밀 기준을 사용하고 느린 감시와 고속 감시의 문턱을 함께 조정했다. 12 V 2 V/µs 모델은 355 ns다. 1 V/µs 조건에서는 비교기 오버드라이브에 따라 평가 결과가 500 ns의 양쪽에 있어 실측이 필요하다. [현행 회로와 계측](manufacturing/b1-rail-reset.md) · [B1.7 KiCad·거버·STEP](../review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip)
+
 ## B1.6 일반 PCIe 고속 리셋
 
-현행 시제품은 B1.6이다. 일반 PCIe 슬롯은 3.3 V·12 V·선택형 3.3 Vaux의 저전압을 감시하고 Pi 전원으로 PERST#를 LOW로 유지한다. AUX 필수 카드에는 R35와 R46을 제거하고 R33과 R47을 실장한다. 12 V가 1 V/µs로 하강할 때 최악 문턱 도달만 647 ns로 계산되어 500 ns 조건은 미충족 상태다. B1.6의 회로도·BOM과 접점 시험 절차를 사용한다. [B1.6 설계·부품 선택](manufacturing/b1-fast-reset.md) · [B1.6 KiCad·CAM·STEP](../review/b1-fast-reset/B1.6-CEM-ENGINEERING.zip)
+B1.6 일반 PCIe 슬롯은 3.3 V·12 V·선택형 3.3 Vaux의 저전압을 감시하고 Pi 전원으로 PERST#를 LOW로 유지한다. AUX 필수 카드에는 R35와 R46을 제거하고 R33과 R47을 실장한다. 12 V가 1 V/µs로 하강할 때 최악 문턱 도달만 647 ns로 계산되어 500 ns 조건은 미충족 상태다. B1.6의 회로도·BOM과 접점 시험 절차를 사용한다. [B1.6 설계·부품 선택](manufacturing/b1-fast-reset.md) · [B1.6 KiCad·CAM·STEP](../review/b1-fast-reset/B1.6-CEM-ENGINEERING.zip)
 
 ## B1.5 전원 감시 시제품
 

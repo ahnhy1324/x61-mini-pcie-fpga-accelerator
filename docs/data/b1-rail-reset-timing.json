@@ -1,0 +1,192 @@
+{
+  "status": "ANALOG_CORNER_SCREEN_REQUIRES_CONNECTOR_MEASUREMENT",
+  "reference": {
+    "MPN": "REF3425IDBVR",
+    "nominal_V": 2.5,
+    "total_threshold_voltage_error_V": 0.022,
+    "R54_ohm": 270,
+    "maximum_reference_discharge_current_mA_using_2p506V": 9.57
+  },
+  "simultaneous_power_down_reference_limit_is_total_for_three_inputs": true,
+  "electronics_allowance_ns": 60,
+  "comparator_and_switch_A": 5.05e-06,
+  "12V": {
+    "divider_top_ohm": 1540,
+    "divider_bottom_ohm": 464,
+    "slot_valid_lower_V": 11.04,
+    "trip_band_V": [
+      10.686971,
+      10.986645
+    ],
+    "distance_from_high_trip_to_slot_valid_mV": 53.4,
+    "thevenin_max_ohm": 360.78,
+    "divider_total_dissipation_bound_mW": 84.0,
+    "timing_by_input_pF": {
+      "10": {
+        "10": {
+          "step_ns": 64.5,
+          "ramp_ns": {
+            "3": 195.7,
+            "2": 261.7,
+            "1": 459.8,
+            "0.5": 856.0,
+            "0.1": 4025.5
+          }
+        },
+        "50": {
+          "step_ns": 65.2,
+          "ramp_ns": {
+            "3": 253.2,
+            "2": 348.0,
+            "1": 632.4,
+            "0.5": 1201.3,
+            "0.1": 5751.8
+          }
+        }
+      },
+      "20": {
+        "10": {
+          "step_ns": 68.9,
+          "ramp_ns": {
+            "3": 199.3,
+            "2": 265.3,
+            "1": 463.4,
+            "0.5": 859.6,
+            "0.1": 4029.1
+          }
+        },
+        "50": {
+          "step_ns": 70.4,
+          "ramp_ns": {
+            "3": 256.8,
+            "2": 351.6,
+            "1": 636.0,
+            "0.5": 1204.9,
+            "0.1": 5755.4
+          }
+        }
+      },
+      "30": {
+        "10": {
+          "step_ns": 73.4,
+          "ramp_ns": {
+            "3": 202.9,
+            "2": 268.9,
+            "1": 467.0,
+            "0.5": 863.2,
+            "0.1": 4032.7
+          }
+        },
+        "50": {
+          "step_ns": 75.6,
+          "ramp_ns": {
+            "3": 260.4,
+            "2": 355.2,
+            "1": 639.6,
+            "0.5": 1208.5,
+            "0.1": 5759.0
+          }
+        }
+      }
+    }
+  },
+  "3.3V_and_AUX": {
+    "divider_top_ohm": 88.7,
+    "divider_bottom_ohm": 499,
+    "slot_valid_lower_V": 3.0,
+    "trip_band_V": [
+      2.916227,
+      2.977254
+    ],
+    "distance_from_high_trip_to_slot_valid_mV": 22.7,
+    "thevenin_max_ohm": 80.18,
+    "divider_total_dissipation_bound_mW": 22.1,
+    "timing_by_input_pF": {
+      "10": {
+        "10": {
+          "step_ns": 60.8,
+          "ramp_ns": {
+            "3": 92.6,
+            "2": 108.6,
+            "1": 156.3,
+            "0.5": 251.9,
+            "0.1": 1016.2
+          }
+        },
+        "50": {
+          "step_ns": 60.9,
+          "ramp_ns": {
+            "3": 108.3,
+            "2": 132.1,
+            "1": 203.4,
+            "0.5": 346.1,
+            "0.1": 1487.0
+          }
+        }
+      },
+      "20": {
+        "10": {
+          "step_ns": 61.6,
+          "ramp_ns": {
+            "3": 93.5,
+            "2": 109.4,
+            "1": 157.1,
+            "0.5": 252.7,
+            "0.1": 1017.0
+          }
+        },
+        "50": {
+          "step_ns": 61.8,
+          "ramp_ns": {
+            "3": 109.1,
+            "2": 132.9,
+            "1": 204.2,
+            "0.5": 346.9,
+            "0.1": 1487.8
+          }
+        }
+      },
+      "30": {
+        "10": {
+          "step_ns": 62.4,
+          "ramp_ns": {
+            "3": 94.3,
+            "2": 110.2,
+            "1": 157.9,
+            "0.5": 253.5,
+            "0.1": 1017.8
+          }
+        },
+        "50": {
+          "step_ns": 62.7,
+          "ramp_ns": {
+            "3": 109.9,
+            "2": 133.7,
+            "1": 205.0,
+            "0.5": 347.7,
+            "0.1": 1488.6
+          }
+        }
+      }
+    }
+  },
+  "slow_U5_trip_band_V": {
+    "12V": [
+      10.384689,
+      10.616342
+    ],
+    "3.3V": [
+      2.845688,
+      2.904557
+    ],
+    "3.3Vaux_optional": [
+      2.845175,
+      2.905067
+    ]
+  },
+  "limits": [
+    "50 mV uses the comparator data-sheet overdrive condition. 60 ns is an assumed system budget.",
+    "10 mV uses typical dispersion data. It is a planning estimate, not a bound.",
+    "Steep power steps and stated linear ramps model the sensing channel, not the host, simultaneous Pi supply loss, shallow faults, repeat pulses or REFCLK timing."
+  ]
+}
