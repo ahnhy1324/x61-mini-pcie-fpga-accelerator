@@ -1,0 +1,1191 @@
+{
+  "scope": "DC spatial budget with board copper and conservative design load distribution. No package, contact or dynamic voltage guarantee.",
+  "worst_linear_case": "Separate maxima applied to positive rail and return. FPGA return can split arbitrarily across 85 GND balls.",
+  "uncovered_input_overvoltage": {
+    "U2_installed_OVLO": "hardwired to GND",
+    "U2_OVLO_rising_V": [
+      1.183,
+      1.223
+    ],
+    "U20_SENSE4H": "hardwired to GND",
+    "U20_SENSE4H_rising_V": [
+      0.396,
+      0.404
+    ],
+    "input_pass_required_to_V": 3.597,
+    "U42_sensor_supply_maximum_V": 3.6,
+    "ideal_U2_OVLO_latest_trip_V_if_minimum_trip_is_3p597V": 3.7186229923922234,
+    "AUX_preceding_upper_prediction_V": 2.619896,
+    "ideal_U20_SENSE4H_latest_trip_V_if_minimum_trip_is_AUX_prediction": 2.672823191919192
+  },
+  "ground_reference": [
+    [
+      "J1",
+      "4"
+    ],
+    [
+      "J1",
+      "9"
+    ],
+    [
+      "J1",
+      "15"
+    ],
+    [
+      "J1",
+      "18"
+    ],
+    [
+      "J1",
+      "21"
+    ],
+    [
+      "J1",
+      "26"
+    ],
+    [
+      "J1",
+      "27"
+    ],
+    [
+      "J1",
+      "29"
+    ],
+    [
+      "J1",
+      "34"
+    ],
+    [
+      "J1",
+      "35"
+    ],
+    [
+      "J1",
+      "37"
+    ],
+    [
+      "J1",
+      "40"
+    ],
+    [
+      "J1",
+      "43"
+    ],
+    [
+      "J1",
+      "50"
+    ]
+  ],
+  "physical_process": {
+    "copper_layer_count": 8,
+    "copper_center_z_mm": {
+      "F.Cu": 0.0175,
+      "In1.Cu": 0.15190000000000003,
+      "In2.Cu": 0.28690000000000004,
+      "In3.Cu": 0.4419,
+      "In4.Cu": 0.5769,
+      "In5.Cu": 0.7319,
+      "In6.Cu": 0.8669,
+      "B.Cu": 1.0013
+    },
+    "temperature_C": 85,
+    "inner_Cu_um": 24.9,
+    "outer_Cu_um": 28,
+    "via_wall_um": 16,
+    "width_conductivity_factor": 0.95
+  },
+  "slot_mode_example_A": {
+    "non_fpga_ground": {
+      "U3.4": -0.12438341475031502,
+      "U4.4": 0.0016005360411540338,
+      "U5.4": 0.04016014481341942,
+      "U20.12": 0.013742292286605916,
+      "R10.2": 6.5e-05,
+      "R7.2": 6.5e-05,
+      "R12.2": 0.00016
+    },
+    "fpga_grounds_total": 0.52
+  },
+  "ground_mesh_max_area_mm2": [
+    0.075,
+    0.04
+  ],
+  "ground_mesh_vertices": [
+    676549,
+    795982
+  ],
+  "ground_mesh_max_transfer_element_delta_mOhm": 0.29982754870880246,
+  "positive_mesh_max_area_mm2": [
+    0.024,
+    0.012
+  ],
+  "rail_rows": {
+    "IO_1V8": {
+      "pickup": "NT1.1",
+      "physical_monitor_ground": "U20.12",
+      "divider_return": "R101.2",
+      "divider_ratio_corners": [
+        3.346382863936539,
+        3.3736424875133877
+      ],
+      "operating_screen_V": [
+        1.71,
+        1.89
+      ],
+      "maximum_return_mV": 4.909557,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 1.344,
+      "raw_detection_headroom_mV": 10.324988,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "F9": 0.801456,
+          "F10": 0.881869,
+          "F11": 0.783263,
+          "F12": 1.056761,
+          "H6": 0.865842,
+          "H7": 1.122319,
+          "H14": 0.425162,
+          "H15": 0.151664,
+          "J6": 1.122319,
+          "J15": 0.425162,
+          "L6": 1.26729,
+          "L7": 0.993792,
+          "L14": 0.184562,
+          "L15": 0.184562,
+          "M6": 1.610663,
+          "M15": 0.056468,
+          "P9": 0.0,
+          "P10": 0.260479
+        },
+        {
+          "F9": 0.804142,
+          "F10": 0.882922,
+          "F11": 0.78328,
+          "F12": 1.056778,
+          "H6": 0.865655,
+          "H7": 1.122132,
+          "H14": 0.425273,
+          "H15": 0.151776,
+          "J6": 1.122132,
+          "J15": 0.425273,
+          "L6": 1.265799,
+          "L7": 0.992301,
+          "L14": 0.18437,
+          "L15": 0.18437,
+          "M6": 1.613249,
+          "M15": 0.056613,
+          "P9": 0.0,
+          "P10": 0.260479
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.864602,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.639689,
+              -0.050727
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.860492,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.643798,
+              -0.052447
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.909557,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.634789,
+              -0.048178
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.905481,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.638865,
+              -0.049893
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.1,
+      "pcb_probe_pair": [
+        "C74.1",
+        "C74.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.0829135,
+      "limiting_positive_ball": "M6",
+      "worst_supply_minus_tap_mV": 1.613249,
+      "static_detection_margin_after_spatial_screen_mV": 3.802182,
+      "corner_fall_V": [
+        1.7203249878688693,
+        1.767794191205409
+      ]
+    },
+    "CORE_1V1": {
+      "pickup": "R102.1",
+      "physical_monitor_ground": "U43.6",
+      "divider_return": "R103.2",
+      "divider_ratio_corners": [
+        1.1253215614775594,
+        1.1346875703811214
+      ],
+      "operating_screen_V": [
+        1.045,
+        1.155
+      ],
+      "maximum_return_mV": 5.422632,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.0565,
+      "raw_detection_headroom_mV": 12.330581,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "H8": 1.381717,
+          "H9": 1.11503,
+          "H10": 1.116242,
+          "H11": 0.888771,
+          "H12": 0.432616,
+          "H13": 0.101565,
+          "J8": 1.983314,
+          "J13": 0.409713,
+          "K8": 2.419062,
+          "K13": 0.524783,
+          "L8": 1.155616,
+          "L13": 0.430869,
+          "M8": 2.08058,
+          "M13": 0.12808,
+          "N8": 1.260086,
+          "N9": 1.248377,
+          "N10": 1.212476,
+          "N11": 2.032969,
+          "N12": 1.595692,
+          "N13": 0.948574
+        },
+        {
+          "H8": 1.386908,
+          "H9": 1.119405,
+          "H10": 1.118908,
+          "H11": 0.890167,
+          "H12": 0.433182,
+          "H13": 0.101307,
+          "J8": 1.98149,
+          "J13": 0.409308,
+          "K8": 2.417239,
+          "K13": 0.524652,
+          "L8": 1.162118,
+          "L13": 0.43095,
+          "M8": 2.083645,
+          "M13": 0.128312,
+          "N8": 1.263152,
+          "N9": 1.250364,
+          "N10": 1.214445,
+          "N11": 2.034939,
+          "N12": 1.595924,
+          "N13": 0.948806
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.382827,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.555065,
+              0.189753
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.381907,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.557501,
+              0.189776
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.422632,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.560099,
+              0.193199
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.421706,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.562562,
+              0.19322
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.3,
+      "pcb_probe_pair": [
+        "C71.1",
+        "C71.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.0901515,
+      "limiting_positive_ball": "K8",
+      "worst_supply_minus_tap_mV": 2.419062,
+      "static_detection_margin_after_spatial_screen_mV": 4.488887,
+      "corner_fall_V": [
+        1.0573305805538358,
+        1.0726975078352634
+      ]
+    },
+    "SERDES_1V1": {
+      "pickup": "NT3.1",
+      "physical_monitor_ground": "U43.6",
+      "divider_return": "R105.2",
+      "divider_ratio_corners": [
+        1.1139439297062437,
+        1.118619110614208
+      ],
+      "operating_screen_V": [
+        1.045,
+        1.155
+      ],
+      "maximum_return_mV": 5.505326,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.12,
+      "raw_detection_headroom_mV": 6.651143,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "T6": -0.000367,
+          "U6": 0.0
+        },
+        {
+          "T6": -0.000362,
+          "U6": 0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.463737,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.663895,
+              0.243196
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.463612,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.665397,
+              0.243289
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.505326,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.668042,
+              0.243967
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.505206,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.669554,
+              0.244061
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.1,
+      "pcb_probe_pair": [
+        "C81.1",
+        "C81.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.0867233,
+      "limiting_positive_ball": "U6",
+      "worst_supply_minus_tap_mV": 0.0,
+      "static_detection_margin_after_spatial_screen_mV": 1.145817,
+      "corner_fall_V": [
+        1.0516511426788562,
+        1.0646421407336395
+      ]
+    },
+    "RX_1V1": {
+      "pickup": "NT5.1",
+      "physical_monitor_ground": "U43.6",
+      "divider_return": "R109.2",
+      "divider_ratio_corners": [
+        1.1155186193461375,
+        1.1204862240684665
+      ],
+      "operating_screen_V": [
+        1.045,
+        1.155
+      ],
+      "maximum_return_mV": 5.427855,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.0559,
+      "raw_detection_headroom_mV": 7.453764,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "T8": 0.0
+        },
+        {
+          "T8": 0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.387556,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.694462,
+              -0.031137
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.387085,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.695743,
+              -0.03121
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.427855,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.699564,
+              -0.031278
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.427383,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.700857,
+              -0.030784
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.03,
+      "pcb_probe_pair": [
+        "C79.1",
+        "C79.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.2409876,
+      "limiting_positive_ball": "T8",
+      "worst_supply_minus_tap_mV": 0.0,
+      "static_detection_margin_after_spatial_screen_mV": 2.025909,
+      "corner_fall_V": [
+        1.0524537640309535,
+        1.0655611185006544
+      ]
+    },
+    "TX_1V1": {
+      "pickup": "NT6.1",
+      "physical_monitor_ground": "U43.6",
+      "divider_return": "R111.2",
+      "divider_ratio_corners": [
+        1.1139439297062437,
+        1.118619110614208
+      ],
+      "operating_screen_V": [
+        1.045,
+        1.155
+      ],
+      "maximum_return_mV": 5.425896,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.12,
+      "raw_detection_headroom_mV": 6.651143,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "T7": 0.484704,
+          "T10": 0.0
+        },
+        {
+          "T7": 0.482533,
+          "T10": 0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.385826,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.610121,
+              0.272103
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.385375,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.611332,
+              0.272207
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.425896,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.61467,
+              0.244958
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 5.425443,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.615893,
+              0.245068
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.06,
+      "pcb_probe_pair": [
+        "C80.1",
+        "C80.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.044739,
+      "limiting_positive_ball": "T7",
+      "worst_supply_minus_tap_mV": 0.484704,
+      "static_detection_margin_after_spatial_screen_mV": 0.740543,
+      "corner_fall_V": [
+        1.0516511426788562,
+        1.0646421407336395
+      ]
+    },
+    "AUX_2V5": {
+      "pickup": "NT4.1",
+      "physical_monitor_ground": "U20.12",
+      "divider_return": "R107.2",
+      "divider_ratio_corners": [
+        5.0299624289643114,
+        5.071177509958771
+      ],
+      "operating_screen_V": [
+        2.375,
+        2.625
+      ],
+      "maximum_return_mV": 4.65779,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.4,
+      "raw_detection_headroom_mV": 12.614889,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "F6": 0.240584,
+          "F15": 0.245887,
+          "P6": 2.107754,
+          "P15": 0.0
+        },
+        {
+          "F6": 0.241873,
+          "F15": 0.247753,
+          "P6": 2.112127,
+          "P15": 0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.610789,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.883872,
+              -0.136762
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.604575,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.890086,
+              -0.138353
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.65779,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.875318,
+              -0.139822
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.651626,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.881482,
+              -0.141427
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.080275,
+      "pcb_probe_pair": [
+        "C73.1",
+        "C73.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.0835527,
+      "limiting_positive_ball": "P6",
+      "worst_supply_minus_tap_mV": 2.112127,
+      "static_detection_margin_after_spatial_screen_mV": 5.844972,
+      "corner_fall_V": [
+        2.3876148893698677,
+        2.4530059465233434
+      ]
+    },
+    "SERDES_2V5": {
+      "pickup": "NT7.1",
+      "physical_monitor_ground": "U20.12",
+      "divider_return": "R113.2",
+      "divider_ratio_corners": [
+        5.0299624289643114,
+        5.071177509958771
+      ],
+      "operating_screen_V": [
+        2.375,
+        2.625
+      ],
+      "maximum_return_mV": 4.291194,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 0.4,
+      "raw_detection_headroom_mV": 12.614889,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "V10": -0.000599,
+          "V11": 0.0
+        },
+        {
+          "V10": -0.000599,
+          "V11": 0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.25192,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -1.403308,
+              0.446778
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.250976,
+            "limiting_ground_ball": "V15",
+            "nearby_probe_minus_monitor_mV_range": [
+              -1.41314,
+              0.45048
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.291194,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -1.405078,
+              0.452617
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.282027,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -1.414927,
+              0.456355
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": 0.040225,
+      "pcb_probe_pair": [
+        "C83.1",
+        "C83.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.0200882,
+      "limiting_positive_ball": "V11",
+      "worst_supply_minus_tap_mV": 0.0,
+      "static_detection_margin_after_spatial_screen_mV": 8.323695,
+      "corner_fall_V": [
+        2.3876148893698677,
+        2.4530059465233434
+      ]
+    },
+    "VIN_PROTECTED": {
+      "pickup": "NT8.1",
+      "physical_monitor_ground": "U20.12",
+      "divider_return": "R115.2",
+      "divider_ratio_corners": [
+        5.8063763200223795,
+        5.85366766092466
+      ],
+      "operating_screen_V": [
+        2.4,
+        3.6
+      ],
+      "maximum_return_mV": 4.541683,
+      "probe_10MOhm_comparator_input_divider_shift_mV": 2.332,
+      "raw_detection_headroom_mV": 293.862967,
+      "positive_spatial_by_mesh_mV": [
+        {
+          "U3.6": 15.209663,
+          "U4.6": 13.244464,
+          "U5.6": 16.141785,
+          "C151.1": -7.581092,
+          "TP7.1": 0.0
+        },
+        {
+          "U3.6": 15.262582,
+          "U4.6": 13.280103,
+          "U5.6": 16.181258,
+          "C151.1": -7.604466,
+          "TP7.1": -0.0
+        }
+      ],
+      "return_by_mesh_mV": [
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.493738,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.98329,
+              -0.304763
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.486609,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.990419,
+              -0.306588
+            ]
+          }
+        ],
+        [
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.541683,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.975742,
+              -0.307858
+            ]
+          },
+          {
+            "max_ball_minus_monitor_effective_return_mV": 4.534611,
+            "limiting_ground_ball": "G4",
+            "nearby_probe_minus_monitor_mV_range": [
+              -0.982815,
+              -0.309699
+            ]
+          }
+        ]
+      ],
+      "rail_current_A": null,
+      "pcb_probe_pair": [
+        "C151.1",
+        "C151.2"
+      ],
+      "positive_mesh_transfer_max_change_mOhm": 0.2566773,
+      "buck_inputs_and_sensor_relative_to_pickup_including_return_by_mesh_mV": [
+        {
+          "U3.6": [
+            14.029969,
+            14.651744
+          ],
+          "U4.6": [
+            12.31632,
+            12.928303
+          ],
+          "U5.6": [
+            15.233778,
+            15.866642
+          ],
+          "C151.1": [
+            -8.571511,
+            -7.885855
+          ]
+        },
+        {
+          "U3.6": [
+            14.090681,
+            14.701768
+          ],
+          "U4.6": [
+            12.360077,
+            12.961405
+          ],
+          "U5.6": [
+            15.281385,
+            15.904059
+          ],
+          "C151.1": [
+            -8.587281,
+            -7.912324
+          ]
+        }
+      ],
+      "corner_fall_V": [
+        2.6938629667913623,
+        2.770343790951063
+      ]
+    }
+  },
+  "feedback_compensation": {
+    "TI_target_RC_us": 12.0,
+    "U3_C10_1p2nF_R10_10k_us": 12.0,
+    "U4_C6_1p2nF_R7_10k_parallel_R138_523k_us": 11.7748592871,
+    "U5_C15_3p3nF_R12_3p92k_us": 12.936
+  },
+  "solver_checks": {
+    "AUX_2V5-coarse": {
+      "mesh_vertices": 27950,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 7.275957614183426e-12,
+      "reciprocity_residual_mOhm": 1.737276988933445e-12
+    },
+    "AUX_2V5-fine": {
+      "mesh_vertices": 33496,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.4551915228366852e-11,
+      "reciprocity_residual_mOhm": 2.984279490192421e-13
+    },
+    "CORE_1V1-coarse": {
+      "mesh_vertices": 115664,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 2.836459316313267e-07,
+      "reciprocity_residual_mOhm": 2.0733637029479723e-11
+    },
+    "CORE_1V1-fine": {
+      "mesh_vertices": 159085,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.7881393432617188e-07,
+      "reciprocity_residual_mOhm": 2.356266293190856e-10
+    },
+    "GND-coarse": {
+      "mesh_vertices": 676549,
+      "mesh_max_triangle_area_mm2": 0.075,
+      "KCL_residual_A": 1.1175870895385742e-08,
+      "reciprocity_residual_mOhm": 8.528289185960602e-12
+    },
+    "GND-fine": {
+      "mesh_vertices": 795982,
+      "mesh_max_triangle_area_mm2": 0.04,
+      "KCL_residual_A": 1.1175870895385742e-08,
+      "reciprocity_residual_mOhm": 6.423084286666381e-12
+    },
+    "IO_1V8-coarse": {
+      "mesh_vertices": 342556,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 8.940696716308594e-08,
+      "reciprocity_residual_mOhm": 4.597566771735728e-11
+    },
+    "IO_1V8-fine": {
+      "mesh_vertices": 468607,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.0042589337899699e-07,
+      "reciprocity_residual_mOhm": 1.212931977079279e-10
+    },
+    "RX_1V1-coarse": {
+      "mesh_vertices": 8026,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 1.4551915228366852e-11,
+      "reciprocity_residual_mOhm": 0.0
+    },
+    "RX_1V1-fine": {
+      "mesh_vertices": 9009,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.4551915228366852e-11,
+      "reciprocity_residual_mOhm": 0.0
+    },
+    "SERDES_1V1-coarse": {
+      "mesh_vertices": 19782,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 5.928098012475402e-10,
+      "reciprocity_residual_mOhm": 1.5987211554602254e-14
+    },
+    "SERDES_1V1-fine": {
+      "mesh_vertices": 25821,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.2107097546731893e-09,
+      "reciprocity_residual_mOhm": 1.794120407794253e-13
+    },
+    "SERDES_2V5-coarse": {
+      "mesh_vertices": 13777,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 4.376943252282217e-12,
+      "reciprocity_residual_mOhm": 8.853362487570848e-12
+    },
+    "SERDES_2V5-fine": {
+      "mesh_vertices": 16718,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.8189894035458565e-12,
+      "reciprocity_residual_mOhm": 2.5579538487363607e-12
+    },
+    "TX_1V1-coarse": {
+      "mesh_vertices": 11298,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 1.1641532182693481e-10,
+      "reciprocity_residual_mOhm": 1.9539925233402755e-14
+    },
+    "TX_1V1-fine": {
+      "mesh_vertices": 12427,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 7.298694981727749e-11,
+      "reciprocity_residual_mOhm": 2.4780177909633494e-13
+    },
+    "VIN_PROTECTED-coarse": {
+      "mesh_vertices": 81672,
+      "mesh_max_triangle_area_mm2": 0.024,
+      "KCL_residual_A": 1.239825309085063e-08,
+      "reciprocity_residual_mOhm": 4.96385155202006e-11
+    },
+    "VIN_PROTECTED-fine": {
+      "mesh_vertices": 95782,
+      "mesh_max_triangle_area_mm2": 0.012,
+      "KCL_residual_A": 1.877481281553628e-08,
+      "reciprocity_residual_mOhm": 4.860112312599085e-12
+    }
+  },
+  "probe_Gerber_readback": {
+    "B_Cu": {
+      "C74.1": [
+        113.8,
+        -102.8
+      ],
+      "C74.2": [
+        112.84,
+        -102.8
+      ],
+      "C71.1": [
+        120.7,
+        -103.5
+      ],
+      "C71.2": [
+        120.7,
+        -104.46
+      ],
+      "C81.1": [
+        111.4,
+        -105.2
+      ],
+      "C81.2": [
+        112.36,
+        -105.2
+      ],
+      "C79.1": [
+        109.0,
+        -107.725
+      ],
+      "C79.2": [
+        109.0,
+        -108.275
+      ],
+      "C80.1": [
+        118.17,
+        -106.98
+      ],
+      "C80.2": [
+        119.13,
+        -106.98
+      ],
+      "C73.1": [
+        108.92,
+        -103.37
+      ],
+      "C73.2": [
+        108.92,
+        -104.33
+      ],
+      "C83.1": [
+        115.4,
+        -107.0
+      ],
+      "C83.2": [
+        115.4,
+        -107.96
+      ],
+      "C151.1": [
+        116.789999,
+        -100.0
+      ],
+      "C151.2": [
+        116.789999,
+        -99.04
+      ],
+      "C161.1": [
+        114.35,
+        -107.405
+      ],
+      "C161.2": [
+        114.35,
+        -106.855
+      ]
+    },
+    "B_Mask": {
+      "C74.1": [
+        113.8,
+        -102.8
+      ],
+      "C74.2": [
+        112.84,
+        -102.8
+      ],
+      "C71.1": [
+        120.7,
+        -103.5
+      ],
+      "C71.2": [
+        120.7,
+        -104.46
+      ],
+      "C81.1": [
+        111.4,
+        -105.2
+      ],
+      "C81.2": [
+        112.36,
+        -105.2
+      ],
+      "C79.1": [
+        109.0,
+        -107.725
+      ],
+      "C79.2": [
+        109.0,
+        -108.275
+      ],
+      "C80.1": [
+        118.17,
+        -106.98
+      ],
+      "C80.2": [
+        119.13,
+        -106.98
+      ],
+      "C73.1": [
+        108.92,
+        -103.37
+      ],
+      "C73.2": [
+        108.92,
+        -104.33
+      ],
+      "C83.1": [
+        115.4,
+        -107.0
+      ],
+      "C83.2": [
+        115.4,
+        -107.96
+      ],
+      "C151.1": [
+        116.789999,
+        -100.0
+      ],
+      "C151.2": [
+        116.789999,
+        -99.04
+      ],
+      "C161.1": [
+        114.35,
+        -107.405
+      ],
+      "C161.2": [
+        114.35,
+        -106.855
+      ]
+    },
+    "B_Paste": {
+      "C74.1": [
+        113.8,
+        -102.8
+      ],
+      "C74.2": [
+        112.84,
+        -102.8
+      ],
+      "C71.1": [
+        120.7,
+        -103.5
+      ],
+      "C71.2": [
+        120.7,
+        -104.46
+      ],
+      "C81.1": [
+        111.4,
+        -105.2
+      ],
+      "C81.2": [
+        112.36,
+        -105.2
+      ],
+      "C79.1": [
+        109.0,
+        -107.725
+      ],
+      "C79.2": [
+        109.0,
+        -108.275
+      ],
+      "C80.1": [
+        118.17,
+        -106.98
+      ],
+      "C80.2": [
+        119.13,
+        -106.98
+      ],
+      "C73.1": [
+        108.92,
+        -103.37
+      ],
+      "C73.2": [
+        108.92,
+        -104.33
+      ],
+      "C83.1": [
+        115.4,
+        -107.0
+      ],
+      "C83.2": [
+        115.4,
+        -107.96
+      ],
+      "C151.1": [
+        116.789999,
+        -100.0
+      ],
+      "C151.2": [
+        116.789999,
+        -99.04
+      ],
+      "C161.1": [
+        114.35,
+        -107.405
+      ],
+      "C161.2": [
+        114.35,
+        -106.855
+      ]
+    }
+  }
+}

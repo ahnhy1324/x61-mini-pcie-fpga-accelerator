@@ -3,11 +3,11 @@
   "source_pcbs": {
     "A3": {
       "file": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "sha256": "e7e07b92a00de1170116b5ce3a2a216859fbd95a55c4802ab0600f851843fbf7"
+      "sha256": "acbb200d1ae4ce6289e4071f2c49b27da0567c03af0fd8d969790ebba638f748"
     },
     "B1": {
       "file": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
-      "sha256": "044981a754e7676338e41d2d9f306e8c4e425bb7646d5921c8e24af023a796be"
+      "sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524"
     }
   },
   "probes": {
@@ -281,6 +281,150 @@
           113.79
         ],
         "footprint": "R_0402_1005Metric"
+      },
+      "C74.1": {
+        "net": "IO_1V8",
+        "face": "B.Cu",
+        "xy_mm": [
+          113.8,
+          102.8
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C74.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          112.84,
+          102.8
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C71.1": {
+        "net": "CORE_1V1",
+        "face": "B.Cu",
+        "xy_mm": [
+          120.7,
+          103.5
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C71.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          120.7,
+          104.46
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C81.1": {
+        "net": "SERDES_1V1",
+        "face": "B.Cu",
+        "xy_mm": [
+          111.4,
+          105.2
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C81.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          112.36,
+          105.2
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C79.1": {
+        "net": "RX_1V1",
+        "face": "B.Cu",
+        "xy_mm": [
+          109.0,
+          107.725
+        ],
+        "footprint": "C_0201_TDK_C0603"
+      },
+      "C79.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          109.0,
+          108.275
+        ],
+        "footprint": "C_0201_TDK_C0603"
+      },
+      "C80.1": {
+        "net": "TX_1V1",
+        "face": "B.Cu",
+        "xy_mm": [
+          118.17,
+          106.98
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C80.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          119.13,
+          106.98
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C161.1": {
+        "net": "TX_1V1",
+        "face": "B.Cu",
+        "xy_mm": [
+          114.35,
+          107.405
+        ],
+        "footprint": "C_0201_TDK_C0603_dense"
+      },
+      "C161.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          114.35,
+          106.855
+        ],
+        "footprint": "C_0201_TDK_C0603_dense"
+      },
+      "C73.1": {
+        "net": "AUX_2V5",
+        "face": "B.Cu",
+        "xy_mm": [
+          108.92,
+          103.37
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C73.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          108.92,
+          104.33
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C83.1": {
+        "net": "SERDES_2V5",
+        "face": "B.Cu",
+        "xy_mm": [
+          115.4,
+          107.0
+        ],
+        "footprint": "C_0402_1005Metric"
+      },
+      "C83.2": {
+        "net": "GND",
+        "face": "B.Cu",
+        "xy_mm": [
+          115.4,
+          107.96
+        ],
+        "footprint": "C_0402_1005Metric"
       }
     },
     "B1": {

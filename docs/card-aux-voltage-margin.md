@@ -2,7 +2,7 @@
 
 ## A3 현행 부품과 PCB 수치
 
-U5는 R11 KOA `RN73R1ETTP1292B25`와 R12 Panasonic `ERA2VRW3921X`로 명목 2.574490 V를 설정한다. 두 감시 채널의 실장 분압은 R106/R112 Stackpole `RNCF0402TKY10K0` 10 kΩ과 R107/R113 KOA `RN73R1ETTP1981B25` 1.98 kΩ이다. 명목 하강 문턱은 `0.400 × (1 + 10000/1980) = 2.420202 V`다. C15는 현행 BOM의 3.3 nF C0G를 사용한다. [검토 BOM](../hardware/x61_accel/bom-a2.csv) · [Sheet 15](../review/assets/schematic/detail/sheet-15.png)
+U5는 R11 KOA `RN73R1ETTP1292B25`와 R12 Panasonic `ERA2VRW3921X`로 명목 2.574490 V를 설정한다. 두 감시 채널의 실장 분압은 R106/R112 Stackpole `RNCF0402TKY10K0` 10 kΩ과 R107/R113 KOA `RN73R1ETTP1981B25` 1.98 kΩ이다. 명목 하강 문턱은 `0.400 × (1 + 10000/1980) = 2.420202 V`다. C15는 현행 BOM의 3.3 nF C0G를 사용한다. [현행 초도 BOM](../review/a3-60r-first-article-rfq.zip) · [현행 Sheet 14](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14) · [현행 동박과 접지 계산](a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유)
 
 현행 8층 동박과 세 접점 입력을 적용했다. 85°C, 내층 동박 24.9 µm, 외층 28 µm, 비아 도금 16 µm, 리플 8 mV 및 저항의 초기·온도·납땜열 오차를 사용했다. C17.1에서 FB1.1과 FB2.1까지 0.005 mm² 최대 삼각형 면적으로 판본 간 비교를 했고, 최신 동박의 공급망은 0.00125 mm²까지 더 세분해 큰 손실값을 택했다. 바뀐 구간의 구리 손실은 각 경로에서 약 1.01 mV 감소했다. [현행 모델의 코너·넷·해시](data/a3-review-findings.json)
 

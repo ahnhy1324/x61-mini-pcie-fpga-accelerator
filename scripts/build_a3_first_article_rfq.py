@@ -219,6 +219,17 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
         assert check_usb_startup(BytesIO(files['Checks/net.xml']),
                                  json.loads(capacitor_data)['parts']) == json.loads(usb_startup)
         files['Checks/A3-USB-startup.json'] = usb_startup
+        rail_evidence = {
+            'a3-rail-first-article.md': FACTORY_DOC.parent / 'a3-rail-first-article.md',
+            'Drawings/A3-rail-sense-probes.svg': ROOT / 'review/assets/manufacturing/a3-rail-sense-probes.svg',
+            'Checks/A3-rail-spatial.json': ROOT / 'docs/data/a3-voltage-sense-spatial.json',
+            'Checks/A3-power-probes.json': ROOT / 'docs/data/a3-low-profile-power-probes.json',
+            'Checks/A3-power-thresholds-and-timing.json': ROOT / 'docs/data/a3-low-profile-pcie-startup-audit.json',
+        }
+        files.update({name: path.read_bytes() for name, path in rail_evidence.items()})
+        rail_pads = json.loads(files['Checks/A3-rail-spatial.json'])['probe_Gerber_readback']
+        assert set(rail_pads) == {'B_Cu', 'B_Mask', 'B_Paste'}
+        assert all(len(pads) == 18 for pads in rail_pads.values())
         files.update(sourcing_files(sourcing_directory, files))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({

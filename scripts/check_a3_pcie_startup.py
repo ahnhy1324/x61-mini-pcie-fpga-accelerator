@@ -219,6 +219,8 @@ def inspect_a3(nets, parts, dnp):
             timing_parts[ref] = {'part': mpn, 'capacitance_pf': pf, 'net': net, 'fitted': ref not in dnp}
     dividers = {}
     for rail, tie, pin, upper, lower in DIVIDERS:
+        if dnp.intersection((*upper, lower)):
+            raise ValueError(f'{rail}: the voltage divider must be fitted')
         sense = f'SENSE_{rail}'
         require_pins(nets, sense, {pin, f'{upper[-1]}.2', f'{lower}.1'}, exact=True)
         require_pins(nets, 'GND', {f'{lower}.2'})
