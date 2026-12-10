@@ -60,6 +60,10 @@ C3에서 제품의 양면 52개 접점과 개별 마스크 개구, 삽입부 직
 
 ERC, DRC, 회로도 대조, 미연결이 각각 0건이다. 17개 동박 랜드·마스크, 11개 페이스트 개구, Ø0.30 mm 도금홀 5개 및 외곽 8개 구간을 거버·드릴에서 독립 판독했다. 조립 STEP에서 FR-4 본체와 SMT 표준 모델 5개의 위치 및 보드 홀을 대조했다. 현행 A3와 60 Ω 비교판의 부하·전압 계측 패드 9쌍도 대조했다. 실제 펄스의 10–90% 시간과 계측 리드의 영향은 실물에서 확인한다. [L1 검사 결과](../review/a3-pulse-load/validation.json) · [KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-pulse-load/A3-L1-PULSE-LOAD-ENGINEERING.zip)
 
+## B1.9 독립 호스트 벤치 검증
+
+B1.9의 9장 ERC, 4층 DRC, 미연결 및 회로도 대조는 각각 0건이다. 176개 넷, 독립 CAM의 Gerber 11개·PTH 489개·NPTH 10개, 108개 실장품의 BOM·좌표·STEP을 대조했다. 현행 국부 저전압 모델은 U17에 10 ns를 배정한다. 12 V가 1 V/µs로 내려갈 때 492.8 ns, 0.5 V/µs일 때 899.7 ns로 계산된다. 계산과 CSV 판정 도구를 제조 검토 ZIP에 포함했다. 합성 파형으로 공급원 선행 경보, 첫 레일 이탈, 500 ns 경계 및 리셋 유지시간 판정을 확인했다. 실제 500 ns 및 REFCLK 복귀 시험은 P1과 JC1에서 계측한다. [제조 검토 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [검증 데이터](data/b1-source-power-good-checks.json) · [B1.9 파형 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정)
+
 ## B1.8 독립 호스트 벤치 검증
 
 B1.8의 8장 ERC, 4층 DRC, 미연결 및 회로도 대조는 각각 0건이다. 171개 넷과 178개 PCIe·REFCLK 배선 요소, 11개 Gerber, PTH 461개·NPTH 10개, 실장 97개와 조립 STEP을 대조했다. 12 V 하강 1 V/µs에서 모델값은 482.8 ns이며 0.5 V/µs에서는 889.7 ns다. TFAIL은 P1과 소켓 A11에서 실측한다. [제조 검토 ZIP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip) · [검증 데이터](data/b1-cem-low-overdrive-checks.json) · [실측 절차](manufacturing/b1-cem-low-overdrive.md#타이밍-모델과-실측)
