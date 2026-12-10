@@ -1,11 +1,11 @@
 # B1.2 PCIe Interface Bench carrier RFQ and assembly review
 
-The B1 carrier is a 150 × 108 mm, nominal 1.60 mm, four-layer FR-4 board. The CAD uses a JLC04161H-3313 impedance profile with outer signal layers and two solid inner ground layers. The requested review includes the actual material and finished copper stack, an impedance coupon, and as-built trace width and gap. [JLCPCB stackup and impedance guidance](https://jlcpcb.com/impedance) · [B1 stackup and routing evidence](../bench-routing.md)
+The B1 carrier is a 150 × 108 mm, nominal 1.60 mm, four-layer FR-4 board. The CAD uses a JLC04161H-3313 impedance profile with outer signal layers and two solid inner ground layers. Quote four same-panel coupon structures, the actual laminate and finished copper stack, and differential TDR data per [Outer-pair TDR plan](outer-pair-tdr.md). [JLCPCB stackup and impedance guidance](https://jlcpcb.com/impedance) · [B1 stackup and routing evidence](../bench-routing.md)
 
 | Signal group | Artwork width / edge gap | Controlled impedance target |
 |---|---:|---:|
-| Mini PCIe data and both REFCLK pairs | 0.125 / 0.200 mm | 100 Ω differential |
-| CEM data and optional USB data | 0.143 / 0.150 mm | 90 Ω differential |
+| Mini PCIe data and both REFCLK pairs | 0.125 / 0.200 mm | 100 Ω differential, acceptance 90–110 Ω |
+| CEM data and optional USB data | 0.143 / 0.150 mm | 90 Ω differential, acceptance 81–99 Ω |
 
 The package contains 11 Gerbers, separate PTH and NPTH Excellon files, and an IPC-D-356 test netlist. Use the native artwork coordinate origin. Keep the mounting and connector locating holes non-plated. No via fill and cap is requested for B1. Report any finish, stackup or registration changes affecting the drawing, the Samtec locating pegs, the TE Mini connector, or the differential pairs.
 

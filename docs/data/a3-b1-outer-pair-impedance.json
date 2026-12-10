@@ -1,0 +1,675 @@
+{
+  "scope": "Straight symmetric 2D cross sections. Allows comparing stackup and unprobed mask windows. Launches, active probes, loss, via delay and actual process tolerances require measurement.",
+  "A3": {
+    "outer_section": {
+      "F.Cu": {
+        "reference": "In1.Cu",
+        "dielectric_mm": 0.0994,
+        "Dk": 4.1,
+        "outer_copper_mm": 0.035,
+        "stored_mask_mm": 0.0152
+      },
+      "B.Cu": {
+        "reference": "In6.Cu",
+        "dielectric_mm": 0.0994,
+        "Dk": 4.1,
+        "outer_copper_mm": 0.035,
+        "stored_mask_mm": 0.0152
+      }
+    },
+    "pairs": {
+      "FPGA_TX": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              2.46673,
+              2.46673
+            ],
+            "min_track_edge_gap_mm": 0.2,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              1.293198,
+              1.293198
+            ],
+            "min_track_edge_gap_mm": 0.492936,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          2,
+          2
+        ],
+        "total_track_length_difference_mm": 0.0
+      },
+      "HOST_RX": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              12.857985,
+              11.926614
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              0.599999,
+              1.531371
+            ],
+            "min_track_edge_gap_mm": 0.299566,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          2,
+          2
+        ],
+        "total_track_length_difference_mm": 1e-06
+      },
+      "HOST_TX": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              12.839118,
+              13.916064
+            ],
+            "min_track_edge_gap_mm": 0.2,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              9.954018,
+              8.877063
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          2,
+          2
+        ],
+        "total_track_length_difference_mm": 9e-06
+      },
+      "REFCLK": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              11.662943,
+              10.391625
+            ],
+            "min_track_edge_gap_mm": 0.2,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              9.368935,
+              10.728122
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          2,
+          2
+        ],
+        "total_track_length_difference_mm": 0.087869
+      },
+      "CLK_AC": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              2.901076,
+              2.901076
+            ],
+            "min_track_edge_gap_mm": 0.2,
+            "reference": "In1.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 0.0
+      },
+      "USB at port": {
+        "target_ohms": 90,
+        "artwork_width_mm": 0.143,
+        "design_gap_mm": 0.15,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              3.049949,
+              1.32
+            ],
+            "min_track_edge_gap_mm": 0.357,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              2.550006,
+              4.059956
+            ],
+            "min_track_edge_gap_mm": 0.15,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          1,
+          2
+        ],
+        "total_track_length_difference_mm": 0.219999
+      },
+      "USB at bridge": {
+        "target_ohms": 90,
+        "artwork_width_mm": 0.143,
+        "design_gap_mm": 0.15,
+        "measured_layers": {
+          "B.Cu": {
+            "length_mm_P_N": [
+              1.825006,
+              1.825006
+            ],
+            "min_track_edge_gap_mm": 0.15,
+            "reference": "In6.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 0.0
+      }
+    },
+    "usb_connector_paths": {
+      "A6": {
+        "to": "R44.1",
+        "front_mm": 1.524975,
+        "back_mm": 2.550006,
+        "planar_total_mm": 4.074981,
+        "through_vias": 1
+      },
+      "B6": {
+        "to": "R44.1",
+        "front_mm": 1.524975,
+        "back_mm": 2.550006,
+        "planar_total_mm": 4.074981,
+        "through_vias": 1
+      },
+      "A7": {
+        "to": "R45.1",
+        "front_mm": 0.66,
+        "back_mm": 3.414981,
+        "planar_total_mm": 4.074981,
+        "through_vias": 1
+      },
+      "B7": {
+        "to": "R45.1",
+        "front_mm": 0.66,
+        "back_mm": 3.414981,
+        "planar_total_mm": 4.074981,
+        "through_vias": 1
+      }
+    }
+  },
+  "B1.2": {
+    "outer_section": {
+      "F.Cu": {
+        "reference": "In1.Cu",
+        "dielectric_mm": 0.0994,
+        "Dk": 4.1,
+        "outer_copper_mm": 0.035,
+        "stored_mask_mm": 0.0152
+      },
+      "B.Cu": {
+        "reference": "In2.Cu",
+        "dielectric_mm": 0.0994,
+        "Dk": 4.1,
+        "outer_copper_mm": 0.035,
+        "stored_mask_mm": 0.0152
+      }
+    },
+    "pairs": {
+      "M_HOST_TX": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              46.636287,
+              46.636288
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In1.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 1e-06
+      },
+      "M_HOST_RX": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              4.155226,
+              4.155226
+            ],
+            "min_track_edge_gap_mm": 0.37505,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              43.429226,
+              43.429226
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In2.Cu"
+          }
+        },
+        "via_count_P_N": [
+          2,
+          2
+        ],
+        "total_track_length_difference_mm": 0.0
+      },
+      "M_CLK": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              40.636286,
+              40.636286
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In1.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 0.0
+      },
+      "C_HOST_TX": {
+        "target_ohms": 90,
+        "artwork_width_mm": 0.143,
+        "design_gap_mm": 0.15,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              2.155226,
+              2.155226
+            ],
+            "min_track_edge_gap_mm": 0.357058,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              71.033965,
+              71.033964
+            ],
+            "min_track_edge_gap_mm": 0.15,
+            "reference": "In2.Cu"
+          }
+        },
+        "via_count_P_N": [
+          1,
+          1
+        ],
+        "total_track_length_difference_mm": 1e-06
+      },
+      "C_HOST_RX": {
+        "target_ohms": 90,
+        "artwork_width_mm": 0.143,
+        "design_gap_mm": 0.15,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              49.37893,
+              49.378932
+            ],
+            "min_track_edge_gap_mm": 0.15,
+            "reference": "In1.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 2e-06
+      },
+      "C_CLK": {
+        "target_ohms": 100,
+        "artwork_width_mm": 0.125,
+        "design_gap_mm": 0.2,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              2.155226,
+              2.155226
+            ],
+            "min_track_edge_gap_mm": 0.37505,
+            "reference": "In1.Cu"
+          },
+          "B.Cu": {
+            "length_mm_P_N": [
+              40.777664,
+              40.777665
+            ],
+            "min_track_edge_gap_mm": 0.199999,
+            "reference": "In2.Cu"
+          }
+        },
+        "via_count_P_N": [
+          1,
+          1
+        ],
+        "total_track_length_difference_mm": 1e-06
+      },
+      "M_USB": {
+        "target_ohms": 90,
+        "artwork_width_mm": 0.143,
+        "design_gap_mm": 0.15,
+        "measured_layers": {
+          "F.Cu": {
+            "length_mm_P_N": [
+              31.380826,
+              31.380826
+            ],
+            "min_track_edge_gap_mm": 0.15,
+            "reference": "In1.Cu"
+          }
+        },
+        "via_count_P_N": [
+          0,
+          0
+        ],
+        "total_track_length_difference_mm": 0.0
+      }
+    },
+    "refclk_windows": {
+      "Mini": {
+        "layer": "F.Cu",
+        "reference": "In1.Cu",
+        "window_mm": [
+          0.199999,
+          0.8
+        ],
+        "centers_mm": {
+          "M_CLK_N": [
+            68.5375,
+            143.4
+          ],
+          "M_CLK_P": [
+            68.8625,
+            143.4
+          ]
+        },
+        "pitch_mm": 0.325,
+        "mask_web_mm": 0.125001,
+        "nominal_trace_edge_to_window_edge_mm": 0.0375,
+        "registration_case_mask_on_trace_mm": 0.0125,
+        "open_section_model_s11_dB_vs_coated": {
+          "0.1": -73.444,
+          "1.25": -51.508,
+          "2.5": -45.492,
+          "5": -39.491
+        }
+      },
+      "CEM": {
+        "layer": "B.Cu",
+        "reference": "In2.Cu",
+        "window_mm": [
+          0.2,
+          0.8
+        ],
+        "centers_mm": {
+          "C_CLK_N": [
+            173.1,
+            143.8375
+          ],
+          "C_CLK_P": [
+            173.1,
+            144.1625
+          ]
+        },
+        "pitch_mm": 0.325,
+        "mask_web_mm": 0.125,
+        "nominal_trace_edge_to_window_edge_mm": 0.0375,
+        "registration_case_mask_on_trace_mm": 0.0125,
+        "open_section_model_s11_dB_vs_coated": {
+          "0.1": -73.444,
+          "1.25": -51.508,
+          "2.5": -45.492,
+          "5": -39.491
+        }
+      }
+    }
+  },
+  "cross_sections": {
+    "100": {
+      "model_input": {
+        "h": 0.0994,
+        "width": 0.125,
+        "gap": 0.2,
+        "copper": 0.035,
+        "dk": 4.1,
+        "roof": 0.0152,
+        "film": 0.0254,
+        "mask_dk": 3.8,
+        "taper": 0.012732000000000005
+      },
+      "native_nominal_2D": {
+        "Zdiff_ohms": 102.21270632468239,
+        "delay_ps_per_mm": 5.780234476759598
+      },
+      "native_coarse_2D": {
+        "Zdiff_ohms": 102.58400684908429,
+        "delay_ps_per_mm": 5.786751171506994
+      },
+      "manufacturer_profile_2D": {
+        "Zdiff_ohms": 100.90177575046695,
+        "delay_ps_per_mm": 5.752907732507466
+      },
+      "JLC_saved_SI9000_ohms": 99.5700602392,
+      "mesh_delta_ohms": 0.371300524401903,
+      "box_delta_ohms": 0.14541820306016007,
+      "process_sensitivity_cases": {
+        "thin_low_Dk_narrow": {
+          "Zdiff_ohms": 105.48915910167598,
+          "delay_ps_per_mm": 5.746275203348692,
+          "input": {
+            "h": 0.09,
+            "width": 0.115,
+            "gap": 0.21000000000000002,
+            "copper": 0.028,
+            "dk": 3.9,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012732000000000005
+          }
+        },
+        "thick_low_Dk_narrow": {
+          "Zdiff_ohms": 114.36168256868571,
+          "delay_ps_per_mm": 5.690039910036631,
+          "input": {
+            "h": 0.11,
+            "width": 0.115,
+            "gap": 0.21000000000000002,
+            "copper": 0.028,
+            "dk": 3.9,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012732000000000005
+          }
+        },
+        "thin_high_Dk_wide": {
+          "Zdiff_ohms": 90.52289089098866,
+          "delay_ps_per_mm": 5.888661591155161,
+          "input": {
+            "h": 0.09,
+            "width": 0.135,
+            "gap": 0.19,
+            "copper": 0.041,
+            "dk": 4.3,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012732000000000005
+          }
+        },
+        "thick_high_Dk_wide": {
+          "Zdiff_ohms": 98.37421606920617,
+          "delay_ps_per_mm": 5.824925406796665,
+          "input": {
+            "h": 0.11,
+            "width": 0.135,
+            "gap": 0.19,
+            "copper": 0.041,
+            "dk": 4.3,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012732000000000005
+          }
+        }
+      },
+      "requested_tolerance_ohms": [
+        90,
+        110
+      ],
+      "probe_window_2D": {
+        "local_opening": {
+          "Zdiff_ohms": 110.63274747436331,
+          "delay_ps_per_mm": 5.340312181958067
+        },
+        "fully_uncoated_comparison": {
+          "Zdiff_ohms": 111.84468729415441,
+          "delay_ps_per_mm": 5.282444998992026
+        }
+      }
+    },
+    "90": {
+      "model_input": {
+        "h": 0.0994,
+        "width": 0.143,
+        "gap": 0.15,
+        "copper": 0.035,
+        "dk": 4.1,
+        "roof": 0.0152,
+        "film": 0.0254,
+        "mask_dk": 3.8,
+        "taper": 0.012697999999999996
+      },
+      "native_nominal_2D": {
+        "Zdiff_ohms": 92.05174663604028,
+        "delay_ps_per_mm": 5.770253507788376
+      },
+      "native_coarse_2D": {
+        "Zdiff_ohms": 92.50836553670815,
+        "delay_ps_per_mm": 5.775996029257848
+      },
+      "manufacturer_profile_2D": {
+        "Zdiff_ohms": 90.90755223989306,
+        "delay_ps_per_mm": 5.741395709780792
+      },
+      "JLC_saved_SI9000_ohms": 89.5844520093,
+      "mesh_delta_ohms": 0.4566189006678769,
+      "box_delta_ohms": 0.11210193339995556,
+      "process_sensitivity_cases": {
+        "thin_low_Dk_narrow": {
+          "Zdiff_ohms": 95.27741440195432,
+          "delay_ps_per_mm": 5.736675451691202,
+          "input": {
+            "h": 0.09,
+            "width": 0.13299999999999998,
+            "gap": 0.16,
+            "copper": 0.028,
+            "dk": 3.9,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012697999999999996
+          }
+        },
+        "thick_low_Dk_narrow": {
+          "Zdiff_ohms": 102.97466027156133,
+          "delay_ps_per_mm": 5.681948349071361,
+          "input": {
+            "h": 0.11,
+            "width": 0.13299999999999998,
+            "gap": 0.16,
+            "copper": 0.028,
+            "dk": 3.9,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012697999999999996
+          }
+        },
+        "thin_high_Dk_wide": {
+          "Zdiff_ohms": 81.50937054617623,
+          "delay_ps_per_mm": 5.875389113129359,
+          "input": {
+            "h": 0.09,
+            "width": 0.153,
+            "gap": 0.13999999999999999,
+            "copper": 0.041,
+            "dk": 4.3,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012697999999999996
+          }
+        },
+        "thick_high_Dk_wide": {
+          "Zdiff_ohms": 88.16014457245954,
+          "delay_ps_per_mm": 5.8136765509892525,
+          "input": {
+            "h": 0.11,
+            "width": 0.153,
+            "gap": 0.13999999999999999,
+            "copper": 0.041,
+            "dk": 4.3,
+            "roof": 0.0152,
+            "film": 0.0254,
+            "mask_dk": 3.8,
+            "taper": 0.012697999999999996
+          }
+        }
+      },
+      "requested_tolerance_ohms": [
+        81,
+        99
+      ]
+    }
+  }
+}

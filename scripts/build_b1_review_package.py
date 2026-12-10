@@ -159,6 +159,7 @@ def build(cli, output, kicad_python=None):
         'Artwork/b1-refclk-probe-locations.png': (
             REVIEW / 'assets/artwork/bench/b1-refclk-probe-locations.png').read_bytes(),
         'Fabrication-notes.md': (ROOT / 'docs/manufacturing/b1-review-package.md').read_bytes(),
+        'outer-pair-tdr.md': (ROOT / 'docs/manufacturing/outer-pair-tdr.md').read_bytes(),
     })
     for source in sorted(PROJECT.rglob('*')):
         if source.suffix in {'.kicad_pcb', '.kicad_sch', '.kicad_pro', '.kicad_dru', '.kicad_sym', '.kicad_mod'} or (

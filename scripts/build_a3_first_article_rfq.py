@@ -211,6 +211,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
         assert ('Coupon/' + EDGE_COUPON.name).encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
+        files['outer-pair-tdr.md'] = (FACTORY_DOC.parent / 'outer-pair-tdr.md').read_bytes()
         files.update(sourcing_files(sourcing_directory, files))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({

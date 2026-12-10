@@ -88,6 +88,8 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`(실크 `V5`), `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)
 
+동일한 USB 2.0 고속 지원 호스트와 C-to-C 케이블로 플러그를 양 방향으로 꽂는다. 각 방향에서 Linux `lsusb -t`로 FT232H가 `480M`에서 열거되는지 확인한다. 같은 FTDI 전송 시험을 반복하고 USB 재접속, 전송 오류 및 `dmesg`의 오류 기록을 남긴다. 링크가 12 Mb/s로 내려가거나 한 방향에서만 오류가 나면 그 방향과 케이블·소스·보드 조합을 기록한다. J3의 분기와 D4 경로는 [배선 기하](outer-pair-impedance.md#a3의-짧은-결합-이탈-구간)에서 확인할 수 있다.
+
 1.5 A를 광고하고 USB 데이터를 전달하는 소스로, 커넥터에서 4.75 V와 4.40–4.50 V를 재현한다. 분리 상태의 카드에서 VBUS 전류, U31.6(입력)·.1(출력), U32.2·.6, U33.6, TP30·TP31을 기록한다. U33.6이 부하 중 3.003 V 이상인지 확인하고, U40.1·.6과 U11.40에서 연결 순간의 돌입, 브리지 전압, 분리 직후 잔류 및 반복 연결 때의 열거도 기록한다. 주분기 허가 직후 재열거·반복 기동·FAULT를 기록한다. 연결 중 광고를 기본 전류로 낮췄을 때 MAIN_EN 하강과 주 분기 차단을 확인한다. [전류 예산과 저전압 조건](usb-c-hardware-design.md#전원-허용-조건과-전류)
 
 외부 USB 전원을 인가한 상태에서 부하를 단계적으로 높이고 L4.2 출력, U32.6 VOS와 U33.6 USB 입력의 전압 강하를 함께 확인한다. TP32와 각 핀의 물리적 위치가 다르므로 TP32 파형만으로 U33 입력 전압을 판정하지 않는다. 최소 동박·85°C 모델에서 3.3 V 경로 0.70 A일 때 VOS와 U33 입력 사이에 약 95 mV 차이가 계산됐다. 각 지점은 무전원에서 미세 프로브를 고정한 뒤 측정한다. 입력 전류 제한, U33 입력, TP7 보호 입력과 주 전원의 재시작 여부를 함께 기록한다. [전류 경로·이격·전압 강하 원본](data/a3-usb-power-copper.json)

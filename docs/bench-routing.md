@@ -17,6 +17,8 @@ These are forward calculations from JLC's public SI9000-backed service, with suc
 
 The [Pi connector specification](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) requires a 90Ω±10% grounded FFC, opposite-side contacts and a maximum50mm cable for Gen2x1. Mini card data is routed toward its100Ω interface target; CEM90Ω is within the85Ω±15% motherboard recommendation in [Intel81341/81342, PCI Express layout table24](https://www.intel.com/content/dam/www/public/us/en/documents/guides/81341-81342-i-o-processors-design-guide.pdf). These intentional cable/launch transitions are not assumed invisible to a real channel.
 
+The independent 2D check estimates 102.2 Ω and 92.1 Ω for the nominal coated cross sections. The 0.80 mm REFCLK windows maintain full reference-plane coverage and give about 4.3 ps of one-way delay, with a modeled reflection of −45.5 dB at 2.5 GHz before probe loading. The RFQ requests coated pairs on both faces and a separate window diagnostic. [Analysis and actual window geometry](outer-pair-impedance.md) · [Same-panel TDR plan](manufacturing/outer-pair-tdr.md)
+
 ## High-speed topology and return path
 
 All seven differential pairs are explicit paired paths; the low-speed router never selects their topology. Every polarity is a single unbranched copper graph with two connector endpoints. P/N have identical via counts: MiniRX2 each, CEMTX and CEMREFCLK1 each, all other pairs0. No raw data/clock testpoint branches or extra transmitter coupling capacitors were added.
