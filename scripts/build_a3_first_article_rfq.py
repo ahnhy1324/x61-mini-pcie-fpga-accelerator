@@ -201,6 +201,9 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
                'Checks/A3-first-article-fit.json': ROOT / 'docs/data/a3-first-article-fit.json'}
         files.update({name: path.read_bytes() for name, path in fit.items()})
         inspection = {
+            'Engineering-WWAN/a3-60r-mechanical-assembly.step': ROOT / 'review/assets/manufacturing/a3-60r-mechanical-assembly.step',
+            'Engineering-WWAN/a3-60r-mechanical-bottom.png': ROOT / 'review/assets/manufacturing/a3-60r-mechanical-bottom.png',
+            'Engineering-WWAN/a3-mechanical-assembly.json': ROOT / 'docs/data/a3-mechanical-assembly.json',
             'Engineering-WWAN/a3-x61-inspection.svg': ROOT / 'review/assets/manufacturing/a3-x61-inspection.svg',
             'Engineering-WWAN/a3-x61-inspection.step': ROOT / 'review/assets/manufacturing/a3-x61-inspection.step',
             'Engineering-WWAN/a3-x61-inspection.csv': ROOT / 'docs/manufacturing/a3-x61-inspection.csv',
@@ -211,6 +214,15 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert fit_stations['step_models_compared'] == components
         assert fit_stations['shared_gold_finger_flashes'] == 52
         assert fit_stations['inspection_STEP_solids_reimported'] == len(fit_stations['stations'])
+        dimensioned_assembly = json.loads(files['Engineering-WWAN/a3-mechanical-assembly.json'])
+        fitted_bom = parse_csv(assembly.read('Assembly/A3-60R-BOM.csv'), 'Reference')
+        assert dimensioned_assembly['model_count'] == components
+        assert dimensioned_assembly['unchanged_model_bounds'] == components - 7
+        assert dimensioned_assembly['laminate_bounds_mm'] == fit_stations['datum_STEP_laminate_mm']
+        for ref, model in dimensioned_assembly['updated_parts'].items():
+            assert model['mpn'] == fitted_bom[ref]['Quote MPN']
+            station, = [row for row in fit_stations['stations'] if row['ref'] == ref]
+            assert model['below_laminate_mm'] == station['projection_from_laminate_mm']
         transfers = {
             BOM: 'Assembly/A3-60R-BOM.csv',
             CPL: 'Assembly/A3-60R-CPL.csv',

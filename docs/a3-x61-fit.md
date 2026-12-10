@@ -20,7 +20,7 @@
 
 ## X61 실물 검사 위치와 판정 기준
 
-[겹쳐 보는 STEP](../review/assets/manufacturing/a3-x61-inspection.step) · [양면 위치 도면](../review/assets/manufacturing/a3-x61-inspection.svg) · [실측 기록 CSV](manufacturing/a3-x61-inspection.csv) · [좌표와 각도 계산](data/a3-x61-inspection.json)
+[부품 공차를 적용한 조립 STEP](../review/assets/manufacturing/a3-60r-mechanical-assembly.step) · [겹쳐 보는 간격 STEP](../review/assets/manufacturing/a3-x61-inspection.step) · [양면 위치 도면](../review/assets/manufacturing/a3-x61-inspection.svg) · [실측 기록 CSV](manufacturing/a3-x61-inspection.csv) · [좌표와 각도 계산](data/a3-x61-inspection.json)
 
 60 Ω 초도 조립 STEP의 273개 부품을 다시 읽었다. 검사 STEP의 274개 직육면체는 부품 위치에서 필요한 빈 공간을 표시한다. J3는 양면에 따로 표시했다. 각 직육면체의 XY는 몸체 또는 단자까지의 외곽이다. 두께는 라미네이트 표면 밖 돌출량에 **초도 검사 여유 0.20 mm**를 더한 값이다. 겹쳐 볼 때 조립 STEP과 검사 STEP을 모두 같은 절대 원점으로 가져온다. 기판 휨, 조립 오차, 납땜, 계측 오차는 완성 보드에서 확인한다. 0.20 mm는 초도 검사 목표이며 실제 기구 공차는 실측으로 결정한다.
 
@@ -33,9 +33,11 @@
 | 하면 U2 아래 | 1.085 mm | ≥1.285 mm |
 | 하면 0805 6개 및 FB3–FB5 아래 | 1.035 mm | ≥1.235 mm |
 
-C94와 C132·C133·C137–C139의 몸체 상한은 길이 2.20, 폭 1.45, 두께 0.95 mm다. 검사 STEP에는 중심·회전을 유지하고 제조사 XY 상한과 두께 상한을 넣었다. 공용 STEP의 몸체 높이는 1.25 mm다. 현행 초도판의 조립 STEP은 부품별 위치·회전을 확인할 때 사용한다. 완성 보드의 표면에서 깊이를 재서 CSV에 기록하고, 실물 부품 돌출량을 얻으면 깊이에서 그 값을 빼 잔여 간격을 갱신한다. 측정 오차가 0.20 mm 여유를 잠식하면 동일 위치를 다시 측정한다. [삼성 CL21A475KOCLRNC 계열](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [삼성 CL21A226MOCLRNC 도면](https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21A226MOCLRNC_Spec.pdf#page=1)
+C94와 C132·C133·C137–C139의 몸체 상한은 길이 2.20, 폭 1.45, 두께 0.95 mm다. 검사 STEP에는 중심·회전을 유지하고 제조사 XY 상한과 두께 상한을 넣었다. 공용 STEP의 몸체 높이는 1.25 mm다. 최대 치수 조립 STEP은 초도판 조립 데이터에서 일곱 개 모델의 형상만 교체한다. 좌표 원점과 착좌면을 유지했고, 나머지 266개 모델과 라미네이트의 외곽을 다시 읽어 대조했다. 주황색 부품이 바뀐 일곱 곳이다. [하면 3D](../review/assets/manufacturing/a3-60r-mechanical-bottom.png) · [부품별 모델 치수](data/a3-mechanical-assembly.json) 완성 보드의 표면에서 깊이를 재서 CSV에 기록하고, 실물 부품 돌출량을 얻으면 깊이에서 그 값을 빼 잔여 간격을 갱신한다. 측정 오차가 0.20 mm 여유를 잠식하면 동일 위치를 다시 측정한다. [삼성 CL21A475KOCLRNC 계열](https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN) · [삼성 CL21A226MOCLRNC 도면](https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21A226MOCLRNC_Spec.pdf#page=1)
 
 U22의 KiCad 공용 모델 몸체는 1.00 mm다. 발주 품번의 TI 도면은 1.20 mm 최대 높이를 지정한다. 검사 모델에서 1.285 mm가 라미네이트 밖으로 나오므로 **U22 주변 하면을 우선 측정**한다. 기판의 실제 J1 도금면, U22 단자와 납땜 높이를 함께 재고, 그 실측값으로 Mini Card 하면 1.35 mm 한도와 비교한다. U1은 Lattice 도면의 실장면 기준 1.76 mm 최대 높이를 적용했다. [TI SN74HCS08PWR 도면](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=30) · [Lattice 381볼 caBGA 도면](https://www.latticesemi.com/api/document/download?id=213#page=121)
+
+**U22 저상형 배치 검토.** 같은 SN74HCS08의 WQFN(BQA, 최대 0.80 mm)은 높이를 0.40 mm 줄일 수 있다. BQA의 14개 기능 핀 번호는 PW와 같고, 노출 패드는 GND에 연결할 수 있다. 기존 구역에 TI의 BQA0014A 랜드를 배치해 확인한 결과, X=118.35 mm 부근에서는 기존 GND·ALL_RAILS_OK·USB_AUX3V3 관통 비아와 패드 간격이 부족했다. X=115.16 mm 부근에서는 0.25 mm 패드-드릴 간격을 확보할 수 있었지만, 새 전원·상태 신호 관통 경로가 기존 SPI·리셋·PCIe 수신 배선과 충돌했다. DYY(최대 1.10 mm)도 같은 위치 범위에서 비아 간섭을 확인했다. 초도판은 PW를 사용한다. 실측에서 U22 아래 여유가 부족하면 U22와 C150 주변의 전원·상태 신호 인출을 함께 재배치할 필요가 있다. [TI 핀 표](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=3) · [BQA0014A 랜드](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=28) · [DYY0014A 도면](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=20)
 
 **삽입 중 접촉.** 접점 끝에서 카드 안쪽으로 향하는 좌표를 s, 라미네이트 아랫면을 z=0으로 잡았다. 카드가 접점 끝의 중앙선을 중심으로 들린다고 가정했다. 각도별로 회전된 몸체 단면을 z=0에서 잘라, 아래에 남은 단면이 시작되는 s를 구했다. 아래 수치는 카드 폭 방향에서 소켓이 해당 부품과 겹치고, 소켓 하단 립의 윗면이 z=0인 경우다. 각 부품의 최대 치수를 적용했다. [Yageo R120 도면](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL) · [Yageo R22 도면](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-074K7L)
 
