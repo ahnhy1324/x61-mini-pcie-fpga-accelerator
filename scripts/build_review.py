@@ -94,6 +94,9 @@ def write_index(data):
                                      'label': '보정 드릴 간격 전후 비교',
                                      'path': 'assets/manufacturing/a3-tps3898-hole-spacing.svg',
                                  }, {
+                                     'label': '접지 Type VII 보강과 DONE_BUF 이동',
+                                     'path': 'assets/manufacturing/a3-tps3898-done-via-lands.png',
+                                 }, {
                                      'label': 'Type VII 환형 동박 보강',
                                      'path': 'assets/manufacturing/a3-tps3898-type-vii-rings.svg',
                                  }, {
