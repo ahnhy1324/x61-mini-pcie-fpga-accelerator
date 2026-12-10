@@ -1,0 +1,104 @@
+{
+  "cem_limit_ns": 500,
+  "engineering_allowance_after_sense_ns": 60,
+  "3v3_and_aux": {
+    "cem_invalid_reference_v": 3.0,
+    "step_start_maximum_v": 3.6,
+    "deep_fault_v": 2.5,
+    "falling_threshold_nominal_v": 2.8913,
+    "falling_threshold_range_v": [
+      2.8245,
+      2.959
+    ],
+    "rail_target_for_50mv_overdrive_v": 2.7096,
+    "max_thevenin_ohm": 569.75,
+    "timing_by_input_capacitance_pf": {
+      "10": {
+        "hard_step_worst_ns": 69.4,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 162.5,
+          "2": 210.9,
+          "1": 356.1,
+          "0.5": 646.4,
+          "0.1": 2969.2
+        }
+      },
+      "20": {
+        "hard_step_worst_ns": 78.9,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 168.2,
+          "2": 216.6,
+          "1": 361.7,
+          "0.5": 652.1,
+          "0.1": 2974.9
+        }
+      },
+      "30": {
+        "hard_step_worst_ns": 88.3,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 173.9,
+          "2": 222.3,
+          "1": 367.4,
+          "0.5": 657.8,
+          "0.1": 2980.6
+        }
+      }
+    }
+  },
+  "12v": {
+    "cem_invalid_reference_v": 11.04,
+    "step_start_maximum_v": 12.96,
+    "deep_fault_v": 9.7,
+    "falling_threshold_nominal_v": 10.719,
+    "falling_threshold_range_v": [
+      10.42,
+      11.0231
+    ],
+    "rail_target_for_50mv_overdrive_v": 9.9956,
+    "max_thevenin_ohm": 884.2,
+    "timing_by_input_capacitance_pf": {
+      "10": {
+        "hard_step_worst_ns": 81.2,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 417.0,
+          "2": 591.0,
+          "1": 1113.2,
+          "0.5": 2157.6,
+          "0.1": 10512.6
+        }
+      },
+      "20": {
+        "hard_step_worst_ns": 102.4,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 425.8,
+          "2": 599.9,
+          "1": 1122.1,
+          "0.5": 2166.4,
+          "0.1": 10521.4
+        }
+      },
+      "30": {
+        "hard_step_worst_ns": 123.7,
+        "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+          "3": 434.7,
+          "2": 608.7,
+          "1": 1130.9,
+          "0.5": 2175.3,
+          "0.1": 10530.3
+        }
+      }
+    }
+  },
+  "pi5v_uvlo": {
+    "falling_range_v": [
+      3.9079,
+      4.4894
+    ],
+    "rising_upper_v": 4.6241
+  },
+  "perst": {
+    "high_minimum_v_at_valid_3v3": 2.0872,
+    "driver_overlap_upper_ma": 7.74,
+    "passive_fall_to_0_8_v_ns_after_drivers_high_z_at_30pf": 160.9
+  }
+}

@@ -12,6 +12,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[B1.5 독립 PCIe 인터페이스 벤치](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
+**B1.6**은 일반 PCIe 슬롯의 고속 PERST# 검토판입니다. 회로도와 부분 배선 PCB, 전압 강하별 타이밍 및 실측 조건이 있습니다. [B1.6 설계와 검증](docs/manufacturing/b1-fast-reset.md) · [B1.6 시각 검토](review/index.html#b1-fast-reset)
+
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
 **[일반 PCIe 슬롯 전원 계측 카드 P1](docs/manufacturing/b1-cem-power-probe.md)**은 JC1의 접점에서 12 V, 3.3 V와 AUX를 부하 시험하고 PERST#와 WAKE#를 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#b1-cem-power-p1) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)

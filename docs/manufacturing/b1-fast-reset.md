@@ -1,0 +1,33 @@
+# B1.6 CEM 전원 이상 리셋 검토판
+
+Raspberry Pi 5 기반 시험 벤치의 일반 PCIe 소켓 JC1에 빠른 저전압 리셋을 추가했다. KiCad 9.0.7 기준 회로도는 8장이고 4층 PCB는 **부분 배선 상태**다. **제작 검토 기준판은 B1.5**다. [B1.6 KiCad 프로젝트](../../hardware/b1-fast-reset/pcie_interface_bench.kicad_pro) · [B1.6 상면 3D와 회로도](../../review/index.html#b1-fast-reset) · [B1.5 제조·조립 자료](b1-aux-monitor.md)
+
+## 회로 동작
+
+- U7은 Pi 쪽 5 V가 0 V일 때 벤치 전원 분압망을 비교기 입력과 절연한다. U8/U9는 JC1과 같은 션트 후단의 3.3 V, 12 V, 선택형 3.3 Vaux를 U10의 1.25 V 기준과 비교한다. U7의 네 번째 채널은 SEL4를 GND로 고정하고 양단을 NC 처리했다. Pi FFC에서 비교기 4채널의 데이터시트 상한 28 mA를 포함해 40 mA 미만을 설계 예산으로 잡았다. FFC 전류와 전원 인가 시 돌입은 계측 항목이다. [TMUX1511](https://www.ti.com/lit/ds/symlink/tmux1511.pdf#page=3) · [TLV3602](https://www.ti.com/lit/ds/symlink/tlv3601.pdf#page=7) · [REF3112](https://www.ti.com/lit/ds/symlink/ref31.pdf) · [Raspberry Pi FFC](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=6)
+- 저전압이 감지되면 U11과 U13이 즉시 U15를 고임피던스로 전환하고, 소켓 옆의 U14가 PERST#를 LOW로 구동한다. U14는 **Pi 5 V**에서 동작하므로 슬롯 3.3 V와 독립적으로 LOW를 만들 수 있다. 정상 시 U15는 기존 U4의 Pi RST_B·PWR_EN·느린 전원 감시 조건을 전달하고, 슬롯 3.3 V 기준 HIGH를 내보낸다. R36은 두 드라이버의 전환이 겹칠 때 전류를 7.74 mA 이하로 제한한다. R21 3.3 kΩ은 두 드라이버가 고임피던스일 때 LOW를 유지한다. CEM 입력 및 U14 누설을 포함한 계산상 HIGH 하한은 **2.087 V**로, 규격 하한 2.0 V에 대해 약 87 mV 여유다. 접점에서 노이즈와 GND 전압차를 포함해 확인한다. [U14 오픈드레인](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf#page=6) · [U15 3상태 버퍼](https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf#page=6) · [CEM 입력 레벨](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=35)
+- U12 TPS3808G01DBVR은 호스트 5 V와 U11의 상태가 복구된 뒤 **180–420 ms** 동안 리셋 해제를 보류한다. R51 100 kΩ이 CT 설정을 선택한다. 호스트 저전압의 계산 범위는 하강 3.908–4.489 V, 상승 최악 4.624 V다. 이 지연의 시작점은 회로의 감지 문턱이므로, 천천히 켜지는 전원에서 CEM 유효 범위에 진입한 시점과 REFCLK 안정 시점을 별도로 측정해야 한다. [TPS3808 핀과 CT](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=4) · [TPS3808 타이밍](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7)
+
+| JC1 구성 | 실장 | 미실장 |
+| --- | --- | --- |
+| AUX를 쓰지 않는 카드 | R35, R46 | R33, R47 |
+| AUX 필수 카드 | R33, R47 | R35, R46 |
+
+AUX 구성은 전원을 분리한 뒤 JP2.4 공급과 함께 변경한다. R46·R47을 모두 열면 R48이 빠른 리셋을 유지한다. 한 쌍을 동시에 실장하면 전압 감시가 잘못 동작할 수 있으므로 표에 따라 실장한다.
+
+## 전압과 시간
+
+분압기 공칭값은 3.3 V와 AUX에서 1.30 kΩ/1.00 kΩ, 12 V에서 7.50 kΩ/1.00 kΩ이다. 스위치 ON 저항과 비교기 측 100 kΩ 풀다운을 분압비에 포함했다. 모델은 기준 전압·온도·보드 오차에 ±8 mV, 비교기 오프셋·히스테리시스에 ±10 mV, 입력 바이어스에 ±5 µA, 분압 저항의 초기 오차·25 ppm/K 온도 편차·조립 오차를 적용한다. 4.5 ns는 TI의 ±50 mV 오버드라이브 및 정해진 부하에서의 비교기 수치다. 표는 최악의 감지 문턱을 넘어 입력에 50 mV가 더 확보되는 시간에 후단 지연 예산 60 ns를 더했다. 이 예산은 배선·논리·출력 부하 확인을 위한 설계 가정이다. [비교기 전기 특성](https://www.ti.com/lit/ds/symlink/tlv3601.pdf#page=7) · [CEM Figure 10·11](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=27) · [CEM TFAIL·전원 및 클럭 지연](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+
+| 레일 | 하강 문턱 범위 | 급락 | 3 V/µs | 2 V/µs | 1 V/µs | 0.5 V/µs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3.3 V·AUX | 2.825–2.959 V | 88 ns | 174 ns | 222 ns | 367 ns | 658 ns |
+| 12 V | 10.420–11.023 V | 124 ns | 435 ns | 609 ns | 1,131 ns | 2,175 ns |
+
+표는 입력 부하 **30 pF** 조건이다. 급락은 3.6→2.50 V 및 12.96→9.70 V 스텝, 선형 하강은 접점이 각각 3.00 V 및 11.04 V를 지난 순간부터 계산했다. 12 V에서는 감지 문턱 상단과 11.04 V의 계산 여유도 약 17 mV여서 리플과 접지차를 측정해야 한다. 전압이 문턱에 못 미치는 얕은 하강, 짧은 펄스에서 타이머 재시작 여부, 호스트 5 V 동시 하강, 과전압은 이 표의 범위 밖이다. [10·20·30 pF 결과](../data/b1-fast-reset-timing.json) · [Python 계산](../../scripts/b1_fast_reset_timing.py)
+
+## PCB와 실측
+
+- 최종 소스에서 ERC 0건, DRC 위반 0건, 회로도 대조 0건, **미연결 52개**를 확인했다. 전원 감시·출력 관련 14개 넷의 핀 구성을 대조했다. 새 선분 69개는 0.18 mm 폭, 상·하면, 0°·45°·90°이며 PCIe 차동 및 REFCLK의 기존 선분·비아 178개를 대조했다. U14→JC1.A11의 출력과 R36 접점은 배선했다. U4→U15, U13의 제어선, 분압망과 전원 연결이 남아 있다. [KiCad 및 넷리스트 검증 수치](../data/b1-fast-reset-checks.json)
+- 남은 감지·제어 구간은 레일 분압점에서 GND 귀환을 확보하고, 비교기 입력과 기준 전압선을 빠른 출력선에서 이격한다. 배선 후 고속 페어 아래 GND 연속성, 새 비아와 고속선 간격, H4 체결부, 상면 기준점 및 실크를 다시 대조한다. B1.6 Gerber·Drill·BOM/CPL·STEP은 전체 배선과 연결 검증이 끝나는 시점에 발행한다.
+- 첫 실측은 DUT 없이 전류 제한 전원, [P1 접점 지그](b1-cem-power-probe.md), 저용량 프로브로 진행한다. 전원 접점, 비교기 감지점, U14 입력과 JC1.A11을 같은 시간축에 놓고 3.3 V·12 V·선택 실장 AUX를 각각 내린다. **레일 규격 하한→PERST# ≤0.8 V**와 감지 문턱→PERST#를 따로 기록한다. 접점의 급락·선형 하강·짧은 펄스와 Pi 5 V 동시 상실을 별도 파형으로 저장한다. 복구 시 레일 정상→해제 100 ms 이상, 실제 REFCLK 안정→해제 100 µs 이상, 리셋 펄스 폭 100 µs 이상과 접점 HIGH ≥2.0 V를 확인한다. [CEM Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
