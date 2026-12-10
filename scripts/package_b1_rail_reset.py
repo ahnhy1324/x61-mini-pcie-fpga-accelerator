@@ -1,6 +1,6 @@
 """Check and package the B1.7 and B1.8 CEM reset engineering revisions."""
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import csv
 from io import BytesIO, StringIO
 import json
@@ -10,11 +10,11 @@ from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from audit_card_environment import polyset
-from audit_pcb_track_angles import sharp_track_joins
+from audit_card_environment import copper, polyset
+from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from check_card_core_monitor_connectivity import read_netlist
 from gerbonara import ExcellonFile, GerberFile
-from gerbonara.graphic_objects import Flash
+from gerbonara.graphic_objects import Flash, Line
 import pcbnew
 from shapely import union_all
 from shapely.geometry import LineString, Point
@@ -65,6 +65,7 @@ def check_native(work, archive, changed_parts, added_parts, low_overdrive):
         }
         expected = {name: (old_nets[name] - removed) | added
                     for name, (removed, added) in moves.items()}
+        assert nets['C_PRSNT_N'] == {('JC1', pin) for pin in ('B17', 'B31', 'B48', 'B81')} | {('R6', '2'), ('TP7', '1')}
         assert parts['U8'][2] == 'LT1715IMS#TRPBF'
         assert parts['C14'][2] == 'GRM188C71C475KE21D'
         assert parts['C16'][2] == 'GRM188R71H103KA01D'
@@ -91,20 +92,64 @@ def check_native(work, archive, changed_parts, added_parts, low_overdrive):
             'compared_nets': len(nets), 'changed_nets': sorted(expected)}
 
 
+def kelvin_overlap(board):
+    traces = [track for track in board.GetTracks() if track.Type() == pcbnew.PCB_TRACE_T
+              and track.GetLayer() == pcbnew.F_Cu]
+    overlap = {}
+    for shunt, probes in [('R7', (8, 9)), ('R8', (10, 11)), ('R9', (12, 13)),
+                          ('R10', (14, 15)), ('R11', (16, 17))]:
+        for number, probe in zip(('1', '2'), probes):
+            pad = board.FindFootprintByReference(shunt).FindPadByNumber(number)
+            probe_pad = board.FindFootprintByReference(f'TP{probe}').FindPadByNumber('1')
+            same_net = [track for track in traces if track.GetNetCode() == pad.GetNetCode()]
+            assert pad.GetNetCode() == probe_pad.GetNetCode()
+            graph = defaultdict(list)
+            for position, track in enumerate(same_net):
+                if track.GetWidth() == pcbnew.FromMM(.2):
+                    a, b = xy(track.GetStart()), xy(track.GetEnd())
+                    graph[a].append((b, position))
+                    graph[b].append((a, position))
+            point = xy(probe_pad.GetPosition())
+            land = copper(pad, pcbnew.F_Cu)
+            sense = set()
+            while not land.covers(Point(point)):
+                choices = [(other, index) for other, index in graph[point] if index not in sense]
+                assert len(choices) == 1, (shunt, number, point)
+                point, index = choices[0]
+                sense.add(index)
+            assert sense
+            sense_shape = union_all([copper(same_net[i], pcbnew.F_Cu) for i in sense])
+            load_shape = union_all([copper(track, pcbnew.F_Cu) for i, track in enumerate(same_net)
+                                    if i not in sense])
+            outside_pad = sense_shape.intersection(load_shape).difference(land).area
+            assert outside_pad < 1e-6, (shunt, number, outside_pad)
+            overlap[f'{shunt}.{number}'] = round(outside_pad, 6)
+    return overlap
+
+
 def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
     old, new = (pcbnew.LoadBoard(str(directory / PCB)) for directory in (prior, cad))
     before, after = tracks(old), tracks(new)
     signal_tracks = lambda counter: {key: count for key, count in counter.items() if sensitive(key[0])}
     assert signal_tracks(before) == signal_tracks(after)
+    usb_tracks = {key: count for key, count in after.items()
+                  if key[0].rsplit('/', 1)[-1] in ('M_USB_N', 'M_USB_P')}
+    if rev == 'B1.8':
+        assert usb_tracks == {key: before[key] for key in usb_tracks}
+        assert {key for key in before if key[0].rsplit('/', 1)[-1] in ('M_USB_N', 'M_USB_P')} == usb_tracks.keys()
     assert old.GetCopperLayerCount() == new.GetCopperLayerCount() == 4
     added, removed = after - before, before - after
-    for _, layer, a, b, sizes in added:
+    original_widths = {(net, layer, sizes) for net, layer, _, _, sizes in before}
+    for net, layer, a, b, sizes in added:
         if len(sizes) == 1:
-            dx, dy = (abs(x - y) for x, y in zip(a, b))
-            assert layer in (pcbnew.F_Cu, pcbnew.B_Cu) and min(dx, dy, abs(dx - dy)) < .000002
-            assert sizes == (pcbnew.FromMM(.18),)
+            dx, dy = (abs(pcbnew.FromMM(x) - pcbnew.FromMM(y)) for x, y in zip(a, b))
+            assert layer in (pcbnew.F_Cu, pcbnew.B_Cu) and min(dx, dy, abs(dx - dy)) <= pcbnew.FromMM(.000002)
+            assert (net, layer, sizes) in original_widths or sizes == (pcbnew.FromMM(.18),)
+    reference_tracks = signal_tracks(after)
+    if rev == 'B1.8':
+        reference_tracks.update(usb_tracks)
     corridor = union_all([(Point(*a) if a == b else LineString((a, b))).buffer(.5)
-                          for _, _, a, b, _ in signal_tracks(after)])
+                          for _, _, a, b, _ in reference_tracks])
     planes = {}
     for layer in (pcbnew.In1_Cu, pcbnew.In2_Cu):
         base, final = (union_all([polyset(z.GetFilledPolysList(layer)) for z in card.Zones()
@@ -163,21 +208,50 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
     ipc = (cam / f'{rev}.ipc').read_bytes().splitlines()
     via_count = sum(line[:3] in (b'307', b'317') and line[20:32] == b'VIA        M' for line in ipc)
     assert via_count == sum(n for key, n in after.items() if len(key[-1]) == 2)
-    turn_checks = {}
+    route_checks = {}
     if rev == 'B1.8':
-        def by_point(board):
-            return {(row['layer'], row['net'], *row['point_mm']): row['turn_deg']
-                    for row in sharp_track_joins(board)}
-
-        previous, current = by_point(old), by_point(new)
-        new_or_sharper = [point for point, angle in current.items()
-                          if angle > previous.get(point, 45.1) + 0.000001]
-        assert not new_or_sharper, new_or_sharper
-        turn_checks = {'turns_over_45p1_degrees': len(current),
-                       'turns_over_45p1_degrees_in_B1_7': len(previous),
-                       'new_or_sharper_turns_over_45p1_degrees': len(new_or_sharper)}
+        presence = 'C_PRSNT_N'
+        pads_by_number = {pad.GetNumber(): pad for pad in new.FindFootprintByReference('JC1').Pads()
+                          if pad.GetNetname() == presence}
+        assert pads_by_number.keys() == {'B17', 'B31', 'B48', 'B81'}
+        lead = new.FindFootprintByReference('TP7').FindPadByNumber('1')
+        assert lead.GetNetname() == presence
+        layer_routes = {layer: [t for t in new.GetTracks()
+                               if t.Type() == pcbnew.PCB_TRACE_T and t.GetLayer() == layer
+                               and t.GetNetname() == presence] for layer in (pcbnew.F_Cu, pcbnew.B_Cu)}
+        for board_layer, cam_layer in ((pcbnew.F_Cu, 'F_Cu'), (pcbnew.B_Cu, 'B_Cu')):
+            flashes = {tuple(obj.attrs['.P']): (round(obj.x, 6), round(-obj.y, 6))
+                       for obj in layers[cam_layer].objects if isinstance(obj, Flash)
+                       and obj.attrs.get('.N') == (presence,) and '.P' in obj.attrs}
+            assert all(flashes['JC1', pin] == xy(pad.GetPosition()) for pin, pad in pads_by_number.items())
+            native = Counter(frozenset((xy(t.GetStart()), xy(t.GetEnd()))) for t in layer_routes[board_layer])
+            gerber = Counter(frozenset(((round(o.x1, 6), round(-o.y1, 6)), (round(o.x2, 6), round(-o.y2, 6))))
+                             for o in layers[cam_layer].objects
+                             if isinstance(o, Line) and o.attrs.get('.N') == (presence,))
+            assert native == gerber
+        routed = union_all([copper(t, pcbnew.F_Cu) for t in layer_routes[pcbnew.F_Cu]])
+        assert all(routed.intersection(copper(pad, pcbnew.F_Cu)).area > .01 for pad in pads_by_number.values())
+        foreign = union_all([copper(pad, pcbnew.F_Cu) for pad in new.GetPads()
+                             if pad.IsOnLayer(pcbnew.F_Cu) and pad.GetNetname() != presence])
+        separation = routed.distance(foreign)
+        assert separation >= .2 - .0005
+        previous = list(sharp_track_joins(old))
+        assert not list(sharp_track_joins(new))
+        route_checks = {
+            'turns_over_45p1_degrees': 0,
+            'turns_over_45p1_degrees_in_B1_7': len(previous),
+            'new_or_sharper_turns_over_45p1_degrees': 0,
+            'off_angle_straight_tracks_at_2um': len(list(off_angle_tracks(new, .002))),
+            'unchanged_USB_tracks_and_vias': sum(usb_tracks.values()),
+            'kelvin_copper_overlap_outside_shunt_mm2': kelvin_overlap(new),
+            'presence_contacts': sorted(pads_by_number),
+            'presence_trace_segments_in_B1_7': sum(count for key, count in before.items()
+                                                   if key[0] == presence and len(key[-1]) == 1),
+            'presence_trace_segments': sum(map(len, layer_routes.values())),
+            'presence_top_track_to_foreign_pad_mm': round(separation, 6),
+        }
     return {'gerbers': len(layers), 'drills': drill_hits, 'compared_top_pad_centers': pads,
-            **turn_checks,
+            **route_checks,
             **({'U8_adjacent_land_gaps_mm': fine_pitch_land_gaps} if fine_pitch_land_gaps else {}),
             'unchanged_PCIe_REFCLK_tracks_and_vias': sum(signal_tracks(after).values()),
             'plane_delta_in_PCIe_REFCLK_corridor_mm2': planes, 'ipc_vias': via_count,
