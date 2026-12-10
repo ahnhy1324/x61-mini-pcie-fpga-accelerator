@@ -1,6 +1,6 @@
 # B1.6 CEM 전원 이상 리셋 검토판
 
-Raspberry Pi 5 기반 시험 벤치의 일반 PCIe 소켓 JC1에 빠른 저전압 리셋을 추가했다. KiCad 9.0.7 기준 회로도는 8장이고 4층 PCB는 **부분 배선 상태**다. **제작 검토 기준판은 B1.5**다. [B1.6 KiCad 프로젝트](../../hardware/b1-fast-reset/pcie_interface_bench.kicad_pro) · [B1.6 상면 3D와 회로도](../../review/index.html#b1-fast-reset) · [B1.5 제조·조립 자료](b1-aux-monitor.md)
+Raspberry Pi 5 기반 시험 벤치의 일반 PCIe 소켓 JC1에 빠른 저전압 리셋을 추가했다. KiCad 9.0.7 기준 회로도는 8장이고 4층 PCB 배선과 제조 출력 검증을 마쳤다. **전원 하강 타이밍과 호스트 운용은 초도 실측이 필요하다.** [B1.6 KiCad 프로젝트](../../hardware/b1-fast-reset/pcie_interface_bench.kicad_pro) · [B1.6 통합 검토 화면](../../review/index.html#b1-fast-reset) · [B1.6 제조 검토 ZIP](../../review/b1-fast-reset/B1.6-CEM-ENGINEERING.zip)
 
 ## 회로 동작
 
@@ -28,6 +28,19 @@ AUX 구성은 전원을 분리한 뒤 JP2.4 공급과 함께 변경한다. R46·
 
 ## PCB와 실측
 
-- 최종 소스에서 ERC 0건, DRC 위반 0건, 회로도 대조 0건, **미연결 28개**를 확인했다. 전원 감시·출력 관련 14개 넷의 핀 구성을 대조했다. 새 선분 148개는 상·하면의 0°·45°·90°이며 제어·감지는 0.18 mm, FFC 5 V 주 배선은 0.30 mm를 적용했다. PCIe 차동 및 REFCLK의 기존 선분·비아 178개를 대조했다. U14→JC1.A11, R36 접점, FFC 5 V의 두 분기, AUX 감지 입력, U12 전원 감시와 CT를 배선했다. U4→U15 및 U13→U14/U15 제어선, 비교기 입력과 기준 전압, 로컬 5 V 연결이 남아 있다. [KiCad 및 넷리스트 검증 수치](../data/b1-fast-reset-checks.json)
-- 남은 감지·제어 구간은 레일 분압점에서 GND 귀환을 확보하고, 비교기 입력과 기준 전압선을 빠른 출력선에서 이격한다. 배선 후 고속 페어 아래 GND 연속성, 새 비아와 고속선 간격, H4 체결부, 상면 기준점 및 실크를 다시 대조한다. B1.6 Gerber·Drill·BOM/CPL·STEP은 전체 배선과 연결 검증이 끝나는 시점에 발행한다.
+- 최종 KiCad에서 **ERC·DRC 위반·미연결·회로도 대조 각각 0건**이다. 새 선분은 상·하면의 0°·45°·90°로 작성했다. 전원·감지·리셋 배선에 추가한 선분은 0.18 mm 313개, 기존 3.3 V 경로를 접속점에서 분할·우회한 선분은 0.20 mm 4개, FFC 5 V 주 배선은 0.30 mm 9개다. B1.5의 PCIe 차동·REFCLK 선분 및 비아 178개와 반경 0.5 mm 이내의 양쪽 내층 GND 형상을 대조했다. 두 내부 GND는 각각 하나로 이어져 있다. 새 관통 비아는 105개다. [KiCad·넷리스트·레이어 검증](../data/b1-fast-reset-checks.json)
+- X2 Gerber 11층과 절대 좌표 Excellon을 KiCad와 별개로 다시 읽었다. 외곽과 하면 마스크·페이스트를 B1.5와 대조했고 신규 부품과 DNP의 랜드 좌표 120개를 상면 동박·마스크·페이스트에서 확인했다. 신규 비아는 0.30 mm이며, PTH 460개·NPTH 10개, IPC-D-356 비아 285개다. 드릴 좌표의 비교 허용차는 Excellon 출력의 0.001 mm 자리수에 따른 ±0.00051 mm다. [거버·드릴 확대](../../review/b1-fast-reset/B1.6-registered-cam.png)
+- 기본 BOM 96개와 상면 SMT 좌표 92개·관통홀 좌표 4개를 품번·값·풋프린트로 대조했다. 베어 동박 테스트패드와 체결홀은 구매 BOM에서 제외한다. R32·R33·R47은 기본 페이스트·실장 좌표에서 빠지고 선택 실장표에 포함한다. OpenCascade에서 기본 실장 STEP이 유효하며 B1.5에서 이어진 부품 60개의 모델 외형 위치와 기판 외형이 일치한다. 새 부품 C19와 H4의 Ø6 mm 체결 외형 사이 명목 간격은 **1.272 mm**다. [기구 검증 데이터](../data/b1-fast-reset-mechanical.json)
 - 첫 실측은 DUT 없이 전류 제한 전원, [P1 접점 지그](b1-cem-power-probe.md), 저용량 프로브로 진행한다. 전원 접점, 비교기 감지점, U14 입력과 JC1.A11을 같은 시간축에 놓고 3.3 V·12 V·선택 실장 AUX를 각각 내린다. **레일 규격 하한→PERST# ≤0.8 V**와 감지 문턱→PERST#를 따로 기록한다. 접점의 급락·선형 하강·짧은 펄스와 Pi 5 V 동시 상실을 별도 파형으로 저장한다. 복구 시 레일 정상→해제 100 ms 이상, 실제 REFCLK 안정→해제 100 µs 이상, 리셋 펄스 폭 100 µs 이상과 접점 HIGH ≥2.0 V를 확인한다. [CEM Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+
+## 초도 견적 예산
+
+JLCPCB Standard 단면 조립을 예산 기준으로 잡았다. B1.5 계획액에 새 피더 15종 × $1.53, 신규 SMT 접합 114점 × $0.0016/장, 신규 부품 $21–30/장을 더했다. 비교기 두 개의 공개 소량 단가는 10개 기준 $15.78/장, 한 개 기준 $20.24/장이다. 나머지 부품·소량 수급 여유를 합산해 범위를 잡았다. [JLCPCB 조립 요율](https://jlcpcb.com/help/article/pcb-assembly-price) · [TLV3602DGKR 소량 단가](https://www.digikey.com/en/products/detail/texas-instruments/TLV3602DGKR/17748367) · [REF3112AIDBZR](https://www.digikey.com/en/products/detail/texas-instruments/REF3112AIDBZR/1573922) · [B1.5 기준 예산](b1-aux-monitor.md#제작비-계획)
+
+| 수량 | B1.6 제작·조립 계획액 |
+| ---: | ---: |
+| 5장 | $511–568 |
+| 10장 | $807–921 |
+| 20장 | $1,390–1,618 |
+
+기존 4층 기판 단가와 조립 조건을 적용한 계획액이다. 조립사 실제 견적, 부품 조달·공급 방식, 배송·세금, 호스트와 PSU 및 기구는 별도로 확인한다.

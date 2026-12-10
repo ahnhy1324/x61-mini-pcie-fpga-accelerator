@@ -1,10 +1,10 @@
 {
   "revision": "B1.6",
-  "status": "partial_routing",
+  "status": "routed_engineering_review",
   "kicad_version": "9.0.7",
   "erc_issues": 0,
   "drc_violations": 0,
-  "unconnected_items": 28,
+  "unconnected_items": 0,
   "schematic_parity_issues": 0,
   "checked_reset_and_sense_nets": {
     "C_PERST_N": [
@@ -80,16 +80,45 @@
   },
   "copper_layers": 4,
   "preserved_differential_track_segments_and_vias": 178,
-  "added_track_segments": 148,
-  "added_vias": 46,
-  "removed_track_segments": 1,
+  "added_track_segments": 326,
+  "added_vias": 105,
+  "removed_track_segments": 3,
   "added_track_angles_deviation_deg": [
     0,
     45,
     90
   ],
   "added_track_segment_counts_by_width_mm": {
-    "0.18": 139,
+    "0.18": 313,
+    "0.20": 4,
     "0.30": 9
-  }
+  },
+  "ground_planes": {
+    "In1.Cu": {
+      "connected": true,
+      "changed_mm2": 71.7425019,
+      "changed_within_0p5_mm_of_differential_routes_mm2": 0.0
+    },
+    "In2.Cu": {
+      "connected": true,
+      "changed_mm2": 71.7425019,
+      "changed_within_0p5_mm_of_differential_routes_mm2": 0.0
+    }
+  },
+  "gerber_layer_count": 11,
+  "cam_land_centers_checked": 120,
+  "drill_hits": {
+    "PTH": 460,
+    "NPTH": 10
+  },
+  "ipc_via_records": 285,
+  "default_bom_count": 96,
+  "default_smt_positions": 92,
+  "through_hole_positions": 4,
+  "DNP": [
+    "R32",
+    "R33",
+    "R47"
+  ],
+  "schematic_nets": 170
 }
