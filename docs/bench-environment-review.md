@@ -1,8 +1,8 @@
 # B1.2 벤치 EMI·열·사용 환경 검토
 
-현행 B1.2는 두 소켓에 PERST# 게이트를 추가했다. WAKE# 버퍼와 JC1 직접 접지 세 곳을 포함해 부품 67개, 트랙 2,072개, 비아 135개, 4층이다. KiCad DRC·미연결·회로도 대조는 각각 0건이다. [WAKE# 연결](interface-bench.md#wake-격리와-측정) · [B1 접지 수정 이력](data/b1-launch-review.json)
+B1.2 기준판은 두 소켓에 PERST# 게이트를 추가했다. WAKE# 버퍼와 JC1 직접 접지 세 곳을 포함해 부품 67개, 트랙 2,072개, 비아 135개, 4층이다. KiCad DRC·미연결·회로도 대조는 각각 0건이다. 초도 벤치 B1.9의 PCB에서 고속선과 그 주변 내부 기준면을 대조한 결과는 현행 제조 검증에 있다. [B1.9 환경·CAM 검증](manufacturing/b1-source-power-good.md#제조-검토) · [B1.2 접지 수정 이력](data/b1-launch-review.json)
 
-현행 PCB에서 고속선과 커넥터 접지를 독립적으로 측정했다. 이 환경 보고서의 DC 전압강하는 같은 PCB로 다시 계산한 배선 보고서의 저항과 GND mesh를 사용한다. 실제 열·EMC와 호스트 동작은 조립 후 시험한다. [기하·계산 JSON](bench-environment-review.json) · [DC 모델](../hardware/pcie_interface_bench/routing-report.json) · [재실행 코드](../scripts/audit_bench_environment.py)
+B1.2 PCB에서 고속선과 커넥터 접지를 독립적으로 측정했다. 아래 DC 전압강하는 같은 기준판의 저항과 GND mesh를 사용한다. 실제 열·EMC와 호스트 동작은 조립 후 시험한다. [기하·계산 JSON](bench-environment-review.json) · [DC 모델](../hardware/pcie_interface_bench/routing-report.json) · [재실행 코드](../scripts/audit_bench_environment.py)
 
 ## 고속 채널과 GND 기준면
 

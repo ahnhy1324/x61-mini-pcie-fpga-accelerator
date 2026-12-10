@@ -87,7 +87,7 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 이 브랜치에서 저상형 A3와 현행 B1.2 캐리어를 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 KiCad STEP을 내보냅니다. 전체 MINI/CEM 조립 STEP은 저상형 A3와 B1.2 기준 캐리어의 모델입니다. B1.9 캐리어 실장 STEP은 B1.9 제조 검토 ZIP에 있습니다. [MINI/CEM 기준 조립 STEP](../review/index.html#overview) · [B1.9 캐리어 STEP ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [기구 재현 조건](bench-mechanical-design.md)
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. A3 60 Ω·B1.9 ZIP으로 시트 미리보기를 갱신한 뒤 `build_review.py --refresh-index`를 실행합니다.
 

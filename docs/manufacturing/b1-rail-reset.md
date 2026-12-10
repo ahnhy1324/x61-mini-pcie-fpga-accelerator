@@ -1,6 +1,6 @@
 # B1.7 CEM 전압 감지 개선판
 
-현행 CEM 초도 검토 회로와 제조 파일은 B1.8에서 관리한다. [B1.8 설계와 실측 절차](b1-cem-low-overdrive.md)
+현행 CEM 초도 검토 회로와 제조 파일은 B1.9에서 관리한다. [B1.9 설계와 실측 절차](b1-source-power-good.md)
 
 Raspberry Pi 5 기반 4층 캐리어의 일반 PCIe 슬롯 전원 감지를 수정했다. 실장 상태의 리셋 응답과 Pi 열거를 확인하는 초도 제작판이다. [KiCad 프로젝트](../../hardware/b1-rail-reset/pcie_interface_bench.kicad_pro) · [통합 검토 화면](../../review/index.html#b1-rail-reset) · [제조 검토 ZIP](../../review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip)
 
