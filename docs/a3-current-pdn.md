@@ -145,4 +145,5 @@ OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_options.py --ports docs/data
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_tx_shared_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-tx-shared-load.json --jobs 4
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_pdn_staggered_load.py --meshes docs/data/a3-tx-shared-copper.json --output /tmp/a3-pdn-staggered.json --waveforms /tmp/a3-pdn-waves --jobs 4
 OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_c25_margin.py --output /tmp/a3-c25-load-margins.json --jobs 4
+OPENBLAS_NUM_THREADS=1 python3 scripts/check_a3_tx_recovery.py
 ```

@@ -28,6 +28,7 @@ CPL = 'Assembly/A3-CPL-QUOTATION.csv'
 PAD_COUNT = 168
 SOURCING_DIR = ROOT / 'build/a3-first-article-sourcing'
 SOURCING_NOTE = ROOT / 'docs/manufacturing/a3-small-lot-factory-option.md'
+TX_REWORK_DIR = ROOT / 'build/a3-tx-rework'
 
 
 def parse_csv(blob, field):
@@ -105,12 +106,7 @@ def csv_bytes(rows):
     return target.getvalue().encode('utf-8-sig')
 
 
-def sourcing_files(directory, baseline):
-    evidence = json.loads(SOURCING_RESULT.read_bytes())
-    assert evidence == analyze(), 'Regenerate the small-lot voltage screen'
-    assert evidence['variants']['quote_as_built']['limiting_load_margin']['mV'] > 0
-    assert all(value > 0 for value in evidence['variants']['quote_as_built']['slow_fault_margin_mV'].values())
-
+def verify_variant(directory, baseline, replacements, mpn_source):
     erc, drc = (json.loads((directory / name).read_bytes()) for name in ('erc.json', 'drc.json'))
     assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
     assert all(not drc[name] for name in ('violations', 'unconnected_items', 'schematic_parity'))
@@ -118,7 +114,7 @@ def sourcing_files(directory, baseline):
     prior_xml = BytesIO(baseline['Checks/net.xml'])
     prior_nets, prior_parts = read_netlist(prior_xml)
     assert nets == prior_nets and len(nets) == 425 and parts.keys() == prior_parts.keys()
-    assert {ref for ref in parts if parts[ref] != prior_parts[ref]} == REPLACEMENTS.keys()
+    assert {ref for ref in parts if parts[ref] != prior_parts[ref]} == replacements.keys()
 
     bom = parse_csv(baseline[BOM], 'Reference')
     baseline_places = parse_csv(baseline[CPL], 'Ref')
@@ -128,12 +124,12 @@ def sourcing_files(directory, baseline):
     for ref, point in placements.items():
         assert {key: value for key, value in point.items() if key != 'Val'} == {
             key: value for key, value in baseline_places[ref].items() if key != 'Val'}
-        if ref in REPLACEMENTS:
-            old, mpn, value, manufacturer, _ = REPLACEMENTS[ref]
+        if ref in replacements:
+            old, mpn, value, manufacturer, _ = replacements[ref]
             assert bom[ref]['Quote MPN'] == old == prior_parts[ref][2]
             assert (value, prior_parts[ref][1], mpn) == parts[ref]
             bom[ref].update(Value=value, Manufacturer=manufacturer, MPN=mpn,
-                            **{'Quote MPN': mpn, 'Quote MPN Source': 'KiCad small-lot quote'})
+                            **{'Quote MPN': mpn, 'Quote MPN Source': mpn_source})
         assert bom[ref]['Value'] == point['Val']
 
     cam = {Path(name).name: data for name, data in baseline.items()
@@ -142,12 +138,21 @@ def sourcing_files(directory, baseline):
     assert all(manufacturing_commands(data) == manufacturing_commands((directory / 'cam' / name).read_bytes())
                for name, data in cam.items())
     proof = {
-        'status': 'SEPARATE_PROTOTYPE_QUOTE_PENDING_MEASUREMENT_AND_TIMING_APPROVAL',
         'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0, 'schematic_sheets': 17,
         'matching_nets': len(nets), 'matching_placement_positions': len(placements),
         'matching_gerber_plot_commands': 15, 'matching_drill_commands': 2,
-        'changed_references': {ref: data[1] for ref, data in REPLACEMENTS.items()},
+        'changed_references': {ref: data[1] for ref, data in replacements.items()},
     }
+    return bom, placements, proof
+
+
+def sourcing_files(directory, baseline):
+    evidence = json.loads(SOURCING_RESULT.read_bytes())
+    assert evidence == analyze(), 'Regenerate the small-lot voltage screen'
+    assert evidence['variants']['quote_as_built']['limiting_load_margin']['mV'] > 0
+    assert all(value > 0 for value in evidence['variants']['quote_as_built']['slow_fault_margin_mV'].values())
+    bom, placements, proof = verify_variant(directory, baseline, REPLACEMENTS, 'KiCad small-lot quote')
+    proof['status'] = 'SEPARATE_PROTOTYPE_QUOTE_PENDING_MEASUREMENT_AND_TIMING_APPROVAL'
     files = {
         'READ-ME-FIRST.md': SOURCING_NOTE.read_bytes(),
         'A3-small-lot-BOM-QUOTE-ONLY.csv': csv_bytes(bom),
@@ -160,7 +165,26 @@ def sourcing_files(directory, baseline):
     return {'Quote-Option-Small-Lot/' + name: data for name, data in files.items()}
 
 
-def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
+def tx_rework_files(directory, baseline):
+    replacements = {ref: REPLACEMENTS[ref] for ref in ('R110', 'R111')}
+    bom, _, proof = verify_variant(directory, baseline, replacements, 'KiCad TX bench rework')
+    records = Counter(line for line in baseline['CAM/A3-60R.ipc'].splitlines()
+                      if line.startswith((b'317', b'327', b'367')))
+    comparison = Counter(line for line in (directory / 'tx.ipc').read_bytes().splitlines()
+                         if line.startswith((b'317', b'327', b'367')))
+    assert records == comparison
+    proof['status'] = 'ENGINEERING_BENCH_REWORK_ONLY'
+    proof['matching_ipc_d356_records'] = sum(records.values())
+    files = {
+        'A3-TX-rework-BOM-delta.csv': csv_bytes({ref: bom[ref] for ref in replacements}),
+        'verification.json': (json.dumps(proof, indent=2) + '\n').encode('utf-8'),
+    }
+    for name in ('A3-TX-rework-sheet15.pdf', 'net.xml', 'erc.json', 'drc.json'):
+        files[name] = (directory / name).read_bytes()
+    return {'Engineering-TX-Rework/' + name: data for name, data in files.items()}
+
+
+def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX_REWORK_DIR):
     with ZipFile(FAB_SOURCE) as fab, ZipFile(ASSEMBLY_SOURCE) as assembly:
         components = verify_parts(fab, assembly)
         files, proof = fabrication_files(fab, assembly)
@@ -225,12 +249,14 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
             'Checks/A3-rail-spatial.json': ROOT / 'docs/data/a3-voltage-sense-spatial.json',
             'Checks/A3-power-probes.json': ROOT / 'docs/data/a3-low-profile-power-probes.json',
             'Checks/A3-power-thresholds-and-timing.json': ROOT / 'docs/data/a3-low-profile-pcie-startup-audit.json',
+            'Checks/A3-TX-recovery.json': ROOT / 'docs/data/a3-tx-recovery.json',
         }
         files.update({name: path.read_bytes() for name, path in rail_evidence.items()})
         rail_pads = json.loads(files['Checks/A3-rail-spatial.json'])['probe_Gerber_readback']
         assert set(rail_pads) == {'B_Cu', 'B_Mask', 'B_Paste'}
         assert all(len(pads) == 18 for pads in rail_pads.values())
         files.update(sourcing_files(sourcing_directory, files))
+        files.update(tx_rework_files(tx_rework_directory, files))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({
                 'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',

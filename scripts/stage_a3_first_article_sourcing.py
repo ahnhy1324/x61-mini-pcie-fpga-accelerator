@@ -8,6 +8,7 @@ import subprocess
 from zipfile import ZipFile
 
 from check_a3_first_article_sourcing import REPLACEMENTS
+from repair_ipcd356_via_mask import repair
 from stage_card_serdes_compact_filter import ROOT, update_schematic
 from sync_card_metadata import _expression
 
@@ -18,6 +19,7 @@ SCHEMATICS = {
     'power_sense_main': ('R104', 'R105'),
     'power_sense_analog': ('R110', 'R111'),
 }
+TX_REPLACEMENTS = {ref: REPLACEMENTS[ref] for ref in ('R110', 'R111')}
 
 
 def revised_fields(part):
@@ -25,7 +27,8 @@ def revised_fields(part):
     return {'Value': value, 'MPN': mpn, 'Manufacturer': maker, 'Datasheet': datasheet}
 
 
-def stage(output):
+def stage(output, *, tx_only=False):
+    parts = TX_REPLACEMENTS if tx_only else REPLACEMENTS
     with ZipFile(SOURCE) as archive:
         for name in archive.namelist():
             if name.startswith(('Hardware/Card/', 'review/3d/vendor/')) and not name.endswith('/'):
@@ -34,22 +37,30 @@ def stage(output):
                 target.write_bytes(archive.read(name))
     hardware = output / 'Hardware/Card'
     for sheet, refs in SCHEMATICS.items():
+        changed = {ref: revised_fields(parts[ref]) for ref in refs if ref in parts}
+        if not changed:
+            continue
         target = hardware / f'{sheet}.kicad_sch'
-        update_schematic(target, {ref: revised_fields(REPLACEMENTS[ref]) for ref in refs})
+        update_schematic(target, changed)
         if sheet != 'power':
             text = target.read_text(encoding='utf-8')
             assert text.count('1.058 V UV (nom.)') == 1
-            target.write_text(text.replace('1.058 V UV (nom.)', '1.063 V UV (nom.)'),
-                              encoding='utf-8', newline='\n')
+            text = text.replace('1.058 V UV (nom.)', '1.063 V UV (nom.)')
+            if tx_only:
+                title = 'Core group supervisor and input rail dividers'
+                assert text.count(title) == 1
+                text = text.replace(title, 'Core group supervisor and input rail dividers - TX rework trial')
+            target.write_text(text, encoding='utf-8', newline='\n')
     # Retain the shared family pin symbol and replace the fitted device metadata
     # on every unit so the main and split U1 pages agree.
-    old_u1, u1, _, _, _ = REPLACEMENTS['U1']
-    for target in hardware.glob('*.kicad_sch'):
-        text = target.read_text(encoding='utf-8')
-        revised, count = re.subn(rf'(\(property "(?:Value|MPN)" "){old_u1}"',
-                                 rf'\g<1>{u1}"', text)
-        if count:
-            target.write_text(revised, encoding='utf-8', newline='\n')
+    if 'U1' in parts:
+        old_u1, u1, _, _, _ = parts['U1']
+        for target in hardware.glob('*.kicad_sch'):
+            text = target.read_text(encoding='utf-8')
+            revised, count = re.subn(rf'(\(property "(?:Value|MPN)" "){old_u1}"',
+                                     rf'\g<1>{u1}"', text)
+            if count:
+                target.write_text(revised, encoding='utf-8', newline='\n')
 
     target = hardware / 'x61_accel.kicad_pcb'
     board = target.read_text(encoding='utf-8')
@@ -58,32 +69,34 @@ def stage(output):
         start = match.start() + 2
         block = _expression(board, start)
         ref = re.search(r'\(property "Reference" "([^"]+)"', block)[1]
-        if ref not in REPLACEMENTS:
+        if ref not in parts:
             continue
         expected = 'Value' if ref == 'U1' else 'MPN'
-        assert f'(property "{expected}" "{REPLACEMENTS[ref][0]}"' in block
+        assert f'(property "{expected}" "{parts[ref][0]}"' in block
         revised = block
-        for key, value in revised_fields(REPLACEMENTS[ref]).items():
+        for key, value in revised_fields(parts[ref]).items():
             revised, count = re.subn(rf'(\(property "{key}" ")[^"]*"', rf'\g<1>{value}"', revised)
             assert count == 1 or (ref == 'U1' and key in ('Manufacturer', 'MPN')), (ref, key)
         board = board[:start] + revised + board[start+len(block):]
         found.add(ref)
-    assert found == REPLACEMENTS.keys()
+    assert found == parts.keys()
     target.write_text(board, encoding='utf-8', newline='\n')
     return hardware / 'x61_accel'
 
 
-def export_checks(cli, project, output):
+def export_checks(cli, project, output, *, tx_only=False):
     schematic, pcb = (str(project.with_suffix(ext)) for ext in ('.kicad_sch', '.kicad_pcb'))
     layers = ','.join(('F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu',
                        'F.Paste', 'B.Paste', 'F.Mask', 'B.Mask', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts'))
+    pdf = ('--pages', '15', '-o', output / 'A3-TX-rework-sheet15.pdf') if tx_only else (
+        '-o', output / 'A3-small-lot-schematic.pdf')
     commands = (
         ('sch', 'erc', '--format', 'json', '--severity-all', '--exit-code-violations',
          '-o', output / 'erc.json', schematic),
         ('pcb', 'drc', '--format', 'json', '--severity-all', '--schematic-parity', '--exit-code-violations',
          '-o', output / 'drc.json', pcb),
         ('sch', 'export', 'netlist', '--format', 'kicadxml', '-o', output / 'net.xml', schematic),
-        ('sch', 'export', 'pdf', '-o', output / 'A3-small-lot-schematic.pdf', schematic),
+        ('sch', 'export', 'pdf', *pdf, schematic),
         ('pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both', '--exclude-dnp',
          '-o', output / 'pos.csv', pcb),
         ('pcb', 'export', 'gerbers', '--no-protel-ext', '-l', layers, '-o', output / 'cam', pcb),
@@ -92,14 +105,19 @@ def export_checks(cli, project, output):
     )
     for command in commands:
         subprocess.run((str(cli), *map(str, command)), check=True)
+    if tx_only:
+        ipc = output / 'tx.ipc'
+        subprocess.run((str(cli), 'pcb', 'export', 'ipcd356', '-o', str(ipc), pcb), check=True)
+        ipc.write_bytes(repair(Path(pcb), ipc.read_bytes()))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--kicad-cli', type=Path, help='Export KiCad checks and manufacturing plots')
+    parser.add_argument('--tx-only', action='store_true', help='Engineering rework at R110 and R111 only')
     args = parser.parse_args()
     output = args.output.resolve()
-    project = stage(output)
+    project = stage(output, tx_only=args.tx_only)
     if args.kicad_cli:
-        export_checks(args.kicad_cli, project, output)
+        export_checks(args.kicad_cli, project, output, tx_only=args.tx_only)
