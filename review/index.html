@@ -64,7 +64,15 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1.2 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
-<details id="b1-mini-monitor" open><summary>B1.4 최신 벤치 · Mini PCIe 및 CEM 전원 감시</summary>
+<details id="b1-aux-monitor" open><summary>B1.5 최신 벤치 · 일반 PCIe 보조전원 감시</summary>
+<p>일반 PCIe 카드가 3.3 Vaux를 필요로 할 때, 저항 두 곳의 실장을 선택해 AUX 저전압에서 PERST#를 걸 수 있습니다. KiCad ERC·DRC·미연결·회로도 대조는 모두 0건입니다.</p>
+<div class="comparison-grid">
+<figure><img src="b1-aux-monitor/B1.5-top.png" alt="B1.5 캐리어의 두 소켓과 전원 감시 회로" data-zoom="B1.5 · 캐리어 상면"><figcaption>상면 3D와 두 소켓</figcaption></figure>
+<figure><img src="b1-aux-monitor/B1.5-CEM-GERBER.png" alt="U5와 AUX 감시 저항의 동박, 마스크, 페이스트, 실크 및 드릴" data-zoom="B1.5 · CAM 재임포트"><figcaption>AUX 감시 회로 Gerber와 드릴</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-aux-monitor/B1.5-schematic.pdf">전체 7장 회로도</a><a href="b1-aux-monitor/B1.5-schematic.pdf#page=6">AUX 감시 시트</a><a href="b1-aux-monitor/B1.5-bottom.png">하면 3D</a><a href="b1-aux-monitor/B1.5-AUX-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-aux-monitor.md">실장 구성과 초도 시험</a><a href="../docs/data/b1-aux-monitor.json">검증 결과</a><a href="../docs/data/b1-aux-mechanical.json">STEP 간격</a></div>
+</details>
+<details id="b1-mini-monitor"><summary>B1.4 이전 벤치 · Mini PCIe 및 CEM 주전원 감시</summary>
 <p>Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시합니다. A3용 3.3 V 전용 구성과 CEM AUX 시험 조건은 조립 문서에 정리했습니다.</p>
 <div class="comparison-grid">
 <figure><img src="b1-mini-monitor/B1.4-top.png" alt="B1.4 캐리어의 두 소켓과 Mini 및 CEM 전원 감시 회로" data-zoom="B1.4 · 조립 PCB"><figcaption>상면 3D와 두 소켓</figcaption></figure>

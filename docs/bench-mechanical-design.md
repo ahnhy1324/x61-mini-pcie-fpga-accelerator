@@ -8,6 +8,8 @@
 
 B1.4에서는 캐리어의 새 Mini 감시 부품을 장착 A3, 체결 외형 및 FFC 공간과 대조했다. 커넥터 6개의 STEP 형상과 위치는 B1.3과 일치했다. 아래 베이스와 브래킷의 전체 조립 STEP은 B1.2 기준이며 B1.4 캐리어 STEP은 별도 ZIP에 수록했다. [B1.4 명목 간격](data/b1-mini-mechanical.json) · [B1.4 캐리어와 STEP](manufacturing/b1-mini-monitor.md)
 
+B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm 체결 외형의 명목 간격을 확인했다. [B1.5 STEP 검증](data/b1-aux-mechanical.json) · [B1.5 캐리어 및 조립 STEP](manufacturing/b1-aux-monitor.md)
+
 ## 부품과 제조 도면
 
 | 품목 | 설계 | 파일 |

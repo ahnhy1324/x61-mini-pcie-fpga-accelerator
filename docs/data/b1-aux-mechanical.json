@@ -1,0 +1,40 @@
+{
+  "revision": "B1.5",
+  "method": "minimum nominal STEP distance in OpenCascade",
+  "unchanged_existing_model_bounds": 58,
+  "valid_STEP": true,
+  "variants": {
+    "default": {
+      "new_fitted": [
+        "R34",
+        "R35"
+      ],
+      "nearest_existing_component": {
+        "probe": "R35",
+        "obstacle": "R26",
+        "distance_mm": 1.35
+      },
+      "nearest_6mm_carrier_fastener": {
+        "probe": "R34",
+        "obstacle": "H6",
+        "distance_mm": 2.0344
+      }
+    },
+    "AUX required": {
+      "new_fitted": [
+        "R33",
+        "R34"
+      ],
+      "nearest_existing_component": {
+        "probe": "R33",
+        "obstacle": "C9",
+        "distance_mm": 1.75
+      },
+      "nearest_6mm_carrier_fastener": {
+        "probe": "R34",
+        "obstacle": "H6",
+        "distance_mm": 2.0344
+      }
+    }
+  }
+}

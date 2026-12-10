@@ -4,7 +4,7 @@
 
 첫 화면의 [저상형 A3](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A를 적용한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
 
-[B1.4 최신 시제품](../review/index.html#b1-mini-monitor)에서 Mini 3.3 V·1.5 V 감시 회로, 7장 회로도, 4층 Gerber, 조립 STEP 및 [기구 간격](data/b1-mini-mechanical.json)을 확인합니다.
+[B1.5 최신 시제품](../review/index.html#b1-aux-monitor)에서 Mini·CEM 전원 감시 회로, 7장 회로도, 4층 Gerber, 조립 STEP과 [기구 간격](data/b1-aux-mechanical.json)을 확인합니다.
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 

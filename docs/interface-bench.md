@@ -33,9 +33,9 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
-## B1.4 전원 감시 시제품
+## B1.5 전원 감시 시제품
 
-최신 B1.4는 Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시한다. Mini 경로에는 A3용 3.3 V 전용 실장 선택이 있다. CEM WAKE#를 시험할 때는 JP2.4에 AUX를 별도로 공급한다. CEM AUX 상실 리셋과 500 ns TFAIL 적합성은 현재 판의 범위 밖이다. [B1.4 조립·초도 시험·제조 검증](manufacturing/b1-mini-monitor.md) · [B1.4 통합 검토 화면](../review/index.html#b1-mini-monitor)
+B1.5는 Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시한다. A3용 Mini 3.3 V 전용 실장 선택과 CEM 3.3 Vaux 저전압에 따른 리셋 선택을 제공한다. CEM AUX 감시가 필요한 경우 R35 제거 후 R33을 실장하고 JP2.4에 3.3 Vaux를 공급한다. 500 ns TFAIL과 Pi 열거는 실물 검증 항목이다. [B1.5 조립·초도 시험](manufacturing/b1-aux-monitor.md) · [B1.5 통합 검토 화면](../review/index.html#b1-aux-monitor)
 
 ## B1.2 기준 CAD
 

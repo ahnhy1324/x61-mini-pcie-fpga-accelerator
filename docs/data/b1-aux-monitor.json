@@ -1,0 +1,59 @@
+{
+  "revision": "B1.5",
+  "schematic_sheets": 7,
+  "nets": 148,
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "AUX_trip_corner_V": [
+    2.845177,
+    2.905069
+  ],
+  "default_V4_bypass_corner_V": [
+    0.991746,
+    1.008306
+  ],
+  "CEM_reset_release_ms": [
+    160,
+    240
+  ],
+  "supervisor_fall_delay_at_10_percent_us_max": 40,
+  "CEM_TFAIL_compliance": "requires a faster reset assertion path and hardware measurements",
+  "evidence": {
+    "copper_layers": 4,
+    "new_track_segments": 24,
+    "new_track_width_mm": 0.18,
+    "unchanged_high_speed_conductors": 14,
+    "ground_planes": {
+      "In1.Cu": {
+        "changed_mm2": 7.682807,
+        "changed_in_0p5mm_signal_corridors_mm2": 0.0
+      },
+      "In2.Cu": {
+        "changed_mm2": 7.682807,
+        "changed_in_0p5mm_signal_corridors_mm2": 0.0
+      }
+    },
+    "gerber_files_read": 11,
+    "U5_matching_front_copper_pads": 17,
+    "R33_manual_land_without_paste": true,
+    "drill_objects": {
+      "PTH": {
+        "total": 355,
+        "added": 8,
+        "removed": 1
+      },
+      "NPTH": {
+        "total": 10,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "ipc_via_records": 180,
+    "STEP_excluded_DNP": [
+      "R32",
+      "R33"
+    ]
+  }
+}

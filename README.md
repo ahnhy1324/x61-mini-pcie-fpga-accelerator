@@ -14,7 +14,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[일반 PCIe 슬롯 전원 계측 카드 P1](docs/manufacturing/b1-cem-power-probe.md)**은 JC1의 접점에서 12 V, 3.3 V와 AUX를 부하 시험하고 PERST#와 WAKE#를 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#b1-cem-power-p1) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
 
-**[B1.4 독립 PCIe 인터페이스 벤치](docs/manufacturing/b1-mini-monitor.md)**는 Mini 소켓의 3.3 V·1.5 V와 CEM 소켓의 3.3 V·12 V를 감시하는 최신 시제품입니다. A3처럼 3.3 V만 쓰는 Mini 카드에는 수동 실장 선택을 제공합니다. [회로도·3D·Gerber 검토](review/index.html#b1-mini-monitor) · [B1.4 KiCad·제조·조립 ZIP](review/b1-mini-monitor/B1.4-MINI-CEM-ENGINEERING.zip)
+**[B1.5 독립 PCIe 인터페이스 벤치](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
 **[B1.3 CEM 주전원 감시 시제품](docs/manufacturing/b1-cem-monitor.md)**은 3.3 V와 12 V를 감시하고 전원 복귀 시 리셋 지연을 제공합니다. [회로도·3D·Gerber 검토](review/index.html#b1-cem-monitor) · [B1.3 KiCad·제조·조립 ZIP](review/b1-cem-monitor/B1.3-CEM-ENGINEERING.zip)
 
@@ -37,7 +37,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1 프로젝트](hardware/pcie_interface_bench/pcie_interface_bench.kicad_pro)를 엽니다. [저상형 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf)와 [B1.2 회로도 PDF](docs/schematics/pcie-interface-bench-B1.2-review.pdf)를 함께 볼 수 있습니다.
+KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1.5 프로젝트](hardware/b1-aux-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [저상형 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf)와 [B1.5 전체 7장 회로도](review/b1-aux-monitor/B1.5-schematic.pdf)를 함께 볼 수 있습니다.
 
 | 자료 | 내용 |
 |---|---|
