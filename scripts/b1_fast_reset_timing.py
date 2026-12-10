@@ -83,14 +83,21 @@ def rail_result(top, nominal, high_limit, cem_minimum, deep_fault):
     def timings(capacitance_pf):
         tau_ns = max_resistance * capacitance_pf / 1000
         step_ns = tau_ns * log((high_limit - deep_fault) / (last_target - deep_fault))
-        ramps = {}
-        for slew in (3, 2, 1, 0.5, 0.1):
-            threshold_time = ramp_crossing_ns(slew, nominal, deep_fault, last_target, tau_ns)
-            cem_crossing = (nominal - cem_minimum) * 1000 / slew
-            ramps[str(slew)] = round(threshold_time - cem_crossing + ELECTRONICS_ALLOWANCE_NS, 1)
+        def elapsed_from_minimum(slew, target):
+            crossing = ramp_crossing_ns(slew, nominal, deep_fault, target, tau_ns)
+            return crossing - (nominal - cem_minimum) * 1000 / slew
+
+        slews = (3, 2, 1, 0.5, 0.1)
+        min_trip = min(falling_thresholds)
         return {
             "hard_step_worst_ns": round(step_ns + ELECTRONICS_ALLOWANCE_NS, 1),
-            "ramp_ns_from_cem_minimum_by_slew_v_per_us": ramps,
+            "ramp_ns_from_cem_minimum_by_slew_v_per_us": {
+                str(slew): round(elapsed_from_minimum(slew, last_target) + ELECTRONICS_ALLOWANCE_NS, 1)
+                for slew in slews
+            },
+            "worst_corner_time_to_0mv_without_electronics_ns_by_slew_v_per_us": {
+                str(slew): round(elapsed_from_minimum(slew, min_trip), 1) for slew in slews
+            },
         }
 
     ratio_nominal, _ = divider(top, 1000, 100_000, 2)
