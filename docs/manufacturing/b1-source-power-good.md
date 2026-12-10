@@ -32,8 +32,28 @@ B1.9는 Raspberry Pi 5 기반 4층 시험 벤치에 외부 전원 정상 신호 
 부품 공차와 모델 여유는 저항 ±2.5%, Pi 5 V 4.75–5.25 V, U16 입력 ±15 mV를 적용했다. 선택한 공차에 외부 PWR_OK의 유효 범위가 들어온다. 시간 계산은 100 mV 오버드라이브까지의 RC와 U16→소켓에 배정한 250 ns를 더했다. 비교기 데이터시트의 100 ns는 정해진 입력과 부하의 전형값이며, 계산에 사용한 250 ns는 시험 예산이다. 초기 권장 확인 조건은 실제 소켓이 정상 범위를 벗어나기 적어도 **50 µs 전에** JG1이 LOW가 되는 운용이다. [계산 원본](../data/b1-source-power-good-timing.json) · [U16 동특성](https://www.ti.com/lit/ds/symlink/tlv9031.pdf#page=10) · [U12 MR#·복귀 시간](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7)
 
 1. DUT 없이 [P1 접점 지그](b1-cem-power-probe.md)를 장착한다. 모든 전원을 끈 상태에서 전원·귀환·JG1 핀을 확인한다. 각 공급 정상에서 JG1을 LOW, HIGH, 개방으로 바꾸며 JG1.1, U16.1, U12.3과 P1 하면 TP7을 같은 트리거로 기록한다.
-2. 실제 공급원을 차단하고 JG1.1과 P1의 12 V·3.3 V·사용 중인 AUX를 동시에 본다. P1 TP7이 먼저 0.8 V 이하인지, 리셋이 100 µs 이상 이어지는지 확인한다. Pi 5 V 동시 상실, 공급원만 재인가, 접점 감지와 공급원 신호가 서로 다른 순서로 복구되는 경우도 캡처한다. 정상 레일에서 해제 100 ms 이상, REFCLK 안정부터 해제 100 µs 이상을 확인한다.
-3. JG1이 HIGH인 상태에서 소켓 쪽의 전선·접점 저항·국부 저전압을 따로 시험한다. 기존 U8/U9의 빠른 감지는 계속 동작하며, 접점 하한→PERST#의 CEM 500 ns 판정은 [기존 CSV 분석 절차](b1-cem-low-overdrive.md#전원-차단-파형과-판정)를 적용한다. 12 V 0.5 V/µs에서 로컬 감지만으로는 889.7 ns가 계산된다. 이 회로는 공급원이 예고하지 못하는 소켓 측의 느린 저전압과 접점 고장의 500 ns를 입증하지 못했다. [CEM 전원·리셋 조건](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+2. 실제 공급원을 차단하고 JG1.1과 P1의 12 V·3.3 V·사용 중인 AUX를 TP7과 같은 시간축에 기록한다. 가장 먼저 하한을 벗어난 레일을 기준으로 TP7이 미리 0.8 V 이하에 도달하고 100 µs 이상 LOW를 유지하는지 확인한다. Pi 5 V 동시 상실은 별도 채널에 캡처한다. 파형의 측정점은 [P1 계측 지그](b1-cem-power-probe.md)에 있다.
+3. JG1이 HIGH인 상태에서 소켓 쪽의 전선·접점 저항·국부 저전압을 따로 시험한다. U8/U9의 출력은 U11과 U17을 거쳐 U13, U14 및 U15 경로로 전달된다. B1.8의 비교기→접점 65 ns 예산에 U17 10 ns를 더했다. U17의 데이터시트 최대 5.5 ns는 공급 4.5–5.5 V, 출력 50 pF, 입력 에지 2.5 ns 이하 조건이다. 75 ns는 Pi 전원이 유지되는 상태의 시험 예산으로 U15의 비활성 전환, U14의 싱크 전환과 실제 소켓 부하를 포함해 검증한다. [U17 동특성 Table 8·10](https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=6) · [CEM TFAIL Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+4. 전원 복귀는 별도의 장시간 동기 파형으로 수집한다. 12 V·3.3 V·사용 중인 AUX가 모두 유효 범위에 들어온 시점부터 해제까지 100 ms 이상, REFCLK가 안정된 시점부터 해제까지 100 µs 이상인지 확인한다. 공급원만 재인가하는 경우와 소켓 감지·JG1이 서로 다른 순서로 복구되는 경우를 기록한다. [CEM Figure 8과 Table 2](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+
+| 12 V 접점 하강 | B1.9 모델, 입력 30 pF·5 mV 오버드라이브 |
+| --- | ---: |
+| 급락 | 88.5 ns |
+| 2 V/µs | 289.3 ns |
+| 1 V/µs | 492.8 ns |
+| 0.5 V/µs | 899.7 ns |
+
+0.5 V/µs에서 500 ns를 넘기는 주원인은 11.04 V 하한과 최악 하강 문턱 10.655 V 사이의 전압 차이다. 이 구간을 내려가는 데만 771 ns가 걸린다. 1 V/µs에서도 모델 여유는 7.2 ns이고, 필요한 오버드라이브가 10 mV일 때는 514.3 ns가 된다. 11.03 V에 머무는 얕은 저전압도 현재 문턱 범위에서 검출을 보장할 수 없다. 공급원 선행 경보로 동작하는 경우와 경보가 없는 느린 국부 고장은 각각 확인해야 한다. [공차와 하강률 계산](../data/b1-source-power-good-timing.json)
+
+### 동기 파형 CSV 판정
+
+오실로스코프 원본과 함께 `time_ns,perst_V,jg1_V,v12_V,v33_V` 형식의 CSV를 보존한다. AUX를 공급했다면 `aux_V` 열과 `--aux-error-v` 인자를 함께 사용한다. 한 번에 한 차단을 기록하고, 채널 간 지연을 보정한 같은 시간축에서 샘플 간격은 최대 20 ns로 둔다. 분석기는 측정 오차를 적용한 교차 구간 전체로 판정한다. 아래 수치는 명령 형식의 예이며 실제 채널·프로브·감쇠·스큐 오차를 입력한다.
+
+```sh
+python3 scripts/check_b19_power_loss.py capture.csv --mode source --rail-12v-error-v 0.005 --rail-33v-error-v 0.005 --perst-error-v 0.020 --jg1-error-v 0.050 --deskew-ns 2 --output result.json
+```
+
+공급원 차단에는 `--mode source`를 사용한다. JG1의 LOW가 첫 레일 하한 이탈보다 50 µs 이상 빠르고, PERST#도 하한 이탈 전에 LOW에 도달해야 한다. 접점 자체의 지속 저전압에는 `--mode local`을 사용하며 JG1이 HIGH인 상태의 첫 레일 하한 이탈부터 500 ns를 적용한다. 두 경우 모두 PERST# LOW가 100 µs 이상 유지되어야 한다. 종료 코드는 통과 0, 확인된 기준 위반 1, 불확도·레일 복귀·파형 부족 등으로 판정할 수 없으면 2다. 전원 상승, 과전압 및 반복 펄스는 원본 파형에서 검토한다. [B1.9 분석기](../../scripts/check_b19_power_loss.py)
 
 ## Pi 5 V 상실 시 PERST# 방전
 
@@ -48,7 +68,7 @@ B1.9의 현행 BOM은 **R21 1.5 kΩ**과 **R36 200 Ω**을 사용한다. R21은 
 
 HIGH 계산은 U15의 3 V 공급, 16 mA에서 보증된 2.4 V를 사용한다. 접점과 U14의 누설을 합쳐 20 µA로 두며 실제 정상 부하는 16 mA보다 작다. 방전 모델은 3.597 V에서 시작하고, 두 출력과 DUT가 A11로 공급할 수 있는 누설을 합해 30 µA를 적용한다. 표의 용량은 소켓·DUT·프로브를 포함한 시험 조건이다. R36의 겹침 전류는 3.597 V와 온도 포함 저항 −2%로 계산했다. U15의 24 mA 소스 및 정상 5 V에서 U14의 32 mA 싱크 시험 조건 이내다. R36의 겹침 손실 상한은 66.1 mW이고 발주품은 70°C 이하에서 100 mW 정격이다. [CEM 접점 전기 특성](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=35) · [U14 데이터시트 §5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf#page=6) · [U15 데이터시트 §5.5](https://www.ti.com/lit/ds/symlink/sn74lvc1g126.pdf#page=6) · [R21](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L) · [R36](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07200RL)
 
-P1에서 3.3 V·12 V를 유지하고 Pi 전원만 끄며 U15 허가 입력, Pi 5 V, A11을 같은 시간축에 기록한다. 정상 복귀 시 3.003 V 슬롯에서 A11 HIGH ≥2.0 V를 다시 확인한다. 12 V 접점이 0.5 V/µs로 하강하는 국부 고장은 비교기 문턱 도달이 우선 병목이다. 위 방전 시간은 두 드라이버가 해제된 뒤의 시간이며 889.7 ns 국부 감지 결과와 별개다. [B1.9 공차 및 계산](../data/b1-source-power-good-timing.json)
+P1에서 3.3 V·12 V를 유지하고 Pi 전원만 끄며 U15 허가 입력, Pi 5 V, A11을 같은 시간축에 기록한다. 정상 복귀 시 3.003 V 슬롯에서 A11 HIGH ≥2.0 V를 다시 확인한다. 표의 방전 시간은 두 드라이버가 해제된 뒤부터다. Pi 전원이 유지되는 국부 저전압에서는 U14의 싱크 구동을 포함하는 75 ns 경로 예산을 적용한다. [B1.9 공차 및 계산](../data/b1-source-power-good-timing.json)
 
 ## 제조 검토
 

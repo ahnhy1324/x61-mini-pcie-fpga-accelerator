@@ -17,12 +17,14 @@ RESET_HOLD_NS = 100_000
 COLUMNS = ("time_ns", "rail_V", "perst_V")
 
 
-def read_capture(path):
+def read_capture(path, columns=COLUMNS):
     with path.open(newline="", encoding="utf-8-sig") as handle:
         reader = csv.DictReader(handle)
-        if not set(COLUMNS) <= set(reader.fieldnames or ()):
-            raise ValueError("CSV requires time_ns, rail_V and perst_V columns")
-        samples = [tuple(float(row[key]) for key in COLUMNS) for row in reader]
+        if not set(columns) <= set(reader.fieldnames or ()):
+            raise ValueError("CSV requires columns " + ", ".join(columns))
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise ValueError("CSV column names must be unique")
+        samples = [tuple(float(row[key]) for key in columns) for row in reader]
     if len(samples) < 3 or any(not isfinite(value) for row in samples for value in row):
         raise ValueError("Capture requires at least three samples with finite values")
     if any(after[0] <= before[0] for before, after in zip(samples, samples[1:])):

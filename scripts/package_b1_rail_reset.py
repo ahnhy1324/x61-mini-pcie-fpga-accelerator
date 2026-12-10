@@ -398,7 +398,7 @@ def package(work, output, evidence, mechanical, low_overdrive=False, source_pg=F
     if low_overdrive or source_pg:
         timing_scripts.extend(('b1_cem_low_overdrive_timing.py', 'check_b1_cem_tfail.py'))
     if source_pg:
-        timing_scripts.extend(('b1_source_power_good_timing.py', 'b1_perst_output_margin.py'))
+        timing_scripts.extend(('b1_source_power_good_timing.py', 'b1_perst_output_margin.py', 'check_b19_power_loss.py'))
     for script in timing_scripts:
         files['Verification/' + script] = Path('scripts', script).read_bytes()
     output.parent.mkdir(parents=True, exist_ok=True)

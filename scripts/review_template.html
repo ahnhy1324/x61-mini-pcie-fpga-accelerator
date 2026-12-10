@@ -81,7 +81,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1.2 기준판 · PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/history/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
 <details id="b1-source-power-good" open><summary>B1.9 제조 검토 · 공급원 전원 상실 예고</summary>
-<p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. 공급원 경보와 실제 소켓 하강 시점은 P1으로 검증합니다.</p>
+<p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">P1 동기 파형 판정</a></p>
 <div class="gallery">
 <figure><img src="b1-source-power-good/B1.9-top.png" alt="B1.9 캐리어 상면과 JG1" data-zoom="B1.9 · PCB 상면"><figcaption>4층 캐리어 상면</figcaption></figure>
 <figure><img src="b1-source-power-good/B1.9-registered-cam.svg" alt="JG1과 전원 정상 입력의 거버·드릴 중첩" data-zoom="B1.9 · 전원 상실 입력 CAM"><figcaption>JG1과 고속 리셋 경로</figcaption></figure>

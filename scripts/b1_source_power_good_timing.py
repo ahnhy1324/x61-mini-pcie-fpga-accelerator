@@ -8,7 +8,7 @@ from itertools import product
 import json
 from math import log
 
-from b1_cem_low_overdrive_timing import calculate as slot_model
+from b1_cem_low_overdrive_timing import RAIL_OUTPUT_PATH_NS, calculate as slot_model
 from b1_perst_output_margin import calculate as perst_output_margin
 
 
@@ -25,6 +25,7 @@ INPUT_CAP_PF = 200  # Input, TVS, wiring and probe combined; verify on the fixtu
 SOURCE_SINK_OHM = 1000  # Test envelope for the driving cable and output
 RECEIVER_BUDGET_NS = 250  # Large-overdrive U16 + U17/U13/U14 and socket
 MINIMUM_WARNING_LEAD_US = 50  # Bench operating profile, at JG1 relative to P1
+U17_SLOT_PATH_BUDGET_NS = 10
 
 
 def extrema(samples, digits=6):
@@ -80,7 +81,14 @@ def calculate():
         'open_signal_deassertion_us': round(unplug_budget_us, 3),
         'minimum_measured_warning_lead_for_bench_use_us': MINIMUM_WARNING_LEAD_US,
         'PERST_output': perst_output_margin(),
-        'socket_local_fault_without_source_warning': slot_model(),
+        'socket_local_path_U17': {
+            'nets': ['C_SLOT_RAILS_OK', 'C_FAST_RAILS_OK'],
+            'datasheet_max_ns': 5.5, 'datasheet_supply_V': [4.5, 5.5],
+            'datasheet_capacitance_pF': 50, 'datasheet_input_edge_max_ns': 2.5,
+            'engineering_allowance_ns': U17_SLOT_PATH_BUDGET_NS,
+            'source': 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=6',
+        },
+        'socket_local_fault_without_source_warning': slot_model(RAIL_OUTPUT_PATH_NS + U17_SLOT_PATH_BUDGET_NS),
     }
 
 
