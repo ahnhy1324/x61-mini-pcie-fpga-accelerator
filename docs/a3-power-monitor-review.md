@@ -1,6 +1,6 @@
 # 저상형 A3 전원 감시·기동 검토
 
-현행 A3의 Sheet 14–17과 PCB에서 **저전압 감시 8채널**, 넷타이를 거치는 감지선 7개, CORE 직접 분기 1개를 대조했다. 판정에는 전원 감시 회로도, 실제 감지 위치, 시제품 파형을 함께 사용한다. [전원 감시 Sheet 14](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=14) · [CORE/SERDES Sheet 15](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=15) · [시퀀서 Sheet 16](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=16) · [감지점 Sheet 17](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=17) · [실제 프로브 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
+현행 A3의 Sheet 14–17과 PCB에서 **저전압 감시 8채널**, 넷타이를 거치는 감지선 7개, CORE 직접 분기 1개를 대조했다. 판정에는 전원 감시 회로도, 실제 감지 위치, 시제품 파형을 함께 사용한다. [전원 감시 Sheet 14](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=14) · [CORE/SERDES Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15) · [시퀀서 Sheet 16](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=16) · [감지점 Sheet 17](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=17) · [실제 프로브 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
 
 ## 저전압 문턱과 PCB 감지점
 

@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 [저상형 A3](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A를 적용한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
+첫 화면의 [A3 60 Ω 초도판](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A와 FB3–FB5의 60 Ω 비드를 포함한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
 
 [B1.8 초도 벤치](../review/index.html#b1-cem-low-overdrive)에서 Mini·CEM 전원 감시 8장 회로도, 4층 Gerber, 조립 STEP과 U8 주변 CAM 중첩을 확인합니다. [전기·제조 검증](data/b1-cem-low-overdrive-checks.json) · [타이밍과 실측](manufacturing/b1-cem-low-overdrive.md)
 
@@ -14,7 +14,7 @@
 2. A3와 B1의 회로도 시트를 고릅니다. 저상형 A3의 층별 Gerber와 STEP은 A3 검토 ZIP에서 엽니다. 화면에서 B1의 CAM 층과 3D 방향을 바꿀 수 있습니다.
 3. 3D 모델 목록에서 `stock`, `package_match`, `vendor`, 미확보·비대상·DNP 상태를 구분합니다. 미확보 모델을 실제 부품 형상처럼 표시하지 않습니다. 정밀 회전·치수 검토에는 연결된 STEP을 사용합니다.
 4. Gerber와 KiCad CAD 층을 비교합니다. mask는 개구, copper는 도체이며 paste·silk·drill도 각각 의미가 다릅니다.
-5. [저상형 A3 회로도](../docs/schematics/x61-accelerator-A3-U2-low-profile.pdf)에서 카드 17장을 확인하고 [B1.8 벡터 회로도](../review/b1-cem-low-overdrive/B1.8-schematic.pdf)에서 벤치 8장을 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
+5. [A3 60 Ω 초도 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf)에서 카드 17장을 확인하고 [B1.8 벡터 회로도](../review/b1-cem-low-overdrive/B1.8-schematic.pdf)에서 벤치 8장을 확인합니다. PDF와 이미지의 페이지 대응은 [schematics.json](../review/data/schematics.json)에 있습니다.
 6. 기구 자료의 MINI/CEM 두 Pi 고정 위치와 카드 지지·케이블 경로를 확인합니다. 파란 FFC와 반투명 CEM 카드는 명시된 공간 모델이며 실제 선정 케이블·DUT CAD와 구분합니다.
 7. 남은 항목과 검토 파일의 원본 보고서를 읽습니다. 화면은 제조 승인이나 실제 링크 성공 보고서가 아닙니다.
 
@@ -24,9 +24,9 @@
 
 | PDF | 내용 |
 |---|---|
-| [저상형 A3](schematics/x61-accelerator-A3-U2-low-profile.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
+| [A3 60 Ω 초도](../review/a3-direct-monitor/A3-60R-schematic.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
 | [벤치 B1.8](../review/b1-cem-low-overdrive/B1.8-schematic.pdf) | 1–5 호스트·소켓·기구·전원, 6 CEM 저속 감시, 7 Mini 저속 감시, 8 CEM 고속 리셋 |
-| [벤치 B1.2](schematics/pcie-interface-bench-B1.2-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
+| [벤치 B1.2](schematics/history/pcie-interface-bench-B1.2-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
 [회로도·파일 안내](schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 편집 정본을 대응합니다. 과거 A2/B0.1 PDF는 설계 이력이며 현재 22장 구조와 혼동하지 않습니다.
 
@@ -56,10 +56,10 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | `review/data/schematics.json` | PDF·페이지·이미지·KiCad 원본 연결 |
 | `review/data/models.json` | B1·이전 A3 모델 분류·경로·변환·DNP |
 | `review/data/fabrication.json` | B1·이전 A3의 CAD 통계·DRC·CAM 재읽기 |
-| 현행 A3·B1 검토 ZIP | 저상형 A3는 저상형 ZIP의 `Evidence/fabrication.json`, B1.8은 벤치 ZIP의 `Verification/engineering-checks.json` |
+| 현행 A3·B1 검토 ZIP | A3 60 Ω 초도판은 초도 견적 ZIP의 `Checks/A3-60R-assembly-verification.json`, B1.8은 벤치 ZIP의 `Verification/engineering-checks.json` |
 | `review/data/review.json` | B1 비교 화면과 이전 기준판의 데이터 |
 | `review/3d/bench-mechanics/mechanics.json` | 기구 좌표·부품·FFC 계산·입력 모델 |
-| `docs/schematics/` | 현행 A3·B1 PDF. 이전 회로도는 `history/`에 보관 |
+| `docs/schematics/history/` | 이전 회로도 및 120 Ω 비교 기준. 현행 PDF는 A3·B1.8 제조 검토 ZIP과 검토 화면에서 확인 |
 | `review/3d/`, `review/fabrication/` | B1 STEP·CAM과 이전 A3 기준판 자료. 이 경로의 `card-assembly.step`과 `card-review-*`는 기준판의 검증 재현에 사용 |
 | `review/assets/` | PDF 페이지, 실제 3D, CAM 재읽기·CAD 비교 이미지 |
 
@@ -74,6 +74,7 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 ./scripts/validate.ps1
 ./scripts/validate_interface_bench.ps1
 & $ReviewPython scripts/export_review_schematics.py --project card-a3
+& $ReviewPython scripts/export_review_schematics.py --project bench-b18
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts/export_assembly_map.py
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts/audit_3d.py --render
 & $ReviewPython scripts/audit_fabrication.py --kicad-cli 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe' --kicad-python 'C:\Program Files\KiCad\9.0\bin\python.exe'
@@ -88,6 +89,6 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 현재 KiCad STEP을 읽기 전용으로 내보냅니다. [MINI/CEM 조립 STEP](../review/index.html#overview)은 이 브랜치에서 저상형 A3와 현행 B1.2 캐리어를 사용한 모델입니다. [기구 재현 조건](bench-mechanical-design.md).
 
-`audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. 현행 ZIP과 같은 자료로 첫 화면을 재생성할 때는 `build_review.py --refresh-index`를 사용합니다.
+`audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. A3 60 Ω·B1.8 ZIP으로 시트 미리보기를 갱신한 뒤 `build_review.py --refresh-index`를 실행합니다.
 
 CAD 생성·배치·라우팅 스크립트는 편집 정본을 바꾸므로 단순 미리보기 갱신에 실행하지 않습니다.

@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 from pypdf import PdfReader
 from PIL import Image, ImageDraw, ImageFont
@@ -21,6 +22,13 @@ PROJECTS={
     'card':('hardware/x61_accel/x61_accel.kicad_sch','X61 가속카드','x61-accelerator'),
     'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','저상형 X61 가속카드','x61-accelerator-U2-low-profile'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
+    'bench-b18':('hardware/b1-cem-low-overdrive/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
+}
+PACKAGE_PLOTS={
+    'card-a3': ('review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip',
+                'Hardware/Card', 'review/a3-direct-monitor/A3-60R-schematic.pdf', 'A3 60 Ω 초도'),
+    'bench-b18': ('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip',
+                  'Hardware/Bench', 'review/b1-cem-low-overdrive/B1.8-schematic.pdf', 'B1.8 초도'),
 }
 DESCRIPTIONS={
     'x61_accel':('PCIe 인터페이스와 시트 안내','Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내'),
@@ -45,6 +53,9 @@ DESCRIPTIONS={
     'pcie_socket':('일반 PCIe 시험 경로','JH2–JC1 lane 0·clock·WAKE# 버퍼·PERST# 게이트·presence 검출'),
     'unused_connectors':('미사용 커넥터 핀과 기구','미사용 lane의 개별 NC, 나머지 GND 핀 및 장착홀'),
     'bench_power':('DUT 전원과 전류 측정','외부 DC 입력, shunt의 Kelvin 측정점, 전원 bypass와 LED'),
+    'cem_power_monitor':('일반 PCIe 전원 감시','3.3 V·12 V·선택형 AUX 전원 감시와 복귀 타이머'),
+    'mini_power_monitor':('Mini PCIe 전원 감시','3.3 V·1.5 V 전원 감시, 옵션 스트랩과 복귀 타이머'),
+    'cem_fast_reset':('일반 PCIe 고속 리셋','12 V·3.3 V LT1715와 AUX 비교기, 정밀 기준과 PERST# 구동'),
 }
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -74,36 +85,48 @@ def sheet_pages(source):
     return sorted(sheets)
 
 def export(key):
-    file,title,prefix=PROJECTS[key];source=ROOT/file
+    file,title,prefix=PROJECTS[key]
+    if key in PACKAGE_PLOTS:
+        package, directory, plot, title = PACKAGE_PLOTS[key]
+        pdf = ROOT / plot
+        with TemporaryDirectory() as temp, ZipFile(ROOT / package) as archive:
+            for member in archive.namelist():
+                if member.startswith(directory + '/') and member.endswith('.kicad_sch'):
+                    archive.extract(member, temp)
+            source = Path(temp, directory, Path(file).name)
+            if pdf.read_bytes() != archive.read('Review/' + pdf.name):
+                raise ValueError(f'PDF and KiCad package disagree for {key}')
+            return render(key, source, pdf, title, '../' + package, '초도 KiCad ZIP')
+
+    source=ROOT/file
+    rev=re.search(r'\(rev "([^"]+)"',source.read_text(encoding='utf-8'))[1]
+    pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-review.pdf'
+    if key=='card':
+        pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-baseline.pdf'
+    subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)
+    return render(key,source,pdf,f'{title} {rev} 기준판','../'+file,'기준판 KiCad')
+
+
+def render(key, source, pdf, title, source_link, source_label):
     rev=re.search(r'\(rev "([^"]+)"',source.read_text(encoding='utf-8'))[1]
     sheets=sheet_pages(source)
     assert [p for p,_ in sheets]==list(range(1,len(sheets)+1))
     snapshots={f:sha(f) for _,f in sheets}
-    pdf=ROOT/f'docs/schematics/{prefix}-{rev}-review.pdf'
-    if key=='card':
-        pdf=ROOT/f'docs/schematics/history/{prefix}-{rev}-baseline.pdf'
-    if key=='card-a3':
-        pdf=ROOT/f'docs/schematics/x61-accelerator-{rev}-U2-low-profile.pdf'
-        package_path=ROOT/'review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip'
-        with ZipFile(package_path) as package:
-            for _,path in sheets:
-                assert package.read('Hardware/Card/'+path.name).replace(b'\r\n', b'\n') == path.read_bytes().replace(b'\r\n', b'\n'), path
-            pdf.write_bytes(package.read('Evidence/sheets.pdf'))
-    else:
-        pdf.parent.mkdir(parents=True,exist_ok=True)
-        subprocess.run([str(CLI),'sch','export','pdf','--output',str(pdf),str(source)],check=True)
     reader=PdfReader(pdf)
     assert len(reader.pages)==len(sheets),(len(reader.pages),len(sheets))
     out=ROOT/'review/assets/schematic';out.mkdir(parents=True,exist_ok=True)
     pages=[]
+    package_digest=sha(ROOT / PACKAGE_PLOTS[key][0]) if key in PACKAGE_PLOTS else None
     for number,path in sheets:
         imagepath=out/f'{key}-{number:02d}.png'
-        subprocess.run([str(POPPLER),'-f',str(number),'-l',str(number),'-singlefile','-r','110','-png',str(pdf),str(imagepath.with_suffix(''))],check=True,capture_output=True)
+        subprocess.run([str(POPPLER) if POPPLER.is_file() else 'pdftoppm','-f',str(number),'-l',str(number),'-singlefile','-r','110','-png',str(pdf),str(imagepath.with_suffix(''))],check=True,capture_output=True)
         text=reader.pages[number-1].extract_text()
         assert text.strip(),f'Blank PDF page {key}/{number}'
         title_text,role=DESCRIPTIONS[path.stem]
         pages.append({'page':number,'title':title_text,'role':role,'path':imagepath.relative_to(ROOT/'review').as_posix(),
-                      'source':'../'+path.relative_to(ROOT).as_posix(),'source_sha256':snapshots[path],
+                      'source':source_link if key in PACKAGE_PLOTS else '../'+path.relative_to(ROOT).as_posix(),
+                      'sourceLabel':source_label,'sheet':path.name,
+                      'source_sha256':package_digest if package_digest else snapshots[path],
                       'preview_sha256':sha(imagepath),'pdf_text_characters':len(text)})
     for path,value in snapshots.items():assert sha(path)==value,'Schematic changed during export: '+str(path)
     # A contact sheet is only a QA navigation aid; full-size PNGs remain linked.
@@ -114,11 +137,10 @@ def export(key):
         x=(i%2)*cell_w;y=(i//2)*cell_h
         picture=Image.open(ROOT/'review'/page['path']).convert('RGB');picture.thumbnail((cell_w-24,cell_h-52))
         sheet.paste(picture,(x+(cell_w-picture.width)//2,y+45+(cell_h-52-picture.height)//2))
-        draw.text((x+15,y+10),f"{key.upper()} {rev} / {page['page']:02d} / {Path(page['source']).stem}",font=font,fill='#122e40')
+        draw.text((x+15,y+10),f"{key.upper()} {rev} / {page['page']:02d} / {Path(page['sheet']).stem}",font=font,fill='#122e40')
     contact=out/f'{key}-contact-sheet.png';sheet.save(contact)
-    display_title=title+' '+rev+(' 이전 기준판' if key=='card' else '')
-    return {'id':key,'title':display_title,'revision':rev,'pdf':'../'+pdf.relative_to(ROOT).as_posix(),
-            'pdf_sha256':sha(pdf),'schematic':'../'+file,'pages':pages,'contactSheet':contact.relative_to(ROOT/'review').as_posix()}
+    return {'id':key,'title':title,'revision':rev,'pdf':'../'+pdf.relative_to(ROOT).as_posix(),
+            'pdf_sha256':sha(pdf),'schematic':source_link,'pages':pages,'contactSheet':contact.relative_to(ROOT/'review').as_posix()}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',choices=['all',*PROJECTS],default='all');args=parser.parse_args()

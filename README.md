@@ -4,7 +4,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **저상형 8층 A3의 초도 견적은 FB3–FB5에 60 Ω 비드를 실장하는 구성입니다.** [초도 제작·조립 견적 ZIP](review/a3-60r-first-article-rfq.zip) · [초도 조립 KiCad와 증빙](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [초도 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
-TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
+TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 

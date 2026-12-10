@@ -1,6 +1,6 @@
 # 저상형 A3의 1.1 V 전원·노이즈 검토
 
-In5.Cu CORE 인입을 포어로 바꾼 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=2) · [감시 회로 Sheet 15](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=15)
+In5.Cu CORE 인입을 포어로 바꾼 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=2) · [감시 회로 Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15)
 
 ## PCB에서 확인한 전원 경로
 

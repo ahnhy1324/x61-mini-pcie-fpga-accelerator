@@ -39,7 +39,7 @@ TPS62825A의 강제 PWM 무부하 전류 8mA는 typical이다. 효율 곡선에 
 
 외부 USB 시험에서 U32의 출력 운전 할당은 3.3V × 0.70A다. 효율 80%를 가정한 추가 손실은 **0.5775W**다. 높은 출력 3.465V와 효율 75%의 민감도 조건에서는 **0.8085W**다. U32의 권장 Tj 상한은 125°C이며 DSG 패키지의 θJA 61.8K/W도 특정 시험 보드 값이다. [TPS6216x Rev E, §7.3–7.4](https://www.ti.com/lit/gpn/tps62160)
 
-FT232H 표 5.2의 VREGIN 전류는 5V에서 **54mA typical**이고 최대값이 없다. 표 제목이 `except PHY`이며 표 5.4에는 PHY 30mA typical/60mA maximum을 별도로 기재한다. 5V×54mA=0.27W는 그 행의 참고값으로만 보존한다. 전체 bridge/control 100mA는 현재 운전 할당으로, 보증 최대 소비전류가 아니다. 합산 해석에 따른 누락을 피하기 위해 54mA typical+60mA PHY maximum=114mA의 보수적 민감도 조건도 남긴다. 이 역시 정확한 전체 IC 최대값은 아니다. [FT232H v2.2 §5.2 표 5.2·5.4](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf), [검토에 사용한 제조사 PDF 보관본](../build/sources/usb/ft232h.pdf)
+FT232H 표 5.2의 VREGIN 전류는 5V에서 **54mA typical**이고 최대값이 없다. 표 제목이 `except PHY`이며 표 5.4에는 PHY 30mA typical/60mA maximum을 별도로 기재한다. 5V×54mA=0.27W는 그 행의 참고값으로만 보존한다. 전체 bridge/control 100mA는 현재 운전 할당으로, 보증 최대 소비전류가 아니다. 합산 해석에 따른 누락을 피하기 위해 54mA typical+60mA PHY maximum=114mA의 보수적 민감도 조건도 남긴다. 이 역시 정확한 전체 IC 최대값은 아니다. [FT232H v2.2 §5.2 표 5.2·5.4](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf)
 
 USB 전체 입력의 높은 전압 민감도 합계는 main 3.465×0.70/0.75 + bridge 5.5×0.10 = **3.784W**다. 위 114mA 조건은 **3.861W**다. 이 총량에 다시 FPGA와 buck 손실을 더하지 않는다. 이 수치는 USB 허용 전류나 전체 발열의 인증값이 아니며, USB 기본 전류·구성 전후·절전 조건 검사는 별도다. 과열 억제로 FPGA rail이 꺼져도 USB 브리지는 계속 켜질 수 있으므로 브리지 단독 발열도 시험한다.
 
@@ -62,7 +62,7 @@ Lattice의 정확한 LFE5UM-25F/caBGA 17×17mm/381 행에는 θJA 21.5K/W(0lfm),
 
 기존 TMP302A 기준판의 60°C 차단과 10°C 히스테리시스를 TMP303C로 이어받았다. 60°C는 센서가 FPGA 접합보다 늦게 가열될 때의 여유를 둔 초기 설정이다. 50°C는 차단 후 냉각 복귀점이며, 10°C 간격은 경계 부근에서 전원이 짧은 주기로 반복 차단되는 일을 줄인다. U42의 사양 온도 범위는 −40~125°C, U1의 권장 접합 온도는 0~85°C다. 덮개를 닫은 X61에서 정상 부하와 과도 응답을 측정한 뒤 최종 설정을 판정한다. [TI TMP303 §7.5 및 표 1](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
-U42 `TMP303CDRLR`는 U1 바로 반대면의 **(115.00, 100.00) mm**에 있다. U42.1과 .6을 VS에 묶어 히스테리시스 10°C를 선택했다. .4 SOH는 GND다. U42.3이 HIGH가 되면 U44.3에 전달되고, U44.4가 TP35 `INPUT_OK`를 당겨 IO와 후속 CORE·AUX 전원 허가를 끈다. R167이 센서 출력 단선을 HIGH로 당긴다. 슬롯 전원이 유지된 상태에서 냉각 복귀하면 A3의 전원 시퀀스가 다시 시작된다. 호스트에서 PCIe 링크 복구 여부도 확인한다. [현행 회로도 16쪽](schematics/x61-accelerator-A3-U2-low-profile.pdf#page=16) · [현재 PCB의 측정 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [TI TMP303 §7.3·8.1–8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [TI TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6)
+U42 `TMP303CDRLR`는 U1 바로 반대면의 **(115.00, 100.00) mm**에 있다. U42.1과 .6을 VS에 묶어 히스테리시스 10°C를 선택했다. .4 SOH는 GND다. U42.3이 HIGH가 되면 U44.3에 전달되고, U44.4가 TP35 `INPUT_OK`를 당겨 IO와 후속 CORE·AUX 전원 허가를 끈다. R167이 센서 출력 단선을 HIGH로 당긴다. 슬롯 전원이 유지된 상태에서 냉각 복귀하면 A3의 전원 시퀀스가 다시 시작된다. 호스트에서 PCIe 링크 복구 여부도 확인한다. [현행 회로도 16쪽](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=16) · [현재 PCB의 측정 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [TI TMP303 §7.3·8.1–8.3](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8) · [TI TPS3898 §7.5–7.6](https://www.ti.com/lit/ds/symlink/tps3898.pdf#page=6)
 
 | 센서 후보 | 고온 차단 / 냉각 복귀 명목값 | 저온 차단 / 가열 복귀 명목값 | 고온 차단 검토 범위¹ | FPGA 75°C 목표 / 85°C 한계까지 여유² |
 | --- | ---: | ---: | ---: | ---: |

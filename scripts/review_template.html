@@ -19,7 +19,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#overview">B1 벤치</a><a href="#visual">B1 도면</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#b1-cem-low-overdrive">B1.8 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="current-a3" aria-labelledby="current-a3-title">
 <div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
@@ -30,7 +30,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="intro"><div><h3>60 Ω 초도 회로도 17장</h3><label for="currentSchematicView">시트</label> <select id="currentSchematicView"></select></div></div>
 <div class="mini-images">
 <figure><img id="currentSchematicImage" alt=""><figcaption id="currentSchematicCaption"></figcaption></figure>
-<figure><img src="a3-direct-monitor/a3-tmp303c-tps3898-3d.png" alt="저상형 A3의 U42와 U44 주변 하면 3D" data-zoom="저상형 A3 · U42/U44 하면 3D"><figcaption>열 보호 회로 하면 조립 3D</figcaption></figure>
+<figure><img src="a3-direct-monitor/A3-60R-bottom.png" alt="A3 60 Ω 초도 조립의 하면 3D" data-zoom="A3 60 Ω · 하면 3D"><figcaption>A3 60 Ω 초도 조립 하면</figcaption></figure>
 </div>
 <div class="card-note"><a href="a3-direct-monitor/A3-60R-schematic.pdf">초도 전체 벡터 PDF</a><a href="a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip">초도 KiCad 프로젝트 ZIP</a><a href="../hardware/x61_accel_a3/x61_accel.kicad_pro">120 Ω 비교 기준 프로젝트</a><a href="../docs/schematic-review.md#usb전원-감시-시트-읽는-순서">USB·전원 감시 시트 안내</a><a href="../docs/manufacturing/a3-usb-first-article.md">외부 USB 전원·EEPROM 초도 시험</a><a href="../docs/a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유">전원 문턱과 감지 오차</a><a href="assets/manufacturing/a3-rail-sense-probes.svg">하면 전원·GND 계측 위치</a><a href="../docs/manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on">TX 저전압 복귀 시험</a></div>
 </article>
@@ -61,9 +61,60 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </div>
 <div class="card-note"><a href="../docs/manufacturing/x61-cn10-probe.md">실측 지점과 가공 조건</a><a href="x61-cn10-m1/M1-schematic.pdf">벡터 회로도</a><a href="x61-cn10-m1/M1-bottom-gerber.png">하면 거버</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">KiCad·거버·드릴·STEP</a><a href="x61-cn10-m1/validation.json">검증 결과</a></div>
 </details>
+<details id="a3-slot-input" open><summary>A3 60 Ω 초도판 · X61 3.3 V 부하와 복귀</summary>
+<p class="muted small">85°C 동박, 3.003 V 상류 공급, 40 mV 접지·리플 여유를 적용한 계산입니다.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">양전원 접점</th><th scope="col">부하 전류</th><th scope="col">NT8 복귀 여유</th><th scope="col">여유가 0인 상류 전압</th></tr></thead><tbody>
+<tr><th scope="row">X61 3접점 · 50 mΩ/핀</th><td>443.4 mA</td><td>44.4 mV</td><td>2.960 V</td></tr>
+<tr><th scope="row">X61 3접점 · 100 mΩ/핀</th><td>444.6 mA</td><td>36.6 mV</td><td>2.968 V</td></tr>
+<tr><th scope="row">B1 5접점 · 50 mΩ/핀</th><td>442.8 mA</td><td>48.0 mV</td><td>2.956 V</td></tr>
+</tbody></table></div>
+<div class="card-note"><a href="../docs/host-validation.md#60-ω-초도판-33-v-공급-여유">모델과 추가 직렬 저항 기준</a><a href="../docs/a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀">측정 지점과 복귀 절차</a><a href="../docs/data/a3-60r-slot-input.json">KiCad 재검사·계산 데이터</a></div>
+</details>
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
-<section id="overview"><div class="sectionhead"><div><h2>B1.2 PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
+<section id="overview"><div class="sectionhead"><div><h2>B1.2 기준판 · PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/history/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
+<details id="b1-cem-low-overdrive" open><summary>B1.8 제조 검토 · 벤치 CEM 접점 리셋</summary>
+<p>4층 PCB. ERC·DRC·미연결·회로도 대조 각각 0건입니다. 12 V 하강에서 1 V/µs는 482.8 ns, 0.5 V/µs는 889.7 ns로 계산됩니다. 실제 소켓 접점에서 500 ns 조건을 확인합니다.</p>
+<div class="comparison-grid">
+<figure><img src="b1-cem-low-overdrive/B1.8-top.png" alt="B1.8 상면 3D. Mini PCIe, 일반 PCIe 소켓과 감지 회로" data-zoom="B1.8 · PCB 상면"><figcaption>4층 PCB와 두 소켓</figcaption></figure>
+<figure><img src="b1-cem-low-overdrive/B1.8-registered-cam.svg" alt="B1.8 U8의 동박, 마스크, 페이스트, 실크와 드릴" data-zoom="B1.8 · 거버와 드릴 재읽기"><figcaption>U8 주변 4개 CAM 중첩</figcaption></figure>
+</div>
+<div class="viewer-top"><label for="currentBenchSchematicView">B1.8 회로도 시트</label><select id="currentBenchSchematicView"></select></div>
+<figure><img id="currentBenchSchematicImage" alt=""><figcaption id="currentBenchSchematicCaption"></figcaption></figure>
+<div class="card-note"><a href="b1-cem-low-overdrive/B1.8-schematic.pdf">8장 벡터 회로도</a><a href="b1-cem-low-overdrive/B1.8-schematic.pdf#page=8">CEM 고속 감지부</a><a href="b1-cem-low-overdrive/B1.8-bottom.png">하면 3D</a><a href="b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-cem-low-overdrive.md">타이밍·실측·예산</a><a href="../docs/data/b1-cem-low-overdrive-checks.json">검증 데이터</a></div>
+</details>
+<details id="b1-rail-reset"><summary>B1.7 이전 제조 검토 · CEM 전압 감지 개선</summary>
+<p>4층 PCB. ERC·DRC·미연결·회로도 대조 각각 0건입니다. 12 V 2 V/µs에서 모델 355 ns이며 1 V/µs의 500 ns 판정은 실측 대상입니다.</p>
+<div class="comparison-grid">
+<figure><img src="b1-rail-reset/B1.7-top.png" alt="B1.7 상면 3D. 두 소켓과 CEM 감지 부품" data-zoom="B1.7 · PCB 상면"><figcaption>4층 PCB와 두 소켓</figcaption></figure>
+<figure><img src="b1-rail-reset/B1.7-registered-cam.svg" alt="B1.7 기준 전압 영역의 동박, 솔더마스크, 페이스트와 실크" data-zoom="B1.7 · 거버와 드릴 재읽기"><figcaption>감지부 CAM의 공통 좌표 비교</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-rail-reset/B1.7-schematic.pdf">8장 벡터 회로도</a><a href="b1-rail-reset/B1.7-schematic.pdf#page=8">고속 감지 회로</a><a href="b1-rail-reset/B1.7-bottom.png">하면 3D</a><a href="b1-rail-reset/B1.7-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-rail-reset.md">타이밍·실측·예산</a><a href="../docs/data/b1-rail-reset-checks.json">검증 데이터</a></div>
+</details>
+<details id="b1-fast-reset"><summary>B1.6 이전 제조 검토 · 일반 PCIe 고속 리셋</summary>
+<p>4층 PCB 배선을 마쳤습니다. ERC·DRC 위반·미연결·회로도 대조가 각각 0건입니다. 12 V가 1 V/µs로 떨어질 때 최악 코너에서 비교기 문턱에 닿는 데만 647 ns가 걸립니다. 정상 전압에서 오차단 없이 분압만 바꾼 최선의 모델도 632 ns입니다. <a href="../docs/manufacturing/b1-fast-reset.md#12-v-감지-분압의-변경-한계">분압 계산과 접점 시험</a></p>
+<div class="comparison-grid">
+<figure><img src="b1-fast-reset/B1.6-top.png" alt="B1.6 상면 3D. 우상단 전원 감시부와 일반 PCIe 소켓 옆 리셋 구동부." data-zoom="B1.6 · PCB 상면"><figcaption>4층 PCB 상면과 두 소켓</figcaption></figure>
+<figure><img src="b1-fast-reset/B1.6-registered-cam.png" alt="B1.6 감시 및 리셋 구간의 동박·마스크·페이스트·실크 및 드릴." data-zoom="B1.6 · 거버와 드릴 재가져오기"><figcaption>독립 재가져오기에서 본 감시부와 리셋 출력</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-fast-reset/B1.6-schematic.pdf">8장 벡터 회로도</a><a href="b1-fast-reset/B1.6-schematic.pdf#page=8">고속 리셋 시트</a><a href="b1-fast-reset/B1.6-bottom.png">하면 3D</a><a href="b1-fast-reset/B1.6-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-fast-reset.md">타이밍·실측·견적</a><a href="../docs/data/b1-fast-reset-checks.json">ERC·DRC·넷리스트 결과</a><a href="../docs/data/b1-fast-reset-mechanical.json">STEP 간격</a></div>
+</details>
+<details id="b1-aux-monitor"><summary>B1.5 이전 제조 검토판 · 일반 PCIe 보조전원 감시</summary>
+<p>일반 PCIe 카드가 3.3 Vaux를 필요로 할 때, 저항 두 곳의 실장을 선택해 AUX 저전압에서 PERST#를 걸 수 있습니다. KiCad ERC·DRC·미연결·회로도 대조는 모두 0건입니다.</p>
+<div class="comparison-grid">
+<figure><img src="b1-aux-monitor/B1.5-top.png" alt="B1.5 캐리어의 두 소켓과 전원 감시 회로" data-zoom="B1.5 · 캐리어 상면"><figcaption>상면 3D와 두 소켓</figcaption></figure>
+<figure><img src="b1-aux-monitor/B1.5-CEM-GERBER.png" alt="U5와 AUX 감시 저항의 동박, 마스크, 페이스트, 실크 및 드릴" data-zoom="B1.5 · CAM 재임포트"><figcaption>AUX 감시 회로 Gerber와 드릴</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-aux-monitor/B1.5-schematic.pdf">전체 7장 회로도</a><a href="b1-aux-monitor/B1.5-schematic.pdf#page=6">AUX 감시 시트</a><a href="b1-aux-monitor/B1.5-bottom.png">하면 3D</a><a href="b1-aux-monitor/B1.5-AUX-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-aux-monitor.md">실장 구성과 초도 시험</a><a href="../docs/data/b1-aux-monitor.json">검증 결과</a><a href="../docs/data/b1-aux-mechanical.json">STEP 간격</a></div>
+</details>
+<details id="b1-mini-monitor"><summary>B1.4 이전 벤치 · Mini PCIe 및 CEM 주전원 감시</summary>
+<p>Mini 3.3 V·1.5 V와 CEM 3.3 V·12 V를 감시합니다. A3용 3.3 V 전용 구성과 CEM AUX 시험 조건은 조립 문서에 정리했습니다.</p>
+<div class="comparison-grid">
+<figure><img src="b1-mini-monitor/B1.4-top.png" alt="B1.4 캐리어의 두 소켓과 Mini 및 CEM 전원 감시 회로" data-zoom="B1.4 · 조립 PCB"><figcaption>상면 3D와 두 소켓</figcaption></figure>
+<figure><img src="b1-mini-monitor/B1.4-MINI-GERBER.png" alt="Mini 전원 감시 회로의 상하면 동박, 마스크, 페이스트, 실크, 드릴" data-zoom="B1.4 · 독립 재임포트"><figcaption>Mini 감시 회로 Gerber와 드릴</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-mini-monitor/B1.4-schematic.pdf">B1.4 전체 7장 회로도</a><a href="b1-mini-monitor/B1.4-MINI-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-mini-monitor.md">실장 구성과 초도 시험</a><a href="../docs/data/b1-mini-monitor.json">전기·CAM 검증</a><a href="../docs/data/b1-mini-mechanical.json">STEP 간격</a></div>
+</details>
 <details id="b1-cem-monitor" open><summary>B1.3 일반 PCIe 3.3 V·12 V 감시 시제품</summary>
 <p>두 주전원을 감시해 12 V 단독 손실에서도 PERST#를 걸고, 전원 복귀 후 160–240 ms 동안 리셋을 유지합니다. Pi 5와 조립품의 복귀 파형은 실물 시험에서 확인합니다.</p>
 <div class="comparison-grid">
@@ -95,7 +146,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="../docs/outer-pair-impedance.md">설계 검토와 모델 한계</a><a href="../docs/data/a3-b1-outer-pair-impedance.json">실제 배선과 계산 원자료</a><a href="../docs/manufacturing/outer-pair-tdr.md">제조사 제출 자료 및 판정 기준</a></div></div>
 </section>
 <section id="findings"><div class="sectionhead"><div><h2>B1에서 남은 실물 검증</h2><p class="muted small">검사로 확인한 사실과 추가 검증이 필요한 조건을 구분했습니다.</p></div><span id="findingCount" class="small muted"></span></div><div class="issues" id="issues"></div></section>
-<section id="files"><div class="sectionhead"><div><h2>B1 검토 파일</h2><p class="muted small"><a href="#current-a3">저상형 A3 검토 파일</a></p></div><button class="toolbutton" id="printPage">현재 검토 화면 인쇄</button></div><div class="downloads" id="downloadCards"></div><details><summary>개별 출력 파일·검사 보고서</summary><div class="tablewrap filetable"><table><thead><tr><th>보드</th><th>종류</th><th>파일</th></tr></thead><tbody id="fileRows"></tbody></table></div></details></section>
+<section id="files"><div class="sectionhead"><div><h2>B1.2 기준판 검토 파일</h2><p class="muted small"><a href="#current-a3">저상형 A3 검토 파일</a></p></div><button class="toolbutton" id="printPage">현재 검토 화면 인쇄</button></div><div class="downloads" id="downloadCards"></div><details><summary>개별 출력 파일·검사 보고서</summary><div class="tablewrap filetable"><table><thead><tr><th>보드</th><th>종류</th><th>파일</th></tr></thead><tbody id="fileRows"></tbody></table></div></details></section>
 </main>
 <footer><span id="footerStamp"></span> · <a href="../docs/review-guide.md">검토 안내</a> · <a href="../docs/schematic-review.md">회로도 수정 근거</a> · <a href="data/review.json">통합 검사 데이터</a></footer>
 <dialog id="zoomDialog" aria-label="도면 확대"><div class="modalbar"><strong id="zoomTitle"></strong><button id="zoomOut" aria-label="축소">−</button><button id="zoomFit">맞춤</button><button id="zoomIn" aria-label="확대">＋</button><a id="zoomSource" target="_blank" rel="noopener">원본</a><button id="zoomClose">닫기</button></div><div id="zoomViewport"><img id="zoomImage" alt=""></div></dialog>
@@ -121,16 +172,21 @@ function setImage(id,path,title){const el=$(id);el.src=path||'';el.alt=title;el.
 function showModel(){const p=bench,v=p.views[Number($('modelView').value)||0];setImage('modelImage',v?.path,v?.label||'3D 출력');$('modelCaption').innerHTML=escapeHTML(v?.note||'KiCad에서 출력한 현재 PCB의 3D 보기입니다.')+link(v?.step||p.step,v?.step?'선택한 조립 STEP ZIP':'캐리어 PCB STEP')}
 function showArt(){const p=bench,v=p.artwork[Number($('artworkView').value)||0];const mode=artMode==='cad'&&v?.cadPath?'cad':'gerber';const path=mode==='cad'?v.cadPath:v?.path;setImage('artworkImage',path,v?.label||'아트웍');$('artworkImage').style.background=mode==='cad'?'#25333d':'#f9fbfc';$('artworkCaption').innerHTML=escapeHTML(mode==='cad'?'KiCad PCB에서 직접 출력한 층입니다.':(v?.note||'실제 검토용 거버에서 재구성한 아트웍입니다.'))+(v?.file?link(v.file,'해당 제조 출력 파일'):'');$('artworkMode').innerHTML=(v?.cadPath?['gerber','cad']:['gerber']).map(m=>`<button data-artmode="${m}" class="${m===mode?'active':''}" aria-pressed="${m===mode}">${m==='gerber'?'거버 출력':'KiCad 원본'}</button>`).join('');document.querySelectorAll('#stack button').forEach(b=>b.classList.toggle('active',b.dataset.layer===v?.layer))}
 const cardSheets=review.currentA3Schematics;
-function showCardSchematic(){
-  const page=cardSheets.pages[Number($('currentSchematicView').value)||0];
-  setImage('currentSchematicImage',page.path,'저상형 A3 '+page.page+'페이지 '+page.title);
-  $('currentSchematicCaption').innerHTML=link(cardSheets.pdf+'#page='+page.page,'이 페이지 PDF')+link(page.source,page.sourceLabel||'KiCad 원본');
-}
-options($('currentSchematicView'),cardSheets.pages,page=>String(page.page).padStart(2,'0')+' · '+page.title);
-$('currentSchematicView').value='15';
-$('currentSchematicView').addEventListener('change',showCardSchematic);
-showCardSchematic();
 const cardArtwork=review.currentA3Artwork;
+function wireSchematicViewer(prefix, project, defaultPage) {
+  const select=$(prefix+'View');
+  options(select,project.pages,page=>String(page.page).padStart(2,'0')+' · '+page.title);
+  select.value=String(defaultPage-1);
+  function show() {
+    const page=project.pages[Number(select.value)||0];
+    setImage(prefix+'Image',page.path,project.title+' · '+page.page+'페이지 '+page.title);
+    $(prefix+'Caption').innerHTML=escapeHTML(page.role)+' '+link(project.pdf+'#page='+page.page,'이 페이지 PDF')+link(page.source,page.sourceLabel);
+  }
+  select.addEventListener('change',show);
+  show();
+}
+wireSchematicViewer('currentSchematic',cardSheets,1);
+wireSchematicViewer('currentBenchSchematic',review.currentBenchSchematics,1);
 function showCardArtwork(){
   const artwork=cardArtwork[Number($('currentArtworkView').value)];
   setImage('currentArtworkImage',artwork.path,'저상형 A3 · '+artwork.label);

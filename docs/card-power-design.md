@@ -1,6 +1,6 @@
 # 카드 전원·정밀 저전압 감시 설계
 
-현행 저상형 A3의 전원 회로는 [U20·U43 감시와 기동 검토](a3-power-monitor-review.md)에 있다. 현행 CORE 설정은 R9 8.66 kΩ과 R139 64.9 Ω, R10 10 kΩ으로 명목 **1.123494 V**다. 기본 FB3–FB5는 **TDK MPZ1608S121ATDH5**이고, C147은 **2.2 nF**다. [현행 17장 회로도](schematics/x61-accelerator-A3-U2-low-profile.pdf) · [현행 저상형 A3 전원 과도 검토](a3-current-pdn.md)
+현행 저상형 A3의 전원 회로는 [U20·U43 감시와 기동 검토](a3-power-monitor-review.md)에 있다. 현행 CORE 설정은 R9 8.66 kΩ과 R139 64.9 Ω, R10 10 kΩ으로 명목 **1.123494 V**다. 초도 FB3–FB5는 **TDK MPZ1608Y600BTD25**, 120 Ω 비교 원본은 **MPZ1608S121ATDH5**다. C147은 **2.2 nF**다. [초도 17장 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [120 Ω 기준 회로도](schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [현행 저상형 A3 전원 과도 검토](a3-current-pdn.md)
 
 이 문서의 U20/U21 채널 표, 8.87 kΩ U3 설정과 Murata BLM 비드 기록은 이전 TPS2553 기준판의 설계 및 계산 이력이다.
 
@@ -93,7 +93,7 @@ FB1–5는 0603 **BLM18SG121TN1D**를 사용한다. Murata 표의 초기 DCR 최
 
 정밀 DC 문턱은 느린 전압 저하를 FPGA 권장 하한보다 먼저 검출하도록 정했다. 감시기의 유한한 전파 시간과 급격한 단락까지 수학적으로 모두 보장한 것은 아니다. 데이터시트의 일부 빠른 응답 수치는 typical이므로 이를 보증 최대 지연으로 사용하지 않는다. 리플 할당 역시 아직 부품별 유효 용량 곡선·배선 기생 성분을 넣은 시뮬레이션 결과가 아니다. 이 설계는 기존 PG chain의 느슨한 문턱 문제를 해결하지만 이 계산만으로 모든 과도 상태 보호가 검증됐다고 표시하지 않는다.
 
-2026-09-06 채택 5저항과 RAW 보강의 선행 검토는 고정 후보 `062aac4e42ea5153045d8b76e3c881db58509457fd4c252f0e29c4b9c887502f` 기준이다. 실제 RAW h=0.05mm와 GND h=0.2mm 및 보존된 후단 h=0.1mm 모델에서 AUX/SERDES2.5의 기동 잔여는1.954/3.697mV, falling 공간·GND 차감 잔여는5.577/7.400mV였다. 최대전압+리플+GND 상한2.619865V다. 이는 전원 경로 보강 및 제조사 납땜열 오차를 포함한 **부분 배선 snapshot 결과**이며 이후 신호 비아·zone 변화가 있는 최종 PCB에서 재계산한다. 기존 YAGEO R12의 공식 납땜열±(0.5%+0.05Ω)를 새 monitor 조합에 쓰면 기동이 실패하여 Panasonic 변경이 필요했다. [계산 조건·정확한 SHA·전체 코너](../build/card-completion-eight-raw-pi/README.md), [부품별 원본](../build/card-r12-precision-procurement/)
+2026-09-06 채택 5저항과 RAW 보강의 선행 검토는 고정 후보 `062aac4e42ea5153045d8b76e3c881db58509457fd4c252f0e29c4b9c887502f` 기준이다. 실제 RAW h=0.05mm와 GND h=0.2mm 및 보존된 후단 h=0.1mm 모델에서 AUX/SERDES2.5의 기동 잔여는1.954/3.697mV, falling 공간·GND 차감 잔여는5.577/7.400mV였다. 최대전압+리플+GND 상한2.619865V다. 이는 전원 경로 보강 및 제조사 납땜열 오차를 포함한 **부분 배선 snapshot 결과**이며 이후 신호 비아·zone 변화가 있는 최종 PCB에서 재계산한다. 기존 YAGEO R12의 공식 납땜열±(0.5%+0.05Ω)를 새 monitor 조합에 쓰면 기동이 실패하여 Panasonic 변경이 필요했다. [R12 선정과 오차 근거](card-r12-precision-procurement.md) · [현행 AUX 전압 여유](card-aux-voltage-margin.md)
 
 ## 전류와 열의 설계 운전 범위
 

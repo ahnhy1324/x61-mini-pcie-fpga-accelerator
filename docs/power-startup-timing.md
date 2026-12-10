@@ -1,6 +1,6 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. 이 비교로 호스트 타이밍 합격을 판정할 수 없다. [현행 분압 문턱·감지점·계측](a3-power-monitor-review.md) · [현행 A3·B1 넷리스트와 타이머 계산](data/a3-low-profile-pcie-startup-audit.json) · [현행 17장 회로도](schematics/x61-accelerator-A3-U2-low-profile.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
+**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. 이 비교로 호스트 타이밍 합격을 판정할 수 없다. [현행 분압 문턱·감지점·계측](a3-power-monitor-review.md) · [현행 A3·B1 넷리스트와 타이머 계산](data/a3-low-profile-pcie-startup-audit.json) · [현행 17장 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
 
 60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
@@ -92,7 +92,7 @@ FPGA 중심에서 1.41 mm 떨어진 하면에 LM57을 옮기는 8층 시험도 �
 
 ## 기준이 되는 reset 관계
 
-PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림으로 대조했다. 전원 유효 후 CLKREQ# assertion은 최대 100µs, 전원 유효 후 PERST# 입력 해제는 최소 **1ms**, REFCLK 안정 후 PERST# 해제는 최소 100µs다. §3.2.4.3은 PERST#의 추가 기능 요구를 CEM에 참조한다. 이 Mini Card 표와 데스크톱 CEM의 100ms를 한 숫자로 합치거나, 표의 1ms만으로 참조된 모든 기능 요건이 없어졌다고 해석하지 않는다. **이 자료만으로 X61 WWAN 슬롯이 100ms 대기한다고 보장할 수 없다.** [PCI-SIG 원문, TI 보관본 p44·46](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf), [검토한 p44 그림](../build/sources/thermal/mini-startup-p44.png)
+PCI-SIG Mini Card Rev1.2의 p44 표 3-2를 텍스트와 원본 페이지 그림으로 대조했다. 전원 유효 후 CLKREQ# assertion은 최대 100µs, 전원 유효 후 PERST# 입력 해제는 최소 **1ms**, REFCLK 안정 후 PERST# 해제는 최소 100µs다. §3.2.4.3은 PERST#의 추가 기능 요구를 CEM에 참조한다. 이 Mini Card 표와 데스크톱 CEM의 100ms를 한 숫자로 합치거나, 표의 1ms만으로 참조된 모든 기능 요건이 없어졌다고 해석하지 않는다. **이 자료만으로 X61 WWAN 슬롯이 100ms 대기한다고 보장할 수 없다.** [PCI-SIG Mini Card Rev 1.2 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44)
 
 별개로 PCIe Fundamental Reset 종료 후 LTSSM Detect 진입의 기존 요구는 20ms다. PCI-SIG의 2021 Relaxed Detect Timing ECN은 **5GT/s보다 빠른** 장치에만 100ms 완화를 설명하므로 이 Gen1/Gen2 대상에 가져오지 않는다. Altera의 Gen1/Gen2 기동 설명 역시 전원 안정 후 reset 구간, reset 뒤 Detect, link 활성화/구성 접근을 구분한다. [PCI-SIG ECN 설명](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming), [Altera FPGA Configuration via Protocol, p2](https://cdrdv2-public.intel.com/650344/wp-01132-stxv-cvpcie.pdf)
 

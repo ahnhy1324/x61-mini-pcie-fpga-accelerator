@@ -6,7 +6,7 @@
 
 ## 저상형 A3 X61 장착 공간
 
-저상형 시험판의 CPL과 조립 STEP에는 실장 Ref 273개가 일치한다. U2의 명목 모델 높이는 1.00 mm이고, U44의 모델은 0.63 mm, 제조사 패키지 높이 상한은 0.60 mm다. R1·R2·C166은 미실장이다. 아래 TPS2553 판본의 U2 초과 높이는 변경 전 측정값이며, X61 실삽입 및 하부 섀시 여유는 확인이 필요하다. [저상형 STEP와 검증 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [하면 조립 3D](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png)
+저상형 시험판의 CPL과 조립 STEP에는 실장 Ref 273개가 일치한다. U2의 명목 모델 높이는 1.00 mm이고, U44의 모델은 0.63 mm, 제조사 패키지 높이 상한은 0.60 mm다. R1·R2·C166은 미실장이다. 아래 TPS2553 판본의 U2 초과 높이는 변경 전 측정값이며, X61 실삽입 및 하부 섀시 여유는 확인이 필요하다. [A3 60 Ω STEP와 검증 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [하면 조립 3D](../review/a3-direct-monitor/A3-60R-bottom.png)
 
 ## TPS2553 기준판의 기구 측정
 
@@ -18,10 +18,11 @@ B1의 MINI 조립에는 현행 저상형 A3를 장착했다. JM1 인서션 형�
 
 | 보드 | 실제 렌더 | 조립 STEP |
 |---|---|---|
-| 저상형 A3 | [열 보호 회로 하면](../review/a3-direct-monitor/a3-tmp303c-tps3898-3d.png) | [현행 ZIP](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip)의 `Evidence/assembly.step` |
+| A3 60 Ω 초도판 | [하면](../review/a3-direct-monitor/A3-60R-bottom.png) | [초도 KiCad·조립 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)의 `Review/A3-60R-assembly.step` |
 | LP5912 A3 검토본 | [하면 국소 배치](../review/a3-direct-monitor/a3-lp5912-east-3d.png) | [LP5912 검토 ZIP](../review/a3-direct-monitor/A3-LP5912-routed-review.zip)의 `Evidence/A3-LP5912-assembly.step`. 실장 모델 276개. |
 | TPS2553 기준판 A3 | [상면](../review/a3-direct-monitor/a3-routed-assembly-top.png), [하면](../review/a3-direct-monitor/a3-routed-assembly-bottom.png) | [TPS2553 기준판 ZIP](../review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)의 `Evidence/3D/assembly.step` |
-| 인터페이스 벤치 B1 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
+| B1.8 초도 벤치 | [상면](../review/b1-cem-low-overdrive/B1.8-top.png), [하면](../review/b1-cem-low-overdrive/B1.8-bottom.png) | [B1.8 제조 검토 ZIP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)의 `Assembly/B1.8.step` |
+| B1.2 기준판 | [앞면](../review/assets/3d/bench-top.png), [뒷면](../review/assets/3d/bench-bottom.png), [사시도](../review/assets/3d/bench-oblique.png) | [bench-assembly.step](../review/3d/bench-assembly.step) |
 
 이전 A3 CLI 출력에서 상대 모델 경로 해석에 실패해 U1과 J3를 비롯한 여러 패키지가 누락됐다. 내보내기용 사본에서 경로를 원본 PCB 기준 절대 경로로 해석하고, STEP 로그에서 U1·J3·D1–D3·D5·U30이 포함됐음을 확인했다. 새 렌더의 상면과 하면에서 이를 확인했다. DNP는 렌더와 STEP에서 제외했다. A3 R1/R2는 빈 패드로 보인다. PCB 외곽·패드·실크·홀은 KiCad 원본에서 가져온 실제 데이터다. TPS2553 기준판의 실장면·명목 모델 높이·부품 도면 상한은 [A3 STEP 측정 기록](data/a3-x61-fit.json)에 있다. [B1과 이전 A3의 모델 경로·변환·DNP 및 분류](../review/data/models.json)
 

@@ -32,44 +32,36 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def check_package_sheets(sheet_index, key, expected_count, native):
+    sheets = next(project for project in sheet_index['projects'] if project['id'] == key)
+    package = REVIEW / sheets['schematic']
+    pdf = REVIEW / sheets['pdf']
+    if len(sheets['pages']) != expected_count:
+        raise ValueError(f'Regenerate the {key} sheet index')
+    directory = 'Hardware/Card' if key == 'card-a3' else 'Hardware/Bench'
+    with zipfile.ZipFile(package) as archive:
+        if pdf.read_bytes() != archive.read('Review/' + pdf.name):
+            raise ValueError(f'{key}: published PDF differs from the package')
+        for page in sheets['pages']:
+            if not (REVIEW / page['path']).is_file() or page['source'] != sheets['schematic']:
+                raise ValueError(f'{key}: wrong source or missing preview on page {page["page"]}')
+        for original in sorted(native.glob('*.kicad_sch')):
+            if key == 'card-a3' and original.name == 'filters.kicad_sch':
+                continue  # The packaged schematic has the first-article bead values.
+            if (original.read_bytes().replace(b'\r\n', b'\n')
+                    != archive.read(f'{directory}/{original.name}').replace(b'\r\n', b'\n')):
+                raise ValueError(f'{key}: update the KiCad package after editing {original.name}')
+        if key == 'bench-b18':
+            pcb = native / 'pcie_interface_bench.kicad_pcb'
+            if pcb.read_bytes().replace(b'\r\n', b'\n') != archive.read(f'{directory}/{pcb.name}').replace(b'\r\n', b'\n'):
+                raise ValueError('Update the B1.8 CAM and KiCad package after editing the PCB')
+    return sheets
+
+
 def write_index(data):
-    current = REVIEW / 'a3-direct-monitor'
-    project = ROOT / 'hardware/x61_accel_a3'
-    pdf = ROOT / 'docs/schematics/x61-accelerator-A3-U2-low-profile.pdf'
-    first_article = 'a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip'
-    first_pdf = 'a3-direct-monitor/A3-60R-schematic.pdf'
-    first_filters_image = 'a3-direct-monitor/A3-60R-sheet5.png'
-    with zipfile.ZipFile(current / 'A3-TMP303C-TPS3898-ENGINEERING.zip') as archive:
-        for native in sorted(project.glob('*.kicad_sch')) + [project / 'x61_accel.kicad_pcb']:
-            if (native.read_bytes().replace(b'\r\n', b'\n')
-                    != archive.read('Hardware/Card/' + native.name).replace(b'\r\n', b'\n')):
-                raise ValueError(f'Rebuild the low-profile A3 package after editing {native.name}')
-        if pdf.read_bytes() != archive.read('Evidence/sheets.pdf'):
-            raise ValueError('The low-profile PDF differs from the copy in the review package')
     sheet_index = read(REVIEW / 'data/schematics.json')
-    sheets = next(project for project in sheet_index['projects'] if project['id'] == 'card-a3')
-    if (REVIEW / sheets['pdf']).resolve() != pdf or len(sheets['pages']) != 17:
-        raise ValueError('Regenerate the sheet index for the low-profile A3')
-    for page in sheets['pages']:
-        if not (REVIEW / page['source']).is_file() or not (REVIEW / page['path']).is_file():
-            raise FileNotFoundError(f'Low-profile sheet {page["page"]}')
-    with zipfile.ZipFile(REVIEW / first_article) as archive:
-        for path in (first_pdf, first_filters_image):
-            if (REVIEW / path).read_bytes() != archive.read('Review/' + Path(path).name):
-                raise ValueError(f'First-article sheet differs from the packaged output: {path}')
-        changed_sheets = {
-            native.name for native in project.glob('*.kicad_sch')
-            if native.read_bytes().replace(b'\r\n', b'\n')
-            != archive.read('Hardware/Card/' + native.name).replace(b'\r\n', b'\n')
-        }
-        if changed_sheets != {'filters.kicad_sch'}:
-            raise ValueError(f'Render each changed first-article sheet: {changed_sheets}')
-    first_pages = [
-        {**page, 'path': first_filters_image, 'source': first_article,
-         'sourceLabel': '초도 KiCad ZIP'} if page['page'] == 5 else page
-        for page in sheets['pages']
-    ]
-    sheets = {**sheets, 'pdf': first_pdf, 'pages': first_pages}
+    sheets = check_package_sheets(sheet_index, 'card-a3', 17, ROOT / 'hardware/x61_accel_a3')
+    bench_sheets = check_package_sheets(sheet_index, 'bench-b18', 8, ROOT / 'hardware/b1-cem-low-overdrive')
     artwork_dir = 'assets/artwork/card-tps3898'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
@@ -84,6 +76,7 @@ def write_index(data):
             raise FileNotFoundError(f'Low-profile CAM preview {filename}')
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
             'currentA3Schematics': sheets,
+            'currentBenchSchematics': bench_sheets,
             'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}
                                  for label, filename in files] + [{
                                      'label': 'In5.Cu CORE 1.1 V 전원 인입 전후',
@@ -108,9 +101,10 @@ def write_index(data):
                                      'path': 'assets/manufacturing/a3-c2-section-map.png',
                                  }]}
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
-    current_section = template.split('<section id="current-a3"', 1)[1].split('</section>', 1)[0]
-    for link in re.findall(r'(?:href|src)="([^"]+)"', current_section):
-        if link.startswith('https://'):
+    # Validate literal links for the generated page, including all revision cards.
+    static_html = template.split('<script id="reviewData"', 1)[0]
+    for link in re.findall(r'(?:href|src)="([^"]+)"', static_html):
+        if link.startswith(('https://', 'http://', '#')):
             continue
         filename = urlsplit(link).path
         if not (REVIEW / filename).is_file():
