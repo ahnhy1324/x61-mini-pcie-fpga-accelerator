@@ -1,4 +1,4 @@
-"""Package P1 and compare independent CAM imports to the actual saved board."""
+"""Package a CEM probe card and compare independent CAM imports to the saved board."""
 
 import argparse
 from collections import Counter
@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pcbnew as pcb
 
-from build_cem_power_probe import NAME, PINS, RAILS, TERMINALS, net_name
+from build_cem_power_probe import NAME, PINS, P2_RAILS, P2_TERMINALS, RAILS, TERMINALS, net_name
 from package_cn10_probe_card import (
     Arc, ExcellonFile, Flash, GerberFile, LAYERS, LayerStack, Line, MM, Region, ROOT,
     cam_point, ends, flash_shape, pad_shape, svg_to_bytes, xy,
@@ -29,27 +29,33 @@ B1_NETS = {
 }
 
 
-def verify_connections(board, netlist):
+def verify_connections(board, netlist, revision):
+    rails, terminals = (P2_RAILS, P2_TERMINALS) if revision == 'P2' else (RAILS, TERMINALS)
     actual = {net.get('name'): {(pin.get('ref'), pin.get('pin')) for pin in net.findall('node')}
               for net in ElementTree.parse(netlist).findall('./nets/net')}
     expected = {'/'+name: {('J1', finger) for finger in fingers}
-                for name, fingers in RAILS.items()}
-    for ref, name, *_ in TERMINALS:
+                for name, fingers in rails.items()}
+    for ref, name, *_ in terminals:
         expected['/'+name].add((ref, '1'))
-    nc = [pin for pin in PINS if net_name(pin) is None]
+    nc = [pin for pin in PINS if net_name(pin, rails) is None]
     expected.update({f'unconnected-(J1-Pad{pin})': {('J1', pin)} for pin in nc})
     assert actual == expected
     assert {(pad.GetNetname(), pad.GetParentFootprint().GetReference(), pad.GetNumber())
             for pad in board.GetPads()} == {
                 (net, ref, pin) for net, nodes in actual.items() for ref, pin in nodes}
-    carrier = pcb.LoadBoard(str(ROOT/'hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb'))
+    carrier_folder = 'b1-source-power-good' if revision == 'P2' else 'pcie_interface_bench'
+    carrier = pcb.LoadBoard(str(ROOT/'hardware'/carrier_folder/'pcie_interface_bench.kicad_pcb'))
     socket = carrier.FindFootprintByReference('JC1')
     carrier_nets = {pin: socket.FindPadByNumber(pin).GetNetname() for pin in PINS}
-    for name, pins in RAILS.items():
+    names = {**B1_NETS}
+    if revision == 'P2':
+        names.update(PERST_N='C_PERST_N', REFCLK_P='/PCIe lane 0 path - physical x16 socket/C_CLK_P',
+                     REFCLK_N='/PCIe lane 0 path - physical x16 socket/C_CLK_N')
+    for name, pins in rails.items():
         if name == 'PRSNT_LOOP':
             continue
         for pin in pins:
-            assert carrier_nets[pin] == B1_NETS[name], (pin, carrier_nets[pin], name)
+            assert carrier_nets[pin] == names[name], (pin, carrier_nets[pin], name)
     assert carrier_nets['A1'] == 'GND'
     assert carrier_nets['B17'] == socket.FindPadByNumber('B81').GetNetname() == 'C_PRSNT_N'
     return nc, carrier_nets
@@ -156,8 +162,8 @@ def verify_cam(board, plots, drills):
                 track_widths_mm=sorted({round(pcb.ToMM(t.GetWidth()), 6) for t in traces}))
 
 
-def positive_drop_envelopes(board):
-    """Upper bounds with every track and via on a positive net placed in series."""
+def positive_drop_envelopes(board, voltage_sense_segments=()):
+    """Bound load drop by placing every current-carrying track and via in series."""
     rho = 1.724e-8 * (1 + .00393 * 40)  # 60 C copper
     rows = {}
     for name, amps in LOADS.items():
@@ -171,6 +177,10 @@ def positive_drop_envelopes(board):
                 length = 1.535 / 1000
                 area = pi * (radius**2 - (radius-wall)**2)
             else:
+                if name == 'SLOT_12V' and item.GetLayer() == pcb.B_Cu:
+                    endpoints = frozenset((xy(item.GetStart()), xy(item.GetEnd())))
+                    if endpoints in voltage_sense_segments:
+                        continue
                 length = pcb.ToMM(item.GetLength()) / 1000
                 area = (pcb.ToMM(item.GetWidth())*.95/1000) * (.030/1000)
             resistance += rho * length / area
@@ -178,9 +188,51 @@ def positive_drop_envelopes(board):
     return rows
 
 
+def verify_contact_probes(board):
+    finger = board.FindFootprintByReference('J1')
+    tracks = [item for item in board.GetTracks() if not isinstance(item, pcb.PCB_VIA)]
+    lengths = {}
+    for net, pin, ref in (('REFCLK_P','A13','TP10'),('REFCLK_N','A14','TP11')):
+        segments = [item for item in tracks if item.GetNetname() == '/'+net]
+        points = {xy(point): point for item in segments for point in (item.GetStart(), item.GetEnd())}
+        endpoints = Counter(xy(point) for item in segments for point in (item.GetStart(), item.GetEnd()))
+        probe = board.FindFootprintByReference(ref).FindPadByNumber('1')
+        contact = finger.FindPadByNumber(pin)
+        assert len(segments) == 3 and all(item.GetLayer() == pcb.B_Cu for item in segments)
+        assert set(endpoints.values()) == {1,2} and sum(value == 2 for value in endpoints.values()) == 2
+        tip = xy(probe.GetPosition())
+        assert endpoints[tip] == 1
+        entry, = [points[point] for point, value in endpoints.items() if value == 1 and point != tip]
+        assert contact.HitTest(entry)
+        assert not any(isinstance(item,pcb.PCB_VIA) and item.GetNetname() == '/'+net for item in board.GetTracks())
+        lengths[net] = round(sum(pcb.ToMM(item.GetLength()) for item in segments), 6)
+    assert lengths['REFCLK_P'] == lengths['REFCLK_N']
+    sense_paths = {}
+    for ref, pin in (('TP13', 'A2'), ('TP14', 'A4')):
+        pad = board.FindFootprintByReference(ref).FindPadByNumber('1')
+        contact = finger.FindPadByNumber(pin)
+        point = pad.GetPosition()
+        remaining = [item for item in tracks if item.GetNetname() == pad.GetNetname()
+                     and item.GetLayer() == pcb.B_Cu]
+        path = []
+        while not contact.HitTest(point):
+            segment, = [item for item in remaining if point in (item.GetStart(), item.GetEnd())]
+            path.append(frozenset((xy(segment.GetStart()), xy(segment.GetEnd()))))
+            point = segment.GetEnd() if point == segment.GetStart() else segment.GetStart()
+            remaining.remove(segment)
+        assert path, (ref, pin)
+        sense_paths[ref] = path
+    facts = {'clock_tip_pitch_mm': 1.5, 'clock_bottom_track_lengths_mm': lengths,
+             'sense_fingers': {'TP13': 'A2', 'TP14': 'A4'}, 'clock_fingers': {'TP10': 'A13', 'TP11': 'A14'},
+             'clock_input_loading': 'Passive open-ended traces. Use a low-capacitance differential probe.'}
+    return facts, sense_paths['TP13']
+
+
 def package(args):
     output, review = args.output.resolve(), args.review.resolve()
-    source = ROOT/'hardware/b1_cem_power_probe'
+    revision = args.revision
+    terminals = P2_TERMINALS if revision == 'P2' else TERMINALS
+    source = ROOT/'hardware'/('b1_cem_power_probe_p2' if revision == 'P2' else 'b1_cem_power_probe')
     cam, checks, preview = (output/group for group in ('CAM', 'Checks', 'Preview'))
     for directory in (cam, checks, preview, review):
         directory.mkdir(parents=True, exist_ok=True)
@@ -194,7 +246,7 @@ def package(args):
          '-o',str(checks/'ERC.json')], schematic)
     run(['sch','export','netlist','--format','kicadxml','-o',str(checks/'Netlist.xml')], schematic)
     run(['sch','export','bom','--exclude-dnp','-o',str(checks/'BOM.csv')], schematic)
-    run(['sch','export','pdf','-o',str(preview/'P1-schematic.pdf')], schematic)
+    run(['sch','export','pdf','-o',str(preview/f'{revision}-schematic.pdf')], schematic)
     run(['pcb','drc','--severity-all','--all-track-errors','--schematic-parity','--exit-code-violations',
          '--format','json','-o',str(checks/'DRC.json')], board_path)
     run(['pcb','export','pos','--format','csv','--units','mm','-o',str(checks/'CPL.csv')], board_path)
@@ -203,9 +255,9 @@ def package(args):
     run(['pcb','export','drill','--format','excellon','--excellon-units','mm',
          '--excellon-separate-th','--excellon-oval-format','route','-o',str(cam)+'/'], board_path)
     run(['pcb','export','step','--force','--board-only','--cut-vias-in-body','--user-origin','100x100mm',
-         '-o',str(preview/'P1-board.step')], board_path)
+         '-o',str(preview/f'{revision}-board.step')], board_path)
     run(['pcb','render','--width','900','--height','880','--zoom','.90','--side','top',
-         '-o',str(preview/'P1-top.png')], board_path)
+         '-o',str(preview/f'{revision}-top.png')], board_path)
 
     board = pcb.LoadBoard(str(board_path))
     assert board.GetCopperLayerCount() == 2 and pcb.ToMM(board.GetDesignSettings().GetBoardThickness()) == 1.57
@@ -231,34 +283,37 @@ def package(args):
     facts = verify_cam(board, plots, drills)
     for side in ('top','bottom'):
         svg = str(stack.to_pretty_svg(side=side, margin=.5))
-        (preview/f'P1-{side}-gerber.png').write_bytes(
+        (preview/f'{revision}-{side}-gerber.png').write_bytes(
             svg_to_bytes(svg_string=svg, height=1000, dpi=96, background='#f6f8f8'))
-    nc, carrier_nets = verify_connections(board, checks/'Netlist.xml')
+    nc, carrier_nets = verify_connections(board, checks/'Netlist.xml', revision)
     contacts = verify_fingers(board)
     step = subprocess.run([str(args.step_python), str(Path(__file__).with_name('check_cem_power_probe_step.py')),
-                           str(preview/'P1-board.step'), str(drill_paths['PTH'])],
+                           str(preview/f'{revision}-board.step'), str(drill_paths['PTH'])],
                           capture_output=True, text=True)
     if step.returncode:
         raise RuntimeError(step.stderr)
-    facts.update(revision='P1', kicad=drc['kicad_version'], erc=0, drc=0, unconnected=0, schematic_parity=0,
+    voltage_sense_segments = ()
+    if revision == 'P2':
+        facts['contact_probes'], voltage_sense_segments = verify_contact_probes(board)
+    facts.update(revision=revision, kicad=drc['kicad_version'], erc=0, drc=0, unconnected=0, schematic_parity=0,
                  independent_cam_reader='Gerbonara', gerber_layers=len(plots), plated_fingers=len(contacts),
-                 nc_fingers=nc, carrier_jc1_comparison=carrier_nets, loads=positive_drop_envelopes(board),
+                 nc_fingers=nc, carrier_jc1_comparison=carrier_nets, loads=positive_drop_envelopes(board, voltage_sense_segments),
                  theoretical_simultaneous_nominal_load_W=9.5475, step=json.loads(step.stdout),
                  assembly_bom_rows=0, placement_rows=0, real_hardware_measured=False)
     (checks/'Validation.json').write_text(json.dumps(facts, indent=2)+'\n', encoding='utf-8')
     with (checks/'Probe-map.csv').open('w', encoding='utf-8', newline='') as stream:
         writer = csv.writer(stream)
-        writer.writerow(['P1 reference','P1 copper net','Silkscreen','PCB X mm','PCB Y mm','Accessible side'])
+        writer.writerow([f'{revision} reference',f'{revision} copper net','Silkscreen','PCB X mm','PCB Y mm','Accessible side'])
         writer.writerows((ref,name,label,x,y,'bottom' if back else 'top')
-                         for ref,name,label,x,y,back in TERMINALS)
-    archive_path = review/'B1-CEM-P1-ENGINEERING.zip'
-    preview_names = ('P1-top.png','P1-top-gerber.png','P1-bottom-gerber.png','P1-schematic.pdf')
+                         for ref,name,label,x,y,back in terminals)
+    archive_path = review/f'B1-CEM-{revision}-ENGINEERING.zip'
+    preview_names = tuple(f'{revision}-{suffix}' for suffix in ('top.png','top-gerber.png','bottom-gerber.png','schematic.pdf'))
     with ZipFile(archive_path, 'w', ZIP_DEFLATED) as archive:
         for path in sorted(inventory):
             archive.write(path, f'CAM/{path.name}')
         for path in sorted(checks.iterdir()):
             archive.write(path, f'Checks/{path.name}')
-        for name in (*preview_names,'P1-board.step'):
+        for name in (*preview_names,f'{revision}-board.step'):
             archive.write(preview/name, f'Preview/{name}')
         for path in sorted(source.rglob('*')):
             if path.suffix in ('.kicad_pro','.kicad_pcb','.kicad_sch','.kicad_sym','.kicad_mod') or path.name in (
@@ -266,6 +321,8 @@ def package(args):
                 archive.write(path, 'KiCad/'+path.relative_to(source).as_posix())
         for name in ('b1-cem-power-probe.md','b1-cem-power-probe-fab.txt'):
             archive.write(ROOT/'docs/manufacturing'/name, name)
+        if revision == 'P2':
+            archive.write(ROOT/'docs/manufacturing/b1-cem-power-probe-p2.md', 'b1-cem-power-probe-p2.md')
         archive.write(ROOT/'THIRD_PARTY.md', 'THIRD_PARTY.md')
     with ZipFile(archive_path) as archive:
         assert archive.testzip() is None
@@ -281,6 +338,7 @@ def main():
     parser.add_argument('--step-python', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--review', type=Path, required=True)
+    parser.add_argument('--revision', choices=('P1','P2'), default='P1')
     package(parser.parse_args())
 
 

@@ -1,4 +1,4 @@
-"""Build a passive x1 card for loading and probing the B1.2 CEM socket."""
+"""Build a passive x1 card for loading and probing the B1 CEM socket."""
 
 import argparse
 import json
@@ -39,14 +39,24 @@ TERMINALS = (
     ('TP9', 'GND', 'GND', 120.65, 88.9, False),
 )
 ORIGIN = (100, 100)
+P2_RAILS = {**RAILS, 'REFCLK_P': ('A13',), 'REFCLK_N': ('A14',)}
+P2_TERMINALS = TERMINALS + (
+    ('TP10', 'REFCLK_P', '+', 113.75, 92.2, True),
+    ('TP11', 'REFCLK_N', '-', 115.25, 92.2, True),
+    ('TP12', 'GND', 'G', 116.75, 92.2, True),
+    ('TP13', 'SLOT_12V', 'K+', 101.75, 94.05, True),
+    ('TP14', 'GND', 'K-', 103.8, 94.05, True),
+)
+PROBE_TIP = 'cem_probe:Scope_tip_D1mm'
+COMPACT_TIPS = ('TP10','TP11','TP12','TP13','TP14')
 
 
 def uid(key):
     return str(uuid5(NAMESPACE_URL, f'{NAME}/{key}'))
 
 
-def net_name(pin):
-    return next((name for name, fingers in RAILS.items() if pin in fingers), None)
+def net_name(pin, rails=RAILS):
+    return next((name for name, fingers in rails.items() if pin in fingers), None)
 
 
 def place(board, lib, name, ref, value, at, flipped=False, library_root=LIB/'footprints'):
@@ -92,7 +102,7 @@ def copper(board, net, layer, path):
     board.Add(area)
 
 
-def make_edge_library(folder):
+def make_edge_library(folder, revision):
     """Adapt the KiCad legacy profile to CEM Rev 4 Figure 37."""
     base = LIB/'footprints'/'Connector_PCBEdge.pretty'/f'{EDGE}.kicad_mod'
     native = base.read_text(encoding='utf-8')
@@ -112,26 +122,37 @@ def make_edge_library(folder):
     directory = folder/f'{lib}.pretty'
     directory.mkdir(exist_ok=True)
     (directory/f'{name}.kicad_mod').write_text(native, encoding='utf-8', newline='\n')
+    if revision == 'P2':
+        (directory/'Scope_tip_D1mm.kicad_mod').write_text(
+            '(footprint "Scope_tip_D1mm" (version 20241229) (generator "pcbnew")\n'
+            '  (layer "F.Cu") (attr exclude_from_bom exclude_from_pos_files)\n'
+            '  (property "Reference" "REF**" (at 0 -1 0) (layer "F.SilkS")'
+            ' (effects (font (size 1 1) (thickness .15)) (hide yes)))\n'
+            '  (fp_circle (center 0 0) (end .64 0) (stroke (width .05) (type solid))'
+            ' (fill no) (layer "F.CrtYd"))\n'
+            '  (pad "1" smd circle (at 0 0) (size 1 1) (layers "F.Cu" "F.Mask")))\n',
+            encoding='utf-8', newline='\n')
     (folder/'fp-lib-table').write_text(
         f'(fp_lib_table (version 7) (lib (name "{lib}") (type "KiCad")'
         f' (uri "${{KIPRJMOD}}/{lib}.pretty") (options "") (descr "")))\n',
         encoding='utf-8', newline='\n')
 
 
-def make_pcb(folder):
+def make_pcb(folder, revision):
+    rails, terminals = (P2_RAILS, P2_TERMINALS) if revision == 'P2' else (RAILS, TERMINALS)
     board = pcb.BOARD()
     board.SetCopperLayerCount(2)
     board.GetDesignSettings().SetBoardThickness(pcb.FromMM(1.57))
     board.GetTitleBlock().SetTitle('PCIe CEM x1 socket power probe')
-    board.GetTitleBlock().SetRevision('P1')
+    board.GetTitleBlock().SetRevision(revision)
     nets = {}
-    for name in RAILS:
+    for name in rails:
         nets[name] = pcb.NETINFO_ITEM(board, '/' + name)
         board.Add(nets[name])
     edge = place(board, *EDGE_ID.split(':'), 'J1', 'PCIe x1 CEM EDGE', ORIGIN,
                  library_root=folder)
     for pin in PINS:
-        name = net_name(pin)
+        name = net_name(pin, rails)
         if name is not None:
             entry = nets[name]
         else:
@@ -142,17 +163,21 @@ def make_pcb(folder):
     edge_shape(board, [(99.35,94.8),(94.65,90.1),(94.65,70.9),(96.15,69.4),
                        (122.85,69.4),(124.35,70.9),(124.35,90.1),(119.65,94.8)])
 
-    for ref, name, caption, x, y, flipped in TERMINALS:
-        fp = WIRE if int(ref[2:]) <= 6 else TEST
-        item = place(board, 'TestPoint', fp, ref, name, (x,y), flipped)
+    for ref, name, caption, x, y, flipped in terminals:
+        if ref in COMPACT_TIPS:
+            item = place(board, *PROBE_TIP.split(':'), ref, name, (x,y), flipped, library_root=folder)
+        else:
+            item = place(board, 'TestPoint', WIRE if int(ref[2:]) <= 6 else TEST, ref, name, (x,y), flipped)
         item.FindPadByNumber('1').SetNet(nets[name])
         if flipped:
+            if ref in ('TP10', 'TP11', 'TP12'):
+                continue
             mark(board, caption, x, y-1.65, .9)
             label = next(t for t in board.GetDrawings() if isinstance(t,pcb.PCB_TEXT) and t.GetText()==caption)
             label.SetLayer(pcb.B_SilkS)
             label.SetMirrored(True)
         else:
-            mark(board, caption, x, y-1.95 if fp == WIRE else y-1.6, .86)
+            mark(board, caption, x, y-1.95 if int(ref[2:]) <= 6 else y-1.6, .86)
 
     f,b = pcb.F_Cu,pcb.B_Cu
     def route(name, layer, width, *path):
@@ -199,6 +224,10 @@ def make_pcb(folder):
             if pin == 'B18':
                 route('GND',f,.30,(x,98.5),(x,96.87),(118.48,96.35),(118.48,95.65))
                 join('GND',(118.48,95.65))
+            elif revision == 'P2' and pin == 'B13':
+                # Return via sits left of the B.Cu clock pair and out of the edge mask.
+                route('GND',f,.30,(x,98.5),(x,96.1),(113.35,95.45))
+                join('GND',(113.35,95.45))
             else:
                 route('GND',f,.30,(x,98.5),(x,96.25))
                 join('GND',(x,96.25))
@@ -207,7 +236,21 @@ def make_pcb(folder):
         else:
             route('GND',b,.30,(x,98.5),(x,96.25))
     mark(board,'PCIe CEM x1',109.5,80.7,1.30)
-    mark(board,'SLOT POWER PROBE P1',109.5,83.1,.95)
+    if revision == 'P2':
+        # Probe lands terminate both clock traces, without a branch or termination.
+        route('REFCLK_P', b, .25, (114,98.5), (114,93.8), (113.75,93.55), (113.75,92.2))
+        route('REFCLK_N', b, .25, (115,98.5), (115,93.8), (115.25,93.55), (115.25,92.2))
+        route('GND', b, .30, (116,96.25), (116,92.95), (116.75,92.2))
+        # High-impedance voltage taps tee directly at two distinct fingers.
+        route('SLOT_12V', b, .25, (101,98.5), (101,95.3), (101.75,94.55), (101.75,94.05))
+        route('GND', b, .25, (103,98.5), (103,94.85), (103.8,94.05))
+        for caption, x, y in (('+',113.75,90.55), ('-',115.25,90.55),
+                              ('G',116.75,90.55), ('P2 REFCLK',115.3,89.15)):
+            mark(board,caption,x,y,.87)
+            label = next(t for t in board.GetDrawings() if isinstance(t,pcb.PCB_TEXT) and t.GetText()==caption)
+            label.SetLayer(pcb.B_SilkS)
+            label.SetMirrored(True)
+    mark(board,'SLOT POWER PROBE '+revision,109.5,83.1,.95)
     mark(board,'LOAD ONLY / POWER OFF TO INSERT',109.5,85.45,.81)
     mark(board,'JC1',118.4,93.4,.8)
     mark(board,'B SIDE',102.5,91,.8)
@@ -240,7 +283,8 @@ def make_pcb(folder):
     project.write_text(json.dumps(config, indent=2)+'\n', encoding='utf-8', newline='\n')
 
 
-def make_schematic(folder):
+def make_schematic(folder, revision):
+    rails, terminals = (P2_RAILS, P2_TERMINALS) if revision == 'P2' else (RAILS, TERMINALS)
     lib='pcie_probe:PCIe_x1_Contacts'
     pins={p:(-25.4 if p[0]=='A' else 25.4,22.86-2.54*(int(p[1:])-1)) for p in PINS}
     symbol=[f'(symbol "{lib}" (pin_names hide) (in_bom no) (on_board yes)',
@@ -261,7 +305,7 @@ def make_schematic(folder):
     tp=_expression(raw,raw.index('(symbol "TestPoint"')).replace('(symbol "TestPoint"',
                                                                '(symbol "Connector:TestPoint"',1)
     parts=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid("sheet")}") (paper "A4")'
-           ' (title_block (title "PCIe CEM x1 socket power probe") (rev "P1"))',
+           f' (title_block (title "PCIe CEM x1 socket power probe") (rev "{revision}"))',
            f'(lib_symbols {connector} {tp})']
 
     def use(ref, lib_id, value, fp, x, y, numbers, connector=False):
@@ -292,23 +336,33 @@ def make_schematic(folder):
     use('J1',lib,'PCIe x1 CEM EDGE',EDGE_ID,jx,jy,PINS,connector=True)
     for pin,(x,y) in pins.items():
         a,b=jx+x,jy-y
-        if name:=net_name(pin):
+        if name:=net_name(pin, rails):
             connect(name,(a,b),(a+(-20.32 if x<0 else 7.62),b),f'J1-{pin}')
         else:
             parts.append(f'(no_connect (at {a:.2f} {b:.2f}) (uuid "{uid("NC-"+pin)}"))')
-    for i,(ref,name,*_) in enumerate(TERMINALS):
+    for i,(ref,name,*_) in enumerate(terminals):
         if i < 6:
             x, y = 157.48 + 35.56 * (i % 2), 69.85 + 17.78 * (i // 2)
-        else:
+        elif i < 9:
             x, y = 231.14, 69.85 + 17.78 * (i - 6)
-        use(ref,'Connector:TestPoint',name,'TestPoint:'+(WIRE if i<6 else TEST),x,y,['1'])
+        else:
+            x, y = 157.48 + 26.67 * ((i - 9) % 3), 142.24 + 16.51 * ((i - 9) // 3)
+        footprint = PROBE_TIP if ref in COMPACT_TIPS else 'TestPoint:'+(WIRE if i < 6 else TEST)
+        use(ref,'Connector:TestPoint',name,footprint,x,y,['1'])
         connect(name,(x,y),(x,y+5.08),ref)
     notes = [('A side', 40.64, 57.15, 1.40), ('B side', 111.76, 57.15, 1.40),
              ('DC load pairs', 157.48, 57.15, 1.65),
              ('High-impedance probes', 231.14, 57.15, 1.65),
-             ('A1 and B17 close the x1 presence loop. The link and reference clock contacts are open.', 25.4, 130.81, 1.4),
+             (('A1 and B17 close the x1 presence loop. Data contacts are open.' if revision == 'P2'
+               else 'A1 and B17 close the x1 presence loop. The link and reference clock contacts are open.'), 25.4, 130.81, 1.4),
              ('Use TP1/TP2 for 12 V, TP3/TP4 for 3.3 V, and TP5/TP6 for AUX.', 25.4, 138.43, 1.4),
              ('All returns share GND. TP7 is on the rear. Feed power at the carrier, with per-rail current limits.', 25.4, 146.05, 1.4)]
+    if revision == 'P2':
+        notes.extend((
+            ('Rear contact probes', 157.48, 132.08, 1.65),
+            ('TP10 + / TP11 -: low-capacitance differential probe.', 25.4, 157.48, 1.25),
+            ('TP13 / TP14: 12 V contact voltage. Connect loads to TP1 / TP2.', 25.4, 165.1, 1.25),
+        ))
     for txt,x,y,size in notes:
         parts.append(f'(text "{txt}" (at {x:.2f} {y:.2f} 0) (effects (font (size {size} {size}))'
                      f' (justify left)) (uuid "{uid(txt)}"))')
@@ -319,7 +373,9 @@ def make_schematic(folder):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
-    folder=parser.parse_args().output.resolve()
+    parser.add_argument('--revision', choices=('P1','P2'), default='P1')
+    args=parser.parse_args()
+    folder=args.output.resolve()
     folder.mkdir(parents=True,exist_ok=True)
     (folder/'sym-lib-table').write_text(
         '(sym_lib_table (version 7) (lib (name "pcie_probe") (type "KiCad")'
@@ -332,9 +388,9 @@ def main():
                  'min_text_height':.75,'min_text_thickness':.12},
         'rule_severities':{'missing_courtyard':'ignore'}}}}
     (folder/f'{NAME}.kicad_pro').write_text(json.dumps(config,indent=2)+'\n',encoding='utf-8',newline='\n')
-    make_schematic(folder)
-    make_edge_library(folder)
-    make_pcb(folder)
+    make_schematic(folder, args.revision)
+    make_edge_library(folder, args.revision)
+    make_pcb(folder, args.revision)
 
 
 if __name__=='__main__':

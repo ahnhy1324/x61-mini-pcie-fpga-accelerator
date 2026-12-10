@@ -16,6 +16,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
+**[B1.9 슬롯 전원·REFCLK 계측 카드 P2](docs/manufacturing/b1-cem-power-probe-p2.md)**는 12 V 접점 전압과 REFCLK를 추가로 읽어 PERST# 차단과 복귀를 함께 관측합니다. [회로도·Gerber·3D 검토](review/index.html#b1-cem-power-p2) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p2/B1-CEM-P2-ENGINEERING.zip)
+
 **[일반 PCIe 슬롯 전원 계측 카드 P1](docs/manufacturing/b1-cem-power-probe.md)**은 JC1의 접점에서 12 V, 3.3 V와 AUX를 부하 시험하고 PERST#와 WAKE#를 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#b1-cem-power-p1) · [KiCad·제조·STEP ZIP](review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
 
 **[B1.3 CEM 주전원 감시 시제품](docs/manufacturing/b1-cem-monitor.md)**은 3.3 V와 12 V를 감시하고 전원 복귀 시 리셋 지연을 제공합니다. [회로도·3D·Gerber 검토](review/index.html#b1-cem-monitor) · [B1.3 KiCad·제조·조립 ZIP](review/b1-cem-monitor/B1.3-CEM-ENGINEERING.zip)

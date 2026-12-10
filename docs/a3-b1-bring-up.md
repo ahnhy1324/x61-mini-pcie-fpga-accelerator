@@ -14,7 +14,7 @@
 | CEM | TP4 PWR_EN, TP5 PERST#, TP6 DET_WAKE, TP7 PRSNT# | 3.3 V `TP12−TP13` (R9), 12 V `TP14−TP15` (R10), 3.3 Vaux `TP16−TP17` (R11) |
 | 기준 접지 | TP18 GND | 션트 양단은 차동 측정한다. |
 
-JC1 접점의 부하 전압과 온도는 기준 Endpoint 삽입 전에 P1으로 측정한다. P1으로는 슬롯 세 레일과 Presence, PERST#, WAKE#를 관측할 수 있다. [P1 계측과 판정 순서](manufacturing/b1-cem-power-probe.md)
+JC1 접점의 부하 전압과 온도는 기준 Endpoint 삽입 전에 계측 카드로 측정한다. P1과 P2에서 세 레일, PERST#, WAKE#를 관측할 수 있다. B1.9의 12 V 국부 저전압과 복귀 시험에는 P2의 A2/A4 전압과 A13/A14 REFCLK를 사용한다. [P2 파형 확인](manufacturing/b1-cem-power-probe-p2.md#파형-확인) · [P1 부하 시험](manufacturing/b1-cem-power-probe.md)
 
 DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 TP6을 각각 관측한다. 정상 전원 상태에서 카드에 규격에 맞는 open-drain LOW를 인가해 TP3 또는 TP6에서 LOW 전달과 해제를 확인한다. CEM WAKE# 시험에는 JP2.4의 3.3 Vaux가 필요하다. 다시 모든 전원을 끈 뒤 다른 소켓으로 옮긴다. [WAKE# 동작 범위와 회로](interface-bench.md#wake-격리와-측정)
 

@@ -1,0 +1,143 @@
+{
+  "copper_pad_flashes": {
+    "F": 26,
+    "B": 30
+  },
+  "ground_regions": 2,
+  "pth_wire_terminals": 6,
+  "pth_vias": 11,
+  "npth": 0,
+  "profile_items": 18,
+  "trace_segments": 76,
+  "trace_directions_deg": [
+    0,
+    45,
+    90
+  ],
+  "track_widths_mm": [
+    0.25,
+    0.3,
+    0.35,
+    0.45,
+    0.55,
+    0.6,
+    0.65,
+    0.85,
+    0.9
+  ],
+  "contact_probes": {
+    "clock_tip_pitch_mm": 1.5,
+    "clock_bottom_track_lengths_mm": {
+      "REFCLK_P": 6.403553,
+      "REFCLK_N": 6.403553
+    },
+    "sense_fingers": {
+      "TP13": "A2",
+      "TP14": "A4"
+    },
+    "clock_fingers": {
+      "TP10": "A13",
+      "TP11": "A14"
+    },
+    "clock_input_loading": "Passive open-ended traces. Use a low-capacitance differential probe."
+  },
+  "revision": "P2",
+  "kicad": "9.0.7",
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "independent_cam_reader": "Gerbonara",
+  "gerber_layers": 9,
+  "plated_fingers": 36,
+  "nc_fingers": [
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A16",
+    "A17",
+    "B5",
+    "B6",
+    "B9",
+    "B12",
+    "B14",
+    "B15"
+  ],
+  "carrier_jc1_comparison": {
+    "A1": "GND",
+    "A2": "C_12V",
+    "A3": "C_12V",
+    "A4": "GND",
+    "A5": "unconnected-(JC1F-JTAG2-PadA5)",
+    "A6": "unconnected-(JC1F-JTAG3-PadA6)",
+    "A7": "unconnected-(JC1F-JTAG4-PadA7)",
+    "A8": "unconnected-(JC1F-JTAG5-PadA8)",
+    "A9": "C_3V3",
+    "A10": "C_3V3",
+    "A11": "C_PERST_N",
+    "A12": "GND",
+    "A13": "/PCIe lane 0 path - physical x16 socket/C_CLK_P",
+    "A14": "/PCIe lane 0 path - physical x16 socket/C_CLK_N",
+    "A15": "GND",
+    "A16": "/PCIe lane 0 path - physical x16 socket/C_HOST_RX_P",
+    "A17": "/PCIe lane 0 path - physical x16 socket/C_HOST_RX_N",
+    "A18": "GND",
+    "B1": "C_12V",
+    "B2": "C_12V",
+    "B3": "C_12V",
+    "B4": "GND",
+    "B5": "unconnected-(JC1C-SMCLK-PadB5)",
+    "B6": "unconnected-(JC1C-SMDAT-PadB6)",
+    "B7": "GND",
+    "B8": "C_3V3",
+    "B9": "unconnected-(JC1E-JTAG1-PadB9)",
+    "B10": "C_AUX",
+    "B11": "C_DUT_WAKE_N",
+    "B12": "unconnected-(JC1E-RSVD-PadB12)",
+    "B13": "GND",
+    "B14": "/PCIe lane 0 path - physical x16 socket/C_HOST_TX_P",
+    "B15": "/PCIe lane 0 path - physical x16 socket/C_HOST_TX_N",
+    "B16": "GND",
+    "B17": "C_PRSNT_N",
+    "B18": "GND"
+  },
+  "loads": {
+    "SLOT_12V": {
+      "load_A": 0.5,
+      "positive_copper_upper_bound_mV": 18.369
+    },
+    "SLOT_3V3": {
+      "load_A": 1.0,
+      "positive_copper_upper_bound_mV": 28.914
+    },
+    "SLOT_AUX": {
+      "load_A": 0.075,
+      "positive_copper_upper_bound_mV": 3.045
+    }
+  },
+  "theoretical_simultaneous_nominal_load_W": 9.5475,
+  "step": {
+    "reader": "Open CASCADE STEPControl",
+    "valid": true,
+    "solid_count": 1,
+    "bounds_mm": [
+      -5.35,
+      -3.45,
+      0.0,
+      24.35,
+      30.6,
+      1.5
+    ],
+    "plated_holes_matched_to_excellon": 17,
+    "board_outline_mm": [
+      29.7,
+      34.05
+    ],
+    "nominal_thickness_across_copper_mm": 1.57,
+    "step_body": "FR-4 body, 1.50 mm. Apply plated fingers and insertion bevel per fabrication notes."
+  },
+  "assembly_bom_rows": 0,
+  "placement_rows": 0,
+  "real_hardware_measured": false
+}

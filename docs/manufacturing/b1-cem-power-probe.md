@@ -2,6 +2,8 @@
 
 P1은 B1.2의 일반 PCIe 소켓 JC1에 꽂아 실제 접점을 통해 12 V, 3.3 V, 3.3 Vaux를 부하 시험하는 2층 x1 형상 기판이다. 세 전원은 각각 분리되어 있고, GND는 공통이다. A1과 B17은 전용 배선으로 연결하고 GND 접점과 분리했다. PERST#와 WAKE#는 고입력 임피던스 계측기로 읽는다. REFCLK와 데이터 레인 등 14개 접점은 각각 NC로 처리했다. Linux 열거와 링크 시험에는 별도의 검증된 PCIe Endpoint를 사용한다. [CEM §3.2 Presence Detect](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=39) · [벡터 회로도](../../review/b1-cem-power-p1/P1-schematic.pdf) · [KiCad와 제조 검토 ZIP](../../review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)
 
+B1.9에서 12 V 접점과 REFCLK를 PERST#와 함께 기록할 때는 [P2 계측 카드](b1-cem-power-probe-p2.md)를 사용한다.
+
 ## 접점과 부하
 
 | 전원·신호 | P1 단자 | JC1 접점 | B1.2 계측 | 초기 시험의 실측 상한 |
