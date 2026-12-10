@@ -1,10 +1,10 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-초도 제작 검토 기준은 **A3 60 Ω 17장**과 **B1.8 8장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.8의 CEM 리셋은 8쪽입니다. [A3 초도 PDF](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [B1.8 PDF](../review/b1-cem-low-overdrive/B1.8-schematic.pdf)
+초도 제작 검토 기준은 **A3 60 Ω 17장**과 **B1.9 9장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.9의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽입니다. [A3 초도 PDF](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [B1.9 PDF](../review/b1-source-power-good/B1.9-schematic.pdf)
 
-A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.8은 `Hardware/Bench/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.8 KiCad](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
+A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.9는 `Hardware/Bench/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 KiCad](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)
 
-저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.8 배선 검증](data/b1-cem-low-overdrive-checks.json)
+저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 배선 검증](data/b1-source-power-good-checks.json)
 
 ## 회로도와 견적본 선택
 
@@ -18,7 +18,7 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.8은 `Hardware/Bench/`에 있�
 
 가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 16개 상자는 2–17페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
 
-[통합 검토 화면](../review/index.html)은 A3 초도판 17장과 B1.8 8장을 개별 선택할 수 있습니다. 각 시트에서 해당 페이지의 벡터 PDF와 같은 판본의 KiCad ZIP으로 이동합니다. PNG는 실제 KiCad PDF에서 렌더합니다. 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
+[통합 검토 화면](../review/index.html)은 A3 초도판 17장과 B1.9 9장을 개별 선택할 수 있습니다. 각 시트에서 해당 페이지의 벡터 PDF와 같은 판본의 KiCad ZIP으로 이동합니다. PNG는 실제 KiCad PDF에서 렌더합니다. 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
 
 | 카드 PDF | 회로 파일 | 내용 |
 |---|---|---|
@@ -38,7 +38,7 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.8은 `Hardware/Bench/`에 있�
 | 14 | `power_sense_main.kicad_sch` | IO·core·SERDES core·aux 정밀 감시 |
 | 15 | `power_sense_analog.kicad_sch` | RX·TX·SERDES aux·입력 정밀 감시 |
 | 16 | `power_sequence.kicad_sch` | U42 TMP303C → U44 TPS3898A, U22 AND 게이트, 전원 허가와 측정점 |
-| 17 | power_kelvin.kicad_sch | 부하측 감지 위치와 일곱 개 구리 net-tie |
+| 17 | `power_kelvin.kicad_sch` | 부하측 감지 위치와 일곱 개 구리 net-tie |
 
 | 벤치 PDF | 회로 파일 | 내용 |
 |---|---|---|
@@ -49,7 +49,8 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.8은 `Hardware/Bench/`에 있�
 | 5 | `bench_power.kicad_sch` | 외부 DC·shunt·Kelvin 측정·LED |
 | 6 | `cem_power_monitor.kicad_sch` | 3.3 V·12 V·선택형 AUX 감시 및 복귀 |
 | 7 | `mini_power_monitor.kicad_sch` | Mini 3.3 V·1.5 V 감시 및 옵션 스트랩 |
-| 8 | `cem_fast_reset.kicad_sch` | LT1715·REF3425·고속 PERST# 구동 |
+| 8 | `cem_fast_reset.kicad_sch` | LT1715·REF3425, U12 복귀 지연, JC1.A11 PERST# 구동 |
+| 9 | `cem_source_power_good.kicad_sch` | JG1 PWR_OK, U16 문턱과 히스테리시스, U17 소켓 전원 결합 |
 
 `.kicad_pro`는 프로젝트 설정, `.kicad_sch`는 논리 연결, `.kicad_pcb`는 실제 배치·구리 배선입니다. PDF·PNG는 읽기용 출력이고 BOM·connectivity·NC 목록은 대조 자료입니다. 파일 이름에 유지된 `a2`를 현재 리비전 판정으로 사용하지 않습니다.
 
@@ -102,6 +103,6 @@ R1/R2 REFCLK 션트는 기본 DNP이며, C3/C4 100 nF는 실장합니다. EXTREF
 
 ## 현재 검증과 출력
 
-카드의 KiCad·ERC·DRC·CAM은 [초도 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)에서 확인합니다. B1.8의 변경 넷과 확인한 차동·귀환·CAM은 [B1.8 검증 기록](data/b1-cem-low-overdrive-checks.json)에 있습니다. 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
+카드의 KiCad·ERC·DRC·CAM은 [초도 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)에서 확인합니다. B1.9의 [8쪽](../review/b1-source-power-good/B1.9-schematic.pdf#page=8)에서 U12의 RESET# 출력부터 U13과 U14로 이어지는 PERST# 해제 경로를 볼 수 있습니다. [9쪽](../review/b1-source-power-good/B1.9-schematic.pdf#page=9)에서는 JG1.1에서 R55, U16, U17까지와 U16의 기준 분압기를 도선으로 따라갈 수 있습니다. 입력 문턱과 반대편 시트의 핀도 표기했습니다. [B1.9 제작 검증](data/b1-source-power-good-checks.json) 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
 
 `scripts/export_review_schematics.py`가 실제 KiCad PDF·페이지 PNG·시트 목록·KiCad 원본 목록을 갱신합니다. [전체 재생성 절차](review-guide.md#재생성), [기구 M1](bench-mechanical-design.md), [3D 모델 상태](3d-review.md), [Gerber 검토](artwork-review.md).

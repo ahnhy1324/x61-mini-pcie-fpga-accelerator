@@ -15,6 +15,8 @@ B1.9는 Raspberry Pi 5 기반 4층 시험 벤치에 외부 전원 정상 신호 
 
 단일 공급원의 PWR_OK는 그 공급원에서 실제로 관리하는 레일의 선행 신호로 사용한다. 독립 공급원을 여러 대 쓰면 사용 중인 각 레일을 감시한 결과를 상류에서 결합해 JG1.1에 전달한다. Pi 5는 별도 USB-C 전원을 쓰고, CEM AUX가 필요한 경우에는 R35/R46을 제거하고 R33/R47을 사용한다. PC 전원과 같이 선행 경보를 제공하는 공급원은 부하 조건에서 먼저 계측한다. Intel ATX의 T6는 1 ms 이상이지만, 커넥터·퓨즈·케이블·부하를 지나 실제 소켓에 남는 시간은 별도로 잰다. JG1의 영구 HIGH 연결은 전원 상실 예고를 무효화한다. [ATX PWR_OK 전기 특성](https://edc.intel.com/content/www/br/pt/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/atx-version-3-0-multi-rail-desktop-platform-power-supply-design-guide/2.1/pwr-ok-required/) · [ATX T6](https://edc.intel.com/content/www/th/th/design/ipla/software-development-platforms/client/platforms/alder-lake-desktop/atx-version-3-0-multi-rail-desktop-platform-power-supply-design-guide/2.0/2.1/timing-housekeeping-and-control-required/) · [U16 입력](https://www.ti.com/lit/ds/symlink/tlv9031.pdf#page=22) · [U17 핀과 동특성](https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf)
 
+8쪽은 U12에서 U13·U14로 이어지는 리셋 해제 경로를, 9쪽은 JG1에서 U16·U17 및 기준 분압기로 이어지는 연결을 도선으로 보여준다. ERC·DRC·미연결·회로도 대조는 각각 0건이며, 176개 넷의 핀과 135개 회로도 부품 기록이 이전 도면과 일치한다. [PERST# 8쪽](../../review/b1-source-power-good/B1.9-schematic.pdf#page=8) · [PWR_OK 9쪽](../../review/b1-source-power-good/B1.9-schematic.pdf#page=9)
+
 ## 입력 계산과 실측
 
 | 항목 | 계산 |
