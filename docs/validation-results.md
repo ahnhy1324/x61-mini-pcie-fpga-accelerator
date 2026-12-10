@@ -60,6 +60,10 @@ C3에서 제품의 양면 52개 접점과 개별 마스크 개구, 삽입부 직
 
 ERC, DRC, 회로도 대조, 미연결이 각각 0건이다. 17개 동박 랜드·마스크, 11개 페이스트 개구, Ø0.30 mm 도금홀 5개 및 외곽 8개 구간을 거버·드릴에서 독립 판독했다. 조립 STEP에서 FR-4 본체와 SMT 표준 모델 5개의 위치 및 보드 홀을 대조했다. 현행 A3와 60 Ω 비교판의 부하·전압 계측 패드 9쌍도 대조했다. 실제 펄스의 10–90% 시간과 계측 리드의 영향은 실물에서 확인한다. [L1 검사 결과](../review/a3-pulse-load/validation.json) · [KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-pulse-load/A3-L1-PULSE-LOAD-ENGINEERING.zip)
 
+## B1.8 독립 호스트 벤치 검증
+
+B1.8의 8장 ERC, 4층 DRC, 미연결 및 회로도 대조는 각각 0건이다. 171개 넷과 178개 PCIe·REFCLK 배선 요소, 11개 Gerber, PTH 461개·NPTH 10개, 실장 97개와 조립 STEP을 대조했다. 12 V 하강 1 V/µs에서 모델값은 482.8 ns이며 0.5 V/µs에서는 889.7 ns다. TFAIL은 P1과 소켓 A11에서 실측한다. [제조 검토 ZIP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip) · [검증 데이터](data/b1-cem-low-overdrive-checks.json) · [실측 절차](manufacturing/b1-cem-low-overdrive.md#타이밍-모델과-실측)
+
 ## B1.2 독립 호스트 벤치의 재검사
 
 JC1용 수동 계측 카드 P1은 ERC, DRC, 회로도 대조, 미연결 각 0건이다. 거버에서 접점 36개, 양면 동박과 마스크, 하면 접지 포어, 외곽을 대조했다. Excellon의 도금홀 17개는 PCB와 STEP 모두에서 좌표와 지름이 일치한다. 세 레일 부하, 삽입과 온도는 초도 실물로 확인한다. [P1 검사 결과](../review/b1-cem-power-p1/validation.json) · [P1 제조 검토 ZIP](../review/b1-cem-power-p1/B1-CEM-P1-ENGINEERING.zip)

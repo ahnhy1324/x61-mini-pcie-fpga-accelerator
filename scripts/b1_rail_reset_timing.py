@@ -18,7 +18,10 @@ PRECISION_RESISTOR_ERROR = .0005 + 165 * 10e-6 + .0005
 GENERAL_RESISTOR_ERROR = .001 + 165 * 25e-6 + .0005
 
 
-def evaluate(top, bottom, top_error, nominal, start, lower, fault):
+def evaluate(top, bottom, top_error, nominal, start, lower, fault, *,
+             error_v=ERROR_V, current_a=CURRENT_A, electronics_ns=ELECTRONICS_NS,
+             overdrives_mv=(10, 50)):
+    """Evaluate one rail using the specified comparator and analog tolerances."""
     corners = [divider(*values) for values in product(
         resistor_limits(top, top_error, .05),
         resistor_limits(bottom, PRECISION_RESISTOR_ERROR, .05),
@@ -26,7 +29,7 @@ def evaluate(top, bottom, top_error, nominal, start, lower, fault):
     resistance = max(r for _, r in corners)
 
     def limit(sign, overdrive):
-        samples = [(REFERENCE_V + sign * (ERROR_V + CURRENT_A * r) - overdrive) / ratio
+        samples = [(REFERENCE_V + sign * (error_v + current_a * r) - overdrive) / ratio
                    for ratio, r in corners]
         return min(samples) if sign < 0 else max(samples)
 
@@ -34,10 +37,10 @@ def evaluate(top, bottom, top_error, nominal, start, lower, fault):
         tau = resistance * cap_pf / 1000
         target = limit(-1, overdrive)
         return {
-            'step_ns': round(tau * log((start - fault) / (target - fault)) + ELECTRONICS_NS, 1),
+            'step_ns': round(tau * log((start - fault) / (target - fault)) + electronics_ns, 1),
             'ramp_ns': {
                 str(slew): round(ramp_crossing_ns(slew, nominal, fault, target, tau)
-                                 - (nominal - lower) * 1000 / slew + ELECTRONICS_NS, 1)
+                                 - (nominal - lower) * 1000 / slew + electronics_ns, 1)
                 for slew in (3, 2, 1, .5, .1)
             },
         }
@@ -52,7 +55,7 @@ def evaluate(top, bottom, top_error, nominal, start, lower, fault):
         'thevenin_max_ohm': round(resistance, 2),
         'divider_total_dissipation_bound_mW': round(max_power * 1000, 1),
         'timing_by_input_pF': {
-            str(cap): {str(mv): timing(cap, mv / 1000) for mv in (10, 50)} for cap in (10, 20, 30)
+            str(cap): {str(mv): timing(cap, mv / 1000) for mv in overdrives_mv} for cap in (10, 20, 30)
         },
     }
 

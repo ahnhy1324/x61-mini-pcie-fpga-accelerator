@@ -33,9 +33,13 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.8 일반 PCIe 소신호 감지
+
+B1.8의 12 V 및 3.3 V 감지부에는 LT1715를 적용했다. 12 V의 1 V/µs 하강에서 30 pF 입력과 5 mV 오버드라이브를 가정한 접점 리셋 모델은 482.8 ns다. 얕고 완만한 하강, 정상 하한 리플과 Pi 전원 상실은 실제 접점 파형으로 확인한다. [현행 회로·계측·예산](manufacturing/b1-cem-low-overdrive.md) · [B1.8 KiCad·거버·STEP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
+
 ## B1.7 일반 PCIe 감지 정밀도 개선
 
-B1.7은 2.5 V 정밀 기준을 사용하고 느린 감시와 고속 감시의 문턱을 함께 조정했다. 12 V 2 V/µs 모델은 355 ns다. 1 V/µs 조건에서는 비교기 오버드라이브에 따라 평가 결과가 500 ns의 양쪽에 있어 실측이 필요하다. [현행 회로와 계측](manufacturing/b1-rail-reset.md) · [B1.7 KiCad·거버·STEP](../review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip)
+B1.7은 2.5 V 정밀 기준을 사용하고 느린 감시와 고속 감시의 문턱을 함께 조정했다. 12 V 2 V/µs 모델은 355 ns다. 1 V/µs 조건에서는 비교기 오버드라이브에 따라 평가 결과가 500 ns의 양쪽에 있어 실측이 필요하다. [B1.7 회로와 계측](manufacturing/b1-rail-reset.md) · [B1.7 KiCad·거버·STEP](../review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip)
 
 ## B1.6 일반 PCIe 고속 리셋
 

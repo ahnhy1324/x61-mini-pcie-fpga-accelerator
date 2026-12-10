@@ -10,9 +10,9 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 초도 견적 자료에는 Type VII 168개와 실장 위치 273개, C1 마스크 및 C2 단면 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq)
 
-**[B1.5 독립 PCIe 인터페이스 벤치](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
+**[B1.5 벤치 설계 이력](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
-**B1.7**은 정밀 기준 전압과 새 전원 감지 분압을 적용한 4층 벤치입니다. 초도판의 12 V 느린 하강 및 접점 리셋은 실측으로 확인합니다. [설계와 검증](docs/manufacturing/b1-rail-reset.md) · [시각 검토](review/index.html#b1-rail-reset) · [제조 검토 ZIP](review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip)
+**B1.8**은 12 V 및 3.3 V 고속 감지에 LT1715를 적용한 4층 벤치 초도판입니다. 12 V 하강과 접점 리셋의 실제 시간은 브링업에서 확인합니다. [설계와 검증](docs/manufacturing/b1-cem-low-overdrive.md) · [시각 검토](review/index.html#b1-cem-low-overdrive) · [제조 검토 ZIP](review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
@@ -39,7 +39,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)와 [B1.5 프로젝트](hardware/b1-aux-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [저상형 A3 전체 17장 회로도](docs/schematics/x61-accelerator-A3-U2-low-profile.pdf)와 [B1.5 전체 7장 회로도](review/b1-aux-monitor/B1.5-schematic.pdf)를 함께 볼 수 있습니다.
+KiCad 9에서 [저상형 A3 공통 원본](hardware/x61_accel_a3/x61_accel.kicad_pro)과 [현행 B1.8 프로젝트](hardware/b1-cem-low-overdrive/pcie_interface_bench.kicad_pro)를 엽니다. 초도 조립 기준의 [A3 60 Ω 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf)과 [B1.8 회로도 8장](review/b1-cem-low-overdrive/B1.8-schematic.pdf)이 있습니다.
 
 | 자료 | 내용 |
 |---|---|
@@ -55,7 +55,7 @@ KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1.5 BOM·실장 좌표 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
+| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1.8 BOM·실장 좌표 ZIP](review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.
@@ -66,6 +66,6 @@ KiCad 9에서 [저상형 A3 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 
-PowerShell에서 `./scripts/validate.ps1`과 `./scripts/validate_interface_bench.ps1`을 실행합니다. 보고서에서 ERC, DRC, 미연결과 회로도 대조를 확인합니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
+B1.8의 ERC·DRC·넷리스트는 제조 ZIP의 `Verification/`에 있습니다. PowerShell의 `./scripts/validate.ps1`과 `./scripts/validate_interface_bench.ps1`은 기존 기준판의 검증을 재현합니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
 
 원본 작업의 배포 라이선스는 아직 정하지 않았습니다. 포함된 심볼·모델의 출처와 권리 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)를 확인합니다.

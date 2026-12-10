@@ -16,7 +16,7 @@
 
 ## 파일 검증 해석
 
-저상형 A3와 B1.2의 PDF·넷리스트는 KiCad 회로도와 대조합니다. CAM·실장 좌표·조립 모델은 각 PCB에서 내보낸 결과와 대조합니다. 실물 검증에는 A3·B1 초기 검증 절차의 시험 접점과 순서를 사용합니다. [현행 A3·B1.2 검증 결과](validation-results.md) · [A3의 P0–P2 판정](a3-review-findings.md) · [B1 검사](bench-routing.md) · [A3·B1 초기 검증 절차](a3-b1-bring-up.md)
+저상형 A3와 B1.8의 PDF·넷리스트는 KiCad 회로도와 대조합니다. CAM·실장 좌표·조립 모델은 각 PCB에서 내보낸 결과와 대조합니다. 실물 검증에는 A3·B1 초기 검증 절차의 시험 접점과 순서를 사용합니다. [A3·B1.8 검증 결과](validation-results.md) · [A3의 P0–P2 판정](a3-review-findings.md) · [B1 검사](bench-routing.md) · [A3·B1 초기 검증 절차](a3-b1-bring-up.md)
 
 ## 제작 전 검토
 
