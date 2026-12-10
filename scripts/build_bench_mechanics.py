@@ -295,7 +295,7 @@ def mesh(shape):
     data=vtk.vtkPolyData();data.SetPoints(points);data.SetPolys(triangles)
     normals=vtk.vtkPolyDataNormals();normals.SetInputData(data);normals.SetFeatureAngle(40);normals.Update();return normals.GetOutput()
 
-def render(items,path,top=False):
+def render(items,path,top=False,carrier_revision='B1.2'):
     renderer=vtk.vtkRenderer();renderer.SetBackground(.96,.97,.99)
     for data,color,opacity in items:
         mapper=vtk.vtkPolyDataMapper();mapper.SetInputData(data)
@@ -310,17 +310,17 @@ def render(items,path,top=False):
     capture=vtk.vtkWindowToImageFilter();capture.SetInput(win);capture.SetInputBufferTypeToRGB();capture.ReadFrontBufferOff();capture.Update()
     writer=vtk.vtkPNGWriter();writer.SetFileName(str(path));writer.SetInputConnection(capture.GetOutputPort());writer.Write();win.Finalize()
     # Keep the source / envelope distinction visible when an image is shared alone.
-    annotate_render(path)
+    annotate_render(path, carrier_revision)
 
-def annotate_render(path):
+def annotate_render(path, carrier_revision):
     from PIL import Image,ImageDraw,ImageFont
     pic=Image.open(path);draw=ImageDraw.Draw(pic)
     mode='MINI' if '-mini-' in Path(path).name else 'CEM'
     title=ImageFont.truetype('C:/Windows/Fonts/arialbd.ttf',34)
     small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
-    draw.rectangle((55,30,1745,135),fill=(245,247,252))
-    draw.text((75,42),'B1 / '+mode+' DOCK ASSEMBLY',font=title,fill='#23364b')
-    line = ('Low-profile A3 + B1 + Pi 5 | blue FFC: route envelope | nominal spacer geometry'
+    draw.rectangle((55,30,1745,157 if mode=='CEM' else 135),fill=(245,247,252))
+    draw.text((75,42),carrier_revision+' / '+mode+' DOCK ASSEMBLY',font=title,fill='#23364b')
+    line = ('Low-profile A3 + Pi 5 | blue FFC: route envelope | nominal spacer geometry'
             if mode == 'MINI' else 'Actual Pi5 + KiCad geometry | blue FFC: route envelope | nominal spacer geometry')
     draw.text((75,87),line,font=small,fill='#42566d')
     if mode=='CEM':
@@ -416,14 +416,45 @@ def model_geometry_checks(pi,carrier,card):
             'step_body_note':'Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.',
             'validation_scope':'OCP solid validity, mounting datums and vertical base clearance. Local Mini interface results exclude production tolerances and physical fit.'}
 
+
+def source_warning_connector_checks(carrier_offset):
+    _, models = read_step_instances(TMP/'carrier-actual.step')
+    if 'JG1' not in models:
+        return None
+    fitted = {ref: transform(shape, carrier_offset) for ref, (_, shape) in models.items()}
+    header = fitted.pop('JG1')
+    x0, y0, _, x1, y1, _ = bbox(header)
+    # JST XH top entry mates at 9.8 mm above the PCB per the series datasheet.
+    # Allow vertical withdrawal and a turn above the nearest edge (plate Y=220).
+    mated_height = 9.8
+    service_height = 20.0
+    insertion = box(x0, y0, PCB_TOP + 7, x1-x0, y1-y0, service_height-7)
+    wire_exit = box(x0, y0, PCB_TOP + mated_height, x1-x0, 222-y0, service_height-mated_height)
+    return {
+        'header_step_bounds_on_plate_mm': bbox(header),
+        'JST_mated_height_above_pcb_mm': mated_height,
+        'allocated_service_height_above_pcb_mm': service_height,
+        'vertical_plug_envelope_to_fitted_carrier': nearest_clearance({'JG1 insertion': insertion}, fitted),
+        'wire_exit_envelope_to_fitted_carrier': nearest_clearance({'JG1 wire exit': wire_exit}, fitted),
+        'service_exit_direction': 'Positive plate Y, across the nearest carrier edge',
+        'scope': 'Nominal open-bench CAD envelope. Confirm plug grip, exact lead bend, and cover clearance on hardware.',
+    }
+
+
 def main():
-    global OUT
+    global OUT, TMP, CARRIER_PCB
     parser=argparse.ArgumentParser()
-    parser.add_argument('--output',type=Path,default=OUT)
+    parser.add_argument('--output',type=Path)
+    parser.add_argument('--carrier-pcb',default=CARRIER_PCB,help='Carrier PCB path relative to the repository')
     parser.add_argument('--skip-render',action='store_true')
     parser.add_argument('--skip-assembly-step',action='store_true')
     args=parser.parse_args()
-    OUT=args.output.resolve()
+    if args.carrier_pcb != CARRIER_PCB:
+        if args.output is None:
+            parser.error('--carrier-pcb requires --output to identify the assembly revision')
+        TMP = TMP/Path(args.carrier_pcb).parent.name
+    CARRIER_PCB=args.carrier_pcb
+    OUT=(args.output or OUT).resolve()
     OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
     (OUT/'vendor').mkdir(exist_ok=True)
     assert PI_ZIP.exists(),'Download official Pi5 STEP ZIP into '+str(PI_ZIP)
@@ -464,6 +495,10 @@ def main():
     card=transform(card,card_offset)
     geometry_checks['mini_card_support_alignment'] = alignment
     geometry_checks['mini_mated_interface'] = mini_interface_checks(alignment, carrier_offset, card_offset)
+    source_warning = source_warning_connector_checks(carrier_offset)
+    if source_warning:
+        geometry_checks['source_warning_connector'] = source_warning
+    carrier_revision = 'B1.9' if Path(CARRIER_PCB).parent.name == 'b1-source-power-good' else 'B1.2'
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]
     for ref in ('H3','H4','H5','H6'):
@@ -489,8 +524,8 @@ def main():
                 # Separate declared planning envelope, NOT a selected DUT model.
                 reference=box(10,142.2,18,160,1.6,111.15);items.append((mesh(reference),COLORS['reference'],.18))
                 write_step(OUT/'REFERENCE-cem-short-card-envelope.step',reference)
-            render(items,OUT/('assembly-'+mode+'-oblique.png'))
-            render(items,OUT/('assembly-'+mode+'-top.png'),top=True)
+            render(items,OUT/('assembly-'+mode+'-oblique.png'),carrier_revision=carrier_revision)
+            render(items,OUT/('assembly-'+mode+'-top.png'),top=True,carrier_revision=carrier_revision)
         results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
     report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':MINI_SUPPORT_MM,'mini_support_tolerance':MINI_SUPPORT_TOLERANCE_MM,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
     report['geometry_checks']=geometry_checks

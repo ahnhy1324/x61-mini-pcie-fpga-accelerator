@@ -4,7 +4,7 @@
 
 첫 화면의 [A3 60 Ω 초도판](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A와 FB3–FB5의 60 Ω 비드를 포함한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
 
-[B1.9 초도 벤치](../review/index.html#b1-source-power-good)에서 Mini·CEM 전원 감시 9장 회로도, 4층 Gerber, 조립 STEP과 JG1 주변 CAM 중첩을 확인합니다. [전기·제조 검증](data/b1-source-power-good-checks.json) · [타이밍과 실측](manufacturing/b1-source-power-good.md)
+[B1.9 초도 벤치](../review/index.html#b1-source-power-good)에서 Mini·CEM 전원 감시 9장 회로도, 4층 Gerber, 두 가지 Pi 장착 위치의 전체 조립 STEP과 JG1 주변 CAM 중첩을 확인합니다. [전기·제조 검증](data/b1-source-power-good-checks.json) · [타이밍과 실측](manufacturing/b1-source-power-good.md) · [B1.9 전체 조립과 JG1 공간](bench-mechanical-design.md#b19-전체-조립과-jg1-작업-공간)
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 
@@ -87,7 +87,7 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py`도 실행한 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP을 읽고 KiCad STEP을 내보냅니다. 전체 MINI/CEM 조립 STEP은 저상형 A3와 B1.2 기준 캐리어의 모델입니다. B1.9 캐리어 실장 STEP은 B1.9 제조 검토 ZIP에 있습니다. [MINI/CEM 기준 조립 STEP](../review/index.html#overview) · [B1.9 캐리어 STEP ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [기구 재현 조건](bench-mechanical-design.md)
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py --carrier-pcb hardware/b1-source-power-good/pcie_interface_bench.kicad_pcb --output review/b1-source-power-good/mechanics`로 B1.9의 전체 Mini/CEM 조립을 내보낸 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP과 KiCad 3D 모델을 사용합니다. [B1.9 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b19-전체-조립과-jg1-작업-공간)
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. A3 60 Ω·B1.9 ZIP으로 시트 미리보기를 갱신한 뒤 `build_review.py --refresh-index`를 실행합니다.
 

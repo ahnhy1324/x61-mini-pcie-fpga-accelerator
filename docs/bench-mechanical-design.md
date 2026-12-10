@@ -10,6 +10,14 @@ B1.4에서는 캐리어의 새 Mini 감시 부품을 장착 A3, 체결 외형 �
 
 B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm 체결 외형의 명목 간격을 확인했다. [B1.5 STEP 검증](data/b1-aux-mechanical.json) · [B1.5 캐리어 및 조립 STEP](manufacturing/b1-aux-monitor.md)
 
+## B1.9 전체 조립과 JG1 작업 공간
+
+현행 B1.9 캐리어를 같은 베이스에 올려 저상형 A3와 Pi 5의 Mini 위치, Pi 5와 브래킷의 CEM 위치를 각각 조립했다. FFC의 명목 할당 길이는 양쪽 모두 **47.0181 mm**이며 50 mm 케이블의 삽입분을 포함한다. 일반 PCIe 렌더의 반투명 카드는 DUT 공간 확인에 쓰는 외형이다. STEP에는 실제 캐리어·브래킷·베이스·Pi가 들어 있으며 케이블은 이미지에서 경로로 표시했다. [Mini 전체 STEP](../review/b1-source-power-good/mechanics/assembly-mini.step.zip) · [CEM 전체 STEP](../review/b1-source-power-good/mechanics/assembly-cem.step.zip) · [검토 화면](../review/index.html#b1-source-power-good)
+
+JG1의 XH 플러그 체결 높이는 보드 상면 기준 9.8 mm다. 상면에서 20 mm까지 위로 뽑는 작업 공간과 가까운 보드 바깥쪽으로 전선을 빼는 공간을 잡았다. 명목 STEP에서 두 공간의 가장 가까운 실장 부품은 JP2다. 두 공간과 JP2 사이의 최단 간격은 각각 **2.48 mm**와 **3.35 mm**다. 플러그를 잡는 손·공구, 실제 전선 굽힘과 적용할 커버 높이는 조립 시 확인한다. [기구 검사 수치](../review/b1-source-power-good/mechanics/mechanics.json) · [JST XH 조립 치수](https://www.jst.com/wp-content/uploads/2021/01/eXH-new.pdf#page=1)
+
+Mini 조립에서 A3와 JM1 사이의 최근접 실장품은 R120이며 명목 간격은 1.20 mm다. H2의 나사 머리·와셔 외형과 U30 사이에는 0.946 mm가 있다. JM1 공급사 STEP을 하나의 솔리드로 읽으면 A3 삽입부와 2.248 mm³가 겹친다. 접점의 변형량과 카드를 눕히는 삽입 동작은 이 모델에서 측정할 수 없어, 카드 끝까지 삽입한 상태의 접점 자국·체결·휨을 실물에서 확인한다. [Mini 삽입 검사 항목](a3-b1-bring-up.md#1-전원-연결과-기준-dut-확인)
+
 ## 부품과 제조 도면
 
 | 품목 | 설계 | 파일 |
