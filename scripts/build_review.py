@@ -85,6 +85,9 @@ def write_index(data):
                                      'label': 'In5.Cu IO 1.8 V 서쪽 공급부 전후',
                                      'path': 'a3-direct-monitor/a3-io-in5-comparison.png',
                                  }, {
+                                     'label': 'In2.Cu SERDES 1.1 V 중앙 공급부 전후',
+                                     'path': 'a3-direct-monitor/a3-serdes-in2-comparison.png',
+                                 }, {
                                      'label': '보정 드릴 간격 전후 비교',
                                      'path': 'assets/manufacturing/a3-tps3898-hole-spacing.svg',
                                  }, {

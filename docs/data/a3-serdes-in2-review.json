@@ -1,0 +1,181 @@
+{
+  "geometry": {
+    "zone_name": "SERDES_1V1 In2.Cu shaped central feed",
+    "extent_mm": [
+      113.55,
+      92.8,
+      115.22,
+      99.49
+    ],
+    "filled_area_mm2": 6.551753406768997,
+    "min_foreign_copper_mm": 0.15050000000000807,
+    "nearest_copper_net": "JTAG_ISOLATE_N",
+    "min_foreign_drill_mm": 0.2704999999999984,
+    "nearest_drill_net": "JTAG_ISOLATE_N",
+    "narrow_local_horizontal_section_mm": {
+      "before": 0.29999999999999716,
+      "after": 0.38700000000000045
+    },
+    "after_connected_with_edge_erosion_mm": [
+      [
+        0.09,
+        true
+      ],
+      [
+        0.125,
+        true
+      ],
+      [
+        0.15,
+        true
+      ],
+      [
+        0.17,
+        true
+      ],
+      [
+        0.18,
+        true
+      ],
+      [
+        0.19,
+        true
+      ],
+      [
+        0.2,
+        false
+      ]
+    ],
+    "adjacent_nets_with_changed_copper": 0
+  },
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "schematic_nets_compared": 425,
+  "schematic_sheets": 17,
+  "tracks_removed": 25,
+  "off_angle_before": 419,
+  "off_angle_after": 419,
+  "two_track_turns_gt_45p1": 0,
+  "cam": {
+    "REVIEW_ONLY_x61_accel-B_Cu.gbr": {
+      "previous_primitives": 2639,
+      "current_primitives": 2639,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-B_Mask.gbr": {
+      "previous_primitives": 650,
+      "current_primitives": 650,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-B_Paste.gbr": {
+      "previous_primitives": 648,
+      "current_primitives": 648,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-B_Silkscreen.gbr": {
+      "previous_primitives": 946,
+      "current_primitives": 946,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-Edge_Cuts.gbr": {
+      "previous_primitives": 20,
+      "current_primitives": 20,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-F_Cu.gbr": {
+      "previous_primitives": 2475,
+      "current_primitives": 2475,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-F_Mask.gbr": {
+      "previous_primitives": 642,
+      "current_primitives": 642,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-F_Paste.gbr": {
+      "previous_primitives": 585,
+      "current_primitives": 585,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-F_Silkscreen.gbr": {
+      "previous_primitives": 1564,
+      "current_primitives": 1564,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-In1_Cu.gbr": {
+      "previous_primitives": 674,
+      "current_primitives": 674,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-In2_Cu.gbr": {
+      "previous_primitives": 1421,
+      "current_primitives": 1397,
+      "same_geometry": false
+    },
+    "REVIEW_ONLY_x61_accel-In3_Cu.gbr": {
+      "previous_primitives": 1403,
+      "current_primitives": 1403,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-In4_Cu.gbr": {
+      "previous_primitives": 1311,
+      "current_primitives": 1311,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-In5_Cu.gbr": {
+      "previous_primitives": 1436,
+      "current_primitives": 1436,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-In6_Cu.gbr": {
+      "previous_primitives": 693,
+      "current_primitives": 693,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-NPTH.drl": {
+      "previous_primitives": 2,
+      "current_primitives": 2,
+      "same_geometry": true
+    },
+    "REVIEW_ONLY_x61_accel-PTH.drl": {
+      "previous_primitives": 654,
+      "current_primitives": 654,
+      "same_geometry": true
+    }
+  },
+  "native_CAM_drills_and_slots_matched": 656,
+  "ipc_pad_and_via_records_compared": 1950,
+  "type_vii_land_radii_compared": 1344,
+  "sensitive_reference_windows_compared": 60,
+  "mechanical": {
+    "step_components": 273,
+    "placement_csv_items": 273,
+    "laminate_shape_and_volume_matched": true,
+    "component_names_bounds_and_volumes_matched": true
+  },
+  "voltage": {
+    "coarse": {
+      "before": {
+        "FB3_2_to_U1_U6_mOhm": 15.342457244341231,
+        "U1_U6_below_NT3_at_100mA_mV": 0.0
+      },
+      "after": {
+        "FB3_2_to_U1_U6_mOhm": 14.98698514175595,
+        "U1_U6_below_NT3_at_100mA_mV": 0.0
+      }
+    },
+    "fine": {
+      "before": {
+        "FB3_2_to_U1_U6_mOhm": 15.386512910178588,
+        "U1_U6_below_NT3_at_100mA_mV": 0.0
+      },
+      "after": {
+        "FB3_2_to_U1_U6_mOhm": 15.02197327462797,
+        "U1_U6_below_NT3_at_100mA_mV": 0.0
+      }
+    }
+  },
+  "note": "The IPC-D-356 fresh KiCad export was compared by location, drill, land and net. The KiCad 9 via mask field was repaired from the board tenting settings. All IPC-D-356 records then matched the previous verified deliverable."
+}
