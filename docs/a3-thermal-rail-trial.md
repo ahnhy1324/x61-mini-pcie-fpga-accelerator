@@ -134,6 +134,10 @@ LP5912-Q1의 1.8 V 출력 ±3% 사양은 입력 2.30–6.50 V와 출력 부하 1
 
 120 Ω 비드를 실장하는 대조판에서 ERC 17장, PCB DRC, 미연결, 회로도 대조는 모두 0건이다. 기존 U46의 1,316개 핀–넷 소속과 공급·감지선 25개 개방 시험 결과가 일치한다. 새 Gerber 15개와 PTH 661개·NPTH 2개를 독립 파서로 대조했다. 수정된 구매 BOM과 실장 좌표, 다시 내보낸 STEP의 실장 위치 281개도 일치한다. [U46 120 Ω 대조판 KiCad·회로도 17장·CAM·BOM/CPL·STEP](../review/a3-direct-monitor/A3-thermal-window-loaded-review.zip) · [Sheet 16 PDF](../review/a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf)
 
+## U46 분압기 정밀화 시험판
+
+R168–R170 세 자리에 1.05 kΩ / 49.9 Ω / 274 Ω, ±0.1% / ±25 ppm/K를 적용한 별도 실장판을 만들었다. 센서 쪽 저전압 차단 문턱은 1.633–1.705 V이며 부하 상태에서 복귀 여유는 22.3 mV다. 새 17장 회로도, 제조 파일, BOM, 좌표, 조립 STEP을 대조했다. 실제 센서 강하 시간과 반복 기동은 초도 시험에서 확인한다. [새 분압기와 비교 검증](manufacturing/a3-u46-precise-uv.md)
+
 ## U46 검토판의 60 Ω 비드
 
 U46 전용 기판의 동박으로 CORE·SERDES·RX·TX 모델을 구성하고 TX 볼 T7과 T10의 부하를 각각 계산했다. TX 동박 메시 두 해상도의 저항 행렬 차이는 최대 0.034 mΩ이었다. FB3–FB5는 TDK MPZ1608Y600BTD25, SERDES C25는 유효 17.03 µF, U3 벌크는 19.19 µF다. 총 300 mA와 TX 합계 60 mA를 넘지 않는 두 시차 부하를 사용했다. 0.5/10 µs 램프, 0–64 µs 간격 12개 및 각 소스에서 64개 비드 L·DCR 코너를 계산했다. [전체 코너·부하 재현 기록](data/a3-u46-60r-pdn.json) · [TDK MPZ1608Y600BTD25](https://product.tdk.com/en/search/emc/emc/beads/info?part_no=MPZ1608Y600BTD25)

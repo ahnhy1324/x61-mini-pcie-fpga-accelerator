@@ -1,0 +1,95 @@
+{
+  "reference_loaded_divider_threshold_V": {
+    "uv_fall": [
+      1.549996,
+      1.684172
+    ],
+    "uv_rise": [
+      1.586044,
+      1.701013
+    ],
+    "ov_rise": [
+      1.959547,
+      2.108072
+    ],
+    "ov_fall_conservative": [
+      1.900166,
+      2.108072
+    ]
+  },
+  "alternate_divider_threshold_V": {
+    "uv_fall": [
+      1.633255,
+      1.705332
+    ],
+    "uv_rise": [
+      1.671238,
+      1.722385
+    ],
+    "ov_rise": [
+      1.975258,
+      2.036408
+    ],
+    "ov_fall_conservative": [
+      1.915401,
+      2.036408
+    ]
+  },
+  "parts": {
+    "R168": {
+      "ohms": 1050.0,
+      "MPN": "RT0402BRD071K05L",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD071K05L/6616344"
+    },
+    "R169": {
+      "ohms": 49.9,
+      "MPN": "RT0402BRD0749R9L",
+      "source": "https://www.digikey.com/en/products/detail/yageo/RT0402BRD0749R9L/1069298"
+    },
+    "R170": {
+      "ohms": 274.0,
+      "MPN": "RT0402BRD07274RL",
+      "source": "https://www.digikey.ca/en/products/detail/yageo/RT0402BRD07274RL/1069165"
+    }
+  },
+  "resistor_model": {
+    "relative": 0.003125,
+    "absolute_ohm": 0.05,
+    "path_resistance_ohm": 1.0
+  },
+  "divider_current_mA": [
+    1.2658,
+    1.3539
+  ],
+  "normal_start_and_release_margin_mV": {
+    "undervoltage": 22.261,
+    "overvoltage": 60.047
+  },
+  "sense_path_drop_allowance_mV": 1.354,
+  "static_uv_before_1p6_V_mV": 31.901,
+  "time_to_use_static_margin_us_at_example_fall_rates": {
+    "0.1": 319.01,
+    "1": 31.9,
+    "10": 3.19
+  },
+  "time_table_fall_rate_units": "V/ms. Constant-rate illustrations; measure propagation at actual overdrive.",
+  "TMP303C_temperature_settings_C": {
+    "trip": 60,
+    "rearm": 50
+  },
+  "verified": {
+    "ERC": 0,
+    "DRC": 0,
+    "unconnected": 0,
+    "schematic_parity": 0,
+    "schematic_sheets": 17,
+    "same_net_count": 428,
+    "same_pin_memberships": 1316,
+    "matching_Gerber_layers": 15,
+    "matching_drill_files": 2,
+    "matching_electrical_test_records": 1982,
+    "matching_STEP_instances": 281,
+    "sensor_feed_and_sense_open_cases": 25
+  },
+  "scope": "Board rework variant with TMP303C used for thermal protection."
+}
