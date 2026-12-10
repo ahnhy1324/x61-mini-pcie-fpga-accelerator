@@ -11,6 +11,7 @@ from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from audit_card_environment import polyset
+from audit_pcb_track_angles import sharp_track_joins
 from check_card_core_monitor_connectivity import read_netlist
 from gerbonara import ExcellonFile, GerberFile
 from gerbonara.graphic_objects import Flash
@@ -162,7 +163,21 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
     ipc = (cam / f'{rev}.ipc').read_bytes().splitlines()
     via_count = sum(line[:3] in (b'307', b'317') and line[20:32] == b'VIA        M' for line in ipc)
     assert via_count == sum(n for key, n in after.items() if len(key[-1]) == 2)
+    turn_checks = {}
+    if rev == 'B1.8':
+        def by_point(board):
+            return {(row['layer'], row['net'], *row['point_mm']): row['turn_deg']
+                    for row in sharp_track_joins(board)}
+
+        previous, current = by_point(old), by_point(new)
+        new_or_sharper = [point for point, angle in current.items()
+                          if angle > previous.get(point, 45.1) + 0.000001]
+        assert not new_or_sharper, new_or_sharper
+        turn_checks = {'turns_over_45p1_degrees': len(current),
+                       'turns_over_45p1_degrees_in_B1_7': len(previous),
+                       'new_or_sharper_turns_over_45p1_degrees': len(new_or_sharper)}
     return {'gerbers': len(layers), 'drills': drill_hits, 'compared_top_pad_centers': pads,
+            **turn_checks,
             **({'U8_adjacent_land_gaps_mm': fine_pitch_land_gaps} if fine_pitch_land_gaps else {}),
             'unchanged_PCIe_REFCLK_tracks_and_vias': sum(signal_tracks(after).values()),
             'plane_delta_in_PCIe_REFCLK_corridor_mm2': planes, 'ipc_vias': via_count,
