@@ -56,11 +56,14 @@ def calculate():
     main_options = dict(error_v=TOTAL_LT1715_ERROR_V, current_a=LT1715_AND_SWITCH_CURRENT_A,
                         electronics_ns=RAIL_OUTPUT_PATH_NS, overdrives_mv=(5, 10, 50))
     main = evaluate(1540, 464, PRECISION_RESISTOR_ERROR, 12, 12.96, 11.04, 9.70, **main_options)
-    logic = evaluate(88.7, 499, GENERAL_RESISTOR_ERROR, 3.3, 3.60, 3.00, 2.50, **main_options)
-    aux = evaluate(88.7, 499, GENERAL_RESISTOR_ERROR, 3.3, 3.60, 3.00, 2.50,
+    logic = evaluate(88.7, 499, GENERAL_RESISTOR_ERROR, 3.3, 3.597, 3.003, 2.50, **main_options)
+    aux = evaluate(88.7, 499, GENERAL_RESISTOR_ERROR, 3.3, 3.597, 3.003, 2.50,
                    error_v=.026, electronics_ns=RAIL_OUTPUT_PATH_NS)
     slow = {'12V': slow_threshold(20000, 1000), '3.3V': slow_threshold(4750, 1000),
             '3.3Vaux_optional': slow_threshold(47500, 10000)}
+    # Table 3 sets the exact lower normal bound. Figure 10 gives the
+    # rounded 3.00 V upper limit for the monitor's trip window.
+    assert max(logic['trip_band_V'][1], aux['trip_band_V'][1]) < 3.00
     for name, data in [('12V', main), ('3.3V', logic), ('3.3Vaux_optional', aux)]:
         assert slow[name][1] < data['trip_band_V'][0]
     return {

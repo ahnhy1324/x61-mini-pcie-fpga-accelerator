@@ -8,7 +8,7 @@ from math import isfinite
 from pathlib import Path
 
 
-RAIL_LOWER_V = {"12V": 11.04, "3.3V": 3.0, "3.3Vaux": 3.0}
+RAIL_LIMITS_V = {"12V": (11.04, 12.96), "3.3V": (3.003, 3.597), "3.3Vaux": (3.003, 3.597)}
 P1_RAIL = {"12V": "TP1-TP2", "3.3V": "TP3-TP4", "3.3Vaux": "TP5-TP6"}
 PERST_LOW_V = .8
 PERST_HIGH_V = 2.0
@@ -44,8 +44,10 @@ def result(status, reason, **measurements):
 
 def assess(samples, rail, rail_error, perst_error, deskew):
     end = samples[-1][0]
-    lower = RAIL_LOWER_V[rail]
-    if samples[0][1] <= lower + rail_error or samples[0][2] - perst_error < PERST_HIGH_V:
+    lower, upper = RAIL_LIMITS_V[rail]
+    _, initial_rail, initial_perst = samples[0]
+    if not (lower + rail_error < initial_rail <= upper - rail_error
+            and initial_perst - perst_error >= PERST_HIGH_V):
         return result("indeterminate", "capture must start with a valid rail and PERST# high")
     rail_nominal = falling_crossing(samples, 1, lower)
     if rail_nominal is None:
@@ -103,7 +105,7 @@ def assess(samples, rail, rail_error, perst_error, deskew):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("capture", type=Path)
-    parser.add_argument("--rail", choices=RAIL_LOWER_V, required=True)
+    parser.add_argument("--rail", choices=RAIL_LIMITS_V, required=True)
     parser.add_argument("--rail-error-v", type=float, required=True)
     parser.add_argument("--perst-error-v", type=float, required=True)
     parser.add_argument("--deskew-ns", type=float, required=True)
@@ -116,7 +118,8 @@ def main():
         findings = assess(samples, args.rail, args.rail_error_v, args.perst_error_v, args.deskew_ns)
     except (OSError, TypeError, ValueError) as error:
         parser.error(str(error))
-    data = {"capture": str(args.capture), "rail": args.rail, "rail_lower_V": RAIL_LOWER_V[args.rail],
+    lower, upper = RAIL_LIMITS_V[args.rail]
+    data = {"capture": str(args.capture), "rail": args.rail, "rail_lower_V": lower, "rail_upper_V": upper,
             "power_probe": P1_RAIL[args.rail], "perst_probe": "P1.TP7 / JC1.A11",
             "perst_low_V": PERST_LOW_V, "sample_count": len(samples),
             "rail_error_V": args.rail_error_v, "perst_error_V": args.perst_error_v,

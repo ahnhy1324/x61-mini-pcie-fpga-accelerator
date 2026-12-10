@@ -12,7 +12,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[B1.5 벤치 설계 이력](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
-**B1.8**은 12 V 및 3.3 V 고속 감지에 LT1715를 적용한 4층 벤치 초도판입니다. 12 V 하강과 접점 리셋의 실제 시간은 브링업에서 확인합니다. [설계와 검증](docs/manufacturing/b1-cem-low-overdrive.md) · [시각 검토](review/index.html#b1-cem-low-overdrive) · [제조 검토 ZIP](review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
+**B1.8**은 12 V 및 3.3 V 고속 감지에 LT1715를 적용한 4층 벤치 초도판입니다. 12 V가 0.5 V/µs로 하강하면 접점 리셋까지 889.7 ns로 계산되어 CEM의 500 ns 한계를 초과합니다. 소켓 실측과 느린 전원 이상 대응이 남아 있습니다. [설계와 검증](docs/manufacturing/b1-cem-low-overdrive.md) · [시각 검토](review/index.html#b1-cem-low-overdrive) · [제조 검토 ZIP](review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
