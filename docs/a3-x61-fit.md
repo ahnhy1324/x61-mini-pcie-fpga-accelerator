@@ -2,6 +2,22 @@
 
 현행 저상형 A3의 하면 U2는 TPS259470ARPWR이다. 조립 STEP 높이 1.00 mm로 PCI Express Mini Card 하면 한도 1.35 mm까지 명목 여유 0.35 mm가 있다. 장착 검증은 X61 소켓·섀시·절연 시트를 실측한 뒤 마친다. [현행 저상형 변경과 검증](a3-u2-low-profile.md) Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
+## 60 Ω 초도판 장착 및 실크
+
+60 Ω 초도 견적 ZIP의 조립 STEP·실장 좌표·KiCad 원본을 대조해 273개 실장 참조번호와 4개 J3 슬롯을 확인했다. R1·R2·C166은 미실장이며, TP12는 표면 계측 패드다. D1·D2·D3·D5와 U30은 실장한다. [양면 장착 도면](../review/assets/manufacturing/a3-first-article-fit.svg) · [부품별 STEP·조립 외곽과 Gerber 측정](data/a3-first-article-fit.json)
+
+| 기준 | 현행 초도판 |
+| --- | --- |
+| 상면 삽입부 | 가장 가까운 조립 외곽은 R5의 4.655 mm다. 전폭 3.20 mm와 키 주변 4.20 mm 무부품 구역에 실장 부품 침범이 없다. |
+| 하면 삽입부 | R22·R120의 조립 외곽은 삽입 끝에서 5.455 mm, 최근접 STEP 몸체는 R120의 5.700 mm다. 표준 F1의 5.10 mm에 조립 외곽 여유 0.355 mm가 있다. 하우징 깊이를 5.60 mm로 가정하면 R22·R120 외곽이 각각 0.145 mm, U22 외곽이 0.020 mm 들어온다. 해당 소켓의 하우징 아래 공간도 함께 확인한다. |
+| 체결 사각 구역 | 양쪽 Ø2.60 mm 홀의 5.80 mm 사각형에서 8층 동박 침범은 0이다. 조립 외곽 최소 여유는 좌측 하면 R133 0.060 mm, 우측 상면 C130 0.085 mm다. |
+| 체결부 실크 | 좌측·우측 홀의 Ø5.80 mm 원을 기준으로 Gerber의 실제 잉크 가장자리를 검사했다. 우측 상면의 TP12 표기를 나사 밖으로 내려 `V5`로 표기했다. 우측 하면의 U40도 옮겼다. 두 지점의 명목 여유가 각각 −0.874 → +0.350 mm, +0.020 → +0.179 mm다. |
+| J3와 하면 높이 | Hirose STEP과 라미네이트의 명목 공통 체적은 0 mm³이다. 셸은 라미네이트 하면에서 0.351 mm 돌출한다. 세 60 Ω 비드는 최대 몸체 STEP 기준 각각 1.035 mm 돌출한다. 0805 C94·C132·C133·C137–C139의 공용 모델은 1.335 mm 돌출하고, 발주 품번의 몸체 상한은 0.95 mm다. |
+
+양쪽 실크의 Gerber와 CAD 비교를 갱신했다. 120 Ω 편집 기준판과 60 Ω 초도판의 DRC·미연결·회로도 대조는 모두 0건이다. 동박 8층, 마스크 2층, 페이스트 2층, 외곽 및 PTH/NPTH는 같은 가공 명령을 사용한다. [검토 화면](../review/index.html#current-x61-fit)
+
+장착 실측은 AC와 배터리를 분리하고 진행한다. 양쪽 스탠드오프 안착면을 기준으로 CN10 플라스틱 하우징의 깊이와 높이, 나사 머리의 실제 외경, J3 셸과 하부 섀시·절연 시트의 최소 거리 및 PCB 휨을 기록한다. 처음에는 체결하지 않은 기판으로 삽입 궤적을 확인하고, 두 나사를 끼운 뒤 같은 지점의 여유를 다시 본다. TP12는 보드 밖 USB-C 시험에 사용한다. [X61 실물 확인](host-validation.md) · [Hirose 접합 및 스텐실 지침 §4.3–4.4](https://www.hirose.com/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=Guideline&lang=en&documentid=CX90M-16P_4800513000_Design%20Guide_En) · [Mini Card Figure 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19)
+
 ## 저상형 A3와 U46 조립 STEP 비교
 
 | 두 모델에서 일치한 측정 | 명목 치수 |

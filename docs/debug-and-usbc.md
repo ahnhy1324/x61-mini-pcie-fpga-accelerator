@@ -39,7 +39,7 @@ LED에는 제조사 권장 치수의 local footprint `x61:LED_Kingbright_APT1608
 | TP12–19 | USB VBUS·AUX·CC·PWREN·ARM·SELECT·OE | 상세 핀 대응은 USB 문서 참조; TP14는 아래의 0.5mm 미세 프로브 대상 |
 | TP30–34 | USB main 허용·fault·3.3V·선택 입력·슬롯 선택 | source 회로 측정 |
 
-최종 실크에서 **VB5 화살표는 TP12 / USB_VBUS_5V**, **3V3 화살표는 TP13 / USB_AUX3V3**를 가리킨다. TP13의 이전 실크 별칭 `U33`을 `3V3`로 명확히 했으며, 부품 번호 **U33(TPS2117)**은 그대로다. [프로브 매핑 데이터](data/card-probe-legends.json)는 해당 TP·net·실크 drawing UUID를 연결한다. 조립 지도는 입력 PCB에 실제 저장된 글자를 표시하므로 이전 PCB의 TP13은 `U33`, 최종 실크를 반영한 PCB는 `3V3`로 검색·확인한다.
+현행 저상형 A3에서 **V5는 J3 오른쪽 TP12 / USB_VBUS_5V**이며, **3V3 화살표는 삽입부 가까이 있는 TP13 / USB_AUX3V3**를 가리킨다. TP12가 상단으로 이동하기 전에 사용하던 `VB5` 문자는 제거했다. 하단 `PRG` 부근은 구성 계측점 구역이다. 이전 판의 실크와 대조할 때는 보드 리비전과 TP 번호를 함께 확인한다. [현행 프로브 매핑](data/card-probe-legends.json) · [양면 장착과 실크](a3-x61-fit.md#60-ω-초도판-장착-및-실크)
 
 **TP14 / CC1은 USB_CC_HIGH_N 측정점**이며, 승인된 수동 배치에서 전면 좌표 `(104.94, 107.315)mm`로 옮겼다. 노출 원형 패드는 **지름 0.5mm**, courtyard 외경은 선폭을 포함해 1.05mm이며 미세 침형 프로브를 사용한다. `x61:TestPoint_Pad_D0.5mm_FineProbe`는 부품이 없는 PCB 구리 패드로 paste·구매 MPN·실장 높이를 부여하지 않는다. CC1 리더선이 새 패드를 가리킨다. 실제 조립품에서 인접 핀에 닿지 않는 접촉성과 접근 공간을 확인해야 하며, 기존 1mm 패드와 같은 프로브 접촉 허용폭을 가정하지 않는다.
 

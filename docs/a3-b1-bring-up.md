@@ -86,7 +86,7 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 ## 3. 외부 USB-C와 JTAG
 
-A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`, `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)
+A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 한다. 두 플러그 방향과 기본 전류/1.5 A/3.0 A 광고, 브리지 열거 전후, suspend/resume을 관측한다. `TP12 VBUS`(실크 `V5`), `TP13 AUX3V3`, `TP14 OUT1`, `TP15 OUT2`, `TP16 PWREN#`, `TP30 MAIN_EN`, `TP31 MAIN_FAULT#`, `TP32 MAIN_3V3`를 기록한다. 기본 전류 또는 suspend에서 FPGA 주전원이 올라오면 합격 처리하지 않는다. [USB-C 모드 표와 생산 EEPROM 조건](usb-c-hardware-design.md#전원-허용-조건과-전류) · [TI 전류 광고 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)
 
 1.5 A를 광고하고 USB 데이터를 전달하는 소스로, 커넥터에서 4.75 V와 4.40–4.50 V를 재현한다. 분리 상태의 카드에서 VBUS 전류, U31.6(입력)·.1(출력), U32.2·.6, U33.6, TP30·TP31을 기록한다. U33.6이 부하 중 3.003 V 이상인지 확인하고, U40.1·.6과 U11.40에서 연결 순간의 돌입, 브리지 전압, 분리 직후 잔류 및 반복 연결 때의 열거도 기록한다. 주분기 허가 직후 재열거·반복 기동·FAULT를 기록한다. 연결 중 광고를 기본 전류로 낮췄을 때 MAIN_EN 하강과 주 분기 차단을 확인한다. [전류 예산과 저전압 조건](usb-c-hardware-design.md#전원-허용-조건과-전류)
 
