@@ -18,6 +18,7 @@ FAB_SOURCE = ROOT / 'review/a3-tps3898-cam-assembly-rfq.zip'
 ASSEMBLY_SOURCE = ROOT / 'review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip'
 OUTPUT = ROOT / 'review/a3-60r-first-article-rfq.zip'
 FACTORY_DOC = ROOT / 'docs/manufacturing/a3-tps3898-factory-rfq.md'
+EDGE_COUPON = ROOT / 'review/A3-C3-edge-coupon.zip'
 BEADS = {'FB3', 'FB4', 'FB5'}
 FIRST_ARTICLE = 'MPZ1608Y600BTD25'
 REFERENCE = 'MPZ1608S121ATDH5'
@@ -188,9 +189,16 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
         drc = json.loads(files['Checks/drc.json'])
         assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
         assert all(not drc[name] for name in ('violations','unconnected_items','schematic_parity'))
-        for member in ('Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip'):
+        files['Coupon/' + EDGE_COUPON.name] = EDGE_COUPON.read_bytes()
+        for member in ('Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip',
+                       'Coupon/' + EDGE_COUPON.name):
             with ZipFile(BytesIO(files[member])) as coupon:
                 assert coupon.testzip() is None
+                if member.endswith(EDGE_COUPON.name):
+                    edge = json.loads(coupon.read('Checks/C3-geometry.json'))
+                    assert edge['drc'] == 0 and edge['matched_product_contacts'] == 52
+                    assert edge['individual_mask_apertures'] == edge['isolated_ipcd356_contact_nets'] == 52
+                    assert edge['key_width_mm'] == 1.50 and edge['key_depth_mm'] == 4.00
         margins = json.loads(files['Checks/A3-C25-load-margins.json'])
         selected = [row for row in margins['curve_based_comparison'] if row['assembly'] == 'base_all_60R']
         assert len(selected) == 2
@@ -198,6 +206,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR):
                    for key in ('monitor_margin_mV','operating_upper_margin_mV'))
         request = FACTORY_DOC.read_bytes()
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
+        assert ('Coupon/' + EDGE_COUPON.name).encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
         files.update(sourcing_files(sourcing_directory, files))
         files['Checks/first-article-configuration.json'] = (

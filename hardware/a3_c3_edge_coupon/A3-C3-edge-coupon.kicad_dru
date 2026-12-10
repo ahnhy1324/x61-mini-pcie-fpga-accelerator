@@ -1,0 +1,4 @@
+(version 1)
+(rule "Mini Card coupon mating fingers"
+  (condition "A.Type == 'Pad' && A.memberOfFootprint('J1')")
+  (constraint edge_clearance (min 0.15mm)))
