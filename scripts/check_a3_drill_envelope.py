@@ -225,6 +225,42 @@ def board_copper_screen(board, layers, vias, holes, filled):
     } for tool in TOOLS]
 
 
+def write_all_via_screen(board, cam_report, filled, output):
+    layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
+    vias = {xy(via.GetPosition()): via for via in board.GetTracks() if via.Type() == pcb.PCB_VIA_T}
+    centers = {tuple(row['native']['center_mm']): tuple(row['imported']['center_mm'])
+               for row in cam_report['cam']['drill_geometry_comparison']['matches']}
+    nearest = foreign_copper(board, layers, {center: via.GetNetname() for center, via in vias.items()},
+                             search_radius=1.1)
+    rows = []
+    for center, via in sorted(vias.items()):
+        cam_x, cam_y = centers[center]
+        diameter = pcb.ToMM(via.GetDrillValue())
+        land = pcb.ToMM(via.GetWidth(pcb.F_Cu))
+        distance, layer, net, feature = nearest[center]
+        center_error = dist(center, (cam_x, cam_y))
+        row = {'CAD x mm': center[0], 'CAD y mm': center[1], 'CAM x mm': cam_x, 'CAM y mm': -cam_y,
+               'via': label(via), 'net': via.GetNetname(), 'design d mm': diameter, 'land d mm': land,
+               'Type VII': center in filled, 'layer': layer, 'foreign net': net, 'feature': feature}
+        for tool in TOOLS:
+            added = tool - SMALL
+            factor = f'+ {round(added * 1000)}um'
+            radius = (diameter + added) / 2
+            ring = land / 2 - radius - center_error
+            row.update({
+                f'gap {factor}': round(distance - radius, 8),
+                f'ring {factor}': round(ring, 8),
+                f'land room {factor}': round(distance - radius - ANNULUS - ILLUSTRATIVE_RADIAL_LOSS
+                                             - center_error - PROJECT_COPPER_GAP, 8),
+                f'remaining manufacturing loss {factor}': round(ring - ANNULUS, 8),
+            })
+        rows.append(row)
+    with output.open('w', encoding='utf-8', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def measure(board, pcb_sha, package=REVIEW):
     assert board.GetCopperLayerCount() == 8
     layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
@@ -490,6 +526,7 @@ def main():
     parser.add_argument('--svg', required=True, type=Path)
     parser.add_argument('--pcb', type=Path, default=BOARD)
     parser.add_argument('--package', type=Path, default=REVIEW)
+    parser.add_argument('--all-via-csv', type=Path, help='Write the coordinate-level all-via process screen')
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.pcb))
     rows, evidence, residual, pairs, board_pairs, copper_cases, hole_count = measure(
@@ -501,6 +538,12 @@ def main():
     args.svg.write_bytes(diagram)
     report['diagram_sha256'] = digest(diagram)
     args.json.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8', newline='\n')
+    if args.all_via_csv:
+        with ZipFile(args.package) as archive:
+            cam_report = json.loads(archive.read('Evidence/fabrication.json'))
+            filled = {(float(row['CAD X mm']), float(row['CAD Y mm'])) for row in csv.DictReader(
+                StringIO(archive.read('Evidence/A3-via-in-pad.csv').decode('utf-8-sig')))}
+        write_all_via_screen(board, cam_report, filled, args.all_via_csv)
     print(f"{len(rows)} vias, {report['type_vii_count']} Type VII, {report['cam_copper_layers_cross_checked']} copper layers")
 
 
