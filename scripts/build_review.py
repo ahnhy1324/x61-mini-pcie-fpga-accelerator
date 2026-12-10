@@ -51,17 +51,17 @@ def check_package_sheets(sheet_index, key, expected_count, native):
             if (original.read_bytes().replace(b'\r\n', b'\n')
                     != archive.read(f'{directory}/{original.name}').replace(b'\r\n', b'\n')):
                 raise ValueError(f'{key}: update the KiCad package after editing {original.name}')
-        if key == 'bench-b18':
+        if key == 'bench-b19':
             pcb = native / 'pcie_interface_bench.kicad_pcb'
             if pcb.read_bytes().replace(b'\r\n', b'\n') != archive.read(f'{directory}/{pcb.name}').replace(b'\r\n', b'\n'):
-                raise ValueError('Update the B1.8 CAM and KiCad package after editing the PCB')
+                raise ValueError('Update the B1.9 CAM and KiCad package after editing the PCB')
     return sheets
 
 
 def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
     sheets = check_package_sheets(sheet_index, 'card-a3', 17, ROOT / 'hardware/x61_accel_a3')
-    bench_sheets = check_package_sheets(sheet_index, 'bench-b18', 8, ROOT / 'hardware/b1-cem-low-overdrive')
+    bench_sheets = check_package_sheets(sheet_index, 'bench-b19', 9, ROOT / 'hardware/b1-source-power-good')
     artwork_dir = 'assets/artwork/card-tps3898'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']

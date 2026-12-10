@@ -22,13 +22,13 @@ PROJECTS={
     'card':('hardware/x61_accel/x61_accel.kicad_sch','X61 가속카드','x61-accelerator'),
     'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','저상형 X61 가속카드','x61-accelerator-U2-low-profile'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
-    'bench-b18':('hardware/b1-cem-low-overdrive/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
+    'bench-b19':('hardware/b1-source-power-good/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
 }
 PACKAGE_PLOTS={
     'card-a3': ('review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip',
                 'Hardware/Card', 'review/a3-direct-monitor/A3-60R-schematic.pdf', 'A3 60 Ω 초도'),
-    'bench-b18': ('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip',
-                  'Hardware/Bench', 'review/b1-cem-low-overdrive/B1.8-schematic.pdf', 'B1.8 초도'),
+    'bench-b19': ('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip',
+                  'Hardware/Bench', 'review/b1-source-power-good/B1.9-schematic.pdf', 'B1.9 초도'),
 }
 DESCRIPTIONS={
     'x61_accel':('PCIe 인터페이스와 시트 안내','Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내'),
@@ -56,6 +56,7 @@ DESCRIPTIONS={
     'cem_power_monitor':('일반 PCIe 전원 감시','3.3 V·12 V·선택형 AUX 전원 감시와 복귀 타이머'),
     'mini_power_monitor':('Mini PCIe 전원 감시','3.3 V·1.5 V 전원 감시, 옵션 스트랩과 복귀 타이머'),
     'cem_fast_reset':('일반 PCIe 고속 리셋','12 V·3.3 V LT1715와 AUX 비교기, 정밀 기준과 PERST# 구동'),
+    'cem_source_power_good':('공급원 전원 정상 입력','JG1 보호와 히스테리시스, 슬롯 전원 감시와 리셋 결합'),
 }
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -146,7 +147,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--project',choices=['all',*PROJECTS],default='all');args=parser.parse_args()
     target=ROOT/'review/data/schematics.json'
     old=json.loads(target.read_text(encoding='utf-8')) if target.exists() else {'projects':[]}
-    results={p['id']:p for p in old['projects']}
+    results={p['id']:p for p in old['projects'] if p['id'] in PROJECTS}
     for key in PROJECTS:
         if args.project in ('all',key):results[key]=export(key)
     target.write_text(json.dumps({'version':2,'generatedAt':datetime.now(timezone.utc).isoformat(),'projects':list(results.values())},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

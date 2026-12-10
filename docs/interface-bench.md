@@ -33,9 +33,13 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.9 일반 PCIe 공급원 감시
+
+소켓 전원이 떨어지기 전에 공급원이 전원 이상을 알릴 수 있도록 JG1을 추가했다. 공급원 신호와 소켓 전압이 모두 유효할 때 리셋 타이머가 해제를 허용한다. [B1.9 회로와 접점 시험](manufacturing/b1-source-power-good.md) · [KiCad·CAM·STEP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)
+
 ## B1.8 일반 PCIe 소신호 감지
 
-B1.8의 12 V 및 3.3 V 감지부에는 LT1715를 적용했다. 12 V의 1 V/µs 하강에서 30 pF 입력과 5 mV 오버드라이브를 가정한 접점 리셋 모델은 482.8 ns다. 얕고 완만한 하강, 정상 하한 리플과 Pi 전원 상실은 실제 접점 파형으로 확인한다. [현행 회로·계측·예산](manufacturing/b1-cem-low-overdrive.md) · [B1.8 KiCad·거버·STEP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
+B1.8의 12 V 및 3.3 V 감지부에는 LT1715를 적용했다. 12 V의 1 V/µs 하강에서 30 pF 입력과 5 mV 오버드라이브를 가정한 접점 리셋 모델은 482.8 ns다. 얕고 완만한 하강, 정상 하한 리플과 Pi 전원 상실은 실제 접점 파형으로 확인한다. [B1.8 회로·계측·예산](manufacturing/b1-cem-low-overdrive.md) · [B1.8 KiCad·거버·STEP](../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
 
 ## B1.7 일반 PCIe 감지 정밀도 개선
 

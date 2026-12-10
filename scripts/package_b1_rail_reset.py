@@ -1,4 +1,4 @@
-"""Check and package the B1.7 and B1.8 CEM reset engineering revisions."""
+"""Check and package the B1.7 through B1.9 CEM reset engineering revisions."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -29,7 +29,14 @@ CHANGED_PARTS = {'C15', 'R23', 'R25', 'R37', 'R38', 'R39', 'R40', 'R41', 'R42', 
 CHECKED_PADS = CHANGED_PARTS | {'R54', 'U9'} | DNP
 
 
-def variant(low_overdrive):
+SOURCE_PG_PARTS = {'JG1', 'D3', 'R55', 'R56', 'R57', 'R58', 'R59', 'U16', 'U17', 'C23', 'C24'}
+
+
+def variant(low_overdrive, source_pg=False):
+    if source_pg:
+        return ('B1.9', 'B1.8', Path('hardware/b1-source-power-good'), Path('hardware/b1-cem-low-overdrive'),
+                Path('review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip'), set(), SOURCE_PG_PARTS,
+                'b1-source-power-good')
     if low_overdrive:
         return ('B1.8', 'B1.7', Path('hardware/b1-cem-low-overdrive'), CAD,
                 Path('review/b1-rail-reset/B1.7-CEM-ENGINEERING.zip'), {'U8', 'C14', 'C16'}, set(), 'b1-cem-low-overdrive')
@@ -51,12 +58,26 @@ def sensitive(net):
     return name.endswith(('_P', '_N')) and any(token in name for token in ('CLK_', 'TX_', 'RX_', 'REFCLK'))
 
 
-def check_native(work, archive, changed_parts, added_parts, low_overdrive):
+def check_native(work, archive, changed_parts, added_parts, low_overdrive, source_pg=False):
     nets, parts = read_netlist(work / 'net.xml')
     old_nets, old_parts = read_netlist(BytesIO(archive.read('Verification/Netlist.xml')))
     assert parts.keys() - old_parts.keys() == added_parts and old_parts.keys() <= parts.keys()
     assert {ref for ref in old_parts if parts[ref] != old_parts[ref]} == changed_parts
-    if low_overdrive:
+    if source_pg:
+        expected = {
+            'GND': old_nets['GND'] | {('JG1', '2'), ('D3', '2'), ('R56', '2'), ('R58', '2'),
+                                    ('U16', '2'), ('U17', '3'), ('C23', '2'), ('C24', '2')},
+            'PI5V_C': old_nets['PI5V_C'] | {('R57', '1'), ('U16', '5'), ('U17', '5'), ('C23', '1'), ('C24', '1')},
+            'PSU_PG_IN': {('JG1', '1'), ('D3', '1'), ('R55', '1')},
+            'C_SOURCE_SENSE': {('R55', '2'), ('R56', '1'), ('R59', '1'), ('U16', '3')},
+            'C_SOURCE_REF': {('R57', '2'), ('R58', '1'), ('U16', '4')},
+            'C_SOURCE_OK': {('R59', '2'), ('U16', '1'), ('U17', '2')},
+            'C_SLOT_RAILS_OK': {('U11', '4'), ('U17', '1')},
+            'C_FAST_RAILS_OK': {('U12', '3'), ('U13', '1'), ('U17', '4')},
+        }
+        assert parts['U16'][2] == 'TLV9031DBVR' and parts['U17'][2] == '74LVC1G08GV,125'
+        assert parts['D3'][2] == 'TPD1E05U06DYAR'
+    elif low_overdrive:
         moves = {
             'C_FAST_OK_3V3': ({('U8', '7')}, {('U8', '8')}),
             'C_FAST_OK_12V': ({('U8', '6')}, {('U8', '7')}),
@@ -86,9 +107,10 @@ def check_native(work, archive, changed_parts, added_parts, low_overdrive):
     assert parts['U10'][2] == 'REF3425IDBVR' and parts['R54'][2] == 'RC0603FR-07270RL'
     erc = json.loads((work / 'ERC.json').read_bytes())
     drc = json.loads((work / 'DRC.json').read_bytes())
-    assert len(erc['sheets']) == 8 and all(not sheet['violations'] for sheet in erc['sheets'])
+    sheets = 9 if source_pg else 8
+    assert len(erc['sheets']) == sheets and all(not sheet['violations'] for sheet in erc['sheets'])
     assert all(not drc[k] for k in ('violations', 'unconnected_items', 'schematic_parity'))
-    return {'erc': 0, 'sheets': 8, 'drc': 0, 'unconnected': 0, 'schematic_parity': 0,
+    return {'erc': 0, 'sheets': sheets, 'drc': 0, 'unconnected': 0, 'schematic_parity': 0,
             'compared_nets': len(nets), 'changed_nets': sorted(expected)}
 
 
@@ -134,7 +156,7 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
     assert signal_tracks(before) == signal_tracks(after)
     usb_tracks = {key: count for key, count in after.items()
                   if key[0].rsplit('/', 1)[-1] in ('M_USB_N', 'M_USB_P')}
-    if rev == 'B1.8':
+    if rev in ('B1.8', 'B1.9'):
         assert usb_tracks == {key: before[key] for key in usb_tracks}
         assert {key for key in before if key[0].rsplit('/', 1)[-1] in ('M_USB_N', 'M_USB_P')} == usb_tracks.keys()
     assert old.GetCopperLayerCount() == new.GetCopperLayerCount() == 4
@@ -144,9 +166,12 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
         if len(sizes) == 1:
             dx, dy = (abs(pcbnew.FromMM(x) - pcbnew.FromMM(y)) for x, y in zip(a, b))
             assert layer in (pcbnew.F_Cu, pcbnew.B_Cu) and min(dx, dy, abs(dx - dy)) <= pcbnew.FromMM(.000002)
-            assert (net, layer, sizes) in original_widths or sizes == (pcbnew.FromMM(.18),)
+            if rev == 'B1.9':
+                assert sizes == (pcbnew.FromMM(.20),)
+            else:
+                assert (net, layer, sizes) in original_widths or sizes == (pcbnew.FromMM(.18),)
     reference_tracks = signal_tracks(after)
-    if rev == 'B1.8':
+    if rev in ('B1.8', 'B1.9'):
         reference_tracks.update(usb_tracks)
     corridor = union_all([(Point(*a) if a == b else LineString((a, b))).buffer(.5)
                           for _, _, a, b, _ in reference_tracks])
@@ -163,7 +188,8 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
     cam = work / 'VerifiedCAM'
     layers = {path.stem.rsplit('-', 1)[-1]: GerberFile.open(path) for path in cam.glob('*.gbr')}
     assert len(layers) == 11
-    for name in ('Edge_Cuts', 'B_Mask', 'B_Paste'):
+    invariant_layers = ('Edge_Cuts', 'B_Paste') if rev == 'B1.9' else ('Edge_Cuts', 'B_Mask', 'B_Paste')
+    for name in invariant_layers:
         old_layer = GerberFile.open(prior_cam / f'pcie_interface_bench-{name}.gbr')
         assert Counter(map(str, old_layer.svg_objects())) == Counter(map(str, layers[name].svg_objects()))
     flashes = {name: Counter((round(obj.x, 6), round(obj.y, 6)) for obj in layers[name].objects
@@ -173,10 +199,10 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
         centers = {(x, -y) for x, y in (xy(q.GetPosition())
                                        for q in new.FindFootprintByReference(ref).Pads())}
         assert centers <= flashes['F_Cu'].keys() and centers <= flashes['F_Mask'].keys(), ref
-        assert centers & flashes['F_Paste'].keys() == (set() if ref in DNP else centers), ref
+        assert centers & flashes['F_Paste'].keys() == (set() if ref in DNP | {'JG1'} else centers), ref
         pads += len(centers)
     fine_pitch_land_gaps = {}
-    if rev == 'B1.8':
+    if rev in ('B1.8', 'B1.9'):
         u8 = new.FindFootprintByReference('U8')
         for layer in ('F_Cu', 'F_Mask', 'F_Paste'):
             pad_centers = {(x, -y) for x, y in (xy(pad.GetPosition()) for pad in u8.Pads())}
@@ -198,18 +224,34 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
                                       for o in ExcellonFile.open(folder / name).objects)
         base, final = hits(prior_cam), hits(cam)
         drill_hits[kind] = sum(final.values())
-        for new_hits, track_changes in [(final - base, added), (base - final, removed)]:
+        for new_hits, track_changes, insertion in [(final - base, added, True), (base - final, removed, False)]:
             vias = [(a[0], -a[1], pcbnew.ToMM(diameter))
                     for (_, _, a, _, sizes), count in track_changes.items()
                     if len(sizes) == 2 for diameter in sizes[1:] for _ in range(count)] if kind == 'PTH' else []
+            if insertion and kind == 'PTH' and rev == 'B1.9':
+                vias.extend((x, -y, pcbnew.ToMM(pad.GetDrillSize().x))
+                            for pad in new.FindFootprintByReference('JG1').Pads()
+                            for x, y in [xy(pad.GetPosition())])
             assert len(vias) == sum(new_hits.values())
             assert all(any(max(abs(i - j) for i, j in zip(hit, via)) <= .00051
                            for hit in new_hits) for via in vias)
     ipc = (cam / f'{rev}.ipc').read_bytes().splitlines()
     via_count = sum(line[:3] in (b'307', b'317') and line[20:32] == b'VIA        M' for line in ipc)
+    if rev == 'B1.9':
+        pg = {'PSU_PG_IN', 'C_SOURCE_SENSE', 'C_SOURCE_REF', 'C_SOURCE_OK', 'C_SLOT_RAILS_OK', 'C_FAST_RAILS_OK'}
+        for layer, cam_layer in ((pcbnew.F_Cu, 'F_Cu'), (pcbnew.B_Cu, 'B_Cu')):
+            native = Counter((net, frozenset((a, b)), pcbnew.ToMM(sizes[0]))
+                             for (net, lid, a, b, sizes), count in after.items()
+                             if net in pg and lid == layer and len(sizes) == 1 for _ in range(count))
+            gerber = Counter((o.attrs['.N'][0],
+                              frozenset(((round(o.x1, 6), round(-o.y1, 6)), (round(o.x2, 6), round(-o.y2, 6)))),
+                              round(o.aperture.diameter, 6))
+                             for o in layers[cam_layer].objects
+                             if isinstance(o, Line) and o.attrs.get('.N', ('',))[0] in pg)
+            assert native == gerber, (cam_layer, native - gerber, gerber - native)
     assert via_count == sum(n for key, n in after.items() if len(key[-1]) == 2)
     route_checks = {}
-    if rev == 'B1.8':
+    if rev in ('B1.8', 'B1.9'):
         presence = 'C_PRSNT_N'
         pads_by_number = {pad.GetNumber(): pad for pad in new.FindFootprintByReference('JC1').Pads()
                           if pad.GetNetname() == presence}
@@ -239,13 +281,13 @@ def check_artwork(work, prior_cam, cad, prior, checked_pads, rev):
         assert not list(sharp_track_joins(new))
         route_checks = {
             'turns_over_45p1_degrees': 0,
-            'turns_over_45p1_degrees_in_B1_7': len(previous),
+            f'turns_over_45p1_degrees_in_{"B1_8" if rev == "B1.9" else "B1_7"}': len(previous),
             'new_or_sharper_turns_over_45p1_degrees': 0,
             'off_angle_straight_tracks_at_2um': len(list(off_angle_tracks(new, .002))),
             'unchanged_USB_tracks_and_vias': sum(usb_tracks.values()),
             'kelvin_copper_overlap_outside_shunt_mm2': kelvin_overlap(new),
             'presence_contacts': sorted(pads_by_number),
-            'presence_trace_segments_in_B1_7': sum(count for key, count in before.items()
+            f'presence_trace_segments_in_{"B1_8" if rev == "B1.9" else "B1_7"}': sum(count for key, count in before.items()
                                                    if key[0] == presence and len(key[-1]) == 1),
             'presence_trace_segments': sum(map(len, layer_routes.values())),
             'presence_top_track_to_foreign_pad_mm': round(separation, 6),
@@ -294,6 +336,8 @@ def assembly(work, archive, rev, previous_rev, parts_to_update):
         assert row['Val'] == fitted[ref]['Value'] and fitted[ref]['Footprint'].endswith(':' + row['Package'])
         assert fitted[ref]['MPN']
     assert all(placements[ref] == row for ref, row in th.items())
+    if rev == 'B1.9':
+        th['JG1'] = placements['JG1']
     smt = {ref: row for ref, row in placements.items() if ref not in th}
     step = (work / f'Assembly/{rev}.step').read_bytes()
     instances = set(re.findall(rb"NEXT_ASSEMBLY_USAGE_OCCURRENCE\('[^']*','([^']+)'", step))
@@ -304,14 +348,14 @@ def assembly(work, archive, rev, previous_rev, parts_to_update):
                                         'step_fitted_refs_matched': len(fitted), 'DNP': sorted(DNP)}
 
 
-def package(work, output, evidence, mechanical, low_overdrive=False):
-    revision, previous, cad, prior, prior_zip, changed, added, slug = variant(low_overdrive)
-    reviewed_parts = (changed | added | DNP) if low_overdrive else CHECKED_PADS
+def package(work, output, evidence, mechanical, low_overdrive=False, source_pg=False):
+    revision, previous, cad, prior, prior_zip, changed, added, slug = variant(low_overdrive, source_pg)
+    reviewed_parts = (changed | added | DNP) if low_overdrive or source_pg else CHECKED_PADS
     with TemporaryDirectory() as temp, ZipFile(prior_zip) as archive:
         for name in archive.namelist():
             if name.startswith('CAM/') and Path(name).suffix in {'.gbr', '.drl'}:
                 archive.extract(name, temp)
-        checks = {**check_native(work, archive, changed, added, low_overdrive),
+        checks = {**check_native(work, archive, changed, added, low_overdrive, source_pg),
                   **check_artwork(work, Path(temp) / 'CAM', cad, prior, reviewed_parts, revision)}
         files, placements = assembly(work, archive, revision, previous, changed | added)
         checks.update(placements)
@@ -338,8 +382,10 @@ def package(work, output, evidence, mechanical, low_overdrive=False):
     for path in sorted((work / 'Review').iterdir()):
         files['Review/' + path.name] = path.read_bytes()
     timing_scripts = ['b1_rail_reset_timing.py', 'b1_fast_reset_timing.py']
-    if low_overdrive:
+    if low_overdrive or source_pg:
         timing_scripts.extend(('b1_cem_low_overdrive_timing.py', 'check_b1_cem_tfail.py'))
+    if source_pg:
+        timing_scripts.append('b1_source_power_good_timing.py')
     for script in timing_scripts:
         files['Verification/' + script] = Path('scripts', script).read_bytes()
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -357,6 +403,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for flag in ('work','output','evidence','mechanical'):
         parser.add_argument('--' + flag, required=True, type=Path)
-    parser.add_argument('--low-overdrive', action='store_true', help='Package B1.8 instead of B1.7')
+    revision = parser.add_mutually_exclusive_group()
+    revision.add_argument('--low-overdrive', action='store_true', help='Package B1.8 instead of B1.7')
+    revision.add_argument('--source-power-good', action='store_true', help='Package B1.9 instead of B1.7')
     args = parser.parse_args()
-    package(args.work, args.output, args.evidence, args.mechanical, args.low_overdrive)
+    package(args.work, args.output, args.evidence, args.mechanical, args.low_overdrive, args.source_power_good)

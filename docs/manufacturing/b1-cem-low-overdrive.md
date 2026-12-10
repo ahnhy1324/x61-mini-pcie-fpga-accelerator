@@ -2,6 +2,8 @@
 
 B1.8은 Raspberry Pi 5 기반 4층 저전력 PCIe 시험 벤치의 초도 제작 검토판이다. Mini PCIe와 일반 PCIe 카드를 각각 lane 0으로 시험한다. 일반 PCIe 소켓의 12 V 및 3.3 V 고속 비교기를 교체하고, 작은 오버드라이브에서의 하강 응답을 검토했다. [KiCad 프로젝트](../../hardware/b1-cem-low-overdrive/pcie_interface_bench.kicad_pro) · [통합 검토](../../review/index.html#b1-cem-low-overdrive) · [제조 검토 ZIP](../../review/b1-cem-low-overdrive/B1.8-CEM-ENGINEERING.zip)
 
+[B1.9 전원 상실 예고와 접점 실측 절차](b1-source-power-good.md)에서 공급원 상태 입력을 추가했다.
+
 ## 회로와 전원 조건
 
 | 항목 | B1.8 실장 |
