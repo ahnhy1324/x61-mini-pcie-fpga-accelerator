@@ -132,7 +132,7 @@ def cad_and_cam(files):
 def add_small_lot_option(files, source, work, cli, cost):
     """Check the alternate population against the same NTC fabrication files."""
     option = work / 'small-lot'
-    project = stage(option, source=SOURCE)
+    project = stage(option, source=Path(source.filename))
     artifacts = option / 'Checks'
     artifacts.mkdir()
     export_checks(cli, project, artifacts)
@@ -208,8 +208,45 @@ def add_small_lot_option(files, source, work, cli, cost):
     })
 
 
-def build(output, budget_output, cli):
-    with ZipFile(SOURCE) as source, ZipFile(SPI) as prior:
+def section_samples(files, drill):
+    def records(data):
+        return list(csv.DictReader(StringIO(data.decode('utf-8-sig'))))
+
+    fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): row['SMT lands']
+            for row in records(files['CAM/A3-via-in-pad.csv'])}
+    vias = records(files['CAM/A3-NTC-all-via-process.csv'])
+    assert len(vias) == 657
+    samples = []
+    for diameter in ('0.15', '0.2'):
+        candidates = [row for row in vias if row['Type VII'] == 'True' and row['design d mm'] == diameter]
+        low = min(candidates, key=lambda row: float(row['ring + 32um']))
+        representative = min(candidates, key=lambda row: (
+            float(row['ring + 32um']) < .103, float(row['ring + 32um'])))
+        for purpose, row in (('limiting Type VII ring', low), ('Type VII process reference', representative)):
+            center = float(row['CAD x mm']), float(row['CAD y mm'])
+            assert center in fill
+            samples.append({
+                'section purpose': purpose, 'CAM x mm': row['CAM x mm'], 'CAM y mm': row['CAM y mm'],
+                'nominal bore mm': diameter, 'modeled tool mm': format(float(diameter) + .032, '.3f'),
+                'limiting layer': row['smallest land layer'], 'net': row['net'], 'SMT lands': fill[center],
+                'modeled ring after 20um loss mm': f"{float(row['ring + 32um']) - .020:.6f}",
+                'panel and specimen ID': '', 'measured minimum ring mm': '', 'measured bore mm': '',
+                'measured barrel copper um': '', 'measured cap copper um': '', 'report ID': '',
+            })
+    files['Checks/A3-NTC-C2-section-samples.csv'] = csv_bytes(list(samples[0]), samples)
+    case = next(case for case in drill['scenarios'] if case['tool_diameter_mm'] == .182)
+    web = case['whole_board_both_via_classes']
+    files['Checks/A3-NTC-C2-drill-web.csv'] = csv_bytes(
+        ['first CAM x mm', 'first CAM y mm', 'second CAM x mm', 'second CAM y mm',
+         'modeled tool-edge web mm', 'measured minimum web mm', 'panel and specimen ID', 'report ID'],
+        [dict(zip(['first CAM x mm', 'first CAM y mm', 'second CAM x mm', 'second CAM y mm',
+                   'modeled tool-edge web mm'],
+                  [*web['limiting_excellon_pair_mm'][0], *web['limiting_excellon_pair_mm'][1],
+                   web['minimum_hole_gap_mm']]))])
+
+
+def build(output, budget_output, cli, *, layout_source=SOURCE):
+    with ZipFile(layout_source) as source, ZipFile(SPI) as prior:
         assert source.testzip() is None
         raw = {key: source.read(key) for key in source.namelist()}
         files = {key: value for key, value in raw.items() if not key.startswith('CAM-Review/REVIEW_ONLY')
@@ -272,8 +309,9 @@ def build(output, budget_output, cli):
             drill['type_vii_count'] = process['type_vii_sites']
             assert drill['excellon_holes_and_slots'] == 663
             files['Checks/A3-NTC-drill-envelope.json'] = json_bytes(drill)
+            section_samples(files, drill)
             assembly = scan('A3 NTC', native_path)
-            parts, feeders = current_parts('A3', SOURCE, (BOM, (CPL,)))
+            parts, feeders = current_parts('A3', layout_source, (BOM, (CPL,)))
             assert {row['ref'] for row in assembly['smts']} == {ref for refs in parts.values() for ref in refs}
             footprints = {row['ref']: row['fp'] for row in assembly['smts']}
             assert footprints['U45'] == 'TI_DSG0008A_TLV1812'
@@ -288,7 +326,7 @@ def build(output, budget_output, cli):
                 'sides': assembly['smd_sides'], 'smt_joints': assembly['smt_joints'],
                 'manual_joints': assembly['manual_joints'], 'xray_per_board': assembly['leadless_components_assumed'],
             }
-            cost = budget(a3_source=SOURCE, a3_assembly_files=(BOM, (CPL,)), a3_assembly=assembly_basis,
+            cost = budget(a3_source=layout_source, a3_assembly_files=(BOM, (CPL,)), a3_assembly=assembly_basis,
                           new_offers=(*PRICE_OBSERVATIONS, flash), new_allowances=ALLOWANCES)
             assert cost['boards']['A3']['assumed_feeders'] == feeders == 98
             mpn_by_ref = {ref: mpn for mpn, refs in parts.items() for ref in refs}
@@ -326,9 +364,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     parser.add_argument('--output', type=Path, default=OUTPUT)
+    parser.add_argument('--source', type=Path, default=SOURCE)
     parser.add_argument('--budget', type=Path, default=ROOT / 'docs/data/a3-ntc-first-article-budget.json')
     args = parser.parse_args()
-    drill, cost = build(args.output, args.budget, args.kicad_cli)
+    drill, cost = build(args.output, args.budget, args.kicad_cli, layout_source=args.source)
     print(json.dumps({k: drill[k] for k in ('tool_size_counts', 'excellon_holes_and_slots', 'board_copper_scenarios')},
                      indent=2))
     case = next(case for case in drill['scenarios'] if case['tool_diameter_mm'] == .182)
