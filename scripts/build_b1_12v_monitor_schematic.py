@@ -3,6 +3,7 @@
 import argparse
 import csv
 from io import StringIO
+import json
 import re
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
@@ -13,6 +14,7 @@ from sync_card_metadata import _expression
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'hardware/b1-source-power-good'
+ROUTING_BASELINE = ROOT / 'hardware/pcie_interface_bench'
 BASELINE_PACKAGE = ROOT / 'review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip'
 REVISION = 'B1.10'
 PROJECT = 'pcie_interface_bench'
@@ -33,6 +35,27 @@ AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
 U13_VALUE = U13_MPN = 'SN74LVC1G57DBVR'
 U13_FP = 'Package_TO_SOT_SMD:SOT-23-6'
 U13_URL = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf'
+
+
+def configure_project(data):
+    project = json.loads(data)
+    routing = json.loads((ROUTING_BASELINE/f'{PROJECT}.kicad_pro').read_bytes())
+    settings = project['net_settings']
+    for priority, entry in enumerate(routing['net_settings']['classes']):
+        if entry['name'] == 'Default':
+            continue
+        # The routed B1.10 power nets use the project's 0.20 mm clearance.
+        settings['classes'].append({**entry, 'priority': priority, 'clearance': .20})
+    settings['netclass_patterns'] = [
+        {'netclass': 'PCIE100', 'pattern': '*M_HOST_*'},
+        {'netclass': 'PCIE90', 'pattern': '*C_HOST_*'},
+        {'netclass': 'PCIE90', 'pattern': '*USB_*'},
+        *({'netclass': 'REFCLK100', 'pattern': '*_CLK_'+polarity} for polarity in 'PN'),
+        *({'netclass': 'POWER', 'pattern': '*_'+rail} for rail in
+          ('3V3','3V3_IN','1V5','1V5_IN','12V','12V_IN','AUX','AUX_IN')),
+    ]
+    project['text_variables']['DESIGN_STATUS'] = 'B1.10_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED'
+    return (json.dumps(project, indent=2) + '\n').encode()
 
 
 def uid(key):
@@ -289,6 +312,8 @@ def main():
         data = source.read_bytes()
         if source.suffix == '.kicad_sch':
             data = data.replace(b'B1.9', REVISION.encode())
+        elif source.suffix == '.kicad_pro':
+            data = configure_project(data)
         target.write_bytes(data)
 
     library_folder = args.symbols.parent / 'footprints' / 'Package_SO.pretty'

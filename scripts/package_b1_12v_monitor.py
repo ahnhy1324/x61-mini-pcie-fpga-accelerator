@@ -31,7 +31,7 @@ def main():
 
     cad=root/'hardware/b1-12v-monitor'
     names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png',
-           'B1.10-CAM-PERST.png','B1.10-CAM-U13.png')
+           'B1.10-CAM-PERST.png','B1.10-CAM-U13.png','B1.10-channel-map.png')
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()
@@ -67,7 +67,7 @@ def main():
             model = root/'review/3d/vendor'/name
             z.write(model,model.relative_to(root).as_posix())
         for path in (build/'final-cam').iterdir():
-            if path.suffix in ('.gbr','.drl','.gbrjob'):
+            if path.suffix in ('.gbr','.drl','.gbrjob','.ipc'):
                 z.write(path,'CAM/'+path.name)
         for name in ('BOM.csv','CPL.csv'):
             z.write(review/name,'Assembly/'+name)
@@ -83,6 +83,8 @@ def main():
         assert z.testzip() is None
         assert len([f for f in z.namelist() if f.endswith('.gbr')])==11
         assert len([f for f in z.namelist() if f.endswith('.drl')])==2
+        ipc = z.read('CAM/B1.10.ipc').splitlines()
+        assert sum(line[:3] in (b'317',b'327',b'367') for line in ipc) == data['ipc_d356']['records']
         assert len([f for f in z.namelist() if f.endswith('.kicad_sch')])==10
         for relative_name in ('review/3d/vendor/PCIE-164-02-F-D-TH.stp','review/3d/vendor/c-2041262-1-d-3d.stp'):
             assert len(z.read(relative_name)) > 0

@@ -47,12 +47,26 @@ TP5는 일반 PCIe 소켓 JC1 옆 상면으로 옮겼다. 중복을 제외한 �
 | KiCad 9.0.7 ERC / DRC / 미연결 / 회로도 대조 | 0 / 0 / 0 / 0 |
 | 독립 CAM 재확인 | Gerber 11개. U13 6개를 포함한 변경 부품 패드 51개의 동박·마스크·페이스트, TP5 개구·페이스트 없음·분기 폭과 C22.2 개구 확인 |
 | Excellon과 CAD 비교 | PTH 509개와 NPTH 10개 전체에서 위치·직경 일치 |
+| 베어보드 전기검사용 IPC-D-356 | `CAM/B1.10.ipc`의 970개 검사 레코드와 188개 넷 그룹을 PCB와 대조 |
 | BOM과 CPL | 장당 120개, 주문 품번 63종. 상면 SMT 105개, 하면 SMT 10개, 상면 관통홀 5개 |
 | Open CASCADE STEP | 유효 솔리드 127개, 전체 외곽은 B1.9와 동일 |
 
 조립 STEP에서 120개 구성품과 기판 외곽을 확인했다. U13은 KiCad의 SOT-23-6 외형을 사용한다. 실제 DBV0006A 패키지 높이 최대는 1.45 mm다. U13.5에서 바이패스 C20.1까지의 상면 동박은 폭 0.18 mm, 길이 3.08 mm다. [TI DBV 기구 및 랜드 도면](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=33) · [U13 배선 확대](../../review/b1-12v-monitor/B1.10-CAM-U13.png)
 
 중첩 이미지는 Gerber 동박·마스크·실크·외곽에 PTH/NPTH를 올려 확인한 결과다. 하면은 보드 뒤에서 보는 방향이다. CAM 파서의 Excellon **G90 헤더 위치** 알림은 모든 홀 위치와 직경을 CAD와 직접 대조했다. 양면 조립 기준의 수량별 예산을 갱신했다. [검토 화면](../../review/index.html#b1-12v-monitor) · [Gerber·Drill·BOM·CPL·STEP ZIP](../../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [비교 데이터](../data/b1-12v-monitor-checks.json)
+
+## FFC에서 소켓까지의 고속 경로
+
+KiCad 프로젝트에서 PCIe·REFCLK·전원 넷 클래스 정의를 복구했다. 앞서 사용한 `*_CLK_[PN]` 패턴은 실제 KiCad에서 클럭 넷에 적용되지 않아 P와 N을 직접 지정했다. 전원 클래스는 실제 공급 레일에 적용하고, 기존 0.20 mm 이격으로 DRC를 다시 확인했다. B1.10의 일곱 차동쌍을 두 커넥터 접점부터 새 거버까지 대조했다. 각 극성이 분기 없이 이어지며, 아래 길이는 캐리어의 동박 중심선이다. [양면 Gerber 경로 지도](../../review/b1-12v-monitor/B1.10-channel-map.png) · [경로와 핀별 검증](../data/b1-12v-monitor-checks.json)
+
+| 경로 | TX 길이 | RX 길이 | REFCLK 길이 | USB 길이 |
+| --- | ---: | ---: | ---: | ---: |
+| JH1 → JM1 Mini | 46.636 mm | 47.584 mm | 40.636 mm | 31.381 mm, JU1 → JM1 |
+| JH2 → JC1 CEM | 73.189 mm | 49.379 mm | 42.933 mm | — |
+
+동일 쌍의 CAD 중심선 길이 차이는 모두 0.000002 mm 미만이다. 모든 외층 신호 비아에는 두 접지층과 동박으로 연결된 접지 비아가 2.128 mm 이내에 있다. 각 FFC 커넥터의 신호 사이 GND 접점 네 개는 1.100–1.318 mm 동박으로 접지 비아에 닿는다. 신호 비아 중심 반경 0.8 mm 및 커넥터 랜드 중심 반경 1.6 mm 밖에서 인접 기준면이 끊기는 신호 중심선은 확인되지 않았다. Mini 상면과 CEM 하면의 REFCLK 개구 네 개도 현행 Gerber와 대조했다.
+
+Pi 5 FFC는 길이 50 mm 이하, 16핀·0.50 mm 피치, 반대면 접점, 연속 접지 위 차동 90 Ω ±10% 조건을 적용한다. 캐리어의 배선 길이와 기준면 검사는 커넥터 배럴·FFC 전환·REFCLK 프로브 부하를 포함한 채널 계측과 함께 사용한다. 초도품은 알려진 x1 DUT로 Gen1 링크를 확인하고, 별도로 Gen2 협상과 반복 열거를 기록한다. [Pi 5 FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=8) · [초도 카드 시험 순서](../a3-b1-bring-up.md)
 
 ## 조달과 양면 조립 견적
 

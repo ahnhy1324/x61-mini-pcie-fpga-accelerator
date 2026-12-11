@@ -252,6 +252,78 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.143,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "PCIE90",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.143,
+        "via_diameter": 0.55,
+        "via_drill": 0.3,
+        "wire_width": 6,
+        "priority": 1
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.125,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "PCIE100",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "via_diameter": 0.55,
+        "via_drill": 0.3,
+        "wire_width": 6,
+        "priority": 2
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.125,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "REFCLK100",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.125,
+        "via_diameter": 0.55,
+        "via_drill": 0.3,
+        "wire_width": 6,
+        "priority": 3
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.8,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "POWER",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "via_diameter": 0.55,
+        "via_drill": 0.3,
+        "wire_width": 6,
+        "priority": 4
       }
     ],
     "meta": {
@@ -274,23 +346,43 @@
       },
       {
         "netclass": "REFCLK100",
-        "pattern": "*_CLK_[PN]"
+        "pattern": "*_CLK_P"
+      },
+      {
+        "netclass": "REFCLK100",
+        "pattern": "*_CLK_N"
       },
       {
         "netclass": "POWER",
-        "pattern": "*3V3*"
+        "pattern": "*_3V3"
       },
       {
         "netclass": "POWER",
-        "pattern": "*1V5*"
+        "pattern": "*_3V3_IN"
       },
       {
         "netclass": "POWER",
-        "pattern": "*12V*"
+        "pattern": "*_1V5"
       },
       {
         "netclass": "POWER",
-        "pattern": "*AUX*"
+        "pattern": "*_1V5_IN"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "*_12V"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "*_12V_IN"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "*_AUX"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "*_AUX_IN"
       }
     ]
   },
@@ -314,6 +406,6 @@
   },
   "sheets": [],
   "text_variables": {
-    "DESIGN_STATUS": "B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED"
+    "DESIGN_STATUS": "B1.10_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED"
   }
 }

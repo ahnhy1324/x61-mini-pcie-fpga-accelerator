@@ -23,6 +23,7 @@ from shapely.geometry import LineString, Point
 
 from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
+from check_b1_10_channels import electrical_test, render_channels, verify_channels
 from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
 from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, U13_FP, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
@@ -189,6 +190,8 @@ def verify(baseline, board, baseline_zip, review, cam):
     gerbers = {f.stem.rsplit('-',1)[-1]: GerberFile.open(f) for f in cam.glob('*.gbr')}
     assert len(gerbers) == 11
     assert Counter(map(str,baseline_outline.svg_objects())) == Counter(map(str,gerbers['Edge_Cuts'].svg_objects()))
+    channels = verify_channels(board, review/'net.xml', gerbers, paths)
+    ipc_test = electrical_test(board, cam/'B1.10.ipc')
     perst_probe = check_perst_probe(paths, old_tracks, new_tracks, gerbers)
     pads_reviewed = Counter()
     for ref in sorted(XY_PLACEMENT.keys() | {'R39','R40','U13'}):
@@ -267,6 +270,8 @@ def verify(baseline, board, baseline_zip, review, cam):
         'copper_layers':4, 'new_track_segments':dict(directions),
         'unchanged_high_speed_segments_and_vias':new_high_speed.total(),
         'reference_plane_change_mm2_within_0p5mm':plane_area,
+        'connector_channels': channels,
+        'ipc_d356': ipc_test,
         'u18_bypass': {'side':'B.Cu', 'ground_plane':'In2.Cu', 'mpn':C27_MPN,
                        'supply_path':supply, 'ground_paths_to_connected_plane_vias':grounds},
         'u13_c20_supply_path': u13_supply,
@@ -368,14 +373,17 @@ def main():
     parser.add_argument('--report',type=Path,default=Path('docs/data/b1-12v-monitor-checks.json'))
     args = parser.parse_args()
     pcb_name = 'pcie_interface_bench.kicad_pcb'
-    boards = [pcb.LoadBoard(str(Path('hardware',path,pcb_name)))
-              for path in ('b1-source-power-good','b1-12v-monitor')]
-    data, gerbers, drills = verify(*boards, Path('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip'),
+    baseline = pcb.LoadBoard(str(Path('hardware','b1-source-power-good',pcb_name)))
+    board_path = Path('hardware','b1-12v-monitor',pcb_name).resolve()
+    pcb.GetSettingsManager().LoadProject(str(board_path.with_suffix('.kicad_pro')))
+    board = pcb.LoadBoard(str(board_path))
+    data, gerbers, drills = verify(baseline, board, Path('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip'),
                                     args.review, args.cam)
     for side in ('F','B'):
         preview(gerbers,drills,side,args.review/f'B1.10-CAM-{side}.png')
     preview_perst(gerbers,drills,data['cem_perst_probe'],args.review/'B1.10-CAM-PERST.png')
     preview_release_gate(gerbers,drills,data['u13_c20_supply_path'],args.review/'B1.10-CAM-U13.png')
+    render_channels(gerbers,args.review/'B1.10-channel-map.png')
     args.report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 
