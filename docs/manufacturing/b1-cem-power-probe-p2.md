@@ -1,4 +1,4 @@
-# B1.9 소켓 전원·REFCLK 계측 카드 P2
+# B1 소켓 전원·REFCLK 계측 카드 P2
 
 P2는 Raspberry Pi 5 벤치의 일반 PCIe 소켓 JC1에 삽입하는 수동 x1 계측 카드다. 전원 부하를 걸면서 12 V 접점 전압, 3.3 V, 선택형 AUX, PERST#, 100 MHz REFCLK를 기록할 수 있다. 12 V 부하 단자와 전압 감지점을 따로 배치했다. 데이터 lane은 개별 NC이며 링크 시험에는 검증된 Endpoint를 사용한다. [조립과 Gerber 검토](../../review/index.html#b1-cem-power-p2) · [KiCad·CAM·STEP ZIP](../../review/b1-cem-power-p2/B1-CEM-P2-ENGINEERING.zip)
 
@@ -20,7 +20,7 @@ TP13의 짧은 감지선은 A2 랜드에서 갈라지므로 TP1까지의 부하�
 
 1. 모든 전원을 분리한 상태에서 P2를 장착하고 Pi FFC를 JH2에 연결한다. 12 V 부하는 상면 TP1–TP2에서 연결하고, 하면에 계측 리드를 고정한다. 공급원을 켜서 P2 PERST#가 HIGH에 도달했는지 확인한다.
 2. 12 V 국부 하강 시험에서는 JG1을 정상 HIGH로 유지하고 TP13–TP14, 3.3 V 및 사용 중인 AUX, TP7과 JG1을 같은 트리거에서 기록한다. 12 V 국부 고장을 주입할 때 시작·최저 전압 및 11.04 V 부근의 실제 기울기를 기록한다. 공급원 차단을 시험할 때는 JG1이 먼저 떨어지는지도 기록한다. [500 ns 파형 CSV 판정](b1-source-power-good.md#동기-파형-csv-판정)
-3. 복귀 시험은 전원·PERST#·REFCLK를 같은 트리거로 본다. 마지막 레일이 유효 범위에 들어온 뒤 **100 ms**, REFCLK 안정 뒤 **100 µs**가 모두 지난 다음 PERST#가 HIGH가 되는지 확인한다. 장시간 전체 파형과 REFCLK 고속 파형은 같은 트리거로 수집하고 PERST# 에지를 양쪽에서 기록해 시간축을 대조한다. [CEM Table 2 복귀 시간](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
+3. 복귀 시험은 전원·PERST#·REFCLK를 같은 트리거로 본다. 마지막 레일이 유효 범위에 들어온 뒤 **100 ms**, REFCLK 안정 뒤 **100 µs**가 모두 지난 다음 PERST#가 HIGH가 되는지 확인한다. 장시간 전체 파형과 REFCLK 고속 파형은 같은 트리거로 수집하고 PERST# 에지를 양쪽에서 기록해 시간축을 대조한다. [B1.10 리셋 해제 CSV 판정](b1-perst-release.md#캡처와-판정) · [CEM Table 2 복귀 시간](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
 
 ## 제작 및 검사 범위
 

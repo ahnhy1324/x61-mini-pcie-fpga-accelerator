@@ -30,6 +30,9 @@ C_FP = 'Capacitor_SMD:C_0603_1608Metric'
 CMP_FP = 'bench:TI_DGK0008A_3x3mm_P0.65mm'
 REF_FP = 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
 AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
+U13_VALUE = '74LVC1G08GV'
+U13_MPN = '74LVC1G08GV,125'
+U13_URL = 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf'
 
 
 def uid(key):
@@ -284,6 +287,7 @@ def main():
     schematic = fast.read_text(encoding='utf-8')
     schematic = replace_symbol_fields(schematic, 'R39', Value='1.50k 0.01%', MPN='RNCF0603TKY1K50', Datasheet=RES_URL)
     schematic = replace_symbol_fields(schematic, 'R40', Value='499R 0.01%', MPN='RNCF0603TKY499R', Datasheet=RES_URL)
+    schematic = replace_symbol_fields(schematic, 'U13', Value=U13_VALUE, MPN=U13_MPN, Datasheet=U13_URL)
     schematic = schematic.replace('(global_label "C_FAST_SENSE_12V" (shape passive) (at 58.42 147.32 180)',
                                   '(global_label "GND" (shape passive) (at 58.42 147.32 180)',1)
     schematic, count = re.subn(

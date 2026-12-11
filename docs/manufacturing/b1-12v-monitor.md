@@ -10,6 +10,7 @@ B1.10은 B1.9 4층 캐리어에서 JC1의 12 V 국부 저전압 경로를 개선
 | U18 | TLV3232DGKR의 1번 채널은 12 V 접점의 분압과 전용 기준을 비교한다. 2번 채널은 전용 기준이 R63/R64로 만든 Pi 입력 5 V의 절반을 넘는지 확인한다. |
 | C27 | U18 전원 바이패스. 하면의 Murata GRM155R71C104JA88D, 100 nF·16 V·X7R·0402다. |
 | U19 | 두 비교기 출력이 모두 HIGH일 때 U11에 12 V 정상 신호를 보낸다. U11과 U17에서 다른 레일 및 기존 JG1과 결합하고, U12가 복귀를 지연한다. |
+| U13 | U12의 10 kΩ 풀업 RESET#과 고속 전원 허가를 결합한다. 느린 상승 입력을 받아들이는 Nexperia 74LVC1G08GV,125를 적용했다. |
 
 U18의 2번 채널은 전용 기준의 전압 존재를 확인한다. Pi 전원이 4.75–5.25 V일 때, 부품·온도 공차를 포함한 감시 문턱은 2.294–2.713 V다. 기준이 그 이상으로 남은 상태에서 허용 오차를 벗어나는 경우에는 고장 주입으로 응답을 확인한다. Pi 전원이 함께 하강할 때는 U18 감시 문턱도 내려가므로 A11은 기존 리셋 경로를 포함해 별도 시험한다. 기존 U8의 12 V 출력은 NC로 두고 해당 채널의 양입력을 GND와 공용 기준에 연결했다. 3.3 V·AUX 비교기는 공용 2.5 V를 사용한다. U7의 전원 차단 상태에서 12 V 감지측 최대 모델은 **3.562 V**이고, U7이 보증하는 무전원 격리 한도는 **3.6 V**다. 정상 상한 12.96 V에서 R39의 모델 손실은 **59.1 mW**다. [ADI ADR4530 Table 3·9·11](https://www.analog.com/media/en/technical-documentation/data-sheets/ADR4520_4525_4530_4533_4540_4550.pdf#page=5) · [TI TLV3232 전기 특성](https://www.ti.com/lit/ds/symlink/tlv3232.pdf#page=6) · [TI TMUX1511 무전원 격리](https://www.ti.com/lit/ds/symlink/tmux1511.pdf#page=22)
 
@@ -31,6 +32,8 @@ U18의 2번 채널은 전용 기준의 전압 존재를 확인한다. Pi 전원�
 
 ## PCB와 제조 파일 검증
 
+U12는 REFCLK를 감시하지 않는다. CEM은 소켓 전원 유효 후 100 ms, REFCLK 안정 후 100 µs를 각각 확인한다. Mini는 전원 유효 후 1 ms와 REFCLK 안정 후 100 µs를 확인한다. 느린 소켓 전원 상승과 늦은 클럭의 계산 예, U13 슈미트 입력과 실측 판정을 추가했다. [PERST# 해제와 파형 판정](b1-perst-release.md)
+
 4층 150 × 108 mm 캐리어의 외층만 수동 배선했다. B1.9 대비 신규 트랙 112개의 수평·수직·45° 방향을 확인했다. 기존 PCIe·REFCLK·USB의 트랙 및 비아 192개는 위치와 폭이 일치하며, 경로 주변 0.5 mm에서 두 내층의 GND 기준면 변화를 찾지 않았다. B1.9와 기판 외곽도 일치한다.
 
 C27을 상면에서 U18 바로 옆 하면으로 옮겼다. C27.1에서 U18.8까지의 전원 동박 중심선은 **10.557 → 1.746 mm**이며 새 경로는 폭 0.23 mm다. C27.2와 U18.4는 각각 **0.940 mm와 0.998 mm**의 개별 트랙으로 In2 접지에 연결된 비아에 닿는다. 초도 시험에서 U18의 5 V와 출력 천이를 함께 기록해 실제 링잉과 오동작을 확인한다. [이면 CAM 확대](../../review/b1-12v-monitor/B1.10-CAM-B.png) · [TI TLV3232 §7.3–7.4](https://www.ti.com/lit/ds/symlink/tlv3232.pdf#page=20) · [Murata C27 사양](https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104JA88-01A-EN_PDF_CERAMICCAPACITORSMD)
@@ -43,16 +46,18 @@ C27을 상면에서 U18 바로 옆 하면으로 옮겼다. C27.1에서 U18.8까�
 | BOM과 CPL | 장당 120개, 주문 품번 62종. 상면 SMT 105개, 하면 SMT 10개, 상면 관통홀 5개 |
 | Open CASCADE STEP | 유효 솔리드 127개, 전체 외곽은 B1.9와 동일 |
 
+U13 교체 후 새 CAM의 11개 Gerber와 PTH·NPTH 가공 명령을 직전 B1.10과 대조했다. 조립 STEP의 120개 구성품 위치와 외곽도 일치했다. U13은 라이브러리의 SOT-23-5 외형을 사용하며, 부품 패키지 높이 최대는 데이터시트의 1.10 mm를 적용한다. [Nexperia SOT753 외형](https://assets.nexperia.com/documents/package-information/SOT753.pdf#page=2)
+
 중첩 이미지는 Gerber 동박·마스크·실크·외곽에 PTH/NPTH를 올려 확인한 결과다. 하면은 보드 뒤에서 보는 방향이다. CAM 파서의 Excellon **G90 헤더 위치** 알림은 모든 홀 위치와 직경을 CAD와 직접 대조했다. 양면 조립 기준의 수량별 예산을 갱신했다. [검토 화면](../../review/index.html#b1-12v-monitor) · [Gerber·Drill·BOM·CPL·STEP ZIP](../../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [비교 데이터](../data/b1-12v-monitor-checks.json)
 
 ## 조달과 양면 조립 견적
 
 R40의 562 Ω ±0.01% 소량 공급을 확인하지 못해 R40/R60을 **499 Ω ±0.01% + 68 Ω ±0.1%**로 변경했다. 두 저항은 같은 0603 랜드를 쓰며 분압 하단 저항은 합계 567 Ω이다. 499 Ω과 68 Ω 모두 공개 컷테이프 재고를 확인했다. 562 Ω ±0.05%·±25 ppm/°C를 기존 4.75 Ω과 조합하면 계산상 복귀 문턱이 11.04 V를 넘고, 0.5 V/µs의 지연도 518.7 ns다. [R40 DigiKey](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY499R/4072346) · [R60 DigiKey](https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623)
 
-JLCPCB Standard PCBA 공개 요율과 이전 동일 치수 4층 기판 가격으로 합산했다. SMT 426접점, 수작업 177접점, QFN X-ray 장당 2개, 지그 2개를 적용했다. 피더 57종을 공용으로 쓸지, 양면에서 51+9회로 계산할지에 따라 표의 실장비가 달라진다. 공통 부품은 B1.9에 적용한 물량과 가격이 기준이다. ADR4530BRZ와 TLV3232DGKR는 기존 관측 가격, C27은 DigiKey 컷테이프 가격을 적용했다. 조립사 사급 접수와 실제 납기는 확인이 필요하다. 배송·세금·호스트·하네스·기구 제작비는 별도다. [JLCPCB 요율](https://jlcpcb.com/help/article/pcb-assembly-price) · [ADR4530BRZ DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/ADR4530BRZ/3340518) · [C27 DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104JA88D/2610891) · [계산 원자료](../data/b1-12v-monitor-budget.json)
+JLCPCB Standard PCBA 공개 요율과 이전 동일 치수 4층 기판 가격으로 합산했다. SMT 426접점, 수작업 177접점, QFN X-ray 장당 2개, 지그 2개를 적용했다. 피더 57종을 공용으로 쓸지, 양면에서 50+9회로 계산할지에 따라 표의 실장비가 달라진다. 공통 부품은 B1.9에 적용한 물량과 가격이 기준이다. ADR4530BRZ와 TLV3232DGKR는 기존 관측 가격, C27과 U13은 공개 소량 단가를 적용했다. 조립사 사급 접수와 실제 납기는 확인이 필요하다. 배송·세금·호스트·하네스·기구 제작비는 별도다. [JLCPCB 요율](https://jlcpcb.com/help/article/pcb-assembly-price) · [ADR4530BRZ DigiKey](https://www.digikey.com/en/products/detail/analog-devices-inc/ADR4530BRZ/3340518) · [C27 DigiKey](https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104JA88D/2610891) · [계산 원자료](../data/b1-12v-monitor-budget.json)
 
 | 수량 | 기판비 이력 | 실장비 모델 | 부품비 | 합계 |
 | --- | ---: | ---: | ---: | ---: |
-| 5장 | $87.18 | $209.52–214.11 | $424.80–448.81 | **$721.50–750.10** |
-| 10장 | $98.98 | $227.44–232.03 | $725.14–780.39 | **$1,051.56–1,111.40** |
-| 20장 | $122.48 | $279.69–284.28 | $1,419.89–1,531.74 | **$1,822.06–1,938.50** |
+| 5장 | $87.18 | $209.52–212.58 | $424.92–448.93 | **$721.62–748.69** |
+| 10장 | $98.98 | $227.44–230.50 | $725.37–780.62 | **$1,051.79–1,110.10** |
+| 20장 | $122.48 | $279.69–282.75 | $1,420.35–1,532.20 | **$1,822.52–1,937.43** |

@@ -2,14 +2,18 @@
 
 
 import json
+from io import BytesIO
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
+from audit_b1_perst_release import audit as audit_release
 from check_cn10_probe_step import Bnd_Box,BRepBndLib,BRepCheck_Analyzer,IFSelect_RetDone,STEPControl_Reader,TopAbs_SOLID,faces
 def main():
     root=Path(__file__).resolve().parents[1]
     build=root/'build/b1-12v-monitor'
     review=root/'review/b1-12v-monitor'
     report=root/'docs/data/b1-12v-monitor-checks.json'
+    release_report=root/'docs/data/b1-10-perst-release.json'
+    assert audit_release(review/'net.xml', root/'docs/data') == json.loads(release_report.read_bytes())
     reader=STEPControl_Reader()
     assert reader.ReadFile(str(build/'B1.10-assembly.step'))==IFSelect_RetDone
     assert reader.TransferRoots()==1
@@ -30,13 +34,25 @@ def main():
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         z.write(root/'docs/manufacturing/b1-12v-monitor.md','docs/manufacturing/b1-12v-monitor.md')
+        release_guide = (root/'docs/manufacturing/b1-perst-release.md').read_bytes().replace(
+            b'../../review/b1-12v-monitor/B1.10-schematic.pdf', b'../../Review/B1.10-schematic.pdf')
+        for relative in (b'b1-cem-power-probe-p2.md', b'../interface-bench.md', b'../../scripts/check_b19_power_loss.py'):
+            link = b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+            target = {b'b1-cem-power-probe-p2.md': b'docs/manufacturing/b1-cem-power-probe-p2.md',
+                      b'../interface-bench.md': b'docs/interface-bench.md',
+                      b'../../scripts/check_b19_power_loss.py': b'scripts/check_b19_power_loss.py'}[relative]
+            release_guide = release_guide.replace(b'](' + relative, b'](' + link + target)
+        z.writestr('docs/manufacturing/b1-perst-release.md',release_guide)
+        z.write(release_report,'docs/data/b1-10-perst-release.json')
+        for name in ('check_b1_perst_release.py', 'check_b1_cem_tfail.py'):
+            z.write(root/'scripts'/name,'scripts/'+name)
         for path in cad.rglob('*'):
             if path.is_file() and (path.suffix in ('.kicad_pcb','.kicad_sch','.kicad_pro','.kicad_dru','.kicad_mod','.kicad_sym') or path.name.endswith('lib-table')):
                 z.write(path,path.relative_to(root).as_posix())
         for name in ('PCIE-164-02-F-D-TH.stp','c-2041262-1-d-3d.stp','readme-and-terms-of-use-3d-cad-models.txt'):
             model = root/'review/3d/vendor'/name
             z.write(model,model.relative_to(root).as_posix())
-        for path in (build/'CAM').iterdir():
+        for path in (build/'final-cam').iterdir():
             if path.suffix in ('.gbr','.drl','.gbrjob'):
                 z.write(path,'CAM/'+path.name)
         for name in ('BOM.csv','CPL.csv'):
@@ -56,6 +72,8 @@ def main():
         for relative_name in ('review/3d/vendor/PCIE-164-02-F-D-TH.stp','review/3d/vendor/c-2041262-1-d-3d.stp'):
             assert len(z.read(relative_name)) > 0
         assert z.read('hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb')==(cad/'pcie_interface_bench.kicad_pcb').read_bytes()
+        assert audit_release(BytesIO(z.read('Verification/net.xml')), root/'docs/data') == json.loads(
+            z.read('docs/data/b1-10-perst-release.json'))
     print(output,output.stat().st_size)
 
 

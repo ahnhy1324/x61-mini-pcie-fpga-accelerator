@@ -268,7 +268,7 @@ def main():
         if previous is not None:
             board.Delete(previous)
         pcb_part(board,args.footprints,elements[ref],coordinates)
-    for ref in ('R39','R40'):
+    for ref in ('R39','R40','U13'):
         set_metadata(board.FindFootprintByReference(ref),elements[ref])
 
     nets={name:net for name,net in board.GetNetsByName().items()}

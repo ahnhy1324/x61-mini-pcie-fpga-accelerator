@@ -23,7 +23,7 @@ from shapely.geometry import LineString, Point
 from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
-from build_b1_12v_monitor_schematic import C27_FP, C27_MPN
+from build_b1_12v_monitor_schematic import AND_FP, C27_FP, C27_MPN, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
@@ -96,7 +96,8 @@ def verify(baseline, board, baseline_zip, review, cam):
             continue
         assert actual.get(name) == original.get(name), name
     assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
-               for ref, (value, footprint, mpn) in old_parts.items() if ref not in ('R39','R40'))
+               for ref, (value, footprint, mpn) in old_parts.items() if ref not in ('R39','R40','U13'))
+    assert parts['U13'] == (U13_VALUE, AND_FP, U13_MPN)
     assert set(parts) - set(old_parts) == set(XY_PLACEMENT) - {'R44'}
     assert {ref: (parts[ref][0], parts[ref][2]) for ref in ('R39', 'R40', 'R60')} == {
         'R39': ('1.50k 0.01%', 'RNCF0603TKY1K50'),

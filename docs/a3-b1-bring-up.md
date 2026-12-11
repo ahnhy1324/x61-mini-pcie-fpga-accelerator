@@ -20,7 +20,7 @@ DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 T
 
 션트 10 mΩ의 감도는 10 mV/A다. 저전류에서는 오프셋을 기록하고, 빠른 돌입은 대역폭을 기록한 전류 프로브나 차동 계측으로 확인한다. 일반 접지 클립을 션트의 어느 전원 단자에 연결하면 공급원을 단락시킬 수 있다. `PWR_EN`은 TP1/TP4에서 관측하고 DUT 쪽 reset 게이트의 입력에도 사용한다. DUT 전원은 별도 PSU로 수동 제어한다.
 
-Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.10 CEM은 JG1.1, 실제 JC1.A11과 사용 중인 모든 소켓 전압을 같은 시간축에 기록한다.** 공급원 경보에서 첫 소켓 하한 이탈까지의 여유와 국부 고장 때 A11의 LOW 전환 시간을 각각 판정한다. U18 전원 노이즈 진단은 12 V 접점과 A11을 공통 기준 채널로 두고 C27 양단 및 U18.1을 함께 본다. [B1.10 계측 조건](manufacturing/b1-12v-monitor.md#계산과-남은-확인) · [공통 전원 상실 CSV 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정)
+Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.10 CEM은 JG1.1, 실제 JC1.A11과 사용 중인 모든 소켓 전압을 같은 시간축에 기록한다.** 공급원 경보에서 첫 소켓 하한 이탈까지의 여유와 국부 고장 때 A11의 LOW 전환 시간을 각각 판정한다. U18 전원 노이즈 진단은 12 V 접점과 A11을 공통 기준 채널로 두고 C27 양단 및 U18.1을 함께 본다. [B1.10 계측 조건](manufacturing/b1-12v-monitor.md#계산과-남은-확인) · [공통 전원 상실 CSV 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정) · [PERST# 해제 CSV 판정](manufacturing/b1-perst-release.md)
 
 ## 2. A3 전원·과도·온도 측정
 

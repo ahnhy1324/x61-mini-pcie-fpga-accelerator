@@ -35,7 +35,7 @@ flowchart LR
 
 ## B1.10 일반 PCIe의 12 V 감지
 
-현행 4층 캐리어는 전용 기준과 비교기로 JC1 12 V를 감시한다. 비교기 바이패스 C27을 하면 U18 옆에 배치했다. [B1.10 회로와 초도 시험](manufacturing/b1-12v-monitor.md) · [B1.10 KiCad·CAM·STEP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+현행 4층 캐리어는 전용 기준과 비교기로 JC1 12 V를 감시한다. 비교기 바이패스 C27을 하면 U18 옆에 배치했다. [B1.10 회로와 초도 시험](manufacturing/b1-12v-monitor.md) · [B1.10 KiCad·CAM·STEP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [소켓별 PERST#·REFCLK 판정](manufacturing/b1-perst-release.md)
 
 ## B1.9 일반 PCIe 공급원 감시
 

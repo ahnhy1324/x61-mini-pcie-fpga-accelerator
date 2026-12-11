@@ -1,0 +1,148 @@
+{
+  "board": "B1.10",
+  "timers_ms": {
+    "CEM_U5": [
+      160,
+      240
+    ],
+    "CEM_U12": [
+      180,
+      420
+    ],
+    "Mini_U6_1500pF_test": [
+      12,
+      24
+    ],
+    "Mini_U6_5pct_cap_linear_screen": [
+      11.4,
+      25.2
+    ]
+  },
+  "checked_connections": {
+    "C_FAST_RAILS_OK": "U12.3 U13.1 U17.4",
+    "C_SLOT_RAILS_OK": "U11.4 U17.1",
+    "C_SOURCE_OK": "R59.2 U16.1 U17.2",
+    "C_FAST_OK_12V": "U11.3 U19.4",
+    "C_FAST_OK_3V3": "U11.1 U8.8",
+    "C_AUX_INTERLOCK": "R46.2 R47.2 R48.1 U11.6",
+    "C_FAST_OK_AUX": "R47.1 U9.7",
+    "C_RESTART_CT": "R51.2 U12.4",
+    "C_PI5_SENSE": "R49.2 R50.1 U12.5",
+    "C_RESTART_OK": "R52.2 U12.1 U13.2",
+    "C_FAST_RELEASE": "R53.1 U13.4 U14.2 U15.1",
+    "C_RAILS_OK": "R22.2 U4.3 U5.5",
+    "C_RESET_SLOW_OK": "U15.2 U4.4",
+    "C_RESET_FEED": "R36.1 U15.4",
+    "C_PERST_N": "JC1.A11 R21.1 R36.2 TP5.1 U14.4",
+    "C_PI_PERST_N": "JH2.16 R20.1 U4.1",
+    "C_PWR_EN": "JH2.13 R3.1 TP4.1 U4.6",
+    "C_CLKREQ_N": "JH2.15 R5.1",
+    "C_CLK_P": "JC1.A13 JH2.4",
+    "C_CLK_N": "JC1.A14 JH2.5",
+    "M_RAILS_OK": "R27.2 U3.3 U6.5",
+    "M_RST_DELAY": "C12.1 U6.7",
+    "M_PI_PERST_N": "JH1.16 R18.1 U3.1",
+    "M_PWR_EN": "JH1.13 R1.1 TP1.1 U3.6",
+    "M_PERST_N": "JM1.22 R19.1 TP2.1 U3.4",
+    "M_CLK_P": "JH1.4 JM1.13",
+    "M_CLK_N": "JH1.5 JM1.11"
+  },
+  "Pi5_U12_SENSE_nominal_rising_using_1p5pct_hysteresis_V": 4.251805147058824,
+  "early_start_credit_ms_at_latest_allowed_CEM_release": {
+    "U5_when_it_controls_release": 60.0,
+    "U12_when_it_controls_release": 80.0
+  },
+  "all_rails_must_be_measured_at_the_connector": true,
+  "REFCLK_connections_are_point_to_point_without_clock_valid_path": true,
+  "R52_open_drain_rise_screen": {
+    "supply_V": 5,
+    "pullup_ohm": 10000,
+    "illustrative_total_load_pF": [
+      5,
+      15
+    ],
+    "instantaneous_dt_dv_at_0p7VDD_ns_per_V": [
+      33.333,
+      100.0
+    ],
+    "prior_TI_U13_input_transition_limit_ns_per_V_at_5V": 5,
+    "fitted_Schmitt_U13_datasheet_max_propagation_ns_at_50pF_and_2p5ns_input": 5.5,
+    "scope": "Ideal RC on pull-up; use a low-C probe at U13.2. Actual capacitance and waveforms pending."
+  },
+  "illustrative_cases_ms_from_test_trigger": {
+    "CEM_power_first_clock_valid_early": {
+      "profile": "cem",
+      "last_socket_rail_valid_ms": 0,
+      "REFCLK_valid_ms": 550,
+      "host_requests_release_ms": 551,
+      "U5_or_U6_start_ms": -4,
+      "U12_start_ms": 0,
+      "first_PERST_high_ms": 551,
+      "power_setup_ms": 551,
+      "clock_setup_us": 1000,
+      "power_meets_minimum": true,
+      "clock_meets_minimum": true
+    },
+    "CEM_clock_50us_before_host_release": {
+      "profile": "cem",
+      "last_socket_rail_valid_ms": 0,
+      "REFCLK_valid_ms": 550.95,
+      "host_requests_release_ms": 551,
+      "U5_or_U6_start_ms": -4,
+      "U12_start_ms": 0,
+      "first_PERST_high_ms": 551,
+      "power_setup_ms": 551,
+      "clock_setup_us": 50.0,
+      "power_meets_minimum": true,
+      "clock_meets_minimum": false
+    },
+    "CEM_12V_slow_from_U18_low_rising_corner": {
+      "profile": "cem",
+      "last_socket_rail_valid_ms": 147.76899999999847,
+      "REFCLK_valid_ms": 170,
+      "host_requests_release_ms": 171,
+      "U5_or_U6_start_ms": -200,
+      "U12_start_ms": 0,
+      "first_PERST_high_ms": 180,
+      "power_setup_ms": 32.231,
+      "clock_setup_us": 10000,
+      "power_meets_minimum": false,
+      "clock_meets_minimum": true
+    },
+    "CEM_3V3_slow_start_illustrative_2p90V": {
+      "profile": "cem",
+      "last_socket_rail_valid_ms": 51.5000000000001,
+      "REFCLK_valid_ms": 175,
+      "host_requests_release_ms": 176,
+      "U5_or_U6_start_ms": -200,
+      "U12_start_ms": 0,
+      "first_PERST_high_ms": 180,
+      "power_setup_ms": 128.5,
+      "clock_setup_us": 5000,
+      "power_meets_minimum": true,
+      "clock_meets_minimum": true
+    },
+    "mini_host_releases_40us_after_clock": {
+      "profile": "mini",
+      "last_socket_rail_valid_ms": 2,
+      "REFCLK_valid_ms": 39.96,
+      "host_requests_release_ms": 40,
+      "U5_or_U6_start_ms": 2.5,
+      "U12_start_ms": null,
+      "first_PERST_high_ms": 40,
+      "power_setup_ms": 38,
+      "clock_setup_us": 40.0,
+      "power_meets_minimum": true,
+      "clock_meets_minimum": false
+    }
+  },
+  "sources": {
+    "CEM": "https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36",
+    "Mini": "https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44",
+    "U5_U6": "https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=3",
+    "U12": "https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7",
+    "prior_U13": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=5",
+    "U13": "https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf",
+    "Pi": "https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644"
+  }
+}
