@@ -1,11 +1,12 @@
 """Audit the B1.10 reset release prerequisites and calculate timing examples."""
 import argparse
+from itertools import product
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from check_b1_perst_release import POWER_DELAY_NS, CLOCK_DELAY_NS
-from build_b1_12v_monitor_schematic import U13_MPN, U13_URL
+from check_b1_perst_release import POWER_DELAY_NS, CLOCK_DELAY_NS, RAILS
+from build_b1_12v_monitor_schematic import MINI_RAIL_RESISTORS, U13_MPN, U13_URL
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,8 @@ EXACT = {
     'C_CLK_N': 'JC1.A14 JH2.5',
     'M_RAILS_OK': 'R27.2 U3.3 U6.5',
     'M_RST_DELAY': 'C12.1 U6.7',
+    'M_SENSE_3V3': 'R28.2 R29.1 U6.16',
+    'M_SENSE_1V5': 'R30.2 R31.1 R32.2 U6.15',
     'M_PI_PERST_N': 'JH1.16 R18.1 U3.1',
     'M_PWR_EN': 'JH1.13 R1.1 TP1.1 U3.6',
     'M_PERST_N': 'JM1.22 R19.1 TP2.1 U3.4',
@@ -49,11 +52,54 @@ EXACT = {
     'M_CLK_N': 'JH1.5 JM1.11',
 }
 REQUIRED = {
-    'M_3V3': 'U3.5 U6.1 U6.2 U6.3 U6.4',
+    'M_3V3': 'TP9.1 U3.5 U6.1 U6.2 U6.3 U6.4 U6.13 U6.14 R28.1 R32.1',
+    'M_1V5': 'TP11.1 R30.1 JM1.6 JM1.28 JM1.48',
     'C_3V3': 'U4.5 U5.1 U5.2 U5.3 U5.4 U5.7 U15.5',
     'PI5V_C': 'R49.1 R51.1 R52.1 U12.6 U13.3 U13.5 U14.5',
-    'GND': 'C12.2 R5.2 R22.1 R27.1 R50.2 R53.2 U13.2',
+    'GND': 'C12.2 R5.2 R22.1 R27.1 R29.2 R31.2 R50.2 R53.2 U6.6 U13.2',
 }
+
+
+def mini_rail_thresholds(parts, nets):
+    # Independent 0.1% tolerance plus 25 ppm/K over a 65 K excursion.
+    error = .001 + 25e-6 * 65
+    monitor_v = [.4975, .5025]
+    input_a = [-15e-9, 15e-9]
+
+    def resistance(ref):
+        value, tolerance, tcr = parts[ref].findtext('value').split()
+        assert (tolerance, tcr) == ('0.1%', '25ppm'), ref
+        return float(value.removesuffix('k')) * 1000
+
+    def limits(top, bottom):
+        extremes = [v * (1 + hi/lo) + current * hi
+                    for v, hi, lo, current in product(
+                        monitor_v, (top*(1-error), top*(1+error)),
+                        (bottom*(1-error), bottom*(1+error)), input_a)]
+        return [round(min(extremes), 6), round(max(extremes), 6)]
+
+    pg_pins = {'U6.8', 'U6.9', 'U6.10', 'U6.11', 'U6.12'}
+    assert any(pins == pg_pins for pins in nets.values()), 'U6 PG1–PG4 must tie directly to REF for +ADJ'
+    results = {}
+    for label, top_ref, bottom_ref, former_top, limit_key in (
+        ('3.3V', 'R28', 'R29', 5230, 'v33_V'), ('1.5V', 'R30', 'R31', 19100, 'v15_V'),
+    ):
+        value, mpn, _ = MINI_RAIL_RESISTORS[top_ref]
+        assert parts[top_ref].findtext('value') == value
+        assert parts[top_ref].findtext("fields/field[@name='MPN']") == mpn
+        top, bottom = (resistance(ref) for ref in (top_ref, bottom_ref))
+        low = RAILS['mini'][limit_key][0]
+        before, after = limits(former_top, bottom), limits(top, bottom)
+        assert before[0] > low > after[1], (label, before, low, after)
+        results[label] = {
+            'sense_divider_ohm': {top_ref: top, bottom_ref: bottom},
+            'prior_trip_band_V': before, 'corrected_trip_band_V': after, 'socket_valid_lower_V': low,
+            'static_recovery_margin_at_lower_limit_mV': round(1000*(low-after[1]), 3),
+            'timer_may_start_below_valid_by_mV': round(1000*(low-after[0]), 3),
+        }
+    results['basis'] = {'threshold_V': monitor_v, 'input_leakage_A': input_a, 'resistor_fraction': error,
+                        'scope': 'DC component corners. Ramp, local ground offset, noise and receiver timing are measured.'}
+    return results
 
 
 def audit(netlist, data_dir):
@@ -76,6 +122,7 @@ def audit(netlist, data_dir):
         assert parts[ref].find("property[@name='dnp']") is not None, ref
     for ref in ('R30', 'R35', 'R46'):
         assert parts[ref].find("property[@name='dnp']") is None, ref
+    mini = mini_rail_thresholds(parts, nets)
 
     def prior(name):
         return json.loads((data_dir / (name + '.json')).read_bytes())
@@ -103,6 +150,7 @@ def audit(netlist, data_dir):
                                      'Mini_U6_1500pF_test': [12, 24],
                                      'Mini_U6_5pct_cap_linear_screen': [11.4, 25.2]},
         'checked_connections': EXACT,
+        'Mini_U6_under_voltage_thresholds': mini,
         'Pi5_U12_SENSE_nominal_rising_using_1p5pct_hysteresis_V': .405 * 1.015 * (1 + 95.3 / 10.2),
         'early_start_credit_ms_at_latest_allowed_CEM_release': {
             'U5_when_it_controls_release': 160 - power_min, 'U12_when_it_controls_release': 180 - power_min},

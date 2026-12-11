@@ -27,7 +27,7 @@ from check_b1_10_channels import electrical_test, render_channels, repair_via_ma
 from build_b1_12v_monitor_pcb import HOST_PLACEMENT, XY_PLACEMENT, pad
 from build_b1_12v_monitor_schematic import (
     AND_FP, C27_FP, C27_MPN, C_FP, HOST_BYPASS, HOST_SENSE_ENABLE, HOST_SUPERVISOR,
-    R_FP, RESET_PULLDOWN, SENSE_RESISTORS, U13_FP, U13_MPN, U13_VALUE,
+    MINI_RAIL_RESISTORS, R_FP, RESET_PULLDOWN, SENSE_RESISTORS, U13_FP, U13_MPN, U13_VALUE,
 )
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
@@ -167,9 +167,9 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
         assert actual.get(name) == original.get(name), name
     assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
                for ref, (value, footprint, mpn) in old_parts.items()
-               if ref not in (*SENSE_RESISTORS, 'R22', 'R27', 'R39', 'R40', 'U13'))
+               if ref not in (*SENSE_RESISTORS, *MINI_RAIL_RESISTORS, 'R22', 'R27', 'R39', 'R40', 'U13'))
     assert all(parts[ref] == (value, old_parts[ref][1], mpn)
-               for ref, (value, mpn, _) in SENSE_RESISTORS.items())
+               for ref, (value, mpn, _) in (SENSE_RESISTORS | MINI_RAIL_RESISTORS).items())
     assert parts['U13'] == (U13_VALUE, U13_FP, U13_MPN)
     assert all(parts[ref] == (RESET_PULLDOWN[0], old_parts[ref][1], RESET_PULLDOWN[1])
                for ref in ('R22', 'R27'))
@@ -232,7 +232,8 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
     ipc_test = electrical_test(board, ipc, via_masks)
     perst_probe = check_perst_probe(paths, old_tracks, new_tracks, gerbers)
     pads_reviewed = Counter()
-    for ref in sorted(XY_PLACEMENT.keys() | HOST_PLACEMENT.keys() | SENSE_RESISTORS.keys() | {'R39','R40','U13'}):
+    for ref in sorted(XY_PLACEMENT.keys() | HOST_PLACEMENT.keys() | SENSE_RESISTORS.keys()
+                      | MINI_RAIL_RESISTORS.keys() | {'R39','R40','U13'}):
         part = board.FindFootprintByReference(ref)
         side = 'B' if part.IsFlipped() else 'F'
         expected_cu = Counter((round(x,6),round(-y,6)) for x,y in (xy(p.GetPosition()) for p in part.Pads()))

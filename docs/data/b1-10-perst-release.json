@@ -41,11 +41,61 @@
     "C_CLK_N": "JC1.A14 JH2.5",
     "M_RAILS_OK": "R27.2 U3.3 U6.5",
     "M_RST_DELAY": "C12.1 U6.7",
+    "M_SENSE_3V3": "R28.2 R29.1 U6.16",
+    "M_SENSE_1V5": "R30.2 R31.1 R32.2 U6.15",
     "M_PI_PERST_N": "JH1.16 R18.1 U3.1",
     "M_PWR_EN": "JH1.13 R1.1 TP1.1 U3.6",
     "M_PERST_N": "JM1.22 R19.1 TP2.1 U3.4",
     "M_CLK_P": "JH1.4 JM1.13",
     "M_CLK_N": "JH1.5 JM1.11"
+  },
+  "Mini_U6_under_voltage_thresholds": {
+    "3.3V": {
+      "sense_divider_ohm": {
+        "R28": 4870.0,
+        "R29": 1000.0
+      },
+      "prior_trip_band_V": [
+        3.085722,
+        3.144487
+      ],
+      "corrected_trip_band_V": [
+        2.907566,
+        2.96263
+      ],
+      "socket_valid_lower_V": 3.003,
+      "static_recovery_margin_at_lower_limit_mV": 40.37,
+      "timer_may_start_below_valid_by_mV": 95.434
+    },
+    "1.5V": {
+      "sense_divider_ohm": {
+        "R30": 18000.0,
+        "R31": 10000.0
+      },
+      "prior_trip_band_V": [
+        1.442464,
+        1.467614
+      ],
+      "corrected_trip_band_V": [
+        1.388042,
+        1.412032
+      ],
+      "socket_valid_lower_V": 1.425,
+      "static_recovery_margin_at_lower_limit_mV": 12.968,
+      "timer_may_start_below_valid_by_mV": 36.958
+    },
+    "basis": {
+      "threshold_V": [
+        0.4975,
+        0.5025
+      ],
+      "input_leakage_A": [
+        -1.5e-08,
+        1.5e-08
+      ],
+      "resistor_fraction": 0.002625,
+      "scope": "DC component corners. Ramp, local ground offset, noise and receiver timing are measured."
+    }
   },
   "Pi5_U12_SENSE_nominal_rising_using_1p5pct_hysteresis_V": 4.251805147058824,
   "early_start_credit_ms_at_latest_allowed_CEM_release": {

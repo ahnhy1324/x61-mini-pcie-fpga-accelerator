@@ -350,7 +350,6 @@ def inspect_b1(nets, parts, xml):
     supplies = {**B1_RESET_SUPPLIES,
                 'PI5V_M':'JH1.1 JH1.2 R2.1',
                 'M_3V3':B1_RESET_SUPPLIES['M_3V3']+' TP9.1 JM1.2 U1.5 R16.1 C6.1',
-                'M_1V5':'JM1.6 JM1.28 JM1.48 TP11.1 R30.1',
                 'C_3V3':B1_RESET_SUPPLIES['C_3V3']+' TP13.1 JC1.A9',
                 'C_12V':'TP15.1 JC1.A2',
                 'C_AUX':'TP17.1 JC1.B10 U2.5 R17.1 C7.1',
@@ -361,6 +360,7 @@ def inspect_b1(nets, parts, xml):
         if parts[ref][2] != mpn:
             raise ValueError(f'B1.10 {ref}: expected {mpn}')
     return {'revision':'B1.10', 'reset_timers_ms': reset['timers_ms'],
+            'mini_uv_thresholds': reset['Mini_U6_under_voltage_thresholds'],
             'signal_paths': {name: require_pins(by_name, name, pins, exact=True)
                              for name, pins in (B1_RESET_NETS | extra).items()},
             'supply_paths': {name: require_pins(by_name, name, pins) for name, pins in supplies.items()}}

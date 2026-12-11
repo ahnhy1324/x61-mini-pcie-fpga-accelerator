@@ -42,6 +42,12 @@ HOST_SUPERVISOR_URL = 'https://www.ti.com/lit/ds/symlink/tps3840.pdf'
 HOST_BYPASS = ('1uF 16V X7R', 'C1608X7R1C105K080AC',
                'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC')
 HOST_SENSE_ENABLE = 'C_SENSE_ENABLE'
+MINI_RAIL_RESISTORS = {
+    'R28': ('4.87k 0.1% 25ppm', 'RT0603BRD074K87L',
+            'https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD074K87L'),
+    'R30': ('18k 0.1% 25ppm', 'RT0603BRD0718KL',
+            'https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0718KL'),
+}
 SENSE_RESISTORS = {
     'R37': ('499R 0.1%', 'ERA-3AEB4990V',
             'https://www.digikey.com/en/products/detail/panasonic-industry/ERA-3AEB4990V/2026721'),
@@ -277,6 +283,12 @@ def configure_supervisor_drive(output):
             text = text.replace(pattern, f'(global_label "{new}" (shape passive) (at {x} {y} {orientation})')
         value, mpn, datasheet = RESET_PULLDOWN
         text = replace_symbol_fields(text, resistor, Value=value, MPN=mpn, Datasheet=datasheet)
+        text = text.replace('Pull-up, bypass and timing', 'Pull-down, bypass and timing')
+        if resistor == 'R27':
+            for ref, (value, mpn, datasheet) in MINI_RAIL_RESISTORS.items():
+                text = replace_symbol_fields(text, ref, Value=value, MPN=mpn, Datasheet=datasheet)
+            text = text.replace('3.3 V-only DUT: move to R32 and remove R30 before using the slot without 1.5 V.',
+                                '3.3 V-only DUT: remove R30 and fit 10k at R32 before omitting 1.5 V.')
         text = text.replace('(pin open_collector line (at 16.51 -2.54 180)',
                             '(pin output line (at 16.51 -2.54 180)', 1)
         annotation = note('DVCC uses local 3.3 V for push-pull RST. The 22k pull-down holds RST low when undriven.',

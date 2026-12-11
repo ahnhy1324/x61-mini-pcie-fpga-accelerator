@@ -112,6 +112,8 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1으로 CN10 옵션 전원과 무부하 리셋을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [M1 접점별 측정](manufacturing/x61-cn10-probe.md) · [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
 
+B1.10의 기본 Mini 시험은 DUT 선행 전원으로 링크 기준을 잡고, Pi의 지연 설정을 바꾼 시험은 JM1.22에서 실제 리셋 간격을 기록한다. 표준 C12를 장착한 벤치의 리셋 지연이 X61 CN10의 가장 빠른 조건을 가리지 않도록 X61의 전원과 리셋은 별도 캡처한다. [Mini 전원 문턱과 리셋 시험 조건](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
+
 ### 시간 기록과 판정
 
 | CSV 신호 | 계측 위치 및 시점 |

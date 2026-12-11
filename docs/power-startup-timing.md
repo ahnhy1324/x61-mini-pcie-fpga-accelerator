@@ -17,6 +17,8 @@ U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.
 
 Mini Card가 허용하는 가장 빠른 해제 시점에는 현행 A3 기동 모델이 부족하다. CEM 시간으로 계산하면 추가 지연을 계측할 여유가 있다. X61 WWAN의 실제 PERST# 스케줄은 장착 후 확인한다. B1.10에서 기준 카드로 CEM 소켓을 검증하고 A3는 Mini 소켓에서 별도 시험한다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [CEM 전원·리셋](https://www.pedestrian.com.cn/_downloads/c39b0aace5fdb29356a8a917948fec41/PCIE_V2.0.pdf#page=36) · [PCI-SIG Detect 시한](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
 
+Lattice는 마지막 VCC·VCCAUX·VCCIO8 인가부터 INIT_N 상승까지 `tICFG` 최대 **33 ms**를 명시한다. 앞의 79.18–84.07 ms 모델에는 이 내부 초기화와 외부 PROGRAM_N 보류의 실제 중첩이 들어 있지 않다. 33 ms를 전부 추가하는 민감도 사례에서는 **112.18–117.07 ms**가 되어 CEM의 비교 시한 120 ms까지 **2.93–7.82 ms**가 남는다. 실제 중첩, 전원 상승, 첫 SPI 명령 및 SERDES 준비는 파형으로 확인한다. B1.10의 표준 C12는 U6에 11.4–25.2 ms 수준의 별도 지연을 주므로, 벤치의 정상 열거만으로 Mini의 1 ms 근접 조건을 검증할 수 없다. [Lattice 표 3.42](https://www.latticesemi.com/api/document/download?id=50461#page=85) · [벤치 Mini 리셋 시험](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
+
 ## U46 센서 전원 검토본의 기동
 
 U46 검토 ZIP에서 새로 내보낸 넷리스트로 U45 PG와 U46 OUTA/OUTB가 `INPUT_OK`에 연결되고 U46 VDD가 `VIN_PROTECTED`에서 공급되는 것을 확인했다. `THERMAL_1V8`에는 U42 VS 및 두 HYSTSET, C151, R167, R168, U45 OUT과 C171이 연결된다. B1의 Mini 및 CEM 리셋·REFCLK 경로와 A3의 U7/U8 경로도 같이 검사했다. [KiCad 넷·문턱·타이머 계산](data/a3-u46-pcie-startup-audit.json) · [센서 레일과 감지점](a3-thermal-rail-trial.md)

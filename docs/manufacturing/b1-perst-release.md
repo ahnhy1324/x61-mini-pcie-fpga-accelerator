@@ -20,6 +20,25 @@ CEM 감시 문턱은 소켓의 정상 범위 하한 아래에 있다. 예를 들
 
 REFCLK 차동선은 JH1/JH2에서 각각 JM1/JC1로 연결된다. R5는 CEM에서 CLKREQ#를 LOW로 요청하지만 클럭이 안정되었다는 피드백은 없다. Pi RST_B가 클럭 안정 50 µs 뒤 풀리고 벤치의 전원 타이머가 이미 끝난 경우, 클럭 여유는 약 50 µs에 그친다. Linux 드라이버로 실행하는 벤치에서 이 경우가 보이면 호환 드라이버의 `dtparam=pciex1_tperst_clk_ms=1`을 초기 비교점으로 사용할 수 있다. 같은 OS, Pi EEPROM 버전, 구성을 기록하고 소켓 파형과 정상 Endpoint 링크로 재판정한다. Pi 부트로더 단계와 전원 복귀 직후의 동작은 각각 캡처한다. Linux에서 호스트 PERST# 이후 링크를 기다리는 구간은 전원 유효 이후의 요구 시간과 별개다. [Pi FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=7) · [Pi 호스트 설정](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) · [Linux 드라이버 해제 및 링크 대기](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644)
 
+## Mini 소켓의 정상 전압 범위와 리셋 시험
+
+U6의 PG1–PG4를 REF에 연결해 +ADJ 기준 0.500 V를 선택한다. R28을 4.87 kΩ, R30을 18.0 kΩ으로 변경했다. 0.4975–0.5025 V 문턱, ±15 nA 입력 전류, 저항 ±0.1%와 온도 변화 65 K에서 각각 ±25 ppm/K를 넣어 아래 값을 계산했다. A3만 시험할 때는 R30을 제거하고 R32에 10 kΩ을 실장한다. 일반 Mini 카드 시험은 R30과 1.5 V 공급을 복구하고 R32를 제거한다. [B1.10 회로도 7쪽](../../review/b1-12v-monitor/B1.10-schematic.pdf#page=7) · [ADI 전기 특성과 +ADJ 선택](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=3) · [Mini Card 전원 표 3-9](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=55)
+
+| 소켓 레일 | 이전 U6 감지 범위 | 수정 U6 감지 범위 | 소켓 하한 | 정상 하한에서 복귀 여유 |
+| --- | ---: | ---: | ---: | ---: |
+| 3.3 V | 3.086–3.144 V | 2.908–2.963 V | 3.003 V | 40.37 mV |
+| 1.5 V | 1.442–1.468 V | 1.388–1.412 V | 1.425 V | 12.97 mV |
+
+이 설정에서 U6 타이머는 소켓 전압이 규격 범위에 들어오기 전에 시작할 수 있다. 계산상 차이는 3.3 V에서 최대 95.43 mV, 1.5 V에서 최대 36.96 mV다. C12의 11.4 ms 하한 추정과 1 ms 전원 설정 시간을 사용하면, U6만 리셋 해제를 결정하는 선형 램프에서 각각 약 9.18 V/s와 3.55 V/s보다 느릴 때 규격 여유를 모두 쓸 수 있다. 저속 램프와 전원 무효 상태의 리셋 검증은 TP9·TP11·U6.5·JM1.22에서 시행한다. [문턱 계산과 넷리스트](../data/b1-10-perst-release.json)
+
+| 시험 | B1.10 구성과 판정 |
+| --- | --- |
+| A3의 정상 기동 기준 | DUT 전원을 먼저 올린 뒤 Pi를 기동한다. 3.3 V, REFCLK, RST_B와 실제 JM1.22를 기록한다. C12는 표준 1.5 nF다. |
+| 호스트 지연 민감도 | Pi의 Linux 드라이버가 링크를 시작하는 구성에서 `pciex1_tperst_clk_ms`를 바꿔 REFCLK에서 Pi RST_B까지의 지연을 만든다. 100 ms와 150 ms를 비교점으로 시작하고 JM1.22에서 실제 간격을 읽는다. Pi 부트로더, FFC의 RST_B, U6.5 중 실제 지배 조건을 파형으로 구분한다. |
+| Mini 표의 1 ms 근접 조건 | 기본 조립 C12와 전원 선행 기동으로는 이 조건을 설정할 수 없다. X61에서 슬롯 타이밍을 직접 캡처한다. 정밀 재현에 쓰는 시험원은 REFCLK와 전원 유효가 확인된 상태에서 PERST#를 제어해야 한다. U6의 RT 개방은 약 250 µs라는 전형값만 있어 대체 방법으로 사용하지 않는다. |
+
+Pi CM5 사용 사례에서는 스위치가 있는 장치의 열거 문제가 `pcie_tperst_clk_ms=250`을 적용한 뒤 해소됐다고 보고했다. Pi 커널은 해당 지연을 REFCLK가 동작하는 동안 출력 PERST#를 LOW로 잡는 데 쓴다. 전원 유효 기준과 A3의 endpoint Detect는 별도로 계측한다. [사용자 보고와 Raspberry Pi 답변](https://github.com/raspberrypi/linux/issues/7172) · [Pi 커널 리셋 순서](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644) · [U6 RT 개방 동작](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=15)
+
 ## 캡처와 판정
 
 1. CEM은 P2의 TP13–TP14(12 V), TP3–TP4(3.3 V), 사용 시 TP5–TP6(AUX), TP7(PERST#)과 TP10–TP11(REFCLK)을 사용한다. Mini는 TP9과 필요 시 TP11, TP2(PERST#) 및 상면의 M CLK에서 기록한다. Pi RST_B는 CEM U4.1 또는 Mini U3.1에서 읽는다.

@@ -564,14 +564,14 @@
       "hardware/b1-12v-monitor/cem_fast_reset.kicad_sch": "93df11070729c6c9d27ef8f257dc59ebaa5402d74532c3490d2462dc746055af",
       "hardware/b1-12v-monitor/cem_power_monitor.kicad_sch": "7416984e8e0ef6d1c1b18fcb0bc65b934f882f6984ece38fca04e7cd53644929",
       "hardware/b1-12v-monitor/cem_source_power_good.kicad_sch": "dfdd357a2b4f6a925013cf37468039ceec4dbbe862d6a924358f714245d5a126",
-      "hardware/b1-12v-monitor/mini_power_monitor.kicad_sch": "3e59686264289aa0a276a3842a3599f34ac264373fd89c1f7fb1253f1e4ee092",
+      "hardware/b1-12v-monitor/mini_power_monitor.kicad_sch": "e4f015fff4b7856a5f09fb082df56fe84d1df3745373d9705473bfcf8a443fa1",
       "hardware/b1-12v-monitor/mini_socket.kicad_sch": "f6aebf5c1709c720b663c035dbb391e4419e6f349a6f712d9b08fd3ba4505cde",
       "hardware/b1-12v-monitor/pcie_interface_bench.kicad_sch": "e4dc3f0ec400380c538555cd90d638fe3f690270d1d93353e7f63c29160e7713",
       "hardware/b1-12v-monitor/pcie_socket.kicad_sch": "15b4214873a7e1c32afd51fd6b7172714715ca0470e612177332ce18e0948f23",
       "hardware/b1-12v-monitor/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
       "hardware/b1-12v-monitor/unused_connectors.kicad_sch": "f3b6c88395919c69911b07f12c4cb2ac486d21926084830266ffc4e25ad93c6a"
     },
-    "pcb_sha256": "bfbebdc727aedc9c761449b91f557aaeeecc51fbc37a31325811a380ef625cde",
+    "pcb_sha256": "3a521ce61029ed71901c4608a212d7f8747778c1fd9f768240173f378d08e640",
     "net_membership_sha256": "63e98137ee7920d8d5bfaa8eaba7f150b9069f3b19e972b5536821ef70769bd1",
     "net_count": 191,
     "netlist_source": "B1.10-CEM-ENGINEERING.zip:Verification/net.xml",
@@ -593,6 +593,54 @@
         11.4,
         25.2
       ]
+    },
+    "mini_uv_thresholds": {
+      "3.3V": {
+        "sense_divider_ohm": {
+          "R28": 4870.0,
+          "R29": 1000.0
+        },
+        "prior_trip_band_V": [
+          3.085722,
+          3.144487
+        ],
+        "corrected_trip_band_V": [
+          2.907566,
+          2.96263
+        ],
+        "socket_valid_lower_V": 3.003,
+        "static_recovery_margin_at_lower_limit_mV": 40.37,
+        "timer_may_start_below_valid_by_mV": 95.434
+      },
+      "1.5V": {
+        "sense_divider_ohm": {
+          "R30": 18000.0,
+          "R31": 10000.0
+        },
+        "prior_trip_band_V": [
+          1.442464,
+          1.467614
+        ],
+        "corrected_trip_band_V": [
+          1.388042,
+          1.412032
+        ],
+        "socket_valid_lower_V": 1.425,
+        "static_recovery_margin_at_lower_limit_mV": 12.968,
+        "timer_may_start_below_valid_by_mV": 36.958
+      },
+      "basis": {
+        "threshold_V": [
+          0.4975,
+          0.5025
+        ],
+        "input_leakage_A": [
+          -1.5e-08,
+          1.5e-08
+        ],
+        "resistor_fraction": 0.002625,
+        "scope": "DC component corners. Ramp, local ground offset, noise and receiver timing are measured."
+      }
     },
     "signal_paths": {
       "C_FAST_RAILS_OK": [
@@ -699,6 +747,17 @@
         "C12.1",
         "U6.7"
       ],
+      "M_SENSE_3V3": [
+        "R28.2",
+        "R29.1",
+        "U6.16"
+      ],
+      "M_SENSE_1V5": [
+        "R30.2",
+        "R31.1",
+        "R32.2",
+        "U6.15"
+      ],
       "M_PI_PERST_N": [
         "JH1.16",
         "R18.1",
@@ -765,13 +824,24 @@
         "C6.1",
         "JM1.2",
         "R16.1",
+        "R28.1",
+        "R32.1",
         "TP9.1",
         "U1.5",
         "U3.5",
         "U6.1",
+        "U6.13",
+        "U6.14",
         "U6.2",
         "U6.3",
         "U6.4"
+      ],
+      "M_1V5": [
+        "JM1.28",
+        "JM1.48",
+        "JM1.6",
+        "R30.1",
+        "TP11.1"
       ],
       "C_3V3": [
         "JC1.A9",
@@ -806,6 +876,8 @@
         "R15.2",
         "R22.1",
         "R27.1",
+        "R29.2",
+        "R31.2",
         "R5.2",
         "R50.2",
         "R53.2",
@@ -813,19 +885,13 @@
         "U1.3",
         "U13.2",
         "U2.3",
-        "U21.3"
+        "U21.3",
+        "U6.6"
       ],
       "PI5V_M": [
         "JH1.1",
         "JH1.2",
         "R2.1"
-      ],
-      "M_1V5": [
-        "JM1.28",
-        "JM1.48",
-        "JM1.6",
-        "R30.1",
-        "TP11.1"
       ],
       "C_12V": [
         "JC1.A2",

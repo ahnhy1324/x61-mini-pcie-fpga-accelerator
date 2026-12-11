@@ -13,6 +13,8 @@ PARTS = {
     'RNCF0603TKY1K50': ([(1,1.71),(10,1.414)], 'https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY1K50/9919714'),
     'RNCF0603TKY499R': ([(1,1.71),(10,1.414)], 'https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY499R/4072346'),
     'RT0603BRD0768RL': ([(1,.11),(10,.088)], 'https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623'),
+    'RT0603BRD074K87L': ([(1,.10),(10,.073),(100,.069)], 'https://www.mouser.com/en/ProductDetail/YAGEO/RT0603BRD074K87L?qs=u8huD7HxK6Z%2FAdcFXmewyA%3D%3D'),
+    'RT0603BRD0718KL': ([(1,.12),(10,.088),(100,.083)], 'https://www.mouser.com/en/ProductDetail/YAGEO/RT0603BRD0718KL?qs=%2Ff7pOCXLR5fc6pOFQchu2g%3D%3D'),
     'ADR4530BRZ': ([(1,11.86),(10,9.294)], 'https://www.digikey.com/en/products/detail/analog-devices-inc/ADR4530BRZ/3340518'),
     'TLV3232DGKR': ([(1,1.532)], 'https://www.ti.com/product/TLV3232/part-details/TLV3232DGKR'),
     'GRM155R71C104JA88D': ([(1,.10)], 'https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104JA88D/2610891'),
