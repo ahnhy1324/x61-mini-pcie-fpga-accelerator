@@ -85,6 +85,11 @@ def main():
         assert len([f for f in z.namelist() if f.endswith('.drl')])==2
         ipc = z.read('CAM/B1.10.ipc').splitlines()
         assert sum(line[:3] in (b'317',b'327',b'367') for line in ipc) == data['ipc_d356']['records']
+        via_codes = data['ipc_d356']['via_soldermask_codes_verified_against_gerber']
+        assert sum(via_codes.values()) == data['ipc_d356']['by_type']['via']
+        assert all(sum(line.startswith(b'317') and line[20:26].strip() == b'VIA' and
+                       line[71:] == code.encode('ascii') for line in ipc) == count
+                   for code, count in via_codes.items())
         assert len([f for f in z.namelist() if f.endswith('.kicad_sch')])==10
         for relative_name in ('review/3d/vendor/PCIE-164-02-F-D-TH.stp','review/3d/vendor/c-2041262-1-d-3d.stp'):
             assert len(z.read(relative_name)) > 0

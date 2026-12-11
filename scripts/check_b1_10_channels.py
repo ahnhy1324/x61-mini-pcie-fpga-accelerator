@@ -6,7 +6,7 @@ from xml.etree import ElementTree
 
 from audit_card_environment import p as pcb, polygon_parts, positive_copper, short, xy
 from check_b1_refclk_probe import WINDOWS
-from gerbonara.graphic_objects import Line, Region
+from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.utils import MM, Tag
 from shapely import union_all
 from shapely.geometry import LineString, Point, Polygon, box
@@ -22,24 +22,57 @@ ROUTES = (
     ('M_USB', 'JU1', ('3','2'), 'JM1', ('38','36'), .143, .15, 'PCIE90'),
 )
 REF = {pcb.F_Cu: pcb.In1_Cu, pcb.B_Cu: pcb.In2_Cu}
+IPC_UNIT_MM = .00254  # 0.0001 inch
 
 
-def electrical_test(board, ipc):
+def ipc_position(x, y):
+    return round(x / IPC_UNIT_MM), round(-y / IPC_UNIT_MM)
+
+
+def via_mask_flags(board, gerbers):
+    """Determine the test masks from the routed vias and opening flashes."""
+    masks = {layer: {ipc_position(o.x, -o.y) for item in gerbers[name].objects
+                     if isinstance(item, Flash) and item.polarity_dark
+                     for o in (item.converted(MM),)}
+             for layer, name in ((pcb.F_Mask, 'F_Mask'), (pcb.B_Mask, 'B_Mask'))}
+    flags = {}
+    for via in (item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)):
+        pos = ipc_position(*xy(via.GetPosition()))
+        front = via.IsTented(pcb.F_Mask)
+        back = via.IsTented(pcb.B_Mask)
+        assert front == (pos not in masks[pcb.F_Mask]), pos
+        assert back == (pos not in masks[pcb.B_Mask]), pos
+        assert pos not in flags, pos
+        flags[pos] = int(front) + 2 * int(back)
+    return flags
+
+
+def repair_via_masks(raw, output, flags):
+    """Replace the uninitialized via mask field in the KiCad 9.0.7 export."""
+    lines = raw.read_text(encoding='ascii').splitlines()
+    fixed = []
+    for line in lines:
+        if line.startswith('317') and line[20:26].strip() == 'VIA':
+            assert line[71] == 'S', line
+            pos = int(line[42:49]), int(line[50:57])
+            line = f'{line[:72]}{flags[pos]}'
+        fixed.append(line)
+    output.write_text('\n'.join(fixed) + '\n', encoding='ascii', newline='\n')
+
+
+def electrical_test(board, ipc, via_masks):
     """Compare IPC-D-356 test locations and net groups, including the drilled hits."""
     lines = ipc.read_text(encoding='ascii').splitlines()
     assert 'P  UNITS CUST 0' in lines and lines[-1] == '999'
-    # The selected unit is 0.0001 inch. KiCad X/Y are Y-down.
-    unit = .00254
-
     def key(ref, pin, point):
-        x, y = xy(point)
-        return ref, pin, round(x/unit), round(-y/unit)
+        return ref, pin, *ipc_position(*xy(point))
 
     pending = {}
     for item in [*board.GetPads(), *(t for t in board.GetTracks() if isinstance(t, pcb.PCB_VIA))]:
         if isinstance(item, pcb.PCB_VIA):
             entry = key('VIA', '', item.GetPosition())
             code, drill = '317', pcb.ToMM(item.GetDrillValue())
+            mask = via_masks[entry[2:]]
         else:
             attr = item.GetAttribute()
             if not item.IsOnCopperLayer() and attr != pcb.PAD_ATTRIB_NPTH:
@@ -47,26 +80,31 @@ def electrical_test(board, ipc):
             entry = key(item.GetParentFootprint().GetReference(), item.GetNumber(), item.GetPosition())
             code = {pcb.PAD_ATTRIB_NPTH:'367', pcb.PAD_ATTRIB_PTH:'317'}.get(attr, '327')
             drill = pcb.ToMM(item.GetDrillSize().x)
+            mask = int(not item.IsOnLayer(pcb.F_Mask)) + 2 * int(not item.IsOnLayer(pcb.B_Mask))
         assert entry not in pending, entry
-        pending[entry] = (item.GetNetname(), code, round(drill/unit))
-    aliases, actual = defaultdict(set), Counter()
+        pending[entry] = (item.GetNetname(), code, round(drill / IPC_UNIT_MM), mask)
+    aliases, actual, masks = defaultdict(set), Counter(), Counter()
     for line in lines:
         code = line[:3]
         if code not in ('317','327','367'):
             continue
         entry = (line[20:26].strip(), line[27:31].strip(), int(line[42:49]), int(line[50:57]))
-        net, expected_code, tool = pending.pop(entry)
+        net, expected_code, tool, mask = pending.pop(entry)
         assert code == expected_code and (not tool or int(line[33:37]) == tool), entry
+        assert line[71:] == f'S{mask}', (entry, line[71:])
         alias = line[3:17].strip()
         if net:
             aliases[net].add(alias)
         else:
             assert alias == 'N/C'
         actual[('via' if entry[0] == 'VIA' else {'317':'through_pad','327':'smd_pad','367':'npth'}[code])] += 1
+        if entry[0] == 'VIA':
+            masks[f'S{mask}'] += 1
     assert not pending, list(pending)[:8]
     assert all(len(group) == 1 for group in aliases.values())
     assert len(aliases) == len(set.union(*aliases.values()))
-    return {'records':sum(actual.values()), 'by_type':dict(actual), 'unique_net_groups':len(aliases)}
+    return {'records':sum(actual.values()), 'by_type':dict(actual), 'unique_net_groups':len(aliases),
+            'via_soldermask_codes_verified_against_gerber':dict(masks)}
 
 
 def check_refclk_windows(board, gerbers, paths, planes):

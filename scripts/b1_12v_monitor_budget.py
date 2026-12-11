@@ -8,6 +8,8 @@ from check_card_core_monitor_connectivity import read_netlist
 
 
 PARTS = {
+    'ERA-3AEB4990V': ([(1,.11),(10,.068),(100,.064)], 'https://www.mouser.com/en/c/passive-components/?case+code+-+in=0603&resistance=499+Ohms&temperature+coefficient=25+PPM+%2F+C&tolerance=0.1+%25'),
+    'RNCF0603BTE2K87': ([(1,.11),(10,.085),(50,.0746)], 'https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603BTE2K87/3479102'),
     'RNCF0603TKY1K50': ([(1,1.71),(10,1.414)], 'https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY1K50/9919714'),
     'RNCF0603TKY499R': ([(1,1.71),(10,1.414)], 'https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY499R/4072346'),
     'RT0603BRD0768RL': ([(1,.11),(10,.088)], 'https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623'),

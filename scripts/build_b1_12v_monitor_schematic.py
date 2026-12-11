@@ -35,6 +35,14 @@ AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
 U13_VALUE = U13_MPN = 'SN74LVC1G57DBVR'
 U13_FP = 'Package_TO_SOT_SMD:SOT-23-6'
 U13_URL = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf'
+SENSE_RESISTORS = {
+    'R37': ('499R 0.1%', 'ERA-3AEB4990V',
+            'https://www.digikey.com/en/products/detail/panasonic-industry/ERA-3AEB4990V/2026721'),
+    'R38': ('2.87k 0.1%', 'RNCF0603BTE2K87', RES_URL),
+    'R41': ('499R 0.1%', 'ERA-3AEB4990V',
+            'https://www.digikey.com/en/products/detail/panasonic-industry/ERA-3AEB4990V/2026721'),
+    'R42': ('2.87k 0.1%', 'RNCF0603BTE2K87', RES_URL),
+}
 
 
 def configure_project(data):
@@ -329,6 +337,8 @@ def main():
     (output/SHEET).write_text(sheet, encoding='utf-8', newline='\n')
     fast = output/'cem_fast_reset.kicad_sch'
     schematic = fast.read_text(encoding='utf-8')
+    for ref, (value, mpn, datasheet) in SENSE_RESISTORS.items():
+        schematic = replace_symbol_fields(schematic, ref, Value=value, MPN=mpn, Datasheet=datasheet)
     schematic = replace_symbol_fields(schematic, 'R39', Value='1.50k 0.01%', MPN='RNCF0603TKY1K50', Datasheet=RES_URL)
     schematic = replace_symbol_fields(schematic, 'R40', Value='499R 0.01%', MPN='RNCF0603TKY499R', Datasheet=RES_URL)
     schematic, gate = configure_release_gate(schematic)

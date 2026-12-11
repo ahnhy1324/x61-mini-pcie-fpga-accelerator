@@ -7,7 +7,7 @@ from xml.etree import ElementTree
 
 import pcbnew as pcb
 
-from build_b1_12v_monitor_schematic import BASELINE, PROJECT, REVISION, ROOT_ID
+from build_b1_12v_monitor_schematic import BASELINE, PROJECT, REVISION, ROOT_ID, SENSE_RESISTORS
 from build_cn10_probe_card import track, vector
 
 
@@ -378,7 +378,7 @@ def main():
         if previous is not None:
             board.Delete(previous)
         pcb_part(board,args.footprints,elements[ref],coordinates)
-    for ref in ('R39','R40'):
+    for ref in (*SENSE_RESISTORS, 'R39', 'R40'):
         set_metadata(board.FindFootprintByReference(ref),elements[ref])
 
     nets={name:net for name,net in board.GetNetsByName().items()}

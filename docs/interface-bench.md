@@ -126,7 +126,7 @@ Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방�
 
 ## 전원·측정 범위
 
-B1은 외부에서 이미 조정되고 전류 제한된 DC를 받는다. JP1/JP2를 12V 단일 입력으로 해석하면 안 된다. 모든 PSU return은 캐리어 GND와 공통으로 묶는다. Pi 전원은 별도 장치로 공급하며 FFC 5V는 DET_WAKE 검출 분압기에만 사용한다. DUT rail은 외부 전원 입력에서만 공급한다. 선택한 DUT가 요구하는 rail만 그 카드의 사양에 맞게 준비한다.
+B1은 외부에서 조정하고 전류를 제한한 DC 전원을 받는다. JP1/JP2에는 각 핀에 표시된 전압을 공급하고 모든 PSU return을 캐리어 GND와 공통으로 묶는다. Pi는 별도 USB-C 전원으로 공급한다. B1.10 Mini의 FFC 5 V는 DET_WAKE 분압에 쓰이고, CEM에서는 DET_WAKE와 전원 감시·리셋 회로를 구동한다. DUT 레일은 JP1 또는 JP2에서 공급한다. [현행 FFC 예산과 전원 차단 시험](manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험)
 
 | rail | 초기 저전력 시험 상한* | 측정 경로 |
 |---|---|---|

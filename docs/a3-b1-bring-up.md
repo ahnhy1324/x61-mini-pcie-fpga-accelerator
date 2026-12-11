@@ -22,6 +22,8 @@ DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 T
 
 Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.10 CEM은 JG1.1, 실제 JC1.A11과 사용 중인 모든 소켓 전압을 같은 시간축에 기록한다.** 공급원 경보에서 첫 소켓 하한 이탈까지의 여유와 국부 고장 때 A11의 LOW 전환 시간을 각각 판정한다. U18 전원 노이즈 진단은 12 V 접점과 A11을 공통 기준 채널로 두고 C27 양단 및 U18.1을 함께 본다. [B1.10 계측 조건](manufacturing/b1-12v-monitor.md#계산과-남은-확인) · [공통 전원 상실 CSV 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정) · [PERST# 해제 CSV 판정](manufacturing/b1-perst-release.md)
 
+Pi 5 V만 차단하는 시험에서는 R4.1의 전압과 JH2의 부호 있는 5 V 전류를 A11과 함께 기록한다. 3.3 V와 AUX가 남아 있을 때 감지 분압기에서 유입되는 전류와 기준 커패시터 방전 구간을 확인한다. [FFC 전원과 부분 전원 시험](manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험)
+
 ## 2. A3 전원·과도·온도 측정
 
 [현행 8채널 전압 문턱과 계측 묶음](a3-power-monitor-review.md) · [상·하면 프로브 지도](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)

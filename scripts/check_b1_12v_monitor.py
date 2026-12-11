@@ -23,9 +23,9 @@ from shapely.geometry import LineString, Point
 
 from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
-from check_b1_10_channels import electrical_test, render_channels, verify_channels
+from check_b1_10_channels import electrical_test, render_channels, repair_via_masks, verify_channels, via_mask_flags
 from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
-from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, U13_FP, U13_MPN, U13_VALUE
+from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, SENSE_RESISTORS, U13_FP, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
@@ -80,7 +80,7 @@ def check_perst_probe(paths, old_tracks, new_tracks, gerbers):
     }
 
 
-def verify(baseline, board, baseline_zip, review, cam):
+def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
     old_tracks, new_tracks = map(tracks, (baseline, board))
 
     def high_speed(row):
@@ -158,7 +158,10 @@ def verify(baseline, board, baseline_zip, review, cam):
             continue
         assert actual.get(name) == original.get(name), name
     assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
-               for ref, (value, footprint, mpn) in old_parts.items() if ref not in ('R39','R40','U13'))
+               for ref, (value, footprint, mpn) in old_parts.items()
+               if ref not in (*SENSE_RESISTORS, 'R39', 'R40', 'U13'))
+    assert all(parts[ref] == (value, old_parts[ref][1], mpn)
+               for ref, (value, mpn, _) in SENSE_RESISTORS.items())
     assert parts['U13'] == (U13_VALUE, U13_FP, U13_MPN)
     assert set(parts) - set(old_parts) == set(XY_PLACEMENT) - {'R44'}
     assert {ref: (parts[ref][0], parts[ref][2]) for ref in ('R39', 'R40', 'R60')} == {
@@ -191,10 +194,14 @@ def verify(baseline, board, baseline_zip, review, cam):
     assert len(gerbers) == 11
     assert Counter(map(str,baseline_outline.svg_objects())) == Counter(map(str,gerbers['Edge_Cuts'].svg_objects()))
     channels = verify_channels(board, review/'net.xml', gerbers, paths)
-    ipc_test = electrical_test(board, cam/'B1.10.ipc')
+    via_masks = via_mask_flags(board, gerbers)
+    ipc = cam/'B1.10.ipc'
+    if raw_ipc is not None:
+        repair_via_masks(raw_ipc, ipc, via_masks)
+    ipc_test = electrical_test(board, ipc, via_masks)
     perst_probe = check_perst_probe(paths, old_tracks, new_tracks, gerbers)
     pads_reviewed = Counter()
-    for ref in sorted(XY_PLACEMENT.keys() | {'R39','R40','U13'}):
+    for ref in sorted(XY_PLACEMENT.keys() | SENSE_RESISTORS.keys() | {'R39','R40','U13'}):
         part = board.FindFootprintByReference(ref)
         side = 'B' if part.IsFlipped() else 'F'
         expected_cu = Counter((round(x,6),round(-y,6)) for x,y in (xy(p.GetPosition()) for p in part.Pads()))
@@ -371,6 +378,7 @@ def main():
     parser.add_argument('--cam',type=Path,required=True)
     parser.add_argument('--review',type=Path,default=Path('review/b1-12v-monitor'))
     parser.add_argument('--report',type=Path,default=Path('docs/data/b1-12v-monitor-checks.json'))
+    parser.add_argument('--raw-ipc',type=Path,help='KiCad 9.0.7 IPC export to correct and verify')
     args = parser.parse_args()
     pcb_name = 'pcie_interface_bench.kicad_pcb'
     baseline = pcb.LoadBoard(str(Path('hardware','b1-source-power-good',pcb_name)))
@@ -378,7 +386,7 @@ def main():
     pcb.GetSettingsManager().LoadProject(str(board_path.with_suffix('.kicad_pro')))
     board = pcb.LoadBoard(str(board_path))
     data, gerbers, drills = verify(baseline, board, Path('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip'),
-                                    args.review, args.cam)
+                                    args.review, args.cam, args.raw_ipc)
     for side in ('F','B'):
         preview(gerbers,drills,side,args.review/f'B1.10-CAM-{side}.png')
     preview_perst(gerbers,drills,data['cem_perst_probe'],args.review/'B1.10-CAM-PERST.png')

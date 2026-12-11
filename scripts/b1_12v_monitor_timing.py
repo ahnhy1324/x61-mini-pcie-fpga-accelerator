@@ -4,6 +4,8 @@ import json
 from itertools import product
 
 from b1_fast_reset_timing import CEM_TFAIL_NS, divider, ramp_crossing_ns, resistor_limits
+from b1_cem_low_overdrive_timing import LT1715_AND_SWITCH_CURRENT_A, TOTAL_LT1715_ERROR_V
+from b1_rail_reset_timing import CURRENT_A, evaluate
 from b1_source_power_good_timing import calculate as baseline_timing
 
 
@@ -28,6 +30,65 @@ SENSE_LEAKAGE_A = 60e-9
 REFERENCE_LEAKAGE_A = 20e-9
 CAPACITANCE_PF = 30
 PATH_ALLOWANCE_NS = 100
+LOW_VOLTAGE_DIVIDER = (499, 2870)
+LOW_VOLTAGE_RESISTOR_ERROR = .001 + 25e-6 * TEMPERATURE_SPAN_FROM_25_C + .0005
+
+
+def partial_power():
+    """Bound clamp currents and recheck the 3.3 V/AUX trip and RC delay."""
+    rail_max = 3.597
+    channels = {}
+    for name, error, bias in (
+        ('3.3V', TOTAL_LT1715_ERROR_V, LT1715_AND_SWITCH_CURRENT_A),
+        ('3.3Vaux_optional', .026, CURRENT_A),
+    ):
+        top, bottom = LOW_VOLTAGE_DIVIDER
+        top_min, _ = limits(top, .001, 25e-6)
+        bottom_min, bottom_max = limits(bottom, .001, 25e-6)
+        result = evaluate(top, bottom, LOW_VOLTAGE_RESISTOR_ERROR, 3.3, rail_max, 3.003, 2.50,
+                          error_v=error, current_a=bias, electronics_ns=PATH_ALLOWANCE_NS,
+                          overdrives_mv=(5, 10, 50), bottom_error=LOW_VOLTAGE_RESISTOR_ERROR)
+        current = rail_max / top_min
+        # Ideal zero-volt clamp, switch ON and zero on-resistance. At
+        # VDD=0 the mux opens; this bound covers its preceding transition.
+        result['old_sense_clamp_bound_mA'] = round(1e3 * rail_max / limits(88.7, .001, 25e-6)[0], 3)
+        result['sense_clamp_current_bound_mA'] = round(1e3 * current, 3)
+        result['upper_resistor_clamp_power_mW'] = round(1e3 * rail_max * current, 3)
+        result['maximum_input_V_with_switch_off'] = round(rail_max * bottom_max / (top_min + bottom_max), 5)
+        result['max_total_divider_dissipation_mW'] = round(1e3 * rail_max**2 / (top_min + bottom_min), 3)
+        assert result['trip_band_V'][1] < 3.00
+        assert result['timing_by_input_pF']['30']['50']['ramp_ns']['0.5'] < CEM_TFAIL_NS
+        assert current < .010 and result['maximum_input_V_with_switch_off'] < 3.6
+        channels[name] = result
+    return channels
+
+
+def ffc_supply():
+    """Planning allocations for the fitted CEM 5 V branch and its input charge."""
+    voltage = 5.25
+    # U8 combines both stages and channels. U9 includes the unused channel.
+    active_mA = {'U7':.07, 'U8':25, 'U9':15, 'U10':.15, 'U11':1.5, 'U12':.03,
+                 'U13':1.5, 'U14':1, 'U16':.035, 'U17':1.5, 'U18':.7, 'U19':1.5, 'U20':.98}
+    # Include R53 via its driving output. Treat each path as pulling LOW
+    # simultaneously, even where the topology prevents that combination.
+    pull_ohms = {'R4':3600, 'R46':10000, 'R49':95300, 'R51':100000,
+                 'R52':10000, 'R53':10000, 'R57':33000, 'R63':10000}
+    pull_mA = {ref: 1000 * voltage / (ohms * .99) for ref, ohms in pull_ohms.items()}
+    cem = sum(active_mA.values()) + sum(pull_mA.values())
+    mini = 1000 * voltage / (3600 * .99)
+    direct_uF = {'C14':4.7, 'C16':.01, **dict.fromkeys(
+        ('C13','C17','C18','C19','C20','C21','C23','C24','C25','C27','C28'), .1)}
+    charge_uC = voltage * sum(direct_uF.values())
+    return {
+        'planning_continuous_mA': {'CEM':round(cem,3), 'Mini':round(mini,3)},
+        'pi_and_carrier_contact_rating_mA_each':500,
+        'single_contact_current_margin_ratio':round(500/cem,2),
+        'conditions_max_supply_V':voltage,
+        'cem_active_allocations_mA':active_mA, 'cem_resistive_path_mA':pull_mA,
+        'direct_cem_capacitance_uF_by_ref':direct_uF, 'direct_cem_nominal_uF':round(sum(direct_uF.values()),2),
+        'direct_cem_nominal_charge_uC':round(charge_uC,3),
+        'linear_ramp_direct_cem_capacitor_current_mA': {str(ms):round(charge_uC/ms,3) for ms in (.1,1,10)},
+    }
 
 
 def limits(nominal, tolerance, tcr, extra=.0005):
@@ -100,6 +161,8 @@ def calculate():
         'maximum_ref_discharge_bound_mA_at_VDD_zero': round(current_max*1000,3),
         'maximum_switch_input_with_switch_off_V': round(divider_tap_max,5),
         'upper_resistor_power_mW_at_12p96V': round(1000*top_power_max,3),
+        'partial_power_3p3V_channels': partial_power(),
+        'pi_5V_ffc_budget': ffc_supply(),
         'timing_ns_from_11p04V': {str(mv): {str(slew): round(delay(slew, mv/1000),3)
                                             for slew in (2,1,.5,.1,.5/300)}
                                     for mv in (5,10)},
