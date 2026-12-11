@@ -6,6 +6,8 @@
 
 ## 60 Ω 초도판의 FPGA 구성과 호스트 시간
 
+Master SPI의 IO0–3에 10 kΩ씩을 적용한 8층 PCB 검토판을 제작 자료로 출력했다. R170/R171의 실장 외곽이 깊이 5.60 mm를 가정한 소켓 경계에 들어오므로 실제 CN10을 대조한다. [SPI 바이어스 설계와 근거](a3-spi-bias-review.md) · [별도 검토 ZIP](../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)
+
 U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.7 kΩ에서 **470 Ω ±1%**로 바꿔 두 LOW 스트랩을 Lattice 권장 500 Ω 미만에 맞췄다. ±100 ppm/K, 65 K 변화까지 포함한 상한은 **477.76 Ω**이다. HIGH 스트랩 R18은 4.7 kΩ이다. 넷리스트에서 U6의 CLK, CS#, IO0–3와 FPGA 접점을 대조했다. INIT_N 상승 시 두 LOW와 한 HIGH의 실제 전압을 확인한다. [Lattice sysCONFIG §4.6.1·§6.1.1](https://www.latticesemi.com/api/document/download?id=50462#page=15) · [저항 사양](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL) · [현행 회로도 3쪽](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=3)
 
 아래 예는 전원 유효와 센서 1.4 V의 시작점을 같게 놓고, 아날로그 지연 56.75 ms에 SPI 페이로드 예 22.43–27.32 ms를 더한 **79.18–84.07 ms**를 사용한다. 초기 FPGA 구성 클럭, 레일 상승, SERDES 초기화 및 링크 검출 시간을 포함하지 않은 설계 비교다. 해당 SPI 예는 62 MHz 선택값의 −20% 코너와 Quad 전송을 가정한다. W25Q32JW의 Quad 읽기에는 QE 상태도 필요하다. 초도 계측에서는 CS#과 첫 SPI 명령, 클럭 속도 변화, INIT_N, DONE, PERST#와 Detect를 한 시간축에서 확인한다. [Lattice 구성 데이터와 MSPI 모드](https://www.latticesemi.com/api/document/download?id=50462#page=30) · [Winbond Quad I/O 읽기](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=33)

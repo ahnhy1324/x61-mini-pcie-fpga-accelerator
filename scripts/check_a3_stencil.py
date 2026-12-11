@@ -196,7 +196,8 @@ def screen(read, read_native_paste=None):
              for drill in drills if isinstance(drill, Flash)}
     process = {(float(row['CAD x mm']), float(row['CAD y mm'])): row
                for row in csv_rows('CAM/A3-all-via-process-screen.csv')}
-    assert len(holes) == len(process) == 650
+    assert len(holes) == len(process)
+    assert {(float(row['CAM x mm']), float(row['CAM y mm'])) for row in process.values()} == holes.keys()
     assert set(fill) == {pos for pos, row in process.items() if row['Type VII'] == 'True'}
     fill_points = set()
     for position, row in fill.items():
