@@ -22,6 +22,8 @@ TP13의 짧은 감지선은 A2 랜드에서 갈라지므로 TP1까지의 부하�
 2. 12 V 국부 하강 시험에서는 JG1을 정상 HIGH로 유지하고 TP13–TP14, 3.3 V 및 사용 중인 AUX, TP7과 JG1을 같은 트리거에서 기록한다. 12 V 국부 고장을 주입할 때 시작·최저 전압 및 11.04 V 부근의 실제 기울기를 기록한다. 공급원 차단을 시험할 때는 JG1이 먼저 떨어지는지도 기록한다. [500 ns 파형 CSV 판정](b1-source-power-good.md#동기-파형-csv-판정)
 3. 복귀 시험은 전원·PERST#·REFCLK를 같은 트리거로 본다. 마지막 레일이 유효 범위에 들어온 뒤 **100 ms**, REFCLK 안정 뒤 **100 µs**가 모두 지난 다음 PERST#가 HIGH가 되는지 확인한다. 장시간 전체 파형과 REFCLK 고속 파형은 같은 트리거로 수집하고 PERST# 에지를 양쪽에서 기록해 시간축을 대조한다. [B1.10 리셋 해제 CSV 판정](b1-perst-release.md#캡처와-판정) · [CEM Table 2 복귀 시간](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36)
 
+캐리어 자체를 디버깅할 때는 B1.10 상면의 TP5.1에서 PERST#를 보고 C22.2에서 접지를 잡는다. 전원을 분리하고 짧은 저용량 프로브 팁을 고정한다. 소켓 접점 타이밍은 P2의 TP7에서 읽고, TP5와 TP7을 동시 계측할 경우 프로브를 하나씩 부착한 파형과 대조해 합산 부하의 영향을 확인한다. P2의 TP5는 3.3 Vaux 부하점이다. [B1.10의 TP5·C22 위치](../../review/b1-12v-monitor/B1.10-CAM-PERST.png)
+
 ## 제작 및 검사 범위
 
 P1의 29.70 × 34.05 mm 외곽, 36개 접점, 1.57 mm 명목 두께, 20° 모따기와 하드골드 조건을 적용한다. Samtec 카탈로그의 명목 삽입 깊이 7.65 mm에서 TP13/TP14 랜드의 삽입 쪽 가장자리는 소켓 입구보다 **1.25 mm** 위에 있다. 깊이 8.00 mm를 적용해도 **0.90 mm**가 남는다. 규격서 명목값으로 계산한 축 방향 여유이므로 초도품에서 소켓 입구와 프로브 몸체 간격을 확인하고, 전원을 끈 상태에서 팁을 고정한다. [Samtec 카드 삽입 치수](https://www.hkjdwchip.com/image/files/samtec-pcie06402fdth-datasheets-2643.pdf#page=1) · [JC1 제조사 도면](https://suddendocs.samtec.com/prints/pcie-xxx-02-x-d-th-2-mkt.pdf)

@@ -1,6 +1,7 @@
 """Place and manually route the 12 V monitor in the existing four-layer B1.9 layout."""
 
 import argparse
+from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -248,6 +249,58 @@ def mark_monitor(board):
         board.Add(graphic)
 
 
+def shorten_perst_probe(board):
+    front, back = pcb.F_Cu, pcb.B_Cu
+    net = 'C_PERST_N'
+    probe = board.FindFootprintByReference('TP5')
+    start = (front, xy(probe.FindPadByNumber('1').GetPosition()))
+    stub_end = (front, (195.5, 142.5))
+    socket_feed = (188.25, 142.5)
+    feed_via = (195.15, 142.5)
+    new_probe = (198.0, 145.0)
+    new_tap = (199.8, 143.33)
+    assert start == (front, (162.0, 106.0))
+
+    neighbors = defaultdict(lambda: defaultdict(list))
+    for item in board.GetTracks():
+        if item.GetNetname() != net:
+            continue
+        layer = item.GetLayer()
+        a, b = (layer, xy(item.GetStart())), (layer, xy(item.GetEnd()))
+        if isinstance(item, pcb.PCB_VIA):
+            assert item.TopLayer() == front and item.BottomLayer() == back
+            b = (back, a[1])
+        neighbors[a][b].append(item)
+        neighbors[b][a].append(item)
+
+    # TP5 is a leaf. Follow its old branch up to the segment containing the
+    # middle of the socket feed via. Keep the copper from that via to A11.
+    removed = []
+    previous, point = None, start
+    seen = set()
+    while point != stub_end:
+        assert point not in seen, point
+        seen.add(point)
+        next_point, = set(neighbors[point]) - {previous}
+        removed.extend(neighbors[point][next_point])
+        previous, point = point, next_point
+    shared, = neighbors[stub_end][(front, socket_feed)]
+    assert socket_feed[0] < feed_via[0] < stub_end[1][0]
+    assert socket_feed[1] == feed_via[1] == stub_end[1][1]
+    assert (back, feed_via) in neighbors[front, feed_via]
+    assert len(neighbors[front, new_tap]) == 3
+    assert sum(isinstance(item, pcb.PCB_VIA) for item in removed) == 2
+    signal = shared.GetNet()
+    feed_width = pcb.ToMM(shared.GetWidth())
+
+    for item in [*removed, shared]:
+        board.Delete(item)
+    track(board, signal, front, feed_width, socket_feed, feed_via)
+    probe.SetPosition(vector(*new_probe))
+    probe.Reference().SetPosition(vector(198.0, 146.8))
+    track(board, signal, front, .20, new_probe, (198.13, 145.0), new_tap)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
@@ -289,6 +342,7 @@ def main():
     board.GetTitleBlock().SetRevision(REVISION)
     route_monitor(board,nets)
     mark_monitor(board)
+    shorten_perst_probe(board)
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(target),board)

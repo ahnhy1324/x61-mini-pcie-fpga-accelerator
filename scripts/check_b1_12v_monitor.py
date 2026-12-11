@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 import csv
 import json
+from math import dist
 from pathlib import Path
 import sys
 import warnings
@@ -14,7 +15,7 @@ for folder in ('routing-deps', 'fabrication-deps'):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'build' / folder))
 
 from gerbonara import ExcellonFile, GerberFile
-from gerbonara.graphic_objects import Flash
+from gerbonara.graphic_objects import Flash, Line
 from gerbonara.utils import MM, Tag
 import pcbnew as pcb
 from shapely import union_all
@@ -26,6 +27,56 @@ from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
 from build_b1_12v_monitor_schematic import AND_FP, C27_FP, C27_MPN, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
+
+
+def check_perst_probe(paths, old_tracks, new_tracks, gerbers):
+    net = 'C_PERST_N'
+    probe = paths.pad('TP5', 1)
+    ground = paths.pad('C22', 2)
+    a, g = (xy(item.GetPosition()) for item in (probe, ground))
+    assert a == (198., 145.) and ground.GetNetname() == 'GND'
+    branch = paths.path(net, pcb.F_Cu, a, [(199.8, 143.33)])
+    assert branch['minimum_track_width_mm'] == .20 and 2.49 <= branch['length_mm'] < 2.50
+    assert len(branch['points_mm']) == 3 and branch['edge_types'] == ['track', 'track']
+
+    def centerlines(rows, layer):
+        return union_all([LineString((a, b)) for n, l, a, b, _ in rows
+                          if n == net and l == layer and a != b])
+
+    removed = {}
+    for layer in (pcb.F_Cu, pcb.B_Cu):
+        before, after = (centerlines(rows, layer) for rows in (old_tracks, new_tracks))
+        removed[paths.b.GetLayerName(layer)] = round(before.difference(after).length, 4)
+        assert after.difference(before).length < (2.50 if layer == pcb.F_Cu else .000001)
+    removed_vias = sorted(a for n, _, a, b, _ in old_tracks - new_tracks if n == net and a == b)
+    assert removed_vias == [(163.25, 106.5), (194., 128.25)]
+    assert not [row for row in new_tracks - old_tracks if row[0] == net and row[2] == row[3]]
+    assert all(xy(via.GetPosition()) not in removed_vias for via in paths.vias)
+
+    def gerber_flashes(layer, ref, pin):
+        key, identifier = ('.P', (ref, pin)) if layer == 'F_Cu' else ('.C', (ref,))
+        return [shape.converted(MM) for shape in gerbers[layer].objects
+                if isinstance(shape, Flash) and shape.attrs.get(key) == identifier]
+
+    for layer in ('F_Cu', 'F_Mask'):
+        flash, = gerber_flashes(layer, 'TP5', '1')
+        assert (flash.x, -flash.y, flash.aperture.diameter) == (*a, 1.5)
+        assert any((flash.x, -flash.y) == g for flash in gerber_flashes(layer, 'C22', '2'))
+    assert not gerber_flashes('F_Paste', 'TP5', '1')
+    lines = {frozenset(((o.x1,-o.y1),(o.x2,-o.y2))): o.aperture.diameter
+             for shape in gerbers['F_Cu'].objects
+             if isinstance(shape, Line) and shape.attrs.get('.N') == (net,)
+             for o in (shape.converted(MM),)}
+    points = [tuple(point) for point in branch['points_mm']]
+    assert all(lines[frozenset((start, stop))] == .2 for start, stop in zip(points, points[1:]))
+    return {
+        'net': net, 'test_pad': 'TP5.1', 'local_ground_pad': 'C22.2',
+        'ground_pad_mm': g, 'pad_center_spacing_mm': round(dist(a, g), 4),
+        'track': branch, 'old_copper_centerline_removed_mm': removed,
+        'removed_through_vias_mm': removed_vias,
+        'local_ground_return': paths.ground_return(ground)['track_path_to_connected_plane_via'],
+        'gerber_top_copper_and_mask_diameter_mm': 1.5, 'gerber_has_no_paste_at_tp5': True,
+    }
 
 
 def verify(baseline, board, baseline_zip, review, cam):
@@ -61,9 +112,16 @@ def verify(baseline, board, baseline_zip, review, cam):
         planes = [union_all([polyset(zone.GetFilledPolysList(layer)) for zone in layout.Zones()
                             if zone.IsOnLayer(layer) and zone.GetNetname() == 'GND'])
                   for layout in (baseline, board)]
-        change = planes[0].symmetric_difference(planes[1]).intersection(corridor).area
-        assert change < .000001, (layer, change)
-        plane_area[board.GetLayerName(layer)] = round(change, 8)
+        lost = planes[0].difference(planes[1]).intersection(corridor).area
+        restored = planes[1].difference(planes[0]).intersection(corridor)
+        # The removed TP5 via next to C_HOST_TX frees its former antipad.
+        # A change anywhere else in the high-speed corridor needs review.
+        former_antipad = Point(194., 128.25).buffer(.56)
+        assert lost < .000001 and restored.difference(former_antipad).area < .000001
+        assert .32 < restored.area < .34, (layer, restored.area)
+        plane_area[board.GetLayerName(layer)] = {
+            'lost_mm2': round(lost, 8), 'restored_mm2': round(restored.area, 8),
+        }
 
     with ZipFile(baseline_zip) as archive:
         old, old_parts = read_netlist(BytesIO(archive.read('Verification/Netlist.xml')))
@@ -125,6 +183,7 @@ def verify(baseline, board, baseline_zip, review, cam):
     gerbers = {f.stem.rsplit('-',1)[-1]: GerberFile.open(f) for f in cam.glob('*.gbr')}
     assert len(gerbers) == 11
     assert Counter(map(str,baseline_outline.svg_objects())) == Counter(map(str,gerbers['Edge_Cuts'].svg_objects()))
+    perst_probe = check_perst_probe(paths, old_tracks, new_tracks, gerbers)
     pads_reviewed = Counter()
     for ref in XY_PLACEMENT.keys() | {'R39','R40'}:
         part = board.FindFootprintByReference(ref)
@@ -204,6 +263,7 @@ def verify(baseline, board, baseline_zip, review, cam):
         'reference_plane_change_mm2_within_0p5mm':plane_area,
         'u18_bypass': {'side':'B.Cu', 'ground_plane':'In2.Cu', 'mpn':C27_MPN,
                        'supply_path':supply, 'ground_paths_to_connected_plane_vias':grounds},
+        'cem_perst_probe': perst_probe,
         'edge_cuts_matches_B1p9':True, 'gerber_layers':len(gerbers),
         'cad_pads_verified_in_copper_mask_paste':dict(pads_reviewed),
         'drill_positions_and_diameters':{side: holes.total() for side,holes in physical_holes.items()},
@@ -240,6 +300,35 @@ def preview(gerbers, drills, side, output):
     output.write_bytes(svg_to_bytes(svg_string=svg,width=1100))
 
 
+def preview_perst(gerbers, drills, probe, output):
+    bg = '#101923'
+    layers = ((gerbers['F_Cu'], '#9f644c'), (gerbers['F_Mask'], '#dfcc84'),
+              (gerbers['F_Silkscreen'], '#f5f5f0'), (drills['PTH'], '#702c80'))
+    image = ''.join(str(Tag('g', list(layer.svg_objects(fg=color, bg=bg)))) for layer, color in layers)
+    points = ' '.join(f'{x},{y}' for x,y in probe['track']['points_mm'])
+    sx, sy = probe['track']['points_mm'][0]
+    gx, gy = probe['ground_pad_mm']
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="183 130 27 23">
+<rect x="183" y="130" width="27" height="23" fill="{bg}"/>
+<svg x="183" y="134" width="27" height="15" viewBox="183 134 27 15" overflow="hidden">
+<g transform="scale(1 -1)">{image}</g>
+<polyline points="{points}" fill="none" stroke="#2ce3db" stroke-width=".20"/>
+<circle cx="{sx}" cy="{sy}" r=".91" fill="none" stroke="#2ce3db" stroke-width=".10"/>
+<circle cx="{gx}" cy="{gy}" r=".78" fill="none" stroke="#8de9a8" stroke-width=".10"/>
+<path d="M{sx-.6},{sy+.7} L195.4,147.4 H192.6 M{gx+.72},{gy+.26} L206.1,147.4" fill="none" stroke="#f5f5f0" stroke-width=".07"/>
+<circle cx="185" cy="138.25" r=".95" fill="none" stroke="#2ce3db" stroke-width=".10"/>
+<text x="184" y="136.5" fill="#2ce3db" font-family="sans-serif" font-size=".62">JC1 A11</text>
+</svg>
+<g fill="#f5f5f0" font-family="sans-serif">
+<text x="184" y="131.75" font-size=".92">B1.10 / CEM PERST# probe</text>
+<text x="184" y="133.0" font-size=".57">Top copper, mask, silkscreen and plated drill overlay</text>
+<text x="184" y="150.5" font-size=".65" fill="#2ce3db">TP5 · PERST# · 2.49 mm tap</text>
+<text x="184" y="151.8" font-size=".65" fill="#8de9a8">C22 pin 2 · nearby ground</text>
+</g></svg>'''
+    from resvg_py import svg_to_bytes
+    output.write_bytes(svg_to_bytes(svg_string=svg, width=1350))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cam',type=Path,required=True)
@@ -253,6 +342,7 @@ def main():
                                     args.review, args.cam)
     for side in ('F','B'):
         preview(gerbers,drills,side,args.review/f'B1.10-CAM-{side}.png')
+    preview_perst(gerbers,drills,data['cem_perst_probe'],args.review/'B1.10-CAM-PERST.png')
     args.report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 

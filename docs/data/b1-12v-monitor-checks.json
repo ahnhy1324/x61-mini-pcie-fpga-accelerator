@@ -8,13 +8,19 @@
   "schematic_parity": 0,
   "copper_layers": 4,
   "new_track_segments": {
-    "F.Cu": 45,
+    "F.Cu": 48,
     "B.Cu": 67
   },
   "unchanged_high_speed_segments_and_vias": 192,
   "reference_plane_change_mm2_within_0p5mm": {
-    "In1.Cu": 0.0,
-    "In2.Cu": 0.0
+    "In1.Cu": {
+      "lost_mm2": 0.0,
+      "restored_mm2": 0.32780785
+    },
+    "In2.Cu": {
+      "lost_mm2": 0.0,
+      "restored_mm2": 0.32780785
+    }
   },
   "u18_bypass": {
     "side": "B.Cu",
@@ -101,14 +107,92 @@
       }
     }
   },
+  "cem_perst_probe": {
+    "net": "C_PERST_N",
+    "test_pad": "TP5.1",
+    "local_ground_pad": "C22.2",
+    "ground_pad_mm": [
+      202.4,
+      144.225
+    ],
+    "pad_center_spacing_mm": 4.4677,
+    "track": {
+      "length_mm": 2.4917366,
+      "points_mm": [
+        [
+          198.0,
+          145.0
+        ],
+        [
+          198.13,
+          145.0
+        ],
+        [
+          199.8,
+          143.33
+        ]
+      ],
+      "end_mm": [
+        199.8,
+        143.33
+      ],
+      "minimum_track_width_mm": 0.2,
+      "edge_types": [
+        "track",
+        "track"
+      ]
+    },
+    "old_copper_centerline_removed_mm": {
+      "F.Cu": 18.3353,
+      "B.Cu": 39.7591
+    },
+    "removed_through_vias_mm": [
+      [
+        163.25,
+        106.5
+      ],
+      [
+        194.0,
+        128.25
+      ]
+    ],
+    "local_ground_return": {
+      "length_mm": 1.0323762,
+      "points_mm": [
+        [
+          202.4,
+          144.225
+        ],
+        [
+          202.399999,
+          144.225
+        ],
+        [
+          201.67,
+          143.495
+        ]
+      ],
+      "end_mm": [
+        201.67,
+        143.495
+      ],
+      "minimum_track_width_mm": 0.18,
+      "edge_types": [
+        "track",
+        "track"
+      ]
+    },
+    "gerber_top_copper_and_mask_diameter_mm": 1.5,
+    "gerber_has_no_paste_at_tp5": true
+  },
   "edge_cuts_matches_B1p9": true,
   "gerber_layers": 11,
   "cad_pads_verified_in_copper_mask_paste": {
-    "F": 10,
-    "B": 35
+    "B": 35,
+    "F": 10
   },
   "drill_positions_and_diameters": {
-    "PTH": 511,
+    "PTH": 509,
     "NPTH": 10
   },
   "cpl_including_through_hole": {

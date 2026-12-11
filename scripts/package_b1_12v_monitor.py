@@ -30,10 +30,15 @@ def main():
     report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8',newline='\n')
 
     cad=root/'hardware/b1-12v-monitor'
-    names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png')
+    names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png',
+           'B1.10-CAM-PERST.png')
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
-        z.write(root/'docs/manufacturing/b1-12v-monitor.md','docs/manufacturing/b1-12v-monitor.md')
+        monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()
+        for name in names:
+            monitor_guide = monitor_guide.replace(
+                ('../../review/b1-12v-monitor/' + name).encode(), ('../../Review/' + name).encode())
+        z.writestr('docs/manufacturing/b1-12v-monitor.md', monitor_guide)
         release_guide = (root/'docs/manufacturing/b1-perst-release.md').read_bytes().replace(
             b'../../review/b1-12v-monitor/B1.10-schematic.pdf', b'../../Review/B1.10-schematic.pdf')
         for relative in (b'b1-cem-power-probe-p2.md', b'../interface-bench.md', b'../../scripts/check_b19_power_loss.py'):

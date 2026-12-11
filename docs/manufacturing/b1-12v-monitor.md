@@ -34,19 +34,21 @@ U18의 2번 채널은 전용 기준의 전압 존재를 확인한다. Pi 전원�
 
 U12는 REFCLK를 감시하지 않는다. CEM은 소켓 전원 유효 후 100 ms, REFCLK 안정 후 100 µs를 각각 확인한다. Mini는 전원 유효 후 1 ms와 REFCLK 안정 후 100 µs를 확인한다. 느린 소켓 전원 상승과 늦은 클럭의 계산 예, U13 슈미트 입력과 실측 판정을 추가했다. [PERST# 해제와 파형 판정](b1-perst-release.md)
 
-4층 150 × 108 mm 캐리어의 외층만 수동 배선했다. B1.9 대비 신규 트랙 112개의 수평·수직·45° 방향을 확인했다. 기존 PCIe·REFCLK·USB의 트랙 및 비아 192개는 위치와 폭이 일치하며, 경로 주변 0.5 mm에서 두 내층의 GND 기준면 변화를 찾지 않았다. B1.9와 기판 외곽도 일치한다.
+4층 150 × 108 mm 캐리어의 외층만 수동 배선했다. B1.9 대비 신규 또는 수정 트랙 115개의 수평·수직·45° 방향을 확인했다. PCIe·REFCLK·USB의 트랙 및 비아 192개는 위치와 폭이 일치한다. CEM 송신쌍에 인접한 이전 TP5 비아의 안티패드가 사라지면서 경로 주변 0.5 mm 범위에서 In1과 In2의 접지가 각각 0.328 mm² 복원됐다. 이 범위에서 접지 면적 손실은 0 mm²다. B1.9와 기판 외곽도 일치한다.
 
 C27을 상면에서 U18 바로 옆 하면으로 옮겼다. C27.1에서 U18.8까지의 전원 동박 중심선은 **10.557 → 1.746 mm**이며 새 경로는 폭 0.23 mm다. C27.2와 U18.4는 각각 **0.940 mm와 0.998 mm**의 개별 트랙으로 In2 접지에 연결된 비아에 닿는다. 초도 시험에서 U18의 5 V와 출력 천이를 함께 기록해 실제 링잉과 오동작을 확인한다. [이면 CAM 확대](../../review/b1-12v-monitor/B1.10-CAM-B.png) · [TI TLV3232 §7.3–7.4](https://www.ti.com/lit/ds/symlink/tlv3232.pdf#page=20) · [Murata C27 사양](https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104JA88-01A-EN_PDF_CERAMICCAPACITORSMD)
+
+TP5는 일반 PCIe 소켓 JC1 옆 상면으로 옮겼다. 중복을 제외한 이전 분기 중심선 **58.09 mm**와 관통 비아 두 개를 제거하고 폭 0.20 mm의 **2.49 mm** 분기를 배선했다. 기존 A11 인입은 원래 비아 접점까지 보존했다. 넷리스트와 PCB는 JC1.A11, U14.4, R36.2, R21.1, TP5.1을 같은 `C_PERST_N`에 연결한다. TP5에는 Ø1.50 mm 동박·마스크 개구가 있고 페이스트 개구가 없다. 보드에서 직접 계측할 때 TP5.1 신호와 C22.2 접지 사이 중심 거리는 4.47 mm다. 삽입 카드의 접점 타이밍 판정에는 P2의 TP7을 사용한다. 분기 단축으로 줄어드는 실제 부하와 파형은 초도 계측에서 확인한다. [TP5·C22 거버 확대](../../review/b1-12v-monitor/B1.10-CAM-PERST.png) · [회로도 8쪽](../../review/b1-12v-monitor/B1.10-schematic.pdf#page=8)
 
 | 확인 항목 | 결과 |
 | --- | --- |
 | KiCad 9.0.7 ERC / DRC / 미연결 / 회로도 대조 | 0 / 0 / 0 / 0 |
-| 독립 CAM 재확인 | Gerber 11개, 변경 권역의 동박·마스크·페이스트 패드 45개 일치 |
-| Excellon과 CAD 비교 | PTH 511개와 NPTH 10개 전체에서 위치·직경 일치 |
+| 독립 CAM 재확인 | Gerber 11개. 변경 부품 패드 45개의 동박·마스크·페이스트, TP5 개구·페이스트 없음·분기 폭과 C22.2 개구 확인 |
+| Excellon과 CAD 비교 | PTH 509개와 NPTH 10개 전체에서 위치·직경 일치 |
 | BOM과 CPL | 장당 120개, 주문 품번 62종. 상면 SMT 105개, 하면 SMT 10개, 상면 관통홀 5개 |
 | Open CASCADE STEP | 유효 솔리드 127개, 전체 외곽은 B1.9와 동일 |
 
-U13 교체 후 새 CAM의 11개 Gerber와 PTH·NPTH 가공 명령을 직전 B1.10과 대조했다. 조립 STEP의 120개 구성품 위치와 외곽도 일치했다. U13은 라이브러리의 SOT-23-5 외형을 사용하며, 부품 패키지 높이 최대는 데이터시트의 1.10 mm를 적용한다. [Nexperia SOT753 외형](https://assets.nexperia.com/documents/package-information/SOT753.pdf#page=2)
+조립 STEP에서 120개 구성품과 기판 외곽을 확인했다. U13은 라이브러리의 SOT-23-5 외형을 사용하며, 부품 패키지 높이 최대는 데이터시트의 1.10 mm를 적용한다. [Nexperia SOT753 외형](https://assets.nexperia.com/documents/package-information/SOT753.pdf#page=2)
 
 중첩 이미지는 Gerber 동박·마스크·실크·외곽에 PTH/NPTH를 올려 확인한 결과다. 하면은 보드 뒤에서 보는 방향이다. CAM 파서의 Excellon **G90 헤더 위치** 알림은 모든 홀 위치와 직경을 CAD와 직접 대조했다. 양면 조립 기준의 수량별 예산을 갱신했다. [검토 화면](../../review/index.html#b1-12v-monitor) · [Gerber·Drill·BOM·CPL·STEP ZIP](../../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [비교 데이터](../data/b1-12v-monitor-checks.json)
 
