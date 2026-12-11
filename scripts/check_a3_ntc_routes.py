@@ -20,6 +20,7 @@ LAUNCHES = {(113.40, 98.40), (126.45, 97.85)}
 NORTH_SENSOR_VIA = (126.75, 94.90)
 NEW_POWER_VIA = (125.265, 95.285)
 COLD_REFERENCE_VIA = (125.80, 95.30)
+COLD_DIVIDER_VIA = (123.98, 94.90)
 HOT_PERMIT = 'THERM_COOL'
 HOT_PERMIT_LAUNCHES = {(105.57, 102.69), (128.60, 97.50)}
 COLD_PERMIT = 'THERM_WARM'
@@ -166,7 +167,7 @@ def via_geometry(board):
     targets = {**dict.fromkeys(LAUNCHES | {NORTH_SENSOR_VIA}, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
                **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT),
                **dict.fromkeys(COLD_PERMIT_LAUNCHES, COLD_PERMIT), MOVED_RETURN: 'GND',
-               COLD_REFERENCE_VIA: 'THERM_COLD_REF'}
+               COLD_REFERENCE_VIA: 'THERM_COLD_REF', COLD_DIVIDER_VIA: 'THERM_COLD_REF'}
     selected = [via for via in all_vias if xy(via.GetPosition()) in targets]
     assert len(selected) == len(targets)
     items = [*board.GetTracks(), *board.GetPads()]
@@ -221,8 +222,24 @@ def cold_feedback_geometry(board):
     assert upper.intersects(positive_copper(ref, front))
     assert lower.intersects(positive_copper(u45, rear))
     assert traces(board, COLD_PERMIT, front).intersects(positive_copper(out, front))
+    link = line_merge(traces(board, net, pcb.In2_Cu))
+    assert link.geom_type == 'LineString'
+    assert {link.coords[0], link.coords[-1]} == {COLD_REFERENCE_VIA, COLD_DIVIDER_VIA}
+    r175 = board.FindFootprintByReference('R175')
+    r176 = board.FindFootprintByReference('R176')
+    assert r175.GetLayer() == rear and r176.GetLayer() == front
+    assert lower.distance(Point(COLD_DIVIDER_VIA)) < .000001
+    pads = ((r175, '1', 'VIN_PROTECTED'), (r175, '2', net), (r176, '1', net), (r176, '2', 'GND'))
+    for resistor, number, expected_net in pads:
+        pad = resistor.FindPadByNumber(number)
+        layer = resistor.GetLayer()
+        assert pad.GetNetname() == expected_net
+        assert traces(board, expected_net, layer).intersects(positive_copper(pad, layer))
     return {'R177_xy_mm': xy(r177.GetPosition()), 'via_xy_mm': COLD_REFERENCE_VIA,
-            'reference_to_R177_mm': round(upper.length + lower.length, 6),
+            'R175_xy_mm': xy(r175.GetPosition()), 'R176_xy_mm': xy(r176.GetPosition()),
+            'divider_via_xy_mm': COLD_DIVIDER_VIA, 'divider_In2_length_mm': round(link.length, 6),
+            'reference_track_length_F_mm': round(upper.length, 6),
+            'reference_track_length_B_mm': round(lower.length, 6),
             'output_branch_mm': round(traces(board, COLD_PERMIT, front).length, 6)}
 
 

@@ -443,8 +443,40 @@ def cold_feedback(board, parts, pins, libraries, output):
             continue
         if label.GetText() == 'OEN':
             label.SetPosition(mm((126.11, 94.32)))
-        elif label.GetText() == 'UEN':
-            label.SetPosition(mm((124.95, 97.25)))
+
+
+def cold_divider(board, parts, pins, libraries, output):
+    front, rear = pcb.F_Cu, pcb.B_Cu
+    reference = 'THERM_COLD_REF'
+    feed = (125.265, 95.025)
+    reference_via = (123.98, 94.90)
+    east_reference_via = (125.80, 95.30)
+
+    # The rear supply resistor occupies the corridor north of the supervisor.
+    # In2 crosses the outer-layer USB supply while preserving the GND planes.
+    add_part(board, parts['R175'], pins, libraries, output, rear, (124.65, 94.925), 180)
+    remove_route(board, 'VIN_PROTECTED', rear, [(125.865, 94.425), feed])
+    draw(board, 'VIN_PROTECTED', rear, .10, (125.865, 94.425), (125.35, 94.94), feed)
+    draw(board, 'VIN_PROTECTED', rear, .125, (125.16, 94.925), (125.335, 94.925), (125.35, 94.94))
+    thermal_via(board, reference, reference_via, .39)
+    draw(board, reference, rear, .10, reference_via, (124.005, 94.925), (124.14, 94.925))
+    draw(board, reference, pcb.In2_Cu, .10, east_reference_via, (125.80, 95.10),
+         (125.48, 94.78), (124.10, 94.78), reference_via)
+
+    # Seat the lower divider resistor beside R177 and reuse the ground via.
+    add_part(board, parts['R176'], pins, libraries, output, front, (125.58, 96.45), 90)
+    aux = 'USB_AUX3V3'
+    remove_route(board, aux, front, [(124.83, 96.07), (125.22, 96.46), (125.68, 96.46),
+                                     (126.00, 96.78), (126.00, 105.90)])
+    draw(board, aux, front, .18, (124.83, 96.07), (124.83, 97.35), (126.00, 98.52), (126.00, 105.90))
+    draw(board, 'GND', front, .125, (125.50, 95.80), (125.58, 95.88), (125.58, 95.94))
+    branch = (125.99, 95.30)
+    remove_route(board, reference, front, [east_reference_via, (126.13, 95.30)])
+    draw(board, reference, front, .10, east_reference_via, branch, (126.13, 95.30))
+    draw(board, reference, front, .10, branch, (126.09, 95.40), (126.09, 96.45), (125.58, 96.96))
+    probe_label, = (text for text in board.GetDrawings() if isinstance(text, pcb.PCB_TEXT)
+                    and text.GetLayer() == pcb.F_SilkS and text.GetText() == 'UEN')
+    probe_label.SetPosition(mm((126.10, 98.60)))
 
 
 def main():
@@ -478,6 +510,7 @@ def main():
     cold_permit(board)
     thermal_timer(board, parts, pins, libraries, output)
     cold_feedback(board, parts, pins, libraries, output)
+    cold_divider(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()
