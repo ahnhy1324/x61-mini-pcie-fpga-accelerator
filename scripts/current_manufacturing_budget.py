@@ -41,9 +41,10 @@ def csv_rows(package, filename):
     return list(csv.DictReader(StringIO(package.read('Assembly/' + filename).decode('utf-8-sig'))))
 
 
-def current_parts(board):
+def current_parts(board, a3_source=None):
     archive, cpls = PACKAGES[board]
-    with ZipFile(ROOT / 'review' / archive) as package:
+    source = a3_source if board == 'A3' and a3_source else ROOT / 'review' / archive
+    with ZipFile(source) as package:
         bom = csv_rows(package, BOM_FILES[board])
         placement_lists = [csv_rows(package, cpl) for cpl in cpls]
     placements = [row for rows in placement_lists for row in rows]
@@ -96,8 +97,8 @@ def line_price(tiers, units, minimum=1, multiple=1):
     return purchased, price, cents(price * purchased)
 
 
-def estimate_assembly(board, quantity, groups, fees):
-    cfg = ASSEMBLY[board]
+def estimate_assembly(board, quantity, groups, fees, assembly_basis=None):
+    cfg = assembly_basis or ASSEMBLY[board]
     k = lambda name: usd(fees[name])
     inspections = cfg['xray_per_board'] * quantity
     xray = Decimal(0)
@@ -141,10 +142,13 @@ def small_lot_option(snapshots, a3_lots):
     return rows
 
 
-def build():
+def build(*, a3_source=None, a3_assembly=None, new_offers=()):
     snapshots = read('current-bom-price-observations.json')
     bench = read('b1-9-price-observations.json')
     offers, anchors = price_records(snapshots)
+    for row in new_offers:
+        offers[row['mpn']] = (row['tiers_usd'], row['source'], row['availability'],
+                              row['minimum'], row['multiple'])
     bench_offers = {
         row['mpn']: (row['tiers_usd'], row['source'], row['availability'], row.get('minimum', 1), 1)
         for row in bench['offers']
@@ -158,8 +162,9 @@ def build():
               'assembly_basis': ASSEMBLY, 'assembly_fee_source': rates['fee_source'],
               'host_reference': snapshots['host_reference'], 'reel_only_offers': list(reel.values()),
               'b1_price_observed_on': bench['observed_on']}
-    for board in PACKAGES:
-        groups, feeders = current_parts(board)
+    boards = ('A3',) if a3_source else PACKAGES
+    for board in boards:
+        groups, feeders = current_parts(board, a3_source)
         board_offers = offers | bench_offers if board == 'B1' else offers
         quote_board, vendor = ('card', 'PCBWay') if board == 'A3' else ('bench', 'JLCPCB')
         prior = next(p for p in quotes if (p['board'], p['vendor']) == (quote_board, vendor))
@@ -195,14 +200,18 @@ def build():
             part_range = [sum(usd(r[key]) for r in price_basis) for key in ('low_usd', 'high_usd')]
             prior_option = next(r for r in prior['quantities'] if r['quantity'] == count)
             pcb, ship = usd(prior_option['pcbUsd']), sum((usd(s['usd']) for s in prior_option['shipments']), Decimal(0))
-            assembly = estimate_assembly(board, count, feeders, rates['fee_assumptions'])
+            assembly = estimate_assembly(board, count, feeders, rates['fee_assumptions'], a3_assembly)
             data['lots'].append(dict(quantity=count, parts_usd_range=list(map(float, part_range)),
                                      historical_pcb_usd=float(pcb), historical_shipping_usd=float(ship) if ship else None,
                                      assembly_model_usd=float(assembly),
                                      planning_usd_range=[float(p + assembly + pcb + ship) for p in part_range],
                                      lines=lines))
         result['boards'][board] = data
-    result['a3_small_lot_option'] = small_lot_option(snapshots, result['boards']['A3']['lots'])
+    if a3_source:
+        result['assembly_basis'] = {'A3': a3_assembly}
+        result['additional_price_observations'] = list(new_offers)
+    else:
+        result['a3_small_lot_option'] = small_lot_option(snapshots, result['boards']['A3']['lots'])
     return result
 
 

@@ -94,16 +94,17 @@ def drill_geometry(plot):
                    for f in (obj.converted(MM) for obj in plot.objects if isinstance(obj, Flash)))
 
 
-def source_population(source, zip_path):
+def source_population(source, zip_path, drill_report=None):
     """Count exact board via padstacks by fill treatment and retain sample locations."""
     with ZipFile(zip_path) as archive:
         rows = csv.DictReader(StringIO(archive.read('CAM/A3-via-in-pad.csv').decode('utf-8')))
         filled = {(float(r['CAD X mm']), float(r['CAD Y mm'])): r['SMT lands'] for r in rows}
         with warnings.catch_warnings():
             warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
-            drills = drill_geometry(ExcellonFile.from_string(
-                archive.read('CAM/REVIEW_ONLY_x61_accel-PTH.drl').decode('ascii')))
-        envelope = json.loads(archive.read('Checks/A3-TPS3898-drill-envelope.json'))
+            member = 'CAM/x61_accel-PTH.drl' if drill_report else 'CAM/REVIEW_ONLY_x61_accel-PTH.drl'
+            drills = drill_geometry(ExcellonFile.from_string(archive.read(member).decode('ascii')))
+        envelope = json.loads(drill_report.read_bytes() if drill_report else
+                              archive.read('Checks/A3-TPS3898-drill-envelope.json'))
     scenario = next(row for row in envelope['scenarios'] if row['tool_diameter_mm'] == .19)
     limiting = (scenario['whole_board_both_via_classes'], scenario['hole_spacing']['both_via_classes'])
     board = pcb.LoadBoard(str(source))
@@ -117,7 +118,8 @@ def source_population(source, zip_path):
                      tuple(pcb.ToMM(via.GetWidth(layer)) for layer in layer_ids))
         groups[signature].append((coord, via.GetNetname(), filled.get(coord)))
     assert sum(map(len, groups.values())) == 650
-    assert sum(len(v) for k, v in groups.items() if k[0]) == len(filled) == 168
+    assert sum(len(v) for k, v in groups.items() if k[0]) == len(filled)
+    assert len(filled) == (166 if drill_report else 168)
     result = {}
     for case, bore, outer, inner, capped in ROWS:
         matches = sorted(groups[capped, bore, (outer, *[inner] * 6, outer)])

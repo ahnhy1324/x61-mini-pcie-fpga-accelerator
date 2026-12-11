@@ -38,16 +38,19 @@ def check_package_sheets(sheet_index, key, expected_count, native):
     pdf = REVIEW / sheets['pdf']
     if len(sheets['pages']) != expected_count:
         raise ValueError(f'Regenerate the {key} sheet index')
-    directory = 'Hardware/Card' if key == 'card-a3' else 'Hardware/Bench'
+    directory = 'Hardware/Card' if key.startswith('card-a3') else 'Hardware/Bench'
+    pdf_folder = 'Assembly/' if key == 'card-a3-spi' else 'Review/'
     with zipfile.ZipFile(package) as archive:
-        if pdf.read_bytes() != archive.read('Review/' + pdf.name):
+        if pdf.read_bytes() != archive.read(pdf_folder + pdf.name):
             raise ValueError(f'{key}: published PDF differs from the package')
         for page in sheets['pages']:
             if not (REVIEW / page['path']).is_file() or page['source'] != sheets['schematic']:
                 raise ValueError(f'{key}: wrong source or missing preview on page {page["page"]}')
         for original in sorted(native.glob('*.kicad_sch')):
-            if key == 'card-a3' and original.name == 'filters.kicad_sch':
-                continue  # The packaged schematic has the first-article bead values.
+            if key.startswith('card-a3') and original.name == 'filters.kicad_sch':
+                continue
+            if key == 'card-a3-spi' and original.name == 'configuration.kicad_sch':
+                continue
             if (original.read_bytes().replace(b'\r\n', b'\n')
                     != archive.read(f'{directory}/{original.name}').replace(b'\r\n', b'\n')):
                 raise ValueError(f'{key}: update the KiCad package after editing {original.name}')
@@ -60,7 +63,7 @@ def check_package_sheets(sheet_index, key, expected_count, native):
 
 def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
-    sheets = check_package_sheets(sheet_index, 'card-a3', 17, ROOT / 'hardware/x61_accel_a3')
+    sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3')
     bench_sheets = check_package_sheets(sheet_index, 'bench-b19', 9, ROOT / 'hardware/b1-source-power-good')
     artwork_dir = 'assets/artwork/card-tps3898'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',

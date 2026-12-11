@@ -35,6 +35,8 @@ SPI_NETS = {
 }
 CFG_LOW_RESISTOR_MPN = 'RC0402FR-07470RL'
 CFG_LOW_REFS = ('R17', 'R19')
+COMPACT_FLASH_MPN = 'W25Q32JWUUIQ'
+SPI_PULLUP_MPN = 'RC0402FR-0710KL'
 A3_QUOTE_BEADS = ('FB3', 'FB4', 'FB5')
 CAPACITORS = {
     'CT_VIN_MONITOR': ('U20.4', {
@@ -184,7 +186,9 @@ def divider_thresholds(parts, upper, lower, *, u20):
 
 
 def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
-    for ref, mpn in MPNS.items():
+    compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
+    mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
+    for ref, mpn in mpns.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
             raise ValueError(f'{ref}: expected {mpn}, observed {fitted_mpn or value}')
@@ -229,11 +233,23 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
 
     connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT or net in THERMAL_WINDOW_PINS)
                    for net, pins in expected.items()}
-    for net, pins in SPI_NETS.items():
+    spi_nets = dict(SPI_NETS)
+    if compact_flash:
+        spi_nets['/configuration/SPI_IO0'] += ' R170.2'
+        spi_nets['/configuration/SPI_IO1'] += ' R171.2'
+        require_pins(nets, 'IO_1V8', 'R170.1 R171.1')
+        require_pins(nets, 'GND', 'U6.9')
+        for ref in ('R25', 'R26', 'R170', 'R171'):
+            if ref in dnp or (resistance(parts, ref), parts[ref][2]) != (10000, SPI_PULLUP_MPN):
+                raise ValueError(f'{ref}: expected fitted 10 kΩ Master SPI pull-up')
+    for net, pins in spi_nets.items():
         connections[net] = require_pins(nets, net, pins, exact=True)
     require_pins(nets, 'GND', 'U6.4 R17.1 R19.1')
     require_pins(nets, 'IO_1V8', 'R18.1 R23.1 R24.1 R25.1 R26.1')
-    for ref, expected_ohms in (('R16',33), ('R18',4700), ('R24',1000), ('R25',4700), ('R26',4700)):
+    straps = [('R16', 33), ('R18', 4700), ('R24', 1000)]
+    if not compact_flash:
+        straps.extend((('R25', 4700), ('R26', 4700)))
+    for ref, expected_ohms in straps:
         if ref in dnp or resistance(parts, ref) != expected_ohms:
             raise ValueError(f'{ref}: SPI configuration strap or termination differs')
     for ref in CFG_LOW_REFS:
@@ -317,6 +333,9 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
         'reset_relationship': 'U7 follows host PERST_N when powered; U8 PROGRAM_N independently '
                               'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
     }
+    if compact_flash:
+        result['flash_part'] = COMPACT_FLASH_MPN
+        result['master_spi_data_pullups_ohm'] = dict.fromkeys(('R170', 'R171', 'R25', 'R26'), 10000)
     if thermal_window:
         window = thresholds(thermal_divider)
         result['thermal_window'] = window

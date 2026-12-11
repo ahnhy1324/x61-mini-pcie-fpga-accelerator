@@ -1,6 +1,6 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-초도 제작 검토 기준은 **A3 60 Ω 17장**과 **B1.10 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.10의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽, 12 V 전용 감시 회로는 10쪽입니다. [A3 초도 PDF](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [B1.10 PDF](../review/b1-12v-monitor/B1.10-schematic.pdf)
+초도 제작 검토 기준은 **A3 SPI 초도 17장**과 **B1.10 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.10의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽, 12 V 전용 감시 회로는 10쪽입니다. [A3 초도 PDF](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.10 PDF](../review/b1-12v-monitor/B1.10-schematic.pdf)
 
 A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 KiCad](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
@@ -11,7 +11,7 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor
 | 검토 목적 | 열어 볼 자료 |
 | --- | --- |
 | 저상형 A3 편집과 120 Ω 비교 | [120 Ω 비교 회로도 17장](schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) |
-| 60 Ω 초도 조립과 가공 견적 | [초도 조립 회로도 17장](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-60r-first-article-rfq.zip) |
+| 60 Ω 초도 조립과 가공 견적 | [초도 조립 회로도 17장](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) |
 | 소량 조립 견적 | 초도 견적 ZIP의 `Quote-Option-Small-Lot/` 회로도와 BOM. U1과 저항 다섯 개를 별도 견적하며 그 문턱과 실측 조건을 함께 적용한다. [소량 견적 옵션](manufacturing/a3-small-lot-factory-option.md) |
 
 ## 첫 페이지와 파일을 읽는 방법
@@ -70,11 +70,11 @@ NC를 지워 ERC를 맞추지 않습니다. 부품·핀·net 연결 집합과 PC
 
 | 페이지 | 회로도에서 확인할 내용 |
 | --- | --- |
-| [11](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=11) | U12의 미연결·기본 전류·1.5 A·3 A 상태표, U30으로 가는 OUT1과 R44/R45 뒤 브리지 경로 |
-| [14](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=14) | 0.400 V와 0.500 V 분압식, 레일별 U20/U43 입력 핀, U20 RESET1–4 출력 |
-| [15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15) | 나머지 분압기 입력 핀, U43 RT와 U20 CT2·CT3의 복귀 타이머, C166 DNP |
-| [16](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=16) | U20과 U44의 `INPUT_OK` 오픈드레인 결합, 센서 차단·복귀 문턱, U8 `PROGRAM_N`과 U7 호스트 리셋의 경로 |
-| [17](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=17) | 일곱 개 구리 넷타이와 CORE의 별도 감지 분기를 분압기 입력까지 추적 |
+| [11](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=11) | U12의 미연결·기본 전류·1.5 A·3 A 상태표, U30으로 가는 OUT1과 R44/R45 뒤 브리지 경로 |
+| [14](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=14) | 0.400 V와 0.500 V 분압식, 레일별 U20/U43 입력 핀, U20 RESET1–4 출력 |
+| [15](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=15) | 나머지 분압기 입력 핀, U43 RT와 U20 CT2·CT3의 복귀 타이머, C166 DNP |
+| [16](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=16) | U20과 U44의 `INPUT_OK` 오픈드레인 결합, 센서 차단·복귀 문턱, U8 `PROGRAM_N`과 U7 호스트 리셋의 경로 |
+| [17](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=17) | 일곱 개 구리 넷타이와 CORE의 별도 감지 분기를 분압기 입력까지 추적 |
 
 ## A3의 실제 추가 회로
 

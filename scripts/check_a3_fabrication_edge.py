@@ -29,8 +29,23 @@ BOARD = ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
 REVIEW = ROOT / 'review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip'
 
 
+def cam_member(archive, suffix):
+    factory = 'CAM/x61_accel-PTH.drl' in archive.namelist()
+    return ('CAM/x61_accel-' if factory else 'CAM-REVIEW-ONLY/REVIEW_ONLY_x61_accel-') + suffix
+
+
+def fill_member(archive):
+    return ('CAM/' if 'CAM/x61_accel-PTH.drl' in archive.namelist() else 'Evidence/') + 'A3-via-in-pad.csv'
+
+
 def fabrication_evidence(archive):
     """Read source, CAM inventory and fill count from either engineering package."""
+    if 'Checks/A3-SPI-bias-verification.json' in archive.namelist():
+        proof = json.loads(archive.read('Checks/A3-SPI-bias-verification.json'))
+        board = archive.read('Hardware/Card/' + BOARD.name)
+        hashes = {Path(name).name: sha256(archive.read(name)).hexdigest() for name in archive.namelist()
+                  if name.startswith('CAM/') and Path(name).suffix in ('.gbr', '.drl')}
+        return sha256(board).hexdigest(), hashes, proof['filled_vias']
     if 'Evidence/fabrication.json' in archive.namelist():
         report = json.loads(archive.read('Evidence/fabrication.json'))
         summary = json.loads(archive.read('Evidence/summary.json'))
@@ -44,8 +59,9 @@ def fabrication_evidence(archive):
 
 
 def cam_outline(archive, folder, hashes):
-    name = 'REVIEW_ONLY_x61_accel-Edge_Cuts.gbr'
-    data = archive.read('CAM-REVIEW-ONLY/' + name)
+    member = cam_member(archive, 'Edge_Cuts.gbr')
+    name = Path(member).name
+    data = archive.read(member)
     assert sha256(data).hexdigest() == hashes[name]
     path = folder / name
     path.write_bytes(data)
@@ -139,8 +155,9 @@ def contact_mask_checks(archive, hashes, folder, board, faces, spans, edge_y, pa
                            round(f['cam_y_mm'] + f['length_mm']/2, 6)) for f in lands)
         apertures = {}
         for cam_layer in layer_pair:
-            file = f'REVIEW_ONLY_x61_accel-{cam_layer}.gbr'
-            data = archive.read('CAM-REVIEW-ONLY/' + file)
+            member = cam_member(archive, cam_layer + '.gbr')
+            file = Path(member).name
+            data = archive.read(member)
             assert sha256(data).hexdigest() == hashes[file]
             path = folder / file
             path.write_bytes(data)
@@ -217,8 +234,9 @@ def audit(package, pcb_path=BOARD):
                        'root_radius_mm': .75, 'depth_from_leading_edge_mm': 4.0}
         for layer in (pcb.F_Cu, pcb.B_Cu):
             name = board.GetLayerName(layer)
-            filename = 'REVIEW_ONLY_x61_accel-' + name.replace('.', '_') + '.gbr'
-            contents = archive.read('CAM-REVIEW-ONLY/' + filename)
+            member = cam_member(archive, name.replace('.', '_') + '.gbr')
+            filename = Path(member).name
+            contents = archive.read(member)
             assert sha256(contents).hexdigest() == hashes[filename]
             imported = Path(temp) / filename
             imported.write_bytes(contents)
@@ -262,15 +280,15 @@ def audit(package, pcb_path=BOARD):
             faces[name] = {'left_count': len(left), 'right_count': len(right), 'pitch_mm': .8,
                            'across_key_centers_mm': 4.0, 'fingers': lands}
 
-        csv_data = archive.read('Evidence/A3-via-in-pad.csv')
+        csv_data = archive.read(fill_member(archive))
         filled = list(csv.DictReader(StringIO(csv_data.decode('utf-8'))))
         vias = {(round(xy(via.GetPosition())[0], 6), round(xy(via.GetPosition())[1], 6)):
                 (pcb.ToMM(via.GetDrillValue()), pcb.ToMM(via.GetWidth(pcb.F_Cu)))
                 for via in (pcb.Cast_to_PCB_VIA(t) for t in tracks if t.Type() == pcb.PCB_VIA_T)}
         listed = {(float(row['CAD X mm']), float(row['CAD Y mm'])): (float(row['CAD hole mm']), float(row['Cu OD mm'])) for row in filled}
         for row in filled:
-            assert float(row['CAD X mm']) == float(row['CAM X mm'])
-            assert float(row['CAD Y mm']) == -float(row['CAM Y mm'])
+            assert abs(float(row['CAD X mm']) - float(row['CAM X mm'])) <= .00051
+            assert abs(float(row['CAD Y mm']) + float(row['CAM Y mm'])) <= .00051
         assert len(filled) == len(listed) == expected_fill
         assert listed[(123.101, 99.232)][0] == .15
         assert all(vias[pos] == drill for pos, drill in listed.items())

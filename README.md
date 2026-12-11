@@ -2,13 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**저상형 8층 A3의 초도 견적은 FB3–FB5에 60 Ω 비드를 실장하는 구성입니다.** [초도 제작·조립 견적 ZIP](review/a3-60r-first-article-rfq.zip) · [초도 조립 KiCad와 증빙](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [초도 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
+**저상형 8층 A3 초도 견적은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 기준으로 합니다.** [최신 초도 제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [KiCad와 제조 검증](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip) · [회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 초도 견적 자료에는 본품 Type VII 168개와 실장 위치 273개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 최신 A3 견적 자료에는 Type VII 166곳과 실장 위치 275개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
 
 **[B1.5 벤치 설계 이력](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
@@ -43,7 +43,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [저상형 A3 공통 원본](hardware/x61_accel_a3/x61_accel.kicad_pro)과 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. 초도 조립 기준의 [A3 60 Ω 회로도 17장](review/a3-direct-monitor/A3-60R-schematic.pdf)과 [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)이 있습니다.
+KiCad 9에서 [최신 A3 KiCad ZIP](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [A3 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf)과 [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)이 있습니다.
 
 | 자료 | 내용 |
 |---|---|

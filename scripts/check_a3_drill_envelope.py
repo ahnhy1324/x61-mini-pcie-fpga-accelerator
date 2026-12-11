@@ -15,7 +15,7 @@ import pcbnew as pcb
 
 from audit_card_environment import drill_geometry, polyset, positive_copper, xy
 from build_card_rfq import csv_bytes, digest
-from check_a3_fabrication_edge import BOARD, REVIEW, fabrication_evidence
+from check_a3_fabrication_edge import BOARD, REVIEW, cam_member, fabrication_evidence, fill_member
 from gerbonara import ExcellonFile, GerberFile
 from gerbonara.apertures import CircleAperture
 from gerbonara.graphic_objects import Flash, Line
@@ -53,17 +53,20 @@ def compensated_diameter(diameter, tool, compensate_large_vias):
 
 def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes, native_holes):
     """Read tool geometry and flash sizes without using the PCB via geometry."""
+    factory = 'CAM/x61_accel-PTH.drl' in archive.namelist()
     def checked(name):
-        data = archive.read('CAM-REVIEW-ONLY/' + name)
-        assert digest(data) == hashes[name]
-        path = folder / name
+        member = cam_member(archive, name)
+        data = archive.read(member)
+        basename = Path(member).name
+        assert digest(data) == hashes[basename]
+        path = folder / basename
         path.write_bytes(data)
         return path
 
     holes = []
     for plated in (True, False):
         kind = 'PTH' if plated else 'NPTH'
-        path = checked(f'REVIEW_ONLY_x61_accel-{kind}.drl')
+        path = checked(kind + '.drl')
         with warnings.catch_warnings():
             warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
             objects = ExcellonFile.open(path).objects
@@ -97,7 +100,7 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
             matched_small.add(native)
     assert matched_small == set(targets)
     for index, layer in enumerate(layers, start=1):
-        path = checked(f'REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}.gbr')
+        path = checked(layer.replace('.', '_') + '.gbr')
         gerber = GerberFile.open(path)
         assert gerber.file_attrs['.FileFunction'][:2] == ('Copper', f'L{index}')
         flashes = {}
@@ -113,18 +116,20 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
                 flashes[center] = flash.attrs['.N'][0]
         assert flashes == targets, (layer, len(flashes), len(targets))
 
-    via_in_pad = archive.read('Evidence/A3-via-in-pad.csv')
+    via_in_pad = archive.read(fill_member(archive))
     fill_rows = list(csv.DictReader(StringIO(via_in_pad.decode('utf8'))))
     assert len(fill_rows) == expected_fill
     filled = {}
     for row in fill_rows:
         center = (float(row['CAD X mm']), float(row['CAD Y mm']))
-        assert center == (float(row['CAM X mm']), -float(row['CAM Y mm']))
         assert center in native_holes and center not in filled
+        exported = (float(row['CAM X mm']), -float(row['CAM Y mm']))
+        assert exported == (matched[center][0] if factory else center)
+        assert float(row['CAD hole mm']) == native_holes[center][0]
+        assert row['operation'] == 'IPC-4761 Type VII'
         if float(row['CAD hole mm']) == SMALL:
             assert center in targets
             assert float(row['Cu OD mm']) == land_sizes[center]['F.Cu']
-            assert row['operation'] == 'IPC-4761 Type VII'
         filled[center] = row['SMT lands']
     return matched, filled, max(residuals)
 

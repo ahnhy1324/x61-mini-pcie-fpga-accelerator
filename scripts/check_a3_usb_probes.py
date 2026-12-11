@@ -258,7 +258,11 @@ def build(package, step=None):
         fitted = {row['Ref']: row for row in csv.DictReader(StringIO(
             archive.read(f'Assembly/{cpl}').decode('utf-8-sig')))}
         if step is None:
-            step = Path(archive.extract(f'Engineering-WWAN/{STEP.name}', tmp)) if rfq else STEP
+            spi_step = 'Assembly/A3-SPI-bias-assembly.step'
+            if spi_step in archive.namelist():
+                step = Path(archive.extract(spi_step, tmp))
+            else:
+                step = Path(archive.extract(f'Engineering-WWAN/{STEP.name}', tmp)) if rfq else STEP
         laminate, models = read_step(step)
         netlist = 'Checks/net.xml' if rfq else 'Review/net.xml'
         report, bodies = inspect(layers, archive.read(netlist), models, laminate, fitted)

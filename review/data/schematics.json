@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T05:16:39.194052+00:00",
+  "generatedAt": "2026-12-11T06:41:57.110487+00:00",
   "projects": [
     {
       "id": "card",
@@ -577,6 +577,221 @@
         }
       ],
       "contactSheet": "assets/schematic/bench-b19-contact-sheet.png"
+    },
+    {
+      "id": "card-a3-spi",
+      "title": "A3 SPI 초도",
+      "revision": "A3",
+      "pdf": "../review/a3-spi-bias/A3-SPI-bias-schematic.pdf",
+      "pdf_sha256": "060580a524b2b47cb82f8a5cf9ca94eec12532b3fee483a4168db748d25ca991",
+      "schematic": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+      "pages": [
+        {
+          "page": 1,
+          "title": "PCIe 인터페이스와 시트 안내",
+          "role": "Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내",
+          "path": "assets/schematic/card-a3-01.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "x61_accel.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "45703b9100713be68bdc043063d28995121822128640ebefc07326c563225cb1",
+          "pdf_text_characters": 3222
+        },
+        {
+          "page": 2,
+          "title": "보호 입력과 DC/DC 전원",
+          "role": "입력 전류 제한, IO·core·aux buck 및 구성 reset",
+          "path": "assets/schematic/card-a3-02.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "power.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "337d1745a74b98d56c229af2421b3b7b19297e64da93653d526e582bd137e17d",
+          "pdf_text_characters": 1635
+        },
+        {
+          "page": 3,
+          "title": "플래시 구성과 JTAG",
+          "role": "FPGA–SPI 플래시, 1.8V JTAG, strap 및 측정 패드",
+          "path": "assets/schematic/card-a3-spi-03.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "configuration.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "25801e1582dfb867d3c9b6f814653432d3d45f72ba992a4d260396948ce1a252",
+          "pdf_text_characters": 1290
+        },
+        {
+          "page": 4,
+          "title": "FPGA 전원·GND 핀",
+          "role": "381볼 패키지의 모든 전원·GND와 미사용 SERDES 전원 처리",
+          "path": "assets/schematic/card-a3-04.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "fpga_supply.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "c87692d8b51972267d296282960011bd944ac0a2a235695dfa9828a5a00acae7",
+          "pdf_text_characters": 1941
+        },
+        {
+          "page": 5,
+          "title": "전원 필터와 bulk 커패시터",
+          "role": "아날로그 ferrite 필터 및 bank별 bulk 커패시터",
+          "path": "assets/schematic/card-a3-05.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "filters.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "94eeb366d9efc7c04c1693e25f151ad860735ab06bd2899723dba1726e831eb2",
+          "pdf_text_characters": 814
+        },
+        {
+          "page": 6,
+          "title": "FPGA 볼별 디커플링",
+          "role": "FPGA 전원 볼에 대응하는 100nF 디커플링",
+          "path": "assets/schematic/card-a3-06.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "decoupling.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "9212f58055eb586212e7a1d5da6c1d01bfe4b4a18bf9a9e5acbb6015ec488bd6",
+          "pdf_text_characters": 1960
+        },
+        {
+          "page": 7,
+          "title": "미사용 FPGA I/O 1",
+          "role": "의도적으로 미연결한 I/O와 개별 NC 표시",
+          "path": "assets/schematic/card-a3-07.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "unused_io.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "9db8920cc75703bbc0e90af69aa0aff47a21393d5f74a8a055f23078e71da696",
+          "pdf_text_characters": 1050
+        },
+        {
+          "page": 8,
+          "title": "미사용 FPGA I/O 2",
+          "role": "나머지 미사용 I/O·reserved·NC 핀",
+          "path": "assets/schematic/card-a3-08.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "unused_io_2.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "40a98f1d45c93a399f005dbecc353ddfeefe74385329e04d4bc6999b11c919fe",
+          "pdf_text_characters": 1281
+        },
+        {
+          "page": 9,
+          "title": "PWR·PG·DONE LED",
+          "role": "감시 신호, Schmitt 버퍼와 open-drain LED 구동",
+          "path": "assets/schematic/card-a3-09.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "debug.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "171fe796463c53c6c8cd8450fad27434be163ffc782a84611b2ab6ad16a604fa",
+          "pdf_text_characters": 889
+        },
+        {
+          "page": 10,
+          "title": "슬롯·USB 전원 선택",
+          "role": "CC 전류 광고와 USB 구성 상태로 제한하는 USB 전원, 슬롯 우선 역류 방지 mux",
+          "path": "assets/schematic/card-a3-10.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "source_selection.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "47e39edf43c8862df33fa0c4bb08e43c694a6cf1ba147bc4a2c1afa54264a1d6",
+          "pdf_text_characters": 1759
+        },
+        {
+          "page": 11,
+          "title": "USB-C 포트와 보호",
+          "role": "카드 외부 시험용 mid-mount USB-C, CC 감지·ESD·보조 3.3V",
+          "path": "assets/schematic/card-a3-11.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "usb_port.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "73a29efa60da77c071e3d4001806fa459fa6c8fc814bb877f8be7526b056e1cd",
+          "pdf_text_characters": 1956
+        },
+        {
+          "page": 12,
+          "title": "USB–JTAG 브리지",
+          "role": "FT232HQ, 12MHz 발진자, 구성 EEPROM과 USB 버스 전력 제어",
+          "path": "assets/schematic/card-a3-12.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "usb_bridge.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "2392bedca6d89435cbb0634048570f3bbaa327d167d8e3603eeaa16cc219e04e",
+          "pdf_text_characters": 2359
+        },
+        {
+          "page": 13,
+          "title": "JTAG 전압 변환과 선택",
+          "role": "1.8V 변환, 외부 JTAG/USB 경로 선택 및 전원 정상 상태 격리",
+          "path": "assets/schematic/card-a3-13.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "usb_jtag.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "593e1dc78f1f3ca9e6ef56b4fd78a2e8a60070533fab2b257125ef7d631ddaef",
+          "pdf_text_characters": 1955
+        },
+        {
+          "page": 14,
+          "title": "입력·IO·core 전압 감시",
+          "role": "TPS386000 정밀 전압 감시 및 전원 안정 지연",
+          "path": "assets/schematic/card-a3-14.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "power_sense_main.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "b69e0e8575547a70120f59662aeffd9315b38aaf21e0f3c5c6f0a6291938d44e",
+          "pdf_text_characters": 1719
+        },
+        {
+          "page": 15,
+          "title": "아날로그 전압 감시",
+          "role": "SERDES 및 보조 아날로그 전원의 정밀 저전압 감시",
+          "path": "assets/schematic/card-a3-15.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "power_sense_analog.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "fdeefda3f8d0d13a6b539ed7127cf6345a2338d6b882f9ec59ad3faeb6d1325c",
+          "pdf_text_characters": 1475
+        },
+        {
+          "page": 16,
+          "title": "전원 순서와 전체 정상 판정",
+          "role": "전원 순서, U42/U44 열 보호, 전체 전원 정상 판정",
+          "path": "assets/schematic/card-a3-16.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "power_sequence.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "e25c1b2bcb4136484f4e4d40705a6dc281096c31fa14d40127c604e4858f5a55",
+          "pdf_text_characters": 1506
+        },
+        {
+          "page": 17,
+          "title": "부하 전압 감지 지점",
+          "role": "구리 net-tie와 전용 전압 감지선",
+          "path": "assets/schematic/card-a3-17.png",
+          "source": "../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip",
+          "sourceLabel": "초도 KiCad ZIP",
+          "sheet": "power_kelvin.kicad_sch",
+          "source_sha256": "f628f4fc629df8b4eeeb6d67fc6f57630ec13dcf2b2e1b9501c88d4474a38238",
+          "preview_sha256": "d8aaa386d2dd38f6ac26d01e7681a6620d774781141665a5b81912eaa85c1cc9",
+          "pdf_text_characters": 1173
+        }
+      ],
+      "contactSheet": "assets/schematic/card-a3-spi-contact-sheet.png"
     }
   ]
 }

@@ -21,12 +21,15 @@ POPPLER=Path('C:/Users/user/.cache/codex-runtimes/codex-primary-runtime/dependen
 PROJECTS={
     'card':('hardware/x61_accel/x61_accel.kicad_sch','X61 가속카드','x61-accelerator'),
     'card-a3':('hardware/x61_accel_a3/x61_accel.kicad_sch','저상형 X61 가속카드','x61-accelerator-U2-low-profile'),
+    'card-a3-spi':('hardware/x61_accel_a3/x61_accel.kicad_sch','A3 SPI 초도','x61-accelerator-spi'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
     'bench-b19':('hardware/b1-source-power-good/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
 }
 PACKAGE_PLOTS={
     'card-a3': ('review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip',
                 'Hardware/Card', 'review/a3-direct-monitor/A3-60R-schematic.pdf', 'A3 60 Ω 초도'),
+    'card-a3-spi': ('review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip',
+                    'Hardware/Card', 'review/a3-spi-bias/A3-SPI-bias-schematic.pdf', 'A3 SPI 초도'),
     'bench-b19': ('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip',
                   'Hardware/Bench', 'review/b1-source-power-good/B1.9-schematic.pdf', 'B1.9 초도'),
 }
@@ -95,7 +98,8 @@ def export(key):
                 if member.startswith(directory + '/') and member.endswith('.kicad_sch'):
                     archive.extract(member, temp)
             source = Path(temp, directory, Path(file).name)
-            if pdf.read_bytes() != archive.read('Review/' + pdf.name):
+            pdf_folder = 'Assembly/' if key == 'card-a3-spi' else 'Review/'
+            if pdf.read_bytes() != archive.read(pdf_folder + pdf.name):
                 raise ValueError(f'PDF and KiCad package disagree for {key}')
             return render(key, source, pdf, title, '../' + package, '초도 KiCad ZIP')
 
@@ -121,6 +125,11 @@ def render(key, source, pdf, title, source_link, source_label):
     for number,path in sheets:
         imagepath=out/f'{key}-{number:02d}.png'
         subprocess.run([str(POPPLER) if POPPLER.is_file() else 'pdftoppm','-f',str(number),'-l',str(number),'-singlefile','-r','110','-png',str(pdf),str(imagepath.with_suffix(''))],check=True,capture_output=True)
+        if key == 'card-a3-spi':
+            prior_image = out / f'card-a3-{number:02d}.png'
+            if prior_image.is_file() and prior_image.read_bytes() == imagepath.read_bytes():
+                imagepath.unlink()
+                imagepath = prior_image
         text=reader.pages[number-1].extract_text()
         assert text.strip(),f'Blank PDF page {key}/{number}'
         title_text,role=DESCRIPTIONS[path.stem]

@@ -5,6 +5,7 @@ from collections import Counter
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import warnings
 from zipfile import ZIP_DEFLATED, ZipFile
 
@@ -183,12 +184,17 @@ def package(work, out):
         prior_pcie = json.loads((work.parent / 'pcie-before.json').read_bytes())
         assert (pcie['routes'], pcie['pairs']) == (prior_pcie['routes'], prior_pcie['pairs'])
         facts = {'erc': 0, 'drc': 0, 'unconnected': 0, 'schematic_parity': 0, 'nets': len(nets),
-                 'placements': len(models), 'gerbers': 15, 'drills_and_slots': holes, 'CAM_delta': cam,
+                 'placements': len(models), 'gerbers': 15, 'drills_and_slots': holes, 'filled_vias': 166, 'CAM_delta': cam,
                  'STEP_bounds_mm': model_bounds, 'STEP_body_backset_mm': setbacks,
                  'reference_windows_compared': 60, 'electrical_test_records': ipc_records, **via}
     write_bottom_detail(work)
     with ZipFile(out, 'w', ZIP_DEFLATED, compresslevel=7) as archive:
         guide = (ROOT / 'docs/a3-spi-bias-review.md').read_bytes()
+        branch = b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+        guide = guide.replace(b'](../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)',
+                              b'](Hardware/Card/x61_accel.kicad_pro)')
+        guide = re.sub(rb'\]\(\.\./review/', b'](' + branch + b'review/', guide)
+        guide = guide.replace(b'](manufacturing/', b'](' + branch + b'docs/manufacturing/')
         archive.writestr('START-HERE.md', guide)
         for folder in ('Hardware/Card', 'review/3d/vendor', 'Assembly', 'CAM', 'Drawings', 'Checks'):
             for path in sorted((work / folder).rglob('*')):

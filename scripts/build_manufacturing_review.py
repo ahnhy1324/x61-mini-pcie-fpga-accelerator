@@ -124,6 +124,11 @@ def main():
     summary_fees['boards'] = [{k: v for k, v in b.items() if k not in ('smts', 'through_hole')}
                              for b in fees['boards']]
     budget = current_budget()
+    spi_budget_path = ROOT/'docs/data/a3-spi-first-article-budget.json'
+    spi_budget = json.loads(spi_budget_path.read_text(encoding='utf-8'))
+    assert spi_budget['boards']['A3']['placements'] == 275
+    budget['boards']['A3'] = spi_budget['boards']['A3']
+    budget['assembly_basis']['A3'] = spi_budget['assembly_basis']['A3']
     for board in budget['boards'].values():
         board['price_coverage'] = {
             basis: sum(len(row['references']) for row in board['lots'][0]['lines'] if row['basis'] == basis)
@@ -134,7 +139,7 @@ def main():
     b110_path = ROOT/'docs/data/b1-12v-monitor-budget.json'
     b110 = json.loads(b110_path.read_text(encoding='utf-8'))
     assert [lot['boards'] for lot in b110['lots']] == [5, 10, 20]
-    budget_sources = [b110_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
+    budget_sources = [b110_path, spi_budget_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
                       ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,

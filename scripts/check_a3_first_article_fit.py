@@ -138,7 +138,7 @@ def rectangle_gap(bounds, cx, cy):
     return max(dx, dy)-RADIUS, hypot(dx, dy)-RADIUS
 
 
-def analyze(kicad_python, output, alternate_cam=None):
+def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     sys.path.insert(0, str(ROOT/'build/fabrication-deps'))
     from check_a3_x61_fit import bounds, read_step_instances, rows
     from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
@@ -147,15 +147,20 @@ def analyze(kicad_python, output, alternate_cam=None):
     from OCP.TopAbs import TopAbs_SOLID
     from OCP.TopExp import TopExp_Explorer
 
-    with ZipFile(SOURCE) as quote, ZipFile(KI) as native:
-        assert quote.read('Assembly/A3-60R-assembly.step') == native.read('Review/A3-60R-assembly.step')
+    quote_path = engineering_package or SOURCE
+    native_path = engineering_package or KI
+    with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
+        assembly_step = ('Assembly/A3-SPI-bias-assembly.step' if engineering_package
+                         else 'Assembly/A3-60R-assembly.step')
+        if not engineering_package:
+            assert quote.read(assembly_step) == native.read('Review/A3-60R-assembly.step')
         placements = rows(quote.read('Assembly/A3-CPL-QUOTATION.csv'), 'Ref')
         bom = rows(quote.read('Assembly/A3-BOM-QUOTATION.csv'), 'Reference')
         assert placements.keys() == bom.keys()
         with TemporaryDirectory() as temp:
             folder = Path(temp)
             step = folder/'a3.step'
-            step.write_bytes(quote.read('Assembly/A3-60R-assembly.step'))
+            step.write_bytes(quote.read(assembly_step))
             pcb_path = folder/'x61_accel.kicad_pcb'
             pcb_path.write_bytes(native.read('Hardware/Card/x61_accel.kicad_pcb'))
             native_json = folder/'native.json'
@@ -230,7 +235,7 @@ def analyze(kicad_python, output, alternate_cam=None):
     assert not TopExp_Explorer(shared.Shape(), TopAbs_SOLID).More()
     assert abs(volume.Mass()) < 1e-8
     result = {
-        'source_rfq': SOURCE.name, 'fitted': len(parts), 'outline': layout['outline'],
+        'source_rfq': quote_path.name, 'fitted': len(parts), 'outline': layout['outline'],
         'laminate_STEP_bounds_mm': pcb_box, 'model_seating_Z_mm': seating,
         'connector': connector, 'parts': parts, 'hold_downs': layout['hold_downs'],
         'hold_down_checks': hold, 'copper_area_in_hold_downs_mm2': layout['copper_area_in_hold_downs'],
@@ -340,6 +345,7 @@ if __name__ == '__main__':
         parser.add_argument('--output', type=Path, required=True)
         parser.add_argument('--svg', type=Path, required=True)
         parser.add_argument('--alternate-cam', type=Path, help='Overlay staged CAM on the current first-article geometry')
+        parser.add_argument('--engineering-package', type=Path, help='Use the SPI engineering archive as both CAD and CAM source')
         args = parser.parse_args()
-        report = analyze(args.kicad_python, args.output, args.alternate_cam)
+        report = analyze(args.kicad_python, args.output, args.alternate_cam, args.engineering_package)
         args.svg.write_text(render(report), encoding='utf-8')
