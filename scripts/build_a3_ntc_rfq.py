@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / 'review/a3-ntc-push-pull'
 SOURCE = REVIEW / 'A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip'
 OUTPUT = REVIEW / 'A3-NTC-FIRST-ARTICLE-RFQ.zip'
+LOCAL_DFM = REVIEW / 'A3-NTC-LOCAL-DFM-ENGINEERING.zip'
 SPI = ROOT / 'review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip'
 PCB = 'Hardware/Card/x61_accel.kicad_pcb'
 BOM = 'A3-NTC-BOM-QUOTATION.csv'
@@ -141,10 +142,10 @@ def cad_and_cam(files):
     return cam
 
 
-def add_small_lot_option(files, source, work, cli, cost):
+def add_small_lot_option(files, source, work, cli, cost, *, native_source=None):
     """Check the alternate population against the same NTC fabrication files."""
     option = work / 'small-lot'
-    project = stage(option, source=Path(source.filename))
+    project = stage(option, source=native_source or Path(source.filename))
     artifacts = option / 'Checks'
     artifacts.mkdir()
     export_checks(cli, project, artifacts)
@@ -257,17 +258,59 @@ def section_samples(files, drill):
                    web['minimum_hole_gap_mm']]))])
 
 
-def build(output, budget_output, cli, *, layout_source=SOURCE):
+def apply_local_dfm(files, package):
+    """Adopt the verified inner artwork with its native layout and checks."""
+    from check_a3_ftdi_bypass_cam import drill_positions
+    from package_a3_ntc_via_lands import identical_plot, verify_copper
+
+    with ZipFile(package) as revised:
+        evidence_name = 'Checks/A3-NTC-local-dfm.json'
+        evidence = json.loads(revised.read(evidence_name))
+        old_copper, new_copper = {}, {}
+        for name in (n for n in files if n.startswith('CAM/')):
+            if name.endswith('.drl'):
+                assert drill_positions(files[name]) == drill_positions(revised.read(name)), name
+            elif name.endswith('_Cu.gbr'):
+                old_copper[name], new_copper[name] = files[name], revised.read(name)
+            elif name.endswith('.gbr'):
+                assert identical_plot(files[name], revised.read(name)), name
+        for name in (n for n in revised.namelist()
+                     if n.startswith(('Hardware/Card/', 'Assembly/', 'Schematic/')) and n != PCB):
+            assert files[name] == revised.read(name), name
+        for name in ('CAM/A3-NTC.ipc', 'CAM/A3-via-in-pad.csv', 'Checks/A3-NTC-process-review.json'):
+            assert files[name] == revised.read(name), name
+        assert read_netlist(BytesIO(files['Checks/net.xml'])) == read_netlist(BytesIO(revised.read('Checks/net.xml')))
+        files.update(new_copper)
+        for name in (PCB, 'Checks/net.xml', 'Checks/drc.json', 'Checks/erc.json', evidence_name,
+                     'Drawings/A3-NTC-local-dfm.svg', 'Drawings/A3-NTC-drill-to-sense.svg'):
+            files[name] = revised.read(name)
+        files['Checks/A3-NTC-KiCad-logical.ipc'] = revised.read('Checks/Original-KiCad.ipc')
+    with TemporaryDirectory(dir=ROOT / 'build', prefix='a3-rfq-artwork-') as directory:
+        path = Path(directory) / 'x61_accel.kicad_pcb'
+        path.write_bytes(files[PCB])
+        actual = verify_copper(pcb.LoadBoard(str(path)), new_copper, old_copper,
+                               evidence, changed_inner_layers=('In1.Cu',))
+    assert actual == evidence['cam']['copper']
+    # The base layout trial retains the older CAM and routing evidence.
+    # The quote carries the adopted PCB and its native, CAM and section checks.
+    for name in ('Checks/cam-evidence.json', 'Checks/routing-evidence.json', 'Checks/A3-NTC-via-land-edits.json'):
+        files.pop(name)
+    return evidence
+
+
+def build(output, budget_output, cli, *, layout_source=SOURCE, dfm_source=LOCAL_DFM):
     from build_a3_ntc_via_coupon import NAME as COUPON, build_coupon
 
+    (ROOT / 'build').mkdir(exist_ok=True)
     with ZipFile(layout_source) as source, ZipFile(SPI) as prior:
         assert source.testzip() is None
         raw = {key: source.read(key) for key in source.namelist()}
         files = {key: value for key, value in raw.items() if not key.startswith('CAM-Review/REVIEW_ONLY')
                  and key != 'Schematic/Changed-sheets-16-18.pdf'}
+        files.update(cad_and_cam(raw))
+        dfm = apply_local_dfm(files, dfm_source) if dfm_source is not None else None
         models = bundled_step_models(files[PCB], prior)
         files.update(models)
-        files.update(cad_and_cam(raw))
         for side in ('top', 'bottom'):
             files[f'Drawings/A3-NTC-{side}-CAD-CAM.png'] = source.read(
                 f'CAM-Review/REVIEW_ONLY_{side}-comparison.png')
@@ -288,7 +331,6 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
                      'Checks/A3-J3-first-article-measurements.csv', 'Checks/C4-TDR-results.csv'):
             files[name] = prior.read(name)
 
-        (ROOT / 'build').mkdir(exist_ok=True)
         with TemporaryDirectory(dir=ROOT / 'build', prefix='a3-ntc-rfq-') as directory:
             work = Path(directory)
             native_path, spi_path = work / 'x61_accel.kicad_pcb', work / 'spi.kicad_pcb'
@@ -325,6 +367,9 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
             drill['small_via_type_vii_count'] = drill.pop('type_vii_count')
             drill['type_vii_count'] = process['type_vii_sites']
             assert drill['excellon_holes_and_slots'] == 663
+            if dfm is not None:
+                assert next(row for row in drill['board_copper_scenarios']
+                            if row['additional_tool_diameter_um'] == 32) == dfm['tool_plus_32um']['new']
             files['Checks/A3-NTC-drill-envelope.json'] = json_bytes(drill)
             section_samples(files, drill)
             coupon, section_map = build_coupon(work / 'c2', cli, native_path, native, files, drill)
@@ -363,18 +408,23 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
                         price_scope='PCBWay historical board and freight allowance for previous A3. '
                                     'JLCPCB Standard fee model for comparison and catalog/allowance parts. '
                                     'Factory premium, handling, coupons, customs and full-reel obligations excluded.')
-            add_small_lot_option(files, source, work, cli, cost)
+            add_small_lot_option(files, source, work, cli, cost, native_source=staging)
             small_lot_board = files['Small-Lot/' + PCB]
             files.update({'Small-Lot/' + path: contents
                           for path, contents in bundled_step_models(small_lot_board, prior).items()})
         files['Checks/A3-NTC-configuration.json'] = json_bytes({
-            'status': 'QUOTE_ONLY_SUPPLIER_CAM_AND_PHYSICAL_VALIDATION_PENDING',
+            'status': ('QUOTE_ONLY_SUPPLIER_CAM_AND_PHYSICAL_VALIDATION_PENDING' if dfm is not None
+                       else 'HISTORICAL_ARTWORK_COMPARISON'),
             'copper_layers': 8, 'high_speed_route_objects_matched_to_spi': sum(all_routes.values()),
             'part_number_U45': 'TLV1812DSGR', 'nominal_R172_ohms': 464000, 'nominal_R173_ohms': 57600,
             'x61_cavity_measured': False,
+            'local_inner_artwork_revision': dfm is not None,
         })
         files['Checks/A3-NTC-planning-budget.json'] = json_bytes(cost)
-        files['START-HERE-A3-NTC-RFQ.md'] = (ROOT / 'docs/manufacturing/a3-ntc-factory-rfq.md').read_bytes()
+        if dfm is not None:
+            files['START-HERE-A3-NTC-RFQ.md'] = (ROOT / 'docs/manufacturing/a3-ntc-factory-rfq.md').read_bytes()
+        else:
+            files['START-HERE.md'] = b'Original A3 NTC artwork for engineering comparison. Use the current RFQ for quotation.\n'
         files.pop('README.txt')
         output.write_bytes(zip_bytes(files))
         with ZipFile(output) as shipped:
@@ -392,9 +442,17 @@ if __name__ == '__main__':
     parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     parser.add_argument('--output', type=Path, default=OUTPUT)
     parser.add_argument('--source', type=Path, default=SOURCE)
-    parser.add_argument('--budget', type=Path, default=ROOT / 'docs/data/a3-ntc-first-article-budget.json')
+    artwork = parser.add_mutually_exclusive_group()
+    artwork.add_argument('--dfm-source', type=Path, default=LOCAL_DFM)
+    artwork.add_argument('--baseline-artwork', action='store_true', help='Build a comparison of the archived inner artwork')
+    parser.add_argument('--budget', type=Path)
     args = parser.parse_args()
-    drill, cost = build(args.output, args.budget, args.kicad_cli, layout_source=args.source)
+    if args.baseline_artwork and args.output.resolve() == OUTPUT:
+        parser.error('Use a separate --output for historical artwork')
+    budget_path = args.budget or (args.output.with_suffix('.budget.json') if args.baseline_artwork
+                                  else ROOT / 'docs/data/a3-ntc-first-article-budget.json')
+    drill, cost = build(args.output, budget_path, args.kicad_cli, layout_source=args.source,
+                       dfm_source=None if args.baseline_artwork else args.dfm_source)
     print(json.dumps({k: drill[k] for k in ('tool_size_counts', 'excellon_holes_and_slots', 'board_copper_scenarios')},
                      indent=2))
     case = next(case for case in drill['scenarios'] if case['tool_diameter_mm'] == .182)

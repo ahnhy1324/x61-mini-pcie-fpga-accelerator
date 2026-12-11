@@ -7,7 +7,7 @@ from zipfile import ZipFile
 import pcbnew as pcb
 
 from audit_card_environment import xy
-from build_a3_ntc_rfq import PCB, OUTPUT as RFQ, json_bytes
+from build_a3_ntc_rfq import PCB, SOURCE, json_bytes
 from check_a3_ntc_routes import high_speed
 from route_card_a3 import fill_zones_guarded, pad_keys, track_key
 
@@ -106,6 +106,6 @@ def stage(output, source):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('output', type=Path)
-    cli.add_argument('--source', type=Path, default=RFQ)
+    cli.add_argument('--source', type=Path, default=SOURCE, help='Original NTC native layout before local DFM edits')
     args = cli.parse_args()
     stage(args.output.resolve(), args.source)

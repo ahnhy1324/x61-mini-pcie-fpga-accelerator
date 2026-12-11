@@ -1,17 +1,13 @@
 """Render a same-scale before/after detail of the IO_OK and GND Gerbers."""
 
 from html import escape
-import json
-from pathlib import Path
 from zipfile import ZipFile
 
-from build_a3_ntc_rfq import OUTPUT as RFQ
+from build_a3_ntc_rfq import LOCAL_DFM, REVIEW
 from check_a3_stencil import GerberFile, MM
 from gerbonara.graphic_objects import Flash, Line
 
 
-ROOT = Path(__file__).resolve().parents[1]
-REVIEW = ROOT / 'review/a3-ntc-push-pull'
 MEMBER = 'CAM/x61_accel-In3_Cu.gbr'
 
 
@@ -79,8 +75,8 @@ def render(before, after, *, gap=None):
         '.subtitle{font-size:19px;font-weight:700}.caption{font-size:14px}</style>',
         '<rect width="852" height="563" fill="#fbfcfd"/>',
         f'<text x="27" y="43" class="title">{escape(title)}</text>',
-        *view(before, 28, 'First article', metrics[0], **options),
-        *view(after, 447, 'Local DFM candidate', metrics[1], **options),
+        *view(before, 28, 'Original artwork', metrics[0], **options),
+        *view(after, 447, 'Revised artwork', metrics[1], **options),
         '<text x="27" y="516" class="caption">Orange = GND land · Blue = adjacent copper'
         ' · White = modeled Ø0.232 mm tool</text>',
         f'<text x="27" y="540" class="caption">{escape(note)}</text></svg>',
@@ -89,11 +85,6 @@ def render(before, after, *, gap=None):
 
 
 if __name__ == '__main__':
-    with ZipFile(RFQ) as original, ZipFile(REVIEW / 'A3-NTC-LOCAL-DFM-ENGINEERING.zip') as candidate:
-        image = render(original.read(MEMBER), candidate.read(MEMBER))
-        report = json.loads(candidate.read('Checks/A3-NTC-local-dfm.json'))
-        gap = report['selected_sense_track_gaps'][0]
-        layer = 'CAM/x61_accel-' + gap['layer'].replace('.', '_') + '.gbr'
-        sense_image = render(original.read(layer), candidate.read(layer), gap=gap)
-    (REVIEW / 'A3-NTC-local-dfm.svg').write_text(image, encoding='utf-8', newline='\n')
-    (REVIEW / 'A3-NTC-drill-to-sense.svg').write_text(sense_image, encoding='utf-8', newline='\n')
+    with ZipFile(LOCAL_DFM) as candidate:
+        for name in ('A3-NTC-local-dfm.svg', 'A3-NTC-drill-to-sense.svg'):
+            (REVIEW / name).write_bytes(candidate.read('Drawings/' + name))

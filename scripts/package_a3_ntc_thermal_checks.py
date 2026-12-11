@@ -15,7 +15,7 @@ from check_a3_power_probes import pad_inventory, probe_geometry
 from check_a3_stencil import Flash, MM
 from check_a3_thermal_captures import NTC_COLUMNS, NTC_PROFILES, NTC_WAVEFORM_COLUMNS, TARGET
 from check_card_core_monitor_connectivity import read_netlist
-from stage_a3_ntc_push_pull import analyze
+from a3_ntc_thermal_model import analyze
 
 
 GUIDE = 'docs/manufacturing/a3-ntc-thermal-first-article.md'

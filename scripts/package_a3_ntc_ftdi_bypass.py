@@ -6,6 +6,7 @@ from io import BytesIO, StringIO
 import json
 from math import isclose
 from pathlib import Path
+import subprocess
 from zipfile import ZipFile
 
 import pcbnew as pcb
@@ -14,7 +15,6 @@ from audit_card_environment import drill_geometry, polyset, positive_copper, xy
 from check_a3_bare_board_test import bare_board_test
 from check_a3_ftdi_bypass_cam import GerberFile, verify
 from check_a3_ntc_process import via_bores_in_lands
-from check_a3_x61_fit import bounds, read_step_instances
 from check_card_core_monitor_connectivity import read_netlist
 from pcb_supply_connectivity import audit_supplies
 from repair_ipcd356_via_mask import repair
@@ -114,7 +114,7 @@ def artwork(file, side, center):
     return svg_to_bytes(svg_string=''.join(report), width=820)
 
 
-def package(trial, source, output, data):
+def package(trial, source, output, data, *, step_python=None):
     with ZipFile(source) as base:
         evidence = verify(trial, source)
         base_path = trial / 'baseline.kicad_pcb'
@@ -149,15 +149,16 @@ def package(trial, source, output, data):
 
         old_step = trial / 'baseline.step'
         old_step.write_bytes(base.read('Assembly/A3-NTC-assembly.step'))
-        prior_laminate, prior_parts = read_step_instances(old_step)
-        laminate, parts = read_step_instances(trial / 'assembly.step')
-        assert bounds(prior_laminate) == bounds(laminate)
-        assert parts.keys() == prior_parts.keys() and len(parts) == 286
-        assert all(bounds(shape) == bounds(prior_parts[ref][1]) for ref, (_, shape) in parts.items())
-        _, options = read_step_instances(trial / 'options.step')
-        assert options.keys() == BULK.keys()
-        evidence['step'] = {'matching_fitted_locations': len(parts),
-                            'option_bounds_mm': {ref: bounds(shape) for ref, (_, shape) in options.items()}}
+        if step_python is None:
+            from check_a3_x61_fit import step_population_geometry
+
+            evidence['step'] = step_population_geometry(old_step, trial/'assembly.step', trial/'options.step',
+                                                        fitted_count=286, option_refs=set(BULK))
+        else:
+            # The system Open CASCADE wheel and KiCad's embedded Python can use different ABIs.
+            evidence['step'] = json.loads(subprocess.check_output(
+                [str(step_python), str(ROOT/'scripts/check_a3_x61_fit.py'), '--step-population',
+                 str(old_step), str(trial/'assembly.step'), str(trial/'options.step'), '286', *BULK]))
         # The fitted stencil excludes both new option pads. Preserve raw KiCad plots for hand assembly review.
         files = {name: (trial / Path(name).relative_to('Hardware/Card')).read_bytes()
                  for name in base.namelist() if name.startswith('Hardware/Card/') and not name.endswith('/')}
@@ -195,5 +196,6 @@ if __name__ == '__main__':
     cli.add_argument('output', type=Path)
     cli.add_argument('report', type=Path)
     cli.add_argument('--source', type=Path, default=BASE)
+    cli.add_argument('--step-python', type=Path, help='Python with Open CASCADE available for STEP verification')
     args = cli.parse_args()
-    package(args.trial, args.source, args.output, args.report)
+    package(args.trial, args.source, args.output, args.report, step_python=args.step_python)

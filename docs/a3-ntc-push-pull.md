@@ -180,7 +180,7 @@ PCIe·REFCLK·USB 배선과 기준면 검사 결과는 일치했고 ERC·DRC·�
 
 ### 베어보드 전기검사와 조립 검토
 
-초도 견적 ZIP의 PCB는 Type VII의 제조 공차 개선을 적용했다. In2–In5의 비아 11개에서 층별 랜드 12개를 0.030–0.035 mm 확대했다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 기준에서 미달하는 Type VII는 87곳에서 79곳으로 줄었다. 함께 비교한 기준면 검사 창 61곳과 스위칭 노드 이격 113곳의 수치는 일치한다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [남은 제조 공차와 단면 검사](manufacturing/a3-ntc-first-article.md#제작사와-공정-확인)
+초도 견적 ZIP의 기본·소량 실장 PCB에 내층 랜드 11개와 일정 폭 배선 일곱 곳의 국부 보강을 반영했다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳으로 줄었다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [남은 제조 공차와 단면 검사](manufacturing/a3-ntc-first-article.md#제작사와-공정-확인)
 
 `CAM-Review/A3-NTC-via-in-pad.csv`는 SMT 패드 동박과 설계 홀 단면이 겹치는 **172곳**을 나열한다. Ø0.15 mm 42곳과 Ø0.20 mm 130곳을 모두 현재 양면 동박 Gerber 및 도금 드릴에 대조했다. 기존 SPI 견적판의 166곳 목록과 비교해 아홉 위치가 들어오고 세 위치가 빠졌다. 선택 충전·평탄화·동 캡의 실제 공정과 공구·등록 공차는 제작사에 이 좌표로 확인한다.
 

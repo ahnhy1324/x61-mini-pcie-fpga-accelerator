@@ -267,7 +267,25 @@ def render(report):
     return '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="715" viewBox="0 0 1080 715">' + style + ''.join(tiles) + '</svg>\n'
 
 
+def step_population_geometry(baseline, assembly, options, *, fitted_count, option_refs):
+    """Compare fitted STEP models and read the option-only locations."""
+    prior_laminate, prior_parts = read_step_instances(baseline)
+    laminate, parts = read_step_instances(assembly)
+    assert bounds(prior_laminate) == bounds(laminate)
+    assert parts.keys() == prior_parts.keys() and len(parts) == fitted_count
+    assert all(bounds(shape) == bounds(prior_parts[ref][1]) for ref, (_, shape) in parts.items())
+    _, alternative = read_step_instances(options)
+    assert alternative.keys() == option_refs
+    return {'matching_fitted_locations': len(parts),
+            'option_bounds_mm': {ref: bounds(shape) for ref, (_, shape) in alternative.items()}}
+
+
 def main():
+    if sys.argv[1:2] == ['--step-population']:
+        paths = [Path(argument) for argument in sys.argv[2:5]]
+        print(json.dumps(step_population_geometry(*paths, fitted_count=int(sys.argv[5]),
+                                                  option_refs=set(sys.argv[6:]))))
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive', type=Path, default=ARCHIVE)
     parser.add_argument('--output', required=True, type=Path)

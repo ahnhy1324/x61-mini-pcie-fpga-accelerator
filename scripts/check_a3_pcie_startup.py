@@ -198,7 +198,7 @@ def divider_thresholds(parts, upper, lower, *, u20):
 
 
 def check_ntc(parts, dnp, expected):
-    from stage_a3_ntc_push_pull import CMP, FILTER_MPN, MON, RESISTORS, THERMISTOR, analyze
+    from a3_ntc_thermal_model import CMP, FILTER_MPN, MON, RESISTORS, THERMISTOR, analyze
 
     devices = {'U44': MON, 'U45': CMP, 'TH1': THERMISTOR, 'C170': FILTER_MPN, 'C171': FILTER_MPN}
     for ref, mpn in devices.items():

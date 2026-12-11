@@ -12,7 +12,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 
-from build_a3_ntc_rfq import OUTPUT as RFQ, PCB, json_bytes, section_samples, zip_bytes
+from build_a3_ntc_rfq import PCB, json_bytes, section_samples, zip_bytes
 from build_a3_ntc_via_coupon import NAME as COUPON, build_coupon
 from check_a3_bare_board_test import bare_board_test
 from check_a3_drill_envelope import measure, summary
@@ -147,7 +147,10 @@ def package(trial, source, output, build_report, cli):
             'Checks/erc.json': (trial / 'erc.json').read_bytes(), 'Checks/drc.json': (trial / 'drc.json').read_bytes(),
             'CAM/A3-NTC-all-via-process.csv': table_path.read_bytes(),
             REPORT: json_bytes(report), 'Checks/A3-NTC-drill-envelope.json': json_bytes(drill),
-            'START-HERE.md': (root / 'docs/manufacturing/a3-ntc-local-dfm.md').read_bytes(),
+            'START-HERE.md': (root / 'docs/manufacturing/a3-ntc-local-dfm.md').read_bytes().replace(
+                b'../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip',
+                b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+                b'review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip'),
         })
         gap = route_gaps[0]
         sense_gerber = 'CAM/x61_accel-' + gap['layer'].replace('.', '_') + '.gbr'
@@ -170,7 +173,8 @@ if __name__ == '__main__':
     cli.add_argument('trial', type=Path)
     cli.add_argument('output', type=Path)
     cli.add_argument('report', type=Path)
-    cli.add_argument('--source', type=Path, default=RFQ)
+    cli.add_argument('--source', type=Path, required=True,
+                     help='Comparison RFQ from build_a3_ntc_rfq.py --baseline-artwork')
     cli.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     args = cli.parse_args()
     package(args.trial, args.source, args.output, args.report, args.kicad_cli)
