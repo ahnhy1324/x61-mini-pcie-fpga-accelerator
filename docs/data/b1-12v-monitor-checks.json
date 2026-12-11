@@ -951,6 +951,62 @@
     "gerber_top_copper_and_mask_diameter_mm": 1.5,
     "gerber_has_no_paste_at_tp5": true
   },
+  "cem_local_12V_probes": {
+    "R44.1": {
+      "net": "C_FAST_SENSE_12V",
+      "label": "Sense input (U18.3)",
+      "side": "B.Cu",
+      "xy_mm": [
+        201.3,
+        103.875
+      ]
+    },
+    "U18.2": {
+      "net": "C_12V_REF",
+      "label": "Reference input",
+      "side": "B.Cu",
+      "xy_mm": [
+        201.8125,
+        100.875
+      ]
+    },
+    "U19.1": {
+      "net": "C_12V_CMP_OK",
+      "label": "Comparator output (U18.1)",
+      "side": "B.Cu",
+      "xy_mm": [
+        199.6625,
+        96.1
+      ]
+    },
+    "C27.1": {
+      "net": "PI5V_C",
+      "label": "Local Pi 5 V",
+      "side": "B.Cu",
+      "xy_mm": [
+        198.17,
+        98.72
+      ]
+    },
+    "C27.2": {
+      "net": "GND",
+      "label": "Local ground",
+      "side": "B.Cu",
+      "xy_mm": [
+        199.13,
+        98.72
+      ]
+    },
+    "U19.4": {
+      "net": "C_FAST_OK_12V",
+      "label": "12 V gate output",
+      "side": "B.Cu",
+      "xy_mm": [
+        201.9375,
+        94.2
+      ]
+    }
+  },
   "edge_cuts_matches_B1p9": true,
   "gerber_layers": 11,
   "cad_pads_verified_in_copper_mask_paste": {

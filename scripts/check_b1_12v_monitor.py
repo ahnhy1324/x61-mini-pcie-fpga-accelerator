@@ -33,6 +33,32 @@ from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
 
+LOCAL_12V_PROBES = {
+    ('R44', '1'): ('C_FAST_SENSE_12V', 'Sense input (U18.3)'),
+    ('U18', '2'): ('C_12V_REF', 'Reference input'),
+    ('U19', '1'): ('C_12V_CMP_OK', 'Comparator output (U18.1)'),
+    ('C27', '1'): ('PI5V_C', 'Local Pi 5 V'),
+    ('C27', '2'): ('GND', 'Local ground'),
+    ('U19', '4'): ('C_FAST_OK_12V', '12 V gate output'),
+}
+
+
+def local_12v_probes(board, nets, gerbers):
+    result = {}
+    for (ref, pin), (net, label) in LOCAL_12V_PROBES.items():
+        footprint = board.FindFootprintByReference(ref)
+        contact = footprint.FindPadByNumber(pin)
+        position = xy(contact.GetPosition())
+        assert footprint.IsFlipped() and contact.GetNetname() == net and (ref, pin) in nets[net]
+        for layer, identifier in (('B_Cu', ('.P', (ref, pin))), ('B_Mask', ('.C', (ref,)))):
+            flash, = [obj for shape in gerbers[layer].objects
+                      if isinstance(shape, Flash) and shape.attrs.get(identifier[0]) == identifier[1]
+                      for obj in (shape.converted(MM),) if (obj.x, -obj.y) == position]
+            assert flash.polarity_dark, (ref, pin, layer)
+        result[f'{ref}.{pin}'] = {'net': net, 'label': label, 'side': 'B.Cu', 'xy_mm': position}
+    return result
+
+
 def check_perst_probe(paths, old_tracks, new_tracks, gerbers):
     net = 'C_PERST_N'
     probe = paths.pad('TP5', 1)
@@ -319,6 +345,7 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
                             'no_connect_pins': ['U21.4','U21.5'],
                             'bypass_supply_path': host_bypass, 'ground_paths': host_ground},
         'cem_perst_probe': perst_probe,
+        'cem_local_12V_probes': local_12v_probes(board, nets, gerbers),
         'edge_cuts_matches_B1p9':True, 'gerber_layers':len(gerbers),
         'cad_pads_verified_in_copper_mask_paste':dict(pads_reviewed),
         'drill_positions_and_diameters':{side: holes.total() for side,holes in physical_holes.items()},
@@ -462,6 +489,47 @@ def preview_host_supervisor(gerbers, drills, result, output):
     output.write_bytes(svg_to_bytes(svg_string=svg, width=1350))
 
 
+def preview_local_12v_probes(gerbers, drills, probes, output):
+    from resvg_py import svg_to_bytes
+
+    bg = '#101923'
+    x0, x1, y0, y1 = 192.2, 206.5, 92.5, 106.5
+    # The mask file is negative. Draw its openings as filled gold geometry.
+    openings = []
+    for item in gerbers['B_Mask'].objects:
+        if not isinstance(item, Flash) or not item.polarity_dark:
+            continue
+        flash = item.converted(MM)
+        if x0-2 < flash.x < x1+2 and -y1-2 < flash.y < -y0+2:
+            openings.extend(shape.to_svg(fg='#dfcb89', bg=bg, tag=Tag)
+                            for shape in flash.to_primitives(unit=MM))
+    copper = list(gerbers['B_Cu'].svg_objects(fg='#93634c', bg=bg))
+    silk = list(gerbers['B_Silkscreen'].svg_objects(fg='#f5f5f0', bg=bg))
+    holes = list(drills['PTH'].svg_objects(fg='#702c80', bg=bg))
+    artwork = ''.join(map(str, (*copper, *silk, *openings, *holes)))
+    markers, legend = [], []
+    for i, (ref, item) in enumerate(probes.items(), 1):
+        x, y = item['xy_mm']
+        color = '#7de5ef' if item['net'] != 'GND' else '#a4e8b2'
+        markers.append(f'<circle cx="{-x}" cy="{y}" r=".20" fill="{bg}" stroke="{color}" stroke-width=".043"/>'
+                       f'<text x="{-x}" y="{y+.071}" fill="{color}" font-size=".21" text-anchor="middle">{i}</text>')
+        legend.append(f'<text x="585" y="{170+i*61}" font-size="22" fill="{color}">'
+                      f'{i}   {ref}  ·  {item["label"]}</text>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1050 785" font-family="sans-serif">
+<rect width="1050" height="785" fill="{bg}"/>
+<text x="33" y="55" font-size="33" fill="#f5f5f0">B1.10 · 12 V fault probe points</text>
+<text x="33" y="92" font-size="19" fill="#cad6df">Bottom outside view · Copper, mask openings, silk and plated drills</text>
+<svg x="30" y="112" width="520" height="628" viewBox="{-x1} {y0} {x1-x0} {y1-y0}">
+<g transform="scale(-1 -1)">{artwork}</g>{"".join(markers)}
+</svg>
+<text x="585" y="165" font-size="24" fill="#f5f5f0">Comparator and reset chain</text>
+{"".join(legend)}
+<text x="585" y="630" font-size="19" fill="#cad6df">Measure 1 minus 2 for the differential input.</text>
+<text x="585" y="665" font-size="19" fill="#cad6df">Take 12 V and A11 at the inserted P2 card.</text>
+</svg>'''
+    output.write_bytes(svg_to_bytes(svg_string=svg, width=1400))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cam',type=Path,required=True)
@@ -484,6 +552,7 @@ def main():
     preview_supervisor_drive(gerbers, drills, data['supervisor_push_pull_paths'],
                              args.review/'B1.10-CAM-supervisors.png')
     preview_host_supervisor(gerbers, drills, data['host_supervisor'], args.review/'B1.10-CAM-U21.png')
+    preview_local_12v_probes(gerbers, drills, data['cem_local_12V_probes'], args.review/'B1.10-CAM-12V-probes.png')
     render_channels(gerbers,args.review/'B1.10-channel-map.png')
     args.report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 

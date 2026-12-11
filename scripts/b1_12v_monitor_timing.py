@@ -2,6 +2,7 @@
 
 import json
 from itertools import product
+from math import fsum
 
 from b1_fast_reset_timing import CEM_TFAIL_NS, divider, ramp_crossing_ns, resistor_limits
 from b1_cem_low_overdrive_timing import LT1715_AND_SWITCH_CURRENT_A, TOTAL_LT1715_ERROR_V
@@ -79,14 +80,15 @@ def ffc_supply():
     mini = 1000 * voltage / (3600 * .99)
     direct_uF = {'C14':4.7, 'C16':.01, **dict.fromkeys(
         ('C13','C17','C18','C19','C20','C21','C23','C24','C25','C27','C28'), .1), 'C29':1.0}
-    charge_uC = voltage * sum(direct_uF.values())
+    total_uF = fsum(direct_uF.values())
+    charge_uC = voltage * total_uF
     return {
         'planning_continuous_mA': {'CEM':round(cem,3), 'Mini':round(mini,3)},
         'pi_and_carrier_contact_rating_mA_each':500,
         'single_contact_current_margin_ratio':round(500/cem,2),
         'conditions_max_supply_V':voltage,
         'cem_active_allocations_mA':active_mA, 'cem_resistive_path_mA':pull_mA,
-        'direct_cem_capacitance_uF_by_ref':direct_uF, 'direct_cem_nominal_uF':round(sum(direct_uF.values()),2),
+        'direct_cem_capacitance_uF_by_ref':direct_uF, 'direct_cem_nominal_uF':round(total_uF,2),
         'direct_cem_nominal_charge_uC':round(charge_uC,3),
         'linear_ramp_direct_cem_capacitor_current_mA': {str(ms):round(charge_uC/ms,3) for ms in (.1,1,10)},
     }
@@ -117,19 +119,13 @@ def limits(nominal, tolerance, tcr, extra=.0005):
     return resistor_limits(nominal, relative, .05)
 
 
-def calculate():
+def comparator_corners(sense_leakage_a=SENSE_LEAKAGE_A, precision_drift=.0005):
+    """Return bounds for each combination of the fitted 12 V monitor parts."""
     ref_error = sum(REFERENCE_ERRORS_V.values())
     comparator_error = sum(INPUT_ERRORS_V.values())
-    rail_min, rail_max = POWER_RANGE_V
-    trip_fall, trip_rise, ref_presence, tau, paths = [], [], [], [], []
-    divider_tap_max, current_max, top_power_max = 0, 0, 0
-    monitor_resistors = limits(10000, .01, 100e-6, .01)
-    for supply, upper, lower in product((4.75, 5.25), monitor_resistors, monitor_resistors):
-        threshold = supply * lower / (upper + lower)
-        error = comparator_error + HALF_HYSTERESIS_MAX_V + 20e-9 * (upper * lower) / (upper + lower)
-        ref_presence.extend((threshold - error, threshold + error))
     load_ranges = (
-        limits(DIVIDER[0], .0001, 5e-6), limits(DIVIDER[1], .0001, 5e-6), limits(DIVIDER[2], .001, 25e-6),
+        limits(DIVIDER[0], .0001, 5e-6, precision_drift),
+        limits(DIVIDER[1], .0001, 5e-6, precision_drift), limits(DIVIDER[2], .001, 25e-6),
         limits(390, .01, 100e-6, .01), limits(150000, .01, 100e-6, .01),
         (97000, 103000), (0, 4.5),
     )
@@ -140,25 +136,94 @@ def calculate():
         ref_source_z = bleed*isolation/(bleed+isolation)
         local_ref_lo = (REFERENCE_V-ref_error)*ref_gain - REFERENCE_LEAKAGE_A*ref_source_z
         local_ref_hi = (REFERENCE_V+ref_error)*ref_gain + REFERENCE_LEAKAGE_A*ref_source_z
-        sense_error = comparator_error + SENSE_LEAKAGE_A*resistance
-        lower_falling = (local_ref_lo - sense_error - HALF_HYSTERESIS_MAX_V)/gain
-        upper_falling = (local_ref_hi + sense_error)/gain
-        trip_fall.extend((lower_falling, upper_falling))
-        trip_rise.extend(((local_ref_lo - sense_error)/gain,
-                          (local_ref_hi + sense_error + HALF_HYSTERESIS_MAX_V)/gain))
-        time_constant = resistance * CAPACITANCE_PF / 1000
-        tau.append(time_constant)
-        paths.append((gain, lower_falling, time_constant))
+        sense_error = comparator_error + sense_leakage_a*resistance
+        yield {
+            'gain': gain, 'resistance': resistance, 'top': top, 'bottom': bottom,
+            'falling': ((local_ref_lo - sense_error - HALF_HYSTERESIS_MAX_V)/gain,
+                        (local_ref_hi + sense_error)/gain),
+            'rising': ((local_ref_lo - sense_error)/gain,
+                       (local_ref_hi + sense_error + HALF_HYSTERESIS_MAX_V)/gain),
+            'minimum_local_ref_V': (REFERENCE_V-ref_error)*ref_gain,
+            'reference_discharge_A': (REFERENCE_V+ref_error)/isolation,
+        }
+
+
+def local_ramp_input_ns(corners, slew, overdrive_v, capacitance_pf, end_v=9.70):
+    """Time from 11.04 V until every modeled input reaches the requested overdrive."""
+    targets = [(corner['falling'][0] - overdrive_v/corner['gain'],
+                corner['resistance'] * capacitance_pf / 1000) for corner in corners]
+    if any(target <= end_v for target, _ in targets):
+        return None
+    rail_crossing_ns = (12.0 - POWER_RANGE_V[0])*1000/slew
+    return max(ramp_crossing_ns(slew, 12.0, end_v, target, tau_ns) - rail_crossing_ns
+               for target, tau_ns in targets)
+
+
+def fault_sensitivity(corners, top_power_mw):
+    """Show the margin for shallow faults, probing, and reduced resistor power."""
+    ramp_limits = {}
+    for capacitance in (10, 30, 45, 60):
+        ramp_limits[str(capacitance)] = {}
+        for slew in (.1, .25, .5, .75, 1, 2):
+            input_ns = local_ramp_input_ns(corners, slew, .010, capacitance)
+            ramp_limits[str(capacitance)][str(slew)] = {
+                'input_ns': round(input_ns, 3),
+                'remaining_to_500ns_ns': round(CEM_TFAIL_NS - input_ns, 3),
+                'modeled_total_ns': round(input_ns + PATH_ALLOWANCE_NS, 3),
+            }
+    # The lowest falling threshold and the lowest 10 mV target apply across all corners.
+    shallow_targets = {
+        str(mv): round(min(c['falling'][0] - mv/1000/c['gain'] for c in corners), 6)
+        for mv in (0, 5, 10)
+    }
+    combined_stress = list(comparator_corners(sense_leakage_a=110e-9, precision_drift=.001))
+    stressed_fall = [value for c in combined_stress for value in c['falling']]
+    stressed_rise = [value for c in combined_stress for value in c['rising']]
+
+    # Stackpole RNCF0603 100 mW to 70 C, linearly reducing to zero at 155 C.
+    derating = {str(temp): round(100 * min(1.0, (155 - temp)/(155 - 70)), 3)
+                for temp in (25, 70, 85, 100, 105, 125)}
+    return {
+        'overdrive_10mV_deep_ramps_by_input_pF_and_V_per_us': ramp_limits,
+        'steady_end_voltage_must_be_below_V_by_overdrive_mV': shallow_targets,
+        'extra_drift_and_leakage_sensitivity': {
+            'precision_resistor_drift_budget_fraction': .001,
+            'sense_leakage_A': 110e-9,
+            'falling_trip_V': [round(min(stressed_fall), 6), round(max(stressed_fall), 6)],
+            'rising_trip_V': [round(min(stressed_rise), 6), round(max(stressed_rise), 6)],
+            'modeled_total_ns_at_0p5V_per_us_10mV_30pF': round(
+                local_ramp_input_ns(combined_stress, .5, .010, CAPACITANCE_PF) + PATH_ALLOWANCE_NS, 3),
+        },
+        'R39_RNCF0603TKY1K50': {
+            'continuous_limit_mW_by_local_ambient_C': derating,
+            'headroom_mW_at_85C': round(derating['85'] - top_power_mw, 3),
+            'ambient_ceiling_C_for_12p96V_dc_model': round(155 - top_power_mw / 100 * (155 - 70), 3),
+            'zero_volt_clamp_transient_bound_mW': round(
+                1000 * POWER_RANGE_V[1]**2 / min(c['top'] for c in corners), 3),
+        },
+    }
+
+
+def calculate():
+    comparator_error = sum(INPUT_ERRORS_V.values())
+    rail_min, rail_max = POWER_RANGE_V
+    corners = list(comparator_corners())
+    trip_fall = [bound for corner in corners for bound in corner['falling']]
+    trip_rise = [bound for corner in corners for bound in corner['rising']]
+    tau = [corner['resistance'] * CAPACITANCE_PF / 1000 for corner in corners]
+    ref_presence = []
+    divider_tap_max, current_max, top_power_max = 0, 0, 0
+    monitor_resistors = limits(10000, .01, 100e-6, .01)
+    for supply, upper, lower in product((4.75, 5.25), monitor_resistors, monitor_resistors):
+        threshold = supply * lower / (upper + lower)
+        error = comparator_error + HALF_HYSTERESIS_MAX_V + 20e-9 * (upper * lower) / (upper + lower)
+        ref_presence.extend((threshold - error, threshold + error))
+    for corner in corners:
+        top, bottom = corner['top'], corner['bottom']
         tap = rail_max*bottom/(top+bottom)
         divider_tap_max = max(divider_tap_max, tap)
         top_power_max = max(top_power_max, top*(rail_max/(top+bottom))**2)
-        current_max = max(current_max, (REFERENCE_V+ref_error)/isolation)
-
-    def delay(slew, overdrive):
-        deep_fault = 9.70
-        return max(ramp_crossing_ns(slew, 12.0, deep_fault, falling - overdrive/gain, delay_ns)
-                   - (12.0 - rail_min)*1000/slew + PATH_ALLOWANCE_NS
-                   for gain, falling, delay_ns in paths)
+        current_max = max(current_max, corner['reference_discharge_A'])
 
     def span(data):
         return [round(min(data),6), round(max(data),6)]
@@ -184,16 +249,19 @@ def calculate():
         'partial_power_3p3V_channels': partial_power(),
         'host_5V_sense_isolation': host_isolation(),
         'pi_5V_ffc_budget': ffc_supply(),
-        'timing_ns_from_11p04V': {str(mv): {str(slew): round(delay(slew, mv/1000),3)
+        'timing_ns_from_11p04V': {str(mv): {str(slew): round(
+                                              local_ramp_input_ns(corners, slew, mv/1000, CAPACITANCE_PF)
+                                              + PATH_ALLOWANCE_NS, 3)
                                             for slew in (2,1,.5,.1,.5/300)}
                                     for mv in (5,10)},
     }
     report['baseline_B1.9_ns_at_0p5V_per_us_5mV'] = baseline_timing()[
         'socket_local_fault_without_source_warning']['12V']['timing_by_input_pF']['30']['5']['ramp_ns']['0.5']
+    report['12V_fault_sensitivity'] = fault_sensitivity(corners, 1000*top_power_max)
     assert min(trip_fall) >= 9.7 and max(trip_fall) <= rail_min-CANDIDATE_GUARD_V
     assert max(trip_rise)<rail_min and report['timing_ns_from_11p04V']['10']['0.5'] < CEM_TFAIL_NS
     assert divider_tap_max < 3.6 and current_max < .010
-    assert max(ref_presence) < (REFERENCE_V-ref_error) * min(load_ranges[4]) / (min(load_ranges[4])+max(load_ranges[3]))
+    assert max(ref_presence) < min(corner['minimum_local_ref_V'] for corner in corners)
     return report
 
 

@@ -32,7 +32,8 @@ def main():
     cad=root/'hardware/b1-12v-monitor'
     names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png',
            'B1.10-CAM-PERST.png','B1.10-CAM-U13.png','B1.10-CAM-supervisors.png','B1.10-CAM-U21.png',
-           'B1.10-channel-map.png')
+           'B1.10-CAM-12V-probes.png','B1.10-channel-map.png')
+    repo = b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()
@@ -53,18 +54,31 @@ def main():
         ):
             # Include the closing delimiter to distinguish files from directories.
             monitor_guide = monitor_guide.replace((source + ')').encode(), (target + ')').encode())
+        for source, target in (
+            (b'b1-cem-power-probe-p2.md', b'docs/manufacturing/b1-cem-power-probe-p2.md'),
+            (b'b1-source-power-good.md', b'docs/manufacturing/b1-source-power-good.md'),
+            (b'../a3-b1-bring-up.md', b'docs/a3-b1-bring-up.md'),
+            (b'../bench-mechanical-design.md', b'docs/bench-mechanical-design.md'),
+            (b'../../review/b1-12v-monitor/B1.10-POPULATION-OPTIONS.zip',
+             b'review/b1-12v-monitor/B1.10-POPULATION-OPTIONS.zip'),
+            (b'../../scripts/check_b1_12v_monitor.py', b'scripts/check_b1_12v_monitor.py'),
+        ):
+            monitor_guide = monitor_guide.replace(b'](' + source, b'](' + repo + target)
+        z.write(root/'docs/manufacturing/b1-10-populations.md', 'docs/manufacturing/b1-10-populations.md')
+        z.write(root/'docs/data/a3-ntc-b1-10-interface.json', 'docs/data/a3-ntc-b1-10-interface.json')
         z.writestr('docs/manufacturing/b1-12v-monitor.md', monitor_guide)
         release_guide = (root/'docs/manufacturing/b1-perst-release.md').read_bytes().replace(
             b'../../review/b1-12v-monitor/B1.10-schematic.pdf', b'../../Review/B1.10-schematic.pdf')
-        for relative in (b'b1-cem-power-probe-p2.md', b'../interface-bench.md', b'../../scripts/check_b19_power_loss.py'):
-            link = b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+        for relative in (b'b1-cem-power-probe-p2.md', b'../interface-bench.md'):
             target = {b'b1-cem-power-probe-p2.md': b'docs/manufacturing/b1-cem-power-probe-p2.md',
-                      b'../interface-bench.md': b'docs/interface-bench.md',
-                      b'../../scripts/check_b19_power_loss.py': b'scripts/check_b19_power_loss.py'}[relative]
-            release_guide = release_guide.replace(b'](' + relative, b'](' + link + target)
+                      b'../interface-bench.md': b'docs/interface-bench.md'}[relative]
+            release_guide = release_guide.replace(b'](' + relative, b'](' + repo + target)
         z.writestr('docs/manufacturing/b1-perst-release.md',release_guide)
         z.write(release_report,'docs/data/b1-10-perst-release.json')
-        for name in ('check_b1_perst_release.py', 'check_b1_cem_tfail.py'):
+        for name in ('check_b1_perst_release.py', 'check_b1_cem_tfail.py', 'check_b19_power_loss.py',
+                     'check_b1_10_local_12v.py', 'b1_12v_monitor_timing.py', 'b1_source_power_good_timing.py',
+                     'b1_cem_low_overdrive_timing.py', 'b1_fast_reset_timing.py',
+                     'b1_rail_reset_timing.py', 'b1_perst_output_margin.py'):
             z.write(root/'scripts'/name,'scripts/'+name)
         for path in cad.rglob('*'):
             if path.is_file() and (path.suffix in ('.kicad_pcb','.kicad_sch','.kicad_pro','.kicad_dru','.kicad_mod','.kicad_sym') or path.name.endswith('lib-table')):

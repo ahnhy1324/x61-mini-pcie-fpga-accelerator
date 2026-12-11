@@ -379,5 +379,168 @@
       "0.0016666666666666668": 114525.826
     }
   },
-  "baseline_B1.9_ns_at_0p5V_per_us_5mV": 899.7
+  "baseline_B1.9_ns_at_0p5V_per_us_5mV": 899.7,
+  "12V_fault_sensitivity": {
+    "overdrive_10mV_deep_ramps_by_input_pF_and_V_per_us": {
+      "10": {
+        "0.1": {
+          "input_ns": 1910.994,
+          "remaining_to_500ns_ns": -1410.994,
+          "modeled_total_ns": 2010.994
+        },
+        "0.25": {
+          "input_ns": 766.859,
+          "remaining_to_500ns_ns": -266.859,
+          "modeled_total_ns": 866.859
+        },
+        "0.5": {
+          "input_ns": 385.48,
+          "remaining_to_500ns_ns": 114.52,
+          "modeled_total_ns": 485.48
+        },
+        "0.75": {
+          "input_ns": 258.354,
+          "remaining_to_500ns_ns": 241.646,
+          "modeled_total_ns": 358.354
+        },
+        "1": {
+          "input_ns": 194.791,
+          "remaining_to_500ns_ns": 305.209,
+          "modeled_total_ns": 294.791
+        },
+        "2": {
+          "input_ns": 99.446,
+          "remaining_to_500ns_ns": 400.554,
+          "modeled_total_ns": 199.446
+        }
+      },
+      "30": {
+        "0.1": {
+          "input_ns": 1919.197,
+          "remaining_to_500ns_ns": -1419.197,
+          "modeled_total_ns": 2019.197
+        },
+        "0.25": {
+          "input_ns": 775.062,
+          "remaining_to_500ns_ns": -275.062,
+          "modeled_total_ns": 875.062
+        },
+        "0.5": {
+          "input_ns": 393.684,
+          "remaining_to_500ns_ns": 106.316,
+          "modeled_total_ns": 493.684
+        },
+        "0.75": {
+          "input_ns": 266.558,
+          "remaining_to_500ns_ns": 233.442,
+          "modeled_total_ns": 366.558
+        },
+        "1": {
+          "input_ns": 202.995,
+          "remaining_to_500ns_ns": 297.005,
+          "modeled_total_ns": 302.995
+        },
+        "2": {
+          "input_ns": 107.65,
+          "remaining_to_500ns_ns": 392.35,
+          "modeled_total_ns": 207.65
+        }
+      },
+      "45": {
+        "0.1": {
+          "input_ns": 1925.35,
+          "remaining_to_500ns_ns": -1425.35,
+          "modeled_total_ns": 2025.35
+        },
+        "0.25": {
+          "input_ns": 781.215,
+          "remaining_to_500ns_ns": -281.215,
+          "modeled_total_ns": 881.215
+        },
+        "0.5": {
+          "input_ns": 399.837,
+          "remaining_to_500ns_ns": 100.163,
+          "modeled_total_ns": 499.837
+        },
+        "0.75": {
+          "input_ns": 272.71,
+          "remaining_to_500ns_ns": 227.29,
+          "modeled_total_ns": 372.71
+        },
+        "1": {
+          "input_ns": 209.147,
+          "remaining_to_500ns_ns": 290.853,
+          "modeled_total_ns": 309.147
+        },
+        "2": {
+          "input_ns": 113.803,
+          "remaining_to_500ns_ns": 386.197,
+          "modeled_total_ns": 213.803
+        }
+      },
+      "60": {
+        "0.1": {
+          "input_ns": 1931.503,
+          "remaining_to_500ns_ns": -1431.503,
+          "modeled_total_ns": 2031.503
+        },
+        "0.25": {
+          "input_ns": 787.368,
+          "remaining_to_500ns_ns": -287.368,
+          "modeled_total_ns": 887.368
+        },
+        "0.5": {
+          "input_ns": 405.989,
+          "remaining_to_500ns_ns": 94.011,
+          "modeled_total_ns": 505.989
+        },
+        "0.75": {
+          "input_ns": 278.863,
+          "remaining_to_500ns_ns": 221.137,
+          "modeled_total_ns": 378.863
+        },
+        "1": {
+          "input_ns": 215.3,
+          "remaining_to_500ns_ns": 284.7,
+          "modeled_total_ns": 315.3
+        },
+        "2": {
+          "input_ns": 119.988,
+          "remaining_to_500ns_ns": 380.012,
+          "modeled_total_ns": 219.988
+        }
+      }
+    },
+    "steady_end_voltage_must_be_below_V_by_overdrive_mV": {
+      "0": 10.885838,
+      "5": 10.867575,
+      "10": 10.849311
+    },
+    "extra_drift_and_leakage_sensitivity": {
+      "precision_resistor_drift_budget_fraction": 0.001,
+      "sense_leakage_A": 1.1e-07,
+      "falling_trip_V": [
+        10.878355,
+        11.022144
+      ],
+      "rising_trip_V": [
+        10.884743,
+        11.028568
+      ],
+      "modeled_total_ns_at_0p5V_per_us_10mV_30pF": 508.602
+    },
+    "R39_RNCF0603TKY1K50": {
+      "continuous_limit_mW_by_local_ambient_C": {
+        "25": 100.0,
+        "70": 100.0,
+        "85": 82.353,
+        "100": 64.706,
+        "105": 58.824,
+        "125": 35.294
+      },
+      "headroom_mW_at_85C": 23.302,
+      "ambient_ceiling_C_for_12p96V_dc_model": 104.806,
+      "zero_volt_clamp_transient_bound_mW": 112.101
+    }
+  }
 }
