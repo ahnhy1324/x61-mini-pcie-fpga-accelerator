@@ -26,7 +26,7 @@
 
 **NTC판 전용 C2 쿠폰**은 25 × 15 mm이며 링이 가장 작은 위치 두 곳과 대조 위치 두 곳의 8층 랜드 지름을 복제한다. Type VII 16개와 개방 홀 16개를 두고, 가공 여유가 가장 작은 드릴 쌍 두 종류를 각각 두 방향으로 배치했다. 쿠폰 DRC·미연결은 0건이고, Gerber 15장과 도금 홀 32개 및 동박층별 비아 플래시 256개를 독립 재검사했다. 제작사에는 제품과 같은 패널·공정에서 쿠폰을 가공하고 단면 사진과 링·도금·홀 사이 절연 폭 측정값을 회신하도록 요청한다. [절단 위치도](../../review/a3-ntc-push-pull/A3-NTC-C2-section-map.png) · [쿠폰 KiCad·Gerber·STEP·기록지 ZIP](../../review/a3-ntc-push-pull/A3-NTC-C2-via-coupon.zip) · [검사 기준과 원본 좌표](a3-ntc-c2-via-microsection.md)
 
-내층 랜드 다섯 개와 IO_OK 경로를 국부 수정한 비교판에서는 동일 공구 모델의 Type VII 미달 지점이 **79 → 76곳**으로 줄었다. 기본 RFQ의 C2 쿠폰은 기본 PCB의 위치를 복제한다. [비교판 공차와 CAM](a3-ntc-local-dfm.md) · [In3 거버 전후](../../review/a3-ntc-push-pull/A3-NTC-local-dfm.svg)
+내층 랜드 11개와 일정 폭 경로 일곱 곳을 수정한 비교판에서는 동일 공구 모델의 Type VII 미달 지점이 **79 → 72곳**으로 줄었다. 가장 좁았던 In5 감지선 옆 드릴 여유는 **0.21327 → 0.23735 mm**로 증가했다. 기본 RFQ의 C2 쿠폰은 기본 PCB의 위치를 복제한다. [비교판 공차와 CAM](a3-ntc-local-dfm.md) · [In5 거버 전후](../../review/a3-ntc-push-pull/A3-NTC-drill-to-sense.svg)
 
 ## 수량별 예산
 

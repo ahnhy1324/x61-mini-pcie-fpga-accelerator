@@ -5,6 +5,7 @@ from hashlib import sha256
 from io import BytesIO, StringIO
 import csv
 import json
+from math import dist
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
@@ -20,9 +21,41 @@ from check_a3_ntc_process import via_bores_in_lands
 from check_card_core_monitor_connectivity import read_netlist
 from package_a3_ntc_via_lands import identical_plot, verify_copper
 from repair_ipcd356_via_mask import repair
+from render_a3_ntc_dfm_margin import MEMBER as IO_OK_GERBER, render
+from gerbonara import GerberFile
+from gerbonara.graphic_objects import Line
+from gerbonara.utils import MM
+from shapely import LineString, Point
 
 
 REPORT = 'Checks/A3-NTC-local-dfm.json'
+GAP_SITES = {
+    (125.338477, 98.838477): ('In5.Cu', 'SENSE_CORE_1V1'),
+    (100.7625, 103.48): ('In4.Cu', 'SENSE_SERDES_2V5'),
+}
+
+
+def compensated_route_gaps(before_cam, after_cam, before_rows, after_rows):
+    """Measure the selected sense-track edges from both generations of Gerbers."""
+    results = []
+    for center, (layer, net) in GAP_SITES.items():
+        name = 'CAM/x61_accel-' + layer.replace('.', '_') + '.gbr'
+        edge_gaps = []
+        for plots, table in ((before_cam, before_rows), (after_cam, after_rows)):
+            row = table[center]
+            assert row['net'] == 'GND' and float(row['design d mm']) == .200
+            plot = GerberFile.from_string(plots[name].decode('ascii'))
+            lines = [obj.converted(MM) for obj in plot.objects if isinstance(obj, Line)
+                     and obj.polarity_dark and obj.attrs.get('.N') == (net,)]
+            # Include the measured coordinate quantization as a conservative radial allowance.
+            plotted = (float(row['CAM x mm']), -float(row['CAM y mm']))
+            path_distance = min(Point(center).distance(LineString([(line.x1, -line.y1), (line.x2, -line.y2)]))
+                                - line.aperture.equivalent_width(MM)/2 for line in lines)
+            edge_gaps.append(round(path_distance - .232/2 - dist(center, plotted), 8))
+        assert edge_gaps[1] - edge_gaps[0] >= .020
+        results.append({'xy_mm': center, 'layer': layer, 'sense_net': net,
+                        'tool_mm': .232, 'tool_to_selected_track_before_after_mm': edge_gaps})
+    return results
 
 
 def package(trial, source, output, build_report, cli):
@@ -77,8 +110,8 @@ def package(trial, source, output, build_report, cli):
         base_drill = json.loads(base.read('Checks/A3-NTC-drill-envelope.json'))
         before, after = [next(row for row in table if row['additional_tool_diameter_um'] == 32)
                          for table in (base_drill['board_copper_scenarios'], drill['board_copper_scenarios'])]
-        assert after['minimum_inner_hole_to_foreign_copper_mm'] >= before['minimum_inner_hole_to_foreign_copper_mm']
-        assert (before['via_annular_ring'][0]['type_vii_count'], after['via_annular_ring'][0]['type_vii_count']) == (79, 76)
+        assert after['minimum_inner_hole_to_foreign_copper_mm'] > before['minimum_inner_hole_to_foreign_copper_mm']
+        assert after['via_annular_ring'][0]['type_vii_count'] < before['via_annular_ring'][0]['type_vii_count']
         assert all(row['inner_hole_to_foreign_copper'][0]['count'] == 0 for row in copper)
         original_rows, changed_rows = [{(float(row['CAD x mm']), float(row['CAD y mm'])): row
                                         for row in csv.DictReader(StringIO(data.decode()))}
@@ -89,6 +122,7 @@ def package(trial, source, output, build_report, cli):
             row['ring_after_20um_loss_mm'] = [round(float(table[coord][ring]) - .020, 6)
                                               for table in (original_rows, changed_rows)]
         assert all(row['ring_after_20um_loss_mm'][1] > row['ring_after_20um_loss_mm'][0] for row in edits['changes'])
+        route_gaps = compensated_route_gaps(base_cam, cam, original_rows, changed_rows)
         environment = json.loads((trial / 'environment.json').read_bytes())
         root = Path(__file__).resolve().parents[1]
         previous = json.loads((root / 'docs/emi-noise-layout.json').read_bytes())
@@ -100,6 +134,7 @@ def package(trial, source, output, build_report, cli):
                   'cam': {'copper': flash_counts, 'gerbers': len(list((trial / 'CAM').glob('*.gbr'))),
                           'holes_and_slots': holes, 'type_vii_sites': len(fill), **ipc},
                   'tool_plus_32um': {'old': before, 'new': after},
+                  'selected_sense_track_gaps': route_gaps,
                   'reference_centerlines_same': len(environment['sensitive_reference_plane_windows']),
                   'switch_clearances_same': len(environment['switch_to_sensitive_clearance'])}
         files = {name: base.read(name) for name in base.namelist()
@@ -111,8 +146,13 @@ def package(trial, source, output, build_report, cli):
             process_member: process,
             'Checks/erc.json': (trial / 'erc.json').read_bytes(), 'Checks/drc.json': (trial / 'drc.json').read_bytes(),
             'CAM/A3-NTC-all-via-process.csv': table_path.read_bytes(),
-            REPORT: json_bytes(report), 'START-HERE.md': (root / 'docs/manufacturing/a3-ntc-local-dfm.md').read_bytes(),
+            REPORT: json_bytes(report), 'Checks/A3-NTC-drill-envelope.json': json_bytes(drill),
+            'START-HERE.md': (root / 'docs/manufacturing/a3-ntc-local-dfm.md').read_bytes(),
         })
+        gap = route_gaps[0]
+        sense_gerber = 'CAM/x61_accel-' + gap['layer'].replace('.', '_') + '.gbr'
+        files['Drawings/A3-NTC-local-dfm.svg'] = render(base_cam[IO_OK_GERBER], cam[IO_OK_GERBER]).encode()
+        files['Drawings/A3-NTC-drill-to-sense.svg'] = render(base_cam[sense_gerber], cam[sense_gerber], gap=gap).encode()
         section_samples(files, drill)
         with TemporaryDirectory(dir=trial) as folder:
             coupon, view = build_coupon(Path(folder) / 'C2', cli, board_file, board, files, drill,

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="852" height="563" viewBox="0 0 852 563" role="img" aria-labelledby="title desc"><title id="title">A3 NTC via land and track detail</title><desc id="desc">Same-scale In3 Gerber details showing one GND via and IO_OK.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="563" viewBox="0 0 852 563" role="img" aria-labelledby="title desc"><title id="title">A3 NTC via land and track detail</title><desc id="desc">Same-scale Gerber details showing one GND via and its adjacent track.</desc>
 <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#1e3c50}.title{font-size:27px;font-weight:700}.subtitle{font-size:19px;font-weight:700}.caption{font-size:14px}</style>
 <rect width="852" height="563" fill="#fbfcfd"/>
 <text x="27" y="43" class="title">A3 NTC · GND via beside IO_OK on In3</text>
 <text x="28" y="100" class="subtitle">First article</text>
-<text x="28" y="128" class="caption">63.5 µm minimum modeled annular ring</text>
+<text x="28" y="128" class="caption">63.5 µm modeled ring</text>
 <rect x="28" y="155" width="378" height="327" fill="#f0f5f8" stroke="#b4c4cc"/>
 <clipPath id="clip28"><rect x="28" y="155" width="378" height="327"/></clipPath>
 <g clip-path="url(#clip28)">
@@ -25,11 +25,11 @@
 <path d="M629.200,903.800 L674.200,858.800" stroke="#18778c" stroke-width="22.500" stroke-linecap="round"/>
 <path d="M339.400,903.800 L629.200,903.800" stroke="#18778c" stroke-width="22.500" stroke-linecap="round"/>
 </g>
-<text x="213" y="282" class="caption">IO_OK · 0.125 mm</text>
+<text x="214" y="282" class="caption">IO_OK · 0.125 mm</text>
 <text x="54" y="366" class="caption">GND via</text>
 <path d="M312,455h45" stroke="#294b60" stroke-width="2"/><text x="305" y="444" class="caption">0.25 mm</text>
 <text x="447" y="100" class="subtitle">Local DFM candidate</text>
-<text x="447" y="128" class="caption">78.5 µm minimum modeled annular ring</text>
+<text x="447" y="128" class="caption">78.5 µm modeled ring</text>
 <rect x="447" y="155" width="378" height="327" fill="#f0f5f8" stroke="#b4c4cc"/>
 <clipPath id="clip447"><rect x="447" y="155" width="378" height="327"/></clipPath>
 <g clip-path="url(#clip447)">
@@ -51,8 +51,8 @@
 <path d="M1048.200,903.800 L1093.200,858.800" stroke="#18778c" stroke-width="22.500" stroke-linecap="round"/>
 <path d="M758.400,903.800 L1048.200,903.800" stroke="#18778c" stroke-width="22.500" stroke-linecap="round"/>
 </g>
-<text x="632" y="282" class="caption">IO_OK · 0.125 mm</text>
+<text x="633" y="282" class="caption">IO_OK · 0.125 mm</text>
 <text x="473" y="366" class="caption">GND via</text>
 <path d="M731,455h45" stroke="#294b60" stroke-width="2"/><text x="724" y="444" class="caption">0.25 mm</text>
-<text x="27" y="516" class="caption">Orange · selected GND land   Blue · IO_OK copper   White center · modeled Ø0.232 mm tool</text>
-<text x="27" y="540" class="caption">Inner-layer Gerber objects in the same window. Ring values include drill plotting offset and a 20 µm radial loss budget.</text></svg>
+<text x="27" y="516" class="caption">Orange = GND land · Blue = adjacent copper · White = modeled Ø0.232 mm tool</text>
+<text x="27" y="540" class="caption">Ring values include plotting offset and the 20 µm radial loss allowance.</text></svg>
