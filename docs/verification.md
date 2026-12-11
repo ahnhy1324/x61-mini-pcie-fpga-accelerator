@@ -16,6 +16,8 @@
 
 A3 NTC의 18장과 B1.10의 10장 회로도를 각 제조 검토 ZIP에 보관한다. ZIP 안의 원본에서 넷리스트를 다시 내보내 PCB 핀과 대조했다. 시제품 확인에는 양쪽 보드의 기동, 열, 접점 시험 절차를 적용한다. [A3 NTC 제조 자료](manufacturing/a3-ntc-first-article.md) · [B1.10 제조 자료](manufacturing/b1-12v-monitor.md) · [A3·B1 넷리스트 대조](data/a3-ntc-b1-10-interface.json) · [실기기 검증 절차](a3-b1-bring-up.md)
 
+4층 B1.11 비교판의 ERC, DRC, 미연결, KiCad 회로도–PCB 대조는 각각 0건이다. B1.10의 일곱 차동 경로와 접지 귀환을 독립 Gerber에서 대조했다. CEM 리셋 해제와 전원 상실, Pi 5 링크는 초도품에서 확인한다. [검증 데이터](data/b1-11-cem-release-timer.json) · [초도품 시험](manufacturing/b1-cem-release-timer.md)
+
 B1.10의 Pi RST_B·소켓 PERST# 사이 지연을 파형에서 계산하는 기능은 합성 파형으로 검증했다. Pi 5와 기준 Endpoint의 첫 링크 및 전원 복귀 후 재열거는 동기 파형과 Linux 로그 확인을 기다린다. [첫 링크의 시간 예산과 측정 절차](manufacturing/b1-perst-release.md#pi-5의-첫-링크-탐색)
 
 ## 제작 전 검토

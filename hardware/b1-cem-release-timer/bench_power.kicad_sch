@@ -1,0 +1,932 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "c36b7eb5-94f9-5d1a-baf0-3980e03e80b0") (paper "A3")
+     (title_block (title "DUT power distribution - shunts and Kelvin measurement") (rev "B1.10") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
+     (lib_symbols (symbol "power:PWR_FLAG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	) (symbol "Connector:TestPoint"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.762)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.858 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TestPoint"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 5.08 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "test point"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "test point tp"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Pin* Test*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TestPoint_0_1"
+			(circle
+				(center 0 3.302)
+				(radius 0.762)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "TestPoint_1_1"
+			(pin passive line
+				(at 0 0 90)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:LED"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LED"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "LED diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "LED_0_1"
+			(polyline
+				(pts
+					(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 0) (xy 1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "LED_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)(symbol "x61_hw:JP1_Regulated_Input" (pin_names (offset 0.8)) (in_bom yes) (on_board yes)
+(property "Reference" "J" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+(property "Value" "JP1_Regulated_Input" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+(symbol "JP1_Regulated_Input_1_1" (rectangle (start -17.78 5.08) (end 17.78 -62.23) (stroke (width .254) (type default)) (fill (type background)))
+(pin passive line (at 20.32 0 180) (length 2.54) (name "3.3V IN" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+(pin passive line (at 20.32 -35.56 180) (length 2.54) (name "1.5V IN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+(pin passive line (at 20.32 -57.15 180) (length 2.54) (name "RETURN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+)
+)(symbol "x61_hw:JP2_Regulated_Input" (pin_names (offset 0.8)) (in_bom yes) (on_board yes)
+(property "Reference" "J" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
+(property "Value" "JP2_Regulated_Input" (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+(symbol "JP2_Regulated_Input_1_1" (rectangle (start -17.78 5.08) (end 17.78 -99.06) (stroke (width .254) (type default)) (fill (type background)))
+(pin passive line (at 20.32 0 180) (length 2.54) (name "3.3V IN" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
+(pin passive line (at 20.32 -35.56 180) (length 2.54) (name "12V IN" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+(pin passive line (at 20.32 -71.12 180) (length 2.54) (name "3.3Vaux IN" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+(pin passive line (at 20.32 -93.98 180) (length 2.54) (name "RETURN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+)
+)) (text "DUT power distribution - shunts and Kelvin measurement" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "37e4db5c-b455-59b1-990a-033b06b2288d"))(text "B1.10 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "abd3dfde-54a0-5fa0-8eab-e1f9f299bfd2"))(symbol (lib_id "x61_hw:JP1_Regulated_Input") (at 45.72 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
+     (property "Reference" "JP1" (at 45.72 40.64 0) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "DC_3PIN" (at 45.72 44.449999999999996 0) (effects (font (size .95 .95)) ))
+     (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal" (at 45.72 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "1715035" (at 45.72 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 45.72 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "2" (uuid "ce3fba1d-a170-56af-90e5-a43c7fd56201"))(pin "3" (uuid "81224b60-a3d5-5fa1-bf7e-b07d1e53b9ba"))(pin "1" (uuid "b5b696d4-b782-5224-8a5c-0cfcddd790d9"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "JP1") (unit 1)))))(global_label "GND" (shape passive) (at 73.66 107.95 180) (effects (font (size 1 1)) (justify left)) (uuid "021a7c0a-8d12-5445-abf7-b13d53863143"))(symbol (lib_id "x61_hw:JP2_Regulated_Input") (at 45.72 147.32 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "41d912df-755e-55ee-b244-54cf41520b7d")
+     (property "Reference" "JP2" (at 45.72 137.16 0) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "DC_4PIN" (at 45.72 140.97 0) (effects (font (size .95 .95)) ))
+     (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-4_1x04_P5.00mm_Horizontal" (at 45.72 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "1715048" (at 45.72 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 45.72 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "2" (uuid "c6c62e1c-5052-5ebc-ae78-02313404b3b3"))(pin "3" (uuid "f60bde60-8e1f-5f91-858d-4ef4b44003a3"))(pin "4" (uuid "bd992e18-9f72-58a5-bbb6-935b16df9c05"))(pin "1" (uuid "0a742f9e-0a31-5824-8dca-7ac98301b646"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "JP2") (unit 1)))))(global_label "GND" (shape passive) (at 73.66 241.3 180) (effects (font (size 1 1)) (justify left)) (uuid "25d0df66-5e81-5159-9c0d-174add7a6108"))(symbol (lib_id "Device:R") (at 142.24 50.8 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1e1154ff-6d68-588f-b5ff-85f7369f2060")
+     (property "Reference" "R7" (at 142.24 45.72 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "0.01 1% 1W" (at 142.24 55.879999999999995 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "bench:R_Vishay_WSLP1206_10mOhm" (at 142.24 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "WSLP1206R0100FEA" (at 142.24 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf" (at 142.24 50.8 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "03a50750-1057-5cc7-ad0c-8f23e23c1857"))(pin "2" (uuid "997e8c6d-4d41-5873-b21b-0069534cc39d"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R7") (unit 1)))))(global_label "M_3V3" (shape passive) (at 241.3 50.8 180) (effects (font (size 1 1)) (justify left)) (uuid "d021565b-1870-5dac-9ce3-3b9dfe6c5822"))(label "M_3V3_IN" (at 80.01 50.8 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "45ec7776-e90c-59af-b5ee-e8878769ada4"))(symbol (lib_id "Device:C") (at 215.9 64.77 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "50a43afe-aca7-59b0-b602-fa40f0a0e3f2")
+     (property "Reference" "C1" (at 219.71 63.49999999999999 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "1u 50V X7R" (at 219.71 66.03999999999999 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "C2012X7R1H105K125AB" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "aa65b25d-6243-5902-b8a9-780532daee58"))(pin "2" (uuid "c593979e-113c-5634-8099-cb2722843eb1"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "C1") (unit 1))))
+     (property "Manufacturer" "TDK" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "HeightMax_mm" "1.45" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "VoltageRating_V" "50" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "Tolerance_percent" "10" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMin_C" "-55" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMax_C" "125" (at 215.9 64.77 0) (effects (font (size 1 1)) (hide yes)))
+)(junction (at 215.9 50.8) (diameter 0) (color 0 0 0 0) (uuid "2f4c2cb1-6197-5e94-8c22-78b4f3e3c35c"))(global_label "GND" (shape passive) (at 215.9 72.39 90) (effects (font (size 1 1)) (justify left)) (uuid "baa9e336-bb6f-55ee-8ee5-c2f2d9a32f10"))(symbol (lib_id "Connector:TestPoint") (at 109.22 44.45 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "47a5504b-79a4-5cc6-926e-a4856b4d88cc")
+     (property "Reference" "TP8" (at 113.03 43.18 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "M_3V3_IN" (at 113.03 45.720000000000006 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 109.22 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 109.22 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 109.22 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "6b0ead44-017f-5ccc-ba22-948222fedbd4"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP8") (unit 1)))))(junction (at 109.22 50.8) (diameter 0) (color 0 0 0 0) (uuid "22e8d36a-ff10-59a6-9e9e-cef899f9bc72"))(symbol (lib_id "Connector:TestPoint") (at 185.42 44.45 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "0223f23f-cd99-5a99-910f-1a1e162bc6c5")
+     (property "Reference" "TP9" (at 189.23 43.18 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "M_3V3" (at 189.23 45.720000000000006 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 185.42 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 185.42 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 185.42 44.45 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "c9434996-6beb-5385-aeed-7842e60fc5c6"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP9") (unit 1)))))(junction (at 185.42 50.8) (diameter 0) (color 0 0 0 0) (uuid "651d1c29-74be-5276-b271-1e1f3c5910d4"))(symbol (lib_id "Device:R") (at 142.24 86.36 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9fe1ac41-5d77-5c1c-a530-25828f299001")
+     (property "Reference" "R8" (at 142.24 81.28 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "0.01 1% 1W" (at 142.24 91.44 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "bench:R_Vishay_WSLP1206_10mOhm" (at 142.24 86.36 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "WSLP1206R0100FEA" (at 142.24 86.36 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf" (at 142.24 86.36 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "4a3d159c-b6bf-5d47-a891-f74b0855b9a6"))(pin "2" (uuid "92e65c67-6cf7-5c36-b649-20ccb21ffa63"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R8") (unit 1)))))(global_label "M_1V5" (shape passive) (at 241.3 86.36 180) (effects (font (size 1 1)) (justify left)) (uuid "674de8cc-1ba7-5f6f-84ea-2b904482646c"))(label "M_1V5_IN" (at 80.01 86.36 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "56eabf55-91fd-5657-b37c-22e79f67ce9d"))(symbol (lib_id "Device:C") (at 215.9 100.33 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "4ce60fe5-5818-5e2a-a658-f252ccbfd1c8")
+     (property "Reference" "C2" (at 219.71 99.06 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "1u 50V X7R" (at 219.71 101.6 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "C2012X7R1H105K125AB" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "2cba455a-a2d9-58e1-9728-929f35f7dc18"))(pin "2" (uuid "dccd2401-4f6f-54f5-9c15-c0145e4c4084"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "C2") (unit 1))))
+     (property "Manufacturer" "TDK" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "HeightMax_mm" "1.45" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "VoltageRating_V" "50" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "Tolerance_percent" "10" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMin_C" "-55" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMax_C" "125" (at 215.9 100.33 0) (effects (font (size 1 1)) (hide yes)))
+)(junction (at 215.9 86.36) (diameter 0) (color 0 0 0 0) (uuid "4095a25a-c34c-5b83-bde0-8556d649b2c2"))(global_label "GND" (shape passive) (at 215.9 107.95 90) (effects (font (size 1 1)) (justify left)) (uuid "e6c3c097-a8a7-5ccf-87b5-58db4370cf65"))(symbol (lib_id "Connector:TestPoint") (at 109.22 80.01 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6f0987d1-24e6-5885-b67c-94c4346bb5bc")
+     (property "Reference" "TP10" (at 113.03 78.74000000000001 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "M_1V5_IN" (at 113.03 81.28 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 109.22 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 109.22 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 109.22 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "38106184-b2b8-5dc4-8d0d-1941957b54de"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP10") (unit 1)))))(junction (at 109.22 86.36) (diameter 0) (color 0 0 0 0) (uuid "342cac75-8de0-5232-a278-16a234afa73d"))(symbol (lib_id "Connector:TestPoint") (at 185.42 80.01 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "253b891a-4bf6-5eca-885b-77b7eccf0a91")
+     (property "Reference" "TP11" (at 189.23 78.74000000000001 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "M_1V5" (at 189.23 81.28 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 185.42 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 185.42 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 185.42 80.01 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "a6e8f18f-a6c0-5dee-b344-4d5fcfa3997b"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP11") (unit 1)))))(junction (at 185.42 86.36) (diameter 0) (color 0 0 0 0) (uuid "11463e30-004f-56a3-b681-f0b65f5e3b8a"))(symbol (lib_id "Device:R") (at 142.24 147.32 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fe5a3d08-d1de-5e91-9ee5-d4f32f29e4a8")
+     (property "Reference" "R9" (at 142.24 142.23999999999998 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "0.01 1% 1W" (at 142.24 152.4 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "bench:R_Vishay_WSLP1206_10mOhm" (at 142.24 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "WSLP1206R0100FEA" (at 142.24 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf" (at 142.24 147.32 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "2143618d-90e0-5ad4-b556-69d4f0520ec4"))(pin "2" (uuid "be091324-867c-504f-a5f5-df412706804f"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R9") (unit 1)))))(global_label "C_3V3" (shape passive) (at 241.3 147.32 180) (effects (font (size 1 1)) (justify left)) (uuid "9aa287a8-eefb-5e11-983f-b5f6270c65a6"))(global_label "C_3V3_IN" (shape passive) (at 80.01 133.35 270) (effects (font (size 1 1)) (justify left)) (uuid "0dd6c71d-cefc-57a6-8aa6-3c06eaa2a136"))(symbol (lib_id "Device:C") (at 215.9 161.29 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8331f5ca-594d-5861-8902-2d07052393d5")
+     (property "Reference" "C3" (at 219.71 160.01999999999998 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "1u 50V X7R" (at 219.71 162.56 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "C2012X7R1H105K125AB" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "703cf15c-8001-5649-99b3-680629f7c8c5"))(pin "2" (uuid "00258386-40b4-58d8-a27f-da6bb0237c9e"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "C3") (unit 1))))
+     (property "Manufacturer" "TDK" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "HeightMax_mm" "1.45" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "VoltageRating_V" "50" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "Tolerance_percent" "10" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMin_C" "-55" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMax_C" "125" (at 215.9 161.29 0) (effects (font (size 1 1)) (hide yes)))
+)(junction (at 215.9 147.32) (diameter 0) (color 0 0 0 0) (uuid "56f7e6f9-7e88-5b10-bbad-dd0e74fc27e8"))(global_label "GND" (shape passive) (at 215.9 168.91 90) (effects (font (size 1 1)) (justify left)) (uuid "0977bb14-c8e4-53c8-a67c-6cd7883b630c"))(symbol (lib_id "Connector:TestPoint") (at 109.22 140.97 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "23624217-b470-5c7c-a4b1-d8df8ff020cb")
+     (property "Reference" "TP12" (at 113.03 139.7 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_3V3_IN" (at 113.03 142.24 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 109.22 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 109.22 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 109.22 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "65b12143-4f79-5ae3-bc8f-cc063c2ea99a"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP12") (unit 1)))))(junction (at 109.22 147.32) (diameter 0) (color 0 0 0 0) (uuid "8af39931-adec-5a4d-9a93-c6a279a21d2a"))(symbol (lib_id "Connector:TestPoint") (at 185.42 140.97 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2f638fdd-3096-59a8-b490-6b7e1421582a")
+     (property "Reference" "TP13" (at 189.23 139.7 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_3V3" (at 189.23 142.24 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 185.42 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 185.42 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 185.42 140.97 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "38fa7924-dcd7-5595-9f72-e2462eb6b9f3"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP13") (unit 1)))))(junction (at 185.42 147.32) (diameter 0) (color 0 0 0 0) (uuid "e98f3832-3607-5af3-8401-65e511a70f89"))(symbol (lib_id "Device:R") (at 142.24 182.88 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "4fcd7f71-d74c-5d4e-b19b-9e5603f0e995")
+     (property "Reference" "R10" (at 142.24 177.79999999999998 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "0.01 1% 1W" (at 142.24 187.96 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "bench:R_Vishay_WSLP1206_10mOhm" (at 142.24 182.88 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "WSLP1206R0100FEA" (at 142.24 182.88 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf" (at 142.24 182.88 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "e2185af7-3ba2-5c1f-9db5-cc9129c81d2a"))(pin "2" (uuid "c964c611-0a10-5042-9f97-e67aa8c9302a"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R10") (unit 1)))))(global_label "C_12V" (shape passive) (at 241.3 182.88 180) (effects (font (size 1 1)) (justify left)) (uuid "1217d324-632b-5aab-93b5-da6d87870e75"))(label "C_12V_IN" (at 80.01 182.88 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "214b70d9-c1a6-51ab-9e6f-950b25dca61a"))(symbol (lib_id "Device:C") (at 215.9 196.85 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2fcce05c-19cc-5cd9-adca-a0b62a7df3e1")
+     (property "Reference" "C4" (at 219.71 195.57999999999998 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "1u 50V X7R" (at 219.71 198.12 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "C2012X7R1H105K125AB" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "b6249234-6d0a-59e3-a2c2-4e5d32a0b6c8"))(pin "2" (uuid "2659a0e4-174d-5198-97b8-cacd338d06ac"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "C4") (unit 1))))
+     (property "Manufacturer" "TDK" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "HeightMax_mm" "1.45" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "VoltageRating_V" "50" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "Tolerance_percent" "10" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMin_C" "-55" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMax_C" "125" (at 215.9 196.85 0) (effects (font (size 1 1)) (hide yes)))
+)(junction (at 215.9 182.88) (diameter 0) (color 0 0 0 0) (uuid "6728f2c9-de86-5300-a983-ec4b6e48cf62"))(global_label "GND" (shape passive) (at 215.9 204.47 90) (effects (font (size 1 1)) (justify left)) (uuid "7146c8d3-10b8-50cd-9836-ad9a55481533"))(symbol (lib_id "Connector:TestPoint") (at 109.22 176.53 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "458c7ce1-066f-5728-a176-a4a820725e2f")
+     (property "Reference" "TP14" (at 113.03 175.26 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_12V_IN" (at 113.03 177.8 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 109.22 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 109.22 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 109.22 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "07b07e23-1360-551a-a612-f5826a95e437"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP14") (unit 1)))))(junction (at 109.22 182.88) (diameter 0) (color 0 0 0 0) (uuid "33356932-2e6d-5f31-9374-094fa0b8723e"))(symbol (lib_id "Connector:TestPoint") (at 185.42 176.53 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "888204b9-34f6-51dd-af29-952c9eddb6e8")
+     (property "Reference" "TP15" (at 189.23 175.26 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_12V" (at 189.23 177.8 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 185.42 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 185.42 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 185.42 176.53 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "0fcbb365-7b9b-5c23-b445-e7456237df45"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP15") (unit 1)))))(junction (at 185.42 182.88) (diameter 0) (color 0 0 0 0) (uuid "d7b9fc89-718e-5b15-ae8d-3fee8cfb5179"))(symbol (lib_id "Device:R") (at 142.24 218.44 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f24230f6-bbc3-594f-a9b3-68bd5dcba6c2")
+     (property "Reference" "R11" (at 142.24 213.35999999999999 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "0.01 1% 1W" (at 142.24 223.52 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "bench:R_Vishay_WSLP1206_10mOhm" (at 142.24 218.44 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "WSLP1206R0100FEA" (at 142.24 218.44 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://www.vishay.com/docs/30122/wslp.pdf" (at 142.24 218.44 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "ef7f3688-6d48-5745-ae15-e367b47b322f"))(pin "2" (uuid "0311e069-cf0b-51a6-ac9d-a363e414e5ff"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R11") (unit 1)))))(global_label "C_AUX" (shape passive) (at 241.3 218.44 180) (effects (font (size 1 1)) (justify left)) (uuid "3c4a5081-8429-5225-a6c2-a7b7c707831f"))(label "C_AUX_IN" (at 80.01 218.44 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "5f608e90-bdd8-5e4b-a4e6-73658a533c31"))(symbol (lib_id "Device:C") (at 215.9 232.41 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1e1b6a40-785d-510a-abad-8466f7c4706f")
+     (property "Reference" "C5" (at 219.71 231.14 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "1u 50V X7R" (at 219.71 233.68 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "C2012X7R1H105K125AB" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1H105K125AB" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "9f745047-d0d5-530d-a5ae-6e62cca6b6ac"))(pin "2" (uuid "01dd4e1b-3a40-5f8c-9556-1cc1ba547cf6"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "C5") (unit 1))))
+     (property "Manufacturer" "TDK" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "HeightMax_mm" "1.45" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "VoltageRating_V" "50" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "Tolerance_percent" "10" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMin_C" "-55" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+
+     (property "TemperatureMax_C" "125" (at 215.9 232.41 0) (effects (font (size 1 1)) (hide yes)))
+)(junction (at 215.9 218.44) (diameter 0) (color 0 0 0 0) (uuid "78d4f33f-a71c-532e-b752-f7c5b7e887e4"))(global_label "GND" (shape passive) (at 215.9 240.03 90) (effects (font (size 1 1)) (justify left)) (uuid "22a87d49-6555-52c4-84bd-8533e2442d71"))(symbol (lib_id "Connector:TestPoint") (at 109.22 212.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "080904ca-253a-503a-b2f4-c79331e2e061")
+     (property "Reference" "TP16" (at 113.03 210.82 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_AUX_IN" (at 113.03 213.36 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 109.22 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 109.22 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 109.22 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "5cbe8118-9b77-5ad0-bc29-3cb73eaca252"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP16") (unit 1)))))(junction (at 109.22 218.44) (diameter 0) (color 0 0 0 0) (uuid "514d7c20-412c-5e41-bd92-9473202a0aec"))(symbol (lib_id "Connector:TestPoint") (at 185.42 212.09 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d7837b53-0f98-5aaa-9fb5-58b50b9bab62")
+     (property "Reference" "TP17" (at 189.23 210.82 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "C_AUX" (at 189.23 213.36 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 185.42 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 185.42 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 185.42 212.09 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "c708ea1c-53ef-5fd7-9ffd-041070158e1c"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP17") (unit 1)))))(junction (at 185.42 218.44) (diameter 0) (color 0 0 0 0) (uuid "e6a87b04-6bd5-5626-ac5f-60f676bb2d3f"))(symbol (lib_id "Device:R") (at 325.12 170.18 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9fd722fc-3151-56cc-b8eb-7680abd8cefe")
+     (property "Reference" "R12" (at 328.93 168.91 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "2.2k" (at 328.93 171.45000000000002 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 325.12 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "RC0603FR-072K2L" (at 325.12 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 325.12 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "8c5f582f-1ee5-592c-86ee-c8db030aaac7"))(pin "2" (uuid "a53605c9-fd68-5337-a0ab-278c94322bbb"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R12") (unit 1)))))(global_label "M_3V3" (shape passive) (at 325.12 158.75 270) (effects (font (size 1 1)) (justify left)) (uuid "1efa9424-a371-5bd7-be46-b18eaa234761"))(symbol (lib_id "Device:LED") (at 325.12 194.31 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "02c64c9b-193e-591f-8b41-4e63089ab2d4")
+     (property "Reference" "D1" (at 341.63 193.04 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "3V3_PRESENT_RED" (at 341.63 195.58 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 325.12 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "LTST-C190KRKT" (at 325.12 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 325.12 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "feab3e6f-dc63-5625-a9de-0f647cc5acf5"))(pin "2" (uuid "31badf34-6b6d-5fdd-b71f-89fdfb8b088f"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "D1") (unit 1)))))(global_label "GND" (shape passive) (at 325.12 205.74 90) (effects (font (size 1 1)) (justify left)) (uuid "eb473176-21a4-5bba-9e61-bde1794a6164"))(label "LED_M" (at 325.12 182.88 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "b2790e5e-9425-5ef1-a7e3-23bb7338f5dc"))(symbol (lib_id "Device:R") (at 365.76 170.18 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d37b7d75-a24e-5b41-b8cc-4246a128d15d")
+     (property "Reference" "R13" (at 369.57 168.91 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "2.2k" (at 369.57 171.45000000000002 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 365.76 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "RC0603FR-072K2L" (at 365.76 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 365.76 170.18 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "28d123f9-a4db-5db3-9768-4dd9ad9b1e9a"))(pin "2" (uuid "bd01a7f0-5f30-528e-858f-5436cf437a60"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "R13") (unit 1)))))(global_label "C_3V3" (shape passive) (at 365.76 158.75 270) (effects (font (size 1 1)) (justify left)) (uuid "7a331d81-0973-5e72-afe9-3a158681de4f"))(symbol (lib_id "Device:LED") (at 365.76 194.31 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "2bcee7dc-97cd-5ce1-9930-fdda49f6b93e")
+     (property "Reference" "D2" (at 382.27 193.04 90) (effects (font (size 1.1 1.1)) ))
+     (property "Value" "3V3_PRESENT_RED" (at 382.27 195.58 90) (effects (font (size .95 .95)) ))
+     (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 365.76 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "LTST-C190KRKT" (at 365.76 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 365.76 194.31 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "b8c24597-cffd-52f6-b292-bf11cfeb71ad"))(pin "2" (uuid "cff33abf-b2a6-57b3-a308-2458e91c5be0"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "D2") (unit 1)))))(global_label "GND" (shape passive) (at 365.76 205.74 90) (effects (font (size 1 1)) (justify left)) (uuid "b1da9baa-a273-576c-9e00-312808fb48c7"))(label "LED_C" (at 365.76 182.88 0) (effects (font (size 1 1)) (justify left bottom)) (uuid "6a16c504-2e32-542e-a578-90ebfcb20e15"))(symbol (lib_id "Connector:TestPoint") (at 325.12 236.22 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6b6ac862-64aa-51d3-af29-56898edb12f4")
+     (property "Reference" "TP18" (at 328.93 234.95 0) (effects (font (size 1.1 1.1)) (justify left)))
+     (property "Value" "GND" (at 328.93 237.49 0) (effects (font (size .95 .95)) (justify left)))
+     (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm" (at 325.12 236.22 0) (effects (font (size 1 1)) (hide yes)))
+     (property "MPN" "" (at 325.12 236.22 0) (effects (font (size 1 1)) (hide yes)))
+     (property "Datasheet" "" (at 325.12 236.22 0) (effects (font (size 1 1)) (hide yes)))
+     (pin "1" (uuid "68b8d1f8-9df8-5254-97a3-ec3d2f83aea7"))
+     (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "TP18") (unit 1)))))(global_label "GND" (shape passive) (at 325.12 243.84 90) (effects (font (size 1 1)) (justify left)) (uuid "35d09598-4418-5bfa-8007-d6fc95faa8ab"))(text "External current-limited PSU required. 10 milliohm shunts measure current; they do not limit it." (at 20.32 257.81 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "41311e17-362f-55ff-a297-7af543cb01d2"))(text "10mOhm shunts: current = differential TP voltage / 0.01 Ohm; separate Kelvin traces to pads." (at 20.32 265.43 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "414cd3c1-16e8-5370-bb1a-2d7f2d44e982"))(wire (pts (xy 66.04 107.95) (xy 73.66 107.95)) (stroke (width 0) (type default)) (uuid "dad9ed05-1966-5490-940c-0435ae877ea7"))(wire (pts (xy 66.04 241.3) (xy 73.66 241.3)) (stroke (width 0) (type default)) (uuid "f63decb0-99e9-55ae-8a4b-f9521ed1c41b"))(wire (pts (xy 66.04 50.8) (xy 80.01 50.8)) (stroke (width 0) (type default)) (uuid "bd037e7c-9927-5176-89fa-a5d0085e2def"))(wire (pts (xy 80.01 50.8) (xy 109.22 50.8)) (stroke (width 0) (type default)) (uuid "df8321b1-416b-5bdb-b884-7275645aebb2"))(wire (pts (xy 109.22 50.8) (xy 138.43 50.8)) (stroke (width 0) (type default)) (uuid "6dc4eff7-0946-5457-8257-60d13d55091e"))(wire (pts (xy 146.05 50.8) (xy 185.42 50.8)) (stroke (width 0) (type default)) (uuid "3d9a05c3-df60-5924-aa84-73e862654dc3"))(wire (pts (xy 185.42 50.8) (xy 215.9 50.8)) (stroke (width 0) (type default)) (uuid "2a6cbbe3-d7b0-587b-9cf1-c12318a894b5"))(wire (pts (xy 215.9 50.8) (xy 241.3 50.8)) (stroke (width 0) (type default)) (uuid "c07d8b86-5a5b-54d3-bcdc-07cce9c59dcd"))(wire (pts (xy 215.9 50.8) (xy 215.9 60.96)) (stroke (width 0) (type default)) (uuid "e0ac9441-6b2c-5a62-a8cc-e0164b959630"))(wire (pts (xy 215.9 68.58) (xy 215.9 72.39)) (stroke (width 0) (type default)) (uuid "b233908e-4ac2-59ed-9be4-6b13fbed5614"))(wire (pts (xy 109.22 44.45) (xy 109.22 50.8)) (stroke (width 0) (type default)) (uuid "04fb7f39-d789-509a-9a85-3db9517b41a2"))(wire (pts (xy 185.42 44.45) (xy 185.42 50.8)) (stroke (width 0) (type default)) (uuid "64d4239a-1621-5739-b0c8-6339378d0c01"))(wire (pts (xy 66.04 86.36) (xy 80.01 86.36)) (stroke (width 0) (type default)) (uuid "af3acf60-43c8-5667-9290-5557a5aa417d"))(wire (pts (xy 80.01 86.36) (xy 109.22 86.36)) (stroke (width 0) (type default)) (uuid "ddb38327-6ab2-58c3-a08e-b73aa83e71e2"))(wire (pts (xy 109.22 86.36) (xy 138.43 86.36)) (stroke (width 0) (type default)) (uuid "e33874a1-d8cf-5675-88cd-3c41a81cf80e"))(wire (pts (xy 146.05 86.36) (xy 185.42 86.36)) (stroke (width 0) (type default)) (uuid "39465e37-b9fa-5147-a9d0-82b80fb9aa59"))(wire (pts (xy 185.42 86.36) (xy 215.9 86.36)) (stroke (width 0) (type default)) (uuid "1d3b290f-2d6b-5906-8daa-b74fc22674a4"))(wire (pts (xy 215.9 86.36) (xy 241.3 86.36)) (stroke (width 0) (type default)) (uuid "b774a14e-98d4-5076-b1b8-f5822dc63892"))(wire (pts (xy 215.9 86.36) (xy 215.9 96.52)) (stroke (width 0) (type default)) (uuid "862312a7-14b2-519d-a065-9286517f16d4"))(wire (pts (xy 215.9 104.14) (xy 215.9 107.95)) (stroke (width 0) (type default)) (uuid "97259f78-ddc6-53a0-b350-03ed49f4ab5c"))(wire (pts (xy 109.22 80.01) (xy 109.22 86.36)) (stroke (width 0) (type default)) (uuid "b511d13b-1812-59bb-96e7-6f6e37d9b382"))(wire (pts (xy 185.42 80.01) (xy 185.42 86.36)) (stroke (width 0) (type default)) (uuid "ce9691c5-bfb0-5fa9-a651-9cb37b55f560"))(wire (pts (xy 66.04 147.32) (xy 80.01 147.32)) (stroke (width 0) (type default)) (uuid "40180767-7503-594b-8670-666f40a0bbd9"))(wire (pts (xy 80.01 147.32) (xy 109.22 147.32)) (stroke (width 0) (type default)) (uuid "957143ae-2070-54f8-983f-95c5efca68a0"))(wire (pts (xy 109.22 147.32) (xy 138.43 147.32)) (stroke (width 0) (type default)) (uuid "f527a3fa-2c5f-5aca-b437-b24db3f101ab"))(wire (pts (xy 146.05 147.32) (xy 185.42 147.32)) (stroke (width 0) (type default)) (uuid "cb9c744e-dc0d-5081-83af-b2ec2626df39"))(wire (pts (xy 185.42 147.32) (xy 215.9 147.32)) (stroke (width 0) (type default)) (uuid "e3ce4287-b1be-5f0b-89f1-f33d68f99e02"))(wire (pts (xy 215.9 147.32) (xy 241.3 147.32)) (stroke (width 0) (type default)) (uuid "ac23f622-6569-5801-9ff3-1610893e3537"))(wire (pts (xy 80.01 133.35) (xy 80.01 147.32)) (stroke (width 0) (type default)) (uuid "63dbde4a-434d-5bd2-9ba3-74f99e934779"))(wire (pts (xy 215.9 147.32) (xy 215.9 157.48)) (stroke (width 0) (type default)) (uuid "102a5e31-6b1d-5620-be0e-b1add86ed5f2"))(wire (pts (xy 215.9 165.1) (xy 215.9 168.91)) (stroke (width 0) (type default)) (uuid "1ba06264-43dc-5943-a617-e6a28e6077f8"))(wire (pts (xy 109.22 140.97) (xy 109.22 147.32)) (stroke (width 0) (type default)) (uuid "967abb5a-a2ad-535f-970b-9a3c843b5ac3"))(wire (pts (xy 185.42 140.97) (xy 185.42 147.32)) (stroke (width 0) (type default)) (uuid "53bef1a5-fc5a-55ed-8703-71129e55220f"))(wire (pts (xy 66.04 182.88) (xy 80.01 182.88)) (stroke (width 0) (type default)) (uuid "7f6a3042-5ddd-514d-885f-7536ae02133c"))(wire (pts (xy 80.01 182.88) (xy 109.22 182.88)) (stroke (width 0) (type default)) (uuid "a7405dc2-bbdb-586a-b18a-cd49794af7fe"))(wire (pts (xy 109.22 182.88) (xy 138.43 182.88)) (stroke (width 0) (type default)) (uuid "dff51682-56d6-52da-a30d-2d49e3579200"))(wire (pts (xy 146.05 182.88) (xy 185.42 182.88)) (stroke (width 0) (type default)) (uuid "89f2950e-37db-578a-b569-d00a93d142b7"))(wire (pts (xy 185.42 182.88) (xy 215.9 182.88)) (stroke (width 0) (type default)) (uuid "57cbf8d8-ddbb-5e5a-9345-8b34b8d470fb"))(wire (pts (xy 215.9 182.88) (xy 241.3 182.88)) (stroke (width 0) (type default)) (uuid "79ca159e-1a61-5c54-bd27-de012bbd5732"))(wire (pts (xy 215.9 182.88) (xy 215.9 193.04)) (stroke (width 0) (type default)) (uuid "0587dd17-ac17-5d49-bbbc-9101fc743389"))(wire (pts (xy 215.9 200.66) (xy 215.9 204.47)) (stroke (width 0) (type default)) (uuid "ee6160ff-7ed5-59a7-861d-67b98eef53a2"))(wire (pts (xy 109.22 176.53) (xy 109.22 182.88)) (stroke (width 0) (type default)) (uuid "42be7a6e-c94c-5ccb-aeca-c5f3bb001402"))(wire (pts (xy 185.42 176.53) (xy 185.42 182.88)) (stroke (width 0) (type default)) (uuid "7935a822-550b-58c3-a0bb-3fff0ef5944d"))(wire (pts (xy 66.04 218.44) (xy 80.01 218.44)) (stroke (width 0) (type default)) (uuid "186bfad8-d08b-5326-875b-c409e9dd88a3"))(wire (pts (xy 80.01 218.44) (xy 109.22 218.44)) (stroke (width 0) (type default)) (uuid "570ebdd6-00f0-5bd5-993f-6de5cb141695"))(wire (pts (xy 109.22 218.44) (xy 138.43 218.44)) (stroke (width 0) (type default)) (uuid "703ddd0b-006b-59e3-bede-4c6fc09389d1"))(wire (pts (xy 146.05 218.44) (xy 185.42 218.44)) (stroke (width 0) (type default)) (uuid "034a42ea-9fbe-52cf-a07b-33d98e17a3ea"))(wire (pts (xy 185.42 218.44) (xy 215.9 218.44)) (stroke (width 0) (type default)) (uuid "a5d01c64-4008-5645-9f64-d53ad73da18b"))(wire (pts (xy 215.9 218.44) (xy 241.3 218.44)) (stroke (width 0) (type default)) (uuid "306bdc2d-9aeb-5ed7-91c4-34674d786d0c"))(wire (pts (xy 215.9 218.44) (xy 215.9 228.6)) (stroke (width 0) (type default)) (uuid "8c46a241-ad79-5fd4-a3d6-9c98f0b5ecc5"))(wire (pts (xy 215.9 236.22) (xy 215.9 240.03)) (stroke (width 0) (type default)) (uuid "423b8e4b-08a2-510a-a730-d70066ef6671"))(wire (pts (xy 109.22 212.09) (xy 109.22 218.44)) (stroke (width 0) (type default)) (uuid "60f60cef-1fce-5214-9fc9-b6c2134dd3d6"))(wire (pts (xy 185.42 212.09) (xy 185.42 218.44)) (stroke (width 0) (type default)) (uuid "688d4d59-dbaa-55db-91cc-bfaeb222341b"))(wire (pts (xy 325.12 158.75) (xy 325.12 166.37)) (stroke (width 0) (type default)) (uuid "296e504d-1bfb-53c9-b636-96d0edbe4604"))(wire (pts (xy 325.12 173.99) (xy 325.12 182.88)) (stroke (width 0) (type default)) (uuid "6fcaefaf-1cd7-5014-9372-f95075fd6eb0"))(wire (pts (xy 325.12 182.88) (xy 325.12 190.5)) (stroke (width 0) (type default)) (uuid "9ab4a370-daa4-5c1d-8133-f7c4f5fda173"))(wire (pts (xy 325.12 198.12) (xy 325.12 205.74)) (stroke (width 0) (type default)) (uuid "2f422686-27aa-52a2-b64b-c98e2f496e43"))(wire (pts (xy 365.76 158.75) (xy 365.76 166.37)) (stroke (width 0) (type default)) (uuid "9e60b027-f06a-5843-82a6-51b84e86153b"))(wire (pts (xy 365.76 173.99) (xy 365.76 182.88)) (stroke (width 0) (type default)) (uuid "8e7a1185-900b-50f4-b685-4c3351964cc1"))(wire (pts (xy 365.76 182.88) (xy 365.76 190.5)) (stroke (width 0) (type default)) (uuid "ee275e96-f44d-584b-be25-8702d7279a6d"))(wire (pts (xy 365.76 198.12) (xy 365.76 205.74)) (stroke (width 0) (type default)) (uuid "c318ba16-e3c6-5dc4-bbb1-6abdb513e62c"))(wire (pts (xy 325.12 236.22) (xy 325.12 243.84)) (stroke (width 0) (type default)) (uuid "b0d6f8e8-7ea4-5763-9505-394a21669ffc"))
+      (symbol (lib_id "power:PWR_FLAG") (at 276.86 63.5 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f597e778-437f-522a-b4b3-f975273f41e0") (property "Reference" "#FLG01" (at 276.86 63.5 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 276.86 59.69 0) (effects (font (size .95 .95)))) (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "#FLG01") (unit 1)))))
+(wire (pts (xy 276.86 63.5) (xy 284.48 63.5)) (stroke (width 0) (type default)) (uuid "331a96c6-a76d-5a46-af44-943a8120d3ca"))
+(global_label "GND" (shape passive) (at 284.48 63.5 180) (effects (font (size 1 1)) (justify left)) (uuid "82d90b96-40b3-58dc-bbec-11f0aba28f7f"))
+(symbol (lib_id "power:PWR_FLAG") (at 276.86 83.82 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "c1493836-8c00-531a-aeda-7c792e1e3f32") (property "Reference" "#FLG02" (at 276.86 83.82 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 276.86 80.00999999999999 0) (effects (font (size .95 .95)))) (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "#FLG02") (unit 1)))))
+(wire (pts (xy 276.86 83.82) (xy 284.48 83.82)) (stroke (width 0) (type default)) (uuid "8e6e9e8a-db21-5126-9029-585aa94de98a"))
+(global_label "M_3V3" (shape passive) (at 284.48 83.82 180) (effects (font (size 1 1)) (justify left)) (uuid "98ec16d8-a4a4-5f4e-a406-0b63fa649ad8"))
+(symbol (lib_id "power:PWR_FLAG") (at 276.86 104.14 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f234760e-5bb7-50aa-8188-a6a16c16ac29") (property "Reference" "#FLG03" (at 276.86 104.14 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 276.86 100.33 0) (effects (font (size .95 .95)))) (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "#FLG03") (unit 1)))))
+(wire (pts (xy 276.86 104.14) (xy 284.48 104.14)) (stroke (width 0) (type default)) (uuid "8ecd53c5-3aa6-5840-bcf6-827c423e9187"))
+(global_label "C_AUX" (shape passive) (at 284.48 104.14 180) (effects (font (size 1 1)) (justify left)) (uuid "728aec4a-7da8-500f-9730-9860e9a28839"))
+(text "External PSU / shunt output power sources" (at 262.89 50.8 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "8faf90b9-e167-5ccc-aea3-12d181bda987"))
+(symbol (lib_id "power:PWR_FLAG") (at 276.86 124.46 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "77fb4324-72d6-5f24-86e5-e799a4734da9") (property "Reference" "#FLG04" (at 276.86 124.46 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 276.86 120.64999999999999 0) (effects (font (size .95 .95)))) (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/bd9f7fb4-b214-51d8-b0c8-2f5d9ba14cfb" (reference "#FLG04") (unit 1)))))
+(wire (pts (xy 276.86 124.46) (xy 284.48 124.46)) (stroke (width 0) (type default)) (uuid "c1674a44-84d2-5407-9018-6897b070bd51"))
+(global_label "C_3V3" (shape passive) (at 284.48 124.46 180) (effects (font (size 1 1)) (justify left)) (uuid "e4044e6e-209d-5ce5-a955-9342e954768d"))
+(embedded_fonts no))

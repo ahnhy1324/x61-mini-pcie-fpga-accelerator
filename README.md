@@ -22,6 +22,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. U21이 Pi 5 V를 감시해 저전압에서 U7의 감지 경로를 차단합니다. 4층 수동 배선·ERC·DRC·CAM을 검증했습니다. 초도품에서 FFC 역전류, Pi와 소켓의 PERST# 타이밍, 전원·REFCLK 복귀를 측정합니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [Pi 5 첫 링크 시험](docs/manufacturing/b1-perst-release.md#pi-5의-첫-링크-탐색) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
 
+**B1.11 CEM 리셋 비교판**은 일반 PCIe 소켓의 리셋 해제용 U22를 기존 4층 기판에 추가했습니다. U12와 U22의 해제 경로는 계산상 131.17–159.32 ms이며 Pi 5의 첫 링크와 전원 복귀는 초도품에서 검증합니다. [회로·CAM·3D 검토](review/index.html#b1-11-cem-release) · [KiCad와 제조 ZIP](review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip) · [시간 계산과 초도 시험](docs/manufacturing/b1-cem-release-timer.md)
+
 A3 NTC와 B1.10의 커넥터 핀을 두 제작 ZIP에서 대조했고, Mini 조립 STEP을 현재 NTC 초도판으로 갱신했습니다. [NTC판 체결·3D](docs/bench-mechanical-design.md#b110-전체-조립) · [핀 대조 및 초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)

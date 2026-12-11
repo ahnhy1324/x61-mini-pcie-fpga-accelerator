@@ -33,6 +33,10 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.11 일반 PCIe 리셋 해제 비교판
+
+B1.11은 U12와 상승 에지만 지연하는 U22로 소켓 리셋 해제 시각을 좁혔다. B1.10 기본 조립의 전원·소켓 위치와 고속 경로를 공유한다. Pi 5와 U5의 전원 선행 조건, 첫 링크, 전원 상실을 초도품에서 확인한다. [회로와 시험 절차](manufacturing/b1-cem-release-timer.md) · [KiCad·CAM·STEP](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip)
+
 ## B1.10 일반 PCIe의 12 V 감지
 
 초도 조립은 기본형, R32를 실장한 Mini 3.3 V 전용, R33·R47을 실장한 CEM 3.3 Vaux 감시 구성에서 선택한다. 두 옵션의 KiCad와 상면 페이스트·BOM·CPL은 별도 ZIP에 있다. [조립 옵션 및 전원·리셋 연결표](manufacturing/b1-10-populations.md) · [B1.10 옵션 패키지](../review/b1-12v-monitor/B1.10-POPULATION-OPTIONS.zip)

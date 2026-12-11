@@ -1,0 +1,945 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid "d3d146a3-c64d-5a9e-9834-7fb2b856b979")
+(paper "A3") (title_block (title "CEM supply power-good interlock") (rev "B1.10"))
+(lib_symbols
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:D_Zener"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D_Zener"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Zener diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "D_Zener_0_1"
+			(polyline
+				(pts
+					(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_Zener_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector_Generic:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "74xGxx:74LVC1G08"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at -5.08 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "74LVC1G08"
+			(at 7.62 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Single AND Gate, Low-Voltage CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Single Gate AND LVC CMOS"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "74LVC1G08_0_1"
+			(arc
+				(start 0 5.08)
+				(mid 5.0579 0)
+				(end 0 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -5.08) (xy -7.62 -5.08) (xy -7.62 5.08) (xy 0 5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "74LVC1G08_1_1"
+			(pin input line
+				(at -15.24 2.54 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at -15.24 -2.54 0)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 10.16 270)
+				(length 5.08)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 5.08)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 12.7 0 180)
+				(length 7.62)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "x61_hw:TLV9031DBVR" (pin_names (offset .8)) (in_bom yes) (on_board yes)
+  (property "Reference" "U" (at 0 12.7 0) (effects (font (size 1 1))))
+  (property "Value" "TLV9031DBVR" (at 0 10.16 0) (effects (font (size 1 1))))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv9031.pdf" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+  (symbol "TLV9031DBVR_0_1"
+    (polyline (pts (xy -10.16 8.89) (xy -10.16 -8.89) (xy 10.16 0) (xy -10.16 8.89))
+      (stroke (width .254) (type default)) (fill (type background))))
+  (symbol "TLV9031DBVR_1_1"
+    (pin input line (at -12.7 2.54 0) (length 2.54) (name "+" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+    (pin input line (at -12.7 -2.54 0) (length 2.54) (name "-" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
+    (pin output line (at 12.7 0 180) (length 2.54) (name "" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
+    (pin power_in line (at -5.08 10.16 270) (length 3.493) (name "V+" (effects (font (size .8 .8)))) (number "5" (effects (font (size .8 .8)))))
+    (pin power_in line (at -5.08 -10.16 90) (length 3.493) (name "V-" (effects (font (size .8 .8)))) (number "2" (effects (font (size .8 .8)))))))
+
+)
+(text "CEM supply power-good interlock" (at 25.4000 25.4000 0) (effects (font (size 2.35 2.35)) (justify left)) (uuid "cdf009f6-cde3-57c6-80cb-a2a8a47a61fd"))
+(text "JG1 supplies early warning. U17 also requires socket rails valid from U11 (sheet 8)." (at 25.4000 35.5600 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "0121bba0-dcc3-511d-b576-10a35ea75dfe"))
+(text "Source input, hysteresis and release qualification" (at 25.4000 55.8800 0) (effects (font (size 1.65 1.65)) (justify left)) (uuid "1d4bac21-3a69-5b31-bdc7-1e33c5940fd3"))
+(symbol (lib_id "Connector_Generic:Conn_01x02") (at 35.5600 88.9000 0) (mirror y) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "6130b9e1-1908-5cfc-8bd1-f7225ea7e5c4")
+  (property "Reference" "JG1" (at 36.8300 80.0100 0) (effects (font (size 1 1))  ))
+  (property "Value" "SUPPLY PG" (at 36.8300 83.8200 0) (effects (font (size 1 1))  ))
+  (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 35.5600 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "B2B-XH-A(LF)(SN)" (at 35.5600 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://www.digikey.com/en/resources/datasheets/jst/xh-connector" (at 35.5600 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "a0638b9c-8ee0-59f6-ae32-403d06aefcf3"))
+  (pin "2" (uuid "46ba666f-5358-580e-a0e5-0a86d549aebb"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "JG1") (unit 1)))))
+(global_label "GND" (shape passive) (at 46.9900 106.6800 0) (effects (font (size 1 1)) (justify left)) (uuid "a6dd25cc-c47b-5f41-aa62-07a2970044e2"))
+(symbol (lib_id "Device:R") (at 78.7400 88.9000 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "e0c71598-8dac-545f-a85a-92d4858959c6")
+  (property "Reference" "R55" (at 78.7400 81.2800 90) (effects (font (size 1 1))  ))
+  (property "Value" "4.7k 1%" (at 78.7400 83.8200 90) (effects (font (size 1 1))  ))
+  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 78.7400 88.9000 90) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "RC0603FR-074K7L" (at 78.7400 88.9000 90) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-074K7L" (at 78.7400 88.9000 90) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "01fb62ce-2a59-52da-aa25-afdfbac2b550"))
+  (pin "2" (uuid "88937165-6577-5f30-b8f2-abdcd583c966"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "R55") (unit 1)))))
+(wire (pts (xy 67.3100 88.9000) (xy 74.9300 88.9000)) (stroke (width 0) (type default)) (uuid "474018ab-61e2-5227-a47d-79bfbc908cd0"))
+(junction (at 67.3100 88.9000) (diameter 0) (color 0 0 0 0) (uuid "70acd1d7-233c-5828-828a-b6baba2e94dc"))
+(symbol (lib_id "Device:D_Zener") (at 67.3100 106.6800 270) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "d1d70fb4-ec37-5503-b855-67a7c148eb1c")
+  (property "Reference" "D3" (at 77.4700 104.1400 270) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "TPD1E05U06" (at 82.5500 107.9500 270) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Diode_SMD:D_SOD-523" (at 67.3100 106.6800 270) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "TPD1E05U06DYAR" (at 67.3100 106.6800 270) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd1e05u06.pdf" (at 67.3100 106.6800 270) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "cbcdb02f-94fc-5d00-9418-08697bc3fb18"))
+  (pin "2" (uuid "f6d99a0c-a365-57ba-b7ae-559e2ac436e2"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "D3") (unit 1)))))
+(wire (pts (xy 67.3100 88.9000) (xy 67.3100 102.8700)) (stroke (width 0) (type default)) (uuid "c42e1d45-3e2b-59a6-baeb-98aca3bbd232"))
+(wire (pts (xy 67.3100 110.4900) (xy 67.3100 119.3800)) (stroke (width 0) (type default)) (uuid "33b104ef-37aa-55b3-8a00-5793d29270b3"))
+(global_label "GND" (shape passive) (at 67.3100 119.3800 0) (effects (font (size 1 1)) (justify right)) (uuid "214ed2a0-15f0-5296-836b-1fce46eca9b9"))
+(wire (pts (xy 49.5300 88.9000) (xy 49.5300 80.0100)) (stroke (width 0) (type default)) (uuid "fab20d7e-561b-5628-8a99-813d4c5a454e"))
+(global_label "PSU_PG_IN" (shape passive) (at 49.5300 80.0100 0) (effects (font (size 1 1)) (justify left)) (uuid "b247df3c-0421-5df1-8489-912935982817"))
+(junction (at 49.5300 88.9000) (diameter 0) (color 0 0 0 0) (uuid "4e1ba95a-3037-5a9b-b5f4-273361f3cf25"))
+(symbol (lib_id "Device:R") (at 111.7600 106.6800 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "19377059-c162-50b8-bc88-5a46fa84f580")
+  (property "Reference" "R56" (at 115.5700 105.4100 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "47k 1%" (at 115.5700 109.2200 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 111.7600 106.6800 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "RC0603FR-0747KL" (at 111.7600 106.6800 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL" (at 111.7600 106.6800 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "5e537666-b866-58c0-ad14-c09f9967685e"))
+  (pin "2" (uuid "918bb3be-7d6a-5d90-9936-173abc15ccde"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "R56") (unit 1)))))
+(wire (pts (xy 82.5500 88.9000) (xy 111.7600 88.9000)) (stroke (width 0) (type default)) (uuid "14528538-5198-54bd-b0f4-657bd960afdc"))
+(wire (pts (xy 111.7600 88.9000) (xy 154.9400 88.9000)) (stroke (width 0) (type default)) (uuid "f19b6ddd-b24e-5e64-8d90-a21c1ff02856"))
+(wire (pts (xy 154.9400 88.9000) (xy 177.8000 88.9000)) (stroke (width 0) (type default)) (uuid "07151ab4-b020-5f57-97bd-186f152d58b7"))
+(wire (pts (xy 111.7600 88.9000) (xy 111.7600 102.8700)) (stroke (width 0) (type default)) (uuid "6e745acb-f182-541a-94cd-9dab116983cc"))
+(junction (at 111.7600 88.9000) (diameter 0) (color 0 0 0 0) (uuid "7f21a28f-7435-5e5a-b204-154a91bb8d02"))
+(wire (pts (xy 111.7600 110.4900) (xy 111.7600 119.3800)) (stroke (width 0) (type default)) (uuid "a62eb6e7-b6f2-577e-a9bb-fd1dddedfde0"))
+(global_label "GND" (shape passive) (at 111.7600 119.3800 0) (effects (font (size 1 1)) (justify right)) (uuid "449f8057-4145-5218-8873-251a3b4a7820"))
+(symbol (lib_id "Device:R") (at 187.9600 66.0400 90) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "55e084bc-7cc2-5e84-9e1c-811210956134")
+  (property "Reference" "R59" (at 187.9600 58.4200 90) (effects (font (size 1 1))  ))
+  (property "Value" "680k 1%" (at 187.9600 60.9600 90) (effects (font (size 1 1))  ))
+  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 187.9600 66.0400 90) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "RC0603FR-07680KL" (at 187.9600 66.0400 90) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07680KL" (at 187.9600 66.0400 90) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "b4362ef3-2816-514c-a16f-59204adbc990"))
+  (pin "2" (uuid "3607e995-3a6b-51d0-9158-b71cdd51eada"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "R59") (unit 1)))))
+(wire (pts (xy 154.9400 88.9000) (xy 154.9400 66.0400)) (stroke (width 0) (type default)) (uuid "af6d0d8a-fd26-5ded-a014-5e99c5a83bb0"))
+(wire (pts (xy 154.9400 66.0400) (xy 184.1500 66.0400)) (stroke (width 0) (type default)) (uuid "b92eafe7-14c9-531b-8176-f1b22badf394"))
+(junction (at 154.9400 88.9000) (diameter 0) (color 0 0 0 0) (uuid "af08920f-299b-5018-a79b-a0f35502a223"))
+(wire (pts (xy 191.7700 66.0400) (xy 224.7900 66.0400)) (stroke (width 0) (type default)) (uuid "fbe3c272-19b5-56cf-b440-a4c2db5fdea8"))
+(wire (pts (xy 224.7900 66.0400) (xy 224.7900 91.4400)) (stroke (width 0) (type default)) (uuid "f16fe58b-3be9-50c9-97f3-327cd6a0f747"))
+(symbol (lib_id "x61_hw:TLV9031DBVR") (at 190.5000 91.4400 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "a1f29e31-47db-52f0-883b-7880d59d13e3")
+  (property "Reference" "U16" (at 192.4050 77.4700 0) (effects (font (size 1 1))  ))
+  (property "Value" "TLV9031DBVR" (at 192.4050 80.0100 0) (effects (font (size 1 1))  ))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 190.5000 91.4400 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "TLV9031DBVR" (at 190.5000 91.4400 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv9031.pdf" (at 190.5000 91.4400 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "cd42aee2-772a-5b3d-92fd-3b183540eca8"))
+  (pin "2" (uuid "75d37dd5-b515-5bbb-a803-3983c8546764"))
+  (pin "3" (uuid "c53d5c55-59d5-5608-9686-fe0c682f61de"))
+  (pin "4" (uuid "ef78dd15-7041-56fc-9b6e-a45a6706a0a8"))
+  (pin "5" (uuid "9f0a1d7b-0125-5b39-b3d8-d2a58bbb6077"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "U16") (unit 1)))))
+(wire (pts (xy 203.2000 91.4400) (xy 224.7900 91.4400)) (stroke (width 0) (type default)) (uuid "67f4f6fe-07a9-594d-9cff-8459fb5d3970"))
+(junction (at 224.7900 91.4400) (diameter 0) (color 0 0 0 0) (uuid "4e92210d-a931-50fb-ac9f-f32308310802"))
+(global_label "C_SOURCE_OK" (shape passive) (at 247.6500 105.4100 270) (effects (font (size 1 1)) (justify right)) (uuid "e85ed7ab-df6e-5cf8-849e-1b90b851d757"))
+(wire (pts (xy 185.4200 81.2800) (xy 185.4200 73.6600)) (stroke (width 0) (type default)) (uuid "c54f29fb-482c-504e-831c-0beb178dd431"))
+(global_label "PI5V_C" (shape passive) (at 185.4200 73.6600 90) (effects (font (size 1 1)) (justify left)) (uuid "bb4cd5c0-35c0-5259-9b65-ce8ca99ebef7"))
+(wire (pts (xy 185.4200 101.6000) (xy 185.4200 109.2200)) (stroke (width 0) (type default)) (uuid "1eb9cf88-9735-5061-bc74-1592bccb6c93"))
+(global_label "GND" (shape passive) (at 185.4200 109.2200 0) (effects (font (size 1 1)) (justify right)) (uuid "b6cb6af7-9288-54b4-bba4-cead2ca1cc96"))
+(wire (pts (xy 154.9400 66.0400) (xy 154.9400 57.1500)) (stroke (width 0) (type default)) (uuid "d719649b-9053-5d75-b4a3-2ecbf5b0a0c7"))
+(global_label "C_SOURCE_SENSE" (shape passive) (at 154.9400 57.1500 90) (effects (font (size 1 1)) (justify left)) (uuid "27025926-b5e9-54e1-a85a-96490283290e"))
+(junction (at 154.9400 66.0400) (diameter 0) (color 0 0 0 0) (uuid "dbf77af1-bd2a-5fa5-a14e-5a2f90782381"))
+(symbol (lib_id "Device:C") (at 180.3400 186.6900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "1241960f-06c1-5326-9028-ba0fee12a3c7")
+  (property "Reference" "C23" (at 184.1500 185.4200 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "100nF 50V X7R" (at 184.1500 189.2300 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 180.3400 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "GRM188R71H104KA93D" (at 180.3400 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93%23" (at 180.3400 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "7f915ebe-8f55-5ce0-b692-706f0a9fde4b"))
+  (pin "2" (uuid "7ca72b65-4ca5-58de-84c2-1606d5865a7c"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "C23") (unit 1)))))
+(wire (pts (xy 180.3400 182.8800) (xy 180.3400 172.7200)) (stroke (width 0) (type default)) (uuid "45b2e370-e3ea-541c-9b71-04e71364ad4e"))
+(global_label "PI5V_C" (shape passive) (at 180.3400 172.7200 90) (effects (font (size 1 1)) (justify left)) (uuid "e178cd75-2c11-55ec-b589-30d4edd2b6e0"))
+(wire (pts (xy 180.3400 190.5000) (xy 180.3400 200.6600)) (stroke (width 0) (type default)) (uuid "23341533-9944-52c2-a948-20a6a5d055d7"))
+(global_label "GND" (shape passive) (at 180.3400 200.6600 0) (effects (font (size 1 1)) (justify right)) (uuid "8f7efcf9-1a9d-567d-b0eb-004f2f5a941b"))
+(text "U16 reference divider and logic bypass" (at 25.4000 144.7800 0) (effects (font (size 1.65 1.65)) (justify left)) (uuid "330c7e67-38e8-5a7a-9cfb-28ad861a442a"))
+(symbol (lib_id "Device:R") (at 48.2600 177.8000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "8319a192-a9b0-51bb-87c3-4be4c9b5f225")
+  (property "Reference" "R57" (at 52.0700 176.5300 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "33k 1%" (at 52.0700 180.3400 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 48.2600 177.8000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "RC0603FR-0733KL" (at 48.2600 177.8000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0733KL" (at 48.2600 177.8000 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "9f8c1169-c910-5895-8f3d-455177fd2bfa"))
+  (pin "2" (uuid "94acd2c0-b9a6-5e01-9d08-d94d73d149d1"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "R57") (unit 1)))))
+(symbol (lib_id "Device:R") (at 48.2600 204.4700 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "e507fbc2-6dac-5683-9a92-27fd116d6367")
+  (property "Reference" "R58" (at 52.0700 203.2000 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "10k 1%" (at 52.0700 207.0100 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 48.2600 204.4700 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "RC0603FR-0710KL" (at 48.2600 204.4700 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL" (at 48.2600 204.4700 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "889c39b3-08b5-5139-a8de-08a616b39387"))
+  (pin "2" (uuid "0b43da2d-d8a2-5362-a35a-2d1bad10c9c7"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "R58") (unit 1)))))
+(wire (pts (xy 48.2600 173.9900) (xy 48.2600 162.5600)) (stroke (width 0) (type default)) (uuid "94a80314-4b3b-55f5-b055-afdb506aa5c3"))
+(global_label "PI5V_C" (shape passive) (at 48.2600 162.5600 90) (effects (font (size 1 1)) (justify left)) (uuid "f78f04aa-0c4b-525a-9b8a-e5f77c3dd352"))
+(wire (pts (xy 48.2600 181.6100) (xy 48.2600 191.7700)) (stroke (width 0) (type default)) (uuid "1f255ab8-0fa7-5b1d-ac09-99e2f81c0c1e"))
+(wire (pts (xy 48.2600 191.7700) (xy 48.2600 200.6600)) (stroke (width 0) (type default)) (uuid "a96be25d-db84-52b1-8337-1b024d7189df"))
+(junction (at 48.2600 191.7700) (diameter 0) (color 0 0 0 0) (uuid "12247520-b22b-57e8-9723-0f1924a96875"))
+(global_label "C_SOURCE_REF" (shape passive) (at 80.0100 182.8800 0) (effects (font (size 1 1)) (justify left)) (uuid "911915c1-a6b2-5474-b202-bff08304a4b0"))
+(wire (pts (xy 48.2600 208.2800) (xy 48.2600 218.4400)) (stroke (width 0) (type default)) (uuid "ca66ab81-92b5-5386-83e3-8b9784608970"))
+(global_label "GND" (shape passive) (at 48.2600 218.4400 0) (effects (font (size 1 1)) (justify right)) (uuid "4bc01b92-e86c-5439-acea-788c2eb46f52"))
+(symbol (lib_id "74xGxx:74LVC1G08") (at 326.3900 88.9000 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "58ded9c5-0233-5567-853c-599a3dd72215")
+  (property "Reference" "U17" (at 335.2800 72.3900 0) (effects (font (size 1 1))  ))
+  (property "Value" "74LVC1G08GV" (at 335.2800 76.2000 0) (effects (font (size 1 1))  ))
+  (property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 326.3900 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "74LVC1G08GV,125" (at 326.3900 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf" (at 326.3900 88.9000 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "d3ac093d-563d-536c-907b-6be5d234ce8a"))
+  (pin "2" (uuid "fef559ea-b39b-5a71-88c9-46cccc02c864"))
+  (pin "3" (uuid "66cf4664-5900-585c-b7e8-7f3a3c3a758e"))
+  (pin "4" (uuid "302f38b3-4d1f-5d53-ada5-ce7a45777e11"))
+  (pin "5" (uuid "70cdf771-51d7-5f6e-b634-582bca9f5c96"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "U17") (unit 1)))))
+(wire (pts (xy 311.1500 86.3600) (xy 284.4800 86.3600)) (stroke (width 0) (type default)) (uuid "d8ee7a06-afca-5bee-8d33-f942afd74bb2"))
+(global_label "C_SLOT_RAILS_OK" (shape passive) (at 284.4800 86.3600 180) (effects (font (size 1 1)) (justify right)) (uuid "9f255f1d-ba1c-5224-81a1-c9de9f306dd8"))
+(wire (pts (xy 326.3900 78.7400) (xy 326.3900 69.8500)) (stroke (width 0) (type default)) (uuid "6ea1862e-b5a1-505b-b2c3-086bbf423eeb"))
+(global_label "PI5V_C" (shape passive) (at 326.3900 69.8500 90) (effects (font (size 1 1)) (justify left)) (uuid "71e8c10a-ed36-5ed4-9d43-58933d60c9a5"))
+(wire (pts (xy 326.3900 99.0600) (xy 326.3900 107.9500)) (stroke (width 0) (type default)) (uuid "38008f16-cd42-5f5f-91b7-a59a15544e65"))
+(global_label "GND" (shape passive) (at 326.3900 107.9500 0) (effects (font (size 1 1)) (justify right)) (uuid "0adc4560-bc6a-5b53-a7f8-3363749df9a2"))
+(wire (pts (xy 339.0900 88.9000) (xy 359.4100 88.9000)) (stroke (width 0) (type default)) (uuid "e2fcf0c3-3e97-5877-93da-5b36d6e6d6d8"))
+(global_label "C_FAST_RAILS_OK" (shape passive) (at 359.4100 88.9000 0) (effects (font (size 1 1)) (justify left)) (uuid "75a88977-bc23-5147-b334-6d446dfaed9f"))
+(symbol (lib_id "Device:C") (at 318.7700 186.6900 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "9e7f8410-2ffb-5fcc-8436-e071099f90fa")
+  (property "Reference" "C24" (at 322.5800 185.4200 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Value" "100nF 50V X7R" (at 322.5800 189.2300 0) (effects (font (size 1 1)) (justify left) ))
+  (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 318.7700 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (property "MPN" "GRM188R71H104KA93D" (at 318.7700 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM188R71H104KA93%23" (at 318.7700 186.6900 0) (effects (font (size 1 1))  (hide yes)))
+  (pin "1" (uuid "59591fd4-e149-50cd-b978-82435169a858"))
+  (pin "2" (uuid "869dd818-458e-57f3-8b95-803ebf2e6d73"))
+  (instances (project "pcie_interface_bench" (path "/2d3308a6-cba8-5751-97c5-c1bcfc252fa9/2f631bd8-5a21-56f3-aed2-18a9c623edb5" (reference "C24") (unit 1)))))
+(wire (pts (xy 318.7700 182.8800) (xy 318.7700 172.7200)) (stroke (width 0) (type default)) (uuid "163e8647-6087-53de-8e4c-259262ddb74c"))
+(global_label "PI5V_C" (shape passive) (at 318.7700 172.7200 90) (effects (font (size 1 1)) (justify left)) (uuid "80b37727-b0d7-5954-944a-c152495ed900"))
+(wire (pts (xy 318.7700 190.5000) (xy 318.7700 200.6600)) (stroke (width 0) (type default)) (uuid "3f9799e9-aa45-54fc-bba3-9f5a6332864b"))
+(global_label "GND" (shape passive) (at 318.7700 200.6600 0) (effects (font (size 1 1)) (justify right)) (uuid "8f3cd1bc-c41a-5e67-b079-6acf0ef6c5cd"))
+(text "JG1.1 valid LOW <= 0.4 V, valid HIGH 2.4 to 5.0 V. JG1.2 is signal return." (at 25.4000 239.3950 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "b4580897-dc48-58e8-9ac9-98aa09e51a33"))
+(text "An open JG1 input is pulled low by R56. Connect the supply return at JP2 before enabling the DUT." (at 25.4000 248.2850 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "8be442b5-1f44-558a-9c5d-c97fe338ce8c"))
+(text "C_FAST_RAILS_OK feeds U13.1 and U12.3 (MR#) on sheet 8." (at 25.4000 257.1750 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "3ef58574-1b5e-5d87-bb0b-31d2c27465bb"))
+(wire (pts (xy 40.6400 88.9000) (xy 49.5300 88.9000)) (stroke (width 0) (type default)) (uuid "5ffdbae6-a886-5925-9f7f-3987057a0f2e"))
+(wire (pts (xy 49.5300 88.9000) (xy 67.3100 88.9000)) (stroke (width 0) (type default)) (uuid "53b2af20-e8a2-580f-95a9-0c944b309e7d"))
+(wire (pts (xy 40.6400 91.4400) (xy 46.9900 91.4400)) (stroke (width 0) (type default)) (uuid "9e4be8a8-c677-5173-9df2-3e1d25e5f288"))
+(wire (pts (xy 46.9900 91.4400) (xy 46.9900 106.6800)) (stroke (width 0) (type default)) (uuid "d979c4a9-06c8-53d3-be82-38999f27c6c4"))
+(wire (pts (xy 224.7900 91.4400) (xy 247.6500 91.4400)) (stroke (width 0) (type default)) (uuid "83a57d99-ed08-5027-9999-628ae0c9718f"))
+(wire (pts (xy 247.6500 91.4400) (xy 311.1500 91.4400)) (stroke (width 0) (type default)) (uuid "700710bc-faf8-5f6f-82e6-9aa733068316"))
+(wire (pts (xy 247.6500 91.4400) (xy 247.6500 105.4100)) (stroke (width 0) (type default)) (uuid "e79bbbb2-1332-576c-a2ab-052ffaf3c815"))
+(junction (at 247.6500 91.4400) (diameter 0) (color 0 0 0 0) (uuid "4e42d282-b55b-5394-a734-a450467307e4"))
+(wire (pts (xy 48.2600 191.7700) (xy 80.0100 191.7700)) (stroke (width 0) (type default)) (uuid "a435334e-1425-57d3-b9f8-1c975f8010fd"))
+(wire (pts (xy 80.0100 191.7700) (xy 80.0100 182.8800)) (stroke (width 0) (type default)) (uuid "615181c5-9a51-52c1-8636-0a141b06e96c"))
+(junction (at 80.0100 191.7700) (diameter 0) (color 0 0 0 0) (uuid "a7e2df98-fd69-56da-addc-3d5f700be329"))
+(wire (pts (xy 80.0100 191.7700) (xy 139.7000 191.7700)) (stroke (width 0) (type default)) (uuid "d7fc6803-5b7f-5270-ad2a-8a1bcedc913a"))
+(wire (pts (xy 139.7000 191.7700) (xy 139.7000 93.9800)) (stroke (width 0) (type default)) (uuid "fb2796ea-cf2b-5148-b12b-95b9f70ec260"))
+(wire (pts (xy 139.7000 93.9800) (xy 177.8000 93.9800)) (stroke (width 0) (type default)) (uuid "e3dd26c2-6bf2-54a3-a4b9-f87a5632d3ad"))
+(text "U16 bypass" (at 170.1800 149.8600 0) (effects (font (size 1.45 1.45) (bold yes)) (justify left)) (uuid "ad76144c-5c71-5215-a8b0-e1b457edadb3"))
+(text "U17 bypass" (at 309.8800 149.8600 0) (effects (font (size 1.45 1.45) (bold yes)) (justify left)) (uuid "c8e1403d-2323-5982-947f-052c14bb1672"))
+(text "JG1 rising threshold 1.153 to 1.428 V" (at 25.4000 226.0600 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "77595b2e-27d1-5195-9d7b-e87846f34d4e"))
+(text "JG1 falling threshold 1.122 to 1.392 V" (at 25.4000 231.1400 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "d01862cc-5855-5990-9559-d35d53767a5e"))
+(embedded_fonts no))

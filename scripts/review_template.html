@@ -19,7 +19,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#current-a3">A3 비교판</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
 <div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건</p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
@@ -33,7 +33,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img src="a3-ntc-push-pull/A3-NTC-X61-inspection.svg" alt="A3 NTC 상면·하면의 X61 섀시 간격 측정 위치와 목표 깊이" data-zoom="A3 NTC X61 측정점"><figcaption>양면 실측 위치와 목표 깊이</figcaption></figure>
 </div>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-schematics.pdf">전체 벡터 회로도 18장</a><a href="a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip">KiCad·Gerber·BOM·조립 STEP</a><a href="a3-ntc-push-pull/A3-NTC-X61-inspection.step">X61 간격 검사 STEP</a><a href="../docs/manufacturing/a3-ntc-x61-inspection.csv">실측 기록 CSV</a><a href="../docs/a3-x61-fit.md#a3-ntc-초도판-장착-검사">기구 판정과 도면 근거</a><a href="../docs/a3-ntc-push-pull.md">열 보호 회로와 조정값</a></div>
-<div class="card-note"><a href="../docs/power-startup-timing.md#a3-ntc-초도판">PCIe 기동 비교와 계측 위치</a><a href="a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip">동일 PCB 330 pF 조립 시험</a></div>
+<div class="card-note"><a href="../docs/thermal-environment-design.md#초도판이-예상보다-뜨거울-때">온도가 높을 때 조정과 재제작 판정</a><a href="../docs/power-startup-timing.md#a3-ntc-초도판">PCIe 기동 비교와 계측 위치</a><a href="a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip">동일 PCB 330 pF 조립 시험</a></div>
 <div class="card-note"><a href="environment.html#a3-ntc-thermal">A3 NTC 열 시험과 온도 기준</a><a href="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg">양면 열전대·파형 측정점</a></div>
 <div class="card-note" id="a3-ntc-local-dfm"><a href="a3-ntc-push-pull/A3-NTC-drill-to-sense.svg">In5 드릴과 전압 감지선 거버 전후</a><a href="a3-ntc-push-pull/A3-NTC-local-dfm.svg">In3 충전 비아와 IO_OK 거버 전후</a><a href="../docs/manufacturing/a3-ntc-local-dfm.md">초도판 내층 공차 검증</a></div>
 <details class="summary-card" id="a3-ntc-ftdi">
@@ -155,6 +155,16 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img src="b1-12v-monitor/mechanics/assembly-cem-oblique.png" alt="CEM 위치의 B1.10과 Pi 5, 지지 브래킷" data-zoom="B1.10 CEM 조립"><figcaption>일반 PCIe · 반투명 카드는 공간 확인용</figcaption></figure>
 </div>
 <div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">A3 NTC 장착 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">체결·센서·베이스와 FFC 치수</a><a href="../docs/data/a3-ntc-b1-10-interface.json">A3·B1.10 핀 대조</a></div>
+</details>
+<details id="b1-11-cem-release" open>
+<summary>B1.11 벤치 · 일반 PCIe 리셋 해제</summary>
+<p>U12와 U22의 해제 경로는 계산상 131.17–159.32 ms입니다. 4층 PCB에서 전원 상실 시의 빠른 리셋과 기존 PCIe·REFCLK 배선을 유지했습니다. Pi 5의 첫 링크와 전원 복귀는 초도품에서 확인합니다.</p>
+<div class="gallery">
+<figure><img src="b1-cem-release-timer/B1.11-top.png" alt="B1.11 상면과 우측 상단 리셋 타이머" data-zoom="B1.11 상면"><figcaption>상면 · U22와 소켓</figcaption></figure>
+<figure><img src="b1-cem-release-timer/B1.11-bottom.png" alt="B1.11 하면과 타이머의 R66" data-zoom="B1.11 하면"><figcaption>하면 · 타이머 저항 R66</figcaption></figure>
+<figure><img src="b1-cem-release-timer/B1.11-CAM-timer.png" alt="타이머 영역의 상면, 하면과 In2 제조 거버" data-zoom="B1.11 타이머 CAM"><figcaption>타이머 주변 Gerber · 상면, 하면, In2</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-cem-release-timer/B1.11-schematic.pdf#page=8">회로도 8쪽 · 리셋</a><a href="b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-cem-release-timer.md">시간 계산과 초도 시험</a><a href="../docs/data/b1-11-cem-release-timer.json">검증 데이터</a></div>
 </details>
 <details id="b1-source-power-good"><summary>이전 B1.9 · 공급원 전원 상실 예고</summary>
 <p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">동기 파형 판정</a></p>
