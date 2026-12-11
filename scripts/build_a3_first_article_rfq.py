@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from a3_usb_charge_overlap import R131_TRIAL
+from check_a3_bare_board_test import bare_board_test
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
 from check_a3_stencil import CAM as PASTE_CAM, preview as stencil_preview, screen as check_stencil
 from check_a3_thermal_captures import WAVEFORM_COLUMNS, audit_first_article as thermal_probe_audit
@@ -428,6 +429,8 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         files.update(sourcing_files(sourcing_directory, files))
         files.update(tx_rework_files(tx_rework_directory, files))
         files.update(usb_rework_files(usb_rework_directory, files, overlap_evidence))
+        files.update(bare_board_test(files))
+        files['a3-bare-board-test.md'] = (FACTORY_DOC.parent / 'a3-bare-board-test.md').read_bytes()
         # The option projects are compared with the native CAD plots above.
         # Publish a single set of assembled-board paste layers in the RFQ.
         stencil = check_stencil(files.__getitem__)
@@ -461,6 +464,8 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         candidate.replace(output)
     (ROOT / 'docs/data/a3-stencil-audit.json').write_bytes(stencil['Checks/A3-stencil-audit.json'])
     (ROOT / 'review/assets/manufacturing/a3-stencil-screen.svg').write_bytes(stencil_drawing)
+    (ROOT / 'review/assets/manufacturing/a3-bare-board-access.svg').write_bytes(
+        files['Drawings/A3-bare-board-access.svg'])
     print(f'{components} SMT positions, 425 nets, 15 Gerbers, 656 drills/slots and {PAD_COUNT} Type VII vias')
 
 

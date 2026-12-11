@@ -1,6 +1,8 @@
 # 저상형 A3 제작·조립 견적 검토
 
-대상은 **TPS259470A · TMP303C · TPS3898A**를 쓰는 8층 가속카드다. 첫 견적 BOM은 **FB3·FB4·FB5에 TDK MPZ1608Y600BTD25**를 지정한다. 17장 회로도와 PCB의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. Gerber 15개, PTH·NPTH, 홀·슬롯 656개, Type VII 168곳, 구매 BOM·실장 좌표·STEP 각 273개, C1·C2·C3 쿠폰을 한 ZIP에 묶었다. [초도 제작·조립 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [업체 전달용 영문 명세](a3-tps3898-factory-rfq.md) · [초도 조립 회로도 17장](../../review/a3-direct-monitor/A3-60R-schematic.pdf)
+대상은 **TPS259470A · TMP303C · TPS3898A**를 쓰는 8층 가속카드다. 첫 견적 BOM은 **FB3·FB4·FB5에 TDK MPZ1608Y600BTD25**를 지정한다. 17장 회로도와 PCB의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. Gerber 15개, PTH·NPTH, 홀·슬롯 656개, Type VII 168곳, 구매 BOM·실장 좌표·STEP 각 273개, C1–C4 쿠폰을 한 ZIP에 묶었다. [초도 제작·조립 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [업체 전달용 영문 명세](a3-tps3898-factory-rfq.md) · [초도 조립 회로도 17장](../../review/a3-direct-monitor/A3-60R-schematic.pdf)
+
+**베어보드 전기검사**에는 상면 동박으로 직접 연결되는 켈빈 넷타이 일곱 곳을 반영한 `CAM/A3-60R.ipc`를 쓴다. 1,950개 위치를 보존하고 전기검사 그룹을 418개로 정리했다. U13.1–4의 상면 접근 표시는 실제 마스크 개구와 맞췄다. 회로 검토용 425개 논리 넷, 넷타이별 양단 검사점, 프로브 후보 좌표와 노출 크기도 같은 ZIP에 담았다. [베어보드 검사 절차](a3-bare-board-test.md)
 
 현행 실장 BOM에 적용한 [5·10·20장 부품비 및 합산 예산](current-board-budget.md)에는 FPGA 백오더 가격과 정밀저항 3종의 소량 조달 제약이 있다.
 
