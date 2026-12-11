@@ -12,8 +12,12 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from a3_usb_charge_overlap import R131_TRIAL
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
 from check_a3_stencil import CAM as PASTE_CAM, preview as stencil_preview, screen as check_stencil
+from check_a3_thermal_captures import WAVEFORM_COLUMNS, audit_first_article as thermal_probe_audit
 from check_a3_usb_startup import run as check_usb_startup
 from check_card_core_monitor_connectivity import read_netlist
+from gerbonara import GerberFile
+from gerbonara.graphic_objects import Flash
+from gerbonara.utils import MM
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,6 +48,32 @@ def parse_csv(blob, field):
     index = {row[field]: row for row in rows}
     assert len(index) == len(rows), field
     return index
+
+
+def thermal_cam_probes(files, channels):
+    """Locate every differential probe on outer copper and solder mask."""
+    pads = {tuple(node.split('.')) for pair in channels.values() for node in pair}
+    result = {}
+    for face in ('F', 'B'):
+        copper, mask = [
+            [item.converted(MM) for item in GerberFile.from_string(
+                files[f'CAM/x61_accel-{face}_{layer}.gbr'].decode('ascii')).objects
+             if isinstance(item, Flash) and item.polarity_dark]
+            for layer in ('Cu', 'Mask')
+        ]
+        mask_positions = {(tuple(item.attrs.get('.C', ())), item.x, item.y) for item in mask}
+        for item in copper:
+            pad = tuple(item.attrs.get('.P', ()))
+            if pad not in pads:
+                continue
+            ref, pin = pad
+            key = f'{ref}.{pin}'
+            if key in result or ((ref,), item.x, item.y) not in mask_positions:
+                raise ValueError(f'{key}: thermal probe copper and mask flashes do not agree')
+            result[key] = {'face': face, 'xy_mm_cam': [item.x, item.y]}
+    if len(result) != len(pads):
+        raise ValueError('Thermal probe locations are missing from the RFQ Gerbers')
+    return dict(sorted(result.items()))
 
 
 def verify_parts(fab, assembly):
@@ -379,6 +409,19 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
             'Checks/A3-TX-recovery.json': ROOT / 'docs/data/a3-tx-recovery.json',
         }
         files.update({name: path.read_bytes() for name, path in rail_evidence.items()})
+        thermal_guide = FACTORY_DOC.parent / 'a3-thermal-first-article.md'
+        thermal_drawing = ROOT / 'review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg'
+        thermal_data = thermal_probe_audit(BytesIO(files['Checks/net.xml']), quote_parts)
+        thermal_data['copper_and_mask_flash_locations'] = thermal_cam_probes(files, thermal_data['probe_nodes'])
+        files['Checks/A3-thermal-waveform-probes.json'] = (json.dumps(thermal_data, indent=2) + '\n').encode()
+        files['Checks/A3-thermal-waveform-empty.csv'] = (','.join(WAVEFORM_COLUMNS) + '\n').encode()
+        files['Drawings/A3-thermal-probe-map.svg'] = thermal_drawing.read_bytes()
+        files['scripts/check_a3_thermal_captures.py'] = (ROOT / 'scripts/check_a3_thermal_captures.py').read_bytes()
+        files['a3-thermal-first-article.md'] = thermal_guide.read_bytes().replace(
+            b'../../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg',
+            b'Drawings/A3-thermal-probe-map.svg').replace(
+            '[A3 thermal qualification](../thermal-environment-design.md#조립품-시험과-합격-조건)'.encode(),
+            b'[A3 thermal qualification](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/thermal-environment-design.md)')
         rail_pads = json.loads(files['Checks/A3-rail-spatial.json'])['probe_Gerber_readback']
         assert set(rail_pads) == {'B_Cu', 'B_Mask', 'B_Paste'}
         assert all(len(pads) == 18 for pads in rail_pads.values())

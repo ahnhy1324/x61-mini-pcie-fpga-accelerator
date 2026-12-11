@@ -76,6 +76,8 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 정상 온도 상한은 이른 차단점 **미만**, 늦은 차단점을 더한 접합 추정 상한은 **75°C 이하**여야 한다. 검사기는 제출한 행의 두 조건을 계산한다. 종료 코드 0은 입력한 행의 수치 기준 통과, 1은 수치 기준 위반, 2는 미입력·형식 오류다. 각 조건의 원시 온도, 고온 기동 중 유효 EN 펄스, 차단 후 재기동 반복, 저온 동작과 PCIe 링크 복구는 파형과 시험 기록으로 따로 확인한다.
 
+고온 기동과 빠른 전원 재인가에서는 C151 양단, R167.2–C169.2, U4.1–C8.2, C74 양단을 같은 시간축에 기록한다. `waveform --mode hot_inhibit`는 U42가 1.40 V에 도달한 뒤 최대 35 ms의 첫 변환 구간을 포함해 U4 EN과 IO_1V8을 판정한다. `sensor_ceiling`은 정상 기동과 부하 변동에서도 C151 최고값에 계측 오차를 더해 3.600 V 상한을 확인한다. RFQ ZIP에 CSV 헤더, 판정 도구, 검증한 접점 목록과 양면 지도도 들어 있다. [파형 채널과 판정 방법](manufacturing/a3-thermal-first-article.md) · [현행 초도 ZIP](../review/a3-60r-first-article-rfq.zip)
+
 ### 1.1 V 부하 스텝 판정
 
 개방 작업대에서는 L1을 C26(RX), C27(TX), C25(SERDES) 또는 C12(CORE)에 연결한다. 부하 전류는 L1 TP4–TP5, 전압은 A3의 해당 로컬 패드에서 차동 측정한다. 보드 자체와 다른 채널 전류를 합산해 각 레일과 300 mA 그룹 한도를 확인한다. TX 공통 분기의 외부 스텝에서는 T7/T10 전압을 각각 읽는다. [L1 실장값·계측 순서](../hardware/a3_pulse_load/README.md) · [상·하면 패드 지도](../review/a3-pulse-load/L1-A3-pads.svg)

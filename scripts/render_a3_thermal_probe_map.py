@@ -42,14 +42,20 @@ def render(board_path):
     supervisor = board.FindFootprintByReference('U44')
     thermal_signal_probes = [
         ('R167', '2', 'THERMAL_FAULT_H', 'R167.2 · sensor output', 'logic', 1323, 452),
-        ('U44', '4', 'INPUT_OK', 'U44.4 · INPUT_OK', 'logic', 1323, 494),
+        ('C169', '2', 'GND', 'C169.2 · signal return', 'ground', 1323, 474),
+        ('U44', '4', 'INPUT_OK', 'U44.4 · INPUT_OK', 'logic', 1323, 497),
         ('R23', '2', 'SPI_CS_N', 'R23.2 · SPI CS#', 'logic', 970, 480),
         ('C22', '1', 'IO_1V8', 'C22.1 · Flash 1.8 V', 'power', 1323, 535),
+        ('C74', '1', 'IO_1V8', 'C74.1 · FPGA I/O rail', 'power', 970, 565),
+        ('C74', '2', 'GND', 'C74.2 · I/O rail return', 'ground', 970, 588),
+        ('C151', '2', 'GND', 'C151.2 · sensor supply return', 'ground', 970, 420),
     ] if supervisor else [
         ('C166', '1', 'CT_VIN_MONITOR', 'C166.1 · CT2', 'logic', 1323, 410),
     ]
     faces = [
         (False, 196, 'Top view · U1', [
+            ('U4', '1', 'INPUT_OK', 'U4.1 · regulator enable', 'logic', 166, 211),
+            ('C8', '2', 'GND', 'C8.2 · enable probe return', 'ground', 166, 241),
             ('U1', None, None, 'Package-center thermocouple', 'thermal', 529, 415),
             ('TP11', '1', 'GND', 'TP11 · signal reference', 'ground', 166, 276),
             ('TP5', '1', 'ALL_RAILS_OK', 'TP5 · ALL_RAILS_OK', 'logic', 166, 344),
