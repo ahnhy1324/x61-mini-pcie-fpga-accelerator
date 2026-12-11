@@ -37,6 +37,7 @@
     "C_PI_PERST_N": "JH2.16 R20.1 U4.1",
     "C_PWR_EN": "JH2.13 R3.1 TP4.1 U4.6",
     "C_CLKREQ_N": "JH2.15 R5.1",
+    "C_DET_WAKE": "JH2.14 R15.1 R4.2 TP6.1 U2.4",
     "C_CLK_P": "JC1.A13 JH2.4",
     "C_CLK_N": "JC1.A14 JH2.5",
     "M_RAILS_OK": "R27.2 U3.3 U6.5",
@@ -46,6 +47,8 @@
     "M_PI_PERST_N": "JH1.16 R18.1 U3.1",
     "M_PWR_EN": "JH1.13 R1.1 TP1.1 U3.6",
     "M_PERST_N": "JM1.22 R19.1 TP2.1 U3.4",
+    "M_CLKREQ_N": "JH1.15 JM1.7",
+    "M_DET_WAKE": "JH1.14 R14.1 R2.2 TP3.1 U1.4",
     "M_CLK_P": "JH1.4 JM1.13",
     "M_CLK_N": "JH1.5 JM1.11"
   },
@@ -104,6 +107,62 @@
   },
   "all_rails_must_be_measured_at_the_connector": true,
   "REFCLK_connections_are_point_to_point_without_clock_valid_path": true,
+  "Pi5_host_release_screen": {
+    "driver_branch": "Raspberry Pi rpi-6.12.y",
+    "nominal_link_wait_ns_after_RST_B": 200000000,
+    "CEM_host_CLKREQ_low_net": "C_CLKREQ_N",
+    "CEM_reserved_B12": "no connect",
+    "Mini_CLKREQ_passthrough_net": "M_CLKREQ_N",
+    "assumptions": "U5 qualified, PWR_EN high, all relevant enables remain high, and negligible gate delay. Time zero is internal controller reset release. U12 start relative to it must be measured.",
+    "no_host_hold_U12_starts_at_internal_release": {
+      "U12_start_ms": 0,
+      "Pi_RST_B_high_ms": 0,
+      "socket_PERST_high_ms": [
+        180,
+        420
+      ],
+      "carrier_holdoff_ms": [
+        180,
+        420
+      ],
+      "remaining_nominal_wait_ms": [
+        -220.0,
+        20.0
+      ]
+    },
+    "500ms_host_hold_U12_starts_at_internal_release": {
+      "U12_start_ms": 0,
+      "Pi_RST_B_high_ms": 500,
+      "socket_PERST_high_ms": [
+        500,
+        500
+      ],
+      "carrier_holdoff_ms": [
+        0,
+        0
+      ],
+      "remaining_nominal_wait_ms": [
+        200.0,
+        200.0
+      ]
+    },
+    "500ms_host_hold_U12_starts_100ms_late": {
+      "U12_start_ms": 100,
+      "Pi_RST_B_high_ms": 500,
+      "socket_PERST_high_ms": [
+        500,
+        520
+      ],
+      "carrier_holdoff_ms": [
+        0,
+        20
+      ],
+      "remaining_nominal_wait_ms": [
+        180.0,
+        200.0
+      ]
+    }
+  },
   "U5_U6_local_push_pull_rst": {
     "DVCC_connections": {
       "U5.3": "C_3V3",
@@ -217,6 +276,7 @@
     "U12": "https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7",
     "prior_U13": "https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=4",
     "U13": "https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf",
-    "Pi": "https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644"
+    "Pi": "https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1626-L1685",
+    "Pi_DT": "https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi#L215-L219"
   }
 }

@@ -20,4 +20,6 @@ Raspberry Pi 5 한 대의 FFC를 한 번에 소켓 하나에 연결한다. JH1�
 3. REFCLK와 PERST#를 같은 시간축에 저장한다. Mini는 전원 정상 후 1 ms, CEM은 100 ms를 적용하며 두 경우 모두 REFCLK 안정 후 100 µs를 측정한다. 호스트가 REFCLK를 늦게 내는 경우도 기록한다. CEM의 국부 전원 손실 시험은 전원 공급원 경보 시험과 함께 실시한다. [CEM 규격 목록](https://pcisig.com/specification-overview/pci-express-cem)
 4. 전류 제한과 커넥터 부하 전압을 확인한 뒤 x1 협상이 가능한 저전력 기준 DUT를 먼저 장착한다. 카드 모델·실장 옵션, `lspci -nn`, `lspci -vv -s <BDF>`, 속도·폭, 커널 오류와 콜드 부팅·웜 재시작 횟수를 기록한다. A3 개발용 FPGA 이미지는 별도 입력이다.
 
+Pi 5 기준 시험은 DUT 전원 선행, microSD 부팅, Gen1부터 시작한다. 호스트 RST_B 지연은 CEM 500 ms, Mini 100 ms를 첫 비교값으로 둔다. 소켓 PERST#와 동시에 기록해 Pi의 첫 링크 확인 구간에 DUT가 해제되는지 확인한다. 설정, 파형 분석기와 배선 검증은 기본형 B1.10 패키지에 있다. [Pi 5 기준 시험 절차](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-perst-release.md#pi-5의-첫-링크-탐색)
+
 공정과 조립 파일은 검토판 데이터다. 실제 Pi 5, 케이블, 각 시험 카드와의 전원·리셋·열거는 초도품에서 검증한다.

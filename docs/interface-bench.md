@@ -84,6 +84,8 @@ PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을
 
 B1.10에서는 U3/U4에 3입력 SN74LVC1G11을 사용하며 소켓별 전원 감시 출력도 리셋의 해제 조건에 들어간다. CEM은 추가로 U12와 고속 리셋 경로를 적용한다. 현행 초도 시험은 B1.10의 절차를 사용한다. [B1.10 PERST# 파형 검사](manufacturing/b1-perst-release.md)
 
+Pi 5 기준 시험은 DUT 전원을 먼저 안정화하고 microSD로 부팅한다. CEM의 U12 지연이 Pi의 첫 링크 확인 구간을 소모할 수 있어 두 리셋을 동시 측정한다. 기준 카드는 Gen1에서 확인한 뒤 Gen2로 올린다. [Pi 5 설정과 소켓 해제 검증](manufacturing/b1-perst-release.md#pi-5의-첫-링크-탐색)
+
 | 경로 | 호스트 입력 | 게이트와 전원 | DUT 측 및 프로브 |
 | --- | --- | --- | --- |
 | Mini | JH1.16 RST_B, JH1.13 PWR_EN | U3 · M_3V3 · C8 100 nF | JM1.22 · TP2 |

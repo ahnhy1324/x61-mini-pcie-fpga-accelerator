@@ -18,7 +18,52 @@ CEM에서 U5는 소켓 3.3 V·12 V와 선택형 AUX를 검사하고 160–240 ms
 
 CEM 감시 문턱은 소켓의 정상 범위 하한 아래에 있다. 예를 들어 U18의 낮은 상승 문턱 10.892 V부터 12 V가 1 V/s로 상승하면 11.04 V까지 약 148 ms 걸린다. 그동안 U5가 이미 허가 상태이고 JG1과 Pi 조건도 먼저 충족되면, U12의 최소 180 ms 지연을 사용하더라도 실제 소켓 전원 유효 이후는 약 **32 ms**만 남는다. 기본 운용에서는 DUT 전원을 먼저 안정화하고 JG1에는 부하 상태의 소켓 전원과 함께 검증한 공급원 PWR_OK를 사용한다. JG1 조기 허가, 느린 램프, Pi 동시 인가 및 전원 복귀의 결과는 가정 없이 소켓에서 잰다. [CEM 전원·클럭 해제 규격](https://whycan.com/files/members/1761/PCIe_CEM_SPEC_R4_V9_12072018_NCB.pdf#page=36) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [B1.10 넷리스트와 계산 예](../data/b1-10-perst-release.json)
 
-REFCLK 차동선은 JH1/JH2에서 각각 JM1/JC1로 연결된다. R5는 CEM에서 CLKREQ#를 LOW로 요청하지만 클럭이 안정되었다는 피드백은 없다. Pi RST_B가 클럭 안정 50 µs 뒤 풀리고 벤치의 전원 타이머가 이미 끝난 경우, 클럭 여유는 약 50 µs에 그친다. Linux 드라이버로 실행하는 벤치에서 이 경우가 보이면 호환 드라이버의 `dtparam=pciex1_tperst_clk_ms=1`을 초기 비교점으로 사용할 수 있다. 같은 OS, Pi EEPROM 버전, 구성을 기록하고 소켓 파형과 정상 Endpoint 링크로 재판정한다. Pi 부트로더 단계와 전원 복귀 직후의 동작은 각각 캡처한다. Linux에서 호스트 PERST# 이후 링크를 기다리는 구간은 전원 유효 이후의 요구 시간과 별개다. [Pi FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=7) · [Pi 호스트 설정](https://github.com/raspberrypi/firmware/blob/master/boot/overlays/README) · [Linux 드라이버 해제 및 링크 대기](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644)
+REFCLK 차동선은 JH1/JH2에서 각각 JM1/JC1로 연결된다. Mini는 JM1.7의 CLKREQ#를 JH1.15로 전달한다. CEM은 R5를 통해 Pi 쪽 JH2.15의 CLKREQ#를 LOW로 요청하고 JC1.B12는 예약 핀으로 개방한다. 두 경로 모두 벤치에 클럭 안정 피드백이 없으므로 실제 파형으로 안정 시점을 확인한다. Pi RST_B가 클럭 안정 50 µs 뒤 풀리고 벤치의 전원 타이머가 이미 끝난 경우, 클럭 여유는 약 50 µs에 그친다. Pi 커널은 링크가 올라오기 전 CLKREQ# 입력을 비활성화하고 링크가 올라오면 다시 구성한다. 링크 후 유휴 상태와 부하 복귀의 REFCLK 유지·복귀도 별도로 확인한다. [Pi FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=7) · [Linux 드라이버 해제 및 CLKREQ# 처리](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1638-L1685)
+
+## Pi 5의 첫 링크 탐색
+
+Raspberry Pi의 `rpi-6.12.y` 드라이버는 물리 RST_B를 해제한 뒤 100 ms를 기다리고, 이후 최대 약 100 ms 동안 링크를 확인한다. 코드의 대기값 합계는 약 **200 ms**다. 커널 스케줄링과 드라이버 판본에 따라 실제 시각은 달라진다. 벤치가 소켓 PERST#를 늦게 해제하면 U12 대기가 이 구간을 소모하고 DUT의 링크 트레이닝에 남는 시간이 줄어든다. 전원·REFCLK 최소 설정 시간을 통과해도 실제 열거에는 실패할 수 있다. [Pi 커널의 리셋 해제와 링크 확인](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1626-L1685)
+
+아래는 CEM 전원을 먼저 안정화해서 U5가 이미 허가했고, Pi PWR_EN과 전원 허가가 계속 HIGH인 경우의 계산이다. 0 ms는 Pi 컨트롤러 내부 리셋 해제다. U12 시작은 CEM 전원이 유효하다는 JG1·U17 조건과 Pi 5 V 감시 조건에 따라 달라지므로 물리 파형을 기록한다.
+
+| U12 시작 | Pi RST_B 해제 | CEM PERST# 해제 | Pi 해제 이후 벤치 지연 | DUT에 남는 명목 시간 |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 ms | 0 ms | 180–420 ms | 180–420 ms | −220 ~ +20 ms |
+| 0 ms | 500 ms | 500 ms | 약 0 ms | 약 200 ms |
+| 100 ms | 500 ms | 500–520 ms | 0–20 ms | 180–200 ms |
+
+첫 CEM 비교는 **DUT 전원 선행 + Pi 5 microSD 콜드 부팅 + Gen1 + 호스트 지연 500 ms**로 한다. Pi와 벤치 전원을 끈 뒤 JH2에 FFC 하나와 Gen1 x1로 동작하는 기준 Endpoint를 장착한다. 전류 제한과 공통 접지를 적용한 DUT 전원을 켜고, 소켓 전원과 JG1 PWR_OK가 안정되면 Pi를 켠다. Mini는 JH1에만 연결하고 기준 카드 및 A3를 각각 시험한다. Mini 비교점은 100 ms부터 시작하고 필요 시 150 ms를 시험한다. Gen1에서 정상 열거와 부하 동작을 확인한 조합은 Gen2에서도 확인한다. [Pi 5 PCIe 설정](https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#enable-pcie) · [U12의 CT=VDD 지연 표](https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7) · [회로 연결과 시간 계산](../data/b1-10-perst-release.json)
+
+```ini
+# Raspberry Pi OS의 /boot/firmware/config.txt, Pi 5에 적용되는 구간
+dtparam=pciex1=on
+dtparam=pciex1_gen=1
+# CEM 500, Mini 100으로 각각 설정
+dtparam=pciex1_tperst_clk_ms=500
+```
+
+설정이 적용된 부팅에서 아래 명령으로 커널과 EEPROM 판본, 외부 컨트롤러의 실제 Device Tree 속성, PCIe 장치와 링크 로그를 남긴다. 확인한 Device Tree 기준으로 외부 FFC는 `pcie@1000110000`과 PCI 도메인 0001이다. DUT의 BDF를 확인한 뒤 `sudo lspci -Dvv -s <DUT BDF>`에서 속도·폭과 오류 상태를 기록한다. 부팅 중 첫 RST_B 펄스와 Linux의 링크 탐색을 한 사건으로 합치지 않는다. B1.10의 DET_WAKE 분압은 Pi에 장치 존재를 알려줄 수 있다. 부트로더와 Linux, 그리고 벤치 전원만 복귀한 상태는 각각의 파형과 로그로 판정한다. [Pi Device Tree 속성 매핑](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi#L211-L219) · [외부 PCIe 주소와 도메인](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm64/boot/dts/broadcom/bcm2712.dtsi#L455-L461) · [Pi DET_WAKE 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=7)
+
+```sh
+uname -r
+vcgencmd bootloader_version
+python3 - <<'PY'
+from pathlib import Path
+
+root = Path('/sys/firmware/devicetree/base')
+host, = root.rglob('pcie@1000110000')
+status = host / 'status'
+print(host, status.read_bytes().rstrip(b'\0').decode() if status.exists() else 'okay (implicit)')
+for name in ('linux,pci-domain', 'max-link-speed', 'brcm,tperst-clk-ms'):
+    prop = host / name
+    print(name, int.from_bytes(prop.read_bytes(), 'big') if prop.exists() else 'absent')
+PY
+lspci -Dnn
+lspci -Dtv
+sudo journalctl -k -b -o short-monotonic | grep -E '1000110000|brcm-pcie|AER:'
+```
+
+CEM에서 500 ms 프로파일도 실패하면 U4.3(U5 출력), U4.6(PWR_EN), U13.1(U17의 빠른 허가), U13.6(U12 출력), U4.1(Pi RST_B)과 JC1.A11의 어느 조건이 마지막인지 확인한다. 기준 기동에서는 U5와 U12의 허가가 Pi RST_B보다 먼저 끝나는 것을 목표로 한다. 500 ms는 전원 선행 시험값이다. 동시 인가와 전원 복귀에서 허가가 늦을 수 있고 Linux가 자동으로 재열거하는지도 실물에서 확인한다. [B1.10 회로도 8쪽](../../review/b1-12v-monitor/B1.10-schematic.pdf#page=8)
 
 ## Mini 소켓의 정상 전압 범위와 리셋 시험
 
@@ -43,15 +88,18 @@ Pi CM5 사용 사례에서는 스위치가 있는 장치의 열거 문제가 `pc
 
 1. CEM은 P2의 TP13–TP14(12 V), TP3–TP4(3.3 V), 사용 시 TP5–TP6(AUX), TP7(PERST#)과 TP10–TP11(REFCLK)을 사용한다. Mini는 TP9과 필요 시 TP11, TP2(PERST#) 및 상면의 M CLK에서 기록한다. Pi RST_B는 CEM U4.1 또는 Mini U3.1에서 읽는다.
 2. 전원과 PERST#는 최대 10 µs 샘플 간격으로 기록하고, REFCLK는 진폭과 주기를 판독할 수 있는 차동 프로브 및 고속 기록을 사용한다. 장시간·고속 기록을 나눴다면 동일한 획득에서 공통 PERST# 에지 또는 동기 기준으로 정렬한다. 정렬과 채널 간 스큐의 합을 시간 오차로 남긴다. REFCLK가 중간에 끊기면 마지막으로 연속 안정 상태에 진입한 시점을 사용한다. 이 타이밍 판정과 규격 부하에서의 지터·진폭 시험은 각각 기록한다.
-3. 전원이 먼저 안정된 기동, Pi와 DUT 동시 인가, JG1만 복귀, 소켓 레일만 늦게 복귀, REFCLK 지연을 각각 캡처한다. 한 번의 해제 이벤트 앞에서 PERST#가 LOW인 구간을 포함하고, 해당 레일 초기 상승 또는 이미 유효했던 충분한 관측 시간을 담는다. 정상 Endpoint의 실제 열거는 P2 전원 계측과 별도로 수행한다. [P2 계측점](b1-cem-power-probe-p2.md) · [Mini/CEM REFCLK 지도](../interface-bench.md#refclk-계측)
+3. 전원이 먼저 안정된 기동, Pi와 DUT 동시 인가, JG1만 복귀, 소켓 레일만 늦게 복귀, REFCLK 지연을 각각 캡처한다. 레일 초기 상승 또는 이미 유효했던 충분한 관측 시간을 담는다. Pi가 리셋을 새로 해제하는 시험은 양쪽 리셋이 LOW였던 구간부터 저장한다. 소켓 해제가 없으면 Pi RST_B의 확실한 상승 뒤 200 ms와 정렬 오차를 넘겨 캡처한다. 벤치 전원만 복귀해 Pi RST_B가 계속 HIGH이면 소켓 설정 시간과 실제 링크 복귀를 판정한다. 정상 Endpoint의 실제 열거는 P2 전원 계측과 별도로 수행하고, 같은 전원·FFC·커널 프로파일의 시험 ID를 기록한다. [P2 계측점](b1-cem-power-probe-p2.md) · [Mini/CEM REFCLK 지도](../interface-bench.md#refclk-계측)
 
-다음은 CEM 전원 우선 기동의 입력 예시다. 실제 CSV는 `time_ns,perst_V,v12_V,v33_V`를 포함해야 한다. 사용 중인 AUX는 `aux_V` 열과 `--aux-error-v`, Mini의 1.5 V는 `v15_V` 열과 `--v15-error-v`를 추가한다. 모든 시간은 같은 획득의 ns로 준다.
+다음은 CEM 전원 우선 기동의 입력 예시다. CSV는 `time_ns,perst_V,v12_V,v33_V,host_rst_V`를 포함한다. 사용 중인 AUX는 `aux_V` 열과 `--aux-error-v`, Mini의 1.5 V는 `v15_V` 열과 `--v15-error-v`를 추가한다. 모든 시간은 같은 획득의 ns로 준다.
 
 ```sh
 python3 scripts/check_b1_perst_release.py release.csv --profile cem \
   --v12-error-v 0.01 --v33-error-v 0.01 --perst-error-v 0.02 --deskew-ns 100 \
+  --host-rst-error-v 0.02 \
   --clk-stable-earliest-ns 549980000 --clk-stable-latest-ns 550000000 \
   --clk-observed-through-ns 551300000 --output release-result.json
 ```
 
 분석기는 마지막 정상 전압 구간의 시작과 소켓 PERST#가 2.0 V 이상이 되는 에지를 샘플과 오차로 묶는다. REFCLK 안정 시점 범위는 원본 고속 파형에서 정해 같은 시간축의 값을 입력한다. 분석기는 각 레일의 정상 범위와 100 ms 또는 1 ms, REFCLK 100 µs를 개별 판정한다. 종료 코드는 통과 0, 위반 1, 경계가 불확도와 겹치거나 관측이 부족하면 2다. 전원 상실 시 500 ns 하강 판정에는 기존 분석기를 사용한다. [리셋 해제 분석기](../../scripts/check_b1_perst_release.py) · [전원 상실 분석기](../../scripts/check_b19_power_loss.py)
+
+`Pi_RST_B_link_wait_screen`은 두 리셋의 2.0 V 도달 구간과 DUT에 남는 명목 시간을 따로 기록한다. `at_or_after_nominal_deadline` 또는 `held_through_nominal_wait`이면 벤치가 명목 구간을 모두 사용한 것이다. `straddles_nominal_deadline`이면 정렬 오차와 샘플 경계를 줄여 다시 확인한다. `socket_before_host`이면 프로브 위치와 전원 상태를 대조한다. `within_nominal_wait`이면 남은 시간이 양수라는 뜻이며 링크 성립과 열거는 로그와 실제 기준 카드로 확인한다. 이 항목은 커널별 진단값이고, 종료 코드는 소켓 전원·클럭의 최소 설정 시간 판정을 나타낸다. 소켓 설정 시간만 검사하려면 분석용 CSV에서 `host_rst_V` 열과 `--host-rst-error-v` 옵션을 함께 생략할 수 있다.

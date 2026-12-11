@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from check_b1_perst_release import POWER_DELAY_NS, CLOCK_DELAY_NS, RAILS
+from check_b1_perst_release import CLOCK_DELAY_NS, PI_LINK_WAIT_NS, POWER_DELAY_NS, RAILS
 from build_b1_12v_monitor_schematic import MINI_RAIL_RESISTORS, U13_MPN, U13_URL
 
 
@@ -20,6 +20,8 @@ GATES = {
     'U13': U13_MPN, 'U14': 'SN74LVC1G07DBVR',
     'U15': 'SN74LVC1G126DBVR', 'U17': '74LVC1G08GV,125', 'U19': 'SN74LVC1G08DBVR',
 }
+CEM_U5_MS = (160, 240)
+CEM_U12_MS = (180, 420)
 EXACT = {
     'C_FAST_RAILS_OK': 'U12.3 U13.1 U17.4',
     'C_SLOT_RAILS_OK': 'U11.4 U17.1',
@@ -39,6 +41,7 @@ EXACT = {
     'C_PI_PERST_N': 'JH2.16 R20.1 U4.1',
     'C_PWR_EN': 'JH2.13 R3.1 TP4.1 U4.6',
     'C_CLKREQ_N': 'JH2.15 R5.1',
+    'C_DET_WAKE': 'JH2.14 R15.1 R4.2 TP6.1 U2.4',
     'C_CLK_P': 'JC1.A13 JH2.4',
     'C_CLK_N': 'JC1.A14 JH2.5',
     'M_RAILS_OK': 'R27.2 U3.3 U6.5',
@@ -48,6 +51,8 @@ EXACT = {
     'M_PI_PERST_N': 'JH1.16 R18.1 U3.1',
     'M_PWR_EN': 'JH1.13 R1.1 TP1.1 U3.6',
     'M_PERST_N': 'JM1.22 R19.1 TP2.1 U3.4',
+    'M_CLKREQ_N': 'JH1.15 JM1.7',
+    'M_DET_WAKE': 'JH1.14 R14.1 R2.2 TP3.1 U1.4',
     'M_CLK_P': 'JH1.4 JM1.13',
     'M_CLK_N': 'JH1.5 JM1.11',
 }
@@ -55,8 +60,9 @@ REQUIRED = {
     'M_3V3': 'TP9.1 U3.5 U6.1 U6.2 U6.3 U6.4 U6.13 U6.14 R28.1 R32.1',
     'M_1V5': 'TP11.1 R30.1 JM1.6 JM1.28 JM1.48',
     'C_3V3': 'U4.5 U5.1 U5.2 U5.3 U5.4 U5.7 U15.5',
-    'PI5V_C': 'R49.1 R51.1 R52.1 U12.6 U13.3 U13.5 U14.5',
-    'GND': 'C12.2 R5.2 R22.1 R27.1 R29.2 R31.2 R50.2 R53.2 U6.6 U13.2',
+    'PI5V_C': 'JH2.2 R4.1 R49.1 R51.1 R52.1 U12.6 U13.3 U13.5 U14.5',
+    'PI5V_M': 'JH1.2 R2.1',
+    'GND': 'C12.2 R5.2 R14.2 R15.2 R22.1 R27.1 R29.2 R31.2 R50.2 R53.2 U6.6 U13.2',
 }
 
 
@@ -111,11 +117,13 @@ def audit(netlist, data_dir):
         assert nets[name] == set(pins.split()), (name, nets[name])
     for name, pins in REQUIRED.items():
         assert set(pins.split()) <= nets[name], name
+    assert nets['unconnected-(JC1E-RSVD-PadB12)'] == {'JC1.B12'}
     for ref, mpn in GATES.items():
         assert parts[ref].findtext("fields/field[@name='MPN']") == mpn, ref
     # TI truth table with IN0 (pin 3) tied high. Inputs in physical pin order 6, 1.
     and_truth = {'00': 0, '01': 0, '10': 0, '11': 1}
-    for ref, nominal in {'R5': '0', 'R49': '95.3k', 'R50': '10.2k', 'R51': '100k',
+    for ref, nominal in {'R2': '3.6k', 'R4': '3.6k', 'R5': '0', 'R14': '6.8k', 'R15': '6.8k',
+                         'R49': '95.3k', 'R50': '10.2k', 'R51': '100k',
                          'R52': '10k', 'R22': '22k', 'R27': '22k', 'C12': '1500pF'}.items():
         assert parts[ref].findtext('value').split()[0] == nominal, ref
     for ref in ('R32', 'R33', 'R47'):
@@ -135,7 +143,7 @@ def audit(netlist, data_dir):
     slow_33, slow_12 = ((valid - trip) / slope for trip, valid, slope in pairs)
 
     def example(rail, clock, host, slow_start, fast_start, flow='cem'):
-        slow_delay, fast_delay = ((160, 180) if flow == 'cem' else (11.4, 0))
+        slow_delay, fast_delay = ((CEM_U5_MS[0], CEM_U12_MS[0]) if flow == 'cem' else (11.4, 0))
         perst = max(host, slow_start + slow_delay, fast_start + fast_delay)
         power_ms, clock_us = perst - rail, 1000 * (perst - clock)
         return {'profile': flow, 'last_socket_rail_valid_ms': rail, 'REFCLK_valid_ms': clock,
@@ -145,8 +153,17 @@ def audit(netlist, data_dir):
                 'power_meets_minimum': power_ms >= POWER_DELAY_NS[flow] / 1e6,
                 'clock_meets_minimum': clock_us >= CLOCK_DELAY_NS / 1000}
 
+    def host_example(u12_start, host_high):
+        # With the CEM rails supplied first, U5 is assumed qualified and
+        # PWR_EN held HIGH. Time zero is the driver's internal reset release.
+        socket_high = [max(host_high, u12_start + corner) for corner in CEM_U12_MS]
+        holdoff = [time - host_high for time in socket_high]
+        return {'U12_start_ms': u12_start, 'Pi_RST_B_high_ms': host_high,
+                'socket_PERST_high_ms': socket_high, 'carrier_holdoff_ms': holdoff,
+                'remaining_nominal_wait_ms': [PI_LINK_WAIT_NS / 1e6 - time for time in reversed(holdoff)]}
+
     return {
-        'board': 'B1.10', 'timers_ms': {'CEM_U5': [160, 240], 'CEM_U12': [180, 420],
+        'board': 'B1.10', 'timers_ms': {'CEM_U5': list(CEM_U5_MS), 'CEM_U12': list(CEM_U12_MS),
                                      'Mini_U6_1500pF_test': [12, 24],
                                      'Mini_U6_5pct_cap_linear_screen': [11.4, 25.2]},
         'checked_connections': EXACT,
@@ -156,6 +173,18 @@ def audit(netlist, data_dir):
             'U5_when_it_controls_release': 160 - power_min, 'U12_when_it_controls_release': 180 - power_min},
         'all_rails_must_be_measured_at_the_connector': True,
         'REFCLK_connections_are_point_to_point_without_clock_valid_path': True,
+        'Pi5_host_release_screen': {
+            'driver_branch': 'Raspberry Pi rpi-6.12.y',
+            'nominal_link_wait_ns_after_RST_B': PI_LINK_WAIT_NS,
+            'CEM_host_CLKREQ_low_net': 'C_CLKREQ_N',
+            'CEM_reserved_B12': 'no connect',
+            'Mini_CLKREQ_passthrough_net': 'M_CLKREQ_N',
+            'assumptions': 'U5 qualified, PWR_EN high, all relevant enables remain high, and negligible gate delay. '
+                           'Time zero is internal controller reset release. U12 start relative to it must be measured.',
+            'no_host_hold_U12_starts_at_internal_release': host_example(0, 0),
+            '500ms_host_hold_U12_starts_at_internal_release': host_example(0, 500),
+            '500ms_host_hold_U12_starts_100ms_late': host_example(100, 500),
+        },
         'U5_U6_local_push_pull_rst': {
             'DVCC_connections': {'U5.3': 'C_3V3', 'U6.3': 'M_3V3'},
             'receiving_pin': {'U5': 'U4.3', 'U6': 'U3.3'},
@@ -187,7 +216,8 @@ def audit(netlist, data_dir):
             'U12': 'https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7',
             'prior_U13': 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=4',
             'U13': U13_URL,
-            'Pi': 'https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644',
+            'Pi': 'https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1626-L1685',
+            'Pi_DT': 'https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm64/boot/dts/broadcom/bcm2712-rpi.dtsi#L215-L219',
         },
     }
 
