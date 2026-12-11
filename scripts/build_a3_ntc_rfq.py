@@ -246,6 +246,8 @@ def section_samples(files, drill):
 
 
 def build(output, budget_output, cli, *, layout_source=SOURCE):
+    from build_a3_ntc_via_coupon import NAME as COUPON, build_coupon
+
     with ZipFile(layout_source) as source, ZipFile(SPI) as prior:
         assert source.testzip() is None
         raw = {key: source.read(key) for key in source.namelist()}
@@ -310,6 +312,9 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
             assert drill['excellon_holes_and_slots'] == 663
             files['Checks/A3-NTC-drill-envelope.json'] = json_bytes(drill)
             section_samples(files, drill)
+            coupon, section_map = build_coupon(work / 'c2', cli, native_path, native, files, drill)
+            files[f'Coupon/{COUPON}.zip'] = coupon
+            files['Drawings/A3-NTC-C2-section-map.png'] = section_map
             assembly = scan('A3 NTC', native_path)
             parts, feeders = current_parts('A3', layout_source, (BOM, (CPL,)))
             assert {row['ref'] for row in assembly['smts']} == {ref for refs in parts.values() for ref in refs}
@@ -356,6 +361,9 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
         output.write_bytes(zip_bytes(files))
         with ZipFile(output) as shipped:
             assert shipped.testzip() is None and set(shipped.namelist()) == files.keys()
+        if output.resolve() == OUTPUT:
+            (REVIEW / f'{COUPON}.zip').write_bytes(coupon)
+            (REVIEW / 'A3-NTC-C2-section-map.png').write_bytes(section_map)
         budget_output.write_bytes(json_bytes(cost))
     return drill, cost
 
