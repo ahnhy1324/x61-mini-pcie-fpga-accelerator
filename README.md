@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**저상형 8층 A3 초도 견적은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 기준으로 합니다.** [최신 초도 제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [KiCad와 제조 검증](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip) · [회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
+**저상형 8층 A3 초도 견적은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 기준으로 합니다.** [최신 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
 최신 PCB는 452개 비아의 동박 여유를 개선했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
 
@@ -47,7 +47,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [최신 A3 KiCad ZIP](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [A3 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf)과 [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)이 있습니다.
+KiCad 9에서 [최신 A3 초도 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [A3 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf)과 [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)이 있습니다.
 
 | 자료 | 내용 |
 |---|---|

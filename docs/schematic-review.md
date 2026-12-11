@@ -2,9 +2,9 @@
 
 초도 제작 검토 기준은 **A3 SPI 초도 17장**과 **B1.10 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.10의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽, 12 V 전용 감시 회로는 10쪽입니다. [A3 초도 PDF](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.10 PDF](../review/b1-12v-monitor/B1.10-schematic.pdf)
 
-A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 KiCad](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 KiCad](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
-저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 배선 검증](data/b1-12v-monitor-checks.json)
+현행 A3 SPI의 XML에는 회로도 부품 315개, 넷 425개가 있고 넷에는 KiCad의 개별 NC 274개가 포함됩니다. 조립 BOM에는 275개 위치가 있습니다. A3와 B1.10의 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 배선 검증](data/b1-12v-monitor-checks.json)
 
 ## 회로도와 견적본 선택
 

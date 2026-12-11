@@ -24,14 +24,17 @@ PROJECTS={
     'card-a3-spi':('hardware/x61_accel_a3/x61_accel.kicad_sch','A3 SPI 초도','x61-accelerator-spi'),
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
     'bench-b19':('hardware/b1-source-power-good/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
+    'bench-b110':('hardware/b1-12v-monitor/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
 }
 PACKAGE_PLOTS={
     'card-a3': ('review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip',
                 'Hardware/Card', 'review/a3-direct-monitor/A3-60R-schematic.pdf', 'A3 60 Ω 초도'),
-    'card-a3-spi': ('review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip',
+    'card-a3-spi': ('review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip',
                     'Hardware/Card', 'review/a3-spi-bias/A3-SPI-bias-schematic.pdf', 'A3 SPI 초도'),
     'bench-b19': ('review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip',
                   'Hardware/Bench', 'review/b1-source-power-good/B1.9-schematic.pdf', 'B1.9 초도'),
+    'bench-b110': ('review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip',
+                   'hardware/b1-12v-monitor', 'review/b1-12v-monitor/B1.10-schematic.pdf', 'B1.10 초도'),
 }
 DESCRIPTIONS={
     'x61_accel':('PCIe 인터페이스와 시트 안내','Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내'),
@@ -60,6 +63,7 @@ DESCRIPTIONS={
     'mini_power_monitor':('Mini PCIe 전원 감시','3.3 V·1.5 V 전원 감시, 옵션 스트랩과 복귀 타이머'),
     'cem_fast_reset':('일반 PCIe 고속 리셋','12 V·3.3 V LT1715와 AUX 비교기, 정밀 기준과 PERST# 구동'),
     'cem_source_power_good':('공급원 전원 정상 입력','JG1 보호와 히스테리시스, 슬롯 전원 감시와 리셋 결합'),
+    'cem_12v_monitor':('일반 PCIe 12 V 저전압 감시','U18 전용 비교기, 12 V 감지점과 PERST# 차단 경로'),
 }
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()

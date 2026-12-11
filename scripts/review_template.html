@@ -32,7 +32,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img id="currentSchematicImage" alt=""><figcaption id="currentSchematicCaption"></figcaption></figure>
 <figure><img src="a3-spi-bias/A3-SPI-bias-bottom.png" alt="A3 SPI 초도 조립의 하면 3D" data-zoom="A3 SPI · 하면 3D"><figcaption>A3 SPI 초도 조립 하면</figcaption></figure>
 </div>
-<div class="card-note"><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf">초도 전체 벡터 PDF</a><a href="a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip">초도 KiCad 프로젝트 ZIP</a><a href="../hardware/x61_accel_a3/x61_accel.kicad_pro">120 Ω 비교 기준 프로젝트</a><a href="../docs/schematic-review.md#usb전원-감시-시트-읽는-순서">USB·전원 감시 시트 안내</a><a href="../docs/manufacturing/a3-usb-first-article.md">외부 USB 전원·EEPROM 초도 시험</a><a href="assets/manufacturing/a3-usb-probe-map.svg">USB 전원 상·하면 프로브 지도</a><a href="assets/manufacturing/a3-usb-charge-overlap.svg">USB 기동 비교 파형</a><a href="../docs/a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유">전원 문턱과 감지 오차</a><a href="assets/manufacturing/a3-rail-sense-probes.svg">하면 전원·GND 계측 위치</a><a href="../docs/manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on">TX 저전압 복귀 시험</a></div>
+<div class="card-note"><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf">초도 전체 벡터 PDF</a><a href="a3-spi-bias/A3-SPI-P2-sheets.pdf">P2 발췌 4·7·8·14·15쪽</a><a href="../docs/a3-review-findings.md">P0–P2 항목별 결과</a><a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">초도 KiCad·제조 ZIP</a><a href="../docs/schematic-review.md#usb전원-감시-시트-읽는-순서">USB·전원 감시 시트 안내</a><a href="../docs/manufacturing/a3-usb-first-article.md">외부 USB 전원·EEPROM 초도 시험</a><a href="assets/manufacturing/a3-usb-probe-map.svg">USB 전원 상·하면 프로브 지도</a><a href="assets/manufacturing/a3-usb-charge-overlap.svg">USB 기동 비교 파형</a><a href="../docs/a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유">전원 문턱과 감지 오차</a><a href="assets/manufacturing/a3-rail-sense-probes.svg">하면 전원·GND 계측 위치</a><a href="../docs/manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on">TX 저전압 복귀 시험</a></div>
 <details id="a3-spi-bias"><summary>Master SPI 풀업과 소켓 여유</summary>
 <p>U6를 4 × 3 mm 플래시로 바꿔 두 0402 풀업의 조립 외곽을 삽입 끝에서 5.76 mm 떨어뜨렸습니다. R171.1 비아에는 충전·평탄화·동 캡을 적용합니다.</p>
 <figure><img src="a3-spi-bias/A3-SPI-bias-CAM.png" alt="U6·R170·R171의 하면 동박·마스크·페이스트·실크·드릴" data-zoom="A3 Master SPI 풀업"><figcaption>하면 CAM 확대</figcaption></figure>
@@ -103,6 +103,8 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <details id="b1-12v-monitor" open>
 <summary>B1.10 벤치 · 12 V 저전압 감지</summary>
 <p>4층 캐리어의 전용 12 V 감지부에서 U18과 바이패스 C27을 같은 면에 배치했다. C27에서 U18 전원 핀까지 1.746 mm다. ERC·DRC·미연결 0건이며 실물 PERST# 타이밍 시험이 남았다.</p>
+<div class="viewer-top"><label for="currentBenchSchematicView">B1.10 회로도 시트</label><select id="currentBenchSchematicView"></select></div>
+<figure><img id="currentBenchSchematicImage" alt=""><figcaption id="currentBenchSchematicCaption"></figcaption></figure>
 <div class="grid">
 <figure><img src="b1-12v-monitor/B1.10-top.png" alt="B1.10 캐리어 상면 3D" data-zoom="B1.10 상면"><figcaption>상면 3D</figcaption></figure>
 <figure><img src="b1-12v-monitor/B1.10-bottom.png" alt="B1.10 캐리어 하면 3D와 12 V 감지부" data-zoom="B1.10 하면"><figcaption>하면 3D</figcaption></figure>
@@ -115,21 +117,19 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img src="b1-12v-monitor/B1.10-channel-map.png" alt="B1.10 Mini PCIe와 일반 PCIe 소켓의 TX, RX, REFCLK 및 Mini USB 제조 거버 배선" data-zoom="B1.10 PCIe·REFCLK CAM"><figcaption>두 소켓의 PCIe·REFCLK와 Mini USB 배선</figcaption></figure>
 </div>
 <div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf">10장 회로도</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=10">12 V 회로</a><a href="b1-12v-monitor/B1.10-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-12v-monitor.md">설계 근거와 결과</a><a href="../docs/manufacturing/b1-perst-release.md">PERST# 해제·REFCLK 판정</a><a href="../docs/data/b1-12v-monitor-checks.json">검증 데이터</a><a href="../docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적">수량별 견적</a></div>
-<div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf#page=7">Mini 3.3 V·1.5 V 감지 회로</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=8">CEM 3.3 V·AUX 감지 회로</a><a href="../docs/manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험">FFC 5 V와 부분 전원 시험</a></div>
+<div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf#page=7">Mini 3.3 V·1.5 V 감지 회로</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=6">CEM 전원 감시</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=8">CEM 고속 리셋·3.3 V·AUX 비교기</a><a href="../docs/manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험">FFC 5 V와 부분 전원 시험</a></div>
 <div class="grid">
-<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 장착</figcaption></figure>
+<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3 SPI 초도판, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 SPI 초도판 장착</figcaption></figure>
 <figure><img src="b1-12v-monitor/mechanics/assembly-cem-oblique.png" alt="CEM 위치의 B1.10과 Pi 5, 지지 브래킷" data-zoom="B1.10 CEM 조립"><figcaption>일반 PCIe · 반투명 카드는 공간 확인용</figcaption></figure>
 </div>
 <div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">Mini 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">베이스 간격과 FFC 치수</a></div>
 </details>
-<details id="b1-source-power-good" open><summary>B1.9 제조 검토 · 공급원 전원 상실 예고</summary>
+<details id="b1-source-power-good"><summary>이전 B1.9 · 공급원 전원 상실 예고</summary>
 <p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">동기 파형 판정</a></p>
 <div class="gallery">
 <figure><img src="b1-source-power-good/B1.9-top.png" alt="B1.9 캐리어 상면과 JG1" data-zoom="B1.9 · PCB 상면"><figcaption>4층 캐리어 상면</figcaption></figure>
 <figure><img src="b1-source-power-good/B1.9-registered-cam.svg" alt="JG1과 전원 정상 입력의 거버·드릴 중첩" data-zoom="B1.9 · 전원 상실 입력 CAM"><figcaption>JG1과 고속 리셋 경로</figcaption></figure>
 </div>
-<div class="viewer-top"><label for="currentBenchSchematicView">B1.9 회로도 시트</label><select id="currentBenchSchematicView"></select></div>
-<figure><img id="currentBenchSchematicImage" alt=""><figcaption id="currentBenchSchematicCaption"></figcaption></figure>
 <div class="card-note"><a href="b1-source-power-good/B1.9-schematic.pdf">9장 벡터 회로도</a><a href="b1-source-power-good/B1.9-schematic.pdf#page=9">공급원 입력 회로</a><a href="../docs/manufacturing/b1-source-power-good.md#pi-5-v-상실-시-perst-방전">Pi 5 V 상실 시 PERST#</a><a href="b1-source-power-good/B1.9-bottom.png">하면 3D</a><a href="b1-source-power-good/B1.9-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-source-power-good.md">회로·계측·제조</a><a href="../docs/data/b1-source-power-good-checks.json">검증 데이터</a></div>
 <div class="card-note"><a href="b1-source-power-good/B1.9-ATX-power.svg">ATX 24핀 · JP2 · JG1 연결도</a><a href="../docs/manufacturing/b1-atx-power-harness.md">하네스 결선과 P1 전원 시험</a></div>
 <div class="gallery">
@@ -258,7 +258,7 @@ function wireSchematicViewer(prefix, project, defaultPage) {
   show();
 }
 wireSchematicViewer('currentSchematic',cardSheets,1);
-wireSchematicViewer('currentBenchSchematic',review.currentBenchSchematics,9);
+wireSchematicViewer('currentBenchSchematic',review.currentBenchSchematics,10);
 function showCardArtwork(){
   const artwork=cardArtwork[Number($('currentArtworkView').value)];
   setImage('currentArtworkImage',artwork.path,'저상형 A3 · '+artwork.label);

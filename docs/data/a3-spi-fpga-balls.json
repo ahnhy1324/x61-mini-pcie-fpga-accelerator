@@ -1,0 +1,5609 @@
+{
+  "part": "LFE5UM-25F-8BG381C",
+  "pcb_sha256": "44c9fdc1194792feed1ed113b17e12716a25ecea790750baafe53d2dd0bf56fa",
+  "netlist_sha256": "be9e5bbe892cd80911f2c0802160412b41d9ef1167b9d4a37dca2efd4c30d18b",
+  "vendor_csv_sha256": {
+    "pinout_50490": "ad6a2d57caef417f9f53d372cb1b0bdcaaa51429ea2f03e0d41a1082b829ec15",
+    "migration_50488": "331c9394357b42cdab099a15aad862dbd9428386559692a669b832a500df37a6",
+    "migration_52309": "c98019fc5ae4c3b09f87d7d4408947485043644ff0eff8c0e1d9239031644a5e"
+  },
+  "source_sheets_sha256": {
+    "configuration.kicad_sch": "d7f7e247ce4caa2a4d0178f9316efbe0be0c42e86ab18e2dcff6b3e59d2085e0",
+    "debug.kicad_sch": "e31612458d1cef0d5b14c141f11f3de2cacdb4c282d7faef7e4c0e2870d206c6",
+    "decoupling.kicad_sch": "e21bcbd4a9984e7d9d517944d2d82f8f8a9bce83ab53d9c05931c23e9595890e",
+    "filters.kicad_sch": "aeb1d9fef5962b235346590947f47b222cde22dd49e2785527240f1faa6f4206",
+    "fpga_supply.kicad_sch": "9e0fd4e00b85436982ae8686d6d470c8e0758ae2b5e3de88b46b61faee420cae",
+    "power.kicad_sch": "8736c324f58c066faa08ecabd59e0e959d18e406548f5c8ab204f9bccf6fe0ab",
+    "power_kelvin.kicad_sch": "b05e3df17d961260bb54b7eb227d13b054316556c55131a0f5c7fd46f4fc23ec",
+    "power_sense_analog.kicad_sch": "3833bcf9c4262beeb221626e1b2e0956e7202b28426bd087de3c3d9f2a3476c5",
+    "power_sense_main.kicad_sch": "a329bfad86dfe6e02668e8062c0ec93f73e1a33a6ee6bfbc2c68630ad2ce3260",
+    "power_sequence.kicad_sch": "f9bd61b9b17b681307b23f15a3cdfdce03311cc3e0d59f6a24a743bea95fd534",
+    "source_selection.kicad_sch": "15e492d5e8157641138b43b881662643e1cbe443b29e030cd3a33c9ee91318af",
+    "unused_io.kicad_sch": "a9f973126e3cb9cbb70035ab0def7fe0aa0ef827d642e82b1f8a60a5a66c2d01",
+    "unused_io_2.kicad_sch": "60987ab6e9957be8f0afbae094e62fd873b491620e72b8502a2f8b7b9c089b37",
+    "usb_bridge.kicad_sch": "ea851203004e5cb72c1ed00f081040b965828b411d42076bf4cdd9fe84617294",
+    "usb_jtag.kicad_sch": "4ff4ea92cfbb9499439018cc2a2c393425ef833d5e846de366fdd02146203902",
+    "usb_port.kicad_sch": "90afab26e03f2b2b303c4e7cd876d5932c3a6f402d34cae9a8ae59c1e1b96ef6",
+    "x61_accel.kicad_sch": "59eedad2f5fd187de52926dce022cd813a6a44ae29766348dbb80def8c5eecd4"
+  },
+  "top_view_origin_mm": [
+    115.0,
+    100.0
+  ],
+  "pitch_mm": 0.8,
+  "ball_count": 381,
+  "open_land_count": 222,
+  "ball_categories": {
+    "unused_io": 191,
+    "dedicated_nc": 26,
+    "ground": 85,
+    "supply": 49,
+    "signal": 23,
+    "unused_serdes_open": 3,
+    "reserved": 2,
+    "unused_serdes_rx_ground": 2
+  },
+  "bonded_io_bank_power_counts": {
+    "VCCIO0": 2,
+    "VCCIO1": 2,
+    "VCCIO7": 3,
+    "VCCIO2": 3,
+    "VCCIO6": 3,
+    "VCCIO3": 3,
+    "VCCIO8": 2
+  },
+  "rails": {
+    "GND": {
+      "source_or_probe_pad": "TP11.1",
+      "fpga_balls": [
+        "B7",
+        "B14",
+        "C19",
+        "D4",
+        "F7",
+        "F8",
+        "F13",
+        "F14",
+        "G4",
+        "G6",
+        "G7",
+        "G8",
+        "G9",
+        "G10",
+        "G11",
+        "G12",
+        "G13",
+        "G14",
+        "G15",
+        "G17",
+        "H19",
+        "J2",
+        "J7",
+        "J9",
+        "J10",
+        "J11",
+        "J12",
+        "J14",
+        "K6",
+        "K7",
+        "K9",
+        "K10",
+        "K11",
+        "K12",
+        "K14",
+        "K15",
+        "L9",
+        "L10",
+        "L11",
+        "L12",
+        "M2",
+        "M7",
+        "M9",
+        "M10",
+        "M11",
+        "M12",
+        "M14",
+        "M16",
+        "N6",
+        "N7",
+        "N14",
+        "N15",
+        "P7",
+        "P8",
+        "P11",
+        "P12",
+        "P13",
+        "P14",
+        "R19",
+        "U7",
+        "U8",
+        "U9",
+        "U10",
+        "U11",
+        "U12",
+        "U13",
+        "U14",
+        "V5",
+        "V6",
+        "V7",
+        "V8",
+        "V9",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16",
+        "V19",
+        "V20",
+        "W6",
+        "W7",
+        "W12",
+        "W15",
+        "W16",
+        "W19",
+        "Y7",
+        "Y8"
+      ],
+      "all_connected_pads": 348,
+      "positive_connected_zone_islands_by_layer": {
+        "F.Cu": 4,
+        "In6.Cu": 1,
+        "In1.Cu": 2
+      },
+      "verified_bypass": null
+    },
+    "CORE_1V1": {
+      "source_or_probe_pad": "L2.2",
+      "fpga_balls": [
+        "H8",
+        "H9",
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "J8",
+        "J13",
+        "K8",
+        "K13",
+        "L8",
+        "L13",
+        "M8",
+        "M13",
+        "N8",
+        "N9",
+        "N10",
+        "N11",
+        "N12",
+        "N13"
+      ],
+      "all_connected_pads": 51,
+      "positive_connected_zone_islands_by_layer": {
+        "F.Cu": 1,
+        "In5.Cu": 1,
+        "In3.Cu": 8
+      },
+      "verified_bypass": "C71"
+    },
+    "IO_1V8": {
+      "source_or_probe_pad": "L1.2",
+      "fpga_balls": [
+        "F9",
+        "F10",
+        "F11",
+        "F12",
+        "H6",
+        "H7",
+        "H14",
+        "H15",
+        "J6",
+        "J15",
+        "L6",
+        "L7",
+        "L14",
+        "L15",
+        "M6",
+        "M15",
+        "P9",
+        "P10"
+      ],
+      "all_connected_pads": 89,
+      "positive_connected_zone_islands_by_layer": {
+        "In5.Cu": 1,
+        "In4.Cu": 22
+      },
+      "verified_bypass": "C74"
+    },
+    "AUX_2V5": {
+      "source_or_probe_pad": "FB1.2",
+      "fpga_balls": [
+        "F6",
+        "F15",
+        "P6",
+        "P15"
+      ],
+      "all_connected_pads": 11,
+      "positive_connected_zone_islands_by_layer": {
+        "In5.Cu": 1
+      },
+      "verified_bypass": "C73"
+    },
+    "SERDES_1V1": {
+      "source_or_probe_pad": "FB3.2",
+      "fpga_balls": [
+        "T6",
+        "U6"
+      ],
+      "all_connected_pads": 7,
+      "positive_connected_zone_islands_by_layer": {
+        "In5.Cu": 4,
+        "In2.Cu": 1
+      },
+      "verified_bypass": "C81"
+    },
+    "SERDES_2V5": {
+      "source_or_probe_pad": "FB2.2",
+      "fpga_balls": [
+        "V10",
+        "V11"
+      ],
+      "all_connected_pads": 7,
+      "positive_connected_zone_islands_by_layer": {},
+      "verified_bypass": "C83"
+    },
+    "RX_1V1": {
+      "source_or_probe_pad": "FB4.2",
+      "fpga_balls": [
+        "T8"
+      ],
+      "all_connected_pads": 5,
+      "positive_connected_zone_islands_by_layer": {},
+      "verified_bypass": "C79"
+    },
+    "TX_1V1": {
+      "source_or_probe_pad": "FB5.2",
+      "fpga_balls": [
+        "T7",
+        "T10"
+      ],
+      "all_connected_pads": 8,
+      "positive_connected_zone_islands_by_layer": {},
+      "verified_bypass": "C80"
+    }
+  },
+  "balls": [
+    {
+      "ball": "A2",
+      "function": "PL14A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL14B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        92.4
+      ]
+    },
+    {
+      "ball": "A3",
+      "function": "PL5C",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL5D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        92.4
+      ]
+    },
+    {
+      "ball": "A4",
+      "function": "PL2A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL2B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        92.4
+      ]
+    },
+    {
+      "ball": "A5",
+      "function": "PL2B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL2A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        92.4
+      ]
+    },
+    {
+      "ball": "A6",
+      "function": "PT4A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT4B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        111.4,
+        92.4
+      ]
+    },
+    {
+      "ball": "A7",
+      "function": "PT18A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT18B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        112.2,
+        92.4
+      ]
+    },
+    {
+      "ball": "A8",
+      "function": "PT18B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT18A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        92.4
+      ]
+    },
+    {
+      "ball": "A9",
+      "function": "PT24A",
+      "bank": "0",
+      "dual_function": "GR_PCLK0_1",
+      "differential": "True_OF_PT24B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        92.4
+      ]
+    },
+    {
+      "ball": "A10",
+      "function": "PT27A",
+      "bank": "0",
+      "dual_function": "PCLKT0_1",
+      "differential": "True_OF_PT27B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        92.4
+      ]
+    },
+    {
+      "ball": "A11",
+      "function": "PT27B",
+      "bank": "0",
+      "dual_function": "PCLKC0_1",
+      "differential": "Comp_OF_PT27A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        92.4
+      ]
+    },
+    {
+      "ball": "A12",
+      "function": "PT40A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT40B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        92.4
+      ]
+    },
+    {
+      "ball": "A13",
+      "function": "PT40B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT40A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        92.4
+      ]
+    },
+    {
+      "ball": "A14",
+      "function": "PT47A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT47B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        92.4
+      ]
+    },
+    {
+      "ball": "A15",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        92.4
+      ]
+    },
+    {
+      "ball": "A16",
+      "function": "PT56A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT56B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        92.4
+      ]
+    },
+    {
+      "ball": "A17",
+      "function": "PT62A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT62B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        92.4
+      ]
+    },
+    {
+      "ball": "A18",
+      "function": "PT65A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT65B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        92.4
+      ]
+    },
+    {
+      "ball": "A19",
+      "function": "PT67A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT67B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        92.4
+      ]
+    },
+    {
+      "ball": "B1",
+      "function": "PL14B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL14A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        93.2
+      ]
+    },
+    {
+      "ball": "B2",
+      "function": "PL14C",
+      "bank": "7",
+      "dual_function": "VREF1_7",
+      "differential": "True_OF_PL14D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        93.2
+      ]
+    },
+    {
+      "ball": "B3",
+      "function": "PL5D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL5C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        93.2
+      ]
+    },
+    {
+      "ball": "B4",
+      "function": "PL5B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL5A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        93.2
+      ]
+    },
+    {
+      "ball": "B5",
+      "function": "PL2C",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL2D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        93.2
+      ]
+    },
+    {
+      "ball": "B6",
+      "function": "PT4B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT4A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        111.4,
+        93.2
+      ]
+    },
+    {
+      "ball": "B7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        93.2
+      ]
+    },
+    {
+      "ball": "B8",
+      "function": "PT15B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT15A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        93.2
+      ]
+    },
+    {
+      "ball": "B9",
+      "function": "PT22A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT22B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        93.2
+      ]
+    },
+    {
+      "ball": "B10",
+      "function": "PT24B",
+      "bank": "0",
+      "dual_function": "GR_PCLK0_0",
+      "differential": "Comp_OF_PT24A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        93.2
+      ]
+    },
+    {
+      "ball": "B11",
+      "function": "PT29A",
+      "bank": "0",
+      "dual_function": "PCLKT0_0",
+      "differential": "True_OF_PT29B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        93.2
+      ]
+    },
+    {
+      "ball": "B12",
+      "function": "PT35A",
+      "bank": "1",
+      "dual_function": "PCLKT1_0",
+      "differential": "True_OF_PT35B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        93.2
+      ]
+    },
+    {
+      "ball": "B13",
+      "function": "PT42A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT42B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        93.2
+      ]
+    },
+    {
+      "ball": "B14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        93.2
+      ]
+    },
+    {
+      "ball": "B15",
+      "function": "PT51A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT51B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        93.2
+      ]
+    },
+    {
+      "ball": "B16",
+      "function": "PT56B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT56A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        93.2
+      ]
+    },
+    {
+      "ball": "B17",
+      "function": "PT60A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT60B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        93.2
+      ]
+    },
+    {
+      "ball": "B18",
+      "function": "PT62B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT62A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        93.2
+      ]
+    },
+    {
+      "ball": "B19",
+      "function": "PT65B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT65A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        93.2
+      ]
+    },
+    {
+      "ball": "B20",
+      "function": "PT67B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT67A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        93.2
+      ]
+    },
+    {
+      "ball": "C1",
+      "function": "PL17A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL17B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        94.0
+      ]
+    },
+    {
+      "ball": "C2",
+      "function": "PL14D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL14C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        94.0
+      ]
+    },
+    {
+      "ball": "C3",
+      "function": "PL8C",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL8D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        94.0
+      ]
+    },
+    {
+      "ball": "C4",
+      "function": "PL5A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL5B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        94.0
+      ]
+    },
+    {
+      "ball": "C5",
+      "function": "PL2D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL2C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        94.0
+      ]
+    },
+    {
+      "ball": "C6",
+      "function": "PT11A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT11B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        111.4,
+        94.0
+      ]
+    },
+    {
+      "ball": "C7",
+      "function": "PT11B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT11A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        112.2,
+        94.0
+      ]
+    },
+    {
+      "ball": "C8",
+      "function": "PT15A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT15B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        94.0
+      ]
+    },
+    {
+      "ball": "C9",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        94.0
+      ]
+    },
+    {
+      "ball": "C10",
+      "function": "PT22B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT22A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        94.0
+      ]
+    },
+    {
+      "ball": "C11",
+      "function": "PT29B",
+      "bank": "0",
+      "dual_function": "PCLKC0_0",
+      "differential": "Comp_OF_PT29A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        94.0
+      ]
+    },
+    {
+      "ball": "C12",
+      "function": "PT35B",
+      "bank": "1",
+      "dual_function": "PCLKC1_0",
+      "differential": "Comp_OF_PT35A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        94.0
+      ]
+    },
+    {
+      "ball": "C13",
+      "function": "PT42B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT42A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        94.0
+      ]
+    },
+    {
+      "ball": "C14",
+      "function": "PT47B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT47A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        94.0
+      ]
+    },
+    {
+      "ball": "C15",
+      "function": "PT51B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT51A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        94.0
+      ]
+    },
+    {
+      "ball": "C16",
+      "function": "PT58A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT58B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        94.0
+      ]
+    },
+    {
+      "ball": "C17",
+      "function": "PT60B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT60A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        94.0
+      ]
+    },
+    {
+      "ball": "C18",
+      "function": "PR2A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR2B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        94.0
+      ]
+    },
+    {
+      "ball": "C19",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        121.8,
+        94.0
+      ]
+    },
+    {
+      "ball": "C20",
+      "function": "PR14A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR14B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        94.0
+      ]
+    },
+    {
+      "ball": "D1",
+      "function": "PL17B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL17A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        94.8
+      ]
+    },
+    {
+      "ball": "D2",
+      "function": "PL17C",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL17D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        94.8
+      ]
+    },
+    {
+      "ball": "D3",
+      "function": "PL8D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL8C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        94.8
+      ]
+    },
+    {
+      "ball": "D4",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        109.8,
+        94.8
+      ]
+    },
+    {
+      "ball": "D5",
+      "function": "PL8B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL8A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        94.8
+      ]
+    },
+    {
+      "ball": "D6",
+      "function": "PT6B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT6A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        111.4,
+        94.8
+      ]
+    },
+    {
+      "ball": "D7",
+      "function": "PT9B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT9A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        112.2,
+        94.8
+      ]
+    },
+    {
+      "ball": "D8",
+      "function": "PT13B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT13A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        94.8
+      ]
+    },
+    {
+      "ball": "D9",
+      "function": "PT20A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT20B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        94.8
+      ]
+    },
+    {
+      "ball": "D10",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        94.8
+      ]
+    },
+    {
+      "ball": "D11",
+      "function": "PT33A",
+      "bank": "1",
+      "dual_function": "PCLKT1_1",
+      "differential": "True_OF_PT33B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        94.8
+      ]
+    },
+    {
+      "ball": "D12",
+      "function": "PT38A",
+      "bank": "1",
+      "dual_function": "GR_PCLK1_0",
+      "differential": "True_OF_PT38B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        94.8
+      ]
+    },
+    {
+      "ball": "D13",
+      "function": "PT44A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT44B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        94.8
+      ]
+    },
+    {
+      "ball": "D14",
+      "function": "PT49A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT49B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        94.8
+      ]
+    },
+    {
+      "ball": "D15",
+      "function": "PT53A",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "True_OF_PT53B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        94.8
+      ]
+    },
+    {
+      "ball": "D16",
+      "function": "PT58B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT58A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        94.8
+      ]
+    },
+    {
+      "ball": "D17",
+      "function": "PR2B",
+      "bank": "2",
+      "dual_function": "S0_IN",
+      "differential": "Comp_OF_PR2A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        94.8
+      ]
+    },
+    {
+      "ball": "D18",
+      "function": "PR5A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR5B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        94.8
+      ]
+    },
+    {
+      "ball": "D19",
+      "function": "PR14B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR14A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        94.8
+      ]
+    },
+    {
+      "ball": "D20",
+      "function": "PR14C",
+      "bank": "2",
+      "dual_function": "VREF1_2",
+      "differential": "True_OF_PR14D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        94.8
+      ]
+    },
+    {
+      "ball": "E1",
+      "function": "PL17D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL17C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        95.6
+      ]
+    },
+    {
+      "ball": "E2",
+      "function": "PL23D",
+      "bank": "7",
+      "dual_function": "PCLKC7_0",
+      "differential": "Comp_OF_PL23C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        95.6
+      ]
+    },
+    {
+      "ball": "E3",
+      "function": "PL11B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL11A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        95.6
+      ]
+    },
+    {
+      "ball": "E4",
+      "function": "PL8A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL8B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        95.6
+      ]
+    },
+    {
+      "ball": "E5",
+      "function": "PL11C",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL11D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        95.6
+      ]
+    },
+    {
+      "ball": "E6",
+      "function": "PT6A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT6B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        111.4,
+        95.6
+      ]
+    },
+    {
+      "ball": "E7",
+      "function": "PT9A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT9B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        112.2,
+        95.6
+      ]
+    },
+    {
+      "ball": "E8",
+      "function": "PT13A",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "True_OF_PT13B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        95.6
+      ]
+    },
+    {
+      "ball": "E9",
+      "function": "PT20B",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT20A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        95.6
+      ]
+    },
+    {
+      "ball": "E10",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        95.6
+      ]
+    },
+    {
+      "ball": "E11",
+      "function": "PT33B",
+      "bank": "1",
+      "dual_function": "PCLKC1_1",
+      "differential": "Comp_OF_PT33A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        95.6
+      ]
+    },
+    {
+      "ball": "E12",
+      "function": "PT38B",
+      "bank": "1",
+      "dual_function": "GR_PCLK1_1",
+      "differential": "Comp_OF_PT38A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        95.6
+      ]
+    },
+    {
+      "ball": "E13",
+      "function": "PT44B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT44A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        95.6
+      ]
+    },
+    {
+      "ball": "E14",
+      "function": "PT49B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT49A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        95.6
+      ]
+    },
+    {
+      "ball": "E15",
+      "function": "PT53B",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "Comp_OF_PT53A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        95.6
+      ]
+    },
+    {
+      "ball": "E16",
+      "function": "PR2C",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR2D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        95.6
+      ]
+    },
+    {
+      "ball": "E17",
+      "function": "PR5B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR5A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        95.6
+      ]
+    },
+    {
+      "ball": "E18",
+      "function": "PR5C",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR5D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        95.6
+      ]
+    },
+    {
+      "ball": "E19",
+      "function": "PR14D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR14C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        95.6
+      ]
+    },
+    {
+      "ball": "E20",
+      "function": "PR17A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR17B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        95.6
+      ]
+    },
+    {
+      "ball": "F1",
+      "function": "PL26B",
+      "bank": "6",
+      "dual_function": "PCLKC6_1",
+      "differential": "Comp_OF_PL26A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        96.4
+      ]
+    },
+    {
+      "ball": "F2",
+      "function": "PL23C",
+      "bank": "7",
+      "dual_function": "PCLKT7_0",
+      "differential": "True_OF_PL23D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        96.4
+      ]
+    },
+    {
+      "ball": "F3",
+      "function": "PL23B",
+      "bank": "7",
+      "dual_function": "PCLKC7_1",
+      "differential": "Comp_OF_PL23A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        96.4
+      ]
+    },
+    {
+      "ball": "F4",
+      "function": "PL11A",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "True_OF_PL11B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        96.4
+      ]
+    },
+    {
+      "ball": "F5",
+      "function": "PL11D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL11C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        96.4
+      ]
+    },
+    {
+      "ball": "F6",
+      "function": "VCCAUX",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "AUX_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        96.4
+      ]
+    },
+    {
+      "ball": "F7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        96.4
+      ]
+    },
+    {
+      "ball": "F8",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        96.4
+      ]
+    },
+    {
+      "ball": "F9",
+      "function": "VCCIO0",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        96.4
+      ]
+    },
+    {
+      "ball": "F10",
+      "function": "VCCIO0",
+      "bank": "0",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        96.4
+      ]
+    },
+    {
+      "ball": "F11",
+      "function": "VCCIO1",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        96.4
+      ]
+    },
+    {
+      "ball": "F12",
+      "function": "VCCIO1",
+      "bank": "1",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        96.4
+      ]
+    },
+    {
+      "ball": "F13",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        96.4
+      ]
+    },
+    {
+      "ball": "F14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        96.4
+      ]
+    },
+    {
+      "ball": "F15",
+      "function": "VCCAUX",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "AUX_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        96.4
+      ]
+    },
+    {
+      "ball": "F16",
+      "function": "PR2D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR2C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        96.4
+      ]
+    },
+    {
+      "ball": "F17",
+      "function": "PR8A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR8B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        96.4
+      ]
+    },
+    {
+      "ball": "F18",
+      "function": "PR5D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR5C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        96.4
+      ]
+    },
+    {
+      "ball": "F19",
+      "function": "PR17B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR17A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        96.4
+      ]
+    },
+    {
+      "ball": "F20",
+      "function": "PR17C",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR17D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        96.4
+      ]
+    },
+    {
+      "ball": "G1",
+      "function": "PL26D",
+      "bank": "6",
+      "dual_function": "PCLKC6_0",
+      "differential": "Comp_OF_PL26C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        97.2
+      ]
+    },
+    {
+      "ball": "G2",
+      "function": "PL26A",
+      "bank": "6",
+      "dual_function": "PCLKT6_1",
+      "differential": "True_OF_PL26B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        97.2
+      ]
+    },
+    {
+      "ball": "G3",
+      "function": "PL23A",
+      "bank": "7",
+      "dual_function": "PCLKT7_1",
+      "differential": "True_OF_PL23B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        97.2
+      ]
+    },
+    {
+      "ball": "G4",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        109.8,
+        97.2
+      ]
+    },
+    {
+      "ball": "G5",
+      "function": "PL20B",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL20A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        97.2
+      ]
+    },
+    {
+      "ball": "G6",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        97.2
+      ]
+    },
+    {
+      "ball": "G7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        97.2
+      ]
+    },
+    {
+      "ball": "G8",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        97.2
+      ]
+    },
+    {
+      "ball": "G9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        97.2
+      ]
+    },
+    {
+      "ball": "G10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        97.2
+      ]
+    },
+    {
+      "ball": "G11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        97.2
+      ]
+    },
+    {
+      "ball": "G12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        97.2
+      ]
+    },
+    {
+      "ball": "G13",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        97.2
+      ]
+    },
+    {
+      "ball": "G14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        97.2
+      ]
+    },
+    {
+      "ball": "G15",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        97.2
+      ]
+    },
+    {
+      "ball": "G16",
+      "function": "PR8C",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR8D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        97.2
+      ]
+    },
+    {
+      "ball": "G17",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        120.2,
+        97.2
+      ]
+    },
+    {
+      "ball": "G18",
+      "function": "PR8B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR8A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        97.2
+      ]
+    },
+    {
+      "ball": "G19",
+      "function": "PR20A",
+      "bank": "2",
+      "dual_function": "GR_PCLK2_1",
+      "differential": "True_OF_PR20B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        97.2
+      ]
+    },
+    {
+      "ball": "G20",
+      "function": "PR17D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR17C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        97.2
+      ]
+    },
+    {
+      "ball": "H1",
+      "function": "PL32C",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL32D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        98.0
+      ]
+    },
+    {
+      "ball": "H2",
+      "function": "PL26C",
+      "bank": "6",
+      "dual_function": "PCLKT6_0",
+      "differential": "True_OF_PL26D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        98.0
+      ]
+    },
+    {
+      "ball": "H3",
+      "function": "PL20D",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL20C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        98.0
+      ]
+    },
+    {
+      "ball": "H4",
+      "function": "PL20A",
+      "bank": "7",
+      "dual_function": "GR_PCLK7_1",
+      "differential": "True_OF_PL20B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        98.0
+      ]
+    },
+    {
+      "ball": "H5",
+      "function": "PL20C",
+      "bank": "7",
+      "dual_function": "GR_PCLK7_0",
+      "differential": "True_OF_PL20D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        98.0
+      ]
+    },
+    {
+      "ball": "H6",
+      "function": "VCCIO7",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        98.0
+      ]
+    },
+    {
+      "ball": "H7",
+      "function": "VCCIO7",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        98.0
+      ]
+    },
+    {
+      "ball": "H8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        98.0
+      ]
+    },
+    {
+      "ball": "H9",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        98.0
+      ]
+    },
+    {
+      "ball": "H10",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        98.0
+      ]
+    },
+    {
+      "ball": "H11",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        98.0
+      ]
+    },
+    {
+      "ball": "H12",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        98.0
+      ]
+    },
+    {
+      "ball": "H13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        98.0
+      ]
+    },
+    {
+      "ball": "H14",
+      "function": "VCCIO2",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        98.0
+      ]
+    },
+    {
+      "ball": "H15",
+      "function": "VCCIO2",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        98.0
+      ]
+    },
+    {
+      "ball": "H16",
+      "function": "PR8D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR8C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        98.0
+      ]
+    },
+    {
+      "ball": "H17",
+      "function": "PR11B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR11A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        98.0
+      ]
+    },
+    {
+      "ball": "H18",
+      "function": "PR11A",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR11B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        98.0
+      ]
+    },
+    {
+      "ball": "H19",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        121.8,
+        98.0
+      ]
+    },
+    {
+      "ball": "H20",
+      "function": "PR20B",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR20A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        98.0
+      ]
+    },
+    {
+      "ball": "J1",
+      "function": "PL32B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL32A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        98.8
+      ]
+    },
+    {
+      "ball": "J2",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        108.2,
+        98.8
+      ]
+    },
+    {
+      "ball": "J3",
+      "function": "PL29C",
+      "bank": "6",
+      "dual_function": "GR_PCLK6_1",
+      "differential": "True_OF_PL29D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        98.8
+      ]
+    },
+    {
+      "ball": "J4",
+      "function": "PL29A",
+      "bank": "6",
+      "dual_function": "GR_PCLK6_0",
+      "differential": "True_OF_PL29B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        98.8
+      ]
+    },
+    {
+      "ball": "J5",
+      "function": "PL29B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL29A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        98.8
+      ]
+    },
+    {
+      "ball": "J6",
+      "function": "VCCIO7",
+      "bank": "7",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        98.8
+      ]
+    },
+    {
+      "ball": "J7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        98.8
+      ]
+    },
+    {
+      "ball": "J8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        98.8
+      ]
+    },
+    {
+      "ball": "J9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        98.8
+      ]
+    },
+    {
+      "ball": "J10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        98.8
+      ]
+    },
+    {
+      "ball": "J11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        98.8
+      ]
+    },
+    {
+      "ball": "J12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        98.8
+      ]
+    },
+    {
+      "ball": "J13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        98.8
+      ]
+    },
+    {
+      "ball": "J14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        98.8
+      ]
+    },
+    {
+      "ball": "J15",
+      "function": "VCCIO2",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        98.8
+      ]
+    },
+    {
+      "ball": "J16",
+      "function": "PR11D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR11C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        98.8
+      ]
+    },
+    {
+      "ball": "J17",
+      "function": "PR11C",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "True_OF_PR11D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        98.8
+      ]
+    },
+    {
+      "ball": "J18",
+      "function": "PR20C",
+      "bank": "2",
+      "dual_function": "GR_PCLK2_0",
+      "differential": "True_OF_PR20D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        98.8
+      ]
+    },
+    {
+      "ball": "J19",
+      "function": "PR23A",
+      "bank": "2",
+      "dual_function": "PCLKT2_1",
+      "differential": "True_OF_PR23B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        98.8
+      ]
+    },
+    {
+      "ball": "J20",
+      "function": "PR23C",
+      "bank": "2",
+      "dual_function": "PCLKT2_0",
+      "differential": "True_OF_PR23D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        98.8
+      ]
+    },
+    {
+      "ball": "K1",
+      "function": "PL32D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL32C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        99.6
+      ]
+    },
+    {
+      "ball": "K2",
+      "function": "PL32A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL32B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        99.6
+      ]
+    },
+    {
+      "ball": "K3",
+      "function": "PL29D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL29C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        99.6
+      ]
+    },
+    {
+      "ball": "K4",
+      "function": "PL35A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL35B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        99.6
+      ]
+    },
+    {
+      "ball": "K5",
+      "function": "PL35B",
+      "bank": "6",
+      "dual_function": "VREF1_6",
+      "differential": "Comp_OF_PL35A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        99.6
+      ]
+    },
+    {
+      "ball": "K6",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        99.6
+      ]
+    },
+    {
+      "ball": "K7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        99.6
+      ]
+    },
+    {
+      "ball": "K8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        99.6
+      ]
+    },
+    {
+      "ball": "K9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        99.6
+      ]
+    },
+    {
+      "ball": "K10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        99.6
+      ]
+    },
+    {
+      "ball": "K11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        99.6
+      ]
+    },
+    {
+      "ball": "K12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        99.6
+      ]
+    },
+    {
+      "ball": "K13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        99.6
+      ]
+    },
+    {
+      "ball": "K14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        99.6
+      ]
+    },
+    {
+      "ball": "K15",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        99.6
+      ]
+    },
+    {
+      "ball": "K16",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        99.6
+      ]
+    },
+    {
+      "ball": "K17",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        99.6
+      ]
+    },
+    {
+      "ball": "K18",
+      "function": "PR20D",
+      "bank": "2",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR20C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        99.6
+      ]
+    },
+    {
+      "ball": "K19",
+      "function": "PR23B",
+      "bank": "2",
+      "dual_function": "PCLKC2_1",
+      "differential": "Comp_OF_PR23A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        99.6
+      ]
+    },
+    {
+      "ball": "K20",
+      "function": "PR23D",
+      "bank": "2",
+      "dual_function": "PCLKC2_0",
+      "differential": "Comp_OF_PR23C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        99.6
+      ]
+    },
+    {
+      "ball": "L1",
+      "function": "PL44C",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL44D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        100.4
+      ]
+    },
+    {
+      "ball": "L2",
+      "function": "PL41D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL41C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        100.4
+      ]
+    },
+    {
+      "ball": "L3",
+      "function": "PL41C",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL41D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        100.4
+      ]
+    },
+    {
+      "ball": "L4",
+      "function": "PL35C",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL35D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        100.4
+      ]
+    },
+    {
+      "ball": "L5",
+      "function": "PL35D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL35C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        100.4
+      ]
+    },
+    {
+      "ball": "L6",
+      "function": "VCCIO6",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        100.4
+      ]
+    },
+    {
+      "ball": "L7",
+      "function": "VCCIO6",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        100.4
+      ]
+    },
+    {
+      "ball": "L8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        100.4
+      ]
+    },
+    {
+      "ball": "L9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        100.4
+      ]
+    },
+    {
+      "ball": "L10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        100.4
+      ]
+    },
+    {
+      "ball": "L11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        100.4
+      ]
+    },
+    {
+      "ball": "L12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        100.4
+      ]
+    },
+    {
+      "ball": "L13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        100.4
+      ]
+    },
+    {
+      "ball": "L14",
+      "function": "VCCIO3",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        100.4
+      ]
+    },
+    {
+      "ball": "L15",
+      "function": "VCCIO3",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        100.4
+      ]
+    },
+    {
+      "ball": "L16",
+      "function": "PR29A",
+      "bank": "3",
+      "dual_function": "GR_PCLK3_0",
+      "differential": "True_OF_PR29B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        100.4
+      ]
+    },
+    {
+      "ball": "L17",
+      "function": "PR29B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR29A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        100.4
+      ]
+    },
+    {
+      "ball": "L18",
+      "function": "PR29C",
+      "bank": "3",
+      "dual_function": "GR_PCLK3_1",
+      "differential": "True_OF_PR29D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        100.4
+      ]
+    },
+    {
+      "ball": "L19",
+      "function": "PR26C",
+      "bank": "3",
+      "dual_function": "PCLKT3_0",
+      "differential": "True_OF_PR26D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        100.4
+      ]
+    },
+    {
+      "ball": "L20",
+      "function": "PR26A",
+      "bank": "3",
+      "dual_function": "PCLKT3_1",
+      "differential": "True_OF_PR26B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        100.4
+      ]
+    },
+    {
+      "ball": "M1",
+      "function": "PL44B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL44A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        101.2
+      ]
+    },
+    {
+      "ball": "M2",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        108.2,
+        101.2
+      ]
+    },
+    {
+      "ball": "M3",
+      "function": "PL41B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL41A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        101.2
+      ]
+    },
+    {
+      "ball": "M4",
+      "function": "PL38A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL38B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        101.2
+      ]
+    },
+    {
+      "ball": "M5",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        101.2
+      ]
+    },
+    {
+      "ball": "M6",
+      "function": "VCCIO6",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        101.2
+      ]
+    },
+    {
+      "ball": "M7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        101.2
+      ]
+    },
+    {
+      "ball": "M8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        101.2
+      ]
+    },
+    {
+      "ball": "M9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        101.2
+      ]
+    },
+    {
+      "ball": "M10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        101.2
+      ]
+    },
+    {
+      "ball": "M11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        101.2
+      ]
+    },
+    {
+      "ball": "M12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        101.2
+      ]
+    },
+    {
+      "ball": "M13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        101.2
+      ]
+    },
+    {
+      "ball": "M14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        101.2
+      ]
+    },
+    {
+      "ball": "M15",
+      "function": "VCCIO3",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        101.2
+      ]
+    },
+    {
+      "ball": "M16",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        119.4,
+        101.2
+      ]
+    },
+    {
+      "ball": "M17",
+      "function": "PR32B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR32A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        101.2
+      ]
+    },
+    {
+      "ball": "M18",
+      "function": "PR29D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR29C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        101.2
+      ]
+    },
+    {
+      "ball": "M19",
+      "function": "PR26D",
+      "bank": "3",
+      "dual_function": "PCLKC3_0",
+      "differential": "Comp_OF_PR26C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        101.2
+      ]
+    },
+    {
+      "ball": "M20",
+      "function": "PR26B",
+      "bank": "3",
+      "dual_function": "PCLKC3_1",
+      "differential": "Comp_OF_PR26A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        101.2
+      ]
+    },
+    {
+      "ball": "N1",
+      "function": "PL44D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL44C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        102.0
+      ]
+    },
+    {
+      "ball": "N2",
+      "function": "PL44A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL44B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        102.0
+      ]
+    },
+    {
+      "ball": "N3",
+      "function": "PL41A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL41B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        102.0
+      ]
+    },
+    {
+      "ball": "N4",
+      "function": "PL38C",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL38D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        102.0
+      ]
+    },
+    {
+      "ball": "N5",
+      "function": "PL38B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL38A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        102.0
+      ]
+    },
+    {
+      "ball": "N6",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        102.0
+      ]
+    },
+    {
+      "ball": "N7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        102.0
+      ]
+    },
+    {
+      "ball": "N8",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        102.0
+      ]
+    },
+    {
+      "ball": "N9",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        102.0
+      ]
+    },
+    {
+      "ball": "N10",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        102.0
+      ]
+    },
+    {
+      "ball": "N11",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        102.0
+      ]
+    },
+    {
+      "ball": "N12",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        102.0
+      ]
+    },
+    {
+      "ball": "N13",
+      "function": "VCC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "CORE_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        102.0
+      ]
+    },
+    {
+      "ball": "N14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        102.0
+      ]
+    },
+    {
+      "ball": "N15",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        102.0
+      ]
+    },
+    {
+      "ball": "N16",
+      "function": "PR32A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR32B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        102.0
+      ]
+    },
+    {
+      "ball": "N17",
+      "function": "PR35A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR35B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        102.0
+      ]
+    },
+    {
+      "ball": "N18",
+      "function": "PR32C",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR32D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        102.0
+      ]
+    },
+    {
+      "ball": "N19",
+      "function": "PR38A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR38B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        102.0
+      ]
+    },
+    {
+      "ball": "N20",
+      "function": "PR38B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR38A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        102.0
+      ]
+    },
+    {
+      "ball": "P1",
+      "function": "PL47A",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "True_OF_PL47B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        102.8
+      ]
+    },
+    {
+      "ball": "P2",
+      "function": "PL47B",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL47A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        102.8
+      ]
+    },
+    {
+      "ball": "P3",
+      "function": "PL47C",
+      "bank": "6",
+      "dual_function": "LLC_GPLL0T_IN",
+      "differential": "True_OF_PL47D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        102.8
+      ]
+    },
+    {
+      "ball": "P4",
+      "function": "PL47D",
+      "bank": "6",
+      "dual_function": "LLC_GPLL0C_IN",
+      "differential": "Comp_OF_PL47C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.8,
+        102.8
+      ]
+    },
+    {
+      "ball": "P5",
+      "function": "PL38D",
+      "bank": "6",
+      "dual_function": "-",
+      "differential": "Comp_OF_PL38C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        110.6,
+        102.8
+      ]
+    },
+    {
+      "ball": "P6",
+      "function": "VCCAUX",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "AUX_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        102.8
+      ]
+    },
+    {
+      "ball": "P7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        102.8
+      ]
+    },
+    {
+      "ball": "P8",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        102.8
+      ]
+    },
+    {
+      "ball": "P9",
+      "function": "VCCIO8",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        102.8
+      ]
+    },
+    {
+      "ball": "P10",
+      "function": "VCCIO8",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "IO_1V8",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        102.8
+      ]
+    },
+    {
+      "ball": "P11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        102.8
+      ]
+    },
+    {
+      "ball": "P12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        102.8
+      ]
+    },
+    {
+      "ball": "P13",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        102.8
+      ]
+    },
+    {
+      "ball": "P14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        102.8
+      ]
+    },
+    {
+      "ball": "P15",
+      "function": "VCCAUX",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "AUX_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        102.8
+      ]
+    },
+    {
+      "ball": "P16",
+      "function": "PR35B",
+      "bank": "3",
+      "dual_function": "VREF1_3",
+      "differential": "Comp_OF_PR35A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        102.8
+      ]
+    },
+    {
+      "ball": "P17",
+      "function": "PR32D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR32C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        102.8
+      ]
+    },
+    {
+      "ball": "P18",
+      "function": "PR38D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR38C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        102.8
+      ]
+    },
+    {
+      "ball": "P19",
+      "function": "PR38C",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR38D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        102.8
+      ]
+    },
+    {
+      "ball": "P20",
+      "function": "PR41A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR41B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        102.8
+      ]
+    },
+    {
+      "ball": "R1",
+      "function": "PB4A",
+      "bank": "8",
+      "dual_function": "D7/IO7",
+      "differential": "True_OF_PB4B",
+      "category": "signal",
+      "net": "PERST_1V8_N",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        107.4,
+        103.6
+      ]
+    },
+    {
+      "ball": "R2",
+      "function": "PB15A",
+      "bank": "8",
+      "dual_function": "HOLDN/DI/BUSY/CSSPIN/CEN",
+      "differential": "True_OF_PB15B",
+      "category": "signal",
+      "net": "SPI_CS_N",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        108.2,
+        103.6
+      ]
+    },
+    {
+      "ball": "R3",
+      "function": "PB15B",
+      "bank": "8",
+      "dual_function": "DOUT/CSON",
+      "differential": "Comp_OF_PB15A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        103.6
+      ]
+    },
+    {
+      "ball": "R4",
+      "function": "CFG_2",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "CFG2",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        109.8,
+        103.6
+      ]
+    },
+    {
+      "ball": "R5",
+      "function": "TDI",
+      "bank": "40",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "JTAG_TDI",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        110.6,
+        103.6
+      ]
+    },
+    {
+      "ball": "R16",
+      "function": "PR35C",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR35D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        103.6
+      ]
+    },
+    {
+      "ball": "R17",
+      "function": "PR35D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR35C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        103.6
+      ]
+    },
+    {
+      "ball": "R18",
+      "function": "PR44B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR44A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        103.6
+      ]
+    },
+    {
+      "ball": "R19",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        121.8,
+        103.6
+      ]
+    },
+    {
+      "ball": "R20",
+      "function": "PR41B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR41A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        103.6
+      ]
+    },
+    {
+      "ball": "T1",
+      "function": "PB4B",
+      "bank": "8",
+      "dual_function": "D6/IO6",
+      "differential": "Comp_OF_PB4A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        104.4
+      ]
+    },
+    {
+      "ball": "T2",
+      "function": "PB13A",
+      "bank": "8",
+      "dual_function": "SN/CSN",
+      "differential": "True_OF_PB13B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        104.4
+      ]
+    },
+    {
+      "ball": "T3",
+      "function": "PB18A",
+      "bank": "8",
+      "dual_function": "WRITEN",
+      "differential": "-",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        109.0,
+        104.4
+      ]
+    },
+    {
+      "ball": "T4",
+      "function": "CFG_1",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "CFG1",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        109.8,
+        104.4
+      ]
+    },
+    {
+      "ball": "T5",
+      "function": "TCK",
+      "bank": "40",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "JTAG_TCK",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        110.6,
+        104.4
+      ]
+    },
+    {
+      "ball": "T6",
+      "function": "VCCA0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "SERDES_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        104.4
+      ]
+    },
+    {
+      "ball": "T7",
+      "function": "VCCHTX0_D0CH0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "TX_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        104.4
+      ]
+    },
+    {
+      "ball": "T8",
+      "function": "VCCHRX0_D0CH0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "RX_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        104.4
+      ]
+    },
+    {
+      "ball": "T9",
+      "function": "VCCHRX1_D0CH1",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "unused_serdes_open",
+      "net": null,
+      "xml_pin_type": "power_in+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        104.4
+      ]
+    },
+    {
+      "ball": "T10",
+      "function": "VCCHTX1_D0CH1",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "TX_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        104.4
+      ]
+    },
+    {
+      "ball": "T11",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        104.4
+      ]
+    },
+    {
+      "ball": "T12",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        116.2,
+        104.4
+      ]
+    },
+    {
+      "ball": "T13",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        104.4
+      ]
+    },
+    {
+      "ball": "T14",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        104.4
+      ]
+    },
+    {
+      "ball": "T15",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        104.4
+      ]
+    },
+    {
+      "ball": "T16",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        104.4
+      ]
+    },
+    {
+      "ball": "T17",
+      "function": "PR47D",
+      "bank": "3",
+      "dual_function": "LRC_GPLL0C_IN",
+      "differential": "Comp_OF_PR47C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        104.4
+      ]
+    },
+    {
+      "ball": "T18",
+      "function": "PR44D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR44C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        104.4
+      ]
+    },
+    {
+      "ball": "T19",
+      "function": "PR44A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR44B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        104.4
+      ]
+    },
+    {
+      "ball": "T20",
+      "function": "PR41C",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR41D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        104.4
+      ]
+    },
+    {
+      "ball": "U1",
+      "function": "PB6A",
+      "bank": "8",
+      "dual_function": "D5/MISO2/IO5",
+      "differential": "True_OF_PB6B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        105.2
+      ]
+    },
+    {
+      "ball": "U2",
+      "function": "PB13B",
+      "bank": "8",
+      "dual_function": "CS1N",
+      "differential": "Comp_OF_PB13A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        108.2,
+        105.2
+      ]
+    },
+    {
+      "ball": "U3",
+      "function": "CCLK",
+      "bank": "8",
+      "dual_function": "MCLK/SCK",
+      "differential": "-",
+      "category": "signal",
+      "net": "SPI_CLK_SRC",
+      "xml_pin_type": "output",
+      "pcb_top_center_mm": [
+        109.0,
+        105.2
+      ]
+    },
+    {
+      "ball": "U4",
+      "function": "CFG_0",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "CFG0",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        109.8,
+        105.2
+      ]
+    },
+    {
+      "ball": "U5",
+      "function": "TMS",
+      "bank": "40",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "JTAG_TMS",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        110.6,
+        105.2
+      ]
+    },
+    {
+      "ball": "U6",
+      "function": "VCCA0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "SERDES_1V1",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        105.2
+      ]
+    },
+    {
+      "ball": "U7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        105.2
+      ]
+    },
+    {
+      "ball": "U8",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        105.2
+      ]
+    },
+    {
+      "ball": "U9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        105.2
+      ]
+    },
+    {
+      "ball": "U10",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        105.2
+      ]
+    },
+    {
+      "ball": "U11",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        105.2
+      ]
+    },
+    {
+      "ball": "U12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        105.2
+      ]
+    },
+    {
+      "ball": "U13",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        105.2
+      ]
+    },
+    {
+      "ball": "U14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        105.2
+      ]
+    },
+    {
+      "ball": "U15",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        105.2
+      ]
+    },
+    {
+      "ball": "U16",
+      "function": "PR47C",
+      "bank": "3",
+      "dual_function": "LRC_GPLL0T_IN",
+      "differential": "True_OF_PR47D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        105.2
+      ]
+    },
+    {
+      "ball": "U17",
+      "function": "PR47B",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR47A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        105.2
+      ]
+    },
+    {
+      "ball": "U18",
+      "function": "PR47A",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR47B",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        105.2
+      ]
+    },
+    {
+      "ball": "U19",
+      "function": "PR44C",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "True_OF_PR44D",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        105.2
+      ]
+    },
+    {
+      "ball": "U20",
+      "function": "PR41D",
+      "bank": "3",
+      "dual_function": "-",
+      "differential": "Comp_OF_PR41C",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        105.2
+      ]
+    },
+    {
+      "ball": "V1",
+      "function": "PB6B",
+      "bank": "8",
+      "dual_function": "D4/MOSI2/IO4",
+      "differential": "Comp_OF_PB6A",
+      "category": "unused_io",
+      "net": null,
+      "xml_pin_type": "bidirectional+no_connect",
+      "pcb_top_center_mm": [
+        107.4,
+        106.0
+      ]
+    },
+    {
+      "ball": "V2",
+      "function": "PB11A",
+      "bank": "8",
+      "dual_function": "D1/MISO/IO1",
+      "differential": "True_OF_PB11B",
+      "category": "signal",
+      "net": "/configuration/SPI_IO1",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        108.2,
+        106.0
+      ]
+    },
+    {
+      "ball": "V3",
+      "function": "INITN",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "INIT_N",
+      "xml_pin_type": "open_collector",
+      "pcb_top_center_mm": [
+        109.0,
+        106.0
+      ]
+    },
+    {
+      "ball": "V4",
+      "function": "TDO",
+      "bank": "40",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "JTAG_TDO",
+      "xml_pin_type": "output",
+      "pcb_top_center_mm": [
+        109.8,
+        106.0
+      ]
+    },
+    {
+      "ball": "V5",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        110.6,
+        106.0
+      ]
+    },
+    {
+      "ball": "V6",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        106.0
+      ]
+    },
+    {
+      "ball": "V7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        106.0
+      ]
+    },
+    {
+      "ball": "V8",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.0,
+        106.0
+      ]
+    },
+    {
+      "ball": "V9",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        113.8,
+        106.0
+      ]
+    },
+    {
+      "ball": "V10",
+      "function": "VCCAUXA0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "SERDES_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        114.6,
+        106.0
+      ]
+    },
+    {
+      "ball": "V11",
+      "function": "VCCAUXA0",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "supply",
+      "net": "SERDES_2V5",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        115.4,
+        106.0
+      ]
+    },
+    {
+      "ball": "V12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        106.0
+      ]
+    },
+    {
+      "ball": "V13",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.0,
+        106.0
+      ]
+    },
+    {
+      "ball": "V14",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        117.8,
+        106.0
+      ]
+    },
+    {
+      "ball": "V15",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        106.0
+      ]
+    },
+    {
+      "ball": "V16",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        119.4,
+        106.0
+      ]
+    },
+    {
+      "ball": "V17",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        106.0
+      ]
+    },
+    {
+      "ball": "V18",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        106.0
+      ]
+    },
+    {
+      "ball": "V19",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        121.8,
+        106.0
+      ]
+    },
+    {
+      "ball": "V20",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        122.6,
+        106.0
+      ]
+    },
+    {
+      "ball": "W1",
+      "function": "PB9A",
+      "bank": "8",
+      "dual_function": "D3/IO3",
+      "differential": "True_OF_PB9B",
+      "category": "signal",
+      "net": "SPI_IO3",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        107.4,
+        106.8
+      ]
+    },
+    {
+      "ball": "W2",
+      "function": "PB11B",
+      "bank": "8",
+      "dual_function": "D0/MOSI/IO0",
+      "differential": "Comp_OF_PB11A",
+      "category": "signal",
+      "net": "/configuration/SPI_IO0",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        108.2,
+        106.8
+      ]
+    },
+    {
+      "ball": "W3",
+      "function": "PROGRAMN",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "PROGRAM_N",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        109.0,
+        106.8
+      ]
+    },
+    {
+      "ball": "W4",
+      "function": "HDTXP0_D0CH0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "True_OF_HDTXN0_D0CH0",
+      "category": "signal",
+      "net": "/FPGA_TX_P",
+      "xml_pin_type": "output",
+      "pcb_top_center_mm": [
+        109.8,
+        106.8
+      ]
+    },
+    {
+      "ball": "W5",
+      "function": "HDTXN0_D0CH0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "Comp_OF_HDTXP0_D0CH0",
+      "category": "signal",
+      "net": "/FPGA_TX_N",
+      "xml_pin_type": "output",
+      "pcb_top_center_mm": [
+        110.6,
+        106.8
+      ]
+    },
+    {
+      "ball": "W6",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        111.4,
+        106.8
+      ]
+    },
+    {
+      "ball": "W7",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        112.2,
+        106.8
+      ]
+    },
+    {
+      "ball": "W8",
+      "function": "HDTXP0_D0CH1",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "True_OF_HDTXN0_D0CH1",
+      "category": "unused_serdes_open",
+      "net": null,
+      "xml_pin_type": "output+no_connect",
+      "pcb_top_center_mm": [
+        113.0,
+        106.8
+      ]
+    },
+    {
+      "ball": "W9",
+      "function": "HDTXN0_D0CH1",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "Comp_OF_HDTXP0_D0CH1",
+      "category": "unused_serdes_open",
+      "net": null,
+      "xml_pin_type": "output+no_connect",
+      "pcb_top_center_mm": [
+        113.8,
+        106.8
+      ]
+    },
+    {
+      "ball": "W10",
+      "function": "RESERVED",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "True_OF_ATSTN_D0",
+      "category": "reserved",
+      "net": null,
+      "xml_pin_type": "passive+no_connect",
+      "pcb_top_center_mm": [
+        114.6,
+        106.8
+      ]
+    },
+    {
+      "ball": "W11",
+      "function": "RESERVED",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "Comp_OF_ATSTP_D0",
+      "category": "reserved",
+      "net": null,
+      "xml_pin_type": "passive+no_connect",
+      "pcb_top_center_mm": [
+        115.4,
+        106.8
+      ]
+    },
+    {
+      "ball": "W12",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        116.2,
+        106.8
+      ]
+    },
+    {
+      "ball": "W13",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        117.0,
+        106.8
+      ]
+    },
+    {
+      "ball": "W14",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        106.8
+      ]
+    },
+    {
+      "ball": "W15",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        118.6,
+        106.8
+      ]
+    },
+    {
+      "ball": "W16",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        119.4,
+        106.8
+      ]
+    },
+    {
+      "ball": "W17",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        106.8
+      ]
+    },
+    {
+      "ball": "W18",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        121.0,
+        106.8
+      ]
+    },
+    {
+      "ball": "W19",
+      "function": "GND",
+      "bank": "-",
+      "dual_function": "GND",
+      "differential": "-",
+      "category": "ground",
+      "net": "GND",
+      "xml_pin_type": "power_in",
+      "pcb_top_center_mm": [
+        121.8,
+        106.8
+      ]
+    },
+    {
+      "ball": "W20",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        122.6,
+        106.8
+      ]
+    },
+    {
+      "ball": "Y2",
+      "function": "PB9B",
+      "bank": "8",
+      "dual_function": "D2/IO2",
+      "differential": "Comp_OF_PB9A",
+      "category": "signal",
+      "net": "SPI_IO2",
+      "xml_pin_type": "bidirectional",
+      "pcb_top_center_mm": [
+        108.2,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y3",
+      "function": "DONE",
+      "bank": "8",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "signal",
+      "net": "DONE",
+      "xml_pin_type": "open_collector",
+      "pcb_top_center_mm": [
+        109.0,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y5",
+      "function": "HDRXP0_D0CH0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "True_OF_HDRXN0_D0CH0",
+      "category": "signal",
+      "net": "/HOST_TX_P",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        110.6,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y6",
+      "function": "HDRXN0_D0CH0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "Comp_OF_HDRXP0_D0CH0",
+      "category": "signal",
+      "net": "/HOST_TX_N",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        111.4,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y7",
+      "function": "HDRXP0_D0CH1",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "True_OF_HDRXN0_D0CH1",
+      "category": "unused_serdes_rx_ground",
+      "net": "GND",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        112.2,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y8",
+      "function": "HDRXN0_D0CH1",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "Comp_OF_HDRXP0_D0CH1",
+      "category": "unused_serdes_rx_ground",
+      "net": "GND",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        113.0,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y11",
+      "function": "REFCLKP_D0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "True_OF_REFCLKN_D0",
+      "category": "signal",
+      "net": "/CLK_AC_P",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        115.4,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y12",
+      "function": "REFCLKN_D0",
+      "bank": "50",
+      "dual_function": "-",
+      "differential": "Comp_OF_REFCLKP_D0",
+      "category": "signal",
+      "net": "/CLK_AC_N",
+      "xml_pin_type": "input",
+      "pcb_top_center_mm": [
+        116.2,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y14",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        117.8,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y15",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        118.6,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y16",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        119.4,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y17",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        120.2,
+        107.6
+      ]
+    },
+    {
+      "ball": "Y19",
+      "function": "NC",
+      "bank": "-",
+      "dual_function": "-",
+      "differential": "-",
+      "category": "dedicated_nc",
+      "net": null,
+      "xml_pin_type": "no_connect",
+      "pcb_top_center_mm": [
+        121.8,
+        107.6
+      ]
+    }
+  ]
+}

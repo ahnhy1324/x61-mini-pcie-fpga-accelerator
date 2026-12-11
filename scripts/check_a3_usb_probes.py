@@ -26,7 +26,7 @@ from gerbonara.graphic_primitives import Circle, Rectangle
 from gerbonara.utils import MM, Tag
 
 
-ASSEMBLY = ROOT / 'review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip'
+ASSEMBLY = ROOT / 'review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip'
 STEP = ROOT / 'review/assets/manufacturing/a3-60r-mechanical-assembly.step'
 REPORT = ROOT / 'docs/data/a3-usb-probe-map.json'
 DRAWING = ROOT / 'review/assets/manufacturing/a3-usb-probe-map.svg'
@@ -34,6 +34,9 @@ PAIRS = {
     'C93': ('USB_VBUS_5V', 'VBUS near bridge switch', ('U40.1',)),
     'C94': ('USB_BRIDGE_5V', 'Bridge supply bulk', ('U40.6', 'U11.40')),
     'C95': ('USB_BRIDGE_5V', 'Bridge supply near FT232H', ('U11.40',)),
+    'C96': ('USB_FT3V3', 'FT232H VCCD source and bulk', ('U11.39', 'FB20.1', 'FB21.1')),
+    'C100': ('USB_VPHY3V3', 'Filtered USB PHY supply', ('U11.3', 'FB20.2')),
+    'C101': ('USB_VPLL3V3', 'Filtered USB PLL supply', ('U11.8', 'FB21.2')),
     'C131': ('USB_VBUS_5V', 'VBUS near main switch', ('U31.6',)),
     'C139': ('USB_SWITCHED_5V', 'Switched input bank', ('U31.1',)),
     'C132': ('USB_SWITCHED_5V', 'Buck input capacitor', ('U32.2',)),
@@ -215,6 +218,7 @@ def svg_preview(report, layers, bodies):
                 ref = row['pad'].split('.')[0]
                 dx, dy = {
                     'C93': (-1.05, .8), 'C94': (.9, .85), 'C95': (.45, -.4),
+                    'C96': (.40, .15), 'C100': (.45, -.32), 'C101': (.4, -.48),
                     'C131': (.40, -.6), 'C139': (-2.2, .7), 'C132': (-2.15, .6),
                     'C133': (.37, .0), 'C138': (-.85, -.43), 'C135': (-1.9, .65), 'C151': (-1.65, .65),
                 }.get(ref, (.38 if x < 20 else -2.2, .12))
@@ -237,11 +241,11 @@ def svg_preview(report, layers, bodies):
 <text x="70" y="8.4" font-size="1.13" fill="#f7fbfc" font-weight="700">Bottom signal and GND pairs</text>
 <text x="70" y="10.55" font-size=".83" fill="#a5e5ff">Yellow = signal · Blue = local ground</text>
 {''.join(key)}
-<text x="70" y="37" font-size=".83" fill="#d4e7ee">Copper and mask checked against CAM.</text>
-<text x="70" y="38.7" font-size=".83" fill="#d4e7ee">Targets sit outside the STEP body envelope.</text>
-<text x="70" y="41.1" font-size=".83" fill="#d4e7ee">Check the actual solder fillet under magnification.</text>
-<line x1="70" y1="45" x2="75" y2="45" stroke="#e6f1f4" stroke-width=".09"/>
-<text x="70" y="46.5" font-size=".78" fill="#d4e7ee">5 mm in both panels</text>
+<text x="70" y="46" font-size=".83" fill="#d4e7ee">Copper and mask checked against CAM.</text>
+<text x="70" y="47.7" font-size=".83" fill="#d4e7ee">Targets sit outside the STEP body envelope.</text>
+<text x="70" y="50.1" font-size=".83" fill="#d4e7ee">Check the actual solder fillet under magnification.</text>
+<line x1="70" y1="54" x2="75" y2="54" stroke="#e6f1f4" stroke-width=".09"/>
+<text x="70" y="55.5" font-size=".78" fill="#d4e7ee">5 mm in both panels</text>
 </g>
 </svg>
 '''
@@ -259,8 +263,10 @@ def build(package, step=None):
             archive.read(f'Assembly/{cpl}').decode('utf-8-sig')))}
         if step is None:
             spi_step = 'Assembly/A3-SPI-bias-assembly.step'
-            if spi_step in archive.namelist():
-                step = Path(archive.extract(spi_step, tmp))
+            quote_step = 'Assembly/A3-60R-assembly.step'
+            if spi_step in archive.namelist() or quote_step in archive.namelist():
+                member = spi_step if spi_step in archive.namelist() else quote_step
+                step = Path(archive.extract(member, tmp))
             else:
                 step = Path(archive.extract(f'Engineering-WWAN/{STEP.name}', tmp)) if rfq else STEP
         laminate, models = read_step(step)

@@ -2,7 +2,7 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 [A3 60 Ω 초도판](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A와 FB3–FB5의 60 Ω 비드를 포함한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
+첫 화면의 A3 SPI 초도판에는 17장 회로도와 레이어별 아트웍이 있습니다. PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 최신 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 SPI 초도판 화면](../review/index.html#current-a3) · [KiCad·제조·견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)
 
 [현행 B1.10 벤치](../review/index.html#b1-12v-monitor)에서 10장 회로도, 4층 Gerber, Mini·CEM 전체 조립 STEP을 확인합니다. 저전압 감지부의 U18·C27, U13 슈미트 AND 및 소켓 인근 TP5의 CAM 확대를 같은 화면에 배치했습니다. [전기·제조 검증](data/b1-12v-monitor-checks.json) · [타이밍과 실측](manufacturing/b1-12v-monitor.md) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
 
@@ -14,7 +14,7 @@
 2. A3와 B1의 회로도 시트를 고릅니다. 저상형 A3의 층별 Gerber와 STEP은 A3 검토 ZIP에서 엽니다. 화면에서 B1의 CAM 층과 3D 방향을 바꿀 수 있습니다.
 3. 3D 모델 목록에서 `stock`, `package_match`, `vendor`, 미확보·비대상·DNP 상태를 구분합니다. 미확보 모델을 실제 부품 형상처럼 표시하지 않습니다. 정밀 회전·치수 검토에는 연결된 STEP을 사용합니다.
 4. Gerber와 KiCad CAD 층을 비교합니다. mask는 개구, copper는 도체이며 paste·silk·drill도 각각 의미가 다릅니다.
-5. [A3 60 Ω 초도 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf)에서 카드 17장을 확인하고 [B1.10 벡터 회로도](../review/b1-12v-monitor/B1.10-schematic.pdf)에서 벤치 10장을 확인합니다. 벤치 10쪽에 U18, C27과 12 V 전용 기준이 있습니다.
+5. A3의 17장 시트와 B1.10의 10장 시트를 각 보드의 시트 선택에서 엽니다. B1.10 10쪽에 U18, C27과 12 V 전용 기준이 있습니다. [A3 벡터 회로도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [A3 P2 발췌](../review/a3-spi-bias/A3-SPI-P2-sheets.pdf) · [B1.10 벡터 회로도](../review/b1-12v-monitor/B1.10-schematic.pdf)
 6. 기구 자료의 MINI/CEM 두 Pi 고정 위치와 카드 지지·케이블 경로를 확인합니다. 파란 FFC와 반투명 CEM 카드는 명시된 공간 모델이며 실제 선정 케이블·DUT CAD와 구분합니다.
 7. 남은 항목과 검토 파일의 원본 보고서를 읽습니다. 화면은 제조 승인이나 실제 링크 성공 보고서가 아닙니다.
 
@@ -24,7 +24,7 @@
 
 | PDF | 내용 |
 |---|---|
-| [A3 60 Ω 초도](../review/a3-direct-monitor/A3-60R-schematic.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
+| [A3 SPI 초도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
 | [벤치 B1.10](../review/b1-12v-monitor/B1.10-schematic.pdf) | 1–5 호스트·소켓·기구·전원, 6 CEM 저속 감시, 7 Mini 저속 감시, 8 CEM 고속 리셋, 9 공급원 전원 정상 입력, 10 12 V 전용 비교기 |
 | [벤치 B1.2](schematics/history/pcie-interface-bench-B1.2-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
@@ -56,7 +56,7 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | `review/data/schematics.json` | PDF·페이지·이미지·KiCad 원본 연결 |
 | `review/data/models.json` | B1·이전 A3 모델 분류·경로·변환·DNP |
 | `review/data/fabrication.json` | B1·이전 A3의 CAD 통계·DRC·CAM 재읽기 |
-| 현행 A3·B1 검토 ZIP | A3 60 Ω 초도판은 초도 견적 ZIP의 `Checks/A3-60R-assembly-verification.json`, B1.10은 벤치 ZIP의 `Verification/CAM-and-STEP-checks.json` |
+| 현행 A3·B1 검토 ZIP | A3 SPI 초도판은 초도 견적 ZIP의 `Checks/A3-SPI-bias-verification.json`과 `Checks/A3-first-article-fit.json`, B1.10은 벤치 ZIP의 `Verification/CAM-and-STEP-checks.json` |
 | `review/data/review.json` | B1 비교 화면과 이전 기준판의 데이터 |
 | `review/3d/bench-mechanics/mechanics.json` | 기구 좌표·부품·FFC 계산·입력 모델 |
 | `docs/schematics/history/` | 이전 회로도 및 120 Ω 비교 기준. 현행 PDF는 A3·B1.10 제조 검토 ZIP과 검토 화면에서 확인 |
@@ -88,7 +88,7 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
 
-USB 전원 프로브 지도는 60 Ω 초도 검토 ZIP의 Gerber·넷리스트·CPL과 치수 보정된 조립 STEP으로 생성합니다. 견적 ZIP을 다시 만든 뒤 `check_a3_usb_probes.py --package review/a3-60r-first-article-rfq.zip --check`로 패키지 안의 도형과 배치로 같은 지도가 나오는지 확인합니다. [프로브 위치와 파형 판정](manufacturing/a3-usb-first-article.md#power-startup-and-shutdown)
+USB 전원 프로브 지도는 현행 A3 SPI 초도 ZIP의 Gerber·넷리스트·CPL과 조립 STEP으로 생성합니다. 견적 ZIP을 다시 만든 뒤 `check_a3_usb_probes.py --check`로 ZIP에서 같은 위치와 지도가 나오는지 확인합니다. [프로브 위치와 파형 판정](manufacturing/a3-usb-first-article.md#power-startup-and-shutdown)
 
 R131 비교 회로와 제조 대조 자료는 KiCad Python에서 `scripts/stage_a3_first_article_sourcing.py build/a3-usb-rework --usb-only --kicad-cli <경로>`로 만듭니다. 표준 초도 ZIP의 `Checks/net.xml`을 기준으로 일반 Python에서 `check_a3_usb_startup.py <넷리스트> docs/data/a3-usb-startup.json --overlap-output docs/data/a3-usb-charge-overlap.json`과 `render_a3_usb_charge_overlap.py <넷리스트> review/assets/manufacturing/a3-usb-charge-overlap.svg`를 실행한 뒤 견적 ZIP을 갱신합니다. [R131 비교 시험](manufacturing/a3-usb-r131-rework.md)
 

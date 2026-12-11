@@ -1,6 +1,6 @@
 # A3 배선 각도 검토
 
-60 Ω 초도 제작 ZIP의 8층 PCB에서 수평·수직·45° 기준을 0.002 mm 넘게 벗어나는 배선이 415개 남아 있다. 모두 길이 1 mm 미만이다. 접점·비아·분기를 제외한 두 선분의 접합 중 45.1°를 넘는 굽힘은 0곳이다. [초도 KiCad ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)
+현행 8층 A3 SPI 초도판에서 수평·수직·45° 기준을 0.002 mm 넘게 벗어나는 선분은 406개다. 최장 선분은 B.Cu GND의 0.996 mm다. 접점·비아·분기를 제외한 두 선분의 접합 중 45.1°를 넘는 굽힘은 0곳이다. [초도 KiCad ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [검사 도구](../scripts/audit_pcb_track_angles.py)
 
 ## In5.Cu 중앙 AUX 2.5 V 공급부
 

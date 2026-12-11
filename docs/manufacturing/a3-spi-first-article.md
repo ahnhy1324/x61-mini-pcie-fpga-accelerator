@@ -8,6 +8,8 @@
 
 A3의 첫 견적 대상으로 PCBWay Advanced를 선정했다. 공개 공정표에 **ENIG와 선택 하드골드 조합**, 0.15 mm 기계 드릴, 45° 모따기가 있다. 짧은 키와 양면 모따기, 그 위치의 도금 버스 제거 및 Type VII 공정은 패널 도면과 단면으로 심사한다. 공개 MISRC 주문 사례에서 고객이 비아 충전 범위를 명확히 해야 했던 점을 반영해, 작업 대상 166곳을 좌표로 지정했다. [PCBWay 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 접점 마감·모따기 표](https://www.pcbway.com/capabilities.html) · [MISRC 주문자 사례](https://www.reddit.com/r/vhsdecode/comments/1hsfo8r/)
 
+PCBWay의 얇은 엣지 카드 구매 후기는 삽입과 수령 상태를 사진으로 남겼으나 도금 종류와 두께의 성적서는 제시하지 않았다. JLCPCB에서 조립한 구매자가 X-ray에서 비아 위치의 접합부 공극을 봤다는 사례도 있다. 사진으로는 공극의 원인과 충전 단면을 판정하기 어렵다. A3에서는 C3 접점 양면의 Au/Ni 측정, C2 충전 단면, U1/U6 실제 접합의 X-ray를 각각 요청한다. [PCBWay 엣지 카드 실물 후기](https://irq5.io/2018/04/07/pcbway-pcb-review/) · [실장 구매자의 X-ray 사례](https://www.reddit.com/r/PrintedCircuitBoard/comments/1mpg00e/)
+
 - 독립 CAM에서 골드핑거 52개, U1 동박·마스크·페이스트 381개씩, 홀·슬롯 656개를 대조했다. IPC-D-356은 1,955개 위치와 418개 물리 그룹을 제공한다. 원 KiCad 논리 검사 파일에는 425개 넷을 보존했다.
 - Ø0.182/0.232 mm 보정 공구에서 최소 홀 간격은 0.302655 mm, 내층 이종 동박 이격은 0.213270 mm다. 반경 방향 20 µm를 차감한 3 mil 링 검토에서 기준 미만 비아는 510개에서 **472개**로, 그중 Type VII는 114개에서 **95개**로 줄었다. C2의 두 최소 간격 쌍은 최신 CAM과 일치한다. 업체에는 보정 공구, 실측 링, 등록 공차와 단면 성적을 요청한다. [비아 랜드 개선과 공정 한계](a3-spi-via-rings.md)
 - 양면 스텐실 0.080 mm에서 상면 581개, 하면 646개 개구를 확인했다. 두 면 모두 개구 면적비 0.66 미만은 0곳이다. R171.1은 Type VII 충전·평탄화·동 캡을 지정하고 U6 아래 두 GND 랜드에는 구멍이 없다. USB-C 실드는 별도 납땜 4점이다.

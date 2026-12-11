@@ -19,7 +19,9 @@
 | 열거상태 전달 | U41 SN74LVC1G07DCKR | FT 전원의 PWREN#를 AUX pull-up의 open-drain으로 전달 |
 | ESD | D4 TPD4E05U06DQAR, D5 TPD1E10B06DYAR | D+/D−/CC1/CC2 및 VBUS의 ESD 귀환 |
 
-위의 핀 번호와 모든 수동소자 값은 생성 모듈에 명시한다. R44/R45는 **0Ω** 기본값이다. FT232H의 내부 USB 종단을 고려해 임의의 27Ω USB 직렬저항을 추가하지 않았다. PHY/PLL 각각은 BLM15AG601SN1D 및 100nF로 필터링한다. [FT232H 데이터시트 §3·§6·§7](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf), [TUSB320LAI §6·§8](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf).
+위의 핀 번호와 모든 수동소자 값은 생성 모듈에 명시한다. R44/R45는 **0Ω** 기본값이다. FT232H의 내부 USB 종단을 사용한다. VCCD에는 C96 4.7 µF와 C97 100 nF를, VPHY/VPLL에는 각각 BLM15AG601SN1D와 C100/C101 100 nF를 사용한다. FTDI v1.82의 5 V 버스 전원 예에서 VPHY와 VPLL의 4.7 µF 위치는 미실장이고, Adafruit의 공개 FT232H 브레이크아웃은 각 필터 뒤에 10 µF를 사용한다. [FTDI 버스 전원 도면](https://datasheet.lcsc.com/datasheet/pdf/a5477c06d1b04eeabd99a41787031fb7.pdf?productCode=C82158#page=52) · [Adafruit 브레이크아웃 원본 회로도](https://github.com/adafruit/Adafruit-FT232H-Breakout-PCB/blob/master/Adafruit%20FT232H.sch)
+
+FTDI의 VPHY/VPLL 동작 범위는 **3.0–3.6 V**다. 고속 PHY 전류 최대 60 mA와 비드 저항 0.62 Ω을 적용하면 FB20의 보수적인 DC 강하는 **37.2 mV**이며, PCB 강하와 고속 과도응답은 계측에 포함한다. 최신 조립품에서 C96/C100/C101 양단의 외곽 접근점 여유는 각각 **0.213/0.130/0.130 mm**다. J3 전원과 세 지점을 함께 측정해 480 Mb/s USB 통신과 FPGA 주전원 투입 중 동작 범위를 확인한다. 100 nF 회로를 우선 시험하고, 벌크 추가 여부는 주전원 투입 때의 강하와 비드 뒤 링잉 파형으로 판단한다. [FTDI 전기 특성 표 5.4](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=43) · [Murata 비드 사양](https://www.murata.com/products/productdata/8796740059166/ENFA0018.pdf?1641439816000=#page=1) · [프로브 좌표](data/a3-usb-probe-map.json) · [초도 시험](manufacturing/a3-usb-first-article.md)
 
 ## 전원 허용 조건과 전류
 

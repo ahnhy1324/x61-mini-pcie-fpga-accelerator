@@ -457,10 +457,11 @@ def underside_monitor_checks(carrier_offset, locations):
 
 
 def main():
-    global OUT, TMP, CARRIER_PCB
+    global OUT, TMP, CARRIER_PCB, CARD_PCB
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path)
     parser.add_argument('--carrier-pcb',default=CARRIER_PCB,help='Carrier PCB path relative to the repository')
+    parser.add_argument('--card-rfq', type=Path, help='Use the card PCB and assembly STEP in the A3 SPI quotation ZIP')
     parser.add_argument('--skip-render',action='store_true')
     parser.add_argument('--skip-assembly-step',action='store_true')
     args=parser.parse_args()
@@ -468,6 +469,8 @@ def main():
         if args.output is None:
             parser.error('--carrier-pcb requires --output to identify the assembly revision')
         TMP = TMP/Path(args.carrier_pcb).parent.name
+    if args.card_rfq:
+        TMP = TMP / 'spi-card'
     CARRIER_PCB=args.carrier_pcb
     OUT=(args.output or OUT).resolve()
     OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
@@ -480,7 +483,23 @@ def main():
     meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
     # Current actual PCB geometry is exported read-only for this assembly.
     exported={}
+    if args.card_rfq:
+        card_member = 'Hardware/Card/x61_accel.kicad_pcb'
+        step_member = 'Assembly/A3-60R-assembly.step'
+        with zipfile.ZipFile(args.card_rfq) as archive:
+            CARD_PCB = Path(archive.extract(card_member, TMP)).resolve()
+            card_step = TMP / 'card-actual.step'
+            card_step.write_bytes(archive.read(step_member))
+        exported['card'] = {
+            'package': args.card_rfq.resolve().relative_to(ROOT).as_posix(),
+            'pcb': card_member,
+            'assembly_step': step_member,
+            'pcb_sha256': sha(CARD_PCB),
+            'step_sha256': sha(card_step),
+        }
     for name,file in [('carrier',CARRIER_PCB),('card',CARD_PCB)]:
+        if name in exported:
+            continue
         dest=TMP/(name+'-actual.step');log=TMP/(name+'-export.log')
         source=ROOT/file
         snapshot=TMP/(name+'-snapshot.kicad_pcb')

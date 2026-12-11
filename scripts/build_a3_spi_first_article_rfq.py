@@ -17,6 +17,7 @@ from check_a3_thermal_captures import WAVEFORM_COLUMNS, audit_first_article
 from check_a3_usb_probes import build as usb_probes
 from check_a3_usb_startup import run as check_usb_startup
 from check_card_core_monitor_connectivity import read_netlist
+from check_card_direct_monitor import check_review_nets
 from current_manufacturing_budget import build as budget
 from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash
@@ -154,6 +155,7 @@ def build(work, output, budget_output, *, source_path=SOURCE):
         files['Drawings/A3-USB-probe-map.svg'] = usb_art.encode('utf-8')
 
         nets, parts = read_netlist(BytesIO(xml))
+        files['Checks/A3-JTAG-USB-isolation.json'] = json_bytes(check_review_nets(nets))
         startup = inspect_a3(nets, parts, dnp_refs(xml))
         startup['netlist_source'] = 'Checks/net.xml'
         files['Checks/A3-power-thresholds-and-timing.json'] = json_bytes(startup)
@@ -190,12 +192,19 @@ def build(work, output, budget_output, *, source_path=SOURCE):
         files.pop('START-HERE.md')
         files['a3-j3-assembly.md'] = prior.read('a3-j3-assembly.md')
         for name in ('a3-usb-first-article.md', 'a3-rail-first-article.md', 'a3-thermal-first-article.md'):
-            guide = prior.read(name)
             if name == 'a3-usb-first-article.md':
-                guide = guide.replace(b'](Engineering-USB-R131/READ-ME-FIRST.md)',
-                                      b'](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-usb-r131-rework.md)')
-                guide = guide.replace(b'](../emi-noise-layout.md',
-                                      b'](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/emi-noise-layout.md')
+                docs_url = 'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/'
+                guide = (MANUFACTURING / name).read_text(encoding='utf-8')
+                for source, target in {
+                    '../../review/assets/manufacturing/a3-usb-probe-map.svg': 'Drawings/A3-USB-probe-map.svg',
+                    '../data/a3-usb-probe-map.json': 'Checks/A3-USB-probe-map.json',
+                    '../emi-noise-layout.md': docs_url + 'emi-noise-layout.md',
+                    'a3-usb-r131-rework.md': docs_url + 'manufacturing/a3-usb-r131-rework.md',
+                }.items():
+                    guide = guide.replace(f']({source})', f']({target})')
+                guide = guide.encode('utf-8')
+            else:
+                guide = prior.read(name)
             files[name] = guide
         for name in ('Drawings/A3-rail-sense-probes.svg', 'Drawings/A3-thermal-probe-map.svg',
                      'Checks/A3-power-probes.json', 'scripts/check_a3_thermal_captures.py'):

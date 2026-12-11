@@ -1,6 +1,6 @@
 {
   "assembly": "A3 60R",
-  "STEP_components_matched_to_CPL": 273,
+  "STEP_components_matched_to_CPL": 275,
   "contact_basis": "Nominal inscribed radius limited by the Cu flash, mask opening and nearest STEP bounds. Solder fillets and probe approach are inspected physically.",
   "coordinate_convention": "Absolute KiCad mm. Bottom figure mirrors X with the USB edge up.",
   "capacitor_pairs": [
@@ -53,7 +53,7 @@
         "U40.6",
         "U11.40"
       ],
-      "target_spacing_mm": 2.55,
+      "target_spacing_mm": 2.45,
       "contacts": [
         {
           "pad": "C94.1",
@@ -65,11 +65,11 @@
           ],
           "target_KiCad_mm": [
             108.125,
-            89.875
+            89.925
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C94",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         },
         {
           "pad": "C94.2",
@@ -81,11 +81,11 @@
           ],
           "target_KiCad_mm": [
             108.125,
-            92.425
+            92.375
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C94",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         }
       ]
     },
@@ -127,6 +127,136 @@
           ],
           "nominal_contact_radius_mm": 0.13,
           "closest_STEP_body": "C95",
+          "closest_STEP_body_mm": 0.13
+        }
+      ]
+    },
+    {
+      "ref": "C96",
+      "purpose": "FT232H VCCD source and bulk",
+      "same_net_as": [
+        "U11.39",
+        "FB20.1",
+        "FB21.1"
+      ],
+      "target_spacing_mm": 2.025,
+      "contacts": [
+        {
+          "pad": "C96.1",
+          "net": "USB_FT3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            107.375,
+            88.6
+          ],
+          "target_KiCad_mm": [
+            107.6125,
+            88.6
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C96",
+          "closest_STEP_body_mm": 0.2125
+        },
+        {
+          "pad": "C96.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            105.825,
+            88.6
+          ],
+          "target_KiCad_mm": [
+            105.5875,
+            88.6
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C96",
+          "closest_STEP_body_mm": 0.2125
+        }
+      ]
+    },
+    {
+      "ref": "C100",
+      "purpose": "Filtered USB PHY supply",
+      "same_net_as": [
+        "U11.3",
+        "FB20.2"
+      ],
+      "target_spacing_mm": 1.26,
+      "contacts": [
+        {
+          "pad": "C100.1",
+          "net": "USB_VPHY3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            109.8,
+            83.575
+          ],
+          "target_KiCad_mm": [
+            109.8,
+            83.425
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C100",
+          "closest_STEP_body_mm": 0.13
+        },
+        {
+          "pad": "C100.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            109.8,
+            84.535
+          ],
+          "target_KiCad_mm": [
+            109.8,
+            84.685
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C100",
+          "closest_STEP_body_mm": 0.13
+        }
+      ]
+    },
+    {
+      "ref": "C101",
+      "purpose": "Filtered USB PLL supply",
+      "same_net_as": [
+        "U11.8",
+        "FB21.2"
+      ],
+      "target_spacing_mm": 1.26,
+      "contacts": [
+        {
+          "pad": "C101.1",
+          "net": "USB_VPLL3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            116.8,
+            81.325
+          ],
+          "target_KiCad_mm": [
+            116.65,
+            81.325
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C101",
+          "closest_STEP_body_mm": 0.13
+        },
+        {
+          "pad": "C101.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            117.76,
+            81.325
+          ],
+          "target_KiCad_mm": [
+            117.91,
+            81.325
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C101",
           "closest_STEP_body_mm": 0.13
         }
       ]
@@ -179,7 +309,7 @@
       "same_net_as": [
         "U31.1"
       ],
-      "target_spacing_mm": 2.55,
+      "target_spacing_mm": 2.45,
       "contacts": [
         {
           "pad": "C139.1",
@@ -191,11 +321,11 @@
           ],
           "target_KiCad_mm": [
             105.75,
-            83.825
+            83.775
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C139",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         },
         {
           "pad": "C139.2",
@@ -207,11 +337,11 @@
           ],
           "target_KiCad_mm": [
             105.75,
-            81.275
+            81.325
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C139",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         }
       ]
     },
@@ -221,7 +351,7 @@
       "same_net_as": [
         "U32.2"
       ],
-      "target_spacing_mm": 2.55,
+      "target_spacing_mm": 2.45,
       "contacts": [
         {
           "pad": "C132.1",
@@ -233,11 +363,11 @@
           ],
           "target_KiCad_mm": [
             105.55,
-            80.275
+            80.225
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C132",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         },
         {
           "pad": "C132.2",
@@ -249,11 +379,11 @@
           ],
           "target_KiCad_mm": [
             105.55,
-            77.725
+            77.775
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C132",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         }
       ]
     },
@@ -263,7 +393,7 @@
       "same_net_as": [
         "L4.2"
       ],
-      "target_spacing_mm": 2.55,
+      "target_spacing_mm": 2.45,
       "contacts": [
         {
           "pad": "C133.1",
@@ -275,11 +405,11 @@
           ],
           "target_KiCad_mm": [
             101.51,
-            83.425
+            83.475
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C133",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         },
         {
           "pad": "C133.2",
@@ -291,11 +421,11 @@
           ],
           "target_KiCad_mm": [
             101.51,
-            85.975
+            85.925
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C133",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         }
       ]
     },
@@ -305,7 +435,7 @@
       "same_net_as": [
         "U32.6"
       ],
-      "target_spacing_mm": 2.55,
+      "target_spacing_mm": 2.45,
       "contacts": [
         {
           "pad": "C138.1",
@@ -317,11 +447,11 @@
           ],
           "target_KiCad_mm": [
             103.61,
-            83.425
+            83.475
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C138",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         },
         {
           "pad": "C138.2",
@@ -333,11 +463,11 @@
           ],
           "target_KiCad_mm": [
             103.61,
-            85.975
+            85.925
           ],
-          "nominal_contact_radius_mm": 0.175,
+          "nominal_contact_radius_mm": 0.225,
           "closest_STEP_body": "C138",
-          "closest_STEP_body_mm": 0.175
+          "closest_STEP_body_mm": 0.225
         }
       ]
     },

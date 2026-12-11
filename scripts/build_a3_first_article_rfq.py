@@ -393,9 +393,10 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         overlap_evidence = (ROOT / 'docs/data/a3-usb-charge-overlap.json').read_bytes()
         assert json.loads(overlap_evidence) == overlap
         files['Checks/A3-USB-startup.json'] = usb_startup
-        files['Checks/A3-USB-probe-map.json'] = (ROOT / 'docs/data/a3-usb-probe-map.json').read_bytes()
-        files['Drawings/A3-USB-probe-map.svg'] = (ROOT / 'review/assets/manufacturing/a3-usb-probe-map.svg').read_bytes()
-        usb_probes = json.loads(files['Checks/A3-USB-probe-map.json'])
+        from check_a3_usb_probes import build as build_usb_probes
+        usb_probes, usb_preview = build_usb_probes(ASSEMBLY_SOURCE)
+        files['Checks/A3-USB-probe-map.json'] = (json.dumps(usb_probes, indent=2) + '\n').encode('utf-8')
+        files['Drawings/A3-USB-probe-map.svg'] = usb_preview.encode('utf-8')
         assert usb_probes['STEP_components_matched_to_CPL'] == components
         assert all(contact['pad'].split('.')[0] in fitted_bom
                    for pair in usb_probes['capacitor_pairs'] for contact in pair['contacts'])

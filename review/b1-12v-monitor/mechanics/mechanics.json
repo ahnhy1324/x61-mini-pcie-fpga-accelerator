@@ -13,15 +13,17 @@
     "flatness": 0.3
   },
   "input_pcbs": {
+    "card": {
+      "package": "review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip",
+      "pcb": "Hardware/Card/x61_accel.kicad_pcb",
+      "assembly_step": "Assembly/A3-60R-assembly.step",
+      "pcb_sha256": "44c9fdc1194792feed1ed113b17e12716a25ecea790750baafe53d2dd0bf56fa",
+      "step_sha256": "518de08c17d978438561634810fb36a6e8c12e0a1666b51b3ce1a890d96975b8"
+    },
     "carrier": {
       "pcb": "hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "3a521ce61029ed71901c4608a212d7f8747778c1fd9f768240173f378d08e640",
-      "step_sha256": "1f00a161020d0cf615d0735d7b40dea1e05c55dbfb9075b9f21f382ec54f0738"
-    },
-    "card": {
-      "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "pcb_sha256": "0a3e8d9683c3dda5c329b34e631927f8ac99bd27c324b097c21d39ba70fc5411",
-      "step_sha256": "9ae0b11f36ebea5dfb5f1d2ce5a57de0fe5c7f5cfe951c7587c75db2c5717c3e"
+      "step_sha256": "f1f24a27d771481e262b750c5eacac415af3076fbe4e9bc61ef9d069e8e85ad4"
     }
   },
   "bench_footprint_locations": {
@@ -549,12 +551,12 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "299943ed3f2022dafdb3019aad818dfe535711b1270d87ecb73cd6e5a22095d6",
-    "assembly-mini-oblique.png": "b06bef5fbaa064d62cd691d9b9be844eeb306f1e618f0b92ca430145e060758a",
-    "assembly-mini-top.png": "441ca361964424b0bf98b4f4f648af384be3aafc741d214a68bf607ec148b2a7",
-    "assembly-cem.step.zip": "910c7425e6c863fb087a11c049b844dc53889845b1927296375ac8a32c446bf8",
-    "assembly-cem-oblique.png": "3574696c62020f99f9de7227c17951a716f99e05a69532bdc74a499764b8c3a7",
-    "assembly-cem-top.png": "1f7d6606883fd6f824622ed02e688cb031f378d3dd1b67f8ca732d8f7e34c309"
+    "assembly-mini.step.zip": "a8f740dd43f37066df194383c259bf6eac57e368d50ac13943d185f9dae12235",
+    "assembly-mini-oblique.png": "feddc0e4b21ef6cb4f5a40b0dcca91dee4e862c2dbbc22becd90da9469a23753",
+    "assembly-mini-top.png": "dcfc552f07051ae875b67968d677c2229c2e0d1beb2938fd8ca54de93f0cef16",
+    "assembly-cem.step.zip": "7fc90e293d18e3603e807ad0c9684def4beb6c2ab91b19214cd00940a92924cc",
+    "assembly-cem-oblique.png": "27015b9b6b23746b6ec54f86a3bb42722ceb552f1f2c7484a36429821e3a55d8",
+    "assembly-cem-top.png": "6b6c85e146cef4abb64be07c76c97db7452dad78bafdae00c6b3eecde097cccd"
   },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

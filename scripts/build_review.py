@@ -32,16 +32,14 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def check_package_sheets(sheet_index, key, expected_count, native):
+def check_package_sheets(sheet_index, key, expected_count, native, directory, pdf_folder):
     sheets = next(project for project in sheet_index['projects'] if project['id'] == key)
     package = REVIEW / sheets['schematic']
     pdf = REVIEW / sheets['pdf']
     if len(sheets['pages']) != expected_count:
         raise ValueError(f'Regenerate the {key} sheet index')
-    directory = 'Hardware/Card' if key.startswith('card-a3') else 'Hardware/Bench'
-    pdf_folder = 'Assembly/' if key == 'card-a3-spi' else 'Review/'
     with zipfile.ZipFile(package) as archive:
-        if pdf.read_bytes() != archive.read(pdf_folder + pdf.name):
+        if pdf.read_bytes() != archive.read(f'{pdf_folder}/{pdf.name}'):
             raise ValueError(f'{key}: published PDF differs from the package')
         for page in sheets['pages']:
             if not (REVIEW / page['path']).is_file() or page['source'] != sheets['schematic']:
@@ -54,17 +52,20 @@ def check_package_sheets(sheet_index, key, expected_count, native):
             if (original.read_bytes().replace(b'\r\n', b'\n')
                     != archive.read(f'{directory}/{original.name}').replace(b'\r\n', b'\n')):
                 raise ValueError(f'{key}: update the KiCad package after editing {original.name}')
-        if key == 'bench-b19':
+        if key.startswith('bench-'):
             pcb = native / 'pcie_interface_bench.kicad_pcb'
             if pcb.read_bytes().replace(b'\r\n', b'\n') != archive.read(f'{directory}/{pcb.name}').replace(b'\r\n', b'\n'):
-                raise ValueError('Update the B1.9 CAM and KiCad package after editing the PCB')
+                raise ValueError(f'{key}: update the CAM and KiCad package after editing the PCB')
     return sheets
 
 
 def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
-    sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3')
-    bench_sheets = check_package_sheets(sheet_index, 'bench-b19', 9, ROOT / 'hardware/b1-source-power-good')
+    sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3',
+                                  'Hardware/Card', 'Assembly')
+    bench_directory = 'hardware/b1-12v-monitor'
+    bench_sheets = check_package_sheets(sheet_index, 'bench-b110', 10, ROOT / bench_directory,
+                                        bench_directory, 'Review')
     artwork_dir = 'assets/artwork/card-spi'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
@@ -84,8 +85,8 @@ def write_index(data):
                                      'label': '최신 PTH·NPTH 공정 간격',
                                      'path': 'assets/manufacturing/a3-spi-via-rings.svg',
                                  }, {
-                                     'label': '이전 A3의 U1 솔더마스크 정합 비교',
-                                     'path': 'assets/artwork/card-tps3898/A3-BG381-registration.png',
+                                     'label': '현행 A3 상면 · U1 랜드·마스크·실크·드릴 정합',
+                                     'path': 'assets/artwork/card-spi/A3-SPI-BG381-registration.png',
                                  }, {
                                      'label': 'In5.Cu CORE 1.1 V 전원 인입 전후',
                                      'path': 'a3-direct-monitor/a3-core-in5-comparison.png',
