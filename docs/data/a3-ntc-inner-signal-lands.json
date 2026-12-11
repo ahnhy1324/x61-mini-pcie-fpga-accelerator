@@ -1,0 +1,294 @@
+{
+  "native": {
+    "ERC": 0,
+    "DRC": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "sheets": 18
+  },
+  "changes": [
+    {
+      "xy_mm": [
+        105.3875,
+        113.0
+      ],
+      "net": "GND",
+      "layers": {
+        "In3.Cu": [
+          0.4,
+          0.43
+        ]
+      },
+      "example_tool_mm": 0.232,
+      "minimum_ring_after_20um_loss_um": [
+        63.5,
+        78.5
+      ],
+      "edited_layer_ring_after_20um_loss_um": [
+        63.5,
+        78.5
+      ]
+    },
+    {
+      "xy_mm": [
+        110.625,
+        85.8
+      ],
+      "net": "USB_EECLK",
+      "layers": {
+        "In5.Cu": [
+          0.35,
+          0.378
+        ]
+      },
+      "example_tool_mm": 0.182,
+      "minimum_ring_after_20um_loss_um": [
+        64.0,
+        78.0
+      ],
+      "edited_layer_ring_after_20um_loss_um": [
+        64.0,
+        78.0
+      ]
+    },
+    {
+      "xy_mm": [
+        117.0,
+        101.2
+      ],
+      "net": "CORE_1V1",
+      "layers": {
+        "In4.Cu": [
+          0.4,
+          0.425
+        ]
+      },
+      "example_tool_mm": 0.232,
+      "minimum_ring_after_20um_loss_um": [
+        64.0,
+        76.5
+      ],
+      "edited_layer_ring_after_20um_loss_um": [
+        64.0,
+        76.5
+      ]
+    }
+  ],
+  "routes": {
+    "IO_OK": {
+      "layer": "In3.Cu",
+      "old": [
+        [
+          103.75,
+          112.04
+        ],
+        [
+          104.31,
+          112.6
+        ],
+        [
+          105.92,
+          112.6
+        ],
+        [
+          106.17,
+          112.35
+        ]
+      ],
+      "new": [
+        [
+          103.75,
+          112.04
+        ],
+        [
+          104.297,
+          112.587
+        ],
+        [
+          105.933,
+          112.587
+        ],
+        [
+          106.17,
+          112.35
+        ]
+      ],
+      "width_mm": 0.125
+    },
+    "CORE_GROUP_OK": {
+      "layer": "In4.Cu",
+      "old": [
+        [
+          117.32,
+          100.77
+        ],
+        [
+          117.381,
+          100.831
+        ],
+        [
+          117.381,
+          101.569
+        ],
+        [
+          117.32,
+          101.63
+        ]
+      ],
+      "new": [
+        [
+          117.32,
+          100.77
+        ],
+        [
+          117.3935,
+          100.8435
+        ],
+        [
+          117.3935,
+          101.5565
+        ],
+        [
+          117.32,
+          101.63
+        ]
+      ],
+      "width_mm": 0.1
+    }
+  },
+  "gerber": {
+    "F.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In1.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In2.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In3.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 1
+    },
+    "In4.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 1
+    },
+    "In5.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 1
+    },
+    "In6.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "B.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    }
+  },
+  "environment": {
+    "reference_window_metrics_same": 61,
+    "high_speed_reference_window_metrics_same": 24,
+    "switch_to_sensitive_clearances_same": 113
+  },
+  "ring_screen": [
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.214,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 219,
+          "type_vii_count": 45
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 386,
+          "type_vii_count": 70
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 482,
+          "type_vii_count": 99
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 172
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 355,
+        "type_vii_count": 62
+      }
+    },
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.214,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 218,
+          "type_vii_count": 44
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 383,
+          "type_vii_count": 67
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 482,
+          "type_vii_count": 99
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 172
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 352,
+        "type_vii_count": 59
+      }
+    }
+  ]
+}

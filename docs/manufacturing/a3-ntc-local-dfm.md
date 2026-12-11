@@ -37,3 +37,18 @@ KiCad ERC, DRC, 미연결, 회로도 대조는 각각 0건이다. 새 Gerber 15�
 보정 공구와 20 µm 손실 기준으로 3 mil 미달은 전체 **388 → 386곳**, Type VII는 **72 → 70곳**이다. JTAG_TMS의 In1과 KELVIN_SERDES_1V1의 In6이 각 비아의 최솟값을 결정한다. In1을 함께 넓힌 시험에서는 KELVIN_SERDES_1V1 배선 아래 비교 창의 중심선 공백이 0.018 mm 증가해 In1을 유지했다. J2_TCK 이동 시험은 USB_JTAG_ARM과의 실제 이격이 0.096 mm로 줄어 채택하지 않았다.
 
 기본·소량 실장의 18장 ERC·DRC·미연결·회로도 대조가 각각 0건이다. Gerber에서 In2·In4의 비아 플래시 657개씩과 나머지 레이어 형상, PTH/NPTH 및 전기검사 데이터를 대조했다. PCIe·REFCLK·USB 경로, 기준면 검사 창 61곳, 스위칭 이격 113곳이 기존 초도판과 일치한다. 동일 패널 C2 쿠폰의 제한점은 Ø0.15/0.20 mm 각각 64.0/63.5 µm이며, 실제 공구·등록 공차와 단면을 제작사에서 확인해야 한다. [공정 데이터](../data/a3-ntc-padstack-followup.json) · [현행 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
+
+
+## 신호 내층 세 곳 추가 보강
+
+세 비아의 내층 랜드만 넓혔다. IO_OK와 CORE_GROUP_OK는 시작점·끝점과 각각 0.125 mm, 0.100 mm의 폭을 유지한 수평·45° 배선으로 옮겼다. USB_EECLK는 랜드만 확대했다. [이전·현재 거버 확대](../../review/a3-ntc-push-pull/A3-NTC-inner-signal-lands.png)
+
+| KiCad X/Y (mm) | 넷·층·랜드 변경 | 반경 손실 20 µm 후 최소 링 |
+| --- | --- | ---: |
+| 105.3875 / 113.0000 | GND · In3 Ø0.400→0.430 mm | 63.5 → 78.5 µm |
+| 110.6250 / 85.8000 | USB_EECLK · In5 Ø0.350→0.378 mm | 64.0 → 78.0 µm |
+| 117.0000 / 101.2000 | CORE_1V1 · In4 Ø0.400→0.425 mm | 64.0 → 76.5 µm |
+
+공구 Ø0.182/0.232 mm와 반경 손실 20 µm 기준, 3 mil 미달은 전체 **386 → 383곳**, Type VII **70 → 67곳**이다. CORE_1V1 위치는 모델 기준을 0.3 µm 넘는다. 실제 생산 여유는 식각 후 랜드와 드릴 등록 편차를 대입해 확인한다. 보정 공구에서 다른 내층 동박까지의 보드 최솟값은 0.214000 mm로 유지됐다. C2 쿠폰의 두 제한 위치도 유지됐다. [좌표와 링 검증 데이터](../data/a3-ntc-inner-signal-lands.json) · [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)
+
+In1·In6 랜드까지 넓힌 시험안에서는 일부 신호 아래의 접지 면적이 줄었다. KELVIN_AUX_2V5 아래의 기준면 공백은 중심선에서 약 0.108 mm 늘어 해당 변경을 제외했다. 최종안은 기준면 비교 창 61곳과 스위칭 노드 이격 113곳이 이전 초도판과 일치한다. 기본·소량 실장의 18장 ERC·DRC·미연결·회로도 대조는 각각 0건이다. 신호 내층 3장의 비아 플래시를 각각 657개씩 재임포트하고, 나머지 Gerber 형상과 두 드릴 및 전기검사 데이터를 대조했다. [현행 제조 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)

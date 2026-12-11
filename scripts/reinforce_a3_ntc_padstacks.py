@@ -55,6 +55,19 @@ ROUTES = (
      [(126.3, 102.9), (127.272, 101.928), (128.35, 101.928), (128.578, 101.7),
       (128.578, 101.028), (127.15, 99.6)]),
 )
+INNER_SIGNAL_LANDS = {
+    (105.3875, 113.0): {'In3.Cu': (.400, .430)},
+    (110.625, 85.8): {'In5.Cu': (.350, .378)},
+    (117.0, 101.2): {'In4.Cu': (.400, .425)},
+}
+INNER_SIGNAL_ROUTES = (
+    ('In3.Cu', 'IO_OK', .125,
+     [(103.75, 112.04), (104.31, 112.6), (105.92, 112.6), (106.17, 112.35)],
+     [(103.75, 112.04), (104.297, 112.587), (105.933, 112.587), (106.17, 112.35)]),
+    ('In4.Cu', 'CORE_GROUP_OK', .100,
+     [(117.32, 100.77), (117.381, 100.831), (117.381, 101.569), (117.32, 101.63)],
+     [(117.32, 100.77), (117.3935, 100.8435), (117.3935, 101.5565), (117.32, 101.63)]),
+)
 PROCESS = 'Checks/A3-NTC-drill-envelope.json'
 ALL_VIAS = 'CAM/A3-NTC-all-via-process.csv'
 PROOF = 'Checks/A3-NTC-padstack-followup.json'
@@ -62,8 +75,8 @@ DRAWING = 'Drawings/A3-NTC-padstack-followup.png'
 RFQ_GUIDE = ROOT / 'docs/manufacturing/a3-ntc-factory-rfq.md'
 
 
-def audit_variant(cli, source, work, files, *, small_lot=False):
-    stage(work, source, lands=LANDS, routes=ROUTES)
+def audit_variant(cli, source, work, files, *, lands, routes, small_lot=False):
+    stage(work, source, lands=lands, routes=routes)
     prefix = 'Small-Lot/' if small_lot else ''
     board_path = work / PCB
     export_checks(cli, board_path.with_suffix(''), work)
@@ -87,11 +100,13 @@ def render_changes(before, after, evidence):
 
     bg = '#142536'
     panels = []
+    column = 1168 / len(evidence['changes'])
+    panel_width = column - 20
     for index, edit in enumerate(evidence['changes']):
         center_x, center_y = edit['xy_mm']
         layer, = edit['layers']
         member = 'CAM/x61_accel-' + layer.replace('.', '_') + '.gbr'
-        panel_x = 18 + index * 292
+        panel_x = 18 + index * column
         panels.append(f'<text x="{panel_x}" y="24">{layer} · {edit["net"]}</text>')
         for offset, title, artwork, ring in zip(
             (0, 177), ('Previous', 'Revised'), (before, after), edit['edited_layer_ring_after_20um_loss_um'], strict=True
@@ -100,20 +115,20 @@ def render_changes(before, after, evidence):
             panels.append(f'<text x="{panel_x}" y="{y + 15}" font-size="14">{title} · {ring:.1f} µm ring</text>')
             gerber = GerberFile.from_string(artwork[member].decode('ascii'))
             shapes = str(Tag('g', list(gerber.svg_objects(fg='#d59361', bg=bg))))
-            panels.append(f'<svg x="{panel_x}" y="{y + 25}" width="273" height="132" '
+            panels.append(f'<svg x="{panel_x}" y="{y + 25}" width="{panel_width}" height="132" '
                           f'viewBox="{center_x-1.1} {center_y-.53} 2.2 1.06" overflow="hidden">'
                           f'<g transform="scale(1,-1)">{shapes}</g>'
-                          f'<circle cx="{center_x}" cy="{center_y}" r=".116" fill="{bg}" '
+                          f'<circle cx="{center_x}" cy="{center_y}" r="{edit["example_tool_mm"] / 2}" fill="{bg}" '
                           'stroke="#8ee6e3" stroke-width=".012"/></svg>')
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1186" height="403">'
            f'<rect width="1186" height="403" fill="{bg}"/><g fill="#ecf4fb" '
            'font-family="sans-serif" font-size="16">' + ''.join(panels) +
-           '<text x="18" y="389" font-size="13">Ring shown on the edited layer. Ø0.232 mm tool and 20 µm radial loss. '
+           '<text x="18" y="389" font-size="13">Ring shown on the edited layer with 20 µm radial loss. '
            'Cyan outlines the tool at the same scale in both rows.</text></g></svg>')
     return svg_to_bytes(svg_string=svg, width=1580)
 
 
-def build(cli, baseline, work, output):
+def build(cli, baseline, work, output, *, inner_signal=False):
     with ZipFile(baseline) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     old_cam = {name: data for name, data in files.items() if name.startswith('CAM/')}
@@ -121,12 +136,15 @@ def build(cli, baseline, work, output):
     old_edge = json.loads(files['Checks/A3-NTC-contact-edge.json'])
     previous = work / 'previous.kicad_pcb'
     previous.write_bytes(files[PCB])
-    board_path = audit_variant(cli, baseline, work / 'base', files)
+    lands, routes = (INNER_SIGNAL_LANDS, INNER_SIGNAL_ROUTES) if inner_signal else (LANDS, ROUTES)
+    changed_plots = {'x61_accel-' + layer.replace('.', '_') + '.gbr'
+                     for layers in lands.values() for layer in layers}
+    board_path = audit_variant(cli, baseline, work / 'base', files, lands=lands, routes=routes)
     small = work / 'small-lot-source.zip'
     contents = {name.removeprefix('Small-Lot/'): data for name, data in files.items()
                 if name.startswith('Small-Lot/Hardware/')}
     small.write_bytes(zip_bytes(contents))
-    audit_variant(cli, small, work / 'small-lot', files, small_lot=True)
+    audit_variant(cli, small, work / 'small-lot', files, lands=lands, routes=routes, small_lot=True)
 
     coppers = {}
     for name, data in old_cam.items():
@@ -140,7 +158,7 @@ def build(cli, baseline, work, output):
         else:
             assert identical_plot(native_cam, variant_cam), name
             published = files['Checks/Raw-' + suffix.removeprefix('x61_accel-')] if '_Paste' in name else data
-            if suffix.endswith(('-In2_Cu.gbr', '-In4_Cu.gbr')):
+            if suffix in changed_plots:
                 assert not identical_plot(native_cam, published), name
                 files[name] = native_cam
             else:
@@ -191,6 +209,7 @@ def build(cli, baseline, work, output):
     for row in report['changes']:
         at = tuple(row['xy_mm'])
         layer, = row['layers']
+        row['example_tool_mm'] = round(float(updated[at]['design d mm']) + .032, 3)
         row['minimum_ring_after_20um_loss_um'] = [round((float(table[at]['ring + 32um']) - .020) * 1000, 3)
                                                  for table in (old_rows, updated)]
         row['edited_layer_ring_after_20um_loss_um'] = [
@@ -228,8 +247,10 @@ def build(cli, baseline, work, output):
     files[f'Coupon/{NAME}.zip'] = coupon
     files['Drawings/A3-NTC-C2-section-map.png'] = image
     files['Drawings/A3-NTC-compensated-hole-spacing.svg'] = render_map(board, rows, envelope)
-    files[DRAWING] = render_changes(old_cam, files, report)
-    files[PROOF] = json_bytes(report)
+    drawing, proof = (('Drawings/A3-NTC-inner-signal-lands.png', 'Checks/A3-NTC-inner-signal-lands.json')
+                      if inner_signal else (DRAWING, PROOF))
+    files[drawing] = render_changes(old_cam, files, report)
+    files[proof] = json_bytes(report)
     files['START-HERE-A3-NTC-RFQ.md'] = RFQ_GUIDE.read_bytes()
     output.write_bytes(zip_bytes(files))
     with ZipFile(output) as archive:
@@ -243,8 +264,9 @@ if __name__ == '__main__':
     cli.add_argument('work', type=Path)
     cli.add_argument('output', type=Path)
     cli.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
+    cli.add_argument('--inner-signal', action='store_true', help='Apply the later three-site signal-layer revision')
     args = cli.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     assert args.baseline.resolve() != args.output.resolve()
-    build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve())
+    build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve(), inner_signal=args.inner_signal)
