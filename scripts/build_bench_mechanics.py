@@ -150,7 +150,7 @@ def nearest_clearance(probes, obstacles):
     return {'probe': closest[0], 'obstacle': closest[1], 'distance_mm': round(best, 4)}
 
 
-def mini_interface_checks(alignment, carrier_offset, card_offset):
+def mini_interface_checks(alignment, carrier_offset, card_offset, thermal_refs=()):
     carrier_board, carrier_models = read_step_instances(TMP/'carrier-actual.step')
     card_board, card_models = read_step_instances(TMP/'card-actual.step')
     carrier = {ref: transform(solid, carrier_offset) for ref, (_, solid) in carrier_models.items()}
@@ -166,8 +166,10 @@ def mini_interface_checks(alignment, carrier_offset, card_offset):
     BRepGProp.VolumeProperties_s(overlap.Shape(), props)
     carrier_bottom = bbox(transform(carrier_board, carrier_offset))[2]
     supports = {}
+    spacers = {}
     for ref, (x, y) in zip(('H1', 'H2'), alignment['support_centers_plate_mm']):
         spacer = ring(x, y, PCB_TOP, 4.5, 2.7, MINI_SUPPORT_MM)
+        spacers[ref] = spacer
         cap = cyl(x, y, sheet[5], 2.5, 2.4)
         lower = cyl(x, y, carrier_bottom - 3.0, 2.5, 3.0)
         supports[ref] = {
@@ -175,7 +177,9 @@ def mini_interface_checks(alignment, carrier_offset, card_offset):
             'head_and_washer_envelope_to_card_components': nearest_clearance({'cap': cap}, card),
             'nut_and_washer_envelope_to_carrier_components': nearest_clearance({'nut': lower}, carrier),
         }
-    return {
+    results = {
+        'fitted_card_models': len(card),
+        'fitted_carrier_models': len(carrier_models),
         'scope': 'Nominal STEP geometry. JM1 is one solid in the vendor model; contact spring travel and cam-in fit require a physical check.',
         'te_card_centerline_from_carrier_mm': MINI_CARD_CENTERLINE_FROM_CARRIER_MM,
         'card_lowest_to_carrier_laminate_plane_mm': round(min(bbox(s)[2] for s in card.values()) - PCB_TOP, 4),
@@ -187,6 +191,20 @@ def mini_interface_checks(alignment, carrier_offset, card_offset):
         'top_fastener_envelope_mm': {'diameter': 5.0, 'height': 2.4},
         'underside_fastener_envelope_mm': {'diameter': 5.0, 'height': 3.0},
     }
+    if thermal_refs:
+        thermal = {ref: card[ref] for ref in thermal_refs}
+        results['thermal_assembly'] = {
+            'fitted_references': list(thermal),
+            'to_carrier_laminate_plane_mm': {ref: round(bbox(shape)[2] - PCB_TOP, 4)
+                                             for ref, shape in thermal.items()},
+            'to_carrier_components_or_mini_supports': {
+                ref: nearest_clearance({ref: shape}, {'JM1': socket, **carrier, **spacers})
+                for ref, shape in thermal.items()},
+        }
+        assert min(results['thermal_assembly']['to_carrier_laminate_plane_mm'].values()) > 0
+        assert all(row['distance_mm'] > 0 for row in
+                   results['thermal_assembly']['to_carrier_components_or_mini_supports'].values())
+    return results
 
 
 def pi_pose(port):return (port['xy'][0]-40-PI_PCIE_Y,PI_NORTH_Y,PI_OFFSET_Z)
@@ -295,7 +313,7 @@ def mesh(shape):
     data=vtk.vtkPolyData();data.SetPoints(points);data.SetPolys(triangles)
     normals=vtk.vtkPolyDataNormals();normals.SetInputData(data);normals.SetFeatureAngle(40);normals.Update();return normals.GetOutput()
 
-def render(items,path,top=False,carrier_revision='B1.2'):
+def render(items,path,top=False,carrier_revision='B1.2',card_name='Low-profile A3'):
     renderer=vtk.vtkRenderer();renderer.SetBackground(.96,.97,.99)
     for data,color,opacity in items:
         mapper=vtk.vtkPolyDataMapper();mapper.SetInputData(data)
@@ -310,9 +328,9 @@ def render(items,path,top=False,carrier_revision='B1.2'):
     capture=vtk.vtkWindowToImageFilter();capture.SetInput(win);capture.SetInputBufferTypeToRGB();capture.ReadFrontBufferOff();capture.Update()
     writer=vtk.vtkPNGWriter();writer.SetFileName(str(path));writer.SetInputConnection(capture.GetOutputPort());writer.Write();win.Finalize()
     # Keep the source / envelope distinction visible when an image is shared alone.
-    annotate_render(path, carrier_revision)
+    annotate_render(path, carrier_revision, card_name)
 
-def annotate_render(path, carrier_revision):
+def annotate_render(path, carrier_revision, card_name):
     from PIL import Image,ImageDraw,ImageFont
     pic=Image.open(path);draw=ImageDraw.Draw(pic)
     mode='MINI' if '-mini-' in Path(path).name else 'CEM'
@@ -320,7 +338,7 @@ def annotate_render(path, carrier_revision):
     small=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',23)
     draw.rectangle((55,30,1745,157 if mode=='CEM' else 135),fill=(245,247,252))
     draw.text((75,42),carrier_revision+' / '+mode+' DOCK ASSEMBLY',font=title,fill='#23364b')
-    line = ('Low-profile A3 + Pi 5 | blue FFC: route envelope | nominal spacer geometry'
+    line = (f'{card_name} + Pi 5 | blue FFC: route envelope | nominal spacer geometry'
             if mode == 'MINI' else 'Actual Pi5 + KiCad geometry | blue FFC: route envelope | nominal spacer geometry')
     draw.text((75,87),line,font=small,fill='#42566d')
     if mode=='CEM':
@@ -461,7 +479,8 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path)
     parser.add_argument('--carrier-pcb',default=CARRIER_PCB,help='Carrier PCB path relative to the repository')
-    parser.add_argument('--card-rfq', type=Path, help='Use the card PCB and assembly STEP in the A3 SPI quotation ZIP')
+    parser.add_argument('--card-rfq', type=Path, help='Use the card PCB and assembly STEP in an A3 NTC or SPI quotation ZIP')
+    parser.add_argument('--carrier-rfq', type=Path, help='Use the verified carrier STEP in the B1.10 engineering ZIP')
     parser.add_argument('--skip-render',action='store_true')
     parser.add_argument('--skip-assembly-step',action='store_true')
     args=parser.parse_args()
@@ -470,7 +489,7 @@ def main():
             parser.error('--carrier-pcb requires --output to identify the assembly revision')
         TMP = TMP/Path(args.carrier_pcb).parent.name
     if args.card_rfq:
-        TMP = TMP / 'spi-card'
+        TMP = TMP / args.card_rfq.stem.lower()
     CARRIER_PCB=args.carrier_pcb
     OUT=(args.output or OUT).resolve()
     OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
@@ -483,13 +502,25 @@ def main():
     meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
     # Current actual PCB geometry is exported read-only for this assembly.
     exported={}
+    card_name = 'Low-profile A3'
+    thermal_refs = ()
     if args.card_rfq:
         card_member = 'Hardware/Card/x61_accel.kicad_pcb'
-        step_member = 'Assembly/A3-60R-assembly.step'
         with zipfile.ZipFile(args.card_rfq) as archive:
+            step_member, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step'}
+                            & set(archive.namelist()))
+            if step_member == 'Assembly/A3-NTC-assembly.step':
+                card_name = 'A3 NTC'
+                thermal_refs = ('TH1', 'U44', 'U45', 'C151', 'C169', 'C170', 'C171', 'R167',
+                                'R172', 'R173', 'R174', 'R175', 'R176', 'R177', 'R178', 'R179')
+                cpl = archive.read('Assembly/A3-NTC-CPL-QUOTATION.csv').decode('utf-8-sig')
+                fitted_card = {row['Ref'] for row in csv.DictReader(cpl.splitlines())}
             CARD_PCB = Path(archive.extract(card_member, TMP)).resolve()
             card_step = TMP / 'card-actual.step'
             card_step.write_bytes(archive.read(step_member))
+            if thermal_refs:
+                _, parts = read_step_instances(card_step)
+                assert set(parts) == fitted_card
         exported['card'] = {
             'package': args.card_rfq.resolve().relative_to(ROOT).as_posix(),
             'pcb': card_member,
@@ -497,6 +528,18 @@ def main():
             'pcb_sha256': sha(CARD_PCB),
             'step_sha256': sha(card_step),
         }
+        if thermal_refs:
+            exported['card']['fitted_placement_count'] = len(fitted_card)
+    if args.carrier_rfq:
+        step_member = 'Assembly/B1.10-assembly.step'
+        carrier_step = TMP / 'carrier-actual.step'
+        with zipfile.ZipFile(args.carrier_rfq) as archive:
+            packaged_pcb = archive.read(Path(CARRIER_PCB).as_posix()).replace(b'\r\n', b'\n')
+            assert packaged_pcb == (ROOT / CARRIER_PCB).read_bytes().replace(b'\r\n', b'\n')
+            carrier_step.write_bytes(archive.read(step_member))
+        exported['carrier'] = {'package': args.carrier_rfq.resolve().relative_to(ROOT).as_posix(),
+                               'pcb': CARRIER_PCB, 'assembly_step': step_member,
+                               'pcb_sha256': board_hash, 'step_sha256': sha(carrier_step)}
     for name,file in [('carrier',CARRIER_PCB),('card',CARD_PCB)]:
         if name in exported:
             continue
@@ -528,7 +571,7 @@ def main():
     card_offset = (*alignment['translation_xy_mm'], card_dz)
     card=transform(card,card_offset)
     geometry_checks['mini_card_support_alignment'] = alignment
-    geometry_checks['mini_mated_interface'] = mini_interface_checks(alignment, carrier_offset, card_offset)
+    geometry_checks['mini_mated_interface'] = mini_interface_checks(alignment, carrier_offset, card_offset, thermal_refs)
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
@@ -561,8 +604,8 @@ def main():
                 # Separate declared planning envelope, NOT a selected DUT model.
                 reference=box(10,142.2,18,160,1.6,111.15);items.append((mesh(reference),COLORS['reference'],.18))
                 write_step(OUT/'REFERENCE-cem-short-card-envelope.step',reference)
-            render(items,OUT/('assembly-'+mode+'-oblique.png'),carrier_revision=carrier_revision)
-            render(items,OUT/('assembly-'+mode+'-top.png'),top=True,carrier_revision=carrier_revision)
+            render(items,OUT/('assembly-'+mode+'-oblique.png'),carrier_revision=carrier_revision,card_name=card_name)
+            render(items,OUT/('assembly-'+mode+'-top.png'),top=True,carrier_revision=carrier_revision,card_name=card_name)
         results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
     report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':MINI_SUPPORT_MM,'mini_support_tolerance':MINI_SUPPORT_TOLERANCE_MM,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
     report['carrier_revision'] = carrier_revision

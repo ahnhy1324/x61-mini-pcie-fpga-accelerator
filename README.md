@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**저상형 8층 A3 초도 견적은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 기준으로 합니다.** [최신 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
+**저상형 8층 A3의 TMP303C 비교판은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 사용합니다.** [TMP303C 비교판 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
 최신 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
 
@@ -21,6 +21,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 **B1.9**는 4층 독립 벤치에 공급원 전원 상실 예고 입력 JG1을 추가했습니다. JG1이 LOW이거나 열리면 JC1을 리셋합니다. 공급원 경보와 실제 소켓 파형, 공급원에서 감지하지 못하는 소켓 측 저전압은 실측 대상입니다. [설계와 검증](docs/manufacturing/b1-source-power-good.md) · [ATX 하네스와 접점 시험](docs/manufacturing/b1-atx-power-harness.md) · [시각 검토](review/index.html#b1-source-power-good) · [제조 검토 ZIP](review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [수량별 예산](review/manufacturing.html#current-budget)
 
 **[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. U21이 Pi 5 V를 감시해 저전압에서 U7의 감지 경로를 차단합니다. 4층 수동 배선·ERC·DRC·CAM을 검증했습니다. 초도품에서 FFC 역전류, PERST# 타이밍, 전원·REFCLK 복귀를 측정합니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
+
+A3 NTC와 B1.10의 커넥터 핀을 두 제작 ZIP에서 대조했고, Mini 조립 STEP을 현재 NTC 초도판으로 갱신했습니다. [NTC판 체결·3D](docs/bench-mechanical-design.md#b110-전체-조립) · [핀 대조 및 초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

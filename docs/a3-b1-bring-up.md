@@ -1,6 +1,8 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-가속카드는 [A3 60 Ω 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip), 캐리어는 [B1.10 KiCad 및 제조 검토 ZIP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)을 기준으로 한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다.
+가속카드는 **A3 NTC 초도판**, 캐리어는 **B1.10**을 사용한다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다. [A3 NTC KiCad 및 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.10 KiCad 및 제조 검토 ZIP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+
+두 ZIP의 회로도를 KiCad에서 다시 열어 넷리스트와 PCB를 대조했다. A3 골드핑거 **52개**와 B1.10의 FFC·소켓·전원 패드 **258개**가 해당 회로도와 일치한다. PCIe lane 0과 REFCLK는 JH1에서 JM1을 거쳐 A3 U1까지 극성과 방향을 확인했다. JH2에서 JC1로 이어지는 CEM의 lane 0과 REFCLK도 확인했다. A3의 1.5 V 접점 세 곳과 USB 핀 36/38은 개방이다. B1.10 기본 실장은 1.5 V도 감시하므로 A3에 3.3 V만 공급하는 시험은 아래의 R30/R32 조립 조건을 적용한다. [핀별 대조 결과](data/a3-ntc-b1-10-interface.json) · [NTC판 장착 3D와 체결 수치](bench-mechanical-design.md#b110-전체-조립)
 
 ## 1. 전원 연결과 기준 DUT 확인
 
@@ -26,12 +28,12 @@ Pi 5 V만 차단하는 시험에서는 R4.1의 전압과 JH2의 부호 있는 5 
 
 ## 2. A3 전원·과도·온도 측정
 
-[현행 8채널 전압 문턱과 계측 묶음](a3-power-monitor-review.md) · [상·하면 프로브 지도](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
+[8채널 전압 문턱](a3-power-monitor-review.md) · [NTC 초도품 온도·비교기 측정점](#조정형-ntc-초도품) · [TMP303C 비교판 상·하면 프로브 지도](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
 
 | 관측할 신호 | 최종 A3 측정점 |
 | --- | --- |
 | 슬롯 입력, 선택 전원, 보호 입력 | B1 `JP1.2–JP1.1` 납땜 랜드에서 보드 입력, `TP9`에서 션트 후단, A3 하면 `C134.1–C134.2`에서 카드 슬롯 입력을 측정한다. A3 TP33 `SELECTED_3V3`, TP7 `VIN_PROTECTED`, TP34 전원 선택 상태. A3 기준 GND는 TP11이다. |
-| 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. 과열 진단은 U42.5의 VS(C151.1), U42.3과 이어진 R167.2의 `THERMAL_FAULT_H`, 국부 온도를 함께 본다. |
+| 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. NTC 열 보호는 TH1 주변 온도, R178.1 `THERM_COOL`, R179.1 `THERM_WARM`을 함께 기록한다. |
 | 레귤레이터 출력과 감시 상태 | TP9 IO, TP8 CORE, TP10 RAW AUX. TP36 IO_OK, TP37 CORE_GROUP_OK, TP38 AUX_GROUP_OK, TP5 ALL_RAILS_OK. |
 | FPGA 인접 부하 레일 | IO C74.1, CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
 | 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. 호스트 PERST#는 B1 TP2 또는 X61에 꽂은 A3의 U7.2(F.Cu)에서 읽는다. FPGA 쪽 1.8 V PERST는 R4.2에서 읽는다. |
@@ -42,7 +44,7 @@ B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 �
 
 시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. C8·C12·C17에서 조정기 출력을, 하면의 C74·C71·C81·C79·C80·C161·C73·C83에서 부하 전압을 각각 읽는다. TX의 느린 저전압 검출 여유는 현행 PCB의 정적 모델에서 0.677 mV까지 줄어들어 C80과 C161을 함께 본다. [전원·접지 계측 위치](../review/assets/manufacturing/a3-rail-sense-probes.svg) · [전원 시험 기준](manufacturing/a3-rail-first-article.md) · [TX 단독 저전압과 복귀 절차](manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on) 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
-U42와 U1의 온도를 같은 시간축에 기록한다. 첫 조립품은 B1에서 정상 기동, 60°C 부근 차단과 50°C 부근 냉각 복귀, 50–60°C 구간의 완전 전원 재인가, 62°C를 넘는 고온 기동, 정상 온도의 입력 저전압 복귀를 각각 확인한다. U42 OUT, TP7, TP35와 U4 EN을 동시에 잡고 TP9·TP5·TP1로 후속 레일과 리셋을 본다. 고온 기동 중 TP35는 U4의 확정 LOW 범위인 0.40 V 이하인지 확인한다. 0.40–1.0 V의 과도는 U4 EN과 IO 상승 여부까지 함께 검토하며, 유효 EN 펄스나 IO 상승이 관측되면 통과 처리하지 않는다. X61 덮개를 닫은 정상 부하에서 온도 변동·측정 오차를 포함한 U42 상한은 58°C 미만, U1 접합 온도 추정 상한은 75°C 이하인지 확인한다. 보조 팬 유무와 동작을 기록하고, 같은 주변 온도·전원 모드·CPU/WLAN 부하에서 A3 장착 전후 우측 팜레스트 표면 온도를 비교한다. [현행 PCB의 온도·시험점 도면](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg) · [열 검증 방법과 기준](thermal-environment-design.md#조립품-시험과-합격-조건) · [TI U4 EN 입력 사양](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=5)
+닫힌 X61에서는 보조 팬 유무와 동작을 기록하고, 같은 주변 온도·전원 모드·CPU/WLAN 부하에서 A3 장착 전후 우측 팜레스트 표면 온도를 비교한다. NTC판의 시험점과 공차는 아래 절차를 사용한다. TMP303C를 조립한 비교판의 58°C 정상 운전 상한, 62°C 고온 기동 및 U42 OUT 검사는 비교판 RFQ 절차를 사용한다. [열과 실장 환경의 합격 조건](thermal-environment-design.md#조립품-시험과-합격-조건) · [TMP303C 비교판 파형 절차](manufacturing/a3-thermal-first-article.md)
 
 ### 조정형 NTC 초도품
 
@@ -62,7 +64,7 @@ NTC판에서 열 보호 A/B 출력을 확인할 때는 U42 대신 아래 점을 
 
 1. B1.10에서 A3의 정상 전압·전류 파형을 먼저 잡는다. 전류 제한형 전원으로 JP1을 낮추고 다시 올리면서 C134 양단, TP33, TP7과 TP35의 정상·차단·복귀를 확인한다. B1 션트·캐리어의 전압 강하는 JP1과 TP9에서 기록한다. 공급 변화 시 TP1 PROGRAM_N과 벅 출력도 확인한다. 이 시험 도중 B1 자체의 Mini PERST#가 먼저 내려갈 수 있으므로 카드 전원 복귀와 링크 복귀를 따로 기록한다.
 2. X61에서는 M1으로 옵션 접점 전압을 확인한 뒤 전원을 끄고 A3로 교체한다. 부팅·정상 부하·재시작에서 C134.1–.2, TP33, TP7과 TP35를 같은 시간축에 저장한다. C134와 TP33이 함께 떨어지면 상류를, TP33은 유지되고 TP7이 떨어지면 U2와 이후 부하를 본다. TP6가 HIGH여도 U2의 UVP 가능성이 있으므로 TP33/TP7을 확인한다. X61에 장착된 상태에서는 카드의 USB-C를 분리해 둔다. [M1 핀과 순서](manufacturing/x61-cn10-probe.md) · [TI eFuse 상태표](https://www.ti.com/lit/ds/symlink/tps25947.pdf#page=38)
-3. 복귀 문턱은 B1에서 온도를 안정화한 뒤 작은 전압 단계로 찾는다. 각 단계에서 U20의 감시 지연과 센서의 초기화를 기다린 뒤 NT8.1과 TP35를 읽는다. 온도 경로의 차단은 U42 OUT도 함께 읽어 구별한다. 정상 부하 중 TP35·TP1 재차단 유무를 확인한다. 3접점 정적 모델은 0.443 A와 최악 복귀 문턱 2.839 V를 사용한다. 콜드 부팅 돌입·기동과 PCIe 첫 링크는 각각 파형으로 판정한다. [초도판 공급 여유](host-validation.md#60-ω-초도판-33-v-공급-여유)
+3. 복귀 문턱은 B1에서 온도를 안정화한 뒤 작은 전압 단계로 찾는다. 각 단계에서 U20의 감시 지연과 열 보호 회로가 안정된 뒤 NT8.1과 TP35를 읽는다. NTC판은 R178.1·R179.1, TMP303C 비교판은 U42 OUT도 함께 읽어 온도 경로의 차단을 구별한다. 정상 부하 중 TP35·TP1 재차단 유무를 확인한다. 3접점 정적 모델은 0.443 A와 최악 복귀 문턱 2.839 V를 사용한다. 콜드 부팅 돌입·기동과 PCIe 첫 링크는 각각 파형으로 판정한다. [저상형 비교판 공급 여유](host-validation.md#60-ω-초도판-33-v-공급-여유)
 
 ### U46 센서 전원 검토본
 

@@ -1,6 +1,6 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-벤치 MINI 조립 STEP과 렌더는 TPS259470A, TMP303C, TPS3898A가 실장된 현행 저상형 A3를 사용한다. [카드 단독 STEP과 검토 자료](a3-u2-low-profile.md)
+현행 B1.10 Mini 조립에는 A3 NTC 초도판을 사용한다. 조립 모델의 부품 286개를 견적 ZIP의 실장 좌표 목록과 대조했다. [A3 NTC 카드 단독 STEP·실장 자료](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
 
 캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
 
@@ -12,7 +12,9 @@ B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm �
 
 ## B1.10 전체 조립
 
-Mini 위치와 CEM 위치를 각각 Pi 5, 실제 캐리어, 베이스와 브래킷을 포함해 다시 조립했다. Mini 위치에는 **A3 SPI 견적 ZIP의 275개 실장 STEP**을 사용했다. 하면 감지부의 베이스까지 최소 간격은 U20 아래 **8.2708 mm**, Ø6 mm 캐리어 스탠드오프까지는 U19–H4 사이 **27.0382 mm**다. FFC 경로의 명목 할당은 두 위치 모두 **47.0183 mm**다. JM1과 카드 부품의 최소 간격은 R120 쪽 **1.2007 mm**이며, H2의 Ø5 mm 나사 머리·와셔 외형과 U30 사이에는 **0.9462 mm**가 있다. 공급사 JM1 모델의 단일 솔리드는 삽입부에서 카드 기판과 2.2478 mm³ 겹친다. 접점 이동과 카드 삽입 동작은 실물에서 확인한다. [Mini 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-mini.step.zip) · [CEM 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-cem.step.zip) · [기구 수치](../review/b1-12v-monitor/mechanics/mechanics.json) · [검토 화면](../review/index.html#b1-12v-monitor)
+Mini 위치에 **A3 NTC 견적 ZIP의 286개 실장 STEP**과 **B1.10 공정 검토 ZIP의 캐리어 STEP**을 사용했다. A3의 Ø2.60 mm 체결홀과 B1.10 H1/H2 두 중심은 일치한다. JM1과 카드 부품의 최소 간격은 R120 쪽 **1.2007 mm**, H2에서 Ø5 mm 나사 머리·와셔 외형과 U30 간격은 **0.9462 mm**다. 새 열 보호 부품 16개 중 캐리어 기판 상면에 가장 가까운 것은 U45로 **3.445 mm**다. TH1은 같은 기준에서 **3.915 mm**이며 R173과 가장 가까운 캐리어 부품 JU1의 명목 거리는 **7.8387 mm**다. JM1 공급사 모델은 하나의 솔리드이며 삽입부에서 카드 기판과 2.2478 mm³가 겹친다. 접점 이동, 삽입 자국과 체결 후 휨은 실물에서 확인한다. [NTC 장착 STEP](../review/b1-12v-monitor/mechanics/assembly-mini.step.zip) · [Mini 간격 산출값](../review/b1-12v-monitor/mechanics/mechanics.json) · [검토 화면](../review/index.html#b1-12v-monitor)
+
+CEM 조립에는 Pi 5, B1.10 캐리어, 베이스와 브래킷을 포함한다. 캐리어 하면 감지부와 베이스의 최소 간격은 U20 아래 **8.2708 mm**이고 Ø6 mm 스탠드오프까지는 U19–H4 사이 **27.0382 mm**다. FFC 경로의 명목 할당은 Mini와 CEM 모두 **47.0183 mm**다. 50 mm 이하의 90 Ω FFC 조건과 실제 커넥터 삽입 길이를 조립 때 확인한다. [CEM 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-cem.step.zip) · [CEM과 베이스 간격](../review/b1-12v-monitor/mechanics/mechanics.json) · [Pi 5 FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=8)
 
 하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. 현행 Mini·CEM 조립에 새 C27 위치와 상면 U13의 SOT-23-6 모델을 반영했다. 실제 U13의 높이 상한은 1.45 mm다. [TI DBV 패키지 도면](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=33)
 

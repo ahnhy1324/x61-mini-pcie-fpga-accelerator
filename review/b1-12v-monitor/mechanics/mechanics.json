@@ -14,16 +14,19 @@
   },
   "input_pcbs": {
     "card": {
-      "package": "review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip",
+      "package": "review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip",
       "pcb": "Hardware/Card/x61_accel.kicad_pcb",
-      "assembly_step": "Assembly/A3-60R-assembly.step",
-      "pcb_sha256": "3573a37d36baa6988cdf9047f1f9a7f422bc8e8525fb09a05d8427797481c46c",
-      "step_sha256": "518de08c17d978438561634810fb36a6e8c12e0a1666b51b3ce1a890d96975b8"
+      "assembly_step": "Assembly/A3-NTC-assembly.step",
+      "pcb_sha256": "f62e573a900f3243551cb4a2ba76178dcfbfb83caa93860541a6efb16b282b29",
+      "step_sha256": "4eff8795439869ae3002a17e5fe2951edb7397b23bd0fb4db1d2e37b0860fb0b",
+      "fitted_placement_count": 286
     },
     "carrier": {
+      "package": "review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip",
       "pcb": "hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb",
+      "assembly_step": "Assembly/B1.10-assembly.step",
       "pcb_sha256": "3a521ce61029ed71901c4608a212d7f8747778c1fd9f768240173f378d08e640",
-      "step_sha256": "f1f24a27d771481e262b750c5eacac415af3076fbe4e9bc61ef9d069e8e85ad4"
+      "step_sha256": "1cb7a5afb1b53b815b410bad9f6822d6a104b2c944d92399a218832ae2199192"
     }
   },
   "bench_footprint_locations": {
@@ -427,6 +430,8 @@
       "minimum_radial_clearance_at_card_hole_size_limit_mm": 0.25
     },
     "mini_mated_interface": {
+      "fitted_card_models": 286,
+      "fitted_carrier_models": 123,
       "scope": "Nominal STEP geometry. JM1 is one solid in the vendor model; contact spring travel and cam-in fit require a physical check.",
       "te_card_centerline_from_carrier_mm": 4.85,
       "card_lowest_to_carrier_laminate_plane_mm": 3.015,
@@ -485,6 +490,126 @@
       "underside_fastener_envelope_mm": {
         "diameter": 5.0,
         "height": 3.0
+      },
+      "thermal_assembly": {
+        "fitted_references": [
+          "TH1",
+          "U44",
+          "U45",
+          "C151",
+          "C169",
+          "C170",
+          "C171",
+          "R167",
+          "R172",
+          "R173",
+          "R174",
+          "R175",
+          "R176",
+          "R177",
+          "R178",
+          "R179"
+        ],
+        "to_carrier_laminate_plane_mm": {
+          "TH1": 3.915,
+          "U44": 3.635,
+          "U45": 3.445,
+          "C151": 3.965,
+          "C169": 3.965,
+          "C170": 3.765,
+          "C171": 3.765,
+          "R167": 3.915,
+          "R172": 5.3838,
+          "R173": 3.915,
+          "R174": 3.915,
+          "R175": 3.915,
+          "R176": 5.3838,
+          "R177": 5.3838,
+          "R178": 5.3838,
+          "R179": 3.915
+        },
+        "to_carrier_components_or_mini_supports": {
+          "TH1": {
+            "probe": "TH1",
+            "obstacle": "JM1",
+            "distance_mm": 16.0662
+          },
+          "U44": {
+            "probe": "U44",
+            "obstacle": "JM1",
+            "distance_mm": 12.5433
+          },
+          "U45": {
+            "probe": "U45",
+            "obstacle": "JU1",
+            "distance_mm": 8.7027
+          },
+          "C151": {
+            "probe": "C151",
+            "obstacle": "JU1",
+            "distance_mm": 8.6482
+          },
+          "C169": {
+            "probe": "C169",
+            "obstacle": "JM1",
+            "distance_mm": 10.4381
+          },
+          "C170": {
+            "probe": "C170",
+            "obstacle": "JM1",
+            "distance_mm": 17.1792
+          },
+          "C171": {
+            "probe": "C171",
+            "obstacle": "JM1",
+            "distance_mm": 11.4254
+          },
+          "R167": {
+            "probe": "R167",
+            "obstacle": "JM1",
+            "distance_mm": 16.2777
+          },
+          "R172": {
+            "probe": "R172",
+            "obstacle": "JU1",
+            "distance_mm": 10.2002
+          },
+          "R173": {
+            "probe": "R173",
+            "obstacle": "JU1",
+            "distance_mm": 7.8387
+          },
+          "R174": {
+            "probe": "R174",
+            "obstacle": "JU1",
+            "distance_mm": 8.6862
+          },
+          "R175": {
+            "probe": "R175",
+            "obstacle": "JU1",
+            "distance_mm": 11.9774
+          },
+          "R176": {
+            "probe": "R176",
+            "obstacle": "JU1",
+            "distance_mm": 11.2892
+          },
+          "R177": {
+            "probe": "R177",
+            "obstacle": "JU1",
+            "distance_mm": 10.2803
+          },
+          "R178": {
+            "probe": "R178",
+            "obstacle": "JU1",
+            "distance_mm": 7.9725
+          },
+          "R179": {
+            "probe": "R179",
+            "obstacle": "JM1",
+            "distance_mm": 11.4002
+          }
+        }
       }
     },
     "source_warning_connector": {
@@ -551,12 +676,12 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "a8f740dd43f37066df194383c259bf6eac57e368d50ac13943d185f9dae12235",
-    "assembly-mini-oblique.png": "feddc0e4b21ef6cb4f5a40b0dcca91dee4e862c2dbbc22becd90da9469a23753",
-    "assembly-mini-top.png": "dcfc552f07051ae875b67968d677c2229c2e0d1beb2938fd8ca54de93f0cef16",
-    "assembly-cem.step.zip": "7fc90e293d18e3603e807ad0c9684def4beb6c2ab91b19214cd00940a92924cc",
-    "assembly-cem-oblique.png": "27015b9b6b23746b6ec54f86a3bb42722ceb552f1f2c7484a36429821e3a55d8",
-    "assembly-cem-top.png": "6b6c85e146cef4abb64be07c76c97db7452dad78bafdae00c6b3eecde097cccd"
+    "assembly-mini.step.zip": "ed9414c1f764287a0d55b38e987001572241df24ba4d53d45fbca796bc55e1c8",
+    "assembly-mini-oblique.png": "cf47d883b4bbc07116874963aef20fd12edc19d5b0fd3eeabc9cd502f8160bf7",
+    "assembly-mini-top.png": "cab8f7bd3d298f1843b951d122568e8aff71878c41e88eb78ca91abf8f97fbd6",
+    "assembly-cem.step.zip": "0bbf36d13a3f90b8715fd75be55ef51a14784560482ceb73d0c3ec27c1729ba8",
+    "assembly-cem-oblique.png": "801265379de1ac8c487e782a4ce9be145a2045143de01f506255d809797195e8",
+    "assembly-cem-top.png": "1e6bb5d30cdd408a687a47c987f81516118e963fc51981e4b8fe8f4cfb6c5b9e"
   },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

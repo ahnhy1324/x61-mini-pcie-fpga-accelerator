@@ -34,7 +34,7 @@
 
 U1은 DigiKey/Ultra Librarian에서 취득한 동일 BG381 패키지의 모델이며 전기 품번은 `LFE5UM-25F-8BG381C`를 유지합니다. J3은 Hirose, JM1은 TE, JC1은 Samtec의 실제 제조사 모델입니다. A3 추가 IC의 모델은 유통사 패키지 CAD 또는 제조사 도면 기반 STEP입니다. 카드의 기계 검토에는 사용한 모델의 종류와 치수 범위를 함께 확인합니다. 현재 reference별 상태와 DNP·회전·offset은 [TPS2553 기준판 높이·모델 대조](data/a3-x61-fit.json)와 [B1·이전 A3 모델 목록](../review/data/models.json)를 확인합니다.
 
-[벤치 기구 M1](bench-mechanical-design.md)은 공식 Pi 5 모델, 실제 KiCad 보드, 베이스플레이트·지지대·슬라이딩 jaw와 명목 spacer를 조립했습니다. MINI 조립 STEP과 렌더에 현행 저상형 A3가 포함됩니다. H1/H2의 M2 체결 공간과 JM1 접점부 모델의 겹침을 측정했습니다. 각 위치의 STEP·DXF와 FFC 길이 계산을 함께 제공하며 실제 삽입·체결·케이블 공차는 시험 조립에서 확인합니다. [모델 근거와 높이 한계](3d-review.md).
+[벤치 기구 M1](bench-mechanical-design.md)은 공식 Pi 5 모델, 실제 KiCad 보드, 베이스플레이트·지지대·슬라이딩 jaw와 명목 spacer를 조립했습니다. B1.10 Mini STEP과 렌더에는 A3 NTC 초도판의 실장품 286개가 들어갑니다. H1/H2 M2 체결 공간, 열 보호 부품의 간격과 JM1 접점부 모델의 겹침을 측정했습니다. STEP·DXF와 FFC 길이 계산을 함께 제공하며 실제 삽입·체결·케이블 공차는 시험 조립에서 확인합니다. [모델 근거와 높이 한계](3d-review.md) · [B1.10 장착 검토](../review/index.html#b1-12v-monitor)
 
 ## 전기·제조 상태를 읽는 기준
 
@@ -92,7 +92,17 @@ USB 전원 프로브 지도는 현행 A3 SPI 초도 ZIP의 Gerber·넷리스트�
 
 R131 비교 회로와 제조 대조 자료는 KiCad Python에서 `scripts/stage_a3_first_article_sourcing.py build/a3-usb-rework --usb-only --kicad-cli <경로>`로 만듭니다. 표준 초도 ZIP의 `Checks/net.xml`을 기준으로 일반 Python에서 `check_a3_usb_startup.py <넷리스트> docs/data/a3-usb-startup.json --overlap-output docs/data/a3-usb-charge-overlap.json`과 `render_a3_usb_charge_overlap.py <넷리스트> review/assets/manufacturing/a3-usb-charge-overlap.svg`를 실행한 뒤 견적 ZIP을 갱신합니다. [R131 비교 시험](manufacturing/a3-usb-r131-rework.md)
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py --carrier-pcb hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb --output review/b1-12v-monitor/mechanics`로 B1.10의 전체 Mini/CEM 조립을 내보낸 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP과 KiCad 3D 모델을 사용합니다. [B1.10 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b110-전체-조립)
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 아래 명령을 사용합니다. B1.10과 A3 NTC의 공개 패키지 안에 있는 STEP을 직접 불러옵니다. 생성한 `assembly-*.png`, `assembly-*.step.zip`, `mechanics.json`을 `review/b1-12v-monitor/mechanics`에 반영한 뒤 통합 화면을 갱신합니다. [B1.10 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b110-전체-조립)
+
+```sh
+python scripts/build_bench_mechanics.py \
+  --carrier-pcb hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb \
+  --carrier-rfq review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip \
+  --card-rfq review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip \
+  --output build/b1-10-ntc-mechanics
+```
+
+두 제품의 커넥터·전원 핀 대조는 KiCad Python으로 `scripts/check_a3_ntc_b1_interface.py --output docs/data/a3-ntc-b1-10-interface.json`을 실행합니다.
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. A3 초도 미리보기와 B1.10 벡터 PDF를 갱신한 뒤 `build_review.py --refresh-index`를 실행합니다.
 

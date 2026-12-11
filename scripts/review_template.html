@@ -119,10 +119,10 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf">10장 회로도</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=10">12 V 회로</a><a href="b1-12v-monitor/B1.10-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-12v-monitor.md">설계 근거와 결과</a><a href="../docs/manufacturing/b1-perst-release.md">PERST# 해제·REFCLK 판정</a><a href="../docs/data/b1-12v-monitor-checks.json">검증 데이터</a><a href="../docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적">수량별 견적</a></div>
 <div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf#page=7">Mini 3.3 V·1.5 V 감지 회로</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=6">CEM 전원 감시</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=8">CEM 고속 리셋·3.3 V·AUX 비교기</a><a href="../docs/manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험">FFC 5 V와 부분 전원 시험</a></div>
 <div class="grid">
-<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3 SPI 초도판, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 SPI 초도판 장착</figcaption></figure>
+<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3 NTC 초도판, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 NTC 초도판 장착</figcaption></figure>
 <figure><img src="b1-12v-monitor/mechanics/assembly-cem-oblique.png" alt="CEM 위치의 B1.10과 Pi 5, 지지 브래킷" data-zoom="B1.10 CEM 조립"><figcaption>일반 PCIe · 반투명 카드는 공간 확인용</figcaption></figure>
 </div>
-<div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">Mini 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">베이스 간격과 FFC 치수</a></div>
+<div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">A3 NTC 장착 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">체결·센서·베이스와 FFC 치수</a><a href="../docs/data/a3-ntc-b1-10-interface.json">A3·B1.10 핀 대조</a></div>
 </details>
 <details id="b1-source-power-good"><summary>이전 B1.9 · 공급원 전원 상실 예고</summary>
 <p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">동기 파형 판정</a></p>

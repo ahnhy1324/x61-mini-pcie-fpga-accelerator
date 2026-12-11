@@ -33,15 +33,6 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img src="a3-spi-bias/A3-SPI-bias-bottom.png" alt="A3 SPI 초도 조립의 하면 3D" data-zoom="A3 SPI · 하면 3D"><figcaption>A3 SPI 초도 조립 하면</figcaption></figure>
 </div>
 <div class="card-note"><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf">초도 전체 벡터 PDF</a><a href="a3-spi-bias/A3-SPI-P2-sheets.pdf">P2 발췌 4·7·8·14·15쪽</a><a href="../docs/a3-review-findings.md">P0–P2 항목별 결과</a><a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">초도 KiCad·제조 ZIP</a><a href="../docs/schematic-review.md#usb전원-감시-시트-읽는-순서">USB·전원 감시 시트 안내</a><a href="../docs/manufacturing/a3-usb-first-article.md">외부 USB 전원·EEPROM 초도 시험</a><a href="assets/manufacturing/a3-usb-probe-map.svg">USB 전원 상·하면 프로브 지도</a><a href="assets/manufacturing/a3-usb-charge-overlap.svg">USB 기동 비교 파형</a><a href="../docs/a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유">전원 문턱과 감지 오차</a><a href="assets/manufacturing/a3-rail-sense-probes.svg">하면 전원·GND 계측 위치</a><a href="../docs/manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on">TX 저전압 복귀 시험</a></div>
-<p><a href="../docs/a3-review-findings.md#조건부-승인-의견-재검토">조건부 승인 의견 재검토와 초도 계측 조건</a></p>
-<details id="a3-ftdi-bypass"><summary>FT232H PHY·PLL 4.7 µF 선택 패드</summary>
-<p>C172·C173은 기본 미실장입니다. 8층 PCB에서 두 자리를 연결했고, ERC·DRC·미연결·회로도 대조는 각각 0건입니다.</p>
-<div class="mini-images">
-<figure><img src="a3-ftdi-bypass/A3-FTDI-PHY-CAM.png" alt="하면 거버의 C172 PHY 전원과 접지" data-zoom="C172 PHY 선택 패드"><figcaption>하면 C172 · FB20 후단</figcaption></figure>
-<figure><img src="a3-ftdi-bypass/A3-FTDI-PLL-CAM.png" alt="상면 거버의 C173 PLL 전원과 접지" data-zoom="C173 PLL 선택 패드"><figcaption>상면 C173 · FB21 후단</figcaption></figure>
-</div>
-<div class="card-note"><a href="a3-ftdi-bypass/A3-FTDI-BYPASS-ENGINEERING.zip">회로도·KiCad·거버·드릴·조립 ZIP</a><a href="../docs/usb-c-hardware-design.md#ft232h-phypll-바이패스-시험판">배선과 계측 조건</a></div>
-</details>
 <details id="a3-spi-bias"><summary>Master SPI 풀업과 소켓 여유</summary>
 <p>U6를 4 × 3 mm 플래시로 바꿔 두 0402 풀업의 조립 외곽을 삽입 끝에서 5.76 mm 떨어뜨렸습니다. R171.1 비아에는 충전·평탄화·동 캡을 적용합니다.</p>
 <figure><img src="a3-spi-bias/A3-SPI-bias-CAM.png" alt="U6·R170·R171의 하면 동박·마스크·페이스트·실크·드릴" data-zoom="A3 Master SPI 풀업"><figcaption>하면 CAM 확대</figcaption></figure>
@@ -55,13 +46,6 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <details id="a3-330pf-trial"><summary>냉간 부팅 330 pF 실장 시험</summary>
 <p>시험군은 C140·C143·C146을 330 pF로 바꿉니다. 아날로그 지연 모델은 56.75 ms에서 49.01 ms로 줄어듭니다. 초도 견적의 1 nF를 대조군으로 사용하고, X61에서 슬롯 전원·PERST#·Detect를 같은 시간축으로 확인합니다.</p>
 <div class="card-note"><a href="a3-spi-bias/A3-330pF-TIMING-TRIAL.zip">시험 KiCad·변경 시트·BOM/CPL·STEP</a><a href="../docs/manufacturing/a3-fast-ct-trial.md">부품 및 계측 절차</a><a href="../docs/data/a3-fast-ct-trial.json">ERC·DRC·CAM 대조와 계산</a></div>
-</details>
-<details id="a3-ntc-window"><summary>NTC 열 보호 회로와 8층 배선 검토</summary>
-<p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. 하면의 NTC와 비교기를 사용하며, 고온 차단 및 복귀 온도는 실장 저항을 바꿔 조정할 수 있습니다.</p>
-<figure><img src="a3-ntc-push-pull/A3-NTC-rear-placement.png" alt="A3 하면의 U45 배치 3D 확대" data-zoom="A3 하면 U45 배치"><figcaption>하면 U45 배치 확대</figcaption></figure>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad 회로·BOM·ERC·배치 분석 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip">배치 PCB·STEP·DRC ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
-<p>8층 NTC 시험 PCB에서 모든 열 보호 부품을 연결했습니다. ERC·DRC·미연결·회로도 대조는 각각 0건입니다. 18장 회로도, 286개 실장품 BOM·CPL·전체 STEP, 172개 Type VII 좌표, IPC-D-356 전기검사 파일과 스텐실 검토를 ZIP에 담았습니다. 제작사 공정 확인과 실제 X61 열 시험은 남아 있습니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip">NTC 회로·PCB·3D·Gerber·BOM 견적 ZIP</a><a href="manufacturing.html#current-ntc-rfq">NTC 가공 조건과 수량별 예산</a><a href="a3-ntc-push-pull/A3-NTC-hot-divider-copper.png">고온 분압기 동박 확대</a><a href="../docs/a3-ntc-push-pull.md#베어보드-전기검사와-조립-검토">전기검사와 조립 검토</a><a href="../docs/a3-ntc-push-pull.md#켈빈-감지선의-상면-인접-접지면">감지선 기준면 비교</a></div>
 </details>
 </article>
 <article class="summary-card" id="current-artwork">
@@ -135,10 +119,10 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf">10장 회로도</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=10">12 V 회로</a><a href="b1-12v-monitor/B1.10-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-12v-monitor.md">설계 근거와 결과</a><a href="../docs/manufacturing/b1-perst-release.md">PERST# 해제·REFCLK 판정</a><a href="../docs/data/b1-12v-monitor-checks.json">검증 데이터</a><a href="../docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적">수량별 견적</a></div>
 <div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf#page=7">Mini 3.3 V·1.5 V 감지 회로</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=6">CEM 전원 감시</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=8">CEM 고속 리셋·3.3 V·AUX 비교기</a><a href="../docs/manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험">FFC 5 V와 부분 전원 시험</a></div>
 <div class="grid">
-<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3 SPI 초도판, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 SPI 초도판 장착</figcaption></figure>
+<figure><img src="b1-12v-monitor/mechanics/assembly-mini-oblique.png" alt="Mini PCIe 위치의 B1.10과 A3 NTC 초도판, Pi 5 조립" data-zoom="B1.10 Mini 조립"><figcaption>Mini PCIe · A3 NTC 초도판 장착</figcaption></figure>
 <figure><img src="b1-12v-monitor/mechanics/assembly-cem-oblique.png" alt="CEM 위치의 B1.10과 Pi 5, 지지 브래킷" data-zoom="B1.10 CEM 조립"><figcaption>일반 PCIe · 반투명 카드는 공간 확인용</figcaption></figure>
 </div>
-<div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">Mini 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">베이스 간격과 FFC 치수</a></div>
+<div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">A3 NTC 장착 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">체결·센서·베이스와 FFC 치수</a><a href="../docs/data/a3-ntc-b1-10-interface.json">A3·B1.10 핀 대조</a></div>
 </details>
 <details id="b1-source-power-good"><summary>이전 B1.9 · 공급원 전원 상실 예고</summary>
 <p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">동기 파형 판정</a></p>

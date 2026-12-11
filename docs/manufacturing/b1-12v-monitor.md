@@ -97,6 +97,8 @@ KiCad 프로젝트에서 PCIe·REFCLK·전원 넷 클래스 정의를 복구했�
 
 Pi 5 FFC는 길이 50 mm 이하, 16핀·0.50 mm 피치, 반대면 접점, 연속 접지 위 차동 90 Ω ±10% 조건을 적용한다. 캐리어의 배선 길이와 기준면 검사는 커넥터 배럴·FFC 전환·REFCLK 프로브 부하를 포함한 채널 계측과 함께 사용한다. 초도품은 알려진 x1 DUT로 Gen1 링크를 확인하고, 별도로 Gen2 협상과 반복 열거를 기록한다. [Pi 5 FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=8) · [초도 카드 시험 순서](../a3-b1-bring-up.md)
 
+Mini 조립도는 A3 NTC 초도품의 실장품 286개로 갱신했다. 두 제작 ZIP의 PCB와 회로도를 직접 열어 래인·REFCLK 극성과 전원·리셋 핀을 대조했다. A3는 3.3 V만 소비하며, B1.10을 기본 조립한 상태에서는 Mini의 리셋 해제를 위해 1.5 V도 공급한다. [A3 NTC 장착 STEP과 치수](../bench-mechanical-design.md#b110-전체-조립) · [넷리스트 및 PCB 대조 결과](../data/a3-ntc-b1-10-interface.json)
+
 ## 조달과 양면 조립 견적
 
 R40의 562 Ω ±0.01% 소량 공급을 확인하지 못해 R40/R60을 **499 Ω ±0.01% + 68 Ω ±0.1%**로 변경했다. 두 저항은 같은 0603 랜드를 쓰며 분압 하단 저항은 합계 567 Ω이다. 499 Ω과 68 Ω 모두 공개 컷테이프 재고를 확인했다. 562 Ω ±0.05%·±25 ppm/°C를 기존 4.75 Ω과 조합하면 계산상 복귀 문턱이 11.04 V를 넘고, 0.5 V/µs의 지연도 518.7 ns다. [R40 DigiKey](https://www.digikey.com/en/products/detail/stackpole-electronics-inc/RNCF0603TKY499R/4072346) · [R60 DigiKey](https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623)
