@@ -53,9 +53,11 @@ def identical_plot(data, old_data):
         for (polarity, first), (other, second) in zip(left, right))
 
 
-def verify_copper(board, native_cam, old_cam, edits):
+def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=()):
     native = {xy(item.GetPosition()): item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)}
     deltas = {tuple(row['xy_mm']): row['layers'] for row in edits['changes']}
+    changed_layers = {name.replace('.', '_') for name in changed_inner_layers}
+    assert changed_layers <= {'In1_Cu', 'In6_Cu'}
     report = {}
     for layer in board.GetEnabledLayers().CuStack():
         layer_name = board.GetLayerName(layer)
@@ -83,7 +85,8 @@ def verify_copper(board, native_cam, old_cam, edits):
         if file.endswith('.drl'):
             # The drill files are untouched down to Excellon coordinate and tool commands.
             assert drill_commands(data) == drill_commands(old_cam[file]), file
-        elif file.endswith('.gbr') and not re.search(r'In[2-5]_Cu\.gbr$', file):
+        elif file.endswith('.gbr') and not re.search(r'In[2-5]_Cu\.gbr$', file) and not any(
+                file.endswith(f'-{name}.gbr') for name in changed_layers):
             assert identical_plot(data, old_cam[file]), file
     return report
 

@@ -238,7 +238,7 @@ def render_map(cam, rows, pairs):
     return svg_to_bytes(svg_string=svg)
 
 
-def build_coupon(work, cli, native_path, native, product_files, envelope):
+def build_coupon(work, cli, native_path, native, product_files, envelope, *, instructions=None):
     rows, pairs = product_samples(native, product_files, envelope)
     work.mkdir()
     board, sites, probes = make_board(work / 'KiCad', native_path, rows, pairs)
@@ -280,7 +280,8 @@ def build_coupon(work, cli, native_path, native, product_files, envelope):
     run('pcb', 'export', 'step', '--board-only', '--cut-vias-in-body', '-f', '-o', str(preview / 'C2-board.step'))
     package = work / f'{NAME}.zip'
     with ZipFile(package, 'w', ZIP_DEFLATED) as archive:
-        archive.write(ROOT / 'docs/manufacturing/a3-ntc-c2-via-microsection.md', 'START-HERE.md')
+        guide = instructions or ROOT / 'docs/manufacturing/a3-ntc-c2-via-microsection.md'
+        archive.write(guide, 'START-HERE.md')
         for folder in (board.parent, cam, checks, preview):
             for path in sorted(folder.iterdir()):
                 if path.suffix in {'.kicad_pcb', '.kicad_pro', '.gbr', '.gbrjob', '.drl', '.json', '.csv', '.png', '.step'}:
