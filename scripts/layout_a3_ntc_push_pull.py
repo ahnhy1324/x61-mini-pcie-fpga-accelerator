@@ -370,6 +370,36 @@ def cold_permit(board):
          (128.44, 95.31), east)
 
 
+def thermal_timer(board, parts, pins, libraries, output):
+    layer = pcb.B_Cu
+    bypass = board.FindFootprintByReference('C169')
+    bypass.SetOrientationDegrees(180)
+    bypass.SetPosition(mm((104.20, 105.94)))
+    add_part(board, parts['C171'], pins, libraries, output, layer, (104.75, 104.89), 180)
+
+    # Both capacitors now return to the adjacent existing ground via.
+    old_return, local_return = (105.3375, 104.70), (104.0375, 104.51)
+    via, = (item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)
+            and item.GetNetname() == 'GND' and item.GetPosition() == mm(old_return))
+    board.Delete(via)
+    remove_route(board, 'GND', layer, [(104.67, 105.35), (104.6875, 105.35), old_return])
+    draw(board, 'GND', layer, .125, local_return, (104.0375, 104.6575), (104.27, 104.89))
+    draw(board, 'GND', layer, .125, (103.88, 105.94), (103.88, 104.6675), local_return)
+
+    # Keep the bypass and timer connections local to the supervisor.
+    remove_route(board, 'VIN_PROTECTED', layer,
+                 [(104.80, 103.87), (104.80, 104.58), (104.03, 105.35), (103.51, 105.35),
+                  (103.20, 105.04), (103.20, 106.05)])
+    draw(board, 'VIN_PROTECTED', layer, .125, (104.80, 103.87), (104.80, 104.16), (104.75, 104.21),
+         (104.75, 105.51), (104.52, 105.74), (104.52, 105.94))
+    draw(board, 'VIN_PROTECTED', layer, .125, (104.52, 105.94), (104.52, 106.21), (104.36, 106.37),
+         (103.52, 106.37), (103.20, 106.05))
+    draw(board, 'CT_THERMAL_OK', layer, .10, (105.30, 103.87), (105.30, 104.45),
+         (105.23, 104.52), (105.23, 104.89))
+    remove_route(board, 'INPUT_OK', layer, [(105.80, 103.87), (105.80, 104.975), (105.225, 105.55)])
+    draw(board, 'INPUT_OK', layer, .125, (105.80, 103.87), (105.80, 105.17), (105.42, 105.55), (105.225, 105.55))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -399,6 +429,7 @@ def main():
     hot_permit(board, parts, pins, libraries, output)
     permit_pulldowns(board, parts, pins, libraries, output)
     cold_permit(board)
+    thermal_timer(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

@@ -191,11 +191,43 @@ def via_geometry(board):
     return result
 
 
+def timer_geometry(board):
+    layer = pcb.B_Cu
+    net = 'CT_THERMAL_OK'
+    timer = board.FindFootprintByReference('C171')
+    u44 = board.FindFootprintByReference('U44')
+    ends = {xy(u44.FindPadByNumber('5').GetPosition()), xy(timer.FindPadByNumber('1').GetPosition())}
+    route = line_merge(traces(board, net, layer))
+    assert route.geom_type == 'LineString' and {route.coords[0], route.coords[-1]} == ends
+    tracks = [item for item in board.GetTracks() if item.GetNetname() == net]
+    assert all(item.GetLayer() == layer and not isinstance(item, pcb.PCB_VIA)
+               and item.GetWidth() == pcb.FromMM(.10) for item in tracks)
+    bypass = board.FindFootprintByReference('C169')
+    supply_pad = bypass.FindPadByNumber('1')
+    supply = line_merge(traces(board, 'VIN_PROTECTED', layer))
+    assert supply.intersects(positive_copper(supply_pad, layer))
+    return_via = (104.0375, 104.51)
+    ground = traces(board, 'GND', layer)
+    for cap in (timer, bypass):
+        pad = cap.FindPadByNumber('2')
+        assert pad.GetNetname() == 'GND' and ground.intersects(positive_copper(pad, layer))
+    assert ground.intersects(Point(return_via))
+    assert xy(bypass.GetPosition()) == (104.20, 105.94)
+    return {'C171_xy_mm': xy(timer.GetPosition()), 'C169_xy_mm': xy(bypass.GetPosition()),
+            'timer_trace_length_mm': round(route.length, 6), 'timer_trace_width_mm': .10,
+            'capacitor_return_via_xy_mm': return_via}
+
+
 def compare_environment(before, after):
     key = 'sensitive_reference_plane_windows'
     baseline = {(row['net'], row['signal_layer']): row for row in before[key]}
     candidate = {(row['net'], row['signal_layer']): row for row in after[key]}
-    assert baseline.keys() == candidate.keys()
+    assert not baseline.keys() - candidate.keys()
+    added = candidate.keys() - baseline.keys()
+    assert added <= {('CT_THERMAL_OK', 'B.Cu')}
+    timer = candidate.get(('CT_THERMAL_OK', 'B.Cu'))
+    assert timer and timer['reference_layer'] == 'In6.Cu'
+    assert timer['raw_centerline_without_plane_mm'] == 0
     changed = []
     for name, old in baseline.items():
         row = candidate[name]
@@ -211,6 +243,7 @@ def compare_environment(before, after):
     switch_key = 'switch_to_sensitive_clearance'
     assert before[switch_key] == [row for row in after[switch_key] if row['net2'] != 'CT_THERMAL_OK']
     return {'existing_reference_windows': len(baseline), 'changed_windows': changed,
+            'timer_reference_window': timer,
             'existing_switch_clearances_identical': len(before[switch_key])}
 
 
@@ -240,6 +273,7 @@ def main():
         'cold_permit': permit_geometry(board, COLD_PERMIT, COLD_PERMIT_LAUNCHES, (('U44', '1'), ('U45', '7'))),
         'usb_probe_xy_mm': xy(probe.GetPosition()),
         'permit_pulldowns': pulldown_geometry(board),
+        'timer': timer_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),
