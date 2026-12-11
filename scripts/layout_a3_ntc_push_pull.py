@@ -1,0 +1,198 @@
+"""Stage the A3 NTC circuit on the rear-comparator placement PCB."""
+import argparse
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+import pcbnew as pcb
+
+from route_card_a3 import fill_zones_guarded
+from stage_a3_ntc_push_pull import ROOT, connections, run
+from stage_card_direct_monitor import draw, mm, set_board_field
+from sync_card_metadata import _expression
+
+REVIEW = ROOT / 'review/a3-ntc-push-pull'
+SCHEMATIC = REVIEW / 'A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip'
+PLACEMENT = REVIEW / 'A3-NTC-U45-PLACEMENT-TRIAL.zip'
+COMPACT_BYPASS = {
+    'Value': '100n 10V X7S',
+    'Footprint': 'Capacitor_SMD:C_0201_0603Metric',
+    'Manufacturer': 'TDK',
+    'MPN': 'C0603X7S1A104K030BC',
+    'Datasheet': 'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC',
+    'HeightMax': '0.33',
+}
+# Keep the supervisor's pin 2 ground path. Pin 1 gets a separate cold permit.
+REMOVE = {
+    '24f4d7af', '4bc8be90', 'a4ab7ab7',  # Old U44 pin 1 ground
+    '110fd3ed', 'c4dd54fd', '084e77db', 'b4a0e4f5',  # Removed U42 and C151 ground pads
+    '14c75744', '78c2569d', 'e274279b', 'f6a95535',  # C59 branch across old U42 pad
+    '21b3936d', '60160c7d', '7812165b', 'a90c47d8', 'ec3c9c65', '6df92b96',  # Removed VIN lands
+    '1b69af57', '90d4e960', '494a8b2b', '21217f21', '17da05c8',  # Former TMP303 output
+    '5443de51', '612b5f8b', 'b42a84df', '0cea385a', '84bfdade', 'b38e2cf3',
+    '07e559f7', '0b931052',  # Pad escapes at former R167
+    '327da818', '38da3545', '3d31bd12',  # Old digital-side sensor escape
+}
+
+
+def copy_projects(output):
+    with ZipFile(PLACEMENT) as package:
+        for member in package.infolist():
+            if member.filename.startswith('Hardware/') and not member.is_dir():
+                if member.filename.endswith('.kicad_pcb'):
+                    (output / Path(member.filename).name).write_bytes(package.read(member))
+    with ZipFile(SCHEMATIC) as package:
+        for member in package.infolist():
+            if member.filename.startswith('Hardware/Card/') and not member.is_dir():
+                name = Path(member.filename).relative_to('Hardware/Card')
+                path = output / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(package.read(member))
+
+
+def compact_bypass(output, cli):
+    path = output / 'thermal_window.kicad_sch'
+    data = path.read_text(encoding='utf8')
+    for match in re.finditer(r'\(symbol\s+\(lib_id ', data):
+        previous = _expression(data, match.start())
+        if '(property "Reference" "C151"' in previous:
+            break
+    else:
+        raise ValueError('The thermal schematic is missing C151')
+    updated = previous
+    for field, value in COMPACT_BYPASS.items():
+        pattern = r'(\(property "' + field + r'" ")[^"]+'
+        updated, count = re.subn(pattern, lambda m: m[1]+value, updated)
+        if not count:
+            location = re.search(r'\(lib_id [^)]+\) \(at ([^)]+)\)', updated)[1]
+            pos = updated.index('(pin ')
+            updated = (updated[:pos] + f'(property "{field}" "{value}" (at {location}) '
+                       '(effects (font (size 1 1)) (hide yes))) ' + updated[pos:])
+    path.write_text(data[:match.start()] + updated + data[match.start()+len(previous):], encoding='utf8')
+    netlist = output / 'net.xml'
+    run(cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', netlist, output/'x61_accel.kicad_sch')
+    exported = netlist.read_bytes()
+    with ZipFile(SCHEMATIC) as package:
+        source = connections(package.read('Checks/net.xml'))
+    assert source == connections(exported)
+    return ET.fromstring(exported)
+
+
+
+def part_path(part):
+    sheet = part.find('sheetpath').get('tstamps').rstrip('/')
+    return pcb.KIID_PATH(sheet + '/' + part.findtext('tstamps').split()[0])
+
+
+def assign(board, netlist):
+    pins = {}
+    for row in netlist.findall('./nets/net'):
+        name = row.get('name')
+        net = board.FindNet(name)
+        if net is None:
+            net = pcb.NETINFO_ITEM(board, name)
+            board.Add(net)
+        for pin in row.findall('node'):
+            pins[pin.get('ref'), pin.get('pin')] = net
+    return pins
+
+
+def update_part(fp, part, pins):
+    ref = part.get('ref')
+    fp.SetReference(ref)
+    fp.SetValue(part.findtext('value'))
+    fp.SetPath(part_path(part))
+    for field in part.findall('./fields/field'):
+        name = field.get('name')
+        if name in ('MPN', 'Manufacturer', 'Datasheet', 'HeightMax') and field.text:
+            set_board_field(fp, 'HeightMax_mm' if name == 'HeightMax' else name, field.text)
+    for pad in fp.Pads():
+        number = pad.GetNumber()
+        if number:
+            pad.SetNet(pins[ref, number])
+
+
+def add_part(board, part, pins, libraries, output, side, xy, angle):
+    library, name = part.findtext('footprint').split(':')
+    location = output/'x61.pretty' if library == 'x61' else libraries/(library+'.pretty')
+    fp = pcb.FootprintLoad(str(location), name)
+    if fp is None:
+        raise ValueError(f'Could not load {library}:{name}')
+    fp.SetFPID(pcb.LIB_ID(library, name))
+    board.Add(fp)
+    if side == pcb.B_Cu:
+        fp.Flip(fp.GetPosition(), False)
+    fp.SetOrientationDegrees(angle)
+    fp.SetPosition(mm(xy))
+    fp.Reference().SetLayer(pcb.B_Fab if side == pcb.B_Cu else pcb.F_Fab)
+    fp.Reference().SetVisible(True)
+    fp.Value().SetVisible(False)
+    update_part(fp, part, pins)
+
+
+def silicon_and_sensor(board, parts, pins, libraries, output):
+    tracks = {item.m_Uuid.AsString()[:8]: item for item in board.GetTracks()}
+    for key in REMOVE:
+        board.Delete(tracks[key])
+    for ref in ('U42', 'C151', 'R167'):
+        board.Delete(board.FindFootprintByReference(ref))
+    for ref in ('U44', 'U45'):
+        update_part(board.FindFootprintByReference(ref), parts[ref], pins)
+    add_part(board, parts['TH1'], pins, libraries, output, pcb.B_Cu, (114.75, 100.50), 0)
+    draw(board, 'GND', pcb.B_Cu, .15, (115.26, 100.50), (115.26, 100.28), (114.86, 99.88))
+    draw(board, 'GND', pcb.B_Cu, .125, (113.16, 99.25), (113.52, 99.25),
+         (113.87, 99.60), (113.87, 99.84), (113.91, 99.88), (114.86, 99.88))
+    draw(board, 'GND', pcb.B_Cu, .125, (105.3, 103.27), (105.13, 103.10),
+         (105.13, 102.70), (104.84, 102.41), (104.8, 102.41))
+
+
+def east_passives(board, parts, pins, libraries, output):
+    # Bypass U45.8 on the same side and return directly to its ground paddle.
+    add_part(board, parts['C151'], pins, libraries, output, pcb.B_Cu, (128.87, 95.67), -90)
+    draw(board, 'VIN_PROTECTED', pcb.B_Cu, .15, (127.85, 95.35), (128.87, 95.35))
+    draw(board, 'GND', pcb.B_Cu, .125, (128.87, 95.99), (127.41, 95.99), (127.10, 96.30))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output', type=Path)
+    parser.add_argument('--cli', type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    if not output.is_relative_to(ROOT / 'build'):
+        parser.error('Use a trial output directory beneath build/')
+    output.mkdir(parents=True, exist_ok=True)
+    copy_projects(output)
+    root = compact_bypass(output, args.cli)
+    target = output / 'x61_accel.kicad_pcb'
+    project = target.with_suffix('.kicad_pro')
+    settings = project.read_bytes()
+    pcb.GetSettingsManager().LoadProject(str(project))
+    board = pcb.LoadBoard(str(target))
+    assert board.GetCopperLayerCount() == 8
+    assert board.GetDesignSettings().m_TrackMinWidth == pcb.FromMM(.10)
+    libraries = args.cli.parent.parent / 'share/kicad/footprints'
+    parts = {part.get('ref'): part for part in root.findall('./components/comp')}
+    pins = assign(board, root)
+    silicon_and_sensor(board, parts, pins, libraries, output)
+    east_passives(board, parts, pins, libraries, output)
+    board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
+    board.GetTitleBlock().SetRevision('A3 NTC trial')
+    board.BuildConnectivity()
+    fill_zones_guarded(board)
+    try:
+        pcb.SaveBoard(str(target), board)
+    finally:
+        project.write_bytes(settings)
+    run(args.cli, 'sch', 'erc', '--exit-code-violations', '--format', 'json', '-o',
+        output / 'erc.json', output/'x61_accel.kicad_sch')
+    run(args.cli, 'sch', 'export', 'bom', '--fields',
+        'Reference,Value,Footprint,Manufacturer,MPN,${QUANTITY},${DNP}',
+        '--labels', 'Reference,Value,Footprint,Manufacturer,MPN,Qty,DNP',
+        '-o', output/'bom.csv', output/'x61_accel.kicad_sch')
+    run(args.cli, 'pcb', 'drc', '--schematic-parity', '--format', 'json', '-o', output / 'drc.json', target)
+
+
+if __name__ == '__main__':
+    main()
