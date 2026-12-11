@@ -21,6 +21,9 @@ NORTH_SENSOR_VIA = (126.75, 94.90)
 NEW_POWER_VIA = (125.23, 95.06)
 HOT_PERMIT = 'THERM_COOL'
 HOT_PERMIT_LAUNCHES = {(105.57, 102.69), (128.60, 97.50)}
+COLD_PERMIT = 'THERM_WARM'
+COLD_PERMIT_LAUNCHES = {(103.65, 103.65), (127.68, 94.55)}
+MOVED_RETURN = (112.38, 102.83)
 
 
 def high_speed(board):
@@ -90,19 +93,19 @@ def sensor_geometry(board):
     }
 
 
-def hot_permit_geometry(board):
-    inner = line_merge(traces(board, HOT_PERMIT, pcb.In1_Cu))
-    outer = traces(board, HOT_PERMIT, pcb.B_Cu)
-    assert inner.geom_type == 'LineString' and {inner.coords[0], inner.coords[-1]} == HOT_PERMIT_LAUNCHES
-    assert all(outer.distance(Point(via)) < .000001 for via in HOT_PERMIT_LAUNCHES)
-    for ref, pin in (('U44', '3'), ('U45', '1')):
+def permit_geometry(board, net, launches, pins):
+    inner = line_merge(traces(board, net, pcb.In1_Cu))
+    outer = traces(board, net, pcb.B_Cu)
+    assert inner.geom_type == 'LineString' and {inner.coords[0], inner.coords[-1]} == launches
+    assert all(outer.distance(Point(via)) < .000001 for via in launches)
+    for ref, pin in pins:
         pad = board.FindFootprintByReference(ref).FindPadByNumber(pin)
-        assert pad.GetNetname() == HOT_PERMIT
+        assert pad.GetNetname() == net
         assert outer.intersects(positive_copper(pad, pcb.B_Cu))
 
     widths = set()
     for t in board.GetTracks():
-        if t.GetNetname() != HOT_PERMIT or isinstance(t, pcb.PCB_VIA):
+        if t.GetNetname() != net or isinstance(t, pcb.PCB_VIA):
             continue
         widths.add(pcb.ToMM(t.GetWidth()))
         dx, dy = xy(t.GetEnd() - t.GetStart())
@@ -111,17 +114,14 @@ def hot_permit_geometry(board):
     directions = [degrees(atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(inner.coords, inner.coords[1:])]
     bends = [abs((b - a + 180) % 360 - 180) for a, b in zip(directions, directions[1:])]
     assert max(bends) <= 45.001
-    probe = board.FindFootprintByReference('TP30').FindPadByNumber('1')
-    assert probe.GetNetname() == 'USB_MAIN_EN' and xy(probe.GetSize()) == (.50, .50)
-    assert probe.IsOnLayer(pcb.F_Mask) and not probe.IsOnLayer(pcb.F_Paste)
     clearance = {}
     for layer, line in ((pcb.In1_Cu, inner), (pcb.B_Cu, outer)):
         clearance[board.GetLayerName(layer)] = clearances(
-            line.buffer(.05), fixed_foreign_copper(board, layer, HOT_PERMIT))
+            line.buffer(.05), fixed_foreign_copper(board, layer, net))
     # The outer launches and their paired holes are also covered by KiCad DRC.
     return {'trace_width_mm': .10, 'maximum_inner_bend_deg': round(max(bends), 3),
             'length_In1_mm': round(inner.length, 6), 'length_B_mm': round(outer.length, 6),
-            'nearest_fixed_foreign_copper': clearance, 'usb_probe_xy_mm': xy(probe.GetPosition())}
+            'nearest_fixed_foreign_copper': clearance}
 
 
 def pulldown_geometry(board):
@@ -134,8 +134,10 @@ def pulldown_geometry(board):
         pin = part.FindPadByNumber('1')
         gnd = part.FindPadByNumber('2')
         assert part.GetLayer() == layer and pin.GetNetname() == net and gnd.GetNetname() == 'GND'
-        path = line_merge(traces(board, net, layer))
-        assert path.geom_type == 'LineString' and {path.coords[0], path.coords[-1]} == {xy(pin.GetPosition()), endpoint}
+        merged = line_merge(traces(board, net, layer))
+        paths = merged.geoms if merged.geom_type == 'MultiLineString' else [merged]
+        path, = (part for part in paths if {part.coords[0], part.coords[-1]} ==
+                 {xy(pin.GetPosition()), endpoint})
         assert traces(board, 'GND', layer).intersects(positive_copper(gnd, layer))
         assert any(isinstance(t, pcb.PCB_VIA) and t.GetNetname() == 'GND' and xy(t.GetPosition()) == ground_via
                    for t in board.GetTracks())
@@ -148,7 +150,8 @@ def via_geometry(board):
     layers = list(board.GetEnabledLayers().CuStack())
     all_vias = [item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)]
     targets = {**dict.fromkeys(LAUNCHES | {NORTH_SENSOR_VIA}, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
-               **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT)}
+               **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT),
+               **dict.fromkeys(COLD_PERMIT_LAUNCHES, COLD_PERMIT), MOVED_RETURN: 'GND'}
     selected = [via for via in all_vias if xy(via.GetPosition()) in targets]
     assert len(selected) == len(targets)
     items = [*board.GetTracks(), *board.GetPads()]
@@ -223,14 +226,19 @@ def main():
     assert board.GetCopperLayerCount() == old.GetCopperLayerCount() == 8
     assert high_speed(board) == high_speed(old)
     drc = json.loads((trial/'drc.json').read_bytes())
-    assert not drc['violations']
+    assert not drc['violations'] and not drc['unconnected_items']
     assert all(row['type'] == 'missing_footprint' for row in drc['schematic_parity'])
+    probe = board.FindFootprintByReference('TP30').FindPadByNumber('1')
+    assert probe.GetNetname() == 'USB_MAIN_EN' and xy(probe.GetSize()) == (.50, .50)
+    assert probe.IsOnLayer(pcb.F_Mask) and not probe.IsOnLayer(pcb.F_Paste)
     evidence = {
         'copper_layers': board.GetCopperLayerCount(), 'geometry_violations': len(drc['violations']),
         'unconnected_items': len(drc['unconnected_items']),
         'missing_footprints': len(drc['schematic_parity']),
         'high_speed_route_objects_matching': sum(high_speed(board).values()), 'sensor': sensor_geometry(board),
-        'hot_permit': hot_permit_geometry(board),
+        'hot_permit': permit_geometry(board, HOT_PERMIT, HOT_PERMIT_LAUNCHES, (('U44', '3'), ('U45', '1'))),
+        'cold_permit': permit_geometry(board, COLD_PERMIT, COLD_PERMIT_LAUNCHES, (('U44', '1'), ('U45', '7'))),
+        'usb_probe_xy_mm': xy(probe.GetPosition()),
         'permit_pulldowns': pulldown_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),

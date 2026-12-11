@@ -178,7 +178,8 @@ def comparator_supply(board):
     draw(board, 'J2_TMS', pcb.In3_Cu, .10, (126.60, 94.10), (126.66, 94.10),
          (127.13, 94.57), (127.13, 95.60), (126.85, 95.88), (126.85, 98.05))
     draw(board, 'JTAG_TMS', pcb.In3_Cu, .10, (126.37, 93.37), (126.55, 93.37),
-         (127.46, 94.28), (127.46, 97.95), (127.55, 98.04))
+         (127.00, 93.37), (127.23, 93.14), (127.92, 93.14),
+         (128.105, 93.325), (128.105, 94.90), (127.46, 95.545), (127.46, 97.95), (127.55, 98.04))
     draw(board, 'USB_JTAG_ARM', pcb.In5_Cu, .10, (126.20, 94.725), (126.20, 93.82),
          (126.405, 93.615), (127.03, 93.615), (127.07, 93.575))
 
@@ -187,8 +188,8 @@ def comparator_supply(board):
     net = 'VIN_PROTECTED'
     feed = (125.23, 95.06)
     thermal_via(board, net, feed, .39)
-    draw(board, net, pcb.B_Cu, .10, (127.85, 95.35), (127.85, 94.885),
-         (127.49, 94.525), (126.405, 94.525), (126.305, 94.425), (125.865, 94.425),
+    draw(board, net, pcb.B_Cu, .10, (127.85, 95.35), (128.18, 95.02), (128.18, 94.43), (127.90, 94.15),
+         (127.315, 94.15), (126.94, 94.525), (126.405, 94.525), (126.305, 94.425), (125.865, 94.425),
          feed)
     draw(board, net, pcb.In3_Cu, .16, feed, (124.09, 96.20), (120.06, 96.20),
          (119.735999, 96.524001))
@@ -286,7 +287,8 @@ def hot_permit(board, parts, pins, libraries, output):
     draw(board, net, pcb.B_Cu, .10, (127.85, 97.25), (128.35, 97.25), east_via)
     draw(board, net, pcb.In1_Cu, .10,
          west_via, (106.22, 102.69), (107.08, 101.83), (108.68, 101.83),
-         (109.05, 102.20), (110.55, 102.20), (110.745, 102.395), (114.895, 102.395),
+         (109.05, 102.20), (110.55, 102.20), (110.745, 102.395), (111.58, 102.395),
+         (111.86, 102.115), (112.53, 102.115), (112.81, 102.395), (114.895, 102.395),
          (115.44, 101.85), (117.30, 101.85), (117.65, 102.20), (123.42, 102.20),
          (123.77, 102.55), (125.42, 102.55), (125.98, 101.99), (125.98, 100.60),
          (126.31, 100.27), (126.88, 100.27), (127.46, 99.69), (127.46, 97.88),
@@ -311,12 +313,61 @@ def permit_pulldowns(board, parts, pins, libraries, output):
 
     add_part(board, parts['R179'], pins, libraries, output, pcb.B_Cu, (102.50, 104.55), -90)
     draw(board, 'THERM_WARM', pcb.B_Cu, .10, (104.80, 103.295), (104.445, 103.65),
-         (102.89, 103.65), (102.50, 104.04))
+         (103.65, 103.65), (102.89, 103.65), (102.50, 104.04))
     draw(board, 'GND', pcb.B_Cu, .125, (102.50, 105.06), (102.0125, 105.06), (101.9125, 104.96))
 
     add_part(board, parts['R178'], pins, libraries, output, pcb.F_Cu, (129.00, 98.01), -90)
     draw(board, 'THERM_COOL', pcb.F_Cu, .10, (129.00, 97.50), (128.60, 97.50))
     draw(board, 'GND', pcb.F_Cu, .125, (129.00, 98.52), (128.333938, 98.52), (128.234327, 98.420389))
+
+
+def cold_permit(board):
+    west, east = (103.65, 103.65), (127.68, 94.55)
+
+    # Clear the through-via launches while retaining the control and supply
+    # branches on their existing layers. Keep the supply span at 0.30 mm.
+    remove_route(board, 'USB_JTAG_OE_N', pcb.F_Cu,
+                 [(127.65, 93.75), (127.65, 94.225), (128.35, 94.925), (128.35, 95.10)])
+    draw(board, 'USB_JTAG_OE_N', pcb.F_Cu, .125, (127.65, 93.75), (128.35, 94.45), (128.35, 95.10))
+    remove_route(board, 'SELECTED_3V3', pcb.In4_Cu,
+                 [(128.10, 94.074999), (128.10, 94.60), (128.049999, 94.755),
+                  (127.85, 94.954999), (127.85, 95.375)])
+    draw(board, 'SELECTED_3V3', pcb.In4_Cu, .30, (128.10, 94.074999), (128.35, 94.324999),
+         (128.35, 94.725), (127.85, 95.225), (127.85, 95.375))
+    remove_route(board, '/debug/DONE_BUF', pcb.In4_Cu, [(102.95, 102.6), (103.65, 103.3), (103.65, 106.4)])
+    draw(board, '/debug/DONE_BUF', pcb.In4_Cu, .10, (102.95, 102.6), (102.95, 103.16), (102.77, 103.34),
+         (102.77, 104.36), (103.65, 105.24), (103.65, 106.4))
+
+    # Retain the ground connection from the BGA to the adjacent bypass pad.
+    old_return, new_return = (112.40, 102.80), (112.38, 102.83)
+    via, = (item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)
+            and item.GetNetname() == 'GND' and item.GetPosition() == mm(old_return))
+    board.Delete(via)
+    thermal_via(board, 'GND', new_return, .39)
+    remove_route(board, 'GND', pcb.F_Cu, [(112.20, 102.80), old_return])
+    draw(board, 'GND', pcb.F_Cu, .15, (112.20, 102.80), (112.35, 102.80), new_return)
+    remove_route(board, 'GND', pcb.B_Cu, [old_return, (112.84, 102.80)])
+    draw(board, 'GND', pcb.B_Cu, .15, new_return, (112.41, 102.80), (112.84, 102.80))
+    remove_route(board, 'JTAG_TDI', pcb.In3_Cu,
+                 [(111.30, 103.025), (111.60, 103.025), (112.21, 102.415), (112.65, 102.415), (112.87, 102.635)])
+    draw(board, 'JTAG_TDI', pcb.In3_Cu, .10, (111.30, 103.025), (111.59, 103.025), (112.26, 102.355),
+         (112.65, 102.355), (112.87, 102.575), (112.87, 102.635))
+
+    net = 'THERM_WARM'
+    thermal_via(board, net, west, .39)
+    thermal_via(board, net, east, .39)
+    draw(board, net, pcb.B_Cu, .10, (127.35, 95.35), (127.35, 94.88), east)
+    draw(board, net, pcb.In1_Cu, .10,
+         west, (104.01, 103.65), (104.38, 104.02), (105.49, 104.02), (106.315, 103.195),
+         (107.575, 103.195), (107.92, 102.85), (109.53, 102.85), (109.73, 102.65), (110.47, 102.65),
+         (110.75, 102.93), (111.42, 102.93), (111.83, 102.52), (111.98, 102.52), (112.11, 102.39),
+         (112.48, 102.39), (112.94, 102.85), (112.94, 103.52), (113.37, 103.95), (113.52, 103.95),
+         (113.95, 104.38), (114.56, 104.38), (114.83, 104.11), (114.83, 103.76), (114.99, 103.60),
+         (120.98, 103.60), (121.41, 103.17), (122.00, 103.17), (122.38, 103.55), (123.92, 103.55),
+         (124.19, 103.28), (125.41, 103.28), (125.78, 103.65), (125.97, 103.65), (126.28, 103.34),
+         (126.28, 102.65), (126.94, 101.99), (127.24, 101.99), (127.53, 101.70), (127.53, 100.41),
+         (128.10, 99.84), (128.88, 99.84), (129.10, 99.62), (129.10, 96.27), (128.44, 95.61),
+         (128.44, 95.31), east)
 
 
 def main():
@@ -347,6 +398,7 @@ def main():
     sensor_filter(board, parts, pins, libraries, output)
     hot_permit(board, parts, pins, libraries, output)
     permit_pulldowns(board, parts, pins, libraries, output)
+    cold_permit(board)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

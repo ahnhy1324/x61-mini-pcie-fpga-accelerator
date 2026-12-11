@@ -56,12 +56,12 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <p>시험군은 C140·C143·C146을 330 pF로 바꿉니다. 아날로그 지연 모델은 56.75 ms에서 49.01 ms로 줄어듭니다. 초도 견적의 1 nF를 대조군으로 사용하고, X61에서 슬롯 전원·PERST#·Detect를 같은 시간축으로 확인합니다.</p>
 <div class="card-note"><a href="a3-spi-bias/A3-330pF-TIMING-TRIAL.zip">시험 KiCad·변경 시트·BOM/CPL·STEP</a><a href="../docs/manufacturing/a3-fast-ct-trial.md">부품 및 계측 절차</a><a href="../docs/data/a3-fast-ct-trial.json">ERC·DRC·CAM 대조와 계산</a></div>
 </details>
-<details id="a3-ntc-window"><summary>NTC 열 보호 회로와 8층 PCB 배치 간섭</summary>
-<p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. JTAG 배선과 접지 비아를 조정해 하면의 U45 배치에서 형상 DRC 0건을 확인했습니다. 센서와 비교기 신호의 배선이 남아 있습니다.</p>
+<details id="a3-ntc-window"><summary>NTC 열 보호 회로와 8층 배선 검토</summary>
+<p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. 하면의 NTC와 비교기를 사용하며, 고온 차단 및 복귀 온도는 실장 저항을 바꿔 조정할 수 있습니다.</p>
 <figure><img src="a3-ntc-push-pull/A3-NTC-rear-placement.png" alt="A3 하면의 U45 배치 3D 확대" data-zoom="A3 하면 U45 배치"><figcaption>하면 U45 배치 확대</figcaption></figure>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad 회로·BOM·ERC·배치 분석 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip">배치 PCB·STEP·DRC ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
-<p>8층 시험 PCB에서 TH1의 두 입력에 이어 고온·저온 허가 입력의 풀다운 R178·R179를 연결했습니다. 형상 DRC 0건이며 저온 차단 출력 1건과 미배치 풋프린트 8개가 남았습니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·Gerber·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#고온저온-허가-입력-풀다운">풀다운 배치와 CAM 검증</a></div>
+<p>8층 시험 PCB에서 TH1 감지선과 고온·저온 허가 출력을 연결했습니다. ERC·형상 DRC·배치 부품 미연결은 0건입니다. 수동소자 8개 배치와 켈빈 감지선의 접지면 보완이 남아 있습니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·Gerber·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#저온-허가-출력-배선-및-접지면-검사">접지면 비교와 CAM 검증</a></div>
 </details>
 </article>
 <article class="summary-card" id="current-artwork">
