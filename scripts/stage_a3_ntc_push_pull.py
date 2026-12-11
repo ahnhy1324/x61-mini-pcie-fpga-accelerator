@@ -360,6 +360,10 @@ def stage_land(folder, kicad):
     source = source.replace('(size 0.6 0.25)', '(size 0.5 0.25)')
     source = source.replace('(size 0.73 0.64)', '(size 0.9 0.7)').replace('(at 0 -0.4)', '(at 0 -0.45)')
     source = source.replace('(at 0 0.4)', '(at 0 0.45)').replace('(roundrect_rratio 0.25)', '(roundrect_rratio 0.2)')
+    generic_model = 'Package_SON.3dshapes/' + stock_name.removeprefix('Texas_DSG0008A_') + '.step'
+    if not (kicad / '3dmodels' / generic_model).is_file():
+        raise ValueError('Install the KiCad WSON-8 3D model before exporting the placement trial')
+    source = source.replace(stock_name + '.step', Path(generic_model).name)
     land = folder / 'x61.pretty' / (name + '.kicad_mod')
     land.write_text(source, encoding='utf-8')
     return land

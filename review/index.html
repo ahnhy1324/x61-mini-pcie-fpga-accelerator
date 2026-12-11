@@ -48,8 +48,9 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="a3-spi-bias/A3-330pF-TIMING-TRIAL.zip">시험 KiCad·변경 시트·BOM/CPL·STEP</a><a href="../docs/manufacturing/a3-fast-ct-trial.md">부품 및 계측 절차</a><a href="../docs/data/a3-fast-ct-trial.json">ERC·DRC·CAM 대조와 계산</a></div>
 </details>
 <details id="a3-ntc-window"><summary>NTC 열 보호 회로와 8층 PCB 배치 간섭</summary>
-<p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. 전면 후보는 PCIe RX에 걸렸고, 하면 후보는 JTAG 배선과 접지 비아에 걸렸습니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad·BOM·ERC·배치 분석 ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
+<p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. JTAG 배선과 접지 비아를 조정해 하면의 U45 배치에서 형상 DRC 0건을 확인했습니다. 센서와 비교기 신호의 배선이 남아 있습니다.</p>
+<figure><img src="a3-ntc-push-pull/A3-NTC-rear-placement.png" alt="A3 하면의 U45 배치 3D 확대" data-zoom="A3 하면 U45 배치"><figcaption>하면 U45 배치 확대</figcaption></figure>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad 회로·BOM·ERC·배치 분석 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip">배치 PCB·STEP·DRC ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
 </details>
 </article>
 <article class="summary-card" id="current-artwork">
