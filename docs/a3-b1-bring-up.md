@@ -124,7 +124,7 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 ## 4. PCIe 시간과 X61 교차 확인
 
-330 pF 조립 시험은 1 nF 초도판과 같은 기판에서 비교한다. B1에서 레일 안정과 고장 복귀를 먼저 확인하고 X61에서 Q75 뒤의 부하 전압과 CN10 PERST#를 계측한다. 각 캡처 이름에 `1nF` 또는 `330pF`와 보드 식별자를 포함한다. [시험 부품·판정 절차](manufacturing/a3-fast-ct-trial.md) · [X61 전원·리셋 경로](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
+NTC판의 330 pF 조립 시험은 1 nF 초도판과 같은 기판에서 비교한다. B1에서 레일 안정과 고장 복귀를 먼저 확인하고 X61에서 Q75 뒤의 부하 전압과 CN10 PERST#를 계측한다. 각 캡처 이름에 `1nF` 또는 `330pF`와 보드 식별자를 포함한다. [NTC 시험 부품·판정 절차](manufacturing/a3-ntc-fast-ct-trial.md) · [X61 전원·리셋 경로](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍) · [이전 SPI 비교판](manufacturing/a3-fast-ct-trial.md)
 
 공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 Mini 상면 `M CLK` 또는 CEM 하면 `CEM CLK`에서 REFCLK를 읽는다. [극성과 프로브 위치](interface-bench.md#refclk-계측) A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.10 CEM은 공급원과 소켓 전원 감시를 통과하고 Pi의 호스트 요청과 고속 리셋 보류가 풀려야 해제된다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
@@ -137,7 +137,7 @@ B1.10의 기본 Mini 시험은 DUT 선행 전원으로 링크 기준을 잡고, 
 | CSV 신호 | 계측 위치 및 시점 |
 | --- | --- |
 | `connector_power_valid_ms` | A3가 실장된 X61에서는 C134.1(B.Cu, SLOT_3V3) 또는 계측용 통과 픽스처에서 읽는다. B1은 Mini TP9 또는 CEM TP13·15·17을 사용한다. DUT의 공급이 정격에 들어가 유지된 시점을 기록한다. |
-| `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | C151.1에서 U42 공급이 1.4 V에 도달한 시점, TP35 및 TP36 상승. 센서가 보호 입력에 직결된 저상형 A3에서는 TP7도 사용할 수 있다. |
+| `vin_at_1p4v_ms`, `input_ok_ms`, `io_ok_ms` | NTC판은 TP7의 VIN_PROTECTED 1.4 V 통과, TP35 및 TP36 상승을 기록한다. 원본에는 TP7의 2.4 V 통과와 R178.1·R179.1(U45 양쪽 허가 출력)도 남긴다. TMP303C 비교판에서는 C151.1의 U42 공급이 1.4 V에 도달한 시점을 쓴다. |
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |

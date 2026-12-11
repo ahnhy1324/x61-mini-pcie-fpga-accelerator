@@ -4,7 +4,7 @@
 
 A3 NTC 열 검증판은 TH1과 U45를 사용하고, R173 교체로 차단점을 조정한다. 기본 설정은 센서 위치에서 약 60°C 차단과 50°C 복귀다. SPI 비교판은 U42 TMP303C와 U44 TPS3898A로 같은 명목 설정을 구현한다. 실물 열저항, X61 내부 공기 온도, 센서와 U1 접합의 온도차는 두 판 모두 실측 전이다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. [NTC 제작 검토](manufacturing/a3-ntc-first-article.md) · [NTC 초도품 측정점](a3-b1-bring-up.md#조정형-ntc-초도품) · [SPI 비교판](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
-최신 SPI 초도판은 `python scripts/check_a3_pcie_startup.py audit --a3-quote review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip startup-audit.json`으로 검증한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다. [열 보호를 적용한 냉간 부팅 비교](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
+NTC 초도판의 회로 연결과 기동 계산은 KiCad Python에서 `scripts/check_a3_pcie_startup.py audit --ntc startup-audit.json`으로 다시 확인할 수 있다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. [현행 NTC판 냉간 부팅 비교](power-startup-timing.md#a3-ntc-초도판)
 
 ## 초도판이 예상보다 뜨거울 때
 

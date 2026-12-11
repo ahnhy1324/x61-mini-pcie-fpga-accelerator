@@ -1,6 +1,16 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. [현행 분압 문턱·감지점·계측](a3-power-monitor-review.md) · [초도판과 330 pF 시험의 넷리스트 계산](data/a3-fast-ct-trial.json) · [현행 17장 회로도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
+## A3 NTC 초도판
+
+NTC 초도판은 U20의 입력 전압 확인과 U45·U44의 온도 허가를 병렬로 기다린다. 고정된 공급과 공통 시작점에서 온도 허가 경로의 계산값은 **2.15 ms**다. 이 값은 U45가 2.4 V에 도달한 뒤 POR 최대 0.20 ms, 개방 센서 경로의 RC 검토값과 U44의 C171 충전 범위 상한을 합산한 것이다. U20의 CT2가 **6.96–12.43 ms**여서 이 조건에서는 입력 전압 확인이 지배한다. TP35의 INPUT_OK부터는 후속 전원 감시가 약 **20.75 ms**이고, 두 단계에 각 0.5 ms를 추가한 비교값은 전체 **34.18 ms**다. KiCad에서 다시 내보낸 429개 연결과 18장 회로도에서 U45·U44 및 U20의 분기, 시간 설정 소자와 C166 미실장을 대조했다. [A3와 B1 넷리스트 대조](data/a3-ntc-pcie-startup-audit.json) · [A3 NTC 회로도](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [TI TLV1812 POR](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=15) · [TI TPS3897 전기 특성](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=6)
+
+4.45–5.42 Mbit를 49.6 MHz Quad SPI로 읽는 페이로드 예를 더하면 **56.61–61.50 ms**다. Lattice가 정한 최대 초기화 시간 33 ms를 전부 별도로 더하면 **89.61–94.50 ms**다. 실제 시동 클럭, 레일 상승, 초기화 시간의 중첩과 링크 준비는 보드에서 계측한다. Mini Card가 허용하는 최초 PERST# 해제 1 ms에 Gen1 Detect 시간 20 ms를 더한 21 ms 시점에는, 초기화 시간을 분리한 페이로드 예만 적용해도 **35.61–40.50 ms**가 부족하다. B1.10의 C12 단독 지연 모델은 11.4–25.2 ms이며, 실제 양쪽 커넥터 리셋에는 Pi의 요청과 DUT 공급 타이밍도 영향을 준다. DUT 선행 투입과 동시 투입을 구별해서 기록한다. [Lattice FPGA 초기화와 클럭](https://www.latticesemi.com/api/document/download?id=50461#page=85) · [SPI 페이로드 예](https://www.latticesemi.com/api/document/download?id=50462#page=11) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Gen1 Detect](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
+
+같은 PCB에서 C140·C143·C146을 330 pF로 바꾸면 아날로그 모델은 **26.44 ms**, SPI 페이로드까지 **48.87–53.76 ms**로 줄어든다. X61 CN10의 실제 슬롯 전원과 PERST#, REFCLK 및 FPGA DONE·Detect를 두 조립에서 비교한다. [330 pF 조립과 검증 절차](manufacturing/a3-ntc-fast-ct-trial.md) · [실물 측정 절차](a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인)
+
+## 이전 TMP303C SPI 비교판
+
+이 비교판에서는 U42가 VS 1.4 V 이후 첫 온도 변환에 20–35 ms, U20의 CT2가 2.2 nF에서 6.957–12.426 ms를 사용한다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. [SPI 비교판의 분압 문턱과 감지점](a3-power-monitor-review.md) · [SPI 비교판과 330 pF 시험의 넷리스트 계산](data/a3-fast-ct-trial.json) · [SPI 비교판 17장 회로도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf)
 
 60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
@@ -17,7 +27,7 @@ U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.
 | Mini Card 표의 최소 1 ms | 21 ms | −63.07 ~ −58.18 ms |
 | CEM의 최소 100 ms | 120 ms | +35.93 ~ +40.82 ms |
 
-Mini Card가 허용하는 가장 빠른 해제 시점에는 현행 A3 기동 모델이 부족하다. CEM 시간으로 계산하면 추가 지연을 계측할 여유가 있다. X61 WWAN의 실제 PERST# 스케줄은 장착 후 확인한다. B1.10에서 기준 카드로 CEM 소켓을 검증하고 A3는 Mini 소켓에서 별도 시험한다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [CEM 전원·리셋](https://www.pedestrian.com.cn/_downloads/c39b0aace5fdb29356a8a917948fec41/PCIE_V2.0.pdf#page=36) · [PCI-SIG Detect 시한](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
+Mini Card가 허용하는 가장 빠른 해제 시점에는 SPI 비교판의 기동 모델이 부족하다. CEM 시간으로 계산하면 추가 지연을 계측할 여유가 있다. X61 WWAN의 실제 PERST# 스케줄은 장착 후 확인한다. B1.10에서 기준 카드로 CEM 소켓을 검증하고 A3는 Mini 소켓에서 별도 시험한다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [CEM 전원·리셋](https://www.pedestrian.com.cn/_downloads/c39b0aace5fdb29356a8a917948fec41/PCIE_V2.0.pdf#page=36) · [PCI-SIG Detect 시한](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
 
 Lattice는 마지막 VCC·VCCAUX·VCCIO8 인가부터 INIT_N 상승까지 `tICFG` 최대 **33 ms**를 명시한다. 앞의 79.18–84.07 ms 모델에는 이 내부 초기화와 외부 PROGRAM_N 보류의 실제 중첩이 들어 있지 않다. 33 ms를 전부 추가하는 민감도 사례에서는 **112.18–117.07 ms**가 되어 CEM의 비교 시한 120 ms까지 **2.93–7.82 ms**가 남는다. 실제 중첩, 전원 상승, 첫 SPI 명령 및 SERDES 준비는 파형으로 확인한다. B1.10의 표준 C12는 U6에 11.4–25.2 ms 수준의 별도 지연을 주므로, 벤치의 정상 열거만으로 Mini의 1 ms 근접 조건을 검증할 수 없다. [Lattice 표 3.42](https://www.latticesemi.com/api/document/download?id=50461#page=85) · [벤치 Mini 리셋 시험](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
 

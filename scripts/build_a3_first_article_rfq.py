@@ -150,14 +150,14 @@ def csv_bytes(rows):
     return target.getvalue().encode('utf-8-sig')
 
 
-def verify_variant(directory, baseline, replacements, mpn_source):
+def verify_variant(directory, baseline, replacements, mpn_source, *, sheets=17, net_count=425):
     erc, drc = (json.loads((directory / name).read_bytes()) for name in ('erc.json', 'drc.json'))
-    assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
+    assert len(erc['sheets']) == sheets and not any(sheet['violations'] for sheet in erc['sheets'])
     assert all(not drc[name] for name in ('violations', 'unconnected_items', 'schematic_parity'))
     nets, parts = read_netlist(directory / 'net.xml')
     prior_xml = BytesIO(baseline['Checks/net.xml'])
     prior_nets, prior_parts = read_netlist(prior_xml)
-    assert nets == prior_nets and len(nets) == 425 and parts.keys() == prior_parts.keys()
+    assert nets == prior_nets and len(nets) == net_count and parts.keys() == prior_parts.keys()
     assert {ref for ref in parts if parts[ref] != prior_parts[ref]} == replacements.keys()
 
     bom = parse_csv(baseline[BOM], 'Reference')
@@ -184,7 +184,7 @@ def verify_variant(directory, baseline, replacements, mpn_source):
     assert all(manufacturing_commands(data) == manufacturing_commands((directory / 'cam' / name).read_bytes())
                for name, data in cam.items())
     proof = {
-        'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0, 'schematic_sheets': 17,
+        'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0, 'schematic_sheets': sheets,
         'matching_nets': len(nets), 'matching_placement_positions': len(placements),
         'matching_gerber_plot_commands': 15, 'matching_drill_commands': 2,
         'changed_references': {ref: data[1] for ref, data in replacements.items()},

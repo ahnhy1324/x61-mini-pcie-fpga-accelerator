@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import json
 import csv
+import re
 import warnings
 
 import pcbnew as pcb
@@ -90,6 +91,16 @@ def zip_bytes(files):
         for name, contents in sorted(files.items()):
             archive.writestr(ZipInfo(name), contents, compress_type=ZIP_DEFLATED, compresslevel=7)
     return data.getvalue()
+
+
+def bundled_step_models(board_data, prior):
+    paths = sorted(set(re.findall(r'\(model "\$\{KIPRJMOD\}/\.\./\.\./(review/3d/vendor/[^"\r\n]+)"',
+                                  board_data.decode('utf-8'))))
+    assert paths, 'Missing A3 model references in KiCad PCB'
+    files = {path: prior.read(path) for path in paths}
+    provenance = 'review/3d/vendor/README.md'
+    files[provenance] = (ROOT / provenance).read_bytes()
+    return files
 
 
 def bga_flashes(data, attribute):
@@ -253,6 +264,8 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
         raw = {key: source.read(key) for key in source.namelist()}
         files = {key: value for key, value in raw.items() if not key.startswith('CAM-Review/REVIEW_ONLY')
                  and key != 'Schematic/Changed-sheets-16-18.pdf'}
+        models = bundled_step_models(files[PCB], prior)
+        files.update(models)
         files.update(cad_and_cam(raw))
         for side in ('top', 'bottom'):
             files[f'Drawings/A3-NTC-{side}-CAD-CAM.png'] = source.read(
@@ -349,6 +362,9 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
                                     'JLCPCB Standard fee model for comparison and catalog/allowance parts. '
                                     'Factory premium, handling, coupons, customs and full-reel obligations excluded.')
             add_small_lot_option(files, source, work, cli, cost)
+            small_lot_board = files['Small-Lot/' + PCB]
+            files.update({'Small-Lot/' + path: contents
+                          for path, contents in bundled_step_models(small_lot_board, prior).items()})
         files['Checks/A3-NTC-configuration.json'] = json_bytes({
             'status': 'QUOTE_ONLY_SUPPLIER_CAM_AND_PHYSICAL_VALIDATION_PENDING',
             'copper_layers': 8, 'high_speed_route_objects_matched_to_spi': sum(all_routes.values()),

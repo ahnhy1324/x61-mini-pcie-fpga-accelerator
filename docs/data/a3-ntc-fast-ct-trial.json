@@ -1,0 +1,336 @@
+{
+  "erc": 0,
+  "drc": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "schematic_sheets": 18,
+  "matching_nets": 429,
+  "matching_placement_positions": 286,
+  "matching_gerber_plot_commands": 15,
+  "matching_drill_commands": 2,
+  "changed_references": {
+    "C140": "GRM0335C1E331GA01D",
+    "C143": "GRM0335C1E331GA01D",
+    "C146": "GRM0335C1E331GA01D"
+  },
+  "scope": "Assembly trial; keep the 1 nF first-article BOM as the control.",
+  "gerber_and_drill_object_counts": {
+    "x61_accel-B_Cu.gbr": 2768,
+    "x61_accel-B_Mask.gbr": 672,
+    "x61_accel-B_Paste.gbr": 668,
+    "x61_accel-B_Silkscreen.gbr": 1021,
+    "x61_accel-Edge_Cuts.gbr": 20,
+    "x61_accel-F_Cu.gbr": 2525,
+    "x61_accel-F_Mask.gbr": 650,
+    "x61_accel-F_Paste.gbr": 593,
+    "x61_accel-F_Silkscreen.gbr": 1570,
+    "x61_accel-In1_Cu.gbr": 768,
+    "x61_accel-In2_Cu.gbr": 1419,
+    "x61_accel-In3_Cu.gbr": 1421,
+    "x61_accel-In4_Cu.gbr": 1322,
+    "x61_accel-In5_Cu.gbr": 1425,
+    "x61_accel-In6_Cu.gbr": 700,
+    "x61_accel-NPTH.drl": 2,
+    "x61_accel-PTH.drl": 661
+  },
+  "matching_step_instance_bounds": 286,
+  "capacitance_and_package_source": "https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1E331GA01D/7363116",
+  "control_timer_model_ms": {
+    "u20_protected_input_C_nF": 2.2,
+    "u20_input_model_min_ms": 6.95728,
+    "u20_input_model_max_ms": 12.425957617021279,
+    "u20_io_ct1_model_max_ms": 5.576686530612245,
+    "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+    "u8_max_ms": 1.75,
+    "u43_estimated_max_ms": 7.61,
+    "u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms": [
+      9.590909090909092,
+      4.632231404958678,
+      4.632231404958678
+    ],
+    "u43_nominal_estimate_ms": 5.662650602409639,
+    "stages_after_input_ok_model_ms": 20.75067887103778,
+    "aligned_start_analog_comparison_ms": 33.17663648805906,
+    "aligned_start_with_later_u20_offset_sensitivity_ms": 34.17663648805906,
+    "flash_payload_only_example_ms": [
+      22.429435483870968,
+      27.318548387096772
+    ],
+    "power_to_payload_aligned_start_example_ms": [
+      56.60607197193003,
+      61.49518487515583
+    ],
+    "detect_budget_remaining_at_illustrative_host_perst_ms": {
+      "1": [
+        -40.495185,
+        -35.606072
+      ],
+      "100": [
+        58.504815,
+        63.393928
+      ]
+    },
+    "ntc_thermal_fixed_rail_path_model_ms": 2.1541607354553203,
+    "parallel_input_release_model_ms": 12.425957617021279,
+    "lattice_tICFG_full_addition_sensitivity_ms": [
+      89.606072,
+      94.495185
+    ],
+    "earliest_host_perst_for_payload_with_20ms_window_example_ms": [
+      36.606072,
+      41.495185
+    ],
+    "board_model_scope": "Aligned, stationary supply. Excludes actual rail ramps, part propagation, configuration startup clocks and link readiness. The separate 33 ms example adds Lattice tICFG in full as a sensitivity case without assuming measured overlap."
+  },
+  "trial_timer_model_ms": {
+    "u20_protected_input_C_nF": 2.2,
+    "u20_input_model_min_ms": 6.95728,
+    "u20_input_model_max_ms": 12.425957617021279,
+    "u20_io_ct1_model_max_ms": 1.7878163510204084,
+    "u20_aux_group_ct_model_max_ms": 1.8638936425531918,
+    "u8_max_ms": 1.75,
+    "u43_estimated_max_ms": 7.61,
+    "u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms": [
+      9.590909090909092,
+      1.8636363636363638,
+      1.8636363636363638
+    ],
+    "u43_nominal_estimate_ms": 5.662650602409639,
+    "stages_after_input_ok_model_ms": 13.0117099935736,
+    "aligned_start_analog_comparison_ms": 25.43766761059488,
+    "aligned_start_with_later_u20_offset_sensitivity_ms": 26.43766761059488,
+    "flash_payload_only_example_ms": [
+      22.429435483870968,
+      27.318548387096772
+    ],
+    "power_to_payload_aligned_start_example_ms": [
+      48.86710309446585,
+      53.756215997691655
+    ],
+    "detect_budget_remaining_at_illustrative_host_perst_ms": {
+      "1": [
+        -32.756216,
+        -27.867103
+      ],
+      "100": [
+        66.243784,
+        71.132897
+      ]
+    },
+    "ntc_thermal_fixed_rail_path_model_ms": 2.1541607354553203,
+    "parallel_input_release_model_ms": 12.425957617021279,
+    "lattice_tICFG_full_addition_sensitivity_ms": [
+      81.867103,
+      86.756216
+    ],
+    "earliest_host_perst_for_payload_with_20ms_window_example_ms": [
+      28.867103,
+      33.756216
+    ],
+    "board_model_scope": "Aligned, stationary supply. Excludes actual rail ramps, part propagation, configuration startup clocks and link readiness. The separate 33 ms example adds Lattice tICFG in full as a sensitivity case without assuming measured overlap."
+  },
+  "analog_time_saved_ms": 7.738968877464181,
+  "additive_33_ms_fpga_init_sensitivity": {
+    "1nF": {
+      "power_to_payload_ms": [
+        89.60607197193002,
+        94.49518487515583
+      ],
+      "remaining_to_120_ms": [
+        25.50481512484417,
+        30.393928028069972
+      ]
+    },
+    "330pF": {
+      "power_to_payload_ms": [
+        81.86710309446585,
+        86.75621599769165
+      ],
+      "remaining_to_120_ms": [
+        33.243784002308345,
+        38.13289690553415
+      ]
+    }
+  },
+  "trial_timer_parts": {
+    "C147": {
+      "part": "GRM1555C1H222GA01D",
+      "capacitance_pf": 2200,
+      "net": "CT_VIN_MONITOR",
+      "fitted": true
+    },
+    "C166": {
+      "part": "GRM1555C1H682GE01D",
+      "capacitance_pf": 6800,
+      "net": "CT_VIN_MONITOR",
+      "fitted": false
+    },
+    "C140": {
+      "part": "GRM0335C1E331GA01D",
+      "capacitance_pf": 330,
+      "net": "CT_U20_1",
+      "fitted": true
+    },
+    "C146": {
+      "part": "GRM0335C1E331GA01D",
+      "capacitance_pf": 330,
+      "net": "CT_SERDES_AUX_MONITOR",
+      "fitted": true
+    },
+    "C143": {
+      "part": "GRM0335C1E331GA01D",
+      "capacitance_pf": 330,
+      "net": "CT_U20_4",
+      "fitted": true
+    },
+    "C144": {
+      "part": "GRT1555C1H471FA02D",
+      "capacitance_pf": 470,
+      "net": "CT_CORE_GROUP",
+      "fitted": true
+    },
+    "C152": {
+      "part": "GRT1555C1H131FA02D",
+      "capacitance_pf": 130,
+      "net": "CT_U8_RESET",
+      "fitted": true
+    },
+    "C171": {
+      "part": "GRM1555C1H331FA01D",
+      "capacitance_pf": 330,
+      "net": "CT_THERMAL_OK",
+      "fitted": true
+    }
+  },
+  "voltage_dividers": {
+    "IO_1V8": {
+      "sense_pin": "U20.10",
+      "pickup": "NT1",
+      "upper": {
+        "R100": 33600.0
+      },
+      "lower": {
+        "R101": 10000.0
+      },
+      "nominal_fall_v": 1.7439999999999998,
+      "corner_fall_v": [
+        1.7203249878688693,
+        1.767794191205409
+      ],
+      "corner_release_max_v": 1.8115306160805427
+    },
+    "VIN_PROTECTED": {
+      "sense_pin": "U20.9",
+      "pickup": "NT8",
+      "upper": {
+        "R114": 58300.0
+      },
+      "lower": {
+        "R115": 10000.0
+      },
+      "nominal_fall_v": 2.732,
+      "corner_fall_v": [
+        2.6938629667913623,
+        2.770343790951063
+      ],
+      "corner_release_max_v": 2.8388804675603088
+    },
+    "CORE_1V1": {
+      "sense_pin": "U43.14",
+      "pickup": "CORE_1V1, R102.1",
+      "upper": {
+        "R102": 1130.0
+      },
+      "lower": {
+        "R103": 1000.0
+      },
+      "nominal_fall_v": 1.065,
+      "corner_fall_v": [
+        1.0573305805538358,
+        1.0726975078352634
+      ],
+      "corner_release_max_v": 1.0726975078352634
+    },
+    "SERDES_1V1": {
+      "sense_pin": "U43.15",
+      "pickup": "NT3",
+      "upper": {
+        "R104": 2400.0
+      },
+      "lower": {
+        "R105": 2150.0
+      },
+      "nominal_fall_v": 1.058139534883721,
+      "corner_fall_v": [
+        1.0516511426788562,
+        1.0646421407336395
+      ],
+      "corner_release_max_v": 1.0646421407336395
+    },
+    "RX_1V1": {
+      "sense_pin": "U43.16",
+      "pickup": "NT5",
+      "upper": {
+        "R108": 1000.0,
+        "R164": 118.0
+      },
+      "lower": {
+        "R109": 1000.0
+      },
+      "nominal_fall_v": 1.0590000000000002,
+      "corner_fall_v": [
+        1.0524537640309535,
+        1.0655611185006544
+      ],
+      "corner_release_max_v": 1.0655611185006544
+    },
+    "TX_1V1": {
+      "sense_pin": "U43.13",
+      "pickup": "NT6",
+      "upper": {
+        "R110": 2400.0
+      },
+      "lower": {
+        "R111": 2150.0
+      },
+      "nominal_fall_v": 1.058139534883721,
+      "corner_fall_v": [
+        1.0516511426788562,
+        1.0646421407336395
+      ],
+      "corner_release_max_v": 1.0646421407336395
+    },
+    "AUX_2V5": {
+      "sense_pin": "U20.7",
+      "pickup": "NT4",
+      "upper": {
+        "R106": 10000.0
+      },
+      "lower": {
+        "R107": 1980.0
+      },
+      "nominal_fall_v": 2.4202020202020202,
+      "corner_fall_v": [
+        2.3876148893698677,
+        2.4530059465233434
+      ],
+      "corner_release_max_v": 2.513717721622931
+    },
+    "SERDES_2V5": {
+      "sense_pin": "U20.8",
+      "pickup": "NT7",
+      "upper": {
+        "R112": 10000.0
+      },
+      "lower": {
+        "R113": 1980.0
+      },
+      "nominal_fall_v": 2.4202020202020202,
+      "corner_fall_v": [
+        2.3876148893698677,
+        2.4530059465233434
+      ],
+      "corner_release_max_v": 2.513717721622931
+    }
+  }
+}

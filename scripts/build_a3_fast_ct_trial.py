@@ -11,7 +11,7 @@ from zipfile import ZipFile
 from build_a3_first_article_rfq import BOM, CPL, csv_bytes, manufacturing_commands, verify_variant
 from build_a3_spi_first_article_rfq import OUTPUT as CONTROL, json_bytes, zip_bytes
 from build_b1_12v_monitor_schematic import replace_symbol_fields
-from check_a3_pcie_startup import FAST_CT_MPN, FAST_CT_REFS, FAST_CT_VALUE, dnp_refs, inspect_a3
+from check_a3_pcie_startup import A3_NTC_QUOTE, FAST_CT_MPN, FAST_CT_REFS, FAST_CT_VALUE, dnp_refs, inspect_a3
 from check_a3_x61_fit import bounds, read_step_instances
 from check_card_core_monitor_connectivity import read_netlist
 from package_a3_spi_bias import objects
@@ -27,6 +27,8 @@ REPORT = ROOT / 'docs/data/a3-fast-ct-trial.json'
 OUTPUT = ROOT / 'review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip'
 NATIVE_PREFIXES = ('Hardware/Card/', 'review/3d/vendor/')
 STEP_MEMBER = 'Assembly/A3-60R-assembly.step'
+NTC_REPORT = ROOT / 'docs/data/a3-ntc-fast-ct-trial.json'
+NTC_OUTPUT = A3_NTC_QUOTE.with_name('A3-NTC-330PF-TIMING-TRIAL.zip')
 
 
 def stage(work, baseline):
@@ -93,15 +95,22 @@ def cam_evidence(work, baseline):
 def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     with ZipFile(baseline_path) as archive:
         baseline = {name: archive.read(name) for name in archive.namelist()}
+    ntc = 'Assembly/A3-NTC-assembly.step' in baseline
+    step_member = 'Assembly/A3-NTC-assembly.step' if ntc else STEP_MEMBER
+    bom_member, cpl_member = (('Assembly/A3-NTC-BOM-QUOTATION.csv', 'Assembly/A3-NTC-CPL-QUOTATION.csv')
+                              if ntc else (BOM, CPL))
+    if ntc:
+        baseline[BOM], baseline[CPL] = baseline[bom_member], baseline[cpl_member]
     project, native_names = stage(work, baseline)
     export_checks(cli, project, work)
     step, pdf = export_step_and_sheets(cli, project, work)
     comparison, cam = cam_evidence(work, baseline)
-    bom, cpl, proof = verify_variant(work, comparison, REPLACEMENTS, PART_SOURCE)
-    assert len(bom) == len(cpl) == 275
+    counts = {'sheets': 18, 'net_count': 429} if ntc else {}
+    bom, cpl, proof = verify_variant(work, comparison, REPLACEMENTS, PART_SOURCE, **counts)
+    assert len(bom) == len(cpl) == (286 if ntc else 275)
 
     baseline_step = work / 'baseline.step'
-    baseline_step.write_bytes(baseline[STEP_MEMBER])
+    baseline_step.write_bytes(baseline[step_member])
     old_board, old = read_step_instances(baseline_step)
     board, models = read_step_instances(step)
     assert bounds(board) == bounds(old_board)
@@ -115,7 +124,7 @@ def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     trial = inspect_a3(*read_netlist(BytesIO(xml)), dnp_refs(xml))
     assert previous['undervoltage_dividers'] == trial['undervoltage_dividers']
     assert previous['connections'] == trial['connections']
-    assert sum(cam[name] for name in cam if name.endswith('.drl')) == 656
+    assert sum(cam[name] for name in cam if name.endswith('.drl')) == (663 if ntc else 656)
     analog_key = 'aligned_start_with_later_u20_offset_sensitivity_ms'
     payload_key = 'power_to_payload_aligned_start_example_ms'
     old_model, new_model = previous['timer_model_ms'], trial['timer_model_ms']
@@ -138,11 +147,14 @@ def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     files = {name: (work / name).read_bytes() for name in native_names}
     files.update({name: data for name, data in baseline.items()
                   if name.startswith('CAM/') and Path(name).suffix in ('.gbr', '.gbrjob', '.drl', '.ipc')})
-    files.update({BOM: csv_bytes(bom), CPL: csv_bytes(cpl), STEP_MEMBER: step.read_bytes(),
-                  'Review/' + pdf.name: pdf.read_bytes(), 'START-HERE.md': GUIDE.read_bytes(),
+    guide = GUIDE if not ntc else ROOT / 'docs/manufacturing/a3-ntc-fast-ct-trial.md'
+    files.update({bom_member: csv_bytes(bom), cpl_member: csv_bytes(cpl), step_member: step.read_bytes(),
+                  'Review/' + pdf.name: pdf.read_bytes(), 'START-HERE.md': guide.read_bytes(),
                   'Checks/ERC.json': (work / 'erc.json').read_bytes(),
                   'Checks/DRC.json': (work / 'drc.json').read_bytes(), 'Checks/net.xml': xml,
                   'Checks/A3-330pF-verification.json': json_bytes(proof)})
+    if ntc:
+        files['Review/A3-NTC-330pF-schematic.pdf'] = (work / 'A3-small-lot-schematic.pdf').read_bytes()
     output.write_bytes(zip_bytes(files))
     with ZipFile(output) as archive:
         assert archive.testzip() is None and set(archive.namelist()) == files.keys()
@@ -153,5 +165,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('work', type=Path)
     parser.add_argument('--kicad-cli', required=True, type=Path)
+    parser.add_argument('--ntc', action='store_true', help='Stage the three capacitors on the A3 NTC card')
     args = parser.parse_args()
-    assemble(str(args.kicad_cli.resolve()), args.work.resolve(), OUTPUT)
+    if args.ntc:
+        assemble(str(args.kicad_cli.resolve()), args.work.resolve(), NTC_OUTPUT,
+                 baseline_path=A3_NTC_QUOTE, report_path=NTC_REPORT)
+    else:
+        assemble(str(args.kicad_cli.resolve()), args.work.resolve(), OUTPUT)

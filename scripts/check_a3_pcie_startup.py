@@ -3,7 +3,7 @@
 import argparse
 import csv
 import hashlib
-from io import BytesIO
+from io import BytesIO, StringIO
 import json
 from math import isclose, isfinite
 from pathlib import Path
@@ -24,6 +24,7 @@ PROJECTS = {
     'B1': ROOT / 'hardware/b1-12v-monitor/pcie_interface_bench',
 }
 A3_QUOTE = ROOT / 'review/a3-60r-first-article-rfq.zip'
+A3_NTC_QUOTE = ROOT / 'review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip'
 B1_ENGINEERING = ROOT / 'review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip'
 SPI_NETS = {
     'SPI_CLK_SRC': 'R16.1 R24.2 U1.U3',
@@ -121,6 +122,14 @@ THERMAL_WINDOW_PINS = {
     'THERMAL_UV_SENSE': 'R168.2 R169.1 U46.4',
     'THERMAL_OV_SENSE': 'R169.2 R170.1 U46.3',
 }
+NTC_ONLY_NETS = {
+    'CT_THERMAL_OK': 'C171.1 U44.5',
+    'THERM_NTC': 'C170.1 R167.2 R172.2 TH1.1 U45.3 U45.6',
+    'THERM_COOL': 'R172.1 R178.1 U44.3 U45.1',
+    'THERM_WARM': 'R177.1 R179.1 U44.1 U45.7',
+    'THERM_HOT_REF': 'R173.2 R174.1 U45.2',
+    'THERM_COLD_REF': 'R175.2 R176.1 R177.2 U45.5',
+}
 PROFILES = {
     'x61_mini_a3': (1.0, True),
     'b1_mini_a3': (1.0, True),
@@ -188,9 +197,38 @@ def divider_thresholds(parts, upper, lower, *, u20):
             'maximum_release': limits['maximum_fall']}
 
 
+def check_ntc(parts, dnp, expected):
+    from stage_a3_ntc_push_pull import CMP, FILTER_MPN, MON, RESISTORS, THERMISTOR, analyze
+
+    devices = {'U44': MON, 'U45': CMP, 'TH1': THERMISTOR, 'C170': FILTER_MPN, 'C171': FILTER_MPN}
+    for ref, mpn in devices.items():
+        if ref in dnp or parts[ref][2] != mpn:
+            raise ValueError(f'{ref}: expected fitted {mpn} in NTC protection')
+    for ref, (_, mpn, ohms, _, _) in RESISTORS.items():
+        if ref in dnp or parts[ref][2] != mpn or resistance(parts, ref) != ohms:
+            raise ValueError(f'{ref}: unexpected NTC resistance or fitted component')
+    for ref in ('C170', 'C171'):
+        if parts[ref][0] != '330p 50V C0G 1%':
+            raise ValueError(f'{ref}: expected the 330 pF ±1% NTC protection capacitor')
+    expected['GND'] = set(expected['GND'].split()) - {'U42.2', 'U42.4', 'U44.1'}
+    expected['GND'].update('C151.2 C170.2 C171.2 TH1.2 U45.4 U45.9 R174.2 R176.2 R178.2 R179.2'.split())
+    expected['VIN_PROTECTED'] = set(expected['VIN_PROTECTED'].split()) - {'U42.1', 'U42.5', 'U42.6'}
+    expected['VIN_PROTECTED'].update('U45.8 R173.1 R175.1'.split())
+    for retired in ('THERMAL_FAULT_H', 'unconnected-(U44-CT-Pad5)'):
+        del expected[retired]
+    expected.update(NTC_ONLY_NETS)
+    return analyze(hot_feedback_ohms=resistance(parts, 'R172'), hot_divider_top_ohms=resistance(parts, 'R173'))
+
+
 def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
     compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
+    ntc = 'TH1' in parts
     mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
+    if ntc:
+        if 'U42' in parts or 'U46' in parts:
+            raise ValueError('Mixed A3 thermal protection assemblies')
+        mpns = {ref: mpn for ref, mpn in mpns.items() if ref != 'U42'}
+        mpns['U44'] = 'TPS3897ADRYR'
     for ref, mpn in mpns.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
@@ -202,11 +240,12 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
     for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 100000,
                           'R13': 3920, 'R15': 10000, 'R20': 10000, 'R23': 4700,
                           'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000,
-                          'R167': 100000}.items():
+                          'R167': 180000 if ntc else 100000}.items():
         if resistance(parts, ref) != expected:
             raise ValueError(f'{ref}: expected {expected} ohms')
     expected = dict(A3_NETS)
-    thermal_window = 'U45' in parts or 'U46' in parts
+    thermal_window = not ntc and ('U45' in parts or 'U46' in parts)
+    ntc_thermal = check_ntc(parts, dnp, expected) if ntc else None
     if thermal_window:
         from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds
 
@@ -234,7 +273,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
         expected['GND'] += ' C151.2 C170.2 C171.2 C172.2 R170.2 U45.2 U45.5 U45.7 U46.5'
         expected.update(THERMAL_WINDOW_PINS)
 
-    connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT or net in THERMAL_WINDOW_PINS)
+    exact_nets = A3_EXACT | THERMAL_WINDOW_PINS.keys() | NTC_ONLY_NETS.keys()
+    connections = {net: require_pins(nets, net, pins, exact=net in exact_nets)
                    for net, pins in expected.items()}
     spi_nets = dict(SPI_NETS)
     if compact_flash:
@@ -307,7 +347,12 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
     later_stages = timing['serial_subtotal_with_u43_estimate_ms'] - timing['u20_input_model_max_ms']
     # The clocks run in parallel and start at different voltage thresholds. This
     # comparison aligns their start times and excludes U44 propagation/settling.
-    aligned_subtotal = max(sensor_valid_max, timing['u20_input_model_max_ms']) + later_stages
+    thermal_hold_ms = sensor_valid_max
+    if ntc:
+        thermal_hold_ms = (ntc_thermal['comparator_por_after_2p4_V_ms']
+                           + ntc_thermal['open_sensor_fixed_rail_rc_screen_ms']
+                           + ntc_thermal['u44_ct_charge_screen_ms'][1])
+    aligned_subtotal = max(thermal_hold_ms, timing['u20_input_model_max_ms']) + later_stages
     quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
     comparison = [aligned_subtotal + 1 + flash for flash in quad_examples]
     result = {
@@ -350,6 +395,25 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
     if compact_flash:
         result['flash_part'] = COMPACT_FLASH_MPN
         result['master_spi_data_pullups_ohm'] = dict.fromkeys(('R170', 'R171', 'R25', 'R26'), 10000)
+    if ntc:
+        timer = result['timer_model_ms']
+        del timer['tmp303_first_conversion_ms_after_1p4v']
+        timer['ntc_thermal_fixed_rail_path_model_ms'] = thermal_hold_ms
+        timer['parallel_input_release_model_ms'] = max(thermal_hold_ms, timing['u20_input_model_max_ms'])
+        timer['lattice_tICFG_full_addition_sensitivity_ms'] = [round(value + 33, 6) for value in comparison]
+        timer['earliest_host_perst_for_payload_with_20ms_window_example_ms'] = [
+            round(value - 20, 6) for value in comparison]
+        timer['board_model_scope'] = ('Aligned, stationary supply. Excludes actual rail ramps, part propagation, '
+                                      'configuration startup clocks and link readiness. The separate 33 ms example '
+                                      'adds Lattice tICFG in full as a sensitivity case without assuming measured overlap.')
+        result['ntc_thermal_window'] = ntc_thermal
+        result['input_ok_release_model'] = ('The U20 input supervisor and the U44 NTC supervisor both release INPUT_OK. '
+                                            'Capture TP7, R178.1, R179.1, TP35 and U4 EN.')
+        del result['overvoltage']['VIN_PROTECTED_operating_ceiling_v']
+        del result['overvoltage']['voltage_ceiling_basis']
+        result['overvoltage']['VIN_PROTECTED_analyzed_upper_V'] = ntc_thermal['input_range_V'][1]
+        result['timing_parts']['C171'] = {'part': parts['C171'][2], 'capacitance_pf': 330,
+                                             'net': 'CT_THERMAL_OK', 'fitted': True}
     if thermal_window:
         window = thresholds(thermal_divider)
         result['thermal_window'] = window
@@ -365,6 +429,55 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
             'U20 CT2, U44 temperature permission, LP5912 PG and the U46 window must all release. '
             'C151.1 crossing 1.4 V starts the temperature conversion. The unmeasured '
             'VIN-to-C151 delay, rail ramps and SERDES readiness are outside the subtotal.')
+    return result
+
+
+def ntc_host_comparison(a3, b1):
+    timer = a3['timer_model_ms']
+    low, high = timer['power_to_payload_aligned_start_example_ms']
+    detect_budget = 20.0
+    mini_minimum = PROFILES['x61_mini_a3'][0]
+    earliest_u6, latest_u6 = b1['reset_timers_ms']['Mini_U6_5pct_cap_linear_screen']
+    return {
+        'mini_spec_perst_ms': mini_minimum,
+        'gen1_detect_budget_after_fundamental_reset_ms': detect_budget,
+        'mini_spec_example_payload_margin_ms': [round(mini_minimum + detect_budget - value, 6)
+                                                for value in (high, low)],
+        'B1_Mini_U6_timer_only_ms': [earliest_u6, latest_u6],
+        'B1_Mini_payload_margin_if_U6_timer_alone_controls_ms': [
+            round(earliest_u6 + detect_budget - high, 6), round(latest_u6 + detect_budget - low, 6)],
+        'B1_Mini_condition': ('Illustrative common start time. Actual socket PERST# also waits for Pi RST_B '
+                              'and PWR_EN, and U6 can begin before the socket rails reach their valid range.'),
+        'X61_CN10_actual_host_perst_ms': None,
+        'actual_cold_boot_measured': False,
+    }
+
+
+def verify_ntc_assembly(archive, inspection, parts):
+    with ZipFile(archive) as shipped:
+        def table(name, key):
+            data = shipped.read('Assembly/A3-NTC-' + name + '-QUOTATION.csv')
+            return {row[key]: row for row in csv.DictReader(StringIO(data.decode('utf-8-sig')))}
+
+        bom, cpl = table('BOM', 'Reference'), table('CPL', 'Ref')
+    result = {}
+    refs = inspection['timing_parts'].keys() | {
+        'R1', 'R2', 'R17', 'R19', 'U6', 'U7', 'U8', 'U20', 'U22', 'U43', 'U44', 'U45', 'TH1',
+    }
+    for ref in sorted(refs):
+        value, _, schematic_mpn = parts[ref]
+        fitted = ref not in ('R1', 'R2', 'C166')
+        if (ref in cpl) != fitted or (ref in bom) != fitted:
+            raise ValueError(f'{ref}: NTC assembly option disagrees with the audited schematic')
+        if not fitted:
+            result[ref] = {'fitted': False, 'value': value}
+            continue
+        row = bom[ref]
+        if row['DNP'] or row['Value'] != value or cpl[ref]['Val'] != value:
+            raise ValueError(f'{ref}: NTC fitted value disagrees with the schematic')
+        if schematic_mpn and row['Quote MPN'] != schematic_mpn:
+            raise ValueError(f'{ref}: NTC fitted ordering part disagrees with the schematic')
+        result[ref] = {'fitted': True, 'quote_mpn': row['Quote MPN'], 'value': value}
     return result
 
 
@@ -444,6 +557,8 @@ def audit(cli, a3_project=None, a3_quote=None):
             if key == 'A3':
                 inspection = inspect_a3(nets, parts, dnp_refs(packaged),
                                         require_updated_straps=a3_project is None or a3_quote is not None)
+                if 'ntc_thermal_window' in inspection and a3_quote is not None:
+                    inspection['verified_quote_assembly'] = verify_ntc_assembly(archive, inspection, parts)
             else:
                 inspection = inspect_b1(nets, parts, packaged)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
@@ -460,6 +575,8 @@ def audit(cli, a3_project=None, a3_quote=None):
                 'netlist_source': archive.name + ':' + member if packaged is not live else project.name,
                 **inspection,
             }
+    if 'ntc_thermal_window' in result['A3']:
+        result['A3_NTC_mini_host_comparison'] = ntc_host_comparison(result['A3'], result['B1'])
     return result
 
 
@@ -569,6 +686,7 @@ def main():
                           help='A3 KiCad project or root schematic extracted from a review ZIP')
     hardware.add_argument('--a3-quote', type=Path,
                           help='A3 archive to verify against its own KiCad files or an explicit --a3-project')
+    hardware.add_argument('--ntc', action='store_true', help='Audit the current A3 NTC RFQ with B1.10')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)
@@ -581,7 +699,12 @@ def main():
             with args.output.open('w', encoding='utf-8', newline='') as stream:
                 csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS)
             return
-        result = audit(args.kicad_cli, args.a3_project, args.a3_quote) if args.command == 'audit' else assess(args.csv)
+        if args.command == 'audit':
+            if args.ntc and (args.a3_quote or args.a3_project):
+                raise ValueError('--ntc selects the current quote project')
+            result = audit(args.kicad_cli, args.a3_project, A3_NTC_QUOTE if args.ntc else args.a3_quote)
+        else:
+            result = assess(args.csv)
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
         if args.command == 'assess':
             states = {run['state'] for run in result['runs']}
