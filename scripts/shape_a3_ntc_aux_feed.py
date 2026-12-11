@@ -48,7 +48,7 @@ def octilinear(points):
         assert max(dx, dy) > 0 and min(dx, dy, abs(dx - dy)) < 1e-7, (a, b)
 
 
-def stage(work, source):
+def load_source(work, source):
     with ZipFile(source) as archive:
         for name in archive.namelist():
             if not name.endswith('/') and name.startswith(('Hardware/Card/', 'review/3d/vendor/')):
@@ -57,71 +57,86 @@ def stage(work, source):
     project = path.with_suffix('.kicad_pro')
     settings = project.read_bytes()
     pcb.GetSettingsManager().LoadProject(str(project))
-    board = pcb.LoadBoard(str(path))
-    layer = board.GetLayerID(LAYER)
+    return path, project, settings, pcb.LoadBoard(str(path))
+
+
+def replace_feed(board, net_name, layer_name, old_points, old_widths, new_points, width, pours,
+                 zone_prefix, minimum_thickness, *, priority=0):
+    layer = board.GetLayerID(layer_name)
     fixed_pads = pad_keys(board)
-    old = {frozenset(pair): width for pair, width in zip(pairwise(OLD), OLD_WIDTHS, strict=True)}
+    old = {frozenset(pair): value for pair, value in zip(pairwise(old_points), old_widths, strict=True)}
     removed = {frozenset((xy(item.GetStart()), xy(item.GetEnd()))): item for item in board.GetTracks()
-               if item.Type() == pcb.PCB_TRACE_T and item.GetLayer() == layer and item.GetNetname() == NET
+               if item.Type() == pcb.PCB_TRACE_T and item.GetLayer() == layer and item.GetNetname() == net_name
                and frozenset((xy(item.GetStart()), xy(item.GetEnd()))) in old}
     assert {ends: pcb.ToMM(item.GetWidth()) for ends, item in removed.items()} == old
     for item in removed.values():
         board.Delete(item)
     retained = {item.m_Uuid.AsString(): track_key(item) for item in board.GetTracks()}
 
-    net = board.FindNet(NET)
-    octilinear(NEW)
+    net = board.FindNet(net_name)
+    octilinear(new_points)
     new_ids = set()
-    for a, b in pairwise(NEW):
+    for a, b in pairwise(new_points):
         item = pcb.PCB_TRACK(board)
         item.SetLayer(layer)
         item.SetNet(net)
         item.SetStart(coordinates(a))
         item.SetEnd(coordinates(b))
-        item.SetWidth(pcb.FromMM(WIDTH))
+        item.SetWidth(pcb.FromMM(width))
         item.SetLocked(True)
         board.Add(item)
         new_ids.add(item.m_Uuid.AsString())
-    for number, points in enumerate(POURS, 1):
+    for number, points in enumerate(pours, 1):
         assert Polygon(points).is_valid
         octilinear((*points, points[0]))
         zone = pcb.ZONE(board)
         zone.SetLayer(layer)
         zone.SetNet(net)
         zone.SetLocalClearance(pcb.FromMM(.15))
-        zone.SetMinThickness(pcb.FromMM(.20))
+        zone.SetMinThickness(pcb.FromMM(minimum_thickness))
         zone.SetPadConnection(pcb.ZONE_CONNECTION_FULL)
-        zone.SetZoneName(ZONE_PREFIX + str(number))
-        zone.SetAssignedPriority(1)  # The eastern join overlaps the existing same-net pour.
+        zone.SetZoneName(zone_prefix + str(number))
+        zone.SetAssignedPriority(priority)
         outline = zone.Outline()
         outline.NewOutline()
         for x, y in points:
             outline.Append(pcb.FromMM(x), pcb.FromMM(y))
         board.Add(zone)
-    fill_zones_guarded(board)
     assert fixed_pads == pad_keys(board)
     assert retained == {item.m_Uuid.AsString(): track_key(item) for item in board.GetTracks()
                         if item.m_Uuid.AsString() not in new_ids}
+
+
+def stage(work, source):
+    path, project, settings, board = load_source(work, source)
+    # The eastern AUX join overlaps an existing same-net pour.
+    replace_feed(board, NET, LAYER, OLD, OLD_WIDTHS, NEW, WIDTH, POURS, ZONE_PREFIX, .20, priority=1)
+    fill_zones_guarded(board)
     pcb.SaveBoard(str(path), board)
     project.write_bytes(settings)
 
 
-def inspect(board):
-    layer = board.GetLayerID(LAYER)
-    centerline = LineString(NEW)
-    route = centerline.buffer(WIDTH / 2, quad_segs=64)
-    zones = [polyset(z.GetFilledPolysList(layer)) for z in board.Zones() if z.GetZoneName().startswith(ZONE_PREFIX)]
-    assert len(zones) == len(POURS) and all(z.geom_type == 'Polygon' and route.intersection(z).area > .01 for z in zones)
+def inspect_feed(board, net_name, layer_name, old_widths, new_points, width, pours, zone_prefix):
+    layer = board.GetLayerID(layer_name)
+    route = LineString(new_points).buffer(width / 2, quad_segs=64)
+    zones = [polyset(z.GetFilledPolysList(layer)) for z in board.Zones() if z.GetZoneName().startswith(zone_prefix)]
+    assert len(zones) == len(pours) and all(z.geom_type == 'Polygon' and route.intersection(z).area > .01 for z in zones)
     copper = union_all([route, *zones])
     assert copper.geom_type == 'Polygon' and not copper.interiors
-    foreign = [item for item in [*board.GetPads(), *board.GetTracks()] if item.GetNetname() != NET]
+    foreign = [item for item in [*board.GetPads(), *board.GetTracks()] if item.GetNetname() != net_name]
     other_copper = [positive_copper(item, layer) for item in foreign]
     other_copper.extend(polyset(zone.GetFilledPolysList(layer)) for zone in board.Zones()
-                        if zone.IsOnLayer(layer) and not zone.GetIsRuleArea() and zone.GetNetname() != NET)
+                        if zone.IsOnLayer(layer) and not zone.GetIsRuleArea() and zone.GetNetname() != net_name)
     clearance = min(copper.distance(shape) for shape in other_copper if not shape.is_empty)
     drill_gap = min(copper.distance(shape) for item in foreign if not (shape := drill_geometry(item)).is_empty)
     assert clearance >= .13 and drill_gap >= .2286
-    return {'net': NET, 'layer': LAYER, 'old_tracks': len(OLD_WIDTHS), 'old_width_mm': [min(OLD_WIDTHS), max(OLD_WIDTHS)],
-            'new_tracks': len(NEW) - 1, 'new_centerline_mm': NEW, 'new_width_mm': WIDTH, 'filled_pours': len(zones),
+    return {'net': net_name, 'layer': layer_name, 'old_tracks': len(old_widths),
+            'old_width_mm': [min(old_widths), max(old_widths)],
+            'new_tracks': len(new_points) - 1, 'new_centerline_mm': new_points,
+            'new_width_mm': width, 'filled_pours': len(zones),
             'union_area_mm2': round(copper.area, 6), 'foreign_copper_gap_mm': round(clearance, 6),
             'foreign_design_drill_gap_mm': round(drill_gap, 6)}
+
+
+def inspect(board):
+    return inspect_feed(board, NET, LAYER, OLD_WIDTHS, NEW, WIDTH, POURS, ZONE_PREFIX)
