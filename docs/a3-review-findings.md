@@ -10,7 +10,7 @@
 | P0-2 USB D− | R45의 포트쪽은 J3.A7·B7과 D4, 브리지쪽은 U11.6에 연결된다. 양쪽 모두 VBUS에서 분리됐다. [시트 11](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=11) |
 | P0-3 USB 1.5 A | TI 표 3에서 1.5 A는 OUT1/OUT2=L/H, 3 A는 L/L이다. U30은 OUT1(U12.7)과 `USB_PWREN_N`이 모두 LOW일 때 U31을 켠다. 외부 USB 단독에서 광고별 허가와 suspend를 계측한다. [TI GPIO 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [외부 USB 전원 시험](manufacturing/a3-usb-first-article.md) |
 | P0-4 CAM | U1의 F.Cu·F.Mask·F.Paste에서 381개씩의 위치와 원형 개구를 KiCad와 대조했다. 15개 Gerber와 도금 홀·슬롯 661개, 비도금 홀 2개를 확인했다. [공정과 출력 대조](manufacturing/a3-ntc-first-article.md) |
-| P0-5 내층 폭 | 보호 입력, 슬롯 전원, 코어 및 SERDES의 넓은 구간은 일정 폭 트랙 또는 포어를 사용한다. 보정 공구와 링 손실을 적용한 3 mil 검토에서 Type VII 72곳이 미달한다. 판정에는 제작사의 실제 공구·등록 공차와 동일 패널 단면이 필요하다. [선폭과 좁은 구간](pcb-trace-width-review.md) · [최신 NTC 공정 수치](manufacturing/a3-ntc-first-article.md) |
+| P0-5 내층 폭 | 보호 입력, 슬롯 전원, 코어 및 SERDES의 넓은 구간은 일정 폭 트랙 또는 포어를 사용한다. 보정 공구와 링 손실을 적용한 3 mil 검토에서 Type VII 70곳이 미달한다. 판정에는 제작사의 실제 공구·등록 공차와 동일 패널 단면이 필요하다. [선폭과 좁은 구간](pcb-trace-width-review.md) · [최신 NTC 공정 수치](manufacturing/a3-ntc-first-article.md) |
 | P1-6 열 보호 | 기본 센서 설정의 명목 차단·복귀는 59.8/49.8°C다. 실측 여유가 있으면 R173을 바꿔 같은 PCB에서 65.6/55.5°C를 시험할 수 있다. 닫힌 X61의 접합 온도와 과도 상승을 확인한다. [NTC 설정과 공차](a3-ntc-push-pull.md#같은-pcb에서-교체-가능한-열-보호-저항) |
 | P1-7 입력 제한 | 슬롯 입력 U2는 Active-High TPS259470ARPWR, R13은 3.92 kΩ, 계산 명목 한계는 0.850 A다. 1.2–1.5 A로 바꾸려면 X61 슬롯의 공급 여유 근거가 필요하다. USB 입력은 U31 TPS2553DRVT가 제한한다. [입력 전류·기동 모델](a3-u2-low-profile.md#입력-복귀와-pcie) |
 | P1-8 보상·CT·FAULT | C6/C10 1.2 nF와 C15 3.3 nF는 실물에서 부하 스텝으로 평가한다. C152는 130 pF ±1%로 TI가 지연을 특성화한 130 pF 조건을 사용한다. R15는 `SELECTED_3V3`에 있으며 TP6 `INPUT_FAULT_N`을 읽을 수 있다. [실물 파형 판정](a3-b1-bring-up.md#시간-기록과-판정) |

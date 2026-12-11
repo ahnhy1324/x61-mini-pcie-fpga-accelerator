@@ -49,7 +49,7 @@ ROUTES = (
 )
 
 
-def stage(output, source):
+def stage(output, source, *, lands=LANDS, routes=ROUTES):
     with ZipFile(source) as archive:
         for name in archive.namelist():
             if (name.startswith('Hardware/Card/') or name.startswith('review/3d/vendor/')) and not name.endswith('/'):
@@ -65,7 +65,7 @@ def stage(output, source):
     pads = pad_keys(board)
     prior = {item.m_Uuid.AsString(): track_key(item) for item in board.GetTracks()}
     changes = []
-    for center, edits in LANDS.items():
+    for center, edits in lands.items():
         via = vias[center]
         sizes = {name: pcb.ToMM(via.GetWidth(layer)) for name, layer in layers.items()}
         for name, (old, new) in edits.items():
@@ -78,26 +78,45 @@ def stage(output, source):
 
     route_tracks = set()
     route_report = {}
-    for layer, net, width, before, after in ROUTES:
+    for layer, net, width, before, after in routes:
         assert before[0] == after[0] and before[-1] == after[-1]
-        for (a, b), (m, n) in zip(zip(before, before[1:]), zip(after, after[1:]), strict=True):
+        originals = []
+        for a, b in zip(before, before[1:]):
             track, = [item for item in board.GetTracks()
                       if not isinstance(item, pcb.PCB_VIA) and item.GetLayer() == layers[layer]
                       and item.GetNetname() == net and {xy(item.GetStart()), xy(item.GetEnd())} == {a, b}]
             assert pcb.ToMM(track.GetWidth()) == width
-            if xy(track.GetStart()) != a:
-                m, n = n, m
+            originals.append(track)
+        if len(originals) != len(after) - 1:
+            for track in originals:
+                route_tracks.add(track.m_Uuid.AsString())
+                board.Delete(track)
+            originals = []
+        for i, (m, n) in enumerate(zip(after, after[1:])):
             start, stop = [pcb.VECTOR2I(*map(pcb.FromMM, point)) for point in (m, n)]
             dx, dy = abs(stop.x - start.x), abs(stop.y - start.y)
             assert max(dx, dy) and min(dx, dy, abs(dx - dy)) <= 1, (net, m, n)
+            if originals:
+                track = originals[i]
+                if xy(track.GetStart()) != before[i]:
+                    start, stop = stop, start
+            else:
+                track = pcb.PCB_TRACK(board)
+                track.SetLayer(layers[layer])
+                track.SetNetCode(board.FindNet(net).GetNetCode())
+                track.SetWidth(pcb.FromMM(width))
             track.SetStart(start)
             track.SetEnd(stop)
+            if not originals:
+                board.Add(track)
             route_tracks.add(track.m_Uuid.AsString())
         route_report[net] = {'layer': layer, 'old': before, 'new': after, 'width_mm': width}
     fill_zones_guarded(board)
     assert pads == pad_keys(board) and stable_speed == high_speed(board)
     after = {item.m_Uuid.AsString(): track_key(item) for item in board.GetTracks()}
-    assert prior.keys() == after.keys() and {key for key in prior if prior[key] != after[key]} == route_tracks
+    unchanged_before = {key: value for key, value in prior.items() if key not in route_tracks}
+    unchanged_after = {key: value for key, value in after.items() if key not in route_tracks}
+    assert unchanged_before == unchanged_after
     pcb.SaveBoard(str(path), board)
     project.write_bytes(original_settings)
     (output / 'edits.json').write_bytes(json_bytes({'changes': changes, 'routes': route_report}))
