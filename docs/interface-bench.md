@@ -128,6 +128,8 @@ Hirose FH12-16S-0.5SH footprint는 후보이며, 최종 케이블의 접점 방�
 
 B1은 외부에서 조정하고 전류를 제한한 DC 전원을 받는다. JP1/JP2에는 각 핀에 표시된 전압을 공급하고 모든 PSU return을 캐리어 GND와 공통으로 묶는다. Pi는 별도 USB-C 전원으로 공급한다. B1.10 Mini의 FFC 5 V는 DET_WAKE 분압에 쓰이고, CEM에서는 DET_WAKE와 전원 감시·리셋 회로를 구동한다. DUT 레일은 JP1 또는 JP2에서 공급한다. [현행 FFC 예산과 전원 차단 시험](manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험)
 
+Pi 5 사용자는 Linux 6.12.22에서 µPD720201의 5.0 GT/s x1 링크와 벤더·장치 ID를 로그로 남겼다. 같은 글에서 다른 사용자는 해당 컨트롤러가 동작하지 않았다고 보고했다. CM5의 별도 다중 장치 시험에서는 일부 장치의 열거가 누락됐고, 한 사용자는 REFCLK 활성부터 PERST# 해제까지 지연을 늘린 뒤 개선됐다고 보고했다. B1.10에서 단일 기준 DUT 시험 시 Linux 커널·EEPROM 버전, 링크 속도·폭, 열거 결과, REFCLK와 PERST# 파형을 같은 시험 기록에 남긴다. 냉간 기동과 재부팅도 구분한다. [Pi 5 사용자 로그](https://github.com/geerlingguy/raspberry-pi-pcie-devices/issues/576) · [CM5 사용자 재현 기록](https://github.com/raspberrypi/linux/issues/7172)
+
 | rail | 초기 저전력 시험 상한* | 측정 경로 |
 |---|---|---|
 | Mini 3.3V | 초기 실물 시험 0.50 A, PCB 모델 검토 1.0 A | R7 10mΩ, TP8 입력 / TP9 출력 |
