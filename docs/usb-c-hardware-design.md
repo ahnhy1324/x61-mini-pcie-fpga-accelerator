@@ -64,6 +64,21 @@ FT232H는 EEPROM이 없으면 기본 USB descriptor가 **500mA**이며 AC8이 �
 
 선택 crystal은 초기 ±10ppm, −20…70°C에서 ±10ppm 등급, 첫해 aging ±2ppm의 조합이다. FTDI의 ±30ppm 요구를 만족하도록 부하 오차까지 확인한다. 12pF 두 개는 기생용량 2pF 가정으로 CL≈8pF가 되는 시작값이며 실제 발진 주파수·기동·drive를 확인해야 한다. 늘 켜진 외부 oscillator를 사용해 suspend 전류를 소모하는 구조는 채택하지 않았다. [ABM8N 데이터시트와 부품번호 옵션](https://abracon.com/datasheets/ABM8N.pdf).
 
+## FT232H PHY·PLL 바이패스 시험판
+
+SPI 초도 기준에서 **C172(VPHY, FB20 후단)**와 **C173(VPLL, FB21 후단)**을 추가한 8층 KiCad 시험판을 만들었다. 둘 다 기본 미실장이다. 시험용 부품은 0402 Murata `GRM155R61A475MEAAJ`, 4.7 µF/10 V X5R, 최대 높이 0.65 mm다. 실제 3.3 V 유효 용량은 DC 바이어스, 온도와 부품 공차에 따라 달라진다. C100/C101 100 nF는 기존 자리에서 고주파 바이패스를 담당한다. [부품 도면](https://www.mouser.com/datasheet/2/281/1/GRM155R61A475MEAA_01A-1983870.pdf) · [FTDI 전원 예제](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) · [시험판 KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-ftdi-bypass/A3-FTDI-BYPASS-ENGINEERING.zip)
+
+| 변경 | 실제 배선과 조립 공간 |
+| --- | --- |
+| C172 하면 `(108.70, 84.10)` | C100.1까지 1.119 mm, 기존 접지 비아까지 0.519 mm. 가장 가까운 코트야드는 C100이며 간격 0.190 mm. [하면 거버 확대](../review/a3-ftdi-bypass/A3-FTDI-PHY-CAM.png) |
+| C173 상면 `(120.10, 83.10)` | 상면 0.408 mm와 In4 3.504 mm로 기존 PLL 전원선에 접속한다. 접지선 0.957 mm는 기존 스티칭 비아에 닿는다. 가장 가까운 코트야드는 L2이며 간격 0.150 mm다. 옵션 실장 때 벅 리플 결합 여부를 비교한다. [상면 거버 확대](../review/a3-ftdi-bypass/A3-FTDI-PLL-CAM.png) |
+
+추가 트랙 10개는 폭 0.15 mm로 수평·수직·45°로 배선했다. C173 전원 전환에만 **Ø0.39 mm 랜드 / Ø0.15 mm 완성 홀**을 추가했다. 보정 공구 Ø0.182 mm와 반경 공정 예산 20 µm를 적용한 링은 **84 µm**이며 최소 이종 동박 이격은 **0.248 mm**, 인접 홀 보정 이격은 **0.683 mm**다. 이 수치는 PCB 형상 모델이며 보정 조건과 실제 도금은 제조사 DFM에서 확인한다.
+
+ERC·DRC·미연결·회로도 대조는 각각 0건이다. 넷리스트에서 기존 425개 넷에 옵션 캐패시터 핀 네 개만 추가됐다. 기존 트랙·풋프린트는 위치를 유지했고, 접지 기준면 60개 구간 및 스위칭 노드와 기존 민감 넷 이격 112개 비교가 일치했다. 독립 CAM에서 15개 거버, 선택 랜드 네 곳, 기존 드릴·슬롯 656개와 추가 PTH 한 곳을 대조했다. 기본 조립의 CPL 275개 및 양면 스텐실 개구는 기준판과 일치한다. ZIP의 STEP은 두 옵션을 실장한 국부 형상 비교용이다.
+
+USB-C 시험은 X61에서 카드를 분리해 수행한다. 기본 미실장, C172만, C173만, 두 개 실장을 각각 비교한다. USB 480 Mb/s 전송 및 FPGA 전원 분기 투입 중 VPHY/VPLL이 **3.0–3.6 V**를 유지하고 재열거가 없는지 기록한다. 연결 직후 과도 전류, 스위칭 리플과 suspend 전류도 함께 본다. SPI 초도 견적판과 이 시험판의 제작 데이터는 각각의 ZIP에 있다. [외부 USB 브링업](manufacturing/a3-usb-first-article.md) · [FTDI 표 5.4](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=43)
+
 ## JTAG 격리와 시험
 
 FT232H 핀은 AD0=TCK, AD1=TDI, AD2=TDO, AD3=TMS, AD7=ARM이다. AD7은 reset 기본 입력 상태에서 4.7kΩ pull-down으로 low다. 표준 호스트 MPSSE 명령으로 신호 방향·초기 출력값을 설정한 뒤 ARM을 high로 해야 USB 경로가 선택된다. 이 작업에서는 호스트 코드나 FPGA bitstream을 작성하지 않는다.

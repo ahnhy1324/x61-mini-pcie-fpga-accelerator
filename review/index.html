@@ -34,6 +34,14 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </div>
 <div class="card-note"><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf">초도 전체 벡터 PDF</a><a href="a3-spi-bias/A3-SPI-P2-sheets.pdf">P2 발췌 4·7·8·14·15쪽</a><a href="../docs/a3-review-findings.md">P0–P2 항목별 결과</a><a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">초도 KiCad·제조 ZIP</a><a href="../docs/schematic-review.md#usb전원-감시-시트-읽는-순서">USB·전원 감시 시트 안내</a><a href="../docs/manufacturing/a3-usb-first-article.md">외부 USB 전원·EEPROM 초도 시험</a><a href="assets/manufacturing/a3-usb-probe-map.svg">USB 전원 상·하면 프로브 지도</a><a href="assets/manufacturing/a3-usb-charge-overlap.svg">USB 기동 비교 파형</a><a href="../docs/a3-power-monitor-review.md#실제-동박에서의-저전압-검출-여유">전원 문턱과 감지 오차</a><a href="assets/manufacturing/a3-rail-sense-probes.svg">하면 전원·GND 계측 위치</a><a href="../docs/manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on">TX 저전압 복귀 시험</a></div>
 <p><a href="../docs/a3-review-findings.md#조건부-승인-의견-재검토">조건부 승인 의견 재검토와 초도 계측 조건</a></p>
+<details id="a3-ftdi-bypass"><summary>FT232H PHY·PLL 4.7 µF 선택 패드</summary>
+<p>C172·C173은 기본 미실장입니다. 8층 PCB에서 두 자리를 연결했고, ERC·DRC·미연결·회로도 대조는 각각 0건입니다.</p>
+<div class="mini-images">
+<figure><img src="a3-ftdi-bypass/A3-FTDI-PHY-CAM.png" alt="하면 거버의 C172 PHY 전원과 접지" data-zoom="C172 PHY 선택 패드"><figcaption>하면 C172 · FB20 후단</figcaption></figure>
+<figure><img src="a3-ftdi-bypass/A3-FTDI-PLL-CAM.png" alt="상면 거버의 C173 PLL 전원과 접지" data-zoom="C173 PLL 선택 패드"><figcaption>상면 C173 · FB21 후단</figcaption></figure>
+</div>
+<div class="card-note"><a href="a3-ftdi-bypass/A3-FTDI-BYPASS-ENGINEERING.zip">회로도·KiCad·거버·드릴·조립 ZIP</a><a href="../docs/usb-c-hardware-design.md#ft232h-phypll-바이패스-시험판">배선과 계측 조건</a></div>
+</details>
 <details id="a3-spi-bias"><summary>Master SPI 풀업과 소켓 여유</summary>
 <p>U6를 4 × 3 mm 플래시로 바꿔 두 0402 풀업의 조립 외곽을 삽입 끝에서 5.76 mm 떨어뜨렸습니다. R171.1 비아에는 충전·평탄화·동 캡을 적용합니다.</p>
 <figure><img src="a3-spi-bias/A3-SPI-bias-CAM.png" alt="U6·R170·R171의 하면 동박·마스크·페이스트·실크·드릴" data-zoom="A3 Master SPI 풀업"><figcaption>하면 CAM 확대</figcaption></figure>
