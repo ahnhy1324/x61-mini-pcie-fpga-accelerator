@@ -54,6 +54,24 @@
   },
   "all_rails_must_be_measured_at_the_connector": true,
   "REFCLK_connections_are_point_to_point_without_clock_valid_path": true,
+  "U5_U6_local_push_pull_rst": {
+    "DVCC_connections": {
+      "U5.3": "C_3V3",
+      "U6.3": "M_3V3"
+    },
+    "receiving_pin": {
+      "U5": "U4.3",
+      "U6": "U3.3"
+    },
+    "pulldown_ohm": 22000,
+    "maximum_dc_pull_load_uA_at_3p597V_2pct": 166.84,
+    "old_47k_ideal_pullup_at_2V_ns_per_V_by_pF": {
+      "5": 180.77,
+      "15": 542.31
+    },
+    "receiver_requirement_ns_per_V_at_3p3V": 10,
+    "scope": "The old ideal RC screen excludes the weak internal pull but clearly exceeds the receiver limit. Measure the new push-pull edges at both receivers before qualification."
+  },
   "U13_truth_IN0_high_inputs_IN2_IN1": {
     "00": 0,
     "01": 0,

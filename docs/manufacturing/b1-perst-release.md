@@ -6,6 +6,8 @@ CEM에서 U5는 소켓 3.3 V·12 V와 선택형 AUX를 검사하고 160–240 ms
 
 **U13에 TI SN74LVC1G57DBVR을 적용했다.** U12의 오픈드레인 RESET#은 R52 10 kΩ에서 상승한다. 합산 5–15 pF 가정에서 이전 U13의 0.7×VDD 지점에 33–100 ns/V가 계산되며, 이전 Nexperia 부품의 권장 한도는 10 ns/V다. 새 부품은 느린 입력을 허용한다. 3번 핀 IN0을 VCC에 묶어 AND 모드로 사용한다. 1번 핀은 빠른 전원 허가, 6번 핀은 U12의 복귀 허가, 4번 핀은 출력이다. TI의 6.1 ns 최대 전파 지연은 5 V ±0.5 V, 50 pF, 빠른 입력의 시험 조건이다. 초도품에서 U12.1/U13.6의 상승과 U13.1→A11 하강을 각각 기록한다. [이전 U13 전이 조건](https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=4) · [TI 느린 입력 설명](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=8) · [AND 핀 구성과 기능표](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=9) · [동특성](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=6)
 
+**U5·U6의 전원 정상 출력은 푸시풀로 구동한다.** 이전 47 kΩ 수동 풀업은 3.3 V에서 5–15 pF를 가정하면 2.0 V 근방에서 약 181–542 ns/V다. 이는 내부 약한 풀업을 제외한 RC 비교값이며, U3·U4의 10 ns/V 입력 한도와 차이가 크다. U5·U6의 DVCC를 각각 소켓 3.3 V에 연결해 출력을 능동 구동한다. R22·R27은 22 kΩ 풀다운이며 3.597 V와 저항 −2%에서 각각 약 167 µA를 부하로 건다. 초도품에서 U3.3과 U4.3의 상승·하강 에지, 현지 3.3 V와 각각 JM1.22/JC1.A11을 동시 계측한다. 동작 전압에서 수신기 입력 한도를 적용하고, 부분 전원 구간은 실제 소켓 리셋 유지와 함께 확인한다. [ADI DVCC 모드](https://www.analog.com/media/en/technical-documentation/data-sheets/LTC2962-2963-2964.pdf#page=8) · [TI U3/U4 전이 조건](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf#page=5) · [B1.10 회로도 6–7쪽](../../review/b1-12v-monitor/B1.10-schematic.pdf#page=6)
+
 ## 전원과 클럭의 기준 시점
 
 | 항목 | 기준 | 어디서 확인하는가 |

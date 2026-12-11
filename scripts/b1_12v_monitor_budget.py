@@ -25,6 +25,8 @@ ALLOWANCES = {
     'RC0603FR-07390RL': (.02,.10),
     'RC0603FR-07150KL': (.02,.10),
     'RC0603FR-0710KL': (.02,.10),
+    'RC0603FR-0722KL': (.02,.10),
+    'RC0603FR-0747KL': (.02,.10),
 }
 
 
@@ -53,8 +55,12 @@ def calculate():
             per_board = len(line['references'])
             if mpn not in remaining:
                 continue
+            if remaining[mpn] < per_board:
+                # Reprice the fitted quantity when a former shared value is
+                # still used elsewhere on the revised board.
+                assert mpn in PARTS or mpn in ALLOWANCES, mpn
+                continue
             # Retain the recorded tier or allowance for unchanged quantities.
-            assert remaining[mpn] >= per_board
             remaining[mpn] -= per_board
             part_low += usd(line['low_usd'])
             part_high += usd(line['high_usd'])

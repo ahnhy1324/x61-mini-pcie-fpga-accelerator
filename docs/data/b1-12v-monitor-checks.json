@@ -8,7 +8,7 @@
   "schematic_parity": 0,
   "copper_layers": 4,
   "new_track_segments": {
-    "F.Cu": 56,
+    "F.Cu": 60,
     "B.Cu": 72
   },
   "unchanged_high_speed_segments_and_vias": 192,
@@ -662,6 +662,98 @@
       "track"
     ]
   },
+  "supervisor_push_pull_paths": {
+    "U5": {
+      "DVCC_supply": {
+        "length_mm": 0.5,
+        "points_mm": [
+          [
+            196.6,
+            159.25
+          ],
+          [
+            196.6,
+            159.75
+          ]
+        ],
+        "end_mm": [
+          196.6,
+          159.75
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      },
+      "pulldown_ref": "R22",
+      "pulldown_ground": {
+        "length_mm": 1.175,
+        "points_mm": [
+          [
+            192.975,
+            159.68
+          ],
+          [
+            191.8,
+            159.68
+          ]
+        ],
+        "end_mm": [
+          191.8,
+          159.68
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      }
+    },
+    "U6": {
+      "DVCC_supply": {
+        "length_mm": 0.5,
+        "points_mm": [
+          [
+            105.6,
+            155.75
+          ],
+          [
+            105.6,
+            156.25
+          ]
+        ],
+        "end_mm": [
+          105.6,
+          156.25
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      },
+      "pulldown_ref": "R27",
+      "pulldown_ground": {
+        "length_mm": 1.175,
+        "points_mm": [
+          [
+            101.975,
+            156.18
+          ],
+          [
+            100.8,
+            156.18
+          ]
+        ],
+        "end_mm": [
+          100.8,
+          156.18
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      }
+    }
+  },
   "cem_perst_probe": {
     "net": "C_PERST_N",
     "test_pad": "TP5.1",
@@ -755,17 +847,17 @@
     "top": 110
   },
   "stuffed_bom_quantities_matched_to_cpl": 120,
-  "unique_orderable_mpns": 63,
+  "unique_orderable_mpns": 64,
   "assembly_pad_counts": {
     "top": 392,
     "through_hole": 177,
     "bottom": 35
   },
   "feeder_part_numbers_by_side": {
-    "top": 51,
+    "top": 52,
     "bottom": 9
   },
-  "unique_smt_feeder_part_numbers": 58,
+  "unique_smt_feeder_part_numbers": 59,
   "step": {
     "reader": "Open CASCADE STEPControl",
     "valid_solids": 127,

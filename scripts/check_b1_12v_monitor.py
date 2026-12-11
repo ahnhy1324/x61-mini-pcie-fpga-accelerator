@@ -25,7 +25,7 @@ from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from check_b1_10_channels import electrical_test, render_channels, repair_via_masks, verify_channels, via_mask_flags
 from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
-from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, SENSE_RESISTORS, U13_FP, U13_MPN, U13_VALUE
+from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, RESET_PULLDOWN, SENSE_RESISTORS, U13_FP, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
@@ -141,7 +141,10 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
         'C_12V_CMP_OK': {('U18','1'), ('U19','1')},
         'C_12V_REF_PRESENT': {('U18','7'), ('U19','2')},
         'Net-(R40-Pad2)': {('R40','2'), ('R60','1')},
-        'GND': (old['GND'] - {('R40','2'), ('U13','3')}) | {
+        'C_3V3': (old['C_3V3'] - {('R22','1')}) | {('U5','3')},
+        'M_3V3': (old['M_3V3'] - {('R27','1')}) | {('U6','3')},
+        'GND': (old['GND'] - {('R40','2'), ('U13','3'), ('U5','3'), ('U6','3')}) | {
+            ('R22','1'), ('R27','1'),
             ('U13','2'),
             ('U8','4'), ('U8','5'), ('R60','2'), ('U18','4'), ('U19','3'), ('U20','4'),
             ('C25','2'), ('C26','2'), ('C27','2'), ('C28','2'), ('R62','2'), ('R64','2')},
@@ -159,10 +162,12 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
         assert actual.get(name) == original.get(name), name
     assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
                for ref, (value, footprint, mpn) in old_parts.items()
-               if ref not in (*SENSE_RESISTORS, 'R39', 'R40', 'U13'))
+               if ref not in (*SENSE_RESISTORS, 'R22', 'R27', 'R39', 'R40', 'U13'))
     assert all(parts[ref] == (value, old_parts[ref][1], mpn)
                for ref, (value, mpn, _) in SENSE_RESISTORS.items())
     assert parts['U13'] == (U13_VALUE, U13_FP, U13_MPN)
+    assert all(parts[ref] == (RESET_PULLDOWN[0], old_parts[ref][1], RESET_PULLDOWN[1])
+               for ref in ('R22', 'R27'))
     assert set(parts) - set(old_parts) == set(XY_PLACEMENT) - {'R44'}
     assert {ref: (parts[ref][0], parts[ref][2]) for ref in ('R39', 'R40', 'R60')} == {
         'R39': ('1.50k 0.01%', 'RNCF0603TKY1K50'),
@@ -184,6 +189,15 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
     u13_supply = paths.path('PI5V_C', pcb.F_Cu, xy(paths.pad('U13', 5).GetPosition()),
                            [xy(paths.pad('C20', 1).GetPosition())])
     assert u13_supply['length_mm'] < 3.10 and u13_supply['minimum_track_width_mm'] == .18
+    supervisor_drive = {}
+    for ref, resistor, supply_net in (('U5', 'R22', 'C_3V3'), ('U6', 'R27', 'M_3V3')):
+        dvcc, vcc = (paths.pad(ref, pin) for pin in (3, 4))
+        local_supply = paths.path(supply_net, pcb.F_Cu, xy(dvcc.GetPosition()), [xy(vcc.GetPosition())])
+        pull_return = paths.ground_return(paths.pad(resistor, 1))['track_path_to_connected_plane_via']
+        assert local_supply['length_mm'] == .5 and local_supply['minimum_track_width_mm'] == .20
+        assert pull_return['length_mm'] == 1.175, pull_return
+        supervisor_drive[ref] = {'DVCC_supply': local_supply, 'pulldown_ref': resistor,
+                                 'pulldown_ground': pull_return}
 
     erc = json.loads((review / 'ERC.json').read_text(encoding='utf-8'))
     drc = json.loads((review / 'DRC.json').read_text(encoding='utf-8'))
@@ -282,6 +296,7 @@ def verify(baseline, board, baseline_zip, review, cam, raw_ipc=None):
         'u18_bypass': {'side':'B.Cu', 'ground_plane':'In2.Cu', 'mpn':C27_MPN,
                        'supply_path':supply, 'ground_paths_to_connected_plane_vias':grounds},
         'u13_c20_supply_path': u13_supply,
+        'supervisor_push_pull_paths': supervisor_drive,
         'cem_perst_probe': perst_probe,
         'edge_cuts_matches_B1p9':True, 'gerber_layers':len(gerbers),
         'cad_pads_verified_in_copper_mask_paste':dict(pads_reviewed),
@@ -373,6 +388,37 @@ def preview_release_gate(gerbers, drills, supply, output):
     output.write_bytes(svg_to_bytes(svg_string=svg, width=1000))
 
 
+def preview_supervisor_drive(gerbers, drills, paths, output):
+    bg = '#101923'
+    layers = ((gerbers['F_Cu'], '#9f644c'), (gerbers['F_Mask'], '#dfcc84'),
+              (gerbers['F_Silkscreen'], '#f5f5f0'), (drills['PTH'], '#702c80'))
+    image = ''.join(str(Tag('g', list(layer.svg_objects(fg=color, bg=bg)))) for layer, color in layers)
+    panels = []
+    for i, (ref, title) in enumerate((('U5', 'CEM'), ('U6', 'Mini PCIe'))):
+        data = paths[ref]
+        x, y = data['DVCC_supply']['points_mm'][0]
+        x0, y0 = x - 6.5, y - 2.15
+        highlighted = []
+        for path, color in (('DVCC_supply', '#2ce3db'), ('pulldown_ground', '#8de9a8')):
+            row = data[path]
+            points = ' '.join(f'{a},{b}' for a, b in row['points_mm'])
+            highlighted.append(f'<polyline points="{points}" fill="none" stroke="{color}" stroke-width=".20"/>')
+        gx, gy = data['pulldown_ground']['end_mm']
+        highlighted.append(f'<circle cx="{gx}" cy="{gy}" r=".33" fill="none" stroke="#8de9a8" stroke-width=".065"/>')
+        panels.append(f'<text x="{28+i*500}" y="80" fill="#f5f5f0" font-size="19">{title} · {ref} / {data["pulldown_ref"]}</text>'
+                      f'<svg x="{28+i*500}" y="93" width="440" height="275" viewBox="{x0} {y0} 9.35 5.85">'
+                      f'<g transform="scale(1 -1)">{image}</g>{"".join(highlighted)}</svg>')
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 425" font-family="sans-serif">
+<rect width="1000" height="425" fill="{bg}"/>
+<text x="28" y="40" font-size="29" fill="#f5f5f0">B1.10 · Power supervisor outputs</text>
+{"".join(panels)}
+<text x="28" y="398" font-size="17" fill="#2ce3db">DVCC to VCC · 0.50 mm</text>
+<text x="498" y="398" font-size="17" fill="#8de9a8">22 kΩ pull-down ground · 1.175 mm</text>
+</svg>'''
+    from resvg_py import svg_to_bytes
+    output.write_bytes(svg_to_bytes(svg_string=svg, width=1350))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cam',type=Path,required=True)
@@ -391,6 +437,8 @@ def main():
         preview(gerbers,drills,side,args.review/f'B1.10-CAM-{side}.png')
     preview_perst(gerbers,drills,data['cem_perst_probe'],args.review/'B1.10-CAM-PERST.png')
     preview_release_gate(gerbers,drills,data['u13_c20_supply_path'],args.review/'B1.10-CAM-U13.png')
+    preview_supervisor_drive(gerbers, drills, data['supervisor_push_pull_paths'],
+                             args.review/'B1.10-CAM-supervisors.png')
     render_channels(gerbers,args.review/'B1.10-channel-map.png')
     args.report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 

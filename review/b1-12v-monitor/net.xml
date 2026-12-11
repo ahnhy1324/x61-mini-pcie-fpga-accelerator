@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\hardware\b1-12v-monitor\pcie_interface_bench.kicad_sch</source>
-    <date>2026-12-11T12:34:10+0900</date>
+    <source>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\build\b1-12v-monitor\supervisor-drive\pcie_interface_bench.kicad_sch</source>
+    <date>2026-12-11T13:26:26+0900</date>
     <tool>Eeschema 9.0.7</tool>
     <textvar name="DESIGN_STATUS">B1.10_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED</textvar>
     <sheet number="1" name="/" tstamps="/">
@@ -1483,17 +1483,17 @@
       <tstamps>1ac1b349-fb82-5d3a-857c-f7f490112ac8</tstamps>
     </comp>
     <comp ref="R22">
-      <value>47k 1%</value>
+      <value>22k 1%</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL</datasheet>
+      <datasheet>https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056</datasheet>
       <fields>
-        <field name="MPN">RC0603FR-0747KL</field>
+        <field name="MPN">RC0603FR-0722KL</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL</field>
+        <field name="Datasheet">https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0603FR-0747KL"/>
+      <property name="MPN" value="RC0603FR-0722KL"/>
       <property name="Sheetname" value="CEM main power supervision"/>
       <property name="Sheetfile" value="cem_power_monitor.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -1691,17 +1691,17 @@
       <tstamps>5854eb4c-0e73-5d9b-9fb6-47dcf803ccc8</tstamps>
     </comp>
     <comp ref="R27">
-      <value>47k 1%</value>
+      <value>22k 1%</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <datasheet>https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL</datasheet>
+      <datasheet>https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056</datasheet>
       <fields>
-        <field name="MPN">RC0603FR-0747KL</field>
+        <field name="MPN">RC0603FR-0722KL</field>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet">https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL</field>
+        <field name="Datasheet">https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="MPN" value="RC0603FR-0747KL"/>
+      <property name="MPN" value="RC0603FR-0722KL"/>
       <property name="Sheetname" value="Mini PCIe power supervision"/>
       <property name="Sheetfile" value="mini_power_monitor.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -3247,7 +3247,7 @@
         <pin num="2" name="MR_N" type="input"/>
         <pin num="3" name="DVCC" type="power_in"/>
         <pin num="4" name="VCC" type="power_in"/>
-        <pin num="5" name="RST_N" type="open_collector"/>
+        <pin num="5" name="RST_N" type="output"/>
         <pin num="6" name="GND" type="power_in"/>
         <pin num="7" name="RT" type="passive"/>
         <pin num="8" name="PG4" type="input"/>
@@ -3716,7 +3716,7 @@
       <uri>C:\Program Files\KiCad\9.0\share\kicad\symbols\/Mechanical.kicad_sym</uri>
     </library>
     <library logical="x61_hw">
-      <uri>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\hardware\b1-12v-monitor/bench_hw.kicad_sym</uri>
+      <uri>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\build\b1-12v-monitor\supervisor-drive/bench_hw.kicad_sym</uri>
     </library>
   </libraries>
   <nets>
@@ -3869,7 +3869,6 @@
       <node ref="JC1" pin="A9" pinfunction="+3.3V" pintype="passive"/>
       <node ref="JC1" pin="B8" pinfunction="+3.3V" pintype="passive"/>
       <node ref="R13" pin="1" pintype="passive"/>
-      <node ref="R22" pin="1" pintype="passive"/>
       <node ref="R23" pin="1" pintype="passive"/>
       <node ref="R35" pin="1" pintype="passive"/>
       <node ref="R37" pin="1" pintype="passive"/>
@@ -3879,6 +3878,7 @@
       <node ref="U4" pin="5" pinfunction="VCC" pintype="power_in"/>
       <node ref="U5" pin="1" pinfunction="RDIS" pintype="input"/>
       <node ref="U5" pin="2" pinfunction="MR_N" pintype="input"/>
+      <node ref="U5" pin="3" pinfunction="DVCC" pintype="power_in"/>
       <node ref="U5" pin="4" pinfunction="VCC" pintype="power_in"/>
       <node ref="U5" pin="7" pinfunction="RT" pintype="passive"/>
     </net>
@@ -4013,7 +4013,7 @@
     <net code="53" name="C_RAILS_OK" class="Default">
       <node ref="R22" pin="2" pintype="passive"/>
       <node ref="U4" pin="3" pintype="input"/>
-      <node ref="U5" pin="5" pinfunction="RST_N" pintype="open_collector"/>
+      <node ref="U5" pin="5" pinfunction="RST_N" pintype="output"/>
     </net>
     <net code="54" name="C_REF_OUT" class="Default">
       <node ref="C15" pin="1" pintype="passive"/>
@@ -4227,8 +4227,10 @@
       <node ref="R19" pin="2" pintype="passive"/>
       <node ref="R20" pin="2" pintype="passive"/>
       <node ref="R21" pin="2" pintype="passive"/>
+      <node ref="R22" pin="1" pintype="passive"/>
       <node ref="R24" pin="2" pintype="passive"/>
       <node ref="R26" pin="2" pintype="passive"/>
+      <node ref="R27" pin="1" pintype="passive"/>
       <node ref="R29" pin="2" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R31" pin="2" pintype="passive"/>
@@ -4265,10 +4267,8 @@
       <node ref="U3" pin="2" pinfunction="GND" pintype="power_in"/>
       <node ref="U4" pin="2" pinfunction="GND" pintype="power_in"/>
       <node ref="U5" pin="17" pinfunction="EP" pintype="passive"/>
-      <node ref="U5" pin="3" pinfunction="DVCC" pintype="power_in"/>
       <node ref="U5" pin="6" pinfunction="GND" pintype="power_in"/>
       <node ref="U6" pin="17" pinfunction="EP" pintype="passive"/>
-      <node ref="U6" pin="3" pinfunction="DVCC" pintype="power_in"/>
       <node ref="U6" pin="6" pinfunction="GND" pintype="power_in"/>
       <node ref="U7" pin="13" pinfunction="SEL4" pintype="input"/>
       <node ref="U7" pin="7" pinfunction="GND" pintype="passive"/>
@@ -4299,7 +4299,6 @@
       <node ref="JM1" pin="52" pinfunction="+3V3AUX" pintype="passive"/>
       <node ref="R12" pin="1" pintype="passive"/>
       <node ref="R16" pin="1" pintype="passive"/>
-      <node ref="R27" pin="1" pintype="passive"/>
       <node ref="R28" pin="1" pintype="passive"/>
       <node ref="R32" pin="1" pintype="passive"/>
       <node ref="R7" pin="2" pintype="passive"/>
@@ -4310,6 +4309,7 @@
       <node ref="U6" pin="13" pinfunction="V4" pintype="input"/>
       <node ref="U6" pin="14" pinfunction="V3" pintype="input"/>
       <node ref="U6" pin="2" pinfunction="MR_N" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="DVCC" pintype="power_in"/>
       <node ref="U6" pin="4" pinfunction="VCC" pintype="power_in"/>
     </net>
     <net code="72" name="M_DUT_WAKE_N" class="Default">
@@ -4320,7 +4320,7 @@
     <net code="73" name="M_RAILS_OK" class="Default">
       <node ref="R27" pin="2" pintype="passive"/>
       <node ref="U3" pin="3" pintype="input"/>
-      <node ref="U6" pin="5" pinfunction="RST_N" pintype="open_collector"/>
+      <node ref="U6" pin="5" pinfunction="RST_N" pintype="output"/>
     </net>
     <net code="74" name="M_RST_DELAY" class="Default">
       <node ref="C12" pin="1" pintype="passive"/>

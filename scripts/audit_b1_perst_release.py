@@ -49,10 +49,10 @@ EXACT = {
     'M_CLK_N': 'JH1.5 JM1.11',
 }
 REQUIRED = {
-    'M_3V3': 'U3.5 U6.1 U6.2 U6.4',
-    'C_3V3': 'R22.1 U4.5 U5.1 U5.2 U5.4 U5.7 U15.5',
+    'M_3V3': 'U3.5 U6.1 U6.2 U6.3 U6.4',
+    'C_3V3': 'U4.5 U5.1 U5.2 U5.3 U5.4 U5.7 U15.5',
     'PI5V_C': 'R49.1 R51.1 R52.1 U12.6 U13.3 U13.5 U14.5',
-    'GND': 'C12.2 R5.2 R50.2 R53.2 U5.3 U6.3 U13.2',
+    'GND': 'C12.2 R5.2 R22.1 R27.1 R50.2 R53.2 U13.2',
 }
 
 
@@ -70,7 +70,7 @@ def audit(netlist, data_dir):
     # TI truth table with IN0 (pin 3) tied high. Inputs in physical pin order 6, 1.
     and_truth = {'00': 0, '01': 0, '10': 0, '11': 1}
     for ref, nominal in {'R5': '0', 'R49': '95.3k', 'R50': '10.2k', 'R51': '100k',
-                         'R52': '10k', 'R22': '47k', 'R27': '47k', 'C12': '1500pF'}.items():
+                         'R52': '10k', 'R22': '22k', 'R27': '22k', 'C12': '1500pF'}.items():
         assert parts[ref].findtext('value').split()[0] == nominal, ref
     for ref in ('R32', 'R33', 'R47'):
         assert parts[ref].find("property[@name='dnp']") is not None, ref
@@ -108,6 +108,16 @@ def audit(netlist, data_dir):
             'U5_when_it_controls_release': 160 - power_min, 'U12_when_it_controls_release': 180 - power_min},
         'all_rails_must_be_measured_at_the_connector': True,
         'REFCLK_connections_are_point_to_point_without_clock_valid_path': True,
+        'U5_U6_local_push_pull_rst': {
+            'DVCC_connections': {'U5.3': 'C_3V3', 'U6.3': 'M_3V3'},
+            'receiving_pin': {'U5': 'U4.3', 'U6': 'U3.3'},
+            'pulldown_ohm': 22000,
+            'maximum_dc_pull_load_uA_at_3p597V_2pct': round(3.597 / (22000 * .98) * 1e6, 2),
+            'old_47k_ideal_pullup_at_2V_ns_per_V_by_pF': {
+                str(c): round(47000 * c * .001 / (3.3 - 2), 2) for c in (5, 15)},
+            'receiver_requirement_ns_per_V_at_3p3V': 10,
+            'scope': 'The old ideal RC screen excludes the weak internal pull but clearly exceeds the receiver limit. '
+                     'Measure the new push-pull edges at both receivers before qualification.'},
         'U13_truth_IN0_high_inputs_IN2_IN1': and_truth,
         'R52_open_drain_rise_screen': {
             'supply_V': 5, 'pullup_ohm': 10000, 'illustrative_total_load_pF': [5, 15],

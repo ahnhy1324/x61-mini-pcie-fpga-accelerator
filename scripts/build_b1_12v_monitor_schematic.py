@@ -35,6 +35,8 @@ AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
 U13_VALUE = U13_MPN = 'SN74LVC1G57DBVR'
 U13_FP = 'Package_TO_SOT_SMD:SOT-23-6'
 U13_URL = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf'
+RESET_PULLDOWN = ('22k 1%', 'RC0603FR-0722KL',
+                  'https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056')
 SENSE_RESISTORS = {
     'R37': ('499R 0.1%', 'ERA-3AEB4990V',
             'https://www.digikey.com/en/products/detail/panasonic-industry/ERA-3AEB4990V/2026721'),
@@ -255,6 +257,36 @@ def replace_symbol_fields(text, ref, **values):
     raise ValueError(ref)
 
 
+def configure_supervisor_drive(output):
+    for sheet, rail, resistor, pull_at in (
+        ('cem_power_monitor.kicad_sch', 'C_3V3', 'R22', '177.8 78.74 0'),
+        ('mini_power_monitor.kicad_sch', 'M_3V3', 'R27', '172.72 81.28 270'),
+    ):
+        path = output / sheet
+        text = path.read_text(encoding='utf-8')
+        for old, new, at in (('GND', rail, '77.47 90.17 0'), (rail, 'GND', pull_at)):
+            pattern = f'(global_label "{old}" (shape passive) (at {at})'
+            assert text.count(pattern) == 1, pattern
+            orientation = '90' if at == pull_at else at.split()[-1]
+            x, y, _ = at.split()
+            text = text.replace(pattern, f'(global_label "{new}" (shape passive) (at {x} {y} {orientation})')
+        value, mpn, datasheet = RESET_PULLDOWN
+        text = replace_symbol_fields(text, resistor, Value=value, MPN=mpn, Datasheet=datasheet)
+        text = text.replace('(pin open_collector line (at 16.51 -2.54 180)',
+                            '(pin output line (at 16.51 -2.54 180)', 1)
+        annotation = note('DVCC uses local 3.3 V for push-pull RST. The 22k pull-down holds RST low when undriven.',
+                          27.94, 181.61, 1.05)
+        end = text.rindex('(embedded_fonts no)')
+        text = text[:end] + annotation + '\n' + text[end:]
+        path.write_text(text, encoding='utf-8', newline='\n')
+    library = output / 'bench_hw.kicad_sym'
+    text = library.read_text(encoding='utf-8')
+    signature = '(pin open_collector line (at 16.51 -2.54 180) (length 2.54) (name "RST_N"'
+    assert text.count(signature) == 1
+    library.write_text(text.replace(signature, signature.replace('open_collector', 'output')),
+                       encoding='utf-8', newline='\n')
+
+
 def configure_release_gate(schematic):
     local = chip(U13_VALUE, U13_FP, U13_URL, [
         ('1', 'IN1', 'input', (-15.24, 2.54), 0),
@@ -381,6 +413,7 @@ def main():
                     encoding='utf-8', newline='\n')
 
     bind_purchase_mpns(output)
+    configure_supervisor_drive(output)
 
 
 if __name__ == '__main__':

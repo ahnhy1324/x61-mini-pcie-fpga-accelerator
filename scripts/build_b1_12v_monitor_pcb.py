@@ -358,6 +358,50 @@ def shorten_perst_probe(board):
     track(board, signal, front, .20, new_probe, (198.13, 145.0), new_tap)
 
 
+def route_supervisor_drive(board, elements, nets):
+    # U5/U6 and their passive layouts share the same geometry with this offset.
+    for sup, pull, supply, dx, dy in (
+        ('U5', 'R22', 'C_3V3', 0, 0),
+        ('U6', 'R27', 'M_3V3', -91, -3.5),
+    ):
+        def offset(x, y):
+            return round(x + dx, 6), round(y + dy, 6)
+
+        removed = {
+            frozenset((offset(196.6, 159.25), offset(195.65, 159.25))),
+            frozenset((offset(192.975, 159.68), offset(192.1, 160.555))),
+            frozenset((offset(192.1, 160.555), offset(192.1, 162.0))),
+        }
+        ground_via = offset(195.65, 159.25)
+        deleted = 0
+        for item in list(board.GetTracks()):
+            if isinstance(item, pcb.PCB_VIA):
+                if item.GetNetname() == 'GND' and xy(item.GetPosition()) == ground_via:
+                    board.Delete(item)
+                    deleted += 1
+            elif item.GetLayer() == pcb.F_Cu and frozenset(map(xy, (item.GetStart(), item.GetEnd()))) in removed:
+                board.Delete(item)
+                deleted += 1
+        assert deleted == 4, (sup, deleted)
+        dvcc, vcc = (pad(board, sup, number) for number in (3, 4))
+        dvcc.SetNet(nets[supply])
+        track(board, nets[supply], pcb.F_Cu, .20, xy(dvcc.GetPosition()), xy(vcc.GetPosition()))
+
+        set_metadata(board.FindFootprintByReference(pull), elements[pull])
+        pull_pin = pad(board, pull, 1)
+        pull_pin.SetNet(nets['GND'])
+        attach = offset(191.8, 159.68)
+        track(board, nets['GND'], pcb.F_Cu, .20, xy(pull_pin.GetPosition()), attach)
+        via = pcb.PCB_VIA(board)
+        via.SetViaType(pcb.VIATYPE_THROUGH)
+        via.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
+        via.SetPosition(vector(*attach))
+        via.SetWidth(pcb.FromMM(.60))
+        via.SetDrill(pcb.FromMM(.30))
+        via.SetNet(nets['GND'])
+        board.Add(via)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
@@ -401,6 +445,7 @@ def main():
     mark_monitor(board)
     route_release_gate(board,args.footprints,elements['U13'],nets)
     shorten_perst_probe(board)
+    route_supervisor_drive(board, elements, nets)
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(target),board)
