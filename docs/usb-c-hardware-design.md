@@ -82,4 +82,6 @@ CX90M-16P는 11.00×6.55mm, 전체 높이 약2.96mm의 mid-mount다. 제조사 t
 
 공식 STEP은 [vendor/CX90M-16P-official.stp](../review/3d/vendor/CX90M-16P-official.stp)에 원본 그대로 보관했다. KiCad 결합은 offset(0,2.20,−1.18)mm, rotation(0,0,0)이다. Open CASCADE가 원본 STEP 조립 변환을 적용한 뒤 18개 solder flat이 각0.30×0.90mm pad 안에 들어가는 것을 계산했고, 4개 고정탭 및 cable 방향을 확인했다. 1.0mm 시험 PCB의 실제 KiCad 앞사선·뒷면 렌더도 확인했다. 모델상 상면 높이는1.58mm, PCB하면 돌출은0.385mm다. 이 값은 명목 형상이며 공차·solder fillet·실제 X61 bracket 간섭의 합격 판정은 아니다. [기계 검증 수치](../review/3d/vendor/CX90M-model-check.json), [공식 3D 다운로드](https://www.hirose.com/en/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=3DDrawing_STEP&lang=en&documentid=CX90M-16P_4800513000_3D_STEP).
 
+60 Ω 초도판에 적용한 조립 STEP에서는 네 고정탭 끝이 하부 절연면보다 0.564–0.614 mm 위에 있다. 공장에는 슬롯의 도금 후 치수와 별도 납 공급 방법을 요청하고, 초도품에서는 탭과 슬롯 벽 양쪽의 납 젖음을 확인한다. [슬롯 가공 및 납땜 절차](manufacturing/a3-j3-assembly.md) · [Gerber와 STEP 중첩도](../review/assets/manufacturing/a3-j3-slot-process.svg)
+
 USB2 배선은 D+/D− 90Ω 차동, 연속 기준면, ESD를 커넥터에 밀착, A/B 접점의 짧은 합류, 불필요한 stub·via 최소화가 목표다. JTAG 직렬저항은 구동원 바로 옆에 둔다. U11 EP의 접지 및 전원 bypass를 우선하며 oscillator 배선과 스위칭 노드를 분리한다. 현재 생성기의 초기 부품 좌표는 배치·배선 완성 검증을 대신하지 않는다.

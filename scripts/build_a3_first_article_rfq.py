@@ -12,6 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from a3_usb_charge_overlap import R131_TRIAL
 from check_a3_bare_board_test import bare_board_test
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
+from check_a3_j3_process import DRAWING as J3_DRAWING, REPORT as J3_REPORT, j3_process
 from check_a3_stencil import CAM as PASTE_CAM, preview as stencil_preview, screen as check_stencil
 from check_a3_thermal_captures import WAVEFORM_COLUMNS, audit_first_article as thermal_probe_audit
 from check_a3_usb_startup import run as check_usb_startup
@@ -439,6 +440,11 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
             assert stencil[PASTE_CAM.format(side)] == files[PASTE_CAM.format(side)] or side == 'F'
         files.update(stencil)
         files['Drawings/A3-stencil-screen.svg'] = stencil_drawing
+        j3 = j3_process(files.__getitem__)
+        files.update(j3)
+        files['a3-j3-assembly.md'] = (FACTORY_DOC.parent/'a3-j3-assembly.md').read_bytes().replace(
+            b'../../review/assets/manufacturing/a3-j3-slot-process.svg', J3_DRAWING.encode()).replace(
+            b'../data/a3-j3-slot-process.json', J3_REPORT.encode())
         files['a3-stencil-first-article.md'] = STENCIL_GUIDE.read_bytes().replace(
             b'../../review/assets/manufacturing/a3-stencil-screen.svg', b'Drawings/A3-stencil-screen.svg').replace(
             b'../data/a3-stencil-audit.json', b'Checks/A3-stencil-audit.json')
@@ -466,6 +472,8 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
     (ROOT / 'review/assets/manufacturing/a3-stencil-screen.svg').write_bytes(stencil_drawing)
     (ROOT / 'review/assets/manufacturing/a3-bare-board-access.svg').write_bytes(
         files['Drawings/A3-bare-board-access.svg'])
+    (ROOT / 'docs/data/a3-j3-slot-process.json').write_bytes(j3[J3_REPORT])
+    (ROOT / 'review/assets/manufacturing/a3-j3-slot-process.svg').write_bytes(j3[J3_DRAWING])
     print(f'{components} SMT positions, 425 nets, 15 Gerbers, 656 drills/slots and {PAD_COUNT} Type VII vias')
 
 

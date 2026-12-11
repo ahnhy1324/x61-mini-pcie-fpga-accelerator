@@ -17,6 +17,8 @@ For electrical first-article captures, use the [A3 rail sensing procedure](a3-ra
 
 Quote EEPROM configuration and the external USB functional check separately from PCB assembly. Use [the A3 USB first-article procedure](a3-usb-first-article.md) and the two-sided landing map at `Drawings/A3-USB-probe-map.svg`. If the factory provides assembly only, state which checks it can report and leave the full qualification to engineering.
 
+Return the J3 plated-slot tolerances and the proposed solder operation for all four shell anchors. The nominal STEP shows the posts recessed from the underside and the supplied stencil sends zero paste into the slots. Use the [J3 shell attachment instructions](a3-j3-assembly.md) and return the filled `Checks/A3-J3-first-article-measurements.csv` with inspection images and evidence of post-to-barrel wetting.
+
 `Engineering-USB-R131/` documents the 27.4 kΩ comparison for a single external USB test unit. Use the regular 30.1 kΩ BOM for the main quote.
 
 ### Alternative edge machining and mask review
