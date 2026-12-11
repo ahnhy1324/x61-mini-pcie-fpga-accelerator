@@ -66,6 +66,8 @@ ERC, DRC, 회로도 대조, 미연결이 각각 0건이다. 17개 동박 랜드�
 
 B1.9의 9장 ERC, 4층 DRC, 미연결 및 회로도 대조는 각각 0건이다. 176개 넷, 독립 CAM의 Gerber 11개·PTH 489개·NPTH 10개, 108개 실장품의 BOM·좌표·STEP을 대조했다. 현행 국부 저전압 모델은 U17에 10 ns를 배정한다. 12 V가 1 V/µs로 내려갈 때 492.8 ns, 0.5 V/µs일 때 899.7 ns로 계산된다. 계산과 CSV 판정 도구를 제조 검토 ZIP에 포함했다. 합성 파형으로 공급원 선행 경보, 첫 레일 이탈, 500 ns 경계 및 리셋 유지시간 판정을 확인했다. 실제 500 ns 및 REFCLK 복귀 시험은 JC1에 P2를 장착해 계측한다. [제조 검토 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [검증 데이터](data/b1-source-power-good-checks.json) · [B1.9 파형 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정)
 
+B1.10의 저전압 회로도는 10장 ERC 0건이다. 187개 넷에서 U7→U18→U19→U11의 연결과 기존 JG1·PERST# 경로를 확인했다. 12 V 0.5 V/µs, 10 mV 오버드라이브 모델은 481.5 ns다. PCB와 실물 파형은 검증 중이다. [회로·공차 계산](manufacturing/b1-12v-monitor.md) · [벡터 회로도](../review/b1-12v-monitor/B1.10-schematic.pdf)
+
 P2 계측 카드의 ERC·DRC·미연결·회로도 대조는 각각 0건이다. 독립 CAM에서 Gerber 9개, PTH 17개, 36개 골드핑거와 외곽을 대조하고 STEP의 홀을 확인했다. 무부하 전압 감지는 A2/A4에서 분기하고 REFCLK 두 선은 각각 6.404 mm다. 실물 파형은 초도 조립품에서 수집한다. [P2 검증 결과](../review/b1-cem-power-p2/validation.json) · [계측 절차](manufacturing/b1-cem-power-probe-p2.md)
 
 B1.9 캐리어의 Mini·일반 PCIe 전체 조립 STEP을 확인했다. JG1의 수직 작업 외형과 전선 출구 외형에서 JP2까지의 명목 최단 거리는 각각 2.48 mm, 3.35 mm다. Mini 삽입부와 JM1 STEP의 겹침은 실제 접점 변형과 체결을 확인할 항목으로 기록했다. [B1.9 조립 STEP과 측정값](bench-mechanical-design.md#b19-전체-조립과-jg1-작업-공간)

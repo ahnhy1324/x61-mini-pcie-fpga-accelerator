@@ -1,0 +1,280 @@
+"""Create the B1.10 12 V comparator schematic from the routed B1.9 baseline."""
+
+import argparse
+import re
+from pathlib import Path
+from uuid import NAMESPACE_URL, uuid5
+
+from sync_card_metadata import _expression
+
+
+ROOT = Path(__file__).resolve().parents[1]
+BASELINE = ROOT / 'hardware/b1-source-power-good'
+REVISION = 'B1.10'
+PROJECT = 'pcie_interface_bench'
+SHEET = 'cem_12v_monitor.kicad_sch'
+ROOT_ID = '2d3308a6-cba8-5751-97c5-c1bcfc252fa9'
+REF_URL = 'https://www.analog.com/media/en/technical-documentation/data-sheets/ADR4520_4525_4530_4533_4540_4550.pdf'
+CMP_URL = 'https://www.ti.com/lit/ds/symlink/tlv3232.pdf'
+RES_URL = 'https://www.seielect.com/catalog/SEI-RNCF.pdf'
+YAGEO_URL = 'https://www.yageogroup.com/en/Product/Index/rchip'
+R_FP = 'Resistor_SMD:R_0603_1608Metric'
+C_FP = 'Capacitor_SMD:C_0603_1608Metric'
+CMP_FP = 'bench:TI_DGK0008A_3x3mm_P0.65mm'
+REF_FP = 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
+AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
+
+
+def uid(key):
+    return str(uuid5(NAMESPACE_URL, f'x61-accelerator/{REVISION}/{key}'))
+
+
+def pin(number, name, kind, position, angle):
+    return (f'(pin {kind} line (at {position[0]} {position[1]} {angle}) (length 2.54)'
+            f' (name "{name}" (effects (font (size 1 1))))'
+            f' (number "{number}" (effects (font (size 1 1)))))')
+
+
+def chip(name, footprint, url, pins, half_width, top, bottom):
+    body = (f'(rectangle (start {-half_width} {top}) (end {half_width} {bottom})'
+            ' (stroke (width .254) (type default)) (fill (type background)))')
+    return (
+        f'(symbol "{name}" (pin_names (offset .65)) (in_bom yes) (on_board yes)\n'
+        f' (property "Reference" "U" (at 0 {top+5.08} 0) (effects (font (size 1.1 1.1))))\n'
+        f' (property "Value" "{name}" (at 0 {top+2.54} 0) (effects (font (size 1 1))))\n'
+        f' (property "Footprint" "{footprint}" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))\n'
+        f' (property "Datasheet" "{url}" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))\n'
+        f' (symbol "{name}_1_1" {body}\n' + '\n'.join(pin(*row) for row in pins) + '))'
+    )
+
+
+def stock_symbol(libraries, library, name):
+    source = (libraries / f'{library}.kicad_sym').read_text(encoding='utf-8')
+    prefix = f'(symbol "{name}"'
+    return _expression(source, source.index(prefix)).replace(prefix, f'(symbol "{library}:{name}"', 1)
+
+
+def instance(library, ref, value, footprint, mpn, url, at, pins, sheet, ref_at, value_at):
+    x, y = at
+    properties = [
+        ('Reference', ref, ref_at, ''), ('Value', value, value_at, ''),
+        ('Footprint', footprint, at, '(hide yes)'), ('MPN', mpn, at, '(hide yes)'),
+        ('Datasheet', url, at, '(hide yes)'),
+    ]
+    fields = '\n'.join(
+        f' (property "{key}" "{value}" (at {a} {b} 0) (effects (font (size 1 1)) {hidden}))'
+        for key, value, (a, b), hidden in properties
+    )
+    pin_ids = ''.join(f'(pin "{number}" (uuid "{uid(f"{ref}/{number}")}"))' for number in pins)
+    return (f'(symbol (lib_id "{library}") (at {x} {y} 0) (unit 1) (in_bom yes)'
+            f' (on_board yes) (dnp no) (uuid "{uid(ref)}")\n{fields}\n {pin_ids}\n'
+            f' (instances (project "{PROJECT}" (path "/{ROOT_ID}/{sheet}" (reference "{ref}") (unit 1)))))')
+
+
+def wire(start, end):
+    assert start != end and (start[0] == end[0] or start[1] == end[1]), (start, end)
+    return (f'(wire (pts (xy {start[0]:.2f} {start[1]:.2f}) (xy {end[0]:.2f} {end[1]:.2f}))'
+            f' (stroke (width 0) (type default)) (uuid "{uid((start, end))}"))')
+
+
+def label(net, xy, angle=0):
+    justify = 'right' if angle == 180 or angle == 270 else 'left'
+    return (f'(global_label "{net}" (shape passive) (at {xy[0]:.2f} {xy[1]:.2f} {angle})'
+            f' (effects (font (size 1 1)) (justify {justify})) (uuid "{uid((net, xy))}"))')
+
+
+def nc(xy):
+    return f'(no_connect (at {xy[0]:.2f} {xy[1]:.2f}) (uuid "{uid(("NC", xy))}"))'
+
+
+def note(value, x, y, size=1.15):
+    return (f'(text "{value}" (at {x} {y} 0) (effects (font (size {size} {size}))'
+            f' (justify left)) (uuid "{uid(value)}"))')
+
+
+def reference_schematic(libraries):
+    ref_pins = [
+        ('2', 'VIN', 'power_in', (-15.24, 3.81), 0),
+        ('4', 'GND', 'power_in', (-15.24, -3.81), 0),
+        ('6', 'VOUT', 'power_out', (15.24, 3.81), 180),
+        ('1', 'NIC', 'no_connect', (15.24, -1.27), 180),
+        ('3', 'NIC', 'no_connect', (15.24, -5.08), 180),
+        ('5', 'NIC', 'no_connect', (15.24, -8.89), 180),
+        ('7', 'NIC', 'no_connect', (15.24, -12.7), 180),
+        ('8', 'DNC', 'no_connect', (15.24, -16.51), 180),
+    ]
+    cmp_pins = [
+        ('3', 'IN1+', 'input', (-19.05, 7.62), 0),
+        ('2', 'IN1-', 'input', (-19.05, 3.81), 0),
+        ('5', 'IN2+', 'input', (-19.05, -3.81), 0),
+        ('6', 'IN2-', 'input', (-19.05, -7.62), 0),
+        ('8', 'V+', 'power_in', (-19.05, -12.7), 0),
+        ('4', 'GND', 'power_in', (-19.05, -16.51), 0),
+        ('1', 'OUT1', 'output', (19.05, 7.62), 180),
+        ('7', 'OUT2', 'output', (19.05, -3.81), 180),
+    ]
+    local = {
+        'ADR4530BRZ': chip('ADR4530BRZ', REF_FP, REF_URL, ref_pins, 12.7, 8.89, -19.05),
+        'TLV3232DGKR': chip('TLV3232DGKR', CMP_FP, CMP_URL, cmp_pins, 16.51, 11.43, -19.05),
+    }
+    gate = stock_symbol(libraries, '74xGxx', '74LVC1G08')
+    devices = [
+        stock_symbol(libraries, 'Device', 'R'), stock_symbol(libraries, 'Device', 'C'), gate,
+        *(source.replace(f'(symbol "{name}"', f'(symbol "x61_hw:{name}"', 1)
+          for name, source in local.items()),
+    ]
+    sheet_id = uid('sheet')
+    items = [
+        note('CEM 12 V undervoltage comparator', 20.32, 21.59, 2.3),
+        note('JC1 rail sensing continues through the power-off isolation switch on sheet 8.', 20.32, 30.48),
+        note('3.0 V reference', 20.32, 48.26, 1.5),
+        note('Voltage comparison and reference presence', 20.32, 144.78, 1.5),
+        note('Output to the fast reset chain', 205.74, 144.78, 1.5),
+    ]
+
+    def part(key, ref, value, footprint, mpn, url, at, pins, ref_at, value_at):
+        items.append(instance(key, ref, value, footprint, mpn, url, at, pins, sheet_id, ref_at, value_at))
+
+    def link(net, a, b, angle=0):
+        items.extend((wire(a, b), label(net, b, angle)))
+
+    def vertical_passive(key, ref, value, footprint, mpn, url, loc, upper, lower):
+        x, y = loc
+        part(key, ref, value, footprint, mpn, url, loc, ('1','2'), (x+7.62,y-1.27), (x+10.16,y+2.54))
+        link(upper, (x,y-3.81), (x,y-10.16), 90)
+        link(lower, (x,y+3.81), (x,y+10.16), 270)
+
+    part('x61_hw:ADR4530BRZ','U20','ADR4530BRZ', REF_FP,'ADR4530BRZ',REF_URL,
+         (93.98,77.47), '12345678', (93.98,63.5), (93.98,67.31))
+    link('PI5V_C', (78.74,73.66), (58.42,73.66), 180)
+    link('GND', (78.74,81.28), (58.42,81.28), 180)
+    link('C_12V_REF_RAW', (109.22,73.66), (128.27,73.66))
+    items.extend(nc((109.22, y)) for y in (78.74,82.55,86.36,90.17,93.98))
+    vertical_passive('Device:C','C25','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
+                     'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
+                     (33.02,78.74),'PI5V_C','GND')
+    vertical_passive('Device:C','C26','1uF 16V X7R',C_FP,'C1608X7R1C105K080AC',
+                     'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC',
+                     (166.37,78.74),'C_12V_REF_RAW','GND')
+    vertical_passive('Device:R','R61','390R 1%',R_FP,'RC0603FR-07390RL',YAGEO_URL,(218.44,78.74),
+                     'C_12V_REF_RAW','C_12V_REF')
+    vertical_passive('Device:R','R62','150k 1%',R_FP,'RC0603FR-07150KL',YAGEO_URL,(261.62,78.74),
+                     'C_12V_REF','GND')
+    items.append(note('R61 limits capacitor discharge into U18 during Pi power loss.', 166.37, 106.68))
+
+    part('x61_hw:TLV3232DGKR','U18','TLV3232DGKR',CMP_FP,'TLV3232DGKR',CMP_URL,
+         (96.52,182.88),'12345678',(96.52,166.37),(96.52,170.18))
+    link('C_FAST_SENSE_12V', (77.47,175.26), (58.42,175.26), 180)
+    link('C_12V_REF', (77.47,179.07), (58.42,179.07), 180)
+    link('C_12V_REF', (77.47,186.69), (58.42,186.69), 180)
+    link('C_FAST_REF', (77.47,190.5), (58.42,190.5), 180)
+    link('PI5V_C', (77.47,195.58), (58.42,195.58), 180)
+    link('GND', (77.47,199.39), (58.42,199.39), 180)
+    link('C_12V_CMP_OK', (115.57,175.26), (130.81,175.26))
+    link('C_12V_REF_PRESENT', (115.57,186.69), (130.81,186.69))
+    vertical_passive('Device:C','C27','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
+                     'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
+                     (33.02,226.06),'PI5V_C','GND')
+    part('74xGxx:74LVC1G08','U19','SN74LVC1G08DBVR',AND_FP,'SN74LVC1G08DBVR',
+         'https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf',
+         (255.27,181.61),'12345',(264.16,165.1),(264.16,168.91))
+    link('C_12V_CMP_OK', (240.03,179.07), (218.44,179.07), 180)
+    link('C_12V_REF_PRESENT', (240.03,184.15), (218.44,184.15), 180)
+    link('PI5V_C', (255.27,171.45), (255.27,161.29), 90)
+    link('GND', (255.27,191.77), (255.27,199.39), 270)
+    link('C_FAST_OK_12V', (267.97,181.61), (290.83,181.61))
+    vertical_passive('Device:C','C28','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
+                     'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
+                     (283.21,226.06),'PI5V_C','GND')
+    items.append(note('OUT2 checks that the local reference is above the shared 2.5 V reference.', 20.32, 260.35))
+    items.append(note('U11 and U17 combine the qualified 12 V result with the other rails and JG1.', 20.32, 266.7))
+    return (f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid(SHEET)}")\n'
+            f'(paper "A3") (title_block (title "CEM 12 V undervoltage comparator") (rev "{REVISION}"))\n'
+            '(lib_symbols\n' + '\n'.join(devices) + ')\n' + '\n'.join(items) + '\n(embedded_fonts no))\n'), local
+
+
+def replace_symbol_fields(text, ref, **values):
+    for match in re.finditer(r'\(symbol \(lib_id ', text):
+        block = _expression(text, match.start())
+        if f'(property "Reference" "{ref}"' in block:
+            for name, value in values.items():
+                pattern = rf'(\(property "{name}" ")[^"]+'
+                block, count = re.subn(pattern, lambda m: m[1]+value, block)
+                assert count == 1, (ref, name)
+            return text[:match.start()] + block + text[match.start()+len(_expression(text, match.start())):]
+    raise ValueError(ref)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--symbols', type=Path, required=True, help='KiCad system symbols directory')
+    args = parser.parse_args()
+    output = args.output
+    assert output.resolve() != BASELINE.resolve()
+    for source in BASELINE.rglob('*'):
+        if source.suffix not in ('.kicad_sch','.kicad_pro','.kicad_dru','.kicad_mod','.kicad_sym') and not source.name.endswith('lib-table'):
+            continue
+        target = output / source.relative_to(BASELINE)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = source.read_bytes()
+        if source.suffix == '.kicad_sch':
+            data = data.replace(b'B1.9', REVISION.encode())
+        target.write_bytes(data)
+
+    library_folder = args.symbols.parent / 'footprints' / 'Package_SO.pretty'
+    stock_name = 'VSSOP-8_3x3mm_P0.65mm'
+    stock = (library_folder / f'{stock_name}.kicad_mod').read_text(encoding='utf-8')
+    name = CMP_FP.split(':')[1]
+    narrow_lands = stock.replace(f'(footprint "{stock_name}"', f'(footprint "{name}"', 1)
+    narrow_lands, count = re.subn(r'\(size 1\.625 0\.5\)', '(size 1.625 0.44)', narrow_lands)
+    assert count == 8
+    (output / 'bench.pretty' / f'{name}.kicad_mod').write_text(narrow_lands, encoding='utf-8', newline='\n')
+
+    sheet, new_symbols = reference_schematic(args.symbols)
+    (output/SHEET).write_text(sheet, encoding='utf-8', newline='\n')
+    library = output/'bench_hw.kicad_sym'
+    lib_text = library.read_text(encoding='utf-8').rstrip()
+    assert lib_text.endswith(')')
+    library.write_text(lib_text[:-1]+'\n'.join(new_symbols.values())+'\n)\n', encoding='utf-8', newline='\n')
+
+    fast = output/'cem_fast_reset.kicad_sch'
+    schematic = fast.read_text(encoding='utf-8')
+    schematic = replace_symbol_fields(schematic, 'R39', Value='1.50k 0.01%', MPN='RNCF0603TKY1K50', Datasheet=RES_URL)
+    schematic = replace_symbol_fields(schematic, 'R40', Value='562R 0.01%', MPN='RNCF0603TKY562R', Datasheet=RES_URL)
+    schematic = schematic.replace('(global_label "C_FAST_SENSE_12V" (shape passive) (at 58.42 147.32 180)',
+                                  '(global_label "GND" (shape passive) (at 58.42 147.32 180)',1)
+    schematic, count = re.subn(
+        r'^\(wire \(pts \(xy 109\.22 143\.51\) [^\n]+\n\(global_label "C_FAST_OK_12V" [^\n]+\n',
+        nc((109.22,143.51))+'\n', schematic, count=1, flags=re.MULTILINE)
+    assert count == 1
+    old_ground = ('(global_label "GND" (shape passive) (at 101.6 96.52 270)'
+                  ' (effects (font (size 1 1)) (justify right)) (uuid "986cec17-74e6-5bb5-8542-0635180fa3b9"))')
+    trim = instance('Device:R','R60','4.75R 0.1%',R_FP,'RN73C1J4R75BTD',
+                    'https://www.newark.com/c/passive-components/resistors-fixed-value/chip-smd-resistors?resistance=4.75ohm',
+                    (101.6,100.33),'12','3babe2f8-987d-5590-a41b-655445ed927a',(108.585,99.06),(109.855,101.6))
+    assert schematic.count(old_ground) == 1
+    schematic = schematic.replace(old_ground, '\n'.join((trim, wire((101.6,104.14),(101.6,107.95)),
+                                   label('GND',(101.6,107.95),270))),1)
+    schematic = schematic.replace('2. Fast comparators and AUX option','2. 3.3 V and AUX comparators')
+    fast.write_text(schematic, encoding='utf-8', newline='\n')
+
+    root = output/f'{PROJECT}.kicad_sch'
+    schematic = root.read_text(encoding='utf-8')
+    schematic = schematic.replace(f'{REVISION} / CEM SUPPLY POWER-GOOD INTERLOCK / RESET RESISTOR UPDATE',
+                                  f'{REVISION} / CEM 12 V MONITOR')
+    schematic = schematic.replace('CEM EXTERNAL SUPPLY INTERLOCK / ENGINEERING REVIEW',
+                                  'CEM 12 V MONITOR / SCHEMATIC REVIEW')
+    sheet_index = f'''(sheet (at 215.9 62.23) (size 165.1 16.0)
+(stroke (width .254) (type default)) (fill (color 0 0 0 0)) (uuid "{uid('sheet')}")
+(property "Sheetname" "CEM 12 V undervoltage comparator" (at 215.9 60.96 0) (effects (font (size 1 1)) (justify left bottom)))
+(property "Sheetfile" "{SHEET}" (at 215.9 79.5 0) (effects (font (size 1 1)) (justify left top)))
+(instances (project "{PROJECT}" (path "/{ROOT_ID}" (page "10")))))
+{note('Local reference and comparator for JC1', 224.79, 71.12)}
+'''
+    root.write_text(schematic.replace('(sheet_instances ',sheet_index+'(sheet_instances ',1),
+                    encoding='utf-8', newline='\n')
+
+
+if __name__ == '__main__':
+    main()
