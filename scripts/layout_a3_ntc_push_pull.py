@@ -23,6 +23,7 @@ COMPACT_BYPASS = {
     'Datasheet': 'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C0603X7S1A104K030BC',
     'HeightMax': '0.33',
 }
+USB_ENABLE_PROBE = 'x61:TestPoint_Pad_D0.5mm_FineProbe'
 # Keep the supervisor's pin 2 ground path. Pin 1 gets a separate cold permit.
 REMOVE = {
     '24f4d7af', '4bc8be90', 'a4ab7ab7',  # Old U44 pin 1 ground
@@ -55,15 +56,18 @@ def copy_projects(output):
                 path.write_bytes(package.read(member))
 
 
-def compact_bypass(output, cli):
-    path = output / 'thermal_window.kicad_sch'
+def schematic_instance(path, reference):
     data = path.read_text(encoding='utf8')
     for match in re.finditer(r'\(symbol\s+\(lib_id ', data):
-        previous = _expression(data, match.start())
-        if '(property "Reference" "C151"' in previous:
-            break
-    else:
-        raise ValueError('The thermal schematic is missing C151')
+        symbol = _expression(data, match.start())
+        if f'(property "Reference" "{reference}"' in symbol:
+            return data, match.start(), symbol
+    raise ValueError(f'{path.name} is missing {reference}')
+
+
+def edit_parts(output, cli):
+    path = output / 'thermal_window.kicad_sch'
+    data, start, previous = schematic_instance(path, 'C151')
     updated = previous
     for field, value in COMPACT_BYPASS.items():
         pattern = r'(\(property "' + field + r'" ")[^"]+'
@@ -73,7 +77,13 @@ def compact_bypass(output, cli):
             pos = updated.index('(pin ')
             updated = (updated[:pos] + f'(property "{field}" "{value}" (at {location}) '
                        '(effects (font (size 1 1)) (hide yes))) ' + updated[pos:])
-    path.write_text(data[:match.start()] + updated + data[match.start()+len(previous):], encoding='utf8')
+    path.write_text(data[:start] + updated + data[start+len(previous):], encoding='utf8')
+
+    path = output / 'source_selection.kicad_sch'
+    data, start, previous = schematic_instance(path, 'TP30')
+    updated = previous.replace('TestPoint:TestPoint_Pad_D1.0mm', USB_ENABLE_PROBE)
+    assert updated != previous
+    path.write_text(data[:start] + updated + data[start+len(previous):], encoding='utf8')
     netlist = output / 'net.xml'
     run(cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', netlist, output/'x61_accel.kicad_sch')
     exported = netlist.read_bytes()
@@ -218,6 +228,37 @@ def sensor_filter(board, parts, pins, libraries, output):
     draw(board, 'GND', pcb.B_Cu, .125, (115.18, 99.40), (115.0, 99.22), (115.0, 99.20))
 
 
+def hot_permit(board, parts, pins, libraries, output):
+    # Keep a probe landing on USB_MAIN_EN and clear the new thermal launch.
+    old_probe = board.FindFootprintByReference('TP30')
+    attributes = old_probe.GetAttributes()
+    board.Delete(old_probe)
+    add_part(board, parts['TP30'], pins, libraries, output, pcb.F_Cu, (127.925, 97.30), 0)
+    board.FindFootprintByReference('TP30').SetAttributes(attributes)
+    tracks = {item.m_Uuid.AsString()[:8]: item for item in board.GetTracks()}
+    for key, net in (('3e6e6114', 'USB_MAIN_EN'), ('e0d8e921', 'JTAG_ISOLATE_N'),
+                     ('a725d076', 'JTAG_ISOLATE_N'), ('2c232af2', 'JTAG_ISOLATE_N')):
+        assert tracks[key].GetNetname() == net
+        board.Delete(tracks[key])
+    draw(board, 'USB_MAIN_EN', pcb.F_Cu, .10, (128.60, 96.95), (128.275, 96.95), (127.925, 97.30))
+    draw(board, 'JTAG_ISOLATE_N', pcb.B_Cu, .10,
+         (127.20, 98.07), (127.32, 97.95), (128.70, 97.95), (129.40, 97.25))
+
+    net = 'THERM_COOL'
+    west_via, east_via = (105.57, 102.69), (128.60, 97.50)
+    thermal_via(board, net, west_via, .39)
+    thermal_via(board, net, east_via, .39)
+    draw(board, net, pcb.B_Cu, .10, (105.80, 103.27), (105.80, 102.92), west_via)
+    draw(board, net, pcb.B_Cu, .10, (127.85, 97.25), (128.35, 97.25), east_via)
+    draw(board, net, pcb.In1_Cu, .10,
+         west_via, (106.22, 102.69), (107.08, 101.83), (108.68, 101.83),
+         (109.05, 102.20), (110.55, 102.20), (110.745, 102.395), (114.895, 102.395),
+         (115.44, 101.85), (117.30, 101.85), (117.65, 102.20), (123.42, 102.20),
+         (123.77, 102.55), (125.42, 102.55), (125.98, 101.99), (125.98, 100.60),
+         (126.31, 100.27), (126.88, 100.27), (127.46, 99.69), (127.46, 97.88),
+         (127.84, 97.50), east_via)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -228,7 +269,7 @@ def main():
         parser.error('Use a trial output directory beneath build/')
     output.mkdir(parents=True, exist_ok=True)
     copy_projects(output)
-    root = compact_bypass(output, args.cli)
+    root = edit_parts(output, args.cli)
     target = output / 'x61_accel.kicad_pcb'
     project = target.with_suffix('.kicad_pro')
     settings = project.read_bytes()
@@ -244,6 +285,7 @@ def main():
     comparator_supply(board)
     sensor_escape(board)
     sensor_filter(board, parts, pins, libraries, output)
+    hot_permit(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()
