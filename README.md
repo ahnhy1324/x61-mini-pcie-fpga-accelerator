@@ -8,6 +8,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **A3 냉간 부팅 실장 시험**은 동일 기판의 C140·C143·C146을 330 pF로 바꿔 두 전원 확인 단계를 7.74 ms 줄이는 옵션입니다. 1 nF 초도판을 대조군으로 사용합니다. [시험 ZIP](review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip) · [시간 비교와 X61 검증](docs/power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 
+**A3 NTC 열 보호 회로 시험**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. ERC를 통과했으며 현행 8층 동박과의 배치 간섭을 확인했습니다. [시험 회로와 배치 결과](docs/a3-ntc-push-pull.md) · [검토 화면](review/index.html#a3-ntc-window)
+
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)

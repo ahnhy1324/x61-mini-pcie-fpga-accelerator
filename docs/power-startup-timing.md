@@ -66,6 +66,8 @@ J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW다. J1.22 `PERST#`는 IO 전원으로
 
 ## NTC 시험 PCB의 센서·기준 저항 배선
 
+현재 A3의 8층 PCB를 기준으로 TLV1812DSGR와 TPS3897ADRYR를 적용한 후속 NTC 회로를 검토했다. 1 nF 대조군의 아날로그 비교값은 34.18 ms이며, 330 pF 시험군과 함께 계산하면 26.44 ms다. 이 회로에는 새 PCB 배치·배선이 필요하고, 두 문턱과 X61의 실제 전원·리셋 시간은 실물에서 확인한다. 아래 배선 결과는 당시 TMP302 기준판의 시험 경과다. [후속 NTC 회로·문턱·배치 간섭](a3-ntc-push-pull.md)
+
 8층 시험 PCB에서 TH1을 같은 좌표에서 180° 회전해 R167.2까지 **0.125 mm 일정 폭, 2.646 mm**로 연결했다. 인접 동박과 드릴의 최단 거리는 각각 **0.138 mm, 0.238 mm**다. R167.1은 U42 자리에 쓰였던 좌표의 Ø0.40/0.20 mm 비아에 **0.15 mm**로 연결했다. C168을 180° 돌려 필터의 접지 단자를 인접 비아에 연결했고, C151 접지는 U44 출력 배선을 조금 옮겨 기존 접지 비아를 사용했다. R170·R172의 접지는 같은 Ø0.40 mm 기존 비아에서 합류한다. [하면 배선 확대](../review/a3-direct-monitor/A3-NTC-sensor-routing.png) · [전면 배선 확대](../review/a3-direct-monitor/A3-NTC-comparator-routing.png)
 
 구리면을 다시 채운 PCB는 **ERC 0건, 형상 DRC 0건, 회로도–PCB 불일치 0건, 미연결 16건**이다. 미연결은 TH1과 U44의 감지선, 문턱 기준선, INPUT_OK와 VIN_PROTECTED에 있다. 당시 기준판과 비교한 PCIe·REFCLK·USB의 접지 기준면 검사 구간 24개는 일치했다. 이 결과는 아날로그 입력의 실제 결합 노이즈나 열 차단 성능을 포함하지 않는다. U44 근처에 입력 저항과 바이패스 커패시터를 모을 공간이 필요하며 C151의 전원 연결과 U44의 두 감지 입력을 짧게 닫아야 한다. [TI 비교기 배치 지침](https://www.ti.com/lit/ds/symlink/tlv9022-q1.pdf#page=35) · [검사 및 원본 해시](data/a3-ntc-routing-checkpoint.json)
