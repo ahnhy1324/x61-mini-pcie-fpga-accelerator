@@ -11,6 +11,8 @@ Quote the four normal, solder-mask-covered structures for each design. Fabricate
 
 The 100 Ω geometry carries A3 PCIe and REFCLK, and B1.2 Mini PCIe data and both REFCLK pairs. The 90 Ω geometry carries A3 USB data and B1.2 CEM PCIe data and USB. B1.2 is an x1 bench with Gen1 as the first test rate and Gen2 a separate test at 5.0 GT/s. The carrier includes an FFC, launches, vias and a socket. Coupon acceptance covers the uniform PCB cross section. Qualify each complete channel separately.
 
+The A3 RFQ includes `Coupon/A3-C4-tdr-coupon.zip` for the four A3 structures, with square probe contacts, a nominal panel footprint and 150 mm of uniform coated line. Use the directions inside the coupon ZIP and verify compatibility with the supplier's fixture and panel. Confirm pressed cross sections in the coupon and in the product as needed to establish equivalence.
+
 ## CAM response
 
 1. Report pressed dielectric thickness on both sides, material family, Dk and the Dk test frequency or method, finished outer copper, and top/bottom trace widths with the actual edge gap at the laminate interface. Provide the mask thickness over the trace and between traces, and the Dk used for the mask. Include coupon and product construction differences and the measured dimensions or process limits.

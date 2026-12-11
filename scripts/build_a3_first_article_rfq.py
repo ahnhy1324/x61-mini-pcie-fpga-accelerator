@@ -23,6 +23,8 @@ FACTORY_DOC = ROOT / 'docs/manufacturing/a3-tps3898-factory-rfq.md'
 EDGE_COUPON = ROOT / 'review/A3-C3-edge-coupon.zip'
 VIA_COUPON = ROOT / 'review/a3-c2-via-coupon.zip'
 VIA_MEMBER = 'Coupon/A3-C2-via-coupon.zip'
+TDR_COUPON = ROOT / 'review/A3-C4-tdr-coupon.zip'
+TDR_MEMBER = 'Coupon/' + TDR_COUPON.name
 BEADS = {'FB3', 'FB4', 'FB5'}
 FIRST_ARTICLE = 'MPZ1608Y600BTD25'
 REFERENCE = 'MPZ1608S121ATDH5'
@@ -281,6 +283,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert all(not drc[name] for name in ('violations','unconnected_items','schematic_parity'))
         files['Coupon/' + EDGE_COUPON.name] = EDGE_COUPON.read_bytes()
         files[VIA_MEMBER] = VIA_COUPON.read_bytes()
+        files[TDR_MEMBER] = TDR_COUPON.read_bytes()
         for member in ('Coupon/A3-C1-mask-coupon.zip', VIA_MEMBER,
                        'Coupon/' + EDGE_COUPON.name):
             with ZipFile(BytesIO(files[member])) as coupon:
@@ -300,6 +303,20 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
                     assert measured.keys() == {sample for row in via['paired_samples'].values()
                                                for sample in row['coupon_CAM_mm']}
                     files['Checks/C2-paired-web-measurement.csv'] = data
+        with ZipFile(BytesIO(files[TDR_MEMBER])) as coupon:
+            assert coupon.testzip() is None
+            facts = json.loads(coupon.read('Checks/C4-geometry.json'))
+            assert facts['drc'] == facts['unconnected'] == 0
+            assert facts['same_product_nominal_stack'] and facts['gerbers'] == 15 and facts['pth'] == 8
+            assert set(facts['structures']) == {'F100','F90','B100','B90'}
+            assert all(row['coated_straight_length_mm'] == 150 for row in facts['structures'].values())
+            readings = coupon.read('Checks/C4-TDR-results.csv')
+            rows = parse_csv(readings, 'Structure')
+            assert rows.keys() == facts['structures'].keys()
+            assert all(None not in row and None not in row.values() for row in rows.values())
+            files['Checks/C4-TDR-results.csv'] = readings
+            files['Checks/C4-geometry.json'] = coupon.read('Checks/C4-geometry.json')
+            files['Drawings/A3-C4-TDR-CAM.png'] = coupon.read('Preview/C4-CAM.png')
         margins = json.loads(files['Checks/A3-C25-load-margins.json'])
         selected = [row for row in margins['curve_based_comparison'] if row['assembly'] == 'base_all_60R']
         assert len(selected) == 2
@@ -321,6 +338,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         request = FACTORY_DOC.read_bytes()
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
         assert ('Coupon/' + EDGE_COUPON.name).encode() in request and VIA_MEMBER.encode() in request
+        assert TDR_MEMBER.encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
         files['outer-pair-tdr.md'] = (FACTORY_DOC.parent / 'outer-pair-tdr.md').read_bytes()
         usb_procedure = (FACTORY_DOC.parent / 'a3-usb-first-article.md').read_bytes()

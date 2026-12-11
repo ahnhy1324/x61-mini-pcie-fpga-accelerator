@@ -10,6 +10,8 @@ C25 유효 17.03 µF에서 초도 60 Ω 조립의 최저 감시·전압 상한 �
 
 ## PCBWay에 확인할 가공 조건
 
+**C4 차동 임피던스 쿠폰**은 제품과 같은 명목 8층 단면에 상면·하면 각각 100 Ω와 90 Ω 시험선을 두었다. 마스크로 덮인 네 쌍의 균일부는 각 150 mm다. Gerber로 선폭·간격, In1/In6 접지, 프로브 개구와 도금홀 위치를 확인했다. 본품과 쿠폰의 동박 분포가 다르므로, 업체에는 패널 위치·프로브 호환성·압착 후 절연층 두께와 4개 TDR 파형을 요청한다. 쿠폰 제작과 계측비는 개별 견적 항목이다. [C4 양면 거버](../../review/assets/manufacturing/a3-c4-tdr-cam.png) · [KiCad·CAM·STEP·측정표 ZIP](../../review/A3-C4-tdr-coupon.zip) · [가공 및 시험 명세](a3-c4-tdr-coupon.md)
+
 PCBWay Advanced를 우선 검토한다. 핵심은 **1.50 mm 키를 사이에 둔 두 접점 구간의 모따기**와 **Ø0.15 mm 설계 비아의 도금 및 충전**이다. 키 양쪽의 접점을 경질 금도금하고, 각 면의 삽입축 모따기 길이 0.15 ±0.05 mm와 완성 접점 이격 최대 0.25 mm를 동시에 만족해야 한다. 압착·도금 후 접점 두께 허용 범위는 0.90–1.10 mm다. 모따기 경로와 완성 치수 검사, 보정 드릴과 남는 환형 링을 업체 CAM 회신에서 확인한다. [가공 도면](../../review/assets/manufacturing/a3-tps3898-contact-bevel.svg) · [PCBWay 가공 조건](https://www.pcbway.com/advanced-pcb-capabilities.html)
 
 ### 키를 나중에 가공하는 모따기 순서

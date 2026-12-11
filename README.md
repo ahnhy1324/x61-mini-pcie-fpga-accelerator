@@ -8,7 +8,7 @@ TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 초도 견적 자료에는 본품 Type VII 168개와 실장 위치 273개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 초도 견적 자료에는 본품 Type VII 168개와 실장 위치 273개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
 
 **[B1.5 벤치 설계 이력](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
