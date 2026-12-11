@@ -20,6 +20,8 @@ ASSEMBLY_SOURCE = ROOT / 'review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zi
 OUTPUT = ROOT / 'review/a3-60r-first-article-rfq.zip'
 FACTORY_DOC = ROOT / 'docs/manufacturing/a3-tps3898-factory-rfq.md'
 EDGE_COUPON = ROOT / 'review/A3-C3-edge-coupon.zip'
+VIA_COUPON = ROOT / 'review/a3-c2-via-coupon.zip'
+VIA_MEMBER = 'Coupon/A3-C2-via-coupon.zip'
 BEADS = {'FB3', 'FB4', 'FB5'}
 FIRST_ARTICLE = 'MPZ1608Y600BTD25'
 REFERENCE = 'MPZ1608S121ATDH5'
@@ -190,7 +192,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         files, proof = fabrication_files(fab, assembly)
         files.update({name:fab.read(name) for name in (
             'CAM/A3-small-via-review.csv', 'CAM/A3-all-via-process-screen.csv', 'CAM/A3-Type-VII-layer-study.csv',
-            'Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip',
+            'Coupon/A3-C1-mask-coupon.zip',
             'Checks/A3-TPS3898-contact-edge-audit.json', 'Checks/A3-TPS3898-drill-envelope.json',
             'Checks/A3-REFCLK-routing-audit.json', 'Checks/A3-Type-VII-inner-layer-rings.json',
             'Checks/A3-Type-VII-final-inner-lands.json', 'Checks/A3-Type-VII-done-via-lands.json',
@@ -246,7 +248,8 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert len(erc['sheets']) == 17 and not any(sheet['violations'] for sheet in erc['sheets'])
         assert all(not drc[name] for name in ('violations','unconnected_items','schematic_parity'))
         files['Coupon/' + EDGE_COUPON.name] = EDGE_COUPON.read_bytes()
-        for member in ('Coupon/A3-C1-mask-coupon.zip', 'Coupon/A3-C2-via-coupon.zip',
+        files[VIA_MEMBER] = VIA_COUPON.read_bytes()
+        for member in ('Coupon/A3-C1-mask-coupon.zip', VIA_MEMBER,
                        'Coupon/' + EDGE_COUPON.name):
             with ZipFile(BytesIO(files[member])) as coupon:
                 assert coupon.testzip() is None
@@ -255,6 +258,16 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
                     assert edge['drc'] == 0 and edge['matched_product_contacts'] == 52
                     assert edge['individual_mask_apertures'] == edge['isolated_ipcd356_contact_nets'] == 52
                     assert edge['key_width_mm'] == 1.50 and edge['key_depth_mm'] == 4.00
+                if member == VIA_MEMBER:
+                    via = json.loads(coupon.read('Checks/C2-geometry.json'))
+                    assert via['drc'] == via['unconnected_items'] == 0
+                    assert via['outline_mm'] == [25, 15] and via['pth'] == 32 and via['type_vii'] == 16
+                    data = coupon.read('Checks/C2-paired-web-measurement.csv')
+                    measured = parse_csv(data, 'Sample')
+                    assert all(None not in row and None not in row.values() for row in measured.values())
+                    assert measured.keys() == {sample for row in via['paired_samples'].values()
+                                               for sample in row['coupon_CAM_mm']}
+                    files['Checks/C2-paired-web-measurement.csv'] = data
         margins = json.loads(files['Checks/A3-C25-load-margins.json'])
         selected = [row for row in margins['curve_based_comparison'] if row['assembly'] == 'base_all_60R']
         assert len(selected) == 2
@@ -275,7 +288,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert files['Drawings/A3-C3-bevel-nominal.step'].startswith(b'ISO-10303-21;')
         request = FACTORY_DOC.read_bytes()
         assert FIRST_ARTICLE.encode() in request and b'CAM/A3-60R.ipc' in request
-        assert ('Coupon/' + EDGE_COUPON.name).encode() in request
+        assert ('Coupon/' + EDGE_COUPON.name).encode() in request and VIA_MEMBER.encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
         files['outer-pair-tdr.md'] = (FACTORY_DOC.parent / 'outer-pair-tdr.md').read_bytes()
         files['a3-usb-first-article.md'] = (FACTORY_DOC.parent / 'a3-usb-first-article.md').read_bytes()

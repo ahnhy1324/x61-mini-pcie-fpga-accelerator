@@ -5,6 +5,7 @@ import csv
 from collections import Counter, defaultdict
 from io import StringIO
 import json
+from math import dist, hypot
 from pathlib import Path
 import subprocess
 import sys
@@ -29,9 +30,17 @@ from sync_card_metadata import _expression
 BOARD = ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
 RFQ = ROOT / 'review/a3-tps3898-cam-assembly-rfq.zip'
 NAME = 'A3-C2-via-coupon'
-SIZE = (16, 15)
+SIZE = (25, 15)
 COPPER = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu']
 COLUMNS = (6, 8, 10, 12)
+TOOL_ADD_MM = .040
+WEB_SCREEN_MM = .2794
+# Actual product Excellon coordinates, in CAM convention. H and V use the
+# same geometry; V rotates the two-center axis by 90 degrees on the panel.
+PRODUCT_PAIRS = (
+    ('W20', ((105.190, -78.975), (105.706, -78.835)), (.20, .20), (.40, .40)),
+    ('W15', ((121.395, -84.155), (121.910, -84.190)), (.15, .20), (.39, .40)),
+)
 # Label, nominal finished bore, outer land, inner land, resin fill and copper cap.
 ROWS = (
     ('P15', .15, .35, .35, False),
@@ -56,11 +65,47 @@ def coupon_sites():
             for row, (case, bore, outer, inner, capped) in enumerate(ROWS) for x in COLUMNS]
 
 
+def paired_samples():
+    for row, (name, centers, bores, lands) in enumerate(PRODUCT_PAIRS):
+        (ax, ay), (bx, by) = centers
+        dx, dy = bx - ax, ay - by
+        for direction, origin in (('H', (18, 4.2 + row*6)), ('V', (22, 4.2 + row*6))):
+            yield f'{name}-{direction}', centers, bores, lands, direction, origin, (dx, dy)
+
+
+def placed(origin, direction, x, y):
+    if direction == 'V':
+        x, y = -y, x
+    return round(origin[0] + x, 6), round(origin[1] + y, 6)
+
+
+def sample_centers(direction, origin, delta):
+    return (origin, placed(origin, direction, *delta))
+
+
+def pair_sites():
+    return [(sample, x, y, bore, land, land, False)
+            for sample, _, bores, lands, direction, origin, delta in paired_samples()
+            for (x, y), bore, land in zip(sample_centers(direction, origin, delta), bores, lands)]
+
+
+def drill_geometry(plot):
+    return Counter((round(f.x, 6), round(f.y, 6), round(f.tool.diameter, 6))
+                   for f in (obj.converted(MM) for obj in plot.objects if isinstance(obj, Flash)))
+
+
 def source_population(source, zip_path):
     """Count exact board via padstacks by fill treatment and retain sample locations."""
     with ZipFile(zip_path) as archive:
         rows = csv.DictReader(StringIO(archive.read('CAM/A3-via-in-pad.csv').decode('utf-8')))
         filled = {(float(r['CAD X mm']), float(r['CAD Y mm'])): r['SMT lands'] for r in rows}
+        with warnings.catch_warnings():
+            warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
+            drills = drill_geometry(ExcellonFile.from_string(
+                archive.read('CAM/REVIEW_ONLY_x61_accel-PTH.drl').decode('ascii')))
+        envelope = json.loads(archive.read('Checks/A3-TPS3898-drill-envelope.json'))
+    scenario = next(row for row in envelope['scenarios'] if row['tool_diameter_mm'] == .19)
+    limiting = (scenario['whole_board_both_via_classes'], scenario['hole_spacing']['both_via_classes'])
     board = pcb.LoadBoard(str(source))
     layer_ids = board.GetEnabledLayers().CuStack()
     groups = defaultdict(list)
@@ -80,7 +125,72 @@ def source_population(source, zip_path):
         coord, net, lands = matches[0]
         result[case] = {'matched_product_vias': len(matches), 'example_kicad_xy_mm': coord,
                         'example_net': net, 'example_land_overlap': lands}
-    return result
+    product_pairs = {}
+    for (name, centers, bores, lands), finding in zip(PRODUCT_PAIRS, limiting, strict=True):
+        assert centers == tuple(map(tuple, finding['limiting_excellon_pair_mm']))
+        members = []
+        for (x, y), bore, land in zip(centers, bores, lands):
+            assert drills[x, y, bore] == 1
+            matches = [(coord, net) for coord, net, _ in groups[False, bore, (land,) * 8]
+                       if dist(coord, (x, -y)) <= .001]
+            assert len(matches) == 1, (name, (x, y), matches)
+            members.extend(matches)
+        assert members[0][1] == members[1][1]
+        tools = [round(bore + TOOL_ADD_MM, 3) for bore in bores]
+        gap = dist(*centers) - sum(tools)/2
+        assert round(gap, 6) == finding['minimum_hole_gap_mm']
+        assert gap >= WEB_SCREEN_MM
+        product_pairs[name] = {
+            'product_same_net': members[0][1], 'product_CAM_mm': centers,
+            'product_KiCad_mm': [pt for pt, _ in members], 'coupon_CAM_mm': {},
+            'design_bores_mm': bores, 'lands_all_layers_mm': lands,
+            'illustrative_tools_mm': tools, 'illustrative_tool_edge_gap_mm': round(gap, 6),
+            'illustrative_margin_to_11_mil_mm': round(gap - WEB_SCREEN_MM, 6),
+        }
+    for sample, centers, _, _, direction, origin, delta in paired_samples():
+        points = sample_centers(direction, origin, delta)
+        assert abs(dist(*points) - dist(*centers)) < .000001
+        product_pairs[sample.split('-')[0]]['coupon_CAM_mm'][sample] = [(x, -y) for x, y in points]
+    return result, product_pairs
+
+
+def probe(at, net, case, key, reference):
+    x, y = at
+    return (f'(footprint "Coupon:probe" (layer "F.Cu") (at {x:g} {y:g})'
+            f' (uuid "{uid(key+"probe")}") (attr board_only exclude_from_bom exclude_from_pos_files)'
+            f' (property "Reference" "{reference}" (at 0 0 0) (layer "F.Fab")'
+            ' (hide yes) (effects (font (size .8 .8) (thickness .13))))'
+            f' (pad "1" smd circle (at 0 0) (size .30 .30) (layers "F.Cu" "F.Mask")'
+            f' (net {net} "{case}") (uuid "{uid(key+"probe-pad")}")))')
+
+
+def segment(start, end, layer, net, key):
+    sx, sy = start
+    ex, ey = end
+    return (f'(segment (start {sx:g} {sy:g}) (end {ex:g} {ey:g}) (width .10)'
+            f' (layer "{layer}") (net {net}) (uuid "{uid(key)}"))')
+
+
+def add_pair(parts, net, sample, bores, lands, direction, origin, delta):
+    dx, dy = delta
+    bus_y = max(0, dy) + .80
+    branches = []
+    for site, ((lx, ly), bore, land, sign) in enumerate(
+            zip(((0, 0), delta), bores, lands, (-1, 1)), 1):
+        key = f'{sample}-{site}'
+        center = placed(origin, direction, lx, ly)
+        x, y = center
+        parts.append(f'(via (at {x:g} {y:g}) (size {land}) (drill {bore}) (tenting none)'
+                     f' (layers "F.Cu" "B.Cu") (net {net}) (uuid "{uid(key)}"))')
+        tip = placed(origin, direction, lx + sign*.38, ly - .38)
+        bend = placed(origin, direction, lx + sign*.32, ly + .32)
+        branch = placed(origin, direction, lx + sign*.32, bus_y)
+        parts.extend((segment(center, tip, 'F.Cu', net, key+'escape'),
+                      probe(tip, net, sample, key, f'TP-{key}'),
+                      segment(center, bend, 'B.Cu', net, key+'bend'),
+                      segment(bend, branch, 'B.Cu', net, key+'branch')))
+        branches.append(branch)
+    parts.append(segment(branches[0], branches[1], 'B.Cu', net, sample+'bus'))
 
 
 def feature(text, head):
@@ -100,6 +210,8 @@ def build_design(folder, source):
     ]
     for index, (case, *_) in enumerate(ROWS, 1):
         parts.append(f'(net {index} "{case}")')
+    for index, (sample, *_) in enumerate(paired_samples(), len(ROWS) + 1):
+        parts.append(f'(net {index} "{sample}")')
     width, height = SIZE
     parts.append(f'(gr_rect (start 0 0) (end {width} {height}) (stroke (width .05) (type default))'
                  f' (fill no) (layer "Edge.Cuts") (uuid "{uid("outline")}"))')
@@ -128,20 +240,20 @@ def build_design(folder, source):
                              f' (layer "F.Mask") (uuid "{uid(key+"mask")}"))')
             # Only the back side connects the row. Enter diagonally so a section
             # through either centerline measures the circular land.
-            parts.append(f'(segment (start {x} {y}) (end {x+.6:g} {y+.6:g}) (width .10)'
-                         f' (layer "B.Cu") (net {row}) (uuid "{uid(key+"branch")}"))')
-            parts.append(f'(segment (start {x} {y}) (end {x+.3:g} {y-.3:g}) (width .10)'
-                         f' (layer "F.Cu") (net {row}) (uuid "{uid(key+"test-escape")}"))')
-            # The end of each short top escape is a local continuity probe.
-            parts.append(f'(footprint "Coupon:probe" (layer "F.Cu") (at {x+.3:g} {y-.3:g})'
-                         f' (uuid "{uid(key+"probe")}") (attr board_only exclude_from_bom exclude_from_pos_files)'
-                         f' (property "Reference" "TP{row}{x}" (at 0 0 0) (layer "F.Fab")'
-                         ' (hide yes) (effects (font (size .8 .8) (thickness .13))))'
-                         f' (pad "1" smd circle (at 0 0) (size .30 .30) (layers "F.Cu" "F.Mask")'
-                         f' (net {row} "{case}") (uuid "{uid(key+"probe-pad")}")))')
+            bend = (x+.6, y+.6)
+            tip = (x+.3, y-.3)
+            parts.extend((segment((x, y), bend, 'B.Cu', row, key+'branch'),
+                          segment((x, y), tip, 'F.Cu', row, key+'test-escape'),
+                          probe(tip, row, case, key, f'TP{row}{x}')))
         for left, right in zip(COLUMNS, COLUMNS[1:]):
             parts.append(f'(segment (start {left+.6:g} {y+.6:g}) (end {right+.6:g} {y+.6:g})'
                          f' (width .10) (layer "B.Cu") (net {row}) (uuid "{uid(f"{case}-{left}-bus")}"))')
+    for index, (sample, _, bores, lands, direction, origin, delta) in enumerate(
+            paired_samples(), len(ROWS) + 1):
+        label_x, label_y = origin
+        label_x += -.20 if direction == 'H' else .20
+        parts.append(legend(sample, label_x, label_y - 1.6))
+        add_pair(parts, index, sample, bores, lands, direction, origin, delta)
     folder.mkdir(parents=True, exist_ok=True)
     board_path = folder / (NAME + '.kicad_pcb')
     board_path.write_text('\n'.join(parts + [')', '']), encoding='utf-8', newline='\n')
@@ -184,7 +296,10 @@ def check_cam(cam, sites):
     front = gerber('F_Mask')
     back = gerber('B_Mask')
     open_bores = Counter((x, y, outer) for _, x, y, _, outer, _, capped in sites if not capped)
-    probes = Counter((round(x+.3, 6), round(y-.3, 6), .30) for _, x, y, *_ in sites)
+    probes = Counter((round(x+.3, 6), round(y-.3, 6), .30) for _, x, y, *_ in coupon_sites())
+    for _, _, _, _, direction, origin, delta in paired_samples():
+        probes[(*placed(origin, direction, -.38, -.38), .30)] += 1
+        probes[(*placed(origin, direction, delta[0]+.38, delta[1]-.38), .30)] += 1
     assert circles(front) == open_bores + probes
     assert circles(back) == open_bores
     cap_apertures = Counter()
@@ -207,9 +322,13 @@ def check_cam(cam, sites):
         npth = ExcellonFile.open(cam / f'{NAME}-NPTH.drl')
     assert not npth.objects
     assert all(isinstance(obj, Flash) for obj in pth.objects)
-    assert Counter((round(f.x, 6), round(-f.y, 6), round(f.tool.diameter, 6))
-                   for f in (obj.converted(MM) for obj in pth.objects)) == Counter(
-                       (x, y, bore) for _, x, y, bore, _, _, _ in sites)
+    drills = drill_geometry(pth)
+    assert drills == Counter((x, -y, bore) for _, x, y, bore, _, _, _ in sites)
+    for sample, source, bores, _, direction, origin, delta in paired_samples():
+        (ax, ay), (bx, by) = sample_centers(direction, origin, delta)
+        assert all(drills[x, -y, bore] == 1
+                   for (x, y), bore in zip(((ax, ay), (bx, by)), bores)), sample
+        assert abs(dist((ax, ay), (bx, by)) - dist(*source)) < .000001, sample
     return {'gerber_layers': 15, 'layer_via_centers': len(sites) * len(COPPER),
             'pth': len(pth.objects), 'npth': 0, 'paste_apertures': 0}
 
@@ -226,7 +345,29 @@ def csv_rows(sites, fill_only):
     return output.getvalue().encode('utf-8')
 
 
-def render_section_map(cam, preview):
+def pair_measurement_sheet(pairs):
+    output = StringIO(newline='')
+    writer = csv.writer(output, lineterminator='\n')
+    design_columns = [
+        'Sample', 'Hole A CAM X mm', 'Hole A CAM Y mm', 'Hole B CAM X mm', 'Hole B CAM Y mm',
+        'CAD bore A mm', 'CAD bore B mm', 'Example tools A / B mm', 'Example tool edge gap mm',
+    ]
+    result_columns = [
+        'Panel lot / coupon ID', 'Panel orientation / position', 'Actual tool A mm', 'Actual tool B mm',
+        'Cut offset A mm', 'Cut offset B mm', 'Measured bore A mm', 'Measured bore B mm',
+        'Min wall Cu A um', 'Min wall Cu B um', 'Min dielectric web mm', 'Web limit mm',
+        'Measurement uncertainty mm', 'Image / layer report IDs', 'Result / exceptions',
+    ]
+    writer.writerow(design_columns + result_columns)
+    for pair in pairs.values():
+        for sample, (a, b) in pair['coupon_CAM_mm'].items():
+            writer.writerow([sample, *a, *b, *pair['design_bores_mm'],
+                             ' / '.join(f'{d:.3f}' for d in pair['illustrative_tools_mm']),
+                             pair['illustrative_tool_edge_gap_mm'], *[''] * len(result_columns)])
+    return output.getvalue().encode('utf-8')
+
+
+def render_section_map(cam, preview, pairs):
     """Render the imported plots and mark the centerlines specified in the CSV."""
     def artwork(layer, color):
         plot = GerberFile.open(cam / f'{NAME}-{layer}.gbr')
@@ -234,31 +375,42 @@ def render_section_map(cam, preview):
 
     axis = ''.join(f'<path d="M4 {2.5+row*2}H13.4"/>' for row in range(len(ROWS)))
     axis += '<path d="M10 1.8V13.25"/>'
-    text = ''.join(f'<text x="770" y="{195+i*54}">{label} · {bore:.3f} / {outer:.3f} / {inner:.3f}</text>'
+    for pair in pairs.values():
+        for (ax, ay), (bx, by) in pair['coupon_CAM_mm'].values():
+            dx, dy = bx - ax, ay - by
+            extension = .60 / hypot(dx, dy)
+            axis += (f'<path d="M{ax-dx*extension:.4f} {-ay-dy*extension:.4f} '
+                     f'L{bx+dx*extension:.4f} {-by+dy*extension:.4f}"/>')
+    text = ''.join(f'<text x="985" y="{195+i*32}">{label}: {bore:.3f} / {outer:.3f} / {inner:.3f}</text>'
                    for i, (label, bore, outer, inner, _) in enumerate(ROWS))
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="750" viewBox="0 0 1180 750">
-<rect width="1180" height="750" fill="#eff3f3"/>
+    labels = ''.join(f'<text x="985" y="{475+i*33}">{name}: {pair["illustrative_tool_edge_gap_mm"]:.6f} mm</text>'
+                     for i, (name, pair) in enumerate(pairs.items()))
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="715" viewBox="0 0 1430 715">
+<rect width="1430" height="715" fill="#eff3f3"/>
 <style>text{{font:19px "Segoe UI",sans-serif;fill:#1e3340}}.title{{font-size:30px;font-weight:bold}}</style>
-<text class="title" x="45" y="56">A3 C2 · Via microsection coupon</text>
-<text x="45" y="91">16.00 × 15.00 mm · Eight copper layers · Same panel as the A3</text>
-<rect x="45" y="118" width="640" height="600" fill="#172831"/>
-<g transform="translate(45 118) scale(40 -40)">
+<text class="title" x="45" y="56">A3 C2 &#183; Via microsection coupon</text>
+<text x="45" y="91">25.00 &#215; 15.00 mm &#183; Eight copper layers &#183; Same panel as A3</text>
+<rect x="45" y="118" width="900" height="540" fill="#172831"/>
+<g transform="translate(45 118) scale(36 -36)">
  {artwork('F_Cu','#c8804b')}{artwork('F_Mask','#dec293')}{artwork('F_Silkscreen','#fff')}
  {artwork('Edge_Cuts','#89aaa7')}
 </g>
-<g transform="translate(45 118) scale(40)" fill="none" stroke="#65def3" stroke-width=".022" stroke-dasharray=".14 .09">{axis}</g>
-<text x="770" y="140" style="font-weight:bold">Bore / outer land / inner land (mm)</text>
+<g transform="translate(45 118) scale(36)" fill="none" stroke="#65def3" stroke-width=".024" stroke-dasharray=".14 .09">{axis}</g>
+<text x="985" y="150" style="font-weight:bold">Bore / outer land / inner land (mm)</text>
 {text}
-<text x="770" y="540">P = open plated through hole</text>
-<text x="770" y="575">C / M = resin fill and both-face Cu cap</text>
-<text x="770" y="630">Cyan lines = proposed section centerlines</text>
-<text x="770" y="665">Artwork = Gerber readback, top face</text>
+<text x="985" y="389">P = open plated through hole</text>
+<text x="985" y="420">C / M = resin fill and both-face copper cap</text>
+{labels}
+<text x="985" y="541">Tool edge gaps estimated with +40 &#181;m tools</text>
+<text x="985" y="572">H = product axis; V = axis rotated 90&#176;</text>
+<text x="985" y="617">Cyan lines = nominal section planes</text>
+<text x="985" y="648">Artwork = Gerber readback, top face</text>
 </svg>'''
     (preview / 'C2-section-map.png').write_bytes(svg_to_bytes(svg_string=svg))
 
 
 def build(output, cli):
-    confirmed = source_population(BOARD, RFQ)
+    confirmed, pairs = source_population(BOARD, RFQ)
     board = build_design(output / 'KiCad', BOARD)
     cam = output / 'CAM'
     cam.mkdir(exist_ok=True)
@@ -278,15 +430,19 @@ def build(output, cli):
         '--precision', '6', '-o', str(cam) + '/')
     run('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm',
         '--excellon-separate-th', '-o', str(cam) + '/')
-    sites = coupon_sites()
+    sites = coupon_sites() + pair_sites()
     facts = check_cam(cam, sites)
-    facts.update({'sample_rows': confirmed, 'outline_mm': SIZE, 'product_copper_layers': COPPER, 'drc': 0})
+    capped = sum(site[-1] for site in sites)
+    facts.update({'sample_rows': confirmed, 'paired_samples': pairs,
+                  'open_vias': len(sites) - capped, 'type_vii': capped,
+                  'outline_mm': SIZE, 'product_copper_layers': COPPER, 'drc': 0, 'unconnected_items': 0})
     (checks / 'C2-geometry.json').write_text(json.dumps(facts, indent=2) + '\n', encoding='utf-8')
     (checks / 'C2-section-datums.csv').write_bytes(csv_rows(sites, fill_only=False))
+    (checks / 'C2-paired-web-measurement.csv').write_bytes(pair_measurement_sheet(pairs))
     (cam / 'C2-Type-VII.csv').write_bytes(csv_rows(sites, fill_only=True))
     preview = output / 'Preview'
     preview.mkdir(exist_ok=True)
-    render_section_map(cam, preview)
+    render_section_map(cam, preview, pairs)
     run('pcb', 'render', '--width', '1100', '--height', '900', '--side', 'top', '-o', str(preview / 'C2-top.png'))
     # This STEP shows nominal design bores. Material, caps, and barrel thickness are process measurements.
     run('pcb', 'export', 'step', '--board-only', '--cut-vias-in-body', '-f', '-o', str(preview / 'C2-board.step'))

@@ -54,7 +54,7 @@ FB3–FB5를 TDK MPZ1608Y600BTD25로 교체한 조립본에서 17장 ERC, PCB DR
 
 현행 C25 품번의 전형 곡선을 반영한 17.03 / 19.25 µF에서 세 비드 60 Ω 비교 조립의 최저 U43 감시 여유는 +5.32 / +5.46 mV, 1.155 V 상한 여유는 +4.03 / +4.09 mV다. 기본 120 Ω의 두 여유는 모두 음수다. 18개의 최악 부하 파형을 직접 다시 적분했고 총 300 mA 및 TX 합 60 mA 제한을 확인했다. 비교 조립 패키지에 새 계산을 포함했으며, 425개 넷과 실장 273개, 거버 15개 및 홀·슬롯 656개를 재대조했다. 실물 리플과 링크 확인은 초도품에서 수행한다. [계산 결과](data/a3-c25-load-margins.json) · [비교판 KiCad·CAM ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)
 
-초도 제작 견적 ZIP은 FB3–FB5를 모두 60 Ω으로 지정했다. XML 넷리스트와 구매 BOM을 대조하고 실장 273개의 좌표·회전을 확인했다. 비교 기준과 15개 거버의 좌표·형상 명령, Excellon의 도구·좌표, IPC-D-356을 대조했다. C1 마스크, C2 비아 단면, C3 키·골드핑거 검사 쿠폰을 같은 파일에 담았다. [초도 제작·조립 견적 ZIP](../review/a3-60r-first-article-rfq.zip) · [업체 전달 명세](manufacturing/a3-tps3898-factory-rfq.md)
+초도 제작 견적 ZIP은 FB3–FB5를 모두 60 Ω으로 지정했다. XML 넷리스트와 구매 BOM을 대조하고 실장 273개의 좌표·회전을 확인했다. 비교 기준과 15개 거버의 좌표·형상 명령, Excellon의 도구·좌표, IPC-D-356을 대조했다. C1 마스크, C2 비아 단면·홀 간격, C3 키·골드핑거 검사 쿠폰을 같은 파일에 담았다. C2의 드릴 32곳과 8층 랜드 256곳은 Gerber와 Excellon을 다시 읽어 대조했고 DRC·미연결은 각각 0건이다. [초도 제작·조립 견적 ZIP](../review/a3-60r-first-article-rfq.zip) · [업체 전달 명세](manufacturing/a3-tps3898-factory-rfq.md) · [C2 단면 위치](../review/assets/manufacturing/a3-c2-section-map.png)
 
 C3에서 제품의 양면 52개 접점과 개별 마스크 개구, 삽입부 직선과 호를 독립 Gerber 파서로 대조했다. IPC-D-356의 52개 독립 접점은 핀 번호·면·좌표가 KiCad와 일치한다. 쿠폰의 DRC와 미연결은 모두 0건이다. 도금, 모따기, 전기 절연과 소켓 와이프는 같은 패널의 초도품에서 측정한다. [C3 양면과 측정점](../review/index.html#a3-c3-contact-edge) · [검사 명세](manufacturing/a3-c3-edge-coupon.md)
 

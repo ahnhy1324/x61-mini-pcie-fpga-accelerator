@@ -1,7 +1,7 @@
 {
   "gerber_layers": 15,
-  "layer_via_centers": 192,
-  "pth": 24,
+  "layer_via_centers": 256,
+  "pth": 32,
   "npth": 0,
   "paste_apertures": 0,
   "sample_rows": {
@@ -33,7 +33,7 @@
       "example_land_overlap": "B.Cu U6.1"
     },
     "C20": {
-      "matched_product_vias": 9,
+      "matched_product_vias": 6,
       "example_kicad_xy_mm": [
         102.1,
         106.05
@@ -51,7 +51,7 @@
       "example_land_overlap": "B.Cu U11.45"
     },
     "M20": {
-      "matched_product_vias": 8,
+      "matched_product_vias": 9,
       "example_kicad_xy_mm": [
         102.55,
         107.8625
@@ -60,8 +60,130 @@
       "example_land_overlap": "F.Cu TP1.1"
     }
   },
+  "paired_samples": {
+    "W20": {
+      "product_same_net": "GND",
+      "product_CAM_mm": [
+        [
+          105.19,
+          -78.975
+        ],
+        [
+          105.706,
+          -78.835
+        ]
+      ],
+      "product_KiCad_mm": [
+        [
+          105.19,
+          78.975
+        ],
+        [
+          105.706072,
+          78.834628
+        ]
+      ],
+      "coupon_CAM_mm": {
+        "W20-H": [
+          [
+            18,
+            -4.2
+          ],
+          [
+            18.516,
+            -4.06
+          ]
+        ],
+        "W20-V": [
+          [
+            22,
+            -4.2
+          ],
+          [
+            22.14,
+            -4.716
+          ]
+        ]
+      },
+      "design_bores_mm": [
+        0.2,
+        0.2
+      ],
+      "lands_all_layers_mm": [
+        0.4,
+        0.4
+      ],
+      "illustrative_tools_mm": [
+        0.24,
+        0.24
+      ],
+      "illustrative_tool_edge_gap_mm": 0.294655,
+      "illustrative_margin_to_11_mil_mm": 0.015255
+    },
+    "W15": {
+      "product_same_net": "USB_CC_HIGH_N",
+      "product_CAM_mm": [
+        [
+          121.395,
+          -84.155
+        ],
+        [
+          121.91,
+          -84.19
+        ]
+      ],
+      "product_KiCad_mm": [
+        [
+          121.395,
+          84.155
+        ],
+        [
+          121.91,
+          84.19
+        ]
+      ],
+      "coupon_CAM_mm": {
+        "W15-H": [
+          [
+            18,
+            -10.2
+          ],
+          [
+            18.515,
+            -10.235
+          ]
+        ],
+        "W15-V": [
+          [
+            22,
+            -10.2
+          ],
+          [
+            21.965,
+            -10.715
+          ]
+        ]
+      },
+      "design_bores_mm": [
+        0.15,
+        0.2
+      ],
+      "lands_all_layers_mm": [
+        0.39,
+        0.4
+      ],
+      "illustrative_tools_mm": [
+        0.19,
+        0.24
+      ],
+      "illustrative_tool_edge_gap_mm": 0.301188,
+      "illustrative_margin_to_11_mil_mm": 0.021788
+    }
+  },
+  "open_vias": 16,
+  "type_vii": 16,
   "outline_mm": [
-    16,
+    25,
     15
   ],
   "product_copper_layers": [
@@ -74,5 +196,6 @@
     "In6.Cu",
     "B.Cu"
   ],
-  "drc": 0
+  "drc": 0,
+  "unconnected_items": 0
 }

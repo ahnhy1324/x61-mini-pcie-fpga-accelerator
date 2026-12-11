@@ -52,6 +52,7 @@ KiCad Python 3.11에서 아래 순서로 회로도·PCB와 검증 자료를 재�
 ```text
 python scripts/check_a3_first_article_sourcing.py
 python scripts/stage_a3_first_article_sourcing.py build/a3-first-article-sourcing --kicad-cli kicad-cli
+python scripts/stage_a3_first_article_sourcing.py build/a3-tx-rework --tx-only --kicad-cli kicad-cli
 python scripts/build_a3_first_article_rfq.py
 python scripts/build_manufacturing_review.py
 ```
