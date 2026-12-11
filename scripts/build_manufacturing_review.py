@@ -139,6 +139,19 @@ def main():
     b110_path = ROOT/'docs/data/b1-12v-monitor-budget.json'
     b110 = json.loads(b110_path.read_text(encoding='utf-8'))
     assert [lot['boards'] for lot in b110['lots']] == [5, 10, 20]
+    b111_quote = ROOT/'docs/manufacturing/b1-11-quote.md'
+    b111 = []
+    for lot in b110['lots']:
+        quantity = lot['boards']
+        pcb = Decimal(str(lot['historical_same_size_four_layer_pcb_usd']))
+        timer = Decimal('6.28') if quantity < 10 else Decimal('4.818')
+        assembly_delta = 5 * Decimal('1.53') + quantity * 12 * Decimal('0.0016')
+        assembly = [Decimal(str(base)) + assembly_delta for base in lot['assembly_usd']]
+        parts = [Decimal(str(base)) + quantity * (timer + extra)
+                 for base, extra in zip(lot['parts_usd'], (Decimal('0.10'), Decimal('0.70')))]
+        b111.append({'boards': quantity, 'pcb_usd': float(pcb), 'assembly_usd': list(map(float, assembly)),
+                     'parts_usd': list(map(float, parts)),
+                     'total_usd': [float(pcb + a + p) for a, p in zip(assembly, parts)]})
     ntc_path = ROOT/'docs/data/a3-ntc-first-article-budget.json'
     ntc_data = json.loads(ntc_path.read_text(encoding='utf-8'))
     ntc = ntc_data['boards']['A3']
@@ -146,11 +159,11 @@ def main():
     for lot in ntc['lots']:
         del lot['lines']
     ntc['smallLot'] = ntc_data['small_lot']['lots']
-    budget_sources = [b110_path, spi_budget_path, ntc_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
+    budget_sources = [b110_path, b111_quote, spi_budget_path, ntc_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
                       ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
-               'b110Budget': b110['lots'], 'ntcBudget': ntc,
+               'b110Budget': b110['lots'], 'b111Budget': b111, 'ntcBudget': ntc,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path,

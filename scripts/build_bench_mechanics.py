@@ -92,14 +92,13 @@ def slot_xy(x1,y1,x2,y2,width,z=-1,depth=6):
     r=width/2;s=fuse(cyl(x1,y1,z,r,depth),cyl(x2,y2,z,r,depth))
     return fuse(s,box(min(x1,x2)-r if x1==x2 else min(x1,x2),min(y1,y2)-r if y1==y2 else min(y1,y2),z,width if x1==x2 else abs(x2-x1),width if y1==y2 else abs(y2-y1),depth))
 
-def pcb_metadata():
+def pcb_metadata(file):
     code="""import pcbnew as p,json,sys
 b=p.LoadBoard(sys.argv[1]);r={}
 for f in b.GetFootprints():
  if f.GetReference() in ('H1','H2','H3','H4','H5','H6','JH1','JH2','JM1','JC1'):
   r[f.GetReference()]={'xy':[p.ToMM(f.GetPosition().x),p.ToMM(f.GetPosition().y)],'angle':f.GetOrientationDegrees(),'footprint':str(f.GetFPID().GetLibItemName())}
 print(json.dumps(r))"""
-    file=ROOT/CARRIER_PCB
     return json.loads(subprocess.check_output([str(KIPY),'-c',code,str(file)],text=True)),sha(file)
 def to_plate(x,y):return x-40,280-y
 
@@ -463,6 +462,8 @@ def underside_monitor_checks(carrier_offset, locations):
     _, models = read_step_instances(TMP / 'carrier-actual.step')
     references = ('C25', 'C26', 'C27', 'C28', 'C29', 'R44', 'R61', 'R62', 'R65',
                   'U18', 'U19', 'U20', 'U21')
+    if 'R66' in models:
+        references += ('R66',)
     monitor = {ref: transform(models[ref][1], carrier_offset) for ref in references}
     base_clearance = {ref: round(bbox(shape)[2] - PLATE_T, 4) for ref, shape in monitor.items()}
     bosses = {ref: cyl(*to_plate(*locations[ref]['xy']), PLATE_T, 3, 10)
@@ -474,23 +475,70 @@ def underside_monitor_checks(carrier_offset, locations):
             'nearest_6mm_carrier_standoff': clear}
 
 
+def b111_assembly_clearances(carrier_offset, locations):
+    carrier_board, models = read_step_instances(TMP / 'carrier-actual.step')
+    fitted = {ref: transform(shape, carrier_offset) for ref, (_, shape) in models.items()}
+    timer = {ref: fitted[ref] for ref in ('U22', 'R66', 'R67', 'R68', 'C30')}
+    options = {ref: fitted[ref] for ref in ('R32', 'R33', 'R47') if ref in fitted}
+    board_bottom = bbox(transform(carrier_board, carrier_offset))[2]
+    # Model the envelope of 6 mm OD carrier spacers and heads above the laminate.
+    bosses, heads = {}, {}
+    for ref in ('H3', 'H4', 'H5', 'H6'):
+        x, y = to_plate(*locations[ref]['xy'])
+        bosses[ref] = cyl(x, y, PLATE_T, 3, 10)
+        heads[ref] = cyl(x, y, PCB_TOP, 3, 2.4)
+    top = {ref: shape for ref, shape in (timer | options).items() if bbox(shape)[2] > board_bottom}
+    checks = {
+        'R66_to_baseplate_top_mm': round(bbox(fitted['R66'])[2] - PLATE_T, 4),
+        'R66_to_6mm_standoff': nearest_clearance({'R66': fitted['R66']}, bosses),
+        'top_changed_parts_to_6mm_screw_head': nearest_clearance(top, heads),
+        'top_changed_parts_to_16mm_driver_envelope': nearest_clearance(top, {
+            ref: cyl(*to_plate(*locations[ref]['xy']), PCB_TOP + 2.4, 8, 25)
+            for ref in heads
+        }),
+    }
+    def neighbors(probes):
+        candidates = [nearest_clearance({ref: shape}, {r: s for r, s in fitted.items() if r != ref})
+                      for ref, shape in probes.items()]
+        return min(candidates, key=lambda row: row['distance_mm'])
+
+    checks['timer_to_nearest_fitted_component'] = neighbors(timer)
+    if options:
+        checks['assembly_option_to_nearest_fitted_component'] = neighbors(options)
+    assert checks['R66_to_baseplate_top_mm'] > 0
+    assert all(row['distance_mm'] > 0 for row in checks.values() if isinstance(row, dict))
+    checks['scope'] = ('Nominal component and hardware envelopes. The 16 mm driver body starts above '
+                       'the modeled head and does not represent a specific tool.')
+    return checks
+
+
 def main():
     global OUT, TMP, CARRIER_PCB, CARD_PCB
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path)
     parser.add_argument('--carrier-pcb',default=CARRIER_PCB,help='Carrier PCB path relative to the repository')
     parser.add_argument('--card-rfq', type=Path, help='Use the card PCB and assembly STEP in an A3 NTC or SPI quotation ZIP')
-    parser.add_argument('--carrier-rfq', type=Path, help='Use the verified carrier STEP in the B1.10 engineering ZIP')
+    parser.add_argument('--carrier-rfq', type=Path, help='Use the verified native PCB and carrier STEP in an engineering ZIP')
+    parser.add_argument('--carrier-population', choices=('MINI-3V3', 'CEM-AUX', 'MINI-3V3-CEM-AUX'),
+                        help='Select a profile inside the B1.11 assembly options ZIP')
     parser.add_argument('--skip-render',action='store_true')
     parser.add_argument('--skip-assembly-step',action='store_true')
     args=parser.parse_args()
+    if args.carrier_population and not args.carrier_rfq:
+        parser.error('--carrier-population requires --carrier-rfq')
     if args.carrier_pcb != CARRIER_PCB:
         if args.output is None:
             parser.error('--carrier-pcb requires --output to identify the assembly revision')
         TMP = TMP/Path(args.carrier_pcb).parent.name
     if args.card_rfq:
         TMP = TMP / args.card_rfq.stem.lower()
+    if args.carrier_population:
+        TMP = TMP / args.carrier_population.lower()
     CARRIER_PCB=args.carrier_pcb
+    carrier_revision = {'b1-source-power-good': 'B1.9', 'b1-12v-monitor': 'B1.10',
+                        'b1-cem-release-timer': 'B1.11'}.get(Path(CARRIER_PCB).parent.name, 'B1.2')
+    if args.carrier_population and carrier_revision != 'B1.11':
+        parser.error('--carrier-population requires a B1.11 --carrier-pcb')
     OUT=(args.output or OUT).resolve()
     OUT.mkdir(parents=True,exist_ok=True);TMP.mkdir(parents=True,exist_ok=True)
     (OUT/'vendor').mkdir(exist_ok=True)
@@ -499,7 +547,7 @@ def main():
         pi_file=TMP/PI_NAME
         if not pi_file.exists():pi_file.write_bytes(z.read(PI_NAME))
         (OUT/'vendor/PI5-LICENSE.txt').write_bytes(z.read('LICENSE.txt'))
-    meta,board_hash=pcb_metadata();assert meta['JH2']['xy'][0]-meta['JH1']['xy'][0]==92
+    carrier_path = ROOT / CARRIER_PCB
     # Current actual PCB geometry is exported read-only for this assembly.
     exported={}
     card_name = 'Low-profile A3'
@@ -531,15 +579,31 @@ def main():
         if thermal_refs:
             exported['card']['fitted_placement_count'] = len(fitted_card)
     if args.carrier_rfq:
-        step_member = 'Assembly/B1.10-assembly.step'
+        prefix = args.carrier_population + '/' if args.carrier_population else ''
+        step_member = prefix + f'Assembly/{carrier_revision}-assembly.step'
+        pcb_member = prefix + Path(CARRIER_PCB).as_posix()
         carrier_step = TMP / 'carrier-actual.step'
         with zipfile.ZipFile(args.carrier_rfq) as archive:
-            packaged_pcb = archive.read(Path(CARRIER_PCB).as_posix()).replace(b'\r\n', b'\n')
-            assert packaged_pcb == (ROOT / CARRIER_PCB).read_bytes().replace(b'\r\n', b'\n')
+            packaged_pcb = archive.read(pcb_member)
+            if args.carrier_population:
+                carrier_path = Path(archive.extract(pcb_member, TMP))
+                option_datum, _ = pcb_metadata(carrier_path)
+                base_datum, _ = pcb_metadata(ROOT / CARRIER_PCB)
+                assert option_datum == base_datum
+            else:
+                assert packaged_pcb.replace(b'\r\n', b'\n') == carrier_path.read_bytes().replace(b'\r\n', b'\n')
             carrier_step.write_bytes(archive.read(step_member))
+            cpl = archive.read(prefix + 'Assembly/CPL.csv').decode('utf-8-sig')
+        _, parts = read_step_instances(carrier_step)
+        assert set(parts) == {row['Ref'] for row in csv.DictReader(cpl.splitlines())}
         exported['carrier'] = {'package': args.carrier_rfq.resolve().relative_to(ROOT).as_posix(),
-                               'pcb': CARRIER_PCB, 'assembly_step': step_member,
-                               'pcb_sha256': board_hash, 'step_sha256': sha(carrier_step)}
+                               'pcb': pcb_member, 'assembly_step': step_member,
+                               'pcb_sha256': sha(carrier_path), 'step_sha256': sha(carrier_step),
+                               'fitted_placement_count': len(parts)}
+        if args.carrier_population:
+            exported['carrier']['population'] = args.carrier_population
+    meta, board_hash = pcb_metadata(carrier_path)
+    assert meta['JH2']['xy'][0] - meta['JH1']['xy'][0] == 92
     for name,file in [('carrier',CARRIER_PCB),('card',CARD_PCB)]:
         if name in exported:
             continue
@@ -575,10 +639,10 @@ def main():
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
-    revisions = {'b1-source-power-good': 'B1.9', 'b1-12v-monitor': 'B1.10'}
-    carrier_revision = revisions.get(Path(CARRIER_PCB).parent.name, 'B1.2')
-    if carrier_revision == 'B1.10':
+    if carrier_revision in ('B1.10', 'B1.11'):
         geometry_checks['underside_monitor'] = underside_monitor_checks(carrier_offset, meta)
+    if carrier_revision == 'B1.11':
+        geometry_checks['timer_and_options'] = b111_assembly_clearances(carrier_offset, meta)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]
     for ref in ('H3','H4','H5','H6'):

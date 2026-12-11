@@ -3,7 +3,7 @@
 | Gate | 시험 | 통과 조건 | 상태 |
 |---|---|---|---|
 | G0 | 개발환경 | GitHub 원격과 KiCad 프로젝트 재검사 | 확인 |
-| G1 | 호스트 | 정확한 슬롯/전력/기구 확인 및 테스트 endpoint 열거 | 미실행 |
+| G1 | 호스트 | 정확한 슬롯/전력/기구 확인 및 테스트 endpoint 열거 | B1.11 조립 모델의 체결·FFC 명목 간격 확인. X61 슬롯·전력, 실제 체결과 열거는 미실행. [조립 치수](bench-mechanical-design.md#b111-통합-실장-전체-조립) |
 | G2 | FPGA 도구 | 선택 부품용 endpoint 예제 bitstream 및 타이밍 보고서 | FPGA 소프트웨어 작업 범위 제외 |
 | G3 | 전체 회로 | 핀·전원·클럭 검토와 ERC, 넷리스트 대조 | A3·B1 ERC 및 회로도–PCB 불일치 0. 실제 전원·REFCLK 파형 미측정 |
 | G4 | PCB | 제조 stackup 확정, 미연결 0, 미해결 DRC 0, DFM 확인 | A3 NTC·B1.11 미연결·DRC 각 0. A3에서 보정 공구와 반경 손실을 적용한 3 mil 검토의 Type VII 70곳은 실제 공정 공차와 동일 패널 단면으로 확인한다. 실물 맞춤은 미실행이다. [A3 비아 후속 보강](manufacturing/a3-ntc-local-dfm.md#in2in4-후속-보강) · [B1.11 검증](data/b1-11-populations.json) |

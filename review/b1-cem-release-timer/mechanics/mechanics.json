@@ -1,0 +1,720 @@
+{
+  "revision": "M1",
+  "units": "mm",
+  "baseplate": {
+    "size": [
+      190,
+      235,
+      3
+    ],
+    "material": "6061-T6",
+    "xy_tolerance": 0.1,
+    "thickness_tolerance": 0.15,
+    "flatness": 0.3
+  },
+  "input_pcbs": {
+    "card": {
+      "package": "review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip",
+      "pcb": "Hardware/Card/x61_accel.kicad_pcb",
+      "assembly_step": "Assembly/A3-NTC-assembly.step",
+      "pcb_sha256": "13e0c5a9f3a10296a9dd8e7ecb8548be6ff74c0058d33e15206982226d939f7e",
+      "step_sha256": "4eff8795439869ae3002a17e5fe2951edb7397b23bd0fb4db1d2e37b0860fb0b",
+      "fitted_placement_count": 286
+    },
+    "carrier": {
+      "package": "review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+      "pcb": "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb",
+      "assembly_step": "MINI-3V3-CEM-AUX/Assembly/B1.11-assembly.step",
+      "pcb_sha256": "fa614795abcb74e5a659f349f484b4de1e2f0d8e2652e0cce9cc9dc4f18187bb",
+      "step_sha256": "d9b20d74010a74ce1e1a8676ca2aa2eab22482c4fffb5cc933c1cdc6a094703e",
+      "fitted_placement_count": 127,
+      "population": "MINI-3V3-CEM-AUX"
+    }
+  },
+  "bench_footprint_locations": {
+    "H1": {
+      "xy": [
+        69.9,
+        83.95
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_2.7mm_M2.5"
+    },
+    "JH2": {
+      "xy": [
+        174.0,
+        153.0
+      ],
+      "angle": 0.0,
+      "footprint": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal"
+    },
+    "JC1": {
+      "xy": [
+        195.0,
+        137.0
+      ],
+      "angle": 0.0,
+      "footprint": "PCIE_Samtec_164_02_F_D_TH"
+    },
+    "H5": {
+      "xy": [
+        64.0,
+        164.0
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_3.2mm_M3"
+    },
+    "JH1": {
+      "xy": [
+        82.0,
+        153.0
+      ],
+      "angle": 0.0,
+      "footprint": "Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal"
+    },
+    "H4": {
+      "xy": [
+        206.0,
+        64.0
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_3.2mm_M3"
+    },
+    "JM1": {
+      "xy": [
+        82.0,
+        132.0
+      ],
+      "angle": 0.0,
+      "footprint": "MiniPCIe_TE_2041262_1_H6_8"
+    },
+    "H2": {
+      "xy": [
+        94.1,
+        83.95
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_2.7mm_M2.5"
+    },
+    "H6": {
+      "xy": [
+        206.0,
+        164.0
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_3.2mm_M3"
+    },
+    "H3": {
+      "xy": [
+        64.0,
+        64.0
+      ],
+      "angle": 0.0,
+      "footprint": "MountingHole_3.2mm_M3"
+    }
+  },
+  "holes": [
+    {
+      "id": "H3",
+      "kind": "carrier M3",
+      "x": 24.0,
+      "y": 216.0,
+      "d": 3.4
+    },
+    {
+      "id": "H4",
+      "kind": "carrier M3",
+      "x": 166.0,
+      "y": 216.0,
+      "d": 3.4
+    },
+    {
+      "id": "H5",
+      "kind": "carrier M3",
+      "x": 24.0,
+      "y": 116.0,
+      "d": 3.4
+    },
+    {
+      "id": "H6",
+      "kind": "carrier M3",
+      "x": 166.0,
+      "y": 116.0,
+      "d": 3.4
+    },
+    {
+      "id": "MINI-P1",
+      "kind": "Pi5 M2.5 slot",
+      "x": 15.5,
+      "y": 96.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "MINI-P2",
+      "kind": "Pi5 M2.5 slot",
+      "x": 15.5,
+      "y": 38.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "MINI-P3",
+      "kind": "Pi5 M2.5 slot",
+      "x": 64.5,
+      "y": 96.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "MINI-P4",
+      "kind": "Pi5 M2.5 slot",
+      "x": 64.5,
+      "y": 38.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "CEM-P1",
+      "kind": "Pi5 M2.5 slot",
+      "x": 107.5,
+      "y": 96.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "CEM-P2",
+      "kind": "Pi5 M2.5 slot",
+      "x": 107.5,
+      "y": 38.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "CEM-P3",
+      "kind": "Pi5 M2.5 slot",
+      "x": 156.5,
+      "y": 96.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "CEM-P4",
+      "kind": "Pi5 M2.5 slot",
+      "x": 156.5,
+      "y": 38.5,
+      "d": 2.8,
+      "slot": 2.0
+    },
+    {
+      "id": "F1",
+      "kind": "M4 rubber foot",
+      "x": 8,
+      "y": 8,
+      "d": 4.5
+    },
+    {
+      "id": "F2",
+      "kind": "M4 rubber foot",
+      "x": 182,
+      "y": 8,
+      "d": 4.5
+    },
+    {
+      "id": "F3",
+      "kind": "M4 rubber foot",
+      "x": 8,
+      "y": 227,
+      "d": 4.5
+    },
+    {
+      "id": "F4",
+      "kind": "M4 rubber foot",
+      "x": 182,
+      "y": 227,
+      "d": 4.5
+    },
+    {
+      "id": "B1",
+      "kind": "bracket M4",
+      "x": 173,
+      "y": 133,
+      "d": 4.5
+    },
+    {
+      "id": "B2",
+      "kind": "bracket M4",
+      "x": 173,
+      "y": 153,
+      "d": 4.5
+    },
+    {
+      "id": "T1",
+      "kind": "cable tie anchor M3",
+      "x": 28,
+      "y": 108,
+      "d": 3.4
+    },
+    {
+      "id": "T2",
+      "kind": "cable tie anchor M3",
+      "x": 56,
+      "y": 108,
+      "d": 3.4
+    },
+    {
+      "id": "T3",
+      "kind": "cable tie anchor M3",
+      "x": 120,
+      "y": 108,
+      "d": 3.4
+    },
+    {
+      "id": "T4",
+      "kind": "cable tie anchor M3",
+      "x": 148,
+      "y": 108,
+      "d": 3.4
+    }
+  ],
+  "pi_source": "https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-010083-CA-1-rpi-5%203D%20STEP%20-%20No%20Graphics%20small%20file.zip",
+  "pi_drawing": "https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf",
+  "pi_pcie_spec": "https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf",
+  "pi_zip_sha256": "6841637b4cfa97637bf34b529bfe896f24d9634b2c40b57a156781f55d88f06f",
+  "pi_step_sha256": "78164070c1cc7ab854382950d2e85926c6e35432f1e5a146b733397a7c6afb44",
+  "pi_license": "MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained",
+  "pi_original_bounds": [
+    -0.45,
+    -1.63035,
+    -1.45,
+    88.05,
+    56.0,
+    17.526
+  ],
+  "carrier_original_pcb_z": [
+    0.0,
+    1.4942
+  ],
+  "card_original_pcb_z": [
+    0.0,
+    0.9488
+  ],
+  "mini_support_height": 4.35,
+  "mini_support_tolerance": 0.05,
+  "assemblies": [
+    {
+      "id": "mini",
+      "pi_pose": [
+        12.0,
+        100.0,
+        12.97
+      ],
+      "pi_rotation_z_deg": -90,
+      "ffc": {
+        "port": "JH1",
+        "external_centerline_mm": 39.0183,
+        "end_insertion_allowance_mm": 8.0,
+        "total_allocated_mm": 47.0183,
+        "nominal_cable_length_mm": 50,
+        "bend_radius_mm": 6.0,
+        "connector_datum_uncertainty": "Pi nominal model; FH12 mating datum/contact-height from stock package. Validate exact cable insertion lengths and both connector tolerances before ordering cable.",
+        "path_kind": "routing envelope, not vendor cable CAD"
+      },
+      "views": [
+        "assembly-mini-oblique.png",
+        "assembly-mini-top.png"
+      ],
+      "assembly_export": "assembly-mini.step.zip"
+    },
+    {
+      "id": "cem",
+      "pi_pose": [
+        104.0,
+        100.0,
+        12.97
+      ],
+      "pi_rotation_z_deg": -90,
+      "ffc": {
+        "port": "JH2",
+        "external_centerline_mm": 39.0183,
+        "end_insertion_allowance_mm": 8.0,
+        "total_allocated_mm": 47.0183,
+        "nominal_cable_length_mm": 50,
+        "bend_radius_mm": 6.0,
+        "connector_datum_uncertainty": "Pi nominal model; FH12 mating datum/contact-height from stock package. Validate exact cable insertion lengths and both connector tolerances before ordering cable.",
+        "path_kind": "routing envelope, not vendor cable CAD"
+      },
+      "views": [
+        "assembly-cem-oblique.png",
+        "assembly-cem-top.png"
+      ],
+      "assembly_export": "assembly-cem.step.zip"
+    }
+  ],
+  "limitations": [
+    "Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.",
+    "FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.",
+    "Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.",
+    "CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.",
+    "Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.",
+    "No enclosure or active cooler is modeled; CPU/port service volumes remain open."
+  ],
+  "carrier_revision": "B1.11",
+  "geometry_checks": {
+    "pi_mount_holes_step_verified": [
+      [
+        3.5,
+        3.5
+      ],
+      [
+        3.5,
+        52.5
+      ],
+      [
+        61.5,
+        3.5
+      ],
+      [
+        61.5,
+        52.5
+      ]
+    ],
+    "pi_mount_hole_diameter_mm": 2.7,
+    "pi_nominal_lowest_model_to_plate_mm": 8.52,
+    "carrier_nominal_lowest_model_to_plate_mm": 6.3002,
+    "carrier_exported_dielectric_body_mm": 1.4942,
+    "card_exported_dielectric_body_mm": 0.9488,
+    "nominal_finished_pcb_thickness_mm": {
+      "carrier": 1.6,
+      "card": 1.0
+    },
+    "step_body_note": "Default KiCad STEP excludes conductor/mask layers. Its dielectric body thickness is not the finished PCB thickness or a tolerance certificate.",
+    "validation_scope": "OCP solid validity, mounting datums and vertical base clearance. Local Mini interface results exclude production tolerances and physical fit.",
+    "mini_card_support_alignment": {
+      "source_holes_kicad_mm": [
+        {
+          "xy": [
+            102.9,
+            72.9
+          ],
+          "drill": [
+            2.6,
+            2.6
+          ]
+        },
+        {
+          "xy": [
+            127.1,
+            72.9
+          ],
+          "drill": [
+            2.6,
+            2.6
+          ]
+        }
+      ],
+      "support_centers_plate_mm": [
+        [
+          29.9,
+          196.05
+        ],
+        [
+          54.1,
+          196.05
+        ]
+      ],
+      "translation_xy_mm": [
+        -73.0,
+        268.95
+      ],
+      "design_screw_diameter_mm": 2.0,
+      "minimum_nominal_radial_clearance_mm": 0.3,
+      "minimum_radial_clearance_at_card_hole_size_limit_mm": 0.25
+    },
+    "mini_mated_interface": {
+      "fitted_card_models": 286,
+      "fitted_carrier_models": 127,
+      "scope": "Nominal STEP geometry. JM1 is one solid in the vendor model; contact spring travel and cam-in fit require a physical check.",
+      "te_card_centerline_from_carrier_mm": 4.85,
+      "card_lowest_to_carrier_laminate_plane_mm": 3.015,
+      "card_edge_depth_past_modeled_mouth_mm": 4.5,
+      "card_dielectric_to_jm1_common_volume_mm3": 2.2478,
+      "card_components_to_jm1": {
+        "probe": "R120",
+        "obstacle": "JM1",
+        "distance_mm": 1.2007
+      },
+      "card_to_other_carrier_components": {
+        "probe": "laminate",
+        "obstacle": "JU1",
+        "distance_mm": 6.9476
+      },
+      "support_hardware": {
+        "H1": {
+          "spacer_to_card_components": {
+            "probe": "spacer",
+            "obstacle": "R133",
+            "distance_mm": 1.2947
+          },
+          "head_and_washer_envelope_to_card_components": {
+            "probe": "cap",
+            "obstacle": "U9",
+            "distance_mm": 1.1437
+          },
+          "nut_and_washer_envelope_to_carrier_components": {
+            "probe": "nut",
+            "obstacle": "R7",
+            "distance_mm": 39.0951
+          }
+        },
+        "H2": {
+          "spacer_to_card_components": {
+            "probe": "spacer",
+            "obstacle": "C130",
+            "distance_mm": 1.6835
+          },
+          "head_and_washer_envelope_to_card_components": {
+            "probe": "cap",
+            "obstacle": "U30",
+            "distance_mm": 0.9462
+          },
+          "nut_and_washer_envelope_to_carrier_components": {
+            "probe": "nut",
+            "obstacle": "R7",
+            "distance_mm": 15.0345
+          }
+        }
+      },
+      "top_fastener_envelope_mm": {
+        "diameter": 5.0,
+        "height": 2.4
+      },
+      "underside_fastener_envelope_mm": {
+        "diameter": 5.0,
+        "height": 3.0
+      },
+      "thermal_assembly": {
+        "fitted_references": [
+          "TH1",
+          "U44",
+          "U45",
+          "C151",
+          "C169",
+          "C170",
+          "C171",
+          "R167",
+          "R172",
+          "R173",
+          "R174",
+          "R175",
+          "R176",
+          "R177",
+          "R178",
+          "R179"
+        ],
+        "to_carrier_laminate_plane_mm": {
+          "TH1": 3.915,
+          "U44": 3.635,
+          "U45": 3.445,
+          "C151": 3.965,
+          "C169": 3.965,
+          "C170": 3.765,
+          "C171": 3.765,
+          "R167": 3.915,
+          "R172": 5.3838,
+          "R173": 3.915,
+          "R174": 3.915,
+          "R175": 3.915,
+          "R176": 5.3838,
+          "R177": 5.3838,
+          "R178": 5.3838,
+          "R179": 3.915
+        },
+        "to_carrier_components_or_mini_supports": {
+          "TH1": {
+            "probe": "TH1",
+            "obstacle": "JM1",
+            "distance_mm": 16.0662
+          },
+          "U44": {
+            "probe": "U44",
+            "obstacle": "JM1",
+            "distance_mm": 12.5433
+          },
+          "U45": {
+            "probe": "U45",
+            "obstacle": "JU1",
+            "distance_mm": 8.7027
+          },
+          "C151": {
+            "probe": "C151",
+            "obstacle": "JU1",
+            "distance_mm": 8.6482
+          },
+          "C169": {
+            "probe": "C169",
+            "obstacle": "JM1",
+            "distance_mm": 10.4381
+          },
+          "C170": {
+            "probe": "C170",
+            "obstacle": "JM1",
+            "distance_mm": 17.1792
+          },
+          "C171": {
+            "probe": "C171",
+            "obstacle": "JM1",
+            "distance_mm": 11.4254
+          },
+          "R167": {
+            "probe": "R167",
+            "obstacle": "JM1",
+            "distance_mm": 16.2777
+          },
+          "R172": {
+            "probe": "R172",
+            "obstacle": "JU1",
+            "distance_mm": 10.2002
+          },
+          "R173": {
+            "probe": "R173",
+            "obstacle": "JU1",
+            "distance_mm": 7.8387
+          },
+          "R174": {
+            "probe": "R174",
+            "obstacle": "JU1",
+            "distance_mm": 8.6862
+          },
+          "R175": {
+            "probe": "R175",
+            "obstacle": "JU1",
+            "distance_mm": 11.9774
+          },
+          "R176": {
+            "probe": "R176",
+            "obstacle": "JU1",
+            "distance_mm": 11.2892
+          },
+          "R177": {
+            "probe": "R177",
+            "obstacle": "JU1",
+            "distance_mm": 10.2803
+          },
+          "R178": {
+            "probe": "R178",
+            "obstacle": "JU1",
+            "distance_mm": 7.9725
+          },
+          "R179": {
+            "probe": "R179",
+            "obstacle": "JM1",
+            "distance_mm": 11.4002
+          }
+        }
+      }
+    },
+    "source_warning_connector": {
+      "header_step_bounds_on_plate_mm": [
+        119.85,
+        212.050001,
+        11.285,
+        127.25,
+        217.800001,
+        21.685
+      ],
+      "JST_mated_height_above_pcb_mm": 9.8,
+      "allocated_service_height_above_pcb_mm": 20.0,
+      "vertical_plug_envelope_to_fitted_carrier": {
+        "probe": "JG1 insertion",
+        "obstacle": "JP2",
+        "distance_mm": 2.4843
+      },
+      "wire_exit_envelope_to_fitted_carrier": {
+        "probe": "JG1 wire exit",
+        "obstacle": "JP2",
+        "distance_mm": 3.3498
+      },
+      "service_exit_direction": "Positive plate Y, across the nearest carrier edge",
+      "scope": "Nominal open-bench CAD envelope. Confirm plug grip, exact lead bend, and cover clearance on hardware."
+    },
+    "underside_monitor": {
+      "underside_fitted_references": [
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "R44",
+        "R61",
+        "R62",
+        "R65",
+        "U18",
+        "U19",
+        "U20",
+        "U21",
+        "R66"
+      ],
+      "per_component_to_baseplate_top_mm": {
+        "C25": 9.2208,
+        "C26": 9.2208,
+        "C27": 9.5208,
+        "C28": 9.2208,
+        "C29": 9.2208,
+        "R44": 9.5708,
+        "R61": 9.5708,
+        "R62": 9.5708,
+        "R65": 9.5708,
+        "U18": 8.6708,
+        "U19": 8.4708,
+        "U20": 8.2708,
+        "U21": 8.4708,
+        "R66": 9.5708
+      },
+      "nearest_6mm_carrier_standoff": {
+        "probe": "R66",
+        "obstacle": "H4",
+        "distance_mm": 5.0946
+      }
+    },
+    "timer_and_options": {
+      "R66_to_baseplate_top_mm": 9.5708,
+      "R66_to_6mm_standoff": {
+        "probe": "R66",
+        "obstacle": "H4",
+        "distance_mm": 5.0946
+      },
+      "top_changed_parts_to_6mm_screw_head": {
+        "probe": "C30",
+        "obstacle": "H4",
+        "distance_mm": 1.0804
+      },
+      "top_changed_parts_to_16mm_driver_envelope": {
+        "probe": "U22",
+        "obstacle": "H4",
+        "distance_mm": 1.365
+      },
+      "timer_to_nearest_fitted_component": {
+        "probe": "U22",
+        "obstacle": "R67",
+        "distance_mm": 1.35
+      },
+      "assembly_option_to_nearest_fitted_component": {
+        "probe": "R47",
+        "obstacle": "U11",
+        "distance_mm": 1.2803
+      },
+      "scope": "Nominal component and hardware envelopes. The 16 mm driver body starts above the modeled head and does not represent a specific tool."
+    }
+  },
+  "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
+  "assembly_deliverables_sha256": {
+    "assembly-mini.step.zip": "a0795fc1dada8d5468511e6162841a6fb46e82752115d1ba3032ecb34c55809e",
+    "assembly-mini-oblique.png": "ef3c48b3920c706fcbe806e743f76e6f430ebf82ecbf64c8cff851ffdde06e00",
+    "assembly-mini-top.png": "93383eeb76cb2aba8200fcfd1bd02adbf51f823a67b57499e02c16c8378adc55",
+    "assembly-cem.step.zip": "f02a478e6f96072568feabb7e040716d57faf705c13a0ebf07728b6b131d5169",
+    "assembly-cem-oblique.png": "1986f910cfd89a8a6ebcf32e47eca5a72e33bd6427d5d580ddb9a048b9ffc099",
+    "assembly-cem-top.png": "50c5a2e6a1b1e394ed3ae11442b0832e76266c34c0141ecd27d02f291ec5aea1"
+  },
+  "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
+}

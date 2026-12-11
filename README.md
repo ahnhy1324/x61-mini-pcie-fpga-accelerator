@@ -24,7 +24,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **B1.11 CEM 리셋 비교판**은 일반 PCIe 소켓의 리셋 해제용 U22를 기존 4층 기판에 추가했습니다. U12와 U22의 해제 경로는 계산상 131.17–159.32 ms이며 Pi 5의 첫 링크와 전원 복귀는 초도품에서 검증합니다. [회로·CAM·3D 검토](review/index.html#b1-11-cem-release) · [KiCad와 제조 ZIP](review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip) · [시간 계산과 초도 시험](docs/manufacturing/b1-cem-release-timer.md)
 
-B1.11의 통합 조립은 A3를 3.3 V로 시험하고, FFC를 옮겨 3.3 Vaux가 필요한 일반 PCIe 카드도 시험할 수 있도록 구성했습니다. 기본형과 동박·드릴을 공유하며 선택한 조합의 상면 스텐실과 BOM·CPL을 사용합니다. [실장 및 전원 연결표](docs/manufacturing/b1-11-populations.md) · [B1.11 옵션 제조 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)
+B1.11의 통합 조립은 A3를 3.3 V로 시험하고, FFC를 옮겨 3.3 Vaux가 필요한 일반 PCIe 카드도 시험할 수 있도록 구성했습니다. 기본형과 동박·드릴을 공유하며 선택한 조합의 상면 스텐실과 BOM·CPL을 사용합니다. [실장 및 전원 연결표](docs/manufacturing/b1-11-populations.md) · [B1.11 옵션 제조 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [두 소켓의 전체 조립과 체결 치수](docs/bench-mechanical-design.md#b111-통합-실장-전체-조립) · [캐리어 제작비 추정](docs/manufacturing/b1-11-quote.md)
 
 A3 NTC와 B1.10의 커넥터 핀을 두 제작 ZIP에서 대조했고, Mini 조립 STEP을 현재 NTC 초도판으로 갱신했습니다. [NTC판 체결·3D](docs/bench-mechanical-design.md#b110-전체-조립) · [핀 대조 및 초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
 
@@ -60,7 +60,7 @@ KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-AR
 | 자료 | 내용 |
 |---|---|
 | [USB-C 하드웨어](docs/usb-c-hardware-design.md) · [전원 선택](docs/card-source-selection.md) | 카드 내 포트·브리지·보호·전류 허가·역류 방지 |
-| [정밀 전원 설계](docs/card-power-design.md) · [과열 보호](docs/thermal-environment-design.md) | 전원 감시, U42 국부 60°C 차단·50°C 복귀, FPGA 접합 75°C 검증 목표 |
+| [정밀 전원 설계](docs/card-power-design.md) · [과열 보호](docs/thermal-environment-design.md) | A3 NTC TH1 기본 59.8°C 차단·49.8°C 복귀, R173 교체 옵션, FPGA 접합 75°C 검증 목표 |
 | [EMI·노이즈 기하 검사](docs/emi-noise-layout.md) · [전원 기동 시간](docs/power-startup-timing.md) | SW/감지선·기준면·실제 접지 경로 및 cold-boot 확인 조건 |
 | [저상형 A3 제작·조립 견적](docs/manufacturing/a3-tps3898-rfq.md) · [TPS2553·B1 가격 기록](docs/manufacturing-estimate.md) | 5·10·20장 예산과 가공·조립 검토 범위 |
 | [A3 PCIe 배선·REFCLK](docs/a3-pcie-signal-review.md) | 외층 차동 거리, 접지 귀환 비아, X61 종단과 계측 |

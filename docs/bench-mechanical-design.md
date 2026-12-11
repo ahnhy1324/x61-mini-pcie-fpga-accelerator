@@ -1,6 +1,6 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-현행 B1.10 Mini 조립에는 A3 NTC 초도판을 사용한다. 조립 모델의 부품 286개를 견적 ZIP의 실장 좌표 목록과 대조했다. [A3 NTC 카드 단독 STEP·실장 자료](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
+현행 B1.11 통합 실장과 B1.10 리셋 대조군의 Mini 조립에는 A3 NTC 초도판을 사용한다. 조립 모델의 부품 286개를 견적 ZIP의 실장 좌표 목록과 대조했다. [A3 NTC 카드 단독 STEP·실장 자료](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
 
 캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
 
@@ -10,13 +10,32 @@ B1.4에서는 캐리어의 새 Mini 감시 부품을 장착 A3, 체결 외형 �
 
 B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm 체결 외형의 명목 간격을 확인했다. [B1.5 STEP 검증](data/b1-aux-mechanical.json) · [B1.5 캐리어 및 조립 STEP](manufacturing/b1-aux-monitor.md)
 
+## B1.11 통합 실장 전체 조립
+
+통합 옵션의 캐리어 부품 **127개**와 A3 NTC의 부품 **286개**를 각각 배치 좌표 파일의 참조 번호와 대조했다. 두 소켓, 두 FFC 입력과 여섯 체결홀의 보드 기준 좌표는 B1.11 기본형과 일치했다. M1 베이스의 22개 구멍과 190 × 235 × 3 mm 외형도 기존 도면을 그대로 사용한다. 두 전체 STEP을 다시 불러와 베이스와 브래킷을 포함한 외형의 범위가 X 0–190 mm, Y 0–235 mm, Z −8–153 mm로 일치하는 것을 확인했다. [B1.11 통합 실장 제조 자료](manufacturing/b1-11-populations.md) · [조립 검토 화면](../review/index.html#b1-11-cem-release)
+
+| 확인 위치 | 명목 STEP 최소 간격 |
+| --- | ---: |
+| 하면 R66과 베이스 상면 / H4 Ø6 mm 지지대 | 9.5708 / 5.0946 mm |
+| 상면 C30과 H4 Ø6 mm·높이 2.4 mm 나사 머리 외형 | 1.0804 mm |
+| 상면 U22와 H4의 Ø16 mm 수직 공구 외형 | 1.365 mm |
+| U22와 R67 / 옵션 저항 R47과 U11 | 1.3500 / 1.2803 mm |
+| A3 R120과 Mini 소켓 JM1 / A3 U30과 H2 Ø5 mm 머리 외형 | 1.2007 / 0.9462 mm |
+| A3 U45 / TH1과 캐리어 PCB 상면 | 3.445 / 3.915 mm |
+
+FFC는 두 Pi 고정 위치 모두 삽입분 8 mm를 포함해 **47.0183 mm**를 할당했다. 50 mm 길이에서 남는 명목 여유는 **2.9817 mm**다. 무전원 조립에서 케이블 두께·접점 방향·삽입 깊이와 래치 접근성을 확인한다. JM1의 단일 솔리드 모델은 A3 삽입부 라미네이트와 2.2478 mm³ 겹친다. 실제 소켓의 접점 자국과 착좌 상태를 확인한다. CEM 그림 속 반투명 카드는 짧은 카드의 공간 확인용이며, 실제 카드의 브래킷 체결과 하중은 시제품에서 확인한다. [Pi 5 FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=8)
+
+- Mini 조립 [STEP ZIP](../review/b1-cem-release-timer/mechanics/assembly-mini.step.zip) · [사시도](../review/b1-cem-release-timer/mechanics/assembly-mini-oblique.png) · [평면도](../review/b1-cem-release-timer/mechanics/assembly-mini-top.png)
+- 일반 PCIe 조립 [STEP ZIP](../review/b1-cem-release-timer/mechanics/assembly-cem.step.zip) · [사시도](../review/b1-cem-release-timer/mechanics/assembly-cem-oblique.png) · [평면도](../review/b1-cem-release-timer/mechanics/assembly-cem-top.png)
+- [부품 간격·체결·FFC 계산](../review/b1-cem-release-timer/mechanics/mechanics.json) · [캐리어 제작비 추정](manufacturing/b1-11-quote.md)
+
 ## B1.10 전체 조립
 
 Mini 위치에 **A3 NTC 견적 ZIP의 286개 실장 STEP**과 **B1.10 공정 검토 ZIP의 캐리어 STEP**을 사용했다. A3의 Ø2.60 mm 체결홀과 B1.10 H1/H2 두 중심은 일치한다. JM1과 카드 부품의 최소 간격은 R120 쪽 **1.2007 mm**, H2에서 Ø5 mm 나사 머리·와셔 외형과 U30 간격은 **0.9462 mm**다. 새 열 보호 부품 16개 중 캐리어 기판 상면에 가장 가까운 것은 U45로 **3.445 mm**다. TH1은 같은 기준에서 **3.915 mm**이며 R173과 가장 가까운 캐리어 부품 JU1의 명목 거리는 **7.8387 mm**다. JM1 공급사 모델은 하나의 솔리드이며 삽입부에서 카드 기판과 2.2478 mm³가 겹친다. 접점 이동, 삽입 자국과 체결 후 휨은 실물에서 확인한다. [NTC 장착 STEP](../review/b1-12v-monitor/mechanics/assembly-mini.step.zip) · [Mini 간격 산출값](../review/b1-12v-monitor/mechanics/mechanics.json) · [검토 화면](../review/index.html#b1-12v-monitor)
 
 CEM 조립에는 Pi 5, B1.10 캐리어, 베이스와 브래킷을 포함한다. 캐리어 하면 감지부와 베이스의 최소 간격은 U20 아래 **8.2708 mm**이고 Ø6 mm 스탠드오프까지는 U19–H4 사이 **27.0382 mm**다. FFC 경로의 명목 할당은 Mini와 CEM 모두 **47.0183 mm**다. 50 mm 이하의 90 Ω FFC 조건과 실제 커넥터 삽입 길이를 조립 때 확인한다. [CEM 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-cem.step.zip) · [CEM과 베이스 간격](../review/b1-12v-monitor/mechanics/mechanics.json) · [Pi 5 FFC 사양](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=8)
 
-하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. 현행 Mini·CEM 조립에 새 C27 위치와 상면 U13의 SOT-23-6 모델을 반영했다. 실제 U13의 높이 상한은 1.45 mm다. [TI DBV 패키지 도면](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=33)
+하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. B1.10 Mini·CEM 조립에 새 C27 위치와 상면 U13의 SOT-23-6 모델을 반영했다. 실제 U13의 높이 상한은 1.45 mm다. [TI DBV 패키지 도면](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=33)
 
 ## B1.9 전체 조립과 JG1 작업 공간
 

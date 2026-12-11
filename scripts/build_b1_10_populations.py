@@ -356,6 +356,7 @@ def build(cli, source, destination, work, *, timer=False, step_python=None, repo
             for old, new in (
                 (b'../../review/', repo + b'review/'),
                 (b'../a3-b1-bring-up.md', repo + b'docs/a3-b1-bring-up.md'),
+                (b'../bench-mechanical-design.md', repo + b'docs/bench-mechanical-design.md'),
                 (b'b1-cem-release-timer.md', repo + b'docs/manufacturing/b1-cem-release-timer.md'),
                 (b'../data/b1-11-populations.json', b'Verification/populations.json'),
             ):

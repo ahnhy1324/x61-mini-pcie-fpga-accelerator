@@ -4,7 +4,7 @@
 
 첫 화면의 A3 SPI 초도판에는 17장 회로도와 레이어별 아트웍이 있습니다. PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 최신 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 SPI 초도판 화면](../review/index.html#current-a3) · [KiCad·제조·견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)
 
-[B1.11 리셋 비교판](../review/index.html#b1-11-cem-release)에서 10장 회로도와 타이머 주변의 Gerber, 기본형과 세 가지 실장 조합의 제조 파일을 엽니다. B1.10의 검토 화면에는 U18·C27, U13과 TP5의 CAM 확대, Mini·CEM 전체 조립 STEP이 있습니다. [B1.11 전원 실장표](manufacturing/b1-11-populations.md) · [B1.10 검토](../review/index.html#b1-12v-monitor) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
+[B1.11 리셋 비교판](../review/index.html#b1-11-cem-release)에서 10장 회로도와 타이머 주변의 Gerber, 기본형과 세 가지 실장 조합의 제조 파일, 두 Pi 위치의 통합 실장 STEP과 제작비 추정을 엽니다. B1.10의 검토 화면에는 U18·C27, U13과 TP5의 CAM 확대, Mini·CEM 전체 조립 STEP이 있습니다. [B1.11 전원 실장표](manufacturing/b1-11-populations.md) · [B1.10 검토](../review/index.html#b1-12v-monitor) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 
@@ -93,14 +93,15 @@ USB 전원 프로브 지도는 현행 A3 SPI 초도 ZIP의 Gerber·넷리스트�
 
 R131 비교 회로와 제조 대조 자료는 KiCad Python에서 `scripts/stage_a3_first_article_sourcing.py build/a3-usb-rework --usb-only --kicad-cli <경로>`로 만듭니다. 표준 초도 ZIP의 `Checks/net.xml`을 기준으로 일반 Python에서 `check_a3_usb_startup.py <넷리스트> docs/data/a3-usb-startup.json --overlap-output docs/data/a3-usb-charge-overlap.json`과 `render_a3_usb_charge_overlap.py <넷리스트> review/assets/manufacturing/a3-usb-charge-overlap.svg`를 실행한 뒤 견적 ZIP을 갱신합니다. [R131 비교 시험](manufacturing/a3-usb-r131-rework.md)
 
-기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 아래 명령을 사용합니다. B1.10과 A3 NTC의 공개 패키지 안에 있는 STEP을 직접 불러옵니다. 생성한 `assembly-*.png`, `assembly-*.step.zip`, `mechanics.json`을 `review/b1-12v-monitor/mechanics`에 반영한 뒤 통합 화면을 갱신합니다. [B1.10 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b110-전체-조립)
+기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 아래 명령을 사용합니다. B1.11 통합 실장과 A3 NTC의 공개 패키지 안에 있는 STEP을 직접 불러옵니다. 생성한 `assembly-*.png`, `assembly-*.step.zip`, `mechanics.json`을 `review/b1-cem-release-timer/mechanics`에 반영한 뒤 통합 화면을 갱신합니다. [B1.11 통합 조립 및 기구 수치](bench-mechanical-design.md#b111-통합-실장-전체-조립)
 
 ```sh
 python scripts/build_bench_mechanics.py \
-  --carrier-pcb hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb \
-  --carrier-rfq review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip \
+  --carrier-pcb hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb \
+  --carrier-rfq review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip \
+  --carrier-population MINI-3V3-CEM-AUX \
   --card-rfq review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip \
-  --output build/b1-10-ntc-mechanics
+  --output build/b1-11-full-assembly
 ```
 
 두 제품의 커넥터·전원 핀 대조는 KiCad Python으로 `scripts/check_a3_ntc_b1_interface.py --output docs/data/a3-ntc-b1-10-interface.json`을 실행합니다.

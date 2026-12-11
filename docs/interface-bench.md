@@ -37,7 +37,7 @@ flowchart LR
 
 B1.11은 U12와 상승 에지만 지연하는 U22로 소켓 리셋 해제 시각을 좁혔다. B1.10 기본 조립의 전원·소켓 위치와 고속 경로를 공유한다. Pi 5와 U5의 전원 선행 조건, 첫 링크, 전원 상실을 초도품에서 확인한다. [회로와 시험 절차](manufacturing/b1-cem-release-timer.md) · [KiCad·CAM·STEP](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip)
 
-`MINI-3V3-CEM-AUX` 조합은 Mini에 JP1.2의 3.3 V만 사용하고 CEM에는 JP2.2/.3/.4의 주전원과 AUX를 사용한다. 같은 보드에서 Pi FFC를 소켓별 한 곳에 연결해 시험한다. [B1.11 옵션별 실장과 전원](manufacturing/b1-11-populations.md)
+`MINI-3V3-CEM-AUX` 조합은 Mini에 JP1.2의 3.3 V만 사용하고 CEM에는 JP2.2/.3/.4의 주전원과 AUX를 사용한다. 같은 보드에서 Pi FFC를 소켓별 한 곳에 연결해 시험한다. [B1.11 옵션별 실장과 전원](manufacturing/b1-11-populations.md) · [통합 실장 3D와 체결 치수](bench-mechanical-design.md#b111-통합-실장-전체-조립)
 
 ## B1.10 일반 PCIe의 12 V 감지
 

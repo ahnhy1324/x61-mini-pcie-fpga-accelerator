@@ -1,6 +1,6 @@
 # A3 초도 제작·조달 예산과 B1.9 이력
 
-현행 벤치의 기준은 B1.10이다. 이 문서의 B1.9 금액은 단면 실장 이력으로 보관하며, 현행 양면 실장 120개와 U13 품번을 적용한 계획값은 B1.10 문서와 견적 화면에 있다. [B1.10 현행 수량별 예산](b1-12v-monitor.md#조달과-양면-조립-견적) · [통합 가격 화면](../../review/manufacturing.html#current-budget)
+현행 벤치 예산은 B1.11 통합 실장의 장당 127개 배치로 계산한다. B1.10은 양면 실장 기준액이며 이 문서의 B1.9 금액은 단면 실장 이력이다. [B1.11 수량별 예산](b1-11-quote.md) · [B1.10 기준액](b1-12v-monitor.md#조달과-양면-조립-견적) · [통합 가격 화면](../../review/manufacturing.html#current-budget)
 
 현행 A3 60 Ω 초도판과 B1.9의 구매 BOM을 CPL과 대조했다. A3는 장당 **273개 실장·90개 주문 품번**, B1.9는 **108개 실장·55개 주문 품번**이다. 5·10·20장 구매액에는 확인된 MOQ, 주문 배수와 단가 구간을 적용했다. A3의 R17·R19에는 12월 11일에 확인한 470 Ω 컷테이프 단가를, 기타 부품에는 기존 공개 단가를 적용했다. [A3 초도 견적 ZIP](../../review/a3-60r-first-article-rfq.zip) · [B1.9 제작 검토 ZIP](../../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [A3 공개 단가](current-bom-price-observations.json) · [B1.9 추가 단가](b1-9-price-observations.json)
 
