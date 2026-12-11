@@ -60,8 +60,8 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. 하면의 NTC와 비교기를 사용하며, 고온 차단 및 복귀 온도는 실장 저항을 바꿔 조정할 수 있습니다.</p>
 <figure><img src="a3-ntc-push-pull/A3-NTC-rear-placement.png" alt="A3 하면의 U45 배치 3D 확대" data-zoom="A3 하면 U45 배치"><figcaption>하면 U45 배치 확대</figcaption></figure>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad 회로·BOM·ERC·배치 분석 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip">배치 PCB·STEP·DRC ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
-<p>8층 시험 PCB에서 온도 감지·허가선과 U44 복귀 타이머를 연결했습니다. ERC·형상 DRC·배치 부품 미연결은 0건입니다. 저온 분압·피드백 R175–R177을 연결했고, 고온 피드백 R172를 FPGA 우측 상면에 배치했습니다. 차단점을 설정하는 R173·R174 두 자리와 감지선 기준면 보완이 남아 있습니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·Gerber·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#고온-피드백-저항-r172">고온 피드백 배선과 CAM 검증</a></div>
+<p>8층 시험 PCB에서 온도 감지·허가선과 U44 복귀 타이머를 연결했습니다. ERC·형상 DRC·배치 부품 미연결은 0건입니다. 저온 분압·피드백 R175–R177, 고온 피드백 R172와 고온 분압 접지 R174를 연결했습니다. 차단점을 설정하는 R173과 감지선 기준면 보완이 남아 있습니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·Gerber·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#고온-분압-접지-저항-r174">고온 분압 배선과 CAM 검증</a></div>
 </details>
 </article>
 <article class="summary-card" id="current-artwork">

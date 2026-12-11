@@ -499,6 +499,51 @@ def hot_feedback(board, parts, pins, libraries, output):
     probe_label.SetPosition(mm((128.01, 99.75)))
 
 
+def hot_divider_return(board, parts, pins, libraries, output):
+    front, rear = pcb.F_Cu, pcb.B_Cu
+    isolate = 'JTAG_ISOLATE_N'
+    io = 'IO_1V8'
+    io_via = (128.520389, 100.335672)
+
+    # Move the pull-up next to the edge so it no longer crosses the reference.
+    r61 = board.FindFootprintByReference('R61')
+    r61.SetPosition(mm((129.175, 99.14)))
+    r61.SetOrientationDegrees(90)
+    remove_route(board, isolate, rear, [(127.24, 99.75), (127.20, 99.40), (127.20, 98.07),
+                                       (127.32, 97.95), (128.70, 97.95)])
+    draw(board, isolate, rear, .10, (128.70, 97.95), (129.175, 98.425), (129.175, 98.63))
+    remove_route(board, io, rear, [(128.259999, 99.75), io_via])
+    draw(board, io, rear, .125, (129.175, 99.65), (129.175, 99.681061), io_via)
+
+    tdo = 'JTAG_TDO'
+    old_via, new_via = (128.225, 99.10), (128.33, 99.03)
+    via, = (item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)
+            and item.GetNetname() == tdo and item.GetPosition() == mm(old_via))
+    via.SetPosition(mm(new_via))
+    remove_route(board, tdo, front, [(127.55, 99.775), old_via])
+    draw(board, tdo, front, .10, (127.55, 99.775), (128.295, 99.03), new_via)
+    remove_route(board, tdo, rear, [old_via, (128.10, 99.10), (127.70, 99.50)])
+    draw(board, tdo, rear, .10, new_via, (127.875, 99.03), (127.70, 99.205), (127.70, 99.50))
+
+    cap = board.FindFootprintByReference('C144')
+    cap.SetPosition(mm((127.20, 98.515)))
+    remove_route(board, 'CT_CORE_GROUP', rear, [(126.20, 98.65), (126.72, 98.65)])
+    draw(board, 'CT_CORE_GROUP', rear, .125, (126.20, 98.65), (126.335, 98.515), (126.72, 98.515))
+    cap_return = (128.234327, 98.420389)
+    remove_route(board, 'GND', rear, [(127.68, 98.65), cap_return])
+    draw(board, 'GND', rear, .15, (127.68, 98.515), (127.774611, 98.420389), cap_return)
+
+    add_part(board, parts['R174'], pins, libraries, output, rear, (127.645, 99.71), 0)
+    draw(board, 'THERM_HOT_REF', rear, .10, (127.35, 97.25), (127.35, 97.65), (127.20, 97.80),
+         (127.20, 99.645), (127.135, 99.71))
+    return_via = (128.38, 99.551)
+    thermal_via(board, 'GND', return_via, .39)
+    draw(board, 'GND', rear, .125, (128.155, 99.71), (128.221, 99.71), return_via)
+    remove_route(board, 'THERM_WARM', pcb.In1_Cu, [(127.53, 100.41), (128.10, 99.84), (128.88, 99.84)])
+    draw(board, 'THERM_WARM', pcb.In1_Cu, .10, (127.53, 100.41), (128.01, 99.93),
+         (128.79, 99.93), (128.88, 99.84))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -532,6 +577,7 @@ def main():
     cold_feedback(board, parts, pins, libraries, output)
     cold_divider(board, parts, pins, libraries, output)
     hot_feedback(board, parts, pins, libraries, output)
+    hot_divider_return(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

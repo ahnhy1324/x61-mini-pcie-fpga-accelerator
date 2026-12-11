@@ -21,6 +21,7 @@ NORTH_SENSOR_VIA = (126.75, 94.90)
 NEW_POWER_VIA = (125.265, 95.285)
 COLD_REFERENCE_VIA = (125.80, 95.30)
 COLD_DIVIDER_VIA = (123.98, 94.90)
+HOT_DIVIDER_RETURN = (128.38, 99.551)
 HOT_PERMIT = 'THERM_COOL'
 HOT_PERMIT_LAUNCHES = {(105.57, 102.69), (128.60, 97.50)}
 COLD_PERMIT = 'THERM_WARM'
@@ -169,7 +170,8 @@ def via_geometry(board):
     targets = {**dict.fromkeys(LAUNCHES | {NORTH_SENSOR_VIA}, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
                **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT),
                **dict.fromkeys(COLD_PERMIT_LAUNCHES, COLD_PERMIT), MOVED_RETURN: 'GND',
-               COLD_REFERENCE_VIA: 'THERM_COLD_REF', COLD_DIVIDER_VIA: 'THERM_COLD_REF'}
+               COLD_REFERENCE_VIA: 'THERM_COLD_REF', COLD_DIVIDER_VIA: 'THERM_COLD_REF',
+               HOT_DIVIDER_RETURN: 'GND'}
     selected = [via for via in all_vias if xy(via.GetPosition()) in targets]
     assert len(selected) == len(targets)
     items = [*board.GetTracks(), *board.GetPads()]
@@ -278,6 +280,30 @@ def hot_feedback_geometry(board):
             'nearest_component_courtyard': neighbor, 'courtyard_clearance_mm': round(distance, 6)}
 
 
+def hot_divider_return_geometry(board):
+    rear = pcb.B_Cu
+    part = board.FindFootprintByReference('R174')
+    assert part.GetLayer() == rear
+    reference_pad, return_pad = (part.FindPadByNumber(str(pin)) for pin in (1, 2))
+    reference = 'THERM_HOT_REF'
+    assert reference_pad.GetNetname() == reference and return_pad.GetNetname() == 'GND'
+    comparator = board.FindFootprintByReference('U45').FindPadByNumber('2')
+    assert comparator.GetNetname() == reference
+    line = line_merge(traces(board, reference, rear))
+    assert line.geom_type == 'LineString'
+    assert {line.coords[0], line.coords[-1]} == {xy(comparator.GetPosition()), xy(reference_pad.GetPosition())}
+    directions = [degrees(atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(line.coords, line.coords[1:])]
+    assert all(abs((b - a + 180) % 360 - 180) <= 45.001 for a, b in zip(directions, directions[1:]))
+    items = [item for item in board.GetTracks() if not isinstance(item, pcb.PCB_VIA)
+             and item.GetNetname() == reference]
+    assert all(item.GetLayer() == rear and pcb.ToMM(item.GetWidth()) == .10 for item in items)
+    assert traces(board, 'GND', rear).distance(Point(HOT_DIVIDER_RETURN)) < .000001
+    assert traces(board, 'GND', rear).distance(Point(xy(return_pad.GetPosition()))) < .000001
+    return {'position_mm': xy(part.GetPosition()), 'reference_length_mm': round(line.length, 6),
+            'reference_width_mm': .10, 'return_via_xy_mm': HOT_DIVIDER_RETURN,
+            'nearest_fixed_foreign_copper': clearances(line.buffer(.05), fixed_foreign_copper(board, rear, reference))}
+
+
 def timer_geometry(board):
     layer = pcb.B_Cu
     net = 'CT_THERMAL_OK'
@@ -363,6 +389,7 @@ def main():
         'timer': timer_geometry(board),
         'cold_feedback': cold_feedback_geometry(board),
         'hot_feedback': hot_feedback_geometry(board),
+        'hot_divider_return': hot_divider_return_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),
