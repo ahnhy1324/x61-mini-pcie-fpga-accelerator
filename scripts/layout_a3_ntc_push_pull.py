@@ -175,9 +175,10 @@ def comparator_supply(board):
     assert via.GetNetname() == 'J2_TMS' and via.GetPosition() == mm((126.60, 94.20))
     via.SetPosition(mm((126.60, 94.10)))
     draw(board, 'J2_TMS', pcb.B_Cu, .10, (126.75, 94.05), (126.65, 94.05), (126.60, 94.10))
-    draw(board, 'J2_TMS', pcb.In3_Cu, .10, (126.60, 94.10), (126.60, 94.37))
+    draw(board, 'J2_TMS', pcb.In3_Cu, .10, (126.60, 94.10), (126.66, 94.10),
+         (127.13, 94.57), (127.13, 95.60), (126.85, 95.88), (126.85, 98.05))
     draw(board, 'JTAG_TMS', pcb.In3_Cu, .10, (126.37, 93.37), (126.55, 93.37),
-         (127.02, 93.84), (127.02, 94.33), (127.00, 94.35))
+         (127.46, 94.28), (127.46, 97.95), (127.55, 98.04))
     draw(board, 'USB_JTAG_ARM', pcb.In5_Cu, .10, (126.20, 94.725), (126.20, 93.82),
          (126.405, 93.615), (127.03, 93.615), (127.07, 93.575))
 
@@ -186,8 +187,8 @@ def comparator_supply(board):
     net = 'VIN_PROTECTED'
     feed = (125.23, 95.06)
     thermal_via(board, net, feed, .39)
-    draw(board, net, pcb.B_Cu, .10, (127.85, 95.35), (127.85, 95.10),
-         (127.57, 94.82), (126.70, 94.82), (126.305, 94.425), (125.865, 94.425),
+    draw(board, net, pcb.B_Cu, .10, (127.85, 95.35), (127.85, 94.885),
+         (127.49, 94.525), (126.405, 94.525), (126.305, 94.425), (125.865, 94.425),
          feed)
     draw(board, net, pcb.In3_Cu, .16, feed, (124.09, 96.20), (120.06, 96.20),
          (119.735999, 96.524001))
@@ -204,14 +205,43 @@ def thermal_via(board, net, position, diameter):
     board.Add(via)
 
 
+def remove_route(board, net, layer, points):
+    coords = [tuple(mm(point)) for point in points]
+    segments = {frozenset((a, b)) for a, b in zip(coords, coords[1:])}
+    tracks = []
+    for item in board.GetTracks():
+        if isinstance(item, pcb.PCB_VIA) or item.GetLayer() != layer or item.GetNetname() != net:
+            continue
+        endpoints = frozenset(tuple(pt) for pt in (item.GetStart(), item.GetEnd()))
+        if endpoints in segments:
+            tracks.append(item)
+    assert len(tracks) == len(segments), (net, len(tracks), len(segments))
+    for item in tracks:
+        board.Delete(item)
+
+
 def sensor_escape(board):
     net = 'THERM_NTC'
     draw(board, net, pcb.B_Cu, .125, (114.24, 100.50), (114.24, 99.24), (113.40, 98.40))
     thermal_via(board, net, (113.40, 98.40), .39)
-    # The JTAG source gets a local 45-degree offset. Its endpoint, layer,
-    # and width do not change.
-    draw(board, 'USB_TDI_1V8_SRC', pcb.In2_Cu, .10, (126.50, 94.65),
-         (126.50, 97.04), (126.04, 97.50), (126.04, 98.39),
+    # Detour the digital control traces on their original layers to clear the
+    # north sensor via and the existing south via.
+    remove_route(board, 'J2_TMS', pcb.In3_Cu, [(126.60, 94.37), (126.85, 94.62), (126.85, 98.05)])
+    remove_route(board, 'JTAG_TMS', pcb.In3_Cu,
+                 [(127.00, 94.35), (127.16, 94.51), (127.16, 97.65), (127.55, 98.04)])
+    remove_route(board, 'USB_JTAG_ARM', pcb.In3_Cu,
+                 [(126.125, 94.80), (126.45, 95.125), (126.45, 96.0), (125.85, 96.6)])
+    draw(board, 'USB_JTAG_ARM', pcb.In3_Cu, .10, (126.125, 94.80), (126.40, 95.075),
+         (126.40, 96.05), (125.85, 96.6))
+    remove_route(board, 'J2_TCK', pcb.In5_Cu,
+                 [(127.295, 92.745), (127.295, 94.85), (127.05, 95.095), (127.05, 100.0)])
+    draw(board, 'J2_TCK', pcb.In5_Cu, .10, (127.295, 92.745), (127.295, 94.955),
+         (127.05, 95.20), (127.05, 100.0))
+    remove_route(board, 'USB_TDI_1V8_SRC', pcb.In2_Cu, [(125.55, 93.2), (125.55, 93.7), (126.50, 94.65)])
+    draw(board, 'USB_TDI_1V8_SRC', pcb.In2_Cu, .10, (125.55, 93.2), (125.55, 93.57),
+         (125.78, 93.80), (126.15, 93.80), (126.42, 93.53), (126.87, 93.53),
+         (127.14, 93.80), (127.14, 95.12), (126.50, 95.76), (126.50, 97.04),
+         (126.04, 97.50), (126.04, 98.39),
          (126.50, 98.85), (126.50, 101.90))
     draw(board, net, pcb.B_Cu, .10, (126.85, 97.25), (126.85, 97.45), (126.45, 97.85))
     thermal_via(board, net, (126.45, 97.85), .39)
@@ -219,6 +249,10 @@ def sensor_escape(board):
          (117.58, 98.35), (118.08, 98.35), (118.25, 98.52), (118.72, 98.52),
          (118.99, 98.25), (121.16, 98.25),
          (121.56, 97.85), (126.45, 97.85))
+    north = (126.75, 94.90)
+    thermal_via(board, net, north, .39)
+    draw(board, net, pcb.B_Cu, .10, (126.85, 95.35), (126.85, 95.0), north)
+    draw(board, net, pcb.In1_Cu, .125, north, (126.75, 97.55), (126.45, 97.85))
 
 
 def sensor_filter(board, parts, pins, libraries, output):

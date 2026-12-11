@@ -17,6 +17,7 @@ HIGH_SPEED = {'HOST_RX_P', 'HOST_RX_N', 'HOST_TX_P', 'HOST_TX_N', 'FPGA_TX_P', '
               'USB_DP_PORT', 'USB_DM_PORT'}
 SENSOR = 'THERM_NTC'
 LAUNCHES = {(113.40, 98.40), (126.45, 97.85)}
+NORTH_SENSOR_VIA = (126.75, 94.90)
 NEW_POWER_VIA = (125.23, 95.06)
 HOT_PERMIT = 'THERM_COOL'
 HOT_PERMIT_LAUNCHES = {(105.57, 102.69), (128.60, 97.50)}
@@ -52,8 +53,18 @@ def sensor_geometry(board):
     line = traces(board, SENSOR, pcb.In1_Cu)
     outer = traces(board, SENSOR, pcb.B_Cu)
     merged = line_merge(line)
-    assert merged.geom_type == 'LineString' and {merged.coords[0], merged.coords[-1]} == LAUNCHES
-    assert all(outer.distance(Point(via)) < .000001 for via in LAUNCHES)
+    far = (113.40, 98.40)
+    junction = (126.45, 97.85)
+    assert merged.geom_type == 'LineString' and {merged.coords[0], merged.coords[-1]} == {far, NORTH_SENSOR_VIA}
+    assert Point(junction).distance(merged) < .000001
+    assert all(outer.distance(Point(via)) < .000001 for via in LAUNCHES | {NORTH_SENSOR_VIA})
+    comparator = board.FindFootprintByReference('U45')
+    for pin in ('3', '6'):
+        pad = comparator.FindPadByNumber(pin)
+        assert pad.GetNetname() == SENSOR and outer.intersects(positive_copper(pad, pcb.B_Cu))
+    length_to_junction = merged.project(Point(junction))
+    if merged.coords[0] == far:
+        length_to_junction = merged.length - length_to_junction
     actual = fixed_foreign_copper(board, pcb.In1_Cu, SENSOR)
     conductor = line.buffer(.125/2)
     projected = {}
@@ -71,6 +82,7 @@ def sensor_geometry(board):
     return {
         'length_In1_mm': round(line.length, 6),
         'length_B_mm': round(outer.length, 6),
+        'length_In1_between_comparator_vias_mm': round(length_to_junction, 6),
         'nearest_fixed_same_layer_copper': clearances(conductor, actual),
         'centerline_farther_than_0p5mm_from_coplanar_ground_mm': round(line.difference(nearby.buffer(.5)).length, 6),
         'neighbor_layer_zone_overlap_mm2': projected,
@@ -115,7 +127,7 @@ def hot_permit_geometry(board):
 def via_geometry(board):
     layers = list(board.GetEnabledLayers().CuStack())
     all_vias = [item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)]
-    targets = {**dict.fromkeys(LAUNCHES, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
+    targets = {**dict.fromkeys(LAUNCHES | {NORTH_SENSOR_VIA}, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
                **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT)}
     selected = [via for via in all_vias if xy(via.GetPosition()) in targets]
     assert len(selected) == len(targets)

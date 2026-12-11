@@ -60,8 +60,8 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <p>시험 회로는 60°C 차단과 50°C 복귀를 목표로 하고 센서 단선·단락을 감시합니다. JTAG 배선과 접지 비아를 조정해 하면의 U45 배치에서 형상 DRC 0건을 확인했습니다. 센서와 비교기 신호의 배선이 남아 있습니다.</p>
 <figure><img src="a3-ntc-push-pull/A3-NTC-rear-placement.png" alt="A3 하면의 U45 배치 3D 확대" data-zoom="A3 하면 U45 배치"><figcaption>하면 U45 배치 확대</figcaption></figure>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf">변경 회로도 16·18쪽</a><a href="a3-ntc-push-pull/A3-NTC-THERMAL-SCHEMATIC-TRIAL.zip">시험 KiCad 회로·BOM·ERC·배치 분석 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip">배치 PCB·STEP·DRC ZIP</a><a href="../docs/a3-ntc-push-pull.md">문턱·기동 시간과 간섭 좌표</a></div>
-<p>최신 8층 시험 PCB에서 U45 전원, TH1의 첫 비교기 입력, 필터 C170과 고온 차단 출력을 연결했습니다. 형상 DRC 0건, 미연결 2건, 미배치 10개입니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#고온-차단-출력과-프로브-배치">고온 차단 배선과 켈빈선 접지면 검사</a></div>
+<p>최신 8층 시험 PCB에서 TH1을 U45의 두 비교기 입력에 연결했습니다. 형상 DRC 0건이며 저온 차단 출력 1건과 미배치 풋프린트 10개가 남았습니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip">최신 회로·PCB·3D·Gerber·검사 ZIP</a><a href="../docs/a3-ntc-push-pull.md#두-번째-센서-입력">두 번째 센서 입력과 CAM 검증</a></div>
 </details>
 </article>
 <article class="summary-card" id="current-artwork">
