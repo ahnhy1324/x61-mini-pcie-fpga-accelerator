@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from a3_usb_charge_overlap import R131_TRIAL
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
+from check_a3_stencil import CAM as PASTE_CAM, preview as stencil_preview, screen as check_stencil
 from check_a3_usb_startup import run as check_usb_startup
 from check_card_core_monitor_connectivity import read_netlist
 
@@ -35,6 +36,7 @@ SOURCING_DIR = ROOT / 'build/a3-first-article-sourcing'
 SOURCING_NOTE = ROOT / 'docs/manufacturing/a3-small-lot-factory-option.md'
 TX_REWORK_DIR = ROOT / 'build/a3-tx-rework'
 USB_REWORK_DIR = ROOT / 'build/a3-usb-rework'
+STENCIL_GUIDE = FACTORY_DOC.parent / 'a3-stencil-first-article.md'
 
 
 def parse_csv(blob, field):
@@ -383,6 +385,17 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         files.update(sourcing_files(sourcing_directory, files))
         files.update(tx_rework_files(tx_rework_directory, files))
         files.update(usb_rework_files(usb_rework_directory, files, overlap_evidence))
+        # The option projects are compared with the native CAD plots above.
+        # Publish a single set of assembled-board paste layers in the RFQ.
+        stencil = check_stencil(files.__getitem__)
+        stencil_drawing = stencil_preview(stencil, files['CAM/x61_accel-Edge_Cuts.gbr'])
+        for side in ('F', 'B'):
+            assert stencil[PASTE_CAM.format(side)] == files[PASTE_CAM.format(side)] or side == 'F'
+        files.update(stencil)
+        files['Drawings/A3-stencil-screen.svg'] = stencil_drawing
+        files['a3-stencil-first-article.md'] = STENCIL_GUIDE.read_bytes().replace(
+            b'../../review/assets/manufacturing/a3-stencil-screen.svg', b'Drawings/A3-stencil-screen.svg').replace(
+            b'../data/a3-stencil-audit.json', b'Checks/A3-stencil-audit.json')
         files['Checks/first-article-configuration.json'] = (
             json.dumps({
                 'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',
@@ -390,6 +403,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
                 'schematic_pages': 17, 'verified_nets': proof['nets_matched'],
                 'gerbers': 15, 'drill_features': 656, 'type_vii': PAD_COUNT,
                 'ipc_test_records': proof['ipc_d356_records_matched'],
+                'stencil_foil_candidate_mm': .08, 'stencil_paste_excluded_refs': ['R1', 'R2', 'C166'],
                 'bare_board_process_source': FAB_SOURCE.name, 'assembly_source': ASSEMBLY_SOURCE.name,
             }, indent=2) + '\n').encode('utf-8')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -402,6 +416,8 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         with ZipFile(candidate) as archive:
             assert archive.testzip() is None and set(archive.namelist()) == files.keys()
         candidate.replace(output)
+    (ROOT / 'docs/data/a3-stencil-audit.json').write_bytes(stencil['Checks/A3-stencil-audit.json'])
+    (ROOT / 'review/assets/manufacturing/a3-stencil-screen.svg').write_bytes(stencil_drawing)
     print(f'{components} SMT positions, 425 nets, 15 Gerbers, 656 drills/slots and {PAD_COUNT} Type VII vias')
 
 

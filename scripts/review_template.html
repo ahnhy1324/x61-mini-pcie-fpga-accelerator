@@ -38,6 +38,11 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="intro"><div><h3>Gerber·드릴·실장 검토</h3><label for="currentArtworkView">아트웍</label> <select id="currentArtworkView"></select></div></div>
 <div class="mini-images"><figure><img id="currentArtworkImage" alt=""><figcaption id="currentArtworkCaption"></figcaption></figure><figure><img src="a3-direct-monitor/a3-tmp303c-tps3898-cam.png" alt="U42와 U44 랜드의 하면 Gerber 재읽기" data-zoom="저상형 A3 · U42/U44 하면 Gerber"><figcaption>U42/U44 하면 거버 확대</figcaption></figure></div>
 <div class="card-note"><a href="a3-60r-first-article-rfq.zip">60 Ω 초도 제작·조립 견적 ZIP</a><a href="a3-direct-monitor/A3-60R-schematic.pdf">60 Ω 초도 회로도 17장</a><a href="a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip">60 Ω 초도 KiCad와 검증</a><a href="a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip">120 Ω 비교 기준 KiCad·CAM·STEP</a><a href="a3-c2-via-coupon.zip">C2 비아 단면 검사 쿠폰</a><a href="assets/manufacturing/a3-tps3898-hole-spacing.svg">비아 12곳의 이동과 드릴 검증</a><a href="assembly.html?board=card-a3&amp;ref=U44">부품·핀·네트 지도</a><a href="../docs/data/a3-tmp303c-tps3898.json">넷리스트·배선·CAM 검사</a></div>
+<details id="a3-stencil"><summary>양면 조립 스텐실과 페이스트 검사</summary>
+<p>조립용 상면 거버에서 R1/R2의 페이스트 개구 4개를 제거했습니다. 0.08 mm 포일을 적용한 면적비 최솟값은 상면 0.760, 하면 0.792입니다. USB-C 실드 슬롯 네 곳은 별도 납땜을 견적에 포함합니다.</p>
+<figure><img src="assets/manufacturing/a3-stencil-screen.svg" alt="A3 양면 조립 페이스트 거버. 주황색은 0.10 mm 스텐실에서 면적비 0.66 미만인 개구" data-zoom="A3 양면 스텐실"><figcaption>거버에서 다시 읽은 페이스트 개구</figcaption></figure>
+<div class="card-note"><a href="../docs/manufacturing/a3-stencil-first-article.md">포일 두께 비교와 SPI·X-ray 항목</a><a href="../docs/data/a3-stencil-audit.json">개구와 드릴 교차 검증</a></div>
+</details>
 </article>
 </div>
 <p class="info-strip" id="current-x61-fit">표준 F1 삽입부와 체결부의 조립 외곽을 확인했습니다. X61 소켓 깊이와 하면 공간은 실측 대상입니다. <a href="../docs/a3-x61-fit.md#60-ω-초도판-장착-및-실크">장착 수치와 실측 기준</a></p>

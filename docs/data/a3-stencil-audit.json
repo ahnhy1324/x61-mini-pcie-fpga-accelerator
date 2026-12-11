@@ -1,0 +1,259 @@
+{
+  "target_area_ratio": 0.66,
+  "quote_foil_mm": 0.08,
+  "sides": {
+    "top": {
+      "native_gerber_flashes": 585,
+      "assembly_gerber_flashes": 581,
+      "fitted_references": 71,
+      "removed_DNP_apertures": {
+        "R2": 2,
+        "R1": 2
+      },
+      "foil_options": {
+        "0.08": {
+          "minimum_area_ratio": 0.76039,
+          "apertures_below_target": 0,
+          "below_target_by_ref": {}
+        },
+        "0.09": {
+          "minimum_area_ratio": 0.6759,
+          "apertures_below_target": 0,
+          "below_target_by_ref": {}
+        },
+        "0.10": {
+          "minimum_area_ratio": 0.60831,
+          "apertures_below_target": 4,
+          "below_target_by_ref": {
+            "U13": 4
+          }
+        },
+        "0.12": {
+          "minimum_area_ratio": 0.50693,
+          "apertures_below_target": 385,
+          "below_target_by_ref": {
+            "U1": 381,
+            "U13": 4
+          }
+        }
+      },
+      "physical_openings": 581,
+      "overlapping_flashes_merged_by_ref": {},
+      "minimum_web_mm": 0.13,
+      "minimum_web_refs": [
+        "U14",
+        "U14"
+      ],
+      "type_vii_bores_touching_paste": 65,
+      "plated_USB_shield_slot_min_paste_gaps_mm": [
+        1.195,
+        0.75,
+        1.2,
+        0.75
+      ],
+      "unfilled_bore_within_paste_and_mask": []
+    },
+    "bottom": {
+      "native_gerber_flashes": 648,
+      "assembly_gerber_flashes": 648,
+      "fitted_references": 202,
+      "removed_DNP_apertures": {},
+      "foil_options": {
+        "0.08": {
+          "minimum_area_ratio": 0.79248,
+          "apertures_below_target": 0,
+          "below_target_by_ref": {}
+        },
+        "0.09": {
+          "minimum_area_ratio": 0.70443,
+          "apertures_below_target": 0,
+          "below_target_by_ref": {}
+        },
+        "0.10": {
+          "minimum_area_ratio": 0.63398,
+          "apertures_below_target": 9,
+          "below_target_by_ref": {
+            "C161": 2,
+            "C79": 2,
+            "U44": 5
+          }
+        },
+        "0.12": {
+          "minimum_area_ratio": 0.52832,
+          "apertures_below_target": 10,
+          "below_target_by_ref": {
+            "C161": 2,
+            "C79": 2,
+            "U44": 6
+          }
+        }
+      },
+      "physical_openings": 644,
+      "overlapping_flashes_merged_by_ref": {
+        "U2": 4
+      },
+      "minimum_web_mm": 0.14,
+      "minimum_web_refs": [
+        "U43",
+        "U43"
+      ],
+      "type_vii_bores_touching_paste": 113,
+      "plated_USB_shield_slot_min_paste_gaps_mm": [
+        1.38934,
+        0.9772,
+        1.47775,
+        0.89
+      ],
+      "unfilled_bore_within_paste_and_mask": [],
+      "U2_foil_step_screen": {
+        "physical_openings": 12,
+        "nominal_total_volume_nL_80um": 222.172,
+        "nominal_total_volume_nL_100um": 277.715,
+        "nearest_other_opening_mm": 0.78176,
+        "nearest_other_reference": "R119",
+        "two_sided_keepout_screen_mm": 1.37
+      }
+    }
+  },
+  "type_vii_drill_positions_matched": 168,
+  "inspection_sites": {
+    "U1": {
+      "side": "top",
+      "mpn": "LFE5UM-25F-8BG381C",
+      "physical_openings": 381,
+      "profiles": [
+        {
+          "count": 381,
+          "area_mm2": 0.07068583,
+          "perimeter_mm": 0.9424778,
+          "area_ratio_80um": 0.9375,
+          "geometric_volume_80um_nL_each": 5.6549,
+          "geometric_volume_100um_nL_each": 7.0686
+        }
+      ]
+    },
+    "U2": {
+      "side": "bottom",
+      "mpn": "TPS259470ARPWR",
+      "physical_openings": 12,
+      "profiles": [
+        {
+          "count": 4,
+          "area_mm2": 0.14785363,
+          "perimeter_mm": 1.61415576,
+          "area_ratio_80um": 1.14498,
+          "geometric_volume_80um_nL_each": 11.8283,
+          "geometric_volume_100um_nL_each": 14.7854
+        },
+        {
+          "count": 4,
+          "area_mm2": 0.25178045,
+          "perimeter_mm": 2.42123364,
+          "area_ratio_80um": 1.29986,
+          "geometric_volume_80um_nL_each": 20.1424,
+          "geometric_volume_100um_nL_each": 25.178
+        },
+        {
+          "count": 4,
+          "area_mm2": 0.29465363,
+          "perimeter_mm": 2.59415576,
+          "area_ratio_80um": 1.4198,
+          "geometric_volume_80um_nL_each": 23.5723,
+          "geometric_volume_100um_nL_each": 29.4654
+        }
+      ]
+    },
+    "U13": {
+      "side": "top",
+      "mpn": "TPS7A2033PDQNR",
+      "physical_openings": 5,
+      "profiles": [
+        {
+          "count": 4,
+          "area_mm2": 0.0678,
+          "perimeter_mm": 1.11455844,
+          "area_ratio_80um": 0.76039,
+          "geometric_volume_80um_nL_each": 5.424,
+          "geometric_volume_100um_nL_each": 6.78
+        },
+        {
+          "count": 1,
+          "area_mm2": 0.19163575,
+          "perimeter_mm": 1.6068582,
+          "area_ratio_80um": 1.49076,
+          "geometric_volume_80um_nL_each": 15.3309,
+          "geometric_volume_100um_nL_each": 19.1636
+        }
+      ]
+    },
+    "U44": {
+      "side": "bottom",
+      "mpn": "TPS3898ADRYR",
+      "physical_openings": 6,
+      "profiles": [
+        {
+          "count": 5,
+          "area_mm2": 0.05618482,
+          "perimeter_mm": 0.88554511,
+          "area_ratio_80um": 0.79308,
+          "geometric_volume_80um_nL_each": 4.4948,
+          "geometric_volume_100um_nL_each": 5.6185
+        },
+        {
+          "count": 1,
+          "area_mm2": 0.06618482,
+          "perimeter_mm": 0.98554511,
+          "area_ratio_80um": 0.83944,
+          "geometric_volume_80um_nL_each": 5.2948,
+          "geometric_volume_100um_nL_each": 6.6185
+        }
+      ]
+    },
+    "J3": {
+      "side": "top",
+      "mpn": "CX90M-16P",
+      "physical_openings": 18,
+      "profiles": [
+        {
+          "count": 18,
+          "area_mm2": 0.27,
+          "perimeter_mm": 2.4,
+          "area_ratio_80um": 1.40625,
+          "geometric_volume_80um_nL_each": 21.6,
+          "geometric_volume_100um_nL_each": 27.0
+        }
+      ]
+    },
+    "C79": {
+      "side": "bottom",
+      "mpn": "C0603X7S1A104K030BC",
+      "physical_openings": 2,
+      "profiles": [
+        {
+          "count": 2,
+          "area_mm2": 0.06031543,
+          "perimeter_mm": 0.95137167,
+          "area_ratio_80um": 0.79248,
+          "geometric_volume_80um_nL_each": 4.8252,
+          "geometric_volume_100um_nL_each": 6.0315
+        }
+      ]
+    },
+    "C161": {
+      "side": "bottom",
+      "mpn": "C0603X7S1A104K030BC",
+      "physical_openings": 2,
+      "profiles": [
+        {
+          "count": 2,
+          "area_mm2": 0.06031543,
+          "perimeter_mm": 0.95137167,
+          "area_ratio_80um": 0.79248,
+          "geometric_volume_80um_nL_each": 4.8252,
+          "geometric_volume_100um_nL_each": 6.0315
+        }
+      ]
+    }
+  },
+  "volume_basis": "Opening area multiplied by nominal foil thickness, before transfer losses."
+}
