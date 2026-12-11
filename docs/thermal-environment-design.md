@@ -2,7 +2,7 @@
 
 선정 FPGA **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
 
-현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 PCB 하면의 센서 U42에서 판단하는 첫 시제품의 명목 보호 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. [현행 60 Ω 초도판 KiCad·넷리스트·ERC/DRC](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [현행 기동 시간](power-startup-timing.md) · [기준판 발열 예산 계산](thermal-environment-calculation.json) · [후속 NTC 회로 시험](a3-ntc-push-pull.md)
+A3 NTC 열 검증판은 TH1과 U45를 사용하고, R173 교체로 차단점을 조정한다. 기본 설정은 센서 위치에서 약 60°C 차단과 50°C 복귀다. SPI 비교판은 U42 TMP303C와 U44 TPS3898A로 같은 명목 설정을 구현한다. 실물 열저항, X61 내부 공기 온도, 센서와 U1 접합의 온도차는 두 판 모두 실측 전이다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. [NTC 제작 검토](manufacturing/a3-ntc-first-article.md) · [NTC 초도품 측정점](a3-b1-bring-up.md#조정형-ntc-초도품) · [SPI 비교판](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
 최신 SPI 초도판은 `python scripts/check_a3_pcie_startup.py audit --a3-quote review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip startup-audit.json`으로 검증한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다. [열 보호를 적용한 냉간 부팅 비교](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 

@@ -8,13 +8,13 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **A3 냉간 부팅 실장 시험**은 동일 기판의 C140·C143·C146을 330 pF로 바꿔 두 전원 확인 단계를 7.74 ms 줄이는 옵션입니다. 1 nF 초도판을 대조군으로 사용합니다. [시험 ZIP](review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip) · [시간 비교와 X61 검증](docs/power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 
-**A3 NTC 열 보호 시험판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 8층 배선과 ERC·DRC·회로도 대조를 끝냈으며, 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356 및 Type VII 좌표를 검토 ZIP에 담았습니다. [NTC KiCad·CAM·조립 검토 ZIP](review/a3-ntc-push-pull/A3-NTC-CIRCUIT-LAYOUT-TRIAL.zip) · [시험판 검증과 공정 요구](docs/a3-ntc-push-pull.md#베어보드-전기검사와-조립-검토)
+**A3 NTC 열 보호 시험판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 8층 배선의 ERC·DRC·회로도 대조를 확인했고, 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356 및 Type VII 172곳의 좌표를 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
 U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
-**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. 최신 A3 견적 자료에는 Type VII 166곳과 실장 위치 275개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [견적 화면과 수량별 계획값](review/manufacturing.html#current-a3-rfq) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
+**[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. TMP303C를 사용하는 A3 SPI 비교판의 견적 ZIP에는 Type VII 166곳과 실장 위치 275개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [판본별 견적 화면과 수량별 계획값](review/manufacturing.html#current-budget) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
 
 **[B1.5 벤치 설계 이력](docs/manufacturing/b1-aux-monitor.md)**는 Mini 3.3 V·1.5 V와 일반 PCIe의 3.3 V·12 V를 감시합니다. 3.3 Vaux가 필요한 일반 PCIe 카드는 리셋 감시를 추가할 수 있습니다. [회로도·3D·Gerber 검토](review/index.html#b1-aux-monitor) · [B1.5 KiCad·제조·조립 ZIP](review/b1-aux-monitor/B1.5-AUX-ENGINEERING.zip)
 
@@ -49,7 +49,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [최신 A3 초도 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. [A3 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf)과 [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)이 있습니다.
+KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)
 
 | 자료 | 내용 |
 |---|---|
@@ -65,7 +65,7 @@ KiCad 9에서 [최신 A3 초도 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [최신 A3 초도판 BOM·실장 좌표 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
+| [A3 NTC 초도판 BOM·실장 좌표 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.

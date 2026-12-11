@@ -231,10 +231,14 @@ def board_copper_screen(board, layers, vias, holes, filled):
 
 
 def write_all_via_screen(board, cam_report, filled, output):
-    layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
-    vias = {xy(via.GetPosition()): via for via in board.GetTracks() if via.Type() == pcb.PCB_VIA_T}
     centers = {tuple(row['native']['center_mm']): tuple(row['imported']['center_mm'])
                for row in cam_report['cam']['drill_geometry_comparison']['matches']}
+    write_all_via_screen_from_centers(board, centers, filled, output)
+
+
+def write_all_via_screen_from_centers(board, centers, filled, output):
+    layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
+    vias = {xy(via.GetPosition()): via for via in board.GetTracks() if via.Type() == pcb.PCB_VIA_T}
     nearest = foreign_copper(board, layers, {center: via.GetNetname() for center, via in vias.items()},
                              search_radius=1.1)
     rows = []
@@ -273,7 +277,7 @@ def write_all_via_screen(board, cam_report, filled, output):
         writer.writerows(rows)
 
 
-def measure(board, pcb_sha, package=REVIEW):
+def measure(board, pcb_sha, package=REVIEW, *, all_via_output=None):
     assert board.GetCopperLayerCount() == 8
     layers = [(layer, board.GetLayerName(layer)) for layer in board.GetEnabledLayers().CuStack()]
     tracks = list(board.GetTracks())
@@ -308,6 +312,8 @@ def measure(board, pcb_sha, package=REVIEW):
         evidence = {'board_sha256': source, 'CAM': {'gerber_drill_sha256': hashes}}
         holes, filled, residual = read_cam(Path(temp), archive, hashes, expected_fill, [name for _, name in layers],
                                            targets, land_sizes, native_holes)
+    if all_via_output is not None:
+        write_all_via_screen_from_centers(board, {pos: hole[0] for pos, hole in holes.items()}, filled, all_via_output)
     copper = foreign_copper(board, layers, targets)
     rows = []
     pairs = {tool: {'small_class_only': {}, 'both_via_classes': {}} for tool in TOOLS}

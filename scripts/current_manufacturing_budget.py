@@ -41,11 +41,14 @@ def csv_rows(package, filename):
     return list(csv.DictReader(StringIO(package.read('Assembly/' + filename).decode('utf-8-sig'))))
 
 
-def current_parts(board, a3_source=None):
+def current_parts(board, a3_source=None, a3_assembly_files=None):
     archive, cpls = PACKAGES[board]
     source = a3_source if board == 'A3' and a3_source else ROOT / 'review' / archive
+    bom_file = BOM_FILES[board]
+    if board == 'A3' and a3_assembly_files:
+        bom_file, cpls = a3_assembly_files
     with ZipFile(source) as package:
-        bom = csv_rows(package, BOM_FILES[board])
+        bom = csv_rows(package, bom_file)
         placement_lists = [csv_rows(package, cpl) for cpl in cpls]
     placements = [row for rows in placement_lists for row in rows]
     refs = [row['Reference'] for row in bom]
@@ -142,7 +145,7 @@ def small_lot_option(snapshots, a3_lots):
     return rows
 
 
-def build(*, a3_source=None, a3_assembly=None, new_offers=()):
+def build(*, a3_source=None, a3_assembly=None, a3_assembly_files=None, new_offers=(), new_allowances=()):
     snapshots = read('current-bom-price-observations.json')
     bench = read('b1-9-price-observations.json')
     offers, anchors = price_records(snapshots)
@@ -154,6 +157,7 @@ def build(*, a3_source=None, a3_assembly=None, new_offers=()):
         for row in bench['offers']
     }
     bench_allowances = {mpn: row for row in bench['allowances'] for mpn in row['mpns']}
+    a3_allowances = {mpn: row for row in new_allowances for mpn in row['mpns']}
     reel = {r['mpn']: dict(r, basket_usd=float(cents(usd(r['unit_usd']) * r['minimum'])))
             for r in snapshots['reel_exposure']}
     rates = read('assembly-cost-model.json')
@@ -164,8 +168,9 @@ def build(*, a3_source=None, a3_assembly=None, new_offers=()):
               'b1_price_observed_on': bench['observed_on']}
     boards = ('A3',) if a3_source else PACKAGES
     for board in boards:
-        groups, feeders = current_parts(board, a3_source)
+        groups, feeders = current_parts(board, a3_source, a3_assembly_files)
         board_offers = offers | bench_offers if board == 'B1' else offers
+        allowances = bench_allowances if board == 'B1' else a3_allowances
         quote_board, vendor = ('card', 'PCBWay') if board == 'A3' else ('bench', 'JLCPCB')
         prior = next(p for p in quotes if (p['board'], p['vendor']) == (quote_board, vendor))
         data = {'placements': sum(map(len, groups.values())), 'unique_mpns': len(groups),
@@ -182,10 +187,11 @@ def build(*, a3_source=None, a3_assembly=None, new_offers=()):
                     purchased, price, cost = line_price(tiers, needed, minimum, multiple)
                     row.update(basis='exact_mpn', availability=status, source=source, purchased=purchased,
                                unit_usd=float(price), low_usd=float(cost), high_usd=float(cost))
-                elif board == 'B1' and mpn in bench_allowances:
-                    allowance = bench_allowances[mpn]
+                elif mpn in allowances:
+                    allowance = allowances[mpn]
                     low, high = (cents(usd(rate) * needed) for rate in allowance['unit_usd_range'])
-                    row.update(basis='representative_passive', availability=allowance['availability'],
+                    row.update(basis=allowance.get('basis', 'representative_passive'),
+                               availability=allowance['availability'],
                                source=allowance['source'], low_usd=float(low), high_usd=float(high))
                 else:
                     anchor = next((a for a in anchors if mpn.startswith(a[0])), None)
@@ -210,6 +216,8 @@ def build(*, a3_source=None, a3_assembly=None, new_offers=()):
     if a3_source:
         result['assembly_basis'] = {'A3': a3_assembly}
         result['additional_price_observations'] = list(new_offers)
+        if new_allowances:
+            result['additional_price_allowances'] = list(new_allowances)
     else:
         result['a3_small_lot_option'] = small_lot_option(snapshots, result['boards']['A3']['lots'])
     return result

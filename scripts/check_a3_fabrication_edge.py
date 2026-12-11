@@ -40,12 +40,20 @@ def fill_member(archive):
 
 def fabrication_evidence(archive):
     """Read source, CAM inventory and fill count from either engineering package."""
-    if 'Checks/A3-SPI-bias-verification.json' in archive.namelist():
+    members = archive.namelist()
+    if 'Checks/A3-NTC-process-review.json' in members and 'CAM/A3-via-in-pad.csv' in members:
+        proof = json.loads(archive.read('Checks/A3-NTC-process-review.json'))
+        fill_count = proof['type_vii_sites']
+    elif 'Checks/A3-SPI-bias-verification.json' in members:
         proof = json.loads(archive.read('Checks/A3-SPI-bias-verification.json'))
+        fill_count = proof['filled_vias']
+    else:
+        fill_count = None
+    if fill_count is not None:
         board = archive.read('Hardware/Card/' + BOARD.name)
         hashes = {Path(name).name: sha256(archive.read(name)).hexdigest() for name in archive.namelist()
                   if name.startswith('CAM/') and Path(name).suffix in ('.gbr', '.drl')}
-        return sha256(board).hexdigest(), hashes, proof['filled_vias']
+        return sha256(board).hexdigest(), hashes, fill_count
     if 'Evidence/fabrication.json' in archive.namelist():
         report = json.loads(archive.read('Evidence/fabrication.json'))
         summary = json.loads(archive.read('Evidence/summary.json'))

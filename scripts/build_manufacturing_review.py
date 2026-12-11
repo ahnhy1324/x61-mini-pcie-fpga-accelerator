@@ -139,11 +139,16 @@ def main():
     b110_path = ROOT/'docs/data/b1-12v-monitor-budget.json'
     b110 = json.loads(b110_path.read_text(encoding='utf-8'))
     assert [lot['boards'] for lot in b110['lots']] == [5, 10, 20]
-    budget_sources = [b110_path, spi_budget_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
+    ntc_path = ROOT/'docs/data/a3-ntc-first-article-budget.json'
+    ntc = json.loads(ntc_path.read_text(encoding='utf-8'))['boards']['A3']
+    assert ntc['placements'] == 286 and [lot['quantity'] for lot in ntc['lots']] == [5, 10, 20]
+    for lot in ntc['lots']:
+        del lot['lines']
+    budget_sources = [b110_path, spi_budget_path, ntc_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
                       ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]
     payload = {'quotes': quotes, 'fees': summary_fees, 'parts':summary_parts, 'currentBudget': budget,
-               'b110Budget': b110['lots'],
+               'b110Budget': b110['lots'], 'ntcBudget': ntc,
                'sourceHashes': {str(p.relative_to(ROOT)).replace('\\', '/'):
                                 hashlib.sha256(p.read_bytes()).hexdigest()
                                 for p in (quote_path, fee_path, parts_path, updates_path, bom_path, drawing_path,
