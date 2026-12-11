@@ -29,6 +29,10 @@ PROCESS_CHECKS = {
 }
 
 
+def drill_commands(data):
+    return [line for line in data.splitlines() if b'CreationDate' not in line and b'DRILL file' not in line]
+
+
 def identical_plot(data, old_data):
     def geometry(source):
         objects = GerberFile.from_string(source.decode('ascii')).objects
@@ -78,11 +82,51 @@ def verify_copper(board, native_cam, old_cam, edits):
     for file, data in native_cam.items():
         if file.endswith('.drl'):
             # The drill files are untouched down to Excellon coordinate and tool commands.
-            stable = lambda b: [line for line in b.splitlines() if b'CreationDate' not in line and b'DRILL file' not in line]
-            assert stable(data) == stable(old_cam[file]), file
+            assert drill_commands(data) == drill_commands(old_cam[file]), file
         elif file.endswith('.gbr') and not re.search(r'In[2-5]_Cu\.gbr$', file):
             assert identical_plot(data, old_cam[file]), file
     return report
+
+
+def package_silkscreen(trial, cam, destination, parent):
+    """Refresh the NTC reservation artwork and require identical electrical CAM."""
+    with ZipFile(parent) as old:
+        files = {name: old.read(name) for name in old.namelist()}
+    plots = sorted((cam / 'fabrication/card').iterdir())
+    silk = set()
+    for path in plots:
+        if path.suffix not in ('.gbr', '.drl'):
+            continue
+        name = 'CAM-Review/' + path.name
+        fresh = path.read_bytes()
+        if path.name.endswith('_Silkscreen.gbr'):
+            assert not identical_plot(files[name], fresh), name
+            files[name] = fresh
+            silk.add(path.name)
+        elif path.suffix == '.drl':
+            assert drill_commands(files[name]) == drill_commands(fresh), name
+        else:
+            assert identical_plot(files[name], fresh), name
+    assert silk == {f'REVIEW_ONLY_x61_accel-{side}_Silkscreen.gbr' for side in 'FB'}
+    report = json.loads((cam / 'data/fabrication.json').read_bytes())['boards']['card']
+    assert report['cam']['drill_geometry_comparison']['pass']
+    drc = (cam / 'fabrication/card/REVIEW_ONLY_drc.json').read_bytes()
+    assert all(not json.loads(drc)[key] for key in ('violations', 'unconnected_items', 'schematic_parity'))
+    erc = (trial / 'erc.json').read_bytes()
+    assert not any(sheet['violations'] for sheet in json.loads(erc)['sheets'])
+    files.update({
+        PCB: (trial / PCB).read_bytes(),
+        'Checks/drc.json': drc,
+        'Checks/erc.json': erc,
+        'Assembly/Board-top.png': (trial / 'Board-top.png').read_bytes(),
+        'Assembly/Board-underside.png': (trial / 'Board-underside.png').read_bytes(),
+    })
+    for side in ('top', 'bottom'):
+        figure = f'REVIEW_ONLY_{side}-comparison.png'
+        files['CAM-Review/' + figure] = (cam / 'assets/artwork/card' / figure).read_bytes()
+    destination.write_bytes(zip_bytes(files))
+    with ZipFile(destination) as check:
+        assert check.testzip() is None and set(check.namelist()) == files.keys()
 
 
 def compare_environment(old, new):
@@ -156,7 +200,14 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('trial', type=Path)
     parser.add_argument('cam', type=Path)
-    parser.add_argument('baseline_environment', type=Path)
+    parser.add_argument('baseline_environment', type=Path, nargs='?')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--silkscreen-only', action='store_true')
+    parser.add_argument('--parent', type=Path, default=SOURCE)
     args = parser.parse_args()
-    package(args.trial, args.cam, args.baseline_environment, args.output)
+    if args.silkscreen_only:
+        package_silkscreen(args.trial, args.cam, args.output, args.parent)
+    elif args.baseline_environment:
+        package(args.trial, args.cam, args.baseline_environment, args.output, parent=args.parent)
+    else:
+        parser.error('baseline_environment is required when updating via lands')

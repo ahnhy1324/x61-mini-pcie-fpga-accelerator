@@ -1223,7 +1223,7 @@
 		(descr "Hirose FH12, FFC/FPC connector, FH12-16S-0.5SH, 16 Pins per row (https://www.hirose.com/product/en/products/FH12/FH12-24S-0.5SH(55)/), generated with kicad-footprint-generator")
 		(tags "connector Hirose FH12 horizontal")
 		(property "Reference" "JH2"
-			(at 0 -3 0)
+			(at 0 -3.2 0)
 			(layer "F.SilkS")
 			(uuid "2ee08c73-c33b-42a8-b34d-992aae34406a")
 			(effects
@@ -3739,7 +3739,7 @@
 		(descr "Samtec PCIE-164-02-F-D-TH, vertical PCI Express receptacle, 164 contacts. Pin geometry from footprint Rev F 2020-07-14 and drawing Rev Y. https://suddendocs.samtec.com/prints/pcie-xxx-02-x-d-th-footprint.pdf")
 		(tags "PCI Express receptacle Samtec 164 THT")
 		(property "Reference" "JC1"
-			(at 6 0 0)
+			(at 5.8 -0.2 0)
 			(layer "F.SilkS")
 			(uuid "2d31d3e1-1926-4153-8a83-38b719c9fe4c")
 			(effects
@@ -9510,7 +9510,7 @@
 		(descr "Hirose FH12, FFC/FPC connector, FH12-16S-0.5SH, 16 Pins per row (https://www.hirose.com/product/en/products/FH12/FH12-24S-0.5SH(55)/), generated with kicad-footprint-generator")
 		(tags "connector Hirose FH12 horizontal")
 		(property "Reference" "JH1"
-			(at 0 -3 0)
+			(at 0 -3.2 0)
 			(layer "F.SilkS")
 			(uuid "a1f2536c-8776-469c-a7d8-7a9c1ec90da4")
 			(effects
@@ -10642,7 +10642,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "capacitor")
 		(property "Reference" "C8"
-			(at -1.6 -1.05 0)
+			(at -1.8 -1.05 0)
 			(layer "F.SilkS")
 			(uuid "a3b037d6-56ee-47ba-ac85-da364a404189")
 			(effects
@@ -11064,7 +11064,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R33"
-			(at 1.73 0 0)
+			(at 1.93 0 0)
 			(layer "F.SilkS")
 			(uuid "f90a6eeb-dd1b-4ec1-8475-91a58cd6f311")
 			(effects
@@ -12282,7 +12282,6 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0718KL" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "fa88f83e-b7a9-5a4a-b289-ecd08c52ef0d") (effects (font (size 1 1))))
 		(property "Description" ""
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -12291,6 +12290,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0718KL"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa88f83e-b7a9-5a4a-b289-ecd08c52ef0d")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -12781,7 +12792,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf), generated with kicad-footprint-generator")
 		(tags "resistor")
 		(property "Reference" "R21"
-			(at 0 1.4 0)
+			(at 0.1 1.3 0)
 			(layer "F.SilkS")
 			(uuid "65c5b123-81de-4886-b98d-27b33d1b7a0a")
 			(effects
@@ -24909,7 +24920,6 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD074K87L" (at 0 0 0) (layer "F.Fab") (hide yes) (uuid "238a1887-fc39-5c7c-acff-b62014b25b83") (effects (font (size 1 1))))
 		(property "Description" ""
 			(at 0 0 270)
 			(layer "F.Fab")
@@ -24918,6 +24928,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD074K87L"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "238a1887-fc39-5c7c-acff-b62014b25b83")
+			(effects
+				(font
+					(size 1 1)
 					(thickness 0.15)
 				)
 			)
@@ -30495,7 +30517,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "TP6 C_WAKE_N"
+	(gr_text "TP6 C_DET_WAKE"
 		(at 85 110 0)
 		(layer "B.SilkS")
 		(uuid "7b2b4068-cdca-49c0-8b88-ede80d4dbe3a")
@@ -30603,7 +30625,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "TP3 M_WAKE_N"
+	(gr_text "TP3 M_DET_WAKE"
 		(at 85 98 0)
 		(layer "B.SilkS")
 		(uuid "c096b1a3-49f9-4e57-a87c-3aee8959cf46")

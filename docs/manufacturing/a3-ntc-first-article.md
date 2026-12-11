@@ -18,6 +18,8 @@
 
 기본형과 소량 실장 옵션의 KiCad 외부 STEP 참조를 ZIP에 함께 넣었다. 로컬 KiCad 표준 3D 라이브러리와 함께 압축을 푼 프로젝트에서 조립 모델을 다시 내보낼 수 있다. PCIe 초기화가 늦을 경우의 커패시터 시험도 동일 CAM을 사용한다. 기본형과 시험형의 부품표 및 동일한 좌표에서의 계측 조건을 확인한다. [330 pF 시험 조립과 검증](a3-ntc-fast-ct-trial.md)
 
+양면 실크와 마스크 개구를 다시 대조했다. 전체 기능 표기를 0.15 mm 획으로 맞췄으며 TP14·TP15에는 `OUT1`·`OUT2`를 인쇄한다. 일부 작은 참조번호는 더 얇으므로 조립 좌표와 함께 확인한다. [실크·마스크 재임포트 결과](first-article-silkscreen.md)
+
 **단면 검사 위치**는 `Checks/A3-NTC-C2-section-samples.csv`와 `Checks/A3-NTC-C2-drill-web.csv`에 있다. 두 홀 규격에 대해 링이 가장 작은 제품 위치와 비교용 위치를 지정했다. Ø0.15 mm의 CORE_GROUP_OK와 Ø0.20 mm의 GND 위치는 반경 손실 20 µm를 차감하면 각각 **63.5 µm**다. 내층 이종 동박까지 명목 홀 기준 최솟값은 0.229270 mm로 상세 8층 표의 9 mil보다 약 0.67 µm 크다. 공구 보정 후에는 0.213270 mm이므로 적용 기준과 공정 여유를 확인한다. [PCBWay 상세 8층 공정표](https://www.pcbway.com/capabilities.html)
 
 **NTC판 전용 C2 쿠폰**은 25 × 15 mm이며 링이 가장 작은 위치 두 곳과 대조 위치 두 곳의 8층 랜드 지름을 복제한다. Type VII 16개와 개방 홀 16개를 두고, 가공 여유가 가장 작은 드릴 쌍 두 종류를 각각 두 방향으로 배치했다. 쿠폰 DRC·미연결은 0건이고, Gerber 15장과 도금 홀 32개 및 동박층별 비아 플래시 256개를 독립 재검사했다. 제작사에는 제품과 같은 패널·공정에서 쿠폰을 가공하고 단면 사진과 링·도금·홀 사이 절연 폭 측정값을 회신하도록 요청한다. [절단 위치도](../../review/a3-ntc-push-pull/A3-NTC-C2-section-map.png) · [쿠폰 KiCad·Gerber·STEP·기록지 ZIP](../../review/a3-ntc-push-pull/A3-NTC-C2-via-coupon.zip) · [검사 기준과 원본 좌표](a3-ntc-c2-via-microsection.md)

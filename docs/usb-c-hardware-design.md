@@ -27,7 +27,7 @@ FTDI의 VPHY/VPLL 동작 범위는 **3.0–3.6 V**다. 고속 PHY 전류 최대 
 
 VBUS는 5V sink 용도이며 USB PD 고전압을 요청하지 않는다. `USB_VBUS_5V`는 D5 ESD 소자 뒤의 공통 입력 이름이다. D5의 ESD clamp 전압은 IC의 5.5V 동작 상한보다 높으므로 이 회로를 지속적인 DC 과전압 보호로 표현하지 않는다. 유효한 USB2 장치 측 VBUS 하한 4.4V에서도 FT232H VREGIN의 3.6V 하한에 여유가 있다. [FT232H §5](https://www.ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf), [TPD1E10B06](https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf).
 
-CC controller의 OUT1=`USB_CC_HIGH_N`은 기본 전류·분리 상태에서 high, 1.5A 또는 3A 광고에서 low다. R40=887kΩ 1%로 VBUS_DET를 연결한다. 별도 5.1kΩ Rd를 병렬로 달지 않는다. OUT1은 TP14/CC1로 관찰한다. TP14는 전면 `(104.94, 107.315)mm`의 지름 0.5mm 노출 패드이며 미세 침형 프로브가 필요하다. 부품이 없는 전용 land `x61:TestPoint_Pad_D0.5mm_FineProbe`를 사용하고, 실제 접촉·접근성은 조립품에서 확인한다. OUT2도 TP15로 관찰한다. USB 보조전원은 FT232H VCCD의 정량적인 외부 부하 한도가 데이터시트에 명시되지 않은 점을 고려하여 독립 LDO로 공급한다. FT VCCD에는 FTDI가 안내한 내부 VCCIO/PHY/PLL와 외부 EEPROM만 직접 연결한다. [TUSB320LAI 전류 검출·GPIO 모드](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf), [TPS7A20](https://www.ti.com/lit/ds/symlink/tps7a20.pdf).
+CC controller의 OUT1=`USB_CC_HIGH_N`은 기본 전류·분리 상태에서 high, 1.5A 또는 3A 광고에서 low다. R40=887kΩ 1%로 VBUS_DET를 연결한다. 별도 5.1kΩ Rd를 병렬로 달지 않는다. NTC 초도판에서는 TP14의 실크가 `OUT1`이고 이전 SPI판에서는 `CC1`이다. TP14는 전면 `(104.94, 107.315)mm`의 지름 0.5mm 노출 패드이며 미세 침형 프로브가 필요하다. 부품이 없는 전용 land `x61:TestPoint_Pad_D0.5mm_FineProbe`를 사용하고, 실제 접촉·접근성은 조립품에서 확인한다. TP15에서 OUT2를 관찰하며 NTC판의 표기는 `OUT2`다. USB 보조전원은 FT232H VCCD의 정량적인 외부 부하 한도가 데이터시트에 명시되지 않은 점을 고려하여 독립 LDO로 공급한다. FT VCCD에는 FTDI가 안내한 내부 VCCIO/PHY/PLL와 외부 EEPROM만 직접 연결한다. [TUSB320LAI 전류 검출·GPIO 모드](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf), [TPS7A20](https://www.ti.com/lit/ds/symlink/tps7a20.pdf).
 
 FPGA 주전원 경로는 별도 [card_source_design.py](../scripts/card_source_design.py)가 구현한다. 경계는 다음과 같다.
 

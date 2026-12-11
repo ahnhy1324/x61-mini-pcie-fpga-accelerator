@@ -10,6 +10,7 @@ import pcbnew as pcb
 from build_b1_12v_monitor_schematic import BASELINE, PROJECT, REVISION, ROOT_ID, SENSE_RESISTORS
 from build_b1_12v_monitor_schematic import HOST_SENSE_ENABLE, MINI_RAIL_RESISTORS
 from build_cn10_probe_card import track, vector
+from stage_first_article_silkscreen import revise as revise_silkscreen
 
 
 XY_PLACEMENT = {
@@ -540,6 +541,7 @@ def main():
     shorten_perst_probe(board)
     route_supervisor_drive(board, elements, nets)
     route_host_supervisor(board, args.footprints, elements, nets)
+    revise_silkscreen(board, 'b1')
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(target),board)
