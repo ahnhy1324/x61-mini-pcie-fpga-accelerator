@@ -1,5 +1,26 @@
 # A3 X61 WWAN 장착 검토
 
+## A3 NTC 초도판 장착 검사
+
+최신 NTC 견적 ZIP에서 조립 STEP, KiCad PCB와 BOM·CPL의 **286개 실장 참조**를 대조했다. M1과 NTC판의 도금 접점 52개, 삽입부 외곽 13개, Ø2.60 mm 체결홀 2개를 실제 Gerber·드릴에서 확인했다. 간격 검사 STEP은 J3의 양면을 따로 포함한 **287개 공간 형상**으로 구성하며, STEP을 다시 열어 287개의 좌표와 치수를 대조했다. [A3 NTC 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [실장·Gerber 대조 데이터](data/a3-ntc-first-article-fit.json)
+
+| 검사 위치 | 라미네이트 밖 돌출 | 초도 검사 시 확보할 빈 깊이 |
+| --- | ---: | ---: |
+| 상면 FPGA U1 | 1.8454 mm | 2.0454 mm |
+| J3 USB-C 셸 상면 / 하면 | 1.665 / 0.3512 mm | 1.865 / 0.5512 mm |
+| 하면 U22 TSSOP | 1.285 mm | 1.485 mm |
+| 하면 U45 비교기 | 0.885 mm | 1.085 mm |
+| 하면 U44 감시기 | 0.685 mm | 0.885 mm |
+| 하면 TH1 서미스터 | 0.635 mm | 0.835 mm |
+
+표의 빈 깊이는 같은 면의 라미네이트를 기준으로 계산한 돌출량에 **0.20 mm**를 더한 초도 검사 목표다. 제조사 치수를 확보한 부품은 패키지 최대 치수를 STEP의 착좌면에 적용했다. TH1 범용 STEP의 몸체 높이 0.35 mm는 Murata 도면 상한 **0.55 mm**로 보정했다. 완성품의 납땜 높이, 휨과 절연 시트를 포함해 실제 간격을 기록한다. J3 아래의 0.3512 mm는 제조사 셸 STEP의 명목값이다. [Murata NCU15 도면](https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en#page=6) · [TI U45 DSG 도면](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48) · [TI U44 DRY 도면](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=32)
+
+하면 R22·R120 조립 외곽은 접점 끝에서 **5.455 mm**부터 시작한다. Mini Card F1의 5.10 mm 구역에는 0.355 mm가 남는다. X61 소켓의 하단 하우징 깊이를 5.60 mm로 가정하면 R22·R120의 조립 외곽과 **0.145 mm**, U22와 **0.020 mm**가 겹친다. 하우징의 높이를 함께 재고 기울인 상태와 착좌 직전 두 구간의 간섭을 본다. 체결홀 주위 Ø5.80 mm 원에 대한 양면 실크의 최소 여유는 **0.179 mm**이며, 같은 중심의 5.80 mm 사각형에서 8층 동박 침범은 0이다. 홀 중심부터 카드 외곽까지 2.90 mm이므로 나사 축이 0.20 mm 이동하는 예의 원형 받침 외경 상한은 **Ø5.40 mm**다. [Mini Card Figure 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19) · [삽입 및 체결 도면](../review/a3-ntc-push-pull/A3-NTC-X61-fit.svg)
+
+X61의 AC와 배터리를 분리한 뒤 M1로 삽입 끝과 스탠드오프 기준면을 잡는다. M1으로 확인한 실물 FRU·하우징 깊이·높이·체결축 위치를 기록하고, NTC판의 양면 위치도에 따라 U22·TH1·U45·J3와 상면 U1의 공간을 덮개를 닫은 조건에서 대조한다. 동일 위치에서 잔여 간격은 `측정 빈 깊이 − 실장품 측정 돌출`로 기록한다. USB-C 케이블은 카드를 X61에서 꺼낸 뒤 연결한다. X61 실측은 아직 비어 있다. [양면 검사 위치도](../review/a3-ntc-push-pull/A3-NTC-X61-inspection.svg) · [간격 STEP](../review/a3-ntc-push-pull/A3-NTC-X61-inspection.step) · [실측 CSV](manufacturing/a3-ntc-x61-inspection.csv) · [각도별 계산](data/a3-ntc-x61-inspection.json) · [M1 검사 절차](manufacturing/x61-cn10-probe.md)
+
+## 이전 저상형 판본
+
 현행 저상형 A3의 하면 U2는 TPS259470ARPWR이다. 조립 STEP 높이 1.00 mm로 PCI Express Mini Card 하면 한도 1.35 mm까지 명목 여유 0.35 mm가 있다. 장착 검증은 X61 소켓·섀시·절연 시트를 실측한 뒤 마친다. [현행 저상형 변경과 검증](a3-u2-low-profile.md) Lenovo의 HMM 제1100절 계열 도면은 WWAN/Turbo Memory 슬롯과 X61/X61s의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개 및 0.157 N·m 권장 토크를 명시한다. 실제 소켓과 PCB 하부 구조물의 높이는 별도로 측정한다. [Mini Card Figure 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=18) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 ## 60 Ω 초도판 장착 및 실크

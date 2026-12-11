@@ -150,12 +150,17 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     quote_path = engineering_package or SOURCE
     native_path = engineering_package or KI
     with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
-        assembly_step = ('Assembly/A3-SPI-bias-assembly.step' if engineering_package
-                         else 'Assembly/A3-60R-assembly.step')
+        ntc = 'Assembly/A3-NTC-assembly.step' in quote.namelist()
+        if ntc:
+            assembly_step = 'Assembly/A3-NTC-assembly.step'
+        else:
+            assembly_step = ('Assembly/A3-SPI-bias-assembly.step' if engineering_package
+                             else 'Assembly/A3-60R-assembly.step')
         if not engineering_package:
             assert quote.read(assembly_step) == native.read('Review/A3-60R-assembly.step')
-        placements = rows(quote.read('Assembly/A3-CPL-QUOTATION.csv'), 'Ref')
-        bom = rows(quote.read('Assembly/A3-BOM-QUOTATION.csv'), 'Reference')
+        prefix = 'Assembly/A3-NTC' if ntc else 'Assembly/A3'
+        placements = rows(quote.read(prefix + '-CPL-QUOTATION.csv'), 'Ref')
+        bom = rows(quote.read(prefix + '-BOM-QUOTATION.csv'), 'Reference')
         assert placements.keys() == bom.keys()
         with TemporaryDirectory() as temp:
             folder = Path(temp)
@@ -261,7 +266,8 @@ def render(report):
     def rect(x, y, width, height, fill, stroke='none'):
         return f'<rect x="{x}" y="{y}" width="{width:.3f}" height="{height:.3f}" fill="{fill}" stroke="{stroke}"/>'
 
-    panels = [text(40, 54, 'A3 60 Ω · X61 mounting review', 'title'),
+    card = 'A3 NTC' if 'TH1' in report['parts'] else 'A3 60 Ω'
+    panels = [text(40, 54, card + ' · X61 mounting review', 'title'),
               text(40, 88, 'First-article STEP, KiCad envelopes and Gerber legend · Dimensions in mm')]
     flagged = {ref for ref, _ in report['connector']['bottom']['assembly']['inside_assumed_5p60_mm']}
     for side, shift in (('top', 50), ('bottom', 480)):
@@ -345,7 +351,7 @@ if __name__ == '__main__':
         parser.add_argument('--output', type=Path, required=True)
         parser.add_argument('--svg', type=Path, required=True)
         parser.add_argument('--alternate-cam', type=Path, help='Overlay staged CAM on the current first-article geometry')
-        parser.add_argument('--engineering-package', type=Path, help='Use the SPI engineering archive as both CAD and CAM source')
+        parser.add_argument('--engineering-package', type=Path, help='Use the SPI or NTC archive as both CAD and CAM source')
         args = parser.parse_args()
         report = analyze(args.kicad_python, args.output, args.alternate_cam, args.engineering_package)
         args.svg.write_text(render(report), encoding='utf-8')

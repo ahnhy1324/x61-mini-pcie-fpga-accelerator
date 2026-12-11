@@ -1,5 +1,6 @@
 """Build the A3 WWAN inspection map from the first-article STEP and M1 CAM."""
 
+import argparse
 import csv
 from html import escape
 import json
@@ -45,6 +46,10 @@ PACKAGE_DRAWINGS = {
     'SN74HCS08PWR': ((6.60, 5.10, 1.20), 'https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=30'),
     'LFE5UM-25F-8BG381C': ((17.00, 17.00, 1.76),
                            'https://www.latticesemi.com/api/document/download?id=213#page=121'),
+    'NCU15WF104F6SRC': ((1.05, .55, .55),
+                       'https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en#page=6'),
+    'TLV1812DSGR': ((2.10, 2.10, .80), 'https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48'),
+    'TPS3897ADRYR': ((1.05, 1.50, .60), 'https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=32'),
 }
 MOUTH = ('R5', 'R120', 'R22', 'U22')
 GAP_ALLOWANCE = .20  # Suggested first-article free gap after assembly, not a PCI-SIG specification.
@@ -101,11 +106,14 @@ def bottom_lip_limit(section, angle, pivot, lip_z):
     return round(min(points), 6) if points else None
 
 
-def examine(folder):
-    fit = json.loads(FIT.read_bytes())
-    with ZipFile(SOURCE) as a3, ZipFile(M1) as m1:
+def examine(folder, package=SOURCE, fit_path=FIT):
+    fit = json.loads(fit_path.read_bytes())
+    assert fit['source_rfq'] == package.name
+    with ZipFile(package) as a3, ZipFile(M1) as m1:
         step = folder / 'assembly.step'
-        step.write_bytes(a3.read('Assembly/A3-60R-assembly.step'))
+        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step'}
+                          & set(a3.namelist()))
+        step.write_bytes(a3.read(assembly_step))
         laminate, models = read_step(step)
         a3_outline = profile(a3.read('CAM/x61_accel-Edge_Cuts.gbr'))
         m1_outline = profile(m1.read('CAM/cn10_probe_card-Edge_Cuts.gbr'))
@@ -189,7 +197,7 @@ def examine(folder):
                              'inspection_gap_from_laminate_mm': round(height+GAP_ALLOWANCE, 6),
                              'basis': p['basis']})
     return {
-        'A3': SOURCE.name, 'M1': M1.name, 'step_models_compared': len(models),
+        'A3': package.name, 'M1': M1.name, 'step_models_compared': len(models),
         'shared_contact_edge_CAM_segments': len(common), 'shared_mounting_NPTHs': len(holes),
         'shared_gold_finger_flashes': len(contact_map),
         'datum_STEP_laminate_mm': laminate, 'rotation_pivot_z_mm': pivot, 'angles_deg': ANGLES,
@@ -241,7 +249,9 @@ def write_step(path, report):
 
 
 def write_stations(path, report):
-    columns = [*report['stations'][0], 'measured_free_depth_from_laminate_mm', 'residual_gap_mm', 'notes']
+    columns = [*report['stations'][0], 'host_FRU', 'assembled_card_ID', 'measurement_or_photo_ID',
+               'measured_free_depth_from_laminate_mm', 'measured_part_projection_mm',
+               'residual_gap_mm', 'notes']
     with path.open('w', encoding='utf-8', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=columns, lineterminator='\n')
         writer.writeheader()
@@ -253,6 +263,7 @@ def render(report):
         return f'<text x="{x}" y="{y}" class="{kind}">{escape(message)}</text>'
 
     boxes = []
+    ntc = any(row['ref'] == 'TH1' for row in report['stations'])
     for side, shift, color in [('Top', 55, '#227d9b'), ('Bottom', 443, '#ad552f')]:
         boxes.append(label(shift, 140, f'{side} face', 'sub'))
         scale = 10.3
@@ -271,7 +282,7 @@ def render(report):
             width = (row['x1_mm']-row['x0_mm'])*scale
             height = (row['s1_mm']-row['s0_mm'])*scale
             boxes.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{width:.2f}" height="{height:.2f}" fill="{color}" opacity=".42"/>')
-            major = ('U1', 'J3') if side == 'Top' else ('U2', 'U10', 'U19', 'U40', 'U41', 'U22', 'J3')
+            major = ('U1', 'J3') if side == 'Top' else ('U2', 'U10', 'U19', 'U40', 'U41', 'U22', 'J3', 'TH1', 'U44', 'U45')
             if row['ref'] in major:
                 boxes.append(label(round(x+width/2, 1), round(y+height/2+4, 1), row['ref'], 'ref'))
         boxes.append(label(shift, 713, 'Contact edge · s = 0 mm', 'small'))
@@ -287,30 +298,42 @@ def render(report):
                   label(825, 427, 'From the corresponding laminate face.', 'small'),
                   label(825, 452, '0.20 mm added to modeled projection.', 'small')])
     items = [('U1', 'top', 'FPGA, top'), ('J3', 'top', 'USB-C shell, top'), ('J3', 'bottom', 'USB-C shell, bottom'),
-             ('U10', 'bottom', 'SC-70 group, bottom'), ('U22', 'bottom', 'U22 TSSOP, bottom'), ('C94', 'bottom', 'Samsung 0805 group, bottom')]
+             ('U22', 'bottom', 'U22 TSSOP, bottom'), ('C94', 'bottom', 'Samsung 0805 group, bottom')]
+    if ntc:
+        items.extend([('TH1', 'bottom', 'TH1 thermistor, bottom'), ('U45', 'bottom', 'U45 comparator, bottom'),
+                      ('U44', 'bottom', 'U44 supervisor, bottom')])
+    else:
+        items.append(('U10', 'bottom', 'SC-70 group, bottom'))
     for index, (ref, face, title) in enumerate(items):
         row = next(r for r in report['stations'] if (r['ref'], r['face']) == (ref, face))
-        boxes.append(label(825, 485+34*index, title))
-        boxes.append(label(1110, 485+34*index, f"{row['inspection_gap_from_laminate_mm']:.4f}".rstrip('0')))
-    boxes.append(label(825, 689, 'X61 cavity measurements pending.', 'small'))
+        boxes.append(label(825, 485+30*index, title))
+        boxes.append(label(1110, 485+30*index, f"{row['inspection_gap_from_laminate_mm']:.4f}".rstrip('0')))
+    boxes.append(label(825, 725, 'X61 cavity measurements pending.', 'small'))
     return ('<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="750" viewBox="0 0 1220 750">'
             '<title>A3 WWAN clearance inspection map</title><style>text{font:18px Segoe UI,sans-serif;fill:#183647}'
             '.title{font-size:34px;font-weight:700}.sub{font-size:23px;font-weight:600}'
             '.small{font-size:16px}.ref{font-size:13px;text-anchor:middle;font-weight:600}</style>'
             '<rect width="1220" height="750" fill="#f8fbfc"/>'
-            + label(55, 64, 'A3 60 Ω · WWAN clearance inspection', 'title')
+            + label(55, 64, ('A3 NTC' if ntc else 'A3 60 Ω') + ' · WWAN clearance inspection', 'title')
             + label(55, 96, 'Seated footprint map from STEP geometry and package drawing limits.', 'small')
             + ''.join(boxes) + '</svg>\n')
 
 
 def main():
-    target = DRAWINGS / PREFIX
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--engineering-package', type=Path, default=SOURCE)
+    parser.add_argument('--fit', type=Path, default=FIT)
+    parser.add_argument('--svg', type=Path, default=(DRAWINGS / PREFIX).with_suffix('.svg'))
+    parser.add_argument('--step', type=Path, default=(DRAWINGS / PREFIX).with_suffix('.step'))
+    parser.add_argument('--csv', type=Path, default=ROOT / f'docs/manufacturing/{PREFIX}.csv')
+    parser.add_argument('--json', type=Path, default=ROOT / f'docs/data/{PREFIX}.json')
+    args = parser.parse_args()
     with TemporaryDirectory() as folder:
-        report = examine(Path(folder))
-    write_step(target.with_suffix('.step'), report)
-    write_stations(ROOT / f'docs/manufacturing/{PREFIX}.csv', report)
-    target.with_suffix('.svg').write_text(render(report), encoding='utf-8', newline='\n')
-    (ROOT / f'docs/data/{PREFIX}.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+        report = examine(Path(folder), args.engineering_package, args.fit)
+    write_step(args.step, report)
+    write_stations(args.csv, report)
+    args.svg.write_text(render(report), encoding='utf-8', newline='\n')
+    args.json.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

@@ -19,10 +19,24 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#current-a3">A3 비교판</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
+<section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
+<div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건</p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
+<div class="summary-card">
+<div class="mini-images">
+<figure><img src="a3-ntc-push-pull/A3-NTC-top.png" alt="A3 NTC 상면 실장 STEP의 3D 렌더" data-zoom="A3 NTC 상면 3D"><figcaption>상면 3D</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-underside.png" alt="A3 NTC 하면 실장 STEP의 3D 렌더" data-zoom="A3 NTC 하면 3D"><figcaption>하면 3D</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-top-CAD-CAM.png" alt="A3 NTC 상면 CAD와 Gerber·드릴 대조" data-zoom="A3 NTC 상면 Gerber"><figcaption>상면 CAD·Gerber 대조</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-bottom-CAD-CAM.png" alt="A3 NTC 하면 CAD와 Gerber·드릴 대조" data-zoom="A3 NTC 하면 Gerber"><figcaption>하면 CAD·Gerber 대조</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-X61-fit.svg" alt="A3 NTC의 Mini PCIe 무부품 영역, 나사 주변 실크와 USB-C 돌출 검토" data-zoom="A3 NTC 삽입부·체결부"><figcaption>삽입부·체결부와 USB-C 셸</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-X61-inspection.svg" alt="A3 NTC 상면·하면의 X61 섀시 간격 측정 위치와 목표 깊이" data-zoom="A3 NTC X61 측정점"><figcaption>양면 실측 위치와 목표 깊이</figcaption></figure>
+</div>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-schematics.pdf">전체 벡터 회로도 18장</a><a href="a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip">KiCad·Gerber·BOM·조립 STEP</a><a href="a3-ntc-push-pull/A3-NTC-X61-inspection.step">X61 간격 검사 STEP</a><a href="../docs/manufacturing/a3-ntc-x61-inspection.csv">실측 기록 CSV</a><a href="../docs/a3-x61-fit.md#a3-ntc-초도판-장착-검사">기구 판정과 도면 근거</a><a href="../docs/a3-ntc-push-pull.md">열 보호 회로와 조정값</a></div>
+</div>
+</section>
 <section id="current-a3" aria-labelledby="current-a3-title">
-<div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
+<div class="sectionhead"><div><h2 id="current-a3-title">A3 TMP303C 비교판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
 <p class="muted small">C4·R1 근처 REFCLK 최소 트랙 간격 0.156 → 0.200 mm. <a href="assets/artwork/card-tps3898/A3-REFCLK-spacing.svg">상면 배선 전후</a> · <a href="../docs/a3-pcie-signal-review.md">PCIe 귀환·종단·측정</a> · <a href="../docs/a3-power-monitor-review.md">전원 문턱·기동</a> · <a href="a3-direct-monitor/A3-FPGA-power-unused-detail.pdf">FPGA 전원·NC 확대</a> · <a href="a3-direct-monitor/a3-tps3898-escape-comparison.svg">이전 인출 19곳 수정</a></p>
 <p class="muted small"><a href="../docs/a3-thermal-rail-trial.md">U42 전용 1.8 V 공급 검토</a> · <a href="a3-direct-monitor/a3-lp5912-routed-paths.png">8층 배선</a> · <a href="a3-direct-monitor/a3-lp5912-east-3d.png">하면 3D</a> · <a href="a3-direct-monitor/a3-lp5912-routed-cam.png">Gerber·드릴 대조</a> · <a href="a3-direct-monitor/A3-LP5912-routed-review.zip">LP5912 KiCad·회로도·CAM 검토본</a></p>
 <div class="summary">
@@ -36,7 +50,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <details id="a3-spi-bias"><summary>Master SPI 풀업과 소켓 여유</summary>
 <p>U6를 4 × 3 mm 플래시로 바꿔 두 0402 풀업의 조립 외곽을 삽입 끝에서 5.76 mm 떨어뜨렸습니다. R171.1 비아에는 충전·평탄화·동 캡을 적용합니다.</p>
 <figure><img src="a3-spi-bias/A3-SPI-bias-CAM.png" alt="U6·R170·R171의 하면 동박·마스크·페이스트·실크·드릴" data-zoom="A3 Master SPI 풀업"><figcaption>하면 CAM 확대</figcaption></figure>
-<div class="card-note"><a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">최신 제조·조립 견적 ZIP</a><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf#page=3">구성 회로 3쪽</a><a href="../docs/a3-spi-bias-review.md">설계·검증 및 장착 조건</a></div>
+<div class="card-note"><a href="a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip">비교판 제조·조립 견적 ZIP</a><a href="a3-spi-bias/A3-SPI-bias-schematic.pdf#page=3">구성 회로 3쪽</a><a href="../docs/a3-spi-bias-review.md">설계·검증 및 장착 조건</a></div>
 </details>
 <details id="a3-spi-via-rings"><summary>비아 랜드와 제작 공차 개선</summary>
 <p>8층 PCB에서 174개 비아의 랜드를 추가 보강했습니다. Ø0.182/0.232 mm 공구와 20 µm 반경 손실을 적용한 3 mil 비교에서 기준 미만은 472개에서 407개로, 그중 Type VII는 95개에서 87개로 줄었습니다.</p>

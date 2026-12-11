@@ -61,6 +61,19 @@ def check_package_sheets(sheet_index, key, expected_count, native, directory, pd
 
 def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
+    ntc_dir = REVIEW / 'a3-ntc-push-pull'
+    with zipfile.ZipFile(ntc_dir / 'A3-NTC-FIRST-ARTICLE-RFQ.zip') as ntc:
+        for filename, member in (
+            ('A3-NTC-schematics.pdf', 'Schematic/A3-NTC-schematics.pdf'),
+            ('A3-NTC-top.png', 'Assembly/Board-top.png'),
+            ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
+            ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
+            ('A3-NTC-bottom-CAD-CAM.png', 'Drawings/A3-NTC-bottom-CAD-CAM.png'),
+        ):
+            target = ntc_dir / filename
+            shipped = ntc.read(member)
+            if not target.is_file() or target.read_bytes() != shipped:
+                target.write_bytes(shipped)
     sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3',
                                   'Hardware/Card', 'Assembly')
     bench_directory = 'hardware/b1-12v-monitor'
