@@ -65,6 +65,17 @@ def sensor_geometry(board):
     for pin in ('3', '6'):
         pad = comparator.FindPadByNumber(pin)
         assert pad.GetNetname() == SENSOR and outer.intersects(positive_copper(pad, pcb.B_Cu))
+    sensor_pads = {}
+    for ref, pin in (('TH1', '1'), ('C170', '1'), ('R167', '2')):
+        part = board.FindFootprintByReference(ref)
+        pad = part.FindPadByNumber(pin)
+        assert part.GetLayer() == pcb.B_Cu and pad.GetNetname() == SENSOR
+        assert outer.intersects(positive_copper(pad, pcb.B_Cu))
+        sensor_pads[ref] = xy(pad.GetPosition())
+    r167 = board.FindFootprintByReference('R167')
+    bias_pad = r167.FindPadByNumber('1')
+    assert bias_pad.GetNetname() == 'VIN_PROTECTED'
+    assert traces(board, 'VIN_PROTECTED', pcb.B_Cu).intersects(positive_copper(bias_pad, pcb.B_Cu))
     length_to_junction = merged.project(Point(junction))
     if merged.coords[0] == far:
         length_to_junction = merged.length - length_to_junction
@@ -83,6 +94,8 @@ def sensor_geometry(board):
     nearby = ground.intersection(line.buffer(.5))
     assert not nearby.is_empty
     return {
+        'sensor_and_bias_pad_positions_mm': sensor_pads,
+        'bias_supply_pad_position_mm': xy(bias_pad.GetPosition()),
         'length_In1_mm': round(line.length, 6),
         'length_B_mm': round(outer.length, 6),
         'length_In1_between_comparator_vias_mm': round(length_to_junction, 6),

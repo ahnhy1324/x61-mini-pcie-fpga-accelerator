@@ -153,8 +153,8 @@ def silicon_and_sensor(board, parts, pins, libraries, output):
         board.Delete(board.FindFootprintByReference(ref))
     for ref in ('U44', 'U45'):
         update_part(board.FindFootprintByReference(ref), parts[ref], pins)
-    add_part(board, parts['TH1'], pins, libraries, output, pcb.B_Cu, (114.75, 100.50), 0)
-    draw(board, 'GND', pcb.B_Cu, .15, (115.26, 100.50), (115.26, 100.28), (114.86, 99.88))
+    add_part(board, parts['TH1'], pins, libraries, output, pcb.B_Cu, (114.54, 100.57), 180)
+    draw(board, 'GND', pcb.B_Cu, .15, (114.03, 100.57), (114.03, 101.05))
     # C59 uses the adjacent ground stitching via. This opens the short
     # northbound sensor escape while retaining local return access.
     draw(board, 'GND', pcb.B_Cu, .125, (113.16, 99.25), (113.16, 98.89),
@@ -223,7 +223,7 @@ def remove_route(board, net, layer, points):
 
 def sensor_escape(board):
     net = 'THERM_NTC'
-    draw(board, net, pcb.B_Cu, .125, (114.24, 100.50), (114.24, 99.24), (113.40, 98.40))
+    draw(board, net, pcb.B_Cu, .125, (114.24, 99.24), (113.40, 98.40))
     thermal_via(board, net, (113.40, 98.40), .39)
     # Detour the digital control traces on their original layers to clear the
     # north sensor via and the existing south via.
@@ -259,7 +259,16 @@ def sensor_escape(board):
 def sensor_filter(board, parts, pins, libraries, output):
     # Keep the 0402 filter by TH1 and reuse the local ground stitching via.
     add_part(board, parts['C170'], pins, libraries, output, pcb.B_Cu, (114.70, 99.40), 0)
+    add_part(board, parts['R167'], pins, libraries, output, pcb.B_Cu, (116.25, 100.11), -90)
+    draw(board, 'VIN_PROTECTED', pcb.B_Cu, .125, (115.80, 100.00), (115.80, 99.89),
+         (116.09, 99.60), (116.25, 99.60))
     draw(board, 'THERM_NTC', pcb.B_Cu, .125, (114.22, 99.40), (114.24, 99.38), (114.24, 99.24))
+    # Take the high-impedance bias branch past the local ground via without
+    # cutting the FPGA decoupling copper. TH1 shares the same local node.
+    draw(board, 'THERM_NTC', pcb.B_Cu, .10, (114.24, 99.38), (114.24, 99.82), (114.45, 100.03),
+         (114.45, 100.11), (114.67, 100.33), (114.81, 100.33), (115.05, 100.57))
+    draw(board, 'THERM_NTC', pcb.B_Cu, .10, (115.05, 100.57), (115.42, 100.57), (115.47, 100.62),
+         (116.25, 100.62))
     draw(board, 'GND', pcb.B_Cu, .125, (115.18, 99.40), (115.0, 99.22), (115.0, 99.20))
 
 
