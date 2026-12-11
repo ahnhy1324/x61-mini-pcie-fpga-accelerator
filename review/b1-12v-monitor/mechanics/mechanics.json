@@ -15,13 +15,13 @@
   "input_pcbs": {
     "carrier": {
       "pcb": "hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb",
-      "pcb_sha256": "5bded344a230fb182854627462a2b92c2ff5e0667cb13cd6449a9b9b0c153a73",
-      "step_sha256": "ab13e1c15257a61165aa02ed01a58ba1a65428b8349147d109a80cebec856738"
+      "pcb_sha256": "bfbebdc727aedc9c761449b91f557aaeeecc51fbc37a31325811a380ef625cde",
+      "step_sha256": "1cb7a5afb1b53b815b410bad9f6822d6a104b2c944d92399a218832ae2199192"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
       "pcb_sha256": "c55d57f3f86525834a84144dd360fffd6d3170490775b2070cbec43a816e57e8",
-      "step_sha256": "37101153a7ef28efca0fdced953fac21cbf7e9af50c776477511872d3c4a612f"
+      "step_sha256": "14360bc77eec5b6c2bf7e12152f4f1027b15189fb0229af192f1edfefdfc2288"
     }
   },
   "bench_footprint_locations": {
@@ -515,24 +515,30 @@
         "C26",
         "C27",
         "C28",
+        "C29",
         "R44",
         "R61",
         "R62",
+        "R65",
         "U18",
         "U19",
-        "U20"
+        "U20",
+        "U21"
       ],
       "per_component_to_baseplate_top_mm": {
         "C25": 9.2208,
         "C26": 9.2208,
         "C27": 9.5208,
         "C28": 9.2208,
+        "C29": 9.2208,
         "R44": 9.5708,
         "R61": 9.5708,
         "R62": 9.5708,
+        "R65": 9.5708,
         "U18": 8.6708,
         "U19": 8.4708,
-        "U20": 8.2708
+        "U20": 8.2708,
+        "U21": 8.4708
       },
       "nearest_6mm_carrier_standoff": {
         "probe": "U19",
@@ -543,10 +549,10 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "66f68da652aea578ff43ab552e78e612a157f69f9321dbcf3007cde6c9ec6668",
+    "assembly-mini.step.zip": "299943ed3f2022dafdb3019aad818dfe535711b1270d87ecb73cd6e5a22095d6",
     "assembly-mini-oblique.png": "b06bef5fbaa064d62cd691d9b9be844eeb306f1e618f0b92ca430145e060758a",
     "assembly-mini-top.png": "441ca361964424b0bf98b4f4f648af384be3aafc741d214a68bf607ec148b2a7",
-    "assembly-cem.step.zip": "296ea41f200051eefc77c76e69b63236a9ac37e0a2a8dd55e9022eac32e011c1",
+    "assembly-cem.step.zip": "910c7425e6c863fb087a11c049b844dc53889845b1927296375ac8a32c446bf8",
     "assembly-cem-oblique.png": "3574696c62020f99f9de7227c17951a716f99e05a69532bdc74a499764b8c3a7",
     "assembly-cem-top.png": "1f7d6606883fd6f824622ed02e688cb031f378d3dd1b67f8ca732d8f7e34c309"
   },

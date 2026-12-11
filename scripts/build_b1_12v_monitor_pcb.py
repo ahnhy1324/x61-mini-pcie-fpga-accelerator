@@ -8,6 +8,7 @@ from xml.etree import ElementTree
 import pcbnew as pcb
 
 from build_b1_12v_monitor_schematic import BASELINE, PROJECT, REVISION, ROOT_ID, SENSE_RESISTORS
+from build_b1_12v_monitor_schematic import HOST_SENSE_ENABLE
 from build_cn10_probe_card import track, vector
 
 
@@ -27,6 +28,11 @@ XY_PLACEMENT = {
     'C28': (204.8, 95.8, 90, True),
 }
 
+HOST_PLACEMENT = {
+    'U21': (192.9, 95.95, 0, True),
+    'C29': (194.8, 99.2, 270, True),
+    'R65': (193.25, 92.1, 0, True),
+}
 
 def xy(position):
     return tuple(round(pcb.ToMM(n), 6) for n in position)
@@ -402,6 +408,93 @@ def route_supervisor_drive(board, elements, nets):
         board.Add(via)
 
 
+def route_host_supervisor(board, libraries, elements, nets):
+    front, back = pcb.F_Cu, pcb.B_Cu
+    for ref, position in HOST_PLACEMENT.items():
+        pcb_part(board, libraries, elements[ref], position)
+
+    def at(ref, number):
+        return xy(pad(board, ref, number).GetPosition())
+
+    def route(name, layer, *points):
+        track(board, nets[name], layer, .20, *points)
+
+    def via(name, point):
+        item = pcb.PCB_VIA(board)
+        item.SetViaType(pcb.VIATYPE_THROUGH)
+        item.SetLayerPair(front, back)
+        item.SetPosition(vector(*point))
+        item.SetWidth(pcb.FromMM(.60))
+        item.SetDrill(pcb.FromMM(.30))
+        item.SetNet(nets[name])
+        board.Add(item)
+
+    supply, enable = 'PI5V_C', HOST_SENSE_ENABLE
+    for ref, wiring in (
+        ('U21', {1: enable, 2: supply, 3: 'GND',
+                 4: 'unconnected-(U21-MR_N-Pad4)', 5: 'unconnected-(U21-CT-Pad5)'}),
+        ('C29', {1: supply, 2: 'GND'}),
+        ('R65', {1: enable, 2: 'GND'}),
+        ('U7', {1: enable, 4: enable, 10: enable}),
+    ):
+        for pin, name in wiring.items():
+            pad(board, ref, pin).SetNet(nets[name])
+
+    # Replace only the shared FFC supply branches at U7. Reuse existing supply past x=196.30.
+    links = (
+        (at('U7', 1), at('U7', 14)), (at('U7', 1), (196.3, 94.75)),
+        (at('U7', 4), (194.25, 92.8)), ((194.25, 92.8), (193.95, 93.1)),
+        ((193.95, 93.1), (193.95, 94.75)), (at('U7', 10), (192.3, 92.15)),
+        ((192.3, 92.15), (192.6, 92.45)), ((192.6, 92.45), (192.6, 94.75)),
+        ((196.3, 94.75), (197.725, 96.175)), ((197.725, 96.175), (197.725, 98)),
+    )
+    removed = {frozenset(pair) for pair in links}
+    for item in list(board.GetTracks()):
+        if isinstance(item, pcb.PCB_VIA) or item.GetLayer() != front or item.GetNetname() != supply:
+            continue
+        ends = frozenset(map(xy, (item.GetStart(), item.GetEnd())))
+        if ends in removed:
+            board.Delete(item)
+            removed.remove(ends)
+    assert not removed, removed
+    local_supply = (193.27, 95.95)
+    route(supply, front, at('U7', 14), (192.87, 94.75), (193.27, 95.15), local_supply)
+    via(supply, local_supply)
+    route(supply, back, local_supply, at('U21', 2), (194.70, 95.95),
+          (195.04, 96.29), (195.04, 98.185), at('C29', 1))
+    route(supply, front, local_supply, (193.57, 96.25), (195.5, 96.25),
+          (196.33, 95.42), (197.025, 95.42), (197.725, 96.12), (197.725, 97.0))
+
+    # Each SEL escape has one via. All three join the same push-pull output.
+    select1, select2, select3 = (195.52, 95.25), (193.95, 93.15), (191.25, 92.15)
+    route(enable, front, at('U7', 1), (195.8625, 94.9075), select1)
+    route(enable, front, at('U7', 4), (194.30, 92.8), select2)
+    route(enable, front, at('U7', 10), select3)
+    for point in (select1, select2, select3):
+        via(enable, point)
+    route(enable, back, at('U21', 1), (195.27, 95), select1)
+    route(enable, back, at('U21', 1), (194.0375, 93.2375), select2)
+    route(enable, back, select3, (191.25, 92.55), (191.85, 93.15), select2)
+    route(enable, back, at('R65', 1), (194.075, 93.025), select2)
+
+    ground = 'GND'
+    for ref, number, end in (('R65', 2, (192.425, 91.25)),
+                             ('U21', 3, (194.0375, 97.65))):
+        route(ground, back, at(ref, number), end)
+        via(ground, end)
+    route(ground, back, at('C29', 2), (193.85, 99.975), (193.6, 99.725))
+    via(ground, (193.6, 99.725))
+    for ref, position in (('U21', (189.9, 95.8)), ('C29', (193.35, 98.85)), ('R65', (193.25, 90.85))):
+        field = board.FindFootprintByReference(ref).Reference()
+        field.SetPosition(vector(*position))
+        field.SetTextSize(vector(.8, .8))
+        field.SetTextThickness(pcb.FromMM(.12))
+        field.SetVisible(True)
+    for graphic in board.GetDrawings():
+        if isinstance(graphic, pcb.PCB_TEXT) and graphic.GetLayer() == pcb.B_SilkS and graphic.GetText() == 'C27':
+            graphic.SetPosition(vector(197.85, 97.25))
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
@@ -446,6 +539,7 @@ def main():
     route_release_gate(board,args.footprints,elements['U13'],nets)
     shorten_perst_probe(board)
     route_supervisor_drive(board, elements, nets)
+    route_host_supervisor(board, args.footprints, elements, nets)
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())
     pcb.SaveBoard(str(target),board)

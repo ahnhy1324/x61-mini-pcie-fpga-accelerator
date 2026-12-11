@@ -37,6 +37,11 @@ U13_FP = 'Package_TO_SOT_SMD:SOT-23-6'
 U13_URL = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf'
 RESET_PULLDOWN = ('22k 1%', 'RC0603FR-0722KL',
                   'https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722KL/727056')
+HOST_SUPERVISOR = 'TPS3840PL43DBVR'
+HOST_SUPERVISOR_URL = 'https://www.ti.com/lit/ds/symlink/tps3840.pdf'
+HOST_BYPASS = ('1uF 16V X7R', 'C1608X7R1C105K080AC',
+               'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1C105K080AC')
+HOST_SENSE_ENABLE = 'C_SENSE_ENABLE'
 SENSE_RESISTORS = {
     'R37': ('499R 0.1%', 'ERA-3AEB4990V',
             'https://www.digikey.com/en/products/detail/panasonic-industry/ERA-3AEB4990V/2026721'),
@@ -311,6 +316,62 @@ def configure_release_gate(schematic):
     return schematic[:end] + '\n'.join(new_wires) + '\n' + schematic[end:], local
 
 
+def configure_host_supervisor(schematic, monitor):
+    local = chip(HOST_SUPERVISOR, AND_FP, HOST_SUPERVISOR_URL, [
+        ('2', 'VDD', 'power_in', (-17.78, 2.54), 0),
+        ('4', 'MR_N', 'input', (-17.78, -2.54), 0),
+        ('1', 'RESET_N', 'output', (17.78, 2.54), 180),
+        ('3', 'GND', 'power_in', (-17.78, -7.62), 0),
+        ('5', 'CT', 'passive', (17.78, -7.62), 180),
+    ], 15.24, 7.62, -10.16)
+    embedded = local.replace(f'(symbol "{HOST_SUPERVISOR}"', f'(symbol "x61_hw:{HOST_SUPERVISOR}"', 1)
+    monitor = monitor.replace('(lib_symbols', '(lib_symbols\n' + embedded, 1)
+    for y in ('71.12', '74.93', '78.74'):
+        old = f'(global_label "PI5V_C" (shape passive) (at 262.89 {y} 180)'
+        assert schematic.count(old) == 1
+        schematic = schematic.replace(old, old.replace('PI5V_C', HOST_SENSE_ENABLE))
+
+    sheet = uid('sheet')
+    bypass_value, bypass_mpn, bypass_url = HOST_BYPASS
+    pull_value, pull_mpn, pull_url = RESET_PULLDOWN
+    new_symbols = [
+        note('Host 5 V supervision for U7 (sheet 8)', 241.3, 48.26, 1.5),
+        instance(f'x61_hw:{HOST_SUPERVISOR}', 'U21', HOST_SUPERVISOR, AND_FP, HOST_SUPERVISOR,
+                 HOST_SUPERVISOR_URL, (303.53, 83.82), '12345', sheet, (303.53, 71.12), (303.53, 73.66)),
+        instance('Device:C', 'C29', bypass_value, C_FP, bypass_mpn, bypass_url,
+                 (243.84, 86.36), '12', sheet, (250.19, 85.09), (254, 87.63)),
+        instance('Device:R', 'R65', pull_value, R_FP, pull_mpn, pull_url,
+                 (350.52, 86.36), '12', sheet, (358.14, 85.09), (358.14, 87.63)),
+        wire((243.84, 82.55), (243.84, 78.74)), label('PI5V_C', (243.84, 78.74), 90),
+        wire((243.84, 90.17), (243.84, 93.98)), label('GND', (243.84, 93.98), 270),
+        wire((285.75, 81.28), (276.86, 81.28)), label('PI5V_C', (276.86, 81.28)),
+        wire((285.75, 91.44), (276.86, 91.44)), label('GND', (276.86, 91.44)),
+        nc((285.75, 86.36)), nc((321.31, 91.44)),
+        wire((321.31, 81.28), (350.52, 81.28)), label(HOST_SENSE_ENABLE, (350.52, 81.28), 180),
+        wire((350.52, 81.28), (350.52, 82.55)),
+        wire((350.52, 90.17), (350.52, 93.98)), label('GND', (350.52, 93.98), 270),
+        note('U7 opens below the nominal 4.3 V falling threshold.', 241.3, 114.3, 1.1),
+        note('R65 holds SEL low when undriven. MR_N and CT are intentionally open.', 241.3, 119.38, 1.1),
+    ]
+    # Keep the reference divider in the left section, below the ADR4530.
+    for ref, old_x, new_x in (('R61', '218.44', '142.24'), ('R62', '261.62', '185.42')):
+        start = monitor.index(f'(symbol (lib_id "Device:R") (at {old_x} 78.74')
+        end = monitor.index('\n(', start + len(_expression(monitor, start)))
+        for _ in range(4):
+            item_start = end + 1
+            end = item_start + len(_expression(monitor, item_start))
+        section = monitor[start:end]
+        assert f'(property "Reference" "{ref}"' in section
+        dx = float(new_x) - float(old_x)
+        translated = re.sub(r'(\((?:at|xy) )([\d.]+) ([\d.]+)',
+                            lambda m: f'{m[1]}{float(m[2]) + dx:.2f} {float(m[3]) + 38.10:.2f}', section)
+        monitor = monitor[:start] + translated + monitor[end:]
+    monitor = monitor.replace('during Pi power loss." (at 166.37 106.68',
+                              'during Pi power loss." (at 20.32 135.89')
+    end = monitor.rindex('(embedded_fonts no)')
+    return schematic, monitor[:end] + '\n'.join(new_symbols) + '\n' + monitor[end:], local
+
+
 def bind_purchase_mpns(output):
     """Copy missing MPNs from the validated B1.9 fitted purchase BOM."""
     with ZipFile(BASELINE_PACKAGE) as archive:
@@ -366,7 +427,6 @@ def main():
     (output / 'bench.pretty' / f'{name}.kicad_mod').write_text(narrow_lands, encoding='utf-8', newline='\n')
 
     sheet, new_symbols = reference_schematic(args.symbols)
-    (output/SHEET).write_text(sheet, encoding='utf-8', newline='\n')
     fast = output/'cem_fast_reset.kicad_sch'
     schematic = fast.read_text(encoding='utf-8')
     for ref, (value, mpn, datasheet) in SENSE_RESISTORS.items():
@@ -375,6 +435,9 @@ def main():
     schematic = replace_symbol_fields(schematic, 'R40', Value='499R 0.01%', MPN='RNCF0603TKY499R', Datasheet=RES_URL)
     schematic, gate = configure_release_gate(schematic)
     new_symbols[U13_VALUE] = gate
+    schematic, sheet, host_supervisor = configure_host_supervisor(schematic, sheet)
+    (output/SHEET).write_text(sheet, encoding='utf-8', newline='\n')
+    new_symbols[HOST_SUPERVISOR] = host_supervisor
     library = output/'bench_hw.kicad_sym'
     lib_text = library.read_text(encoding='utf-8').rstrip()
     assert lib_text.endswith(')')

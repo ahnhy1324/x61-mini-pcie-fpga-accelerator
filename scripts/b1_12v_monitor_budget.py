@@ -18,6 +18,7 @@ PARTS = {
     'GRM155R71C104JA88D': ([(1,.10)], 'https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104JA88D/2610891'),
     'SN74LVC1G08DBVR': ([(1,.12)], 'https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G08DBVR/385718'),
     'SN74LVC1G57DBVR': ([(1,.34),(10,.236),(25,.21)], 'https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC1G57DBVR?qs=nqigI8dpoHKYyy2rD03TwQ%3D%3D'),
+    'TPS3840PL43DBVR': ([(1,.90),(10,.646),(25,.582)], 'https://www.digikey.com/en/products/detail/texas-instruments/TPS3840PL43DBVR/10445030'),
 }
 ALLOWANCES = {
     'C1608X7R1C105K080AC': (.12,.45),

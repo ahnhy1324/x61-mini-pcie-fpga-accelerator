@@ -281,13 +281,36 @@
       "max_total_divider_dissipation_mW": 3.856
     }
   },
+  "host_5V_sense_isolation": {
+    "U21_falling_trip_V": [
+      4.2355,
+      4.3645
+    ],
+    "U21_rising_trip_V": [
+      4.4105,
+      4.5895
+    ],
+    "rise_margin_to_4p75V_min_mV": 160.5,
+    "U21_cold_start_max_us": 350,
+    "U21_fall_max_us_for_datasheet_test": 30,
+    "U21_fall_test_condition": "VIT+ to VIT- minus 10%, slew below 0.1 V/us, 10 pF output",
+    "U7_select_transition_max_ns_for_datasheet_test": 55,
+    "U7_select_test_condition": "VDD 2.5 to 5.5 V, VS equals VDD, 200 ohm and 15 pF load",
+    "U7_VDD_zero_input_limit_V": 3.6,
+    "bench_required": [
+      "Slow fall and return",
+      "Hard removal and driven discharge",
+      "Reverse current at JH2 with DUT power maintained",
+      "PERST# and recovery"
+    ]
+  },
   "pi_5V_ffc_budget": {
     "planning_continuous_mA": {
-      "CEM": 52.829,
+      "CEM": 53.07,
       "Mini": 1.473
     },
     "pi_and_carrier_contact_rating_mA_each": 500,
-    "single_contact_current_margin_ratio": 9.46,
+    "single_contact_current_margin_ratio": 9.42,
     "conditions_max_supply_V": 5.25,
     "cem_active_allocations_mA": {
       "U7": 0.07,
@@ -302,7 +325,8 @@
       "U17": 1.5,
       "U18": 0.7,
       "U19": 1.5,
-      "U20": 0.98
+      "U20": 0.98,
+      "U21": 0.0007
     },
     "cem_resistive_path_mA": {
       "R4": 1.473063973063973,
@@ -312,7 +336,8 @@
       "R52": 0.5303030303030303,
       "R53": 0.5303030303030303,
       "R57": 0.16069788797061524,
-      "R63": 0.5303030303030303
+      "R63": 0.5303030303030303,
+      "R65": 0.24104683195592286
     },
     "direct_cem_capacitance_uF_by_ref": {
       "C14": 4.7,
@@ -327,14 +352,15 @@
       "C24": 0.1,
       "C25": 0.1,
       "C27": 0.1,
-      "C28": 0.1
+      "C28": 0.1,
+      "C29": 1.0
     },
-    "direct_cem_nominal_uF": 5.81,
-    "direct_cem_nominal_charge_uC": 30.503,
+    "direct_cem_nominal_uF": 6.81,
+    "direct_cem_nominal_charge_uC": 35.753,
     "linear_ramp_direct_cem_capacitor_current_mA": {
-      "0.1": 305.025,
-      "1": 30.503,
-      "10": 3.05
+      "0.1": 357.525,
+      "1": 35.753,
+      "10": 3.575
     }
   },
   "timing_ns_from_11p04V": {

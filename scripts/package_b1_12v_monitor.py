@@ -19,7 +19,7 @@ def main():
     assert reader.TransferRoots()==1
     shape=reader.OneShape()
     solids=list(faces(shape,TopAbs_SOLID))
-    assert len(solids)==127 and all(BRepCheck_Analyzer(solid).IsValid() for solid in solids)
+    assert len(solids)==130 and all(BRepCheck_Analyzer(solid).IsValid() for solid in solids)
     box=Bnd_Box()
     BRepBndLib.AddOptimal_s(shape,box,False,False)
     bounds=[round(x,5) for x in box.Get()]
@@ -31,7 +31,8 @@ def main():
 
     cad=root/'hardware/b1-12v-monitor'
     names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png',
-           'B1.10-CAM-PERST.png','B1.10-CAM-U13.png','B1.10-CAM-supervisors.png','B1.10-channel-map.png')
+           'B1.10-CAM-PERST.png','B1.10-CAM-U13.png','B1.10-CAM-supervisors.png','B1.10-CAM-U21.png',
+           'B1.10-channel-map.png')
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()

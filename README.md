@@ -14,7 +14,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **B1.9**는 4층 독립 벤치에 공급원 전원 상실 예고 입력 JG1을 추가했습니다. JG1이 LOW이거나 열리면 JC1을 리셋합니다. 공급원 경보와 실제 소켓 파형, 공급원에서 감지하지 못하는 소켓 측 저전압은 실측 대상입니다. [설계와 검증](docs/manufacturing/b1-source-power-good.md) · [ATX 하네스와 접점 시험](docs/manufacturing/b1-atx-power-harness.md) · [시각 검토](review/index.html#b1-source-power-good) · [제조 검토 ZIP](review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [수량별 예산](review/manufacturing.html#current-budget)
 
-**[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. 느린 RESET# 입력을 허용하는 U13과 소켓 옆의 2.49 mm TP5 분기를 적용하고, 4층 수동 배선·ERC·DRC·CAM을 검증했습니다. 초도품에서 국부 하강·공급원 상실 때의 PERST# 및 전원·REFCLK 복귀 시간을 측정합니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
+**[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. U21이 Pi 5 V를 감시해 저전압에서 U7의 감지 경로를 차단합니다. 4층 수동 배선·ERC·DRC·CAM을 검증했습니다. 초도품에서 FFC 역전류, PERST# 타이밍, 전원·REFCLK 복귀를 측정합니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

@@ -1,15 +1,15 @@
 {
   "revision": "B1.10",
   "schematic_sheets": 10,
-  "nets_including_nc": 188,
+  "nets_including_nc": 191,
   "erc": 0,
   "drc": 0,
   "unrouted": 0,
   "schematic_parity": 0,
   "copper_layers": 4,
   "new_track_segments": {
-    "F.Cu": 60,
-    "B.Cu": 72
+    "F.Cu": 74,
+    "B.Cu": 90
   },
   "unchanged_high_speed_segments_and_vias": 192,
   "reference_plane_change_mm2_within_0p5mm": {
@@ -534,16 +534,16 @@
     }
   },
   "ipc_d356": {
-    "records": 970,
+    "records": 986,
     "by_type": {
-      "via": 332,
-      "smd_pad": 451,
+      "via": 339,
+      "smd_pad": 460,
       "npth": 10,
       "through_pad": 177
     },
-    "unique_net_groups": 188,
+    "unique_net_groups": 191,
     "via_soldermask_codes_verified_against_gerber": {
-      "S3": 332
+      "S3": 339
     }
   },
   "u18_bypass": {
@@ -754,6 +754,125 @@
       }
     }
   },
+  "host_supervisor": {
+    "enable_pins": [
+      "U7.1",
+      "U7.4",
+      "U7.10",
+      "U21.1",
+      "R65.1"
+    ],
+    "no_connect_pins": [
+      "U21.4",
+      "U21.5"
+    ],
+    "bypass_supply_path": {
+      "length_mm": 3.3777439,
+      "points_mm": [
+        [
+          194.0375,
+          95.95
+        ],
+        [
+          194.7,
+          95.95
+        ],
+        [
+          195.04,
+          96.29
+        ],
+        [
+          195.04,
+          98.185
+        ],
+        [
+          194.8,
+          98.425
+        ]
+      ],
+      "end_mm": [
+        194.8,
+        98.425
+      ],
+      "minimum_track_width_mm": 0.2,
+      "edge_types": [
+        "track",
+        "track",
+        "track",
+        "track"
+      ]
+    },
+    "ground_paths": {
+      "U21": {
+        "length_mm": 0.75,
+        "points_mm": [
+          [
+            194.0375,
+            96.9
+          ],
+          [
+            194.0375,
+            97.65
+          ]
+        ],
+        "end_mm": [
+          194.0375,
+          97.65
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      },
+      "C29": {
+        "length_mm": 1.3035534,
+        "points_mm": [
+          [
+            194.8,
+            99.975
+          ],
+          [
+            193.85,
+            99.975
+          ],
+          [
+            193.6,
+            99.725
+          ]
+        ],
+        "end_mm": [
+          193.6,
+          99.725
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track",
+          "track"
+        ]
+      },
+      "R65": {
+        "length_mm": 0.85,
+        "points_mm": [
+          [
+            192.425,
+            92.1
+          ],
+          [
+            192.425,
+            91.25
+          ]
+        ],
+        "end_mm": [
+          192.425,
+          91.25
+        ],
+        "minimum_track_width_mm": 0.2,
+        "edge_types": [
+          "track"
+        ]
+      }
+    }
+  },
   "cem_perst_probe": {
     "net": "C_PERST_N",
     "test_pad": "TP5.1",
@@ -835,32 +954,32 @@
   "edge_cuts_matches_B1p9": true,
   "gerber_layers": 11,
   "cad_pads_verified_in_copper_mask_paste": {
-    "B": 35,
+    "B": 44,
     "F": 24
   },
   "drill_positions_and_diameters": {
-    "PTH": 509,
+    "PTH": 516,
     "NPTH": 10
   },
   "cpl_including_through_hole": {
-    "bottom": 10,
+    "bottom": 13,
     "top": 110
   },
-  "stuffed_bom_quantities_matched_to_cpl": 120,
-  "unique_orderable_mpns": 64,
+  "stuffed_bom_quantities_matched_to_cpl": 123,
+  "unique_orderable_mpns": 65,
   "assembly_pad_counts": {
     "top": 392,
     "through_hole": 177,
-    "bottom": 35
+    "bottom": 44
   },
   "feeder_part_numbers_by_side": {
     "top": 52,
-    "bottom": 9
+    "bottom": 11
   },
-  "unique_smt_feeder_part_numbers": 59,
+  "unique_smt_feeder_part_numbers": 60,
   "step": {
     "reader": "Open CASCADE STEPControl",
-    "valid_solids": 127,
+    "valid_solids": 130,
     "same_bounds_as_B1p9": true,
     "bounds_mm": [
       60.0,

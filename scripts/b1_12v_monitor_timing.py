@@ -68,16 +68,17 @@ def ffc_supply():
     voltage = 5.25
     # U8 combines both stages and channels. U9 includes the unused channel.
     active_mA = {'U7':.07, 'U8':25, 'U9':15, 'U10':.15, 'U11':1.5, 'U12':.03,
-                 'U13':1.5, 'U14':1, 'U16':.035, 'U17':1.5, 'U18':.7, 'U19':1.5, 'U20':.98}
+                 'U13':1.5, 'U14':1, 'U16':.035, 'U17':1.5, 'U18':.7, 'U19':1.5, 'U20':.98,
+                 'U21':.0007}
     # Include R53 via its driving output. Treat each path as pulling LOW
     # simultaneously, even where the topology prevents that combination.
     pull_ohms = {'R4':3600, 'R46':10000, 'R49':95300, 'R51':100000,
-                 'R52':10000, 'R53':10000, 'R57':33000, 'R63':10000}
+                 'R52':10000, 'R53':10000, 'R57':33000, 'R63':10000, 'R65':22000}
     pull_mA = {ref: 1000 * voltage / (ohms * .99) for ref, ohms in pull_ohms.items()}
     cem = sum(active_mA.values()) + sum(pull_mA.values())
     mini = 1000 * voltage / (3600 * .99)
     direct_uF = {'C14':4.7, 'C16':.01, **dict.fromkeys(
-        ('C13','C17','C18','C19','C20','C21','C23','C24','C25','C27','C28'), .1)}
+        ('C13','C17','C18','C19','C20','C21','C23','C24','C25','C27','C28'), .1), 'C29':1.0}
     charge_uC = voltage * sum(direct_uF.values())
     return {
         'planning_continuous_mA': {'CEM':round(cem,3), 'Mini':round(mini,3)},
@@ -88,6 +89,25 @@ def ffc_supply():
         'direct_cem_capacitance_uF_by_ref':direct_uF, 'direct_cem_nominal_uF':round(sum(direct_uF.values()),2),
         'direct_cem_nominal_charge_uC':round(charge_uC,3),
         'linear_ramp_direct_cem_capacitor_current_mA': {str(ms):round(charge_uC/ms,3) for ms in (.1,1,10)},
+    }
+
+
+def host_isolation():
+    fall = (4.3 * .985, 4.3 * 1.015)
+    rise = (fall[0] + .175, fall[1] + .225)
+    assert rise[1] < 4.75
+    return {
+        'U21_falling_trip_V': list(map(lambda value: round(value, 4), fall)),
+        'U21_rising_trip_V': list(map(lambda value: round(value, 4), rise)),
+        'rise_margin_to_4p75V_min_mV': round(1e3 * (4.75 - rise[1]), 1),
+        'U21_cold_start_max_us': 350,
+        'U21_fall_max_us_for_datasheet_test': 30,
+        'U21_fall_test_condition': 'VIT+ to VIT- minus 10%, slew below 0.1 V/us, 10 pF output',
+        'U7_select_transition_max_ns_for_datasheet_test': 55,
+        'U7_select_test_condition': 'VDD 2.5 to 5.5 V, VS equals VDD, 200 ohm and 15 pF load',
+        'U7_VDD_zero_input_limit_V': 3.6,
+        'bench_required': ['Slow fall and return', 'Hard removal and driven discharge',
+                           'Reverse current at JH2 with DUT power maintained', 'PERST# and recovery'],
     }
 
 
@@ -162,6 +182,7 @@ def calculate():
         'maximum_switch_input_with_switch_off_V': round(divider_tap_max,5),
         'upper_resistor_power_mW_at_12p96V': round(1000*top_power_max,3),
         'partial_power_3p3V_channels': partial_power(),
+        'host_5V_sense_isolation': host_isolation(),
         'pi_5V_ffc_budget': ffc_supply(),
         'timing_ns_from_11p04V': {str(mv): {str(slew): round(delay(slew, mv/1000),3)
                                             for slew in (2,1,.5,.1,.5/300)}
