@@ -410,6 +410,43 @@ def thermal_timer(board, parts, pins, libraries, output):
     draw(board, 'INPUT_OK', layer, .125, (105.80, 103.87), (105.80, 105.17), (105.42, 105.55), (105.225, 105.55))
 
 
+def cold_feedback(board, parts, pins, libraries, output):
+    # Pull the constant-width USB auxiliary branch away from the input launch.
+    # Move the comparator power via to retain clearance to the new reference.
+    front, rear, feed_layer = pcb.F_Cu, pcb.B_Cu, pcb.In3_Cu
+
+    aux = 'USB_AUX3V3'
+    remove_route(board, aux, front, [(126, 94.14), (126, 94.35), (125.65, 94.7), (125.65, 95.2), (126, 95.55), (126, 105.9)])
+    draw(board, aux, front, .18, (126, 94.14), (126, 94.35), (125.65, 94.70), (125.08, 94.70), (124.83, 94.95),
+         (124.83, 96.07), (125.22, 96.46), (125.68, 96.46), (126, 96.78), (126, 105.9))
+    feed = 'VIN_PROTECTED'
+    old = (125.23, 95.06)
+    new = (125.265, 95.285)
+    via, = (item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)
+            and item.GetNetname() == feed and item.GetPosition() == mm(old))
+    via.SetPosition(mm(new))
+    remove_route(board, feed, rear, [(125.865, 94.425), old])
+    draw(board, feed, rear, .10, (125.865, 94.425), (125.265, 95.025), new)
+    remove_route(board, feed, feed_layer, [old, (124.09, 96.20)])
+    draw(board, feed, feed_layer, .16, new, (125.005, 95.285), (124.09, 96.20))
+
+    cold = 'THERM_COLD_REF'
+    launch = (125.80, 95.30)
+    thermal_via(board, cold, launch, .39)
+    draw(board, cold, rear, .10, (126.35, 95.35), (126.30, 95.30), launch)
+
+    add_part(board, parts['R177'], pins, libraries, output, front, (126.66, 96.18), 90)
+    draw(board, cold, front, .10, launch, (126.13, 95.30), (126.50, 95.67), (126.66, 95.67))
+    draw(board, 'THERM_WARM', front, .10, (126.66, 96.69), (127.64, 95.71), (127.64, 94.59), (127.68, 94.55))
+    for label in board.GetDrawings():
+        if not isinstance(label, pcb.PCB_TEXT) or label.GetLayer() != pcb.F_SilkS:
+            continue
+        if label.GetText() == 'OEN':
+            label.SetPosition(mm((126.11, 94.32)))
+        elif label.GetText() == 'UEN':
+            label.SetPosition(mm((124.95, 97.25)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -440,6 +477,7 @@ def main():
     permit_pulldowns(board, parts, pins, libraries, output)
     cold_permit(board)
     thermal_timer(board, parts, pins, libraries, output)
+    cold_feedback(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

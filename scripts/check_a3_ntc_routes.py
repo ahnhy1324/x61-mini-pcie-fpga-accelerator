@@ -18,7 +18,8 @@ HIGH_SPEED = {'HOST_RX_P', 'HOST_RX_N', 'HOST_TX_P', 'HOST_TX_N', 'FPGA_TX_P', '
 SENSOR = 'THERM_NTC'
 LAUNCHES = {(113.40, 98.40), (126.45, 97.85)}
 NORTH_SENSOR_VIA = (126.75, 94.90)
-NEW_POWER_VIA = (125.23, 95.06)
+NEW_POWER_VIA = (125.265, 95.285)
+COLD_REFERENCE_VIA = (125.80, 95.30)
 HOT_PERMIT = 'THERM_COOL'
 HOT_PERMIT_LAUNCHES = {(105.57, 102.69), (128.60, 97.50)}
 COLD_PERMIT = 'THERM_WARM'
@@ -164,7 +165,8 @@ def via_geometry(board):
     all_vias = [item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)]
     targets = {**dict.fromkeys(LAUNCHES | {NORTH_SENSOR_VIA}, SENSOR), NEW_POWER_VIA: 'VIN_PROTECTED',
                **dict.fromkeys(HOT_PERMIT_LAUNCHES, HOT_PERMIT),
-               **dict.fromkeys(COLD_PERMIT_LAUNCHES, COLD_PERMIT), MOVED_RETURN: 'GND'}
+               **dict.fromkeys(COLD_PERMIT_LAUNCHES, COLD_PERMIT), MOVED_RETURN: 'GND',
+               COLD_REFERENCE_VIA: 'THERM_COLD_REF'}
     selected = [via for via in all_vias if xy(via.GetPosition()) in targets]
     assert len(selected) == len(targets)
     items = [*board.GetTracks(), *board.GetPads()]
@@ -202,6 +204,26 @@ def via_geometry(board):
                        'tool_to_foreign_copper_clearance_mm': gaps,
                        'tool_to_nearest_via_tool_edge_mm': round(min(hole_gaps), 6)})
     return result
+
+
+def cold_feedback_geometry(board):
+    front, rear = pcb.F_Cu, pcb.B_Cu
+    r177 = board.FindFootprintByReference('R177')
+    assert r177.GetLayer() == front
+    ref, out = r177.FindPadByNumber('2'), r177.FindPadByNumber('1')
+    u45 = board.FindFootprintByReference('U45').FindPadByNumber('5')
+    net = 'THERM_COLD_REF'
+    assert ref.GetNetname() == u45.GetNetname() == net
+    assert out.GetNetname() == COLD_PERMIT
+    upper, lower = traces(board, net, front), traces(board, net, rear)
+    assert upper.distance(Point(COLD_REFERENCE_VIA)) < .000001
+    assert lower.distance(Point(COLD_REFERENCE_VIA)) < .000001
+    assert upper.intersects(positive_copper(ref, front))
+    assert lower.intersects(positive_copper(u45, rear))
+    assert traces(board, COLD_PERMIT, front).intersects(positive_copper(out, front))
+    return {'R177_xy_mm': xy(r177.GetPosition()), 'via_xy_mm': COLD_REFERENCE_VIA,
+            'reference_to_R177_mm': round(upper.length + lower.length, 6),
+            'output_branch_mm': round(traces(board, COLD_PERMIT, front).length, 6)}
 
 
 def timer_geometry(board):
@@ -287,6 +309,7 @@ def main():
         'usb_probe_xy_mm': xy(probe.GetPosition()),
         'permit_pulldowns': pulldown_geometry(board),
         'timer': timer_geometry(board),
+        'cold_feedback': cold_feedback_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),
