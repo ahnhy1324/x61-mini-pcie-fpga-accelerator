@@ -1,0 +1,297 @@
+"""Place and manually route the 12 V monitor in the existing four-layer B1.9 layout."""
+
+import argparse
+from pathlib import Path
+from xml.etree import ElementTree
+
+import pcbnew as pcb
+
+from build_b1_12v_monitor_schematic import BASELINE, PROJECT, REVISION, ROOT_ID
+from build_cn10_probe_card import track, vector
+
+
+XY_PLACEMENT = {
+    'R44': (201.3, 104.7, 270, True),
+    'R60': (199, 104, 0, False),
+    'U20': (199, 111.6, 180, True),
+    'C25': (194.25, 111.5, 90, True),
+    'C26': (199, 107.65, 180, True),
+    'R61': (199.10, 105.05, 90, True),
+    'R62': (195.5, 105.05, 0, True),
+    'R63': (196.50, 107.65, 90, False),
+    'R64': (198.9, 106.725, 0, False),
+    'U18': (199.7, 101.2, 0, True),
+    'C27': (204.25, 100.9, 90, False),
+    'U19': (200.8, 95.15, 180, True),
+    'C28': (204.8, 95.8, 90, True),
+}
+
+
+def xy(position):
+    return tuple(round(pcb.ToMM(n), 6) for n in position)
+
+
+def pad(board, ref, number):
+    return board.FindFootprintByReference(ref).FindPadByNumber(str(number))
+
+
+def pcb_part(board, libraries, part, at):
+    ref = part.attrib['ref']
+    library, footprint = part.findtext('footprint').split(':')
+    item = pcb.FootprintLoad(str((Path(board.GetFileName()).parent if library == 'bench' else libraries)/f'{library}.pretty'), footprint)
+    assert item is not None, (ref, footprint)
+    item.SetFPID(pcb.LIB_ID(library, footprint))
+    item.SetReference(ref)
+    item.SetValue(part.findtext('value'))
+    x, y, rotation, back = at
+    item.SetPosition(vector(x, y))
+    item.SetOrientationDegrees(rotation)
+    board.Add(item)
+    if back:
+        item.Flip(vector(x,y), False)
+    sheet = part.find('sheetpath').attrib['tstamps']
+    item.SetPath(pcb.KIID_PATH('/'+ROOT_ID+sheet.rstrip('/')+'/'+part.findtext('tstamps')))
+    set_metadata(item, part)
+    item.Reference().SetPosition(vector(x,y))
+    item.Reference().SetVisible(False)
+    item.Value().SetVisible(False)
+
+
+def set_metadata(item, part):
+    item.SetValue(part.findtext('value'))
+    for field in ('MPN', 'Datasheet'):
+        value = part.findtext(f'./fields/field[@name="{field}"]')
+        if not value:
+            continue
+        graphic = item.GetFieldByName(field)
+        if graphic is None:
+            graphic = item.AddField(pcb.PCB_FIELD(item,item.GetNextFieldId(),field))
+        graphic.SetText(value)
+        graphic.SetVisible(False)
+
+
+def remove_replaced_segments(board):
+    for item in list(board.GetTracks()):
+        name = item.GetNetname()
+        nodes = {xy(item.GetStart()), xy(item.GetEnd())}
+        if name == 'C_TAP_12V' and item.GetLayer() == pcb.B_Cu and (198.76,99.415) in nodes:
+            board.Delete(item)
+        elif name == 'GND' and (
+            (183.925,81.1) in nodes or (197.0,90.85) in nodes or isinstance(item,pcb.PCB_VIA) and nodes == {(196.85,104.0)}
+        ):
+            board.Delete(item)
+        elif name == 'C_FAST_OK_12V' and (189.9125,84.3) in nodes:
+            board.Delete(item)
+        elif name == 'C_FAST_SENSE_12V' and (
+            nodes <= {(187.31,85.98),(185.23,85.98),(184.9,85.65),(184.53,85.28),(184.53,84.5),
+                      (184.73,84.3),(185.6875,84.3),(184.9,84.955)}
+            or nodes == {(182.275,82.33),(184.9,84.955)}
+            or nodes == {(188.25,86.92),(187.31,85.98)}
+            or nodes <= {(182.275,81.1),(182.275,82.33)}
+            or nodes == {(188.25,86.92),(189.38,86.92)}
+            or any(point in {(189.38,86.92),(193.12,90.66),(194.22,90.66),(195.06,91.5)} for point in nodes)
+        ):
+            board.Delete(item)
+        elif name == 'GND' and nodes == {(195.825,104.0),(196.85,104.0)}:
+            board.Delete(item)
+
+
+def route_monitor(board, nets):
+    F, B = pcb.F_Cu, pcb.B_Cu
+
+    def at(ref, number):
+        return xy(pad(board,ref,number).GetPosition())
+
+    def tr(net, layer, *points, width=.20):
+        track(board,nets[net],layer,width,*points)
+
+    def hole(net, point, diameter=.65):
+        via = pcb.PCB_VIA(board)
+        via.SetViaType(pcb.VIATYPE_THROUGH)
+        via.SetLayerPair(F,B)
+        via.SetPosition(vector(*point))
+        via.SetWidth(pcb.FromMM(diameter))
+        via.SetDrill(pcb.FromMM(.30))
+        via.SetNet(nets[net])
+        board.Add(via)
+        return point
+
+    def ground(ref, number, near, layer=B):
+        tr('GND',layer,at(ref,number),hole('GND',near),width=.22)
+
+    tr('GND',F,at('U8',4),at('U8',5),(186.2,84.8),width=.20)
+    branch = pad(board,'R40',2).GetNetname()
+    tr(branch,F,at('R40',2),(196.12,103.705),(197.88,103.705),at('R60',1))
+    tr('GND',F,at('R60',2),(199.825,104.9),hole('GND',(200.15,105.225)),width=.23)
+
+    # Keep the reference and its output capacitance to the left of the 3.3 V rail sense route.
+    ground('U20',4,(195.15,109.695))
+    ground('C25',2,(194.25,109.425))
+    ground('C26',2,(200.85,107.65))
+    raw='C_12V_REF_RAW'
+    tr(raw,B,at('U20',6),(200.66,110.965),(198.225,108.53),at('C26',1))
+    tr(raw,B,at('C26',1),(198.225,106.75),at('R61',1))
+    p20=hole('PI5V_C',(197.0,115.35))
+    tr('PI5V_C',B,at('U20',2),(195.81,112.235),(194.45,113.595),
+       (194.45,114.15),(195.65,115.35),p20,width=.23)
+    tr('PI5V_C',B,at('C25',1),(195.56,112.275),(195.6,112.235),(195.81,112.235),width=.23)
+    tr('PI5V_C',F,p20,(197.1,115.35),(198.05,116.3),width=.23)
+
+
+    # Keep the input-side divider route distinct from the switched comparator input.
+    tap='C_TAP_12V'
+    at_r39=(195.825,102.35)
+    tap_resume=(198.76,96.84)
+    tr(tap,B,at_r39,(195.825,98.49),(196.35,97.965),(197.635,97.965),tap_resume,width=.18)
+
+    # Reference threshold distribution. One side crosses the package body from
+    # the front copper and returns through a via at the outside end of the pad.
+    ref='C_12V_REF'
+    tr(ref,B,at('R61',2),(198.35,104.975),(196.4,104.975),at('R62',1))
+    tr(ref,B,at('R61',2),(199.1,103.125),(198.15,102.175),at('U18',5))
+    ground('R62',2,(194.675,105.9))
+    r_right=hole(ref,(199.60,100.875))
+    tr(ref,B,at('U18',2),r_right)
+    r_left=hole(ref,(198.9,102.175))
+    tr(ref,F,r_right,(199.60,101.475),r_left)
+    tr(ref,B,r_left,at('U18',5))
+    tr('GND',B,at('U18',4),(201.8125,102.4125),hole('GND',(202.35,102.95),.60),width=.20)
+    ground('C27',2,(204.25,99.02),F)
+    p18=hole('PI5V_C',(197.70,99.28))
+    tr('PI5V_C',B,at('U18',8),(197.5875,99.3925),p18,width=.23)
+    tr('PI5V_C',F,p18,(197.70,98.025),(197.725,98.0),width=.23)
+    tr('PI5V_C',F,at('C27',1),(201.95,101.675),(201.675,101.95),width=.23)
+
+    # Local logic and decoupling on the outer layers.
+    tr('GND',B,at('U19',3),(199.6625,93.7375),hole('GND',(200.15,93.25)),width=.22)
+    ground('C28',2,(205.825,95.025))
+    p19=hole('PI5V_C',(202.0,96.99))
+    c28=hole('PI5V_C',(205.825,96.575))
+    tr('PI5V_C',B,at('U19',5),(201.9375,96.9275),p19,width=.23)
+    tr('PI5V_C',B,at('C28',1),c28,width=.23)
+    tr('PI5V_C',F,p19,(202.415,96.575),c28,width=.23)
+    tr('PI5V_C',F,c28,(206.50,97.25),(206.50,100.45),(205.275,101.675),at('C27',1),width=.23)
+
+    cmp_ok='C_12V_CMP_OK'
+    tr(cmp_ok,B,at('U18',1),(201.365,100.225),(201.14,100.0),
+       (201.14,97.34),(199.9,96.1),at('U19',1))
+    present='C_12V_REF_PRESENT'
+    present_low=hole(present,(200.43,98.97))
+    present_high=hole(present,(201.03,95.15))
+    tr(present,B,at('U18',7),(198.525,100.875),present_low)
+    tr(present,F,present_low,(201.08,98.32),(201.08,95.20),present_high)
+    tr(present,B,present_high,at('U19',2))
+
+
+    tr('GND',F,at('U7',7),(196.335,90.85),
+       hole('GND',(196.76,90.425)),width=.20)
+    sense='C_FAST_SENSE_12V'
+    sink=hole(sense,(200.25,101.525))
+    s_top=hole(sense,(196.91,91.50),.60)
+    s_bottom=hole(sense,(196.5,96.15))
+    tr(sense,F,at('U7',6),s_top)
+    tr(sense,B,s_top,(196.47,91.94),(196.47,96.12),s_bottom)
+    tr(sense,F,s_bottom,(196.50,99.53),(198.18,101.21),(198.18,102.47),
+       (198.60,102.89),(199.70,102.89),(200.25,102.34),sink)
+    tr(sense,B,at('U18',3),sink)
+    tr(sense,B,sink,(200.25,102.825),at('R44',1))
+    tr('GND',B,at('R44',2),(201.3,105.8),hole('GND',(200.8,106.3)),width=.22)
+
+
+
+    check='C_12V_REF_CHECK'
+    check_via=hole(check,(196.48,101.525),.60)
+    tr(check,B,at('U18',6),check_via)
+    cross=hole(check,(196.70,102.95),.60)
+    resume=hole(check,(197.24,104.33))
+    tr(check,F,check_via,(196.48,102.73),cross)
+    tr(check,B,cross,(196.70,103.79),resume)
+    tr(check,F,resume,(197.24,106.085),at('R63',2))
+    tr(check,F,at('R63',2),(197.975,106.825),at('R64',1))
+    tr('GND',F,at('R64',2),(199.725,106.925),hole('GND',(200.15,107.35)),width=.22)
+    tr('PI5V_C',F,at('R63',1),(196.5,114.85),p20,width=.23)
+
+    ok='C_FAST_OK_12V'
+    j_low=hole(ok,(202.0,93.31))
+    j_high=hole(ok,(191.30,87.65))
+    tr(ok,B,at('U19',4),(201.9375,93.3725),j_low)
+    tr(ok,F,j_low,(202.0,92.50),(198.12,88.62),(191.92,88.62),(191.30,88.0),j_high)
+    tr(ok,B,j_high,(191.30,86.8),(191.50,86.6),(191.50,84.76),(191.25,84.51))
+
+
+def mark_monitor(board):
+    front, back = pcb.F_SilkS, pcb.B_SilkS
+    for name, position, layer in (
+        ('12V MON', (207.1,104.1), front),
+        ('U18', (199.7,98.25), back),
+        ('U19', (200.8,91.98), back),
+        ('U20', (199,115.25), back),
+        ('C25', (192.35,111.5), back),
+        ('C26', (202.35,107.85), back),
+        ('C27', (206.1,100.9), front),
+        ('C28', (207.05,95.8), back),
+        ('R44', (203.05,104.05), back),
+        ('R60', (197.55,105.38), front),
+        ('R61', (197.35,103.7), back),
+        ('R62', (193.8,103.65), back),
+        ('R63', (194.4,107.65), front),
+        ('R64', (198.9,108.0), front),
+    ):
+        graphic = pcb.PCB_TEXT(board)
+        graphic.SetText(name)
+        graphic.SetLayer(layer)
+        graphic.SetMirrored(layer == back)
+        graphic.SetTextSize(vector(.8,.8))
+        graphic.SetTextThickness(pcb.FromMM(.12))
+        graphic.SetPosition(vector(*position))
+        board.Add(graphic)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--netlist',type=Path,required=True)
+    parser.add_argument('--footprints',type=Path,required=True)
+    args=parser.parse_args()
+    source=BASELINE/f'{PROJECT}.kicad_pcb'
+    target=args.output/f'{PROJECT}.kicad_pcb'
+    assert source.resolve() != target.resolve()
+    manager=pcb.GetSettingsManager()
+    manager.LoadProject(str(target.with_suffix('.kicad_pro').resolve()))
+    board=pcb.LoadBoard(str(source))
+    board.SetFileName(str(target.resolve()))
+    xml=ElementTree.parse(args.netlist)
+    elements={item.get('ref'):item for item in xml.findall('./components/comp')}
+    for ref, coordinates in XY_PLACEMENT.items():
+        previous=board.FindFootprintByReference(ref)
+        if previous is not None:
+            board.Delete(previous)
+        pcb_part(board,args.footprints,elements[ref],coordinates)
+    for ref in ('R39','R40'):
+        set_metadata(board.FindFootprintByReference(ref),elements[ref])
+
+    nets={name:net for name,net in board.GetNetsByName().items()}
+    for node in xml.findall('./nets/net'):
+        name=node.get('name')
+        if name not in nets:
+            nets[name]=pcb.NETINFO_ITEM(board,name)
+            board.Add(nets[name])
+        for vertex in node.findall('node'):
+            ref=vertex.get('ref')
+            if ref in XY_PLACEMENT or ref in ('R40','U8'):
+                pad(board,ref,vertex.get('pin')).SetNet(nets[name])
+
+    remove_replaced_segments(board)
+    for graphic in board.GetDrawings():
+        if isinstance(graphic,pcb.PCB_TEXT) and 'B1.9' in graphic.GetText():
+            graphic.SetText(graphic.GetText().replace('B1.9',REVISION))
+    board.GetTitleBlock().SetRevision(REVISION)
+    route_monitor(board,nets)
+    mark_monitor(board)
+    board.BuildConnectivity()
+    pcb.ZONE_FILLER(board).Fill(board.Zones())
+    pcb.SaveBoard(str(target),board)
+
+
+if __name__=='__main__':
+    main()

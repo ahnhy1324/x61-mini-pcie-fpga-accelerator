@@ -167,7 +167,7 @@ def reference_schematic(libraries):
     link('C_FAST_SENSE_12V', (77.47,175.26), (58.42,175.26), 180)
     link('C_12V_REF', (77.47,179.07), (58.42,179.07), 180)
     link('C_12V_REF', (77.47,186.69), (58.42,186.69), 180)
-    link('C_FAST_REF', (77.47,190.5), (58.42,190.5), 180)
+    link('C_12V_REF_CHECK', (77.47,190.5), (58.42,190.5), 180)
     link('PI5V_C', (77.47,195.58), (58.42,195.58), 180)
     link('GND', (77.47,199.39), (58.42,199.39), 180)
     link('C_12V_CMP_OK', (115.57,175.26), (130.81,175.26))
@@ -175,6 +175,16 @@ def reference_schematic(libraries):
     vertical_passive('Device:C','C27','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
                      'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
                      (33.02,226.06),'PI5V_C','GND')
+    for ref, y in (('R63', 219.71), ('R64', 241.30)):
+        part('Device:R',ref,'10k 1%',R_FP,'RC0603FR-0710KL',YAGEO_URL,
+             (161.29,y),('1','2'),(168.91,y-1.27),(172.72,y+2.54))
+    link('PI5V_C',(161.29,215.90),(161.29,212.09),90)
+    link('GND',(161.29,245.11),(161.29,248.92),270)
+    junction=(161.29,229.87)
+    items.extend((wire((161.29,223.52),junction),wire(junction,(161.29,237.49)),
+                  f'(junction (at {junction[0]} {junction[1]}) (diameter 0) (color 0 0 0 0)'
+                  f' (uuid "{uid("reference-divider-junction")}"))'))
+    link('C_12V_REF_CHECK',junction,(143.51,junction[1]),180)
     part('74xGxx:74LVC1G08','U19','SN74LVC1G08DBVR',AND_FP,'SN74LVC1G08DBVR',
          'https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf',
          (255.27,181.61),'12345',(264.16,165.1),(264.16,168.91))
@@ -186,7 +196,7 @@ def reference_schematic(libraries):
     vertical_passive('Device:C','C28','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
                      'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
                      (283.21,226.06),'PI5V_C','GND')
-    items.append(note('OUT2 checks that the local reference is above the shared 2.5 V reference.', 20.32, 260.35))
+    items.append(note('OUT2 checks that the 3.0 V reference exceeds half of the local 5 V supply.', 20.32, 260.35))
     items.append(note('U11 and U17 combine the qualified 12 V result with the other rails and JG1.', 20.32, 266.7))
     return (f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid(SHEET)}")\n'
             f'(paper "A3") (title_block (title "CEM 12 V undervoltage comparator") (rev "{REVISION}"))\n'
@@ -264,7 +274,7 @@ def main():
     schematic = schematic.replace(f'{REVISION} / CEM SUPPLY POWER-GOOD INTERLOCK / RESET RESISTOR UPDATE',
                                   f'{REVISION} / CEM 12 V MONITOR')
     schematic = schematic.replace('CEM EXTERNAL SUPPLY INTERLOCK / ENGINEERING REVIEW',
-                                  'CEM 12 V MONITOR / SCHEMATIC REVIEW')
+                                  'CEM 12 V MONITOR / ENGINEERING REVIEW')
     sheet_index = f'''(sheet (at 215.9 62.23) (size 165.1 16.0)
 (stroke (width .254) (type default)) (fill (color 0 0 0 0)) (uuid "{uid('sheet')}")
 (property "Sheetname" "CEM 12 V undervoltage comparator" (at 215.9 60.96 0) (effects (font (size 1 1)) (justify left bottom)))

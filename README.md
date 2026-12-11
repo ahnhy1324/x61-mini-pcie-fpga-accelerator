@@ -14,7 +14,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **B1.9**는 4층 독립 벤치에 공급원 전원 상실 예고 입력 JG1을 추가했습니다. JG1이 LOW이거나 열리면 JC1을 리셋합니다. 공급원 경보와 실제 소켓 파형, 공급원에서 감지하지 못하는 소켓 측 저전압은 실측 대상입니다. [설계와 검증](docs/manufacturing/b1-source-power-good.md) · [ATX 하네스와 접점 시험](docs/manufacturing/b1-atx-power-harness.md) · [시각 검토](review/index.html#b1-source-power-good) · [제조 검토 ZIP](review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [수량별 예산](review/manufacturing.html#current-budget)
 
-**[B1.10 12 V 저전압 회로 시험안](docs/manufacturing/b1-12v-monitor.md)**은 소켓의 느린 전압 저하에서 PERST# 응답을 개선하기 위해 전용 기준과 비교기를 추가했습니다. 회로도 검증을 마쳤으며 PCB의 제작 검증은 진행 중입니다. [10장 회로도](review/b1-12v-monitor/B1.10-schematic.pdf)
+**[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. 4층 수동 배선, ERC·DRC와 CAM 대조를 완료했습니다. 국부 하강과 공급원 상실 시의 PERST# 실측은 초도 시험에 남아 있습니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

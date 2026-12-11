@@ -19,7 +19,7 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#current-a3">저상형 A3</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="current-a3" aria-labelledby="current-a3-title">
 <div class="sectionhead"><div><h2 id="current-a3-title">A3 저상형 8층 시험판</h2><p class="muted small">TPS259470A · TMP303C + TPS3898A · ERC 0 · DRC 0 · 회로도 대조 0 · 미연결 0</p></div><a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">변경 내용과 검증 결과</a></div>
@@ -80,6 +80,17 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <p class="muted small">TPS2553 A3의 269개 부품 견적과 전체 제조 검토는 <a href="https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/main">메인 브랜치</a>에서 확인합니다.</p>
 </section>
 <section id="overview"><div class="sectionhead"><div><h2>B1.2 기준판 · PCIe 인터페이스 벤치</h2><p class="muted small" id="snapshot"></p></div><a href="../docs/review-guide.md">검토 범위와 판정 기준</a></div><div class="summary" id="overviewCards"></div><div class="card-note"><a href="../docs/schematics/history/pcie-interface-bench-B1.2-review.pdf">B1.2 전체 5장 PDF</a><a href="b1-cam-assembly-rfq.zip">B1.2 거버·BOM·실장 좌표·STEP</a><a href="3d/bench-mechanics/assembly-mini.step.zip">저상형 A3 장착 MINI STEP</a><a href="3d/bench-mechanics/assembly-cem.step.zip">일반 PCIe 조립 STEP</a><a href="../docs/interface-bench.md#wake-격리와-측정">WAKE# 회로·검증</a></div></section>
+<details id="b1-12v-monitor" open>
+<summary>B1.10 벤치 · 12 V 저전압 감지</summary>
+<p>기존 4층 캐리어에 전용 3.0 V 기준과 비교기를 추가했다. ERC·DRC·미연결 0건이며 실물 PERST# 타이밍 시험이 남았다.</p>
+<div class="grid">
+<figure><img src="b1-12v-monitor/B1.10-top.png" alt="B1.10 캐리어 상면 3D" data-zoom="B1.10 상면"><figcaption>상면 3D</figcaption></figure>
+<figure><img src="b1-12v-monitor/B1.10-bottom.png" alt="B1.10 캐리어 하면 3D와 12 V 감지부" data-zoom="B1.10 하면"><figcaption>하면 3D</figcaption></figure>
+<figure><img src="b1-12v-monitor/B1.10-CAM-F.png" alt="12 V 감지 회로 상면의 거버와 드릴 중첩" data-zoom="B1.10 상면 CAM"><figcaption>상면 CAM</figcaption></figure>
+<figure><img src="b1-12v-monitor/B1.10-CAM-B.png" alt="12 V 감지 회로 하면의 거버와 드릴 중첩" data-zoom="B1.10 하면 CAM"><figcaption>하면 CAM</figcaption></figure>
+</div>
+<div class="card-note"><a href="b1-12v-monitor/B1.10-schematic.pdf">10장 회로도</a><a href="b1-12v-monitor/B1.10-schematic.pdf#page=10">12 V 회로</a><a href="b1-12v-monitor/B1.10-CEM-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-12v-monitor.md">설계 근거와 결과</a><a href="../docs/data/b1-12v-monitor-checks.json">검증 데이터</a></div>
+</details>
 <details id="b1-source-power-good" open><summary>B1.9 제조 검토 · 공급원 전원 상실 예고</summary>
 <p>JG1 전원 정상 신호가 내려가거나 개방되면 일반 PCIe 소켓을 리셋합니다. JG1이 HIGH로 남는 국부 고장에서 12 V가 0.5 V/µs로 하강할 경우 모델은 899.7 ns로 500 ns를 초과합니다. <a href="../docs/manufacturing/b1-source-power-good.md#동기-파형-csv-판정">동기 파형 판정</a></p>
 <div class="gallery">

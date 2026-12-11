@@ -41,6 +41,11 @@ def calculate():
     rail_min, rail_max = POWER_RANGE_V
     trip_fall, trip_rise, ref_presence, tau, paths = [], [], [], [], []
     divider_tap_max, current_max, top_power_max = 0, 0, 0
+    monitor_resistors = limits(10000, .01, 100e-6, .01)
+    for supply, upper, lower in product((4.75, 5.25), monitor_resistors, monitor_resistors):
+        threshold = supply * lower / (upper + lower)
+        error = comparator_error + HALF_HYSTERESIS_MAX_V + 20e-9 * (upper * lower) / (upper + lower)
+        ref_presence.extend((threshold - error, threshold + error))
     load_ranges = (
         limits(1500, .0001, 5e-6), limits(562, .0001, 5e-6), limits(4.75, .001, 10e-6),
         limits(390, .01, 100e-6, .01), limits(150000, .01, 100e-6, .01),
@@ -59,9 +64,6 @@ def calculate():
         trip_fall.extend((lower_falling, upper_falling))
         trip_rise.extend(((local_ref_lo - sense_error)/gain,
                           (local_ref_hi + sense_error + HALF_HYSTERESIS_MAX_V)/gain))
-        # Existing shared 2.5 V plus the incumbent input budget as a diagnostic envelope.
-        ref_presence.extend((2.5 - .027 - comparator_error - HALF_HYSTERESIS_MAX_V,
-                             2.5 + .027 + comparator_error + HALF_HYSTERESIS_MAX_V))
         time_constant = resistance * CAPACITANCE_PF / 1000
         tau.append(time_constant)
         paths.append((gain, lower_falling, time_constant))
@@ -106,6 +108,7 @@ def calculate():
     assert min(trip_fall) >= 9.7 and max(trip_fall) <= rail_min-CANDIDATE_GUARD_V
     assert max(trip_rise)<rail_min and report['timing_ns_from_11p04V']['10']['0.5'] < CEM_TFAIL_NS
     assert divider_tap_max < 3.6 and current_max < .010
+    assert max(ref_presence) < (REFERENCE_V-ref_error) * min(load_ranges[4]) / (min(load_ranges[4])+max(load_ranges[3]))
     return report
 
 
