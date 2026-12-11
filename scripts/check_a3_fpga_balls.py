@@ -3,10 +3,14 @@ import argparse
 import csv
 from collections import Counter, defaultdict
 from hashlib import sha256
+from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
+from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 import pcbnew as pcb
 
@@ -15,7 +19,9 @@ from audit_card_environment import drill_geometry, polyset, positive_copper, xy
 from shapely.strtree import STRtree
 
 
-PART = 'LFE5UM-25F-8BG381C'
+PARTS = {'LFE5UM-25F-8BG381C', 'LFE5UM-25F-7BG381I'}
+PCB = 'Hardware/Card/x61_accel.kicad_pcb'
+P2_PAGES = (4, 7, 8, 14, 15)
 ROWS = 'ABCDEFGHJKLMNPRTUVWY'
 RAILS = {
     'VCC': 'CORE_1V1', 'VCCAUX': 'AUX_2V5', 'VCCA0': 'SERDES_1V1',
@@ -135,7 +141,8 @@ def audit(board_path, netlist_path, sources):
     component = root.find("./components/comp[@ref='U1']")
     footprint = board.FindFootprintByReference('U1')
     require(component is not None and footprint is not None, 'U1 is missing from the PCB or XML')
-    require(component.findtext('value') == footprint.GetValue() == PART, f'U1 must be {PART}')
+    part = component.findtext('value')
+    require(part in PARTS and part == footprint.GetValue(), f'U1 has an unverified part or a PCB mismatch: {part}')
     require(component.findtext('footprint') == footprint.GetFPIDAsString(), 'U1 footprint differs from XML')
     pads = {pad.GetNumber(): pad for pad in footprint.Pads()}
     require(len(pads) == len(footprint.Pads()) == 381 and pads.keys() == vendor.keys(), 'U1 PCB numbering differs from Lattice')
@@ -206,7 +213,7 @@ def audit(board_path, netlist_path, sources):
     require(categories.get('signal') == len(SIGNALS), 'A3 active signal ball inventory differs from the expected mapping')
     require({row['ball'] for row in balls if row['category'] == 'reserved'} == {'W10', 'W11'},
             'The exact LFE5UM-25 caBGA381 RESERVED pair is W10/W11')
-    return {'part': PART, 'pcb_sha256': digest(board_path), 'netlist_sha256': digest(netlist_path),
+    return {'part': part, 'pcb_sha256': digest(board_path), 'netlist_sha256': digest(netlist_path),
             'vendor_csv_sha256': {kind: digest(path) for kind, path in zip(('pinout_50490', 'migration_50488', 'migration_52309'), sources)},
             'source_sheets_sha256': {path.name: digest(path) for path in sorted(board_path.parent.glob('*.kicad_sch'))},
             'top_view_origin_mm': origin, 'pitch_mm': .8, 'ball_count': len(balls),
@@ -215,16 +222,156 @@ def audit(board_path, netlist_path, sources):
             'rails': rails, 'balls': balls}
 
 
+def check_ntc_cam(archive, balls):
+    from check_a3_stencil import GerberFile, MM
+    from gerbonara.apertures import CircleAperture
+    from gerbonara.graphic_objects import Flash
+
+    by_name = {row['ball']: tuple(row['pcb_top_center_mm']) for row in balls}
+    layers = {}
+    for layer, attribute, diameter in (('F_Cu', '.P', .40), ('F_Mask', '.C', .30), ('F_Paste', '.C', .30)):
+        name = f'CAM/x61_accel-{layer}.gbr'
+        artwork = GerberFile.from_string(archive.read(name).decode('ascii'))
+        centers = {}
+        for original in artwork.objects:
+            if not isinstance(original, Flash):
+                continue
+            ref, *pins = original.attrs.get(attribute, ('',))
+            if ref != 'U1':
+                continue
+            obj = original.converted(MM)
+            require(obj.polarity_dark and isinstance(obj.aperture, CircleAperture)
+                    and abs(obj.aperture.diameter - diameter) < 1e-6 and obj.aperture.hole_dia in (None, 0),
+                    f'{layer}: U1 expects a positive, solid Ø{diameter:.2f} mm circular flash')
+            center = (round(obj.x, 6), round(-obj.y, 6))
+            require(center not in centers, f'{layer}: duplicate U1 CAM center at {center}')
+            centers[center] = pins
+        require(centers.keys() == set(by_name.values()), f'{layer}: U1 CAM and PCB centers differ')
+        if layer == 'F_Cu':
+            require(all(centers[center] == [ball] for ball, center in by_name.items()),
+                    'F.Cu: U1 X2 ball names are shifted')
+        layers[layer] = {'matched': len(centers), 'diameter_mm': diameter}
+    return layers
+
+
+def check_ntc_review_paths(netlist, nets, archive):
+    from check_a3_pcie_startup import dnp_refs, require_pins
+    from check_a3_usb_startup import check_connections
+    from check_card_direct_monitor import check_review_nets
+
+    connections = check_review_nets(nets)
+    check_connections(ET.parse(netlist).getroot())
+    connections['separate_voltage_domain_pins'] = {
+        name: require_pins(nets, name, pins) for name, pins in {
+            'GND': 'U43.3',
+            'VIN_PROTECTED': 'U43.4 R118.1',
+            'USB_AUX3V3': 'C110.1 U13.1 U15.13',
+            'USB_FT3V3': 'U11.12 U11.24 U11.39 U11.46',
+        }.items()
+    }
+    connections['supervisor_open_drain'] = require_pins(
+        nets, 'CORE_GROUP_OK', 'R118.2 TP37.1 U22.5 U43.5', exact=True)
+    dnp = dnp_refs(netlist.read_bytes())
+    require(dnp == {'R1', 'R2', 'C166'}, f'Unexpected A3 NTC DNP list: {dnp}')
+    connections['DNP'] = sorted(dnp)
+    bare_board = json.loads(archive.read('Checks/A3-NTC-bare-board-test.json'))
+    kelvin = bare_board['net_ties']
+    require({row['net_tie'] for row in kelvin} == {'NT1', 'NT3', 'NT4', 'NT5', 'NT6', 'NT7', 'NT8'}
+            and len(kelvin) == 7, 'Unexpected Kelvin bridge list in the electrical test output')
+    connections['kelvin_links'] = []
+    for row in kelvin:
+        ref, rail, sense = (row[key] for key in ('net_tie', 'logical_rail', 'logical_sense'))
+        require_pins(nets, rail, f'{ref}.1')
+        require_pins(nets, sense, f'{ref}.2')
+        connections['kelvin_links'].append({'ref': ref, 'rail': rail, 'sense': sense})
+    require_pins(nets, 'CORE_1V1', 'C71.1 R102.1')
+    return connections
+
+
+def audit_ntc_release(package, cli, sources, p2_pdf):
+    from check_a3_pcie_startup import dnp_refs
+    from check_card_core_monitor_connectivity import read_netlist
+
+    with ZipFile(package) as archive, TemporaryDirectory() as directory:
+        require(archive.testzip() is None, f'{package.name}: corrupt archive')
+        work = Path(directory)
+        results = []
+        shared_nets = None
+        for prefix, part in (('', 'LFE5UM-25F-8BG381C'), ('Small-Lot/', 'LFE5UM-25F-7BG381I')):
+            member = prefix + PCB
+            archive.extractall(work, [name for name in archive.namelist() if name.startswith(prefix + 'Hardware/Card/')])
+            board = work / member
+            schematic = board.with_suffix('.kicad_sch')
+            netlist = board.with_suffix('.xml')
+            subprocess.run([str(cli), 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(netlist),
+                            str(schematic)], check=True, capture_output=True)
+            erc_path, drc_path = board.parent / 'erc.json', board.parent / 'drc.json'
+            subprocess.run([str(cli), 'sch', 'erc', '--format', 'json', '--severity-all', '--exit-code-violations',
+                            '-o', str(erc_path), str(schematic)], check=True, capture_output=True)
+            subprocess.run([str(cli), 'pcb', 'drc', '--format', 'json', '--severity-all', '--all-track-errors',
+                            '--schematic-parity', '--exit-code-violations', '-o', str(drc_path), str(board)],
+                           check=True, capture_output=True)
+            erc, drc = json.loads(erc_path.read_bytes()), json.loads(drc_path.read_bytes())
+            require(len(erc['sheets']) == 18 and not any(sheet['violations'] for sheet in erc['sheets']),
+                    f'{member}: ERC report differs from the expected clean 18-sheet hierarchy')
+            require(all(not drc[key] for key in ('violations', 'unconnected_items', 'schematic_parity')),
+                    f'{member}: DRC or schematic parity violations')
+            packaged = archive.read(prefix + 'Checks/net.xml')
+            live_nets, live_parts = read_netlist(netlist)
+            require((live_nets, live_parts) == read_netlist(BytesIO(packaged))
+                    and dnp_refs(netlist.read_bytes()) == dnp_refs(packaged), f'{member}: shipped netlist differs from live export')
+            require(len(live_nets) == 429 and (shared_nets is None or live_nets == shared_nets),
+                    f'{member}: unexpected change to connection membership')
+            shared_nets = live_nets
+            for basename, key in (('BOM', 'Reference'), ('CPL', 'Ref')):
+                data = archive.read(prefix + 'Assembly/A3-NTC-' + basename + '-QUOTATION.csv')
+                rows = list(csv.DictReader(data.decode('utf-8-sig').splitlines()))
+                entries = [row for row in rows if row[key] == 'U1']
+                require(len(rows) == 286 and len(entries) == 1
+                        and entries[0]['Quote MPN' if basename == 'BOM' else 'Val'] == part,
+                        f'{member}: U1 ordering part differs in {basename}')
+            result = audit(board, netlist, sources)
+            require(result['part'] == part, f'{member}: U1 value disagrees with the assembly')
+            if not prefix:
+                result.update(source=package.name, net_count=len(live_nets), schematic_sheets=18,
+                              packed_and_live_netlists_agree=True, u1_gerber=check_ntc_cam(archive, result['balls']),
+                              reviewed_paths=check_ntc_review_paths(netlist, live_nets, archive),
+                              erc=0, drc=0, unconnected=0, schematic_parity=0)
+                if p2_pdf:
+                    subprocess.run([str(cli), 'sch', 'export', 'pdf', '--pages', ','.join(map(str, P2_PAGES)),
+                                    '-o', str(p2_pdf.resolve()), str(schematic)], check=True, capture_output=True)
+            results.append(result)
+    standard, small_lot = results
+    for key in ('ball_count', 'balls', 'rails', 'top_view_origin_mm', 'bonded_io_bank_power_counts'):
+        require(standard[key] == small_lot[key], f'Small-lot {key} differs from the standard assembly')
+    standard['small_lot'] = {'part': small_lot['part'], 'fitted_bom_and_cpl_verified': True,
+                             'copper_and_ball_connection_check_matches': True, 'erc': 0, 'drc': 0,
+                             'unconnected': 0, 'schematic_parity': 0}
+    if p2_pdf:
+        standard['P2_extracted_schematic_sheets'] = P2_PAGES
+    return standard
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pcb', type=Path, required=True)
-    parser.add_argument('--netlist', type=Path, required=True, help='Export using kicad-cli sch export netlist --format kicadxml')
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--pcb', type=Path)
+    source.add_argument('--rfq', type=Path, help='A3 NTC first-article archive with standard and small-lot KiCad projects')
+    parser.add_argument('--netlist', type=Path, help='Export using kicad-cli sch export netlist --format kicadxml')
+    parser.add_argument('--kicad-cli', type=Path, default=Path('kicad-cli'))
+    parser.add_argument('--p2-pdf', type=Path, help='Export the five P2 schematic sheets from the RFQ')
     parser.add_argument('--pinout', type=Path, required=True, help='Lattice CSV 50490')
     parser.add_argument('--migration-um', type=Path, required=True, help='Lattice CSV 50488')
     parser.add_argument('--migration-um5g', type=Path, required=True, help='Lattice CSV 52309')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
-    result = audit(args.pcb, args.netlist, (args.pinout, args.migration_um, args.migration_um5g))
+    sources = (args.pinout, args.migration_um, args.migration_um5g)
+    if args.rfq and not args.netlist:
+        result = audit_ntc_release(args.rfq, args.kicad_cli, sources, args.p2_pdf)
+    elif args.pcb and args.netlist and not args.p2_pdf:
+        result = audit(args.pcb, args.netlist, sources)
+    else:
+        parser.error('provide --rfq or both --pcb and --netlist; --p2-pdf requires --rfq')
     args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(f"{result['ball_count']} balls matched, {result['open_land_count']} isolated lands, {len(result['rails'])} copper source checks")
 

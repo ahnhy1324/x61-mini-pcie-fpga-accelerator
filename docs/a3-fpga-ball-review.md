@@ -1,8 +1,8 @@
 # A3 FPGA 전원·NC 볼 검토
 
-U1은 **Lattice LFE5UM-25F-8BG381C**다. 정확한 기종 핀표의 caBGA381 열과 두 가지 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 동일한 381개 볼을 KiCad XML과 PCB 랜드에서 대조했고, PCB 상면 0.80 mm 그리드와 Ø0.40 mm 표면실장 동박 랜드를 확인했다. 랜드와 겹치는 관통 비아는 Type VII 수지 충전·평탄화·동도금 캡을 적용한다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [가공 좌표가 포함된 제작 검토 ZIP](../review/a3-tps3898-cam-assembly-rfq.zip)
+현행 A3 NTC 기본형의 U1은 **Lattice LFE5UM-25F-8BG381C**이고 소량 조립형은 **LFE5UM-25F-7BG381I**다. 기종 핀표와 두 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 두 KiCad 프로젝트 모두 같은 볼과 PCB 랜드에 연결된다. 상면 랜드는 0.80 mm 피치, Ø0.40 mm 표면실장 동박이다. 랜드와 겹치는 선택 관통 비아에 Type VII 수지 충전·평탄화·동도금 캡을 적용한다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [UM/UM5G 이전표 52309](https://www.latticesemi.com/api/document/download?id=52309)
 
-[PCB 상면 381볼 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg) · [P2 현행 벡터 시트 발췌](../review/a3-spi-bias/A3-SPI-P2-sheets.pdf) · [현행 SPI A3의 볼별 검사](data/a3-spi-fpga-balls.json)
+[A3 NTC의 P2 벡터 시트](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) · [A3 NTC 볼별 검사](data/a3-ntc-fpga-balls.json) · [동일 볼 배열의 상면 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg)
 
 ## 같은 핀맵의 구매 후보
 
@@ -48,6 +48,6 @@ PCBWay Advanced 공개 마스크 정합 ±2 mil을 반경 50.8 µm로 대입하�
 
 ## 검증 재현
 
-현행 A3 SPI 초도판의 **425개 넷**을 담은 KiCad XML과 PCB에서 검사를 재실행했다. 이전 시험판과 현행판에서 U1 381개 볼의 기능·핀 연결 및 랜드 중심이 일치한다. 17개 시트의 ERC, PCB DRC, 미연결, 회로도–PCB 차이는 각각 0건이다. 독립 Gerber 파서로 U1의 동박·마스크·페이스트 공통 좌표 381개를 각각 대조했다. 현행은 동박 Ø0.40 mm, 솔더마스크 정의 개구 Ø0.30 mm, 페이스트 개구 Ø0.30 mm다. P2 발췌는 제목란을 포함한 시트 4·7·8·14·15를 벡터로 출력한 것이다. 4·7·8쪽에서 GND·전원, 미사용 I/O와 개방 핀을 확인한다. [현행 KiCad·회로도·Gerber ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [P2 발췌](../review/a3-spi-bias/A3-SPI-P2-sheets.pdf)
+A3 NTC 견적 ZIP의 기본형과 소량형을 각각 열어 **429개 넷**을 새로 내보냈다. 두 형식 모두 18장 ERC, PCB DRC, 미연결, 회로도–PCB 차이가 각각 0건이다. U1의 품번은 각 BOM·CPL과 맞고, 381개 볼의 할당과 실제 전원 경로는 두 형식에서 일치한다. 독립 Gerber 파서로 상면 동박·마스크·페이스트에서 **381개씩**의 중심을 대조했다. 동박은 Ø0.40 mm이며 마스크 및 페이스트 개구는 각각 Ø0.30 mm다. P2 벡터 발췌에는 원본 시트 4·7·8·14·15와 각각의 제목란을 포함했다. [현행 KiCad·회로도·Gerber ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [이전 SPI판 검증 기록](data/a3-spi-fpga-balls.json)
 
-KiCad Python과 기존 PCB 감사 도구의 Shapely 의존성으로 감사 스크립트를 실행한다. --netlist에는 검토 ZIP의 XML이나 KiCad에서 내보낸 XML을 지정하고 세 Lattice CSV 경로를 함께 전달한다. --help에서 전체 인수를 확인할 수 있다. [볼 검사 도구](../scripts/check_a3_fpga_balls.py)
+KiCad Python과 기존 감사 도구의 Shapely·Gerbonara 의존성으로 스크립트를 실행한다. `--rfq`에 초도 ZIP, `--pinout`·`--migration-um`·`--migration-um5g`에 세 Lattice CSV를 전달한다. `--p2-pdf`를 추가하면 동일한 KiCad에서 다섯 시트를 다시 내보낸다. [볼 검사 도구](../scripts/check_a3_fpga_balls.py)

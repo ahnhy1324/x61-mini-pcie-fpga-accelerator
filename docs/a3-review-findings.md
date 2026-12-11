@@ -1,8 +1,27 @@
 # A3 하드웨어·PCB 검토 결과
 
-현행 제작 검토 기준은 **A3 SPI 초도 견적 ZIP**의 8층 저상형 A3다. U2는 TPS259470A, 열 감시는 TMP303C와 TPS3898A, U6 플래시는 W25Q32JWUUIQ다. 기준 ZIP에 KiCad 편집 원본, 17장 벡터 회로도, 15개 Gerber, PTH/NPTH, BOM·CPL, STEP과 검사 결과가 들어 있다. [현행 초도 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [회로도·아트웍·3D 통합 검토](../review/index.html#current-schematic)
+현행 제작 검토 기준은 **8층 A3 NTC 초도 견적 ZIP**이다. U2 TPS259470A와 U6 W25Q32JWUUIQ를 사용하며 TH1·U45·U44가 열 보호를 맡는다. ZIP에는 18장 벡터 회로도, 15개 Gerber, PTH/NPTH, 286개 실장 BOM·CPL·STEP 및 IPC-D-356이 들어 있다. [A3 NTC 초도 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [회로도·아트웍·3D 통합 검토](../review/index.html#a3-ntc-window)
 
-## 현행 P0–P2 항목별 판정
+## 현행 A3 NTC 검증
+
+| 항목 | 현행 결과와 실물 확인 범위 |
+| --- | --- |
+| P0-1 JTAG MUX | J2.3–6의 전용 넷은 각각 U16의 A측으로 이어진다. FPGA 쪽은 D측이고 TDO에 R59가 직렬로 들어간다. U16.13은 `JTAG_ISOLATE_N`이다. [최신 핀별 연결 검사](data/a3-ntc-fpga-balls.json) |
+| P0-2 USB D− | R45의 포트쪽은 J3.A7·B7과 D4, 브리지쪽은 U11.6에 연결된다. 양쪽 모두 VBUS에서 분리됐다. [시트 11](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=11) |
+| P0-3 USB 1.5 A | TI 표 3에서 1.5 A는 OUT1/OUT2=L/H, 3 A는 L/L이다. U30은 OUT1(U12.7)과 `USB_PWREN_N`이 모두 LOW일 때 U31을 켠다. 외부 USB 단독에서 광고별 허가와 suspend를 계측한다. [TI GPIO 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [외부 USB 전원 시험](manufacturing/a3-usb-first-article.md) |
+| P0-4 CAM | U1의 F.Cu·F.Mask·F.Paste에서 381개씩의 위치와 원형 개구를 KiCad와 대조했다. 15개 Gerber와 도금 홀·슬롯 661개, 비도금 홀 2개를 확인했다. [공정과 출력 대조](manufacturing/a3-ntc-first-article.md) |
+| P0-5 내층 폭 | 보호 입력, 슬롯 전원, 코어 및 SERDES의 넓은 구간은 일정 폭 트랙 또는 포어를 사용한다. 보정 공구와 링 손실을 적용한 3 mil 검토에서 Type VII 79곳이 미달한다. 판정에는 제작사의 실제 공구·등록 공차와 동일 패널 단면이 필요하다. [선폭과 좁은 구간](pcb-trace-width-review.md) · [최신 NTC 공정 수치](manufacturing/a3-ntc-first-article.md) |
+| P1-6 열 보호 | 기본 센서 설정의 명목 차단·복귀는 59.8/49.8°C다. 실측 여유가 있으면 R173을 바꿔 같은 PCB에서 65.6/55.5°C를 시험할 수 있다. 닫힌 X61의 접합 온도와 과도 상승을 확인한다. [NTC 설정과 공차](a3-ntc-push-pull.md#같은-pcb에서-교체-가능한-열-보호-저항) |
+| P1-7 입력 제한 | 슬롯 입력 U2는 Active-High TPS259470ARPWR, R13은 3.92 kΩ, 계산 명목 한계는 0.850 A다. 1.2–1.5 A로 바꾸려면 X61 슬롯의 공급 여유 근거가 필요하다. USB 입력은 U31 TPS2553DRVT가 제한한다. [입력 전류·기동 모델](a3-u2-low-profile.md#입력-복귀와-pcie) |
+| P1-8 보상·CT·FAULT | C6/C10 1.2 nF와 C15 3.3 nF는 실물에서 부하 스텝으로 평가한다. C152는 130 pF ±1%로 TI가 지연을 특성화한 130 pF 조건을 사용한다. R15는 `SELECTED_3V3`에 있으며 TP6 `INPUT_FAULT_N`을 읽을 수 있다. [실물 파형 판정](a3-b1-bring-up.md#시간-기록과-판정) |
+| P1-9 클럭·브리지 | R1/R2는 DNP다. 수신단 종단은 X61 클럭 파형과 함께 확인한다. FT232H VPHY·VPLL에는 100 nF씩, VCCD에는 4.7 µF가 있다. 비드 후단 4.7 µF 별도 랜드는 현행 PCB에 포함돼 있지 않으며, 초도에서 강하와 링잉을 계측한다. [종단 검증](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) · [FT232H 필터 근거](usb-c-hardware-design.md) |
+| P1-10 기구·실크 | 조립 STEP의 286개 실장점 및 접점·홀을 대조했다. D1–D3는 모두 실장하고 R1/R2/C166은 DNP다. Ø5.80 mm 체결 원과 USB-C 셸에 대한 CAD 치수 검토를 완료했다. 실제 소켓 입구, 섀시 및 절연판 간격은 장착 시험이 필요하다. [X61 간격 지도](a3-x61-fit.md#a3-ntc-초도판-장착-검사) · [양면 실크 결과](manufacturing/first-article-silkscreen.md) |
+| P2 시트 4·7·8 | 기본형·소량형 모두 전원 49볼과 접지 도달 87볼, 분리된 활성 신호 23볼, 고립 랜드 222볼이다. 모든 7개 VCCIO 뱅크는 1.8 V다. RESERVED W10/W11은 개방이다. [볼별 전수 대조](a3-fpga-ball-review.md) · [현행 P2 벡터 시트](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) |
+| P2 시트 14·15 | U20 0.400 V, U43 0.500 V 기준을 적용한다. 명목 하강은 입력 2.732 V, IO 1.744 V, CORE 1.065 V, SERDES/RX/TX 1.058–1.059 V, 2.5 V 분기 두 곳 2.420 V다. 7개 Kelvin 넷타이 및 C71.1의 CORE 직접 감지를 대조했다. 별도의 과전압 차단은 없다. 1 nF 조립의 아날로그·SPI 페이로드 예는 56.61–61.50 ms이며 FPGA 초기화 최대 33 ms를 더한 사례는 89.61–94.50 ms다. X61 슬롯의 PERST#·REFCLK·DONE·Detect 동시 측정이 남아 있다. [P2 확대 4–5쪽](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf#page=4) · [문턱과 타이머 계산](data/a3-ntc-pcie-startup-audit.json) · [호스트별 시간 기준](power-startup-timing.md#a3-ntc-초도판) |
+
+U43.3 DVCC는 ADI의 오픈드레인 설정에 따라 GND에 있고, U43.4는 `VIN_PROTECTED`에서 공급한다. U15.13은 `USB_AUX3V3`에 있으며 FT232H의 VCCIO는 `USB_FT3V3`에 있다. TI는 AXC4T774의 두 전원이 어느 순서로 들어와도 동작하고 한쪽이 100 mV 미만이면 출력이 고임피던스가 된다고 명시한다. FTDI 내부 VCCD에 U15 부하를 더하는 변경은 여유 확인이 필요하므로 현행 회로는 별도 공급을 사용하고 외부 USB 연결·차단 과도를 계측한다. [ADI DVCC 핀 동작](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=8) · [TI AXC4T774](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) · [FTDI 5 V 버스 전원 구성](https://ftdichip.cn/Support/Documents/DataSheets/ICs/DS_FT232H.pdf#page=45)
+
+## 이전 TMP303C SPI판의 P0–P2 판정
 
 | 항목 | 현행 확인 결과 | 증빙과 실물 확인 |
 | --- | --- | --- |
@@ -21,7 +40,7 @@
 
 현행 A3의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 시제품 장착과 과도응답·열·EMC, X61 PCIe 열거 및 공급사 CAM을 확인해야 제조 출도할 수 있다. [현행 KiCad·CAM·BOM/CPL·STEP과 Checks/](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 
-## 조건부 승인 의견 재검토
+## TMP303C SPI판의 조건부 승인 의견 재검토
 
 SPI 초도 견적의 KiCad 원본에서 XML 넷리스트를 새로 내보내 ZIP의 넷리스트 및 PCB 패드와 대조했다. ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건이다. 조립 BOM·CPL은 각각 275개 위치다. `Checks/Raw-F_Paste.gbr`에는 R1·R2 개구 네 개가 있고, 업체 제출용 `CAM/x61_accel-F_Paste.gbr`에는 해당 개구가 빠져 있다. [현행 초도 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 

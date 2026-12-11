@@ -6,7 +6,7 @@ ThinkPad X61용 A3 가속카드와 Raspberry Pi 5 기반 PCIe 시험 벤치의 �
 
 | 대상 | 현행 설계와 산출물 |
 | --- | --- |
-| A3 60 Ω 초도판 | 저상형 8층 PCB, 17장 회로도, USB-C 외부 시험용 FT232HQ JTAG, PWR/PG/DONE LED, 전원 감시 회로를 포함한다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber/Drill, BOM/CPL, STEP, 접점·비아 가공 도면을 초도 견적 ZIP에 묶었다. [P0–P2 판정표](a3-review-findings.md#현행-p0p2-항목별-판정) · [초도 제작 ZIP](../review/a3-60r-first-article-rfq.zip) |
+| A3 60 Ω 비교판 | 저상형 8층 PCB, 17장 회로도, USB-C 외부 시험용 FT232HQ JTAG, PWR/PG/DONE LED, 전원 감시 회로를 포함한다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. Gerber/Drill, BOM/CPL, STEP, 접점·비아 가공 도면을 견적 ZIP에 묶었다. [이전 SPI판 판정표](a3-review-findings.md#이전-tmp303c-spi판의-p0p2-판정) · [비교판 ZIP](../review/a3-60r-first-article-rfq.zip) |
 | A3 U46 검토판 | U42 센서 전원과 별도 감지 경로의 단선 및 전압 창 감시를 추가했다. 비교용 회로도, 배선, 제조 출력과 시험 절차가 있다. [U46 설계와 검증](a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) |
 | B1.9 현행 | 4층 PCB, 9장 회로도, Mini PCIe와 물리 x16·전기 x1 CEM, 외부 전원 감시 JG1, 션트와 AUX 선택을 포함한다. ERC·DRC·미연결·회로도 대조는 각각 0건이다. [B1.9 회로·제조·계측](manufacturing/b1-source-power-good.md) · [제조 검토 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) |
 | 측정 지그와 기구 | P1은 CEM 접점에서 레일과 제어 신호를 읽는다. X61 M1은 WWAN 슬롯 접점 계측용이다. A3 L1은 부하 스텝을 인가한다. 벤치 베이스, Pi 고정 및 카드 브래킷의 모델과 도면이 있다. [통합 검토 화면](../review/index.html) · [벤치 기구](bench-mechanical-design.md) |

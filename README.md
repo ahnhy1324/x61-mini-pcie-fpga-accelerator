@@ -6,7 +6,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 최신 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
 
-**A3 냉간 부팅 실장 시험**은 동일 기판의 C140·C143·C146을 330 pF로 바꿔 두 전원 확인 단계를 7.74 ms 줄이는 옵션입니다. 1 nF 초도판을 대조군으로 사용합니다. [시험 ZIP](review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip) · [시간 비교와 X61 검증](docs/power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
+**A3 NTC 냉간 부팅 실장 시험**은 같은 기판의 C140·C143·C146을 330 pF로 바꾸는 옵션입니다. 1 nF 초도판을 대조군으로 사용하며 전원 확인 단계가 계산상 7.74 ms 줄어듭니다. [NTC 시험 ZIP](review/a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip) · [시간 비교와 X61 계측](docs/power-startup-timing.md#a3-ntc-초도판)
 
 **A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 8층 배선의 ERC·DRC·회로도 대조를 확인했고, 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356 및 Type VII 172곳의 좌표를 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 
@@ -62,7 +62,7 @@ KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-AR
 | [A3 PCIe 배선·REFCLK](docs/a3-pcie-signal-review.md) | 외층 차동 거리, 접지 귀환 비아, X61 종단과 계측 |
 | [B1 배선 설계](docs/bench-routing.md) | 실제 공급업체 적층, 임피던스 계산, 차동·귀환·Kelvin·전압강하 |
 | [검토 화면](docs/review-guide.md) · [회로도 검토](docs/schematic-review.md) | 현재 산출물과 회로 읽는 방법 |
-| [현행 P0–P2 판정표](docs/a3-review-findings.md#현행-p0p2-항목별-판정) | 항목별 적용 회로, 동박 검증, 제조 출력 및 실물 확인 범위 |
+| [현행 P0–P2 판정표](docs/a3-review-findings.md#현행-a3-ntc-검증) | 항목별 적용 회로, 동박 검증, 제조 출력 및 실물 확인 범위 |
 | [3D·기구 검토](docs/3d-review.md) · [모델 출처](docs/library-sources.md) | 제조사/동일 패키지 모델 및 추가 IC 모델 확보 상태 |
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
