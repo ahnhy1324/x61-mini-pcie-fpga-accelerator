@@ -8,8 +8,8 @@
   "schematic_parity": 0,
   "copper_layers": 4,
   "new_track_segments": {
-    "F.Cu": 48,
-    "B.Cu": 67
+    "F.Cu": 56,
+    "B.Cu": 72
   },
   "unchanged_high_speed_segments_and_vias": 192,
   "reference_plane_change_mm2_within_0p5mm": {
@@ -107,6 +107,37 @@
       }
     }
   },
+  "u13_c20_supply_path": {
+    "length_mm": 3.0799621,
+    "points_mm": [
+      [
+        201.1375,
+        77.0
+      ],
+      [
+        202.525,
+        77.0
+      ],
+      [
+        203.05,
+        77.525
+      ],
+      [
+        204.0,
+        77.525
+      ]
+    ],
+    "end_mm": [
+      204.0,
+      77.525
+    ],
+    "minimum_track_width_mm": 0.18,
+    "edge_types": [
+      "track",
+      "track",
+      "track"
+    ]
+  },
   "cem_perst_probe": {
     "net": "C_PERST_N",
     "test_pad": "TP5.1",
@@ -189,7 +220,7 @@
   "gerber_layers": 11,
   "cad_pads_verified_in_copper_mask_paste": {
     "B": 35,
-    "F": 10
+    "F": 16
   },
   "drill_positions_and_diameters": {
     "PTH": 509,
@@ -200,17 +231,17 @@
     "top": 110
   },
   "stuffed_bom_quantities_matched_to_cpl": 120,
-  "unique_orderable_mpns": 62,
+  "unique_orderable_mpns": 63,
   "assembly_pad_counts": {
-    "top": 391,
+    "top": 392,
     "through_hole": 177,
     "bottom": 35
   },
   "feeder_part_numbers_by_side": {
-    "top": 50,
+    "top": 51,
     "bottom": 9
   },
-  "unique_smt_feeder_part_numbers": 57,
+  "unique_smt_feeder_part_numbers": 58,
   "step": {
     "reader": "Open CASCADE STEPControl",
     "valid_solids": 127,

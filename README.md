@@ -14,7 +14,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **B1.9**는 4층 독립 벤치에 공급원 전원 상실 예고 입력 JG1을 추가했습니다. JG1이 LOW이거나 열리면 JC1을 리셋합니다. 공급원 경보와 실제 소켓 파형, 공급원에서 감지하지 못하는 소켓 측 저전압은 실측 대상입니다. [설계와 검증](docs/manufacturing/b1-source-power-good.md) · [ATX 하네스와 접점 시험](docs/manufacturing/b1-atx-power-harness.md) · [시각 검토](review/index.html#b1-source-power-good) · [제조 검토 ZIP](review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) · [수량별 예산](review/manufacturing.html#current-budget)
 
-**[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. 4층 수동 배선, ERC·DRC와 CAM 대조를 완료했습니다. 국부 하강과 공급원 상실 시의 PERST# 실측은 초도 시험에 남아 있습니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
+**[B1.10 12 V 저전압 캐리어](docs/manufacturing/b1-12v-monitor.md)**는 소켓의 12 V 하강을 전용 기준과 비교기로 감지합니다. 느린 RESET# 입력을 허용하는 U13과 소켓 옆의 2.49 mm TP5 분기를 적용하고, 4층 수동 배선·ERC·DRC·CAM을 검증했습니다. 초도품에서 국부 하강·공급원 상실 때의 PERST# 및 전원·REFCLK 복귀 시간을 측정합니다. [회로·CAM·3D 검토](review/index.html#b1-12v-monitor) · [엔지니어링 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [양면 조립 예산](docs/manufacturing/b1-12v-monitor.md#조달과-양면-조립-견적)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 
@@ -59,7 +59,7 @@ KiCad 9에서 [저상형 A3 공통 원본](hardware/x61_accel_a3/x61_accel.kicad
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [저상형 A3 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [B1.9 BOM·실장 좌표 ZIP](review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip) | 저상형 A3와 B1의 부품 목록 및 실장 좌표 |
+| [A3 60 Ω 초도판 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.

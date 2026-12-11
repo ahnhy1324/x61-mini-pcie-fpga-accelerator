@@ -2,13 +2,14 @@
 
 선정 FPGA **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
 
-현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 PCB 하면의 센서 U42에서 판단하는 첫 시제품의 명목 보호 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했으며, 아래에는 열 차단과 기동의 현행 넷리스트 검사를 따로 제시한다. [현행 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip) · [현행 기동 검사](data/a3-low-profile-pcie-startup-audit.json) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
+현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 PCB 하면의 센서 U42에서 판단하는 첫 시제품의 명목 보호 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. 현행 넷리스트에 따른 차단과 기동은 U42·U44 절에서 다룬다. [60 Ω 초도판 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [현행 기동 검사](data/a3-low-profile-pcie-startup-audit.json) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
 현행 타이머와 핀 검사는 `python scripts/check_a3_pcie_startup.py audit docs/data/a3-low-profile-pcie-startup-audit.json`으로 재생성한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다.
 
 ## X61 장착 사용 사례
 
 - X61 WWAN 슬롯에 H.264 가속카드를 장착해 본 사용자는 팜레스트가 불편할 정도로 따뜻해졌다고 기록했다. 기본 WLAN과 WWAN 카드를 함께 쓰는 X61 사용자도 고부하 WLAN 설정에서 발열이 커졌다고 보고했다. 두 기록에는 슬롯 공기, 카드 PCB, 가속기 접합 온도 측정이 없어 U42 온도 문턱으로 환산할 수 없다. [H.264 가속카드 장착 후기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [WLAN·WWAN 동시 사용 후기](https://forum.thinkpads.com/viewtopic.php?f=30&t=99086)
+- X61에 WWAN 카드를 추가한 사용자는 보조 팬이 없는 상태에서 카드 사용 중에만 우측 팜레스트가 더 따뜻해졌다고 기록했다. 장착 시험에서는 보조 팬 유무를 확인하고, 팜레스트 표면과 카드의 U42 온도를 동시에 기록한다. [WWAN 추가 장착 후기](https://forum.thinkpads.com/viewtopic.php?p=575811)
 - 따라서 U42의 60°C 차단과 50°C 복귀를 시제품 명목값으로 사용하고, 커버를 닫은 상태에서 U42 몸체·U1 상면·팜레스트 외부·카드 주변 공기를 비교한다. WLAN 유휴/전송 조건을 나눠 기록한다. 사용자의 X61에서 보조 팬 유무도 사진과 함께 남긴다. [X61의 WWAN·보조 팬과 통풍에 관한 사용자 토론](https://forum.thinkpads.com/viewtopic.php?t=56183)
 
 ## 발열 예산

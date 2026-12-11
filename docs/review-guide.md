@@ -4,7 +4,7 @@
 
 첫 화면의 [A3 60 Ω 초도판](../review/index.html#current-a3)에 TPS259470A · TMP303C · TPS3898A와 FB3–FB5의 60 Ω 비드를 포함한 17장 회로도, KiCad 원본과 제조 검토 ZIP이 있습니다. 해당 PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. ZIP에서 조립 STEP, 열 보호 회로 하면 조립 그림, 제조용 레이어, 드릴, 넷리스트 및 BOM/CPL을 함께 확인합니다. [저상형 기구·회로·CAM 검증](a3-u2-low-profile.md) · [메인 브랜치의 제조 견적과 배선 이력](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/main/docs/review-guide.md)
 
-[현행 B1.10 벤치](../review/index.html#b1-12v-monitor)에서 10장 회로도, 4층 Gerber, Mini·CEM 전체 조립 STEP과 U18·C27 주변 CAM을 확인합니다. [전기·제조 검증](data/b1-12v-monitor-checks.json) · [타이밍과 실측](manufacturing/b1-12v-monitor.md) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
+[현행 B1.10 벤치](../review/index.html#b1-12v-monitor)에서 10장 회로도, 4층 Gerber, Mini·CEM 전체 조립 STEP을 확인합니다. 저전압 감지부의 U18·C27, U13 슈미트 AND 및 소켓 인근 TP5의 CAM 확대를 같은 화면에 배치했습니다. [전기·제조 검증](data/b1-12v-monitor-checks.json) · [타이밍과 실측](manufacturing/b1-12v-monitor.md) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 

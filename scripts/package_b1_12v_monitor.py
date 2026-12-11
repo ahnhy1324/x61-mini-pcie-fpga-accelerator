@@ -31,13 +31,22 @@ def main():
 
     cad=root/'hardware/b1-12v-monitor'
     names=('B1.10-schematic.pdf','B1.10-top.png','B1.10-bottom.png','B1.10-CAM-F.png','B1.10-CAM-B.png',
-           'B1.10-CAM-PERST.png')
+           'B1.10-CAM-PERST.png','B1.10-CAM-U13.png')
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()
         for name in names:
             monitor_guide = monitor_guide.replace(
                 ('../../review/b1-12v-monitor/' + name).encode(), ('../../Review/' + name).encode())
+        for source, target in (
+            ('../../review/b1-12v-monitor/', '../../Verification/'),
+            ('../../review/index.html#b1-12v-monitor', '../../Review/'),
+            ('../../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip', '../../'),
+            ('../data/b1-12v-monitor-timing.json', '../../Verification/Timing.json'),
+            ('../data/b1-12v-monitor-checks.json', '../../Verification/CAM-and-STEP-checks.json'),
+        ):
+            # Include the closing delimiter to distinguish files from directories.
+            monitor_guide = monitor_guide.replace((source + ')').encode(), (target + ')').encode())
         z.writestr('docs/manufacturing/b1-12v-monitor.md', monitor_guide)
         release_guide = (root/'docs/manufacturing/b1-perst-release.md').read_bytes().replace(
             b'../../review/b1-12v-monitor/B1.10-schematic.pdf', b'../../Review/B1.10-schematic.pdf')
@@ -67,6 +76,7 @@ def main():
             z.write(review/name,'Verification/'+name)
         z.write(report,'Verification/CAM-and-STEP-checks.json')
         z.write(root/'docs/data/b1-12v-monitor-timing.json','Verification/Timing.json')
+        z.write(root/'docs/data/b1-12v-monitor-budget.json','docs/data/b1-12v-monitor-budget.json')
         for name in names:
             z.write(review/name,'Review/'+name)
     with ZipFile(output) as z:

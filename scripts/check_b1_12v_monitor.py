@@ -24,7 +24,7 @@ from shapely.geometry import LineString, Point
 from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
-from build_b1_12v_monitor_schematic import AND_FP, C27_FP, C27_MPN, U13_MPN, U13_VALUE
+from build_b1_12v_monitor_schematic import C27_FP, C27_MPN, U13_FP, U13_MPN, U13_VALUE
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
@@ -131,6 +131,7 @@ def verify(baseline, board, baseline_zip, review, cam):
             archive.read('CAM/pcie_interface_bench-Edge_Cuts.gbr').decode('ascii'))
     nets, parts = read_netlist(review / 'net.xml')
     expected = {
+        'C_RESTART_OK': (old['C_RESTART_OK'] - {('U13','2')}) | {('U13','6')},
         'C_FAST_SENSE_12V': {('U7','6'), ('R44','1'), ('U18','3')},
         'C_FAST_OK_12V': {('U19','4'), ('U11','3')},
         'C_12V_REF_CHECK': {('R63','2'), ('R64','1'), ('U18','6')},
@@ -139,10 +140,12 @@ def verify(baseline, board, baseline_zip, review, cam):
         'C_12V_CMP_OK': {('U18','1'), ('U19','1')},
         'C_12V_REF_PRESENT': {('U18','7'), ('U19','2')},
         'Net-(R40-Pad2)': {('R40','2'), ('R60','1')},
-        'GND': (old['GND'] - {('R40','2')}) | {
+        'GND': (old['GND'] - {('R40','2'), ('U13','3')}) | {
+            ('U13','2'),
             ('U8','4'), ('U8','5'), ('R60','2'), ('U18','4'), ('U19','3'), ('U20','4'),
             ('C25','2'), ('C26','2'), ('C27','2'), ('C28','2'), ('R62','2'), ('R64','2')},
         'PI5V_C': old['PI5V_C'] | {
+            ('U13','3'),
             ('U18','8'), ('U19','5'), ('U20','2'), ('C25','1'), ('C27','1'), ('C28','1'), ('R63','1')},
     }
     assert all(nets.get(net) == pins for net, pins in expected.items()), {
@@ -155,7 +158,7 @@ def verify(baseline, board, baseline_zip, review, cam):
         assert actual.get(name) == original.get(name), name
     assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
                for ref, (value, footprint, mpn) in old_parts.items() if ref not in ('R39','R40','U13'))
-    assert parts['U13'] == (U13_VALUE, AND_FP, U13_MPN)
+    assert parts['U13'] == (U13_VALUE, U13_FP, U13_MPN)
     assert set(parts) - set(old_parts) == set(XY_PLACEMENT) - {'R44'}
     assert {ref: (parts[ref][0], parts[ref][2]) for ref in ('R39', 'R40', 'R60')} == {
         'R39': ('1.50k 0.01%', 'RNCF0603TKY1K50'),
@@ -174,6 +177,9 @@ def verify(baseline, board, baseline_zip, review, cam):
                for ref, pin in (('C27', 2), ('U18', 4))}
     assert supply['length_mm'] < 2 and supply['minimum_track_width_mm'] == .23
     assert all(path['length_mm'] <= 1 for path in grounds.values())
+    u13_supply = paths.path('PI5V_C', pcb.F_Cu, xy(paths.pad('U13', 5).GetPosition()),
+                           [xy(paths.pad('C20', 1).GetPosition())])
+    assert u13_supply['length_mm'] < 3.10 and u13_supply['minimum_track_width_mm'] == .18
 
     erc = json.loads((review / 'ERC.json').read_text(encoding='utf-8'))
     drc = json.loads((review / 'DRC.json').read_text(encoding='utf-8'))
@@ -185,7 +191,7 @@ def verify(baseline, board, baseline_zip, review, cam):
     assert Counter(map(str,baseline_outline.svg_objects())) == Counter(map(str,gerbers['Edge_Cuts'].svg_objects()))
     perst_probe = check_perst_probe(paths, old_tracks, new_tracks, gerbers)
     pads_reviewed = Counter()
-    for ref in XY_PLACEMENT.keys() | {'R39','R40'}:
+    for ref in sorted(XY_PLACEMENT.keys() | {'R39','R40','U13'}):
         part = board.FindFootprintByReference(ref)
         side = 'B' if part.IsFlipped() else 'F'
         expected_cu = Counter((round(x,6),round(-y,6)) for x,y in (xy(p.GetPosition()) for p in part.Pads()))
@@ -263,6 +269,7 @@ def verify(baseline, board, baseline_zip, review, cam):
         'reference_plane_change_mm2_within_0p5mm':plane_area,
         'u18_bypass': {'side':'B.Cu', 'ground_plane':'In2.Cu', 'mpn':C27_MPN,
                        'supply_path':supply, 'ground_paths_to_connected_plane_vias':grounds},
+        'u13_c20_supply_path': u13_supply,
         'cem_perst_probe': perst_probe,
         'edge_cuts_matches_B1p9':True, 'gerber_layers':len(gerbers),
         'cad_pads_verified_in_copper_mask_paste':dict(pads_reviewed),
@@ -329,6 +336,31 @@ def preview_perst(gerbers, drills, probe, output):
     output.write_bytes(svg_to_bytes(svg_string=svg, width=1350))
 
 
+def preview_release_gate(gerbers, drills, supply, output):
+    bg = '#101923'
+    layers = ((gerbers['F_Cu'], '#9f644c'), (gerbers['F_Mask'], '#dfcc84'),
+              (gerbers['F_Silkscreen'], '#f5f5f0'), (drills['PTH'], '#702c80'))
+    image = ''.join(str(Tag('g', list(layer.svg_objects(fg=color, bg=bg)))) for layer, color in layers)
+    points = ' '.join(f'{x},{y}' for x,y in supply['points_mm'])
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="194 67 14.5 18.3">
+<rect x="194" y="67" width="14.5" height="18.3" fill="{bg}"/>
+<svg x="194" y="69.3" width="14.5" height="12.2" viewBox="194 69.3 14.5 12.2" overflow="hidden">
+<g transform="scale(1 -1)">{image}</g>
+<polyline points="{points}" fill="none" stroke="#2ce3db" stroke-width=".16"/>
+<rect x="200.39" y="75.68" width="1.495" height=".74" rx=".13" fill="none" stroke="#f2a7ff" stroke-width=".095"/>
+<rect x="198.115" y="77.58" width="1.495" height=".74" rx=".13" fill="none" stroke="#8de9a8" stroke-width=".095"/>
+</svg>
+<g fill="#f5f5f0" font-family="sans-serif">
+<text x="194.5" y="68.05" font-size=".57">B1.10 / U13 Schmitt-trigger AND</text>
+<text x="194.5" y="68.83" font-size=".39">Top copper, mask, silkscreen and plated drill</text>
+<text x="194.5" y="82.8" font-size=".43" fill="#2ce3db">U13 pin 5 to C20 pin 1 · 3.08 mm</text>
+<text x="194.5" y="83.6" font-size=".43" fill="#f2a7ff">U13 pin 6 · RESET# from U12</text>
+<text x="194.5" y="84.4" font-size=".43" fill="#8de9a8">U13 pin 3 · HIGH selects AND</text>
+</g></svg>'''
+    from resvg_py import svg_to_bytes
+    output.write_bytes(svg_to_bytes(svg_string=svg, width=1000))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cam',type=Path,required=True)
@@ -343,6 +375,7 @@ def main():
     for side in ('F','B'):
         preview(gerbers,drills,side,args.review/f'B1.10-CAM-{side}.png')
     preview_perst(gerbers,drills,data['cem_perst_probe'],args.review/'B1.10-CAM-PERST.png')
+    preview_release_gate(gerbers,drills,data['u13_c20_supply_path'],args.review/'B1.10-CAM-U13.png')
     args.report.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
 
 

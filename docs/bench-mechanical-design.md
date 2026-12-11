@@ -14,7 +14,7 @@ B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm �
 
 Mini 위치와 CEM 위치를 각각 Pi 5, 실제 캐리어, 기존 베이스와 브래킷을 포함해 다시 조립했다. Mini 위치에는 60 Ω과 같은 외형의 저상형 A3를 포함했다. 함체가 열린 상태에서 하면 감지부의 베이스까지 최소 간격은 U20 아래 **8.2708 mm**, Ø6 mm 캐리어 스탠드오프까지는 U19–H4 사이 **27.0382 mm**다. FFC 경로의 명목 할당은 두 위치 모두 **47.0183 mm**다. Mini의 JM1과 R120 사이는 **1.2007 mm**이며, JM1 단일 솔리드의 삽입부 중첩은 실물 삽입과 접점 자국으로 확인한다. [Mini 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-mini.step.zip) · [CEM 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-cem.step.zip) · [기구 수치](../review/b1-12v-monitor/mechanics/mechanics.json) · [검토 화면](../review/index.html#b1-12v-monitor)
 
-하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. 현행 Mini·CEM 조립 양쪽에 새 C27 위치를 반영했다.
+하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. 현행 Mini·CEM 조립에 새 C27 위치와 상면 U13의 SOT-23-6 모델을 반영했다. 실제 U13의 높이 상한은 1.45 mm다. [TI DBV 패키지 도면](https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf#page=33)
 
 ## B1.9 전체 조립과 JG1 작업 공간
 

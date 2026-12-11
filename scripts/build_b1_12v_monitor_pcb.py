@@ -249,6 +249,63 @@ def mark_monitor(board):
         board.Add(graphic)
 
 
+def route_release_gate(board, libraries, element, nets):
+    front, back = pcb.F_Cu, pcb.B_Cu
+    old = board.FindFootprintByReference('U13')
+    assert xy(old.GetPosition()) == (200., 77.) and not old.IsFlipped()
+    reference = old.Reference()
+    ref_pos, ref_size, ref_thickness = reference.GetPosition(), reference.GetTextSize(), reference.GetTextThickness()
+    board.Delete(old)
+    pcb_part(board, libraries, element, (200., 77., 0, False))
+    gate = board.FindFootprintByReference('U13')
+    gate.Reference().SetPosition(ref_pos)
+    gate.Reference().SetTextSize(ref_size)
+    gate.Reference().SetTextThickness(ref_thickness)
+    gate.Reference().SetVisible(True)
+    pin_nets = {'1': 'C_FAST_RAILS_OK', '2': 'GND', '3': 'PI5V_C',
+                '4': 'C_FAST_RELEASE', '5': 'PI5V_C', '6': 'C_RESTART_OK'}
+    for pin, net in pin_nets.items():
+        gate.FindPadByNumber(pin).SetNet(nets[net])
+
+    superseded = {
+        ('GND', front): {(198.8625,77.95), (197.78,77.95)},
+        ('C_RESTART_OK', front): {(198.8625,77.), (198.1,77.), (197.49,76.39)},
+        ('PI5V_C', front): {(201.1375,76.05), (202.524999,76.05), (202.525,76.05)},
+    }
+    for item in list(board.GetTracks()):
+        a, b = xy(item.GetStart()), xy(item.GetEnd())
+        name, layer = item.GetNetname(), item.GetLayer()
+        if ({a, b} & superseded.get((name, layer), set())
+                or name == 'C_RESTART_OK' and (200.,77.) in (a,b)
+                or isinstance(item,pcb.PCB_VIA) and name == 'C_RESTART_OK' and a == (197.49,74.39)):
+            board.Delete(item)
+
+    def route(net, layer, *points):
+        track(board, nets[net], layer, .18, *points)
+
+    def via(net, point):
+        item = pcb.PCB_VIA(board)
+        item.SetViaType(pcb.VIATYPE_THROUGH)
+        item.SetLayerPair(front, back)
+        item.SetPosition(vector(*point))
+        item.SetWidth(pcb.FromMM(.60))
+        item.SetDrill(pcb.FromMM(.30))
+        item.SetNet(nets[net])
+        board.Add(item)
+
+    route('GND', front, (198.8625,77.), (197.78,77.))
+    via('GND', (197.78,77.))
+    route('C_RESTART_OK', back, (197.49,74.39), (198.495,75.395), (201.605,75.395))
+    route('C_RESTART_OK', front, (201.1375,76.05), (201.1375,75.1))
+    via('C_RESTART_OK', (201.1375,75.1))
+    route('C_RESTART_OK', back, (201.1375,75.1), (201.31,75.1), (201.605,75.395))
+    route('PI5V_C', front, (202.525,74.85), (202.525,76.05), (204.,77.525))
+    route('PI5V_C', front, (201.1375,77.), (202.525,77.), (203.05,77.525), (204.,77.525))
+    route('PI5V_C', front, (198.8625,77.95), (198.8625,78.2375), (198.,79.1))
+    via('PI5V_C', (198.,79.1))
+    route('PI5V_C', back, (198.,79.1), (195.58,79.1))
+
+
 def shorten_perst_probe(board):
     front, back = pcb.F_Cu, pcb.B_Cu
     net = 'C_PERST_N'
@@ -321,7 +378,7 @@ def main():
         if previous is not None:
             board.Delete(previous)
         pcb_part(board,args.footprints,elements[ref],coordinates)
-    for ref in ('R39','R40','U13'):
+    for ref in ('R39','R40'):
         set_metadata(board.FindFootprintByReference(ref),elements[ref])
 
     nets={name:net for name,net in board.GetNetsByName().items()}
@@ -342,6 +399,7 @@ def main():
     board.GetTitleBlock().SetRevision(REVISION)
     route_monitor(board,nets)
     mark_monitor(board)
+    route_release_gate(board,args.footprints,elements['U13'],nets)
     shorten_perst_probe(board)
     board.BuildConnectivity()
     pcb.ZONE_FILLER(board).Fill(board.Zones())

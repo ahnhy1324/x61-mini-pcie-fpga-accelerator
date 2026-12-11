@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\hardware\b1-12v-monitor\pcie_interface_bench.kicad_sch</source>
-    <date>2026-12-11T11:40:56+0900</date>
+    <date>2026-12-11T11:55:24+0900</date>
     <tool>Eeschema 9.0.7</tool>
     <textvar name="DESIGN_STATUS">B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED</textvar>
     <sheet number="1" name="/" tstamps="/">
@@ -2498,21 +2498,19 @@
       <tstamps>e5af773d-d8e6-5185-9ea8-cdb6829bfc10</tstamps>
     </comp>
     <comp ref="U13">
-      <value>74LVC1G08GV</value>
-      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
-      <datasheet>https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf</datasheet>
+      <value>SN74LVC1G57DBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf</datasheet>
       <fields>
-        <field name="MPN">74LVC1G08GV,125</field>
-        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
-        <field name="Datasheet">https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf</field>
+        <field name="MPN">SN74LVC1G57DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf</field>
         <field name="Description"/>
       </fields>
-      <libsource lib="74xGxx" part="74LVC1G08" description="Single AND Gate, Low-Voltage CMOS"/>
-      <property name="MPN" value="74LVC1G08GV,125"/>
+      <libsource lib="x61_hw" part="SN74LVC1G57DBVR" description=""/>
+      <property name="MPN" value="SN74LVC1G57DBVR"/>
       <property name="Sheetname" value="CEM fast power loss reset"/>
       <property name="Sheetfile" value="cem_fast_reset.kicad_sch"/>
-      <property name="ki_keywords" value="Single Gate AND LVC CMOS"/>
-      <property name="ki_fp_filters" value="SOT?23* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"/>
       <sheetpath names="/CEM fast power loss reset/" tstamps="/3babe2f8-987d-5590-a41b-655445ed927a/"/>
       <tstamps>be8ab21f-968b-5cca-a122-983dcebf4353</tstamps>
     </comp>
@@ -3566,6 +3564,24 @@
         <pin num="5" name="VCC" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="x61_hw" part="SN74LVC1G57DBVR">
+      <docs>https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf</docs>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC1G57DBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN1" type="input"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="IN0" type="input"/>
+        <pin num="4" name="Y" type="output"/>
+        <pin num="5" name="VCC" type="power_in"/>
+        <pin num="6" name="IN2" type="input"/>
+      </pins>
+    </libpart>
     <libpart lib="x61_hw" part="TLV3232DGKR">
       <docs>https://www.ti.com/lit/ds/symlink/tlv3232.pdf</docs>
       <fields>
@@ -3944,7 +3960,7 @@
     </net>
     <net code="44" name="C_FAST_RAILS_OK" class="Default">
       <node ref="U12" pin="3" pinfunction="MR#" pintype="input"/>
-      <node ref="U13" pin="1" pintype="input"/>
+      <node ref="U13" pin="1" pinfunction="IN1" pintype="input"/>
       <node ref="U17" pin="4" pintype="output"/>
     </net>
     <net code="45" name="C_FAST_REF" class="Default">
@@ -3955,7 +3971,7 @@
     </net>
     <net code="46" name="C_FAST_RELEASE" class="Default">
       <node ref="R53" pin="1" pintype="passive"/>
-      <node ref="U13" pin="4" pintype="output"/>
+      <node ref="U13" pin="4" pinfunction="Y" pintype="output"/>
       <node ref="U14" pin="2" pintype="input"/>
       <node ref="U15" pin="1" pinfunction="OE" pintype="input"/>
     </net>
@@ -4020,7 +4036,7 @@
     <net code="58" name="C_RESTART_OK" class="Default">
       <node ref="R52" pin="2" pintype="passive"/>
       <node ref="U12" pin="1" pinfunction="RESET#" pintype="open_collector"/>
-      <node ref="U13" pin="2" pintype="input"/>
+      <node ref="U13" pin="6" pinfunction="IN2" pintype="input"/>
     </net>
     <net code="59" name="C_SENSE_3V3" class="Default">
       <node ref="R23" pin="2" pintype="passive"/>
@@ -4237,7 +4253,7 @@
       <node ref="U10" pin="2" pinfunction="GND_S" pintype="passive"/>
       <node ref="U11" pin="2" pinfunction="GND" pintype="power_in"/>
       <node ref="U12" pin="2" pinfunction="GND" pintype="passive"/>
-      <node ref="U13" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U13" pin="2" pinfunction="GND" pintype="power_in"/>
       <node ref="U14" pin="3" pinfunction="GND" pintype="power_in"/>
       <node ref="U15" pin="3" pinfunction="GND" pintype="passive"/>
       <node ref="U16" pin="2" pinfunction="V-" pintype="power_in"/>
@@ -4360,6 +4376,7 @@
       <node ref="U10" pin="4" pinfunction="IN" pintype="passive"/>
       <node ref="U11" pin="5" pinfunction="VCC" pintype="power_in"/>
       <node ref="U12" pin="6" pinfunction="VDD" pintype="passive"/>
+      <node ref="U13" pin="3" pinfunction="IN0" pintype="input"/>
       <node ref="U13" pin="5" pinfunction="VCC" pintype="power_in"/>
       <node ref="U14" pin="5" pinfunction="VCC" pintype="power_in"/>
       <node ref="U16" pin="5" pinfunction="V+" pintype="power_in"/>

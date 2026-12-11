@@ -5,6 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from check_b1_perst_release import POWER_DELAY_NS, CLOCK_DELAY_NS
+from build_b1_12v_monitor_schematic import U13_MPN, U13_URL
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ GATES = {
     'U3': 'SN74LVC1G11DBVR', 'U4': 'SN74LVC1G11DBVR',
     'U5': 'LTC2962HUD#PBF', 'U6': 'LTC2962HUD#PBF',
     'U11': 'SN74LVC1G11DBVR', 'U12': 'TPS3808G01DBVR',
-    'U13': '74LVC1G08GV,125', 'U14': 'SN74LVC1G07DBVR',
+    'U13': U13_MPN, 'U14': 'SN74LVC1G07DBVR',
     'U15': 'SN74LVC1G126DBVR', 'U17': '74LVC1G08GV,125', 'U19': 'SN74LVC1G08DBVR',
 }
 EXACT = {
@@ -28,7 +29,7 @@ EXACT = {
     'C_FAST_OK_AUX': 'R47.1 U9.7',
     'C_RESTART_CT': 'R51.2 U12.4',
     'C_PI5_SENSE': 'R49.2 R50.1 U12.5',
-    'C_RESTART_OK': 'R52.2 U12.1 U13.2',
+    'C_RESTART_OK': 'R52.2 U12.1 U13.6',
     'C_FAST_RELEASE': 'R53.1 U13.4 U14.2 U15.1',
     'C_RAILS_OK': 'R22.2 U4.3 U5.5',
     'C_RESET_SLOW_OK': 'U15.2 U4.4',
@@ -50,8 +51,8 @@ EXACT = {
 REQUIRED = {
     'M_3V3': 'U3.5 U6.1 U6.2 U6.4',
     'C_3V3': 'R22.1 U4.5 U5.1 U5.2 U5.4 U5.7 U15.5',
-    'PI5V_C': 'R49.1 R51.1 R52.1 U12.6 U13.5 U14.5',
-    'GND': 'C12.2 R5.2 R50.2 R53.2 U5.3 U6.3',
+    'PI5V_C': 'R49.1 R51.1 R52.1 U12.6 U13.3 U13.5 U14.5',
+    'GND': 'C12.2 R5.2 R50.2 R53.2 U5.3 U6.3 U13.2',
 }
 
 
@@ -66,6 +67,8 @@ def audit(netlist, data_dir):
         assert set(pins.split()) <= nets[name], name
     for ref, mpn in GATES.items():
         assert parts[ref].findtext("fields/field[@name='MPN']") == mpn, ref
+    # TI truth table with IN0 (pin 3) tied high. Inputs in physical pin order 6, 1.
+    and_truth = {'00': 0, '01': 0, '10': 0, '11': 1}
     for ref, nominal in {'R5': '0', 'R49': '95.3k', 'R50': '10.2k', 'R51': '100k',
                          'R52': '10k', 'R22': '47k', 'R27': '47k', 'C12': '1500pF'}.items():
         assert parts[ref].findtext('value').split()[0] == nominal, ref
@@ -105,12 +108,13 @@ def audit(netlist, data_dir):
             'U5_when_it_controls_release': 160 - power_min, 'U12_when_it_controls_release': 180 - power_min},
         'all_rails_must_be_measured_at_the_connector': True,
         'REFCLK_connections_are_point_to_point_without_clock_valid_path': True,
+        'U13_truth_IN0_high_inputs_IN2_IN1': and_truth,
         'R52_open_drain_rise_screen': {
             'supply_V': 5, 'pullup_ohm': 10000, 'illustrative_total_load_pF': [5, 15],
             'instantaneous_dt_dv_at_0p7VDD_ns_per_V': [round(10000 * c * .001 / 1.5, 3) for c in (5, 15)],
-            'prior_TI_U13_input_transition_limit_ns_per_V_at_5V': 5,
-            'fitted_Schmitt_U13_datasheet_max_propagation_ns_at_50pF_and_2p5ns_input': 5.5,
-            'scope': 'Ideal RC on pull-up; use a low-C probe at U13.2. Actual capacitance and waveforms pending.'},
+            'previous_Nexperia_U13_input_transition_limit_ns_per_V_at_5V': 10,
+            'fitted_U13_datasheet_max_propagation_ns_at_50pF_fast_input_125C': 6.1,
+            'scope': 'Prior ideal RC screen. Fitted Schmitt input accepts slow signals. Use a low-C probe at U13.6.'},
         'illustrative_cases_ms_from_test_trigger': {
             'CEM_power_first_clock_valid_early': example(0, 550, 551, -4, 0),
             'CEM_clock_50us_before_host_release': example(0, 550.950, 551, -4, 0),
@@ -123,8 +127,8 @@ def audit(netlist, data_dir):
             'Mini': 'https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44',
             'U5_U6': 'https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=3',
             'U12': 'https://www.ti.com/lit/ds/symlink/tps3808.pdf#page=7',
-            'prior_U13': 'https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf#page=5',
-            'U13': 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf',
+            'prior_U13': 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf#page=4',
+            'U13': U13_URL,
             'Pi': 'https://github.com/raspberrypi/linux/blob/rpi-6.12.y/drivers/pci/controller/pcie-brcmstb.c#L1644',
         },
     }

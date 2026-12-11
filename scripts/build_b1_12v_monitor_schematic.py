@@ -30,9 +30,9 @@ C_FP = 'Capacitor_SMD:C_0603_1608Metric'
 CMP_FP = 'bench:TI_DGK0008A_3x3mm_P0.65mm'
 REF_FP = 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm'
 AND_FP = 'Package_TO_SOT_SMD:SOT-23-5'
-U13_VALUE = '74LVC1G08GV'
-U13_MPN = '74LVC1G08GV,125'
-U13_URL = 'https://assets.nexperia.com/documents/data-sheet/74LVC1G08.pdf'
+U13_VALUE = U13_MPN = 'SN74LVC1G57DBVR'
+U13_FP = 'Package_TO_SOT_SMD:SOT-23-6'
+U13_URL = 'https://www.ti.com/lit/ds/symlink/sn74lvc1g57.pdf'
 
 
 def uid(key):
@@ -224,6 +224,30 @@ def replace_symbol_fields(text, ref, **values):
     raise ValueError(ref)
 
 
+def configure_release_gate(schematic):
+    local = chip(U13_VALUE, U13_FP, U13_URL, [
+        ('1', 'IN1', 'input', (-15.24, 2.54), 0),
+        ('6', 'IN2', 'input', (-15.24, -2.54), 0),
+        ('3', 'IN0', 'input', (-5.08, -10.16), 90),
+        ('2', 'GND', 'power_in', (0, -10.16), 90),
+        ('5', 'VCC', 'power_in', (0, 10.16), 270),
+        ('4', 'Y', 'output', (12.70, 0), 180),
+    ], 10.16, 7.62, -7.62)
+    embedded = local.replace(f'(symbol "{U13_VALUE}"', f'(symbol "x61_hw:{U13_VALUE}"', 1)
+    schematic = schematic.replace('(lib_symbols', '(lib_symbols\n' + embedded, 1)
+    schematic = replace_symbol_fields(schematic, 'U13', Value=U13_VALUE, MPN=U13_MPN,
+                                      Datasheet=U13_URL, Footprint=U13_FP)
+    start = schematic.index('(symbol (lib_id "74xGxx:74LVC1G08") (at 298.45 229.87')
+    old = _expression(schematic, start)
+    updated = old.replace('74xGxx:74LVC1G08', f'x61_hw:{U13_VALUE}').replace('(pin "2"', '(pin "6"')
+    updated = updated.replace('(pin "3"', f'(pin "2" (uuid "{uid("U13/2")}"))(pin "3"')
+    schematic = schematic[:start] + updated + schematic[start+len(old):]
+    new_wires = (wire((293.37,240.03),(293.37,248.92)), label('PI5V_C',(293.37,248.92),270),
+                 note('IN0 HIGH selects AND.', 273.05, 254, .95))
+    end = schematic.rindex('(embedded_fonts no)')
+    return schematic[:end] + '\n'.join(new_wires) + '\n' + schematic[end:], local
+
+
 def bind_purchase_mpns(output):
     """Copy missing MPNs from the validated B1.9 fitted purchase BOM."""
     with ZipFile(BASELINE_PACKAGE) as archive:
@@ -278,16 +302,16 @@ def main():
 
     sheet, new_symbols = reference_schematic(args.symbols)
     (output/SHEET).write_text(sheet, encoding='utf-8', newline='\n')
-    library = output/'bench_hw.kicad_sym'
-    lib_text = library.read_text(encoding='utf-8').rstrip()
-    assert lib_text.endswith(')')
-    library.write_text(lib_text[:-1]+'\n'.join(new_symbols.values())+'\n)\n', encoding='utf-8', newline='\n')
-
     fast = output/'cem_fast_reset.kicad_sch'
     schematic = fast.read_text(encoding='utf-8')
     schematic = replace_symbol_fields(schematic, 'R39', Value='1.50k 0.01%', MPN='RNCF0603TKY1K50', Datasheet=RES_URL)
     schematic = replace_symbol_fields(schematic, 'R40', Value='499R 0.01%', MPN='RNCF0603TKY499R', Datasheet=RES_URL)
-    schematic = replace_symbol_fields(schematic, 'U13', Value=U13_VALUE, MPN=U13_MPN, Datasheet=U13_URL)
+    schematic, gate = configure_release_gate(schematic)
+    new_symbols[U13_VALUE] = gate
+    library = output/'bench_hw.kicad_sym'
+    lib_text = library.read_text(encoding='utf-8').rstrip()
+    assert lib_text.endswith(')')
+    library.write_text(lib_text[:-1]+'\n'.join(new_symbols.values())+'\n)\n', encoding='utf-8', newline='\n')
     schematic = schematic.replace('(global_label "C_FAST_SENSE_12V" (shape passive) (at 58.42 147.32 180)',
                                   '(global_label "GND" (shape passive) (at 58.42 147.32 180)',1)
     schematic, count = re.subn(
