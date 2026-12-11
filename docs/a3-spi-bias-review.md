@@ -14,7 +14,7 @@ ECP5 구성 핀 표의 Master SPI 권장값에 맞춰 SPI_IO0–3을 각각 IO_1
 - Gerber 15개와 Excellon의 홀·슬롯 656개를 독립 파서로 다시 읽었다. U6 랜드 10개와 R170/R171 랜드 4개의 동박·솔더마스크·페이스트 좌표를 대조했다. 80 µm 스텐실에서 U6의 최소 개구 면적비는 1.00이다. IPC-D-356 검사 레코드는 1,955개다.
 - PCIe·REFCLK의 트랙, 차동쌍 간격·길이 차와 신호 비아를 비교했다. 전원 감지 및 고속선 기준면 검사 창 60곳은 이전판과 일치한다. 초도품에서는 SPI 첫 읽기와 REFCLK에서의 노이즈를 보고, 냉간 부팅 때 INIT_N·DONE·PERST# 및 Detect의 시간 관계를 기록한다.
 
-초도 PCB의 후속 개선에서 비아 랜드 452개를 조정했다. 여덟 동박층의 비아를 Gerber에서 다시 확인했고, 엔지니어링 ZIP·초도 견적 ZIP·330 pF 시험 ZIP은 같은 개선 PCB를 사용한다. [비아 랜드 비교와 검증](manufacturing/a3-spi-via-rings.md)
+초도 PCB의 1차 개선 이후 비아 174개의 층별 랜드를 추가 보강했다. 여덟 동박층의 비아를 Gerber에서 다시 확인했고, 엔지니어링 ZIP·초도 견적 ZIP·330 pF 시험 ZIP은 같은 개선 PCB를 사용한다. [비아 랜드 비교와 검증](manufacturing/a3-spi-via-rings.md)
 
 편집 가능한 KiCad 파일과 검증 결과를 [A3 SPI 엔지니어링 ZIP](../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)에 묶었다. ZIP의 IPC·Gerber·BOM·CPL·STEP은 이 배치에서 함께 생성했다. C1–C4 검사 쿠폰과 5·10·20장 견적 요청서는 최신 배치의 CAM을 기준으로 갱신했다. 업체 CAM 심사, U6 조달 확인 및 X61 실측은 발주 승인 전에 확인한다. [초도 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [공정 수치와 예상 비용](manufacturing/a3-spi-first-article.md)
 

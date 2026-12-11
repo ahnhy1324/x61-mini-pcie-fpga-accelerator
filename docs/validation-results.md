@@ -2,7 +2,7 @@
 
 ## 최신 A3 SPI 초도판
 
-비아 452개의 층별 랜드를 확대하고 8개 동박 Gerber에서 층마다 650개 비아를 대조했다. 425개 넷, 실장 275개, 드릴·슬롯 656개, 5,453개 트랙·호를 확인했다. ERC·전체 DRC·회로도 대조·미연결은 각각 0건이다. Ø0.182/0.232 mm 보정 공구 및 반경 손실 20 µm 모델에서 3 mil 미만 비아는 510 → 472곳이며 Type VII는 114 → 95곳이다. [공정 여유와 출력 검증](manufacturing/a3-spi-via-rings.md) · [최신 제작 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
+2차 개선에서 비아 174개의 층별 랜드를 확대하고 8개 동박 Gerber에서 층마다 650개 비아를 대조했다. 425개 넷, 실장 275개, 드릴·슬롯 656개, 5,453개 트랙·호를 확인했다. ERC·전체 DRC·회로도 대조·미연결은 각각 0건이다. Ø0.182/0.232 mm 공구 및 반경 손실 20 µm 모델에서 3 mil 미만 비아는 472 → 407개이며 Type VII는 95 → 87개다. [공정 여유와 출력 검증](manufacturing/a3-spi-via-rings.md) · [최신 제작 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 
 ## X61 CN10 수동 계측 카드 M1
 
