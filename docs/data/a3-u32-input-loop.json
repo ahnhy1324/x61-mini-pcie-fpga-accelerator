@@ -1,0 +1,250 @@
+{
+  "scope": "A3 common eight-layer PCB and 60-ohm first article. Measured CAD/CAM geometry; ripple, EMI and actual hardware response remain unmeasured.",
+  "input_loop_before": {
+    "ic": "U32",
+    "input_capacitor": "C132",
+    "layer": "B.Cu",
+    "vin_path": {
+      "length_mm": 2.2470563,
+      "points_mm": [
+        [
+          103.8,
+          78.75
+        ],
+        [
+          105.0,
+          79.95
+        ],
+        [
+          105.55,
+          79.95
+        ]
+      ],
+      "end_mm": [
+        105.55,
+        79.95
+      ],
+      "minimum_track_width_mm": 0.3,
+      "edge_types": [
+        "track",
+        "track"
+      ]
+    },
+    "ground_path": {
+      "length_mm": 1.8328427,
+      "points_mm": [
+        [
+          105.55,
+          78.05
+        ],
+        [
+          104.0,
+          78.05
+        ],
+        [
+          103.8,
+          78.25
+        ]
+      ],
+      "end_mm": [
+        103.8,
+        78.25
+      ],
+      "minimum_track_width_mm": 0.3,
+      "edge_types": [
+        "track",
+        "track"
+      ]
+    },
+    "external_pad_center_enclosure_mm2": 2.585,
+    "enclosure_geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            103.8,
+            78.75
+          ],
+          [
+            105.0,
+            79.95
+          ],
+          [
+            105.55,
+            79.95
+          ],
+          [
+            105.55,
+            78.05
+          ],
+          [
+            104.0,
+            78.05
+          ],
+          [
+            103.8,
+            78.25
+          ],
+          [
+            103.8,
+            78.75
+          ]
+        ]
+      ]
+    },
+    "meaning": "External centerline enclosure; closed by straight in-capacitor and IC pin-to-pin chords. Not actual die loop area, flux, inductance or output-inductor loop."
+  },
+  "input_loop_after": {
+    "ic": "U32",
+    "input_capacitor": "C132",
+    "layer": "B.Cu",
+    "vin_path": {
+      "length_mm": 2.2470563,
+      "points_mm": [
+        [
+          103.8,
+          78.75
+        ],
+        [
+          104.2,
+          78.75
+        ],
+        [
+          105.4,
+          79.95
+        ],
+        [
+          105.55,
+          79.95
+        ]
+      ],
+      "end_mm": [
+        105.55,
+        79.95
+      ],
+      "minimum_track_width_mm": 0.3,
+      "edge_types": [
+        "track",
+        "track",
+        "track"
+      ]
+    },
+    "ground_path": {
+      "length_mm": 1.8328427,
+      "points_mm": [
+        [
+          105.55,
+          78.05
+        ],
+        [
+          104.0,
+          78.05
+        ],
+        [
+          103.8,
+          78.25
+        ]
+      ],
+      "end_mm": [
+        103.8,
+        78.25
+      ],
+      "minimum_track_width_mm": 0.42,
+      "edge_types": [
+        "track",
+        "track"
+      ]
+    },
+    "external_pad_center_enclosure_mm2": 2.105,
+    "enclosure_geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            103.8,
+            78.75
+          ],
+          [
+            104.2,
+            78.75
+          ],
+          [
+            105.4,
+            79.95
+          ],
+          [
+            105.55,
+            79.95
+          ],
+          [
+            105.55,
+            78.05
+          ],
+          [
+            104.0,
+            78.05
+          ],
+          [
+            103.8,
+            78.25
+          ],
+          [
+            103.8,
+            78.75
+          ]
+        ]
+      ]
+    },
+    "meaning": "External centerline enclosure; closed by straight in-capacitor and IC pin-to-pin chords. Not actual die loop area, flux, inductance or output-inductor loop."
+  },
+  "minimum_distance_to_other_net_copper_mm": 0.14045,
+  "minimum_distance_to_other_net_drills_mm": 0.290746,
+  "nominal_ground_fanout_width_mm": 0.5,
+  "replaced_track_count": 8,
+  "new_track_count": 9,
+  "off_angle_before": 415,
+  "off_angle_after": 411,
+  "two_track_joins_over_45p1_degrees": 0,
+  "erc": 0,
+  "drc": 0,
+  "unconnected_items": 0,
+  "schematic_parity": 0,
+  "nets_compared": 425,
+  "drill_or_slot_features": 656,
+  "ipc_d356_records": 1950,
+  "gerber_or_drill_geometry_matches_by_file": {
+    "x61_accel-B_Cu.gbr": false,
+    "x61_accel-B_Mask.gbr": true,
+    "x61_accel-B_Paste.gbr": true,
+    "x61_accel-B_Silkscreen.gbr": true,
+    "x61_accel-Edge_Cuts.gbr": true,
+    "x61_accel-F_Cu.gbr": true,
+    "x61_accel-F_Mask.gbr": true,
+    "x61_accel-F_Paste.gbr": true,
+    "x61_accel-F_Silkscreen.gbr": true,
+    "x61_accel-In1_Cu.gbr": true,
+    "x61_accel-In2_Cu.gbr": true,
+    "x61_accel-In3_Cu.gbr": true,
+    "x61_accel-In4_Cu.gbr": true,
+    "x61_accel-In5_Cu.gbr": true,
+    "x61_accel-In6_Cu.gbr": true,
+    "x61_accel-NPTH.drl": true,
+    "x61_accel-PTH.drl": true
+  },
+  "type_vii_locations": 168,
+  "type_vii_changed_connected_bottom_radii": 0,
+  "sensitive_reference_windows_unchanged": 60,
+  "pcie_refclk_and_usb_signal_geometry_unchanged": true,
+  "mechanical": {
+    "laminate_bounds_mm": [
+      100.0,
+      -120.95,
+      0.0,
+      130.0,
+      -70.0,
+      0.9488
+    ],
+    "fitted_STEP_instances_compared": 273,
+    "component_bounds_and_identity_matched": true
+  }
+}

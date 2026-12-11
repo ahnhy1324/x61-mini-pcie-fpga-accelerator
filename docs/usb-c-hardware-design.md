@@ -42,6 +42,8 @@ FPGA 주전원 경로는 별도 [card_source_design.py](../scripts/card_source_d
 
 U32의 VOS는 L4 출력 쪽에 있다. 전면·In2에 포어를 추가하고 트랙 네 곳을 넓힌 뒤, 85°C·0.70 A 동박 모델에서 VOS–U33.6 전압강하는 **95.35 → 88.51 mV**다. 수정 동박과 다른 넷·드릴까지의 최소 이격은 각각 0.135/0.235 mm다. [수정 전후 확대](../review/a3-direct-monitor/a3-usb-envelope-comparison.png) · [전류 경로와 거버 검증](data/a3-usb-envelope-review.json)
 
+현행판의 U32–C132 입력 배선은 루프의 배치 투영 면적을 2.105 mm²로 줄였고 C132–U32 PGND 인출은 0.42 mm다. B.Cu 국부 접지 인출은 C132·C133·C138에서 비아로 수직 진입한다. 저전압 기동과 실제 리플은 슬롯에서 분리한 카드의 외부 USB-C 시험에 포함한다. [현행 배선과 근거](emi-noise-layout.md#현행-u32-입력-루프와-접지-인출)
+
 U31은 WSON `TPS2553DRVT`이며 온저항 최대 150 mΩ을 계산에 적용했다. U31의 R131 30.1 kΩ ±1%와 TI 식으로 계산한 전류 제한은 **최소 0.786 A, 공칭 0.860 A, 최대 0.945 A**다. 별도 브리지·CC 할당 0.100 A를 더한 정적 상한은 **1.045 A**다. 75% 벅 효율과 0.70 A 출력 부하를 가정하면, 커넥터 입력 4.75 V에서 주 분기 0.696 A, 포트 합계 0.796 A, U32 입력 4.555 V다. 커넥터 4.40 V에서는 주 분기 0.757 A, 포트 합계 0.857 A로 계산되지만, U32 입력 4.192 V는 PWM 출력 정확도 표의 `VIN ≥ VOUT + 1 V` 조건에 못 미친다. 같은 이유로 4.50 V에서도 U33.6 전압을 실측해야 한다. GPIO의 1.5 A에서 OUT1/OUT2는 LOW/HIGH, 3.0 A에서는 LOW/LOW다. 기본 전류에서는 OUT1이 HIGH다. U30은 OUT1과 FT232H PWREN#을 함께 사용한다. 광고 하향과 절전은 실제 CC·전류 파형을 기준으로 판정한다. [TI TPS2553 §8.3.4](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=16) · [TI TPS62162 전기적 특성](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=6)
 
 MLCC의 실제 DC 바이어스 곡선으로 계산한 전하량과 파형별 판정은 [외부 USB 초도 전원 시험](manufacturing/a3-usb-first-article.md)에 있다.

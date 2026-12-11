@@ -1,6 +1,6 @@
 # A3 external USB-C first-article test
 
-Run with the A3 card removed from the X61 and the B1.2 bench. Connect only J3 for power and USB data. Record the board serial and RFQ assembly option, host, cable, port advertisement, plug orientation, measured J3 voltage, load and temperature. Save the raw waveforms and USB logs against each serial number.
+Run with the A3 card removed from the X61 and the B1 bench. Connect only J3 for power and USB data. Record the board serial and RFQ assembly option, host, cable, port advertisement, plug orientation, measured J3 voltage, load and temperature. Save the raw waveforms and USB logs against each serial number.
 
 ## EEPROM configuration and readback
 
@@ -27,6 +27,8 @@ Use a current-limited data source for the blank-EEPROM commissioning test. After
 | Disconnect and rapid reconnect | VBUS, U40.6, U11.40, TP30, TP32 and USB log. | Record the shortest tested off time and the residual rail voltages. Repeat to detect partial reset, excessive surge or bridge re-enumeration following main-branch startup. |
 
 For startup, acquire a sub-millisecond view to catch U32 undervoltage and a separate capture long enough to observe U31's 3–11 ms FAULT filter and retries. A short limit event can pass with TP31 HIGH. Identify U31 limiting using current and simultaneous separation between its input and output. Identify a U32 restart from its VIN and VOS together. A stable VOS with a low U33.6 calls for checking the PCB drop and load. A stable U33.6 with falling TP7 calls for checking the downstream mux, eFuse and rail demand. [TPS2553 FAULT filtering](https://www.ti.com/lit/ds/symlink/tps2553.pdf#page=7) · [TPS62162 UVLO and PWM accuracy](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=6) · [USB-IF Type-C current adjustment](https://www.usb.org/sites/default/files/USB%20Type-C%20Spec%20R2.0%20-%20August%202019_0.pdf#page=237) · [USB-IF suspend current ECN](https://compliance.usb.org/index.asp?UpdateFile=Electrical)
+
+For the input loop, capture C132.1–C132.2 and U32.2–U32.1 with short differential connections. Record probe bandwidth and ground reference. Observe L4.2 and U33.6 at a common trigger under a light load and the selected higher load. Take a fast acquisition for ringing as well as the longer supply and current trace. On B.Cu, C132.1 is at (105.55, 79.95) mm and C132.2 at (105.55, 78.05) mm in KiCad coordinates. U32.2 and U32.1 are at (103.80, 78.75) and (103.80, 78.25) mm respectively.
 
 ## Placement of the startup measurement window
 

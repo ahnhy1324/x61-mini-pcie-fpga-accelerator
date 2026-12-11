@@ -1,5 +1,11 @@
 # A3 EMI·노이즈·환경 기하 검토
 
+## 현행 U32 입력 루프와 접지 인출
+
+외부 USB 전원 벅 U32와 C132 사이의 5 V 입력선을 재배치하고, C132.2에서 U32.1로 돌아가는 접지 폭을 **0.30 → 0.42 mm**로 넓혔다. 패드 중심과 배선 중심선으로 둘러싼 입력 루프 투영 면적은 **2.585 → 2.105 mm²**다. C132·C133·C138의 접지 비아 네 곳에는 기존 비아 위치에서 수직으로 접근하며, 0.50 mm 선폭을 유지한다. PCB의 SW 영역과 VOS 경로는 기존 기하와 일치한다. [동일 배율 Gerber 전후 비교](../review/a3-direct-monitor/a3-u32-return-comparison.png) · [TI TPS62162 §11.1](https://www.ti.com/lit/ds/symlink/tps62162.pdf#page=26)
+
+변경한 동박과 다른 넷 사이 최단 거리는 **0.140 mm**, 다른 넷의 홀과는 **0.291 mm**다. 독립 Gerber 판독에서 B.Cu의 국부 스트로크만 변경됐다. 홀·슬롯 656개, IPC-D-356 레코드 1,950개, 60개 기준면 검사 창, 381개 FPGA 볼 및 273개 조립 STEP 배치를 대조했다. 전체 비정형 선분은 415개에서 411개로 줄었다. 입력 루프의 실제 리플·링잉과 복사 노이즈는 외부 USB-C 시험에서 확인한다. [수치와 검증 범위](data/a3-u32-input-loop.json) · [외부 USB 시험](manufacturing/a3-usb-first-article.md)
+
 In5.Cu의 CORE 1.1 V 인입을 구리 포어로 다시 그린 뒤 기준면 창 60곳과 동일층 GND 검사 창 한 곳을 대조했다. In1.Cu·In6.Cu의 저장된 접지 동박, 검사 창 수치와 스위칭 노드–민감 배선 최단 거리가 직전 판과 일치했다. [In5.Cu 전후 확대 및 검사](a3-track-angle-review.md#in5cu-core-11-v-인입-정리)
 
 현행 저상형 A3는 R1·C4 근처의 REFCLK 차동 트랙 간격을 0.156 mm에서 0.200 mm로 넓혔다. In1.Cu와 In6.Cu의 저장된 동박, 16개 고속 신호 비아와 접지 귀환, 24개 기준면 검사창을 다시 대조했다. [수정 위치·검증 수치](a3-pcie-signal-review.md) · [현행 환경 시각화](../review/environment.html)

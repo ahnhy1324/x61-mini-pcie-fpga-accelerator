@@ -202,7 +202,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         files.update({name:fab.read(name) for name in fab.namelist()
                       if name.startswith('Drawings/')})
         for name in ('A3-IO-In5-verification.json', 'A3-SERDES-In2-verification.json',
-                     'A3-AUX-In5-verification.json'):
+                     'A3-AUX-In5-verification.json', 'A3-U32-input-loop.json'):
             files['Checks/' + name] = fab.read('Checks/' + name)
         fit = {'Drawings/A3-first-article-fit.svg': ROOT / 'review/assets/manufacturing/a3-first-article-fit.svg',
                'Checks/A3-first-article-fit.json': ROOT / 'docs/data/a3-first-article-fit.json'}
