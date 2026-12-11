@@ -21,6 +21,25 @@
 
 현행 A3의 ERC·DRC·회로도 대조·미연결은 각각 0건이다. 시제품 장착과 과도응답·열·EMC, X61 PCIe 열거 및 공급사 CAM을 확인해야 제조 출도할 수 있다. [현행 KiCad·CAM·BOM/CPL·STEP과 Checks/](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 
+## 조건부 승인 의견 재검토
+
+SPI 초도 견적의 KiCad 원본에서 XML 넷리스트를 새로 내보내 ZIP의 넷리스트 및 PCB 패드와 대조했다. ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건이다. 조립 BOM·CPL은 각각 275개 위치다. `Checks/Raw-F_Paste.gbr`에는 R1·R2 개구 네 개가 있고, 업체 제출용 `CAM/x61_accel-F_Paste.gbr`에는 해당 개구가 빠져 있다. [현행 초도 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
+
+| 항목 | 초도 판정과 근거 |
+| --- | --- |
+| U43 DVCC | **접지 유지.** LTC2962의 DVCC(3번)를 GND에 두면 RST가 오픈드레인으로 동작한다. 주전원 VCC(4번)는 `VIN_PROTECTED`다. RST(5번)는 `CORE_GROUP_OK`이며 R118 100 kΩ으로 `VIN_PROTECTED`에 풀업된다. RST 해제 시 상승과 레일 고장 시 LOW를 TP37에서 확인한다. [ADI 핀 기능과 RST 동작](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=8) · [저전압과 복귀 계측](manufacturing/a3-rail-first-article.md) |
+| REFCLK R1/R2 | **기본 DNP 반영 확인.** C3/C4 앞의 49.9 Ω 두 자리는 호스트 출력의 DC 귀환 후보이고, C3/C4 뒤의 내부 100 Ω은 수신 종단 설정이다. 대상 X61 U67 실장품과 SRC0 구동 방식을 확인하고, 양쪽 파형의 차동 진폭·공통모드·링잉을 대조해 조합을 결정한다. [X61 회로 추적 및 측정 위치](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) · [Renesas HCSL 가이드](https://www.renesas.com/en/document/apn/879-low-power-hcsl-vs-traditional-hcsl?r=118646#page=3) · [Lattice EXTREF 설정](https://www.latticesemi.com/api/document/download?id=50463#page=90) |
+| U15 VCCB | **전원 전환 과도 검증.** U15.13과 C110.1은 U13이 공급하는 `USB_AUX3V3`이고, U11 VCCIO(12·24·46번)는 내부 LDO 출력 U11.39의 `USB_FT3V3`다. U15는 두 전원 중 하나가 100 mV 미만이면 양쪽 I/O를 고임피던스로 두고, R60·U18은 USB 선택 및 FPGA 전원 정상에 따라 OE#를 제어한다. U15의 VCCA/VCCB 시퀀싱 특성과 FT232H I/O의 유효 시점은 각각 확인한다. 슬롯 밖 USB 단독 시험에서 VCCD, U15 VCCB·OE#, FT_TDO와 TCK를 USB 인가·차단·서스펜드 및 카드 주전원 투입 시 함께 관측한다. 동기 전원안은 U15의 최대 추가 부하·바이패스 돌입을 VCCD가 감당하고 VCCIO와 VPHY/VPLL의 동작 범위를 유지할 수 있을 때 채택한다. `USB_AUX3V3`와 `USB_FT3V3`는 각각 레귤레이터 출력이다. [TI 전원 격리 및 OE#](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf) · [FTDI VCCD 동작](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) · [A3 JTAG 허가 회로](usb-c-hardware-design.md#jtag-격리와-시험) |
+| 온도 | **60°C 차단 / 50°C 복귀는 초도 센서 설정.** U1의 상업용 접합 온도 상한은 85°C다. X61 WWAN 슬롯의 H.264 카드와 WLAN/WWAN 사용자들이 우측 팜레스트 발열을 보고했다. 해당 관찰로는 A3 센서 온도를 산정할 수 없다. 덮개를 닫고 연속 부하에서 센서·FPGA 온도차, 차단 후 최고 접합 온도, 보조 팬 및 팜레스트를 계측한 뒤 차단값을 조정한다. 75–85°C로 센서를 설정하면 85°C 접합 상한까지 확보할 수 있는 공칭 여유는 10–0°C다. 여기에서 센서 공차·온도차·응답 지연·측정 오차가 차감된다. [열 계측 조건](thermal-environment-design.md) · [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [H.264 카드 장착 후기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [WLAN/WWAN 사용자 후기](https://forum.thinkpads.com/viewtopic.php?f=30&t=99086) |
+| 정밀 저항 | **값과 품번별 검증.** 앞선 60 Ω 검토에서 U43 TX 분압의 25 ppm/°C 후보 두 조합은 느린 저전압 검출 여유가 각각 −1.557/−6.626 mV였다. 0.1%·10 ppm/°C 후보를 적용한 옵션 D의 초기 정상 부하 감시 여유는 +1.580 mV이며 8,000시간 민감도는 −0.079 mV다. 대체품은 초기 공차·온도·리플로·노화와 보호 문턱을 수치로 대조해 고른다. [대체 품번과 코너 계산](manufacturing/a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d) |
+| FT232H 바이패스 | **FB20/FB21 후단 4.7 µF 실장 옵션이 적절하다.** 현행 C96 4.7 µF는 VCCD에 있고 FB20/FB21 후단에는 C100/C101 100 nF만 있다. 후단마다 4.7 µF 선택 랜드를 핀과 로컬 GND 가까이에 추가할 수 있다. FTDI 예제의 실장 조건을 참고해 두 구성의 유효 용량, 480 Mb/s 전송 중 리플, 재열거, 인가 돌입 및 suspend를 비교한다. [FTDI 그림 6.1·6.2](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) · [현행 USB 계측점](manufacturing/a3-usb-first-article.md) |
+
+PCIe의 `DONE`은 TP3, `PROGRAM_N`은 TP1, 호스트 PERST#는 U7.2, FPGA 쪽 해제는 R4.2에서 읽는다. 슬롯 전원, REFCLK, TP2 `INIT_N` 및 SPI 명령·클럭을 함께 확인한다. `DONE` 선행은 구성 여유 지표이고 Gen1의 합격 판정에는 Fundamental Reset 종료 후 20 ms 안의 Endpoint Detect와 실제 냉간 열거가 필요하다. Mini Card의 전원 유효→PERST# 해제 최소값은 1 ms다. SPI 초도 계산은 79.18–84.07 ms이며 FPGA 내부 초기화와 링크 준비는 별도다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 판정](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [기동 시간과 측정점](power-startup-timing.md)
+
+현행 U3의 명목값은 1.123494 V다. 초도품에서 경부하와 부하 해제의 상한, 부하 인가의 하한, FB3–FB5 뒤 리플과 감쇠를 계측한다. CORE·VCCA·VCCHTX의 권장 동작 범위는 1.045–1.155 V다. VCCHRX의 데이터시트 하한은 0.30 V이며 현행 설계는 RX 분기도 1.045–1.155 V로 시험한다. C12, C81, C79, C80, C161을 각각 로컬 GND에 대고 TP37을 함께 캡처한다. [전원 설정과 측정 위치](a3-current-pdn.md) · [Lattice 표 3.2](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [부하 스텝 판정](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+
+현행 ZIP은 초도 견적과 제조 DFM 검토에 사용한다. 제조 발주 전에는 공급사의 비아 공정 판정과 실제 X61 소켓의 장착 치수가 필요하다. 폐쇄 섀시의 동작 온도 및 X61의 냉간 열거는 초도 조립품의 승인 조건이다. [견적 및 공정 조건](manufacturing/a3-spi-first-article.md)
+
 ## X61 장착 기구 검증
 
 TPS2553 기준판의 하면 U2는 도면 최대 1.45 mm로 Mini Card 하면 한도 1.35 mm를 넘었다. 현행 TPS259470ARPWR의 조립 STEP 높이는 1.00 mm로 명목 여유 0.35 mm다. U8·U31은 WSON, U14는 상면 TDFN, U40은 SC-70을 사용한다. 실제 X61 소켓·섀시·절연 시트 여유를 확인해야 장착을 승인할 수 있다. [현행 STEP과 U2 검증](a3-u2-low-profile.md) [장착 검토와 수정 경로](a3-x61-fit.md) · [실장 위치·높이 비교](../review/a3-direct-monitor/a3-x61-fit.svg)
