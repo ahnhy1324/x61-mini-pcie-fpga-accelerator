@@ -4,6 +4,8 @@
 
 두 ZIP의 회로도를 KiCad에서 다시 열어 넷리스트와 PCB를 대조했다. A3 골드핑거 **52개**와 B1.10의 FFC·소켓·전원 패드 **258개**가 해당 회로도와 일치한다. PCIe lane 0과 REFCLK는 JH1에서 JM1을 거쳐 A3 U1까지 극성과 방향을 확인했다. JH2에서 JC1로 이어지는 CEM의 lane 0과 REFCLK도 확인했다. A3의 1.5 V 접점 세 곳과 USB 핀 36/38은 개방이다. B1.10 기본 실장은 1.5 V도 감시하므로 A3에 3.3 V만 공급하는 시험은 아래의 R30/R32 조립 조건을 적용한다. [핀별 대조 결과](data/a3-ntc-b1-10-interface.json) · [NTC판 장착 3D와 체결 수치](bench-mechanical-design.md#b110-전체-조립)
 
+B1.11 통합 실장에서도 동일한 A3 접점 52개와 벤치 패드 258개, R32·R33·R47 실장을 다시 대조했다. A3 Mini 시험에는 JP1.3을 비워 둔다. 일반 PCIe로 전환할 경우에만 해당 DUT의 전원 요구에 따라 JP2를 연결하고 B1.11의 리셋 해제 조건을 적용한다. [통합 실장 핀 대조](data/a3-ntc-b1-11-interface.json) · [B1.11 조립과 절차](manufacturing/b1-11-populations.md)
+
 ## 1. 전원 연결과 기준 DUT 확인
 
 1. 무전원 상태에서 베이스·지지대·보드 외곽을 확인하고, A3의 골드핑거, 상단 체결홀, USB-C 셸, U43.15 충전·캡 도금 지점을 검사한다. FFC의 1번 핀 연속성과 접점 방향을 확인한다. Pi 5는 Mini의 `JH1` 또는 CEM의 `JH2` 쪽 한 위치에 설치하고 선택하지 않은 소켓의 DUT와 전원은 분리한다. 삽입·FFC 변경 전에는 Pi와 DUT 전원을 모두 끈다. [B1 조립 STEP과 정렬 치수](bench-mechanical-design.md) · [Pi 5 FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)

@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "6d1d5787-751c-5bfb-94d2-483ad91f43da")
-    (paper "A3") (title_block (title "CEM power supervision") (rev "B1.10"))
+    (paper "A3") (title_block (title "CEM power supervision") (rev "B1.11"))
     (lib_symbols
 (symbol "Device:C"
 		(pin_numbers
@@ -283,7 +283,7 @@
 (pin input line (at 16.51 -27.94 180) (length 2.54) (name "PG3" (effects (font (size 1 1)))) (number "9" (effects (font (size 1 1)))))
 (pin input line (at 16.51 -31.75 180) (length 2.54) (name "PG4" (effects (font (size 1 1)))) (number "8" (effects (font (size 1 1))))))))
 (text "CEM power supervision and reset recovery" (at 20.32 16.51 0) (effects (font (size 2 2)) (justify left)) (uuid "3036de8a-73c2-594b-ab03-f2cae10dc950"))
-(text "B1.10 bench trial. CEM main rails and optional AUX are sensed downstream of the shunts." (at 20.32 24.13 0) (effects (font (size 1.2 1.2)) (justify left)) (uuid "1cad2a8f-ba66-5611-b9f8-b8ec7287fb66"))
+(text "B1.11 bench trial. CEM main rails and optional AUX are sensed downstream of the shunts." (at 20.32 24.13 0) (effects (font (size 1.2 1.2)) (justify left)) (uuid "1cad2a8f-ba66-5611-b9f8-b8ec7287fb66"))
 (text "U5 holds C_RAILS_OK LOW while any required rail is low." (at 27.94 146.05 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "283bd063-ef0c-58cf-b1ae-0818934ac606"))
 (text "RT tied to 3.3 V selects 160 to 240 ms after all required inputs are valid." (at 27.94 153.67 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "f9504c6e-7c3f-5ba9-9c25-5d539c7607d5"))
 (text "Sheet 3 combines C_RAILS_OK with Pi RST_B and PWR_EN. Measure TP5 at the output." (at 27.94 162.56 0) (effects (font (size 1.25 1.25)) (justify left)) (uuid "50642401-d8ea-5674-83fd-9b800ae58789"))

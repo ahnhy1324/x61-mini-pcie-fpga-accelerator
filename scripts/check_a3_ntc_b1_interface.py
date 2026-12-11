@@ -51,7 +51,7 @@ def check_ports(release, connectors):
     return names
 
 
-def end_to_end(card, bench):
+def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
     a3n, a3p, a3dnp, _, a3fitted = card
     b1n, b1p, b1dnp, _, b1fitted = bench
     a3ports = check_ports(card, ('J1',))
@@ -113,7 +113,15 @@ def end_to_end(card, bench):
     require_pins(b1n, 'M_3V3', 'R7.2 TP9.1 R32.1')
     require_pins(b1n, 'M_1V5', 'R30.1')
     require_pins(b1n, 'M_SENSE_1V5', 'R30.2 R32.2 U6.15')
-    assert 'R30' in b1fitted and 'R32' in b1dnp and 'R32' not in b1fitted and b1p['R32'][0].startswith('10k ')
+    assert b1p['R32'][0].startswith('10k ')
+    fitted_mini = {'R32'} if mini_3v3 else {'R30'}
+    unfitted_mini = {'R30', 'R32'} - fitted_mini
+    assert fitted_mini <= b1fitted and unfitted_mini <= b1dnp and not unfitted_mini & b1fitted
+    if cem_aux:
+        assert {'R33', 'R47'} <= b1fitted and {'R35', 'R46'} <= b1dnp
+        assert not {'R35', 'R46'} & b1fitted
+        require_pins(b1n, next(net for net in b1n if ('JC1', 'B10') in b1n[net]),
+                     'JC1.B10 TP17.1 R33.1')
     assert ports['JP1'] == {'1': 'GND', '2': 'M_3V3_IN', '3': 'M_1V5_IN'}
     b1_3v3_in = next(net for net in b1n if ('JP1', '2') in b1n[net])
     require_pins(b1n, b1_3v3_in, 'JP1.2 R7.1 TP8.1')
@@ -121,7 +129,7 @@ def end_to_end(card, bench):
     cem_power_pins = {'C_3V3': ['A9', 'A10', 'B8'], 'C_12V': ['A2', 'A3', 'B1', 'B2', 'B3'], 'C_AUX': ['B10']}
     for net, contacts in cem_power_pins.items():
         assert {pin for pin, pin_net in ports['JC1'].items() if pin_net == net} == set(contacts)
-    return {'A3_edge_contacts_verified': len(j1), 'B1_socket_and_power_pads_verified': sum(map(len, ports.values())),
+    result = {'A3_edge_contacts_verified': len(j1), 'B1_socket_and_power_pads_verified': sum(map(len, ports.values())),
             'mini_lane0_and_refclk': mini, 'cem_lane0_and_refclk': cem,
             'cem_power_contacts': cem_power_pins,
             'mini_power_contacts': sorted(MINI_3V3), 'mini_ground_contacts': sorted(MINI_GROUND),
@@ -131,18 +139,32 @@ def end_to_end(card, bench):
             'B1_Mini_default': 'R30 fitted, R32 DNP, both DUT rails required for reset release.',
             'B1_Mini_3v3_only': 'Remove R30, fit 10 kΩ R32. A3 has no load on the three 1.5 V contacts.',
             'scope': 'Live schematic export, quote CPL, and native KiCad pad membership. Signal integrity, timing, insertion and electrical operation require measured hardware.'}
+    if mini_3v3:
+        result['B1_Mini_assembled'] = {'fitted': 'R32', 'dnp': 'R30'}
+    if cem_aux:
+        result['B1_CEM_AUX_assembled'] = {'fitted': ['R33', 'R47'], 'dnp': ['R35', 'R46']}
+    return result
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--b1-11-options', type=Path,
+                        help='Compare the combined B1.11 population instead of the B1.10 base.')
     parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     args = parser.parse_args()
     with TemporaryDirectory() as temp:
         work = Path(temp)
         card = checked_release(work, args.kicad_cli, A3, 'Hardware/Card', 'x61_accel',
                                'Checks/net.xml', 'Assembly/A3-NTC-CPL-QUOTATION.csv')
-        bench = checked_release(work, args.kicad_cli, B1, 'hardware/b1-12v-monitor', 'pcie_interface_bench',
-                                'Verification/net.xml', 'Assembly/CPL.csv')
-        report = end_to_end(card, bench)
+        if args.b1_11_options:
+            profile = 'MINI-3V3-CEM-AUX/'
+            bench = checked_release(work, args.kicad_cli, args.b1_11_options,
+                                    profile + 'hardware/b1-cem-release-timer', 'pcie_interface_bench',
+                                    profile + 'Verification/net.xml', profile + 'Assembly/CPL.csv')
+            report = end_to_end(card, bench, mini_3v3=True, cem_aux=True)
+        else:
+            bench = checked_release(work, args.kicad_cli, B1, 'hardware/b1-12v-monitor', 'pcie_interface_bench',
+                                    'Verification/net.xml', 'Assembly/CPL.csv')
+            report = end_to_end(card, bench)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8', newline='\n')

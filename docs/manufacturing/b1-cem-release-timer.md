@@ -27,6 +27,6 @@ U5가 이미 허가 상태이고 U12의 타이머가 Pi RST_B 상승과 동시�
 
 ## 제조 및 조립 자료
 
-엔지니어링 ZIP에는 B1.11 KiCad, 10장 회로도, Gerber와 PTH/NPTH, IPC-D-356, BOM/CPL, 3D STEP, 양면 렌더링, 리셋 영역의 외층·내층 Gerber 확대와 검사 결과를 넣었다. R51을 제거하고 U22·R66–R68·C30을 실장한다. U22·R67·R68·C30은 상면, R66은 하면이다. B1.10의 MINI-3V3와 CEM-AUX는 해당 버전의 비교용 제작 패키지에 있다. B1.11의 소켓 리셋·전원 상실·링크와 조립 간섭은 초도품에서 검증한다.
+엔지니어링 ZIP에는 B1.11 KiCad, 10장 회로도, Gerber와 PTH/NPTH, IPC-D-356, BOM/CPL, 3D STEP, 양면 렌더링, 리셋 영역의 외층·내층 Gerber 확대와 검사 결과를 넣었다. R51을 제거하고 U22·R66–R68·C30을 실장한다. U22·R67·R68·C30은 상면, R66은 하면이다. B1.11의 Mini 3.3 V 단독, CEM AUX, 두 옵션을 함께 적용한 조합은 각자의 BOM·CPL·상면 스텐실을 사용한다. 소켓 리셋·전원 상실·링크와 조립 간섭은 초도품에서 검증한다. [조립 옵션 안내](b1-11-populations.md)
 
 [B1.11 통합 검토](../../review/index.html#b1-11-cem-release) · [B1.11 검사 데이터](../data/b1-11-cem-release-timer.json) · [U22 소량 부품 페이지](https://www.digikey.com/en/products/detail/analog-devices-inc/LTC6994IS6-1-TRMPBF/2399242)

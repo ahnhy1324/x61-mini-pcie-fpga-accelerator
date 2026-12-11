@@ -1,0 +1,161 @@
+{
+  "A3_edge_contacts_verified": 52,
+  "B1_socket_and_power_pads_verified": 258,
+  "mini_lane0_and_refclk": {
+    "Host TX+": [
+      "JH1.10",
+      "JM1.33",
+      "J1.33",
+      "U1.Y5"
+    ],
+    "Host TX−": [
+      "JH1.11",
+      "JM1.31",
+      "J1.31",
+      "U1.Y6"
+    ],
+    "Host RX+": [
+      "JH1.7",
+      "JM1.25",
+      "J1.25",
+      "C1",
+      "U1.W4"
+    ],
+    "Host RX−": [
+      "JH1.8",
+      "JM1.23",
+      "J1.23",
+      "C2",
+      "U1.W5"
+    ],
+    "REFCLK+": [
+      "JH1.4",
+      "JM1.13",
+      "J1.13",
+      "C3",
+      "U1.Y11"
+    ],
+    "REFCLK−": [
+      "JH1.5",
+      "JM1.11",
+      "J1.11",
+      "C4",
+      "U1.Y12"
+    ]
+  },
+  "cem_lane0_and_refclk": {
+    "Host TX+": [
+      "JH2.10",
+      "JC1.B14"
+    ],
+    "Host TX−": [
+      "JH2.11",
+      "JC1.B15"
+    ],
+    "Host RX+": [
+      "JH2.7",
+      "JC1.A16"
+    ],
+    "Host RX−": [
+      "JH2.8",
+      "JC1.A17"
+    ],
+    "REFCLK+": [
+      "JH2.4",
+      "JC1.A13"
+    ],
+    "REFCLK−": [
+      "JH2.5",
+      "JC1.A14"
+    ]
+  },
+  "cem_power_contacts": {
+    "C_3V3": [
+      "A9",
+      "A10",
+      "B8"
+    ],
+    "C_12V": [
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3"
+    ],
+    "C_AUX": [
+      "B10"
+    ]
+  },
+  "mini_power_contacts": [
+    2,
+    24,
+    39,
+    41,
+    52
+  ],
+  "mini_ground_contacts": [
+    4,
+    9,
+    15,
+    18,
+    21,
+    26,
+    27,
+    29,
+    34,
+    35,
+    37,
+    40,
+    43,
+    50
+  ],
+  "mini_1v5_contacts": [
+    6,
+    28,
+    48
+  ],
+  "A3_unused_1v5_wake_usb_pins": [
+    1,
+    6,
+    28,
+    36,
+    38,
+    48
+  ],
+  "probes": {
+    "mini_PERST_N": [
+      "TP2.1",
+      "JM1.22",
+      "A3 U7.2"
+    ],
+    "cem_PERST_N": [
+      "TP5.1",
+      "JC1.A11"
+    ],
+    "mini_3v3_current": [
+      "TP8.1",
+      "TP9.1"
+    ],
+    "A3_input": [
+      "C134.1",
+      "C134.2"
+    ]
+  },
+  "B1_Mini_default": "R30 fitted, R32 DNP, both DUT rails required for reset release.",
+  "B1_Mini_3v3_only": "Remove R30, fit 10 kΩ R32. A3 has no load on the three 1.5 V contacts.",
+  "scope": "Live schematic export, quote CPL, and native KiCad pad membership. Signal integrity, timing, insertion and electrical operation require measured hardware.",
+  "B1_Mini_assembled": {
+    "fitted": "R32",
+    "dnp": "R30"
+  },
+  "B1_CEM_AUX_assembled": {
+    "fitted": [
+      "R33",
+      "R47"
+    ],
+    "dnp": [
+      "R35",
+      "R46"
+    ]
+  }
+}

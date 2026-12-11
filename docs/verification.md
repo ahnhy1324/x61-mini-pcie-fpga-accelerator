@@ -18,6 +18,8 @@ A3 NTC의 18장과 B1.10의 10장 회로도를 각 제조 검토 ZIP에 보관�
 
 4층 B1.11 비교판의 ERC, DRC, 미연결, KiCad 회로도–PCB 대조는 각각 0건이다. B1.10의 일곱 차동 경로와 접지 귀환을 독립 Gerber에서 대조했다. CEM 리셋 해제와 전원 상실, Pi 5 링크는 초도품에서 확인한다. [검증 데이터](data/b1-11-cem-release-timer.json) · [초도품 시험](manufacturing/b1-cem-release-timer.md)
 
+B1.11의 3개 옵션별 ERC·DRC·미연결·회로도 대조도 각각 0건이다. 변경한 상면 스텐실 개구와 BOM·CPL·STEP를 확인하고 통합 실장의 A3와 Pi FFC 양쪽 핀을 재검사했다. [실장 검증](data/b1-11-populations.json) · [A3–B1.11 핀 대조](data/a3-ntc-b1-11-interface.json)
+
 B1.10의 Pi RST_B·소켓 PERST# 사이 지연을 파형에서 계산하는 기능은 합성 파형으로 검증했다. Pi 5와 기준 Endpoint의 첫 링크 및 전원 복귀 후 재열거는 동기 파형과 Linux 로그 확인을 기다린다. [첫 링크의 시간 예산과 측정 절차](manufacturing/b1-perst-release.md#pi-5의-첫-링크-탐색)
 
 ## 제작 전 검토

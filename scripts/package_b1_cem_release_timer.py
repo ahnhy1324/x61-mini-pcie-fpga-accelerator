@@ -20,7 +20,7 @@ from gerbonara.utils import Tag
 from audit_card_environment import Measurements
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from build_a3_ntc_rfq import json_bytes, zip_bytes
-from build_b1_10_populations import csv_rows, csv_bytes
+from build_b1_10_populations import csv_rows, csv_bytes, fitted_bom
 from check_a3_ftdi_bypass_cam import drill_positions, flash_positions
 from check_b1_10_channels import electrical_test, repair_via_masks, verify_channels, via_mask_flags
 from check_b1_perst_release import PI_LINK_WAIT_NS, POWER_DELAY_NS
@@ -250,7 +250,13 @@ def main():
     guide = guide.replace(b'../../review/index.html#b1-11-cem-release',
                           b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/index.html#b1-11-cem-release')
     guide = guide.replace(b'../data/b1-11-cem-release-timer.json', b'Verification/B1.11-checks.json')
-    files.update({'Assembly/CPL.csv': cpl, 'Assembly/BOM.csv': (stage / 'BOM.csv').read_bytes(),
+    guide = guide.replace(b'](b1-11-populations.md)',
+                          b'](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+                          b'docs/manufacturing/b1-11-populations.md)')
+    bom = (stage / 'BOM.csv').read_bytes()
+    files.update({'Assembly/CPL.csv': cpl,
+                  'Assembly/BOM.csv': fitted_bom(bom, {row['Ref'] for row in csv_rows(cpl)}),
+                  'Verification/BOM-all.csv': bom,
                   'Assembly/B1.11-assembly.step': (stage / 'B1.11-assembly.step').read_bytes(),
                   'Verification/B1.11-checks.json': evidence.read_bytes(), 'START-HERE.md': guide})
     destination.write_bytes(zip_bytes(files))

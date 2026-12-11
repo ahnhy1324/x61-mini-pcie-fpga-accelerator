@@ -24,6 +24,8 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 **B1.11 CEM 리셋 비교판**은 일반 PCIe 소켓의 리셋 해제용 U22를 기존 4층 기판에 추가했습니다. U12와 U22의 해제 경로는 계산상 131.17–159.32 ms이며 Pi 5의 첫 링크와 전원 복귀는 초도품에서 검증합니다. [회로·CAM·3D 검토](review/index.html#b1-11-cem-release) · [KiCad와 제조 ZIP](review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip) · [시간 계산과 초도 시험](docs/manufacturing/b1-cem-release-timer.md)
 
+B1.11의 통합 조립은 A3를 3.3 V로 시험하고, FFC를 옮겨 3.3 Vaux가 필요한 일반 PCIe 카드도 시험할 수 있도록 구성했습니다. 기본형과 동박·드릴을 공유하며 선택한 조합의 상면 스텐실과 BOM·CPL을 사용합니다. [실장 및 전원 연결표](docs/manufacturing/b1-11-populations.md) · [B1.11 옵션 제조 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)
+
 A3 NTC와 B1.10의 커넥터 핀을 두 제작 ZIP에서 대조했고, Mini 조립 STEP을 현재 NTC 초도판으로 갱신했습니다. [NTC판 체결·3D](docs/bench-mechanical-design.md#b110-전체-조립) · [핀 대조 및 초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)

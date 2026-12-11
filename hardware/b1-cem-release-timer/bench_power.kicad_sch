@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "c36b7eb5-94f9-5d1a-baf0-3980e03e80b0") (paper "A3")
-     (title_block (title "DUT power distribution - shunts and Kelvin measurement") (rev "B1.10") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
+     (title_block (title "DUT power distribution - shunts and Kelvin measurement") (rev "B1.11") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
      (lib_symbols (symbol "power:PWR_FLAG"
 		(power)
 		(pin_numbers
@@ -666,7 +666,7 @@
 (pin passive line (at 20.32 -71.12 180) (length 2.54) (name "3.3Vaux IN" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
 (pin passive line (at 20.32 -93.98 180) (length 2.54) (name "RETURN" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
 )
-)) (text "DUT power distribution - shunts and Kelvin measurement" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "37e4db5c-b455-59b1-990a-033b06b2288d"))(text "B1.10 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "abd3dfde-54a0-5fa0-8eab-e1f9f299bfd2"))(symbol (lib_id "x61_hw:JP1_Regulated_Input") (at 45.72 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
+)) (text "DUT power distribution - shunts and Kelvin measurement" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "37e4db5c-b455-59b1-990a-033b06b2288d"))(text "B1.11 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "abd3dfde-54a0-5fa0-8eab-e1f9f299bfd2"))(symbol (lib_id "x61_hw:JP1_Regulated_Input") (at 45.72 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "fd9d082a-739d-5283-9319-13bc393cb7c3")
      (property "Reference" "JP1" (at 45.72 40.64 0) (effects (font (size 1.1 1.1)) ))
      (property "Value" "DC_3PIN" (at 45.72 44.449999999999996 0) (effects (font (size .95 .95)) ))
      (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal" (at 45.72 50.8 0) (effects (font (size 1 1)) (hide yes)))

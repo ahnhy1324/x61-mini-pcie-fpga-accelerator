@@ -89,6 +89,17 @@ def schematic(path, symbols):
     path.write_text(source[:end] + '\n'.join(items) + '\n' + source[end:], encoding='utf-8', newline='\n')
 
 
+def update_sheet_revisions(native):
+    for sheet in sorted(native.glob('*.kicad_sch')):
+        original = sheet.read_text(encoding='utf-8')
+        revised = original.replace('(rev "B1.10")', '(rev "B1.11")')
+        for old in ('B1.10 / ROUTED PCB', 'in B1.10.', 'B1.10 bench trial.', 'B1.10 trial. Sense'):
+            revised = revised.replace(old, old.replace('B1.10', 'B1.11'))
+        revised = revised.replace('B1.10 / CEM 12 V MONITOR', 'B1.11 / CEM 12 V MONITOR AND RESET TIMER')
+        if revised != original:
+            sheet.write_text(revised, encoding='utf-8', newline='\n')
+
+
 def layout(path, netlist, footprints):
     board = pcb.LoadBoard(str(path))
     nets = {net.GetNetname(): net for net in board.GetNetsByNetcode().values()}
@@ -215,10 +226,7 @@ def main():
     cli = args.kicad / 'bin/kicad-cli.exe'
     data = args.kicad / 'share/kicad'
     schematic(native / 'cem_fast_reset.kicad_sch', data / 'symbols')
-    main_sheet = native / f'{PROJECT}.kicad_sch'
-    source = main_sheet.read_text(encoding='utf-8')
-    main_sheet.write_text(source.replace('(rev "B1.10")', '(rev "B1.11")'),
-                          encoding='utf-8', newline='\n')
+    update_sheet_revisions(native)
     netlist = root / 'net.xml'
     subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', netlist,
                     native / f'{PROJECT}.kicad_sch'], check=True)

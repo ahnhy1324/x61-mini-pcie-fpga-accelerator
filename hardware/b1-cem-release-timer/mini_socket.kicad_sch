@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid "70aeb680-5a3d-50ac-8bc6-5f94085b04a2") (paper "A3")
-     (title_block (title "Mini PCIe path - host to DUT, power and sideband") (rev "B1.10") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
+     (title_block (title "Mini PCIe path - host to DUT, power and sideband") (rev "B1.11") (comment 1 "ROUTED ENGINEERING REVIEW / SI UNQUALIFIED"))
      (lib_symbols
 (symbol "74xGxx:74LVC1G11"
 		(exclude_from_sim no)
@@ -859,7 +859,7 @@
 (pin passive line (at 25.4 -10.16 180) (length 2.54) (name "GND" (effects (font (size 1 1)))) (number "4" (effects (font (size 1 1)))))
 (pin passive line (at 25.4 -15.24 180) (length 2.54) (name "VBUS unused" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
 )
-)) (text "Mini PCIe path - host to DUT, power and sideband" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "bf4b10cd-fe0d-5ee1-a221-a845a2bc6cb1"))(text "B1.10 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "5f3f5e37-33b6-5a5a-a14b-76deafb59026"))(symbol (lib_id "x61_hw:Pi5_PCIe_Functional") (at 63.5 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f3089a17-55a0-528b-a72d-d53e9977f904")
+)) (text "Mini PCIe path - host to DUT, power and sideband" (at 20.32 15.24 0) (effects (font (size 2.0 2.0)) (justify left)) (uuid "bf4b10cd-fe0d-5ee1-a221-a845a2bc6cb1"))(text "B1.11 / ROUTED PCB - IMPEDANCE AND PHYSICAL TEST QUALIFICATION OPEN" (at 20.32 22.86 0) (effects (font (size 1.1 1.1)) (justify left)) (uuid "5f3f5e37-33b6-5a5a-a14b-76deafb59026"))(symbol (lib_id "x61_hw:Pi5_PCIe_Functional") (at 63.5 50.8 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid "f3089a17-55a0-528b-a72d-d53e9977f904")
      (property "Reference" "JH1" (at 63.5 40.64 0) (effects (font (size 1.1 1.1)) ))
      (property "Value" "Pi5_PCIe_FFC_16" (at 63.5 44.449999999999996 0) (effects (font (size .95 .95)) ))
      (property "Footprint" "Connector_FFC-FPC:Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal" (at 63.5 50.8 0) (effects (font (size 1 1)) (hide yes)))

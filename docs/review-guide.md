@@ -4,7 +4,7 @@
 
 첫 화면의 A3 SPI 초도판에는 17장 회로도와 레이어별 아트웍이 있습니다. PCB의 ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 최신 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 SPI 초도판 화면](../review/index.html#current-a3) · [KiCad·제조·견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)
 
-[현행 B1.10 벤치](../review/index.html#b1-12v-monitor)에서 10장 회로도, 4층 Gerber, Mini·CEM 전체 조립 STEP을 확인합니다. 저전압 감지부의 U18·C27, U13 슈미트 AND 및 소켓 인근 TP5의 CAM 확대를 같은 화면에 배치했습니다. [전기·제조 검증](data/b1-12v-monitor-checks.json) · [타이밍과 실측](manufacturing/b1-12v-monitor.md) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
+[B1.11 리셋 비교판](../review/index.html#b1-11-cem-release)에서 10장 회로도와 타이머 주변의 Gerber, 기본형과 세 가지 실장 조합의 제조 파일을 엽니다. B1.10의 검토 화면에는 U18·C27, U13과 TP5의 CAM 확대, Mini·CEM 전체 조립 STEP이 있습니다. [B1.11 전원 실장표](manufacturing/b1-11-populations.md) · [B1.10 검토](../review/index.html#b1-12v-monitor) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 
@@ -14,7 +14,7 @@
 2. A3와 B1의 회로도 시트를 고릅니다. 저상형 A3의 층별 Gerber와 STEP은 A3 검토 ZIP에서 엽니다. 화면에서 B1의 CAM 층과 3D 방향을 바꿀 수 있습니다.
 3. 3D 모델 목록에서 `stock`, `package_match`, `vendor`, 미확보·비대상·DNP 상태를 구분합니다. 미확보 모델을 실제 부품 형상처럼 표시하지 않습니다. 정밀 회전·치수 검토에는 연결된 STEP을 사용합니다.
 4. Gerber와 KiCad CAD 층을 비교합니다. mask는 개구, copper는 도체이며 paste·silk·drill도 각각 의미가 다릅니다.
-5. A3의 17장 시트와 B1.10의 10장 시트를 각 보드의 시트 선택에서 엽니다. B1.10 10쪽에 U18, C27과 12 V 전용 기준이 있습니다. [A3 벡터 회로도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [A3 P2 발췌](../review/a3-spi-bias/A3-SPI-P2-sheets.pdf) · [B1.10 벡터 회로도](../review/b1-12v-monitor/B1.10-schematic.pdf)
+5. A3 NTC 18장과 B1.11 10장의 벡터 회로도에서 필요한 시트를 엽니다. B1.11은 8쪽에 U22 리셋 타이머, 10쪽에 U18·C27과 12 V 전용 기준이 있습니다. [A3 NTC 회로도](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [A3 NTC P2 발췌](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) · [B1.11 회로도](../review/b1-cem-release-timer/B1.11-schematic.pdf)
 6. 기구 자료의 MINI/CEM 두 Pi 고정 위치와 카드 지지·케이블 경로를 확인합니다. 파란 FFC와 반투명 CEM 카드는 명시된 공간 모델이며 실제 선정 케이블·DUT CAD와 구분합니다.
 7. 남은 항목과 검토 파일의 원본 보고서를 읽습니다. 화면은 제조 승인이나 실제 링크 성공 보고서가 아닙니다.
 
@@ -26,6 +26,7 @@
 |---|---|
 | [A3 SPI 초도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) | 1 PCIe·안내, 2 전원, 3 플래시·JTAG, 4 FPGA 전원, 5 필터, 6 디커플링, 7–8 미사용 I/O, 9 LED, 10 전원 선택, 11 USB-C·CC·보호, 12 USB 브리지, 13 JTAG 격리, 14–15 정밀 전압 감시, 16 전원 순서, 17 부하 전압 감지 |
 | [벤치 B1.10](../review/b1-12v-monitor/B1.10-schematic.pdf) | 1–5 호스트·소켓·기구·전원, 6 CEM 저속 감시, 7 Mini 저속 감시, 8 CEM 고속 리셋, 9 공급원 전원 정상 입력, 10 12 V 전용 비교기 |
+| [벤치 B1.11](../review/b1-cem-release-timer/B1.11-schematic.pdf) | 8 CEM 리셋 해제 타이머. 나머지 시트는 B1.10과 같은 구성. |
 | [벤치 B1.2](schematics/history/pcie-interface-bench-B1.2-review.pdf) | 1 구성·안내, 2 Mini PCIe, 3 일반 PCIe, 4 미사용 핀·기구, 5 DUT 전원·측정 |
 
 [회로도·파일 안내](schematic-review.md#첫-페이지와-파일을-읽는-방법)에서 편집 정본을 대응합니다. 과거 A2/B0.1 PDF는 설계 이력이며 현재 22장 구조와 혼동하지 않습니다.
