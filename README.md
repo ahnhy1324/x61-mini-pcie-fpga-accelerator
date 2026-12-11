@@ -4,6 +4,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **저상형 8층 A3 초도 견적은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 기준으로 합니다.** [최신 초도 제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [KiCad와 제조 검증](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip) · [회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
+최신 PCB는 452개 비아의 동박 여유를 개선했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
+
 **A3 냉간 부팅 실장 시험**은 동일 기판의 C140·C143·C146을 330 pF로 바꿔 두 전원 확인 단계를 7.74 ms 줄이는 옵션입니다. 1 nF 초도판을 대조군으로 사용합니다. [시험 ZIP](review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip) · [시간 비교와 X61 검증](docs/power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
@@ -61,7 +63,7 @@ KiCad 9에서 [최신 A3 KiCad ZIP](review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.z
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [A3 60 Ω 초도판 BOM·실장 좌표 ZIP](review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
+| [최신 A3 초도판 BOM·실장 좌표 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 
 [A1 설계 결정](docs/a1-design-review.md), [A2 PCB 설계](docs/a2-pcb-design.md), [A2/B0.1 PDF](docs/schematics/history/)는 과거 설계 이력입니다. 현재 A3/B1 부품 수·배선 상태나 USB 구현 여부를 그 기록에서 읽지 않습니다. 기존 [FPGA 초안](fpga/README.md)은 보존 자료이며 이번 하드웨어 작업의 완료 항목이 아닙니다.

@@ -90,8 +90,8 @@ def checked_coupons(files, prior, native, edge):
                     files[name] = coupon.read(name)
 
 
-def build(work, output, budget_output):
-    with ZipFile(SOURCE) as source, ZipFile(PRIOR) as prior:
+def build(work, output, budget_output, *, source_path=SOURCE):
+    with ZipFile(source_path) as source, ZipFile(PRIOR) as prior:
         assert source.testzip() is None
         files = {name: source.read(name) for name in source.namelist()}
         proof = json.loads(files['Checks/A3-SPI-bias-verification.json'])
@@ -148,7 +148,7 @@ def build(work, output, budget_output):
         files['Checks/A3-USB-startup.json'] = json_bytes(usb_startup)
         files['Assembly/A3-60R-assembly.step'] = files.pop('Assembly/A3-SPI-bias-assembly.step')
         files.update(j3_process(files.__getitem__))
-        usb_map, usb_art = usb_probes(SOURCE)
+        usb_map, usb_art = usb_probes(source_path)
         assert usb_map['STEP_components_matched_to_CPL'] == 275
         files['Checks/A3-USB-probe-map.json'] = json_bytes(usb_map)
         files['Drawings/A3-USB-probe-map.svg'] = usb_art.encode('utf-8')
@@ -172,7 +172,7 @@ def build(work, output, budget_output):
         assembly = native['assembly']
         assert {row['ref'] for row in assembly['smts']} == bom.keys()
         assert assembly['smt_joints'] == 1189 and assembly['manual_joints'] == 4
-        budget_data = budget(a3_source=SOURCE, a3_assembly={
+        budget_data = budget(a3_source=source_path, a3_assembly={
             'sides': assembly['smd_sides'], 'smt_joints': assembly['smt_joints'],
             'manual_joints': assembly['manual_joints'], 'xray_per_board': 21,
         }, new_offers=(FLASH_OFFER,))
@@ -181,7 +181,7 @@ def build(work, output, budget_output):
         files['Checks/A3-planning-budget.json'] = json_bytes(budget_data)
         files['Checks/first-article-configuration.json'] = json_bytes({
             'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_PHYSICAL_QUALIFICATION_PENDING',
-            'source': SOURCE.name, 'placements': len(places), 'nets': len(nets),
+            'source': source_path.name, 'placements': len(places), 'nets': len(nets),
             'copper_layers': 8, 'hole_and_slot_count': 656, 'type_vii': 166,
             'flash': bom['U6']['Quote MPN'], 'ipc_test_records': proof['electrical_test_records'],
             'assembly_foil_mm': .08,

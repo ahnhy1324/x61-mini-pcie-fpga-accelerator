@@ -65,23 +65,28 @@ def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
     sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3')
     bench_sheets = check_package_sheets(sheet_index, 'bench-b19', 9, ROOT / 'hardware/b1-source-power-good')
-    artwork_dir = 'assets/artwork/card-tps3898'
+    artwork_dir = 'assets/artwork/card-spi'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
-    files = [('상면 CAD / Gerber 대조', 'REVIEW_ONLY_top-comparison.png'),
-             ('하면 CAD / Gerber 대조', 'REVIEW_ONLY_bottom-comparison.png'),
-             ('U1 패드 좌표 검증과 상면 Gerber 중첩', 'A3-BG381-registration.png'),
-             ('U1 솔더마스크·페이스트 전후 비교', 'A3-BG381-apertures.png')]
-    files += [(layer, f'REVIEW_ONLY_x61_accel-{layer.replace(".", "_")}-GERBER.png') for layer in layers]
-    files += [(f'{kind} 드릴', f'REVIEW_ONLY_x61_accel-{kind}-drl_map.svg') for kind in ('PTH', 'NPTH')]
+    files = [(layer, f'x61_accel-{layer.replace(".", "_")}.png') for layer in layers]
+    files += [(f'{kind} 드릴', f'x61_accel-{kind}.png') for kind in ('PTH', 'NPTH')]
     for _, filename in files:
         if not (REVIEW / artwork_dir / filename).is_file():
-            raise FileNotFoundError(f'Low-profile CAM preview {filename}')
+            raise FileNotFoundError(f'A3 SPI first-article CAM preview {filename}')
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
             'currentA3Schematics': sheets,
             'currentBenchSchematics': bench_sheets,
             'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}
                                  for label, filename in files] + [{
+                                     'label': 'SPI 하면 거버와 도금 드릴 중첩',
+                                     'path': 'a3-spi-bias/A3-SPI-bias-CAM.png',
+                                 }, {
+                                     'label': '최신 PTH·NPTH 공정 간격',
+                                     'path': 'assets/manufacturing/a3-spi-via-rings.svg',
+                                 }, {
+                                     'label': '이전 A3의 U1 솔더마스크 정합 비교',
+                                     'path': 'assets/artwork/card-tps3898/A3-BG381-registration.png',
+                                 }, {
                                      'label': 'In5.Cu CORE 1.1 V 전원 인입 전후',
                                      'path': 'a3-direct-monitor/a3-core-in5-comparison.png',
                                  }, {

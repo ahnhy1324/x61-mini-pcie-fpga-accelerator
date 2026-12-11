@@ -122,11 +122,25 @@ def source_population(source, zip_path, drill_report=None):
     assert len(filled) == (166 if drill_report else 168)
     result = {}
     for case, bore, outer, inner, capped in ROWS:
-        matches = sorted(groups[capped, bore, (outer, *[inner] * 6, outer)])
+        dimensions = (outer, *[inner] * 6, outer)
+        matches = sorted(groups.get((capped, bore, dimensions), ()))
+        exact_count = len(matches)
+        if not matches and capped and drill_report:
+            # A coupon with rings no greater than the product's is a
+            # conservative section witness. Keep the actual stack in the
+            # inspection record and choose the nearest larger dimensions.
+            examples = [(widths, group) for (cap, hole, widths), group in groups.items()
+                        if cap and hole == bore and min(widths[1:-1]) >= inner
+                        and min(widths[0], widths[-1]) >= outer]
+            if examples:
+                dimensions, group = min(examples, key=lambda row: (sum(row[0]), row[0]))
+                matches = sorted(group)
         assert matches, case
         coord, net, lands = matches[0]
-        result[case] = {'matched_product_vias': len(matches), 'example_kicad_xy_mm': coord,
+        result[case] = {'matched_product_vias': exact_count, 'example_kicad_xy_mm': coord,
                         'example_net': net, 'example_land_overlap': lands}
+        if not exact_count:
+            result[case].update(example_product_lands_mm=dimensions, conservative_coupon_padstack=True)
     product_pairs = {}
     for (name, centers, bores, lands), finding in zip(PRODUCT_PAIRS, limiting, strict=True):
         assert centers == tuple(map(tuple, finding['limiting_excellon_pair_mm']))

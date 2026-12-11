@@ -9,7 +9,7 @@ import warnings
 from zipfile import ZipFile
 
 from build_a3_first_article_rfq import BOM, CPL, csv_bytes, manufacturing_commands, verify_variant
-from build_a3_spi_first_article_rfq import OUTPUT as BASELINE, json_bytes, zip_bytes
+from build_a3_spi_first_article_rfq import OUTPUT as CONTROL, json_bytes, zip_bytes
 from build_b1_12v_monitor_schematic import replace_symbol_fields
 from check_a3_pcie_startup import FAST_CT_MPN, FAST_CT_REFS, FAST_CT_VALUE, dnp_refs, inspect_a3
 from check_a3_x61_fit import bounds, read_step_instances
@@ -90,8 +90,8 @@ def cam_evidence(work, baseline):
     return comparison, counts
 
 
-def assemble(cli, work, output):
-    with ZipFile(BASELINE) as archive:
+def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
+    with ZipFile(baseline_path) as archive:
         baseline = {name: archive.read(name) for name in archive.namelist()}
     project, native_names = stage(work, baseline)
     export_checks(cli, project, work)
@@ -146,7 +146,7 @@ def assemble(cli, work, output):
     output.write_bytes(zip_bytes(files))
     with ZipFile(output) as archive:
         assert archive.testzip() is None and set(archive.namelist()) == files.keys()
-    REPORT.write_bytes(json_bytes(proof))
+    report_path.write_bytes(json_bytes(proof))
 
 
 if __name__ == '__main__':

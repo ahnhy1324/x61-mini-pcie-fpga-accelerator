@@ -1,10 +1,14 @@
 # 검증 결과
 
+## 최신 A3 SPI 초도판
+
+비아 452개의 층별 랜드를 확대하고 8개 동박 Gerber에서 층마다 650개 비아를 대조했다. 425개 넷, 실장 275개, 드릴·슬롯 656개, 5,453개 트랙·호를 확인했다. ERC·전체 DRC·회로도 대조·미연결은 각각 0건이다. Ø0.182/0.232 mm 보정 공구 및 반경 손실 20 µm 모델에서 3 mil 미만 비아는 510 → 472곳이며 Type VII는 114 → 95곳이다. [공정 여유와 출력 검증](manufacturing/a3-spi-via-rings.md) · [최신 제작 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
+
 ## X61 CN10 수동 계측 카드 M1
 
 ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. A3와 같은 접점 52개를 사용하며 전원·제어 접점 8개, GND 12개, 개별 NC 32개를 넷리스트에서 검증했다. 거버 9개와 Excellon 2개를 다시 읽어 양면 동박과 마스크, 0.25 mm 트랙 32개, 외곽, Ø0.30 mm PTH 14개와 Ø2.60 mm NPTH 2개를 대조했다. 무부하 실물 계측과 초도품 검사는 남아 있다. [계측 절차와 결과](manufacturing/x61-cn10-probe.md) · [KiCad·CAM·STEP ZIP](../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
 
-## 현행 저상형 A3 · TMP303C + TPS3898A
+## 이전 저상형 A3 273개 실장판 · TMP303C + TPS3898A
 
 60 Ω 초도판의 R17·R19를 470 Ω으로 수정했다. 17장 ERC, PCB DRC, 회로도 대조 및 미연결은 각각 0건이다. 425개 넷과 273개 실장 위치를 확인했고, 독립 파서에서 Gerber 15개와 PTH·NPTH 형상 656개를 대조했다. 기본과 소량 옵션 및 두 리워크 검토 ZIP의 넷리스트에서 같은 LOW 스트랩을 확인했다. Mini Card의 빠른 리셋 해제 조건에는 기동 시간이 부족하며 X61에서 실제 시점을 계측해야 한다. [3쪽 벡터 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=3) · [기동 시간](power-startup-timing.md#60-ω-초도판의-fpga-구성과-호스트-시간) · [초도 제작 검토 ZIP](../review/a3-60r-first-article-rfq.zip)
 

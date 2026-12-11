@@ -241,20 +241,27 @@ def write_all_via_screen(board, cam_report, filled, output):
     for center, via in sorted(vias.items()):
         cam_x, cam_y = centers[center]
         diameter = pcb.ToMM(via.GetDrillValue())
-        land = pcb.ToMM(via.GetWidth(pcb.F_Cu))
+        lands = {name: pcb.ToMM(via.GetWidth(layer)) for layer, name in layers}
+        inner_land = min(lands[name] for _, name in layers[1:-1])
+        outer_land = min(lands[layers[0][1]], lands[layers[-1][1]])
+        smallest_layer = min(lands, key=lands.get)
         distance, layer, net, feature = nearest[center]
         center_error = dist(center, (cam_x, cam_y))
         row = {'CAD x mm': center[0], 'CAD y mm': center[1], 'CAM x mm': cam_x, 'CAM y mm': -cam_y,
-               'via': label(via), 'net': via.GetNetname(), 'design d mm': diameter, 'land d mm': land,
+               'via': label(via), 'net': via.GetNetname(), 'design d mm': diameter, 'land d mm': lands['F.Cu'],
+               'minimum inner land mm': inner_land, 'minimum outer land mm': outer_land,
+               'smallest land layer': smallest_layer, **{f'{name} land mm': size for name, size in lands.items()},
                'Type VII': center in filled, 'layer': layer, 'foreign net': net, 'feature': feature}
         for tool in TOOLS:
             added = tool - SMALL
             factor = f'+ {round(added * 1000)}um'
             radius = (diameter + added) / 2
-            ring = land / 2 - radius - center_error
+            ring = min(inner_land, outer_land) / 2 - radius - center_error
             row.update({
                 f'gap {factor}': round(distance - radius, 8),
                 f'ring {factor}': round(ring, 8),
+                f'ring finished outer {factor}': round(
+                    min(inner_land / 2 - radius, (outer_land - diameter) / 2) - center_error, 8),
                 f'land room {factor}': round(distance - radius - ANNULUS - ILLUSTRATIVE_RADIAL_LOSS
                                              - center_error - PROJECT_COPPER_GAP, 8),
                 f'remaining manufacturing loss {factor}': round(ring - ANNULUS, 8),
