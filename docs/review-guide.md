@@ -78,6 +78,7 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts/export_assembly_map.py
 & 'C:\Program Files\KiCad\9.0\bin\python.exe' scripts/audit_3d.py --render
 & $ReviewPython scripts/audit_fabrication.py --kicad-cli 'C:\Program Files\KiCad\9.0\bin\kicad-cli.exe' --kicad-python 'C:\Program Files\KiCad\9.0\bin\python.exe'
+& $ReviewPython scripts/check_a3_usb_probes.py
 & $ReviewPython scripts/build_review.py --refresh-index
 ```
 
@@ -86,6 +87,8 @@ $ReviewPython = 'C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\depen
 CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/fabrication-deps`에 설치합니다. 저상형 A3의 PDF와 시트 미리보기는 검토 ZIP의 `Evidence/sheets.pdf`에서 내보냅니다. B1은 KiCad PDF로 다시 출력하고 변경된 PDF를 B1 검토 ZIP에도 넣습니다.
 
 저상형 A3 변경 뒤에는 `audit_fabrication.py --board card --pcb hardware/x61_accel_a3/x61_accel.kicad_pcb --output-root build/a3-validation/cam`으로 전용 CAM을 생성합니다. 상·하면 대조 PNG, 레이어별 Gerber PNG, PTH·NPTH 드릴 맵을 `review/assets/artwork/card-tps3898/`에 갱신합니다. 현행 PCB의 환경 기하는 `audit_card_environment.py --candidate hardware/x61_accel_a3/x61_accel.kicad_pcb`로 다시 측정하고 `build_environment_review.py`로 화면을 생성합니다.
+
+USB 전원 프로브 지도는 60 Ω 초도 검토 ZIP의 Gerber·넷리스트·CPL과 치수 보정된 조립 STEP으로 생성합니다. 견적 ZIP을 다시 만든 뒤 `check_a3_usb_probes.py --package review/a3-60r-first-article-rfq.zip --check`로 패키지 안의 도형과 배치로 같은 지도가 나오는지 확인합니다. [프로브 위치와 파형 판정](manufacturing/a3-usb-first-article.md#power-startup-and-shutdown)
 
 기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py --carrier-pcb hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb --output review/b1-12v-monitor/mechanics`로 B1.10의 전체 Mini/CEM 조립을 내보낸 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP과 KiCad 3D 모델을 사용합니다. [B1.10 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b110-전체-조립)
 

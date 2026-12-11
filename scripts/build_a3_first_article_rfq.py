@@ -291,12 +291,22 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert ('Coupon/' + EDGE_COUPON.name).encode() in request and VIA_MEMBER.encode() in request
         files['START-HERE-A3-60R-RFQ.md'] = request
         files['outer-pair-tdr.md'] = (FACTORY_DOC.parent / 'outer-pair-tdr.md').read_bytes()
-        files['a3-usb-first-article.md'] = (FACTORY_DOC.parent / 'a3-usb-first-article.md').read_bytes()
+        usb_procedure = (FACTORY_DOC.parent / 'a3-usb-first-article.md').read_bytes()
+        files['a3-usb-first-article.md'] = usb_procedure.replace(
+            b'../../review/assets/manufacturing/a3-usb-probe-map.svg',
+            b'Drawings/A3-USB-probe-map.svg').replace(
+            b'../data/a3-usb-probe-map.json', b'Checks/A3-USB-probe-map.json')
         usb_startup = (ROOT / 'docs/data/a3-usb-startup.json').read_bytes()
         capacitor_data = (ROOT / 'docs/data/card-capacitor-characteristics.json').read_bytes()
         assert check_usb_startup(BytesIO(files['Checks/net.xml']),
                                  json.loads(capacitor_data)['parts']) == json.loads(usb_startup)
         files['Checks/A3-USB-startup.json'] = usb_startup
+        files['Checks/A3-USB-probe-map.json'] = (ROOT / 'docs/data/a3-usb-probe-map.json').read_bytes()
+        files['Drawings/A3-USB-probe-map.svg'] = (ROOT / 'review/assets/manufacturing/a3-usb-probe-map.svg').read_bytes()
+        usb_probes = json.loads(files['Checks/A3-USB-probe-map.json'])
+        assert usb_probes['STEP_components_matched_to_CPL'] == components
+        assert all(contact['pad'].split('.')[0] in fitted_bom
+                   for pair in usb_probes['capacitor_pairs'] for contact in pair['contacts'])
         slot_input = (ROOT / 'docs/data/a3-60r-slot-input.json').read_bytes()
         slot_check = json.loads(slot_input)
         quote_parts = parse_csv(files[BOM], 'Reference')

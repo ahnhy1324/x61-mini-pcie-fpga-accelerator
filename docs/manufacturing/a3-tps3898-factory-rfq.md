@@ -15,7 +15,7 @@ Please quote bare boards and turnkey assembly as separate line items at quantiti
 
 For electrical first-article captures, use [the A3 rail sensing procedure](a3-rail-first-article.md) and state which captures the factory can provide. Quote the electrical measurements separately. The `Engineering-TX-Rework/` appendix identifies a two-resistor comparison for a dedicated bench unit. Use the standard BOM for the RFQ build.
 
-Quote EEPROM configuration and the external USB functional check separately from PCB assembly. Use [the A3 USB first-article procedure](a3-usb-first-article.md). If the factory provides assembly only, state which checks it can report and leave the full qualification to engineering.
+Quote EEPROM configuration and the external USB functional check separately from PCB assembly. Use [the A3 USB first-article procedure](a3-usb-first-article.md) and the two-sided landing map at `Drawings/A3-USB-probe-map.svg`. If the factory provides assembly only, state which checks it can report and leave the full qualification to engineering.
 
 ### Alternative edge machining and mask review
 

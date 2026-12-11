@@ -1,0 +1,679 @@
+{
+  "assembly": "A3 60R",
+  "STEP_components_matched_to_CPL": 273,
+  "contact_basis": "Nominal inscribed radius limited by the Cu flash, mask opening and nearest STEP bounds. Solder fillets and probe approach are inspected physically.",
+  "coordinate_convention": "Absolute KiCad mm. Bottom figure mirrors X with the USB edge up.",
+  "capacitor_pairs": [
+    {
+      "ref": "C93",
+      "purpose": "VBUS near bridge switch",
+      "same_net_as": [
+        "U40.1"
+      ],
+      "target_spacing_mm": 2.025,
+      "contacts": [
+        {
+          "pad": "C93.1",
+          "net": "USB_VBUS_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            124.275,
+            80.55
+          ],
+          "target_KiCad_mm": [
+            124.5125,
+            80.55
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C93",
+          "closest_STEP_body_mm": 0.2125
+        },
+        {
+          "pad": "C93.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            122.725,
+            80.55
+          ],
+          "target_KiCad_mm": [
+            122.4875,
+            80.55
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C93",
+          "closest_STEP_body_mm": 0.2125
+        }
+      ]
+    },
+    {
+      "ref": "C94",
+      "purpose": "Bridge supply bulk",
+      "same_net_as": [
+        "U40.6",
+        "U11.40"
+      ],
+      "target_spacing_mm": 2.55,
+      "contacts": [
+        {
+          "pad": "C94.1",
+          "net": "USB_BRIDGE_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            108.125,
+            90.2
+          ],
+          "target_KiCad_mm": [
+            108.125,
+            89.875
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C94",
+          "closest_STEP_body_mm": 0.175
+        },
+        {
+          "pad": "C94.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            108.125,
+            92.1
+          ],
+          "target_KiCad_mm": [
+            108.125,
+            92.425
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C94",
+          "closest_STEP_body_mm": 0.175
+        }
+      ]
+    },
+    {
+      "ref": "C95",
+      "purpose": "Bridge supply near FT232H",
+      "same_net_as": [
+        "U11.40"
+      ],
+      "target_spacing_mm": 1.26,
+      "contacts": [
+        {
+          "pad": "C95.1",
+          "net": "USB_BRIDGE_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            109.775,
+            87.65
+          ],
+          "target_KiCad_mm": [
+            109.775,
+            87.5
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C95",
+          "closest_STEP_body_mm": 0.13
+        },
+        {
+          "pad": "C95.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            109.775,
+            88.61
+          ],
+          "target_KiCad_mm": [
+            109.775,
+            88.76
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C95",
+          "closest_STEP_body_mm": 0.13
+        }
+      ]
+    },
+    {
+      "ref": "C131",
+      "purpose": "VBUS near main switch",
+      "same_net_as": [
+        "U31.6"
+      ],
+      "target_spacing_mm": 1.26,
+      "contacts": [
+        {
+          "pad": "C131.1",
+          "net": "USB_VBUS_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            104.4175,
+            88.85
+          ],
+          "target_KiCad_mm": [
+            104.5675,
+            88.85
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C131",
+          "closest_STEP_body_mm": 0.13
+        },
+        {
+          "pad": "C131.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            103.4575,
+            88.85
+          ],
+          "target_KiCad_mm": [
+            103.3075,
+            88.85
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C131",
+          "closest_STEP_body_mm": 0.13
+        }
+      ]
+    },
+    {
+      "ref": "C139",
+      "purpose": "Switched input bank",
+      "same_net_as": [
+        "U31.1"
+      ],
+      "target_spacing_mm": 2.55,
+      "contacts": [
+        {
+          "pad": "C139.1",
+          "net": "USB_SWITCHED_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            105.75,
+            83.5
+          ],
+          "target_KiCad_mm": [
+            105.75,
+            83.825
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C139",
+          "closest_STEP_body_mm": 0.175
+        },
+        {
+          "pad": "C139.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            105.75,
+            81.6
+          ],
+          "target_KiCad_mm": [
+            105.75,
+            81.275
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C139",
+          "closest_STEP_body_mm": 0.175
+        }
+      ]
+    },
+    {
+      "ref": "C132",
+      "purpose": "Buck input capacitor",
+      "same_net_as": [
+        "U32.2"
+      ],
+      "target_spacing_mm": 2.55,
+      "contacts": [
+        {
+          "pad": "C132.1",
+          "net": "USB_SWITCHED_5V",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            105.55,
+            79.95
+          ],
+          "target_KiCad_mm": [
+            105.55,
+            80.275
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C132",
+          "closest_STEP_body_mm": 0.175
+        },
+        {
+          "pad": "C132.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            105.55,
+            78.05
+          ],
+          "target_KiCad_mm": [
+            105.55,
+            77.725
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C132",
+          "closest_STEP_body_mm": 0.175
+        }
+      ]
+    },
+    {
+      "ref": "C133",
+      "purpose": "Buck output capacitor",
+      "same_net_as": [
+        "L4.2"
+      ],
+      "target_spacing_mm": 2.55,
+      "contacts": [
+        {
+          "pad": "C133.1",
+          "net": "USB_MAIN_3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            101.51,
+            83.75
+          ],
+          "target_KiCad_mm": [
+            101.51,
+            83.425
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C133",
+          "closest_STEP_body_mm": 0.175
+        },
+        {
+          "pad": "C133.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            101.51,
+            85.65
+          ],
+          "target_KiCad_mm": [
+            101.51,
+            85.975
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C133",
+          "closest_STEP_body_mm": 0.175
+        }
+      ]
+    },
+    {
+      "ref": "C138",
+      "purpose": "Buck VOS pickup capacitor",
+      "same_net_as": [
+        "U32.6"
+      ],
+      "target_spacing_mm": 2.55,
+      "contacts": [
+        {
+          "pad": "C138.1",
+          "net": "USB_MAIN_3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            103.61,
+            83.75
+          ],
+          "target_KiCad_mm": [
+            103.61,
+            83.425
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C138",
+          "closest_STEP_body_mm": 0.175
+        },
+        {
+          "pad": "C138.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            103.61,
+            85.65
+          ],
+          "target_KiCad_mm": [
+            103.61,
+            85.975
+          ],
+          "nominal_contact_radius_mm": 0.175,
+          "closest_STEP_body": "C138",
+          "closest_STEP_body_mm": 0.175
+        }
+      ]
+    },
+    {
+      "ref": "C135",
+      "purpose": "USB input at 3.3 V mux",
+      "same_net_as": [
+        "U33.6"
+      ],
+      "target_spacing_mm": 2.025,
+      "contacts": [
+        {
+          "pad": "C135.1",
+          "net": "USB_MAIN_3V3",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            123.76,
+            106.25
+          ],
+          "target_KiCad_mm": [
+            123.76,
+            106.4875
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C135",
+          "closest_STEP_body_mm": 0.2125
+        },
+        {
+          "pad": "C135.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            123.76,
+            104.7
+          ],
+          "target_KiCad_mm": [
+            123.76,
+            104.4625
+          ],
+          "nominal_contact_radius_mm": 0.2125,
+          "closest_STEP_body": "C135",
+          "closest_STEP_body_mm": 0.2125
+        }
+      ]
+    },
+    {
+      "ref": "C151",
+      "purpose": "Protected input capacitor",
+      "same_net_as": [
+        "TP7.1"
+      ],
+      "target_spacing_mm": 1.26,
+      "contacts": [
+        {
+          "pad": "C151.1",
+          "net": "VIN_PROTECTED",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            116.789999,
+            100.0
+          ],
+          "target_KiCad_mm": [
+            116.789999,
+            100.15
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C151",
+          "closest_STEP_body_mm": 0.13
+        },
+        {
+          "pad": "C151.2",
+          "net": "GND",
+          "face": "B",
+          "pad_center_KiCad_mm": [
+            116.789999,
+            99.04
+          ],
+          "target_KiCad_mm": [
+            116.789999,
+            98.89
+          ],
+          "nominal_contact_radius_mm": 0.13,
+          "closest_STEP_body": "C151",
+          "closest_STEP_body_mm": 0.13
+        }
+      ]
+    }
+  ],
+  "top_testpoints": [
+    {
+      "pad": "TP12.1",
+      "net": "USB_VBUS_5V",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        123.7,
+        77.4
+      ],
+      "target_KiCad_mm": [
+        123.7,
+        77.4
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "D5",
+      "closest_STEP_body_mm": 2.15
+    },
+    {
+      "pad": "TP13.1",
+      "net": "USB_AUX3V3",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        101.65,
+        112.3
+      ],
+      "target_KiCad_mm": [
+        101.65,
+        112.3
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U7",
+      "closest_STEP_body_mm": 1.3946
+    },
+    {
+      "pad": "TP14.1",
+      "net": "USB_CC_HIGH_N",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        104.94,
+        107.315
+      ],
+      "target_KiCad_mm": [
+        104.94,
+        107.315
+      ],
+      "nominal_contact_radius_mm": 0.25,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 1.564
+    },
+    {
+      "pad": "TP15.1",
+      "net": "USB_CC_OUT2",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        86.5
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        86.5
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "C18",
+      "closest_STEP_body_mm": 2.5303
+    },
+    {
+      "pad": "TP16.1",
+      "net": "USB_PWREN_N",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        88.65
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        88.65
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "C18",
+      "closest_STEP_body_mm": 4.43
+    },
+    {
+      "pad": "TP30.1",
+      "net": "USB_MAIN_EN",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        97.25
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        97.25
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 4.854
+    },
+    {
+      "pad": "TP31.1",
+      "net": "USB_MAIN_FAULT_N",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        103.975,
+        96.75
+      ],
+      "target_KiCad_mm": [
+        103.975,
+        96.75
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 2.529
+    },
+    {
+      "pad": "TP32.1",
+      "net": "USB_MAIN_3V3",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        101.55
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        101.55
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 4.854
+    },
+    {
+      "pad": "TP33.1",
+      "net": "SELECTED_3V3",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        103.7
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        103.7
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 4.854
+    },
+    {
+      "pad": "TP7.1",
+      "net": "VIN_PROTECTED",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        101.65,
+        99.4
+      ],
+      "target_KiCad_mm": [
+        101.65,
+        99.4
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 4.854
+    },
+    {
+      "pad": "TP35.1",
+      "net": "INPUT_OK",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        128.35,
+        108.0
+      ],
+      "target_KiCad_mm": [
+        128.35,
+        108.0
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "U1",
+      "closest_STEP_body_mm": 4.854
+    },
+    {
+      "pad": "TP11.1",
+      "net": "GND",
+      "face": "F",
+      "pad_center_KiCad_mm": [
+        101.65,
+        86.5
+      ],
+      "target_KiCad_mm": [
+        101.65,
+        86.5
+      ],
+      "nominal_contact_radius_mm": 0.5,
+      "closest_STEP_body": "R6",
+      "closest_STEP_body_mm": 3.1313
+    }
+  ],
+  "IC_pad_access_screen_only": [
+    {
+      "pad": "U31.6",
+      "net": "USB_VBUS_5V",
+      "pad_center_KiCad_mm": [
+        104.9125,
+        90.4
+      ],
+      "nominal_strip_outside_STEP_mm": 0.075
+    },
+    {
+      "pad": "U31.1",
+      "net": "USB_SWITCHED_5V",
+      "pad_center_KiCad_mm": [
+        106.6875,
+        90.4
+      ],
+      "nominal_strip_outside_STEP_mm": 0.075
+    },
+    {
+      "pad": "U32.1",
+      "net": "GND",
+      "pad_center_KiCad_mm": [
+        103.8,
+        78.25
+      ],
+      "nominal_strip_outside_STEP_mm": 0.2
+    },
+    {
+      "pad": "U32.2",
+      "net": "USB_SWITCHED_5V",
+      "pad_center_KiCad_mm": [
+        103.8,
+        78.75
+      ],
+      "nominal_strip_outside_STEP_mm": 0.2
+    },
+    {
+      "pad": "U32.6",
+      "net": "USB_MAIN_3V3",
+      "pad_center_KiCad_mm": [
+        101.9,
+        79.25
+      ],
+      "nominal_strip_outside_STEP_mm": 0.2
+    },
+    {
+      "pad": "U33.6",
+      "net": "USB_MAIN_3V3",
+      "pad_center_KiCad_mm": [
+        125.26,
+        106.25
+      ],
+      "nominal_strip_outside_STEP_mm": 0.275
+    }
+  ]
+}

@@ -35,6 +35,8 @@ TPS2553을 사용한 당시 A3 8층판에서 1 mm 이상의 비정형 배선을 
 
 ## USB-C 외부 전원 여유
 
+조립품에서 사용할 상면 테스트패드 12개와 하면 커패시터 10쌍을 60 Ω 초도판의 동박·마스크 Gerber, 넷리스트 및 보정 STEP과 대조했다. C131/C139로 U31 앞뒤를, C132/C133으로 벅 입력·출력을, C135/C151로 3.3 V MUX 전후의 전원 문제를 추적한다. C151은 eFuse 뒤에 있다. [상·하면 프로브 지도](../review/assets/manufacturing/a3-usb-probe-map.svg) · [위치와 물리적 여유](data/a3-usb-probe-map.json) · [초도 계측 절차](manufacturing/a3-usb-first-article.md)
+
 U12 OUT1이 1.5 A 광고에서 LOW인 것을 TI 진리표와 현행 넷리스트에서 대조했다. `USB_MAIN_3V3`의 전면·내층 동박을 넓혀 0.70 A의 U32.VOS–U33.6 강하를 95.35 → 88.51 mV로 줄였다. 75% 효율 가정에서 포트 전류는 커넥터 전압 4.75 V일 때 0.793 A이며, 4.40–4.50 V에서는 U32의 PWM 출력 정확도 조건과 돌입을 실물에서 확인한다. [수정 전후와 계측 항목](usb-c-hardware-design.md#전원-허용-조건과-전류) · [검증 기록](data/a3-usb-envelope-review.json)
 
 ## SERDES 1.1 V 전원의 내층 형상
