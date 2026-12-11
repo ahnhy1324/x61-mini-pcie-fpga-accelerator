@@ -63,9 +63,9 @@
     "factory_stack_approval_inferred": false
   },
   "candidate": "review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip!/Hardware/Card/x61_accel.kicad_pcb",
-  "candidate_sha256": "92be97030f9198f33ce4fa2284aeec249e757c9c3cc369572f47f7aa4ea2004b",
+  "candidate_sha256": "c4ff2ef7ccd619c17e00658e18d16ec31e70b5b75fe5ed68e88550f3120bca76",
   "counts": {
-    "tracks": 5680,
+    "tracks": 5664,
     "vias": 657,
     "footprints": 326,
     "copper_layers": 8
@@ -825389,11 +825389,16 @@
           "copper_overlaps": [
             {
               "net": "AUX_2V5",
-              "projected_overlap_area_mm2": 0.1236162
+              "projected_overlap_area_mm2": 0.0274999
             },
             {
               "net": "USB_CC_HIGH_N",
               "projected_overlap_area_mm2": 0.0154409
+            },
+            {
+              "net": "AUX_2V5",
+              "object": "saved_zone",
+              "projected_overlap_area_mm2": 0.0690283
             }
           ]
         }

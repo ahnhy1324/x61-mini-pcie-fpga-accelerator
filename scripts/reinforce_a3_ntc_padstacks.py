@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 
-from audit_card_environment import audit as audit_environment
+from audit_card_environment import audit as audit_environment, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from build_card_rfq import csv_bytes
 from build_a3_ntc_rfq import PCB, ROOT, section_samples, json_bytes, zip_bytes
@@ -27,8 +27,11 @@ from package_a3_ntc_via_lands import compare_environment, identical_plot, verify
 from repair_ipcd356_via_mask import repair
 from stage_a3_first_article_sourcing import export_checks
 from stage_a3_ntc_dfm_margin import stage
+from shape_a3_ntc_aux_feed import NET as AUX_NET, stage as stage_aux_feed, inspect as inspect_aux_feed
 from gerbonara import GerberFile
-from gerbonara.utils import Tag
+from gerbonara.graphic_objects import Flash, Line, Region
+from gerbonara.utils import MM, Tag
+from shapely import Polygon, union_all
 
 
 LANDS = {
@@ -75,8 +78,11 @@ DRAWING = 'Drawings/A3-NTC-padstack-followup.png'
 RFQ_GUIDE = ROOT / 'docs/manufacturing/a3-ntc-factory-rfq.md'
 
 
-def audit_variant(cli, source, work, files, *, lands, routes, small_lot=False):
-    stage(work, source, lands=lands, routes=routes)
+def audit_variant(cli, source, work, files, *, lands, routes, aux_feed=False, small_lot=False):
+    if aux_feed:
+        stage_aux_feed(work, source)
+    else:
+        stage(work, source, lands=lands, routes=routes)
     prefix = 'Small-Lot/' if small_lot else ''
     board_path = work / PCB
     export_checks(cli, board_path.with_suffix(''), work)
@@ -128,7 +134,44 @@ def render_changes(before, after, evidence):
     return svg_to_bytes(svg_string=svg, width=1580)
 
 
-def build(cli, baseline, work, output, *, inner_signal=False):
+def render_aux_feed(before, after, old_board, new_board):
+    from resvg_py import svg_to_bytes
+
+    bg = '#142536'
+    panels = []
+    for i, (title, cam, board) in enumerate((('Previous · variable-width segments', before, old_board),
+                                           ('Revised · 0.22 mm trace and three pours', after, new_board))):
+        x = 16 + i * 382
+        plot = GerberFile.from_string(cam['CAM/x61_accel-In5_Cu.gbr'].decode('ascii'))
+        layer = board.GetLayerID('In5.Cu')
+        copper = union_all([polyset(zone.GetFilledPolysList(layer)) for zone in board.Zones()
+                            if zone.GetNetname() == AUX_NET and zone.IsOnLayer(layer)])
+        # KiCad applies the net attribute to stroked artwork, but can omit it on filled regions.
+        regions = []
+        for part in plot.objects:
+            if not isinstance(part, Region) or not part.polarity_dark:
+                continue
+            assert part.unit == MM
+            polygon = Polygon([(x, -y) for x, y in part.outline]).buffer(0)
+            if polygon.intersection(copper).area > 1e-8:
+                regions.append((part, polygon))
+        assert copper.symmetric_difference(union_all([polygon for _, polygon in regions])).area < 1e-6
+        selected = [part for part in plot.objects if isinstance(part, (Flash, Line))
+                    and isinstance(part.attrs, dict) and part.attrs.get('.N') == (AUX_NET,)]
+        selected.extend(part for part, _ in regions)
+        context = str(Tag('g', list(plot.svg_objects(fg='#526677', bg=bg))))
+        plot.objects = selected
+        route = str(Tag('g', list(plot.svg_objects(fg='#f4ac69', bg=bg))))
+        panels.append(f'<text x="{x}" y="28">{title}</text>'
+                      f'<svg x="{x}" y="47" width="364" height="580" viewBox="106.95 95.8 5.4 7.8">'
+                      f'<g transform="scale(1,-1)">{context}{route}</g></svg>')
+    return svg_to_bytes(svg_string=('<svg xmlns="http://www.w3.org/2000/svg" width="778" height="650">'
+                                   f'<rect width="778" height="650" fill="{bg}"/>'
+                                   '<g fill="#eef4fa" font-family="sans-serif" font-size="17">'
+                                   + ''.join(panels) + '</g></svg>'), width=1200)
+
+
+def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False):
     with ZipFile(baseline) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     old_cam = {name: data for name, data in files.items() if name.startswith('CAM/')}
@@ -137,14 +180,14 @@ def build(cli, baseline, work, output, *, inner_signal=False):
     previous = work / 'previous.kicad_pcb'
     previous.write_bytes(files[PCB])
     lands, routes = (INNER_SIGNAL_LANDS, INNER_SIGNAL_ROUTES) if inner_signal else (LANDS, ROUTES)
-    changed_plots = {'x61_accel-' + layer.replace('.', '_') + '.gbr'
-                     for layers in lands.values() for layer in layers}
-    board_path = audit_variant(cli, baseline, work / 'base', files, lands=lands, routes=routes)
+    changed_plots = ({'x61_accel-In5_Cu.gbr'} if aux_feed else
+                     {'x61_accel-' + layer.replace('.', '_') + '.gbr' for layers in lands.values() for layer in layers})
+    board_path = audit_variant(cli, baseline, work / 'base', files, lands=lands, routes=routes, aux_feed=aux_feed)
     small = work / 'small-lot-source.zip'
     contents = {name.removeprefix('Small-Lot/'): data for name, data in files.items()
                 if name.startswith('Small-Lot/Hardware/')}
     small.write_bytes(zip_bytes(contents))
-    audit_variant(cli, small, work / 'small-lot', files, lands=lands, routes=routes, small_lot=True)
+    audit_variant(cli, small, work / 'small-lot', files, lands=lands, routes=routes, aux_feed=aux_feed, small_lot=True)
 
     coppers = {}
     for name, data in old_cam.items():
@@ -168,12 +211,14 @@ def build(cli, baseline, work, output, *, inner_signal=False):
 
     board = pcb.LoadBoard(str(board_path))
     before = pcb.LoadBoard(str(previous))
-    assert {row['id'] for row in off_angle_tracks(before, .002)} == {row['id'] for row in off_angle_tracks(board, .002)}
+    angles = [{row['id'] for row in off_angle_tracks(pcb_board, .002)} for pcb_board in (before, board)]
+    assert angles[1] <= angles[0] if aux_feed else angles[1] == angles[0]
     def corners(candidate):
         return {(r['layer'], r['net'], tuple(r['point_mm']), r['turn_deg']) for r in sharp_track_joins(candidate)}
 
     assert corners(board) <= corners(before)
-    edits = json.loads((work / 'base/edits.json').read_bytes())
+    edits = ({'changes': [], 'aux_2v5_feed': inspect_aux_feed(board), 'off_angle_segment_counts': list(map(len, angles))}
+             if aux_feed else json.loads((work / 'base/edits.json').read_bytes()))
     report = {'native': {'ERC': 0, 'DRC': 0, 'unconnected': 0, 'parity': 0, 'sheets': 18},
               **edits, 'gerber': verify_copper(board, coppers, old_cam, edits),
               'environment': compare_environment(audit_environment(previous), audit_environment(board_path))}
@@ -223,7 +268,10 @@ def build(cli, baseline, work, output, *, inner_signal=False):
     report['ring_screen'] = [next(r for r in e['board_copper_scenarios']
                                  if r['additional_tool_diameter_um'] == 32) for e in (old_envelope, envelope)]
     old_ring, new_ring = report['ring_screen']
-    assert new_ring['via_annular_ring'][0]['type_vii_count'] < old_ring['via_annular_ring'][0]['type_vii_count']
+    if aux_feed:
+        assert new_ring['via_annular_ring'] == old_ring['via_annular_ring']
+    else:
+        assert new_ring['via_annular_ring'][0]['type_vii_count'] < old_ring['via_annular_ring'][0]['type_vii_count']
     assert new_ring['minimum_inner_hole_to_foreign_copper_mm'] >= old_ring['minimum_inner_hole_to_foreign_copper_mm']
     edge = audit_edge(staging, board_path)
     for field in ('outline_mm', 'bevel_spans_cam_X_mm', 'key_profile_cam', 'faces', 'plated_USB_slots_CAD_mm'):
@@ -247,9 +295,13 @@ def build(cli, baseline, work, output, *, inner_signal=False):
     files[f'Coupon/{NAME}.zip'] = coupon
     files['Drawings/A3-NTC-C2-section-map.png'] = image
     files['Drawings/A3-NTC-compensated-hole-spacing.svg'] = render_map(board, rows, envelope)
-    drawing, proof = (('Drawings/A3-NTC-inner-signal-lands.png', 'Checks/A3-NTC-inner-signal-lands.json')
-                      if inner_signal else (DRAWING, PROOF))
-    files[drawing] = render_changes(old_cam, files, report)
+    if aux_feed:
+        drawing, proof = 'Drawings/A3-NTC-aux-feed.png', 'Checks/A3-NTC-aux-feed.json'
+        files[drawing] = render_aux_feed(old_cam, files, before, board)
+    else:
+        drawing, proof = (('Drawings/A3-NTC-inner-signal-lands.png', 'Checks/A3-NTC-inner-signal-lands.json')
+                          if inner_signal else (DRAWING, PROOF))
+        files[drawing] = render_changes(old_cam, files, report)
     files[proof] = json_bytes(report)
     files['START-HERE-A3-NTC-RFQ.md'] = RFQ_GUIDE.read_bytes()
     output.write_bytes(zip_bytes(files))
@@ -264,9 +316,12 @@ if __name__ == '__main__':
     cli.add_argument('work', type=Path)
     cli.add_argument('output', type=Path)
     cli.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
-    cli.add_argument('--inner-signal', action='store_true', help='Apply the later three-site signal-layer revision')
+    variant = cli.add_mutually_exclusive_group()
+    variant.add_argument('--inner-signal', action='store_true', help='Apply the later three-site signal-layer revision')
+    variant.add_argument('--aux-feed', action='store_true', help='Replace the In5 AUX_2V5 variable-width feed')
     args = cli.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     assert args.baseline.resolve() != args.output.resolve()
-    build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve(), inner_signal=args.inner_signal)
+    build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve(),
+          inner_signal=args.inner_signal, aux_feed=args.aux_feed)
