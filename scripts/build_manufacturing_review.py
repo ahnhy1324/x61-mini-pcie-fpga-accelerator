@@ -140,10 +140,12 @@ def main():
     b110 = json.loads(b110_path.read_text(encoding='utf-8'))
     assert [lot['boards'] for lot in b110['lots']] == [5, 10, 20]
     ntc_path = ROOT/'docs/data/a3-ntc-first-article-budget.json'
-    ntc = json.loads(ntc_path.read_text(encoding='utf-8'))['boards']['A3']
+    ntc_data = json.loads(ntc_path.read_text(encoding='utf-8'))
+    ntc = ntc_data['boards']['A3']
     assert ntc['placements'] == 286 and [lot['quantity'] for lot in ntc['lots']] == [5, 10, 20]
     for lot in ntc['lots']:
         del lot['lines']
+    ntc['smallLot'] = ntc_data['small_lot']['lots']
     budget_sources = [b110_path, spi_budget_path, ntc_path, ROOT/'docs/manufacturing/current-bom-price-observations.json',
                       ROOT/'docs/manufacturing/b1-9-price-observations.json',
                       *(ROOT/'review'/path for path, _ in PACKAGES.values())]

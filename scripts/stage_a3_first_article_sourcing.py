@@ -22,16 +22,19 @@ SCHEMATICS = {
 TX_REPLACEMENTS = {ref: REPLACEMENTS[ref] for ref in ('R110', 'R111')}
 
 
-def revised_fields(part):
+def revised_fields(part, *, height_key=None):
     _, mpn, value, maker, datasheet = part
-    return {'Value': value, 'MPN': mpn, 'Manufacturer': maker, 'Datasheet': datasheet}
+    result = {'Value': value, 'MPN': mpn, 'Manufacturer': maker, 'Datasheet': datasheet}
+    if height_key and mpn == REPLACEMENTS['R9'][1]:
+        result[height_key] = '0.40'
+    return result
 
 
-def stage(output, *, tx_only=False, usb_only=False):
+def stage(output, *, tx_only=False, usb_only=False, source=SOURCE):
     from stage_card_serdes_compact_filter import update_schematic
 
     parts = {'R131': R131_TRIAL} if usb_only else TX_REPLACEMENTS if tx_only else REPLACEMENTS
-    with ZipFile(SOURCE) as archive:
+    with ZipFile(source) as archive:
         for name in archive.namelist():
             if name.startswith(('Hardware/Card/', 'review/3d/vendor/')) and not name.endswith('/'):
                 target = output / name
@@ -40,7 +43,7 @@ def stage(output, *, tx_only=False, usb_only=False):
     hardware = output / 'Hardware/Card'
     sheets = {'source_selection': ('R131',)} if usb_only else SCHEMATICS
     for sheet, refs in sheets.items():
-        changed = {ref: revised_fields(parts[ref]) for ref in refs if ref in parts}
+        changed = {ref: revised_fields(parts[ref], height_key='HeightMax') for ref in refs if ref in parts}
         if not changed:
             continue
         target = hardware / f'{sheet}.kicad_sch'
@@ -86,7 +89,7 @@ def stage(output, *, tx_only=False, usb_only=False):
             expected = 'Value' if ref == 'U1' else 'MPN'
             assert f'(property "{expected}" "{parts[ref][0]}"' in block
         revised = block
-        for key, value in revised_fields(parts[ref]).items():
+        for key, value in revised_fields(parts[ref], height_key='HeightMax_mm').items():
             revised, count = re.subn(rf'(\(property "{key}" ")[^"]*"', rf'\g<1>{value}"', revised)
             if usb_only and count == 0 and key in ('Manufacturer', 'MPN'):
                 new_field = (f'(property "{key}" "{value}" (at 0 0 0) (layer "F.Fab") '

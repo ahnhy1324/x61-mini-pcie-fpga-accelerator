@@ -18,12 +18,20 @@
 
 ## 수량별 예산
 
-| 수량 | PCB·한국 운임 이력 | 양면 실장비 모델 | 부품비 모델 | 합계 |
-| ---: | ---: | ---: | ---: | ---: |
-| 5장 | $968.58 | $296.97–313.80 | $541.04–591.85 | **$1,806.59–1,874.23** |
-| 10장 | $976.25 | $356.01–372.84 | $951.40–1,062.88 | **$2,283.66–2,411.97** |
-| 20장 | $991.58 | $410.09–426.92 | $1,865.38–2,091.18 | **$3,267.05–3,509.68** |
+| 수량 | PCB·한국 운임 이력 | 양면 실장비 모델 | 기본 부품비 모델¹ | 기본 조합 합계¹ | 소량 실장 조합 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 5장 | $968.58 | $296.97–313.80 | $543.76–584.82 | $1,809.31–1,867.20 | **$1,839.98–1,897.87** |
+| 10장 | $976.25 | $356.01–372.84 | $952.46–1,044.44 | $2,284.72–2,393.53 | **$2,345.16–2,453.97** |
+| 20장 | $991.58 | $410.09–426.92 | $1,867.51–2,054.31 | $3,269.18–3,472.81 | **$3,390.06–3,593.69** |
 
 베어보드와 운임은 2026-12-05 같은 외곽·적층의 PCBWay 공개 계산값이다. 실장비는 JLCPCB Standard 요율, 지그 두 개, 98개 공용 피더 또는 면별 합계 109회, 장당 X-ray 20개를 적용했다. 부품비는 현재 NTC BOM을 기준으로 공통 부품 관측가, 열회로 전용 부품의 공개 소량 단가와 일부 품목의 예산 가정을 합산했다. 주문 시 부가세·관세, 공정 추가비, 쿠폰 및 계측, 특수 스텐실·조립 취급, 부품 배송·로딩 여유, 전체 릴 구매비를 별도로 확인한다. 이 범위는 제작사가 NTC판에 회신한 견적을 포함하지 않는다. [수량별 산출 근거](../data/a3-ntc-first-article-budget.json) · [PCB·운임 이력](quote-observations.json) · [JLCPCB 실장비 요율](https://jlcpcb.com/help/article/pcb-assembly-price)
 
-U45 `TLV1812DSGR`의 정확한 2 × 2 mm WSON 소량 재고와 가격은 견적 확인 항목이다. 같은 비교기의 VSSOP 소량 가격을 참고해 WSON 한 개당 $1.05–3.00을 배정했다. 두 패키지는 랜드가 다르다. 열회로의 일부 0402 저항은 개당 $0.05–0.20을 예산에 반영했다. TH1, U44와 신규 커패시터에는 동일 품번의 공개 소량 단가를 적용했다. [TI U45 WSON](https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR) · [VSSOP 가격 참고](https://www.digikey.com/en/products/detail/texas-instruments/TLV1812DGKR/22106797) · [DigiKey TH1](https://www.digikey.com/en/products/detail/murata-electronics/NCU15WF104F6SRC/13693243)
+¹ 기본 조합에는 정밀저항 3품번의 구매비가 빠져 있다. 기존에 관측된 최소 릴 바스켓을 모두 구매하면 세 품번에 $7,704.62가 별도로 든다. 기본 U1 `LFE5UM-25F-8BG381C`는 DigiKey와 Mouser 공개 자료에서 비재고와 공장 납기 40주를 표시한다. 기본 FPGA 가격은 구매 가능 수량을 확보하기 전의 모델이다. [기본 U1 DigiKey](https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-8BG381C/5358097) · [기본 U1 Mouser](https://www.mouser.com/en/ProductDetail/Lattice/LFE5UM-25F-8BG381C?qs=SElPoaY2y5J82lO7tUZJGA%3D%3D)
+
+U45 `TLV1812DSGR`는 DigiKey 싱가포르의 공개 스냅샷에 920개, 컷테이프 코드 `296-TLV1812DSGRCT-ND`, 1개 S$2.06, 10개부터 개당 S$1.495로 표시됐다. 2026-12-10 ECB 교차환율을 써서 USD 예산에 넣었다. 해당 스냅샷과 별도로 한국 공급 수량·납기는 확인이 필요하다. 일부 0402 저항은 개당 $0.05–0.20을 배정했다. TH1, U44와 신규 커패시터에는 동일 품번 공개 단가를 적용했다. [DigiKey U45 WSON](https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545) · [ECB 기준환율](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261210.pdf)
+
+## 소량 실장 조합의 검증 조건
+
+`Small-Lot/`의 18장 회로도와 KiCad 프로젝트는 U1을 산업용 −7I로, R9를 Panasonic 8.66 kΩ ±0.10%·±10 ppm/°C로 바꾼다. U43의 SERDES·TX 분압 저항 네 개에는 Vishay 2.70 kΩ·2.40 kΩ, ±0.10%·±10 ppm/°C를 적용한다. 두 채널의 명목 저전압 차단점은 1.0625 V다. Mouser 공개 자료에 −7I 27개가 표시됐다. 한국 공급 수량과 리플로 여유분은 확인이 필요하다. 온도 검증 목표는 FPGA 접합 추정 상한 75°C로 적용한다. [Mouser U1 −7I](https://www.mouser.com/en/ProductDetail/Lattice/LFE5UM-25F-7BG381I?qs=SElPoaY2y5IcjkNtBRwM0g%3D%3D) · [A3 FPGA 핀맵과 속도 등급](../a3-fpga-ball-review.md#같은-핀맵의-구매-후보)
+
+별도 프로젝트에서 ERC·DRC·미연결·회로도 대조가 모두 0건이고, 논리 넷 429개와 실장 위치 286개, Gerber 15개 및 PTH/NPTH 가공 형상이 일치한다. 베어보드와 스텐실은 ZIP 상단 자료를 사용한다. 실장은 `Small-Lot/Assembly/`의 BOM과 CPL을 사용한다. 이전 60 Ω 전원 모델에서 저항 조합의 TX 부하 감시 여유는 초기 +1.580 mV, 1,000시간 저항 변화 민감도 +0.494 mV, 8,000시간 민감도 −0.079 mV다. 이 수치는 기존 수동 PDN과 접지 모델에서 저항 사양을 바꾼 계산이다. 이 조합으로 제작한 첫 장에서 CORE/TX 과도 전압, U43의 차단·복귀 및 −7I의 PCIe 반복 열거를 확인해야 한다. [분압·장기 민감도 모델](a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d) · [실물 부하 스텝 판정](../a3-b1-bring-up.md#11-v-부하-스텝-판정)

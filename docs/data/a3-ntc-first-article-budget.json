@@ -9,15 +9,15 @@
         {
           "quantity": 5,
           "parts_usd_range": [
-            541.04,
-            591.85
+            543.76,
+            584.82
           ],
           "historical_pcb_usd": 946.58,
           "historical_shipping_usd": 22.0,
           "assembly_model_usd": 296.97,
           "planning_usd_range": [
-            1806.59,
-            1874.23
+            1809.31,
+            1867.2
           ],
           "lines": [
             {
@@ -1276,11 +1276,13 @@
                 "U45"
               ],
               "required": 5,
-              "basis": "comparator_unconfirmed_supply_allowance",
-              "availability": "exact_wson_cut_tape_inventory_and_price_unconfirmed",
-              "source": "https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR",
-              "low_usd": 5.25,
-              "high_usd": 15.0
+              "basis": "exact_mpn",
+              "availability": "indexed_singapore_cut_tape_observation_not_reserved",
+              "source": "https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545",
+              "purchased": 5,
+              "unit_usd": 1.59325,
+              "low_usd": 7.97,
+              "high_usd": 7.97
             },
             {
               "mpn": "TMUX1574RSVR",
@@ -1503,15 +1505,15 @@
         {
           "quantity": 10,
           "parts_usd_range": [
-            951.4,
-            1062.88
+            952.46,
+            1044.44
           ],
           "historical_pcb_usd": 954.25,
           "historical_shipping_usd": 22.0,
           "assembly_model_usd": 356.01,
           "planning_usd_range": [
-            2283.66,
-            2411.97
+            2284.72,
+            2393.53
           ],
           "lines": [
             {
@@ -2770,11 +2772,13 @@
                 "U45"
               ],
               "required": 10,
-              "basis": "comparator_unconfirmed_supply_allowance",
-              "availability": "exact_wson_cut_tape_inventory_and_price_unconfirmed",
-              "source": "https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR",
-              "low_usd": 10.5,
-              "high_usd": 30.0
+              "basis": "exact_mpn",
+              "availability": "indexed_singapore_cut_tape_observation_not_reserved",
+              "source": "https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545",
+              "purchased": 10,
+              "unit_usd": 1.15627,
+              "low_usd": 11.56,
+              "high_usd": 11.56
             },
             {
               "mpn": "TMUX1574RSVR",
@@ -2997,15 +3001,15 @@
         {
           "quantity": 20,
           "parts_usd_range": [
-            1865.38,
-            2091.18
+            1867.51,
+            2054.31
           ],
           "historical_pcb_usd": 969.58,
           "historical_shipping_usd": 22.0,
           "assembly_model_usd": 410.09,
           "planning_usd_range": [
-            3267.05,
-            3509.68
+            3269.18,
+            3472.81
           ],
           "lines": [
             {
@@ -4264,11 +4268,13 @@
                 "U45"
               ],
               "required": 20,
-              "basis": "comparator_unconfirmed_supply_allowance",
-              "availability": "exact_wson_cut_tape_inventory_and_price_unconfirmed",
-              "source": "https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR",
-              "low_usd": 21.0,
-              "high_usd": 60.0
+              "basis": "exact_mpn",
+              "availability": "indexed_singapore_cut_tape_observation_not_reserved",
+              "source": "https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545",
+              "purchased": 20,
+              "unit_usd": 1.15627,
+              "low_usd": 23.13,
+              "high_usd": 23.13
             },
             {
               "mpn": "TMUX1574RSVR",
@@ -4555,6 +4561,49 @@
   "b1_price_observed_on": "2026-12-11",
   "additional_price_observations": [
     {
+      "mpn": "TLV1812DSGR",
+      "source": "https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545",
+      "sku": "296-TLV1812DSGRCT-ND",
+      "stock_display": 920,
+      "tiers_sgd": [
+        [
+          1,
+          "2.06"
+        ],
+        [
+          10,
+          "1.495"
+        ],
+        [
+          25,
+          "1.3564"
+        ]
+      ],
+      "fx": {
+        "date": "2026-12-10",
+        "usd_per_eur": "1.0855",
+        "sgd_per_eur": "1.4035",
+        "source": "https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261210.pdf"
+      },
+      "tiers_usd": [
+        [
+          1,
+          "1.59325"
+        ],
+        [
+          10,
+          "1.15627"
+        ],
+        [
+          25,
+          "1.04907"
+        ]
+      ],
+      "minimum": 1,
+      "multiple": 1,
+      "availability": "indexed_singapore_cut_tape_observation_not_reserved"
+    },
+    {
       "mpn": "C0603X7S1A104K030BC",
       "source": "https://www.digikey.com/en/products/detail/tdk/C0603X7S1A104K030BC/3648561",
       "tiers_usd": [
@@ -4667,19 +4716,6 @@
   "additional_price_allowances": [
     {
       "mpns": [
-        "TLV1812DSGR"
-      ],
-      "unit_usd_range": [
-        "1.05",
-        "3.00"
-      ],
-      "basis": "comparator_unconfirmed_supply_allowance",
-      "availability": "exact_wson_cut_tape_inventory_and_price_unconfirmed",
-      "source": "https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR",
-      "price_reference_only": "https://www.digikey.com/en/products/detail/texas-instruments/TLV1812DGKR/22106797"
-    },
-    {
-      "mpns": [
         "RT0402BRD07180KL",
         "RT0402BRD0757K6L",
         "RT0402BRD0710KL",
@@ -4698,5 +4734,122 @@
   ],
   "ntc_price_observed_on": "2026-12-11",
   "pcb_benchmark_observed_on": "2026-12-05",
-  "price_scope": "PCBWay historical board and freight allowance for previous A3. JLCPCB Standard fee model for comparison and catalog/allowance parts. Factory premium, handling, coupons, customs and full-reel obligations excluded."
+  "price_scope": "PCBWay historical board and freight allowance for previous A3. JLCPCB Standard fee model for comparison and catalog/allowance parts. Factory premium, handling, coupons, customs and full-reel obligations excluded.",
+  "small_lot": {
+    "status": "engineering_quote_only_pending_power_and_pcie_validation",
+    "common_CAM": true,
+    "catalog_observations": {
+      "LFE5UM-25F-7BG381I": {
+        "source": "https://www.digikey.com/en/products/detail/lattice-semiconductor-corporation/LFE5UM-25F-7BG381I/5358096",
+        "currency": "USD",
+        "stock_display": 30,
+        "tiers": [
+          [
+            1,
+            38.39
+          ],
+          [
+            25,
+            33.44
+          ]
+        ]
+      },
+      "ERA-2ARB8661X": {
+        "source": "https://www.digikey.com/en/products/detail/panasonic-industry/ERA-2ARB8661X/5695901",
+        "currency": "USD",
+        "tiers": [
+          [
+            1,
+            0.53
+          ],
+          [
+            10,
+            0.44
+          ],
+          [
+            25,
+            0.408
+          ]
+        ]
+      },
+      "TNPW04022K70BYEP": {
+        "source": "https://www.mouser.com/en/c/passive-components/resistors/?maximum+operating+temperature=%2B+155+C&packaging=Cut+Tape&temperature+coefficient=10+PPM+%2F+C&tolerance=0.1+%25",
+        "currency": "USD",
+        "stock_display": 2674,
+        "tiers": [
+          [
+            1,
+            0.62
+          ],
+          [
+            10,
+            0.55
+          ]
+        ]
+      },
+      "TNPW04022K40BYEP": {
+        "source": "https://www.digikey.com/en/products/detail/vishay-dale/TNPW04022K40BYEP/18891210",
+        "currency": "USD",
+        "stock_display": 1000,
+        "tiers": [
+          [
+            1,
+            0.62
+          ],
+          [
+            10,
+            0.517
+          ],
+          [
+            50,
+            0.453
+          ]
+        ]
+      }
+    },
+    "lots": [
+      {
+        "quantity": 5,
+        "increment_usd": 30.67,
+        "replacement_parts_usd": {
+          "LFE5UM-25F-7BG381I": 191.95,
+          "ERA-2ARB8661X": 2.65,
+          "TNPW04022K70BYEP": 5.5,
+          "TNPW04022K40BYEP": 5.17
+        },
+        "planning_usd_range": [
+          1839.98,
+          1897.87
+        ]
+      },
+      {
+        "quantity": 10,
+        "increment_usd": 60.44,
+        "replacement_parts_usd": {
+          "LFE5UM-25F-7BG381I": 383.9,
+          "ERA-2ARB8661X": 4.4,
+          "TNPW04022K70BYEP": 11.0,
+          "TNPW04022K40BYEP": 10.34
+        },
+        "planning_usd_range": [
+          2345.16,
+          2453.97
+        ]
+      },
+      {
+        "quantity": 20,
+        "increment_usd": 120.88,
+        "replacement_parts_usd": {
+          "LFE5UM-25F-7BG381I": 767.8,
+          "ERA-2ARB8661X": 8.8,
+          "TNPW04022K70BYEP": 22.0,
+          "TNPW04022K40BYEP": 20.68
+        },
+        "planning_usd_range": [
+          3390.06,
+          3593.69
+        ]
+      }
+    ]
+  }
 }

@@ -2,25 +2,34 @@
 
 import argparse
 from collections import Counter
+from decimal import Decimal
 from hashlib import sha256
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 import json
+import csv
+import warnings
 
 import pcbnew as pcb
 
 from check_a3_fabrication_edge import audit
-from check_a3_drill_envelope import measure, render_map, summary
+from check_a3_drill_envelope import ExcellonFile, measure, render_map, summary
+from check_a3_first_article_sourcing import REPLACEMENTS, analyze as analyze_small_lot
+from check_card_core_monitor_connectivity import read_netlist
 from build_card_rfq import csv_bytes
 from check_a3_ntc_routes import high_speed
 from calculate_assembly_cost import scan
 from card_stack_display import read_stack
-from current_manufacturing_budget import build as budget, cents, csv_rows, current_parts, estimate_assembly, read, usd
+from current_manufacturing_budget import (
+    build as budget, cents, csv_rows, current_parts, estimate_assembly, line_price, read, usd,
+)
 from gerbonara import GerberFile
-from gerbonara.graphic_objects import Flash
+from gerbonara.graphic_objects import Flash, Region
 from gerbonara.utils import MM
+from stage_a3_first_article_sourcing import export_checks, stage
+from stage_a3_ntc_push_pull import connections
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +40,19 @@ SPI = ROOT / 'review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip'
 PCB = 'Hardware/Card/x61_accel.kicad_pcb'
 BOM = 'A3-NTC-BOM-QUOTATION.csv'
 CPL = 'A3-NTC-CPL-QUOTATION.csv'
+U45_SGD = ((1, '2.06'), (10, '1.495'), (25, '1.3564'))
+U45_FX = {
+    'date': '2026-12-10', 'usd_per_eur': '1.0855', 'sgd_per_eur': '1.4035',
+    'source': 'https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261210.pdf',
+}
+U45_OBSERVATION = {
+    'mpn': 'TLV1812DSGR',
+    'source': 'https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545',
+    'sku': '296-TLV1812DSGRCT-ND', 'stock_display': 920, 'tiers_sgd': U45_SGD, 'fx': U45_FX,
+    'tiers_usd': [[start, str((usd(price) * usd(U45_FX['usd_per_eur']) / usd(U45_FX['sgd_per_eur']))
+                              .quantize(Decimal('.00001')))] for start, price in U45_SGD],
+    'minimum': 1, 'multiple': 1, 'availability': 'indexed_singapore_cut_tape_observation_not_reserved',
+}
 
 
 def catalog_price(mpn, product, tiers):
@@ -40,6 +62,7 @@ def catalog_price(mpn, product, tiers):
 
 
 PRICE_OBSERVATIONS = (
+    U45_OBSERVATION,
     catalog_price('C0603X7S1A104K030BC', 'tdk/C0603X7S1A104K030BC/3648561',
                   [[1, '.11'], [10, '.043'], [50, '.0292']]),
     catalog_price('GRM1555C1H331FA01D', 'murata-electronics/GRM1555C1H331FA01D/3845430',
@@ -50,11 +73,6 @@ PRICE_OBSERVATIONS = (
                   [[1, '1.07'], [10, '.77'], [25, '.6948']]),
 )
 ALLOWANCES = (
-    {'mpns': ['TLV1812DSGR'], 'unit_usd_range': ['1.05', '3.00'],
-     'basis': 'comparator_unconfirmed_supply_allowance',
-     'availability': 'exact_wson_cut_tape_inventory_and_price_unconfirmed',
-     'source': 'https://www.ti.com/product/TLV1812/part-details/TLV1812DSGR',
-     'price_reference_only': 'https://www.digikey.com/en/products/detail/texas-instruments/TLV1812DGKR/22106797'},
     {'mpns': ['RT0402BRD07180KL', 'RT0402BRD0757K6L', 'RT0402BRD0710KL',
               'RT0402BRD0720KL', 'RT0402BRD07174KL', 'RT0402BRD07237KL', 'ERJ-2RKF4643X'],
      'unit_usd_range': ['.05', '.20'], 'availability': 'representative_cut_tape_price_allowance',
@@ -78,6 +96,12 @@ def bga_flashes(data, attribute):
     art = GerberFile.from_string(data.decode('ascii'))
     return Counter(repr(item.converted(MM)) for item in art.objects
                    if isinstance(item, Flash) and item.attrs.get(attribute, ('',))[0] == 'U1')
+
+
+def plotted_geometry(data, parser):
+    plot = parser.from_string(data.decode('ascii'))
+    return Counter(repr((item.outline, item.arc_centers, item.polarity_dark))
+                   if isinstance(item, Region) else repr(item.converted(MM)) for item in plot.objects)
 
 
 def cad_and_cam(files):
@@ -105,7 +129,86 @@ def cad_and_cam(files):
     return cam
 
 
-def build(output, budget_output):
+def add_small_lot_option(files, source, work, cli, cost):
+    """Check the alternate population against the same NTC fabrication files."""
+    option = work / 'small-lot'
+    project = stage(option, source=SOURCE)
+    artifacts = option / 'Checks'
+    artifacts.mkdir()
+    export_checks(cli, project, artifacts)
+    base_nets, base_parts = read_netlist(BytesIO(files['Checks/net.xml']))
+    new_nets, new_parts = read_netlist(artifacts / 'net.xml')
+    assert base_nets == new_nets and base_parts.keys() == new_parts.keys()
+    assert {ref for ref in new_parts if new_parts[ref] != base_parts[ref]} == REPLACEMENTS.keys()
+
+    # The plots can order apertures and object attributes differently.
+    # Compare actual drawing features and the size and shape of drill features.
+    for path in (artifacts / 'cam').iterdir():
+        if path.suffix == '.gbr':
+            suffix = path.name.removeprefix('x61_accel-')
+            name = ('Checks/Raw-' + suffix if suffix in ('F_Paste.gbr', 'B_Paste.gbr') else 'CAM/' + path.name)
+            assert plotted_geometry(files[name], GerberFile) == plotted_geometry(path.read_bytes(), GerberFile), suffix
+        elif path.suffix == '.drl':
+            with warnings.catch_warnings():
+                warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
+                assert plotted_geometry(files['CAM/' + path.name], ExcellonFile) == plotted_geometry(
+                    path.read_bytes(), ExcellonFile), path.name
+    assert sum(p.suffix == '.gbr' for p in (artifacts / 'cam').iterdir()) == 15
+    assert sum(p.suffix == '.drl' for p in (artifacts / 'cam').iterdir()) == 2
+
+    bom = csv_rows(source, BOM)
+    locations = csv_rows(source, CPL)
+    exported_cpl = {row['Ref']: row for row in csv.DictReader(
+        StringIO((artifacts / 'pos.csv').read_text(encoding='utf-8-sig')))}
+    assert set(exported_cpl) - {'J1', 'J2'} == {row['Ref'] for row in locations}
+    for row in bom:
+        ref = row['Reference']
+        if ref in REPLACEMENTS:
+            old, mpn, value, maker, data = REPLACEMENTS[ref]
+            assert row['Quote MPN'] == old
+            assert new_parts[ref] == (value, row['Footprint'], mpn)
+            row.update(Value=value, MPN=mpn, Manufacturer=maker,
+                       **{'Quote MPN': mpn, 'Quote MPN Source': data})
+    for row in locations:
+        if row['Ref'] in REPLACEMENTS:
+            row['Val'] = REPLACEMENTS[row['Ref']][2]
+        assert row == exported_cpl[row['Ref']], row['Ref']
+    for rows, name in ((bom, BOM), (locations, CPL)):
+        files['Small-Lot/Assembly/' + name] = csv_bytes(list(rows[0]), rows)
+    for path in (option / 'Hardware').rglob('*'):
+        if path.is_file() and path.suffix != '.kicad_prl':
+            files['Small-Lot/' + path.relative_to(option).as_posix()] = path.read_bytes()
+    for name in ('erc.json', 'drc.json', 'net.xml'):
+        files['Small-Lot/Checks/' + name] = (artifacts / name).read_bytes()
+    files['Small-Lot/A3-NTC-small-lot-schematic.pdf'] = (artifacts / 'A3-small-lot-schematic.pdf').read_bytes()
+    model = analyze_small_lot()
+    assert model['variants']['quote_as_built']['limiting_load_margin']['mV'] > 0
+    assert all(value > 0 for value in model['variants']['quote_as_built']['slow_fault_margin_mV'].values())
+    files['Small-Lot/Checks/A3-small-lot-power-model.json'] = json_bytes(model)
+    sources = {row['mpn']: next(offer for offer in row['offers'] if offer['currency'] == 'USD')
+               for row in read('current-bom-price-observations.json')['prototype_options']
+               if row['mpn'] in {part[1] for part in REPLACEMENTS.values()}}
+    lots = []
+    for lot in cost['boards']['A3']['lots']:
+        count = lot['quantity']
+        increments = Counter(part[1] for part in REPLACEMENTS.values())
+        fpga = next(row for row in lot['lines'] if row['references'] == ['U1'])
+        assert fpga['low_usd'] == fpga['high_usd']
+        part_cost = {mpn: line_price(sources[mpn]['tiers'], per * count)[2] for mpn, per in increments.items()}
+        delta = sum(part_cost.values()) - usd(fpga['low_usd'])
+        lots.append({'quantity': count, 'increment_usd': float(delta),
+                     'replacement_parts_usd': {mpn: float(price) for mpn, price in part_cost.items()},
+                     'planning_usd_range': [float(cents(usd(price) + delta)) for price in lot['planning_usd_range']]})
+    cost['small_lot'] = {'status': 'engineering_quote_only_pending_power_and_pcie_validation',
+                         'common_CAM': True, 'catalog_observations': sources, 'lots': lots}
+    files['Small-Lot/Checks/verification.json'] = json_bytes({
+        'same_logical_nets': len(new_nets), 'matching_fitted_placements': len(locations),
+        'matching_gerbers': 15, 'matching_drill_files': 2,
+        'fitted_changes': {ref: part[1] for ref, part in REPLACEMENTS.items()},
+    })
+
+
+def build(output, budget_output, cli):
     with ZipFile(SOURCE) as source, ZipFile(SPI) as prior:
         assert source.testzip() is None
         raw = {key: source.read(key) for key in source.namelist()}
@@ -202,6 +305,7 @@ def build(output, budget_output):
                         price_scope='PCBWay historical board and freight allowance for previous A3. '
                                     'JLCPCB Standard fee model for comparison and catalog/allowance parts. '
                                     'Factory premium, handling, coupons, customs and full-reel obligations excluded.')
+            add_small_lot_option(files, source, work, cli, cost)
         files['Checks/A3-NTC-configuration.json'] = json_bytes({
             'status': 'QUOTE_ONLY_SUPPLIER_CAM_AND_PHYSICAL_VALIDATION_PENDING',
             'copper_layers': 8, 'high_speed_route_objects_matched_to_spi': sum(all_routes.values()),
@@ -220,10 +324,11 @@ def build(output, budget_output):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     parser.add_argument('--output', type=Path, default=OUTPUT)
     parser.add_argument('--budget', type=Path, default=ROOT / 'docs/data/a3-ntc-first-article-budget.json')
     args = parser.parse_args()
-    drill, cost = build(args.output, args.budget)
+    drill, cost = build(args.output, args.budget, args.kicad_cli)
     print(json.dumps({k: drill[k] for k in ('tool_size_counts', 'excellon_holes_and_slots', 'board_copper_scenarios')},
                      indent=2))
     case = next(case for case in drill['scenarios'] if case['tool_diameter_mm'] == .182)
