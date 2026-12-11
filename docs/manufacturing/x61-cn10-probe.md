@@ -29,6 +29,8 @@ PCB의 `Pnn`은 X61 소켓 CN10의 핀 번호다. GND 패드 세 곳은 모두 G
 3. WWAN REFCLK는 메인보드 **TP85(+)·TP87(−)**에 저부하 차동 프로브를 사용한다. 위치는 실물 FRU와 보드 도면을 대조한다. **TP115는 -PLTRST_FAR**에 연결된다. CN10에 도달한 PERST#는 M1 TP4에서 읽는다. TP126은 상류 VCC3M 측정점이며 Q75 뒤 슬롯 전압은 M1의 P02/P24/P52에서 읽는다. [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78) · [CN10 회로 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)
 4. M1을 제거한 뒤 알려진 정상 PCIe 엔드포인트로 POST와 `lspci`를 기록한다. A3 실장 후에는 X61의 TP85/TP87과 카드의 **U7.2(F.Cu, PERST_N)** 또는 계측용 통과 픽스처를 사용한다. 부하 전압과 리셋·클럭은 같은 부팅에서 기록한다. M1 결과로 슬롯의 전류 능력이나 Gen1 링크를 판정하지 않는다. [A3·B1 기동 절차](../a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인) · [60 Ω 초도판 접점별 부하 계산](../host-validation.md#60-ω-초도판-33-v-공급-여유)
 
+오실로스코프 채널이 충분하면 TP126의 상류 VCC3M과 TP1·TP5·TP8 중 한 곳의 Q75 후단 전압을 TP4와 함께 기록한다. 이 조합은 상류 공급, 슬롯 스위치, PERST#의 시간차를 구분한다. A3 장착 시험에서는 슬롯 후단을 카드 C134.1–.2에서 다시 측정한다. [X61의 Q75와 ICH8 리셋 경로](../power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
+
 ## A3 장착 기준면 확인
 
 M1의 접점 끝단·키·홈과 두 체결홀로 X61 소켓과 스탠드오프의 기준면을 잡고, A3 실장 부품의 간격은 60 Ω A3 검사 STEP과 양면 도면에서 대조한다. M1에는 A3 뒤쪽의 USB-C 절개와 실장 부품이 없다. [착좌·기울기 검사 도면 및 실측 기록표](../a3-x61-fit.md#x61-실물-검사-위치와-판정-기준)

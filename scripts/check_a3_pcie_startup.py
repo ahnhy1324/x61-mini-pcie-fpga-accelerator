@@ -36,6 +36,9 @@ SPI_NETS = {
 CFG_LOW_RESISTOR_MPN = 'RC0402FR-07470RL'
 CFG_LOW_REFS = ('R17', 'R19')
 COMPACT_FLASH_MPN = 'W25Q32JWUUIQ'
+FAST_CT_MPN = 'GRM0335C1E331GA01D'
+FAST_CT_VALUE = '330p 25V C0G 2%'
+FAST_CT_REFS = ('C140', 'C143', 'C146')
 SPI_PULLUP_MPN = 'RC0402FR-0710KL'
 A3_QUOTE_BEADS = ('FB3', 'FB4', 'FB5')
 CAPACITORS = {
@@ -256,10 +259,18 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
         if require_updated_straps and (ref in dnp or
                                        (resistance(parts, ref), parts[ref][2]) != (470, CFG_LOW_RESISTOR_MPN)):
             raise ValueError(f'{ref}: expected fitted 470 Ω CFGMDN pull-down')
+    fast_ct = any(parts[ref][2] == FAST_CT_MPN for ref in FAST_CT_REFS)
+    if fast_ct and (not compact_flash or thermal_window):
+        raise ValueError('330 pF timer trial requires the compact-flash A3 without U46')
+    downstream_nf, downstream_tolerance = (.330, .02) if fast_ct else (1, .05)
     timing_parts = {}
     for net, (pin, capacitors) in CAPACITORS.items():
         connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
         for ref, (mpn, pf) in capacitors.items():
+            if fast_ct and ref in FAST_CT_REFS:
+                mpn, pf = FAST_CT_MPN, 330
+                if parts[ref][0] != FAST_CT_VALUE:
+                    raise ValueError(f'{ref}: expected value {FAST_CT_VALUE}, observed {parts[ref][0]}')
             require_pins(nets, 'GND', {f'{ref}.2'})
             if parts[ref][2] != mpn:
                 raise ValueError(f'{ref}: expected {mpn}, observed {parts[ref][2]}')
@@ -289,7 +300,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
                           'corner_release_max_v': thresholds['maximum_release']}
     input_cap_nf = sum(row['capacitance_pf'] for row in timing_parts.values()
                        if row['net'] == 'CT_VIN_MONITOR' and row['fitted']) / 1000
-    timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf)
+    timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf,
+                            downstream_nominal_nF=downstream_nf, downstream_tolerance=downstream_tolerance)
     del timing['tmp302_typical_startup_ms']
     sensor_valid_min, sensor_valid_max = 20, 35  # TMP303 짠7.5, after U42 VS crosses 1.4 V.
     later_stages = timing['serial_subtotal_with_u43_estimate_ms'] - timing['u20_input_model_max_ms']
@@ -313,7 +325,9 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
                         'voltage_ceiling_basis': 'TMP303C recommended operating supply maximum'},
         'timer_model_ms': {
             **{key: value for key, value in timing.items() if not key.startswith('serial_subtotal')},
-            'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [.5 + c / .242 for c in (input_cap_nf, 1, 1)],
+            'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [
+                .5 + c / .242 for c in (input_cap_nf, downstream_nf, downstream_nf)
+            ],
             'u43_nominal_estimate_ms': 470 / 83,
             'tmp303_first_conversion_ms_after_1p4v': [sensor_valid_min, sensor_valid_max],
             'stages_after_input_ok_model_ms': later_stages,
@@ -385,21 +399,29 @@ def inspect_b1(nets, parts, xml):
             'supply_paths': {name: require_pins(by_name, name, pins) for name, pins in supplies.items()}}
 
 
-def audit(cli, a3_project=None, a3_quote=A3_QUOTE):
+def audit(cli, a3_project=None, a3_quote=None):
     result = {}
     with TemporaryDirectory() as temp:
+        staging = Path(temp)
+        if a3_quote is not None and a3_project is None:
+            with ZipFile(a3_quote) as release:
+                members = [name for name in release.namelist()
+                           if name.startswith('Hardware/Card/') and not name.endswith('/')]
+                release.extractall(staging, members)
         for key, project in PROJECTS.items():
             if key == 'A3' and a3_project is not None:
                 project = a3_project.resolve().with_suffix('')
                 if not project.is_relative_to(ROOT):
                     raise ValueError('Extract the A3 KiCad project inside the repository before auditing')
-            xml = Path(temp) / (key + '.xml')
+            elif key == 'A3' and a3_quote is not None:
+                project = staging / 'Hardware/Card/x61_accel'
+            xml = staging / (key + '.xml')
             subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
                             str(project.with_suffix('.kicad_sch'))], check=True)
             live = xml.read_bytes()
-            archive, member = ((a3_quote, 'Checks/net.xml') if key == 'A3'
+            archive, member = ((a3_quote or A3_QUOTE, 'Checks/net.xml') if key == 'A3'
                                else (B1_ENGINEERING, 'Verification/net.xml'))
-            if key != 'A3' or a3_project is None:
+            if key != 'A3' or a3_project is None or a3_quote is not None:
                 with ZipFile(archive) as release:
                     packaged = release.read(member)
                 packaged_nets, packaged_parts = read_netlist(BytesIO(packaged))
@@ -410,7 +432,8 @@ def audit(cli, a3_project=None, a3_quote=A3_QUOTE):
                     for ref in A3_QUOTE_BEADS:
                         if packaged_parts[ref] != ('MPZ1608Y600BTD25', live_parts[ref][1], 'MPZ1608Y600BTD25'):
                             raise ValueError(f'{key} {ref}: unexpected RFQ bead or footprint')
-                        live_parts[ref] = packaged_parts[ref]
+                        if a3_quote is None:
+                            live_parts[ref] = packaged_parts[ref]
                 if live_parts != packaged_parts:
                     raise ValueError(f'{key}: native and packaged part details differ')
                 if dnp_refs(packaged) != dnp_refs(live):
@@ -419,14 +442,18 @@ def audit(cli, a3_project=None, a3_quote=A3_QUOTE):
                 packaged = live
             nets, parts = read_netlist(BytesIO(packaged))
             if key == 'A3':
-                inspection = inspect_a3(nets, parts, dnp_refs(packaged), require_updated_straps=a3_project is None)
+                inspection = inspect_a3(nets, parts, dnp_refs(packaged),
+                                        require_updated_straps=a3_project is None or a3_quote is not None)
             else:
                 inspection = inspect_b1(nets, parts, packaged)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
             sources = sorted([*project.parent.glob('*.kicad_sch'), *project.parent.glob('*.kicad_sym'),
                               project.parent / 'sym-lib-table'])
+            source_base = staging if project.is_relative_to(staging) else ROOT
             result[key] = {
-                'schematic_sources_sha256': {p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in sources},
+                'schematic_sources_sha256': {
+                    p.relative_to(source_base).as_posix(): sha(p.read_bytes()) for p in sources
+                },
                 'pcb_sha256': sha(project.with_suffix('.kicad_pcb').read_bytes()),
                 'net_membership_sha256': sha(json.dumps(canonical, sort_keys=True).encode()),
                 'net_count': len(nets),
@@ -540,8 +567,8 @@ def main():
     hardware.add_argument('--kicad-cli', default='kicad-cli')
     hardware.add_argument('--a3-project', type=Path,
                           help='A3 KiCad project or root schematic extracted from a review ZIP')
-    hardware.add_argument('--a3-quote', type=Path, default=A3_QUOTE,
-                          help='A3 first-article archive to compare against the native project')
+    hardware.add_argument('--a3-quote', type=Path,
+                          help='A3 archive to verify against its own KiCad files or an explicit --a3-project')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)

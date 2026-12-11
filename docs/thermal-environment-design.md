@@ -4,7 +4,7 @@
 
 현행 저상형 A3는 U42 TMP303C와 U44 TPS3898A를 사용한다. 60°C 차단 / 50°C 복귀는 PCB 하면의 센서 U42에서 판단하는 첫 시제품의 명목 보호 설정이다. 실물 열저항, X61 내부 공기 온도, U42와 U1 접합의 온도차는 아직 측정하지 않았다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. 현행 넷리스트에 따른 차단과 기동은 U42·U44 절에서 다룬다. [60 Ω 초도판 KiCad·넷리스트·ERC/DRC](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [현행 기동 검사](data/a3-low-profile-pcie-startup-audit.json) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
-현행 타이머와 핀 검사는 `python scripts/check_a3_pcie_startup.py audit docs/data/a3-low-profile-pcie-startup-audit.json`으로 재생성한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다.
+최신 SPI 초도판은 `python scripts/check_a3_pcie_startup.py audit --a3-quote review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip startup-audit.json`으로 검증한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다. [열 보호를 적용한 냉간 부팅 비교](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 
 ## X61 장착 사용 사례
 

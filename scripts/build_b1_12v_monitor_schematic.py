@@ -256,15 +256,16 @@ def reference_schematic(libraries):
             '(lib_symbols\n' + '\n'.join(devices) + ')\n' + '\n'.join(items) + '\n(embedded_fonts no))\n'), local
 
 
-def replace_symbol_fields(text, ref, **values):
-    for match in re.finditer(r'\(symbol \(lib_id ', text):
-        block = _expression(text, match.start())
+def replace_symbol_fields(text, ref, *, footprint=False, **values):
+    start_pattern = r'\(footprint "' if footprint else r'\(symbol \(lib_id '
+    for match in re.finditer(start_pattern, text):
+        original = block = _expression(text, match.start())
         if f'(property "Reference" "{ref}"' in block:
             for name, value in values.items():
-                pattern = rf'(\(property "{name}" ")[^"]+'
+                pattern = rf'(\(property "{name}" ")[^"]*'
                 block, count = re.subn(pattern, lambda m: m[1]+value, block)
                 assert count == 1, (ref, name)
-            return text[:match.start()] + block + text[match.start()+len(_expression(text, match.start())):]
+            return text[:match.start()] + block + text[match.start()+len(original):]
     raise ValueError(ref)
 
 

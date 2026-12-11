@@ -8,9 +8,8 @@ import subprocess
 from zipfile import ZipFile
 
 from a3_usb_charge_overlap import R131_TRIAL
-from check_a3_first_article_sourcing import REPLACEMENTS
+from check_a3_first_article_sourcing import REPLACEMENTS, ROOT
 from repair_ipcd356_via_mask import repair
-from stage_card_serdes_compact_filter import ROOT, update_schematic
 from sync_card_metadata import _expression
 
 
@@ -29,6 +28,8 @@ def revised_fields(part):
 
 
 def stage(output, *, tx_only=False, usb_only=False):
+    from stage_card_serdes_compact_filter import update_schematic
+
     parts = {'R131': R131_TRIAL} if usb_only else TX_REPLACEMENTS if tx_only else REPLACEMENTS
     with ZipFile(SOURCE) as archive:
         for name in archive.namelist():

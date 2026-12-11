@@ -96,13 +96,15 @@ def check_review_nets(nets):
             'input_fault_pullup': 'R15.1 SELECTED_3V3'}
 
 
-def startup_timing(nets, supervisor_mr_pin='3', *, input_nominal_nF=12.4):
+def startup_timing(nets, supervisor_mr_pin='3', *, input_nominal_nF=12.4,
+                   downstream_nominal_nF=1, downstream_tolerance=.05):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
     input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
     input_max_ms = input_nominal_nF * (1 + .02 + temperature_fraction) * 1.299 / .235
-    u20_ct1_max_ms = (1 + .05 + temperature_fraction) * 1.299 / .245
-    aux_group_max_ms = (1 + .05 + temperature_fraction) * 1.299 / .235
+    downstream_max_nF = downstream_nominal_nF * (1 + downstream_tolerance + temperature_fraction)
+    u20_ct1_max_ms = downstream_max_nF * 1.299 / .245
+    aux_group_max_ms = downstream_max_nF * 1.299 / .235
     u8_max_ms = 1.750
     # Scale the ADI 1.5 nF test maximum and include C144 tolerance and temperature.
     u43_estimate_max_ms = math.ceil(100 * 24 * 470 / 1500 * (1 + .01 + temperature_fraction)) / 100

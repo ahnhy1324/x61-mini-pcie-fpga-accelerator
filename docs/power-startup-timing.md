@@ -1,14 +1,14 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. 이 비교로 호스트 타이밍 합격을 판정할 수 없다. [현행 분압 문턱·감지점·계측](a3-power-monitor-review.md) · [현행 A3·B1 넷리스트와 타이머 계산](data/a3-low-profile-pcie-startup-audit.json) · [현행 17장 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
+**현행 저상형 A3는 TMP303C의 첫 온도 변환과 U20의 입력 확인을 함께 기다린다.** U42는 VS 1.4 V 이후 20–35 ms, U20의 CT2는 2.2 nF에서 6.957–12.426 ms로 모델링된다. C166은 미실장이다. 두 시작점을 같게 놓고 더 늦은 조건에 U20·U43·U8의 후속 지연을 합치면 55.751 ms이며, 후속 TPS386000 두 단계에 각 0.5 ms를 더한 비교값은 56.751 ms다. 실제 기동 시간에는 전원 상승, 두 시작점 차이, U44 전파·리셋, 풀업 상승, FPGA 구성 및 링크 준비가 들어간다. [현행 분압 문턱·감지점·계측](a3-power-monitor-review.md) · [초도판과 330 pF 시험의 넷리스트 계산](data/a3-fast-ct-trial.json) · [현행 17장 회로도](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [실물 측정 절차](a3-b1-bring-up.md)
 
 60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
 ## 60 Ω 초도판의 FPGA 구성과 호스트 시간
 
-Master SPI의 IO0–3에 10 kΩ씩을 적용한 8층 PCB 검토판을 제작 자료로 출력했다. R170/R171의 실장 외곽이 깊이 5.60 mm를 가정한 소켓 경계에 들어오므로 실제 CN10을 대조한다. [SPI 바이어스 설계와 근거](a3-spi-bias-review.md) · [별도 검토 ZIP](../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)
+Master SPI의 IO0–3에 10 kΩ씩을 적용한 8층 초도판에 4 × 3 mm U6 W25Q32JWUUIQ를 사용한다. R170/R171의 조립 외곽은 삽입 끝에서 5.76 mm다. 5.60 mm는 소켓 깊이 가정이며 실제 CN10 치수와 납땜 외곽을 확인한다. [SPI 바이어스 설계와 근거](a3-spi-bias-review.md) · [최신 초도 RFQ ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 
-U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.7 kΩ에서 **470 Ω ±1%**로 바꿔 두 LOW 스트랩을 Lattice 권장 500 Ω 미만에 맞췄다. ±100 ppm/K, 65 K 변화까지 포함한 상한은 **477.76 Ω**이다. HIGH 스트랩 R18은 4.7 kΩ이다. 넷리스트에서 U6의 CLK, CS#, IO0–3와 FPGA 접점을 대조했다. INIT_N 상승 시 두 LOW와 한 HIGH의 실제 전압을 확인한다. [Lattice sysCONFIG §4.6.1·§6.1.1](https://www.latticesemi.com/api/document/download?id=50462#page=15) · [저항 사양](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL) · [현행 회로도 3쪽](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=3)
+U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.7 kΩ에서 **470 Ω ±1%**로 바꿔 두 LOW 스트랩을 Lattice 권장 500 Ω 미만에 맞췄다. ±100 ppm/K, 65 K 변화까지 포함한 상한은 **477.76 Ω**이다. HIGH 스트랩 R18은 4.7 kΩ이다. 넷리스트에서 U6의 CLK, CS#, IO0–3와 FPGA 접점을 대조했다. INIT_N 상승 시 두 LOW와 한 HIGH의 실제 전압을 확인한다. [Lattice sysCONFIG §4.6.1·§6.1.1](https://www.latticesemi.com/api/document/download?id=50462#page=15) · [저항 사양](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL) · [현행 회로도 3쪽](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=3)
 
 아래 예는 전원 유효와 센서 1.4 V의 시작점을 같게 놓고, 아날로그 지연 56.75 ms에 SPI 페이로드 예 22.43–27.32 ms를 더한 **79.18–84.07 ms**를 사용한다. 초기 FPGA 구성 클럭, 레일 상승, SERDES 초기화 및 링크 검출 시간을 포함하지 않은 설계 비교다. 해당 SPI 예는 62 MHz 선택값의 −20% 코너와 Quad 전송을 가정한다. W25Q32JW의 Quad 읽기에는 QE 상태도 필요하다. 초도 계측에서는 CS#과 첫 SPI 명령, 클럭 속도 변화, INIT_N, DONE, PERST#와 Detect를 한 시간축에서 확인한다. [Lattice 구성 데이터와 MSPI 모드](https://www.latticesemi.com/api/document/download?id=50462#page=30) · [Winbond Quad I/O 읽기](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=33)
 
@@ -21,13 +21,26 @@ Mini Card가 허용하는 가장 빠른 해제 시점에는 현행 A3 기동 모
 
 Lattice는 마지막 VCC·VCCAUX·VCCIO8 인가부터 INIT_N 상승까지 `tICFG` 최대 **33 ms**를 명시한다. 앞의 79.18–84.07 ms 모델에는 이 내부 초기화와 외부 PROGRAM_N 보류의 실제 중첩이 들어 있지 않다. 33 ms를 전부 추가하는 민감도 사례에서는 **112.18–117.07 ms**가 되어 CEM의 비교 시한 120 ms까지 **2.93–7.82 ms**가 남는다. 실제 중첩, 전원 상승, 첫 SPI 명령 및 SERDES 준비는 파형으로 확인한다. B1.10의 표준 C12는 U6에 11.4–25.2 ms 수준의 별도 지연을 주므로, 벤치의 정상 열거만으로 Mini의 1 ms 근접 조건을 검증할 수 없다. [Lattice 표 3.42](https://www.latticesemi.com/api/document/download?id=50461#page=85) · [벤치 Mini 리셋 시험](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
 
+## 330 pF 시험 조립과 X61 슬롯 타이밍
+
+C140·C143·C146에 330 pF ±2% C0G를 사용하면 IO 및 병렬 AUX의 후속 지연이 같은 계산 조건에서 **7.74 ms** 줄어든다. 아래 시간은 회로·부품값에 따른 비교값이다. 실제 부하에서 레일 과도 응답과 링크를 검증할 때까지 초도 RFQ는 1 nF 대조군으로 사용한다. [시험 조립과 실물 판정](manufacturing/a3-fast-ct-trial.md) · [330 pF KiCad·BOM·CPL ZIP](../review/a3-spi-bias/A3-330pF-TIMING-TRIAL.zip)
+
+| 비교 지점 | 1 nF 대조군 | 330 pF 시험군 |
+| --- | ---: | ---: |
+| 아날로그 지연 비교 | 56.75 ms | 49.01 ms |
+| SPI 페이로드까지, 내부 초기화 비합산 | 79.18–84.07 ms | 71.44–76.33 ms |
+| 내부 초기화 33 ms 전량 합산 민감도 | 112.18–117.07 ms | 104.44–109.33 ms |
+| 위 합산값을 제한 120 ms에 적용한 잔여 시간 | +2.93 ~ +7.82 ms | +10.67 ~ +15.56 ms |
+
+X61 회로도에서 시스템 전원 시퀀서의 `B1_ON`은 R489 뒤에서 `B_ON`과 R948의 `VCC3WAN_ON`으로 갈라진다. R948 경로는 U69 RDS3_ON/DRV를 거쳐 Q75를 구동한다. 슬롯 3.3 V는 Q75 뒤의 `VCC3WAN`이며, 옵션 D92는 회로도에서 DY로 표시된다. 같은 U69의 `B_PGS`는 ICH8의 `BPWRG/PWROK`로 가고, CN10.22는 `-PLTRST_NEAR`를 받는다. 공개 회로는 슬롯 쪽 `VCC3WAN`을 PWROK에 별도로 되먹임하는 경로를 보여주지 않는다. Intel이 PWROK 정의에 제시한 플랫폼 전원 유효 99 ms를 CN10 전원→PERST#의 보장 시간으로 사용하지 않는다. 슬롯에 카드가 연결된 상태의 C134.1–.2와 U7.2, 메인보드 REFCLK를 같은 부팅에서 기록한다. [Wistron 전원 시퀀스 64쪽](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=64) · [U69와 Q75 72–73쪽](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=72) · [CN10 42쪽](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42) · [Intel ICH8 PWROK](https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/io-controller-hub-8-datasheet.pdf#page=73)
+
 ## U46 센서 전원 검토본의 기동
 
 U46 검토 ZIP에서 새로 내보낸 넷리스트로 U45 PG와 U46 OUTA/OUTB가 `INPUT_OK`에 연결되고 U46 VDD가 `VIN_PROTECTED`에서 공급되는 것을 확인했다. `THERMAL_1V8`에는 U42 VS 및 두 HYSTSET, C151, R167, R168, U45 OUT과 C171이 연결된다. B1의 Mini 및 CEM 리셋·REFCLK 경로와 A3의 U7/U8 경로도 같이 검사했다. [KiCad 넷·문턱·타이머 계산](data/a3-u46-pcie-startup-audit.json) · [센서 레일과 감지점](a3-thermal-rail-trial.md)
 
 C151.1에서 센서 전압이 1.4 V를 지난 때부터 센서 변환 35 ms, 후속 지연 모델 20.751 ms, SPI 페이로드 전송 예 22.429–27.319 ms를 합하면 **78.180–83.069 ms**다. 실제 합계에는 C151.1이 1.4 V가 되기까지의 시간, 각 레일 상승과 풀업, SPI 초기화와 SERDES 준비를 더한다. 실제 X61의 PERST#와 LTSSM Detect를 같은 시간축에서 계측해야 한다. Mini Card의 전원 유효→PERST# 1 ms와 Gen1의 Fundamental Reset 종료→Detect 20 ms는 별개다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 요구](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실물 파형 판정](a3-b1-bring-up.md#시간-기록과-판정)
 
-U46 ZIP을 저장소 아래에 푼 상태에서 `scripts/check_a3_pcie_startup.py audit --a3-project <U46의 x61_accel.kicad_pro> <결과.json>`을 실행한다. 기본 `audit`는 저상형 A3와 B1.10의 편집 원본과 초도 ZIP에서 넷 연결, 부품값·품번 및 미실장 상태를 대조한다. A3 FB3–FB5의 60 Ω 견적 품번을 별도로 검증한다.
+U46 ZIP을 저장소 아래에 푼 상태에서 `scripts/check_a3_pcie_startup.py audit --a3-project <U46의 x61_accel.kicad_pro> <결과.json>`을 실행한다. 기본 `audit`는 저장소의 저상형 A3 기준 프로젝트와 이전 60 Ω 견적 및 B1.10을 확인한다. 최신 SPI 초도 ZIP 또는 330 pF 시험 ZIP은 `audit --a3-quote <ZIP 경로> <결과.json>`으로 지정한다. 이 경우 ZIP에 포함된 KiCad에서 넷리스트를 다시 내보내 보관된 파일의 전체 넷 연결, 부품 상세와 미실장 목록을 대조한다.
 
 ## TPS2553/TMP302 기준판의 설정과 연결
 

@@ -2,6 +2,8 @@
 
 [초도 견적 ZIP](../../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)에 8층 KiCad, 회로도 17장, 거버 15개, PTH·NPTH, IPC-D-356, 275개 실장 BOM·CPL, 조립 STEP, 검사표 및 C1–C4 쿠폰을 포함했다. 외부 업체에는 ZIP의 `START-HERE-A3-SPI-FIRST-ARTICLE.md`를 먼저 읽도록 안내한다. 이전 273개 실장 견적의 PCB·BOM은 해당 판본의 이력이다. [업체용 영문 RFQ](a3-spi-factory-rfq.md) · [회로·아트웍·3D 검토](../../review/index.html#a3-spi-bias)
 
+초도 BOM의 C140·C143·C146은 1 nF다. 동일 PCB의 냉간 부팅 비교 시험에는 해당 위치에 330 pF 세 개를 실장한다. 시험용 BOM과 CPL은 시험 ZIP에 있으며 수량별 견적은 1 nF 초도판 기준이다. [330 pF 시험과 검증](a3-fast-ct-trial.md)
+
 ## PCBWay Advanced 선정과 공정 여유
 
 A3의 첫 견적 대상으로 PCBWay Advanced를 선정했다. 공개 공정표에 **ENIG와 선택 하드골드 조합**, 0.15 mm 기계 드릴, 45° 모따기가 있다. 짧은 키와 양면 모따기, 그 위치의 도금 버스 제거 및 Type VII 공정은 패널 도면과 단면으로 심사한다. 공개 MISRC 주문 사례에서 고객이 비아 충전 범위를 명확히 해야 했던 점을 반영해, 작업 대상 166곳을 좌표로 지정했다. [PCBWay 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [PCBWay 접점 마감·모따기 표](https://www.pcbway.com/capabilities.html) · [MISRC 주문자 사례](https://www.reddit.com/r/vhsdecode/comments/1hsfo8r/)
