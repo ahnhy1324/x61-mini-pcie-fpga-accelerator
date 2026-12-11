@@ -211,6 +211,13 @@ def sensor_escape(board):
          (121.56, 97.85), (126.45, 97.85))
 
 
+def sensor_filter(board, parts, pins, libraries, output):
+    # Keep the 0402 filter by TH1 and reuse the local ground stitching via.
+    add_part(board, parts['C170'], pins, libraries, output, pcb.B_Cu, (114.70, 99.40), 0)
+    draw(board, 'THERM_NTC', pcb.B_Cu, .125, (114.22, 99.40), (114.24, 99.38), (114.24, 99.24))
+    draw(board, 'GND', pcb.B_Cu, .125, (115.18, 99.40), (115.0, 99.22), (115.0, 99.20))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -236,6 +243,7 @@ def main():
     east_passives(board, parts, pins, libraries, output)
     comparator_supply(board)
     sensor_escape(board)
+    sensor_filter(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

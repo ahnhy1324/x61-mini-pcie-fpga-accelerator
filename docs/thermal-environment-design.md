@@ -6,6 +6,11 @@
 
 최신 SPI 초도판은 `python scripts/check_a3_pcie_startup.py audit --a3-quote review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip startup-audit.json`으로 검증한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. 측정 위치는 KiCad Python에서 [도면 생성기](../scripts/render_a3_thermal_probe_map.py)에 현행 `.kicad_pcb`와 `review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg`를 전달해 갱신한다. [열 보호를 적용한 냉간 부팅 비교](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍)
 
+## 초도판이 예상보다 뜨거울 때
+
+- **센서가 먼저 차단하고 접합 온도에 여유가 있는 경우**에는 기존 PCB의 부품 변경으로 조정할 수 있다. TMP303C의 고온 차단점은 공장 설정값이다. 같은 핀 배열의 TMP303E는 고온 70°C이고 저온 차단도 −20°C에서 0°C로 이동하므로 조달, 저온 시동, 접합 온도 여유를 함께 검증한다. NTC 회로 시험안에서는 R173 한 개로 약 65.6°C 차단 / 55.5°C 복귀 조합을 만들 수 있다. [TI TMP303 설정표](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=3) · [NTC 저항 조합과 공차](a3-ntc-push-pull.md#같은-pcb에서-교체-가능한-열-보호-저항)
+- **접합 온도가 높거나 팜레스트 발열이 지속되는 경우**에는 닫힌 덮개로 소비전력과 냉각 조건을 다시 비교한다. 장착 공간과 전기 절연이 확보되면 방열판과의 열 결합을 시험하고, 패드 압력이 카드나 BGA를 휘게 하지 않는지 확인한다. 정상 부하에 필요한 냉각을 기존 카드와 허용된 장착 공간으로 확보할 수 없고, 센서 위치·구리 면적·보드 형상까지 바꿔야 하는 경우에 PCB를 재설계한다. [닫힌 X61 측정 및 판정](a3-b1-bring-up.md#열-측정-기록과-수치-판정)
+
 ## X61 장착 사용 사례
 
 - X61 WWAN 슬롯에 H.264 가속카드를 장착해 본 사용자는 팜레스트가 불편할 정도로 따뜻해졌다고 기록했다. 기본 WLAN과 WWAN 카드를 함께 쓰는 X61 사용자도 고부하 WLAN 설정에서 발열이 커졌다고 보고했다. 두 기록에는 슬롯 공기, 카드 PCB, 가속기 접합 온도 측정이 없어 U42 온도 문턱으로 환산할 수 없다. [H.264 가속카드 장착 후기](https://www.reddit.com/r/thinkpad/comments/1nkboz6/been_daily_driving_an_x61_for_six_months_now/) · [WLAN·WWAN 동시 사용 후기](https://forum.thinkpads.com/viewtopic.php?f=30&t=99086)
