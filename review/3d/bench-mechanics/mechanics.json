@@ -16,13 +16,12 @@
     "carrier": {
       "pcb": "hardware/pcie_interface_bench/pcie_interface_bench.kicad_pcb",
       "pcb_sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
-      "step_sha256": "9763a446a100a5c6462921333dd4ce2880e37ede4760f11cb947bb70de132abb"
+      "step_sha256": "afa74c01ea76704797e47a27058b203037f82cffd5a5b2406e3bf97c0e2b1a9b"
     },
     "card": {
       "pcb": "hardware/x61_accel_a3/x61_accel.kicad_pcb",
-      "pcb_sha256": "5d0210829e2dc9bf7b521fb93dfbc73ff27c75f8e8fe4543bc8a874855fdcb75",
-      "step_sha256": "c5669f6fbc71c2599ee8a625a0d2241ec70c7cf0af5743c27585d868413a495b",
-      "geometry_recheck": "A fresh no-copper 60-ohm STEP matches the laminate envelope and volume and the part names, positions, envelopes and volumes of 273 fitted components."
+      "pcb_sha256": "c55d57f3f86525834a84144dd360fffd6d3170490775b2070cbec43a816e57e8",
+      "step_sha256": "961fc07c9ac2781dbff420977f4ad0e80273989cdfdd05d43ebcf88e88f43396"
     }
   },
   "bench_footprint_locations": {
@@ -353,6 +352,7 @@
     "Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.",
     "No enclosure or active cooler is modeled; CPU/port service volumes remain open."
   ],
+  "carrier_revision": "B1.2",
   "geometry_checks": {
     "pi_mount_holes_step_verified": [
       [
@@ -488,12 +488,12 @@
   },
   "assembly_step_validity": "OCP BRepCheck_Analyzer passed for both exported assembly compounds",
   "assembly_deliverables_sha256": {
-    "assembly-mini.step.zip": "d7b0c821af6b828afd6ae8213a5c866222eac98f9283ed1304194cc40599913e",
-    "assembly-mini-oblique.png": "5def6ece45c542bcd89c7ffa45fd05657a1826271aad555aea990b6abe04b04f",
-    "assembly-mini-top.png": "aad2559aaad97fafd9495a54036eb556cb312764d74c2e1ba72454bb87a193ee",
-    "assembly-cem.step.zip": "95ee8da8c88fa339596da5824ccc3cd5fd658f6232b294bdb4f22b04d74a38cb",
-    "assembly-cem-oblique.png": "40ea9c9cd7054ba661976581e9ae2e1e990fc80bb9021a7c5a157bcabbd86dd2",
-    "assembly-cem-top.png": "5e2de71086a57d9f838165873c83095bef9584edfb8bf5175e952b2bcfca3051"
+    "assembly-mini.step.zip": "2d945a58e808994cca8cc33593bab0523044b83cbbe77b227d5309ff35740d63",
+    "assembly-mini-oblique.png": "c2d692e425a16b45e41f4a5af4bf163bc2a503de5c04c66dcca2b6c7992386b5",
+    "assembly-mini-top.png": "9a7c31bacd5904e6b938cf8ea2b45139fd928af110c217fbfe33e3678c54cd8a",
+    "assembly-cem.step.zip": "7f739c2e146be2b25cda28616b2b96258b2c9d3be96573db63524c9fb6757700",
+    "assembly-cem-oblique.png": "5378d4588abcd24e2031f206be533810f67ffba858f9f5ee77339c5492c144c2",
+    "assembly-cem-top.png": "c015c50732e3ca458b563b7222c05b22020c8771e70e83e1c6ef24267b76bc2f"
   },
   "export_notes": "Assembly STEP excludes the FFC routing envelope and CEM reference card. Colors in PNG are presentation styling."
 }

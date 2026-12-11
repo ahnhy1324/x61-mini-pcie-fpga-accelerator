@@ -36,6 +36,11 @@ def main():
     output=review/'B1.10-CEM-ENGINEERING.zip'
     with ZipFile(output,'w',ZIP_DEFLATED,compresslevel=9) as z:
         monitor_guide = (root/'docs/manufacturing/b1-12v-monitor.md').read_bytes()
+        assembly_page = (b'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/'
+                         b'tree/a3-u2-low-profile/review/b1-12v-monitor/mechanics')
+        monitor_guide = monitor_guide.replace(
+            '기구 검증](../../review/index.html#b1-12v-monitor)'.encode(),
+            '기구 검증]('.encode() + assembly_page + b')')
         for name in names:
             monitor_guide = monitor_guide.replace(
                 ('../../review/b1-12v-monitor/' + name).encode(), ('../../Review/' + name).encode())
