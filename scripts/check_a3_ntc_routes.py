@@ -151,12 +151,14 @@ def pulldown_geometry(board):
         assert part.GetLayer() == layer and pin.GetNetname() == net and gnd.GetNetname() == 'GND'
         merged = line_merge(traces(board, net, layer))
         paths = merged.geoms if merged.geom_type == 'MultiLineString' else [merged]
-        path, = (part for part in paths if {part.coords[0], part.coords[-1]} ==
-                 {xy(pin.GetPosition()), endpoint})
+        pin_center = xy(pin.GetPosition())
+        path, = (path for path in paths if pin_center in (path.coords[0], path.coords[-1])
+                 and endpoint in path.coords)
+        length = abs(path.project(Point(endpoint)) - path.project(Point(pin_center)))
         assert traces(board, 'GND', layer).intersects(positive_copper(gnd, layer))
         assert any(isinstance(t, pcb.PCB_VIA) and t.GetNetname() == 'GND' and xy(t.GetPosition()) == ground_via
                    for t in board.GetTracks())
-        records[ref] = {'layer': board.GetLayerName(layer), 'net': net, 'signal_length_mm': round(path.length, 6),
+        records[ref] = {'layer': board.GetLayerName(layer), 'net': net, 'signal_length_mm': round(length, 6),
                         'placement_mm': xy(part.GetPosition()), 'ground_via_mm': ground_via}
     return records
 
@@ -243,6 +245,39 @@ def cold_feedback_geometry(board):
             'output_branch_mm': round(traces(board, COLD_PERMIT, front).length, 6)}
 
 
+def hot_feedback_geometry(board):
+    layer = pcb.F_Cu
+    part = board.FindFootprintByReference('R172')
+    assert part.GetLayer() == layer
+    measurements = {}
+    courtyard = polyset(part.GetCourtyard(layer))
+    neighbors = [(courtyard.distance(polyset(other.GetCourtyard(layer))), other.GetReference())
+                 for other in board.GetFootprints()
+                 if other != part and other.GetLayer() == layer and not other.GetCourtyard(layer).IsEmpty()]
+    distance, neighbor = min(neighbors)
+    assert distance >= .15, (distance, neighbor)
+    for pin, net, launch in (('1', HOT_PERMIT, (128.60, 97.50)), ('2', SENSOR, (126.45, 97.85))):
+        pad = part.FindPadByNumber(pin)
+        assert pad.GetNetname() == net
+        paths = line_merge(traces(board, net, layer))
+        paths = paths.geoms if paths.geom_type == 'MultiLineString' else [paths]
+        end = xy(pad.GetPosition())
+        path, = (path for path in paths if end in (path.coords[0], path.coords[-1]) and launch in path.coords)
+        coordinates = list(path.coords)
+        if coordinates[0] != end:
+            coordinates.reverse()
+        branch = coordinates[:coordinates.index(launch) + 1]
+        directions = [degrees(atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(branch, branch[1:])]
+        assert all(abs((b - a + 180) % 360 - 180) <= 45.001 for a, b in zip(directions, directions[1:]))
+        for item in board.GetTracks():
+            if not isinstance(item, pcb.PCB_VIA) and item.GetLayer() == layer and item.GetNetname() == net:
+                assert pcb.ToMM(item.GetWidth()) == .10
+        measurements[pin] = {'net': net, 'length_mm': round(LineString(branch).length, 6), 'via_xy_mm': launch,
+                             'pad_xy_mm': end}
+    return {'position_mm': xy(part.GetPosition()), 'trace_width_mm': .10, 'pin_branches': measurements,
+            'nearest_component_courtyard': neighbor, 'courtyard_clearance_mm': round(distance, 6)}
+
+
 def timer_geometry(board):
     layer = pcb.B_Cu
     net = 'CT_THERMAL_OK'
@@ -327,6 +362,7 @@ def main():
         'permit_pulldowns': pulldown_geometry(board),
         'timer': timer_geometry(board),
         'cold_feedback': cold_feedback_geometry(board),
+        'hot_feedback': hot_feedback_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),

@@ -479,6 +479,26 @@ def cold_divider(board, parts, pins, libraries, output):
     probe_label.SetPosition(mm((126.10, 98.60)))
 
 
+def hot_feedback(board, parts, pins, libraries, output):
+    front = pcb.F_Cu
+    add_part(board, parts['R172'], pins, libraries, output, front, (126.66, 98.39), 90)
+    draw(board, 'THERM_NTC', front, .10, (126.45, 97.85), (126.63, 97.85), (126.66, 97.88))
+    draw(board, 'THERM_COOL', front, .10, (128.60, 97.50), (128.60, 97.61), (128.42, 97.79),
+         (127.99, 97.79), (127.81, 97.97), (127.81, 98.46), (127.37, 98.90), (126.66, 98.90))
+
+    # Take the debug signal around the outside of the two thermal branches.
+    # Route the USB auxiliary feed alongside it at the original width.
+    remove_route(board, 'JTAG_TDO_MUX', front, [(127.30, 97.20), (127.30, 100.95)])
+    draw(board, 'JTAG_TDO_MUX', front, .10, (127.30, 97.20), (126.30, 97.20), (126.06, 97.44),
+         (126.06, 99.31), (127.30, 100.55), (127.30, 100.95))
+    remove_route(board, 'USB_AUX3V3', front, [(124.83, 97.35), (126.00, 98.52), (126.00, 105.90)])
+    draw(board, 'USB_AUX3V3', front, .18, (124.83, 97.35), (125.795, 98.315), (125.795, 99.68),
+         (126.00, 99.885), (126.00, 105.90))
+    probe_label, = (text for text in board.GetDrawings() if isinstance(text, pcb.PCB_TEXT)
+                    and text.GetLayer() == pcb.F_SilkS and text.GetText() == 'UEN')
+    probe_label.SetPosition(mm((128.01, 99.75)))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -511,6 +531,7 @@ def main():
     thermal_timer(board, parts, pins, libraries, output)
     cold_feedback(board, parts, pins, libraries, output)
     cold_divider(board, parts, pins, libraries, output)
+    hot_feedback(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()
