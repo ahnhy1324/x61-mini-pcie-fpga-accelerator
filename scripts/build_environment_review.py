@@ -11,6 +11,8 @@ import json
 import math
 import os
 import re
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from card_stack_display import read_stack, stack_note
 
@@ -72,7 +74,7 @@ def reference_display(candidate, emi):
             'note': stack_note(stack)}
 
 
-def build(emi_path, thermal_path, live_path, output):
+def build(emi_path, thermal_path, live_path, output, *, packaged=None):
     source_bytes = {path: path.read_bytes() for path in (emi_path, thermal_path)}
     emi, thermal = (json.loads(source_bytes[p].decode('utf-8-sig')) for p in (emi_path, thermal_path))
     assert emi['read_only'] and emi['schema_version'] in (1, 2)
@@ -91,7 +93,14 @@ def build(emi_path, thermal_path, live_path, output):
         for target, key in [(thermal['fpga_recommended_junction_c'][1], 'maximum_effective_rtheta_for_85C_K_per_W'),
                             (thermal['project_junction_target_c'], 'maximum_effective_rtheta_for_75C_target_K_per_W')]:
             assert abs(row[key] - (target - row['ambient_c']) / heat) < 1e-8
-    candidate = Path(emi['candidate'])
+    if packaged is None and '!/' in emi['candidate']:
+        archive, member = emi['candidate'].split('!/', 1)
+        with TemporaryDirectory(prefix='a3-environment-') as folder:
+            saved_pcb = Path(folder) / Path(member).name
+            with ZipFile(ROOT / archive) as packet:
+                saved_pcb.write_bytes(packet.read(member))
+            return build(emi_path, thermal_path, live_path or saved_pcb, output, packaged=saved_pcb)
+    candidate = packaged or Path(emi['candidate'])
     if not candidate.is_absolute():
         candidate = ROOT / candidate
     # Stored absolute paths can originate from another checkout. Prefer a local
@@ -108,6 +117,7 @@ def build(emi_path, thermal_path, live_path, output):
     if candidate_actual is not None:
         assert candidate_actual == emi['candidate_sha256'], 'Audit candidate has changed: refresh the audit JSON before building'
     stack = reference_display(candidate, emi)
+    live_path = live_path or ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb'
     live_hash = sha(live_path) if live_path.is_file() else None
     assert live_hash, 'Current live PCB is required for an explicit build-time freshness comparison'
     # A routed candidate differs from its placement source by construction.
@@ -125,8 +135,10 @@ def build(emi_path, thermal_path, live_path, output):
                      'sensitive_reference_plane_windows', 'thermal_ground_land_geometry', 'package_height_metadata', 'sources')
     payload = {'emi': {k: emi[k] for k in relevant_keys}, 'thermal': thermal, 'stack': stack,
                'provenance': {'generatedUtc': datetime.now(timezone.utc).isoformat(timespec='seconds'),
-                              'candidatePath': relative(candidate), 'candidateFileRechecked': candidate_actual is not None,
-                              'livePath': relative(live_path), 'liveSha256AtBuild': live_hash,
+                              'candidatePath': emi['candidate'] if packaged else relative(candidate),
+                              'candidateFileRechecked': candidate_actual is not None,
+                              'livePath': emi['candidate'] if live_path == packaged else relative(live_path),
+                              'liveSha256AtBuild': live_hash,
                               'sameBoardAtBuild': live_hash == emi['candidate_sha256'],
                               'candidateFromCurrentPlacement': parent_source == live_hash,
                               'candidatePlacementSha256':parent_source,'candidateParentReport':parent_report,
@@ -184,7 +196,7 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--emi', type=Path, default=ROOT / 'docs/emi-noise-layout.json')
     ap.add_argument('--thermal', type=Path, default=ROOT / 'docs/thermal-environment-calculation.json')
-    ap.add_argument('--live', type=Path, default=ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb')
+    ap.add_argument('--live', type=Path, help='Compare against a specific PCB instead of the audited archive')
     ap.add_argument('--output', type=Path, default=ROOT / 'review/environment.html')
     args = ap.parse_args()
     build(args.emi, args.thermal, args.live, args.output)

@@ -29,6 +29,7 @@ from current_manufacturing_budget import (
 from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash, Region
 from gerbonara.utils import MM
+from package_a3_ntc_thermal_checks import MAP as THERMAL_MAP, add_thermal_checks
 from stage_a3_first_article_sourcing import export_checks, stage
 from stage_a3_ntc_push_pull import connections
 
@@ -294,6 +295,7 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
             native_path.write_bytes(files[PCB])
             spi_path.write_bytes(prior.read(PCB))
             native = pcb.LoadBoard(str(native_path))
+            add_thermal_checks(files, native, ROOT, json_bytes)
             all_routes = high_speed(native)
             assert all_routes == high_speed(pcb.LoadBoard(str(spi_path)))
             stack = read_stack(native_path)
@@ -380,6 +382,7 @@ def build(output, budget_output, cli, *, layout_source=SOURCE):
         if output.resolve() == OUTPUT:
             (REVIEW / f'{COUPON}.zip').write_bytes(coupon)
             (REVIEW / 'A3-NTC-C2-section-map.png').write_bytes(section_map)
+            (REVIEW / THERMAL_MAP).write_bytes(files['Drawings/' + THERMAL_MAP])
         budget_output.write_bytes(json_bytes(cost))
     return drill, cost
 

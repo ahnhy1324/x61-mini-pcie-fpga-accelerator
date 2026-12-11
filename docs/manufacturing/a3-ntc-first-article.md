@@ -2,6 +2,8 @@
 
 열 검증용 초도품은 R172 464 kΩ과 R173 57.6 kΩ으로 견적한다. 센서 차단과 냉각 복귀 명목값은 59.8°C와 49.8°C다. R173을 71.5 kΩ으로 바꾸면 같은 PCB에서 65.6/55.5°C 조합을 시험할 수 있다. 기존 TMP303C판과 NTC판의 BOM·배치·전기검사 자료는 각각의 ZIP을 사용한다. [A3 NTC 제작·조립 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [부품 교체와 검증 조건](../a3-ntc-push-pull.md#같은-pcb에서-교체-가능한-열-보호-저항) · [제작사 요청서](a3-ntc-factory-rfq.md)
 
+열 시험은 RFQ의 양면 측정 지도와 `Checks/`의 NTC 전용 파형·온도 CSV를 사용한다. 고온·저온·센서 단선·단락을 B1에서 확인하고, 덮개를 닫은 X61에서 두 실장값의 정상 부하와 접합 온도를 비교한다. [초도 계측과 판정](a3-ntc-thermal-first-article.md) · [양면 측정 지도](../../review/a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg)
+
 ## 제작사와 공정 확인
 
 **PCBWay Advanced를 우선 견적 대상으로 선정했다.** 30.00 × 50.95 mm의 8층 맞춤 적층에 본체 ENIG, 접점 선택 전해 경질금 ≥30 µin 및 Ni ≥120 µin, 45° 모따기, Ø0.15 mm를 포함한 선택 비아 충전이 필요하다. PCBWay는 필요한 공정군을 공개한다. 모따기 0.15 ±0.05 mm/면과 완성 접점 두께 0.90–1.10 mm는 실제 공구·패널 공정도에서 확인해야 한다. JLCPCB는 전해 경질금 서비스를 제공하지 않으므로 A3에서는 공개 실장 요율을 예산의 참고값으로 썼다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [선택 도금과 모따기 공차](https://www.pcbway.com/capabilities.html) · [JLCPCB 도금 지원](https://jlcpcb.com/blog/pcb-gold-plating-hard-gold-vs-enig)

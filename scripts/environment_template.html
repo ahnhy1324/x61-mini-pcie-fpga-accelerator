@@ -14,13 +14,23 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>구리·귀환 경로는 저상형 TMP303C + TPS3898A의 PCB에서 측정했습니다. 아래 TMP302 차단 및 기존 전원 시퀀스 계산은 TPS2553 기준판의 기록입니다. <a href="../docs/a3-u2-low-profile.md#tmp303c--tps3898a-개선-시험판">현행 열 보호·기동 계산</a></p><p>실제 온도·전자장 시뮬레이션과 EMC 시험은 시제품 검증 항목입니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
+<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>A3 NTC 초도판의 열 차단 설정과 X61 측정점, 저장된 PCB 구리와 귀환 경로를 검토합니다. 접합 온도와 EMC는 시제품에서 확인합니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="#a3-ntc-thermal">A3 NTC 초도 열 시험</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
 <section class="section panel" id="a3-u32-input-loop"><h2>U32 외부 USB 전원 입력 루프</h2><p>입력 루프의 PCB 투영 면적은 2.585 → 2.105 mm²입니다. C132의 접지 귀환선은 0.42 mm로 넓혔고, 네 비아에 수직으로 인출했습니다. <a href="a3-direct-monitor/a3-u32-return-comparison.png">같은 배율의 B.Cu Gerber 전후</a> · <a href="../docs/data/a3-u32-input-loop.json">기하와 검증 수치</a></p></section>
 <main>
+<section class="panel textpanel" id="a3-ntc-thermal" aria-labelledby="ntc-thermal-title">
+<h2 id="ntc-thermal-title">A3 NTC 초도판의 열 차단과 복귀</h2>
+<p>덮개를 닫은 X61에서 TH1과 FPGA 온도를 함께 측정합니다. R173 한 개를 바꾸면 같은 기판에서 두 설정을 비교할 수 있습니다.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">R173</th><th scope="col">명목 차단 / 복귀</th><th scope="col">정상 TH1 온도 상한</th><th scope="col">접합 목표 75°C까지 열 여유</th></tr></thead>
+<tbody><tr><td>57.6 kΩ · 기본</td><td>59.8 / 49.8°C</td><td>57.05°C 미만</td><td>13.65°C</td></tr>
+<tr><td>71.5 kΩ · 비교</td><td>65.6 / 55.5°C</td><td>62.50°C 미만</td><td>7.70°C</td></tr></tbody></table></div>
+<p>열 여유에는 센서와 접합의 온도차, 차단 이후 추가 상승과 계측 불확도를 포함합니다.</p>
+<p><a href="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg"><img style="display:block;width:100%;max-width:920px" src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="A3 NTC 양면의 TH1과 U1 열전대 및 R173 교체 위치, 고온·저온 허가와 레일 측정점"></a></p>
+<p><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">측정 순서와 수치 판정</a> · <a href="a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip">CSV 기록 양식·판정 도구·초도 견적 ZIP</a></p>
+</section>
 <div class="notice" id="freshness"></div>
 <div class="metrics" id="metrics"></div>
 <section id="a3-direct-monitor" style="max-width:1150px;margin:24px auto;padding:16px 24px;border:1px solid #7e8a97;border-radius:8px">
-<h2>저상형 A3 제작 자료</h2>
+<h2>저상형 A3 TMP303C 비교판 제작 자료</h2>
 <p>편집 원본의 저상형 A3는 TPS259470A와 TMP303C 및 TPS3898A를 사용합니다. KiCad 9에서 ERC, DRC, 회로도–PCB 대조, 미연결은 각각 0건입니다. 시제품 측정과 제조사 CAM 검토가 남아 있습니다.</p>
 <p><a href="a3-60r-first-article-rfq.zip">60 Ω 초도 제작·조립 견적 ZIP</a> · <a href="a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip">120 Ω 비교 기준 KiCad·Gerber·STEP</a> · <a href="a3-direct-monitor/A3-60R-schematic.pdf#page=14">전원 감시 회로도</a> · <a href="../docs/a3-review-findings.md">P0–P2 결과</a></p>
 <p><a href="../docs/a3-current-pdn.md">1.1 V 전원과 비드 후보 비교</a> · <a href="#a3-pdn">In5.Cu 전후와 TX 부하 응답</a></p>
@@ -86,13 +96,13 @@
 <p><a href="a3-direct-monitor/A3-RX-TX-C171-REVIEW-ONLY.zip">RX·TX 비교 시험판 KiCad·Gerber/Drill·STEP·BOM/CPL</a> · <a href="../docs/a3-current-pdn.md#rx-11-v-c171-추가-시험판">T8의 전압과 배치 근거</a></p></div>
 </section>
 <section class="section" id="a3-thermal" aria-labelledby="current-trip-title">
-<h2 id="current-trip-title">저상형 A3의 열 차단과 복귀</h2>
+<h2 id="current-trip-title">TMP303C 비교판의 열 차단과 복귀</h2>
 <div class="thermal-grid">
 <article class="panel"><div class="panelhead"><h3>TMP303C · 60°C 차단 / 50°C 복귀</h3></div><div class="textpanel">
 <p>60°C와 50°C는 FPGA 아래 PCB 하면의 U42가 감지한 온도입니다. TMP303C가 60°C 부근에서 FPGA 전원을 끄고, 10°C 히스테리시스로 약 50°C에서 복귀합니다. 냉각 간격은 반복적인 전원 차단을 줄이기 위한 설정입니다.</p>
 <p>U42의 사양 온도 범위는 −40~125°C입니다. U1의 권장 접합 온도는 0~85°C이고, 시제품의 접합 온도 검증 목표는 75°C 이하입니다. <a href="https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=8">TI TMP303 설정</a> · <a href="https://www.latticesemi.com/api/document/download?id=50461#page=51">Lattice FPGA 정격</a></p>
-<p>현재 설정의 늦은 차단점 62°C에서는 센서–접합 온도차, 과도 상승, 계측 불확도에 13°C가 남습니다. 70°C 후보는 3°C가 남아 X61 실측 결과로 판정해야 합니다.</p>
-<p><a href="../docs/thermal-environment-design.md">설정별 온도 여유와 X61 검증 조건</a> · <a href="../docs/power-startup-timing.md">현재 타이머와 호스트 리셋 측정</a></p>
+<p>TMP303C의 늦은 차단점 62°C에서는 센서–접합 온도차, 과도 상승, 계측 불확도에 13°C가 남습니다. 70°C 후보는 3°C가 남아 X61 실측 결과로 판정해야 합니다.</p>
+<p><a href="../docs/thermal-environment-design.md">설정별 온도 여유와 X61 검증 조건</a> · <a href="../docs/power-startup-timing.md">타이머와 호스트 리셋 측정</a></p>
 <p><a href="../docs/a3-thermal-rail-trial.md">U42 전원 여유와 전용 1.8 V 검토</a> · <a href="a3-direct-monitor/a3-lp5912-routed-paths.png">8층 배선</a> · <a href="a3-direct-monitor/a3-lp5912-east-3d.png">하면 3D</a> · <a href="a3-direct-monitor/a3-lp5912-routed-cam.png">Gerber·드릴 대조</a> · <a href="a3-direct-monitor/A3-LP5912-routed-review.zip">LP5912 KiCad·회로도·CAM 검토본</a></p>
 <p>U46 검토판은 1.8 V 레귤레이터에 1.149–1.262 mA의 분압 부하를 제공합니다. ERC, DRC, 미연결과 회로도 대조는 각각 0건입니다. <a href="a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf">최신 Sheet 16</a> · <a href="a3-direct-monitor/A3-thermal-window-loaded-review.zip">U46 120 Ω 대조판</a></p>
 <a href="a3-direct-monitor/A3-thermal-window-loaded-sheet16.pdf"><img style="display:block;width:100%" src="a3-direct-monitor/a3-u46-loaded-divider-sheet16.png" alt="U46 감시 회로와 R168 1.13 kΩ, R169 69.8 Ω, R170 294 Ω" loading="lazy"></a>
@@ -101,14 +111,14 @@
 <a href="a3-direct-monitor/A3-U46-precise-sheet16.pdf"><img style="display:block;max-width:100%" src="a3-direct-monitor/a3-u46-precise-window.png" alt="U46 센서 전원 감시 분압기와 0.1% 저항 세 개" loading="lazy"></a>
 <p>60 Ω 비드 실장판의 전원 과도 모델에서 상한 여유는 최소 4.04 mV, 감시 문턱 여유는 최소 5.00 mV입니다. <a href="a3-direct-monitor/A3-thermal-window-loaded-60r-review.zip">U46 60 Ω KiCad·회로도·CAM·STEP·BOM/CPL</a> · <a href="a3-direct-monitor/a3-u46-loaded-60r-bottom.png">60 Ω 비드 하면 3D</a> · <a href="../docs/data/a3-u46-60r-pdn.json">전압 코너 계산</a></p>
 </div></article>
-<article class="panel"><div class="panelhead"><h3>현행 PCB의 온도와 전원 측정점</h3></div><div class="textpanel">
+<article class="panel"><div class="panelhead"><h3>TMP303C의 온도와 전원 측정점</h3></div><div class="textpanel">
 <a href="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg"><img style="display:block;width:100%" src="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg" alt="A3 상·하면의 U42 전원, 열 폴트, U4 EN, FPGA I/O 전압 계측 위치" loading="lazy"></a>
 <p><a href="a3-direct-monitor/a3-tps3898-thermal-probe-map.svg">측정 위치 확대</a> · <a href="../docs/manufacturing/a3-thermal-first-article.md">고온 기동·센서 전압 파형 판정</a> · <a href="../docs/a3-b1-bring-up.md">초기 검증 절차</a> · <a href="../docs/a3-power-monitor-review.md">저전압 문턱과 감지점</a></p></div></article>
 </div></section>
 <section class="section panel textpanel" id="a3-thermal-65" aria-labelledby="thermal-65-title">
 <h2 id="thermal-65-title">65°C 열 차단 회로와 배치 검토</h2>
 <p>LM26LV의 명목 차단은 65°C, 명목 복귀는 60°C입니다. 1.8 V에서의 문턱은 실물로 확인해야 합니다. 늦은 차단점 68°C를 가정하면 U42와 U1의 차이, 차단 뒤 상승, 계측 불확도에 합계 7°C가 남습니다.</p>
-<p>회로도 17장 ERC 0건 · U42 이외 1,310개 핀의 넷 소속 일치. 기존 센서 주변에서 CORE 디커플링 및 비아 간섭을 확인했습니다. 현행 시제품은 60/50°C 설정입니다.</p>
+<p>회로도 17장 ERC 0건 · U42 이외 1,310개 핀의 넷 소속 일치. 기존 센서 주변에서 CORE 디커플링 및 비아 간섭을 확인했습니다.</p>
 <a href="a3-direct-monitor/a3-lm26lv-65-placement.svg"><img style="display:block;width:100%;max-width:1050px" src="a3-direct-monitor/a3-lm26lv-65-placement.svg" alt="실제 PCB의 하면 좌표에서 65°C 후보의 코트야드와 CORE 비아 간섭 비교" loading="lazy"></a>
 <p><a href="a3-direct-monitor/A3-LM26LV-65-sheet16.pdf">후보 Sheet 16</a> · <a href="a3-direct-monitor/A3-LM26LV-65-schematic-study.zip">편집 회로도·랜드·ERC·넷리스트</a> · <a href="../docs/thermal-environment-design.md">전원·배치·온도 수치</a> · <a href="../docs/a3-b1-bring-up.md">시험과 수치 판정</a></p>
 </section>
@@ -170,7 +180,8 @@ const swLabels={SW_U4:'IO · U4',SW_U3:'CORE · U3',SW_U5:'AUX · U5',USB_BUCK_S
 $('switch-table').innerHTML=E.switching_nodes.map((r,i)=>{const s=r.layers[0],u={SW_U4:'U4',SW_U3:'U3',SW_U5:'U5',USB_BUCK_SW:'U32'}[r.net],loop=E.input_commutation_enclosures.find(x=>x.ic===u);return`<tr><td><button class="rowbutton" data-switch="${i}">${swLabels[r.net]||esc(r.net)}</button><span class="sub">${esc(s.layer)}</span></td><td class="num">${n(s.copper_area_mm2)}mm²</td><td class="num">${n(s.track_length_mm)}mm</td><td class="num">${n(loop?.external_pad_center_enclosure_mm2)}mm²</td></tr>`}).join('');
 $('ground-table').innerHTML=E.local_ground_returns.filter(r=>['D4','C107','C108','Y1'].includes(r.ref)).map(r=>{const i=E.local_ground_returns.indexOf(r),p=r.track_path_to_connected_plane_via;return`<tr><td><button class="rowbutton" data-ground="${i}">${esc(r.ref)}.${esc(r.pin)}</button></td><td class="num">${p?n(p.length_mm)+'mm':'미해결'}</td><td class="${p?'':'warntext'}">${p?'plane via 연결':'이 후보에서 보완 필요'}</td></tr>`}).join('');
 document.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>choose('switch',Number(b.dataset.switch)));document.querySelectorAll('[data-ground]').forEach(b=>b.onclick=()=>choose('ground',Number(b.dataset.ground)));
-$('geometry-open').innerHTML=`<li>${untraced.length?`${untraced.length}개 민감 net에 track 없음: ${esc(untraced.map(x=>x.net).join(', '))}`:'감사 대상 민감 net 모두 track이 존재합니다. 완전 연결 여부는 별도 검사.'}</li><li>커넥터→TVS 검사 ${unresolvedCcs.length}개 경로 미해결${unresolvedCcs.length?': '+esc(unresolvedCcs.map(x=>'J3.'+x.connector_pad+'→D4.'+x.active_tvs_pad).join(', ')):''}.</li><li>명시한 launch 밖 인접 GND 중심선 공극 합계 ${n(gaps)}mm. 공극 0은 EMI 합격 기준이 아닙니다.</li>${S.nonadjacent_projection.length?`<li>비인접 GND 공간 투영의 공극 합계 ${n(projectionGaps)}mm. 인접 기준면·귀환 임피던스 판정과 분리합니다.</li>`:''}<li>${E.pcb_overlay.component_centers.some(r=>r.ref==='U42')?'온도 센서 U42 중심이 이 PCB에 존재합니다. 센서–접합 온도차는 미검증입니다.':'열 계산의 U42는 이 기하 snapshot에 없습니다. 새로운 통합본에서 센서 위치를 확인해야 합니다.'}</li>`;
+const temperatureSensor = E.pcb_overlay.component_centers.find(row => ['TH1', 'U42'].includes(row.ref));
+$('geometry-open').innerHTML=`<li>${untraced.length?`${untraced.length}개 민감 net에 track 없음: ${esc(untraced.map(x=>x.net).join(', '))}`:'감사 대상 민감 net 모두 track이 존재합니다. 완전 연결 여부는 별도 검사.'}</li><li>커넥터→TVS 경로 ${E.connector_to_esd_paths.length - unresolvedCcs.length}곳 확인${unresolvedCcs.length?'. 추가 확인 '+esc(unresolvedCcs.map(x=>'J3.'+x.connector_pad+'→D4.'+x.active_tvs_pad).join(', ')):''}.</li><li>명시한 launch 밖 인접 GND 중심선 공극 합계 ${n(gaps)}mm.</li>${S.nonadjacent_projection.length?`<li>비인접 GND 공간 투영의 공극 합계 ${n(projectionGaps)}mm.</li>`:''}${temperatureSensor?`<li>온도 센서 ${esc(temperatureSensor.ref)} 중심을 확인했습니다. 센서–접합 온도차는 조립품에서 측정합니다.</li>`:''}`;
 const target=T.project_junction_target_c,limit=T.fpga_recommended_junction_c[1],heat=T.fpga_maximum_dc_rail_heat_w,thermalRows=T.allowable_effective_thermal_resistance;
 $('thermal-formula').textContent=`허용 유효 Rθ ≤ (접합온도 한계 − 주변 온도) / ${n(heat,4)}W`;
 $('heat-basis').textContent=`FPGA 배정 ${n(T.fpga_assigned_heat_w,4)}W, DC 전압 상한을 적용한 열 배정 ${n(heat,4)}W. 선택한 전류 예산에 대한 계산이며 FPGA 설계의 실제 소비전력 또는 보장 최대 발열은 아닙니다.`;
@@ -191,7 +202,7 @@ const inhibit=T.thermal_inhibit;$('trip-cards').innerHTML=`<article class="trip"
 $('thermal-boundary').textContent=`${target}°C 목표까지 센서–접합 온도차·오버슈트·불확도에 배정한 여유는 ${inhibit.sensor_to_junction_gradient_plus_overshoot_plus_uncertainty_budget_c}°C입니다. 예시 측정 불확도 ${inhibit.example_measurement_model_uncertainty_allowance_c}°C를 빼면 ${inhibit.remaining_gradient_plus_overshoot_example_c}°C가 남습니다. 이 여유와 ${inhibit.startup_design_basis_ms}ms 시작 설계 근거는 보장 최대 반응 시간 또는 실제 열 보호 검증 결과가 아닙니다.`;
 const delay=T.startup_timing;
 $('trip-settings').innerHTML=inhibit.trip_screen.filter(row=>row.trip_nominal_c>=60).map(row=>
-  `<tr class="${row.installed?'selected-row':''}"><th scope="row">${esc(row.variant)} · ${row.trip_nominal_c}°C${row.installed?' · 현행':''}</th><td>${row.trip_range_c.join('–')}°C</td><td>${row.typical_release_c}°C</td><td>${row.budget_to_target_c} / ${row.budget_to_limit_c}°C</td></tr>`).join('');
+  `<tr class="${row.installed?'selected-row':''}"><th scope="row">${esc(row.variant)} · ${row.trip_nominal_c}°C${row.installed?' · 기준판 실장':''}</th><td>${row.trip_range_c.join('–')}°C</td><td>${row.typical_release_c}°C</td><td>${row.budget_to_target_c} / ${row.budget_to_limit_c}°C</td></tr>`).join('');
 $('ct-timing').textContent=`U20 CT2 ${n(delay.u20_protected_input_C_nF,1)} nF · ${n(delay.u20_input_model_min_ms)}–${n(delay.u20_input_model_max_ms)} ms. 외부 지연 소계 ${n(delay.serial_subtotal_with_u43_estimate_ms)} ms. 레일 상승과 FPGA 구성 시간은 파형에서 확인합니다.`;
 $('provenance').innerHTML=[['화면 생성 UTC',V.generatedUtc],['기하 입력',V.candidatePath],['저장된 단면',`${S.layer_count}층 · ${S.profile}`],['실제 GND 층',S.ground_layers.join(' / ')],['현재 PCB (생성 시)',V.livePath],['후보 생성 보고서',V.candidateParentReport||'없음'],['열 계산 revision',String(T.calculation_revision)]].map(([a,b])=>`<dt>${esc(a)}</dt><dd><code>${esc(b)}</code></dd>`).join('');
 $('sources').innerHTML=Object.entries(E.sources).map(([key,r])=>`<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(key)} · ${esc(r.section)}</a></li>`).join('')+Object.entries(T.sources).filter(([key])=>['thermal_switch','thermal_metrics','fpga_operating_limits','fpga_package_reference'].includes(key)).map(([key,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener">${esc(key)}</a></li>`).join('');

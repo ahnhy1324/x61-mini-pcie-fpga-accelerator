@@ -7,8 +7,12 @@ No board, zone, net, rule, placement or router helper is modified or refilled.
 from pathlib import Path
 from datetime import datetime
 import argparse,collections,hashlib,heapq,json,math,re,sys
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 import pcbnew as p
 ROOT=Path(__file__).resolve().parents[1]
+NTC_RFQ = 'review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip'
+NTC_PCB = 'Hardware/Card/x61_accel.kicad_pcb'
 sys.path.insert(0,str(ROOT/'build/routing-deps'))
 from shapely import union_all
 from shapely.geometry import Point,LineString,Polygon,box,mapping
@@ -332,15 +336,32 @@ def audit(path):
                        'reference_plane_ring_contact_mm2':{b.GetLayerName(l):rounded(copper(pad,l).difference(drill).intersection(m.reference_supported[l]).area) for l in profile.ids(b,profile.ground)}})
     esd_approach=[]
     for jpin,dpin in [('A6','1'),('B6','1'),('A7','2'),('B7','2'),('A5','4'),('B5','5')]:
-        a,z=m.pad('J3',jpin),m.pad('D4',dpin);net=short(a);options=[]
-        for via in m.vias:
-            if short(via)!=net:continue
-            q=xy(via.GetPosition());upper=m.path(net,p.F_Cu,xy(a.GetPosition()),[q]);lower=m.path(net,p.B_Cu,q,[xy(z.GetPosition())])
-            if upper and lower:options.append({'planar_copper_length_mm':rounded(upper['length_mm']+lower['length_mm']),
-                                              'nominal_with_board_via_mm':rounded(upper['length_mm']+lower['length_mm']+mm(b.GetDesignSettings().GetBoardThickness())),
-                                              'via_mm':q,'F_path':upper,'B_path':lower})
-        esd_approach.append({'connector_pad':jpin,'active_tvs_pad':dpin,'net':net,'path':min(options,key=lambda q:q['nominal_with_board_via_mm']) if options else None,
-                             'meaning':'Actual route to active TVS pin with one through-via, including permitted NC-pad flow-through; unresolved paths stay null. TVS die/clamp dynamic behavior excluded.'})
+        a, z = m.pad('J3', jpin), m.pad('D4', dpin)
+        net = short(a)
+        assert short(z) == net
+        via_layers = {xy(v.GetPosition()): {layer for layer in m.layers if v.IsOnLayer(layer)}
+                      for v in m.vias if short(v) == net}
+        upper = {q: leg for q, layers in via_layers.items()
+                 if p.F_Cu in layers and (leg := m.path(net, p.F_Cu, xy(a.GetPosition()), [q]))}
+        lower = {q: leg for q, layers in via_layers.items()
+                 if p.B_Cu in layers and (leg := m.path(net, p.B_Cu, q, [xy(z.GetPosition())]))}
+        options = []
+        for x, entry in upper.items():
+            for y, exit_path in lower.items():
+                if x == y:
+                    options.append(([x], [(p.F_Cu, entry), (p.B_Cu, exit_path)]))
+                else:
+                    for layer in sorted((via_layers[x] & via_layers[y]) - set(OUTER)):
+                        if middle := m.path(net, layer, x, [y]):
+                            options.append(([x, y], [(p.F_Cu, entry), (layer, middle), (p.B_Cu, exit_path)]))
+        paths = [{'planar_copper_length_mm': rounded(sum(row['length_mm'] for _, row in legs)),
+                  'via_centers_mm': points,
+                  'layers': [{'layer': b.GetLayerName(layer), **row} for layer, row in legs]}
+                 for points, legs in options]
+        esd_approach.append({'connector_pad': jpin, 'active_tvs_pad': dpin, 'net': net,
+                             'path': min(paths, key=lambda row: row['planar_copper_length_mm'], default=None),
+                             'meaning': 'Copper centerline through one outer-to-outer via or two vias and an inner leg. '
+                                        'Permitted NC-pad flow-through is included. Via barrel length and TVS dynamics are excluded.'})
     thermal=[]
     for ref,pin in [('U11','49'),('U13','5'),('U32','9')]:
         pad=m.pad(ref,pin);layer=p.B_Cu if pad.IsOnLayer(p.B_Cu) else p.F_Cu;shape=copper(pad,layer)
@@ -353,7 +374,7 @@ def audit(path):
     if unrouted:findings.append({'priority':'final_route_audit_pending','topic':'sense_routes_not_present','nets':[x['net'] for x in unrouted],
                                 'detail':'Pads can be measured, but complete routed isolation/reference continuity cannot yet be assessed.'})
     metadata=[]
-    for ref in ['U1','U3','U4','U5','U11','U12','U13','U15','U16','U20','U21','U32','U42','L1','L2','L3','L4','C132','C133','C147','C152']:
+    for ref in ['U1','U3','U4','U5','U11','U12','U13','U15','U16','U20','U21','U32','U42','U44','U45','TH1','L1','L2','L3','L4','C132','C133','C147','C152']:
         f=b.FindFootprintByReference(ref)
         if not f:continue
         field=f.GetFieldByName('HeightMax_mm');raw_height=field.GetText() if field else ''
@@ -368,7 +389,7 @@ def audit(path):
     visible_copper=[{'net':net,'group':group_name(net),'layer':b.GetLayerName(layer),
                      'track_count':sum(short(t)==net and t.GetLayer()==layer for t in m.tracks),'geometry':mapping(m.geometry(net,layer))}
                     for net in sensitive for layer in m.layers if not m.geometry(net,layer).is_empty]
-    overview_refs={'U1','U3','U4','U5','U11','U12','U13','U20','U21','U32','U42','J3','D4','Y1','C107','C108','L1','L2','L3','L4'}
+    overview_refs={'U1','U3','U4','U5','U11','U12','U13','U20','U21','U32','U42','U44','U45','TH1','J3','D4','Y1','C107','C108','L1','L2','L3','L4'}
     anchors=[{'ref':f.GetReference(),'value':f.GetValue(),'position_mm':xy(f.GetPosition()),
               'layer':'B.Cu' if f.IsFlipped() else 'F.Cu'} for f in b.GetFootprints() if f.GetReference() in overview_refs]
     result={'schema_version':2,'date':datetime.now().astimezone().date().isoformat(),'status':'GEOMETRY_SCREEN_ONLY_NOT_EMC_OR_THERMAL_QUALIFICATION',
@@ -397,8 +418,20 @@ def audit(path):
     return result
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--candidate',type=Path,default=ROOT/'build/card-routing/prerouted.kicad_pcb')
-    ap.add_argument('--output',type=Path,default=ROOT/'docs/emi-noise-layout.json');args=ap.parse_args()
-    data=audit(args.candidate);args.output.parent.mkdir(parents=True,exist_ok=True);args.output.write_text(json.dumps(data,indent=2)+'\n',encoding='utf-8')
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--candidate', type=Path, help='Audit another saved PCB instead of the current NTC RFQ')
+    ap.add_argument('--output', type=Path, default=ROOT/'docs/emi-noise-layout.json')
+    args=ap.parse_args()
+    if args.candidate:
+        data = audit(args.candidate)
+    else:
+        with TemporaryDirectory(prefix='a3-ntc-emi-') as folder:
+            native = Path(folder) / Path(NTC_PCB).name
+            with ZipFile(ROOT / NTC_RFQ) as archive:
+                native.write_bytes(archive.read(NTC_PCB))
+            data = audit(native)
+        data['candidate'] = NTC_RFQ + '!/' + NTC_PCB
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
     print(json.dumps({'candidate_sha256':data['candidate_sha256'],'counts':data['counts'],'findings':data['findings'],
                       'nearest_sw_sensitive':data['switch_to_sensitive_clearance'][:4],'local_ground_returns':[{k:q[k] for k in ['ref','pin','track_path_to_connected_plane_via']} for q in data['local_ground_returns']]},indent=2))
