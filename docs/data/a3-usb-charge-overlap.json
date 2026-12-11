@@ -1,0 +1,420 @@
+{
+  "purpose": "Averaged sensitivity at fixed J3 voltage with measured traces still required.",
+  "limitations": [
+    "U31 is a bounded rising Thevenin source with static current limiting; no gate-loop, thermal or fault model.",
+    "TPS62162 is a current-limited averaged voltage follower with a VIN-EN connection and UVLO state. A 1 A average output cap represents the rated load, not internal cycle-by-cycle current limiting.",
+    "Cold U33 timing and 0.285 A U2 charging demand are illustrative; both vary with ramp and prior state.",
+    "Fast applied-load cases are sensitivity tests, not a model of rapid reconnect or of the FPGA.",
+    "Capacitance uses manufacturer typical DC-bias data, and the 20% corner scales the entire bank.",
+    "No ringing, parasitics, dynamic source foldback or PCB loop behavior is predicted.",
+    "The dynamic model uses nominal 3.3 V; the separate DC table uses the +3% output corner."
+  ],
+  "sources": {
+    "U31": "https://www.ti.com/lit/ds/slvs841g/slvs841g.pdf",
+    "U32": "https://www.ti.com/lit/ds/symlink/tps62162.pdf",
+    "U33": "https://www.ti.com/lit/ds/symlink/tps2117.pdf",
+    "L4": "https://www.murata.com/-/media/webrenewal/tool/library/orcad/component-list-powerind-orcad-d-2602.ashx?la=en"
+  },
+  "model_parameters": {
+    "forward_resistance_ohm": 0.22,
+    "return_allowance_V": 0.04,
+    "buck_dropout_resistance_ohm": 0.598,
+    "duration_us": 5000,
+    "step_us": 0.125,
+    "convergence_check_step_us": 0.25
+  },
+  "cases": {
+    "4V75_cold": {
+      "vbus": 4.75,
+      "switch_slew": 0.004,
+      "efficiency": 0.75,
+      "cap_scale": 1.0,
+      "uvlo_fall": 2.7,
+      "buck_delay": 50,
+      "buck_slew": 0.025,
+      "mux_delay": 1200,
+      "startup_load": 0.285,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    },
+    "4V40_cold": {
+      "vbus": 4.4,
+      "switch_slew": 0.004,
+      "efficiency": 0.75,
+      "cap_scale": 1.0,
+      "uvlo_fall": 2.7,
+      "buck_delay": 50,
+      "buck_slew": 0.025,
+      "mux_delay": 1200,
+      "startup_load": 0.285,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    },
+    "4V40_slow_input_hi_C": {
+      "vbus": 4.4,
+      "switch_slew": 0.0025,
+      "efficiency": 0.75,
+      "cap_scale": 1.2,
+      "uvlo_fall": 2.82,
+      "buck_delay": 50,
+      "buck_slew": 0.03,
+      "mux_delay": 1200,
+      "startup_load": 0.285,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    },
+    "4V40_early_load_sensitivity": {
+      "vbus": 4.4,
+      "switch_slew": 0.0025,
+      "efficiency": 0.75,
+      "cap_scale": 1.2,
+      "uvlo_fall": 2.82,
+      "buck_delay": 50,
+      "buck_slew": 0.03,
+      "mux_delay": 0,
+      "startup_load": 0.285,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    },
+    "4V40_early_0p70A_70pct_stress": {
+      "vbus": 4.4,
+      "switch_slew": 0.0025,
+      "efficiency": 0.7,
+      "cap_scale": 1.2,
+      "uvlo_fall": 2.82,
+      "buck_delay": 50,
+      "buck_slew": 0.03,
+      "mux_delay": 0,
+      "startup_load": 0.7,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    },
+    "4V40_70pct_DC_sensitivity": {
+      "vbus": 4.4,
+      "switch_slew": 0.0025,
+      "efficiency": 0.7,
+      "cap_scale": 1.2,
+      "uvlo_fall": 2.82,
+      "buck_delay": 50,
+      "buck_slew": 0.03,
+      "mux_delay": 1200,
+      "startup_load": 0.285,
+      "run_load": 0.7,
+      "startup_charge_us": 1100
+    }
+  },
+  "results": {
+    "fitted": {
+      "R131": {
+        "nominal_kohm": 30.1,
+        "minimum_A": 0.7857839885931136,
+        "maximum_A": 0.9453669941061464
+      },
+      "fault_limit_plus_100mA_aux_A": 1.0453669941061465,
+      "model": {
+        "4V75_cold": {
+          "first_switching_us": 779.125,
+          "modeled_mux_load_on_us": 2048.5,
+          "time_to_99pct_of_3V3_us": 925.625,
+          "lowest_VIN_while_switching_V": 3.080798,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 76.75,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.062633,
+          "last_300us_average_VIN_V": 4.561378,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.675553
+        },
+        "4V40_cold": {
+          "first_switching_us": 779.125,
+          "modeled_mux_load_on_us": 2048.5,
+          "time_to_99pct_of_3V3_us": 925.625,
+          "lowest_VIN_while_switching_V": 3.080798,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 76.75,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.062633,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_slow_input_hi_C": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 2543.625,
+          "time_to_99pct_of_3V3_us": 1439.875,
+          "lowest_VIN_while_switching_V": 3.106358,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 85.25,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.291789,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_early_load_sensitivity": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 1343.625,
+          "time_to_99pct_of_3V3_us": 1510.75,
+          "lowest_VIN_while_switching_V": 3.078132,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 170.625,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.290554,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_early_0p70A_70pct_stress": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 1343.625,
+          "time_to_99pct_of_3V3_us": null,
+          "lowest_VIN_while_switching_V": 2.820025,
+          "UVLO_turnoffs_after_switching": 4,
+          "total_ideal_U31_limit_us": 3275.625,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.413809,
+          "last_300us_average_VIN_V": 4.000415,
+          "last_300us_average_VOUT_V": 2.349611,
+          "last_300us_average_U31_A": 0.754011
+        },
+        "4V40_70pct_DC_sensitivity": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 2543.625,
+          "time_to_99pct_of_3V3_us": 1446.0,
+          "lowest_VIN_while_switching_V": 3.002408,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 1412.5,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.365086,
+          "last_300us_average_VIN_V": 3.142338,
+          "last_300us_average_VOUT_V": 2.744525,
+          "last_300us_average_U31_A": 0.785784
+        }
+      },
+      "static": [
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": -0.027149,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.181155,
+          "output_load_at_U31_min_limit_A": 0.677589,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.538489
+        },
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.029293,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.193572,
+          "output_load_at_U31_min_limit_A": 0.725988,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.250114
+        },
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.121505,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.213859,
+          "output_load_at_U31_min_limit_A": 0.822786,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.775145
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": -0.007354,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.28551,
+          "output_load_at_U31_min_limit_A": 0.693771,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.538489
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.047605,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.297601,
+          "output_load_at_U31_min_limit_A": 0.743327,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.250114
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.137431,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.317362,
+          "output_load_at_U31_min_limit_A": 0.842437,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.775145
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": 0.03801,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.54549,
+          "output_load_at_U31_min_limit_A": 0.734228,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.538489
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.0896,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.556839,
+          "output_load_at_U31_min_limit_A": 0.786673,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.250114
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.173997,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.575407,
+          "output_load_at_U31_min_limit_A": 0.891563,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.775145
+        }
+      ]
+    },
+    "comparison": {
+      "R131": {
+        "nominal_kohm": 27.4,
+        "minimum_A": 0.8645142632927527,
+        "maximum_A": 1.0326839146220512
+      },
+      "fault_limit_plus_100mA_aux_A": 1.1326839146220513,
+      "model": {
+        "4V75_cold": {
+          "first_switching_us": 779.125,
+          "modeled_mux_load_on_us": 2048.5,
+          "time_to_99pct_of_3V3_us": 920.625,
+          "lowest_VIN_while_switching_V": 3.080798,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 48.375,
+          "min_U31_limit_minus_buck_current_during_ramp_A": 0.02817,
+          "last_300us_average_VIN_V": 4.561378,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.675553
+        },
+        "4V40_cold": {
+          "first_switching_us": 779.125,
+          "modeled_mux_load_on_us": 2048.5,
+          "time_to_99pct_of_3V3_us": 920.625,
+          "lowest_VIN_while_switching_V": 3.080798,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 48.375,
+          "min_U31_limit_minus_buck_current_during_ramp_A": 0.02817,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_slow_input_hi_C": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 2543.625,
+          "time_to_99pct_of_3V3_us": 1433.25,
+          "lowest_VIN_while_switching_V": 3.119619,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 60.125,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.21719,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_early_load_sensitivity": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 1343.625,
+          "time_to_99pct_of_3V3_us": 1487.375,
+          "lowest_VIN_while_switching_V": 3.119619,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 112.5,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.216361,
+          "last_300us_average_VIN_V": 4.198534,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.733935
+        },
+        "4V40_early_0p70A_70pct_stress": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 1343.625,
+          "time_to_99pct_of_3V3_us": null,
+          "lowest_VIN_while_switching_V": 2.995682,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 3631.25,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.285568,
+          "last_300us_average_VIN_V": 3.067795,
+          "last_300us_average_VOUT_V": 2.648856,
+          "last_300us_average_U31_A": 0.864514
+        },
+        "4V40_70pct_DC_sensitivity": {
+          "first_switching_us": 1260.5,
+          "modeled_mux_load_on_us": 2543.625,
+          "time_to_99pct_of_3V3_us": 1437.875,
+          "lowest_VIN_while_switching_V": 3.108737,
+          "UVLO_turnoffs_after_switching": 0,
+          "total_ideal_U31_limit_us": 72.875,
+          "min_U31_limit_minus_buck_current_during_ramp_A": -0.289766,
+          "last_300us_average_VIN_V": 4.186504,
+          "last_300us_average_VOUT_V": 3.3,
+          "last_300us_average_U31_A": 0.788619
+        }
+      },
+      "static": [
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": 0.051581,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.181155,
+          "output_load_at_U31_min_limit_A": 0.742395,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.161881
+        },
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.108023,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.193572,
+          "output_load_at_U31_min_limit_A": 0.795423,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.899768
+        },
+        {
+          "J3_VBUS_V": 4.4,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.200236,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.213859,
+          "output_load_at_U31_min_limit_A": 0.90148,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.468054
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": 0.071376,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.28551,
+          "output_load_at_U31_min_limit_A": 0.760199,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.161881
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.126335,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.297601,
+          "output_load_at_U31_min_limit_A": 0.814499,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.899768
+        },
+        {
+          "J3_VBUS_V": 4.5,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.216161,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.317362,
+          "output_load_at_U31_min_limit_A": 0.923099,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.468054
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.7,
+          "U31_current_margin_at_700mA_A": 0.11674,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.54549,
+          "output_load_at_U31_min_limit_A": 0.804709,
+          "J3_min_V_for_700mA_at_U31_min_limit": 4.161881
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.75,
+          "U31_current_margin_at_700mA_A": 0.16833,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.556839,
+          "output_load_at_U31_min_limit_A": 0.862188,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.899768
+        },
+        {
+          "J3_VBUS_V": 4.75,
+          "assumed_efficiency": 0.85,
+          "U31_current_margin_at_700mA_A": 0.252727,
+          "U32_VIN_V_at_700mA_if_in_regulation": 4.575407,
+          "output_load_at_U31_min_limit_A": 0.977147,
+          "J3_min_V_for_700mA_at_U31_min_limit": 3.468054
+        }
+      ]
+    }
+  }
+}

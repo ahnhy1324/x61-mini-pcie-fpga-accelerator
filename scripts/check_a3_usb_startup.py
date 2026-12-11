@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 from xml.etree import ElementTree
 
+from a3_usb_charge_overlap import charging_screen
 from check_card_capacitors import interpolate
 
 
@@ -43,8 +44,9 @@ REQUIRED_NETS = {
     'USB_VBUS_5V': 'C90.1 C93.1 C131.1 D5.1 J3.A4 J3.A9 J3.B4 J3.B9 TP12.1 U31.6 U40.1 U40.3',
     'USB_AUX3V3': 'R41.1 R42.1 R55.1 U12.12 U30.3 U30.5',
     'USB_FT3V3': 'C109.1 R49.1 R50.1 R51.1 R52.1 U14.8 U41.5',
-    'SELECTED_3V3': 'TP33.1 U2.1 U2.5 U33.2 U33.7',
-    'VIN_PROTECTED': 'NT8.1 TP7.1 U2.6',
+    'SELECTED_3V3': 'C136.1 C168.1 C19.1 TP33.1 U2.1 U2.5 U33.2 U33.7',
+    'VIN_PROTECTED': 'C7.1 C11.1 C16.1 C20.1 C21.1 C148.1 C149.1 C150.1 C151.1 C169.1 NT8.1 TP7.1 U2.6',
+    '/power/U2_DVDT': 'C167.1 U2.7',
 }
 MPNS = {
     'U11': 'FT232HQ', 'U12': 'TUSB320LAIRWBR', 'U14': '93LC56BT-E/MNY',
@@ -82,10 +84,15 @@ def charge(voltage, parts, allowance=1):
     return sum((b-a)*(lo+hi)/2 for a,b,lo,hi in zip(knots, knots[1:], c, c[1:]))
 
 
-def run(netlist, cap_curves):
+def capacitor_bank(components, cap_curves, refs):
+    parts = [cap_curves[components[ref].findtext("fields/field[@name='MPN']")] for ref in refs]
+    return [(part, next(curve['points'] for curve in part['curves'] if curve['kind'] == 'DCBias'))
+            for part in parts]
+
+
+def run(netlist, cap_curves, *, include_overlap=False):
     root = ElementTree.parse(netlist).getroot()
     components = {c.get('ref'): c for c in root.findall('components/comp')}
-
     def mpn(ref):
         comp = components[ref]
         if comp.find("property[@name='dnp']") is not None:
@@ -96,19 +103,20 @@ def run(netlist, cap_curves):
         if mpn(ref) != expected:
             raise ValueError(f'{ref}: expected {expected}, observed {mpn(ref)}')
     check_connections(root)
-    for ref, value in {'R130': '4.7k', 'R131': '30.1k', 'R137': '10k',
+    fitted_r131 = '30.1k'
+    for ref, value in {'R130': '4.7k', 'R131': fitted_r131, 'R137': '10k',
                        'R48': '2k', 'R49': '10k', 'R50': '10k', 'R51': '10k',
                        'R52': '10k', 'R55': '10k'}.items():
         if components[ref].findtext('value').split()[:2] != [value, '1%']:
             raise ValueError(f'{ref}: unexpected resistance or tolerance')
 
-    def cap_data(refs):
-        parts = [cap_curves[mpn(ref)] for ref in refs]
-        return [(part, next(curve['points'] for curve in part['curves'] if curve['kind'] == 'DCBias'))
-                for part in parts]
-
-    cin, cout = cap_data(INPUT_CAPS), cap_data(OUTPUT_CAPS)
-    design_limit_min = 25.230 / (30.1 * 1.01)**1.016
+    for ref in (*INPUT_CAPS, *OUTPUT_CAPS):
+        mpn(ref)
+    cin, cout = (capacitor_bank(components, cap_curves, refs) for refs in (INPUT_CAPS, OUTPUT_CAPS))
+    if mpn('C167') != 'GRM1555C1H681JA01D' or mpn('L4') != 'DFE201610P-2R2M=P2':
+        raise ValueError('Revisit dV/dt and dropout assumptions after changing C167 or L4')
+    r131_kohm = float(fitted_r131.removesuffix('k'))
+    design_limit_min = 25.230 / (r131_kohm * 1.01)**1.016
     slope_v_per_us = 0.025
     gate = [
         {'cc_state': mode, 'OUT1': out1, 'OUT2': out2, 'PWREN_N': pwren,
@@ -138,7 +146,7 @@ def run(netlist, cap_curves):
             'U31_current_A_for_Cout_only_eta75_at_U32_VIN_3V': vout * capacitor_current / (3.0 * .75),
             'U31_current_A_for_Cout_only_eta75_at_U32_VIN_4p2V': vout * capacitor_current / (4.2 * .75),
         })
-    return {
+    report = {
         'test_scope': 'KiCad XML pin and part checks plus separate capacitor charging calculations.',
         'model_assumptions': [
             'Manufacturer typical differential capacitance vs DC voltage. Tolerance case scales typical curves.',
@@ -155,13 +163,23 @@ def run(netlist, cap_curves):
         'U32_Cout': output_cases,
         'U32_Cout_typical_charge_from_0_to_3p3V_uC': charge(3.3, cout),
     }
+    if include_overlap:
+        data, traces = charging_screen(lambda v: dynamic_cap(v, cin),
+                                       lambda v: dynamic_cap(v, cout), r131_kohm)
+        return report, data, traces
+    return report
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('netlist', type=Path)
     parser.add_argument('output', type=Path)
+    parser.add_argument('--overlap-output', type=Path, help='Write the averaged startup comparison as JSON')
     args = parser.parse_args()
     caps = json.loads((ROOT / 'docs/data/card-capacitor-characteristics.json').read_bytes())['parts']
-    result = run(args.netlist, caps)
+    result = run(args.netlist, caps, include_overlap=args.overlap_output is not None)
+    if args.overlap_output:
+        result, overlap, _ = result
+        args.overlap_output.write_text(json.dumps(overlap, indent=2, allow_nan=False) + '\n',
+                                       encoding='utf-8', newline='\n')
     args.output.write_text(json.dumps(result, indent=2)+'\n', encoding='utf-8', newline='\n')

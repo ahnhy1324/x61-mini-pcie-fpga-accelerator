@@ -17,6 +17,8 @@ For electrical first-article captures, use [the A3 rail sensing procedure](a3-ra
 
 Quote EEPROM configuration and the external USB functional check separately from PCB assembly. Use [the A3 USB first-article procedure](a3-usb-first-article.md) and the two-sided landing map at `Drawings/A3-USB-probe-map.svg`. If the factory provides assembly only, state which checks it can report and leave the full qualification to engineering.
 
+`Engineering-USB-R131/` documents the 27.4 kΩ comparison for a single external USB test unit. Use the regular 30.1 kΩ BOM for the main quote.
+
 ### Alternative edge machining and mask review
 
 Quote the explicit keyed bevel in the table or a process with a straight **25.70 mm pass on each face before routing the key**. For the second sequence, retain temporary stock across the key and at the shoulders for cutter run-in and runout. On the intermediate straight edge, bevel at CAM Y = −120.95 mm across X = 102.15–127.85 mm. Then rout the key and shoulders to the final Edge.Cuts. Provide the panel datum, supports, actual tooling and approach, the sequence for plating-lead removal, and inspection on the finished part. Remove all conductive ties and burrs. Measure thickness, bevel angle, bevel run and finished contact setback on each face near both ends of both banks. A price or process suggestion is requested here. The final Gerber defines the finished outline.

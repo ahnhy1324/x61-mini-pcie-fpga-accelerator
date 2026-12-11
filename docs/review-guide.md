@@ -90,6 +90,8 @@ CAM 의존성 `gerbonara==1.5.0`, `resvg-py`, `Pillow`는 최초 한 번 `build/
 
 USB 전원 프로브 지도는 60 Ω 초도 검토 ZIP의 Gerber·넷리스트·CPL과 치수 보정된 조립 STEP으로 생성합니다. 견적 ZIP을 다시 만든 뒤 `check_a3_usb_probes.py --package review/a3-60r-first-article-rfq.zip --check`로 패키지 안의 도형과 배치로 같은 지도가 나오는지 확인합니다. [프로브 위치와 파형 판정](manufacturing/a3-usb-first-article.md#power-startup-and-shutdown)
 
+R131 비교 회로와 제조 대조 자료는 KiCad Python에서 `scripts/stage_a3_first_article_sourcing.py build/a3-usb-rework --usb-only --kicad-cli <경로>`로 만듭니다. 표준 초도 ZIP의 `Checks/net.xml`을 기준으로 일반 Python에서 `check_a3_usb_startup.py <넷리스트> docs/data/a3-usb-startup.json --overlap-output docs/data/a3-usb-charge-overlap.json`과 `render_a3_usb_charge_overlap.py <넷리스트> review/assets/manufacturing/a3-usb-charge-overlap.svg`를 실행한 뒤 견적 ZIP을 갱신합니다. [R131 비교 시험](manufacturing/a3-usb-r131-rework.md)
+
 기구 모델이나 보드 배치가 바뀌면 `cadquery-ocp==7.9.3.1.1`, `vtk==9.6.2` 환경에서 `scripts/build_bench_mechanics.py --carrier-pcb hardware/b1-12v-monitor/pcie_interface_bench.kicad_pcb --output review/b1-12v-monitor/mechanics`로 B1.10의 전체 Mini/CEM 조립을 내보낸 뒤 통합 화면을 만듭니다. 이 도구는 공식 Pi ZIP과 KiCad 3D 모델을 사용합니다. [B1.10 전체 조립 및 기구 재현 조건](bench-mechanical-design.md#b110-전체-조립)
 
 `audit_3d.py --apply-models`는 모델 블록을 바꾸는 별도 작업입니다. 단순 검토 출력에는 넣지 않습니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드만 출력할 수 있습니다. `build_review.py`는 준비된 자료를 통합하며 회로도·3D·CAM 자체를 다시 내보내지 않습니다. A3 초도 미리보기와 B1.10 벡터 PDF를 갱신한 뒤 `build_review.py --refresh-index`를 실행합니다.

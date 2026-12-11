@@ -9,6 +9,7 @@ import tempfile
 from xml.etree import ElementTree
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from a3_usb_charge_overlap import R131_TRIAL
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
 from check_a3_usb_startup import run as check_usb_startup
 from check_card_core_monitor_connectivity import read_netlist
@@ -31,6 +32,7 @@ PAD_COUNT = 168
 SOURCING_DIR = ROOT / 'build/a3-first-article-sourcing'
 SOURCING_NOTE = ROOT / 'docs/manufacturing/a3-small-lot-factory-option.md'
 TX_REWORK_DIR = ROOT / 'build/a3-tx-rework'
+USB_REWORK_DIR = ROOT / 'build/a3-usb-rework'
 
 
 def parse_csv(blob, field):
@@ -128,7 +130,9 @@ def verify_variant(directory, baseline, replacements, mpn_source):
             key: value for key, value in baseline_places[ref].items() if key != 'Val'}
         if ref in replacements:
             old, mpn, value, manufacturer, _ = replacements[ref]
-            assert bom[ref]['Quote MPN'] == old == prior_parts[ref][2]
+            assert prior_parts[ref][2] == old
+            if old is not None:
+                assert bom[ref]['Quote MPN'] == old
             assert (value, prior_parts[ref][1], mpn) == parts[ref]
             bom[ref].update(Value=value, Manufacturer=manufacturer, MPN=mpn,
                             **{'Quote MPN': mpn, 'Quote MPN Source': mpn_source})
@@ -186,7 +190,35 @@ def tx_rework_files(directory, baseline):
     return {'Engineering-TX-Rework/' + name: data for name, data in files.items()}
 
 
-def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX_REWORK_DIR):
+def usb_rework_files(directory, baseline, overlap):
+    bom, places, proof = verify_variant(directory, baseline, {'R131': R131_TRIAL}, R131_TRIAL[-1])
+    assert bom['R131']['Footprint'] == 'Resistor_SMD:R_0402_1005Metric'
+    records = Counter(line for line in baseline['CAM/A3-60R.ipc'].splitlines()
+                      if line.startswith((b'317', b'327', b'367')))
+    reworked = Counter(line for line in (directory / 'usb.ipc').read_bytes().splitlines()
+                       if line.startswith((b'317', b'327', b'367')))
+    assert reworked == records
+    proof.update(status='ENGINEERING_EXTERNAL_USB_TEST_UNIT_ONLY', matching_ipc_d356_records=sum(records.values()))
+    guide = (FACTORY_DOC.parent / 'a3-usb-r131-rework.md').read_bytes()
+    guide = guide.replace(b'../data/a3-usb-charge-overlap.json', b'charging-screen.json').replace(
+        b'../../review/assets/manufacturing/a3-usb-charge-overlap.svg', b'charging-plot.svg').replace(
+        b'../../review/assets/manufacturing/a3-usb-probe-map.svg', b'../Drawings/A3-USB-probe-map.svg').replace(
+        b'](a3-usb-first-article.md)', b'](../a3-usb-first-article.md)')
+    files = {
+        'READ-ME-FIRST.md': guide,
+        'A3-USB-R131-BOM-delta.csv': csv_bytes({'R131': bom['R131']}),
+        'A3-USB-R131-CPL-delta.csv': csv_bytes({'R131': places['R131']}),
+        'charging-screen.json': overlap,
+        'charging-plot.svg': (ROOT / 'review/assets/manufacturing/a3-usb-charge-overlap.svg').read_bytes(),
+        'verification.json': (json.dumps(proof, indent=2) + '\n').encode('utf-8'),
+    }
+    for name in ('A3-USB-R131-sheet10.pdf', 'net.xml', 'erc.json', 'drc.json'):
+        files[name] = (directory / name).read_bytes()
+    return {'Engineering-USB-R131/' + name: data for name, data in files.items()}
+
+
+def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX_REWORK_DIR,
+          usb_rework_directory=USB_REWORK_DIR):
     with ZipFile(FAB_SOURCE) as fab, ZipFile(ASSEMBLY_SOURCE) as assembly:
         components = verify_parts(fab, assembly)
         files, proof = fabrication_files(fab, assembly)
@@ -295,11 +327,15 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         files['a3-usb-first-article.md'] = usb_procedure.replace(
             b'../../review/assets/manufacturing/a3-usb-probe-map.svg',
             b'Drawings/A3-USB-probe-map.svg').replace(
-            b'../data/a3-usb-probe-map.json', b'Checks/A3-USB-probe-map.json')
+            b'../data/a3-usb-probe-map.json', b'Checks/A3-USB-probe-map.json').replace(
+            b'](a3-usb-r131-rework.md)', b'](Engineering-USB-R131/READ-ME-FIRST.md)')
         usb_startup = (ROOT / 'docs/data/a3-usb-startup.json').read_bytes()
         capacitor_data = (ROOT / 'docs/data/card-capacitor-characteristics.json').read_bytes()
-        assert check_usb_startup(BytesIO(files['Checks/net.xml']),
-                                 json.loads(capacitor_data)['parts']) == json.loads(usb_startup)
+        calculated, overlap, _ = check_usb_startup(BytesIO(files['Checks/net.xml']),
+                                                   json.loads(capacitor_data)['parts'], include_overlap=True)
+        assert calculated == json.loads(usb_startup)
+        overlap_evidence = (ROOT / 'docs/data/a3-usb-charge-overlap.json').read_bytes()
+        assert json.loads(overlap_evidence) == overlap
         files['Checks/A3-USB-startup.json'] = usb_startup
         files['Checks/A3-USB-probe-map.json'] = (ROOT / 'docs/data/a3-usb-probe-map.json').read_bytes()
         files['Drawings/A3-USB-probe-map.svg'] = (ROOT / 'review/assets/manufacturing/a3-usb-probe-map.svg').read_bytes()
@@ -328,6 +364,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
         assert all(len(pads) == 18 for pads in rail_pads.values())
         files.update(sourcing_files(sourcing_directory, files))
         files.update(tx_rework_files(tx_rework_directory, files))
+        files.update(usb_rework_files(usb_rework_directory, files, overlap_evidence))
         files['Checks/first-article-configuration.json'] = (
             json.dumps({
                 'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',
