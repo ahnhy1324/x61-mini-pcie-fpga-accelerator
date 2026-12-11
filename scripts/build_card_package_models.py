@@ -111,6 +111,18 @@ SPECS={
   'pin1':'Top-view upper left, with the bottom-view Y axis reflected.',
   'simplifications':['The rounded inner lead ends use half the nominal lead width.',
                     'The top dot is illustrative. Maximum package height is modeled.']},
+ 'WINBOND_UU':{
+  'file':'DRAWING_WINBOND_UU_USON8.step','refs':['U6'],
+  'source':'https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=72',
+  'drawing':'W25Q32JW Rev F, Section 10.8, package code UU',
+  'body_xy_mm':[3,4],'height_mm':.55,'height_range_mm':[.5,.6],
+  'standoff_mm':.02,'standoff_range_mm':[0,.05],'leadframe_thickness_mm':.15,
+  'leadframe_basis':'A3 reference dimension for the drawing model',
+  'pitch_mm':.80,'pin_width_mm':.30,'pin_length_mm':.60,
+  'pin1':'Upper left in normalized KiCad top view.',
+  'simplifications':['Rectangular terminals and illustrative pin-one index.',
+                    'The two optional center pads share the board ground net.',
+                    'Mold draft and solder are omitted.']},
 }
 
 def box(x,y,z,w,h,d):return BRepPrimAPI_MakeBox(gp_Pnt(x,y,z),w,h,d).Shape()
@@ -167,6 +179,12 @@ def contacts(name):
             out[str(pin)]=[(sx*x,sy*y) for x,y in corner]
         out['5']=rect(-.25,0,.30,2.0)
         out['6']=rect(.25,0,.30,2.0)
+    elif name=='WINBOND_UU':
+        for i in range(4):
+            out[str(1+i)]=rect(-1.2,-1.2+.8*i,.60,.30)
+            out[str(5+i)]=rect(1.2,1.2-.8*i,.60,.30)
+        out['9']=rect(0,-.8,.20,.80)
+        out['10']=rect(0,.8,.20,.80)
     return out
 
 def build(name):
@@ -214,6 +232,6 @@ if __name__=='__main__':
     if args.package:
         report={args.package:build(args.package)}
     else:
-        report={name:build(name) for name in SPECS if name not in ('MICROCHIP_MN', 'RPW0010A')}
+        report={name:build(name) for name in ('FT232HQ', 'RWB0012A', 'DQN0004A', 'RSV0016A')}
         (OUT/'A3-USB-drawing-model-dimensions.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:{f:v[f] for f in ['file','sha256','contact_count']} for k,v in report.items()},indent=2))

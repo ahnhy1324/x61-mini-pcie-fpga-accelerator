@@ -1,14 +1,19 @@
-# A3 Master SPI 데이터 풀업 검토판
+# A3 Master SPI 풀업과 소켓 여유 검토판
 
 ECP5 구성 핀 표의 Master SPI 권장값에 맞춰 SPI_IO0–3을 각각 IO_1V8에 10 kΩ으로 풀업했다. R170과 R171을 IO0·IO1에 추가했고, IO2·IO3의 R25·R26을 4.7 kΩ에서 10 kΩ으로 바꿨다. 네 위치의 주문 품번은 Yageo RC0402FR-0710KL이다. R17/R19의 470 Ω 구성 스트랩과 R23 4.7 kΩ CS# 및 R24 1 kΩ MCLK는 유지했다. [Lattice 구성 핀 표 4.5](https://www.latticesemi.com/api/document/download?id=50462#page=14) · [Yageo 0402 치수와 사양](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL)
 
-## 아트웍·제조 검증
+## 소켓 여유와 PCB 변경
 
-- 기존 8층에서 R170·R171을 U6 남쪽 하면에 배치했다. 두 신호 분기는 0.125 mm, IO_1V8 분기는 0.150 mm 일정 폭으로 수동 배선했다. 두 저항이 공유하는 전원 비아는 Ø0.45/0.20 mm이며 양면 텐팅을 적용한다. 내층의 가장 가까운 이종 동박인 SLOT_3V3와 완성 홀 가장자리 이격은 0.300 mm다. Ø0.232 mm 공구와 반경 방향 0.020 mm 손실 가정에서 링은 0.089 mm다. 새 비아는 SMT 랜드와 겹치지 않는다.
-- 회로도 17장 ERC, PCB DRC, 회로도–PCB 대조, 미연결은 각각 0건이다. 425개 넷 명칭을 유지하며 세 넷에서 새 저항의 네 핀을 확인했다. BOM·CPL·STEP의 실장품은 275개다. Gerber 15개와 Excellon을 다시 읽어 새 하면 랜드 네 곳의 동박·마스크·페이스트, 실크와 추가 PTH 한 곳을 확인했다. IPC-D-356 검사 레코드는 1,955개다.
-- PCIe·REFCLK 기존 트랙, 쌍내 길이 차이와 신호 비아는 동일하다. 전원 감지와 고속선 기준면 검사 창 60개의 동박 결과는 이전판과 일치한다. 새 전원 비아에는 In1 및 In6의 국부 접지 개구가 있다. 초도품에서는 실제 SPI 읽기 에지와 REFCLK에서 노이즈를 확인한다.
-- STEP에서 신규 두 저항의 명목 하면 돌출은 0.435 mm다. 삽입 끝 기준 KiCad 조립 외곽은 R170 **5.170 mm**, R171 **5.210 mm**다. 규격 F1 구역 5.10 mm에 각각 0.070/0.110 mm의 명목 여유가 있다. 깊이 5.60 mm 소켓 가정에서는 이 두 저항이 하우징 경계에 들어온다. 사용자 X61의 CN10 깊이와 하부 유효 높이를 직접 확인한 뒤 이 위치의 사용 여부를 확정한다. [Mini Card Fig. 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19)
+- U6를 Winbond W25Q32JWZPIQ 6 × 5 mm에서 **W25Q32JWUUIQ 4 × 3 mm**로 바꿨다. 데이터시트 §3.2–3.3에서 1.7–1.95 V, 32 Mbit와 SPI 핀 1–8의 신호를 대조했다. §10.8의 0.8 mm 피치와 최대 0.60 mm 높이를 적용했다. 센터 랜드 두 곳은 하나의 논리 핀 U6.9로 GND에 연결했다. 새 U6 STEP은 제조사 도면 치수로 작성했다. [Winbond 핀맵과 패키지 도면](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=72)
+- 두 0402 저항의 조립 외곽은 삽입 끝에서 각각 **5.76 mm**, STEP 본체는 **5.98 mm** 떨어진다. 5.60 mm 깊이를 가정하면 조립 외곽 여유는 각각 **0.16 mm**, 명목 본체 여유는 **0.38 mm**다. 저항 본체의 하면 돌출은 명목 0.435 mm다. U6 본체는 삽입 끝에서 7.0 mm 떨어진다. 기존 하면 부품 중 가장 가까운 R120 본체는 5.70 mm에서 시작한다. 5.60 mm는 하우징 깊이 검토 가정이다. 실제 X61 CN10 깊이·하부 높이와 삽입 공차는 장착 시험에서 대조한다. [Mini Card F1 삽입부 도면, Fig. 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19)
+- 기존 8층에서 SPI 풀업 분기는 0.125 mm, IO_1V8 분기는 0.150 mm 폭으로 수동 배선했다. R171.1의 Ø0.45/0.20 mm 전원 비아를 IPC-4761 Type VII 충전·평탄화·동 캡 대상으로 지정했다. 완성 홀에서 하면 랜드 경계까지 최소 0.100 mm, 다른 내층 동박까지 0.300 mm다. Ø0.232 mm 공구와 반경 방향 0.020 mm 손실 가정에서 링은 0.089 mm다. U6의 기존 랜드에서 빠진 세 곳을 반영해 전체 Type VII 지시점은 166곳이다.
 
-이 ZIP은 SPI 바이어스 수정과 제조 형상을 검토하는 엔지니어링 자료다. 기존 60 Ω 초도 견적에는 업체용 가공·쿠폰·리워크 자료가 있으며 이 검토판의 파일과 혼용하면 안 된다. 수정판의 업체 견적 전에는 실제 CN10 장착, 전체 견적 패키지 갱신과 공급사 CAM 확인이 필요하다. X61의 냉간 부팅에서 SPI 첫 읽기·INIT_N·DONE·PERST#와 Detect의 시간 관계도 계속 확인한다.
+## 회로·제조 출력 확인
 
-Mouser 미국 공개 컷테이프 단가는 10개부터 USD 0.011/개다. 네 위치를 모두 합한 부품 소계는 5·10·20장에 각각 USD 0.22·0.44·0.88이며, 견적에는 이전 R25/R26 품번 비용을 빼고 두 위치의 실장 비용을 추가해야 한다. [Mouser 컷테이프 단가](https://www.mouser.com/en/ProductDetail/YAGEO/RC0402FR-0710KL?qs=I1mnnYJTTsxUoNwrUsQExA%3D%3D)
+- 회로도 17장 ERC, PCB DRC, 회로도 대조, 미연결이 모두 0건이다. 넷리스트의 425개 넷과 U6 핀 매핑을 확인했다. 회로도, BOM, CPL 및 STEP에 U6의 새 품번과 함께 실장품 275개가 반영됐다.
+- Gerber 15개와 Excellon의 홀·슬롯 656개를 독립 파서로 다시 읽었다. U6 랜드 10개와 R170/R171 랜드 4개의 동박·솔더마스크·페이스트 좌표를 대조했다. 80 µm 스텐실에서 U6의 최소 개구 면적비는 1.00이다. IPC-D-356 검사 레코드는 1,955개다.
+- PCIe·REFCLK의 트랙, 차동쌍 간격·길이 차와 신호 비아를 비교했다. 전원 감지 및 고속선 기준면 검사 창 60곳은 이전판과 일치한다. 초도품에서는 SPI 첫 읽기와 REFCLK에서의 노이즈를 보고, 냉간 부팅 때 INIT_N·DONE·PERST# 및 Detect의 시간 관계를 기록한다.
+
+편집 가능한 KiCad 파일과 검증 결과를 [A3 SPI 엔지니어링 ZIP](../review/a3-spi-bias/A3-SPI-BIAS-ENGINEERING.zip)에 묶었다. ZIP의 IPC·Gerber·BOM·CPL·STEP은 이 배치에서 함께 생성했다. 이전 60 Ω 초도 견적용 쿠폰·가공·리워크 문서는 해당 견적판에만 적용한다. 이 검토판을 발주로 전환할 때는 새 공정표와 업체 CAM 심사, U6 조달 확인 및 X61 실측을 반영한다.
+
+U6의 JLCPCB 부품 코드는 C2760370이다. 공급사 페이지에 등록된 품번이며, DigiKey의 W25Q32JWUUIQTR은 공급 종료로 표시된다. JLCPCB에서 확보할 수량과 조립 단가는 확인이 필요하다. 10 kΩ 저항 네 위치의 Mouser 공개 단가로 계산한 부품 소계는 5·10·20장에 각각 USD 0.22·0.44·0.88이다. [JLCPCB U6](https://jlcpcb.com/partdetail/WinbondElec-W25Q32JWUUIQ/C2760370) · [DigiKey U6 공급 상태](https://www.digikey.com/en/products/detail/winbond-electronics/W25Q32JWUUIQTR/12143360) · [Mouser 저항 단가](https://www.mouser.com/en/ProductDetail/YAGEO/RC0402FR-0710KL?qs=I1mnnYJTTsxUoNwrUsQExA%3D%3D)

@@ -41,29 +41,33 @@ def verify(board):
                     for center, other in vias.items() if center != VIA)
     hole_gap, nearest = drills[0]
     assert hole_gap >= .25
-    pads = []
+    pads = {}
     new_parts = {}
     for ref in NEW_REFS:
         fp = board.FindFootprintByReference(ref)
         outline = fp.GetBoundingBox(False, False)
         backset = pcb.ToMM(board.GetBoardEdgesBoundingBox().GetEnd().y - outline.GetEnd().y)
-        assert backset >= 5.10
+        assert backset >= 5.60
         for pad in fp.Pads():
-            pads.append(positive_copper(pad, pcb.B_Cu))
+            pads[f'{ref}.{pad.GetNumber()}'] = positive_copper(pad, pcb.B_Cu)
         new_parts[ref] = {'placement_mm': xy(fp.GetPosition()), 'assembly_backset_mm': round(backset, 6),
                           'silk_reference_xy_mm': xy(fp.Reference().GetPosition())}
-    mask_gap = min(Point(VIA).distance(pad) for pad in pads) - .10
-    assert mask_gap >= .25
+    land = pads.pop('R171.1')
+    bore = Point(VIA).buffer(.10, quad_segs=96)
+    cap_margin = land.boundary.distance(bore)
+    assert land.covers(bore) and cap_margin > .07
+    assert not any(bore.intersects(pad) for pad in pads.values())
     # Process allowance matches the existing A3 first-article sensitivity case.
     widened_bore = .232
     ring = (.45 - widened_bore) / 2
     assert ring - .020 >= .0762
     return {'via_xy_mm': VIA, 'via_net': NET, 'finished_bore_mm': .20, 'land_mm': .45,
-            'type_vii': False, 'tented_both_sides': True, 'In4_plane_overlap_mm2': round(overlap, 6),
+            'type_vii': True, 'bottom_cap_land': 'R171.1',
+            'top_mask_opening': False, 'In4_plane_overlap_mm2': round(overlap, 6),
             'minimum_foil_to_finished_hole_mm': round(distance - .10, 6),
             'nearest_foreign_copper': {'layer': layer_name, 'net': net, 'item': feature},
             'minimum_finished_hole_to_via_hole_mm': round(hole_gap, 6), 'nearest_via_hole_xy_mm': nearest,
-            'hole_to_new_SMT_copper_mm': round(mask_gap, 6),
+            'finished_hole_to_bottom_land_boundary_mm': round(cap_margin, 6),
             'nominal_ring_with_0p232mm_tool_mm': round(ring, 6),
             'ring_after_20um_radial_allowance_mm': round(ring - .020, 6),
             'remaining_ring_above_3mil_after_allowance_mm': round(ring - .020 - .0762, 6),
@@ -89,7 +93,7 @@ def verify_process_table(board, drill_path, filled_path, output):
     assert not holes
     with filled_path.open(encoding='utf-8-sig', newline='') as source:
         filled = {(float(row['CAD X mm']), float(row['CAD Y mm'])) for row in csv.DictReader(source)}
-    assert len(filled) == 168 and VIA not in filled
+    assert len(filled) == 166 and VIA in filled
     write_all_via_screen(board, {'cam': {'drill_geometry_comparison': {'matches': matches}}}, filled, output)
 
 

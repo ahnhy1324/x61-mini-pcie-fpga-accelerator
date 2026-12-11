@@ -180,7 +180,7 @@ def physical_openings(rows, mask, drills, filled):
     return report, cavities
 
 
-def screen(read, read_native_paste=None):
+def screen(read, read_native_paste=None, *, expected_filled_vias=168):
     def csv_rows(name):
         return list(csv.DictReader(StringIO(read(name).decode('utf-8-sig'))))
 
@@ -188,7 +188,7 @@ def screen(read, read_native_paste=None):
     places = {row['Ref']: row['Side'] for row in csv_rows(CPL)}
     assert bom.keys() == places.keys() and not (SKIP & bom.keys())
     fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): row for row in csv_rows(FILL)}
-    assert len(fill) == 168
+    assert len(fill) == expected_filled_vias
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', message='.*G90 header statement found after end of header.*', category=SyntaxWarning)
         drills = [obj.converted(MM) for obj in ExcellonFile.from_string(read('CAM/x61_accel-PTH.drl').decode('ascii')).objects]

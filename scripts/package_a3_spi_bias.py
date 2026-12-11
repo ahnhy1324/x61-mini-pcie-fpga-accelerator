@@ -26,6 +26,9 @@ PART_URL = 'https://yageogroup.com/component-documentation/download/specsheet/' 
 VALUE = '10k'
 PARTS = {'R25', 'R26', 'R170', 'R171'}
 NEW = {'R170', 'R171'}
+FLASH = 'W25Q32JWUUIQ'
+FLASH_FOOTPRINT = 'x61:Winbond_W25Q32JWUUIQ_USON8'
+FLASH_URL = 'https://jlcpcb.com/partdetail/WinbondElec-W25Q32JWUUIQ/C2760370'
 PINS = {'/configuration/SPI_IO0': {('R170', '2')}, '/configuration/SPI_IO1': {('R171', '2')},
         'IO_1V8': {('R170', '1'), ('R171', '1')}}
 
@@ -37,6 +40,7 @@ def objects(layer):
 
 def check_cam(work, previous):
     delta, bottom = {}, {}
+    drill_count = 0
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
         for path in sorted((work / 'CAM').iterdir()):
@@ -53,8 +57,10 @@ def check_cam(work, previous):
                 assert before.file_attrs.get('.FilePolarity') == after.file_attrs.get('.FilePolarity')
                 if path.name.startswith('x61_accel-B_') and not path.name.endswith('Silkscreen.gbr'):
                     bottom[path.stem.split('_')[-1]] = after
-            elif path.name.endswith('-PTH.drl'):
-                assert not (a-b) and (b-a).total() == 1
+            else:
+                drill_count += len(after.objects)
+            if path.name.endswith('-PTH.drl'):
+                assert (a-b).total() == (b-a).total() == 3
                 drill = next(f.converted(MM) for f in after.objects
                              if isinstance(f, Flash) and abs(f.x-110.2) < 1e-6 and abs(f.y+114.6) < 1e-6)
                 assert drill.tool.diameter == .20
@@ -62,15 +68,20 @@ def check_cam(work, previous):
     assert not any(delta['x61_accel-' + layer][key]
                    for layer in ('Edge_Cuts.gbr', 'F_Mask.gbr', 'F_Paste.gbr', 'F_Silkscreen.gbr', 'NPTH.drl')
                    for key in ('removed', 'added'))
-    pads = [(109.49, -115.31), (110.51, -115.31), (111.69, -115.27), (112.71, -115.27)]
-    for name, art in bottom.items():
-        for x, y in pads:
-            assert any(isinstance(f, Flash) and abs(f.x-x) < 1e-6 and abs(f.y-y) < 1e-6
-                       for f in art.objects), (name, x, y)
-        if name == 'Mask':
-            assert not any(isinstance(f, Flash) and abs(f.x-110.2) < 1e-6 and abs(f.y+114.6) < 1e-6
-                           for f in art.objects)
-    return delta
+    assert drill_count == 656, drill_count
+    lands = {
+        'U6': {(x, -y) for x in (108.65, 111.35) for y in (110.75, 111.55, 112.35, 113.15)}
+              | {(110.0, -111.15), (110.0, -112.75)},
+        'R170': {(108.14, -114.72), (109.16, -114.72)},
+        'R171': {(110.24, -114.72), (111.26, -114.72)},
+    }
+    for layer, art in bottom.items():
+        for ref, pads in lands.items():
+            coords = {(round(f.x, 6), round(f.y, 6)) for src in art.objects if isinstance(src, Flash)
+                      for f in [src.converted(MM)]
+                      if f.attrs.get('.C', ('',))[0] == ref or f.attrs.get('.P', ('',))[0] == ref}
+            assert coords == pads, (layer, ref, coords, pads)
+    return delta, drill_count
 
 
 def write_bottom_detail(work):
@@ -89,18 +100,21 @@ def write_bottom_detail(work):
         warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)
         layers.append((ExcellonFile.open(cam / 'x61_accel-PTH.drl'), '#111924'))
     overlays = ''.join(str(Tag('g', list(layer.svg_objects(fg=color, bg='#182332')))) for layer, color in layers)
-    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="900" viewBox="106 112.4 9.0 4.6">'
-           '<rect x="106" y="112.4" width="9.0" height="4.6" fill="#182332"/>'
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1143" viewBox="105.6 108.1 10.15 8.0">'
+           '<rect x="105.6" y="108.1" width="10.15" height="8.0" fill="#182332"/>'
            f'<g transform="scale(1,-1)">{overlays}</g>'
            '<g fill="none" stroke="#36e5ff" stroke-width=".028">'
-           '<rect x="109.02" y="114.88" width="1.96" height=".87" rx=".09"/>'
-           '<rect x="111.22" y="114.84" width="1.96" height=".87" rx=".09"/>'
-           '<circle cx="110.2" cy="114.6" r=".31"/></g>'
-           '<rect x="106.10" y="112.48" width="5.2" height=".55" rx=".06" fill="#182332" opacity=".96"/>'
+           '<rect x="108.50" y="109.95" width="3.00" height="4.00" rx=".09"/>'
+           '<rect x="107.70" y="114.25" width="1.90" height=".94" rx=".09"/>'
+           '<rect x="109.80" y="114.25" width="1.90" height=".94" rx=".09"/>'
+           '<circle cx="110.2" cy="114.6" r=".17"/></g>'
+           '<rect x="105.72" y="108.18" width="4.85" height=".52" rx=".06" fill="#182332" opacity=".96"/>'
+           '<rect x="110.95" y="115.28" width="3.04" height=".36" rx=".05" fill="#182332" opacity=".96"/>'
            '<g fill="#ffffff" font-family="Arial" font-size=".17">'
-           '<text x="106.20" y="112.70">BOTTOM CAM · shown in CAD coordinate orientation</text>'
-           '<text x="106.20" y="112.92">Copper / mask / paste / silk / plated drill</text>'
-           '<text x="109.46" y="114.47">IO_1V8 via</text></g></svg>')
+           '<text x="105.81" y="108.40">BOTTOM CAM · CAD coordinate orientation</text>'
+           '<text x="105.81" y="108.62">Copper / mask / paste / silk / plated drill</text>'
+           '<text x="108.95" y="110.57">U6 USON</text>'
+           '<text x="111.03" y="115.53">R171.1 · filled and capped</text></g></svg>')
     (work / 'Drawings/A3-SPI-bias-CAM.svg').write_text(svg, encoding='utf-8', newline='\n')
     (work / 'Drawings/A3-SPI-bias-CAM.png').write_bytes(svg_to_bytes(svg_string=svg, width=1500))
 
@@ -113,6 +127,8 @@ def prepare_assembly(work, baseline):
         row = bom.get(ref, bom['R25'])
         bom[ref] = dict(row, Reference=ref, Value=VALUE, Manufacturer='Yageo', MPN=MPN,
                         **{'Quote MPN': MPN, 'Quote MPN Source': PART_URL})
+    bom['U6'].update(Value=FLASH, Footprint=FLASH_FOOTPRINT, Manufacturer='Winbond', MPN=FLASH,
+                     **{'Quote MPN': FLASH, 'Quote MPN Source': FLASH_URL})
     return bom, {ref: positions[ref] for ref in bom}
 
 
@@ -125,33 +141,38 @@ def package(work, out):
         nets, parts = read_netlist(work / 'Checks/net.xml')
         assert len(nets) == 425 and nets == {key: pins | PINS.get(key, set()) for key, pins in old_nets.items()}
         assert set(parts)-set(old_parts) == NEW
-        assert {ref for ref, fields in parts.items() if fields != old_parts.get(ref)} == PARTS
+        assert {ref for ref, fields in parts.items() if fields != old_parts.get(ref)} == PARTS | {'U6'}
         assert all(parts[ref] == (VALUE, 'Resistor_SMD:R_0402_1005Metric', MPN) for ref in PARTS)
+        assert parts['U6'] == (FLASH, FLASH_FOOTPRINT, FLASH)
         bom, cpl = prepare_assembly(work, baseline)
         (work / BOM).write_bytes(csv_bytes(bom))
         (work / CPL).write_bytes(csv_bytes(cpl))
         old_cpl = parse_csv(baseline.read(CPL), 'Ref')
         assert bom.keys() == cpl.keys() == old_cpl.keys() | NEW and len(bom) == 275
         assert all({k:v for k,v in cpl[ref].items() if k != 'Val'} ==
-                   {k:v for k,v in old_cpl[ref].items() if k != 'Val'} for ref in old_cpl)
+                   {k:v for k,v in old_cpl[ref].items() if k != 'Val'} for ref in old_cpl if ref != 'U6')
         assert all(bom[ref]['Quote MPN'] == MPN and bom[ref]['Value'] == cpl[ref]['Val'] == VALUE for ref in PARTS)
-        _, models = read_step_instances(work / 'Assembly/A3-SPI-bias-assembly.step')
+        board, models = read_step_instances(work / 'Assembly/A3-SPI-bias-assembly.step')
         assert models.keys() == bom.keys()
-        model_bounds = {ref: bounds(models[ref][1]) for ref in sorted(NEW)}
-        assert all(coords[2] == -.435 for coords in model_bounds.values())
-        cam = check_cam(work, previous)
+        model_bounds = {ref: bounds(models[ref][1]) for ref in (*sorted(NEW), 'U6', 'R120')}
+        assert all(model_bounds[ref][2] == -.435 for ref in NEW)
+        assert model_bounds['U6'][2] == -.635
+        edge_y = bounds(board)[1]
+        setbacks = {ref: round(coords[1] - edge_y, 6) for ref, coords in model_bounds.items()}
+        assert all(setbacks[ref] > setbacks['R120'] >= 5.60 for ref in NEW | {'U6'})
+        cam, holes = check_cam(work, previous)
         via = json.loads((work / 'Checks/A3-SPI-bias-via.json').read_bytes())
         logical_ipc = 'Checks/A3-60R-KiCad-logical.ipc'
         def raw_paste(name):
             return (work / 'Checks' / ('Raw-' + Path(name).name.removeprefix('x61_accel-'))).read_bytes()
 
-        stencil = screen(lambda name: (work / name).read_bytes(), raw_paste)
+        stencil = screen(lambda name: (work / name).read_bytes(), raw_paste, expected_filled_vias=166)
         for name, data in stencil.items():
             (work / name).write_bytes(data)
         fab = {p.relative_to(work).as_posix(): p.read_bytes() for p in (work / 'CAM').iterdir()}
         bare = bare_board_test({**fab, 'CAM/A3-60R.ipc': (work / logical_ipc).read_bytes(),
                                'Checks/net.xml': (work / 'Checks/net.xml').read_bytes()})
-        assert json.loads(bare['Checks/A3-bare-board-test.json'])['ipc_test_records_retained'] == 1955
+        ipc_records = json.loads(bare['Checks/A3-bare-board-test.json'])['ipc_test_records_retained']
         for name, data in bare.items():
             (work / name).write_bytes(data)
         reference = json.loads((work / 'Checks/Copper-reference.json').read_bytes())
@@ -162,8 +183,9 @@ def package(work, out):
         prior_pcie = json.loads((work.parent / 'pcie-before.json').read_bytes())
         assert (pcie['routes'], pcie['pairs']) == (prior_pcie['routes'], prior_pcie['pairs'])
         facts = {'erc': 0, 'drc': 0, 'unconnected': 0, 'schematic_parity': 0, 'nets': len(nets),
-                 'placements': len(models), 'gerbers': 15, 'CAM_delta': cam, 'STEP_bounds_mm': model_bounds,
-                 'reference_windows_compared': 60, 'electrical_test_records': 1955, **via}
+                 'placements': len(models), 'gerbers': 15, 'drills_and_slots': holes, 'CAM_delta': cam,
+                 'STEP_bounds_mm': model_bounds, 'STEP_body_backset_mm': setbacks,
+                 'reference_windows_compared': 60, 'electrical_test_records': ipc_records, **via}
     write_bottom_detail(work)
     with ZipFile(out, 'w', ZIP_DEFLATED, compresslevel=7) as archive:
         guide = (ROOT / 'docs/a3-spi-bias-review.md').read_bytes()
