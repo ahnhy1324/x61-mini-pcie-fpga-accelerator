@@ -70,6 +70,6 @@ KiCad 9에서 [저상형 A3 공통 원본](hardware/x61_accel_a3/x61_accel.kicad
 
 제작사 공정 검토, X61 슬롯 실측, FFC/커넥터 채널, 기구 공차 및 전력·열·기동 파형 시험이 남습니다. 추가 IC 모델은 두 종류의 유통사 패키지 STEP와 네 종류의 공식 도면 기반 STEP로 채웠고, 실제 패드·방향 검증을 기록했습니다. Hirose J3 USB-C, TE JM1, Samtec JC1의 실제 제조사 모델과 U1의 동일 패키지 라이브러리 모델은 확보되어 있습니다. [추가 IC 모델 상태](docs/card-model-sources.md).
 
-B1.9의 ERC·DRC·넷리스트는 제조 ZIP의 `Verification/`에 있습니다. PowerShell의 `./scripts/validate.ps1`과 `./scripts/validate_interface_bench.ps1`은 기존 기준판의 검증을 재현합니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
+B1.10의 ERC·DRC·넷리스트는 제조 ZIP의 `Verification/`에 있습니다. PowerShell의 `./scripts/validate.ps1`은 저상형 A3, `./scripts/validate_interface_bench.ps1`은 기존 벤치 기준판을 검사합니다. 검토 산출물 재생성은 [검토 화면 안내](docs/review-guide.md#재생성)를 따릅니다. `build/`는 Git에 포함하지 않습니다.
 
 원본 작업의 배포 라이선스는 아직 정하지 않았습니다. 포함된 심볼·모델의 출처와 권리 고지는 [THIRD_PARTY.md](THIRD_PARTY.md)를 확인합니다.

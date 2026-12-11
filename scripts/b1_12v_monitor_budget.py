@@ -13,6 +13,7 @@ PARTS = {
     'RT0603BRD0768RL': ([(1,.11),(10,.088)], 'https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623'),
     'ADR4530BRZ': ([(1,11.86),(10,9.294)], 'https://www.digikey.com/en/products/detail/analog-devices-inc/ADR4530BRZ/3340518'),
     'TLV3232DGKR': ([(1,1.532)], 'https://www.ti.com/product/TLV3232/part-details/TLV3232DGKR'),
+    'GRM155R71C104JA88D': ([(1,.10)], 'https://www.digikey.com/en/products/detail/murata-electronics/GRM155R71C104JA88D/2610891'),
     'SN74LVC1G08DBVR': ([(1,.12)], 'https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G08DBVR/385718'),
 }
 ALLOWANCES = {

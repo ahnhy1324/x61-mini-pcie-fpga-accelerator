@@ -20,9 +20,10 @@ import pcbnew as pcb
 from shapely import union_all
 from shapely.geometry import LineString, Point
 
-from audit_card_environment import polyset
+from audit_card_environment import Measurements, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
-from build_b1_12v_monitor_pcb import XY_PLACEMENT
+from build_b1_12v_monitor_pcb import XY_PLACEMENT, pad
+from build_b1_12v_monitor_schematic import C27_FP, C27_MPN
 from check_card_core_monitor_connectivity import read_netlist
 from package_b1_rail_reset import sensitive, tracks, xy
 
@@ -102,6 +103,18 @@ def verify(baseline, board, baseline_zip, review, cam):
         'R40': ('499R 0.01%', 'RNCF0603TKY499R'),
         'R60': ('68R 0.1%', 'RT0603BRD0768RL'),
     }
+    assert parts['C27'] == ('100nF 16V X7R', C27_FP, C27_MPN)
+
+    bypass = board.FindFootprintByReference('C27')
+    assert bypass.IsFlipped() and board.FindFootprintByReference('U18').IsFlipped()
+    paths = Measurements(board)
+    paths.reference_map[pcb.B_Cu] = pcb.In2_Cu
+    supply = paths.path('PI5V_C', pcb.B_Cu, xy(pad(board, 'C27', 1).GetPosition()),
+                        [xy(pad(board, 'U18', 8).GetPosition())])
+    grounds = {ref: paths.ground_return(pad(board, ref, pin))['track_path_to_connected_plane_via']
+               for ref, pin in (('C27', 2), ('U18', 4))}
+    assert supply['length_mm'] < 2 and supply['minimum_track_width_mm'] == .23
+    assert all(path['length_mm'] <= 1 for path in grounds.values())
 
     erc = json.loads((review / 'ERC.json').read_text(encoding='utf-8'))
     drc = json.loads((review / 'DRC.json').read_text(encoding='utf-8'))
@@ -188,6 +201,8 @@ def verify(baseline, board, baseline_zip, review, cam):
         'copper_layers':4, 'new_track_segments':dict(directions),
         'unchanged_high_speed_segments_and_vias':new_high_speed.total(),
         'reference_plane_change_mm2_within_0p5mm':plane_area,
+        'u18_bypass': {'side':'B.Cu', 'ground_plane':'In2.Cu', 'mpn':C27_MPN,
+                       'supply_path':supply, 'ground_paths_to_connected_plane_vias':grounds},
         'edge_cuts_matches_B1p9':True, 'gerber_layers':len(gerbers),
         'cad_pads_verified_in_copper_mask_paste':dict(pads_reviewed),
         'drill_positions_and_diameters':{side: holes.total() for side,holes in physical_holes.items()},

@@ -33,6 +33,10 @@ flowchart LR
 
 기존 저장소는 읽기만 했으며 설정·드라이버·FPGA 소프트웨어를 실행하거나 변경하지 않았다.
 
+## B1.10 일반 PCIe의 12 V 감지
+
+현행 4층 캐리어는 전용 기준과 비교기로 JC1 12 V를 감시한다. 비교기 바이패스 C27을 하면 U18 옆에 배치했다. [B1.10 회로와 초도 시험](manufacturing/b1-12v-monitor.md) · [B1.10 KiCad·CAM·STEP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+
 ## B1.9 일반 PCIe 공급원 감시
 
 소켓 전원이 떨어지기 전에 공급원이 전원 이상을 알릴 수 있도록 JG1을 추가했다. 공급원 신호와 소켓 전압이 모두 유효할 때 리셋 타이머가 해제를 허용한다. [B1.9 회로와 접점 시험](manufacturing/b1-source-power-good.md) · [KiCad·CAM·STEP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)

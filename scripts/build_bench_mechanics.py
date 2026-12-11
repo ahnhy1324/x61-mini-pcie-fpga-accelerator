@@ -443,7 +443,7 @@ def source_warning_connector_checks(carrier_offset):
 
 def underside_monitor_checks(carrier_offset, locations):
     _, models = read_step_instances(TMP / 'carrier-actual.step')
-    references = ('C25', 'C26', 'C28', 'R44', 'R61', 'R62', 'U18', 'U19', 'U20')
+    references = ('C25', 'C26', 'C27', 'C28', 'R44', 'R61', 'R62', 'U18', 'U19', 'U20')
     monitor = {ref: transform(models[ref][1], carrier_offset) for ref in references}
     base_clearance = {ref: round(bbox(shape)[2] - PLATE_T, 4) for ref, shape in monitor.items()}
     bosses = {ref: cyl(*to_plate(*locations[ref]['xy']), PLATE_T, 3, 10)

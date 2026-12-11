@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Users\user\.codex\worktrees\a3-u2-low-profile\x61-mini-pcie-fpga-accelerator\hardware\b1-12v-monitor\pcie_interface_bench.kicad_sch</source>
-    <date>2026-12-11T10:07:39+0900</date>
+    <date>2026-12-11T10:37:20+0900</date>
     <tool>Eeschema 9.0.7</tool>
     <textvar name="DESIGN_STATUS">B1_1_ROUTED_ENGINEERING_REVIEW_SI_UNQUALIFIED</textvar>
     <sheet number="1" name="/" tstamps="/">
@@ -2798,17 +2798,17 @@
       <tstamps>3abd21d9-65f6-5c2f-90b1-e9099af0dd25</tstamps>
     </comp>
     <comp ref="C27">
-      <value>100nF 100V X7R</value>
-      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
-      <datasheet>https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23</datasheet>
+      <value>100nF 16V X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <datasheet>https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104JA88-01A-EN_PDF_CERAMICCAPACITORSMD</datasheet>
       <fields>
-        <field name="MPN">GRM188R72A104KA35D</field>
-        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
-        <field name="Datasheet">https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23</field>
+        <field name="MPN">GRM155R71C104JA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet">https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104JA88-01A-EN_PDF_CERAMICCAPACITORSMD</field>
         <field name="Description"/>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="GRM188R72A104KA35D"/>
+      <property name="MPN" value="GRM155R71C104JA88D"/>
       <property name="Sheetname" value="CEM 12 V undervoltage comparator"/>
       <property name="Sheetfile" value="cem_12v_monitor.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>

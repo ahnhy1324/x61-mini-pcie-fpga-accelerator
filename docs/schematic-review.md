@@ -1,10 +1,10 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-초도 제작 검토 기준은 **A3 60 Ω 17장**과 **B1.9 9장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.9의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽입니다. [A3 초도 PDF](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [B1.9 PDF](../review/b1-source-power-good/B1.9-schematic.pdf)
+초도 제작 검토 기준은 **A3 60 Ω 17장**과 **B1.10 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.10의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽, 12 V 전용 감시 회로는 10쪽입니다. [A3 초도 PDF](../review/a3-direct-monitor/A3-60R-schematic.pdf) · [B1.10 PDF](../review/b1-12v-monitor/B1.10-schematic.pdf)
 
-A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.9는 `Hardware/Bench/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 KiCad](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)
+A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 KiCad](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
-저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 배선 검증](data/b1-source-power-good-checks.json)
+저상형 A3의 XML 넷리스트에는 부품 313개와 넷 425개가 있으며, KiCad의 개별 NC 항목 274개를 포함합니다. A3와 B1의 KiCad 검사에서 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.10 배선 검증](data/b1-12v-monitor-checks.json)
 
 ## 회로도와 견적본 선택
 
@@ -18,7 +18,7 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.9는 `Hardware/Bench/`에 있�
 
 가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 16개 상자는 2–17페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
 
-[통합 검토 화면](../review/index.html)은 A3 초도판 17장과 B1.9 9장을 개별 선택할 수 있습니다. 각 시트에서 해당 페이지의 벡터 PDF와 같은 판본의 KiCad ZIP으로 이동합니다. PNG는 실제 KiCad PDF에서 렌더합니다. 페이지 제목·역할·파일 경로는 [목록 JSON](../review/data/schematics.json)을 기준으로 합니다.
+[통합 검토 화면](../review/index.html)에는 A3 초도판 17장과 B1.10 벡터 PDF 10장이 있습니다. 과거 판본의 페이지 미리보기와 원본 경로는 [목록 JSON](../review/data/schematics.json)에서 확인합니다.
 
 | 카드 PDF | 회로 파일 | 내용 |
 |---|---|---|

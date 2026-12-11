@@ -20,6 +20,9 @@ SHEET = 'cem_12v_monitor.kicad_sch'
 ROOT_ID = '2d3308a6-cba8-5751-97c5-c1bcfc252fa9'
 REF_URL = 'https://www.analog.com/media/en/technical-documentation/data-sheets/ADR4520_4525_4530_4533_4540_4550.pdf'
 CMP_URL = 'https://www.ti.com/lit/ds/symlink/tlv3232.pdf'
+C27_MPN = 'GRM155R71C104JA88D'
+C27_FP = 'Capacitor_SMD:C_0402_1005Metric'
+C27_URL = 'https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104JA88-01A-EN_PDF_CERAMICCAPACITORSMD'
 RES_URL = 'https://www.seielect.com/catalog/SEI-RNCF.pdf'
 YAGEO_URL = 'https://www.yageogroup.com/en/Product/Index/rchip'
 R_FP = 'Resistor_SMD:R_0603_1608Metric'
@@ -176,8 +179,7 @@ def reference_schematic(libraries):
     link('GND', (77.47,199.39), (58.42,199.39), 180)
     link('C_12V_CMP_OK', (115.57,175.26), (130.81,175.26))
     link('C_12V_REF_PRESENT', (115.57,186.69), (130.81,186.69))
-    vertical_passive('Device:C','C27','100nF 100V X7R',C_FP,'GRM188R72A104KA35D',
-                     'https://www.murata.com/en-us/products/productdetail?partno=GRM188R72A104KA35%23',
+    vertical_passive('Device:C','C27','100nF 16V X7R',C27_FP,C27_MPN,C27_URL,
                      (33.02,226.06),'PI5V_C','GND')
     for ref, y in (('R63', 219.71), ('R64', 241.30)):
         part('Device:R',ref,'10k 1%',R_FP,'RC0603FR-0710KL',YAGEO_URL,

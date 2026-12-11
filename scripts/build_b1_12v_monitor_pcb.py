@@ -21,7 +21,7 @@ XY_PLACEMENT = {
     'R63': (196.50, 107.65, 90, False),
     'R64': (198.9, 106.725, 0, False),
     'U18': (199.7, 101.2, 0, True),
-    'C27': (204.25, 100.9, 90, False),
+    'C27': (198.65, 98.72, 180, True),
     'U19': (200.8, 95.15, 180, True),
     'C28': (204.8, 95.8, 90, True),
 }
@@ -156,11 +156,12 @@ def route_monitor(board, nets):
     tr(ref,F,r_right,(199.60,101.475),r_left)
     tr(ref,B,r_left,at('U18',5))
     tr('GND',B,at('U18',4),(201.8125,102.4125),hole('GND',(202.35,102.95),.60),width=.20)
-    ground('C27',2,(204.25,99.02),F)
-    p18=hole('PI5V_C',(197.70,99.28))
-    tr('PI5V_C',B,at('U18',8),(197.5875,99.3925),p18,width=.23)
-    tr('PI5V_C',F,p18,(197.70,98.025),(197.725,98.0),width=.23)
-    tr('PI5V_C',F,at('C27',1),(201.95,101.675),(201.675,101.95),width=.23)
+    # Keep C27 and U18 on the same face. Split the incoming power at the
+    # bypass land, with a dedicated via from the other land to the GND planes.
+    tr('GND',B,at('C27',2),hole('GND',(199.13,97.78),.60),width=.25)
+    c27=hole('PI5V_C',(197.18,98.72),.60)
+    tr('PI5V_C',F,(197.725,98.0),(197.18,98.545),c27,width=.23)
+    tr('PI5V_C',B,c27,at('C27',1),(198.17,99.05),(197.5875,99.6325),at('U18',8),width=.23)
 
     # Local logic and decoupling on the outer layers.
     tr('GND',B,at('U19',3),(199.6625,93.7375),hole('GND',(200.15,93.25)),width=.22)
@@ -170,7 +171,7 @@ def route_monitor(board, nets):
     tr('PI5V_C',B,at('U19',5),(201.9375,96.9275),p19,width=.23)
     tr('PI5V_C',B,at('C28',1),c28,width=.23)
     tr('PI5V_C',F,p19,(202.415,96.575),c28,width=.23)
-    tr('PI5V_C',F,c28,(206.50,97.25),(206.50,100.45),(205.275,101.675),at('C27',1),width=.23)
+    tr('PI5V_C',F,p19,(202.0,101.625),(201.675,101.95),width=.23)
 
     cmp_ok='C_12V_CMP_OK'
     tr(cmp_ok,B,at('U18',1),(201.365,100.225),(201.14,100.0),
@@ -223,12 +224,12 @@ def mark_monitor(board):
     front, back = pcb.F_SilkS, pcb.B_SilkS
     for name, position, layer in (
         ('12V MON', (207.1,104.1), front),
-        ('U18', (199.7,98.25), back),
+        ('U18', (204.75,100.2), back),
         ('U19', (200.8,91.98), back),
         ('U20', (199,115.25), back),
         ('C25', (192.35,111.5), back),
         ('C26', (202.35,107.85), back),
-        ('C27', (206.1,100.9), front),
+        ('C27', (195.10,97.78), back),
         ('C28', (207.05,95.8), back),
         ('R44', (203.05,104.05), back),
         ('R60', (197.55,105.38), front),

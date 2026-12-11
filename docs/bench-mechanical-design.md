@@ -14,6 +14,8 @@ B1.5의 기본 및 AUX 선택 실장에서 새 저항과 기존 부품·Ø6 mm �
 
 Mini 위치와 CEM 위치를 각각 Pi 5, 실제 캐리어, 기존 베이스와 브래킷을 포함해 다시 조립했다. Mini 위치에는 60 Ω과 같은 외형의 저상형 A3를 포함했다. 함체가 열린 상태에서 하면 감지부의 베이스까지 최소 간격은 U20 아래 **8.2708 mm**, Ø6 mm 캐리어 스탠드오프까지는 U19–H4 사이 **27.0382 mm**다. FFC 경로의 명목 할당은 두 위치 모두 **47.0183 mm**다. Mini의 JM1과 R120 사이는 **1.2007 mm**이며, JM1 단일 솔리드의 삽입부 중첩은 실물 삽입과 접점 자국으로 확인한다. [Mini 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-mini.step.zip) · [CEM 전체 STEP](../review/b1-12v-monitor/mechanics/assembly-cem.step.zip) · [기구 수치](../review/b1-12v-monitor/mechanics/mechanics.json) · [검토 화면](../review/index.html#b1-12v-monitor)
 
+하면으로 옮긴 C27에서 베이스플레이트까지는 **9.5208 mm**, 인접 U18 STEP 형상까지는 **0.7614 mm**다. 현행 Mini·CEM 조립 양쪽에 새 C27 위치를 반영했다.
+
 ## B1.9 전체 조립과 JG1 작업 공간
 
 현행 B1.9 캐리어를 같은 베이스에 올려 저상형 A3와 Pi 5의 Mini 위치, Pi 5와 브래킷의 CEM 위치를 각각 조립했다. FFC의 명목 할당 길이는 양쪽 모두 **47.0181 mm**이며 50 mm 케이블의 삽입분을 포함한다. 일반 PCIe 렌더의 반투명 카드는 DUT 공간 확인에 쓰는 외형이다. STEP에는 실제 캐리어·브래킷·베이스·Pi가 들어 있으며 케이블은 이미지에서 경로로 표시했다. [Mini 전체 STEP](../review/b1-source-power-good/mechanics/assembly-mini.step.zip) · [CEM 전체 STEP](../review/b1-source-power-good/mechanics/assembly-cem.step.zip) · [검토 화면](../review/index.html#b1-source-power-good)
