@@ -33,6 +33,10 @@ REMOVE = {
     '5443de51', '612b5f8b', 'b42a84df', '0cea385a', '84bfdade', 'b38e2cf3',
     '07e559f7', '0b931052',  # Pad escapes at former R167
     '327da818', '38da3545', '3d31bd12',  # Old digital-side sensor escape
+    'a836c1ea', '225f81f7',  # Short approach to the J2_TMS via
+    'cb6b8085', 'd88ba14a', '74f6cacb', '8e7f74ae', 'bdde4b89',
+    '352c71e3',  # Clear the relocated via on In3 and In5
+    'e1ffa02c',  # Free the comparator NTC escape on In2
 }
 
 
@@ -141,8 +145,10 @@ def silicon_and_sensor(board, parts, pins, libraries, output):
         update_part(board.FindFootprintByReference(ref), parts[ref], pins)
     add_part(board, parts['TH1'], pins, libraries, output, pcb.B_Cu, (114.75, 100.50), 0)
     draw(board, 'GND', pcb.B_Cu, .15, (115.26, 100.50), (115.26, 100.28), (114.86, 99.88))
-    draw(board, 'GND', pcb.B_Cu, .125, (113.16, 99.25), (113.52, 99.25),
-         (113.87, 99.60), (113.87, 99.84), (113.91, 99.88), (114.86, 99.88))
+    # C59 uses the adjacent ground stitching via. This opens the short
+    # northbound sensor escape while retaining local return access.
+    draw(board, 'GND', pcb.B_Cu, .125, (113.16, 99.25), (113.16, 98.89),
+         (112.82, 98.55), (112.30, 98.55))
     draw(board, 'GND', pcb.B_Cu, .125, (105.3, 103.27), (105.13, 103.10),
          (105.13, 102.70), (104.84, 102.41), (104.8, 102.41))
 
@@ -152,6 +158,57 @@ def east_passives(board, parts, pins, libraries, output):
     add_part(board, parts['C151'], pins, libraries, output, pcb.B_Cu, (128.87, 95.67), -90)
     draw(board, 'VIN_PROTECTED', pcb.B_Cu, .15, (127.85, 95.35), (128.87, 95.35))
     draw(board, 'GND', pcb.B_Cu, .125, (128.87, 95.99), (127.41, 95.99), (127.10, 96.30))
+
+
+def comparator_supply(board):
+    via, = (item for item in board.GetTracks() if item.m_Uuid.AsString().startswith('fdda27eb'))
+    assert via.GetNetname() == 'J2_TMS' and via.GetPosition() == mm((126.60, 94.20))
+    via.SetPosition(mm((126.60, 94.10)))
+    draw(board, 'J2_TMS', pcb.B_Cu, .10, (126.75, 94.05), (126.65, 94.05), (126.60, 94.10))
+    draw(board, 'J2_TMS', pcb.In3_Cu, .10, (126.60, 94.10), (126.60, 94.37))
+    draw(board, 'JTAG_TMS', pcb.In3_Cu, .10, (126.37, 93.37), (126.55, 93.37),
+         (127.02, 93.84), (127.02, 94.33), (127.00, 94.35))
+    draw(board, 'USB_JTAG_ARM', pcb.In5_Cu, .10, (126.20, 94.725), (126.20, 93.82),
+         (126.405, 93.615), (127.03, 93.615), (127.07, 93.575))
+
+    # This branch supplies the comparator and its bias network. The original
+    # eFuse and regulator feed copper remains the high-current path.
+    net = 'VIN_PROTECTED'
+    feed = (125.23, 95.06)
+    thermal_via(board, net, feed, .39)
+    draw(board, net, pcb.B_Cu, .10, (127.85, 95.35), (127.85, 95.10),
+         (127.57, 94.82), (126.70, 94.82), (126.305, 94.425), (125.865, 94.425),
+         feed)
+    draw(board, net, pcb.In3_Cu, .16, feed, (124.09, 96.20), (120.06, 96.20),
+         (119.735999, 96.524001))
+
+
+def thermal_via(board, net, position, diameter):
+    via = pcb.PCB_VIA(board)
+    via.SetViaType(pcb.VIATYPE_THROUGH)
+    via.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
+    via.SetPosition(mm(position))
+    via.SetWidth(pcb.FromMM(diameter))
+    via.SetDrill(pcb.FromMM(.15))
+    via.SetNet(board.FindNet(net))
+    board.Add(via)
+
+
+def sensor_escape(board):
+    net = 'THERM_NTC'
+    draw(board, net, pcb.B_Cu, .125, (114.24, 100.50), (114.24, 99.24), (113.40, 98.40))
+    thermal_via(board, net, (113.40, 98.40), .39)
+    # The JTAG source gets a local 45-degree offset. Its endpoint, layer,
+    # and width do not change.
+    draw(board, 'USB_TDI_1V8_SRC', pcb.In2_Cu, .10, (126.50, 94.65),
+         (126.50, 97.04), (126.04, 97.50), (126.04, 98.39),
+         (126.50, 98.85), (126.50, 101.90))
+    draw(board, net, pcb.B_Cu, .10, (126.85, 97.25), (126.85, 97.45), (126.45, 97.85))
+    thermal_via(board, net, (126.45, 97.85), .39)
+    draw(board, net, pcb.In1_Cu, .125, (113.40, 98.40), (117.53, 98.40),
+         (117.58, 98.35), (118.08, 98.35), (118.25, 98.52), (118.72, 98.52),
+         (118.99, 98.25), (121.16, 98.25),
+         (121.56, 97.85), (126.45, 97.85))
 
 
 def main():
@@ -177,6 +234,8 @@ def main():
     pins = assign(board, root)
     silicon_and_sensor(board, parts, pins, libraries, output)
     east_passives(board, parts, pins, libraries, output)
+    comparator_supply(board)
+    sensor_escape(board)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

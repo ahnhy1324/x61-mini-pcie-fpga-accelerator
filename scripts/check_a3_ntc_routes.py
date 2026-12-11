@@ -1,0 +1,166 @@
+"""Read copper from the NTC trial and compare it with the A3 review board."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+
+import pcbnew as pcb
+
+from audit_card_environment import ground_reference_copper, polyset, positive_copper, xy
+from route_card_a3 import track_key
+from shapely import LineString, Point, line_merge, union_all
+
+HIGH_SPEED = {'HOST_RX_P', 'HOST_RX_N', 'HOST_TX_P', 'HOST_TX_N', 'FPGA_TX_P', 'FPGA_TX_N',
+              'REFCLK_P', 'REFCLK_N', 'CLK_AC_P', 'CLK_AC_N', 'USB_DP', 'USB_DM',
+              'USB_DP_PORT', 'USB_DM_PORT'}
+SENSOR = 'THERM_NTC'
+LAUNCHES = {(113.40, 98.40), (126.45, 97.85)}
+NEW_POWER_VIA = (125.23, 95.06)
+
+
+def high_speed(board):
+    return Counter(track_key(item) for item in board.GetTracks()
+                   if item.GetNetname().rsplit('/', 1)[-1] in HIGH_SPEED)
+
+
+def traces(board, net, layer):
+    items = [item for item in board.GetTracks()
+             if not isinstance(item, pcb.PCB_VIA) and item.GetLayer() == layer and item.GetNetname() == net]
+    return union_all([LineString([xy(item.GetStart()), xy(item.GetEnd())]) for item in items])
+
+
+def clearances(signal, copper):
+    return [{'net': net, 'distance_mm': round(distance, 6)}
+            for distance, net in sorted((signal.distance(shape), name) for name, shape in copper.items())[:5]]
+
+
+def sensor_geometry(board):
+    line = traces(board, SENSOR, pcb.In1_Cu)
+    outer = traces(board, SENSOR, pcb.B_Cu)
+    merged = line_merge(line)
+    assert merged.geom_type == 'LineString' and {merged.coords[0], merged.coords[-1]} == LAUNCHES
+    assert all(outer.distance(Point(via)) < .000001 for via in LAUNCHES)
+    group = {}
+    for obj in [*board.GetTracks(), *board.GetPads()]:
+        if obj.IsOnLayer(pcb.In1_Cu) and obj.GetNetname() != SENSOR:
+            shape = positive_copper(obj, pcb.In1_Cu)
+            if not shape.is_empty:
+                group.setdefault(obj.GetNetname(), []).append(shape)
+    actual = {name: union_all(shapes) for name, shapes in group.items()}
+    conductor = line.buffer(.125/2)
+    projected = {}
+    for layer in (pcb.F_Cu, pcb.In2_Cu):
+        overlaps = {}
+        for z in board.Zones():
+            if z.IsOnLayer(layer) and not z.GetIsRuleArea():
+                area = conductor.intersection(polyset(z.GetFilledPolysList(layer))).area
+                if area > 1e-6:
+                    overlaps[z.GetNetname()] = overlaps.get(z.GetNetname(), 0.) + area
+        projected[board.GetLayerName(layer)] = {name: round(area, 6) for name, area in sorted(overlaps.items())}
+    _, ground = ground_reference_copper(board, pcb.In1_Cu)
+    nearby = ground.intersection(line.buffer(.5))
+    assert not nearby.is_empty
+    return {
+        'length_In1_mm': round(line.length, 6),
+        'length_B_mm': round(outer.length, 6),
+        'nearest_fixed_same_layer_copper': clearances(conductor, actual),
+        'centerline_farther_than_0p5mm_from_coplanar_ground_mm': round(line.difference(nearby.buffer(.5)).length, 6),
+        'neighbor_layer_zone_overlap_mm2': projected,
+        'scope': 'Projected geometry only. Coupled noise and circuit switching margins are not simulated.',
+    }
+
+
+def via_geometry(board):
+    layers = list(board.GetEnabledLayers().CuStack())
+    all_vias = [item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)]
+    selected = [via for via in all_vias if xy(via.GetPosition()) in LAUNCHES | {NEW_POWER_VIA}]
+    assert len(selected) == 3
+    items = [*board.GetTracks(), *board.GetPads()]
+    result = []
+    for via in sorted(selected, key=lambda part: xy(part.GetPosition())):
+        assert via.GetDrillValue() == pcb.FromMM(.15)
+        position = xy(via.GetPosition())
+        net = via.GetNetname()
+        assert net == (SENSOR if position in LAUNCHES else 'VIN_PROTECTED')
+        land = [pcb.ToMM(via.GetWidth(layer)) for layer in layers]
+        assert min(land) == .39
+        tool = Point(position).buffer(.182/2, quad_segs=64)
+        near = [item for item in items if item.m_Uuid.AsString() != via.m_Uuid.AsString() and
+                item.GetBoundingBox().Inflate(pcb.FromMM(.65)).Contains(via.GetPosition())]
+        gaps = {}
+        for layer in layers:
+            copper = [shape for item in near if item.IsOnLayer(layer) and item.GetNetname() != net
+                      and not (shape := positive_copper(item, layer)).is_empty]
+            for zone in board.Zones():
+                if zone.IsOnLayer(layer) and zone.GetNetname() != net and not zone.GetIsRuleArea():
+                    shape = polyset(zone.GetFilledPolysList(layer))
+                    if not shape.is_empty:
+                        copper.append(shape)
+            gaps[board.GetLayerName(layer)] = round(min(tool.distance(shape) for shape in copper), 6)
+        hole_gaps = []
+        for other in all_vias:
+            if other.m_Uuid.AsString() != via.m_Uuid.AsString():
+                center = Point(xy(other.GetPosition()))
+                # Screen both holes with the same 32 um addition to the finished hole diameter.
+                radius = (pcb.ToMM(other.GetDrillValue()) + .032)/2
+                hole_gaps.append(tool.distance(center) - radius)
+        result.append({'net': net, 'xy_mm': position, 'diameters_mm': land,
+                       'minimum_ring_with_0p182mm_tool_and_0p020mm_radial_allowance_mm':
+                           round((min(land)-.182)/2-.020, 6),
+                       'tool_to_foreign_copper_clearance_mm': gaps,
+                       'tool_to_nearest_via_tool_edge_mm': round(min(hole_gaps), 6)})
+    return result
+
+
+def compare_environment(before, after):
+    key = 'sensitive_reference_plane_windows'
+    baseline = {(row['net'], row['signal_layer']): row for row in before[key]}
+    candidate = {(row['net'], row['signal_layer']): row for row in after[key]}
+    assert baseline.keys() == candidate.keys()
+    changed = []
+    for name, old in baseline.items():
+        row = candidate[name]
+        if old == row:
+            continue
+        changed.append({'net': name[0], 'signal_layer': name[1],
+                        'reference_layer': row['reference_layer'],
+                        'centerline_gap_before_after_mm': [old['raw_centerline_without_plane_mm'],
+                                                           row['raw_centerline_without_plane_mm']],
+                        'area_without_ground_before_after_mm2': [old['comparison_window_without_plane_mm2'],
+                                                                row['comparison_window_without_plane_mm2']]})
+    assert not any(row['net'] in HIGH_SPEED for row in changed), changed
+    switch_key = 'switch_to_sensitive_clearance'
+    assert before[switch_key] == [row for row in after[switch_key] if row['net2'] != 'CT_THERMAL_OK']
+    return {'existing_reference_windows': len(baseline), 'changed_windows': changed,
+            'existing_switch_clearances_identical': len(before[switch_key])}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('trial', type=Path)
+    parser.add_argument('reference', type=Path)
+    parser.add_argument('before_environment', type=Path)
+    args = parser.parse_args()
+    trial = args.trial.resolve()
+    board = pcb.LoadBoard(str(trial/'x61_accel.kicad_pcb'))
+    old = pcb.LoadBoard(str(args.reference.resolve()))
+    assert board.GetCopperLayerCount() == old.GetCopperLayerCount() == 8
+    assert high_speed(board) == high_speed(old)
+    drc = json.loads((trial/'drc.json').read_bytes())
+    assert not drc['violations']
+    assert all(row['type'] == 'missing_footprint' for row in drc['schematic_parity'])
+    evidence = {
+        'copper_layers': board.GetCopperLayerCount(), 'geometry_violations': len(drc['violations']),
+        'unconnected_items': len(drc['unconnected_items']),
+        'missing_footprints': len(drc['schematic_parity']),
+        'high_speed_route_objects_matching': sum(high_speed(board).values()), 'sensor': sensor_geometry(board),
+        'new_vias': via_geometry(board),
+        'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
+                                           json.loads((trial/'env.json').read_bytes())),
+    }
+    (trial/'routing-evidence.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf8')
+
+
+if __name__ == '__main__':
+    main()
