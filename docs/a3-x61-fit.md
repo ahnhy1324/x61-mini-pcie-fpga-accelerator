@@ -18,6 +18,10 @@
 
 장착 실측은 AC와 배터리를 분리하고 진행한다. 양쪽 스탠드오프 안착면을 기준으로 CN10 플라스틱 하우징의 깊이와 높이, 나사 머리의 실제 외경, J3 셸과 하부 섀시·절연 시트의 최소 거리 및 PCB 휨을 기록한다. 처음에는 체결하지 않은 기판으로 삽입 궤적을 확인하고, 두 나사를 끼운 뒤 같은 지점의 여유를 다시 본다. TP12는 보드 밖 USB-C 시험에 사용한다. [X61 실물 확인](host-validation.md) · [Hirose 접합 및 스텐실 지침 §4.3–4.4](https://www.hirose.com/product/document?clcode=CL0480-0513-0-00&productname=CX90M-16P&series=CX&documenttype=Guideline&lang=en&documentid=CX90M-16P_4800513000_Design%20Guide_En) · [Mini Card Figure 2-7](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=19)
 
+## 삽입부 배치 변경 시험
+
+현행 60 Ω 초도판의 하면 조립 외곽은 5.455 mm부터 시작하며, Mini Card F1의 5.10 mm 구역을 만족한다. 하우징 깊이 5.60 mm 가정을 대상으로 R22를 0.305 mm, R120을 0.290 mm 안쪽으로 옮긴 시험에서는 각각 SPI_IO3, USB_JTAG_OE_N 관통 비아에서 패드·홀 간격 위반을 확인했다. R22를 90° 회전하고 인접 SPI_IO3 비아까지 옮긴 배치에서는 IO_1V8 동박과 드릴 이격을 위반했다. 현행 초도판은 유지하고 CN10 하우징 깊이와 삽입 중 접점·부품 여유를 실측한다. 현행 원본의 ERC, DRC, 미연결, 회로도 대조를 다시 실행해 각각 0건을 확인했다. 현재 원본의 넷 425개 전체를 60 Ω 초도 KiCad ZIP과 견적 ZIP의 기본판·TX 검토안·소량 조달안 XML에 대조했다.
+
 ## X61 실물 검사 위치와 판정 기준
 
 [부품 공차를 적용한 조립 STEP](../review/assets/manufacturing/a3-60r-mechanical-assembly.step) · [겹쳐 보는 간격 STEP](../review/assets/manufacturing/a3-x61-inspection.step) · [양면 위치 도면](../review/assets/manufacturing/a3-x61-inspection.svg) · [실측 기록 CSV](manufacturing/a3-x61-inspection.csv) · [좌표와 각도 계산](data/a3-x61-inspection.json)

@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 import warnings
 from zipfile import ZipFile
-from io import BytesIO
+from io import BytesIO, StringIO
 
 for folder in ('routing-deps', 'fabrication-deps'):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'build' / folder))
@@ -66,6 +66,8 @@ def verify(baseline, board, baseline_zip, review, cam):
 
     with ZipFile(baseline_zip) as archive:
         old, old_parts = read_netlist(BytesIO(archive.read('Verification/Netlist.xml')))
+        purchase_rows = csv.DictReader(StringIO(archive.read('Assembly/B1.9-BOM-FITTED.csv').decode('utf-8-sig')))
+        old_purchase = {row['Reference']: row['MPN'] for row in purchase_rows}
         baseline_outline = GerberFile.from_string(
             archive.read('CAM/pcie_interface_bench-Edge_Cuts.gbr').decode('ascii'))
     nets, parts = read_netlist(review / 'net.xml')
@@ -92,8 +94,14 @@ def verify(baseline, board, baseline_zip, review, cam):
         if name.startswith('unconnected-'):
             continue
         assert actual.get(name) == original.get(name), name
-    assert all(parts[ref] == row for ref, row in old_parts.items() if ref not in ('R39','R40'))
+    assert all(parts[ref] == (value, footprint, mpn or old_purchase.get(ref))
+               for ref, (value, footprint, mpn) in old_parts.items() if ref not in ('R39','R40'))
     assert set(parts) - set(old_parts) == set(XY_PLACEMENT) - {'R44'}
+    assert {ref: (parts[ref][0], parts[ref][2]) for ref in ('R39', 'R40', 'R60')} == {
+        'R39': ('1.50k 0.01%', 'RNCF0603TKY1K50'),
+        'R40': ('499R 0.01%', 'RNCF0603TKY499R'),
+        'R60': ('68R 0.1%', 'RT0603BRD0768RL'),
+    }
 
     erc = json.loads((review / 'ERC.json').read_text(encoding='utf-8'))
     drc = json.loads((review / 'DRC.json').read_text(encoding='utf-8'))
@@ -153,6 +161,8 @@ def verify(baseline, board, baseline_zip, review, cam):
              if not fp.GetAttributes() & (pcb.FP_DNP | pcb.FP_EXCLUDE_FROM_POS_FILES)}
     assert set(positions) == set(stuff), (set(positions)-set(stuff),set(stuff)-set(positions))
     by_mpn = Counter()
+    sites = Counter()
+    feeder_mpns = {'top': set(), 'bottom': set()}
     for ref, footprint in stuff.items():
         x,y = xy(footprint.GetPosition())
         row = positions[ref]
@@ -161,7 +171,13 @@ def verify(baseline, board, baseline_zip, review, cam):
         if ref in parts:
             value, package, mpn = parts[ref]
             assert value == row['Val'] and package.split(':')[-1] == row['Package']
-            by_mpn[(value,package,mpn or '')] += 1
+            assert mpn, ref
+            by_mpn[(value,package,mpn)] += 1
+            pads = [pad for pad in footprint.Pads() if pad.GetNumber() and pad.GetAttribute() != pcb.PAD_ATTRIB_NPTH]
+            process = 'through_hole' if any(pad.GetDrillSize().x for pad in pads) else row['Side']
+            sites[process] += len(pads)
+            if process in feeder_mpns:
+                feeder_mpns[process].add(mpn)
     bom_qty = Counter({(row['Value'],row['Footprint'],row['MPN']): int(row['Qty'])
                        for row in bom if not row['DNP']})
     assert not by_mpn-bom_qty, by_mpn-bom_qty
@@ -177,6 +193,10 @@ def verify(baseline, board, baseline_zip, review, cam):
         'drill_positions_and_diameters':{side: holes.total() for side,holes in physical_holes.items()},
         'cpl_including_through_hole':dict(Counter(row['Side'] for row in positions.values())),
         'stuffed_bom_quantities_matched_to_cpl':sum(by_mpn.values()),
+        'unique_orderable_mpns':len({mpn for _,_,mpn in by_mpn}),
+        'assembly_pad_counts':dict(sites),
+        'feeder_part_numbers_by_side':{side: len(numbers) for side, numbers in feeder_mpns.items()},
+        'unique_smt_feeder_part_numbers':len(feeder_mpns['top'] | feeder_mpns['bottom']),
     }, gerbers, parsed_drills
 
 

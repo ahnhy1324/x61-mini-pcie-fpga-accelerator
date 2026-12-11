@@ -441,6 +441,20 @@ def source_warning_connector_checks(carrier_offset):
     }
 
 
+def underside_monitor_checks(carrier_offset, locations):
+    _, models = read_step_instances(TMP / 'carrier-actual.step')
+    references = ('C25', 'C26', 'C28', 'R44', 'R61', 'R62', 'U18', 'U19', 'U20')
+    monitor = {ref: transform(models[ref][1], carrier_offset) for ref in references}
+    base_clearance = {ref: round(bbox(shape)[2] - PLATE_T, 4) for ref, shape in monitor.items()}
+    bosses = {ref: cyl(*to_plate(*locations[ref]['xy']), PLATE_T, 3, 10)
+              for ref in ('H3', 'H4', 'H5', 'H6')}
+    clear = nearest_clearance(monitor, bosses)
+    assert min(base_clearance.values()) > 0 and clear['distance_mm'] > 0
+    return {'underside_fitted_references': list(references),
+            'per_component_to_baseplate_top_mm': base_clearance,
+            'nearest_6mm_carrier_standoff': clear}
+
+
 def main():
     global OUT, TMP, CARRIER_PCB
     parser=argparse.ArgumentParser()
@@ -498,7 +512,10 @@ def main():
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
-    carrier_revision = 'B1.9' if Path(CARRIER_PCB).parent.name == 'b1-source-power-good' else 'B1.2'
+    revisions = {'b1-source-power-good': 'B1.9', 'b1-12v-monitor': 'B1.10'}
+    carrier_revision = revisions.get(Path(CARRIER_PCB).parent.name, 'B1.2')
+    if carrier_revision == 'B1.10':
+        geometry_checks['underside_monitor'] = underside_monitor_checks(carrier_offset, meta)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]
     for ref in ('H3','H4','H5','H6'):
@@ -528,6 +545,7 @@ def main():
             render(items,OUT/('assembly-'+mode+'-top.png'),top=True,carrier_revision=carrier_revision)
         results.append({'id':mode,'pi_pose':pose,'pi_rotation_z_deg':-90,'ffc':routes[mode][1],'views':['assembly-'+mode+'-oblique.png','assembly-'+mode+'-top.png'],'assembly_export':'assembly-'+mode+'.step.zip'})
     report={'revision':'M1','units':'mm','baseplate':{'size':[190,235,3],'material':'6061-T6','xy_tolerance':.1,'thickness_tolerance':.15,'flatness':.3},'input_pcbs':exported,'bench_footprint_locations':meta,'holes':holes,'pi_source':PI_SOURCE,'pi_drawing':PI_DRAWING,'pi_pcie_spec':PI_PCIE,'pi_zip_sha256':sha(PI_ZIP),'pi_step_sha256':sha(pi_file),'pi_license':'MIT (c)2026 Raspberry Pi Ltd; original accuracy disclaimer retained','pi_original_bounds':bbox(pi),'carrier_original_pcb_z':carrier_z,'card_original_pcb_z':card_z,'mini_support_height':MINI_SUPPORT_MM,'mini_support_tolerance':MINI_SUPPORT_TOLERANCE_MM,'assemblies':results,'limitations':['Pi5 vendor drawing/model are reference geometry, not production fit certification; use mounting slots and trial fit.','FFC route is an engineering envelope with 8mm insertion allowance, not a vendor cable model; exact source must have opposite contacts, ground plane and90ohm +/-10%.','Upright supports original DUT bracket with an adjustable jaw; short/light DUT only until load tests; no GPU/full-length card support rating.','CEM translucent reference card is a declared planning envelope, omitted from physical assembly STEP.','Standard standoffs/feet are nominal simplified hardware; thread helices, washers and fastener heads are not modeled.','No enclosure or active cooler is modeled; CPU/port service volumes remain open.']}
+    report['carrier_revision'] = carrier_revision
     report['geometry_checks']=geometry_checks
     report['assembly_step_validity']='OCP BRepCheck_Analyzer passed for both exported assembly compounds' if not args.skip_assembly_step else 'Assembly STEP export/validation not run during this invocation'
     files = [file for mode in ('mini','cem') for file in (

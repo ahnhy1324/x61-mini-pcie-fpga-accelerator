@@ -11,6 +11,7 @@ POWER_RANGE_V = (11.04, 12.96)
 TEMPERATURE_C = (-40, 125)
 TEMPERATURE_SPAN_FROM_25_C = 100
 CANDIDATE_GUARD_V = .020
+DIVIDER = (1500, 499, 68)
 REFERENCE_V = 3.0
 REFERENCE_ERRORS_V = {
     'initial': .0006, 'solder_shift': .0006, 'temperature_from_25C': .0006,
@@ -47,7 +48,7 @@ def calculate():
         error = comparator_error + HALF_HYSTERESIS_MAX_V + 20e-9 * (upper * lower) / (upper + lower)
         ref_presence.extend((threshold - error, threshold + error))
     load_ranges = (
-        limits(1500, .0001, 5e-6), limits(562, .0001, 5e-6), limits(4.75, .001, 10e-6),
+        limits(DIVIDER[0], .0001, 5e-6), limits(DIVIDER[1], .0001, 5e-6), limits(DIVIDER[2], .001, 25e-6),
         limits(390, .01, 100e-6, .01), limits(150000, .01, 100e-6, .01),
         (97000, 103000), (0, 4.5),
     )
@@ -93,7 +94,7 @@ def calculate():
         'sense_rc_ns': span(tau),
         'falling_trip_V': span(trip_fall),
         'rising_trip_V': span(trip_rise),
-        'nominal_divider_resistors_ohm': [1500, 562, 4.75],
+        'nominal_divider_resistors_ohm': DIVIDER,
         'normal_falling_threshold_guard_mV': round(1000*(rail_min-max(trip_fall)),3),
         'reference_presence_threshold_V_at_U18_pin5': span(ref_presence),
         'maximum_ref_discharge_bound_mA_at_VDD_zero': round(current_max*1000,3),

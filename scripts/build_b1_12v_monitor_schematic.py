@@ -1,15 +1,19 @@
 """Create the B1.10 12 V comparator schematic from the routed B1.9 baseline."""
 
 import argparse
+import csv
+from io import StringIO
 import re
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
+from zipfile import ZipFile
 
 from sync_card_metadata import _expression
 
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = ROOT / 'hardware/b1-source-power-good'
+BASELINE_PACKAGE = ROOT / 'review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip'
 REVISION = 'B1.10'
 PROJECT = 'pcie_interface_bench'
 SHEET = 'cem_12v_monitor.kicad_sch'
@@ -215,6 +219,32 @@ def replace_symbol_fields(text, ref, **values):
     raise ValueError(ref)
 
 
+def bind_purchase_mpns(output):
+    """Copy missing MPNs from the validated B1.9 fitted purchase BOM."""
+    with ZipFile(BASELINE_PACKAGE) as archive:
+        data = archive.read('Assembly/B1.9-BOM-FITTED.csv').decode('utf-8-sig')
+    orderable = {row['Reference']: row['MPN'] for row in csv.DictReader(StringIO(data))}
+    for sheet in output.glob('*.kicad_sch'):
+        source = sheet.read_bytes().decode('utf-8')
+        original = source
+        for match in reversed(list(re.finditer(r'\(symbol \(lib_id ', source))):
+            symbol = _expression(source, match.start())
+            match_ref = re.search(r'\(property "Reference" "([^"]+)"', symbol)
+            mpn = orderable.get(match_ref[1]) if match_ref is not None else None
+            if not mpn:
+                continue
+            if '(property "MPN" ""' in symbol:
+                updated = symbol.replace('(property "MPN" ""', f'(property "MPN" "{mpn}"', 1)
+            elif '(property "MPN"' not in symbol:
+                field = f' (property "MPN" "{mpn}" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))'
+                updated = symbol[:-1] + field + symbol[-1]
+            else:
+                continue
+            source = source[:match.start()] + updated + source[match.start()+len(symbol):]
+        if source != original:
+            sheet.write_bytes(source.encode('utf-8'))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
@@ -251,7 +281,7 @@ def main():
     fast = output/'cem_fast_reset.kicad_sch'
     schematic = fast.read_text(encoding='utf-8')
     schematic = replace_symbol_fields(schematic, 'R39', Value='1.50k 0.01%', MPN='RNCF0603TKY1K50', Datasheet=RES_URL)
-    schematic = replace_symbol_fields(schematic, 'R40', Value='562R 0.01%', MPN='RNCF0603TKY562R', Datasheet=RES_URL)
+    schematic = replace_symbol_fields(schematic, 'R40', Value='499R 0.01%', MPN='RNCF0603TKY499R', Datasheet=RES_URL)
     schematic = schematic.replace('(global_label "C_FAST_SENSE_12V" (shape passive) (at 58.42 147.32 180)',
                                   '(global_label "GND" (shape passive) (at 58.42 147.32 180)',1)
     schematic, count = re.subn(
@@ -260,8 +290,8 @@ def main():
     assert count == 1
     old_ground = ('(global_label "GND" (shape passive) (at 101.6 96.52 270)'
                   ' (effects (font (size 1 1)) (justify right)) (uuid "986cec17-74e6-5bb5-8542-0635180fa3b9"))')
-    trim = instance('Device:R','R60','4.75R 0.1%',R_FP,'RN73C1J4R75BTD',
-                    'https://www.newark.com/c/passive-components/resistors-fixed-value/chip-smd-resistors?resistance=4.75ohm',
+    trim = instance('Device:R','R60','68R 0.1%',R_FP,'RT0603BRD0768RL',
+                    'https://www.digikey.com/en/products/detail/yageo/RT0603BRD0768RL/1072623',
                     (101.6,100.33),'12','3babe2f8-987d-5590-a41b-655445ed927a',(108.585,99.06),(109.855,101.6))
     assert schematic.count(old_ground) == 1
     schematic = schematic.replace(old_ground, '\n'.join((trim, wire((101.6,104.14),(101.6,107.95)),
@@ -284,6 +314,8 @@ def main():
 '''
     root.write_text(schematic.replace('(sheet_instances ',sheet_index+'(sheet_instances ',1),
                     encoding='utf-8', newline='\n')
+
+    bind_purchase_mpns(output)
 
 
 if __name__ == '__main__':
