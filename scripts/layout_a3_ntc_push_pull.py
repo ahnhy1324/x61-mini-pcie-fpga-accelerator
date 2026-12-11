@@ -293,6 +293,32 @@ def hot_permit(board, parts, pins, libraries, output):
          (127.84, 97.50), east_via)
 
 
+def permit_pulldowns(board, parts, pins, libraries, output):
+    # The two 0402 pulldowns preserve the supervisor's fail-low behavior
+    # if either comparator output connection opens.
+    spi_via, = (item for item in board.GetTracks()
+                if isinstance(item, pcb.PCB_VIA) and item.GetNetname() == 'SPI_CS_N'
+                and item.GetPosition() == mm((104.094369, 103.873947)))
+    spi_via.SetPosition(mm((103.22, 104.08)))
+    remove_route(board, 'SPI_CS_N', pcb.In2_Cu, [(104.094369, 103.873947), (104.60, 104.379578)])
+    remove_route(board, 'SPI_CS_N', pcb.In5_Cu, [(104.094369, 103.873947), (105.024351, 103.873947)])
+    draw(board, 'SPI_CS_N', pcb.In2_Cu, .10, (103.22, 104.08), (104.300422, 104.08), (104.60, 104.379578))
+    draw(board, 'SPI_CS_N', pcb.In5_Cu, .10, (103.22, 104.08), (104.818298, 104.08), (105.024351, 103.873947))
+    remove_route(board, 'IO_OK', pcb.In5_Cu,
+                 [(103.15, 102.80), (103.67, 103.32), (103.67, 104.35), (103.60, 104.42), (103.60, 105.05)])
+    draw(board, 'IO_OK', pcb.In5_Cu, .125,
+         (103.15, 102.80), (102.73, 103.22), (102.73, 104.45), (103.33, 105.05), (103.60, 105.05))
+
+    add_part(board, parts['R179'], pins, libraries, output, pcb.B_Cu, (102.50, 104.55), -90)
+    draw(board, 'THERM_WARM', pcb.B_Cu, .10, (104.80, 103.295), (104.445, 103.65),
+         (102.89, 103.65), (102.50, 104.04))
+    draw(board, 'GND', pcb.B_Cu, .125, (102.50, 105.06), (102.0125, 105.06), (101.9125, 104.96))
+
+    add_part(board, parts['R178'], pins, libraries, output, pcb.F_Cu, (129.00, 98.01), -90)
+    draw(board, 'THERM_COOL', pcb.F_Cu, .10, (129.00, 97.50), (128.60, 97.50))
+    draw(board, 'GND', pcb.F_Cu, .125, (129.00, 98.52), (128.333938, 98.52), (128.234327, 98.420389))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -320,6 +346,7 @@ def main():
     sensor_escape(board)
     sensor_filter(board, parts, pins, libraries, output)
     hot_permit(board, parts, pins, libraries, output)
+    permit_pulldowns(board, parts, pins, libraries, output)
     board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()

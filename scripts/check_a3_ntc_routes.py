@@ -124,6 +124,26 @@ def hot_permit_geometry(board):
             'nearest_fixed_foreign_copper': clearance, 'usb_probe_xy_mm': xy(probe.GetPosition())}
 
 
+def pulldown_geometry(board):
+    records = {}
+    for ref, net, layer, endpoint, ground_via in (
+        ('R178', HOT_PERMIT, pcb.F_Cu, (128.60, 97.50), (128.234327, 98.420389)),
+        ('R179', 'THERM_WARM', pcb.B_Cu, (104.80, 103.295), (101.9125, 104.96)),
+    ):
+        part = board.FindFootprintByReference(ref)
+        pin = part.FindPadByNumber('1')
+        gnd = part.FindPadByNumber('2')
+        assert part.GetLayer() == layer and pin.GetNetname() == net and gnd.GetNetname() == 'GND'
+        path = line_merge(traces(board, net, layer))
+        assert path.geom_type == 'LineString' and {path.coords[0], path.coords[-1]} == {xy(pin.GetPosition()), endpoint}
+        assert traces(board, 'GND', layer).intersects(positive_copper(gnd, layer))
+        assert any(isinstance(t, pcb.PCB_VIA) and t.GetNetname() == 'GND' and xy(t.GetPosition()) == ground_via
+                   for t in board.GetTracks())
+        records[ref] = {'layer': board.GetLayerName(layer), 'net': net, 'signal_length_mm': round(path.length, 6),
+                        'placement_mm': xy(part.GetPosition()), 'ground_via_mm': ground_via}
+    return records
+
+
 def via_geometry(board):
     layers = list(board.GetEnabledLayers().CuStack())
     all_vias = [item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)]
@@ -211,6 +231,7 @@ def main():
         'missing_footprints': len(drc['schematic_parity']),
         'high_speed_route_objects_matching': sum(high_speed(board).values()), 'sensor': sensor_geometry(board),
         'hot_permit': hot_permit_geometry(board),
+        'permit_pulldowns': pulldown_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),
