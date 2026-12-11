@@ -544,6 +544,38 @@ def hot_divider_return(board, parts, pins, libraries, output):
          (128.79, 99.93), (128.88, 99.84))
 
 
+def hot_divider_supply(board, parts, pins, libraries, output):
+    rear = pcb.B_Cu
+    vin = 'VIN_PROTECTED'
+    supply_pin = (127.85, 95.35)
+    cap_return = (128.97961, 94.064327)
+
+    # Move the local bypass above the divider, sharing the existing ground via.
+    cap = board.FindFootprintByReference('C151')
+    cap.SetPosition(mm((128.64, 94.28)))
+    cap.SetOrientationDegrees(0)
+    remove_route(board, vin, rear, [supply_pin, (128.87, 95.35)])
+    draw(board, vin, rear, .10, (128.18, 94.43), (128.32, 94.29), (128.32, 94.28))
+    remove_route(board, 'GND', rear, [(128.87, 95.99), (127.41, 95.99)])
+    draw(board, 'GND', rear, .125, (128.96, 94.28), (128.96, 94.083937), cap_return)
+
+    add_part(board, parts['R173'], pins, libraries, output, rear, (128.94, 95.74), -90)
+    draw(board, vin, rear, .10, supply_pin, (128.34, 95.35), (128.46, 95.23), (128.94, 95.23))
+
+    isolate = 'JTAG_ISOLATE_N'
+    remove_route(board, isolate, rear, [(129.10, 92.00), (129.40, 92.30), (129.40, 95.55),
+                                       (129.40, 97.25), (128.70, 97.95), (129.175, 98.425), (129.175, 98.63)])
+    draw(board, isolate, rear, .10, (129.10, 92.00), (129.445, 92.345), (129.445, 98.36), (129.175, 98.63))
+
+    reference = 'THERM_HOT_REF'
+    comparator = (127.35, 97.25)
+    junction = (127.35, 97.46)
+    remove_route(board, reference, rear, [comparator, (127.35, 97.65)])
+    draw(board, reference, rear, .10, comparator, junction, (127.35, 97.65))
+    draw(board, reference, rear, .10, junction, (127.89, 98.0), (128.70, 98.0), (128.98, 97.72),
+         (128.98, 96.65), (128.94, 96.61), (128.94, 96.25))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
@@ -578,7 +610,8 @@ def main():
     cold_divider(board, parts, pins, libraries, output)
     hot_feedback(board, parts, pins, libraries, output)
     hot_divider_return(board, parts, pins, libraries, output)
-    board.GetTitleBlock().SetTitle('A3 NTC circuit routing checkpoint')
+    hot_divider_supply(board, parts, pins, libraries, output)
+    board.GetTitleBlock().SetTitle('A3 NTC thermal protection layout')
     board.GetTitleBlock().SetRevision('A3 NTC trial')
     board.BuildConnectivity()
     fill_zones_guarded(board)
@@ -592,7 +625,8 @@ def main():
         'Reference,Value,Footprint,Manufacturer,MPN,${QUANTITY},${DNP}',
         '--labels', 'Reference,Value,Footprint,Manufacturer,MPN,Qty,DNP',
         '-o', output/'bom.csv', output/'x61_accel.kicad_sch')
-    run(args.cli, 'pcb', 'drc', '--schematic-parity', '--format', 'json', '-o', output / 'drc.json', target)
+    run(args.cli, 'pcb', 'drc', '--schematic-parity', '--exit-code-violations', '--format', 'json',
+        '-o', output / 'drc.json', target)
 
 
 if __name__ == '__main__':

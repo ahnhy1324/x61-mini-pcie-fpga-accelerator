@@ -10,7 +10,7 @@ import pcbnew as pcb
 
 from audit_card_environment import ground_reference_copper, polyset, positive_copper, xy
 from route_card_a3 import track_key
-from shapely import LineString, Point, line_merge, union_all
+from shapely import LineString, Point, box, line_merge, union_all
 
 HIGH_SPEED = {'HOST_RX_P', 'HOST_RX_N', 'HOST_TX_P', 'HOST_TX_N', 'FPGA_TX_P', 'FPGA_TX_N',
               'REFCLK_P', 'REFCLK_N', 'CLK_AC_P', 'CLK_AC_N', 'USB_DP', 'USB_DM',
@@ -280,28 +280,67 @@ def hot_feedback_geometry(board):
             'nearest_component_courtyard': neighbor, 'courtyard_clearance_mm': round(distance, 6)}
 
 
-def hot_divider_return_geometry(board):
+def rear_body_outline(part):
+    segments = [item.GetBoundingBox() for item in part.GraphicalItems()
+                if isinstance(item, pcb.PCB_SHAPE) and item.GetLayer() == pcb.B_Fab]
+    return union_all([box(*xy(segment.GetOrigin()), *xy(segment.GetEnd())) for segment in segments])
+
+
+def hot_divider_geometry(board):
     rear = pcb.B_Cu
-    part = board.FindFootprintByReference('R174')
-    assert part.GetLayer() == rear
-    reference_pad, return_pad = (part.FindPadByNumber(str(pin)) for pin in (1, 2))
+    upper = board.FindFootprintByReference('R173')
+    lower = board.FindFootprintByReference('R174')
+    assert upper.GetLayer() == lower.GetLayer() == rear
     reference = 'THERM_HOT_REF'
-    assert reference_pad.GetNetname() == reference and return_pad.GetNetname() == 'GND'
-    comparator = board.FindFootprintByReference('U45').FindPadByNumber('2')
-    assert comparator.GetNetname() == reference
-    line = line_merge(traces(board, reference, rear))
-    assert line.geom_type == 'LineString'
-    assert {line.coords[0], line.coords[-1]} == {xy(comparator.GetPosition()), xy(reference_pad.GetPosition())}
-    directions = [degrees(atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(line.coords, line.coords[1:])]
-    assert all(abs((b - a + 180) % 360 - 180) <= 45.001 for a, b in zip(directions, directions[1:]))
+    vin = 'VIN_PROTECTED'
+    comparator = board.FindFootprintByReference('U45')
+    junction = (127.35, 97.46)
+    endpoints = (('U45.2', comparator.FindPadByNumber('2')), ('R173.2', upper.FindPadByNumber('2')),
+                 ('R174.1', lower.FindPadByNumber('1')))
+    linework = line_merge(traces(board, reference, rear))
+    assert linework.geom_type == 'MultiLineString' and len(linework.geoms) == len(endpoints)
+    branches = {}
+    for name, pad in endpoints:
+        assert pad.GetNetname() == reference
+        branch, = (path for path in linework.geoms if {path.coords[0], path.coords[-1]} == {xy(pad.GetPosition()), junction})
+        directions = [degrees(atan2(b[1] - a[1], b[0] - a[0])) for a, b in zip(branch.coords, branch.coords[1:])]
+        assert all(abs((b - a + 180) % 360 - 180) <= 45.001 for a, b in zip(directions, directions[1:]))
+        branches[name] = round(branch.length, 6)
     items = [item for item in board.GetTracks() if not isinstance(item, pcb.PCB_VIA)
              and item.GetNetname() == reference]
     assert all(item.GetLayer() == rear and pcb.ToMM(item.GetWidth()) == .10 for item in items)
-    assert traces(board, 'GND', rear).distance(Point(HOT_DIVIDER_RETURN)) < .000001
-    assert traces(board, 'GND', rear).distance(Point(xy(return_pad.GetPosition()))) < .000001
-    return {'position_mm': xy(part.GetPosition()), 'reference_length_mm': round(line.length, 6),
-            'reference_width_mm': .10, 'return_via_xy_mm': HOT_DIVIDER_RETURN,
-            'nearest_fixed_foreign_copper': clearances(line.buffer(.05), fixed_foreign_copper(board, rear, reference))}
+    upper_supply = upper.FindPadByNumber('1')
+    assert upper_supply.GetNetname() == vin
+    supply_pad = comparator.FindPadByNumber('8')
+    supply_route = line_merge(traces(board, vin, rear))
+    assert any(xy(upper_supply.GetPosition()) in (path.coords[0], path.coords[-1])
+               and xy(supply_pad.GetPosition()) in path.coords for path in supply_route.geoms)
+    cap = board.FindFootprintByReference('C151')
+    ground = traces(board, 'GND', rear)
+    for pin, net, geometry in (('1', vin, supply_route), ('2', 'GND', ground)):
+        pad = cap.FindPadByNumber(pin)
+        assert pad.GetNetname() == net and geometry.intersects(positive_copper(pad, rear))
+    return_pad = lower.FindPadByNumber('2')
+    assert return_pad.GetNetname() == 'GND'
+    assert ground.distance(Point(HOT_DIVIDER_RETURN)) < .000001
+    assert ground.distance(Point(xy(return_pad.GetPosition()))) < .000001
+    courtyard = polyset(upper.GetCourtyard(rear))
+    neighbors = [(courtyard.distance(polyset(other.GetCourtyard(rear))), other)
+                 for other in board.GetFootprints()
+                 if other != upper and other.GetLayer() == rear and not other.GetCourtyard(rear).IsEmpty()]
+    distance, neighbor = min(neighbors, key=lambda row: row[0])
+    assert distance >= .12, (distance, neighbor.GetReference())
+    body = rear_body_outline(upper)
+    nearby_clearance = {other.GetReference(): round(body.distance(rear_body_outline(other)), 6)
+                        for gap, other in neighbors if gap < .40}
+    assert nearby_clearance and min(nearby_clearance.values()) > .40, nearby_clearance
+    return {'R173_xy_mm': xy(upper.GetPosition()), 'R174_xy_mm': xy(lower.GetPosition()),
+            'R173_nearest_component_courtyard': neighbor.GetReference(), 'R173_courtyard_clearance_mm': round(distance, 6),
+            'R173_nearby_nominal_body_clearance_mm': nearby_clearance,
+            'C151_xy_mm': xy(cap.GetPosition()), 'reference_junction_xy_mm': junction,
+            'reference_branch_lengths_mm': branches, 'reference_width_mm': .10,
+            'return_via_xy_mm': HOT_DIVIDER_RETURN,
+            'nearest_fixed_foreign_copper': clearances(linework.buffer(.05), fixed_foreign_copper(board, rear, reference))}
 
 
 def timer_geometry(board):
@@ -373,7 +412,7 @@ def main():
     assert high_speed(board) == high_speed(old)
     drc = json.loads((trial/'drc.json').read_bytes())
     assert not drc['violations'] and not drc['unconnected_items']
-    assert all(row['type'] == 'missing_footprint' for row in drc['schematic_parity'])
+    assert not drc['schematic_parity'], drc['schematic_parity']
     probe = board.FindFootprintByReference('TP30').FindPadByNumber('1')
     assert probe.GetNetname() == 'USB_MAIN_EN' and xy(probe.GetSize()) == (.50, .50)
     assert probe.IsOnLayer(pcb.F_Mask) and not probe.IsOnLayer(pcb.F_Paste)
@@ -389,7 +428,7 @@ def main():
         'timer': timer_geometry(board),
         'cold_feedback': cold_feedback_geometry(board),
         'hot_feedback': hot_feedback_geometry(board),
-        'hot_divider_return': hot_divider_return_geometry(board),
+        'hot_divider': hot_divider_geometry(board),
         'new_vias': via_geometry(board),
         'environment': compare_environment(json.loads(args.before_environment.read_bytes()),
                                            json.loads((trial/'env.json').read_bytes())),
