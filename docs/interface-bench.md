@@ -35,6 +35,8 @@ flowchart LR
 
 ## B1.10 일반 PCIe의 12 V 감지
 
+초도 조립은 기본형, R32를 실장한 Mini 3.3 V 전용, R33·R47을 실장한 CEM 3.3 Vaux 감시 구성에서 선택한다. 두 옵션의 KiCad와 상면 페이스트·BOM·CPL은 별도 ZIP에 있다. [조립 옵션 및 전원·리셋 연결표](manufacturing/b1-10-populations.md) · [B1.10 옵션 패키지](../review/b1-12v-monitor/B1.10-POPULATION-OPTIONS.zip)
+
 현행 4층 캐리어는 전용 기준과 비교기로 JC1 12 V를 감시한다. 비교기 바이패스 C27을 하면 U18 옆에 배치했다. 전원 감시를 추가한 PCB에서 FFC와 두 소켓의 데이터·REFCLK 경로, Mini USB, 접지 귀환 및 REFCLK Gerber 개구를 다시 확인했다. [B1.10 회로와 초도 시험](manufacturing/b1-12v-monitor.md) · [현행 채널 검증](manufacturing/b1-12v-monitor.md#ffc에서-소켓까지의-고속-경로) · [B1.10 KiCad·CAM·IPC-D-356·STEP](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) · [소켓별 PERST#·REFCLK 판정](manufacturing/b1-perst-release.md)
 
 ## B1.9 일반 PCIe 공급원 감시
@@ -78,7 +80,9 @@ PCB는 150×108mm, 1.6mm 4층이며 B1에서 전원·PCIe·USB·측정 배선을
 
 두 링크와 두 소켓은 별도 경로이며, B1.2의 WAKE# 전달 방향은 DUT에서 Pi다. CEM 3.3 Vaux를 생략한 시험에서는 WAKE# 전달이 비활성이고 Pi 분압 검출은 동작한다. OBFF·절전 복귀 전체 동작 및 실물 전원 순서는 별도로 검증한다.
 
-## PERST# 게이트와 전원 순서
+## B1.2의 PERST# 게이트와 전원 순서
+
+B1.10에서는 U3/U4에 3입력 SN74LVC1G11을 사용하며 소켓별 전원 감시 출력도 리셋의 해제 조건에 들어간다. CEM은 추가로 U12와 고속 리셋 경로를 적용한다. 현행 초도 시험은 B1.10의 절차를 사용한다. [B1.10 PERST# 파형 검사](manufacturing/b1-perst-release.md)
 
 | 경로 | 호스트 입력 | 게이트와 전원 | DUT 측 및 프로브 |
 | --- | --- | --- | --- |
