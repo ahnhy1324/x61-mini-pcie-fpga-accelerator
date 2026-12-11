@@ -1,4 +1,4 @@
-"""Build the A3 FT232H bypass layout from the SPI first-article KiCad project."""
+"""Build the A3 FT232H bypass layout from a first-article KiCad project."""
 
 import argparse
 import json
@@ -23,10 +23,11 @@ FIELDS = {
 }
 BULK = {'C172': 'USB_VPHY3V3', 'C173': 'USB_VPLL3V3'}
 PLL_VIA = (119.70, 83.60)
+NTC_PLL_VIA = (119.62, 83.52)
 
 
-def extract(output):
-    with ZipFile(BASE) as package:
+def extract(output, source):
+    with ZipFile(source) as package:
         for member in package.infolist():
             if member.is_dir() or not member.filename.startswith('Hardware/Card/'):
                 continue
@@ -63,39 +64,53 @@ def edit_bridge(path):
 
 
 def route(board, parts, pins, libraries, output):
+    ntc = board.FindFootprintByReference('TH1') is not None
+    phy_position, phy_angle = ((108.00, 83.70), 180) if ntc else ((108.70, 84.10), -90)
+    pll_position, pll_angle = ((120.05, 83.60), 270) if ntc else ((120.10, 83.10), 90)
     for ref, layer, position, angle in (
-            ('C172', pcb.B_Cu, (108.70, 84.10), -90), ('C173', pcb.F_Cu, (120.10, 83.10), 90)):
+            ('C172', pcb.B_Cu, phy_position, phy_angle), ('C173', pcb.F_Cu, pll_position, pll_angle)):
         add_part(board, parts[ref], pins, libraries, output, layer, position, angle)
         fp = board.FindFootprintByReference(ref)
         fp.SetAttributes(fp.GetAttributes() | pcb.FP_DNP)
-    draw(board, BULK['C172'], pcb.B_Cu, .15, (108.70, 83.62), (108.745, 83.575), (109.80, 83.575))
-    draw(board, 'GND', pcb.B_Cu, .15, (108.70, 84.58), (108.745, 84.535), (109.20, 84.535))
+    if ntc:
+        # Keep both lands clear of the existing open PHY feed and GND drills.
+        draw(board, BULK['C172'], pcb.B_Cu, .15, (108.48, 83.70), (108.87975, 83.70), (109.060896, 83.881146))
+        draw(board, 'GND', pcb.B_Cu, .15, (107.52, 83.70), (107.52, 83.795002), (108.199998, 84.475))
+    else:
+        draw(board, BULK['C172'], pcb.B_Cu, .15, (108.70, 83.62), (108.745, 83.575), (109.80, 83.575))
+        draw(board, 'GND', pcb.B_Cu, .15, (108.70, 84.58), (108.745, 84.535), (109.20, 84.535))
 
     # Pick up the existing filtered feed on In4 and use the adjacent GND stitch.
     pll = BULK['C173']
     via = pcb.PCB_VIA(board)
     via.SetViaType(pcb.VIATYPE_THROUGH)
     via.SetLayerPair(pcb.F_Cu, pcb.B_Cu)
-    via.SetPosition(mm(PLL_VIA))
+    via.SetPosition(mm(NTC_PLL_VIA if ntc else PLL_VIA))
     via.SetWidth(pcb.FromMM(.39))
     via.SetDrill(pcb.FromMM(.15))
     via.SetNet(board.FindNet(pll))
     board.Add(via)
-    draw(board, pll, pcb.F_Cu, .15, (120.10, 83.58), (119.72, 83.58), PLL_VIA)
-    draw(board, pll, pcb.In4_Cu, .15, PLL_VIA, (118.9418, 83.60), (117.00, 81.6582))
-    draw(board, 'GND', pcb.F_Cu, .15, (120.10, 82.62), (120.200249, 82.62), (120.806146, 82.014103))
+    if ntc:
+        draw(board, pll, pcb.In4_Cu, .15, NTC_PLL_VIA, (118.8618, 83.52), (117.00, 81.6582))
+        draw(board, pll, pcb.F_Cu, .15, (120.05, 83.12), (119.65, 83.52), NTC_PLL_VIA)
+        draw(board, 'GND', pcb.F_Cu, .15, (120.05, 84.08), (119.971177, 84.158823), (119.971177, 85.267635))
+    else:
+        draw(board, pll, pcb.In4_Cu, .15, PLL_VIA, (118.9418, 83.60), (117.00, 81.6582))
+        draw(board, pll, pcb.F_Cu, .15, (120.10, 83.58), (119.72, 83.58), PLL_VIA)
+        draw(board, 'GND', pcb.F_Cu, .15, (120.10, 82.62), (120.200249, 82.62), (120.806146, 82.014103))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output', type=Path)
     parser.add_argument('--cli', required=True, type=Path)
+    parser.add_argument('--source', type=Path, default=BASE)
     args = parser.parse_args()
     output = args.output.resolve()
     if not output.is_relative_to(ROOT / 'build'):
         parser.error('Use an output directory under build/')
     output.mkdir(parents=True, exist_ok=True)
-    expected = extract(output)
+    expected = extract(output, args.source)
     edit_bridge(output/'usb_bridge.kicad_sch')
     sch = output/'x61_accel.kicad_sch'
     netlist = output/'net.xml'
@@ -122,7 +137,7 @@ def main():
     assert old_tracks.items() <= updated_tracks.items()
     new_vias = {t.GetNetname(): t.GetPosition() for t in board.GetTracks()
                 if isinstance(t, pcb.PCB_VIA) and t.m_Uuid.AsString() not in old_tracks}
-    assert new_vias == {BULK['C173']: mm(PLL_VIA)}
+    assert new_vias == {BULK['C173']: mm(NTC_PLL_VIA if board.FindFootprintByReference('TH1') else PLL_VIA)}
     board.BuildConnectivity()
     fill_zones_guarded(board)
     try:

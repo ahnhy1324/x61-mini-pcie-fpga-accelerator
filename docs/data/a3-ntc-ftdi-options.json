@@ -1,0 +1,251 @@
+{
+  "option_land_coordinates_mm": {
+    "B_Cu": {
+      "C172": [
+        [
+          107.52,
+          83.7
+        ],
+        [
+          108.48,
+          83.7
+        ]
+      ]
+    },
+    "B_Mask": {
+      "C172": [
+        [
+          107.52,
+          83.7
+        ],
+        [
+          108.48,
+          83.7
+        ]
+      ]
+    },
+    "F_Cu": {
+      "C173": [
+        [
+          120.05,
+          83.12
+        ],
+        [
+          120.05,
+          84.08
+        ]
+      ]
+    },
+    "F_Mask": {
+      "C173": [
+        [
+          120.05,
+          83.12
+        ],
+        [
+          120.05,
+          84.08
+        ]
+      ]
+    }
+  },
+  "stencils": {
+    "B": {
+      "aperture_flashes": 668,
+      "new_and_old_DNP_flash_removals": {
+        "C172": 2
+      }
+    },
+    "F": {
+      "aperture_flashes": 589,
+      "new_and_old_DNP_flash_removals": {
+        "R2": 2,
+        "R1": 2,
+        "C173": 2
+      }
+    }
+  },
+  "holes_and_slots": {
+    "PTH": {
+      "retained": 661,
+      "added": 1
+    },
+    "NPTH": {
+      "retained": 2,
+      "added": 0
+    }
+  },
+  "unchanged_fitted_positions": 286,
+  "gerber_object_delta": {
+    "x61_accel-B_Cu": {
+      "removed": 0,
+      "added": 7
+    },
+    "x61_accel-B_Mask": {
+      "removed": 0,
+      "added": 2
+    },
+    "x61_accel-B_Paste": {
+      "removed": 0,
+      "added": 0
+    },
+    "x61_accel-B_Silkscreen": {
+      "removed": 0,
+      "added": 2
+    },
+    "x61_accel-Edge_Cuts": {
+      "removed": 0,
+      "added": 0
+    },
+    "x61_accel-F_Cu": {
+      "removed": 0,
+      "added": 7
+    },
+    "x61_accel-F_Mask": {
+      "removed": 0,
+      "added": 2
+    },
+    "x61_accel-F_Paste": {
+      "removed": 0,
+      "added": 0
+    },
+    "x61_accel-F_Silkscreen": {
+      "removed": 0,
+      "added": 2
+    },
+    "x61_accel-In1_Cu": {
+      "removed": 1,
+      "added": 2
+    },
+    "x61_accel-In2_Cu": {
+      "removed": 0,
+      "added": 1
+    },
+    "x61_accel-In3_Cu": {
+      "removed": 1,
+      "added": 2
+    },
+    "x61_accel-In4_Cu": {
+      "removed": 3,
+      "added": 6
+    },
+    "x61_accel-In5_Cu": {
+      "removed": 1,
+      "added": 2
+    },
+    "x61_accel-In6_Cu": {
+      "removed": 1,
+      "added": 2
+    }
+  },
+  "unchanged_environment_geometry": {
+    "sensitive_reference_plane_windows": 61,
+    "switch_to_sensitive_clearance": 113
+  },
+  "layout": {
+    "pads": {
+      "C172": {
+        "face": "bottom",
+        "location_mm": [
+          108.0,
+          83.7
+        ],
+        "supply": "USB_VPHY3V3",
+        "nearest_courtyard": "C107",
+        "courtyard_gap_mm": 0.29,
+        "min_land_edge_to_nominal_drill_mm": {
+          "1": 0.20111,
+          "2": 0.571213
+        }
+      },
+      "C173": {
+        "face": "top",
+        "location_mm": [
+          120.05,
+          83.6
+        ],
+        "supply": "USB_VPLL3V3",
+        "nearest_courtyard": "C14",
+        "courtyard_gap_mm": 0.37,
+        "min_land_edge_to_nominal_drill_mm": {
+          "1": 0.152695,
+          "2": 0.279333
+        }
+      }
+    },
+    "type_vii_sites": 172,
+    "added_tracks": 10,
+    "via": {
+      "xy_mm": [
+        119.62,
+        83.52
+      ],
+      "land_od_mm": 0.39,
+      "finished_hole_mm": 0.15,
+      "modeled_tool_od_mm": 0.182,
+      "ring_after_20um_radial_loss_mm": 0.084,
+      "min_tool_to_foreign_copper_mm": 0.244097,
+      "min_to_other_compensated_via_drill_mm": 0.703766
+    }
+  },
+  "kicad_checks": {
+    "sheets": 18,
+    "erc": 0,
+    "drc": 0,
+    "unconnected": 0,
+    "parity": 0
+  },
+  "netlist": {
+    "nets": 429,
+    "added_pins": {
+      "USB_VPHY3V3": [
+        [
+          "C172",
+          "1"
+        ]
+      ],
+      "USB_VPLL3V3": [
+        [
+          "C173",
+          "1"
+        ]
+      ],
+      "GND": [
+        [
+          "C172",
+          "2"
+        ],
+        [
+          "C173",
+          "2"
+        ]
+      ]
+    }
+  },
+  "ipc": {
+    "logical_ipc_net_groups": 429,
+    "physical_test_net_groups": 422,
+    "ipc_test_records_retained": 1992
+  },
+  "step": {
+    "matching_fitted_locations": 286,
+    "option_bounds_mm": {
+      "C173": [
+        119.8,
+        -84.1,
+        1.0338,
+        120.3,
+        -83.1,
+        1.5338
+      ],
+      "C172": [
+        107.5,
+        -83.95,
+        -0.585,
+        108.5,
+        -83.45,
+        -0.085
+      ]
+    }
+  }
+}

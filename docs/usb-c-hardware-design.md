@@ -66,6 +66,10 @@ FT232H는 EEPROM이 없으면 기본 USB descriptor가 **500mA**이며 AC8이 �
 
 ## FT232H PHY·PLL 바이패스 시험판
 
+현행 A3 NTC 초도판을 바탕으로 C172·C173을 기본 미실장으로 둔 시험판을 별도 제작용 데이터 세트로 정리했다. NTC판 하면에서 C172를 옮겨 열린 비아 홀과의 겹침을 없앴고, 상면 C173도 옮겨 랜드와 드릴 사이 여유를 확보했다. [현행 NTC 배치·검증 및 외부 시험](manufacturing/a3-ntc-ftdi-options.md)
+
+### 이전 SPI 비교판
+
 SPI 초도 기준에서 **C172(VPHY, FB20 후단)**와 **C173(VPLL, FB21 후단)**을 추가한 8층 KiCad 시험판을 만들었다. 둘 다 기본 미실장이다. 시험용 부품은 0402 Murata `GRM155R61A475MEAAJ`, 4.7 µF/10 V X5R, 최대 높이 0.65 mm다. 실제 3.3 V 유효 용량은 DC 바이어스, 온도와 부품 공차에 따라 달라진다. C100/C101 100 nF는 기존 자리에서 고주파 바이패스를 담당한다. [부품 도면](https://www.mouser.com/datasheet/2/281/1/GRM155R61A475MEAA_01A-1983870.pdf) · [FTDI 전원 예제](https://ftdichip.com/wp-content/uploads/2024/09/DS_FT232H.pdf#page=45) · [시험판 KiCad·CAM·BOM/CPL·STEP ZIP](../review/a3-ftdi-bypass/A3-FTDI-BYPASS-ENGINEERING.zip)
 
 | 변경 | 실제 배선과 조립 공간 |

@@ -1,4 +1,4 @@
-"""Compare the FT232H option with the SPI RFQ using independently parsed CAM."""
+"""Compare FT232H option artwork with its independently parsed base RFQ."""
 
 import argparse
 from collections import Counter
@@ -48,16 +48,18 @@ def gerber_geometry(plot):
                    if isinstance(shape, Region) else repr(shape) for shape in plot.objects)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('trial', type=Path)
-    args = parser.parse_args()
-    trial = args.trial
+def verify(trial, source):
     cam = trial/'CAM'
-    with ZipFile(BASE) as baseline:
+    with ZipFile(source) as baseline:
+        ntc = 'Assembly/A3-NTC-assembly.step' in baseline.namelist()
+        options = {
+            'B': {'C172': [(107.52, 83.70), (108.48, 83.70)]},
+            'F': {'C173': [(120.05, 83.12), (120.05, 84.08)]},
+        } if ntc else LANDS
+        added_via = (119.62, 83.52) if ntc else NEW_VIA
         flash_check = {}
         stencils = {}
-        for side, lands in LANDS.items():
+        for side, lands in options.items():
             for role, attr in (('Cu', '.P'), ('Mask', '.C')):
                 layer = f'{side}_{role}'
                 plot = GerberFile.open(cam/f'x61_accel-{layer}.gbr')
@@ -87,11 +89,11 @@ def main():
             new_holes = drill_positions((cam/name).read_bytes())
             assert not old_holes-new_holes
             added = list((new_holes-old_holes).elements())
-            assert [record[1:] for record in added] == ([(NEW_VIA, .15)] if kind == 'PTH' else [])
+            assert [record[1:] for record in added] == ([(added_via, .15)] if kind == 'PTH' else [])
             holes[kind] = {'retained': old_holes.total(), 'added': len(added)}
 
-        order = {row['Ref']: row for row in csv.DictReader(StringIO(
-            baseline.read('Assembly/A3-CPL-QUOTATION.csv').decode('utf-8-sig')))}
+        cpl, = {n for n in baseline.namelist() if n.startswith('Assembly/') and n.endswith('-CPL-QUOTATION.csv')}
+        order = {row['Ref']: row for row in csv.DictReader(StringIO(baseline.read(cpl).decode('utf-8-sig')))}
         with (trial/'positions.csv').open(newline='', encoding='utf-8-sig') as stream:
             reader = csv.DictReader(stream)
             # Built-in edge contacts and pogo lands are part of the PCB itself.
@@ -101,7 +103,7 @@ def main():
         assert placements == order
         with (trial/'bom.csv').open(newline='', encoding='utf-8-sig') as stream:
             bom = {ref: row for row in csv.DictReader(stream) for ref in row['Reference'].split(',')}
-        for refs in LANDS.values():
+        for refs in options.values():
             for ref in refs:
                 assert bom[ref]['DNP'] == 'DNP' and bom[ref]['MPN'] == 'GRM155R61A475MEAAJ'
         with (trial/'fitted-positions.csv').open('w', newline='', encoding='utf-8') as stream:
@@ -118,6 +120,9 @@ def main():
             before, after = gerber_geometry(old), gerber_geometry(new)
             cam_delta[path.stem] = {'removed': (before-after).total(), 'added': (after-before).total()}
         assert len(cam_delta) == 15 and cam_delta['x61_accel-Edge_Cuts'] == {'removed': 0, 'added': 0}
+        if ntc:
+            for side in 'FB':
+                assert cam_delta[f'x61_accel-{side}_Mask'] == {'removed': 0, 'added': 2}
 
     environments = [json.loads((trial/name).read_bytes()) for name in ('baseline-environment.json', 'environment.json')]
     environment_checks = {}
@@ -129,7 +134,12 @@ def main():
                 'unchanged_fitted_positions': len(placements), 'gerber_object_delta': cam_delta,
                 'unchanged_environment_geometry': environment_checks}
     (trial/'cam-verification.json').write_text(json.dumps(evidence, indent=2)+'\n', encoding='utf-8')
+    return evidence
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('trial', type=Path)
+    parser.add_argument('--source', type=Path, default=BASE)
+    args = parser.parse_args()
+    verify(args.trial, args.source)
