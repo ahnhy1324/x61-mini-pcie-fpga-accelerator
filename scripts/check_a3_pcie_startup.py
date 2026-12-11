@@ -3,24 +3,39 @@
 import argparse
 import csv
 import hashlib
+from io import BytesIO
 import json
 from math import isclose, isfinite
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
+from audit_b1_perst_release import EXACT as B1_RESET_NETS, REQUIRED as B1_RESET_SUPPLIES, audit as audit_b1_reset
 from check_card_core_monitor_connectivity import read_netlist
 from card_power_design import threshold_limits
 from check_card_direct_monitor import resistance_corner, startup_timing, threshold_from_resistances
-from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds as thermal_window_thresholds
 
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     'A3': ROOT / 'hardware/x61_accel_a3/x61_accel',
-    'B1': ROOT / 'hardware/pcie_interface_bench/pcie_interface_bench',
+    'B1': ROOT / 'hardware/b1-12v-monitor/pcie_interface_bench',
 }
+A3_QUOTE = ROOT / 'review/a3-60r-first-article-rfq.zip'
+B1_ENGINEERING = ROOT / 'review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip'
+SPI_NETS = {
+    'SPI_CLK_SRC': 'R16.1 R24.2 U1.U3',
+    '/configuration/SPI_CLK': 'R16.2 U6.6',
+    '/configuration/SPI_IO0': 'U1.W2 U6.5',
+    '/configuration/SPI_IO1': 'U1.V2 U6.2',
+    'SPI_IO2': 'R25.2 U1.Y2 U6.3',
+    'SPI_IO3': 'R26.2 U1.W1 U6.7',
+}
+CFG_LOW_RESISTOR_MPN = 'RC0402FR-07470RL'
+CFG_LOW_REFS = ('R17', 'R19')
+A3_QUOTE_BEADS = ('FB3', 'FB4', 'FB5')
 CAPACITORS = {
     'CT_VIN_MONITOR': ('U20.4', {
         'C147': ('GRM1555C1H222GA01D', 2200), 'C166': ('GRM1555C1H682GE01D', 6800)}),
@@ -123,6 +138,11 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def dnp_refs(xml):
+    return {comp.get('ref') for comp in ElementTree.fromstring(xml).findall('./components/comp')
+            if comp.find("property[@name='dnp']") is not None}
+
+
 def pin_names(pins):
     return {'.'.join(pin) for pin in pins}
 
@@ -163,7 +183,7 @@ def divider_thresholds(parts, upper, lower, *, u20):
             'maximum_release': limits['maximum_fall']}
 
 
-def inspect_a3(nets, parts, dnp):
+def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
     for ref, mpn in MPNS.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
@@ -181,6 +201,8 @@ def inspect_a3(nets, parts, dnp):
     expected = dict(A3_NETS)
     thermal_window = 'U45' in parts or 'U46' in parts
     if thermal_window:
+        from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds
+
         thermal_parts = {
             'U45': 'LP5912Q1.8DRVRQ1', 'U46': 'TPS3700DSER',
             'C170': 'GRM155R61A106ME21D',
@@ -207,6 +229,17 @@ def inspect_a3(nets, parts, dnp):
 
     connections = {net: require_pins(nets, net, pins, exact=net in A3_EXACT or net in THERMAL_WINDOW_PINS)
                    for net, pins in expected.items()}
+    for net, pins in SPI_NETS.items():
+        connections[net] = require_pins(nets, net, pins, exact=True)
+    require_pins(nets, 'GND', 'U6.4 R17.1 R19.1')
+    require_pins(nets, 'IO_1V8', 'R18.1 R23.1 R24.1 R25.1 R26.1')
+    for ref, expected_ohms in (('R16',33), ('R18',4700), ('R24',1000), ('R25',4700), ('R26',4700)):
+        if ref in dnp or resistance(parts, ref) != expected_ohms:
+            raise ValueError(f'{ref}: SPI configuration strap or termination differs')
+    for ref in CFG_LOW_REFS:
+        if require_updated_straps and (ref in dnp or
+                                       (resistance(parts, ref), parts[ref][2]) != (470, CFG_LOW_RESISTOR_MPN)):
+            raise ValueError(f'{ref}: expected fitted 470 Ω CFGMDN pull-down')
     timing_parts = {}
     for net, (pin, capacitors) in CAPACITORS.items():
         connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
@@ -248,8 +281,13 @@ def inspect_a3(nets, parts, dnp):
     # comparison aligns their start times and excludes U44 propagation/settling.
     aligned_subtotal = max(sensor_valid_max, timing['u20_input_model_max_ms']) + later_stages
     quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
+    comparison = [aligned_subtotal + 1 + flash for flash in quad_examples]
     result = {
         'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
+        'configuration_straps': {'CFGMDN_2_to_0': '010', 'mode': 'Master SPI',
+                                 'low_nominal_ohm': {ref: resistance(parts, ref) for ref in CFG_LOW_REFS},
+                                 '470_ohm_part_positive_corner_ohm': round(470 * (1 + .01 + 65*.0001), 3),
+                                 'lattice_requires_below_ohm': 500},
         'divider_corner_basis': 'Fitted resistance and schematic tolerance/TCR, 65 K excursion, '
                                 '0.05% + 0.05 ohm solder-shift allowance per element, comparator '
                                 'threshold and sense current. Excludes spatial PCB voltage drops and transient filtering.',
@@ -266,6 +304,11 @@ def inspect_a3(nets, parts, dnp):
             'aligned_start_analog_comparison_ms': aligned_subtotal,
             'aligned_start_with_later_u20_offset_sensitivity_ms': aligned_subtotal + 2 * .5,
             'flash_payload_only_example_ms': quad_examples,
+            'power_to_payload_aligned_start_example_ms': comparison,
+            'detect_budget_remaining_at_illustrative_host_perst_ms': {
+                str(perst): [round(perst+20-payload, 6) for payload in reversed(comparison)]
+                for perst in (1, 100)
+            },
         },
         'input_ok_release_model': 'U20 CT2 and U42/U44 thermal permission must both release. '
                                   'Their start voltages differ. Capture U42 OUT, TP7, TP35 and IO enable.',
@@ -275,7 +318,7 @@ def inspect_a3(nets, parts, dnp):
                               'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
     }
     if thermal_window:
-        window = thermal_window_thresholds(thermal_divider)
+        window = thresholds(thermal_divider)
         result['thermal_window'] = window
         result['overvoltage'] = {
             'U20_SENSE4H': 'grounded', 'U43_inputs': 'four +ADJ undervoltage channels',
@@ -292,58 +335,38 @@ def inspect_a3(nets, parts, dnp):
     return result
 
 
-def inspect_b1(nets, parts):
-    evidence = {}
-    for variant, prefix, ffc, slot, reset, clock_p, clock_n, probe, wake, upper, lower, buffer, pullup, decoupler in (
-        ('mini', '/Mini PCIe path - host to DUT, power and sideband/M_', 'JH1', 'JM1',
-         '22', '13', '11', 'TP2', '1', 'R2', 'R14', 'U1', 'R16', 'C6'),
-        ('cem', '/PCIe lane 0 path - physical x16 socket/C_', 'JH2', 'JC1',
-         'A11', 'A13', 'A14', 'TP5', 'B11', 'R4', 'R15', 'U2', 'R17', 'C7'),
-    ):
-        mini = variant == 'mini'
-        stem = 'M' if mini else 'C'
-        power_net = stem + '_3V3'
-        power_probe = 'TP9' if mini else 'TP13'
-        wake_probe = 'TP3' if mini else 'TP6'
-        wake_supply = 'M_3V3' if mini else 'C_AUX'
-        aux_pin = 'JM1.2' if mini else 'JC1.B10'
-        gate, reset_in_pull, reset_out_pull, reset_bypass, en_pull, en_probe = (
-            ('U3', 'R18', 'R19', 'C8', 'R1', 'TP1') if mini
-            else ('U4', 'R20', 'R21', 'C9', 'R3', 'TP4'))
-        if parts[gate][2] != 'SN74LVC1G57DBVR':
-            raise ValueError(f'{gate}: expected the Schmitt reset gate')
-        if parts[buffer][2] != '74LVC1G07GV,125':
-            raise ValueError(f'{buffer}: expected the partial-power-down open-drain buffer')
-        for ref, value in ((upper, '3.6k 1%'), (lower, '6.8k 1%'), (pullup, '10k 1%')):
-            if parts[ref][0] != value:
-                raise ValueError(f'{ref}: expected {value}, observed {parts[ref][0]}')
-        evidence[variant] = {
-            'perst_host': require_pins(nets, prefix + 'PI_PERST_N',
-                                       f'{ffc}.16 {gate}.1 {reset_in_pull}.1', exact=True),
-            'perst': require_pins(nets, prefix + 'PERST_N',
-                                  f'{slot}.{reset} {probe}.1 {gate}.4 {reset_out_pull}.1', exact=True),
-            'perst_enable': require_pins(nets, prefix + 'PWR_EN',
-                                         f'{ffc}.13 {gate}.6 {en_pull}.1 {en_probe}.1', exact=True),
-            'perst_supply': require_pins(nets, power_net, f'{gate}.5 {reset_bypass}.1'),
-            'perst_ground': require_pins(nets, 'GND',
-                                         f'{gate}.2 {gate}.3 {reset_in_pull}.2 {reset_out_pull}.2 {reset_bypass}.2'),
-            'refclk_p': require_pins(nets, prefix + 'CLK_P', f'{ffc}.4 {slot}.{clock_p}', exact=True),
-            'refclk_n': require_pins(nets, prefix + 'CLK_N', f'{ffc}.5 {slot}.{clock_n}', exact=True),
-            'wake_buffer': {'reference': buffer, 'mpn': parts[buffer][2]},
-            'wake_dut_net': require_pins(nets, stem + '_DUT_WAKE_N',
-                                         f'{slot}.{wake} {pullup}.2 {buffer}.2', exact=True),
-            'wake_host_net': require_pins(nets, prefix + 'DET_WAKE',
-                                          f'{ffc}.14 {upper}.2 {lower}.1 {wake_probe}.1 {buffer}.4', exact=True),
-            'wake_dut_supply': require_pins(nets, wake_supply,
-                                            f'{aux_pin} {pullup}.1 {decoupler}.1 {buffer}.5'),
-            'wake_divider_supply': require_pins(nets, 'PI5V_' + stem, f'{ffc}.1 {ffc}.2 {upper}.1', exact=True),
-            'wake_ground': require_pins(nets, 'GND', f'{lower}.2 {decoupler}.2 {buffer}.3'),
-            '3v3_probe': require_pins(nets, power_net, f'{power_probe}.1'),
-        }
-    return evidence
+def inspect_b1(nets, parts, xml):
+    by_name = {name.rsplit('/', 1)[-1]: pins for name, pins in nets.items()}
+    if len(by_name) != len(nets):
+        raise ValueError('B1.10 has ambiguous net names')
+    reset = audit_b1_reset(BytesIO(xml), ROOT / 'docs/data')
+    extra = {
+        'M_CLKREQ_N': 'JH1.15 JM1.7', 'M_DUT_WAKE_N': 'JM1.1 R16.2 U1.2',
+        'M_DET_WAKE': 'JH1.14 R2.2 R14.1 TP3.1 U1.4',
+        'C_DUT_WAKE_N': 'JC1.B11 R17.2 U2.2',
+        'C_DET_WAKE': 'JH2.14 R4.2 R15.1 TP6.1 U2.4',
+        'C_SENSE_ENABLE': 'R65.1 U21.1 U7.1 U7.4 U7.10',
+    }
+    supplies = {**B1_RESET_SUPPLIES,
+                'PI5V_M':'JH1.1 JH1.2 R2.1',
+                'M_3V3':B1_RESET_SUPPLIES['M_3V3']+' TP9.1 JM1.2 U1.5 R16.1 C6.1',
+                'M_1V5':'JM1.6 JM1.28 JM1.48 TP11.1 R30.1',
+                'C_3V3':B1_RESET_SUPPLIES['C_3V3']+' TP13.1 JC1.A9',
+                'C_12V':'TP15.1 JC1.A2',
+                'C_AUX':'TP17.1 JC1.B10 U2.5 R17.1 C7.1',
+                'PI5V_C':B1_RESET_SUPPLIES['PI5V_C']+' JH2.1 JH2.2 R4.1 U7.14 U21.2 C29.1',
+                'GND':B1_RESET_SUPPLIES['GND']+' U1.3 U2.3 R14.2 R15.2 U21.3 R65.2 C29.2'}
+    for ref, mpn in (('U1','74LVC1G07GV,125'), ('U2','74LVC1G07GV,125'),
+                     ('U7','TMUX1511PWR'), ('U21','TPS3840PL43DBVR')):
+        if parts[ref][2] != mpn:
+            raise ValueError(f'B1.10 {ref}: expected {mpn}')
+    return {'revision':'B1.10', 'reset_timers_ms': reset['timers_ms'],
+            'signal_paths': {name: require_pins(by_name, name, pins, exact=True)
+                             for name, pins in (B1_RESET_NETS | extra).items()},
+            'supply_paths': {name: require_pins(by_name, name, pins) for name, pins in supplies.items()}}
 
 
-def audit(cli, a3_project=None):
+def audit(cli, a3_project=None, a3_quote=A3_QUOTE):
     result = {}
     with TemporaryDirectory() as temp:
         for key, project in PROJECTS.items():
@@ -354,13 +377,32 @@ def audit(cli, a3_project=None):
             xml = Path(temp) / (key + '.xml')
             subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
                             str(project.with_suffix('.kicad_sch'))], check=True)
-            nets, parts = read_netlist(xml)
-            if key == 'A3':
-                dnp = {comp.get('ref') for comp in ElementTree.parse(xml).findall('./components/comp')
-                       if comp.find("property[@name='dnp']") is not None}
-                inspection = inspect_a3(nets, parts, dnp)
+            live = xml.read_bytes()
+            archive, member = ((a3_quote, 'Checks/net.xml') if key == 'A3'
+                               else (B1_ENGINEERING, 'Verification/net.xml'))
+            if key != 'A3' or a3_project is None:
+                with ZipFile(archive) as release:
+                    packaged = release.read(member)
+                packaged_nets, packaged_parts = read_netlist(BytesIO(packaged))
+                live_nets, live_parts = read_netlist(BytesIO(live))
+                if packaged_nets != live_nets:
+                    raise ValueError(f'{key}: native and packaged net connections differ')
+                if key == 'A3':
+                    for ref in A3_QUOTE_BEADS:
+                        if packaged_parts[ref] != ('MPZ1608Y600BTD25', live_parts[ref][1], 'MPZ1608Y600BTD25'):
+                            raise ValueError(f'{key} {ref}: unexpected RFQ bead or footprint')
+                        live_parts[ref] = packaged_parts[ref]
+                if live_parts != packaged_parts:
+                    raise ValueError(f'{key}: native and packaged part details differ')
+                if dnp_refs(packaged) != dnp_refs(live):
+                    raise ValueError(f'{key}: native and packaged DNP references differ')
             else:
-                inspection = inspect_b1(nets, parts)
+                packaged = live
+            nets, parts = read_netlist(BytesIO(packaged))
+            if key == 'A3':
+                inspection = inspect_a3(nets, parts, dnp_refs(packaged), require_updated_straps=a3_project is None)
+            else:
+                inspection = inspect_b1(nets, parts, packaged)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
             sources = sorted([*project.parent.glob('*.kicad_sch'), *project.parent.glob('*.kicad_sym'),
                               project.parent / 'sym-lib-table'])
@@ -369,6 +411,7 @@ def audit(cli, a3_project=None):
                 'pcb_sha256': sha(project.with_suffix('.kicad_pcb').read_bytes()),
                 'net_membership_sha256': sha(json.dumps(canonical, sort_keys=True).encode()),
                 'net_count': len(nets),
+                'netlist_source': archive.name + ':' + member if packaged is not live else project.name,
                 **inspection,
             }
     return result
@@ -478,6 +521,8 @@ def main():
     hardware.add_argument('--kicad-cli', default='kicad-cli')
     hardware.add_argument('--a3-project', type=Path,
                           help='A3 KiCad project or root schematic extracted from a review ZIP')
+    hardware.add_argument('--a3-quote', type=Path, default=A3_QUOTE,
+                          help='A3 first-article archive to compare against the native project')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)
@@ -490,7 +535,7 @@ def main():
             with args.output.open('w', encoding='utf-8', newline='') as stream:
                 csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS)
             return
-        result = audit(args.kicad_cli, args.a3_project) if args.command == 'audit' else assess(args.csv)
+        result = audit(args.kicad_cli, args.a3_project, args.a3_quote) if args.command == 'audit' else assess(args.csv)
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')
         if args.command == 'assess':
             states = {run['state'] for run in result['runs']}

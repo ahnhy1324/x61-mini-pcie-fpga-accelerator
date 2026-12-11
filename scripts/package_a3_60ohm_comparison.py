@@ -9,7 +9,7 @@ from pathlib import Path
 import warnings
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from stage_a3_60ohm_comparison import BASE_ARCHIVE, COMPARISON, ORIGINAL, PARTS, ROOT, TDK
+from stage_a3_60ohm_comparison import BASE_ARCHIVE, COMPARISON, ORIGINAL, PARTS, ROOT, STRAPS, STRAP_FIELDS, TDK
 from check_card_core_monitor_connectivity import read_netlist
 
 import sys
@@ -20,6 +20,18 @@ from gerbonara.graphic_objects import Region
 
 RFQ = ROOT/'review/a3-tps3898-cam-assembly-rfq.zip'
 KIT = 'A3-FB3-FB5-60R-REVIEW-ONLY.zip'
+REVIEW_EVIDENCE = {
+    'A3-AUX-In5-comparison.png': 'review/a3-direct-monitor/a3-aux-in5-comparison.png',
+    'A3-AUX-In5-verification.json': 'docs/data/a3-aux-in5-review.json',
+    'A3-IO-In5-comparison.png': 'review/a3-direct-monitor/a3-io-in5-comparison.png',
+    'A3-IO-In5-verification.json': 'docs/data/a3-io-in5-review.json',
+    'A3-SERDES-In2-comparison.png': 'review/a3-direct-monitor/a3-serdes-in2-comparison.png',
+    'A3-SERDES-In2-verification.json': 'docs/data/a3-serdes-in2-review.json',
+    'A3-U32-input-loop.json': 'docs/data/a3-u32-input-loop.json',
+    'A3-first-article-fit.json': 'docs/data/a3-first-article-fit.json',
+    'A3-first-article-fit.svg': 'review/assets/manufacturing/a3-first-article-fit.svg',
+    'a3-u32-return-comparison.png': 'review/a3-direct-monitor/a3-u32-return-comparison.png',
+}
 
 
 def parse_csv(data, key):
@@ -87,7 +99,7 @@ def package(work, review):
         nets, parts = read_netlist(work_net)
         old_nets, old_parts = read_netlist(work/'base.xml')
         assert nets == old_nets and parts.keys() == old_parts.keys()
-        assert {ref for ref in parts if parts[ref] != old_parts[ref]} == PARTS
+        assert {ref for ref in parts if parts[ref] != old_parts[ref]} == PARTS | set(STRAPS)
         for ref in PARTS:
             assert parts[ref][0] == parts[ref][2] == COMPARISON
             assert old_parts[ref][2] == ORIGINAL
@@ -103,6 +115,11 @@ def package(work, review):
             if ref in PARTS:
                 bom[ref].update({'Value': COMPARISON, 'MPN': COMPARISON, 'Quote MPN': COMPARISON, 'Quote MPN Source': TDK})
                 assert current['Val'] == COMPARISON
+            elif ref in STRAPS:
+                assert current['Val'] == STRAP_FIELDS['Value'] and parts[ref][2] == STRAP_FIELDS['MPN']
+                bom[ref].update(Value=STRAP_FIELDS['Value'], Manufacturer=STRAP_FIELDS['Manufacturer'],
+                                MPN=STRAP_FIELDS['MPN'], **{'Quote MPN': STRAP_FIELDS['MPN'],
+                                                          'Quote MPN Source': STRAP_FIELDS['Datasheet']})
             else:
                 assert current['Val'] == previous['Val']
         via_list = reference.read('CAM/A3-via-in-pad.csv')
@@ -110,6 +127,7 @@ def package(work, review):
         results = {'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0, 'schematic_sheets': 17,
                    'nets_matched': len(nets), 'placements_matched': len(prior),
                    'replacements': {ref: COMPARISON for ref in sorted(PARTS)},
+                   'configuration_straps': dict.fromkeys(STRAPS, STRAP_FIELDS['MPN']),
                    'gerber_files_with_matching_geometry_and_x2': 15, 'drill_and_slot_count': 656,
                    'ipc_d356_records_matched': ipc_records, 'type_vii_count': 168,
                    'cam_primitive_count': geometries, 'step_review': step}
@@ -126,6 +144,8 @@ def package(work, review):
             out.write(ROOT/'docs/manufacturing/a3-60ohm-comparison.md','START-HERE.md')
             out.write(ROOT/'docs/data/a3-pdn-staggered.json','Evidence/PDN-staggered.json')
             out.write(ROOT/'docs/data/a3-c25-load-margins.json','Evidence/C25-load-margins.json')
+            for name, source in REVIEW_EVIDENCE.items():
+                out.write(ROOT/source, 'Evidence/'+name)
             for file in ('erc.json','drc.json'):
                 out.write(snap/file,'Evidence/'+file)
             out.writestr('Evidence/verification.json',json.dumps(results,indent=2)+'\n')
@@ -133,7 +153,7 @@ def package(work, review):
             out.writestr('Assembly/A3-60R-CPL.csv',encode_csv(places,{key:native[key] for key in prior}))
     with ZipFile(path) as archive:
         assert archive.testzip() is None
-    (review/'a3-60r-fab-check.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+    (review/'a3-60r-fab-check.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(f'{len(nets)} nets, {len(prior)} placements, 15 Gerbers and 656 drill features compared.')
 
 

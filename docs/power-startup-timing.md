@@ -4,13 +4,26 @@
 
 60°C 차단 후 50°C 부근 냉각 복귀와, 50–60°C 구간에서 전원이 완전히 꺼졌다 들어오는 조건은 별도로 기록한다. TI §8.3.2의 기동 설명과 적용 예제의 파형은 각각 기동 히스테리시스 창과 차단점 아래/위를 다룬다. 그 예제만으로 50–60°C 전 구간의 최초 허가 상태를 확정하기 어려우므로 TP7·U42 OUT·TP35·U4 EN을 실제 센서 온도와 함께 본다. [TI TMP303 기동과 응용 파형](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=10)
 
+## 60 Ω 초도판의 FPGA 구성과 호스트 시간
+
+U1의 CFGMDN[2:0]은 Master SPI에 해당하는 010이다. R17·R19를 각각 4.7 kΩ에서 **470 Ω ±1%**로 바꿔 두 LOW 스트랩을 Lattice 권장 500 Ω 미만에 맞췄다. ±100 ppm/K, 65 K 변화까지 포함한 상한은 **477.76 Ω**이다. HIGH 스트랩 R18은 4.7 kΩ이다. 넷리스트에서 U6의 CLK, CS#, IO0–3와 FPGA 접점을 대조했다. INIT_N 상승 시 두 LOW와 한 HIGH의 실제 전압을 확인한다. [Lattice sysCONFIG §4.6.1·§6.1.1](https://www.latticesemi.com/api/document/download?id=50462#page=15) · [저항 사양](https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL) · [현행 회로도 3쪽](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=3)
+
+아래 예는 전원 유효와 센서 1.4 V의 시작점을 같게 놓고, 아날로그 지연 56.75 ms에 SPI 페이로드 예 22.43–27.32 ms를 더한 **79.18–84.07 ms**를 사용한다. 초기 FPGA 구성 클럭, 레일 상승, SERDES 초기화 및 링크 검출 시간을 포함하지 않은 설계 비교다. 해당 SPI 예는 62 MHz 선택값의 −20% 코너와 Quad 전송을 가정한다. W25Q32JW의 Quad 읽기에는 QE 상태도 필요하다. 초도 계측에서는 CS#과 첫 SPI 명령, 클럭 속도 변화, INIT_N, DONE, PERST#와 Detect를 한 시간축에서 확인한다. [Lattice 구성 데이터와 MSPI 모드](https://www.latticesemi.com/api/document/download?id=50462#page=30) · [Winbond Quad I/O 읽기](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=33)
+
+| 호스트 PERST# 해제 가정 | 해제 후 20 ms 시점 | 위 구성 예를 뺀 여유 |
+| --- | ---: | ---: |
+| Mini Card 표의 최소 1 ms | 21 ms | −63.07 ~ −58.18 ms |
+| CEM의 최소 100 ms | 120 ms | +35.93 ~ +40.82 ms |
+
+Mini Card가 허용하는 가장 빠른 해제 시점에는 현행 A3 기동 모델이 부족하다. CEM 시간으로 계산하면 추가 지연을 계측할 여유가 있다. X61 WWAN의 실제 PERST# 스케줄은 장착 후 확인한다. B1.10에서 기준 카드로 CEM 소켓을 검증하고 A3는 Mini 소켓에서 별도 시험한다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [CEM 전원·리셋](https://www.pedestrian.com.cn/_downloads/c39b0aace5fdb29356a8a917948fec41/PCIE_V2.0.pdf#page=36) · [PCI-SIG Detect 시한](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
+
 ## U46 센서 전원 검토본의 기동
 
 U46 검토 ZIP에서 새로 내보낸 넷리스트로 U45 PG와 U46 OUTA/OUTB가 `INPUT_OK`에 연결되고 U46 VDD가 `VIN_PROTECTED`에서 공급되는 것을 확인했다. `THERMAL_1V8`에는 U42 VS 및 두 HYSTSET, C151, R167, R168, U45 OUT과 C171이 연결된다. B1의 Mini 및 CEM 리셋·REFCLK 경로와 A3의 U7/U8 경로도 같이 검사했다. [KiCad 넷·문턱·타이머 계산](data/a3-u46-pcie-startup-audit.json) · [센서 레일과 감지점](a3-thermal-rail-trial.md)
 
 C151.1에서 센서 전압이 1.4 V를 지난 때부터 센서 변환 35 ms, 후속 지연 모델 20.751 ms, SPI 페이로드 전송 예 22.429–27.319 ms를 합하면 **78.180–83.069 ms**다. 실제 합계에는 C151.1이 1.4 V가 되기까지의 시간, 각 레일 상승과 풀업, SPI 초기화와 SERDES 준비를 더한다. 실제 X61의 PERST#와 LTSSM Detect를 같은 시간축에서 계측해야 한다. Mini Card의 전원 유효→PERST# 1 ms와 Gen1의 Fundamental Reset 종료→Detect 20 ms는 별개다. [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 요구](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실물 파형 판정](a3-b1-bring-up.md#시간-기록과-판정)
 
-U46 ZIP을 저장소 아래에 푼 상태에서 `scripts/check_a3_pcie_startup.py audit --a3-project <U46의 x61_accel.kicad_pro> <결과.json>`을 실행한다. 기본 `audit`는 편집 원본 저상형 A3와 B1을 검사한다.
+U46 ZIP을 저장소 아래에 푼 상태에서 `scripts/check_a3_pcie_startup.py audit --a3-project <U46의 x61_accel.kicad_pro> <결과.json>`을 실행한다. 기본 `audit`는 저상형 A3와 B1.10의 편집 원본과 초도 ZIP에서 넷 연결, 부품값·품번 및 미실장 상태를 대조한다. A3 FB3–FB5의 60 Ω 견적 품번을 별도로 검증한다.
 
 ## TPS2553/TMP302 기준판의 설정과 연결
 
@@ -30,7 +43,7 @@ TI TPS386000 §9.1.4의 **명목** 식 `0.5 ms + C[nF]/0.242`로 CT2·CT1·병�
 
 U6 `W25Q32JWZPIQ`의 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
 
-J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW이며, 호스트의 동적 클럭 제어는 이 구성에서 검증하지 않는다. J1.22 `PERST#`는 U7을 거쳐 U1.R1에 직접 전달된다. U7은 IO 전원이 올라와야 동작하며 `DONE`이나 `ALL_RAILS_OK`를 입력으로 받지 않는다. B1.9는 FFC의 호스트 `RST_B`와 `PWR_EN`을 Mini U3 또는 CEM U4에서 받는다. CEM에는 소켓 전원 감시와 JG1 공급원 신호 조건을 추가로 적용한다. DUT가 받는 `PERST#`는 Mini JM1.22/TP2 또는 CEM JC1.A11/TP5에서 캡처한다. B1의 DUT 선행 전원과 Pi 후행 기동은 완성 카드의 링크를 비교하는 시험 조건이다. X61의 동시 전원 인가 시간은 X61에서 따로 계측한다. [Mini Card §3.2.4.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [Pi 5 FFC 규격 §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) · [B1.9 전원 감시와 복귀](manufacturing/b1-source-power-good.md#입력-계산과-실측)
+J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW다. J1.22 `PERST#`는 IO 전원으로 동작하는 U7을 거쳐 U1.R1에 전달된다. B1.10은 FFC의 호스트 `RST_B`와 `PWR_EN`을 Mini U3 또는 CEM U4에서 받는다. CEM은 U7 뒤의 소켓 전원 감시와 U12의 해제 지연, JG1 공급원 신호를 함께 적용한다. DUT가 받는 `PERST#`는 Mini JM1.22/TP2 또는 CEM JC1.A11/TP5에서 캡처한다. B1의 DUT 선행 전원과 Pi 후행 기동은 완성 카드의 링크를 비교하는 시험 조건이다. X61의 동시 전원 인가 시간은 X61에서 따로 계측한다. [Mini Card §3.2.4.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [Pi 5 FFC 규격 §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) · [B1.10 리셋 회로와 파형](manufacturing/b1-perst-release.md)
 
 비교용으로 두 기준 원점이 같고 호스트가 전원 유효 100 ms에 PERST#를 해제한다고 두면 검토할 Detect 시점은 120 ms다. 이 조건에서 92.288 ms와 비압축 플래시 전송 예 22.429–27.319 ms를 먼저 빼면 **0.394–5.283 ms**가 남는다. 내부 초기화의 겹치지 않는 부분, SPI 초기 저속 헤더, 레일 상승, 사용자 모드·SERDES 준비를 이 수치에 반영하지 않았다. X61이나 B1의 실제 시간을 이 예에서 추정할 수 없으므로 호스트마다 파형을 기록한다. [CEM §2.6.2와 100 ms](https://docs.amd.com/r/en-US/pg054-7series-pcie/Configuration-Access-Specification-Requirements) · [PCI-SIG Gen1/Gen2 Detect 20 ms 근거](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실측 입력과 판정](a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인)
 

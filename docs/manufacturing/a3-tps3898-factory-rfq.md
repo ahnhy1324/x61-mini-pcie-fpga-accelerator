@@ -2,6 +2,10 @@
 
 Please quote bare boards and turnkey assembly as separate line items at quantities of 5, 10 and 20, with delivery to the Republic of Korea. The requested first article uses TPS259470A, TMP303C and TPS3898A, with **TDK MPZ1608Y600BTD25 at FB3, FB4 and FB5**. Use the 273-item BOM, CPL and 17-sheet PDF under `Assembly/`. The bare-board test file is `CAM/A3-60R.ipc`. Return marked-up CAM and the first-article inspection plan for approval before fabrication.
 
+Fit **Yageo RC0402FR-07470RL (470 Ω)** at R17 and R19 for the CFGMDN2/0 LOW straps. R18 remains 4.7 kΩ to IO_1V8 for CFGMDN1 HIGH. Verify the fitted component values at first article. [Lattice ECP5 sysCONFIG §4.6.1](https://www.latticesemi.com/api/document/download?id=50462#page=15)
+
+Record the voltage at each configuration strap at INIT_N release if startup testing is included. Use `Checks/A3-PCIe-startup-capture-empty.csv` to record the synchronized power, PERST#, REFCLK and configuration events. Engineering will qualify the first enumeration on the X61 and B1.10 host boards.
+
 | Item | Requested process and acceptance |
 | --- | --- |
 | Outline and stack | 30.00 × 50.95 mm, eight copper layers. Use Edge.Cuts for the keyed outline and USB-C notch. Use the enclosed press-stack target as the starting point. Specify actual materials, dielectric thickness and Dk, finished outer/inner copper, and hole-wall copper. Nominal copper is 35 µm per layer. Modeling minima are 28 µm outer, 24.9 µm inner and 16 µm hole wall. |

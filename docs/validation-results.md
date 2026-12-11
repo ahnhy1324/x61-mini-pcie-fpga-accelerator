@@ -6,6 +6,8 @@ ERC, DRC, 회로도 대조, 미연결은 각각 0건이다. A3와 같은 접점 
 
 ## 현행 저상형 A3 · TMP303C + TPS3898A
 
+60 Ω 초도판의 R17·R19를 470 Ω으로 수정했다. 17장 ERC, PCB DRC, 회로도 대조 및 미연결은 각각 0건이다. 425개 넷과 273개 실장 위치를 확인했고, 독립 파서에서 Gerber 15개와 PTH·NPTH 형상 656개를 대조했다. 기본과 소량 옵션 및 두 리워크 검토 ZIP의 넷리스트에서 같은 LOW 스트랩을 확인했다. Mini Card의 빠른 리셋 해제 조건에는 기동 시간이 부족하며 X61에서 실제 시점을 계측해야 한다. [3쪽 벡터 회로도](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=3) · [기동 시간](power-startup-timing.md#60-ω-초도판의-fpga-구성과-호스트-시간) · [초도 제작 검토 ZIP](../review/a3-60r-first-article-rfq.zip)
+
 U1.J2·M2·M10의 접지 Type VII 비아 3곳에서 내층 랜드 8개를 Ø0.436 mm로 늘렸다. 인접 `DONE_BUF`의 Ø0.20 mm PTH 한 곳을 0.015 mm 옮겼다. 독립 CAM에서 보강한 플래시와 드릴·슬롯 656개를 대조했고, IPC-D-356의 해당 시험 좌표와 425개 넷이 원본과 일치한다. ERC·DRC·회로도 대조·미연결은 각각 0건이다. PCIe·REFCLK·USB의 기준면 검사 창 24곳에서 변화가 없었고, 실장품 273개의 BOM·좌표·STEP을 대조했다. +40 µm 공구·20 µm 반경 손실 기준으로 연결 동박의 3 mil 링 미달은 84 → 82곳이다. [변경 위치와 공차](data/a3-tps3898-done-via-lands.json) · [현행 초도 제조 검토 ZIP](../review/a3-60r-first-article-rfq.zip)
 
 전환 중에도 총 300 mA와 TX 합계 60 mA를 지키는 두 램프를 계산하고 대표 파형을 직접 재생했다. 6개 구성에서 기본 120 Ω의 한계는 RX 감시 −4.22 mV, SERDES 상한 −4.98 mV다. FB3–FB5 60 Ω과 FB4·FB5 60 Ω에 C25 유효 24 µF를 가정한 구성은 계산 범위에서 양의 여유를 얻었다. 실제 소스 응답과 EMI·PCIe 시험으로 확인한다. [검토 화면과 원시 파형](../review/environment.html#a3-pdn-staggered)

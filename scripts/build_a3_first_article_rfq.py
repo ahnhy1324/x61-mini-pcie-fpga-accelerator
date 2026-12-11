@@ -13,6 +13,7 @@ from a3_usb_charge_overlap import R131_TRIAL
 from check_a3_bare_board_test import bare_board_test
 from check_a3_first_article_sourcing import OUTPUT as SOURCING_RESULT, REPLACEMENTS, analyze
 from check_a3_j3_process import DRAWING as J3_DRAWING, REPORT as J3_REPORT, j3_process
+from check_a3_pcie_startup import CFG_LOW_REFS, CFG_LOW_RESISTOR_MPN, CSV_FIELDS as STARTUP_COLUMNS, dnp_refs, inspect_a3
 from check_a3_stencil import CAM as PASTE_CAM, preview as stencil_preview, screen as check_stencil
 from check_a3_thermal_captures import WAVEFORM_COLUMNS, audit_first_article as thermal_probe_audit
 from check_a3_usb_startup import run as check_usb_startup
@@ -84,7 +85,7 @@ def verify_parts(fab, assembly):
     old_places = parse_csv(fab.read(CPL), 'Ref')
     places = parse_csv(assembly.read('Assembly/A3-60R-CPL.csv'), 'Ref')
     assert len(before) == 273 and before.keys() == after.keys() == old_places.keys() == places.keys()
-    assert {ref for ref in before if before[ref] != after[ref]} == BEADS
+    assert {ref for ref in before if before[ref] != after[ref]} == BEADS | set(CFG_LOW_REFS)
     for ref, row in after.items():
         point = places[ref]
         assert row['Value'] == point['Val'] and row['Footprint'].endswith(':' + point['Package'])
@@ -94,6 +95,8 @@ def verify_parts(fab, assembly):
         if ref in BEADS:
             assert before[ref]['Quote MPN'] == REFERENCE
             assert row['Value'] == row['MPN'] == row['Quote MPN'] == FIRST_ARTICLE
+        if ref in CFG_LOW_REFS:
+            assert row['Value'] == '470R' and row['MPN'] == row['Quote MPN'] == CFG_LOW_RESISTOR_MPN
     native = ElementTree.fromstring(assembly.read('Review/net.xml'))
     netlist_mpn = {node.get('ref'):node.findtext("./fields/field[@name='MPN']")
                    for node in native.findall('./components/comp')}
@@ -121,6 +124,7 @@ def fabrication_files(fab, assembly):
     assert all(proof[k] == 0 for k in ('erc','drc','schematic_parity','unconnected'))
     assert proof['nets_matched'] == 425 and proof['placements_matched'] == 273
     assert proof['replacements'] == dict.fromkeys(BEADS, FIRST_ARTICLE)
+    assert proof['configuration_straps'] == dict.fromkeys(CFG_LOW_REFS, CFG_LOW_RESISTOR_MPN)
     assert proof['drill_and_slot_count'] == 656 and proof['type_vii_count'] == PAD_COUNT
     x2_reference = {
         Path(key).name.removeprefix('REVIEW_ONLY_'):fab.read(key)
@@ -411,6 +415,14 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
             'Checks/A3-TX-recovery.json': ROOT / 'docs/data/a3-tx-recovery.json',
         }
         files.update({name: path.read_bytes() for name, path in rail_evidence.items()})
+        startup_xml = files['Checks/net.xml']
+        startup_nets, startup_parts = read_netlist(BytesIO(startup_xml))
+        timing = json.loads(files['Checks/A3-power-thresholds-and-timing.json'])
+        startup = inspect_a3(startup_nets, startup_parts, dnp_refs(startup_xml))
+        timing['A3'].update(json.loads(json.dumps(startup)))
+        timing['A3']['netlist_source'] = 'A3 product RFQ:Checks/net.xml'
+        files['Checks/A3-power-thresholds-and-timing.json'] = (json.dumps(timing, indent=2)+'\n').encode()
+        files['Checks/A3-PCIe-startup-capture-empty.csv'] = (','.join(STARTUP_COLUMNS)+'\n').encode()
         thermal_guide = FACTORY_DOC.parent / 'a3-thermal-first-article.md'
         thermal_drawing = ROOT / 'review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg'
         thermal_data = thermal_probe_audit(BytesIO(files['Checks/net.xml']), quote_parts)
@@ -452,6 +464,7 @@ def build(output=OUTPUT, sourcing_directory=SOURCING_DIR, tx_rework_directory=TX
             json.dumps({
                 'status': 'RFQ_ONLY_SUPPLIER_CAM_AND_FIRST_ARTICLE_PENDING',
                 'fitted_beads': proof['replacements'], 'smt_positions': components,
+                'configuration_straps': proof['configuration_straps'],
                 'schematic_pages': 17, 'verified_nets': proof['nets_matched'],
                 'gerbers': 15, 'drill_features': 656, 'type_vii': PAD_COUNT,
                 'ipc_test_records': proof['ipc_d356_records_matched'],

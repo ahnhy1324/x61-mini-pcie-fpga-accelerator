@@ -1,7 +1,7 @@
 {
   "A3": {
     "schematic_sources_sha256": {
-      "hardware/x61_accel_a3/configuration.kicad_sch": "5f3c013baf5fde5e2947db17d6acd3fe7a6e469d46ea6765359cc23dedb37587",
+      "hardware/x61_accel_a3/configuration.kicad_sch": "12abc0ac18145bad551b8e00bf16516331db08efde81c981ed5da660c91bec67",
       "hardware/x61_accel_a3/debug.kicad_sch": "e31612458d1cef0d5b14c141f11f3de2cacdb4c282d7faef7e4c0e2870d206c6",
       "hardware/x61_accel_a3/decoupling.kicad_sch": "e21bcbd4a9984e7d9d517944d2d82f8f8a9bce83ab53d9c05931c23e9595890e",
       "hardware/x61_accel_a3/filters.kicad_sch": "f7b25219239bdd1d55df1a4a426eaa624313e344441bd5efad58b65730e5d111",
@@ -22,9 +22,10 @@
       "hardware/x61_accel_a3/x61_fpga.kicad_sym": "edb898e281bb266c7b06c5d8eb8b2605ccecba2ac0b177065db66fdb10f1289a",
       "hardware/x61_accel_a3/x61_hw.kicad_sym": "bec602c85b4b6784e63aec032a0e9856689a74a65ad8e15c616e5f47e258f09c"
     },
-    "pcb_sha256": "acbb200d1ae4ce6289e4071f2c49b27da0567c03af0fd8d969790ebba638f748",
+    "pcb_sha256": "0a3e8d9683c3dda5c329b34e631927f8ac99bd27c324b097c21d39ba70fc5411",
     "net_membership_sha256": "0faa71b8656d2cdbdac2495bb0beb1a985d687609266b15a91747ff488d4feaf",
     "net_count": 425,
+    "netlist_source": "a3-60r-first-article-rfq.zip:Checks/net.xml",
     "connections": {
       "/CLKREQ_N": [
         "J1.7",
@@ -259,6 +260,33 @@
         "R17.2",
         "U1.R4"
       ],
+      "SPI_CLK_SRC": [
+        "R16.1",
+        "R24.2",
+        "U1.U3"
+      ],
+      "/configuration/SPI_CLK": [
+        "R16.2",
+        "U6.6"
+      ],
+      "/configuration/SPI_IO0": [
+        "U1.W2",
+        "U6.5"
+      ],
+      "/configuration/SPI_IO1": [
+        "U1.V2",
+        "U6.2"
+      ],
+      "SPI_IO2": [
+        "R25.2",
+        "U1.Y2",
+        "U6.3"
+      ],
+      "SPI_IO3": [
+        "R26.2",
+        "U1.W1",
+        "U6.7"
+      ],
       "CT_VIN_MONITOR": [
         "C147.1",
         "C166.1",
@@ -460,6 +488,16 @@
         "corner_release_max_v": 2.513717721622931
       }
     },
+    "configuration_straps": {
+      "CFGMDN_2_to_0": "010",
+      "mode": "Master SPI",
+      "low_nominal_ohm": {
+        "R17": 470.0,
+        "R19": 470.0
+      },
+      "470_ohm_part_positive_corner_ohm": 477.755,
+      "lattice_requires_below_ohm": 500
+    },
     "divider_corner_basis": "Fitted resistance and schematic tolerance/TCR, 65 K excursion, 0.05% + 0.05 ohm solder-shift allowance per element, comparator threshold and sense current. Excludes spatial PCB voltage drops and transient filtering.",
     "overvoltage": {
       "U20_SENSE4H": "grounded",
@@ -493,7 +531,21 @@
       "flash_payload_only_example_ms": [
         22.429435483870968,
         27.318548387096772
-      ]
+      ],
+      "power_to_payload_aligned_start_example_ms": [
+        79.18011435490874,
+        84.06922725813455
+      ],
+      "detect_budget_remaining_at_illustrative_host_perst_ms": {
+        "1": [
+          -63.069227,
+          -58.180114
+        ],
+        "100": [
+          35.930773,
+          40.819886
+        ]
+      }
     },
     "input_ok_release_model": "U20 CT2 and U42/U44 thermal permission must both release. Their start voltages differ. Capture U42 OUT, TP7, TP35 and IO enable.",
     "flash_characterized_limits": {
@@ -506,161 +558,285 @@
   },
   "B1": {
     "schematic_sources_sha256": {
-      "hardware/pcie_interface_bench/bench_hw.kicad_sym": "016f255505b127ce7c21e00c43c8ae529e1912f93dad3b5290ce1397551aae86",
-      "hardware/pcie_interface_bench/bench_power.kicad_sch": "8dec11c743ef18ed9b8d3898a53a89364140bf05d030d089a36ab0cc334c7e95",
-      "hardware/pcie_interface_bench/mini_socket.kicad_sch": "e143e03abd7e7b520c2ff10858a0f5afb2b3637ada23f5b743eb11b8f70dbf3b",
-      "hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch": "5f20fa220337e2723ae5f480a7f826dbebe4c13fb99a86cbd72442bc866bc629",
-      "hardware/pcie_interface_bench/pcie_socket.kicad_sch": "8d4d2c51146466640633f882019875e6e68872f0fa22e9697defb895ff967cd8",
-      "hardware/pcie_interface_bench/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
-      "hardware/pcie_interface_bench/unused_connectors.kicad_sch": "07989ab88da454246d8ab426dfb021148876b842a94951223c781b35fef1fab3"
+      "hardware/b1-12v-monitor/bench_hw.kicad_sym": "8b086aae3a655db1ac7d989d10f6c5a9e889485035ac4655055289e59a95cfb9",
+      "hardware/b1-12v-monitor/bench_power.kicad_sch": "139f4bc51f9446d530c7674769ffbcb76aa7ba85c9aa3c25800f60bd0094519f",
+      "hardware/b1-12v-monitor/cem_12v_monitor.kicad_sch": "e213bdf9ee42904a5f06822f60d0c131441ca55ba9a6a6323198bb1661dfa685",
+      "hardware/b1-12v-monitor/cem_fast_reset.kicad_sch": "93df11070729c6c9d27ef8f257dc59ebaa5402d74532c3490d2462dc746055af",
+      "hardware/b1-12v-monitor/cem_power_monitor.kicad_sch": "7416984e8e0ef6d1c1b18fcb0bc65b934f882f6984ece38fca04e7cd53644929",
+      "hardware/b1-12v-monitor/cem_source_power_good.kicad_sch": "dfdd357a2b4f6a925013cf37468039ceec4dbbe862d6a924358f714245d5a126",
+      "hardware/b1-12v-monitor/mini_power_monitor.kicad_sch": "3e59686264289aa0a276a3842a3599f34ac264373fd89c1f7fb1253f1e4ee092",
+      "hardware/b1-12v-monitor/mini_socket.kicad_sch": "f6aebf5c1709c720b663c035dbb391e4419e6f349a6f712d9b08fd3ba4505cde",
+      "hardware/b1-12v-monitor/pcie_interface_bench.kicad_sch": "e4dc3f0ec400380c538555cd90d638fe3f690270d1d93353e7f63c29160e7713",
+      "hardware/b1-12v-monitor/pcie_socket.kicad_sch": "15b4214873a7e1c32afd51fd6b7172714715ca0470e612177332ce18e0948f23",
+      "hardware/b1-12v-monitor/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
+      "hardware/b1-12v-monitor/unused_connectors.kicad_sch": "f3b6c88395919c69911b07f12c4cb2ac486d21926084830266ffc4e25ad93c6a"
     },
-    "pcb_sha256": "57d74ddd2e01c65b8e4bde9a7a377bb535b01818357580d864774f23ab6a3524",
-    "net_membership_sha256": "82cfe4b29559e26e4299595b0dc7eb3e6d63cab08bbb7bddee115b3c5ab406fc",
-    "net_count": 138,
-    "mini": {
-      "perst_host": [
+    "pcb_sha256": "bfbebdc727aedc9c761449b91f557aaeeecc51fbc37a31325811a380ef625cde",
+    "net_membership_sha256": "63e98137ee7920d8d5bfaa8eaba7f150b9069f3b19e972b5536821ef70769bd1",
+    "net_count": 191,
+    "netlist_source": "B1.10-CEM-ENGINEERING.zip:Verification/net.xml",
+    "revision": "B1.10",
+    "reset_timers_ms": {
+      "CEM_U5": [
+        160,
+        240
+      ],
+      "CEM_U12": [
+        180,
+        420
+      ],
+      "Mini_U6_1500pF_test": [
+        12,
+        24
+      ],
+      "Mini_U6_5pct_cap_linear_screen": [
+        11.4,
+        25.2
+      ]
+    },
+    "signal_paths": {
+      "C_FAST_RAILS_OK": [
+        "U12.3",
+        "U13.1",
+        "U17.4"
+      ],
+      "C_SLOT_RAILS_OK": [
+        "U11.4",
+        "U17.1"
+      ],
+      "C_SOURCE_OK": [
+        "R59.2",
+        "U16.1",
+        "U17.2"
+      ],
+      "C_FAST_OK_12V": [
+        "U11.3",
+        "U19.4"
+      ],
+      "C_FAST_OK_3V3": [
+        "U11.1",
+        "U8.8"
+      ],
+      "C_AUX_INTERLOCK": [
+        "R46.2",
+        "R47.2",
+        "R48.1",
+        "U11.6"
+      ],
+      "C_FAST_OK_AUX": [
+        "R47.1",
+        "U9.7"
+      ],
+      "C_RESTART_CT": [
+        "R51.2",
+        "U12.4"
+      ],
+      "C_PI5_SENSE": [
+        "R49.2",
+        "R50.1",
+        "U12.5"
+      ],
+      "C_RESTART_OK": [
+        "R52.2",
+        "U12.1",
+        "U13.6"
+      ],
+      "C_FAST_RELEASE": [
+        "R53.1",
+        "U13.4",
+        "U14.2",
+        "U15.1"
+      ],
+      "C_RAILS_OK": [
+        "R22.2",
+        "U4.3",
+        "U5.5"
+      ],
+      "C_RESET_SLOW_OK": [
+        "U15.2",
+        "U4.4"
+      ],
+      "C_RESET_FEED": [
+        "R36.1",
+        "U15.4"
+      ],
+      "C_PERST_N": [
+        "JC1.A11",
+        "R21.1",
+        "R36.2",
+        "TP5.1",
+        "U14.4"
+      ],
+      "C_PI_PERST_N": [
+        "JH2.16",
+        "R20.1",
+        "U4.1"
+      ],
+      "C_PWR_EN": [
+        "JH2.13",
+        "R3.1",
+        "TP4.1",
+        "U4.6"
+      ],
+      "C_CLKREQ_N": [
+        "JH2.15",
+        "R5.1"
+      ],
+      "C_CLK_P": [
+        "JC1.A13",
+        "JH2.4"
+      ],
+      "C_CLK_N": [
+        "JC1.A14",
+        "JH2.5"
+      ],
+      "M_RAILS_OK": [
+        "R27.2",
+        "U3.3",
+        "U6.5"
+      ],
+      "M_RST_DELAY": [
+        "C12.1",
+        "U6.7"
+      ],
+      "M_PI_PERST_N": [
         "JH1.16",
         "R18.1",
         "U3.1"
       ],
-      "perst": [
-        "JM1.22",
-        "R19.1",
-        "TP2.1",
-        "U3.4"
-      ],
-      "perst_enable": [
+      "M_PWR_EN": [
         "JH1.13",
         "R1.1",
         "TP1.1",
         "U3.6"
       ],
-      "perst_supply": [
-        "C8.1",
-        "U3.5"
+      "M_PERST_N": [
+        "JM1.22",
+        "R19.1",
+        "TP2.1",
+        "U3.4"
       ],
-      "perst_ground": [
-        "C8.2",
-        "R18.2",
-        "R19.2",
-        "U3.2",
-        "U3.3"
-      ],
-      "refclk_p": [
+      "M_CLK_P": [
         "JH1.4",
         "JM1.13"
       ],
-      "refclk_n": [
+      "M_CLK_N": [
         "JH1.5",
         "JM1.11"
       ],
-      "wake_buffer": {
-        "reference": "U1",
-        "mpn": "74LVC1G07GV,125"
-      },
-      "wake_dut_net": [
+      "M_CLKREQ_N": [
+        "JH1.15",
+        "JM1.7"
+      ],
+      "M_DUT_WAKE_N": [
         "JM1.1",
         "R16.2",
         "U1.2"
       ],
-      "wake_host_net": [
+      "M_DET_WAKE": [
         "JH1.14",
         "R14.1",
         "R2.2",
         "TP3.1",
         "U1.4"
       ],
-      "wake_dut_supply": [
-        "C6.1",
-        "JM1.2",
-        "R16.1",
-        "U1.5"
-      ],
-      "wake_divider_supply": [
-        "JH1.1",
-        "JH1.2",
-        "R2.1"
-      ],
-      "wake_ground": [
-        "C6.2",
-        "R14.2",
-        "U1.3"
-      ],
-      "3v3_probe": [
-        "TP9.1"
-      ]
-    },
-    "cem": {
-      "perst_host": [
-        "JH2.16",
-        "R20.1",
-        "U4.1"
-      ],
-      "perst": [
-        "JC1.A11",
-        "R21.1",
-        "TP5.1",
-        "U4.4"
-      ],
-      "perst_enable": [
-        "JH2.13",
-        "R3.1",
-        "TP4.1",
-        "U4.6"
-      ],
-      "perst_supply": [
-        "C9.1",
-        "U4.5"
-      ],
-      "perst_ground": [
-        "C9.2",
-        "R20.2",
-        "R21.2",
-        "U4.2",
-        "U4.3"
-      ],
-      "refclk_p": [
-        "JC1.A13",
-        "JH2.4"
-      ],
-      "refclk_n": [
-        "JC1.A14",
-        "JH2.5"
-      ],
-      "wake_buffer": {
-        "reference": "U2",
-        "mpn": "74LVC1G07GV,125"
-      },
-      "wake_dut_net": [
+      "C_DUT_WAKE_N": [
         "JC1.B11",
         "R17.2",
         "U2.2"
       ],
-      "wake_host_net": [
+      "C_DET_WAKE": [
         "JH2.14",
         "R15.1",
         "R4.2",
         "TP6.1",
         "U2.4"
       ],
-      "wake_dut_supply": [
+      "C_SENSE_ENABLE": [
+        "R65.1",
+        "U21.1",
+        "U7.1",
+        "U7.10",
+        "U7.4"
+      ]
+    },
+    "supply_paths": {
+      "M_3V3": [
+        "C6.1",
+        "JM1.2",
+        "R16.1",
+        "TP9.1",
+        "U1.5",
+        "U3.5",
+        "U6.1",
+        "U6.2",
+        "U6.3",
+        "U6.4"
+      ],
+      "C_3V3": [
+        "JC1.A9",
+        "TP13.1",
+        "U15.5",
+        "U4.5",
+        "U5.1",
+        "U5.2",
+        "U5.3",
+        "U5.4",
+        "U5.7"
+      ],
+      "PI5V_C": [
+        "C29.1",
+        "JH2.1",
+        "JH2.2",
+        "R4.1",
+        "R49.1",
+        "R51.1",
+        "R52.1",
+        "U12.6",
+        "U13.3",
+        "U13.5",
+        "U14.5",
+        "U21.2",
+        "U7.14"
+      ],
+      "GND": [
+        "C12.2",
+        "C29.2",
+        "R14.2",
+        "R15.2",
+        "R22.1",
+        "R27.1",
+        "R5.2",
+        "R50.2",
+        "R53.2",
+        "R65.2",
+        "U1.3",
+        "U13.2",
+        "U2.3",
+        "U21.3"
+      ],
+      "PI5V_M": [
+        "JH1.1",
+        "JH1.2",
+        "R2.1"
+      ],
+      "M_1V5": [
+        "JM1.28",
+        "JM1.48",
+        "JM1.6",
+        "R30.1",
+        "TP11.1"
+      ],
+      "C_12V": [
+        "JC1.A2",
+        "TP15.1"
+      ],
+      "C_AUX": [
         "C7.1",
         "JC1.B10",
         "R17.1",
+        "TP17.1",
         "U2.5"
-      ],
-      "wake_divider_supply": [
-        "JH2.1",
-        "JH2.2",
-        "R4.1"
-      ],
-      "wake_ground": [
-        "C7.2",
-        "R15.2",
-        "U2.3"
-      ],
-      "3v3_probe": [
-        "TP13.1"
       ]
     }
   }

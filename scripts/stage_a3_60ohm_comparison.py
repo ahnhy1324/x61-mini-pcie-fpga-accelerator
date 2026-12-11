@@ -3,6 +3,7 @@
 import argparse
 from pathlib import Path
 import re
+from shutil import copyfile
 from zipfile import ZipFile
 
 from stage_card_serdes_compact_filter import ROOT, update_schematic
@@ -14,6 +15,12 @@ COMPARISON = 'MPZ1608Y600BTD25'
 PARTS = {'FB3', 'FB4', 'FB5'}
 TDK = 'https://product.tdk.com/en/search/emc/emc/beads/info?part_no=' + COMPARISON
 BASE_ARCHIVE = ROOT / 'review/a3-direct-monitor/A3-TMP303C-TPS3898-ENGINEERING.zip'
+NATIVE = ROOT / 'hardware/x61_accel_a3'
+STRAPS = ('R17', 'R19')
+STRAP_FIELDS = {
+    'Value': '470R', 'MPN': 'RC0402FR-07470RL', 'Manufacturer': 'Yageo',
+    'Datasheet': 'https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07470RL',
+}
 
 
 def stage(output):
@@ -25,7 +32,9 @@ def stage(output):
                 target.write_bytes(source.read(path))
     hardware = output / 'Hardware/Card'
     pcb = hardware / 'x61_accel.kicad_pcb'
-    assert pcb.read_bytes() == (ROOT / 'hardware/x61_accel_a3/x61_accel.kicad_pcb').read_bytes()
+    for path in NATIVE.glob('*.kicad_sch'):
+        copyfile(path, hardware / path.name)
+    copyfile(NATIVE / pcb.name, pcb)
     model = Path('review/3d/vendor/TDK_MPZ1608Y600_ENVELOPE.step')
     (output / model).write_bytes((ROOT / model).read_bytes())
     model_ref = f'${{KIPRJMOD}}/../../{model.as_posix()}'
