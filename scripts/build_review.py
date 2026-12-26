@@ -81,6 +81,7 @@ def write_index(data):
             ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
             ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
             ('A3-NTC-west.png', 'Drawings/A3-NTC-west.png'),
+            ('A3-NTC-usb-feed.png', 'Drawings/A3-NTC-usb-feed.png'),
             ('A3-NTC-via-finish.png', 'Drawings/A3-NTC-via-finish.png'),
             ('A3-NTC-ring-margin.png', 'Drawings/A3-NTC-ring-margin.png'),
             ('A3-NTC-returns.png', 'Drawings/A3-NTC-returns.png'),

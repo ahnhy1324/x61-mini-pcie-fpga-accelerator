@@ -477,7 +477,7 @@ def dc_compare(work):
     (work / "dc.json").write_bytes(rfq.json_bytes(result))
 
 
-def screen_environment(work):
+def screen_environment(work, *, expected_changes=3):
     previous, updated = [
         rfq.audit_environment(path) for path in (work / "previous.kicad_pcb", work / "base" / rfq.PCB)
     ]
@@ -506,7 +506,7 @@ def screen_environment(work):
             assert all(a[k] == b[k] for k in ("net1", "net2", "layer"))
             assert b["edge_clearance_mm"] > 18 and b["net2"].startswith("SENSE_")
             switches.append([a, b])
-    assert len(switches) == 3
+    assert len(switches) == expected_changes
     checks = []
     key = "sensitive_reference_plane_windows"
     for a, b in zip(previous[key], updated[key], strict=True):
@@ -546,7 +546,7 @@ LAYOUT = (
 )
 
 
-def sync_evidence(work, files, report, board):
+def sync_evidence(work, files, report, board, *, feed=False):
     """Derive the RFQ overview and reference CSV from this artwork, not the early SPI comparison."""
     from collections import Counter
     from math import dist
@@ -558,11 +558,11 @@ def sync_evidence(work, files, report, board):
     new = high_speed(board)
     expected = Counter()
     for key in old.elements():
-        if key[0] == "via":
+        if key[0] == "via" and not feed:
             assert key[4:6] == (400000, 200000)
             key = (*key[:5], 150000, *key[6:])
         expected[key] += 1
-    assert new == expected and sum(new.values()) == 188 and sum((old - new).values()) == 19
+    assert new == expected and sum(new.values()) == 188 and sum((old - new).values()) == (0 if feed else 19)
     config_name = "Checks/A3-NTC-configuration.json"
     config = json.loads(files[config_name])
     config.pop("high_speed_route_objects_matched_to_spi", None)
@@ -572,6 +572,9 @@ def sync_evidence(work, files, report, board):
         high_speed_via_design_diameter_mm=0.15,
         current_artwork_check="Checks/A3-NTC-via-finish.json",
     )
+    if feed:
+        config["high_speed_via_bores_unchanged_vs_previous_ntc"] = config.pop("high_speed_via_bores_reduced")
+        config["current_artwork_check"] = "Checks/A3-NTC-usb-feed.json"
     files[config_name] = rfq.json_bytes(config)
 
     # Count inner copper independently. The full-site CSV includes F and B too.
@@ -583,30 +586,41 @@ def sync_evidence(work, files, report, board):
 
     targets = {position(r): r["net"] for r in table}
     inner = foreign_copper(board, layers[1:-1], targets, search_radius=12)
-    limits = []
+    sites = []
     for row in table:
         at = position(row)
         cam = float(row["CAM x mm"]), -float(row["CAM y mm"])
         separation, layer, net, _ = inner[at]
         gap = separation - (float(row["design d mm"]) + 0.032) / 2 - dist(at, cam)
-        if gap < 0.2286 - 1e-9:
-            limits.append(
-                {
-                    "CAD x mm": at[0],
-                    "CAD y mm": at[1],
-                    "net": row["net"],
-                    "Type VII": row["Type VII"],
-                    "layer": layer,
-                    "foreign net": net,
-                    "gap mm": round(gap, 8),
-                }
-            )
+        sites.append(
+            {
+                "CAD x mm": at[0],
+                "CAD y mm": at[1],
+                "net": row["net"],
+                "Type VII": row["Type VII"],
+                "layer": layer,
+                "foreign net": net,
+                "gap mm": round(gap, 8),
+            }
+        )
     case = report["ring_screen"][1]
-    assert len(limits) == case["inner_hole_to_foreign_copper"][-1]["count"] == 7
-    assert sum(r["Type VII"] == "True" for r in limits) == 2
-    assert min(r["gap mm"] for r in limits) == case["minimum_inner_hole_to_foreign_copper_mm"]
+    limits = [r for r in sites if r["gap mm"] < 0.2286]
+    assert len(limits) == case["inner_hole_to_foreign_copper"][-1]["count"] == (0 if feed else 7)
+    assert sum(r["Type VII"] == "True" for r in limits) == (0 if feed else 2)
+    assert min(r["gap mm"] for r in sites) == case["minimum_inner_hole_to_foreign_copper_mm"]
     report["inner_9mil_at_plus_32um"] = limits
-    files["Checks/A3-NTC-inner-clearance.csv"] = rfq.csv_bytes(list(limits[0]), limits)
+    file = "Checks/A3-NTC-inner-clearance.csv"
+    if feed:
+        # Retain the complete site table and both nets for the seven prior exceptions.
+        baseline = {position(r): r for r in rfq.records(files[file])}
+        assert len(baseline) == 7
+        for site in sites:
+            old_site = baseline.get(position(site), {})
+            for key in ["layer", "foreign net", "gap mm"]:
+                site["prior exception " + key] = old_site.get(key, "")
+        assert sum(bool(r["prior exception layer"]) for r in sites) == 7
+        limits = sorted(sites, key=lambda r: (r["gap mm"], position(r)))
+    files[file] = rfq.csv_bytes(list(limits[0]), limits)
 
     compared = []
     for row in report["environment"]["windows"]:

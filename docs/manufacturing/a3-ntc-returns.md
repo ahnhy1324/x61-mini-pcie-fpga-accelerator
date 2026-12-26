@@ -1,6 +1,6 @@
 # A3 NTC 배선, PCIe와 전원 귀환 검토
 
-이 문서는 PCIe 귀환 경로 수정 시점의 기록이다. [현행 배선과 검증값](a3-ntc-via-finish.md)에는 이후의 비아 보강이 포함된다. 기본 실장용 KiCad 프로젝트는 ZIP을 풀고 `Hardware/Card/x61_accel.kicad_pro`를 열면 된다. 기존 패드, 비아 657개와 기판 외곽을 유지했다. 4,935개 직선에서 수평·수직·45°를 벗어난 구간은 0개다. In1의 GND 다섯 구역을 한 층 안에서 연결했다. 제작 발주는 공정 확인과 X61 장착 검토가 끝날 때까지 보류한다.
+이 문서는 PCIe 귀환 경로 수정 시점의 기록이다. [현행 배선과 검증값](a3-ntc-usb-feed.md)에는 이후의 비아 보강과 USB 전원 수정이 포함된다. 기본 실장용 KiCad 프로젝트는 ZIP을 풀고 `Hardware/Card/x61_accel.kicad_pro`를 열면 된다. 기존 패드, 비아 657개와 기판 외곽을 유지했다. 4,935개 직선에서 수평·수직·45°를 벗어난 구간은 0개다. In1의 GND 다섯 구역을 한 층 안에서 연결했다. 제작 발주는 공정 확인과 X61 장착 검토가 끝날 때까지 보류한다.
 
 [양면·레이어 검토](../../review/index.html#ntc-cam) · [KiCad·BOM·CPL·Gerber·드릴·IPC·STEP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [검사 수치와 계산 조건](../data/a3-ntc-returns.json) · [시제품 예산과 공정표](a3-ntc-first-article.md)
 

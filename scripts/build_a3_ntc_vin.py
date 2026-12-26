@@ -585,7 +585,7 @@ from check_a3_ntc_cam_connectivity import GerberFile, drill_data, pieces, shape
 from shapely import Point
 
 
-def throat(files, terminal_window):
+def throat(files, terminal_window, extra=()):
     """Largest circular probe crossing each drilled path. Use Gerber, including regions.
     The fixed 0.50 mm center window excludes the immediate hole entry.
     With a None window the probe edge must come within 0.12 mm of the endpoint.
@@ -605,6 +605,7 @@ def throat(files, terminal_window):
             ],
         ),
         ("In5", [("U20 via to R32 via", (106.9, 94.35), (110.31, 85.05))]),
+        *extra,
     ]:
         plot = GerberFile.from_string(files.read(f"CAM/x61_accel-{layer}_Cu.gbr").decode("ascii"))
         copper = list(pieces(union_all([shape(o) for o in plot.objects]).difference(holes)))

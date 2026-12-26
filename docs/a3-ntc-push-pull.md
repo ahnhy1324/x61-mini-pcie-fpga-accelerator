@@ -86,7 +86,7 @@ U45.1 → U44.3의 고온 허가선 `THERM_COOL`을 B.Cu와 In1.Cu에 연결했�
 
 신호 인출 공간을 확보하기 위해 B.Cu의 JTAG_ISOLATE_N 한 구간을 옮겼다. F.Cu의 TP30 `UEN`은 동일 넷의 Ø0.50 mm 미세 프로브 패드로 바꾸어 (127.925, 97.30) mm에 배치했다. 회로도·PCB의 풋프린트가 일치하며, 마스크는 열고 페이스트는 두지 않았다. USB-C 외부 벤치에서 TP30을 측정할 때는 미세 프로브를 쓴다.
 
-이하 187개 고속 배선 객체 비교는 각 시험판 변경 당시의 기록이다. [현행 NTC의 고속 배선](manufacturing/a3-ntc-via-finish.md)은 트랙 169개와 비아 19개다.
+이하 187개 고속 배선 객체 비교는 각 시험판 변경 당시의 기록이다. [현행 NTC의 고속 배선](manufacturing/a3-ntc-usb-feed.md)은 트랙 169개와 비아 19개다.
 
 기존 PCIe·REFCLK·USB 고속 배선 객체 187개와 해당 기준면 검사 구간, 기존 스위칭 노드 이격 112건은 일치했다. 검사한 기존 기준면 구간 60개 중 7개가 변경됐다. 아래 수치는 현행 초도판과 NTC 시험판의 중심선 공백 길이를 비교한다. `CT_CORE_GROUP`에는 약 0.00214 mm²의 공백이 추가됐으며 중심선 단절은 0 mm다. 켈빈선의 접지 공백이 커진 네 구간은 후속 배선에서 개선하거나 실제 노이즈 검증을 거쳐야 한다.
 
@@ -205,7 +205,7 @@ PCIe·REFCLK·USB 배선과 기준면 검사 결과는 일치했고 ERC·DRC·�
 
 [전체 제조 파일 연결 검사](manufacturing/a3-ntc-outer-width.md#제조-파일에서-다시-계산한-연결)에서 초도판·330 pF·FTDI 옵션 모두 422개 도체를 복원했다. 전기검사표의 접점이 서로 다른 도체로 끊어지거나 다른 그룹끼리 붙은 경우가 없었다. 열 회로 설정은 [R173 실장 후 교체 절차](manufacturing/a3-ntc-r173-rework.md)를 따른다.
 
-초도 견적 ZIP의 기본·소량 실장 PCB에 상단 전원 배선에 이어 [서측 전원 배선 및 내층 랜드 23개 보강](manufacturing/a3-ntc-west.md)을 반영했다. KELVIN_AUX_2V5의 접지 공백은 [내층 재배선과 접지 보강](manufacturing/a3-ntc-inner-width.md)까지 거쳐 2.046 → 1.937 → 1.720 mm, 공백 면적은 1.906 → 1.900 → 1.804 mm²로 줄었다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳, 70곳, 67곳, 63곳, 52곳, 36곳, 34곳을 거쳐 [비아 보강 후 0곳](manufacturing/a3-ntc-ring-margin.md)으로 줄었다. 이후 [일반 비아 162곳을 수정](manufacturing/a3-ntc-via-finish.md)해 같은 가정에서 전체 657곳 중 미달은 0곳이다. 지름 보정이 +40 µm로 바뀌면 265곳이 미달한다. 현행 KELVIN_AUX_2V5의 공백은 1.574 mm, 공백 면적은 1.769 mm²다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [후속 보강 위치와 단면 검사](manufacturing/a3-ntc-local-dfm.md#in2-상단-전원과-비아-8곳)
+초도 견적 ZIP의 기본·소량 실장 PCB에 상단 전원 배선에 이어 [서측 전원 배선 및 내층 랜드 23개 보강](manufacturing/a3-ntc-west.md)을 반영했다. KELVIN_AUX_2V5의 접지 공백은 [내층 재배선과 접지 보강](manufacturing/a3-ntc-inner-width.md)까지 거쳐 2.046 → 1.937 → 1.720 mm, 공백 면적은 1.906 → 1.900 → 1.804 mm²로 줄었다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳, 70곳, 67곳, 63곳, 52곳, 36곳, 34곳을 거쳐 [비아 보강 후 0곳](manufacturing/a3-ntc-ring-margin.md)으로 줄었다. 이후 [일반 비아 162곳을 수정](manufacturing/a3-ntc-via-finish.md)해 같은 가정에서 전체 657곳 중 미달은 0곳이다. 지름 보정이 +40 µm로 바뀌면 265곳이 미달한다. 이어서 [외부 전원과 C25 분기](manufacturing/a3-ntc-usb-feed.md)를 수정해 +32 µm 공구에서 내층 간격 9 mil 미달 7곳을 해소했다. 현행 KELVIN_AUX_2V5의 공백은 1.574 mm, 공백 면적은 1.769 mm²다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [후속 보강 위치와 단면 검사](manufacturing/a3-ntc-local-dfm.md#in2-상단-전원과-비아-8곳)
 
 `CAM-Review/A3-NTC-via-in-pad.csv`는 SMT 패드 동박과 홀 단면이 겹치는 172곳과 마스크 개구에 근접한 18곳을 구분한다. Ø0.15 mm 71곳과 Ø0.20 mm 119곳을 모두 현재 양면 동박 Gerber 및 도금 드릴에 대조했다. [드릴과 충전 좌표 검토](manufacturing/a3-ntc-signal-drills.md)에 두 면의 마스크와 페이스트 여유를 정리했다. 선택 충전·평탄화·동 캡의 실제 공정과 공구·등록 공차는 제작사에 이 좌표로 확인한다.
 

@@ -15,8 +15,8 @@ FAST.update(("USB_DP", "USB_DM", "USB_DP_PORT", "USB_DM_PORT"))
 def build(directory: Path):
     with ZipFile(directory / "A3-NTC-FIRST-ARTICLE-RFQ.zip") as f:
 
-        def table(name):
-            return list(csv.DictReader(io.StringIO(f.read("CAM/" + name).decode("utf-8-sig"))))
+        def table(name, folder="CAM"):
+            return list(csv.DictReader(io.StringIO(f.read(folder + "/" + name).decode("utf-8-sig"))))
 
         fills = {
             (float(r["CAD X mm"]), float(r["CAD Y mm"])): r["SMT lands"] or "근접 " + r["nearby openings"]
@@ -24,12 +24,20 @@ def build(directory: Path):
         }
         cases = json.loads(f.read("Checks/A3-NTC-drill-envelope.json"))["board_copper_scenarios"]
         rows = table("A3-NTC-all-via-process.csv")
+        inner = {
+            (float(r["CAD x mm"]), float(r["CAD y mm"])): r
+            for r in table("A3-NTC-inner-clearance.csv", "Checks")
+        }
+        assert len(inner) == len(rows) == 657
 
     sites = []
     for row in rows:
         at = float(row["CAD x mm"]), float(row["CAD y mm"])
         drill = float(row["CAM x mm"]), float(row["CAM y mm"])
         names = row["net"].lstrip("/")
+        data = inner.pop(at)
+        assert data["net"] == row["net"] and data["Type VII"] == row["Type VII"]
+        old = data["prior exception gap mm"]
         ring = [
             round(
                 1000 * (float(row[k + ".Cu land mm"]) - float(row["design d mm"])) / 2
@@ -50,6 +58,10 @@ def build(directory: Path):
                 "pin": fills.get(at, ""),
                 "other": row["foreign net"],
                 "side": row["layer"],
+                "inner32": round(1000 * float(data["gap mm"]), 5),
+                "innerSide": data["layer"],
+                "innerNet": data["foreign net"],
+                "old32": round(1000 * float(old), 5) if old else None,
                 "gap": round(float(row["gap + 0um"]) * 1000, 5),
                 "error": round(dist(at, (drill[0], -drill[1])) * 1000, 5),
             }
@@ -59,9 +71,15 @@ def build(directory: Path):
             delta = case["additional_tool_diameter_um"]
             assert abs(min(ring) - delta / 2 - float(row[f"ring + {delta}um"]) * 1000) <= 0.00002
     assert len(sites) == 657 and len(fills) == 190
+    assert not inner and sum(q["old32"] is not None for q in sites) == 7
     for case in cases:
         delta = case["additional_tool_diameter_um"]
         low = [q for q in sites if min(q["r"]) - delta / 2 - 20 < 76.2]
+        gaps = [q["inner32"] + (32 - delta) / 2 for q in sites]
+        below = [q for q, gap in zip(sites, gaps, strict=True) if gap < 228.6]
+        test = next(x for x in case["inner_hole_to_foreign_copper"] if x["minimum_gap_mm"] == 0.2286)
+        assert len(below) == test["count"] and sum(bool(q["pin"]) for q in below) == test["type_vii_count"]
+        assert abs(min(gaps) - 1000 * case["minimum_inner_hole_to_foreign_copper_mm"]) <= 0.00002
         check = case["via_annular_ring"][0]
         assert len(low) == check["count"]
         assert sum(bool(q["pin"]) for q in low) == check["type_vii_count"]

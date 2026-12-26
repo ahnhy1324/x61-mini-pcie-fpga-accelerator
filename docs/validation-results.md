@@ -6,7 +6,9 @@
 
 8층·18장 프로젝트의 ERC·DRC·미연결·회로도 대조가 모두 0건이다. CAM 독립 재임포트에서 15개 Gerber와 PTH 661개·NPTH 2개를 대조했다. 신호 비아 92곳의 홀을 Ø0.15 mm로 조정했다. Type VII 대상은 패드와 겹치는 172곳과 마스크 근접 18곳을 합한 190곳이며, IPC-D-356 물리 전기검사는 켈빈 타이 일곱 곳을 적용해 422개 그룹·1987개 레코드를 갖는다. 조립 BOM·CPL과 전체 STEP의 실장 참조 286개가 일치한다. [공정 검토와 파일 안내](a3-ntc-push-pull.md#베어보드-전기검사와-조립-검토)
 
-[서측 전원 수정](manufacturing/a3-ntc-west.md)으로 내층 전원 배선 141개를 42개 선분과 7개 동박 영역으로 정리했다. KELVIN_AUX_2V5 중심선의 접지 공백은 [후속 내층 수정](manufacturing/a3-ntc-inner-width.md)까지 반영해 2.046 → 1.937 → 1.720 mm로 줄었으며 [비아 보강 후](manufacturing/a3-ntc-ring-margin.md) 1.574 mm로 줄었다. 61개 비교 창에서 비아·카드 접속부를 제외한 중심선 공백이 늘어난 경로는 없었다. [트랙 5,460개 전수 대조](data/a3-ntc-overlap.json)에서 같은 넷의 직선 중심선 중복과 길이 0인 트랙을 모두 해소했다. 45.1°를 넘는 두 선분 접합은 0곳이고, 현행 [4,929개 선분 검사](data/a3-ntc-via-finish.json)에서 45° 예외는 0개다. [PCIe와 귀환 경로](manufacturing/a3-ntc-returns.md)에서 데이터와 클럭 5쌍을 검사하고 In1 접지 구역을 같은 층에서 5개에서 1개로 연결했다. [U2 출력과 벅 입력의 구리면](manufacturing/a3-ntc-vin.md)에서 VIN_PROTECTED의 각도 예외 34개를 해소했다. [외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 8층의 최소 선폭은 모두 0.1016 mm다. [각도와 위치](a3-track-angle-review.md) · [Gerber와 드릴 레이어](../review/index.html#ntc-cam)
+[외부 USB 주전원과 SerDes 동박](manufacturing/a3-ntc-usb-feed.md)을 수정한 뒤 85°C, 0.8 A에서 L4에서 U33까지의 전압 강하 계산값이 81.445 → 51.769 mV로 줄었다. 내층 공구 간격은 +32 µm에서 657곳 모두 9 mil 이상이지만 +40 µm에서는 37곳이 미달한다.
+
+[서측 전원 수정](manufacturing/a3-ntc-west.md)으로 내층 전원 배선 141개를 42개 선분과 7개 동박 영역으로 정리했다. KELVIN_AUX_2V5 중심선의 접지 공백은 [후속 내층 수정](manufacturing/a3-ntc-inner-width.md)까지 반영해 2.046 → 1.937 → 1.720 mm로 줄었으며 [비아 보강 후](manufacturing/a3-ntc-ring-margin.md) 1.574 mm로 줄었다. 61개 비교 창에서 비아·카드 접속부를 제외한 중심선 공백이 늘어난 경로는 없었다. [트랙 5,460개 전수 대조](data/a3-ntc-overlap.json)에서 같은 넷의 직선 중심선 중복과 길이 0인 트랙을 모두 해소했다. 45.1°를 넘는 두 선분 접합은 0곳이고, 현행 [4,854개 선분 검사](data/a3-ntc-usb-feed.json)에서 45° 예외는 0개다. [PCIe와 귀환 경로](manufacturing/a3-ntc-returns.md)에서 데이터와 클럭 5쌍을 검사하고 In1 접지 구역을 같은 층에서 5개에서 1개로 연결했다. [U2 출력과 벅 입력의 구리면](manufacturing/a3-ntc-vin.md)에서 VIN_PROTECTED의 각도 예외 34개를 해소했다. [외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 8층의 최소 선폭은 모두 0.1016 mm다. [각도와 위치](a3-track-angle-review.md) · [Gerber와 드릴 레이어](../review/index.html#ntc-cam)
 
 ## 비교용 A3 SPI 초도판
 

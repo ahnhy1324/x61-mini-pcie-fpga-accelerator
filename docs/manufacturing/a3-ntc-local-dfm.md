@@ -74,6 +74,6 @@ In1·In6 랜드까지 넓힌 시험안에서는 일부 신호 아래의 접지 �
 
 ## 남은 충전 비아의 위치와 제한층
 
-[최신 162개 추가 수정](a3-ntc-via-finish.md) · [비아 103개 보강 결과](a3-ntc-ring-margin.md) · [충전 190곳 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png) · [층별 검토표](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv)
+[현행 내층 간격과 8층 검증](a3-ntc-usb-feed.md) · [162개 비아 추가 수정](a3-ntc-via-finish.md) · [비아 103개 보강 결과](a3-ntc-ring-margin.md) · [충전 190곳 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png) · [층별 검토표](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv)
 
 직전 보드에서는 내층만 17곳, 외층만 6곳, 내외층 모두 11곳의 링이 부족했다. 현행 보드는 34곳을 모두 보강했다. 구멍 중심 반올림과 반경 손실 20 µm를 차감한 Ø0.182/0.232 mm 공구 기준 최솟값은 76.5 µm다. Ø0.190/0.240 mm로 바꾸면 충전 비아 중 70곳이 미달한다. [현행 단면 쿠폰](a3-ntc-c2-via-microsection.md)은 U11.44와 U1.M13의 제한층을 확인한다.

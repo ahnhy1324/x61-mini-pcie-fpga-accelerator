@@ -582,9 +582,11 @@ def native(
     reduce_drill=(),
     report_name="ring-margin",
     prerequisite="returns",
+    starting_small=246,
+    changed_layers=("F", "B", "In1", "In2", "In3", "In4", "In5", "In6"),
 ):
     key = f"Checks/A3-NTC-{report_name}.json"
-    nsmall = 246 + len(reduce_drill)
+    nsmall = starting_small + len(reduce_drill)
     with ZipFile(source) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     assert f"Checks/A3-NTC-{prerequisite}.json" in files and key not in files
@@ -640,7 +642,7 @@ def native(
         if not rfq.identical_plot(a, prior):
             changed.add(suffix)
     assert changed == {
-        f"x61_accel-{n}_Cu.gbr" for n in ("F", "B", "In1", "In2", "In3", "In4", "In5", "In6")
+        f"x61_accel-{n}_Cu.gbr" for n in changed_layers
     }, changed
 
     board, before = [pcb.LoadBoard(str(p)) for p in (path, previous)]
@@ -685,7 +687,7 @@ def native(
     )
     prior, revised = result["ring_screen"]
     assert result["original_fills_still_below"] == 0
-    assert len(result["improved_rings_um"]) == len(expand)
+    assert len(result.setdefault("improved_rings_um", [])) == len(expand)
     assert prior["via_annular_ring"][0]["count"] - revised["via_annular_ring"][0]["count"] == len(
         expand
     ) + len(chosen)
