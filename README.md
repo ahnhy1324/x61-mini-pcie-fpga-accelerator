@@ -2,11 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**최신 저상형 A3 시험판은 `a3-u2-low-profile` 브랜치에서 확인할 수 있습니다.** 편집용 KiCad 원본·17장 회로도·Gerber·드릴·3D·조립 견적 자료는 TPS259470A + TMP303C + TPS3898A 보드에 맞춰져 있습니다. 이 페이지 아래 A3 자료는 메인 브랜치의 TPS2553 기준판에 해당합니다. [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile) · [저상형 A3 제작·조립 자료](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-tps3898-rfq.md)
+**최신 설계는 [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile)의 NTC-RAMP R2와 B1.11입니다.** [가속카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip)을 풀어 `Hardware/Card/x61_accel.kicad_pro`를 엽니다. 18장 회로도는 `Drawings/RAMP.pdf`에 있습니다. 8층 PCB, 292개 실장품 BOM·CPL·STEP, Gerber와 드릴을 함께 검토할 수 있습니다. [R2의 부품 변경과 시험 조건](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-ramp.md) · [B1.11 지그와 리셋 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-11-mini-startup.md)
 
-**현재 설계는 가속카드 A3 / 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
+입력 전류와 PCIe 초기화, X61 열·기구 조건은 실측 전입니다. 최신판 발주는 보류했습니다. 이 페이지 아래의 파일과 수치는 `main`에 보존한 TPS2553 기준판에 해당합니다.
 
-**[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. 현행 A3의 [층별 거버·드릴](review/index.html#current-artwork)과 [부품·핀·네트 지도](review/assembly.html)를 같은 화면에서 엽니다. [화면 사용법](docs/review-guide.md)
+**main 기준판은 가속카드 A3와 인터페이스 벤치 B1입니다.** A3 8층과 B1의 KiCad 배선을 완료했으며 ERC, DRC, 미연결, 회로도–PCB 대조는 각각 0건입니다. A3 제조 출도는 실물·CAM 검증 전까지 보류합니다. 벤치는 5장 회로도, 53개 부품, 327개 패드이며 [B1 배선 보고서](hardware/pcie_interface_bench/routing-report.json)에서 ERC/DRC/parity 및 미연결 결과를 확인합니다. B1의 배선 완료·DRC 0·미연결 0 판정은 실물 채널·전력·제조 검증과 구분합니다.
+
+**[통합 설계 검토 화면](review/index.html)**, [배선 수정 이력](review/routing.html), [EMI·열·노이즈 화면](review/environment.html), [제작 견적 화면](review/manufacturing.html)에서 회로도, KiCad 3D, Gerber 및 기구 조립을 함께 검토합니다. 저장소를 받은 뒤 `review/index.html`을 브라우저로 열면 됩니다. 기준판 A3의 [층별 거버·드릴](review/index.html#current-artwork)과 [부품·핀·네트 지도](review/assembly.html)를 같은 화면에서 엽니다. [화면 사용법](docs/review-guide.md)
 
 **[A3 8층 KiCad 프로젝트](hardware/x61_accel_a3/x61_accel.kicad_pro)**를 KiCad 9에서 엽니다. [검토 패키지](review/a3-direct-monitor/A3-8L-ROUTED-REVIEW-ONLY.zip)에는 17장 회로도, 8층 PCB, ERC·DRC·넷리스트, Gerber·PTH/NPTH, 조립 STEP과 BOM·CPL이 있습니다. [P0–P2 결과](docs/a3-review-findings.md) · [배선·CAM·3D](review/environment.html#a3-direct-monitor) · [넷리스트·CAM 검사 결과](docs/data/a3-routed-review.json)
 
