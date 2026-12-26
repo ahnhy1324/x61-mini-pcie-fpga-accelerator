@@ -1,4 +1,4 @@
-"""B1.12 Mini-only supply and reset comparison using extracted R2 and B1.12 copper."""
+"""B1.12 Mini-only supply and reset comparison using extracted card and B1.12 copper."""
 
 import json
 from pathlib import Path
@@ -64,7 +64,8 @@ if __name__ == "__main__":
     (folder / "mesh.json").write_text(json.dumps(extract(folder), indent=2))
 
 
-def windows(power):
+def windows(power, r3=False):
+    key = "R3" if r3 else "R2"
     # ADI LTC2962 +/-ADJ and LTC6994-1 DIVCODE 5 over -40..85 C.
     e = 0.001 + 25e-6 * 65
     thick = 0.01 + 100e-6 * 65
@@ -82,13 +83,13 @@ def windows(power):
     first = [12 * (1 - c), 24 * (1 + c)]
     ready = [a + b for a, b in zip(first, delay)]
     r2 = power["timing"]["completion"]["very_slow"]["end_example_ms"]
-    assert 94 < r2 < 95 and ready[0] > r2
+    assert (r3 or 94 < r2 < 95) and ready[0] > r2
     sweeps = {}
     for rate in (None, 10, 3, 2):
         times = [t + (1000 * (v - 3.003) / rate if rate else 0) for t, v in zip(ready, trip)]
         sweeps["aligned" if not rate else str(rate)] = {
             "ready_ms": times,
-            "earliest_minus_R2_ms": times[0] - r2,
+            f"earliest_minus_{key}_ms": times[0] - r2,
             "latest_to_200ms": 200 - times[-1],
             "latest_to_200ms_less_20ms_training": 180 - times[-1],
         }
@@ -97,7 +98,7 @@ def windows(power):
         "U6_ms": first,
         "DIV_fraction": codes,
         "U23_delay_ms": delay,
-        "R2_ms": r2,
+        f"{key}_ms": r2,
         "from_3p003V_by_ramp_mV_per_ms": sweeps,
         "U23_start_typ_ms": 500 * 3.3e-3,
         "invalid_if_IN_high_at_end_of_startup": True,
@@ -105,17 +106,21 @@ def windows(power):
     }
 
 
-def compare(rig):
-    with ZipFile(RAMP) as z:
-        copper = json.loads(z.read("Checks/trial-input.json"))
-        report = json.loads(z.read("Checks/power-check.json"))
-    assert report["revision"] == "NTC-RAMP-R2"
-    time = windows(report)
+def compare(rig, *, candidate=None, capacitors=None):
+    if candidate:
+        report, copper = candidate
+        assert report["revision"] == "NTC-RAMP-R3"
+    else:
+        with ZipFile(RAMP) as z:
+            copper = json.loads(z.read("Checks/trial-input.json"))
+            report = json.loads(z.read("Checks/power-check.json"))
+        assert report["revision"] == "NTC-RAMP-R2"
+    time = windows(report, candidate is not None)
     _, builds, _ = settings(316000, 332000)
     volts = builds["base"]["output_V"]
     v = volts["AUX"]
     split = report["split"]
-    rise = split["rise_typical_interpolated_ms"]
+    rise = split["rise_screen_ms" if candidate else "rise_typical_interpolated_ms"]
     assert abs(v - report["limits"]["U5"]["maximum_dc"]) < 1e-8
     banks = split["banks_uF"]
     bulk = sum(sum(x.values()) for n, x in banks.items() if n != "RAW_2V5")
@@ -169,7 +174,22 @@ def compare(rig):
                     high = mid
             row[what] = high
         row["required_rise_ms_at_70"] = rise * row["slew_ratio_at_70"]
-        assert row["fast_75"]["total_mA"] < 500 < row["fast_70"]["total_mA"]
+        if candidate:
+            assert row["fast_75"]["total_mA"] < row["fast_70"]["total_mA"] < 500
+            if capacitors:
+                row["C173_trials"] = {}
+                for mpn, d in capacitors.items():
+                    fast = d["rise_min_corner_model_ms"] / 2
+                    row["C173_trials"][mpn] = {
+                        "fast_ms": fast,
+                        "fast_70_mA": demand(0.70, slew=fast / rise)["total_mA"],
+                        "fast_70_core310_mA": demand(0.70, 0.310, slew=fast / rise)["total_mA"],
+                    }
+            row["overlap_70"] = demand(0.70, overlap=True)
+            row["fast_70_core_310mA"] = demand(0.70, 0.310)
+            assert row["overlap_70"]["total_mA"] > 500
+        else:
+            assert row["fast_75"]["total_mA"] < 500 < row["fast_70"]["total_mA"]
         assert row["fast_75"]["R28_margin_mV"] > 0 and row["fast_70_core_240mA"]["total_mA"] < 500
     assert abs(rows["0.08"]["fast_75"]["total_mA"] - rows["0.02"]["fast_75"]["total_mA"]) < 0.1
     return {
@@ -181,7 +201,7 @@ def compare(rig):
             "mating_mOhm": 75,
             "other_drop_V": OTHER_V,
             "local_mA": sum(LOCAL) * 1000,
-            "rise_typical_ms": rise,
+            ("rise_screen_ms" if candidate else "rise_typical_ms"): rise,
             "bulk_uF": bulk,
             "C_max_scale": 1.2,
             "fast_scale": 0.5,

@@ -283,15 +283,29 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     if aux_ramp:
         if not ntc or not aux_trim or small_lot or dnp.intersection({'U46', 'C172', 'R183', 'R14'}):
             raise ValueError('Ramp trial requires the complete NTC AUX assembly')
-        if resistance(parts, 'R14') != 100000:
-            raise ValueError('R14 must be the 100k PG pull-up')
-        for ref, mpn in {'U46': 'TPS22998RYZR', 'C172': 'GRM1555C1H682GE01D', 'R183': 'RC0201FR-074K7L'}.items():
+        adjustable = 'C173' in parts or 'R184' in parts
+        population = {'U46': 'TPS22998RYZR', 'C172': 'GRM1555C1H682GE01D', 'R183': 'RC0201FR-074K7L'}
+        if adjustable:
+            population.update(U46='TPS22997RYZR', C173='GRM1555C1H822GE01D', R14='RC0402FR-0710KL',
+                              R183='RC0201FR-0733KL', R184='RC0201FR-0768KL')
+            if dnp.intersection(population) or [resistance(parts, r) for r in ('R183','R184')] != [33000,68000]:
+                raise ValueError('Incomplete R3 gate divider')
+        if resistance(parts, 'R14') != (10000 if adjustable else 100000):
+            raise ValueError('Unexpected R14 PG pull-up')
+        for ref, mpn in population.items():
             if parts.get(ref, ('', '', ''))[2] != mpn:
                 raise ValueError(f'{ref} must be {mpn}')
         expected.update({'RAW_2V5':'L3.2 R11.1 C15.1 C17.1 C18.1 U46.1 U46.2 U46.3 U46.4',
                          'RAMP_2V5':'TP10.1 FB1.1 FB2.1 U46.6 U46.7 U46.8',
                          '/filters/AUX_GATE':'R183.2 C172.1 U46.10', 'PG_AUX':'R14.2 U5.2 R183.1'})
-        require_pins(nets, 'GND', 'C172.2 U46.5 U46.9')
+        if adjustable:
+            expected['RAW_2V5'] = 'L3.2 R11.1 C15.1 C17.1 C18.1 U46.1 U46.2 U46.3'
+            expected['/filters/AUX_GATE'] += ' R184.1'
+            require_pins(nets, '/filters/AUX_CT', 'C173.1 U46.9', exact=True)
+            require_pins(nets, 'unconnected-(U46-PG-Pad4)', 'U46.4', exact=True)
+            require_pins(nets, 'GND', 'C172.2 U46.5 C173.2 R184.2')
+        else:
+            require_pins(nets, 'GND', 'C172.2 U46.5 U46.9')
         require_pins(nets, 'IO_1V8', 'R14.1')
     thermal_window = not ntc and ('U45' in parts or 'U46' in parts)
     if r173_rework and not aux_trim and (not ntc or any(

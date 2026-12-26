@@ -109,27 +109,38 @@ def delays(limits, rise, timer, downstream):
 
 def main(path):
     nets, parts = read_netlist(path / "net.xml")
+    r3 = "C173" in parts
     assert (
         parts["R180"][0] == "316k 1%"
-        and parts["R183"][0] == "4.7k 1%"
+        and parts["R183"][0] == ("33k 1%" if r3 else "4.7k 1%")
         and parts["C172"][0] == "6.8n 50V C0G 2%"
     )
     ports = read("a3-ntc-aux-ports")
     slot, builds, stats = settings(316000, 332000)
-    report = {"revision": "NTC-RAMP-R2", "limits": stats}
+    report = {"revision": "NTC-RAMP-R3" if r3 else "NTC-RAMP-R2", "limits": stats}
     report["startup"] = startup(path, nets, parts, ramp=True)
     copper = json.loads((path / "trial-input.json").read_bytes())
     report["input"] = operating_points(slot, builds, copper)
     c24, report["capacitors"] = caps(parts)
     meshes, dc_rows = layout_trial(path, report, slot, builds, ports, (3090, 2000, 316000, 332000), c24=c24)
-    split = split_charge(nets, parts, report, slot, builds["base"], ramp=True)
+    rise = None
+    if r3:
+        from check_a3_ntc_r3 import rig_check, timing
+
+        assert parts["C173"][0] == "8.2n 50V C0G 2%"
+        report["timing"] = timing(report, slot["base"]["limits"])
+        rise = report["timing"]["rise_min_corner_model_ms"]
+    split = split_charge(nets, parts, report, slot, builds["base"], ramp=True, rise_ms=rise)
     report["split"] = split
-    report["timing"] = delays(
-        slot["base"]["limits"],
-        split["rise_typical_interpolated_ms"],
-        report["startup"]["timer"],
-        sum(sum(split["banks_uF"][rail].values()) for rail in RAILS),
-    )
+    if r3:
+        report["B1_12"] = rig_check(report, copper, slot["base"]["limits"])
+    else:
+        report["timing"] = delays(
+            slot["base"]["limits"],
+            split["rise_typical_interpolated_ms"],
+            report["startup"]["timer"],
+            sum(sum(split["banks_uF"][rail].values()) for rail in RAILS),
+        )
     print(report["timing"]["completion"]["very_slow"], split["sources"]["B1_75"]["half_time"], flush=True)
     report["unswitched_comparison_mA"] = {
         k: v["nominal"]["source_demand_A"] * 1e3 for k, v in report.pop("trial_inrush")["base"].items()

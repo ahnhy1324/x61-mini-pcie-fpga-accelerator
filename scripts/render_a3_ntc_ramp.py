@@ -117,7 +117,7 @@ def rework_view(files):
     return ("\n".join(out) + "\n").encode()
 
 
-def plot(source):
+def plot(source, target=OUTPUT, *, r3=False):
     with ZipFile(source) as z:
         holes = drill_data(z)
         layers = {
@@ -152,15 +152,17 @@ def plot(source):
                 "C17·C18은 스위치 입력에 유지",
                 ["C17", "C18", "L3"],
             ),
-            ("F", 126.8, 81.2, 3.25, "02   /   U46   ·   F.Cu", "우측 위 1번 핀  ·  CT 접지", []),
+            ("F", 125.8, 81.16, 4.35, "02   /   U46   ·   F.Cu", "4번 NC  ·  보라 CT → C173", ["C173"])
+            if r3
+            else ("F", 126.8, 81.2, 3.25, "02   /   U46   ·   F.Cu", "우측 위 1번 핀  ·  CT 접지", []),
             (
                 "B",
                 118.95,
                 78.75,
                 3.55,
                 "03   /   PG → ON   ·   B.Cu",
-                "4.7 kΩ + 6.8 nF  ·  후면 실장",
-                ["R183", "C172"],
+                "33 kΩ / 68 kΩ  ·  6.8 nF" if r3 else "4.7 kΩ + 6.8 nF  ·  후면 실장",
+                ["R183", "C172"] + (["R184"] if r3 else []),
             ),
             (
                 "In2",
@@ -195,6 +197,8 @@ def plot(source):
                 color = "#f6ba4a"
             elif net in ("PG_AUX", "/filters/AUX_GATE"):
                 color = "#50cd9a"
+            elif net == "/filters/AUX_CT":
+                color = "#cc99ff"
             g = shape(part)
             if ref in centers:
                 centers[ref].append(g.centroid)
@@ -217,4 +221,4 @@ def plot(source):
         svg.append(
             f'<text x="{left}" y="419" font-size="17" font-weight="600">{note}</text><text x="{left}" y="444" font-size="14">표시 폭 {w:.2f} mm</text>'
         )
-    OUTPUT.write_text("\n".join(svg + ["</svg>"]) + "\n", encoding="utf8", newline="\n")
+    target.write_text("\n".join(svg + ["</svg>"]) + "\n", encoding="utf8", newline="\n")

@@ -55,7 +55,12 @@ def design(root, files):
     xml = src / "net.xml"
     nets, parts = read_netlist(xml)
     add = {"U46", "C172", "R183"}
-    assert parts.keys() == old_parts.keys() | add and {r for r in old_parts if old_parts[r] != parts[r]} == {
+    r3 = "C173" in parts
+    if r3:
+        add.update({"C173", "R184"})
+    assert parts.keys() == old_parts.keys() | add and {r for r in old_parts if old_parts[r] != parts[r]} == (
+        {"R14"} if r3 else set()
+    ) | {
         "R180",
         "C24",
         "C147",
@@ -68,12 +73,21 @@ def design(root, files):
     expected["GND"].update({("C172", "2"), ("U46", "5"), ("U46", "9")})
     expected["PG_AUX"].add(("R183", "1"))
     expected["/filters/AUX_GATE"] = {("R183", "2"), ("C172", "1"), ("U46", "10")}
-    assert nets == expected and len(nets) == 431
+    if r3:
+        expected["/filters/AUX_GATE"].add(("R184", "1"))
+        expected["RAW_2V5"].remove(("U46", "4"))
+        expected["unconnected-(U46-PG-Pad4)"] = {("U46", "4")}
+        expected["GND"].remove(("U46", "9"))
+        expected["GND"].update({("R184", "2"), ("C173", "2")})
+        expected["/filters/AUX_CT"] = {("U46", "9"), ("C173", "1")}
+    assert nets == expected and len(nets) == (433 if r3 else 431)
     positions = {
         r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")
     }
-    assert positions.keys() == cpl.keys() | add == bom.keys() | add and len(positions) == 292
-    assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "R180", "C24", "C147"}
+    assert positions.keys() == cpl.keys() | add == bom.keys() | add and len(positions) == (294 if r3 else 292)
+    assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "R180", "C24", "C147"} | (
+        {"R14"} if r3 else set()
+    )
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
         part = board.FindFootprintByReference(ref)
@@ -82,7 +96,7 @@ def design(root, files):
             and footprint.endswith(":" + pos["Package"])
             and not part.IsDNP()
         )
-        if ref in add | {"R180", "C24", "C147"}:
+        if ref in add | {"R180", "C24", "C147"} or (r3 and ref == "R14"):
             assert part.GetFieldByName("MPN").GetText() == mpn
             bom[ref] = {
                 "Reference": ref,
@@ -236,7 +250,9 @@ def package(root):
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     raw = bare_board_test(files)
     test = json.loads(raw["Checks/A3-bare-board-test.json"])
-    assert (test["logical_ipc_net_groups"], test["physical_test_net_groups"]) == (431, 424)
+    print("CAM test groups", test["logical_ipc_net_groups"], test["physical_test_net_groups"], flush=True)
+    expected = (433, 426) if stats["net_count"] == 433 else (431, 424)
+    assert (test["logical_ipc_net_groups"], test["physical_test_net_groups"]) == expected
     del files["CAM/A3-60R.ipc"]
     files["CAM/RAMP.ipc"] = raw["CAM/A3-60R.ipc"]
     files["Checks/RAMP-bare-board-test.json"] = dump(test)
@@ -255,7 +271,11 @@ def package(root):
         faults(contacts),
         flush=True,
     )
-    assert faults(contacts) == ({}, {}) and details["unprobed_islands"] == 0 and details["conductors"] == 424
+    assert (
+        faults(contacts) == ({}, {})
+        and details["unprobed_islands"] == 0
+        and details["conductors"] == expected[1]
+    )
     assert (
         details["npth"] == 2
         and details["barrel_contacts"] == {8: 663}
@@ -341,7 +361,7 @@ def verify_rework(files, previous):
     )
 
 
-def publish(root, previous=None):
+def publish(root, previous=None, cli="kicad-cli"):
     from check_a3_ntc_cam_connectivity import Flash, GerberFile, shape
     from package_a3_ntc_c24 import compare_artwork
     from render_a3_ntc_ramp import OUTPUT, plot, rework_view
@@ -352,7 +372,9 @@ def publish(root, previous=None):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
     compare_artwork(files)
-    verify_rework(files, previous)
+    r3 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R3"
+    if not r3:
+        verify_rework(files, previous)
     artwork = json.loads(files.pop("Checks/C24-artwork.json"))
     # Compare actual copper apertures against the TI RYZ0010A pattern after rotation.
     lands = [
@@ -382,6 +404,10 @@ def publish(root, previous=None):
         )
         artwork["U46_F_" + layer + "_centers_sizes"] = len(seen)
     files["Checks/RAMP-artwork.json"] = dump(artwork)
+    if r3:
+        from package_a3_ntc_r3 import publish_r3
+
+        return publish_r3(root, files, cli)
     from math import ceil, floor
 
     from check_a3_ntc_ramp_capture import COLUMNS, MIN_INPUT_US, MIN_TP10_US
@@ -433,8 +459,9 @@ if __name__ == "__main__":
     p.add_argument("root", type=Path)
     p.add_argument("--publish", action="store_true")
     p.add_argument("--previous", type=Path, help="Original RAMP ZIP if the Git history is unavailable")
+    p.add_argument("--cli", type=Path, default=Path("kicad-cli"))
     args = p.parse_args()
     if args.publish:
-        publish(args.root, args.previous)
+        publish(args.root, args.previous, args.cli)
     else:
         package(args.root)

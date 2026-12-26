@@ -2,9 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**현재 시험 조합은 A3 NTC-RAMP R2와 B1.12 지그입니다.** [통합 검토 화면](review/index.html#b1-delay)에서 회로 위치, 지연과 전류를 확인할 수 있습니다. B1.12는 Mini 전원 정상 신호에만 지연을 추가한 4층 PCB입니다. B1.11과 제조 파일을 섞지 마세요. 70% 효율의 빠른 기동 예는 522.4 mA로 500 mA를 초과해 발주를 보류합니다. [B1.12 KiCad 및 제조 ZIP](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip) · [조립 및 시험 절차](docs/manufacturing/b1-12-mini-delay.md)
+**현재 시험 조합은 A3 NTC-RAMP R3와 B1.12 지그입니다. 제작은 보류합니다.** 8층 카드의 U46을 TPS22997로 바꾸고 상승 시간 조절용 C173과 분압용 R184를 추가했습니다. 70% 효율의 빠른 기동 계산은 522.4 mA에서 496.0 mA로 줄었지만, 코어 310 mA에서는 501.5 mA입니다. 100 ms 기동 목표는 지연 가정에 따라 초과합니다. R2에 새 U46을 실장하면 안 됩니다. 온도 설정만 바꾸면 R173 한 개를 교체할 수 있습니다.
 
-**[최신 전원 시험판 NTC-RAMP R2](review/index.html#ntc-ramp)**는 기존 8층 RAMP에서 C24를 15 µF, C147을 1 nF로 바꿨습니다. 두 부품은 [하면 교체도](review/a3-ntc-push-pull/A3-NTC-RAMP-locations.svg)에서 확인할 수 있습니다. B1.11에서 빠른 충전 가정은 488.7 mA이며 효율이 70%로 낮아지면 521.3 mA입니다. 초기화 계산은 91.50~94.11 ms로 줄었지만 느린 입력에서 리셋 해제 후 20 ms를 넘길 수 있어 발주를 보류합니다. 열 차단점은 R173 하나로 조정합니다. [KiCad·거버·드릴·BOM·CPL·STEP과 검증 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) · [배선과 기동 시험 기준](docs/manufacturing/a3-ntc-ramp.md) · [거버 확대](review/a3-ntc-push-pull/A3-NTC-RAMP.svg)
+[전류와 시간 비교 · 양면 3D · 거버](review/index.html#ntc-r3) · [R3 KiCad·PDF·STEP·CAM·실장 파일](review/a3-ntc-push-pull/A3-NTC-RAMP-R3.zip) · [R3 전원 설계와 검증 절차](docs/manufacturing/a3-ntc-r3.md) · [B1.12 지그](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)
+
+**이전 R2와 B1.12 지그의 비교입니다.** [통합 검토 화면](review/index.html#b1-delay)에서 회로 위치, 지연과 전류를 확인할 수 있습니다. B1.12는 Mini 전원 정상 신호에만 지연을 추가한 4층 PCB입니다. B1.11과 제조 파일을 섞지 마세요. 70% 효율의 빠른 기동 예는 522.4 mA로 500 mA를 초과해 발주를 보류합니다. [B1.12 KiCad 및 제조 ZIP](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip) · [조립 및 시험 절차](docs/manufacturing/b1-12-mini-delay.md)
+
+**[이전 전원 시험판 NTC-RAMP R2](review/index.html#r2-head)**는 기존 8층 RAMP에서 C24를 15 µF, C147을 1 nF로 바꿨습니다. 두 부품은 [하면 교체도](review/a3-ntc-push-pull/A3-NTC-RAMP-locations.svg)에서 확인할 수 있습니다. B1.11에서 빠른 충전 가정은 488.7 mA이며 효율이 70%로 낮아지면 521.3 mA입니다. 초기화 계산은 91.50~94.11 ms로 줄었지만 느린 입력에서 리셋 해제 후 20 ms를 넘길 수 있어 발주를 보류합니다. 열 차단점은 R173 하나로 조정합니다. [KiCad·거버·드릴·BOM·CPL·STEP과 검증 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) · [배선과 기동 시험 기준](docs/manufacturing/a3-ntc-ramp.md) · [거버 확대](review/a3-ntc-push-pull/A3-NTC-RAMP.svg)
 
 **이전 A3 NTC 열 보호 견적판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. [R173 두 설정의 온도 여유 계산](review/index.html#a3-r173)에서 차단 후 상승까지 비교할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 

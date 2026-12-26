@@ -74,13 +74,15 @@ def startup(path, nets, parts, *, ramp=False):
     }
 
 
-def split_charge(nets, parts, report, slot, build, *, ramp=False):
+def split_charge(nets, parts, report, slot, build, *, ramp=False, rise_ms=None):
     """Compare simultaneous charging with separately timed input and output banks."""
     pg = {("U5", "2"), ("R14", "2")}
     if ramp:
         pg.add(("R183", "1"))
     assert nets["PG_AUX"] == pg and ("R14", "1") in nets["IO_1V8"]
-    assert parts["R14"][0] == "100k"
+    assert parts["R14"][0] == ("10k 1%" if rise_ms is not None else "100k")
+    if rise_ms is not None:
+        assert ramp and parts["U46"][2] == "TPS22997RYZR"
     banks = {}
     for rail in ("RAW_2V5", *RAILS):
         rows = {}
@@ -95,7 +97,7 @@ def split_charge(nets, parts, report, slot, build, *, ramp=False):
     volts = build["output_V"]
     v = volts["AUX"]
     # TPS22998 table 6.8: 10 to 90 percent, light load, typical data only.
-    tr = float(np.interp(v, [1.8, 3.3], [1.272, 2.478]))
+    tr = float(np.interp(v, [1.8, 3.3], [1.272, 2.478])) if rise_ms is None else rise_ms
     amp = LOADS.sum() + 2 * DIV
     standby = 0.00025  # common allowance for U5 divider + PG pullup
     seed = np.zeros(7)
@@ -184,7 +186,7 @@ def split_charge(nets, parts, report, slot, build, *, ramp=False):
     if ramp:
         return {
             "banks_uF": banks,
-            "rise_typical_interpolated_ms": tr,
+            ("rise_typical_interpolated_ms" if rise_ms is None else "rise_screen_ms"): tr,
             "R_on_drop_mV": amp * 7,
             "sources": out,
         }

@@ -52,6 +52,8 @@ def build(root, cli):
     )
     a, b = [measure(folder / (k + ".step")) for k in ("aux", "ramp")]
     extra = {"U46", "R183", "C172"}
+    if b"TPS22997RYZR" in board.read_bytes():
+        extra.update({"C173", "R184"})
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     assert moved == {"C17", "C18"}, moved
@@ -61,7 +63,7 @@ def build(root, cli):
         "U46": "TI 4226834/B maximum package envelope with a pin-one marker. No lead geometry.",
         "parts": {},
     }
-    # Check R2 part locations and conservative bottom-side body envelopes separately.
+    # Check part locations and conservative bottom-side body envelopes separately.
     tolerance = {"C24": 0.15, "C147": 0.05}
     for ref in sorted(extra | moved | set(tolerance)):
         _, bb = b[1][ref]

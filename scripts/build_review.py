@@ -109,6 +109,24 @@ def write_index(data):
             data['ntcTrim'] = json.loads(trial.read('Checks/a3-ntc-aux-trim.json'))
             data['ntcAuxVias'] = json.loads(trial.read('Checks/a3-ntc-aux-vias.json'))
             data['ntcAux'] = json.loads(trial.read('Checks/a3-ntc-aux-pdn.json'))
+        with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R3.zip') as r3:
+            power = json.loads(r3.read('Checks/power-check.json'))
+            cam = json.loads(r3.read('Checks/RAMP-checks.json'))
+            if power['revision'] != 'NTC-RAMP-R3' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
+                raise ValueError('R3 package does not match the current assembly')
+            if json.loads(r3.read('Checks/R3-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
+                raise ValueError('Check R3 with current B1.12')
+            for member,src in [('R3.svg','.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
+                if r3.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R3'+src)).read_bytes():
+                    raise ValueError('R3 drawings changed')
+            for path,member in [('docs/manufacturing/a3-ntc-r3.md','docs/manufacturing/a3-ntc-r3.md'),
+                                ('scripts/check_a3_ntc_r3_capture.py','Checks/check_a3_ntc_r3_capture.py')]:
+                if r3.read(member) != (ROOT/path).read_bytes():
+                    raise ValueError('Republish R3 for '+path)
+            data['ntcR3'] = {'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
+                             'choices':power['B1_12']['C173_trials'],
+                             'previous':power['B1_12']['previous_fast_70_mA'],
+                             'release':power['B1_12']['timing']['from_3p003V_by_ramp_mV_per_ms']['aligned']['ready_ms'][0]}
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-EVAL.zip') as ramp:
             power=json.loads(ramp.read('Checks/power-check.json'))
             cam=json.loads(ramp.read('Checks/RAMP-checks.json'))
