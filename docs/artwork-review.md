@@ -1,6 +1,10 @@
 # Gerber·아트워크 검토 — A3 / B1
 
-저상형 가속카드 A3는 8층, 현행 벤치 B1.9는 4층입니다. KiCad ERC, DRC, 회로도–PCB 대조 및 미연결은 양쪽 모두 0건입니다. 제조 승인과 실물 시험은 남아 있습니다. [A3 60 Ω CAM·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 CAM·검사 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)
+[현재 카드 R4](manufacturing/a3-ntc-r4.md)는 8층, [B1.12](manufacturing/b1-12-mini-delay.md)는 4층입니다. R4의 U1 동박·마스크·페이스트 각각 381개, U46 각 10개를 확인했습니다. 홀 666개와 비아 660개 중 충전·평탄화·도금 대상 194개를 확인했습니다. [구리 영역과 접지 변경](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg)
+
+## 이전 60 Ω 카드와 B1.9
+
+저상형 가속카드 A3는 8층, B1.9는 4층입니다. KiCad ERC, DRC, 회로도–PCB 대조 및 미연결은 양쪽 모두 0건입니다. 제조 승인과 실물 시험은 남아 있습니다. [A3 60 Ω CAM·검사 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [B1.9 CAM·검사 ZIP](../review/b1-source-power-good/B1.9-CEM-ENGINEERING.zip)
 
 | 항목 | 가속카드 A3 | 인터페이스 벤치 B1 |
 |---|---|---|

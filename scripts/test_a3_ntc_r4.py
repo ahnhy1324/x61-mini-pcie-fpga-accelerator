@@ -1,4 +1,4 @@
-"""Netlist mutations and synthetic R3 capture tests. No claim of bench data."""
+"""Netlist mutations and synthetic R4 capture tests. No claim of bench data."""
 
 import csv
 import json
@@ -7,22 +7,53 @@ from io import BytesIO, StringIO
 from pathlib import Path
 from zipfile import ZipFile
 
-from check_a3_ntc_r3_capture import COLUMNS, MIN_TP10_US, inspect
+from check_a3_ntc_r4_capture import AUX, COLUMNS, MIN_TP10_US, inspect
 from check_a3_pcie_startup import dnp_refs, inspect_a3
 from check_card_core_monitor_connectivity import read_netlist
 
-R3 = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R3.zip")
+R4 = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip")
 
 
 class Assembly(unittest.TestCase):
+    def test_copper_and_cam(self):
+        with ZipFile(R4) as z:
+            data = json.loads(z.read("Checks/R4-copper.json"))
+            cam = json.loads(z.read("Checks/RAMP-checks.json"))
+            art = json.loads(z.read("Checks/RAMP-artwork.json"))
+            vias = list(csv.DictReader(StringIO(z.read("CAM/A3-via-in-pad.csv").decode())))
+            parts = json.loads(z.read("Checks/power-check.json"))["capacitors"]
+            self.assertEqual(
+                z.read("Drawings/R4-copper.svg"), R4.with_name("A3-NTC-RAMP-R4-copper.svg").read_bytes()
+            )
+            self.assertEqual(
+                z.read("Checks/C23-bias.json"), Path("docs/data/a3-ntc-aux-bias.json").read_bytes()
+            )
+        self.assertEqual(cam["opens"] + cam["shorts"] + cam["copper"]["unprobed_islands"], 0)
+        self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
+        self.assertEqual(cam["unchanged_high_speed"], 188)
+        self.assertEqual(len(vias), 194)
+        self.assertIn("B.Cu C44.2", [r["SMT lands"] for r in vias])
+        for layer in ("Cu", "Mask", "Paste"):
+            self.assertEqual(art[f"U1_F_{layer}_matched_centers_areas"], 381)
+            self.assertEqual(art[f"U46_F_{layer}_centers_sizes"], 10)
+        self.assertGreaterEqual(data["R4"]["In2_path_um"], 260)
+        for n in data["order"]:
+            for key in ("release_mV", "slow_detect_mV"):
+                self.assertGreater(data["R4"]["rails"][n][key], data["R3"]["rails"][n][key])
+        grid = data["R4"]["stress_10mV_half_R"]
+        self.assertEqual(sum(r["cases"] for r in grid.values()), 960)
+        self.assertLess(grid["3"]["min_room_mV"], 0)
+        self.assertGreater(grid["4"]["min_room_mV"], 2.7)
+        self.assertGreater(parts["C23_sensitivity_uF"], parts["C23_screen_min_uF"])
+
     def test_pins_and_population(self):
-        with ZipFile(R3) as z:
+        with ZipFile(R4) as z:
             xml = z.read("Checks/net.xml")
             self.assertEqual(
-                z.read("Checks/check_a3_ntc_r3_capture.py"),
-                Path("scripts/check_a3_ntc_r3_capture.py").read_bytes(),
+                z.read("Checks/check_a3_ntc_r4_capture.py"),
+                Path("scripts/check_a3_ntc_r4_capture.py").read_bytes(),
             )
-            self.assertEqual(z.read("Checks/R3-capture.csv").decode().strip(), ",".join(COLUMNS))
+            self.assertEqual(z.read("Checks/R4-capture.csv").decode().strip(), ",".join(COLUMNS))
             bom = {
                 r["Reference"]: r["MPN"]
                 for r in csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode()))
@@ -52,7 +83,11 @@ class Assembly(unittest.TestCase):
             inspect_a3(n, p, d, aux_trim=True, aux_ramp=True)
 
         audit()
-        for ref in ("U46", "R14", "R183", "R184", "C172", "C173"):
+        self.assertAlmostEqual(AUX, power["limits"]["U5"]["nominal"], places=6)
+        self.assertEqual(bom["R180"], "RC0201FR-07348KL")
+        with self.assertRaises(ValueError):
+            audit(p={**parts, "R180": ("316k 1%", parts["R180"][1], "RC0201FR-07316KL")})
+        for ref in ("U46", "R14", "R180", "C23", "R183", "R184", "C172", "C173"):
             self.assertEqual(bom[ref], parts[ref][2])
             with self.assertRaises(ValueError):
                 audit(d=dnp | {ref})
@@ -100,8 +135,13 @@ class ColdStart(unittest.TestCase):
         stream.seek(0)
         return inspect(stream, 10, 0.1, 0.05)
 
-    def test_r3(self):
-        self.assertEqual(self.capture()["verdict"], "WITHIN_SAMPLED_BUDGET")
+    def test_r4(self):
+        sample = self.capture()
+        self.assertEqual(sample["verdict"], "WITHIN_SAMPLED_BUDGET")
+        for edge in ("10", "90"):
+            self.assertEqual(
+                sample[f"crossing_{edge}_us"]["AUX"], sample["ramp"]["crossing_us"][f"TP10_{edge}"]
+            )
         self.assertEqual(self.capture(peak=4.96)["verdict"], "REVIEW")
         self.assertEqual(self.capture(peak=5.1)["verdict"], "HOLD")
         self.assertIn("TP10 faster than 70% efficiency screen", self.capture(width=1500)["issues"])

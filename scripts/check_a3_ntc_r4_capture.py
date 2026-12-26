@@ -1,18 +1,30 @@
-"""Screen a synchronized B1.12 + NTC-RAMP R3 cold start. This does not qualify a board."""
+"""Screen a synchronized B1.12 + NTC-RAMP R4 cold start. This does not qualify a board."""
 
 import argparse
 import csv
+import importlib.util
 import io
 import json
 import math
 from pathlib import Path
 
-from check_a3_ntc_inrush_capture import HEADER, screen
+# Load the legacy RFQ checks in an isolated module. Do not change their
+# thresholds for the other assemblies when importing this reader.
+spec = importlib.util.spec_from_file_location(
+    "r4_base", Path(__file__).with_name("check_a3_ntc_inrush_capture.py")
+)
+base_checks = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base_checks)
+HEADER = base_checks.HEADER
+screen = base_checks.screen
 
 COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v"]
-MIN_TP10_US = 1304
+MIN_TP10_US = 1301
 MIN_INPUT_US = 3162
-AUX = 2.560735
+AUX = 2.558989
+base_checks.NOMINAL = tuple(
+    AUX if n == "AUX" else v for n, v in zip(base_checks.RAILS, base_checks.NOMINAL, strict=True)
+)
 
 
 def inspect(stream, r_mohm, r_error_mohm, mv_error):
@@ -92,7 +104,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "crossing_us": start,
         "rise_us": rise,
         "max_V": high,
-        "scope": "R3 only. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4 only. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

@@ -64,8 +64,8 @@ if __name__ == "__main__":
     (folder / "mesh.json").write_text(json.dumps(extract(folder), indent=2))
 
 
-def windows(power, r3=False):
-    key = "R3" if r3 else "R2"
+def windows(power, r4=False):
+    key = "R4" if r4 else "R2"
     # ADI LTC2962 +/-ADJ and LTC6994-1 DIVCODE 5 over -40..85 C.
     e = 0.001 + 25e-6 * 65
     thick = 0.01 + 100e-6 * 65
@@ -83,7 +83,7 @@ def windows(power, r3=False):
     first = [12 * (1 - c), 24 * (1 + c)]
     ready = [a + b for a, b in zip(first, delay)]
     r2 = power["timing"]["completion"]["very_slow"]["end_example_ms"]
-    assert (r3 or 94 < r2 < 95) and ready[0] > r2
+    assert (r4 or 94 < r2 < 95) and ready[0] > r2
     sweeps = {}
     for rate in (None, 10, 3, 2):
         times = [t + (1000 * (v - 3.003) / rate if rate else 0) for t, v in zip(ready, trip)]
@@ -109,14 +109,14 @@ def windows(power, r3=False):
 def compare(rig, *, candidate=None, capacitors=None):
     if candidate:
         report, copper = candidate
-        assert report["revision"] == "NTC-RAMP-R3"
+        assert report["revision"] == "NTC-RAMP-R4"
     else:
         with ZipFile(RAMP) as z:
             copper = json.loads(z.read("Checks/trial-input.json"))
             report = json.loads(z.read("Checks/power-check.json"))
         assert report["revision"] == "NTC-RAMP-R2"
     time = windows(report, candidate is not None)
-    _, builds, _ = settings(316000, 332000)
+    _, builds, _ = settings(348000 if candidate else 316000, 332000)
     volts = builds["base"]["output_V"]
     v = volts["AUX"]
     split = report["split"]

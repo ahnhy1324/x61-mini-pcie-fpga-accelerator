@@ -289,7 +289,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             population.update(U46='TPS22997RYZR', C173='GRM1555C1H822GE01D', R14='RC0402FR-0710KL',
                               R183='RC0201FR-0733KL', R184='RC0201FR-0768KL')
             if dnp.intersection(population) or [resistance(parts, r) for r in ('R183','R184')] != [33000,68000]:
-                raise ValueError('Incomplete R3 gate divider')
+                raise ValueError('Incomplete R4 gate divider')
         if resistance(parts, 'R14') != (10000 if adjustable else 100000):
             raise ValueError('Unexpected R14 PG pull-up')
         for ref, mpn in population.items():
@@ -299,6 +299,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
                          'RAMP_2V5':'TP10.1 FB1.1 FB2.1 U46.6 U46.7 U46.8',
                          '/filters/AUX_GATE':'R183.2 C172.1 U46.10', 'PG_AUX':'R14.2 U5.2 R183.1'})
         if adjustable:
+            if parts['C23'][2] != 'GRM188Z71A106KA73D' or 'C23' in dnp:
+                raise ValueError('R4 AUX requires the specified C23 bulk capacitor')
             expected['RAW_2V5'] = 'L3.2 R11.1 C15.1 C17.1 C18.1 U46.1 U46.2 U46.3'
             expected['/filters/AUX_GATE'] += ' R184.1'
             require_pins(nets, '/filters/AUX_CT', 'C173.1 U46.9', exact=True)
@@ -370,7 +372,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     if aux_trim:
         if (not ntc or small_lot
                 or any(parts[r][2] != FAST_CT_MPN for r in FAST_CT_REFS)
-                or parts.get('R180', ('', '', ''))[2] != ('RC0201FR-07316KL' if aux_ramp else 'RC0201FR-07348KL')
+                or parts.get('R180', ('', '', ''))[2] != ('RC0201FR-07316KL' if aux_ramp and not adjustable else 'RC0201FR-07348KL')
                 or parts['R12'][2] != 'RNCF0402TKW3K09'
                 or dnp.intersection({'R180', 'R11', 'R12'})):
             raise ValueError('Expected the 330 pF AUX evaluation assembly')

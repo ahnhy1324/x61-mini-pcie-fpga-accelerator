@@ -117,11 +117,15 @@ def rework_view(files):
     return ("\n".join(out) + "\n").encode()
 
 
-def plot(source, target=OUTPUT, *, r3=False):
+def plot(source, target=OUTPUT, *, r4=False):
     with ZipFile(source) as z:
         holes = drill_data(z)
+        from check_a3_ntc_r4_copper import copper_objects
+
         layers = {
-            k: GerberFile.from_string(z.read("CAM/x61_accel-" + k + ".gbr").decode()).objects
+            k: copper_objects(z, k[:-3])
+            if r4 and k.endswith("_Cu")
+            else GerberFile.from_string(z.read("CAM/x61_accel-" + k + ".gbr").decode()).objects
             for k in ("F_Cu", "F_Mask", "B_Cu", "B_Mask", "In2_Cu")
         }
     svg = [
@@ -153,7 +157,7 @@ def plot(source, target=OUTPUT, *, r3=False):
                 ["C17", "C18", "L3"],
             ),
             ("F", 125.8, 81.16, 4.35, "02   /   U46   ·   F.Cu", "4번 NC  ·  보라 CT → C173", ["C173"])
-            if r3
+            if r4
             else ("F", 126.8, 81.2, 3.25, "02   /   U46   ·   F.Cu", "우측 위 1번 핀  ·  CT 접지", []),
             (
                 "B",
@@ -161,8 +165,8 @@ def plot(source, target=OUTPUT, *, r3=False):
                 78.75,
                 3.55,
                 "03   /   PG → ON   ·   B.Cu",
-                "33 kΩ / 68 kΩ  ·  6.8 nF" if r3 else "4.7 kΩ + 6.8 nF  ·  후면 실장",
-                ["R183", "C172"] + (["R184"] if r3 else []),
+                "33 kΩ / 68 kΩ  ·  6.8 nF" if r4 else "4.7 kΩ + 6.8 nF  ·  후면 실장",
+                ["R183", "C172"] + (["R184"] if r4 else []),
             ),
             (
                 "In2",
@@ -170,7 +174,7 @@ def plot(source, target=OUTPUT, *, r3=False):
                 79.62,
                 5.52,
                 "04   /   FB1·2 방향   ·   In2.Cu",
-                "전원 0.35 mm  ·  ON 0.127 mm",
+                "전원 구리 영역  ·  ON 0.127 mm" if r4 else "전원 0.35 mm  ·  ON 0.127 mm",
                 [],
             ),
         ]

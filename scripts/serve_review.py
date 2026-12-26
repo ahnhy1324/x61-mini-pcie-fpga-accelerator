@@ -1,0 +1,98 @@
+"""Serve the tracked review on loopback. Read current drawings directly from their design ZIPs."""
+
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
+from pathlib import Path
+from subprocess import check_output
+from urllib.parse import urlsplit
+from zipfile import ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+CARD = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
+BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
+ASSETS = {
+    "/review/current/A3-R4.pdf": (CARD, "Drawings/RAMP.pdf"),
+    "/review/current/B1.12.pdf": (BENCH, "Review/B1.12.pdf"),
+    "/review/current/A3-R4.step": (CARD, "Assembly/RAMP.step"),
+    "/review/current/B1.12.step": (BENCH, "Assembly/B1.12-assembly.step"),
+    "/review/current/R173.svg": (CARD, "Rework/R173-location.svg"),
+    **{
+        "/review/current/" + f: (CARD, "Drawings/Layers/" + f)
+        for f in [
+            "top.png",
+            "bottom.png",
+            "U1.png",
+            "x61_accel-F_Cu.png",
+            "x61_accel-In1_Cu.png",
+            "x61_accel-In2_Cu.png",
+            "x61_accel-In3_Cu.png",
+            "x61_accel-In4_Cu.png",
+            "x61_accel-In5_Cu.png",
+            "x61_accel-In6_Cu.png",
+            "x61_accel-B_Cu.png",
+            "x61_accel-F_Mask.png",
+            "x61_accel-B_Mask.png",
+            "x61_accel-F_Paste.png",
+            "x61_accel-B_Paste.png",
+            "x61_accel-F_Silkscreen.png",
+            "x61_accel-B_Silkscreen.png",
+            "x61_accel-Edge_Cuts.png",
+            "x61_accel-PTH.png",
+            "x61_accel-NPTH.png",
+        ]
+    },
+}
+
+
+def tracked_files():
+    return set(
+        check_output(
+            ["git", "ls-files", "-z", "--", "review", "docs", "hardware", "scripts", "README.md"], cwd=ROOT
+        )
+        .decode()
+        .split("\0")
+    )
+
+
+class Review(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
+    def send_head(self):
+        if self.headers.get("Host") not in ("127.0.0.1:8765", "localhost:8765"):
+            return self.send_error(403)
+        url = urlsplit(self.path).path
+        if url in ("/", "/review", "/review/"):
+            self.send_response(302)
+            self.send_header("Location", "/review/index.html#ntc-r4")
+            self.end_headers()
+            return None
+        if url in ASSETS:
+            archive, member = ASSETS[url]
+            with ZipFile(ROOT / archive) as z:
+                data = z.read(member)
+            self.send_response(200)
+            self.send_header("Content-Type", self.guess_type(member))
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            return BytesIO(data)
+        file = Path(self.translate_path(self.path)).resolve()
+        if (
+            not file.is_relative_to(ROOT)
+            or file.relative_to(ROOT).as_posix() not in TRACKED
+            or not file.is_file()
+        ):
+            return self.send_error(404)
+        return super().send_head()
+
+
+if __name__ == "__main__":
+    TRACKED = tracked_files()
+    with ThreadingHTTPServer(("127.0.0.1", 8765), Review) as server:
+        print("http://127.0.0.1:8765/review/index.html#ntc-r4", flush=True)
+        server.serve_forever()

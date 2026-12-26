@@ -45,12 +45,23 @@ def caps(parts):
     x, y = np.array(read("a3-ntc-aux-bias")["samples_V_uF"]["GRM188Z71A106KA73D"]).T
     local = 2 * np.interp(2.625, x, y)
     assert local * 0.9 * 0.85 * 0.95 > 10
+    c23 = {}
+    if "C173" in parts:
+        assert parts["C23"][2] == parts["C17"][2]
+        c23 = {
+            "C23": parts["C23"][2],
+            "C23_sensitivity_uF": local * 0.9 * 0.85 * 0.95 / 2,
+            "C23_screen_min_uF": 4,
+        }
     return selected, {
+        **c23,
         "C24": selected["part"],
         "candidates": screens,
         "C17_C18_bias_uF": local,
         "C17_C18_sensitivity_uF": local * 0.9 * 0.85 * 0.95,
-        "scope": "Typical curves plus design allowances only. Verify U5 local capacitance >=10 uF at bias and both bulk nodes >=3 uF.",
+        "scope": "Typical curves plus design allowances only. Verify U5 local capacitance >=10 uF at bias and both bulk nodes >=3 uF."
+        if not c23
+        else "Typical sensitivity only. Verify C17+C18 >=10 uF, C23 >=4 uF and C24 >=3 uF at bias, temperature and age.",
     }
 
 
@@ -109,30 +120,31 @@ def delays(limits, rise, timer, downstream):
 
 def main(path):
     nets, parts = read_netlist(path / "net.xml")
-    r3 = "C173" in parts
+    r4 = "C173" in parts
     assert (
-        parts["R180"][0] == "316k 1%"
-        and parts["R183"][0] == ("33k 1%" if r3 else "4.7k 1%")
+        parts["R180"][0] == ("348k 1%" if r4 else "316k 1%")
+        and parts["R183"][0] == ("33k 1%" if r4 else "4.7k 1%")
         and parts["C172"][0] == "6.8n 50V C0G 2%"
     )
     ports = read("a3-ntc-aux-ports")
-    slot, builds, stats = settings(316000, 332000)
-    report = {"revision": "NTC-RAMP-R3" if r3 else "NTC-RAMP-R2", "limits": stats}
+    trim = 348000 if r4 else 316000
+    slot, builds, stats = settings(trim, 332000)
+    report = {"revision": "NTC-RAMP-R4" if r4 else "NTC-RAMP-R2", "limits": stats}
     report["startup"] = startup(path, nets, parts, ramp=True)
     copper = json.loads((path / "trial-input.json").read_bytes())
     report["input"] = operating_points(slot, builds, copper)
     c24, report["capacitors"] = caps(parts)
-    meshes, dc_rows = layout_trial(path, report, slot, builds, ports, (3090, 2000, 316000, 332000), c24=c24)
+    meshes, dc_rows = layout_trial(path, report, slot, builds, ports, (3090, 2000, trim, 332000), c24=c24)
     rise = None
-    if r3:
-        from check_a3_ntc_r3 import rig_check, timing
+    if r4:
+        from check_a3_ntc_r4 import rig_check, timing
 
         assert parts["C173"][0] == "8.2n 50V C0G 2%"
         report["timing"] = timing(report, slot["base"]["limits"])
         rise = report["timing"]["rise_min_corner_model_ms"]
     split = split_charge(nets, parts, report, slot, builds["base"], ramp=True, rise_ms=rise)
     report["split"] = split
-    if r3:
+    if r4:
         report["B1_12"] = rig_check(report, copper, slot["base"]["limits"])
     else:
         report["timing"] = delays(

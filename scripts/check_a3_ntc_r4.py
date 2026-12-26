@@ -1,4 +1,4 @@
-"""Screen actual R3 divider and B1.12 contact network. The ramp model is an extrapolation."""
+"""Screen actual R4 divider and B1.12 contact network. The ramp model is an extrapolation."""
 
 import itertools
 import json

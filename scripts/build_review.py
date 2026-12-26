@@ -109,22 +109,22 @@ def write_index(data):
             data['ntcTrim'] = json.loads(trial.read('Checks/a3-ntc-aux-trim.json'))
             data['ntcAuxVias'] = json.loads(trial.read('Checks/a3-ntc-aux-vias.json'))
             data['ntcAux'] = json.loads(trial.read('Checks/a3-ntc-aux-pdn.json'))
-        with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R3.zip') as r3:
-            power = json.loads(r3.read('Checks/power-check.json'))
-            cam = json.loads(r3.read('Checks/RAMP-checks.json'))
-            if power['revision'] != 'NTC-RAMP-R3' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
-                raise ValueError('R3 package does not match the current assembly')
-            if json.loads(r3.read('Checks/R3-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
-                raise ValueError('Check R3 with current B1.12')
-            for member,src in [('R3.svg','.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
-                if r3.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R3'+src)).read_bytes():
-                    raise ValueError('R3 drawings changed')
-            for path,member in [('docs/manufacturing/a3-ntc-r3.md','docs/manufacturing/a3-ntc-r3.md'),
-                                ('scripts/check_a3_ntc_r3_capture.py','Checks/check_a3_ntc_r3_capture.py')]:
-                if r3.read(member) != (ROOT/path).read_bytes():
-                    raise ValueError('Republish R3 for '+path)
-            data['ntcR3'] = {'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
-                             'choices':power['B1_12']['C173_trials'],
+        with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4.zip') as r4:
+            power = json.loads(r4.read('Checks/power-check.json'))
+            cam = json.loads(r4.read('Checks/RAMP-checks.json'))
+            if power['revision'] != 'NTC-RAMP-R4' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
+                raise ValueError('R4 package does not match the current assembly')
+            if json.loads(r4.read('Checks/R4-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
+                raise ValueError('Check R4 with current B1.12')
+            for member,src in [('R4.svg','.svg'),('R4-copper.svg','-copper.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
+                if r4.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4'+src)).read_bytes():
+                    raise ValueError('R4 drawings changed')
+            for path,member in [('docs/manufacturing/a3-ntc-r4.md','docs/manufacturing/a3-ntc-r4.md'),
+                                ('scripts/check_a3_ntc_r4_capture.py','Checks/check_a3_ntc_r4_capture.py')]:
+                if r4.read(member) != (ROOT/path).read_bytes():
+                    raise ValueError('Republish R4 for '+path)
+            data['ntcR4'] = {'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
+                             'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],
                              'release':power['B1_12']['timing']['from_3p003V_by_ramp_mV_per_ms']['aligned']['ready_ms'][0]}
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-EVAL.zip') as ramp:
@@ -280,10 +280,19 @@ def write_index(data):
     template = (ROOT / 'scripts/review_template.html').read_text(encoding='utf-8')
     # Validate literal links for the generated page, including all revision cards.
     static_html = template.split('<script id="reviewData"', 1)[0]
-    for link in re.findall(r'(?:href|src)="([^"]+)"', static_html):
+    links = re.findall(r'(?:href|src)="([^"]+)"', static_html)
+    links.extend(re.findall(r'<option value="(current/[^"]+)"', static_html))
+    for link in links:
         if link.startswith(('https://', 'http://', '#')):
             continue
         filename = urlsplit(link).path
+        if filename.startswith('current/'):
+            from serve_review import ASSETS
+            archive, member = ASSETS['/review/' + filename]
+            with zipfile.ZipFile(ROOT / archive) as package:
+                if package.getinfo(member).file_size <= 0:
+                    raise ValueError(link)
+            continue
         if not (REVIEW / filename).is_file():
             raise FileNotFoundError(link)
     blob = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')

@@ -29,8 +29,8 @@ def geometry(root, ramp=False):
     ).read_bytes()
     work = root / "thermal-check"
     dims, masks = measurement(files, work)
-    r3 = ramp and b"TPS22997RYZR" in files[CPL_NAME]
-    assert dims["STEP_unchanged_bounds"] == (294 if r3 else 292 if ramp else 289)
+    r4 = ramp and b"TPS22997RYZR" in files[CPL_NAME]
+    assert dims["STEP_unchanged_bounds"] == (294 if r4 else 292 if ramp else 289)
     assert dims["B_Mask_aperture_gap_mm"] == {"C151": 0.48, "U45": 0.645}
     (work / "geometry.json").write_text(json.dumps(dims, indent=2) + "\n", encoding="utf8")
     (work / "location.svg").write_bytes(
@@ -43,7 +43,7 @@ def validate(root, cli, python, ramp=False):
     from stage_a3_ntc_c24 import check, generate
 
     base = root / "local"
-    r3 = ramp and b"TPS22997RYZR" in (base / "net.xml").read_bytes()
+    r4 = ramp and b"TPS22997RYZR" in (base / "net.xml").read_bytes()
     proof = root / "thermal-check"
     proof.mkdir(exist_ok=True)
 
@@ -65,7 +65,7 @@ def validate(root, cli, python, ramp=False):
     }
     if ramp:
         report["scope"] = (
-            ("NTC-RAMP-R3" if r3 else "NTC-RAMP-R2")
+            ("NTC-RAMP-R4" if r4 else "NTC-RAMP-R2")
             + ". Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
         )
     with TemporaryDirectory(dir=root) as tmp:
@@ -100,7 +100,7 @@ def validate(root, cli, python, ramp=False):
         for folder, change in [(base, False), (work, True)]:
             xml = (folder / "net.xml").read_bytes()
             nets, parts = read_netlist(BytesIO(xml))
-            assert len(nets) == (433 if r3 else 431 if ramp else 429) and (pins is None or pins == nets)
+            assert len(nets) == (433 if r4 else 431 if ramp else 429) and (pins is None or pins == nets)
             pins = nets
             populations.append(parts)
             audit = inspect_a3(nets, parts, dnp_refs(xml), r173_rework=change, aux_trim=True, aux_ramp=ramp)
@@ -130,7 +130,7 @@ def validate(root, cli, python, ramp=False):
         a, b = populations
         assert a.keys() == b.keys() and [r for r in a if a[r] != b[r]] == ["R173"]
         a, b = positions(base), positions(work)
-        assert len(a) == (296 if r3 else 294 if ramp else 291) and b == {
+        assert len(a) == (296 if r4 else 294 if ramp else 291) and b == {
             **a,
             "R173": dict(a["R173"], Val="71.5k 0.1%"),
         }
@@ -148,7 +148,7 @@ def validate(root, cli, python, ramp=False):
                     )
                 )
             }
-        assert len(placed) == (294 if r3 else 292 if ramp else 289) and placed == {
+        assert len(placed) == (294 if r4 else 292 if ramp else 289) and placed == {
             k: v for k, v in a.items() if k not in ("J1", "J2")
         }
         files = [p.name for p in (base / "CAM").iterdir() if p.suffix in (".drl", ".gbr")]

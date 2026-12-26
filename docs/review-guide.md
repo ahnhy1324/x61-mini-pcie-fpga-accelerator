@@ -1,6 +1,10 @@
 # 통합 설계 검토 화면 안내
 
-[최신 B1.12 지그와 R2](../review/index.html#b1-delay)에서 전원 상승 기울기·훈련 시간·충전 조건을 바꿉니다. 지그 ZIP의 단일 PDF는 2쪽에서 U3, 7쪽에서 U6와 U23을 확인합니다. [전류 한도와 계측 절차](manufacturing/b1-12-mini-delay.md)를 함께 확인하세요. 아래 B1.11 선택기는 이전 설계 비교용입니다.
+저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [로컬 검토 화면](http://127.0.0.1:8765/review/index.html#ntc-r4)을 연다. 최신 카드와 지그의 회로도, R173 위치도, STEP은 각각의 설계 ZIP에서 직접 읽는다. ‘R4 전체 기판’을 펼쳐 양면 CAD 대조, BGA 정합, 거버·드릴 레이어 17개를 선택하고 확대할 수 있다. 별도 복사본은 만들지 않는다. 서버 없이 `review/index.html`을 열어도 비교 화면과 ZIP 다운로드는 사용할 수 있다.
+
+[A3 R4와 B1.12](../review/index.html#ntc-r4)에서 기동 조건을 바꾸면 지그의 500 mA 한도와 리셋 시점까지 남은 여유를 볼 수 있습니다. 그 아래 전원·접지 그림은 같은 배율로 복원한 R3와 R4 거버입니다. 저항 50%, 3 µF, 리플 10 mV를 선택한 뒤 용량을 4 µF로 올려 AUX 상한 여유 변화를 확인합니다. [회로도와 검증 자료](manufacturing/a3-ntc-r4.md)
+
+[이전 R2와 B1.12 지그](../review/index.html#b1-delay)에서 전원 상승 기울기·훈련 시간·충전 조건을 바꿉니다. 지그 ZIP의 단일 PDF는 2쪽에서 U3, 7쪽에서 U6와 U23을 확인합니다. [전류 한도와 계측 절차](manufacturing/b1-12-mini-delay.md)를 함께 확인하세요. 아래 B1.11 선택기는 이전 설계 비교용입니다.
 
 [B1.11 회로도 선택기](../review/index.html#b1-11-cem-release)에서 지그 통합 1.5 nF와 시험 10 nF를 선택하면 같은 쪽의 회로도와 PDF·ZIP 링크가 함께 바뀝니다. 7쪽은 U6와 C12, 2쪽은 U3와 소켓 리셋, 8쪽은 일반 PCIe 리셋입니다. [측정 위치 그림](../review/index.html#b1-mini-startup)을 눌러 상면 부품과 패드를 확대할 수 있습니다.
 

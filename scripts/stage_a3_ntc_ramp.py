@@ -16,11 +16,11 @@ PART = "TPS22998RYZR"
 NAME = "TI_RYZ0010A_1.5x2.0_P0.5"
 
 
-def land(folder, r3=False):
-    from route_a3_ntc_r3 import SWITCH
+def land(folder, r4=False):
+    from route_a3_ntc_r4 import SWITCH
 
-    device = SWITCH if r3 else PART
-    source = "SLVSGT0 p25" if r3 else "SLVSG05A p22"
+    device = SWITCH if r4 else PART
+    source = "SLVSGT0 p25" if r4 else "SLVSG05A p22"
     s = f'''(footprint "{NAME}" (version 20241229) (generator "pcbnew") (layer "F.Cu")
     (descr "TI RYZ0010A, 4226834/B, {source}. NSMD")
     (attr smd) (solder_mask_margin 0.05)
@@ -63,13 +63,14 @@ def via(b, net, x, y, size=0.39, hole=0.15):
     b.Add(v)
 
 
-def route(b, folder, r3=False):
+def route(b, folder, r4=False):
     b.Add(pcb.NETINFO_ITEM(b, OUT))
     b.Add(pcb.NETINFO_ITEM(b, GATE))
     find = b.FindFootprintByReference
     trim = find("R180")
-    trim.SetValue("316k 1%")
-    trim.GetFieldByName("MPN").SetText("RC0201FR-07316KL")
+    if not r4:
+        trim.SetValue("316k 1%")
+        trim.GetFieldByName("MPN").SetText("RC0201FR-07316KL")
     for r, x in [("C17", 124.64), ("C18", 126.16)]:
         c = find(r)
         c.SetPosition(mm((x, xy(c.GetPosition())[1])))
@@ -152,7 +153,7 @@ def route(b, folder, r3=False):
         item.FindPadByNumber("1").SetNet(b.FindNet(n1))
         item.FindPadByNumber("2").SetNet(b.FindNet(n2))
     find("C93").Reference().SetVisible(False)
-    u = land(folder, r3)
+    u = land(folder, r4)
     u.SetFPID(pcb.LIB_ID("x61", NAME))
     u.SetReference("U46")
     u.SetValue(PART)
@@ -270,10 +271,11 @@ def route(b, folder, r3=False):
         (127.48, 81.7),
         (128.74, 81.7),
     )
-    if r3:
-        from route_a3_ntc_r3 import route_r3
+    if r4:
+        from route_a3_ntc_r4 import improve, route_r4
 
-        route_r3(b)
+        route_r4(b)
+        improve(b)
     b.BuildConnectivity()
     fill_zones_guarded(b)
 
@@ -325,10 +327,10 @@ def fit_r2(raw, stem, board):
     return raw[:start] + block + raw[stop:]
 
 
-def schematic(folder, b, r3=False):
-    from route_a3_ntc_r3 import SWITCH, update_r14
+def schematic(folder, b, r4=False):
+    from route_a3_ntc_r4 import SWITCH, update_r14
 
-    part = SWITCH if r3 else PART
+    part = SWITCH if r4 else PART
     from stage_a3_ntc_aux_trim import uid
     from stage_card_direct_monitor import set_board_field
 
@@ -343,11 +345,28 @@ def schematic(folder, b, r3=False):
     for f in folder.glob("*.kicad_sch"):
         raw = f.read_text(encoding="utf8").replace("NTC-AUX-EVAL", "NTC-RAMP-R2")
         raw = fit_r2(raw, f.stem, b)
-        if r3:
-            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R3")
+        if r4:
+            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R4")
             if f.stem == "power":
                 raw = update_r14(raw, b)
-        if f.stem == "power":
+            elif f.stem == "filters":
+                # The C23 effective capacitance sets the AUX unload margin.
+                c17 = b.FindFootprintByReference("C17")
+                c23 = b.FindFootprintByReference("C23")
+                assert c23.GetFPIDAsString() == c17.GetFPIDAsString() and c17.GetValue() == c23.GetValue()
+                start = raw.index('(property "Reference" "C23"')
+                stop = raw.index("(instances ", start)
+                labels = []
+                for field in ("Manufacturer", "MPN", "Datasheet", "HeightMax_mm"):
+                    value = c17.GetFieldByName(field).GetText()
+                    assert value and f'(property "{field}"' not in raw[start:stop]
+                    set_board_field(c23, field, value)
+                    key = "HeightMax" if field == "HeightMax_mm" else field
+                    labels.append(
+                        f'(property "{key}" "{value}" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))'
+                    )
+                raw = raw[:stop] + "\n".join(labels) + "\n" + raw[stop:]
+        if f.stem == "power" and not r4:
             assert raw.count("348k 1%") == raw.count("RC0201FR-07348KL") == 1
             raw = (
                 raw.replace("348k 1%", "316k 1%")
@@ -374,7 +393,7 @@ def schematic(folder, b, r3=False):
         ("CT", "input", 5),
         ("ON", "input", 8),
     ]
-    if r3:
+    if r4:
         pins[3] = ("PG", "open_collector", 2)
         pins[5] = ("QOD", "passive", -4)
         pins[6] = ("VOUT", "power_out", -1)
@@ -458,7 +477,7 @@ def schematic(folder, b, r3=False):
     symbol("C172", "Device:C", 79, 209, 0, 83, 208)
     line((43, 201), (58, 201))
     label(43, 201, EN)
-    if r3:
+    if r4:
         symbol("R184", "Device:R", 65, 209, 0, 69, 208)
         symbol("C173", "Device:C", 155, 209, 0, 159, 208)
         line((64, 201), (65, 201), (79, 201), (115, 201))
@@ -470,7 +489,7 @@ def schematic(folder, b, r3=False):
         line((64, 201), (79, 201), (115, 201))
     join(79, 201)
     line((79, 201), (79, 206))
-    if r3:
+    if r4:
         line((79, 212), (79, 216), (146, 216), (155, 216), (155, 212))
         line((139, 201), (146, 201), (146, 216))
         join(146, 216)
@@ -491,7 +510,7 @@ def schematic(folder, b, r3=False):
     (pin "1" (uuid "{uid("ramp/flag/1")}"))(instances(project "x61_accel"(path "{parent}"(reference "#FLG0460")(unit 1)))))'''
     rows.append(flag)
     line((95, 186), (108, 186), (115, 186))
-    if r3:
+    if r4:
         line((108, 186), (108, 189), (108, 192), (115, 192))
         line((108, 189), (115, 189))
         join(108, 186, 189)
@@ -510,7 +529,7 @@ def schematic(folder, b, r3=False):
     note(177, 179, "Bench checks   /   U5 and U46", 1.35, True)
     note(177, 185, "Keep C17, C18 and feedback at U5. TP10 now measures the switched side.")
     note(177, 190, "R14 pulls PG_AUX up to IO_1V8. R183 limits discharge current into U5.")
-    if r3:
+    if r4:
         note(177, 195, "C173 sets the slew rate. Use a 50 V C0G part. PG pin 4 is unused.")
         note(177, 205, "R184 sets the OFF level. Verify both PG_AUX and AUX_GATE.")
         note(177, 210, "Pin 6 discharges TP10. Check a restart after an interrupted ramp.")
@@ -520,7 +539,7 @@ def schematic(folder, b, r3=False):
     path.write_text(src.rsplit(")", 1)[0] + "\n".join(rows) + "\n)\n", encoding="utf8", newline="\n")
 
 
-def extract_copper(path, r3=False):
+def extract_copper(path, r4=False):
     import numpy as np
     from check_a3_ntc_slot import extract
     from extract_a3_ntc_aux import GROUND, MODELS, RAILS, ground_rows, solve
@@ -528,7 +547,7 @@ def extract_copper(path, r3=False):
     board = pcb.LoadBoard(str(path))
     xml = path.with_name("net.xml").read_bytes()
     ground = " ".join([*ground_rows(xml), "R180.2", "R181.2", "R182.2", "C172.2", "U46.5"])
-    if r3:
+    if r4:
         ground += " R184.2 C173.2"
     meshes = {}
     for label, (area, tol) in MODELS.items():
@@ -538,12 +557,12 @@ def extract_copper(path, r3=False):
             if rail != RAW:
                 m[rail] = solve(board, path, rail, src, dst, area / 2)
         a = solve(
-            board, path, RAW, "L3.2", "C17.1 C18.1 R11.1 U46.2 U46.3" + ("" if r3 else " U46.4"), area / 2
+            board, path, RAW, "L3.2", "C17.1 C18.1 R11.1 U46.2 U46.3" + ("" if r4 else " U46.4"), area / 2
         )
-        d = solve(board, path, OUT, "U46.7 U46.8" if r3 else "U46.6 U46.7 U46.8", "FB1.1 FB2.1", area / 2)
+        d = solve(board, path, OUT, "U46.7 U46.8" if r4 else "U46.6 U46.7 U46.8", "FB1.1 FB2.1", area / 2)
         # Tie only the VIN lands through the package. Exclude PG, VBIAS and QOD.
         z = np.array(a["mOhm"])
-        port = np.zeros((5 if r3 else 6, 4))
+        port = np.zeros((5 if r4 else 6, 4))
         port[:3, :3] = np.eye(3)
         port[3:, 3] = 1
         common = np.linalg.inv(port.T @ np.linalg.solve(z, port))
@@ -565,7 +584,7 @@ def extract_copper(path, r3=False):
     )
 
 
-def stage(folder, cli, r3=False):
+def stage(folder, cli, r4=False):
     with ZipFile(RFQ.parent / "A3-NTC-AUX-ENGINEERING.zip") as src:
         for k in src.namelist():
             if k.startswith("Hardware/Card/") and not k.endswith("/"):
@@ -574,9 +593,9 @@ def stage(folder, cli, r3=False):
                 p.write_bytes(src.read(k))
     fp = folder / "x61_accel.kicad_pcb"
     board = pcb.LoadBoard(str(fp))
-    route(board, folder, r3)
-    board.GetTitleBlock().SetRevision("A3 NTC RAMP R3 evaluation" if r3 else "A3 NTC RAMP R2 evaluation")
-    schematic(folder, board, r3)
+    route(board, folder, r4)
+    board.GetTitleBlock().SetRevision("A3 NTC RAMP R4 evaluation" if r4 else "A3 NTC RAMP R2 evaluation")
+    schematic(folder, board, r4)
     pro = fp.with_suffix(".kicad_pro")
     old = pro.read_bytes()
     pcb.SaveBoard(str(fp), board)
@@ -592,11 +611,11 @@ if __name__ == "__main__":
     ap.add_argument("folder", type=Path)
     ap.add_argument("--cli", type=Path, default=Path("kicad-cli"))
     ap.add_argument("--mesh", action="store_true")
-    ap.add_argument("--r3", action="store_true")
+    ap.add_argument("--r4", action="store_true")
     args = ap.parse_args()
     assert args.folder.resolve().is_relative_to(Path("build").resolve())
     ap_mesh = args.folder / "x61_accel.kicad_pcb"
     if args.mesh:
-        extract_copper(ap_mesh, args.r3)
+        extract_copper(ap_mesh, args.r4)
     else:
-        stage(args.folder, args.cli, args.r3)
+        stage(args.folder, args.cli, args.r4)
