@@ -207,7 +207,8 @@ def generate(path, cli):
     )
 
 
-def verify_cam(path, updated=frozenset(), added=None):
+def verify_cam(path, updated=frozenset(), added=None, moves=None):
+    moves = moves or {}
     added = added or {}
     import csv
     from io import BytesIO, StringIO
@@ -245,10 +246,19 @@ def verify_cam(path, updated=frozenset(), added=None):
             for r in rows(z.read("CAM/A3-NTC-all-via-process.csv"))
         }
     vias, overlap = via_bores_in_lands(board)
+    assert moves.keys() <= old
+    old = {moves.get(p, p) for p in old}
     assert old - set(vias) == {(108.3, 73.725)} and set(vias) < old
     coords = set()
     for r in filled:
         pos = float(r["CAD X mm"]), float(r["CAD Y mm"])
+        if pos in moves:
+            pos = moves[pos]
+            # Every relocated filled hole is exactly on the 1 um Excellon grid.
+            assert all(x == round(x, 3) for x in pos)
+            r["CAD X mm"], r["CAD Y mm"] = pos
+            r["CAM X mm"], r["CAM Y mm"] = pos[0], -pos[1]
+        r["Cu OD mm"] = pcb.ToMM(vias[pos].GetWidth(pcb.F_Cu))
         coords.add(pos)
         r["SMT lands"] = r["SMT lands"].replace("B.Cu C82.1", "B.Cu C24.1")
         if pos in overlap:

@@ -8,7 +8,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
 
-**[AUX 전원 시험판 검토](review/index.html#ntc-aux)**에서 U5·U20 분압, FB1·2, C17·18과 C24 배치를 함께 수정했습니다. 계산상 576개 조합의 최소 상한 여유는 0.61 mV입니다. B1 기동 요구량은 용량 가정에 따라 492.4 mA와 559.0 mA로 갈려 실측 전 제작을 보류합니다. [KiCad·PDF·STEP·CAM ZIP](review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
+**[AUX 전원 시험판 검토](review/index.html#ntc-aux)**에서 U5·U20 분압, FB1·2, C17·18과 C24 배치를 함께 수정했습니다. [비아 수정 2판](review/index.html#aux-vias)은 8층을 유지하고 비아 264개의 랜드와 BGA 접지를 보강했습니다. 576개 조합의 최소 전압 상한 여유는 0.618 mV입니다. B1 기동 요구량은 용량 가정에 따라 492.4 mA와 559.0 mA로 갈려 실측 전 제작을 보류합니다. [KiCad·PDF·STEP·CAM ZIP](review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
 
 **첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
 

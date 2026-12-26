@@ -6,6 +6,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 import pcbnew as pcb
+from reinforce_a3_ntc_aux import MOVES, reinforce
 from route_card_a3 import fill_zones_guarded, track_key
 from stage_a3_ntc_c24 import check, generate, stage, trial_mesh, verify_cam
 from stage_card_direct_monitor import draw, mm
@@ -240,6 +241,13 @@ def edit(path):
     fill_zones_guarded(b)
     tracks = {t.m_Uuid.AsString(): track_key(t) for t in b.GetTracks()}
     assert all(tracks[k] == v for k, v in keep.items())
+    prior = path.parent.parent / "before" / path.name
+    prior.parent.mkdir(exist_ok=True)
+    pcb.SaveBoard(str(prior), b)
+    reinforce(b)
+    b.GetTitleBlock().SetRevision("A3 NTC AUX evaluation / via revision 2")
+    b.BuildConnectivity()
+    fill_zones_guarded(b)
     project = path.with_suffix(".kicad_pro")
     backup = project.read_bytes()
     try:
@@ -261,6 +269,6 @@ if __name__ == "__main__":
         check(target, args.cli)
     if args.only in (None, "cam"):
         generate(target, args.cli)
-        verify_cam(target, UPDATED, ADDED)
+        verify_cam(target, UPDATED, ADDED, moves=MOVES)
     if args.only in (None, "mesh"):
         trial_mesh(target, [key + ".2" for key in ADDED])

@@ -312,7 +312,10 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
         ref, pin = name.split(".")
         return pcb.ToMM(board.FindFootprintByReference(ref).FindPadByNumber(pin).GetPosition())
 
-    for d in meta.values():
+    from extract_a3_ntc_aux import sense_routes
+
+    for rail, d in meta.items():
+        d["sense"] = sense_routes(board, rail)
         for cap, val in d["pad_distances_mm"].items():
             for ball in val:
                 val[ball] = math.dist(at(cap), at(ball))

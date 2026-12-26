@@ -130,6 +130,7 @@ def dfm(root, files):
     import pcbnew as pcb
     from build_a3_ntc_signal_drills import proximity
     from check_a3_drill_envelope import digest, measure
+    from check_a3_ntc_aux_vias import verify
     from check_a3_ntc_process import csv_text, via_bores_in_lands
 
     files["Checks/A3-NTC-process-review.json"] = json.dumps(
@@ -161,11 +162,16 @@ def dfm(root, files):
     gap = min(float(r["gap + 32um"]) for r in records)
     print("Min ring, gap", minimum, gap, flush=True)
     assert minimum - 0.020 >= 0.0762 and gap >= 0.1524
+    verify(root, files, records)
     files["Checks/C24-trial-via-process.csv"] = table.read_bytes()
     files["Checks/C24-trial-mask.csv"] = csv_text(evidence)
 
 
-def package(root):
+def package(root, cli=Path("kicad-cli")):
+    from render_a3_ntc_aux_vias import ART
+    from render_a3_ntc_aux_vias import draw as draw_vias
+
+    draw_vias(root, cli)
     src = root / "local"
     step = root / "step"
     draw(src / "CAM-review.zip")
@@ -209,6 +215,7 @@ def package(root):
         (DEST, "Drawings/" + DEST.name),
         (pic, "Drawings/" + pic.name),
         (OUTPUT, "Drawings/" + OUTPUT.name),
+        (ART, "Drawings/" + ART.name),
     ):
         out[member] = path.read_bytes()
     stats = json.loads(out["Checks/cam-check.json"])
@@ -227,6 +234,7 @@ def package(root):
     assert json.loads(out["Checks/step-check.json"])["total"] == 289
     assert json.loads(out["Checks/a3-ntc-aux-trim.json"])["revision"] == "NTC-AUX-EVAL"
     out["README.txt"] = b"""A3 NTC AUX ENGINEERING EVALUATION ONLY / NOT RELEASED FOR FABRICATION
+Via revision 2. See Checks/a3-ntc-aux-vias.json and Checks/AUX-via-changes.csv.
 Base assembly only. Do not mix with the A3 NTC RFQ, the small-lot option or timing trials.
 Unpack the whole archive before opening Hardware/Card/x61_accel.kicad_pro in KiCad 9.
 Use Drawings/AUX-trial.pdf sheets 2, 5, 6, 14 and 15. See Checks/a3-ntc-aux-trim.json.
@@ -258,4 +266,4 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.step_python:
         models(args.root, args.cli, args.step_python, trim=True)
-    package(args.root)
+    package(args.root, args.cli)

@@ -1,0 +1,153 @@
+{
+  "revision": "NTC-AUX-EVAL / via revision 2",
+  "before": {
+    "traces": 4842,
+    "unsupported_ends": 6,
+    "below_100um": 304,
+    "below_50um": 133,
+    "sharp_joins": 1,
+    "overlaps": 1
+  },
+  "after": {
+    "traces": 4785,
+    "unsupported_ends": 0,
+    "below_100um": 250,
+    "below_50um": 88,
+    "sharp_joins": 0,
+    "overlaps": 0
+  },
+  "fast_items": 188,
+  "pads": 1433,
+  "flashes": {
+    "F.Cu": 656,
+    "In1.Cu": 656,
+    "In2.Cu": 656,
+    "In3.Cu": 656,
+    "In4.Cu": 656,
+    "In5.Cu": 656,
+    "In6.Cu": 656,
+    "B.Cu": 656
+  },
+  "vias": 656,
+  "expanded": 264,
+  "edits": 735,
+  "moved": 23,
+  "max_shift_um": 15.0,
+  "moved_in_pad": 6,
+  "bore_overlap": 172,
+  "tool_added_um": {
+    "32": {
+      "old_below": 0,
+      "below": 0,
+      "old_min_um": 76.5,
+      "min_um": 80.82471,
+      "ring_at_mm": [
+        119.598477,
+        79.486522
+      ],
+      "gap_um": 232.65724
+    },
+    "40": {
+      "old_below": 264,
+      "below": 0,
+      "old_min_um": 72.5,
+      "min_um": 76.82471,
+      "ring_at_mm": [
+        119.598477,
+        79.486522
+      ],
+      "gap_um": 228.65724
+    },
+    "50": {
+      "old_below": 437,
+      "below": 437,
+      "old_min_um": 67.5,
+      "min_um": 71.82471,
+      "ring_at_mm": [
+        119.598477,
+        79.486522
+      ],
+      "gap_um": 223.65724
+    }
+  },
+  "radial_loss_um": 20,
+  "threshold_um": 76.2,
+  "planes": {
+    "contiguous": {
+      "In1.Cu": 1,
+      "In6.Cu": 1
+    },
+    "windows": 61,
+    "pcie_refclk": 18,
+    "ground_missing_outside_launch_mm": 0.0,
+    "centerline_increases": 0,
+    "remaining_gaps": [
+      {
+        "net": "KELVIN_AUX_2V5",
+        "layer": "F.Cu",
+        "mm": 1.5737032
+      },
+      {
+        "net": "KELVIN_IO_1V8",
+        "layer": "F.Cu",
+        "mm": 0.3500716
+      },
+      {
+        "net": "KELVIN_IO_1V8",
+        "layer": "In4.Cu",
+        "mm": 0.5120955
+      },
+      {
+        "net": "KELVIN_RX_1V1",
+        "layer": "F.Cu",
+        "mm": 1.5151764
+      },
+      {
+        "net": "KELVIN_SERDES_1V1",
+        "layer": "F.Cu",
+        "mm": 1.1555935
+      },
+      {
+        "net": "KELVIN_SERDES_2V5",
+        "layer": "F.Cu",
+        "mm": 0.9917113
+      },
+      {
+        "net": "KELVIN_TX_1V1",
+        "layer": "F.Cu",
+        "mm": 1.0843901
+      },
+      {
+        "net": "SENSE_IO_1V8",
+        "layer": "B.Cu",
+        "mm": 0.2918772
+      },
+      {
+        "net": "SENSE_SERDES_2V5",
+        "layer": "F.Cu",
+        "mm": 0.2207464
+      },
+      {
+        "net": "SENSE_SERDES_2V5",
+        "layer": "In5.Cu",
+        "mm": 2.0516328
+      },
+      {
+        "net": "SENSE_SERDES_2V5",
+        "layer": "In4.Cu",
+        "mm": 5.8515354
+      },
+      {
+        "net": "SENSE_VIN_PROTECTED",
+        "layer": "B.Cu",
+        "mm": 2.2451505
+      }
+    ],
+    "switch_min_mm": 0.3070966,
+    "review_topics": [
+      "VOS_near_switching_inductor",
+      "nonadjacent_ground_projection_gap",
+      "reference_centerline_gap"
+    ]
+  }
+}

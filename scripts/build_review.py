@@ -85,6 +85,8 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-AUX-ENGINEERING.zip') as trial:
             for file, member in (
                 ('docs/data/a3-ntc-aux-trim.json', 'Checks/a3-ntc-aux-trim.json'),
+                ('docs/data/a3-ntc-aux-vias.json', 'Checks/a3-ntc-aux-vias.json'),
+                ('review/a3-ntc-push-pull/A3-NTC-AUX-vias.svg', 'Drawings/A3-NTC-AUX-vias.svg'),
                 ('docs/data/a3-ntc-aux-pdn.json', 'Checks/a3-ntc-aux-pdn.json'),
                 ('docs/manufacturing/a3-ntc-aux-pdn.md', 'docs/manufacturing/a3-ntc-aux-pdn.md'),
                 ('review/a3-ntc-push-pull/A3-NTC-AUX-details.svg', 'Drawings/A3-NTC-AUX-details.svg'),
@@ -94,6 +96,7 @@ def write_index(data):
                 if trial.read(member) != (ROOT / file).read_bytes():
                     raise ValueError(f'AUX layout or analysis changed, rebuild {member}')
             data['ntcTrim'] = json.loads(trial.read('Checks/a3-ntc-aux-trim.json'))
+            data['ntcAuxVias'] = json.loads(trial.read('Checks/a3-ntc-aux-vias.json'))
             data['ntcAux'] = json.loads(trial.read('Checks/a3-ntc-aux-pdn.json'))
         from check_a3_thermal_captures import NTC_PROFILES, TARGET
         if ntc.read('Checks/check_a3_thermal_captures.py') != (ROOT / 'scripts/check_a3_thermal_captures.py').read_bytes():

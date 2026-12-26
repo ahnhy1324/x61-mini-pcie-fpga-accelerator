@@ -73,6 +73,20 @@ def extract(label, mode):
         return {rail: solve(b, path, rail, src, dst, area / 2) for rail, (src, dst) in RAILS.items()}
 
 
+def sense_routes(board, n):
+    links = {}
+    for prefix in ("KELVIN_", "SENSE_"):
+        routes = [q for q in board.GetTracks() if q.GetNetname() == prefix + n]
+        tracks = [q for q in routes if q.Type() != pcb.PCB_VIA_T]
+        # Conservative series length bound. Include pin escape and
+        # tee stubs. 3 mOhm per via covers a full 1 mm barrel.
+        length = sum(q.GetLength() / 1e6 for q in tracks)
+        ohm = sum(q.GetLength() / q.GetWidth() * 2.1643958e-8 / (0.95 * 24.9e-6) for q in tracks)
+        vias = len(routes) - len(tracks)
+        links[prefix.rstrip("_")] = {"mm": length, "vias": vias, "route_mOhm": 1000 * ohm + 3 * vias}
+    return links
+
+
 def verify(board, z):
     meta = {}
     for prefix in ("", "Small-Lot/"):
@@ -128,16 +142,7 @@ def verify(board, z):
         body = RAILS[n][1].split()
         load = [q for q in body if q.startswith("U1.")]
         distance = {q: {t: math.dist(xy(q), xy(t)) for t in load} for q in body if q.startswith("C")}
-        links = {}
-        for prefix in ("KELVIN_", "SENSE_"):
-            routes = [q for q in board.GetTracks() if q.GetNetname() == prefix + n]
-            tracks = [q for q in routes if q.Type() != pcb.PCB_VIA_T]
-            # Conservative series length bound. Include pin escape and
-            # tee stubs. 3 mOhm per via covers a full 1 mm barrel.
-            length = sum(q.GetLength() / 1e6 for q in tracks)
-            ohm = sum(q.GetLength() / q.GetWidth() * 2.1643958e-8 / (0.95 * 24.9e-6) for q in tracks)
-            vias = len(routes) - len(tracks)
-            links[prefix.rstrip("_")] = {"mm": length, "vias": vias, "route_mOhm": 1000 * ohm + 3 * vias}
+        links = sense_routes(board, n)
         meta[n] = {"tap": anchor, "nt": tie, "pad_distances_mm": distance, "sense": links}
     return meta
 
