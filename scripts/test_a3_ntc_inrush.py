@@ -83,6 +83,49 @@ class Startup(unittest.TestCase):
                 screen(StringIO(), r, e, m)
 
 
+class RampCapture(unittest.TestCase):
+    def test_cold_start_limits(self):
+        from check_a3_ntc_ramp_capture import COLUMNS, inspect
+
+        def case(peak=4.5, duration=1600, vcca=2100, enable=4250, early=False):
+            buf = StringIO()
+            w = csv.writer(buf)
+            w.writerow(COLUMNS)
+            for t in range(-150, 8200):
+
+                def ramp(edge, width, top, t=t):
+                    return top * max(0, min(1, (t - edge) / width))
+
+                output = ramp(4400, duration, 2.56)
+                w.writerow(
+                    [
+                        t,
+                        ramp(0, 100, 3.35),
+                        0 if t < 0 else peak,
+                        ramp(300, 700, 3.18),
+                        ramp(1200, 550, 1.854),
+                        ramp(2000, 550, 1.123),
+                        output,
+                        ramp(6750, 25, 1.854),
+                        ramp(2900, 1050, 2.56),
+                        ramp(1800 if early else enable, 200, 1.854),
+                        ramp(vcca, 500, 1.123),
+                        output,
+                    ]
+                )
+            buf.seek(0)
+            return inspect(buf, 10, 0.1, 0.05)
+
+        self.assertEqual(case()["verdict"], "WITHIN_SAMPLED_BUDGET")
+        self.assertEqual(case(peak=5.1)["verdict"], "HOLD")
+        self.assertIn("TP10 faster than 1.061 ms screen", case(duration=800)["issues"])
+        self.assertIn("ON possible before C18 reached 98%", case(early=True)["issues"])
+        self.assertIn("VCCAUXA present before VCCA settled", case(vcca=4700)["issues"])
+        self.assertIn("TP10 precharge before ON", case(enable=5200)["issues"])
+        with self.assertRaises(ValueError):
+            inspect(StringIO(",".join(COLUMNS) + "\n0,1,2\n"), 10, 0.1, 0.05)
+
+
 class Population(unittest.TestCase):
     def test_aux_trial_and_optional_thermal_rework(self):
         with ZipFile(A3_NTC_QUOTE.with_name("A3-NTC-AUX-ENGINEERING.zip")) as f:
@@ -120,8 +163,54 @@ class Population(unittest.TestCase):
             inspect_a3(nets, parts, dnp | {"R181"}, aux_trim=True)
         for row in data["sequential_option"]["sources"].values():
             self.assertLess(row["nominal"]["split_peak_mA"], row["nominal"]["if_overlap_mA"])
-        self.assertLess(data["trial_inrush"]["base"]["B1"]["bias_22u"]["source_demand_A"], .5)
-        self.assertGreater(data["trial_inrush"]["base"]["B1"]["nominal"]["source_demand_A"], .5)
+        self.assertLess(data["trial_inrush"]["base"]["B1"]["bias_22u"]["source_demand_A"], 0.5)
+        self.assertGreater(data["trial_inrush"]["base"]["B1"]["nominal"]["source_demand_A"], 0.5)
+
+    def test_ramp_assembly_and_rework(self):
+        with ZipFile(A3_NTC_QUOTE.with_name("A3-NTC-RAMP-EVAL.zip")) as z:
+            xml = z.read("Checks/net.xml")
+            power = json.loads(z.read("Checks/power-check.json"))
+            cam = json.loads(z.read("Checks/RAMP-checks.json"))
+            art = json.loads(z.read("Checks/RAMP-artwork.json"))
+            proof = json.loads(z.read("Checks/RAMP-R173.json"))
+            bom = list(csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode())))
+            cpl = list(csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())))
+            self.assertEqual(sum(k.endswith(".kicad_sch") for k in z.namelist()), 18)
+            self.assertEqual(sum(k.endswith(".pdf") for k in z.namelist()), 1)
+            self.assertIsNone(z.testzip())
+        nets, parts = read_netlist(BytesIO(xml))
+        dnp = dnp_refs(xml)
+        self.assertEqual(dnp, {"R1", "R2", "C166"})
+        self.assertEqual(len({r["Reference"] for r in bom}), 292)
+        self.assertEqual({r["Reference"]: r["Value"] for r in bom}, {r["Ref"]: r["Val"] for r in cpl})
+        self.assertEqual(len(nets), 431)
+        for rework in (False, True):
+            lot = dict(parts)
+            if rework:
+                lot["R173"] = ("71.5k 0.1%", parts["R173"][1], "RT0402BRD0771K5L")
+            check = inspect_a3(nets, lot, dnp, r173_rework=rework, aux_trim=True, aux_ramp=True)
+            self.assertEqual(
+                check["ntc_thermal_window"]["temperatures"],
+                proof["71k5" if rework else "57k6"]["temperatures"],
+            )
+        with self.assertRaises(ValueError):
+            inspect_a3(nets, parts, dnp, aux_trim=True)
+        for net, node in [("RAW_2V5", ("TP10", "1")), ("PG_AUX", ("U46", "10"))]:
+            with self.assertRaises(ValueError):
+                inspect_a3({**nets, net: nets[net] | {node}}, parts, dnp, aux_trim=True, aux_ramp=True)
+        self.assertEqual(cam["copper"]["conductors"], 424)
+        self.assertEqual(cam["opens"] + cam["shorts"] + cam["copper"]["unprobed_islands"], 0)
+        for layer in ("Cu", "Mask", "Paste"):
+            self.assertEqual(art["U1_F_" + layer + "_matched_centers_areas"], 381)
+            self.assertEqual(art["U46_F_" + layer + "_centers_sizes"], 10)
+        self.assertGreater(power["timing"]["separation_example_ms"], 0.07)
+        self.assertGreater(power["timing"]["completion"]["typ"]["vs_100ms"], 2)
+        self.assertLess(power["timing"]["completion"]["very_slow"]["vs_100ms"], 0)
+        for src in ("B1", "B1_75"):
+            cases = power["split"]["sources"][src]
+            self.assertLess(cases["rapid"]["split_peak_mA"], 500)
+            self.assertGreater(cases["nominal"]["if_overlap_mA"], 500)
+            self.assertGreater(cases["half_time"]["split_peak_mA"], 500)
 
     def test_mixed_populations(self):
         with ZipFile(A3_NTC_QUOTE) as f:

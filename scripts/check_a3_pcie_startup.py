@@ -247,12 +247,12 @@ SMALL_LOT_PARTS = {
 
 
 def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False, small_lot=False,
-               aux_trim=False):
+               aux_trim=False, aux_ramp=False):
     compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
     ntc = 'TH1' in parts
     mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
     if ntc:
-        if 'U42' in parts or 'U46' in parts:
+        if 'U42' in parts or ('U46' in parts and not aux_ramp):
             raise ValueError('Mixed A3 thermal protection assemblies')
         mpns = {ref: mpn for ref, mpn in mpns.items() if ref != 'U42'}
         mpns['U44'] = 'TPS3897ADRYR'
@@ -280,6 +280,19 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         if resistance(parts, ref) != expected:
             raise ValueError(f'{ref}: expected {expected} ohms')
     expected = dict(A3_NETS)
+    if aux_ramp:
+        if not ntc or not aux_trim or small_lot or dnp.intersection({'U46', 'C172', 'R183', 'R14'}):
+            raise ValueError('Ramp trial requires the complete NTC AUX assembly')
+        if resistance(parts, 'R14') != 100000:
+            raise ValueError('R14 must be the 100k PG pull-up')
+        for ref, mpn in {'U46': 'TPS22998RYZR', 'C172': 'GRM1555C1H682GE01D', 'R183': 'RC0201FR-074K7L'}.items():
+            if parts.get(ref, ('', '', ''))[2] != mpn:
+                raise ValueError(f'{ref} must be {mpn}')
+        expected.update({'RAW_2V5':'L3.2 R11.1 C15.1 C17.1 C18.1 U46.1 U46.2 U46.3 U46.4',
+                         'RAMP_2V5':'TP10.1 FB1.1 FB2.1 U46.6 U46.7 U46.8',
+                         '/filters/AUX_GATE':'R183.2 C172.1 U46.10', 'PG_AUX':'R14.2 U5.2 R183.1'})
+        require_pins(nets, 'GND', 'C172.2 U46.5 U46.9')
+        require_pins(nets, 'IO_1V8', 'R14.1')
     thermal_window = not ntc and ('U45' in parts or 'U46' in parts)
     if r173_rework and not aux_trim and (not ntc or any(
             parts[ref][2] != 'GRM0335C1H102JE01D' for ref in FAST_CT_REFS)):
@@ -313,6 +326,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         expected.update(THERMAL_WINDOW_PINS)
 
     exact_nets = A3_EXACT | THERMAL_WINDOW_PINS.keys() | NTC_ONLY_NETS.keys()
+    if aux_ramp:
+        exact_nets |= {'RAW_2V5', 'RAMP_2V5', '/filters/AUX_GATE', 'PG_AUX'}
     connections = {net: require_pins(nets, net, pins, exact=net in exact_nets)
                    for net, pins in expected.items()}
     spi_nets = dict(SPI_NETS)
@@ -341,7 +356,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     if aux_trim:
         if (not ntc or small_lot
                 or any(parts[r][2] != FAST_CT_MPN for r in FAST_CT_REFS)
-                or parts.get('R180', ('', '', ''))[2] != 'RC0201FR-07348KL'
+                or parts.get('R180', ('', '', ''))[2] != ('RC0201FR-07316KL' if aux_ramp else 'RC0201FR-07348KL')
                 or parts['R12'][2] != 'RNCF0402TKW3K09'
                 or dnp.intersection({'R180', 'R11', 'R12'})):
             raise ValueError('Expected the 330 pF AUX evaluation assembly')
@@ -349,7 +364,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         require_pins(nets, 'GND', 'R180.2 R12.2')
     fast_ct = any(parts[ref][2] == FAST_CT_MPN for ref in FAST_CT_REFS)
     if fast_ct and (not compact_flash or thermal_window):
-        raise ValueError('330 pF timer trial requires the compact-flash A3 without U46')
+        raise ValueError('330 pF timer trial requires the compact-flash A3 without a TPS3700 thermal window')
     downstream_nf, downstream_tolerance = (.330, .02) if fast_ct else (1, .05)
     timing_parts = {}
     for net, (pin, capacitors) in CAPACITORS.items():

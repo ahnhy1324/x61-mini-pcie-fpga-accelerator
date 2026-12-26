@@ -52,10 +52,10 @@ def operating_points(slot, builds, copper):
     return cases
 
 
-def startup(path, nets, parts):
+def startup(path, nets, parts, *, ramp=False):
     dnp = dnp_refs((path / "net.xml").read_bytes())
     assert dnp == {"R1", "R2", "C166"}
-    audit = inspect_a3(nets, parts, dnp, aux_trim=True)
+    audit = inspect_a3(nets, parts, dnp, aux_trim=True, aux_ramp=ramp)
     ct = 330 * (1 - 0.02 - 60 * 30e-6)
     assert ct > 220 and all(audit["timing_parts"][r]["capacitance_pf"] == 330 for r in FAST_CT_REFS)
     assert audit["timing_parts"]["C147"]["capacitance_pf"] == 2200
@@ -70,9 +70,12 @@ def startup(path, nets, parts):
     }
 
 
-def split_charge(nets, parts, report, slot, build):
-    """Counterfactual only. No switch on the released-for-review copper."""
-    assert nets["PG_AUX"] == {("U5", "2"), ("R14", "2")} and ("R14", "1") in nets["IO_1V8"]
+def split_charge(nets, parts, report, slot, build, *, ramp=False):
+    """Compare simultaneous charging with separately timed input and output banks."""
+    pg = {("U5", "2"), ("R14", "2")}
+    if ramp:
+        pg.add(("R183", "1"))
+    assert nets["PG_AUX"] == pg and ("R14", "1") in nets["IO_1V8"]
     assert parts["R14"][0] == "100k"
     banks = {}
     for rail in ("RAW_2V5", *RAILS):
@@ -94,7 +97,10 @@ def split_charge(nets, parts, report, slot, build):
     seed = np.zeros(7)
     seed[:4] = OVERHEAD / 4
     seed[:2] += np.array([volts["CORE"] * 0.3, volts["IO"] * 0.1]) / EFF
-    seed[3] += 3.6 * 0.000020
+    if ramp:
+        standby += 0.000020  # VBIAS draws from U5
+    else:
+        seed[3] += 3.6 * 0.000020
     out = {}
     for feed, (source, contact, rig) in FEEDS.items():
         solve = network(
@@ -144,6 +150,13 @@ def split_charge(nets, parts, report, slot, build):
         out[feed] = items
     # Extra time assumes no overlap and adds 100 us PG qualification and 31 us ON delay.
     # Do not use this to establish a guaranteed completion time.
+    if ramp:
+        return {
+            "banks_uF": banks,
+            "rise_typical_interpolated_ms": tr,
+            "R_on_drop_mV": amp * 7,
+            "sources": out,
+        }
     extra = 0.100 + 0.031 + tr / 0.8
     timer = report["startup"]["timer"]
     return {

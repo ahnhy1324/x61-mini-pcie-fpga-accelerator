@@ -1,0 +1,126 @@
+"""Calculate RC guards, staged charge and hot copper margins from the staged RAMP netlist."""
+
+import argparse
+import copy
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+from check_a3_ntc_aux_trim import (
+    RAILS,
+    layout_trial,
+    operating_points,
+    pulse,
+    read,
+    settings,
+    split_charge,
+    startup,
+    sweep,
+)
+from check_card_core_monitor_connectivity import read_netlist
+
+
+def delays(limits, rise, base):
+    io = limits["regulators_V"]["IO"]
+    # 1% + 200 ppm/K x 65 K on both resistors. C0G 2% + 30 ppm/K x 65 K.
+    rt, ct = 0.023, 0.02195
+    hi = io["maximum_dc"] + 0.008
+    lo = io["minimum_dc"] - 0.008
+
+    def case(start, supply, threshold, factor, cfactor, leak):
+        r = 104700 * factor
+        final = supply + leak * (100000 * 0.1e-6 + 104700 * 1e-6) * factor
+        assert start < threshold < final
+        return 1e3 * r * 6.8e-9 * cfactor * math.log((final - start) / (final - threshold))
+
+    # PG VOL under 1 mA, plus leakage through the 4k7 series resistor.
+    low = 0.4 + 4700 * (1 + rt) * 1e-6
+    first = case(low, hi, 0.765, 1 - rt, 1 - ct, 1)
+    typ = case(0, io["nominal"], 0.9, 1, 1, 0)
+    last = case(0, lo, 1.035, 1 + rt, 1 + ct, -1)
+    top = hi + (100000 * 0.1e-6 + 104700 * 1e-6) * (1 + rt)
+    sink = (top / 4700 + hi / 100000) / (1 - rt) * 1000
+    off = 1e3 * 4700 * (1 + rt) * 6.8e-9 * (1 + ct) * math.log((top - low) / (0.595 - low))
+    qod = 60 * 32.6 * 1.2 * 0.001 * math.log(10)
+    # Linear soft start 1.25 ms to 95%, check a 25% longer ramp and no PG blanking.
+    tail = 1.25 * 1.25 * 0.06 / 0.95
+    assert sink < 1 and first > tail
+    examples = {}
+    for k, factor, delay in [("typ", 1, typ), ("late", 1, last), ("slow", 1.5, last), ("very_slow", 2, last)]:
+        extra = 0.100 + delay + 0.031 + rise * factor / 0.8
+        examples[k] = {"additional_ms": extra, "end_example_ms": base + extra, "vs_100ms": 100 - base - extra}
+    return {
+        "RC_ms": [first, typ, last],
+        "assumed_low_V": low,
+        "sink_mA": sink,
+        "gate_off_ms": off,
+        "QOD_to_10_percent_ms": qod,
+        "raw_tail_ms": tail,
+        "separation_example_ms": first - tail,
+        "completion": examples,
+        "scope": "Sensitivity only. PG delay and switch rise time have typical data. QOD requires valid bias. No guaranteed 100 ms result.",
+    }
+
+
+def main(path):
+    nets, parts = read_netlist(path / "net.xml")
+    assert (
+        parts["R180"][0] == "316k 1%"
+        and parts["R183"][0] == "4.7k 1%"
+        and parts["C172"][0] == "6.8n 50V C0G 2%"
+    )
+    ports = read("a3-ntc-aux-ports")
+    slot, builds, stats = settings(316000, 332000)
+    report = {"revision": "NTC-RAMP-EVAL", "limits": stats}
+    report["startup"] = startup(path, nets, parts, ramp=True)
+    copper = json.loads((path / "trial-input.json").read_bytes())
+    report["input"] = operating_points(slot, builds, copper)
+    meshes, dc_rows = layout_trial(path, report, slot, builds, ports, (3090, 2000, 316000, 332000))
+    split = split_charge(nets, parts, report, slot, builds["base"], ramp=True)
+    report["split"] = split
+    report["timing"] = delays(
+        slot["base"]["limits"],
+        split["rise_typical_interpolated_ms"],
+        report["startup"]["timer"]["plus_full_33ms_ms"][-1],
+    )
+    print(report["timing"], flush=True)
+    report["unswitched_comparison_mA"] = {
+        k: v["nominal"]["source_demand_A"] * 1e3 for k, v in report.pop("trial_inrush")["base"].items()
+    }
+    for name in ("B1", "B1_75"):
+        q = split["sources"][name]
+        assert q["rapid"]["split_peak_mA"] < 500 < q["half_time"]["split_peak_mA"]
+    report["sweep"] = {}
+    for ron in (0, 7):
+        m = copy.deepcopy(meshes["fine"])
+        z = np.array(m["RAW_2V5"]["mOhm"])
+        z[3:, 3:] += ron - 7
+        m["RAW_2V5"]["mOhm"] = z.tolist()
+        sims = sweep(m)
+        assert len(sims) == 576
+        values = {}
+        for i, n in enumerate(RAILS):
+            row = dc_rows["fine"][n]
+            worst = np.max([v[i] for a, b, v in sims], axis=0)
+            edge = pulse(m, [3, 3], [15, 15], [390, 390], 0.004, 0.1)[i, 0]
+            values[n] = {
+                "unload_mV": worst[0],
+                "load_mV": worst[1],
+                "headroom_mV": row["upper_headroom_mV"] - worst[0],
+                "tap_margin_mV": row["floor_over_fall_mV"] - worst[2],
+                "edge_100ns_headroom_mV": row["upper_headroom_mV"] - edge,
+                "release_mV_at_7mOhm": row["dc"]["65"]["release_margin_mV"],
+            }
+            assert min(values[n].values()) > 0
+        print(ron, values, flush=True)
+        report["sweep"][str(ron)] = {"cases": len(sims), "rails": values}
+    (path / "power-check.json").write_text(
+        json.dumps(report, indent=1, allow_nan=False) + "\n", encoding="utf8"
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("path", type=Path)
+    main(p.parse_args().path)

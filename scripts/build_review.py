@@ -98,6 +98,15 @@ def write_index(data):
             data['ntcTrim'] = json.loads(trial.read('Checks/a3-ntc-aux-trim.json'))
             data['ntcAuxVias'] = json.loads(trial.read('Checks/a3-ntc-aux-vias.json'))
             data['ntcAux'] = json.loads(trial.read('Checks/a3-ntc-aux-pdn.json'))
+        with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-EVAL.zip') as ramp:
+            power=json.loads(ramp.read('Checks/power-check.json'))
+            cam=json.loads(ramp.read('Checks/RAMP-checks.json'))
+            if (cam['net_count'],cam['installed'],cam['opens'],cam['shorts'])!=(431,292,0,0):
+                raise ValueError('RAMP assembly does not match the review')
+            data['ntcRamp']={'timing':power['timing'],'split':power['split'],'sweep':power['sweep']}
+            for ext in ('-top.png','-bottom.png','.svg'):
+                if ramp.read('Drawings/'+('RAMP.svg' if ext=='.svg' else ext[1:]))!=(ntc_dir/('A3-NTC-RAMP'+ext)).read_bytes():
+                    raise ValueError('RAMP drawings changed, regenerate the review')
         from check_a3_thermal_captures import NTC_PROFILES, TARGET
         if ntc.read('Checks/check_a3_thermal_captures.py') != (ROOT / 'scripts/check_a3_thermal_captures.py').read_bytes():
             raise ValueError('Reconcile RFQ and review thermal limits')

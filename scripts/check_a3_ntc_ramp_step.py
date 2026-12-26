@@ -1,0 +1,106 @@
+"""Build a conservative U46 fit envelope and compare the populated STEP to the AUX trial."""
+
+import argparse
+import json
+import math
+import shutil
+import subprocess
+from pathlib import Path
+from zipfile import ZipFile
+
+from check_a3_ntc_step_drills import measure
+from OCP.BRepAlgoAPI import BRepAlgoAPI_Cut
+from OCP.BRepPrimAPI import BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder
+from OCP.gp import gp_Ax2, gp_Dir, gp_Pnt
+from OCP.IFSelect import IFSelect_RetDone
+from OCP.STEPControl import STEPControl_AsIs, STEPControl_Writer
+
+
+def build(root, cli):
+    folder = root / "step"
+    board = folder / "Hardware/Card/x61_accel.kicad_pcb"
+    board.parent.mkdir(parents=True, exist_ok=True)
+    for ext in ("kicad_pcb", "kicad_pro"):
+        shutil.copyfile(root / "local" / board.with_suffix("." + ext).name, board.with_suffix("." + ext))
+    with ZipFile("review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip") as z:
+        for k in z.namelist():
+            if k.startswith("review/3d/vendor/"):
+                z.extract(k, folder)
+        (folder / "aux.step").write_bytes(z.read("Assembly/AUX-trial.step"))
+    # RYZ0010A 4226834/B. The pocket denotes pin one. Z=0 is the seating plane.
+    body = BRepPrimAPI_MakeBox(gp_Pnt(-0.8, -1.05, 0), 1.6, 2.1, 0.8).Shape()
+    marker = BRepPrimAPI_MakeCylinder(gp_Ax2(gp_Pnt(-0.52, 0.75, 0.76), gp_Dir(0, 0, 1)), 0.105, 0.06).Shape()
+    envelope = BRepAlgoAPI_Cut(body, marker).Shape()
+    w = STEPControl_Writer()
+    w.Transfer(envelope, STEPControl_AsIs)
+    assert w.Write(str(folder / "review/3d/vendor/RYZ0010A-envelope.step")) == IFSelect_RetDone
+    subprocess.run(
+        [
+            cli,
+            "pcb",
+            "export",
+            "step",
+            "--force",
+            "--cut-vias-in-body",
+            "--no-dnp",
+            "--subst-models",
+            "-o",
+            folder / "ramp.step",
+            board,
+        ],
+        check=True,
+    )
+    a, b = [measure(folder / (k + ".step")) for k in ("aux", "ramp")]
+    extra = {"U46", "R183", "C172"}
+    assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
+    moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
+    assert moved == {"C17", "C18"}, moved
+    report = {
+        "count": len(b[1]),
+        "laminate_mm": b[0],
+        "U46": "TI 4226834/B maximum package envelope with a pin-one marker. No lead geometry.",
+        "parts": {},
+    }
+    for ref in sorted(extra | moved):
+        _, bb = b[1][ref]
+
+        def gap(z, bb=bb):
+            return math.hypot(*(max(0, bb[j] - z[j + 3], z[j] - bb[j + 3]) for j in range(2)))
+
+        nearest = min((gap(z), k) for k, (_, z) in b[1].items() if k != ref and (bb[2] < 0) == (z[2] < 0))
+        assert nearest[0] > 0.05, (ref, bb, nearest)
+        report["parts"][ref] = {"bounds_mm": bb, "nearest": nearest[1], "gap_mm": round(nearest[0], 6)}
+    print(report)
+    (folder / "step-check.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
+    for side in ["top", "bottom"]:
+        subprocess.run(
+            [
+                cli,
+                "pcb",
+                "render",
+                "--side",
+                side,
+                "--width",
+                "1500",
+                "--height",
+                "940",
+                "--quality",
+                "high",
+                "--zoom",
+                "4.2",
+                "--pivot",
+                "0.84,1.23,0",
+                "-o",
+                folder / (side + ".png"),
+                board,
+            ],
+            check=True,
+        )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("root", type=Path)
+    p.add_argument("--cli", type=Path, default=Path("kicad-cli"))
+    args = p.parse_args()
+    build(args.root, args.cli)
