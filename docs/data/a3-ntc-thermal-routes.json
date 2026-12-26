@@ -1,0 +1,330 @@
+{
+  "assemblies": [
+    {
+      "archive": "A3-NTC-FIRST-ARTICLE-RFQ.zip",
+      "folder": "",
+      "R173": "57.6k 0.1%",
+      "MPN": "RT0402BRD0757K6L"
+    },
+    {
+      "archive": "A3-NTC-FIRST-ARTICLE-RFQ.zip",
+      "folder": "Small-Lot/",
+      "R173": "57.6k 0.1%",
+      "MPN": "RT0402BRD0757K6L"
+    },
+    {
+      "archive": "A3-NTC-R173-71K5-REWORK.zip",
+      "folder": "",
+      "R173": "71.5k 0.1%",
+      "MPN": "RT0402BRD0771K5L"
+    },
+    {
+      "archive": "A3-NTC-330PF-TIMING-TRIAL.zip",
+      "folder": "",
+      "R173": "57.6k 0.1%",
+      "MPN": "RT0402BRD0757K6L"
+    },
+    {
+      "archive": "A3-NTC-FTDI-BYPASS-ENGINEERING.zip",
+      "folder": "",
+      "R173": "57.6k 0.1%",
+      "MPN": "RT0402BRD0757K6L"
+    }
+  ],
+  "thermal_paths": {
+    "THERM_NTC": {
+      "pins": [
+        "C170.1",
+        "R167.2",
+        "R172.2",
+        "TH1.1",
+        "U45.3",
+        "U45.6"
+      ],
+      "vias_mm": [
+        [
+          113.4,
+          98.4
+        ],
+        [
+          126.45,
+          97.85
+        ],
+        [
+          126.75,
+          94.9
+        ]
+      ],
+      "tracks": {
+        "F.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 0.222426
+        },
+        "In1.Cu": {
+          "widths_mm": [
+            0.125
+          ],
+          "sum_of_segments_mm": 16.492914
+        },
+        "B.Cu": {
+          "widths_mm": [
+            0.1,
+            0.125
+          ],
+          "sum_of_segments_mm": 5.441564
+        }
+      }
+    },
+    "THERM_COOL": {
+      "pins": [
+        "R172.1",
+        "R178.1",
+        "U44.3",
+        "U45.1"
+      ],
+      "vias_mm": [
+        [
+          105.57,
+          102.69
+        ],
+        [
+          128.6,
+          97.5
+        ]
+      ],
+      "tracks": {
+        "F.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 3.271371
+        },
+        "In1.Cu": {
+          "widths_mm": [
+            0.1016
+          ],
+          "sum_of_segments_mm": 28.694571
+        },
+        "B.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 1.528823
+        }
+      }
+    },
+    "THERM_WARM": {
+      "pins": [
+        "R177.1",
+        "R179.1",
+        "U44.1",
+        "U45.7"
+      ],
+      "vias_mm": [
+        [
+          103.65,
+          103.65
+        ],
+        [
+          127.68,
+          94.55
+        ]
+      ],
+      "tracks": {
+        "F.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 2.562498
+        },
+        "In1.Cu": {
+          "widths_mm": [
+            0.1016
+          ],
+          "sum_of_segments_mm": 37.343191
+        },
+        "B.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 3.54528
+        }
+      }
+    },
+    "THERM_HOT_REF": {
+      "pins": [
+        "R173.2",
+        "R174.1",
+        "U45.2"
+      ],
+      "vias_mm": [],
+      "tracks": {
+        "B.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 6.005278
+        }
+      }
+    },
+    "THERM_COLD_REF": {
+      "pins": [
+        "R175.2",
+        "R176.1",
+        "R177.2",
+        "U45.5"
+      ],
+      "vias_mm": [
+        [
+          123.98,
+          94.9
+        ],
+        [
+          125.8,
+          95.3
+        ]
+      ],
+      "tracks": {
+        "F.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 2.925929
+        },
+        "In2.Cu": {
+          "widths_mm": [
+            0.1016
+          ],
+          "sum_of_segments_mm": 2.202254
+        },
+        "B.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 0.741066
+        }
+      }
+    },
+    "CT_THERMAL_OK": {
+      "pins": [
+        "C171.1",
+        "U44.5"
+      ],
+      "vias_mm": [],
+      "tracks": {
+        "B.Cu": {
+          "widths_mm": [
+            0.1
+          ],
+          "sum_of_segments_mm": 1.048995
+        }
+      }
+    }
+  },
+  "simulated_opens": {
+    "THERM_NTC": {
+      "layer": "In1.Cu",
+      "removed_segment_mm": [
+        [
+          121.56,
+          97.85
+        ],
+        [
+          126.45,
+          97.85
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "R172.2",
+        "U45.3",
+        "U45.6"
+      ]
+    },
+    "THERM_COOL": {
+      "layer": "In1.Cu",
+      "removed_segment_mm": [
+        [
+          121.19,
+          101.775
+        ],
+        [
+          123.65,
+          101.775
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "U44.3"
+      ]
+    },
+    "THERM_WARM": {
+      "layer": "In1.Cu",
+      "removed_segment_mm": [
+        [
+          114.99,
+          103.6
+        ],
+        [
+          120.98,
+          103.6
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "R179.1",
+        "U44.1"
+      ]
+    },
+    "THERM_HOT_REF": {
+      "layer": "B.Cu",
+      "removed_segment_mm": [
+        [
+          127.2,
+          97.8
+        ],
+        [
+          127.2,
+          99.645
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "R174.1"
+      ]
+    },
+    "THERM_COLD_REF": {
+      "layer": "In2.Cu",
+      "removed_segment_mm": [
+        [
+          125.48,
+          94.78
+        ],
+        [
+          124.1,
+          94.78
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "R176.1",
+        "R177.2",
+        "U45.5"
+      ]
+    },
+    "CT_THERMAL_OK": {
+      "layer": "B.Cu",
+      "removed_segment_mm": [
+        [
+          105.3,
+          103.87
+        ],
+        [
+          105.3,
+          104.45
+        ]
+      ],
+      "unreachable_from_first_pin": [
+        "U44.5"
+      ]
+    }
+  },
+  "hardware_measured": false
+}

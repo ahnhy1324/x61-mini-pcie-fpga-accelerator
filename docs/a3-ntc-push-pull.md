@@ -31,11 +31,30 @@ NTC 회로를 통합한 PCB에서는 고온 비교기의 분압 저항 R173과 �
 
 TI 설명에 따르면 U45는 2.4 V 도달 뒤 최대 0.2 ms 동안 두 출력을 LOW로 둔다. C170을 포함한 고정 입력 전압의 개방 센서 정착 모델은 0.135 ms 이하다. C171 330 pF로 U44의 재허가 지연을 추가했다. CT 문턱과 충전 전류 공차 계산값은 1.068–1.820 ms다. 전원이 서서히 오르거나 브라운아웃이 있을 때, 그리고 U45 전파 지연이 큰 조건에서는 TH1 단선 상태의 INPUT_OK·U4 EN을 오실로스코프로 확인한다. 비교기 전원 핀, 접지 핀, U44 자체의 개방 등 부품 고장까지 R178·R179가 모두 검출한다는 가정은 두지 않았다. [TI 비교기 POR 및 응답](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=15) · [TI U44 CT와 기동](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=7)
 
+## 현행 초도판 열 보호 배선
+
+기본·소량 실장, R173 교체, 330 pF 기동 시험, FTDI 옵션의 KiCad PCB 다섯 개에서 열 보호 넷 여섯 개를 다시 확인했다. XML 핀 목록과 PCB 패드를 대조하고 층마다 실제 패드, 트랙, 비아 랜드에서 홀을 뺀 구리 형상을 합쳤다. 층 사이는 해당 비아를 통해서만 이어 각 넷의 모든 핀에 도달하는지 검사했다. 아래는 각 층의 분기를 포함한 트랙 길이 합계다. 비아의 수직 길이는 제외했다.
+
+| 넷 | 주요 연결 | 내층과 폭 mm | 내층 길이 mm | 상면 / 하면 길이 mm |
+| --- | --- | --- | ---: | ---: |
+| THERM_NTC | TH1.1, U45.3·6, R167·R172, C170 | In1 0.125 | 16.493 | 0.222 / 5.442 |
+| THERM_COOL | U45.1 → U44.3, R172·R178 | In1 0.1016 | 28.695 | 3.271 / 1.529 |
+| THERM_WARM | U45.7 → U44.1, R177·R179 | In1 0.1016 | 37.343 | 2.562 / 3.545 |
+| THERM_COLD_REF | R175·R176·R177, U45.5 | In2 0.1016 | 2.202 | 2.926 / 0.741 |
+| THERM_HOT_REF | R173·R174, U45.2 | 없음 | 0 | 0 / 6.005 |
+| CT_THERMAL_OK | U44.5, C171.1 | 없음 | 0 | 0 / 1.049 |
+
+R173만 71.5 kΩ인 비교판과 57.6 kΩ인 네 실장형에서 이 경로의 핀·비아·층별 폭과 길이가 일치했다. 기본형을 메모리에 불러온 뒤 각 넷에서 가장 긴 선분 한 개를 차례로 제거하자 여섯 경우 모두 단선을 검출했다. 선분을 복구한 뒤 다시 연결을 확인했다. 실물 문턱과 복귀 동작은 측정해야 한다. [다섯 실장형 대조 결과](data/a3-ntc-thermal-routes.json) · [배선 검사 스크립트](../scripts/check_a3_ntc_thermal_routes.py) · [현행 거버와 접지면 검토](manufacturing/a3-ntc-inner-width.md)
+
 ## 기동 시간과 PCB 배치
 
 고정 VIN과 공통 시간 원점에서 열 경로가 U20의 CT2보다 먼저 안정된다는 조건으로 계산했다. 열 변환 대기가 빠지면 1 nF 대조군의 아날로그 지연 비교값은 **56.75 → 34.18 ms**다. 330 pF 실장안과 조합하면 **26.44 ms**이며 SPI 페이로드 예를 더하면 **48.87–53.76 ms**다. 이 수치에는 전원 상승, FPGA 내부 초기화 및 링크 준비가 추가된다. Mini Card의 가장 이른 리셋 해제 1 ms와 Detect 예산 20 ms에 대해서는 SPI 페이로드 예 하나만으로도 21 ms를 넘는다. 열 보호 회로 변경으로 X61 WWAN 냉간 부팅을 확정할 수 없으므로 슬롯 전원·PERST#·REFCLK와 카드의 DONE·Detect를 같은 시간축에서 실측한다. [기동 계산과 X61 회로 추적](power-startup-timing.md) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 시간](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
 
-U45의 발 위치는 TI DSG0008A 예의 0.50 × 0.25 mm, 0.50 mm 피치, 0.90 × 1.60 mm 노출 패드와 두 0.90 × 0.70 mm 페이스트 창으로 맞췄다. 현행 8층 PCB의 0.10 mm 격자 배치 검사에서 0°·90° 후보를 조립 외곽 0.10 mm, 동박 0.125 mm, 드릴 0.25 mm로 비교했다. 이 범위에서 세 조건을 함께 만족한 후보는 없었다. 전면 (112.20, 113.00) mm에는 PCIe RX 쌍과 SPI가 있다. 하면 (127.10, 96.30) mm의 90° 후보는 조립 외곽을 확보하며 두 동박 물체와 한 드릴이 이격을 침범한다. 해당 넷은 GND와 JTAG_ISOLATE_N이다. 후속 레이아웃에서 이 위치부터 GND 스티칭과 JTAG 경로를 검토하고, TH1과 U45 사이의 고임피던스 감지 경로에는 접지 기준과 스위칭 노드 이격을 확보한다. 이 화면은 탐색 범위와 제시한 부품 한 개의 검토를 담는다. 보조 수동소자 배치와 전원·접지 구리면 검사도 남아 있다. [TI DSG0008A 기계·랜드·페이스트 도면](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48) · [비교기 소량 주문 품번](https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545) · [U44 소량 주문 품번](https://www.digikey.kr/en/products/detail/texas-instruments/TPS3897ADRYR/2770717)
+## 배치와 배선 변경 이력
+
+아래는 최초 배치 후보부터 내층 4 mil 조정 전까지의 단계별 기록이다. 초기 시험판의 이격과 선폭은 각 단계의 값이다. 제작 검토에는 위의 현행 초도판 표와 [최신 제조 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)을 사용한다.
+
+U45의 발 위치는 TI DSG0008A 예의 0.50 × 0.25 mm, 0.50 mm 피치, 0.90 × 1.60 mm 노출 패드와 두 0.90 × 0.70 mm 페이스트 창으로 맞췄다. 초기 8층 PCB의 0.10 mm 격자 배치 검사에서 0°·90° 후보를 조립 외곽 0.10 mm, 동박 0.125 mm, 드릴 0.25 mm로 비교했다. 이 범위에서 세 조건을 함께 만족한 후보는 없었다. 전면 (112.20, 113.00) mm에는 PCIe RX 쌍과 SPI가 있다. 하면 (127.10, 96.30) mm의 90° 후보는 조립 외곽을 확보하며 두 동박 물체와 한 드릴이 이격을 침범한다. 해당 넷은 GND와 JTAG_ISOLATE_N이다. 후속 레이아웃에서 이 위치부터 GND 스티칭과 JTAG 경로를 검토하고, TH1과 U45 사이의 고임피던스 감지 경로에는 접지 기준과 스위칭 노드 이격을 확보한다. 이 화면은 탐색 범위와 제시한 부품 한 개의 검토를 담는다. 보조 수동소자 배치와 전원·접지 구리면 검사도 남아 있다. [TI DSG0008A 기계·랜드·페이스트 도면](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48) · [비교기 소량 주문 품번](https://www.digikey.sg/en/products/detail/texas-instruments/TLV1812DSGR/22119545) · [U44 소량 주문 품번](https://www.digikey.kr/en/products/detail/texas-instruments/TPS3897ADRYR/2770717)
 
 하면 후보 (127.10, 96.30) mm에 U45를 90°로 배치했다. JTAG 제어선은 하면에서 0.10 mm 일정 폭으로 우회시켰고, 접지 스티칭 비아 한 개를 (125.50, 95.80) mm로 옮겨 U45.4와 EP를 0.125 mm 일정 폭으로 연결했다. 구리면 재채움 후 이 배치 파일의 DRC는 0건이다. 기존 접지 기준면 검사 60구간과 스위칭 노드에서 감지선까지의 이격 112건은 기준판과 일치했다. U45의 신호 패드는 아직 넷을 할당하지 않았으므로, 이 결과는 배치와 기존 회로의 연결을 검증한다. STEP에는 KiCad 일반 WSON 모델을 적용했다. [하면 3D 확대](../review/a3-ntc-push-pull/A3-NTC-rear-placement.png) · [배치 PCB·STEP·DRC ZIP](../review/a3-ntc-push-pull/A3-NTC-U45-PLACEMENT-TRIAL.zip)
 
@@ -49,7 +68,7 @@ U45의 발 위치는 TI DSG0008A 예의 0.50 × 0.25 mm, 0.50 mm 피치, 0.90 ×
 
 ## 비교기 전원과 TH1 감지선 배선
 
-최신 배선 시험본에서는 U45.8에 기존 `VIN_PROTECTED`를 연결했다. 부하가 작은 비교기와 분압기 전용 분기에는 B.Cu 0.10 mm와 In3.Cu 0.16 mm를 적용했다. 전원 경로의 공간을 확보하기 위해 J2_TMS 비아 하나를 0.10 mm 옮기고, In3·In5의 JTAG 제어 경로를 주변 동박과 대조해 다시 그렸다.
+전원 분기 시험본에서는 U45.8에 기존 `VIN_PROTECTED`를 연결했다. 부하가 작은 비교기와 분압기 전용 분기에는 B.Cu 0.10 mm와 In3.Cu 0.16 mm를 적용했다. 전원 경로의 공간을 확보하기 위해 J2_TMS 비아 하나를 0.10 mm 옮기고, In3·In5의 JTAG 제어 경로를 주변 동박과 대조해 다시 그렸다.
 
 TH1.1에서 U45.3까지는 하면에서 인출한 뒤 In1.Cu에서 0.125 mm로 연결했다. 내층 길이는 **13.419 mm**다. C59의 접지는 인접 접지 비아로 연결해 기존 FPGA 디커플링 부품을 옮기지 않고 센서 인출 공간을 확보했다. U45 측 전환 비아와 JTAG 데이터선의 이격을 위해 In2의 USB_TDI_1V8_SRC 한 구간을 45°로 우회시켰다.
 
