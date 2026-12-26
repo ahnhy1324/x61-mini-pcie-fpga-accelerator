@@ -206,6 +206,7 @@ def package(root, cli=Path("kicad-cli")):
         (step / "trial.step", "Assembly/C24-trial.step"),
         (step / "step-check.json", "Checks/step-check.json"),
         (src / "cam-check.json", "Checks/cam-check.json"),
+        (src / "trial-input.json", "Checks/trial-input.json"),
         (src / "trial-mesh.json", "Checks/trial-mesh.json"),
         (Path("docs/data/a3-ntc-aux-pdn.json"), "Checks/a3-ntc-aux-pdn.json"),
         (Path("docs/data/a3-ntc-aux-trim.json"), "Checks/a3-ntc-aux-trim.json"),
@@ -233,8 +234,26 @@ def package(root, cli=Path("kicad-cli")):
     }
     assert json.loads(out["Checks/step-check.json"])["total"] == 289
     assert json.loads(out["Checks/a3-ntc-aux-trim.json"])["revision"] == "NTC-AUX-EVAL"
+    thermal = root / "thermal-check"
+    evidence = json.loads((thermal / "R173.json").read_bytes())
+    assert evidence["matched_timer"] == json.loads(out["Checks/a3-ntc-aux-trim.json"])["startup"]["timer"]
+    assert evidence["matching_positions"] == 289 and len(evidence["matching_CAM"]) == 17
+    assert (thermal / "original.step").read_bytes() == out["Assembly/AUX-trial.step"]
+    out["Checks/AUX-R173.json"] = (thermal / "R173.json").read_bytes()
+    out["Rework/R173-location.svg"] = (thermal / "location.svg").read_bytes()
+    out["Rework/R173-only.csv"] = (thermal / "only.csv").read_bytes()
+    with ZipFile(RFQ) as orig:
+        for name in (
+            "A3-NTC-thermal-temperatures.csv",
+            "A3-NTC-thermal-inhibit-waveform.csv",
+            "check_a3_thermal_captures.py",
+        ):
+            out["Checks/" + name] = orig.read("Checks/" + name)
     out["README.txt"] = b"""A3 NTC AUX ENGINEERING EVALUATION ONLY / NOT RELEASED FOR FABRICATION
+R12 RNCF0402TKW3K09. C140/C143/C146 all 330 pF. C147 unchanged.
 Via revision 2. See Checks/a3-ntc-aux-vias.json and Checks/AUX-via-changes.csv.
+Fit R173 at 57.6k. Rework/ is an optional post-assembly study only. Check thermal margin first.
+Use ntc_57k6 for baseline captures, ntc_71k5 only after the single-part rework.
 Base assembly only. Do not mix with the A3 NTC RFQ, the small-lot option or timing trials.
 Unpack the whole archive before opening Hardware/Card/x61_accel.kicad_pro in KiCad 9.
 Use Drawings/AUX-trial.pdf sheets 2, 5, 6, 14 and 15. See Checks/a3-ntc-aux-trim.json.
@@ -265,5 +284,8 @@ if __name__ == "__main__":
     ap.add_argument("--step-python", type=Path)
     args = ap.parse_args()
     if args.step_python:
+        from check_a3_ntc_aux_rework import validate
+
         models(args.root, args.cli, args.step_python, trim=True)
+        validate(args.root, args.cli, args.step_python)
     package(args.root, args.cli)

@@ -179,6 +179,20 @@ def resistance(parts, ref):
     return float(token.removesuffix('R'))
 
 
+def trimmed_leg(r, tolerance, shunt):
+    # Assembly shift includes 50 milliohms per part, including the shunt.
+    nominal = 1 / (1 / r + 1 / shunt)
+    error = max(abs(1 / (1 / (r * (1 + a * tolerance) + a * .05) +
+                         1 / (shunt * (1 + a * .028) + a * .05)) / nominal - 1)
+                for a in (-1, 1))
+    return nominal, error
+
+
+def aux_monitor_limits(shunt=332000):
+    bottom, error = trimmed_leg(2000, .000925, shunt)
+    return threshold_limits(10000, bottom, .000925 + .05 / 10000, error)
+
+
 def divider_thresholds(parts, upper, lower, *, u20):
     # Reuse the project's 65 K screen with a 0.05% + 0.05 ohm
     # solder-shift allocation per resistor. This is a design budget.
@@ -232,7 +246,8 @@ SMALL_LOT_PARTS = {
 }
 
 
-def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False, small_lot=False):
+def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False, small_lot=False,
+               aux_trim=False):
     compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
     ntc = 'TH1' in parts
     mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
@@ -266,8 +281,9 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             raise ValueError(f'{ref}: expected {expected} ohms')
     expected = dict(A3_NETS)
     thermal_window = not ntc and ('U45' in parts or 'U46' in parts)
-    if r173_rework and (not ntc or any(parts[ref][2] != 'GRM0335C1H102JE01D' for ref in FAST_CT_REFS)):
-        raise ValueError('R173 rework applies only to the 1 nF NTC first article')
+    if r173_rework and not aux_trim and (not ntc or any(
+            parts[ref][2] != 'GRM0335C1H102JE01D' for ref in FAST_CT_REFS)):
+        raise ValueError('R173 rework requires the 1 nF NTC first article or the complete AUX evaluation build')
     ntc_thermal = check_ntc(parts, dnp, expected, r173_rework=r173_rework) if ntc else None
     if thermal_window:
         from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds as window_thresholds
@@ -322,6 +338,15 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         if require_updated_straps and (ref in dnp or
                                        (resistance(parts, ref), parts[ref][2]) != (470, CFG_LOW_RESISTOR_MPN)):
             raise ValueError(f'{ref}: expected fitted 470 Ω CFGMDN pull-down')
+    if aux_trim:
+        if (not ntc or small_lot
+                or any(parts[r][2] != FAST_CT_MPN for r in FAST_CT_REFS)
+                or parts.get('R180', ('', '', ''))[2] != 'RC0201FR-07348KL'
+                or parts['R12'][2] != 'RNCF0402TKW3K09'
+                or dnp.intersection({'R180', 'R11', 'R12'})):
+            raise ValueError('Expected the 330 pF AUX evaluation assembly')
+        require_pins(nets, '/power/FB_U5', 'R11.2 R12.1 R180.1 C15.2 U5.3', exact=True)
+        require_pins(nets, 'GND', 'R180.2 R12.2')
     fast_ct = any(parts[ref][2] == FAST_CT_MPN for ref in FAST_CT_REFS)
     if fast_ct and (not compact_flash or thermal_window):
         raise ValueError('330 pF timer trial requires the compact-flash A3 without U46')
@@ -345,7 +370,16 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         if dnp.intersection((*upper, lower)):
             raise ValueError(f'{rail}: the voltage divider must be fitted')
         sense = f'SENSE_{rail}'
-        require_pins(nets, sense, {pin, f'{upper[-1]}.2', f'{lower}.1'}, exact=True)
+        shunt = {'R107': 'R181', 'R113': 'R182'}.get(lower) if aux_trim else None
+        taps = {pin, f'{upper[-1]}.2', f'{lower}.1'}
+        if shunt:
+            if (not ntc or small_lot or not fast_ct or shunt in dnp
+                    or parts[shunt][2] != 'RC0201FR-07332KL' or resistance(parts, shunt) != 332000
+                    or parts[upper[0]][2] != 'RNCF0402TKY10K0' or parts[lower][2] != 'RNCF0402TKY2K00'):
+                raise ValueError(f'{sense}: incompatible AUX evaluation assembly')
+            taps.add(f'{shunt}.1')
+            require_pins(nets, 'GND', {f'{shunt}.2'})
+        require_pins(nets, sense, taps, exact=True)
         require_pins(nets, 'GND', {f'{lower}.2'})
         if tie:
             require_pins(nets, rail, {f'{tie}.1'})
@@ -354,10 +388,15 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             require_pins(nets, rail, {f'{upper[0]}.1'})
         if len(upper) == 2:
             require_pins(nets, f'Net-({upper[0]}-Pad2)', {f'{upper[0]}.2', f'{upper[1]}.1'}, exact=True)
-        thresholds = divider_thresholds(parts, upper, lower, u20=pin.startswith('U20.'))
+        if shunt:
+            if (resistance(parts, upper[0]), resistance(parts, lower)) != (10000, 2000):
+                raise ValueError(f'{sense}: incorrect AUX divider')
+            thresholds = aux_monitor_limits()
+        else:
+            thresholds = divider_thresholds(parts, upper, lower, u20=pin.startswith('U20.'))
         dividers[rail] = {'sense_pin': pin, 'pickup': tie or 'CORE_1V1, R102.1',
                           'upper': {ref: resistance(parts, ref) for ref in upper},
-                          'lower': {lower: resistance(parts, lower)},
+                          'lower': {r: resistance(parts, r) for r in ([lower, shunt] if shunt else [lower])},
                           'nominal_fall_v': thresholds['nominal_fall'],
                           'corner_fall_v': [thresholds['minimum_fall'], thresholds['maximum_fall']],
                           'corner_release_max_v': thresholds['maximum_release']}

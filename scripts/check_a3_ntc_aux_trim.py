@@ -6,7 +6,7 @@ from itertools import product
 from pathlib import Path
 
 import numpy as np
-from card_power_design import regulator_limits, threshold_limits
+from card_power_design import regulator_limits
 from check_a3_ntc_aux_pdn import (
     DATA,
     DIV,
@@ -19,24 +19,154 @@ from check_a3_ntc_aux_pdn import (
     response,
     system,
 )
+from check_a3_ntc_inrush import FEEDS, cap_uF, timing_example
+from check_a3_ntc_slot import EFF, FINGERS, MAIN, MESHES, OVERHEAD, network, scenario
+from check_a3_pcie_startup import (
+    FAST_CT_REFS,
+    aux_monitor_limits,
+    dnp_refs,
+    inspect_a3,
+    trimmed_leg,
+)
 from check_card_core_monitor_connectivity import read_netlist
 
 
-def divider(r, tolerance, shunt):
-    nominal = 1 / (1 / r + 1 / shunt)
-    error = max(
-        abs(1 / (1 / (r * (1 + a * tolerance)) + 1 / (shunt * (1 + a * 0.028) + a * 0.05)) / nominal - 1)
-        for a in (-1, 1)
-    )
-    return nominal, error
+def operating_points(slot, builds, copper):
+    slot["copper"] = copper
+    cases = {}
+    for name in ("base", "small"):
+        limits = slot[name]["limits"]
+        u = limits["regulators_V"]["AUX"]["maximum_dc"]
+        assert u == builds[name]["output_V"]["AUX"]
+        limits["required_U5_V"] = u + 0.008 + 0.12066 * (0.100 + 0.04 * (1 + 0.00393 * 65))
+        cases[name] = {}
+        for feed, (v, contact, rig) in FEEDS.items():
+            key = {"B1": "B1_55", "B1_75": "B1_75", "CN10": "X61_3"}[feed]
+            a, b = [
+                scenario(copper, slot["B1"], area, limits, FINGERS if rig else MAIN, contact, v, rig)
+                for area in MESHES
+            ]
+            b["mesh_floor_delta_mV"] = abs(a["release_floor_V"] - b["release_floor_V"]) * 1e3
+            cases[name][key] = b
+        slot[name]["cases"] = cases[name]
+    return cases
+
+
+def startup(path, nets, parts):
+    dnp = dnp_refs((path / "net.xml").read_bytes())
+    assert dnp == {"R1", "R2", "C166"}
+    audit = inspect_a3(nets, parts, dnp, aux_trim=True)
+    ct = 330 * (1 - 0.02 - 60 * 30e-6)
+    assert ct > 220 and all(audit["timing_parts"][r]["capacitance_pf"] == 330 for r in FAST_CT_REFS)
+    assert audit["timing_parts"]["C147"]["capacitance_pf"] == 2200
+    times = timing_example(audit)
+    assert times == read("a3-ntc-inrush")["assemblies"]["fast"]["timer"]
+    return {
+        "CT_min_pF": ct,
+        "CT_nominal_ms": 0.5 + 0.330 / 0.242,
+        "timer": times,
+        "vs_1nF_ms": read("a3-ntc-inrush")["assemblies"]["base"]["timer"]["TP1_ms"] - times["TP1_ms"],
+        "monitors": {n: audit["undervoltage_dividers"][n] for n in RAILS},
+    }
+
+
+def split_charge(nets, parts, report, slot, build):
+    """Counterfactual only. No switch on the released-for-review copper."""
+    assert nets["PG_AUX"] == {("U5", "2"), ("R14", "2")} and ("R14", "1") in nets["IO_1V8"]
+    assert parts["R14"][0] == "100k"
+    banks = {}
+    for rail in ("RAW_2V5", *RAILS):
+        rows = {}
+        for r, p in sorted(nets[rail]):
+            if r.startswith("C") and (r, "2") in nets["GND"]:
+                assert p == "1"
+                rows[r] = cap_uF(parts[r][0])
+        banks[rail] = rows
+    local, aux, serdes = [round(sum(x.values()), 6) for x in banks.values()]
+    assert (local, aux, serdes) == (20, 10.4, 22.2)
+    downstream = aux + serdes
+    volts = build["output_V"]
+    v = volts["AUX"]
+    # TPS22998 table 6.8: 10 to 90 percent, light load, typical data only.
+    tr = float(np.interp(v, [1.8, 3.3], [1.272, 2.478]))
+    amp = LOADS.sum() + 2 * DIV
+    standby = 0.00025  # common allowance for U5 divider + PG pullup
+    seed = np.zeros(7)
+    seed[:4] = OVERHEAD / 4
+    seed[:2] += np.array([volts["CORE"] * 0.3, volts["IO"] * 0.1]) / EFF
+    seed[3] += 3.6 * 0.000020
+    out = {}
+    for feed, (source, contact, rig) in FEEDS.items():
+        solve = network(
+            slot["copper"], slot["B1"], MESHES[-1], FINGERS if rig else MAIN, np.full(5, contact * 0.001), rig
+        )[0]
+
+        def demand(extra, solve=solve, source=source):
+            watts = seed.copy()
+            watts[2] += (extra + standby) * v / EFF
+            return solve(watts, source)["total_A"] * 1000
+
+        baseline = report["trial_inrush"]["base"][feed]["nominal"]
+        assert (
+            abs(
+                baseline["source_after_charge_A"]
+                - report["input"]["base"][{"B1": "B1_55", "B1_75": "B1_75", "CN10": "X61_3"}[feed]][
+                    "at_load"
+                ]["total_A"]
+            )
+            < 1e-8
+        )
+        items = {}
+        for key, scale, rate, time in [
+            ("nominal", 1, 1, tr),
+            ("plus20", 1.2, 1, tr),
+            ("rapid", 1.2, 0.75, 0.75 * tr),
+            ("half_time", 1.2, 0.75, 0.5 * tr),
+        ]:
+            first = local * scale * 0.95 * v * 0.001 / rate
+            second = downstream * scale * 0.8 * v * 0.001 / time
+            items[key] = {
+                "raw_only_mA": demand(first),
+                "split_peak_mA": demand(amp + second),
+                "if_overlap_mA": demand(amp + first + second),
+                "switch_rise_ms": time,
+            }
+        if rig:
+            lo, hi = 0.1, 5
+            for _ in range(40):
+                t = (lo + hi) / 2
+                if demand(amp + downstream * 1.2 * 0.8 * v * 0.001 / t) > 500:
+                    lo = t
+                else:
+                    hi = t
+            items["min_tr_plus20_ms"] = hi
+            assert abs(demand(amp + downstream * 1.2 * 0.8 * v * 0.001 / hi) - 500) < 0.00001
+        out[feed] = items
+    # Extra time assumes no overlap and adds 100 us PG qualification and 31 us ON delay.
+    # Do not use this to establish a guaranteed completion time.
+    extra = 0.100 + 0.031 + tr / 0.8
+    timer = report["startup"]["timer"]
+    return {
+        "scope": "TPS22998 concept, not installed. Conditional on disjoint ramps and unchanged copper.",
+        "banks_uF": banks,
+        "rise_typical_interpolated_ms": tr,
+        "added_ms": extra,
+        "completion_example_ms": timer["plus_full_33ms_ms"][-1] + extra,
+        "R_on_drop_mV": amp * 7,
+        "remaining_release_mV_before_reroute": report["trial_dc"]["fine"][RAILS[0]]["dc"]["65"][
+            "release_margin_mV"
+        ]
+        - amp * 7,
+        "sources": out,
+    }
 
 
 def settings(r, sense):
-    top_error = 0.000925
-    fb, ef = divider(3090, 0.00215, r)
-    uv, eu = divider(2000, top_error, sense)
+    top_error = 0.000925 + 0.05 / 10000
+    fb, ef = trimmed_leg(3090, 0.00073, r)
+    uv, _ = trimmed_leg(2000, 0.000925, sense)
     u5 = regulator_limits(10000, fb, 0.008, top_error, ef)
-    u20 = threshold_limits(10000, uv, top_error, eu)
+    u20 = aux_monitor_limits(sense)
     slot = read("a3-ntc-slot-input")
     builds = read("a3-ntc-inrush")["assemblies"]
     for name in ("small", "base"):
@@ -101,7 +231,7 @@ def sweep(mesh):
     return results
 
 
-def table(mesh, ports, results):
+def table(mesh, ports, results, copper):
     rows = []
     for r, rs in [
         (249000, 249000),
@@ -112,6 +242,7 @@ def table(mesh, ports, results):
         (357000, 332000),
     ]:
         s, b, _ = settings(r, rs)
+        operating_points(s, b, copper)
         data = [dc(mesh, ports[n], s, b["small"], i, (3090, 2000, r, rs)) for i, n in enumerate(RAILS)]
         record = {
             "fb": r,
@@ -134,7 +265,7 @@ def main(path):
     nets, parts = read_netlist(path / "net.xml")
     expected = {
         "R11": "RNCF0402TKY10K0",
-        "R12": "ERA2VRW3091X",
+        "R12": "RNCF0402TKW3K09",
         "R180": "RC0201FR-07348KL",
         "R106": "RNCF0402TKY10K0",
         "R107": "RNCF0402TKY2K00",
@@ -159,17 +290,30 @@ def main(path):
         assert {(bottom, "2"), (shunt, "2")} <= nets["GND"]
     assert {("C17", "1"), ("C18", "1"), ("R11", "1"), ("C15", "1")} <= nets["RAW_2V5"]
     assert ("C15", "2") in nets["/power/FB_U5"]
+    assert parts["R12"][0] == "3.09k 0.01% 2ppm" and parts["R11"][0] == "10k 0.01% 5ppm"
     ports = read("a3-ntc-aux-ports")
     slot, builds, stats = settings(348000, 332000)
     report = {"revision": "NTC-AUX-EVAL", "limits": stats}
+    report["startup"] = startup(path, nets, parts)
+    for n, mon in report["startup"]["monitors"].items():
+        assert mon["corner_release_max_v"] == stats["U20"]["maximum_release"]
+    copper = json.loads((path / "trial-input.json").read_bytes())
+    report["input"] = operating_points(slot, builds, copper)
     meshes, dc_rows = layout_trial(path, report, slot, builds, ports, (3090, 2000, 348000, 332000))
+    report["sequential_option"] = split_charge(nets, parts, report, slot, builds["base"])
+    split = report["sequential_option"]
+    assert split["remaining_release_mV_before_reroute"] > 0
+    for feed in ("B1", "B1_75"):
+        check = split["sources"][feed]
+        assert check["rapid"]["split_peak_mA"] < 500 < check["nominal"]["if_overlap_mA"]
+        assert check["half_time"]["split_peak_mA"] > 500
     fine = meshes["fine"]
     for n in RAILS:
         x = dc_rows["fine"][n]
         assert x["slow_detect_margin_mV"] > 0 and x["dc"]["65"]["release_margin_mV"] > 0
     runs = sweep(fine)
     assert len(runs) == 576
-    report["candidates_mV"] = table(fine, ports["ports"], runs)
+    report["candidates_mV"] = table(fine, report["trial_ports"], runs, copper)
     print(report["candidates_mV"][3])
     summary = {}
     for i, n in enumerate(RAILS):

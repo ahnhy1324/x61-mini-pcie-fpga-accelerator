@@ -324,6 +324,8 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
                     "GRM155R60J226ME11D" if cap == "C24.1" else "C0603X7S1A104K030BC"
                 )
     assert meta[RAILS[1]]["pad_distances_mm"]["C24.1"]["U1.V10"] < 1e-6
+    if trim:
+        report["trial_ports"] = meta
     dc_test = {
         key: {n: dc(m, meta[n], slot, builds["small"], i, trim) for i, n in enumerate(RAILS)}
         for key, m in meshes.items()
@@ -341,8 +343,8 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
     upstream = 2 * b if trim else 44 + 0.44 * s
     nominal = 52.6 if trim else 76.6
     val = upstream + b + 4 * l + c + 0.2
-    # run_stage takes a correction in percent of the legacy 44 uF basis.
-    corr = np.column_stack((v, (val - nominal) * 100 / 44))
+    # One synthetic 22 uF reference for the total C(V) correction, independent of RFQ population.
+    corr = np.column_stack((v, (val - nominal) * 100 / 22))
     report["trial_inrush"] = {}
     for build in ("small", "base"):
         out = {}
@@ -352,7 +354,7 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
                 slot["copper"], slot["B1"], 0.02, FINGERS if rig else MAIN, np.full(5, contact * 0.001), rig
             )[0]
             caps = deepcopy(bld["banks"])
-            caps["AUX"]["sum_uF"] = nominal
+            caps["AUX"].update(sum_uF=nominal, samsung_22u_count=1, local_uF=20 if trim else 44)
             rows = {}
             for profile in PROFILES:
                 m = run_stage(state, source, rig, STEPS[-1], bld["output_V"], caps, corr, profile)

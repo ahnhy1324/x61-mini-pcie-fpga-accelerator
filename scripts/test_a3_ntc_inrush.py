@@ -1,6 +1,7 @@
 """Exercise startup data handling with synthetic examples only."""
 
 import csv
+import json
 import unittest
 from io import BytesIO, StringIO
 from zipfile import ZipFile
@@ -83,6 +84,45 @@ class Startup(unittest.TestCase):
 
 
 class Population(unittest.TestCase):
+    def test_aux_trial_and_optional_thermal_rework(self):
+        with ZipFile(A3_NTC_QUOTE.with_name("A3-NTC-AUX-ENGINEERING.zip")) as f:
+            xml = f.read("Checks/net.xml")
+            proof = json.loads(f.read("Checks/AUX-R173.json"))
+            data = json.loads(f.read("Checks/a3-ntc-aux-trim.json"))
+            bom = list(csv.DictReader(StringIO(f.read("Assembly/AUX-trial-BOM.csv").decode("utf-8-sig"))))
+            cpl = list(csv.DictReader(StringIO(f.read("Assembly/AUX-trial-CPL.csv").decode("utf-8-sig"))))
+        nets, parts = read_netlist(BytesIO(xml))
+        dnp = dnp_refs(xml)
+        self.assertEqual(dnp, {"R1", "R2", "C166"})
+        self.assertEqual(len(bom), len(cpl))
+        self.assertEqual(len(cpl), 289)
+        self.assertEqual(len(nets), 429)
+        self.assertEqual({r["Reference"]: r["Value"] for r in bom}, {r["Ref"]: r["Val"] for r in cpl})
+        fitted = {r["Reference"]: r["Quote MPN"] for r in bom}
+        for r in ("C140", "C143", "C146", "C147", "R12", "R173", "R180", "R181", "R182"):
+            self.assertEqual(fitted[r], parts[r][2])
+        option = {**parts, "R173": ("71.5k 0.1%", parts["R173"][1], "RT0402BRD0771K5L")}
+        for name, population in [("57k6", parts), ("71k5", option)]:
+            audit = inspect_a3(nets, population, dnp, aux_trim=True, r173_rework=name == "71k5")
+            self.assertEqual(audit["ntc_thermal_window"]["temperatures"], proof[name]["temperatures"])
+            for rail, mon in data["startup"]["monitors"].items():
+                self.assertEqual(audit["undervoltage_dividers"][rail], mon)
+        self.assertEqual(proof["matched_timer"], data["startup"]["timer"])
+        self.assertEqual(len(proof["matching_CAM"]), 17)
+        self.assertEqual(proof["physical"]["STEP_unchanged_bounds"], len(cpl))
+        for wrong, rework in [(parts, True), (option, False)]:
+            with self.assertRaises(ValueError):
+                inspect_a3(nets, wrong, dnp, aux_trim=True, r173_rework=rework)
+        invalid = {**parts, "C143": ("1n 50V C0G 5%", parts["C143"][1], "GRM0335C1H102JE01D")}
+        with self.assertRaises(ValueError):
+            inspect_a3(nets, invalid, dnp, aux_trim=True)
+        with self.assertRaises(ValueError):
+            inspect_a3(nets, parts, dnp | {"R181"}, aux_trim=True)
+        for row in data["sequential_option"]["sources"].values():
+            self.assertLess(row["nominal"]["split_peak_mA"], row["nominal"]["if_overlap_mA"])
+        self.assertLess(data["trial_inrush"]["base"]["B1"]["bias_22u"]["source_demand_A"], .5)
+        self.assertGreater(data["trial_inrush"]["base"]["B1"]["nominal"]["source_demand_A"], .5)
+
     def test_mixed_populations(self):
         with ZipFile(A3_NTC_QUOTE) as f:
             data = f.read("Small-Lot/Checks/net.xml")

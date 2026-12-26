@@ -1,11 +1,14 @@
 """Apply the matched U5/U20 ECO to the C24 trial. Always begin with the archived RFQ."""
 
 import argparse
+import json
 import re
 from pathlib import Path
 from uuid import NAMESPACE_URL, uuid5
 
 import pcbnew as pcb
+from check_a3_ntc_slot import extract
+from check_a3_pcie_startup import FAST_CT_MPN, FAST_CT_REFS, FAST_CT_VALUE
 from reinforce_a3_ntc_aux import MOVES, reinforce
 from route_card_a3 import fill_zones_guarded, track_key
 from stage_a3_ntc_c24 import check, generate, stage, trial_mesh, verify_cam
@@ -23,7 +26,7 @@ def trim_mpn(ref):
 
 
 ADDED = {"R180": "R12", "R181": "R107", "R182": "R113"}
-UPDATED = {"R11", "R12", "R107", "R113", "C15", "FB1", "FB2", "C17", "C18"}
+UPDATED = {"R11", "R12", "R107", "R113", "C15", "FB1", "FB2", "C17", "C18", *FAST_CT_REFS}
 
 
 def uid(k):
@@ -121,18 +124,27 @@ def sheet(path, board, name, refs, extra=None):
 
 def populate(b):
     find = b.FindFootprintByReference
-    for ref in ["R11", "R107", "R113"]:
+    for ref in ["R11", "R12", "R107", "R113"]:
         p = find(ref)
         donor = find("R106")
         for field in ("Datasheet", "Manufacturer", "MPN", "HeightMax_mm"):
             p.GetFieldByName(field).SetText(donor.GetFieldByName(field).GetText())
         if ref == "R11":
             p.SetValue(donor.GetValue())
+        elif ref == "R12":
+            p.SetValue("3.09k 0.01% 2ppm")
+            p.GetFieldByName("MPN").SetText("RNCF0402TKW3K09")
         else:
             p.SetValue("2k 0.01% 5ppm")
             p.GetFieldByName("MPN").SetText("RNCF0402TKY2K00")
-    find("R12").SetValue("3.09k 0.05% 10ppm")
-    find("R12").GetFieldByName("MPN").SetText("ERA2VRW3091X")
+    for ref in FAST_CT_REFS:
+        p = find(ref)
+        assert p.GetFieldByName("MPN").GetText() == "GRM0335C1H102JE01D"
+        p.SetValue(FAST_CT_VALUE)
+        p.GetFieldByName("MPN").SetText(FAST_CT_MPN)
+        p.GetFieldByName("Datasheet").SetText(
+            "https://www.digikey.com/en/products/detail/murata-electronics/GRM0335C1E331GA01D/7363116"
+        )
     for ref in ("C17", "C18"):
         p = find(ref)
         p.SetValue("10u 10V X7R")
@@ -185,8 +197,8 @@ def edit(path):
     populate(b)
     sheet(path, b, "power", ["R11", "R12", "C15", "C17", "C18"], ("R180", 180.34, 256.54))
     sheet(path, b, "filters", ["FB1", "FB2"])
-    sheet(path, b, "power_sense_main", ["R107"], ("R181", 335.28, 180.34))
-    sheet(path, b, "power_sense_analog", ["R113"], ("R182", 246.38, 180.34))
+    sheet(path, b, "power_sense_main", ["R107", "C140", "C143"], ("R181", 335.28, 180.34))
+    sheet(path, b, "power_sense_analog", ["R113", "C146"], ("R182", 246.38, 180.34))
     for file in path.parent.glob("*.kicad_sch"):
         file.write_bytes(file.read_bytes().replace(b"NTC-C24-EVAL", b"NTC-AUX-EVAL"))
     F, B = pcb.F_Cu, pcb.B_Cu
@@ -245,7 +257,7 @@ def edit(path):
     prior.parent.mkdir(exist_ok=True)
     pcb.SaveBoard(str(prior), b)
     reinforce(b)
-    b.GetTitleBlock().SetRevision("A3 NTC AUX evaluation / via revision 2")
+    b.GetTitleBlock().SetRevision("A3 NTC AUX / 330 pF / via revision 2")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     project = path.with_suffix(".kicad_pro")
@@ -272,3 +284,7 @@ if __name__ == "__main__":
         verify_cam(target, UPDATED, ADDED, moves=MOVES)
     if args.only in (None, "mesh"):
         trial_mesh(target, [key + ".2" for key in ADDED])
+        copper = extract(pcb.LoadBoard(str(target)), target)
+        target.with_name("trial-input.json").write_text(
+            json.dumps(copper, indent=1, allow_nan=False, default=float) + "\n", encoding="utf8", newline="\n"
+        )

@@ -8,7 +8,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
 
-**[AUX 전원 시험판 검토](review/index.html#ntc-aux)**에서 U5·U20 분압, FB1·2, C17·18과 C24 배치를 함께 수정했습니다. [비아 수정 2판](review/index.html#aux-vias)은 8층을 유지하고 비아 264개의 랜드와 BGA 접지를 보강했습니다. 576개 조합의 최소 전압 상한 여유는 0.618 mV입니다. B1 기동 요구량은 용량 가정에 따라 492.4 mA와 559.0 mA로 갈려 실측 전 제작을 보류합니다. [KiCad·PDF·STEP·CAM ZIP](review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
+**[AUX 전원 시험판 검토](review/index.html#ntc-aux)**에서 U5·U20 분압, FB1·2, C17·18과 C24 배치를 함께 수정했습니다. [비아 수정 2판](review/index.html#aux-vias)은 8층을 유지하고 비아 264개의 랜드와 BGA 접지를 보강했습니다. 576개 조합의 최소 전압 상한 여유는 3.383 mV입니다. R12 정밀도와 330 pF 지연 부품 세 개를 변경해 초기화 포함 계산 예는 94.79 ms입니다. B1 기동 요구량은 용량 가정에 따라 492.2 mA와 558.5 mA로 갈려 실측 전 제작을 보류합니다. [KiCad·PDF·STEP·CAM ZIP](review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
 
 **첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
 
@@ -16,7 +16,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 [현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 및 입력 전원 배선 전후와 온도 설정 저항을 확인합니다. [U2부터 벅 입력까지 구리면과 전압 강하](docs/manufacturing/a3-ntc-vin.md) · [입력 전원 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-vin.png) · [외층 재배선과 제작 조건](docs/manufacturing/a3-ntc-outer-width.md) · [외층 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 4 mil 배선과 전압 강하](docs/manufacturing/a3-ntc-inner-width.md) · [수정 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-inner-width.png) · [서측 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-west.png) · [수정 폭·전압 강하·공정 여유](docs/manufacturing/a3-ntc-west.md) · [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
 
-**열 차단값 조정**은 기본 초도품에서 R173 한 개로 시험할 수 있습니다. 먼저 열 여유를 확인한 뒤 57.6 kΩ을 71.5 kΩ으로 교체하면 TH1의 명목 차단점이 59.8°C에서 65.6°C로 바뀝니다. [하면 확대도와 작업표](docs/manufacturing/a3-ntc-r173-rework.md) · [재작업 자재표·KiCad·계측 ZIP](review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
+**열 차단값 조정**은 기본 초도품과 [330 pF AUX 시험판](docs/manufacturing/a3-ntc-aux-pdn.md#온도-설정-변경에-필요한-작업) 모두 R173 한 개로 시험할 수 있습니다. AUX 시험판의 위치도와 교체 부품표는 해당 ZIP의 Rework 폴더에 있습니다. 먼저 열 여유를 확인한 뒤 57.6 kΩ을 71.5 kΩ으로 교체하면 TH1의 명목 차단점이 59.8°C에서 65.6°C로 바뀝니다. [하면 확대도와 작업표](docs/manufacturing/a3-ntc-r173-rework.md) · [1 nF 초도품 전용 재작업 자료](review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
 
 **A3 NTC 냉간 부팅 실장 시험**은 같은 기판의 C140·C143·C146을 330 pF로 바꾸는 옵션입니다. 1 nF 초도판을 대조군으로 사용하며 전원 확인 단계가 계산상 7.74 ms 줄어듭니다. [NTC 시험 ZIP](review/a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip) · [시간 비교와 X61 계측](docs/power-startup-timing.md#a3-ntc-초도판)
 
