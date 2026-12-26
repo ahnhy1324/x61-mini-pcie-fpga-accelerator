@@ -57,7 +57,7 @@ def build(root, cli):
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.1 evaluation" in board.read_bytes():
+    if b"R4.2 evaluation" in board.read_bytes():
         expected.update({"R112", "R113", "R182"})
     assert moved == expected, moved
     report = {
@@ -68,6 +68,8 @@ def build(root, cli):
     }
     # Check part locations and conservative bottom-side body envelopes separately.
     tolerance = {"C24": 0.15, "C147": 0.05}
+    if "C173" in extra:
+        tolerance.update(C144=0.05, C172=0.15, C173=0.15)
     for ref in sorted(extra | moved | set(tolerance)):
         _, bb = b[1][ref]
 
@@ -78,12 +80,17 @@ def build(root, cli):
         assert nearest[0] > 0.05, (ref, bb, nearest)
         entry = {"bounds_mm": bb, "nearest": nearest[1], "gap_mm": round(nearest[0], 6)}
         if ref in tolerance:
-            assert bb[5] < 0
+            assert (bb[5] < 0) == (ref != "C173")
             t = tolerance[ref]
             x, y = ((bb[j] + bb[j + 3]) / 2 for j in (0, 1))
             dx, dy = (1 + t) / 2, (0.5 + t) / 2
-            bounds = [x - dx, y - dy, bb[5] - 0.5 - t, x + dx, y + dy, bb[5]]
-            tight = min((gap(z, bounds), k) for k, (_, z) in b[1].items() if k != ref and z[2] < 0)
+            if bb[3] - bb[0] < bb[4] - bb[1]:
+                dx, dy = dy, dx
+            zlo, zhi = (bb[5] - 0.5 - t, bb[5]) if bb[5] < 0 else (bb[2], bb[2] + 0.5 + t)
+            bounds = [x - dx, y - dy, zlo, x + dx, y + dy, zhi]
+            tight = min(
+                (gap(z, bounds), k) for k, (_, z) in b[1].items() if k != ref and (bb[2] < 0) == (z[2] < 0)
+            )
             entry.update(max_body_mm=bounds, gap_to_nominal_mm=round(tight[0], 6), adjacent=tight[1])
             assert tight[0] > 0, (ref, tight)
         report["parts"][ref] = entry

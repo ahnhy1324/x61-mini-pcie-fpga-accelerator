@@ -97,7 +97,7 @@ def check_review_nets(nets):
 
 
 def startup_timing(nets, supervisor_mr_pin='3', *, input_nominal_nF=12.4,
-                   downstream_nominal_nF=1, downstream_tolerance=.05):
+                   downstream_nominal_nF=1, downstream_tolerance=.05, rt_pf=470):
     # TI TPS386000 CT2/3/4 charge current (uA) and threshold (V).
     temperature_fraction = 60 * 30e-6
     input_min_ms = input_nominal_nF * (1 - .02 - temperature_fraction) * 1.180 / .365
@@ -107,7 +107,7 @@ def startup_timing(nets, supervisor_mr_pin='3', *, input_nominal_nF=12.4,
     aux_group_max_ms = downstream_max_nF * 1.299 / .235
     u8_max_ms = 1.750
     # Scale the ADI 1.5 nF test maximum and include C144 tolerance and temperature.
-    u43_estimate_max_ms = math.ceil(100 * 24 * 470 / 1500 * (1 + .01 + temperature_fraction)) / 100
+    u43_estimate_max_ms = math.ceil(100 * 24 * rt_pf / 1500 * (1 + .01 + temperature_fraction)) / 100
     # U22 gates AUX_EN with CORE_GROUP_OK. U20 merges its two AUX resets.
     assert {('U22', '5'), ('U43', '5')} <= nets['CORE_GROUP_OK']
     assert {('U22', '6'), ('U22', '9'), ('U5', '1')} <= nets['AUX_EN']

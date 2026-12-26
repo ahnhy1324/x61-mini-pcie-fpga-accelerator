@@ -58,12 +58,29 @@ def design(root, files):
     r4 = "C173" in parts
     if r4:
         add.update({"C173", "R184"})
-    assert parts.keys() == old_parts.keys() | add and {r for r in old_parts if old_parts[r] != parts[r]} == (
-        {"R14", "C23"} if r4 else {"R180"}
-    ) | {
-        "C24",
-        "C147",
-    }
+    assert parts.keys() == old_parts.keys() | add
+    changed = {r for r in old_parts if old_parts[r] != parts[r]}
+    lands = set()
+    if r4:
+        from a3_ntc_lands import package as land_name
+
+        lands = {r for r, p in bom.items() if p["Quote MPN"].startswith(("GRM", "GRT", "GJM"))} | {"C166"}
+        assert len(lands) == 110 and len(changed) == 193
+        assert changed - lands == {"R14"} | {r for r in bom if not bom[r]["MPN"] and r not in lands}
+        assert {r for r in old_parts if parts[r][1] != old_parts[r][1]} <= lands
+        assert bom["U11"]["Quote MPN"] == "FT232HQ"
+        bom["U11"]["Quote MPN"] = "FT232HQ-REEL"
+        for r, row in bom.items():
+            if r not in {"C24", "C144", "C147", "R14"}:
+                assert row["Quote MPN"] == parts[r][2], r
+        assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {"R14", "C24", "C144", "C147"}
+        for ref in lands | {"C172", "C173"}:
+            value, fp, mpn = parts[ref]
+            assert fp == "x61:" + land_name(ref, mpn)
+            if ref in bom and ref not in ("C24", "C144", "C147"):
+                assert mpn == bom[ref]["Quote MPN"] and value == bom[ref]["Value"], ref
+    else:
+        assert changed == {"R180", "C24", "C147"}
     expected = {k: set(s) for k, s in base.items()}
     expected["RAMP_2V5"] = {("FB1", "1"), ("FB2", "1"), ("TP10", "1")}
     expected["RAW_2V5"] -= expected["RAMP_2V5"]
@@ -84,9 +101,18 @@ def design(root, files):
         r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")
     }
     assert positions.keys() == cpl.keys() | add == bom.keys() | add and len(positions) == (294 if r4 else 292)
-    assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "C24", "C147"} | (
-        {"R14", "R112", "R113", "R182"} if r4 else {"R180"}
-    )
+    for ref, row in cpl.items():
+        assert parts[ref][0] == positions[ref]["Val"] and parts[ref][1].endswith(
+            ":" + positions[ref]["Package"]
+        )
+        if ref not in {"C17", "C18"} | ({"R112", "R113", "R182"} if r4 else set()):
+            assert all(row[k] == positions[ref][k] for k in ("PosX", "PosY", "Rot", "Side")), ref
+    assert {r for r in cpl if cpl[r] != positions[r]} == (lands & changed & cpl.keys()) | {
+        "C17",
+        "C18",
+        "C24",
+        "C147",
+    } | ({"R14", "R112", "R113", "R182"} if r4 else {"R180"})
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
         part = board.FindFootprintByReference(ref)
@@ -95,7 +121,7 @@ def design(root, files):
             and footprint.endswith(":" + pos["Package"])
             and not part.IsDNP()
         )
-        if ref in add | {"R180", "C24", "C147"} or (r4 and ref in ("R14", "C23")):
+        if ref in add | lands | {"R180", "C24", "C147"} or (r4 and ref in changed):
             assert part.GetFieldByName("MPN").GetText() == mpn
             bom[ref] = {
                 "Reference": ref,
@@ -106,9 +132,16 @@ def design(root, files):
                 "Qty": 1,
                 "DNP": "",
                 "Quote MPN": mpn,
-                "Quote MPN Source": part.GetFieldByName("Datasheet").GetText(),
+                "Quote MPN Source": part.GetFieldByName("Datasheet").GetText()
+                or bom[ref]["Quote MPN Source"],
             }
         assert bom[ref]["Quote MPN"] and bom[ref]["Value"] == value
+        if r4:
+            assert bom[ref]["MPN"] == bom[ref]["Quote MPN"] == mpn == part.GetFieldByName("MPN").GetText()
+            assert (
+                bom[ref]["Manufacturer"] == part.GetFieldByName("Manufacturer").GetText()
+                and bom[ref]["Manufacturer"]
+            )
     files["Assembly/RAMP-BOM.csv"] = csv_text([bom[k] for k in sorted(bom)])
     files["Assembly/RAMP-CPL.csv"] = csv_text([positions[k] for k in sorted(positions)])
     files["Checks/net.xml"] = xml.read_bytes()
@@ -288,7 +321,7 @@ def package(root):
     if stats["net_count"] == 433:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.1"
+        stats["pcb_revision"] = "R4.2"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -380,8 +413,8 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    compare_artwork(files)
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.1"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.2"
+    compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)
     artwork = json.loads(files.pop("Checks/C24-artwork.json"))

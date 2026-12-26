@@ -1,6 +1,10 @@
 # A3 FPGA 전원·NC 볼 검토
 
-현행 A3 NTC 기본형의 U1은 **Lattice LFE5UM-25F-8BG381C**이고 소량 조립형은 **LFE5UM-25F-7BG381I**다. 기종 핀표와 두 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 두 KiCad 프로젝트 모두 같은 볼과 PCB 랜드에 연결된다. 상면 랜드는 0.80 mm 피치, Ø0.40 mm 표면실장 동박이다. 랜드와 겹치는 선택 관통 비아에 Type VII 수지 충전·평탄화·동도금 캡을 적용한다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [UM/UM5G 이전표 52309](https://www.latticesemi.com/api/document/download?id=52309)
+**현재 [R4.2 설계 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 검사 결과는 `Checks/R4-U1.json`이다.** 433개 넷의 회로도와 PCB를 세 핀표 및 Gerber X2와 다시 대조했다. U1은 LFE5UM-25F-8BG381C다. 381개 중 전원 49개, 접지 도달 87개, 사용 신호 23개, 고립 랜드 222개다. 접지 87개에는 미사용 수신단 두 개가 포함된다. 전원 레일별 도달 위치, 핀 번호, 기능과 좌표는 JSON의 `rails`와 `balls`를 참조한다. [온도·기동·조립 검증](manufacturing/a3-ntc-r4.md)
+
+## 이전 견적판의 부품 비교
+
+이전 A3 NTC 기본형의 U1은 **Lattice LFE5UM-25F-8BG381C**이고 소량 조립형은 **LFE5UM-25F-7BG381I**다. 기종 핀표와 두 패키지 이전표의 LFE5UM-25 열이 **381개 볼의 번호·기능·뱅크·대체 기능·차동 극성**에서 일치한다. 두 KiCad 프로젝트 모두 같은 볼과 PCB 랜드에 연결된다. 상면 랜드는 0.80 mm 피치, Ø0.40 mm 표면실장 동박이다. 랜드와 겹치는 선택 관통 비아에 Type VII 수지 충전·평탄화·동도금 캡을 적용한다. [기종 핀표 50490](https://www.latticesemi.com/api/document/download?id=50490) · [caBGA381 이전표 50488](https://www.latticesemi.com/api/document/download?id=50488) · [UM/UM5G 이전표 52309](https://www.latticesemi.com/api/document/download?id=52309)
 
 [A3 NTC의 P2 벡터 시트](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) · [A3 NTC 볼별 검사](data/a3-ntc-fpga-balls.json) · [동일 볼 배열의 상면 지도](../review/a3-direct-monitor/a3-fpga-ball-map.svg)
 

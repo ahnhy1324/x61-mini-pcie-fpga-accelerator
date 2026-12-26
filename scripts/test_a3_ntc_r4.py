@@ -15,6 +15,37 @@ R4 = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip")
 
 
 class Assembly(unittest.TestCase):
+    def test_u1_and_review_paths(self):
+        with ZipFile(R4) as z:
+            data = json.loads(z.read("Checks/R4-U1.json"))
+            nets, parts = read_netlist(BytesIO(z.read("Checks/net.xml")))
+            self.assertEqual(
+                (data["part"], data["ball_count"], data["open_land_count"]), (parts["U1"][0], 381, 222)
+            )
+            self.assertEqual(len(data["review"]["kelvin_links"]), 7)
+            self.assertTrue(data["review"]["usb_data_minus_vbus_separate"])
+            self.assertEqual(set(data["review"]["DNP"]), {"R1", "R2", "C166"})
+            self.assertEqual(
+                {k: len(v["fpga_balls"]) for k, v in data["rails"].items()},
+                {
+                    "GND": 87,
+                    "CORE_1V1": 20,
+                    "AUX_2V5": 4,
+                    "IO_1V8": 18,
+                    "RX_1V1": 1,
+                    "TX_1V1": 2,
+                    "SERDES_1V1": 2,
+                    "SERDES_2V5": 2,
+                },
+            )
+            self.assertEqual(
+                {r["ball"] for r in data["balls"] if r["category"] == "reserved"}, {"W10", "W11"}
+            )
+            for row in data["balls"]:
+                if row["net"]:
+                    self.assertIn(("U1", row["ball"]), nets[row["net"]])
+            self.assertTrue(all(v["matched"] == 381 for v in data["CAM"].values()))
+
     def test_copper_and_cam(self):
         with ZipFile(R4) as z:
             data = json.loads(z.read("Checks/R4-copper.json"))
@@ -31,7 +62,8 @@ class Assembly(unittest.TestCase):
         self.assertEqual(cam["opens"] + cam["shorts"] + cam["copper"]["unprobed_islands"], 0)
         self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(cam["unchanged_high_speed"], 188)
-        self.assertEqual(len(vias), 193)
+        self.assertEqual(art["reflowed_signal_flashes_C1_C4"], 8)
+        self.assertEqual(len(vias), 190)
         self.assertIn("F.Cu R113.2", [r["SMT lands"] for r in vias])
         self.assertIn("B.Cu C44.2", [r["SMT lands"] for r in vias])
         for layer in ("Cu", "Mask", "Paste"):
@@ -54,16 +86,16 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.1")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.2")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.1")
+        self.assertEqual(report["pcb_revision"], "R4.2")
         self.assertEqual(report["drills"]["count"], 665)
         self.assertEqual(report["planes"]["windows"], 60)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.1"]
+        new = result["R4.2"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)
@@ -71,7 +103,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(result["X2_pads"]["U20.8"][:2], ["B", "SENSE_SERDES_2V5"])
         self.assertEqual(result["X2_pads"]["NT7.2"][:2], ["F", "KELVIN_SERDES_2V5"])
 
-    def test_rt_trial_does_not_replace_bom(self):
+    def test_rt_reversion_does_not_replace_bom(self):
         from check_a3_ntc_rt import ALT, BASE, scenarios
 
         with ZipFile(R4) as z:
@@ -86,11 +118,70 @@ class Assembly(unittest.TestCase):
         self.assertIn(BASE.encode(), bom)
         self.assertNotIn(ALT.encode(), bom)
         self.assertFalse(any(r["margin_100_ms"] >= 0 and r["fast_310_mA"] < 500 for r in rows))
-        default, trial = sorted([r for r in rows if r["C173_nF"] == 8.2], key=lambda r: -r["C144_pF"])
-        self.assertAlmostEqual(trial["margin_100_ms"] - default["margin_100_ms"], 4.04)
+        default, slower = sorted([r for r in rows if r["C173_nF"] == 10], key=lambda r: r["C144_pF"])
+        self.assertAlmostEqual(default["margin_100_ms"] - slower["margin_100_ms"], 4.04)
         self.assertLess(default["margin_100_ms"], 0)
-        self.assertGreater(trial["margin_100_ms"], 0)
-        self.assertLess(trial["rt_low_ms"], 1.75)
+        self.assertLess(default["completion_ms"]["very_slow"], 100)
+        self.assertLess(default["fast_310_mA"], 500)
+        self.assertLess(default["rt_low_ms"], 1.75)
+
+    def test_assembly_lands_and_rail_limits(self):
+        from check_a3_ntc_r4_capture import MIN_RISE_US
+
+        with ZipFile(R4) as z:
+            lands = json.loads(z.read("Checks/R4-lands.json"))
+            phases = json.loads(z.read("Checks/R4-phases.json"))
+            self.assertEqual(
+                z.read("Drawings/R4-lands.svg"), R4.with_name("A3-NTC-RAMP-R4-lands.svg").read_bytes()
+            )
+            rows = list(csv.DictReader(StringIO(z.read("Checks/R4-lands.csv").decode())))
+        self.assertEqual(
+            (len(rows), lands["changed"], lands["Cu"], lands["Mask"], lands["Paste"]),
+            (112, 106, 224, 224, 222),
+        )
+        self.assertEqual([r["ref"] for r in rows if r["stencil_count"] == "0"], ["C166"])
+        self.assertGreater(lands["min_area_ratio_80um"], 0.66)
+        self.assertEqual(phases["minimum_us"], MIN_RISE_US)
+        for mesh in phases["cases"]["B1.12"]["meshes"].values():
+            self.assertLess(max(p["total_mA"] for p in mesh.values()), 500)
+        weak = phases["cases"]["X61_stress"]["meshes"]["0.02"]["U46"]
+        self.assertLess(weak["release_mV"], 0)
+        self.assertGreater(weak["hold_mV"], 0)
+
+    def test_thermal_package_is_board_specific(self):
+        from check_a3_thermal_captures import (
+            NTC_COLUMNS,
+            NTC_PROFILES,
+            NTC_WAVEFORM_COLUMNS,
+            assess_row,
+        )
+
+        with ZipFile(R4) as z:
+            for name, fields in [("temperatures", NTC_COLUMNS), ("inhibit", NTC_WAVEFORM_COLUMNS)]:
+                self.assertEqual(z.read(f"Checks/R4-{name}.csv").decode().strip(), ",".join(fields))
+            self.assertEqual(
+                z.read("Rework/R173-location.svg"), R4.with_name("A3-NTC-RAMP-R4-R173.svg").read_bytes()
+            )
+            self.assertEqual(
+                z.read("Checks/check_a3_thermal_captures.py"),
+                Path("scripts/check_a3_thermal_captures.py").read_bytes(),
+            )
+            report = json.loads(z.read("Checks/RAMP-R173.json"))
+            self.assertEqual(
+                (len(report["matching_CAM"]), report["matching_nets"], report["matching_positions"]),
+                (17, 433, 294),
+            )
+        for name, expected in [("ntc_57k6", False), ("ntc_71k5", True)]:
+            row = dict(
+                zip(
+                    NTC_COLUMNS,
+                    ["synthetic", "example", "simulation", name, "58", "4", "1", "2.7", "70"],
+                    strict=True,
+                )
+            )
+            self.assertEqual(assess_row(row, NTC_COLUMNS, NTC_PROFILES)["passed"], expected)
+            row["dynamic_error_c"] = "2.71"
+            self.assertFalse(assess_row(row, NTC_COLUMNS, NTC_PROFILES)["passed"])
 
     def test_pins_and_population(self):
         with ZipFile(R4) as z:
@@ -111,6 +202,11 @@ class Assembly(unittest.TestCase):
         dnp = dnp_refs(xml)
         self.assertEqual(dnp, {"R1", "R2", "C166"})
         self.assertEqual(cpl, set(bom))
+        self.assertEqual(bom["C144"], "GRM1555C1H221FA01D")
+        self.assertEqual(bom["C173"], "GRM1555C1H103JE01D")
+        self.assertEqual(bom["U11"], "FT232HQ-REEL")
+        for ref, code in bom.items():
+            self.assertTrue(code and code == parts[ref][2], ref)
         self.assertEqual((len(nets), len(cpl)), (433, 294))
         self.assertEqual(proof["matching_nets"], len(nets))
         self.assertEqual(proof["matching_positions"], len(bom))
@@ -151,16 +247,16 @@ class Assembly(unittest.TestCase):
 
 
 class ColdStart(unittest.TestCase):
-    def capture(self, peak=4.5, width=2000, pg=6900, c18=5700):
+    def capture(self, peak=4.5, width=2000, pg=8900, c18=7700, core=750):
         stream = StringIO()
         writer = csv.writer(stream)
         writer.writerow(COLUMNS)
-        for t in range(-150, 11900):
+        for t in range(-150, 13900):
 
             def ramp(start, dt, v, t=t):
                 return min(1, max(0, (t - start) / dt)) * v
 
-            out = ramp(7400, width, 2.56)
+            out = ramp(9400, width, 2.56)
             writer.writerow(
                 [
                     t,
@@ -168,12 +264,12 @@ class ColdStart(unittest.TestCase):
                     peak if t >= 0 else 0,
                     ramp(300, 700, 3.18),
                     ramp(4200, 550, 1.854),
-                    ramp(5000, 550, 1.123),
+                    ramp(5000, core, 1.123),
                     out,
-                    ramp(10000, 25, 1.854),
+                    ramp(12000, 25, 1.854),
                     ramp(c18, 1050, 2.56),
-                    ramp(7000, 230, 1.05),
-                    ramp(5100, 500, 1.123),
+                    ramp(9000, 230, 1.05),
+                    ramp(5100, 750, 1.123),
                     out,
                     ramp(pg, 130, 1.55),
                 ]
@@ -190,9 +286,11 @@ class ColdStart(unittest.TestCase):
             )
         self.assertEqual(self.capture(peak=4.96)["verdict"], "REVIEW")
         self.assertEqual(self.capture(peak=5.1)["verdict"], "HOLD")
-        self.assertIn("TP10 faster than 70% efficiency screen", self.capture(width=1500)["issues"])
-        self.assertIn("ON outside guaranteed low while PG low", self.capture(pg=7300)["issues"])
-        self.assertIn("U5 and U46 charging may overlap", self.capture(c18=7000)["issues"])
+        self.assertIn("TP10 faster than 70% efficiency screen", self.capture(width=1700)["issues"])
+        self.assertIn("CORE faster than 70% efficiency screen", self.capture(core=550)["issues"])
+        self.assertIn("Check early AUX enable at TP37 and all U43 inputs", self.capture(c18=6200)["issues"])
+        self.assertIn("ON outside guaranteed low while PG low", self.capture(pg=9300)["issues"])
+        self.assertIn("U5 and U46 charging may overlap", self.capture(c18=9000)["issues"])
 
 
 if __name__ == "__main__":

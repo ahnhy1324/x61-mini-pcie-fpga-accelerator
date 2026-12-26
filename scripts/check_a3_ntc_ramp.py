@@ -129,7 +129,7 @@ def main(path):
     ports = read("a3-ntc-aux-ports")
     trim = 348000 if r4 else 316000
     slot, builds, stats = settings(trim, 332000)
-    report = {"revision": "NTC-RAMP-R4.1" if r4 else "NTC-RAMP-R2", "limits": stats}
+    report = {"revision": "NTC-RAMP-R4.2" if r4 else "NTC-RAMP-R2", "limits": stats}
     report["startup"] = startup(path, nets, parts, ramp=True)
     copper = json.loads((path / "trial-input.json").read_bytes())
     report["input"] = operating_points(slot, builds, copper)
@@ -139,8 +139,8 @@ def main(path):
     if r4:
         from check_a3_ntc_r4 import rig_check, timing
 
-        assert parts["C173"][0] == "8.2n 50V C0G 2%"
-        report["timing"] = timing(report, slot["base"]["limits"])
+        assert parts["C173"][0] == "10n 50V C0G 5%"
+        report["timing"] = timing(report, slot["base"]["limits"], 10, 0.05)
         rise = report["timing"]["rise_min_corner_model_ms"]
     split = split_charge(nets, parts, report, slot, builds["base"], ramp=True, rise_ms=rise)
     report["split"] = split

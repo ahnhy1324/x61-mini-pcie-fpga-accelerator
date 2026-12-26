@@ -73,7 +73,7 @@ def models(root, cli, python, trim=False):
     )
 
 
-def compare_artwork(out):
+def compare_artwork(out, *, reflow=False):
     from collections import Counter
 
     from check_a3_ntc_cam_connectivity import Flash, GerberFile, shape
@@ -97,10 +97,10 @@ def compare_artwork(out):
 
     def signals(raw):
         return Counter(
-            (str(q.attrs), tuple(round(v, 6) for pt in q.bounding_box() for v in pt))
+            (q.attrs.get(".P"), str(q.attrs), tuple(round(v, 6) for pt in q.bounding_box() for v in pt))
             for q in GerberFile.from_string(raw.decode("ascii")).objects
             if isinstance(q.attrs, dict)
-            and q.attrs.get(".N", ("",))[0].startswith(("/HOST_", "/FPGA_", "/REFCLK"))
+            and q.attrs.get(".N", ("",))[0].startswith(("/HOST_", "/FPGA_", "/REFCLK", "/CLK_AC_"))
         )
 
     checks = {}
@@ -117,7 +117,27 @@ def compare_artwork(out):
                 checks["U1_" + suffix + "_matched_centers_areas"] = len(actual)
             if suffix.endswith("_Cu"):
                 current = signals(after)
-                assert current == signals(before)
+                expected = signals(before)
+                if reflow and suffix == "F_Cu":
+                    # The board comparison includes both sides of each coupling capacitor.
+                    # Replace exactly eight old flashes in the reference, then match the entire counter.
+                    for ref, x in zip(("C1", "C2", "C3", "C4"), (109.4, 110.65, 115.4, 116.65), strict=True):
+                        for pin in ("1", "2"):
+                            sign = 1 if (ref in ("C1", "C2")) == (pin == "1") else -1
+
+                            def bounds(offset, width, height, x=x, sign=sign):
+                                y = -110.60 + sign * offset
+                                return tuple(
+                                    round(v, 6)
+                                    for v in (x - width / 2, y - height / 2, x + width / 2, y + height / 2)
+                                )
+
+                            (old_key,) = [k for k in expected if k[0] == (ref, pin)]
+                            assert expected[old_key] == 1 and old_key[2] == bounds(0.48, 0.62, 0.56)
+                            del expected[old_key]
+                            expected[(old_key[0], old_key[1], bounds(0.45, 0.58, 0.45))] += 1
+                    checks["reflowed_signal_flashes_C1_C4"] = 8
+                assert current == expected, suffix
                 checks["signal_primitives_" + suffix] = sum(current.values())
     assert checks["signal_primitives_F_Cu"] > 0 and checks["signal_primitives_B_Cu"] > 0
     out["Checks/C24-artwork.json"] = (json.dumps(checks, indent=2) + "\n").encode()

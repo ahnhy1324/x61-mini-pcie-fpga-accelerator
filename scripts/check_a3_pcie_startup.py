@@ -286,7 +286,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         adjustable = 'C173' in parts or 'R184' in parts
         population = {'U46': 'TPS22998RYZR', 'C172': 'GRM1555C1H682GE01D', 'R183': 'RC0201FR-074K7L'}
         if adjustable:
-            population.update(U46='TPS22997RYZR', C173='GRM1555C1H822GE01D', R14='RC0402FR-0710KL',
+            population.update(U46='TPS22997RYZR', C173='GRM1555C1H103JE01D', R14='RC0402FR-0710KL',
                               R183='RC0201FR-0733KL', R184='RC0201FR-0768KL')
             if dnp.intersection(population) or [resistance(parts, r) for r in ('R183','R184')] != [33000,68000]:
                 raise ValueError('Incomplete R4 gate divider')
@@ -386,6 +386,10 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     for net, (pin, capacitors) in CAPACITORS.items():
         connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
         for ref, (mpn, pf) in capacitors.items():
+            if aux_ramp and adjustable and ref == 'C144':
+                mpn, pf = 'GRM1555C1H221FA01D', 220
+                if parts[ref][0] != '220p C0G 1%':
+                    raise ValueError('Check U43 RT population for R4.2')
             if aux_ramp and ref == 'C147':
                 mpn, pf = 'GRM1555C1H102GA01D', 1000
                 if parts[ref][0] != '1n 50V C0G 2%':
@@ -438,7 +442,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     input_cap_nf = sum(row['capacitance_pf'] for row in timing_parts.values()
                        if row['net'] == 'CT_VIN_MONITOR' and row['fitted']) / 1000
     timing = startup_timing(nets, supervisor_mr_pin='4', input_nominal_nF=input_cap_nf,
-                            downstream_nominal_nF=downstream_nf, downstream_tolerance=downstream_tolerance)
+                            downstream_nominal_nF=downstream_nf, downstream_tolerance=downstream_tolerance,
+                            rt_pf=timing_parts['C144']['capacitance_pf'])
     del timing['tmp302_typical_startup_ms']
     sensor_valid_min, sensor_valid_max = 20, 35  # TMP303 짠7.5, after U42 VS crosses 1.4 V.
     later_stages = timing['serial_subtotal_with_u43_estimate_ms'] - timing['u20_input_model_max_ms']

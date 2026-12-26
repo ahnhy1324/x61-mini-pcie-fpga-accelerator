@@ -58,7 +58,7 @@ def compare(files):
         original = json.loads(old.read("Checks/trial-mesh.json"))["fine"]
     after = json.loads(files["Checks/power-check.json"])
     updated = json.loads(files["Checks/trial-mesh.json"])["fine"]
-    assert before["revision"] == "NTC-RAMP-R3" and after["revision"] == "NTC-RAMP-R4.1"
+    assert before["revision"] == "NTC-RAMP-R3" and after["revision"] == "NTC-RAMP-R4.2"
     a, b = margins(before, original), margins(after, updated)
     for rail in RAILS:
         assert b["rails"][rail]["switch_output_to_bead_mOhm"] < a["rails"][rail]["switch_output_to_bead_mOhm"]
@@ -172,7 +172,7 @@ def drawing(source, data):
             text(
                 22,
                 y + 320,
-                ("R4.1" if row else name)
+                ("R4.2" if row else name)
                 + "    "
                 + ("기존 배선과 구리 영역" if not row else "연속 구리 영역"),
                 19,

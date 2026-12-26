@@ -112,18 +112,27 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4.zip') as r4:
             power = json.loads(r4.read('Checks/power-check.json'))
             cam = json.loads(r4.read('Checks/RAMP-checks.json'))
-            if power['revision'] != 'NTC-RAMP-R4.1' or cam['pcb_revision'] != 'R4.1' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
+            if power['revision'] != 'NTC-RAMP-R4.2' or cam['pcb_revision'] != 'R4.2' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
                 raise ValueError('R4 package does not match the current assembly')
             if json.loads(r4.read('Checks/R4-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
                 raise ValueError('Check R4 with current B1.12')
-            for member,src in [('R4.svg','.svg'),('R4-copper.svg','-copper.svg'),('R4-sense.svg','-sense.svg'),('sense-top.png','-sense-top.png'),('sense-bottom.png','-sense-bottom.png'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
+            for member,src in [('R4.svg','.svg'),('R4-copper.svg','-copper.svg'),('R4-lands.svg','-lands.svg'),('R4-sense.svg','-sense.svg'),('sense-top.png','-sense-top.png'),('sense-bottom.png','-sense-bottom.png'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
                 if r4.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4'+src)).read_bytes():
                     raise ValueError('R4 drawings changed')
             for path,member in [('docs/manufacturing/a3-ntc-r4.md','docs/manufacturing/a3-ntc-r4.md'),
                                 ('scripts/check_a3_ntc_r4_capture.py','Checks/check_a3_ntc_r4_capture.py')]:
                 if r4.read(member) != (ROOT/path).read_bytes():
                     raise ValueError('Republish R4 for '+path)
-            data['ntcR4'] = {'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
+            thermal_r4 = json.loads(r4.read('Checks/RAMP-R173.json'))
+            if (r4.read('Rework/R173-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-R173.svg').read_bytes()
+                    or r4.read('Checks/check_a3_thermal_captures.py') != (ROOT/'scripts/check_a3_thermal_captures.py').read_bytes()
+                    or thermal_r4['matching_positions'] != cam['installed']):
+                raise ValueError('Rebuild thermal rework files for this card')
+            lands = json.loads(r4.read('Checks/R4-lands.json'))
+            phases = json.loads(r4.read('Checks/R4-phases.json'))
+            if (lands['Cu'], lands['Mask'], lands['Paste'], cam['drills']['type_vii'], power['timing']['C173_nF']) != (224,224,222,190,10):
+                raise ValueError('Verify R4.2 reflow and population')
+            data['ntcR4'] = {'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
                              'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],
@@ -161,7 +170,10 @@ def write_index(data):
             row = choices[profile]
             if row['early_late_trip_limits_c'] != list(map(float, limits)):
                 raise ValueError('Different trip bounds for ' + profile)
-            data['thermalChoices'][profile] = row
+            temperatures = thermal_r4[profile.removeprefix('ntc_')]['temperatures']
+            if row['thresholds_c'] != temperatures:
+                raise ValueError('Thermal limits have changed for ' + profile)
+            data['thermalChoices'][profile] = dict(row, thresholds_c=temperatures)
         slot_source = read(ROOT / 'docs/data/a3-ntc-slot-input.json')
         if slot_source != json.loads(ntc.read('Checks/A3-NTC-slot-input.json')):
             raise ValueError('Slot report differs from A3 NTC package')

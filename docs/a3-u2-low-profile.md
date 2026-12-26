@@ -1,8 +1,8 @@
 # A3 U2 저상형 시험판과 X61 첫 기동 조건
 
-[최신 NTC-RAMP R4.1](manufacturing/a3-ntc-r4.md)는 U46으로 두 번째 충전을 조절한다. 8층을 유지하고 SerDes 2.5 V의 분압기와 감시선을 U20 옆으로 옮겼다. [회로도와 KiCad 원본](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)
+[최신 NTC-RAMP R4.2](manufacturing/a3-ntc-r4.md)는 U46으로 두 번째 충전을 조절한다. 8층을 유지하고 SerDes 2.5 V의 분압기와 감시선을 U20 옆으로 옮겼다. [회로도와 KiCad 원본](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)
 
-아래 수치는 TMP303C 비교판에 해당한다. 현행 초도판은 [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md)를 따른다.
+아래 수치는 TMP303C 비교판에 해당한다. 이전 NTC 견적판은 [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md)를 따른다.
 
 [TMP303C + TPS3898A 시험판](#tmp303c--tps3898a-개선-시험판) · [같은 판본의 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
 

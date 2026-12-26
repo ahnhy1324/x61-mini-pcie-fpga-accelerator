@@ -1,6 +1,6 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-**최신 회로도는 [NTC-RAMP R4.1 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.1로 표시됩니다. 2쪽 R180 348 kΩ, 5쪽 U46 TPS22997·C173 8.2 nF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
+**최신 회로도는 [NTC-RAMP R4.2 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.2로 표시됩니다. 2쪽 R180 348 kΩ, 5쪽 U46 TPS22997·C173 10 nF, 15쪽 C144 220 pF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
 
 지그는 [B1.12 ZIP](../review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `Review/B1.12.pdf` 10장입니다. 검토 서버에서는 두 ZIP의 PDF를 곧바로 열 수 있습니다. [실행 방법](review-guide.md)
 
@@ -12,11 +12,11 @@ A3 NTC KiCad는 초도 ZIP의 `Hardware/Card/`에, 소량형은 같은 ZIP의 `S
 
 A3 NTC의 XML에는 회로도 부품 326개와 넷 429개가 있고 조립 BOM에는 286개 실장 위치가 있습니다. A3 NTC 기본형·소량형과 B1.11의 ERC, DRC, 회로도–PCB 불일치와 미연결은 각각 0건입니다. [A3 NTC 넷리스트·검사 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 실장 조합 검증](manufacturing/b1-11-populations.md)
 
-## 회로도와 견적본 선택
+## 이전 회로도와 견적본 선택
 
 | 검토 목적 | 열어 볼 자료 |
 | --- | --- |
-| 현행 A3 NTC 초도 조립 | [회로도 18장](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) |
+| 이전 A3 NTC 초도 조립 | [회로도 18장](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) |
 | A3 전원·열 및 P2 확대 | [전원·열 14–18쪽](../review/a3-ntc-push-pull/A3-NTC-power-thermal-sheets.pdf) · [P2 4·7·8·14·15쪽](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) |
 | A3 NTC 소량 조립 | 초도 ZIP의 `Small-Lot/` 회로도와 BOM. 산업용 U1과 저항 다섯 개의 주문 품번과 문턱을 확인합니다. [소량 실장과 조달](manufacturing/a3-ntc-first-article.md) |
 | 이전 TMP303C와 120 Ω 비교 | [SPI 회로도 17장](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [120 Ω 비교 회로도](schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) |
@@ -111,7 +111,7 @@ R1/R2 REFCLK 션트는 기본 DNP이며, C3/C4 100 nF는 실장합니다. EXTREF
 
 벤치 DET_WAKE는 host FFC 5 V의 3.6 kΩ/6.8 kΩ 분압으로 외부 DUT 전원과 독립합니다. host 5 V는 이 검출 회로만 공급하며 DUT rail에 연결하지 않습니다. DUT 전원은 전류 제한형 외부 PSU에서 공급하고 passive shunt로 측정합니다. PWR_EN은 감시 신호이며 전원 스위치가 아닙니다. 두 FFC의 고속 경로는 분리되어 있고 케이블을 전원이 꺼진 상태에서 이동합니다. [Raspberry Pi PCIe 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf), [B1 배선·전력 조건](bench-routing.md).
 
-## 현재 검증과 출력
+## 이전 견적 조립의 검증과 출력
 
 카드의 `Checks/A3-NTC-schematic-review.json`에는 1·14–18쪽을 다시 그린 뒤 두 실장 옵션에서 수행한 넷·부품 필드·PCB 대조 결과가 있습니다. B1.11의 8쪽과 9쪽에서 `PERST#`의 타이머, 출력 버퍼와 공급원 정상 입력을 따라갈 수 있습니다. 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질은 실물에서 판정합니다. [A3 NTC 초도 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 리셋 타이밍](manufacturing/b1-cem-release-timer.md)
 

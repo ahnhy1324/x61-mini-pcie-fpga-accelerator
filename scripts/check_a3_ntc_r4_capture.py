@@ -19,7 +19,8 @@ HEADER = base_checks.HEADER
 screen = base_checks.screen
 
 COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v"]
-MIN_TP10_US = 1301
+MIN_TP10_US = 1301  # legacy 300 mA comparison
+MIN_RISE_US = {"IO": 272, "CORE": 529, "U5": 302, "U46": 1429}
 MIN_INPUT_US = 3162
 AUX = 2.558989
 base_checks.NOMINAL = tuple(
@@ -45,7 +46,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         if not all(map(math.isfinite, values)):
             raise ValueError(f"Non-finite sample at row {i}")
         writer.writerow(row[: len(HEADER)])
-        t, _, _, tp7, _, _, tp10, program, c18, on, c25, c24, pg = values
+        t, _, _, tp7, _, core, tp10, program, c18, on, c25, c24, pg = values
         if first is None:
             first = t
         if t - first < 100 and max(map(abs, values[8:])) > 0.05:
@@ -66,6 +67,10 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
                 issues.add(k + " low at PROGRAM_N release")
         for k, v, edge in [
             ("TP7", tp7, 2.69386),
+            ("CORE_pair", min(core, c25), 1.045),
+            ("C18_start", c18, 0.05),
+            ("C18_10", c18, 0.1 * AUX),
+            ("C18_90", c18, 0.9 * AUX),
             ("C18_98", c18, 0.98 * AUX),
             ("ON_possible", on, 0.35),
             ("ON_high", on, 0.8),
@@ -86,25 +91,47 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
             issues.add("VCCAUXA before VCCA")
     base.seek(0)
     result = screen(base, r_mohm, r_error_mohm, mv_error)
-    required = {"TP7", "C18_98", "ON_possible", "ON_high", "TP10_10", "TP10_90", "C24_90"}
+    required = {
+        "CORE_pair",
+        "C18_start",
+        "C18_10",
+        "C18_90",
+        "TP7",
+        "C18_98",
+        "ON_possible",
+        "ON_high",
+        "TP10_10",
+        "TP10_90",
+        "C24_90",
+    }
     for key in required - start.keys():
         issues.add("No crossing at " + key)
     io10 = result["crossing_10_us"].get("IO")
     if io10 is None or "TP7" not in start or io10 - start["TP7"] < MIN_INPUT_US:
         issues.add("Check TP7 and TP35 for early IO enable")
-    rise = None
-    if "TP10_90" in start:
-        rise = start["TP10_90"] - start["TP10_10"]
-        if rise < MIN_TP10_US:
-            issues.add("TP10 faster than 70% efficiency screen")
+    # Only a proxy. Check TP37 and all four monitored rails before attributing an early start to U43.
+    if "C18_start" in start and ("CORE_pair" not in start or start["C18_start"] - start["CORE_pair"] < 1738):
+        issues.add("Check early AUX enable at TP37 and all U43 inputs")
+    rises = {}
+    for name, probe in [("IO", "IO"), ("CORE", "CORE"), ("U5", "C18"), ("U46", "TP10")]:
+        if name in ("IO", "CORE"):
+            before, after = (result[f"crossing_{edge}_us"].get(name) for edge in ("10", "90"))
+        else:
+            before, after = (start.get(f"{probe}_{edge}") for edge in ("10", "90"))
+        if before is not None and after is not None:
+            rises[name] = after - before
+            if rises[name] < MIN_RISE_US[name]:
+                issues.add(probe + " faster than 70% efficiency screen")
     result["issues"] = sorted(issues | set(result["issues"]))
     if issues and result["verdict"] != "HOLD":
         result["verdict"] = "REVIEW"
     result["ramp"] = {
         "crossing_us": start,
-        "rise_us": rise,
+        "rise_us": rises.get("U46"),
+        "rail_rise_us": rises,
+        "minimum_us": MIN_RISE_US,
         "max_V": high,
-        "scope": "R4.1 only. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.2 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

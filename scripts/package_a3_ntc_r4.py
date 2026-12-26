@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from check_a3_ntc_b1_interface import checked_release, end_to_end
-from check_a3_ntc_r4_capture import COLUMNS, MIN_INPUT_US, MIN_TP10_US
+from check_a3_ntc_r4_capture import COLUMNS, MIN_INPUT_US, MIN_RISE_US, MIN_TP10_US
 from check_a3_ntc_r4_copper import compare, drawing
 from check_a3_ntc_slot import RFQ
 from render_a3_ntc_ramp import plot
@@ -74,6 +74,8 @@ def readback(cli, package, files, root):
 
 
 def publish_r4(root, files, cli):
+    from check_a3_ntc_lands import compare as check_reflow
+    from check_a3_ntc_r4 import phase_current
     from check_a3_ntc_rt import verify
     from package_a3_ntc_ramp import dump, save
 
@@ -107,15 +109,32 @@ def publish_r4(root, files, cli):
     ref = json.loads(Path("docs/data/b1-12-mini-delay.json").read_bytes())
     assert ports == ref["R2_interface"]
     files["Checks/R4-B1.12.json"] = dump(ports)
+    from check_a3_fpga_balls import audit, check_ntc_cam, check_ntc_review_paths
+    from check_card_core_monitor_connectivity import read_netlist
+
+    netlist = root / "local/net.xml"
+    sources = [Path(f"build/a3-ntc-ball-audit/lattice-{i}.csv") for i in (50490, 50488, 52309)]
+    fpga = audit(root / "local/x61_accel.kicad_pcb", netlist, sources)
+    with ZipFile(root / "review.zip") as archive:
+        fpga["CAM"] = check_ntc_cam(archive, fpga["balls"])
+        fpga["review"] = check_ntc_review_paths(
+            netlist, read_netlist(netlist)[0], archive, bare_test="Checks/RAMP-bare-board-test.json"
+        )
+    files["Checks/R4-U1.json"] = dump({k: v for k, v in fpga.items() if not k.endswith("_sha256")})
     power = json.loads(files["Checks/power-check.json"])
     report = json.loads(files["Checks/RAMP-checks.json"])
-    assert report["pcb_revision"] == "R4.1"
-    assert power["revision"] == "NTC-RAMP-R4.1" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
+    assert report["pcb_revision"] == "R4.2"
+    assert power["revision"] == "NTC-RAMP-R4.2" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
     assert math.floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
     assert (
         report["net_count"] == 433 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
     )
     assert report["tool"]["32"]["ring_um"] >= 76.2 and report["tool"]["32"]["gap_um"] >= 152.4
+    lands, files["Checks/R4-lands.csv"], files["Drawings/R4-lands.svg"] = check_reflow(root, files)
+    files["Checks/R4-lands.json"] = dump(lands)
+    phases = phase_current(files, ref["mesh"], power)
+    assert phases["minimum_us"] == MIN_RISE_US
+    files["Checks/R4-phases.json"] = dump(phases)
     files["Checks/R4-C144.json"] = dump(verify(root, files, power, cli))
     proof = json.loads((root / "thermal-check/R173.json").read_bytes())
     assert (
@@ -125,9 +144,24 @@ def publish_r4(root, files, cli):
     )
     assert {**proof["matched_timer"], "CT2": proof["57k6"]["CT2"]} == power["startup"]["timer"]
     assert files["Rework/R173-only.csv"] == (root / "thermal-check/only.csv").read_bytes()
+    from check_a3_thermal_captures import (
+        NTC_COLUMNS,
+        NTC_PROFILES,
+        NTC_WAVEFORM_COLUMNS,
+    )
+
+    for key, (lo, hi) in NTC_PROFILES.items():
+        trip = proof[key.removeprefix("ntc_")]["temperatures"]["hot_off"]
+        assert float(lo) <= trip["min_C"] < trip["max_C"] <= float(hi)
+    files["Checks/R4-temperatures.csv"] = (",".join(NTC_COLUMNS) + "\n").encode()
+    files["Checks/R4-inhibit.csv"] = (",".join(NTC_WAVEFORM_COLUMNS) + "\n").encode()
     files["Checks/RAMP-R173.json"] = dump(proof)
     files["Rework/R173-location.svg"] = (root / "thermal-check/location.svg").read_bytes()
-    for name in ("check_a3_ntc_inrush_capture.py", "check_a3_ntc_r4_capture.py"):
+    for name in (
+        "check_a3_ntc_inrush_capture.py",
+        "check_a3_ntc_r4_capture.py",
+        "check_a3_thermal_captures.py",
+    ):
         files["Checks/" + name] = (Path("scripts") / name).read_bytes()
     files["Checks/R4-capture.csv"] = (",".join(COLUMNS) + "\n").encode()
     files["Checks/C24-bias.json"] = Path("docs/data/a3-ntc-ramp-caps.json").read_bytes()
@@ -144,8 +178,8 @@ def publish_r4(root, files, cli):
     doc = Path("docs/manufacturing/a3-ntc-r4.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP R4.1 engineering review only. Fabrication and assembly on hold.\n"
-        b"R4.1 REQUIRES NEW COPPER, DRILLS AND CPL VS R4. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
+        b"A3 NTC RAMP R4.2 engineering review only. Fabrication and assembly on hold.\n"
+        b"R4.2 changes lands, mask and stencil vs R4.1. Same drill coordinates. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
@@ -157,6 +191,7 @@ def publish_r4(root, files, cli):
     for suffix, member in [
         (".svg", "R4.svg"),
         ("-copper.svg", "R4-copper.svg"),
+        ("-lands.svg", "R4-lands.svg"),
         ("-sense.svg", "R4-sense.svg"),
         ("-sense-top.png", "sense-top.png"),
         ("-sense-bottom.png", "sense-bottom.png"),
@@ -164,4 +199,5 @@ def publish_r4(root, files, cli):
         ("-bottom.png", "bottom.png"),
     ]:
         (OUT.parent / (OUT.name + suffix)).write_bytes(files["Drawings/" + member])
-    print("R4.1", len(files), ports["A3_edge_contacts_verified"], "edge contacts")
+    OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])
+    print("R4.2", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

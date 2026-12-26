@@ -254,7 +254,7 @@ def check_ntc_cam(archive, balls):
     return layers
 
 
-def check_ntc_review_paths(netlist, nets, archive):
+def check_ntc_review_paths(netlist, nets, archive, *, bare_test='Checks/A3-NTC-bare-board-test.json'):
     from check_a3_pcie_startup import dnp_refs, require_pins
     from check_a3_usb_startup import check_connections
     from check_card_direct_monitor import check_review_nets
@@ -274,7 +274,7 @@ def check_ntc_review_paths(netlist, nets, archive):
     dnp = dnp_refs(netlist.read_bytes())
     require(dnp == {'R1', 'R2', 'C166'}, f'Unexpected A3 NTC DNP list: {dnp}')
     connections['DNP'] = sorted(dnp)
-    bare_board = json.loads(archive.read('Checks/A3-NTC-bare-board-test.json'))
+    bare_board = json.loads(archive.read(bare_test))
     kelvin = bare_board['net_ties']
     require({row['net_tie'] for row in kelvin} == {'NT1', 'NT3', 'NT4', 'NT5', 'NT6', 'NT7', 'NT8'}
             and len(kelvin) == 7, 'Unexpected Kelvin bridge list in the electrical test output')

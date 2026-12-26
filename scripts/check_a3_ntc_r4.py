@@ -47,7 +47,7 @@ def gate_limits(io):
     }
 
 
-def timing(report, limits, nf=8.2, tolerance=0.02):
+def timing(report, limits, nf, tolerance):
     gate = gate_limits(limits["regulators_V"]["IO"])
     raw = report["limits"]["U5"]
 
@@ -106,3 +106,106 @@ def rig_check(report, copper, limits):
     )
     print("B1.12", fine["fast_70"], bench["minimum_TP10_us"], flush=True)
     return bench
+
+
+def phase_current(files, rig, power):
+    """Non-overlapping linear ramps after VIN. Deliberately separate a release test from a hold test."""
+    import io
+
+    import numpy as np
+    from check_a3_ntc_aux_trim import DIV, LOADS, settings
+    from check_a3_ntc_inrush import RAILS, cap_uF
+    from check_a3_ntc_slot import FINGERS, MAIN, MESHES, OVERHEAD, SENSE_ERROR, network
+    from check_card_core_monitor_connectivity import read_netlist
+
+    copper = json.loads(files["Checks/trial-input.json"])
+    nets, parts = read_netlist(io.BytesIO(files["Checks/net.xml"]))
+    slot, builds, _ = settings(348000, 332000)
+    threshold = slot["base"]["limits"]["threshold_V"]
+    v = builds["base"]["output_V"]
+    groups = {
+        "IO": RAILS["IO"],
+        "CORE": RAILS["CORE"],
+        "U5": ["RAW_2V5"],
+        "U46": ["AUX_2V5", "SERDES_2V5", "RAMP_2V5"],
+    }
+    banks = {
+        name: round(
+            sum(
+                cap_uF(parts[r][0])
+                for n in ns
+                for r, p in nets[n]
+                if r.startswith("C") and (r, "2") in nets["GND"]
+            ),
+            5,
+        )
+        for name, ns in groups.items()
+    }
+    assert banks == {"IO": 62.6, "CORE": 182.4, "U5": 20, "U46": 25.6}
+    rise = power["timing"]["rise_min_corner_model_ms"] / 2
+    aux = LOADS.sum() + 2 * DIV + 0.00027
+    times = {"IO": 0.75, "CORE": 0.75, "U5": 0.75, "U46": rise, "steady": None}
+
+    def watts(stage, duration):
+        currents = np.array(
+            [
+                0.0 if stage == "IO" else 0.31,
+                0.1,
+                aux if stage in ("U46", "steady") else 0.00027 if stage == "U5" else 0.0,
+            ]
+        )
+        volts = np.array([v["CORE"], v["IO"], v["AUX"]])
+        if duration is not None:
+            i = {"CORE": 0, "IO": 1, "U5": 2, "U46": 2}[stage]
+            currents[i] += (
+                (0.8 if stage == "U46" else 0.95) * volts[i] * banks[stage] * 1.2 * 0.001 / duration
+            )
+        w = np.zeros(7)
+        w[:4] = OVERHEAD / 4
+        w[:3] += volts * currents / 0.70
+        return w
+
+    cases = {}
+    for name, source, contact, extra in [
+        ("B1.12", 3.3165, 0.075, 0),
+        ("X61_three", 3.003, 0.05, 0),
+        ("X61_stress", 3.003, 0.10, 0.10),
+    ]:
+        bench = name == "B1.12"
+        case = cases[name] = {"V": source, "contact_ohm": contact, "extra_path_ohm": extra, "meshes": {}}
+        for area in MESHES:
+            solve = network(copper, rig, area, FINGERS if bench else MAIN, np.full(5, contact), bench)[0]
+            row = case["meshes"][str(area)] = {}
+            for key, tr in times.items():
+                q = solve(watts(key, tr), source, extra)
+                row[key] = {
+                    "total_mA": q["total_A"] * 1000,
+                    "pin_mA": q["peak_pin_A"] * 1000,
+                    "NT8_V": q["NT8_V"],
+                    "U5_in_V": q["U5_IN_V"],
+                    "release_mV": 1000 * (q["NT8_V"] - threshold["maximum_release"] - SENSE_ERROR),
+                    "hold_mV": 1000 * (q["NT8_V"] - threshold["maximum_fall"] - SENSE_ERROR),
+                }
+            if bench:
+                expected = power["B1_12"]["per_mesh_mm2"][str(area)]["fast_70_core_310mA"]["total_mA"]
+                assert abs(row["U46"]["total_mA"] - expected) < 1e-7
+                for key in groups:
+                    lo, hi = 0.05, 4
+                    for _ in range(40):
+                        mid = (lo + hi) / 2
+                        if solve(watts(key, mid), source, extra)["total_A"] >= 0.5:
+                            lo = mid
+                        else:
+                            hi = mid
+                    row[key]["rise_10_90_min_us"] = hi * 1000 * (1 if key == "U46" else 0.8 / 0.95)
+    bounds = {
+        k: math.ceil(max(t[k]["rise_10_90_min_us"] for t in cases["B1.12"]["meshes"].values()))
+        for k in groups
+    }
+    return {
+        "banks_uF": banks,
+        "rise_ms": times,
+        "minimum_us": bounds,
+        "cases": cases,
+        "scope": "310 mA CORE, 100 mA IO, 70% efficiency, 120% bank capacitance. 0-95% buck and 10-90% U46. After VIN only. No simultaneous charging, input surge or transient load. X61 paths hypothetical.",
+    }
