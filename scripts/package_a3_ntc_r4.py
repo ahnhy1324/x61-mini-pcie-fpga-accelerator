@@ -74,6 +74,7 @@ def readback(cli, package, files, root):
 
 
 def publish_r4(root, files, cli):
+    from check_a3_ntc_rt import verify
     from package_a3_ntc_ramp import dump, save
 
     with TemporaryDirectory(dir=root) as d:
@@ -115,6 +116,7 @@ def publish_r4(root, files, cli):
         report["net_count"] == 433 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
     )
     assert report["tool"]["32"]["ring_um"] >= 76.2 and report["tool"]["32"]["gap_um"] >= 152.4
+    files["Checks/R4-C144.json"] = dump(verify(root, files, power, cli))
     proof = json.loads((root / "thermal-check/R173.json").read_bytes())
     assert (
         proof["matching_nets"] == 433

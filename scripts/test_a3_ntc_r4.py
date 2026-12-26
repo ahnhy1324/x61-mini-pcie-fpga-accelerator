@@ -71,6 +71,27 @@ class Assembly(unittest.TestCase):
         self.assertEqual(result["X2_pads"]["U20.8"][:2], ["B", "SENSE_SERDES_2V5"])
         self.assertEqual(result["X2_pads"]["NT7.2"][:2], ["F", "KELVIN_SERDES_2V5"])
 
+    def test_rt_trial_does_not_replace_bom(self):
+        from check_a3_ntc_rt import ALT, BASE, scenarios
+
+        with ZipFile(R4) as z:
+            results = json.loads(z.read("Checks/R4-C144.json"))
+            rows = scenarios(json.loads(z.read("Checks/power-check.json")))
+            bom = z.read("Assembly/RAMP-BOM.csv")
+        self.assertEqual(rows, results["scenarios"])
+        self.assertEqual(
+            (results["matching_nets"], results["matching_positions"], len(results["matching_CAM"])),
+            (433, 294, 17),
+        )
+        self.assertIn(BASE.encode(), bom)
+        self.assertNotIn(ALT.encode(), bom)
+        self.assertFalse(any(r["margin_100_ms"] >= 0 and r["fast_310_mA"] < 500 for r in rows))
+        default, trial = sorted([r for r in rows if r["C173_nF"] == 8.2], key=lambda r: -r["C144_pF"])
+        self.assertAlmostEqual(trial["margin_100_ms"] - default["margin_100_ms"], 4.04)
+        self.assertLess(default["margin_100_ms"], 0)
+        self.assertGreater(trial["margin_100_ms"], 0)
+        self.assertLess(trial["rt_low_ms"], 1.75)
+
     def test_pins_and_population(self):
         with ZipFile(R4) as z:
             xml = z.read("Checks/net.xml")

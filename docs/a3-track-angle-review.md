@@ -6,6 +6,10 @@
 
 [Gerber X2 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg)에서 In2 전원과 D4·G4·K6·V5·W6 접지를 확인한다. 4,780개 직선 트랙의 방향은 수평·수직·45°다. 중복과 급각 접속, 지지 없는 끝은 각각 0개다. 100 µm 미만 245개에는 50 µm 미만 88개가 포함된다. 이 검사는 트랙 중심선 기준이다. 비아 사이 구리 영역의 실제 통과 폭은 [별도 가공 데이터 검사](manufacturing/a3-ntc-r4.md)로 확인했다.
 
+### 채택하지 않은 1.1 V 분압기 이동안
+
+R104·R105를 U43 옆으로 옮기고 분압점은 In3, 기존 접지층 경로는 전압을 감지하는 쪽으로 바꾼 시험판을 검토했다. 회로 대조·DRC·미연결은 0건이었다. SENSE_SERDES_1V1은 19.705 → 5.766 mm로 줄었지만 KELVIN_SERDES_1V1은 12.264 → 29.146 mm로 늘었다. 두 넷의 트랙 합계는 31.969 → 34.912 mm, In1의 비접지 트랙 합계는 110.813 → 113.196 mm로 늘었다. 접지면을 지나는 긴 배선이 그대로 남고 기준 전압을 감지하는 도체의 저항도 증가해 기본판에 반영하지 않았다. 이 결과는 2.5 V 이동안과 구분한다.
+
 ## 이전 A3 NTC 초도판
 
 [PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 후 [USB 시험 전원과 SerDes C25 분기](manufacturing/a3-ntc-usb-feed.md)까지 반영한 **4,854개 중 각도 예외 0개**다. 4,749개는 수평·수직·45° 좌표에 정확히 맞고 105개는 정수 좌표 반올림으로 1 nm 차이가 난다. 별도로 거버를 확대해 직각에 가깝게 보이던 HOST_TX_N과 REFCLK_P의 짧은 모서리를 다시 그렸다. [PCIe 전후](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 접지 전후](../review/a3-ntc-push-pull/A3-NTC-returns.png) · [각도 검사](data/a3-ntc-track-angles.json) · [정수 좌표와 연결 검사](data/a3-ntc-usb-feed.json)

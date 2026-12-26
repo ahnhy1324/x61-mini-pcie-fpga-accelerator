@@ -123,7 +123,8 @@ def write_index(data):
                                 ('scripts/check_a3_ntc_r4_capture.py','Checks/check_a3_ntc_r4_capture.py')]:
                 if r4.read(member) != (ROOT/path).read_bytes():
                     raise ValueError('Republish R4 for '+path)
-            data['ntcR4'] = {'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
+            data['ntcR4'] = {'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
+                             'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],
                              'release':power['B1_12']['timing']['from_3p003V_by_ramp_mV_per_ms']['aligned']['ready_ms'][0]}

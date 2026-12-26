@@ -2,7 +2,7 @@
 
 ## [A3 NTC-RAMP R4.1과 B1.12](manufacturing/a3-ntc-r4.md)
 
-U46 TPS22997과 C173 8.2 nF를 적용했다. U5, U46의 지연과 기동을 포함한 계산 예시는 95.51~103.15 ms다. 약 100 ms 안에 구성된다는 보장은 없다. B1.12 동시 기동의 이른 해제 비교선은 115.99 ms다. 지그와 X61에서 TP1, DONE, PERST# 및 REFCLK를 각각 확인한다. [조건별 계산](../review/index.html#ntc-r4)
+U46 TPS22997과 C173 8.2 nF를 적용했다. U43 지연은 기본 C144 470 pF다. [같은 기판에서 220 pF로 시험하는 경우](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험) 지연 두 배 모델이 103.15 ms에서 99.11 ms로 줄어든다. 코어 전원 안정 시간도 줄어 조립 승인은 보류했다. U5, U46의 지연과 기동을 포함한 계산 예시는 95.51~103.15 ms다. 약 100 ms 안에 구성된다는 보장은 없다. B1.12 동시 기동의 이른 해제 비교선은 115.99 ms다. 지그와 X61에서 TP1, DONE, PERST# 및 REFCLK를 각각 확인한다. [조건별 계산](../review/index.html#ntc-r4)
 
 ## 이전 [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md#보호-입력과-pcie-시간)
 
