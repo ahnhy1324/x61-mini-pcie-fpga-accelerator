@@ -81,6 +81,7 @@ def write_index(data):
             ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
             ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
             ('A3-NTC-west.png', 'Drawings/A3-NTC-west.png'),
+            ('A3-NTC-ring-margin.png', 'Drawings/A3-NTC-ring-margin.png'),
             ('A3-NTC-returns.png', 'Drawings/A3-NTC-returns.png'),
             ('A3-NTC-pcie-returns.png', 'Drawings/A3-NTC-pcie-returns.png'),
             ('A3-NTC-vin.png', 'Drawings/A3-NTC-vin.png'),
@@ -106,6 +107,8 @@ def write_index(data):
             shipped = ntc.read(member)
             if not target.is_file() or target.read_bytes() != shipped:
                 target.write_bytes(shipped)
+    from build_a3_ntc_via_review import build as build_via_review
+    build_via_review(ntc_dir)
     sheets = check_package_sheets(sheet_index, 'card-a3-spi', 17, ROOT / 'hardware/x61_accel_a3',
                                   'Hardware/Card', 'Assembly')
     bench_directory = 'hardware/b1-12v-monitor'

@@ -1,6 +1,6 @@
 # A3 NTC 배선, PCIe와 전원 귀환 검토
 
-**8층 초도 견적판**에 적용한 배선이다. 기본 실장용 KiCad 프로젝트는 ZIP을 풀고 `Hardware/Card/x61_accel.kicad_pro`를 열면 된다. 기존 패드, 비아 657개와 기판 외곽을 유지했다. 4,935개 직선에서 수평·수직·45°를 벗어난 구간은 0개다. In1의 GND 다섯 구역을 한 층 안에서 연결했다. 제작 발주는 공정 확인과 X61 장착 검토가 끝날 때까지 보류한다.
+이 문서는 PCIe 귀환 경로 수정 시점의 기록이다. [현행 배선과 검증값](a3-ntc-ring-margin.md)에는 이후의 비아 보강이 포함된다. 기본 실장용 KiCad 프로젝트는 ZIP을 풀고 `Hardware/Card/x61_accel.kicad_pro`를 열면 된다. 기존 패드, 비아 657개와 기판 외곽을 유지했다. 4,935개 직선에서 수평·수직·45°를 벗어난 구간은 0개다. In1의 GND 다섯 구역을 한 층 안에서 연결했다. 제작 발주는 공정 확인과 X61 장착 검토가 끝날 때까지 보류한다.
 
 [양면·레이어 검토](../../review/index.html#ntc-cam) · [KiCad·BOM·CPL·Gerber·드릴·IPC·STEP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [검사 수치와 계산 조건](../data/a3-ntc-returns.json) · [시제품 예산과 공정표](a3-ntc-first-article.md)
 
@@ -58,7 +58,7 @@ USB_MAIN의 81.15 mV가 가장 크다. 외부 USB-C 전원 시험에서 L4.2와 
 
 - 기본형·소량형 각각 18장 ERC, DRC, 미연결, 회로도 대조 모두 0건이다. 수정 전후 두 조립의 429개 논리 넷에 속한 핀 목록과 U1의 381개 핀을 다시 대조했다. 회로도 36개와 BOM·CPL이 동일하며 STEP에서 286개 실장 부품을 확인했다. 양면 3D 렌더링은 최종 PCB에서 새로 생성했다. [상면](../../review/a3-ntc-push-pull/A3-NTC-top.png) · [하면](../../review/a3-ntc-push-pull/A3-NTC-underside.png) · [U1 정합](../../review/a3-ntc-push-pull/A3-NTC-BG381-registration.png) F, In1, In2, In3, In5, B 동박만 바뀌었고 두 조립의 Gerber 15개와 드릴 2개는 동일 형상이다. 다시 채운 뒤 8층의 동박 영역 면적 차이는 0 mm²다.
 - [독립 제조 연결 검사](../data/a3-ntc-cam-connectivity.json)에서 기본형은 도금 홀 661개, 비도금 홀 2개, IPC 검사점 1,985개와 도체 422개가 대응한다. 단선·쇼트 및 검사점 없는 동박은 0건이다. 시험용으로 단선과 쇼트를 넣은 경우도 검출했다.
-- 지름을 32 µm 키운 공구에서 다른 내층 동박까지 최소 0.214105 mm다. 9 mil 미만은 138→123곳이고 그중 Type VII는 26→23곳이다. 다른 검사인 반경 손실 20 µm 포함 3 mil 환형 링 검토는 265곳 미달이다. 이 중 Type VII는 34곳이다. [제작사 요청서](a3-ntc-factory-rfq.md)와 [단면 쿠폰](a3-ntc-c2-via-microsection.md)으로 공구·정합, 충전, 선택 도금과 외층 4 mil 가공 여부를 확인해야 한다. KiCad DRC만으로 제작을 승인하지 않는다.
+- 지름을 32 µm 키운 공구에서 다른 내층 동박까지 최소 0.214105 mm다. 9 mil 미만은 138→123곳이고 그중 Type VII는 26→23곳이다. 다른 검사인 반경 손실 20 µm 포함 3 mil 환형 링 검토는 이 단계에서 265곳 미달이었고 이 중 Type VII는 34곳이었다. [제작사 요청서](a3-ntc-factory-rfq.md)와 [단면 쿠폰](a3-ntc-c2-via-microsection.md)으로 공구·정합, 충전, 선택 도금과 외층 4 mil 가공 여부를 확인해야 한다. KiCad DRC만으로 제작을 승인하지 않는다.
 
 ## 재현
 

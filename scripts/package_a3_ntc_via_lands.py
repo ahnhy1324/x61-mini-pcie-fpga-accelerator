@@ -60,7 +60,8 @@ def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=(),
     return verify_unchanged_plots(board, native_cam, old_cam, report, changed_layers, bottom_before)
 
 
-def verify_via_flashes(board, native_cam, old_cam, edits):
+def verify_via_flashes(board, native_cam, old_cam, edits, *, moves=None):
+    moves = moves or {}
     native = {xy(item.GetPosition()): item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)}
     deltas = {tuple(row['xy_mm']): row['layers'] for row in edits['changes']}
     report = {}
@@ -83,9 +84,10 @@ def verify_via_flashes(board, native_cam, old_cam, edits):
         assert new == {center: (pcb.ToMM(via.GetWidth(layer)), via.GetNetname()) for center, via in native.items()}
         for center, (old_width, net) in old.items():
             expected = deltas.get(center, {}).get(layer_name, [old_width, old_width])
-            assert expected == [old_width, new[center][0]] and new[center][1] == net
+            new_center = moves.get(center, center)
+            assert expected == [old_width, new[new_center][0]] and new[new_center][1] == net
         report[layer_name] = {'via_flashes': len(new), 'expanded_lands': sum(
-            old[center] != new[center] for center in native)}
+            old[center] != new[moves.get(center, center)] for center in old)}
     return report
 
 

@@ -2,7 +2,7 @@
 
 ## A3 NTC 초도판
 
-[PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 후 **4,935개 중 각도 예외 0개**다. 4,818개는 수평·수직·45° 좌표에 정확히 맞고 117개는 정수 좌표 반올림으로 1 nm 차이가 난다. 별도로 거버를 확대해 직각에 가깝게 보이던 HOST_TX_N과 REFCLK_P의 짧은 모서리를 다시 그렸다. [PCIe 전후](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 접지 전후](../review/a3-ntc-push-pull/A3-NTC-returns.png) · [각도 검사](data/a3-ntc-track-angles.json) · [정수 좌표와 연결 검사](data/a3-ntc-returns.json)
+[PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 및 [비아 보강](manufacturing/a3-ntc-ring-margin.md) 후 **4,928개 중 각도 예외 0개**다. 4,815개는 수평·수직·45° 좌표에 정확히 맞고 113개는 정수 좌표 반올림으로 1 nm 차이가 난다. 별도로 거버를 확대해 직각에 가깝게 보이던 HOST_TX_N과 REFCLK_P의 짧은 모서리를 다시 그렸다. [PCIe 전후](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 접지 전후](../review/a3-ntc-push-pull/A3-NTC-returns.png) · [각도 검사](data/a3-ntc-track-angles.json) · [정수 좌표와 연결 검사](data/a3-ntc-ring-margin.json)
 
 ### 앞선 내층과 중복 배선 수정
 

@@ -18,34 +18,34 @@
   "outer_5mil": {
     "resized_segments": {
       "B.Cu": 236,
-      "F.Cu": 186
+      "F.Cu": 184
     },
-    "total_segments_resized": 422,
+    "total_segments_resized": 420,
     "unconnected": 0,
-    "drc_items": 83,
+    "drc_items": 88,
     "by_type": {
-      "clearance": 80,
+      "clearance": 85,
       "copper_edge_clearance": 3
     },
     "examples": [
       {
-        "description": "공간거리 위반 (netclass 'Default' 공간거리 0.1250 mm; 실제값 0.1143 mm)",
+        "description": "공간거리 위반 (netclass 'POWER' 공간거리 0.1250 mm; 실제값 0.1165 mm)",
         "items": [
           {
-            "description": "배선 [/debug/PG_BUF] on F.Cu, 길이 3.3941 mm",
+            "description": "배선 [JTAG_ISOLATE_N] on B.Cu, 길이 0.9900 mm",
             "pos": {
-              "x": 102.65,
-              "y": 108.999999
+              "x": 124.8,
+              "y": 89.29
             },
-            "uuid": "84b492df-f748-43a3-bdff-1dc093b80359"
+            "uuid": "0de21816-28b3-45a2-845d-bbe105de0e5e"
           },
           {
-            "description": "패드 1 [USB_CC_HIGH_N]의 TP14 위F.Cu",
+            "description": "패드 1 [IO_1V8]의 C112 위B.Cu",
             "pos": {
-              "x": 104.94,
-              "y": 107.315
+              "x": 125.1,
+              "y": 89.75
             },
-            "uuid": "e43ca907-17cc-45e8-b87b-e99227a96547"
+            "uuid": "d3669563-4e5e-4476-b3e2-a011d62db6ca"
           }
         ],
         "severity": "error",
@@ -79,34 +79,34 @@
   "both": {
     "resized_segments": {
       "B.Cu": 236,
-      "F.Cu": 186
+      "F.Cu": 184
     },
-    "total_segments_resized": 422,
+    "total_segments_resized": 420,
     "unconnected": 0,
-    "drc_items": 83,
+    "drc_items": 88,
     "by_type": {
-      "clearance": 80,
+      "clearance": 85,
       "copper_edge_clearance": 3
     },
     "examples": [
       {
-        "description": "공간거리 위반 (netclass 'Default' 공간거리 0.1250 mm; 실제값 0.1143 mm)",
+        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1240 mm)",
         "items": [
           {
-            "description": "배선 [/debug/PG_BUF] on F.Cu, 길이 3.3941 mm",
+            "description": "배선 [AUX_GROUP_OK] on F.Cu, 길이 2.0000 mm",
             "pos": {
-              "x": 102.65,
-              "y": 108.999999
+              "x": 123.8,
+              "y": 108.05
             },
-            "uuid": "84b492df-f748-43a3-bdff-1dc093b80359"
+            "uuid": "24e9be12-b138-4bfb-bf54-1b350bc5ca43"
           },
           {
-            "description": "패드 1 [USB_CC_HIGH_N]의 TP14 위F.Cu",
+            "description": "비아 [VIN_PROTECTED] on F.Cu - B.Cu",
             "pos": {
-              "x": 104.94,
-              "y": 107.315
+              "x": 123.412499,
+              "y": 107.85
             },
-            "uuid": "e43ca907-17cc-45e8-b87b-e99227a96547"
+            "uuid": "4ad20805-c2ce-49ca-808b-e91e348ed01f"
           }
         ],
         "severity": "error",

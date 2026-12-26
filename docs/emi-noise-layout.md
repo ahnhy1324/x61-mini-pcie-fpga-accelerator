@@ -2,9 +2,9 @@
 
 ## A3 NTC 초도판
 
-초도 견적 ZIP에 들어 있는 8층 PCB에서 기준면 검사 창 **61곳**과 스위칭 동박–민감 신호 이격 **113곳**을 다시 계산했다. 환경 화면은 이 기판의 동박과 TH1·U44·U45 위치를 표시한다. 전압 감시선 SENSE_SERDES_2V5의 In5 인접 GND 중심선 공백은 **2.108 mm**다. In4에서 In6을 향한 **6.047 mm** 공백은 중간에 다른 동박층이 있는 투영값이다. U32 VOS의 패키지 외곽 인출은 스위칭 동박에 **0.275 mm**까지 접근한다. 시제품에서 전원 스텝과 외부 USB 공급 변화 시 이 부근의 감지 파형을 실측한다. [초도판의 환경 지도](../review/environment.html) · [기하 원본](emi-noise-layout.json) · [NTC 초도 열 시험](manufacturing/a3-ntc-thermal-first-article.md)
+초도 견적 ZIP에 들어 있는 8층 PCB에서 기준면 검사 창 **61곳**과 스위칭 동박–민감 신호 이격 **113곳**을 다시 계산했다. 환경 화면은 이 기판의 동박과 TH1·U44·U45 위치를 표시한다. 전압 감시선 SENSE_SERDES_2V5의 In5 인접 GND 중심선 공백은 **2.052 mm**다. In4에서 In6을 향한 **6.022 mm** 공백은 중간에 다른 동박층이 있는 투영값이다. U32 VOS의 패키지 외곽 인출은 스위칭 동박에 **0.275 mm**까지 접근한다. 시제품에서 전원 스텝과 외부 USB 공급 변화 시 이 부근의 감지 파형을 실측한다. [초도판의 환경 지도](../review/environment.html) · [기하 원본](emi-noise-layout.json) · [NTC 초도 열 시험](manufacturing/a3-ntc-thermal-first-article.md)
 
-[PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 후 같은 층 접지 그룹은 In1과 In6이 각각 하나다. 신호 비아와 접점 구간을 제외한 데이터·클럭 중심선은 기준면 위에 있다. 다만 F.Cu의 FPGA_TX_P 주변 접지 비율이 88.95%에서 88.24%로 줄었다. 신호 전환부와 보드 가장자리는 임피던스·리턴 경로의 실측 대상이다. 전압 감지선에는 인접 접지면 공백이 10곳 남아 있다. [변경 전후 61개 비교 창](data/a3-ntc-returns.json) · [고속선·접지 거버 비교](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png)
+[PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 후 같은 층 접지 그룹은 In1과 In6이 각각 하나다. 신호 비아와 접점 구간을 제외한 데이터·클럭 중심선은 기준면 위에 있다. 다만 F.Cu의 FPGA_TX_P 주변 접지 비율이 88.95%에서 88.24%로 줄었다. 신호 전환부와 보드 가장자리는 임피던스·리턴 경로의 실측 대상이다. 전압 감지선에는 인접 접지면 공백이 10곳 남아 있다. [비아 보강 전후 61개 비교 창](data/a3-ntc-ring-margin.json) · [고속선·접지 거버 비교](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png)
 
 J3에서 D4로 이어지는 여섯 경로를 확인했다. CC1은 비아 두 개와 In5를 거쳐 J3.A5에서 D4.4에 닿으며 수평 동박 길이는 4.962 mm다. CC2와 USB 데이터 네 핀의 보호 경로는 각각 비아 한 개를 지난다. CC1은 PCB 동박 접촉 검사에서도 J3.A5·D4.4·D4.7·U12.1까지 연결됐다. 다층 경로의 면적·길이는 실물 ESD 응답과 함께 검토한다. [좌표와 층별 경로](emi-noise-layout.json)
 

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 NTC · 비아 657개 공정 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#132c40;font:15px/1.5 "Segoe UI","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;margin:auto;padding:22px 28px}a{color:#006782;text-underline-offset:3px}
+nav,header,.filters,.legend,.metrics,.layers{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,nav{justify-content:space-between}
+h1{font-size:clamp(22px,3vw,31px);letter-spacing:-.055em;margin:14px 0 4px}p{margin:0 0 12px;color:#425c71}
+small,label{font-size:13px}button,input,select{font:inherit;color:inherit;border:1px solid #adbfca;background:white;border-radius:5px;padding:6px 10px}
+button,select{cursor:pointer}label input,label select{margin-left:6px}input[type=number]{width:78px}.filters{margin:7px 0 16px}
+.grid{display:grid;grid-template-columns:minmax(302px,365px) minmax(0,1fr);gap:20px}
+.board{background:#102738;border-radius:10px;color:#d8e7ef;padding:12px}.board svg{display:block;width:100%;max-height:63vh;min-height:410px}
+.legend{gap:5px 14px;font-size:12px;justify-content:center;margin-top:8px}.legend b{font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metrics div,.detail,.list{border:1px solid #cbd7df;background:white;border-radius:8px}
+.metrics div{padding:9px 14px}.metrics strong{display:block;font-size:26px;line-height:1.35}.detail{padding:13px 16px;margin:11px 0}
+h2{font-size:19px;margin:0 0 4px;overflow-wrap:anywhere}.detail p{font-size:13px;margin:5px 0}.layers{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.layers span{background:#e8f6f2;color:#00614e;text-align:center;font-size:12px;padding:4px 0;border-radius:4px}
+.layers .low{color:#9a3022;background:#ffebe4}.layers b{display:block;font-size:14px}.list{overflow:auto;max-height:280px}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:6px 9px;border-bottom:1px solid #e2e9ee}
+thead{position:sticky;top:0;background:#eaf0f4}td button{padding:0;border:0;color:#005a70;background:transparent;font-size:13px}
+tbody tr:hover,tr.selected{background:#d8f0f3}tr.selected td:first-child{box-shadow:inset 3px 0 #008b99}
+.search{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 7px}
+.search input{width:188px}.search small{color:#486073}footer{padding:15px 0;font-size:13px}circle.hit{cursor:pointer}circle.hit:hover{stroke:white;stroke-width:.1}
+@media(max-width:780px){main{padding:14px}.grid{grid-template-columns:minmax(0,1fr)}.filters{gap:8px}.board svg{max-height:460px;min-height:0}.metrics div{padding:6px}.metrics strong{font-size:21px}.layers{grid-template-columns:repeat(4,1fr)}.metrics small{font-size:11px}}
+</style></head>
+<body><main>
+<nav><a href="../index.html#ntc-cam">← A3 NTC 통합 검토</a><small>X61 MINI PCIe &nbsp; / &nbsp; A3 NTC &nbsp; / &nbsp; 8층</small></nav>
+<header><h1>비아 657개의 층별 잔여 링</h1><a href="../../docs/manufacturing/a3-ntc-ring-margin.md">계산 근거와 제작 조건</a></header>
+<p>공구 지름과 정합·식각 손실을 바꿔 3 mil(76.2 µm)에 못 미치는 위치를 확인합니다. 수치는 제조 전 가정입니다.</p>
+<div class="filters">
+<label>공구 지름 증가<select id="tool"><option value="0">명목 홀</option><option value="32" selected>+32 µm</option><option value="40">+40 µm</option><option value="50">+50 µm</option></select></label>
+<label>반경 손실<input type="number" id="loss" required value="20" min="0" step="0.1" max="60"> µm</label>
+<label>외층 기준<select id="ref"><option value="tool">공구</option><option value="bore">완성 홀</option></select></label>
+<button id="reset">초기값</button></div>
+<div class="grid">
+<section class="board">
+<svg viewBox="98.5 68.8 33 53.45" role="img" aria-label="상면에서 본 비아 위치와 선택한 비아의 강조 표시">
+<path fill="#193b50" stroke="#99b7c7" stroke-width=".08" d="M100 70H110.325V75.47Q110.325 75.72 110.575 75.72H119.425Q119.675 75.72 119.675 75.47V70H130V117.75H128.35Q127.85 117.75 127.85 118.25V120.95H111.9V117.7A.75 .75 0 0 0 110.4 117.7V120.95H102.15V118.25Q102.15 117.75 101.65 117.75H100Z"/>
+<g font-size=".82" text-anchor="middle" fill="#c3d8e4"><text x="115" y="72.45">USB-C</text><text x="115" y="73.8">상면</text><text x="115" y="122.05">Mini PCIe</text></g>
+<g id="dots"></g><circle id="pick" r=".58" stroke="#fff" stroke-width=".1" fill="none" pointer-events="none"/>
+</svg>
+<div class="legend"><span><b style="color:#ffbc60">●</b> 일반 미달</span><span><b style="color:#ff7286">●</b> 충전 미달</span><span><b style="color:#6fd7ed">●</b> 기준 이상</span></div>
+<div class="legend">실제 중심 좌표 · 점 크기는 표시용</div>
+</section>
+<section>
+<div class="metrics" aria-live="polite">
+<div><small>전체 미달 / 657</small><strong id="all"></strong></div><div><small>충전 미달 / 190</small><strong id="filled"></strong></div><div><small>고속 신호 미달</small><strong id="fast"></strong></div>
+</div>
+<div class="detail" id="detail" aria-live="polite"></div>
+<div class="search">
+<select id="filter" aria-label="표시 대상"><option value="bad">미달 전체</option><option value="fast">고속 신호 미달</option><option value="open">일반 비아 미달</option><option value="tight">확장 공간 부족</option><option value="filled">충전 전체</option><option value="all">전체 비아</option></select>
+<input id="query" type="search" placeholder="넷 이름 또는 핀 번호" aria-label="넷 이름 또는 핀 번호">
+<small id="count"></small>
+</div>
+<div class="list" id="list"><table><thead><tr><th>넷 이름</th><th>최소 µm</th><th>제한층</th><th>CAD X</th><th>CAD Y</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section></div>
+<footer><p>상단 수량은 전체 보드 기준이며, 목록과 지도만 필터링합니다. 잔여 링은 층별 랜드 반지름에서 기준 홀 반지름, 중심 좌표 반올림 오차와 입력한 손실을 뺀 값입니다. 확장 공간은 가장 가까운 이종 동박을 고정하고 전 층에 같은 지름의 랜드를 가정했을 때 0.130 mm 이격까지 남는 반경입니다. 국소 재배선 또는 포어 재충전 결과는 별도 검토가 필요합니다.</p>
+<a href="A3-NTC-Type-VII-ring-screen.csv">충전 비아 190곳 기본 조건 CSV</a> &nbsp; · &nbsp; <a href="A3-NTC-FIRST-ARTICLE-RFQ.zip">KiCad와 제조 데이터</a></footer>
+</main>
+<script id="sites" type="application/json">{{SITES}}</script>
+<script>
+const $=id=>document.getElementById(id), sites=JSON.parse($("sites").textContent);
+const layers=["F","In1","In2","In3","In4","In5","In6","B"], svg="http://www.w3.org/2000/svg";
+const tag=(name,text)=>{const el=document.createElement(name);el.textContent=text;return el};
+let selected=-1, visible=[];
+function select(i,scroll=false){
+ selected=i;const v=sites[i],detail=$("detail");detail.replaceChildren();
+ $("pick").style.display=v?"":"none";
+ document.querySelector(".selected")?.classList.remove("selected");
+ if(!v){detail.append(tag("h2","해당 조건의 비아가 없습니다"),tag("p","전체 비아를 선택하거나 검색어를 지워 다른 위치를 확인하세요."));return}
+ $("pick").setAttribute("cx",v.x);$("pick").setAttribute("cy",v.y);
+ const row=$("via"+i);row.classList.add("selected");
+ if(scroll)$("list").scrollTop=row.offsetTop-$("rows").offsetTop-32;
+ detail.append(tag("h2",v.n+"  ·  "+(v.pin||"일반 비아")+"  ·  "+v.min.toFixed(2)+" µm"));
+ detail.append(tag("p","CAD ("+v.x+", "+v.y+") mm   /   CAM ("+v.cam.join(", ")+") mm   /   홀 Ø"+v.d+" µm"));
+ const section=tag("div","");section.className="layers";
+ v.values.forEach((val,j)=>{let e=tag("span",layers[j]);e.className=val<76.2?"low":"";e.append(tag("b",val.toFixed(2)));section.append(e)});
+ detail.append(section,tag("p","비아 링의 최소 여유 "+(v.min-76.2).toFixed(2)+" µm   /   전 층 확장 공간 "+v.room.toFixed(2)+" µm"));
+ detail.append(tag("p","가장 가까운 이종 동박   "+v.side+"  ·  "+v.other+"   /   공구 Ø"+(v.d+Number($("tool").value))+" µm"));
+}
+function draw(){
+ const size=Number($("tool").value),loss=$("loss").valueAsNumber,finish=$("ref").value==="bore";
+ if(!$("loss").checkValidity()||!Number.isFinite(loss))return;
+ const text=$("query").value.trim().toLowerCase(),filter=$("filter").value;
+ for(const [i,v] of sites.entries()){
+  v.i=i;v.values=v.r.map((r,j)=>+(r-loss-(finish&&(j===0||j===7)?0:size/2)).toFixed(5));
+  v.min=Math.min(...v.values);v.bad=v.min<76.2;v.room=v.gap-v.error-size/2-loss-76.2-130;
+ }
+ $("all").textContent=sites.filter(v=>v.bad).length;
+ $("filled").textContent=sites.filter(v=>v.bad&&v.pin).length;
+ $("fast").textContent=sites.filter(v=>v.bad&&v.high).length;
+ visible=sites.filter(v=>(v.n+" "+v.pin).toLowerCase().includes(text)&&({
+   bad:v.bad,fast:v.bad&&v.high,open:v.bad&&!v.pin,tight:v.bad&&v.room<0,filled:!!v.pin,all:true
+ })[filter]).sort((a,b)=>a.min-b.min||a.x-b.x);
+ const shown=new Set(visible.map(v=>v.i));$("count").textContent="표시 "+visible.length+"개";
+ $("dots").replaceChildren();$("rows").replaceChildren();
+ for(const v of sites){
+  const dot=document.createElementNS(svg,"circle"),on=shown.has(v.i);
+  for(const [k,val] of Object.entries({cx:v.x,cy:v.y,r:on ? .19 : .085,fill:!on?"#527184":!v.bad?"#6fd7ed":v.pin?"#ff7286":"#ffbc60"}))dot.setAttribute(k,val);
+  if(on){dot.setAttribute("class","hit");const title=document.createElementNS(svg,"title");title.textContent=v.n+" · "+v.min.toFixed(2)+" µm";dot.append(title);dot.onclick=()=>select(v.i,true)}
+  $("dots").append(dot);
+ }
+ for(const v of visible){
+  const tr=tag("tr","");tr.id="via"+v.i;const cell=tag("td",""),button=tag("button",v.n);
+  button.onclick=()=>select(v.i);cell.append(button);tr.append(cell);
+  for(const s of [v.min.toFixed(2),layers[v.values.indexOf(v.min)],v.x,v.y])tr.append(tag("td",s));
+  $("rows").append(tr);
+ }
+ $("list").scrollTop=0;select(shown.has(selected)?selected:visible[0]?.i??-1,true);
+}
+for(const id of ["tool","loss","ref","filter","query"])$(id).addEventListener("input",draw);
+$("reset").onclick=()=>{for(const [id,value] of Object.entries({tool:32,loss:20,ref:"tool",filter:"bad",query:""}))$(id).value=value;selected=-1;draw()};
+draw();
+</script></body></html>

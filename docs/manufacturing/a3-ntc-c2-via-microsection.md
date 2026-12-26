@@ -8,13 +8,13 @@ Four replicas in each row use the same design bore and all eight land diameters 
 
 | Row | Product CAM centers | Product net and land | Bore | F / In1 / In2 / In3 / In4 / In5 / In6 / B |
 | --- | --- | --- | ---: | --- |
-| L15 | (105.325, −112.200) | DONE, U10.1 | 0.150 | 0.390 / 0.386 / 0.386 / 0.386 / 0.386 / 0.350 / 0.386 / 0.390 |
+| L15 | (110.625, −85.800) | USB_EECLK, U11.44 | 0.150 | 0.390 / 0.386 / 0.386 / 0.386 / 0.386 / 0.378 / 0.386 / 0.390 |
 | R15 | (114.188, −95.200) | JTAG_ISOLATE_N, U19.4 | 0.150 | 0.390 on all eight layers |
-| L20 | (104.650, −111.787) | IO_1V8, U7.5 | 0.200 | 0.440 / 0.436 / 0.400 / 0.436 / 0.440 / 0.400 / 0.436 / 0.440 |
+| L20 | (117.000, −101.200) | CORE_1V1, U1.M13 | 0.200 | 0.440 / 0.440 / 0.440 / 0.440 / 0.425 / 0.436 / 0.436 / 0.440 |
 | R20 | (128.980, −94.064) | GND, C151.2 | 0.200 | 0.440 on all eight layers |
 | O15 / O20 | See L15 / L20 | Open controls | 0.150 / 0.200 | See L15 / L20 |
 
-The limiting rings occur at In5 for L15 and at In2 and In5 for L20. The Ø0.182 and Ø0.232 mm tools leave a centered ring of 84 µm at these layers. The product screen gives 64.0 µm at L15 and 63.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
+The limiting rings occur at In5 for L15 and at In4 for L20. The Ø0.182 and Ø0.232 mm tools leave centered rings of 98.0 and 96.5 µm respectively. The product screen gives 78.0 µm at L15 and 76.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
 
 ## Drill-web sections
 

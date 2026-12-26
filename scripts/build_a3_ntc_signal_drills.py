@@ -205,7 +205,8 @@ def electrical_checks(cli, work, board_path, files, chosen):
     files['CAM-Review/A3-NTC.ipc'] = files['CAM/A3-NTC.ipc']
 
 
-def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()):
+def recalculate(work, board_path, board, files, result, chosen, *, land_edits=(), moves=None):
+    moves = dict(moves or {})
     staging = work / 'process.zip'
     staging.write_bytes(rfq.zip_bytes({k: v for k, v in files.items()
                                        if k.startswith('CAM/') or k in (rfq.PCB, 'Checks/A3-NTC-process-review.json')}))
@@ -233,9 +234,14 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
     edits = {tuple(row['xy_mm']): row['layers'] for row in land_edits}
     for key, r in values.items():
         old = old_values[key]
-        assert all(old[c] == r[c] for c in ('net', 'CAD x mm', 'CAD y mm', 'CAM x mm', 'CAM y mm'))
         at = float(r['CAD x mm']), float(r['CAD y mm'])
-        allowed = edits.pop(at, {})
+        origin = float(old['CAD x mm']), float(old['CAD y mm'])
+        assert old['net'] == r['net'] and at == moves.pop(origin, origin)
+        if at == origin:
+            assert all(old[c] == r[c] for c in ('CAM x mm', 'CAM y mm'))
+        else:
+            assert (float(r['CAM x mm']), -float(r['CAM y mm'])) == at
+        allowed = edits.pop(origin, {})
         actual = {c.removesuffix(' land mm'): [float(old[c]), float(r[c])]
                   for c in r if c.endswith('.Cu land mm') and old[c] != r[c]}
         assert actual == allowed, (at, actual, allowed)
@@ -251,7 +257,7 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
                             'before ring um': before, 'after ring um': after})
     result['original_fills_still_below'] = sum(old_values[k]['Type VII'] == 'True' and
                                                float(v['ring + 32um']) < .0962 for k, v in values.items())
-    assert not edits and len(changes) == len(chosen)
+    assert not edits and not moves and len(changes) == len(chosen)
     if changes:
         result['minimum_changed_ring_um'] = min(r['after ring um'] for r in changes)
         files['Checks/A3-NTC-drill-changes.csv'] = rfq.csv_bytes(list(changes[0]), changes)

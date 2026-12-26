@@ -298,7 +298,10 @@ def audit(package, pcb_path=BOARD):
             assert abs(float(row['CAD X mm']) - float(row['CAM X mm'])) <= .00051
             assert abs(float(row['CAD Y mm']) + float(row['CAM Y mm'])) <= .00051
         assert len(filled) == len(listed) == expected_fill
-        assert listed[(123.101, 99.232)][0] == .15
+        # Identify the same sense via by the covered land across artwork revisions.
+        sense = [(float(r['CAD X mm']), float(r['CAD Y mm'])) for r in filled
+                 if 'B.Cu U43.15' in r['SMT lands'].split(' / ')]
+        assert len(sense) == 1 and listed[sense[0]][0] == .15
         assert all(vias[pos] == drill for pos, drill in listed.items())
         mask = contact_mask_checks(archive, hashes, Path(temp), board, faces, spans, edge_y, pads, tracks)
 
