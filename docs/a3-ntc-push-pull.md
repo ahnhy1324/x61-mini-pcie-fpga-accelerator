@@ -44,7 +44,9 @@ TI 설명에 따르면 U45는 2.4 V 도달 뒤 최대 0.2 ms 동안 두 출력�
 | THERM_HOT_REF | R173·R174, U45.2 | 없음 | 0 | 0 / 6.005 |
 | CT_THERMAL_OK | U44.5, C171.1 | 없음 | 0 | 0 / 1.049 |
 
-R173만 71.5 kΩ인 비교판과 57.6 kΩ인 네 실장형에서 이 경로의 핀·비아·층별 폭과 길이가 일치했다. 기본형을 메모리에 불러온 뒤 각 넷에서 가장 긴 선분 한 개를 차례로 제거하자 여섯 경우 모두 단선을 검출했다. 선분을 복구한 뒤 다시 연결을 확인했다. 실물 문턱과 복귀 동작은 측정해야 한다. [다섯 실장형 대조 결과](data/a3-ntc-thermal-routes.json) · [배선 검사 스크립트](../scripts/check_a3_ntc_thermal_routes.py) · [현행 거버와 접지면 검토](manufacturing/a3-ntc-inner-width.md)
+외층 수정 후 THERM_NTC, THERM_COOL, THERM_WARM과 THERM_COLD_REF의 양면 선폭은 0.127 mm다. 하면에만 있는 THERM_HOT_REF와 CT_THERMAL_OK는 0.1016 mm다.
+
+R173만 71.5 kΩ인 비교판과 57.6 kΩ인 네 실장형에서 이 경로의 핀·비아·층별 폭과 길이가 일치했다. 기본형을 메모리에 불러온 뒤 각 넷에서 가장 긴 선분 한 개를 차례로 제거하자 여섯 경우 모두 단선을 검출했다. 선분을 복구한 뒤 다시 연결을 확인했다. 실물 문턱과 복귀 동작은 측정해야 한다. [다섯 실장형 대조 결과](data/a3-ntc-thermal-routes.json) · [배선 검사 스크립트](../scripts/check_a3_ntc_thermal_routes.py) · [현행 거버와 접지면 검토](manufacturing/a3-ntc-outer-width.md)
 
 ## 기동 시간과 PCB 배치
 
@@ -198,6 +200,8 @@ In1의 `THERM_COOL`을 X 115.44–125.42 mm 구간에서 옮겼다. 폭은 0.10 
 PCIe·REFCLK·USB 배선과 기준면 검사 결과는 일치했고 ERC·DRC·미연결·회로도 대조는 모두 0건이다. RX 1.1 V 비교 창의 공백 면적은 0.032 mm² 늘었다. 남은 공백은 저온 허가선과 다른 전원 감지선 및 관통홀 주변을 포함한다. 표의 수치는 배선 형상 비교이며, 동작 중 감지 노이즈와 차단 여유는 파형으로 확인한다. [최신 PCB·CAM·검사 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
 
 ### 베어보드 전기검사와 조립 검토
+
+[전체 제조 파일 연결 검사](manufacturing/a3-ntc-outer-width.md#제조-파일에서-다시-계산한-연결)에서 초도판·330 pF·FTDI 옵션 모두 422개 도체를 복원했다. 전기검사표의 접점이 서로 다른 도체로 끊어지거나 다른 그룹끼리 붙은 경우가 없었다. 열 회로 설정은 [R173 실장 후 교체 절차](manufacturing/a3-ntc-r173-rework.md)를 따른다.
 
 초도 견적 ZIP의 기본·소량 실장 PCB에 상단 전원 배선에 이어 [서측 전원 배선 및 내층 랜드 23개 보강](manufacturing/a3-ntc-west.md)을 반영했다. KELVIN_AUX_2V5의 접지 공백은 [내층 재배선과 접지 보강](manufacturing/a3-ntc-inner-width.md)까지 거쳐 2.046 → 1.937 → 1.720 mm, 공백 면적은 1.906 → 1.900 → 1.804 mm²로 줄었다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳, 70곳, 67곳, 63곳, 52곳, 36곳을 거쳐 34곳으로 줄었다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [후속 보강 위치와 단면 검사](manufacturing/a3-ntc-local-dfm.md#in2-상단-전원과-비아-8곳)
 

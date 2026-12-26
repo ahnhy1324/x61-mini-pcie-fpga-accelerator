@@ -54,10 +54,15 @@ def identical_plot(data, old_data):
 
 
 def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=(), bottom_before=None):
-    native = {xy(item.GetPosition()): item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)}
-    deltas = {tuple(row['xy_mm']): row['layers'] for row in edits['changes']}
     changed_layers = {name.replace('.', '_') for name in changed_inner_layers}
     assert changed_layers <= {'In1_Cu', 'In6_Cu'}
+    report = verify_via_flashes(board, native_cam, old_cam, edits)
+    return verify_unchanged_plots(board, native_cam, old_cam, report, changed_layers, bottom_before)
+
+
+def verify_via_flashes(board, native_cam, old_cam, edits):
+    native = {xy(item.GetPosition()): item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)}
+    deltas = {tuple(row['xy_mm']): row['layers'] for row in edits['changes']}
     report = {}
     for layer in board.GetEnabledLayers().CuStack():
         layer_name = board.GetLayerName(layer)
@@ -81,6 +86,10 @@ def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=(),
             assert expected == [old_width, new[center][0]] and new[center][1] == net
         report[layer_name] = {'via_flashes': len(new), 'expanded_lands': sum(
             old[center] != new[center] for center in native)}
+    return report
+
+
+def verify_unchanged_plots(board, native_cam, old_cam, report, changed_layers, bottom_before):
     for file, data in native_cam.items():
         if file.endswith('.drl'):
             # The drill files are untouched down to Excellon coordinate and tool commands.

@@ -1,0 +1,928 @@
+{
+  "changes": [],
+  "overlapping_pairs": 0,
+  "zero_length_tracks": 0,
+  "variants_checked": [
+    "base",
+    "small-lot"
+  ],
+  "ERC": 0,
+  "DRC": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "schematic_sheets": 18,
+  "CPL_unchanged": 286,
+  "off_angle_segment_counts": [
+    337,
+    255
+  ],
+  "sharp_joins": 0,
+  "changed_plots": [
+    "x61_accel-B_Cu.gbr",
+    "x61_accel-F_Cu.gbr",
+    "x61_accel-In3_Cu.gbr"
+  ],
+  "gerber": {
+    "F.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0002574683526172032,
+      "strokes": [
+        1175,
+        1176
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 284,
+        "mm": 287.704689
+      }
+    },
+    "In1.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 3.2682190287403046e-15,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        101,
+        101
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 101,
+        "mm": 111.413972
+      }
+    },
+    "In2.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        640,
+        640
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 382,
+        "mm": 524.534281
+      }
+    },
+    "In3.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 1.5249999961508395e-07,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        727,
+        727
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 397,
+        "mm": 431.594498
+      }
+    },
+    "In4.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        553,
+        553
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 289,
+        "mm": 323.089409
+      }
+    },
+    "In5.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        711,
+        711
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 465,
+        "mm": 527.45935
+      }
+    },
+    "In6.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0,
+      "saved_fill_vs_plot_mm2": 0.0,
+      "strokes": [
+        38,
+        38
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 38,
+        "mm": 67.797842
+      }
+    },
+    "B.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "region_change_mm2": 0.0,
+      "strokes": [
+        1423,
+        1419
+      ],
+      "minimum_width_mm": 0.1016,
+      "below_4_mil": {
+        "segments": 0,
+        "mm": 0
+      },
+      "below_5_mil": {
+        "segments": 270,
+        "mm": 184.779926
+      }
+    }
+  },
+  "mask": {
+    "type_vii_sites": 190,
+    "direct_overlap": 172,
+    "preventive_mask_fill": 18,
+    "nominal_mask_allowance_um": 76.2,
+    "remaining_tented": 467,
+    "minimum_nominal_tented_to_mask_um": 80.5
+  },
+  "tool_counts": {
+    "0.15": 246,
+    "0.2": 411
+  },
+  "small_type_vii": 71,
+  "ring_screen": [
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.21410454,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 149,
+          "type_vii_count": 27
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 265,
+          "type_vii_count": 34
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 373,
+          "type_vii_count": 76
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 190
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 239,
+        "type_vii_count": 28
+      }
+    },
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.21410454,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 149,
+          "type_vii_count": 27
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 265,
+          "type_vii_count": 34
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 373,
+          "type_vii_count": 76
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 190
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 239,
+        "type_vii_count": 28
+      }
+    }
+  ],
+  "original_fills_still_below": 34,
+  "refilled_DRC": 0,
+  "refilled_region_difference_mm2": {
+    "x61_accel-B_Cu.gbr": 0.0,
+    "x61_accel-F_Cu.gbr": 0.0,
+    "x61_accel-In1_Cu.gbr": 0.0,
+    "x61_accel-In2_Cu.gbr": 0.0,
+    "x61_accel-In3_Cu.gbr": 0.0,
+    "x61_accel-In4_Cu.gbr": 0.0,
+    "x61_accel-In5_Cu.gbr": 0.0,
+    "x61_accel-In6_Cu.gbr": 0.0
+  },
+  "step": {
+    "matched_SMT_refs": 286,
+    "PCB_model_bounds_mm": [
+      100.0,
+      -120.95,
+      0.0,
+      130.0,
+      -70.0,
+      0.9488
+    ],
+    "extra_laminate_mm3": 0.0,
+    "expected_mm3": 0.0
+  },
+  "environment": {
+    "reference_windows": 61,
+    "changed_windows": [
+      {
+        "net": "CT_THERMAL_OK",
+        "reference_layer": "In6.Cu",
+        "signal_layer": "B.Cu",
+        "comparison_window_without_plane_mm2": [
+          0.0766521,
+          0.0776414
+        ]
+      },
+      {
+        "net": "FB_U4",
+        "reference_layer": "In1.Cu",
+        "signal_layer": "F.Cu",
+        "raw_centerline_without_plane_mm": [
+          0.946674,
+          0.9387333
+        ]
+      },
+      {
+        "net": "FB_U4",
+        "reference_layer": "In6.Cu",
+        "signal_layer": "B.Cu",
+        "raw_centerline_without_plane_mm": [
+          0.3966245,
+          0.4240785
+        ]
+      },
+      {
+        "net": "KELVIN_AUX_2V5",
+        "reference_layer": "In1.Cu",
+        "signal_layer": "F.Cu",
+        "raw_centerline_without_plane_mm": [
+          2.1209392,
+          2.1455375
+        ]
+      },
+      {
+        "net": "KELVIN_AUX_2V5",
+        "reference_layer": "In6.Cu",
+        "signal_layer": "B.Cu",
+        "raw_centerline_without_plane_mm": [
+          0.4012211,
+          0.4336191
+        ]
+      },
+      {
+        "net": "KELVIN_IO_1V8",
+        "reference_layer": "In1.Cu",
+        "signal_layer": "F.Cu",
+        "comparison_window_without_plane_mm2": [
+          0.4892901,
+          0.4885269
+        ],
+        "raw_centerline_without_plane_mm": [
+          0.9024554,
+          0.9266901
+        ],
+        "centerline_gap_outside_explicit_launches_mm": [
+          0.3531057,
+          0.3500716
+        ]
+      },
+      {
+        "net": "KELVIN_SERDES_1V1",
+        "reference_layer": "In1.Cu",
+        "signal_layer": "F.Cu",
+        "comparison_window_without_plane_mm2": [
+          2.9303913,
+          2.9285035
+        ]
+      }
+    ],
+    "local_path_changes": {
+      "U13": {
+        "length_mm": [
+          1.9730866,
+          1.9730866
+        ]
+      },
+      "USB_CC1": {
+        "planar_copper_length_mm": [
+          4.9619585,
+          5.0085029
+        ]
+      },
+      "USB_CC2": {
+        "planar_copper_length_mm": [
+          2.7796552,
+          2.6721068
+        ]
+      },
+      "CORE_1V1": {
+        "length_mm": [
+          2.6311104,
+          2.6605992
+        ]
+      }
+    },
+    "switch_clearances_unchanged": 113
+  },
+  "dc_85C": {
+    "AUX_2V5": {
+      "sources": [
+        [
+          "FB1",
+          "2"
+        ]
+      ],
+      "targets": [
+        [
+          "U1",
+          "F6"
+        ],
+        [
+          "U1",
+          "F15"
+        ],
+        [
+          "U1",
+          "P6"
+        ],
+        [
+          "U1",
+          "P15"
+        ]
+      ],
+      "loads_A": [
+        0.01875,
+        0.01875,
+        0.01875,
+        0.01875
+      ],
+      "previous": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            2.1067573,
+            2.4336528,
+            2.4711957,
+            2.4886082
+          ],
+          "residual_A": 5.587935447692871e-09
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            2.1211926,
+            2.4524048,
+            2.4892339,
+            2.5078838
+          ],
+          "residual_A": 7.450580596923828e-09
+        }
+      ],
+      "revised": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            2.1067573,
+            2.4336528,
+            2.4648372,
+            2.4886082
+          ],
+          "residual_A": 3.725290298461914e-09
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            2.1211926,
+            2.4524048,
+            2.4828558,
+            2.5078838
+          ],
+          "residual_A": 5.587935447692871e-09
+        }
+      ]
+    },
+    "SERDES_1V1": {
+      "sources": [
+        [
+          "FB3",
+          "2"
+        ]
+      ],
+      "targets": [
+        [
+          "U1",
+          "T6"
+        ],
+        [
+          "U1",
+          "U6"
+        ]
+      ],
+      "loads_A": [
+        0.05,
+        0.05
+      ],
+      "previous": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            1.3371098,
+            1.4091164
+          ],
+          "residual_A": 4.656612873077393e-10
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            1.3516823,
+            1.4179934
+          ],
+          "residual_A": 4.44789982623206e-10
+        }
+      ],
+      "revised": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            1.3371098,
+            1.4091164
+          ],
+          "residual_A": 4.656612873077393e-10
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            1.3516823,
+            1.4179934
+          ],
+          "residual_A": 4.44789982623206e-10
+        }
+      ]
+    },
+    "SELECTED_3V3": {
+      "sources": [
+        [
+          "U33",
+          "2"
+        ],
+        [
+          "U33",
+          "7"
+        ]
+      ],
+      "targets": [
+        [
+          "U2",
+          "1"
+        ],
+        [
+          "R31",
+          "1"
+        ]
+      ],
+      "loads_A": [
+        0.8,
+        0.002
+      ],
+      "previous": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            13.5336462,
+            5.5673628
+          ],
+          "residual_A": 5.564970706473105e-10
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            13.4325384,
+            5.4507594
+          ],
+          "residual_A": 2.5796680347411893e-09
+        }
+      ],
+      "revised": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            13.5336388,
+            5.5653731
+          ],
+          "residual_A": 1.876287569757551e-09
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            13.4325357,
+            5.4488022
+          ],
+          "residual_A": 1.862645149230957e-09
+        }
+      ]
+    },
+    "IO_1V8": {
+      "sources": [
+        [
+          "L1",
+          "2"
+        ]
+      ],
+      "targets": [
+        [
+          "U9",
+          "5"
+        ],
+        [
+          "U1",
+          "F10"
+        ],
+        [
+          "U1",
+          "F11"
+        ],
+        [
+          "U1",
+          "F12"
+        ],
+        [
+          "U1",
+          "F9"
+        ],
+        [
+          "U1",
+          "H14"
+        ],
+        [
+          "U1",
+          "H15"
+        ],
+        [
+          "U1",
+          "H6"
+        ],
+        [
+          "U1",
+          "H7"
+        ],
+        [
+          "U1",
+          "J15"
+        ],
+        [
+          "U1",
+          "J6"
+        ],
+        [
+          "U1",
+          "L14"
+        ],
+        [
+          "U1",
+          "L15"
+        ],
+        [
+          "U1",
+          "L6"
+        ],
+        [
+          "U1",
+          "L7"
+        ],
+        [
+          "U1",
+          "M15"
+        ],
+        [
+          "U1",
+          "M6"
+        ],
+        [
+          "U1",
+          "P10"
+        ],
+        [
+          "U1",
+          "P9"
+        ]
+      ],
+      "loads_A": [
+        0.005,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556,
+        0.005555555555555556
+      ],
+      "previous": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            0.2603631,
+            2.5031347,
+            2.4973109,
+            2.5117479,
+            2.4944091,
+            2.3191226,
+            2.3046856,
+            2.4944139,
+            2.5086627,
+            2.3191226,
+            2.5086627,
+            2.4031317,
+            2.4031317,
+            2.3405667,
+            2.3259414,
+            2.3965477,
+            2.2844768,
+            2.564142,
+            2.55024
+          ],
+          "residual_A": 8.940696716308594e-08
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            0.2489257,
+            2.5016004,
+            2.4954655,
+            2.5099025,
+            2.49319,
+            2.3143908,
+            2.2999538,
+            2.494095,
+            2.5083437,
+            2.3143908,
+            2.5083437,
+            2.3969042,
+            2.3969042,
+            2.3420521,
+            2.3274267,
+            2.3902367,
+            2.2914322,
+            2.5551883,
+            2.5412863
+          ],
+          "residual_A": 9.67223172665399e-08
+        }
+      ],
+      "revised": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            0.2603631,
+            2.5030309,
+            2.497304,
+            2.5115336,
+            2.4944169,
+            2.3189145,
+            2.304685,
+            2.4944151,
+            2.5084593,
+            2.3189145,
+            2.5084593,
+            2.4030545,
+            2.4030545,
+            2.3403582,
+            2.3259424,
+            2.3965498,
+            2.2839627,
+            2.563944,
+            2.5502401
+          ],
+          "residual_A": 5.960464477539063e-08
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            0.2489257,
+            2.5014966,
+            2.4954602,
+            2.5096897,
+            2.4931962,
+            2.3141828,
+            2.2999533,
+            2.494096,
+            2.5081402,
+            2.3141828,
+            2.5081402,
+            2.3968268,
+            2.3968268,
+            2.3418435,
+            2.3274276,
+            2.3902392,
+            2.2909129,
+            2.5549904,
+            2.5412864
+          ],
+          "residual_A": 1.1475657402115758e-07
+        }
+      ]
+    },
+    "VIN_PROTECTED": {
+      "sources": [
+        [
+          "U2",
+          "6"
+        ]
+      ],
+      "targets": [
+        [
+          "U3",
+          "6"
+        ],
+        [
+          "U4",
+          "6"
+        ],
+        [
+          "U5",
+          "6"
+        ]
+      ],
+      "loads_A": [
+        0.15,
+        0.5,
+        0.15
+      ],
+      "previous": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            53.3951003,
+            54.2950216,
+            54.2668528
+          ],
+          "residual_A": 1.429998519597575e-08
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            53.5274158,
+            54.2478065,
+            54.397287
+          ],
+          "residual_A": 3.088788841365542e-08
+        }
+      ],
+      "revised": [
+        {
+          "max_triangle_mm2": 0.08,
+          "drop_mV": [
+            53.3951003,
+            54.2950216,
+            54.2668528
+          ],
+          "residual_A": 1.3353357530832e-08
+        },
+        {
+          "max_triangle_mm2": 0.02,
+          "drop_mV": [
+            53.5274158,
+            54.2478065,
+            54.397287
+          ],
+          "residual_A": 4.0994659611381934e-08
+        }
+      ]
+    }
+  },
+  "outer_spacing": {
+    "F.Cu": {
+      "track": {
+        "closest_mm_and_nets": [
+          0.1275,
+          "GND",
+          "KELVIN_AUX_2V5"
+        ],
+        "pairs_below_5mil": 0
+      },
+      "via": {
+        "closest_mm_and_nets": [
+          0.130353,
+          "USB_FT_RESET_N",
+          "CORE_1V1"
+        ],
+        "pairs_below_5mil": 0
+      }
+    },
+    "B.Cu": {
+      "via": {
+        "closest_mm_and_nets": [
+          0.13,
+          "VIN_PROTECTED",
+          "J2_TMS"
+        ],
+        "pairs_below_5mil": 0
+      },
+      "track": {
+        "closest_mm_and_nets": [
+          0.134,
+          "CT_CORE_GROUP",
+          "MONITOR_PG_REF"
+        ],
+        "pairs_below_5mil": 0
+      }
+    }
+  }
+}

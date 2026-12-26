@@ -1,14 +1,14 @@
 {
-  "board_sha256": "e65c4f8e91999a2313845b7f2f3b20f8a4f99f5cf299e50c0104a469c1b6d648",
+  "board_sha256": "943478fcb86b63b2a0c2849378267e93218cd808780c98b502031c5a7e641b74",
   "coordinate_tolerance_mm": 0.002,
   "off_angle_by_layer": {
-    "B.Cu": 169,
-    "F.Cu": 109,
+    "B.Cu": 116,
+    "F.Cu": 80,
     "In2.Cu": 17,
     "In3.Cu": 26,
     "In5.Cu": 16
   },
-  "off_angle_count": 337,
+  "off_angle_count": 255,
   "tracks": [
     {
       "id": "d75ff211-de4d-40e6-b7c6-5e106094de51",
@@ -77,23 +77,6 @@
       "length_mm": 0.9778559626468512,
       "angle_in_first_quadrant_deg": 27.114132067234888,
       "coordinate_deviation_mm": 0.424718
-    },
-    {
-      "id": "b751402d-1ca7-47e1-b376-6e55c22e2e95",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        118.6,
-        95.44
-      ],
-      "end_mm": [
-        118.941949,
-        94.537437
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.9651679064131795,
-      "angle_in_first_quadrant_deg": 69.25008502706962,
-      "coordinate_deviation_mm": 0.341949
     },
     {
       "id": "a0384c8d-096b-4ec9-98b9-d3ffe98b390a",
@@ -181,23 +164,6 @@
       "coordinate_deviation_mm": 0.106667
     },
     {
-      "id": "aeb92067-f9e7-41ee-a791-71f7a4158ecf",
-      "net": "KELVIN_IO_1V8",
-      "layer": "F.Cu",
-      "start_mm": [
-        113.32,
-        103.34
-      ],
-      "end_mm": [
-        113.446447,
-        102.446447
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.9024554324829565,
-      "angle_in_first_quadrant_deg": 81.94553395894515,
-      "coordinate_deviation_mm": 0.126447
-    },
-    {
       "id": "8e63f15d-2b47-4f5e-a1d8-aa844aeb65a9",
       "net": "IO_1V8",
       "layer": "B.Cu",
@@ -213,23 +179,6 @@
       "length_mm": 0.887184356774284,
       "angle_in_first_quadrant_deg": 18.69217098687755,
       "coordinate_deviation_mm": 0.284328
-    },
-    {
-      "id": "b18b54be-3646-4ed0-b258-5ed5847128b9",
-      "net": "CORE_1V1",
-      "layer": "F.Cu",
-      "start_mm": [
-        113.8,
-        84.03
-      ],
-      "end_mm": [
-        113.77,
-        84.91
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.8805112151472008,
-      "angle_in_first_quadrant_deg": 88.04749095060039,
-      "coordinate_deviation_mm": 0.03
     },
     {
       "id": "5284cff8-8967-4fdc-b80e-58fbdfd24e09",
@@ -315,23 +264,6 @@
       "length_mm": 0.8537307115976325,
       "angle_in_first_quadrant_deg": 65.34431123383615,
       "coordinate_deviation_mm": 0.356146
-    },
-    {
-      "id": "13ef459a-782e-4d4e-a6fc-73126d474f86",
-      "net": "USB_CC_OUT2",
-      "layer": "F.Cu",
-      "start_mm": [
-        128.15,
-        84.15
-      ],
-      "end_mm": [
-        128.949999,
-        84.3
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.8139400469328193,
-      "angle_in_first_quadrant_deg": 10.619668248800124,
-      "coordinate_deviation_mm": 0.15
     },
     {
       "id": "9e8400be-2a33-4c7e-9dc6-5fe40aa758ec",
@@ -691,40 +623,6 @@
       "coordinate_deviation_mm": 0.306146
     },
     {
-      "id": "f15814b7-1ced-46c5-b1e5-4f61d028fcfc",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        111.125,
-        87.3
-      ],
-      "end_mm": [
-        111.919439,
-        87.295296
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7944529264449846,
-      "angle_in_first_quadrant_deg": 0.3392534821445193,
-      "coordinate_deviation_mm": 0.004704
-    },
-    {
-      "id": "5d63ff7d-8571-4a7d-a868-75cd730d9a37",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        113.75,
-        82.675
-      ],
-      "end_mm": [
-        113.757479,
-        83.468548
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7935832431100093,
-      "angle_in_first_quadrant_deg": 89.4600169770746,
-      "coordinate_deviation_mm": 0.007479
-    },
-    {
       "id": "2ff760cc-d385-4eb6-a238-229939fcf0a0",
       "net": "VIN_PROTECTED",
       "layer": "In5.Cu",
@@ -742,23 +640,6 @@
       "coordinate_deviation_mm": 0.342857
     },
     {
-      "id": "baf3490a-08cf-4aab-9e92-99a43f4071a0",
-      "net": "USB_EECLK",
-      "layer": "B.Cu",
-      "start_mm": [
-        122.8,
-        91.51
-      ],
-      "end_mm": [
-        123.575,
-        91.4
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.7827675261531996,
-      "angle_in_first_quadrant_deg": 8.078344663164005,
-      "coordinate_deviation_mm": 0.11
-    },
-    {
       "id": "a7489b98-6bc1-450e-a6d5-70e61514d158",
       "net": "TX_1V1",
       "layer": "B.Cu",
@@ -774,23 +655,6 @@
       "length_mm": 0.7823202668984104,
       "angle_in_first_quadrant_deg": 42.15052543932277,
       "coordinate_deviation_mm": 0.055
-    },
-    {
-      "id": "822de3d3-21a4-4d2a-9b8f-7756297875f5",
-      "net": "J2_TDI",
-      "layer": "B.Cu",
-      "start_mm": [
-        123.135,
-        113.77
-      ],
-      "end_mm": [
-        122.725,
-        114.425
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.7727386362800814,
-      "angle_in_first_quadrant_deg": 57.95531928126579,
-      "coordinate_deviation_mm": 0.245
     },
     {
       "id": "86a59220-3cae-49cd-b6b8-f3ffe213e25b",
@@ -963,57 +827,6 @@
       "coordinate_deviation_mm": 0.04
     },
     {
-      "id": "39086cf3-338b-4c20-9245-d6e1d16e9227",
-      "net": "USB_FT3V3",
-      "layer": "B.Cu",
-      "start_mm": [
-        101.3625,
-        104.47
-      ],
-      "end_mm": [
-        101.525,
-        105.2
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7478678024891833,
-      "angle_in_first_quadrant_deg": 77.45041789744666,
-      "coordinate_deviation_mm": 0.1625
-    },
-    {
-      "id": "f604e747-5df1-4c05-9393-e2d07483cd5e",
-      "net": "USB_JTAG_OE_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        122.3,
-        89.15
-      ],
-      "end_mm": [
-        122.49,
-        89.87
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.7446475676452586,
-      "angle_in_first_quadrant_deg": 75.21727395738434,
-      "coordinate_deviation_mm": 0.19
-    },
-    {
-      "id": "651b123c-5eae-4ff8-ba74-efd43607d11e",
-      "net": "PG_IO",
-      "layer": "F.Cu",
-      "start_mm": [
-        101.65,
-        92.95
-      ],
-      "end_mm": [
-        102.0,
-        92.3
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.73824115301167,
-      "angle_in_first_quadrant_deg": 61.69924423399363,
-      "coordinate_deviation_mm": 0.3
-    },
-    {
       "id": "bc599328-5445-4f59-8381-b54de6b5b837",
       "net": "VIN_PROTECTED",
       "layer": "B.Cu",
@@ -1031,23 +844,6 @@
       "coordinate_deviation_mm": 0.204547
     },
     {
-      "id": "6ec1a438-6859-4431-bd4f-573e4cdbe0c8",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        115.937437,
-        98.191949
-      ],
-      "end_mm": [
-        116.639999,
-        98.0
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7283115970825949,
-      "angle_in_first_quadrant_deg": 15.281013488091883,
-      "coordinate_deviation_mm": 0.191949
-    },
-    {
       "id": "a105c8c9-1904-436a-9369-b737315f796a",
       "net": "VIN_PROTECTED",
       "layer": "In3.Cu",
@@ -1063,23 +859,6 @@
       "length_mm": 0.7258474465237169,
       "angle_in_first_quadrant_deg": 32.35994730656881,
       "coordinate_deviation_mm": 0.224625
-    },
-    {
-      "id": "a54c3272-f4d6-44ea-8713-6cd03ebd3128",
-      "net": "USB_CC1",
-      "layer": "B.Cu",
-      "start_mm": [
-        124.025,
-        82.5
-      ],
-      "end_mm": [
-        124.54,
-        81.99
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.7247930739183426,
-      "angle_in_first_quadrant_deg": 44.72051060945526,
-      "coordinate_deviation_mm": 0.005
     },
     {
       "id": "7b7901f2-285c-487d-b3ac-292ce80d5824",
@@ -1133,40 +912,6 @@
       "coordinate_deviation_mm": 0.087857
     },
     {
-      "id": "04bf7236-6c0d-45b1-9e8d-60aa490117e9",
-      "net": "CORE_EN",
-      "layer": "B.Cu",
-      "start_mm": [
-        103.51,
-        115.0
-      ],
-      "end_mm": [
-        103.8,
-        114.35
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7117583859709699,
-      "angle_in_first_quadrant_deg": 65.95577673063218,
-      "coordinate_deviation_mm": 0.29
-    },
-    {
-      "id": "0adde496-5d45-49f4-a593-7c9bfc9d4bde",
-      "net": "USB_SLEEP_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        128.41,
-        90.65
-      ],
-      "end_mm": [
-        128.81,
-        90.075
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.700446286306095,
-      "angle_in_first_quadrant_deg": 55.175510843043206,
-      "coordinate_deviation_mm": 0.175
-    },
-    {
       "id": "f38378f5-0a8a-4c50-810f-737ecd0a2642",
       "net": "GND",
       "layer": "B.Cu",
@@ -1182,23 +927,6 @@
       "length_mm": 0.6918102196419189,
       "angle_in_first_quadrant_deg": 85.85538224465594,
       "coordinate_deviation_mm": 0.05
-    },
-    {
-      "id": "5228b7c0-2a1c-4ea6-9e09-83d8da514c32",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        117.82,
-        80.274999
-      ],
-      "end_mm": [
-        118.509206,
-        80.280575
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.6892285558593753,
-      "angle_in_first_quadrant_deg": 0.4635396328761428,
-      "coordinate_deviation_mm": 0.005576
     },
     {
       "id": "85fcf538-4041-41a1-8254-971c01afe786",
@@ -1286,23 +1014,6 @@
       "coordinate_deviation_mm": 0.016
     },
     {
-      "id": "ec421c63-dce0-4b5b-9c1b-08899c1ee0a3",
-      "net": "CFG2",
-      "layer": "B.Cu",
-      "start_mm": [
-        104.05,
-        103.2
-      ],
-      "end_mm": [
-        103.4,
-        103.05
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.6670832032063166,
-      "angle_in_first_quadrant_deg": 12.994616791916505,
-      "coordinate_deviation_mm": 0.15
-    },
-    {
       "id": "f8b23cf9-ecc9-4725-8b1f-0fa1e14e9cbc",
       "net": "GND",
       "layer": "B.Cu",
@@ -1318,40 +1029,6 @@
       "length_mm": 0.6593542007244665,
       "angle_in_first_quadrant_deg": 59.62593805128056,
       "coordinate_deviation_mm": 0.235455
-    },
-    {
-      "id": "6a800072-60da-4205-bedc-d9f00d521356",
-      "net": "USB_EEDATA",
-      "layer": "B.Cu",
-      "start_mm": [
-        110.475,
-        86.35
-      ],
-      "end_mm": [
-        111.125,
-        86.3
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.6519202405202649,
-      "angle_in_first_quadrant_deg": 4.398705354995532,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
-      "id": "b5f3fac2-e0c4-4fdd-b506-2e3d978288b5",
-      "net": "SPI_CLK_SRC",
-      "layer": "B.Cu",
-      "start_mm": [
-        107.604999,
-        104.825
-      ],
-      "end_mm": [
-        107.4,
-        104.21
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.648266604107446,
-      "angle_in_first_quadrant_deg": 71.5651350246011,
-      "coordinate_deviation_mm": 0.204999
     },
     {
       "id": "77614bf5-7075-4f6b-bf86-df38b0025ea6",
@@ -1473,23 +1150,6 @@
       "coordinate_deviation_mm": 0.244918
     },
     {
-      "id": "f9e93a0b-a492-45b7-a150-bfb4e4749ea8",
-      "net": "USB_VBUS_DET",
-      "layer": "B.Cu",
-      "start_mm": [
-        123.5,
-        83.525
-      ],
-      "end_mm": [
-        123.51,
-        84.16
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.6350787352761861,
-      "angle_in_first_quadrant_deg": 89.09777883846985,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
       "id": "2752c6d0-06ad-42c5-adc8-632e111f230c",
       "net": "GND",
       "layer": "F.Cu",
@@ -1521,23 +1181,6 @@
       "width_mm": 0.3,
       "length_mm": 0.6324555320336758,
       "angle_in_first_quadrant_deg": 18.43494882292201,
-      "coordinate_deviation_mm": 0.2
-    },
-    {
-      "id": "a3472224-4b65-4d21-853a-0c05e73efd76",
-      "net": "IO_OK",
-      "layer": "B.Cu",
-      "start_mm": [
-        102.9,
-        94.15
-      ],
-      "end_mm": [
-        103.1,
-        94.75
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.6324555320336758,
-      "angle_in_first_quadrant_deg": 71.56505117707799,
       "coordinate_deviation_mm": 0.2
     },
     {
@@ -1575,74 +1218,6 @@
       "coordinate_deviation_mm": 0.195
     },
     {
-      "id": "b2075b5e-c36d-43ca-81ad-9b6a1224950e",
-      "net": "KELVIN_SERDES_1V1",
-      "layer": "F.Cu",
-      "start_mm": [
-        111.046447,
-        104.846447
-      ],
-      "end_mm": [
-        110.43,
-        104.79
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.6190259829910211,
-      "angle_in_first_quadrant_deg": 5.2318866323690045,
-      "coordinate_deviation_mm": 0.056447
-    },
-    {
-      "id": "99b61d4a-9775-4c07-a35d-255cdb8a1165",
-      "net": "VIN_PROTECTED",
-      "layer": "B.Cu",
-      "start_mm": [
-        120.1,
-        107.99
-      ],
-      "end_mm": [
-        120.7,
-        108.14
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.6184658438426491,
-      "angle_in_first_quadrant_deg": 14.036243467926479,
-      "coordinate_deviation_mm": 0.15
-    },
-    {
-      "id": "25d70061-7673-4651-b855-2a553c956505",
-      "net": "ALL_RAILS_OK",
-      "layer": "F.Cu",
-      "start_mm": [
-        107.25,
-        112.6875
-      ],
-      "end_mm": [
-        107.7,
-        113.1
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.610455772353739,
-      "angle_in_first_quadrant_deg": 42.510447078000844,
-      "coordinate_deviation_mm": 0.0375
-    },
-    {
-      "id": "0fbcd5bb-7ea0-4bbe-9988-5d2273b1f6db",
-      "net": "CORE_EN",
-      "layer": "B.Cu",
-      "start_mm": [
-        114.4875,
-        113.08
-      ],
-      "end_mm": [
-        114.3,
-        112.5
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.6095541403353766,
-      "angle_in_first_quadrant_deg": 72.08523202922582,
-      "coordinate_deviation_mm": 0.1875
-    },
-    {
       "id": "6a37dd96-2ae2-488e-9821-a78e734f411c",
       "net": "GND",
       "layer": "B.Cu",
@@ -1675,23 +1250,6 @@
       "length_mm": 0.6036260627582278,
       "angle_in_first_quadrant_deg": 3.005099687763193,
       "coordinate_deviation_mm": 0.031645
-    },
-    {
-      "id": "d3167b12-cfde-4e64-bc8f-48c78a17aaec",
-      "net": "USB_CC1",
-      "layer": "F.Cu",
-      "start_mm": [
-        116.725,
-        77.07
-      ],
-      "end_mm": [
-        116.75,
-        76.47
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.6005206074732157,
-      "angle_in_first_quadrant_deg": 87.61405596961119,
-      "coordinate_deviation_mm": 0.025
     },
     {
       "id": "2b660ebd-b0e2-43b4-980a-210e81ca0ce8",
@@ -2102,23 +1660,6 @@
       "coordinate_deviation_mm": 0.266667
     },
     {
-      "id": "35b8b56d-6847-4655-8b5b-0809221afdf6",
-      "net": "JTAG_ISOLATE_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        113.6125,
-        95.05
-      ],
-      "end_mm": [
-        114.1875,
-        95.2
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5942432162002357,
-      "angle_in_first_quadrant_deg": 14.620873988631656,
-      "coordinate_deviation_mm": 0.15
-    },
-    {
       "id": "b2ecc406-928b-437a-9ad1-e08f6bd896e2",
       "net": "TX_1V1",
       "layer": "B.Cu",
@@ -2170,74 +1711,6 @@
       "coordinate_deviation_mm": 0.085
     },
     {
-      "id": "47fcb831-5028-4b57-92dd-44874e5893f5",
-      "net": "KELVIN_AUX_2V5",
-      "layer": "B.Cu",
-      "start_mm": [
-        106.9,
-        98.54
-      ],
-      "end_mm": [
-        106.65,
-        99.04
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5590169943749473,
-      "angle_in_first_quadrant_deg": 63.43494882292201,
-      "coordinate_deviation_mm": 0.25
-    },
-    {
-      "id": "6bdbac84-06c8-48c8-85ed-13538cd5f84d",
-      "net": "VIN_PROTECTED",
-      "layer": "B.Cu",
-      "start_mm": [
-        117.51,
-        108.0
-      ],
-      "end_mm": [
-        118.06,
-        108.1
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5590169943749473,
-      "angle_in_first_quadrant_deg": 10.304846468766033,
-      "coordinate_deviation_mm": 0.1
-    },
-    {
-      "id": "54bd1d6e-7def-46aa-882c-1ff5830e2284",
-      "net": "USB_JTAG_ARM",
-      "layer": "F.Cu",
-      "start_mm": [
-        128.35,
-        90.8
-      ],
-      "end_mm": [
-        128.525,
-        91.325
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5533985905294664,
-      "angle_in_first_quadrant_deg": 71.56505117707799,
-      "coordinate_deviation_mm": 0.175
-    },
-    {
-      "id": "3188bed8-9842-4ec8-b75d-3cfb512441a8",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        112.3,
-        98.55
-      ],
-      "end_mm": [
-        112.36,
-        98.0
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5532630477449221,
-      "angle_in_first_quadrant_deg": 83.77417093557423,
-      "coordinate_deviation_mm": 0.06
-    },
-    {
       "id": "da9bf829-22ee-4075-ad9c-c807ffaf319d",
       "net": "CORE_1V1",
       "layer": "B.Cu",
@@ -2253,23 +1726,6 @@
       "length_mm": 0.5452610893471127,
       "angle_in_first_quadrant_deg": 59.7120823403,
       "coordinate_deviation_mm": 0.195834
-    },
-    {
-      "id": "a8c8e2ea-0ad5-4328-9460-5dcb63497440",
-      "net": "/power/FB_U4",
-      "layer": "B.Cu",
-      "start_mm": [
-        103.8,
-        81.47
-      ],
-      "end_mm": [
-        103.9,
-        82.0
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.539351462406472,
-      "angle_in_first_quadrant_deg": 79.31508759999728,
-      "coordinate_deviation_mm": 0.1
     },
     {
       "id": "935166ec-820a-4b30-a356-6a956280dad2",
@@ -2323,23 +1779,6 @@
       "coordinate_deviation_mm": 0.225
     },
     {
-      "id": "e3fe7aef-52eb-4bd3-89d5-2e2601378d4d",
-      "net": "PG_CORE",
-      "layer": "F.Cu",
-      "start_mm": [
-        124.26,
-        86.0
-      ],
-      "end_mm": [
-        124.775,
-        85.875
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.5299528280894442,
-      "angle_in_first_quadrant_deg": 13.64291477599007,
-      "coordinate_deviation_mm": 0.125
-    },
-    {
       "id": "a1ab35a9-50a9-45ab-8ad6-bda038ba7490",
       "net": "CORE_1V1",
       "layer": "B.Cu",
@@ -2374,23 +1813,6 @@
       "coordinate_deviation_mm": 0.125
     },
     {
-      "id": "4a6f9bd6-a5c9-4de1-a71f-419f3b9b8651",
-      "net": "/debug/PG_BUF",
-      "layer": "B.Cu",
-      "start_mm": [
-        103.6125,
-        113.65
-      ],
-      "end_mm": [
-        103.1,
-        113.6
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.5149332481011495,
-      "angle_in_first_quadrant_deg": 5.572197803963795,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "28a42abd-b6ec-432e-b6ce-a15da34b09e3",
       "net": "SERDES_1V1",
       "layer": "In2.Cu",
@@ -2406,23 +1828,6 @@
       "length_mm": 0.5068422698759447,
       "angle_in_first_quadrant_deg": 83.00803337075827,
       "coordinate_deviation_mm": 0.061698
-    },
-    {
-      "id": "611d45b2-c75b-44c9-a195-55d1220a1445",
-      "net": "JTAG_TDO",
-      "layer": "F.Cu",
-      "start_mm": [
-        109.435,
-        106.35
-      ],
-      "end_mm": [
-        109.8,
-        106.0
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.5056925943693461,
-      "angle_in_first_quadrant_deg": 43.79816693554788,
-      "coordinate_deviation_mm": 0.015
     },
     {
       "id": "d198dc57-d158-4fe0-8c1f-0534498c2970",
@@ -2442,23 +1847,6 @@
       "coordinate_deviation_mm": 0.0125
     },
     {
-      "id": "357a444a-af62-47f2-875b-3ad13c1ee2f3",
-      "net": "GND",
-      "layer": "F.Cu",
-      "start_mm": [
-        116.15,
-        115.95
-      ],
-      "end_mm": [
-        116.2,
-        115.45
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5024937810560445,
-      "angle_in_first_quadrant_deg": 84.28940686250037,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "27dbbe02-aa32-41cc-94db-63e8874e43b1",
       "net": "USB_AUX3V3",
       "layer": "In3.Cu",
@@ -2474,74 +1862,6 @@
       "length_mm": 0.5020956084253277,
       "angle_in_first_quadrant_deg": 45.80692945510238,
       "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "43ed7344-311c-46b7-b69e-9a77386c16bd",
-      "net": "SLOT_SELECTED",
-      "layer": "B.Cu",
-      "start_mm": [
-        127.49,
-        113.5
-      ],
-      "end_mm": [
-        127.85,
-        113.15
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5020956084253277,
-      "angle_in_first_quadrant_deg": 44.19307054489763,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "cdcf41a6-1c2e-445e-aacf-de82be2dfaae",
-      "net": "/debug/LED_DONE_A",
-      "layer": "F.Cu",
-      "start_mm": [
-        127.75,
-        76.49
-      ],
-      "end_mm": [
-        128.1,
-        76.85
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5020956084253277,
-      "angle_in_first_quadrant_deg": 45.80692945510238,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "c281b543-5d94-4821-8207-6ce9ac69562a",
-      "net": "GND",
-      "layer": "B.Cu",
-      "start_mm": [
-        108.45,
-        101.3
-      ],
-      "end_mm": [
-        108.94,
-        101.4
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5000999900019995,
-      "angle_in_first_quadrant_deg": 11.534620653644716,
-      "coordinate_deviation_mm": 0.1
-    },
-    {
-      "id": "85b71b1d-68c4-4774-9459-6c1fff57e0c5",
-      "net": "KELVIN_AUX_2V5",
-      "layer": "F.Cu",
-      "start_mm": [
-        107.05,
-        99.01
-      ],
-      "end_mm": [
-        106.9,
-        98.54
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.4933558553417604,
-      "angle_in_first_quadrant_deg": 72.2995722113328,
-      "coordinate_deviation_mm": 0.15
     },
     {
       "id": "8c49cf66-eb38-4da3-8349-cc72d0c1cca6",
@@ -2612,23 +1932,6 @@
       "coordinate_deviation_mm": 0.15
     },
     {
-      "id": "da579eea-8986-40f6-9279-24e1ce782a0d",
-      "net": "USB_EEDO",
-      "layer": "B.Cu",
-      "start_mm": [
-        121.16,
-        90.5
-      ],
-      "end_mm": [
-        121.45,
-        90.15
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.4545327270945405,
-      "angle_in_first_quadrant_deg": 50.355825042855194,
-      "coordinate_deviation_mm": 0.06
-    },
-    {
       "id": "2629eb56-1328-4d23-8d3f-6a298bbb409b",
       "net": "SLOT_3V3",
       "layer": "B.Cu",
@@ -2663,23 +1966,6 @@
       "coordinate_deviation_mm": 0.05
     },
     {
-      "id": "8b94e2de-26ac-4ccd-8088-c16eec5252cf",
-      "net": "GND",
-      "layer": "F.Cu",
-      "start_mm": [
-        113.0,
-        107.6
-      ],
-      "end_mm": [
-        113.3,
-        107.27
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.4459820624195551,
-      "angle_in_first_quadrant_deg": 47.72631099390627,
-      "coordinate_deviation_mm": 0.03
-    },
-    {
       "id": "5da301ef-3d7d-4878-8b1d-ba3bef93a9d9",
       "net": "IO_1V8",
       "layer": "In5.Cu",
@@ -2695,23 +1981,6 @@
       "length_mm": 0.4382894282377799,
       "angle_in_first_quadrant_deg": 32.319645817526656,
       "coordinate_deviation_mm": 0.136061
-    },
-    {
-      "id": "98915908-ff91-43d1-b02d-f278e105375a",
-      "net": "AUX_EN",
-      "layer": "B.Cu",
-      "start_mm": [
-        119.45,
-        111.4
-      ],
-      "end_mm": [
-        119.8,
-        111.15
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.4301162633521314,
-      "angle_in_first_quadrant_deg": 35.53767779197438,
-      "coordinate_deviation_mm": 0.1
     },
     {
       "id": "0e6ccfc6-4a08-4eba-b119-50cd8d086643",
@@ -2748,57 +2017,6 @@
       "coordinate_deviation_mm": 0.175
     },
     {
-      "id": "7bf4b2cf-5d0d-4212-9fb1-bc648ebc969b",
-      "net": "USB_FT_RESET_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        121.4,
-        92.8
-      ],
-      "end_mm": [
-        121.7,
-        92.51
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.4172529209005013,
-      "angle_in_first_quadrant_deg": 44.028978068920836,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "8fd29f12-86f9-46d2-a374-1cf827ce44bc",
-      "net": "FT_TDO",
-      "layer": "B.Cu",
-      "start_mm": [
-        121.35,
-        88.79
-      ],
-      "end_mm": [
-        121.65,
-        88.5
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.4172529209005013,
-      "angle_in_first_quadrant_deg": 44.028978068920836,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "8bf9b24b-1346-44b5-971b-9eb9a5edfbca",
-      "net": "AUX_EN",
-      "layer": "B.Cu",
-      "start_mm": [
-        119.8,
-        111.15
-      ],
-      "end_mm": [
-        120.2125,
-        111.13
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.4129845638761817,
-      "angle_in_first_quadrant_deg": 2.7758034487831305,
-      "coordinate_deviation_mm": 0.02
-    },
-    {
       "id": "803cf775-bb6d-4da3-9ece-986c237170ef",
       "net": "CORE_1V1",
       "layer": "B.Cu",
@@ -2814,57 +2032,6 @@
       "length_mm": 0.41231056256176607,
       "angle_in_first_quadrant_deg": 75.96375653207353,
       "coordinate_deviation_mm": 0.1
-    },
-    {
-      "id": "b8ed2225-5d1c-4481-a794-23e84f5d836e",
-      "net": "CORE_GROUP_OK",
-      "layer": "F.Cu",
-      "start_mm": [
-        128.35,
-        112.3
-      ],
-      "end_mm": [
-        128.65,
-        112.575
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.40697051490249264,
-      "angle_in_first_quadrant_deg": 42.510447078000844,
-      "coordinate_deviation_mm": 0.025
-    },
-    {
-      "id": "c0500b34-d0f9-4b75-83e0-c574231f4528",
-      "net": "FT_TDI",
-      "layer": "B.Cu",
-      "start_mm": [
-        121.25,
-        88.17
-      ],
-      "end_mm": [
-        121.65,
-        88.1
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.40607881008493907,
-      "angle_in_first_quadrant_deg": 9.926245506651705,
-      "coordinate_deviation_mm": 0.07
-    },
-    {
-      "id": "c9dc7728-8c25-459d-b184-929684e92a89",
-      "net": "/configuration/SPI_IO1",
-      "layer": "F.Cu",
-      "start_mm": [
-        113.0,
-        114.9
-      ],
-      "end_mm": [
-        113.4,
-        114.85
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.40311288741492746,
-      "angle_in_first_quadrant_deg": 7.125016348901798,
-      "coordinate_deviation_mm": 0.05
     },
     {
       "id": "917bee0d-388d-47d1-9383-9e85bed645de",
@@ -2901,23 +2068,6 @@
       "coordinate_deviation_mm": 0.09
     },
     {
-      "id": "a591f6cd-4899-4d78-a3d1-e72520bb9865",
-      "net": "DONE",
-      "layer": "B.Cu",
-      "start_mm": [
-        105.05,
-        112.15
-      ],
-      "end_mm": [
-        105.3875,
-        112.35
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.3923088706618804,
-      "angle_in_first_quadrant_deg": 30.650667957052864,
-      "coordinate_deviation_mm": 0.1375
-    },
-    {
       "id": "482c82d3-16ca-4d92-8110-6842972e5a2a",
       "net": "TX_1V1",
       "layer": "B.Cu",
@@ -2933,23 +2083,6 @@
       "length_mm": 0.3911601334492052,
       "angle_in_first_quadrant_deg": 42.15052543932277,
       "coordinate_deviation_mm": 0.0275
-    },
-    {
-      "id": "e7d5c3e9-4816-4ebe-8acd-0e9de339bd64",
-      "net": "USB_PWREN_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        125.9125,
-        86.25
-      ],
-      "end_mm": [
-        126.1625,
-        86.55
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.3905124837953327,
-      "angle_in_first_quadrant_deg": 50.19442890773481,
-      "coordinate_deviation_mm": 0.05
     },
     {
       "id": "61250522-e326-4b03-8674-850a58bdbbf4",
@@ -3037,23 +2170,6 @@
       "coordinate_deviation_mm": 0.025
     },
     {
-      "id": "0c54550e-ce4d-4592-b424-cd86c65fc927",
-      "net": "USB_TCK_1V8",
-      "layer": "B.Cu",
-      "start_mm": [
-        126.6,
-        88.35
-      ],
-      "end_mm": [
-        126.5,
-        87.99
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.3736308338453881,
-      "angle_in_first_quadrant_deg": 74.47588900324574,
-      "coordinate_deviation_mm": 0.1
-    },
-    {
       "id": "cc07fac0-fe5a-4ca0-8988-786733903757",
       "net": "IO_1V8",
       "layer": "In2.Cu",
@@ -3069,23 +2185,6 @@
       "length_mm": 0.3733630940518894,
       "angle_in_first_quadrant_deg": 69.62356478616361,
       "coordinate_deviation_mm": 0.13
-    },
-    {
-      "id": "2386c458-7060-4394-958c-fd0cba0f4f8e",
-      "net": "USB_CC_OUT2",
-      "layer": "F.Cu",
-      "start_mm": [
-        108.15,
-        77.24
-      ],
-      "end_mm": [
-        108.505,
-        77.355
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.3731621631409058,
-      "angle_in_first_quadrant_deg": 17.949402992913875,
-      "coordinate_deviation_mm": 0.115
     },
     {
       "id": "c2ec7a8e-477d-430e-8468-16f943181eb4",
@@ -3190,23 +2289,6 @@
       "coordinate_deviation_mm": 0.15
     },
     {
-      "id": "bfb3261e-dc58-407a-a6a3-05a4e3bea184",
-      "net": "USB_CC1",
-      "layer": "B.Cu",
-      "start_mm": [
-        113.7,
-        78.575
-      ],
-      "end_mm": [
-        113.75,
-        78.935
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.363455636907725,
-      "angle_in_first_quadrant_deg": 82.09283729704154,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "885b2a62-05eb-468e-a6af-154c95c58c26",
       "net": "IO_1V8",
       "layer": "In5.Cu",
@@ -3258,40 +2340,6 @@
       "coordinate_deviation_mm": 0.146666
     },
     {
-      "id": "98a4655c-fa19-4c6e-8bbb-75c0c150a855",
-      "net": "GND",
-      "layer": "F.Cu",
-      "start_mm": [
-        101.65,
-        86.5
-      ],
-      "end_mm": [
-        102.0,
-        86.55
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.35355339059327373,
-      "angle_in_first_quadrant_deg": 8.13010235415598,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
-      "id": "009d97c7-829f-469f-9b59-5de737b5fd69",
-      "net": "USB_TCK_1V8_SRC",
-      "layer": "B.Cu",
-      "start_mm": [
-        126.7,
-        89.3
-      ],
-      "end_mm": [
-        126.5,
-        89.01
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.3522782990761707,
-      "angle_in_first_quadrant_deg": 55.40771131249006,
-      "coordinate_deviation_mm": 0.09
-    },
-    {
       "id": "4863cbfa-23a8-4521-aa69-34c8716d57af",
       "net": "/HOST_TX_N",
       "layer": "B.Cu",
@@ -3341,40 +2389,6 @@
       "length_mm": 0.3435929439205643,
       "angle_in_first_quadrant_deg": 75.96367564410453,
       "coordinate_deviation_mm": 0.083334
-    },
-    {
-      "id": "b9d725cf-cd3b-4afc-beaf-70e4a269a98e",
-      "net": "VIN_PROTECTED",
-      "layer": "B.Cu",
-      "start_mm": [
-        120.1,
-        96.98
-      ],
-      "end_mm": [
-        119.81,
-        96.8
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.3413209633175202,
-      "angle_in_first_quadrant_deg": 31.827446576673108,
-      "coordinate_deviation_mm": 0.11
-    },
-    {
-      "id": "1d940dc4-dd81-4074-85ba-8be6f9de4197",
-      "net": "/debug/PG_BUF",
-      "layer": "F.Cu",
-      "start_mm": [
-        104.55,
-        76.9
-      ],
-      "end_mm": [
-        104.8875,
-        76.85
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.34118360159890454,
-      "angle_in_first_quadrant_deg": 8.426969021480673,
-      "coordinate_deviation_mm": 0.05
     },
     {
       "id": "ed8af1ce-fb26-4e45-8989-a665d69b6af4",
@@ -3462,40 +2476,6 @@
       "coordinate_deviation_mm": 0.14
     },
     {
-      "id": "1096e56b-89fc-4be6-8820-be9b30de3b37",
-      "net": "/configuration/SPI_CLK",
-      "layer": "B.Cu",
-      "start_mm": [
-        106.65,
-        106.42
-      ],
-      "end_mm": [
-        106.825,
-        106.7
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.33018933962198116,
-      "angle_in_first_quadrant_deg": 57.9946167919165,
-      "coordinate_deviation_mm": 0.105
-    },
-    {
-      "id": "d3f0376c-a1c3-4e71-9c05-5a8706361414",
-      "net": "SPI_CS_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        127.5,
-        101.81
-      ],
-      "end_mm": [
-        127.675,
-        102.085
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.32596012026013244,
-      "angle_in_first_quadrant_deg": 57.52880770915151,
-      "coordinate_deviation_mm": 0.1
-    },
-    {
       "id": "aec301ec-aefc-4248-b836-7b546177bcd7",
       "net": "SLOT_3V3",
       "layer": "In3.Cu",
@@ -3547,23 +2527,6 @@
       "coordinate_deviation_mm": 0.1
     },
     {
-      "id": "416a76da-ffee-4eac-9823-4b8ac219680b",
-      "net": "CFG0",
-      "layer": "B.Cu",
-      "start_mm": [
-        100.95,
-        111.8
-      ],
-      "end_mm": [
-        101.0,
-        112.11
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.31400636936215165,
-      "angle_in_first_quadrant_deg": 80.8376529542783,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "502e543b-9239-439b-b7d4-e6c7dd8b5e6b",
       "net": "RX_1V1",
       "layer": "B.Cu",
@@ -3581,40 +2544,6 @@
       "coordinate_deviation_mm": 0.13
     },
     {
-      "id": "bd3dd5f7-ddd4-44e9-99da-04fe02ddca61",
-      "net": "CORE_GROUP_OK",
-      "layer": "B.Cu",
-      "start_mm": [
-        114.1875,
-        111.855
-      ],
-      "end_mm": [
-        114.4875,
-        111.78
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.30923292192132457,
-      "angle_in_first_quadrant_deg": 14.036243467926479,
-      "coordinate_deviation_mm": 0.075
-    },
-    {
-      "id": "b641289c-be85-44a0-9492-ac7e83e2770b",
-      "net": "USB_MAIN_EN",
-      "layer": "F.Cu",
-      "start_mm": [
-        123.35,
-        73.1125
-      ],
-      "end_mm": [
-        123.3,
-        73.4
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.2918154382482188,
-      "angle_in_first_quadrant_deg": 80.13419305691563,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "2051aef4-8353-4772-a09a-cc4ee115cbd9",
       "net": "USB_MAIN_3V3",
       "layer": "B.Cu",
@@ -3630,40 +2559,6 @@
       "length_mm": 0.2865309756378881,
       "angle_in_first_quadrant_deg": 60.751173663453024,
       "coordinate_deviation_mm": 0.11
-    },
-    {
-      "id": "b1d86723-bec0-492d-99ad-2345b45ee710",
-      "net": "USB_JTAG_OE_N",
-      "layer": "B.Cu",
-      "start_mm": [
-        127.5,
-        93.51
-      ],
-      "end_mm": [
-        127.65,
-        93.75
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.2830194339616981,
-      "angle_in_first_quadrant_deg": 57.9946167919165,
-      "coordinate_deviation_mm": 0.09
-    },
-    {
-      "id": "96d6a2e1-ffe8-46d4-a0c8-fddea66e1169",
-      "net": "USB_CC2",
-      "layer": "B.Cu",
-      "start_mm": [
-        113.75,
-        76.475
-      ],
-      "end_mm": [
-        113.9,
-        76.7
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.27041634565979916,
-      "angle_in_first_quadrant_deg": 56.309932474020215,
-      "coordinate_deviation_mm": 0.075
     },
     {
       "id": "15502ca4-03a7-4db8-99ee-b115ad4ebd89",
@@ -3749,40 +2644,6 @@
       "length_mm": 0.25612496949731395,
       "angle_in_first_quadrant_deg": 51.34019174590991,
       "coordinate_deviation_mm": 0.04
-    },
-    {
-      "id": "70fa19a3-3524-470a-9f70-113ebf0ef6b3",
-      "net": "/power/FB_U4",
-      "layer": "F.Cu",
-      "start_mm": [
-        103.9,
-        82.0
-      ],
-      "end_mm": [
-        103.703788,
-        81.836463
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.2554280707224639,
-      "angle_in_first_quadrant_deg": 39.8102237821531,
-      "coordinate_deviation_mm": 0.032675
-    },
-    {
-      "id": "5a054047-06f0-40f7-ae87-c6ffb4501d58",
-      "net": "ALL_RAILS_OK",
-      "layer": "B.Cu",
-      "start_mm": [
-        113.4125,
-        93.6
-      ],
-      "end_mm": [
-        113.6125,
-        93.75
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.25,
-      "angle_in_first_quadrant_deg": 36.86989764584402,
-      "coordinate_deviation_mm": 0.05
     },
     {
       "id": "f96099f4-81f4-4fce-9c8f-722a3c13c141",
@@ -4057,23 +2918,6 @@
       "coordinate_deviation_mm": 0.014286
     },
     {
-      "id": "f45eb149-7884-4b14-baad-e8a87072189a",
-      "net": "USB_VBUS_DET",
-      "layer": "F.Cu",
-      "start_mm": [
-        106.61,
-        89.075
-      ],
-      "end_mm": [
-        106.76,
-        89.25
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.2304886114323222,
-      "angle_in_first_quadrant_deg": 49.398705354995535,
-      "coordinate_deviation_mm": 0.025
-    },
-    {
       "id": "6977f088-a496-4df7-b8a1-7f1fcac9e0d7",
       "net": "IO_1V8",
       "layer": "B.Cu",
@@ -4142,40 +2986,6 @@
       "coordinate_deviation_mm": 0.091666
     },
     {
-      "id": "443ba464-5cd3-4f67-a336-b8f28cde6a9c",
-      "net": "JTAG_TDI",
-      "layer": "F.Cu",
-      "start_mm": [
-        110.6,
-        103.6
-      ],
-      "end_mm": [
-        110.8,
-        103.525
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.21360009363293828,
-      "angle_in_first_quadrant_deg": 20.556045219583467,
-      "coordinate_deviation_mm": 0.075
-    },
-    {
-      "id": "252fb9d9-ee95-4244-9324-327a4446097f",
-      "net": "USB_MAIN_EN",
-      "layer": "F.Cu",
-      "start_mm": [
-        105.7,
-        87.21
-      ],
-      "end_mm": [
-        105.75,
-        87.01
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.20615528128088303,
-      "angle_in_first_quadrant_deg": 75.96375653207353,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "f0fb2474-ee1e-4826-8bf9-7ec8945aea20",
       "net": "USB_MAIN_3V3",
       "layer": "F.Cu",
@@ -4191,23 +3001,6 @@
       "length_mm": 0.20615528128088303,
       "angle_in_first_quadrant_deg": 14.036243467926479,
       "coordinate_deviation_mm": 0.05
-    },
-    {
-      "id": "738db3d2-4237-45e1-8a8a-91a53ced3ca5",
-      "net": "SPI_CLK_SRC",
-      "layer": "F.Cu",
-      "start_mm": [
-        108.975,
-        105.0
-      ],
-      "end_mm": [
-        109.0,
-        105.2
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.20155644370746373,
-      "angle_in_first_quadrant_deg": 82.8749836510982,
-      "coordinate_deviation_mm": 0.025
     },
     {
       "id": "c94e5780-b428-45e2-a16e-0c17046439a1",
@@ -4259,23 +3052,6 @@
       "length_mm": 0.20154937636222048,
       "angle_in_first_quadrant_deg": 55.78403458256853,
       "coordinate_deviation_mm": 0.053332
-    },
-    {
-      "id": "e1b2064b-2451-4475-978d-94e8ef76fce2",
-      "net": "CORE_EN",
-      "layer": "B.Cu",
-      "start_mm": [
-        114.3,
-        112.5
-      ],
-      "end_mm": [
-        114.4875,
-        112.43
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.20014057559625434,
-      "angle_in_first_quadrant_deg": 20.472279519741925,
-      "coordinate_deviation_mm": 0.07
     },
     {
       "id": "6ba2e7a6-7ddb-4d35-b5c2-207955c9010f",
@@ -4839,23 +3615,6 @@
       "coordinate_deviation_mm": 0.028333
     },
     {
-      "id": "1d1c3fc3-1bca-4248-9149-2ddb2ad0bddc",
-      "net": "PERST_N",
-      "layer": "F.Cu",
-      "start_mm": [
-        121.425,
-        115.975
-      ],
-      "end_mm": [
-        121.49,
-        115.8
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.1866815470259447,
-      "angle_in_first_quadrant_deg": 69.62356478616361,
-      "coordinate_deviation_mm": 0.065
-    },
-    {
       "id": "6af9467c-6055-4f14-95e0-4043c194a7ed",
       "net": "CORE_1V1",
       "layer": "In2.Cu",
@@ -5196,23 +3955,6 @@
       "coordinate_deviation_mm": 0.057143
     },
     {
-      "id": "b1094f8c-6cd4-4bfb-beea-1649efa37836",
-      "net": "USB_AUX3V3",
-      "layer": "B.Cu",
-      "start_mm": [
-        117.95,
-        116.2
-      ],
-      "end_mm": [
-        117.8,
-        116.3
-      ],
-      "width_mm": 0.3,
-      "length_mm": 0.18027756377319945,
-      "angle_in_first_quadrant_deg": 33.690067525979785,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "6c27f443-de12-45f7-8440-3717505371f0",
       "net": "GND",
       "layer": "F.Cu",
@@ -5417,40 +4159,6 @@
       "coordinate_deviation_mm": 0.07
     },
     {
-      "id": "83721eb2-fd29-405f-8e7e-8de5380d997b",
-      "net": "DONE",
-      "layer": "B.Cu",
-      "start_mm": [
-        105.325,
-        112.2
-      ],
-      "end_mm": [
-        105.3875,
-        112.35
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.1625,
-      "angle_in_first_quadrant_deg": 67.38013505195957,
-      "coordinate_deviation_mm": 0.0625
-    },
-    {
-      "id": "c1e3c9fa-c785-463d-8e25-5b47a771866f",
-      "net": "IO_1V8",
-      "layer": "B.Cu",
-      "start_mm": [
-        122.3,
-        86.65
-      ],
-      "end_mm": [
-        122.36,
-        86.5
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.16155494421403513,
-      "angle_in_first_quadrant_deg": 68.19859051364818,
-      "coordinate_deviation_mm": 0.06
-    },
-    {
       "id": "462e5570-5ca3-4626-a781-fe6545cbf680",
       "net": "CORE_1V1",
       "layer": "B.Cu",
@@ -5570,23 +4278,6 @@
       "coordinate_deviation_mm": 0.05
     },
     {
-      "id": "1ce0fd17-1e38-4a1f-b034-bea42b791166",
-      "net": "DONE",
-      "layer": "F.Cu",
-      "start_mm": [
-        101.65,
-        90.8
-      ],
-      "end_mm": [
-        101.7,
-        90.65
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.15811388300841894,
-      "angle_in_first_quadrant_deg": 71.56505117707799,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
       "id": "09ffd3ec-6ff5-40e6-b2bc-847a33b896d2",
       "net": "CORE_1V1",
       "layer": "B.Cu",
@@ -5601,57 +4292,6 @@
       "width_mm": 0.8,
       "length_mm": 0.15811293432543716,
       "angle_in_first_quadrant_deg": 18.43506341516859,
-      "coordinate_deviation_mm": 0.05
-    },
-    {
-      "id": "b0c2bf67-47b5-46a1-afe6-3e35cfae5f1c",
-      "net": "JTAG_TDI",
-      "layer": "F.Cu",
-      "start_mm": [
-        102.15,
-        102.26
-      ],
-      "end_mm": [
-        102.3,
-        102.225
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.1540292180074936,
-      "angle_in_first_quadrant_deg": 13.134022306396323,
-      "coordinate_deviation_mm": 0.035
-    },
-    {
-      "id": "79b13833-91a6-4ebe-a856-d77fc6293d0e",
-      "net": "INPUT_OK",
-      "layer": "B.Cu",
-      "start_mm": [
-        116.49,
-        108.0
-      ],
-      "end_mm": [
-        116.6,
-        108.1
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.14866068747318506,
-      "angle_in_first_quadrant_deg": 42.27368900609374,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "3e56bffe-ee98-498a-b46c-eb74869fb0c6",
-      "net": "USB_CC_HIGH_N",
-      "layer": "F.Cu",
-      "start_mm": [
-        120.9,
-        74.2875
-      ],
-      "end_mm": [
-        121.035895,
-        74.3375
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.14480141927826534,
-      "angle_in_first_quadrant_deg": 20.200139433560015,
       "coordinate_deviation_mm": 0.05
     },
     {
@@ -5670,40 +4310,6 @@
       "length_mm": 0.12592455662419463,
       "angle_in_first_quadrant_deg": 37.42719146654414,
       "coordinate_deviation_mm": 0.023469
-    },
-    {
-      "id": "cc09633d-5741-4900-b11c-62d36d413ffc",
-      "net": "JTAG_TMS",
-      "layer": "B.Cu",
-      "start_mm": [
-        125.9,
-        93.45
-      ],
-      "end_mm": [
-        125.97,
-        93.37
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.1063014581273465,
-      "angle_in_first_quadrant_deg": 48.81407483429036,
-      "coordinate_deviation_mm": 0.01
-    },
-    {
-      "id": "c60d9292-be0f-4fdf-90dd-2d6c95073a86",
-      "net": "JTAG_TDO",
-      "layer": "B.Cu",
-      "start_mm": [
-        126.325,
-        100.25
-      ],
-      "end_mm": [
-        126.25,
-        100.24
-      ],
-      "width_mm": 0.1,
-      "length_mm": 0.07566372975210779,
-      "angle_in_first_quadrant_deg": 7.594643368591445,
-      "coordinate_deviation_mm": 0.01
     },
     {
       "id": "f84f6050-9a3a-466f-9592-e0fb93786f83",
