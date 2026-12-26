@@ -1,5 +1,7 @@
 # 통합 설계 검토 화면 안내
 
+[B1.11 회로도 선택기](../review/index.html#b1-11-cem-release)에서 지그 통합 1.5 nF와 시험 10 nF를 선택하면 같은 쪽의 회로도와 PDF·ZIP 링크가 함께 바뀝니다. 7쪽은 U6와 C12, 2쪽은 U3와 소켓 리셋, 8쪽은 일반 PCIe 리셋입니다. [측정 위치 그림](../review/index.html#b1-mini-startup)을 눌러 상면 부품과 패드를 확대할 수 있습니다.
+
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
 첫 화면의 A3 NTC 초도판에는 18장 회로도와 양면 CAD·Gerber 대조, 3D 조립이 있습니다. ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 NTC 초도판 화면](../review/index.html#a3-ntc-window) · [KiCad·제조·견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)

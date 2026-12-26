@@ -14,7 +14,11 @@
 
 ## 파일 검증 해석
 
-A3 NTC의 18장과 B1.10의 10장 회로도를 각 제조 검토 ZIP에 보관한다. ZIP 안의 원본에서 넷리스트를 다시 내보내 PCB 핀과 대조했다. 시제품 확인에는 양쪽 보드의 기동, 열, 접점 시험 절차를 적용한다. [A3 NTC 제조 자료](manufacturing/a3-ntc-first-article.md) · [B1.10 제조 자료](manufacturing/b1-12v-monitor.md) · [A3·B1 넷리스트 대조](data/a3-ntc-b1-10-interface.json) · [실기기 검증 절차](a3-b1-bring-up.md)
+카드 3종과 지그 2종의 [여섯 조합별 접점 대조](data/a3-ntc-b1-11-pairs.json)에서 A3 접점 52개와 B1.11 소켓·전원 패드 258개의 연결이 일치했다. [R173 교체판](data/a3-ntc-r173-rework.json)은 기본판과 429개 넷, 실장 위치 286곳, Gerber 15개와 드릴 2개가 같고 열 설정 저항만 바뀐다. KiCad 9 Python으로 `scripts/check_a3_ntc_b1_interface.py --all-ntc-pairs --output pairs.json`을 실행하면 다섯 조립의 실제 회로도와 PCB, 넷리스트, CPL을 다시 읽는다.
+
+B1.11 통합 조립의 Mini C12 시험은 1.5 nF와 10 nF의 BOM·CPL·회로도·기판을 대조했다. 두 조립의 194개 넷, 646개 번호 있는 패드의 네트 지정, 127개 실장 위치, 11개 Gerber와 두 드릴 형상이 일치한다. IPC-D-356 전기검사 1,005건 중 346개 비아의 마스크를 상하면 Gerber와 대조했다. A3 NTC 1 nF와 330 pF의 연결 및 구성 시간은 두 지그 조립과 각각 대조했다. 지그 입력과 TP2 순서 판정은 합성 데이터 시험이며 G6는 실물 측정 전이다. [기동 비교와 검증](data/b1-11-mini-startup.json) · [측정 절차](manufacturing/b1-11-mini-startup.md)
+
+A3 NTC의 18장과 B1.11 통합 실장의 10장 회로도를 각 제조 검토 ZIP에 보관한다. ZIP 안의 원본에서 넷리스트를 다시 내보내 PCB 핀과 대조했다. 시제품 확인에는 양쪽 보드의 기동, 열, 접점 시험 절차를 적용한다. [A3 NTC 제조 자료](manufacturing/a3-ntc-first-article.md) · [B1.11 제조 자료](manufacturing/b1-11-populations.md) · [A3·B1 넷리스트 대조](data/a3-ntc-b1-11-interface.json) · [실기기 검증 절차](a3-b1-bring-up.md)
 
 4층 B1.11 비교판의 ERC, DRC, 미연결, KiCad 회로도–PCB 대조는 각각 0건이다. B1.10의 일곱 차동 경로와 접지 귀환을 독립 Gerber에서 대조했다. CEM 리셋 해제와 전원 상실, Pi 5 링크는 초도품에서 확인한다. [검증 데이터](data/b1-11-cem-release-timer.json) · [초도품 시험](manufacturing/b1-cem-release-timer.md)
 

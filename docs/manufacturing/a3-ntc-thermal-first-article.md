@@ -1,6 +1,6 @@
 # A3 NTC 초도품 열 보호 시험
 
-R172는 464 kΩ으로 두고, 기본 R173 57.6 kΩ에서 시험한다. 접합 온도 여유를 확인한 뒤 같은 PCB에 71.5 kΩ, Yageo `RT0402BRD0771K5L`을 실장해 비교한다. R173은 하면 우측 가장자리의 0402이며 위치는 양면 그림에 표시했다. 시험 기록에 보드 일련번호, FPGA 등급, R173 실장값, 시험 이미지·부하, 주변 온도, 공급 조건과 원본 파일명을 남긴다. B1 Mini와 X61에 꽂을 때 A3의 USB-C는 분리한다. [R173 부품 규격](https://yageogroup.com/component-documentation/download/specsheet/RT0402BRD0771K5L)
+R172는 464 kΩ으로 두고, 기본 R173 57.6 kΩ에서 시험한다. 접합 온도 여유를 확인한 뒤 같은 PCB에 71.5 kΩ, Yageo `RT0402BRD0771K5L`을 실장해 비교한다. **하면을 위로 놓고 USB-C를 위쪽에 두면 R173은 왼쪽 가장자리, U45 왼쪽의 세로 0402다.** 위에서 내려다본 KiCad 좌표는 X 128.940, Y 95.740 mm다. 시험 기록에 보드 일련번호, FPGA 등급, R173 실장값, 시험 이미지·부하, 주변 온도, 공급 조건과 원본 파일명을 남긴다. B1 Mini와 X61에 꽂을 때 A3의 USB-C는 분리한다. [R173 부품 규격](https://yageogroup.com/component-documentation/download/specsheet/RT0402BRD0771K5L)
 
 RFQ ZIP의 `Drawings/A3-NTC-thermal-probe-map.svg`에 PCB 양면 측정점이 있다. `Checks/A3-NTC-thermal-probes.json`에는 넷, CAD 좌표와 Gerber의 노출 구리 면적이 있다. 이 면적은 실장 전 값이다. 실장된 부품의 납땜 끝을 현미경으로 확인하고 전원 인가 전에 가는 절연선을 고정한다. 열전대 선이나 프로브가 덮개에 눌리거나 열 경로를 바꾸지 않도록 한다.
 

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-11T07:51:27.748961+00:00",
+  "generatedAt": "2026-12-26T07:09:23.767059+00:00",
   "projects": [
     {
       "id": "card",
@@ -923,6 +923,264 @@
         }
       ],
       "contactSheet": "assets/schematic/bench-b110-contact-sheet.png"
+    },
+    {
+      "id": "bench-b111-combined",
+      "title": "B1.11 통합 · C12 1.5 nF",
+      "revision": "B1.11",
+      "pdf": "../review/b1-cem-release-timer/B1.11-combined.pdf",
+      "schematic": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+      "pages": [
+        {
+          "page": 1,
+          "title": "벤치 구성과 시트 안내",
+          "role": "Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내",
+          "path": "assets/schematic/bench-b111-combined-01.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "pcie_interface_bench.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "1e69038431d76fe4f269ff94afcebb0ae1f59af3b22e29aa65acaa2c3945f76f",
+          "pdf_text_characters": 1786
+        },
+        {
+          "page": 2,
+          "title": "Mini PCIe 시험 경로",
+          "role": "JH1과 JM1의 lane 0, REFCLK 및 U3의 세 입력과 TP2",
+          "path": "assets/schematic/bench-b111-combined-02.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "mini_socket.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "c512f864339269e4683524d66345c801da56b7fe842ee32280e1432fbde30e74",
+          "pdf_text_characters": 1816
+        },
+        {
+          "page": 3,
+          "title": "일반 PCIe 시험 경로",
+          "role": "JH2–JC1 lane 0·clock·WAKE# 버퍼·PERST# 게이트·presence 검출",
+          "path": "assets/schematic/bench-b111-combined-03.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "pcie_socket.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "3927b02cc024cc914b9c75b73bc7ee237fcddb040b870dc9321277234f3c9908",
+          "pdf_text_characters": 1844
+        },
+        {
+          "page": 4,
+          "title": "미사용 커넥터 핀과 기구",
+          "role": "미사용 lane의 개별 NC, 나머지 GND 핀 및 장착홀",
+          "path": "assets/schematic/bench-b111-combined-04.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "unused_connectors.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "27bd8397cad9b3f3ffa2de486ca4954b8f8ef33a0165487d79a6444a69de0fce",
+          "pdf_text_characters": 1824
+        },
+        {
+          "page": 5,
+          "title": "DUT 전원과 전류 측정",
+          "role": "외부 DC 입력, shunt의 Kelvin 측정점, 전원 bypass와 LED",
+          "path": "assets/schematic/bench-b111-combined-05.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "bench_power.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "38bfb74fe1847bb7cf03e188bfb5a5895690a6fcca7fce224e718296cc3a22b4",
+          "pdf_text_characters": 1083
+        },
+        {
+          "page": 6,
+          "title": "일반 PCIe 전원 감시",
+          "role": "JC1의 3.3 V, 12 V, 3.3 Vaux 감시와 복귀 타이머",
+          "path": "assets/schematic/bench-b111-combined-06.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "cem_power_monitor.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "6984a5c5a197d2b7468bc9845414c6b6f0a5a3529ce14b9434fd3827c72e2d10",
+          "pdf_text_characters": 1007
+        },
+        {
+          "page": 7,
+          "title": "Mini PCIe 전원 감시",
+          "role": "Mini 3.3 V 전용 실장 · R30 미실장, R32 10 kΩ · B1.11 통합 · C12 1.5 nF",
+          "path": "assets/schematic/bench-b111-combined-07.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "mini_power_monitor.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "647be52c87e9fb83d9c46a43260ad54a85ba1884e75da049a2efbd5ce6cf34d2",
+          "pdf_text_characters": 1024
+        },
+        {
+          "page": 8,
+          "title": "일반 PCIe 고속 리셋",
+          "role": "U12와 U22의 CEM 리셋 해제 지연과 U14의 고속 차단",
+          "path": "assets/schematic/bench-b111-combined-08.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "cem_fast_reset.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "2ef962cf067937502dee65d00184aabd8b9393d4b139b9beb31a140b1993b2c5",
+          "pdf_text_characters": 2696
+        },
+        {
+          "page": 9,
+          "title": "공급원 전원 정상 입력",
+          "role": "JG1 보호와 히스테리시스, 슬롯 전원 감시와 리셋 결합",
+          "path": "assets/schematic/bench-b111-combined-09.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "cem_source_power_good.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "b7d740d32bbeb2b9b65ece4cd2946d0f4d474805824e8b5d6ffbd9b39a7781e2",
+          "pdf_text_characters": 932
+        },
+        {
+          "page": 10,
+          "title": "일반 PCIe 12 V 저전압 감시",
+          "role": "U18 전용 비교기, 12 V 감지점과 PERST# 차단 경로",
+          "path": "assets/schematic/bench-b111-combined-10.png",
+          "source": "../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip",
+          "sourceLabel": "통합 실장 ZIP",
+          "sheet": "cem_12v_monitor.kicad_sch",
+          "source_sha256": "f7d7cd031daac4ff2ca2ed7fb8b41f16e8d747269bac365194b5db6253da779c",
+          "preview_sha256": "5261af97efaec30b31084c5a622e61f7e73cb9b1e1695945ae29651d568f3218",
+          "pdf_text_characters": 1266
+        }
+      ]
+    },
+    {
+      "id": "bench-b111-trial",
+      "title": "B1.11 시험 · C12 10 nF",
+      "revision": "B1.11",
+      "pdf": "../review/b1-cem-release-timer/B1.11-Mini-10nF.pdf",
+      "schematic": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+      "pages": [
+        {
+          "page": 1,
+          "title": "벤치 구성과 시트 안내",
+          "role": "Pi 5 호스트, 전원 OFF 상태의 FFC 경로 선택 및 전체 시트 안내",
+          "path": "assets/schematic/bench-b111-trial-01.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "pcie_interface_bench.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "60c96228ad98de23a981ad9aa51a1dfd32d7e218f72ec84070edce30ed43eeab",
+          "pdf_text_characters": 1794
+        },
+        {
+          "page": 2,
+          "title": "Mini PCIe 시험 경로",
+          "role": "JH1과 JM1의 lane 0, REFCLK 및 U3의 세 입력과 TP2",
+          "path": "assets/schematic/bench-b111-trial-02.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "mini_socket.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "e188afe68bc1efdfd1397fe6bcb9253dcb4023b7c3b355daba1ea6d8fb3c89ad",
+          "pdf_text_characters": 1815
+        },
+        {
+          "page": 3,
+          "title": "일반 PCIe 시험 경로",
+          "role": "JH2–JC1 lane 0·clock·WAKE# 버퍼·PERST# 게이트·presence 검출",
+          "path": "assets/schematic/bench-b111-combined-03.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "pcie_socket.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "3927b02cc024cc914b9c75b73bc7ee237fcddb040b870dc9321277234f3c9908",
+          "pdf_text_characters": 1844
+        },
+        {
+          "page": 4,
+          "title": "미사용 커넥터 핀과 기구",
+          "role": "미사용 lane의 개별 NC, 나머지 GND 핀 및 장착홀",
+          "path": "assets/schematic/bench-b111-combined-04.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "unused_connectors.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "27bd8397cad9b3f3ffa2de486ca4954b8f8ef33a0165487d79a6444a69de0fce",
+          "pdf_text_characters": 1824
+        },
+        {
+          "page": 5,
+          "title": "DUT 전원과 전류 측정",
+          "role": "외부 DC 입력, shunt의 Kelvin 측정점, 전원 bypass와 LED",
+          "path": "assets/schematic/bench-b111-combined-05.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "bench_power.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "38bfb74fe1847bb7cf03e188bfb5a5895690a6fcca7fce224e718296cc3a22b4",
+          "pdf_text_characters": 1083
+        },
+        {
+          "page": 6,
+          "title": "일반 PCIe 전원 감시",
+          "role": "JC1의 3.3 V, 12 V, 3.3 Vaux 감시와 복귀 타이머",
+          "path": "assets/schematic/bench-b111-combined-06.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "cem_power_monitor.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "6984a5c5a197d2b7468bc9845414c6b6f0a5a3529ce14b9434fd3827c72e2d10",
+          "pdf_text_characters": 1007
+        },
+        {
+          "page": 7,
+          "title": "Mini PCIe 전원 감시",
+          "role": "Mini 3.3 V 전용 실장 · R30 미실장, R32 10 kΩ · B1.11 시험 · C12 10 nF",
+          "path": "assets/schematic/bench-b111-trial-07.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "mini_power_monitor.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "e489b3ab273cc8a83ea66e766ea4a7cbe990deeda5ce4528e7cb642f5ca30547",
+          "pdf_text_characters": 1428
+        },
+        {
+          "page": 8,
+          "title": "일반 PCIe 고속 리셋",
+          "role": "U12와 U22의 CEM 리셋 해제 지연과 U14의 고속 차단",
+          "path": "assets/schematic/bench-b111-combined-08.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "cem_fast_reset.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "2ef962cf067937502dee65d00184aabd8b9393d4b139b9beb31a140b1993b2c5",
+          "pdf_text_characters": 2696
+        },
+        {
+          "page": 9,
+          "title": "공급원 전원 정상 입력",
+          "role": "JG1 보호와 히스테리시스, 슬롯 전원 감시와 리셋 결합",
+          "path": "assets/schematic/bench-b111-combined-09.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "cem_source_power_good.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "b7d740d32bbeb2b9b65ece4cd2946d0f4d474805824e8b5d6ffbd9b39a7781e2",
+          "pdf_text_characters": 932
+        },
+        {
+          "page": 10,
+          "title": "일반 PCIe 12 V 저전압 감시",
+          "role": "U18 전용 비교기, 12 V 감지점과 PERST# 차단 경로",
+          "path": "assets/schematic/bench-b111-combined-10.png",
+          "source": "../review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip",
+          "sourceLabel": "시험 실장 ZIP",
+          "sheet": "cem_12v_monitor.kicad_sch",
+          "source_sha256": "6125d529c56e9c9e5ddf28cbd184901e63861ae99875d8484e5e08cf00c142ae",
+          "preview_sha256": "5261af97efaec30b31084c5a622e61f7e73cb9b1e1695945ae29651d568f3218",
+          "pdf_text_characters": 1266
+        }
+      ]
     }
   ]
 }

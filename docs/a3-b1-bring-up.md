@@ -2,7 +2,7 @@
 
 가속카드는 **A3 NTC 초도판**, 캐리어는 **B1.11 통합 실장**을 시험 조합으로 사용한다. B1.10은 CEM 리셋 타이밍의 대조군으로 쓴다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다. [A3 NTC KiCad 및 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 조립별 제조 ZIP](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [B1.10 대조군](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
-두 ZIP의 회로도를 KiCad에서 다시 열어 넷리스트와 PCB를 대조했다. A3 골드핑거 **52개**와 B1.10의 FFC·소켓·전원 패드 **258개**가 해당 회로도와 일치한다. PCIe lane 0과 REFCLK는 JH1에서 JM1을 거쳐 A3 U1까지 극성과 방향을 확인했다. JH2에서 JC1로 이어지는 CEM의 lane 0과 REFCLK도 확인했다. A3의 1.5 V 접점 세 곳과 USB 핀 36/38은 개방이다. B1.10 기본 실장은 1.5 V도 감시하므로 A3에 3.3 V만 공급하는 시험은 아래의 R30/R32 조립 조건을 적용한다. [핀별 대조 결과](data/a3-ntc-b1-10-interface.json) · [NTC판 장착 3D와 체결 수치](bench-mechanical-design.md#b110-전체-조립)
+A3와 대조군 B1.10의 회로도를 KiCad에서 다시 열어 넷리스트와 PCB를 대조했다. A3 골드핑거 **52개**와 B1.10의 FFC·소켓·전원 패드 **258개**가 해당 회로도와 일치한다. PCIe lane 0과 REFCLK는 JH1에서 JM1을 거쳐 A3 U1까지 극성과 방향을 확인했다. JH2에서 JC1로 이어지는 CEM의 lane 0과 REFCLK도 확인했다. A3의 1.5 V 접점 세 곳과 USB 핀 36/38은 개방이다. B1.10 기본 실장은 1.5 V도 감시하므로 A3에 3.3 V만 공급하는 시험은 아래의 R30/R32 조립 조건을 적용한다. [핀별 대조 결과](data/a3-ntc-b1-10-interface.json) · [NTC판 장착 3D와 체결 수치](bench-mechanical-design.md#b110-전체-조립)
 
 B1.11 통합 실장에서도 동일한 A3 접점 52개와 벤치 패드 258개, R32·R33·R47 실장을 다시 대조했다. A3 Mini 시험에는 JP1.3을 비워 둔다. 일반 PCIe로 전환할 경우에만 해당 DUT의 전원 요구에 따라 JP2를 연결하고 B1.11의 리셋 해제 조건을 적용한다. [통합 실장 핀 대조](data/a3-ntc-b1-11-interface.json) · [B1.11 조립과 절차](manufacturing/b1-11-populations.md) · [통합 실장 3D와 체결 치수](bench-mechanical-design.md#b111-통합-실장-전체-조립)
 
@@ -24,7 +24,7 @@ DUT 전원을 끈 상태와 정격으로 올린 상태에서 Pi 쪽 TP3 또는 T
 
 션트 10 mΩ의 감도는 10 mV/A다. 저전류에서는 오프셋을 기록하고, 빠른 돌입은 대역폭을 기록한 전류 프로브나 차동 계측으로 확인한다. 일반 접지 클립을 션트의 어느 전원 단자에 연결하면 공급원을 단락시킬 수 있다. `PWR_EN`은 TP1/TP4에서 관측하고 DUT 쪽 reset 게이트의 입력에도 사용한다. DUT 전원은 별도 PSU로 수동 제어한다.
 
-Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.10 CEM은 JG1.1, 실제 JC1.A11과 사용 중인 모든 소켓 전압을 같은 시간축에 기록한다.** 공급원 경보에서 첫 소켓 하한 이탈까지의 여유와 국부 고장 때 A11의 LOW 전환 시간을 각각 판정한다. U18 전원 노이즈 진단은 12 V 접점과 A11을 공통 기준 채널로 두고 C27 양단 및 U18.1을 함께 본다. [소켓별 조립과 기준 카드 시험](manufacturing/b1-10-populations.md) · [공통 전원 상실 CSV 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정) · [PERST# 해제 CSV 판정](manufacturing/b1-perst-release.md)
+Mini U3.1·U3.6과 CEM U4.1·U4.6에서 호스트 RST_B와 PWR_EN을 본다. DUT 없이 Pi만 인가한 경우, DUT 전원만 인가한 경우, 두 전원이 켜졌으나 RST_B가 LOW인 경우, 두 호스트 입력이 HIGH인 경우에 TP2/TP5를 각각 캡처한다. CEM에서 AUX만 살아 있을 때도 역급전과 PERST# 상태를 확인한다. **B1.10 및 B1.11 CEM은 JG1.1, 실제 JC1.A11과 사용 중인 모든 소켓 전압을 같은 시간축에 기록한다.** 공급원 경보에서 첫 소켓 하한 이탈까지의 여유와 국부 고장 때 A11의 LOW 전환 시간을 각각 판정한다. U18 전원 노이즈 진단은 12 V 접점과 A11을 공통 기준 채널로 두고 C27 양단 및 U18.1을 함께 본다. [소켓별 조립과 기준 카드 시험](manufacturing/b1-10-populations.md) · [공통 전원 상실 CSV 판정](manufacturing/b1-source-power-good.md#동기-파형-csv-판정) · [PERST# 해제 CSV 판정](manufacturing/b1-perst-release.md)
 
 Pi 5 V만 차단하는 시험에서는 R4.1의 전압과 JH2의 부호 있는 5 V 전류를 A11과 함께 기록한다. 3.3 V와 AUX가 남아 있을 때 감지 분압기에서 유입되는 전류와 기준 커패시터 방전 구간을 확인한다. [FFC 전원과 부분 전원 시험](manufacturing/b1-12v-monitor.md#pi-5-ffc-전원과-부분-전원-시험)
 
@@ -128,13 +128,22 @@ A3 카드를 X61과 B1 소켓 모두에서 분리한 상태로 USB-C 시험을 �
 
 NTC판의 330 pF 조립 시험은 1 nF 초도판과 같은 기판에서 비교한다. B1에서 레일 안정과 고장 복귀를 먼저 확인하고 X61에서 Q75 뒤의 부하 전압과 CN10 PERST#를 계측한다. 각 캡처 이름에 `1nF` 또는 `330pF`와 보드 식별자를 포함한다. [NTC 시험 부품·판정 절차](manufacturing/a3-ntc-fast-ct-trial.md) · [X61 전원·리셋 경로](power-startup-timing.md#330-pf-시험-조립과-x61-슬롯-타이밍) · [이전 SPI 비교판](manufacturing/a3-fast-ct-trial.md)
 
-공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 Mini 상면 `M CLK` 또는 CEM 하면 `CEM CLK`에서 REFCLK를 읽는다. [극성과 프로브 위치](interface-bench.md#refclk-계측) A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.10 CEM은 공급원과 소켓 전원 감시를 통과하고 Pi의 호스트 요청과 고속 리셋 보류가 풀려야 해제된다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
+공급 유효, REFCLK, 호스트 PERST#, `PROGRAM_N`, `INIT_N`, `DONE` 및 링크 Detect를 공통 시간축에 기록한다. X61은 메인보드 TP85(+)/TP87(−)에서, B1은 Mini 상면 `M CLK` 또는 CEM 하면 `CEM CLK`에서 REFCLK를 읽는다. [극성과 프로브 위치](interface-bench.md#refclk-계측) A3 C3/C4 후단에 긴 시험 리드를 추가하면 종단을 교란한다. X61의 CN10.7 LOW와 SRC0 클럭 존재를 독립적으로 기록한다. ECP5 EXTREF 입력 파형과 종단 조건은 별도 절차로 점검한다. [REFCLK 계측 조건](a3-pcie-signal-review.md#x61-wwan-클럭과-종단) B1.11 CEM은 공급원과 소켓 전원 감시를 통과하고 Pi의 요청과 U12·U22 지연 조건을 충족해야 리셋이 해제된다. 규격상 지연 시간은 DUT 선행 투입과 호스트 동시 투입을 구별해 실측한다. 기준 DUT를 선행 투입할 때는 DUT의 WAKE#가 3.3 V를 능동 출력하지 않는지와, Pi 전원을 끈 상태에서 FFC 측 5 V·PERST#·DET_WAKE에 예상 밖의 전압이 생기지 않는지 확인한다. [타이밍 규격과 판정 근거](power-startup-timing.md) · [Pi 5 FFC §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 
 B1은 기준 DUT로 양쪽 소켓을 확인한다. X61은 FRU를 기록하고 M1으로 CN10 옵션 전원과 무부하 리셋을 확인한다. 알려진 PCIe Endpoint로 WWAN 추정 슬롯의 POST와 열거를 검증한 후 A3를 장착한다. Linux에서 `lspci -nn`, `lspci -tv`, `lspci -vv -s <BDF>`와 커널 로그를 저장한다. 콜드 부팅과 웜 재시작을 각각 20회 수행할 때 호스트·슬롯·전원·시험 이미지 식별자·링크 속도/폭·BAR·오류·파형을 기록한다. 기준 DUT 결과와 A3 결과를 별도로 판정한다. [M1 접점별 측정](manufacturing/x61-cn10-probe.md) · [X61 슬롯과 BIOS 확인 항목](host-validation.md) · [검증 상태표](verification.md)
 
-B1.10의 기본 Mini 시험은 DUT 선행 전원으로 링크 기준을 잡고, Pi의 지연 설정을 바꾼 시험은 JM1.22에서 실제 리셋 간격을 기록한다. 표준 C12를 장착한 벤치의 리셋 지연이 X61 CN10의 가장 빠른 조건을 가리지 않도록 X61의 전원과 리셋은 별도 캡처한다. [Mini 전원 문턱과 리셋 시험 조건](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
+B1.11 통합 조립의 기본 Mini 시험은 DUT 선행 전원으로 링크 기준을 잡고, Pi의 지연 설정을 바꾼 시험은 JM1.22에서 실제 리셋 간격을 기록한다. 표준 C12를 장착한 벤치의 리셋 지연이 X61 CN10의 가장 빠른 조건을 가리지 않도록 X61의 전원과 리셋은 별도 캡처한다. [Mini 전원 문턱과 리셋 시험 조건](manufacturing/b1-perst-release.md#mini-소켓의-정상-전압-범위와-리셋-시험)
 
 ### 시간 기록과 판정
+
+**B1.11 Mini 전용 측정**에서는 아래 명령으로 지그 C12와 U3 입력을 포함한 양식을 만든다. 시험 ZIP의 `Verification/capture-template.csv`와 같다. X61과 일반 PCIe용 양식은 이 절 마지막에 있다.
+
+```sh
+python3 scripts/check_a3_pcie_startup.py template --mini-gates mini.csv
+python3 scripts/check_a3_pcie_startup.py assess mini.csv mini-results.json
+```
+
+`b1_c12_pf`에 지그 실장값 1500 또는 10000을 적고, `pi_rst_b_ms`에 R18.1, `pi_pwr_en_ms`에 지그 TP1, `u6_ok_ms`에 R27.2의 유효 HIGH 시점을 적는다. 세 입력이 HIGH로 유지되는 단일 기동 파형에 사용한다. `host_perst_release_ms`는 지그 TP2다. A3 TP1과 TP2는 각각 PROGRAM_N과 INIT_N이다. `B1_U3_release_order`는 마지막 입력 후보와 TP2 해제의 순서, Pi의 명목 대기 잔여 시간과 DONE에서 TP2까지의 차이를 표시한다. 입력이 누락되거나 해제 순서가 시간차 오차 안에 있으면 순서 판정은 미확인이다. 해제보다 분명히 늦은 필수 입력이 있으면 실패다. 겹친 입력들은 마지막 원인 후보로 함께 표시한다. [조립값과 계측 위치](manufacturing/b1-11-mini-startup.md) · [상면 Gerber 확대](../review/b1-cem-release-timer/B1.11-Mini-startup.png)
 
 | CSV 신호 | 계측 위치 및 시점 |
 | --- | --- |
@@ -143,7 +152,7 @@ B1.10의 기본 Mini 시험은 DUT 선행 전원으로 링크 기준을 잡고, 
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.11과 B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 
@@ -156,4 +165,4 @@ python3 scripts/check_a3_pcie_startup.py template captures.csv
 python3 scripts/check_a3_pcie_startup.py assess captures.csv capture-results.json
 ```
 
-종료 코드 0은 입력한 모든 시험의 해당 시간 항목 통과, 1은 판정 가능한 위반, 2는 미계측·불확도 겹침 또는 입력 오류다. 결과 JSON의 `runs[].checks`에서 개별 판정을 확인한다. 파형 진폭·SI, 시동 중 순간 과열 허가, 전원 한계 및 반복 열거 전체 판정은 원본 파형과 시험 기록에서 확인한다. [1 nF 및 330 pF 넷리스트와 시간 모델](data/a3-fast-ct-trial.json)
+종료 코드 0은 입력한 모든 시험의 해당 시간 항목 통과, 1은 판정 가능한 위반, 2는 미계측·불확도 겹침 또는 입력 오류다. 결과 JSON의 `runs[].checks`에서 개별 판정을 확인한다. 파형 진폭·SI, 시동 중 순간 과열 허가, 전원 한계 및 반복 열거 전체 판정은 원본 파형과 시험 기록에서 확인한다. [NTC 1 nF·330 pF와 B1.11 지그 시간 모델](data/b1-11-mini-startup.json)

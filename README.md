@@ -6,7 +6,11 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 [현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 배선 전후와 온도 설정 저항을 확인합니다. [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
 
+**열 차단값 조정**은 기본 초도품에서 R173 한 개로 시험할 수 있습니다. 먼저 열 여유를 확인한 뒤 57.6 kΩ을 71.5 kΩ으로 교체하면 TH1의 명목 차단점이 59.8°C에서 65.6°C로 바뀝니다. [하면 확대도와 작업표](docs/manufacturing/a3-ntc-r173-rework.md) · [재작업 자재표·KiCad·계측 ZIP](review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
+
 **A3 NTC 냉간 부팅 실장 시험**은 같은 기판의 C140·C143·C146을 330 pF로 바꾸는 옵션입니다. 1 nF 초도판을 대조군으로 사용하며 전원 확인 단계가 계산상 7.74 ms 줄어듭니다. [NTC 시험 ZIP](review/a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip) · [시간 비교와 X61 계측](docs/power-startup-timing.md#a3-ntc-초도판)
+
+**B1.11 Mini 리셋 비교**는 지그 C12만 1.5 nF에서 10 nF로 교체합니다. R27.2가 Pi 입력보다 늦게 올라오는 조건에서 FPGA 구성 시간이 영향을 주는지 확인합니다. X61의 슬롯은 별도로 검증합니다. [조립별 10장 회로도와 Gerber 측정 위치](review/index.html#b1-11-cem-release) · [기본 통합 실장 PDF](review/b1-cem-release-timer/B1.11-combined.pdf) · [시험용 제조 ZIP](review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip) · [시험 조건과 한계](docs/manufacturing/b1-11-mini-startup.md)
 
 **저상형 8층 A3의 TMP303C 비교판은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 사용합니다.** [TMP303C 비교판 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
@@ -57,7 +61,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.11 실장 옵션 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)의 `MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.11 회로도 10장](review/b1-cem-release-timer/B1.11-schematic.pdf)
+KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.11 실장 옵션 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)의 `MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.11 통합 실장 회로도 10장](review/b1-cem-release-timer/B1.11-combined.pdf)
 
 | 자료 | 내용 |
 |---|---|

@@ -92,6 +92,18 @@ def cam_evidence(work, baseline):
     return comparison, counts
 
 
+def trial_guide(ntc):
+    if not ntc:
+        return GUIDE.read_bytes()
+    guide = (ROOT/'docs/manufacturing/a3-ntc-fast-ct-trial.md').read_text(encoding='utf8')
+    repo = 'https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/'
+    for local, link in (('../../review/', repo+'review/'), ('../data/a3-ntc-fast-ct-trial.json','Checks/A3-330pF-verification.json'),
+                        ('../',repo+'docs/'), ('b1-11-mini-startup.md',repo+'docs/manufacturing/b1-11-mini-startup.md'),
+                        ('a3-ntc-first-article.md',repo+'docs/manufacturing/a3-ntc-first-article.md')):
+        guide = guide.replace(']('+local, ']('+link)
+    return guide.encode('utf8')
+
+
 def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     with ZipFile(baseline_path) as archive:
         baseline = {name: archive.read(name) for name in archive.namelist()}
@@ -147,9 +159,8 @@ def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     files = {name: (work / name).read_bytes() for name in native_names}
     files.update({name: data for name, data in baseline.items()
                   if name.startswith('CAM/') and Path(name).suffix in ('.gbr', '.gbrjob', '.drl', '.ipc')})
-    guide = GUIDE if not ntc else ROOT / 'docs/manufacturing/a3-ntc-fast-ct-trial.md'
     files.update({bom_member: csv_bytes(bom), cpl_member: csv_bytes(cpl), step_member: step.read_bytes(),
-                  'Review/' + pdf.name: pdf.read_bytes(), 'START-HERE.md': guide.read_bytes(),
+                  'Review/' + pdf.name: pdf.read_bytes(), 'START-HERE.md': trial_guide(ntc),
                   'Checks/ERC.json': (work / 'erc.json').read_bytes(),
                   'Checks/DRC.json': (work / 'drc.json').read_bytes(), 'Checks/net.xml': xml,
                   'Checks/A3-330pF-verification.json': json_bytes(proof)})

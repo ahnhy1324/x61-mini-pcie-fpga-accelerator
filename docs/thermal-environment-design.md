@@ -4,9 +4,11 @@
 
 A3 NTC 열 검증판은 TH1과 U45를 사용하고, R173 교체로 차단점을 조정한다. 기본 설정은 센서 위치에서 약 60°C 차단과 50°C 복귀다. SPI 비교판은 U42 TMP303C와 U44 TPS3898A로 같은 명목 설정을 구현한다. 실물 열저항, X61 내부 공기 온도, 센서와 U1 접합의 온도차는 두 판 모두 실측 전이다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. [NTC 제작 검토](manufacturing/a3-ntc-first-article.md) · [NTC 초도품 측정점](a3-b1-bring-up.md#조정형-ntc-초도품) · [SPI 비교판](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
-NTC 초도판의 회로 연결과 기동 계산은 KiCad Python에서 `scripts/check_a3_pcie_startup.py audit --ntc startup-audit.json`으로 다시 확인할 수 있다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. [현행 NTC판 냉간 부팅 비교](power-startup-timing.md#a3-ntc-초도판)
+NTC 초도판과 B1.11 통합 조립의 회로 연결과 기동 계산은 Python에서 `scripts/check_a3_pcie_startup.py audit --ntc startup-audit.json`으로 다시 확인할 수 있다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. [현행 NTC판 냉간 부팅 비교](power-startup-timing.md#a3-ntc-초도판)
 
 ## 초도판이 예상보다 뜨거울 때
+
+기본 1 nF 초도품의 R173은 하면을 위로 두고 USB-C를 위쪽에 놓으면 U45 왼쪽에 보인다. 실물 방향의 그림은 B.Mask 개구에 STEP 몸체 외곽을 겹쳤다. [R173 교체 조건과 작업 순서](manufacturing/a3-ntc-r173-rework.md) · [하면 확대도](../review/a3-ntc-push-pull/A3-NTC-R173-rework.svg) · [교체 후 KiCad와 계측 양식](../review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
 
 PCB 재제작 여부는 정상 부하에서 FPGA가 실제로 과열되는지, 하면 센서 TH1이 먼저 차단하는지에 따라 결정한다. **60°C 차단과 50°C 복귀는 TH1 설정**이다. 상용 FPGA의 권장 접합 상한은 85°C이며 이 설계의 실측 판정 목표는 불확도를 포함해 75°C 이하다. 차단 문턱을 높여도 같은 부하에서 발생하는 열은 줄지 않는다.
 

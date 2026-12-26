@@ -1,4 +1,4 @@
-"""Compare the shipped A3 NTC and B1.10 KiCad socket and power connections."""
+"""Compare A3 NTC cards and B1 bench socket and power connections in KiCad."""
 
 import argparse
 import csv
@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 
-from check_a3_pcie_startup import dnp_refs, require_pins
+from check_a3_pcie_startup import B1_11, B1_PREFIX, dnp_refs, require_pins
 from check_card_core_monitor_connectivity import read_netlist
 
 
@@ -146,25 +146,64 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
     return result
 
 
+def compare_populations(work, cli):
+    benches = {}
+    for name, prefix, package in (
+        ('1.5nF', B1_PREFIX, B1_11), ('10nF', '', B1_11.with_name('B1.11-MINI-10NF-TRIAL.zip')),
+    ):
+        benches[name] = checked_release(
+            work / name, cli, package, prefix + 'hardware/b1-cem-release-timer', 'pcie_interface_bench',
+            prefix + 'Verification/net.xml', prefix + 'Assembly/CPL.csv')
+    rfq_cpl = 'Assembly/A3-NTC-CPL-QUOTATION.csv'
+    pairs = []
+    reference = None
+    for option, package, cpl in (
+        ('standard', A3, rfq_cpl),
+        ('fast', A3.with_name('A3-NTC-330PF-TIMING-TRIAL.zip'), rfq_cpl),
+        ('rework', A3.with_name('A3-NTC-R173-71K5-REWORK.zip'), 'Rework/CPL-after.csv'),
+    ):
+        card = checked_release(work / option, cli, package, 'Hardware/Card', 'x61_accel', 'Checks/net.xml', cpl)
+        for name, bench in benches.items():
+            ports = end_to_end(card, bench, mini_3v3=True, cem_aux=True)
+            if reference is None:
+                reference = ports
+            if ports != reference:
+                raise ValueError(f'{option} / {name} changed the connector mapping')
+            pairs.append({'card': package.name, 'R173': card[1]['R173'][0],
+                          'A3_timing': {ref: card[1][ref][0] for ref in ('C140', 'C143', 'C146')},
+                          'B1_C12': bench[1]['C12'][0], 'card_nets': len(card[0]), 'bench_nets': len(bench[0]),
+                          'card_fitted': len(card[-1]), 'bench_fitted': len(bench[-1])})
+    if len({(p['R173'], p['A3_timing']['C140'], p['B1_C12']) for p in pairs}) != 6:
+        raise ValueError('Six different card and bench population pairs are required')
+    return {'verified_assemblies': pairs, 'shared_interface': reference, 'hardware_measured': False}
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--b1-11-options', type=Path,
+    choices = parser.add_mutually_exclusive_group()
+    choices.add_argument('--b1-11-options', type=Path,
                         help='Compare the combined B1.11 population instead of the B1.10 base.')
+    choices.add_argument('--all-ntc-pairs', action='store_true',
+                         help='Compare three NTC card assemblies with both B1.11 Mini timer assemblies.')
     parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     args = parser.parse_args()
+    if not __debug__:
+        raise RuntimeError('Interface validation requires assertions')
     with TemporaryDirectory() as temp:
         work = Path(temp)
-        card = checked_release(work, args.kicad_cli, A3, 'Hardware/Card', 'x61_accel',
-                               'Checks/net.xml', 'Assembly/A3-NTC-CPL-QUOTATION.csv')
-        if args.b1_11_options:
-            profile = 'MINI-3V3-CEM-AUX/'
-            bench = checked_release(work, args.kicad_cli, args.b1_11_options,
-                                    profile + 'hardware/b1-cem-release-timer', 'pcie_interface_bench',
-                                    profile + 'Verification/net.xml', profile + 'Assembly/CPL.csv')
-            report = end_to_end(card, bench, mini_3v3=True, cem_aux=True)
+        if args.all_ntc_pairs:
+            report = compare_populations(work, args.kicad_cli)
         else:
-            bench = checked_release(work, args.kicad_cli, B1, 'hardware/b1-12v-monitor', 'pcie_interface_bench',
-                                    'Verification/net.xml', 'Assembly/CPL.csv')
-            report = end_to_end(card, bench)
+            card = checked_release(work, args.kicad_cli, A3, 'Hardware/Card', 'x61_accel',
+                                   'Checks/net.xml', 'Assembly/A3-NTC-CPL-QUOTATION.csv')
+            if args.b1_11_options:
+                bench = checked_release(work, args.kicad_cli, args.b1_11_options,
+                                        B1_PREFIX + 'hardware/b1-cem-release-timer', 'pcie_interface_bench',
+                                        B1_PREFIX + 'Verification/net.xml', B1_PREFIX + 'Assembly/CPL.csv')
+                report = end_to_end(card, bench, mini_3v3=True, cem_aux=True)
+            else:
+                bench = checked_release(work, args.kicad_cli, B1, 'hardware/b1-12v-monitor', 'pcie_interface_bench',
+                                        'Verification/net.xml', 'Assembly/CPL.csv')
+                report = end_to_end(card, bench)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8', newline='\n')

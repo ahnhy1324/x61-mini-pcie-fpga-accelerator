@@ -15,6 +15,7 @@ from zipfile import ZipFile
 from audit_b1_perst_release import EXACT as B1_RESET_NETS, REQUIRED as B1_RESET_SUPPLIES, audit as audit_b1_reset
 from check_card_core_monitor_connectivity import read_netlist
 from card_power_design import threshold_limits
+from b1_mini_startup import CONTROL, EXTRA, gate_capture, thresholds, timer
 from check_card_direct_monitor import resistance_corner, startup_timing, threshold_from_resistances
 
 
@@ -26,6 +27,8 @@ PROJECTS = {
 A3_QUOTE = ROOT / 'review/a3-60r-first-article-rfq.zip'
 A3_NTC_QUOTE = ROOT / 'review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip'
 B1_ENGINEERING = ROOT / 'review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip'
+B1_11 = ROOT / 'review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip'
+B1_PREFIX = 'MINI-3V3-CEM-AUX/'
 SPI_NETS = {
     'SPI_CLK_SRC': 'R16.1 R24.2 U1.U3',
     '/configuration/SPI_CLK': 'R16.2 U6.6',
@@ -197,7 +200,7 @@ def divider_thresholds(parts, upper, lower, *, u20):
             'maximum_release': limits['maximum_fall']}
 
 
-def check_ntc(parts, dnp, expected):
+def check_ntc(parts, dnp, expected, *, r173_rework=False):
     from a3_ntc_thermal_model import CMP, FILTER_MPN, MON, RESISTORS, THERMISTOR, analyze
 
     devices = {'U44': MON, 'U45': CMP, 'TH1': THERMISTOR, 'C170': FILTER_MPN, 'C171': FILTER_MPN}
@@ -205,6 +208,8 @@ def check_ntc(parts, dnp, expected):
         if ref in dnp or parts[ref][2] != mpn:
             raise ValueError(f'{ref}: expected fitted {mpn} in NTC protection')
     for ref, (_, mpn, ohms, _, _) in RESISTORS.items():
+        if ref == 'R173' and r173_rework:
+            mpn, ohms = 'RT0402BRD0771K5L', 71500
         if ref in dnp or parts[ref][2] != mpn or resistance(parts, ref) != ohms:
             raise ValueError(f'{ref}: unexpected NTC resistance or fitted component')
     for ref in ('C170', 'C171'):
@@ -220,7 +225,7 @@ def check_ntc(parts, dnp, expected):
     return analyze(hot_feedback_ohms=resistance(parts, 'R172'), hot_divider_top_ohms=resistance(parts, 'R173'))
 
 
-def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
+def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False):
     compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
     ntc = 'TH1' in parts
     mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
@@ -245,9 +250,11 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
             raise ValueError(f'{ref}: expected {expected} ohms')
     expected = dict(A3_NETS)
     thermal_window = not ntc and ('U45' in parts or 'U46' in parts)
-    ntc_thermal = check_ntc(parts, dnp, expected) if ntc else None
+    if r173_rework and (not ntc or any(parts[ref][2] != 'GRM0335C1H102JE01D' for ref in FAST_CT_REFS)):
+        raise ValueError('R173 rework applies only to the 1 nF NTC first article')
+    ntc_thermal = check_ntc(parts, dnp, expected, r173_rework=r173_rework) if ntc else None
     if thermal_window:
-        from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds
+        from stage_a3_thermal_window import LOADED_RESISTORS, RESISTORS, thresholds as window_thresholds
 
         thermal_parts = {
             'U45': 'LP5912Q1.8DRVRQ1', 'U46': 'TPS3700DSER',
@@ -415,7 +422,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True):
         result['timing_parts']['C171'] = {'part': parts['C171'][2], 'capacitance_pf': 330,
                                              'net': 'CT_THERMAL_OK', 'fitted': True}
     if thermal_window:
-        window = thresholds(thermal_divider)
+        window = window_thresholds(thermal_divider)
         result['thermal_window'] = window
         result['overvoltage'] = {
             'U20_SENSE4H': 'grounded', 'U43_inputs': 'four +ADJ undervoltage channels',
@@ -455,14 +462,21 @@ def ntc_host_comparison(a3, b1):
 
 def verify_ntc_assembly(archive, inspection, parts):
     with ZipFile(archive) as shipped:
+        reworked = 'Rework/R173-only.csv' in shipped.namelist()
         def table(name, key):
-            data = shipped.read('Assembly/A3-NTC-' + name + '-QUOTATION.csv')
+            data = shipped.read('Rework/' + name + '-after.csv' if reworked else
+                                'Assembly/A3-NTC-' + name + '-QUOTATION.csv')
             return {row[key]: row for row in csv.DictReader(StringIO(data.decode('utf-8-sig')))}
 
         bom, cpl = table('BOM', 'Reference'), table('CPL', 'Ref')
+        if reworked:
+            rows = list(csv.DictReader(StringIO(shipped.read('Rework/R173-only.csv').decode('utf-8-sig'))))
+            if rows != [bom['R173']]:
+                raise ValueError('R173-only rework order disagrees with the reworked BOM')
     result = {}
     refs = inspection['timing_parts'].keys() | {
-        'R1', 'R2', 'R17', 'R19', 'U6', 'U7', 'U8', 'U20', 'U22', 'U43', 'U44', 'U45', 'TH1',
+        'R1', 'R2', 'R17', 'R19', 'R172', 'R173', 'R174', 'U6', 'U7', 'U8', 'U20', 'U22',
+        'U43', 'U44', 'U45', 'TH1',
     }
     for ref in sorted(refs):
         value, _, schematic_mpn = parts[ref]
@@ -481,11 +495,27 @@ def verify_ntc_assembly(archive, inspection, parts):
     return result
 
 
-def inspect_b1(nets, parts, xml):
+def inspect_b1(nets, parts, xml, *, combined=False):
     by_name = {name.rsplit('/', 1)[-1]: pins for name, pins in nets.items()}
     if len(by_name) != len(nets):
-        raise ValueError('B1.10 has ambiguous net names')
-    reset = audit_b1_reset(BytesIO(xml), ROOT / 'docs/data')
+        raise ValueError('B1 has ambiguous net names')
+    exact = B1_RESET_NETS.copy()
+    if combined:
+        del exact['C_RESTART_CT']
+        exact.update({'C_RESTART_OK': 'U13.6 U22.6', 'C_RESTART_POR_OK': 'R52.2 U12.1 U22.1',
+                      'C_TIMER_SET': 'R66.1 U22.3', 'C_TIMER_DIV': 'R67.2 R68.1 U22.4',
+                      'unconnected-(U12-CT-Pad4)': 'U12.4', 'M_MON_REF': 'U6.8 U6.9 U6.10 U6.11 U6.12'})
+        if dnp_refs(xml) != {'R30','R35','R46'} or (parts['C12'][0], parts['C12'][2]) != CONTROL:
+            raise ValueError('Expected the B1.11 combined 1.5 nF population')
+        for ref, mpn in {'U6':'LTC2962HUD#PBF', 'U3':'SN74LVC1G11DBVR',
+                         'U22':'LTC6994IS6-1#TRMPBF', 'U12':'TPS3808G01DBVR',
+                         'R32':'RT0603BRD0710KL', 'R33':'RT0603BRD0747K5L', 'R47':'RC0603FR-071KL'}.items():
+            if parts[ref][2] != mpn:
+                raise ValueError(f'B1.11 {ref}: expected {mpn}')
+        reset = {'timers_ms': {'Mini_U6_5pct_cap_linear_screen': timer(1500,.05)},
+                 'Mini_U6_under_voltage_thresholds': thresholds(parts)}
+    else:
+        reset = audit_b1_reset(BytesIO(xml), ROOT / 'docs/data')
     extra = {
         'M_CLKREQ_N': 'JH1.15 JM1.7', 'M_DUT_WAKE_N': 'JM1.1 R16.2 U1.2',
         'M_DET_WAKE': 'JH1.14 R2.2 R14.1 TP3.1 U1.4',
@@ -501,14 +531,17 @@ def inspect_b1(nets, parts, xml):
                 'C_AUX':'TP17.1 JC1.B10 U2.5 R17.1 C7.1',
                 'PI5V_C':B1_RESET_SUPPLIES['PI5V_C']+' JH2.1 JH2.2 R4.1 U7.14 U21.2 C29.1',
                 'GND':B1_RESET_SUPPLIES['GND']+' U1.3 U2.3 R14.2 R15.2 U21.3 R65.2 C29.2'}
+    if combined:
+        supplies['PI5V_C'] = supplies['PI5V_C'].replace('R51.1', 'U22.5 R67.1 C30.1')
+        supplies['GND'] += ' U22.2 R66.2 R68.2 C30.2 U3.2 U6.17'
     for ref, mpn in (('U1','74LVC1G07GV,125'), ('U2','74LVC1G07GV,125'),
                      ('U7','TMUX1511PWR'), ('U21','TPS3840PL43DBVR')):
         if parts[ref][2] != mpn:
-            raise ValueError(f'B1.10 {ref}: expected {mpn}')
-    return {'revision':'B1.10', 'reset_timers_ms': reset['timers_ms'],
+            raise ValueError(f'B1 {ref}: expected {mpn}')
+    return {'revision':'B1.11 combined' if combined else 'B1.10', 'reset_timers_ms': reset['timers_ms'],
             'mini_uv_thresholds': reset['Mini_U6_under_voltage_thresholds'],
             'signal_paths': {name: require_pins(by_name, name, pins, exact=True)
-                             for name, pins in (B1_RESET_NETS | extra).items()},
+                             for name, pins in (exact | extra).items()},
             'supply_paths': {name: require_pins(by_name, name, pins) for name, pins in supplies.items()}}
 
 
@@ -521,7 +554,15 @@ def audit(cli, a3_project=None, a3_quote=None):
                 members = [name for name in release.namelist()
                            if name.startswith('Hardware/Card/') and not name.endswith('/')]
                 release.extractall(staging, members)
-        for key, project in PROJECTS.items():
+        # Select the host from the verified A3 circuit, including renamed archives.
+        for key in ('A3', 'B1'):
+            project = PROJECTS[key]
+            combined = key == 'B1' and 'ntc_thermal_window' in result['A3']
+            if combined:
+                native = B1_PREFIX + 'hardware/b1-cem-release-timer/'
+                with ZipFile(B1_11) as release:
+                    release.extractall(staging, [k for k in release.namelist() if k.startswith(native)])
+                project = staging / native / 'pcie_interface_bench'
             if key == 'A3' and a3_project is not None:
                 project = a3_project.resolve().with_suffix('')
                 if not project.is_relative_to(ROOT):
@@ -534,9 +575,12 @@ def audit(cli, a3_project=None, a3_quote=None):
             live = xml.read_bytes()
             archive, member = ((a3_quote or A3_QUOTE, 'Checks/net.xml') if key == 'A3'
                                else (B1_ENGINEERING, 'Verification/net.xml'))
+            if key == 'B1' and combined:
+                archive, member = B1_11, B1_PREFIX + 'Verification/net.xml'
             if key != 'A3' or a3_project is None or a3_quote is not None:
                 with ZipFile(archive) as release:
                     packaged = release.read(member)
+                    reworked = 'Rework/R173-only.csv' in release.namelist()
                 packaged_nets, packaged_parts = read_netlist(BytesIO(packaged))
                 live_nets, live_parts = read_netlist(BytesIO(live))
                 if packaged_nets != live_nets:
@@ -553,14 +597,17 @@ def audit(cli, a3_project=None, a3_quote=None):
                     raise ValueError(f'{key}: native and packaged DNP references differ')
             else:
                 packaged = live
+                reworked = False
             nets, parts = read_netlist(BytesIO(packaged))
             if key == 'A3':
                 inspection = inspect_a3(nets, parts, dnp_refs(packaged),
+                                        r173_rework=reworked,
                                         require_updated_straps=a3_project is None or a3_quote is not None)
                 if 'ntc_thermal_window' in inspection and a3_quote is not None:
-                    inspection['verified_quote_assembly'] = verify_ntc_assembly(archive, inspection, parts)
+                    label = 'verified_rework_assembly' if reworked else 'verified_quote_assembly'
+                    inspection[label] = verify_ntc_assembly(archive, inspection, parts)
             else:
-                inspection = inspect_b1(nets, parts, packaged)
+                inspection = inspect_b1(nets, parts, packaged, combined=combined)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
             sources = sorted([*project.parent.glob('*.kicad_sch'), *project.parent.glob('*.kicad_sym'),
                               project.parent / 'sym-lib-table'])
@@ -648,6 +695,8 @@ def evaluate(row):
     else:
         checks['detect_after_fundamental_reset'] = {'state': 'not_verified', 'missing': ['detect_method']}
     checks['enumeration'] = {'state': {'yes': 'pass', 'no': 'fail', '': 'not_verified'}[row['enumerated']]}
+    if 'b1_c12_pf' in row:
+        checks['B1_U3_release_order'] = gate_capture(row, error)
     states = {check['state'] for check in checks.values()}
     state = next(value for value in ('fail', 'not_verified', 'pass') if value in states)
     return {'run_id': row['run_id'], 'profile': profile, 'cycle': cycle, 'capture': row['capture'],
@@ -659,7 +708,7 @@ def assess(path):
     used_ids = set()
     with path.open(encoding='utf-8-sig', newline='') as stream:
         reader = csv.DictReader(stream)
-        if tuple(reader.fieldnames or ()) != CSV_FIELDS:
+        if tuple(reader.fieldnames or ()) not in (CSV_FIELDS, CSV_FIELDS+EXTRA):
             raise ValueError('CSV does not match the startup capture template')
         for line, raw in enumerate(reader, 2):
             try:
@@ -686,18 +735,19 @@ def main():
                           help='A3 KiCad project or root schematic extracted from a review ZIP')
     hardware.add_argument('--a3-quote', type=Path,
                           help='A3 archive to verify against its own KiCad files or an explicit --a3-project')
-    hardware.add_argument('--ntc', action='store_true', help='Audit the current A3 NTC RFQ with B1.10')
+    hardware.add_argument('--ntc', action='store_true', help='Audit the A3 NTC RFQ with B1.11 combined')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)
     capture.add_argument('output', type=Path)
     template = commands.add_parser('template', help='write only the capture CSV header')
+    template.add_argument('--mini-gates', action='store_true', help='Include B1.11 C12 and U3 inputs')
     template.add_argument('output', type=Path)
     args = parser.parse_args()
     try:
         if args.command == 'template':
             with args.output.open('w', encoding='utf-8', newline='') as stream:
-                csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS)
+                csv.writer(stream, lineterminator='\n').writerow(CSV_FIELDS + (EXTRA if args.mini_gates else ()))
             return
         if args.command == 'audit':
             if args.ntc and (args.a3_quote or args.a3_project):

@@ -1,0 +1,244 @@
+{
+  "erc": 0,
+  "drc": 0,
+  "schematic_parity": 0,
+  "unconnected": 0,
+  "schematic_sheets": 18,
+  "matching_nets": 429,
+  "matching_placement_positions": 286,
+  "matching_gerber_plot_commands": 15,
+  "matching_drill_commands": 2,
+  "changed_references": {
+    "R173": "RT0402BRD0771K5L"
+  },
+  "profiles": {
+    "ntc_57k6": {
+      "R173_ohms": 57600,
+      "model_corners": 131072,
+      "thresholds_c": {
+        "hot_off": {
+          "nominal_C": 59.82802974802843,
+          "min_C": 57.05904451391052,
+          "max_C": 61.34791710385434
+        },
+        "hot_rearm": {
+          "nominal_C": 49.77027160575648,
+          "min_C": 48.13638081748098,
+          "max_C": 52.17813321432703
+        },
+        "cold_off": {
+          "nominal_C": -19.553120713517643,
+          "min_C": -24.10727034048611,
+          "max_C": -17.881357354644564
+        },
+        "cold_rearm": {
+          "nominal_C": -9.622224705962765,
+          "min_C": -14.333093004795614,
+          "max_C": -8.227682702607524
+        }
+      },
+      "early_late_trip_limits_c": [
+        57.05,
+        61.35
+      ],
+      "protection_budget_c": 13.65,
+      "fault_margins_mV": {
+        "room_hot_gate": 425.08469915352657,
+        "room_cold_gate": 1042.5117795329052,
+        "sensor_open": 194.34149677453183,
+        "sensor_short": 386.1690598092157
+      }
+    },
+    "ntc_71k5": {
+      "R173_ohms": 71500,
+      "model_corners": 131072,
+      "thresholds_c": {
+        "hot_off": {
+          "nominal_C": 65.56478113007785,
+          "min_C": 62.50939317350765,
+          "max_C": 67.28332718031709
+        },
+        "hot_rearm": {
+          "nominal_C": 55.51684137432227,
+          "min_C": 53.625626892878756,
+          "max_C": 58.09416092337449
+        },
+        "cold_off": {
+          "nominal_C": -19.553120713517643,
+          "min_C": -24.10727034048611,
+          "max_C": -17.881357354644564
+        },
+        "cold_rearm": {
+          "nominal_C": -9.622224705962765,
+          "min_C": -14.333093004795614,
+          "max_C": -8.227682702607524
+        }
+      },
+      "early_late_trip_limits_c": [
+        62.5,
+        67.3
+      ],
+      "protection_budget_c": 7.7,
+      "fault_margins_mV": {
+        "room_hot_gate": 492.71579167332686,
+        "room_cold_gate": 1042.5117795329052,
+        "sensor_open": 194.34149677453183,
+        "sensor_short": 319.22444721775304
+      }
+    }
+  },
+  "CAM_object_counts": {
+    "x61_accel-B_Cu.gbr": 2763,
+    "x61_accel-B_Mask.gbr": 672,
+    "x61_accel-B_Paste.gbr": 668,
+    "x61_accel-B_Silkscreen.gbr": 1021,
+    "x61_accel-Edge_Cuts.gbr": 20,
+    "x61_accel-F_Cu.gbr": 2525,
+    "x61_accel-F_Mask.gbr": 650,
+    "x61_accel-F_Paste.gbr": 593,
+    "x61_accel-F_Silkscreen.gbr": 1564,
+    "x61_accel-In1_Cu.gbr": 768,
+    "x61_accel-In2_Cu.gbr": 1361,
+    "x61_accel-In3_Cu.gbr": 1421,
+    "x61_accel-In4_Cu.gbr": 1324,
+    "x61_accel-In5_Cu.gbr": 1412,
+    "x61_accel-In6_Cu.gbr": 700,
+    "x61_accel-NPTH.drl": 2,
+    "x61_accel-PTH.drl": 661
+  },
+  "nominal_divider_fraction": {
+    "ntc_57k6": 0.14792899408284024,
+    "ntc_71k5": 0.12269938650306748
+  },
+  "physical": {
+    "STEP_unchanged_bounds": 286,
+    "nominal_body_gaps_mm": {
+      "C151": 0.81,
+      "R59": 4.56905,
+      "R102": 5.22568,
+      "U43": 3.79,
+      "R25": 4.66,
+      "U45": 0.6,
+      "C144": 2.25405,
+      "R61": 2.4,
+      "R174": 3.2658,
+      "R62": 1.74,
+      "U16": 3.03771,
+      "R175": 3.5406,
+      "R23": 4.65588,
+      "R60": 1.97768
+    },
+    "R173_to_board_edge_mm": 0.81,
+    "R173_to_edge_center_mm": 1.06,
+    "B_Mask_aperture_gap_mm": {
+      "C151": 0.48,
+      "U45": 0.645
+    },
+    "R173_pad_xy_mm_net": {
+      "1": [
+        128.94,
+        95.23,
+        "VIN_PROTECTED"
+      ],
+      "2": [
+        128.94,
+        96.25,
+        "THERM_HOT_REF"
+      ]
+    },
+    "apertures_matching_copper_mask_paste": 2,
+    "underside_STEP_boxes_mm": {
+      "C151": [
+        128.339999,
+        94.13,
+        128.939999,
+        94.43
+      ],
+      "R59": [
+        126.0,
+        100.25,
+        126.5,
+        101.25
+      ],
+      "R102": [
+        124.9,
+        100.3,
+        125.4,
+        101.3
+      ],
+      "U43": [
+        121.9,
+        96.1,
+        124.9,
+        99.1
+      ],
+      "R25": [
+        128.5,
+        100.9,
+        129.0,
+        101.9
+      ],
+      "U45": [
+        126.11,
+        95.3,
+        128.09,
+        97.3
+      ],
+      "C144": [
+        126.7,
+        98.265,
+        127.7,
+        98.765
+      ],
+      "R61": [
+        128.925,
+        98.64,
+        129.425,
+        99.64
+      ],
+      "R173": [
+        128.69,
+        95.24,
+        129.19,
+        96.24
+      ],
+      "R174": [
+        127.145,
+        99.46,
+        128.145,
+        99.96
+      ],
+      "R62": [
+        128.5,
+        92.5,
+        129.0,
+        93.5
+      ],
+      "U16": [
+        124.4,
+        90.9,
+        126.2,
+        93.5
+      ],
+      "R175": [
+        124.15,
+        94.675,
+        125.15,
+        95.175
+      ],
+      "R23": [
+        127.25,
+        100.8,
+        127.75,
+        101.8
+      ],
+      "R60": [
+        127.25,
+        92.5,
+        127.75,
+        93.5
+      ]
+    }
+  },
+  "scope": "Post-assembly trial on the main A3 NTC card. No manufacturing change or measured thermal qualification."
+}

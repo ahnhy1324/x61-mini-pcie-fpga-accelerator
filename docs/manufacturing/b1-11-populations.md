@@ -13,6 +13,8 @@ B1.11의 한 PCB를 네 가지로 실장할 수 있다. A3 가속카드를 3.3 V
 
 ## 제조 파일 선택
 
+네 조합의 기본 C12는 모두 1.5 nF다. 통합 조립에서 Mini 전원 감시기의 지연을 길게 비교할 때만 지그 C12를 10 nF로 교체한다. R30·R35·R46은 계속 미실장이다. 이 시험에는 같은 동박과 통합 조립 스텐실을 사용한다. [교체 위치와 리셋 측정](b1-11-mini-startup.md)
+
 ZIP에서 한 조립 폴더를 선택하고 같은 폴더의 `Assembly/BOM.csv`·CPL과 상면 스텐실 `CAM/pcie_interface_bench-F_Paste.gbr`를 함께 사용한다. 구매 BOM은 CPL의 127개 실장 위치에 해당하며 전체 심볼과 DNP는 `Verification/BOM-all.csv`에 있다. 동박 4층, 외곽, 마스크, 실크, 하면 스텐실과 두 드릴은 기본형과 동일한 형상이다. IPC-D-356도 공용이다. 옵션 저항 R32·R33·R47은 모두 상면이다. 작업표에 조립명을 기록해 기본형과 구별한다. [옵션 KiCad·CAM·BOM/CPL·STEP ZIP](../../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [핀 및 출력 검사 데이터](../data/b1-11-populations.json)
 
 각 조합의 KiCad 10장 ERC·DRC·미연결·회로도 대조는 각각 0건이다. 넷 194개와 실장 위치 127개를 대조했다. 독립 Gerber 검사에서 `MINI-3V3`, `CEM-AUX`, 통합 조합은 상면 페이스트 개구 각각 2개, 4개, 6개씩을 교체했다. 3D STEP의 부품 참조와 좌표는 CPL 및 새 상면 개구와 대조했다.

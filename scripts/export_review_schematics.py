@@ -25,6 +25,8 @@ PROJECTS={
     'bench':('hardware/pcie_interface_bench/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
     'bench-b19':('hardware/b1-source-power-good/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
     'bench-b110':('hardware/b1-12v-monitor/pcie_interface_bench.kicad_sch','PCIe 인터페이스 벤치','pcie-interface-bench'),
+    'bench-b111-combined':('hardware/b1-cem-release-timer/pcie_interface_bench.kicad_sch','통합 실장','pcie-interface-bench'),
+    'bench-b111-trial':('hardware/b1-cem-release-timer/pcie_interface_bench.kicad_sch','Mini 시험 실장','pcie-interface-bench'),
 }
 PACKAGE_PLOTS={
     'card-a3': ('review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip',
@@ -35,6 +37,12 @@ PACKAGE_PLOTS={
                   'Hardware/Bench', 'review/b1-source-power-good/B1.9-schematic.pdf', 'B1.9 초도'),
     'bench-b110': ('review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip',
                    'hardware/b1-12v-monitor', 'review/b1-12v-monitor/B1.10-schematic.pdf', 'B1.10 초도'),
+    'bench-b111-combined': ('review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip',
+                   'MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer',
+                   'review/b1-cem-release-timer/B1.11-combined.pdf', 'B1.11 통합 · C12 1.5 nF'),
+    'bench-b111-trial': ('review/b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip',
+                   'hardware/b1-cem-release-timer',
+                   'review/b1-cem-release-timer/B1.11-Mini-10nF.pdf', 'B1.11 시험 · C12 10 nF'),
 }
 DESCRIPTIONS={
     'x61_accel':('PCIe 인터페이스와 시트 안내','Mini PCIe 접점, FPGA SERDES, REFCLK·PERST 및 전체 회로도 시트 안내'),
@@ -98,14 +106,18 @@ def export(key):
         package, directory, plot, title = PACKAGE_PLOTS[key]
         pdf = ROOT / plot
         with TemporaryDirectory() as temp, ZipFile(ROOT / package) as archive:
+            if key.startswith('bench-b111-'):
+                prefix = directory.split('hardware/')[0]
+                pdf.write_bytes(archive.read(prefix+'Review/B1.11-schematic.pdf'))
             for member in archive.namelist():
                 if member.startswith(directory + '/') and member.endswith('.kicad_sch'):
                     archive.extract(member, temp)
             source = Path(temp, directory, Path(file).name)
             pdf_folder = 'Assembly/' if key == 'card-a3-spi' else 'Review/'
-            if pdf.read_bytes() != archive.read(pdf_folder + pdf.name):
+            if not key.startswith('bench-b111-') and pdf.read_bytes() != archive.read(pdf_folder + pdf.name):
                 raise ValueError(f'PDF and KiCad package disagree for {key}')
-            return render(key, source, pdf, title, '../' + package, '초도 KiCad ZIP')
+            return render(key, source, pdf, title, '../' + package,
+                          '통합 실장 ZIP' if key.endswith('combined') else '시험 실장 ZIP' if key.endswith('trial') else '초도 KiCad ZIP')
 
     source=ROOT/file
     rev=re.search(r'\(rev "([^"]+)"',source.read_text(encoding='utf-8'))[1]
@@ -137,12 +149,28 @@ def render(key, source, pdf, title, source_link, source_label):
         text=reader.pages[number-1].extract_text()
         assert text.strip(),f'Blank PDF page {key}/{number}'
         title_text,role=DESCRIPTIONS[path.stem]
+        if key.startswith('bench-b111-'):
+            assert path.name in ''.join(text.split()), (number, path.name)
+            if number == 7:
+                assert ('1500pF' if key.endswith('combined') else '10nF') in text
+            role = {2:'JH1과 JM1의 lane 0, REFCLK 및 U3의 세 입력과 TP2',
+                    6:'JC1의 3.3 V, 12 V, 3.3 Vaux 감시와 복귀 타이머',
+                    7:'Mini 3.3 V 전용 실장 · R30 미실장, R32 10 kΩ · '+title,
+                    8:'U12와 U22의 CEM 리셋 해제 지연과 U14의 고속 차단'}.get(number, role)
+            if key.endswith('trial') and number not in (1,2,7):
+                shared = out/f'bench-b111-combined-{number:02d}.png'
+                if shared.exists() and shared.read_bytes() == imagepath.read_bytes():
+                    imagepath.unlink()
+                    imagepath = shared
         pages.append({'page':number,'title':title_text,'role':role,'path':imagepath.relative_to(ROOT/'review').as_posix(),
                       'source':source_link if key in PACKAGE_PLOTS else '../'+path.relative_to(ROOT).as_posix(),
                       'sourceLabel':source_label,'sheet':path.name,
                       'source_sha256':package_digest if package_digest else snapshots[path],
                       'preview_sha256':sha(imagepath),'pdf_text_characters':len(text)})
     for path,value in snapshots.items():assert sha(path)==value,'Schematic changed during export: '+str(path)
+    if key.startswith('bench-b111-'):
+        return {'id':key, 'title':title, 'revision':rev, 'pdf':'../'+pdf.relative_to(ROOT).as_posix(),
+                'schematic':source_link, 'pages':pages}
     # A contact sheet is only a QA navigation aid; full-size PNGs remain linked.
     cell_w,cell_h=780,580
     sheet=Image.new('RGB',(cell_w*2,cell_h*((len(pages)+1)//2)),'#e8eef1')

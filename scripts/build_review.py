@@ -32,18 +32,23 @@ read=lambda p:json.loads(p.read_text(encoding='utf-8'))
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def check_package_sheets(sheet_index, key, expected_count, native, directory, pdf_folder):
+def check_package_sheets(sheet_index, key, expected_count, native, directory, pdf_folder, member=None):
     sheets = next(project for project in sheet_index['projects'] if project['id'] == key)
     package = REVIEW / sheets['schematic']
     pdf = REVIEW / sheets['pdf']
     if len(sheets['pages']) != expected_count:
         raise ValueError(f'Regenerate the {key} sheet index')
     with zipfile.ZipFile(package) as archive:
-        if pdf.read_bytes() != archive.read(f'{pdf_folder}/{pdf.name}'):
+        if pdf.read_bytes() != archive.read(f'{pdf_folder}/{member or pdf.name}'):
             raise ValueError(f'{key}: published PDF differs from the package')
         for page in sheets['pages']:
             if not (REVIEW / page['path']).is_file() or page['source'] != sheets['schematic']:
                 raise ValueError(f'{key}: wrong source or missing preview on page {page["page"]}')
+        if native is None:
+            sources = {name for name in archive.namelist() if name.startswith(directory+'/') and name.endswith('.kicad_sch')}
+            if sources != {directory+'/'+page['sheet'] for page in sheets['pages']}:
+                raise ValueError(f'{key}: sheet list differs from packaged KiCad sources')
+            return sheets
         for original in sorted(native.glob('*.kicad_sch')):
             if key.startswith('card-a3') and original.name == 'filters.kicad_sch':
                 continue
@@ -94,6 +99,9 @@ def write_index(data):
     bench_directory = 'hardware/b1-12v-monitor'
     bench_sheets = check_package_sheets(sheet_index, 'bench-b110', 10, ROOT / bench_directory,
                                         bench_directory, 'Review')
+    assemblies = [check_package_sheets(sheet_index, 'bench-b111-'+name, 10, None,
+                  prefix+'hardware/b1-cem-release-timer', prefix+'Review', 'B1.11-schematic.pdf')
+                  for name, prefix in [('combined','MINI-3V3-CEM-AUX/'), ('trial','')]]
     artwork_dir = 'assets/artwork/card-spi'
     for _, filename in files:
         if not (REVIEW / artwork_dir / filename).is_file():
@@ -101,6 +109,7 @@ def write_index(data):
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
             'currentA3Schematics': sheets,
             'currentBenchSchematics': bench_sheets,
+            'bench111Schematics': assemblies,
             'ntcArtwork': [{'label': label, 'path': f'a3-ntc-push-pull/layers/{filename}'}
                            for label, filename in files],
             'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}

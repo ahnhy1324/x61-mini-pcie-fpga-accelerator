@@ -6,6 +6,7 @@ import csv
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
+from uuid import uuid5, NAMESPACE_URL
 import re
 import subprocess
 from zipfile import ZipFile
@@ -101,6 +102,54 @@ def stage_libraries(native, cli):
         (library / f'{updated}.kicad_mod').write_text(data, encoding='utf-8', newline='\n')
 
 
+def annotate_sheet(sheet, data, notes):
+    lines = []
+    for x, y, size, message in notes:
+        uid = uuid5(NAMESPACE_URL, f'b111/Mini/{sheet}/{x}/{y}')
+        lines.append(f'(text "{message}" (at {x} {y} 0) (effects (font (size {size} {size})) '
+                     f'(justify left)) (uuid "{uid}"))')
+    head, mark, tail = data.rpartition(b'(embedded_fonts no)')
+    assert mark and tail.strip() == b')'
+    return head + ('\n'.join(lines) + '\n').encode() + mark + tail
+
+
+def assembly_notes(native, populations):
+    mini, aux = 'MINI-3V3' in populations, 'CEM-AUX' in populations
+    mini_rails = '3.3 V' if mini else '3.3 V and 1.5 V'
+    cem_rails = '3.3 V / 12 V' + (' / 3.3 Vaux' if aux else '')
+    changes = {
+        native.name: {
+            'B1.11 / CEM 12 V MONITOR AND RESET TIMER': 'B1.11 / ' + ' + '.join(populations) + ' / C12 = 1.5 nF',
+            'Mini 3.3V / 1.5V and optional USB data connection': f'Mini {mini_rails} and optional USB data connection',
+            '3.3 V and optional 1.5 V interlock for JM1 PERST#': f'JM1 requires {mini_rails}. C12 = 1.5 nF',
+            '3.3 V, 12 V and optional AUX interlock for JC1': f'JC1 requires {cem_rails}',
+            'External supplies: Mini 3.3V / 1.5V; CEM 3.3V / 12V / 3.3Vaux. See power sheet for exact pins.':
+                f'External supplies for Mini {mini_rails} or CEM {cem_rails}. Use one socket at a time.',
+        },
+        'mini_socket': {
+            'Mini slot requires 3.3V and 1.5V according to the selected DUT.':
+                '3.3 V only at JP1.2. Leave JP1.3 open.' if mini else 'Supply 3.3 V at JP1.2 and 1.5 V at JP1.3.',
+            'See sheet 7 for 1.5 V population options and the manual cold-start sequence.':
+                'See sheet 7 for the 1.5 nF timer. Compare R18.1, TP1 and R27.2 with TP2.',
+        },
+        'cem_power_monitor': {
+            'B1.11 bench trial. CEM main rails and optional AUX are sensed downstream of the shunts.':
+                f'B1.11 JC1. Sense {cem_rails} after the shunts.',
+        },
+    }
+    for name, notes in changes.items():
+        path = native.parent / (name + '.kicad_sch')
+        data = path.read_bytes()
+        for old, new in notes.items():
+            assert data.count(old.encode()) == 1
+            data = data.replace(old.encode(), new.encode())
+        if name == native.name:
+            data = annotate_sheet(name, data, [(x, y, 1.65, f'PAGE {n}') for n, x, y in (
+                (6, 224.79, 202), (7, 33.02, 202), (8, 224.79, 234),
+                (9, 33.02, 234), (10, 224.79, 66.04))])
+        path.write_bytes(data)
+
+
 def stage_schematics(native, populations, removed, added, revision='B1.10'):
     changed = set()
     for sheet in native.parent.glob('*.kicad_sch'):
@@ -129,6 +178,8 @@ def stage_schematics(native, populations, removed, added, revision='B1.10'):
                 text = text.replace(source, f'(text "{after}"', 1)
             sheet.write_text(text, encoding='utf-8', newline='\n')
     assert changed == removed | added
+    if revision == 'B1.11':
+        assembly_notes(native, populations)
 
 
 def stage_pcb(board, removed, added):
@@ -358,6 +409,7 @@ def build(cli, source, destination, work, *, timer=False, step_python=None, repo
                 (b'../a3-b1-bring-up.md', repo + b'docs/a3-b1-bring-up.md'),
                 (b'../bench-mechanical-design.md', repo + b'docs/bench-mechanical-design.md'),
                 (b'b1-cem-release-timer.md', repo + b'docs/manufacturing/b1-cem-release-timer.md'),
+                (b'b1-11-mini-startup.md', repo + b'docs/manufacturing/b1-11-mini-startup.md'),
                 (b'../data/b1-11-populations.json', b'Verification/populations.json'),
             ):
                 output['START-HERE.md'] = output['START-HERE.md'].replace(b'](' + old, b'](' + new)

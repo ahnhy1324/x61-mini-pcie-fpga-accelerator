@@ -723,6 +723,21 @@
         "quote_mpn": "RC0402FR-07470RL",
         "value": "470R"
       },
+      "R172": {
+        "fitted": true,
+        "quote_mpn": "ERJ-2RKF4643X",
+        "value": "464k 1%"
+      },
+      "R173": {
+        "fitted": true,
+        "quote_mpn": "RT0402BRD0757K6L",
+        "value": "57.6k 0.1%"
+      },
+      "R174": {
+        "fitted": true,
+        "quote_mpn": "RT0402BRD0710KL",
+        "value": "10k 0.1%"
+      },
       "R19": {
         "fitted": true,
         "quote_mpn": "RC0402FR-07470RL",
@@ -781,89 +796,42 @@
   },
   "B1": {
     "schematic_sources_sha256": {
-      "hardware/b1-12v-monitor/bench_hw.kicad_sym": "8b086aae3a655db1ac7d989d10f6c5a9e889485035ac4655055289e59a95cfb9",
-      "hardware/b1-12v-monitor/bench_power.kicad_sch": "139f4bc51f9446d530c7674769ffbcb76aa7ba85c9aa3c25800f60bd0094519f",
-      "hardware/b1-12v-monitor/cem_12v_monitor.kicad_sch": "e213bdf9ee42904a5f06822f60d0c131441ca55ba9a6a6323198bb1661dfa685",
-      "hardware/b1-12v-monitor/cem_fast_reset.kicad_sch": "93df11070729c6c9d27ef8f257dc59ebaa5402d74532c3490d2462dc746055af",
-      "hardware/b1-12v-monitor/cem_power_monitor.kicad_sch": "7416984e8e0ef6d1c1b18fcb0bc65b934f882f6984ece38fca04e7cd53644929",
-      "hardware/b1-12v-monitor/cem_source_power_good.kicad_sch": "dfdd357a2b4f6a925013cf37468039ceec4dbbe862d6a924358f714245d5a126",
-      "hardware/b1-12v-monitor/mini_power_monitor.kicad_sch": "e4f015fff4b7856a5f09fb082df56fe84d1df3745373d9705473bfcf8a443fa1",
-      "hardware/b1-12v-monitor/mini_socket.kicad_sch": "f6aebf5c1709c720b663c035dbb391e4419e6f349a6f712d9b08fd3ba4505cde",
-      "hardware/b1-12v-monitor/pcie_interface_bench.kicad_sch": "e4dc3f0ec400380c538555cd90d638fe3f690270d1d93353e7f63c29160e7713",
-      "hardware/b1-12v-monitor/pcie_socket.kicad_sch": "15b4214873a7e1c32afd51fd6b7172714715ca0470e612177332ce18e0948f23",
-      "hardware/b1-12v-monitor/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
-      "hardware/b1-12v-monitor/unused_connectors.kicad_sch": "f3b6c88395919c69911b07f12c4cb2ac486d21926084830266ffc4e25ad93c6a"
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/bench_hw.kicad_sym": "8b086aae3a655db1ac7d989d10f6c5a9e889485035ac4655055289e59a95cfb9",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/bench_power.kicad_sch": "7ae25459c2f86ad4ae9a9799a180a7fb7a2fdf3457a08a0127b1495d717a345d",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/cem_12v_monitor.kicad_sch": "ba26bb88e2a83d0f56f536ba7dc018ba72062df43c7e69ff6bfe28fa7ac93c3c",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/cem_fast_reset.kicad_sch": "4d08e65096ae9265c761a2e2a617eecef0397e935d89436757e32ab93035920e",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/cem_power_monitor.kicad_sch": "f0621773996aacec0006a760b38059c77c23fc5b1a68165f2ec84c79edc0b2a4",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/cem_source_power_good.kicad_sch": "fcb1cb975a2281344a629bdadf81dbd8fa3e4ee9665573d9522790d060ff2c0d",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/mini_power_monitor.kicad_sch": "d3309744d2438b06903575b40923c6dfd05c883a3d10bc42d9325d51181719f0",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/mini_socket.kicad_sch": "725db1e7aa3f3499dbd290cd6ec4e7b6caa2f000009d50c676ba2cb567a1e937",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_sch": "934d3830e30f1cc4de666a4d957d81217423714d215fb9c1d63e5f9ef12307ee",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_socket.kicad_sch": "7cccf837b0235da75367d8510c40d4c05ab2555727d1be7c7b70656818a06e5a",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/sym-lib-table": "ac9f143161954d5cfa99f8d7aa3c40956308f3476e20f5a9ae3913e87a107ae3",
+      "MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/unused_connectors.kicad_sch": "f75f3ea4162355e937d29fa28eb2e1f8f0765743941bc896f1b01972b6404d03"
     },
-    "pcb_sha256": "ab5038cf9df0e5d26f1a2d11e7296d35c073db231e70dccbb4cefe0bbaa9f67a",
-    "net_membership_sha256": "63e98137ee7920d8d5bfaa8eaba7f150b9069f3b19e972b5536821ef70769bd1",
-    "net_count": 191,
-    "netlist_source": "B1.10-CEM-ENGINEERING.zip:Verification/net.xml",
-    "revision": "B1.10",
+    "pcb_sha256": "fa614795abcb74e5a659f349f484b4de1e2f0d8e2652e0cce9cc9dc4f18187bb",
+    "net_membership_sha256": "d2965794ad72378b57cee4be6e3edfaed43329a399f61122b52e5ac40ebb93a3",
+    "net_count": 194,
+    "netlist_source": "B1.11-POPULATION-OPTIONS.zip:MINI-3V3-CEM-AUX/Verification/net.xml",
+    "revision": "B1.11 combined",
     "reset_timers_ms": {
-      "CEM_U5": [
-        160,
-        240
-      ],
-      "CEM_U12": [
-        180,
-        420
-      ],
-      "Mini_U6_1500pF_test": [
-        12,
-        24
-      ],
       "Mini_U6_5pct_cap_linear_screen": [
         11.4,
         25.2
       ]
     },
     "mini_uv_thresholds": {
-      "3.3V": {
-        "sense_divider_ohm": {
-          "R28": 4870.0,
-          "R29": 1000.0
-        },
-        "prior_trip_band_V": [
-          3.085722,
-          3.144487
-        ],
-        "corrected_trip_band_V": [
-          2.907566,
-          2.96263
-        ],
-        "socket_valid_lower_V": 3.003,
-        "static_recovery_margin_at_lower_limit_mV": 40.37,
-        "timer_may_start_below_valid_by_mV": 95.434
-      },
-      "1.5V": {
-        "sense_divider_ohm": {
-          "R30": 18000.0,
-          "R31": 10000.0
-        },
-        "prior_trip_band_V": [
-          1.442464,
-          1.467614
-        ],
-        "corrected_trip_band_V": [
-          1.388042,
-          1.412032
-        ],
-        "socket_valid_lower_V": 1.425,
-        "static_recovery_margin_at_lower_limit_mV": 12.968,
-        "timer_may_start_below_valid_by_mV": 36.958
-      },
-      "basis": {
-        "threshold_V": [
-          0.4975,
-          0.5025
-        ],
-        "input_leakage_A": [
-          -1.5e-08,
-          1.5e-08
-        ],
-        "resistor_fraction": 0.002625,
-        "scope": "DC component corners. Ramp, local ground offset, noise and receiver timing are measured."
-      }
+      "3V3_R28_R29_V": [
+        2.907566,
+        2.96263
+      ],
+      "3V3_R32_R31_V": [
+        0.992245,
+        1.007795
+      ],
+      "valid_min_V": 3.003,
+      "early_start_mV": 95.434,
+      "divider_error_fraction": 0.002625
     },
     "signal_paths": {
       "C_FAST_RAILS_OK": [
@@ -898,19 +866,14 @@
         "R47.1",
         "U9.7"
       ],
-      "C_RESTART_CT": [
-        "R51.2",
-        "U12.4"
-      ],
       "C_PI5_SENSE": [
         "R49.2",
         "R50.1",
         "U12.5"
       ],
       "C_RESTART_OK": [
-        "R52.2",
-        "U12.1",
-        "U13.6"
+        "U13.6",
+        "U22.6"
       ],
       "C_FAST_RELEASE": [
         "R53.1",
@@ -1024,6 +987,30 @@
         "JH1.5",
         "JM1.11"
       ],
+      "C_RESTART_POR_OK": [
+        "R52.2",
+        "U12.1",
+        "U22.1"
+      ],
+      "C_TIMER_SET": [
+        "R66.1",
+        "U22.3"
+      ],
+      "C_TIMER_DIV": [
+        "R67.2",
+        "R68.1",
+        "U22.4"
+      ],
+      "unconnected-(U12-CT-Pad4)": [
+        "U12.4"
+      ],
+      "M_MON_REF": [
+        "U6.10",
+        "U6.11",
+        "U6.12",
+        "U6.8",
+        "U6.9"
+      ],
       "M_DUT_WAKE_N": [
         "JM1.1",
         "R16.2",
@@ -1079,17 +1066,19 @@
       ],
       "PI5V_C": [
         "C29.1",
+        "C30.1",
         "JH2.1",
         "JH2.2",
         "R4.1",
         "R49.1",
-        "R51.1",
         "R52.1",
+        "R67.1",
         "U12.6",
         "U13.3",
         "U13.5",
         "U14.5",
         "U21.2",
+        "U22.5",
         "U7.14"
       ],
       "PI5V_M": [
@@ -1100,6 +1089,7 @@
       "GND": [
         "C12.2",
         "C29.2",
+        "C30.2",
         "R14.2",
         "R15.2",
         "R22.1",
@@ -1110,10 +1100,15 @@
         "R50.2",
         "R53.2",
         "R65.2",
+        "R66.2",
+        "R68.2",
         "U1.3",
         "U13.2",
         "U2.3",
         "U21.3",
+        "U22.2",
+        "U3.2",
+        "U6.17",
         "U6.6"
       ],
       "C_12V": [

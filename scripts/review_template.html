@@ -23,6 +23,24 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 #ntc-cam+div.mini-images{grid-template-columns:1fr}
 #ntc-cam+div.mini-images img{height:280px}
 #ntcArtworkView{min-width:110px}}
+main>details[id^="b1-"]{background:#fff;padding:16px;border:1px solid var(--line);border-radius:8px;scroll-margin-top:65px;margin:16px 0;word-break:keep-all;overflow-wrap:anywhere}
+main>details[id^="b1-"]>summary{font-size:18px;font-weight:700;cursor:pointer}
+main>details[id^="b1-"] :is(.gallery,.grid,.comparison-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+main>details[id^="b1-"] :is(.gallery,.grid,.comparison-grid) figure,main>details[id^="b1-"]>figure{margin:0;min-width:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+main>details[id^="b1-"] :is(.gallery,.grid,.comparison-grid) img,main>details[id^="b1-"]>figure img{display:block;width:100%;height:clamp(230px,29vw,390px);object-fit:contain;cursor:zoom-in}
+main>details[id^="b1-"] :is(.gallery,.grid,.comparison-grid) figcaption,main>details[id^="b1-"]>figure figcaption{padding:8px 12px;border-top:1px solid var(--line);color:var(--muted)}
+main>details[id^="b1-"] .viewer-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-height:0}
+main>details[id^="b1-"] select{width:auto;min-width:0;max-width:100%;padding:6px;margin:0}
+main>details[id^="b1-"]>figure figcaption a{display:inline-block;margin-inline-start:12px}
+#b1-11-cem-release>figure img,#b1-12v-monitor>figure img{height:clamp(260px,50vw,690px)}
+#b1-11-cem-release>figure,#b1-12v-monitor>figure{margin-bottom:16px}
+@media(max-width:700px){main>details[id^="b1-"] :is(.gallery,.grid,.comparison-grid,.mini-images){grid-template-columns:minmax(0,1fr)}
+main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;padding:10px}}
+#b1-mini-startup{margin:20px 0;padding:14px 0;background:#fff;border-top:1px solid var(--line);scroll-margin-top:65px}
+#b1-mini-startup h3{font-size:19px;margin:0 0 6px}
+#b1-mini-startup figure{margin:14px auto;max-width:1100px}
+#b1-mini-startup img{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:5px}
+#b1-mini-startup figcaption{padding:8px 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -64,6 +82,11 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토할 Type VII 63곳의 위치" data-zoom="NTC · 충전 비아 63곳의 층별 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">3 mil 미달 위치 63곳 · 좌표, 부품 핀, 층별 계산값 CSV</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="TH1과 U1 온도 및 전원 허가 측정 위치" data-zoom="NTC · 열 보호 측정점"><figcaption><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">열 시험 · 온도와 전원 허가 측정점</a></figcaption></figure>
 </div>
+<details class="summary-card" id="a3-r173" open>
+<summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
+<figure style="margin:0 auto;max-width:960px"><img style="display:block;width:100%;height:auto;cursor:zoom-in" src="a3-ntc-push-pull/A3-NTC-R173-rework.svg" alt="하면에서 본 R173과 인접한 C151·U45·R174의 마스크 개구와 STEP 부품 외곽" data-zoom="A3 NTC · 하면 R173 교체 위치"><figcaption style="padding:10px">USB-C를 위쪽으로 두고 하면에서 보면 R173은 왼쪽 가장자리의 세로 0402입니다. 57.6 kΩ에서 시작합니다. 접합 온도 여유를 확인한 뒤 71.5 kΩ을 시험합니다.</figcaption></figure>
+<div class="card-note"><a href="../docs/manufacturing/a3-ntc-r173-rework.md">저항 교체 작업표</a><a href="a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip">교체용 자재표·KiCad·열 시험 양식</a><a href="../docs/data/a3-ntc-r173-rework.json">형상과 온도 검증</a></div>
+</details>
 <details class="summary-card" id="a3-ntc-ftdi">
 <summary class="card-note">외부 USB 시험판의 FT232H 필터 옵션</summary>
 <div class="mini-images">
@@ -185,16 +208,24 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="b1-12v-monitor/mechanics/assembly-mini.step.zip">A3 NTC 장착 STEP</a><a href="b1-12v-monitor/mechanics/assembly-cem.step.zip">CEM 전체 조립 STEP</a><a href="b1-12v-monitor/mechanics/mechanics.json">체결·센서·베이스와 FFC 치수</a><a href="../docs/data/a3-ntc-b1-10-interface.json">A3·B1.10 핀 대조</a></div>
 </details>
 <details id="b1-11-cem-release" open>
-<summary>B1.11 벤치 · 일반 PCIe 리셋 해제</summary>
-<p>U12와 U22의 해제 경로는 계산상 131.17–159.32 ms입니다. 4층 PCB에서 전원 상실 시의 빠른 리셋과 기존 PCIe·REFCLK 배선을 유지했습니다. Pi 5의 첫 링크와 전원 복귀는 초도품에서 확인합니다.</p>
+<summary>B1.11 벤치 · 일반 PCIe 리셋과 Mini 냉간 기동</summary>
+<div class="viewer-top"><label for="bench111Assembly">조립 선택</label><select id="bench111Assembly"></select><label for="bench111View">회로도 시트</label><select id="bench111View"></select><a href="#b1-mini-startup">측정 위치와 시간 비교</a></div>
+<figure><img id="bench111Image" alt=""><figcaption id="bench111Caption"></figcaption></figure>
+<p>일반 PCIe 소켓의 U12와 U22 해제 경로는 계산상 131.17–159.32 ms입니다. Mini 소켓은 U6와 C12로 지연을 정합니다. Pi 5의 첫 링크와 전원 복귀는 초도품에서 확인합니다.</p>
 <div class="gallery">
 <figure><img src="b1-cem-release-timer/B1.11-top.png" alt="B1.11 상면과 우측 상단 리셋 타이머" data-zoom="B1.11 상면"><figcaption>상면 · U22와 소켓</figcaption></figure>
 <figure><img src="b1-cem-release-timer/B1.11-bottom.png" alt="B1.11 하면과 타이머의 R66" data-zoom="B1.11 하면"><figcaption>하면 · 타이머 저항 R66</figcaption></figure>
 <figure><img src="b1-cem-release-timer/B1.11-CAM-timer.png" alt="타이머 영역의 상면, 하면과 In2 제조 거버" data-zoom="B1.11 타이머 CAM"><figcaption>타이머 주변 Gerber · 상면, 하면, In2</figcaption></figure>
 <figure><img src="b1-cem-release-timer/B1.11-combined-stencil.png" alt="기본형과 B1.11 통합 실장의 R30·R32, R35·R33, R46·R47 상면 페이스트 비교" data-zoom="B1.11 통합 실장 스텐실"><figcaption>기본형과 통합 실장의 상면 스텐실</figcaption></figure>
 </div>
-<div class="card-note"><a href="b1-cem-release-timer/B1.11-schematic.pdf#page=8">회로도 8쪽 · 리셋</a><a href="b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip">KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-cem-release-timer.md">시간 계산과 초도 시험</a><a href="../docs/data/b1-11-cem-release-timer.json">검증 데이터</a></div>
+<div class="card-note"><a href="b1-cem-release-timer/B1.11-schematic.pdf#page=8">기본형 회로도 8쪽 · 리셋</a><a href="b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip">기본형 KiCad·Gerber·Drill·BOM·CPL·STEP</a><a href="../docs/manufacturing/b1-cem-release-timer.md">시간 계산과 초도 시험</a><a href="../docs/data/b1-11-cem-release-timer.json">검증 데이터</a></div>
 <div class="card-note"><a href="b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip">Mini 3.3 V · CEM AUX · 통합 실장 ZIP</a><a href="../docs/manufacturing/b1-11-populations.md">옵션별 전원 연결표</a><a href="../docs/data/a3-ntc-b1-11-interface.json">A3–B1.11 핀 대조</a></div>
+<article id="b1-mini-startup">
+<h3>Mini 냉간 기동 · 지그 C12 한 개로 리셋 지연 비교</h3>
+<p>통합 실장 1.5 nF로 시작합니다. R18.1과 TP1보다 <strong>R27.2가 늦게 올라올 때</strong> 지그의 C12만 10 nF로 바꿔 비교합니다. DUT 전원이 먼저 올라와 U6가 이미 준비된 경우에는 Pi가 해제 시점을 결정할 수 있습니다.</p>
+<figure><img src="b1-cem-release-timer/B1.11-Mini-startup.png" alt="지그 U6 지연과 두 A3 조립의 기동 시간 비교, Gerber 상면의 R18·R27 측정 패드와 C12" data-zoom="B1.11 Mini · C12와 U3 입력 세 곳"><figcaption>계산 예에서 10 nF와 A3 1 nF 조합은 Detect 시한까지 4.70 ms가 남습니다. U6가 9.54 ms 일찍 시작하면 4.84 ms가 부족합니다. 실제 X61의 리셋과 링크는 미측정입니다.</figcaption></figure>
+<div class="card-note"><a href="b1-cem-release-timer/B1.11-MINI-10NF-TRIAL.zip">10 nF 시험용 KiCad·회로도·제조 ZIP</a><a href="../docs/manufacturing/b1-11-mini-startup.md">지그 교체 절차와 계산</a><a href="../docs/data/b1-11-mini-startup.json">Gerber·STEP·기동 검증</a><a href="../docs/a3-b1-bring-up.md#시간-기록과-판정">파형 CSV 판정</a></div>
+</article>
 <div class="gallery">
 <figure><img src="b1-cem-release-timer/mechanics/assembly-mini-oblique.png" alt="B1.11 통합 실장과 Pi 5, 장착된 A3 NTC" data-zoom="B1.11 Mini 전체 조립"><figcaption>Mini · A3 NTC 장착</figcaption></figure>
 <figure><img src="b1-cem-release-timer/mechanics/assembly-cem-oblique.png" alt="B1.11 통합 실장과 Pi 5, 일반 PCIe 지지 브래킷" data-zoom="B1.11 일반 PCIe 전체 조립"><figcaption>일반 PCIe · 반투명 카드는 공간 확인용</figcaption></figure>
@@ -330,7 +361,7 @@ function showNtcArtwork(){
 options($('ntcArtworkView'),review.ntcArtwork,layer=>layer.label);
 $('ntcArtworkView').addEventListener('change',showNtcArtwork);
 showNtcArtwork();
-function wireSchematicViewer(prefix, project, defaultPage) {
+function wireSchematicViewer(prefix, project, defaultPage, variants) {
   const select=$(prefix+'View');
   options(select,project.pages,page=>String(page.page).padStart(2,'0')+' · '+page.title);
   select.value=String(defaultPage-1);
@@ -340,10 +371,16 @@ function wireSchematicViewer(prefix, project, defaultPage) {
     $(prefix+'Caption').innerHTML=escapeHTML(page.role)+' '+link(project.pdf+'#page='+page.page,'이 페이지 PDF')+link(page.source,page.sourceLabel);
   }
   select.addEventListener('change',show);
+  if(variants){
+    const choose=$(prefix+'Assembly');
+    options(choose,variants,variant=>variant.title);
+    choose.addEventListener('change',()=>{project=variants[Number(choose.value)];show()});
+  }
   show();
 }
 wireSchematicViewer('currentSchematic',cardSheets,1);
 wireSchematicViewer('currentBenchSchematic',review.currentBenchSchematics,10);
+wireSchematicViewer('bench111',review.bench111Schematics[0],7,review.bench111Schematics);
 function showCardArtwork(){
   const artwork=cardArtwork[Number($('currentArtworkView').value)];
   setImage('currentArtworkImage',artwork.path,'저상형 A3 · '+artwork.label);

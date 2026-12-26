@@ -1,0 +1,1125 @@
+{
+  "schematic_sheets": 10,
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "schematic_parity": 0,
+  "nets": 194,
+  "fitted": 127,
+  "unchanged_pad_assignments": 646,
+  "C12": {
+    "from": [
+      "1500pF 50V C0G 5%",
+      "C0603C152J5GACTU"
+    ],
+    "to": [
+      "10nF 25V C0G 1%",
+      "C0603C103F3GACTU"
+    ],
+    "placement": {
+      "Ref": "C12",
+      "Val": "10nF 25V C0G 1%",
+      "Package": "C_0603_1608Metric",
+      "PosX": "109.750000",
+      "PosY": "-159.400000",
+      "Rot": "0.000000",
+      "Side": "top"
+    }
+  },
+  "cards": {
+    "1nF": {
+      "package": "A3-NTC-FIRST-ARTICLE-RFQ.zip",
+      "nets": 429,
+      "fitted": 286,
+      "C140_C143_C146": {
+        "fitted": true,
+        "quote_mpn": "GRM0335C1H102JE01D",
+        "value": "1n 50V C0G 5%"
+      },
+      "timer_model_ms": {
+        "u20_protected_input_C_nF": 2.2,
+        "u20_input_model_min_ms": 6.95728,
+        "u20_input_model_max_ms": 12.425957617021279,
+        "u20_io_ct1_model_max_ms": 5.576686530612245,
+        "u20_aux_group_ct_model_max_ms": 5.813992340425533,
+        "u8_max_ms": 1.75,
+        "u43_estimated_max_ms": 7.61,
+        "u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms": [
+          9.590909090909092,
+          4.632231404958678,
+          4.632231404958678
+        ],
+        "u43_nominal_estimate_ms": 5.662650602409639,
+        "stages_after_input_ok_model_ms": 20.75067887103778,
+        "aligned_start_analog_comparison_ms": 33.17663648805906,
+        "aligned_start_with_later_u20_offset_sensitivity_ms": 34.17663648805906,
+        "flash_payload_only_example_ms": [
+          22.429435483870968,
+          27.318548387096772
+        ],
+        "power_to_payload_aligned_start_example_ms": [
+          56.60607197193003,
+          61.49518487515583
+        ],
+        "detect_budget_remaining_at_illustrative_host_perst_ms": {
+          "1": [
+            -40.495185,
+            -35.606072
+          ],
+          "100": [
+            58.504815,
+            63.393928
+          ]
+        },
+        "ntc_thermal_fixed_rail_path_model_ms": 2.1541607354553203,
+        "parallel_input_release_model_ms": 12.425957617021279,
+        "lattice_tICFG_full_addition_sensitivity_ms": [
+          89.606072,
+          94.495185
+        ],
+        "earliest_host_perst_for_payload_with_20ms_window_example_ms": [
+          36.606072,
+          41.495185
+        ],
+        "board_model_scope": "Aligned, stationary supply. Excludes actual rail ramps, part propagation, configuration startup clocks and link readiness. The separate 33 ms example adds Lattice tICFG in full as a sensitivity case without assuming measured overlap."
+      },
+      "A3_edge_contacts": 52,
+      "B1_socket_and_power_pads": 258
+    },
+    "330pF": {
+      "package": "A3-NTC-330PF-TIMING-TRIAL.zip",
+      "nets": 429,
+      "fitted": 286,
+      "C140_C143_C146": {
+        "fitted": true,
+        "quote_mpn": "GRM0335C1E331GA01D",
+        "value": "330p 25V C0G 2%"
+      },
+      "timer_model_ms": {
+        "u20_protected_input_C_nF": 2.2,
+        "u20_input_model_min_ms": 6.95728,
+        "u20_input_model_max_ms": 12.425957617021279,
+        "u20_io_ct1_model_max_ms": 1.7878163510204084,
+        "u20_aux_group_ct_model_max_ms": 1.8638936425531918,
+        "u8_max_ms": 1.75,
+        "u43_estimated_max_ms": 7.61,
+        "u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms": [
+          9.590909090909092,
+          1.8636363636363638,
+          1.8636363636363638
+        ],
+        "u43_nominal_estimate_ms": 5.662650602409639,
+        "stages_after_input_ok_model_ms": 13.0117099935736,
+        "aligned_start_analog_comparison_ms": 25.43766761059488,
+        "aligned_start_with_later_u20_offset_sensitivity_ms": 26.43766761059488,
+        "flash_payload_only_example_ms": [
+          22.429435483870968,
+          27.318548387096772
+        ],
+        "power_to_payload_aligned_start_example_ms": [
+          48.86710309446585,
+          53.756215997691655
+        ],
+        "detect_budget_remaining_at_illustrative_host_perst_ms": {
+          "1": [
+            -32.756216,
+            -27.867103
+          ],
+          "100": [
+            66.243784,
+            71.132897
+          ]
+        },
+        "ntc_thermal_fixed_rail_path_model_ms": 2.1541607354553203,
+        "parallel_input_release_model_ms": 12.425957617021279,
+        "lattice_tICFG_full_addition_sensitivity_ms": [
+          81.867103,
+          86.756216
+        ],
+        "earliest_host_perst_for_payload_with_20ms_window_example_ms": [
+          28.867103,
+          33.756216
+        ],
+        "board_model_scope": "Aligned, stationary supply. Excludes actual rail ramps, part propagation, configuration startup clocks and link readiness. The separate 33 ms example adds Lattice tICFG in full as a sensitivity case without assuming measured overlap."
+      },
+      "A3_edge_contacts": 52,
+      "B1_socket_and_power_pads": 258
+    }
+  },
+  "fabrication": {
+    "identical_gerbers": 11,
+    "identical_drill_maps": 2,
+    "ipc_from_board_and_gerber_masks": {
+      "records": 1005,
+      "by_type": {
+        "via": 346,
+        "smd_pad": 472,
+        "npth": 10,
+        "through_pad": 177
+      },
+      "unique_net_groups": 194,
+      "via_soldermask_codes_verified_against_gerber": {
+        "S3": 346
+      }
+    },
+    "channels": {
+      "paths": {
+        "M_HOST_TX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.10",
+              "to": "JM1.33",
+              "track_length_mm": 46.6362866,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.6362866,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.11",
+              "to": "JM1.31",
+              "track_length_mm": 46.6362876,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.6362876,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-06
+        },
+        "M_HOST_RX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.7",
+              "to": "JM1.25",
+              "track_length_mm": 47.584452,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    81.1,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    79.25,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                },
+                {
+                  "signal_mm": [
+                    83.0,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    83.801043,
+                    138.597488
+                  ],
+                  "center_spacing_mm": 0.943
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.0522774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.4292258,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.052126,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.8",
+              "to": "JM1.23",
+              "track_length_mm": 47.5844522,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    82.2,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    81.4,
+                    137.6
+                  ],
+                  "center_spacing_mm": 0.9434
+                },
+                {
+                  "signal_mm": [
+                    81.9,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    83.75,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.0522774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.4292259,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.0521259,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.4",
+              "to": "JM1.13",
+              "track_length_mm": 40.6362856,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.6362856,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.5",
+              "to": "JM1.11",
+              "track_length_mm": 40.6362857,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.6362857,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "C_HOST_TX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.10",
+              "to": "JC1.B14",
+              "track_length_mm": 73.1891916,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    174.6,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    175.919238,
+                    149.919238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.0339654,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4765347,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.11",
+              "to": "JC1.B15",
+              "track_length_mm": 73.1891903,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    175.4,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    176.3,
+                    149.0
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.0339641,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4765349,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.3e-06
+        },
+        "C_HOST_RX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.7",
+              "to": "JC1.A16",
+              "track_length_mm": 49.3789305,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.3789305,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.8",
+              "to": "JC1.A17",
+              "track_length_mm": 49.3789319,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.3789319,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.4e-06
+        },
+        "C_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH2.4",
+              "to": "JC1.A13",
+              "track_length_mm": 42.9328907,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    171.6,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    170.7,
+                    153.3
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.7776645,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4771223,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.5",
+              "to": "JC1.A14",
+              "track_length_mm": 42.9328908,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    172.4,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    171.080761,
+                    154.219238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.7776646,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4771223,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_USB": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JU1.3",
+              "to": "JM1.38",
+              "track_length_mm": 31.3808255,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.3808255,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1014076,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JU1.2",
+              "to": "JM1.36",
+              "track_length_mm": 31.3808261,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.3808261,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1014072,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 5e-07
+        }
+      },
+      "ffc_ground_paths": {
+        "JH1": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              79.25,
+              152.25
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              80.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              82.25,
+              150.05
+            ]
+          },
+          "12": {
+            "length_mm": 1.1,
+            "via_mm": [
+              83.75,
+              152.25
+            ]
+          }
+        },
+        "JH2": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              171.25,
+              150.05
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              172.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              174.25,
+              152.25
+            ]
+          },
+          "12": {
+            "length_mm": 1.3179899,
+            "via_mm": [
+              175.919238,
+              149.919238
+            ]
+          }
+        }
+      },
+      "cem_direct_ground_barrels": [
+        "A12",
+        "A18",
+        "B16"
+      ],
+      "refclk_windows": [
+        {
+          "signal": "M_CLK_N",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.5375,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "M_CLK_P",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.8625,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_N",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            143.8375
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_P",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            144.1625
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        }
+      ],
+      "launch_exclusions_mm": {
+        "signal_via_radius": 0.8,
+        "signal_pad_radius": 1.6
+      }
+    }
+  },
+  "step": {
+    "component_models": 127,
+    "board_bounds_mm": [
+      60.0,
+      -168.0,
+      0.0,
+      210.0,
+      -60.0,
+      1.4942
+    ],
+    "added_models": {}
+  },
+  "probe_map": {
+    "F_Cu": {
+      "R18.1": {
+        "xy_mm": [
+          86.075,
+          142.8
+        ],
+        "net": "M_PI_PERST_N",
+        "mask_open": true,
+        "paste": true
+      },
+      "TP1.1": {
+        "xy_mm": [
+          112.0,
+          106.0
+        ],
+        "net": "M_PWR_EN",
+        "mask_open": true,
+        "paste": false
+      },
+      "R27.2": {
+        "xy_mm": [
+          103.625,
+          156.18
+        ],
+        "net": "M_RAILS_OK",
+        "mask_open": true,
+        "paste": true
+      },
+      "TP2.1": {
+        "xy_mm": [
+          117.0,
+          106.0
+        ],
+        "net": "M_PERST_N",
+        "mask_open": true,
+        "paste": false
+      },
+      "TP9.1": {
+        "xy_mm": [
+          116.0,
+          94.0
+        ],
+        "net": "M_3V3",
+        "mask_open": true,
+        "paste": false
+      },
+      "C12.1": {
+        "xy_mm": [
+          108.975,
+          159.4
+        ],
+        "net": "M_RST_DELAY",
+        "mask_open": true,
+        "paste": true
+      },
+      "C12.2": {
+        "xy_mm": [
+          110.525,
+          159.4
+        ],
+        "net": "GND",
+        "mask_open": true,
+        "paste": true
+      },
+      "R32.1": {
+        "xy_mm": [
+          110.275,
+          150.05
+        ],
+        "net": "M_3V3",
+        "mask_open": true,
+        "paste": true
+      },
+      "R32.2": {
+        "xy_mm": [
+          108.625,
+          150.05
+        ],
+        "net": "M_SENSE_1V5",
+        "mask_open": true,
+        "paste": true
+      },
+      "R30.1": {
+        "xy_mm": [
+          106.0,
+          152.35
+        ],
+        "net": "M_1V5",
+        "mask_open": true,
+        "paste": false
+      },
+      "R30.2": {
+        "xy_mm": [
+          107.65,
+          152.35
+        ],
+        "net": "M_SENSE_1V5",
+        "mask_open": true,
+        "paste": false
+      },
+      "U6.7": {
+        "xy_mm": [
+          107.25,
+          156.9
+        ],
+        "net": "M_RST_DELAY",
+        "mask_open": true,
+        "paste": true
+      },
+      "R19.1": {
+        "xy_mm": [
+          90.875,
+          152.15
+        ],
+        "net": "M_PERST_N",
+        "mask_open": true,
+        "paste": true
+      }
+    },
+    "RT_segments": [
+      [
+        107.25,
+        156.9,
+        107.25,
+        157.9,
+        0.18
+      ],
+      [
+        107.25,
+        157.9,
+        108.75,
+        159.4,
+        0.18
+      ],
+      [
+        108.75,
+        159.4,
+        108.975,
+        159.4,
+        0.18
+      ]
+    ],
+    "RT_length_mm": 3.34632
+  },
+  "comparison": {
+    "thresholds": {
+      "3V3_R28_R29_V": [
+        2.907566,
+        2.96263
+      ],
+      "3V3_R32_R31_V": [
+        0.992245,
+        1.007795
+      ],
+      "valid_min_V": 3.003,
+      "early_start_mV": 95.434,
+      "divider_error_fraction": 0.002625
+    },
+    "timer_by_pF": {
+      "1500": {
+        "extrapolated_ms": [
+          11.4,
+          25.2
+        ],
+        "nominal_83pF_per_ms": 18.0723,
+        "initial_tolerance": 0.05,
+        "Pi_remaining_at_aligned_late_ms": 174.8,
+        "assembled_option": true
+      },
+      "10000": {
+        "extrapolated_ms": [
+          79.2,
+          161.6
+        ],
+        "nominal_83pF_per_ms": 120.4819,
+        "initial_tolerance": 0.01,
+        "Pi_remaining_at_aligned_late_ms": 38.4,
+        "assembled_option": true
+      },
+      "12000": {
+        "extrapolated_ms": [
+          95.04,
+          193.92
+        ],
+        "nominal_83pF_per_ms": 144.5783,
+        "initial_tolerance": 0.01,
+        "Pi_remaining_at_aligned_late_ms": 6.08,
+        "assembled_option": false
+      }
+    },
+    "cases": {
+      "aligned_control": {
+        "B1_C12_pF": 1500,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": [
+          11.4,
+          25.2
+        ],
+        "Pi_remaining_after_latest_release_ms": 174.8,
+        "earliest_clock_setup_margin_ms": 11.3,
+        "earliest_power_setup_margin_ms": 10.4,
+        "1nF": {
+          "to_PERST_with_full_init_ms": -83.095185,
+          "to_PERST_plus_20_payload_only_ms": -30.095185,
+          "to_PERST_plus_20_with_full_init_ms": -63.095185
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": -75.356216,
+          "to_PERST_plus_20_payload_only_ms": -22.356216,
+          "to_PERST_plus_20_with_full_init_ms": -55.356216
+        }
+      },
+      "aligned_trial": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": [
+          79.2,
+          161.6
+        ],
+        "Pi_remaining_after_latest_release_ms": 38.4,
+        "earliest_clock_setup_margin_ms": 79.1,
+        "earliest_power_setup_margin_ms": 78.2,
+        "1nF": {
+          "to_PERST_with_full_init_ms": -15.295185,
+          "to_PERST_plus_20_payload_only_ms": 37.704815,
+          "to_PERST_plus_20_with_full_init_ms": 4.704815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": -7.556216,
+          "to_PERST_plus_20_payload_only_ms": 45.443784,
+          "to_PERST_plus_20_with_full_init_ms": 12.443784
+        }
+      },
+      "slow_ramp_trial": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": -9.5434,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": [
+          69.6566,
+          152.0566
+        ],
+        "Pi_remaining_after_latest_release_ms": 47.9434,
+        "earliest_clock_setup_margin_ms": 69.5566,
+        "earliest_power_setup_margin_ms": 68.6566,
+        "1nF": {
+          "to_PERST_with_full_init_ms": -24.838585,
+          "to_PERST_plus_20_payload_only_ms": 28.161415,
+          "to_PERST_plus_20_with_full_init_ms": -4.838585
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": -17.099616,
+          "to_PERST_plus_20_payload_only_ms": 35.900384,
+          "to_PERST_plus_20_with_full_init_ms": 2.900384
+        }
+      },
+      "late_refclk_trial": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 80,
+        "socket_release_ms": [
+          79.2,
+          161.6
+        ],
+        "Pi_remaining_after_latest_release_ms": 38.4,
+        "earliest_clock_setup_margin_ms": -0.9,
+        "earliest_power_setup_margin_ms": 78.2,
+        "1nF": {
+          "to_PERST_with_full_init_ms": -15.295185,
+          "to_PERST_plus_20_payload_only_ms": 37.704815,
+          "to_PERST_plus_20_with_full_init_ms": 4.704815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": -7.556216,
+          "to_PERST_plus_20_payload_only_ms": 45.443784,
+          "to_PERST_plus_20_with_full_init_ms": 12.443784
+        }
+      },
+      "prepowered_control": {
+        "B1_C12_pF": 1500,
+        "Pi_RST_B_ms": 300,
+        "PWR_EN_ms": 298,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 299,
+        "socket_release_ms": [
+          300,
+          300
+        ],
+        "Pi_remaining_after_latest_release_ms": 200.0,
+        "earliest_clock_setup_margin_ms": 0.9,
+        "earliest_power_setup_margin_ms": 299,
+        "1nF": {
+          "to_PERST_with_full_init_ms": 205.504815,
+          "to_PERST_plus_20_payload_only_ms": 258.504815,
+          "to_PERST_plus_20_with_full_init_ms": 225.504815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": 213.243784,
+          "to_PERST_plus_20_payload_only_ms": 266.243784,
+          "to_PERST_plus_20_with_full_init_ms": 233.243784
+        }
+      },
+      "prepowered_trial": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 300,
+        "PWR_EN_ms": 298,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 299,
+        "socket_release_ms": [
+          300,
+          300
+        ],
+        "Pi_remaining_after_latest_release_ms": 200.0,
+        "earliest_clock_setup_margin_ms": 0.9,
+        "earliest_power_setup_margin_ms": 299,
+        "1nF": {
+          "to_PERST_with_full_init_ms": 205.504815,
+          "to_PERST_plus_20_payload_only_ms": 258.504815,
+          "to_PERST_plus_20_with_full_init_ms": 225.504815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": 213.243784,
+          "to_PERST_plus_20_payload_only_ms": 266.243784,
+          "to_PERST_plus_20_with_full_init_ms": 233.243784
+        }
+      },
+      "late_enable_trial": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 30,
+        "PWR_EN_ms": 170,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 29,
+        "socket_release_ms": [
+          170,
+          170
+        ],
+        "Pi_remaining_after_latest_release_ms": 60.0,
+        "earliest_clock_setup_margin_ms": 140.9,
+        "earliest_power_setup_margin_ms": 169,
+        "1nF": {
+          "to_PERST_with_full_init_ms": 75.504815,
+          "to_PERST_plus_20_payload_only_ms": 128.504815,
+          "to_PERST_plus_20_with_full_init_ms": 95.504815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": 83.243784,
+          "to_PERST_plus_20_payload_only_ms": 136.243784,
+          "to_PERST_plus_20_with_full_init_ms": 103.243784
+        }
+      },
+      "missing_pi_request": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": null,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": null
+      },
+      "missing_enable": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": null,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": null
+      },
+      "missing_rail_ok": {
+        "B1_C12_pF": 10000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": null,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": null
+      },
+      "cap_only_12nF": {
+        "B1_C12_pF": 12000,
+        "Pi_RST_B_ms": 0,
+        "PWR_EN_ms": 0,
+        "U6_start_ms": 0,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": [
+          95.04,
+          193.92
+        ],
+        "Pi_remaining_after_latest_release_ms": 6.08,
+        "earliest_clock_setup_margin_ms": 94.94,
+        "earliest_power_setup_margin_ms": 94.04,
+        "1nF": {
+          "to_PERST_with_full_init_ms": 0.544815,
+          "to_PERST_plus_20_payload_only_ms": 53.544815,
+          "to_PERST_plus_20_with_full_init_ms": 20.544815
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": 8.283784,
+          "to_PERST_plus_20_payload_only_ms": 61.283784,
+          "to_PERST_plus_20_with_full_init_ms": 28.283784
+        }
+      },
+      "mini_spec_example": {
+        "B1_C12_pF": null,
+        "Pi_RST_B_ms": null,
+        "PWR_EN_ms": null,
+        "U6_start_ms": null,
+        "REFCLK_valid_ms": 0,
+        "socket_release_ms": [
+          1,
+          1
+        ],
+        "earliest_clock_setup_margin_ms": 0.9,
+        "earliest_power_setup_margin_ms": 0,
+        "1nF": {
+          "to_PERST_with_full_init_ms": -93.495185,
+          "to_PERST_plus_20_payload_only_ms": -40.495185,
+          "to_PERST_plus_20_with_full_init_ms": -73.495185
+        },
+        "330pF": {
+          "to_PERST_with_full_init_ms": -85.756216,
+          "to_PERST_plus_20_payload_only_ms": -32.756216,
+          "to_PERST_plus_20_with_full_init_ms": -65.756216
+        }
+      }
+    },
+    "measured": false,
+    "X61_CN10_release_ms": null,
+    "scope": "Illustrative stable inputs and common TP9 time zero. C12 extrapolation excludes leakage, temperature and propagation. No measured FPGA DONE, Detect or training. The ramp example shifts U6 only. Pi wait is a driver comparison, not a PCIe limit."
+  }
+}
