@@ -2,13 +2,13 @@
 
 ## A3 NTC 초도판
 
-[입력 전원 수정](manufacturing/a3-ntc-vin.md) 후 5,178개 선분 중 각도 예외는 221개다. VIN_PROTECTED의 34개 예외는 모두 해소했다. 일반 신호 중 폭 0.127 mm 이하인 선분은 모두 수평·수직·45° 범위에 들어온다. 예외 중 12개는 고속선이며 209개는 폭이 0.127 mm를 넘는다. [외층 거버 네 곳 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [현행 좌표](data/a3-ntc-track-angles.json)
+[PCIe와 접지 수정](manufacturing/a3-ntc-returns.md) 후 **4,935개 중 각도 예외 0개**다. 4,818개는 수평·수직·45° 좌표에 정확히 맞고 117개는 정수 좌표 반올림으로 1 nm 차이가 난다. 별도로 거버를 확대해 직각에 가깝게 보이던 HOST_TX_N과 REFCLK_P의 짧은 모서리를 다시 그렸다. [PCIe 전후](../review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 접지 전후](../review/a3-ntc-push-pull/A3-NTC-returns.png) · [각도 검사](data/a3-ntc-track-angles.json) · [정수 좌표와 연결 검사](data/a3-ntc-returns.json)
 
 ### 앞선 내층과 중복 배선 수정
 
 [서측 전원과 주변 신호](manufacturing/a3-ntc-west.md)에서 161개 선분을 60개와 전원 동박 영역 7개로 다시 그렸다. 새 선분은 전부 수평·수직·45°이며 25개 각도 예외를 해소했다. [수정 전후 Gerber](../review/a3-ntc-push-pull/A3-NTC-west.png)
 
-이후 [전 층의 중복과 길이 0 트랙](manufacturing/a3-ntc-west.md#전-층-트랙-중복-및-선폭-재검사)을 정리했다. 당시 하면 Gerber는 1,423개 선분이었다. 현행 하면은 1,419개다. 358개 각도 예외의 좌표와 개수는 이 정리에서 유지됐다.
+이후 [전 층의 중복과 길이 0 트랙](manufacturing/a3-ntc-west.md#전-층-트랙-중복-및-선폭-재검사)을 정리했다. 당시 하면 Gerber는 1,423개 선분이었다. 현행 하면은 1,393개다. 358개 각도 예외의 좌표와 개수는 이 정리에서 유지됐다.
 
 ### 앞선 하면 JTAG와 C144 수정
 
@@ -30,9 +30,9 @@ U16·R62와 C144 주변의 하면 배선을 다시 그렸다. U16.1의 비아 �
 
 ### 전체 각도 검사의 범위
 
-패드·비아 중심 및 분기를 제외하고 두 선분이 같은 좌표에서 만나는 곳에서 45.1°를 넘는 굽힘은 **2 → 0곳**이다. 별도로 개별 직선의 ΔX, ΔY, |ΔX−ΔY| 중 최솟값이 0.002 mm를 초과하는 선분은 상단 전원 수정 전 398개, 이후 393개, 하면 수정 후 383개, 서측 전원 수정 후 358개, [내층 재배선](manufacturing/a3-ntc-inner-width.md) 후 337개, [외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 255개, 입력 전원 수정 후 **221개**다. 해당 선분은 F.Cu 75개, In2 17개, In3 8개, In5 7개, B.Cu 114개다. In1·In4·In6은 0개다. 117개는 0.5 mm 이내이며 최장 선분은 B.Cu GND의 0.9962 mm다. 남은 구간에는 차동쌍 접점 인입이 포함된다. 기계적으로 꺾으면 선간격과 길이차도 바뀌므로 좌표별로 검토한다.
+패드·비아 중심 및 분기를 제외하고 두 선분이 같은 좌표에서 만나는 곳에서 45.1°를 넘는 굽힘은 **2 → 0곳**이다. 별도로 개별 직선의 ΔX, ΔY, |ΔX−ΔY| 중 최솟값이 0.002 mm를 초과하는 선분은 상단 전원 수정 전 398개, 이후 393개, 하면 수정 후 383개, 서측 전원 수정 후 358개, [내층 재배선](manufacturing/a3-ntc-inner-width.md) 후 337개, [외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 255개, [입력 전원 수정](manufacturing/a3-ntc-vin.md) 후 221개, PCIe와 접지 수정 후 **0개**다. 최종 확인에는 별도로 PCB 직선 좌표의 정수 nm 값을 사용했다.
 
-[현행 전원 확대](../review/a3-ntc-push-pull/A3-NTC-vin.png) · [앞선 외층 확대](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [이전 JTAG 수정 단계](../review/a3-ntc-push-pull/A3-NTC-jtag.png) · [당시 경로·간격·기준면](data/a3-ntc-jtag.json) · [전체 각도 예외 좌표](data/a3-ntc-track-angles.json) · [층별 Gerber와 드릴](../review/index.html#ntc-cam)
+[현행 전원 확대](../review/a3-ntc-push-pull/A3-NTC-returns.png) · [앞선 입력 전원 수정](../review/a3-ntc-push-pull/A3-NTC-vin.png) · [앞선 외층 확대](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [이전 JTAG 수정 단계](../review/a3-ntc-push-pull/A3-NTC-jtag.png) · [당시 경로·간격·기준면](data/a3-ntc-jtag.json) · [전체 각도 예외 좌표](data/a3-ntc-track-angles.json) · [층별 Gerber와 드릴](../review/index.html#ntc-cam)
 
 ## 이전 A3 SPI 비교판
 

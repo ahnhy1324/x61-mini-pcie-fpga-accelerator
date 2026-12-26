@@ -1,6 +1,6 @@
 # A3 NTC 외층 배선과 제작 조건
 
-**8층을 유지하고 전 층 직선 트랙을 0.1016 mm 이상으로 맞췄다.** 선분 수와 전압 강하는 외층 수정 직후 기준이다. 현행 견적 ZIP에는 [입력 전원 동박 재설계](a3-ntc-vin.md)까지 적용했다. 외층 식각, 비아 정합과 슬롯 기구 검증이 남아 있다. [KiCad·Gerber·드릴·조립 자료](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [양면 대조와 17개 제조 출력](../../review/index.html#ntc-cam) · [제작사 요청서](a3-ntc-factory-rfq.md)
+**8층을 유지하고 전 층 직선 트랙을 0.1016 mm 이상으로 맞췄다.** 선분 수와 전압 강하는 외층 수정 직후 기준이다. 현행 견적 ZIP에는 [입력 전원](a3-ntc-vin.md)과 [PCIe·접지 재설계](a3-ntc-returns.md)를 적용했다. 외층 식각, 비아 정합과 슬롯 기구 검증이 남아 있다. [KiCad·Gerber·드릴·조립 자료](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [양면 대조와 17개 제조 출력](../../review/index.html#ntc-cam) · [제작사 요청서](a3-ntc-factory-rfq.md)
 
 ![JTAG, FTDI, AUX_EN, USB-C 보호소자 주변의 실제 하면 거버 비교](../../review/a3-ntc-push-pull/A3-NTC-outer-width.png)
 

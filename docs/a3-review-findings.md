@@ -4,6 +4,8 @@
 
 ## 현행 A3 NTC 검증
 
+[PCIe·접지와 전원 동박](manufacturing/a3-ntc-returns.md)을 수정하고 4,935개 직선, 657개 비아, 381개 FPGA 볼을 검토했다. [제조 도형으로 복원한 422개 도체](data/a3-ntc-cam-connectivity.json)에서 JTAG 세 경로와 USB 데이터·VBUS 분리를 확인했다. [기본형·옵션과 B1.11의 6개 조립 조합](data/a3-ntc-b1-11-pairs.json)은 핀과 실장 구성을 대조한 결과다. 링크 훈련과 X61 실슬롯 동작은 남아 있다.
+
 | 항목 | 현행 결과와 실물 확인 범위 |
 | --- | --- |
 | P0-1 JTAG MUX | J2.3–6의 전용 넷은 각각 U16의 A측으로 이어진다. FPGA 쪽은 D측이고 TDO에 R59가 직렬로 들어간다. U16.13은 `JTAG_ISOLATE_N`이다. [U16 중복 배선과 직각 수정](a3-track-angle-review.md) · [최신 핀별 연결 검사](data/a3-ntc-fpga-balls.json) |

@@ -2,7 +2,7 @@
 
 ## A3 NTC 전체 선폭 변경 시험
 
-**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [입력 구리면 실폭과 전압 강하](manufacturing/a3-ntc-vin.md) · [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
+**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [최종 배선과 기준면](manufacturing/a3-ntc-returns.md) · [입력 구리면 실폭과 전압 강하](manufacturing/a3-ntc-vin.md) · [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
 
 이전 견적판에서 0.100 mm 내층 트랙 1,253개를 그대로 넓히면 동박 이격 위반이 26건 발생했다. PCB에서 경로와 분기점을 수정하고 두 충전 비아의 랜드를 확대했다. 아래는 수정한 견적판을 기준으로 [PCBWay 35 µm 상세표](https://www.pcbway.com/capabilities.html)의 내층 4 mil(0.1016 mm), 외층 5 mil(0.1270 mm) 조건을 다시 시험한 결과다. PCIe·REFCLK·USB 데이터는 기존 폭과 간격을 유지했다. 표의 위반은 KiCad의 기존 이격 규칙으로 계산했다.
 
@@ -10,12 +10,12 @@
 |---|---:|---:|---:|---:|
 | 현행 견적판 | 0 | 0 | 0 | 0 |
 | 내층 4 mil | 0 | 0 | 0 | 0 |
-| 외층 5 mil | 422 | 81 | 3 | 0 |
-| 두 조건 동시 적용 | 422 | 81 | 3 | 0 |
+| 외층 5 mil | 422 | 80 | 3 | 0 |
+| 두 조건 동시 적용 | 422 | 80 | 3 | 0 |
 
-외층 일괄 확폭 복제본에서 상면 CFG1과 AUX_GROUP_OK 사이가 0.1021 mm까지 좁아진다. 하면 JTAG_ISOLATE_N 세 구간은 기판 외곽에서 0.4965 mm로 기존 0.5000 mm 여유를 침범한다. 시험 결과는 같은 위치의 인접 객체를 각각 센다. 외층 5 mil 미만 554개 중 고속선 132개는 시험에서 제외했다. 견적에는 외층의 0.1016 mm와 0.125 mm 가공 조건, 실제 적층과 임피던스를 확인하도록 명시했다.
+외층 일괄 확폭 복제본에서 상면 CFG1과 AUX_GROUP_OK 사이가 0.1021 mm까지 좁아진다. 하면 JTAG_ISOLATE_N 세 구간은 기판 외곽에서 0.4965 mm로 기존 0.5000 mm 여유를 침범한다. 시험 결과는 같은 위치의 인접 객체를 각각 센다. 외층 5 mil 미만 555개 중 고속선 133개는 시험에서 제외했다. 견적에는 외층의 0.1016 mm와 0.125 mm 가공 조건, 실제 적층과 임피던스를 확인하도록 명시했다.
 
-[시험별 요약](data/a3-ntc-width-options.json) · [외층 시험판 이격 위반 좌표 84행](data/a3-ntc-width-conflicts.csv) · [복제본 검증 스크립트](../scripts/check_a3_ntc_width_options.py)
+[시험별 요약](data/a3-ntc-width-options.json) · [외층 시험판 이격 위반 좌표 83행](data/a3-ntc-width-conflicts.csv) · [복제본 검증 스크립트](../scripts/check_a3_ntc_width_options.py)
 
 ## A3 NTC 서측 전원 배선
 

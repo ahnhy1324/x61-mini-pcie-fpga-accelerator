@@ -1,5 +1,7 @@
 # A3 NTC 입력 전원 동박과 전압 강하
 
+이 문서의 전후 비교는 [입력 전원 수정 당시](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/326b9d4) 값이다. 현재 ZIP의 배선 수, 전압 강하와 공구 이격은 [후속 PCIe·접지 수정](a3-ntc-returns.md)을 참조한다.
+
 **8층 초도 견적판**에서 U2 출력부터 세 벅 입력 핀까지의 최대 전압 강하가 0.8 A 분배 모델에서 **54.40 → 34.93 mV**로 줄었다. 입력 경로에 있던 45° 예외 34개를 해소했다. U2 전류 제한과 열 보호 설정은 유지했다. 온도와 전압은 아직 실측하지 않았다.
 
 [KiCad·제조 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [레이어 검토](../../review/index.html#ntc-cam) · [구간 좌표·계산값](../data/a3-ntc-vin.json) · [기판 생성과 대조 스크립트](../../scripts/build_a3_ntc_vin.py)

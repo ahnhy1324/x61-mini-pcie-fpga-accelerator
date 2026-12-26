@@ -36,8 +36,8 @@ def routing_geometry(board):
             segments[net].append(item)
     reference_layers = (pcb.In1_Cu, pcb.In6_Cu)
     fills = {
-        layer: polyset(next(zone.GetFilledPolysList(layer) for zone in board.Zones()
-                            if zone.GetNetname() == 'GND' and not zone.GetIsRuleArea() and zone.IsOnLayer(layer)))
+        layer: union_all([polyset(zone.GetFilledPolysList(layer)) for zone in board.Zones()
+                          if zone.GetNetname() == 'GND' and not zone.GetIsRuleArea() and zone.IsOnLayer(layer)])
         for layer in reference_layers
     }
     common_ground = {}
