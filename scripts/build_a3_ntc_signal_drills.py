@@ -195,7 +195,7 @@ def electrical_checks(cli, work, board_path, files, chosen):
     for key, data in [('Checks/A3-NTC-KiCad-logical.ipc', logical), ('CAM/A3-NTC.ipc', test['CAM/A3-60R.ipc'])]:
         expected = {(decimil(x), -decimil(y)) for x, y in chosen.values()}
         before, after = [Counter(v.splitlines()) for v in (files[key], data)]
-        assert (before-after).total() == 92
+        assert (before-after).total() == len(expected) == len(chosen)
         assert Counter(s.replace(b'MD0079P', b'MD0059P') for s in (before-after).elements()) == after-before
         for r in (after-before).elements():
             assert b'VIA        MD0059PA00' in r
@@ -205,7 +205,7 @@ def electrical_checks(cli, work, board_path, files, chosen):
     files['CAM-Review/A3-NTC.ipc'] = files['CAM/A3-NTC.ipc']
 
 
-def recalculate(work, board_path, board, files, result, chosen):
+def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()):
     staging = work / 'process.zip'
     staging.write_bytes(rfq.zip_bytes({k: v for k, v in files.items()
                                        if k.startswith('CAM/') or k in (rfq.PCB, 'Checks/A3-NTC-process-review.json')}))
@@ -230,19 +230,31 @@ def recalculate(work, board_path, board, files, result, chosen):
                                   if case['additional_tool_diameter_um'] == 32)
                              for report in (json.loads(files[rfq.PROCESS]), envelope)]
     changes = []
+    edits = {tuple(row['xy_mm']): row['layers'] for row in land_edits}
     for key, r in values.items():
         old = old_values[key]
-        assert all(old[c] == r[c] for c in r if c.endswith(' land mm') or c in ('net', 'CAM x mm', 'CAM y mm'))
+        assert all(old[c] == r[c] for c in ('net', 'CAD x mm', 'CAD y mm', 'CAM x mm', 'CAM y mm'))
+        at = float(r['CAD x mm']), float(r['CAD y mm'])
+        allowed = edits.pop(at, {})
+        actual = {c.removesuffix(' land mm'): [float(old[c]), float(r[c])]
+                  for c in r if c.endswith('.Cu land mm') and old[c] != r[c]}
+        assert actual == allowed, (at, actual, allowed)
         before, after = [round(float(v['ring + 32um'])*1000 - 20, 4) for v in (old, r)]
-        assert round(after-before, 4) == (25 if key in chosen else 0)
+        if allowed:
+            assert key not in chosen and old['design d mm'] == r['design d mm'] and before < 76.2 <= after
+            result.setdefault('improved_rings_um', []).append([*at, before, after])
+        else:
+            assert round(after-before, 4) == (25 if key in chosen else 0)
         if key in chosen:
             changes.append({**{k: r[k] for k in ('net', 'CAD x mm', 'CAD y mm', 'CAM x mm', 'CAM y mm', 'Type VII')},
                             'before mm': old['design d mm'], 'after mm': r['design d mm'],
                             'before ring um': before, 'after ring um': after})
     result['original_fills_still_below'] = sum(old_values[k]['Type VII'] == 'True' and
                                                float(v['ring + 32um']) < .0962 for k, v in values.items())
-    result['minimum_changed_ring_um'] = min(r['after ring um'] for r in changes)
-    files['Checks/A3-NTC-drill-changes.csv'] = rfq.csv_bytes(list(changes[0]), changes)
+    assert not edits and len(changes) == len(chosen)
+    if changes:
+        result['minimum_changed_ring_um'] = min(r['after ring um'] for r in changes)
+        files['Checks/A3-NTC-drill-changes.csv'] = rfq.csv_bytes(list(changes[0]), changes)
     files[rfq.ALL_VIAS] = table.read_bytes()
     files[rfq.PROCESS] = rfq.json_bytes(envelope)
     edge = rfq.audit_edge(staging, board_path)
@@ -301,7 +313,7 @@ def refill_check(cli, work, board_path, files):
     return {'refilled_DRC': 0, 'refilled_region_difference_mm2': changes}
 
 
-def export_models(cli, work, step_python, source):
+def export_models(cli, work, step_python, source, *, changed_drills=92):
     import os
     old = work / 'old'
     with ZipFile(source) as archive:
@@ -317,7 +329,7 @@ def export_models(cli, work, step_python, source):
     env = dict(os.environ, PYTHONPATH=os.pathsep.join(str(rfq.ROOT/'build'/dep)
                                                      for dep in ('ocpdeps', 'fabrication-deps')))
     check = json.loads(subprocess.check_output([step_python, Path(__file__).with_name('check_a3_ntc_step_drills.py'),
-                                                *paths], env=env))
+                                                *paths, str(changed_drills)], env=env))
     return paths[-1].read_bytes(), check
 
 

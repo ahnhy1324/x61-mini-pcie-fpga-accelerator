@@ -19,7 +19,9 @@ def measure(path):
 if __name__ == '__main__':
     old, new = [measure(Path(path)) for path in sys.argv[1:3]]
     assert old[:2] == new[:2] and len(new[1]) == 286, (old[0], new[0], len(new[1]))
-    expected = math.pi/4 * (.2**2 - .15**2) * 92 * (new[0][5] - new[0][2])
+    changed = int(sys.argv[3]) if len(sys.argv) > 3 else 92
+    assert changed in (0, 92)
+    expected = math.pi/4 * (.2**2 - .15**2) * changed * (new[0][5] - new[0][2])
     delta = new[2] - old[2]
     assert abs(delta - expected) < .00001, (delta, expected)
     print(json.dumps({'matched_SMT_refs': len(new[1]), 'PCB_model_bounds_mm': new[0],

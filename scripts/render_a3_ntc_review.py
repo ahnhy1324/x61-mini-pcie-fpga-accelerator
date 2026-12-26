@@ -188,7 +188,7 @@ def build(cli, package, destination, work):
     subprocess.run([sys.executable, str(Path(__file__).with_name('audit_pcb_track_angles.py')),
                     str(board), str(angle_file), '--corners'], check=True)
     report = json.loads(angle_file.read_bytes())
-    proof = json.loads(files['Checks/A3-NTC-jtag.json'])
+    proof = json.loads(files.get('Checks/A3-NTC-west.json', files['Checks/A3-NTC-jtag.json']))
     assert report['off_angle_count'] == proof['off_angle_segment_counts'][1]
     assert report['sharp_joins']['count'] == 0
     files['Checks/A3-NTC-track-angles.json'] = angle_file.read_bytes()

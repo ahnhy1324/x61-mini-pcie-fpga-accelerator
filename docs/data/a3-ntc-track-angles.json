@@ -1,15 +1,15 @@
 {
-  "board_sha256": "53449e4697d3023e732e237845d486606e2f478ccb542ffe1f21d1d174e38b06",
+  "board_sha256": "27a205c370f7c2f002d7d9e7258039c96af5f57621281af4a9558229d919942b",
   "coordinate_tolerance_mm": 0.002,
   "off_angle_by_layer": {
     "B.Cu": 169,
     "F.Cu": 109,
-    "In2.Cu": 25,
+    "In2.Cu": 19,
     "In3.Cu": 29,
-    "In4.Cu": 26,
-    "In5.Cu": 25
+    "In4.Cu": 12,
+    "In5.Cu": 20
   },
-  "off_angle_count": 383,
+  "off_angle_count": 358,
   "tracks": [
     {
       "id": "d75ff211-de4d-40e6-b7c6-5e106094de51",
@@ -947,23 +947,6 @@
       "coordinate_deviation_mm": 0.25
     },
     {
-      "id": "56b496d2-97fa-42b9-b386-7b8885624662",
-      "net": "USB_JTAG_SELECT",
-      "layer": "In2.Cu",
-      "start_mm": [
-        113.075,
-        112.0
-      ],
-      "end_mm": [
-        113.625,
-        111.475
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.7603453162872775,
-      "angle_in_first_quadrant_deg": 43.66778014613036,
-      "coordinate_deviation_mm": 0.025
-    },
-    {
       "id": "5f54021f-3c59-48bb-a772-56741373cc52",
       "net": "GND",
       "layer": "F.Cu",
@@ -1117,23 +1100,6 @@
       "coordinate_deviation_mm": 0.191949
     },
     {
-      "id": "0510464c-753f-415a-bce8-0390d38e53e5",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        101.944363,
-        88.802227
-      ],
-      "end_mm": [
-        102.648872,
-        88.620445
-      ],
-      "width_mm": 0.3,
-      "length_mm": 0.7275834155648409,
-      "angle_in_first_quadrant_deg": 14.468252568962509,
-      "coordinate_deviation_mm": 0.181782
-    },
-    {
       "id": "a105c8c9-1904-436a-9369-b737315f796a",
       "net": "VIN_PROTECTED",
       "layer": "In3.Cu",
@@ -1234,23 +1200,6 @@
       "length_mm": 0.7158910531638176,
       "angle_in_first_quadrant_deg": 77.9052429229879,
       "coordinate_deviation_mm": 0.15
-    },
-    {
-      "id": "1b3f2d97-659c-4565-8764-14b9126ed45d",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        100.992857,
-        87.01732
-      ],
-      "end_mm": [
-        101.35,
-        86.39873
-      ],
-      "width_mm": 0.3,
-      "length_mm": 0.7142861545270215,
-      "angle_in_first_quadrant_deg": 60.00000715639315,
-      "coordinate_deviation_mm": 0.261447
     },
     {
       "id": "04bf7236-6c0d-45b1-9e8d-60aa490117e9",
@@ -2273,23 +2222,6 @@
       "coordinate_deviation_mm": 0.15
     },
     {
-      "id": "81ca22e7-2c5c-4959-bb39-36b4eecc73fd",
-      "net": "USB_JTAG_SELECT",
-      "layer": "In2.Cu",
-      "start_mm": [
-        112.1,
-        112.44
-      ],
-      "end_mm": [
-        112.55,
-        112.055
-      ],
-      "width_mm": 0.125,
-      "length_mm": 0.5922203981627111,
-      "angle_in_first_quadrant_deg": 40.548825997113426,
-      "coordinate_deviation_mm": 0.065
-    },
-    {
       "id": "b2ecc406-928b-437a-9ad1-e08f6bd896e2",
       "net": "TX_1V1",
       "layer": "B.Cu",
@@ -2407,23 +2339,6 @@
       "length_mm": 0.5532630477449221,
       "angle_in_first_quadrant_deg": 83.77417093557423,
       "coordinate_deviation_mm": 0.06
-    },
-    {
-      "id": "555fdce4-5470-42c6-9e39-37c6af0bc75a",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        101.063727,
-        89.029454
-      ],
-      "end_mm": [
-        101.592109,
-        88.893118
-      ],
-      "width_mm": 1.0,
-      "length_mm": 0.5456876788237023,
-      "angle_in_first_quadrant_deg": 14.46819517697243,
-      "coordinate_deviation_mm": 0.136336
     },
     {
       "id": "da9bf829-22ee-4075-ad9c-c807ffaf319d",
@@ -3344,23 +3259,6 @@
       "coordinate_deviation_mm": 0.025
     },
     {
-      "id": "724d0a1c-8226-45cd-9bec-c6f760cfaa79",
-      "net": "USB_MAIN_3V3",
-      "layer": "In2.Cu",
-      "start_mm": [
-        102.744,
-        99.89
-      ],
-      "end_mm": [
-        102.9,
-        99.55
-      ],
-      "width_mm": 0.5,
-      "length_mm": 0.374080205303622,
-      "angle_in_first_quadrant_deg": 65.35322914806883,
-      "coordinate_deviation_mm": 0.156
-    },
-    {
       "id": "0c54550e-ce4d-4592-b424-cd86c65fc927",
       "net": "USB_TCK_1V8",
       "layer": "B.Cu",
@@ -3786,40 +3684,6 @@
       "coordinate_deviation_mm": 0.099999
     },
     {
-      "id": "48d3e9a6-2fa6-4fee-91cc-5b83e622e171",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        100.8876,
-        89.0749
-      ],
-      "end_mm": [
-        101.1188,
-        88.837449
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.33141577723608756,
-      "angle_in_first_quadrant_deg": 45.76418204631138,
-      "coordinate_deviation_mm": 0.006251
-    },
-    {
-      "id": "1e37dd7e-2773-49c3-9e1f-932e5c5b69c3",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        101.1188,
-        88.837449
-      ],
-      "end_mm": [
-        101.35,
-        88.6
-      ],
-      "width_mm": 0.5,
-      "length_mm": 0.33141434428974254,
-      "angle_in_first_quadrant_deg": 45.76394083594032,
-      "coordinate_deviation_mm": 0.006249
-    },
-    {
       "id": "77be742d-b562-40a8-8b44-656c2d6efab6",
       "net": "TX_1V1",
       "layer": "B.Cu",
@@ -4024,23 +3888,6 @@
       "coordinate_deviation_mm": 0.11
     },
     {
-      "id": "e81b7783-07bf-41ec-821d-6c0b59c71c56",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        100.85,
-        87.264756
-      ],
-      "end_mm": [
-        100.992857,
-        87.01732
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.2857143618108828,
-      "angle_in_first_quadrant_deg": 60.00004189010681,
-      "coordinate_deviation_mm": 0.104579
-    },
-    {
       "id": "b1d86723-bec0-492d-99ad-2345b45ee710",
       "net": "USB_JTAG_OE_N",
       "layer": "B.Cu",
@@ -4192,23 +4039,6 @@
       "length_mm": 0.2554280707224639,
       "angle_in_first_quadrant_deg": 39.8102237821531,
       "coordinate_deviation_mm": 0.032675
-    },
-    {
-      "id": "09907766-3dd8-46b8-a8af-2dce5ec08cde",
-      "net": "RAW_2V5",
-      "layer": "In5.Cu",
-      "start_mm": [
-        100.85,
-        87.264756
-      ],
-      "end_mm": [
-        100.975,
-        87.048249
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.2500005620973681,
-      "angle_in_first_quadrant_deg": 60.000074375929955,
-      "coordinate_deviation_mm": 0.091507
     },
     {
       "id": "5a054047-06f0-40f7-ae87-c6ffb4501d58",
@@ -4772,57 +4602,6 @@
       "coordinate_deviation_mm": 0.07
     },
     {
-      "id": "aba54b00-aead-4314-8828-9a2d0cb1be38",
-      "net": "RAW_2V5",
-      "layer": "In5.Cu",
-      "start_mm": [
-        102.523204,
-        76.25
-      ],
-      "end_mm": [
-        102.69641,
-        76.149999
-      ],
-      "width_mm": 0.3,
-      "length_mm": 0.2000012960883004,
-      "angle_in_first_quadrant_deg": 30.00011642537175,
-      "coordinate_deviation_mm": 0.073205
-    },
-    {
-      "id": "9e3a42de-4936-4750-8fa1-2ccae05356d8",
-      "net": "RAW_2V5",
-      "layer": "In5.Cu",
-      "start_mm": [
-        102.69641,
-        76.149999
-      ],
-      "end_mm": [
-        102.869615,
-        76.05
-      ],
-      "width_mm": 0.18,
-      "length_mm": 0.19999943006418794,
-      "angle_in_first_quadrant_deg": 29.999763468895107,
-      "coordinate_deviation_mm": 0.073206
-    },
-    {
-      "id": "98ab68a5-8d9d-4a92-9ba6-c0550e0c73da",
-      "net": "RAW_2V5",
-      "layer": "In5.Cu",
-      "start_mm": [
-        102.35,
-        76.35
-      ],
-      "end_mm": [
-        102.523204,
-        76.25
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.19999906403780993,
-      "angle_in_first_quadrant_deg": 30.000154807745336,
-      "coordinate_deviation_mm": 0.073204
-    },
-    {
       "id": "6ba2e7a6-7ddb-4d35-b5c2-207955c9010f",
       "net": "VIN_PROTECTED",
       "layer": "In5.Cu",
@@ -5384,57 +5163,6 @@
       "coordinate_deviation_mm": 0.028333
     },
     {
-      "id": "0f6006de-5ee1-435b-aced-6b1e07eebb65",
-      "net": "USB_MAIN_3V3",
-      "layer": "In2.Cu",
-      "start_mm": [
-        102.588,
-        100.23
-      ],
-      "end_mm": [
-        102.666,
-        100.06
-      ],
-      "width_mm": 0.8,
-      "length_mm": 0.187040102651811,
-      "angle_in_first_quadrant_deg": 65.35322914806883,
-      "coordinate_deviation_mm": 0.078
-    },
-    {
-      "id": "2a26326f-8355-4eea-873c-082a2c85c581",
-      "net": "USB_MAIN_3V3",
-      "layer": "In2.Cu",
-      "start_mm": [
-        102.51,
-        100.4
-      ],
-      "end_mm": [
-        102.588,
-        100.23
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.187040102651811,
-      "angle_in_first_quadrant_deg": 65.35322914806883,
-      "coordinate_deviation_mm": 0.078
-    },
-    {
-      "id": "3bea999d-1d8d-463e-a30e-72d3d73c95a4",
-      "net": "USB_MAIN_3V3",
-      "layer": "In2.Cu",
-      "start_mm": [
-        102.666,
-        100.06
-      ],
-      "end_mm": [
-        102.744,
-        99.89
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.187040102651811,
-      "angle_in_first_quadrant_deg": 65.35322914806883,
-      "coordinate_deviation_mm": 0.078
-    },
-    {
       "id": "1d1c3fc3-1bca-4248-9149-2ddb2ad0bddc",
       "net": "PERST_N",
       "layer": "F.Cu",
@@ -5671,74 +5399,6 @@
       "length_mm": 0.18225986509651543,
       "angle_in_first_quadrant_deg": 17.942364487624392,
       "coordinate_deviation_mm": 0.056147
-    },
-    {
-      "id": "4f36d99e-add9-41a5-873c-d8df5aa5ae61",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        102.648872,
-        88.620445
-      ],
-      "end_mm": [
-        102.825,
-        88.575
-      ],
-      "width_mm": 0.5,
-      "length_mm": 0.18189645518536088,
-      "angle_in_first_quadrant_deg": 14.46804104427192,
-      "coordinate_deviation_mm": 0.045445
-    },
-    {
-      "id": "0018b62d-afcf-4733-8efb-f370d9f2ece7",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        100.8876,
-        89.0749
-      ],
-      "end_mm": [
-        101.063727,
-        89.029454
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.18189573674223375,
-      "angle_in_first_quadrant_deg": 14.468424745080597,
-      "coordinate_deviation_mm": 0.045446
-    },
-    {
-      "id": "b3e41855-c35e-4127-93a7-75463238e18d",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        101.592109,
-        88.893118
-      ],
-      "end_mm": [
-        101.768236,
-        88.847672
-      ],
-      "width_mm": 0.8,
-      "length_mm": 0.18189573674223375,
-      "angle_in_first_quadrant_deg": 14.468424745080597,
-      "coordinate_deviation_mm": 0.045446
-    },
-    {
-      "id": "ad7f771d-26a3-478b-aef0-e19470702075",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        101.768236,
-        88.847672
-      ],
-      "end_mm": [
-        101.944363,
-        88.802227
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.1818954868983835,
-      "angle_in_first_quadrant_deg": 14.468119742069943,
-      "coordinate_deviation_mm": 0.045445
     },
     {
       "id": "52e4aee3-dd00-4d0f-81ae-9660f01f8940",
@@ -6302,74 +5962,6 @@
       "coordinate_deviation_mm": 0.035
     },
     {
-      "id": "b3555644-6aab-41a5-a6fc-cca6d2c8ba42",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        102.479903,
-        76.274999
-      ],
-      "end_mm": [
-        102.609807,
-        76.199999
-      ],
-      "width_mm": 0.5,
-      "length_mm": 0.15000016405324362,
-      "angle_in_first_quadrant_deg": 29.999963821128723,
-      "coordinate_deviation_mm": 0.054904
-    },
-    {
-      "id": "ba824f0c-6dcb-4ce2-8d21-fcc98a444b6c",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        102.739711,
-        76.125
-      ],
-      "end_mm": [
-        102.869615,
-        76.05
-      ],
-      "width_mm": 0.18,
-      "length_mm": 0.15000016405324362,
-      "angle_in_first_quadrant_deg": 29.999963821128723,
-      "coordinate_deviation_mm": 0.054904
-    },
-    {
-      "id": "2c84612b-d3e1-4928-bfb5-3c24ffe2f60d",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        102.35,
-        76.35
-      ],
-      "end_mm": [
-        102.479903,
-        76.274999
-      ],
-      "width_mm": 0.6,
-      "length_mm": 0.14999979803319735,
-      "angle_in_first_quadrant_deg": 30.00048560501197,
-      "coordinate_deviation_mm": 0.054902
-    },
-    {
-      "id": "b4860986-142e-4b04-829f-381379e9df83",
-      "net": "RAW_2V5",
-      "layer": "In4.Cu",
-      "start_mm": [
-        102.609807,
-        76.199999
-      ],
-      "end_mm": [
-        102.739711,
-        76.125
-      ],
-      "width_mm": 0.3,
-      "length_mm": 0.14999966405629048,
-      "angle_in_first_quadrant_deg": 29.99963302293001,
-      "coordinate_deviation_mm": 0.054905
-    },
-    {
       "id": "79b13833-91a6-4ebe-a856-d77fc6293d0e",
       "net": "INPUT_OK",
       "layer": "B.Cu",
@@ -6419,23 +6011,6 @@
       "length_mm": 0.12592455662419463,
       "angle_in_first_quadrant_deg": 37.42719146654414,
       "coordinate_deviation_mm": 0.023469
-    },
-    {
-      "id": "d97ef98a-0ab7-456b-8335-332baab8b1d5",
-      "net": "RAW_2V5",
-      "layer": "In5.Cu",
-      "start_mm": [
-        100.975,
-        87.048249
-      ],
-      "end_mm": [
-        101.0375,
-        86.939996
-      ],
-      "width_mm": 0.5,
-      "length_mm": 0.12499984803590763,
-      "angle_in_first_quadrant_deg": 59.99995978448927,
-      "coordinate_deviation_mm": 0.045753
     },
     {
       "id": "cc09633d-5741-4900-b11c-62d36d413ffc",
