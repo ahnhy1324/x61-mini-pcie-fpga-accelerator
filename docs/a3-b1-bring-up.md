@@ -1,6 +1,6 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-**2.5 V 측정 위치**는 V10 뒤의 기존 C82.1, NTC-C24-EVAL에서는 C24.1이다. P15는 두 판 모두 C76.1에 가깝다. TP10과 함께 기록해 직류 강하, 리플, 부하 해제 직후의 피크를 구분한다. 2.625 V 상한과 R7 0.50 A 한도를 오차까지 포함해 확인한다. C24 시험판의 기본 실장 BOM과 기존 판의 스텐실·CPL을 섞지 않는다. [측정점과 전류 조건](manufacturing/a3-ntc-aux-pdn.md)
+**NTC-AUX-EVAL만 해당**하는 변경품은 R180 348 kΩ, R181·182 332 kΩ과 U5·U20 분압기, C15·17·18·24·82·83, FB1·2다. 기존 판의 스텐실·CPL과 섞지 않는다. C17·18의 실효 용량 합계가 10 µF 이상인지 확인한다. TP10, C76.1, V10 뒤 C24.1과 R7을 동시 기록한다. 기존 견적판 V10 뒤는 C82.1이다. R7 500 mA 한도, 2.375–2.625 V, 부하 해제 후 최대 리플과 감시기 재진입을 측정 불확도까지 포함해 확인한다. [실장별 계산과 시험 중단 조건](manufacturing/a3-ntc-aux-pdn.md)
 
 가속카드는 **A3 NTC 초도판**, 캐리어는 **B1.11 통합 실장**을 시험 조합으로 사용한다. B1.10은 CEM 리셋 타이밍의 대조군으로 쓴다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다. [A3 NTC KiCad 및 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 조립별 제조 ZIP](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [B1.10 대조군](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 

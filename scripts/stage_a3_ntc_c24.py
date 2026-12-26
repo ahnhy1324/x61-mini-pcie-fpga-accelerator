@@ -128,7 +128,7 @@ def stage(folder):
     return path
 
 
-def trial_mesh(path):
+def trial_mesh(path, extra_ground=()):
     from extract_a3_ntc_aux import GROUND, MODELS, RAILS, ground_rows, solve
 
     board = pcb.LoadBoard(str(path))
@@ -137,7 +137,13 @@ def trial_mesh(path):
     for label, (area, tol) in MODELS.items():
         m = {
             "GND": solve(
-                board, path, "GND", " ".join("J1." + k for k in GROUND), " ".join(ground_rows(raw)), area, tol
+                board,
+                path,
+                "GND",
+                " ".join("J1." + k for k in GROUND),
+                " ".join([*ground_rows(raw), *extra_ground]),
+                area,
+                tol,
             )
         }
         m.update({rail: solve(board, path, rail, src, dst, area / 2) for rail, (src, dst) in RAILS.items()})
@@ -201,7 +207,8 @@ def generate(path, cli):
     )
 
 
-def verify_cam(path):
+def verify_cam(path, updated=frozenset(), added=None):
+    added = added or {}
     import csv
     from io import BytesIO, StringIO
 
@@ -223,8 +230,13 @@ def verify_cam(path):
 
     with ZipFile(RFQ) as z:
         original, old_parts = read_netlist(BytesIO(z.read("Checks/net.xml")))
-        assert n == original and len(n) == 429 and parts.keys() == old_parts.keys()
-        assert {k for k, v in parts.items() if v != old_parts[k]} == PLACES.keys()
+        expected = {k: set(v) for k, v in original.items()}
+        for ref, sibling in added.items():
+            for pin in ("1", "2"):
+                (name,) = [k for k, v in original.items() if (sibling, pin) in v]
+                expected[name].add((ref, pin))
+        assert n == expected and len(n) == 429 and parts.keys() == old_parts.keys() | added.keys()
+        assert {k for k in old_parts if parts[k] != old_parts[k]} == PLACES.keys() | updated
         filled = rows(z.read("CAM/A3-via-in-pad.csv"))
         bom = rows(z.read("Assembly/A3-NTC-BOM-QUOTATION.csv"))
         cpl = rows(z.read("Assembly/A3-NTC-CPL-QUOTATION.csv"))
@@ -245,11 +257,29 @@ def verify_cam(path):
             r[k] = float(r[k])
     assert overlap.keys() < coords <= vias.keys() and len(coords) == 190
     pos = {r["Ref"]: r for r in rows((folder / "positions.csv").read_bytes())}
-    assert len(cpl) == len(bom) == 286 and set(pos) - {"J1", "J2"} == {r["Ref"] for r in cpl} == {
-        r["Reference"] for r in bom
-    }
+    assert len(cpl) == len(bom) == 286 and set(pos) - {"J1", "J2"} - added.keys() == {
+        r["Ref"] for r in cpl
+    } == {r["Reference"] for r in bom}
+    for ref in added:
+        bom.append({"Reference": ref, "Qty": "1", "DNP": ""})
+        cpl.append(pos[ref].copy())
+    assert set(pos) - {"J1", "J2"} == {r["Ref"] for r in cpl} == {r["Reference"] for r in bom}
     for r in bom:
         ref = r["Reference"]
+        if ref in updated or ref in added:
+            v, f, m = parts[ref]
+            p = board.FindFootprintByReference(ref)
+            assert p.GetFieldByName("MPN").GetText() == m and p.GetValue() == v
+            r.update(
+                {
+                    "Value": v,
+                    "Footprint": f,
+                    "Manufacturer": p.GetFieldByName("Manufacturer").GetText(),
+                    "MPN": m,
+                    "Quote MPN": m,
+                    "Quote MPN Source": p.GetFieldByName("Datasheet").GetText(),
+                }
+            )
         assert not board.FindFootprintByReference(ref).IsDNP()
         if ref in PLACES:
             v, f, m = parts[ref]
@@ -258,11 +288,11 @@ def verify_cam(path):
             assert (r["Value"], r["Footprint"], r["Quote MPN"]) == (v, f, m)
     for r in cpl:
         ref = r["Ref"]
-        if ref not in PLACES:
+        if ref not in PLACES and ref not in updated and ref not in added:
             assert r == pos[ref], (r, pos[ref])
         else:
             r.update(pos[ref])
-            assert (r["Val"], "x61:" + r["Package"]) == parts[ref][:2]
+            assert (r["Val"], "x61:" + r["Package"]) == (parts[ref][0], "x61:" + parts[ref][1].split(":")[1])
     cam = {
         "CAM/" + p.name: p.read_bytes()
         for p in (folder / "CAM").iterdir()

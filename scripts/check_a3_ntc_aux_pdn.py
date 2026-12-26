@@ -65,7 +65,7 @@ def inrush(slot, builds):
     return out
 
 
-def ground_offsets(mesh, slot, rail):
+def ground_offsets(mesh, slot, rail, trim=None):
     g = mesh["GND"]
     t = np.array(g["mOhm"])
     labels = g["targets"]
@@ -93,11 +93,27 @@ def ground_offsets(mesh, slot, rail):
             "R113.2": DIV,
             "U20.12": vin[3],
         }
+        if trim:
+            fixed["U5.4"] -= 0.00004
+            fixed["R12.2"] = 0.000198
+            fixed["R180.2"] = 0.000002
+            for orig, extra in (("R107.2", "R181.2"), ("R113.2", "R182.2")):
+                fixed[extra] = 0.0000014
+                fixed[orig] -= fixed[extra]
         current = np.array([fixed.get(s, 0.0) for s in labels])
         assert abs(current.sum() + 0.520 - sum(vin)) < 1e-10
         for a, b in product((0.99, 1.01), repeat=2):
             reg = at("U5.4") + a * 12900 / 3920 * (at("U5.4") - at("R12.2"))
             sense = at("U20.12") + b * 10000 / 1980 * (at("U20.12") - at(bottom))
+            if trim:
+                td, sd, fb_trim, sense_trim = trim
+                reg = at("U5.4") + a * 10000 * (
+                    (at("U5.4") - at("R12.2")) / td + (at("U5.4") - at("R180.2")) / fb_trim
+                )
+                sense = at("U20.12") + b * 10000 * (
+                    (at("U20.12") - at(bottom)) / sd
+                    + (at("U20.12") - at("R181.2" if rail == RAILS[0] else "R182.2")) / sense_trim
+                )
             rows = {
                 "release": sense - reg,
                 "fall": t[balls] - sense,
@@ -109,7 +125,7 @@ def ground_offsets(mesh, slot, rail):
     return {k: max(0.0, max(v)) for k, v in buckets.items()}
 
 
-def dc(mesh, meta, slot, build, idx):
+def dc(mesh, meta, slot, build, idx, trim=None):
     rail = RAILS[idx]
     row = mesh[rail]
     ball = [i for i, q in enumerate(row["targets"]) if q.startswith("U1.")]
@@ -122,7 +138,7 @@ def dc(mesh, meta, slot, build, idx):
     ripple = reg["allowed_ripple_peak"] * 1000
     release = 1000 * monitor["corner_release_max_v"]
     fall_low, fall_high = np.array(monitor["corner_fall_v"]) * 1000
-    g = ground_offsets(mesh, slot, rail)
+    g = ground_offsets(mesh, slot, rail, trim)
     t = np.array(row["mOhm"])
     raw = np.array(mesh["RAW_2V5"]["mOhm"])
     assert mesh["RAW_2V5"]["targets"][-3:] == ["R11.1", "FB1.1", "FB2.1"]
@@ -187,14 +203,16 @@ def loops(mesh):
     return matrix[np.ix_(c + l, c + l)], h[c + l], raw, [ports[j] for j in l]
 
 
-def system(mesh, bulk, dcr, nh):
+def system(mesh, bulk, dcr, nh, bulk_esr=0.012):
     """Solve cap current, bead output and all six ball voltages at fixed state/load."""
     from scipy.signal import StateSpace
 
     z, h, raw, balls = loops(mesh)
     hc, hl = h[:8], h[8:]
-    esr = np.diag([0.012] + [0.035] * 4 + [0.012] + [0.035] * 2)
-    caps = np.array([bulk] + [0.070] * 4 + [bulk] + [0.070] * 2) * 1e-6
+    e1, e2 = np.broadcast_to(bulk_esr, (2,))
+    c1, c2 = np.broadcast_to(bulk, (2,))
+    esr = np.diag([e1] + [0.035] * 4 + [e2] + [0.035] * 2)
+    caps = np.array([c1] + [0.070] * 4 + [c2] + [0.070] * 2) * 1e-6
     r = raw + np.diag(dcr) * 0.001
     lhs = np.block([[z[:8, :8] + esr, -hc], [hc.T, np.zeros((2, 2))]])
     # Columns correspond to bead currents, capacitor voltages, then FPGA loads.
@@ -275,7 +293,7 @@ def ac(mesh, model, extra):
     }
 
 
-def layout_trial(path, report, slot, builds, ports):
+def layout_trial(path, report, slot, builds, ports, trim=None):
     import math
     from copy import deepcopy
 
@@ -304,7 +322,7 @@ def layout_trial(path, report, slot, builds, ports):
                 )
     assert meta[RAILS[1]]["pad_distances_mm"]["C24.1"]["U1.V10"] < 1e-6
     dc_test = {
-        key: {n: dc(m, meta[n], slot, builds["small"], i) for i, n in enumerate(RAILS)}
+        key: {n: dc(m, meta[n], slot, builds["small"], i, trim) for i, n in enumerate(RAILS)}
         for key, m in meshes.items()
     }
     report["trial_dc"] = dc_test
@@ -317,8 +335,11 @@ def layout_trial(path, report, slot, builds, ports):
     cs = np.array(next(p for p in s if p["kind"] == "DCBias")["points"])
     v = np.unique(np.r_[cs[cs[:, 0] <= 2.65, 0], big[:, 0], wc[:, 0]])
     s, b, l, c = [np.interp(v, *q.T) for q in (cs, big, small, wc)]
-    val = (44 + 0.44 * s) + b + 4 * l + c + 0.2
-    corr = np.column_stack((v, (val - 76.6) * 100 / 44))
+    upstream = 2 * b if trim else 44 + 0.44 * s
+    nominal = 52.6 if trim else 76.6
+    val = upstream + b + 4 * l + c + 0.2
+    # run_stage takes a correction in percent of the legacy 44 uF basis.
+    corr = np.column_stack((v, (val - nominal) * 100 / 44))
     report["trial_inrush"] = {}
     for build in ("small", "base"):
         out = {}
@@ -328,12 +349,15 @@ def layout_trial(path, report, slot, builds, ports):
                 slot["copper"], slot["B1"], 0.02, FINGERS if rig else MAIN, np.full(5, contact * 0.001), rig
             )[0]
             caps = deepcopy(bld["banks"])
-            caps["AUX"]["sum_uF"] = 76.6
+            caps["AUX"]["sum_uF"] = nominal
             rows = {}
             for profile in PROFILES:
                 m = run_stage(state, source, rig, STEPS[-1], bld["output_V"], caps, corr, profile)
                 rows[profile] = m
                 if profile == "bias_22u":
+                    if trim:
+                        m["local_bias_uF"] = np.interp(m["out_V_at_peak"], v, upstream)
+                        m["retention_for_10uF"] = 10 / m["local_bias_uF"]
                     assert abs(m["effective_at_peak_uF"] - np.interp(m["out_V_at_peak"], v, val)) < 1e-6
             out[feed] = rows
         report["trial_inrush"][build] = out

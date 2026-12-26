@@ -82,15 +82,18 @@ def write_index(data):
             if ntc.read('Checks/' + member) != (ROOT / path).read_bytes():
                 raise ValueError(f'Inrush material differs from A3 NTC package, {member}')
         data['ntcInrush'] = read(ROOT / 'docs/data/a3-ntc-inrush.json')['assemblies']
-        with zipfile.ZipFile(ntc_dir / 'A3-NTC-C24-ENGINEERING.zip') as trial:
+        with zipfile.ZipFile(ntc_dir / 'A3-NTC-AUX-ENGINEERING.zip') as trial:
             for file, member in (
+                ('docs/data/a3-ntc-aux-trim.json', 'Checks/a3-ntc-aux-trim.json'),
                 ('docs/data/a3-ntc-aux-pdn.json', 'Checks/a3-ntc-aux-pdn.json'),
                 ('docs/manufacturing/a3-ntc-aux-pdn.md', 'docs/manufacturing/a3-ntc-aux-pdn.md'),
+                ('review/a3-ntc-push-pull/A3-NTC-AUX-details.svg', 'Drawings/A3-NTC-AUX-details.svg'),
                 ('review/a3-ntc-push-pull/A3-NTC-C24-bottom.png', 'Drawings/A3-NTC-C24-bottom.png'),
                 ('review/a3-ntc-push-pull/A3-NTC-C24-Gerber.svg', 'Drawings/A3-NTC-C24-Gerber.svg'),
             ):
                 if trial.read(member) != (ROOT / file).read_bytes():
-                    raise ValueError(f'C24 layout or analysis changed, rebuild {member}')
+                    raise ValueError(f'AUX layout or analysis changed, rebuild {member}')
+            data['ntcTrim'] = json.loads(trial.read('Checks/a3-ntc-aux-trim.json'))
             data['ntcAux'] = json.loads(trial.read('Checks/a3-ntc-aux-pdn.json'))
         from check_a3_thermal_captures import NTC_PROFILES, TARGET
         if ntc.read('Checks/check_a3_thermal_captures.py') != (ROOT / 'scripts/check_a3_thermal_captures.py').read_bytes():

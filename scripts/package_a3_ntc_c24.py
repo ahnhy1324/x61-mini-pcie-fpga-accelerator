@@ -1,4 +1,4 @@
-"""Create the segregated base-assembly C24 review ZIP. Do not replace the RFQ."""
+"""Package the current AUX trial, superseding the C24-only comparison. Do not replace the RFQ."""
 
 import argparse
 import json
@@ -8,13 +8,14 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from check_a3_ntc_slot import RFQ
+from render_a3_ntc_aux_trim import OUTPUT, plot
 from render_a3_ntc_c24 import DEST, draw
 
 SOURCE = "Hardware/Card/"
-TARGET = RFQ.parent / "A3-NTC-C24-ENGINEERING.zip"
+TARGET = RFQ.parent / "A3-NTC-AUX-ENGINEERING.zip"
 
 
-def models(root, cli, python):
+def models(root, cli, python, trim=False):
     step = root / "step"
     src = root / "local"
     with ZipFile(RFQ) as z:
@@ -44,7 +45,9 @@ def models(root, cli, python):
         ],
         check=True,
     )
-    subprocess.run([python, "scripts/check_a3_ntc_c24_step.py", step], check=True)
+    subprocess.run(
+        [python, "scripts/check_a3_ntc_c24_step.py", step, *(["--trim"] if trim else [])], check=True
+    )
     subprocess.run(
         [
             cli,
@@ -166,10 +169,19 @@ def package(root):
     src = root / "local"
     step = root / "step"
     draw(src / "CAM-review.zip")
+    plot(src / "CAM-review.zip")
     pic = RFQ.parent / "A3-NTC-C24-bottom.png"
     shutil.copyfile(step / "c24.png", pic)
     out = {}
     with ZipFile(RFQ) as orig, ZipFile(src / "CAM-review.zip") as z:
+        meter = "Checks/check_a3_ntc_inrush_capture.py"
+        original_meter = orig.read(meter)
+        assert original_meter == Path("scripts/check_a3_ntc_inrush_capture.py").read_bytes()
+        assert original_meter.count(b"1.123, 2.574,") == 1
+        out[meter] = original_meter.replace(b"1.123, 2.574,", b"1.123494, 2.558989,").replace(
+            b"B1.11 / A3 NTC cold-start", b"B1.11 / NTC-AUX-EVAL cold-start"
+        )
+        out["Checks/AUX-inrush-capture.csv"] = orig.read("Checks/A3-NTC-inrush-capture.csv")
         for key in orig.namelist():
             if key.startswith(SOURCE) and not key.endswith("/"):
                 out[key] = (src / key[len(SOURCE) :]).read_bytes()
@@ -181,7 +193,7 @@ def package(root):
         assert out["Checks/" + k] == (src / k).read_bytes()
     assert (src / "x61_accel.kicad_pcb").read_bytes() == (step / SOURCE / "x61_accel.kicad_pcb").read_bytes()
     assert sum(k.endswith(".kicad_sch") for k in out) == 18
-    assert all(b"NTC-C24-EVAL" in v for k, v in out.items() if k.endswith(".kicad_sch"))
+    assert all(b"NTC-AUX-EVAL" in v for k, v in out.items() if k.endswith(".kicad_sch"))
     assert sum(k.startswith("CAM/") and k.endswith(".gbr") for k in out) == 15
     assert sum(k.endswith(".drl") for k in out) == 2
     for path, member in (
@@ -190,15 +202,17 @@ def package(root):
         (src / "cam-check.json", "Checks/cam-check.json"),
         (src / "trial-mesh.json", "Checks/trial-mesh.json"),
         (Path("docs/data/a3-ntc-aux-pdn.json"), "Checks/a3-ntc-aux-pdn.json"),
+        (Path("docs/data/a3-ntc-aux-trim.json"), "Checks/a3-ntc-aux-trim.json"),
         (Path("docs/data/a3-ntc-aux-bias.json"), "Checks/a3-ntc-aux-bias.json"),
         (Path("docs/manufacturing/a3-ntc-aux-pdn.md"), "docs/manufacturing/a3-ntc-aux-pdn.md"),
         (src / "A3-NTC-C24-trial.pdf", "Drawings/C24-trial.pdf"),
         (DEST, "Drawings/" + DEST.name),
         (pic, "Drawings/" + pic.name),
+        (OUTPUT, "Drawings/" + OUTPUT.name),
     ):
         out[member] = path.read_bytes()
     stats = json.loads(out["Checks/cam-check.json"])
-    assert stats["opens"] == stats["shorts"] == 0 and stats["ipc_contacts"] == 1984
+    assert stats["opens"] == stats["shorts"] == 0 and stats["ipc_contacts"] == 1990 and stats["smt"] == 289
     assert not any(a["apertures_under_0p66_at_80um"] for a in stats["stencil"].values())
     assert all(
         not json.loads(out["Checks/drc.json"])[k]
@@ -207,14 +221,23 @@ def package(root):
     assert not any(q["violations"] for q in json.loads(out["Checks/erc.json"])["sheets"])
     compare_artwork(out)
     dfm(root, out)
-    out["README.txt"] = b"""A3 NTC C24 ENGINEERING EVALUATION ONLY / NOT RELEASED FOR FABRICATION
+    out = {
+        k.replace("C24-trial", "AUX-trial").replace("C24-artwork", "AUX-artwork"): v for k, v in out.items()
+    }
+    assert json.loads(out["Checks/step-check.json"])["total"] == 289
+    assert json.loads(out["Checks/a3-ntc-aux-trim.json"])["revision"] == "NTC-AUX-EVAL"
+    out["README.txt"] = b"""A3 NTC AUX ENGINEERING EVALUATION ONLY / NOT RELEASED FOR FABRICATION
 Base assembly only. Do not mix with the A3 NTC RFQ, the small-lot option or timing trials.
 Unpack the whole archive before opening Hardware/Card/x61_accel.kicad_pro in KiCad 9.
-Use Drawings/C24-trial.pdf sheets 5 and 6, the Gerber comparison and bottom render.
+Use Drawings/AUX-trial.pdf sheets 2, 5, 6, 14 and 15. See Checks/a3-ntc-aux-trim.json.
+FB1 and FB2 use the same 1608 mechanical envelope as FB3. Buy S121 for FB1 and FB2.
+The legacy C24-only circuit is comparison data only. Do not use its BOM.
 CAM contains native artwork and the physical IPC-D-356 test netlist. Raw paste includes DNP.
 Assembly/Stencil-Review excludes R1, R2 and C166. Review openings before tooling.
 The Type VII register includes 18 preventive sites. No process coupon is released here.
 Checks/logical.ipc has the via mask codes reconstructed from the board. Use CAM for test.
+Checks/AUX-inrush-capture.csv is an empty template for check_a3_ntc_inrush_capture.py.
+Its thresholds use the base CORE and trimmed AUX targets for edge identification.
 The 0.50 A bench limit and dynamic rail requirements remain open. No order authorization.
 See docs/manufacturing/a3-ntc-aux-pdn.md for analysis. Repository links require the source tree.
 """
@@ -234,5 +257,5 @@ if __name__ == "__main__":
     ap.add_argument("--step-python", type=Path)
     args = ap.parse_args()
     if args.step_python:
-        models(args.root, args.cli, args.step_python)
+        models(args.root, args.cli, args.step_python, trim=True)
     package(args.root)
