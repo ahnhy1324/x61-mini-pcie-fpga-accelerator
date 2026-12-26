@@ -1,6 +1,8 @@
 # 저상형 A3의 1.1 V 전원·노이즈 검토
 
-현행 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=2) · [감시 회로 Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15)
+이 문서는 저상형 60R 판의 1.1 V 전원 설계 기록이다. 현재 NTC 판은 [기동 조건](manufacturing/a3-ntc-inrush.md)과 [2.5 V 전원·C24 배치 비교](manufacturing/a3-ntc-aux-pdn.md)를 함께 확인한다.
+
+당시 KiCad PCB의 `CORE_1V1`, `SERDES_1V1`, `RX_1V1`, `TX_1V1` 동박을 다시 해석했다. U3 출력의 C12에서 FB3–FB5와 U1.N9까지, 각 비드 후단에서 디커플링과 FPGA 볼까지 저항 전달행렬을 구했다. TX의 T7과 T10은 서로 다른 볼이므로 두 위치를 따로 계산했다. 최신 넷리스트에서 해당 포트·실장품을 확인했다. [PCB에서 추출한 포트와 저항](data/a3-current-pdn-ports.json) · [현행 회로도 Sheet 2](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=2) · [감시 회로 Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15)
 
 ## PCB에서 확인한 전원 경로
 
@@ -131,7 +133,7 @@ ERC·DRC·회로도 대조·미연결은 각각 0건이다. 425개 넷에서 추
 
 12 µF까지 포함하면 기본 조립은 최저 전압을 보호하는 데 U3를 **4.22 mV 이상 올려야** 하고, 상한을 지키는 데 **4.98 mV 이상 내려야** 한다. FB4·FB5만 60 Ω으로 바꿔도 12 µF에서는 저전압 여유가 허용하는 하향 폭이 2.10 mV인 데 비해 상한에 필요한 하향 폭은 4.49 mV다. U3 출력의 이상적 DC 오프셋을 옮기는 민감도에서 두 조합 모두 가능한 범위가 없다. 이 계산은 기존 전압·리플 여유를 일괄 이동시키며, 저항 변경 후 루프 응답은 별도 변수다.
 
-세 비드를 60 Ω으로 실장한 판은 세 C25 조건 모두에서 두 여유가 양수다. 기존 C25를 사용한 이 판으로 첫 제작 견적을 받는다. 초도품에서는 C79의 저전압과 TP37, C80의 T10 피크, C81의 2.2 MHz 리플·고조파를 같이 기록한다. 120 Ω 기준판과 같은 부하·온도에서 비교하고, X61 장착 상태에서 PCIe 재기동과 오류를 확인한다. [60 Ω 초도 견적 ZIP](../review/a3-60r-first-article-rfq.zip) · [실물 판정과 측정점](a3-b1-bring-up.md#11-v-부하-스텝-판정)
+세 비드를 60 Ω으로 실장한 판은 세 C25 조건 모두에서 두 여유가 양수다. 당시 첫 제작 견적 대상으로 기존 C25를 사용한 이 판을 선정했다. 초도품에서는 C79의 저전압과 TP37, C80의 T10 피크, C81의 2.2 MHz 리플·고조파를 같이 기록한다. 120 Ω 기준판과 같은 부하·온도에서 비교하고, X61 장착 상태에서 PCIe 재기동과 오류를 확인한다. [60 Ω 초도 견적 ZIP](../review/a3-60r-first-article-rfq.zip) · [실물 판정과 측정점](a3-b1-bring-up.md#11-v-부하-스텝-판정)
 
 외부 작업대의 시차 부하는 L1로 재현한다. L1 R2에서 실제 부가 전류를 기록하고, A3의 로컬 커패시터 양단에서 전압을 잰다. 두 A3 조립본의 부하·계측 패드 9쌍은 KiCad에서 좌표·넷·마스크 개구를 대조했다. A3 내부 TX 볼 전류의 독립 설정은 모델에서 사용한 조건이며, L1에서 재현하는 것은 TX 공통 분기 부하다. [L1 설계와 실물 연결](../hardware/a3_pulse_load/README.md) · [검증된 A3 패드 지도](../review/a3-pulse-load/L1-A3-pads.svg)
 

@@ -135,7 +135,7 @@ def mesh(geometry, contact_shapes, max_area):
 
 
 def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None, sense_pads=(),
-                rho=RHO, outer_um=28, inner_um=24.9, wall_um=16):
+                rho=RHO, outer_um=28, inner_um=24.9, wall_um=16, boundary_tol_mm=0):
     # These control pins share their supply net but do not conduct through current.
     forbidden = {"SLOT_3V3": ("U33", "5"), "SELECTED_3V3": ("U2", "1")}
     if net in forbidden and forbidden[net] in map(tuple, [*sources, *targets]):
@@ -143,6 +143,12 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
     assert min(rho, outer_um, inner_um, wall_um) > 0
     z = stack(path, board)
     geoms, ports, vias = geometries(board, net)
+    if boundary_tol_mm:
+        # The return network has hundreds of round holes and lands. Reduce
+        # boundary tessellation separately from the element size, preserving
+        # topology. Callers compare with a tighter boundary and a finer mesh.
+        assert 0 < boundary_tol_mm <= 0.002
+        geoms = {layer: g.simplify(boundary_tol_mm, preserve_topology=True) for layer, g in geoms.items()}
     # Insert one high-impedance sample at a net tie, without shorting the
     # surrounding copper or treating that pad as a current-carrying port.
     for ref, number in sense_pads:
@@ -258,6 +264,23 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
 
     lu = splu(G[unknown][:, unknown].tocsc())
     ui = {n: i for i, n in enumerate(unknown)}
+    # A full GND extraction needs over 100 right hand sides. Keep only the
+    # terminal responses so memory stays bounded when solving all FPGA returns.
+    if len(targets) > 24 and not sense_pads and loads is None:
+        A = G[unknown][:, unknown]
+        T = np.zeros((len(targets), len(targets)))
+        live = [j for j, n in enumerate(tnodes) if n != s]
+        ids = [ui[tnodes[j]] for j in live]
+        res = 0.0
+        for start in range(0, len(live), 6):
+            group = live[start : start + 6]
+            I = np.zeros((len(unknown), len(group)))
+            I[ids[start : start + 6], range(len(group))] = 1
+            V = lu.solve(I)
+            res = max(res, float(np.max(np.abs(A @ V - I))))
+            T[np.ix_(live, group)] = V[ids] * 1000
+        assert res < 1e-5 and np.max(abs(T - T.T)) < 1e-5
+        return {"matrix": T, "residual": res, "vertices": len(vertices)}
     I = np.zeros((len(unknown), len(targets)))
     for j, n in enumerate(tnodes):
         if n != s:

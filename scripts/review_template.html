@@ -41,24 +41,24 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-mini-startup figure{margin:14px auto;max-width:1100px}
 #b1-mini-startup img{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:5px}
 #b1-mini-startup figcaption{padding:8px 0;color:var(--muted)}
-:is(#ntc-slot,#ntc-inrush){padding:20px;margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:9px;scroll-margin-top:82px}
-:is(#ntc-slot,#ntc-inrush) h3,:is(#ntc-slot,#ntc-inrush) p{margin:0 0 8px}
-:is(#ntc-slot,#ntc-inrush) label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
-:is(#ntc-slot,#ntc-inrush) select{width:100%;max-width:100%;min-width:0;border:1px solid #a4bbc7;border-radius:5px;background:white;padding:9px;color:var(--ink);font:inherit}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux){padding:20px;margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:9px;scroll-margin-top:82px}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) h3,:is(#ntc-slot,#ntc-inrush,#ntc-aux) p{margin:0 0 8px}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) select{width:100%;max-width:100%;min-width:0;border:1px solid #a4bbc7;border-radius:5px;background:white;padding:9px;color:var(--ink);font:inherit}
 .slot-form,.slot-flow,.slot-pins{display:grid;gap:12px;margin:15px 0}
 .slot-form{grid-template-columns:1fr 1.35fr 1fr}
 .slot-flow,.slot-pins{grid-template-columns:repeat(5,minmax(0,1fr))}
 .slot-flow>div{padding:12px 14px;background:#edf4f8;border-top:3px solid #306c88;border-radius:4px}
-:is(#ntc-slot,#ntc-inrush) strong{display:block;font-size:clamp(17px,1.65vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-:is(#ntc-slot,#ntc-inrush) small{display:block;font-size:13px;color:#435e70}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) strong{display:block;font-size:clamp(17px,1.65vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) small{display:block;font-size:13px;color:#435e70}
 .slot-pins>div{padding:4px 8px;font-size:14px;font-variant-numeric:tabular-nums}
 .slot-pins b{display:block;height:8px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin:6px 0}
 .slot-pins i{display:block;background:#1e776d;height:100%}
-:is(#ntc-slot,#ntc-inrush) .slot-status{padding:12px 14px;border-left:4px solid var(--blue);background:#f0f6fb;line-height:1.65}
-:is(#ntc-slot,#ntc-inrush) .slot-warn{background:#fff5e1;border-color:#b57408;color:#714308}
-:is(#ntc-slot,#ntc-inrush) .slot-fail{background:#fdefec;border-color:var(--red);color:#80291c}
-:is(#ntc-slot,#ntc-inrush) .card-note{padding:10px 0 0;margin-top:12px}
-@media(max-width:790px){:is(#ntc-slot,#ntc-inrush){padding:14px}.slot-form{grid-template-columns:minmax(0,1fr)}.slot-flow,.slot-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot-flow>div:last-child,.slot-pins>div:last-child{grid-column:span 2}}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-status{padding:12px 14px;border-left:4px solid var(--blue);background:#f0f6fb;line-height:1.65}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-warn{background:#fff5e1;border-color:#b57408;color:#714308}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-fail{background:#fdefec;border-color:var(--red);color:#80291c}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux) .card-note{padding:10px 0 0;margin-top:12px}
+@media(max-width:790px){:is(#ntc-slot,#ntc-inrush,#ntc-aux){padding:14px}.slot-form{grid-template-columns:minmax(0,1fr)}.slot-flow,.slot-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot-flow>div:last-child,.slot-pins>div:last-child{grid-column:span 2}}
 #ntc-inrush .slot-form{grid-template-columns:1fr 1.25fr 1.3fr 1fr}
 #rush-chart{margin:22px 0 16px;display:grid;gap:11px;font-size:14px}
 #rush-chart>div{display:grid;grid-template-columns:104px 1fr 90px;gap:10px;align-items:center}
@@ -70,6 +70,14 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #rush-chart span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:980px){#ntc-inrush .slot-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#ntc-inrush .slot-form{grid-template-columns:minmax(0,1fr)}#rush-chart>div{grid-template-columns:89px 1fr 72px;gap:5px;font-size:13px}}
+#ntc-aux .aux-grid,#ntc-aux .aux-wave{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:12px 0;align-items:center}
+#ntc-aux .aux-grid a{overflow:hidden;border-radius:6px}
+#ntc-aux img,#aux-plot{width:100%;height:auto;display:block}
+#ntc-aux .slot-form{grid-template-columns:1.3fr 1fr .8fr}
+#ntc-aux h4{margin:8px 0}
+#aux-values strong{font-size:clamp(16px,1.6vw,21px)}
+#aux-values .over{border-color:var(--red);background:#fff2ef;color:#8a2b1c}
+@media(max-width:790px){#ntc-aux .aux-grid,#ntc-aux .aux-wave,#ntc-aux .slot-form{grid-template-columns:minmax(0,1fr)}#ntc-aux .aux-grid a:last-child{max-width:330px;justify-self:center}}
 #a3-r173,#heat-review{scroll-margin-top:110px}
 #heat-review{padding:4px 16px;line-height:1.6}
 #heat-review h3,#heat-review p{margin:6px 0 12px}
@@ -91,7 +99,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">C24 배치</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
 <div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-usb-feed.md#검증-범위">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
@@ -184,6 +192,33 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">IO 100 mA와 CORE 300 mA는 각 레일의 상승부터 유지합니다. AUX는 상승 말기에 선택한 전류를, 충전 후에는 120 mA를 적용합니다. 앞단의 JP1·U33·U2 충전은 별도입니다. 330 pF는 전원 감시 지연을 줄이는 시험값입니다. U5의 상승 속도는 그대로입니다.</p>
 <div class="card-note"><a href="../docs/manufacturing/a3-ntc-inrush.md">측정점과 계산 근거</a><a href="../docs/data/a3-ntc-inrush-capture.csv" download>파형 CSV 양식</a><a href="../scripts/check_a3_ntc_inrush_capture.py" download>전류 판정 도구</a><a href="../docs/data/a3-ntc-inrush.json">계산 결과</a><a href="#a3-r173">열 차단값 변경</a></div>
 </div>
+<section id="ntc-aux" aria-labelledby="aux-title">
+<h3 id="aux-title">C24를 V10 뒤로 옮기면 무엇이 달라지나</h3>
+<p class="muted small">기본 실장 · 8층 유지 · B1.11 · 측정 전 · 시험판은 견적과 발주에서 제외</p>
+<div class="aux-grid">
+<a href="a3-ntc-push-pull/A3-NTC-C24-Gerber.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-C24-Gerber.svg" alt="견적판과 C24 시험판의 In3·In4 공급선 및 B.Cu 마스크와 드릴 비교"></a>
+<a href="a3-ntc-push-pull/A3-NTC-C24-bottom.png" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-C24-bottom.png" alt="KiCad 하면 3D에서 본 중앙 C24와 그 아래의 C82·83"></a>
+</div>
+<p class="muted small">Gerber는 위에서 내려다본 좌표입니다. 3D는 아래에서 본 모습으로 좌우가 바뀝니다. 그림을 누르면 원본이 열립니다.</p>
+<div class="slot-form">
+<label>레이아웃과 비드<select id="aux-design"><option value="local">C24 시험판 · 기존 비드</option><option value="stock">견적판 · 기존 비드</option><option value="FB1">견적판 · FB1만 TDK 가정</option><option value="both">견적판 · FB1·2 TDK 가정</option></select></label>
+<label>기동 용량 가정<select id="aux-caps"><option value="bias_22u">부품별 바이어스 보정</option><option value="nominal">명목 용량</option><option value="plus20">명목 용량 +20%</option></select></label>
+<label>AUX 상승 중 부하<select id="aux-load"><option value="16">16 mA</option><option value="60">60 mA</option><option value="90">90 mA</option><option value="120" selected>120 mA</option></select></label>
+</div>
+<div aria-live="polite">
+<div class="slot-flow" id="aux-values"></div>
+<p id="aux-note" class="slot-status"></p>
+</div>
+<div class="aux-wave">
+<div>
+<h4>부하 동시 해제 후 전압 변화</h4>
+<svg id="aux-plot" viewBox="0 0 560 205" role="img" aria-label="P15와 V11에서 부하가 빠진 뒤 무부하 직류 기준으로 본 32 마이크로초의 전압 변화"></svg>
+</div>
+<div><h4>출력 상한까지 남은 여유</h4><p id="aux-limit"></p>
+<p class="small muted">그래프는 P15 80 mA와 V11 40 mA를 동시에 0.5 µs에 걸쳐 해제한 예입니다. 위쪽 피크 수치는 여섯 볼의 분담과 두 분기의 전환 시점을 바꿔 얻은 상한입니다. 기동 부하 선택은 R7에만 적용합니다.</p></div>
+</div>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-C24-ENGINEERING.zip" download>시험판 KiCad · 회로 PDF · STEP · 제조 검토 ZIP</a><a href="../docs/manufacturing/a3-ntc-aux-pdn.md">분압·전원망·측정점</a><a href="../docs/data/a3-ntc-aux-pdn.json">전압과 전류 계산</a><a href="#ntc-inrush">기존 견적판 기동 조건</a></div>
+</section>
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
@@ -499,6 +534,45 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
    draw();
  });
  form.addEventListener("submit",event=>event.preventDefault());draw();
+})();
+(()=>{
+ const e=id=>document.getElementById('aux-'+id), a=review.ntcAux;
+ function draw(){
+   const design=e('design').value, key=e('caps').value, load=e('load').value, trial=design==='local';
+   const current=trial?a.trial_inrush.base.B1[key]:key==='bias_22u'?a.inrush.base.B1_55['0']:review.ntcInrush.base.sources.B1.profiles[key].AUX;
+   const demand=current.end_load_sweep_mA[load], event=a.dynamic[design].nominal;
+   const metrics=event.rails, v11=a.ac_2p2MHz[design]['0']['U1.V11'].driving_mOhm;
+   const margin=Math.min(...Object.values(metrics).map(q=>q.high_margin_mV));
+   const cells=[['C24.1 → V10',trial?'0.00 mm':'33.05 mm','패드 중심 거리'],
+     ['V11 임피던스',v11.toFixed(1)+' mΩ','2.2 MHz · 동일 ESL 가정'],
+     ['기동 R7',demand.toFixed(1)+' mA','3.3165 V · 55 mΩ',demand>500],
+     ['AUX 상승폭',metrics.AUX_2V5.unload_mV.toFixed(2)+' mV','80 mA 변화'],
+     ['SerDes 상승폭',metrics.SERDES_2V5.unload_mV.toFixed(2)+' mV','40 mA 변화']];
+   e('values').replaceChildren(...cells.map(([k,n,m,fail])=>{
+     const cell=document.createElement('div');if(fail)cell.className='over';
+     for(const [tag,val] of [['small',k],['strong',n],['small',m]]){const v=document.createElement(tag);v.textContent=val;cell.append(v)}
+     return cell;
+   }));
+   e('note').className='slot-status '+(demand>500?'slot-fail':'slot-warn');
+   e('note').textContent='AUX 상승 말기의 R7 요구량은 첫 시험 한도보다 '+Math.abs(demand-500).toFixed(1)+' mA '+(demand>500?'높습니다. ':'낮습니다. ')+
+      (current.stage_load_budget_at_end_A<0?'AUX 부하가 없어도 충전 중 500 mA를 넘습니다. ':
+       '이 조건에서 기동 중 허용되는 AUX 부하는 계산상 '+(current.stage_load_budget_at_end_A*1000).toFixed(1)+' mA입니다. ')+
+      '부하 해제 시 상한 초과 가능성은 남습니다.';
+   e('limit').textContent='U5 출력이 오차 범위 상단이면 추가 상승 여유는 4.45 mV입니다. 두 분기 중 불리한 조건에서 2.625 V 상한까지 '+Math.abs(margin).toFixed(2)+' mV가 부족합니다.';
+   const ns='http://www.w3.org/2000/svg',svg=e('plot'),x=t=>45+15.25*t,y=val=>101-2.4*val;
+   svg.replaceChildren();
+   function put(tag,attrs,txt){const item=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v);if(txt!==undefined)item.textContent=txt;svg.append(item)}
+   const label=(xx,yy,str,col='#526979')=>put('text',{x:xx,y:yy,fill:col,'font-size':14},str);
+   for(const q of [-20,-10,0,10,20]){put('line',{x1:x(0),x2:x(32),y1:y(q),y2:y(q),stroke:q?'#d9e2e6':'#819cab'}); label(12,y(q)+5,q)}
+   label(8,23,'mV'); for(const t of [0,8,16,24,32])label(x(t)-6,178,t);label(523,199,'µs');
+   put('line',{x1:x(0),x2:x(32),y1:y(4.45),y2:y(4.45),stroke:'#ba4733','stroke-dasharray':'5 4'});
+   label(306,23,'– –  4.45 mV 여유','#a53e2d');
+   event.simultaneous_P15_V11_mV_100ns.forEach((series,i)=>{
+     const color=i?'#986212':'#006f81';label(63+i*121,23,i?'● V11':'● P15',color);
+     put('polyline',{points:series.map((v,j)=>x(j/10)+','+y(v)).join(' '),fill:'none',stroke:color,'stroke-width':2.3});
+   });
+ }
+ for(const k of ['design','caps','load'])e(k).addEventListener('change',draw);draw();
 })();
 (()=>{
  const el=id=>document.getElementById("rush-"+id);

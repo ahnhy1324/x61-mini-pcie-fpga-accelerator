@@ -8,6 +8,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
 
+**C24 재배치 시험판**에서 V10 바로 뒤로 벌크 커패시터를 옮기고 In3 분기 23.18 mm를 제거했습니다. 2.2 MHz에서 V11의 계산 임피던스는 151 → 21 mΩ입니다. 기동 전류와 부하 해제 시 상한 초과 가능성이 남아 기본 실장 시험판을 견적판과 분리했습니다. [거버·3D·파형 비교](review/index.html#ntc-aux) · [C24 시험판 KiCad와 제조 검토 ZIP](review/a3-ntc-push-pull/A3-NTC-C24-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
+
 **첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
 
 **A3 NTC 배선 검토**에서 4,854개 직선의 좌표 오차는 최대 1 nm이며 In1의 접지 다섯 구역을 같은 층에서 연결했습니다. [수정 내역과 제조 보류 조건](docs/manufacturing/a3-ntc-returns.md) · [PCIe와 접지 전후 비교](review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 BGA 전후 비교](review/a3-ntc-push-pull/A3-NTC-returns.png)
