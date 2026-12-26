@@ -2,7 +2,7 @@
 
 ## A3 NTC 초도판
 
-[외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 5,365개 선분 중 각도 예외는 255개다. 일반 신호 중 폭 0.127 mm 이하인 선분은 모두 수평·수직·45° 범위에 들어온다. 예외 중 12개는 고속선이며 243개는 폭이 0.127 mm를 넘는다. [외층 거버 네 곳 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [현행 좌표](data/a3-ntc-track-angles.json)
+[입력 전원 수정](manufacturing/a3-ntc-vin.md) 후 5,178개 선분 중 각도 예외는 221개다. VIN_PROTECTED의 34개 예외는 모두 해소했다. 일반 신호 중 폭 0.127 mm 이하인 선분은 모두 수평·수직·45° 범위에 들어온다. 예외 중 12개는 고속선이며 209개는 폭이 0.127 mm를 넘는다. [외층 거버 네 곳 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [현행 좌표](data/a3-ntc-track-angles.json)
 
 ### 앞선 내층과 중복 배선 수정
 
@@ -30,9 +30,9 @@ U16·R62와 C144 주변의 하면 배선을 다시 그렸다. U16.1의 비아 �
 
 ### 전체 각도 검사의 범위
 
-패드·비아 중심 및 분기를 제외하고 두 선분이 같은 좌표에서 만나는 곳에서 45.1°를 넘는 굽힘은 **2 → 0곳**이다. 별도로 개별 직선의 ΔX, ΔY, |ΔX−ΔY| 중 최솟값이 0.002 mm를 초과하는 선분은 상단 전원 수정 전 398개, 이후 393개, 하면 수정 후 383개, 서측 전원 수정 후 358개, [내층 재배선](manufacturing/a3-ntc-inner-width.md) 후 337개, 외층 재배선 후 **255개**다. 해당 선분은 F.Cu 80개, In2 17개, In3 26개, In5 16개, B.Cu 116개다. In1·In4·In6은 0개다. 146개는 0.5 mm 이내이며 최장 선분은 B.Cu GND의 0.9962 mm다. 남은 구간에는 차동쌍 접점 인입이 포함된다. 기계적으로 꺾으면 선간격과 길이차도 바뀌므로 좌표별로 검토한다.
+패드·비아 중심 및 분기를 제외하고 두 선분이 같은 좌표에서 만나는 곳에서 45.1°를 넘는 굽힘은 **2 → 0곳**이다. 별도로 개별 직선의 ΔX, ΔY, |ΔX−ΔY| 중 최솟값이 0.002 mm를 초과하는 선분은 상단 전원 수정 전 398개, 이후 393개, 하면 수정 후 383개, 서측 전원 수정 후 358개, [내층 재배선](manufacturing/a3-ntc-inner-width.md) 후 337개, [외층 재배선](manufacturing/a3-ntc-outer-width.md) 후 255개, 입력 전원 수정 후 **221개**다. 해당 선분은 F.Cu 75개, In2 17개, In3 8개, In5 7개, B.Cu 114개다. In1·In4·In6은 0개다. 117개는 0.5 mm 이내이며 최장 선분은 B.Cu GND의 0.9962 mm다. 남은 구간에는 차동쌍 접점 인입이 포함된다. 기계적으로 꺾으면 선간격과 길이차도 바뀌므로 좌표별로 검토한다.
 
-[현행 외층 확대](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [이전 JTAG 수정 단계](../review/a3-ntc-push-pull/A3-NTC-jtag.png) · [당시 경로·간격·기준면](data/a3-ntc-jtag.json) · [전체 각도 예외 좌표](data/a3-ntc-track-angles.json) · [층별 Gerber와 드릴](../review/index.html#ntc-cam)
+[현행 전원 확대](../review/a3-ntc-push-pull/A3-NTC-vin.png) · [앞선 외층 확대](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [이전 JTAG 수정 단계](../review/a3-ntc-push-pull/A3-NTC-jtag.png) · [당시 경로·간격·기준면](data/a3-ntc-jtag.json) · [전체 각도 예외 좌표](data/a3-ntc-track-angles.json) · [층별 Gerber와 드릴](../review/index.html#ntc-cam)
 
 ## 이전 A3 SPI 비교판
 

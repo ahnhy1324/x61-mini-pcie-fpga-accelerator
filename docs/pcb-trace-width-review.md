@@ -2,7 +2,7 @@
 
 ## A3 NTC 전체 선폭 변경 시험
 
-**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
+**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [입력 구리면 실폭과 전압 강하](manufacturing/a3-ntc-vin.md) · [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
 
 이전 견적판에서 0.100 mm 내층 트랙 1,253개를 그대로 넓히면 동박 이격 위반이 26건 발생했다. PCB에서 경로와 분기점을 수정하고 두 충전 비아의 랜드를 확대했다. 아래는 수정한 견적판을 기준으로 [PCBWay 35 µm 상세표](https://www.pcbway.com/capabilities.html)의 내층 4 mil(0.1016 mm), 외층 5 mil(0.1270 mm) 조건을 다시 시험한 결과다. PCIe·REFCLK·USB 데이터는 기존 폭과 간격을 유지했다. 표의 위반은 KiCad의 기존 이격 규칙으로 계산했다.
 

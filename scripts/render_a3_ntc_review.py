@@ -17,7 +17,7 @@ from build_card_rfq import csv_bytes
 from render_a3_cam_registration import render as render_registration
 from render_a3_spi_cam import render as render_layers
 from gerbonara import LayerStack
-from gerbonara.graphic_objects import Flash
+from gerbonara.graphic_objects import Flash, Line
 from gerbonara.utils import Tag
 from resvg_py import svg_to_bytes
 
@@ -64,7 +64,8 @@ def divider(stack):
     original = plot.objects
     for net, color in [('GND', '#3e7788'), ('VIN_PROTECTED', '#e5de77'), ('THERM_HOT_REF', '#ffaf55'),
                        ('CT_CORE_GROUP', '#83adff'), ('THERM_NTC', '#4fd6c6')]:
-        plot.objects = [o for o in original if o.attrs.get('.N') == (net,)]
+        # Region fills remain in the base artwork. The U2 pour lies outside this divider detail.
+        plot.objects = [o for o in original if isinstance(o, (Line, Flash)) and o.attrs.get('.N') == (net,)]
         copper += str(Tag('g', list(plot.svg_objects(fg=color, bg=bg))))
     plot.objects = original
     pads = [o for o in original if isinstance(o, Flash)
@@ -188,7 +189,7 @@ def build(cli, package, destination, work):
     subprocess.run([sys.executable, str(Path(__file__).with_name('audit_pcb_track_angles.py')),
                     str(board), str(angle_file), '--corners'], check=True)
     report = json.loads(angle_file.read_bytes())
-    proof = next(json.loads(files[k]) for name in ('outer-width', 'inner-width', 'west', 'jtag')
+    proof = next(json.loads(files[k]) for name in ('vin', 'outer-width', 'inner-width', 'west', 'jtag')
                  if (k := f'Checks/A3-NTC-{name}.json') in files)
     assert report['off_angle_count'] == proof['off_angle_segment_counts'][1]
     assert report['sharp_joins']['count'] == 0

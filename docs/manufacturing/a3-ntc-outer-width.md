@@ -1,6 +1,6 @@
 # A3 NTC 외층 배선과 제작 조건
 
-**8층을 유지하고 전 층 직선 트랙을 0.1016 mm 이상으로 맞췄다.** 아래 값은 초도 견적 ZIP 안의 기본·소량 실장 PCB 기준이다. 외층 식각, 비아 정합과 슬롯 기구 검증이 남아 있다. [KiCad·Gerber·드릴·조립 자료](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [양면 대조와 17개 제조 출력](../../review/index.html#ntc-cam) · [제작사 요청서](a3-ntc-factory-rfq.md)
+**8층을 유지하고 전 층 직선 트랙을 0.1016 mm 이상으로 맞췄다.** 선분 수와 전압 강하는 외층 수정 직후 기준이다. 현행 견적 ZIP에는 [입력 전원 동박 재설계](a3-ntc-vin.md)까지 적용했다. 외층 식각, 비아 정합과 슬롯 기구 검증이 남아 있다. [KiCad·Gerber·드릴·조립 자료](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [양면 대조와 17개 제조 출력](../../review/index.html#ntc-cam) · [제작사 요청서](a3-ntc-factory-rfq.md)
 
 ![JTAG, FTDI, AUX_EN, USB-C 보호소자 주변의 실제 하면 거버 비교](../../review/a3-ntc-push-pull/A3-NTC-outer-width.png)
 
@@ -29,7 +29,7 @@
 | F.Cu | 0.127500 mm · GND / KELVIN_AUX_2V5 | 0.130353 mm · USB_FT_RESET_N / CORE_1V1 |
 | B.Cu | 0.134000 mm · CT_CORE_GROUP / MONITOR_PG_REF | 0.130000 mm · VIN_PROTECTED / J2_TMS |
 
-패드와 구리면은 KiCad DRC에서 검사했다. 위 표는 서로 다른 넷 사이의 트랙 중심선 거리에서 두 반폭 또는 반폭과 해당 층 비아 랜드 반경을 뺀 별도 계산이다. 직선 방향 허용 편차 0.002 mm 기준으로 0.127 mm 이하의 일반 배선에 각도 예외는 없다. 남은 255개 중 12개는 고속선, 243개는 더 굵은 트랙이다. 두 선분이 만나는 지점에서 45.1° 초과 꺾임은 0개다. 이 검사는 패드·비아 중심과 분기를 제외한다. [잔여 각도 좌표](../data/a3-ntc-track-angles.json)
+패드와 구리면은 KiCad DRC에서 검사했다. 위 표는 서로 다른 넷 사이의 트랙 중심선 거리에서 두 반폭 또는 반폭과 해당 층 비아 랜드 반경을 뺀 별도 계산이다. 직선 방향 허용 편차 0.002 mm 기준으로 0.127 mm 이하의 일반 배선에 각도 예외는 없다. 외층 수정 당시 255개 중 12개는 고속선, 243개는 더 굵은 트랙이다. 두 선분이 만나는 지점에서 45.1° 초과 꺾임은 0개다. 이 검사는 패드·비아 중심과 분기를 제외한다. [잔여 각도 좌표](../data/a3-ntc-track-angles.json)
 
 ## 전원과 접지
 

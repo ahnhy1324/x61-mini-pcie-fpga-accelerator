@@ -61,6 +61,6 @@ FTDI 옵션형의 KELVIN_RX_1V1 비교 창은 같은 직선 위의 꼭짓점 한
 | 40 µm | 367 | 70 | 182 |
 | 50 µm | 540 | 145 | 310 |
 
-명목 홀에서 내층 이종 동박까지 최솟값은 0.230105 mm다. 9 mil보다 약 1.5 µm 크다. 공구 지름을 32 µm 키우면 최솟값은 0.214105 mm로 줄어든다. 이 조건에서 9 mil 미만인 149개 중 27개가 충전 대상이다. 외층 링만 명목 완성 홀로 계산하면 3 mil 미만은 239개, 그중 충전 대상은 28개다. [34곳 위치 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png) · [제한층과 좌표](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv) · [공정 문의서](a3-ntc-factory-rfq.md)
+명목 홀에서 내층 이종 동박까지 최솟값은 0.230105 mm다. 9 mil보다 약 1.5 µm 크다. 공구 지름을 32 µm 키우면 최솟값은 0.214105 mm로 줄어든다. 내층 수정 당시 이 조건에서 9 mil 미만인 149개 중 27개가 충전 대상이었다. [입력 전원 수정](a3-ntc-vin.md) 후 138개 중 26개다. 외층 링만 명목 완성 홀로 계산하면 3 mil 미만은 239개, 그중 충전 대상은 28개다. [34곳 위치 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png) · [제한층과 좌표](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv) · [공정 문의서](a3-ntc-factory-rfq.md)
 
 [재생성 스크립트](../../scripts/build_a3_ntc_inner_width.py)는 Git의 직전 선폭 시험판 01fc087에서 꺼낸 초도 견적 ZIP을 입력으로 사용한다. KiCad 9 Python과 프로젝트의 제조·수치해석 의존성이 필요하다. 새 작업 폴더, 별도 출력 ZIP 및 STEP 검사용 Python을 지정한다. 자동배선 탐색 없이 정한 좌표 목록으로 경로를 교체하고 두 실장형과 제조 출력을 다시 검사한다.
