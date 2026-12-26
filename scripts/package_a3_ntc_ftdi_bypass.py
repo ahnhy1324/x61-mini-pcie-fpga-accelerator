@@ -28,7 +28,7 @@ from shapely import Point, box, union_all
 def geometry(board, original, fill_rows):
     vias, overlaps = via_bores_in_lands(board)
     expected_fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): set(row['SMT lands'].split(' / '))
-                     for row in fill_rows}
+                     for row in fill_rows if row['SMT lands']}
     assert overlaps == expected_fill and len(overlaps) == 172 and len(vias) == 658
     sources = {'USB_VPHY3V3': ('FB20', '2'), 'USB_VPLL3V3': ('FB21', '2'), 'GND': ('TP11', '1')}
     connected = audit_supplies(board, sources, include_groups=False)
@@ -86,7 +86,7 @@ def geometry(board, original, fill_rows):
     drill_gap = min(tool.distance(drill_geometry(other)) - .016
                     for point, other in vias.items() if point != NTC_PLL_VIA)
     assert min(metal) > .20 and drill_gap > .30
-    return {'pads': report, 'type_vii_sites': len(overlaps), 'added_tracks': len(delta)-1,
+    return {'pads': report, 'direct_overlaps': len(overlaps), 'added_tracks': len(delta)-1,
             'via': {'xy_mm': NTC_PLL_VIA, 'land_od_mm': land_diameter, 'finished_hole_mm': finished_diameter,
                     'modeled_tool_od_mm': round(2 * tool_radius, 6),
                     'ring_after_20um_radial_loss_mm': round(land_diameter / 2 - tool_radius - .020, 6),
@@ -125,6 +125,17 @@ def package(trial, source, output, data, *, step_python=None):
         evidence['layout'] = geometry(board, pcb.LoadBoard(str(base_path)), csv.DictReader(StringIO(fill.decode())))
         cam = {f'CAM/{p.name}': p.read_bytes() for p in (trial / 'CAM').iterdir()
                if p.suffix in ('.gbr', '.gbrjob', '.drl')}
+        from build_a3_ntc_signal_drills import proximity
+        from build_card_rfq import csv_bytes
+        from build_a3_ntc_via_coupon import records
+        table = records(base.read('CAM/A3-NTC-all-via-process.csv'))
+        x, y = NTC_PLL_VIA
+        table.append({'CAD x mm': x, 'CAD y mm': y, 'CAM x mm': x, 'CAM y mm': -y,
+                      'design d mm': .15, 'net': BULK['C173']})
+        review, extra = proximity(cam, table, via_bores_in_lands(board)[1])
+        assert extra == {(float(r['CAD X mm']), float(r['CAD Y mm'])): set(r['nearby openings'].split(' / '))
+                         for r in records(fill) if not r['SMT lands']}
+        evidence['layout'].update(type_vii_sites=len(records(fill)), preventive_mask_fill=len(extra))
         erc, drc = (json.loads((trial / (name + '.json')).read_bytes()) for name in ('erc', 'drc'))
         assert len(erc['sheets']) == 18 and not any(sheet['violations'] for sheet in erc['sheets'])
         assert all(not drc[key] for key in ('violations', 'unconnected_items', 'schematic_parity'))
@@ -167,6 +178,7 @@ def package(trial, source, output, data, *, step_python=None):
         files.update(cam)
         files.update({
             'CAM/A3-NTC-FTDI.ipc': physical['CAM/A3-60R.ipc'], 'CAM/A3-via-in-pad.csv': fill,
+            'Checks/A3-NTC-mask-gap.csv': csv_bytes(list(review[0]), review),
             'Checks/Original-KiCad.ipc': logical, 'Checks/A3-bare-board-test.json': physical['Checks/A3-bare-board-test.json'],
             'Checks/net.xml': netlist, 'Schematic/A3-NTC-FTDI-schematic.pdf': (trial / 'schematic.pdf').read_bytes(),
             'Assembly/A3-NTC-assembly.step': (trial / 'assembly.step').read_bytes(),

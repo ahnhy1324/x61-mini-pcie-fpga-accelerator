@@ -60,7 +60,7 @@ def export(cli, work):
     export_checks(cli, stem, work)
     subprocess.run([cli,'sch','export','pdf','--pages','18','-o',work/'thermal.pdf',
                     stem.with_suffix('.kicad_sch')],check=True)
-    subprocess.run([cli,'pcb','export','step','--force','--no-dnp','--subst-models',
+    subprocess.run([cli,'pcb','export','step','--force','--no-dnp','--subst-models','--cut-vias-in-body',
                     '-o',work/'reworked.step',stem.with_suffix('.kicad_pcb')],check=True)
     return native, baseline
 

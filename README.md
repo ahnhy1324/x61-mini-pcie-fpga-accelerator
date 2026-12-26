@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 172곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
+**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 
 [현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 배선 전후와 온도 설정 저항을 확인합니다. [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
 

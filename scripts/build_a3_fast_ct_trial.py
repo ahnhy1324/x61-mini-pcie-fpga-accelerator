@@ -58,7 +58,7 @@ def stage(work, baseline):
 
 def export_step_and_sheets(cli, project, work):
     step, pdf = work / 'trial.step', work / 'A3-330pF-sheets-14-15.pdf'
-    subprocess.run([cli, 'pcb', 'export', 'step', '--force', '--no-dnp', '--subst-models',
+    subprocess.run([cli, 'pcb', 'export', 'step', '--force', '--no-dnp', '--subst-models', '--cut-vias-in-body',
                     '-o', str(step), str(project.with_suffix('.kicad_pcb'))], check=True)
     subprocess.run([cli, 'sch', 'export', 'pdf', '--pages', '14,15', '-o', str(pdf),
                     str(project.with_suffix('.kicad_sch'))], check=True)
@@ -165,6 +165,8 @@ def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
                   'Checks/DRC.json': (work / 'drc.json').read_bytes(), 'Checks/net.xml': xml,
                   'Checks/A3-330pF-verification.json': json_bytes(proof)})
     if ntc:
+        for name in ('CAM/A3-via-in-pad.csv', 'CAM/A3-NTC-all-via-process.csv', 'Checks/A3-NTC-mask-gap.csv'):
+            files[name] = baseline[name]
         files['Review/A3-NTC-330pF-schematic.pdf'] = (work / 'A3-small-lot-schematic.pdf').read_bytes()
     output.write_bytes(zip_bytes(files))
     with ZipFile(output) as archive:

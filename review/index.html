@@ -60,7 +60,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <div class="mini-images">
 <figure><img src="a3-ntc-push-pull/A3-NTC-raw-feed.png" alt="In2 상단 2.5 V·1.8 V Gerber 수정 전후" data-zoom="In2 상단 전원"><figcaption><a href="../docs/pcb-trace-width-review.md">상단 2.5 V 전원 · 82개 선분을 20개와 포어 2개로 정리</a></figcaption></figure>
-<figure><img src="a3-ntc-push-pull/A3-NTC-C2-section-map.png" alt="동일 패널 단면 검사 위치와 제한층" data-zoom="C2 단면 검사"><figcaption><a href="../docs/manufacturing/a3-ntc-local-dfm.md">C2 단면 검사 · 보수적 3 mil 검토에서 Type VII 63곳 미달</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-C2-section-map.png" alt="동일 패널 단면 검사 위치와 제한층" data-zoom="C2 단면 검사"><figcaption><a href="../docs/manufacturing/a3-ntc-local-dfm.md">C2 단면 검사 · 보수적 3 mil 검토에서 Type VII 52곳 미달</a></figcaption></figure>
 </div>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-schematics.pdf">전체 벡터 회로도 18장</a><a href="a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip">KiCad·Gerber·BOM·조립 STEP</a><a href="a3-ntc-push-pull/A3-NTC-X61-inspection.step">X61 간격 검사 STEP</a><a href="../docs/manufacturing/a3-ntc-x61-inspection.csv">실측 기록 CSV</a><a href="../docs/a3-x61-fit.md#a3-ntc-초도판-장착-검사">기구 판정과 도면 근거</a><a href="../docs/a3-ntc-push-pull.md">열 보호 회로와 조정값</a></div>
 <div class="card-note"><a href="../docs/thermal-environment-design.md#초도판이-예상보다-뜨거울-때">온도가 높을 때 조정과 재제작 판정</a><a href="../docs/power-startup-timing.md#a3-ntc-초도판">PCIe 기동 비교와 계측 위치</a><a href="a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip">동일 PCB 330 pF 조립 시험</a></div>
@@ -71,7 +71,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-core-feed.png">In2 코어 1.1 V 일정 폭 배선과 포어</a><a href="../docs/pcb-trace-width-review.md#a3-ntc의-in2-코어-11-v-중앙-인입">감시점과 FPGA 볼의 전압차</a></div>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-padstack-followup.png">In2·In4 충전 비아 네 곳의 제조 거버 전후</a><a href="../docs/manufacturing/a3-ntc-local-dfm.md#in2in4-후속-보강">좌표별 링과 배선 검증</a></div>
 <div class="intro" id="ntc-cam">
-<div><h3>NTC 초도판 동박과 가공 데이터</h3><p>상면에서 투시한 동일 좌표 · 확대하려면 그림을 선택하세요.</p></div>
+<div><h3>NTC 초도판 동박과 가공 데이터</h3><p>상면에서 투시한 동일 좌표 · 확대하려면 그림을 선택하세요. <a href="a3-ntc-push-pull/A3-NTC-compensated-hole-spacing.svg">소구경 홀 246곳과 드릴 간격</a></p></div>
 <div><label for="ntcArtworkView">Gerber 15개와 드릴 2종</label> <select id="ntcArtworkView"></select></div>
 </div>
 <div class="mini-images">
@@ -79,7 +79,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><img src="a3-ntc-push-pull/A3-NTC-BG381-registration.png" alt="U1 상면 랜드와 마스크·실크·드릴 좌표 대조" data-zoom="NTC · BG381 좌표 대조"><figcaption>U1 381볼 · 상면 동박과 마스크·실크·드릴 정합</figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-jtag.png" alt="U16·R62와 C144의 하면 배선 수정 전후" data-zoom="NTC · JTAG와 타이밍 신호"><figcaption><a href="../docs/a3-track-angle-review.md">U16 중복 배선과 J2_TMS·C144 직각 수정 전후</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-hot-divider-copper.png" alt="U45 온도 비교기와 R173·R174 기준 분압" data-zoom="NTC · 온도 설정 저항"><figcaption>U45와 R173·R174 · 고온 차단 기준전압 배선</figcaption></figure>
-<figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토할 Type VII 63곳의 위치" data-zoom="NTC · 충전 비아 63곳의 층별 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">3 mil 미달 위치 63곳 · 좌표, 부품 핀, 층별 계산값 CSV</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토할 Type VII 52곳의 위치" data-zoom="NTC · 충전 비아 52곳의 층별 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">3 mil 미달 위치 52곳 · 좌표, 부품 핀, 층별 계산값 CSV</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-mask-gap.png" alt="R178, R137, D4, U20 인접 비아의 드릴과 마스크 개구 확대도" data-zoom="마스크 개구와 비아 간격"><figcaption>예방 충전 18곳 · <a href="a3-ntc-push-pull/A3-NTC-mask-gap.csv">전체 657곳의 양면 간격</a> · <a href="a3-ntc-push-pull/A3-NTC-drill-changes.csv">홀 변경 92곳</a> · <a href="../docs/manufacturing/a3-ntc-signal-drills.md">계산 조건</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="TH1과 U1 온도 및 전원 허가 측정 위치" data-zoom="NTC · 열 보호 측정점"><figcaption><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">열 시험 · 온도와 전원 허가 측정점</a></figcaption></figure>
 </div>
 <details class="summary-card" id="a3-r173" open>

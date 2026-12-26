@@ -88,9 +88,11 @@ def ring_map(files, stack):
     def read_csv(name):
         return list(csv.DictReader(io.StringIO(files['CAM/' + name].decode('utf8'))))
 
-    fills = {(float(r['CAD X mm']), float(r['CAD Y mm'])): r['SMT lands']
+    fills = {(float(r['CAD X mm']), float(r['CAD Y mm'])): r['SMT lands'] or 'near ' + r['nearby openings']
              for r in read_csv('A3-via-in-pad.csv')}
-    assert len(fills) == 172
+    screen = json.loads(files['Checks/A3-NTC-drill-envelope.json'])
+    case = next(r for r in screen['board_copper_scenarios'] if r['additional_tool_diameter_um'] == 32)
+    assert len(fills) == screen['type_vii_count']
     inspections, markers = [], []
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu']
     colors = {'Inner only': '#fbad55', 'Outer only': '#58cdda', 'Inner and outer': '#ff7190'}
@@ -118,7 +120,9 @@ def ring_map(files, stack):
                             **{l+' ring um': round(v, 3) for l, v in rings.items()}})
         markers.append(f'<circle cx="{cx}" cy="{-cy}" r=".237" fill="{colors[group]}" '
                        'stroke="#101f30" stroke-width=".034"/>')
-    assert not fills and len(inspections) == 63 and sum(r['finished outer also below'] for r in inspections) == 55
+    finished = sum(r['finished outer also below'] for r in inspections)
+    assert not fills and len(inspections) == case['via_annular_ring'][0]['type_vii_count']
+    assert finished == case['via_annular_ring_finished_outer_bore']['type_vii_count']
     inspections.sort(key=lambda r: (r['minimum ring um'], r['CAD X mm'], r['CAD Y mm']))
     files['Checks/A3-NTC-Type-VII-ring-screen.csv'] = csv_bytes(list(inspections[0]), inspections)
     legend = ''.join(f'<text x="132.3" y="{88+2*i}" fill="{color}">'
@@ -133,12 +137,12 @@ def ring_map(files, stack):
 <g transform="scale(1,-1)">{drills}{outline}</g>{''.join(markers)}
 <g fill="#f4f8ff" font-family="Segoe UI" font-size=".81">
 <text x="100" y="68.55" font-size="1.28" font-weight="bold">A3 NTC   /   Type VII   ·   Top view</text>
-<text x="132.3" y="75" font-size="1.45" font-weight="bold">63 of 172</text>
+<text x="132.3" y="75" font-size="1.45" font-weight="bold">{len(inspections)} of {screen['type_vii_count']}</text>
 <text x="132.3" y="77">filled vias below 76.2 µm</text>
 <text x="132.3" y="79">Ø0.182 / 0.232 mm tools</text>
 <text x="132.3" y="81">20 µm radial loss</text>
 <text x="132.3" y="85.65" font-size=".92" font-weight="bold">Affected layers</text>{legend}
-<text x="132.3" y="97">55 if outer rings use</text>
+<text x="132.3" y="97">{finished} if outer rings use</text>
 <text x="132.3" y="98.5">the finished bore.</text>
 <text x="132.3" y="103">Dots mark hole centers.</text>
 <text x="132.3" y="104.5">Marker size is symbolic.</text>

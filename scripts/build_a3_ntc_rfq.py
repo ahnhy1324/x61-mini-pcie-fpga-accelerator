@@ -225,7 +225,7 @@ def section_samples(files, drill):
     def records(data):
         return list(csv.DictReader(StringIO(data.decode('utf-8-sig'))))
 
-    fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): row['SMT lands']
+    fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): row['SMT lands'] or 'near ' + row['nearby openings']
             for row in records(files['CAM/A3-via-in-pad.csv'])}
     vias = records(files['CAM/A3-NTC-all-via-process.csv'])
     assert len(vias) == 657

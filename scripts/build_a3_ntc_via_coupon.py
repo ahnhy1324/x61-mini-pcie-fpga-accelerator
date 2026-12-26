@@ -35,7 +35,7 @@ def product_samples(native, files, drill):
     by_cad = {xy(v.GetPosition()): (pcb.ToMM(v.GetDrillValue()), v.GetNetname(),
               [pcb.ToMM(v.GetWidth(layer)) for layer in native.GetEnabledLayers().CuStack()])
               for v in native.GetTracks() if isinstance(v, pcb.PCB_VIA)}
-    filled = {(float(r['CAM X mm']), float(r['CAM Y mm'])): r['SMT lands']
+    filled = {(float(r['CAM X mm']), float(r['CAM Y mm'])): r['SMT lands'] or 'near ' + r['nearby openings']
               for r in records(files['CAM/A3-via-in-pad.csv'])}
     with warnings.catch_warnings():
         warnings.filterwarnings('ignore', '.*G90 header statement found after end of header', SyntaxWarning)

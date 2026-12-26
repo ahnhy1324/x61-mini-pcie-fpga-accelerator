@@ -130,7 +130,7 @@ def read_cam(folder, archive, hashes, expected_fill, layers, targets, land_sizes
         if float(row['CAD hole mm']) == SMALL:
             assert center in targets
             assert float(row['Cu OD mm']) == land_sizes[center]['F.Cu']
-        filled[center] = row['SMT lands']
+        filled[center] = row['SMT lands'] or 'near ' + row['nearby openings']
     return matched, filled, max(residuals)
 
 
@@ -330,8 +330,10 @@ def measure(board, pcb_sha, package=REVIEW, *, all_via_output=None):
                'center_to_foreign_copper_mm': round(distance, 6),
                'max_land_od_at_0p130mm_foreign_copper_gap_mm': round(2 * (distance - PROJECT_COPPER_GAP), 6)}
         point = Point(drill_center)
+        # An isolated signal via may have no neighbour within 2 mm. Include
+        # every axis, including large-diameter holes and routed USB slots.
         adjacent = [(center2, diameter, point.distance(axis)) for center2, (_, diameter, _, axis) in holes.items()
-                    if center2 != center and point.distance(axis) < 2]
+                    if center2 != center]
         for tool in TOOLS:
             suffix = f'{round(tool * 1000):03d}um'
             # Subtract the full nominal center delta, a conservative bound even
@@ -483,7 +485,7 @@ def render_map(board, rows, report):
         svg.append(f'<text x="{x:.1f}" y="{y:.1f}" class="{style}">{escape(value)}</text>')
 
     label(45, 49, 'A3 비아 드릴 보정 검토', 'title')
-    label(45, 82, f'Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   PCB {report["source_PCB_sha256"][:12]}')
+    label(45, 82, f'Ø0.182 / Ø0.232 mm 공구 가정   ·   양쪽 비아 클래스 +32 µm   ·   Ø0.15 mm 비아 {len(rows)}곳')
     coords = ' '.join(f'{x:.3f},{y:.3f}' for x, y in (place(x, -y) for x, y in perimeter.exterior.coords))
     svg.append(f'<polygon points="{coords}" fill="#edf3f7" stroke="#526c80" stroke-width="1.5"/>')
     for row in rows:
@@ -512,10 +514,15 @@ def render_map(board, rows, report):
         label(511, 448, f'({a[0]:.3f}, {a[1]:.3f})  ↔  ({z[0]:.3f}, {z[1]:.3f})', 'small')
         supplier = board_case['pcbway_via_spacing_screen']
         label(511, 479, f'같은 공구 조건에서 PCBWay 11 mil 미만 비아 쌍 {supplier["pairs_below_screen"]}곳', 'small')
-        if len(case['land_classes']) > 1:
-            label(511, 517, '현행 팔층의 소구경 비아 랜드', 'head')
-            for index, land in enumerate(case['land_classes']):
-                label(511, 552 + index * 30, f'Ø{land["land_od_mm"]:.3f} mm · {land["positions"]}개 · Type VII {land["type_vii_positions"]}개')
+        label(511, 521, 'Ø0.15 mm 홀의 상면 랜드와 3 mil 링 여유', 'head')
+        for x, value in [(511, 'F.Cu 지름'), (621, '홀 수'), (709, 'Type VII'), (819, '추가 반경 손실 한도')]:
+            label(x, 551, value, 'small')
+        for index, land in enumerate(case['land_classes']):
+            line = 576 + index * 23
+            limit = land['minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm'] * 1000
+            for x, value in [(511, f'Ø{land["land_od_mm"]:.3f} mm'), (621, str(land['positions'])),
+                             (709, str(land['type_vii_positions'])), (819, f'{limit:.1f} µm')]:
+                label(x, line, value, 'small')
     for index, pair in enumerate(pairs, start=1):
         a, z = pair['excellon_xy_pair_mm']
         (x0, y0), (x1, y1) = place(*a), place(*z)
@@ -528,11 +535,7 @@ def render_map(board, rows, report):
         label(511, entry_y, str(index), 'index')
         label(543, entry_y, f'({a[0]:.3f}, {a[1]:.3f})  ↔  ({z[0]:.3f}, {z[1]:.3f})', 'small')
         label(1042, entry_y, f'{pair["gap_mm"]:.5f}', 'small')
-    label(511, 663, 'Ø0.182 mm 공구에서 3 mil 링까지 남는 반경 여유', 'head')
-    at_each_land = '  /  '.join(f'Ø{row["land_od_mm"]:.3f} mm 랜드 {row["minimum_remaining_ring_loss_budget_after_nominal_excellon_delta_mm"]*1000:.1f} µm'
-                               for row in case['land_classes'])
-    label(511, 696, at_each_land)
-    label(511, 740, '공구, 도금, 내층 등록 공차 및 수지 충전 조건은 제작사 확인 대상입니다.', 'small')
+    label(511, 752, '상면 기준입니다. 내층 한도와 실제 공구·정합·충전 조건을 별도로 확인합니다.', 'small')
     svg.append('</svg>')
     return ('\n'.join(svg) + '\n').encode('utf8')
 
@@ -548,7 +551,7 @@ def main():
     args = parser.parse_args()
     board = pcb.LoadBoard(str(args.pcb))
     rows, evidence, residual, pairs, board_pairs, copper_cases, hole_count = measure(
-        board, digest(args.pcb.read_bytes()), args.package)
+        board, digest(args.pcb.read_bytes()), args.package, all_via_output=args.all_via_csv)
     table = csv_bytes(list(rows[0]), rows)
     args.csv.write_bytes(table)
     report = summary(rows, evidence, digest(table), residual, pairs, board_pairs, copper_cases, hole_count)
@@ -556,13 +559,8 @@ def main():
     args.svg.write_bytes(diagram)
     report['diagram_sha256'] = digest(diagram)
     args.json.write_text(json.dumps(report, indent=2) + '\n', encoding='utf8', newline='\n')
-    if args.all_via_csv:
-        with ZipFile(args.package) as archive:
-            cam_report = json.loads(archive.read('Evidence/fabrication.json'))
-            filled = {(float(row['CAD X mm']), float(row['CAD Y mm'])) for row in csv.DictReader(
-                StringIO(archive.read('Evidence/A3-via-in-pad.csv').decode('utf-8-sig')))}
-        write_all_via_screen(board, cam_report, filled, args.all_via_csv)
-    print(f"{len(rows)} vias, {report['type_vii_count']} Type VII, {report['cam_copper_layers_cross_checked']} copper layers")
+    print(f"{len(rows)} small vias, {report['type_vii_count']} small Type VII, "
+          f"{report['cam_copper_layers_cross_checked']} copper layers")
 
 
 if __name__ == '__main__':

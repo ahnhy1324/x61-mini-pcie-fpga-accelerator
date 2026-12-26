@@ -8,13 +8,13 @@ Four replicas in each row use the same design bore and all eight land diameters 
 
 | Row | Product CAM centers | Product net and land | Bore | F / In1 / In2 / In3 / In4 / In5 / In6 / B |
 | --- | --- | --- | ---: | --- |
-| L15 | (102.000, −86.550) | GND, TP11.1 | 0.150 | 0.390 / 0.390 / 0.350 / 0.386 / 0.350 / 0.386 / 0.390 / 0.390 |
+| L15 | (126.162, −86.550) | USB_PWREN_N, near U41.4 | 0.150 | 0.380 / 0.380 / 0.380 / 0.350 / 0.380 / 0.380 / 0.380 / 0.380 |
 | R15 | (114.188, −95.200) | JTAG_ISOLATE_N, U19.4 | 0.150 | 0.390 on all eight layers |
-| L20 | (103.350, −111.787) | PERST_1V8_N, U7.4 | 0.200 | 0.440 / 0.436 / 0.436 / 0.400 / 0.436 / 0.436 / 0.400 / 0.440 |
+| L20 | (104.650, −111.787) | IO_1V8, U7.5 | 0.200 | 0.440 / 0.436 / 0.400 / 0.436 / 0.440 / 0.400 / 0.436 / 0.440 |
 | R20 | (128.980, −94.064) | GND, C151.2 | 0.200 | 0.440 on all eight layers |
 | O15 / O20 | See L15 / L20 | Open controls | 0.150 / 0.200 | See L15 / L20 |
 
-The limiting rings occur at In2 and In4 for L15 and at In3 and In6 for L20. The Ø0.182 and Ø0.232 mm tools leave a centered ring of 84 µm at these layers. The product screen gives 64.0 µm at L15 and 63.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
+The limiting rings occur at In3 for L15 and at In2 and In5 for L20. The Ø0.182 and Ø0.232 mm tools leave a centered ring of 84 µm at these layers. The product screen gives 63.5 µm at L15 and 63.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
 
 ## Drill-web sections
 
@@ -31,4 +31,4 @@ The H specimens preserve the product Excellon alignment and the V specimens rota
 2. Report the actual tools, open-bore diameters, filled sites' as-plated bore or its verification method, minimum barrel copper and the near and far annular rings for all eight layers. Identify the bore edge used as the ring reference and state the acceptance limits. Include both cap interfaces, minimum cap copper and height, resin voids, cracks and separation. [PCBWay via treatment guide](https://www.pcbway.com/pcb_prototype/PCB_Via_Covering.html)
 3. Report the minimum dielectric web between the drill-wall interfaces, the copper-wall minimum on each hole, and visible cracks or separation. Record the limit used and identify any proposed product CAM changes by layer and coordinate. [PCBWay process capability tables](https://www.pcbway.com/capabilities.html)
 
-`KiCad/` is the editable coupon. `CAM/` contains 15 Gerbers, separate PTH/NPTH files and the coupon-only Type VII schedule. `Checks/` contains the independent geometric checks and measurement sheets. Duplicate a section worksheet row for each measured layer or face. `Preview/` contains the top Gerber overlay and the nominal board STEP with design bores. Use `Coupon/` and the product `CAM/` as separate panel inputs. The product has 172 filled sites, and the coupon adds 16 capped witnesses per copy. KiCad DRC and unconnected items are zero. Independent readback matches 32 plated holes and 256 copper-layer via flashes. Actual tool size, copper, registration, ring and web are shop measurements.
+`KiCad/` is the editable coupon. `CAM/` contains 15 Gerbers, separate PTH/NPTH files and the coupon-only Type VII schedule. `Checks/` contains the independent geometric checks and measurement sheets. Duplicate a section worksheet row for each measured layer or face. `Preview/` contains the top Gerber overlay and the nominal board STEP with design bores. Use `Coupon/` and the product `CAM/` as separate panel inputs. The product has 190 filled sites (172 direct and 18 preventive), and the coupon adds 16 capped witnesses per copy. KiCad DRC and unconnected items are zero. Independent readback matches 32 plated holes and 256 copper-layer via flashes. Actual tool size, copper, registration, ring and web are shop measurements.
