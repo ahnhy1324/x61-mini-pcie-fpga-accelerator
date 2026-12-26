@@ -26,8 +26,8 @@ tbody tr:hover,tr.selected{background:#d8f0f3}tr.selected td:first-child{box-sha
 </style></head>
 <body><main>
 <nav><a href="../index.html#ntc-cam">← A3 NTC 통합 검토</a><small>X61 MINI PCIe &nbsp; / &nbsp; A3 NTC &nbsp; / &nbsp; 8층</small></nav>
-<header><h1>비아 657개의 층별 잔여 링</h1><a href="../../docs/manufacturing/a3-ntc-ring-margin.md">계산 근거와 제작 조건</a></header>
-<p>공구 지름과 정합·식각 손실을 바꿔 3 mil(76.2 µm)에 못 미치는 위치를 확인합니다. 수치는 제조 전 가정입니다.</p>
+<header><h1>비아 657개의 층별 잔여 링</h1><a href="../../docs/manufacturing/a3-ntc-via-finish.md">계산 근거와 제작 조건</a></header>
+<p>공구 지름과 정합·식각 손실을 바꿔 3 mil(76.2 µm)에 못 미치는 위치를 확인합니다. 초기값에서 여유가 가장 작은 비아부터 나열합니다. 공구와 손실은 제조 전 가정입니다.</p>
 <div class="filters">
 <label>공구 지름 증가<select id="tool"><option value="0">명목 홀</option><option value="32" selected>+32 µm</option><option value="40">+40 µm</option><option value="50">+50 µm</option></select></label>
 <label>반경 손실<input type="number" id="loss" required value="20" min="0" step="0.1" max="60"> µm</label>
@@ -49,7 +49,7 @@ tbody tr:hover,tr.selected{background:#d8f0f3}tr.selected td:first-child{box-sha
 </div>
 <div class="detail" id="detail" aria-live="polite"></div>
 <div class="search">
-<select id="filter" aria-label="표시 대상"><option value="bad">미달 전체</option><option value="fast">고속 신호 미달</option><option value="open">일반 비아 미달</option><option value="tight">확장 공간 부족</option><option value="filled">충전 전체</option><option value="all">전체 비아</option></select>
+<select id="filter" aria-label="표시 대상"><option value="bad">미달 전체</option><option value="fast">고속 신호 미달</option><option value="open">일반 비아 미달</option><option value="tight">확장 공간 부족</option><option value="filled">충전 전체</option><option value="near">여유 2 µm 미만</option><option value="all" selected>전체 비아</option></select>
 <input id="query" type="search" placeholder="넷 이름 또는 핀 번호" aria-label="넷 이름 또는 핀 번호">
 <small id="count"></small>
 </div>
@@ -91,7 +91,7 @@ function draw(){
  $("filled").textContent=sites.filter(v=>v.bad&&v.pin).length;
  $("fast").textContent=sites.filter(v=>v.bad&&v.high).length;
  visible=sites.filter(v=>(v.n+" "+v.pin).toLowerCase().includes(text)&&({
-   bad:v.bad,fast:v.bad&&v.high,open:v.bad&&!v.pin,tight:v.bad&&v.room<0,filled:!!v.pin,all:true
+   bad:v.bad,fast:v.bad&&v.high,open:v.bad&&!v.pin,tight:v.bad&&v.room<0,filled:!!v.pin,near:!v.bad&&v.min<78.2,all:true
  })[filter]).sort((a,b)=>a.min-b.min||a.x-b.x);
  const shown=new Set(visible.map(v=>v.i));$("count").textContent="표시 "+visible.length+"개";
  $("dots").replaceChildren();$("rows").replaceChildren();
@@ -110,6 +110,6 @@ function draw(){
  $("list").scrollTop=0;select(shown.has(selected)?selected:visible[0]?.i??-1,true);
 }
 for(const id of ["tool","loss","ref","filter","query"])$(id).addEventListener("input",draw);
-$("reset").onclick=()=>{for(const [id,value] of Object.entries({tool:32,loss:20,ref:"tool",filter:"bad",query:""}))$(id).value=value;selected=-1;draw()};
+$("reset").onclick=()=>{for(const [id,value] of Object.entries({tool:32,loss:20,ref:"tool",filter:"all",query:""}))$(id).value=value;selected=-1;draw()};
 draw();
 </script></body></html>

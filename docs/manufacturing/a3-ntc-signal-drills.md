@@ -4,7 +4,7 @@
 
 **초도 견적판은 8층을 유지한다.** 제어·감지·구성 신호 54개 넷의 비아 92곳에서 홀을 Ø0.20 mm에서 Ø0.15 mm로 줄였다. 공구 보정 후 남는 구리 링을 키우면서 기존 배선과 랜드, 부품 위치를 유지했다. 베어보드 제조 승인은 실제 공정 검토와 동일 패널 단면 확인 후 결정한다.
 
-[KiCad·CAM·BOM·STEP 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [검토 화면](../../review/index.html#ntc-cam) · [변경 좌표와 링 비교 CSV](../../review/a3-ntc-push-pull/A3-NTC-drill-changes.csv) · [재검사 결과](../data/a3-ntc-signal-drills.json)
+[KiCad·CAM·BOM·STEP 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [검토 화면](../../review/index.html#ntc-cam) · [변경 좌표와 링 비교 CSV](../../review/a3-ntc-push-pull/A3-NTC-initial-drill-changes.csv) · [재검사 결과](../data/a3-ntc-signal-drills.json)
 
 ## 설계 변경의 범위
 

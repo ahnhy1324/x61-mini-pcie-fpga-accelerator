@@ -329,24 +329,24 @@ MOVES = {
 }
 
 
-def move(board):
+def move(board, moves=MOVES):
     for t in board.GetTracks():
         if seg(t):
             continue
         k = xy(t.GetPosition())
-        if k in MOVES:
-            t.SetPosition(coordinates(MOVES[k]))
+        if k in moves:
+            t.SetPosition(coordinates(moves[k]))
     for t in board.GetTracks():
         if not seg(t):
             continue
-        for old, new in MOVES.items():
+        for old, new in moves.items():
             if xy(t.GetStart()) == old:
                 t.SetStart(coordinates(new))
             if xy(t.GetEnd()) == old:
                 t.SetEnd(coordinates(new))
 
 
-def revise(b, picks, fixes):
+def revise(b, picks, fixes, moves=MOVES):
     lrs = list(b.GetEnabledLayers().CuStack())
     groups = defaultdict(list)
     for t in b.GetTracks():
@@ -359,7 +359,7 @@ def revise(b, picks, fixes):
     for t in drops:
         b.Delete(t)
     for n, net, w, points in fixes:
-        points = [MOVES.get(pt, pt) for pt in points]
+        points = [moves.get(pt, pt) for pt in points]
         octilinear(points)
         for a, d in itertools.pairwise(points):
             t = pcb.PCB_TRACK(b)
@@ -407,63 +407,70 @@ def stage(test, source):
     return path
 
 
-def changes(before, board):
+def changes(before, board, *, moves=MOVES, expand=EXPAND, reduce_drill=()):
     old, direct = rfq.via_bores_in_lands(before)
     new, over = rfq.via_bores_in_lands(board)
     assert len(old) == len(new) == 657 and len(over) == 172
-    assert {MOVES.get(k, k): v for k, v in direct.items()} == over
+    assert {moves.get(k, k): v for k, v in direct.items()} == over
     result = []
     for pt, v in old.items():
-        dest = MOVES.get(pt, pt)
+        dest = moves.get(pt, pt)
         u = new[dest]
         assert u.m_Uuid.AsString() == v.m_Uuid.AsString() and u.GetNetname() == v.GetNetname()
-        assert u.GetDrillValue() == v.GetDrillValue()
+        if pt in reduce_drill:
+            assert (v.GetDrillValue(), u.GetDrillValue()) == (200000, 150000)
+        else:
+            assert u.GetDrillValue() == v.GetDrillValue()
         edits = {}
         for i, l in enumerate(board.GetEnabledLayers().CuStack()):
             a, d = [pcb.ToMM(t.GetWidth(l)) for t in (v, u)]
-            assert EXPAND.get(pt, {}).get(i, a) == d
+            assert expand.get(pt, {}).get(i, a) == d
             if a != d:
                 edits[board.GetLayerName(l)] = [a, d]
         if edits:
             result.append({"xy_mm": pt, "new_xy_mm": dest, "net": u.GetNetname(), "layers": edits})
-    assert len(result) == len(EXPAND) == 103 and sum(len(r["layers"]) for r in result) == 233
+    assert len(result) == len(expand) and sum(len(r["layers"]) for r in result) == sum(
+        map(len, expand.values())
+    )
     return sorted(result, key=lambda r: r["xy_mm"])
 
 
-def check_drill(original, fresh, table):
+def check_drill(original, fresh, table, *, moves=MOVES, reduce_drill=()):
     a, b = map(rfq.drill_positions, (original, fresh))
     if a == b:
         return 0
     old = {(float(r["CAD x mm"]), float(r["CAD y mm"])): r for r in table}
     removed, added = Counter(), Counter()
-    for pt, new in MOVES.items():
+    for pt in set(moves).union(reduce_drill):
         r = old[pt]
+        new = moves.get(pt, (float(r["CAM x mm"]), -float(r["CAM y mm"])))
         d = float(r["design d mm"])
         removed[(float(r["CAM x mm"]), -float(r["CAM y mm"])), d] += 1
-        added[new, d] += 1
+        added[tuple(round(v, 3) for v in new), 0.15 if pt in reduce_drill else d] += 1
     assert Counter(key[1:] for key in (a - b).elements()) == removed
     assert Counter(key[1:] for key in (b - a).elements()) == added
-    return len(MOVES)
+    return removed.total()
 
 
-def update_mask(files, board, old):
+def update_mask(files, board, old, moves=MOVES):
     vs, direct = rfq.via_bores_in_lands(board)
     table = rfq.records(files[rfq.ALL_VIAS])
     for row in table:
         pt = float(row["CAD x mm"]), float(row["CAD y mm"])
-        if pt in MOVES:
-            x, y = MOVES[pt]
+        if pt in moves:
+            x, y = moves[pt]
             row.update({"CAD x mm": x, "CAD y mm": y, "CAM x mm": x, "CAM y mm": -y})
+        row["design d mm"] = str(pcb.ToMM(vs[moves.get(pt, pt)].GetDrillValue()))
     evidence, added = drills.proximity(files, table, direct)
     assert len(vs) == len(evidence) == 657 and len(added) == 18
     jobs = rfq.records(old[drills.FILL])
     assert len(jobs) == 190
     for row in jobs:
         pt = float(row["CAD X mm"]), float(row["CAD Y mm"])
-        if pt in MOVES:
-            x, y = MOVES[pt]
+        if pt in moves:
+            x, y = moves[pt]
             row.update({"CAD X mm": x, "CAD Y mm": y, "CAM X mm": x, "CAM Y mm": -y})
-        dest = MOVES.get(pt, pt)
+        dest = moves.get(pt, pt)
         assert set((row["SMT lands"] or row["nearby openings"]).split(" / ")) == (
             direct.get(dest) or added[dest]
         )
@@ -482,7 +489,7 @@ def update_mask(files, board, old):
     }
 
 
-def electrical(cli, work, path, files, board, before):
+def electrical(cli, work, path, files, board, before, moves=MOVES):
     ipc = work / "board.ipc"
     subprocess.run([cli, "pcb", "export", "ipcd356", "-o", ipc, path], check=True)
     logical = rfq.repair(path, ipc.read_bytes())
@@ -490,7 +497,7 @@ def electrical(cli, work, path, files, board, before):
     key = "Checks/A3-NTC-bare-board-test.json"
     expected = json.loads(files[key])
     name = "tented via centers coincident with a pad opening"
-    assert expected["mask_crosscheck"][name] == 53
+    assert expected["mask_crosscheck"][name] in (52, 53)
     expected["mask_crosscheck"][name] = 52
     assert json.loads(test["Checks/A3-bare-board-test.json"]) == expected
     files[key] = test["Checks/A3-bare-board-test.json"]
@@ -509,7 +516,8 @@ def electrical(cli, work, path, files, board, before):
             if line[20:23] == b"VIA":
                 pt, v = sites.pop((int(line[42:49]), -int(line[50:57])))
                 assert int(line[58:62]) == dm(pcb.ToMM(min(v.GetWidth(pcb.F_Cu), v.GetWidth(pcb.B_Cu))))
-                line = (line[:42], line[62:], MOVES.get(pt, pt) if brd is before else pt)
+                assert int(line[33:37]) == dm(pcb.ToMM(v.GetDrillValue()))
+                line = (line[:33], line[37:42], line[62:], moves.get(pt, pt) if brd is before else pt)
             normalized[line] += 1
         assert not sites
         return normalized
@@ -523,10 +531,10 @@ def electrical(cli, work, path, files, board, before):
     files["CAM-Review/A3-NTC.ipc"] = files["CAM/A3-NTC.ipc"]
 
 
-def compare(prior, files, before, board, edits):
+def compare(prior, files, before, board, edits, moves=MOVES):
     from package_a3_ntc_via_lands import verify_via_flashes
 
-    result = verify_via_flashes(board, files, prior, edits, moves=MOVES)
+    result = verify_via_flashes(board, files, prior, edits, moves=moves)
     for layer in board.GetEnabledLayers().CuStack():
         name = board.GetLayerName(layer)
         k = "CAM/x61_accel-" + name.replace(".", "_") + ".gbr"
@@ -563,20 +571,33 @@ def compare(prior, files, before, board, edits):
     return result
 
 
-def native(cli, source, work):
+def native(
+    cli,
+    source,
+    work,
+    *,
+    stage_board=stage,
+    moves=MOVES,
+    expand=EXPAND,
+    reduce_drill=(),
+    report_name="ring-margin",
+    prerequisite="returns",
+):
+    key = f"Checks/A3-NTC-{report_name}.json"
+    nsmall = 246 + len(reduce_drill)
     with ZipFile(source) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
-    assert "Checks/A3-NTC-returns.json" in files and "Checks/A3-NTC-ring-margin.json" not in files
+    assert f"Checks/A3-NTC-{prerequisite}.json" in files and key not in files
     previous = work / "previous.kicad_pcb"
     previous.write_bytes(files[rfq.PCB])
-    path = rfq.audit_variant(cli, source, work / "base", files, stage_board=stage)
+    path = rfq.audit_variant(cli, source, work / "base", files, stage_board=stage_board)
     small = work / "small-lot-source.zip"
     small.write_bytes(
         rfq.zip_bytes(
             {k.removeprefix("Small-Lot/"): v for k, v in files.items() if k.startswith("Small-Lot/Hardware/")}
         )
     )
-    rfq.audit_variant(cli, small, work / "small-lot", files, stage_board=stage, small_lot=True)
+    rfq.audit_variant(cli, small, work / "small-lot", files, stage_board=stage_board, small_lot=True)
     old = {k: v for k, v in files.items() if k.startswith("CAM/")}
     changed = set()
     rounding = {}
@@ -587,9 +608,9 @@ def native(cli, source, work):
         a, b = [(work / variant / "cam" / suffix).read_bytes() for variant in ("base", "small-lot")]
         if name.endswith(".drl"):
             assert rfq.drill_positions(a) == rfq.drill_positions(b)
-            assert check_drill(data, a, rfq.records(files[rfq.ALL_VIAS])) == (
-                4 if suffix.endswith("-PTH.drl") else 0
-            )
+            assert check_drill(
+                data, a, rfq.records(files[rfq.ALL_VIAS]), moves=moves, reduce_drill=reduce_drill
+            ) == (len(set(moves).union(reduce_drill)) if suffix.endswith("-PTH.drl") else 0)
             continue
         if not rfq.identical_plot(a, b):
             # KiCad may round a refilled polygon vertex by 1 nm. Check all lines,
@@ -625,13 +646,14 @@ def native(cli, source, work):
     board, before = [pcb.LoadBoard(str(p)) for p in (path, previous)]
     angles = [{r["id"] for r in rfq.off_angle_tracks(b, 0.002)} for b in (before, board)]
     assert not angles[1] and not angles[0] and not list(rfq.sharp_track_joins(board))
-    edits = changes(before, board)
+    edits = changes(before, board, moves=moves, expand=expand, reduce_drill=reduce_drill)
     assert not list(clean.runs(board))
-    mask = update_mask(files, board, old)
+    mask = update_mask(files, board, old, moves)
     rfq.refresh_cam(files, old, work / "base/cam")
     coppers = {k: files[k] for k in old if k.endswith("_Cu.gbr")}
     result = {
         "changes": edits,
+        "via_moves_mm": sorted(moves.items()),
         "overlapping_pairs": 0,
         "zero_length_tracks": 0,
         "variants_checked": ["base", "small-lot"],
@@ -645,32 +667,47 @@ def native(cli, source, work):
         "sharp_joins": 0,
         "changed_plots": sorted(changed),
         "refill_rounding_mm2_mm": rounding,
-        "gerber": compare(old, coppers, before, board, {"changes": edits}),
+        "gerber": compare(old, coppers, before, board, {"changes": edits}, moves),
         "mask": mask,
     }
-    electrical(cli, work, path, files, board, before)
-    drills.recalculate(work, path, board, files, result, {}, land_edits=edits, moves=MOVES)
+    electrical(cli, work, path, files, board, before, moves)
+    chosen = {}
+    if reduce_drill:
+        for row in rfq.records(files[rfq.ALL_VIAS]):
+            pt = float(row["CAD x mm"]), float(row["CAD y mm"])
+            if pt in reduce_drill:
+                assert row["Type VII"] == "False" and row["design d mm"] == "0.2"
+                chosen[row["via"]] = pt
+        assert len(chosen) == len(reduce_drill)
+        files["Checks/A3-NTC-initial-drill-changes.csv"] = files["Checks/A3-NTC-drill-changes.csv"]
+    drills.recalculate(
+        work, path, board, files, result, chosen, land_edits=edits, moves=moves, small_count=nsmall
+    )
     prior, revised = result["ring_screen"]
     assert result["original_fills_still_below"] == 0
-    assert len(result["improved_rings_um"]) == 103
+    assert len(result["improved_rings_um"]) == len(expand)
+    assert prior["via_annular_ring"][0]["count"] - revised["via_annular_ring"][0]["count"] == len(
+        expand
+    ) + len(chosen)
     print("Hole screen", revised, flush=True)
-    files["Checks/A3-NTC-ring-margin.json"] = rfq.json_bytes(result)
+    files[key] = rfq.json_bytes(result)
     (work / "native.zip").write_bytes(rfq.zip_bytes(files))
     print("Native boards, CAM and via checks passed", flush=True)
 
 
-def validate(cli, work, step_python, source):
+def validate(cli, work, step_python, source, *, report_name="ring-margin", changed_drills=0):
+    key = f"Checks/A3-NTC-{report_name}.json"
 
     with ZipFile(work / "native.zip") as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     path = work / "base" / rfq.PCB
     assert path.read_bytes() == files[rfq.PCB]
-    report = json.loads(files["Checks/A3-NTC-ring-margin.json"])
+    report = json.loads(files[key])
     report.update(drills.refill_check(cli, work, path, files))
     files[drills.STEP], report["step"] = drills.export_models(
-        cli, work, step_python, source, changed_drills=0
+        cli, work, step_python, source, changed_drills=changed_drills
     )
-    files["Checks/A3-NTC-ring-margin.json"] = rfq.json_bytes(report)
+    files[key] = rfq.json_bytes(report)
     (work / "checked.zip").write_bytes(rfq.zip_bytes(files))
     print("Refill, STEP verified")
 
@@ -786,7 +823,7 @@ def screen_environment(work):
     return {"switch_changes": switches, "unchanged": same, "windows": checks}
 
 
-def review(board, prior, files, before):
+def review(board, prior, files, before, layout=None):
     def selected_zone(o):
         if not isinstance(o, rfq.Region) or fill.is_empty:
             return False
@@ -804,6 +841,8 @@ def review(board, prior, files, before):
         ("In3", "U12.12", ("USB_AUX3V3",), 122.91, 80.82, 2.12),
     ]
     captions = ["DONE and SPI_IO3", "IO_1V8", "SerDes sense", "USB_AUX3V3"]
+    if layout is not None:
+        title, views, captions = layout
     frames = []
     for j, (n, caption, nets, x0, y0, w) in enumerate(views):
         x = 26 + j * 398
@@ -883,14 +922,14 @@ def layer_vias(files, board):
     return result
 
 
-def retain_groups(source, candidate, board, before):
+def retain_groups(source, candidate, board, before, moves=MOVES):
     with ZipFile(source) as old, ZipFile(candidate) as new:
         a, b = layer_vias(old, before), layer_vias(new, board)
     report = {}
     for layer in a:
         revised = {v: i for i, g in enumerate(b[layer]) for v in g}
         lost = [
-            g for g in a[layer] if len({revised[net, *MOVES.get((x, y), (x, y))] for net, x, y in g}) != 1
+            g for g in a[layer] if len({revised[net, *moves.get((x, y), (x, y))] for net, x, y in g}) != 1
         ]
         assert not lost, (layer, lost)
         report[layer] = {"previous": len(a[layer]), "revised": len(b[layer]), "split_groups": len(lost)}

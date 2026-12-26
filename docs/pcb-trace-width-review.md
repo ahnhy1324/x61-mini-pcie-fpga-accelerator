@@ -2,7 +2,7 @@
 
 ## A3 NTC 전체 선폭 변경 시험
 
-**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [최종 배선과 기준면](manufacturing/a3-ntc-ring-margin.md) · [입력 구리면 실폭과 전압 강하](manufacturing/a3-ntc-vin.md) · [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
+**8층을 유지하고 양면과 내층 모두 직선 트랙의 최소 선폭을 4 mil로 맞췄다.** [최종 배선과 기준면](manufacturing/a3-ntc-via-finish.md) · [입력 구리면 실폭과 전압 강하](manufacturing/a3-ntc-vin.md) · [외층 수정과 공정 확인 사항](manufacturing/a3-ntc-outer-width.md) · [외층 Gerber 비교](../review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 수정 내역과 전원·접지 검사](manufacturing/a3-ntc-inner-width.md) · [같은 배율의 Gerber 전후 비교](../review/a3-ntc-push-pull/A3-NTC-inner-width.png)
 
 이전 견적판에서 0.100 mm 내층 트랙 1,253개를 그대로 넓히면 동박 이격 위반이 26건 발생했다. PCB에서 경로와 분기점을 수정하고 두 충전 비아의 랜드를 확대했다. 아래는 수정한 견적판을 기준으로 [PCBWay 35 µm 상세표](https://www.pcbway.com/capabilities.html)의 내층 4 mil(0.1016 mm), 외층 5 mil(0.1270 mm) 조건을 다시 시험한 결과다. PCIe·REFCLK·USB 데이터는 기존 폭과 간격을 유지했다. 표의 위반은 KiCad의 기존 이격 규칙으로 계산했다.
 
@@ -44,7 +44,7 @@ FPGA 아래 (117.300, 97.700)–(116.8875, 103.7125) mm의 가변 폭 트랙 9�
 
 ## A3 NTC의 In5 AUX 2.5 V 서쪽 인입
 
-FPGA 아래 두 기존 비아 (107.80, 102.40)와 (111.40, 96.40) 사이를 수평·수직·45° **0.22 mm 일정 폭 배선 네 구간과 구리 포어 세 곳**으로 연결했다. 기존 20개 트랙은 0.18–1.00 mm로 폭이 반복해서 변했다. 폭이 가장 좁았던 위치에서 중심선을 옮겨 기존 비아와의 동박 간격을 확보했다. 새 구리와 다른 넷의 동박·설계 홀 사이 최소 거리는 **0.1355 / 0.2355 mm**다. 같은 위치의 설계 홀 간격은 이전 0.2413 mm보다 약 5.9 µm 줄었으며, Ø0.20 mm 홀의 보정 공구 Ø0.232 mm를 쓰면 약 **0.2195 mm**가 남는다. 제조 공차는 초도 패널에서 확인한다. [In5 거버 전후](../review/a3-ntc-push-pull/A3-NTC-aux-feed.png) · [TI TPS62825A PCB 배치 §8.4](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=22)
+FPGA 아래 두 기존 비아 (107.80, 102.40)와 (111.40, 96.40) 사이를 수평·수직·45° **0.22 mm 일정 폭 배선 네 구간과 구리 포어 세 곳**으로 연결했다. 기존 20개 트랙은 0.18–1.00 mm로 폭이 반복해서 변했다. 폭이 가장 좁았던 위치에서 중심선을 옮겨 기존 비아와의 동박 간격을 확보했다. 해당 수정 당시 새 구리와 다른 넷의 동박·설계 홀 사이 최소 거리는 **0.1355 / 0.2355 mm**였다. 같은 위치의 설계 홀 간격은 이전 0.2413 mm보다 약 5.9 µm 줄었으며, Ø0.20 mm 홀의 보정 공구 Ø0.232 mm를 쓰면 약 **0.2195 mm**가 남는 조건이었다. [현행 내층 전체의 보정 공구 최소 이격](manufacturing/a3-ntc-via-finish.md)은 0.2267 mm다. 제조 공차는 초도 패널에서 확인한다. [In5 거버 전후](../review/a3-ntc-push-pull/A3-NTC-aux-feed.png) · [TI TPS62825A PCB 배치 §8.4](https://www.ti.com/lit/ds/symlink/tps62825a.pdf#page=22)
 
 FB1.2에서 U1의 AUX 볼 네 곳까지 저장된 동박·포어와 비아 배럴을 두 해상도로 해석했다. 85°C, 외층 28 µm, 내층 24.9 µm, 홀벽 16 µm, 평면 전도도 95% 모델에서 75 mA를 네 볼에 균등하게 나누면 세밀한 메시의 최대 동박 강하는 **2.511 → 2.514 mV**다. 75 mA가 한 볼에 집중되는 경우는 **4.039 → 4.100 mV**다. 네 볼과 다른 분기를 포함한 연결 패드 11개를 모두 확인했다. 이 수치는 FB1.2 이후 PCB 동박의 직류 예측이며, 비드·접지·부하 과도와 실물 온도는 시제품에서 계측한다. [모델과 거버 검증 데이터](data/a3-ntc-aux-feed.json)
 

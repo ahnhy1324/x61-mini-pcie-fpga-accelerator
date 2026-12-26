@@ -48,7 +48,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
-<div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-outer-width.md#제조-파일에서-다시-계산한-연결">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
+<div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-via-finish.md#검증-범위">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
 <div class="summary-card">
 <div class="mini-images">
 <figure><img src="a3-ntc-push-pull/A3-NTC-top.png" alt="A3 NTC 상면 실장 STEP의 3D 렌더" data-zoom="A3 NTC 상면 3D"><figcaption>상면 3D</figcaption></figure>
@@ -59,7 +59,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><img src="a3-ntc-push-pull/A3-NTC-X61-inspection.svg" alt="A3 NTC 상면·하면의 X61 섀시 간격 측정 위치와 목표 깊이" data-zoom="A3 NTC X61 측정점"><figcaption>양면 실측 위치와 목표 깊이</figcaption></figure>
 </div>
 <div class="mini-images">
-<figure><img src="a3-ntc-push-pull/A3-NTC-ring-margin.png" alt="U10, U7, U43, U12 주변 비아와 배선 전후" data-zoom="충전 비아의 동박과 드릴 · 위는 이전, 아래는 현행"><figcaption><a href="a3-ntc-push-pull/A3-NTC-vias.html">비아 657개 지도 · 공구와 손실 조정</a> · <a href="../docs/manufacturing/a3-ntc-ring-margin.md">보강 근거</a> · <a href="../docs/data/a3-ntc-ring-margin.json">8층과 전원 14경로 검사</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-via-finish.png" alt="REFCLK·입력·폴트·코어 비아 보강 전후" data-zoom="일반 비아의 동박과 드릴 · 위는 이전, 아래는 현행"><figcaption><a href="a3-ntc-push-pull/A3-NTC-vias.html">비아 657개 지도 · 공구와 손실 조정</a> · <a href="../docs/manufacturing/a3-ntc-via-finish.md">보강 근거</a> · <a href="a3-ntc-push-pull/A3-NTC-inner-clearance.csv">보정 공구 이격 7곳</a> · <a href="../docs/data/a3-ntc-via-finish.json">8층과 전원 14경로 검사</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-pcie-returns.png" alt="C1·C2, HOST_TX와 In1 서쪽·동쪽의 GND 연결 전후" data-zoom="PCIe와 접지면 · 위는 수정 전, 아래는 수정 후"><figcaption><a href="../docs/manufacturing/a3-ntc-returns.md">PCIe·접지 전후 · In1 접지 5구역 → 1구역</a> · <a href="../docs/data/a3-ntc-returns.json">5쌍의 길이와 간격</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-returns.png" alt="BGA 접지와 코어·SERDES·IO 동박 전후" data-zoom="전원과 BGA · 위는 수정 전, 아래는 수정 후"><figcaption><a href="../docs/manufacturing/a3-ntc-returns.md">코어 최대 강하 14.36 → 13.08 mV · 85°C 모델</a> · <a href="../docs/a3-track-angle-review.md">각도 예외 221 → 0개</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-vin.png" alt="U2 출력과 In3·In5 전원 동박, 벅 입력부의 거버 전후 비교" data-zoom="보호 전원 · 주황은 수정 전, 청록은 수정 후"><figcaption><a href="../docs/manufacturing/a3-ntc-vin.md">U2 → 벅 입력 · 0.8 A 모델 최대 54.40 → 34.93 mV</a> · <a href="../docs/data/a3-ntc-vin.json">7구간 폭과 코어 영향</a></figcaption></figure>
@@ -87,7 +87,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><img src="a3-ntc-push-pull/A3-NTC-jtag.png" alt="U16·R62와 C144의 하면 배선 수정 전후" data-zoom="NTC · JTAG와 타이밍 신호"><figcaption><a href="../docs/a3-track-angle-review.md">이전 작업 · U16 중복 배선과 J2_TMS·C144 직각 수정 전후</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-hot-divider-copper.png" alt="U45 온도 비교기와 R173·R174 기준 분압" data-zoom="NTC · 온도 설정 저항"><figcaption>U45와 R173·R174 · 고온 차단 기준전압 배선</figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토한 충전 비아 190곳" data-zoom="NTC · 충전 비아 190곳의 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">충전 190곳의 층별 계산값 CSV · 최소 76.5 µm</a></figcaption></figure>
-<figure><img src="a3-ntc-push-pull/A3-NTC-mask-gap.png" alt="R178, R137, D4, U20 인접 비아의 드릴과 마스크 개구 확대도" data-zoom="마스크 개구와 비아 간격"><figcaption>예방 충전 18곳 · <a href="a3-ntc-push-pull/A3-NTC-mask-gap.csv">전체 657곳의 양면 간격</a> · <a href="a3-ntc-push-pull/A3-NTC-drill-changes.csv">홀 변경 92곳</a> · <a href="../docs/manufacturing/a3-ntc-signal-drills.md">계산 조건</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-mask-gap.png" alt="R178, R137, D4, U20 인접 비아의 드릴과 마스크 개구 확대도" data-zoom="마스크 개구와 비아 간격"><figcaption>예방 충전 18곳 · <a href="a3-ntc-push-pull/A3-NTC-mask-gap.csv">전체 657곳의 양면 간격</a> · <a href="a3-ntc-push-pull/A3-NTC-drill-changes.csv">홀 변경 102곳</a> · <a href="../docs/manufacturing/a3-ntc-via-finish.md">계산 조건</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="TH1과 U1 온도 및 전원 허가 측정 위치" data-zoom="NTC · 열 보호 측정점"><figcaption><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">열 시험 · 온도와 전원 허가 측정점</a></figcaption></figure>
 </div>
 <details class="summary-card" id="a3-r173" open>

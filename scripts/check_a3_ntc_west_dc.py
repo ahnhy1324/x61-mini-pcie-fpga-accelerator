@@ -5,20 +5,22 @@ Actual polygon union avoids parallel counting of tracks already inside planes.
 All pads/annuli are ideal equipotential contacts. No package/bondwire is modeled.
 """
 
+import itertools
 import math
 from collections import defaultdict
-from pcb_pdn_trace_network import RHO, pad_layer, stack
+
 import numpy as np
 import pcbnew as p
 import shapely
-from shapely.geometry import Polygon, MultiPoint, Point
-from shapely.ops import unary_union
-from shapely.strtree import STRtree
+from audit_card_environment import drill_geometry, polyset
+from pcb_drill_geometry import has_drilled_hole
+from pcb_pdn_trace_network import RHO, pad_layer, stack
+from pcb_supply_connectivity import _conductor
 from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import splu
-from pcb_supply_connectivity import _conductor
-from audit_card_environment import polyset, drill_geometry
-from pcb_drill_geometry import has_drilled_hole
+from shapely.geometry import MultiPoint, Point, Polygon
+from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 
 def barrel_key(q):
@@ -133,7 +135,7 @@ def mesh(geometry, contact_shapes, max_area):
     return [t for t in out if t.area > 1e-12]
 
 
-def solve_sheet(board, path, net, sources, targets, max_area=0.08):
+def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None):
     z = stack(path, board)
     geoms, ports, vias = geometries(board, net)
     vertices = []
@@ -199,7 +201,7 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08):
     rows = []
     cols = []
     vals = []
-    roots = sorted(set(root(i) for i in range(len(vertices))))
+    roots = sorted({root(i) for i in range(len(vertices))})
     idx = {r: i for i, r in enumerate(roots)}
 
     def add(i, j, v):
@@ -221,7 +223,7 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08):
     for via in vias:
         key = barrel_key(via)
         area = barrel_area(via)
-        for l, n in zip(order, order[1:]):
+        for l, n in itertools.pairwise(order):
             a, b = portnodes[key, l], portnodes[key, n]
             g = area / (RHO * (z[n] - z[l]) * 0.001)
             add(a, a, g)
@@ -251,7 +253,37 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08):
     assert res < 1e-5, res
     T = np.array([np.zeros(len(targets)) if n == s else V[ui[n]] * 1000 for n in tnodes])
     assert np.max(abs(T - T.T)) < 1e-5
-    return {"matrix": T, "residual": res, "vertices": len(vertices)}
+    result = {"matrix": T, "residual": res, "vertices": len(vertices)}
+    if loads is not None:
+        # Apply a single load case to the multiport solution and recover the
+        # actual current in each plated segment of each vertical conductor.
+        assert len(loads) == len(tnodes)
+        potentials = V @ np.asarray(loads)
+        branches = []
+        for via in vias:
+            if via.Type() != p.PCB_VIA_T:
+                continue
+            key = barrel_key(via)
+            area = barrel_area(via)
+            segments = []
+            for layer, other in itertools.pairwise(order):
+                nodes = [idx[root(portnodes[key, level])] for level in (layer, other)]
+                if labels[nodes[0]] != labels[s]:
+                    assert labels[nodes[1]] != labels[s]
+                    continue
+                a, b = [potentials[ui[n]] if n != s else 0.0 for n in nodes]
+                resistance = RHO * (z[other] - z[layer]) * 0.001 / area
+                segments.append(((b - a) / resistance, resistance))
+            if not segments:
+                continue
+            branches.append({
+                "xy_mm": [p.ToMM(v) for v in via.GetPosition()],
+                "bore_mm": p.ToMM(p.Cast_to_PCB_VIA(via).GetDrillValue()),
+                "peak_A": round(max(abs(i) for i, _ in segments), 8),
+                "loss_mW": round(sum(i*i*r for i, r in segments) * 1000, 8),
+            })
+        result["barrels"] = sorted(branches, key=lambda row: row["xy_mm"])
+    return result
 
 
 def compare(previous, current):

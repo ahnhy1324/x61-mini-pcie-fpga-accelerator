@@ -205,7 +205,7 @@ def electrical_checks(cli, work, board_path, files, chosen):
     files['CAM-Review/A3-NTC.ipc'] = files['CAM/A3-NTC.ipc']
 
 
-def recalculate(work, board_path, board, files, result, chosen, *, land_edits=(), moves=None):
+def recalculate(work, board_path, board, files, result, chosen, *, land_edits=(), moves=None, small_count=246):
     moves = dict(moves or {})
     staging = work / 'process.zip'
     staging.write_bytes(rfq.zip_bytes({k: v for k, v in files.items()
@@ -214,7 +214,7 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
     digest = sha256(files[rfq.PCB]).hexdigest()
     rows, sources, residual, pairs, all_pairs, copper, count = rfq.measure(
         board, digest, staging, all_via_output=table)
-    assert count == 663 and len(rows) == 246
+    assert count == 663 and len(rows) == small_count
     csv_data = rfq.csv_bytes(list(rows[0]), rows)
     files['CAM/A3-NTC-small-via-review.csv'] = csv_data
     envelope = rfq.summary(rows, sources, sha256(csv_data).hexdigest(), residual, pairs, all_pairs, copper, count)
@@ -222,7 +222,7 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
                           (files[rfq.ALL_VIAS], table.read_bytes())]
     assert len(values) == 657 and old_values.keys() == values.keys()
     sizes = Counter(r['design d mm'] for r in values.values())
-    assert sizes == {'0.15': 246, '0.2': 411}
+    assert sizes == {'0.15': small_count, '0.2': 657-small_count}
     envelope.update(tool_size_counts=sizes, all_via_process_screen=rfq.ALL_VIAS,
                     small_via_type_vii_count=envelope['type_vii_count'], type_vii_count=result['mask']['type_vii_sites'])
     result['tool_counts'] = sizes
@@ -240,7 +240,7 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
         if at == origin:
             assert all(old[c] == r[c] for c in ('CAM x mm', 'CAM y mm'))
         else:
-            assert (float(r['CAM x mm']), -float(r['CAM y mm'])) == at
+            assert (float(r['CAM x mm']), -float(r['CAM y mm'])) == tuple(round(v, 3) for v in at)
         allowed = edits.pop(origin, {})
         actual = {c.removesuffix(' land mm'): [float(old[c]), float(r[c])]
                   for c in r if c.endswith('.Cu land mm') and old[c] != r[c]}
@@ -250,7 +250,8 @@ def recalculate(work, board_path, board, files, result, chosen, *, land_edits=()
             assert key not in chosen and old['design d mm'] == r['design d mm'] and before < 76.2 <= after
             result.setdefault('improved_rings_um', []).append([*at, before, after])
         else:
-            assert round(after-before, 4) == (25 if key in chosen else 0)
+            delta_um = (float(r['ring + 32um']) - float(old['ring + 32um'])) * 1000
+            assert round(delta_um, 5) == (25 if key in chosen else 0)
         if key in chosen:
             changes.append({**{k: r[k] for k in ('net', 'CAD x mm', 'CAD y mm', 'CAM x mm', 'CAM y mm', 'Type VII')},
                             'before mm': old['design d mm'], 'after mm': r['design d mm'],

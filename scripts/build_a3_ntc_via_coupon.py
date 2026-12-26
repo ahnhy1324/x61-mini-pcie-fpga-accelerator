@@ -76,13 +76,13 @@ def product_samples(native, files, drill):
         centers = tuple(map(tuple, geometry['limiting_excellon_pair_mm']))
         a, b = map(verify, centers)
         assert a['net'] == b['net'] and not a['product_SMT_land'] and not b['product_SMT_land']
-        assert all(len(set(site['lands_mm'])) == 1 for site in (a, b))
+        assert all(len(site['lands_mm']) == len(COPPER) for site in (a, b))
         bores = [site['design_bore_mm'] for site in (a, b)]
         tools = [round(bore + .032, 3) for bore in bores]
         gap = round(dist(*centers) - sum(tools)/2, 6)
         assert gap == geometry['minimum_hole_gap_mm']
         pairs[label] = {'product_CAM_mm': centers, 'product_same_net': a['net'],
-                        'design_bores_mm': bores, 'lands_all_layers_mm': [a['lands_mm'][0], b['lands_mm'][0]],
+                        'design_bores_mm': bores, 'lands_by_site_mm': [a['lands_mm'], b['lands_mm']],
                         'illustrative_tools_mm': tools, 'illustrative_tool_edge_gap_mm': gap,
                         'coupon_CAM_mm': {}}
     return rows, pairs
@@ -139,7 +139,7 @@ def make_board(folder, native_path, rows, pairs):
     for index, (label, pair) in enumerate(pairs.items()):
         (ax, ay), (bx, by) = pair['product_CAM_mm']
         delta = bx-ax, ay-by
-        bores, lands = pair['design_bores_mm'], pair['lands_all_layers_mm']
+        bores, lands = pair['design_bores_mm'], pair['lands_by_site_mm']
         for axis, origin in (('H', (18, 4.2+index*6)), ('V', (22, 4.2+index*6))):
             name = f'{label}-{axis}'
             label_x = origin[0] + (-.20 if axis == 'H' else .20)
@@ -148,7 +148,7 @@ def make_board(folder, native_path, rows, pairs):
             centers = sample_centers(axis, origin, delta)
             assert abs(dist(*centers) - dist(*pair['product_CAM_mm'])) < .000001
             pair['coupon_CAM_mm'][name] = [(x, -y) for x, y in centers]
-            sites.extend((name, x, y, bore, [land]*8, False)
+            sites.extend((name, x, y, bore, land, False)
                          for (x, y), bore, land in zip(centers, bores, lands, strict=True))
             probes[(*placed(origin, axis, -.38, -.38), .30)] += 1
             probes[(*placed(origin, axis, delta[0]+.38, delta[1]-.38), .30)] += 1

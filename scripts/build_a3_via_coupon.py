@@ -196,7 +196,14 @@ def add_pair(parts, net, sample, bores, lands, direction, origin, delta):
         key = f'{sample}-{site}'
         center = placed(origin, direction, lx, ly)
         x, y = center
-        parts.append(f'(via (at {x:g} {y:g}) (size {land}) (drill {bore}) (tenting none)'
+        widths = land if isinstance(land, (list, tuple)) else [land] * len(COPPER)
+        assert len(widths) == len(COPPER)
+        stack = ''
+        if len(set(widths)) > 1:
+            stack = '(padstack (mode custom) ' + ' '.join(
+                f'(layer "{layer}" (size {diameter}))'
+                for layer, diameter in zip(COPPER[1:], widths[1:], strict=True)) + ')'
+        parts.append(f'(via (at {x:g} {y:g}) (size {widths[0]}) (drill {bore}) (tenting none){stack}'
                      f' (layers "F.Cu" "B.Cu") (net {net}) (uuid "{uid(key)}"))')
         tip = placed(origin, direction, lx + sign*.38, ly - .38)
         bend = placed(origin, direction, lx + sign*.32, ly + .32)

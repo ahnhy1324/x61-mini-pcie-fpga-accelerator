@@ -69,6 +69,6 @@
 
 ## 제작 승인에 필요한 공정 확인
 
-[PCBWay의 35 µm 보정 전 기준](https://www.pcbway.com/capabilities.html) 첫 열은 내층 4/5 mil과 외층 5/6 mil이다. 외층 4 mil 가공, 패드·면 이격, 실적층과 임피던스 조건을 견적에서 확인해야 한다. 공구 지름 +32 µm와 반경 손실 20 µm를 함께 가정하면 외층 수정 시점에 657개 비아 중 265개가 3 mil 미만이었다. [비아 보강 후](a3-ntc-ring-margin.md) 일반 비아 162곳과 충전 비아 0곳이 미달한다. 실제 공구와 정합 공차에 따른 제작사 판정 및 [같은 패널의 단면 검사](a3-ntc-c2-via-microsection.md)가 필요하다.
+[PCBWay의 35 µm 보정 전 기준](https://www.pcbway.com/capabilities.html) 첫 열은 내층 4/5 mil과 외층 5/6 mil이다. 외층 4 mil 가공, 패드·면 이격, 실적층과 임피던스 조건을 견적에서 확인해야 한다. 공구 지름 +32 µm와 반경 손실 20 µm를 함께 가정하면 외층 수정 시점에 657개 비아 중 265개가 3 mil 미만이었다. [비아 보강 후](a3-ntc-ring-margin.md) 일반 비아 162곳과 충전 비아 0곳이 미달했다. [추가 수정 후](a3-ntc-via-finish.md) 같은 가정에서 미달은 0곳이다. 실제 공구와 정합 공차에 따른 제작사 판정 및 [같은 패널의 단면 검사](a3-ntc-c2-via-microsection.md)가 필요하다.
 
 [재생성 스크립트](../../scripts/build_a3_ntc_outer_width.py)는 Git의 직전 열 보호 검증판 008210e에서 추출한 초도 견적 ZIP, 새 작업 폴더와 출력 ZIP, STEP 검사용 Python 경로를 받는다. KiCad 9의 Python에서 지정 좌표로 경로를 교체한 뒤 두 실장형을 독립적으로 검사한다.

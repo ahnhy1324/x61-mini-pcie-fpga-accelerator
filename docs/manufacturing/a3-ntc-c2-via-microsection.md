@@ -22,8 +22,8 @@ The H specimens preserve the product Excellon alignment and the V specimens rota
 
 | Pair | Product CAM centers in mm | Bores in mm | Lands in mm | Modeled tool-edge gap |
 | --- | --- | --- | --- | ---: |
-| W20 | (105.190, −78.975) and (105.706, −78.835) | 0.200 / 0.200 | 0.400 / 0.400 | 0.302655 mm |
-| W15 | (121.395, −84.155) and (121.910, −84.190) | 0.150 / 0.200 | 0.390 / 0.400 | 0.309188 mm |
+| W20 | (118.671, −82.153) and (118.953, −82.598) | 0.200 / 0.200 | 0.440 / 0.440 except In2 at 0.430 / 0.430 and In5 at 0.428 / 0.440 | 0.294829 mm |
+| W15 | (121.395, −84.155) and (121.910, −84.190) | 0.150 / 0.200 | 0.390 / 0.430 | 0.309188 mm |
 
 ## Requested results
 
