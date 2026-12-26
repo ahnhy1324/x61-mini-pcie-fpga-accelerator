@@ -2,6 +2,8 @@
 
 열 검증용 초도품은 R172 464 kΩ과 R173 57.6 kΩ으로 견적한다. 센서 차단과 냉각 복귀 명목값은 59.8°C와 49.8°C다. 실물 열 여유를 확인한 뒤 [하면 확대도와 작업표](a3-ntc-r173-rework.md)에 따라 R173을 71.5 kΩ으로 교체하면 같은 PCB에서 65.6/55.5°C 조합을 시험할 수 있다. 교체 부품은 기본 발주 BOM에서 제외한다. 기존 TMP303C판과 NTC판의 BOM·배치·전기검사 자료는 각각의 ZIP을 사용한다. [A3 NTC 제작·조립 견적 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [부품 교체와 검증 조건](../a3-ntc-push-pull.md#같은-pcb에서-교체-가능한-열-보호-저항) · [제작사 요청서](a3-ntc-factory-rfq.md)
 
+초기 기동은 지그 R7 0.50 A 한도에서 [기동 전류 절차](a3-ntc-inrush.md)를 따른다. RFQ의 `Checks/`에 전류 측정 양식과 분석 도구가 있다. 기동 전류·역급전과 저전압 복귀를 확인한 후 열 시험으로 넘어간다.
+
 열 시험은 RFQ의 양면 측정 지도와 `Checks/`의 NTC 전용 파형·온도 CSV를 사용한다. 고온·저온·센서 단선·단락을 B1에서 확인하고, 덮개를 닫은 X61에서 두 실장값의 정상 부하와 접합 온도를 비교한다. [초도 계측과 판정](a3-ntc-thermal-first-article.md) · [양면 측정 지도](../../review/a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg)
 
 기본형과 소량형의 회로도 1·14–18쪽을 정리했다. 16쪽은 U44부터 R116·TP35까지 직접 연결을 보여 주고, 18쪽은 고온·저온·센서 단선·단락의 출력 상태를 표시한다. 두 조립의 429개 넷과 326개 회로도 부품을 각각 직전 파일과 대조했다. `Checks/A3-NTC-schematic-review.json`에 결과가 있으며 회로도 정리 단계에서는 Gerber·드릴·BOM·실장 좌표와 STEP이 직전 패키지와 일치했다. [전원·열 회로 PDF](../../review/a3-ntc-push-pull/A3-NTC-power-thermal-sheets.pdf)

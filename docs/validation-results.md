@@ -2,6 +2,8 @@
 
 ## 현행 A3 NTC 초도 견적판
 
+기본·소량 1 nF와 330 pF 시험 조립의 18장 ERC, 전체 트랙 DRC, 미연결, 회로도–PCB 비교를 다시 실행해 각각 0건을 확인했다. B1.11과 카드 넷리스트에서 95개의 충전용 커패시터를 대조했다. B1의 F.Cu와 F.Mask에서 R7 감지선과 TP8·9 개구를 확인했다. 첫 시험 0.50 A 기준에 대해 소량판 AUX 말기 요구량은 부하 가정에 따라 457–598 mA다. 측정 도구에는 합성 파형만 입력했다. [R173 열 여유 계산](../review/index.html#a3-r173)은 임계값·누락값을 포함한 10가지 입력으로 RFQ 열 판정 도구와 결과를 대조했다. [216개 기동 조건](../review/index.html#ntc-inrush) · [배선·용량·시간 계산](data/a3-ntc-inrush.json) · [판정 도구 테스트](../scripts/test_a3_ntc_inrush.py)
+
 U33.5 MODE와 U2.1 EN/UVLO에 부하를 준 계산을 각각 U33.3 VIN1과 U2.5 IN으로 정정했다. 기본·소량 실장안 각각 18장 ERC, DRC, 미연결, 회로도 대조 0건과 429개 넷을 다시 확인했다. [슬롯·선택 전원과 B1.11 재계산](a3-ntc-slot-input.md) · [60개 조건과 두 해상도](data/a3-ntc-slot-input.json)
 
 초도판의 [제조 파일 도체 복원](manufacturing/a3-ntc-outer-width.md#제조-파일에서-다시-계산한-연결)에서 422개 도체와 IPC-D-356의 1,985개 전기 접점을 대조했다. 단선·합선과 미등록 도체는 각각 0건이다. USB_TDO_1V8 단선과 U16 TCK 세 경로 합선을 메모리에 만들어 검출도 확인했다. [세 제조 출력 비교](data/a3-ntc-cam-connectivity.json)

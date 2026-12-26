@@ -167,6 +167,7 @@ def assemble(cli, work, output, *, baseline_path=CONTROL, report_path=REPORT):
     if ntc:
         for name in ('CAM/A3-via-in-pad.csv', 'CAM/A3-NTC-all-via-process.csv', 'Checks/A3-NTC-mask-gap.csv'):
             files[name] = baseline[name]
+        files['a3-ntc-inrush.md'] = (ROOT/'docs/manufacturing/a3-ntc-inrush.md').read_bytes()
         files['Review/A3-NTC-330pF-schematic.pdf'] = (work / 'A3-small-lot-schematic.pdf').read_bytes()
     output.write_bytes(zip_bytes(files))
     with ZipFile(output) as archive:

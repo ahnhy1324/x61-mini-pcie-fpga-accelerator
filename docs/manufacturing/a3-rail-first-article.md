@@ -1,5 +1,7 @@
 # A3 first-article rail sensing and power sequencing
 
+This document covers the earlier 60 Ω assembly with TMP303C. For the A3 NTC assembly, use the cold-start and thermal test instructions in the NTC package and the thresholds for the fitted assembly.
+
 This procedure applies to the 60 Ω ferrite first article. Record the BOM option, board serial, input source, measured connector voltage, temperature, FPGA load state, probe and current fixture calibration, and waveform IDs. The card is removed from both PCIe sockets for USB-C power testing.
 
 ## Probe positions and acceptance
@@ -27,7 +29,7 @@ For each buck, observe startup, load application and release. Use C8, C12 or C17
 - Repeat with a controlled current-limited source near the slot input range boundaries. Increase the input from nominal toward 3.597 V, using the waveform measured at the connector and C151. Stop this operating check if the C151 peak including uncertainty would exceed 3.600 V. The normal rail upper limits are acceptance criteria for regulation and transients. The standard RFQ build uses undervoltage detection on eight channels. Dedicated regulator fault injection or an overvoltage shutdown test requires a separate setup and part-specific limits.
 - Capture the monotonic rise of the FPGA power supplies. Confirm IO before the SPI access sequence and VCCA before VCCAUXA. Log TP35, TP36/37/38, TP5, PROGRAM_N, INIT_N and DONE. Use the existing PCIe bring-up procedure for REFCLK, endpoint PERST# and Detect. For slot tests use only slot power. [Lattice sequencing and ramp rates](https://www.latticesemi.com/api/document/download?id=50461#page=52) · [Sensor operating range](https://www.ti.com/lit/ds/symlink/tmp303.pdf#page=4)
 
-The RFQ archive includes the [probe drawing](Drawings/A3-rail-sense-probes.svg), threshold calculations, DC copper screening and native KiCad checks. Return the measurements by unit if included in the quote. Test results from the populated unit establish the rail margin and boot behavior.
+The RFQ archive includes the probe drawing in `Drawings/A3-rail-sense-probes.svg`, threshold calculations, DC copper screening and native KiCad checks. Return the measurements by unit if included in the quote. Test results from the populated unit establish the rail margin and boot behavior.
 
 ## TX trip and restart with input power held on
 

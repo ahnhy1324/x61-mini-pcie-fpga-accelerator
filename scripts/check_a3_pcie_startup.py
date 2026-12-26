@@ -225,7 +225,14 @@ def check_ntc(parts, dnp, expected, *, r173_rework=False):
     return analyze(hot_feedback_ohms=resistance(parts, 'R172'), hot_divider_top_ohms=resistance(parts, 'R173'))
 
 
-def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False):
+SMALL_LOT_PARTS = {
+    'U1': 'LFE5UM-25F-7BG381I', 'R9': 'ERA-2ARB8661X',
+    'R104': 'TNPW04022K70BYEP', 'R105': 'TNPW04022K40BYEP',
+    'R110': 'TNPW04022K70BYEP', 'R111': 'TNPW04022K40BYEP',
+}
+
+
+def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=False, small_lot=False):
     compact_flash = (parts['U6'][2] or parts['U6'][0]) == COMPACT_FLASH_MPN
     ntc = 'TH1' in parts
     mpns = {**MPNS, 'U6': COMPACT_FLASH_MPN} if compact_flash else MPNS
@@ -234,6 +241,15 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             raise ValueError('Mixed A3 thermal protection assemblies')
         mpns = {ref: mpn for ref, mpn in mpns.items() if ref != 'U42'}
         mpns['U44'] = 'TPS3897ADRYR'
+    if small_lot:
+        if not ntc or not compact_flash or r173_rework or set(SMALL_LOT_PARTS) & dnp:
+            raise ValueError('Small-lot analysis requires the fitted NTC alternate population')
+        if any(parts[ref][2] != 'GRM0335C1H102JE01D' for ref in FAST_CT_REFS):
+            raise ValueError('Small-lot release requires the three 1 nF timers')
+        for ref, ohm in [('R9', 8660), ('R104', 2700), ('R105', 2400), ('R110', 2700), ('R111', 2400)]:
+            if resistance(parts, ref) != ohm or parts[ref][0].split()[1:] != ['0.10%', '10ppm']:
+                raise ValueError(f'{ref}: incorrect small-lot resistor specification')
+        mpns.update(SMALL_LOT_PARTS)
     for ref, mpn in mpns.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
@@ -460,12 +476,12 @@ def ntc_host_comparison(a3, b1):
     }
 
 
-def verify_ntc_assembly(archive, inspection, parts):
+def verify_ntc_assembly(archive, inspection, parts, *, prefix=''):
     with ZipFile(archive) as shipped:
         reworked = 'Rework/R173-only.csv' in shipped.namelist()
         def table(name, key):
             data = shipped.read('Rework/' + name + '-after.csv' if reworked else
-                                'Assembly/A3-NTC-' + name + '-QUOTATION.csv')
+                                prefix + 'Assembly/A3-NTC-' + name + '-QUOTATION.csv')
             return {row[key]: row for row in csv.DictReader(StringIO(data.decode('utf-8-sig')))}
 
         bom, cpl = table('BOM', 'Reference'), table('CPL', 'Ref')
@@ -478,6 +494,8 @@ def verify_ntc_assembly(archive, inspection, parts):
         'R1', 'R2', 'R17', 'R19', 'R172', 'R173', 'R174', 'U6', 'U7', 'U8', 'U20', 'U22',
         'U43', 'U44', 'U45', 'TH1',
     }
+    if prefix:
+        refs.update(SMALL_LOT_PARTS)
     for ref in sorted(refs):
         value, _, schematic_mpn = parts[ref]
         fitted = ref not in ('R1', 'R2', 'C166')
@@ -545,14 +563,17 @@ def inspect_b1(nets, parts, xml, *, combined=False):
             'supply_paths': {name: require_pins(by_name, name, pins) for name, pins in supplies.items()}}
 
 
-def audit(cli, a3_project=None, a3_quote=None):
+def audit(cli, a3_project=None, a3_quote=None, *, small_lot=False):
+    if small_lot and (a3_quote is None or a3_project is not None):
+        raise ValueError('Small-lot mode reads its own KiCad files from the NTC package')
+    prefix = 'Small-Lot/' if small_lot else ''
     result = {}
     with TemporaryDirectory() as temp:
         staging = Path(temp)
         if a3_quote is not None and a3_project is None:
             with ZipFile(a3_quote) as release:
                 members = [name for name in release.namelist()
-                           if name.startswith('Hardware/Card/') and not name.endswith('/')]
+                           if name.startswith(prefix + 'Hardware/Card/') and not name.endswith('/')]
                 release.extractall(staging, members)
         # Select the host from the verified A3 circuit, including renamed archives.
         for key in ('A3', 'B1'):
@@ -568,12 +589,12 @@ def audit(cli, a3_project=None, a3_quote=None):
                 if not project.is_relative_to(ROOT):
                     raise ValueError('Extract the A3 KiCad project inside the repository before auditing')
             elif key == 'A3' and a3_quote is not None:
-                project = staging / 'Hardware/Card/x61_accel'
+                project = staging / prefix / 'Hardware/Card/x61_accel'
             xml = staging / (key + '.xml')
             subprocess.run([cli, 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', str(xml),
                             str(project.with_suffix('.kicad_sch'))], check=True)
             live = xml.read_bytes()
-            archive, member = ((a3_quote or A3_QUOTE, 'Checks/net.xml') if key == 'A3'
+            archive, member = ((a3_quote or A3_QUOTE, prefix + 'Checks/net.xml') if key == 'A3'
                                else (B1_ENGINEERING, 'Verification/net.xml'))
             if key == 'B1' and combined:
                 archive, member = B1_11, B1_PREFIX + 'Verification/net.xml'
@@ -601,11 +622,11 @@ def audit(cli, a3_project=None, a3_quote=None):
             nets, parts = read_netlist(BytesIO(packaged))
             if key == 'A3':
                 inspection = inspect_a3(nets, parts, dnp_refs(packaged),
-                                        r173_rework=reworked,
+                                        r173_rework=reworked, small_lot=small_lot,
                                         require_updated_straps=a3_project is None or a3_quote is not None)
                 if 'ntc_thermal_window' in inspection and a3_quote is not None:
                     label = 'verified_rework_assembly' if reworked else 'verified_quote_assembly'
-                    inspection[label] = verify_ntc_assembly(archive, inspection, parts)
+                    inspection[label] = verify_ntc_assembly(archive, inspection, parts, prefix=prefix)
             else:
                 inspection = inspect_b1(nets, parts, packaged, combined=combined)
             canonical = {name: sorted(pin_names(pins)) for name, pins in nets.items()}
@@ -736,6 +757,7 @@ def main():
     hardware.add_argument('--a3-quote', type=Path,
                           help='A3 archive to verify against its own KiCad files or an explicit --a3-project')
     hardware.add_argument('--ntc', action='store_true', help='Audit the A3 NTC RFQ with B1.11 combined')
+    hardware.add_argument('--small-lot', action='store_true', help='Use with --ntc to inspect Small-Lot/')
     hardware.add_argument('output', type=Path)
     capture = commands.add_parser('assess', help='evaluate an instrumented startup capture')
     capture.add_argument('csv', type=Path)
@@ -752,7 +774,10 @@ def main():
         if args.command == 'audit':
             if args.ntc and (args.a3_quote or args.a3_project):
                 raise ValueError('--ntc selects the current quote project')
-            result = audit(args.kicad_cli, args.a3_project, A3_NTC_QUOTE if args.ntc else args.a3_quote)
+            if args.small_lot and not args.ntc:
+                raise ValueError('--small-lot requires --ntc')
+            result = audit(args.kicad_cli, args.a3_project, A3_NTC_QUOTE if args.ntc else args.a3_quote,
+                           small_lot=args.small_lot)
         else:
             result = assess(args.csv)
         args.output.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8', newline='\n')

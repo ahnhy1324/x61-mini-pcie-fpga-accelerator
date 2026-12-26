@@ -1,12 +1,14 @@
 # 카드 열·환경 조건과 하드웨어 과열 억제
 
-선정 FPGA **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
+기본 실장 **LFE5UM-25F-8BG381C의 권장 접합 온도는 0–85°C**, 소량 실장 **LFE5UM-25F-7BG381I는 −40–100°C**다. 절대 최대 125°C를 연속 동작 한계로 사용할 수 없다. 이 프로젝트의 검증 목표는 오차·과도 상승까지 포함한 **접합 온도 상한 추정값 75°C 이하**다. 기존 전원 계산의 ‘저항 주위 0–85°C’는 저항 오차 계산 조건이다. 카드가 85°C 공기 속에서 연산할 수 있다는 뜻이 아니다. ECP5의 DTR은 절대 온도로 교정된 측정기가 아니며, FPGA 구성에 의존하므로 이번 PCB의 독립 보호로 사용하지 않는다. [Lattice FPGA-DS-02012-3.4, 디지털 온도 읽기 및 표 3.1–3.2](https://www.latticesemi.com/view_document?document_id=50461)
 
 A3 NTC 열 검증판은 TH1과 U45를 사용하고, R173 교체로 차단점을 조정한다. 기본 설정은 센서 위치에서 약 60°C 차단과 50°C 복귀다. SPI 비교판은 U42 TMP303C와 U44 TPS3898A로 같은 명목 설정을 구현한다. 실물 열저항, X61 내부 공기 온도, 센서와 U1 접합의 온도차는 두 판 모두 실측 전이다. 발열 예산과 열저항 표의 계산 rev.6은 TPS2553/TMP302 기준판에서 작성했다. [NTC 제작 검토](manufacturing/a3-ntc-first-article.md) · [NTC 초도품 측정점](a3-b1-bring-up.md#조정형-ntc-초도품) · [SPI 비교판](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [기준판 발열 예산 계산](thermal-environment-calculation.json)
 
-NTC 초도판과 B1.11 통합 조립의 회로 연결과 기동 계산은 Python에서 `scripts/check_a3_pcie_startup.py audit --ntc startup-audit.json`으로 다시 확인할 수 있다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. [현행 NTC판 냉간 부팅 비교](power-startup-timing.md#a3-ntc-초도판)
+NTC 초도판과 B1.11 통합 조립의 회로 연결과 기동 계산은 Python에서 `scripts/check_a3_pcie_startup.py audit --ntc startup-audit.json`으로 다시 확인할 수 있다. 소량 실장안은 `audit --ntc --small-lot startup-small.json`을 사용한다. KiCad CLI가 PATH에 없으면 `--kicad-cli`로 실행 파일 경로를 지정한다. [현행 NTC판 냉간 부팅 비교](power-startup-timing.md#a3-ntc-초도판)
 
 ## 초도판이 예상보다 뜨거울 때
+
+[같은 PCB의 두 열 설정 비교](../review/index.html#a3-r173)에서 정상 TH1·접합 온도 상한, 차단 시 접합과 센서의 온도차, 추가 상승, 동적 불확도를 입력한다. 두 설정에서 공통으로 유효한 상한이 없다면 각각 평가한다. 계산은 RFQ의 열 판정 도구와 같은 상한을 적용한다. 실측 자료가 없으면 교체를 결정하지 않는다.
 
 기본 1 nF 초도품의 R173은 하면을 위로 두고 USB-C를 위쪽에 놓으면 U45 왼쪽에 보인다. 실물 방향의 그림은 B.Mask 개구에 STEP 몸체 외곽을 겹쳤다. [R173 교체 조건과 작업 순서](manufacturing/a3-ntc-r173-rework.md) · [하면 확대도](../review/a3-ntc-push-pull/A3-NTC-R173-rework.svg) · [교체 후 KiCad와 계측 양식](../review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
 

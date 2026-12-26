@@ -7,8 +7,8 @@
 | G2 | FPGA 도구 | 선택 부품용 endpoint 예제 bitstream 및 타이밍 보고서 | FPGA 소프트웨어 작업 범위 제외 |
 | G3 | 전체 회로 | 핀·전원·클럭 검토와 ERC, 넷리스트 대조 | A3·B1 ERC 및 회로도–PCB 불일치 0. 실제 전원·REFCLK 파형 미측정 |
 | G4 | PCB | 제조 stackup 확정, 미연결 0, 미해결 DRC 0, DFM 확인 | A3 NTC·B1.11 미연결·DRC 각 0. A3의 +32 µm 공구와 반경 손실 20 µm 조건에서 3 mil 미달은 일반 비아 0곳, Type VII 0곳이다. 실제 공정 공차와 동일 패널 단면을 확인해야 한다. 실물 맞춤은 미실행이다. [A3 내층 이격·전압 강하](manufacturing/a3-ntc-usb-feed.md) · [B1.11 검증](data/b1-11-populations.json) |
-| G5 | 전원 투입 | rail 허용범위, 순서, 과도응답, 역급전 없음 | 미실행 |
-| G6 | PCIe | cold boot 20회, warm reboot 20회 정상 열거 및 계측 시한 충족 | 실측 미실행. [파형 입력과 판정](a3-b1-bring-up.md#시간-기록과-판정) |
+| G5 | 전원 투입 | rail 허용범위, 순서, 과도응답, 역급전 없음 | [명목 용량에서의 기동 요구량](manufacturing/a3-ntc-inrush.md)은 소량판 598 mA까지 올라가는 예가 있다. B1 첫 시험 500 mA 이내 유지와 시동 파형은 미확인 |
+| G6 | PCIe | cold boot 20회, warm reboot 20회 정상 열거 및 계측 시한 충족 | 전원 상승과 초기화 33 ms를 모두 더한 예에서 지그 10 nF·카드 1 nF 여유 −3.33 ms. 실측 미실행. [파형 입력과 판정](a3-b1-bring-up.md#시간-기록과-판정) |
 | G7 | 기능 | 고정/랜덤 패턴 10,000회 오류 0 | FPGA 소프트웨어 작업 범위 제외 |
 | G8 | 열·안정성 | 최악 시험부하 1시간, rail/온도 규격 내, 오류 0 | A3 NTC 양면 측정점과 두 저항값의 수치 판정 도구를 검증했다. 닫힌 X61 실측은 미실행이다. [NTC 초도 검증 절차](manufacturing/a3-ntc-thermal-first-article.md) |
 

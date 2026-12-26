@@ -7,6 +7,8 @@
 | NTC 1 nF 대조군 | 34.18 ms | 56.61–61.50 ms | 89.61–94.50 ms |
 | NTC 330 pF 시험군 | 26.44 ms | 48.87–53.76 ms | 81.87–86.76 ms |
 
+전원 상승 시간을 직렬로 포함한 별도 예에서 TP1은 42.21 → 34.47 ms로 앞당겨진다. 감시 타이머를 바꿔도 벅 자체의 상승 기울기와 충전 전류는 그대로다. [기동 전류·전원 상승 비교](a3-ntc-inrush.md)
+
 아날로그 비교는 이미 안정된 공급과 공통 시작점을 가정하고 TPS386000 후속 두 단계에 1 ms를 더한다. SPI 페이로드는 4.45–5.42 Mbit를 49.6 MHz에서 클럭당 4비트로 읽는 예다. 호스트가 1 ms에 PERST#를 해제하면 Detect 시한은 전원 유효 시점에서 21 ms다. 두 조립 모두 계산상 21 ms를 넘는다. [A3·B1 연결과 계산 근거](../power-startup-timing.md#a3-ntc-초도판) · [PCI-SIG Detect 시간](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
 
 1. C134.1–.2, TP7, TP35–TP38, TP5, TP1–TP3을 기록한다. 냉간 기동과 순간 저전압 복구에서 C74·C71·C73·C83의 실제 부하 전압과 다음 단계의 허가를 비교한다. 앞 레일이 안정되기 전에 다음 단계가 켜지거나 전압이 허용 범위를 벗어나면 1 nF를 다시 실장한다. [TI TPS386000 지연 설정](https://www.ti.com/lit/ds/symlink/tps386000.pdf#page=27)

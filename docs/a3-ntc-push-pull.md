@@ -1,6 +1,6 @@
 # A3 NTC 열 보호 회로 시험
 
-**A3 NTC 초도 견적은 PCB 하면 센서의 약 60°C 차단과 50°C 냉각 복귀를 적용한다.** 두 값은 첫 시제품의 동작 기준이다. 열 설계에서 이 값을 FPGA의 권장 접합 온도 0–85°C와 별도로 관리한다. 닫힌 X61에서 센서와 U1 접합의 온도차, 보호 반응 이후 추가 온도 상승, 연속 부하 온도를 측정해야 보호 온도를 확정할 수 있다. [현행 열 설계와 판정](thermal-environment-design.md) · [NTC 공정 검토와 견적](manufacturing/a3-ntc-first-article.md) · [Lattice 권장 동작 조건](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+**A3 NTC 초도 견적은 PCB 하면 센서의 약 60°C 차단과 50°C 냉각 복귀를 적용한다.** 두 값은 첫 시제품의 동작 기준이다. 기본 상용 등급의 권장 접합 온도는 0–85°C, 소량 산업용 등급은 −40–100°C다. 두 실장안에 모두 75°C 접합 검증 목표를 적용한다. [센서 온도와 차단 후 여유 비교](../review/index.html#a3-r173) 닫힌 X61에서 센서와 U1 접합의 온도차, 보호 반응 이후 추가 온도 상승, 연속 부하 온도를 측정해야 보호 온도를 확정할 수 있다. [현행 열 설계와 판정](thermal-environment-design.md) · [NTC 공정 검토와 견적](manufacturing/a3-ntc-first-article.md) · [Lattice 권장 동작 조건](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
 ## 회로와 부품 검증
 
@@ -50,7 +50,7 @@ R173만 71.5 kΩ인 비교판과 57.6 kΩ인 네 실장형에서 이 경로의 �
 
 ## 기동 시간과 PCB 배치
 
-고정 VIN과 공통 시간 원점에서 열 경로가 U20의 CT2보다 먼저 안정된다는 조건으로 계산했다. 열 변환 대기가 빠지면 1 nF 대조군의 아날로그 지연 비교값은 **56.75 → 34.18 ms**다. 330 pF 실장안과 조합하면 **26.44 ms**이며 SPI 페이로드 예를 더하면 **48.87–53.76 ms**다. 이 수치에는 전원 상승, FPGA 내부 초기화 및 링크 준비가 추가된다. Mini Card의 가장 이른 리셋 해제 1 ms와 Detect 예산 20 ms에 대해서는 SPI 페이로드 예 하나만으로도 21 ms를 넘는다. 열 보호 회로 변경으로 X61 WWAN 냉간 부팅을 확정할 수 없으므로 슬롯 전원·PERST#·REFCLK와 카드의 DONE·Detect를 같은 시간축에서 실측한다. [기동 계산과 X61 회로 추적](power-startup-timing.md) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 시간](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
+고정 VIN과 공통 시간 원점에서 열 경로가 U20의 CT2보다 먼저 안정된다는 조건으로 계산했다. 열 변환 대기가 빠지면 1 nF 대조군의 아날로그 지연 비교값은 **56.75 → 34.18 ms**다. 330 pF 실장안과 조합하면 **26.44 ms**이며 SPI 페이로드 예를 더하면 **48.87–53.76 ms**다. 이 수치에는 전원 상승, FPGA 내부 초기화 및 링크 준비가 추가된다. [전원 상승까지 포함한 기동 계산](manufacturing/a3-ntc-inrush.md)에서 TP1은 각각 42.21 / 34.47 ms다. Mini Card의 가장 이른 리셋 해제 1 ms와 Detect 예산 20 ms에 대해서는 SPI 페이로드 예 하나만으로도 21 ms를 넘는다. 열 보호 회로 변경으로 X61 WWAN 냉간 부팅을 확정할 수 없으므로 슬롯 전원·PERST#·REFCLK와 카드의 DONE·Detect를 같은 시간축에서 실측한다. [기동 계산과 X61 회로 추적](power-startup-timing.md) · [Mini Card 표 3-2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [PCI-SIG Detect 시간](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming)
 
 ## 배치와 배선 변경 이력
 

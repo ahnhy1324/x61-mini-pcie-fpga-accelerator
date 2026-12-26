@@ -346,6 +346,7 @@ def main():
         files['Verification/B1.11-Mini-startup.json'] = json_bytes(checks)
         files['Verification/capture-template.csv'] = (','.join(CSV_FIELDS+EXTRA)+'\n').encode()
         files['Review/'+DRAWING.name] = diagram(plots, checks)
+        files['a3-ntc-inrush.md'] = (GUIDE.parent / 'a3-ntc-inrush.md').read_bytes()
         files['START-HERE.md'] = GUIDE.read_bytes().split(b'<!-- online -->')[0]
         bundle = zip_bytes(files)
         with ZipFile(BytesIO(bundle)) as package:

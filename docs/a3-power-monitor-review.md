@@ -1,6 +1,10 @@
 # 저상형 A3 전원 감시·기동 검토
 
-현행 A3의 Sheet 14–17과 PCB에서 **저전압 감시 8채널**, 넷타이를 거치는 감지선 7개, CORE 직접 분기 1개를 대조했다. 판정에는 전원 감시 회로도, 실제 감지 위치, 시제품 파형을 함께 사용한다. [전원 감시 Sheet 14](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=14) · [CORE/SERDES Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15) · [시퀀서 Sheet 16](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=16) · [감지점 Sheet 17](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=17) · [실제 프로브 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
+**NTC 초도판**은 [실장별 8채널 감시 계산](data/a3-ntc-inrush.json)과 [기동·계측 절차](manufacturing/a3-ntc-inrush.md)를 사용한다. U43 SERDES·TX 문턱 상한은 기본 1.06464 V, 소량 1.07031 V다. 소량판의 R104·R105·R110·R111은 각각 2.70·2.40·2.70·2.40 kΩ이다. 이전판 동박의 국소 전압차와 과도 여유를 NTC판의 실측값으로 사용하지 않는다. [현행 회로도 14쪽](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=14)
+
+## TMP303C 비교판
+
+이전 A3의 Sheet 14–17과 PCB에서 **저전압 감시 8채널**, 넷타이를 거치는 감지선 7개, CORE 직접 분기 1개를 대조했다. 판정에는 전원 감시 회로도, 실제 감지 위치, 시제품 파형을 함께 사용한다. [전원 감시 Sheet 14](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=14) · [CORE/SERDES Sheet 15](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=15) · [시퀀서 Sheet 16](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=16) · [감지점 Sheet 17](../review/a3-direct-monitor/A3-60R-schematic.pdf#page=17) · [실제 프로브 위치](../review/a3-direct-monitor/a3-tps3898-thermal-probe-map.svg)
 
 ## 저전압 문턱과 PCB 감지점
 

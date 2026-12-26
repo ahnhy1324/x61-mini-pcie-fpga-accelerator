@@ -73,6 +73,28 @@ def write_index(data):
     files += [(f'{kind} 드릴', f'x61_accel-{kind}.png') for kind in ('PTH', 'NPTH')]
     (ntc_dir / 'layers').mkdir(exist_ok=True)
     with zipfile.ZipFile(ntc_dir / 'A3-NTC-FIRST-ARTICLE-RFQ.zip') as ntc:
+        for path, member in (
+            ('docs/data/a3-ntc-inrush.json', 'A3-NTC-inrush.json'),
+            ('docs/data/a3-ntc-inrush-capture.csv', 'A3-NTC-inrush-capture.csv'),
+            ('docs/manufacturing/a3-ntc-inrush.md', 'A3-NTC-inrush.md'),
+            ('scripts/check_a3_ntc_inrush_capture.py', 'check_a3_ntc_inrush_capture.py'),
+        ):
+            if ntc.read('Checks/' + member) != (ROOT / path).read_bytes():
+                raise ValueError(f'Inrush material differs from A3 NTC package, {member}')
+        data['ntcInrush'] = read(ROOT / 'docs/data/a3-ntc-inrush.json')['assemblies']
+        from check_a3_thermal_captures import NTC_PROFILES, TARGET
+        if ntc.read('Checks/check_a3_thermal_captures.py') != (ROOT / 'scripts/check_a3_thermal_captures.py').read_bytes():
+            raise ValueError('Reconcile RFQ and review thermal limits')
+        choices = read(ROOT / 'docs/data/a3-ntc-r173-rework.json')['profiles']
+        if set(choices) != set(NTC_PROFILES):
+            raise ValueError('Unexpected R173 variants')
+        data['thermalTarget'] = float(TARGET)
+        data['thermalChoices'] = {}
+        for profile, limits in NTC_PROFILES.items():
+            row = choices[profile]
+            if row['early_late_trip_limits_c'] != list(map(float, limits)):
+                raise ValueError('Different trip bounds for ' + profile)
+            data['thermalChoices'][profile] = row
         slot_source = read(ROOT / 'docs/data/a3-ntc-slot-input.json')
         if slot_source != json.loads(ntc.read('Checks/A3-NTC-slot-input.json')):
             raise ValueError('Slot report differs from A3 NTC package')

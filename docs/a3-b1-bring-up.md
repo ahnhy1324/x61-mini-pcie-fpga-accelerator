@@ -44,7 +44,9 @@ C134는 A3 하면 0603이다. 장착하면 접근이 좁아지므로 무전원 �
 
 B1 Mini의 JP1을 **3.35 V ±1%**로 맞추고 전류 제한 설정 오차를 포함해 **R7 전류 0.50 A 이하**에서 시작한다. 먼저 무부하 전압을 기록하고 카드 기동 시 JP1, R7 양단, TP7·TP35·TP1을 캡처한다. JP1 설정 하한 3.3165 V, 슬롯 5접점에 55 mΩ을 적용한 B1.11·A3 NTC 정적 모델은 R7 약 **0.411 A**를 예측한다. 여기에는 지그 자체 전류 5 mA를 포함했다. A3 0.70 A 설계 할당에는 별도 접점 전류 분배 검증이 필요하다. B1 초기 시험에서 공급 제한으로 기동이 멈추면 전류 제한·JP1 강하·TP7의 상승을 먼저 구분한다. `TP6`가 HIGH인 동안에도 짧은 전류 제한이 지나갈 수 있으므로, 밀리초 구간의 션트 전류와 TP7 상승을 함께 본다. 연속 전류 제한, 재기동 반복, 레일 극값 이탈 또는 예상 밖의 온도 상승이 있으면 전원을 끈다. [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md) · [TI TPS25947 §7.3](https://www.ti.com/lit/ds/symlink/tps25947.pdf)
 
-시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. C8·C12·C17에서 조정기 출력을, 하면의 C74·C71·C81·C79·C80·C161·C73·C83에서 부하 전압을 각각 읽는다. TX의 느린 저전압 검출 여유는 현행 PCB의 정적 모델에서 0.677 mV까지 줄어들어 C80과 C161을 함께 본다. [전원·접지 계측 위치](../review/assets/manufacturing/a3-rail-sense-probes.svg) · [전원 시험 기준](manufacturing/a3-rail-first-article.md) · [TX 단독 저전압과 복귀 절차](manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on) 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
+**AUX 충전 구간을 따로 측정한다.** 소량판의 앞선 정적 조건에서 명목 용량과 1 ms 상승을 적용하면, AUX가 올라가는 동안의 부하가 30 mA일 때 B1 R7은 492 mA, 60 mA일 때 527 mA가 필요하다. 실제 전류는 미확인이다. 첫 파형은 B1 JP1과 TP8−TP9, A3 TP7·TP9·TP8·TP10·TP1을 같은 시간축에 둔다. 지그 TP8/9는 션트 양단이고 카드 TP8/9는 CORE/IO다. [측정과 판정](manufacturing/a3-ntc-inrush.md) · [빈 CSV](data/a3-ntc-inrush-capture.csv) · [전류 판정 도구](../scripts/check_a3_ntc_inrush_capture.py)
+
+시동 순서는 IO → CORE 및 VCCA → AUX 및 VCCAUXA → `PROGRAM_N` 해제로 확인한다. C8·C12·C17에서 조정기 출력을, 하면의 C74·C71·C81·C79·C80·C161·C73·C83에서 부하 전압을 각각 읽는다. C80과 C161을 함께 본다. TX의 느린 저전압 검출 여유 0.677 mV는 이전 TMP303C 비교판 기본 실장 모델이다. NTC판은 아래 두 실장안별 문턱과 해당 PCB에서의 국소 전압을 대조한다. [전원·접지 계측 위치](../review/assets/manufacturing/a3-rail-sense-probes.svg) · [전원 시험 기준](manufacturing/a3-rail-first-article.md) · [TX 단독 저전압과 복귀 절차](manufacturing/a3-rail-first-article.md#tx-trip-and-restart-with-input-power-held-on) 저전압 감시가 켜져 있는 동안 각 레일의 순간 최저·최고, 오버슈트, 링잉, 전원 복귀 및 오류 플래그를 기록한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51)
 
 닫힌 X61에서는 보조 팬 유무와 동작을 기록하고, 같은 주변 온도·전원 모드·CPU/WLAN 부하에서 A3 장착 전후 우측 팜레스트 표면 온도를 비교한다. NTC판의 시험점과 공차는 아래 절차를 사용한다. TMP303C를 조립한 비교판의 58°C 정상 운전 상한, 62°C 고온 기동 및 U42 OUT 검사는 비교판 RFQ 절차를 사용한다. [열과 실장 환경의 합격 조건](thermal-environment-design.md#조립품-시험과-합격-조건) · [TMP303C 비교판 파형 절차](manufacturing/a3-thermal-first-article.md)
 
@@ -110,7 +112,7 @@ python3 scripts/check_a3_thermal_captures.py assess thermal-captures.csv thermal
 
 운용 중 1.1 V CORE·SERDES·TX는 계측 불확도를 포함해 1.045–1.155 V 안에 있어야 한다. RX의 Lattice 하한은 0.30 V이며 A3는 RX에도 설계 목표 1.045 V를 적용한다. 계측 오차가 한계에 걸치는 결과는 재측정으로 판정하며, 정상 부하 스텝에서 TP37·TP5·TP1이 내려가는 경우는 별도 실패로 기록한다. U43 자체의 저전압 차단은 느린 전압 하강 및 복귀 시험으로 확인한다. [Lattice 동작 범위](https://www.latticesemi.com/api/document/download?id=50461#page=51) · [U43 감시 문턱](a3-power-monitor-review.md#저전압-문턱과-pcb-감지점)
 
-소량 초도 옵션 D에서는 NT3와 NT6의 전압을 국소 GND 기준으로 TP37과 같이 기록한다. 저전압을 천천히 내리고 올려 하강 문턱과 복귀 문턱을 확인한 뒤 C12·C81·C80·C161의 부하 스텝과 TP37·TP5·TP1을 대조한다. 초기 저항 코너의 하강 문턱은 1.05485–1.07018 V다. 이 범위는 감시기 기준이며 FPGA 전원 볼 판정에는 국소 GND 차이도 적용한다. 동일한 DUT에서 전원 재인가와 U43 복귀 시간을 기록한다. [옵션 D 전압 모델](manufacturing/a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d)
+소량 초도 옵션 D에서는 NT3와 NT6의 전압을 국소 GND 기준으로 TP37과 같이 기록한다. 저전압을 천천히 내리고 올려 하강 문턱과 복귀 문턱을 확인한 뒤 C12·C81·C80·C161의 부하 스텝과 TP37·TP5·TP1을 대조한다. 초기 저항 코너의 하강 문턱은 1.05485–1.07018 V다. 납땜 편차까지 넣은 [A3 NTC 실장별 재계산](data/a3-ntc-inrush.json)에서 SERDES·TX는 소량판 1.05472–1.07031 V, 기본판 상한 1.06464 V다. 이 범위는 감시기 기준이며 FPGA 전원 볼 판정에는 국소 GND 차이도 적용한다. 동일한 DUT에서 전원 재인가와 U43 복귀 시간을 기록한다. [옵션 D 전압 모델](manufacturing/a3-precision-resistor-options.md#60-ω-초도-소량-조립-옵션-d)
 
 ## 3. 외부 USB-C와 JTAG
 

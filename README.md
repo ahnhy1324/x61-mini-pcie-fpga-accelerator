@@ -2,11 +2,13 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
+**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. [R173 두 설정의 온도 여유 계산](review/index.html#a3-r173)에서 차단 후 상승까지 비교할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 
 **A3 NTC 8층 PCB에서 외부 USB 시험 전원의 강하를 81.4 → 51.8 mV로 줄였습니다.** 85°C, 0.8 A에서 전원측 동박과 비아를 계산한 값입니다. 보정 공구와 내층 동박의 9 mil 미달은 7곳에서 0곳으로 줄었습니다. 공구 지름 +32 µm와 반경 손실 20 µm를 가정하면 비아 657개 모두 3 mil 이상입니다. 최소 여유는 0.3 µm입니다. 실제 공구·정합과 1 mm 적층, 동일 패널 단면을 확인하기 전까지 견적 검토용입니다. [공구별 비아 지도](review/a3-ntc-push-pull/A3-NTC-vias.html) · [현행 8층 동박과 공정 검토](docs/manufacturing/a3-ntc-usb-feed.md) · [Gerber와 드릴 전후 비교](review/a3-ntc-push-pull/A3-NTC-usb-feed.png)
 
 **X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
+
+**첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
 
 **A3 NTC 배선 검토**에서 4,854개 직선의 좌표 오차는 최대 1 nm이며 In1의 접지 다섯 구역을 같은 층에서 연결했습니다. [수정 내역과 제조 보류 조건](docs/manufacturing/a3-ntc-returns.md) · [PCIe와 접지 전후 비교](review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 BGA 전후 비교](review/a3-ntc-push-pull/A3-NTC-returns.png)
 
