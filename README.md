@@ -4,7 +4,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **저상형 8층 A3의 TMP303C 비교판은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 사용합니다.** [TMP303C 비교판 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
 
-최신 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
+TMP303C 비교판의 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
 
 **A3 NTC 냉간 부팅 실장 시험**은 같은 기판의 C140·C143·C146을 330 pF로 바꾸는 옵션입니다. 1 nF 초도판을 대조군으로 사용하며 전원 확인 단계가 계산상 7.74 ms 줄어듭니다. [NTC 시험 ZIP](review/a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip) · [시간 비교와 X61 계측](docs/power-startup-timing.md#a3-ntc-초도판)
 
@@ -26,7 +26,7 @@ U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 
 
 B1.11의 통합 조립은 A3를 3.3 V로 시험하고, FFC를 옮겨 3.3 Vaux가 필요한 일반 PCIe 카드도 시험할 수 있도록 구성했습니다. 기본형과 동박·드릴을 공유하며 선택한 조합의 상면 스텐실과 BOM·CPL을 사용합니다. [실장 및 전원 연결표](docs/manufacturing/b1-11-populations.md) · [B1.11 옵션 제조 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [두 소켓의 전체 조립과 체결 치수](docs/bench-mechanical-design.md#b111-통합-실장-전체-조립) · [캐리어 제작비 추정](docs/manufacturing/b1-11-quote.md)
 
-A3 NTC와 B1.10의 커넥터 핀을 두 제작 ZIP에서 대조했고, Mini 조립 STEP을 현재 NTC 초도판으로 갱신했습니다. [NTC판 체결·3D](docs/bench-mechanical-design.md#b110-전체-조립) · [핀 대조 및 초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
+A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대조했습니다. Mini 소켓의 사용 전원과 lane·REFCLK·리셋 위치는 초도 시험 표에서 확인합니다. [B1.11 통합 실장과 A3 체결 STEP](docs/bench-mechanical-design.md#b111-통합-실장-전체-조립) · [핀별 대조](docs/data/a3-ntc-b1-11-interface.json) · [초기 전원·리셋 시험](docs/a3-b1-bring-up.md)
 
 **[B1.2 벤치 제작·조립 검토 ZIP](review/b1-cam-assembly-rfq.zip)**에는 거버·드릴·IPC-D-356, 구매 BOM 43개, SMT 좌표 39개, 관통홀 좌표 4개, 5장 회로도와 캐리어 STEP이 있습니다. Mini와 일반 PCIe 모두 WAKE# 버퍼와 PERST# 게이트를 사용합니다. [WAKE# 회로·배선 검증](docs/interface-bench.md#wake-격리와-측정) · [B1 가공 및 조립 명세](docs/manufacturing/b1-review-package.md)
 

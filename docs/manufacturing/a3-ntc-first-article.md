@@ -4,6 +4,8 @@
 
 열 시험은 RFQ의 양면 측정 지도와 `Checks/`의 NTC 전용 파형·온도 CSV를 사용한다. 고온·저온·센서 단선·단락을 B1에서 확인하고, 덮개를 닫은 X61에서 두 실장값의 정상 부하와 접합 온도를 비교한다. [초도 계측과 판정](a3-ntc-thermal-first-article.md) · [양면 측정 지도](../../review/a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg)
 
+기본형과 소량형의 회로도 1·14–18쪽을 정리했다. 16쪽은 U44부터 R116·TP35까지 직접 연결을 보여 주고, 18쪽은 고온·저온·센서 단선·단락의 출력 상태를 표시한다. 두 조립의 429개 넷과 326개 회로도 부품을 각각 직전 파일과 대조했다. `Checks/A3-NTC-schematic-review.json`에 결과가 있으며 Gerber·드릴·BOM·실장 좌표와 STEP은 직전 패키지와 일치한다. [전원·열 회로 PDF](../../review/a3-ntc-push-pull/A3-NTC-power-thermal-sheets.pdf)
+
 ## 제작사와 공정 확인
 
 **PCBWay Advanced를 우선 견적 대상으로 선정했다.** 30.00 × 50.95 mm의 8층 맞춤 적층에 본체 ENIG, 접점 선택 전해 경질금 ≥30 µin 및 Ni ≥120 µin, 45° 모따기, Ø0.15 mm를 포함한 선택 비아 충전이 필요하다. PCBWay는 필요한 공정군을 공개한다. 모따기 0.15 ±0.05 mm/면과 완성 접점 두께 0.90–1.10 mm는 실제 공구·패널 공정도에서 확인해야 한다. JLCPCB는 전해 경질금 서비스를 제공하지 않으므로 A3에서는 공개 실장 요율을 예산의 참고값으로 썼다. [PCBWay 고급 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html) · [선택 도금과 모따기 공차](https://www.pcbway.com/capabilities.html) · [JLCPCB 도금 지원](https://jlcpcb.com/blog/pcb-gold-plating-hard-gold-vs-enig)

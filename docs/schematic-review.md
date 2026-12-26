@@ -1,28 +1,29 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-초도 제작 검토 기준은 **A3 SPI 초도 17장**과 **B1.10 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 5쪽에서 FB3–FB5, 15–16쪽에서 C147과 U42/U44를 확인합니다. B1.10의 일반 PCIe 리셋은 8쪽, 공급원 전원 정상 입력은 9쪽, 12 V 전용 감시 회로는 10쪽입니다. [A3 초도 PDF](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.10 PDF](../review/b1-12v-monitor/B1.10-schematic.pdf)
+초도 제작 검토 기준은 **A3 NTC 18장**과 **B1.11 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 16쪽에서 전원 허가와 `INPUT_OK`, 18쪽에서 TH1과 U45의 온도 판정을 확인합니다. B1.11은 8쪽에 CEM 리셋과 U22 타이머, 9쪽에 공급원 전원 정상 입력, 10쪽에 12 V 전용 감시 회로가 있습니다. [A3 NTC PDF](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [B1.11 PDF](../review/b1-cem-release-timer/B1.11-schematic.pdf)
 
-A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor/`에 있습니다. A3 120 Ω 비교 PDF와 초기 회로도는 `docs/schematics/history/`에서 판본 이름으로 확인합니다. [A3 초도 KiCad](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 KiCad](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+A3 NTC KiCad는 초도 ZIP의 `Hardware/Card/`에, 소량형은 같은 ZIP의 `Small-Lot/Hardware/Card/`에 있습니다. B1.11의 기본형과 소켓별 전원 옵션은 각각의 ZIP에서 엽니다. [A3 NTC 초도 KiCad](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 기본형 KiCad](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip) · [B1.11 실장 옵션](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)
 
-현행 A3 SPI의 XML에는 회로도 부품 315개, 넷 425개가 있고 넷에는 KiCad의 개별 NC 274개가 포함됩니다. 조립 BOM에는 275개 위치가 있습니다. A3와 B1.10의 ERC, DRC, 회로도–PCB 불일치와 미연결은 모두 0건입니다. [A3 초도 회로도·넷리스트·검사 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [B1.10 배선 검증](data/b1-12v-monitor-checks.json)
+A3 NTC의 XML에는 회로도 부품 326개와 넷 429개가 있고 조립 BOM에는 286개 실장 위치가 있습니다. A3 NTC 기본형·소량형과 B1.11의 ERC, DRC, 회로도–PCB 불일치와 미연결은 각각 0건입니다. [A3 NTC 넷리스트·검사 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 실장 조합 검증](manufacturing/b1-11-populations.md)
 
 ## 회로도와 견적본 선택
 
 | 검토 목적 | 열어 볼 자료 |
 | --- | --- |
-| 저상형 A3 편집과 120 Ω 비교 | [120 Ω 비교 회로도 17장](schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) |
-| 60 Ω 초도 조립과 가공 견적 | [초도 조립 회로도 17장](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) |
-| 소량 조립 견적 | 초도 견적 ZIP의 `Quote-Option-Small-Lot/` 회로도와 BOM. U1과 저항 다섯 개를 별도 견적하며 그 문턱과 실측 조건을 함께 적용한다. [소량 견적 옵션](manufacturing/a3-small-lot-factory-option.md) |
+| 현행 A3 NTC 초도 조립 | [회로도 18장](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [초도 제작·조립 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) |
+| A3 전원·열 및 P2 확대 | [전원·열 14–18쪽](../review/a3-ntc-push-pull/A3-NTC-power-thermal-sheets.pdf) · [P2 4·7·8·14·15쪽](../review/a3-ntc-push-pull/A3-NTC-P2-sheets.pdf) |
+| A3 NTC 소량 조립 | 초도 ZIP의 `Small-Lot/` 회로도와 BOM. 산업용 U1과 저항 다섯 개의 주문 품번과 문턱을 확인합니다. [소량 실장과 조달](manufacturing/a3-ntc-first-article.md) |
+| 이전 TMP303C와 120 Ω 비교 | [SPI 회로도 17장](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [120 Ω 비교 회로도](schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) |
 
 ## 첫 페이지와 파일을 읽는 방법
 
-가속카드 1페이지는 **실제 PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 16개 상자는 2–17페이지의 실제 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF 페이지 번호로 이동합니다. 시트 사이의 같은 global net label은 전기적으로 연결되므로 안내 상자에 선이 없다고 실제 전원·신호가 NC인 것은 아닙니다.
+가속카드 1쪽은 **PCIe 인터페이스 회로와 하위 시트 안내**를 함께 담습니다. 오른쪽의 17개 상자는 2–18쪽의 `.kicad_sch`를 가리킵니다. KiCad 계층 탐색기 또는 PDF의 상자를 클릭해 이동합니다. 시트 사이의 같은 글로벌 넷 라벨은 전기적으로 이어집니다. [A3 NTC 회로도 첫 장](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=1)
 
-[통합 검토 화면](../review/index.html)에는 A3 초도판 17장과 B1.10 벡터 PDF 10장이 있습니다. 과거 판본의 페이지 미리보기와 원본 경로는 [목록 JSON](../review/data/schematics.json)에서 확인합니다.
+통합 검토 화면에서 A3 NTC 18장과 B1.11 10장을 엽니다. 이전 판본의 페이지 미리보기와 원본 경로는 별도 목록에 있습니다. [통합 검토 화면](../review/index.html) · [이전 판본 목록](../review/data/schematics.json)
 
 | 카드 PDF | 회로 파일 | 내용 |
 |---|---|---|
-| 1 | `x61_accel.kicad_sch` | Mini PCIe lane·REFCLK·PERST, 2–17페이지 안내 |
+| 1 | `x61_accel.kicad_sch` | Mini PCIe lane·REFCLK·PERST, 2–18쪽 안내 |
 | 2 | `power.kicad_sch` | 입력 보호, IO·core·aux buck, reset |
 | 3 | `configuration.kicad_sch` | SPI 플래시, J2·FPGA JTAG net, strap·TP |
 | 4 | `fpga_supply.kicad_sch` | FPGA 전원·GND 볼 |
@@ -37,8 +38,9 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor
 | 13 | `usb_jtag.kicad_sch` | 1.8 V 변환·USB/J2 선택·무전원 격리 |
 | 14 | `power_sense_main.kicad_sch` | IO·core·SERDES core·aux 정밀 감시 |
 | 15 | `power_sense_analog.kicad_sch` | RX·TX·SERDES aux·입력 정밀 감시 |
-| 16 | `power_sequence.kicad_sch` | U42 TMP303C → U44 TPS3898A, U22 AND 게이트, 전원 허가와 측정점 |
+| 16 | `power_sequence.kicad_sch` | U44 TPS3897A의 열 차단과 TP35, U22의 전원 허가와 구성 리셋 |
 | 17 | `power_kelvin.kicad_sch` | 부하측 감지 위치와 일곱 개 구리 net-tie |
+| 18 | `thermal_window.kicad_sch` | TH1, U45 TLV1812, R172/R173, 온도와 센서 고장에 따른 출력 |
 
 | 벤치 PDF | 회로 파일 | 내용 |
 |---|---|---|
@@ -49,8 +51,9 @@ A3 초도 KiCad는 ZIP의 `Hardware/Card/`에, B1.10은 `hardware/b1-12v-monitor
 | 5 | `bench_power.kicad_sch` | 외부 DC·shunt·Kelvin 측정·LED |
 | 6 | `cem_power_monitor.kicad_sch` | 3.3 V·12 V·선택형 AUX 감시 및 복귀 |
 | 7 | `mini_power_monitor.kicad_sch` | Mini 3.3 V·1.5 V 감시 및 옵션 스트랩 |
-| 8 | `cem_fast_reset.kicad_sch` | LT1715·REF3425, U12 복귀 지연, JC1.A11 PERST# 구동 |
+| 8 | `cem_fast_reset.kicad_sch` | LT1715·REF3425, U22 리셋 해제 타이머, JC1.A11 PERST# 구동 |
 | 9 | `cem_source_power_good.kicad_sch` | JG1 PWR_OK, U16 문턱과 히스테리시스, U17 소켓 전원 결합 |
+| 10 | `cem_12v_monitor.kicad_sch` | U18·C27과 12 V 전용 감시 |
 
 `.kicad_pro`는 프로젝트 설정, `.kicad_sch`는 논리 연결, `.kicad_pcb`는 실제 배치·구리 배선입니다. PDF·PNG는 읽기용 출력이고 BOM·connectivity·NC 목록은 대조 자료입니다. 파일 이름에 유지된 `a2`를 현재 리비전 판정으로 사용하지 않습니다.
 
@@ -70,11 +73,12 @@ NC를 지워 ERC를 맞추지 않습니다. 부품·핀·net 연결 집합과 PC
 
 | 페이지 | 회로도에서 확인할 내용 |
 | --- | --- |
-| [11](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=11) | U12의 미연결·기본 전류·1.5 A·3 A 상태표, U30으로 가는 OUT1과 R44/R45 뒤 브리지 경로 |
-| [14](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=14) | 0.400 V와 0.500 V 분압식, 레일별 U20/U43 입력 핀, U20 RESET1–4 출력 |
-| [15](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=15) | 나머지 분압기 입력 핀, U43 RT와 U20 CT2·CT3의 복귀 타이머, C166 DNP |
-| [16](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=16) | U20과 U44의 `INPUT_OK` 오픈드레인 결합, 센서 차단·복귀 문턱, U8 `PROGRAM_N`과 U7 호스트 리셋의 경로 |
-| [17](../review/a3-spi-bias/A3-SPI-bias-schematic.pdf#page=17) | 일곱 개 구리 넷타이와 CORE의 별도 감지 분기를 분압기 입력까지 추적 |
+| [11](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=11) | U12의 미연결·기본 전류·1.5 A·3 A 상태표, U30으로 가는 OUT1과 R44/R45 뒤 브리지 경로 |
+| [14](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=14) | 0.400 V와 0.500 V 분압식, 레일별 U20/U43 입력 핀, U20 RESET1–4 출력 |
+| [15](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=15) | 나머지 분압기 입력 핀, U43 RT와 U20 CT2·CT3의 복귀 타이머, C166 DNP |
+| [16](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=16) | 열 허가 입력 `THERM_COOL`·`THERM_WARM`에서 U44, R116·TP35 `INPUT_OK`, U22 전원 허가까지 추적 |
+| [17](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=17) | 일곱 개 구리 넷타이와 CORE의 별도 감지 분기를 분압기 입력까지 추적 |
+| [18](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=18) | TH1의 전압과 R173 설정이 U45에서 비교되는 경로, 정상·고온/단락·저온/단선 상태표 |
 
 ## A3의 실제 추가 회로
 
@@ -103,6 +107,6 @@ R1/R2 REFCLK 션트는 기본 DNP이며, C3/C4 100 nF는 실장합니다. EXTREF
 
 ## 현재 검증과 출력
 
-카드의 KiCad·ERC·DRC·CAM은 [초도 ZIP](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip)에서 확인합니다. B1.9의 [8쪽](../review/b1-source-power-good/B1.9-schematic.pdf#page=8)에서 U12의 RESET# 출력부터 U13과 U14로 이어지는 PERST# 해제 경로를 볼 수 있습니다. [9쪽](../review/b1-source-power-good/B1.9-schematic.pdf#page=9)에서는 JG1.1에서 R55, U16, U17까지와 U16의 기준 분압기를 도선으로 따라갈 수 있습니다. 입력 문턱과 반대편 시트의 핀도 표기했습니다. [B1.9 제작 검증](data/b1-source-power-good-checks.json) 이 검사는 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질의 실물 판정과 구분합니다.
+카드의 `Checks/A3-NTC-schematic-review.json`에는 1·14–18쪽을 다시 그린 뒤 두 실장 옵션에서 수행한 넷·부품 필드·PCB 대조 결과가 있습니다. B1.11의 8쪽과 9쪽에서 `PERST#`의 타이머, 출력 버퍼와 공급원 정상 입력을 따라갈 수 있습니다. 실제 링크·임피던스 쿠폰·전력·열·기구 조립·제조 품질은 실물에서 판정합니다. [A3 NTC 초도 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 리셋 타이밍](manufacturing/b1-cem-release-timer.md)
 
 `scripts/export_review_schematics.py`가 실제 KiCad PDF·페이지 PNG·시트 목록·KiCad 원본 목록을 갱신합니다. [전체 재생성 절차](review-guide.md#재생성), [기구 M1](bench-mechanical-design.md), [3D 모델 상태](3d-review.md), [Gerber 검토](artwork-review.md).

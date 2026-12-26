@@ -4,7 +4,7 @@
 
 ## 회로와 부품 검증
 
-시험 회로는 100 kΩ NTC TH1, 2 × 2 mm WSON 비교기 U45 TLV1812DSGR, U44 TPS3897ADRYR로 구성했다. U45 A는 과열과 NTC 단락 때 U44 SENSE를 낮추고, U45 B는 저온과 NTC 단선 때 U44 EN을 낮춘다. 두 조건이 정상일 때만 U44의 오픈드레인이 INPUT_OK를 놓는다. R178·R179 10 kΩ은 비교기 출력 배선이 열리면 해당 U44 입력을 LOW로 당긴다. U20은 같은 INPUT_OK에서 보호 입력의 전압을 독립 확인한다. U45의 동작 전압 하한 2.4 V는 분석에 사용한 VIN 하한 2.667 V보다 0.267 V 낮다. [변경 시트 16·18 벡터 PDF](../review/a3-ntc-push-pull/A3-NTC-thermal-sheets.pdf) · [TI 비교기와 POR](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=15) · [TI U44 진리표](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=12)
+TH1은 100 kΩ NTC다. 2 × 2 mm WSON 비교기 U45 TLV1812DSGR의 A 출력은 과열·센서 단락 때 U44 SENSE를 낮추고, B 출력은 저온·센서 단선 때 U44 EN을 낮춘다. 두 출력이 모두 HIGH로 유지되고 C171 지연이 끝나면 U44 TPS3897ADRYR의 오픈드레인 출력이 고임피던스가 된다. U20의 보호 입력 조건까지 충족하면 R116이 INPUT_OK를 HIGH로 당긴다. R178·R179 10 kΩ은 비교기 출력 연결이 열릴 때 해당 U44 입력을 LOW로 당긴다. U45의 동작 전압 하한 2.4 V는 분석에 사용한 VIN 하한 2.667 V보다 0.267 V 낮다. [현행 전원·열 시트 14–18](../review/a3-ntc-push-pull/A3-NTC-power-thermal-sheets.pdf) · [TI 비교기와 POR](https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=15) · [TI U44 진리표](https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=12)
 
 | TH1 온도 문턱 | 명목 계산 | 공차 계산 |
 | --- | ---: | ---: |

@@ -65,6 +65,8 @@ def write_index(data):
     with zipfile.ZipFile(ntc_dir / 'A3-NTC-FIRST-ARTICLE-RFQ.zip') as ntc:
         for filename, member in (
             ('A3-NTC-schematics.pdf', 'Schematic/A3-NTC-schematics.pdf'),
+            ('A3-NTC-P2-sheets.pdf', 'Schematic/A3-NTC-P2-sheets.pdf'),
+            ('A3-NTC-power-thermal-sheets.pdf', 'Schematic/A3-NTC-power-thermal-sheets.pdf'),
             ('A3-NTC-top.png', 'Assembly/Board-top.png'),
             ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
             ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
