@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from dataclasses import replace
 from io import StringIO
 import json
 from pathlib import Path
@@ -11,6 +12,7 @@ import warnings
 from zipfile import ZipFile
 
 from check_a3_stencil import ExcellonFile, GerberFile, MM, flash_objects
+from gerbonara.apertures import ApertureMacroInstance
 from gerbonara.graphic_objects import Flash, Region
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,8 +46,16 @@ def drill_positions(data):
 
 
 def gerber_geometry(plot):
-    return Counter(repr((shape.outline, shape.arc_centers, shape.polarity_dark))
-                   if isinstance(shape, Region) else repr(shape) for shape in plot.objects)
+    def geometry(shape):
+        if isinstance(shape, Region):
+            return repr((shape.outline, shape.arc_centers, shape.polarity_dark))
+        # An added footprint can renumber D-codes and KiCad's generated macros.
+        aperture = replace(shape.aperture, original_number=None, _bounding_box=None)
+        if isinstance(aperture, ApertureMacroInstance):
+            aperture = replace(aperture, macro=replace(aperture.macro, name=None))
+        return repr(replace(shape, aperture=aperture))
+
+    return Counter(map(geometry, plot.objects))
 
 
 def verify(trial, source):
@@ -122,7 +132,8 @@ def verify(trial, source):
         assert len(cam_delta) == 15 and cam_delta['x61_accel-Edge_Cuts'] == {'removed': 0, 'added': 0}
         if ntc:
             for side in 'FB':
-                assert cam_delta[f'x61_accel-{side}_Mask'] == {'removed': 0, 'added': 2}
+                layer = f'x61_accel-{side}_Mask'
+                assert cam_delta[layer] == {'removed': 0, 'added': 2}, (layer, cam_delta[layer])
 
     environments = [json.loads((trial/name).read_bytes()) for name in ('baseline-environment.json', 'environment.json')]
     environment_checks = {}

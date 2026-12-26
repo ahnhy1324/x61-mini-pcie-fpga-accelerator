@@ -11,6 +11,8 @@
 
 KiCad ERC·DRC·미연결·회로도 대조는 각각 0건이다. 독립 검사에서 Gerber 15개, 유지한 PTH 661개와 새 PTH 한 개, NPTH 2개, 스텐실 개구 및 실장 위치 286개를 확인했다. 전기검사는 논리 넷 429개에 대해 실제 연결을 반영한 422개 물리 그룹, 1,992개 레코드다. 3D STEP에서는 기본 조립 부품 286개의 경계가 기준판과 일치하고, 실장 옵션 두 개는 별도 STEP에서 위치를 확인할 수 있다.
 
+시험판에 현행 A3의 In2 코어 인입, In5 AUX 인입 및 내층 비아 랜드 보강을 반영했다. 현행 기본판에서 추가한 부품은 C172·C173뿐이며, 새 옵션 비아가 있는 구역의 내층 포어를 다시 채웠다. Gerber에서 양면 마스크 개구는 두 개씩 추가됐고 기본 실장 스텐실 개구는 양면 모두 일치한다. 기준면 검사 창 61곳과 스위칭 노드 이격 113곳도 현행 기본판과 대조했다. [현행 A3 NTC PCB와 제조 검토](a3-ntc-first-article.md)
+
 ## 실장값과 시험
 
 FTDI 5 V 버스 전원 구성에서 VCCD는 내부 3.3 V 레귤레이터 출력이다. FTDI v1.82 그림 6.1은 VPHY와 VPLL의 4.7 µF를 미실장(N.F.)으로 표시한다. Nordic이 같은 Murata 계열에 대해 제시한 3 V 전형 용량은 공칭 대비 약 30% 감소한 **3.29 µF**다. 3.3 V의 정확한 유효 용량은 부품 편차와 온도·바이어스에 따라 달라진다. 공칭값을 사용하면 3.3 V까지 충전에 **한 개 15.5 µC**, 두 개 **31.0 µC**가 필요하다. 두 개를 1 ms에 올리면 31 mA, 0.2 ms에 올리면 155 mA의 평균 추가 충전 전류에 해당한다. 실제 VCCD 상승 파형과 VBUS 전류는 기동 시험에서 확인한다. [FTDI 5 V 버스 구성](https://datasheet.lcsc.com/datasheet/pdf/a5477c06d1b04eeabd99a41787031fb7.pdf?productCode=C82158#page=52) · [Nordic의 DC 바이어스 비교](https://docs.nordicsemi.com/r/bundle/nwp_030/page/wp/nwp_030/dc_bias.html) · [Murata SimSurfing](https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM155R61A475MEAA%22%5D)
