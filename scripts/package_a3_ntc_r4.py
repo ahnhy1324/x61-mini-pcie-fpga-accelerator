@@ -40,7 +40,7 @@ def readback(cli, package, files, root):
         stack = LayerStack.from_files(list(folder.iterdir()))
         assert (
             len(stack.graphic_layers) == 15
-            and len(stack.drill_pth.objects) == 664
+            and len(stack.drill_pth.objects) == 663
             and len(stack.drill_npth.objects) == 2
         )
         for side, face in [("top", "F"), ("bottom", "B")]:
@@ -108,7 +108,8 @@ def publish_r4(root, files, cli):
     files["Checks/R4-B1.12.json"] = dump(ports)
     power = json.loads(files["Checks/power-check.json"])
     report = json.loads(files["Checks/RAMP-checks.json"])
-    assert power["revision"] == "NTC-RAMP-R4" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
+    assert report["pcb_revision"] == "R4.1"
+    assert power["revision"] == "NTC-RAMP-R4.1" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
     assert math.floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
     assert (
         report["net_count"] == 433 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
@@ -129,6 +130,9 @@ def publish_r4(root, files, cli):
     files["Checks/R4-capture.csv"] = (",".join(COLUMNS) + "\n").encode()
     files["Checks/C24-bias.json"] = Path("docs/data/a3-ntc-ramp-caps.json").read_bytes()
     files["Checks/C23-bias.json"] = Path("docs/data/a3-ntc-aux-bias.json").read_bytes()
+    for face in ("top", "bottom"):
+        name = "sense-" + face + ".png"
+        files["Drawings/" + name] = (root / "step" / name).read_bytes()
     target = root / "R4.svg"
     plot(root / "review.zip", target, r4=True)
     files["Drawings/R4.svg"] = target.read_bytes()
@@ -138,8 +142,8 @@ def publish_r4(root, files, cli):
     doc = Path("docs/manufacturing/a3-ntc-r4.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP R4 engineering review only. Fabrication and assembly on hold.\n"
-        b"R4 REQUIRES NEW COPPER. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
+        b"A3 NTC RAMP R4.1 engineering review only. Fabrication and assembly on hold.\n"
+        b"R4.1 REQUIRES NEW COPPER, DRILLS AND CPL VS R4. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
@@ -151,8 +155,11 @@ def publish_r4(root, files, cli):
     for suffix, member in [
         (".svg", "R4.svg"),
         ("-copper.svg", "R4-copper.svg"),
+        ("-sense.svg", "R4-sense.svg"),
+        ("-sense-top.png", "sense-top.png"),
+        ("-sense-bottom.png", "sense-bottom.png"),
         ("-top.png", "top.png"),
         ("-bottom.png", "bottom.png"),
     ]:
         (OUT.parent / (OUT.name + suffix)).write_bytes(files["Drawings/" + member])
-    print("R4", len(files), ports["A3_edge_contacts_verified"], "edge contacts")
+    print("R4.1", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

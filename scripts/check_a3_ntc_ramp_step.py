@@ -56,7 +56,10 @@ def build(root, cli):
         extra.update({"C173", "R184"})
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
-    assert moved == {"C17", "C18"}, moved
+    expected = {"C17", "C18"}
+    if b"R4.1 evaluation" in board.read_bytes():
+        expected.update({"R112", "R113", "R182"})
+    assert moved == expected, moved
     report = {
         "count": len(b[1]),
         "laminate_mm": b[0],
@@ -87,29 +90,35 @@ def build(root, cli):
     print(report)
     (folder / "step-check.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
     for side in ["top", "bottom"]:
-        subprocess.run(
-            [
-                cli,
-                "pcb",
-                "render",
-                "--side",
-                side,
-                "--width",
-                "1500",
-                "--height",
-                "940",
-                "--quality",
-                "high",
-                "--zoom",
-                "4.2",
-                "--pivot",
-                "0.84,1.23,0",
-                "-o",
-                folder / (side + ".png"),
-                board,
-            ],
-            check=True,
-        )
+        render(folder, board, cli, side)
+        if "R112" in moved:
+            render(folder, board, cli, side, divider=True)
+
+
+def render(folder, board, cli, side, divider=False):
+    subprocess.run(
+        [
+            cli,
+            "pcb",
+            "render",
+            "--side",
+            side,
+            "--width",
+            "1350" if divider else "1500",
+            "--height",
+            "940",
+            "--quality",
+            "high",
+            "--zoom",
+            "5.25" if divider else "4.2",
+            "--pivot",
+            " -1.03,-0.05,0" if divider else "0.84,1.23,0",
+            "-o",
+            folder / (("sense-" if divider else "") + side + ".png"),
+            board,
+        ],
+        check=True,
+    )
 
 
 if __name__ == "__main__":

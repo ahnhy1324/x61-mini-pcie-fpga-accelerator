@@ -104,7 +104,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "crossing_us": start,
         "rise_us": rise,
         "max_V": high,
-        "scope": "R4 only. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.1 only. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

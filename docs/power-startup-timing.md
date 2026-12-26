@@ -1,6 +1,6 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-## [A3 NTC-RAMP R4와 B1.12](manufacturing/a3-ntc-r4.md)
+## [A3 NTC-RAMP R4.1과 B1.12](manufacturing/a3-ntc-r4.md)
 
 U46 TPS22997과 C173 8.2 nF를 적용했다. U5, U46의 지연과 기동을 포함한 계산 예시는 95.51~103.15 ms다. 약 100 ms 안에 구성된다는 보장은 없다. B1.12 동시 기동의 이른 해제 비교선은 115.99 ms다. 지그와 X61에서 TP1, DONE, PERST# 및 REFCLK를 각각 확인한다. [조건별 계산](../review/index.html#ntc-r4)
 

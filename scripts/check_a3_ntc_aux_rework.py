@@ -65,7 +65,7 @@ def validate(root, cli, python, ramp=False):
     }
     if ramp:
         report["scope"] = (
-            ("NTC-RAMP-R4" if r4 else "NTC-RAMP-R2")
+            ("NTC-RAMP-R4.1" if r4 else "NTC-RAMP-R2")
             + ". Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
         )
     with TemporaryDirectory(dir=root) as tmp:

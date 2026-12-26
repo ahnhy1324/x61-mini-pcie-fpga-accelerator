@@ -85,7 +85,7 @@ def design(root, files):
     }
     assert positions.keys() == cpl.keys() | add == bom.keys() | add and len(positions) == (294 if r4 else 292)
     assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "C24", "C147"} | (
-        {"R14"} if r4 else {"R180"}
+        {"R14", "R112", "R113", "R182"} if r4 else {"R180"}
     )
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
@@ -191,7 +191,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 660 if stats["net_count"] == 433 else 659
+    count = 659
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
@@ -278,11 +278,20 @@ def package(root):
     )
     assert (
         details["npth"] == 2
-        and details["barrel_contacts"] == {8: 664 if stats["net_count"] == 433 else 663}
+        and details["barrel_contacts"] == {8: 663}
         and all(s[2] for s in details["pads_over_bores"])
     )
     stats.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=details)
-    stats["planes"] = planes(root / "aux.kicad_pcb", root / "local/x61_accel.kicad_pcb")
+    stats["planes"] = planes(
+        root / "aux.kicad_pcb", root / "local/x61_accel.kicad_pcb", local_divider=stats["net_count"] == 433
+    )
+    if stats["net_count"] == 433:
+        from check_a3_ntc_sense import sense_review
+
+        stats["pcb_revision"] = "R4.1"
+        proof, diagram = sense_review(board, root, stats["planes"])
+        files["Checks/R4-sense.json"] = dump(proof)
+        files["Drawings/R4-sense.svg"] = diagram
     files["Checks/RAMP-checks.json"] = dump(stats)
     (root / "cam.json").write_bytes(dump(stats))
     save(root / "review.zip", files)
@@ -372,7 +381,7 @@ def publish(root, previous=None, cli="kicad-cli"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
     compare_artwork(files)
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.1"
     if not r4:
         verify_rework(files, previous)
     artwork = json.loads(files.pop("Checks/C24-artwork.json"))

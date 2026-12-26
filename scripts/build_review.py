@@ -112,11 +112,11 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4.zip') as r4:
             power = json.loads(r4.read('Checks/power-check.json'))
             cam = json.loads(r4.read('Checks/RAMP-checks.json'))
-            if power['revision'] != 'NTC-RAMP-R4' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
+            if power['revision'] != 'NTC-RAMP-R4.1' or cam['pcb_revision'] != 'R4.1' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
                 raise ValueError('R4 package does not match the current assembly')
             if json.loads(r4.read('Checks/R4-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
                 raise ValueError('Check R4 with current B1.12')
-            for member,src in [('R4.svg','.svg'),('R4-copper.svg','-copper.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
+            for member,src in [('R4.svg','.svg'),('R4-copper.svg','-copper.svg'),('R4-sense.svg','-sense.svg'),('sense-top.png','-sense-top.png'),('sense-bottom.png','-sense-bottom.png'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
                 if r4.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4'+src)).read_bytes():
                     raise ValueError('R4 drawings changed')
             for path,member in [('docs/manufacturing/a3-ntc-r4.md','docs/manufacturing/a3-ntc-r4.md'),

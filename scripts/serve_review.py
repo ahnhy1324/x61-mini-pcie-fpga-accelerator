@@ -82,6 +82,12 @@ class Review(SimpleHTTPRequestHandler):
             self.end_headers()
             return BytesIO(data)
         file = Path(self.translate_path(self.path)).resolve()
+        # The server can outlive an export. Refresh the allowlist when Git updates its index.
+        global TRACKED, INDEX_TIME
+        modified = INDEX.stat().st_mtime_ns
+        if INDEX_TIME != modified:
+            TRACKED = tracked_files()
+            INDEX_TIME = modified
         if (
             not file.is_relative_to(ROOT)
             or file.relative_to(ROOT).as_posix() not in TRACKED
@@ -92,6 +98,8 @@ class Review(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
+    INDEX = ROOT / check_output(["git", "rev-parse", "--git-path", "index"], cwd=ROOT, text=True).strip()
+    INDEX_TIME = INDEX.stat().st_mtime_ns
     TRACKED = tracked_files()
     with ThreadingHTTPServer(("127.0.0.1", 8765), Review) as server:
         print("http://127.0.0.1:8765/review/index.html#ntc-r4", flush=True)

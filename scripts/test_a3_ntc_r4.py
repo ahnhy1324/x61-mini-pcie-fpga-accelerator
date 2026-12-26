@@ -31,7 +31,8 @@ class Assembly(unittest.TestCase):
         self.assertEqual(cam["opens"] + cam["shorts"] + cam["copper"]["unprobed_islands"], 0)
         self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(cam["unchanged_high_speed"], 188)
-        self.assertEqual(len(vias), 194)
+        self.assertEqual(len(vias), 193)
+        self.assertIn("F.Cu R113.2", [r["SMT lands"] for r in vias])
         self.assertIn("B.Cu C44.2", [r["SMT lands"] for r in vias])
         for layer in ("Cu", "Mask", "Paste"):
             self.assertEqual(art[f"U1_F_{layer}_matched_centers_areas"], 381)
@@ -45,6 +46,30 @@ class Assembly(unittest.TestCase):
         self.assertLess(grid["3"]["min_room_mV"], 0)
         self.assertGreater(grid["4"]["min_room_mV"], 2.7)
         self.assertGreater(parts["C23_sensitivity_uF"], parts["C23_screen_min_uF"])
+
+    def test_divider_cam(self):
+        with ZipFile(R4) as z:
+            result = json.loads(z.read("Checks/R4-sense.json"))
+            report = json.loads(z.read("Checks/RAMP-checks.json"))
+            self.assertEqual(
+                z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
+            )
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.1")
+            for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
+                if row["Ref"] in {"R112", "R113", "R182"}:
+                    self.assertEqual(row["Side"], "top")
+        self.assertEqual(report["pcb_revision"], "R4.1")
+        self.assertEqual(report["drills"]["count"], 665)
+        self.assertEqual(report["planes"]["windows"], 60)
+        self.assertEqual(report["planes"]["pcie_refclk"], 18)
+        self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
+        new = result["R4.1"]
+        self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
+        self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
+        self.assertLess(new["kelvin_mV"], 0.06)
+        self.assertGreater(new["release_mV"], result["R4"]["release_mV"])
+        self.assertEqual(result["X2_pads"]["U20.8"][:2], ["B", "SENSE_SERDES_2V5"])
+        self.assertEqual(result["X2_pads"]["NT7.2"][:2], ["F", "KELVIN_SERDES_2V5"])
 
     def test_pins_and_population(self):
         with ZipFile(R4) as z:

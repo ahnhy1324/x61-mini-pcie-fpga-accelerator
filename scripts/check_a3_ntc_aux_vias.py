@@ -19,7 +19,7 @@ DATA = Path("docs/data/a3-ntc-aux-vias.json")
 ART = RFQ.parent / "A3-NTC-AUX-vias.svg"
 
 
-def planes(before, after):
+def planes(before, after, *, local_divider=False):
     a, b = audit(before), audit(after)
 
     def windows(obj):
@@ -29,7 +29,19 @@ def planes(before, after):
         }
 
     new, prior = windows(b), windows(a)
-    assert new.keys() == prior.keys() and len(new) == 61
+    assert len(prior) == 61
+    # After moving the divider, the same In4 corridor carries the Kelvin side.
+    # Compare its projection to the old In4 trace directly. No budget transfer from In5.
+    removed = set()
+    if local_divider:
+        sense = "SENSE_SERDES_2V5"
+        old_key = sense, "In4.Cu", "In6.Cu"
+        new_key = "KELVIN_SERDES_2V5", "In4.Cu", "In6.Cu"
+        removed = {old_key, (sense, "In5.Cu", "In6.Cu")}
+        assert prior.keys() - new.keys() == removed and new.keys() - prior.keys() == {new_key}
+        prior[new_key] = prior.pop(old_key)
+        prior.pop((sense, "In5.Cu", "In6.Cu"))
+    assert new.keys() == prior.keys()
     key = "centerline_gap_outside_explicit_launches_mm"
     fast = [r for r in new.values() if r["group"] in ("PCIe_data", "REFCLK")]
     assert len(fast) == 18 and not any(r[key] for r in fast)
@@ -43,6 +55,7 @@ def planes(before, after):
     return {
         "contiguous": regions,
         "windows": len(new),
+        **({"replaced_projections": sorted(removed), "added_projection": new_key} if local_divider else {}),
         "pcie_refclk": len(fast),
         "ground_missing_outside_launch_mm": max(r[key] for r in fast),
         "centerline_increases": 0,
