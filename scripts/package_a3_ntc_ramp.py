@@ -56,7 +56,9 @@ def design(root, files):
     nets, parts = read_netlist(xml)
     add = {"U46", "C172", "R183"}
     assert parts.keys() == old_parts.keys() | add and {r for r in old_parts if old_parts[r] != parts[r]} == {
-        "R180"
+        "R180",
+        "C24",
+        "C147",
     }
     expected = {k: set(s) for k, s in base.items()}
     expected["RAMP_2V5"] = {("FB1", "1"), ("FB2", "1"), ("TP10", "1")}
@@ -71,7 +73,7 @@ def design(root, files):
         r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")
     }
     assert positions.keys() == cpl.keys() | add == bom.keys() | add and len(positions) == 292
-    assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "R180"}
+    assert {r for r in cpl if cpl[r] != positions[r]} == {"C17", "C18", "R180", "C24", "C147"}
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
         part = board.FindFootprintByReference(ref)
@@ -80,7 +82,7 @@ def design(root, files):
             and footprint.endswith(":" + pos["Package"])
             and not part.IsDNP()
         )
-        if ref in add | {"R180"}:
+        if ref in add | {"R180", "C24", "C147"}:
             assert part.GetFieldByName("MPN").GetText() == mpn
             bom[ref] = {
                 "Reference": ref,
@@ -267,10 +269,82 @@ def package(root):
     print(stats["planes"], flush=True)
 
 
-def publish(root):
+def verify_rework(files, previous):
+    """Compare two real RAMP assemblies, including mask, paste and drill commands."""
+    import subprocess
+    from collections import Counter
+    from itertools import groupby
+
+    from gerbonara import GerberFile
+    from gerbonara.utils import MM
+
+    def layers(raw):
+        plot = GerberFile.from_string(raw.decode("ascii"))
+        seq = (p for obj in plot.objects for p in obj.to_primitives(unit=MM))
+        return [Counter(map(str, group)) for _, group in groupby(seq, key=lambda p: p.polarity_dark)]
+
+    def drill(raw):
+        return [
+            line
+            for line in raw.splitlines()
+            if not line.startswith((b"; DRILL file ", b"; #@! TF.CreationDate,"))
+        ]
+
+    def check_parts(before, after, key):
+        a, b = [{r[key]: r for r in rows(data)} for data in (before, after)]
+        assert len(a) == 292 and a.keys() == b.keys()
+        assert {r for r in a if a[r] != b[r]} == {"C24", "C147"}
+        if key == "Ref":
+            assert all(dict(a[r], Val=b[r]["Val"]) == b[r] for r in a)
+        return a, b
+
+    if previous is None:
+        previous = io.BytesIO(
+            subprocess.check_output(["git", "show", "91db9f3:review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip"])
+        )
+    counts, drills = {}, []
+    with ZipFile(previous) as old:
+        assert json.loads(old.read("Checks/power-check.json"))["revision"] == "NTC-RAMP-EVAL"
+        before, a = read_netlist(io.BytesIO(old.read("Checks/net.xml")))
+        after, b = read_netlist(io.BytesIO(files["Checks/net.xml"]))
+        assert before == after and len(after) == 431
+        assert a.keys() == b.keys() and {r for r in a if a[r] != b[r]} == {"C24", "C147"}
+        key = "Assembly/RAMP-BOM.csv"
+        old_bom, new_bom = check_parts(old.read(key), files[key], "Reference")
+        key = "Assembly/RAMP-CPL.csv"
+        _, positions = check_parts(old.read(key), files[key], "Ref")
+        changes = []
+        for ref in ("C24", "C147"):
+            row = positions[ref]
+            assert old_bom[ref]["Footprint"] == new_bom[ref]["Footprint"]
+            changes.append(dict(Before=old_bom[ref]["MPN"], After=new_bom[ref]["MPN"], **row))
+        files["Rework/R2-change.csv"] = csv_text(changes)
+        for name, raw in files.items():
+            if name.startswith("CAM/") and name.endswith(".gbr"):
+                result = layers(raw)
+                assert layers(old.read(name)) == result, name
+                counts[name] = sum(sum(c.values()) for c in result)
+            if name.startswith("CAM/") and name.endswith(".drl"):
+                assert drill(old.read(name)) == drill(raw), name
+                drills.append(name)
+    assert len(counts) == 15 and len(drills) == 2
+    files["Checks/R2-change.json"] = dump(
+        {
+            "baseline": "NTC-RAMP-EVAL",
+            "revision": "NTC-RAMP-R2",
+            "nets": len(after),
+            "placements": len(positions),
+            "changed": changes,
+            "identical_gerber_primitives_by_polarity": counts,
+            "identical_drill_commands": drills,
+        }
+    )
+
+
+def publish(root, previous=None):
     from check_a3_ntc_cam_connectivity import Flash, GerberFile, shape
     from package_a3_ntc_c24 import compare_artwork
-    from render_a3_ntc_ramp import OUTPUT, plot
+    from render_a3_ntc_ramp import OUTPUT, plot, rework_view
 
     with ZipFile(root / "review.zip") as z:
         files = {k: z.read(k) for k in z.namelist()}
@@ -278,6 +352,7 @@ def publish(root):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
     compare_artwork(files)
+    verify_rework(files, previous)
     artwork = json.loads(files.pop("Checks/C24-artwork.json"))
     # Compare actual copper apertures against the TI RYZ0010A pattern after rotation.
     lands = [
@@ -307,7 +382,15 @@ def publish(root):
         )
         artwork["U46_F_" + layer + "_centers_sizes"] = len(seen)
     files["Checks/RAMP-artwork.json"] = dump(artwork)
-    from check_a3_ntc_ramp_capture import COLUMNS
+    from math import ceil, floor
+
+    from check_a3_ntc_ramp_capture import COLUMNS, MIN_INPUT_US, MIN_TP10_US
+
+    power = json.loads(files["Checks/power-check.json"])
+    assert power["revision"] == "NTC-RAMP-R2"
+    assert floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
+    assert ceil(power["split"]["sources"]["B1_75"]["min_tr_plus20_ms"] * 1000) == MIN_TP10_US
+    files["Checks/C24-bias.json"] = Path("docs/data/a3-ntc-ramp-caps.json").read_bytes()
 
     for name in ("check_a3_ntc_ramp_capture.py", "check_a3_ntc_inrush_capture.py"):
         files["Checks/" + name] = (Path("scripts") / name).read_bytes()
@@ -322,8 +405,11 @@ def publish(root):
         and len(proof["matching_CAM"]) == 17
         and proof["matching_positions"] == 292
     )
+    assert {**proof["matched_timer"], "CT2": proof["57k6"]["CT2"]} == power["startup"]["timer"]
     files["Checks/RAMP-R173.json"] = dump(proof)
     files["Rework/R173-location.svg"] = (root / "thermal-check/location.svg").read_bytes()
+    files["Rework/R2-locations.svg"] = rework_view(files)
+    (RFQ.parent / "A3-NTC-RAMP-locations.svg").write_bytes(files["Rework/R2-locations.svg"])
     plot(root / "review.zip")
     files["Drawings/RAMP.svg"] = OUTPUT.read_bytes()
     for face in ("top", "bottom"):
@@ -331,9 +417,10 @@ def publish(root):
     doc = Path("docs/manufacturing/a3-ntc-ramp.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP evaluation. Do not fabricate or assemble. See docs/manufacturing/a3-ntc-ramp.md.\n"
+        b"A3 NTC RAMP R2 evaluation. Do not fabricate or assemble. See docs/manufacturing/a3-ntc-ramp.md.\n"
         b"Open Hardware/Card/x61_accel.kicad_pro after extracting this entire archive. Keep relative model paths.\n"
         b"Use only the enclosed RAMP BOM and CPL for review. Do not mix with the AUX or quotation assemblies.\n"
+        b"Only C24 and C147 change from the first RAMP. See Rework/R2-locations.svg and R2-change.csv.\n"
         b"R173 is an optional rework. U46 STEP represents the maximum package envelope only.\n"
         b"Checks/power-check.json contains model estimates, no bench results.\n"
     )
@@ -345,8 +432,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("root", type=Path)
     p.add_argument("--publish", action="store_true")
+    p.add_argument("--previous", type=Path, help="Original RAMP ZIP if the Git history is unavailable")
     args = p.parse_args()
     if args.publish:
-        publish(args.root)
+        publish(args.root, args.previous)
     else:
         package(args.root)

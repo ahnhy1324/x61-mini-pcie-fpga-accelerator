@@ -58,9 +58,13 @@ def startup(path, nets, parts, *, ramp=False):
     audit = inspect_a3(nets, parts, dnp, aux_trim=True, aux_ramp=ramp)
     ct = 330 * (1 - 0.02 - 60 * 30e-6)
     assert ct > 220 and all(audit["timing_parts"][r]["capacitance_pf"] == 330 for r in FAST_CT_REFS)
-    assert audit["timing_parts"]["C147"]["capacitance_pf"] == 2200
+    assert audit["timing_parts"]["C147"]["capacitance_pf"] == (1000 if ramp else 2200)
     times = timing_example(audit)
-    assert times == read("a3-ntc-inrush")["assemblies"]["fast"]["timer"]
+    baseline = read("a3-ntc-inrush")["assemblies"]["fast"]["timer"]
+    if ramp:
+        assert times["CT2"]["earlier_than_AUX_ms"] == baseline["TP1_ms"] - times["TP1_ms"]
+    else:
+        assert times == baseline
     return {
         "CT_min_pF": ct,
         "CT_nominal_ms": 0.5 + 0.330 / 0.242,
@@ -86,7 +90,7 @@ def split_charge(nets, parts, report, slot, build, *, ramp=False):
                 rows[r] = cap_uF(parts[r][0])
         banks[rail] = rows
     local, aux, serdes = [round(sum(x.values()), 6) for x in banks.values()]
-    assert (local, aux, serdes) == (20, 10.4, 22.2)
+    assert (local, aux, serdes) == (20, 10.4, 15.2 if ramp else 22.2)
     downstream = aux + serdes
     volts = build["output_V"]
     v = volts["AUX"]
@@ -137,6 +141,33 @@ def split_charge(nets, parts, report, slot, build, *, ramp=False):
                 "if_overlap_mA": demand(amp + first + second),
                 "switch_rise_ms": time,
             }
+            if ramp:
+                # Shunt current alone does not establish that the card stayed in regulation.
+                def operating(efficiency, second=second, solve=solve, source=source):
+                    watts = seed.copy()
+                    watts[2] += (amp + second + standby) * v / EFF
+                    watts[:4] = OVERHEAD / 4 + (watts[:4] - OVERHEAD / 4) * EFF / efficiency
+                    return solve(watts, source)
+
+                at_peak = operating(EFF)
+                assert abs(at_peak["total_A"] * 1000 - items[key]["split_peak_mA"]) < 1e-7
+                items[key].update(
+                    U33_IN_V=at_peak["U33_IN_V"],
+                    NT8_V=at_peak["NT8_V"],
+                    U5_IN_V=at_peak["U5_IN_V"],
+                    efficiency_70_mA=operating(0.70)["total_A"] * 1000,
+                )
+                if rig:
+                    # Same power assumptions. Estimate the conversion efficiency required at this load.
+                    floor, top = 0.5, 1.0
+                    for _ in range(26):
+                        mid = 0.5 * (floor + top)
+                        if operating(mid)["total_A"] > 0.50:
+                            floor = mid
+                        else:
+                            top = mid
+                    assert abs(operating(top)["total_A"] - 0.50) < 1e-7
+                    items[key]["minimum_efficiency"] = top
         if rig:
             lo, hi = 0.1, 5
             for _ in range(40):

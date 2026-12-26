@@ -1,5 +1,7 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
+**최신 회로도는 [NTC-RAMP R2 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R2로 표시됩니다. 5쪽의 C24 15 µF, U46과 15쪽의 C147 1 nF로 구분합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-ramp.md)
+
 초도 제작 검토 기준은 **A3 NTC 18장**과 **B1.11 10장**입니다. A3는 2쪽에서 U2 TPS259470A, 16쪽에서 전원 허가와 `INPUT_OK`, 18쪽에서 TH1과 U45의 온도 판정을 확인합니다. B1.11은 8쪽에 CEM 리셋과 U22 타이머, 9쪽에 공급원 전원 정상 입력, 10쪽에 12 V 전용 감시 회로가 있습니다. [A3 NTC PDF](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf) · [B1.11 PDF](../review/b1-cem-release-timer/B1.11-schematic.pdf)
 
 A3 NTC KiCad는 초도 ZIP의 `Hardware/Card/`에, 소량형은 같은 ZIP의 `Small-Lot/Hardware/Card/`에 있습니다. B1.11의 기본형과 소켓별 전원 옵션은 각각의 ZIP에서 엽니다. [A3 NTC 초도 KiCad](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 기본형 KiCad](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip) · [B1.11 실장 옵션](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)

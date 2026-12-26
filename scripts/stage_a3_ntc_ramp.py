@@ -270,6 +270,53 @@ def route(b, folder):
     fill_zones_guarded(b)
 
 
+def fit_r2(raw, stem, board):
+    """Limit edits to one symbol instance. C26 and C27 retain their 22 uF parts."""
+    if stem == "filters":
+        ref, value, old, new, height = (
+            "C24",
+            "15u 6.3V X5R",
+            "GRM155R60J226ME11D",
+            "GRM155R60J156ME15D",
+            "0.65",
+        )
+        url = "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R60J156ME15-01A.pdf"
+    elif stem == "power_sense_analog":
+        ref, value, old, new, height = (
+            "C147",
+            "1n 50V C0G 2%",
+            "GRM1555C1H222GA01D",
+            "GRM1555C1H102GA01D",
+            "0.55",
+        )
+        url = "https://www.digikey.com/en/products/detail/murata-electronics/GRM1555C1H102GA01D/4380474"
+    else:
+        return raw
+    item = board.FindFootprintByReference(ref)
+    assert item.GetFieldByName("MPN").GetText() == old
+    start = raw.index(f'(property "Reference" "{ref}"')
+    stop = raw.index("(instances ", start)
+    block = raw[start:stop]
+    for key, target in {
+        "Value": value,
+        "MPN": new,
+        "Datasheet": url,
+        "HeightMax": height,
+        "HeightMax_mm": height,
+    }.items():
+        field = item.GetFieldByName(key)
+        if field:
+            field.SetText(target)
+        tag = f'(property "{key}" "'
+        if key == "HeightMax_mm" and tag not in block:
+            continue
+        assert block.count(tag) == 1
+        idx = block.index(tag) + len(tag)
+        block = block[:idx] + target + block[block.index('"', idx) :]
+    assert item.GetValue() == value
+    return raw[:start] + block + raw[stop:]
+
+
 def schematic(folder, b):
     from stage_a3_ntc_aux_trim import uid
     from stage_card_direct_monitor import set_board_field
@@ -283,7 +330,8 @@ def schematic(folder, b):
     }.items():
         set_board_field(u, k, v)
     for f in folder.glob("*.kicad_sch"):
-        raw = f.read_text(encoding="utf8").replace("NTC-AUX-EVAL", "NTC-RAMP-EVAL")
+        raw = f.read_text(encoding="utf8").replace("NTC-AUX-EVAL", "NTC-RAMP-R2")
+        raw = fit_r2(raw, f.stem, b)
         if f.stem == "power":
             assert raw.count("348k 1%") == raw.count("RC0201FR-07348KL") == 1
             raw = (
@@ -475,7 +523,7 @@ def stage(folder, cli):
     fp = folder / "x61_accel.kicad_pcb"
     board = pcb.LoadBoard(str(fp))
     route(board, folder)
-    board.GetTitleBlock().SetRevision("A3 NTC RAMP evaluation")
+    board.GetTitleBlock().SetRevision("A3 NTC RAMP R2 evaluation")
     schematic(folder, board)
     pro = fp.with_suffix(".kicad_pro")
     old = pro.read_bytes()

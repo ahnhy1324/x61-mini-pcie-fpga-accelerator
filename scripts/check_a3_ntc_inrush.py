@@ -249,8 +249,12 @@ def timing_example(inspection):
     mux_full = 1.2 + 1.3 * 0.90 / 0.8
     efuse = mux_full + 0.5
     sense = inspection["undervoltage_dividers"]["VIN_PROTECTED"]["corner_release_max_v"]
+    # RAMP R2 also budgets the nominal fixed term of TPS386000 Eq. 8 on CT2.
+    # The older host table is referenced to 2.2 nF without this term.
+    r2 = inspection["timing_parts"]["C147"]["capacitance_pf"] == 1000
+    ct2_offset = 0.5 if r2 else 0.0
     tp35 = efuse + max(
-        sense * 680 / 2000 + t["u20_input_model_max_ms"],
+        sense * 680 / 2000 + t["u20_input_model_max_ms"] + ct2_offset,
         2.4 * 680 / 2000 + t["ntc_thermal_fixed_rail_path_model_ms"],
     )
     # Sequential comparison charges to 100% before timing each later monitor.
@@ -269,19 +273,21 @@ def timing_example(inspection):
         case = comparison["cases"][name]
         release = case["socket_release_ms"][0]
         remaining = release + 20 - flash[-1] - 33
-        assert abs(remaining + extra - case[period]["to_PERST_plus_20_with_full_init_ms"]) < 1e-5
+        correction = (2.2 - 1.0) * 1.0218 * 1.299 / 0.235 if r2 else 0
+        assert abs(remaining + extra - correction - case[period]["to_PERST_plus_20_with_full_init_ms"]) < 1e-5
         margins[name] = {"earliest_release_ms": release, "to_release_plus_20_ms_after_full_init": remaining}
     assert (
         abs(
             reset
             - t["aligned_start_with_later_u20_offset_sensitivity_ms"]
             - efuse
+            - ct2_offset
             - sense * 680 / 2000
             - 3 * ramp
         )
         < 1e-8
     )
-    return {
+    times = {
         "U33_full_ms": mux_full,
         "U2_begin_ms": efuse,
         "NT8_cross_ms": efuse + sense * 680 / 2000,
@@ -296,6 +302,21 @@ def timing_example(inspection):
         "plus_full_33ms_ms": [x + 33 for x in flash],
         "comparison_only": "U2 wait 0.5 ms assumed, not specified at 680 pF. Timing comparison only. Initialization may overlap.",
     }
+    if r2:
+        low = t["u20_input_model_min_ms"]
+        ntc = t["ntc_thermal_fixed_rail_path_model_ms"]
+        baseline = json.loads((DATA / "a3-ntc-inrush.json").read_bytes())["assemblies"]["fast"]["timer"]
+        saved = baseline["TP1_ms"] - times["TP1_ms"]
+        assert low > ntc and abs(saved - (1.2 * 1.0218 * 1.299 / 0.235 - 0.5)) < 1e-7
+        times["CT2"] = {
+            "charge_ms": [low, t["u20_input_model_max_ms"]],
+            "typ_ms": t["u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms"][0],
+            "fixed_term_sensitivity_ms": ct2_offset,
+            "thermal_path_ms": ntc,
+            "aligned_guard_ms": low - ntc,
+            "earlier_than_AUX_ms": saved,
+        }
+    return times
 
 
 def run_stage(state, source, rig, rail, volts, caps, curve, profile):

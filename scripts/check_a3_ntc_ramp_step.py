@@ -61,7 +61,9 @@ def build(root, cli):
         "U46": "TI 4226834/B maximum package envelope with a pin-one marker. No lead geometry.",
         "parts": {},
     }
-    for ref in sorted(extra | moved):
+    # Check R2 part locations and conservative bottom-side body envelopes separately.
+    tolerance = {"C24": 0.15, "C147": 0.05}
+    for ref in sorted(extra | moved | set(tolerance)):
         _, bb = b[1][ref]
 
         def gap(z, bb=bb):
@@ -69,7 +71,17 @@ def build(root, cli):
 
         nearest = min((gap(z), k) for k, (_, z) in b[1].items() if k != ref and (bb[2] < 0) == (z[2] < 0))
         assert nearest[0] > 0.05, (ref, bb, nearest)
-        report["parts"][ref] = {"bounds_mm": bb, "nearest": nearest[1], "gap_mm": round(nearest[0], 6)}
+        entry = {"bounds_mm": bb, "nearest": nearest[1], "gap_mm": round(nearest[0], 6)}
+        if ref in tolerance:
+            assert bb[5] < 0
+            t = tolerance[ref]
+            x, y = ((bb[j] + bb[j + 3]) / 2 for j in (0, 1))
+            dx, dy = (1 + t) / 2, (0.5 + t) / 2
+            bounds = [x - dx, y - dy, bb[5] - 0.5 - t, x + dx, y + dy, bb[5]]
+            tight = min((gap(z, bounds), k) for k, (_, z) in b[1].items() if k != ref and z[2] < 0)
+            entry.update(max_body_mm=bounds, gap_to_nominal_mm=round(tight[0], 6), adjacent=tight[1])
+            assert tight[0] > 0, (ref, tight)
+        report["parts"][ref] = entry
     print(report)
     (folder / "step-check.json").write_text(json.dumps(report, indent=1) + "\n", encoding="utf8")
     for side in ["top", "bottom"]:

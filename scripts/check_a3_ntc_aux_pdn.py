@@ -293,7 +293,7 @@ def ac(mesh, model, extra):
     }
 
 
-def layout_trial(path, report, slot, builds, ports, trim=None):
+def layout_trial(path, report, slot, builds, ports, trim=None, c24=None):
     import math
     from copy import deepcopy
 
@@ -321,7 +321,7 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
                 val[ball] = math.dist(at(cap), at(ball))
             if cap.split(".")[0] in PLACES:
                 assert parts[cap.split(".")[0]][2] == (
-                    "GRM155R60J226ME11D" if cap == "C24.1" else "C0603X7S1A104K030BC"
+                    (c24["part"] if c24 else "GRM155R60J226ME11D") if cap == "C24.1" else "C0603X7S1A104K030BC"
                 )
     assert meta[RAILS[1]]["pad_distances_mm"]["C24.1"]["U1.V10"] < 1e-6
     if trim:
@@ -331,7 +331,7 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
         for key, m in meshes.items()
     }
     report["trial_dc"] = dc_test
-    new = read("a3-ntc-aux-bias")["trial"]
+    new = c24 or read("a3-ntc-aux-bias")["trial"]
     assert new["part"] == parts["C24"][2]
     bias = read("a3-ntc-aux-bias")["samples_V_uF"]
     wc = np.array(new["samples_V_uF"])
@@ -341,7 +341,7 @@ def layout_trial(path, report, slot, builds, ports, trim=None):
     v = np.unique(np.r_[cs[cs[:, 0] <= 2.65, 0], big[:, 0], wc[:, 0]])
     s, b, l, c = [np.interp(v, *q.T) for q in (cs, big, small, wc)]
     upstream = 2 * b if trim else 44 + 0.44 * s
-    nominal = 52.6 if trim else 76.6
+    nominal = (30.6 if trim else 54.6) + new.get("nominal_uF", 22)
     val = upstream + b + 4 * l + c + 0.2
     # One synthetic 22 uF reference for the total C(V) correction, independent of RFQ population.
     corr = np.column_stack((v, (val - nominal) * 100 / 22))

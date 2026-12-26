@@ -103,7 +103,17 @@ def write_index(data):
             cam=json.loads(ramp.read('Checks/RAMP-checks.json'))
             if (cam['net_count'],cam['installed'],cam['opens'],cam['shorts'])!=(431,292,0,0):
                 raise ValueError('RAMP assembly does not match the review')
-            data['ntcRamp']={'timing':power['timing'],'split':power['split'],'sweep':power['sweep']}
+            if power['revision'] != 'NTC-RAMP-R2':
+                raise ValueError('Expected RAMP R2')
+            for path, member in (
+                ('docs/manufacturing/a3-ntc-ramp.md', 'docs/manufacturing/a3-ntc-ramp.md'),
+                ('docs/data/a3-ntc-ramp-caps.json', 'Checks/C24-bias.json'),
+                ('review/a3-ntc-push-pull/A3-NTC-RAMP-locations.svg', 'Rework/R2-locations.svg'),
+                ('scripts/check_a3_ntc_ramp_capture.py', 'Checks/check_a3_ntc_ramp_capture.py'),
+            ):
+                if ramp.read(member) != (ROOT / path).read_bytes():
+                    raise ValueError(f'RAMP R2 material changed, rebuild package for {path}')
+            data['ntcRamp']={k:power[k] for k in ('startup','timing','split','sweep','capacitors')}
             for ext in ('-top.png','-bottom.png','.svg'):
                 if ramp.read('Drawings/'+('RAMP.svg' if ext=='.svg' else ext[1:]))!=(ntc_dir/('A3-NTC-RAMP'+ext)).read_bytes():
                     raise ValueError('RAMP drawings changed, regenerate the review')

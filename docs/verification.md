@@ -7,14 +7,14 @@
 | G2 | FPGA 도구 | 선택 부품용 endpoint 예제 bitstream 및 타이밍 보고서 | FPGA 소프트웨어 작업 범위 제외 |
 | G3 | 전체 회로 | 핀·전원·클럭 검토와 ERC, 넷리스트 대조 | A3·B1 ERC 및 회로도–PCB 불일치 0. 실제 전원·REFCLK 파형 미측정 |
 | G4 | PCB | 제조 stackup 확정, 미연결 0, 미해결 DRC 0, DFM 확인 | A3 NTC·B1.11 미연결·DRC 각 0. A3의 +32 µm 공구와 반경 손실 20 µm 조건에서 3 mil 미달은 일반 비아 0곳, Type VII 0곳이다. 실제 공정 공차와 동일 패널 단면을 확인해야 한다. 실물 맞춤은 미실행이다. [A3 내층 이격·전압 강하](manufacturing/a3-ntc-usb-feed.md) · [B1.11 검증](data/b1-11-populations.json) |
-| G5 | 전원 투입 | rail 허용범위, 순서, 과도응답, 역급전 없음 | [명목 용량에서의 기동 요구량](manufacturing/a3-ntc-inrush.md)은 소량판 598 mA까지 올라가는 예가 있다. B1 첫 시험 500 mA 이내 유지와 시동 파형은 미확인 |
-| G6 | PCIe | cold boot 20회, warm reboot 20회 정상 열거 및 계측 시한 충족 | 전원 상승과 초기화 33 ms를 모두 더한 예에서 지그 10 nF·카드 1 nF 여유 −3.33 ms. 실측 미실행. [파형 입력과 판정](a3-b1-bring-up.md#시간-기록과-판정) |
+| G5 | 전원 투입 | rail 허용범위, 순서, 과도응답, 역급전 없음 | [RAMP R2의 빠른 기동 예](manufacturing/a3-ntc-ramp.md)는 효율 75%에서 488.7 mA, 70%에서 521.3 mA다. B1 첫 시험 500 mA 이내 유지와 시동 파형은 미확인 |
+| G6 | PCIe | cold boot 20회, warm reboot 20회 정상 열거 및 계측 시한 충족 | RAMP R2와 지그 C12 10 nF에서 리셋 해제 후 20 ms까지 여유는 스위치 상승 2배 가정 시 동시 시작 +5.09 ms, 느린 입력 −4.45 ms다. 실측 미실행. [파형 입력과 판정](a3-b1-bring-up.md#시간-기록과-판정) |
 | G7 | 기능 | 고정/랜덤 패턴 10,000회 오류 0 | FPGA 소프트웨어 작업 범위 제외 |
 | G8 | 열·안정성 | 최악 시험부하 1시간, rail/온도 규격 내, 오류 0 | A3 NTC 양면 측정점과 두 저항값의 수치 판정 도구를 검증했다. 닫힌 X61 실측은 미실행이다. [NTC 초도 검증 절차](manufacturing/a3-ntc-thermal-first-article.md) |
 
 ## 파일 검증 해석
 
-카드 3종과 지그 2종의 [여섯 조합별 접점 대조](data/a3-ntc-b1-11-pairs.json)에서 A3 접점 52개와 B1.11 소켓·전원 패드 258개의 연결이 일치했다. [R173 교체판](data/a3-ntc-r173-rework.json)은 기본판과 429개 넷, 실장 위치 286곳, Gerber 15개와 드릴 2개가 같고 열 설정 저항만 바뀐다. KiCad 9 Python으로 `scripts/check_a3_ntc_b1_interface.py --all-ntc-pairs --output pairs.json`을 실행하면 다섯 조립의 실제 회로도와 PCB, 넷리스트, CPL을 다시 읽는다.
+RAMP R2를 포함한 카드 4종과 지그 2종의 [여덟 조합별 접점 대조](data/a3-ntc-b1-11-pairs.json)에서 A3 접점 52개와 B1.11 소켓·전원 패드 258개의 연결이 일치했다. [R173 교체판](data/a3-ntc-r173-rework.json)은 기본판과 429개 넷, 실장 위치 286곳, Gerber 15개와 드릴 2개가 같고 열 설정 저항만 바뀐다. KiCad 9 Python으로 `scripts/check_a3_ntc_b1_interface.py --all-ntc-pairs --output pairs.json`을 실행하면 다섯 조립의 실제 회로도와 PCB, 넷리스트, CPL을 다시 읽는다.
 
 B1.11 통합 조립의 Mini C12 시험은 1.5 nF와 10 nF의 BOM·CPL·회로도·기판을 대조했다. 두 조립의 194개 넷, 646개 번호 있는 패드의 네트 지정, 127개 실장 위치, 11개 Gerber와 두 드릴 형상이 일치한다. IPC-D-356 전기검사 1,005건 중 346개 비아의 마스크를 상하면 Gerber와 대조했다. A3 NTC 1 nF와 330 pF의 연결 및 구성 시간은 두 지그 조립과 각각 대조했다. 지그 입력과 TP2 순서 판정은 합성 데이터 시험이며 G6는 실물 측정 전이다. [기동 비교와 검증](data/b1-11-mini-startup.json) · [측정 절차](manufacturing/b1-11-mini-startup.md)
 

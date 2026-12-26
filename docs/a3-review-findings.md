@@ -1,12 +1,14 @@
 # A3 하드웨어·PCB 검토 결과
 
+**최신 설계는 [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md)다.** 기존 RAMP에서 C24·C147만 바꿨다. 292개 실장과 431개 넷을 확인했다. 빠른 충전과 느린 리셋 조건의 잔여 위험은 [별도 결과](validation-results.md)에 정리했다. 아래의 초도 견적은 U46이 없는 286개 실장판에만 적용한다.
+
 **A3 NTC 슬롯 전원**은 X61의 2·24·52번을 기준으로 계산했다. 상류 3.003 V, 접점당 50 mΩ에서 카드 445.2 mA, NT8.1 복귀 여유 +47.2 mV다. 접점당 100 mΩ과 상류 100 mΩ을 함께 적용하면 −7.4 mV다. B1.11은 JP1 3.3165 V, 각 55 mΩ에서 R7 약 410.7 mA다. 실측 전까지 초도 시험은 R7 0.50 A 이하로 제한한다. [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md) · [조건별 전압과 전류](../review/index.html#ntc-slot)
 
 현행 제작 검토 기준은 **8층 A3 NTC 초도 견적 ZIP**이다. U2 TPS259470A와 U6 W25Q32JWUUIQ를 사용하며 TH1·U45·U44가 열 보호를 맡는다. ZIP에는 18장 벡터 회로도, 15개 Gerber, PTH/NPTH, 286개 실장 BOM·CPL·STEP 및 IPC-D-356이 들어 있다. [A3 NTC 초도 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [회로도·아트웍·3D 통합 검토](../review/index.html#a3-ntc-window)
 
 ## 현행 A3 NTC 검증
 
-[PCIe·접지와 전원 동박](manufacturing/a3-ntc-returns.md)을 수정하고 [일반 비아 162곳을 수정한 뒤](manufacturing/a3-ntc-via-finish.md) [USB 전원과 내층 간격을 보완](manufacturing/a3-ntc-usb-feed.md)했다. 4,854개 직선, 657개 비아, 381개 FPGA 볼을 검토했다. [제조 도형으로 복원한 422개 도체](data/a3-ntc-cam-connectivity.json)에서 JTAG 세 경로와 USB 데이터·VBUS 분리를 확인했다. [기본형·옵션과 B1.11의 6개 조립 조합](data/a3-ntc-b1-11-pairs.json)은 핀과 실장 구성을 대조한 결과다. 링크 훈련과 X61 실슬롯 동작은 남아 있다.
+[PCIe·접지와 전원 동박](manufacturing/a3-ntc-returns.md)을 수정하고 [일반 비아 162곳을 수정한 뒤](manufacturing/a3-ntc-via-finish.md) [USB 전원과 내층 간격을 보완](manufacturing/a3-ntc-usb-feed.md)했다. 4,854개 직선, 657개 비아, 381개 FPGA 볼을 검토했다. [제조 도형으로 복원한 422개 도체](data/a3-ntc-cam-connectivity.json)에서 JTAG 세 경로와 USB 데이터·VBUS 분리를 확인했다. [RAMP R2·기존 조립과 B1.11의 8개 조합](data/a3-ntc-b1-11-pairs.json)은 핀과 실장 구성을 대조한 결과다. 링크 훈련과 X61 실슬롯 동작은 남아 있다.
 
 | 항목 | 현행 결과와 실물 확인 범위 |
 | --- | --- |

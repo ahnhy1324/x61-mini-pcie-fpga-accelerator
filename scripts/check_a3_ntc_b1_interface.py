@@ -158,11 +158,17 @@ def compare_populations(work, cli):
     pairs = []
     reference = None
     for option, package, cpl in (
+        ('ramp-r2', A3.with_name('A3-NTC-RAMP-EVAL.zip'), 'Assembly/RAMP-CPL.csv'),
         ('standard', A3, rfq_cpl),
         ('fast', A3.with_name('A3-NTC-330PF-TIMING-TRIAL.zip'), rfq_cpl),
         ('rework', A3.with_name('A3-NTC-R173-71K5-REWORK.zip'), 'Rework/CPL-after.csv'),
     ):
         card = checked_release(work / option, cli, package, 'Hardware/Card', 'x61_accel', 'Checks/net.xml', cpl)
+        if option == 'ramp-r2':
+            assert len(card[-1]) == 292 and len(card[0]) == 431
+            assert card[1]['C24'][2] == 'GRM155R60J156ME15D'
+            assert card[1]['C147'][2] == 'GRM1555C1H102GA01D'
+            assert 'U46' in card[-1] and 'C166' not in card[-1]
         for name, bench in benches.items():
             ports = end_to_end(card, bench, mini_3v3=True, cem_aux=True)
             if reference is None:
@@ -170,11 +176,11 @@ def compare_populations(work, cli):
             if ports != reference:
                 raise ValueError(f'{option} / {name} changed the connector mapping')
             pairs.append({'card': package.name, 'R173': card[1]['R173'][0],
-                          'A3_timing': {ref: card[1][ref][0] for ref in ('C140', 'C143', 'C146')},
+                          'A3_timing': {ref: card[1][ref][0] for ref in ('C140', 'C143', 'C146', 'C147')},
                           'B1_C12': bench[1]['C12'][0], 'card_nets': len(card[0]), 'bench_nets': len(bench[0]),
                           'card_fitted': len(card[-1]), 'bench_fitted': len(bench[-1])})
-    if len({(p['R173'], p['A3_timing']['C140'], p['B1_C12']) for p in pairs}) != 6:
-        raise ValueError('Six different card and bench population pairs are required')
+    if len({(p['R173'], p['A3_timing']['C140'], p['A3_timing']['C147'], p['B1_C12']) for p in pairs}) != 8:
+        raise ValueError('Eight different card and bench population pairs are required')
     return {'verified_assemblies': pairs, 'shared_interface': reference, 'hardware_measured': False}
 
 
@@ -185,7 +191,7 @@ if __name__ == '__main__':
     choices.add_argument('--b1-11-options', type=Path,
                         help='Compare the combined B1.11 population instead of the B1.10 base.')
     choices.add_argument('--all-ntc-pairs', action='store_true',
-                         help='Compare three NTC card assemblies with both B1.11 Mini timer assemblies.')
+                         help='Compare four NTC card assemblies with both B1.11 Mini timer assemblies.')
     parser.add_argument('--kicad-cli', type=Path, default=Path('C:/Program Files/KiCad/9.0/bin/kicad-cli.exe'))
     args = parser.parse_args()
     if not __debug__:

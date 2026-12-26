@@ -63,7 +63,7 @@ def validate(root, cli, python, ramp=False):
     }
     if ramp:
         report["scope"] = (
-            "NTC-RAMP-EVAL. Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
+            "NTC-RAMP-R2. Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
         )
     with TemporaryDirectory(dir=root) as tmp:
         work = Path(tmp) / "Hardware/Card"
@@ -110,8 +110,20 @@ def validate(root, cli, python, ramp=False):
                 "corners": th["corners"],
                 "dynamic_allowance_to_75_C": 75 - th["temperatures"]["hot_off"]["max_C"],
             }
-        assert timers[0] == timers[1]
-        report["matched_timer"] = timers[0]
+        if ramp:
+            # R173 changes the sensor RC time, even though CT2 still dominates IO release.
+            for profile, timer in zip(("57k6", "71k5"), timers, strict=True):
+                ct = timer["CT2"]
+                assert ct["aligned_guard_ms"] > 1.0
+                report[profile]["CT2"] = ct
+            assert {k for k in timers[0] if timers[0][k] != timers[1][k]} == {"CT2"}
+            assert {k for k in timers[0]["CT2"] if timers[0]["CT2"][k] != timers[1]["CT2"][k]} == {
+                "thermal_path_ms",
+                "aligned_guard_ms",
+            }
+        else:
+            assert timers[0] == timers[1]
+        report["matched_timer"] = {k: v for k, v in timers[0].items() if k != "CT2"}
         a, b = populations
         assert a.keys() == b.keys() and [r for r in a if a[r] != b[r]] == ["R173"]
         a, b = positions(base), positions(work)

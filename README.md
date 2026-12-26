@@ -2,21 +2,21 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. [R173 두 설정의 온도 여유 계산](review/index.html#a3-r173)에서 차단 후 상승까지 비교할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
+**[최신 전원 시험판 NTC-RAMP R2](review/index.html#ntc-ramp)**는 기존 8층 RAMP에서 C24를 15 µF, C147을 1 nF로 바꿨습니다. 두 부품은 [하면 교체도](review/a3-ntc-push-pull/A3-NTC-RAMP-locations.svg)에서 확인할 수 있습니다. B1.11에서 빠른 충전 가정은 488.7 mA이며 효율이 70%로 낮아지면 521.3 mA입니다. 초기화 계산은 91.50~94.11 ms로 줄었지만 느린 입력에서 리셋 해제 후 20 ms를 넘길 수 있어 발주를 보류합니다. 열 차단점은 R173 하나로 조정합니다. [KiCad·거버·드릴·BOM·CPL·STEP과 검증 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) · [배선과 기동 시험 기준](docs/manufacturing/a3-ntc-ramp.md) · [거버 확대](review/a3-ntc-push-pull/A3-NTC-RAMP.svg)
 
-**A3 NTC 8층 PCB에서 외부 USB 시험 전원의 강하를 81.4 → 51.8 mV로 줄였습니다.** 85°C, 0.8 A에서 전원측 동박과 비아를 계산한 값입니다. 보정 공구와 내층 동박의 9 mil 미달은 7곳에서 0곳으로 줄었습니다. 공구 지름 +32 µm와 반경 손실 20 µm를 가정하면 비아 657개 모두 3 mil 이상입니다. 최소 여유는 0.3 µm입니다. 실제 공구·정합과 1 mm 적층, 동일 패널 단면을 확인하기 전까지 견적 검토용입니다. [공구별 비아 지도](review/a3-ntc-push-pull/A3-NTC-vias.html) · [현행 8층 동박과 공정 검토](docs/manufacturing/a3-ntc-usb-feed.md) · [Gerber와 드릴 전후 비교](review/a3-ntc-push-pull/A3-NTC-usb-feed.png)
+**이전 A3 NTC 열 보호 견적판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. [R173 두 설정의 온도 여유 계산](review/index.html#a3-r173)에서 차단 후 상승까지 비교할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 190곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [신호 홀 92곳과 마스크 검토](docs/manufacturing/a3-ntc-signal-drills.md) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
+
+**A3 NTC 8층 PCB에서 외부 USB 시험 전원의 강하를 81.4 → 51.8 mV로 줄였습니다.** 85°C, 0.8 A에서 전원측 동박과 비아를 계산한 값입니다. 보정 공구와 내층 동박의 9 mil 미달은 7곳에서 0곳으로 줄었습니다. 공구 지름 +32 µm와 반경 손실 20 µm를 가정하면 비아 657개 모두 3 mil 이상입니다. 최소 여유는 0.3 µm입니다. 실제 공구·정합과 1 mm 적층, 동일 패널 단면을 확인하기 전까지 견적 검토용입니다. [공구별 비아 지도](review/a3-ntc-push-pull/A3-NTC-vias.html) · [견적판 8층 동박과 공정 검토](docs/manufacturing/a3-ntc-usb-feed.md) · [Gerber와 드릴 전후 비교](review/a3-ntc-push-pull/A3-NTC-usb-feed.png)
 
 **X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
 
-**[최신 전원 시험판 NTC-RAMP](review/index.html#ntc-ramp)**는 8층을 유지하고 U46과 지연 회로로 2.5 V 충전을 두 단계로 분리했습니다. B1.11 접점당 75 mΩ에서 명목 전류 요구량은 452.4 mA로 계산됩니다. 빠른 조건에서는 510.0 mA가 필요할 수 있어 발주를 보류합니다. R173은 이 기판에서도 저항 한 개로 조정됩니다. [KiCad·거버·드릴·BOM·CPL·STEP과 검증 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) · [배선과 기동 시험 기준](docs/manufacturing/a3-ntc-ramp.md) · [거버 확대](review/a3-ntc-push-pull/A3-NTC-RAMP.svg)
-
 **[비교 기준인 NTC-AUX 시험판](review/index.html#ntc-aux)**에서 U5·U20 분압, FB1·2, C17·18과 C24 배치를 함께 수정했습니다. [비아 수정 2판](review/index.html#aux-vias)은 8층을 유지하고 비아 264개의 랜드와 BGA 접지를 보강했습니다. 576개 조합의 최소 전압 상한 여유는 3.383 mV입니다. R12 정밀도와 330 pF 지연 부품 세 개를 변경해 초기화 포함 계산 예는 94.79 ms입니다. B1 기동 요구량은 용량 가정에 따라 492.2 mA와 558.5 mA로 갈려 실측 전 제작을 보류합니다. [KiCad·PDF·STEP·CAM ZIP](review/a3-ntc-push-pull/A3-NTC-AUX-ENGINEERING.zip) · [계산과 실측 기준](docs/manufacturing/a3-ntc-aux-pdn.md)
 
-**첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
+**이전 견적판 첫 전원 투입**에서 B1.11 R7은 총 0.50 A 이내로 제한합니다. 소량판의 정적 요구량은 0.411 A입니다. AUX가 상승할 때 이미 설계 부하가 걸리면 계산상 0.598 A가 필요합니다. 실측 전에는 전류 여유와 PCIe 기동을 확정할 수 없습니다. [기동 단계별 전류 비교](review/index.html#ntc-inrush) · [실측 절차와 판정](docs/manufacturing/a3-ntc-inrush.md)
 
-**A3 NTC 배선 검토**에서 4,854개 직선의 좌표 오차는 최대 1 nm이며 In1의 접지 다섯 구역을 같은 층에서 연결했습니다. [수정 내역과 제조 보류 조건](docs/manufacturing/a3-ntc-returns.md) · [PCIe와 접지 전후 비교](review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 BGA 전후 비교](review/a3-ntc-push-pull/A3-NTC-returns.png)
+**이전 NTC 견적판 배선 검토**에서 4,854개 직선의 좌표 오차는 최대 1 nm이며 In1의 접지 다섯 구역을 같은 층에서 연결했습니다. [수정 내역과 제조 보류 조건](docs/manufacturing/a3-ntc-returns.md) · [PCIe와 접지 전후 비교](review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 BGA 전후 비교](review/a3-ntc-push-pull/A3-NTC-returns.png)
 
-[현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 및 입력 전원 배선 전후와 온도 설정 저항을 확인합니다. [U2부터 벅 입력까지 구리면과 전압 강하](docs/manufacturing/a3-ntc-vin.md) · [입력 전원 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-vin.png) · [외층 재배선과 제작 조건](docs/manufacturing/a3-ntc-outer-width.md) · [외층 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 4 mil 배선과 전압 강하](docs/manufacturing/a3-ntc-inner-width.md) · [수정 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-inner-width.png) · [서측 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-west.png) · [수정 폭·전압 강하·공정 여유](docs/manufacturing/a3-ntc-west.md) · [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
+[NTC 견적판 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 및 입력 전원 배선 전후와 온도 설정 저항을 확인합니다. [U2부터 벅 입력까지 구리면과 전압 강하](docs/manufacturing/a3-ntc-vin.md) · [입력 전원 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-vin.png) · [외층 재배선과 제작 조건](docs/manufacturing/a3-ntc-outer-width.md) · [외층 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 4 mil 배선과 전압 강하](docs/manufacturing/a3-ntc-inner-width.md) · [수정 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-inner-width.png) · [서측 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-west.png) · [수정 폭·전압 강하·공정 여유](docs/manufacturing/a3-ntc-west.md) · [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
 
 **열 차단값 조정**은 기본 초도품과 [330 pF AUX 시험판](docs/manufacturing/a3-ntc-aux-pdn.md#온도-설정-변경에-필요한-작업) 모두 R173 한 개로 시험할 수 있습니다. AUX 시험판의 위치도와 교체 부품표는 해당 ZIP의 Rework 폴더에 있습니다. 먼저 열 여유를 확인한 뒤 57.6 kΩ을 71.5 kΩ으로 교체하면 TH1의 명목 차단점이 59.8°C에서 65.6°C로 바뀝니다. [하면 확대도와 작업표](docs/manufacturing/a3-ntc-r173-rework.md) · [1 nF 초도품 전용 재작업 자료](review/a3-ntc-push-pull/A3-NTC-R173-71K5-REWORK.zip)
 
@@ -30,7 +30,7 @@ TMP303C 비교판의 8층 PCB는 1차 보강에 이어 174개 비아의 랜드�
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
-U46을 추가한 8층 검토본은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
+이전 온도 센서 시험판에서 U46은 U42 옆에서 센서 전압을 읽습니다. 공급·감지 트랙 25개를 각각 개방해 동박 연결을 확인했습니다. 실장과 X61 측정으로 회로 동작을 검증하는 단계입니다. [U46 회로와 배선 검증](docs/a3-thermal-rail-trial.md#센서-18-v-단선-및-과전압-감시) · [U46 KiCad·회로도·CAM·STEP·BOM/CPL](review/a3-direct-monitor/A3-thermal-window-routed-review.zip)
 
 **[통합 검토 화면](review/index.html)**에서 저상형 A3와 B1을 엽니다. TMP303C를 사용하는 A3 SPI 비교판의 견적 ZIP에는 Type VII 166곳과 실장 위치 275개, C1 마스크·C2 비아와 홀 간격·C3 골드핑거·C4 양면 차동 임피던스 검사 쿠폰을 포함했습니다. [판본별 견적 화면과 수량별 계획값](review/manufacturing.html#current-budget) · [C4 거버와 시험 자료](review/manufacturing.html#a3-c4-tdr)
 
@@ -73,7 +73,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.11 실장 옵션 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)의 `MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.11 통합 실장 회로도 10장](review/b1-cem-release-timer/B1.11-combined.pdf)
+KiCad 9에서 [A3 NTC-RAMP R2 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.11 실장 옵션 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)의 `MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. R2의 전체 벡터 회로도 18장은 ZIP의 `Drawings/RAMP.pdf`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.11 통합 실장 회로도 10장](review/b1-cem-release-timer/B1.11-combined.pdf)
 
 | 자료 | 내용 |
 |---|---|
@@ -89,6 +89,7 @@ KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-AR
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
+| [R2 설계 및 실장 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) | `Assembly/RAMP-BOM.csv`, `Assembly/RAMP-CPL.csv`, `Assembly/RAMP.step`을 함께 사용 |
 | [A3 NTC 초도판 BOM·실장 좌표 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 

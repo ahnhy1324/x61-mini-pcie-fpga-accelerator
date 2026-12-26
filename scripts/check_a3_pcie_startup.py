@@ -370,6 +370,10 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     for net, (pin, capacitors) in CAPACITORS.items():
         connections[net] = require_pins(nets, net, {pin, *(f'{ref}.1' for ref in capacitors)}, exact=True)
         for ref, (mpn, pf) in capacitors.items():
+            if aux_ramp and ref == 'C147':
+                mpn, pf = 'GRM1555C1H102GA01D', 1000
+                if parts[ref][0] != '1n 50V C0G 2%':
+                    raise ValueError('C147 must be 1 nF in RAMP R2')
             if fast_ct and ref in FAST_CT_REFS:
                 mpn, pf = FAST_CT_MPN, 330
                 if parts[ref][0] != FAST_CT_VALUE:

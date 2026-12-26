@@ -87,29 +87,30 @@ class RampCapture(unittest.TestCase):
     def test_cold_start_limits(self):
         from check_a3_ntc_ramp_capture import COLUMNS, inspect
 
-        def case(peak=4.5, duration=1600, vcca=2100, enable=4250, early=False):
+        def case(peak=4.5, duration=1600, vcca=2100, enable=4250, early=False, early_io=False):
             buf = StringIO()
             w = csv.writer(buf)
             w.writerow(COLUMNS)
-            for t in range(-150, 8200):
+            for t in range(-150, 11200):
+                t0 = t - 3000
 
                 def ramp(edge, width, top, t=t):
                     return top * max(0, min(1, (t - edge) / width))
 
-                output = ramp(4400, duration, 2.56)
+                output = ramp(4400, duration, 2.56, t0)
                 w.writerow(
                     [
                         t,
                         ramp(0, 100, 3.35),
                         0 if t < 0 else peak,
                         ramp(300, 700, 3.18),
-                        ramp(1200, 550, 1.854),
-                        ramp(2000, 550, 1.123),
+                        ramp(1200, 550, 1.854, t if early_io else t0),
+                        ramp(2000, 550, 1.123, t0),
                         output,
-                        ramp(6750, 25, 1.854),
-                        ramp(2900, 1050, 2.56),
-                        ramp(1800 if early else enable, 200, 1.854),
-                        ramp(vcca, 500, 1.123),
+                        ramp(6750, 25, 1.854, t0),
+                        ramp(2900, 1050, 2.56, t0),
+                        ramp(1800 if early else enable, 200, 1.854, t0),
+                        ramp(vcca, 500, 1.123, t0),
                         output,
                     ]
                 )
@@ -118,7 +119,9 @@ class RampCapture(unittest.TestCase):
 
         self.assertEqual(case()["verdict"], "WITHIN_SAMPLED_BUDGET")
         self.assertEqual(case(peak=5.1)["verdict"], "HOLD")
-        self.assertIn("TP10 faster than 1.061 ms screen", case(duration=800)["issues"])
+        self.assertIn("TP10 faster than 0.834 ms screen", case(duration=800)["issues"])
+        self.assertEqual(case(duration=1100)["verdict"], "WITHIN_SAMPLED_BUDGET")
+        self.assertIn("Check TP7 and TP35 for early IO enable", case(early_io=True)["issues"])
         self.assertIn("ON possible before C18 reached 98%", case(early=True)["issues"])
         self.assertIn("VCCAUXA present before VCCA settled", case(vcca=4700)["issues"])
         self.assertIn("TP10 precharge before ON", case(enable=5200)["issues"])
@@ -173,6 +176,10 @@ class Population(unittest.TestCase):
             cam = json.loads(z.read("Checks/RAMP-checks.json"))
             art = json.loads(z.read("Checks/RAMP-artwork.json"))
             proof = json.loads(z.read("Checks/RAMP-R173.json"))
+            delta = json.loads(z.read("Checks/R2-change.json"))
+            self.assertEqual(len(delta["identical_gerber_primitives_by_polarity"]), 15)
+            self.assertEqual(len(delta["identical_drill_commands"]), 2)
+            self.assertEqual([c["Ref"] for c in delta["changed"]], ["C24", "C147"])
             bom = list(csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode())))
             cpl = list(csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())))
             self.assertEqual(sum(k.endswith(".kicad_sch") for k in z.namelist()), 18)
@@ -204,13 +211,39 @@ class Population(unittest.TestCase):
             self.assertEqual(art["U1_F_" + layer + "_matched_centers_areas"], 381)
             self.assertEqual(art["U46_F_" + layer + "_centers_sizes"], 10)
         self.assertGreater(power["timing"]["separation_example_ms"], 0.07)
-        self.assertGreater(power["timing"]["completion"]["typ"]["vs_100ms"], 2)
-        self.assertLess(power["timing"]["completion"]["very_slow"]["vs_100ms"], 0)
+        self.assertEqual(power["revision"], "NTC-RAMP-R2")
+        for ref, mpn in {"C147": "GRM1555C1H102GA01D", "C24": "GRM155R60J156ME15D"}.items():
+            self.assertEqual(parts[ref][2], mpn)
+            self.assertEqual(next(r["Quote MPN"] for r in bom if r["Reference"] == ref), mpn)
+            self.assertEqual(next(r["Val"] for r in cpl if r["Ref"] == ref), parts[ref][0])
+        self.assertEqual({**proof["matched_timer"], "CT2": proof["57k6"]["CT2"]}, power["startup"]["timer"])
+        self.assertGreater(proof["71k5"]["CT2"]["aligned_guard_ms"], 1.0)
+        self.assertLess(proof["71k5"]["CT2"]["thermal_path_ms"], proof["57k6"]["CT2"]["thermal_path_ms"])
+        self.assertGreater(power["startup"]["timer"]["CT2"]["aligned_guard_ms"], 1)
+        self.assertGreater(power["capacitors"]["C17_C18_sensitivity_uF"], 10)
+        self.assertGreater(power["capacitors"]["candidates"][parts["C24"][2]]["screen_uF"], 3)
+        self.assertGreater(power["timing"]["completion"]["typ"]["vs_100ms"], 8)
+        slow = power["timing"]["completion"]["very_slow"]
+        self.assertGreater(slow["vs_100ms"], 5)
+        self.assertLess(slow["vs_host_ms"]["aligned_trial"]["at_release"], 0)
+        self.assertGreater(slow["vs_host_ms"]["aligned_trial"]["plus_20"], 5)
+        self.assertLess(slow["vs_host_ms"]["slow_ramp_trial"]["plus_20"], -4)
+        with self.assertRaises(ValueError):
+            inspect_a3(
+                nets,
+                {**parts, "C147": ("2.2n 50V C0G 2%", parts["C147"][1], "GRM1555C1H222GA01D")},
+                dnp,
+                aux_trim=True,
+                aux_ramp=True,
+            )
         for src in ("B1", "B1_75"):
             cases = power["split"]["sources"][src]
             self.assertLess(cases["rapid"]["split_peak_mA"], 500)
-            self.assertGreater(cases["nominal"]["if_overlap_mA"], 500)
-            self.assertGreater(cases["half_time"]["split_peak_mA"], 500)
+            self.assertGreater(cases["half_time"]["if_overlap_mA"], 500)
+            self.assertLess(cases["half_time"]["split_peak_mA"], 490)
+            self.assertGreater(cases["half_time"]["efficiency_70_mA"], 500)
+            self.assertTrue(0.70 < cases["half_time"]["minimum_efficiency"] < 0.75)
+        self.assertGreater(slow["vs_host_ms"]["prepowered_control"]["at_release"], 200)
 
     def test_mixed_populations(self):
         with ZipFile(A3_NTC_QUOTE) as f:

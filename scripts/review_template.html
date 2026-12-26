@@ -41,24 +41,24 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-mini-startup figure{margin:14px auto;max-width:1100px}
 #b1-mini-startup img{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:5px}
 #b1-mini-startup figcaption{padding:8px 0;color:var(--muted)}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux){padding:20px;margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:9px;scroll-margin-top:82px}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) h3,:is(#ntc-slot,#ntc-inrush,#ntc-aux) p{margin:0 0 8px}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) select{width:100%;max-width:100%;min-width:0;border:1px solid #a4bbc7;border-radius:5px;background:white;padding:9px;color:var(--ink);font:inherit}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp){padding:20px;margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:9px;scroll-margin-top:82px}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) h3,:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) p{margin:0 0 8px}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) select{width:100%;max-width:100%;min-width:0;border:1px solid #a4bbc7;border-radius:5px;background:white;padding:9px;color:var(--ink);font:inherit}
 .slot-form,.slot-flow,.slot-pins{display:grid;gap:12px;margin:15px 0}
 .slot-form{grid-template-columns:1fr 1.35fr 1fr}
 .slot-flow,.slot-pins{grid-template-columns:repeat(5,minmax(0,1fr))}
 .slot-flow>div{padding:12px 14px;background:#edf4f8;border-top:3px solid #306c88;border-radius:4px}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) strong{display:block;font-size:clamp(17px,1.65vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) small{display:block;font-size:13px;color:#435e70}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) strong{display:block;font-size:clamp(17px,1.65vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) small{display:block;font-size:13px;color:#435e70}
 .slot-pins>div{padding:4px 8px;font-size:14px;font-variant-numeric:tabular-nums}
 .slot-pins b{display:block;height:8px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin:6px 0}
 .slot-pins i{display:block;background:#1e776d;height:100%}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-status{padding:12px 14px;border-left:4px solid var(--blue);background:#f0f6fb;line-height:1.65}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-warn{background:#fff5e1;border-color:#b57408;color:#714308}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) .slot-fail{background:#fdefec;border-color:var(--red);color:#80291c}
-:is(#ntc-slot,#ntc-inrush,#ntc-aux) .card-note{padding:10px 0 0;margin-top:12px}
-@media(max-width:790px){:is(#ntc-slot,#ntc-inrush,#ntc-aux){padding:14px}.slot-form{grid-template-columns:minmax(0,1fr)}.slot-flow,.slot-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot-flow>div:last-child,.slot-pins>div:last-child{grid-column:span 2}}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) .slot-status{padding:12px 14px;border-left:4px solid var(--blue);background:#f0f6fb;line-height:1.65}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) .slot-warn{background:#fff5e1;border-color:#b57408;color:#714308}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) .slot-fail{background:#fdefec;border-color:var(--red);color:#80291c}
+:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp) .card-note{padding:10px 0 0;margin-top:12px}
+@media(max-width:790px){:is(#ntc-slot,#ntc-inrush,#ntc-aux,#ntc-ramp){padding:14px}.slot-form{grid-template-columns:minmax(0,1fr)}.slot-flow,.slot-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot-flow>div:last-child,.slot-pins>div:last-child{grid-column:span 2}}
 #ntc-inrush .slot-form{grid-template-columns:1fr 1.25fr 1.3fr 1fr}
 #rush-chart{margin:22px 0 16px;display:grid;gap:11px;font-size:14px}
 #rush-chart>div{display:grid;grid-template-columns:104px 1fr 90px;gap:10px;align-items:center}
@@ -82,12 +82,19 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 @media(max-width:550px){.aux-bar{grid-template-columns:83px minmax(0,1fr) 76px;gap:4px;font-size:12px}}
 #aux-vias{scroll-margin-top:88px}
 @media(min-width:791px){#ntc-aux #aux-vias .slot-form{grid-template-columns:1fr 2.35fr;align-items:center}}
-#ntc-ramp{scroll-margin-top:92px;border-top:1px solid #c6d6e0;margin:22px 0 18px;padding-top:15px}
+#ntc-ramp{scroll-margin-top:92px}
 #ntc-ramp .ramp-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,335px),1fr));gap:14px;margin:15px 0}
 #ntc-ramp figure{margin:0;min-width:0}#ntc-ramp figcaption{font-size:14px;line-height:1.6;padding-top:6px}
 #ntc-ramp .ramp-views img{background:#e4edf1;border-radius:6px}
-#ntc-ramp h3{font-size:23px;margin:0 0 10px}
-#ntc-aux img,#aux-plot{width:100%;height:auto;display:block}
+#ntc-ramp h2{font-size:23px;margin:0 0 10px}
+#ntc-ramp h4{margin:12px 0 8px}
+.r2-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,228px),1fr));gap:10px;margin:15px 0}
+.r2-summary>div{padding:14px 16px;background:#eef5f8;border-radius:6px}
+.r2-summary strong{color:#115e68;margin:5px 0}
+.r2-summary span{font-size:14px}
+#aux-start .aux-bar{margin:4px 0}
+#aux-start .slot-status{margin:12px 0}
+#ntc-ramp img,#ntc-aux img,#aux-plot{width:100%;height:auto;display:block}
 #ntc-aux .slot-form{grid-template-columns:1.3fr 1fr .8fr}
 #ntc-aux h4{margin:8px 0}
 #aux-values strong{font-size:clamp(16px,1.6vw,21px)}
@@ -114,10 +121,49 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-ramp">2.5 V 기동</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-ramp">최신 A3 R2</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
+<section id="ntc-ramp" aria-labelledby="r2-head">
+<h2 id="r2-head">최신 설계 · A3 NTC-RAMP R2</h2>
+<p class="muted small">8층 · 회로도 18장 · 실장 292개 · 431개 넷 · ERC 및 DRC 위반 0건 · 실측 전 발주 보류</p>
+<p>R2에서는 하면의 C24와 C147만 교체했습니다. U5가 C17과 C18을 충전한 뒤 R183과 C172를 거쳐 U46이 켜집니다. C18에서 입력을, TP10에서 스위치 출력을 측정합니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip" download>최신 시험판 KiCad · PDF · STEP · CAM · BOM</a><a href="../docs/manufacturing/a3-ntc-ramp.md">계산 근거와 측정 절차</a><a href="#aux-start">전류와 시간 비교</a></div>
+<div class="r2-summary">
+<div><small>5번 시트 · C24</small><strong>22 → 15 µF</strong><span id="aux-c24"></span></div>
+<div><small>15번 시트 · C147</small><strong>2.2 → 1 nF</strong><span id="aux-ct2"></span></div>
+<div><small>지그 · 빠른 충전 가정</small><strong id="aux-fast"></strong><span>접점당 75 mΩ · 효율 75%</span></div>
+</div>
+<a href="a3-ntc-push-pull/A3-NTC-RAMP-locations.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-RAMP-locations.svg" alt="카드 하면에서 본 C147, C24 및 선택 교체용 R173 위치. USB-C는 위, 골드핑거는 아래"></a>
+<div class="ramp-views">
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-top.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-top.png" alt="상면 L3 아래 U46과 C17 및 C18"></a><figcaption>상면 · L3 아래 회색 부품이 U46입니다. TI 최대 외형을 적용했고 C18과의 간격은 0.63 mm입니다.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-bottom.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-bottom.png" alt="하면 C93 오른쪽 R183과 C172"></a><figcaption>하면 · C93 오른쪽의 가로 저항 R183과 세로 커패시터 C172가 ON 신호를 지연합니다. 하면에서 본 방향입니다.</figcaption></figure>
+</div>
+<a href="a3-ntc-push-pull/A3-NTC-RAMP.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-RAMP.svg" alt="U46 전원 전후와 게이트의 거버 확대. 좌표는 모두 상면 기준"></a>
+<p class="slot-status slot-warn">R180을 316 kΩ으로 변경했습니다. 두 가지 스위치 저항 조건에서 각각 576개 조합을 계산했습니다. 복귀 여유는 최소 2.20 mV, 부하 제거 때 상한 여유는 최소 2.26 mV입니다. 스위치 상승 시간과 직류 전압은 아직 실측하지 않았습니다.</p>
+<div id="aux-start">
+<h4>초기화와 호스트 리셋 해제 시점 비교</h4>
+<p>첫 행은 C140·C143·C146이 1 nF였을 때의 비교값입니다. AUX와 RAMP R2는 모두 330 pF입니다. C147은 NTC-AUX에서 2.2 nF, RAMP R2에서 1 nF입니다. 아래 시간은 슬롯 전원이 유효해진 뒤 5.42 Mbit 전송과 초기화 33 ms를 더한 계산 예입니다.</p>
+<div class="slot-form">
+<label>호스트 비교 시점<select id="aux-host"><option value="100">전원 인가 후 100 ms</option><option value="aligned_control">B1 기본 1.5 nF</option><option value="aligned_trial" selected>B1 시험 10 nF</option><option value="slow_ramp_trial">B1 시험 · 느린 입력</option><option value="prepowered_control">B1 기본 · 카드 먼저 인가</option><option value="mini_spec_example">Mini 조기 해제 예</option></select></label>
+<label>리셋 기준<select id="aux-window"><option value="0">PERST# 해제</option><option value="20" selected>PERST# 해제 +20 ms</option></select></label>
+<div><strong id="aux-deadline"></strong></div>
+</div>
+<div id="aux-compare" aria-live="polite"></div>
+<p class="slot-status" id="aux-time"></p>
+<h4>충전 순서와 효율에 따른 입력 전류</h4>
+<p>이전 시험판 NTC-AUX는 52.6 µF를 동시에 충전합니다. RAMP R2는 U46으로 20 µF와 25.6 µF를 나눠 충전합니다. AUX 부하를 120 mA로 가정합니다.</p>
+<div class="slot-form">
+<label>전원 입력<select id="aux-feed"><option value="B1">B1 · 55 mΩ</option><option value="B1_75" selected>B1 · 75 mΩ</option><option value="CN10">X61 가정 · 3.003 V</option></select></label>
+<label>용량과 상승 시간<select id="aux-speed"><option value="nominal">명목 · 전형값</option><option value="plus20">+20% · 전형값</option><option value="rapid">+20% · 시간 75%</option><option value="half_time">+20% · 스위치 50%</option></select></label>
+<div id="aux-slew"></div>
+</div>
+<div id="aux-peaks" aria-live="polite"></div>
+<p class="slot-status" id="aux-result"></p>
+</div>
+<p><b>온도 설정 변경</b> · 기본 차단과 복귀는 59.8°C와 49.8°C입니다. 열 시험을 통과하면 R173만 71.5 kΩ으로 바꿔 65.6°C와 55.5°C로 조정할 수 있습니다. <a href="#a3-r173">차단 후 온도 여유 계산</a></p>
+</section>
 <section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
-<div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-usb-feed.md#검증-범위">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
+<div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 견적판 · U46 미적용</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-usb-feed.md#검증-범위">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
 <div class="summary-card">
 <div class="mini-images">
 <figure><img src="a3-ntc-push-pull/A3-NTC-top.png" alt="A3 NTC 상면 실장 STEP의 3D 렌더" data-zoom="A3 NTC 상면 3D"><figcaption>상면 3D</figcaption></figure>
@@ -234,39 +280,6 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><h4>출력 상한까지 남은 여유</h4><p id="aux-limit"></p>
 <p class="small muted">그래프는 P15 80 mA와 V11 40 mA를 동시에 0.5 µs에 걸쳐 해제한 예입니다. 위쪽 피크 수치는 여섯 볼의 분담과 두 분기의 전환 시점을 바꿔 얻은 상한입니다. 기동 부하 선택은 R7에만 적용합니다.</p></div>
 </div>
-<div id="ntc-ramp">
-<h3>NTC-RAMP · 2.5 V 순차 충전 시험판</h3>
-<p class="muted small">8층 · 18장 · 292개 실장 · 431개 넷 · ERC 및 DRC 위반 0건 · 실측 전 발주 보류</p>
-<p>U5가 C17과 C18을 먼저 충전합니다. 전압이 안정되면 R183과 C172를 거쳐 U46이 켜집니다. TP10에서 두 비드로 들어가는 전압을 확인할 수 있습니다. 두 번째 충전이 너무 빠르면 지그의 500 mA 시험 한도를 넘습니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip" download>최신 시험판 KiCad · PDF · STEP · CAM · BOM</a><a href="../docs/manufacturing/a3-ntc-ramp.md">계산 근거와 측정 절차</a><a href="#aux-start">전류와 시간 비교</a></div>
-<div class="ramp-views">
-<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-top.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-top.png" alt="상면 L3 아래 U46과 C17 및 C18"></a><figcaption>상면 · L3 아래 회색 부품이 U46입니다. TI 최대 외형을 적용했고 C18과의 간격은 0.63 mm입니다.</figcaption></figure>
-<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-bottom.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-bottom.png" alt="하면 C93 오른쪽 R183과 C172"></a><figcaption>하면 · C93 오른쪽의 가로 저항 R183과 세로 커패시터 C172가 ON 신호를 지연합니다. 하면에서 본 방향입니다.</figcaption></figure>
-</div>
-<a href="a3-ntc-push-pull/A3-NTC-RAMP.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-RAMP.svg" alt="U46 전원 전후와 게이트의 거버 확대. 좌표는 모두 상면 기준"></a>
-<p class="slot-status slot-warn">R180을 316 kΩ으로 변경했습니다. 두 가지 스위치 저항 조건에서 각각 576개 조합을 계산했습니다. 복귀 여유는 최소 2.20 mV, 부하 제거 때 상한 여유는 최소 2.26 mV입니다. 스위치 상승 시간과 직류 전압은 아직 실측하지 않았습니다.</p>
-</div>
-<div id="aux-start">
-<h4>330 pF 실장과 호스트 리셋 시점</h4>
-<p>시트 14·15의 C140·C143·C146을 함께 교체했습니다. 입력 지연 C147은 2.2 nF를 유지합니다. 아래 시간은 슬롯 전원이 유효해진 뒤 5.42 Mbit 전송과 초기화 33 ms를 더한 계산 예입니다.</p>
-<div class="slot-form">
-<label>호스트 비교 시점<select id="aux-host"><option value="100">전원 인가 후 100 ms</option><option value="aligned_control">B1 기본 1.5 nF</option><option value="aligned_trial" selected>B1 시험 10 nF</option><option value="slow_ramp_trial">B1 시험 · 느린 입력</option><option value="mini_spec_example">Mini 조기 해제 예</option></select></label>
-<label>리셋 기준<select id="aux-window"><option value="0">PERST# 해제</option><option value="20" selected>PERST# 해제 +20 ms</option></select></label>
-<div><strong id="aux-deadline"></strong></div>
-</div>
-<div id="aux-compare" aria-live="polite"></div>
-<p class="small muted" id="aux-time"></p>
-<h4>충전을 두 단계로 나누면 얼마나 줄어드나</h4>
-<p>NTC-AUX는 52.6 µF를 동시에 충전합니다. NTC-RAMP는 U46으로 20 µF와 32.6 µF를 나눠 충전합니다. 이 비교는 위 선택과 독립적으로 AUX 120 mA를 적용합니다.</p>
-<div class="slot-form">
-<label>전원 입력<select id="aux-feed"><option value="B1">B1 · 55 mΩ</option><option value="B1_75" selected>B1 · 75 mΩ</option><option value="CN10">X61 가정 · 3.003 V</option></select></label>
-<label>용량과 상승 시간<select id="aux-speed"><option value="nominal">명목 · 전형값</option><option value="plus20">+20% · 전형값</option><option value="rapid">+20% · 시간 75%</option><option value="half_time">+20% · 스위치 50%</option></select></label>
-<div id="aux-slew"></div>
-</div>
-<div id="aux-peaks" aria-live="polite"></div>
-<p class="small muted" id="aux-result"></p>
-</div>
-<p><b>온도 설정 변경</b> · 330 pF 시험판도 R173 하나를 교체하면 59.8°C에서 65.6°C로 조정할 수 있습니다. 시험판 ZIP의 Rework 폴더에서 위치와 교체 품번을 확인하세요. <a href="#a3-r173">차단 후 온도 여유 계산</a></p>
 <div id="aux-vias">
 <h4>비아 랜드와 접지 배선 변경 전후</h4>
 <p>기존 8층을 유지하고 264개 비아에서 홀을 둘러싼 동박을 넓혔습니다. 상단은 변경 전, 하단은 변경 후입니다. 세 번째 열의 가는 선은 배선 중심을 표시합니다.</p>
@@ -609,21 +622,28 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
    }));
  };
  e('worst').textContent=review.ntcTrim.screen.rails.AUX_2V5.upper_margin_mV.toFixed(3)+' mV';
+ const ramp=review.ntcRamp,ct=ramp.startup.timer.CT2,caps=ramp.capacitors;
+ e('c24').textContent='여유 반영 추정값 '+caps.candidates[caps.C24].screen_uF.toFixed(2)+' µF';
+ e('ct2').textContent='기존 계산 대비 '+ct.earlier_than_AUX_ms.toFixed(2)+' ms 단축';
+ e('fast').textContent=ramp.split.sources.B1_75.half_time.split_peak_mA.toFixed(1)+' / 500 mA';
  const changeTime=()=>{
    const s=review.ntcTrim.startup,t=s.timer,host=e('host').value,absolute=host==='100';
    e('window').disabled=absolute;
-   const limit=absolute?100:t.B1_examples[host].earliest_release_ms+Number(e('window').value);
+   const limit=absolute?100:ramp.timing.release_ms[host]+Number(e('window').value);
    e('deadline').textContent='비교선 '+limit.toFixed(2)+' ms';
    const end=t.plus_full_33ms_ms.at(-1);
-   bars('compare',[['이전 1 nF',end+s.vs_1nF_ms],['시험판 330 pF',end],['RAMP 전형',review.ntcRamp.timing.completion.typ.end_example_ms],['RAMP 지연',review.ntcRamp.timing.completion.very_slow.end_example_ms]],limit,110,'ms');
-   e('time').textContent='NTC-AUX에서 PROGRAM_N 해제는 '+t.TP1_ms.toFixed(2)+' ms입니다. 초기화까지 더하면 선택한 시점에 '+Math.abs(limit-end).toFixed(2)+' ms가 '+(limit>=end?'남습니다.':'부족합니다.')+' RAMP 지연은 RC 상단과 스위치 상승 시간 2배를 가정합니다. 실제 DONE 및 링크 준비 시점은 실측이 필요합니다.';
+   bars('compare',[['기존 1 nF',end+s.vs_1nF_ms],['AUX 330 pF',end],['RAMP 전형',review.ntcRamp.timing.completion.typ.end_example_ms],['RAMP 지연',review.ntcRamp.timing.completion.very_slow.end_example_ms]],limit,Math.max(110,limit*1.04),'ms');
+   const late=ramp.timing.completion.very_slow,delta=limit-late.end_example_ms;
+   e('time').classList.toggle('slot-warn',delta<0);
+   e('time').textContent='RAMP R2에서 스위치 상승 시간이 전형값의 2배이면 비교선까지 '+Math.abs(delta).toFixed(2)+' ms가 '+(delta>=0?'남습니다.':'부족합니다.')+(host==='prepowered_control'?' Pi RST_B가 300 ms에 올라오는 예입니다. 카드부터 켜기 전에 역급전과 PERST# 유지 상태를 확인하세요.':'')+' 실제 DONE, PERST# 및 Detect 시점은 실측해야 합니다.';
  };
  const changePeak=()=>{
    const f=e('feed').value,key=e('speed').value,sw=review.ntcRamp.split.sources[f],row=sw[key];
    const rig=f!=='CN10',fixed=review.ntcTrim.trial_inrush.base[f][key==='half_time'?'rapid':key];
    e('slew').textContent='10–90% '+row.switch_rise_ms.toFixed(3)+' ms';
-   bars('peaks',[['AUX 동시 충전',fixed.source_demand_A*1000],['RAMP 1단계',row.raw_only_mA],['RAMP 2단계',row.split_peak_mA],['RAMP 중첩',row.if_overlap_mA]],rig?500:0,750,'mA');
-   e('result').textContent=(rig?'세로선은 R7의 첫 시험 한도 500 mA입니다. 용량 +20%에서 두 단계가 겹치지 않아도 후단 상승에 최소 '+sw.min_tr_plus20_ms.toFixed(3)+' ms가 필요합니다.':'X61에는 B1의 500 mA 시험선을 적용하지 않습니다. 슬롯 허용 전류와 실제 전압은 미확정입니다.')+' 스위치의 전형값을 보간한 계산으로, 실제 RC 지연과 충전 중첩을 확인해야 합니다.'+(key==='half_time'?' U5는 0.75 ms, 스위치는 전형값의 절반을 적용했습니다.':'');
+   bars('peaks',[['AUX 동시 충전',fixed.source_demand_A*1000],['RAMP 1단계',row.raw_only_mA],['RAMP 2단계',row.split_peak_mA],['효율 70%',row.efficiency_70_mA],['RAMP 중첩',row.if_overlap_mA]],rig?500:0,750,'mA');
+   e('result').classList.toggle('slot-warn',!rig||row.efficiency_70_mA>500||row.if_overlap_mA>500);
+   e('result').textContent=(rig?'R7 한도 500 mA까지 '+(500-row.split_peak_mA).toFixed(1)+' mA가 남습니다. 두 단계가 분리될 때 필요한 변환 효율은 최소 '+(100*row.minimum_efficiency).toFixed(2)+'%입니다. 용량 +20%, 효율 75%에서 후단 상승은 최소 '+(Math.ceil(1000*sw.min_tr_plus20_ms)/1000).toFixed(3)+' ms가 필요합니다.':'X61에는 B1의 500 mA 시험선을 적용하지 않습니다. 슬롯 허용 전류와 실제 전압은 미확정입니다.')+' 2단계에서 U5 입력은 '+row.U5_IN_V.toFixed(3)+' V로 추정합니다. 70% 효율 행을 제외하고 효율 75%를 적용했습니다.'+(key==='half_time'?' U5는 0.75 ms, 스위치는 전형값의 절반을 적용했습니다.':'');
  };
  for(const k of ['host','window'])e(k).addEventListener('change',changeTime);
  for(const k of ['feed','speed'])e(k).addEventListener('change',changePeak);

@@ -1,5 +1,9 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
+## [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md#보호-입력과-pcie-시간)
+
+R2는 CT2 C147을 1 nF로 바꾸고 C166을 미실장으로 둔다. U46 상승까지 포함한 5.42 Mbit 전송과 33 ms 초기화 비교값은 91.50~94.11 ms다. [B1 리셋 기준과 기동 순서](../review/index.html#aux-start)에 따라 여유가 바뀐다. 동시 기동에서 DONE과 Detect 시점은 미검증이다.
+
 ## A3 NTC 초도판
 
 현행 기동 검사는 **B1.11 통합 실장**과 A3 NTC를 기준으로 한다. 지그 C12를 1.5 nF에서 10 nF로 교체하면 U6가 마지막으로 준비될 때 Mini 리셋을 더 길게 유지할 수 있다. 10 nF에서 전원 상승을 제외한 A3 1 nF의 긴 구성 예에 남는 시간은 동시 시작 시 +4.70 ms, 전원 문턱을 9.54 ms 일찍 지나는 예에서 −4.84 ms다. 호스트가 더 늦게 준비되거나 전원을 먼저 올리는 경우는 따로 계산한다. [B1.11 비교표와 한계](manufacturing/b1-11-mini-startup.md) · [두 A3 조립과 두 지그 값의 계산](data/b1-11-mini-startup.json)

@@ -4,7 +4,9 @@
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.
 
-첫 화면의 A3 NTC 초도판에는 18장 회로도와 양면 CAD·Gerber 대조, 3D 조립이 있습니다. ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 NTC 초도판 화면](../review/index.html#a3-ntc-window) · [KiCad·제조·견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)
+첫 화면은 [A3 NTC-RAMP R2](../review/index.html#ntc-ramp)입니다. [하면 교체도](../review/a3-ntc-push-pull/A3-NTC-RAMP-locations.svg)에서 C24·C147과 R173의 위치를 확인하세요. [기동 비교](../review/index.html#aux-start)에서 지그 기동 순서와 리셋 기준, 전원 입력과 충전 속도를 바꿉니다. R2의 18장 회로도는 ZIP의 `Drawings/RAMP.pdf` 한 부입니다. [R2 회로와 검사 결과](manufacturing/a3-ntc-ramp.md)
+
+이전 A3 NTC 견적판에는 18장 회로도와 양면 CAD·Gerber 대조, 3D 조립이 있습니다. ERC·DRC·미연결·회로도 대조는 모두 0건입니다. 초도 ZIP에는 KiCad 원본, 전체 조립 STEP, 드릴, 넷리스트와 BOM/CPL이 있습니다. [A3 NTC 초도판 화면](../review/index.html#a3-ntc-window) · [KiCad·제조·견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [P0–P2 항목별 결과](a3-review-findings.md)
 
 [B1.11 리셋 비교판](../review/index.html#b1-11-cem-release)에서 10장 회로도와 타이머 주변의 Gerber, 기본형과 세 가지 실장 조합의 제조 파일, 두 Pi 위치의 통합 실장 STEP과 제작비 추정을 엽니다. B1.10의 검토 화면에는 U18·C27, U13과 TP5의 CAM 확대, Mini·CEM 전체 조립 STEP이 있습니다. [B1.11 전원 실장표](manufacturing/b1-11-populations.md) · [B1.10 검토](../review/index.html#b1-12v-monitor) · [B1.10 전체 조립](bench-mechanical-design.md#b110-전체-조립)
 
@@ -51,7 +53,7 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 
 ## 산출물과 정본
 
-현행 A3 NTC의 초도 ZIP에는 TPS259470A, TH1, TLV1812와 TPS3897A를 사용하는 KiCad 원본이 있습니다. 이전 TMP303C·TMP302·Q1 시험판의 변경 이유는 Git 이력과 당시 검토 문서에서 확인합니다. [A3 NTC 초도 견적](manufacturing/a3-ntc-first-article.md) · [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md)
+A3 NTC의 이전 견적 ZIP에는 TPS259470A, TH1, TLV1812와 TPS3897A를 사용하는 KiCad 원본이 있습니다. 이전 TMP303C·TMP302·Q1 시험판의 변경 이유는 Git 이력과 당시 검토 문서에서 확인합니다. [A3 NTC 초도 견적](manufacturing/a3-ntc-first-article.md) · [저상형 판본별 회로·BOM·CAM·STEP](a3-u2-low-profile.md)
 
 | 위치 | 용도 |
 |---|---|
@@ -61,14 +63,14 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | `review/data/schematics.json` | PDF·페이지·이미지·KiCad 원본 연결 |
 | `review/data/models.json` | B1·이전 A3 모델 분류·경로·변환·DNP |
 | `review/data/fabrication.json` | B1·이전 A3의 CAD 통계·DRC·CAM 재읽기 |
-| 현행 A3·B1 검토 ZIP | A3 NTC의 `Hardware/Card/`·`Checks/`, B1.11 기본형의 `hardware/b1-cem-release-timer/`·`Verification/` |
+| 편집용 A3·B1 검토 ZIP | A3 NTC-RAMP R2의 `Hardware/Card/`·`Checks/`, B1.11 기본형의 `hardware/b1-cem-release-timer/`·`Verification/` |
 | `review/data/review.json` | B1 비교 화면과 이전 기준판의 데이터 |
 | `review/3d/bench-mechanics/mechanics.json` | 기구 좌표·부품·FFC 계산·입력 모델 |
 | `docs/schematics/history/` | 이전 회로도 및 120 Ω 비교 기준 |
 | `review/3d/`, `review/fabrication/` | B1 STEP·CAM과 이전 A3 기준판 자료. 이 경로의 `card-assembly.step`과 `card-review-*`는 기준판의 검증 재현에 사용 |
 | `review/assets/` | PDF 페이지, 실제 3D, CAM 재읽기·CAD 비교 이미지 |
 
-현행 A3 NTC와 B1.11을 편집할 때는 해당 ZIP을 풀고 그 안의 `.kicad_pro`를 엽니다. A3 NTC는 `Hardware/Card/x61_accel.kicad_pro`를 사용합니다. [A3 NTC 편집 원본](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 편집 원본](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip)
+A3 NTC-RAMP R2와 B1.11을 편집할 때는 해당 ZIP을 풀고 그 안의 `.kicad_pro`를 엽니다. A3 NTC는 `Hardware/Card/x61_accel.kicad_pro`를 사용합니다. [A3 R2 편집 원본](../review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip) · [B1.11 편집 원본](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip)
 
 ## NTC 아트웍 재생성
 
@@ -121,7 +123,9 @@ python scripts/build_bench_mechanics.py \
   --output build/b1-11-full-assembly
 ```
 
-현행 A3 NTC와 B1.11 통합 실장의 커넥터·전원 핀은 KiCad Python으로 `scripts/check_a3_ntc_b1_interface.py --b1-11-options review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip --output docs/data/a3-ntc-b1-11-interface.json`을 실행해 대조합니다.
+RAMP R2와 기존 세 실장을 B1.11 기본형 및 10 nF 지그에 각각 대조하려면 KiCad Python에서 `scripts/check_a3_ntc_b1_interface.py --all-ntc-pairs --output docs/data/a3-ntc-b1-11-pairs.json`을 실행합니다. [여덟 조합의 접점과 방향](data/a3-ntc-b1-11-pairs.json)을 확인합니다.
+
+기존 NTC 견적판과 B1.11 통합 실장의 커넥터·전원 핀은 KiCad Python으로 `scripts/check_a3_ntc_b1_interface.py --b1-11-options review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip --output docs/data/a3-ntc-b1-11-interface.json`을 실행해 대조합니다.
 
 `audit_3d.py --apply-models`는 KiCad의 STEP 참조를 수정합니다. `audit_fabrication.py --board card` 또는 `--board bench`로 한 보드의 CAM을 검사할 수 있습니다. KiCad에서 A3 NTC 전체 18장과 발췌 4·7·8·14·15쪽, 14–18쪽을 PDF로 내보내고 초도 ZIP의 `Schematic/`을 갱신합니다. `build_review.py --refresh-index`는 이 PDF들을 검토 화면 경로에 반영합니다. 직전 판에서 회로도 정리 절차를 재현하려면 커밋 `12ae96e`의 A3 NTC 초도 ZIP을 `scripts/redraw_a3_ntc_schematic.py`에 입력합니다.
 

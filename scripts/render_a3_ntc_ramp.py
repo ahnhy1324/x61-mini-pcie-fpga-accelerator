@@ -9,6 +9,114 @@ from shapely.geometry import box
 OUTPUT = RFQ.parent / "A3-NTC-RAMP.svg"
 
 
+def rework_view(files):
+    """Mirror the plotted bottom mask into the technician's view. Coordinates stay in KiCad axes."""
+    import csv
+    import io
+    from collections import defaultdict
+
+    parts = {
+        r["Ref"]: (float(r["PosX"]), -float(r["PosY"]))
+        for r in csv.DictReader(io.StringIO(files["Assembly/RAMP-CPL.csv"].decode()))
+        if r["Side"] == "bottom"
+    }
+    coords = defaultdict(list)
+    pads = []
+    for item in GerberFile.from_string(files["CAM/x61_accel-B_Mask.gbr"].decode()).objects:
+        ref = (item.attrs or {}).get(".C", ("",))[0]
+        poly = shape(item)
+        pads.append((ref, poly))
+        coords[ref].append(poly.centroid)
+    ink, base, mark = "#163449", "#143747", "#ffc15e"
+    out = [
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="482" viewBox="0 0 1200 482" font-family="Malgun Gothic, sans-serif" fill="#163449">',
+        "<title>RAMP R2 · 하면에서 본 부품 교체 위치</title>",
+        '<rect width="1200" height="482" rx="9" fill="#edf3f6"/>',
+    ]
+
+    def text(x, y, txt, size=17, c=ink, bold=False, anchor="start"):
+        out.append(
+            f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{700 if bold else 400}" text-anchor="{anchor}" fill="{c}">{txt}</text>'
+        )
+
+    def draw(x, y, ox, oy, scale, w, h, primary, refs, idx):
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{base}" rx="4"/>')
+        region = box(ox - w / scale, -oy - h / scale, ox, -oy)
+        out.append(f'<g transform="translate({x} {y}) scale({-scale}) translate({-ox} {oy})">')
+        for ref, pad in pads:
+            if not pad.intersects(region):
+                continue
+            fill = mark if ref in primary else "#92b9c4" if ref in parts else "#456779"
+            for poly in pieces(pad.intersection(region)):
+                points = " ".join(f"{a:.4f},{b:.4f}" for a, b in poly.exterior.coords)
+                out.append(f'<polygon points="{points}" fill="{fill}"/>')
+        out.append("</g>")
+        for k, r in enumerate(refs):
+            a, b = parts[r]
+            cx, cy = x + (ox - a) * scale, y + (b - oy) * scale
+            if r in primary:
+                p = coords[r]
+                assert (
+                    len(p) == 2
+                    and abs(sum(t.x for t in p) / 2 - a) < 1e-5
+                    and abs(sum(t.y for t in p) / 2 + b) < 1e-5
+                )
+            if idx == 0:
+                out.append(
+                    f'<circle cx="{cx}" cy="{cy}" r="11" fill="{mark}" stroke="{base}" stroke-width="2"/>'
+                )
+                text(cx, cy + 5, str(k + 1), 14, ink, True, "middle")
+            else:
+                if r in ("C82", "C83"):
+                    cx -= 54
+                out.append(f'<rect x="{cx - 25}" y="{cy - 10}" width="50" height="20" fill="{base}" rx="3"/>')
+                text(cx, cy + 5, r, 14, mark if r in primary else "white", True, "middle")
+
+    text(22, 35, "RAMP R2   /   하면 교체 위치", 23, ink, True)
+    text(405, 34, "USB-C가 위, 골드핑거가 아래   ·   실물 하면 방향   ·   B.Mask와 실장 좌표 대조", 17)
+    keys = ["C147", "C24", "R173"]
+    draw(22, 88, 130, 70, 7, 210, 357, keys, keys, 0)
+    text(126, 77, "USB-C", 16, ink, True, "middle")
+    text(126, 468, "Mini PCIe", 16, ink, True, "middle")
+    for i, (r, ox, oy, label, refs, desc) in enumerate(
+        [
+            (
+                "C147",
+                111.0,
+                93.75,
+                "C147    2.2 → 1 nF",
+                ["C143", "C146", "C147", "C140", "C52", "C44"],
+                "U20 CT2   ·   C166 미실장",
+            ),
+            (
+                "C24",
+                117.32,
+                103.94,
+                "C24    22 → 15 µF",
+                ["C24", "C82", "C83", "C78", "C27"],
+                "SerDes   ·   C82·83 유지",
+            ),
+            (
+                "R173",
+                130.6,
+                93.53,
+                "R173    57.6 kΩ 유지",
+                ["R173", "C151", "U45"],
+                "71.5 kΩ은 열 시험 후 검토",
+            ),
+        ],
+        1,
+    ):
+        x = 259 + (i - 1) * 315
+        draw(x, 88, ox, oy, 64, 292, 292, [r], refs, i)
+        text(x, 78, f"{i}    {label}", 19, ink, True)
+        text(x, 411, desc, 17, ink, True)
+        a, b = parts[r]
+        text(x, 440, f"X {a:.3f}   Y {b:.3f} mm", 16, "#37566b")
+    out.append("</svg>")
+    return ("\n".join(out) + "\n").encode()
+
+
 def plot(source):
     with ZipFile(source) as z:
         holes = drill_data(z)
