@@ -50,7 +50,7 @@ Gerber에서 읽은 모든 직선의 넷·양 끝점·폭과 KiCad 객체를 대
 | 4 mil 미만, 0.100 mm | 1,999 | 1,947.24 mm |
 | 5 mil 미만, 0.100과 0.125 mm 포함 | 3,247 | 3,179.91 mm |
 
-[PCBWay 상세표](https://www.pcbway.com/capabilities.html)의 35 µm 동박 기본 열과 비교하면 내층 4 mil과 외층 5 mil은 각각 0.1016과 0.1270 mm다. [Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)의 가장 작은 선폭에는 기초 동박과 적용 범위 조건이 있다. 0.100 mm는 국부 한 곳에 한정되지 않아 현재 적층에서 가공 가능 여부와 단가를 확인해야 한다. 두 행은 누적 조건이다. 거버의 직선 트랙만 집계했으며 패드와 영역의 좁은 부분은 별도 확인 대상이다. [층별 선폭 집계](../../review/a3-ntc-push-pull/A3-NTC-line-widths.csv)는 RFQ의 `Checks/`에도 있다.
+[PCBWay 상세표](https://www.pcbway.com/capabilities.html)의 35 µm 동박 기본 열과 비교하면 내층 4 mil과 외층 5 mil은 각각 0.1016과 0.1270 mm다. [Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)의 가장 작은 선폭에는 기초 동박과 적용 범위 조건이 있다. 0.100 mm는 국부 한 곳에 한정되지 않아 현재 적층에서 가공 가능 여부와 단가를 확인해야 한다. 두 행은 누적 조건이다. [별도 복제본에서 일괄 확폭을 시험](../pcb-trace-width-review.md#a3-ntc-전체-선폭-변경-시험)했을 때 이격 위반 173건이 발생해 현행판의 폭을 유지했다. 거버의 직선 트랙만 집계했으며 패드와 영역의 좁은 부분은 별도 확인 대상이다. [층별 선폭 집계](../../review/a3-ntc-push-pull/A3-NTC-line-widths.csv)는 RFQ의 `Checks/`에도 있다.
 
 ## 공정 가정에 따른 여유
 

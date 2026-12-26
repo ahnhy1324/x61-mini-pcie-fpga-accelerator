@@ -1,0 +1,179 @@
+{
+  "reference": {
+    "resized_segments": {},
+    "total_segments_resized": 0,
+    "unconnected": 0,
+    "drc_items": 0,
+    "by_type": {},
+    "examples": []
+  },
+  "inner_4mil": {
+    "resized_segments": {
+      "In4.Cu": 227,
+      "In5.Cu": 355,
+      "In1.Cu": 84,
+      "In2.Cu": 265,
+      "In3.Cu": 316,
+      "In6.Cu": 6
+    },
+    "total_segments_resized": 1253,
+    "unconnected": 0,
+    "drc_items": 26,
+    "by_type": {
+      "clearance": 26
+    },
+    "examples": [
+      {
+        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1292 mm)",
+        "items": [
+          {
+            "description": "비아 [SLOT_3V3] on F.Cu - B.Cu",
+            "pos": {
+              "x": 126.8,
+              "y": 117.6
+            },
+            "uuid": "21804a37-aeda-4eed-a755-dc883a5597de"
+          },
+          {
+            "description": "배선 [CORE_GROUP_OK] on In4.Cu, 길이 1.3600 mm",
+            "pos": {
+              "x": 127.18,
+              "y": 116.57
+            },
+            "uuid": "d0c7abca-f31d-4bf9-9092-29ea48d73971"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      }
+    ]
+  },
+  "outer_5mil": {
+    "resized_segments": {
+      "F.Cu": 590,
+      "B.Cu": 778
+    },
+    "total_segments_resized": 1368,
+    "unconnected": 0,
+    "drc_items": 147,
+    "by_type": {
+      "clearance": 144,
+      "copper_edge_clearance": 3
+    },
+    "examples": [
+      {
+        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1215 mm)",
+        "items": [
+          {
+            "description": "배선 [USB_TMS_1V8] on B.Cu, 길이 1.1000 mm",
+            "pos": {
+              "x": 120.8,
+              "y": 94.0
+            },
+            "uuid": "0128b32c-b279-4b0c-ba31-a0e0eff79beb"
+          },
+          {
+            "description": "비아 [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 121.399999,
+              "y": 94.4
+            },
+            "uuid": "6612b497-af9c-4591-ba7b-b151df19f267"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "기판 모서리 공간거리 위반 (board setup constraints edge 공간거리 0.5000 mm; 실제값 0.4915 mm)",
+        "items": [
+          {
+            "description": "세그먼트 (Edge.Cuts)",
+            "pos": {
+              "x": 130.0,
+              "y": 70.0
+            },
+            "uuid": "7d7f6f69-c53d-4eb5-b2d9-a1aa6d7ef5a3"
+          },
+          {
+            "description": "배선 [JTAG_ISOLATE_N] on B.Cu, 길이 0.4879 mm",
+            "pos": {
+              "x": 129.1,
+              "y": 92.0
+            },
+            "uuid": "1e1d0992-2231-4e1f-839a-a20eb61fbd47"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance"
+      }
+    ]
+  },
+  "both": {
+    "resized_segments": {
+      "F.Cu": 590,
+      "B.Cu": 778,
+      "In4.Cu": 227,
+      "In5.Cu": 355,
+      "In1.Cu": 84,
+      "In2.Cu": 265,
+      "In3.Cu": 316,
+      "In6.Cu": 6
+    },
+    "total_segments_resized": 2621,
+    "unconnected": 0,
+    "drc_items": 173,
+    "by_type": {
+      "clearance": 170,
+      "copper_edge_clearance": 3
+    },
+    "examples": [
+      {
+        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1215 mm)",
+        "items": [
+          {
+            "description": "배선 [USB_TMS_1V8] on B.Cu, 길이 1.1000 mm",
+            "pos": {
+              "x": 120.8,
+              "y": 94.0
+            },
+            "uuid": "0128b32c-b279-4b0c-ba31-a0e0eff79beb"
+          },
+          {
+            "description": "비아 [GND] on F.Cu - B.Cu",
+            "pos": {
+              "x": 121.399999,
+              "y": 94.4
+            },
+            "uuid": "6612b497-af9c-4591-ba7b-b151df19f267"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "기판 모서리 공간거리 위반 (board setup constraints edge 공간거리 0.5000 mm; 실제값 0.4915 mm)",
+        "items": [
+          {
+            "description": "세그먼트 (Edge.Cuts)",
+            "pos": {
+              "x": 130.0,
+              "y": 70.0
+            },
+            "uuid": "7d7f6f69-c53d-4eb5-b2d9-a1aa6d7ef5a3"
+          },
+          {
+            "description": "배선 [JTAG_ISOLATE_N] on B.Cu, 길이 0.4879 mm",
+            "pos": {
+              "x": 129.1,
+              "y": 92.0
+            },
+            "uuid": "1e1d0992-2231-4e1f-839a-a20eb61fbd47"
+          }
+        ],
+        "severity": "error",
+        "type": "copper_edge_clearance"
+      }
+    ]
+  }
+}
