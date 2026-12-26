@@ -1,6 +1,6 @@
 # A3 NTC 서측 전원 배선과 내층 비아 보강
 
-**8층 초도 견적판은 공정 검토 중이다.** 기본·소량 실장의 PCB에서 서측 2.5 V와 USB 3.3 V 경로를 다시 그리고 충전 비아 16곳의 내층 랜드 23개를 넓혔다. 부품·홀 위치와 홀 지름, 외층, 회로도, BOM은 유지했다. 보정 공구를 적용한 가정에서 3 mil에 못 미치는 충전 비아가 36곳 남아 있다. 시제품 가공 여부는 실제 공구, 정합 및 식각 여유를 확인해 판단한다.
+**8층 초도 견적판은 공정 검토 중이다.** 기본·소량 실장의 PCB에서 서측 2.5 V와 USB 3.3 V 경로를 다시 그리고 충전 비아 16곳의 내층 랜드 23개를 넓혔다. 부품·홀 위치와 홀 지름, 외층, 회로도, BOM은 유지했다. 보정 공구를 적용한 가정에서 3 mil에 못 미치는 충전 비아는 서측 수정 당시 36곳, [내층 4 mil 수정 이후](a3-ntc-inner-width.md) 34곳이다. 시제품 가공 여부는 실제 공구, 정합 및 식각 여유를 확인해 판단한다.
 
 [KiCad·제조·검사 ZIP](../../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [전체 레이어](../../review/index.html#ntc-cam) · [위치별 수치와 전압 강하 계산](../data/a3-ntc-west.json) · [업체 확인 항목](a3-ntc-factory-rfq.md)
 
@@ -45,14 +45,16 @@ In1·In6의 비아 주변 11개 위치에 0.18 mm 이격의 국부 접지 영역
 
 Gerber에서 읽은 모든 직선의 넷·양 끝점·폭과 KiCad 객체를 대조했다. 이전과 현재의 변경 넷별 선분 동박 합집합은 대칭 차이 면적이 10⁻¹² mm² 미만이다. 모든 플래시가 일치하고 영역 차이는 0 mm²다. 기준면 비교 창 61곳과 스위칭 노드 이격 113곳, 단면 검사 위치, 마스크 이격, 전기검사 파일도 유지됐다. [수정 좌표와 층별 대조](../data/a3-ntc-overlap.json) · [재생성 스크립트](../../scripts/clean_a3_ntc_overlaps.py)
 
-| 선폭 조건 | 전 층 선분 수 | 중심선 합계 |
+| 현행 선폭 조건 | 전 층 선분 수 | 중심선 합계 |
 |---|---:|---:|
-| 4 mil 미만, 0.100 mm | 1,999 | 1,947.24 mm |
-| 5 mil 미만, 0.100과 0.125 mm 포함 | 3,247 | 3,179.91 mm |
+| 4 mil 미만, 0.100 mm | 746 | 584.11 mm |
+| 5 mil 미만, 0.100·0.1016·0.125 mm | 3,172 | 3,158.83 mm |
 
-[PCBWay 상세표](https://www.pcbway.com/capabilities.html)의 35 µm 동박 기본 열과 비교하면 내층 4 mil과 외층 5 mil은 각각 0.1016과 0.1270 mm다. [Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)의 가장 작은 선폭에는 기초 동박과 적용 범위 조건이 있다. 0.100 mm는 국부 한 곳에 한정되지 않아 현재 적층에서 가공 가능 여부와 단가를 확인해야 한다. 두 행은 누적 조건이다. [별도 복제본에서 일괄 확폭을 시험](../pcb-trace-width-review.md#a3-ntc-전체-선폭-변경-시험)했을 때 이격 위반 173건이 발생해 현행판의 폭을 유지했다. 거버의 직선 트랙만 집계했으며 패드와 영역의 좁은 부분은 별도 확인 대상이다. [층별 선폭 집계](../../review/a3-ntc-push-pull/A3-NTC-line-widths.csv)는 RFQ의 `Checks/`에도 있다.
+[PCBWay 상세표](https://www.pcbway.com/capabilities.html)의 35 µm 동박 기본 열과 비교하면 내층 4 mil과 외층 5 mil은 각각 0.1016과 0.1270 mm다. [Advanced 공정표](https://www.pcbway.com/advanced-pcb-capabilities.html)의 가장 작은 선폭에는 기초 동박과 적용 범위 조건이 있다. 0.100 mm는 국부 한 곳에 한정되지 않아 현재 적층에서 가공 가능 여부와 단가를 확인해야 한다. 두 행은 누적 조건이다. [별도 복제본에서 일괄 확폭을 시험](../pcb-trace-width-review.md#a3-ntc-전체-선폭-변경-시험)했을 때 기존 173건 중 내층 26건을 해소했다. 현행판에 외층 일괄 확폭을 적용하면 147건이 발생한다. 거버의 직선 트랙만 집계했으며 패드와 영역의 좁은 부분은 별도 확인 대상이다. [층별 선폭 집계](../../review/a3-ntc-push-pull/A3-NTC-line-widths.csv)는 RFQ의 `Checks/`에도 있다.
 
 ## 공정 가정에 따른 여유
+
+아래 표는 서측 수정 직후의 수치다. [이후 내층 수정 결과와 현행 위치 지도](a3-ntc-inner-width.md)를 함께 확인한다.
 
 모든 층에서 링을 (랜드 지름 − 공구 지름) / 2로 구한 뒤 CAD와 드릴 중심의 거리, 반경 손실 20 µm를 뺐다. 3 mil 기준은 76.2 µm다. 비아별 가장 작은 링을 사용했고 표의 충전 비아는 전체 비아에 포함된다.
 
@@ -64,7 +66,7 @@ Gerber에서 읽은 모든 직선의 넷·양 끝점·폭과 KiCad 객체를 대
 | 50 µm | 540 | 145 | 308 |
 
 - Ø0.182/0.232 mm 공구에서 이번 16곳의 최소 링은 63.5–74.5 µm에서 78.5–82.0 µm로 늘었다. 전체 미달은 283 → 267곳, Type VII는 52 → 36곳이다. 외층만 명목 완성 홀을 기준으로 계산하면 241곳과 30곳이다.
-- 남은 충전 위치는 내층만 19곳, 외층만 6곳, 양쪽 11곳이다. [위치 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png)와 [층별 CSV](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv)에 좌표와 허용 손실이 있다. [C2 단면 쿠폰](a3-ntc-c2-via-microsection.md)의 L15/O15는 U10.1 DONE의 In5로 바뀌었다. L20/O20는 U7.5 IO_1V8의 In2와 In5다.
+- 서측 수정 직후 충전 위치는 내층만 19곳, 외층만 6곳, 양쪽 11곳이다. [위치 지도](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png)와 [층별 CSV](../../review/a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv)에 좌표와 허용 손실이 있다. [C2 단면 쿠폰](a3-ntc-c2-via-microsection.md)의 L15/O15는 U10.1 DONE의 In5로 바뀌었다. L20/O20는 U7.5 IO_1V8의 In2와 In5다.
 - 최소 내층 이격은 명목 홀 기준 0.230 mm, 보정 공구 기준 0.214 mm다. [8층 상세표](https://www.pcbway.com/capabilities.html)의 9 mil은 보정 전 기준이며 0.230 mm는 이보다 1.4 µm 크다. 같은 기준을 보정 후 공구에도 적용하는 별도 비교에서는 156곳 중 30곳이 충전 대상이다. 링과 구리 이격은 별도 기준이어서 건수를 더할 수 없다.
 
 ## 재검증과 재생성

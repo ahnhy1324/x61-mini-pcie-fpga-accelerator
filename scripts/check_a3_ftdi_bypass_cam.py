@@ -138,7 +138,20 @@ def verify(trial, source):
     environments = [json.loads((trial/name).read_bytes()) for name in ('baseline-environment.json', 'environment.json')]
     environment_checks = {}
     for key in ('sensitive_reference_plane_windows', 'switch_to_sensitive_clearance'):
-        assert environments[0][key] == environments[1][key]
+        for a, b in zip(environments[0][key], environments[1][key], strict=True):
+            if a == b:
+                continue
+            # GEOS can retain an extra collinear vertex in a clipped polygon.
+            # Keep every metric, layer and other field exact. Test both the
+            # boundary and filled area far below KiCad's 1e-6 mm grid.
+            from shapely.geometry import shape
+            assert key == 'sensitive_reference_plane_windows'
+            left, right = dict(a), dict(b)
+            u, v = (shape(item.pop('missing_window_geometry')) for item in (left, right))
+            assert left == right and u.is_valid and v.is_valid
+            assert u.geom_type == v.geom_type
+            assert u.boundary.hausdorff_distance(v.boundary) < 1e-10
+            assert u.symmetric_difference(v).area < 1e-12
         environment_checks[key] = len(environments[1][key])
 
     evidence = {'option_land_coordinates_mm': flash_check, 'stencils': stencils, 'holes_and_slots': holes,

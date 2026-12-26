@@ -8,45 +8,12 @@
     "examples": []
   },
   "inner_4mil": {
-    "resized_segments": {
-      "In4.Cu": 227,
-      "In5.Cu": 355,
-      "In1.Cu": 84,
-      "In2.Cu": 265,
-      "In3.Cu": 316,
-      "In6.Cu": 6
-    },
-    "total_segments_resized": 1253,
+    "resized_segments": {},
+    "total_segments_resized": 0,
     "unconnected": 0,
-    "drc_items": 26,
-    "by_type": {
-      "clearance": 26
-    },
-    "examples": [
-      {
-        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1292 mm)",
-        "items": [
-          {
-            "description": "비아 [SLOT_3V3] on F.Cu - B.Cu",
-            "pos": {
-              "x": 126.8,
-              "y": 117.6
-            },
-            "uuid": "21804a37-aeda-4eed-a755-dc883a5597de"
-          },
-          {
-            "description": "배선 [CORE_GROUP_OK] on In4.Cu, 길이 1.3600 mm",
-            "pos": {
-              "x": 127.18,
-              "y": 116.57
-            },
-            "uuid": "d0c7abca-f31d-4bf9-9092-29ea48d73971"
-          }
-        ],
-        "severity": "error",
-        "type": "clearance"
-      }
-    ]
+    "drc_items": 0,
+    "by_type": {},
+    "examples": []
   },
   "outer_5mil": {
     "resized_segments": {
@@ -62,23 +29,23 @@
     },
     "examples": [
       {
-        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1215 mm)",
+        "description": "공간거리 위반 (netclass 'Default' 공간거리 0.1250 mm; 실제값 0.1049 mm)",
         "items": [
           {
-            "description": "배선 [USB_TMS_1V8] on B.Cu, 길이 1.1000 mm",
+            "description": "배선 [CFG1] on F.Cu, 길이 1.4220 mm",
             "pos": {
-              "x": 120.8,
-              "y": 94.0
+              "x": 124.45,
+              "y": 101.5
             },
-            "uuid": "0128b32c-b279-4b0c-ba31-a0e0eff79beb"
+            "uuid": "1e881c8c-3cf6-4ffc-9c4b-4a5f65522511"
           },
           {
-            "description": "비아 [GND] on F.Cu - B.Cu",
+            "description": "배선 [AUX_GROUP_OK] on F.Cu, 길이 3.0052 mm",
             "pos": {
-              "x": 121.399999,
-              "y": 94.4
+              "x": 125.725,
+              "y": 101.025
             },
-            "uuid": "6612b497-af9c-4591-ba7b-b151df19f267"
+            "uuid": "fc8075cf-bc22-4a9b-b875-1979c0a8056b"
           }
         ],
         "severity": "error",
@@ -112,40 +79,34 @@
   "both": {
     "resized_segments": {
       "F.Cu": 590,
-      "B.Cu": 778,
-      "In4.Cu": 227,
-      "In5.Cu": 355,
-      "In1.Cu": 84,
-      "In2.Cu": 265,
-      "In3.Cu": 316,
-      "In6.Cu": 6
+      "B.Cu": 778
     },
-    "total_segments_resized": 2621,
+    "total_segments_resized": 1368,
     "unconnected": 0,
-    "drc_items": 173,
+    "drc_items": 147,
     "by_type": {
-      "clearance": 170,
+      "clearance": 144,
       "copper_edge_clearance": 3
     },
     "examples": [
       {
-        "description": "공간거리 위반 (규칙 '6L via-track fabrication clearance' 공간거리 0.1300 mm; 실제값 0.1215 mm)",
+        "description": "공간거리 위반 (netclass 'Default' 공간거리 0.1250 mm; 실제값 0.1049 mm)",
         "items": [
           {
-            "description": "배선 [USB_TMS_1V8] on B.Cu, 길이 1.1000 mm",
+            "description": "배선 [CFG1] on F.Cu, 길이 1.4220 mm",
             "pos": {
-              "x": 120.8,
-              "y": 94.0
+              "x": 124.45,
+              "y": 101.5
             },
-            "uuid": "0128b32c-b279-4b0c-ba31-a0e0eff79beb"
+            "uuid": "1e881c8c-3cf6-4ffc-9c4b-4a5f65522511"
           },
           {
-            "description": "비아 [GND] on F.Cu - B.Cu",
+            "description": "배선 [AUX_GROUP_OK] on F.Cu, 길이 3.0052 mm",
             "pos": {
-              "x": 121.399999,
-              "y": 94.4
+              "x": 125.725,
+              "y": 101.025
             },
-            "uuid": "6612b497-af9c-4591-ba7b-b151df19f267"
+            "uuid": "fc8075cf-bc22-4a9b-b875-1979c0a8056b"
           }
         ],
         "severity": "error",

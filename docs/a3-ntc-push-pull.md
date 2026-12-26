@@ -180,7 +180,7 @@ PCIe·REFCLK·USB 배선과 기준면 검사 결과는 일치했고 ERC·DRC·�
 
 ### 베어보드 전기검사와 조립 검토
 
-초도 견적 ZIP의 기본·소량 실장 PCB에 상단 전원 배선에 이어 [서측 전원 배선 및 내층 랜드 23개 보강](manufacturing/a3-ntc-west.md)을 반영했다. KELVIN_AUX_2V5의 접지 공백은 2.046 → 1.937 mm, 공백 면적은 1.906 → 1.900 mm²로 줄었다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳, 70곳, 67곳, 63곳, 52곳을 거쳐 36곳으로 줄었다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [후속 보강 위치와 단면 검사](manufacturing/a3-ntc-local-dfm.md#in2-상단-전원과-비아-8곳)
+초도 견적 ZIP의 기본·소량 실장 PCB에 상단 전원 배선에 이어 [서측 전원 배선 및 내층 랜드 23개 보강](manufacturing/a3-ntc-west.md)을 반영했다. KELVIN_AUX_2V5의 접지 공백은 [내층 재배선과 접지 보강](manufacturing/a3-ntc-inner-width.md)까지 거쳐 2.046 → 1.937 → 1.720 mm, 공백 면적은 1.906 → 1.900 → 1.804 mm²로 줄었다. Ø0.182/0.232 mm 보정 공구와 반경 손실 20 µm를 가정한 3 mil 검토에서 미달하는 Type VII는 이전 초도판 79곳에서 72곳, 70곳, 67곳, 63곳, 52곳, 36곳을 거쳐 34곳으로 줄었다. 기준면 검사 창 61곳의 배선 중심선 공백과 스위칭 노드 이격 113곳을 다시 대조했다. [최신 NTC 제조 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [후속 보강 위치와 단면 검사](manufacturing/a3-ntc-local-dfm.md#in2-상단-전원과-비아-8곳)
 
 `CAM-Review/A3-NTC-via-in-pad.csv`는 SMT 패드 동박과 홀 단면이 겹치는 172곳과 마스크 개구에 근접한 18곳을 구분한다. Ø0.15 mm 71곳과 Ø0.20 mm 119곳을 모두 현재 양면 동박 Gerber 및 도금 드릴에 대조했다. [드릴과 충전 좌표 검토](manufacturing/a3-ntc-signal-drills.md)에 두 면의 마스크와 페이스트 여유를 정리했다. 선택 충전·평탄화·동 캡의 실제 공정과 공구·등록 공차는 제작사에 이 좌표로 확인한다.
 
