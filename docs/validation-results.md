@@ -1,10 +1,10 @@
 # 검증 결과
 
-## 최신 A3 SPI 초도판
+## 비교용 A3 SPI 초도판
 
 2차 개선에서 비아 174개의 층별 랜드를 확대하고 8개 동박 Gerber에서 층마다 650개 비아를 대조했다. 425개 넷, 실장 275개, 드릴·슬롯 656개, 5,453개 트랙·호를 확인했다. ERC·전체 DRC·회로도 대조·미연결은 각각 0건이다. Ø0.182/0.232 mm 공구 및 반경 손실 20 µm 모델에서 3 mil 미만 비아는 472 → 407개이며 Type VII는 95 → 87개다. [공정 여유와 출력 검증](manufacturing/a3-spi-via-rings.md) · [최신 제작 견적 ZIP](../review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip)
 
-## A3 NTC 열 보호 시험판
+## 현행 A3 NTC 초도 견적판
 
 8층·18장 프로젝트의 ERC·DRC·미연결·회로도 대조가 모두 0건이다. CAM 독립 재임포트에서 15개 Gerber와 PTH 661개·NPTH 2개를 대조했다. Type VII 대상은 172곳이며, IPC-D-356 물리 전기검사는 켈빈 타이 일곱 곳을 적용해 422개 그룹·1987개 레코드를 갖는다. 조립 BOM·CPL과 전체 STEP의 실장 참조 286개가 일치한다. [공정 검토와 파일 안내](a3-ntc-push-pull.md#베어보드-전기검사와-조립-검토)
 
@@ -141,7 +141,7 @@ KiCad 9.0.7의 IPC-D-356에서 비아의 솔더마스크 필드에 잘못된 값
 
 Gerber와 Excellon은 Gerbonara로 다시 읽었습니다. 파서 경고는 감사 JSON에 보존했고 외곽·드릴 대조 통과를 전체 aperture·조립·DFM 검증으로 확대하지 않았습니다. 두 보드 모두 **nominal 두께만 있고 제조사 적층 구조와 PCIe 길이·skew·임피던스 배선 제약은 미확정**입니다. Default netclass clearance 0.2mm는 존재합니다. USB-C 상세 회로는 CAD 구현 전이며 PG 사슬의 완전한 brownout 보호도 완료하지 않았습니다.
 
-CAM 파일은 **REVIEW_ONLY / NOT_FOR_FABRICATION**입니다. 최신 정본 여부는 [fabrication.json](../review/data/fabrication.json)과 [models.json](../review/data/models.json)의 PCB SHA-256으로 확인합니다. 통합 화면의 일반 빌드는 원본 및 출력 hash·자산 존재를 검사하며, `--draft`는 이 조건을 완화하는 화면 개발용 옵션입니다. 출력 파일의 존재와 검사 성공은 제작 승인이나 실물 PCIe 동작을 뜻하지 않습니다.
+CAM 파일은 **REVIEW_ONLY / NOT_FOR_FABRICATION**입니다. 이전 형상 검토 이력은 [fabrication.json](../review/data/fabrication.json)과 [models.json](../review/data/models.json)에 있습니다. 통합 화면의 일반 빌드는 원본 및 출력 hash·자산 존재를 검사하며, `--draft`는 이 조건을 완화하는 화면 개발용 옵션입니다. 출력 파일의 존재와 검사 성공은 제작 승인이나 실물 PCIe 동작을 뜻하지 않습니다.
 
 ## B0.1 — 인터페이스 벤치
 

@@ -70,6 +70,8 @@ def write_index(data):
             ('A3-NTC-top.png', 'Assembly/Board-top.png'),
             ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
             ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
+            ('A3-NTC-raw-feed.png', 'Drawings/A3-NTC-raw-feed.png'),
+            ('A3-NTC-C2-section-map.png', 'Drawings/A3-NTC-C2-section-map.png'),
             ('A3-NTC-bottom-CAD-CAM.png', 'Drawings/A3-NTC-bottom-CAD-CAM.png'),
         ):
             target = ntc_dir / filename

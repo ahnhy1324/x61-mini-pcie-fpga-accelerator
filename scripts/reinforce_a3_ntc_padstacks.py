@@ -14,14 +14,14 @@ import pcbnew as pcb
 from audit_card_environment import audit as audit_environment, polyset
 from audit_pcb_track_angles import off_angle_tracks, sharp_track_joins
 from build_card_rfq import csv_bytes
-from build_a3_ntc_rfq import PCB, ROOT, section_samples, json_bytes, zip_bytes
+from build_a3_ntc_rfq import PCB, ROOT, bga_flashes, section_samples, json_bytes, zip_bytes
 from build_a3_ntc_via_coupon import NAME, build_coupon, records
 from calculate_assembly_cost import scan
 from check_a3_bare_board_test import bare_board_test
 from check_a3_drill_envelope import measure, render_map, summary
 from check_a3_fabrication_edge import audit as audit_edge
 from check_a3_ftdi_bypass_cam import drill_positions
-from check_a3_ntc_process import via_bores_in_lands
+from check_a3_ntc_process import stencil_geometry, via_bores_in_lands
 from check_card_core_monitor_connectivity import read_netlist
 from package_a3_ntc_via_lands import compare_environment, identical_plot, verify_copper
 from repair_ipcd356_via_mask import repair
@@ -29,6 +29,7 @@ from stage_a3_first_article_sourcing import export_checks
 from stage_a3_ntc_dfm_margin import stage
 from shape_a3_ntc_aux_feed import NET as AUX_NET, stage as stage_aux_feed, inspect as inspect_aux_feed
 from shape_a3_ntc_core_feed import NET as CORE_NET, stage as stage_core_feed, inspect as inspect_core_feed
+import shape_a3_ntc_raw_feed as raw
 from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.utils import MM, Tag
@@ -169,7 +170,41 @@ def render_power_feed(before, after, old_board, new_board, *, net, layer_name, v
                                    + ''.join(panels) + '</g></svg>'), width=1200)
 
 
-def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, core_feed=False):
+def refresh_cam(files, old_cam, folder):
+    """Publish one KiCad export including the matching job and fitted stencil."""
+    fresh = {'CAM/' + p.name: p.read_bytes() for p in folder.iterdir()
+             if p.suffix in ('.gbr', '.drl', '.gbrjob')}
+    assert fresh.keys() == {n for n in old_cam if n.endswith(('.gbr', '.drl', '.gbrjob'))}
+    job = json.loads(fresh['CAM/x61_accel-job.gbrjob'])
+    assert job['FilesAttributes'] == json.loads(old_cam['CAM/x61_accel-job.gbrjob'])['FilesAttributes']
+    plots = {n for n in fresh if n.endswith('.gbr')}
+    assert len(plots) == 15 and plots == {'CAM/' + r['Path'] for r in job['FilesAttributes']}
+    project = job['GeneralSpecs']['ProjectId']
+    assert project['Name'] == 'x61_accel' and job['GeneralSpecs']['LayerNumber'] == 8
+    identity = ('%TF.ProjectId,' + ','.join(project[k] for k in ('Name', 'GUID', 'Revision')) + '*%').encode()
+    for name in plots:
+        assert identity in fresh[name] and b'%TF.SameCoordinates,Original*%' in fresh[name]
+        assert b'%FSLAX46Y46*%' in fresh[name]
+    for layer, attribute in (('F_Cu', '.P'), ('F_Mask', '.C'), ('F_Paste', '.C')):
+        name = f'CAM/x61_accel-{layer}.gbr'
+        balls = bga_flashes(fresh[name], attribute)
+        assert balls.total() == 381 and balls == bga_flashes(old_cam[name], attribute)
+    fill = records(files['CAM/A3-via-in-pad.csv'])
+    for row in fill:
+        for key in ('CAM X mm', 'CAM Y mm'):
+            row[key] = float(row[key])
+    positions = records(files['Assembly/A3-NTC-CPL-QUOTATION.csv'])
+    screen, paste = stencil_geometry(fresh, fill, positions)
+    assert screen == json.loads(files['Checks/A3-NTC-process-review.json'])['stencil_geometry']
+    for face in 'FB':
+        key, stencil = f'CAM/x61_accel-{face}_Paste.gbr', f'A3-NTC-{face}_Paste.gbr'
+        files[f'Checks/Raw-{face}_Paste.gbr'] = fresh[key]
+        assert identical_plot(paste[stencil], old_cam[key])
+        fresh[key] = files['Assembly/Stencil-Review/' + stencil] = paste[stencil]
+    files.update(fresh)
+
+
+def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, core_feed=False, raw_feed=False):
     with ZipFile(baseline) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     old_cam = {name: data for name, data in files.items() if name.startswith('CAM/')}
@@ -178,8 +213,10 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     previous = work / 'previous.kicad_pcb'
     previous.write_bytes(files[PCB])
     lands, routes = (INNER_SIGNAL_LANDS, INNER_SIGNAL_ROUTES) if inner_signal else (LANDS, ROUTES)
-    power_feed = aux_feed or core_feed
-    if aux_feed:
+    power_feed = aux_feed or core_feed or raw_feed
+    if raw_feed:
+        stage_board, inspect_feed, layer_name, net = raw.stage, raw.inspect, raw.LAYER, raw.NET
+    elif aux_feed:
         stage_board, inspect_feed, layer_name, net = stage_aux_feed, inspect_aux_feed, 'In5.Cu', AUX_NET
     elif core_feed:
         stage_board, inspect_feed, layer_name, net = stage_core_feed, inspect_core_feed, 'In2.Cu', CORE_NET
@@ -216,6 +253,8 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
         if name.endswith('_Cu.gbr'):
             coppers[name] = files[name]
 
+    refresh_cam(files, old_cam, work / 'base/cam')
+    coppers = {name: files[name] for name in coppers}
     board = pcb.LoadBoard(str(board_path))
     before = pcb.LoadBoard(str(previous))
     angles = [{row['id'] for row in off_angle_tracks(pcb_board, .002)} for pcb_board in (before, board)]
@@ -224,7 +263,13 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
         return {(r['layer'], r['net'], tuple(r['point_mm']), r['turn_deg']) for r in sharp_track_joins(candidate)}
 
     assert corners(board) <= corners(before)
-    if power_feed:
+    if raw_feed:
+        edits = {'changes': [{'xy_mm': at, 'net': name, 'layers': {layer_name: [old, new]}}
+                             for at, (name, old, new) in raw.LANDS.items()],
+                 'north_feeds': raw.inspect(board), 'off_angle_segment_counts': list(map(len, angles)),
+                 'sharp_joins': [len(corners(b)) for b in (before, board)],
+                 'cam_reimport': raw.verify_cam(coppers['CAM/x61_accel-In2_Cu.gbr'], board)}
+    elif power_feed:
         field = 'aux_2v5_feed' if aux_feed else 'core_1v1_feed'
         edits = {'changes': [], field: inspect_feed(board), 'off_angle_segment_counts': list(map(len, angles))}
     else:
@@ -278,7 +323,7 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     report['ring_screen'] = [next(r for r in e['board_copper_scenarios']
                                  if r['additional_tool_diameter_um'] == 32) for e in (old_envelope, envelope)]
     old_ring, new_ring = report['ring_screen']
-    if power_feed:
+    if power_feed and not raw_feed:
         assert new_ring['via_annular_ring'] == old_ring['via_annular_ring']
     else:
         assert new_ring['via_annular_ring'][0]['type_vii_count'] < old_ring['via_annular_ring'][0]['type_vii_count']
@@ -305,7 +350,10 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     files[f'Coupon/{NAME}.zip'] = coupon
     files['Drawings/A3-NTC-C2-section-map.png'] = image
     files['Drawings/A3-NTC-compensated-hole-spacing.svg'] = render_map(board, rows, envelope)
-    if power_feed:
+    if raw_feed:
+        drawing, proof = 'Drawings/A3-NTC-raw-feed.png', 'Checks/A3-NTC-raw-feed.json'
+        files[drawing] = raw.render(old_cam, files)
+    elif power_feed:
         name, title, bounds = (('aux-feed', 'Revised · 0.22 mm trace and three pours', '106.95 95.8 5.4 7.8')
                                if aux_feed else
                                ('core-feed', 'Revised · 0.80 mm trace and two pours', '114.4 97.2 4.6 7.0'))
@@ -334,9 +382,10 @@ if __name__ == '__main__':
     variant.add_argument('--inner-signal', action='store_true', help='Apply the later three-site signal-layer revision')
     variant.add_argument('--aux-feed', action='store_true', help='Replace the In5 AUX_2V5 variable-width feed')
     variant.add_argument('--core-feed', action='store_true', help='Replace the central In2 CORE_1V1 variable-width feed')
+    variant.add_argument('--raw-feed', action='store_true', help='Rework north In2 RAW_2V5 and U9 supply lands')
     args = cli.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     assert args.baseline.resolve() != args.output.resolve()
     build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve(),
-          inner_signal=args.inner_signal, aux_feed=args.aux_feed, core_feed=args.core_feed)
+          inner_signal=args.inner_signal, aux_feed=args.aux_feed, core_feed=args.core_feed, raw_feed=args.raw_feed)

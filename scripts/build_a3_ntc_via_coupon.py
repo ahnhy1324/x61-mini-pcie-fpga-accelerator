@@ -62,7 +62,10 @@ def product_samples(native, files, drill):
         site = verify(cam)
         assert site['product_SMT_land'] == section['SMT lands']
         assert site['design_bore_mm'] == float(section['nominal bore mm'])
-        rows[label] = dict(site, limiting_layer=section['limiting layer'], capped=True)
+        limits = [name for name, land in zip(COPPER, site['lands_mm'], strict=True)
+                  if land == min(site['lands_mm'])]
+        assert section['limiting layer'] in limits
+        rows[label] = dict(site, limiting_layer=section['limiting layer'], minimum_land_layers=limits, capped=True)
     for label, source in (('O15', 'L15'), ('O20', 'L20')):
         rows[label] = dict(rows[source], capped=False, control_for=source)
 
@@ -211,8 +214,12 @@ def render_map(cam, rows, pairs):
             extension = .60 / hypot(dx, dy)
             axis += (f'<path d="M{ax-dx*extension:.4f} {-ay-dy*extension:.4f} '
                      f'L{bx+dx*extension:.4f} {-by+dy*extension:.4f}"/>')
+    def layer_label(row):
+        layers = row['minimum_land_layers']
+        return 'all layers' if len(layers) == len(COPPER) else ' + '.join(name.split('.')[0] for name in layers)
+
     rows_svg = ''.join(f'<text x="980" y="{196+i*33}">{label}   {row["design_bore_mm"]:.3f} / '
-                       f'{min(row["lands_mm"]):.3f}     {row["limiting_layer"]}</text>'
+                       f'{min(row["lands_mm"]):.3f}     {layer_label(row)}</text>'
                        for i, (label, row) in enumerate(rows.items()))
     pairs_svg = ''.join(f'<text x="980" y="{495+i*33}">{label}   {pair["illustrative_tool_edge_gap_mm"]:.6f} mm</text>'
                         for i, (label, pair) in enumerate(pairs.items()))

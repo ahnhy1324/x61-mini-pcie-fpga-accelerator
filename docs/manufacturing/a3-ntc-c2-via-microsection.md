@@ -10,11 +10,11 @@ Four replicas in each row use the same design bore and all eight land diameters 
 | --- | --- | --- | ---: | --- |
 | L15 | (102.000, −86.550) | GND, TP11.1 | 0.150 | 0.390 / 0.390 / 0.350 / 0.386 / 0.350 / 0.386 / 0.390 / 0.390 |
 | R15 | (114.188, −95.200) | JTAG_ISOLATE_N, U19.4 | 0.150 | 0.390 on all eight layers |
-| L20 | (103.112, −76.850) | LED_PG_K, U9.4 | 0.200 | 0.440 / 0.436 / 0.400 / 0.436 / 0.436 / 0.436 / 0.436 / 0.430 |
+| L20 | (103.350, −111.787) | PERST_1V8_N, U7.4 | 0.200 | 0.440 / 0.436 / 0.436 / 0.400 / 0.436 / 0.436 / 0.400 / 0.440 |
 | R20 | (128.980, −94.064) | GND, C151.2 | 0.200 | 0.440 on all eight layers |
 | O15 / O20 | See L15 / L20 | Open controls | 0.150 / 0.200 | See L15 / L20 |
 
-The limiting rings occur at In2 and In4 for L15 and at In2 for L20. The Ø0.182 and Ø0.232 mm tools leave a centered ring of 84 µm at these layers. The product screen gives 64.0 µm at L15 and 63.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
+The limiting rings occur at In2 and In4 for L15 and at In3 and In6 for L20. The Ø0.182 and Ø0.232 mm tools leave a centered ring of 84 µm at these layers. The product screen gives 64.0 µm at L15 and 63.5 µm at L20 after the 20 µm loss budget and CAM coordinate rounding. Return the actual annular ring, measurement reference and tolerances for the product. The isolated coupon covers section geometry, with diagonal escapes to optical and electrical probes and a Ø0.30 mm top mask opening on the capped sites. Check the actual SMT land overlap and neighboring copper in the product CAM.
 
 ## Drill-web sections
 

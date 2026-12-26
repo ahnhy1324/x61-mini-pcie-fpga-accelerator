@@ -7,23 +7,23 @@
       "Hardware/Card/filters.kicad_sch": "aeb1d9fef5962b235346590947f47b222cde22dd49e2785527240f1faa6f4206",
       "Hardware/Card/fpga_supply.kicad_sch": "9e0fd4e00b85436982ae8686d6d470c8e0758ae2b5e3de88b46b61faee420cae",
       "Hardware/Card/power.kicad_sch": "8736c324f58c066faa08ecabd59e0e959d18e406548f5c8ab204f9bccf6fe0ab",
-      "Hardware/Card/power_kelvin.kicad_sch": "b05e3df17d961260bb54b7eb227d13b054316556c55131a0f5c7fd46f4fc23ec",
-      "Hardware/Card/power_sense_analog.kicad_sch": "3833bcf9c4262beeb221626e1b2e0956e7202b28426bd087de3c3d9f2a3476c5",
-      "Hardware/Card/power_sense_main.kicad_sch": "a329bfad86dfe6e02668e8062c0ec93f73e1a33a6ee6bfbc2c68630ad2ce3260",
-      "Hardware/Card/power_sequence.kicad_sch": "6427c96d564057767183cf4ed716329bac57f8f3d326d252805569851e4be797",
+      "Hardware/Card/power_kelvin.kicad_sch": "0f7f72112ad31bc9df4c4778407e05384617ce368ce72123b523e9d6dc3ebeef",
+      "Hardware/Card/power_sense_analog.kicad_sch": "3f9506fb4349100eced4901bfb62ebc79fded32d4c6c2d81522b3801dcd1ebbd",
+      "Hardware/Card/power_sense_main.kicad_sch": "ea476694e302c19421a86862873514e608e39dc297877ee143771471f68df7be",
+      "Hardware/Card/power_sequence.kicad_sch": "06e7e923cdd0ec3095183e3a86a3d6ad457957d28918e9bdb657028856b40a1b",
       "Hardware/Card/source_selection.kicad_sch": "1ef64578e4d79ab4f773b3cfcdd3c5fd0bbe670af8322c104942df63344badd9",
       "Hardware/Card/sym-lib-table": "a3cdf913a41e3870e0a52b77d573236735fe00192883a9778f95dc181f65b55d",
-      "Hardware/Card/thermal_window.kicad_sch": "2ca5907763b70fd7b21d048ae36874971fa430736624ad945b98df8e975121ef",
+      "Hardware/Card/thermal_window.kicad_sch": "56cfe368603f0d947bd167ea548eade815b1fb08ed2dc0c86888cc82f25d995e",
       "Hardware/Card/unused_io.kicad_sch": "a9f973126e3cb9cbb70035ab0def7fe0aa0ef827d642e82b1f8a60a5a66c2d01",
       "Hardware/Card/unused_io_2.kicad_sch": "60987ab6e9957be8f0afbae094e62fd873b491620e72b8502a2f8b7b9c089b37",
       "Hardware/Card/usb_bridge.kicad_sch": "ea851203004e5cb72c1ed00f081040b965828b411d42076bf4cdd9fe84617294",
       "Hardware/Card/usb_jtag.kicad_sch": "4ff4ea92cfbb9499439018cc2a2c393425ef833d5e846de366fdd02146203902",
       "Hardware/Card/usb_port.kicad_sch": "90afab26e03f2b2b303c4e7cd876d5932c3a6f402d34cae9a8ae59c1e1b96ef6",
-      "Hardware/Card/x61_accel.kicad_sch": "8ea0788f8759a3a957900a0a53a8a70a6cff41cd70032e8eebb31c8e8af2dc43",
+      "Hardware/Card/x61_accel.kicad_sch": "ef3f8a36a57cc8c785c468ba040770f746e21bf4674c6a4ae63599a2605c94e5",
       "Hardware/Card/x61_fpga.kicad_sym": "edb898e281bb266c7b06c5d8eb8b2605ccecba2ac0b177065db66fdb10f1289a",
       "Hardware/Card/x61_hw.kicad_sym": "b610613d8dbe19cde8edb7ff4c832504aaa85897e3466e0f789d16df15b6d2d5"
     },
-    "pcb_sha256": "6fab4f886613bb495c17f6b16cb545d691011e108a484c86d0385d2bd03c03d5",
+    "pcb_sha256": "252835d78fe83b6103cdb3a206af0a9fac1861ce6ce25f43b57c1de0f9fc2235",
     "net_membership_sha256": "366938c4f779b305ce676212911c1eb2228db84dea7dfb273d4364a978179e1f",
     "net_count": 429,
     "netlist_source": "A3-NTC-FIRST-ARTICLE-RFQ.zip:Checks/net.xml",
@@ -953,6 +953,13 @@
         "JH2.15",
         "R5.1"
       ],
+      "C_DET_WAKE": [
+        "JH2.14",
+        "R15.1",
+        "R4.2",
+        "TP6.1",
+        "U2.4"
+      ],
       "C_CLK_P": [
         "JC1.A13",
         "JH2.4"
@@ -998,22 +1005,9 @@
         "TP2.1",
         "U3.4"
       ],
-      "M_CLK_P": [
-        "JH1.4",
-        "JM1.13"
-      ],
-      "M_CLK_N": [
-        "JH1.5",
-        "JM1.11"
-      ],
       "M_CLKREQ_N": [
         "JH1.15",
         "JM1.7"
-      ],
-      "M_DUT_WAKE_N": [
-        "JM1.1",
-        "R16.2",
-        "U1.2"
       ],
       "M_DET_WAKE": [
         "JH1.14",
@@ -1022,17 +1016,23 @@
         "TP3.1",
         "U1.4"
       ],
+      "M_CLK_P": [
+        "JH1.4",
+        "JM1.13"
+      ],
+      "M_CLK_N": [
+        "JH1.5",
+        "JM1.11"
+      ],
+      "M_DUT_WAKE_N": [
+        "JM1.1",
+        "R16.2",
+        "U1.2"
+      ],
       "C_DUT_WAKE_N": [
         "JC1.B11",
         "R17.2",
         "U2.2"
-      ],
-      "C_DET_WAKE": [
-        "JH2.14",
-        "R15.1",
-        "R4.2",
-        "TP6.1",
-        "U2.4"
       ],
       "C_SENSE_ENABLE": [
         "R65.1",
@@ -1092,6 +1092,11 @@
         "U21.2",
         "U7.14"
       ],
+      "PI5V_M": [
+        "JH1.1",
+        "JH1.2",
+        "R2.1"
+      ],
       "GND": [
         "C12.2",
         "C29.2",
@@ -1110,11 +1115,6 @@
         "U2.3",
         "U21.3",
         "U6.6"
-      ],
-      "PI5V_M": [
-        "JH1.1",
-        "JH1.2",
-        "R2.1"
       ],
       "C_12V": [
         "JC1.A2",
