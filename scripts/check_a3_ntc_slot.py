@@ -474,7 +474,8 @@ def network(mesh, b1, area, pins, rc, use_b1):
     k = np.array(copper[VIN]["sense_mOhm"]["NT8.1"]) * 0.001
     rig = b1["meshes"][str(area)]
     b = np.array(rig["R7_to_JM1_mOhm"]) * 0.001 if use_b1 else np.zeros((8, 8))
-    local = B_LOCAL if use_b1 else np.zeros(3)
+    local = np.asarray(b1.get("local_ports_A", B_LOCAL)) if use_b1 else np.zeros(3)
+    assert b.shape == (5 + len(local),) * 2 and min(local) >= 0
     path = B1_SHUNT + 0.001 * (rig["JP1_to_R7_mOhm"] + b1["ground_budget_mOhm"]) if use_b1 else 0
     ix = [FINGERS.index(i) for i in pins]
     # One voltage equation per mated contact and one current balance. The same

@@ -65,6 +65,17 @@ def check_package_sheets(sheet_index, key, expected_count, native, directory, pd
 
 
 def write_index(data):
+    bench = REVIEW / 'b1-cem-release-timer'
+    proof = read(ROOT / 'docs/data/b1-12-mini-delay.json')
+    with zipfile.ZipFile(bench / 'B1.12-MINI-DELAY.zip') as delay:
+        if json.loads(delay.read('Verification/B1.12.json')) != proof:
+            raise ValueError('B1.12 review and package calculations differ')
+        if any(proof[k] for k in ('erc','drc','unconnected','parity')) or proof['fitted'] != proof['step']['count']:
+            raise ValueError('Check B1.12 routing and assembly')
+        for image in ('B1.12-top.png','B1.12-Mini-delay.png'):
+            if delay.read('Review/'+image) != (bench/image).read_bytes():
+                raise ValueError('Rebuild B1.12 artwork')
+    data['bench12'] = proof['comparison']
     sheet_index = read(REVIEW / 'data/schematics.json')
     ntc_dir = REVIEW / 'a3-ntc-push-pull'
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
@@ -113,6 +124,8 @@ def write_index(data):
             ):
                 if ramp.read(member) != (ROOT / path).read_bytes():
                     raise ValueError(f'RAMP R2 material changed, rebuild package for {path}')
+            if power['timing']['completion']['very_slow']['end_example_ms'] != data['bench12']['timing']['R2_ms']:
+                raise ValueError('Recalculate the B1.12 cold-start window for this card')
             data['ntcRamp']={k:power[k] for k in ('startup','timing','split','sweep','capacitors')}
             for ext in ('-top.png','-bottom.png','.svg'):
                 if ramp.read('Drawings/'+('RAMP.svg' if ext=='.svg' else ext[1:]))!=(ntc_dir/('A3-NTC-RAMP'+ext)).read_bytes():

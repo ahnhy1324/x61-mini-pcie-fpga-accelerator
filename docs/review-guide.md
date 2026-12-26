@@ -1,5 +1,7 @@
 # 통합 설계 검토 화면 안내
 
+[최신 B1.12 지그와 R2](../review/index.html#b1-delay)에서 전원 상승 기울기·훈련 시간·충전 조건을 바꿉니다. 지그 ZIP의 단일 PDF는 2쪽에서 U3, 7쪽에서 U6와 U23을 확인합니다. [전류 한도와 계측 절차](manufacturing/b1-12-mini-delay.md)를 함께 확인하세요. 아래 B1.11 선택기는 이전 설계 비교용입니다.
+
 [B1.11 회로도 선택기](../review/index.html#b1-11-cem-release)에서 지그 통합 1.5 nF와 시험 10 nF를 선택하면 같은 쪽의 회로도와 PDF·ZIP 링크가 함께 바뀝니다. 7쪽은 U6와 C12, 2쪽은 U3와 소켓 리셋, 8쪽은 일반 PCIe 리셋입니다. [측정 위치 그림](../review/index.html#b1-mini-startup)을 눌러 상면 부품과 패드를 확대할 수 있습니다.
 
 [설계 검토 화면](../review/index.html)은 가속카드 **A3**와 인터페이스 벤치 **B1**의 회로도·실제 3D·Gerber 재읽기·기구 조립 자료를 모은 로컬 검토 화면입니다. 저장소를 받은 뒤 `review/index.html`을 브라우저에서 엽니다. 다른 컴퓨터로 옮길 때 `review`, `docs`, `hardware`의 상대 위치를 유지합니다. 외부 출처 링크만 인터넷 연결이 필요합니다.

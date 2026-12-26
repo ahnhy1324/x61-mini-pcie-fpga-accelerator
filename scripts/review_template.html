@@ -121,7 +121,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-ramp">최신 A3 R2</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-ramp">최신 A3 R2</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-labelledby="r2-head">
 <h2 id="r2-head">최신 설계 · A3 NTC-RAMP R2</h2>
@@ -131,7 +131,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div class="r2-summary">
 <div><small>5번 시트 · C24</small><strong>22 → 15 µF</strong><span id="aux-c24"></span></div>
 <div><small>15번 시트 · C147</small><strong>2.2 → 1 nF</strong><span id="aux-ct2"></span></div>
-<div><small>지그 · 빠른 충전 가정</small><strong id="aux-fast"></strong><span>접점당 75 mΩ · 효율 75%</span></div>
+<div><small>B1.12 · 빠른 충전 가정</small><strong id="aux-fast"></strong><span>접점당 75 mΩ · 효율 75%</span></div>
 </div>
 <a href="a3-ntc-push-pull/A3-NTC-RAMP-locations.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-RAMP-locations.svg" alt="카드 하면에서 본 C147, C24 및 선택 교체용 R173 위치. USB-C는 위, 골드핑거는 아래"></a>
 <div class="ramp-views">
@@ -140,20 +140,42 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <a href="a3-ntc-push-pull/A3-NTC-RAMP.svg" target="_blank" rel="noopener"><img src="a3-ntc-push-pull/A3-NTC-RAMP.svg" alt="U46 전원 전후와 게이트의 거버 확대. 좌표는 모두 상면 기준"></a>
 <p class="slot-status slot-warn">R180을 316 kΩ으로 변경했습니다. 두 가지 스위치 저항 조건에서 각각 576개 조합을 계산했습니다. 복귀 여유는 최소 2.20 mV, 부하 제거 때 상한 여유는 최소 2.26 mV입니다. 스위치 상승 시간과 직류 전압은 아직 실측하지 않았습니다.</p>
+<div id="b1-delay" style="scroll-margin-top:96px">
+<h3>최신 지그 · B1.12 Mini 전원과 리셋</h3>
+<p>Pi 5와 3.3 V 전용 Mini 카드를 연결합니다. U6가 전원을 확인한 뒤 U23이 해제를 늦춥니다. Pi가 리셋을 걸면 U3에 직접 전달됩니다. X61 슬롯에는 이 회로가 없습니다.</p>
+<div class="card-note"><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>지그 KiCad · 10장 PDF · STEP · CAM · 실장 파일</a><a href="../docs/manufacturing/b1-12-mini-delay.md">회로와 측정 절차</a><a href="../docs/data/b1-12-mini-delay.json">검사 수치</a></div>
+<div class="ramp-views">
+<figure><a href="b1-cem-release-timer/B1.12-Mini-delay.png"><img src="b1-cem-release-timer/B1.12-Mini-delay.png" alt="실제 Gerber의 R27.2와 R72.1, U3 신호 경로, 측정 좌표"></a><figcaption>Gerber · 황색은 U6 출력, 청록색은 지연 후 U3 입력입니다. 두 신호의 하면 배선도 상면에서 본 방향으로 겹쳤습니다.</figcaption></figure>
+<figure><a href="b1-cem-release-timer/B1.12-top.png"><img src="b1-cem-release-timer/B1.12-top.png" alt="U6 옆의 U23, C31과 R69부터 R72까지의 실장 위치"></a><figcaption>KiCad 3D · R69로 지연을 조정합니다. C12는 1.5 nF를 유지합니다. U23 기동이 끝날 때 입력이 이미 HIGH면 지연이 생략될 수 있습니다.</figcaption></figure>
+</div>
+<div class="slot-form">
+<label>R28.1의 3.003 V 통과 이후 기울기<select id="aux-rise12"><option value="aligned">문턱 시각 일치</option><option value="10" selected>10 mV/ms</option><option value="3">3 mV/ms</option><option value="2">2 mV/ms</option></select></label>
+<label>링크 훈련 시간 가정<select id="aux-train12"><option value="0">0 ms · 해제만 확인</option><option value="20" selected>20 ms</option><option value="40">40 ms</option></select></label>
+<label>R2의 충전 조건<select id="aux-load12"><option value="fast_75">빠른 상승 · 75%</option><option value="fast_70" selected>빠른 상승 · 70%</option><option value="three_quarters_70">상승 1.431 ms · 70%</option><option value="overlap_75">두 단계 중첩 · 75%</option></select></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small>지그 PERST# 해제 범위</small><strong id="aux-range12"></strong><span>U6 문턱과 두 타이머 오차 반영</span></div>
+<div><small>R2 계산 후 이른 해제까지</small><strong id="aux-early12"></strong><span>카드 기동 94.111 ms 가정</span></div>
+<div><small>늦은 해제와 훈련 후 남는 시간</small><strong id="aux-late12"></strong><span>Pi 자체 해제 후 200 ms 기준</span></div>
+<div><small>지그 포함 입력 전류 추정</small><strong id="aux-peak12"></strong><span>R7 한도 500 mA · 접점당 75 mΩ</span></div>
+</div>
+<p id="aux-verdict12" class="slot-status" aria-live="polite"></p>
+<p class="muted small">R28.1에서 3.003 V를 지날 때 Pi 두 입력이 HIGH이고 카드 전원도 유효하다고 가정했습니다. 빠른 상승은 U46 0.954 ms, 모든 조건은 용량 +20%입니다. 지그 전원과 Pi가 따로 기동하면 세 입력 중 마지막 신호를 기준으로 측정합니다.</p>
+</div>
 <div id="aux-start">
 <h4>초기화와 호스트 리셋 해제 시점 비교</h4>
 <p>첫 행은 C140·C143·C146이 1 nF였을 때의 비교값입니다. AUX와 RAMP R2는 모두 330 pF입니다. C147은 NTC-AUX에서 2.2 nF, RAMP R2에서 1 nF입니다. 아래 시간은 슬롯 전원이 유효해진 뒤 5.42 Mbit 전송과 초기화 33 ms를 더한 계산 예입니다.</p>
 <div class="slot-form">
-<label>호스트 비교 시점<select id="aux-host"><option value="100">전원 인가 후 100 ms</option><option value="aligned_control">B1 기본 1.5 nF</option><option value="aligned_trial" selected>B1 시험 10 nF</option><option value="slow_ramp_trial">B1 시험 · 느린 입력</option><option value="prepowered_control">B1 기본 · 카드 먼저 인가</option><option value="mini_spec_example">Mini 조기 해제 예</option></select></label>
-<label>리셋 기준<select id="aux-window"><option value="0">PERST# 해제</option><option value="20" selected>PERST# 해제 +20 ms</option></select></label>
+<label>호스트 비교 시점<select id="aux-host"><option value="100">전원 인가 후 100 ms</option><option value="aligned_control">B1.11 기본 1.5 nF</option><option value="aligned_trial">B1.11 시험 10 nF</option><option value="b12" selected>B1.12 · 문턱 시각 일치</option><option value="b12_ramp">B1.12 · 10 mV/ms</option><option value="slow_ramp_trial">B1.11 시험 · 느린 입력</option><option value="prepowered_control">B1.11 기본 · 카드 먼저 인가</option><option value="mini_spec_example">Mini 조기 해제 예</option></select></label>
+<label>리셋 기준<select id="aux-window"><option value="0" selected>PERST# 해제</option><option value="20">PERST# 해제 +20 ms</option></select></label>
 <div><strong id="aux-deadline"></strong></div>
 </div>
 <div id="aux-compare" aria-live="polite"></div>
 <p class="slot-status" id="aux-time"></p>
-<h4>충전 순서와 효율에 따른 입력 전류</h4>
+<h4>이전 B1.11 및 X61 · 충전 순서와 효율에 따른 입력 전류</h4>
 <p>이전 시험판 NTC-AUX는 52.6 µF를 동시에 충전합니다. RAMP R2는 U46으로 20 µF와 25.6 µF를 나눠 충전합니다. AUX 부하를 120 mA로 가정합니다.</p>
 <div class="slot-form">
-<label>전원 입력<select id="aux-feed"><option value="B1">B1 · 55 mΩ</option><option value="B1_75" selected>B1 · 75 mΩ</option><option value="CN10">X61 가정 · 3.003 V</option></select></label>
+<label>전원 입력<select id="aux-feed"><option value="B1">B1.11 · 55 mΩ</option><option value="B1_75" selected>B1.11 · 75 mΩ</option><option value="CN10">X61 가정 · 3.003 V</option></select></label>
 <label>용량과 상승 시간<select id="aux-speed"><option value="nominal">명목 · 전형값</option><option value="plus20">+20% · 전형값</option><option value="rapid">+20% · 시간 75%</option><option value="half_time">+20% · 스위치 50%</option></select></label>
 <div id="aux-slew"></div>
 </div>
@@ -625,11 +647,35 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
  const ramp=review.ntcRamp,ct=ramp.startup.timer.CT2,caps=ramp.capacitors;
  e('c24').textContent='여유 반영 추정값 '+caps.candidates[caps.C24].screen_uF.toFixed(2)+' µF';
  e('ct2').textContent='기존 계산 대비 '+ct.earlier_than_AUX_ms.toFixed(2)+' ms 단축';
- e('fast').textContent=ramp.split.sources.B1_75.half_time.split_peak_mA.toFixed(1)+' / 500 mA';
+ const bench12=review.bench12;
+ const updateBench12=()=>{
+   const timing=bench12.timing.from_3p003V_by_ramp_mV_per_ms[e('rise12').value];
+   const head=timing.latest_to_200ms-Number(e('train12').value);
+   const point=bench12.per_mesh_mm2['0.02'][e('load12').value];
+   const diff=500-point.total_mA;
+   const field=(key,v,flag)=>{
+     const node=e(key+'12');
+     node.textContent=v;
+     node.style.color=flag?'#aa3219':'';
+   };
+   field('range',timing.ready_ms.map(v=>v.toFixed(2)).join('–')+' ms',false);
+   field('early','+'+timing.earliest_minus_R2_ms.toFixed(2)+' ms',false);
+   field('late',(head>=0?'+':'')+head.toFixed(2)+' ms',head<=0);
+   field('peak',point.total_mA.toFixed(1)+' mA',diff<=0);
+   field('verdict','Pi 대기 시간은 '+Math.abs(head).toFixed(2)+' ms'+(head>0?' 남습니다. ':' 부족합니다. ')+
+     (diff>0?'R7 한도까지 '+diff.toFixed(1)+' mA 남습니다. ':'R7 한도를 '+Math.abs(diff).toFixed(1)+' mA 초과합니다. ')+
+     'R28.1 추정 전압은 '+point.R28_V.toFixed(3)+' V입니다. 전류 제한을 유지하고 R27.2와 R72.1의 첫 상승을 확인합니다.',false);
+   e('verdict12').classList.toggle('slot-warn',head<=0||diff<=0);
+ };
+ for(const key of ['rise12','train12','load12'])e(key).addEventListener('change',updateBench12);
+ updateBench12();
+ e('fast').textContent=bench12.per_mesh_mm2['0.02'].fast_75.total_mA.toFixed(1)+' / 500 mA';
  const changeTime=()=>{
    const s=review.ntcTrim.startup,t=s.timer,host=e('host').value,absolute=host==='100';
    e('window').disabled=absolute;
-   const limit=absolute?100:ramp.timing.release_ms[host]+Number(e('window').value);
+   const byRate=bench12.timing.from_3p003V_by_ramp_mV_per_ms;
+   const release=host==='b12'?byRate.aligned.ready_ms[0]:host==='b12_ramp'?byRate['10'].ready_ms[0]:ramp.timing.release_ms[host];
+   const limit=absolute?100:release+Number(e('window').value);
    e('deadline').textContent='비교선 '+limit.toFixed(2)+' ms';
    const end=t.plus_full_33ms_ms.at(-1);
    bars('compare',[['기존 1 nF',end+s.vs_1nF_ms],['AUX 330 pF',end],['RAMP 전형',review.ntcRamp.timing.completion.typ.end_example_ms],['RAMP 지연',review.ntcRamp.timing.completion.very_slow.end_example_ms]],limit,Math.max(110,limit*1.04),'ms');
