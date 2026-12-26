@@ -8,6 +8,8 @@
 
 [B1.2 기준 벤치 항목](../review/index.html#overview)에서 [제작·조립 검토 ZIP](../review/b1-cam-assembly-rfq.zip)과 Mini·일반 PCIe 조립 STEP을 엽니다. 캐리어 ZIP에는 43개 구매 BOM과 SMT·관통홀 실장 좌표, 같은 PCB의 제조·검사 원본이 들어 있습니다. [REFCLK 위치 확대](../review/assets/artwork/bench/b1-refclk-probe-locations.png)
 
+[NTC 제조 출력 보기](../review/index.html#ntc-cam)에서 Gerber 15개와 PTH·NPTH 두 파일을 고를 수 있습니다. 개별 레이어는 상면에서 투시한 방향입니다. CAD와 Gerber를 나란히 놓은 양면 그림은 해당 면에서 본 방향으로, 같은 24.20 mm 간격의 체결홀에 맞췄습니다. U1 확대도의 청록색 원은 KiCad 랜드 외곽이고, 작은 밝은 원은 마스크 개구입니다. 도금 홀과 슬롯은 보라색으로 구분합니다.
+
 ## 화면에서 확인하는 순서
 
 1. 전체 현황의 보드 리비전, DRC와 미연결 결과를 읽습니다. DRC 0과 배선 완료는 서로 다른 검사입니다.
@@ -65,6 +67,19 @@ A3는 과거 raw PG만 사용하던 전원 사슬을 정밀 감시기와 별도 
 | `review/assets/` | PDF 페이지, 실제 3D, CAM 재읽기·CAD 비교 이미지 |
 
 현행 A3 NTC와 B1.11을 편집할 때는 해당 ZIP을 풀고 그 안의 `.kicad_pro`를 엽니다. A3 NTC는 `Hardware/Card/x61_accel.kicad_pro`를 사용합니다. [A3 NTC 편집 원본](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 편집 원본](../review/b1-cem-release-timer/B1.11-CEM-RELEASE-ENGINEERING.zip)
+
+## NTC 아트웍 재생성
+
+KiCad 9 Python에서 `scripts/reinforce_a3_ntc_padstacks.py`의 `--raw-feed`와 `--jtag`는 각각 해당 수정 직전의 견적 ZIP을 입력으로 받습니다. 기존 수정이 들어간 보드에 같은 변경을 반복하지 않습니다. 아래 명령은 현행 ZIP에서 판독 그림만 다시 만들 때 사용합니다. KiCad Python의 Gerbonara, Shapely, resvg-py 환경이 필요합니다.
+
+```powershell
+$KiCadPython = 'C:\Program Files\KiCad\9.0\bin\python.exe'
+$Package = 'review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip'
+& $KiCadPython scripts/render_a3_ntc_review.py $Package build/ntc-review-check.zip
+python scripts/build_review.py --refresh-index
+```
+
+첫 명령의 후보 ZIP과 기판·도면을 대조한 뒤 배포본을 갱신합니다. 두 번째 명령은 배포 ZIP에서 회로도, 3D, 17개 레이어, U1 좌표 대조와 비아 검토표를 불러옵니다.
 
 ## 재생성
 

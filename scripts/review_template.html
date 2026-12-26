@@ -15,6 +15,14 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 @media(min-width:1550px){.viewer img{height:370px}}@media(max-width:1050px){.viewers{grid-template-columns:1fr 1fr}.viewer:last-child{grid-column:1/-1}.viewer:last-child img{height:420px}.bottom-panes{grid-template-columns:1fr}.mini-images img{height:155px}.sectionhead{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr);gap:12px}.metric:nth-child(2){border:0}}
 @media(max-width:650px){header{padding:22px 18px}header .bar{align-items:flex-start;flex-direction:column;gap:10px}h1{font-size:23px}main{padding:18px}nav{padding:0 18px;gap:18px;overflow:auto;white-space:nowrap;font-size:12px}.summary,.viewers,.issues,.downloads{grid-template-columns:1fr}.viewer:last-child{grid-column:auto}.viewer img,.viewer:last-child img{height:320px}.mini-images img{height:170px}.sectionhead{gap:12px}.tablebar{flex-wrap:wrap}.tablebar input{flex-basis:100%}.modalbar{gap:5px;padding:8px}.modalbar strong{max-width:50%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.modalbar button{padding:5px 8px}}
 @media print{nav,.project-tabs,.segmented,.tablebar,dialog,.toolbutton{display:none!important}body{background:white;font-size:10px}header{padding:15px;color:#102e43;background:white;border-bottom:2px solid #102e43}header p{color:#405f74}header .eyebrow{color:#405f74}header h1{font-size:22px}main{padding:12px}.summary-card,.pane,.viewer,.issue{break-inside:avoid}.summary,.issues,.downloads{gap:10px}.mini-images img{height:130px}.viewer img{height:220px}.sectionhead h2{font-size:18px}.tablewrap{overflow:visible}.model-table-wrap{max-height:none}details:not([open]){display:none}a{color:#234c63}section{margin-bottom:18px}footer{font-size:9px}}
+#ntc-cam{scroll-margin-top:65px;flex-wrap:wrap;gap:10px}
+#ntc-cam+div.mini-images img{height:clamp(255px,29vw,390px)}
+#ntc-cam+div.mini-images figcaption{font-size:13px}
+#ntcArtworkView{min-width:140px}
+@media(max-width:650px){#ntc-cam{align-items:flex-start;flex-direction:column;padding:14px}
+#ntc-cam+div.mini-images{grid-template-columns:1fr}
+#ntc-cam+div.mini-images img{height:280px}
+#ntcArtworkView{min-width:110px}}
 </style>
 </head>
 <body>
@@ -44,6 +52,18 @@ dialog{border:0;border-radius:9px;padding:0;width:min(96vw,1800px);max-width:non
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-aux-feed.png">In5 AUX 2.5 V 일정 폭 배선과 포어</a><a href="../docs/pcb-trace-width-review.md#a3-ntc의-in5-aux-25-v-서쪽-인입">동박 이격과 부하별 전압 강하</a></div>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-core-feed.png">In2 코어 1.1 V 일정 폭 배선과 포어</a><a href="../docs/pcb-trace-width-review.md#a3-ntc의-in2-코어-11-v-중앙-인입">감시점과 FPGA 볼의 전압차</a></div>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-padstack-followup.png">In2·In4 충전 비아 네 곳의 제조 거버 전후</a><a href="../docs/manufacturing/a3-ntc-local-dfm.md#in2in4-후속-보강">좌표별 링과 배선 검증</a></div>
+<div class="intro" id="ntc-cam">
+<div><h3>NTC 초도판 동박과 가공 데이터</h3><p>상면에서 투시한 동일 좌표 · 확대하려면 그림을 선택하세요.</p></div>
+<div><label for="ntcArtworkView">Gerber 15개와 드릴 2종</label> <select id="ntcArtworkView"></select></div>
+</div>
+<div class="mini-images">
+<figure><img id="ntcArtworkImage" alt=""><figcaption id="ntcArtworkCaption"></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-BG381-registration.png" alt="U1 상면 랜드와 마스크·실크·드릴 좌표 대조" data-zoom="NTC · BG381 좌표 대조"><figcaption>U1 381볼 · 상면 동박과 마스크·실크·드릴 정합</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-jtag.png" alt="U16·R62와 C144의 하면 배선 수정 전후" data-zoom="NTC · JTAG와 타이밍 신호"><figcaption><a href="../docs/a3-track-angle-review.md">U16 중복 배선과 J2_TMS·C144 직각 수정 전후</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-hot-divider-copper.png" alt="U45 온도 비교기와 R173·R174 기준 분압" data-zoom="NTC · 온도 설정 저항"><figcaption>U45와 R173·R174 · 고온 차단 기준전압 배선</figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토할 Type VII 63곳의 위치" data-zoom="NTC · 충전 비아 63곳의 층별 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">3 mil 미달 위치 63곳 · 좌표, 부품 핀, 층별 계산값 CSV</a></figcaption></figure>
+<figure><img src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="TH1과 U1 온도 및 전원 허가 측정 위치" data-zoom="NTC · 열 보호 측정점"><figcaption><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">열 시험 · 온도와 전원 허가 측정점</a></figcaption></figure>
+</div>
 <details class="summary-card" id="a3-ntc-ftdi">
 <summary class="card-note">외부 USB 시험판의 FT232H 필터 옵션</summary>
 <div class="mini-images">
@@ -302,6 +322,14 @@ function showModel(){const p=bench,v=p.views[Number($('modelView').value)||0];se
 function showArt(){const p=bench,v=p.artwork[Number($('artworkView').value)||0];const mode=artMode==='cad'&&v?.cadPath?'cad':'gerber';const path=mode==='cad'?v.cadPath:v?.path;setImage('artworkImage',path,v?.label||'아트웍');$('artworkImage').style.background=mode==='cad'?'#25333d':'#f9fbfc';$('artworkCaption').innerHTML=escapeHTML(mode==='cad'?'KiCad PCB에서 직접 출력한 층입니다.':(v?.note||'실제 검토용 거버에서 재구성한 아트웍입니다.'))+(v?.file?link(v.file,'해당 제조 출력 파일'):'');$('artworkMode').innerHTML=(v?.cadPath?['gerber','cad']:['gerber']).map(m=>`<button data-artmode="${m}" class="${m===mode?'active':''}" aria-pressed="${m===mode}">${m==='gerber'?'거버 출력':'KiCad 원본'}</button>`).join('');document.querySelectorAll('#stack button').forEach(b=>b.classList.toggle('active',b.dataset.layer===v?.layer))}
 const cardSheets=review.currentA3Schematics;
 const cardArtwork=review.currentA3Artwork;
+function showNtcArtwork(){
+  const layer=review.ntcArtwork[Number($('ntcArtworkView').value)];
+  setImage('ntcArtworkImage',layer.path,'A3 NTC · '+layer.label);
+  $('ntcArtworkCaption').textContent=layer.label+' · NTC 초도판 제조 파일 재임포트';
+}
+options($('ntcArtworkView'),review.ntcArtwork,layer=>layer.label);
+$('ntcArtworkView').addEventListener('change',showNtcArtwork);
+showNtcArtwork();
 function wireSchematicViewer(prefix, project, defaultPage) {
   const select=$(prefix+'View');
   options(select,project.pages,page=>String(page.page).padStart(2,'0')+' · '+page.title);

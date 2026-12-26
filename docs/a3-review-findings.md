@@ -6,7 +6,7 @@
 
 | 항목 | 현행 결과와 실물 확인 범위 |
 | --- | --- |
-| P0-1 JTAG MUX | J2.3–6의 전용 넷은 각각 U16의 A측으로 이어진다. FPGA 쪽은 D측이고 TDO에 R59가 직렬로 들어간다. U16.13은 `JTAG_ISOLATE_N`이다. [최신 핀별 연결 검사](data/a3-ntc-fpga-balls.json) |
+| P0-1 JTAG MUX | J2.3–6의 전용 넷은 각각 U16의 A측으로 이어진다. FPGA 쪽은 D측이고 TDO에 R59가 직렬로 들어간다. U16.13은 `JTAG_ISOLATE_N`이다. [U16 중복 배선과 직각 수정](a3-track-angle-review.md) · [최신 핀별 연결 검사](data/a3-ntc-fpga-balls.json) |
 | P0-2 USB D− | R45의 포트쪽은 J3.A7·B7과 D4, 브리지쪽은 U11.6에 연결된다. 양쪽 모두 VBUS에서 분리됐다. [시트 11](../review/a3-ntc-push-pull/A3-NTC-schematics.pdf#page=11) |
 | P0-3 USB 1.5 A | TI 표 3에서 1.5 A는 OUT1/OUT2=L/H, 3 A는 L/L이다. U30은 OUT1(U12.7)과 `USB_PWREN_N`이 모두 LOW일 때 U31을 켠다. 외부 USB 단독에서 광고별 허가와 suspend를 계측한다. [TI GPIO 진리표](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12) · [외부 USB 전원 시험](manufacturing/a3-usb-first-article.md) |
 | P0-4 CAM | U1의 F.Cu·F.Mask·F.Paste에서 381개씩의 위치와 원형 개구를 KiCad와 대조했다. 15개 Gerber와 도금 홀·슬롯 661개, 비도금 홀 2개를 확인했다. [공정과 출력 대조](manufacturing/a3-ntc-first-article.md) |

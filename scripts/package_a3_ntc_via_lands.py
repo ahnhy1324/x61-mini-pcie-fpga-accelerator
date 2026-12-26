@@ -53,7 +53,7 @@ def identical_plot(data, old_data):
         for (polarity, first), (other, second) in zip(left, right))
 
 
-def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=()):
+def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=(), bottom_before=None):
     native = {xy(item.GetPosition()): item for item in board.GetTracks() if isinstance(item, pcb.PCB_VIA)}
     deltas = {tuple(row['xy_mm']): row['layers'] for row in edits['changes']}
     changed_layers = {name.replace('.', '_') for name in changed_inner_layers}
@@ -85,6 +85,9 @@ def verify_copper(board, native_cam, old_cam, edits, *, changed_inner_layers=())
         if file.endswith('.drl'):
             # The drill files are untouched down to Excellon coordinate and tool commands.
             assert drill_commands(data) == drill_commands(old_cam[file]), file
+        elif bottom_before is not None and file.endswith('-B_Cu.gbr'):
+            from shape_a3_ntc_jtag import verify_cam
+            report['B.Cu'].update(verify_cam(old_cam[file], data, bottom_before, board))
         elif file.endswith('.gbr') and not re.search(r'In[2-5]_Cu\.gbr$', file) and not any(
                 file.endswith(f'-{name}.gbr') for name in changed_layers):
             assert identical_plot(data, old_cam[file]), file
@@ -132,18 +135,31 @@ def package_silkscreen(trial, cam, destination, parent):
         assert check.testzip() is None and set(check.namelist()) == files.keys()
 
 
-def compare_environment(old, new):
+def compare_environment(old, new, *, ct_improvement=False):
     checks = ('switch_to_sensitive_clearance', 'sensitive_coplanar_ground_windows', 'kelvin_sense_paths',
               'saved_ground_planes', 'switching_nodes', 'local_ground_returns', 'connector_shell_ground')
     for name in checks:
         assert old[name] == new[name], name
     windows = []
+    improved = {}
     for a, b in zip(old['sensitive_reference_plane_windows'], new['sensitive_reference_plane_windows'], strict=True):
+        if ct_improvement and a['net'] == 'CT_CORE_GROUP' and a['signal_layer'] == 'B.Cu':
+            for name in ('net', 'signal_layer', 'reference_layer', 'raw_centerline_without_plane_mm',
+                         'centerline_gap_outside_explicit_launches_mm'):
+                assert a[name] == b[name], (a['net'], name)
+            assert a['raw_centerline_without_plane_mm'] == 0 and not improved
+            assert b['comparison_window_without_plane_mm2'] < a['comparison_window_without_plane_mm2']
+            assert b['comparison_window_coverage_fraction'] > a['comparison_window_coverage_fraction']
+            improved['CT_CORE_GROUP'] = {k: [a[k], b[k]] for k in (
+                'trace_length_mm', 'comparison_window_without_plane_mm2', 'comparison_window_coverage_fraction',
+                'raw_centerline_without_plane_mm')}
+            continue
         for name in ('net', 'signal_layer', 'reference_layer', 'comparison_window_without_plane_mm2',
                      'raw_centerline_without_plane_mm', 'centerline_gap_outside_explicit_launches_mm'):
             assert a[name] == b[name], (a['net'], name)
         windows.append((a['net'], a['signal_layer']))
-    return {'reference_window_metrics_same': len(windows),
+    assert bool(improved) == ct_improvement
+    return {**improved, 'reference_window_metrics_same': len(windows),
             'high_speed_reference_window_metrics_same': sum(net in HIGH_SPEED for net, _ in windows),
             'switch_to_sensitive_clearances_same': len(old['switch_to_sensitive_clearance'])}
 

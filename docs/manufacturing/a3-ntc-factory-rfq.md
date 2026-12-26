@@ -21,6 +21,8 @@ Quote the A3 NTC C2 coupon and inspection as separate line items. The nested `Co
 
 The L20/O20 witness now matches U7.4 at CAM (103.350, −111.787) mm. Both In3 and In6 have Ø0.400 mm lands there. Inspect both layers. Check the In2 RAW_2V5 feed at the USB-C shield and adjacent CC escape, including the 0.270 mm trace and the gap to the plated slot. Use the lower view of `Drawings/A3-NTC-raw-feed.png` for orientation.
 
+Use `Checks/A3-NTC-Type-VII-ring-screen.csv` and the corresponding map in `Drawings/` to review 63 filled sites. The table lists every affected layer and the maximum combined radial loss allowed by the example tools at 76.2 µm. Please provide your tooling and registration allowance. Keep the full 172-site fill schedule in `CAM/A3-via-in-pad.csv`. Check B.Cu USB_JTAG_SELECT between J2_TCK and JTAG_ISOLATE_N at CAM (126.04, −90.80) and (126.29, −90.05) mm for etch and drill compensation.
+
 The local In5 AUX_2V5 route has a 0.220 mm CAD width where it passes the GND via at CAM (108.450, −101.300) mm. The nominal spacing from the route copper to that Ø0.200 mm design bore is about 0.2355 mm. With the illustrative Ø0.232 mm tool it is about 0.2195 mm. Check the finished copper and isolation at this position when reviewing etch and drill compensation.
 
 Quote solder-mask registration, edge plating/bevel checks and impedance/TDR separately. The default fitted BOM uses R173 at 57.6 kΩ. If quoting an additional tuning population, identify R173 `RT0402BRD0771K5L` (71.5 kΩ) separately. Engineering will validate the thermal limits, laptop fit and PCIe enumeration on physical samples. The engineering thermal guide and blank capture files are in `Checks/`. This file set is for quotation and process review.

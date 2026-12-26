@@ -1,0 +1,422 @@
+{
+  "native": {
+    "ERC": 0,
+    "DRC": 0,
+    "unconnected": 0,
+    "parity": 0,
+    "sheets": 18
+  },
+  "changes": [],
+  "bottom_routes": [
+    {
+      "net": "J2_TMS",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          126.15,
+          92.4
+        ],
+        [
+          126.55,
+          92.4
+        ],
+        [
+          126.75,
+          92.6
+        ],
+        [
+          126.75,
+          93.95
+        ],
+        [
+          126.6,
+          94.1
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.135,
+      "foreign_design_drill_gap_mm": 0.25
+    },
+    {
+      "net": "JTAG_TCK",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          126.15,
+          92.0
+        ],
+        [
+          126.5,
+          92.0
+        ],
+        [
+          126.86,
+          91.64
+        ],
+        [
+          126.86,
+          90.86
+        ],
+        [
+          126.76,
+          90.76
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.14,
+      "foreign_design_drill_gap_mm": 0.24
+    },
+    {
+      "net": "USB_TCK_1V8",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          126.1,
+          91.6
+        ],
+        [
+          126.47,
+          91.23
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.218199,
+      "foreign_design_drill_gap_mm": 0.402279
+    },
+    {
+      "net": "USB_TMS_1V8",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          126.15,
+          92.8
+        ],
+        [
+          126.22,
+          92.8
+        ],
+        [
+          126.35,
+          92.93
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.25,
+      "foreign_design_drill_gap_mm": 0.431378
+    },
+    {
+      "net": "J2_TDI",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          124.45,
+          92.8
+        ],
+        [
+          125.02,
+          92.8
+        ],
+        [
+          125.14,
+          92.68
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.2,
+      "foreign_design_drill_gap_mm": 0.403198
+    },
+    {
+      "net": "J2_TDO",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          124.45,
+          91.6
+        ],
+        [
+          125.02,
+          91.6
+        ],
+        [
+          125.14,
+          91.72
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.2,
+      "foreign_design_drill_gap_mm": 0.403198
+    },
+    {
+      "net": "J2_TCK",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          125.9,
+          90.94
+        ],
+        [
+          126.04,
+          90.8
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.25,
+      "foreign_design_drill_gap_mm": 0.458112
+    },
+    {
+      "net": "USB_JTAG_SELECT",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          125.5,
+          90.95
+        ],
+        [
+          125.5,
+          90.618
+        ],
+        [
+          125.75,
+          90.368
+        ],
+        [
+          126.08,
+          90.368
+        ],
+        [
+          126.144,
+          90.432
+        ],
+        [
+          126.555,
+          90.432
+        ],
+        [
+          126.84,
+          90.147
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.131093,
+      "foreign_design_drill_gap_mm": 0.231086
+    },
+    {
+      "net": "USB_JTAG_SELECT",
+      "width_mm": 0.1,
+      "points_mm": [
+        [
+          128.3,
+          92.95
+        ],
+        [
+          128.75,
+          92.5
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.315957,
+      "foreign_design_drill_gap_mm": 0.791077
+    },
+    {
+      "net": "CT_CORE_GROUP",
+      "width_mm": 0.125,
+      "points_mm": [
+        [
+          125.53,
+          97.98
+        ],
+        [
+          126.17,
+          98.62
+        ],
+        [
+          126.615,
+          98.62
+        ],
+        [
+          126.72,
+          98.515
+        ]
+      ],
+      "foreign_copper_gap_mm": 0.305,
+      "foreign_design_drill_gap_mm": 0.579962
+    }
+  ],
+  "old_local_lines": 31,
+  "new_local_lines": 26,
+  "off_angle_segment_counts": [
+    393,
+    383
+  ],
+  "coordinate_tolerance_mm": 0.002,
+  "sharp_joins_removed": [
+    [
+      "B.Cu",
+      "CT_CORE_GROUP",
+      [
+        126.2,
+        98.65
+      ],
+      90.0
+    ],
+    [
+      "B.Cu",
+      "J2_TMS",
+      [
+        126.75,
+        94.05
+      ],
+      90.0
+    ]
+  ],
+  "remaining_sharp_joins": 0,
+  "gerber": {
+    "F.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In1.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In2.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In3.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In4.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In5.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "In6.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0
+    },
+    "B.Cu": {
+      "via_flashes": 657,
+      "expanded_lands": 0,
+      "bottom_lines_verified": [
+        1441,
+        1436
+      ],
+      "unchanged_flashes": 1327
+    }
+  },
+  "environment": {
+    "CT_CORE_GROUP": {
+      "trace_length_mm": [
+        5.6716252,
+        5.6467724
+      ],
+      "comparison_window_without_plane_mm2": [
+        0.0809839,
+        0.0563813
+      ],
+      "comparison_window_coverage_fraction": [
+        0.9818284,
+        0.9873627
+      ],
+      "raw_centerline_without_plane_mm": [
+        0.0,
+        0.0
+      ]
+    },
+    "reference_window_metrics_same": 60,
+    "high_speed_reference_window_metrics_same": 24,
+    "switch_to_sensitive_clearances_same": 113
+  },
+  "ring_screen": [
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.214,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 210,
+          "type_vii_count": 40
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 375,
+          "type_vii_count": 63
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 479,
+          "type_vii_count": 98
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 172
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 344,
+        "type_vii_count": 55
+      }
+    },
+    {
+      "additional_tool_diameter_um": 32,
+      "minimum_inner_hole_to_foreign_copper_mm": 0.214,
+      "inner_hole_to_foreign_copper": [
+        {
+          "minimum_gap_mm": 0.1524,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.1778,
+          "count": 0,
+          "type_vii_count": 0
+        },
+        {
+          "minimum_gap_mm": 0.2286,
+          "count": 210,
+          "type_vii_count": 40
+        }
+      ],
+      "via_annular_ring": [
+        {
+          "minimum_ring_mm": 0.0762,
+          "radial_process_loss_mm": 0.02,
+          "count": 375,
+          "type_vii_count": 63
+        },
+        {
+          "minimum_ring_mm": 0.1016,
+          "radial_process_loss_mm": 0,
+          "count": 479,
+          "type_vii_count": 98
+        },
+        {
+          "minimum_ring_mm": 0.127,
+          "radial_process_loss_mm": 0,
+          "count": 657,
+          "type_vii_count": 172
+        }
+      ],
+      "via_annular_ring_finished_outer_bore": {
+        "minimum_ring_mm": 0.0762,
+        "radial_process_loss_mm": 0.02,
+        "count": 344,
+        "type_vii_count": 55
+      }
+    }
+  ]
+}

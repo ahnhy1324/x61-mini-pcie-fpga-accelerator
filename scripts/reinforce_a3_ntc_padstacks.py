@@ -30,6 +30,7 @@ from stage_a3_ntc_dfm_margin import stage
 from shape_a3_ntc_aux_feed import NET as AUX_NET, stage as stage_aux_feed, inspect as inspect_aux_feed
 from shape_a3_ntc_core_feed import NET as CORE_NET, stage as stage_core_feed, inspect as inspect_core_feed
 import shape_a3_ntc_raw_feed as raw
+import shape_a3_ntc_jtag as mux
 from gerbonara import GerberFile
 from gerbonara.graphic_objects import Flash, Line, Region
 from gerbonara.utils import MM, Tag
@@ -204,7 +205,8 @@ def refresh_cam(files, old_cam, folder):
     files.update(fresh)
 
 
-def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, core_feed=False, raw_feed=False):
+def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, core_feed=False, raw_feed=False,
+          jtag=False):
     with ZipFile(baseline) as archive:
         files = {name: archive.read(name) for name in archive.namelist()}
     old_cam = {name: data for name, data in files.items() if name.startswith('CAM/')}
@@ -214,7 +216,9 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     previous.write_bytes(files[PCB])
     lands, routes = (INNER_SIGNAL_LANDS, INNER_SIGNAL_ROUTES) if inner_signal else (LANDS, ROUTES)
     power_feed = aux_feed or core_feed or raw_feed
-    if raw_feed:
+    if jtag:
+        stage_board, layer_name = mux.stage, 'B.Cu'
+    elif raw_feed:
         stage_board, inspect_feed, layer_name, net = raw.stage, raw.inspect, raw.LAYER, raw.NET
     elif aux_feed:
         stage_board, inspect_feed, layer_name, net = stage_aux_feed, inspect_aux_feed, 'In5.Cu', AUX_NET
@@ -224,7 +228,7 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
         def stage_board(directory, source):
             stage(directory, source, lands=lands, routes=routes)
 
-    layers_changed = {layer_name} if power_feed else {layer for layers in lands.values() for layer in layers}
+    layers_changed = {layer_name} if power_feed or jtag else {layer for layers in lands.values() for layer in layers}
     changed_plots = {'x61_accel-' + layer.replace('.', '_') + '.gbr' for layer in layers_changed}
     board_path = audit_variant(cli, baseline, work / 'base', files, stage_board=stage_board)
     small = work / 'small-lot-source.zip'
@@ -258,12 +262,18 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     board = pcb.LoadBoard(str(board_path))
     before = pcb.LoadBoard(str(previous))
     angles = [{row['id'] for row in off_angle_tracks(pcb_board, .002)} for pcb_board in (before, board)]
-    assert angles[1] <= angles[0] if power_feed else angles[1] == angles[0]
+    assert angles[1] <= angles[0] if power_feed or jtag else angles[1] == angles[0]
     def corners(candidate):
         return {(r['layer'], r['net'], tuple(r['point_mm']), r['turn_deg']) for r in sharp_track_joins(candidate)}
 
     assert corners(board) <= corners(before)
-    if raw_feed:
+    if jtag:
+        assert not corners(board) and {r[1] for r in corners(before)} == {'J2_TMS', mux.CT}
+        edits = {'changes': [], 'bottom_routes': mux.inspect(board),
+                 'old_local_lines': sum(mux.COUNTS.values()), 'new_local_lines': sum(len(p)-1 for n, p in mux.PATHS),
+                 'off_angle_segment_counts': list(map(len, angles)), 'coordinate_tolerance_mm': .002,
+                 'sharp_joins_removed': sorted(corners(before)), 'remaining_sharp_joins': 0}
+    elif raw_feed:
         edits = {'changes': [{'xy_mm': at, 'net': name, 'layers': {layer_name: [old, new]}}
                              for at, (name, old, new) in raw.LANDS.items()],
                  'north_feeds': raw.inspect(board), 'off_angle_segment_counts': list(map(len, angles)),
@@ -275,8 +285,9 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     else:
         edits = json.loads((work / 'base/edits.json').read_bytes())
     report = {'native': {'ERC': 0, 'DRC': 0, 'unconnected': 0, 'parity': 0, 'sheets': 18},
-              **edits, 'gerber': verify_copper(board, coppers, old_cam, edits),
-              'environment': compare_environment(audit_environment(previous), audit_environment(board_path))}
+              **edits, 'gerber': verify_copper(board, coppers, old_cam, edits, bottom_before=before if jtag else None),
+              'environment': compare_environment(audit_environment(previous), audit_environment(board_path),
+                                                 ct_improvement=jtag)}
 
     fill = {(float(row['CAD X mm']), float(row['CAD Y mm'])): set(row['SMT lands'].split(' / '))
             for row in records(files['CAM/A3-via-in-pad.csv'])}
@@ -323,7 +334,7 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     report['ring_screen'] = [next(r for r in e['board_copper_scenarios']
                                  if r['additional_tool_diameter_um'] == 32) for e in (old_envelope, envelope)]
     old_ring, new_ring = report['ring_screen']
-    if power_feed and not raw_feed:
+    if (power_feed and not raw_feed) or jtag:
         assert new_ring['via_annular_ring'] == old_ring['via_annular_ring']
     else:
         assert new_ring['via_annular_ring'][0]['type_vii_count'] < old_ring['via_annular_ring'][0]['type_vii_count']
@@ -350,7 +361,10 @@ def build(cli, baseline, work, output, *, inner_signal=False, aux_feed=False, co
     files[f'Coupon/{NAME}.zip'] = coupon
     files['Drawings/A3-NTC-C2-section-map.png'] = image
     files['Drawings/A3-NTC-compensated-hole-spacing.svg'] = render_map(board, rows, envelope)
-    if raw_feed:
+    if jtag:
+        drawing, proof = 'Drawings/A3-NTC-jtag.png', 'Checks/A3-NTC-jtag.json'
+        files[drawing] = mux.render(old_cam, files)
+    elif raw_feed:
         drawing, proof = 'Drawings/A3-NTC-raw-feed.png', 'Checks/A3-NTC-raw-feed.json'
         files[drawing] = raw.render(old_cam, files)
     elif power_feed:
@@ -383,9 +397,11 @@ if __name__ == '__main__':
     variant.add_argument('--aux-feed', action='store_true', help='Replace the In5 AUX_2V5 variable-width feed')
     variant.add_argument('--core-feed', action='store_true', help='Replace the central In2 CORE_1V1 variable-width feed')
     variant.add_argument('--raw-feed', action='store_true', help='Rework north In2 RAW_2V5 and U9 supply lands')
+    variant.add_argument('--jtag', action='store_true', help='Clean up the B.Cu JTAG mux and C144 routes')
     args = cli.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     assert args.baseline.resolve() != args.output.resolve()
     build(args.kicad_cli, args.baseline.resolve(), work, args.output.resolve(),
-          inner_signal=args.inner_signal, aux_feed=args.aux_feed, core_feed=args.core_feed, raw_feed=args.raw_feed)
+          inner_signal=args.inner_signal, aux_feed=args.aux_feed, core_feed=args.core_feed, raw_feed=args.raw_feed,
+          jtag=args.jtag)

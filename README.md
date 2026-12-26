@@ -2,13 +2,15 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**저상형 8층 A3의 TMP303C 비교판은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 사용합니다.** [TMP303C 비교판 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
+**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 172곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
 
-TMP303C 비교판의 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
+[현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 배선 전후와 온도 설정 저항을 확인합니다. [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)
 
 **A3 NTC 냉간 부팅 실장 시험**은 같은 기판의 C140·C143·C146을 330 pF로 바꾸는 옵션입니다. 1 nF 초도판을 대조군으로 사용하며 전원 확인 단계가 계산상 7.74 ms 줄어듭니다. [NTC 시험 ZIP](review/a3-ntc-push-pull/A3-NTC-330PF-TIMING-TRIAL.zip) · [시간 비교와 X61 계측](docs/power-startup-timing.md#a3-ntc-초도판)
 
-**A3 NTC 열 보호 초도판**은 약 60°C 차단과 50°C 복귀를 적용하고 센서 개방·단락을 검출합니다. `R173`을 교체해 차단점을 조정할 수 있습니다. 기본·소량 실장 모두 내층 비아 랜드와 감지선 간격을 보강한 같은 8층 PCB를 사용합니다. 18장 회로도, 286개 실장품 BOM·CPL·STEP, IPC-D-356, Type VII 172곳의 좌표와 C2 단면 검사 쿠폰을 견적 ZIP에 담았습니다. [NTC KiCad·CAM·조립 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [NTC 회로도와 X61 장착 검토 화면](review/index.html#a3-ntc-window) · [NTC 가공 조건과 5·10·20장 예산](docs/manufacturing/a3-ntc-first-article.md)
+**저상형 8층 A3의 TMP303C 비교판은 60 Ω 비드, 4 × 3 mm SPI 플래시와 10 kΩ 데이터 풀업 네 개를 사용합니다.** [TMP303C 비교판 KiCad·제작·조립 견적 ZIP](review/a3-spi-bias/A3-SPI-FIRST-ARTICLE-RFQ.zip) · [비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [P0–P2 항목별 검증](docs/a3-review-findings.md) · [X61 3.3 V 검토](review/index.html#a3-slot-input)
+
+TMP303C 비교판의 8층 PCB는 1차 보강에 이어 174개 비아의 랜드를 추가 보강했습니다. [레이어별 Gerber와 비아 공차 비교](review/index.html#a3-spi-via-rings)
 
 TPS259470A와 TMP303C + TPS3898A를 쓰는 공통 설계 원본에는 비교 기준인 120 Ω 부품을 지정했습니다. [120 Ω 기준 KiCad](hardware/x61_accel_a3/x61_accel.kicad_pro) · [120 Ω 기준 회로도](docs/schematics/history/x61-accelerator-A3-U2-low-profile-120R.pdf) · [U2 변경과 검증 결과](docs/a3-u2-low-profile.md)
 
@@ -55,7 +57,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 ## 프로젝트와 문서
 
-KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.10 프로젝트](hardware/b1-12v-monitor/pcie_interface_bench.kicad_pro)를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.10 회로도 10장](review/b1-12v-monitor/B1.10-schematic.pdf)
+KiCad 9에서 [A3 NTC 초도 견적 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.11 실장 옵션 ZIP](review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip)의 `MINI-3V3-CEM-AUX/hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. NTC판의 전체 벡터 회로도 18장은 ZIP의 `Schematic/`에 있습니다. [TMP303C SPI 비교판 회로도 17장](review/a3-spi-bias/A3-SPI-bias-schematic.pdf) · [B1.11 회로도 10장](review/b1-cem-release-timer/B1.11-schematic.pdf)
 
 | 자료 | 내용 |
 |---|---|

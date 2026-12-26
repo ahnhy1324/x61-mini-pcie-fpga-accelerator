@@ -62,6 +62,11 @@ def check_package_sheets(sheet_index, key, expected_count, native, directory, pd
 def write_index(data):
     sheet_index = read(REVIEW / 'data/schematics.json')
     ntc_dir = REVIEW / 'a3-ntc-push-pull'
+    layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
+              'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
+    files = [(layer, f'x61_accel-{layer.replace(".", "_")}.png') for layer in layers]
+    files += [(f'{kind} 드릴', f'x61_accel-{kind}.png') for kind in ('PTH', 'NPTH')]
+    (ntc_dir / 'layers').mkdir(exist_ok=True)
     with zipfile.ZipFile(ntc_dir / 'A3-NTC-FIRST-ARTICLE-RFQ.zip') as ntc:
         for filename, member in (
             ('A3-NTC-schematics.pdf', 'Schematic/A3-NTC-schematics.pdf'),
@@ -71,6 +76,12 @@ def write_index(data):
             ('A3-NTC-underside.png', 'Assembly/Board-underside.png'),
             ('A3-NTC-top-CAD-CAM.png', 'Drawings/A3-NTC-top-CAD-CAM.png'),
             ('A3-NTC-raw-feed.png', 'Drawings/A3-NTC-raw-feed.png'),
+            ('A3-NTC-jtag.png', 'Drawings/A3-NTC-jtag.png'),
+            ('A3-NTC-Type-VII-ring-screen.png', 'Drawings/A3-NTC-Type-VII-ring-screen.png'),
+            ('A3-NTC-Type-VII-ring-screen.csv', 'Checks/A3-NTC-Type-VII-ring-screen.csv'),
+            ('A3-NTC-hot-divider-copper.png', 'CAM-Review/A3-NTC-hot-divider-copper.png'),
+            ('A3-NTC-BG381-registration.png', 'Drawings/A3-NTC-BG381-registration.png'),
+            *((f'layers/{f}', f'Drawings/Layers/{f}') for _, f in files),
             ('A3-NTC-C2-section-map.png', 'Drawings/A3-NTC-C2-section-map.png'),
             ('A3-NTC-bottom-CAD-CAM.png', 'Drawings/A3-NTC-bottom-CAD-CAM.png'),
         ):
@@ -84,25 +95,23 @@ def write_index(data):
     bench_sheets = check_package_sheets(sheet_index, 'bench-b110', 10, ROOT / bench_directory,
                                         bench_directory, 'Review')
     artwork_dir = 'assets/artwork/card-spi'
-    layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
-              'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']
-    files = [(layer, f'x61_accel-{layer.replace(".", "_")}.png') for layer in layers]
-    files += [(f'{kind} 드릴', f'x61_accel-{kind}.png') for kind in ('PTH', 'NPTH')]
     for _, filename in files:
         if not (REVIEW / artwork_dir / filename).is_file():
             raise FileNotFoundError(f'A3 SPI first-article CAM preview {filename}')
     data = {**data, 'projects': [project for project in data['projects'] if project['id'] == 'bench'],
             'currentA3Schematics': sheets,
             'currentBenchSchematics': bench_sheets,
+            'ntcArtwork': [{'label': label, 'path': f'a3-ntc-push-pull/layers/{filename}'}
+                           for label, filename in files],
             'currentA3Artwork': [{'label': label, 'path': f'{artwork_dir}/{filename}'}
                                  for label, filename in files] + [{
                                      'label': 'SPI 하면 거버와 도금 드릴 중첩',
                                      'path': 'a3-spi-bias/A3-SPI-bias-CAM.png',
                                  }, {
-                                     'label': '최신 PTH·NPTH 공정 간격',
+                                     'label': 'SPI PTH·NPTH 공정 간격',
                                      'path': 'assets/manufacturing/a3-spi-via-rings.svg',
                                  }, {
-                                     'label': '현행 A3 상면 · U1 랜드·마스크·실크·드릴 정합',
+                                     'label': 'SPI 상면 · U1 랜드·마스크·실크·드릴 정합',
                                      'path': 'assets/artwork/card-spi/A3-SPI-BG381-registration.png',
                                  }, {
                                      'label': 'In5.Cu CORE 1.1 V 전원 인입 전후',
