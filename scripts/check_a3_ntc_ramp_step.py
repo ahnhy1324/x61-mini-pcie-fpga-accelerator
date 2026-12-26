@@ -57,8 +57,8 @@ def build(root, cli):
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.2 evaluation" in board.read_bytes():
-        expected.update({"R112", "R113", "R182"})
+    if b"R4.3 evaluation" in board.read_bytes():
+        expected.update({"R23", "R25", "R26", "R112", "R113", "R182"})
     assert moved == expected, moved
     report = {
         "count": len(b[1]),
@@ -100,9 +100,16 @@ def build(root, cli):
         render(folder, board, cli, side)
         if "R112" in moved:
             render(folder, board, cli, side, divider=True)
+        if "R23" in moved:
+            render(folder, board, cli, side, spi=True)
 
 
-def render(folder, board, cli, side, divider=False):
+def render(folder, board, cli, side, divider=False, spi=False):
+    width, height, zoom, pivot, prefix = ("1500", "940", "4.2", "0.84,1.23,0", "")
+    if divider:
+        width, zoom, pivot, prefix = "1350", "5.25", " -1.03,-0.05,0", "sense-"
+    if spi:
+        width, height, zoom, pivot, prefix = ("1560", "910", "3.1", " -0.65,-1.27,0", "spi-")
     subprocess.run(
         [
             cli,
@@ -111,17 +118,17 @@ def render(folder, board, cli, side, divider=False):
             "--side",
             side,
             "--width",
-            "1350" if divider else "1500",
+            width,
             "--height",
-            "940",
+            height,
             "--quality",
             "high",
             "--zoom",
-            "5.25" if divider else "4.2",
+            zoom,
             "--pivot",
-            " -1.03,-0.05,0" if divider else "0.84,1.23,0",
+            pivot,
             "-o",
-            folder / (("sense-" if divider else "") + side + ".png"),
+            folder / (prefix + side + ".png"),
             board,
         ],
         check=True,

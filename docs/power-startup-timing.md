@@ -1,8 +1,12 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-## [A3 NTC-RAMP R4.2와 B1.12](manufacturing/a3-ntc-r4.md)
+## [A3 NTC-RAMP R4.3과 B1.12](manufacturing/a3-ntc-r4.md)
 
 U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 92.89 ms, 느린 상승 두 배 98.43 ms, 시작 지연까지 두 배 102.68 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
+
+R4.3의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 92.99~102.79 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
+
+[U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 680 pF에서 104.59 ms, 1 nF에서 105.78 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
 
 ## 이전 [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md#보호-입력과-pcie-시간)
 

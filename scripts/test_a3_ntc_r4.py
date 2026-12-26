@@ -63,7 +63,9 @@ class Assembly(unittest.TestCase):
         self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(cam["unchanged_high_speed"], 188)
         self.assertEqual(art["reflowed_signal_flashes_C1_C4"], 8)
-        self.assertEqual(len(vias), 190)
+        self.assertEqual(len(vias), 192)
+        for target in ("F.Cu R25.2", "B.Cu U6.2"):
+            self.assertIn(target, [r["SMT lands"] for r in vias])
         self.assertIn("F.Cu R113.2", [r["SMT lands"] for r in vias])
         self.assertIn("B.Cu C44.2", [r["SMT lands"] for r in vias])
         for layer in ("Cu", "Mask", "Paste"):
@@ -79,6 +81,60 @@ class Assembly(unittest.TestCase):
         self.assertGreater(grid["4"]["min_room_mV"], 2.7)
         self.assertGreater(parts["C23_sensitivity_uF"], parts["C23_screen_min_uF"])
 
+    def test_configuration_cam_and_read_timing(self):
+        with ZipFile(R4) as z:
+            data = json.loads(z.read("Checks/R4-spi.json"))
+            self.assertEqual(
+                z.read("Drawings/R4-spi.svg"), R4.with_name("A3-NTC-RAMP-R4-spi.svg").read_bytes()
+            )
+            lands = json.loads(z.read("Checks/R4-lands.json"))
+            for side in ["top", "bottom"]:
+                self.assertEqual(
+                    z.read(f"Drawings/spi-{side}.png"),
+                    R4.with_name(f"A3-NTC-RAMP-R4-spi-{side}.png").read_bytes(),
+                )
+        self.assertEqual(lands["changed_CPL_positions"], ["R23", "R25", "R26"])
+        self.assertEqual(lands["PTH_changes"], data["holes"])
+        self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
+        a, b = data["R4.2"], data["R4.3"]
+        self.assertEqual((b["vias"], b["segments"]), (15, 87))
+        self.assertLess(b["mm"], 0.4 * a["mm"])
+        for n, row in b["nets"].items():
+            if "CLK" in n:
+                self.assertEqual(row, a["nets"][n])
+            else:
+                self.assertLess(row["mm"], a["nets"][n]["mm"])
+        budget = data["budget"]
+        for r in budget["rows"]:
+            self.assertAlmostEqual(r["read40_ns"], 400 / (r["MHz"] * 1.2) - 11 - budget["board_ns"])
+            self.assertAlmostEqual(r["payload_ms"], 5420 / (r["MHz"] * 0.8 * 4))
+            self.assertLess(r["max_Mbit_100"], 5.42)
+            self.assertGreater(r["finish_ms"]["delay_x2"], 100)
+        self.assertGreater(budget["rows"][0]["read40_ns"], 0)
+        self.assertLess(budget["rows"][-1]["read40_ns"], 0)
+
+    def test_u2_same_lands(self):
+        from check_a3_ntc_r4_capture import MIN_PRECHARGE_US
+
+        with ZipFile(R4) as z:
+            p = json.loads(z.read("Checks/R4-C167.json"))
+            bom = {
+                r["Reference"]: r for r in csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode()))
+            }
+        base, trial = p["trials"]
+        self.assertEqual((base["pF"], trial["pF"]), (680, 1000))
+        self.assertEqual(bom["C167"]["MPN"], base["MPN"])
+        self.assertEqual(bom["C147"]["MPN"], trial["MPN"])
+        self.assertEqual(
+            (p["matching_nets"], p["matching_positions"], len(p["matching_CAM"])), (433, 294, 17)
+        )
+        self.assertAlmostEqual(sum(p["caps_uF"].values()), 76.72)
+        self.assertEqual(p["min_TP7_10_90_us"], MIN_PRECHARGE_US)
+        self.assertGreater(base["fast_sensitivity_mA"], 500)
+        self.assertLess(trial["fast_sensitivity_mA"], 400)
+        self.assertLess(base["slow_finish_ms"], trial["slow_finish_ms"])
+        self.assertGreater(trial["aligned_rig_room_ms"], 0)
+
     def test_divider_cam(self):
         with ZipFile(R4) as z:
             result = json.loads(z.read("Checks/R4-sense.json"))
@@ -86,16 +142,16 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.2")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.3")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.2")
-        self.assertEqual(report["drills"]["count"], 665)
+        self.assertEqual(report["pcb_revision"], "R4.3")
+        self.assertEqual(report["drills"]["count"], 658)
         self.assertEqual(report["planes"]["windows"], 60)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.2"]
+        new = result["R4.3"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)
@@ -247,7 +303,7 @@ class Assembly(unittest.TestCase):
 
 
 class ColdStart(unittest.TestCase):
-    def capture(self, peak=4.5, width=2000, pg=8900, c18=7700, core=750):
+    def capture(self, peak=4.5, width=2000, pg=8900, c18=7700, core=750, vin=700):
         stream = StringIO()
         writer = csv.writer(stream)
         writer.writerow(COLUMNS)
@@ -262,7 +318,7 @@ class ColdStart(unittest.TestCase):
                     t,
                     ramp(0, 100, 3.35),
                     peak if t >= 0 else 0,
-                    ramp(300, 700, 3.18),
+                    ramp(300, vin, 3.18),
                     ramp(4200, 550, 1.854),
                     ramp(5000, core, 1.123),
                     out,
@@ -284,6 +340,11 @@ class ColdStart(unittest.TestCase):
             self.assertEqual(
                 sample[f"crossing_{edge}_us"]["AUX"], sample["ramp"]["crossing_us"][f"TP10_{edge}"]
             )
+        self.assertEqual(sample["ramp"]["precharge_us"], 560)
+        self.assertEqual(self.capture(vin=600)["verdict"], "REVIEW")
+        self.assertIn(
+            "Check TP7 slope and C167 against the precharge budget", self.capture(vin=600)["issues"]
+        )
         self.assertEqual(self.capture(peak=4.96)["verdict"], "REVIEW")
         self.assertEqual(self.capture(peak=5.1)["verdict"], "HOLD")
         self.assertIn("TP10 faster than 70% efficiency screen", self.capture(width=1700)["issues"])

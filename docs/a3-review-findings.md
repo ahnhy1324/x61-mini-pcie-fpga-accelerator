@@ -1,15 +1,15 @@
 # A3 하드웨어·PCB 검토 결과
 
-**최신 설계는 [A3 NTC-RAMP R4.2](manufacturing/a3-ntc-r4.md)다.** C144 220 pF와 C173 10 nF를 실장 목록에 적용하고 커패시터 패드와 스텐실을 수정했다. 294개 실장, 433개 넷과 [시작 전류·기준면·열 보호 검증](validation-results.md)을 확인한다. 아래의 초도 견적은 U46이 없는 286개 실장판에만 적용한다.
+**최신 설계는 [A3 NTC-RAMP R4.3](manufacturing/a3-ntc-r4.md)다.** C144 220 pF와 C173 10 nF를 실장 목록에 적용하고 커패시터 패드와 스텐실을 수정했다. 294개 실장, 433개 넷과 [시작 전류·기준면·열 보호 검증](validation-results.md)을 확인한다. 아래의 초도 견적은 U46이 없는 286개 실장판에만 적용한다.
 
-## R4.2 배포본 재검사
+## R4.3 배포본 재검사
 
 [현재 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-U1.json`과 `Checks/RAMP-checks.json`은 이 조립에 대한 결과다. 아래 견적판의 429개 넷과 구별한다.
 
-| 검토 항목 | R4.2 결과 |
+| 검토 항목 | R4.3 결과 |
 |---|---|
 | P0 JTAG·USB | U16 전후 분리와 R59 경유, R45 양쪽의 VBUS 분리를 다시 확인했다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)에 따라 1.5 A와 3 A 모두 LOW인 OUT1을 유지했다. |
-| P0 제조 도형 | 동박·마스크·페이스트의 U1 볼 381개씩과 663개 도금 홀·슬롯 및 2개 비도금 홀을 대조했다. 거버 복원 단선·단락은 0건이다. [폭·각도 검토](a3-track-angle-review.md)와 [패드 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg)를 참조한다. |
+| P0 제조 도형 | 동박·마스크·페이스트의 U1 볼 381개씩과 656개 도금 홀·슬롯 및 2개 비도금 홀을 대조했다. 거버 복원 단선·단락은 0건이다. [폭·각도 검토](a3-track-angle-review.md)와 [패드 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg)를 참조한다. |
 | P1 발열·전원 | R173 기본값은 57.6 kΩ이다. R15는 선택된 3.3 V에 풀업했다. U2는 TPS259470A, R13 3.92 kΩ, C152 130 pF를 유지한다. C6·10은 1.2 nF, C15는 3.9 nF다. C144 220 pF와 C173 10 nF의 조기 해제·충전 중첩은 [파형 검증 대상](manufacturing/a3-ntc-r4.md)이다. |
 | P1 기준 클럭·레벨 변환 | R1·R2는 DNP다. U43.3의 접지는 오픈드레인 설정이다. U15의 별도 전원과 U11 VCCIO 사이 과도 전류는 실측 전이다. USB 비드 후단 추가 패드는 별도 시험판에만 있다. |
 | P1 기구·실장 | STEP에 실장 294개를 대조했다. U46은 최대 외형이다. 소켓 입구, 장착 나사, 하부 셸 높이는 X61 실물에서 확인한다. |

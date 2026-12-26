@@ -2,7 +2,7 @@
 
 현행 카드 A3와 벤치 B1의 조립을 검토합니다. U1은 DigiKey/Ultra Librarian의 동일 caBGA381 패키지 모델, J3/JM1/JC1은 해당 커넥터 품번의 제조사 모델을 사용합니다. 추가 IC 중 DMQ/RGP는 유통사 패키지 STEP를 취득·검증했고, U11/U12/U13/U15/U16은 공식 도면 기반 STEP 네 종류로 채웠습니다. 카드에 적용한 각 모델의 실제 패드 대응과 방향을 검사했습니다. [추가 모델 상태](card-model-sources.md)
 
-[A3 R4.2 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Assembly/RAMP.step`은 실장 294개와 대조했습니다. U20 옆 전면 저항 R182·R113 사이 모델 간격은 0.44 mm입니다. U46은 단자를 생략한 최대 외형이며 C18과의 모델 간격은 0.63 mm입니다. C144·C172·C173의 최대 본체와 인접 공칭 모델 간격은 각각 0.670·0.573·0.935 mm입니다. X61의 실제 체결 높이와 간섭 확인은 남아 있습니다. [R4.2 상면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png) · [R4.2 하면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png)
+[A3 R4.3 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Assembly/RAMP.step`은 실장 294개와 대조했습니다. U20 옆 전면 저항 R182·R113 사이 모델 간격은 0.44 mm입니다. U46은 단자를 생략한 최대 외형이며 C18과의 모델 간격은 0.63 mm입니다. C144·C172·C173의 최대 본체와 인접 공칭 모델 간격은 각각 0.670·0.573·0.935 mm입니다. 옮긴 R23·R25·R26의 같은 면 본체 최소 여유는 1.954·1.160·0.610 mm입니다. X61의 실제 체결 높이와 간섭 확인은 남아 있습니다. [R4.3 상면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png) · [R4.3 하면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png)
 
 이전 A3의 패키지·장착면·높이는 아래 STEP 측정표에서 확인합니다. `review/data/models.json`의 카드 항목은 이전 A3 기준판의 모델 기록입니다.
 

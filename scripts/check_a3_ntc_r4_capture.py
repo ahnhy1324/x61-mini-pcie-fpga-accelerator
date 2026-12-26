@@ -22,6 +22,7 @@ COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v"]
 MIN_TP10_US = 1301  # legacy 300 mA comparison
 MIN_RISE_US = {"IO": 272, "CORE": 529, "U5": 302, "U46": 1429}
 MIN_INPUT_US = 3162
+MIN_PRECHARGE_US = 530  # TP7 0.318 to 2.862 V, 92.064 uF, reserve 57.775 mA
 AUX = 2.558989
 base_checks.NOMINAL = tuple(
     AUX if n == "AUX" else v for n, v in zip(base_checks.RAILS, base_checks.NOMINAL, strict=True)
@@ -106,6 +107,10 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
     }
     for key in required - start.keys():
         issues.add("No crossing at " + key)
+    vin10, vin90 = (result[f"crossing_{edge}_us"].get("TP7") for edge in ("10", "90"))
+    vin_us = None if vin10 is None or vin90 is None else vin90 - vin10
+    if vin_us is None or vin_us < MIN_PRECHARGE_US:
+        issues.add("Check TP7 slope and C167 against the precharge budget")
     io10 = result["crossing_10_us"].get("IO")
     if io10 is None or "TP7" not in start or io10 - start["TP7"] < MIN_INPUT_US:
         issues.add("Check TP7 and TP35 for early IO enable")
@@ -130,8 +135,10 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "rise_us": rises.get("U46"),
         "rail_rise_us": rises,
         "minimum_us": MIN_RISE_US,
+        "precharge_us": vin_us,
+        "minimum_precharge_us": MIN_PRECHARGE_US,
         "max_V": high,
-        "scope": "R4.2 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.3 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

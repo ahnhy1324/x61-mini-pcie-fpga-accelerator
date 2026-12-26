@@ -65,11 +65,20 @@ def compare(root, files):
         for key in ("Manufacturer", "MPN"):
             assert row[key] and row[key] == fields[ref][key] == fp.GetFieldByName(key).GetText(), (ref, key)
     with ZipFile(io.BytesIO(subprocess.check_output(["git", "show", PREV]))) as prev:
-        assert cpl(prev) == cpl(New) and len(cpl(New)) == 294
+        old_pos, new_pos = cpl(prev), cpl(New)
+        assert old_pos.keys() == new_pos.keys() and len(new_pos) == 294
+        moved = {k: v for k, v in new_pos.items() if old_pos[k] != v}
+        assert moved == {
+            "R23": ("104.050000", "-105.115000", "top", "180.000000"),
+            "R25": ("113.010000", "-112.585000", "top", "180.000000"),
+            "R26": ("107.010000", "-110.810000", "bottom", "-90.000000"),
+        }, moved
         assert nets == read_netlist(io.BytesIO(prev.read("Checks/net.xml")))[0]
-        for kind in ("PTH", "NPTH"):
-            name = f"CAM/x61_accel-{kind}.drl"
-            assert commands(prev.read(name)) == commands(files[name])
+        from check_a3_ntc_spi import drill_changes
+
+        name = "CAM/x61_accel-NPTH.drl"
+        assert commands(prev.read(name)) == commands(files[name])
+        holes = drill_changes(prev, New)
         before = extract(prev, refs, True)
     result = extract(New, refs, True)
     rows = []
@@ -131,7 +140,7 @@ def compare(root, files):
             a, b = [sorted(result[r, "Cu"], key=lambda v: v[1].attrs[".P"][1])[j][1] for r in (x, y)]
             assert abs(a.y - b.y) < 0.000002 and abs(b.x - a.x - 1.25) < 0.000002
     report = {
-        "revision": "R4.2",
+        "revision": "R4.3",
         "references": len(refs),
         "changed": sum(r["changed"] for r in rows),
         "Cu": 2 * len(rows),
@@ -141,8 +150,10 @@ def compare(root, files):
         "min_area_ratio_80um": min(r["ratio_at_80um"] for r in rows if r["stencil_count"]),
         "matched_assembly_fields": len(bom),
         "matched_nets": len(nets),
-        "matched_CPL_positions": len(cpl(New)),
-        "matched_drill_files": 2,
+        "matched_CPL_positions": len(new_pos) - len(moved),
+        "changed_CPL_positions": sorted(moved),
+        "matched_drill_files": 1,
+        "PTH_changes": holes,
         "scope": "Murata GRM, GRT and GJM only. Measures flash outlines, excludes trace extensions. Artwork checks do not determine assembled SI or yield.",
     }
     return report, csv_text(rows), drawing(before, result, rows)
@@ -161,7 +172,7 @@ def drawing(before, after, rows):
     text(26, 42, "커패시터 패드와 스텐실", 28, 700)
     text(466, 40, "거버 X2   /   같은 배율, 카드 위에서 본 방향", 18)
     text(909, 40, "■  R4.1", 19, 700, "#984400")
-    text(1037, 40, "■  R4.2", 19, 700, "#08786c")
+    text(1037, 40, "■  R4.3", 19, 700, "#08786c")
     text(1162, 40, "⋯  스텐실", 18)
     for i, (refs, label) in enumerate(
         [
