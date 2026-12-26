@@ -1,5 +1,7 @@
 # A3 하드웨어·PCB 검토 결과
 
+**A3 NTC 슬롯 전원**은 X61의 2·24·52번을 기준으로 계산했다. 상류 3.003 V, 접점당 50 mΩ에서 카드 445.2 mA, NT8.1 복귀 여유 +47.2 mV다. 접점당 100 mΩ과 상류 100 mΩ을 함께 적용하면 −7.4 mV다. B1.11은 JP1 3.3165 V, 각 55 mΩ에서 R7 약 410.7 mA다. 실측 전까지 초도 시험은 R7 0.50 A 이하로 제한한다. [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md) · [조건별 전압과 전류](../review/index.html#ntc-slot)
+
 현행 제작 검토 기준은 **8층 A3 NTC 초도 견적 ZIP**이다. U2 TPS259470A와 U6 W25Q32JWUUIQ를 사용하며 TH1·U45·U44가 열 보호를 맡는다. ZIP에는 18장 벡터 회로도, 15개 Gerber, PTH/NPTH, 286개 실장 BOM·CPL·STEP 및 IPC-D-356이 들어 있다. [A3 NTC 초도 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [회로도·아트웍·3D 통합 검토](../review/index.html#a3-ntc-window)
 
 ## 현행 A3 NTC 검증

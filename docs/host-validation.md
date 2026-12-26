@@ -49,7 +49,13 @@ CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으�
 
 M1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 39/41을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P39/P41이 개방인지, 같은 3.3 V 전원에 연결되는지 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
 
+### A3 NTC 초도판의 슬롯 전원
+
+**A3 NTC 슬롯 전원**은 X61의 2·24·52번을 기준으로 계산했다. 상류 3.003 V, 접점당 50 mΩ에서 카드 445.2 mA, NT8.1 복귀 여유 +47.2 mV다. 접점당 100 mΩ과 상류 100 mΩ을 함께 적용하면 −7.4 mV다. B1.11은 JP1 3.3165 V, 각 55 mΩ에서 R7 약 410.7 mA다. 실측 전까지 초도 시험은 R7 0.50 A 이하로 제한한다. [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md) · [조건별 전압과 전류](../review/index.html#ntc-slot)
+
 ### 60 Ω 초도판 3.3 V 공급 여유
+
+아래는 TMP303C 비교판에만 적용하는 계산 기록이다.
 
 견적 ZIP과 짝을 이루는 60 Ω KiCad를 다시 열었다. 17장 ERC, PCB DRC, 미연결, 회로도 대조는 각각 0건이며 새 XML과 동봉 XML의 425개 넷·핀과 부품 값·품번을 대조했다. 양전원 경로는 85°C 동박과 비아, 접점당 50 mΩ, U33 50 mΩ, U2 45 mΩ으로 계산했다. 접지 전압차·리플·기타 강하에 별도로 40 mV를 잡았다. CORE 300 mA·IO 100 mA·AUX 120 mA, 벅 효율 75%, 기타 입력 전력 150 mW를 적용했다. [초도판 KiCad](../review/a3-direct-monitor/A3-FB3-FB5-60R-REVIEW-ONLY.zip) · [KiCad·동박·계산 데이터](data/a3-60r-slot-input.json) · [계산 스크립트](../scripts/check_a3_60r_slot_input.py)
 

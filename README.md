@@ -6,6 +6,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **A3 NTC 8층 PCB에서 외부 USB 시험 전원의 강하를 81.4 → 51.8 mV로 줄였습니다.** 85°C, 0.8 A에서 전원측 동박과 비아를 계산한 값입니다. 보정 공구와 내층 동박의 9 mil 미달은 7곳에서 0곳으로 줄었습니다. 공구 지름 +32 µm와 반경 손실 20 µm를 가정하면 비아 657개 모두 3 mil 이상입니다. 최소 여유는 0.3 µm입니다. 실제 공구·정합과 1 mm 적층, 동일 패널 단면을 확인하기 전까지 견적 검토용입니다. [공구별 비아 지도](review/a3-ntc-push-pull/A3-NTC-vias.html) · [현행 8층 동박과 공정 검토](docs/manufacturing/a3-ntc-usb-feed.md) · [Gerber와 드릴 전후 비교](review/a3-ntc-push-pull/A3-NTC-usb-feed.png)
 
+**X61 슬롯 공급 여유**는 3접점과 상류 3.003 V, 접점당 50 mΩ을 가정할 때 +47.2 mV입니다. 접점당 100 mΩ에 공통 100 mΩ이 더해지면 복귀 여유가 7.4 mV 부족합니다. [X61·B1.11 조건별 전압과 접점 전류](review/index.html#ntc-slot) · [핀 검증과 전압 강하 정정](docs/a3-ntc-slot-input.md)
+
 **A3 NTC 배선 검토**에서 4,854개 직선의 좌표 오차는 최대 1 nm이며 In1의 접지 다섯 구역을 같은 층에서 연결했습니다. [수정 내역과 제조 보류 조건](docs/manufacturing/a3-ntc-returns.md) · [PCIe와 접지 전후 비교](review/a3-ntc-push-pull/A3-NTC-pcie-returns.png) · [전원과 BGA 전후 비교](review/a3-ntc-push-pull/A3-NTC-returns.png)
 
 [현행 NTC 아트웍](review/index.html#ntc-cam)에서 15개 Gerber와 두 드릴, U1의 381개 랜드 정합, U16·C144 및 입력 전원 배선 전후와 온도 설정 저항을 확인합니다. [U2부터 벅 입력까지 구리면과 전압 강하](docs/manufacturing/a3-ntc-vin.md) · [입력 전원 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-vin.png) · [외층 재배선과 제작 조건](docs/manufacturing/a3-ntc-outer-width.md) · [외층 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-outer-width.png) · [내층 4 mil 배선과 전압 강하](docs/manufacturing/a3-ntc-inner-width.md) · [수정 전후 Gerber](review/a3-ntc-push-pull/A3-NTC-inner-width.png) · [서측 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-west.png) · [수정 폭·전압 강하·공정 여유](docs/manufacturing/a3-ntc-west.md) · [상단 전원 수정](docs/pcb-trace-width-review.md) · [각도 검토](docs/a3-track-angle-review.md) · [충전 비아 공차 검토](docs/manufacturing/a3-ntc-local-dfm.md#남은-충전-비아의-위치와-제한층)

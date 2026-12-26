@@ -41,11 +41,29 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-mini-startup figure{margin:14px auto;max-width:1100px}
 #b1-mini-startup img{width:100%;height:auto;display:block;cursor:zoom-in;border-radius:5px}
 #b1-mini-startup figcaption{padding:8px 0;color:var(--muted)}
+#ntc-slot{padding:20px;margin:18px 0;background:#fff;border:1px solid var(--line);border-radius:9px;scroll-margin-top:82px}
+#ntc-slot h3,#ntc-slot p{margin:0 0 8px}
+#ntc-slot label{display:grid;gap:5px;font-size:13px;color:var(--muted);font-weight:600}
+#ntc-slot select{width:100%;max-width:100%;min-width:0;border:1px solid #a4bbc7;border-radius:5px;background:white;padding:9px;color:var(--ink);font:inherit}
+.slot-form,.slot-flow,.slot-pins{display:grid;gap:12px;margin:15px 0}
+.slot-form{grid-template-columns:1fr 1.35fr 1fr}
+.slot-flow,.slot-pins{grid-template-columns:repeat(5,minmax(0,1fr))}
+.slot-flow>div{padding:12px 14px;background:#edf4f8;border-top:3px solid #306c88;border-radius:4px}
+#ntc-slot strong{display:block;font-size:clamp(17px,1.65vw,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#ntc-slot small{display:block;font-size:13px;color:#435e70}
+.slot-pins>div{padding:4px 8px;font-size:14px;font-variant-numeric:tabular-nums}
+.slot-pins b{display:block;height:8px;background:#e0e8ed;border-radius:3px;overflow:hidden;margin:6px 0}
+.slot-pins i{display:block;background:#1e776d;height:100%}
+#ntc-slot .slot-status{padding:12px 14px;border-left:4px solid var(--blue);background:#f0f6fb;line-height:1.65}
+#ntc-slot .slot-warn{background:#fff5e1;border-color:#b57408;color:#714308}
+#ntc-slot .slot-fail{background:#fdefec;border-color:var(--red);color:#80291c}
+#ntc-slot .card-note{padding:10px 0 0;margin-top:12px}
+@media(max-width:790px){#ntc-slot{padding:14px}.slot-form{grid-template-columns:minmax(0,1fr)}.slot-flow,.slot-pins{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.slot-flow>div:last-child,.slot-pins>div:last-child{grid-column:span 2}}
 </style>
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#a3-ntc-window">A3 NTC</a><a href="#ntc-slot">슬롯 전원</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="a3-ntc-window" aria-labelledby="a3-ntc-title">
 <div class="sectionhead"><div><h2 id="a3-ntc-title">A3 NTC 초도판</h2><p class="muted small">8층 PCB · 조정형 열 보호 · ERC·DRC·회로도 대조·미연결 0건 · <a href="../docs/manufacturing/a3-ntc-usb-feed.md#검증-범위">거버 도체 422개 대조</a></p></div><a href="manufacturing.html#current-ntc-rfq">가공 조건과 견적</a></div>
@@ -90,6 +108,35 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><img src="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.png" alt="3 mil 모델에서 검토한 충전 비아 190곳" data-zoom="NTC · 충전 비아 190곳의 위치"><figcaption><a href="a3-ntc-push-pull/A3-NTC-Type-VII-ring-screen.csv">충전 190곳의 층별 계산값 CSV · 최소 76.5 µm</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-mask-gap.png" alt="R178, R137, D4, U20 인접 비아의 드릴과 마스크 개구 확대도" data-zoom="마스크 개구와 비아 간격"><figcaption>예방 충전 18곳 · <a href="a3-ntc-push-pull/A3-NTC-mask-gap.csv">전체 657곳의 양면 간격</a> · <a href="a3-ntc-push-pull/A3-NTC-drill-changes.csv">홀 변경 102곳</a> · <a href="../docs/manufacturing/a3-ntc-via-finish.md">계산 조건</a></figcaption></figure>
 <figure><img src="a3-ntc-push-pull/A3-NTC-thermal-probe-map.svg" alt="TH1과 U1 온도 및 전원 허가 측정 위치" data-zoom="NTC · 열 보호 측정점"><figcaption><a href="../docs/manufacturing/a3-ntc-thermal-first-article.md">열 시험 · 온도와 전원 허가 측정점</a></figcaption></figure>
+</div>
+<div id="ntc-slot" role="region" aria-labelledby="slot-title">
+<h3 id="slot-title">X61 · B1.11 슬롯 전원과 복귀 여유</h3>
+<p class="muted small">A3 NTC 정적 계산 · CORE 300 mA, IO 100 mA, AUX 120 mA · 동박 85°C · 접지·리플 등 40 mV 반영</p>
+<div class="slot-form">
+<label>실장안<select id="slot-build"><option value="small">소량 · R9 0.10%</option><option value="base">기본 · R9 0.05%</option></select></label>
+<label>호스트와 양전원 접점<select id="slot-host">
+<option value="X61_3">X61 · 3개 × 50 mΩ</option><option value="X61_aged">X61 · 3개 × 100 mΩ</option>
+<option value="X61_5">X61 · 5개 × 50 mΩ 가정</option>
+<option value="X61_open_2">X61 · 2번 개방</option><option value="X61_open_24">X61 · 24번 개방</option><option value="X61_open_52">X61 · 52번 개방</option>
+<option value="X61_low_R_2">X61 · 2번만 20 mΩ</option><option value="X61_low_R_24">X61 · 24번만 20 mΩ</option><option value="X61_low_R_52">X61 · 52번만 20 mΩ</option>
+<option value="B1_55">B1.11 · 3.3165 V · 55 mΩ</option><option value="B1_75">B1.11 · 3.3165 V · 75 mΩ</option>
+<option value="B1_low">B1.11 · 3.003 V · 55 mΩ</option><option value="B1_low_75">B1.11 · 3.003 V · 75 mΩ</option>
+<option value="B1_open_2">B1.11 · 2번 개방</option><option value="B1_open_24">B1.11 · 24번 개방</option>
+<option value="B1_open_39">B1.11 · 39번 개방</option><option value="B1_open_41">B1.11 · 41번 개방</option><option value="B1_open_52">B1.11 · 52번 개방</option>
+</select></label>
+<label>X61 상류 추가 저항<select id="slot-extra"><option value="0">0 mΩ</option><option>25 mΩ</option><option>33 mΩ</option><option>36 mΩ</option><option>50 mΩ</option><option>75 mΩ</option><option>100 mΩ</option></select></label>
+</div>
+<div aria-live="polite">
+<p class="slot-status" id="slot-note"></p>
+<div class="slot-flow" id="slot-flow"></div>
+<p id="slot-profile" class="muted small"></p>
+<div class="slot-pins" id="slot-pins"></div>
+<p class="muted small" id="slot-detail"></p>
+</div>
+<p class="muted small">각 막대의 눈금은 0–500 mA입니다. B1.11 첫 시험에서는 R7 총전류를 0.50 A 이하로 제한합니다. X61 접점의 허용 전류는 미확인입니다. 개방과 불균형은 계산으로만 비교합니다.</p>
+<details><summary>TP7과 R114 측정 위치 · NT8은 마스크 아래에 있습니다</summary>
+<figure style="margin:10px auto;max-width:1200px"><img style="width:100%;height:auto;cursor:zoom-in" src="a3-ntc-push-pull/A3-NTC-slot-probes.svg" data-zoom="슬롯 전원 · 앞뒤 마스크 개구와 측정점" alt="상면 TP7과 하면 R114.1·R115.2 위치를 표시한 양면 마스크 개구 확대도"></figure></details>
+<div class="card-note"><a href="../docs/a3-ntc-slot-input.md">핀 대조와 계산 근거</a><a href="../docs/a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀">실측 순서</a><a href="../docs/data/a3-ntc-slot-input.json">두 실장안 · 각 30조건</a><a href="#a3-r173">열 차단값 변경</a></div>
 </div>
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
@@ -175,7 +222,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <div class="card-note"><a href="../docs/manufacturing/x61-cn10-probe.md">실측 지점과 가공 조건</a><a href="x61-cn10-m1/M1-schematic.pdf">벡터 회로도</a><a href="x61-cn10-m1/M1-bottom-gerber.png">하면 거버</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">KiCad·거버·드릴·STEP</a><a href="x61-cn10-m1/validation.json">검증 결과</a></div>
 </details>
-<details id="a3-slot-input" open><summary>A3 60 Ω 초도판 · X61 3.3 V 부하와 복귀</summary>
+<details id="a3-slot-input" open><summary>이전 TMP303C 60 Ω 비교판 · 슬롯 전원</summary>
+<p><a href="#ntc-slot">A3 NTC 초도판과 B1.11의 조건별 계산으로 이동</a></p>
 <p class="muted small">85°C 동박, 3.003 V 상류 공급, 40 mV 접지·리플 여유를 적용한 계산입니다.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">양전원 접점</th><th scope="col">부하 전류</th><th scope="col">NT8 복귀 여유</th><th scope="col">여유가 0인 상류 전압</th></tr></thead><tbody>
 <tr><th scope="row">X61 3접점 · 50 mΩ/핀</th><td>443.4 mA</td><td>44.4 mV</td><td>2.960 V</td></tr>
@@ -343,6 +391,27 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <script>
 'use strict';
 const review=JSON.parse(document.getElementById('reviewData').textContent);
+(()=>{
+ const el=id=>document.getElementById("slot-"+id), build=el("build"), host=el("host"), extra=el("extra");
+ const signed=x=>(x>0?"+":"")+x.toFixed(1)+" mV";
+ function draw(){
+   const h=host.value, group={X61_3:50,X61_aged:100}[h];
+   extra.disabled=!group;
+   if(!group)extra.value="0";
+   const r=parseInt(extra.value,10), name=r?"X61_"+group+"_"+r:h;
+   const q=review.ntcSlot[build.value][name], a=q.load, m=a.margins_mV;
+   const status=el("note"), head=m.recover<0?"복귀 여유 부족":"부하 상태 복귀 여유";
+   status.className="slot-status"+(m.recover<0?" slot-fail":m.recover<10?" slot-warn":"");
+   status.textContent=head+" "+signed(m.recover)+"  ·  유지 여유 "+signed(m.hold)+"  ·  계산상 복귀에 필요한 "+(q.rig?"JP1":"상류")+" 전압 "+q.floor.toFixed(4)+" V";
+   const flow=[[q.rig?"지그 JP1":"상류 전원",q.source,q.rig?"R7 전단":"공통 저항 앞"],["C134",a.C134_V,"카드 입력"],["TP33",a.TP33_V,"선택 전원"],["NT8.1",a.NT8_V,"계산점 · TP7 관측"],["U5 입력",a.U5_IN_V,"AUX 벅"]];
+   el("flow").innerHTML=flow.map(([tag,v,where])=>"<div><small>"+tag+"</small><strong>"+v.toFixed(4)+" V</strong><small>"+where+"</small></div>").join("");
+   el("profile").textContent="J1 전원 접점별 전류  ·  카드 합계 "+(a.card_A*1000).toFixed(2)+" mA"+(q.rig?"  ·  지그 R7 합계 "+(a.total_A*1000).toFixed(2)+" mA":"");
+   el("pins").innerHTML=Object.entries(a.J1_A).map(([pin,i])=>"<div><small>"+pin+"번 · "+(i? Math.round(q.rc[pin])+" mΩ":"공급 없음")+"</small><b><i style=\"width:"+Math.min(100,i*200)+"%\"></i></b>"+(i*1000).toFixed(1)+" mA</div>").join("");
+   el("detail").textContent=(q.rig?"JP1의 설정 목표는 3.35 V ±1%입니다. 3.003 V는 저전압 시험 조건입니다.":"X61 옵션 39·41번은 M1으로 확인하고 카드의 USB-C는 분리합니다.")+" 기동 돌입과 PCIe 링크는 실측이 필요합니다.";
+ }
+ for(const control of [build,host,extra])control.addEventListener("change",draw);
+ draw();
+})();
 if(review.draft)document.querySelector('header .status').textContent='임시 화면 · 출력 정합 검사 생략';
 const $=id=>document.getElementById(id),escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statusNames={drawing_derived:'기계 도면 기반',package_match:'동일 패키지 라이브러리',stock:'표준 패키지',vendor:'제조사 모델',approximate:'치수 기반 외형',missing:'모델 누락',not_applicable:'모델 비대상'};

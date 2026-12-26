@@ -73,7 +73,21 @@ def write_index(data):
     files += [(f'{kind} 드릴', f'x61_accel-{kind}.png') for kind in ('PTH', 'NPTH')]
     (ntc_dir / 'layers').mkdir(exist_ok=True)
     with zipfile.ZipFile(ntc_dir / 'A3-NTC-FIRST-ARTICLE-RFQ.zip') as ntc:
+        slot_source = read(ROOT / 'docs/data/a3-ntc-slot-input.json')
+        if slot_source != json.loads(ntc.read('Checks/A3-NTC-slot-input.json')):
+            raise ValueError('Slot report differs from A3 NTC package')
+        data['ntcSlot'] = {
+            population: {
+                label: {'source': row['upstream_V'], 'floor': row['release_floor_V'],
+                        'rig': row['bench'], 'rc': row['positive_contact_mOhm'],
+                        'load': {k: row['at_load'][k] for k in (
+                            'card_A', 'total_A', 'J1_A', 'C134_V', 'TP33_V', 'NT8_V',
+                            'U5_IN_V', 'margins_mV')}}
+                for label, row in slot_source[population]['cases'].items()
+            } for population in ('base', 'small')
+        }
         for filename, member in (
+            ('A3-NTC-slot-probes.svg', 'Drawings/A3-NTC-slot-probes.svg'),
             ('A3-NTC-schematics.pdf', 'Schematic/A3-NTC-schematics.pdf'),
             ('A3-NTC-P2-sheets.pdf', 'Schematic/A3-NTC-P2-sheets.pdf'),
             ('A3-NTC-power-thermal-sheets.pdf', 'Schematic/A3-NTC-power-thermal-sheets.pdf'),

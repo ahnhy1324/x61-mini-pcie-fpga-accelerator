@@ -1,6 +1,8 @@
 # A3 U2 저상형 시험판과 X61 첫 기동 조건
 
-[현행 TMP303C + TPS3898A 시험판](#tmp303c--tps3898a-개선-시험판) · [같은 판본의 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
+아래 수치는 TMP303C 비교판에 해당한다. 현행 초도판은 [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md)를 따른다.
+
+[TMP303C + TPS3898A 시험판](#tmp303c--tps3898a-개선-시험판) · [같은 판본의 제작·조립 검토](manufacturing/a3-tps3898-rfq.md)
 
 
 현행 보드의 REFCLK 수정과 클럭·데이터 기준면, 접지 귀환, X61 종단 검토를 추가했다. [배선 전후와 계측 조건](a3-pcie-signal-review.md)

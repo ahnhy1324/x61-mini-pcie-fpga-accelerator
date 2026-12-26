@@ -31,8 +31,7 @@ def barrel_key(q):
     )
 
 
-def barrel_area(q):
-    wall = 0.000016
+def barrel_area(q, wall=0.000016):
     if q.Type() == p.PCB_VIA_T:
         dx = dy = p.ToMM(p.Cast_to_PCB_VIA(q).GetDrillValue()) * 0.001
     else:
@@ -135,9 +134,24 @@ def mesh(geometry, contact_shapes, max_area):
     return [t for t in out if t.area > 1e-12]
 
 
-def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None):
+def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None, sense_pads=(),
+                rho=RHO, outer_um=28, inner_um=24.9, wall_um=16):
+    # These control pins share their supply net but do not conduct through current.
+    forbidden = {"SLOT_3V3": ("U33", "5"), "SELECTED_3V3": ("U2", "1")}
+    if net in forbidden and forbidden[net] in map(tuple, [*sources, *targets]):
+        raise ValueError(f"{net}: {forbidden[net]} is a logic pin, not a power port")
+    assert min(rho, outer_um, inner_um, wall_um) > 0
     z = stack(path, board)
     geoms, ports, vias = geometries(board, net)
+    # Insert one high-impedance sample at a net tie, without shorting the
+    # surrounding copper or treating that pad as a current-carrying port.
+    for ref, number in sense_pads:
+        pad = board.FindFootprintByReference(ref).FindPadByNumber(number)
+        layer = pad_layer(pad)
+        probe = Point(p.ToMM(pad.GetPosition()))
+        assert ref.startswith("NT") and pad.GetNetname() == net and geoms[layer].contains(probe)
+        assert (ref, number) not in [tuple(x) for x in [*sources, *targets]]
+        ports[barrel_key(pad)] = {layer: probe}
     vertices = []
     vertex_ids = {}
     trirows = []
@@ -214,18 +228,18 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
         y = np.array([q[1] for q in vs])
         bv = np.roll(y, -1) - np.roll(y, -2)
         cv = np.roll(x, -2) - np.roll(x, -1)
-        thickness = (0.028 if l in [p.F_Cu, p.B_Cu] else 0.0249) * 0.001
-        K = 0.95 * thickness / RHO / (4 * A) * (np.outer(bv, bv) + np.outer(cv, cv))
+        thickness = (outer_um if l in [p.F_Cu, p.B_Cu] else inner_um) / 1000 * 0.001
+        K = 0.95 * thickness / rho / (4 * A) * (np.outer(bv, bv) + np.outer(cv, cv))
         for i in range(3):
             for j in range(3):
                 add(ids[i], ids[j], K[i, j])
     order = sorted(z, key=z.get)
     for via in vias:
         key = barrel_key(via)
-        area = barrel_area(via)
+        area = barrel_area(via, wall_um / 1e6)
         for l, n in itertools.pairwise(order):
             a, b = portnodes[key, l], portnodes[key, n]
-            g = area / (RHO * (z[n] - z[l]) * 0.001)
+            g = area / (rho * (z[n] - z[l]) * 0.001)
             add(a, a, g)
             add(b, b, g)
             add(a, b, -g)
@@ -254,6 +268,10 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
     T = np.array([np.zeros(len(targets)) if n == s else V[ui[n]] * 1000 for n in tnodes])
     assert np.max(abs(T - T.T)) < 1e-5
     result = {"matrix": T, "residual": res, "vertices": len(vertices)}
+    for port in sense_pads:
+        n = idx[root(pmap[tuple(port)])]
+        assert labels[n] == labels[s] and n != s
+        result.setdefault("sense_mOhm", {})[".".join(port)] = (V[ui[n]] * 1000).tolist()
     if loads is not None:
         # Apply a single load case to the multiport solution and recover the
         # actual current in each plated segment of each vertical conductor.
@@ -264,7 +282,7 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
             if via.Type() != p.PCB_VIA_T:
                 continue
             key = barrel_key(via)
-            area = barrel_area(via)
+            area = barrel_area(via, wall_um / 1e6)
             segments = []
             for layer, other in itertools.pairwise(order):
                 nodes = [idx[root(portnodes[key, level])] for level in (layer, other)]
@@ -272,7 +290,7 @@ def solve_sheet(board, path, net, sources, targets, max_area=0.08, *, loads=None
                     assert labels[nodes[1]] != labels[s]
                     continue
                 a, b = [potentials[ui[n]] if n != s else 0.0 for n in nodes]
-                resistance = RHO * (z[other] - z[layer]) * 0.001 / area
+                resistance = rho * (z[other] - z[layer]) * 0.001 / area
                 segments.append(((b - a) / resistance, resistance))
             if not segments:
                 continue
