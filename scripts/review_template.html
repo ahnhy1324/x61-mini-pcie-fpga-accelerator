@@ -131,11 +131,14 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">최신 A3 R4.10</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p1">리셋 시험판</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>최신 설계 · A3 NTC-RAMP R4.10과 B1.12</h2>
+<h2>A3 NTC-RAMP R4.10 기준판과 B1.12 지그</h2>
+<p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. R4.10-P1에서도 두 저항값의 거버와 드릴 17개가 일치했습니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
+<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#reset-p1">R4.10-P1 리셋 시험판과 계산</a></div>
+
 <p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
 <p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 60.72 mm로 줄였습니다. U47은 U5의 PG를 확인한 뒤 U46을 켭니다. R4.8에서 R171과 R25를 옮겼고 R4.9에서 CLKREQ# 회로를 바꿨습니다. <a href="#r410-perst">R4.10 리셋 회로</a>는 새 기판이 필요합니다. <a href="#x61-slot-power">X61 접점 전원과 HIGH 여유</a>를 함께 확인하세요. 이전 판의 거버, 드릴, 스텐실과 실장 좌표를 섞지 마세요. C167은 820 pF입니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
@@ -260,8 +263,30 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h3 id="r410-perst" style="scroll-margin-top:92px">J1.22 리셋 · 입력 전류와 LOW 판정</h3>
 <p>기존 R5만으로 33 µA가 흘렀고 U7은 0.8 V를 LOW로 보장하지 못했습니다. R4.10에서는 R5를 560 kΩ으로 바꾸고 U7과 C5를 슬롯 전원으로 옮겼습니다. FPGA 쪽 풀업 R4는 1.8 V에 남습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계">부품 사양과 실측 순서</a></p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
+<div id="reset-p1" style="scroll-margin-top:106px">
+<h3>R4.10-P1 · 리셋 입력 시험판</h3>
+<p>J1.22의 HIGH 하한 2.0 V를 판정할 때 기준판 U7에는 여유가 없습니다. P1에서는 U7을 1.8 V 비교기로 교체했습니다. R173을 교체하는 열 시험은 두 기판 모두에서 가능합니다. P1의 리셋 회로는 새 기판이 필요합니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P1.zip" download>P1 설계 묶음 · KiCad, PDF, STEP, CAM, BOM, CPL</a><a href="../docs/manufacturing/a3-reset-p1.md">검증 근거와 측정 순서</a><a href="#a3-r173">기존 보드에서 열 설정 변경</a></div>
+<div class="slot-form">
+<label>J1.22 입력<select id="p1-contact"><option value="high_V">2.0 V · HIGH 하한</option><option value="low_V">0.8 V · LOW 상한</option><option value="minus_V">−0.5 V · LOW 하한</option><option value="max_V">3.6 V · HIGH 상한</option><option value="float_V">호스트 분리 · 외부 급전</option></select></label>
+<label>IO 부하<select id="p1-load"><option value="100">100 mA</option><option value="200">200 mA · 민감도</option></select></label>
+<label>감지점 정전용량 가정 (pF)<select id="p1-cap"><option>2</option><option selected>4</option><option>6</option><option>8</option></select></label>
+</div>
+<div class="heat-choices" aria-live="polite">
+<div><strong id="p1-in"></strong><span id="p1-window"></span></div>
+<div><strong id="p1-supply"></strong><span id="p1-step"></span></div>
+</div>
+<p class="muted small">계산 전용 · U7 전원이 안정된 뒤의 정적 판정입니다. RC 시간은 3.6→0.8 V와 −0.5→2.0 V에서 입력이 문턱을 지나는 데 걸리는 시간입니다. 비교기 자체 지연 및 전원 인가 지연은 별도입니다. J1.22에서 허용하는 7 pF와 감지점의 가정값을 구분합니다.</p>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P1.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P1.svg" alt="P1 거버에서 복원한 세 리셋 신호와 U7, R183, R4, R5의 실제 위치"></a><figcaption>8층 · 배선폭 0.127 mm · 감지선 13.87 mm 아래의 In1 접지면 연속성을 확인했습니다. SPI 작동 중 잡음과 전원 차단 시 오동작은 실측 전입니다.</figcaption></figure>
+<details><summary>양면 3D · U7 핀 방향 및 R173 위치</summary>
+<div class="heat-choices">
+<figure><img style="width:100%;height:auto" loading="lazy" data-zoom="P1 상면" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P1-top.png" alt="상면 좌하단 U7의 1번 핀과 C5"><figcaption>상면 · U7 좌하단이 1번 핀입니다. DBV 외형은 TI 최대 치수로 모델링했습니다.</figcaption></figure>
+<figure><img style="width:100%;height:auto" loading="lazy" data-zoom="P1 하면" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P1-bottom.png" alt="하면 R173 주변과 프로그래밍 회로"><figcaption>하면 · R173은 왼쪽 가장자리에 있습니다. <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg">교체 위치 확대</a></figcaption></figure>
+</div></details>
+<p>435개 넷과 실장 295개를 확인했습니다. ERC·DRC·미연결·회로도 불일치 각 0건이며 거버에서 복원한 도체 428개에 단선과 단락이 없습니다. 추가 검사에서 J1 외곽선과 J3 실장 유형 경고가 한 건씩 나옵니다. B1.12의 TP2가 연결되는 P1의 측정점은 R5.1입니다. <strong>U7.2는 접지입니다.</strong> 아래 X61 접점과 기동 계산은 기존 R4.10용입니다.</p>
+</div>
 <div id="x61-slot-power" style="scroll-margin-top:92px">
-<h3>X61 전원과 리셋 · 카드 접점에서 U7까지</h3>
+<h3>R4.10 기준판 · X61 카드 접점에서 U7까지</h3>
 <p>접점에 전압을 지정하면 필요한 공급 전압을 역산합니다. 상류에 지정하면 접촉 손실과 40 mV 예비 강하를 뺍니다. 이 화면의 전류는 가속카드만 계산한 값입니다. B1.12의 R7 500 mA 제한은 지그 초도 시험에만 적용합니다.</p>
 <div class="slot-form">
 <label>공급 조건<select id="cn-case">
@@ -644,7 +669,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
-<h3>R4.10 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
+<h3>R4.10과 리셋 시험판의 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
 <p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 두 실장안 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
 <div class="heat-choices" id="heat-table"></div>
 <p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 두 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
@@ -905,6 +930,24 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <script>
 'use strict';
 const review=JSON.parse(document.getElementById('reviewData').textContent);
+function presentResetP1() {
+ const item=review.resetP1, input=document.getElementById('p1-contact'),
+   cap=document.getElementById('p1-cap'), load=document.getElementById('p1-load');
+ function refresh() {
+   const key=input.value, [low,high]=item.dc.powered[key],
+     asserted=['minus_V','low_V','float_V'].includes(key),
+     delta=asserted ? 0.4704-high : low-0.5100,
+     timing=item.dc.step_to_threshold_ns[cap.value];
+   document.getElementById('p1-in').textContent='U7.4 감지 전압 '+low.toFixed(3)+' ~ '+high.toFixed(3)+' V';
+   document.getElementById('p1-window').textContent=(asserted?'리셋 유지':'리셋 해제')+' · 문턱 여유 '+(delta*1000).toFixed(1)+' mV';
+   document.getElementById('p1-supply').textContent='U7 국부 전원 최저 '+item.minimum[load.value].toFixed(5)+' V';
+   document.getElementById('p1-step').textContent='RC 지연 · 리셋 진입 '+timing.assert.toFixed(1)+' ns / 해제 '+timing.release.toFixed(1)+' ns';
+ }
+ for(const el of [input,cap,load]) el.addEventListener('change',refresh);
+ refresh();
+}
+presentResetP1();
+
 {
   const field=key=>document.getElementById('cn-'+key);
   const put=(key,value)=>{field(key).textContent=value};

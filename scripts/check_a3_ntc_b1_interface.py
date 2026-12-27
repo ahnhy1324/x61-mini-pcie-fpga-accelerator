@@ -95,13 +95,24 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
         cem[signal] = [f'JH2.{host}', f'JC1.{cem_pin}']
 
     bench_pair('JH1', '15', 'JM1', '7', 'M_CLKREQ_N')
+    p1 = a3p['U7'][2] == 'TLV4041R5DBVR'
+    if p1:
+        assert 'C173' in a3p
+        assert {'U7', 'C5', 'R4', 'R5', 'R183'} <= a3fitted
+        require_pins(a3n, 'PERST_N', 'J1.22 R5.1', exact=True)
+        require_pins(a3n, 'PERST_BIAS', 'R5.2 R4.1 R183.2 U7.4', exact=True)
+        require_pins(a3n, 'PERST_1V8_N', 'U7.5 U1.R1', exact=True)
+        require_pins(a3n, 'IO_1V8', 'U7.1 C5.1 R183.1')
+        require_pins(a3n, 'GND', 'U7.2 C5.2 R4.2')
     if 'C173' in a3p:
         require_pins(a3n, '/CLKREQ_N', 'J1.7 Q1.3', exact=True)
         require_pins(a3n, 'GND', 'Q1.2 U43.3')
-        require_pins(a3n, 'SLOT_3V3', 'Q1.1 U7.5 C5.1')
-        require_pins(a3n, 'PERST_N', 'J1.22 R5.1 U7.2', exact=True)
-        require_pins(a3n, 'IO_1V8', 'R4.1')
-        assert a3p['U7'][2] == '74AUP1G07GW,125' and a3p['R5'][2] == 'RC0402FR-07560KL'
+        require_pins(a3n, 'SLOT_3V3', 'Q1.1')
+        if not p1:
+            require_pins(a3n, 'SLOT_3V3', 'U7.5 C5.1')
+            require_pins(a3n, 'PERST_N', 'J1.22 R5.1 U7.2', exact=True)
+            require_pins(a3n, 'IO_1V8', 'R4.1')
+            assert a3p['U7'][2] == '74AUP1G07GW,125' and a3p['R5'][2] == 'RC0402FR-07560KL'
         assert 'Q1' in a3fitted and 'R3' not in a3p and a3p['Q1'][2] == 'SSM3K15ACT,L3F'
     else:
         require_pins(a3n, '/CLKREQ_N', {'J1.7', 'R3.1'}, exact=True)
@@ -109,8 +120,9 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
         assert 'R3' in a3fitted and a3p['R3'][0] == '0'
     require_pins(a3n, 'VIN_PROTECTED', 'U43.4 R118.1')
     require_pins(a3n, 'CORE_GROUP_OK', 'U43.5 R118.2 TP37.1')
-    require_pins(a3n, 'PERST_N', 'J1.22 U7.2')
-    require_pins(a3n, 'PERST_1V8_N', 'U7.4 U1.R1 R4.2', exact=True)
+    if not p1:
+        require_pins(a3n, 'PERST_N', 'J1.22 U7.2')
+        require_pins(a3n, 'PERST_1V8_N', 'U7.4 U1.R1 R4.2', exact=True)
     require_pins(a3n, 'SLOT_3V3', 'C134.1')
     require_pins(a3n, 'GND', 'C134.2')
     assert {'R1', 'R2'} <= a3dnp and not {'R1', 'R2'} & a3fitted
@@ -148,6 +160,10 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
             'B1_Mini_default': 'R30 fitted, R32 DNP, both DUT rails required for reset release.',
             'B1_Mini_3v3_only': 'Remove R30, fit 10 kΩ R32. A3 has no load on the three 1.5 V contacts.',
             'scope': 'Live schematic export, quote CPL, and native KiCad pad membership. Signal integrity, timing, insertion and electrical operation require measured hardware.'}
+    if p1:
+        result['probes'].update(mini_PERST_N=['TP2.1', 'JM1.22', 'A3 J1.22', 'A3 R5.1'],
+                                mini_PERST_BIAS=['A3 R5.2', 'A3 U7.4'],
+                                mini_PERST_1V8_N=['A3 U7.5', 'A3 U1.R1'])
     if mini_3v3:
         result['B1_Mini_assembled'] = {'fitted': 'R32', 'dnp': 'R30'}
     if cem_aux:

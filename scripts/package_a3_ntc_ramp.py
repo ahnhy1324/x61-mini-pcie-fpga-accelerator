@@ -204,7 +204,7 @@ def design(root, files):
     return board, stats, list(positions.values())
 
 
-def drills(root, board, files, stats):
+def drills(root, board, files, stats, *, expected_vias=None):
     via, overlap = via_bores_in_lands(board)
     layers = [(v, board.GetLayerName(v)) for v in board.GetEnabledLayers().CuStack()]
     stats["flashes"] = check_lands(layers, via, files)
@@ -246,7 +246,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 648 if stats["net_count"] == 434 else 659
+    count = expected_vias if expected_vias is not None else (648 if stats["net_count"] == 434 else 659)
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
