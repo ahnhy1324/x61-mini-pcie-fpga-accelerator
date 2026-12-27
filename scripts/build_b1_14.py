@@ -259,6 +259,7 @@ def finish(folder, cli):
         files = {k: z.read(k) for k in z.namelist()}
         j = json.loads(files["Verification/B1.14.json"])
         j["probes"] = {"B1.14": verify(z, "B1.14"), "P2D": verify(card, "P2D")}
+        j["card_artwork"] = json.loads(card.read("Checks/CAM.json"))["artwork"]
         # Keep the exact P2D restart algorithm. Report the actual fixture used here.
         checker = card.read("Checks/check_a3_p2d_restart.py")
         assert checker.count(b"B1.13") == 2

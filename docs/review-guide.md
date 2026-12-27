@@ -1,6 +1,6 @@
 # 통합 설계 검토 화면 안내
 
-[P2D Artwork D.1의 IO0와 부팅](../review/index.html#p2d-spi)에서 전송 바이트와 클럭에 따라 달라지는 기동 시간 및 설정 여유를 함께 본다. [계측 방법](manufacturing/a3-p2d-spi.md)
+[D.2 표시 신호와 전원면](../review/index.html#p2d-routing)에서 실제 거버의 In3와 In5 변경을 살펴본다. [P2D Artwork D.2의 IO0와 부팅](../review/index.html#p2d-spi)에서 전송 바이트와 클럭에 따라 달라지는 기동 시간 및 설정 여유를 함께 본다. [계측 방법](manufacturing/a3-p2d-spi.md)
 
 저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [P2D와 B1.14-M](http://127.0.0.1:8765/review/index.html#b1-14)을 연다. [회로도 선택표](schematic-review.md)에서 카드 18장과 지그 10장, [현재 지그의 장착과 계측 절차](manufacturing/b1-14-monitor.md)에서 온도 설정 및 전원 시험을 확인한다.
 

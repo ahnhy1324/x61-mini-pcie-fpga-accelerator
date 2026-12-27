@@ -324,8 +324,8 @@ def check_plots(files, work):
         pins, stats = recover(z)
         balls = check_ntc_cam(z, json.loads(files["Checks/U1.json"])["balls"])
     aliases = {p.alias: node for p, node in pins}
-    assert len(pins) == 2008 and faults(pins) == ({}, {}) and not stats["unprobed_islands"]
-    assert stats["barrel_contacts"] == {8: 650} and stats["npth"] == 2 and stats["conductors"] == 428
+    assert len(pins) == 2004 and faults(pins) == ({}, {}) and not stats["unprobed_islands"]
+    assert stats["barrel_contacts"] == {8: 646} and stats["npth"] == 2 and stats["conductors"] == 428
     groups = [
         ["J2_" + k, "JTAG_" + k + ("_MUX" if k == "TDO" else ""), "USB_" + k + "_1V8"]
         for k in ("TCK", "TMS", "TDI", "TDO")
@@ -346,7 +346,7 @@ def check_plots(files, work):
         shorts=0,
         islands=stats["unprobed_islands"],
         conductors=stats["conductors"],
-        plated=650,
+        plated=646,
         nonplated=stats["npth"],
         distinct=groups,
         U1=matched,

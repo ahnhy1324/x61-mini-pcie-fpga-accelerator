@@ -19,6 +19,7 @@ def audit_monitor():
         j = json.loads(z.read("Verification/B1.14-M.json"))
         assert j == json.loads(DATA.read_bytes())
         assert j["revision"] == "B1.14-M" and j["card"] == "R4.10-P2D"
+        assert j["card_artwork"] == json.loads(c.read("Checks/CAM.json"))["artwork"]
         assert (
             z.read("START-HERE.md")
             == (ROOT / "docs/manufacturing/b1-14-monitor.md").read_bytes().split(b"<!-- online -->")[0]

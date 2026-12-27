@@ -4,11 +4,11 @@
 
 [카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/raw/refs/heads/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [상면 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg) · [검사와 RC 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-reset-p2d.json)
 
-## P2D Artwork D.1
+## P2D Artwork D.2
 
 [IO0 수정 전후와 SPI 판정 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-spi.md) · [내층 확대도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-IO0.svg)
 
-D.1 표기는 PCB와 거버의 리비전, 18개 회로도 표제란에서 확인한다. 구성 플래시 IO0의 비아 사이 일곱 선분을 In5 두 선분으로 교체했다. 변경 전 P2D와 P2C의 해당 경로는 같다. 배선 수정으로 부품이나 R173 조정법은 달라지지 않는다. B1.14-M에서 수행할 냉기동 및 SPI 계측 절차는 ZIP의 `Checks/SPI/README.md`에 있다.
+D.2 표기는 PCB와 거버의 리비전, 18개 회로도 표제란에서 확인한다. D.1에서 변경한 IO0의 In5 경로를 유지하고, D.2에서는 표시·감시 신호 등의 우회를 정리했다. [배선 변경과 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-routing.md)를 참조한다. 배선 수정으로 부품이나 R173 조정법은 달라지지 않는다. B1.14-M에서 수행할 냉기동 및 SPI 계측 절차는 ZIP의 `Checks/SPI/README.md`에 있다.
 
 ## 전원부 실장 선택
 
@@ -79,9 +79,9 @@ python Checks/check_a3_p2d_restart.py run.csv --shunt-mohm 10 --shunt-error-mohm
 | 확인 항목 | 결과와 파일 |
 |---|---|
 | KiCad 9.0.7 | 18장 ERC, 일반 DRC와 무시 항목을 켠 추가 DRC, 미연결, 회로도 대조 각각 0건. `Checks/erc.json`, `drc.json`, `extra-drc.json` |
-| 배선 | 4,510개 선분. 수평·수직·45°를 1.01 nm 허용오차로 검사. 급각·겹침·지지되지 않는 끝 0. 기존 0.10 mm 미만 길이 213개는 유지. 고속 배선·비아 188개 동일. `Checks/CAM.json` |
-| 외곽과 내층 | 외곽 일치, 기존 646개 비아 중 3개 이동. 드릴 지름과 개수 유지. 선분·플래시 차이는 CT, GND, SELECTED_3V3, USB_CC_OUT2, SPI_IO0에 국한된다. 면 채움은 다시 계산했다. `Checks/restart.json` |
-| 거버 독립 판독 | Gerbonara로 8층 동박과 드릴, IPC 접점 2,008개를 재구성. 단선·단락·미검사 동박 섬 0, PTH 650개, NPTH 2개. RoundRect 잉여 인자와 Excellon G90 위치에 대한 판독기 경고가 있었다. 홀 중심·형상과 도금 여부를 CAD와 개별 대조했다. |
+| 배선 | 4,426개 선분. 수평·수직·45°를 1.01 nm 허용오차로 검사. 급각·겹침·지지되지 않는 끝 0. 길이 0.10 mm 미만 213 → 180개. 고속 배선·비아 188개 동일. `Checks/CAM.json` |
+| 외곽과 내층 | 외곽 일치, P2C 기준 비아 5개 이동, 4개 제거. 642개 비아와 4개 도금 슬롯, 2개 비도금홀. D.1 대비 변경은 Checks/Routing에 기록했다. 면 채움은 다시 계산했다. `Checks/restart.json` |
+| 거버 독립 판독 | Gerbonara로 8층 동박과 드릴, IPC 접점 2,004개를 재구성. 단선·단락·미검사 동박 섬 0, PTH 646개, NPTH 2개. RoundRect 잉여 인자와 Excellon G90 위치에 대한 판독기 경고가 있었다. 홀 중심·형상과 도금 여부를 CAD와 개별 대조했다. |
 | U1과 스텐실 | U1 동박 Ø0.40, 마스크·페이스트 Ø0.30 mm의 381개 중심 각각 일치. `Checks/U1.json`. 80 µm 검토용 스텐실 상면 616개, 하면 670개 개구부. 미실장 패드를 제외한 `Assembly/Stencil-Review` 사용. 원본 CAM 페이스트를 주문에 사용하지 않는다. |
 | 제작 협의 | `CAM/A3-via-in-pad.csv`의 Type VII 후보 186개는 제조사와 충전·캡 도금, 드릴 보정, 적층·임피던스와 함께 확인해야 한다. `Checks/RAMP-vias.csv`와 `Checks/RAMP-mask.csv` 참조. |
 | 실장 및 기구 | `Assembly/P2D-BOM.csv`, `P2D-CPL.csv`, `Excluded.csv`, `P2D.step`과 `Checks/step.json` 대조. 296개 실장 모델. 간략화된 모델도 있어 소켓과 하우징의 실물 공차 확인이 필요하다. |

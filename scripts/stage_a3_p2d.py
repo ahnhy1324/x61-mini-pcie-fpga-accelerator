@@ -39,7 +39,9 @@ def schematic(folder, r, probe):
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2C")', f'(rev "{REV}")')
         t = t.replace('(date "2026-12-27")', '(date "2026-12-28")')
-        t = substitute(t, '(rev "R4.10-P2D")', '(rev "R4.10-P2D") (comment 2 "Artwork D.1 - IO0 on In5")')
+        t = substitute(
+            t, '(rev "R4.10-P2D")', '(rev "R4.10-P2D") (comment 2 "Artwork D.2 - debug routing")'
+        )
         if p.stem == "usb_jtag":
             t = substitute(
                 t,
@@ -171,8 +173,11 @@ def stage(root, cli):
     pro = path.with_suffix(".kicad_pro")
     original = pro.read_bytes()
     b = pcb.LoadBoard(str(path))
+    from shape_p2d_debug import apply
+
     layout(b, path.parent)
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork D.1 - IO0 on In5")
+    apply(b)
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork D.2 - debug routing")
     b.GetTitleBlock().SetDate("2026-12-28")
     b.BuildConnectivity()
     fill_zones_guarded(b)

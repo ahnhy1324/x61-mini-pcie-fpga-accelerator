@@ -101,7 +101,7 @@ def inputs(root, cli):
     assert high_speed(old) == high_speed(b)
     report = {
         "pcb_revision": REV,
-        "artwork": "D.1",
+        "artwork": "D.2",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": sum(high_speed(b).values()),
@@ -116,7 +116,7 @@ def inputs(root, cli):
         "unconnected": 0,
     }
     assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
-    vip = drills(root, b, files, report, expected_vias=646)
+    vip = drills(root, b, files, report, expected_vias=642)
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     test = bare_board_test(files)
     del files["CAM/A3-60R.ipc"]
@@ -137,7 +137,7 @@ def inputs(root, cli):
         contacts, copper = recover(z)
     print(len(contacts), copper["conductors"], copper["barrel_contacts"], faults(contacts), flush=True)
     assert faults(contacts) == ({}, {}) and not copper["unprobed_islands"]
-    assert copper["barrel_contacts"] == {8: 650} and copper["npth"] == 2 and copper["conductors"] == 428
+    assert copper["barrel_contacts"] == {8: 646} and copper["npth"] == 2 and copper["conductors"] == 428
     assert all(t[2] for t in copper["pads_over_bores"])
     report.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=copper)
     files["Checks/U1.json"] = dump(balls)
@@ -172,7 +172,7 @@ def cap_screen(root):
 def cam_delta(a, b):
     from collections import Counter
 
-    from check_a3_ntc_cam_connectivity import shape
+    from check_a3_ntc_cam_connectivity import LAYERS, shape
     from check_a3_reset_interfaces import (
         Flash,
         Line,
@@ -182,9 +182,25 @@ def cam_delta(a, b):
         graphic,
     )
     from route_a3_ntc_spi import D0
+    from shape_p2d_debug import DB, DROPPED, MOVED, OK, PG
     from shapely import box
 
-    allowed = {"SELECTED_3V3", "USB_CC_OUT2", "GND", CT, D0}
+    limits = {
+        PG: (set(LAYERS), (100.5, -116, 112, -81)),
+        DB: (set(LAYERS), (102.5, -112, 109.5, -72)),
+        OK: (set(LAYERS), (100.5, -114, 110, -92)),
+        "/debug/LED_PWR_A": ({"F"}, (109, -88, 111, -77)),
+        "/debug/LED_PG_K": ({"In3", "In5"}, (104, -93, 112, -82)),
+        "/debug/LED_DONE_K": ({"In2"}, (103, -91, 105, -88)),
+        "INIT_N": ({"In2", "In3"}, (100.5, -104, 107, -71)),
+        "INPUT_OK": ({"In2", "In4", "B"}, (103, -116, 118, -93)),
+        "JTAG_TMS": ({"In3"}, (125.5, -105, 129, -93)),
+        "USB_EECLK": ({"In3"}, (109, -92, 123, -85)),
+        "DONE": ({"In5"}, (101, -94, 102, -90)),
+        D0: ({"In4", "In5"}, (106, -108, 109, -106)),
+    }
+    allowed = {"SELECTED_3V3", "USB_CC_OUT2", "GND", CT, *limits}
+    seen = set()
     stats = {}
     for layer in ["F", *[f"In{i}" for i in range(1, 7)], "B"]:
 
@@ -196,8 +212,11 @@ def cam_delta(a, b):
         names = {o.attrs[".N"][0] for o in diff}
         assert names <= allowed
         for o in diff:
-            if o.attrs[".N"][0] == D0:
-                assert layer in ("In4", "In5") and box(106, -108, 109, -106).contains(shape(o))
+            key = o.attrs[".N"][0]
+            seen.add(key)
+            if key in limits:
+                permitted, window = limits[key]
+                assert layer in permitted and box(*window).contains(shape(o)), (layer, key)
             else:
                 assert box(126, -90, 130, -79.8).contains(shape(o))
         stats[layer] = {
@@ -214,9 +233,20 @@ def cam_delta(a, b):
     old, new = bores(a), bores(b)
     removed = list((old - new).elements())
     added = list((new - old).elements())
-    assert len(added) == len(removed) == 3 and sorted(x[2:] for x in removed) == sorted(
-        x[2:] for x in added
-    )
+    assert seen == allowed
+    from stage_a3_p2d import CV, GV, SV
+
+    moves = {
+        (129.17, 85.8): GV,
+        (129.02, 86.46): CV,
+        (128.95, 87.6): SV,
+        **{p: t for (_, p), t in MOVED.items()},
+    }
+    src = {(x, -y): (s, h) for x, y, s, h in removed}
+    dst = {(x, -y): (s, h) for x, y, s, h in added}
+    assert len(removed) == 9 and len(added) == 5
+    assert src.keys() == moves.keys() | {p for _, p in DROPPED}
+    assert dst == {v: src[k] for k, v in moves.items()} and all(h for _, h in src.values())
 
     def outline(z):
         return Counter(graphic(o).normalize().wkb for o in art(z, "Edge_Cuts"))
@@ -247,7 +277,7 @@ def publish(root, cli):
         if k.endswith(".kicad_sch"):
             assert body.count(b'(rev "R4.10-P2D")') == 1
         if k.startswith("CAM/") and k.endswith(".gbr"):
-            assert REV.encode() in body and b"Artwork D.1" in body
+            assert REV.encode() in body and b"Artwork D.2" in body
     assert json.loads(files["CAM/x61_accel-job.gbrjob"])["GeneralSpecs"]["LayerNumber"] == 8
     assert len([k for k in files if k.startswith("Drawings/Layers/")]) == 20
     assert len([k for k in files if k.endswith(".kicad_sch")]) == 18
@@ -289,6 +319,9 @@ def publish(root, cli):
     files["Checks/P2D-restart.csv"] = (",".join(HEADER) + "\n").encode()
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2d.md").read_bytes()
     include(files, root, cli)
+    from check_p2d_routing import include as routing_report
+
+    routing_report(files, root)
     spi_report(files, root, compare(root))
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
@@ -313,7 +346,7 @@ def build(root, cli, ocp):
     thermal(root, cli, 296)
     screen(root)
     files = inputs(root, cli)
-    readback(cli, root / "checked.zip", files, root, plated=650)
+    readback(cli, root / "checked.zip", files, root, plated=646)
     save(root / "layers.zip", files)
     cap_screen(root)
     publish(root, cli)

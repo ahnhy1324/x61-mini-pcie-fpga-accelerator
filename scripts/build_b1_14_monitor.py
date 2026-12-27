@@ -289,7 +289,9 @@ def package(folder, python):
     with ZipFile(BASE) as z:
         files["Review/B1.14-probes.svg"] = z.read("Review/B1.14-probes.svg")
         verify_population(z, files)
-        supply = json.loads(z.read("Verification/B1.14.json"))["supply"]
+        paired = json.loads(z.read("Verification/B1.14.json"))
+        supply = paired["supply"]
+        j["card_artwork"] = paired["card_artwork"]
     analysis = compare(folder, supply)
     assert max(m["probe_error_mV"][1] for m in analysis["models"].values()) <= PROXY_MIN_MV
     assert U23_WINDOW[0] <= min(analysis["timer_ms"]) < max(analysis["timer_ms"]) <= U23_WINDOW[1]
@@ -324,6 +326,7 @@ def package(folder, python):
     pic = "Review/B1.14-M-probes.svg"
     files[pic], j["probes"] = probe_map(folder, python, archive)
     with ZipFile(CARD) as c:
+        assert j["card_artwork"] == json.loads(c.read("Checks/CAM.json"))["artwork"]
         th = json.loads(c.read("Checks/thermal.json"))
         assert th["measured"] is False
         for key, limits in NTC_PROFILES.items():

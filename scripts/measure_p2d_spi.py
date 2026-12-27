@@ -1,4 +1,4 @@
-"""D.1, B1.14-M. Join one continuous EBh data burst to each calibrated cold capture."""
+"""D.2, B1.14-M. Join one continuous EBh data burst to each calibrated cold capture."""
 
 import argparse
 import csv
@@ -34,8 +34,8 @@ HEADER = ["artwork", "population", "R173_kohm", *SPI, *MORE]
 
 
 def inspect(boot, serial):
-    if set(serial) != set(HEADER) or None in serial.values() or serial["artwork"] != "D.1":
-        raise ValueError("Use P2D-SPI.csv for artwork D.1")
+    if set(serial) != set(HEADER) or None in serial.values() or serial["artwork"] != "D.2":
+        raise ValueError("Use P2D-SPI.csv for artwork D.2")
     if set(boot) == set(BASE):
         mode, result = "X7R", assess(boot)
     elif set(boot) == set(COLUMNS):
@@ -50,7 +50,7 @@ def inspect(boot, serial):
     ):
         raise ValueError("Wrong population, R173 or scope record")
     review, hold = result["review"], result["hold"]
-    result.update(artwork="D.1", population=mode)
+    result.update(artwork="D.2", population=mode)
     markers = {
         "A3_TP2_INIT_ms": "A3_TP2_init_ms",
         "A3_TP3_DONE_ms": "TP3_done_ms",

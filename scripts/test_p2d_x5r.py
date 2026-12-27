@@ -150,7 +150,7 @@ class P2DX5R(unittest.TestCase):
                 [cad[k] for k in ("erc", "drc", "extra_drc", "unconnected", "parity")], [0] * 5
             )
             self.assertEqual(len(cad["matching_CAM"]), 17)
-            self.assertEqual(cad["readback"]["ipc_contacts"], 2008)
+            self.assertEqual(cad["readback"]["ipc_contacts"], 2004)
             self.assertEqual([cad["readback"][key] for key in ("opens", "shorts", "islands")], [0, 0, 0])
             self.assertEqual(cad["readback"]["U1"], {"F_Cu": 381, "F_Mask": 381, "F_Paste": 381})
             self.assertEqual(len(cad["readback"]["distinct"]), 6)

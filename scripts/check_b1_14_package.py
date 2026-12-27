@@ -18,6 +18,7 @@ def audit():
         assert j["probes"] == {"B1.14": verify(z, "B1.14"), "P2D": verify(card, "P2D")}
         assert not any(j[k] for k in ("release", "measured", "erc", "drc", "unconnected", "parity"))
         assert j["revision"] == "B1.14" and j["card"] == "R4.10-P2D"
+        assert j["card_artwork"] == json.loads(card.read("Checks/CAM.json"))["artwork"]
         cam = json.loads(card.read("Checks/CAM.json"))
         assert (cam["installed"], cam["net_count"], cam["opens"], cam["shorts"]) == (296, 435, 0, 0)
         for k in ("Checks/drc.json", "Checks/extra-drc.json"):

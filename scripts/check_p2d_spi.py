@@ -1,4 +1,4 @@
-"""Measure P2D artwork D.1 on the actual KiCad/Gerber pair. No FPGA tools."""
+"""Measure P2D artwork D.2 on the actual KiCad/Gerber pair. No FPGA tools."""
 
 import json
 import math
@@ -109,7 +109,7 @@ def study(z, path, layer):
 def compare(root):
     with ZipFile(P2) as old, ZipFile(root / "layers.zip") as new:
         data = {}
-        for label, z, layer in [("P2C", old, "In4"), ("D.1", new, "In5")]:
+        for label, z, layer in [("P2C", old, "In4"), ("D.2", new, "In5")]:
             data[label] = study(z, root / (label + ".kicad_pcb"), layer)
             (root / "spi.json").write_bytes(dump(data))
         a, b = data.values()
@@ -127,7 +127,8 @@ def compare(root):
             strict=True,
         ):
             assert x["pF"] > y["pF"] and x["coupling_fF"][CLK] > y["coupling_fF"][CLK]
-        # Prove all local copper outside In4/5, drills and the on-board power feed are unchanged.
+        # The removed PG via at (106.3,104.65) had a land inside this window.
+        # Verify the exact delta and recovered GND on both adjacent reference planes.
         region = box(105.5, -109.5, 110, -104.8)
         for l in LAYERS:
 
@@ -146,7 +147,31 @@ def compare(root):
                 for n in set(x) | set(y)
                 if n not in x or n not in y or x[n].symmetric_difference(y[n]).area > 1e-7
             }
-            assert changed == {"In4": {D0, "IO_1V8"}, "In5": {D0}}.get(l, set()), (l, changed)
+            other = {
+                "In4": {D0, "IO_1V8"},
+                "In5": {D0},
+                "In1": {"GND"},
+                "In6": {"GND"},
+                "In3": {"ALL_RAILS_OK"},
+            }
+            pg = "/debug/PG_BUF"
+            assert changed == other.get(l, set()) | {pg}, (l, changed)
+            assert pg not in y and box(105.49, -105.12, 106.5, -104.79).contains(x[pg])
+            if l in ("In1", "In6"):
+                assert x["GND"].difference(y["GND"]).area < 1e-7
+            if l == "In3":
+                assert box(105.60, -105, 105.82, -104.79).contains(
+                    x["ALL_RAILS_OK"].symmetric_difference(y["ALL_RAILS_OK"])
+                )
+            if l == "In4":
+                # Refilled outlines round to the 1 nm Gerber grid. Limit local
+                # recession to two grid steps and record both actual areas.
+                feed = y["IO_1V8"]
+                assert feed.buffer(0.000002).covers(x["IO_1V8"])
+                b["window_io_mm2"] = {
+                    "lost": x["IO_1V8"].difference(feed).area,
+                    "added": feed.difference(x["IO_1V8"]).area,
+                }
 
         def holes(z):
             return sorted((g.bounds, p) for g, p in drill_data(z) if region.intersects(g))
@@ -189,7 +214,7 @@ def clock(src, clk, driver, probe, series=33.33):
 
 
 def budget(data, power):
-    rows = data["D.1"]["routes"]
+    rows = data["D.2"]["routes"]
 
     def travel(n):
         return 0.007 * (rows[n]["mm"] + 0.95 * rows[n]["count"])
@@ -197,7 +222,7 @@ def budget(data, power):
     board = travel(SRC) + travel(CLK) + max(map(travel, D))
 
     def pf(n):
-        return max(f["pF"] for f in data["D.1"]["fields"] if f["net"] == n)
+        return max(f["pF"] for f in data["D.2"]["fields"] if f["net"] == n)
 
     trials = [clock(pf(SRC), pf(CLK), r, c) for r in (15, 40, 80) for c in (0, 1, 10)]
     d = max(t["fall30_ns"] for t in trials if t["probe_pF"] <= 1)
@@ -255,7 +280,7 @@ def drawing(data, budget):
     from shapely.affinity import scale
 
     svg = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 760" width="1260" height="760" role="img" aria-label="P2D artwork D.1, IO0 and MCLK routing"><rect width="1260" height="760" fill="#f1f5f8"/>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 760" width="1260" height="760" role="img" aria-label="P2D artwork D.2, IO0 and MCLK routing"><rect width="1260" height="760" fill="#f1f5f8"/>'
     ]
 
     def text(x, y, msg, size=19, co="#152d44", bold=500):
@@ -263,7 +288,7 @@ def drawing(data, budget):
             f'<text x="{x}" y="{y}" font-family="Malgun Gothic,Arial,sans-serif" font-size="{size}" font-weight="{bold}" fill="{co}">{escape(str(msg))}</text>'
         )
 
-    text(32, 46, "P2D   /   D.1     구성 플래시 IO0 배선", 30, bold=700)
+    text(32, 46, "P2D   /   D.2     구성 플래시 IO0 배선", 30, bold=700)
     text(
         33,
         82,
@@ -339,7 +364,7 @@ def drawing(data, budget):
     text(
         32,
         691,
-        "두 도면에서 좌표와 배율은 같습니다. D.1에서 IO0는 In5로 이동하며 In4 클럭과 절연됩니다.",
+        "두 도면에서 좌표와 배율은 같습니다. D.2에서 IO0는 In5로 이동하며 In4 클럭과 절연됩니다.",
         20,
         bold=700,
     )
@@ -356,7 +381,7 @@ def include(files, root, studies):
     from measure_p2d_spi import HEADER
 
     model = budget(studies, json.loads(files["Assembly/X5R/Checks/results.json"])["timing"])
-    data = dict(artwork="D.1", measured=False, release=False, stack=STACK, geometry=studies, timing=model)
+    data = dict(artwork="D.2", measured=False, release=False, stack=STACK, geometry=studies, timing=model)
     svg = drawing(studies, model)
     files["Drawings/P2D-IO0.svg"] = svg
     files["Checks/SPI/review.json"] = dump(data)

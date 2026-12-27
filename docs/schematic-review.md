@@ -2,7 +2,7 @@
 
 ## 현재 검토할 회로도
 
-카드는 P2D의 표제란에 Artwork D.1이 있는 파일을 선택한다. [3쪽 플래시와 IO0 경로](manufacturing/a3-p2d-spi.md)를 확인한다. 카드와 지그는 다음 두 ZIP에서 연다. [한 화면에서 보기](../review/index.html#b1-14) · [실행 방법](review-guide.md)
+카드는 P2D의 표제란에 Artwork D.2이 있는 파일을 선택한다. [3쪽 플래시와 IO0 경로](manufacturing/a3-p2d-spi.md)를 확인한다. 카드와 지그는 다음 두 ZIP에서 연다. [한 화면에서 보기](../review/index.html#b1-14) · [실행 방법](review-guide.md)
 
 | 구분 | 회로도 | 확인할 부분 |
 |---|---|---|

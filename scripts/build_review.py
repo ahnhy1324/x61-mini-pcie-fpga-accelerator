@@ -209,15 +209,17 @@ def write_index(data):
                 if p2d.read(name)!=path.read_bytes():
                     raise ValueError('Refresh P2D '+name)
             for name, path in (
+                    ('Drawings/P2D-routing.svg', ntc_dir/'A3-P2D-routing.svg'),
+                    ('Checks/Routing/summary.json', ROOT/'docs/data/a3-p2d-routing.json'),
                     ('Checks/SPI/README.md', ROOT/'docs/manufacturing/a3-p2d-spi.md'),
                     ('Checks/SPI/review.json', ROOT/'docs/data/a3-p2d-spi.json'),
                     ('Drawings/P2D-IO0.svg', ntc_dir/'A3-P2D-IO0.svg')):
                 if p2d.read(name)!=path.read_bytes():
-                    raise ValueError('Refresh P2D SPI '+name)
+                    raise ValueError('Refresh P2D artwork '+name)
             spi=json.loads(p2d.read('Checks/SPI/review.json'))
-            if (spi['measured'] or spi['release'] or spi['artwork']!='D.1'
+            if (spi['measured'] or spi['release'] or spi['artwork']!='D.2'
                     or spi['artwork']!=restart['checks']['artwork']
-                    or spi['geometry']['D.1']['count']!=2 or spi['geometry']['D.1']['layer']!='In5'):
+                    or spi['geometry']['D.2']['count']!=2 or spi['geometry']['D.2']['layer']!='In5'):
                 raise ValueError('Check IO0 against P2D CAM')
             data['b114']['spi']=spi['timing']
             x5r = read(ROOT/'docs/data/a3-p2d-x5r.json')
@@ -235,7 +237,7 @@ def write_index(data):
                     or cad['matching_nets']!=435 or cad['matching_positions']!=296 or len(cad['lands'])!=10
                     or any(cad[k] for k in ('erc','drc','extra_drc','unconnected','parity'))
                     or any(cad['readback'][k] for k in ('opens','shorts','islands'))
-                    or cad['readback']['ipc_contacts']!=2008 or set(cad['readback']['U1'].values())!={381}
+                    or cad['readback']['ipc_contacts']!=2004 or set(cad['readback']['U1'].values())!={381}
                     or x5r['current']['base']['overlap_mA']!=data['b114']['monitor']['overlap']):
                 raise ValueError('Check X5R assembly, power and timing')
             data['b114']['x5r'] = {k:x5r[k] for k in ('timing','current','capacitance','rise_limits_us')}

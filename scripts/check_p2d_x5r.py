@@ -108,8 +108,10 @@ def banks(nets, parts, pos, bn, bp, mounted):
 
 def simulate(files, trial, work):
     with ZipFile(ORIGINAL) as z, ZipFile(MONITOR) as m:
-        supply = json.loads(z.read("Verification/B1.14.json"))["supply"]
+        paired = json.loads(z.read("Verification/B1.14.json"))
+        supply = paired["supply"]
         mon = json.loads(m.read("Verification/B1.14-M.json"))
+        assert paired["card_artwork"] == mon["card_artwork"] == json.loads(files["Checks/CAM.json"])["artwork"]
         assert mon["revision"] == "B1.14-M" and len(mon["same_plots"]) == 11
         bn, bp = read_netlist(io.BytesIO(m.read("Verification/net.xml")))
         mount = table(m.read("Assembly/CPL.csv"), "Ref")

@@ -1,4 +1,4 @@
-"""Artwork D.1. Only synthetic events, with separate invalid captures."""
+"""Artwork D.2. Only synthetic events, with separate invalid captures."""
 
 import csv
 import json
@@ -19,7 +19,7 @@ from test_p2d_x5r import ARCHIVE, fake
 def sample(**changes):
     data = test_a3_ntc_transfer.Transfer()
     data.setUp()
-    v = dict(artwork="D.1", population="X7R", R173_kohm="57.6", **{k: data.sample[k] for k in SPI})
+    v = dict(artwork="D.2", population="X7R", R173_kohm="57.6", **{k: data.sample[k] for k in SPI})
     v.update(
         U1_duty_min_pct="47",
         U1_duty_max_pct="52",
@@ -73,7 +73,7 @@ class Artwork(unittest.TestCase):
         for k, v in dict(extra_CS_edges="1", extra_clock_edges="2", U6_VCC_1p7_ms="0.3").items():
             self.assertEqual(inspect(a, b | {k: v})["result"], "HOLD", k)
         for k, v in dict(
-            artwork="D",
+            artwork="D.1",
             scope_record="other",
             population="P2D-X5R",
             R173_kohm="71.5",
@@ -88,14 +88,14 @@ class Artwork(unittest.TestCase):
         with ZipFile(ARCHIVE) as z, TemporaryDirectory() as tmp:
             data = json.loads(z.read("Checks/SPI/review.json"))
             self.assertFalse(data["release"] or data["measured"])
-            self.assertEqual(data["artwork"], "D.1")
+            self.assertEqual(data["artwork"], "D.2")
             for k in z.namelist():
                 if k.startswith("Checks/SPI/"):
                     z.extract(k, tmp)
                     if k.endswith(".py"):
                         self.assertEqual(z.read(k), (Path("scripts") / Path(k).name).read_bytes())
                 if k.endswith((".kicad_sch", ".gbr", ".kicad_pcb")):
-                    self.assertIn(b"Artwork D.1", z.read(k))
+                    self.assertIn(b"Artwork D.2", z.read(k))
             self.assertEqual(
                 z.read("Checks/SPI/README.md"), Path("docs/manufacturing/a3-p2d-spi.md").read_bytes()
             )
@@ -106,9 +106,9 @@ class Artwork(unittest.TestCase):
                 z.read("Drawings/P2D-IO0.svg"), (ARCHIVE.parent / "A3-P2D-IO0.svg").read_bytes()
             )
             self.assertEqual(z.read("Checks/SPI/P2D-SPI.csv").decode().strip(), ",".join(HEADER))
-            self.assertEqual(json.loads(z.read("Checks/CAM.json"))["routing"]["traces"], 4510)
+            self.assertEqual(json.loads(z.read("Checks/CAM.json"))["routing"]["traces"], 4426)
             geo = data["geometry"]
-            a, b = [geo[k] for k in ("P2C", "D.1")]
+            a, b = [geo[k] for k in ("P2C", "D.2")]
             self.assertEqual([a["layer"], b["layer"], a["count"], b["count"]], ["In4", "In5", 7, 2])
             self.assertEqual([a["USB_feed_um"], b["USB_feed_um"]], [298, 298])
             self.assertGreater(a["mm"] - b["mm"], 1.31)

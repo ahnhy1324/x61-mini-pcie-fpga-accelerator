@@ -2,7 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**[P2D Artwork D.1 · IO0 배선과 부팅 검토](docs/manufacturing/a3-p2d-spi.md)** · [내층 변경 전후](review/a3-ntc-push-pull/A3-P2D-IO0.svg) · [카드 KiCad·회로도·거버·BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [전송량별 계산](review/index.html#p2d-spi)
+**[P2D Artwork D.2 · 표시 신호 배선과 전원면](docs/manufacturing/a3-p2d-routing.md)** · [거버 전후 확대](review/a3-ntc-push-pull/A3-P2D-routing.svg) · [카드 KiCad·회로도·거버·BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [배선 검토 화면](review/index.html#p2d-routing)
+
+8층과 부품 배치를 유지했습니다. PG_BUF는 64.41 → 46.38 mm, DONE_BUF는 60.09 → 50.57 mm로 줄었고 비아 4개를 제거했습니다. 조립 및 제작 검토에는 D.2의 도면·거버·드릴을 함께 사용합니다.
+
+[IO0 배선과 부팅 검토](docs/manufacturing/a3-p2d-spi.md) · [구성 플래시 변경 전후](review/a3-ntc-push-pull/A3-P2D-IO0.svg) · [전송량별 계산](review/index.html#p2d-spi)
 
 8층을 유지하고 구성 플래시 IO0의 비아 사이 배선을 일곱 선분에서 두 선분으로 줄였습니다. USB 전원 경로의 통과 폭은 0.298 mm입니다. 19.4 MHz·160 KiB의 X7R 계산은 99.183 ms이며 비압축 소계는 169.833 ms입니다. 실제 부팅과 X61 장착 검증 전까지 제작을 보류합니다.
 

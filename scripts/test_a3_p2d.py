@@ -113,6 +113,43 @@ class Restart(unittest.TestCase):
             c = json.loads(z.read("Checks/CAM.json"))
             self.assertEqual((c["opens"], c["shorts"], c["installed"], c["net_count"]), (0, 0, 296, 435))
             self.assertEqual(c["ct"], [["C173", "1"], ["R184", "1"], ["U46", "9"]])
-            self.assertEqual(c["copper"]["barrel_contacts"], {"8": 650})
-            self.assertEqual(c["routing"]["below_100um"], c["before"]["below_100um"])
+            self.assertEqual(c["copper"]["barrel_contacts"], {"8": 646})
+            self.assertEqual(c["drills"], {"count": 648, "overlap": 165, "near": 21, "type_vii": 186})
+            self.assertEqual(c["ipc_contacts"], 2004)
+            self.assertEqual(c["high_speed_items_unchanged"], 188)
+            self.assertLess(c["routing"]["below_100um"], c["before"]["below_100um"])
             self.assertEqual(c["routing"]["sharp_joins"], 0)
+
+    def test_debug_artwork(self):
+        import csv
+        from collections import Counter
+
+        archive = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip")
+        with ZipFile(archive) as z:
+            reports = json.loads(z.read("Checks/Routing/summary.json"))
+            self.assertEqual(reports, json.loads(Path("docs/data/a3-p2d-routing.json").read_bytes()))
+            self.assertEqual(
+                z.read("Drawings/P2D-routing.svg"), (archive.parent / "A3-P2D-routing.svg").read_bytes()
+            )
+            old = reports["D.1"]
+            new = reports["D.2"]
+            self.assertEqual((old["count"], new["count"]), (213, 180))
+            rows = list(csv.DictReader(io.StringIO(z.read("Checks/Routing/short.csv").decode())))
+            self.assertEqual(Counter(r["coverage"] for r in rows), new["short"])
+            self.assertEqual(new["short"]["exposed"], 38)
+            self.assertTrue(all(float(r["length_mm"]) < 0.1 <= float(r["width_mm"]) for r in rows))
+            for n, v, m in [
+                ("/debug/PG_BUF", 5, 46.4),
+                ("/debug/DONE_BUF", 5, 50.6),
+                ("ALL_RAILS_OK", 7, 78.2),
+            ]:
+                route = new["routes"][n]
+                self.assertEqual(route["vias"], v)
+                self.assertLess(route["mm"], m)
+                self.assertLess(route["segments"], old["routes"][n]["segments"])
+            self.assertEqual(reports["zone_mm2"]["In5 IO_1V8"]["lost"], 0)
+            for layer in ("In1", "In6"):
+                self.assertLess(reports["zone_mm2"][layer + " GND"]["loss_under_high_speed"], 1e-7)
+            self.assertEqual(
+                len(json.loads(z.read("Checks/restart.json"))["cam_delta"]["drills_before"]), 9
+            )
