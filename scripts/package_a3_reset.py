@@ -227,8 +227,11 @@ def prepare(root, cli):
     assert all(t[2] for t in copper["pads_over_bores"])
     report.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=copper)
     files["Checks/CAM.json"] = dump(report)
+    from check_a3_reset_capture import FIELDS
     from check_a3_thermal_captures import NTC_COLUMNS, NTC_WAVEFORM_COLUMNS
 
+    files["Checks/P2-boot.csv"] = (",".join(FIELDS) + "\n").encode()
+    files["Checks/check_a3_reset_capture.py"] = Path("scripts/check_a3_reset_capture.py").read_bytes()
     files["Checks/thermal-capture.csv"] = (",".join(NTC_COLUMNS) + "\n").encode()
     files["Checks/thermal-waveform.csv"] = (",".join(NTC_WAVEFORM_COLUMNS) + "\n").encode()
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()

@@ -93,6 +93,75 @@ class P2(unittest.TestCase):
         self.assertEqual(ports["probes"]["mini_PERST_1V8_N"], ["A3 U7.5", "A3 U1.R1"])
         self.assertEqual(ports["B1_Mini_assembled"]["fitted"], "R32")
 
+    def test_powerup_evidence(self):
+        from check_a3_reset_capture import FIELDS, WINDOWS, assess
+
+        self.assertEqual(self.z.read("Checks/P2-boot.csv").decode().splitlines(), [",".join(FIELDS)])
+        self.assertEqual(
+            self.z.read("Checks/check_a3_reset_capture.py"),
+            Path("scripts/check_a3_reset_capture.py").read_bytes(),
+        )
+        row = dict.fromkeys(FIELDS, "")
+        row.update(
+            revision="R4.10-P2",
+            fixture="B1.12",
+            scope_record="synthetic",
+            edge_error_us="0.05",
+            voltage_error_mV="2",
+            J1_valid_ms="1",
+            CLKREQ_low_ms="1.03",
+            REFCLK_valid_ms="74",
+            TP1_program_ms="32",
+            A3_TP2_init_ms="40",
+            TP3_done_ms="96",
+            J1_22_release_ms="116",
+            U7_5_release_ms="116.001",
+            J1_22_pF="5",
+            cap_error_pF="0.2",
+            J1_22_abs_leak_uA="8.5",
+            leak_error_uA="0.3",
+            R7_peak_mA="497",
+            current_error_mA="3",
+            extra_U7_5_edges="0",
+            enumerated="yes",
+        )
+        for n, x in zip(WINDOWS, ("3.28", "1.83", "0.1", "3.2", "0.32", "0.83"), strict=True):
+            row[n + "_min_V"] = row[n + "_max_V"] = x
+        ok = assess(row)
+        self.assertEqual(ok["result"], "WITHIN_RECORDED_LIMITS")
+        self.assertEqual(ok["release_delay_us"], [0.9, 1.1])
+        x61 = dict(row, fixture="X61", R7_peak_mA="", current_error_mA="")
+        self.assertEqual(assess(x61)["result"], "REVIEW")
+        x61["CN10_1V5_valid_ms"] = "1.01"
+        self.assertEqual(assess(x61)["result"], "WITHIN_RECORDED_LIMITS")
+        for change in [
+            {"J1_22_pF": "6.81"},
+            {"J1_22_abs_leak_uA": "9.71"},
+            {"U7_4_high_min_V": "0.512"},
+            {"U7_4_low_max_V": "0.4684"},
+            {"U7_supply_min_V": "1.801"},
+            {"TP3_done_ms": "115.99995"},
+            {"U7_5_release_ms": "115"},
+            {"enumerated": "no"},
+            {"extra_U7_5_edges": "1"},
+            {"REFCLK_valid_ms": "115.9"},
+            {"R7_peak_mA": "497.01"},
+            {"R7_peak_mA": "501", "current_error_mA": ""},
+            {"CLKREQ_low_ms": "1.10"},
+        ]:
+            self.assertEqual(assess({**row, **change})["result"], "HOLD", change)
+        for change in [{"TP3_done_ms": "101"}, {"U7_5_release_ms": "116.00005"}, {"cap_error_pF": ""}]:
+            self.assertEqual(assess({**row, **change})["result"], "REVIEW")
+        for change in [
+            {"revision": "R4.10"},
+            {"CN10_1V5_valid_ms": "1"},
+            {"edge_error_us": "nan"},
+            {"cap_error_pF": "-0.1"},
+            {"U7_supply_min_V": "2"},
+        ]:
+            with self.assertRaises(ValueError):
+                assess({**row, **change})
+
     def test_package(self):
         d = self.data("CAM")
         self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2", 435, 295))
