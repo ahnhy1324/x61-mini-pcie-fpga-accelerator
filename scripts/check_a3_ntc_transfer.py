@@ -8,7 +8,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from a3_config_transfer import RATES
-from check_a3_ntc_r4_events import run as run_events
+
+
+def run_events(path):
+    from check_a3_ntc_r4_events import run as legacy_run
+
+    return legacy_run(path)
+
 
 PINS = {
     "SPI_CLK_SRC": "R16.1 R24.2 U1.U3",
@@ -79,8 +85,8 @@ def assess(row, event):
     text = KEY + ["scope_record", "U1_model", "opcode", "mode_hex"]
     missing = [k for k in FIELDS if not row[k].strip()]
     values = {k: float(v) for k, v in row.items() if k not in text + missing}
-    if not all(math.isfinite(v) for v in values.values()):
-        raise ValueError("Non-finite SPI measurement")
+    if not all(math.isfinite(v) and v >= 0 for v in values.values()):
+        raise ValueError("Invalid SPI measurement")
     issues = list(event["issues"])
     out = {
         "capture": event["capture"],
@@ -119,6 +125,7 @@ def assess(row, event):
     lo, hi = values["period_min_ns"], values["period_max_ns"]
     if (
         not 2 <= clocks <= 2 * 4194304
+        or clocks != values["quad_clocks"]
         or clocks % 2
         or mhz not in RATES
         or err <= 0
@@ -158,7 +165,13 @@ def assess(row, event):
         or q1 <= q0
     ):
         issues.append("Check INIT, first CS, EBh, data and DONE synchronization")
-    if cs_ns + err > 200 or clk_ns + err > 150 or (initial_clk - first) * 1e6 - err < 3:
+    out["init_to_cs_range_ns"] = [cs_ns - err, cs_ns + err]
+    if (
+        cs_ns - err < 100
+        or cs_ns + err > 200
+        or clk_ns + err > 150
+        or (initial_clk - first) * 1e6 - err < 3
+    ):
         issues.append("Check tCSSPI, tCFGX and first command CS setup")
     if eb > first and (eb - initial_clk) * 1e6 - err < 10:
         issues.append("Insufficient separation before second read")

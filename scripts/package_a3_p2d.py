@@ -101,6 +101,7 @@ def inputs(root, cli):
     assert high_speed(old) == high_speed(b)
     report = {
         "pcb_revision": REV,
+        "artwork": "D.1",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": sum(high_speed(b).values()),
@@ -180,9 +181,10 @@ def cam_delta(a, b):
         evidence,
         graphic,
     )
+    from route_a3_ntc_spi import D0
     from shapely import box
 
-    allowed = {"SELECTED_3V3", "USB_CC_OUT2", "GND", CT}
+    allowed = {"SELECTED_3V3", "USB_CC_OUT2", "GND", CT, D0}
     stats = {}
     for layer in ["F", *[f"In{i}" for i in range(1, 7)], "B"]:
 
@@ -193,7 +195,11 @@ def cam_delta(a, b):
         diff = [old[k] for k in old.keys() - new.keys()] + [new[k] for k in new.keys() - old.keys()]
         names = {o.attrs[".N"][0] for o in diff}
         assert names <= allowed
-        assert all(box(126, -90, 130, -79.8).contains(shape(o)) for o in diff)
+        for o in diff:
+            if o.attrs[".N"][0] == D0:
+                assert layer in ("In4", "In5") and box(106, -108, 109, -106).contains(shape(o))
+            else:
+                assert box(126, -90, 130, -79.8).contains(shape(o))
         stats[layer] = {
             "changed_nets": sorted(names),
             "removed": len(old.keys() - new.keys()),
@@ -222,6 +228,8 @@ def cam_delta(a, b):
 def publish(root, cli):
     from a3_p2d_drawing import drawing
     from check_a3_p2d_restart import HEADER, decay
+    from check_p2d_spi import compare
+    from check_p2d_spi import include as spi_report
     from package_p2d_x5r import include
 
     layers = root / "layers.zip"
@@ -239,13 +247,14 @@ def publish(root, cli):
         if k.endswith(".kicad_sch"):
             assert body.count(b'(rev "R4.10-P2D")') == 1
         if k.startswith("CAM/") and k.endswith(".gbr"):
-            assert REV.encode() in body
+            assert REV.encode() in body and b"Artwork D.1" in body
     assert json.loads(files["CAM/x61_accel-job.gbrjob"])["GeneralSpecs"]["LayerNumber"] == 8
     assert len([k for k in files if k.startswith("Drawings/Layers/")]) == 20
     assert len([k for k in files if k.endswith(".kicad_sch")]) == 18
     checks = {
         k: c[k]
         for k in (
+            "artwork",
             "net_count",
             "installed",
             "high_speed_items_unchanged",
@@ -280,6 +289,7 @@ def publish(root, cli):
     files["Checks/P2D-restart.csv"] = (",".join(HEADER) + "\n").encode()
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2d.md").read_bytes()
     include(files, root, cli)
+    spi_report(files, root, compare(root))
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None

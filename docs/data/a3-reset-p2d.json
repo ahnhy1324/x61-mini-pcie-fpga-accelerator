@@ -3,6 +3,7 @@
  "measured": false,
  "release": false,
  "checks": {
+  "artwork": "D.1",
   "net_count": 435,
   "installed": 296,
   "high_speed_items_unchanged": 188,
@@ -20,7 +21,7 @@
    "type_vii": 186
   },
   "routing": {
-   "traces": 4515,
+   "traces": 4510,
    "unsupported_ends": 0,
    "below_100um": 213,
    "below_50um": 79,
@@ -194,21 +195,23 @@
    },
    "In4": {
     "changed_nets": [
+     "/configuration/SPI_IO0",
      "GND",
      "SELECTED_3V3",
      "USB_CC_OUT2"
     ],
-    "removed": 5,
+    "removed": 12,
     "added": 5
    },
    "In5": {
     "changed_nets": [
+     "/configuration/SPI_IO0",
      "GND",
      "SELECTED_3V3",
      "USB_CC_OUT2"
     ],
     "removed": 5,
-    "added": 5
+    "added": 7
    },
    "In6": {
     "changed_nets": [

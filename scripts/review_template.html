@@ -151,6 +151,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-14 .b114-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin:18px 0}
 #b1-14 .b114-grid>div{min-width:0}#b1-14 img{width:100%;height:auto;display:block;border-radius:6px;margin:14px 0;cursor:zoom-in}
 #b1-14 select{max-width:calc(100% - 8px);font:inherit;color:#173852;background:white;border:1px solid #b7cad7;padding:6px;border-radius:5px;margin:4px 4px}
+#b114-spibytes{padding:6px;width:112px;border:1px solid #b7cad7;border-radius:5px;font:inherit;color:#173852}#b114-spiresult>div{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #d4e1e8;font-size:15px}#b114-spiresult p{font-weight:700}#p2d-spi .small{margin:9px 0}#p2d-spi button{margin:2px 3px 4px 0;padding:7px 12px;border-radius:5px;border:1px solid #a7bbc9;background:#f5f9fc;color:#163852;font:inherit;cursor:pointer}#p2d-spi button:hover{background:#e0eef8}
 #p2d-x5r .b114-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}#b1-14 #p2d-x5r label{display:block;margin:8px 0 0}#p2d-x5r .muted{margin:8px 0}#b1-14 label{font-size:14px;color:#23485f;display:inline-block}#b1-14 h4{margin:8px 0 12px}
 #b114-rails>div,#b114-caps>div{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;padding:6px 3px;font-size:14px;gap:4px;border-bottom:1px solid #dae3eb;font-variant-numeric:tabular-nums}
 #b114-rails>div>*:not(:first-child),#b114-caps>div>*:not(:first-child){text-align:right}#b114-rails>div b,#b114-caps>div:not(:first-child) b{color:#08695b}
@@ -161,11 +162,11 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10-P2D 시험판과 B1.14-M 지그</h2>
+<h2>A3 R4.10-P2D · Artwork D.1과 B1.14-M 지그</h2>
 <p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2d-x5r">P2D 전원부 실장과 기동 전류</a> · <a href="#p2-x6s">P2C X6S 비교</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. P2D에서 R173을 57.6 kΩ에서 71.5 kΩ으로 바꿔도 거버와 드릴 17개가 일치했습니다. 공칭 차단·복귀는 59.83/49.77°C에서 65.56/55.52°C로 바뀝니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
@@ -449,6 +450,24 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p id="b114-fit" aria-live="polite"></p>
 <p class="small muted">기구 검사는 강체 형상의 겹침만 확인합니다. 접촉력과 전기적 접촉은 실물에서 확인합니다. 이 결과로 유효 전원 접점 수를 추정하지 않습니다.</p>
 </div></div>
+<div id="p2d-spi" style="scroll-margin-top:96px">
+<h3>P2D · D.1 구성 플래시와 부팅 시간</h3>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip" download>카드 ZIP · Checks/SPI</a><a href="../docs/manufacturing/a3-p2d-spi.md">배선과 계측 절차</a><a href="../docs/data/a3-p2d-spi.json">도체 형상과 계산</a><a href="../scripts/measure_p2d_spi.py">판정기 소스</a></div>
+<div id="b114-spifiles" class="card-note" style="display:none"><a target="_blank" href="current/P2D.pdf#page=3">회로도 3쪽</a><a target="_blank" href="current/p2d/x61_accel-In4_Cu.png">In4 · MCLK</a><a target="_blank" href="current/p2d/x61_accel-In5_Cu.png">In5 · IO0</a><a target="_blank" href="current/p2d/x61_accel-In6_Cu.png">In6 · 접지</a></div>
+<div class="b114-grid">
+<div><a href="a3-ntc-push-pull/A3-P2D-IO0.svg" target="_blank"><img src="a3-ntc-push-pull/A3-P2D-IO0.svg" alt="P2C와 P2D D.1의 IO0 경로. In4 일곱 선분에서 In5 두 선분으로 변경"></a>
+<p class="muted small">IO0는 기존 비아 두 곳 사이만 수정했습니다. 8층과 0.125 mm 선폭, USB 전원 경로 0.298 mm를 유지합니다. 클럭 결합은 약 24% 감소하고 IO3 결합은 약 14% 증가한 계산입니다.</p>
+</div>
+<div>
+<h4>100 ms 전송량 검토</h4>
+<label>실장 <select id="b114-spifit"><option>X7R</option><option>X5R</option></select></label>
+<label>MCLK 설정 <select id="b114-spiclk"></select></label>
+<label>전송 바이트 <input id="b114-spibytes" type="number" min="1" max="4194304" value="163840" step="1"></label>
+<p><button type="button" id="b114-spiex">160 KiB 예시</button> <button type="button" id="b114-spiall">비압축 소계</button></p>
+<div id="b114-spiresult" aria-live="polite"></div>
+<p class="muted small">TP1 뒤 초기화 33 ms, 시작·예비 1.105 ms, 느린 클럭에서 x4 연속 읽기를 가정합니다. X5R은 동일 충전 전류 조건입니다. 읽기 여유는 빠른 클럭 40% 주기와 R16 33 Ω 회로의 RC 지연을 적용했습니다.</p>
+<p class="muted small">100 ms는 비교 목표입니다. 실제 이미지 크기와 수신 위상은 미확인이며 TP3 DONE과 호스트 PERST#의 순서를 별도로 측정합니다.</p>
+</div></div></div>
 <div id="p2d-x5r" style="scroll-margin-top:96px">
 <h3>P2D 전원부 · 기본판과 X5R 실장안</h3>
 <p>8층 PCB와 296개 실장 위치를 유지합니다. X5R 시험에서는 열 곳을 교체하고 R173은 57.6 kΩ으로 고정합니다. 열 차단점만 바꾸는 작업은 <a href="#b1-14">R173 위치도</a>를 따릅니다.</p>
@@ -1278,6 +1297,19 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
  for(const [field,key,start] of [['tab','tab_mm',1.0188],['seat','seat_mm',4.4]]){
    for(const v of new Set(d.cases.map(c=>c[key])))el(field).add(new Option(String(v),v,v===start,v===start));
  }
+ const settings=d.spi.settings;
+ for(const r of settings)el("spiclk").add(new Option(r.MHz+' MHz',r.MHz,r.MHz===19.4,r.MHz===19.4));
+ function showSPI(){
+   const n=el('spibytes').valueAsNumber,r=settings.find(v=>v.MHz===+el('spiclk').value);
+   const a=r[el('spifit').value],out=el('spiresult');
+   if(!Number.isInteger(n)||n<1||n>4194304){out.textContent='1~4,194,304 사이의 정수 바이트를 입력하세요.';return;}
+   const end=a.fixed_ms+n/(r.MHz*400),room=a.bytes_before_100-n;
+   function line(title,value,good){return '<div><span>'+title+'</span><b style="color:'+(good?'#126053':'#a03f19')+'">'+value+'</b></div>';}
+   out.innerHTML=line('DONE 예상',end.toFixed(3)+' ms',room>=0)+line('100 ms 미만 상한',a.bytes_before_100.toLocaleString('en-US')+' B',room>=0)+line(room<0?'초과량':'남은 용량',Math.abs(room).toLocaleString('en-US')+' B',room>=0)+line('설정 시간 여유',r.loaded_ns.toFixed(3)+' ns',r.loaded_ns>0)+'<p>'+(r.loaded_ns<=0?'신호 여유 부족 · 속도 상향 보류':room<0?'전송량이 100 ms 예산을 넘습니다.':'계산 범위 안 · 실측 전')+'</p>';
+ }
+ for (const k of ['spiclk','spifit','spibytes']) el(k).oninput=showSPI;
+ for (const [key,count] of [['spiex',163840],['spiall',712082]])el(key).onclick=()=>{el('spibytes').value=count;showSPI()};
+ showSPI();
  function showBench(){
    const x=d.x5r,key=el('bank').value,tm=x.timing[key],low=el('degc').value;
    const level=Number(el('extra').value),lag=level*(tm.parts_ms.U46_to_10+tm.parts_ms.U46_from_10)/100;
@@ -1309,6 +1341,7 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
  for(const k of ['tab','seat','pins','div','gnd','slope','charge','bank','extra','degc'])el(k).onchange=showBench;
  showBench();
  if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+   fetch('current/p2d/x61_accel-In5_Cu.png',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='image/png')el('spifiles').style.display='flex'}).catch(()=>{});
    fetch('current/P2D-X5R-2-5-15.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('xfiles').style.display='flex'}).catch(()=>{});
    fetch('current/B1.14-M.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('files').style.display='flex'}).catch(()=>{});
  }

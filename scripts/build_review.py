@@ -208,6 +208,18 @@ def write_index(data):
                     ('Drawings/P2D.svg', ntc_dir/'A3-NTC-RAMP-R4-P2D.svg')):
                 if p2d.read(name)!=path.read_bytes():
                     raise ValueError('Refresh P2D '+name)
+            for name, path in (
+                    ('Checks/SPI/README.md', ROOT/'docs/manufacturing/a3-p2d-spi.md'),
+                    ('Checks/SPI/review.json', ROOT/'docs/data/a3-p2d-spi.json'),
+                    ('Drawings/P2D-IO0.svg', ntc_dir/'A3-P2D-IO0.svg')):
+                if p2d.read(name)!=path.read_bytes():
+                    raise ValueError('Refresh P2D SPI '+name)
+            spi=json.loads(p2d.read('Checks/SPI/review.json'))
+            if (spi['measured'] or spi['release'] or spi['artwork']!='D.1'
+                    or spi['artwork']!=restart['checks']['artwork']
+                    or spi['geometry']['D.1']['count']!=2 or spi['geometry']['D.1']['layer']!='In5'):
+                raise ValueError('Check IO0 against P2D CAM')
+            data['b114']['spi']=spi['timing']
             x5r = read(ROOT/'docs/data/a3-p2d-x5r.json')
             for name, path in (
                     ('Checks/results.json', ROOT/'docs/data/a3-p2d-x5r.json'),

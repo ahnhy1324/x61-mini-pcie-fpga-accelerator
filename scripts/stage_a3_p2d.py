@@ -39,6 +39,7 @@ def schematic(folder, r, probe):
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2C")', f'(rev "{REV}")')
         t = t.replace('(date "2026-12-27")', '(date "2026-12-28")')
+        t = substitute(t, '(rev "R4.10-P2D")', '(rev "R4.10-P2D") (comment 2 "Artwork D.1 - IO0 on In5")')
         if p.stem == "usb_jtag":
             t = substitute(
                 t,
@@ -111,6 +112,20 @@ def layout(b, folder):
     b.Delete(old)
     b.Add(probe)
     schematic(folder, r, probe)
+
+    # Retain both barrels and the continuous In2 USB_MAIN_3V3 feed between them.
+    # Cross under MCLK on In5 instead of looping around its via on In4.
+    from route_a3_ntc_spi import D0
+
+    old_io0 = [
+        t
+        for t in b.GetTracks()
+        if t.Type() == pcb.PCB_TRACE_T and t.GetNetname() == D0 and t.GetLayer() == pcb.In4_Cu
+    ]
+    assert len(old_io0) == 7
+    for t in old_io0:
+        b.Delete(t)
+    draw(b, D0, pcb.In5_Cu, 0.125, (108.2, 106.8), (107.75, 107.25), (106.7, 107.25))
     holes = {(G, (129.17, 85.8)): GV, (CC, (129.02, 86.46)): CV, (SEL, (128.95, 87.6)): SV}
     F, B, L2, L4, L5 = pcb.F_Cu, pcb.B_Cu, pcb.In2_Cu, pcb.In4_Cu, pcb.In5_Cu
     cut = {
@@ -157,7 +172,7 @@ def stage(root, cli):
     original = pro.read_bytes()
     b = pcb.LoadBoard(str(path))
     layout(b, path.parent)
-    b.GetTitleBlock().SetRevision("A3 " + REV + " CT discharge evaluation")
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork D.1 - IO0 on In5")
     b.GetTitleBlock().SetDate("2026-12-28")
     b.BuildConnectivity()
     fill_zones_guarded(b)

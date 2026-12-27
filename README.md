@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D Artwork D.1 · IO0 배선과 부팅 검토](docs/manufacturing/a3-p2d-spi.md)** · [내층 변경 전후](review/a3-ntc-push-pull/A3-P2D-IO0.svg) · [카드 KiCad·회로도·거버·BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [전송량별 계산](review/index.html#p2d-spi)
+
+8층을 유지하고 구성 플래시 IO0의 비아 사이 배선을 일곱 선분에서 두 선분으로 줄였습니다. USB 전원 경로의 통과 폭은 0.298 mm입니다. 19.4 MHz·160 KiB의 X7R 계산은 99.183 ms이며 비압축 소계는 169.833 ms입니다. 실제 부팅과 X61 장착 검증 전까지 제작을 보류합니다.
+
 [P2D 전원부 X5R 시험안](docs/manufacturing/a3-p2d-x5r.md) · [교체 위치](review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [실장과 기동 계산](docs/data/a3-p2d-x5r.json) · [기본판과 실장안 비교](review/index.html#p2d-x5r)
 
 같은 8층 기판에서 부품 10개만 바꿉니다. X7R 기본 조립은 유지합니다. B1.14-M에서 시험할 X5R은 카드 ZIP의 `Assembly/X5R/` 전용 BOM·CPL과 판정기를 씁니다. 계산상 순차 기동 486.48 mA, U5와 U46 중첩 642.84 mA입니다. 온도 차단점 조정은 R173 한 개만 교체하는 별도 시험입니다. 실측 전 제작 보류입니다.

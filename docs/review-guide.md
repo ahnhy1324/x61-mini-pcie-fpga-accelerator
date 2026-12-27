@@ -1,5 +1,7 @@
 # 통합 설계 검토 화면 안내
 
+[P2D Artwork D.1의 IO0와 부팅](../review/index.html#p2d-spi)에서 전송 바이트와 클럭에 따라 달라지는 기동 시간 및 설정 여유를 함께 본다. [계측 방법](manufacturing/a3-p2d-spi.md)
+
 저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [P2D와 B1.14-M](http://127.0.0.1:8765/review/index.html#b1-14)을 연다. [회로도 선택표](schematic-review.md)에서 카드 18장과 지그 10장, [현재 지그의 장착과 계측 절차](manufacturing/b1-14-monitor.md)에서 온도 설정 및 전원 시험을 확인한다.
 
 [전원부 실장 비교](../review/index.html#p2d-x5r)에서 실장과 충전 가정, U46 상승 지연을 선택한다. 500 mA는 지그 시험의 중지 기준이다. X5R 변경 3쪽과 전용 부품표, 측정표는 [카드 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip)의 `Assembly/X5R/`에 있다. [실장과 측정 기준](manufacturing/a3-p2d-x5r.md)

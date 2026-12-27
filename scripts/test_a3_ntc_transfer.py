@@ -109,7 +109,7 @@ class Transfer(unittest.TestCase):
             "mode_hex": "FF",
             "dummy_clocks": "4",
             "U6_VCC_1p7_ms": "6",
-            "first_CS_low_ms": "72.0001",
+            "first_CS_low_ms": "72.00011",
             "local_INIT_ms": "72",
             "first_MCLK_ms": "72.000125",
             "EB_CS_low_ms": "72.1",
@@ -133,7 +133,12 @@ class Transfer(unittest.TestCase):
         result = assess(self.sample, self.event)
         self.assertEqual(result["status"], "WITHIN_CAPTURE_SCREEN", result)
         self.assertEqual(result["quad_bytes"], 163840)
-        self.assertAlmostEqual(result["init_to_cs_ns"], 100)
+        self.assertAlmostEqual(result["init_to_cs_ns"], 110)
+        self.assertAlmostEqual(result["init_to_cs_range_ns"][0], 109.7)
+        for first in ("72.00005", "72.0001", "72.0001002"):
+            early = assess(self.sample | {"first_CS_low_ms": first}, self.event)
+            self.assertEqual(early["status"], "REVIEW")
+            self.assertTrue(any("tCSSPI" in e for e in early["issues"]))
         for field, value in {
             "opcode": "03",
             "mode_hex": "AF",
@@ -171,6 +176,8 @@ class Transfer(unittest.TestCase):
     def test_bad_input(self):
         for bad in (
             {"quad_clocks": "51"},
+            {"quad_clocks": "327680.1"},
+            {"U6_VCC_1p7_ms": "-1"},
             {"edge_error_ns": "0"},
             {"period_max_ns": "nan"},
             {"first_MCLK_ms": "inf"},

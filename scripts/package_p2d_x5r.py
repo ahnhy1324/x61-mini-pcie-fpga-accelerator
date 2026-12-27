@@ -425,6 +425,11 @@ def rebuild(root, cli):
     files.update(base)
     files["Drawings/P2D.pdf"] = (root / "base/Hardware/Card/A3-NTC-C24-trial.pdf").read_bytes()
     include(files, root, cli)
+    from check_p2d_spi import compare
+    from check_p2d_spi import include as spi_report
+
+    save(root / "layers.zip", files)
+    spi_report(files, root, compare(root))
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None and len(z.namelist()) == len(files)
