@@ -2,7 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**최신 설계는 [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile)의 NTC-RAMP R4.10과 B1.12입니다.** [가속카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)을 풀어 `Hardware/Card/x61_accel.kicad_pro`를 엽니다. 회로도 18장은 `Drawings/RAMP.pdf`에 있습니다. 8층 PCB, 실장품 294개의 BOM·CPL·STEP, 거버와 드릴을 함께 검토합니다. [B1.12 지그 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)에 4층 PCB와 10장 회로도가 있습니다.
+**온도 설정 변경에는 기존 NTC 기판을 씁니다.** R173 기본 57.6 kΩ에서 TH1 기준 공칭 차단과 복귀는 59.83/49.77°C입니다. 71.5 kΩ 시험값은 65.56/55.52°C입니다. [교체 위치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg)와 [시험 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-reset-p1.md)을 확인합니다. 열 여유가 없으면 부하와 냉각을 먼저 개선합니다.
+
+**[A3 R4.10-P1 리셋 시험판](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P1.zip)**은 U7을 1.8 V 비교기로 교체하고 [리셋 신호 3개를 다시 배선](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P1.svg)했습니다. 이 변경에는 새 PCB가 필요합니다. P1의 U7.2는 접지이고 슬롯 PERST# 측정점은 R5.1입니다. 기본 ERC·DRC·미연결·회로도 불일치 각 0건이며, 전원 전환과 열거 실측 전이라 제작을 보류합니다.
+
+**기준 설계는 [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile)의 NTC-RAMP R4.10과 B1.12입니다.** [가속카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)을 풀어 `Hardware/Card/x61_accel.kicad_pro`를 엽니다. 회로도 18장은 `Drawings/RAMP.pdf`에 있습니다. 8층 PCB, 실장품 294개의 BOM·CPL·STEP, 거버와 드릴을 함께 검토합니다. [B1.12 지그 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)에 4층 PCB와 10장 회로도가 있습니다.
 
 [X61 전원과 리셋 계측 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/x61-slot-margin.md)을 추가했습니다. 카드 전원 3접점과 접지 12접점에 3.003 V를 고정한 계산에서 U46 단독 충전은 522.2 mA, U5와 겹칠 때는 626.2 mA입니다. U7 전원 하한까지 약 2 mV만 남습니다. PERST#가 2.000 V일 때 HIGH 여유가 부족하므로 X61의 실제 전원과 리셋, 절전 전류를 확인하기 전까지 제작을 보류합니다. R4.10 ZIP에 X61 측정 양식과 판독기를 넣었습니다.
 
