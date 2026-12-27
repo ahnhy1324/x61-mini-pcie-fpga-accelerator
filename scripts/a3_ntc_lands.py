@@ -97,7 +97,11 @@ def populate(board, folder, origin):
         }
     from route_a3_ntc_r4 import VALUES
 
-    overrides = {"C144": ("220p C0G 1%", RT, "2543940"), "C173": VALUES["C173"]}
+    overrides = {
+        "C144": ("220p C0G 1%", RT, "2543940"),
+        "C167": ("820p 50V C0G 2%", "GRM1555C1H821GA01D", "2544258"),
+        "C173": VALUES["C173"],
+    }
     changes = {}
     for r in sorted(set(picks) | {"C166", "C172", "C173"}):
         fp = board.FindFootprintByReference(r)

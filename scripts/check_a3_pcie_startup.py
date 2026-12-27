@@ -389,7 +389,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if aux_ramp and adjustable and ref == 'C144':
                 mpn, pf = 'GRM1555C1H221FA01D', 220
                 if parts[ref][0] != '220p C0G 1%':
-                    raise ValueError('Check U43 RT population for R4.4')
+                    raise ValueError('Check U43 RT population for R4.5')
             if aux_ramp and ref == 'C147':
                 mpn, pf = 'GRM1555C1H102GA01D', 1000
                 if parts[ref][0] != '1n 50V C0G 2%':
@@ -494,6 +494,16 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         'reset_relationship': 'U7 follows host PERST_N when powered; U8 PROGRAM_N independently '
                               'follows IO_1V8 SENSE and ALL_RAILS_OK at MR.',
     }
+    if aux_ramp and adjustable:
+        dvdt = {'GRM1555C1H681JA01D': (680, 5), 'GRM1555C1H821GA01D': (820, 2), 'GRM1555C1H102GA01D': (1000, 2)}
+        if 'C167' in dnp or parts.get('C167', ('', '', ''))[2] not in dvdt:
+            raise ValueError('Unsupported U2 dVdt population')
+        pf, tol = dvdt[parts['C167'][2]]
+        expected = '1n' if pf == 1000 else f'{pf}p'
+        if parts['C167'][0] != f'{expected} 50V C0G {tol}%':
+            raise ValueError('C167 inconsistent value or tolerance')
+        require_pins(nets, '/power/U2_DVDT', {'C167.1', 'U2.7'}, exact=True)
+        result['dvdt_pf'] = pf
     if compact_flash:
         result['flash_part'] = COMPACT_FLASH_MPN
         result['master_spi_data_pullups_ohm'] = dict.fromkeys(('R170', 'R171', 'R25', 'R26'), 10000)

@@ -67,7 +67,8 @@ def timing(report, limits, nf, tolerance):
         ("very_slow", 2 * slow, 0.404 * nf * hi),
         ("delay_x2", 2 * slow, 2 * 0.404 * nf * hi),
     ]:
-        total = base + 0.1 + gate["to_800_max_ms"] + td + tr / 0.8
+        # Fig 7-1: tD ends at 10%, tR describes 10-90%. Extrapolate only 90-100%.
+        total = base + 0.1 + gate["to_800_max_ms"] + td + tr * 0.9 / 0.8
         end[name] = {"rise_ms": tr, "delay_ms": td, "end_example_ms": total, "vs_100ms": 100 - total}
     tail = 1.25 * 1.25 * 0.06 / 0.95
     return {
@@ -76,11 +77,11 @@ def timing(report, limits, nf, tolerance):
         "gate": gate,
         "base_ms": base,
         "raw_tail_ms": tail,
-        "min_PG_plus_switch_delay_to_avoid_overlap_ms": max(0, tail - gate["to_350_min_ms"]),
+        "min_PG_plus_delay_to_first_output_motion_ms": max(0, tail - gate["to_350_min_ms"]),
         "QOD_to_10_percent_ms_with_bias": 100 * 25.6 * 1.2 * 0.001 * math.log(10),
         "rise_min_corner_model_ms": fast,
         "completion": end,
-        "scope": "TI TPS22997 equation 1 is for 5 V bias, tabulated up to 4700 pF. Larger values with 2.56 V bias and linear tD scaling from 1000 pF are sensitivities. PG 100 us typical. No guaranteed PCIe timing.",
+        "scope": "TI TPS22997 equation 1 is for 5 V bias, tabulated up to 4700 pF. Larger values with 2.56 V bias and linear tD scaling from 1000 pF are sensitivities. PG 100 us typical. tD ends at 10%, cannot exclude earlier overlap. No guaranteed PCIe timing.",
     }
 
 

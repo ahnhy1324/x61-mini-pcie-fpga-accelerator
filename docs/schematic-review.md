@@ -1,6 +1,6 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-**최신 회로도는 [NTC-RAMP R4.4 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.4로 표시됩니다. 2쪽 R180 348 kΩ, 5쪽 U46 TPS22997·C173 10 nF, 15쪽 C144 220 pF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
+**최신 회로도는 [NTC-RAMP R4.5 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.5로 표시됩니다. 2쪽 U2.7의 C167 820 pF와 R180 348 kΩ, 5쪽 U46 TPS22997·C173 10 nF, 15쪽 C144 220 pF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
 
 지그는 [B1.12 ZIP](../review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `Review/B1.12.pdf` 10장입니다. 검토 서버에서는 두 ZIP의 PDF를 곧바로 열 수 있습니다. [실행 방법](review-guide.md)
 

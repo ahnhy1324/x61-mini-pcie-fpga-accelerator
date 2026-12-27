@@ -32,6 +32,12 @@ def geometry(root, ramp=False):
     r4 = ramp and b"TPS22997RYZR" in files[CPL_NAME]
     assert dims["STEP_unchanged_bounds"] == (294 if r4 else 292 if ramp else 289)
     assert dims["B_Mask_aperture_gap_mm"] == {"C151": 0.48, "U45": 0.645}
+    if r4:
+        from draw_a3_ntc_c167 import locator
+
+        gaps, drawing = locator(root / "step/ramp.step", files)
+        (work / "C167.svg").write_bytes(drawing)
+        (work / "C167.json").write_text(json.dumps(gaps, indent=2) + "\n", encoding="utf8")
     (work / "geometry.json").write_text(json.dumps(dims, indent=2) + "\n", encoding="utf8")
     (work / "location.svg").write_bytes(
         diagram(dims, masks).replace(b"A3 NTC   /", b"A3 NTC RAMP   /" if ramp else b"A3 NTC AUX 330 pF   /")
@@ -65,7 +71,7 @@ def validate(root, cli, python, ramp=False):
     }
     if ramp:
         report["scope"] = (
-            ("NTC-RAMP-R4.4" if r4 else "NTC-RAMP-R2")
+            ("NTC-RAMP-R4.5" if r4 else "NTC-RAMP-R2")
             + ". Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
         )
     with TemporaryDirectory(dir=root) as tmp:

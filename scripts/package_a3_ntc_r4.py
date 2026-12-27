@@ -123,8 +123,8 @@ def publish_r4(root, files, cli):
     files["Checks/R4-U1.json"] = dump({k: v for k, v in fpga.items() if not k.endswith("_sha256")})
     power = json.loads(files["Checks/power-check.json"])
     report = json.loads(files["Checks/RAMP-checks.json"])
-    assert report["pcb_revision"] == "R4.4"
-    assert power["revision"] == "NTC-RAMP-R4.4" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
+    assert report["pcb_revision"] == "R4.5"
+    assert power["revision"] == "NTC-RAMP-R4.5" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
     assert math.floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
     assert (
         report["net_count"] == 433 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
@@ -137,10 +137,13 @@ def publish_r4(root, files, cli):
     spi, files["Drawings/R4-spi.svg"] = spi_review(root)
     files["Checks/R4-spi.json"] = dump(spi)
     from check_a3_ntc_precharge import verify as check_precharge
-    from check_a3_ntc_r4_capture import MIN_PRECHARGE_US
+    from check_a3_ntc_r4_capture import MIN_JP1_US, MIN_PRECHARGE_US, MIN_TP33_US
 
     precharge = check_precharge(root, files, power, spi["budget"], cli)
     assert precharge["min_TP7_10_90_us"] == MIN_PRECHARGE_US
+    assert precharge["inputs"]["input_screen_us"] == {"JP1": MIN_JP1_US, "TP33": MIN_TP33_US}
+    precharge["physical"] = json.loads((root / "thermal-check/C167.json").read_bytes())
+    files["Rework/C167-location.svg"] = (root / "thermal-check/C167.svg").read_bytes()
     files["Checks/R4-C167.json"] = dump(precharge)
     phases = phase_current(files, ref["mesh"], power)
     assert phases["minimum_us"] == MIN_RISE_US
@@ -189,11 +192,11 @@ def publish_r4(root, files, cli):
     doc = Path("docs/manufacturing/a3-ntc-r4.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP R4.4 engineering review only. Fabrication and assembly on hold.\n"
-        b"R4.4 changes configuration routes, R23/R25/R26 positions and plated drills vs R4.2. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
+        b"A3 NTC RAMP R4.5 engineering review only. Fabrication and assembly on hold.\n"
+        b"R4.5 changes configuration routes, R23/R25/R26 positions and plated drills vs R4.2. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
         b"R23 moved to the bottom next to U6 after R4.3. Fill, planarize and cap all 193 listed vias, including R23.1 and U22.7.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
-        b"Check R7 from JP1 power-on. C167 680 pF default, 1 nF comparison only. Read Checks/R4-C167.json.\n"
+        b"Check R7 from JP1 power-on. C167 820 pF. 680 pF and 1 nF are comparisons only. Read Checks/R4-C167.json.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
     )
@@ -215,5 +218,6 @@ def publish_r4(root, files, cli):
         ("-bottom.png", "bottom.png"),
     ]:
         (OUT.parent / (OUT.name + suffix)).write_bytes(files["Drawings/" + member])
+    OUT.with_name(OUT.name + "-C167.svg").write_bytes(files["Rework/C167-location.svg"])
     OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])
-    print("R4.4", len(files), ports["A3_edge_contacts_verified"], "edge contacts")
+    print("R4.5", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

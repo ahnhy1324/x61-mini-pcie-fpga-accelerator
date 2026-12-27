@@ -1,12 +1,12 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-## [A3 NTC-RAMP R4.4와 B1.12](manufacturing/a3-ntc-r4.md)
+## [A3 NTC-RAMP R4.5와 B1.12](manufacturing/a3-ntc-r4.md)
 
-U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 92.89 ms, 느린 상승 두 배 98.43 ms, 시작 지연까지 두 배 102.68 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
+U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 92.65 ms, 느린 상승 두 배 97.70 ms, 시작 지연까지 두 배 101.95 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
 
-R4.4의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 92.99~102.79 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
+R4.5의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 92.75~102.05 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
 
-[U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 680 pF에서 104.59 ms, 1 nF에서 105.78 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
+[U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 820 pF에서 104.13 ms, 1 nF에서 104.85 ms다. U46의 tD는 출력 10%까지라서 이후 상승 시간은 1.125 × tR만 더한다. [초기화 중첩 가정](manufacturing/a3-ntc-r4.md#fpga-초기화와-외부-대기가-겹치는-경우)에서는 마지막 전원 기준 100.02 ms, POR 참고치 기준 99.33 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
 
 ## 이전 [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md#보호-입력과-pcie-시간)
 
@@ -88,7 +88,7 @@ TI TPS386000 §9.1.4의 **명목** 식 `0.5 ms + C[nF]/0.242`로 CT2·CT1·병�
 
 ## SPI 플래시와 리셋 순서
 
-현재 R4.4의 U6는 `W25Q32JWUUIQ` 4 × 3 mm다. 이전 6 × 5 mm 판의 `W25Q32JWZPIQ`와 풋프린트가 다르다. [현재 배선과 기동 계산](manufacturing/a3-ntc-r4.md#r44-플래시-배선과-기동-한계)에서 R23 위치를 확인한다. 두 판의 U6 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
+현재 R4.5의 U6는 `W25Q32JWUUIQ` 4 × 3 mm다. 이전 6 × 5 mm 판의 `W25Q32JWZPIQ`와 풋프린트가 다르다. [현재 배선과 기동 계산](manufacturing/a3-ntc-r4.md#r44-플래시-배선과-기동-한계)에서 R23 위치를 확인한다. 두 판의 U6 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
 
 ### 이전 B1.10과의 시간 비교
 

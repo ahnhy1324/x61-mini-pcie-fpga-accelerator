@@ -96,7 +96,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(lands["changed_CPL_positions"], ["R23", "R25", "R26"])
         self.assertEqual(lands["PTH_changes"], data["holes"])
         self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
-        a, b = data["R4.2"], data["R4.4"]
+        a, b = data["R4.2"], data["R4.5"]
         self.assertEqual((b["vias"], b["segments"]), (14, 82))
         cs = b["nets"]["SPI_CS_N"]
         self.assertEqual(cs["count"], 3)
@@ -128,11 +128,14 @@ class Assembly(unittest.TestCase):
 
         with ZipFile(R4) as z:
             p = json.loads(z.read("Checks/R4-C167.json"))
+            self.assertEqual(z.read("Rework/C167-location.svg"), R4.with_name("A3-NTC-RAMP-R4-C167.svg").read_bytes())
+            self.assertEqual(p["physical"]["underside_gap"]["R136"]["mask_mm"], 0.33)
+            self.assertEqual(p["physical"]["underside_gap"]["R119"]["body_mm"], 0.55)
             bom = {
                 r["Reference"]: r for r in csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode()))
             }
-        base, trial = p["trials"]
-        self.assertEqual((base["pF"], trial["pF"]), (680, 1000))
+        old, base, trial = p["trials"]
+        self.assertEqual((old["pF"], base["pF"], trial["pF"]), (680, 820, 1000))
         self.assertEqual(bom["C167"]["MPN"], base["MPN"])
         self.assertEqual(bom["C147"]["MPN"], trial["MPN"])
         self.assertEqual(
@@ -140,7 +143,17 @@ class Assembly(unittest.TestCase):
         )
         self.assertAlmostEqual(sum(p["caps_uF"].values()), 76.72)
         self.assertEqual(p["min_TP7_10_90_us"], MIN_PRECHARGE_US)
-        self.assertGreater(base["fast_sensitivity_mA"], 500)
+        self.assertGreater(old["fast_sensitivity_mA"], 500)
+        self.assertTrue(base["selected"])
+        self.assertEqual(p["checked_substitutions"], [old["MPN"], trial["MPN"]])
+        self.assertAlmostEqual(p["inputs"]["direct_plus20_uF"], 4.32)
+        self.assertAlmostEqual(p["inputs"]["selected_plus20_uF"], 2.664)
+        self.assertAlmostEqual(base["stacked_mA"], 489.096, places=3)
+        self.assertAlmostEqual(base["slow_finish_ms"], 104.135, places=3)
+        self.assertGreater(base["overlap_full_ms"], 100)
+        self.assertLess(base["overlap_2V20_ms"], 100)
+        self.assertLess(base["serial_4M45_ms"], 100)
+        self.assertAlmostEqual(base["slow_finish_ms"] - base["overlap_full_ms"], p["post_rail_ms"])
         self.assertLess(trial["fast_sensitivity_mA"], 400)
         self.assertLess(base["slow_finish_ms"], trial["slow_finish_ms"])
         self.assertGreater(trial["aligned_rig_room_ms"], 0)
@@ -152,16 +165,16 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.4")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.5")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.4")
+        self.assertEqual(report["pcb_revision"], "R4.5")
         self.assertEqual(report["drills"]["count"], 657)
         self.assertEqual(report["planes"]["windows"], 60)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.4"]
+        new = result["R4.5"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)
@@ -295,7 +308,9 @@ class Assembly(unittest.TestCase):
         self.assertEqual(bom["R180"], "RC0201FR-07348KL")
         with self.assertRaises(ValueError):
             audit(p={**parts, "R180": ("316k 1%", parts["R180"][1], "RC0201FR-07316KL")})
-        for ref in ("U46", "R14", "R180", "C23", "R183", "R184", "C172", "C173"):
+        with self.assertRaises(ValueError):
+            audit(p={**parts, "C167": ("680p 50V C0G 5%", *parts["C167"][1:])})
+        for ref in ("U46", "R14", "R180", "C23", "R183", "R184", "C167", "C172", "C173"):
             self.assertEqual(bom[ref], parts[ref][2])
             with self.assertRaises(ValueError):
                 audit(d=dnp | {ref})
@@ -313,7 +328,7 @@ class Assembly(unittest.TestCase):
 
 
 class ColdStart(unittest.TestCase):
-    def capture(self, peak=4.5, width=2000, pg=8900, c18=7700, core=750, vin=700):
+    def capture(self, peak=4.5, width=2000, pg=9830, c18=8740, core=750, vin=700, jp=650, mux=850):
         stream = StringIO()
         writer = csv.writer(stream)
         writer.writerow(COLUMNS)
@@ -322,22 +337,23 @@ class ColdStart(unittest.TestCase):
             def ramp(start, dt, v, t=t):
                 return min(1, max(0, (t - start) / dt)) * v
 
-            out = ramp(9400, width, 2.56)
+            out = ramp(10200, width, 2.56)
             writer.writerow(
                 [
                     t,
-                    ramp(0, 100, 3.35),
+                    ramp(0, jp, 3.35),
                     peak if t >= 0 else 0,
-                    ramp(300, vin, 3.18),
-                    ramp(4200, 550, 1.854),
-                    ramp(5000, core, 1.123),
+                    ramp(1600, vin, 3.18),
+                    ramp(5500, 550, 1.854),
+                    ramp(6230, core, 1.123),
                     out,
-                    ramp(12000, 25, 1.854),
+                    ramp(12600, 25, 1.854),
                     ramp(c18, 1050, 2.56),
-                    ramp(9000, 230, 1.05),
-                    ramp(5100, 750, 1.123),
+                    ramp(9900, 230, 1.05),
+                    ramp(6300, 750, 1.123),
                     out,
                     ramp(pg, 130, 1.55),
+                    ramp(670, mux, 3.30),
                 ]
             )
         stream.seek(0)
@@ -351,6 +367,10 @@ class ColdStart(unittest.TestCase):
                 sample[f"crossing_{edge}_us"]["AUX"], sample["ramp"]["crossing_us"][f"TP10_{edge}"]
             )
         self.assertEqual(sample["ramp"]["precharge_us"], 560)
+        self.assertEqual(sample["ramp"]["input_10_90_us"]["JP1"], 520)
+        self.assertIn("JP1 faster than input overlap screen", self.capture(jp=580)["issues"])
+        self.assertIn("TP33 faster than input overlap screen", self.capture(mux=700)["issues"])
+        self.assertIn("Check TP33 and TP7 charging overlap", self.capture(mux=1400)["issues"])
         self.assertEqual(self.capture(vin=600)["verdict"], "REVIEW")
         self.assertIn(
             "Check TP7 slope and C167 against the precharge budget", self.capture(vin=600)["issues"]
@@ -360,8 +380,8 @@ class ColdStart(unittest.TestCase):
         self.assertIn("TP10 faster than 70% efficiency screen", self.capture(width=1700)["issues"])
         self.assertIn("CORE faster than 70% efficiency screen", self.capture(core=550)["issues"])
         self.assertIn("Check early AUX enable at TP37 and all U43 inputs", self.capture(c18=6200)["issues"])
-        self.assertIn("ON outside guaranteed low while PG low", self.capture(pg=9300)["issues"])
-        self.assertIn("U5 and U46 charging may overlap", self.capture(c18=9000)["issues"])
+        self.assertIn("ON outside guaranteed low while PG low", self.capture(pg=10300)["issues"])
+        self.assertIn("U5 and U46 charging may overlap", self.capture(c18=9700)["issues"])
 
 
 if __name__ == "__main__":

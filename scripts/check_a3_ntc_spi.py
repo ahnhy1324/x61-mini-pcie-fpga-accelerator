@@ -1,5 +1,6 @@
 """Measure configuration traces in both X2 sets and compare read and boot-time budgets."""
 
+import csv
 import io
 import json
 import math
@@ -217,7 +218,7 @@ def diagram(before, after):
 
     label(28, 42, "FPGA 구성 플래시   /   배선과 풀업 저항 위치", 26, weight=700)
     label(1328, 40, "Gerber X2    ·    같은 축척    ·    상면에서 본 8층 중첩", 17, anchor="end")
-    for x, rev, nets in ((24, "R4.2", before), (696, "R4.4", after)):
+    for x, rev, nets in ((24, "R4.2", before), (696, "R4.5", after)):
         s = summary(nets)
         svg.append(f'<rect x="{x}" y="69" width="640" height="463" rx="12" fill="white"/>')
         label(x + 20, 104, rev, 22, weight=700)
@@ -239,7 +240,7 @@ def diagram(before, after):
         box(105.5, 98.5, 19, 11, "#eef2f5")
         box(108, 109.95, 4, 4, "#dce5ec")
         label(x + 276, 151, "U1   /   FPGA", 17, "#536c7b", 700)
-        if rev == "R4.4":
+        if rev == "R4.5":
             label(x + 220, 389, "U6", 17, "#374f62", 700, "middle")
         paths = []
         for n, r in reversed(nets.items()):
@@ -266,9 +267,9 @@ def diagram(before, after):
                         dx, dy, anchor = -48, 32, "end"
                     if rev == "R4.2" and ref == "R26":
                         dx, dy, anchor = 19, 28, "start"
-                    if rev == "R4.4" and ref == "R23":
+                    if rev == "R4.5" and ref == "R23":
                         dx, dy, anchor = 24, -10, "start"
-                    if rev == "R4.4" and ref == "R25":
+                    if rev == "R4.5" and ref == "R25":
                         dx, dy = 33, 5
                     label(px + dx, py + dy, ref, 16, color, 700, anchor)
             for pos in r["vias"]:
@@ -346,14 +347,24 @@ def compare(root):
         assert hi >= lo >= 290
         assert all(a[k] == b[k] for k in (CLK, SRC))
         assert all(b[n]["mm"] < a[n]["mm"] and b[n]["count"] <= a[n]["count"] for n in (CS, D0, D1, D2, D3))
-        assert new.read("Assembly/RAMP-BOM.csv") == old.read("Assembly/RAMP-BOM.csv")
+        def material(src):
+            rows = list(csv.DictReader(io.StringIO(src.read("Assembly/RAMP-BOM.csv").decode("utf-8-sig"))))
+            by_ref = {r["Reference"]: r for r in rows}
+            assert len(by_ref) == len(rows) == 294
+            return by_ref
+
+        previous, current = material(old), material(new)
+        assert previous.keys() == current.keys()
+        assert {r for r in current if previous[r] != current[r]} == {"C167"}
+        assert previous["C167"]["MPN"] == "GRM1555C1H681JA01D"
+        assert current["C167"]["MPN"] == "GRM1555C1H821GA01D"
         pull, flash = (b[CS]["pads"][ref] for ref in ("R23.2", "U6.1"))
         assert pull[0] == flash[0] == "B" and math.dist(pull[1:], flash[1:]) < 1.65
         results = {
             "IO1_to_R23_mm": pullup_clearance(new),
             "CS_pad_distance_mm": math.dist(pull[1:], flash[1:]),
             "R4.2": summary(a),
-            "R4.4": summary(b),
+            "R4.5": summary(b),
             "In2_USB_MAIN_3V3_um": [lo, hi],
             "holes": holes,
             "budget": timing(b, json.loads(new.read("Checks/power-check.json"))),

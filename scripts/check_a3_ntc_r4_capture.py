@@ -18,10 +18,12 @@ spec.loader.exec_module(base_checks)
 HEADER = base_checks.HEADER
 screen = base_checks.screen
 
-COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v"]
+COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v", "tp33_v"]
 MIN_TP10_US = 1301  # legacy 300 mA comparison
 MIN_RISE_US = {"IO": 272, "CORE": 529, "U5": 302, "U46": 1429}
 MIN_INPUT_US = 3162
+MIN_JP1_US = 500
+MIN_TP33_US = 650
 MIN_PRECHARGE_US = 530  # TP7 0.318 to 2.862 V, 92.064 uF, reserve 57.775 mA
 AUX = 2.558989
 base_checks.NOMINAL = tuple(
@@ -47,12 +49,13 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         if not all(map(math.isfinite, values)):
             raise ValueError(f"Non-finite sample at row {i}")
         writer.writerow(row[: len(HEADER)])
-        t, _, _, tp7, _, core, tp10, program, c18, on, c25, c24, pg = values
+        t, _, _, tp7, _, core, tp10, program, c18, on, c25, c24, pg, tp33 = values
         if first is None:
             first = t
         if t - first < 100 and max(map(abs, values[8:])) > 0.05:
             issues.add("Pretrigger not quiet")
         for k, v, top, bottom in [
+            ("TP33", tp33, 3.45, 3.0),
             ("C18", c18, 2.625, 2.375),
             ("C25", c25, 1.155, 1.045),
             ("C24", c24, 2.625, 2.375),
@@ -67,6 +70,10 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
             if program > 1.48 and v < bottom:
                 issues.add(k + " low at PROGRAM_N release")
         for k, v, edge in [
+            ("TP33_10", tp33, 0.335),
+            ("TP33_90", tp33, 3.015),
+            ("TP7_start", tp7, 0.05),
+            ("TP10_start", tp10, 0.05),
             ("TP7", tp7, 2.69386),
             ("CORE_pair", min(core, c25), 1.045),
             ("C18_start", c18, 0.05),
@@ -93,6 +100,10 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
     base.seek(0)
     result = screen(base, r_mohm, r_error_mohm, mv_error)
     required = {
+        "TP33_10",
+        "TP33_90",
+        "TP7_start",
+        "TP10_start",
         "CORE_pair",
         "C18_start",
         "C18_10",
@@ -111,6 +122,17 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
     vin_us = None if vin10 is None or vin90 is None else vin90 - vin10
     if vin_us is None or vin_us < MIN_PRECHARGE_US:
         issues.add("Check TP7 slope and C167 against the precharge budget")
+    jp10, jp90 = (result[f"crossing_{edge}_us"].get("JP1") for edge in ("10", "90"))
+    jp_us = None if jp10 is None or jp90 is None else jp90 - jp10
+    tp33_us = None
+    if {"TP33_10", "TP33_90"} <= start.keys():
+        tp33_us = start["TP33_90"] - start["TP33_10"]
+    if jp_us is None or jp_us < MIN_JP1_US:
+        issues.add("JP1 faster than input overlap screen")
+    if tp33_us is None or tp33_us < MIN_TP33_US:
+        issues.add("TP33 faster than input overlap screen")
+    if "TP7_start" in start and start["TP7_start"] < start.get("TP33_90", math.inf):
+        issues.add("Check TP33 and TP7 charging overlap")
     io10 = result["crossing_10_us"].get("IO")
     if io10 is None or "TP7" not in start or io10 - start["TP7"] < MIN_INPUT_US:
         issues.add("Check TP7 and TP35 for early IO enable")
@@ -135,10 +157,12 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "rise_us": rises.get("U46"),
         "rail_rise_us": rises,
         "minimum_us": MIN_RISE_US,
+        "input_10_90_us": {"JP1": jp_us, "TP33": tp33_us},
+        "input_screen_us": {"JP1": MIN_JP1_US, "TP33": MIN_TP33_US},
         "precharge_us": vin_us,
         "minimum_precharge_us": MIN_PRECHARGE_US,
         "max_V": high,
-        "scope": "R4.4 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.5 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

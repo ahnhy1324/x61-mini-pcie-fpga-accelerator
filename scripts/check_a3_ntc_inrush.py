@@ -248,14 +248,15 @@ def timing_example(inspection):
     # the 10-90% interval. Hold off the eFuse until full selection as a sensitivity.
     mux_full = 1.2 + 1.3 * 0.90 / 0.8
     efuse = mux_full + 0.5
+    pf = inspection.get("dvdt_pf", 680)
     sense = inspection["undervoltage_dividers"]["VIN_PROTECTED"]["corner_release_max_v"]
     # RAMP R2 also budgets the nominal fixed term of TPS386000 Eq. 8 on CT2.
     # The older host table is referenced to 2.2 nF without this term.
     r2 = inspection["timing_parts"]["C147"]["capacitance_pf"] == 1000
     ct2_offset = 0.5 if r2 else 0.0
     tp35 = efuse + max(
-        sense * 680 / 2000 + t["u20_input_model_max_ms"] + ct2_offset,
-        2.4 * 680 / 2000 + t["ntc_thermal_fixed_rail_path_model_ms"],
+        sense * pf / 2000 + t["u20_input_model_max_ms"] + ct2_offset,
+        2.4 * pf / 2000 + t["ntc_thermal_fixed_rail_path_model_ms"],
     )
     # Sequential comparison charges to 100% before timing each later monitor.
     # Include the same two 0.5 ms allowances as the timer-only comparison.
@@ -283,7 +284,7 @@ def timing_example(inspection):
             - t["aligned_start_with_later_u20_offset_sensitivity_ms"]
             - efuse
             - ct2_offset
-            - sense * 680 / 2000
+            - sense * pf / 2000
             - 3 * ramp
         )
         < 1e-8
@@ -291,7 +292,7 @@ def timing_example(inspection):
     times = {
         "U33_full_ms": mux_full,
         "U2_begin_ms": efuse,
-        "NT8_cross_ms": efuse + sense * 680 / 2000,
+        "NT8_cross_ms": efuse + sense * pf / 2000,
         "TP35_IO_EN_ms": tp35,
         "CORE_EN_ms": core,
         "AUX_EN_ms": aux,
@@ -303,12 +304,15 @@ def timing_example(inspection):
         "plus_full_33ms_ms": [x + 33 for x in flash],
         "comparison_only": "U2 wait 0.5 ms assumed, not specified at 680 pF. Timing comparison only. Initialization may overlap.",
     }
+    if "dvdt_pf" in inspection:
+        times["dvdt_pf"] = pf
+        times["comparison_only"] = "Assume 0.5 ms to first U2 output movement after U33 full. No measured delay or initialization overlap."
     if r2:
         low = t["u20_input_model_min_ms"]
         ntc = t["ntc_thermal_fixed_rail_path_model_ms"]
         baseline = json.loads((DATA / "a3-ntc-inrush.json").read_bytes())["assemblies"]["fast"]["timer"]
         saved = baseline["TP1_ms"] - times["TP1_ms"]
-        assert low > ntc and abs(saved - rt_saving - (1.2 * 1.0218 * 1.299 / 0.235 - 0.5)) < 1e-7
+        assert low > ntc and abs(saved + sense * (pf - 680) / 2000 - rt_saving - (1.2 * 1.0218 * 1.299 / 0.235 - 0.5)) < 1e-7
         times["CT2"] = {
             "charge_ms": [low, t["u20_input_model_max_ms"]],
             "typ_ms": t["u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms"][0],

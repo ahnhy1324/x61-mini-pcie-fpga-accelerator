@@ -71,13 +71,13 @@ def design(root, files):
         assert bom["U11"]["Quote MPN"] == "FT232HQ"
         bom["U11"]["Quote MPN"] = "FT232HQ-REEL"
         for r, row in bom.items():
-            if r not in {"C24", "C144", "C147", "R14"}:
+            if r not in {"C24", "C144", "C147", "C167", "R14"}:
                 assert row["Quote MPN"] == parts[r][2], r
-        assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {"R14", "C24", "C144", "C147"}
+        assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {"R14", "C24", "C144", "C147", "C167"}
         for ref in lands | {"C172", "C173"}:
             value, fp, mpn = parts[ref]
             assert fp == "x61:" + land_name(ref, mpn)
-            if ref in bom and ref not in ("C24", "C144", "C147"):
+            if ref in bom and ref not in ("C24", "C144", "C147", "C167"):
                 assert mpn == bom[ref]["Quote MPN"] and value == bom[ref]["Value"], ref
     else:
         assert changed == {"R180", "C24", "C147"}
@@ -321,7 +321,7 @@ def package(root):
     if stats["net_count"] == 433:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.4"
+        stats["pcb_revision"] = "R4.5"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -413,7 +413,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.4"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.5"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)
