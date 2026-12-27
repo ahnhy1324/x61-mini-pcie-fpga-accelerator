@@ -224,7 +224,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 652 if stats["net_count"] == 433 else 659
+    count = 651 if stats["net_count"] == 433 else 659
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
@@ -311,7 +311,7 @@ def package(root):
     )
     assert (
         details["npth"] == 2
-        and details["barrel_contacts"] == {8: 656 if expected[0] == 433 else 663}
+        and details["barrel_contacts"] == {8: 655 if expected[0] == 433 else 663}
         and all(s[2] for s in details["pads_over_bores"])
     )
     stats.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=details)
@@ -321,7 +321,7 @@ def package(root):
     if stats["net_count"] == 433:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.3"
+        stats["pcb_revision"] = "R4.4"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -413,7 +413,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.3"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.4"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)

@@ -69,7 +69,7 @@ def compare(root, files):
         assert old_pos.keys() == new_pos.keys() and len(new_pos) == 294
         moved = {k: v for k, v in new_pos.items() if old_pos[k] != v}
         assert moved == {
-            "R23": ("104.050000", "-105.115000", "top", "180.000000"),
+            "R23": ("112.976000", "-111.190000", "bottom", "90.000000"),
             "R25": ("113.010000", "-112.585000", "top", "180.000000"),
             "R26": ("107.010000", "-110.810000", "bottom", "-90.000000"),
         }, moved
@@ -140,7 +140,7 @@ def compare(root, files):
             a, b = [sorted(result[r, "Cu"], key=lambda v: v[1].attrs[".P"][1])[j][1] for r in (x, y)]
             assert abs(a.y - b.y) < 0.000002 and abs(b.x - a.x - 1.25) < 0.000002
     report = {
-        "revision": "R4.3",
+        "revision": "R4.4",
         "references": len(refs),
         "changed": sum(r["changed"] for r in rows),
         "Cu": 2 * len(rows),
@@ -172,7 +172,7 @@ def drawing(before, after, rows):
     text(26, 42, "커패시터 패드와 스텐실", 28, 700)
     text(466, 40, "거버 X2   /   같은 배율, 카드 위에서 본 방향", 18)
     text(909, 40, "■  R4.1", 19, 700, "#984400")
-    text(1037, 40, "■  R4.3", 19, 700, "#08786c")
+    text(1037, 40, "■  R4.4", 19, 700, "#08786c")
     text(1162, 40, "⋯  스텐실", 18)
     for i, (refs, label) in enumerate(
         [

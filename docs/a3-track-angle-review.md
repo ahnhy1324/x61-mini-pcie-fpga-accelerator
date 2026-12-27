@@ -1,12 +1,12 @@
 # A3 배선 각도 검토
 
-## A3 R4.3
+## A3 R4.4
 
-[SPI 배선과 위치 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg)에서 7개 넷의 선분 수는 203 → 87개다. 다시 그린 CS#와 IO0~3은 모든 층에서 폭 0.125 mm이며 0.1 mm 미만 선분이 없다.
+[SPI 배선과 위치 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg)에서 7개 넷의 선분 수는 203 → 82개다. 다시 그린 CS#와 IO0~3은 모든 층에서 폭 0.125 mm이며 0.1 mm 미만 선분이 없다.
 
 [분압기 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-sense.svg)에서 주황색은 분압점, 청록색은 전압 감지점 쪽이다. V11에서 빠져나갈 때는 0.1016 mm, 비아 이후 내층은 0.125 mm다. INPUT_OK의 변경 구간은 0.125 mm다.
 
-[Gerber X2 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg)에서 In2 전원과 D4·G4·K6·V5·W6 접지를 확인한다. 4,658개 직선 트랙의 방향은 수평·수직·45°다. 중복과 급각 접속, 지지 없는 끝은 각각 0개다. 100 µm 미만 234개에는 50 µm 미만 86개가 포함된다. 이 검사는 트랙 중심선 기준이다. 비아 사이 구리 영역의 실제 통과 폭은 [별도 가공 데이터 검사](manufacturing/a3-ntc-r4.md)로 확인했다.
+[Gerber X2 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg)에서 In2 전원과 D4·G4·K6·V5·W6 접지를 확인한다. 4,650개 직선 트랙의 방향은 수평·수직·45°다. 중복과 급각 접속, 지지 없는 끝은 각각 0개다. 100 µm 미만 234개에는 50 µm 미만 86개가 포함된다. 이 검사는 트랙 중심선 기준이다. 비아 사이 구리 영역의 실제 통과 폭은 [별도 가공 데이터 검사](manufacturing/a3-ntc-r4.md)로 확인했다.
 
 ### 채택하지 않은 1.1 V 분압기 이동안
 

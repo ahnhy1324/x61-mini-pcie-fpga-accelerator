@@ -1,6 +1,6 @@
 # A3 FPGA 전원·NC 볼 검토
 
-**현재 [R4.3 설계 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 검사 결과는 `Checks/R4-U1.json`이다.** 433개 넷의 회로도와 PCB를 세 핀표 및 Gerber X2와 다시 대조했다. U1은 LFE5UM-25F-8BG381C다. 381개 중 전원 49개, 접지 도달 87개, 사용 신호 23개, 고립 랜드 222개다. 접지 87개에는 미사용 수신단 두 개가 포함된다. 전원 레일별 도달 위치, 핀 번호, 기능과 좌표는 JSON의 `rails`와 `balls`를 참조한다. [온도·기동·조립 검증](manufacturing/a3-ntc-r4.md)
+**현재 [R4.4 설계 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 검사 결과는 `Checks/R4-U1.json`이다.** 433개 넷의 회로도와 PCB를 세 핀표 및 Gerber X2와 다시 대조했다. U1은 LFE5UM-25F-8BG381C다. 381개 중 전원 49개, 접지 도달 87개, 사용 신호 23개, 고립 랜드 222개다. 접지 87개에는 미사용 수신단 두 개가 포함된다. 전원 레일별 도달 위치, 핀 번호, 기능과 좌표는 JSON의 `rails`와 `balls`를 참조한다. [온도·기동·조립 검증](manufacturing/a3-ntc-r4.md)
 
 ## 이전 견적판의 부품 비교
 

@@ -389,7 +389,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if aux_ramp and adjustable and ref == 'C144':
                 mpn, pf = 'GRM1555C1H221FA01D', 220
                 if parts[ref][0] != '220p C0G 1%':
-                    raise ValueError('Check U43 RT population for R4.3')
+                    raise ValueError('Check U43 RT population for R4.4')
             if aux_ramp and ref == 'C147':
                 mpn, pf = 'GRM1555C1H102GA01D', 1000
                 if parts[ref][0] != '1n 50V C0G 2%':
