@@ -156,8 +156,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10-P2C 시험판과 B1.13 지그</h2>
-<p><a href="#p2-bench"><strong>B1.13 배선과 조립, 리셋 계산</strong></a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.13-MINI-POR.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">카드 설계 ZIP</a></p>
+<h2>A3 R4.10-P2C·P2D 시험판과 B1.13 지그</h2>
+<p><a href="#p2-bench"><strong>B1.13 배선과 조립, 리셋 계산</strong></a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.13-MINI-POR.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. R4.10-P2C에서도 두 저항값의 거버와 드릴 17개가 일치했습니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
 <div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#p2-thermal">열 보호 측정점</a><a href="#reset-p2">R4.10-P2C 리셋 시험판과 계산</a><a href="#p2-filter">P2B 조립 변경</a><a href="#p2-gate">P2C 기동 지연과 TP39</a><a href="#p2-slot">X61 재기동</a><a href="#p2-interfaces">체결부와 USB-C</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
@@ -397,6 +397,29 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="small muted" id="p2-gate-assumption"></p>
 <p>지그에서 R7 차동과 카드의 C18.1, R14.2, TP39, TP10을 같은 시간축에 기록합니다. 4채널 장비에서는 gate와 split을 따로 확인합니다. C172에 프로브를 직접 연결하면 지연이 바뀝니다.</p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg"><img loading="lazy" width="1440" height="1110" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg" alt="상면 TP39, R14, C18 거버 위치와 P2B 대비 기동 지연"></a><figcaption>실제 거버와 STEP 외곽 · 위쪽은 USB-C 방향 · 아래 표는 두 버전의 기본 조건입니다. <a href="../docs/manufacturing/a3-reset-p2.md#p2c-기동-지연과-측정점">계산식과 실측 조건</a></figcaption></figure>
+</div>
+<div id="p2-restart" style="scroll-margin-top:96px">
+<h3>P2D · 전원 상승 도중 차단된 뒤의 재기동</h3>
+<p><strong>열 차단점을 바꾸려면 기존 NTC 기판의 R173을 교체합니다.</strong> P2D는 U46의 타이밍 커패시터 C173에 방전 저항 R184를 추가한 별도 8층 시험판입니다. 기본 P2C에는 R184 자리가 없습니다. 두 설계의 제조 파일을 섞지 마세요.</p>
+<div id="p2d-files" class="card-note" style="display:none">
+<a href="current/P2D.pdf#page=5">P2D 회로도 · 5쪽 U46</a><a href="current/P2D.step" download>P2D 조립 STEP</a><a href="current/P2D-BOM.csv" download>BOM</a><a href="current/P2D-CPL.csv" download>실장 좌표</a><a href="current/P2D-restart.csv" download>재기동 파형 양식</a></div>
+<details hidden id="p2d-readback"><summary>P2D 기판 검토 · 양면 3D, CAD와 거버 대조, U1 패드, 단층과 드릴</summary>
+<label for="p2d-layer">확대할 화면<select id="p2d-layer" style="max-width:100%"><option value="current/P2D-top.png">P2D 상면 3D</option><option value="current/P2D-bottom.png">P2D 하면 3D</option></select></label>
+<p class="muted small">양면 비교는 실장면을 정면으로 봅니다. 개별 레이어는 위에서 내려다본 방향입니다. 이미지를 누르면 확대됩니다.</p>
+<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto;cursor:zoom-in" id="p2d-view" alt="P2D 가공 데이터"></figure></details>
+<div class="slot-form">
+<label>CT로 유입되는 누설 전류 가정<select id="p2d-leak"><option value="0">0 nA</option><option value="1">1 nA</option><option value="5" selected>5 nA</option><option value="10">10 nA</option></select></label>
+<label>전원을 끈 시간 (ms)<select id="p2d-wait"><option>100</option><option>500</option><option>1000</option><option selected>1200</option><option>1500</option></select></label>
+</div>
+<div class="heat-choices" aria-live="polite">
+<div><strong id="p2d-left"></strong><span id="p2d-note"></span></div>
+<div><strong id="p2d-time"></strong><span id="p2d-floor"></span></div>
+</div>
+<p>초기 15 V, 저항 15.955 MΩ, 용량 10.5305 nF의 외부 방전 계산입니다. 100 mV는 비교 기준입니다. 실제 누설과 내부 방전은 미측정이며 이 계산만으로 재기동을 허용할 수 없습니다. U47의 C172 지연과 U46의 C173 방전을 따로 확인합니다.</p>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg"><img style="width:100%;height:auto" loading="lazy" width="1240" height="1030" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg" alt="P2C와 P2D의 상면 거버 비교. C173 아래 R184, 이동한 TP15와 주변 비아"></a>
+<figcaption>TP15는 Ø0.5 mm 미세 프로브용 USB 감지 출력입니다. CT에는 프로브를 대지 않습니다. 전용 저항 15 MΩ에 10 MΩ 프로브를 병렬 연결하면 약 6 MΩ이 됩니다.</figcaption></figure>
+<p><strong>제작 보류</strong> · ERC·DRC·미연결·회로도 대조·CAM 단선과 단락 각 0건. U1 볼 381개, 실장 모델 296개, 드릴 652개를 확인했습니다. 전원 기동과 열 시험은 실측 전입니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">P2D 설계 ZIP · PDF 5쪽</a><a href="../docs/manufacturing/a3-reset-p2d.md">기동 중단 시험과 R173 설정</a><a href="../docs/data/a3-reset-p2d.json">검사·모델 결과</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg">상면 확대</a></div>
 </div>
 <div id="p2-bench" style="scroll-margin-top:96px">
 <h3>P2C와 B1.13 · 지그 조립과 PCIe 기동</h3>
@@ -1240,6 +1263,19 @@ function presentResetP2() {
 }
 presentResetP2();
 {
+  const rc=review.resetP2.restart.rc, el=id=>document.getElementById("p2d-"+id);
+  function showRestart(){
+    const state=rc.cases_nA[el("leak").value], ms=el("wait").value;
+    const residual=state.at_ms_mV[ms], t=state.ms_to_100mV;
+    el("left").textContent=residual.toFixed(1)+" mV 잔류";
+    el("note").textContent=ms+" ms 후 · "+(residual<=100?"계산상 목표 이내":"계산상 100 mV 초과");
+    el("time").textContent=t===null?"100 mV 도달 불가":(t/1000).toFixed(3)+"초 후 100 mV";
+    el("floor").textContent="충분히 오래 기다린 뒤의 전압 "+(state.floor_V*1000).toFixed(1)+" mV";
+  }
+  for(const id of ["leak","wait"])el(id).addEventListener("change",showRestart);
+  showRestart();
+}
+{
   const d=review.resetP2.x6s, el=id=>document.getElementById('x6s-'+id);
   function showOptions(){
     const key=el('pop').value, phase=el('phase').value, c=d.options[key], t=el('temp').value;
@@ -1397,6 +1433,18 @@ presentResetP2();
   showLoadedSlot();
 }
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+ fetch('current/P2D.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
+    document.getElementById('p2d-files').style.display='flex';
+    const layer=document.getElementById('p2d-layer'),img=document.getElementById('p2d-view');
+    for(const opt of document.getElementById('r4-layer').options){
+      layer.add(new Option(opt.textContent,opt.value.replace('current/','current/p2d/')));
+    }
+    const panel=document.getElementById('p2d-readback');
+    panel.hidden=false;
+    const show=()=>{img.src=layer.value;img.alt=img.dataset.zoom='P2D · '+layer.selectedOptions[0].textContent};
+    layer.addEventListener('change',show);panel.addEventListener('toggle',()=>{if(panel.open&&!img.getAttribute('src'))show()});
+    if(panel.open)show();
+ }}).catch(()=>{});
  fetch('current/P2.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
     document.getElementById('p2-files').style.display='flex';
     const layer=document.getElementById('p2-layer'),img=document.getElementById('p2-view');

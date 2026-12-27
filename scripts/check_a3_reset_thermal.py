@@ -12,7 +12,7 @@ from check_card_core_monitor_connectivity import read_netlist
 from stage_a3_ntc_c24 import check, generate
 
 
-def audit(root, cli):
+def audit(root, cli, count=295):
     base = root / "Hardware/Card"
     result = {"measured": False}
     with TemporaryDirectory(dir=root) as tmp:
@@ -61,7 +61,7 @@ def audit(root, cli):
             if not option:
                 original, devices, placed = nets, parts, positions
         assert devices.keys() == parts.keys() and {r for r in devices if parts[r] != devices[r]} == {"R173"}
-        assert nets == original and len(nets) == 435 and len(placed) == 295
+        assert nets == original and len(nets) == 435 and len(placed) == count
         assert positions == {**placed, "R173": dict(placed["R173"], Val="71.5k 0.1%")}
 
         def data(path):

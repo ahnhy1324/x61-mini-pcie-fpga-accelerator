@@ -32,7 +32,7 @@ def dbv(root):
     assert w.Write(str(root / "DBV0005A-maximum.step")) == IFSelect_RetDone
 
 
-def main(root):
+def main(root, count=295, extra=()):
     source = root / "Hardware/Card/positions.csv"
     fitted = {
         row["Ref"]: row
@@ -41,13 +41,13 @@ def main(root):
     }
     board, models, volume = measure(root / "P2.step")
     print(len(fitted), len(models), board, models["U7"])
-    assert len(fitted) == 295 and models.keys() == fitted.keys()
+    assert len(fitted) == count and models.keys() == fitted.keys()
     report = {"pcb_bounds_mm": board, "board_mm3": volume, "installed": len(models), "parts": {}}
     for ref, (name, box) in models.items():
         assert (box[2] + box[5] > board[2] + board[5]) == (fitted[ref]["Side"] == "top"), ref
         report["parts"][ref] = {"model": name, "bounds_mm": box}
     report["nearest_same_side"] = {}
-    for ref in ("U7", "R5", "R4", "R183", "C5", "R122"):
+    for ref in ("U7", "R5", "R4", "R183", "C5", "R122", *extra):
         bb = models[ref][1]
 
         def gap(other, bb=bb):

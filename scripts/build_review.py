@@ -195,6 +195,23 @@ def write_index(data):
         if p2.read('Checks/check_a3_reset_ramps.py')!=(ROOT/'scripts/check_a3_reset_ramps.py').read_bytes():
             raise ValueError('Refresh waveform checker')
         data['resetP2']['x6s'] = x6s
+        restart = read(ROOT/'docs/data/a3-reset-p2d.json')
+        with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2D.zip') as p2d:
+            for name, path in (
+                    ('README.md', ROOT/'docs/manufacturing/a3-reset-p2d.md'),
+                    ('Checks/restart.json', ROOT/'docs/data/a3-reset-p2d.json'),
+                    ('Checks/check_a3_p2d_restart.py', ROOT/'scripts/check_a3_p2d_restart.py'),
+                    ('Drawings/P2D.svg', ntc_dir/'A3-NTC-RAMP-R4-P2D.svg')):
+                if p2d.read(name)!=path.read_bytes():
+                    raise ValueError('Refresh P2D '+name)
+            c = json.loads(p2d.read('Checks/CAM.json'))
+            if (restart['revision']!='R4.10-P2D' or restart['measured'] or restart['release']
+                    or c['pcb_revision']!=restart['revision'] or c['installed']!=296
+                    or c['ct']!=[['C173','1'],['R184','1'],['U46','9']]
+                    or any(c[k]!=v for k,v in restart['checks'].items())
+                    or any(c[k] for k in ('erc','drc','parity','unconnected','opens','shorts'))):
+                raise ValueError('Check P2D CT discharge design and CAM inspection')
+        data['resetP2']['restart'] = restart
 
         width = json.loads(p2.read('Checks/P2-width.json'))
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()

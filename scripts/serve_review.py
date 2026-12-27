@@ -12,7 +12,15 @@ CARD = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
 BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
 P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
 POR = "review/b1-cem-release-timer/B1.13-MINI-POR.zip"
+P2D = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip"
 ASSETS = {
+    "/review/current/P2D.pdf": (P2D, "Drawings/P2D.pdf"),
+    "/review/current/P2D.step": (P2D, "Assembly/P2D.step"),
+    "/review/current/P2D-BOM.csv": (P2D, "Assembly/P2D-BOM.csv"),
+    "/review/current/P2D-CPL.csv": (P2D, "Assembly/P2D-CPL.csv"),
+    "/review/current/P2D-restart.csv": (P2D, "Checks/P2D-restart.csv"),
+    "/review/current/P2D-top.png": (P2D, "Drawings/top.png"),
+    "/review/current/P2D-bottom.png": (P2D, "Drawings/bottom.png"),
     "/review/current/B1.13.pdf": (POR, "Review/B1.13.pdf"),
     "/review/current/B1.13.step": (POR, "Assembly/B1.13-assembly.step"),
     "/review/current/B1.13-BOM.csv": (POR, "Assembly/BOM.csv"),
@@ -57,7 +65,8 @@ ASSETS = {
 
 ASSETS.update(
     {
-        "/review/current/p2/" + Path(member).name: (P2, member)
+        f"/review/current/{prefix}/" + Path(member).name: (variant, member)
+        for prefix, variant in (("p2", P2), ("p2d", P2D))
         for archive, member in ASSETS.values()
         if archive == CARD and member.startswith("Drawings/Layers/")
     }

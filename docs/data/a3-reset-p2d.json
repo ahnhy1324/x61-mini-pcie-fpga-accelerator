@@ -1,0 +1,383 @@
+{
+ "revision": "R4.10-P2D",
+ "measured": false,
+ "release": false,
+ "checks": {
+  "net_count": 435,
+  "installed": 296,
+  "high_speed_items_unchanged": 188,
+  "erc": 0,
+  "drc": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "opens": 0,
+  "shorts": 0,
+  "ipc_contacts": 2008,
+  "drills": {
+   "count": 652,
+   "overlap": 165,
+   "near": 21,
+   "type_vii": 186
+  },
+  "routing": {
+   "traces": 4515,
+   "unsupported_ends": 0,
+   "below_100um": 213,
+   "below_50um": 79,
+   "sharp_joins": 0,
+   "overlaps": 0
+  },
+  "ct": [
+   [
+    "C173",
+    "1"
+   ],
+   [
+    "R184",
+    "1"
+   ],
+   [
+    "U46",
+    "9"
+   ]
+  ],
+  "TP15_mm": [
+   128.18,
+   87.13
+  ],
+  "nearest": {
+   "ref": "C173",
+   "xy_mm": 0.53
+  }
+ },
+ "thermal": {
+  "57k6": {
+   "hot_off": {
+    "nominal_C": 59.82802974802843,
+    "min_C": 57.05904451391052,
+    "max_C": 61.34791710385434
+   },
+   "hot_rearm": {
+    "nominal_C": 49.77027160575648,
+    "min_C": 48.13638081748098,
+    "max_C": 52.17813321432703
+   },
+   "cold_off": {
+    "nominal_C": -19.553120713517643,
+    "min_C": -24.10727034048611,
+    "max_C": -17.881357354644564
+   },
+   "cold_rearm": {
+    "nominal_C": -9.622224705962765,
+    "min_C": -14.333093004795614,
+    "max_C": -8.227682702607524
+   }
+  },
+  "71k5": {
+   "hot_off": {
+    "nominal_C": 65.56478113007785,
+    "min_C": 62.50939317350765,
+    "max_C": 67.28332718031709
+   },
+   "hot_rearm": {
+    "nominal_C": 55.51684137432227,
+    "min_C": 53.625626892878756,
+    "max_C": 58.09416092337449
+   },
+   "cold_off": {
+    "nominal_C": -19.553120713517643,
+    "min_C": -24.10727034048611,
+    "max_C": -17.881357354644564
+   },
+   "cold_rearm": {
+    "nominal_C": -9.622224705962765,
+    "min_C": -14.333093004795614,
+    "max_C": -8.227682702607524
+   }
+  }
+ },
+ "rc": {
+  "rmin_Mohm": 14.06475,
+  "rmax_Mohm": 15.954749999999999,
+  "cmax_nF": 10.530475,
+  "tau_ms": 168.01109600624997,
+  "parallel_10M_min_Mohm": 5.844544406237339,
+  "max_uA_15V": 1.0664960273022983,
+  "max_uW_15V": 15.997440409534475,
+  "cases_nA": {
+   "0": {
+    "floor_V": 0.0,
+    "ms_to_100mV": 841.8423274487105,
+    "at_ms_mV": {
+     "100": 8271.794026312613,
+     "500": 764.9508331104294,
+     "1000": 39.00998513842266,
+     "1200": 11.862949729033891,
+     "1500": 1.9893813754174603
+    }
+   },
+   "1": {
+    "floor_V": 0.01595475,
+    "ms_to_100mV": 870.8663493970954,
+    "at_ms_mV": {
+     "100": 8278.950482596525,
+     "500": 780.0919431567914,
+     "1000": 54.92324216773017,
+     "1200": 27.805081702554606,
+     "1500": 17.9420153699175
+    }
+   },
+   "5": {
+    "floor_V": 0.07977374999999999,
+    "ms_to_100mV": 1109.4598901021368,
+    "at_ms_mV": {
+     "100": 8307.576307732175,
+     "500": 840.6563833422398,
+     "1000": 118.57627028496023,
+     "1200": 91.57360959663745,
+     "1500": 81.75255134791763
+    }
+   },
+   "10": {
+    "floor_V": 0.15954749999999998,
+    "ms_to_100mV": null,
+    "at_ms_mV": {
+     "100": 8343.358589151738,
+     "500": 916.3619335740501,
+     "1000": 198.1425554314978,
+     "1200": 171.284269464241,
+     "1500": 161.5157213204178
+    }
+   }
+  },
+  "assumed_target_V": 0.1,
+  "assumed_start_V": 15
+ },
+ "cam_delta": {
+  "flashes_and_lines": {
+   "F": {
+    "changed_nets": [
+     "/filters/AUX_CT",
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 9,
+    "added": 12
+   },
+   "In1": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 3,
+    "added": 3
+   },
+   "In2": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 4,
+    "added": 7
+   },
+   "In3": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 3,
+    "added": 3
+   },
+   "In4": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 5,
+    "added": 5
+   },
+   "In5": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 5,
+    "added": 5
+   },
+   "In6": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 3,
+    "added": 3
+   },
+   "B": {
+    "changed_nets": [
+     "GND",
+     "SELECTED_3V3",
+     "USB_CC_OUT2"
+    ],
+    "removed": 5,
+    "added": 5
+   }
+  },
+  "drills_before": [
+   [
+    128.95,
+    -87.6,
+    0.017668,
+    true
+   ],
+   [
+    129.02,
+    -86.46,
+    0.03141,
+    true
+   ],
+   [
+    129.17,
+    -85.8,
+    0.03141,
+    true
+   ]
+  ],
+  "drills_after": [
+   [
+    128.98,
+    -87.95,
+    0.017668,
+    true
+   ],
+   [
+    129.19,
+    -87.39,
+    0.03141,
+    true
+   ],
+   [
+    129.2,
+    -86.76,
+    0.03141,
+    true
+   ]
+  ],
+  "same_edge": true
+ },
+ "land_gaps_mm": {
+  "tp15_to_other_mask_mm": 0.47119,
+  "tp15_to_legend_mm": 0.37316,
+  "tp15_to_bore_mm": 0.43731,
+  "r184_to_edge_mm": 0.71,
+  "r184_to_c173_mask_mm": 0.4
+ },
+ "ct_mesh": {
+  "P2C": [
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.04,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1,
+    "unknowns": 46653,
+    "pF": 0.41861,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0139,
+     "RAMP_2V5": 34.8851
+    }
+   },
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.025,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1,
+    "unknowns": 195385,
+    "pF": 0.41272,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0142,
+     "RAMP_2V5": 32.7779
+    }
+   },
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.025,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1.1,
+    "unknowns": 195385,
+    "pF": 0.45064,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0156,
+     "RAMP_2V5": 35.6671
+    }
+   }
+  ],
+  "P2D": [
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.04,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1,
+    "unknowns": 65117,
+    "pF": 0.6254,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0116,
+     "RAMP_2V5": 31.6049
+    }
+   },
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.025,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1,
+    "unknowns": 273850,
+    "pF": 0.63748,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0174,
+     "RAMP_2V5": 33.9402
+    }
+   },
+   {
+    "net": "/filters/AUX_CT",
+    "xy_mm": 0.025,
+    "halo_mm": 0.5,
+    "outer_boundary": "ground",
+    "dielectric_scale": 1.1,
+    "unknowns": 273850,
+    "pF": 0.69628,
+    "coupling_fF": {
+     "USB_CC_OUT2": 0.0,
+     "SELECTED_3V3": 0.0,
+     "USB_CC2": 0.0,
+     "USB_MAIN_EN": 0.0191,
+     "RAMP_2V5": 36.9443
+    }
+   }
+  ]
+ }
+}

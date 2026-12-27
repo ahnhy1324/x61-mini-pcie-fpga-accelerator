@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[A3 R4.10-P2D · 기동 중 전원 차단 시험판](docs/manufacturing/a3-reset-p2d.md)** · [KiCad·PDF·STEP·CAM 묶음](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [P2C와 P2D 거버 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg) · [누설 전류별 방전 계산](review/index.html#p2-restart)
+
+**열 차단점은 기존 NTC 기판의 R173만 교체해 조정할 수 있습니다.** P2D는 U46의 기동 중단에 대비해 C173과 병렬로 R184를 실장한 별도 8층 시험판입니다. P2C는 비교 기준입니다. 실측 전이며 제작은 보류합니다.
+
 **[A3 R4.10-P2C 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [P2 장착 간격](docs/a3-x61-fit.md) · [열 차단점 계산](review/index.html#a3-r173) · [상면 온도 보호 신호와 하면 R173 위치](review/index.html#p2-thermal)
 
 [고온 차단·복귀 모의](docs/manufacturing/a3-reset-p2.md#동작-중-고온-차단과-복귀-시험) · [신호를 연결할 패드](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg) · Pi 케이블을 분리한 B1.13에서 기본 P2C의 동작 중 차단·복귀를 확인하는 7채널 절차입니다. 실제 온도와 X61 재열거는 별도로 검증합니다.
