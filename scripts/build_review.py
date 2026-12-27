@@ -125,6 +125,11 @@ def write_index(data):
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()
                 or width['line_matches'] != report['routing']['traces'] or len(width['straight'][1]) != 5):
             raise ValueError('Check P2 X2 and trace widths')
+        monitors = json.loads(p2.read('Checks/P2-monitors.json'))
+        if (p2.read('Drawings/P2-monitors.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-monitors.svg').read_bytes()
+                or len(monitors['windows']) != width['references']['windows']
+                or any(w['after']['outside_mm'] > w['before']['outside_mm'] for w in monitors['windows'])):
+            raise ValueError('Check P2 X2 ground and sense projections')
         data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power','io_filter')}
         rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):

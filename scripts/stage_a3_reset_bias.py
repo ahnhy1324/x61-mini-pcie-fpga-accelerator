@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 from extract_x61_slot import CARD
+from shape_a3_reset_monitors import shape_monitors
 from shape_a3_reset_power import edit as shape_power
 from stage_a3_ntc_c24 import check, fill_zones_guarded, generate
 from stage_a3_ntc_ramp import via, xy
@@ -491,6 +492,7 @@ def build(folder, cli, quick=False):
     p = folder / "Hardware/Card/x61_accel.kicad_pcb"
     b = layout(pcb.LoadBoard(str(p)), p.parent)
     shape_power(b)
+    shape_monitors(b)
     io_filter(b, p.parent)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:

@@ -8,7 +8,7 @@ P2는 리셋 비교기 TLV4041R5DBVR 옆으로 0402 저항 세 개를 옮겼습�
 
 [P2 배선 수정 전후 거버](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg) · [전원 경로 저항과 제조 검사](docs/manufacturing/a3-reset-p2.md#전원-배선과-제조-검사) · [검토 화면](review/index.html#p2-width)
 
-P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,525개가 일치합니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
+P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,512개가 일치합니다. [감시선과 접지 동박](review/index.html#p2-monitors)을 정리해 상면 감시선 아래의 접지 공백 합계를 5.890 mm에서 3.146 mm로 줄였습니다. 네 경로의 공백과 실측 항목은 [전후 도면](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg)과 [검사표](docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박)에 정리했습니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
 
 [P2 전원 기동과 구성 시간](review/index.html#p2-startup)에서 전송량과 전원 중첩을 비교합니다. 추가 지연을 가정한 19.4 MHz, 160 KiB 예는 기본 102.218 ms, [하면 C144 한 개를 68 pF로 바꾼 외부 시험](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-C144.svg)은 99.758 ms입니다. 실제 데이터량은 미확인입니다. [B1.12 초도 기동 조건과 파형 판독](docs/manufacturing/a3-reset-p2.md#b112-초도-기동-전류)에 따라 지그 JP1 전압과 R7 전류를 확인합니다. **제작 보류 상태이며 P2 기본 BOM은 220 pF입니다.**
 

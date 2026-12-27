@@ -46,6 +46,37 @@ class P2(unittest.TestCase):
             if r["net"] == "PERST_BIAS":
                 self.assertTrue(0 < r["coupling_fF"]["/debug/DONE_BUF"] < 20)
 
+    def test_jtag_and_usb_isolation(self):
+        self.assertEqual(self.parts["U16"][2], "TMUX1574RSVR")
+        for signal, port, switch, common, ball in [
+            ("TCK", "3", "16", "2", "T5"),
+            ("TMS", "4", "3", "5", "U5"),
+            ("TDI", "5", "9", "7", "R5"),
+            ("TDO", "6", "12", "10", "V4"),
+        ]:
+            self.assertEqual(self.nets["J2_" + signal], {("J2", port), ("U16", switch)})
+            fpga = self.nets["JTAG_" + signal]
+            self.assertIn(("U1", ball), fpga)
+            self.assertFalse(any(ref == "J2" for ref, _ in fpga))
+            if signal == "TDO":
+                self.assertIn(("R59", "1"), fpga)
+                self.assertEqual(self.nets["JTAG_TDO_MUX"], {("R59", "2"), ("U16", common)})
+            else:
+                self.assertIn(("U16", common), fpga)
+        self.assertIn(("U16", "13"), self.nets["JTAG_ISOLATE_N"])
+        for data, link, pin, contacts in [
+            ("DM", "R45", "6", ("A7", "B7")),
+            ("DP", "R44", "7", ("A6", "B6")),
+        ]:
+            self.assertEqual(self.nets["USB_" + data], {(link, "2"), ("U11", pin)})
+            port = self.nets["USB_" + data + "_PORT"]
+            self.assertTrue({(link, "1"), *(("J3", n) for n in contacts)} <= port)
+            self.assertEqual({ref for ref, _ in port}, {link, "J3", "D4"})
+            self.assertFalse(port & self.nets["USB_VBUS_5V"])
+        self.assertEqual({p for r, p in self.nets["USB_VBUS_5V"] if r == "J3"}, {"A4", "A9", "B4", "B9"})
+        self.assertIn(("R118", "1"), self.nets["VIN_PROTECTED"])
+        self.assertTrue({("R118", "2"), ("TP37", "1"), ("U43", "5")} <= self.nets["CORE_GROUP_OK"])
+
     def test_corners_and_io_trim(self):
         calc = evaluate(self.parts, self.nets)
         self.assertEqual(self.data("reset"), calc)
@@ -237,7 +268,7 @@ class P2(unittest.TestCase):
             self.assertNotEqual(project["rule_severities"][rule], "ignore")
         report = self.data("P2-width")
         self.assertEqual(report["routing"][1], self.data("CAM")["routing"])
-        self.assertEqual(report["line_matches"], 4525)
+        self.assertEqual(report["line_matches"], 4512)
         self.assertEqual(len(report["previous_connection_errors"]), 6)
         self.assertFalse(self.data("drc")["violations"])
         self.assertEqual(len(report["unchanged_non_copper_CAM"]), 6)
@@ -268,8 +299,48 @@ class P2(unittest.TestCase):
         self.assertEqual(report["references"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(report["references"]["contiguous"], {"In1.Cu": 1, "In6.Cu": 1})
         self.assertEqual(report["references"]["centerline_increases"], 0)
-        self.assertEqual(len(report["references"]["remaining_gaps"]), 7)
+        self.assertEqual(len(report["references"]["remaining_gaps"]), 4)
         self.assertEqual(self.z.read("Drawings/P2-width.svg"), Path(str(ART) + "-width.svg").read_bytes())
+
+    def test_monitor_gerber_windows(self):
+        review = self.data("P2-monitors")
+        windows = review["windows"]
+        self.assertEqual(len(windows), 61)
+        improved = set()
+        for r in windows:
+            a, b = r["before"], r["after"]
+            self.assertLessEqual(b["raw_mm"], a["raw_mm"])
+            self.assertLessEqual(b["outside_mm"], a["outside_mm"])
+            if (r["layer"], r["net"]) == ("B", "HOST_RX_P"):
+                self.assertIsNone(a["coverage"])
+                self.assertIsNone(b["coverage"])
+                self.assertEqual(a, b)
+                self.assertAlmostEqual(b["raw_mm"], 0.599999, 6)
+                self.assertEqual(b["outside_mm"], 0)
+            else:
+                self.assertGreaterEqual(b["coverage"], a["coverage"])
+            if a["outside_mm"] > b["outside_mm"]:
+                self.assertTrue(r["net"].startswith("KELVIN_"))
+                improved.add((r["layer"], r["net"]))
+        self.assertEqual(len(improved), 7)
+        outer = [r for r in windows if r["layer"] == "F"]
+        self.assertAlmostEqual(sum(r["before"]["outside_mm"] for r in outer), 5.889893, 6)
+        self.assertAlmostEqual(sum(r["after"]["outside_mm"] for r in outer), 3.1461778, 6)
+        self.assertEqual(
+            {
+                (r["net"], r["layer"] + ".Cu"): r["after"]["outside_mm"]
+                for r in windows
+                if r["after"]["outside_mm"]
+            },
+            {
+                (r["net"], r["layer"]): r["mm"]
+                for r in self.data("P2-width")["references"]["remaining_gaps"]
+            },
+        )
+        self.assertEqual(
+            self.z.read("Drawings/P2-monitors.svg"), Path(str(ART) + "-monitors.svg").read_bytes()
+        )
+        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -13)
 
     def test_cam_parser_warnings(self):
         # Check KiCad's extra macro argument and Excellon header ordering directly in shipped CAM.

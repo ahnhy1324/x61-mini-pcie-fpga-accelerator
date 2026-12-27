@@ -142,7 +142,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div id="ntc-r4" style="scroll-margin-top:92px">
 <h2>A3 NTC-RAMP R4.10 기준판과 B1.12 지그</h2>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. R4.10-P2에서도 두 저항값의 거버와 드릴 17개가 일치했습니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
-<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#reset-p2">R4.10-P2 리셋 시험판과 계산</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
+<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#reset-p2">R4.10-P2 리셋 시험판과 계산</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
 
 <p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
@@ -313,8 +313,17 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><strong>내층 직선 폭 변화 29 → 0곳</strong><span>In2 보조 전원 0.30 mm와 구리 영역 3곳 · In4 입력 전원 중앙 0.70 mm와 구리 영역 1곳</span></div>
 <div><strong>최소 연결 폭 위반 6 → 0건</strong><span>수정 전후 모두 0.10 mm로 검사 · R30, R101·R115 접지와 In1·In6 경계 수정</span></div>
 </div>
-<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg"><img loading="lazy" width="1310" height="1686" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg" alt="주황은 수정 전, 민트색은 수정 후입니다. AUX와 VIN, L1과 TX, 벅 피드백, R30과 접지 비아 주변의 거버 비교"></a><figcaption>거버에서 트랙 4,525개의 층·넷·양 끝 좌표·폭이 모두 일치합니다. 고속 신호 188개 트랙·비아는 그대로입니다. <a href="../docs/manufacturing/a3-reset-p2.md#전원-배선과-제조-검사">남긴 다섯 지점과 동박 저항 비교</a></figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg"><img loading="lazy" width="1310" height="1686" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg" alt="주황은 수정 전, 민트색은 수정 후입니다. AUX와 VIN, L1과 TX, 벅 피드백, R30과 접지 비아 주변의 거버 비교"></a><figcaption>거버에서 트랙 4,512개의 층·넷·양 끝 좌표·폭이 모두 일치합니다. 고속 신호 188개 트랙·비아는 그대로입니다. <a href="../docs/manufacturing/a3-reset-p2.md#전원-배선과-제조-검사">남긴 다섯 지점과 동박 저항 비교</a></figcaption></figure>
 <p>전원망 11개의 68개 경로를 계산했습니다. U2에서 U3·U4·U5까지의 저항 변화는 각각 +0.222, +0.222, −0.070 mΩ입니다. 세 레귤레이터 모두 부하를 넣고 뺄 때의 출력과 감시기 동작을 확인해야 합니다.</p>
+</div>
+<div id="p2-monitors" style="scroll-margin-top:96px">
+<h3>P2 · 감시선과 접지 동박</h3>
+<p>FPGA 아래의 온도 보호선을 정리하고 IO 감시선 아래에 접지 비아 두 개를 연결했습니다. 수정 전후의 거버와 드릴을 같은 배율로 겹쳤습니다. 그림을 열면 남은 공백을 확대할 수 있습니다.</p>
+<div class="heat-choices">
+<div><strong>상면 공백 합계 5.890 → 3.146 mm</strong><span>RX·TX 각 0.463 mm, AUX 1.322 mm, SerDes 1.1 V 0.899 mm가 남습니다. 합계는 반올림 전 길이를 썼습니다.</span></div>
+<div><strong>TX 주변 접지 73.8 → 91.8%</strong><span>주변 접지 비율은 7개가 개선됐고 53개는 같습니다. 하면 HOST_RX_P는 0.600 mm 전체가 진입부라 비율을 계산하지 않았습니다.</span></div>
+</div>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg"><img loading="lazy" width="1440" height="1872" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg" alt="왼쪽 수정 전, 오른쪽 수정 후. 청록색은 접지 동박, 노란색은 감시선, 빨간색은 감시선 아래 접지 공백입니다."></a><figcaption>같은 넷의 비아 반경 0.55 mm를 제외했습니다. 마지막 그림의 In4와 In6 사이에는 In5가 있어 상면 합계에서 뺐습니다. <a href="../docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박">7개 경로와 잔여 위험, 실물 시험 방법</a></figcaption></figure>
 </div>
 <div id="p2-io" style="scroll-margin-top:86px">
 <h3>U4 출력단 · C8과 C9</h3>
