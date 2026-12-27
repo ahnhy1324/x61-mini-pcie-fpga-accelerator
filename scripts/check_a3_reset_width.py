@@ -329,6 +329,40 @@ def verify(board, files, ref):
             )
 
         objects = GerberFile.from_string(raw.decode("ascii")).objects
+        if length == 0.8 and not k.endswith("-F_Paste.gbr"):
+            # Compare all apertures and all strokes at the original locations.
+            # Only these translations are permitted. Arc centres are relative.
+            from check_a3_ntc_cam_connectivity import Line
+
+            shifted = Counter()
+            for i, o in enumerate(objects):
+                ref = (o.attrs.get(".C") or ("",))[0] if isinstance(o.attrs, dict) else ""
+                if isinstance(o, Flash) and ref in ("TP12", "TP14"):
+                    x, y, diameter = (123.4, -77.525, 1.0) if ref == "TP12" else (124.725, -76.6, 0.5)
+                    assert (o.x, o.y, o.aperture.diameter, o.polarity_dark) == (x, y, diameter, dark)
+                    x, y = (123.7, -77.4) if ref == "TP12" else (124.725, -76.075)
+                    objects[i] = replace(o, x=x, y=y)
+                    shifted[ref] += 1
+                elif not dark:
+                    if ref == "TP12" and type(o).__name__ == "Arc":
+                        label, dx, dy = "ring", 0.3, 0.125
+                    elif isinstance(o, Line) and 124.4 < o.x1 < 125.3 and -77.91 < o.y1 < -77.1:
+                        label, dx, dy = "O1", -0.455, 2.23
+                    elif isinstance(o, Line) and 122.19 < o.x1 < 123.43 and -79.32 < o.y1 < -78.50:
+                        label, dx, dy = "V5", 0.5, 0.0
+                    else:
+                        continue
+                    objects[i] = replace(
+                        o,
+                        x1=round(o.x1 + dx, 6),
+                        x2=round(o.x2 + dx, 6),
+                        y1=round(o.y1 + dy, 6),
+                        y2=round(o.y2 + dy, 6),
+                    )
+                    shifted[label] += 1
+            assert shifted == (
+                {"TP12": 1, "TP14": 1} if dark else {"TP12": 1, "TP14": 1, "ring": 2, "O1": 21, "V5": 17}
+            )
         if length:
             centres = {
                 (r, x, y): False for r, x in (("C8", 105.8), ("C9", 107.399999)) for y in (-82.925, -84.475)

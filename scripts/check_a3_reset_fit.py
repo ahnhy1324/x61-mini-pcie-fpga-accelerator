@@ -41,7 +41,7 @@ def build(kicad_python):
         assert q["fitted"] == report["step_models_compared"] == 295
         assert q["J3_laminate_intersection_mm3"] == 0
         assert all(x == 0 for hole in q["copper_area_in_hold_downs_mm2"] for x in hole.values())
-        assert all(r["s0_mm"] >= (5.1 if r["face"] == "bottom" else 4.2) for r in report["stations"])
+        assert all(r["s0_mm"] >= (5.6 if r["face"] == "bottom" else 4.2) for r in report["stations"])
         report["assembly"] = {k: v for k, v in q.items() if k not in ("parts", "outline", "silk")}
         report["silk"] = [{k: v for k, v in row.items() if k != "plot_segments"} for row in q["silk"]]
         assert min(r["ink_margin_to_circle_mm"] for r in report["silk"]) > 0.15

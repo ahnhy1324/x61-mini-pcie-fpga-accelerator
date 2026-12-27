@@ -15,6 +15,8 @@ from shapely import LineString, Point, Polygon, box, union_all
 
 LAYERS = {"F": ("In1", 0.0994), "B": ("In6", 0.0994), "In4": ("In6", None), "In5": ("In6", 0.1)}
 EXPECTED = {
+    ("F", "USB_CC_HIGH_N"),
+    ("F", "USB_VBUS_5V"),
     ("F", "KELVIN_SERDES_1V1"),
     ("F", "KELVIN_SERDES_2V5"),
     ("In4", "KELVIN_SERDES_2V5"),

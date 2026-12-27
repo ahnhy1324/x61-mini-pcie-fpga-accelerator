@@ -268,7 +268,7 @@ class P2(unittest.TestCase):
             self.assertNotEqual(project["rule_severities"][rule], "ignore")
         report = self.data("P2-width")
         self.assertEqual(report["routing"][1], self.data("CAM")["routing"])
-        self.assertEqual(report["line_matches"], 4512)
+        self.assertEqual(report["line_matches"], 4513)
         self.assertEqual(len(report["previous_connection_errors"]), 6)
         self.assertFalse(self.data("drc")["violations"])
         self.assertEqual(len(report["unchanged_non_copper_CAM"]), 6)
@@ -301,6 +301,33 @@ class P2(unittest.TestCase):
         self.assertEqual(report["references"]["centerline_increases"], 0)
         self.assertEqual(len(report["references"]["remaining_gaps"]), 4)
         self.assertEqual(self.z.read("Drawings/P2-width.svg"), Path(str(ART) + "-width.svg").read_bytes())
+
+    def test_mating_courtyards_and_probe_readback(self):
+        stats = self.data("P2-interfaces")
+        self.assertEqual(
+            stats["collision_controls"], [["C33", "J3"], ["J1", "Q1"], ["J1", "R120"], ["J1", "TP14"]]
+        )
+        self.assertEqual(stats["tp14_mm"], [0.025, 0.55])
+        self.assertEqual(stats["shield_slot_to_paste_mm"], 0.75)
+        self.assertEqual(list(stats["grounded_slots_per_layer"].values()), [4] * 8)
+        self.assertEqual(stats["masks"]["F"], {"fingers": 26, "edge_mm": 5.29, "ref": "Q1"})
+        self.assertEqual(stats["masks"]["B"], {"fingers": 26, "edge_mm": 5.795, "ref": "R120"})
+        self.assertEqual(min(row["mask_mm"] for row in stats["mounts"]), 0.235)
+        self.assertEqual(min(row["ink_mm"] for row in stats["mounts"]), 0.17857)
+        self.assertEqual(stats["probe_ink_to_bore_mm"], {"V5": 0.182, "O1": 0.5883})
+        self.assertEqual(stats["copper_removed_added"]["F"], [5, 6])
+        self.assertEqual(list(stats["copper_removed_added"].values()).count([0, 0]), 7)
+        self.assertEqual(
+            self.z.read("Drawings/P2-interfaces.svg"), Path(str(ART) + "-interfaces.svg").read_bytes()
+        )
+        rows = list(csv.DictReader(self.z.read("Checks/P2-silk-drills.csv").decode().splitlines()))
+        for side, counts in stats["ink_bore_projection"].items():
+            for treatment, count in counts.items():
+                self.assertEqual(
+                    sum(r["Face"] == side and r["Treatment"] == treatment for r in rows), count
+                )
+        settings = json.loads(self.z.read("Hardware/Card/x61_accel.kicad_pro"))["board"]["design_settings"]
+        self.assertNotIn("ignore", settings["rule_severities"].values())
 
     def test_monitor_gerber_windows(self):
         review = self.data("P2-monitors")
@@ -340,7 +367,7 @@ class P2(unittest.TestCase):
         self.assertEqual(
             self.z.read("Drawings/P2-monitors.svg"), Path(str(ART) + "-monitors.svg").read_bytes()
         )
-        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -13)
+        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -12)
 
     def test_cam_parser_warnings(self):
         # Check KiCad's extra macro argument and Excellon header ordering directly in shipped CAM.
@@ -404,7 +431,7 @@ class P2(unittest.TestCase):
         self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2", 435, 295))
         self.assertFalse(d["opens"] or d["shorts"] or d["copper"]["unprobed_islands"])
         self.assertEqual((d["copper"]["conductors"], d["ipc_contacts"]), (428, 2005))
-        self.assertEqual(d["drills"]["type_vii"], 186)
+        self.assertEqual(d["drills"]["type_vii"], 185)
         self.assertLess(d["lines"]["PERST_BIAS"], 3.6)
         self.assertLess(d["lines"]["PERST_N"], 20)
         self.assertGreater(d["cam_review"]["nearest_top_mm"]["SPI_IO3"], 1.6)
@@ -430,9 +457,11 @@ class P2(unittest.TestCase):
         )
         self.assertFalse(any(s["violations"] for s in self.data("erc")["sheets"]))
         self.assertEqual(len(self.data("erc")["sheets"]), 18)
-        self.assertEqual(
-            sorted(v["type"] for v in self.data("extra-drc")["violations"]),
-            ["footprint_type_mismatch", "missing_courtyard"],
+        self.assertFalse(
+            any(
+                self.data("extra-drc")[key]
+                for key in ("violations", "unconnected_items", "schematic_parity")
+            )
         )
         self.assertEqual(self.z.read("README.md"), Path("docs/manufacturing/a3-reset-p2.md").read_bytes())
         self.assertEqual(len([p for p in self.z.namelist() if p.endswith(".pdf")]), 1)

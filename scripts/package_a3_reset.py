@@ -63,10 +63,7 @@ def extended_drc(root, cli):
         )
         data = json.loads(drc.read_bytes())
         assert not data["schematic_parity"] and not data["unconnected_items"]
-        assert len(data["violations"]) == 2
-        for v in data["violations"]:
-            ref = {"missing_courtyard": "J1", "footprint_type_mismatch": "J3"}[v["type"]]
-            assert v["severity"] == "warning" and ref in v["items"][0]["description"]
+        assert not data["violations"], data["violations"]
         return drc.read_bytes()
 
 
@@ -253,6 +250,7 @@ def prepare(root, cli):
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2.md").read_bytes()
     assert "u7_max_V" in json.loads(files["Checks/local.json"])["fine"]["cases"][0]
+    from check_a3_reset_interfaces import interface_files
     from check_a3_reset_monitors import monitor_files
     from check_a3_reset_width import standard_files
     from package_a3_ntc_r4 import readback
@@ -260,6 +258,7 @@ def prepare(root, cli):
     save(root / "P2.zip", files)
     files.update(standard_files(None, root / "P2.zip", cli=cli))
     files.update(monitor_files(root / "P2.zip", json.loads(files["Checks/P2-width.json"])))
+    files.update(interface_files(root, cli))
     readback(cli, root / "P2.zip", files, root, plated=650)
     save(root / "P2.zip", files)
 

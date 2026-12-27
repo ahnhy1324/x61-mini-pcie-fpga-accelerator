@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 from extract_x61_slot import CARD
+from shape_a3_reset_interfaces import shape_interfaces
 from shape_a3_reset_monitors import shape_monitors
 from shape_a3_reset_power import edit as shape_power
 from stage_a3_ntc_c24 import check, fill_zones_guarded, generate
@@ -494,6 +495,7 @@ def build(folder, cli, quick=False):
     shape_power(b)
     shape_monitors(b)
     io_filter(b, p.parent)
+    shape_interfaces(b, p.parent)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:
         schematic(p.parent, b)
@@ -507,6 +509,16 @@ def build(folder, cli, quick=False):
     ]:
         assert keep.count(old) == 1
         keep = keep.replace(old, new)
+    for rule in (
+        b"footprint_filters_mismatch",
+        b"footprint_type_mismatch",
+        b"missing_courtyard",
+        b"npth_inside_courtyard",
+        b"pth_inside_courtyard",
+    ):
+        key = b'"' + rule + b'": "ignore"'
+        assert keep.count(key) == 1
+        keep = keep.replace(key, key.replace(b"ignore", b"warning"))
     pcb.SaveBoard(str(p), b)
     pro.write_bytes(keep)
     if not quick:

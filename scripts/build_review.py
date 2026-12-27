@@ -125,6 +125,11 @@ def write_index(data):
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()
                 or width['line_matches'] != report['routing']['traces'] or len(width['straight'][1]) != 5):
             raise ValueError('Check P2 X2 and trace widths')
+        mechanical = json.loads(p2.read('Checks/P2-interfaces.json'))
+        if (p2.read('Drawings/P2-interfaces.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-interfaces.svg').read_bytes()
+                or mechanical['tp14_mm'] != [0.025, 0.55] or len(mechanical['collision_controls']) != 4
+                or json.loads(p2.read('Checks/extra-drc.json'))['violations']):
+            raise ValueError('Check P2 mating courtyards and shield anchors')
         monitors = json.loads(p2.read('Checks/P2-monitors.json'))
         if (p2.read('Drawings/P2-monitors.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-monitors.svg').read_bytes()
                 or len(monitors['windows']) != width['references']['windows']

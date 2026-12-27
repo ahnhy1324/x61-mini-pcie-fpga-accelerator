@@ -8,7 +8,9 @@ P2는 리셋 비교기 TLV4041R5DBVR 옆으로 0402 저항 세 개를 옮겼습�
 
 [P2 배선 수정 전후 거버](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg) · [전원 경로 저항과 제조 검사](docs/manufacturing/a3-reset-p2.md#전원-배선과-제조-검사) · [검토 화면](review/index.html#p2-width)
 
-P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,512개가 일치합니다. [감시선과 접지 동박](review/index.html#p2-monitors)을 정리해 상면 감시선 아래의 접지 공백 합계를 5.890 mm에서 3.146 mm로 줄였습니다. 네 경로의 공백과 실측 항목은 [전후 도면](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg)과 [검사표](docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박)에 정리했습니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
+[P2 체결부와 USB-C 측정점 변경 전후](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-interfaces.svg)에서 TP14의 노출부와 체결 영역 사이 간격을 0.025 mm에서 0.550 mm로 늘렸습니다. [프로브 좌표와 조립 조건](docs/manufacturing/a3-reset-p2.md#체결부와-외부-시험점)을 갱신했습니다. 추가 검사 5가지를 켠 상태에서 DRC 경고도 0건입니다.
+
+P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,513개가 일치합니다. [감시선과 접지 동박](review/index.html#p2-monitors)을 정리해 상면 감시선 아래의 접지 공백 합계를 5.890 mm에서 3.146 mm로 줄였습니다. 네 경로의 공백과 실측 항목은 [전후 도면](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg)과 [검사표](docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박)에 정리했습니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
 
 [P2 전원 기동과 구성 시간](review/index.html#p2-startup)에서 전송량과 전원 중첩을 비교합니다. 추가 지연을 가정한 19.4 MHz, 160 KiB 예는 기본 102.218 ms, [하면 C144 한 개를 68 pF로 바꾼 외부 시험](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-C144.svg)은 99.758 ms입니다. 실제 데이터량은 미확인입니다. [B1.12 초도 기동 조건과 파형 판독](docs/manufacturing/a3-reset-p2.md#b112-초도-기동-전류)에 따라 지그 JP1 전압과 R7 전류를 확인합니다. **제작 보류 상태이며 P2 기본 BOM은 220 pF입니다.**
 
@@ -22,7 +24,7 @@ P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 �
 
 기본 BOM은 유지합니다. C144·C147·C173·C24 교체 시 19.4 MHz에서 100 ms 직전까지 계산한 전송량은 169,273 → 236,149 B입니다. C24 후보는 바이어스와 편차를 고려하면 2.378 µF로 3 µF 기준에 미달합니다.
 
-**조립 주의** · USB-C J3의 표면실장 패드 18개와 실드용 도금 장공 4개를 확인했습니다. 실드 탭에는 별도 납땜과 검사가 필요합니다. [추가 DRC 경고와 실장 확인](docs/validation-results.md#추가-drc)
+**조립 주의** · USB-C J3의 표면실장 패드 18개와 실드용 도금 장공 4개를 확인했습니다. 실드 탭에는 별도 납땜과 검사가 필요합니다. [P2 실드 탭과 인쇄 검사](docs/manufacturing/a3-reset-p2.md#체결부와-외부-시험점)
 
 [같은 기판의 기동 시험](review/index.html#r46-trial)은 하면 C144와 상면 C173만 교체합니다. 기본 부품은 그대로 발행했습니다. 시험 조합은 기존 지그의 전압 하한에서 501.47 mA로 한도를 넘습니다. JP1을 3.37 V ±0.25%로 관리하는 외부 시험에 한해 계산상 494.10 mA, 별도 저속 조건에서 100.563 ms입니다. 62 MHz의 40% 읽기 창에서는 5.84 ns가 부족합니다. [교체 위치](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-timing.svg)와 ZIP의 `Checks/R4-events.csv`에서 카드 TP2와 지그 TP2를 구분합니다. **기존 99.168 ms 판정은 철회했습니다.** [전송량과 설정 시간 비교](review/index.html#r47-transfer)에서 클럭과 EBR 수를 바꿀 수 있습니다. [프레임 계산과 실측 절차](docs/manufacturing/a3-ntc-r4.md#구성-전송량-산정)에 따라 19.4 MHz에서 기본 조립의 데이터 예산은 169,273 B입니다. 전환 등 1 ms를 추가로 예약한 수치입니다.
 

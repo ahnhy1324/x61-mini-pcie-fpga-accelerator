@@ -2,7 +2,7 @@
 
 ## R4.10-P2 리셋 시험판
 
-P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양면에 걸쳐 검사 위치는 296곳이다. M1.1의 접점 52개, 삽입부 외곽 13개와 비도금 체결홀 두 곳을 P2 거버·드릴에 대조했다. 접점 외 가장 가까운 마스크·페이스트는 상면 Q1 5.290 mm, 하면 R120 5.795 mm다. 수치는 카드 접점 끝단 기준이다.
+P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양면에 걸쳐 검사 위치는 296곳이다. M1.1의 접점 52개, 삽입부 외곽 13개와 비도금 체결홀 두 곳을 P2 거버·드릴에 대조했다. 접점 외 가장 가까운 마스크·페이스트는 상면 Q1 5.290 mm, 하면 R120 5.795 mm다. 부품 몸체의 첫 위치는 Q1 5.260 mm, R120 5.840 mm다. P2의 부품 배치 검사 기준인 상면 4.20 mm, 하면 5.60 mm를 모두 만족한다. 수치는 카드 접점 끝단 기준이다.
 
 [양면 장착 검사 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-fit.svg) · [공간 확인용 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-clearance.step) · [측정표](manufacturing/a3-reset-p2-clearance.csv) · [계산과 형상 근거](data/a3-reset-p2-fit.json)
 
@@ -19,7 +19,7 @@ P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양
 
 0603 커패시터 14개는 STEP의 공칭 몸체와 제조사 최대 외형을 겹쳐 더 넓은 쪽을 채택했다. [Murata 10 µF](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2)와 [47 µF](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=2)는 1.80 × 1.00 × 1.00 mm, [삼성 22 µF](https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do)는 1.85 × 1.05 × 0.95 mm, [4.7 µF](https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do)는 1.70 × 0.90 × 0.90 mm다. 각 부품의 회전 방향과 STEP의 실장면 오프셋 0.085 mm를 적용했다. 같은 면 몸체 사이의 XY 간격은 C8과 C9가 0.600 mm, 14개 중 가장 가까운 C17과 C18이 0.520 mm다. 실장 오차, 필렛, PCB 휨은 별도다.
 
-- 지름 5.80 mm 체결 영역 검사에서 오른쪽 상면 OUT1 글자가 원 안으로 1.178 mm 들어갔다. O1으로 줄여 TP14 바로 위에 놓았다. 수정 후 오른쪽 상면 실크의 여유는 0.171 mm다. 양면 거버의 네 체결 위치 모두 원 밖이다. 나사 중심이 최대 0.20 mm 편심된다는 가정에서 보드 외곽까지 원형 지지면 한도는 지름 5.40 mm다. 실제 나사와 와셔의 지름과 편심은 실측한다.
+- [오른쪽 체결부 변경 전후](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-interfaces.svg)에서 TP14와 TP12, O1과 V5를 옮겼다. 오른쪽 상면 실크에서 Ø5.80 mm 원까지의 최소 간격은 0.350 mm, 5.80 mm 사각형까지는 0.330 mm다. TP14의 노출 패드는 사각형에서 0.550 mm 떨어져 있다. 양면 모두 접점과 체결부에 부품 배치 검사를 적용했다. 나사 중심이 최대 0.20 mm 편심된다는 가정에서 보드 외곽까지 원형 지지면 한도는 지름 5.40 mm다. 실제 나사와 와셔의 지름과 편심은 실측한다.
 - 상면과 하면 모두 상면에서 내려다본 좌표다. 간섭 검사용 STEP은 여유 공간을 직육면체로 나타낸다. 실제 조립은 설계 ZIP의 `Assembly/P2.step`에서 확인한다. J3 셸과 기판 자체의 교차 체적은 0 mm³다. 하부 절연재·섀시와의 여유와 삽입 중 간섭은 실물 X61에서 확인해야 한다. X61에 장착한 상태로 USB-C 케이블을 연결하지 않는다.
 - 저장소 루트에서 Open Cascade와 Gerbonara가 있는 Python으로 `python scripts/check_a3_reset_fit.py --kicad-python <KiCad의_python.exe>`를 실행한다. R4.10 자료에서 보완한 부품 최대 외형 여섯 개는 P2와 품번·실장 좌표·회전·면이 일치할 때만 사용한다. 다른 부품은 모델과 보유 도면을 기준으로 하며 납 필렛과 실장 편차는 별도다.
 
