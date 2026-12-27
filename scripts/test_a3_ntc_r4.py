@@ -15,6 +15,28 @@ R4 = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip")
 
 
 class Assembly(unittest.TestCase):
+    def test_perst_domains(self):
+        with ZipFile(R4) as z:
+            xml = z.read("Checks/net.xml")
+            nets, parts = read_netlist(BytesIO(xml))
+            dnp = dnp_refs(xml)
+            proof = json.loads(z.read("Checks/R4-perst.json"))
+            self.assertEqual(proof["pads_checked_per_layer"], 11)
+            self.assertLess(proof["DC"]["powered_85C_uA"], 10)
+            self.assertEqual(proof["new_mm"], {"PERST_N": 19.14522, "PERST_1V8_N": 13.29258})
+            self.assertEqual(z.read("Drawings/R4-perst.svg"), R4.with_name(R4.stem+"-perst.svg").read_bytes())
+            inspect_a3(nets, parts, dnp, aux_trim=True, aux_ramp=True)
+            for key in (("U7", "5"), ("C5", "1")):
+                bad = {k: set(v) for k, v in nets.items()}
+                bad["SLOT_3V3"].remove(key)
+                bad["IO_1V8"].add(key)
+                with self.assertRaises(ValueError):
+                    inspect_a3(bad, parts, dnp, aux_trim=True, aux_ramp=True)
+            for ref, old in (("R5", "RC0402FR-07100KL"), ("U7", "SN74LVC1G07DCKR")):
+                bad = {**parts, ref: (*parts[ref][:2], old)}
+                with self.assertRaises(ValueError):
+                    inspect_a3(nets, bad, dnp, aux_trim=True, aux_ramp=True)
+
     def test_clkreq_open_drain(self):
         from check_a3_clkreq import PART
         with ZipFile(R4) as z:
@@ -27,7 +49,7 @@ class Assembly(unittest.TestCase):
             self.assertNotIn("Q1", dnp)
             self.assertEqual(nets["/CLKREQ_N"], {("J1", "7"), ("Q1", "3")})
             self.assertEqual(evidence["CST3_matching_Cu_Mask_Paste_Stencil"], 3)
-            self.assertEqual(evidence["common_bom_cpl_unchanged"], 293)
+            self.assertEqual(evidence["common_bom_cpl_unchanged"], 290)
             self.assertFalse(evidence["hardware_measured"])
             for name, pin in (("GND", "2"), ("SLOT_3V3", "1"), ("/CLKREQ_N", "3")):
                 altered = dict(nets)
@@ -156,7 +178,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(cam["unchanged_high_speed"], 188)
         self.assertEqual(art["reflowed_signal_flashes_C1_C4"], 8)
-        self.assertEqual(len(vias), 190)
+        self.assertEqual(len(vias), 188)
         for target in ("F.Cu R25.2", "B.Cu U6.2 / F.Cu R171.2", "B.Cu R23.1", "B.Cu U22.7"):
             self.assertIn(target, [r["SMT lands"] for r in vias])
         self.assertIn("F.Cu R113.2", [r["SMT lands"] for r in vias])
@@ -205,8 +227,8 @@ class Assembly(unittest.TestCase):
         for pad in d["lands"].values():
             for opening in ("Mask", "Paste", "Stencil"):
                 self.assertEqual(pad[opening + "_mm2"], pad["Cu_mm2"])
-        self.assertGreaterEqual(d["R4.9_mm"]["F IO_1V8 / HOST_RX_N"], 0.2775)
-        self.assertGreaterEqual(d["R4.9_mm"]["F SPI_IO1 / SPI_IO2"], 0.1949)
+        self.assertGreaterEqual(d["R4.10_mm"]["F IO_1V8 / HOST_RX_N"], 0.2775)
+        self.assertGreaterEqual(d["R4.10_mm"]["F SPI_IO1 / SPI_IO2"], 0.1949)
 
     def test_configuration_cam_and_read_timing(self):
         with ZipFile(R4) as z:
@@ -220,10 +242,10 @@ class Assembly(unittest.TestCase):
                     z.read(f"Drawings/spi-{side}.png"),
                     R4.with_name(f"A3-NTC-RAMP-R4-spi-{side}.png").read_bytes(),
                 )
-        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "Q1", "R120", "R171", "R22", "R23", "R25", "R26", "U47"])
+        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "Q1", "R120", "R171", "R22", "R23", "R25", "R26", "R4", "R5", "U47"])
         self.assertEqual(lands["PTH_changes"], data["holes"])
         self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
-        a, b = data["R4.2"], data["R4.9"]
+        a, b = data["R4.2"], data["R4.10"]
         self.assertEqual((b["vias"], b["segments"]), (14, 76))
         cs = b["nets"]["SPI_CS_N"]
         self.assertEqual(cs["count"], 3)
@@ -277,9 +299,9 @@ class Assembly(unittest.TestCase):
         self.assertEqual(p["checked_substitutions"], [old["MPN"], trial["MPN"]])
         self.assertEqual(p["bench_local_mA"], 6)
         self.assertAlmostEqual(p["reserve_mA"], 58.787)
-        self.assertAlmostEqual(p["inputs"]["direct_plus20_uF"], 4.32)
+        self.assertAlmostEqual(p["inputs"]["direct_plus20_uF"], 4.44)
         self.assertAlmostEqual(p["inputs"]["selected_plus20_uF"], 2.784)
-        self.assertAlmostEqual(base["stacked_mA"], 490.608, places=3)
+        self.assertAlmostEqual(base["stacked_mA"], 491.257, places=3)
         self.assertAlmostEqual(base["slow_finish_ms"], 105.899, places=3)
         self.assertGreater(base["overlap_full_ms"], 100)
         self.assertGreater(base["overlap_2V20_ms"], 100)
@@ -296,12 +318,12 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.9")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.10")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.9")
-        self.assertEqual(report["drills"]["count"], 658)
+        self.assertEqual(report["pcb_revision"], "R4.10")
+        self.assertEqual(report["drills"]["count"], 654)
         self.assertEqual(report["planes"]["windows"], 61)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
         trace = report["planes"]["timer_projection"]
@@ -309,7 +331,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(trace["raw_centerline_without_plane_mm"], 0)
         self.assertLess(trace["trace_length_mm"], 1.0)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.9"]
+        new = result["R4.10"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)

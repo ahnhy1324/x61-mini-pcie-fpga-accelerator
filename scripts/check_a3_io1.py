@@ -1,4 +1,4 @@
-"""Verify the R4.9 IO1 barrel from independent X2, stencil and drill output."""
+"""Verify the R4.10 IO1 barrel from independent X2, stencil and drill output."""
 
 import csv
 import io
@@ -137,7 +137,7 @@ def compare(z):
     with ZipFile(io.BytesIO(subprocess.check_output(["git", "show", BASE]))) as old:
         from check_a3_clkreq import changes
 
-        assert changes(old, z) == {"R25", "R171"}
+        assert changes(old, z) == {"R25", "R171", "U7", "R4", "R5"}
         before, after = [dict((r["Ref"], r) for r in csv.DictReader(
             io.StringIO(src.read("Assembly/RAMP-CPL.csv").decode()))) for src in (old, z)]
         earlier, now = local(old), local(z)
@@ -158,7 +158,7 @@ def compare(z):
         report = {
             "CPL": {ref: [before[ref], after[ref]] for ref in ("R171", "R25")},
             "R4.7_mm": spacings(earlier),
-            "R4.9_mm": spacings(now),
+            "R4.10_mm": spacings(now),
             "branch_mm": lengths,
             "lands": regs,
             "shared_via_xy_mm": [POS[0], -POS[1]],
@@ -194,9 +194,9 @@ def draw(old, new, old_drills, new_drills):
     for i, (side, data, holes, title) in enumerate(
         [
             ("B", old, old_drills, "R4.7  ·  하면     /     풀업 분기 8.429 mm"),
-            ("B", new, new_drills, "R4.9  ·  하면     /     U6.2에서 바로 연결"),
+            ("B", new, new_drills, "R4.10  ·  하면     /     U6.2에서 바로 연결"),
             ("F", old, old_drills, "R4.7  ·  상면     /     IO1 신호 비아"),
-            ("F", new, new_drills, "R4.9  ·  상면     /     R171과 R25 전원 연결"),
+            ("F", new, new_drills, "R4.10  ·  상면     /     R171과 R25 전원 연결"),
         ]
     ):
         x = 25 + 660 * (i % 2)

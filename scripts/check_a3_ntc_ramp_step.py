@@ -34,7 +34,7 @@ def build(root, cli):
     w = STEPControl_Writer()
     w.Transfer(envelope, STEPControl_AsIs)
     assert w.Write(str(folder / "review/3d/vendor/RYZ0010A-envelope.step")) == IFSelect_RetDone
-    gated = b"R4.9 evaluation" in board.read_bytes()
+    gated = b"R4.10 evaluation" in board.read_bytes()
     if gated:
         body = BRepPrimAPI_MakeBox(gp_Pnt(-0.525, -0.325, 0), 1.05, 0.65, 0.40).Shape()
         stripe = BRepPrimAPI_MakeBox(gp_Pnt(-0.42, -0.33, 0.38), 0.08, 0.66, 0.03).Shape()
@@ -68,8 +68,8 @@ def build(root, cli):
     assert b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.9 evaluation" in board.read_bytes():
-        expected.update({"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"})
+    if b"R4.10 evaluation" in board.read_bytes():
+        expected.update({"R4", "R5", "C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"})
     assert moved == expected, moved
     report = {
         "count": len(b[1]),

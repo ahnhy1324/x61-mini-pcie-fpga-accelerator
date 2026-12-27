@@ -41,7 +41,7 @@ def inputs(nets, parts):
     slot = caps(nets, parts, "SLOT_3V3")
     mux = caps(nets, parts, "SELECTED_3V3")
     assert rig == {"C1": 1, **dict.fromkeys(["C6", "C8", "C11", "C31"], 0.1)}
-    assert slot == {"C134": 2.2} and mux == {"C136": 1, "C19": 1, "C168": 0.22, "C174": 0.1}
+    assert slot == {"C134": 2.2, "C5": 0.1} and mux == {"C136": 1, "C19": 1, "C168": 0.22, "C174": 0.1}
     direct = 1.2 * (sum(rig.values()) + sum(slot.values()))
     selected = 1.2 * sum(mux.values())
     return {

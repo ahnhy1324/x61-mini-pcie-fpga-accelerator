@@ -39,7 +39,9 @@ Wistron **06216-1 / KS note-3, Rev -1** 공개 회로도의 23·42·73장을 대
 | 36/38 | ICH8-M USB Port 2 −/+ | Mini Card 접점의 USB와 카드 분리 상태에서 쓰는 프로그래밍용 USB-C는 별개 |
 | 2/24/52 | VCC3WAN | 세 3.3 V 접점. 73장의 Q75 전원 스위치와 WWAN 장착 옵션을 확인 |
 
-공개 X61 회로도에서 CN10.13/11은 U67의 SRC0+/−에 직접 연결된다. CN10.7은 R855를 거쳐 SRC4의 OE4#에 해당하는 CLKREQ_ROBSON 넷과 이어진다. WWAN 클럭의 존재와 CN10.7 상태를 각각 계측한다. [U67 회로](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=18) · [A3 종단과 시험 절차](a3-pcie-signal-review.md)
+공개 X61 회로도에서 CN10.13/11은 U67의 SRC0+/−에 직접 연결된다. CN10.7은 R855를 거쳐 SRC4의 OE4#에 해당하는 CLKREQ_ROBSON 넷과 이어진다. TP114와 TP85·TP87을 함께 측정한다. 7번 LOW만으로 WWAN 클럭 동작을 판정하지 않는다. [U67 회로](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=18) · [A3 종단과 시험 절차](a3-pcie-signal-review.md)
+
+[X61 06216-1의 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)에서 CN10.22는 PLTRST_NEAR#다. [ICH8-M PCIe 경로](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=23)는 포트 1에서 23·25번으로 수신하고 C795·C800을 통해 31·33번으로 송신한다.
 
 CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵션이 표시돼 있다. 06216-1의 회로상 근거를 확보했으며 사용자 기기의 FRU와 옵션은 아직 미확인이다. 실물 검증은 해당 슬롯의 3.3 V와 PERST#/REFCLK 파형, 알려진 PCIe 카드의 POST·열거, 실제 부하에서 전압 강하 순으로 기록한다. [WWAN 전원 스위치, 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
 

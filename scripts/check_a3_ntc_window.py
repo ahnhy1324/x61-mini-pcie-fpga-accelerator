@@ -1,4 +1,4 @@
-"""R4.9 timing trial on existing lands. Never change the released parts list in place."""
+"""R4.10 timing trial on existing lands. Never change the released parts list in place."""
 
 import csv
 import io
@@ -210,7 +210,7 @@ def locator(files, four=False):
     svg = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 526" width="1080" height="526" font-family="Malgun Gothic,Noto Sans KR,sans-serif">',
         '<rect width="1080" height="526" rx="14" fill="#eef4f6"/>',
-        '<g fill="#132d41"><text x="24" y="36" font-size="22" font-weight="700">R4.9 기동 시험   /   교체할 두 부품의 위치</text>',
+        '<g fill="#132d41"><text x="24" y="36" font-size="22" font-weight="700">R4.10 기동 시험   /   교체할 두 부품의 위치</text>',
         '<text x="24" y="63" font-size="16">USB-C가 위쪽입니다. 금색은 교체할 패드, 청록색은 주변 마스크 개구입니다. 좌표는 CAD 상면 기준입니다.</text></g>',
     ]
     tiles = [

@@ -98,7 +98,10 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
     if 'C173' in a3p:
         require_pins(a3n, '/CLKREQ_N', 'J1.7 Q1.3', exact=True)
         require_pins(a3n, 'GND', 'Q1.2 U43.3')
-        require_pins(a3n, 'SLOT_3V3', 'Q1.1')
+        require_pins(a3n, 'SLOT_3V3', 'Q1.1 U7.5 C5.1')
+        require_pins(a3n, 'PERST_N', 'J1.22 R5.1 U7.2', exact=True)
+        require_pins(a3n, 'IO_1V8', 'R4.1')
+        assert a3p['U7'][2] == '74AUP1G07GW,125' and a3p['R5'][2] == 'RC0402FR-07560KL'
         assert 'Q1' in a3fitted and 'R3' not in a3p and a3p['Q1'][2] == 'SSM3K15ACT,L3F'
     else:
         require_pins(a3n, '/CLKREQ_N', {'J1.7', 'R3.1'}, exact=True)

@@ -265,18 +265,22 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if resistance(parts, ref) != ohm or parts[ref][0].split()[1:] != ['0.10%', '10ppm']:
                 raise ValueError(f'{ref}: incorrect small-lot resistor specification')
         mpns.update(SMALL_LOT_PARTS)
+    gated = aux_ramp and 'C173' in parts
+    if gated:
+        mpns.update(U7='74AUP1G07GW,125', R5='RC0402FR-07560KL')
+        if {'U7', 'C5', 'R4', 'R5'} & dnp:
+            raise ValueError('Incomplete PERST# assembly')
     for ref, mpn in mpns.items():
         value, _, fitted_mpn = parts[ref]
         if (fitted_mpn or value) != mpn:
             raise ValueError(f'{ref}: expected {mpn}, observed {fitted_mpn or value}')
-    gated = aux_ramp and 'C173' in parts
     if gated and ('R3' in parts or 'Q1' in dnp or parts.get('Q1', ('', '', ''))[2] != 'SSM3K15ACT,L3F'):
         raise ValueError('Incorrect open-drain CLKREQ assembly')
     if not {'R1', 'R2'} <= dnp or any(ref in dnp for ref in ('C1', 'C2', 'C3', 'C4', 'R3')):
         raise ValueError('A3 requires fitted coupling capacitors and CLKREQ circuit, with R1/R2 unpopulated')
     if any(parts[ref][0].split()[0] != '100n' for ref in ('C1', 'C2', 'C3', 'C4')):
         raise ValueError('A3 expects 100 nF for each data TX and reference clock coupling capacitor')
-    for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 100000,
+    for ref, expected in {'R1': 49.9, 'R2': 49.9, 'R3': 0, 'R4': 4700, 'R5': 560000 if gated else 100000,
                           'R13': 3920, 'R15': 10000, 'R20': 10000, 'R23': 4700,
                           'R116': 91000, 'R117': 100000, 'R118': 100000, 'R119': 100000,
                           'R167': 180000 if ntc else 100000}.items():
@@ -288,7 +292,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
     if gated:
         expected['/CLKREQ_N'] = 'J1.7 Q1.3'
         expected['GND'] = expected['GND'].replace('R3.2 ', 'Q1.2 ', 1)
-        expected['SLOT_3V3'] = 'Q1.1 J1.2 J1.24 J1.39 J1.41 J1.52 C134.1 U33.3 U33.5 R134.1'
+        expected['IO_1V8'] = expected['IO_1V8'].replace('U7.5 ', '')
+        expected['SLOT_3V3'] = 'U7.5 C5.1 Q1.1 J1.2 J1.24 J1.39 J1.41 J1.52 C134.1 U33.3 U33.5 R134.1'
     if aux_ramp:
         if not ntc or not aux_trim or small_lot or dnp.intersection({'U46', 'C172', 'R183', 'R14'}):
             raise ValueError('Ramp trial requires the complete NTC AUX assembly')
@@ -401,7 +406,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if aux_ramp and adjustable and ref == 'C144':
                 mpn, pf = 'GRM1555C1H221FA01D', 220
                 if parts[ref][0] != '220p C0G 1%':
-                    raise ValueError('Check U43 RT population for R4.9')
+                    raise ValueError('Check U43 RT population for R4.10')
             if aux_ramp and ref == 'C147':
                 mpn, pf = 'GRM1555C1H102GA01D', 1000
                 if parts[ref][0] != '1n 50V C0G 2%':

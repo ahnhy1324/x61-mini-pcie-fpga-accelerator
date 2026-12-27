@@ -1,4 +1,4 @@
-"""Screen R4.9 PG delay and B1.12 contact network. The ramp model is an extrapolation."""
+"""Screen R4.10 PG delay and B1.12 contact network. The ramp model is an extrapolation."""
 
 import json
 import math
@@ -143,7 +143,7 @@ def phase_current(files, rig, power, *, ct=None, jp1=None, c24_uF=None, limit_A=
         )
         for name, ns in groups.items()
     }
-    assert banks == {"IO": 62.6, "CORE": 182.4, "U5": 20, "U46": 25.6}
+    assert banks == {"IO": 62.5, "CORE": 182.4, "U5": 20, "U46": 25.6}
     if c24_uF is not None:
         assert c24_uF == 10 and cap_uF(parts["C24"][0]) == 15 and ("C24","1") in nets["SERDES_2V5"]
         banks["U46"] += c24_uF - 15

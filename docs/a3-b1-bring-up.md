@@ -1,9 +1,11 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-**현재 시험 조합은 [A3 NTC-RAMP R4.9와 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.9에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
+**현재 시험 조합은 [A3 NTC-RAMP R4.10과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.10에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
+
+**리셋 입력부터 확인한다.** [J1.22와 U7 검사](manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계)에서 TP2(B1)와 R4.2(A3)를 구분한다. R4.10의 U7은 슬롯 전원에서 동작한다. USB 단독에서는 R4가 FPGA 쪽 리셋을 해제할 수 있으므로 외부 프로그래밍만 한다.
 
 1. 기본 C144 220 pF, C173 10 nF와 R173 57.6 kΩ에서 시작한다. C18.1과 TP10은 U46의 입력과 출력이다. U5 PG, C172.1, U46.10과 함께 관측한다. C23·C24 실효용량과 100 ns 부하 제거는 별도 측정한다.
-2. [R4.9 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
+2. [R4.10 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
 3. [기동 비교용 100 pF와 8.2 nF](../review/index.html#r46-trial)는 별도 시험이다. 기존 JP1 전압 하한에서 501.47 mA이므로 기본 실장과 섞지 않는다. U43이 감시하는 네 레일의 안정 시간과 C18 기동 순서를 확인한다. R173 조정은 따로 진행한다.
 
 ## 이전 기판별 비교 기록
@@ -166,8 +168,8 @@ python3 scripts/check_a3_pcie_startup.py assess mini.csv mini-results.json
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.11과 B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
-| `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. A3의 R3 스트랩이 이미 LOW면 power-valid 시점 또는 앞서 관측한 LOW 시점을 기록한다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.12·B1.11·B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
+| `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. R4.10은 Q1으로 요청한다. 접점 전원 유효 시각과 J1.7의 실제 LOW 시각을 따로 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 
 모든 시간은 동일한 트리거를 기준으로 **ms** 단위를 사용한다. `interval_error_ms`에는 샘플 시간, 프로브 채널 보정 오차와 임계값 판독을 합친 **시간차 오차 상한**을 기록한다. `capture`에는 원본 파형 식별자를, `enumerated`에는 첫 스캔 결과 `yes` 또는 `no`를 기록한다. `profile`은 `x61_mini_a3`, `b1_mini_a3`, `b1_mini_reference`, `b1_cem_reference` 중 하나다. `cycle`은 `cold`, `power_cycle`, `brownout`, `thermal_recovery`, `warm`을 사용한다. brownout과 열 복귀에서는 실제로 전원까지 떨어졌는지 남기고, 계속 유효했던 공급은 원래 기준 시점을 사용한다.

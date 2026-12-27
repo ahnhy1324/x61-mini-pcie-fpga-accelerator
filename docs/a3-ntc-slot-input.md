@@ -1,6 +1,6 @@
 # A3 NTC 슬롯 입력과 저전압 복귀
 
-이 페이지의 전원 계산 대상은 NTC 초도판과 B1.11이다. [현행 R4.9·B1.12 기동 검토](manufacturing/a3-ntc-r4.md)와 [M1.1의 52핀 대조표](../review/x61-cn10-m1/Contacts.csv)를 함께 확인한다.
+이 페이지의 전원 계산 대상은 NTC 초도판과 B1.11이다. [현행 R4.10·B1.12 기동 검토](manufacturing/a3-ntc-r4.md)와 [M1.1의 52핀 대조표](../review/x61-cn10-m1/Contacts.csv)를 함께 확인한다.
 
 **독립 지그의 첫 시험은 JP1 납땜 랜드에서 3.35 V ±1%로 시작한다.** B1.11의 R7 실측 전류는 전원 설정 오차를 포함해 0.50 A 이하로 제한한다. 카드의 USB-C는 분리한다. X61에서 39·41번을 확인하기 전에는 2·24·52만 양전원으로 취급한다. 세 접점의 정적 복귀 여유는 아래 가정에서 47.2 mV다. 닫힌 X61의 온도와 실제 전압·기동·열거는 미측정이다. [조건별 전압·전류 보기](../review/index.html#ntc-slot) · [계산 데이터](data/a3-ntc-slot-input.json) · [기동 시험](a3-b1-bring-up.md#x61-슬롯-전압-강하와-복귀)
 
@@ -13,7 +13,7 @@
 | 2·24·52 | VCC3WAN 공통. 24번의 3.3VAUX 표기에도 같은 전원으로 연결된다. |
 | 39·41 / 37·43 | 도면의 Akita 옵션 3.3 V / GND. A3의 양전원 다섯 핀은 카드에서 서로 연결된다. M1.1에서 37·39·41·43번의 용도와 무전원 연속성, 전압을 확인한다. 다른 전원이나 신호가 있거나 판별이 안 되면 삽입을 보류한다. |
 | 33·31 / 25·23 | 호스트 TX+/−는 U1 Y5/Y6에 직접 연결된다. 호스트 RX+/−는 C1/C2를 거쳐 W4/W5로 이어진다. |
-| 13·11 / 7 / 22 | REFCLK+/−는 C3/C4 후 Y11/Y12로 간다. R1·R2는 DNP다. 초도판의 R3, R4.9의 Q1으로 CLKREQ#를 내리고 PERST#는 U7.2에서 받는다. |
+| 13·11 / 7 / 22 | REFCLK+/−는 C3/C4 후 Y11/Y12로 간다. R1·R2는 DNP다. 초도판의 R3, R4.10의 Q1으로 CLKREQ#를 내리고 PERST#는 U7.2에서 받는다. |
 
 [공개 Wistron 06216-1 회로도 42쪽](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)의 CN10, [23쪽 ICH8-M](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=23), [18쪽 U67](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=18)을 기준으로 했다. CN10.7의 CLKREQ_ROBSON과 WWAN REFCLK의 SRC0 경로가 다르다. CLKREQ#가 LOW인 것만으로 REFCLK 유효를 판정하지 않는다. [M1과 TP85·TP87 측정](manufacturing/x61-cn10-probe.md) 후 대상 X61의 실제 FRU와 BIOS에서 확인한다.
 

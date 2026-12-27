@@ -1,4 +1,4 @@
-"""Matched four-capacitor experiment on a populated R4.9, never a release BOM."""
+"""Matched four-capacitor experiment on a populated R4.10, never a release BOM."""
 
 import io
 import json

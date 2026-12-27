@@ -30,20 +30,20 @@
   "measured_X61_FRU": null,
   "mouth": [
     {
-      "ref": "R5",
+      "ref": "Q1",
       "face": "top",
       "x_mm": [
-        121.475,
-        122.525
+        104.75,
+        105.8
       ],
-      "modeled_body_start_mm": 4.9,
-      "inspection_body_start_mm": 4.875,
-      "footprint_start_mm": 4.655,
+      "modeled_body_start_mm": 5.265,
+      "inspection_body_start_mm": 5.265,
+      "footprint_start_mm": 5.065,
       "lower_lip_depth_limit_by_angle_mm": null,
       "cam_setback_mm": {
-        "Cu": 4.83,
-        "Mask": 4.83,
-        "Paste": 4.83
+        "Cu": 5.29,
+        "Mask": 5.29,
+        "Paste": 5.29
       }
     },
     {
@@ -177,13 +177,13 @@
     "RC0402FR-074K7L": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-074K7L",
     "RC0402FR-07100KL": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL",
     "LFE5UM-25F-8BG381C": "https://www.latticesemi.com/api/document/download?id=213#page=121",
+    "TPS3895ADRYR": "https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33",
     "SN74HCS08PWR": "https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=30",
     "CL21A475KOCLRNC": "https://weblib.samsungsem.com/mlcc/mlcc-ec-data-sheet.do?partNumber=CL21A475KOCLRN",
     "CL21A226MOCLRNC": "https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21A226MOCLRNC_Spec.pdf#page=1",
     "TLV1812DSGR": "https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48",
     "TPS3897ADRYR": "https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=32",
-    "NCU15WF104F6SRC": "https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en#page=6",
-    "TPS3895ADRYR": "https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33"
+    "NCU15WF104F6SRC": "https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en#page=6"
   },
   "stations": [
     {
@@ -2519,17 +2519,6 @@
       "basis": "Envelope of STEP and oriented package drawing"
     },
     {
-      "ref": "R5",
-      "face": "top",
-      "x0_mm": 121.475,
-      "x1_mm": 122.525,
-      "s0_mm": 4.875,
-      "s1_mm": 5.425,
-      "projection_from_laminate_mm": 0.485,
-      "inspection_gap_from_laminate_mm": 0.685,
-      "basis": "Envelope of STEP and oriented package drawing"
-    },
-    {
       "ref": "Q1",
       "face": "top",
       "x0_mm": 104.75,
@@ -2538,6 +2527,17 @@
       "s1_mm": 5.915,
       "projection_from_laminate_mm": 0.485,
       "inspection_gap_from_laminate_mm": 0.685,
+      "basis": "STEP bounds"
+    },
+    {
+      "ref": "R5",
+      "face": "top",
+      "x0_mm": 112.48,
+      "x1_mm": 112.98,
+      "s0_mm": 5.71,
+      "s1_mm": 6.71,
+      "projection_from_laminate_mm": 0.435,
+      "inspection_gap_from_laminate_mm": 0.635,
       "basis": "STEP bounds"
     },
     {
@@ -2550,17 +2550,6 @@
       "projection_from_laminate_mm": 0.585,
       "inspection_gap_from_laminate_mm": 0.785,
       "basis": "STEP bounds"
-    },
-    {
-      "ref": "R4",
-      "face": "top",
-      "x0_mm": 121.475,
-      "x1_mm": 122.025,
-      "s0_mm": 6.125,
-      "s1_mm": 7.175,
-      "projection_from_laminate_mm": 0.485,
-      "inspection_gap_from_laminate_mm": 0.685,
-      "basis": "Envelope of STEP and oriented package drawing"
     },
     {
       "ref": "C114",
@@ -2726,6 +2715,17 @@
       "projection_from_laminate_mm": 0.585,
       "inspection_gap_from_laminate_mm": 0.785,
       "basis": "STEP bounds"
+    },
+    {
+      "ref": "R4",
+      "face": "top",
+      "x0_mm": 101.125,
+      "x1_mm": 102.175,
+      "s0_mm": 10.955,
+      "s1_mm": 11.505,
+      "projection_from_laminate_mm": 0.485,
+      "inspection_gap_from_laminate_mm": 0.685,
+      "basis": "Envelope of STEP and oriented package drawing"
     },
     {
       "ref": "U1",
@@ -3654,7 +3654,7 @@
       75.47
     ]
   ],
-  "revision": "A3 NTC R4.9",
+  "revision": "A3 NTC R4.10",
   "probe_revision": "M1.1",
   "assembly": {
     "source_rfq": "A3-NTC-RAMP-R4.zip",
@@ -3676,12 +3676,12 @@
         "body_xy": {
           "nearest": [
             [
-              4.9,
-              "R5"
-            ],
-            [
               5.265,
               "Q1"
+            ],
+            [
+              5.71,
+              "R5"
             ],
             [
               6.05,
@@ -3693,12 +3693,12 @@
         "assembly": {
           "nearest": [
             [
-              4.655,
-              "R5"
-            ],
-            [
               5.065,
               "Q1"
+            ],
+            [
+              5.255,
+              "R5"
             ],
             [
               5.615,
@@ -3710,12 +3710,12 @@
         "courtyard": {
           "nearest": [
             [
-              4.685,
-              "R5"
-            ],
-            [
               5.095,
               "Q1"
+            ],
+            [
+              5.285,
+              "R5"
             ],
             [
               5.645,
@@ -4095,12 +4095,12 @@
       "R120"
     ],
     "F_Mask": [
-      4.83,
-      "R5"
+      5.29,
+      "Q1"
     ],
     "F_Paste": [
-      4.83,
-      "R5"
+      5.29,
+      "Q1"
     ]
   },
   "inspection_STEP_solids_reimported": 295

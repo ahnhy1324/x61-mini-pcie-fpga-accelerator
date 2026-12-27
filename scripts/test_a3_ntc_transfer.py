@@ -1,4 +1,4 @@
-"""R4.9 quantitative hardware checks. All boot samples below are synthetic fixtures."""
+"""R4.10 quantitative hardware checks. All boot samples below are synthetic fixtures."""
 
 import csv
 import json

@@ -1,4 +1,4 @@
-"""Cross-check assembled A3 R4.9 against M1.1 and generate host inspection files."""
+"""Cross-check assembled A3 R4.10 against M1.1 and generate host inspection files."""
 
 import argparse
 import json
@@ -41,7 +41,7 @@ def setbacks(report):
                         if isinstance(o, Flash) and o.attrs.get(".C") != ("J1",)
                     ]
                     nearest = min(candidates)
-                    assert nearest == ((5.795, "R120") if side == "B" else (4.83, "R5"))
+                    assert nearest == ((5.795, "R120") if side == "B" else (5.29, "Q1"))
                     report.setdefault("nearest_nonfinger_mm", {})[
                         side + "_" + layer
                     ] = nearest
@@ -53,7 +53,7 @@ def setbacks(report):
                         and (obj.attrs.get(".P") or obj.attrs.get(".C") or [""])[0]
                         == ref
                     ]
-                    assert len(pads) == (14 if ref == "U22" else 2)
+                    assert len(pads) == {"U22": 14, "Q1": 3}.get(ref, 2)
                     assert all(obj.polarity_dark for obj in pads)
                     distance = min(obj.bounding_box(MM)[0][1] for obj in pads) - tip
                     row.setdefault("cam_setback_mm", {})[layer] = round(distance, 6)
@@ -72,7 +72,7 @@ def build(kicad_python):
         data = folder / "fit.json"
         q = analyze(kicad_python, data, engineering_package=CARD)
         report = examine(folder, CARD, data)
-        report["revision"] = "A3 NTC R4.9"
+        report["revision"] = "A3 NTC R4.10"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))[
             "revision"
         ]

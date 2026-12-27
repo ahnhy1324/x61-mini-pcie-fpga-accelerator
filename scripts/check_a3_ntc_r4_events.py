@@ -1,4 +1,4 @@
-"""Cross-check B1.12 reset and R4.9 configuration markers against the actual synchronized cold-start capture."""
+"""Cross-check B1.12 reset and R4.10 configuration markers against the actual synchronized cold-start capture."""
 
 import argparse
 import csv
@@ -37,7 +37,7 @@ FIELDS = [
 def assess(row, capture):
     """All channels on the same timebase. Keep the 100 ms design target distinct from actual PERST."""
     if set(row) != set(FIELDS) or any(row[k] is None for k in FIELDS):
-        raise ValueError("Invalid R4.9 event columns")
+        raise ValueError("Invalid R4.10 event columns")
     if not row["source_trace"].strip() or not row["capture_csv"].strip():
         raise ValueError(
             "Provide both the original scope trace name and capture CSV name"
@@ -189,7 +189,7 @@ def run(path):
     with path.open(newline="", encoding="utf-8-sig") as stream:
         data = csv.DictReader(stream, strict=True)
         if data.fieldnames != FIELDS:
-            raise ValueError("Use the R4.9 events CSV with both TP2 and both J1 markers")
+            raise ValueError("Use the R4.10 events CSV with both TP2 and both J1 markers")
         for row in data:
             name = row["capture_csv"]
             if not name or Path(name).name != name:

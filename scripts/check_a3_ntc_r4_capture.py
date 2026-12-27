@@ -228,7 +228,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, four=False, 
         "precharge_us": vin_us,
         "minimum_precharge_us": MIN_PRECHARGE_US,
         "max_V": high,
-        "scope": "R4.9 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.10 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

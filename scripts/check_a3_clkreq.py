@@ -31,9 +31,15 @@ def changes(old, new):
     assert before.pop("R3")["MPN"] == "RC0402FR-070RL"
     q = after.pop("Q1")
     assert q["MPN"] == q["Quote MPN"] == PART[2] and not q["DNP"] and q["Manufacturer"] == "Toshiba"
-    assert before == after
+    from check_a3_perst import reset_supply
+    assert before.keys() == after.keys()
+    assert {k for k in before if before[k] != after[k]} == {"R5", "U7"}
+    assert after["R5"]["MPN"] == "RC0402FR-07560KL" and after["U7"]["MPN"] == "74AUP1G07GW,125"
     nets, parts = read_netlist(io.BytesIO(old.read("Checks/net.xml")))
     replace_strap(nets)
+    reset_supply(nets)
+    parts["U7"] = ("74AUP1G07GW", parts["U7"][1], "74AUP1G07GW,125")
+    parts["R5"] = ("560k", parts["R5"][1], "RC0402FR-07560KL")
     assert parts.pop("R3")[0] == "0"
     parts["Q1"] = PART
     assert (nets, parts) == read_netlist(io.BytesIO(new.read("Checks/net.xml")))
@@ -62,12 +68,15 @@ def compare(z):
     drills = drill_data(z)
     top = copper_objects(z, "F")
     with ZipFile(io.BytesIO(subprocess.check_output(["git", "show", BASE]))) as old:
-        assert changes(old, z) == set()
+        assert changes(old, z) == {"R4", "R5", "U7"}
         old_drills = drill_data(old)
         old_top = copper_objects(old, "F")
     a, b = holes(old_drills), holes(drills)
-    assert not a - b and a.total() == 657
-    assert (b - a) == Counter({(True, 104.875, -116.065, 105.025, -115.915, 0.017668): 1}), b - a
+    from check_a3_perst import bore_changes
+    gone, added = bore_changes()
+    assert a.total() == 657 and a - b == gone
+    added[(True, 104.875, -116.065, 105.025, -115.915, 0.017668)] += 1
+    assert b - a == added, b - a
     via = Point(104.95, -115.99)
     assert any(net(o) == "GND" and isinstance(o, Flash) and via.distance(Point(o.x, o.y)) < 1e-6 for o in top)
     step = json.loads(z.read("Checks/step-check.json"))["parts"]["Q1"]
@@ -92,8 +101,8 @@ def compare(z):
     inner = copper_objects(z, "In5")
     gap = min(shape(o).distance(via) for o in inner if net(o) == "USB_AUX3V3") - 0.195
     assert gap >= 0.16, gap
-    result = {"revision": "R4.9", "replaced": "R3", "Q1": PART[2], "pins": slots,
-              "common_bom_cpl_unchanged": 293, "unchanged_holes": a.total(), "new_GND_via_mm": [104.95, 115.99, 0.15],
+    result = {"revision": "R4.10", "replaced": "R3", "Q1": PART[2], "pins": slots,
+              "common_bom_cpl_unchanged": 290, "unchanged_holes": (a & b).total(), "new_GND_via_mm": [104.95, 115.99, 0.15],
               "min_GND_via_to_In5_USB_AUX3V3_mm": round(gap, 5), "Q1_STEP": step,
               "CST3_matching_Cu_Mask_Paste_Stencil": 3, "J1_7_straight_mm": 4.24,
               "measure_at_edge": {"IOL_mA": 4, "VOL_max_V": 0.4, "ILKG_abs_max_uA": 50,
@@ -120,7 +129,7 @@ def diagram(views):
     clip = box(103.20, -117.90, 106.85, -114.92)
     for i, (objects, holes) in enumerate(views):
         x = 26 + i*585
-        label(x, 85, ["R4.8    R3  ·  0 Ω 고정 접지", "R4.9    Q1  ·  슬롯 전원으로 구동"][i], 21, weight=700)
+        label(x, 85, ["R4.8    R3  ·  0 Ω 고정 접지", "R4.10    Q1  ·  슬롯 전원으로 구동"][i], 21, weight=700)
         out.append(f'<rect x="{x}" y="103" width="561" height="422" rx="10" fill="#102c40"/>')
         def plot(g, color):
             for p in pieces(g.intersection(clip)):
@@ -138,6 +147,6 @@ def diagram(views):
             label(x+u,v,t,16,"#102c40",700)
         label(x+285,494,"J1.7",16,"#ffce71",700)
         label(x,560,["슬롯 전원이 꺼져도 R3을 통해 LOW 유지", "G → SLOT_3V3     S → GND     D → J1.7"][i],18,weight=700)
-        label(x,586,["기존 홀 657개 유지", "접지 비아 1개 추가   ·   방전과 누설은 실측 필요"][i],16)
+        label(x,586,["이전판 홀과 슬롯 657개", "접지 비아 1개 추가   ·   방전과 누설은 실측 필요"][i],16)
     out.append("</svg>")
     return "".join(out).encode("utf8")

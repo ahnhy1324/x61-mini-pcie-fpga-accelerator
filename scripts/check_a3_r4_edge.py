@@ -158,19 +158,23 @@ def compare(package=ZIP):
     with ZipFile(io.BytesIO(prior)) as old, ZipFile(package) as new:
         a, pos_a, drill_a = details(old)
         b, pos_b, drill_b = details(new)
-        assert [a["revision"], b["revision"]] == ["R4.6", "R4.9"]
+        assert [a["revision"], b["revision"]] == ["R4.6", "R4.10"]
         from check_a3_clkreq import changes
 
-        assert changes(old, new) == TAGS | {"R171", "R25"}
+        assert changes(old, new) == TAGS | {"R171", "R25", "R4", "R5", "U7"}
         left, right = geometry(drill_a), geometry(drill_b)
         gone = sorted(x[:5] for x in (left - right).elements())
         moved = sorted(x[:5] for x in (right - left).elements())
-        removed, *rest = gone
-        assert rest == [(True, 111.275, -111.625, 111.425, -111.475), (True, 112.425, -112.66, 112.575, -112.51)]
-        added, *rest = moved
-        assert rest == [(True, 104.875, -116.065, 105.025, -115.915), (True, 111.525, -111.625, 111.675, -111.475), (True, 112.425, -112.525, 112.575, -112.375)]
-        assert removed[:5] == (True, 103.175, -114.3, 103.325, -114.15)
-        assert added[:5] == (True, 103.175, -114.257, 103.325, -114.107)
+        from check_a3_perst import bore_changes
+        minus, plus = bore_changes(114.225)
+        removed = (True, 103.175, -114.3, 103.325, -114.15)
+        added = (True, 104.565, -114.225, 104.715, -114.075)
+        assert removed in gone and added in moved
+        assert gone == sorted([v[:5] for v in minus] + [
+            (True, 111.275, -111.625, 111.425, -111.475), (True, 112.425, -112.66, 112.575, -112.51)])
+        assert moved == sorted([v[:5] for v in plus] + [
+            (True, 104.875, -116.065, 105.025, -115.915), (True, 111.525, -111.625, 111.675, -111.475),
+            (True, 112.425, -112.525, 112.575, -112.375)])
         assert a["unmodified_fast_segments"] == b["unmodified_fast_segments"] == 188
         assert a["setback_mm"] == {"R22": 5.63, "R120": 5.63}
         assert b["setback_mm"] == {"R22": 6.035, "R120": 5.795}

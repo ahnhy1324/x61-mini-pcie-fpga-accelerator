@@ -175,7 +175,7 @@ def examine(folder, package=SOURCE, fit_path=FIT):
                       'limits_xyz_mm': [round(v, 6) for v in (x0, y0, z0, x1, y1, z1)]}
     pivot = (bottom+top)/2
     mouth = []
-    for ref in MOUTH:
+    for ref in (("Q1", *MOUTH[1:]) if "Q1" in parts else MOUTH):
         x0, y0, z0, x1, y1, z1 = parts[ref]['limits_xyz_mm']
         section = (y0-tip_y, y1-tip_y, z0, z1)
         mouth.append({'ref': ref, 'face': parts[ref]['face'], 'x_mm': [x0, x1],

@@ -68,15 +68,15 @@ def design(root, files):
 
         lands = {r for r, p in bom.items() if p["Quote MPN"].startswith(("GRM", "GRT", "GJM"))} | {"C166"}
         assert len(lands) == 110 and len(changed) == 192
-        assert changed - lands == {"R14"} | {r for r in bom if not bom[r]["MPN"] and r not in lands}
+        assert changed - lands == {"R14", "U7", "R5"} | {r for r in bom if not bom[r]["MPN"] and r not in lands}
         assert {r for r in old_parts if parts[r][1] != old_parts[r][1]} <= lands
         assert bom["U11"]["Quote MPN"] == "FT232HQ"
         bom["U11"]["Quote MPN"] = "FT232HQ-REEL"
         for r, row in bom.items():
-            if r not in {"C24", "C144", "C147", "C167", "R14"}:
+            if r not in {"C24", "C144", "C147", "C167", "R14", "R5", "U7"}:
                 assert row["Quote MPN"] == parts[r][2], r
         assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {
-            "R14",
+            "R14", "R5", "U7",
             "C24",
             "C144",
             "C147",
@@ -101,6 +101,8 @@ def design(root, files):
         from check_a3_clkreq import replace_strap
 
         replace_strap(expected)
+        from check_a3_perst import reset_supply
+        reset_supply(expected)
         expected["PG_AUX"].remove(("R183", "1"))
         expected["PG_AUX"].add(("U47", "3"))
         expected["/filters/AUX_GATE"] = {("U47", "4"), ("U46", "10")}
@@ -121,7 +123,7 @@ def design(root, files):
             ":" + positions[ref]["Package"]
         )
         if ref not in {"C17", "C18"} | (
-            {"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else set()
+            {"C32", "R4", "R5", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else set()
         ):
             assert all(row[k] == positions[ref][k] for k in ("PosX", "PosY", "Rot", "Side")), ref
     assert {r for r in cpl if cpl[r] != positions[r]} == (lands & changed & cpl.keys()) | {
@@ -129,7 +131,7 @@ def design(root, files):
         "C18",
         "C24",
         "C147",
-    } | ({"R14", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else {"R180"})
+    } | ({"R14", "R4", "R5", "U7", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else {"R180"})
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
         part = board.FindFootprintByReference(ref)
@@ -244,7 +246,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 652 if stats["net_count"] == 434 else 659
+    count = 648 if stats["net_count"] == 434 else 659
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
@@ -331,7 +333,7 @@ def package(root):
     )
     assert (
         details["npth"] == 2
-        and details["barrel_contacts"] == {8: 656 if expected[0] == 434 else 663}
+        and details["barrel_contacts"] == {8: 652 if expected[0] == 434 else 663}
         and all(s[2] for s in details["pads_over_bores"])
     )
     stats.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=details)
@@ -341,7 +343,7 @@ def package(root):
     if stats["net_count"] == 434:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.9"
+        stats["pcb_revision"] = "R4.10"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -433,7 +435,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.9"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.10"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)

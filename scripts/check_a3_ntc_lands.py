@@ -70,6 +70,8 @@ def compare(root, files):
         assert new_pos.keys() - old_pos.keys() == {"U47", "C174", "Q1"} and len(new_pos) == 294
         moved = {k: v for k, v in new_pos.items() if old_pos.get(k) != v}
         assert moved == {
+            "R4": ("101.650000", "-109.720000", "top", "0.000000"),
+            "R5": ("112.730000", "-114.740000", "top", "90.000000"),
             "Q1": ("105.275000", "-115.360000", "top", "0.000000"),
             "C32": ("119.050000", "-78.660000", "bottom", "-90.000000"),
             "C172": ("119.840000", "-80.580000", "bottom", "180.000000"),
@@ -98,6 +100,8 @@ def compare(root, files):
         from check_a3_clkreq import replace_strap
 
         replace_strap(expected)
+        from check_a3_perst import reset_supply
+        reset_supply(expected)
         assert nets == expected
         from check_a3_ntc_spi import drill_changes
 
@@ -131,7 +135,7 @@ def compare(root, files):
             if old:
                 old_side, oo, _ = old[i - 1]
                 assert old_side == face and oo.attrs[".P"][:2] == (ref, pin)
-                old_net = "/filters/AUX_GATE" if (ref, pin) == ("C172", "1") else p.GetNetname()
+                old_net = {("C172", "1"): "/filters/AUX_GATE", ("C5", "1"): "IO_1V8"}.get((ref, pin), p.GetNetname())
                 assert oo.attrs[".N"] == (old_net,)
             assert math.dist((x, -y), (o.x, o.y)) < 0.000002
             extent = [poly.bounds[j + 2] - poly.bounds[j] for j in (0, 1)]
@@ -173,7 +177,7 @@ def compare(root, files):
             a, b = [sorted(result[r, "Cu"], key=lambda v: v[1].attrs[".P"][1])[j][1] for r in (x, y)]
             assert abs(a.y - b.y) < 0.000002 and abs(b.x - a.x - 1.25) < 0.000002
     report = {
-        "revision": "R4.9",
+        "revision": "R4.10",
         "references": len(refs),
         "added": ["C174"],
         "changed": sum(r["changed"] for r in rows),
@@ -206,7 +210,7 @@ def drawing(before, after, rows):
     text(26, 42, "커패시터 패드와 스텐실", 28, 700)
     text(466, 40, "거버 X2   /   같은 배율, 카드 위에서 본 방향", 18)
     text(909, 40, "■  R4.1", 19, 700, "#984400")
-    text(1037, 40, "■  R4.9", 19, 700, "#08786c")
+    text(1037, 40, "■  R4.10", 19, 700, "#08786c")
     text(1162, 40, "⋯  스텐실", 18)
     for i, (refs, label) in enumerate(
         [

@@ -70,7 +70,7 @@ class ContactFit(unittest.TestCase):
                 (probe_group,) = [v for v in pn.values() if pin in v]
                 (net,) = [k for k, v in cn.items() if pin in v]
                 self.assertEqual(
-                    row["A3 R4.9 net"],
+                    row["A3 R4.10 net"],
                     "NC" if net.startswith("unconnected-") else net.lstrip("/"),
                 )
                 if row["M1.1 conductor"] == "NC":
@@ -79,7 +79,7 @@ class ContactFit(unittest.TestCase):
                     self.assertEqual(probe_group, {pin, (row["M1.1 conductor"], "1")})
             self.assertEqual(
                 [
-                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.9 net"])
+                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.10 net"])
                     for r in rows
                     if r["Akita option"]
                 ],
@@ -98,13 +98,13 @@ class ContactFit(unittest.TestCase):
             cam = json.loads(card.read("Checks/RAMP-checks.json"))
             self.assertEqual(edge["new"]["revision"], cam["pcb_revision"])
             self.assertEqual(edge["new"]["routing"], cam["routing"])
-            self.assertEqual(edge["unchanged_holes"], 654)
+            self.assertEqual(edge["unchanged_holes"], 649)
             self.assertEqual(cam["copper"]["unprobed_islands"], 0)
             self.assertEqual([edge[k]["io_segments"] for k in ("old", "new")], [15, 5])
             self.assertEqual(edge["new"]["unmodified_fast_segments"], 188)
-            self.assertEqual(cam["routing"]["below_100um"], 226)
+            self.assertEqual(cam["routing"]["below_100um"], 225)
         self.assertEqual(fit["nearest_nonfinger_mm"]["B_Mask"], [5.795, "R120"])
-        self.assertEqual(fit["nearest_nonfinger_mm"]["F_Mask"], [4.83, "R5"])
+        self.assertEqual(fit["nearest_nonfinger_mm"]["F_Mask"], [5.29, "Q1"])
         self.assertEqual(fit["shared_gold_finger_flashes"], 52)
         self.assertEqual(fit["shared_mounting_NPTHs"], 2)
         self.assertEqual(fit["shared_contact_edge_CAM_segments"], 13)

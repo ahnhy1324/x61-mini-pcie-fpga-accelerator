@@ -109,7 +109,7 @@ def windows(power, r4=False):
 def compare(rig, *, candidate=None, capacitors=None):
     if candidate:
         report, copper = candidate
-        assert report["revision"] == "NTC-RAMP-R4.9"
+        assert report["revision"] == "NTC-RAMP-R4.10"
     else:
         with ZipFile(RAMP) as z:
             copper = json.loads(z.read("Checks/trial-input.json"))
