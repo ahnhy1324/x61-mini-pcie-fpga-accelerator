@@ -431,6 +431,9 @@ def package(folder, cli, python):
     files["Review/B1.12-top.png"] = render(folder, cli)
     files["Verification/startup-events.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Verification/check_b1_12_events.py"] = (ROOT / "scripts/check_b1_12_events.py").read_bytes()
+    from package_b1_p2c import P2, additions
+    with ZipFile(P2) as card, ZipFile(BytesIO(zip_bytes(files))) as bench:
+        files.update(additions(card, bench))
     files["START-HERE.md"] = DOC.read_bytes().split(b"<!-- online -->")[0]
     blob = zip_bytes(files)
     with ZipFile(BytesIO(blob)) as z:

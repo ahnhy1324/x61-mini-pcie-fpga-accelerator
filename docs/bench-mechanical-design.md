@@ -1,6 +1,47 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-현행 B1.11 통합 실장과 B1.10 리셋 대조군의 Mini 조립에는 A3 NTC 초도판을 사용한다. 조립 모델의 부품 286개를 견적 ZIP의 실장 좌표 목록과 대조했다. [A3 NTC 카드 단독 STEP·실장 자료](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
+## 현재 조립 · B1.12 + A3 R4.10-P2C
+
+[통합 검토](../review/index.html#p2-bench) · [Mini 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini.step.zip) · [CEM 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem.step.zip) · [명목 치수](../review/b1-cem-release-timer/b1-12-assembly/mechanics.json) · [핑거와 소켓 교차 검사](../review/b1-cem-release-timer/b1-12-assembly/fit-check.json)
+
+| JH1 + JM1 · Mini | JH2 + JC1 · 일반 PCIe |
+|---|---|
+| ![P2C 장착](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini-oblique.png) | ![Pi를 옮긴 CEM 위치](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem-oblique.png) |
+| [상면](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini-top.png) · [3,702개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/mini-check.json) | [상면](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem-top.png) · [2,846개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/cem-check.json) |
+
+지그 133개, P2C 295개의 실장 참조를 CPL과 대조했다. 조립 STEP 두 개를 압축에서 다시 풀고 Open CASCADE에서 형상 유효성과 베이스·지그·Pi·카드 위치를 확인했다. Mini 카드 XY 범위는 베이스 기준 27~57 × 148~198.95 mm다. CEM에서는 P2C를 뺀다. 반투명 카드는 공간 예시다. 파란 FFC 경로는 39.0183 mm에 삽입 여유 합계 8 mm를 더했다. 케이블과 CEM 예시 카드는 STEP에서 제외했다. [Pi 5 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=6)에 맞춘 실제 FFC의 접점 방향·굽힘·삽입 깊이를 확인한다.
+
+### JM1과 H1·H2 높이 맞춤
+
+[TE 2041262-1 도면](https://www.te.com/en/product-2041262-1.html)의 소켓 모델은 접점과 하우징이 하나의 솔리드다. 기존 조립에서 PCB 하면을 지그 기준 4.35 mm로 놓으면 좌우 턱이 0.025 mm씩 기판과 겹치며 총 교차 체적은 2.2409 mm³다. **이번 시험 모델은 4.40 mm를 사용한다.** 이때 0.9488 mm 유전체 모델의 교차 체적은 0.8494 mm³다. 52개 교차부 각각의 외접 상자가 J1 양면 거버의 0.60 × 2.40 mm 핑거 안에 한 개씩 들어간다. 경계까지 최소 X 여유는 0.225 mm, Y 여유는 0.2276 mm다. 실제 접촉력은 이 수치에서 알 수 없다.
+
+| 카드 외곽 돌출 두께 | 받침 4.350 | 4.375 | 4.390 | 4.400 | 4.410 mm |
+|---|---:|---:|---:|---:|---:|
+| 0.9000 mm | 26 | 52 | 52 | 52 | 52 |
+| 1.0188 mm | 0 | 52 | 52 | 52 | 52 |
+| 1.1000 mm | 0 | 26 | 26 | 26 | 26 |
+
+숫자는 분리된 교차부가 대응 핑거에 온전히 들어간 수다. 표에서는 카드 외곽을 동일 두께로 가정해 Z만 바꾸었다. 실제 금도금·마스크의 국소 형상, 베벨, 접점 탄성, 솔더 높이와 PCB 휨은 제외했다. 1.10 mm의 4.40 mm 조건에서는 위쪽에 넓은 겹침이 두 곳 생긴다. 따라서 **1.10 mm 상한에서 장착 호환성은 확인되지 않았다.** 4.39~4.41 mm는 계산용 선별 범위다. 업체 공차 보증에 쓰지 않는다.
+
+1. 무전원에서 카드 접점부의 완성 두께를 재고 소켓에 넣는다. 곧게 내렸을 때 H1과 H2 위치에서 카드 하면과 지그 상면 사이 간격을 각각 측정한다. 손으로 누르거나 나사로 당기지 않는다.
+2. [선택 부품 목록](../review/b1-cem-release-timer/b1-12-assembly/supports/options.csv)의 Ø4.5 / Ø2.7 mm PEEK 받침 2개와 접착제 없는 절연 필름을 사용한다. [환형 DXF](../review/b1-cem-release-timer/b1-12-assembly/supports/H1-H2-annulus.dxf) · [받침 STEP](../review/b1-cem-release-timer/b1-12-assembly/supports/insulator.step) · [25 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-25um.step) · [50 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-50um.step) · [75 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-75um.step). 50 µm는 명목 조립용이고 75 µm는 두께가 부족한 받침의 보정용이다. 실제 높이를 재서 좌우 각 최대 한 장만 선택한다. 조립 STEP에서는 합산 높이 한 몸체로 표시한다.
+3. 받침이 맞지 않으면 선별하거나 높이를 다시 가공한다. 카드가 휘거나 걸리면 체결을 중단한다. 접촉 자국과 핑거 이탈, 키, 단락·도통을 확인한 후 전원을 연결한다. 이 지그의 받침은 X61 내부 장착 높이와 별개다.
+
+명목 최소 간격은 R120과 JM1 사이 1.368 mm, 카드 하단 부품과 지그 기판 사이 3.065 mm, H2 머리·와셔와 U30 사이 0.9462 mm다. U23과 R70의 솔리드 거리는 1.4342 mm다. R69와 H5의 거리 계산은 잘못된 접촉점을 반환해 두 외접 상자의 분리 하한 **26.2 mm 이상**으로 기록했다.
+
+재생성 시 저장소 루트에서 다음 명령을 실행한다. KiCad 9, Open CASCADE 및 VTK를 설치한 Python을 사용한다. 기존 ZIP과 카드 자체의 STEP을 입력으로 쓴다.
+
+```powershell
+python scripts/build_bench_mechanics.py --output build/p2c-m1 --carrier-pcb hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb --carrier-rfq review/b1-cem-release-timer/B1.12-MINI-DELAY.zip --card-rfq review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip
+foreach ($task in 'mini','cem','fit','supports') {
+    python scripts/check_b1_p2c_fit.py build/p2c-m1 $task
+    if ($LASTEXITCODE) { throw $task }
+}
+```
+
+## 이전 조립 이력과 공통 베이스
+
+이전 B1.11 통합 실장과 B1.10 리셋 대조군의 Mini 조립에는 A3 NTC 초도판을 사용한다. 조립 모델의 부품 286개를 견적 ZIP의 실장 좌표 목록과 대조했다. [A3 NTC 카드 단독 STEP·실장 자료](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip)
 
 캐리어 PCB, Raspberry Pi 5 한 대, 짧은 PCIe FFC, Mini Card 지지대와 일반 PCIe 카드 브래킷 클램프를 하나의 베이스에 배치했다. Pi는 시험 경로에 따라 **MINI 또는 CEM 고정 위치로 옮긴다**. 두 위치는92mm 떨어져 있고 각각의 JH 입력에50mm 이하 케이블로 연결한다. 카드·FFC 교체는 Pi와 DUT 전원을 모두 끈 상태에서 한다.
 
@@ -54,7 +95,7 @@ Mini 조립에서 A3와 JM1 사이의 최근접 실장품은 R120이며 명목 �
 | M3 슬라이딩 jaw | 6061-T6,40×15×30mm 소재,6mm 벽, M4 고정2개·M3 상부 slot | [STEP](../review/3d/bench-mechanics/jaw-M3.step) |
 | 캐리어 지지 | M3 female/female spacer10mm, 외경 또는 대변6mm,4개 | H3…H6 |
 | Pi 지지 | M2.5 spacer10mm, 외경5mm,4개를 선택 위치에 설치 | MINI-P1…P4 또는 CEM-P1…P4 |
-| Full-Mini 지지 | PEEK 또는 절연 spacer, 높이4.35±0.05·OD4.5·ID2.7mm,2개 | H1/H2, M2 관통 나사·절연 와셔·너트 |
+| Full-Mini 지지 | PEEK 또는 절연 spacer, Ø4.5 / Ø2.7 mm 2개, P2C의 명목 조립 높이 4.40 mm, 실물 선별 | H1/H2, M2 관통 나사·절연 와셔·너트 |
 | 바닥 받침 | M4 고정 rubber foot, 명목 높이8·외경12mm,4개 | F1…F4 |
 | 케이블 고정 | M3로 고정하는 strain-relief anchor | T1…T4; FFC stiffener/latch에는 하중을 걸지 않음 |
 
@@ -86,11 +127,11 @@ STEP의 PCB solid에서 반지름 1.35 mm 원통면을 추출해 네 고정홀�
 
 ## DUT 지지와 접근
 
-Full-Mini 지지는 JM1 기준 x=±12.1 mm, y=−48.05 mm의 H1/H2를 사용한다. TE 2041262-1의 카드 중심면은 캐리어 상면에서 명목 4.85 mm다. 1.00 mm 카드의 절반을 빼면 지지면 4.35 mm가 된다. 실제 카드를 먼저 삽입한 후 두 받침에 평행하게 내려앉는지 본다. 4.35±0.05 mm 받침은 첫 조립 기준이며, 소켓과 실장 높이 및 완성 카드 두께를 측정해 필요하면 받침 높이를 맞춘다. [TE 52극 소켓 치수표](https://static6.arrow.com/aropdfconversion/19ee360ad38c4606e8df1da0e81371830c05ff04/608253314291809608246538949622eng_ds_8-1773459-7_express_mini_card_qrg_0816.pdf#page=3) · [Mini Card 기구 규격 그림 2-3 및 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=15)
+Full-Mini 지지는 JM1 기준 x=±12.1 mm, y=−48.05 mm의 H1/H2를 사용한다. TE 2041262-1의 카드 중심면은 캐리어 상면에서 명목 4.85 mm다. 1.00 mm 카드의 절반을 빼면 지지면 4.35 mm가 된다. 실제 카드를 먼저 삽입한 후 두 받침에 평행하게 내려앉는지 본다. 4.35±0.05 mm 받침은 이전 판본 기준이다. P2C에서는 위의 높이 맞춤 절차를 사용한다., 소켓과 실장 높이 및 완성 카드 두께를 측정해 필요하면 받침 높이를 맞춘다. [TE 52극 소켓 치수표](https://static6.arrow.com/aropdfconversion/19ee360ad38c4606e8df1da0e81371830c05ff04/608253314291809608246538949622eng_ds_8-1773459-7_express_mini_card_qrg_0816.pdf#page=3) · [Mini Card 기구 규격 그림 2-3 및 2-6](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=15)
 
 A3의 두 Ø2.60 ±0.10 mm 홀과 B1의 Ø2.70 mm 홀은 명목 중심이 일치한다. A3 홀 지름 하한 2.50 mm에서 M2.5 나사의 반경 여유는 0 mm이고, M2는 **0.25 mm**다. 이는 홀의 위치 오차를 적용하기 전 값이다. B1 CAD에서 `M2.5 SUPPORT`로 보이는 표기는 Ø2.70 mm 홀을 가진 풋프린트 이름에 따른다. 벤치에 장착할 때는 M2 체결부를 사용한다. 카드 상면의 머리·절연 와셔는 지름 5.0 mm, 합계 높이 2.4 mm 이내로 선정한다. 캐리어 하면의 너트·와셔·나사 끝은 지름 5.0 mm, 높이 3.0 mm 이내로 맞춘다. 카드를 누르거나 당겨 정렬하는 데 나사를 사용하지 않는다.
 
-모델의 카드 끝은 JM1 입구 형상을 기준으로 4.50 mm 들어간다. 제조사 STEP에서 JM1 접점과 하우징을 하나의 solid로 제공한다. A3 라미네이트와 이 solid가 **2.2478 mm³** 겹치므로, 이 구간의 실제 접점 압축과 삽입 간섭 여부는 무전원 시험 조립으로 확인한다. 삽입 자국과 키의 맞물림을 조사하고, 두 받침을 체결하기 전후 카드가 휘지 않는지 확인한다. USB-C는 카드를 분리한 외부 시험에서만 연결한다. [TE 제품 도면](https://www.te.com/en/product-2041262-1.html) · [STEP 치수 대조](../review/3d/bench-mechanics/mechanics.json)
+모델의 카드 끝은 JM1 입구 형상을 기준으로 4.50 mm 들어간다. 제조사 STEP에서 JM1 접점과 하우징을 하나의 solid로 제공한다. 이전 조립의 A3 라미네이트와 이 solid가 **2.2478 mm³** 겹치므로, 이 구간의 실제 접점 압축과 삽입 간섭 여부는 무전원 시험 조립으로 확인한다. 삽입 자국과 키의 맞물림을 조사하고, 두 받침을 체결하기 전후 카드가 휘지 않는지 확인한다. USB-C는 카드를 분리한 외부 시험에서만 연결한다. [TE 제품 도면](https://www.te.com/en/product-2041262-1.html) · [STEP 치수 대조](../review/3d/bench-mechanics/mechanics.json)
 
 | 확인 위치 | STEP의 최소 간격 | 가장 가까운 부품 |
 |---|---:|---|

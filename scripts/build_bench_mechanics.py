@@ -144,9 +144,20 @@ def nearest_clearance(probes, obstacles):
         distance = BRepExtrema_DistShapeShape(probes[probe], obstacles[obstacle])
         if not distance.IsDone():
             raise ValueError(f'STEP distance failed for {probe} and {obstacle}')
-        if distance.Value() < best:
-            best, closest = distance.Value(), (probe, obstacle)
-    return {'probe': closest[0], 'obstacle': closest[1], 'distance_mm': round(best, 4)}
+        value = distance.Value()
+        # OCCT can return a witness on an untrimmed analytic surface outside
+        # the other solid. Only separated boxes give an independent lower bound.
+        fallback = value + .00001 < lower_bound
+        if fallback:
+            assert lower_bound > 0
+            value = lower_bound
+        if value < best:
+            best, closest = value, (probe, obstacle, fallback)
+    result = {'probe': closest[0], 'obstacle': closest[1], 'distance_mm': round(best, 4)}
+    if closest[2]:
+        result['method'] = 'conservative separated bounding boxes, not exact solid distance'
+        result['bounds_mm'] = [probe_boxes[closest[0]], obstacle_boxes[closest[1]]]
+    return result
 
 
 def mini_interface_checks(alignment, carrier_offset, card_offset, thermal_refs=()):
@@ -479,6 +490,8 @@ def b111_assembly_clearances(carrier_offset, locations):
     carrier_board, models = read_step_instances(TMP / 'carrier-actual.step')
     fitted = {ref: transform(shape, carrier_offset) for ref, (_, shape) in models.items()}
     timer = {ref: fitted[ref] for ref in ('U22', 'R66', 'R67', 'R68', 'C30')}
+    if 'U23' in fitted:
+        timer.update({ref: fitted[ref] for ref in ('U23', 'R69', 'R70', 'R71', 'R72', 'C31', 'R27')})
     options = {ref: fitted[ref] for ref in ('R32', 'R33', 'R47') if ref in fitted}
     board_bottom = bbox(transform(carrier_board, carrier_offset))[2]
     # Model the envelope of 6 mm OD carrier spacers and heads above the laminate.
@@ -505,6 +518,13 @@ def b111_assembly_clearances(carrier_offset, locations):
     checks['timer_to_nearest_fitted_component'] = neighbors(timer)
     if options:
         checks['assembly_option_to_nearest_fitted_component'] = neighbors(options)
+    if 'U23' in fitted:
+        active = {k:v for k,v in timer.items() if k in ('U23','R69','R70','R71','R72','C31','R27')}
+        checks['mini_timer_neighbors'] = neighbors(active)
+        checks['mini_timer_heads'] = nearest_clearance(active, heads)
+        checks['mini_timer_driver'] = nearest_clearance(active, {
+            ref: cyl(*to_plate(*locations[ref]['xy']), PCB_TOP + 2.4, 8, 25) for ref in heads
+        })
     assert checks['R66_to_baseplate_top_mm'] > 0
     assert all(row['distance_mm'] > 0 for row in checks.values() if isinstance(row, dict))
     checks['scope'] = ('Nominal component and hardware envelopes. The 16 mm driver body starts above '
@@ -513,7 +533,9 @@ def b111_assembly_clearances(carrier_offset, locations):
 
 
 def main():
-    global OUT, TMP, CARRIER_PCB, CARD_PCB
+    global OUT, TMP, CARRIER_PCB, CARD_PCB, MINI_SUPPORT_MM, MINI_SUPPORT_TOLERANCE_MM
+    # Restore the older assemblies' historical supports on each invocation.
+    MINI_SUPPORT_MM, MINI_SUPPORT_TOLERANCE_MM = 4.35, .05
     parser=argparse.ArgumentParser()
     parser.add_argument('--output',type=Path)
     parser.add_argument('--carrier-pcb',default=CARRIER_PCB,help='Carrier PCB path relative to the repository')
@@ -537,6 +559,12 @@ def main():
     CARRIER_PCB=args.carrier_pcb
     carrier_revision = {'b1-source-power-good': 'B1.9', 'b1-12v-monitor': 'B1.10',
                         'b1-cem-release-timer': 'B1.11'}.get(Path(CARRIER_PCB).parent.name, 'B1.2')
+    if args.carrier_rfq:
+        with zipfile.ZipFile(args.carrier_rfq) as source:
+            if 'Assembly/B1.12-assembly.step' in source.namelist():
+                assert carrier_revision == 'B1.11' and args.output is not None
+                carrier_revision = 'B1.12'
+                TMP = TMP/'b1-12'
     if args.carrier_population and carrier_revision != 'B1.11':
         parser.error('--carrier-population requires a B1.11 --carrier-pcb')
     OUT=(args.output or OUT).resolve()
@@ -555,13 +583,14 @@ def main():
     if args.card_rfq:
         card_member = 'Hardware/Card/x61_accel.kicad_pcb'
         with zipfile.ZipFile(args.card_rfq) as archive:
-            step_member, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step'}
+            step_member, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/P2.step'}
                             & set(archive.namelist()))
-            if step_member == 'Assembly/A3-NTC-assembly.step':
-                card_name = 'A3 NTC'
+            if step_member in ('Assembly/A3-NTC-assembly.step', 'Assembly/P2.step'):
+                p2 = step_member == 'Assembly/P2.step'
+                card_name = ('A3 '+json.loads(archive.read('Checks/CAM.json'))['pcb_revision']) if p2 else 'A3 NTC'
                 thermal_refs = ('TH1', 'U44', 'U45', 'C151', 'C169', 'C170', 'C171', 'R167',
                                 'R172', 'R173', 'R174', 'R175', 'R176', 'R177', 'R178', 'R179')
-                cpl = archive.read('Assembly/A3-NTC-CPL-QUOTATION.csv').decode('utf-8-sig')
+                cpl = archive.read('Assembly/P2-CPL.csv' if p2 else 'Assembly/A3-NTC-CPL-QUOTATION.csv').decode('utf-8-sig')
                 fitted_card = {row['Ref'] for row in csv.DictReader(cpl.splitlines())}
             CARD_PCB = Path(archive.extract(card_member, TMP)).resolve()
             card_step = TMP / 'card-actual.step'
@@ -577,7 +606,11 @@ def main():
             'step_sha256': sha(card_step),
         }
         if thermal_refs:
+            exported['card']['revision'] = card_name
             exported['card']['fitted_placement_count'] = len(fitted_card)
+    if carrier_revision == 'B1.12' and card_name == 'A3 R4.10-P2C':
+        # Selected pair, referenced to the socket model. Check the actual seat before clamping.
+        MINI_SUPPORT_MM, MINI_SUPPORT_TOLERANCE_MM = 4.40, .01
     if args.carrier_rfq:
         prefix = args.carrier_population + '/' if args.carrier_population else ''
         step_member = prefix + f'Assembly/{carrier_revision}-assembly.step'
@@ -585,7 +618,7 @@ def main():
         carrier_step = TMP / 'carrier-actual.step'
         with zipfile.ZipFile(args.carrier_rfq) as archive:
             packaged_pcb = archive.read(pcb_member)
-            if args.carrier_population:
+            if args.carrier_population or carrier_revision == 'B1.12':
                 carrier_path = Path(archive.extract(pcb_member, TMP))
                 option_datum, _ = pcb_metadata(carrier_path)
                 base_datum, _ = pcb_metadata(ROOT / CARRIER_PCB)
@@ -639,9 +672,9 @@ def main():
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
-    if carrier_revision in ('B1.10', 'B1.11'):
+    if carrier_revision in ('B1.10', 'B1.11', 'B1.12'):
         geometry_checks['underside_monitor'] = underside_monitor_checks(carrier_offset, meta)
-    if carrier_revision == 'B1.11':
+    if carrier_revision in ('B1.11', 'B1.12'):
         geometry_checks['timer_and_options'] = b111_assembly_clearances(carrier_offset, meta)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]

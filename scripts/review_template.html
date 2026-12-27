@@ -132,11 +132,27 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #cn10-m1 .mini-images img{height:auto;max-height:460px}
 #cn10-m1 .mini-images figcaption{font-size:14px}
 @media(max-width:760px){#cn10-m1 .mini-images{grid-template-columns:minmax(0,1fr);gap:8px}}
+.pair-views,#pair-probes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair-views figure{margin:0;background:#f5f8fc;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.pair-views figure img{display:block;width:100%;height:auto;max-height:350px;object-fit:contain}
+.pair-views figcaption{padding:12px}
+#p2-bench label{display:grid;gap:6px;font-size:14px}
+#p2-bench select{width:100%;min-width:0;padding:8px;font-size:15px;color:inherit;background:white;border:1px solid #afc4cd;border-radius:5px}
+.pair-fit{display:grid;grid-template-columns:1.22fr repeat(5,1fr);gap:5px;text-align:center;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.pair-fit button{font-size:inherit;line-height:1.5;padding:9px 0;border:2px solid transparent;border-radius:5px;background:#f7e5dc;color:#853516;cursor:pointer}
+.pair-fit button[data-ok=true]{background:#daefed;color:#114b48}
+.pair-fit button[aria-pressed=true]{border-color:#132e46;font-weight:700}
+#pair-bars>div{display:grid;grid-template-columns:128px 1fr 82px;align-items:center;gap:8px;font-size:14px;font-variant-numeric:tabular-nums;margin:6px 0}
+#pair-bars i{background:#e8edf3;position:relative;height:10px;border-radius:4px}
+#pair-bars b{background:#287590;position:absolute;display:block;height:100%;min-width:2px;border-radius:4px}
+#pair-bars span:last-child{text-align:right}
+#pair-probes table{width:100%;min-width:0;font-size:13px}#pair-probes td,#pair-probes th{padding:6px;overflow-wrap:anywhere}
+@media(max-width:790px){.pair-views,#pair-probes{grid-template-columns:minmax(0,1fr)}.pair-fit{font-size:11px;gap:2px}#pair-bars>div{font-size:12px;grid-template-columns:97px 1fr 64px}#p2-bench .slot-form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#p2-bench">지그 조립·기동</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
@@ -298,7 +314,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><img loading="lazy" data-zoom="P2 장착 검사" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-fit.svg" alt="P2 양면 투영도와 삽입부 4곳의 끝단 거리 및 높이"><figcaption>양면 모두 위에서 내려다본 좌표입니다. 오른쪽 나사 검사 영역을 피해 TP14의 표기를 O1으로 줄였습니다. 실제 X61 내부 공간은 실측 전입니다.</figcaption></figure>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-clearance.step" download>공간 확인용 STEP</a><a href="../docs/manufacturing/a3-reset-p2-clearance.csv" download>296곳 측정표</a><a href="../docs/a3-x61-fit.md">검사 방법과 한계</a></div>
 </details>
-<p>435개 넷과 실장 295개를 확인했습니다. ERC·DRC·미연결·회로도 불일치 각 0건이며 거버에서 복원한 도체 428개에 단선과 단락이 없습니다. J1과 J3의 배치 영역과 실드 탭 속성을 수정하고 다섯 검사를 켠 상태에서도 추가 경고는 없습니다. B1.12의 TP2가 연결되는 P2의 측정점은 R5.1입니다. <strong>U7.2는 접지입니다.</strong> 아래 P2 배선 검토와 기동 계산 뒤에 기존 R4.10의 X61 접점 계산이 이어집니다.</p>
+<p>435개 넷과 실장 295개를 확인했습니다. ERC·DRC·미연결·회로도 불일치 각 0건이며 거버에서 복원한 도체 428개에 단선과 단락이 없습니다. J1과 J3의 배치 영역과 실드 탭 속성을 수정하고 다섯 검사를 켠 상태에서도 추가 경고는 없습니다. B1.12의 TP2가 연결되는 P2의 측정점은 R5.1입니다. <strong>U7.2와 R4.2는 접지입니다.</strong> 아래 P2 배선 검토와 기동 계산 뒤에 기존 R4.10의 X61 접점 계산이 이어집니다.</p>
 </div>
 <div id="p2-files" class="card-note" style="display:none">
 <a href="current/P2.pdf">P2 회로도 18장</a><a href="current/P2.pdf#page=2">C8·C9 전원 회로</a><a href="current/P2.pdf#page=18">온도 보호</a>
@@ -356,6 +372,40 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="small muted" id="p2-gate-assumption"></p>
 <p>지그에서 R7 차동과 카드의 C18.1, R14.2, TP39, TP10을 같은 시간축에 기록합니다. 4채널 장비에서는 gate와 split을 따로 확인합니다. C172에 프로브를 직접 연결하면 지연이 바뀝니다.</p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg"><img loading="lazy" width="1440" height="1110" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg" alt="상면 TP39, R14, C18 거버 위치와 P2B 대비 기동 지연"></a><figcaption>실제 거버와 STEP 외곽 · 위쪽은 USB-C 방향 · 아래 표는 두 버전의 기본 조건입니다. <a href="../docs/manufacturing/a3-reset-p2.md#p2c-기동-지연과-측정점">계산식과 실측 조건</a></figcaption></figure>
+</div>
+<div id="p2-bench" style="scroll-margin-top:96px">
+<h3>P2C와 B1.12 · 지그 조립과 PCIe 기동</h3>
+<p>Pi 5 한 대를 92 mm 옮겨 시험할 소켓을 선택합니다. 두 전원을 끄고 FFC를 바꿉니다. Mini는 3.3 V 전용, 일반 PCIe는 물리 x16·전기 x1입니다. USB-C는 카드가 슬롯에서 빠져 있을 때만 사용합니다.</p>
+<div class="card-note"><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip">B1.12 설계와 P2C 측정표</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">P2C 카드 설계</a><a href="../docs/manufacturing/b1-12-mini-delay.md">측정 순서</a><a href="../docs/bench-mechanical-design.md">기구 설계</a></div>
+<div class="pair-views">
+<figure><a href="b1-cem-release-timer/b1-12-assembly/assembly-mini-oblique.png"><img src="b1-cem-release-timer/b1-12-assembly/assembly-mini-oblique.png" loading="lazy" alt="P2C 카드와 지그 장착 위치"></a>
+<figcaption><strong>JH1 · Mini PCIe</strong>　<a href="b1-cem-release-timer/b1-12-assembly/assembly-mini-top.png">위에서 보기</a>　<a href="b1-cem-release-timer/b1-12-assembly/assembly-mini.step.zip">조립 STEP</a><br>지그 133개와 P2C 295개를 실장한 모델입니다.</figcaption></figure>
+<figure><a href="b1-cem-release-timer/b1-12-assembly/assembly-cem-oblique.png"><img src="b1-cem-release-timer/b1-12-assembly/assembly-cem-oblique.png" loading="lazy" alt="전기 x1 CEM 시험 위치"></a>
+<figcaption><strong>JH2 · 일반 PCIe</strong>　<a href="b1-cem-release-timer/b1-12-assembly/assembly-cem-top.png">위에서 보기</a>　<a href="b1-cem-release-timer/b1-12-assembly/assembly-cem.step.zip">조립 STEP</a><br>반투명 카드는 공간 예시입니다.</figcaption></figure>
+</div>
+<p class="small muted">두 그림의 파란 FFC는 경로 예시입니다. 50 mm 중 47.02 mm를 배정했습니다. STEP에는 케이블과 CEM 예시 카드가 없습니다. <a href="b1-cem-release-timer/b1-12-assembly/mechanics.json">치수 기록</a> · <a href="b1-cem-release-timer/b1-12-assembly/fit-check.json">J1 접점별 대조</a></p>
+<h4>JM1 받침 높이와 카드 두께</h4>
+<p>가로는 받침 높이(mm), 세로는 카드 두께입니다. 숫자는 상면·하면 거버 핑거 한 개 안에 들어간 접촉 영역 수입니다. 한 셀을 선택하면 넓게 겹치는 위치를 확인할 수 있습니다. 4.40 mm는 조립 모델의 기준값입니다. 실물은 양쪽 받침을 무전원 상태에서 맞춥니다. <a href="b1-cem-release-timer/b1-12-assembly/supports/options.csv">받침과 절연 필름 선택표</a> · <a href="b1-cem-release-timer/b1-12-assembly/supports/H1-H2-annulus.dxf">절단 DXF</a></p>
+<div class="pair-fit" id="pair-fit"></div><p id="pair-clear" aria-live="polite"></p>
+<h4>전원 유효부터 리셋 해제까지</h4>
+<p>지그 R28.1이 3.003 V를 넘는 시점을 0으로 둡니다. 카드 J1 전원은 별도로 측정합니다. R69 165 kΩ, C144 100 pF, 19.4 MHz Quad의 추가 지연 예입니다. 부팅 데이터는 실측 전입니다.</p>
+<div class="slot-form">
+<label>R28.1 전압 상승<select id="pair-rate"><option value="aligned">문턱 차이 무시</option><option value="10">10 mV/ms</option><option value="3">3 mV/ms</option><option value="2">2 mV/ms</option></select></label>
+<label>전송량<select id="pair-size"><option value="163840">160 KiB 예시</option><option value="170176">170,176 B · 목표 경계</option><option value="712082">712,082 B · 비압축 소계</option></select></label>
+<label>카드 전원 유효 시점<select id="pair-offset"><option value="0">+0 ms</option><option value="1">+1 ms</option><option value="5">+5 ms</option><option value="10">+10 ms</option><option value="20">+20 ms</option><option value="40">+40 ms</option></select></label>
+<label>Pi RST_B 해제<select id="pair-rst"><option value="0">+0 ms</option><option value="20">+20 ms</option><option value="40">+40 ms</option><option value="100">+100 ms</option><option value="150">+150 ms</option><option value="200">+200 ms</option><option value="250">+250 ms</option></select></label>
+<label>Pi PWR_EN 상승<select id="pair-pwr"><option value="0">+0 ms</option><option value="40">+40 ms</option><option value="100">+100 ms</option><option value="150">+150 ms</option><option value="200">+200 ms</option><option value="250">+250 ms</option></select></label>
+<label>링크 훈련 가정<select id="pair-link"><option value="20">20 ms</option><option value="5">5 ms</option><option value="10">10 ms</option><option value="40">40 ms</option><option value="80">80 ms</option></select></label>
+</div>
+<div class="heat-choices" aria-live="polite">
+<div><strong id="pair-done"></strong><span>전원 유효부터 DONE</span></div>
+<div><strong id="pair-gate"></strong><span>지그 TP2 해제 시각 범위</span></div>
+<div><strong id="pair-margin"></strong><span>DONE 이후 최소 리셋 여유</span></div>
+<div><strong id="pair-remain"></strong><span>Pi 200 ms 기준 잔여 시간</span></div>
+</div>
+<div id="pair-bars"></div><p id="pair-status" aria-live="polite"></p>
+<p>U23이 정상 지연을 시작한 경우의 계산입니다. IN이 초기화 완료 때 이미 HIGH라면 지연을 건너뛸 수 있습니다. Pi 쪽 200 ms는 RST_B 기준의 드라이버 비교값입니다. 실측 시 J1.22의 REFCLK 선행 100 µs, DONE과 U7.5 순서, Detect와 Pi의 실제 마지막 판독을 각각 확인합니다. R7은 오차 포함 500 mA 미만이어야 합니다.</p>
+<details><summary>앞면 측정점 19개 · 거버 좌표와 신호</summary><p>지그 TP2 → 카드 R5.1이 PERST#입니다. P2C의 R4.2와 U7.2는 접지입니다. 위치는 각 PCB의 KiCad 원점 기준입니다.</p><div id="pair-probes"></div></details>
 </div>
 <div id="p2-slot" style="scroll-margin-top:96px">
 <h3>P2C · X61 입력 전압과 재기동</h3>
@@ -625,7 +675,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="slot-status slot-warn">R180을 316 kΩ으로 변경했습니다. 두 가지 스위치 저항 조건에서 각각 576개 조합을 계산했습니다. 복귀 여유는 최소 2.20 mV, 부하 제거 때 상한 여유는 최소 2.26 mV입니다. 스위치 상승 시간과 직류 전압은 아직 실측하지 않았습니다.</p>
 <div id="b1-delay" style="scroll-margin-top:96px">
 <h3>최신 지그 · B1.12 Mini 전원과 리셋</h3>
-<p>아래의 비교는 이전 R2를 사용합니다. <a href="#ntc-r4">R4를 연결한 계산 보기</a></p>
+<p><a href="#p2-bench">현행 P2C와 B1.12 조립·리셋 계산</a> · 아래 비교는 이전 R2를 사용합니다. <a href="#ntc-r4">R4를 연결한 계산 보기</a></p>
 <p>Pi 5와 3.3 V 전용 Mini 카드를 연결합니다. U6가 전원을 확인한 뒤 U23이 해제를 늦춥니다. Pi가 리셋을 걸면 U3에 직접 전달됩니다. X61 슬롯에는 이 회로가 없습니다.</p>
 <div class="card-note"><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>지그 KiCad · 10장 PDF · STEP · CAM · 실장 파일</a><a href="../docs/manufacturing/b1-12-mini-delay.md">회로와 측정 절차</a><a href="../docs/data/b1-12-mini-delay.json">검사 수치</a></div>
 <div class="ramp-views">
@@ -1067,6 +1117,62 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <script>
 'use strict';
 const review=JSON.parse(document.getElementById('reviewData').textContent);
+function showPair() {
+ const $=k=>document.getElementById('pair-'+k), d=review.p2bench, text=(k,v)=>$(k).textContent=v;
+ const el=(tag,label)=>{const node=document.createElement(tag);node.textContent=label;return node};
+ const fit=$('fit'), cases=d.fit;
+ fit.append(el('strong','두께 / 받침'));
+ for(const h of [...new Set(cases.map(c=>c.seat_mm))])fit.append(el('span',h.toFixed(3)));
+ for(const c of cases) {
+   if(c.seat_mm===4.35)fit.append(el('strong',c.tab_mm+' mm'));
+   const btn=el('button',c.single_finger_boxes+' / 52');
+   btn.type='button';btn.dataset.ok=c.all_52;btn.setAttribute('aria-pressed','false');
+   btn.setAttribute('aria-label','두께 '+c.tab_mm+' 받침 '+c.seat_mm+' mm, 접점별 일치 '+c.single_finger_boxes+'개');
+   btn.onclick=()=>{
+     fit.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+     text('clear',c.tab_mm+' mm 카드 · '+c.seat_mm.toFixed(3)+' mm 받침　'+(c.all_52?
+      '52개 영역이 핑거 안에 각각 들어갑니다. 실제 접촉력과 체결 후 휨은 확인해야 합니다.':
+      '개별 핑거와 구분되지 않는 겹침 '+c.other_boxes_mm.length+'곳이 있습니다. '+(c.seat_mm===4.35?'아래쪽 턱과 기판의 겹침을 확인하세요.':'두꺼운 카드의 위쪽 간섭과 접촉 자국을 확인하세요.')));
+   };
+   fit.append(btn);
+   if(c.tab_mm===1.0188 && c.seat_mm===4.4)btn.click();
+ }
+ for(const [name,pads] of Object.entries(d.probes)){
+   const t=document.createElement('table'), r=t.insertRow();
+   for(const col of [name,'넷','X / Y · mm'])r.append(el('th',col));
+   for(const [pad,p] of Object.entries(pads)){
+     const row=t.insertRow();
+     for(const label of [pad,p.net,p.xy_mm.join(' / ')])row.insertCell().textContent=label;
+   }
+   $('probes').append(t);
+ }
+ const calc=()=>{
+   const [size,offset,rst,pwr,train]=['size','offset','rst','pwr','link'].map(k=>Number($(k).value)),
+     ramp=d.ramps[$('rate').value], [a,b]=ramp.ready_ms.map(n=>Math.max(n,rst,pwr)),
+     dur=d.offset_ms+size/d.bytes_per_ms, done=offset+dur, gap=a-done, remain=rst+200-b-train,
+     fmt=n=>n.toFixed(3)+' ms', signed=n=>(n>0?'+':'')+fmt(n);
+   text('done',fmt(dur)); text('gate',a.toFixed(2)+' ~ '+b.toFixed(2)+' ms');
+   text('margin',signed(gap));text('remain',signed(remain));
+   const issues=[];
+   if(dur>=100)issues.push('카드 100 ms 목표 초과');
+   if(gap<=0)issues.push('지그가 DONE 전에 해제될 수 있음');
+   if(remain<=0)issues.push('Pi 링크 판독 시간 부족');
+   if(gap>0 && gap<.01)issues.push('DONE 여유 10 µs 미만');
+   const color=issues.length?'#a13919':'#125b54';
+   $('status').style.color=color;
+   text('status',(issues.join(' · ')||'계산상 세 시간 조건에 여유가 있습니다.')+'　U3 전파 지연과 측정 오차는 미포함입니다.');
+   const bars=$('bars'),end=Math.max(done,b+train,rst+200);
+   bars.replaceChildren();
+   for(const [name,x,y,col] of [['카드 기동',offset,done,'#16685c'],['TP2 해제 범위',a,b,'#c17732'],['링크 훈련 예시',b,b+train,'#465e98'],['Pi 대기 기준',rst,rst+200,'#486778']]){
+     const line=el('div',''),track=el('i',''),bar=el('b','');
+     Object.assign(bar.style,{left:(100*x/end)+'%',width:(100*(y-x)/end)+'%',background:col});track.append(bar);
+     line.append(el('span',name),track,el('span',y.toFixed(2)+' ms'));bars.append(line);
+   }
+ };
+ document.querySelectorAll('#p2-bench select').forEach(node=>node.onchange=calc);
+ calc();
+}
+showPair();
 function presentResetP2() {
  const item=review.resetP2, input=document.getElementById('p2-contact'),
    cap=document.getElementById('p2-cap'), load=document.getElementById('p2-load');

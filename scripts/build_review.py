@@ -116,6 +116,28 @@ def write_index(data):
         local = json.loads(p2.read('Checks/local.json'))['fine']['cases']
         data['resetP2'] = dict(dc=json.loads(p2.read('Checks/reset.json')),
                                minimum={str(n): min(r['u7_min_V'] for r in local if r['io_mA']==n) for n in (100,200)})
+        from package_b1_p2c import additions
+        with zipfile.ZipFile(bench / 'B1.12-MINI-DELAY.zip') as delay:
+            for path,content in additions(p2,delay).items():
+                if delay.read(path)!=content:
+                    raise ValueError('Refresh B1.12 / P2C '+path)
+            if delay.read('START-HERE.md')!=(ROOT/'docs/manufacturing/b1-12-mini-delay.md').read_bytes().split(b'<!-- online -->')[0]:
+                raise ValueError('Refresh the B1.12 startup instructions')
+            data['p2bench']=json.loads(delay.read('Verification/P2C-window.json'))
+        assembly=bench/'b1-12-assembly'
+        fit=read(assembly/'fit-check.json')
+        model=read(assembly/'mechanics.json')
+        m=model['geometry_checks']['mini_mated_interface']
+        if (model['carrier_revision']!='B1.12' or model['input_pcbs']['card']['revision']!='A3 R4.10-P2C'
+                or (m['fitted_card_models'],m['fitted_carrier_models'])!=(295,133)
+                or not fit['step']['all_52'] or len(fit['step_contacts'])!=52
+                or fit['step']['seat_mm']!=model['mini_support_height'] or len(fit['cases'])!=15):
+            raise ValueError('Rebuild the B1.12 / P2C assembly')
+        for mode in ('mini','cem'):
+            result=read(assembly/(mode+'-check.json'))
+            if not result['valid'] or result['mode']!=mode:
+                raise ValueError('Reopen '+mode+' STEP')
+        data['p2bench']['fit']=fit['cases']
         startup = json.loads(p2.read('Checks/P2-startup.json'))
         if (startup['revision']!='R4.10-P2C' or startup['measured'] or startup['release']
                 or p2.read('Rework/C144-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-C144.svg').read_bytes()

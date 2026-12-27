@@ -1,10 +1,16 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
+**현행 시험 조합은 [A3 R4.10-P2C](manufacturing/a3-reset-p2.md)와 [B1.12](manufacturing/b1-12-mini-delay.md)다.** [소켓 받침](bench-mechanical-design.md)과 [통합 측정표](../review/index.html#p2-bench)를 먼저 본다. P2C는 C144 100 pF, C172 220 pF다. 카드의 J1.22는 R5.1, FPGA 리셋은 U7.5다. R4.2와 U7.2는 모두 접지다. 지그 TP2와 카드 TP2는 각각 PERST#와 INIT_N이다. 아래 다른 판본의 핀 지시를 P2C에 적용하지 않는다.
+
+P2C와 지그의 냉간 기동은 B1.12 ZIP의 Verification/P2C-events.csv를 쓴다. 카드 파형 검사는 P2C ZIP의 Checks/P2-ramps.csv를 쓴다. X61은 P2C ZIP의 Checks/P2-boot.csv에 fixture=X61로 기록한다. USB-C는 슬롯에서 분리한 카드의 외부 시험 전용이다.
+
+## R4.10 기준판 전용 절차
+
 X61 장착 시험에는 [접점 전압과 절전 및 기동 순서](x61-slot-margin.md)를 적용한다. R4.10 ZIP의 `X61-current.csv`와 `X61-events.csv`는 X61용이다. `R4-capture.csv`와 `R4-events.csv`는 B1.12용이다.
 
-**현재 시험 조합은 [A3 NTC-RAMP R4.10과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.10에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
+**기준판 조합은 [A3 NTC-RAMP R4.10과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.10에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
 
-**리셋 입력부터 확인한다.** [J1.22와 U7 검사](manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계)에서 TP2(B1)와 R4.2(A3)를 구분한다. R4.10의 U7은 슬롯 전원에서 동작한다. USB 단독에서는 R4가 FPGA 쪽 리셋을 해제할 수 있으므로 외부 프로그래밍만 한다.
+**리셋 입력부터 확인한다.** [J1.22와 U7 검사](manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계)에서 TP2(B1)와 U7.2(A3)는 슬롯 PERST#이며 R4.2(A3)는 FPGA 쪽 신호다. R4.10의 U7은 슬롯 전원에서 동작한다. USB 단독에서는 R4가 FPGA 쪽 리셋을 해제할 수 있으므로 외부 프로그래밍만 한다.
 
 1. 기본 C144 220 pF, C173 10 nF와 R173 57.6 kΩ에서 시작한다. C18.1과 TP10은 U46의 입력과 출력이다. U5 PG, C172.1, U46.10과 함께 관측한다. C23·C24 실효용량과 100 ns 부하 제거는 별도 측정한다.
 2. [R4.10 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
@@ -23,6 +29,8 @@ A3와 대조군 B1.10의 회로도를 KiCad에서 다시 열어 넷리스트와 
 B1.11 통합 실장에서도 동일한 A3 접점 52개와 벤치 패드 258개, R32·R33·R47 실장을 다시 대조했다. A3 Mini 시험에는 JP1.3을 비워 둔다. 일반 PCIe로 전환할 경우에만 해당 DUT의 전원 요구에 따라 JP2를 연결하고 B1.11의 리셋 해제 조건을 적용한다. [통합 실장 핀 대조](data/a3-ntc-b1-11-interface.json) · [B1.11 조립과 절차](manufacturing/b1-11-populations.md) · [통합 실장 3D와 체결 치수](bench-mechanical-design.md#b111-통합-실장-전체-조립)
 
 ## 1. 전원 연결과 기준 DUT 확인
+
+> 아래 초기 A3의 U7·R4 측정점과 시간 기록은 해당 회로도에서만 사용한다. P2C에는 위의 전용 절차를 적용한다.
 
 1. 무전원 상태에서 베이스·지지대·보드 외곽을 확인하고, A3의 골드핑거, 상단 체결홀, USB-C 셸, U43.15 충전·캡 도금 지점을 검사한다. FFC의 1번 핀 연속성과 접점 방향을 확인한다. Pi 5는 Mini의 `JH1` 또는 CEM의 `JH2` 쪽 한 위치에 설치하고 선택하지 않은 소켓의 DUT와 전원은 분리한다. 삽입·FFC 변경 전에는 Pi와 DUT 전원을 모두 끈다. [B1 조립 STEP과 정렬 치수](bench-mechanical-design.md) · [Pi 5 FFC 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf)
 2. Pi는 별도 USB-C 전원에 연결한다. B1의 DUT 전원은 조정된 전류 제한형 외부 전원으로 공급한다. Mini `JP1.1`은 GND, `.2`는 3.3 V, `.3`은 1.5 V다. A3는 Mini의 3.3 V에서 기동한다. B1.10에서 1.5 V 공급을 생략할 때는 먼저 R30을 제거하고 R32를 10 kΩ으로 실장한다. 기본 조립에는 1.5 V를 공급해야 PERST#가 해제된다. CEM `JP2.1`은 GND, `.2`는 3.3 V, `.3`은 12 V, `.4`는 3.3 Vaux다. AUX가 필수인 일반 PCIe 카드는 전원을 끈 상태에서 R35와 R46을 제거하고 R33과 R47을 실장한 뒤 JP2.4에 3.3 Vaux를 공급한다. JC1의 JG1.1에는 공급원의 정상 신호, JG1.2에는 신호 귀환을 연결한다. [공통 하네스와 전원 조건](manufacturing/b1-source-power-good.md#배선과-동작) · [B1.10 변경 내용](manufacturing/b1-12v-monitor.md)
@@ -54,7 +62,7 @@ Pi 5 V만 차단하는 시험에서는 R4.1의 전압과 JH2의 부호 있는 5 
 | 입력 감시와 폴트 | TP35 `INPUT_OK`, TP6 `INPUT_FAULT_N`. TP6는 TP33과 같이 측정한다. NTC 열 보호는 TH1 주변 온도, R178.1 `THERM_COOL`, R179.1 `THERM_WARM`을 함께 기록한다. |
 | 레귤레이터 출력과 감시 상태 | TP9 IO, TP8 CORE, TP10 RAW AUX. TP36 IO_OK, TP37 CORE_GROUP_OK, TP38 AUX_GROUP_OK, TP5 ALL_RAILS_OK. |
 | FPGA 인접 부하 레일 | IO C74.1, CORE C71.1, SERDES C81.1, RX C79.1, TX C80.1/C161.1, AUX C73.1, SERDES AUX C83.1의 가까운 .2 GND와 차동 측정. |
-| 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. 호스트 PERST#는 B1 TP2 또는 X61에 꽂은 A3의 U7.2(F.Cu)에서 읽는다. FPGA 쪽 1.8 V PERST는 R4.2에서 읽는다. |
+| 구성·리셋 | TP1 PROGRAM_N, TP2 INIT_N, TP3 DONE. 호스트 PERST#는 B1 TP2 또는 X61의 A3에서 읽는다. P2C는 R5.1과 U7.5를 사용한다. 이전 R4.10은 U7.2와 R4.2다. |
 
 C134는 A3 하면 0603이다. 장착하면 접근이 좁아지므로 무전원 상태에서 차동 측정용 접점을 준비하고, 장착 후 두 패드 사이를 측정한다. B1과 A3의 귀환 강하를 따로 볼 때는 두 보드의 GND를 차동 측정한다.
 
@@ -170,7 +178,7 @@ python3 scripts/check_a3_pcie_startup.py assess mini.csv mini-results.json
 | `core_group_ok_ms`, `aux_group_ok_ms`, `all_rails_ok_ms` | A3 TP37, TP38, TP5 상승. |
 | `flash_1p7v_ms`, `spi_cs_first_low_ms` | U6.8이 1.70 V 이상에서 안정된 시점과 U6.1의 첫 LOW. U6 인접 C22.1–.2와 R23.2에서도 전원과 CS#를 관측할 수 있다. |
 | `program_release_ms`, `init_release_ms`, `done_release_ms` | A3 TP1, TP2, TP3의 유효 상승. INIT#의 최초 정상 해제와 오류로 다시 내려간 구간을 원본 파형에 남긴다. |
-| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.12·B1.11·B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 A3 U7.2(F.Cu) 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 A3 R4.2의 1.8 V 해제 시점이다. |
+| `host_perst_release_ms`, `endpoint_perst_release_ms` | 첫 값은 DUT 커넥터에 도달한 PERST# 해제 시점이다. B1.12·B1.11·B1.10은 Mini TP2 또는 CEM JC1.A11·TP5에서, X61은 P2C R5.1 또는 계측용 통과 픽스처의 CN10.22에서 읽는다. 둘째 값은 P2C U7.5의 1.8 V 해제 시점이다. R4.10은 각각 U7.2와 R4.2다. |
 | `clkreq_assert_ms`, `refclk_valid_ms`, `detect_ms` | Mini 커넥터 7번의 유효 LOW, 차동 REFCLK가 안정된 시점, 계측한 Endpoint LTSSM Detect 시각. R4.10은 Q1으로 요청한다. 접점 전원 유효 시각과 J1.7의 실제 LOW 시각을 따로 기록한다. |
 | `flash_below_0p8v_duration_ms` | 전원을 다시 올리기 전 U6 전원이 연속해서 0.80 V 미만에 머문 시간. 전원 제거를 포함하는 정상·재투입 파형에서 기록한다. |
 
