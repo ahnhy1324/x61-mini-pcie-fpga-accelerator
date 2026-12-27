@@ -4,7 +4,13 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[P2E E.1 · X61 WWAN 절전 전원과 열 차단점](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/index.html#p2e)
 
-E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173 기본 57.6 kΩ과 비교용 71.5 kΩ의 거버·드릴 17개가 일치합니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
+E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
+
+[E.1 열 보호와 기동 전류](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-limits.md) · [접점별 결과](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2e-cn10.json)
+
+**[E.1용 B1.14-ME 지그](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-14-me.md)** · [KiCad·회로도·거버·STEP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.14-ME.zip) · [상면 스텐실 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.14-ME.svg)
+
+E.1은 1.5 V도 감시하는 ME 실장을 사용합니다. 지그 R32를 제거하고 R30에 19.1 kΩ을 실장합니다. 3.3 V 전용 M은 D.2 비교용입니다.
 
 **[M1.2 무부하 계측 카드](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/x61-cn10-probe.md)** · [52핀 대조표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/x61-cn10-m1/Contacts.csv) · [E.1 기동과 복귀](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-start.md) · [계측 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-probes.svg) · [양면 간섭 검사](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg)
 
