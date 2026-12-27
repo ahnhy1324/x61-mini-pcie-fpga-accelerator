@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D D.2 · X61 WWAN 전원과 리셋](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-cn10.md)** · [양면 장착도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [공간 검사 STEP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [M1.1 및 D.2 파형 기록 도구](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [접점 조건별 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/index.html#p2d-cn10)
+
+D.2는 U7의 1번과 2번 사이에서 전원을 측정하고 5번에서 리셋 출력을 읽습니다. X7R 조립의 순차 기동 계산값은 상류 3.30 V에서 최대 477.80 mA, 카드 접점 하한 3.003 V에서 최대 518.87 mA입니다. X61의 실제 공급 능력과 간섭은 실측 전입니다. 제작과 장착은 보류합니다.
+
 **[P2D D.2 · 냉기동 전류와 탈착식 측정 가이드](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-charge.md)** · [측정점 확대](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-charge.svg) · [가이드 STEP·DXF와 파형 판정기](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [오차 계산 화면](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/index.html#p2d-charge)
 
 기존 8층 카드와 B1.14-M의 고정홀을 씁니다. 카드 ZIP의 `Checks/Charge`에서 Pi FFC와 USB-C를 분리한 첫 시험 절차를 확인합니다. R7 교정 목표에서 순차 기동 전류의 최대 보고값은 490.92 mA로 예상합니다. 오차 포함 500 mA가 되면 중지합니다. 열시험과 X61 장착 시 가이드를 제거합니다. 실측 전이며 제작을 보류합니다.
