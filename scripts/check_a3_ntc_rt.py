@@ -12,16 +12,19 @@ BASE = "GRM1555C1H221FA01D"
 ALT = "GRT1555C1H471FA02D"
 
 
+def rt_range(pf):
+    term = pf / 1500
+    m = 0.01 + 60 * 30e-6
+    return 12 * term * (1 - m), math.ceil(100 * 24 * term * (1 + m)) / 100
+
+
 def scenarios(power):
     """Sensitivity only. Scale ADI's 1500 pF test points just as in the baseline model."""
     start = power["startup"]["timer"]
     assert math.isclose(start["AUX_EN_ms"] - start["CORE_EN_ms"] - (0.25 + 1 / 0.95), 3.57)
     table = []
     for pf in [470, 220]:
-        term = pf / 1500
-        m = 1 / 100 + 60 * 30e-6
-        upper = math.ceil(100 * 24 * term * (1 + m)) / 100
-        lower = 12 * term * (1 - m)
+        lower, upper = rt_range(pf)
         saved = 3.57 - upper
         bench = power["B1_12"]
         for mpn, trial in bench["C173_trials"].items():

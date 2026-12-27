@@ -46,6 +46,44 @@ class Assembly(unittest.TestCase):
                     self.assertIn(("U1", row["ball"]), nets[row["net"]])
             self.assertTrue(all(v["matched"] == 381 for v in data["CAM"].values()))
 
+    def test_paired_trial(self):
+        from check_a3_ntc_r4_events import FIELDS
+
+        with ZipFile(R4) as z:
+            data = json.loads(z.read("Checks/R4-timing-trial.json"))
+            parts = list(csv.DictReader(StringIO(z.read("Rework/C144-C173-trial.csv").decode())))
+            self.assertEqual(z.read("Checks/R4-events.csv").decode().strip(), ",".join(FIELDS))
+            self.assertEqual(
+                z.read("Checks/check_a3_ntc_r4_events.py"),
+                Path("scripts/check_a3_ntc_r4_events.py").read_bytes(),
+            )
+            self.assertEqual(
+                z.read("Rework/C144-C173-location.svg"),
+                R4.with_name("A3-NTC-RAMP-R4-timing.svg").read_bytes(),
+            )
+            bom = {
+                r["Reference"]: r["MPN"]
+                for r in csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode("utf-8-sig")))
+            }
+        self.assertEqual([r["Ref"] for r in parts], ["C144", "C173"])
+        self.assertEqual([r["Fit"] for r in parts], ["GRM1555C1H101FA01D", "GRM1555C1H822GE01D"])
+        for r in parts:
+            self.assertEqual(bom[r["Ref"]], r["Remove"])
+            self.assertGreater(data["pads"][r["Ref"]]["gap_mm"], 0.59)
+        self.assertEqual(len(data["cad"]["matching_CAM"]), 17)
+        clock = data["timing"]["clock"]
+        self.assertAlmostEqual(clock["minimum_MHz"], 60.168, places=3)
+        self.assertLess(clock["zero_trace_max_40_MHz"], clock["minimum_MHz"])
+        timing = data["timing"]["rows"]
+        self.assertAlmostEqual(timing[-1]["trial_ms"], 99.1683, places=4)
+        self.assertTrue(all(x["margin_ms"] < 0 or x["setup_ns"]["40"] < 0 for x in timing))
+        cases = data["phases"]["cases"]
+        for k, row in cases["B1.12"]["meshes"].items():
+            self.assertGreater(row["U46"]["total_mA"], 500)
+            self.assertAlmostEqual(row["U46"]["JP1_at_500mA_V"], 3.325, places=3)
+            self.assertLess(cases["low"]["meshes"][k]["U46"]["total_mA"], 495)
+            self.assertLess(cases["X61_stress"]["meshes"][k]["U46"]["release_mV"], 0)
+
     def test_copper_and_cam(self):
         with ZipFile(R4) as z:
             data = json.loads(z.read("Checks/R4-copper.json"))
@@ -355,12 +393,29 @@ class Assembly(unittest.TestCase):
 
 class ColdStart(unittest.TestCase):
     def capture(
-        self, peak=4.5, width=2000, pg=9580, on=10065, ct_bias=0, c18=8740, core=750, vin=700, jp=650, mux=850
+        self,
+        peak=4.5,
+        width=2000,
+        pg=9580,
+        on=10065,
+        ct_bias=0,
+        c18=8740,
+        core=750,
+        vin=700,
+        jp=650,
+        mux=850,
+        supply=3.35,
+        trial=False,
+        error=None,
+        raw=False,
+        droop=0,
+        end=13900,
+        late_peak=None,
     ):
         stream = StringIO()
         writer = csv.writer(stream)
         writer.writerow(COLUMNS)
-        for t in range(-150, 13900):
+        for t in range(-150, end):
 
             def ramp(start, dt, v, t=t):
                 return min(1, max(0, (t - start) / dt)) * v
@@ -369,8 +424,8 @@ class ColdStart(unittest.TestCase):
             writer.writerow(
                 [
                     t,
-                    ramp(0, jp, 3.35),
-                    peak if t >= 0 else 0,
+                    ramp(0, jp, supply) - (droop if t == 11010 else 0),
+                    late_peak if late_peak is not None and t == 158000 else peak if t >= 0 else 0,
                     ramp(1600, vin, 3.18),
                     ramp(5500, 550, 1.854),
                     ramp(6230, core, 1.123),
@@ -386,7 +441,55 @@ class ColdStart(unittest.TestCase):
                 ]
             )
         stream.seek(0)
-        return inspect(stream, 10, 0.1, 0.05)
+        if raw:
+            return stream
+        return inspect(stream, 10, 0.1, 0.05, trial=trial, jp1_error_mv=error)
+
+    def test_timing_trial(self):
+        with self.assertRaises(ValueError):
+            self.capture(trial=True)
+        args = {"supply": 3.37, "trial": True, "error": 2.0, "width": 1700, "c18": 8000}
+        result = self.capture(**args)
+        self.assertEqual(result["verdict"], "WITHIN_SAMPLED_BUDGET", result["issues"])
+        self.assertEqual(result["ramp"]["RT_proxy_min_us"], 790)
+        self.assertEqual(result["ramp"]["minimum_us"]["U46"], 1260)
+        self.assertEqual(self.capture(**args, droop=0.007)["verdict"], "REVIEW")
+        for bad in [{"supply": 3.35}, {"supply": 3.377}, {"width": 1500}, {"c18": 7700}]:
+            self.assertEqual(self.capture(**(args | bad))["verdict"], "REVIEW")
+        self.assertEqual(self.capture(**args, peak=5.1)["verdict"], "HOLD")
+        self.assertEqual(self.capture(width=1700, c18=8000)["verdict"], "REVIEW")
+
+    def test_r4_events(self):
+        from check_a3_ntc_r4_events import FIELDS, assess
+
+        fields = "raw.csv,10,0.1,0.05,default,,0.6,18,126,0,0,1,126.01,18,95,126.0101,130,159,1,fixture"
+        row = dict(zip(FIELDS, fields.split(","), strict=True))
+
+        def check(**mods):
+            return assess(row | mods, self.capture(raw=True))
+
+        self.assertIn("R7 waveform ends before LinkUp with uncertainty", check()["issues"])
+        full = self.capture(raw=True, end=159100)
+        self.assertEqual(assess(row, full)["status"], "WITHIN_EVENT_SCREEN")
+        pulse = self.capture(raw=True, end=159100, late_peak=5.1)
+        self.assertEqual(assess(row, pulse)["status"], "HOLD")
+        self.assertEqual(check(A3_TP2_INIT_ms="")["status"], "REVIEW")
+        self.assertIn(
+            "Check A3 PROGRAM, INIT and DONE sequence on the scope", check(A3_TP2_INIT_ms="9")["issues"]
+        )
+        self.assertTrue(
+            any(issue.startswith("100 ms") for issue in check(A3_TP3_DONE_ms="100.599")["issues"])
+        )
+        self.assertEqual(check(B1_TP2_PERST_ms="16")["status"], "HOLD")
+        self.assertTrue(
+            any(issue.startswith("REFCLK") for issue in check(REFCLK_valid_ms="125.91")["issues"])
+        )
+        self.assertEqual(check(mv_error="0.46", A3_TP3_DONE_ms="")["status"], "HOLD")
+        self.assertTrue(
+            any("trial floor" in issue for issue in check(fit="100p_8n2", jp1_error_mv="2")["issues"])
+        )
+        with self.assertRaises(ValueError):
+            check(edge_error_us="nan")
 
     def test_r4(self):
         sample = self.capture()

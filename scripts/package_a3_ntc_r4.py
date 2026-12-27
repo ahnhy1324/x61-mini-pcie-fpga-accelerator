@@ -145,6 +145,13 @@ def publish_r4(root, files, cli):
     precharge["physical"] = json.loads((root / "thermal-check/C167.json").read_bytes())
     files["Rework/C167-location.svg"] = (root / "thermal-check/C167.svg").read_bytes()
     files["Checks/R4-C167.json"] = dump(precharge)
+    from check_a3_ntc_window import evaluate, locator
+
+    window, files["Rework/C144-C173-trial.csv"] = evaluate(
+        root, files, power, ref["mesh"], precharge, spi["budget"], cli
+    )
+    window["pads"], files["Rework/C144-C173-location.svg"] = locator(files)
+    files["Checks/R4-timing-trial.json"] = dump(window)
     phases = phase_current(files, ref["mesh"], power)
     assert phases["minimum_us"] == MIN_RISE_US
     files["Checks/R4-phases.json"] = dump(phases)
@@ -173,9 +180,13 @@ def publish_r4(root, files, cli):
     for name in (
         "check_a3_ntc_inrush_capture.py",
         "check_a3_ntc_r4_capture.py",
+        "check_a3_ntc_r4_events.py",
         "check_a3_thermal_captures.py",
     ):
         files["Checks/" + name] = (Path("scripts") / name).read_bytes()
+    from check_a3_ntc_r4_events import FIELDS
+
+    files["Checks/R4-events.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Checks/R4-capture.csv"] = (",".join(COLUMNS) + "\n").encode()
     files["Checks/C24-bias.json"] = Path("docs/data/a3-ntc-ramp-caps.json").read_bytes()
     files["Checks/C23-bias.json"] = Path("docs/data/a3-ntc-aux-bias.json").read_bytes()
@@ -197,6 +208,7 @@ def publish_r4(root, files, cli):
         b"R23 moved to the bottom next to U6 after R4.3. Fill, planarize and cap all 191 listed vias, including R23.1 and U22.7.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"Check R7 from JP1 power-on. C167 820 pF. 680 pF and 1 nF are comparisons only. Read Checks/R4-C167.json.\n"
+        b"C144-C173-trial.csv is a paired laboratory rework, never a BOM. Fails at JP1 3.3165 V. See R4-timing-trial.json before use.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
     )
@@ -218,6 +230,7 @@ def publish_r4(root, files, cli):
         ("-bottom.png", "bottom.png"),
     ]:
         (OUT.parent / (OUT.name + suffix)).write_bytes(files["Drawings/" + member])
+    OUT.with_name(OUT.name + "-timing.svg").write_bytes(files["Rework/C144-C173-location.svg"])
     OUT.with_name(OUT.name + "-C167.svg").write_bytes(files["Rework/C167-location.svg"])
     OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])
     print("R4.6", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

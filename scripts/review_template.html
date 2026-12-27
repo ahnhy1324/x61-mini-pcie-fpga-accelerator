@@ -128,7 +128,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h2>최신 설계 · A3 NTC-RAMP R4.6와 B1.12</h2>
 <p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · ERC와 DRC 위반 0건 · 거버 복원 단선과 단락 0건</p>
 <p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 69.09 mm로 줄였습니다. R4.6은 R183·R184를 U47과 C174로 교체해 U5와 U46의 충전을 분리합니다. R4.5와 하면 동박이 달라 새 PCB가 필요합니다. C167은 820 pF입니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.6 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.6 설계 근거와 계측 절차</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.6 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.6 설계 근거와 계측 절차</a><a href="#r46-trial">100 ms와 전류 비교</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
 <div class="card-note" id="review-zip-links" style="display:none"><a href="current/A3-R4.pdf">R4.6 회로도 18장</a><a href="current/A3-R4.pdf#page=2">U5와 R180</a><a href="current/A3-R4.pdf#page=5">U47과 U46 기동 회로</a><a href="current/A3-R4.pdf#page=15">U20 · U43과 C144</a><a href="current/A3-R4.pdf#page=18">온도 감시</a><a href="current/R173.svg">R173 위치도</a><a href="current/B1.12.pdf">지그 회로도 10장</a><a href="current/A3-R4.step" download>카드 STEP</a><a href="current/B1.12.step" download>지그 STEP</a></div>
 <div class="slot-form">
 <label>기동 조건 · 용량 +20%<select id="aux-r4load"><option value="fast_70" selected>빠른 상승 · 70%</option><option value="fast_75">빠른 상승 · 75%</option><option value="fast_70_core_310mA">코어 310 mA · 70%</option><option value="overlap_70">두 충전 중첩 · 70%</option><option value="fast_70_core_240mA">코어 240 mA · 70%</option></select></label>
@@ -211,6 +211,27 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">효율 70%, 부하 용량 +20%, 단계별 순차 충전 가정입니다. VIN 돌입 전류는 별도입니다. C18이 이르게 상승하면 TP37과 CORE·SerDes·RX·TX를 함께 측정하세요.</p>
 <p id="aux-r42slot"></p>
 <p>복귀 여유가 음수이면 저전압 발생 후 정상 판정이 늦어질 수 있습니다. X61의 실제 접점 저항과 공급 능력은 확인 전입니다. 노트북에 장착한 상태에서는 USB-C를 연결하지 마세요.</p>
+</details>
+<h3 id="r46-trial" style="scroll-margin-top:92px">기동 시간과 전류 · 같은 기판에서 두 부품 교체</h3>
+<p>기본 BOM은 C144 220 pF와 C173 10 nF입니다. 아래 조합은 외부 지그에서만 시험합니다. 100 ms를 만족해도 플래시 읽기와 실제 PERST#를 확인해야 합니다.</p>
+<div class="slot-form">
+<label>클럭 설정 (MHz)<select id="aux-tryclk"><option>62</option><option>38.8</option><option>19.4</option></select></label>
+<label>전원과 접점 조건<select id="aux-tryrail"><option value="B1.12">기본 지그 하한 · 3.3165 V</option><option value="low">정밀 전원 하한 · 3.361575 V</option><option value="high">정밀 전원 상한 · 3.378425 V</option><option value="X61_three">X61 가정 · 3접점 각 50 mΩ</option><option value="X61_stress">X61 가정 · 접점과 경로 각 100 mΩ</option></select></label>
+<label>RT 추가 지연 가정<select id="aux-tryrt"><option value="0">추가 없음</option><option value="1">기생 10 pF와 250 µs</option></select></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small id="aux-trylabel">U46 충전 시 지그 전류</small><strong id="aux-tryma"></strong><span id="aux-trylimit"></span></div>
+<div><small>100 ms까지 남은 시간</small><strong id="aux-trytime"></strong><span>느린 U2와 U46 · 5.42 Mbit</span></div>
+<div><small>40% 창에서 설정 여유</small><strong id="aux-tryns"></strong><span id="aux-tryfull"></span></div>
+<div><small>NT8 복귀 여유</small><strong id="aux-trymv"></strong><span id="aux-tryhold"></span></div>
+</div>
+<div id="aux-trybars"></div>
+<p class="slot-status slot-warn" id="aux-trymsg" aria-live="polite"></p>
+<p id="aux-trybound"></p>
+<p class="muted small">검은 선은 100 ms입니다. 코어 310 mA, 효율 70%, 충전 중첩이 없는 조건에서 두 동박 계산 중 불리한 값을 썼습니다. 전류는 빠른 상승, 시간은 느린 상승에서 계산했습니다. 기동 시간에 33 ms 초기화와 저속 전송을 포함했습니다.</p>
+<details id="r46-trial-lands"><summary>교체 위치 · 하면 C144 100 pF와 상면 C173 8.2 nF</summary>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-timing.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-timing.svg" alt="USB-C를 위로 두면 하면의 C144는 U45 아래, 상면의 C173은 U46 아래에 있습니다."></a><figcaption>거버에서 추출한 개구입니다. R173은 열 차단 설정이므로 그대로 둡니다. 카드 TP2는 INIT_N, 지그 TP2는 PERST#입니다.</figcaption></figure>
+<p>시험안은 ERC·DRC·미연결·회로 차이 0건입니다. 434개 넷, 실장 294개 위치·방향과 거버·드릴 17개의 가공 명령을 대조했습니다. <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.6 검토 ZIP</a>의 Rework에 부품표가 있고 Checks에 R4-capture.csv와 R4-events.csv가 있습니다.</p>
 </details>
 <details id="r4-choices"><summary>같은 기판에서 C173을 교체하면 · 6.8 / 8.2 / 10 nF</summary>
 <p>아래는 효율 70%에서 충전이 겹치지 않는 조건입니다. 전류는 빠른 상승, 시간은 느린 상승을 각각 계산했습니다. 10 nF만 기본 BOM에 들어 있습니다.</p>
@@ -862,6 +883,33 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
  };
  for(const name of ['spif','spiw','spir']) e(name).addEventListener('change',updateSPI);
  updateSPI();
+ const bounds=review.ntcR4.trial.timing.clock;
+ e('trybound').textContent='5.42 Mbit를 100 ms 안에 전송하려면 공칭 '+bounds.minimum_MHz.toFixed(2)+' MHz 이상이 필요합니다. 읽기 창이 40%라면 배선 지연을 0으로 놓아도 상한은 '+bounds.zero_trace_max_40_MHz.toFixed(2)+' MHz입니다. 62 MHz에서 필요한 읽기 창은 한 주기의 '+bounds.required_window_at_62_percent.toFixed(2)+'% 이상입니다.';
+ const updateTrial=()=>{
+   const trial=review.ntcR4.trial, tm=trial.timing, key=e('tryrail').value, rig=!key.startsWith('X61');
+   const q=tm.rows.find(x=>x.MHz===Number(e('tryclk').value));
+   const meshes=Object.values(trial.phases.cases[key].meshes).map(row=>row.U46);
+   const peak=Math.max(...meshes.map(r=>r.total_mA)), release=Math.min(...meshes.map(r=>r.release_mV));
+   const hold=Math.min(...meshes.map(r=>r.hold_mV)), done=q.trial_ms+Number(e('tryrt').value)*tm.added_10pF_250us_ms;
+   const metric=(name,val,text)=>{const m=e('try'+name);m.textContent=text;m.style.color=val<=0?'#a63e20':'#115e68'};
+   const signed=v=>(v>0?'+':'')+v.toFixed(2);
+   e('trylabel').textContent=rig?'U46 충전 시 지그 전류':'U46 충전 시 카드 전류';
+   metric('ma',rig?500-peak:1,peak.toFixed(2)+' mA');
+   e('trylimit').textContent=rig?'500 mA까지 '+signed(500-peak)+' mA':'실제 슬롯 허용 전류 미확인';
+   metric('time',100-done,signed(100-done)+' ms');
+   metric('ns',q.setup_ns[40],signed(q.setup_ns[40])+' ns');
+   e('tryfull').textContent='한 주기 가정 '+signed(q.setup_ns[100])+' ns';
+   metric('mv',release,signed(release)+' mV');
+   e('tryhold').textContent='유지 여유 '+signed(hold)+' mV';
+   bars('trybars',[['기본 조립',q.baseline_ms],['두 부품 교체',done]],100,170,'ms');
+   const notes=[rig?(peak>=500?'지그 500 mA 초과로 이 조건은 제외합니다.':'JP1 3.37 V ±0.25%와 R7 측정 오차를 포함한 전류 상한을 확인해야 합니다.'):'X61 전원은 가정입니다. 지그의 전류 한도는 적용하지 않습니다.'];
+   if(release<=0)notes.push('저전압 이후 복귀 여유가 부족합니다.');
+   if(done>=100)notes.push('전송 시간이 100 ms를 넘습니다.');
+   if(q.setup_ns[40]<=0)notes.push('40% 창의 읽기 시간이 부족합니다. 실제 샘플 위상과 유지 시간은 미확인입니다.');
+   e('trymsg').textContent=notes.join(' ');
+ };
+ for(const name of ['tryclk','tryrail','tryrt']) e(name).addEventListener('change',updateTrial);
+ updateTrial();
  const phases=review.ntcR4.phases;
  const pulse=name=>phases.cases[name].meshes["0.02"];
  for(const [key,label] of Object.entries({IO:'IO · TP9',CORE:'코어 · TP8',U5:'U5 · C18',U46:'U46 · TP10'})){

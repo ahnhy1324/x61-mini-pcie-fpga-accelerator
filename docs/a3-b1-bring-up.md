@@ -1,12 +1,18 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-**현재 시험 조합은 [NTC-RAMP-R4.1과 B1.12](manufacturing/a3-ntc-r4.md)다.** JP1의 3.3 V만 사용한다. R112·R113·R182가 전면 U20 반대편에 있고 UFL 표시 옆 TP31 중심이 (104.37, 94.68) mm인지 확인한다. U46 TPS22997, R180 348 kΩ, C23 GRM188Z71A106KA73D, C173 8.2 nF, R14 10 kΩ, R183 33 kΩ, R184 68 kΩ을 확인한다. C18.1과 TP10은 각각 스위치 전단과 후단이다. 전원 인가 시 B1.12 R7 양단과 두 노드를 동시에 기록한다. `Checks/R4-capture.csv`와 같은 ZIP의 검사기로 500 mA 및 중첩 여부를 확인한다. C23·C24 실효용량과 100 ns 부하 제거는 별도로 측정한다. R2 스위치와 혼용하지 않는다. USB-C는 X61에서 분리한 카드 단독 시험에만 쓴다.
+**현재 시험 조합은 [A3 NTC-RAMP R4.6과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.6에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
+
+1. 기본 C144 220 pF, C173 10 nF와 R173 57.6 kΩ에서 시작한다. C18.1과 TP10은 U46의 입력과 출력이다. U5 PG, C172.1, U46.10과 함께 관측한다. C23·C24 실효용량과 100 ns 부하 제거는 별도 측정한다.
+2. [R4.6 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
+3. [기동 비교용 100 pF와 8.2 nF](../review/index.html#r46-trial)는 별도 시험이다. 기존 JP1 전압 하한에서 501.47 mA이므로 기본 실장과 섞지 않는다. U43이 감시하는 네 레일의 안정 시간과 C18 기동 순서를 확인한다. R173 조정은 따로 진행한다.
+
+## 이전 기판별 비교 기록
 
 **이전 NTC-RAMP-R2의 TP10은 U46 출력이다.** 전단 RAW_2V5는 C18.1에서 측정한다. R180 316 kΩ, U46 TPS22998, R183 4.7 kΩ, C172 6.8 nF, C24 15 µF, C147 1 nF와 R173 기본값을 대조한다. C166은 미실장이다. TP7과 TP35를 비교해 입력 복귀 지연과 열 보호를 함께 확인한다. 카드 단독 전원에서 Pi 역급전이 없고 TP2가 LOW인지 먼저 확인한다. 그 뒤 지그 기본 C12로 카드 선행 기동과 동시 기동을 분리해 기록한다. B1의 TP8·9 양단 전압, C18.1, C172.1, TP10을 함께 기록하고 C25.1의 VCCA가 C24.1의 VCCAUXA보다 먼저 켜지는지 확인한다. [순차 충전 기준](manufacturing/a3-ntc-ramp.md)과 해당 ZIP의 실장표를 적용한다. 아래의 TP10 RAW 표기는 U46이 없는 기판에만 해당한다.
 
 **이전 NTC-AUX-EVAL**의 변경품은 R180 348 kΩ, R181·182 332 kΩ과 U5·U20 분압기, C15·17·18·24·82·83, FB1·2다. 기존 판의 스텐실·CPL과 섞지 않는다. C17·18의 실효 용량 합계가 10 µF 이상인지 확인한다. TP10, C76.1, V10 뒤 C24.1과 R7을 동시 기록한다. 기존 견적판 V10 뒤는 C82.1이다. R7 500 mA 한도, 2.375–2.625 V, 부하 해제 후 최대 리플과 감시기 재진입을 측정 불확도까지 포함해 확인한다. [실장별 계산과 시험 중단 조건](manufacturing/a3-ntc-aux-pdn.md)
 
-가속카드는 **A3 NTC 초도판**, 캐리어는 **B1.11 통합 실장**을 시험 조합으로 사용한다. B1.10은 CEM 리셋 타이밍의 대조군으로 쓴다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다. [A3 NTC KiCad 및 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 조립별 제조 ZIP](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [B1.10 대조군](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
+초기 대조군에서는 **A3 NTC 초도판**과 **B1.11 통합 실장**을 시험 조합으로 사용했다. B1.10은 CEM 리셋 타이밍의 대조군으로 쓴다. 전원·기구·USB 브리지 시험은 FPGA 구성 없이 진행할 수 있다. PCIe 열거는 먼저 별도의 정상 Endpoint로 확인한다. A3 자체의 열거에는 검증된 구성 이미지가 필요하다. 아래 항목의 실측값은 아직 없다. [A3 NTC KiCad 및 견적 ZIP](../review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.11 조립별 제조 ZIP](../review/b1-cem-release-timer/B1.11-POPULATION-OPTIONS.zip) · [B1.10 대조군](../review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip)
 
 A3와 대조군 B1.10의 회로도를 KiCad에서 다시 열어 넷리스트와 PCB를 대조했다. A3 골드핑거 **52개**와 B1.10의 FFC·소켓·전원 패드 **258개**가 해당 회로도와 일치한다. PCIe lane 0과 REFCLK는 JH1에서 JM1을 거쳐 A3 U1까지 극성과 방향을 확인했다. JH2에서 JC1로 이어지는 CEM의 lane 0과 REFCLK도 확인했다. A3의 1.5 V 접점 세 곳과 USB 핀 36/38은 개방이다. B1.10 기본 실장은 1.5 V도 감시하므로 A3에 3.3 V만 공급하는 시험은 아래의 R30/R32 조립 조건을 적용한다. [핀별 대조 결과](data/a3-ntc-b1-10-interface.json) · [NTC판 장착 3D와 체결 수치](bench-mechanical-design.md#b110-전체-조립)
 

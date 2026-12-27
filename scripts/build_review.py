@@ -141,7 +141,11 @@ def write_index(data):
             if ([row['pF'] for row in precharge['trials'] if row['selected']] != [820]
                     or power['startup']['timer']['dvdt_pf'] != 820):
                 raise ValueError('C167 population differs from the R4.6 input timing model')
-            data['ntcR4'] = {'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
+            trial = json.loads(r4.read('Checks/R4-timing-trial.json'))
+            if (r4.read('Rework/C144-C173-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-timing.svg').read_bytes()
+                    or set(trial['cad']['changes']) != {'C144', 'C173'}):
+                raise ValueError('Update the paired R4.6 timing trial and both rework views')
+            data['ntcR4'] = {'trial':trial,'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
                              'timing':power['timing'], 'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],

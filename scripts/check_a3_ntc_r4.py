@@ -110,7 +110,7 @@ def rig_check(report, copper, limits):
     return bench
 
 
-def phase_current(files, rig, power):
+def phase_current(files, rig, power, *, ct=None, jp1=None):
     """Non-overlapping linear ramps after VIN. Deliberately separate a release test from a hold test."""
     import io
 
@@ -144,7 +144,8 @@ def phase_current(files, rig, power):
         for name, ns in groups.items()
     }
     assert banks == {"IO": 62.6, "CORE": 182.4, "U5": 20, "U46": 25.6}
-    rise = power["timing"]["rise_min_corner_model_ms"] / 2
+    timing_case = power["timing"] if ct is None else power["B1_12"]["C173_trials"][ct]
+    rise = timing_case["rise_min_corner_model_ms"] / 2
     aux = LOADS.sum() + 2 * DIV + 0.00027
     times = {"IO": 0.75, "CORE": 0.75, "U5": 0.75, "U46": rise, "steady": None}
 
@@ -167,13 +168,15 @@ def phase_current(files, rig, power):
         w[:3] += volts * currents / 0.70
         return w
 
+    sources = [] if jp1 is None else [(key, value, 0.075, 0) for key, value in jp1.items()]
     cases = {}
     for name, source, contact, extra in [
+        *sources,
         ("B1.12", 3.3165, 0.075, 0),
         ("X61_three", 3.003, 0.05, 0),
         ("X61_stress", 3.003, 0.10, 0.10),
     ]:
-        bench = name == "B1.12"
+        bench = name == "B1.12" or (jp1 is not None and name in jp1)
         case = cases[name] = {"V": source, "contact_ohm": contact, "extra_path_ohm": extra, "meshes": {}}
         for area in MESHES:
             solve = network(copper, rig, area, FINGERS if bench else MAIN, np.full(5, contact), bench)[0]
@@ -189,8 +192,25 @@ def phase_current(files, rig, power):
                     "hold_mV": 1000 * (q["NT8_V"] - threshold["maximum_fall"] - SENSE_ERROR),
                 }
             if bench:
-                expected = power["B1_12"]["per_mesh_mm2"][str(area)]["fast_70_core_310mA"]["total_mA"]
-                assert abs(row["U46"]["total_mA"] - expected) < 1e-7
+                if name == "B1.12":
+                    ref = power["B1_12"]["per_mesh_mm2"][str(area)]
+                    expected = (
+                        ref["fast_70_core_310mA"]["total_mA"]
+                        if ct is None
+                        else ref["C173_trials"][ct]["fast_70_core310_mA"]
+                    )
+                    assert abs(row["U46"]["total_mA"] - expected) < 1e-7
+                    if ct is not None:
+                        lo, hi = 3.3165, 3.3835
+                        charge = watts("U46", rise)
+                        assert solve(charge, lo)["total_A"] > 0.5 > solve(charge, hi)["total_A"]
+                        for _ in range(36):
+                            mid = (lo + hi) / 2
+                            if solve(charge, mid)["total_A"] >= 0.5:
+                                lo = mid
+                            else:
+                                hi = mid
+                        row["U46"]["JP1_at_500mA_V"] = hi
                 for key in groups:
                     lo, hi = 0.05, 4
                     for _ in range(40):
