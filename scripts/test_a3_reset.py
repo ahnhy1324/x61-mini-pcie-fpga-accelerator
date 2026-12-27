@@ -196,6 +196,64 @@ class P2(unittest.TestCase):
             with self.assertRaises(ValueError):
                 assess({**row, **change})
 
+    def test_width_pour_and_checks(self):
+        project = json.loads(self.z.read("Hardware/Card/x61_accel.kicad_pro"))["board"]["design_settings"]
+        self.assertEqual(project["rules"]["min_connection"], 0.1)
+        self.assertEqual(project["rule_severities"]["connection_width"], "error")
+        for rule in ("copper_sliver", "track_width", "clearance"):
+            self.assertNotEqual(project["rule_severities"][rule], "ignore")
+        report = self.data("P2-width")
+        self.assertEqual(report["routing"][1], self.data("CAM")["routing"])
+        self.assertEqual(report["line_matches"], 4525)
+        self.assertEqual(len(report["previous_connection_errors"]), 6)
+        self.assertFalse(self.data("drc")["violations"])
+        self.assertEqual(len(report["unchanged_non_copper_CAM"]), 9)
+        self.assertEqual(len(report["pours_mm2"]), 4)
+        for name in report["pours_mm2"]:
+            self.assertIn(name.encode(), self.z.read("Hardware/Card/x61_accel.kicad_pcb"))
+        old, new = report["straight"]
+        self.assertEqual([len(old), len(new)], [83, 5])
+        self.assertEqual(sum(q[0].startswith("In") for q in old), 29)
+        self.assertEqual(
+            [(n, p) for _, n, p, *_ in new],
+            [
+                ("SLOT_3V3", [126.114999, 107.725]),
+                ("CORE_1V1", [113.0, 98.8]),
+                ("GND", [107.399999, 84.475]),
+                ("GND", [119.0, 106.8]),
+                ("IO_1V8", [105.8, 82.925]),
+            ],
+        )
+        self.assertFalse(any(row[0].startswith("In") for row in new))
+        self.assertEqual(report["references"]["ground_missing_outside_launch_mm"], 0)
+        self.assertEqual(report["references"]["contiguous"], {"In1.Cu": 1, "In6.Cu": 1})
+        self.assertEqual(report["references"]["centerline_increases"], 0)
+        self.assertEqual(len(report["references"]["remaining_gaps"]), 7)
+        self.assertEqual(self.z.read("Drawings/P2-width.svg"), Path(str(ART) + "-width.svg").read_bytes())
+
+    def test_p2_dc_and_feedback(self):
+        d = self.data("P2-width")
+        before, after = d["resistance"]
+        self.assertEqual(len(before), 11)
+        self.assertEqual(sum(len(v["0.02"]) for v in after.values()), 68)
+        for n, v in after.items():
+            self.assertEqual(before[n]["targets"], v["targets"])
+            for ref in (v["source"] + " " + v["targets"]).split():
+                self.assertIn(tuple(ref.split(".")), self.nets[n])
+            for grid in ("0.08", "0.02"):
+                self.assertEqual(len(v[grid]), len(v["targets"].split()))
+        for u, t in [("U3", "C12.1"), ("U4", "C8.1"), ("U5", "C17.1")]:
+            item = d["feedback"][u]
+            self.assertEqual(item["tap"], t)
+            self.assertGreater(item["SW_to_FB_mm"], 0.30)
+            self.assertAlmostEqual(item["eq5_pF"] * item["R_lower_ohm"], 12e6)
+            self.assertLess(abs(item["fitted_pF"] / item["eq5_pF"] - 1), 0.02)
+        banks = self.data("P2-startup")["banks"]
+        for label, rail, nom in [("CORE", "CORE_1V1", 47), ("IO", "IO_1V8", 62.6), ("U5", "RAW_2V5", 20)]:
+            self.assertAlmostEqual(
+                sum(v for c, v in banks[label]["parts"].items() if (c, "1") in self.nets[rail]), nom
+            )
+
     def test_package(self):
         d = self.data("CAM")
         self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2", 435, 295))

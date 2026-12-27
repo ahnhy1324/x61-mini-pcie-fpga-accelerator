@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 from extract_x61_slot import CARD
+from shape_a3_reset_power import edit as shape_power
 from stage_a3_ntc_c24 import check, fill_zones_guarded, generate
 from stage_a3_ntc_ramp import via, xy
 from stage_card_direct_monitor import (
@@ -456,6 +457,7 @@ def build(folder, cli, quick=False):
                 z.extract(name, folder)
     p = folder / "Hardware/Card/x61_accel.kicad_pcb"
     b = layout(pcb.LoadBoard(str(p)), p.parent)
+    shape_power(b)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:
         schematic(p.parent, b)
@@ -463,6 +465,12 @@ def build(folder, cli, quick=False):
     fill_zones_guarded(b)
     pro = p.with_suffix(".kicad_pro")
     keep = pro.read_bytes()
+    for old, new in [
+        (b'"min_connection": 0.0,', b'"min_connection": 0.1,'),
+        (b'"connection_width": "warning"', b'"connection_width": "error"'),
+    ]:
+        assert keep.count(old) == 1
+        keep = keep.replace(old, new)
     pcb.SaveBoard(str(p), b)
     pro.write_bytes(keep)
     if not quick:

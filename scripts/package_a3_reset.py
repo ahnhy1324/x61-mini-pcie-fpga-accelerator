@@ -245,6 +245,10 @@ def prepare(root, cli):
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2.md").read_bytes()
     assert "u7_max_V" in json.loads(files["Checks/local.json"])["fine"]["cases"][0]
+    from check_a3_reset_width import standard_files
+
+    save(root / "P2.zip", files)
+    files.update(standard_files(None, root / "P2.zip", cli=cli))
     save(root / "P2.zip", files)
 
 
