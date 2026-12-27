@@ -94,6 +94,8 @@ def write_index(data):
     bench = REVIEW / 'b1-cem-release-timer'
     from check_b1_14_package import audit as check_latest_fixture
     data['b114'] = check_latest_fixture()
+    from check_b1_14_monitor import audit_monitor
+    data['b114']['monitor'] = audit_monitor()
     proof = read(ROOT / 'docs/data/b1-12-mini-delay.json')
     with zipfile.ZipFile(bench / 'B1.12-MINI-DELAY.zip') as delay:
         if json.loads(delay.read('Verification/B1.12.json')) != proof:

@@ -85,6 +85,8 @@ TP11은 (101.65,86.50)이다. R14.2와 C18.1은 부품 외곽에서 벗어난 �
 
 <!-- online -->
 
+[현재 B1.14-M 실장안](b1-14-monitor.md)은 이 기판의 두 저항을 교체한다. 아래 단일 귀환 추정은 이력이며, 양쪽 접지 동박을 포함한 접점 수별 표와 현재 판정기는 M 문서에 있다.
+
 ## 검토 자료
 
 [통합 화면](../../review/index.html#b1-14) · [지그 ZIP](../../review/b1-cem-release-timer/B1.14-MINI-POR.zip) · [P2D ZIP](../../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [P2D 재기동 시험의 전제](a3-reset-p2d.md) · [기구 검토](../bench-mechanical-design.md) · [전체 계산](../data/b1-14-mini-por.json)

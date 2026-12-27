@@ -14,7 +14,16 @@ P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
 POR = "review/b1-cem-release-timer/B1.13-MINI-POR.zip"
 P2D = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip"
 B114 = "review/b1-cem-release-timer/B1.14-MINI-POR.zip"
+MONITOR = "review/b1-cem-release-timer/B1.14-M.zip"
 ASSETS = {
+    "/review/current/B1.14-M.pdf": (MONITOR, "Review/B1.14-M.pdf"),
+    "/review/current/B1.14-M.step": (MONITOR, "Assembly/B1.14-M-assembly.step"),
+    "/review/current/B1.14-M-BOM.csv": (MONITOR, "Assembly/BOM.csv"),
+    "/review/current/B1.14-M-CPL.csv": (MONITOR, "Assembly/CPL.csv"),
+    "/review/current/B1.14-M-cold.csv": (MONITOR, "Verification/B1.14-M-cold.csv"),
+    "/review/current/B1.14-M-restart.csv": (MONITOR, "Verification/B1.14-M-restart.csv"),
+    "/review/current/P2D-thermal.csv": (MONITOR, "Verification/P2D-thermal.csv"),
+    "/review/current/P2D-inhibit.csv": (MONITOR, "Verification/P2D-inhibit.csv"),
     "/review/current/B1.14.pdf": (B114, "Review/B1.14.pdf"),
     "/review/current/B1.14.step": (B114, "Assembly/B1.14-assembly.step"),
     "/review/current/B1.14-BOM.csv": (B114, "Assembly/BOM.csv"),

@@ -1,6 +1,12 @@
 # 검증 결과
 
-## B1.14 지그와 R4.10-P2D
+## B1.14-M 조립안과 R4.10-P2D
+
+[현재 검증 및 시험표](manufacturing/b1-14-monitor.md) · [측정점과 접점 수 비교](../review/index.html#b1-14) · [검증 기록](data/b1-14-monitor.json)
+
+B1.14 실크를 유지하고 R28·R29만 변경했다. 지그 ERC·DRC·미연결·회로도 불일치 0건, 11개 거버와 PTH·NPTH 형상 동일, IPC 접점 1,015개 단선·단락 0건이다. 양쪽 접지 동박을 해석한 전원 5핀·접지 14핀의 U33 계산 여유는 +49.89 mV다. 접점 불량, 전원 충전 중첩, Pi 열거 시각, 열·신호 무결성은 실측 전이다. 이 조합에는 B1.14-M ZIP의 냉기동·재기동·열 시험 자료를 쓴다.
+
+## B1.14 기판 기준과 R4.10-P2D
 
 [통합 화면](../review/index.html#b1-14) · [제조 출력 대조·전류와 접점 검토](manufacturing/b1-14-mini-por.md) · [STEP과 두께별 안착](bench-mechanical-design.md) · [전체 데이터](data/b1-14-mini-por.json)
 

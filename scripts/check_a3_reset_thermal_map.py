@@ -1,4 +1,4 @@
-"""Locate the P2C NTC, its threshold resistor and all five inhibit probes on the as-plotted card."""
+"""Locate the P2C or P2D NTC, its threshold resistor and all five inhibit probes on the as-plotted card."""
 
 import io
 import json
@@ -22,7 +22,7 @@ PROBES = {
 BACK = {"TH1": ("THERM_NTC", "GND"), "R173": ("VIN_PROTECTED", "THERM_HOT_REF")}
 
 
-def exercise(z):
+def exercise(z, fixture_archive=None):
     """A dry contact across the NTC through a permanent series resistor. No driven tip."""
     import math
     from zipfile import ZipFile
@@ -30,7 +30,7 @@ def exercise(z):
     from package_b1_p2c import BENCH
 
     nets, parts = read_netlist(io.BytesIO(z.read("Checks/net.xml")))
-    with ZipFile(BENCH.with_name("B1.13-MINI-POR.zip")) as fixture:
+    with ZipFile(fixture_archive or BENCH.with_name("B1.13-MINI-POR.zip")) as fixture:
         host, devices = read_netlist(io.BytesIO(fixture.read("Verification/net.xml")))
     for name, pins in {
         "THERM_NTC": "R172.2 R167.2 TH1.1 C170.1 U45.3 U45.6",
@@ -89,7 +89,7 @@ def exercise(z):
         assert min(min(r["force_margin_mV"], r["rearm_margin_mV"]) for r in results) > 100
         cases[fit] = results
     return {
-        "host": "B1.13 without FFC",
+        "host": "B1.14-M without FFC" if fixture_archive else "B1.13 without FFC",
         "pin_a": "R172.2",
         "pin_b": "R178.2",
         "shunt_max_ohm": 10100,
@@ -100,9 +100,9 @@ def exercise(z):
     }
 
 
-def locate(z):
+def locate(z, *, monitor=None):
     nets, parts = read_netlist(io.BytesIO(z.read("Checks/net.xml")))
-    cpl = table(z.read("Assembly/P2-CPL.csv"), "Ref")
+    cpl = table(z.read("Assembly/P2D-CPL.csv" if monitor else "Assembly/P2-CPL.csv"), "Ref")
     obj = json.loads(z.read("Checks/step.json"))["parts"]
     fitted = json.loads(z.read("Checks/thermal.json"))
     assert parts["TH1"][2] == "NCU15WF104F6SRC"
@@ -114,7 +114,7 @@ def locate(z):
     assert ("U45", "2") in nets["THERM_HOT_REF"]
     assert ("U44", "3") in nets["THERM_COOL"] and ("U44", "1") in nets["THERM_WARM"]
     assert ("U44", "4") in nets["INPUT_OK"]
-    shunt = exercise(z)
+    shunt = exercise(z, monitor)
     points = {}
     layout = {}
     for layer, side in [("F", "top"), ("B", "bottom")]:
@@ -176,19 +176,21 @@ def locate(z):
     assert shunt["R172.2"]["pad_mm"][1] < -float(cpl["R172"]["PosY"])
     assert shunt["R178.2"]["pad_mm"][1] > -float(cpl["R178"]["PosY"])
     return {
-        "revision": "R4.10-P2C",
+        "revision": "R4.10-P2D" if monitor else "R4.10-P2C",
         "measured": False,
         "sites": points,
         "trip_fixture": shunt,
         "scope": "Top probes at pin 1, bottom parts at centroid. Absolute KiCad mm. Nominal mask opening on copper outside XY STEP bounds only. Does not account for solder, probe body or tolerances.",
-    }, draw(layout, points, fitted)
+    }, draw(layout, points, fitted, monitor=monitor)
 
 
-def draw(layout, points, fitted):
+def draw(layout, points, fitted, *, monitor=None):
+    revision = "R4.10-P2D" if monitor else "R4.10-P2C"
+    host = "B1.14-M" if monitor else "B1.13"
     mint, amber, cyan = "#68e4bf", "#ffbd62", "#83ccff"
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1210" viewBox="0 0 1440 1210">',
-        "<title>R4.10-P2C · 열 보호 시험 위치</title>",
+        f"<title>{revision} · 열 보호 시험 위치</title>",
         '<rect width="1440" height="1210" fill="#0c1c2a"/><g font-family="Segoe UI, Malgun Gothic, sans-serif">',
     ]
 
@@ -257,7 +259,7 @@ def draw(layout, points, fitted):
 
     palette = dict.fromkeys(PROBES, cyan)
     palette.update(R177=amber, R178=mint, TH1=mint, R173=amber)
-    txt(44, 58, "R4.10-P2C    /    열 보호 측정점과 R173", 34, "white", 700)
+    txt(44, 58, f"{revision}    /    열 보호 측정점과 R173", 34, "white", 700)
     txt(
         44,
         104,
@@ -311,7 +313,7 @@ def draw(layout, points, fitted):
     txt(
         44,
         1104,
-        "고온 신호 모의   /   B1.13 단독 · 호스트 분리 · 전원을 끄고 시험선 연결",
+        f"고온 신호 모의   /   {host} 단독 · 호스트 분리 · 전원을 끄고 시험선 연결",
         25,
         "#ff9b9b",
         650,

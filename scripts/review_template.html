@@ -154,25 +154,25 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-14 label{font-size:14px;color:#23485f;display:inline-block}#b1-14 h4{margin:8px 0 12px}
 #b114-rails>div{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;padding:6px 3px;font-size:14px;gap:4px;border-bottom:1px solid #dae3eb;font-variant-numeric:tabular-nums}
 #b114-rails>div>*:not(:first-child){text-align:right}#b114-rails>div b{color:#08695b}
-#b114-fit,#b114-margin{background:#edf4f8;border-left:4px solid #217b86;padding:9px 12px;margin:8px 0;font-size:14px}
+#b114-fit,#b114-margin,#b114-pi,#b114-peak{background:#edf4f8;border-left:4px solid #217b86;padding:9px 12px;margin:8px 0;font-size:14px}
 #b1-14 [data-warn="yes"]{color:#913423;background:#fff2ec;border-color:#ad4633}
 @media(max-width:960px){#b1-14 .b114-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 </style>
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14 지그</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10-P2D 시험판과 B1.14 지그</h2>
-<p><a href="#b1-14"><strong>B1.14 배선과 조립</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-MINI-POR.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
+<h2>A3 R4.10-P2D 시험판과 B1.14-M 지그</h2>
+<p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. P2D에서 R173을 57.6 kΩ에서 71.5 kΩ으로 바꿔도 거버와 드릴 17개가 일치했습니다. 공칭 차단·복귀는 59.83/49.77°C에서 65.56/55.52°C로 바뀝니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
-<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#p2-thermal">열 보호 측정점</a><a href="#reset-p2">R4.10-P2C 리셋 시험판과 계산</a><a href="#p2-filter">P2B 조립 변경</a><a href="#p2-gate">P2C 기동 지연과 TP39</a><a href="#p2-slot">X61 재기동</a><a href="#p2-interfaces">체결부와 USB-C</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
+<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#b1-14">P2D 열 보호 측정점</a><a href="#p2-thermal">P2C 열 시험 이력</a><a href="#reset-p2">R4.10-P2C 리셋 시험판과 계산</a><a href="#p2-filter">P2B 조립 변경</a><a href="#p2-gate">P2C 기동 지연과 TP39</a><a href="#p2-slot">X61 재기동</a><a href="#p2-interfaces">체결부와 USB-C</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
 
 <p class="muted small">P2D 카드 8층 · 회로도 18장 · 실장 296개 · 435개 넷 · C144 100 pF · C167 560 pF · C173 10 nF와 R184 15 MΩ 병렬</p>
-<p class="muted small">B1.14 지그 4층 · 회로도 10장 · 실장 133개 · 197개 넷 · 두 보드 모두 ERC·DRC 0건 · 실측 전</p>
+<p class="muted small">B1.14-M 지그 4층 · 회로도 10장 · 실장 133개 · 197개 넷 · 두 보드 모두 ERC·DRC 0건 · 실측 전</p>
 <h3>이전 기준판 R4.10과 B1.12</h3>
 <p class="muted small">R4.10 카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
@@ -411,13 +411,15 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg"><img loading="lazy" width="1440" height="1110" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg" alt="상면 TP39, R14, C18 거버 위치와 P2B 대비 기동 지연"></a><figcaption>실제 거버와 STEP 외곽 · 위쪽은 USB-C 방향 · 아래 표는 두 버전의 기본 조건입니다. <a href="../docs/manufacturing/a3-reset-p2.md#p2c-기동-지연과-측정점">계산식과 실측 조건</a></figcaption></figure>
 </div>
 <div id="b1-14" style="scroll-margin-top:90px">
-<h3>B1.14 지그 · P2D 장착과 전원 배선</h3>
-<p>같은 4층, 같은 부품과 홀 위치입니다. 외층 전원 포어 20개를 넣고 센스선과 제어선을 다시 그렸습니다. 기존 B1.13으로도 회로 동작을 시험할 수 있습니다. 새 동박의 전압 강하를 확인하려면 B1.14가 필요합니다.</p>
-<div class="card-note"><a href="b1-cem-release-timer/B1.14-MINI-POR.zip">지그 KiCad · CAM 묶음</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">P2D 카드 ZIP</a><a href="../docs/manufacturing/b1-14-mini-por.md">검증표와 측정 순서</a><a href="../docs/bench-mechanical-design.md">조립·받침 도면</a><a href="../docs/data/b1-14-mini-por.json">계산과 검증 원본</a></div>
-<div class="card-note" id="b114-files" style="display:none"><a href="current/B1.14.pdf#page=5">회로도 5쪽 · 션트</a><a href="current/B1.14.pdf#page=7">7쪽 · 리셋</a><a href="current/B1.14.step" download>지그 STEP</a><a href="current/B1.14-BOM.csv" download>BOM</a><a href="current/B1.14-CPL.csv" download>CPL</a><a href="current/B1.14-restart.csv" download>재기동 기록 CSV</a></div>
+<h3>B1.14-M 지그와 P2D 카드 · 전원, 열 보호와 장착</h3>
+<p>지그는 기존 4층 B1.14 기판의 R28과 R29만 바꿉니다. 카드의 열 차단점은 하면 R173으로 조정합니다. 두 작업 모두 기존 PCB를 쓸 수 있습니다.</p>
+<div class="card-note"><a href="b1-cem-release-timer/B1.14-M.zip">지그 KiCad · CAM · 시험 ZIP</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">P2D 카드 ZIP</a><a href="../docs/manufacturing/b1-14-monitor.md">측정 순서와 검증표</a><a href="../docs/bench-mechanical-design.md">조립·받침 도면</a><a href="../docs/data/b1-14-monitor.json">계산과 검사 기록</a><a href="../docs/manufacturing/b1-14-mini-por.md">B1.14 배선 이력</a></div>
+<div class="card-note" id="b114-files" style="display:none"><a href="current/P2D.pdf#page=18">카드 18쪽 · 열 보호</a><a href="current/B1.14-M.pdf#page=5">지그 5쪽 · 션트</a><a href="current/B1.14-M.pdf#page=7">지그 7쪽 · 리셋</a><a href="current/B1.14-M.step" download>지그 STEP</a><a href="current/B1.14-M-BOM.csv" download>BOM</a><a href="current/B1.14-M-CPL.csv" download>CPL</a><a href="current/B1.14-M-restart.csv" download>재기동 기록 CSV</a><a href="current/B1.14-M-cold.csv" download>냉기동 CSV</a><a href="current/P2D-thermal.csv" download>온도 CSV</a><a href="current/P2D-inhibit.csv" download>차단 파형 CSV</a></div>
 <div class="b114-grid">
 <div><label for="b114-view">검토 이미지</label>
 <select id="b114-view">
+<option value="B1.14-M-thermal.svg">열 보호 · 카드 R173과 측정 패드</option>
+<option value="B1.14-M-probes.svg">전원 감시 · 지그 R28·R29와 카드 C134</option>
 <option value="B1.14-copper.svg">거버 · 변경 전과 후</option>
 <option value="B1.14-probes.svg">측정점 · R7, R14, C18</option>
 <option value="B1.14-top.png">지그 상면</option>
@@ -427,26 +429,36 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <option value="b1-14-assembly/assembly-mini-top.png">Mini 평면도</option>
 <option value="b1-14-assembly/assembly-cem-oblique.png">Pi 5 · CEM 모형 장착</option>
 <option value="b1-14-assembly/assembly-cem-top.png">CEM 평면도</option></select>
-<a id="b114-large" target="_blank" href="b1-cem-release-timer/B1.14-copper.svg"><img id="b114-image" src="b1-cem-release-timer/B1.14-copper.svg" alt="B1.13과 B1.14 외층 동박 비교"></a>
+<a id="b114-large" target="_blank" href="b1-cem-release-timer/B1.14-M-thermal.svg"><img id="b114-image" src="b1-cem-release-timer/B1.14-M-thermal.svg" alt="P2D 열 보호 측정점과 R173 위치"></a>
 <p class="small muted">이미지를 누르면 원본이 열립니다. 회로도 10장 ERC, PCB DRC, 미연결, 회로 불일치 0건. 거버와 드릴에서 복원한 1,015개 접점의 단선·단락 0건. 일직선 배선의 중첩 41곳을 해소했습니다.</p>
 </div>
-<div><h4>전원 구리 저항 · mΩ</h4>
+<div><h4>지그의 전원 감시 저항</h4>
+<label>R28 / R29 <select id="b114-div"><option value="B1.14-M">M · 8.20 / 1.58 kΩ</option><option value="B1.14">기존 · 5.23 / 1.01 kΩ</option></select></label>
+<label>상승 기울기 (mV/ms) <select id="b114-slope"><option>1</option><option selected>2</option><option>3</option><option>10</option></select></label>
+<p id="b114-pi" aria-live="polite"></p>
+<p class="small muted">Pi 판독 200 ms, 링크 훈련 20 ms, RST_B 해제와 R28.1의 3.003 V 도달이 동시라는 가정입니다.</p>
+<h4>전원 구리 저항 · mΩ</h4>
 <div id="b114-rails"></div>
 <p class="small muted">60°C 가정, 션트 자체·접점·귀환 제외. 전류와 허용 온도는 실측 전입니다. 1.5 V는 기본 미사용입니다.</p>
-<p class="small">기존 P2C 상승 시간을 가정한 R7 상한은 <b>486.5 mA</b>입니다. U5와 U46 충전이 겹치는 계산값은 <b>581.9 mA</b>입니다. 실제로 겹치는지 실측해야 합니다.</p>
+<h4>카드 충전 구간과 지그 입력 전류</h4>
+<label for="b114-charge">기동 조건</label>
+<select id="b114-charge"><option value="normal">순차 충전 · 오차 포함</option><option value="IO+CORE">IO와 CORE 중첩</option><option value="CORE+U5">CORE와 U5 중첩</option><option value="U5+U46" selected>U5와 U46 중첩</option></select>
+<p id="b114-peak" aria-live="polite"></p>
+<p class="small muted">P2C 상승 시간을 적용한 비교입니다. 중첩 수치는 계측 오차를 더하기 전입니다. 시험에서 중첩을 유도하지 마세요.</p>
 <h4>Mini 접점과 받침 높이</h4>
 <label>유효 3.3 V 접점 수 <select id="b114-pins"><option value="5">5개</option><option value="4">4개</option><option value="3">3개</option></select></label>
+<label>접지 접점 수 <select id="b114-gnd"><option value="14">14개</option><option value="2">2개</option><option value="1">1개</option></select></label>
 <p id="b114-margin" aria-live="polite"></p>
 <label>카드 탭 두께 (mm) <select id="b114-tab"></select></label>
 <label>받침 높이 (mm) <select id="b114-seat"></select></label>
 <p id="b114-fit" aria-live="polite"></p>
 <p class="small muted">기구 검사는 강체 형상의 겹침만 확인합니다. 접촉력과 전기적 접촉은 실물에서 확인합니다. 이 결과로 유효 전원 접점 수를 추정하지 않습니다.</p>
 </div></div>
-<p><strong>제작 보류</strong> · Pi 케이블을 분리한 재기동 시험과 실제 PCIe 냉기동은 별개입니다. USB-C는 카드를 뽑은 외부 시험에서만 사용합니다. 아래 P2D 시험의 B1.13용 기록 대신 이 지그 ZIP에 있는 B1.14 판정기를 사용합니다.</p>
+<p><strong>제작 보류</strong> · 호스트를 분리한 재기동·열 시험과 Pi를 연결한 냉기동은 별개입니다. 이 조합은 B1.14-M ZIP의 판정기를 씁니다. USB-C는 카드를 뽑고 외부 시험에서만 사용합니다.</p>
 </div>
 <div id="p2-restart" style="scroll-margin-top:96px">
 <h3>P2D · 전원 상승 도중 차단된 뒤의 재기동</h3>
-<p><strong>열 차단점을 바꾸려면 기존 NTC 기판의 R173을 교체합니다.</strong> P2D는 U46의 타이밍 커패시터 C173에 방전 저항 R184를 추가한 별도 8층 시험판입니다. 기본 P2C에는 R184 자리가 없습니다. 두 설계의 제조 파일을 섞지 마세요.</p>
+<p><strong>열 차단점을 바꾸려면 기존 NTC 기판의 R173을 교체합니다.</strong> P2D는 U46의 타이밍 커패시터 C173에 방전 저항 R184를 추가한 별도 8층 시험판입니다. 이전 P2C에는 R184 자리가 없습니다. 두 설계의 제조 파일을 섞지 마세요.</p>
 <div id="p2d-files" class="card-note" style="display:none">
 <a href="current/P2D.pdf#page=5">P2D 회로도 · 5쪽 U46</a><a href="current/P2D.step" download>P2D 조립 STEP</a><a href="current/P2D-BOM.csv" download>BOM</a><a href="current/P2D-CPL.csv" download>실장 좌표</a><a href="current/P2D-restart.csv" download>재기동 파형 양식</a></div>
 <details hidden id="p2d-readback"><summary>P2D 기판 검토 · 양면 3D, CAD와 거버 대조, U1 패드, 단층과 드릴</summary>
@@ -1245,17 +1257,25 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
    for(const v of new Set(d.cases.map(c=>c[key])))el(field).add(new Option(String(v),v,v===start,v===start));
  }
  function showBench(){
-   const n=el('pins').value,m=Math.min(...Object.values(d.contacts).map(g=>g[n].U33_residual_mV));
-   el('margin').dataset.warn=n==='5'?'no':'yes';
-   el('margin').textContent='R7 500 mA 가정에서 U6 허가 순간 U33의 3.003 V 대비 여유는 '+(m>=0?'+':'')+m.toFixed(2)+' mV입니다. '+(m<0?'하한 미달 가능성이 있습니다.':n==='4'?'측정 오차보다 작을 수 있습니다.':'다섯 접점 모두 확인하세요.');
+   const charge=el('charge').value,normal=charge==='normal',current=normal?d.monitor.normal:d.monitor.overlap[charge];
+   el('peak').dataset.warn=current>=500?'yes':'no';
+   const pads=normal?'':charge.split('+').map(stage=>d.monitor.probes[stage].pad).join(' → ')+' · ';
+   el('peak').textContent=pads+current.toFixed(1)+' mA · '+(current>=500?'500 mA를 '+(current-500).toFixed(1)+' mA 초과합니다.':'500 mA까지 '+(500-current).toFixed(1)+' mA 남습니다. 실측이 필요합니다.');
+   const n=el('pins').value,gnd=el('gnd').value,choice=el('div').value,part=d.monitor.parts[choice];
+   const m=Math.min(...Object.values(d.monitor.residual).map(g=>g[n+'/'+gnd][choice]));
+   const good=n==='5'&&gnd==='14',time=part.pi_ms[el('slope').value];
+   el('pi').dataset.warn=time<=0?'yes':'no';
+   el('pi').textContent='U6 동작 범위 '+part.low.toFixed(4)+'~'+part.high.toFixed(4)+' V · Pi 예상 시간 여유 '+(time>0?'+':'')+time.toFixed(2)+' ms. '+(time<=0?'링크 확인 시간을 넘길 수 있습니다.':'실제 판독 시각을 확인하세요.');
+   el('margin').dataset.warn=good&&m>0?'no':'yes';
+   el('margin').textContent='R7 500 mA 가정에서 양쪽 보드와 접점의 전압 강하를 반영한 U33 여유는 '+(m>=0?'+':'')+m.toFixed(2)+' mV입니다. '+(good?'3.003 V 기준이며 과도 응답은 실측 전입니다.':'접촉 불량 가정입니다. 시험을 중지하세요.');
    const c=d.cases.find(v=>v.tab_mm===Number(el('tab').value)&&v.seat_mm===Number(el('seat').value));
    el('fit').dataset.warn=c.all_52?'no':'yes';
    el('fit').textContent=c.all_52?'52개 모두 해당 핑거 안에서 소켓 모델과 겹칩니다.':'52개 일치 조건을 충족하지 못합니다. 핑거 안에서 확인된 접점은 '+c.single_finger_boxes+'개입니다.';
  }
- for(const k of ['tab','seat','pins'])el(k).onchange=showBench;
+ for(const k of ['tab','seat','pins','div','gnd','slope','charge'])el(k).onchange=showBench;
  showBench();
  if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
-   fetch('current/B1.14.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('files').style.display='flex'}).catch(()=>{});
+   fetch('current/B1.14-M.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('files').style.display='flex'}).catch(()=>{});
  }
 }
 function showPair() {

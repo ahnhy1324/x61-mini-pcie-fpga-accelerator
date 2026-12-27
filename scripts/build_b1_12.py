@@ -45,7 +45,7 @@ DEST = TIMER_REVIEW / "B1.12-MINI-DELAY.zip"
 DATA = ROOT / "docs/data/b1-12-mini-delay.json"
 
 
-def assembly(folder, base, board, cli, *, por=False, p2d=False):
+def assembly(folder, base, board, cli, *, por=False, p2d=False, monitor=None):
     if p2d:
         assert por
     updates = {}
@@ -54,6 +54,9 @@ def assembly(folder, base, board, cli, *, por=False, p2d=False):
         from stage_b1_13 import PARTS as updates
         if p2d:
             from stage_b1_14 import CARD as P2
+    if monitor is not None:
+        assert por and p2d and set(monitor) == {"R28", "R29"}
+        updates = {**updates, **monitor}
     erc, drc = [json.loads((folder / key).read_bytes()) for key in ("ERC.json", "DRC.json")]
     assert len(erc["sheets"]) == 10 and not any(sheet["violations"] for sheet in erc["sheets"])
     assert all(not drc[key] for key in ("violations", "unconnected_items", "schematic_parity"))

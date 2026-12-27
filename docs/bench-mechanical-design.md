@@ -1,6 +1,8 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-## 현재 조립 · B1.14 + A3 R4.10-P2D
+## 현재 조립 · B1.14-M + A3 R4.10-P2D
+
+[B1.14-M 조립](manufacturing/b1-14-monitor.md)은 B1.14 기판에 R28·R29의 값과 품번만 변경했다. 거버·드릴과 133개 실장 위치, STEP 외형을 확인했다. 아래의 기구 도면과 받침은 그대로 사용한다. 카드 C134 측정선을 붙인 상태의 간섭과 소켓 접촉력은 실물에서 확인한다.
 
 [화면에서 받침 높이와 두께 조합 선택](../review/index.html#b1-14) · [B1.14 설계와 검증](manufacturing/b1-14-mini-por.md) · [치수와 부품 간격](../review/b1-cem-release-timer/b1-14-assembly/mechanics.json) · [핑거별 좌표 및 30개 조합](../review/b1-cem-release-timer/b1-14-assembly/fit-check.json)
 
