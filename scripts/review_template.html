@@ -106,6 +106,15 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 @media(max-width:790px){#ntc-aux .aux-grid,#ntc-aux .aux-wave,#ntc-aux .slot-form{grid-template-columns:minmax(0,1fr)}#ntc-aux .aux-grid a:last-child{max-width:330px;justify-self:center}}
 #a3-r173,#heat-review{scroll-margin-top:110px}
 #heat-review{padding:4px 16px;line-height:1.6}
+#heat-table{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+#e-charge{background:#f3f7fa;padding:12px 16px;margin:10px 0;border-left:3px solid #306c88}
+#e-charge h4{margin:0 0 8px}#e-charge p{margin:8px 0}
+.amp-row{display:grid;align-items:center;grid-template-columns:200px 1fr 96px;gap:10px;margin:8px 0;font-size:14px}
+.amp-row b{text-align:right;font-variant-numeric:tabular-nums}
+.amp-track{position:relative;background:#dbe6ec;height:12px;border-radius:3px}
+.amp-track div{height:100%;background:#306c88;border-radius:3px}
+.amp-track i{position:absolute;left:71.42857%;top:-4px;height:20px;border-left:2px solid #802819}
+@media(max-width:660px){.amp-row{grid-template-columns:1fr 94px;gap:4px}.amp-row span{grid-column:1/3}}
 #heat-review h3,#heat-review p{margin:6px 0 12px}
 @media(min-width:791px){#p2-io .slot-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #p2-startup .card-note button{background:#f5fafc;color:#164f6b;line-height:1.45;border:1px solid #99b4c4;padding:6px 11px;border-radius:5px}
@@ -170,9 +179,9 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10 · E.1 절전 시험판과 B1.14-M 지그</h2>
+<h2>A3 R4.10 · E.1 절전 시험판과 B1.14-ME 지그</h2>
 <p><a href="#p2e"><strong>E.1 설계 검토</strong></a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1 설계 ZIP</a> · <a href="../docs/manufacturing/a3-p2e.md">슬롯 전원과 온도 조정 절차</a></p>
-<p>8층 · 회로도 18장 · 실장 300개 · 438개 넷입니다. E.1은 슬롯의 1.5 V가 있어야 기동합니다. D.2는 3.3 V만으로 기동하는 비교판입니다.</p>
+<p>8층 · 회로도 18장 · 실장 300개 · 438개 넷입니다. E.1은 슬롯의 1.5 V가 있어야 기동합니다. <a href="#b1-me">B1.14-ME 지그와 실장 변경</a>을 확인하세요. D.2는 3.3 V만으로 기동하는 비교판입니다.</p>
 <h3>D.2 비교판과 지그 시험</h3>
 <p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2d-x5r">P2D 전원부 실장과 기동 전류</a> · <a href="#p2-x6s">P2C X6S 비교</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
@@ -321,7 +330,22 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><small>비교 R173 · 71.5 kΩ</small><strong>65.6 / 55.5 °C</strong><span>열 여유 확인 후 저항 하나만 교체</span></div>
 </div>
 <p id="e-action" class="muted"></p>
-<p><b>R173 교체 전 확인</b>　71.5 kΩ을 시험하려면 정상 TH1 상한이 62.50°C 미만이고, 차단 시 접합과 TH1의 양의 온도차에 추가 상승과 오차를 더한 값이 7.70°C 이하여야 합니다. 정상 접합 온도 목표는 75°C 이하입니다. <a href="#a3-r173">두 설정의 온도 여유 계산</a> · <a href="../docs/manufacturing/a3-p2e.md">실측 절차</a></p>
+<p><b>열 차단 시점 조정</b>　하면 R173 하나로 조정합니다. 센서 지연이 크면 49.9 kΩ으로 낮춰 56.1°C에 차단하고 46.0°C에 복귀하도록 시험할 수 있습니다. 정상 동작 중 차단되면 접합 온도 여유를 먼저 확인하세요. <a href="#a3-r173">세 설정의 온도 여유 계산</a> · <a href="../docs/manufacturing/a3-p2e-limits.md">저항 교체와 산업용 U1 선택</a></p>
+<div id="e-charge">
+<h4>기동 전류 비교 · 계산값</h4>
+<label>구간 선택 <select id="e-phase"><option value="U46">U46 충전</option><option value="U5+U46">U5 + U46 중첩</option><option value="IO">IO 충전</option><option value="CORE">CORE 충전</option><option value="U5">U5 충전</option><option value="IO+CORE">IO + CORE 중첩</option><option value="CORE+U5">CORE + U5 중첩</option><option value="steady">충전 후</option></select></label>
+<div aria-live="polite" style="margin-top:10px">
+<div class="amp-row"><span>지그 R7 · 자체 부하 포함</span><div class="amp-track"><div id="e-rigbar"></div><i></i></div><b id="e-rig"></b></div>
+<div class="amp-row"><span>카드 · 접점 하한 3.003 V</span><div class="amp-track"><div id="e-cardbar"></div></div><b id="e-card"></b></div>
+<p id="e-stopper"></p></div>
+<p class="muted small">두 막대의 눈금은 0~700 mA입니다. 세로선은 B1.14-ME 지그에서만 쓰는 500 mA 중지선입니다. 지그는 JP1 3.361575 V, 카드는 접점 최저 3.003 V 가정입니다. 중첩은 두 충전 전류가 모두 흐르는 경우입니다. <a href="../docs/data/a3-p2e-cn10.json">계산 결과</a></p>
+</div>
+<div id="b1-me" style="scroll-margin-top:96px">
+<h4>B1.14-ME · E.1용 1.5 V 감시 지그</h4>
+<p>지그 R32를 먼저 제거하고 R30에 19.1 kΩ을 실장합니다. 기존 4층 PCB를 사용할 수 있습니다. 열거 시험은 지그 TP11의 오차 포함 하한이 1.480 V 이상일 때 진행합니다. 1.425 V에서는 지그가 리셋을 유지할 수 있습니다.</p>
+<div class="card-note"><a href="../docs/manufacturing/b1-14-me.md">지그 전환과 시험 순서</a><a href="b1-cem-release-timer/B1.14-ME.zip">ME 지그 ZIP · 회로도 10쪽과 STEP</a><a href="../docs/data/b1-14-me.json">지그 검증 자료</a></div>
+<figure><a href="b1-cem-release-timer/B1.14-ME.svg"><img src="b1-cem-release-timer/B1.14-ME.svg" style="width:100%;height:auto" alt="M과 ME의 상면 스텐실 개구를 비교한 그림"></a></figure>
+</div>
 <div id="p2e-files" class="card-note" style="display:none">
 <a href="current/P2E.pdf">E.1 회로도 18장</a><a href="current/P2E.pdf#page=10">10쪽 전원 허가</a><a href="current/P2E.pdf#page=18">18쪽 열 보호</a><a href="current/P2E-R173.svg">R173 교체 위치</a><a href="current/P2E.step" download>조립 STEP</a><a href="current/P2E-BOM.csv" download>BOM</a><a href="current/P2E-CPL.csv" download>실장 좌표</a><a href="current/P2E-start.csv" download>기동 기록표</a><a href="current/P2E-sleep.csv" download>절전 기록표</a></div>
 <details hidden id="p2e-readback"><summary>E.1 거버와 KiCad 비교 · 양면, U1, 동박 8층, 마스크, 페이스트, 실크, 외곽과 드릴</summary>
@@ -1151,9 +1175,9 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
 <h3>E.1과 이전 NTC 기판의 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
-<p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 두 실장안 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
+<p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 49.9 kΩ 조기 차단안은 E.1 전용입니다. 세 설정 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
 <div class="heat-choices" id="heat-table"></div>
-<p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 두 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
+<p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 비교할 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
 <form id="heat-form" autocomplete="off">
 <div class="heat-input">
 <label>정상 TH1 상한 (°C)<input name="steady" type="number" step=".01"></label>
@@ -1718,6 +1742,17 @@ presentResetP2();
 {
   const d=review.p2e;
   const el=k=>document.getElementById('e-'+k);
+  function showCurrent(){
+    const k=el("phase").value,r=d.bench[k].R7_mA,c=d.slot_mA[k];
+    for(const [name,x] of [["rig",r],["card",c]]){
+      el(name).textContent=x.toFixed(2)+" mA";
+      el(name+"bar").style.width=(x/7)+"%";
+    }
+    el("rigbar").style.background=r>=500?"#ad432e":"#17745e";
+    el("stopper").textContent=(r>=500?"지그 중지선보다 "+(r-500).toFixed(2)+" mA 높습니다. 충전 중첩을 확인하세요.":"지그 중지선까지 "+(500-r).toFixed(2)+" mA 남습니다. 계측 오차는 포함하지 않았습니다.");
+  }
+  el("phase").addEventListener("change",showCurrent);
+  showCurrent();
   function showGate(){
     const mode=el('source').value, slot=mode==='slot';
     el('slot').disabled=el('vf').disabled=!slot;
@@ -1887,12 +1922,12 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
 (()=>{
  const form=document.getElementById("heat-form"), note=document.getElementById("heat-status");
  const limit=review.thermalTarget*100, fmt=n=>(n/100).toFixed(2)+"°C";
- const cards=Object.values(review.thermalChoices).map(row=>{
+ const cards=["ntc_57k6","ntc_71k5","p2e_49k9"].map(k=>review.thermalChoices[k]).map(row=>{
    const box=document.createElement("div"),title=document.createElement("strong"),
      bounds=document.createElement("span"),out=document.createElement("span");
    const [early,late]=row.early_late_trip_limits_c.map(x=>Math.round(100*x));
    const t=row.thresholds_c;
-   title.textContent=(row.R173_ohms/1000).toFixed(1)+" kΩ · 차단 "+t.hot_off.nominal_C.toFixed(1)+"°C / 복귀 "+t.hot_rearm.nominal_C.toFixed(1)+"°C";
+   title.textContent=(row.R173_ohms===49900?"E.1 조기 차단 · ":"")+(row.R173_ohms/1000).toFixed(1)+" kΩ · 차단 "+t.hot_off.nominal_C.toFixed(1)+"°C / 복귀 "+t.hot_rearm.nominal_C.toFixed(1)+"°C";
    bounds.textContent="정상 TH1 "+fmt(early)+" 미만 · 차단 시 열 여유 "+fmt(limit-late);
    box.append(title,bounds,out);
    document.getElementById("heat-table").append(box);
@@ -1907,7 +1942,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
    note.removeAttribute("data-fit");
    if(values.includes(null)){
      for(const c of cards){c.box.removeAttribute("data-fit");c.out.textContent="";}
-     note.textContent="다섯 가지 상한을 입력하면 두 설정의 여유를 계산합니다. 추가 상승과 불확도는 0 이상으로 입력하세요.";
+     note.textContent="다섯 가지 상한을 입력하면 세 설정의 여유를 계산합니다. 추가 상승과 불확도는 0 이상으로 입력하세요.";
      return;
    }
    const [steady,junction,delta,rise,error]=values, extra=Math.max(delta,0)+rise+error;
@@ -1918,8 +1953,9 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
    });
    note.textContent=junction>limit?"정상 접합 상한이 목표를 넘습니다. 부하와 방열 경로를 먼저 점검하세요.":
     valid[0]?"기본 57.6 kΩ의 수치 조건을 충족합니다. 기본값을 유지해 실측을 이어가세요.":
+    valid[2]?"E.1 조기 차단안만 수치 조건을 충족합니다. 정상 운전 중 차단과 실제 복귀를 확인하세요.":
     valid[1]?"71.5 kΩ만 수치 조건을 충족합니다. 교체 전 이 설정의 온도차와 추가 상승에 대한 근거를 확인하세요.":
-    "두 설정 모두 여유가 부족합니다. 부하, 센서 위치와 방열 경로를 먼저 확인하세요.";
+    "세 설정 모두 여유가 부족합니다. 부하, 센서 위치와 방열 경로를 먼저 확인하세요.";
    if(!valid.some(Boolean))note.dataset.fit="no";
  }
  form.addEventListener("input",draw);form.addEventListener("reset",event=>{

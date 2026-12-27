@@ -170,6 +170,25 @@ def add_start_checks(files):
 
     for path in ("measure_p2e_start.py", "test_p2e_start.py", "check_a3_thermal_captures.py"):
         files["Checks/" + path] = Path("scripts", path).read_bytes()
+    # Keep the original registration, replacing the D.2 legend with the E.1 rework choices.
+    with ZipFile(CARD) as source:
+        svg = source.read("Rework/R173-location.svg").decode()
+    for before, after in [
+        ("A3 NTC RAMP   /   R173 thermal trip setting", "E.1   /   R173 thermal trip setting"),
+        ("Trial          71.5 kΩ", "Later        71.5 kΩ"),
+        ("Yageo RT0402BRD0771K5L    /    0.1%    /    1.00 × 0.50 mm",
+         "Earlier     49.9 kΩ     56.1 °C off     46.0 °C restart"),
+        ("Keep R172 at 464 kΩ and R174 at 10 kΩ.", "See P2E-limits.md for part numbers. Keep R172 and R174."),
+        ("The 71.5 kΩ trial leaves 7.70 °C for the junction-to-sensor",
+         "Allow for sensor lag, error and heating after shutdown."),
+        ("difference, additional heating after trip and measurement error.",
+         "Earlier 17.45 °C     /     Control 13.65 °C     /     Later 7.70 °C"),
+    ]:
+        assert svg.count(before) == 1
+        svg = svg.replace(before, after)
+    files["Rework/R173-location.svg"] = svg.encode()
+    files["Checks/measure_p2e_thermal.py"] = Path("scripts/measure_p2e_thermal.py").read_bytes()
+    files["P2E-limits.md"] = Path("docs/manufacturing/a3-p2e-limits.md").read_bytes()
     files["P2E-start.md"] = Path("docs/manufacturing/a3-p2e-start.md").read_bytes()
     for name, header in (
         ("start", FIELDS), ("3V3", TRACE), ("1V5", TRACE),
@@ -177,6 +196,16 @@ def add_start_checks(files):
     ):
         files[f"Checks/P2E-{name}.csv"] = (",".join(header) + "\n").encode()
     files["Drawings/P2E-probes.svg"] = locator(files)
+
+
+def options(root, files, cli, card):
+    from check_p2e_cn10 import simulate
+    from qualify_p2e_industrial import populate
+
+    populate(files, cli)
+    populate(files, cli, early_trip=True)
+    screen = simulate(card, root / "slot-dc")
+    files["Checks/CN10.json"] = (json.dumps(screen, indent=1, allow_nan=False) + "\n").encode()
 
 
 def finish(root, files, planes):
@@ -232,6 +261,7 @@ def finish(root, files, planes):
         assert [k for k in z.namelist() if k.endswith(".pdf")] == ["Drawings/P2E.pdf"]
         for name, path in [
             ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
+            ("Checks/CN10.json", Path("docs/data/a3-p2e-cn10.json")),
             ("Drawings/P2E-probes.svg", CARD.parent / "A3-P2E-probes.svg"),
             ("Drawings/P2E.svg", CARD.parent / "A3-P2E.svg"),
             ("Drawings/top.png", CARD.parent / "A3-P2E-top.png"),
@@ -254,6 +284,7 @@ def build(root, cli, ocp):
     thermal(root, cli, 300, net_count=438)
     files = inputs(root, cli)
     readback(cli, root / "checked.zip", files, root, plated=649)
+    options(root, files, cli, root / "checked.zip")
     finish(root, files, planes(root / "base.kicad_pcb", path))
 
 

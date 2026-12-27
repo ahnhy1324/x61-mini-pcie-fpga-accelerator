@@ -152,7 +152,7 @@ def assembly(folder, base, board, cli, *, por=False, p2d=False, monitor=None):
     return files, checks
 
 
-def fabrication(folder, board, base, *, por=False, revision=None):
+def fabrication(folder, board, base, *, por=False, revision=None, mini_1v5=False):
     files = {
         "CAM/" + p.name: p.read_bytes()
         for p in (folder / "CAM").iterdir()
@@ -233,7 +233,13 @@ def fabrication(folder, board, base, *, por=False, revision=None):
     stencil = "CAM/pcie_interface_bench-F_Paste.gbr"
     paste = [r[2] for r in flash_objects(files[stencil])]
     old = [r[2] for r in flash_objects(base[stencil])]
-    assert Counter(row for row in paste if row[0] not in PLACE) == Counter(old)
+    previous = Counter(old)
+    revision_paste = Counter(row for row in paste if row[0] not in PLACE)
+    if mini_1v5:
+        assert [r[0] for r in (previous - revision_paste).elements()] == ["R32", "R32"]
+        assert [r[0] for r in (revision_paste - previous).elements()] == ["R30", "R30"]
+    else:
+        assert revision_paste == previous
     assert len(paste) - len(old) == len(contacts)
     # Compare both copper files to actual updated traces, including the old approach to U3.
     lines = 0

@@ -1,0 +1,915 @@
+{
+  "revision": "B1.14-ME",
+  "card": "E.1",
+  "board": "B1.14",
+  "fitted": 133,
+  "nets": 197,
+  "dnp": [
+    "R32",
+    "R35",
+    "R46"
+  ],
+  "measured": false,
+  "release": false,
+  "erc": 0,
+  "drc": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "fit": {
+    "Ref": "R30",
+    "Val": "19.1k 0.1% 25ppm",
+    "Package": "R_0603_1608Metric_Option_Machine",
+    "PosX": "106.825000",
+    "PosY": "-152.350000",
+    "Rot": "0.000000",
+    "Side": "top"
+  },
+  "remove": {
+    "Ref": "R32",
+    "Val": "10k 0.1% 25ppm",
+    "Package": "R_0603_1608Metric_Option_Machine",
+    "PosX": "109.450000",
+    "PosY": "-150.050000",
+    "Rot": "180.000000",
+    "Side": "top"
+  },
+  "unchanged": [
+    "CAM/pcie_interface_bench-B_Cu.gbr",
+    "CAM/pcie_interface_bench-B_Mask.gbr",
+    "CAM/pcie_interface_bench-B_Paste.gbr",
+    "CAM/pcie_interface_bench-B_Silkscreen.gbr",
+    "CAM/pcie_interface_bench-Edge_Cuts.gbr",
+    "CAM/pcie_interface_bench-F_Cu.gbr",
+    "CAM/pcie_interface_bench-F_Mask.gbr",
+    "CAM/pcie_interface_bench-F_Silkscreen.gbr",
+    "CAM/pcie_interface_bench-In1_Cu.gbr",
+    "CAM/pcie_interface_bench-In2_Cu.gbr",
+    "CAM/pcie_interface_bench-NPTH.drl",
+    "CAM/pcie_interface_bench-PTH.drl"
+  ],
+  "fabrication": {
+    "ipc": {
+      "records": 1025,
+      "by_type": {
+        "via": 350,
+        "smd_pad": 488,
+        "npth": 10,
+        "through_pad": 177
+      },
+      "unique_net_groups": 197,
+      "via_soldermask_codes_verified_against_gerber": {
+        "S3": 350
+      }
+    },
+    "drills": {
+      "NPTH": 10,
+      "PTH": 527
+    },
+    "channels": {
+      "paths": {
+        "M_HOST_TX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.10",
+              "to": "JM1.33",
+              "track_length_mm": 46.748581,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.748581,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.11",
+              "to": "JM1.31",
+              "track_length_mm": 46.7485818,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.7485818,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 8e-07
+        },
+        "M_HOST_RX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.7",
+              "to": "JM1.25",
+              "track_length_mm": 47.768107,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    81.1,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    79.25,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                },
+                {
+                  "signal_mm": [
+                    83.0,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    83.801043,
+                    138.597488
+                  ],
+                  "center_spacing_mm": 0.943
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.051,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.555975,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.1282272,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.8",
+              "to": "JM1.23",
+              "track_length_mm": 47.768107,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    82.2,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    81.4,
+                    137.6
+                  ],
+                  "center_spacing_mm": 0.9434
+                },
+                {
+                  "signal_mm": [
+                    81.9,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    83.75,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.051,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.555975,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.1282271,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.4",
+              "to": "JM1.13",
+              "track_length_mm": 40.7485801,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.7485801,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.5",
+              "to": "JM1.11",
+              "track_length_mm": 40.7485799,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.7485799,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 2e-07
+        },
+        "C_HOST_TX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.10",
+              "to": "JC1.B14",
+              "track_length_mm": 73.3245032,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    174.6,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    175.919238,
+                    149.919238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.1123711,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5138646,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.11",
+              "to": "JC1.B15",
+              "track_length_mm": 73.3245019,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    175.4,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    176.3,
+                    149.0
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.1123699,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5138647,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.3e-06
+        },
+        "C_HOST_RX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.7",
+              "to": "JC1.A16",
+              "track_length_mm": 49.4293188,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.4293188,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.8",
+              "to": "JC1.A17",
+              "track_length_mm": 49.4293202,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.4293202,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.4e-06
+        },
+        "C_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH2.4",
+              "to": "JC1.A13",
+              "track_length_mm": 43.0654158,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    171.6,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    170.7,
+                    153.3
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.8532838,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5169207,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.5",
+              "to": "JC1.A14",
+              "track_length_mm": 43.0654159,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    172.4,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    171.080761,
+                    154.219238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.8532839,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5169208,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_USB": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JU1.3",
+              "to": "JM1.38",
+              "track_length_mm": 31.6344719,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.6344719,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1667184,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JU1.2",
+              "to": "JM1.36",
+              "track_length_mm": 31.6344725,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.6344725,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1667182,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 5e-07
+        }
+      },
+      "ffc_ground_paths": {
+        "JH1": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              79.25,
+              152.25
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              80.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              82.25,
+              150.05
+            ]
+          },
+          "12": {
+            "length_mm": 1.1,
+            "via_mm": [
+              83.75,
+              152.25
+            ]
+          }
+        },
+        "JH2": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              171.25,
+              150.05
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              172.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              174.25,
+              152.25
+            ]
+          },
+          "12": {
+            "length_mm": 1.3179899,
+            "via_mm": [
+              175.919238,
+              149.919238
+            ]
+          }
+        }
+      },
+      "cem_direct_ground_barrels": [
+        "A12",
+        "A18",
+        "B16"
+      ],
+      "refclk_windows": [
+        {
+          "signal": "M_CLK_N",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.5375,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "M_CLK_P",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.8625,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_N",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            143.8375
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_P",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            144.1625
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        }
+      ],
+      "launch_exclusions_mm": {
+        "signal_via_radius": 0.8,
+        "signal_pad_radius": 1.6
+      }
+    },
+    "probes_mm": {
+      "U23.1": [
+        96.925,
+        161.25,
+        "M_RAILS_OK"
+      ],
+      "U23.2": [
+        96.925,
+        162.2,
+        "GND"
+      ],
+      "U23.3": [
+        96.925,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "U23.4": [
+        99.2,
+        163.15,
+        "M_TIMER_DIV"
+      ],
+      "U23.5": [
+        99.2,
+        162.2,
+        "M_3V3"
+      ],
+      "U23.6": [
+        99.2,
+        161.25,
+        "M_RESET_READY"
+      ],
+      "C31.1": [
+        101.1,
+        162.2,
+        "M_3V3"
+      ],
+      "C31.2": [
+        102.65,
+        162.2,
+        "GND"
+      ],
+      "R69.1": [
+        94.825,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "R69.2": [
+        93.175,
+        163.15,
+        "M_RESET_READY"
+      ],
+      "R70.1": [
+        101.1,
+        164.025,
+        "M_3V3"
+      ],
+      "R70.2": [
+        101.1,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.1": [
+        102.975,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.2": [
+        104.625,
+        165.675,
+        "GND"
+      ],
+      "R72.1": [
+        98.025,
+        158.3,
+        "M_RESET_READY"
+      ],
+      "R72.2": [
+        96.375,
+        158.3,
+        "GND"
+      ],
+      "R27.1": [
+        101.975,
+        156.18,
+        "M_3V3"
+      ],
+      "R27.2": [
+        103.625,
+        156.18,
+        "M_RAILS_OK"
+      ],
+      "R28.1": [
+        103.6,
+        147.475,
+        "M_3V3"
+      ],
+      "R28.2": [
+        103.6,
+        149.125,
+        "M_SENSE_3V3"
+      ],
+      "TP9.1": [
+        116.0,
+        94.0,
+        "M_3V3"
+      ],
+      "TP2.1": [
+        117.0,
+        106.0,
+        "M_PERST_N"
+      ],
+      "TP1.1": [
+        112.0,
+        106.0,
+        "M_PWR_EN"
+      ],
+      "R18.1": [
+        86.075,
+        142.8,
+        "M_PI_PERST_N"
+      ],
+      "U3.3": [
+        88.2625,
+        149.15,
+        "M_RESET_READY"
+      ],
+      "U3.4": [
+        90.5375,
+        149.15,
+        "M_PERST_N"
+      ],
+      "U6.5": [
+        106.25,
+        156.9,
+        "M_RAILS_OK"
+      ]
+    },
+    "new_top_stencil_openings": 16,
+    "total_front_paste": 424,
+    "reset_and_timer_segments": 29,
+    "gerbers": 11
+  },
+  "stencil": {
+    "removed": [
+      [
+        "R32",
+        110.275,
+        -150.05,
+        "RoundRect",
+        [
+          0.2,
+          0.275,
+          -0.2,
+          0.275,
+          -0.2,
+          -0.275,
+          0.2,
+          -0.275,
+          0.2
+        ]
+      ],
+      [
+        "R32",
+        108.625,
+        -150.05,
+        "RoundRect",
+        [
+          0.2,
+          0.275,
+          -0.2,
+          0.275,
+          -0.2,
+          -0.275,
+          0.2,
+          -0.275,
+          0.2
+        ]
+      ]
+    ],
+    "added": [
+      [
+        "R30",
+        106.0,
+        -152.35,
+        "RoundRect",
+        [
+          -0.2,
+          -0.275,
+          0.2,
+          -0.275,
+          0.2,
+          0.275,
+          -0.2,
+          0.275,
+          0.2
+        ]
+      ],
+      [
+        "R30",
+        107.65,
+        -152.35,
+        "RoundRect",
+        [
+          -0.2,
+          -0.275,
+          0.2,
+          -0.275,
+          0.2,
+          0.275,
+          -0.2,
+          0.275,
+          0.2
+        ]
+      ]
+    ]
+  },
+  "recovered": {
+    "max_ipc_drill_offset_xy_mm": [
+      0.0017,
+      0.00126
+    ],
+    "pads_over_bores": [],
+    "conductors": 197,
+    "unprobed_islands": 0,
+    "islands_per_layer": {
+      "F": 515,
+      "In1": 326,
+      "In2": 325,
+      "B": 409
+    },
+    "plated_drills": 527,
+    "npth": 10,
+    "barrel_contacts": {
+      "4": 527
+    },
+    "opens": 0,
+    "shorts": 0,
+    "ipc_contacts": 1015,
+    "synthetic_open": [
+      "M_RESET_READY"
+    ],
+    "synthetic_short": [
+      [
+        "M_3V3",
+        "M_TIMER_DIV"
+      ]
+    ]
+  },
+  "extra_rules": [
+    "footprint_filters_mismatch",
+    "footprint_type_mismatch",
+    "missing_courtyard",
+    "npth_inside_courtyard",
+    "pth_inside_courtyard"
+  ],
+  "labels": {
+    "pcie_interface_bench-CEM 12 V undervoltage comparator": {
+      "labels": 37,
+      "wires": 40,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM fast power loss reset": {
+      "labels": 127,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM main power supervision": {
+      "labels": 26,
+      "wires": 44,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM supply power-good interlock": {
+      "labels": 19,
+      "wires": 41,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-DUT power distribution - shunts and Kelvin measurement": {
+      "labels": 22,
+      "wires": 66,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe path - host to DUT, power and sideband": {
+      "labels": 27,
+      "wires": 121,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe power supervision": {
+      "labels": 35,
+      "wires": 64,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-PCIe lane 0 path - physical x16 socket": {
+      "labels": 29,
+      "wires": 102,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Unused lanes and connector NC _ mechanical parts": {
+      "labels": 3,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench": {
+      "labels": 0,
+      "wires": 0,
+      "wire_hits": 0,
+      "label_hits": 0
+    }
+  },
+  "step": {
+    "count": 133,
+    "R30": [
+      106.025,
+      -152.75,
+      1.5792,
+      107.625,
+      -151.95,
+      2.0292
+    ],
+    "nearest_mm": [
+      1.25,
+      "U6"
+    ]
+  },
+  "TP11_trip_V": [
+    1.4424636318156476,
+    1.4676143325237103
+  ]
+}

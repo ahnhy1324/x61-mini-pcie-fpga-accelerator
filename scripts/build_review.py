@@ -249,11 +249,24 @@ def write_index(data):
             raise ValueError('Refresh waveform checker')
         data['resetP2']['x6s'] = x6s
         e1=read(ROOT/'docs/data/a3-p2e.json')
+        me_path = ROOT/'review/b1-cem-release-timer/B1.14-ME.zip'
+        with zipfile.ZipFile(me_path) as fixture:
+            for name,path in (('START-HERE.md', ROOT/'docs/manufacturing/b1-14-me.md'),
+                              ('Review/B1.14-ME.svg',me_path.with_suffix('.svg')),
+                              ('Verification/B1.14-ME.json',ROOT/'docs/data/b1-14-me.json')):
+                if fixture.read(name)!=path.read_bytes():
+                    raise ValueError('Update B1.14-ME ' + name)
+            me = json.loads(fixture.read('Verification/B1.14-ME.json'))
+            if me['fit']['Ref']!='R30' or me['remove']['Ref']!='R32' or len(me['unchanged'])!=12:
+                raise ValueError('Check 1.5 V assembly')
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2E.zip') as p2e:
             for key,path in [('Checks/E1.json',ROOT/'docs/data/a3-p2e.json'),
                              ('README.md', ROOT/'docs/manufacturing/a3-p2e.md'),
                              ('Drawings/P2E-probes.svg',ntc_dir/'A3-P2E-probes.svg'),
                              ('P2E-start.md', ROOT/'docs/manufacturing/a3-p2e-start.md'),
+                             ('P2E-limits.md', ROOT/'docs/manufacturing/a3-p2e-limits.md'),
+                             ('Checks/measure_p2e_thermal.py', ROOT/'scripts/measure_p2e_thermal.py'),
+                             ('Checks/CN10.json', ROOT/'docs/data/a3-p2e-cn10.json'),
                              ('Drawings/P2E.svg',ntc_dir/'A3-P2E.svg'),
                              ('Drawings/Layers/U1.png',ntc_dir/'A3-P2E-registration.png'),
                              *((f'Drawings/{side}.png',ntc_dir/f'A3-P2E-{side}.png') for side in ('top','bottom')),
@@ -273,7 +286,23 @@ def write_index(data):
                     or any(cam[k] for k in ('opens','shorts','erc','drc','unconnected','parity'))
                     or len(e1['thermal']['matching_CAM'])!=17 or e1['planes']['ground_missing_outside_launch_mm']):
                 raise ValueError('Check E.1 slot gate and R173 comparison')
+            from measure_p2e_thermal import PROFILES
+            for name, ref in [('R173-49k9','R173'), ('U1-8I','U1')]:
+                option = json.loads(p2e.read(f'Checks/{name}.json'))
+                if (option['changed'] != [ref] or option['identical_nets'] != 438 or
+                        len(option['same_artwork']) != 17 or option['installed'] != 300 or
+                        any(option[k] for k in ('release','hardware_tested','erc','drc','extended_drc','unconnected','parity'))):
+                    raise ValueError('Check E.1 assembly option ' + name)
+            temp49 = json.loads(p2e.read('Checks/R173-49k9.json'))['model']['temperatures']
+            early49, late49 = map(float, PROFILES['p2e_49k9'])
+            if not early49 <= temp49['hot_off']['min_C'] < temp49['hot_off']['max_C'] <= late49:
+                raise ValueError('Review earlier trip threshold')
+            dc = json.loads(p2e.read('Checks/CN10.json'))
+            if dc['release'] or dc['measured'] or dc['fixture'] != 'B1.14-ME' or len(dc['results']) != 104:
+                raise ValueError('E.1 contact and gate analysis')
         data['p2e']={k:e1[k] for k in ('assumed_return_V','sense_max_V')}
+        data['p2e']['bench'] = dc['bench_R7']['fine']
+        data['p2e']['slot_mA'] = {k:1000 * dc['results']['three_50/'+k]['card_A'] for k in dc['stages']}
         restart = read(ROOT/'docs/data/a3-reset-p2d.json')
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2D.zip') as p2d:
             for name, path in (
@@ -520,6 +549,8 @@ def write_index(data):
             if row['thresholds_c'] != temperatures:
                 raise ValueError('Thermal limits have changed for ' + profile)
             data['thermalChoices'][profile] = dict(row, thresholds_c=temperatures)
+        data['thermalChoices']['p2e_49k9'] = dict(
+            R173_ohms=49900, thresholds_c=temp49, early_late_trip_limits_c=[early49,late49])
         slot_source = read(ROOT / 'docs/data/a3-ntc-slot-input.json')
         if slot_source != json.loads(ntc.read('Checks/A3-NTC-slot-input.json')):
             raise ValueError('Slot report differs from A3 NTC package')

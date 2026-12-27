@@ -475,7 +475,7 @@ assert abs(B_LOCAL.sum() - B1_LOCAL) < 1e-12
 SENSE_ERROR = 0.00001
 
 
-def network(mesh, b1, area, pins, rc, use_b1):
+def network(mesh, b1, area, pins, rc, use_b1, *, gate=None):
     copper = mesh[str(area)]
     a, s, v = [np.array(copper[n]["transfer_mOhm"]) * 0.001 for n in (SLOT, SEL, VIN)]
     k = np.array(copper[VIN]["sense_mOhm"]["NT8.1"]) * 0.001
@@ -488,7 +488,8 @@ def network(mesh, b1, area, pins, rc, use_b1):
     # One voltage equation per mated contact and one current balance. The same
     # branch current leaves the bench contact and enters the corresponding finger.
     z = (a[:5, :5] + b[:5, :5] + np.diag(rc))[np.ix_(ix, ix)]
-    offset = (b[:5, 5:] @ local - a[:5, 5] * DIVIDER)[ix]
+    divider = DIVIDER if gate is None else gate.divider
+    offset = (b[:5, 5:] @ local - a[:5, 5] * divider)[ix]
     col = np.ones((len(ix), 1))
     mat = np.block([[z, -col], [col.T, np.zeros((1, 1))]])
     lin = np.linalg.solve(mat, np.column_stack([np.r_[np.zeros(len(ix)), 1], np.r_[-offset, 0]]))
@@ -499,18 +500,18 @@ def network(mesh, b1, area, pins, rc, use_b1):
         for _ in range(100):
             iv = power / volts
             load = iv.sum()
-            isel = load + AUXILIARY + LED
-            card = isel + DIVIDER + MUX_IQ
+            isel = load + AUXILIARY + (LED if gate is None else gate.led + gate.selected_A)
+            card = isel + divider + MUX_IQ
             total = card + local.sum()
             result = lin[:, 0] * card + lin[:, 1]
             current[ix] = result[:-1]
-            av = a @ np.r_[current, -DIVIDER, 0]
+            av = a @ np.r_[current, -divider, 0]
             bv = b @ np.r_[current, local]
             # Conservative single effective return contact in the bench case.
             base = source - OTHER_V - total * (path + extra) - card * (max(rc) if use_b1 else 0)
             u33 = base - result[-1]
             selected = u33 - isel * U33
-            sv = s @ np.array([load + AUXILIARY, LED, 0])
+            sv = s @ np.array([load + AUXILIARY, LED, 0]) if gate is None else gate.drops(load + AUXILIARY)
             ein = selected - sv[0]
             out = ein - load * U2
             updated = out - v @ iv

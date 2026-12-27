@@ -31,7 +31,7 @@ from package_a3_ntc_ramp import rows
 from stage_b1_14 import CARD
 
 
-def extract_card(folder, card=CARD):
+def extract_card(folder, card=CARD, *, extra_ground=(), extra_paths=()):
     folder.mkdir(parents=True, exist_ok=True)
     with ZipFile(card) as z:
         path = Path(z.extract(PCB, folder))
@@ -43,6 +43,7 @@ def extract_card(folder, card=CARD):
         pads = (
             ["J1." + p for p in GND[1:]]
             + "U3.4 U4.4 U5.4 U7.2 U9.2 U20.12 U20.21 U33.1 R115.2 R135.2 D1.1 Q1.2 R4.2 R7.2 R138.2".split()
+            + list(extra_ground)
             + balls
             + [r + ".2" for rs in caps(n).values() for r in rs]
         )
@@ -54,14 +55,16 @@ def extract_card(folder, card=CARD):
         supply = ["J1." + k for k in VCC] + ["R134.1", "C134.1", "Q1.1"]
         paths = [
             ("GND", "J1.4", pads),
+            *extra_paths,
             ("SLOT_3V3", "U33.3", supply),
             ("IO_1V8", "L1.2", io),
             ("PERST_N", "J1.22", ["R5.1"]),
             ("PERST_BIAS", "U7.4", "R5.2 R4.1 R183.2".split()),
         ]
         for net, src, targets in paths:
-            assert len(set([src] + targets)) == 1 + len(targets)
-            for pin in [src] + targets:
+            group = src.split() + targets
+            assert len(set(group)) == len(group)
+            for pin in group:
                 assert tuple(pin.split(".")) in n[net], (pin, net)
         metal = extract(b, path)
         for level, (area, tol) in MODELS.items():
@@ -195,7 +198,7 @@ def io_loss(mesh, decaps):
     return a[[t.index("U7.1"), t.index("R183.1")]] - a[t.index("R6.1")]
 
 
-def run_case(mesh, loads, report, case):
+def run_case(mesh, loads, report, case, *, gate=None):
     pos, neg, rc, point, target, extra = case
     p = Bus(mesh["SLOT_3V3"], pos, rc)
     g = Bus(mesh["GND"], neg, rc)
@@ -210,35 +213,43 @@ def run_case(mesh, loads, report, case):
     limits = report["vin_monitor_V"]
     io = report["io_V"]
     result = {}
+    led, divider = (LED, DIVIDER) if gate is None else (gate.led, gate.divider)
+    extra_return = {} if gate is None else gate.ground
+    extra_draw = 0 if gate is None else gate.selected_A
+    other_rail = 0 if gate is None else gate.slot_A
     for stage, (watts, out, ballast, decaps) in loads.items():
         volts = np.full(7, target)
         for _ in range(80):
             iv = watts / volts
             load = iv.sum()
-            isel = load + AUXILIARY + LED
-            qp = p.vec({"U33.3": -isel - MUX_IQ, "R134.1": -DIVIDER})
+            isel = load + AUXILIARY + led + extra_draw
+            qp = p.vec({"U33.3": -isel - MUX_IQ, "R134.1": -divider})
             qg = g.vec(
                 {
                     **decaps,
                     "U20.12": iv[3] + AUXILIARY,
-                    "D1.1": LED,
+                    "D1.1": led,
                     "U33.1": MUX_IQ,
-                    "R135.2": DIVIDER,
+                    "R135.2": divider,
                     "U7.2": IQ,
                     "U9.2": U9,
                     "Q1.2": CLKREQ,
                     "R4.2": PERST + BIAS,
                 }
             )
+            for ref, amps in extra_return.items():
+                qg[g.idx[ref]] += amps
             qg[balls] = (ballast - IQ - U9 - BIAS) / len(balls)
             qg[bucks] = iv[:3] - out
             card = -qp.sum()
-            assert abs(qg.sum() - card - CLKREQ - PERST) < 1e-10
+            assert abs(qg.sum() - card - CLKREQ - PERST - other_rail) < 1e-10
             dp, dg = p.v @ qp, g.v @ qg
             lo = min(dp[p.active]) - max(dg[g.active])
             hi = max(dp[p.active]) - min(dg[g.active])
             host = target - {"min": lo, "max": hi, "source": OTHER_V + extra * card}[point]
-            feed = host + dp[0] - isel * U33 - (s @ [load + AUXILIARY, LED, 0])[0] - load * U2
+            mux = host + dp[0] - isel * U33
+            drops = s @ [load + AUXILIARY, led, 0] if gate is None else gate.drops(load + AUXILIARY)
+            feed = mux - drops[0] - load * U2
             updated = feed - v @ iv
             updated[:3] -= dg[bucks]
             updated[3] -= dg[mi[0]]
@@ -276,6 +287,8 @@ def run_case(mesh, loads, report, case):
             "release_mV": (sense - limits["maximum_release"]) * 1000,
             "hold_mV": (sense - limits["maximum_fall"]) * 1000,
         }
+        if gate is not None:
+            result[stage].update(gate.metrics(g, dg, mux, drops))
     return {
         "pins": list(pos),
         "ground": list(neg),

@@ -71,14 +71,17 @@ def solve_corner(vin, resistors, low_drop, high_drop, errors, beta, r25):
     return thresholds, margin, sum(settling) * 1000
 
 
-def analyze(*, hot_feedback_ohms=RESISTORS['R172'][2], hot_divider_top_ohms=RESISTORS['R173'][2]):
+def analyze(*, hot_feedback_ohms=RESISTORS['R172'][2], hot_divider_top_ohms=RESISTORS['R173'][2],
+            cold_top_ohms=RESISTORS['R175'][2], cold_bottom_ohms=RESISTORS['R176'][2],
+            ntc_beta=(4207.5, 4354.11)):
     voltages = (2.667, 3.597)
     nominal_resistors = {ref: RESISTORS[ref][2] for ref in tuple(RESISTORS)[:7]}
-    nominal_resistors.update(R172=hot_feedback_ohms, R173=hot_divider_top_ohms)
+    nominal_resistors.update(R172=hot_feedback_ohms, R173=hot_divider_top_ohms,
+                             R175=cold_top_ohms, R176=cold_bottom_ohms)
     tolerances = {ref: .017 if ref == 'R172' else .0035 for ref in nominal_resistors}
     limits = [(value * (1-tolerances[ref]), value * (1+tolerances[ref]))
               for ref, value in nominal_resistors.items()]
-    ntc_beta, ntc_r = (4207.5, 4354.11), (99e3, 101e3)
+    ntc_r = (99e3, 101e3)
     input_errors = tuple(product((-.006, .006), (-.006, .006),
                                  (-2.4e-9, 2.4e-9), (-1.2e-9, 1.2e-9), (-1.2e-9, 1.2e-9)))
     corners = [solve_corner(vin, r, vlow, vdrop, error, beta, r25)

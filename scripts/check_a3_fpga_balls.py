@@ -19,7 +19,7 @@ from audit_card_environment import drill_geometry, polyset, positive_copper, xy
 from shapely.strtree import STRtree
 
 
-PARTS = {'LFE5UM-25F-8BG381C', 'LFE5UM-25F-7BG381I'}
+PARTS = {'LFE5UM-25F-8BG381C', 'LFE5UM-25F-7BG381I', 'LFE5UM-25F-8BG381I'}
 PCB = 'Hardware/Card/x61_accel.kicad_pcb'
 P2_PAGES = (4, 7, 8, 14, 15)
 ROWS = 'ABCDEFGHJKLMNPRTUVWY'
