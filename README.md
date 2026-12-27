@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D Artwork D.1 · IO0 배선과 부팅 검토](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-spi.md)** · [내층 변경 전후](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-IO0.svg) · [카드 KiCad·회로도·거버·BOM](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [통합 검토 화면 소스](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/index.html#p2d-spi)
+
+8층을 유지하고 구성 플래시 IO0의 비아 사이 배선을 일곱 선분에서 두 선분으로 줄였습니다. USB 전원 경로의 통과 폭은 0.298 mm입니다. 19.4 MHz·160 KiB의 X7R 계산은 99.183 ms이며 비압축 소계는 169.833 ms입니다. 실제 부팅과 X61 장착 검증 전까지 제작을 보류합니다.
+
 **[P2D 전원부 X5R 실장 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-x5r.md)** · [회로도 선택표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/schematic-review.md) · [교체 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [카드 설계 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [거버와 전원 검증](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2d-x5r.json)
 
 같은 8층 기판의 전원부 10개 부품을 교체해 비교할 수 있습니다. 기본판은 X7R입니다. X5R 시험은 카드 ZIP의 `Assembly/X5R/`에서 변경 3쪽과 전용 BOM·CPL, B1.14-M 측정표를 함께 씁니다. 순차 충전은 486.48 mA, U5와 U46 충전 중첩은 642.84 mA로 추정합니다. 실측 전 제작을 보류합니다.
