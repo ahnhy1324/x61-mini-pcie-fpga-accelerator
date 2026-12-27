@@ -2,7 +2,9 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**온도 설정 변경에는 기존 NTC 기판을 씁니다.** R173 기본 57.6 kΩ에서 TH1 기준 공칭 차단과 복귀는 59.83/49.77°C입니다. 71.5 kΩ 시험값은 65.56/55.52°C입니다. [교체 위치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg)와 [시험 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-reset-p2.md)을 확인합니다. 열 여유가 없으면 부하와 냉각을 먼저 개선합니다.
+**온도 설정 변경에는 기존 NTC 기판을 씁니다.** R173 기본 57.6 kΩ에서 TH1 기준 공칭 차단과 복귀는 59.83/49.77°C입니다. 71.5 kΩ 시험값은 65.56/55.52°C입니다. [교체 위치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg)와 [시험 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-reset-p2.md)을 확인합니다. 열 여유가 없으면 부하와 냉각을 먼저 개선합니다.
+
+[동작 중 고온 신호 모의와 복귀 판정](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-reset-p2.md#동작-중-고온-차단과-복귀-시험)은 Pi 케이블을 분리한 B1.13과 기본 P2C를 사용합니다. 실제 차단 온도와 X61의 PCIe 재열거는 별도 검증 대상입니다.
 
 [P2C 출력 커패시터 시험안](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2c-x6s.md) · [상면 교체 위치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-x6s.svg) · [설계 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) 안의 `Assembly/X6S`에 시험용 실장표와 파형 검사 양식이 있습니다. 기존 기판의 네 자리만 교체합니다. 100 ms 기동 목표가 충전 속도에 따라 달라져 기본 조립은 유지하고 제작은 보류합니다.
 
