@@ -271,12 +271,14 @@ def timing_example(inspection):
     period = "1nF" if inspection["timing_parts"]["C140"]["capacitance_pf"] == 1000 else "330pF"
     extra = reset - t["aligned_start_with_later_u20_offset_sensitivity_ms"]
     rt_saving = 7.61 - t["u43_estimated_max_ms"]
+    # The B1.11 reference was computed with a decimal 5.42 Mbit example.
+    delta = t["flash_payload_only_example_ms"][-1] - 5420 / (62 * 0.8 * 4)
     for name in ("aligned_control", "aligned_trial", "slow_ramp_trial", "mini_spec_example"):
         case = comparison["cases"][name]
         release = case["socket_release_ms"][0]
         remaining = release + 20 - flash[-1] - 33
         correction = (2.2 - 1.0) * 1.0218 * 1.299 / 0.235 if r2 else 0
-        assert abs(remaining + extra - correction - rt_saving - case[period]["to_PERST_plus_20_with_full_init_ms"]) < 1e-5
+        assert abs(remaining + delta + extra - correction - rt_saving - case[period]["to_PERST_plus_20_with_full_init_ms"]) < 1e-5
         margins[name] = {"earliest_release_ms": release, "to_release_plus_20_ms_after_full_init": remaining}
     assert (
         abs(
@@ -306,6 +308,7 @@ def timing_example(inspection):
     }
     if "dvdt_pf" in inspection:
         times["dvdt_pf"] = pf
+        times["frame_model"] = inspection["frame_model"]
         times["comparison_only"] = "Assume 0.5 ms to first U2 output movement after U33 full. No measured delay or initialization overlap."
     if r2:
         low = t["u20_input_model_min_ms"]

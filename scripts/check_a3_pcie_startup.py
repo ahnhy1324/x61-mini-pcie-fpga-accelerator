@@ -458,7 +458,12 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
                            + ntc_thermal['open_sensor_fixed_rail_rc_screen_ms']
                            + ntc_thermal['u44_ct_charge_screen_ms'][1])
     aligned_subtotal = max(thermal_hold_ms, timing['u20_input_model_max_ms']) + later_stages
-    quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in (4.45, 5.42)]
+    # Keep prior boards reproducible against the archived B1.11 comparison.
+    sizes = (4.45, 5.42)
+    if aux_ramp and adjustable:
+        from a3_config_transfer import MEGABITS
+        sizes = MEGABITS
+    quad_examples = [bits / (62 * .8 * 4) * 1000 for bits in sizes]
     comparison = [aligned_subtotal + 1 + flash for flash in quad_examples]
     result = {
         'connections': connections, 'timing_parts': timing_parts, 'undervoltage_dividers': dividers,
@@ -506,6 +511,8 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         if parts['C167'][0] != f'{expected} 50V C0G {tol}%':
             raise ValueError('C167 inconsistent value or tolerance')
         require_pins(nets, '/power/U2_DVDT', {'C167.1', 'U2.7'}, exact=True)
+        from a3_config_transfer import SCOPE
+        result['frame_model'] = SCOPE
         result['dvdt_pf'] = pf
     if compact_flash:
         result['flash_part'] = COMPACT_FLASH_MPN

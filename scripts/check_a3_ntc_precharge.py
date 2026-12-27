@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from a3_config_transfer import MEGABITS
 from check_a3_ntc_rt import commands
 from check_card_core_monitor_connectivity import read_netlist
 
@@ -114,7 +115,7 @@ def exposure(nets, parts, power, budget):
                 "por_2V20_ms": por,
                 "overlap_full_ms": max(full + 33, program) + transfer,
                 "overlap_2V20_ms": max(por + 33, program) + transfer,
-                "serial_4M45_ms": end - (5.42 - 4.45) * 1000 / (quad["slow_MHz"] * 4),
+                "serial_no_ebr_ms": end - (MEGABITS[1] - MEGABITS[0]) * 1000 / (quad["slow_MHz"] * 4),
                 "pF": c,
                 "C_min_pF": c * (1 - tol),
                 "C_max_pF": c * (1 + tol),

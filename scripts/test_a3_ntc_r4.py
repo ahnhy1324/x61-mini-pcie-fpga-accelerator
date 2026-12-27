@@ -72,10 +72,10 @@ class Assembly(unittest.TestCase):
             self.assertGreater(data["pads"][r["Ref"]]["gap_mm"], 0.59)
         self.assertEqual(len(data["cad"]["matching_CAM"]), 17)
         clock = data["timing"]["clock"]
-        self.assertAlmostEqual(clock["minimum_MHz"], 60.168, places=3)
+        self.assertAlmostEqual(clock["minimum_MHz"], 63.239, places=3)
         self.assertLess(clock["zero_trace_max_40_MHz"], clock["minimum_MHz"])
         timing = data["timing"]["rows"]
-        self.assertAlmostEqual(timing[-1]["trial_ms"], 99.1683, places=4)
+        self.assertAlmostEqual(timing[-1]["trial_ms"], 100.5627, places=4)
         self.assertTrue(all(x["margin_ms"] < 0 or x["setup_ns"]["40"] < 0 for x in timing))
         cases = data["phases"]["cases"]
         for k, row in cases["B1.12"]["meshes"].items():
@@ -157,7 +157,7 @@ class Assembly(unittest.TestCase):
         budget = data["budget"]
         for r in budget["rows"]:
             self.assertAlmostEqual(r["read40_ns"], 400 / (r["MHz"] * 1.2) - 11 - budget["board_ns"])
-            self.assertAlmostEqual(r["payload_ms"], 5420 / (r["MHz"] * 0.8 * 4))
+            self.assertAlmostEqual(r["payload_ms"], 5696.656 / (r["MHz"] * 0.8 * 4))
             self.assertLess(r["max_Mbit_100"], 5.42)
             self.assertGreater(r["finish_ms"]["delay_x2"], 100)
         self.assertGreater(budget["rows"][0]["read40_ns"], 0)
@@ -193,10 +193,10 @@ class Assembly(unittest.TestCase):
         self.assertAlmostEqual(p["inputs"]["direct_plus20_uF"], 4.32)
         self.assertAlmostEqual(p["inputs"]["selected_plus20_uF"], 2.784)
         self.assertAlmostEqual(base["stacked_mA"], 490.608, places=3)
-        self.assertAlmostEqual(base["slow_finish_ms"], 104.505, places=3)
+        self.assertAlmostEqual(base["slow_finish_ms"], 105.899, places=3)
         self.assertGreater(base["overlap_full_ms"], 100)
-        self.assertLess(base["overlap_2V20_ms"], 100)
-        self.assertLess(base["serial_4M45_ms"], 100)
+        self.assertGreater(base["overlap_2V20_ms"], 100)
+        self.assertAlmostEqual(base["serial_no_ebr_ms"], 100.665, places=3)
         self.assertAlmostEqual(base["slow_finish_ms"] - base["overlap_full_ms"], p["post_rail_ms"])
         self.assertLess(trial["fast_sensitivity_mA"], 400)
         self.assertLess(base["slow_finish_ms"], trial["slow_finish_ms"])
@@ -470,7 +470,15 @@ class ColdStart(unittest.TestCase):
 
         self.assertIn("R7 waveform ends before LinkUp with uncertainty", check()["issues"])
         full = self.capture(raw=True, end=159100)
-        self.assertEqual(assess(row, full)["status"], "WITHIN_EVENT_SCREEN")
+        nominal = assess(row, full)
+        self.assertEqual(nominal["status"], "WITHIN_EVENT_SCREEN")
+        self.assertEqual(nominal["last_gate_candidates"], ["R72_1"])
+        self.assertTrue(nominal["target_100ms_met"])
+        self.assertFalse(nominal["delayed_bench_only"])
+        slow = assess(row | {"A3_TP3_DONE_ms": "110"}, self.capture(raw=True, end=159100))
+        self.assertTrue(slow["delayed_bench_only"])
+        self.assertEqual(slow["status"], "REVIEW")
+        self.assertFalse(slow["target_100ms_met"])
         pulse = self.capture(raw=True, end=159100, late_peak=5.1)
         self.assertEqual(assess(row, pulse)["status"], "HOLD")
         self.assertEqual(check(A3_TP2_INIT_ms="")["status"], "REVIEW")

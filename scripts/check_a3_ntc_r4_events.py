@@ -37,7 +37,9 @@ def assess(row, capture):
     if set(row) != set(FIELDS) or any(row[k] is None for k in FIELDS):
         raise ValueError("Invalid R4.7 event columns")
     if not row["source_trace"].strip() or not row["capture_csv"].strip():
-        raise ValueError("Provide both the original scope trace name and capture CSV name")
+        raise ValueError(
+            "Provide both the original scope trace name and capture CSV name"
+        )
     if row["fit"] not in ("default", "100p_8n2"):
         raise ValueError("fit must be default or 100p_8n2")
     trial = row["fit"] == "100p_8n2"
@@ -64,6 +66,7 @@ def assess(row, capture):
         "issues": issues,
         "missing": missing,
         "waveform": raw,
+        "markers_ms": t,
     }
     program = raw["crossing_90_us"].get("PROGRAM_N")
     if program is None:
@@ -83,10 +86,24 @@ def assess(row, capture):
     if not missing:
         # Two independent marker errors. PROGRAM is the first 90% sample, not an interpolated edge.
         err = 2 * t["edge_error_us"] / 1000
-        zero, u6, rst, clk = (t[k] for k in ("R28_1_3p003_ms", "R27_2_ms", "Pi_RST_B_ms", "REFCLK_valid_ms"))
+        zero, u6, rst, clk = (
+            t[k]
+            for k in ("R28_1_3p003_ms", "R27_2_ms", "Pi_RST_B_ms", "REFCLK_valid_ms")
+        )
         init, done, card, detect, link = (t[k] for k in FIELDS[13:18])
         start = program / 1000
         first_reset = min(card, release)
+        gates = {
+            "R72_1": t["R72_1_ms"],
+            "Pi_RST_B": rst,
+            "Pi_PWR_EN": t["Pi_PWR_EN_ms"],
+        }
+        gate = max(gates.values())
+        result["last_gate_candidates"] = [
+            pin for pin, ts in gates.items() if gate - ts <= err
+        ]
+        result["B1_after_last_gate_ms"] = release - gate
+        result["Pi_reset_from_R28_ms"] = rst - zero
         if raw["ramp"]["last_sample_us"] < 1000 * link + t["edge_error_us"]:
             issues.append("R7 waveform ends before LinkUp with uncertainty")
         if card + err < max(t["R72_1_ms"], rst, t["Pi_PWR_EN_ms"]):
@@ -103,14 +120,20 @@ def assess(row, capture):
             Pi_remaining_lower_ms=200 - (link - rst) - err,
             card_minus_B1_reset_ms=card - release,
         )
-        if zero + err < raw["crossing_10_us"].get("JP1", math.inf) / 1000 or zero >= start:
+        if (
+            zero + err < raw["crossing_10_us"].get("JP1", math.inf) / 1000
+            or zero >= start
+        ):
             issues.append("Check timebase alignment between JP1, R28 and A3 PROGRAM")
         if u6 - zero - err < 11.3766:
             issues.append("U6 release too early or unresolved")
         if start - zero <= err or init - start <= err or done - init <= err:
             issues.append("Check A3 PROGRAM, INIT and DONE sequence on the scope")
         if result["target_margin_lower_ms"] <= 0:
-            issues.append("100 ms comparison has no margin, independent of delayed B1 reset")
+            issues.append(
+                "100 ms comparison has no margin, independent of delayed B1 reset"
+            )
+        result["target_100ms_met"] = result["target_margin_lower_ms"] > 0
         if result["DONE_before_reset_lower_ms"] <= 0:
             issues.append("DONE not resolved before both reset releases")
         if result["REFCLK_setup_lower_ms"] < 0.1:
@@ -124,7 +147,15 @@ def assess(row, capture):
             or result["Pi_remaining_lower_ms"] <= 0
         ):
             issues.append("Check reset, Detect, LinkUp and Pi timeout")
-    result["status"] = "HOLD" if stop else "REVIEW" if issues or missing else "WITHIN_EVENT_SCREEN"
+    result["status"] = (
+        "HOLD" if stop else "REVIEW" if issues or missing else "WITHIN_EVENT_SCREEN"
+    )
+    result["delayed_bench_only"] = bool(
+        not stop
+        and not missing
+        and issues
+        == ["100 ms comparison has no margin, independent of delayed B1 reset"]
+    )
     return result
 
 

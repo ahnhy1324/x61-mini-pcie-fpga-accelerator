@@ -2,13 +2,15 @@
 
 ## [A3 NTC-RAMP R4.7과 B1.12](manufacturing/a3-ntc-r4.md)
 
-[두 커패시터를 교체하는 시험](../review/index.html#r46-trial)에는 느린 U2, 저속 192클럭과 tVMC를 더했다. 62 MHz에서 기본 조립 104.505 ms, 시험 조립 99.168 ms로 계산된다. 40% 읽기 창 가정에서 설정 여유는 −5.84 ns다. 기본 지그 전압 하한에서 시험 조립은 500 mA를 넘는다. [기본 실장과 시험 전압 조건](manufacturing/a3-ntc-r4.md#전류와-전압-조건)을 구분한다.
+[R4.7의 프레임별 전송량](../review/index.html#r47-transfer)을 기준으로 이 절의 기동 시간을 정정했다. EBR 56개를 각각 초기화한 712,082 B 소계다. 앞선 기판 비교에 사용한 십진수 5.42 Mbit는 R4.7의 최댓값으로 사용하지 않는다.
 
-아래 비교는 U2 공칭 기울기를 쓰고 저속 전송과 tVMC를 별도로 둔다. U5 PG 뒤에 U47·C172 100 pF를 넣어 공칭 440 µs를 기다린다. U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 92.80 ms, 느린 상승 두 배 98.07 ms, 시작 지연까지 두 배 102.32 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
+[두 커패시터를 교체하는 시험](../review/index.html#r46-trial)에는 느린 U2, 저속 192클럭과 tVMC를 더했다. 62 MHz에서 기본 조립 105.899 ms, 시험 조립 100.563 ms로 계산된다. 40% 읽기 창 가정에서 설정 여유는 −5.84 ns다. 기본 지그 전압 하한에서 시험 조립은 500 mA를 넘는다. [기본 실장과 시험 전압 조건](manufacturing/a3-ntc-r4.md#전류와-전압-조건)을 구분한다.
 
-R4.7의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 92.90~102.42 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
+아래 비교는 U2 공칭 기울기를 쓰고 저속 전송과 tVMC를 별도로 둔다. U5 PG 뒤에 U47·C172 100 pF를 넣어 공칭 440 µs를 기다린다. U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 94.19 ms, 느린 상승 두 배 99.46 ms, 시작 지연까지 두 배 103.71 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
 
-[U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 820 pF에서 104.505 ms, 1 nF에서 105.22 ms다. U46의 tD는 출력 10%까지라서 이후 상승 시간은 1.125 × tR만 더한다. [초기화 중첩 가정](manufacturing/a3-ntc-r4.md#fpga-초기화와-외부-대기가-겹치는-경우)에서는 마지막 전원 기준 100.39 ms, POR 참고치 기준 99.70 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
+R4.7의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 94.30~103.82 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
+
+[U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 820 pF에서 105.899 ms, 1 nF에서 106.61 ms다. U46의 tD는 출력 10%까지라서 이후 상승 시간은 1.125 × tR만 더한다. [초기화 중첩 가정](manufacturing/a3-ntc-r4.md#fpga-초기화와-외부-대기가-겹치는-경우)에서는 마지막 전원 기준 101.79 ms, POR 참고치 기준 101.10 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
 
 ## 이전 [A3 NTC-RAMP R2](manufacturing/a3-ntc-ramp.md#보호-입력과-pcie-시간)
 
@@ -196,7 +198,7 @@ TPS3808에는 짧은 지연을 만드는 GND 직결 strap이 없다. CT 개방�
 
 Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 공급 이후 INITN 상승까지의 항목이다. PROGRAMN을 low로 유지하면 초기화 상태를 떠나지 않으므로 내부 SRAM 초기화와 외부 reset 대기는 일부 겹칠 수 있다. 33ms를 통째로 누락하거나 항상 직렬 합산하는 방식 모두 실제 시점 관계를 확인해야 한다. **INITN 상승→bitstream→DONE/user mode→SERDES/PCIe Detect**도 각각 다르다. [ECP5 DS 표 3.42](https://www.latticesemi.com/view_document?document_id=50461), [sysCONFIG §5.1–5.4](https://www.latticesemi.com/view_document?document_id=50462)
 
-25K 계열의 비압축 구성량은 EBR 사용량에 따라 4.45–5.42Mbit이며, 초기 MCLK는 명목 2.4MHz다. 이후 bitstream 설정이 clock·dual/quad 모드를 바꾸고 MCLK 공차는 ±20%다. 예로 62MHz 설정, −20%, 4bit 전송을 처음부터 적용한다고 단순화해도 데이터량만 **22.43–27.32ms**가 걸린다. 이것은 header·초기 저속 구간·전환·wake-up·CRC 등을 제외한 전송 예시다. 현재 실제 bitstream, 압축 비율, clock 변경점, flash 및 PCB에서 검증한 속도가 없어 전체 시간의 확정값은 만들지 않는다. [sysCONFIG §4.1·4.6.5·6.1.4](https://www.latticesemi.com/view_document?document_id=50462)
+[sysCONFIG 표 B.2·B.4](https://www.latticesemi.com/api/document/download?id=50462#page=58)의 프레임 수로 계산하면 비압축 582,274 B에 초기값이 서로 다른 EBR마다 2,318 B가 더해진다. 56개를 모두 개별 초기화할 때 소계 712,082 B다. 62 MHz 설정, −20%, 4비트로 이 부분만 읽어도 23.48~28.71 ms다. 저속 시작, 헤더, 속도 변경과 웨이크업은 따로 확인한다. [R4.7 계산 근거](manufacturing/a3-ntc-r4.md#구성-전송량-산정)
 
 따라서 부품 두 개로 아날로그 지연을 줄일 수는 있지만, 이 변경만으로 일반 PCIe endpoint의 cold-boot 적합성을 닫을 수 없다. FPGA 소프트웨어 작업은 이번 범위에 추가하지 않는다.
 

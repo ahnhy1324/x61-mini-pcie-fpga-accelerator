@@ -152,6 +152,17 @@ def publish_r4(root, files, cli):
     )
     window["pads"], files["Rework/C144-C173-location.svg"] = locator(files)
     files["Checks/R4-timing-trial.json"] = dump(window)
+    from a3_config_transfer import bench_reset, envelope
+    from check_a3_ntc_transfer import FIELDS as SPI_FIELDS, verify_pins
+
+    transfer = envelope(spi["budget"], precharge, window)
+    transfer["probe_nets"] = verify_pins(files["Checks/net.xml"])
+    with ZipFile(RIG) as rig:
+        files["Checks/R4-reset.json"] = dump(bench_reset(
+            files["Checks/net.xml"], rig.read("Verification/net.xml"), power["B1_12"]["timing"], transfer
+        ))
+    files["Checks/R4-transfer.json"] = dump(transfer)
+    files["Checks/R4-transfer.csv"] = (",".join(SPI_FIELDS) + "\n").encode()
     phases = phase_current(files, ref["mesh"], power)
     assert phases["minimum_us"] == MIN_RISE_US
     files["Checks/R4-phases.json"] = dump(phases)
@@ -181,6 +192,8 @@ def publish_r4(root, files, cli):
         "check_a3_ntc_inrush_capture.py",
         "check_a3_ntc_r4_capture.py",
         "check_a3_ntc_r4_events.py",
+        "check_a3_ntc_transfer.py",
+        "a3_config_transfer.py",
         "check_a3_thermal_captures.py",
     ):
         files["Checks/" + name] = (Path("scripts") / name).read_bytes()
@@ -209,6 +222,7 @@ def publish_r4(root, files, cli):
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"Check R7 from JP1 power-on. C167 820 pF. 680 pF and 1 nF are comparisons only. Read Checks/R4-C167.json.\n"
         b"C144-C173-trial.csv is a paired laboratory rework, never a BOM. Fails at JP1 3.3165 V. See R4-timing-trial.json before use.\n"
+        b"See Checks/R4-transfer.json for frame counts. Join R4-events.csv and R4-transfer.csv using check_a3_ntc_transfer.py.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
     )

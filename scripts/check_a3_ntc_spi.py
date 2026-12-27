@@ -9,6 +9,7 @@ from collections import Counter
 from zipfile import ZipFile
 
 import pcbnew as pcb
+from a3_config_transfer import MEGABITS, SCOPE, START_MS
 from check_a3_ntc_cam_connectivity import Flash, Line, drill_data, shape
 from check_a3_ntc_r4_copper import copper_objects
 from check_a3_ntc_sense import net
@@ -161,9 +162,10 @@ def timing(routes, power):
 
     delay = (path(SRC) + path(CLK) + max(map(path, (D0, D1, D2, D3)))) * 0.007
     timer = power["startup"]["timer"]
-    payload = 5.42 * 1000 / (62 * 0.8 * 4)
+    mbits = MEGABITS[1]
+    payload = mbits * 1000 / (62 * 0.8 * 4)
     assert abs(timer["payload_ms"][1] - timer["TP1_ms"] - payload) < 1e-6
-    extra = 0.005 + 192 / (2.4 * 0.8 * 1000)
+    extra = START_MS
     rig = power["B1_12"]["timing"]["from_3p003V_by_ramp_mV_per_ms"]["aligned"]["ready_ms"][0]
     rows = []
     for freq in [19.4, 38.8, 62]:
@@ -180,18 +182,20 @@ def timing(routes, power):
                 "read40_ns": 0.4 * period - 11 - delay,
                 "read50_ns": 0.5 * period - 11 - delay,
                 "read100_ns": period - 11 - delay,
-                "payload_ms": 5.42 / rate,
-                "finish_ms": {k: v + 5.42 / rate for k, v in base.items()},
+                "payload_ms": mbits / rate,
+                "finish_ms": {k: v + mbits / rate for k, v in base.items()},
                 "max_Mbit_100": (100 - base["delay_x2"]) * rate,
                 "max_Mbit_rig": (rig - base["delay_x2"]) * rate,
             }
         )
     return {
         "board_ns": delay,
+        "frame_model": SCOPE,
+        "payload_Mbit": mbits,
         "extra_ms": extra,
         "aligned_min_ms": rig,
         "rows": rows,
-        "scope": "Sensitivity only. 7 ps/mm, 0.95 mm per via, full trees including pull-ups. No R16 RC, jitter, package, crossing threshold or IBIS. Assumed 192 initial cycles, 5 us tVMC, 5.42 Mbit quad payload and separate 33 ms initialization allowance. No guaranteed capture phase, compression or endpoint-ready time.",
+        "scope": "Sensitivity only. 7 ps/mm, 0.95 mm per via, full trees including pull-ups. No R16 RC, jitter, package, crossing threshold or IBIS. Assumed 192 initial cycles, 5 us tVMC, 56 distinct EBR writes at quad rate and separate 33 ms initialization allowance. No guaranteed capture phase, compression or endpoint-ready time.",
     }
 
 
@@ -362,7 +366,22 @@ def compare(root):
         assert current["C167"]["MPN"] == "GRM1555C1H821GA01D"
         pull, flash = (b[CS]["pads"][ref] for ref in ("R23.2", "U6.1"))
         assert pull[0] == flash[0] == "B" and math.dist(pull[1:], flash[1:]) < 1.65
+        branch = [(x, y) for layer, x, y, _ in b[D1]["lines"] if layer == "B"]
+        ends = Counter(p for pair in branch for p in pair)
+        assert set(ends.values()) == {1, 2}
+        start, stop = (b[D1]["pads"][name][1:] for name in ("U6.2", "R171.2"))
+        assert {p for p, degree in ends.items() if degree == 1} == {start, stop}
+        length = 0
+        at = start
+        while branch:
+            link = next(pair for pair in branch if at in pair)
+            branch.remove(link)
+            length += math.dist(*link)
+            at = link[1] if at == link[0] else link[0]
+        assert at == stop
         results = {
+            "IO1_branch_mm": round(length, 6),
+            "IO1_U1_to_U6_planar_mm": round(b[D1]["mm"] - length, 6),
             "IO1_to_R23_mm": pullup_clearance(new),
             "CS_pad_distance_mm": math.dist(pull[1:], flash[1:]),
             "R4.2": summary(a),

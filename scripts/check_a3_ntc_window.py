@@ -141,7 +141,7 @@ def timing(power, budget, precharge):
     # Continuous bounds illustrate whether re-routing alone can close the assumed window.
     # The device has discrete frequency settings. These are not settings to program.
     fixed = fastest["TP1_ms"] + 33 + budget["extra_ms"]
-    required = 5420 / (4 * 0.8 * (100 - fixed))
+    required = budget["payload_Mbit"] * 1000 / (4 * 0.8 * (100 - fixed))
     read = 11 + budget["board_ns"]
     clock = {
         "minimum_MHz": required,
@@ -151,9 +151,9 @@ def timing(power, budget, precharge):
         "flash_max_at_62_40_ns": 400 / (1.2 * 62) - budget["board_ns"] - 5,
         "required_window_at_62_percent": 100 * read * (1.2 * 62) / 1000,
     }
-    assert clock["zero_trace_max_40_MHz"] < clock["max_50_MHz"] < required < 62
+    assert clock["zero_trace_max_40_MHz"] < clock["max_50_MHz"] < 62 < required
     assert math.isclose(fastest["baseline_ms"], base["slow_finish_ms"])
-    assert 0 < fastest["margin_ms"] < 1 and all(r["margin_ms"] <= 0 or r["setup_ns"]["40"] <= 0 for r in rows)
+    assert all(r["margin_ms"] < 0 for r in rows)
     return {
         "clock": clock,
         "rt_ms": [rt_min, rt_max],
@@ -162,7 +162,7 @@ def timing(power, budget, precharge):
         "added_10pF_250us_ms": 0.25 + 24 * 10 / 1500,
         "rows": rows,
         "precharge_mA": base["stacked_mA"],
-        "scope": "Full 33 ms serial allowance, slow U2, U46 delay and slew doubled, 5.42 Mbit quad. 10 pF plus 250 us is a sensitivity, not a guaranteed additive delay. No endpoint startup time, setup/hold or flash qualification.",
+        "scope": "Full 33 ms serial allowance, slow U2, U46 delay and slew doubled, 56 separate EBR writes, uncompressed quad subtotals. 10 pF plus 250 us is a sensitivity, not a guaranteed additive delay. No endpoint startup time, setup/hold or flash qualification.",
     }
 
 
