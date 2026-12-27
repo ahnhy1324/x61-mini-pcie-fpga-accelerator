@@ -70,7 +70,7 @@ class ContactFit(unittest.TestCase):
                 (probe_group,) = [v for v in pn.values() if pin in v]
                 (net,) = [k for k, v in cn.items() if pin in v]
                 self.assertEqual(
-                    row["A3 R4.8 net"],
+                    row["A3 R4.9 net"],
                     "NC" if net.startswith("unconnected-") else net.lstrip("/"),
                 )
                 if row["M1.1 conductor"] == "NC":
@@ -79,7 +79,7 @@ class ContactFit(unittest.TestCase):
                     self.assertEqual(probe_group, {pin, (row["M1.1 conductor"], "1")})
             self.assertEqual(
                 [
-                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.8 net"])
+                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.9 net"])
                     for r in rows
                     if r["Akita option"]
                 ],

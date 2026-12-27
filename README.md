@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**현재 시험 조합은 A3 NTC-RAMP R4.8과 B1.12 지그입니다. 제작은 보류합니다.** 카드 8층과 지그 4층을 유지했습니다. FPGA 구성용 SPI 배선 길이는 R4.2의 195.32 mm에서 R4.8의 60.72 mm로 줄었습니다. R4.4부터 CS# 풀업 R23은 하면 플래시 옆에 있습니다. R4.8은 U47과 100 pF C172로 U5의 PG 이후 U46을 지연합니다. R4.7에서 확보한 소켓 입구 간격을 유지했습니다. R4.8은 R171을 U6 반대편에 놓고 R25와 도금홀 두 곳을 옮겨 [IO1 분기 8.43 mm](review/index.html#r48-io1)를 없앴습니다. 이 배선 변경에는 새 PCB가 필요합니다. [R4.8 양면 장착 도면과 M1.1](review/index.html#cn10-m1)에서 확인할 수 있습니다. C144 220 pF와 C173 10 nF 조합은 효율 70%, 코어 310 mA에서 입력 492.9 mA로 추정됩니다. 두 단계가 겹치면 코어 300 mA에서도 586.5 mA입니다. EBR 56개를 각각 초기화하는 비압축 조건에서 U2 공칭 기울기와 62 MHz·저속 192클럭을 가정한 기동 예시는 94.30~103.82 ms입니다. U2까지 느려지면 105.899 ms입니다. 별도 조건에서 U2의 초기 충전 전류는 455.6 mA, JP1과 U33의 충전을 더하면 490.6 mA로 추정합니다. [C167 세 조합과 초기화 시간 비교](review/index.html#r43-vin)에서 확인할 수 있습니다. 플래시 읽기 여유, 실제 전류, PERST# 해제 시점은 측정 전입니다. 온도 설정은 기존 기판의 R173 한 개로 조정합니다.
+**현재 시험 조합은 A3 NTC-RAMP R4.9와 B1.12 지그입니다. 제작은 보류합니다.** 카드 8층과 지그 4층을 유지했습니다. FPGA 구성용 SPI 배선 길이는 R4.2의 195.32 mm에서 R4.9의 60.72 mm로 줄었습니다. R4.4부터 CS# 풀업 R23은 하면 플래시 옆에 있습니다. R4.9는 U47과 100 pF C172로 U5의 PG 이후 U46을 지연합니다. R4.7에서 확보한 소켓 입구 간격을 유지했습니다. R4.8에서 R171을 U6 반대편에 놓고 R25와 도금홀 두 곳을 옮겨 [IO1 분기 8.43 mm](review/index.html#r48-io1)를 없앴습니다. R4.9에서 [J1.7의 상시 접지를 Q1으로 교체](review/index.html#r49-clkreq)했습니다. 이 배선 변경에는 새 PCB가 필요합니다. [R4.9 양면 장착 도면과 M1.1](review/index.html#cn10-m1)에서 확인할 수 있습니다. C144 220 pF와 C173 10 nF 조합은 효율 70%, 코어 310 mA에서 입력 492.9 mA로 추정됩니다. 두 단계가 겹치면 코어 300 mA에서도 586.5 mA입니다. EBR 56개를 각각 초기화하는 비압축 조건에서 U2 공칭 기울기와 62 MHz·저속 192클럭을 가정한 기동 예시는 94.30~103.82 ms입니다. U2까지 느려지면 105.899 ms입니다. 별도 조건에서 U2의 초기 충전 전류는 455.6 mA, JP1과 U33의 충전을 더하면 490.6 mA로 추정합니다. [C167 세 조합과 초기화 시간 비교](review/index.html#r43-vin)에서 확인할 수 있습니다. 플래시 읽기 여유, 실제 전류, PERST# 해제 시점은 측정 전입니다. 온도 설정은 기존 기판의 R173 한 개로 조정합니다.
 
 **조립 주의** · USB-C J3의 표면실장 패드 18개와 실드용 도금 장공 4개를 확인했습니다. 실드 탭에는 별도 납땜과 검사가 필요합니다. [추가 DRC 경고와 실장 확인](docs/validation-results.md#추가-drc)
 
@@ -10,7 +10,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 [B1.12에서 19.4 MHz 읽기 시험](review/index.html#r47-reset)은 기본 조립과 R69를 유지합니다. Pi 5 외부 리셋 대기 시작과 지그 전원 유효 시점을 맞추고 200 ms를 기다리면, 712,082 B와 예비 1 ms를 포함한 169.950 ms 전송 뒤 계산상 30.050 ms가 남습니다. Pi 대기가 50 ms 먼저 시작하면 19.950 ms 부족합니다. 지그 전용 계산이며 X61의 열거와 구분합니다.
 
-[U5·U46 충전 간격](review/index.html#r46-pg) · [SPI 거버 전후 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg) · [전류와 시간 비교 · 양면 3D · 거버](review/index.html#ntc-r4) · [R4.8 KiCad·PDF·STEP·CAM·실장 파일](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip) · [R4.1·R4.8 패드 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg) · [R4·R4.8 감시선 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-sense.svg) · [R3·R4.8 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg) · [R4.8 전원 설계와 검증 절차](docs/manufacturing/a3-ntc-r4.md) · [B1.12 지그](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)
+[U5·U46 충전 간격](review/index.html#r46-pg) · [SPI 거버 전후 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg) · [전류와 시간 비교 · 양면 3D · 거버](review/index.html#ntc-r4) · [R4.9 KiCad·PDF·STEP·CAM·실장 파일](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip) · [R4.1·R4.9 패드 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg) · [R4·R4.9 감시선 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-sense.svg) · [R3·R4.9 전원 거버 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg) · [R4.9 전원 설계와 검증 절차](docs/manufacturing/a3-ntc-r4.md) · [B1.12 지그](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)
 
 **이전 R2와 B1.12 지그의 비교입니다.** [통합 검토 화면](review/index.html#b1-delay)에서 회로 위치, 지연과 전류를 확인할 수 있습니다. B1.12는 Mini 전원 정상 신호에만 지연을 추가한 4층 PCB입니다. B1.11과 제조 파일을 섞지 마세요. 70% 효율의 빠른 기동 예는 522.4 mA로 500 mA를 초과해 발주를 보류합니다. [B1.12 KiCad 및 제조 ZIP](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip) · [조립 및 시험 절차](docs/manufacturing/b1-12-mini-delay.md)
 
@@ -85,7 +85,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 ## 프로젝트와 문서
 
-KiCad 9에서 ZIP 전체를 풀고 [A3 NTC-RAMP R4.8](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.12 지그](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. 각 ZIP의 벡터 회로도는 카드 `Drawings/RAMP.pdf` 18장, 지그 `Review/B1.12.pdf` 10장입니다.
+KiCad 9에서 ZIP 전체를 풀고 [A3 NTC-RAMP R4.9](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.12 지그](review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. 각 ZIP의 벡터 회로도는 카드 `Drawings/RAMP.pdf` 18장, 지그 `Review/B1.12.pdf` 10장입니다.
 
 | 자료 | 내용 |
 |---|---|
@@ -101,7 +101,7 @@ KiCad 9에서 ZIP 전체를 풀고 [A3 NTC-RAMP R4.8](review/a3-ntc-push-pull/A3
 | [Gerber·아트워크 검토](docs/artwork-review.md) · [부품 배치와 배선 가이드](docs/pcb-artwork-placement-guidelines.md) | CAM 재읽기, 원본 대응과 제조 검증 범위 |
 | [배선 방식과 직접 검토](docs/routing-review-process.md) | 스크립트·자동배선 적용 범위, 1차 배선 후 층별 시각 검토와 수정 기록 |
 | [호스트 검증](docs/host-validation.md) · [검증 계획](docs/verification.md) | X61 추정 WWAN 슬롯·BIOS·64비트 Linux와 실물 시험 |
-| [R4.8 설계 및 실장 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip) | `Assembly/RAMP-BOM.csv`, `Assembly/RAMP-CPL.csv`, `Assembly/RAMP.step`을 함께 사용 |
+| [R4.9 설계 및 실장 자료](review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip) | `Assembly/RAMP-BOM.csv`, `Assembly/RAMP-CPL.csv`, `Assembly/RAMP.step`을 함께 사용 |
 | [A3 NTC 초도판 BOM·실장 좌표 ZIP](review/a3-ntc-push-pull/A3-NTC-FIRST-ARTICLE-RFQ.zip) · [B1.10 BOM·실장 좌표 ZIP](review/b1-12v-monitor/B1.10-CEM-ENGINEERING.zip) | 초도판의 부품 목록 및 실장 좌표 |
 | [검증 기록](docs/validation-results.md) · [자료 목록](docs/sources.md) | A3·B1 검증 결과와 과거 설계 이력 |
 

@@ -158,20 +158,17 @@ def compare(package=ZIP):
     with ZipFile(io.BytesIO(prior)) as old, ZipFile(package) as new:
         a, pos_a, drill_a = details(old)
         b, pos_b, drill_b = details(new)
-        assert [a["revision"], b["revision"]] == ["R4.6", "R4.8"]
-        assert pos_a.keys() == pos_b.keys() and len(pos_a) == 294
-        assert {r for r in pos_a if pos_a[r] != pos_b[r]} == TAGS | {"R171", "R25"}
-        assert old.read("Assembly/RAMP-BOM.csv") == new.read("Assembly/RAMP-BOM.csv")
-        assert read_netlist(io.BytesIO(old.read("Checks/net.xml"))) == read_netlist(
-            io.BytesIO(new.read("Checks/net.xml"))
-        )
+        assert [a["revision"], b["revision"]] == ["R4.6", "R4.9"]
+        from check_a3_clkreq import changes
+
+        assert changes(old, new) == TAGS | {"R171", "R25"}
         left, right = geometry(drill_a), geometry(drill_b)
         gone = sorted(x[:5] for x in (left - right).elements())
         moved = sorted(x[:5] for x in (right - left).elements())
         removed, *rest = gone
         assert rest == [(True, 111.275, -111.625, 111.425, -111.475), (True, 112.425, -112.66, 112.575, -112.51)]
         added, *rest = moved
-        assert rest == [(True, 111.525, -111.625, 111.675, -111.475), (True, 112.425, -112.525, 112.575, -112.375)]
+        assert rest == [(True, 104.875, -116.065, 105.025, -115.915), (True, 111.525, -111.625, 111.675, -111.475), (True, 112.425, -112.525, 112.575, -112.375)]
         assert removed[:5] == (True, 103.175, -114.3, 103.325, -114.15)
         assert added[:5] == (True, 103.175, -114.257, 103.325, -114.107)
         assert a["unmodified_fast_segments"] == b["unmodified_fast_segments"] == 188

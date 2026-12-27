@@ -1,14 +1,14 @@
 # 과열 보호를 포함한 전원 기동 시간 비교
 
-## [A3 NTC-RAMP R4.8과 B1.12](manufacturing/a3-ntc-r4.md)
+## [A3 NTC-RAMP R4.9와 B1.12](manufacturing/a3-ntc-r4.md)
 
-[R4.8의 프레임별 전송량](../review/index.html#r47-transfer)을 기준으로 이 절의 기동 시간을 정정했다. EBR 56개를 각각 초기화한 712,082 B 소계다. 앞선 기판 비교에 사용한 십진수 5.42 Mbit는 R4.8의 최댓값으로 사용하지 않는다.
+[R4.9의 프레임별 전송량](../review/index.html#r47-transfer)을 기준으로 이 절의 기동 시간을 정정했다. EBR 56개를 각각 초기화한 712,082 B 소계다. 앞선 기판 비교에 사용한 십진수 5.42 Mbit는 R4.9의 최댓값으로 사용하지 않는다.
 
 [두 커패시터를 교체하는 시험](../review/index.html#r46-trial)에는 느린 U2, 저속 192클럭과 tVMC를 더했다. 62 MHz에서 기본 조립 105.899 ms, 시험 조립 100.563 ms로 계산된다. 40% 읽기 창 가정에서 설정 여유는 −5.84 ns다. 기본 지그 전압 하한에서 시험 조립은 500 mA를 넘는다. [기본 실장과 시험 전압 조건](manufacturing/a3-ntc-r4.md#전류와-전압-조건)을 구분한다.
 
 아래 비교는 U2 공칭 기울기를 쓰고 저속 전송과 tVMC를 별도로 둔다. U5 PG 뒤에 U47·C172 100 pF를 넣어 공칭 440 µs를 기다린다. U46 TPS22997에 C173 10 nF를, U43에 C144 220 pF를 적용했다. [기동 시간 비교](manufacturing/a3-ntc-r4.md#c144로-기동-시간을-조정하는-시험)에서 공칭 상승 94.19 ms, 느린 상승 두 배 99.46 ms, 시작 지연까지 두 배 103.71 ms다. 33 ms 초기화를 모두 직렬 합산한 예다. B1.12 동시 기동에서 리셋 해제 계산 하한은 115.99 ms다. TP37 조기 해제와 U5·U46 충전 중첩부터 확인하고 TP1·DONE·PERST#·REFCLK를 지그와 X61에서 각각 대조한다. [조건별 계산](../review/index.html#ntc-r4)
 
-R4.8의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 94.30~103.82 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
+R4.9의 [SPI 배선과 읽기 시간](manufacturing/a3-ntc-r4.md#spi-읽기-여유와-100-ms의-관계)은 위 계산에 저속 시작 192클럭과 tVMC를 더한다. 62 MHz에서 94.30~103.82 ms다. 실제 읽기 에지와 Quad 모드를 확인하기 전에는 100 ms 충족을 전제하지 않는다. [조건별 비교](../review/index.html#r43-spi)
 
 [U2 기동과 C167](../review/index.html#r43-vin)에서 U2까지 느려질 때의 예시는 기본 820 pF에서 105.899 ms, 1 nF에서 106.61 ms다. U46의 tD는 출력 10%까지라서 이후 상승 시간은 1.125 × tR만 더한다. [초기화 중첩 가정](manufacturing/a3-ntc-r4.md#fpga-초기화와-외부-대기가-겹치는-경우)에서는 마지막 전원 기준 101.79 ms, POR 참고치 기준 101.10 ms다. 빠른 돌입 전류 계산과 느린 기동 시간 계산은 서로 다른 조건이다.
 
@@ -92,11 +92,11 @@ TI TPS386000 §9.1.4의 **명목** 식 `0.5 ms + C[nF]/0.242`로 CT2·CT1·병�
 
 ## SPI 플래시와 리셋 순서
 
-현재 R4.8의 U6는 `W25Q32JWUUIQ` 4 × 3 mm다. 이전 6 × 5 mm 판의 `W25Q32JWZPIQ`와 풋프린트가 다르다. [현재 배선과 기동 계산](manufacturing/a3-ntc-r4.md#r44-플래시-배선과-기동-한계)에서 R23 위치를 확인한다. 두 판의 U6 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
+현재 R4.9의 U6는 `W25Q32JWUUIQ` 4 × 3 mm다. 이전 6 × 5 mm 판의 `W25Q32JWZPIQ`와 풋프린트가 다르다. [현재 배선과 기동 계산](manufacturing/a3-ntc-r4.md#r49-플래시-배선과-기동-한계)에서 R23 위치를 확인한다. 두 판의 U6 VCC와 /CS 풀업 R23은 `IO_1V8`이다. SPI를 처음 읽기 전에 U6.8이 **1.70 V 이상**에 안정된 뒤 U6.1이 LOW가 될 때까지 **20 µs 이상**이 필요하다. 전원 사이클로 플래시 초기화를 확보하려면 U6 전원이 **0.80 V 미만에서 100 µs 이상** 머물러야 한다. 두 시간은 Winbond 특성 평가값이다. 별도의 5 ms는 쓰기 명령 간격에 적용한다. IO→CORE→AUX 순서와 `PROGRAM_N` 유지가 Lattice VCCIO8 우선 상승 및 VCCA→VCCAUXA 순서에 맞도록 구성돼 있다. U6 실측 전압과 /CS 파형으로 확인한다. [W25Q32JW Rev F §9.3과 전원 사이클 그림](https://www.mouser.com/datasheet/2/949/w25q32jw_spi_revf_09042018-1489621.pdf#page=59) · [Lattice §3.4–3.5](https://www.latticesemi.com/api/document/download?id=50461#page=52)
 
 ### 이전 B1.10과의 시간 비교
 
-J1.7 `CLKREQ#`는 R3 0 Ω으로 상시 LOW다. J1.22 `PERST#`는 IO 전원으로 동작하는 U7을 거쳐 U1.R1에 전달된다. B1.10은 FFC의 호스트 `RST_B`와 `PWR_EN`을 Mini U3 또는 CEM U4에서 받는다. CEM은 U7 뒤의 소켓 전원 감시와 U12의 해제 지연, JG1 공급원 신호를 함께 적용한다. DUT가 받는 `PERST#`는 Mini JM1.22/TP2 또는 CEM JC1.A11/TP5에서 캡처한다. B1의 DUT 선행 전원과 Pi 후행 기동은 완성 카드의 링크를 비교하는 시험 조건이다. X61의 동시 전원 인가 시간은 X61에서 따로 계측한다. [Mini Card §3.2.4.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [Pi 5 FFC 규격 §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) · [B1.10 리셋 회로와 파형](manufacturing/b1-perst-release.md)
+R4.8까지 J1.7 `CLKREQ#`를 R3으로 접지했다. [R4.9 Q1](manufacturing/a3-ntc-r4.md#j17-클럭-요청과-전원-차단)은 SLOT_3V3가 공급될 때 요청한다. J1.22 `PERST#`는 IO 전원으로 동작하는 U7을 거쳐 U1.R1에 전달된다. B1.10은 FFC의 호스트 `RST_B`와 `PWR_EN`을 Mini U3 또는 CEM U4에서 받는다. CEM은 U7 뒤의 소켓 전원 감시와 U12의 해제 지연, JG1 공급원 신호를 함께 적용한다. DUT가 받는 `PERST#`는 Mini JM1.22/TP2 또는 CEM JC1.A11/TP5에서 캡처한다. B1의 DUT 선행 전원과 Pi 후행 기동은 완성 카드의 링크를 비교하는 시험 조건이다. X61의 동시 전원 인가 시간은 X61에서 따로 계측한다. [Mini Card §3.2.4.2](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/138/PCI_5F00_Express_5F00_Mini_5F00_CEM_5F00_12.pdf#page=44) · [Pi 5 FFC 규격 §2.1](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf) · [B1.10 리셋 회로와 파형](manufacturing/b1-perst-release.md)
 
 비교용으로 두 기준 원점이 같고 호스트가 전원 유효 100 ms에 PERST#를 해제한다고 두면 검토할 Detect 시점은 120 ms다. 이 조건에서 92.288 ms와 비압축 플래시 전송 예 22.429–27.319 ms를 먼저 빼면 **0.394–5.283 ms**가 남는다. 내부 초기화의 겹치지 않는 부분, SPI 초기 저속 헤더, 레일 상승, 사용자 모드·SERDES 준비를 이 수치에 반영하지 않았다. X61이나 B1의 실제 시간을 이 예에서 추정할 수 없으므로 호스트마다 파형을 기록한다. [CEM §2.6.2와 100 ms](https://docs.amd.com/r/en-US/pg054-7series-pcie/Configuration-Access-Specification-Requirements) · [PCI-SIG Gen1/Gen2 Detect 20 ms 근거](https://pcisig.com/PCI%20Express/ECN/Base/RelaxedDetectTiming) · [실측 입력과 판정](a3-b1-bring-up.md#4-pcie-시간과-x61-교차-확인)
 
@@ -198,7 +198,7 @@ TPS3808에는 짧은 지연을 만드는 GND 직결 strap이 없다. CT 개방�
 
 Lattice DS §3.31의 **tICFG 최대 33ms**는 VCC/VCCAUX/VCCIO8 중 마지막 공급 이후 INITN 상승까지의 항목이다. PROGRAMN을 low로 유지하면 초기화 상태를 떠나지 않으므로 내부 SRAM 초기화와 외부 reset 대기는 일부 겹칠 수 있다. 33ms를 통째로 누락하거나 항상 직렬 합산하는 방식 모두 실제 시점 관계를 확인해야 한다. **INITN 상승→bitstream→DONE/user mode→SERDES/PCIe Detect**도 각각 다르다. [ECP5 DS 표 3.42](https://www.latticesemi.com/view_document?document_id=50461), [sysCONFIG §5.1–5.4](https://www.latticesemi.com/view_document?document_id=50462)
 
-[sysCONFIG 표 B.2·B.4](https://www.latticesemi.com/api/document/download?id=50462#page=58)의 프레임 수로 계산하면 비압축 582,274 B에 초기값이 서로 다른 EBR마다 2,318 B가 더해진다. 56개를 모두 개별 초기화할 때 소계 712,082 B다. 62 MHz 설정, −20%, 4비트로 이 부분만 읽어도 23.48~28.71 ms다. 저속 시작, 헤더, 속도 변경과 웨이크업은 따로 확인한다. [R4.8 계산 근거](manufacturing/a3-ntc-r4.md#구성-전송량-산정)
+[sysCONFIG 표 B.2·B.4](https://www.latticesemi.com/api/document/download?id=50462#page=58)의 프레임 수로 계산하면 비압축 582,274 B에 초기값이 서로 다른 EBR마다 2,318 B가 더해진다. 56개를 모두 개별 초기화할 때 소계 712,082 B다. 62 MHz 설정, −20%, 4비트로 이 부분만 읽어도 23.48~28.71 ms다. 저속 시작, 헤더, 속도 변경과 웨이크업은 따로 확인한다. [R4.9 계산 근거](manufacturing/a3-ntc-r4.md#구성-전송량-산정)
 
 따라서 부품 두 개로 아날로그 지연을 줄일 수는 있지만, 이 변경만으로 일반 PCIe endpoint의 cold-boot 적합성을 닫을 수 없다. FPGA 소프트웨어 작업은 이번 범위에 추가하지 않는다.
 

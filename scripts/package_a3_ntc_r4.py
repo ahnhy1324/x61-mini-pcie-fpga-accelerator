@@ -40,7 +40,7 @@ def readback(cli, package, files, root):
         stack = LayerStack.from_files(list(folder.iterdir()))
         assert (
             len(stack.graphic_layers) == 15
-            and len(stack.drill_pth.objects) == 655
+            and len(stack.drill_pth.objects) == 656
             and len(stack.drill_npth.objects) == 2
         )
         for side, face in [("top", "F"), ("bottom", "B")]:
@@ -123,8 +123,8 @@ def publish_r4(root, files, cli):
     files["Checks/R4-U1.json"] = dump({k: v for k, v in fpga.items() if not k.endswith("_sha256")})
     power = json.loads(files["Checks/power-check.json"])
     report = json.loads(files["Checks/RAMP-checks.json"])
-    assert report["pcb_revision"] == "R4.8"
-    assert power["revision"] == "NTC-RAMP-R4.8" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
+    assert report["pcb_revision"] == "R4.9"
+    assert power["revision"] == "NTC-RAMP-R4.9" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
     assert math.floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
     assert (
         report["net_count"] == 434 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
@@ -136,6 +136,11 @@ def publish_r4(root, files, cli):
 
     spi, files["Drawings/R4-spi.svg"] = spi_review(root)
     files["Checks/R4-spi.json"] = dump(spi)
+    from check_a3_clkreq import compare as clkreq_compare
+
+    with ZipFile(root / "review.zip") as current:
+        clkreq, files["Drawings/R4-clkreq.svg"] = clkreq_compare(current)
+    files["Checks/R4-clkreq.json"] = dump(clkreq)
     from check_a3_io1 import compare as io1_compare
     with ZipFile(root / "review.zip") as current:
         io1, files["Drawings/R4-io1.svg"] = io1_compare(current)
@@ -220,8 +225,8 @@ def publish_r4(root, files, cli):
     doc = Path("docs/manufacturing/a3-ntc-r4.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP R4.8 engineering review only. Fabrication and assembly on hold.\n"
-        b"R4.8 moves R171 to the top, shifts R25 and moves two plated holes. Do not reuse older drill, stencil or placement files. Use the new PCB. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
+        b"A3 NTC RAMP R4.9 engineering review only. Fabrication and assembly on hold.\n"
+        b"R4.9 replaces R3 with a Toshiba CST3 Q1 and adds one GND via. R4.8 moved R171, R25 and two plated holes. Do not reuse older drill, stencil or placement files. Use the new PCB. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
         b"R23 moved to the bottom next to U6 after R4.3. Fill, planarize and cap all 190 listed vias, including R23.1, U22.7 and both faces of the shared U6.2 / R171.2 via.\n"
         b"J3 uses 18 top stencil apertures and 4 plated shield slots without paste. Include a separate soldering and inspection step for all 4 tabs.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
@@ -245,6 +250,7 @@ def publish_r4(root, files, cli):
         ("-lands.svg", "R4-lands.svg"),
         ("-spi.svg", "R4-spi.svg"),
         ("-io1.svg", "R4-io1.svg"),
+        ("-clkreq.svg", "R4-clkreq.svg"),
         ("-spi-top.png", "spi-top.png"),
         ("-spi-bottom.png", "spi-bottom.png"),
         ("-sense.svg", "R4-sense.svg"),
@@ -257,4 +263,4 @@ def publish_r4(root, files, cli):
     OUT.with_name(OUT.name + "-timing.svg").write_bytes(files["Rework/C144-C173-location.svg"])
     OUT.with_name(OUT.name + "-C167.svg").write_bytes(files["Rework/C167-location.svg"])
     OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])
-    print("R4.8", len(files), ports["A3_edge_contacts_verified"], "edge contacts")
+    print("R4.9", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

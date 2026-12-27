@@ -1,4 +1,4 @@
-"""Cross-check B1.12 reset and R4.8 configuration markers against the actual synchronized cold-start capture."""
+"""Cross-check B1.12 reset and R4.9 configuration markers against the actual synchronized cold-start capture."""
 
 import argparse
 import csv
@@ -27,6 +27,8 @@ FIELDS = [
     "A3_R4_2_PERST_ms",
     "Detect_ms",
     "LinkUp_ms",
+    "A3_J1_3p003_ms",
+    "A3_J1_7_LOW_ms",
     "edge_error_us",
     "source_trace",
 ]
@@ -35,7 +37,7 @@ FIELDS = [
 def assess(row, capture):
     """All channels on the same timebase. Keep the 100 ms design target distinct from actual PERST."""
     if set(row) != set(FIELDS) or any(row[k] is None for k in FIELDS):
-        raise ValueError("Invalid R4.8 event columns")
+        raise ValueError("Invalid R4.9 event columns")
     if not row["source_trace"].strip() or not row["capture_csv"].strip():
         raise ValueError(
             "Provide both the original scope trace name and capture CSV name"
@@ -83,6 +85,27 @@ def assess(row, capture):
             issues.append("Check U23 timing and retrigger")
         if delta <= 0:
             stop = True
+    # A3 sees the rail after the fixture and socket. R28 is upstream.
+    # B1.12 in 3.3 V-only mode has no second rail to wait for.
+    if {"A3_J1_3p003_ms", "edge_error_us"} <= t.keys():
+        valid = t["A3_J1_3p003_ms"]
+        e = 2 * t["edge_error_us"] / 1000
+        if valid + e < raw["crossing_10_us"].get("JP1", math.inf) / 1000:
+            issues.append("Slot valid marker precedes input power")
+        if "A3_J1_7_LOW_ms" in t:
+            low = t["A3_J1_7_LOW_ms"]
+            if low + e < raw["crossing_10_us"].get("JP1", math.inf) / 1000:
+                issues.append("CLKREQ already low before the supply rose. Check off-state leakage")
+            # The request may be asserted during the rising ramp.
+            result["CLKREQ_delay_upper_us"] = upper = (low - valid + e) * 1000
+            if upper > 100 and not math.isclose(upper, 100, abs_tol=1e-9, rel_tol=0):
+                issues.append("CLKREQ assertion later than 100 us including uncertainty")
+        if release is not None:
+            result["slot_to_PERST_lower_ms"] = hold = release - valid - e
+            if hold < 1 and not math.isclose(hold, 1, abs_tol=1e-12, rel_tol=0):
+                issues.append("Mini PERST less than 1 ms after slot power including uncertainty")
+                if release + e < valid:
+                    stop = True
     if not missing:
         # Two independent marker errors. PROGRAM is the first 90% sample, not an interpolated edge.
         err = 2 * t["edge_error_us"] / 1000
@@ -164,7 +187,7 @@ def run(path):
     with path.open(newline="", encoding="utf-8-sig") as stream:
         data = csv.DictReader(stream, strict=True)
         if data.fieldnames != FIELDS:
-            raise ValueError("Use R4-events.csv with both TP2 markers")
+            raise ValueError("Use the R4.9 events CSV with both TP2 and both J1 markers")
         for row in data:
             name = row["capture_csv"]
             if not name or Path(name).name != name:

@@ -95,8 +95,15 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
         cem[signal] = [f'JH2.{host}', f'JC1.{cem_pin}']
 
     bench_pair('JH1', '15', 'JM1', '7', 'M_CLKREQ_N')
-    require_pins(a3n, '/CLKREQ_N', {'J1.7', 'R3.1'}, exact=True)
-    require_pins(a3n, 'GND', 'R3.2 U43.3')
+    if 'C173' in a3p:
+        require_pins(a3n, '/CLKREQ_N', 'J1.7 Q1.3', exact=True)
+        require_pins(a3n, 'GND', 'Q1.2 U43.3')
+        require_pins(a3n, 'SLOT_3V3', 'Q1.1')
+        assert 'Q1' in a3fitted and 'R3' not in a3p and a3p['Q1'][2] == 'SSM3K15ACT,L3F'
+    else:
+        require_pins(a3n, '/CLKREQ_N', {'J1.7', 'R3.1'}, exact=True)
+        require_pins(a3n, 'GND', 'R3.2 U43.3')
+        assert 'R3' in a3fitted and a3p['R3'][0] == '0'
     require_pins(a3n, 'VIN_PROTECTED', 'U43.4 R118.1')
     require_pins(a3n, 'CORE_GROUP_OK', 'U43.5 R118.2 TP37.1')
     require_pins(a3n, 'PERST_N', 'J1.22 U7.2')
@@ -104,7 +111,6 @@ def end_to_end(card, bench, *, mini_3v3=False, cem_aux=False):
     require_pins(a3n, 'SLOT_3V3', 'C134.1')
     require_pins(a3n, 'GND', 'C134.2')
     assert {'R1', 'R2'} <= a3dnp and not {'R1', 'R2'} & a3fitted
-    assert 'R3' in a3fitted and a3p['R3'][0] == '0'
     assert ports['JH1']['16'] == 'M_PI_PERST_N' and ports['JH2']['16'] == 'C_PI_PERST_N'
     require_pins(b1n, next(net for net in b1n if net.endswith('/M_PI_PERST_N')), 'JH1.16 U3.1')
     require_pins(b1n, next(net for net in b1n if net.endswith('/M_PERST_N')), 'U3.4 JM1.22 TP2.1')

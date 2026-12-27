@@ -351,7 +351,7 @@ def schematic(folder, b, r4=False):
         raw = f.read_text(encoding="utf8").replace("NTC-AUX-EVAL", "NTC-RAMP-R2")
         raw = fit_r2(raw, f.stem, b)
         if r4:
-            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R4.8")
+            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R4.9")
             if f.stem == "power":
                 raw = update_r14(raw, b)
             elif f.stem == "filters":
@@ -638,7 +638,7 @@ def stage(folder, cli, r4=False):
     fp = folder / "x61_accel.kicad_pcb"
     board = pcb.LoadBoard(str(fp))
     route(board, folder, r4)
-    board.GetTitleBlock().SetRevision("A3 NTC RAMP R4.8 evaluation" if r4 else "A3 NTC RAMP R2 evaluation")
+    board.GetTitleBlock().SetRevision("A3 NTC RAMP R4.9 evaluation" if r4 else "A3 NTC RAMP R2 evaluation")
     schematic(folder, board, r4)
     if r4:
         from a3_ntc_lands import finish, populate
@@ -650,7 +650,10 @@ def stage(folder, cli, r4=False):
         route_spi(board)
         from route_a3_ntc_edge import set_back_edge_parts
 
+        from route_a3_clkreq import apply
+
         set_back_edge_parts(board)
+        apply(board, folder)
         board.BuildConnectivity()
         fill_zones_guarded(board)
     pro = fp.with_suffix(".kicad_pro")

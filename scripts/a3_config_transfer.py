@@ -1,4 +1,4 @@
-"""R4.8 LFE5UM-25 bit counts and Master SPI timing. No FPGA toolchain or image required."""
+"""R4.9 LFE5UM-25 bit counts and Master SPI timing. No FPGA toolchain or image required."""
 
 from math import ceil
 
@@ -119,9 +119,12 @@ def bench_reset(card_xml, bench_xml, timing, budget):
         {
             "PERST_N": "J1.22 R5.1 U7.2",
             "PERST_1V8_N": "R4.2 U1.R1 U7.4",
-            "CLKREQ_N": "J1.7 R3.1",
+            "CLKREQ_N": "J1.7 Q1.3",
         },
     )
+    for net, pin in (("SLOT_3V3", "1"), ("GND", "2")):
+        if ET.fromstring(card_xml).find(f"./nets/net[@name='{net}']/node[@ref='Q1'][@pin='{pin}']") is None:
+            raise ValueError("Incorrect Q1 connection at " + net)
     if not timing["invalid_if_IN_high_at_end_of_startup"]:
         raise ValueError("U23 output must start low for this timing model")
     samples = []

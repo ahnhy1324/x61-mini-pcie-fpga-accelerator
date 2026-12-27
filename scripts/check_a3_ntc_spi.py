@@ -70,7 +70,7 @@ def drill_changes(old, new):
         (112.85, 111.65),
         (127.5, 102.51, 0.2),
     ]
-    added = [(103.25, 114.182), (113.685, 110.32, 0.2), (108.04, 111.25), (112.892, 111.632), (107.225, 107.8), (111.60, 111.55), (112.5, 112.45)]
+    added = [(104.95, 115.99), (103.25, 114.182), (113.685, 110.32, 0.2), (108.04, 111.25), (112.892, 111.632), (107.225, 107.8), (111.60, 111.55), (112.5, 112.45)]
     assert a - b == Counter(bore(*v) for v in gone) and b - a == Counter(bore(*v) for v in added)
     return {
         "unchanged": (a & b).total(),
@@ -224,7 +224,7 @@ def diagram(before, after):
 
     label(28, 42, "FPGA 구성 플래시   /   배선과 풀업 저항 위치", 26, weight=700)
     label(1328, 40, "Gerber X2    ·    같은 축척    ·    상면에서 본 8층 중첩", 17, anchor="end")
-    for x, rev, nets in ((24, "R4.2", before), (696, "R4.8", after)):
+    for x, rev, nets in ((24, "R4.2", before), (696, "R4.9", after)):
         s = summary(nets)
         svg.append(f'<rect x="{x}" y="69" width="640" height="463" rx="12" fill="white"/>')
         label(x + 20, 104, rev, 22, weight=700)
@@ -246,7 +246,7 @@ def diagram(before, after):
         box(105.5, 98.5, 19, 11, "#eef2f5")
         box(108, 109.95, 4, 4, "#dce5ec")
         label(x + 276, 151, "U1   /   FPGA", 17, "#536c7b", 700)
-        if rev == "R4.8":
+        if rev == "R4.9":
             label(x + 220, 389, "U6", 17, "#374f62", 700, "middle")
         paths = []
         for n, r in reversed(nets.items()):
@@ -263,7 +263,7 @@ def diagram(before, after):
                 px, py = pt(a, c)
                 svg.append(f'<rect x="{px - 4}" y="{py - 4}" width="8" height="8" rx="1.5" fill="{color}"/>')
                 ref = name.split(".")[0]
-                if ref in ("R23", "R25", "R26") or (ref == "R171" and rev == "R4.8"):
+                if ref in ("R23", "R25", "R26") or (ref == "R171" and rev == "R4.9"):
                     dx, dy, anchor = {
                         "R171": (15, 46, "start"),
                         "R23": (-10, -11, "end"),
@@ -274,9 +274,9 @@ def diagram(before, after):
                         dx, dy, anchor = -48, 32, "end"
                     if rev == "R4.2" and ref == "R26":
                         dx, dy, anchor = 19, 28, "start"
-                    if rev == "R4.8" and ref == "R23":
+                    if rev == "R4.9" and ref == "R23":
                         dx, dy, anchor = 24, -10, "start"
-                    if rev == "R4.8" and ref == "R25":
+                    if rev == "R4.9" and ref == "R25":
                         dx, dy = 33, 5
                     label(px + dx, py + dy, ref, 16, color, 700, anchor)
             for pos in r["vias"]:
@@ -361,8 +361,8 @@ def compare(root):
             return by_ref
 
         previous, current = material(old), material(new)
-        assert previous.keys() - current.keys() == {"R183", "R184"}
-        assert current.keys() - previous.keys() == {"C174", "U47"}
+        assert previous.keys() - current.keys() == {"R183", "R184", "R3"}
+        assert current.keys() - previous.keys() == {"C174", "U47", "Q1"}
         assert {r for r in current.keys() & previous.keys() if previous[r] != current[r]} == {"C167", "C172"}
         assert previous["C167"]["MPN"] == "GRM1555C1H681JA01D"
         assert current["C167"]["MPN"] == "GRM1555C1H821GA01D"
@@ -378,7 +378,7 @@ def compare(root):
             "IO1_to_R23_mm": pullup_clearance(new),
             "CS_pad_distance_mm": math.dist(pull[1:], flash[1:]),
             "R4.2": summary(a),
-            "R4.8": summary(b),
+            "R4.9": summary(b),
             "In2_USB_MAIN_3V3_um": [lo, hi],
             "holes": holes,
             "budget": timing(b, json.loads(new.read("Checks/power-check.json"))),

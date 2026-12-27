@@ -57,7 +57,9 @@ def design(root, files):
     add = {"U46", "C172", "R183"}
     r4 = "C173" in parts
     if r4:
-        add = {"U46", "U47", "C172", "C173", "C174"}
+        add = {"U46", "U47", "C172", "C173", "C174", "Q1"}
+        for index in (old_parts, cpl, bom):
+            index.pop("R3")
     assert parts.keys() == old_parts.keys() | add
     changed = {r for r in old_parts if old_parts[r] != parts[r]}
     lands = set()
@@ -65,7 +67,7 @@ def design(root, files):
         from a3_ntc_lands import package as land_name
 
         lands = {r for r, p in bom.items() if p["Quote MPN"].startswith(("GRM", "GRT", "GJM"))} | {"C166"}
-        assert len(lands) == 110 and len(changed) == 193
+        assert len(lands) == 110 and len(changed) == 192
         assert changed - lands == {"R14"} | {r for r in bom if not bom[r]["MPN"] and r not in lands}
         assert {r for r in old_parts if parts[r][1] != old_parts[r][1]} <= lands
         assert bom["U11"]["Quote MPN"] == "FT232HQ"
@@ -96,6 +98,9 @@ def design(root, files):
     expected["PG_AUX"].add(("R183", "1"))
     expected["/filters/AUX_GATE"] = {("R183", "2"), ("C172", "1"), ("U46", "10")}
     if r4:
+        from check_a3_clkreq import replace_strap
+
+        replace_strap(expected)
         expected["PG_AUX"].remove(("R183", "1"))
         expected["PG_AUX"].add(("U47", "3"))
         expected["/filters/AUX_GATE"] = {("U47", "4"), ("U46", "10")}
@@ -179,6 +184,9 @@ def design(root, files):
     files["review/3d/vendor/RYZ0010A-envelope.step"] = (
         root / "step/review/3d/vendor/RYZ0010A-envelope.step"
     ).read_bytes()
+    if r4:
+        filename = "review/3d/vendor/CST3-envelope.step"
+        files[filename] = (root / "step" / filename).read_bytes()
     files["Assembly/RAMP.step"] = (root / "step/ramp.step").read_bytes()
     files["Checks/step-check.json"] = (root / "step/step-check.json").read_bytes()
     for side in ("top", "bottom"):
@@ -236,7 +244,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 651 if stats["net_count"] == 434 else 659
+    count = 652 if stats["net_count"] == 434 else 659
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
@@ -323,7 +331,7 @@ def package(root):
     )
     assert (
         details["npth"] == 2
-        and details["barrel_contacts"] == {8: 655 if expected[0] == 434 else 663}
+        and details["barrel_contacts"] == {8: 656 if expected[0] == 434 else 663}
         and all(s[2] for s in details["pads_over_bores"])
     )
     stats.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=details)
@@ -333,7 +341,7 @@ def package(root):
     if stats["net_count"] == 434:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.8"
+        stats["pcb_revision"] = "R4.9"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -425,7 +433,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.8"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.9"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)

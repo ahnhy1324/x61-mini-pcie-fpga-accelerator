@@ -90,7 +90,7 @@ def locator(path, files):
             text(cx, cy + 32, ref, 17, color, 700, "middle")
     svg.append("</g>")
     text(41, 264, "↔", 16, "white", 700, "middle")
-    text(534, 111, "R4.8 기본 실장   ·   820 pF ±2%", 22, accent, 700)
+    text(534, 111, "R4.9 기본 실장   ·   820 pF ±2%", 22, accent, 700)
     text(534, 141, "GRM1555C1H821GA01D   /   C0G 0402   /   50 V", 16)
     text(534, 176, "U2 아래, R136과 R119 사이의 세로 부품입니다.", 17, ink, 700)
     text(534, 202, "위 패드는 U2의 7번 핀, 아래 패드는 GND에 연결됩니다.")

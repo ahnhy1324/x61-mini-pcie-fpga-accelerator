@@ -15,6 +15,26 @@ R4 = Path("review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip")
 
 
 class Assembly(unittest.TestCase):
+    def test_clkreq_open_drain(self):
+        from check_a3_clkreq import PART
+        with ZipFile(R4) as z:
+            xml = z.read("Checks/net.xml")
+            nets, parts = read_netlist(BytesIO(xml))
+            dnp = dnp_refs(xml)
+            evidence = json.loads(z.read("Checks/R4-clkreq.json"))
+            self.assertEqual(parts["Q1"], PART)
+            self.assertNotIn("R3", parts)
+            self.assertNotIn("Q1", dnp)
+            self.assertEqual(nets["/CLKREQ_N"], {("J1", "7"), ("Q1", "3")})
+            self.assertEqual(evidence["CST3_matching_Cu_Mask_Paste_Stencil"], 3)
+            self.assertEqual(evidence["common_bom_cpl_unchanged"], 293)
+            self.assertFalse(evidence["hardware_measured"])
+            for name, pin in (("GND", "2"), ("SLOT_3V3", "1"), ("/CLKREQ_N", "3")):
+                altered = dict(nets)
+                altered[name] = nets[name] - {("Q1", pin)}
+                with self.assertRaises(ValueError):
+                    inspect_a3(altered, parts, dnp, aux_trim=True, aux_ramp=True)
+
     def test_u1_and_review_paths(self):
         with ZipFile(R4) as z:
             data = json.loads(z.read("Checks/R4-U1.json"))
@@ -150,8 +170,8 @@ class Assembly(unittest.TestCase):
         for pad in d["lands"].values():
             for opening in ("Mask", "Paste", "Stencil"):
                 self.assertEqual(pad[opening + "_mm2"], pad["Cu_mm2"])
-        self.assertGreaterEqual(d["R4.8_mm"]["F IO_1V8 / HOST_RX_N"], 0.2775)
-        self.assertGreaterEqual(d["R4.8_mm"]["F SPI_IO1 / SPI_IO2"], 0.1949)
+        self.assertGreaterEqual(d["R4.9_mm"]["F IO_1V8 / HOST_RX_N"], 0.2775)
+        self.assertGreaterEqual(d["R4.9_mm"]["F SPI_IO1 / SPI_IO2"], 0.1949)
 
     def test_configuration_cam_and_read_timing(self):
         with ZipFile(R4) as z:
@@ -165,10 +185,10 @@ class Assembly(unittest.TestCase):
                     z.read(f"Drawings/spi-{side}.png"),
                     R4.with_name(f"A3-NTC-RAMP-R4-spi-{side}.png").read_bytes(),
                 )
-        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "R120", "R171", "R22", "R23", "R25", "R26", "U47"])
+        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "Q1", "R120", "R171", "R22", "R23", "R25", "R26", "U47"])
         self.assertEqual(lands["PTH_changes"], data["holes"])
         self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
-        a, b = data["R4.2"], data["R4.8"]
+        a, b = data["R4.2"], data["R4.9"]
         self.assertEqual((b["vias"], b["segments"]), (14, 76))
         cs = b["nets"]["SPI_CS_N"]
         self.assertEqual(cs["count"], 3)
@@ -241,12 +261,12 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.8")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.9")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.8")
-        self.assertEqual(report["drills"]["count"], 657)
+        self.assertEqual(report["pcb_revision"], "R4.9")
+        self.assertEqual(report["drills"]["count"], 658)
         self.assertEqual(report["planes"]["windows"], 61)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
         trace = report["planes"]["timer_projection"]
@@ -254,7 +274,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(trace["raw_centerline_without_plane_mm"], 0)
         self.assertLess(trace["trace_length_mm"], 1.0)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.8"]
+        new = result["R4.9"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)
@@ -494,7 +514,7 @@ class ColdStart(unittest.TestCase):
     def test_r4_events(self):
         from check_a3_ntc_r4_events import FIELDS, assess
 
-        fields = "raw.csv,10,0.1,0.05,default,,0.6,18,126,0,0,1,126.01,18,95,126.0101,130,159,1,fixture"
+        fields = "raw.csv,10,0.1,0.05,default,,0.6,18,126,0,0,1,126.01,18,95,126.0101,130,159,0.620,0.440,1,fixture"
         row = dict(zip(FIELDS, fields.split(","), strict=True))
 
         def check(**mods):
@@ -505,6 +525,13 @@ class ColdStart(unittest.TestCase):
         nominal = assess(row, full)
         self.assertEqual(nominal["status"], "WITHIN_EVENT_SCREEN")
         self.assertEqual(nominal["last_gate_candidates"], ["R72_1"])
+        self.assertAlmostEqual(nominal["CLKREQ_delay_upper_us"], -178.0)
+        self.assertAlmostEqual(nominal["slot_to_PERST_lower_ms"], 125.388)
+        self.assertIn("A3_J1_7_LOW_ms", check(A3_J1_7_LOW_ms="")["missing"])
+        self.assertFalse(any(x.startswith("CLKREQ") for x in check(A3_J1_7_LOW_ms="0.718")["issues"]))
+        for bad in ("0.719", "-0.01"):
+            self.assertTrue(any(x.startswith("CLKREQ") for x in check(A3_J1_7_LOW_ms=bad)["issues"]))
+        self.assertTrue(any("1 ms after slot" in x for x in check(B1_TP2_PERST_ms="1.621")["issues"]))
         self.assertTrue(nominal["target_100ms_met"])
         self.assertFalse(nominal["delayed_bench_only"])
         slow = assess(row | {"A3_TP3_DONE_ms": "110"}, self.capture(raw=True, end=159100))

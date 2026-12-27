@@ -66,10 +66,11 @@ def compare(root, files):
             assert row[key] and row[key] == fields[ref][key] == fp.GetFieldByName(key).GetText(), (ref, key)
     with ZipFile(io.BytesIO(subprocess.check_output(["git", "show", PREV]))) as prev:
         old_pos, new_pos = cpl(prev), cpl(New)
-        assert old_pos.keys() - new_pos.keys() == {"R183", "R184"}
-        assert new_pos.keys() - old_pos.keys() == {"U47", "C174"} and len(new_pos) == 294
+        assert old_pos.keys() - new_pos.keys() == {"R183", "R184", "R3"}
+        assert new_pos.keys() - old_pos.keys() == {"U47", "C174", "Q1"} and len(new_pos) == 294
         moved = {k: v for k, v in new_pos.items() if old_pos.get(k) != v}
         assert moved == {
+            "Q1": ("105.275000", "-115.360000", "top", "0.000000"),
             "C32": ("119.050000", "-78.660000", "bottom", "-90.000000"),
             "C172": ("119.840000", "-80.580000", "bottom", "180.000000"),
             "C174": ("119.840000", "-79.910000", "bottom", "180.000000"),
@@ -94,6 +95,9 @@ def compare(root, files):
         expected["/filters/CT_AUX_PG"] = {("U47", "5"), ("C172", "1")}
         expected["SELECTED_3V3"].update({("C174", "1"), ("U47", "1"), ("U47", "6")})
         expected["GND"].update({("C174", "2"), ("U47", "2")})
+        from check_a3_clkreq import replace_strap
+
+        replace_strap(expected)
         assert nets == expected
         from check_a3_ntc_spi import drill_changes
 
@@ -169,7 +173,7 @@ def compare(root, files):
             a, b = [sorted(result[r, "Cu"], key=lambda v: v[1].attrs[".P"][1])[j][1] for r in (x, y)]
             assert abs(a.y - b.y) < 0.000002 and abs(b.x - a.x - 1.25) < 0.000002
     report = {
-        "revision": "R4.8",
+        "revision": "R4.9",
         "references": len(refs),
         "added": ["C174"],
         "changed": sum(r["changed"] for r in rows),
@@ -202,7 +206,7 @@ def drawing(before, after, rows):
     text(26, 42, "커패시터 패드와 스텐실", 28, 700)
     text(466, 40, "거버 X2   /   같은 배율, 카드 위에서 본 방향", 18)
     text(909, 40, "■  R4.1", 19, 700, "#984400")
-    text(1037, 40, "■  R4.8", 19, 700, "#08786c")
+    text(1037, 40, "■  R4.9", 19, 700, "#08786c")
     text(1162, 40, "⋯  스텐실", 18)
     for i, (refs, label) in enumerate(
         [

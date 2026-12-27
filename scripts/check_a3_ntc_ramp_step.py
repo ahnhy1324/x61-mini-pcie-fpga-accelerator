@@ -34,6 +34,13 @@ def build(root, cli):
     w = STEPControl_Writer()
     w.Transfer(envelope, STEPControl_AsIs)
     assert w.Write(str(folder / "review/3d/vendor/RYZ0010A-envelope.step")) == IFSelect_RetDone
+    gated = b"R4.9 evaluation" in board.read_bytes()
+    if gated:
+        body = BRepPrimAPI_MakeBox(gp_Pnt(-0.525, -0.325, 0), 1.05, 0.65, 0.40).Shape()
+        stripe = BRepPrimAPI_MakeBox(gp_Pnt(-0.42, -0.33, 0.38), 0.08, 0.66, 0.03).Shape()
+        w = STEPControl_Writer()
+        w.Transfer(BRepAlgoAPI_Cut(body, stripe).Shape(), STEPControl_AsIs)
+        assert w.Write(str(folder / "review/3d/vendor/CST3-envelope.step")) == IFSelect_RetDone
     subprocess.run(
         [
             cli,
@@ -54,10 +61,14 @@ def build(root, cli):
     extra = {"U46", "R183", "C172"}
     if b"TPS22997RYZR" in board.read_bytes():
         extra = {"U46", "U47", "C172", "C173", "C174"}
-    assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
+    assert len(a[1]) == 289
+    if gated:
+        a[1].pop("R3")
+        extra.add("Q1")
+    assert b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.8 evaluation" in board.read_bytes():
+    if b"R4.9 evaluation" in board.read_bytes():
         expected.update({"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"})
     assert moved == expected, moved
     report = {
@@ -66,6 +77,8 @@ def build(root, cli):
         "U46": "TI 4226834/B maximum package envelope with a pin-one marker. No lead geometry.",
         "parts": {},
     }
+    if gated:
+        report["Q1"] = "Toshiba CST3 maximum envelope. Stripe marks gate/source side. No leads."
     # Check part locations and conservative bottom-side body envelopes separately.
     tolerance = {"C24": 0.15, "C147": 0.05}
     if "C173" in extra:
