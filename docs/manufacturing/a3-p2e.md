@@ -37,13 +37,27 @@ TH1은 PCB에 있는 NTC다. 위 온도는 FPGA 접합 온도나 부품의 정�
 
 비교안의 계산상 가장 늦은 차단 67.28°C에서 프로젝트의 접합 목표 75°C까지는 약 7.72°C다. **접합과 TH1의 온도차 상한, 차단 후 추가 상승, 측정 및 모델 오차의 합이 7.70°C 이내**이고 정상 운전 TH1 상한이 62.50°C 미만인 경우에만 비교한다. FPGA 표면 온도만으로 판정하지 않는다. 실제 과열은 전력·냉각·주변 온도를 먼저 개선한다. 방열 경로나 센서 위치를 변경해야 할 때 PCB 변경을 검토한다. 75~85°C 차단 설정은 채택하지 않았다.
 
+### E.1 실물에서 차단과 복귀 확인
+
+1. ZIP의 `Checks/P2E-thermal.csv`에 시험 식별자, 원본 파형, 온도·부하·냉각 조건, 실제 실장한 저항의 profile(`ntc_57k6` 또는 `ntc_71k5`)을 적는다. 정상 TH1 상한과 정상 접합 상한, 차단 때의 접합−TH1 상한, 차단 뒤 추가 상승과 동적 불확도를 °C로 기록한다. 같은 폴더에서 `python check_a3_thermal_captures.py assess P2E-thermal.csv thermal-report.json`을 실행한다. 서로 다른 실장의 온도차·추가 상승을 같은 값으로 간주하지 않는다.
+2. 판정에는 공차 계산을 바깥 방향으로 넓힌 차단 구간을 쓴다. 기본 57.05~61.35°C와 비교안 62.50~67.30°C다. 정상 TH1은 각 하한 미만, 정상 접합은 75°C 이하여야 한다. 차단 상한에 양의 온도차와 추가 상승·오차를 더한 값도 75°C 이하여야 한다. 이때 허용하는 합은 각각 13.65°C와 7.70°C다. 실측으로 상한을 입증할 수 없으면 기본값을 유지하고 부하를 제한한다.
+3. 고온·저온·센서 단선·단락 상태에서 기동을 막는지도 확인한다. 전원과 케이블을 제거한 상태에서 검사선을 준비한다. `P2E-inhibit.csv`에 시간(µs), TP7, R178.1, R177.1, TP35, TP9의 전압을 TP11 기준으로 기록한다. `python check_a3_thermal_captures.py ntc-inhibit --help`에 따라 방전 기동과 전원 중단 후 재인가를 나눠 판정한다. 입력 유효 이후 15 ms 이상을 기록하고 채널별 오차와 실측한 IO 꺼짐 상한을 쓴다. 이 시험은 기동 금지만 확인한다. 동작 중 실제 차단·복귀 온도와 전원 하강, PCIe 재열거는 별도 파형으로 확인한다.
+
 ## 시험 순서
 
-1. 실제 FRU에서 카드 없이 3.3 V, **48번의 1.5 V**, CLKREQ#, REFCLK 및 PERST# 순서를 확인한다. D.2용 M1.1이 48번 측정점을 제공한다고 가정하지 않는다. 별도 고임피던스 측정 경로를 확보하고 인접 핀 단락에 주의한다.
+1. 실제 FRU에서 M1.2로 슬롯 3.3 V와 **48번의 1.5 V(TP14)**, 6번(TP3), 28번(TP15)을 각각 고임피던스로 확인한다. M1.2 TP2는 CLKREQ#, TP4는 PERST#다. M1.2는 무부하용이며 클럭을 요청하지 않는다. 가속카드와 동시에 꽂지 않는다.
 2. 전원 차단 상태에서 B1.14-M에 삽입한다. 호스트 FFC와 USB-C를 분리한다. D.2의 3.3 V 단독 기동 절차는 E.1에서 꺼짐 시험이다. JP1.3에서 R8·TP11·JM1.48로 이어지는 1.5 V를 확인하고 독립적으로 제어한다. 3.3 V만 공급한 상태, 1.5 V 상승, 하강, 순서 반전, 빠른 재인가를 기록한다. R7 측정 전류의 오차 포함 상한이 500 mA에 도달하면 지그 시험을 중지한다. 실제 X61 슬롯 한도는 별도로 확인한다.
 3. J1.48, TP33, D6.3, U2.1, VIN_PROTECTED, TP1 PROGRAM_N, TP3 DONE과 호스트·카드 PERST#를 같은 시간 기준으로 기록한다. 초소형 패드에는 무전원에서 가는 측정선을 준비한다. U48 기동 50 µs와 CT 개방 감지 40 µs는 각각 대표값이다. 단순 직렬 가정 90 µs를 D.2 기본 X7R의 19.4 MHz·163,840 B 예시 99.1834 ms에 더하면 99.2734 ms로 100 ms 목표까지 0.7266 ms만 남는다. 실제 1.5 V 지연, 신호 상승과 구성 시간을 포함한 상한이 아니다. 호스트가 100 ms를 보장한다고 가정하지 않는다. 실제 두 리셋 해제 전에 DONE 완료와 REFCLK 선행 시간을 확인한다.
 4. USB 단독 기동에서는 소켓에서 분리한 상태로 USB_MAIN_3V3, CARD_RUN, 48번 역전압을 측정한다. 열 차단과 재기동 시 전원 시퀀스를 반복 검증한다. 장착은 기구와 전원 검증 후에만 검토한다.
 5. 절전 판정에는 ZIP의 `Checks/P2E-sleep.csv`를 채우고 같은 폴더에서 `python measure_p2e.py P2E-sleep.csv`를 실행한다. 정상 진입·복귀 과도 구간을 따로 보관하고 안정 구간의 연속 전류를 같은 폴더에 `t_ns,slot_mA`로 기록한다. 0 ns부터 100000 ns를 정수로 나누는 5000 ns 이하 고정 간격을 사용한다. 1초 이상 기록하고 실제 슬롯 차단 기준과 계측 불확도를 입력한다. 전압은 동일 구간의 최솟값·최댓값이다. 상태 필드는 yes/no/unknown으로 기록한다. 1.5 V 감지 입력 및 VIN_PROTECTED 잔류 100 mV 이하는 프로젝트 시험 목표다. 호스트 조건 충족 시 최대 이동평균에 오차를 더해 5 mA와 비교한다. 결과 코드 0은 기록 범위 내 조건 충족, 1은 검토 필요, 2는 중지 또는 입력 오류다.
+
+6. 기동·복귀는 ZIP의 `P2E-start.md`, `Drawings/P2E-probes.svg`, `Checks/P2E-start.csv`와 `measure_p2e_start.py`를 사용한다. E.1의 R5.1은 호스트 PERST#, U7.5는 FPGA PERST#다. R4.2와 U7.2는 GND다. Q1은 3.3 V에 유지해 PERST# 활성 중 클럭 요청을 유지한다. 두 전원의 유효 시점 중 늦은 쪽을 기준으로 요청까지 최대 100 µs, 호스트 리셋 해제까지 최소 1 ms를 적용한다. [기동과 복귀 절차](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-start.md)
+
+## 소켓과 조립 간격
+
+[양면 검사 도면](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg) · [검사 STEP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-clearance.step) · [301곳 실측표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-clearance.csv) · [수치 근거](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2e-fit.json)
+
+M1.2와 E.1의 52개 접점 동박과 마스크, 삽입부 외곽 13개 선분과 체결홀 두 곳이 일치한다. J3를 양면으로 나누어 실장품 300개를 301곳에서 비교했다. 하면 R120 마스크는 끝단부터 5.795 mm다. 소켓 깊이를 5.60 mm로 가정하면 0.195 mm가 남는다. U22 풋프린트 시작은 5.580 mm, 실제 본체 검사 경계는 5.970 mm다. 0.20 mm를 더한 검사 공간은 기판 표면 기준 U1 위 2.0454 mm, U22 아래 1.485 mm, J3 위 1.865 mm와 아래 0.5512 mm다. 동박 및 실크 간격, 체결축 편심과 보드 가장자리를 고려해 나사 머리와 와셔 외경을 실측한다. J3 셸과 기판의 모델상 교집합은 0 mm³다. 실제 소켓·스탠드오프·노트북 내부 간격과 납땜 필렛은 미확인이다.
 
 ## 제작 자료와 검증 범위
 

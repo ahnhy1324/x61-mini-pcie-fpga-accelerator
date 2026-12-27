@@ -87,22 +87,43 @@ def check_socket_review():
                 or current['step_models_compared'] != 296 or current['inspection_STEP_solids_reimported'] != 297
                 or proof['matching_copper_contacts'] != 52 or proof['matching_mask_contacts'] != 52
                 or proof['paste_contact_flashes'] != 0 or len(model['assemblies']['X7R']['cases']) != 13):
-            raise ValueError('Recheck D.2, the M1.1 contacts and the X61 clearance model')
+            raise ValueError('Recheck D.2, the M1.2 contacts and the X61 clearance model')
         with zipfile.ZipFile(REVIEW / 'a3-ntc-push-pull' / model['card']) as card:
             info = json.loads(card.read('Checks/CAM.json'))
             if (info['artwork'], info['pcb_revision'], info['installed']) != (
                     proof['artwork'], model['revision'], current['step_models_compared']):
                 raise ValueError('Check D.2 artwork revision')
+        from measure_p2e_start import FIELDS as START
+        from cn10_waveform import TRACE
+        e1_fit = read(ROOT / 'docs/data/a3-p2e-fit.json')
+        e1 = proof['P2E']
+        if (e1_fit['A3'] != e1['card_reference'] or e1['artwork'] != 'E.1' or e1_fit['measured_X61_FRU']
+                or e1_fit['probe_revision'] != results['revision'] or current['probe_revision'] != results['revision']
+                or e1_fit['step_models_compared'] != 300 or e1_fit['inspection_STEP_solids_reimported'] != 301
+                or e1['matching_copper_contacts'] != 52 or e1['matching_mask_contacts'] != 52
+                or e1['paste_contact_flashes'] or proof['terminal_sites'] != 68 or results['top_probe_pads'] != 16
+                or results['isolated_nc_contacts'] != 28 or results['pth'] != 17 or results['trace_segments'] != 50
+                or set(results['independent_probe_contacts']) != {2, 6, 7, 22, 24, 28, 37, 39, 41, 43, 48, 52}):
+            raise ValueError('Recheck E.1 clearance and the passive probe')
+        with zipfile.ZipFile(REVIEW / 'a3-ntc-push-pull' / e1_fit['A3']) as card:
+            for name, header in [('start', START), ('3V3', TRACE), ('1V5', TRACE)]:
+                key = f'Checks/P2E-{name}.csv'
+                for package in (probe, card):
+                    if package.read(key).decode().splitlines() != [','.join(header)]:
+                        raise ValueError('Update E.1 template ' + name)
         from measure_p2d_cn10 import SLEEP_FIELDS
         if probe.read('Checks/P2D-sleep.csv').decode().strip().split(',') != SLEEP_FIELDS:
             raise ValueError('Refresh P2D sleep template')
         for src, entry in [('docs/data/a3-p2d-cn10.json','Checks/P2D-CN10.json'),
                            ('docs/manufacturing/a3-p2d-cn10.md','P2D-CN10.md'),
                            ('docs/manufacturing/x61-cn10-probe.md','MEASUREMENT-AND-FABRICATION.md'),
+                           ('docs/manufacturing/a3-p2e-start.md','P2E-start.md'),
+                           ('docs/manufacturing/x61-cn10-probe-fab.txt','FABRICATION.txt'),
+                           ('scripts/measure_p2e_start.py','Checks/measure_p2e_start.py'),
                            ('scripts/measure_p2d_cn10.py','Checks/measure_p2d_cn10.py'),
                            ('scripts/cn10_waveform.py','Checks/cn10_waveform.py')]:
             if probe.read(entry) != (ROOT / src).read_bytes():
-                raise ValueError('Refresh M1.1 package ' + entry)
+                raise ValueError('Refresh M1.2 package ' + entry)
         for member in probe.namelist():
             if member.startswith('KiCad/'):
                 path = ROOT / 'hardware/x61_cn10_probe' / member[6:]
@@ -231,12 +252,20 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2E.zip') as p2e:
             for key,path in [('Checks/E1.json',ROOT/'docs/data/a3-p2e.json'),
                              ('README.md', ROOT/'docs/manufacturing/a3-p2e.md'),
+                             ('Drawings/P2E-probes.svg',ntc_dir/'A3-P2E-probes.svg'),
+                             ('P2E-start.md', ROOT/'docs/manufacturing/a3-p2e-start.md'),
                              ('Drawings/P2E.svg',ntc_dir/'A3-P2E.svg'),
                              ('Drawings/Layers/U1.png',ntc_dir/'A3-P2E-registration.png'),
                              *((f'Drawings/{side}.png',ntc_dir/f'A3-P2E-{side}.png') for side in ('top','bottom')),
-                             *((f'Checks/{name}.py',ROOT/f'scripts/{name}.py') for name in ('measure_p2e','test_p2e','cn10_waveform'))]:
+                             *((f'Checks/{name}.py',ROOT/f'scripts/{name}.py') for name in ('measure_p2e','test_p2e','cn10_waveform','measure_p2e_start','test_p2e_start'))]:
                 if p2e.read(key)!=path.read_bytes():
                     raise ValueError('Update E.1 '+key)
+            from check_a3_thermal_captures import NTC_COLUMNS, NTC_WAVEFORM_COLUMNS
+            for name, cols in [('thermal', NTC_COLUMNS), ('inhibit', NTC_WAVEFORM_COLUMNS)]:
+                if p2e.read(f'Checks/P2E-{name}.csv').decode().splitlines() != [','.join(cols)]:
+                    raise ValueError('Update E.1 thermal template ' + name)
+            if p2e.read('Checks/check_a3_thermal_captures.py') != (ROOT/'scripts/check_a3_thermal_captures.py').read_bytes():
+                raise ValueError('Update E.1 thermal evaluator')
             cam=json.loads(p2e.read('Checks/CAM.json'))
             if (e1['release'] or e1['measured'] or cam['artwork']!='E.1' or cam['installed']!=300
                     or cam['net_count']!=438 or cam['gates']['CARD_RUN']!=[['U2','1'],['U48','4']]
@@ -486,6 +515,8 @@ def write_index(data):
             temperatures = thermal_r4[profile.removeprefix('ntc_')]['temperatures']
             if rework[profile.removeprefix('ntc_')]['model']['temperatures'] != temperatures:
                 raise ValueError('P1 thermal model changed')
+            if e1['thermal'][profile.removeprefix('ntc_')]['model']['temperatures'] != temperatures:
+                raise ValueError('E.1 thermal inputs must match the interactive calculator')
             if row['thresholds_c'] != temperatures:
                 raise ValueError('Thermal limits have changed for ' + profile)
             data['thermalChoices'][profile] = dict(row, thresholds_c=temperatures)

@@ -1,4 +1,4 @@
-"""Compare the P2 card with M1.1 using the actual P2 STEP, KiCad and CAM."""
+"""Compare the P2 card with M1.2 using the actual P2 STEP, KiCad and CAM."""
 
 import argparse
 import json
@@ -39,22 +39,23 @@ def retained_envelopes(card=P2, prefix='P2'):
         return same
 
 
-def build(kicad_python, *, d2=False):
-    prefix = "P2D" if d2 else "P2"
-    path = P2.with_name("A3-NTC-RAMP-R4-P2D.zip") if d2 else P2
-    family = "a3-p2d" if d2 else "a3-reset-p2"
-    if d2:
+def build(kicad_python, *, d2=False, e1=False):
+    prefix = "P2E" if e1 else "P2D" if d2 else "P2"
+    path = P2.with_name(f"A3-NTC-RAMP-R4-{prefix}.zip")
+    family = "a3-p2e" if e1 else "a3-p2d" if d2 else "a3-reset-p2"
+    count = 300 if e1 else 296 if d2 else 295
+    if d2 or e1:
         with ZipFile(path) as z:
-            assert json.loads(z.read("Checks/CAM.json"))["artwork"] == "D.2"
+            assert json.loads(z.read("Checks/CAM.json"))["artwork"] == ("E.1" if e1 else "D.2")
     with TemporaryDirectory() as directory, ZipFile(M1) as probe:
         folder = Path(directory)
         data = folder / "native.json"
         q = analyze(kicad_python, data, engineering_package=path)
         report = examine(folder, path, data, unchanged_maxima=retained_envelopes(path, prefix))
-        report["revision"] = "A3 R4.10-P2D · D.2" if d2 else "A3 R4.10-P2C"
+        report["revision"] = "A3 R4.10-P2E · E.1" if e1 else "A3 R4.10-P2D · D.2" if d2 else "A3 R4.10-P2C"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))["revision"]
-        assert report["probe_revision"] == "M1.1"
-        assert q["fitted"] == report["step_models_compared"] == (296 if d2 else 295)
+        assert report["probe_revision"] == "M1.2"
+        assert q["fitted"] == report["step_models_compared"] == count
         assert q["J3_laminate_intersection_mm3"] == 0
         assert all(x == 0 for hole in q["copper_area_in_hold_downs_mm2"] for x in hole.values())
         assert all(r["s0_mm"] >= (5.6 if r["face"] == "bottom" else 4.2) for r in report["stations"])
@@ -64,7 +65,7 @@ def build(kicad_python, *, d2=False):
         setbacks(report, path)
         step = folder / "P2-clearance.step"
         write_step(step, report)
-        assert report["inspection_STEP_solids_reimported"] == len(report["stations"]) == (297 if d2 else 296)
+        assert report["inspection_STEP_solids_reimported"] == len(report["stations"]) == count + 1
         (FOLDER / (path.stem + "-clearance.step")).write_bytes(step.read_bytes())
         (FOLDER / (path.stem + "-fit.svg")).write_text(render(report), encoding="utf8", newline="\n")
         write_stations(ROOT / f"docs/manufacturing/{family}-clearance.csv", report)
@@ -78,6 +79,8 @@ def build(kicad_python, *, d2=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kicad-python", type=Path, required=True)
-    parser.add_argument("--d2", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--d2", action="store_true")
+    mode.add_argument("--e1", action="store_true")
     args = parser.parse_args()
-    build(args.kicad_python, d2=args.d2)
+    build(args.kicad_python, d2=args.d2, e1=args.e1)

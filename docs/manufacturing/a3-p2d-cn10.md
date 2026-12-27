@@ -1,13 +1,13 @@
 # P2D D.2 · X61 WWAN 접점, 리셋과 장착 검사
 
-**제작 및 X61 장착 보류.** 초기 조립은 X7R, R173은 57.6 kΩ이다. USB-C는 카드를 노트북에서 분리한 외부 시험에만 쓴다. M1.1은 무부하 측정 전용이다. 실제 슬롯의 허용 전류, 부하 상태의 전압과 냉각 조건은 아직 확인하지 못했다.
+**제작 및 X61 장착 보류.** 초기 조립은 X7R, R173은 57.6 kΩ이다. USB-C는 카드를 노트북에서 분리한 외부 시험에만 쓴다. M1.2는 무부하 측정 전용이다. 실제 슬롯의 허용 전류, 부하 상태의 전압과 냉각 조건은 아직 확인하지 못했다.
 
-[조건별 검토 화면](../../review/index.html#p2d-cn10) · [계산값](../data/a3-p2d-cn10.json) · [계산 코드](../../scripts/check_p2d_cn10.py) · [카드 D.2](../../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [계측 카드 M1.1 및 파형 기록 도구](../../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
+[조건별 검토 화면](../../review/index.html#p2d-cn10) · [계산값](../data/a3-p2d-cn10.json) · [계산 코드](../../scripts/check_p2d_cn10.py) · [카드 D.2](../../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [계측 카드 M1.2 및 파형 기록 도구](../../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
 
 ## 먼저 X61에서 확인할 것
 
 1. AC와 배터리를 분리하고 FRU, WWAN 슬롯, 나사, 하부 부품과 보조 팬을 기록한다. [06216-1의 42장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42)은 CN10, [23장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=23)은 ICH8-M의 포트 1을 보여 준다. CN9는 WLAN의 별도 포트다. [64장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=64)의 WWAN_ON 옵션과 [72~73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)의 RD3_DRV, Q75, VCC3WAN 경로를 실제 보드와 대조한다. SATA2 개조 이력만으로 해당 옵션이나 부팅 허용 여부를 확정할 수 없다.
-2. [M1.1 측정 순서](x61-cn10-probe.md)와 [52핀 대조표](../../review/x61-cn10-m1/Contacts.csv)를 사용한다. 2·24·52는 주 전원이다. 39·41은 같은 전원이거나 미연결이어야 하고 37·43은 접지이거나 미연결이어야 한다. 0 V만 읽히면 미확정으로 남긴다. 옵션 핀에 다른 신호가 있거나 연결을 판별할 수 없으면 가속카드를 꽂지 않는다. M1.1은 차동 레인을 끌어내지 않는다.
+2. [M1.2 측정 순서](x61-cn10-probe.md)와 [52핀 대조표](../../review/x61-cn10-m1/Contacts.csv)를 사용한다. 2·24·52는 주 전원이다. 39·41은 같은 전원이거나 미연결이어야 하고 37·43은 접지이거나 미연결이어야 한다. 0 V만 읽히면 미확정으로 남긴다. 옵션 핀에 다른 신호가 있거나 연결을 판별할 수 없으면 가속카드를 꽂지 않는다. M1.2는 차동 레인을 끌어내지 않는다.
 3. 알려진 정상 PCIe 카드로 POST, Linux의 장치 주소와 루트 포트, 링크 폭·속도를 확인한다. [일반 X61의 두 번째 AC8265 사례](https://www.reddit.com/r/thinkpad/comments/1qllov4/my_upgraded_x61/)에서 [Wi-Fi는 PCIe, Bluetooth는 USB](https://www.intel.com/content/www/us/en/products/sku/94150/intel-dual-band-wirelessac-8265/specifications.html)다. 사용자 기기와 FRU가 같다는 증거는 없다. [호스트 기록](../host-validation.md)을 남긴다.
 4. [B1.14-M 냉기동 시험](a3-p2d-charge.md)을 분리된 상태에서 마친 뒤 실제 전류 상한과 기구 간격을 확인해야 한다. X61에 꽂기 전에 측정 가이드를 제거한다. 전원이 인가된 상태에서 삽입하거나 빼지 않는다.
 
@@ -22,7 +22,7 @@
 | 22 | R5.1 → R5.2와 U7.4 → U7.5 → U1.R1 | U7 전원은 1번, 접지는 2번, 3번은 NC |
 | 6·28·48, 36·38 | 가속카드에서 NC | 1.5 V와 슬롯 USB 미사용 |
 
-D.2의 435개 넷과 조립 자료에서 해당 신호와 실장 여부를 검사했다. M1.1과 D.2의 52개 접점 위치·크기·면이 일치한다. 양면 거버를 다시 읽어 D.2의 접점별 동박 52개, 마스크 개구 52개와 접점 페이스트 플래시 0개를 확인했다. M1.1에서는 X2 넷명을 쓰지 않고 동박과 도금홀로 65개 위치를 41개 도체로 복원했다. 이 가운데 주 접지 12개가 같은 도체다.
+D.2의 435개 넷과 조립 자료에서 해당 신호와 실장 여부를 검사했다. M1.2와 D.2의 52개 접점 위치·크기·면이 일치한다. 양면 거버를 다시 읽어 D.2의 접점별 동박 52개, 마스크 개구 52개와 접점 페이스트 플래시 0개를 확인했다. M1.2에서는 X2 넷명을 쓰지 않고 동박과 도금홀로 68개 위치를 41개 도체로 복원했다. 이 가운데 주 접지 12개가 같은 도체다.
 
 ## 기동 전류와 감시기
 
@@ -54,7 +54,7 @@ D.2의 435개 넷과 조립 자료에서 해당 신호와 실장 여부를 검�
 
 - [분압 및 누설 모델](a3-reset-p2.md)의 저항 ±2.1%, 접점 접지 ±5 mV, R4 접지 ±0.1 mV, 바이어스 전원 1.80~1.89 V와 누설 합계 ±25 nA를 적용했다. 25 nA는 설계 가정이다. J1.22가 0.8 V일 때 U7.4는 최대 0.366454 V로 하강 문턱 하한까지 103.95 mV가 남는다. 2 V일 때는 최소 0.596724 V로 상승 문턱 상한까지 86.72 mV가 남는다.
 - IO 기동 구간을 제외하고 PWM 전압 범위와 ±8 mV 리플을 적용한 U7 전원은 두 조립에서 1.8202~1.8840 V 범위다. 접점과 U7 사이의 접지차 최대 1.464 mV, R4와 U7 사이 0.031 mV 이하, 신호 동박 강하 추정 2 µV 미만이다. 상류 접지와 U7의 차이는 7.11 mV를 넘을 수 있어 기준점을 바꾸면 안 된다. CLKREQ# 4 mA, PERST# 10 µA와 R183 3 µA를 귀환에 반영했다. 전압이 오르는 동안의 출력과 전파 지연은 실측한다.
-- M1.1 ZIP에서 Checks 폴더를 풀어 사용한다. 가속카드를 장착한 상태의 동일 시간축 기록으로 P2D-events.csv를 채우고 P2D-trace.csv에 0 ns부터 균일 간격으로 슬롯 전체 전류를 기록한다. 간격은 100000 ns를 나누어떨어지게 하는 5000 ns 이하의 정수다. 최소 1초를 확보한다. revision은 P2D-D.2, slot_limit_mA는 근거를 확인한 시험 중지 전류다. 값이 없으면 판정을 보류한다.
+- M1.2 ZIP에서 Checks 폴더를 풀어 사용한다. 가속카드를 장착한 상태의 동일 시간축 기록으로 P2D-events.csv를 채우고 P2D-trace.csv에 0 ns부터 균일 간격으로 슬롯 전체 전류를 기록한다. 간격은 100000 ns를 나누어떨어지게 하는 5000 ns 이하의 정수다. 최소 1초를 확보한다. revision은 P2D-D.2, slot_limit_mA는 근거를 확인한 시험 중지 전류다. 값이 없으면 판정을 보류한다.
 - 전압 최솟값과 최댓값은 유효 전원 구간, J1.22의 저·고레벨은 전이 구간을 제외한 안정 구간을 사용한다. IO 유효 시각은 국부 전원이 1.80 V 이상으로 안정된 때다. TP1 PROGRAM#, TP2 INIT#, TP3 DONE, J1.22와 U7.5의 해제 시각을 기록한다. 원본 파형에서 글리치와 반복 기동을 별도로 검토한다.
 - Checks에서 `python measure_p2d_cn10.py P2D-events.csv`를 실행한다. 채널별 시간 오차 두 배를 선행 시간에서 뺀다. DONE이 두 리셋 해제보다 앞서는지, REFCLK 선행 100 µs와 카드 전원부터 DONE까지 100 ms 설계 목표를 확인한다. 종료 코드 2는 중지, 1은 추가 확인, 0은 기록한 조건 통과다. 100 µs와 1초 이동 평균을 함께 출력한다. 기동 시 한 건의 기록만으로 열거·절전·발열·슬롯 적합성을 승인하지 않는다.
 
@@ -62,7 +62,7 @@ D.2의 435개 넷과 조립 자료에서 해당 신호와 실장 여부를 검�
 
 D.2의 U2.1 EN/UVLO와 U2.5 IN은 U33 출력 SELECTED_3V3에 함께 연결된다. D1의 R31도 이 전원에서 나온다. Q1 게이트는 SLOT_3V3, 드레인은 CLKREQ#다. J1.22 PERST#는 U7을 거쳐 FPGA로 전달된다. PERST#를 내리는 것만으로 U2나 클록 요청 회로를 끌 수 없다. J1.1 WAKE#와 6·28·48의 1.5 V는 카드에서 NC다. 카드에 연결되지 않은 핀을 근거로 호스트의 전원 상태를 판단하지 않는다.
 
-- M1.1과 가속카드는 동시에 장착하지 않는다. M1.1 무부하 검사와 D.2 부하 기록을 구분한다. 배터리·AC 조건과 FRU별로 슬롯 전원, 호스트 1.5 V, 실제 전원 상태와 깨우기 설정을 독립적으로 확인한다. USB-C는 분리한다. 전류 채널은 수 mA 범위의 영점·오차·분해능을 확인한다.
+- M1.2와 가속카드는 동시에 장착하지 않는다. M1.2 무부하 검사와 D.2 부하 기록을 구분한다. 배터리·AC 조건과 FRU별로 슬롯 전원, 호스트 1.5 V, 실제 전원 상태와 깨우기 설정을 독립적으로 확인한다. USB-C는 분리한다. 전류 채널은 수 mA 범위의 영점·오차·분해능을 확인한다.
 - D.2 장착 후 절전 상태가 안정된 구간만 잘라 별도 `P2D-trace.csv` 양식에 0 ns부터 기록한다. 최소 1초를 확보하고 전환 구간은 원본에 보존한다. 1초 전체에 가능한 이동평균을 비교하므로 더 긴 기록을 권장한다. 전원 강하·재인가와 음의 전류도 따로 검토한다.
 - `Checks/P2D-sleep.csv`에 `revision=P2D-D.2`, FRU, 원본 이름, 별도 전류 파일명, 시험 중지선과 오차, 접점 전압 범위를 적는다. `host_D3cold_verified`, `host_1V5_absent`, `wake_disabled`는 각각 `yes/no/unknown`이다. `aux_state`는 `retained/off/unknown`이다. 판정 대상은 D3cold가 확인되고, 1.5 V가 제거되고, 깨우기를 쓰지 않으며, 3.3 Vaux가 유지되는 구간이다.
 - Checks 폴더에서 `python measure_p2d_cn10.py --d3cold P2D-sleep.csv`를 실행한다. 세 항목 모두 yes이고 retained이면 1초 최대 이동평균에 오차를 더해 5 mA와 비교한다. 한도를 넘거나 접점 전압이 허용 범위를 벗어나면 중지한다. 3.3 Vaux가 꺼지거나 상태가 미확정이면 자동 통과시키지 않는다. 3.3 Vaux가 남고 한도를 초과하면 X61 절전 운용을 보류하고 전원 차단 회로를 재검토한다. PERST#를 곧바로 벅 EN에 연결하면 리셋 해제 전 구성 시간이 사라진다.
@@ -71,6 +71,6 @@ D.2의 U2.1 EN/UVLO와 U2.5 IN은 U33 출력 SELECTED_3V3에 함께 연결된다
 
 [양면 검사도](../../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [공간 검사 STEP](../../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [297곳 기록표](a3-p2d-clearance.csv) · [검사값](../data/a3-p2d-fit.json)
 
-D.2의 STEP 296개 실장품과 BOM·CPL·KiCad를 대조했다. J3은 양면에서 검사한다. 접점 측 외곽 13개 선분과 비도금 체결홀 두 곳도 M1.1과 일치했다. 0.20 mm 검사 여유를 포함해 기판 표면부터 U1 위 2.0454 mm, U22 아래 1.485 mm, J3 위 1.865 mm와 아래 0.5512 mm가 필요하다. 하면 R120 마스크는 삽입 끝에서 5.795 mm다. 소켓이 5.60 mm 깊이라면 여유는 0.195 mm다. U22 풋프린트는 5.58 mm에서 시작하므로 납땜 후 필렛과 삽입 중 기울기도 확인한다. 실물 케이스 치수는 미확인이다.
+D.2의 STEP 296개 실장품과 BOM·CPL·KiCad를 대조했다. J3은 양면에서 검사한다. 접점 측 외곽 13개 선분과 비도금 체결홀 두 곳도 M1.2와 일치했다. 0.20 mm 검사 여유를 포함해 기판 표면부터 U1 위 2.0454 mm, U22 아래 1.485 mm, J3 위 1.865 mm와 아래 0.5512 mm가 필요하다. 하면 R120 마스크는 삽입 끝에서 5.795 mm다. 소켓이 5.60 mm 깊이라면 여유는 0.195 mm다. U22 풋프린트는 5.58 mm에서 시작하므로 납땜 후 필렛과 삽입 중 기울기도 확인한다. 실물 케이스 치수는 미확인이다.
 
-프로젝트 루트에서 KiCad Python과 기존 routing-deps 및 fabrication-deps로 `scripts/check_p2d_cn10.py docs/data/a3-p2d-cn10.json`을 실행한다. STEP 검사는 OCP 환경에서 `scripts/check_a3_reset_fit.py --d2 --kicad-python <KiCad Python>`으로 재현한다. 이어 M1.1 패키지를 다시 생성하고 검토 화면을 갱신한다.
+프로젝트 루트에서 KiCad Python과 기존 routing-deps 및 fabrication-deps로 `scripts/check_p2d_cn10.py docs/data/a3-p2d-cn10.json`을 실행한다. STEP 검사는 OCP 환경에서 `scripts/check_a3_reset_fit.py --d2 --kicad-python <KiCad Python>`으로 재현한다. 이어 M1.2 패키지를 다시 생성하고 검토 화면을 갱신한다.

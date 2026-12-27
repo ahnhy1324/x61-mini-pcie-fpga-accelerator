@@ -162,6 +162,23 @@ def inputs(root, cli):
     return files
 
 
+def add_start_checks(files):
+    from cn10_waveform import TRACE
+    from check_a3_thermal_captures import NTC_COLUMNS, NTC_WAVEFORM_COLUMNS
+    from draw_p2e_probes import locator
+    from measure_p2e_start import FIELDS
+
+    for path in ("measure_p2e_start.py", "test_p2e_start.py", "check_a3_thermal_captures.py"):
+        files["Checks/" + path] = Path("scripts", path).read_bytes()
+    files["P2E-start.md"] = Path("docs/manufacturing/a3-p2e-start.md").read_bytes()
+    for name, header in (
+        ("start", FIELDS), ("3V3", TRACE), ("1V5", TRACE),
+        ("thermal", NTC_COLUMNS), ("inhibit", NTC_WAVEFORM_COLUMNS),
+    ):
+        files[f"Checks/P2E-{name}.csv"] = (",".join(header) + "\n").encode()
+    files["Drawings/P2E-probes.svg"] = locator(files)
+
+
 def finish(root, files, planes):
     from draw_p2e import art
     from measure_p2e import FIELDS
@@ -202,6 +219,7 @@ def finish(root, files, planes):
     files["Checks/P2E-sleep.csv"] = (
         ",".join(FIELDS) + "\nP2E-E.1" + "," * (len(FIELDS) - 1) + "\n"
     ).encode()
+    add_start_checks(files)
     files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
     files["review/3d/vendor/README.md"] += (
         b"\nP2E D6 uses a simplified SOT883 clearance envelope. See Nexperia BAV70M Fig. 7.\n"
@@ -214,6 +232,7 @@ def finish(root, files, planes):
         assert [k for k in z.namelist() if k.endswith(".pdf")] == ["Drawings/P2E.pdf"]
         for name, path in [
             ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
+            ("Drawings/P2E-probes.svg", CARD.parent / "A3-P2E-probes.svg"),
             ("Drawings/P2E.svg", CARD.parent / "A3-P2E.svg"),
             ("Drawings/top.png", CARD.parent / "A3-P2E-top.png"),
             ("Drawings/bottom.png", CARD.parent / "A3-P2E-bottom.png"),

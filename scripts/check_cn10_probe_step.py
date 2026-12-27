@@ -60,7 +60,7 @@ def verify(step, cam):
                         for obj in (o.converted(MM) for o in drill.objects)}
             assert actual == expected, plating
             holes[plating] = len(actual)
-    assert holes == {'PTH': 14, 'NPTH': 2}
+    assert holes == {'PTH': 17, 'NPTH': 2}
     return {
         'reader': 'Open CASCADE STEPControl', 'valid': True, 'solids': 1, 'bounds_mm': bounds,
         'hole_centers_matched_to_excellon': holes, 'step_core_thickness_mm': .93,

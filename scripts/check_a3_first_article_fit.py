@@ -156,7 +156,7 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
         ntc = 'Assembly/A3-NTC-assembly.step' in quote.namelist()
         ramp = 'Assembly/RAMP.step' in quote.namelist()
-        series = 'Assembly/P2D' if 'Assembly/P2D.step' in quote.namelist() else 'Assembly/P2'
+        series = next((s for s in ('Assembly/P2E', 'Assembly/P2D') if s + '.step' in quote.namelist()), 'Assembly/P2')
         p2 = series + '.step' in quote.namelist()
         if p2:
             assembly_step = series + '.step'

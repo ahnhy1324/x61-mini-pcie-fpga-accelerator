@@ -26,9 +26,10 @@ from gerbonara.utils import MM
 from resvg_py import svg_to_bytes
 
 sys.path.insert(0, str(ROOT / 'build/routing-deps'))
-from check_cn10_contacts import CARD, verify_contacts
+from check_cn10_contacts import CARD, E1, verify_contacts
 from measure_p2d_cn10 import FIELDS, SLEEP_FIELDS
 from cn10_waveform import TRACE
+from measure_p2e_start import FIELDS as E1_START
 
 
 LAYERS = ['F.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Paste', 'B.Paste',
@@ -66,8 +67,8 @@ def board_contacts(board):
             for pad in edge.Pads() if pad.GetNumber()}
 
 
-def compare_d2(probe, archive, board):
-    """Match the two boards, D.2 schematic, X2 copper and mask by pad position."""
+def compare_card(probe, archive, board, revision, artwork):
+    """Match the two boards, accelerator schematic, X2 copper and mask by pad position."""
     contacts = board_contacts(board)
     assert contacts == board_contacts(probe)
     assert set(contacts) == set(range(1, 53))
@@ -98,7 +99,7 @@ def compare_d2(probe, archive, board):
                     assert o.attrs['.P'][:2] == ('J1', str(n)) and o.attrs['.N'] == (nets[n],)
             assert found == (set() if kind == 'Paste' else set(expected))
     metadata = json.loads(archive.read('Checks/CAM.json'))
-    assert (metadata['pcb_revision'], metadata['artwork']) == ('R4.10-P2D', 'D.2')
+    assert (metadata['pcb_revision'], metadata['artwork']) == (revision, artwork)
     return {'revision': metadata['pcb_revision'], 'artwork': metadata['artwork'],
             'matching_copper_contacts': 52, 'matching_mask_contacts': 52, 'paste_contact_flashes': 0}
 
@@ -229,7 +230,11 @@ def package(source, output, review, cli, step_python):
     assert round(pcb.ToMM(board.GetDesignSettings().GetBoardThickness()), 6) == 1
     with ZipFile(CARD) as card, TemporaryDirectory() as tmp:
         card_path = card.extract('Hardware/Card/x61_accel.kicad_pcb', tmp)
-        compared = compare_d2(board, card, pcb.LoadBoard(card_path))
+        compared = compare_card(board, card, pcb.LoadBoard(card_path), 'R4.10-P2D', 'D.2')
+    with ZipFile(E1) as card, TemporaryDirectory() as tmp:
+        card_path = card.extract('Hardware/Card/x61_accel.kicad_pcb', tmp)
+        compared['P2E'] = compare_card(board, card, pcb.LoadBoard(card_path), 'R4.10-P2E', 'E.1')
+        compared['P2E']['card_reference'] = E1.name
     assert all(f.IsExcludedFromBOM() and f.IsExcludedFromPosFiles() for f in board.GetFootprints())
     erc = json.loads((checks / 'ERC.json').read_bytes())
     drc = json.loads((checks / 'DRC.json').read_bytes())
@@ -276,10 +281,11 @@ def package(source, output, review, cli, step_python):
         for ref, x, y in RETURNS:
             rows.writerow([ref, '', 'GND', x, y])
 
-    for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE), ('P2D-sleep', SLEEP_FIELDS)]:
+    for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE), ('P2D-sleep', SLEEP_FIELDS),
+                         ('P2E-start', E1_START), ('P2E-3V3', TRACE), ('P2E-1V5', TRACE)]:
         with (checks / (name + '.csv')).open('w', encoding='utf8', newline='') as stream:
             csv.writer(stream, lineterminator='\n').writerow(header)
-    for module in ('measure_p2d_cn10.py', 'cn10_waveform.py'):
+    for module in ('measure_p2d_cn10.py', 'cn10_waveform.py', 'measure_p2e_start.py'):
         shutil.copyfile(Path(__file__).with_name(module), checks / module)
     archive_path = review / 'X61-CN10-M1-ENGINEERING.zip'
     with ZipFile(archive_path, 'w', ZIP_DEFLATED) as archive:
@@ -294,6 +300,7 @@ def package(source, output, review, cli, step_python):
                                                    '.kicad_sym', '.md') or file.name in ('fp-lib-table', 'sym-lib-table')):
                 archive.write(file, 'KiCad/' + file.relative_to(source).as_posix())
         archive.write(ROOT / 'docs/data/a3-p2d-cn10.json', 'Checks/P2D-CN10.json')
+        archive.write(ROOT / 'docs/manufacturing/a3-p2e-start.md', 'P2E-start.md')
         archive.write(ROOT / 'docs/manufacturing/a3-p2d-cn10.md', 'P2D-CN10.md')
         archive.write(ROOT / 'docs/manufacturing/x61-cn10-probe.md', 'MEASUREMENT-AND-FABRICATION.md')
         archive.write(ROOT / 'docs/manufacturing/x61-cn10-probe-fab.txt', 'FABRICATION.txt')

@@ -57,6 +57,13 @@ PACKAGE_DRAWINGS = {
     'TPS3895ADRYR': ((1.05, 1.50, .60), 'https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33'),
     'TPS3897ADRYR': ((1.05, 1.50, .60), 'https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=32'),
 }
+E1_DRAWINGS = {
+    'BAV70M,315': ((1.02, .62, .55), 'https://assets.nexperia.com/documents/data-sheet/BAV70M.pdf#page=7'),
+    'RC0201FR-07100KL': ((.63, .33, .26),
+                         'https://yageogroup.com/component-documentation/download/specsheet/RC0201FR-07100KL'),
+    'GRM033R61A104ME15D': ((.63, .33, .33),
+                           'https://datasheet.octopart.com/GRM033R61A104ME15D-Murata-datasheet-44105443.pdf#page=1'),
+}
 MOUTH = ('R5', 'R120', 'R22', 'U22')
 GAP_ALLOWANCE = .20  # Suggested first-article free gap after assembly, not a PCI-SIG specification.
 HEAD_OFFSET = .20  # Inspection example. Use measured axis offset for the actual check.
@@ -117,10 +124,10 @@ def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
     assert fit['source_rfq'] == package.name
     with ZipFile(package) as a3, ZipFile(M1) as m1:
         step = folder / 'assembly.step'
-        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step'}
+        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step', 'Assembly/P2E.step'}
                           & set(a3.namelist()))
-        ramp = assembly_step in ('Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step')
-        if assembly_step in ('Assembly/P2.step', 'Assembly/P2D.step'):
+        ramp = assembly_step in ('Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step', 'Assembly/P2E.step')
+        if assembly_step in ('Assembly/P2.step', 'Assembly/P2D.step', 'Assembly/P2E.step'):
             assert unchanged_maxima
             maxima = unchanged_maxima
         else:
@@ -142,6 +149,7 @@ def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
     bottom, top = laminate[2], laminate[5]
     sources = {}
     parts = {}
+    drawings = {**PACKAGE_DRAWINGS, **E1_DRAWINGS} if assembly_step == 'Assembly/P2E.step' else PACKAGE_DRAWINGS
     for ref, (model, limits) in models.items():
         prior = fit['parts'][ref]
         assert (model, limits) == (prior['STEP_model'], [
@@ -154,8 +162,8 @@ def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
             # The footprint rotation determines which side takes the longer dimension.
             width, depth = (1.45, 2.20) if x1-x0 < y1-y0 else (2.20, 1.45)
             dims, source = (width, depth, .95), MLCC[mpn]
-        elif mpn in PACKAGE_DRAWINGS:
-            dims, source = PACKAGE_DRAWINGS[mpn]
+        elif mpn in drawings:
+            dims, source = drawings[mpn]
             # Use the installed orientation, including rotated supervisors.
             if (x1-x0 < y1-y0) != (dims[0] < dims[1]) and dims[0] != dims[1]:
                 dims = dims[1], dims[0], dims[2]
@@ -171,7 +179,7 @@ def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
                 z0 = z1 - height
             sources[mpn] = source
             geometry = 'Package drawing dimensions on STEP seating plane'
-        if ramp and mpn in PACKAGE_DRAWINGS:
+        if ramp and mpn in drawings:
             x0, y0, z0 = map(min, (x0, y0, z0), limits[:3])
             x1, y1, z1 = map(max, (x1, y1, z1), limits[3:])
             geometry = 'Envelope of STEP and oriented package drawing'
@@ -310,6 +318,8 @@ def render(report):
                 major += ('U46', 'U47')
                 if 'P2' in report['revision']:
                     major += ('U7',)
+                if 'P2E' in report['revision']:
+                    major += ('U48',)
             if row['ref'] in major:
                 boxes.append(label(round(x+width/2, 1), round(y+height/2+4, 1), row['ref'], 'ref'))
         boxes.append(label(shift, 713, 'Contact edge · s = 0 mm', 'small'))
@@ -341,6 +351,8 @@ def render(report):
         items[-2:] = [('U46', 'top', 'U46 load switch, top'), ('U47', 'bottom', 'U47 supervisor, bottom')]
         if 'P2' in report['revision']:
             items[-1] = ('U7', 'top', 'U7 comparator, top')
+            if 'P2E' in report['revision']:
+                items[-2] = ('U48', 'top', 'U48 supervisor, top')
     for index, (ref, face, title) in enumerate(items):
         row = next(r for r in report['stations'] if (r['ref'], r['face']) == (ref, face))
         boxes.append(label(825, 485+30*index, title))

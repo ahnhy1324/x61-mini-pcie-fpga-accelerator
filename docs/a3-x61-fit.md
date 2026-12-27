@@ -1,14 +1,20 @@
 # A3 X61 WWAN 장착 검토
 
+## P2E E.1 장착 검사
+
+[양면 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg) · [검사 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-clearance.step) · [301곳 실측표](manufacturing/a3-p2e-clearance.csv) · [모델·공차와 판정 근거](data/a3-p2e-fit.json) · [계측 절차](manufacturing/a3-p2e-start.md)
+
+E.1 조립품 300개를 대조했다. 새 D6·R185·U48·C175는 각각 STEP과 데이터시트 외형의 합집합을 사용했다. 접점 끝단에서 가장 가까운 새 부품은 R185로 12.185 mm 떨어져 있다. 검사 공간은 U48 위 0.915 mm, USB-C 아래 0.5512 mm다. 하단 R120의 마스크와 5.60 mm 가정선 사이는 0.195 mm다. 실측값은 아직 없다.
+
 ## P2D D.2 장착 검사
 
 [양면 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [검사 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [실측 양식](manufacturing/a3-p2d-clearance.csv) · [CN10 전원과 기구 검토](manufacturing/a3-p2d-cn10.md)
 
-D.2 조립품 296개를 양면 297곳에서 검사했다. 접점, 키와 체결홀은 M1.1과 일치한다. 상면 Q1 몸체는 접점 끝에서 5.265 mm, 하면 R120은 5.840 mm다. 0.20 mm 여유를 포함한 하면 U22 필요 공간은 1.485 mm, J3은 0.5512 mm다. 실제 X61의 하우징과 나사 간격은 미측정이다.
+D.2 조립품 296개를 양면 297곳에서 검사했다. 접점, 키와 체결홀은 M1.2와 일치한다. 상면 Q1 몸체는 접점 끝에서 5.265 mm, 하면 R120은 5.840 mm다. 0.20 mm 여유를 포함한 하면 U22 필요 공간은 1.485 mm, J3은 0.5512 mm다. 실제 X61의 하우징과 나사 간격은 미측정이다.
 
 ## R4.10-P2C 리셋 시험판
 
-P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양면에 걸쳐 검사 위치는 296곳이다. M1.1의 접점 52개, 삽입부 외곽 13개와 비도금 체결홀 두 곳을 P2 거버·드릴에 대조했다. 접점 외 가장 가까운 마스크·페이스트는 상면 Q1 5.290 mm, 하면 R120 5.795 mm다. 부품 몸체의 첫 위치는 Q1 5.260 mm, R120 5.840 mm다. P2의 부품 배치 검사 기준인 상면 4.20 mm, 하면 5.60 mm를 모두 만족한다. 수치는 카드 접점 끝단 기준이다.
+P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양면에 걸쳐 검사 위치는 296곳이다. M1.2의 접점 52개, 삽입부 외곽 13개와 비도금 체결홀 두 곳을 P2 거버·드릴에 대조했다. 접점 외 가장 가까운 마스크·페이스트는 상면 Q1 5.290 mm, 하면 R120 5.795 mm다. 부품 몸체의 첫 위치는 Q1 5.260 mm, R120 5.840 mm다. P2의 부품 배치 검사 기준인 상면 4.20 mm, 하면 5.60 mm를 모두 만족한다. 수치는 카드 접점 끝단 기준이다.
 
 [양면 장착 검사 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-fit.svg) · [공간 확인용 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-clearance.step) · [측정표](manufacturing/a3-reset-p2-clearance.csv) · [계산과 형상 근거](data/a3-reset-p2-fit.json)
 
@@ -29,11 +35,11 @@ P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양
 - 상면과 하면 모두 상면에서 내려다본 좌표다. 간섭 검사용 STEP은 여유 공간을 직육면체로 나타낸다. 실제 조립은 설계 ZIP의 `Assembly/P2.step`에서 확인한다. J3 셸과 기판 자체의 교차 체적은 0 mm³다. 하부 절연재·섀시와의 여유와 삽입 중 간섭은 실물 X61에서 확인해야 한다. X61에 장착한 상태로 USB-C 케이블을 연결하지 않는다.
 - 저장소 루트에서 Open Cascade와 Gerbonara가 있는 Python으로 `python scripts/check_a3_reset_fit.py --kicad-python <KiCad의_python.exe>`를 실행한다. R4.10에서 보완한 여섯 부품 중 네 개는 품번과 실장 위치·방향·면을 확인한 뒤 최대 외형을 유지했다. C144는 같은 0402 계열의 동일한 외형을 적용하고 C24는 새 0603 몸체로 검사했다. 다른 부품은 모델과 보유 도면을 기준으로 하며 납 필렛과 실장 편차는 별도다.
 
-## R4.10과 M1.1 실장 검사
+## R4.10과 M1.2 실장 검사
 
-**판정은 도면상 F1 삽입부 통과, X61 실물 장착 미확인이다.** R4.10의 조립 STEP과 BOM·CPL·PCB에서 실장품 294개를 대조했다. USB-C J3은 양면을 따로 검사한다. M1.1과 A3의 금도금 접점 52개, 삽입부 외곽 13개, 체결홀 두 곳이 Gerber와 드릴에서 일치한다. M1.1은 무부하 접점 확인용이며 부품 높이나 부하 전류는 확인할 수 없다.
+**판정은 도면상 F1 삽입부 통과, X61 실물 장착 미확인이다.** R4.10의 조립 STEP과 BOM·CPL·PCB에서 실장품 294개를 대조했다. USB-C J3은 양면을 따로 검사한다. M1.2와 A3의 금도금 접점 52개, 삽입부 외곽 13개, 체결홀 두 곳이 Gerber와 드릴에서 일치한다. M1.2는 무부하 접점 확인용이며 부품 높이나 부하 전류는 확인할 수 없다.
 
-[양면 검사 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg) · [간섭 검사 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-clearance.step) · [부품별 실측 기록표](manufacturing/a3-ntc-r4-clearance.csv) · [좌표·각도·근거 데이터](data/a3-ntc-r4-fit.json) · [M1.1 계측 절차](manufacturing/x61-cn10-probe.md)
+[양면 검사 도면](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg) · [간섭 검사 STEP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-clearance.step) · [부품별 실측 기록표](manufacturing/a3-ntc-r4-clearance.csv) · [좌표·각도·근거 데이터](data/a3-ntc-r4-fit.json) · [M1.2 계측 절차](manufacturing/x61-cn10-probe.md)
 
 ![저항 이동과 In5.Cu의 전후 거버](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-edge.svg)
 
@@ -55,7 +61,7 @@ P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양
 
 ### 체결과 높이
 
-1. 전원을 분리하고 M1.1의 키와 양쪽 체결홀로 기준을 잡는다. X61 슬롯의 체결축, 부품 공간, 소켓 깊이와 높이를 기록한다. 옵션 37·39·41·43번을 확인하기 전에는 A3를 장착하지 않는다.
+1. 전원을 분리하고 M1.2의 키와 양쪽 체결홀로 기준을 잡는다. X61 슬롯의 체결축, 부품 공간, 소켓 깊이와 높이를 기록한다. 옵션 37·39·41·43번을 확인하기 전에는 A3를 장착하지 않는다.
 2. [R4.10 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 조립 원본은 `Assembly/RAMP.step`이다. 위의 별도 검사 STEP은 상·하면에 0.20 mm씩의 검사 여유를 더한 직육면체 295개를 담고 있다. 두 파일의 좌표계는 같다. Open CASCADE로 검사 STEP을 다시 열어 295개 형상의 위치와 크기를 대조했다. 도면은 양면 모두 위에서 본 방향이다.
 3. 각 라미네이트 면부터 상면 U1은 2.0454 mm, 하면 U22는 1.485 mm, USB-C 셸은 위 1.865 mm와 아래 0.5512 mm의 빈 깊이를 우선 확인한다. J3 모델과 기판의 교차 부피는 0 mm³다. X61에서는 USB-C 케이블을 꽂지 않는다. 기존 패키지 도면, 실장 모델 및 6개 커패시터 최대 외형을 반영했다. 0805는 BOM의 저상형 도면을 적용했다. 도면이 없는 부품은 공칭 STEP이므로 실물로 확인한다. [U47 DRY 패키지 도면](https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33)의 높이 0.60 mm와 STEP 0.63 mm 중 큰 쪽을 적용했다.
 4. Ø5.80 mm 원형 체결부에서 왼쪽 하면 R133까지 0.143 mm, 오른쪽 상면 D5까지 0.178 mm가 남는다. 실크는 최소 0.179 mm, 5.80 mm 정사각형 안의 8층 동박 면적은 0이다. 축이 0.20 mm 치우치고 받침이 기판 밖으로 나오지 않는 예의 받침 외경 한계는 Ø5.40 mm다. 나사 머리와 와셔 실측 외경을 각각 확인한다.

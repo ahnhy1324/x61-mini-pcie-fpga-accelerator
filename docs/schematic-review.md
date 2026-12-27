@@ -2,15 +2,17 @@
 
 ## 현재 검토할 회로도
 
-카드는 P2D의 표제란에 Artwork D.2이 있는 파일을 선택한다. [3쪽 플래시와 IO0 경로](manufacturing/a3-p2d-spi.md)를 확인한다. 카드와 지그는 다음 두 ZIP에서 연다. [한 화면에서 보기](../review/index.html#b1-14) · [실행 방법](review-guide.md)
+가속카드는 **P2E E.1**을 선택한다. 1.5 V 감지 회로가 없는 D.2는 비교판이다. 로컬 서버는 설계 ZIP 안의 PDF를 직접 연다. [한 화면에서 보기](../review/index.html#p2e) · [실행 방법](review-guide.md)
 
 | 구분 | 회로도 | 확인할 부분 |
 |---|---|---|
-| [R4.10-P2D 기본판](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) | `Drawings/P2D.pdf` 18장 | 2쪽 C167 560 pF, 5쪽 C172 220 pF와 C173 10 nF·R184 15 MΩ 병렬, 15쪽 C144 100 pF와 C147 1 nF, 18쪽 R173 57.6 kΩ |
+| [R4.10-P2E E.1](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) | `Drawings/P2E.pdf` 18장 | 1쪽 J1.48, 2쪽 U2.1 허가, 9쪽 R31, 10쪽 D6와 U48, 18쪽 R173. [계측점](../review/a3-ntc-push-pull/A3-P2E-probes.svg) |
+| [무부하 계측 카드 M1.2](manufacturing/x61-cn10-probe.md) | [M1 회로도](../review/x61-cn10-m1/M1-schematic.pdf) 1장 | 6번 TP3, 28번 TP15, 48번 TP14는 각각 별도 넷 |
+| [R4.10-P2D 비교판](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) | `Drawings/P2D.pdf` 18장 | 2쪽 C167 560 pF, 5쪽 C172 220 pF와 C173 10 nF·R184 15 MΩ 병렬, 15쪽 C144 100 pF와 C147 1 nF, 18쪽 R173 57.6 kΩ |
 | 같은 PCB의 [X5R 실장 시험](manufacturing/a3-p2d-x5r.md) | 카드 ZIP의 `Assembly/X5R/P2D-X5R-2-5-15.pdf` 3장 | 기본판의 2·5·15쪽만 교체한다. C147은 820 pF다. 시험용 BOM과 CPL을 함께 사용한다. |
 | [B1.14-M 지그](../review/b1-cem-release-timer/B1.14-M.zip) | `Review/B1.14-M.pdf` 10장 | 5쪽 R7, 7쪽 R28 8.20 kΩ과 R29 1.58 kΩ, R69.2에서 U23 출력까지의 연결을 확인한다. |
 
-온도 임계값만 시험할 때는 [R173 교체 조건](manufacturing/a3-reset-p2d.md)을 따른다. X5R 시험과 온도 설정 변경은 분리한다. 이전 회로도의 부품 번호가 같아도 값과 배선은 다를 수 있다.
+E.1의 [R173 교체 조건](manufacturing/a3-p2e.md)을 따른다. D.2의 [플래시와 IO0 경로](manufacturing/a3-p2d-spi.md), X5R 시험용 BOM과 E.1 제작 자료를 혼용하지 않는다. X5R 시험과 온도 설정 변경은 분리한다. 이전 회로도의 부품 번호가 같아도 값과 배선은 다를 수 있다.
 
 ## R4.10과 B1.12 비교 자료
 

@@ -13,9 +13,17 @@ BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
 P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
 POR = "review/b1-cem-release-timer/B1.13-MINI-POR.zip"
 P2D = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip"
+P2E = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip"
 B114 = "review/b1-cem-release-timer/B1.14-MINI-POR.zip"
 MONITOR = "review/b1-cem-release-timer/B1.14-M.zip"
 ASSETS = {
+    "/review/current/P2E.pdf": (P2E, "Drawings/P2E.pdf"),
+    "/review/current/P2E.step": (P2E, "Assembly/P2E.step"),
+    "/review/current/P2E-BOM.csv": (P2E, "Assembly/P2E-BOM.csv"),
+    "/review/current/P2E-CPL.csv": (P2E, "Assembly/P2E-CPL.csv"),
+    "/review/current/P2E-start.csv": (P2E, "Checks/P2E-start.csv"),
+    "/review/current/P2E-sleep.csv": (P2E, "Checks/P2E-sleep.csv"),
+    "/review/current/P2E-R173.svg": (P2E, "Rework/R173-location.svg"),
     "/review/current/B1.14-M.pdf": (MONITOR, "Review/B1.14-M.pdf"),
     "/review/current/B1.14-M.step": (MONITOR, "Assembly/B1.14-M-assembly.step"),
     "/review/current/B1.14-M-BOM.csv": (MONITOR, "Assembly/BOM.csv"),
@@ -81,7 +89,7 @@ ASSETS = {
 ASSETS.update(
     {
         f"/review/current/{prefix}/" + Path(member).name: (variant, member)
-        for prefix, variant in (("p2", P2), ("p2d", P2D))
+        for prefix, variant in (("p2", P2), ("p2d", P2D), ("p2e", P2E))
         for archive, member in ASSETS.values()
         if archive == CARD and member.startswith("Drawings/Layers/")
     }
@@ -120,7 +128,7 @@ class Review(SimpleHTTPRequestHandler):
         url = urlsplit(self.path).path
         if url in ("/", "/review", "/review/"):
             self.send_response(302)
-            self.send_header("Location", "/review/index.html#ntc-r4")
+            self.send_header("Location", "/review/index.html#p2e")
             self.end_headers()
             return None
         if url in ASSETS:
@@ -153,5 +161,5 @@ if __name__ == "__main__":
     INDEX_TIME = INDEX.stat().st_mtime_ns
     TRACKED = tracked_files()
     with ThreadingHTTPServer(("127.0.0.1", 8765), Review) as server:
-        print("http://127.0.0.1:8765/review/index.html#ntc-r4", flush=True)
+        print("http://127.0.0.1:8765/review/index.html#p2e", flush=True)
         server.serve_forever()

@@ -1,11 +1,11 @@
-X61 CN10 passive socket probe M1.1 - Engineering fabrication review
+X61 CN10 passive socket probe M1.2 - Engineering fabrication review
 Refer to the current Edge.Cuts, X2 Gerbers and both Excellon files in CAM/.
 
 Board: 30.00 x 50.95 mm nominal, 2-layer FR-4, 35 um copper per side.
 Finished plated finger thickness: 0.90-1.10 mm (nominal 1.00 mm).
 Finish: selective electrolytic hard gold on 52 fingers, Au >=30 uin,
         Ni >=120 uin. ENIG on exposed probe pads in the body.
-PTH: 14 x 0.30 mm, round, tent both sides. NPTH: 2 x 2.60 mm, round.
+PTH: 17 x 0.30 mm, round, tent both sides. NPTH: 2 x 2.60 mm, round.
 Top white legend only. No assembly, no stencil, no paste apertures.
 
 Leading edge at Y=120.95 mm in KiCad and -120.95 mm in Gerber.
@@ -17,7 +17,7 @@ Confirm panel plating, bevel and key routing sequence in CAM before fabrication.
 Inspect setback, coating and thickness on both banks before release.
 Clear temporary plating bridges and electrically check all contacts.
 
-Keep the ten measurement nets isolated, including pins 37, 39, 41 and 43.
+Keep all twelve measurement nets isolated, including 6, 28, 48 and the four option pins.
 Use Contacts.csv, the XML netlist and probe map in Checks/ for the expected connectivity.
 STEP shows the square-edge 0.93 mm dielectric core, excluding outer copper,
 mask, plating and bevel. Finished contact thickness is specified above.

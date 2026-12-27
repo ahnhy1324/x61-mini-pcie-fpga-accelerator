@@ -1,4 +1,4 @@
-"""Cross-check assembled A3 R4.10 against M1.1 and generate host inspection files."""
+"""Cross-check assembled A3 R4.10 against M1.2 and generate host inspection files."""
 
 import argparse
 import json
@@ -76,7 +76,7 @@ def build(kicad_python):
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))[
             "revision"
         ]
-        assert report["probe_revision"] == "M1.1"
+        assert report["probe_revision"] == "M1.2"
         assert q["fitted"] == report["step_models_compared"] == 294
         assert q["J3_laminate_intersection_mm3"] == 0
         assert all(

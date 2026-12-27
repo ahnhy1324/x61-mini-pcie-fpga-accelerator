@@ -6,11 +6,15 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173 기본 57.6 kΩ과 비교용 71.5 kΩ의 거버·드릴 17개가 일치합니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
 
+**[M1.2 무부하 계측 카드](docs/manufacturing/x61-cn10-probe.md)** · [52핀 대조표](review/x61-cn10-m1/Contacts.csv) · [E.1 기동과 복귀](docs/manufacturing/a3-p2e-start.md) · [계측 위치도](review/a3-ntc-push-pull/A3-P2E-probes.svg) · [양면 간섭 검사](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg)
+
+E.1의 전원 허가에 쓰는 48번은 M1.2의 TP14에서 확인합니다. 6번 TP3, 28번 TP15와 분리했습니다. 가속카드 장착 후에는 R5.1에서 호스트 리셋, U7.5에서 FPGA 리셋을 읽습니다. E.1에서 U7.2와 R4.2는 접지입니다.
+
 **[P2D D.2 · CORE 기동 전류와 과도 응답](docs/manufacturing/a3-p2d-core.md)** · [양면 교체 위치](review/a3-ntc-push-pull/A3-P2D-core.svg) · [카드 ZIP과 시험용 BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [전류와 전압 여유 비교](review/index.html#p2d-core)
 
 기본 BOM과 8층 동박을 유지합니다. C25와 R139를 바꾼 외부 시험안은 카드 ZIP의 `Assembly/CORE`에 있습니다. 접점 하한에서 CORE 충전 전류는 계산상 503.41 → 477.84 mA입니다. 순차 기동 중 최대치는 U46의 518.87 mA로 같습니다. 지그의 500 mA 중지 기준과 X61의 슬롯 판정을 구분했습니다. 실측 전이며 제작과 X61 장착은 보류합니다.
 
-**[P2D D.2 · X61 WWAN 전원과 리셋](docs/manufacturing/a3-p2d-cn10.md)** · [양면 장착도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [공간 검사 STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [M1.1 및 D.2 파형 기록 도구](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [접점 조건별 비교](review/index.html#p2d-cn10)
+**[P2D D.2 · X61 WWAN 전원과 리셋](docs/manufacturing/a3-p2d-cn10.md)** · [양면 장착도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [공간 검사 STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [M1.2 및 D.2 파형 기록 도구](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [접점 조건별 비교](review/index.html#p2d-cn10)
 
 D.2는 U7의 1번과 2번 사이에서 전원을 측정하고 5번에서 리셋 출력을 읽습니다. X7R 조립의 순차 기동 계산값은 상류 3.30 V에서 최대 477.80 mA, 카드 접점 하한 3.003 V에서 최대 518.87 mA입니다. X61의 실제 공급 능력과 간섭은 실측 전입니다. 제작과 장착은 보류합니다.
 
@@ -62,7 +66,7 @@ P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 �
 
 [P2 전원 기동과 구성 시간](review/index.html#p2-startup)에서 전송량과 전원 중첩을 비교합니다. 추가 지연을 가정한 19.4 MHz, 160 KiB 예는 기본 99.183 ms, [하면 C144 한 개를 68 pF로 바꾼 외부 시험](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-C144.svg)은 98.673 ms입니다. 실제 데이터량은 미확인입니다. [이전 B1.12 초도 기동 조건과 파형 판독](docs/manufacturing/a3-reset-p2.md#b112-초도-기동-전류)에 따라 지그 JP1 전압과 R7 전류를 확인합니다. **제작 보류 상태이며 P2C의 기본 C144는 100 pF입니다.**
 
-**기준판은 A3 NTC-RAMP R4.10과 B1.12 지그입니다. 두 카드 모두 제작을 보류합니다.** 카드 8층과 지그 4층을 유지했습니다. FPGA 구성용 SPI 배선 길이는 R4.2의 195.32 mm에서 R4.10의 60.72 mm로 줄었습니다. R4.4부터 CS# 풀업 R23은 하면 플래시 옆에 있습니다. R4.10은 U47과 100 pF C172로 U5의 PG 이후 U46을 지연합니다. R4.7에서 확보한 소켓 입구 간격을 유지했습니다. R4.8에서 R171을 U6 반대편에 놓고 R25와 도금홀 두 곳을 옮겨 [IO1 분기 8.43 mm](review/index.html#r48-io1)를 없앴습니다. R4.9에서 [J1.7의 상시 접지를 Q1으로 교체](review/index.html#r49-clkreq)했습니다. 이 배선 변경에는 새 PCB가 필요합니다. [R4.10 양면 장착 도면과 M1.1](review/index.html#cn10-m1)에서 확인할 수 있습니다. C144 220 pF와 C173 10 nF 조합은 효율 70%, 코어 310 mA에서 입력 492.9 mA로 추정됩니다. 두 단계가 겹치면 코어 300 mA에서도 586.5 mA입니다. EBR 56개를 각각 초기화하는 비압축 조건에서 U2 공칭 기울기와 62 MHz·저속 192클럭을 가정한 기동 예시는 94.30~103.82 ms입니다. U2까지 느려지면 105.899 ms입니다. 별도 조건에서 U2의 초기 충전 전류는 455.6 mA, JP1과 U33의 충전을 더하면 491.3 mA로 추정합니다. [C167 세 조합과 초기화 시간 비교](review/index.html#r43-vin)에서 확인할 수 있습니다. 플래시 읽기 여유, 실제 전류, PERST# 해제 시점은 측정 전입니다. 온도 설정은 기존 기판의 R173 한 개로 조정합니다.
+**이전 기준판은 A3 NTC-RAMP R4.10과 B1.12 지그입니다. 두 카드 모두 제작을 보류합니다.** 카드 8층과 지그 4층을 유지했습니다. FPGA 구성용 SPI 배선 길이는 R4.2의 195.32 mm에서 R4.10의 60.72 mm로 줄었습니다. R4.4부터 CS# 풀업 R23은 하면 플래시 옆에 있습니다. R4.10은 U47과 100 pF C172로 U5의 PG 이후 U46을 지연합니다. R4.7에서 확보한 소켓 입구 간격을 유지했습니다. R4.8에서 R171을 U6 반대편에 놓고 R25와 도금홀 두 곳을 옮겨 [IO1 분기 8.43 mm](review/index.html#r48-io1)를 없앴습니다. R4.9에서 [J1.7의 상시 접지를 Q1으로 교체](review/index.html#r49-clkreq)했습니다. 이 배선 변경에는 새 PCB가 필요합니다. [R4.10 양면 장착 도면과 M1.2](review/index.html#cn10-m1)에서 확인할 수 있습니다. C144 220 pF와 C173 10 nF 조합은 효율 70%, 코어 310 mA에서 입력 492.9 mA로 추정됩니다. 두 단계가 겹치면 코어 300 mA에서도 586.5 mA입니다. EBR 56개를 각각 초기화하는 비압축 조건에서 U2 공칭 기울기와 62 MHz·저속 192클럭을 가정한 기동 예시는 94.30~103.82 ms입니다. U2까지 느려지면 105.899 ms입니다. 별도 조건에서 U2의 초기 충전 전류는 455.6 mA, JP1과 U33의 충전을 더하면 491.3 mA로 추정합니다. [C167 세 조합과 초기화 시간 비교](review/index.html#r43-vin)에서 확인할 수 있습니다. 플래시 읽기 여유, 실제 전류, PERST# 해제 시점은 측정 전입니다. 온도 설정은 기존 기판의 R173 한 개로 조정합니다.
 
 **[X61 접점 전원과 리셋](docs/x61-slot-margin.md)** · 카드 3전원·12접지 접점을 이상적으로 3.003 V에 고정한 계산에서 U46 단독 충전 522.2 mA, U5와 중첩 시 626.2 mA입니다. U7의 전원 하한 여유는 약 2 mV이며, PERST#가 정확히 2.000 V이면 HIGH를 보장할 여유가 없습니다. [접점별 전류 비교](review/index.html#x61-slot-power)와 R4.10 ZIP의 `Checks/X61-events.csv`에서 지그와 X61 시험을 구분했습니다. 실제 전원·리셋 및 절전 동작은 미측정입니다.
 
@@ -138,7 +142,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 **[A3·B1 초기 검증 절차](docs/a3-b1-bring-up.md)**에 전원 입력과 션트, A3 부하 레일과 리셋 측정점, USB-C 분리 시험 및 X61 교차 확인 순서를 정리했습니다. [저상형 입력 전원 계산](docs/a3-u2-low-profile.md#입력-복귀와-pcie) · [전원 감시와 시험점](docs/a3-power-monitor-review.md) · [저상형 A3를 포함한 B1 기구 조립](docs/bench-mechanical-design.md)
 
-**[X61 CN10 수동 계측 카드 M1.1](docs/manufacturing/x61-cn10-probe.md)**은 WWAN 슬롯의 3.3 V 접점 5개, 옵션 접지 37·43번, 1.5 V, CLKREQ#, PERST#를 각각 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#cn10-m1) · [KiCad·제조·STEP ZIP](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [D.2 삽입과 케이스 간격 검사](review/index.html#p2d-cn10)
+**[X61 CN10 수동 계측 카드 M1.2](docs/manufacturing/x61-cn10-probe.md)**은 WWAN 슬롯의 3.3 V 접점 5개, 옵션 접지 37·43번, 1.5 V 세 접점(6·28·48번), CLKREQ#, PERST#를 각각 읽는 2층 보드입니다. [3D·거버 검토](review/index.html#cn10-m1) · [KiCad·제조·STEP ZIP](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [D.2 삽입과 케이스 간격 검사](review/index.html#p2d-cn10)
 
 비교용 [8층 기준 PCB](hardware/x61_accel/x61_accel-manual-review.kicad_pcb)는 DRC 미연결 0건입니다. 기준판의 회로와 전원 과도응답은 기준판 자료에서 확인할 수 있습니다. [기준판 검사](docs/data/card-manual-review/status.json) · [선폭과 기판 두께](docs/pcb-trace-width-review.md) · [필터 부품과 해제 파형](docs/card-serdes-filter-qualification.md)
 

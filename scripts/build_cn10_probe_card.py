@@ -32,10 +32,12 @@ MEASURE = (
     ('TP8', 52, 'P52 3V3', 126.8, 95),
     ('TP12', 37, 'P37', 117.2, 106),
     ('TP13', 43, 'P43', 126.8, 106),
+    ('TP14', 48, 'P48 1V5', 121.72, 95),
+    ('TP15', 28, 'P28 1V5', 117.2, 90.8),
 )
-RETURNS = (('TP9', 104.5, 95), ('TP10', 112.26, 99), ('TP11', 124.26, 95))
+RETURNS = (('TP9', 104.5, 95), ('TP10', 112.26, 99), ('TP11', 124.26, 95), ('TP16', 114.66, 90.8))
 OPTIONS = (37, 39, 41, 43)
-REVISION = 'M1.1'
+REVISION = 'M1.2'
 LIB = Path(sys.executable).resolve().parents[1] / 'share/kicad'
 
 
@@ -44,7 +46,7 @@ def uid(key):
 
 
 def vector(x, y):
-    return pcb.VECTOR2I(pcb.FromMM(x), pcb.FromMM(y))
+    return pcb.VECTOR2I(round(x * 1_000_000), round(y * 1_000_000))
 
 
 def terminal_net(pin):
@@ -178,14 +180,22 @@ def build_pcb(folder):
             else:
                 track(board,nets[name],pcb.F_Cu,.25,(launch_x,119.6),
                       (launch_x,y+1.8+abs(x-launch_x)),(x,y+1.8),(x,y))
-        label_x = 125.65 if pin == 52 else min(126.9, max(104.0, x))
-        mark(board, caption, label_x, y-1.7)
+        if pin in (48, 52):
+            label, voltage = caption.split()
+            label_x = x + (-.55 if pin == 48 else .55)
+            mark(board, label, label_x, y-1.7)
+            mark(board, voltage, label_x, y-3.15)
+        else:
+            mark(board, caption, min(126.9, max(104.0, x)), y-1.7)
     for ref, x, y in RETURNS:
         tp = footprint(board, LIB / 'footprints/TestPoint.pretty', TEST, 'TestPoint', ref, 'GND', (x,y))
         tp.FindPadByNumber('1').SetNet(nets['GND'])
         via(board, nets['GND'], (x,y+1.8))
         track(board, nets['GND'], pcb.F_Cu, .25, (x,y+1.8), (x,y))
-        mark(board, 'GND', x-2.55, y)
+        if ref == 'TP11':
+            mark(board, 'GND', x, y-1.7)
+        else:
+            mark(board, 'GND', x-2.55, y)
     for pin in GROUND:
         x = pcb.ToMM(pads[pin].GetPosition().x)
         layer = pcb.F_Cu if pads[pin].IsOnLayer(pcb.F_Cu) else pcb.B_Cu
@@ -194,6 +204,9 @@ def build_pcb(folder):
             path = [(x, 119.6), (x, 116.1)]
             if pin == 21:
                 path.append((113.95, 115.65))
+            if pin in (27, 29):
+                # Give the P28 track room between the two ground transitions.
+                path = [(x,119.6),(x,116.55),(x+(-.4 if pin==27 else .4),116.15)]
             track(board, nets['GND'], layer, .25, *path)
             via(board, nets['GND'], path[-1])
         else:
@@ -215,7 +228,7 @@ def build_pcb(folder):
     mark(board, 'PASSIVE PROBE  ' + REVISION, 115, 79, .98)
     mark(board, 'POWER OFF TO INSERT', 115, 81.6)
     mark(board, 'NO EXTERNAL POWER', 115, 84.2)
-    mark(board, 'HIGH Z ONLY', 115, 88.5)
+    mark(board, 'HIGH Z ONLY', 115, 86.6)
     mark(board, 'ISOLATED OPTIONS', 122, 102.1, .8)
 
     target = folder / f'{NAME}.kicad_pcb'
@@ -324,7 +337,7 @@ def schematic(folder):
     groups = [
         (147.32, [(1,'3V3'),(5,'3V3 AUX'),(8,'3V3'),(3,'1V5'),(2,'CLKREQ#'),(4,'PERST#')]),
         (199.39, [(12,'Check GND'),(6,'Check 3V3'),(7,'Check 3V3'),(13,'Check GND')]),
-        (245.11, [(9,'GND'),(10,'GND'),(11,'GND')]),
+        (245.11, [(9,'GND'),(10,'GND'),(11,'GND'),(16,'GND')]),
     ]
     for x, group in groups:
         for i,(n,caption) in enumerate(group):
@@ -334,11 +347,19 @@ def schematic(folder):
             use(ref,'Connector:TestPoint',net,TEST_ID,x,y,[1])
             connect(net,(x,y),(x,y+2.54),ref)
             note(('P%02d  ' % pin if pin else '') + caption, x+12.7, y-3.81,1.22)
+    note('05    INDEPENDENT 1V5',242.57,111.76,1.38,True)
+    for n,y in ((14,121.92),(15,137.16)):
+        ref = f'TP{n}'
+        pin, net = layout.pop(ref)
+        use(ref,'Connector:TestPoint',net,TEST_ID,245.11,y,[1])
+        connect(net,(245.11,y),(245.11,y+2.54),ref)
+        note('P48  E.1 sense' if pin==48 else 'P28  1V5',257.81,y-3.81,1.22)
     assert not layout
     note('MEASUREMENT ONLY',196.85,116.84,1.38,True)
     note('P37 and P43 are isolated from GND.',196.85,124.46)
     note('P39 and P41 are isolated from 3V3.',196.85,130.81)
     note('Check all four before inserting the A3.',196.85,137.16)
+    note('P06, P28 and P48 are separate. Check P48 before using the E.1 card.',24.13,143.51)
     note('REFCLK and PCIe data contacts are open on this card.',24.13,151.13)
     note('No external supply. Only the twelve fixed ground fingers share a net.',24.13,158.75)
     note('See motherboard drawing 06216-1, sheets 23, 42 and 78.',24.13,166.37)

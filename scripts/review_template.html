@@ -185,7 +185,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">R4.10 카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
 <p>기준판은 R4.2 대비 SPI 트랙을 195.32 → 60.72 mm로 줄였습니다. U47은 U5의 PG를 확인한 뒤 U46을 켭니다. R4.8에서 R171과 R25를 옮겼고 R4.9에서 CLKREQ# 회로를 바꿨습니다. <a href="#r410-perst">R4.10 리셋 회로</a>는 새 기판이 필요합니다. <a href="#x61-slot-power">X61 접점 전원과 HIGH 여유</a>를 함께 확인하세요. 이전 판의 거버, 드릴, 스텐실과 실장 좌표를 섞지 마세요. 이전 R4.10의 C167은 820 pF, C173은 10 nF, C144는 220 pF입니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.10 설계 근거와 계측 절차</a><a href="#cn10-m1">X61 삽입부와 M1.1</a><a href="#r47-transfer">전송량과 100 ms</a><a href="#r47-reset">Pi 5 리셋</a><a href="#r46-trial">두 부품 교체 시험</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r49-clkreq">Q1 클럭 요청</a><a href="#r48-io1">R171과 IO1 양면 비교</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.10 설계 근거와 계측 절차</a><a href="#cn10-m1">X61 삽입부와 M1.2</a><a href="#r47-transfer">전송량과 100 ms</a><a href="#r47-reset">Pi 5 리셋</a><a href="#r46-trial">두 부품 교체 시험</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r49-clkreq">Q1 클럭 요청</a><a href="#r48-io1">R171과 IO1 양면 비교</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
 <div class="card-note" id="review-zip-links" style="display:none"><a href="current/A3-R4.pdf">R4.10 회로도 18장</a><a href="current/A3-R4.pdf#page=2">U5와 R180</a><a href="current/A3-R4.pdf#page=5">U47과 U46 기동 회로</a><a href="current/A3-R4.pdf#page=15">U20 · U43과 C144</a><a href="current/A3-R4.pdf#page=18">온도 감시</a><a href="current/R173.svg">R173 위치도</a><a href="current/B1.12.pdf">기준판 B1.12 회로도 10장</a><a href="current/A3-R4.step" download>카드 STEP</a><a href="current/B1.12.step" download>기준판 B1.12 STEP</a></div>
 <div class="slot-form">
 <label>기동 조건 · 용량 +20%<select id="aux-r4load"><option value="fast_70" selected>빠른 상승 · 70%</option><option value="fast_75">빠른 상승 · 75%</option><option value="fast_70_core_310mA">코어 310 mA · 70%</option><option value="overlap_70">두 충전 중첩 · 70%</option><option value="fast_70_core_240mA">코어 240 mA · 70%</option></select></label>
@@ -321,8 +321,22 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><small>비교 R173 · 71.5 kΩ</small><strong>65.6 / 55.5 °C</strong><span>열 여유 확인 후 저항 하나만 교체</span></div>
 </div>
 <p id="e-action" class="muted"></p>
+<p><b>R173 교체 전 확인</b>　71.5 kΩ을 시험하려면 정상 TH1 상한이 62.50°C 미만이고, 차단 시 접합과 TH1의 양의 온도차에 추가 상승과 오차를 더한 값이 7.70°C 이하여야 합니다. 정상 접합 온도 목표는 75°C 이하입니다. <a href="#a3-r173">두 설정의 온도 여유 계산</a> · <a href="../docs/manufacturing/a3-p2e.md">실측 절차</a></p>
+<div id="p2e-files" class="card-note" style="display:none">
+<a href="current/P2E.pdf">E.1 회로도 18장</a><a href="current/P2E.pdf#page=10">10쪽 전원 허가</a><a href="current/P2E.pdf#page=18">18쪽 열 보호</a><a href="current/P2E-R173.svg">R173 교체 위치</a><a href="current/P2E.step" download>조립 STEP</a><a href="current/P2E-BOM.csv" download>BOM</a><a href="current/P2E-CPL.csv" download>실장 좌표</a><a href="current/P2E-start.csv" download>기동 기록표</a><a href="current/P2E-sleep.csv" download>절전 기록표</a></div>
+<details hidden id="p2e-readback"><summary>E.1 거버와 KiCad 비교 · 양면, U1, 동박 8층, 마스크, 페이스트, 실크, 외곽과 드릴</summary>
+<label for="p2e-layer">레이어 선택 <select id="p2e-layer" style="max-width:100%"></select></label>
+<p class="muted small">양면 비교는 각 실장면을 정면으로 봅니다. 개별 층은 상면에서 내려다본 방향입니다. 이미지를 누르면 확대됩니다.</p>
+<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto;cursor:zoom-in" id="p2e-view" alt="E.1 가공 데이터"></figure></details>
 <div class="card-note"><a href="../docs/manufacturing/a3-p2e.md">회로와 시험 순서</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1 설계 ZIP · 파형 판정기 포함</a><a href="../docs/data/a3-p2e.json">검증 자료</a></div>
 <figure><a href="a3-ntc-push-pull/A3-P2E.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E.svg" width="1240" height="738" style="width:100%;height:auto" alt="D6와 U48, J1.48 내층 경로, U2 입력과 허가 신호를 구분한 거버 확대"></a><figcaption>상면에서 바라본 세 층의 거버입니다. 노란색은 1.5 V 감지, 보라색은 두 입력의 공통 출력, 녹색은 U2 허가입니다. S는 TP34, V는 TP35입니다.</figcaption></figure>
+<h4>장착 전과 장착 후의 측정점을 구분하세요</h4>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(298px,100%),1fr));gap:16px;align-items:start">
+<figure><a href="x61-cn10-m1/M1-top-gerber.png"><img loading="lazy" src="x61-cn10-m1/M1-top-gerber.png" style="width:100%;height:278px;object-fit:contain" alt="M1.2 상면 거버. P48과 P52 사이 접지, 위쪽 P28"></a><figcaption><b>1　무부하 · M1.2</b>　오른쪽 세 패드는 48번 1.5 V, GND, 52번 3.3 V 순서입니다. TP14에서 48번을 읽습니다. 6번과 28번은 비교용입니다.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg" style="width:100%;height:278px;object-fit:contain" alt="가속카드 양면 301개 실측 구역과 소켓 입구의 여유"></a><figcaption><b>2　무전원 · 기구 검사</b>　하면 소켓 깊이가 5.60 mm라면 R120 마스크까지 0.195 mm가 남습니다. USB-C 셸 아래 검사 공간은 0.5512 mm입니다. 실측 전입니다.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-probes.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E-probes.svg" style="width:100%;height:278px;object-fit:contain" alt="E.1의 R5.1 호스트 리셋과 U7.5 FPGA 리셋, 감지 전원 패드 지도"></a><figcaption><b>3　부하 · E.1 단독</b>　R5.1에서 호스트 리셋, U7.5에서 FPGA 리셋을 읽습니다. U7.2와 R4.2는 접지입니다. E.1의 TP14를 M1.2의 TP14와 혼동하지 마세요.</figcaption></figure>
+</div>
+<div class="card-note"><a href="x61-cn10-m1/M1-schematic.pdf">M1.2 회로도</a><a href="x61-cn10-m1/Contacts.csv" download>52핀 대조표</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">계측 카드 KiCad와 CAM</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-clearance.step" download>간섭 검사 STEP</a><a href="../docs/manufacturing/a3-p2e-clearance.csv" download>301곳 실측표</a><a href="../docs/manufacturing/a3-p2e-start.md">전원 투입과 절전 복귀 검사</a></div>
 <details><summary>양면 3D 모델과 U1 패드 381개 거버 대조 보기</summary>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px">
 <figure><a href="a3-ntc-push-pull/A3-P2E-top.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-top.png" alt="E.1 상면"></a><figcaption>상면 · D6는 외형 검사용 단순 모델</figcaption></figure>
@@ -727,7 +741,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <div id="p2d-cn10" style="scroll-margin-top:92px">
 <h3>P2D D.2 · X61 WWAN 접점과 리셋</h3>
-<p><b>실측 전 · 제작 및 X61 장착 보류</b>　U7 전원은 1번과 2번 사이, 리셋 출력은 5번입니다. R4.2는 접지입니다. M1.1은 무부하에서 옵션 핀 37·39·41·43의 연결을 확인하는 용도입니다.</p>
+<p><b>실측 전 · 제작 및 X61 장착 보류</b>　U7 전원은 1번과 2번 사이, 리셋 출력은 5번입니다. R4.2는 접지입니다. M1.2는 무부하에서 옵션 핀 37·39·41·43의 연결을 확인하는 용도입니다.</p>
 <div class="slot-form">
 <label>전원부 조립<select id="d2c-opt"><option>X7R</option><option>X5R</option></select></label>
 <label>기준 전압과 접점<select id="d2c-case"></select></label>
@@ -747,7 +761,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div id="d2c-chart" aria-label="접점별 전류 분포"></div>
 <p id="d2c-time"></p>
 <p class="muted small">상류 고정에는 40 mV 예비 강하를 포함합니다. 접점 고정에는 필요한 상류 전압을 역산합니다. 500 mA는 지그 초도 시험 중지선입니다. 계산한 전류에 지그 자체 부하와 계측 오차는 포함되지 않습니다. X61의 허용 전류는 미확인입니다. Mini Card 1.2의 D0~D2 및 D3hot은 100 µs와 1초 이동평균을 각각 2,750 mA와 1,100 mA에 대조합니다.</p>
-<div class="card-note"><a href="../docs/manufacturing/a3-p2d-cn10.md">D.2 측정 순서와 수치 근거</a><a href="../docs/data/a3-p2d-cn10.json">208개 계산 결과</a><a href="x61-cn10-m1/Contacts.csv">52핀 대조표</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">M1.1과 D.2 기동·절전 기록 도구</a><a href="#cn10-m1">M1.1 양면 거버</a></div>
+<div class="card-note"><a href="../docs/manufacturing/a3-p2d-cn10.md">D.2 측정 순서와 수치 근거</a><a href="../docs/data/a3-p2d-cn10.json">208개 계산 결과</a><a href="x61-cn10-m1/Contacts.csv">52핀 대조표</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">M1.2와 D.2 기동·절전 기록 도구</a><a href="#cn10-m1">M1.2 양면 거버</a></div>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg" alt="D.2 상면과 하면의 실장 범위, 소켓 삽입부와 USB-C의 높이"></a><figcaption>296개 실장품 · 양면 297곳 검사. R120 마스크 개구는 접점 끝에서 5.795 mm입니다. 소켓 깊이가 5.60 mm라면 남는 거리는 0.195 mm입니다.</figcaption></figure>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step">검사 공간 STEP</a><a href="../docs/manufacturing/a3-p2d-clearance.csv">297곳 실측표</a><a href="../docs/data/a3-p2d-fit.json">간섭 검사 수치</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">D.2 KiCad와 조립 STEP</a></div>
 </div>
@@ -843,7 +857,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p>시험안은 ERC·DRC·미연결·회로 차이 0건입니다. 434개 넷, 실장 294개 위치·방향과 거버·드릴 17개의 가공 명령을 대조했습니다. <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 검토 ZIP</a>의 Rework에 부품표가 있고 Checks에 R4-capture.csv와 R4-events.csv가 있습니다.</p>
 </details>
 <div id="cn10-m1" style="scroll-margin-top:92px">
-<h3>M1.1 계측 카드와 구형 R4.10 장착 검사</h3>
+<h3>M1.2 계측 카드와 구형 R4.10 장착 검사</h3>
 <p><a href="#p2d-cn10">현재 D.2의 양면 장착도와 297곳 측정표</a></p>
 <p>구형 R4.10은 R22와 R120을 소켓에서 멀어지도록 옮겼습니다. 접점 외에 가장 가까운 하면 개구는 R120입니다. Mini Card F1 기준인 5.10 mm에서 <b>0.695 mm</b>가 남습니다. 5.60 mm는 가정값이며 X61 소켓은 실측 전입니다.</p>
 <div class="mini-images">
@@ -851,10 +865,10 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg" alt="R4.10 실장 294개와 USB-C 양면 높이, 소켓 삽입부 간격"></a><figcaption>두 면 모두 위에서 본 방향 · 5.60 mm 가정선에 U22 풋프린트가 0.020 mm 걸리며 본체는 0.370 mm 떨어져 있습니다.</figcaption></figure>
 </div>
 <div class="card-note"><a href="../docs/a3-x61-fit.md">간섭 검사 근거</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-clearance.step" download>검사 공간 STEP · 295개</a><a href="../docs/manufacturing/a3-ntc-r4-clearance.csv" download>부품별 실측 기록표</a><a href="../docs/data/a3-ntc-r4-edge.json">거버와 드릴 변경량</a></div>
-<p><b>M1.1 · X61 WWAN 무부하 계측</b> 2층 보드의 독립 계측선 10개를 거버에서 검증했습니다. 옵션 37·39·41·43번은 한 줄로 분리했습니다. A3는 37·43번을 접지에, 39·41번을 3.3 V에 연결하므로 실제 슬롯에서 네 핀 모두 확인하세요. 0 V 측정만으로 미연결을 판단할 수 없습니다.</p>
+<p><b>M1.2 · X61 WWAN 무부하 계측</b> 2층 보드의 독립 계측선 12개를 거버에서 검증했습니다. 옵션 37·39·41·43번은 한 줄로 분리했습니다. A3는 37·43번을 접지에, 39·41번을 3.3 V에 연결하므로 실제 슬롯에서 네 핀 모두 확인하세요. 0 V 측정만으로 미연결을 판단할 수 없습니다.</p>
 <div class="mini-images">
-<figure><img src="x61-cn10-m1/M1-top.png" alt="M1.1의 상면 3D 모델과 계측 패드" data-zoom="M1.1 · 상면 3D"><figcaption>상면 3D와 패드 실크</figcaption></figure>
-<figure><img src="x61-cn10-m1/M1-top-gerber.png" alt="M1.1 상면 거버 독립 재임포트" data-zoom="M1.1 · 상면 거버"><figcaption>상면 거버 재읽기</figcaption></figure>
+<figure><img src="x61-cn10-m1/M1-top.png" alt="M1.2의 상면 3D 모델과 계측 패드" data-zoom="M1.2 · 상면 3D"><figcaption>상면 3D와 패드 실크</figcaption></figure>
+<figure><img src="x61-cn10-m1/M1-top-gerber.png" alt="M1.2 상면 거버 독립 재임포트" data-zoom="M1.2 · 상면 거버"><figcaption>상면 거버 재읽기</figcaption></figure>
 </div>
 <div class="card-note"><a href="x61-cn10-m1/Contacts.csv" download>52핀 대조표</a><a href="../docs/manufacturing/x61-cn10-probe.md">실측 지점과 가공 조건</a><a href="x61-cn10-m1/M1-schematic.pdf">벡터 회로도</a><a href="x61-cn10-m1/M1-bottom-gerber.png">하면 거버</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">KiCad·거버·드릴·STEP</a><a href="x61-cn10-m1/validation.json">검증 결과</a></div>
 </div>
@@ -1136,7 +1150,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
-<h3>R4.10과 리셋 시험판의 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
+<h3>E.1과 이전 NTC 기판의 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
 <p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 두 실장안 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
 <div class="heat-choices" id="heat-table"></div>
 <p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 두 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
@@ -1834,18 +1848,21 @@ presentResetP2();
   showLoadedSlot();
 }
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
- fetch('current/P2D.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
-    document.getElementById('p2d-files').style.display='flex';
-    const layer=document.getElementById('p2d-layer'),img=document.getElementById('p2d-view');
+ for(const id of ['p2e','p2d']){
+  const code=id.toUpperCase();
+  fetch('current/'+code+'.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
+    document.getElementById(id+'-files').style.display='flex';
+    const layer=document.getElementById(id+'-layer'),img=document.getElementById(id+'-view');
     for(const opt of document.getElementById('r4-layer').options){
-      layer.add(new Option(opt.textContent,opt.value.replace('current/','current/p2d/')));
+      layer.add(new Option(opt.textContent,opt.value.replace('current/','current/'+id+'/')));
     }
-    const panel=document.getElementById('p2d-readback');
+    const panel=document.getElementById(id+'-readback');
     panel.hidden=false;
-    const show=()=>{img.src=layer.value;img.alt=img.dataset.zoom='P2D · '+layer.selectedOptions[0].textContent};
+    const show=()=>{img.src=layer.value;img.alt=img.dataset.zoom=code+' · '+layer.selectedOptions[0].textContent};
     layer.addEventListener('change',show);panel.addEventListener('toggle',()=>{if(panel.open&&!img.getAttribute('src'))show()});
     if(panel.open)show();
- }}).catch(()=>{});
+  }}).catch(()=>{});
+ }
  fetch('current/P2.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
     document.getElementById('p2-files').style.display='flex';
     const layer=document.getElementById('p2-layer'),img=document.getElementById('p2-view');
