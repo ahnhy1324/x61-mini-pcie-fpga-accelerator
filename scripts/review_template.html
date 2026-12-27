@@ -131,14 +131,14 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">최신 A3 R4.10</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">최신 A3 R4.10</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
 <h2>최신 설계 · A3 NTC-RAMP R4.10과 B1.12</h2>
 <p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
-<p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 60.72 mm로 줄였습니다. U47은 U5의 PG를 확인한 뒤 U46을 켭니다. R4.8에서 R171과 R25를 옮겼고 R4.9에서 CLKREQ# 회로를 바꿨습니다. <a href="#r410-perst">R4.10 리셋 회로</a>는 새 기판이 필요합니다. 이전 판의 거버, 드릴, 스텐실과 실장 좌표를 섞지 마세요. C167은 820 pF입니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
+<p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 60.72 mm로 줄였습니다. U47은 U5의 PG를 확인한 뒤 U46을 켭니다. R4.8에서 R171과 R25를 옮겼고 R4.9에서 CLKREQ# 회로를 바꿨습니다. <a href="#r410-perst">R4.10 리셋 회로</a>는 새 기판이 필요합니다. <a href="#x61-slot-power">X61 접점 전원과 HIGH 여유</a>를 함께 확인하세요. 이전 판의 거버, 드릴, 스텐실과 실장 좌표를 섞지 마세요. C167은 820 pF입니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
 <div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.10 설계 근거와 계측 절차</a><a href="#cn10-m1">X61 삽입부와 M1.1</a><a href="#r47-transfer">전송량과 100 ms</a><a href="#r47-reset">Pi 5 리셋</a><a href="#r46-trial">두 부품 교체 시험</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r49-clkreq">Q1 클럭 요청</a><a href="#r48-io1">R171과 IO1 양면 비교</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
 <div class="card-note" id="review-zip-links" style="display:none"><a href="current/A3-R4.pdf">R4.10 회로도 18장</a><a href="current/A3-R4.pdf#page=2">U5와 R180</a><a href="current/A3-R4.pdf#page=5">U47과 U46 기동 회로</a><a href="current/A3-R4.pdf#page=15">U20 · U43과 C144</a><a href="current/A3-R4.pdf#page=18">온도 감시</a><a href="current/R173.svg">R173 위치도</a><a href="current/B1.12.pdf">지그 회로도 10장</a><a href="current/A3-R4.step" download>카드 STEP</a><a href="current/B1.12.step" download>지그 STEP</a></div>
 <div class="slot-form">
@@ -260,6 +260,42 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h3 id="r410-perst" style="scroll-margin-top:92px">J1.22 리셋 · 입력 전류와 LOW 판정</h3>
 <p>기존 R5만으로 33 µA가 흘렀고 U7은 0.8 V를 LOW로 보장하지 못했습니다. R4.10에서는 R5를 560 kΩ으로 바꾸고 U7과 C5를 슬롯 전원으로 옮겼습니다. FPGA 쪽 풀업 R4는 1.8 V에 남습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계">부품 사양과 실측 순서</a></p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
+<div id="x61-slot-power" style="scroll-margin-top:92px">
+<h3>X61 전원과 리셋 · 카드 접점에서 U7까지</h3>
+<p>접점에 전압을 지정하면 필요한 공급 전압을 역산합니다. 상류에 지정하면 접촉 손실과 40 mV 예비 강하를 뺍니다. 이 화면의 전류는 가속카드만 계산한 값입니다. B1.12의 R7 500 mA 제한은 지그 초도 시험에만 적용합니다.</p>
+<div class="slot-form">
+<label>공급 조건<select id="cn-case">
+<optgroup label="카드 접점 기준">
+<option value="three_min">3개 · 3.003 V 고정</option>
+<option value="five_min">5개 · 3.003 V 고정</option>
+<option value="three_50">3개 · 하한 · 50 mΩ</option>
+<option value="five_50">5개 · 하한 · 50 mΩ</option>
+<option value="three_100">3개 · 하한 · 100 mΩ</option>
+<option value="three_max">3개 · 상한 · 50 mΩ</option>
+<option value="five_max">5개 · 상한 · 50 mΩ</option>
+</optgroup><optgroup label="상류 고정 · 40 mV 예비 강하">
+<option value="typ_source">3.300 V · 50 mΩ</option>
+<option value="low_source">3.003 V · 50 mΩ</option>
+<option value="low_extra">3.003 V · 100 + 공통 100 mΩ</option>
+</optgroup><optgroup label="한 접점 개방 · 하한 · 50 mΩ">
+<option value="pin2_open">2번 개방</option><option value="pin24_open">24번 개방</option><option value="pin52_open">52번 개방</option>
+</optgroup></select></label>
+<label>충전 구간<select id="cn-stage">
+<option value="IO">IO</option><option value="CORE">CORE</option><option value="U5">U5 원전원</option><option value="U46" selected>U46 단독 충전</option><option value="steady">충전 후</option><option value="overlap">U5와 U46 충전 중첩</option>
+</select></label>
+<label>J1.22 HIGH 가정 (V)<input id="cn-high" type="number" min="2" max="3.6" step="0.0001" value="2.0000"></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small>최저 카드 접점</small><strong id="cn-pad"></strong><span id="cn-host"></span></div>
+<div><small>U7 전원 · 5번과 3번 사이</small><strong id="cn-vcc"></strong><span id="cn-margin"></span></div>
+<div><small>카드 전체 입력 전류</small><strong id="cn-current"></strong><span id="cn-count"></span></div>
+<div><small>U20 복귀 여유</small><strong id="cn-uv"></strong><span id="cn-fall"></span></div>
+</div>
+<div id="cn-bars" aria-label="각 전원 접점을 통해 흐르는 전류"></div>
+<p id="cn-state" class="slot-status slot-warn" aria-live="polite"></p>
+<p class="muted small">85°C 동박의 직류 계산입니다. 7 µA 입력과 4 mA CLKREQ# 귀환을 가정했습니다. 100 µs 및 1초 전류 평균, 절전 중 전원 차단과 실제 PERST# 시점은 실측 전입니다.</p>
+<div class="card-note"><a href="../docs/x61-slot-margin.md">측정 위치 · 대체품 · 절전 검토</a><a href="../docs/data/a3-r410-slot.json">78개 계산 결과</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>ZIP의 Checks에서 X61 파형 양식과 검사기 열기</a><a href="#r47-transfer">100 ms 전송량 계산</a></div>
+</div>
 <h3 id="r49-clkreq" style="scroll-margin-top:92px">J1.7 클럭 요청 · 전원이 꺼졌을 때의 동작</h3>
 <p>R4.8의 R3은 전원을 꺼도 호스트 요청선을 접지했습니다. R4.10의 Q1은 슬롯 전압으로 구동합니다. 전압이 남으면 요청이 지속될 수 있어 C134의 방전과 J1.7 해제 시점을 함께 측정합니다. 기동 검사에는 카드 접점에서 전원이 유효해진 시각과 J1.7이 LOW가 된 시각을 기록합니다. Q1을 실장하려면 새 PCB가 필요합니다. <a href="#a3-r173">온도 설정 변경</a>에는 기존 PCB를 씁니다.</p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-clkreq.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-clkreq.svg" alt="J1.7 상면 거버와 드릴. R3의 고정 접지를 Q1의 오픈 드레인으로 변경"></a><figcaption>R4.8 대비 BOM·CPL 290개 및 홀·슬롯 651개 유지 · 리셋 변경 포함 · <a href="../docs/manufacturing/a3-ntc-r4.md#j17-클럭-요청과-전원-차단">누설·용량·기동 검사 절차</a></figcaption></figure>
@@ -291,6 +327,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div id="aux-r42phases" class="r2-summary"></div>
 <p class="muted small">효율 70%, 부하 용량 +20%, 단계별 순차 충전 가정입니다. VIN 돌입 전류는 별도입니다. C18이 이르게 상승하면 TP37과 CORE·SerDes·RX·TX를 함께 측정하세요.</p>
 <p id="aux-r42slot"></p>
+<p><a href="#x61-slot-power">카드 접점에서 3.003 V를 유지하는 경우의 U7·U20 계산 보기</a></p>
 <p>복귀 여유가 음수이면 저전압 발생 후 정상 판정이 늦어질 수 있습니다. X61의 실제 접점 저항과 공급 능력은 확인 전입니다. 노트북에 장착한 상태에서는 USB-C를 연결하지 마세요.</p>
 </details>
 <h3 id="r46-trial" style="scroll-margin-top:92px">기동 시간과 전류 · 같은 기판에서 두 부품 교체</h3>
@@ -466,7 +503,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h4>이전 B1.11 및 X61 · 충전 순서와 효율에 따른 입력 전류</h4>
 <p>이전 시험판 NTC-AUX는 52.6 µF를 동시에 충전합니다. RAMP R2는 U46으로 20 µF와 25.6 µF를 나눠 충전합니다. AUX 부하를 120 mA로 가정합니다.</p>
 <div class="slot-form">
-<label>전원 입력<select id="aux-feed"><option value="B1">B1.11 · 55 mΩ</option><option value="B1_75" selected>B1.11 · 75 mΩ</option><option value="CN10">X61 가정 · 3.003 V</option></select></label>
+<label>전원 입력<select id="aux-feed"><option value="B1">B1.11 · 55 mΩ</option><option value="B1_75" selected>B1.11 · 75 mΩ</option><option value="CN10">X61 상류 · 3.003 V</option></select></label>
 <label>용량과 상승 시간<select id="aux-speed"><option value="nominal">명목 · 전형값</option><option value="plus20">+20% · 전형값</option><option value="rapid">+20% · 시간 75%</option><option value="half_time">+20% · 스위치 50%</option></select></label>
 <div id="aux-slew"></div>
 </div>
@@ -553,7 +590,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">A3 NTC · 전류 제한 전 입력 요구량 · 실측 전</p>
 <div class="slot-form">
 <label>실장안<select id="rush-build"><option value="small">소량 · 1 nF</option><option value="base">기본 · 1 nF</option><option value="fast">비교 · 330 pF</option></select></label>
-<label>공급 전압과 접점당 저항<select id="rush-feed"><option value="B1">B1.11 · 3.3165 V · 55 mΩ</option><option value="B1_75">B1.11 · 3.3165 V · 75 mΩ</option><option value="CN10">X61 · 3.003 V · 50 mΩ</option></select></label>
+<label>공급 전압과 접점당 저항<select id="rush-feed"><option value="B1">B1.11 · 3.3165 V · 55 mΩ</option><option value="B1_75">B1.11 · 3.3165 V · 75 mΩ</option><option value="CN10">X61 상류 · 3.003 V · 50 mΩ</option></select></label>
 <label>출력 용량과 95% 상승 시간<select id="rush-profile"><option value="nominal">명목 · 1 ms</option><option value="bias_22u">22 µF 바이어스 보정 · 1 ms</option><option value="plus20">용량 +20% · 1 ms</option><option value="rapid">용량 +20% · 0.75 ms</option></select></label>
 <label>AUX 상승 중 부하 (mA)<select id="rush-load"><option>0</option><option>16</option><option>30</option><option>60</option><option>90</option><option selected>120</option></select></label>
 </div>
@@ -868,6 +905,47 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <script>
 'use strict';
 const review=JSON.parse(document.getElementById('reviewData').textContent);
+{
+  const field=key=>document.getElementById('cn-'+key);
+  const put=(key,value)=>{field(key).textContent=value};
+  const signed=x=>(x>0?'+':'')+x.toFixed(2)+' mV';
+  function showLoadedSlot(){
+    const cfg=review.x61Slot.cases[field('case').value], a=cfg.stages[field('stage').value];
+    const input=field('high').valueAsNumber;
+    const margin=1000*Math.min(a.U7_V-3,3.6-a.U7_V);
+    put('pad',a.pad_min_V.toFixed(5)+' V');
+    put('host',(cfg.point==='source'?'상류 고정 ':'상류 역산 ')+a.source_V.toFixed(5)+' V');
+    put('vcc',a.U7_V.toFixed(5)+' V');
+    put('margin','가까운 전원 한계까지 '+signed(margin));
+    put('current',(1000*a.card_A).toFixed(2)+' mA');
+    put('count','전원 '+cfg.pins.length+'개 · 접지 '+cfg.ground.length+'개');
+    put('uv',signed(a.release_mV));
+    put('fall','유지 여유 '+signed(a.hold_mV));
+    field('bars').replaceChildren(...Object.entries(a.J1_A).map(([pin,amps])=>{
+      const row=document.createElement('div');
+      row.className='aux-bar';
+      row.innerHTML='<span>J1.'+pin+'번</span><div><div style="background:#206e73;width:'+ (100*amps/a.card_A)+'%"></div></div><b>'+(amps*1000).toFixed(1)+' mA</b>';
+      return row;
+    }));
+    const state=field('state');
+    state.className='slot-status slot-fail';
+    let text='';
+    if(margin<0 || a.pad_min_V<3.003-1e-9 || a.pad_max_V>3.597+1e-9) {
+      text='전원 범위 이탈 · U7의 2.0 V HIGH 기준을 적용할 수 없습니다.';
+    }else if(!Number.isFinite(input)||input<2||input>3.6){
+      text='J1.22에서 가정할 HIGH는 2.0000~3.6000 V로 입력하세요.';
+    }else{
+      const room=1000*(input-a.perst_high_needed_V);
+      if(room>0)state.className='slot-status slot-warn';
+      text=(room<=0?'HIGH 여유 부족':'실측 필요')+' · U7.3 접지 상승 '+a.U7_GND_lift_mV.toFixed(3)+' mV를 반영한 J1.22 HIGH 하한은 '+a.perst_high_needed_V.toFixed(6)+' V입니다. 입력 여유 '+signed(room)+'에서 리플과 계측 오차는 빠져 있습니다.';
+    }
+    if(a.release_mV<0)text+=' U20 복귀 여유가 부족합니다.';
+    if(a.hold_mV<0)text+=' 유지 문턱도 밑돕니다.';
+    put('state',text);
+  }
+  for(const key of ['case','stage','high'])field(key).addEventListener('input',showLoadedSlot);
+  showLoadedSlot();
+}
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
  fetch('current/A3-R4.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
     document.getElementById('review-zip-links').style.display='flex';
@@ -1082,7 +1160,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
    e('r42phases').append(tile);
  }
  const x61normal=pulse('X61_three').U46,x61weak=pulse('X61_stress').U46;
- e('r42slot').textContent='X61의 세 접점에 3.003 V를 가정했습니다. 접점당 50 mΩ이면 U46 충전 중 '+x61normal.total_mA.toFixed(1)+' mA, 저전압 후 복귀 여유는 +'+x61normal.release_mV.toFixed(2)+' mV입니다. 접점당 100 mΩ과 상류 100 mΩ이 겹치면 복귀 여유는 '+x61weak.release_mV.toFixed(2)+' mV, 동작 중 하강 문턱 여유는 +'+x61weak.hold_mV.toFixed(2)+' mV입니다.';
+ e('r42slot').textContent='구형 저전압 모델은 X61 상류 3.003 V에서 예비 강하 40 mV와 접촉 손실을 뺍니다. 접점당 50 mΩ이면 U46 충전 중 '+x61normal.total_mA.toFixed(1)+' mA, 저전압 후 복귀 여유는 +'+x61normal.release_mV.toFixed(2)+' mV입니다. 접점당 100 mΩ과 상류 100 mΩ이 겹치면 복귀 여유는 '+x61weak.release_mV.toFixed(2)+' mV, 동작 중 하강 문턱 여유는 +'+x61weak.hold_mV.toFixed(2)+' mV입니다.';
  for(const [part,cap] of Object.entries(review.ntcR4.choices)){
    const current=review.ntcR4.bench.C173_trials[part];
    const tile=document.createElement('div');

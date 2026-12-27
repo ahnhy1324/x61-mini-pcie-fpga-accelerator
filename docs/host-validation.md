@@ -51,6 +51,10 @@ CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으�
 
 M1.1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 37/39/41/43을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P37/P43은 GND, P39/P41은 같은 3.3 V 전원 또는 각각 미연결임을 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
 
+### R4.10을 꽂은 상태의 CN10 측정
+
+[전원 및 리셋 판정](x61-slot-margin.md)과 [공급 조건 비교](../review/index.html#x61-slot-power)를 사용한다. J1 접점 전압과 U7.5−U7.3 전압을 함께 기록한다. PERST#는 J1.22와 U7.2, 출력 R4.2를 구분한다. R4.10 ZIP의 `Checks/X61-events.csv`에 카드 전원 및 호스트 1.5 V 유효 시각을 각각 기록한다. D3cold에서 3.3 V가 남는지 확인하고, 깨우기 비활성 시 1초 평균 5 mA를 넘으면 절전 승인을 보류한다.
+
 ### A3 NTC 초도판의 슬롯 전원
 
 **A3 NTC 슬롯 전원**은 X61의 2·24·52번을 기준으로 계산했다. 상류 3.003 V, 접점당 50 mΩ에서 카드 445.2 mA, NT8.1 복귀 여유 +47.2 mV다. 접점당 100 mΩ과 상류 100 mΩ을 함께 적용하면 −7.4 mV다. B1.11은 JP1 3.3165 V, 각 55 mΩ에서 R7 약 410.7 mA다. 실측 전까지 초도 시험은 R7 0.50 A 이하로 제한한다. [A3 NTC 슬롯 입력과 저전압 복귀](a3-ntc-slot-input.md) · [조건별 전압과 전류](../review/index.html#ntc-slot)

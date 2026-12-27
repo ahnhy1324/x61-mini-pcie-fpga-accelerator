@@ -1,5 +1,7 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
+X61 장착 시험에는 [접점 전압과 절전 및 기동 순서](x61-slot-margin.md)를 적용한다. R4.10 ZIP의 `X61-current.csv`와 `X61-events.csv`는 X61용이다. `R4-capture.csv`와 `R4-events.csv`는 B1.12용이다.
+
 **현재 시험 조합은 [A3 NTC-RAMP R4.10과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.10에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
 
 **리셋 입력부터 확인한다.** [J1.22와 U7 검사](manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계)에서 TP2(B1)와 R4.2(A3)를 구분한다. R4.10의 U7은 슬롯 전원에서 동작한다. USB 단독에서는 R4가 FPGA 쪽 리셋을 해제할 수 있으므로 외부 프로그래밍만 한다.

@@ -218,6 +218,17 @@ def publish_r4(root, files, cli):
         files["Checks/" + name] = (Path("scripts") / name).read_bytes()
     from check_a3_ntc_r4_events import FIELDS
 
+    from check_x61_slot_capture import TRACE, FIELDS as X61_FIELDS
+
+    files["Checks/X61-events.csv"] = (",".join(X61_FIELDS) + "\n").encode()
+    files["Checks/X61-current.csv"] = (",".join(TRACE) + "\n").encode()
+    files["Checks/check_x61_slot_capture.py"] = Path("scripts/check_x61_slot_capture.py").read_bytes()
+    files["docs/x61-slot-margin.md"] = Path("docs/x61-slot-margin.md").read_bytes()
+    files["docs/data/a3-r410-slot.json"] = Path("docs/data/a3-r410-slot.json").read_bytes()
+    contact = json.loads(files["docs/data/a3-r410-slot.json"])
+    assert contact["revision"] == power["revision"] and contact["rise_ms"] == phases["rise_ms"]
+    assert contact["banks_uF"] == phases["banks_uF"]
+    assert precharge["inputs"]["A3_SLOT_uF"] == {"C5": 0.1, "C134": 2.2}
     files["Checks/R4-events.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Checks/R4-capture.csv"] = (",".join(COLUMNS) + "\n").encode()
     files["Checks/C24-bias.json"] = Path("docs/data/a3-ntc-ramp-caps.json").read_bytes()
@@ -245,6 +256,7 @@ def publish_r4(root, files, cli):
         b"R4-four.csv is an alternative four-part B1.12 experiment on the default assembly. HOLD. See Checks/R4-four.json. Keep C166 open.\n"
         b"See Checks/R4-transfer.json for frame counts. Join R4-events.csv and R4-transfer.csv using check_a3_ntc_transfer.py.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
+        b"For X61 read docs/x61-slot-margin.md. X61-events.csv and X61-current.csv contain headers only.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
     )
     readback(cli, root / "review.zip", files, root)

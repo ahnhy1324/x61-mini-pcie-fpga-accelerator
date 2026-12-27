@@ -146,9 +146,15 @@ def write_index(data):
                 if r4.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4'+src)).read_bytes():
                     raise ValueError('R4 drawings changed')
             for path,member in [('docs/manufacturing/a3-ntc-r4.md','docs/manufacturing/a3-ntc-r4.md'),
+                                ('docs/x61-slot-margin.md','docs/x61-slot-margin.md'),
+                                ('docs/data/a3-r410-slot.json','docs/data/a3-r410-slot.json'),
+                                ('scripts/check_x61_slot_capture.py','Checks/check_x61_slot_capture.py'),
                                 ('scripts/check_a3_ntc_r4_capture.py','Checks/check_a3_ntc_r4_capture.py')]:
                 if r4.read(member) != (ROOT/path).read_bytes():
                     raise ValueError('Republish R4 for '+path)
+            data['x61Slot'] = json.loads(r4.read('docs/data/a3-r410-slot.json'))
+            if data['x61Slot']['revision'] != power['revision']:
+                raise ValueError('Check the loaded slot model for the current board')
             if (json.loads(r4.read('Checks/R4-edge.json')) != read(ROOT/'docs/data/a3-ntc-r4-edge.json')
                     or r4.read('Drawings/R4-edge.svg') != (ntc_dir/'A3-NTC-RAMP-R4-edge.svg').read_bytes()):
                 raise ValueError('Refresh connector setback from R4.10 CAM')
