@@ -1,4 +1,4 @@
-"""Inspect the P1 mechanical assembly with Open Cascade."""
+"""Inspect the P2 mechanical assembly with Open Cascade."""
 
 import csv
 import json
@@ -39,7 +39,7 @@ def main(root):
         for row in csv.DictReader(source.read_text(encoding="utf-8").splitlines())
         if row["Ref"] not in ("J1", "J2")
     }
-    board, models, volume = measure(root / "P1.step")
+    board, models, volume = measure(root / "P2.step")
     print(len(fitted), len(models), board, models["U7"])
     assert len(fitted) == 295 and models.keys() == fitted.keys()
     report = {"pcb_bounds_mm": board, "board_mm3": volume, "installed": len(models), "parts": {}}

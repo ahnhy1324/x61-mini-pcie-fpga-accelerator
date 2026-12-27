@@ -1,4 +1,4 @@
-"""Screen the local U7 supply from the P1 PCB copper, using static loads only."""
+"""Screen the local U7 supply from the P2 PCB copper, using static loads only."""
 
 import json
 import sys

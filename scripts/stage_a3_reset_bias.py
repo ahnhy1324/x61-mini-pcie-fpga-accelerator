@@ -26,7 +26,7 @@ PART = "TLV4041R5DBVR"
 SHEET = "https://www.ti.com/lit/ds/symlink/tlv4041.pdf"
 IO, INPUT, SENSE, OUT = "IO_1V8", "PERST_N", "PERST_BIAS", "PERST_1V8_N"
 PG = "/debug/PG_BUF"
-REVISION = "R4.10-P1"
+REVISION = "R4.10-P2"
 BOM = {
     "R4": ("100k", "RC0402FR-07100KL"),
     "R5": ("301k", "RC0402FR-07301KL"),
@@ -99,9 +99,9 @@ def layout(b, folder):
     r.SetPath(pcb.KIID_PATH(u.GetPath().AsString().rsplit("/", 1)[0] + "/" + uid("bias/R183")))
     b.Add(r)
     for ref, x, y, angle, pin1, pin2 in [
-        ("R5", 113.245, 115.25, 180, INPUT, SENSE),
-        ("R4", 111.30, 114.74, 90, SENSE, "GND"),
-        ("R183", 110.20, 114.74, 270, IO, SENSE),
+        ("R5", 105.025, 107.34, 270, INPUT, SENSE),
+        ("R4", 104.39268, 108.778, 180, SENSE, "GND"),
+        ("R183", 103.61, 107.465, 0, IO, SENSE),
         ("C5", 102.86, 113.95, 0, IO, "GND"),
     ]:
         f = foot(ref)
@@ -124,6 +124,7 @@ def layout(b, folder):
     probe.FindPadByNumber("1").SetNet(b.FindNet("USB_AUX3V3"))
     b.Delete(old)
     b.Add(probe)
+    cc = "USB_CC_HIGH_N"
     for t in list(b.GetTracks()):
         a, e, n, l = xy(t.GetStart()), xy(t.GetEnd()), t.GetNetname(), t.GetLayer()
         hole = isinstance(t, pcb.PCB_VIA)
@@ -133,7 +134,6 @@ def layout(b, folder):
             or n == INPUT
             and l == F
             and not hole
-            and (a[0] < 105.5 or e[1] >= 115)
             or n == "GND"
             and l == F
             and a in [(103.05, 109.2125), (103.35, 109.5125), (104.83, 113.0875)]
@@ -162,7 +162,14 @@ def layout(b, folder):
             or n == PG
             and l == F
             and not hole
-            and (109 <= a[1] <= 115.65 or a == (105.05, 106.6))
+            and 104 <= a[1] <= 115.65
+            # Move the OUT1 test land to the existing U30-side via.
+            or n == cc
+            and (l == F and a[1] > 105 or l == pcb.In5_Cu and (a[0] < 108.7 or a == (108.7, 93.89375)))
+            or n == "PROGRAM_N"
+            and l == F
+            and not hole
+            and a[0] in [102.55, 102.75]
         ):
             b.Delete(t)
     # Q1 gate tap is the only remaining load on this J1 branch.
@@ -178,49 +185,12 @@ def layout(b, folder):
     via(b, OUT, 101.73, 110.58)
     draw(b, OUT, F, 0.127, (102.41, 110.05), (102.26, 110.05), (101.73, 110.58))
     draw(b, OUT, pcb.In2_Cu, 0.127, (101.73, 110.58), (102.845, 110.58), (105.125, 108.3))
-    draw(
-        b,
-        SENSE,
-        F,
-        0.127,
-        (104.31, 110.05),
-        (104.31, 109.20),
-        (104.74, 108.77),
-        (105.37, 108.77),
-        (106.575, 109.975),
-    )
-    for t in b.GetTracks():
-        if t.GetNetname() == INPUT and t.GetLayer() == F and not isinstance(t, pcb.PCB_VIA):
-            t.SetNet(new)
     via(b, "USB_AUX3V3", 101.50, 111.56, 0.39, 0.15)
     draw(b, "USB_AUX3V3", F, 0.15, (101.50, 111.56), (101.50, 111.96), (101.04, 112.42))
     draw(b, "USB_AUX3V3", pcb.In4_Cu, 0.15, (101.50, 111.56), (101.50, 113.47), (101.65, 113.62))
     via(b, "GND", 103.05, 109.2125, 0.435, 0.2)
     draw(b, "GND", pcb.B_Cu, 0.18, (102.85, 109.35), (102.9875, 109.2125), (103.05, 109.2125))
     foot("R122").SetPosition(mm((108.63, 114.2)))
-    draw(
-        b,
-        SENSE,
-        F,
-        0.127,
-        (108.58, 112.36),
-        (109.665, 113.445),
-        (109.665, 114.98),
-        (109.935, 115.25),
-        (112.735, 115.25),
-    )
-    draw(
-        b,
-        "GND",
-        F,
-        0.15,
-        (111.30, 114.23),
-        (111.63, 113.9),
-        (112.39, 113.9),
-        (112.72961, 114.23961),
-        (112.72961, 114.45933),
-    )
-    draw(b, IO, F, 0.18, (110.20, 114.23), (110.20, 114.60))
     draw(b, IO, F, 0.18, (102.41, 112.65), (102.41, 113.95))
     draw(b, "GND", F, 0.18, (103.36, 112.65), (103.36, 113.95))
     draw(
@@ -233,18 +203,141 @@ def layout(b, folder):
         (102.74567, 111.48567),
         (102.34211, 111.48567),
     )
+    # Apply the board’s existing 0.39 / 0.15 mm via geometry near the divider.
+    for t in b.GetTracks():
+        if (
+            t.GetNetname() == "PROGRAM_N"
+            and isinstance(t, pcb.PCB_VIA)
+            and xy(t.GetPosition()) == (102.55, 107.8625)
+        ):
+            t.SetWidth(pcb.FromMM(0.39))
+            t.SetDrill(pcb.FromMM(0.15))
+    for t in b.GetTracks():
+        if isinstance(t, pcb.PCB_VIA) and xy(t.GetPosition()) in [(103.88268, 108.78638), (124.70, 76.1)]:
+            t.SetWidth(pcb.FromMM(0.39))
+            t.SetDrill(pcb.FromMM(0.15))
+    for t in b.GetTracks():
+        if t.GetNetname() == cc:
+            if isinstance(t, pcb.PCB_VIA) and xy(t.GetPosition()) == (124.7, 76.1):
+                t.SetPosition(mm((124.725, 76.075)))
+            elif xy(t.GetStart()) == (124.7, 76.1):
+                t.SetStart(mm((124.725, 76.075)))
+                t.SetEnd(mm((124.725, 76.325)))
+            elif xy(t.GetEnd()) == (124.7, 76.1):
+                t.SetEnd(mm((124.725, 76.075)))
+                t.SetStart(mm((124.725, 76.325)))
+            elif xy(t.GetStart()) == (124.7, 76.35):
+                t.SetStart(mm((124.725, 76.325)))
+            elif xy(t.GetEnd()) == (124.7, 76.35):
+                t.SetEnd(mm((124.725, 76.325)))
+    for t in list(b.GetTracks()):
+        if t.GetNetname() != "VIN_PROTECTED":
+            continue
+        if isinstance(t, pcb.PCB_VIA) and xy(t.GetPosition()) == (104.15, 108.20):
+            t.SetPosition(mm((104.18, 108.155)))
+            t.SetWidth(pcb.FromMM(0.39))
+            t.SetDrill(pcb.FromMM(0.15))
+        elif t.GetLayer() == pcb.In4_Cu and xy(t.GetStart()) == (104.15, 108.2):
+            t.SetStart(mm((104.18, 108.155)))
+            t.SetEnd(mm((103.395, 108.155)))
+        elif t.GetLayer() == pcb.In4_Cu and xy(t.GetStart()) == (103.35, 108.2):
+            t.SetStart(mm((103.395, 108.155)))
+        elif t.GetLayer() == pcb.In5_Cu and xy(t.GetEnd()) == (104.15, 108.2):
+            t.SetEnd(mm((104.18, 108.155)))
+            t.SetStart(mm((104.055, 108.28)))
+        elif t.GetLayer() == pcb.In5_Cu and xy(t.GetEnd()) == (104.07, 108.28):
+            t.SetEnd(mm((104.055, 108.28)))
+        elif t.GetLayer() == pcb.B_Cu and xy(t.GetEnd()) == (104.15, 108.2):
+            b.Delete(t)
+        elif t.GetLayer() == pcb.B_Cu and xy(t.GetEnd()) == (104.225, 108.2):
+            t.SetEnd(mm((104.18, 108.155)))
+
+    for t in b.GetTracks():
+        if t.GetNetname() == "PROGRAM_N" and t.GetLayer() == pcb.In5_Cu:
+            if xy(t.GetStart()) == (103.9125, 107.8625):
+                t.SetStart(mm((103.89, 107.8625)))
+                t.SetEnd(mm((105.15, 106.6025)))
+            elif xy(t.GetEnd()) == (103.9125, 107.8625):
+                t.SetEnd(mm((103.89, 107.8625)))
+            elif xy(t.GetStart()) == (105.15, 106.625):
+                t.SetStart(mm((105.15, 106.6025)))
+    foot("TP14").SetPosition(mm((124.725, 76.075)))
+
+    foot("TP1").SetPosition(mm((102.55, 108.53)))
+    draw(b, "PROGRAM_N", F, 0.127, (102.55, 107.8625), (102.55, 108.53))
+    for t in list(b.GetDrawings()):
+        if (
+            t.GetLayer() == pcb.F_SilkS
+            and isinstance(t, pcb.PCB_SHAPE)
+            and 102 < xy(t.GetPosition())[0] < 106
+            and 105 < xy(t.GetPosition())[1] < 110
+        ):
+            b.Delete(t)
+            continue
+        if isinstance(t, pcb.PCB_TEXT) and t.GetText() == "OUT1" and t.GetLayer() == pcb.F_SilkS:
+            t.SetPosition(mm((124.97, 74.0)))
+            t.SetTextSize(mm((0.55, 0.8)))
+            t.SetTextThickness(pcb.FromMM(0.10))
+        if isinstance(t, pcb.PCB_TEXT) and t.GetText() == "PRG" and t.GetLayer() == pcb.F_SilkS:
+            t.SetTextSize(mm((0.55, 0.80)))
+            t.SetTextThickness(pcb.FromMM(0.10))
+            t.SetPosition(mm((101.18, 109.98)))
+            t.SetTextAngle(pcb.EDA_ANGLE(0, pcb.DEGREES_T))
+    draw(b, IO, F, 0.15, (101.50, 107.37), (103.005, 107.37), (103.10, 107.465))
+    draw(
+        b,
+        SENSE,
+        F,
+        0.127,
+        (104.31, 110.05),
+        (104.31, 109.37068),
+        (104.90268, 108.778),
+        (104.90268, 107.97232),
+        (105.025, 107.85),
+    )
+    draw(b, SENSE, F, 0.127, (104.12, 107.465), (104.64, 107.465), (105.025, 107.85))
+    draw(
+        b,
+        INPUT,
+        F,
+        0.127,
+        (113.825, 115.25),
+        (109.935, 115.25),
+        (109.665, 114.98),
+        (109.665, 113.445),
+        (108.58, 112.36),
+        (108.58, 110.93),
+        (107.625, 109.975),
+        (106.575, 109.975),
+        (105.63, 109.03),
+        (105.63, 107.16),
+        (105.30, 106.83),
+        (105.025, 106.83),
+    )
+    via(b, PG, 100.85, 108.20, 0.39, 0.15)
+    draw(
+        b,
+        PG,
+        pcb.In2_Cu,
+        0.127,
+        (106.3, 104.65),
+        (105.9, 105.05),
+        (102.72, 105.05),
+        (102.38, 105.39),
+        (101.90, 105.39),
+        (100.85, 106.44),
+        (100.85, 108.20),
+    )
     draw(
         b,
         PG,
         F,
-        0.125,
-        (106.25, 106.60),
-        (104.97, 106.60),
-        (103.462, 108.108),
-        (103.462, 110.428),
-        (102.89, 111.00),
-        (102.09, 111.00),
-        (101.915, 111.175),
+        0.127,
+        (100.85, 108.20),
+        (100.85, 109.17),
+        (101.26, 109.58),
+        (101.26, 110.71),
+        (101.915, 111.365),
         (101.915, 114.265),
         (102.88, 115.23),
         (103.43, 115.23),
@@ -338,7 +431,7 @@ def schematic(folder, b):
             s = update_lib(s, "")
         else:
             assert s.count("NTC-RAMP-R4.10") == 1
-            s = s.replace("NTC-RAMP-R4.10", "NTC-RAMP-" + REVISION)
+            s = s.replace("NTC-RAMP-R4.10", REVISION)
         if file.stem == "x61_accel":
             s = update_lib(s, "x61_hw:")
             a = s.index('(symbol (lib_id "x61_hw:74AUP1G07GW_PERST")')

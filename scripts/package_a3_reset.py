@@ -1,4 +1,4 @@
-"""Create and audit an isolated P1 engineering archive. Run in KiCad Python."""
+"""Create and audit an isolated P2 engineering archive. Run in KiCad Python."""
 
 import io
 import json
@@ -92,10 +92,10 @@ def prepare(root, cli):
     for name in (src / "CAM").iterdir():
         if name.suffix in (".gbr", ".gbrjob", ".drl"):
             files["CAM/" + name.name] = name.read_bytes()
-    files["Drawings/P1.pdf"] = (src / "A3-NTC-C24-trial.pdf").read_bytes()
+    files["Drawings/P2.pdf"] = (src / "A3-NTC-C24-trial.pdf").read_bytes()
     for side in ["top", "bottom"]:
         files["Drawings/" + side + ".png"] = (root / (side + ".png")).read_bytes()
-    files["Assembly/P1.step"] = (root / "P1.step").read_bytes()
+    files["Assembly/P2.step"] = (root / "P2.step").read_bytes()
     files["Checks/step.json"] = (root / "step.json").read_bytes()
     d = json.loads(files["Checks/drc.json"])
     e = json.loads(files["Checks/erc.json"])["sheets"]
@@ -142,8 +142,8 @@ def prepare(root, cli):
             {"Reference": ref, "Value": val, "Footprint": fp, "MPN": mpn, "Manufacturer": maker, "Qty": 1}
         )
     assert not {"R1", "R2"}.intersection(cpl) and parts["U7"][2] == PART
-    files["Assembly/P1-BOM.csv"] = csv_text(bom)
-    files["Assembly/P1-CPL.csv"] = csv_text([cpl[k] for k in sorted(cpl)])
+    files["Assembly/P2-BOM.csv"] = csv_text(bom)
+    files["Assembly/P2-CPL.csv"] = csv_text([cpl[k] for k in sorted(cpl)])
     files["Assembly/Excluded.csv"] = csv_text(
         [
             {"Ref": k, "Value": parts[k][0], "DNP": b.FindFootprintByReference(k).IsDNP()}
@@ -170,12 +170,12 @@ def prepare(root, cli):
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     test = bare_board_test(files)
     del files["CAM/A3-60R.ipc"]
-    files["CAM/P1.ipc"] = test["CAM/A3-60R.ipc"]
+    files["CAM/P2.ipc"] = test["CAM/A3-60R.ipc"]
     files["Checks/bare-board-test.json"] = test["Checks/A3-bare-board-test.json"]
     stencil, paste = stencil_geometry(files, vip, list(cpl.values()))
     files["Checks/stencil.json"] = dump(stencil)
     for k, v in paste.items():
-        files["Assembly/Stencil-Review/" + k.replace("A3-NTC", "P1")] = v
+        files["Assembly/Stencil-Review/" + k.replace("A3-NTC", "P2")] = v
     sources = [Path(f"build/a3-ntc-ball-audit/lattice-{n}.csv") for n in (50490, 50488, 52309)]
     balls = audit(root / PCB, src / "net.xml", sources)
     files["Checks/reset.json"] = dump(evaluate(parts, nets))
@@ -199,7 +199,7 @@ def prepare(root, cli):
             "Hardware/Card",
             "x61_accel",
             "Checks/net.xml",
-            "Assembly/P1-CPL.csv",
+            "Assembly/P2-CPL.csv",
         )
         bench = checked_release(
             Path(temp) / "bench",
@@ -214,8 +214,11 @@ def prepare(root, cli):
         files["Checks/B1.12.json"] = dump(ports)
     with ZipFile(root / "check.zip") as z:
         balls["CAM"] = check_ntc_cam(z, balls["balls"])
-        report["cam_review"], files["Drawings/P1.svg"] = inspect(z, report)
+        report["cam_review"], files["Drawings/P2.svg"] = inspect(z, report)
         contacts, copper = recover(z)
+        from check_a3_reset_cap import run
+
+        files["Checks/cap.json"] = dump(run(z))
     print(balls["CAM"], flush=True)
     files["Checks/U1.json"] = dump({k: v for k, v in balls.items() if not k.endswith("_sha256")})
     print(len(contacts), copper["conductors"], copper["barrel_contacts"], faults(contacts), flush=True)
@@ -229,9 +232,9 @@ def prepare(root, cli):
     files["Checks/thermal-capture.csv"] = (",".join(NTC_COLUMNS) + "\n").encode()
     files["Checks/thermal-waveform.csv"] = (",".join(NTC_WAVEFORM_COLUMNS) + "\n").encode()
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()
-    files["README.md"] = Path("docs/manufacturing/a3-reset-p1.md").read_bytes()
+    files["README.md"] = Path("docs/manufacturing/a3-reset-p2.md").read_bytes()
     assert "u7_max_V" in json.loads(files["Checks/local.json"])["fine"]["cases"][0]
-    save(root / "P1.zip", files)
+    save(root / "P2.zip", files)
 
 
 if __name__ == "__main__":

@@ -104,21 +104,21 @@ def write_index(data):
     data['bench12'] = proof['comparison']
     sheet_index = read(REVIEW / 'data/schematics.json')
     ntc_dir = REVIEW / 'a3-ntc-push-pull'
-    with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4-P1.zip') as p1:
-        report = json.loads(p1.read('Checks/CAM.json'))
-        if (report['pcb_revision'],report['net_count'],report['installed'],report['opens'],report['shorts']) != ('R4.10-P1',435,295,0,0):
-            raise ValueError('Check the P1 assembly and CAM')
-        if p1.read('README.md') != (ROOT/'docs/manufacturing/a3-reset-p1.md').read_bytes():
-            raise ValueError('Refresh P1 engineering notes')
-        for member,suffix in [('P1.svg','.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
-            if p1.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4-P1'+suffix)).read_bytes():
-                raise ValueError('Refresh P1 '+member)
-        local = json.loads(p1.read('Checks/local.json'))['fine']['cases']
-        data['resetP1'] = dict(dc=json.loads(p1.read('Checks/reset.json')),
+    with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4-P2.zip') as p2:
+        report = json.loads(p2.read('Checks/CAM.json'))
+        if (report['pcb_revision'],report['net_count'],report['installed'],report['opens'],report['shorts']) != ('R4.10-P2',435,295,0,0):
+            raise ValueError('Check the P2 assembly and CAM')
+        if p2.read('README.md') != (ROOT/'docs/manufacturing/a3-reset-p2.md').read_bytes():
+            raise ValueError('Refresh P2 engineering notes')
+        for member,suffix in [('P2.svg','.svg'),('top.png','-top.png'),('bottom.png','-bottom.png')]:
+            if p2.read('Drawings/'+member) != (ntc_dir/('A3-NTC-RAMP-R4-P2'+suffix)).read_bytes():
+                raise ValueError('Refresh P2 '+member)
+        local = json.loads(p2.read('Checks/local.json'))['fine']['cases']
+        data['resetP2'] = dict(dc=json.loads(p2.read('Checks/reset.json')),
                                minimum={str(n): min(r['u7_min_V'] for r in local if r['io_mA']==n) for n in (100,200)})
-        rework = json.loads(p1.read('Checks/thermal.json'))
+        rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):
-            raise ValueError('Check the P1 R173 option')
+            raise ValueError('Check the P2 R173 option')
 
     layers = ['F.Cu', *(f'In{i}.Cu' for i in range(1, 7)), 'B.Cu', 'F.Mask', 'B.Mask',
               'F.Paste', 'B.Paste', 'F.Silkscreen', 'B.Silkscreen', 'Edge.Cuts']

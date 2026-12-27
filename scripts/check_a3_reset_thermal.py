@@ -1,4 +1,4 @@
-"""Verify on the P1 netlist that the thermal option requires only R173 rework."""
+"""Verify on the P2 netlist that the thermal option requires only R173 rework."""
 
 import csv
 import json

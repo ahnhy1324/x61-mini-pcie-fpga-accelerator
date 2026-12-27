@@ -1,4 +1,4 @@
-"""PERST bias and step response bounds for P1. No field qualification inferred."""
+"""PERST bias and step response bounds for P2. No field qualification inferred."""
 
 import itertools
 import math
@@ -12,13 +12,17 @@ def evaluate(parts, nodes):
     assert nodes["/power/FB_U4"] == {("R6", "2"), ("R7", "1"), ("R138", "1"), ("U4", "3"), ("C6", "2")}
     assert {("R7", "2"), ("R138", "2")} <= nodes["GND"]
     # R6 10 ppm and R7 5 ppm with a 100 K excursion, U4 PWM incl 50 nA FB.
+    # R138 is the 0201 RC series. Use 1% initial + 200 ppm/K over 100 K,
+    # rounded outwards to include their product. R4/R5/R183 are 0402.
+    assert parts["R138"][2] == "RC0201FR-07523KL"
+    trim_low, trim_high = 523 * 0.969, 523 * 1.031
     tune = [
         v * (1 + a / b + a / trim) + a * i
         for v, a, b, trim, i in itertools.product(
             [0.594, 0.606],
             [20.5 * 0.998, 20.5 * 1.002],
             [10 * 0.9994, 10 * 1.0006],
-            [523 * 0.979, 523 * 1.021],
+            [trim_low, trim_high],
             [-0.00005, 0.00005],
         )
     ]
@@ -56,7 +60,7 @@ def evaluate(parts, nodes):
                 for start, end, th in ((3.6, 0.8, 0.4704), (-0.5, 2.0, 0.510)):
                     ns = z * cap * math.log((sense(start) - sense(end)) / (th - sense(end)))
                     steps.append((cap, "assert" if start > end else "release", ns))
-        bleed = 20.5 * 1.002 + 1 / (1 / (10 * 1.0006) + 1 / (523 * 1.021))
+        bleed = 20.5 * 1.002 + 1 / (1 / (10 * 1.0006) + 1 / trim_high)
         for sink in (0, bleed):
             for pin in (-0.5, 0.0, 3.3, 3.6):
                 node = ((pin + g) / a + leak / 1000) / (1 / a + 1 / b + 1 / (c + sink))
@@ -83,6 +87,7 @@ def evaluate(parts, nodes):
         "corners": len(rows),
         "input_bias_assumed_nA": 25,
         "resistors_percent": 2.1,
+        "R138_percent": 3.1,
         "R4_GND_mV": 0.1,
         "contact_GND_mV": 5,
         "U7_supply_V": [1.8, 1.89],

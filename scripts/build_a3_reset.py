@@ -1,4 +1,4 @@
-"""Rebuild P1 with KiCad 9 Python and an Open Cascade interpreter."""
+"""Rebuild P2 with KiCad 9 Python and an Open Cascade interpreter."""
 
 import argparse
 import os
@@ -9,18 +9,18 @@ from zipfile import ZipFile
 
 from extract_x61_slot import CARD
 
-ART = CARD.with_name("A3-NTC-RAMP-R4-P1")
+ART = CARD.with_name("A3-NTC-RAMP-R4-P2")
 STEM = "Hardware/Card/x61_accel"
 
 
 def publish(root):
-    data = (root / "P1.zip").read_bytes()
-    with ZipFile(root / "P1.zip") as z:
+    data = (root / "P2.zip").read_bytes()
+    with ZipFile(root / "P2.zip") as z:
         assert (
             z.testzip() is None
-            and z.read("README.md") == Path("docs/manufacturing/a3-reset-p1.md").read_bytes()
+            and z.read("README.md") == Path("docs/manufacturing/a3-reset-p2.md").read_bytes()
         )
-        for name, suffix in (("P1.svg", ".svg"), ("top.png", "-top.png"), ("bottom.png", "-bottom.png")):
+        for name, suffix in (("P2.svg", ".svg"), ("top.png", "-top.png"), ("bottom.png", "-bottom.png")):
             Path(str(ART) + suffix).write_bytes(z.read("Drawings/" + name))
     Path(str(ART) + ".zip").write_bytes(data)
 
@@ -70,7 +70,7 @@ def rebuild(root, cli, step_python):
             "--no-dnp",
             "--subst-models",
             "-o",
-            root / "P1.step",
+            root / "P2.step",
             pcb,
         ],
         check=True,

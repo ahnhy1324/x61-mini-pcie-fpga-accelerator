@@ -1,4 +1,4 @@
-"""P1 visual inspection from CAM artwork. Top view in PCB coordinates."""
+"""P2 visual inspection from CAM artwork. Top view in PCB coordinates."""
 
 import math
 from collections import defaultdict
@@ -37,7 +37,16 @@ def inspect(z, report):
     stats = {
         "nearest_top_mm": {
             n: round(near.distance(union_all(groups[n])), 6)
-            for n in ("SPI_IO3", "SPI_IO2", "/HOST_RX_P", "/configuration/SPI_CLK", "USB_JTAG_OE_N")
+            for n in (
+                "SPI_IO3",
+                "SPI_IO2",
+                "/HOST_RX_P",
+                "/configuration/SPI_CLK",
+                "USB_JTAG_OE_N",
+                "/debug/DONE_BUF",
+                "VIN_PROTECTED",
+                "IO_OK",
+            )
         }
     }
     for n, shapes in groups.items():
@@ -104,9 +113,9 @@ def inspect(z, report):
         (107, 458, "1"),
         (127, 550, "C5"),
         (30, 428, "TP13"),
-        (375, 609, "R183"),
-        (463, 609, "R4"),
-        (526, 609, "R5"),
+        (134, 228, "R183"),
+        (165, 292, "R4"),
+        (254, 246, "R5"),
         (577, 772, "J1.22"),
         (313, 550, "R122"),
     ]:
@@ -115,7 +124,7 @@ def inspect(z, report):
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 822" width="1210" height="822" '
         'font-family="Malgun Gothic, sans-serif"><rect width="1210" height="822" fill="#0c2234"/>'
     )
-    label(32, 44, "A3    /    R4.10-P1      리셋 신호와 부품 배치", 25, "#ffffff", 700)
+    label(32, 44, "A3    /    R4.10-P2      리셋 신호와 부품 배치", 25, "#ffffff", 700)
     label(
         32,
         71,
@@ -132,7 +141,7 @@ def inspect(z, report):
         (469, "−0.5 ~ 0.8 V     리셋 유지"),
         (505, "2.0 ~ 3.6 V       리셋 해제"),
         (541, "호스트 분리      리셋 유지 · 전원 정상 시"),
-        (629, "SPI_IO3까지 최단 거리  0.282 mm"),
+        (629, f"SPI_IO3까지 최단 거리  {stats['nearest_top_mm']['SPI_IO3']:.3f} mm"),
         (666, "감지선과 입력 용량은 실측 필요"),
         (705, "R5의 2번 패드에 일반 수동 프로브 사용 금지"),
     ]:
