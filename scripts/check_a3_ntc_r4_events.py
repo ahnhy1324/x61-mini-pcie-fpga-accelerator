@@ -1,4 +1,4 @@
-"""Cross-check B1.12 reset and R4.7 configuration markers against the actual synchronized cold-start capture."""
+"""Cross-check B1.12 reset and R4.8 configuration markers against the actual synchronized cold-start capture."""
 
 import argparse
 import csv
@@ -35,7 +35,7 @@ FIELDS = [
 def assess(row, capture):
     """All channels on the same timebase. Keep the 100 ms design target distinct from actual PERST."""
     if set(row) != set(FIELDS) or any(row[k] is None for k in FIELDS):
-        raise ValueError("Invalid R4.7 event columns")
+        raise ValueError("Invalid R4.8 event columns")
     if not row["source_trace"].strip() or not row["capture_csv"].strip():
         raise ValueError(
             "Provide both the original scope trace name and capture CSV name"

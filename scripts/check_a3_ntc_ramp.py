@@ -129,7 +129,7 @@ def main(path):
     ports = read("a3-ntc-aux-ports")
     trim = 348000 if r4 else 316000
     slot, builds, stats = settings(trim, 332000)
-    report = {"revision": "NTC-RAMP-R4.7" if r4 else "NTC-RAMP-R2", "limits": stats}
+    report = {"revision": "NTC-RAMP-R4.8" if r4 else "NTC-RAMP-R2", "limits": stats}
     report["startup"] = startup(path, nets, parts, ramp=True)
     copper = json.loads((path / "trial-input.json").read_bytes())
     report["input"] = operating_points(slot, builds, copper)

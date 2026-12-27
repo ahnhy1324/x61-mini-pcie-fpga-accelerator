@@ -220,17 +220,6 @@
       "basis": "STEP bounds"
     },
     {
-      "ref": "R171",
-      "face": "bottom",
-      "x0_mm": 110.25,
-      "x1_mm": 111.25,
-      "s0_mm": 5.98,
-      "s1_mm": 6.48,
-      "projection_from_laminate_mm": 0.435,
-      "inspection_gap_from_laminate_mm": 0.635,
-      "basis": "STEP bounds"
-    },
-    {
       "ref": "R22",
       "face": "bottom",
       "x0_mm": 100.7375,
@@ -2642,10 +2631,21 @@
     {
       "ref": "R25",
       "face": "top",
-      "x0_mm": 112.51,
-      "x1_mm": 113.51,
-      "s0_mm": 8.115,
-      "s1_mm": 8.615,
+      "x0_mm": 112.565,
+      "x1_mm": 113.565,
+      "s0_mm": 8.385,
+      "s1_mm": 8.885,
+      "projection_from_laminate_mm": 0.435,
+      "inspection_gap_from_laminate_mm": 0.635,
+      "basis": "STEP bounds"
+    },
+    {
+      "ref": "R171",
+      "face": "top",
+      "x0_mm": 111.35,
+      "x1_mm": 111.85,
+      "s0_mm": 8.39,
+      "s1_mm": 9.39,
       "projection_from_laminate_mm": 0.435,
       "inspection_gap_from_laminate_mm": 0.635,
       "basis": "STEP bounds"
@@ -3654,7 +3654,7 @@
       75.47
     ]
   ],
-  "revision": "A3 NTC R4.7",
+  "revision": "A3 NTC R4.8",
   "probe_revision": "M1.1",
   "assembly": {
     "source_rfq": "A3-NTC-RAMP-R4.zip",
@@ -3737,8 +3737,8 @@
               "R170"
             ],
             [
-              5.98,
-              "R171"
+              6.02,
+              "U22"
             ]
           ],
           "inside_spec": [],
@@ -3778,8 +3778,8 @@
               "R170"
             ],
             [
-              5.765,
-              "R171"
+              5.775,
+              "U22"
             ]
           ],
           "inside_spec": [],

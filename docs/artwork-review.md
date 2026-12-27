@@ -1,6 +1,6 @@
 # Gerber·아트워크 검토 — A3 / B1
 
-[현재 카드 R4.7](manufacturing/a3-ntc-r4.md)는 8층, [B1.12](manufacturing/b1-12-mini-delay.md)는 4층입니다. R4.7의 U1 동박·마스크·페이스트 각각 381개, U46 각 10개를 확인했습니다. 홀 657개와 비아 651개 중 충전·평탄화·도금 대상 191개를 확인했습니다. [커패시터 패드 226개·스텐실 개구 224개](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg)를 대조했습니다. [구리 영역과 접지 변경](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg)
+[현재 카드 R4.8](manufacturing/a3-ntc-r4.md)는 8층, [B1.12](manufacturing/b1-12-mini-delay.md)는 4층입니다. R4.8의 U1 동박·마스크·페이스트 각각 381개, U46 각 10개를 확인했습니다. 홀 657개와 비아 651개 중 충전·평탄화·도금 대상 190개를 확인했습니다. [커패시터 패드 226개·스텐실 개구 224개](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg)를 대조했습니다. [구리 영역과 접지 변경](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg) · [R171과 U6.2의 공용 비아 검토](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-io1.svg)
 
 ## 이전 60 Ω 카드와 B1.9
 

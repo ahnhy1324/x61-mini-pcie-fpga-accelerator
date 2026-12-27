@@ -1,4 +1,4 @@
-"""Cross-check assembled A3 R4.7 against M1.1 and generate host inspection files."""
+"""Cross-check assembled A3 R4.8 against M1.1 and generate host inspection files."""
 
 import argparse
 import json
@@ -72,7 +72,7 @@ def build(kicad_python):
         data = folder / "fit.json"
         q = analyze(kicad_python, data, engineering_package=CARD)
         report = examine(folder, CARD, data)
-        report["revision"] = "A3 NTC R4.7"
+        report["revision"] = "A3 NTC R4.8"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))[
             "revision"
         ]
@@ -106,8 +106,8 @@ def build(kicad_python):
         (FOLDER / (BASE + "-fit.svg")).write_text(
             render(report), encoding="utf-8", newline="\n"
         )
-        write_stations(ROOT / "docs/manufacturing/a3-ntc-r47-clearance.csv", report)
-        (ROOT / "docs/data/a3-ntc-r47-fit.json").write_text(
+        write_stations(ROOT / "docs/manufacturing/a3-ntc-r4-clearance.csv", report)
+        (ROOT / "docs/data/a3-ntc-r4-fit.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
         print(

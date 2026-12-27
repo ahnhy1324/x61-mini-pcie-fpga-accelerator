@@ -101,8 +101,8 @@ class Assembly(unittest.TestCase):
         self.assertEqual(cam["planes"]["ground_missing_outside_launch_mm"], 0)
         self.assertEqual(cam["unchanged_high_speed"], 188)
         self.assertEqual(art["reflowed_signal_flashes_C1_C4"], 8)
-        self.assertEqual(len(vias), 191)
-        for target in ("F.Cu R25.2", "B.Cu U6.2", "B.Cu R23.1", "B.Cu U22.7"):
+        self.assertEqual(len(vias), 190)
+        for target in ("F.Cu R25.2", "B.Cu U6.2 / F.Cu R171.2", "B.Cu R23.1", "B.Cu U22.7"):
             self.assertIn(target, [r["SMT lands"] for r in vias])
         self.assertIn("F.Cu R113.2", [r["SMT lands"] for r in vias])
         self.assertIn("B.Cu C44.2", [r["SMT lands"] for r in vias])
@@ -121,6 +121,38 @@ class Assembly(unittest.TestCase):
         self.assertGreater(grid["4"]["min_room_mV"], 2.7)
         self.assertGreater(parts["C23_sensitivity_uF"], parts["C23_screen_min_uF"])
 
+    def test_shared_io1_barrel_and_stencil(self):
+        with ZipFile(R4) as z:
+            d = json.loads(z.read("Checks/R4-io1.json"))
+            holes = {
+                (float(r["CAD x mm"]), float(r["CAD y mm"])): r
+                for r in csv.DictReader(StringIO(z.read("Checks/RAMP-vias.csv").decode()))
+            }
+            self.assertEqual(
+                z.read("Drawings/R4-io1.svg"), R4.with_name("A3-NTC-RAMP-R4-io1.svg").read_bytes()
+            )
+        self.assertEqual(d["branch_mm"], [8.429188, 0])
+        self.assertEqual((d["via_layers"], d["nominal_bore_mm"], d["via_copper_mm"]), (8, 0.15, 0.39))
+        self.assertEqual(d["shared_via_xy_mm"], [111.6, 111.55])
+        self.assertEqual(len(d["lands"]), 14)
+        for pos, name, gap in [
+            ((111.6, 111.55), "/configuration/SPI_IO1", 0.25449),
+            ((112.5, 112.45), "SPI_IO2", 0.244),
+        ]:
+            hole = holes[pos]
+            self.assertEqual((hole["net"], hole["Type VII"]), (name, "True"))
+            self.assertGreaterEqual(float(hole["gap + 32um"]), gap)
+            self.assertAlmostEqual(float(hole["ring + 32um"]) - 0.020, 0.084)
+        for ref, side in (("R171.2", "F"), ("U6.2", "B")):
+            pad = d["lands"][ref]
+            self.assertEqual(pad["side"], side)
+            self.assertGreaterEqual(pad["nominal_hole_edge_to_pad_edge_mm"], 0.075)
+        for pad in d["lands"].values():
+            for opening in ("Mask", "Paste", "Stencil"):
+                self.assertEqual(pad[opening + "_mm2"], pad["Cu_mm2"])
+        self.assertGreaterEqual(d["R4.8_mm"]["F IO_1V8 / HOST_RX_N"], 0.2775)
+        self.assertGreaterEqual(d["R4.8_mm"]["F SPI_IO1 / SPI_IO2"], 0.1949)
+
     def test_configuration_cam_and_read_timing(self):
         with ZipFile(R4) as z:
             data = json.loads(z.read("Checks/R4-spi.json"))
@@ -133,11 +165,11 @@ class Assembly(unittest.TestCase):
                     z.read(f"Drawings/spi-{side}.png"),
                     R4.with_name(f"A3-NTC-RAMP-R4-spi-{side}.png").read_bytes(),
                 )
-        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "R120", "R22", "R23", "R25", "R26", "U47"])
+        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "R120", "R171", "R22", "R23", "R25", "R26", "U47"])
         self.assertEqual(lands["PTH_changes"], data["holes"])
         self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
-        a, b = data["R4.2"], data["R4.7"]
-        self.assertEqual((b["vias"], b["segments"]), (14, 82))
+        a, b = data["R4.2"], data["R4.8"]
+        self.assertEqual((b["vias"], b["segments"]), (14, 76))
         cs = b["nets"]["SPI_CS_N"]
         self.assertEqual(cs["count"], 3)
         self.assertLess(cs["mm"], 13.1)
@@ -146,7 +178,7 @@ class Assembly(unittest.TestCase):
         self.assertLess(sum((x - y) ** 2 for x, y in zip(pull[1:], flash[1:], strict=True)), 1.65**2)
         self.assertAlmostEqual(data["CS_pad_distance_mm"], 1.628, places=3)
         for layer in ("Cu", "Mask", "Paste"):
-            for pin, gap in (("1", 0.1715), ("2", 0.1775)):
+            for pin, gap in (("1", 0.781), ("2", 0.980664)):
                 self.assertAlmostEqual(data["IO1_to_R23_mm"][f"B.{layer}_R23.{pin}"], gap)
         self.assertLess(b["mm"], 0.4 * a["mm"])
         for n, row in b["nets"].items():
@@ -209,11 +241,11 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.7")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.8")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.7")
+        self.assertEqual(report["pcb_revision"], "R4.8")
         self.assertEqual(report["drills"]["count"], 657)
         self.assertEqual(report["planes"]["windows"], 61)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
@@ -222,7 +254,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(trace["raw_centerline_without_plane_mm"], 0)
         self.assertLess(trace["trace_length_mm"], 1.0)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.7"]
+        new = result["R4.8"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)

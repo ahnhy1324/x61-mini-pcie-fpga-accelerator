@@ -1,12 +1,12 @@
 # A3 하드웨어·PCB 검토 결과
 
-**최신 설계는 [A3 NTC-RAMP R4.7](manufacturing/a3-ntc-r4.md)다.** R4.5와 비교해 R183·R184 대신 U47과 C174를 넣고 C172를 100 pF로 바꿨다. R4.6 이후 R22·R120과 도금홀 한 곳도 옮겼다. [삽입부 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-edge.svg)와 [기구 검토](a3-x61-fit.md)를 확인한다. C144 220 pF와 C173 10 nF는 그대로다. 294개 실장, 434개 넷과 [시작 전류·기준면·열 보호 검증](validation-results.md)을 확인한다. 아래의 초도 견적은 U46이 없는 286개 실장판에만 적용한다.
+**최신 설계는 [A3 NTC-RAMP R4.8](manufacturing/a3-ntc-r4.md)다.** R4.5와 비교해 R183·R184 대신 U47과 C174를 넣고 C172를 100 pF로 바꿨다. R4.7에서 R22·R120과 도금홀 한 곳, R4.8에서 R171·R25와 도금홀 두 곳을 옮겼다. [삽입부 전후 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-edge.svg)와 [기구 검토](a3-x61-fit.md)를 확인한다. C144 220 pF와 C173 10 nF는 그대로다. 294개 실장, 434개 넷과 [시작 전류·기준면·열 보호 검증](validation-results.md)을 확인한다. 아래의 초도 견적은 U46이 없는 286개 실장판에만 적용한다.
 
-## R4.7 배포본 재검사
+## R4.8 배포본 재검사
 
 [현재 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-U1.json`과 `Checks/RAMP-checks.json`은 이 조립에 대한 결과다. 아래 견적판의 429개 넷과 구별한다.
 
-| 검토 항목 | R4.7 결과 |
+| 검토 항목 | R4.8 결과 |
 |---|---|
 | P0 JTAG·USB | U16 전후 분리와 R59 경유, R45 양쪽의 VBUS 분리를 다시 확인했다. [TI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)에 따라 1.5 A와 3 A 모두 LOW인 OUT1을 유지했다. |
 | P0 제조 도형 | 동박·마스크·페이스트의 U1 볼 381개씩과 655개 도금 홀·슬롯 및 2개 비도금 홀을 대조했다. 거버 복원 단선·단락은 0건이다. [폭·각도 검토](a3-track-angle-review.md)와 [패드 비교](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg)를 참조한다. |

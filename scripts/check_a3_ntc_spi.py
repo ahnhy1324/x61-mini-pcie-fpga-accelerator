@@ -54,7 +54,8 @@ def drill_changes(old, new):
 
     a, b = holes(old), holes(new)
     gone = [
-        (103.25, 114.225),  # R4.7 moves the USB_JTAG_OE_N via away from R120.
+        (112.50, 112.585),
+        (103.25, 114.225),  # R4.7 moved the USB_JTAG_OE_N via away from R120.
         (103.22, 104.08, 0.2),
         (113.487, 110.48, 0.2),  # R4.2 drill file has 1 um resolution.
         (101.95, 115.525),
@@ -69,7 +70,7 @@ def drill_changes(old, new):
         (112.85, 111.65),
         (127.5, 102.51, 0.2),
     ]
-    added = [(103.25, 114.182), (113.685, 110.32, 0.2), (108.04, 111.25), (112.892, 111.632), (107.225, 107.8), (111.35, 111.55)]
+    added = [(103.25, 114.182), (113.685, 110.32, 0.2), (108.04, 111.25), (112.892, 111.632), (107.225, 107.8), (111.60, 111.55), (112.5, 112.45)]
     assert a - b == Counter(bore(*v) for v in gone) and b - a == Counter(bore(*v) for v in added)
     return {
         "unchanged": (a & b).total(),
@@ -223,7 +224,7 @@ def diagram(before, after):
 
     label(28, 42, "FPGA 구성 플래시   /   배선과 풀업 저항 위치", 26, weight=700)
     label(1328, 40, "Gerber X2    ·    같은 축척    ·    상면에서 본 8층 중첩", 17, anchor="end")
-    for x, rev, nets in ((24, "R4.2", before), (696, "R4.7", after)):
+    for x, rev, nets in ((24, "R4.2", before), (696, "R4.8", after)):
         s = summary(nets)
         svg.append(f'<rect x="{x}" y="69" width="640" height="463" rx="12" fill="white"/>')
         label(x + 20, 104, rev, 22, weight=700)
@@ -245,7 +246,7 @@ def diagram(before, after):
         box(105.5, 98.5, 19, 11, "#eef2f5")
         box(108, 109.95, 4, 4, "#dce5ec")
         label(x + 276, 151, "U1   /   FPGA", 17, "#536c7b", 700)
-        if rev == "R4.7":
+        if rev == "R4.8":
             label(x + 220, 389, "U6", 17, "#374f62", 700, "middle")
         paths = []
         for n, r in reversed(nets.items()):
@@ -262,8 +263,9 @@ def diagram(before, after):
                 px, py = pt(a, c)
                 svg.append(f'<rect x="{px - 4}" y="{py - 4}" width="8" height="8" rx="1.5" fill="{color}"/>')
                 ref = name.split(".")[0]
-                if ref in ("R23", "R25", "R26"):
+                if ref in ("R23", "R25", "R26") or (ref == "R171" and rev == "R4.8"):
                     dx, dy, anchor = {
+                        "R171": (15, 46, "start"),
                         "R23": (-10, -11, "end"),
                         "R25": (10, -9, "start"),
                         "R26": (-10, 16, "end"),
@@ -272,9 +274,9 @@ def diagram(before, after):
                         dx, dy, anchor = -48, 32, "end"
                     if rev == "R4.2" and ref == "R26":
                         dx, dy, anchor = 19, 28, "start"
-                    if rev == "R4.7" and ref == "R23":
+                    if rev == "R4.8" and ref == "R23":
                         dx, dy, anchor = 24, -10, "start"
-                    if rev == "R4.7" and ref == "R25":
+                    if rev == "R4.8" and ref == "R25":
                         dx, dy = 33, 5
                     label(px + dx, py + dy, ref, 16, color, 700, anchor)
             for pos in r["vias"]:
@@ -312,7 +314,7 @@ def diagram(before, after):
 
 
 def pullup_clearance(archive):
-    """Check the data trace between the two pull-up lands on the actual bottom layers."""
+    """Include both the U6.2 land and the via when measuring the clearance to R23."""
     from gerbonara import GerberFile
 
     gaps = {}
@@ -320,7 +322,7 @@ def pullup_clearance(archive):
     for layer in ("Cu", "Mask", "Paste"):
         objects = GerberFile.from_string(archive.read(f"CAM/x61_accel-B_{layer}.gbr").decode()).objects
         if layer == "Cu":
-            data = union_all([shape(o) for o in objects if isinstance(o, Line) and net(o) == D1])
+            data = union_all([shape(o) for o in objects if isinstance(o, (Line, Flash)) and net(o) == D1])
             pads = {
                 o.attrs[".P"][1]: shape(o)
                 for o in objects
@@ -335,7 +337,7 @@ def pullup_clearance(archive):
             ]
             assert len(hits) == 1 and pad.hausdorff_distance(hits[0]) < 0.001
             gap = hits[0].distance(data)
-            assert 0.15 <= gap <= 0.18, (layer, pin, gap)
+            assert gap >= 0.75, (layer, pin, gap)
             gaps[f"B.{layer}_R23.{pin}"] = round(gap, 6)
     return gaps
 
@@ -366,26 +368,17 @@ def compare(root):
         assert current["C167"]["MPN"] == "GRM1555C1H821GA01D"
         pull, flash = (b[CS]["pads"][ref] for ref in ("R23.2", "U6.1"))
         assert pull[0] == flash[0] == "B" and math.dist(pull[1:], flash[1:]) < 1.65
-        branch = [(x, y) for layer, x, y, _ in b[D1]["lines"] if layer == "B"]
-        ends = Counter(p for pair in branch for p in pair)
-        assert set(ends.values()) == {1, 2}
-        start, stop = (b[D1]["pads"][name][1:] for name in ("U6.2", "R171.2"))
-        assert {p for p, degree in ends.items() if degree == 1} == {start, stop}
+        assert not any(layer == "B" for layer, *_ in b[D1]["lines"])
+        assert b[D1]["pads"]["R171.2"] == ("F", 111.6, 111.55)
+        assert (111.6, 111.55) in b[D1]["vias"]
         length = 0
-        at = start
-        while branch:
-            link = next(pair for pair in branch if at in pair)
-            branch.remove(link)
-            length += math.dist(*link)
-            at = link[1] if at == link[0] else link[0]
-        assert at == stop
         results = {
             "IO1_branch_mm": round(length, 6),
             "IO1_U1_to_U6_planar_mm": round(b[D1]["mm"] - length, 6),
             "IO1_to_R23_mm": pullup_clearance(new),
             "CS_pad_distance_mm": math.dist(pull[1:], flash[1:]),
             "R4.2": summary(a),
-            "R4.7": summary(b),
+            "R4.8": summary(b),
             "In2_USB_MAIN_3V3_um": [lo, hi],
             "holes": holes,
             "budget": timing(b, json.loads(new.read("Checks/power-check.json"))),

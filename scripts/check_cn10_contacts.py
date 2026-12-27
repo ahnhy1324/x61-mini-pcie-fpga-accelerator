@@ -98,7 +98,7 @@ def verify_contacts(board, plots, drills, folder):
             [
                 "CN10",
                 "M1.1 conductor",
-                "A3 R4.7 net",
+                "A3 R4.8 net",
                 "Akita option",
                 "FRU",
                 "unpowered check",

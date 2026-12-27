@@ -123,8 +123,8 @@ def publish_r4(root, files, cli):
     files["Checks/R4-U1.json"] = dump({k: v for k, v in fpga.items() if not k.endswith("_sha256")})
     power = json.loads(files["Checks/power-check.json"])
     report = json.loads(files["Checks/RAMP-checks.json"])
-    assert report["pcb_revision"] == "R4.7"
-    assert power["revision"] == "NTC-RAMP-R4.7" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
+    assert report["pcb_revision"] == "R4.8"
+    assert power["revision"] == "NTC-RAMP-R4.8" and power["B1_12"]["minimum_TP10_us"] == MIN_TP10_US
     assert math.floor(power["startup"]["timer"]["CT2"]["charge_ms"][0] * 1000) == MIN_INPUT_US
     assert (
         report["net_count"] == 434 and report["installed"] == 294 and report["opens"] == report["shorts"] == 0
@@ -136,6 +136,10 @@ def publish_r4(root, files, cli):
 
     spi, files["Drawings/R4-spi.svg"] = spi_review(root)
     files["Checks/R4-spi.json"] = dump(spi)
+    from check_a3_io1 import compare as io1_compare
+    with ZipFile(root / "review.zip") as current:
+        io1, files["Drawings/R4-io1.svg"] = io1_compare(current)
+    files["Checks/R4-io1.json"] = dump(io1)
     from check_a3_ntc_precharge import verify as check_precharge
     from check_a3_ntc_r4_capture import MIN_JP1_US, MIN_PRECHARGE_US, MIN_TP33_US
 
@@ -216,9 +220,10 @@ def publish_r4(root, files, cli):
     doc = Path("docs/manufacturing/a3-ntc-r4.md")
     files[doc.as_posix()] = doc.read_bytes()
     files["README.txt"] = (
-        b"A3 NTC RAMP R4.7 engineering review only. Fabrication and assembly on hold.\n"
-        b"R4.7 moves R22, R120 and one plated hole. Do not reuse R4.6 drill files or placements. Use the new PCB. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
-        b"R23 moved to the bottom next to U6 after R4.3. Fill, planarize and cap all 191 listed vias, including R23.1 and U22.7.\n"
+        b"A3 NTC RAMP R4.8 engineering review only. Fabrication and assembly on hold.\n"
+        b"R4.8 moves R171 to the top, shifts R25 and moves two plated holes. Do not reuse older drill, stencil or placement files. Use the new PCB. C144 220 pF, C173 10 nF. Do not interchange U46 with R2. Use only these CAM, BOM and CPL files together.\n"
+        b"R23 moved to the bottom next to U6 after R4.3. Fill, planarize and cap all 190 listed vias, including R23.1, U22.7 and both faces of the shared U6.2 / R171.2 via.\n"
+        b"J3 uses 18 top stencil apertures and 4 plated shield slots without paste. Include a separate soldering and inspection step for all 4 tabs.\n"
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"Check R7 from JP1 power-on. C167 820 pF. 680 pF and 1 nF are comparisons only. Read Checks/R4-C167.json.\n"
         b"C144-C173-trial.csv is a paired laboratory rework, never a BOM. Fails at JP1 3.3165 V. See R4-timing-trial.json before use.\n"
@@ -227,7 +232,7 @@ def publish_r4(root, files, cli):
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
     )
     readback(cli, root / "review.zip", files, root)
-    from check_a3_r47_edge import compare as compare_socket
+    from check_a3_r4_edge import compare as compare_socket
     edge = compare_socket(root / "review.zip")
     files["Drawings/R4-edge.svg"] = OUT.with_name(OUT.name + "-edge.svg").read_bytes()
     files["Checks/R4-edge.json"] = dump(edge)
@@ -239,6 +244,7 @@ def publish_r4(root, files, cli):
         ("-copper.svg", "R4-copper.svg"),
         ("-lands.svg", "R4-lands.svg"),
         ("-spi.svg", "R4-spi.svg"),
+        ("-io1.svg", "R4-io1.svg"),
         ("-spi-top.png", "spi-top.png"),
         ("-spi-bottom.png", "spi-bottom.png"),
         ("-sense.svg", "R4-sense.svg"),
@@ -251,4 +257,4 @@ def publish_r4(root, files, cli):
     OUT.with_name(OUT.name + "-timing.svg").write_bytes(files["Rework/C144-C173-location.svg"])
     OUT.with_name(OUT.name + "-C167.svg").write_bytes(files["Rework/C167-location.svg"])
     OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])
-    print("R4.7", len(files), ports["A3_edge_contacts_verified"], "edge contacts")
+    print("R4.8", len(files), ports["A3_edge_contacts_verified"], "edge contacts")

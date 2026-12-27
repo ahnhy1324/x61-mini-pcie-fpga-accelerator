@@ -1,4 +1,4 @@
-"""R4.7 LFE5UM-25 bit counts and Master SPI timing. No FPGA toolchain or image required."""
+"""R4.8 LFE5UM-25 bit counts and Master SPI timing. No FPGA toolchain or image required."""
 
 from math import ceil
 

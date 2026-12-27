@@ -116,7 +116,7 @@ def design(root, files):
             ":" + positions[ref]["Package"]
         )
         if ref not in {"C17", "C18"} | (
-            {"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R182"} if r4 else set()
+            {"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else set()
         ):
             assert all(row[k] == positions[ref][k] for k in ("PosX", "PosY", "Rot", "Side")), ref
     assert {r for r in cpl if cpl[r] != positions[r]} == (lands & changed & cpl.keys()) | {
@@ -124,7 +124,7 @@ def design(root, files):
         "C18",
         "C24",
         "C147",
-    } | ({"R14", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R182"} if r4 else {"R180"})
+    } | ({"R14", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R171", "R182"} if r4 else {"R180"})
     for ref, pos in positions.items():
         value, footprint, mpn = parts[ref]
         part = board.FindFootprintByReference(ref)
@@ -333,7 +333,7 @@ def package(root):
     if stats["net_count"] == 434:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.7"
+        stats["pcb_revision"] = "R4.8"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -425,7 +425,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.7"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.8"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)

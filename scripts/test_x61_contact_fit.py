@@ -17,7 +17,25 @@ CARDS = ROOT / "review/a3-ntc-push-pull"
 class ContactFit(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.fit = json.loads((ROOT / "docs/data/a3-ntc-r47-fit.json").read_bytes())
+        cls.fit = json.loads((ROOT / "docs/data/a3-ntc-r4-fit.json").read_bytes())
+
+    def test_supplementary_checks(self):
+        report = json.loads((ROOT / "docs/data/a3-b1-m1-supplementary-drc.json").read_bytes())
+        self.assertEqual(set(report), {"A3", "B1", "M1"})
+        for board, row in report.items():
+            with ZipFile(ROOT / "review" / row["package"]) as z:
+                (name,) = (n for n in z.namelist() if n.endswith(".kicad_pro"))
+                settings = json.loads(z.read(name))["board"]["design_settings"]
+                self.assertFalse(settings.get("drc_exclusions"))
+                self.assertEqual(
+                    sorted(k for k, value in settings["rule_severities"].items() if value == "ignore"),
+                    row["enabled"],
+                )
+            self.assertEqual(row["errors"] + row["parity"] + row["unconnected"], 0)
+            self.assertEqual(len(row["warnings"]), {"A3": 2, "B1": 0, "M1": 1}[board])
+        self.assertEqual(report["A3"]["J3_top_stencil"], 18)
+        self.assertEqual(report["A3"]["J3_shield_stencil_both_faces"], 0)
+        self.assertEqual(len(report["A3"]["J3_plated_slots_mm"]), 4)
 
     def test_option_contacts(self):
         with (
@@ -52,7 +70,7 @@ class ContactFit(unittest.TestCase):
                 (probe_group,) = [v for v in pn.values() if pin in v]
                 (net,) = [k for k, v in cn.items() if pin in v]
                 self.assertEqual(
-                    row["A3 R4.7 net"],
+                    row["A3 R4.8 net"],
                     "NC" if net.startswith("unconnected-") else net.lstrip("/"),
                 )
                 if row["M1.1 conductor"] == "NC":
@@ -61,7 +79,7 @@ class ContactFit(unittest.TestCase):
                     self.assertEqual(probe_group, {pin, (row["M1.1 conductor"], "1")})
             self.assertEqual(
                 [
-                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.7 net"])
+                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.8 net"])
                     for r in rows
                     if r["Akita option"]
                 ],
@@ -80,11 +98,11 @@ class ContactFit(unittest.TestCase):
             cam = json.loads(card.read("Checks/RAMP-checks.json"))
             self.assertEqual(edge["new"]["revision"], cam["pcb_revision"])
             self.assertEqual(edge["new"]["routing"], cam["routing"])
-            self.assertEqual(edge["unchanged_holes"], 656)
+            self.assertEqual(edge["unchanged_holes"], 654)
             self.assertEqual(cam["copper"]["unprobed_islands"], 0)
             self.assertEqual([edge[k]["io_segments"] for k in ("old", "new")], [15, 5])
             self.assertEqual(edge["new"]["unmodified_fast_segments"], 188)
-            self.assertEqual(cam["routing"]["below_100um"], 228)
+            self.assertEqual(cam["routing"]["below_100um"], 226)
         self.assertEqual(fit["nearest_nonfinger_mm"]["B_Mask"], [5.795, "R120"])
         self.assertEqual(fit["nearest_nonfinger_mm"]["F_Mask"], [4.83, "R5"])
         self.assertEqual(fit["shared_gold_finger_flashes"], 52)
@@ -133,7 +151,7 @@ class ContactFit(unittest.TestCase):
                 0.20,
             )
             self.assertGreater(r["s0_mm"], 5.10 if r["face"] == "bottom" else 4.20)
-        with (ROOT / "docs/manufacturing/a3-ntc-r47-clearance.csv").open(
+        with (ROOT / "docs/manufacturing/a3-ntc-r4-clearance.csv").open(
             encoding="utf8"
         ) as stream:
             csv_rows = list(csv.DictReader(stream))

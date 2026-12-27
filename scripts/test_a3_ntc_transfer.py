@@ -1,4 +1,4 @@
-"""R4.7 quantitative hardware checks. All boot samples below are synthetic fixtures."""
+"""R4.8 quantitative hardware checks. All boot samples below are synthetic fixtures."""
 
 import csv
 import json
@@ -25,9 +25,9 @@ class Transfer(unittest.TestCase):
                 model.pop("probe_nets"), verify_pins(z.read("Checks/net.xml"))
             )
             spi = json.loads(z.read("Checks/R4-spi.json"))
-            self.assertAlmostEqual(spi["IO1_branch_mm"], 8.429188, places=5)
+            self.assertAlmostEqual(spi["IO1_branch_mm"], 0, places=5)
             self.assertAlmostEqual(
-                spi["IO1_U1_to_U6_planar_mm"] + spi["IO1_branch_mm"], 15.283961
+                spi["IO1_U1_to_U6_planar_mm"] + spi["IO1_branch_mm"], 7.104773
             )
             base = json.loads(z.read("Checks/R4-C167.json"))
             trial = json.loads(z.read("Checks/R4-timing-trial.json"))
