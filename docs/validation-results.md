@@ -1,5 +1,13 @@
 # 검증 결과
 
+## B1.14 지그와 R4.10-P2D
+
+[통합 화면](../review/index.html#b1-14) · [제조 출력 대조·전류와 접점 검토](manufacturing/b1-14-mini-por.md) · [STEP과 두께별 안착](bench-mechanical-design.md) · [전체 데이터](data/b1-14-mini-por.json)
+
+B1.14는 4층 지그다. ERC·DRC·미연결·회로도 불일치 0건이며 5개 추가 검사도 통과했다. 11개 거버와 분리 드릴을 확인했다. 실장 133개와 197개 넷은 B1.13과 같다. 거버에서 재구성한 1,015개 IPC 접점에 단선과 단락은 없었다. 5개 전원 경로 모두 구리 저항이 줄었다. 순차 충전의 계산 예는 486.5 mA지만 U5·U46 동시 충전은 581.9 mA다. B1.14로 실제 파형을 측정하기 전에는 발주하지 않는다.
+
+카드 R4.10-P2D는 8층, 435개 넷, 실장 296개다. [전원 중단 시험과 R173 변경](manufacturing/a3-reset-p2d.md)의 원래 기록은 B1.13 기준이다. B1.14 조합은 지그 ZIP에 포함한 전용 판정기를 사용한다.
+
 ## R4.10-P2C 시험판
 
 [설계와 측정 지점](manufacturing/a3-reset-p2.md) · [검사 결과가 들어 있는 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip)

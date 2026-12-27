@@ -13,7 +13,13 @@ BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
 P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
 POR = "review/b1-cem-release-timer/B1.13-MINI-POR.zip"
 P2D = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip"
+B114 = "review/b1-cem-release-timer/B1.14-MINI-POR.zip"
 ASSETS = {
+    "/review/current/B1.14.pdf": (B114, "Review/B1.14.pdf"),
+    "/review/current/B1.14.step": (B114, "Assembly/B1.14-assembly.step"),
+    "/review/current/B1.14-BOM.csv": (B114, "Assembly/BOM.csv"),
+    "/review/current/B1.14-CPL.csv": (B114, "Assembly/CPL.csv"),
+    "/review/current/B1.14-restart.csv": (B114, "Verification/B1.14-restart.csv"),
     "/review/current/P2D.pdf": (P2D, "Drawings/P2D.pdf"),
     "/review/current/P2D.step": (P2D, "Assembly/P2D.step"),
     "/review/current/P2D-BOM.csv": (P2D, "Assembly/P2D-BOM.csv"),

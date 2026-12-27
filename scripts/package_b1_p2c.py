@@ -50,17 +50,23 @@ FLASH = re.compile(
 )
 
 
+CHECKS["B1.14"] = CHECKS["B1.13"]
+PROBES["B1.14"] = PROBES["B1.13"]
+CHECKS["P2D"] = {**CHECKS["P2C"], "AUX_CT": "R184.1 C173.1 U46.9", "GND": "R4.2 U7.2 R184.2 C173.2"}
+PROBES["P2D"] = PROBES["P2C"] + " R184.1 R184.2"
+
+
 def verify(a, name):
-    bench = name in ("B1.12", "B1.13")
+    bench = name in ("B1.12", "B1.13", "B1.14")
     nets, parts = read_netlist(io.BytesIO(a.read(("Verification" if bench else "Checks") + "/net.xml")))
-    csvprefix = "Assembly/" if bench else "Assembly/P2-"
+    csvprefix = "Assembly/" if bench else "Assembly/P2D-" if name == "P2D" else "Assembly/P2-"
 
     def rows(k):
         return csv.DictReader(io.StringIO(a.read(csvprefix + k + ".csv").decode("utf-8-sig")))
 
     fitted = {r["Ref"] for r in rows("CPL")}
     bom = {r["References" if bench else "Reference"]: r["MPN"] for r in rows("BOM")}
-    if len(fitted) != (133 if bench else 295) or set(bom) != fitted:
+    if len(fitted) != (133 if bench else 296 if name == "P2D" else 295) or set(bom) != fitted:
         raise ValueError(name + " BOM/CPL population")
     values = (
         {"R69": "165k", "R1": "100k", "R2": "3.6k", "R14": "6.8k", "R32": "10k", "U23": "LTC6994IS6-1"}
@@ -69,7 +75,9 @@ def verify(a, name):
     )
     if bench and "R30" in fitted:
         raise ValueError("Unexpected 1V5")
-    if name == "B1.13":
+    if name == "P2D":
+        values.update(R184="15M", R173="57.6k", C173="10n")
+    if name in ("B1.13", "B1.14"):
         values.update(U23="LTC6995IS6-2", R69="158k", R71="18k", R29="1.01k", C12="220pF")
     for ref, value in values.items():
         if bom.get(ref) != parts[ref][2] or parts[ref][0].split()[0] != value:

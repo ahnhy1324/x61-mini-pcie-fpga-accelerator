@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[B1.14 4층 지그와 P2D 통합 검토](review/index.html#b1-14)** · [지그 KiCad·거버·드릴·STEP](review/b1-cem-release-timer/B1.14-MINI-POR.zip) · [전원 배선 전후 비교](review/b1-cem-release-timer/B1.14-copper.svg) · [측정점 확대](review/b1-cem-release-timer/B1.14-probes.svg) · [검증 결과와 시험 순서](docs/manufacturing/b1-14-mini-por.md)
+
+B1.13의 회로와 부품 배치를 유지하고 전원과 제어선을 다시 그렸습니다. 5개 전원 경로의 계산 저항은 32.5~52.5% 줄었습니다. 전원단 충전이 겹치면 500 mA를 초과할 수 있고, 3.3 V 접점 5개 중 2개가 끊기는 경우에는 U33의 허가 시점 전압 여유가 부족합니다. 실측 전까지 제작을 보류합니다.
+
 **[A3 R4.10-P2D · 기동 중 전원 차단 시험판](docs/manufacturing/a3-reset-p2d.md)** · [KiCad·PDF·STEP·CAM 묶음](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [P2C와 P2D 거버 비교](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg) · [누설 전류별 방전 계산](review/index.html#p2-restart)
 
 **열 차단점은 기존 NTC 기판의 R173만 교체해 조정할 수 있습니다.** P2D는 U46의 기동 중단에 대비해 C173과 병렬로 R184를 실장한 별도 8층 시험판입니다. P2C는 비교 기준입니다. 실측 전이며 제작은 보류합니다.
@@ -16,7 +20,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 [P2C와 B1.13 조립 및 리셋 비교](review/index.html#p2-bench) · [Mini / CEM 기구 설계](docs/bench-mechanical-design.md) · [지그 측정표와 판정 방법](docs/manufacturing/b1-13-mini-por.md) · [B1.13 설계 ZIP](review/b1-cem-release-timer/B1.13-MINI-POR.zip)
 
-**현재 지그 시험판은 B1.13입니다.** U23을 LTC6995-2로 바꾸고 R69를 출력에 연결했습니다. [리셋 경로 확대](review/b1-cem-release-timer/B1.13-Mini-por.png)에서 청록색 배선을 확인합니다. B1.12에 부품만 바꾸면 반복 리셋이 발생할 수 있습니다. 2 mV/ms에서 링크 훈련 20 ms를 뺀 계산 여유는 4.22 ms이며 1 mV/ms에서는 53.44 ms 부족합니다. 실제 Pi 링크와 전원 파형 확인 전까지 제작을 보류합니다.
+**이전 B1.13 지그와 P2C 조합입니다.** U23을 LTC6995-2로 바꾸고 R69를 출력에 연결했습니다. [리셋 경로 확대](review/b1-cem-release-timer/B1.13-Mini-por.png)에서 청록색 배선을 확인합니다. B1.12에 부품만 바꾸면 반복 리셋이 발생할 수 있습니다. 2 mV/ms에서 링크 훈련 20 ms를 뺀 계산 여유는 4.22 ms이며 1 mV/ms에서는 53.44 ms 부족합니다. 실제 Pi 링크와 전원 파형 확인 전까지 제작을 보류합니다.
 
 **현재 시험판은 P2C입니다.** C172를 220 pF로 바꾸고 U46 ON 신호를 상면 TP39로 연결했습니다. P2B에서는 C172만 교체할 수 있지만 TP39는 없습니다. C24가 0603으로 바뀌었고 C161의 비아까지 186곳을 충전·평탄화·도금합니다. C7·C11·C16 각 10 µF와 C167 560 pF는 한 세트입니다. 이전 22 µF 세 개를 유지하고 C167만 바꾸면 계산상 680.26 mA까지 올라갑니다. 지그 관리 조건의 분리 충전 추정은 R7 측정 오차 포함 487.23 mA입니다. [X61 재기동 계산](review/index.html#p2-slot)에서 저전압·고저항과 세 출력 상한을 가정하면 정지 후 복귀 여유는 +108.60 mV, 분리 충전 중 유지 여유는 +34.85 mV입니다. U5·U46 충전이 겹치면 +1.04 mV로 줄어듭니다.
 
@@ -121,7 +125,7 @@ A3 NTC와 B1.11 통합 실장의 커넥터 핀을 각각의 제조 ZIP에서 대
 
 ## 프로젝트와 문서
 
-KiCad 9에서 ZIP 전체를 풀고 [A3 R4.10-P2C](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.13 지그](review/b1-cem-release-timer/B1.13-MINI-POR.zip)의 `hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. 각 ZIP의 벡터 회로도는 카드 `Drawings/P2.pdf` 18장, 지그 `Review/B1.13.pdf` 10장입니다.
+KiCad 9에서 ZIP 전체를 풀고 [A3 R4.10-P2D](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip)의 `Hardware/Card/x61_accel.kicad_pro`와 [B1.14 지그](review/b1-cem-release-timer/B1.14-MINI-POR.zip)의 `hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pro`를 엽니다. 각 ZIP의 벡터 회로도는 카드 `Drawings/P2D.pdf` 18장, 지그 `Review/B1.14.pdf` 10장입니다.
 
 | 자료 | 내용 |
 |---|---|

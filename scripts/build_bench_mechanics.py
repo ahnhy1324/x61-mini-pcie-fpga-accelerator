@@ -561,7 +561,7 @@ def main():
                         'b1-cem-release-timer': 'B1.11'}.get(Path(CARRIER_PCB).parent.name, 'B1.2')
     if args.carrier_rfq:
         with zipfile.ZipFile(args.carrier_rfq) as source:
-            options = [rev for rev in ('B1.12', 'B1.13') if f'Assembly/{rev}-assembly.step' in source.namelist()]
+            options = [rev for rev in ('B1.12', 'B1.13', 'B1.14') if f'Assembly/{rev}-assembly.step' in source.namelist()]
             if options:
                 assert carrier_revision == 'B1.11' and args.output is not None
                 carrier_revision, = options
@@ -584,14 +584,14 @@ def main():
     if args.card_rfq:
         card_member = 'Hardware/Card/x61_accel.kicad_pcb'
         with zipfile.ZipFile(args.card_rfq) as archive:
-            step_member, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/P2.step'}
+            step_member, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/P2.step', 'Assembly/P2D.step'}
                             & set(archive.namelist()))
-            if step_member in ('Assembly/A3-NTC-assembly.step', 'Assembly/P2.step'):
-                p2 = step_member == 'Assembly/P2.step'
+            if step_member in ('Assembly/A3-NTC-assembly.step', 'Assembly/P2.step', 'Assembly/P2D.step'):
+                p2 = step_member in ('Assembly/P2.step', 'Assembly/P2D.step')
                 card_name = ('A3 '+json.loads(archive.read('Checks/CAM.json'))['pcb_revision']) if p2 else 'A3 NTC'
                 thermal_refs = ('TH1', 'U44', 'U45', 'C151', 'C169', 'C170', 'C171', 'R167',
                                 'R172', 'R173', 'R174', 'R175', 'R176', 'R177', 'R178', 'R179')
-                cpl = archive.read('Assembly/P2-CPL.csv' if p2 else 'Assembly/A3-NTC-CPL-QUOTATION.csv').decode('utf-8-sig')
+                cpl = archive.read(step_member.removesuffix('.step')+'-CPL.csv' if p2 else 'Assembly/A3-NTC-CPL-QUOTATION.csv').decode('utf-8-sig')
                 fitted_card = {row['Ref'] for row in csv.DictReader(cpl.splitlines())}
             CARD_PCB = Path(archive.extract(card_member, TMP)).resolve()
             card_step = TMP / 'card-actual.step'
@@ -609,7 +609,7 @@ def main():
         if thermal_refs:
             exported['card']['revision'] = card_name
             exported['card']['fitted_placement_count'] = len(fitted_card)
-    if carrier_revision in ('B1.12', 'B1.13') and card_name == 'A3 R4.10-P2C':
+    if carrier_revision in ('B1.12', 'B1.13', 'B1.14') and card_name in ('A3 R4.10-P2C','A3 R4.10-P2D'):
         # Selected pair, referenced to the socket model. Check the actual seat before clamping.
         MINI_SUPPORT_MM, MINI_SUPPORT_TOLERANCE_MM = 4.40, .01
     if args.carrier_rfq:
@@ -619,7 +619,7 @@ def main():
         carrier_step = TMP / 'carrier-actual.step'
         with zipfile.ZipFile(args.carrier_rfq) as archive:
             packaged_pcb = archive.read(pcb_member)
-            if args.carrier_population or carrier_revision in ('B1.12', 'B1.13'):
+            if args.carrier_population or carrier_revision in ('B1.12', 'B1.13', 'B1.14'):
                 carrier_path = Path(archive.extract(pcb_member, TMP))
                 option_datum, _ = pcb_metadata(carrier_path)
                 base_datum, _ = pcb_metadata(ROOT / CARRIER_PCB)
@@ -673,9 +673,9 @@ def main():
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
-    if carrier_revision in ('B1.10', 'B1.11', 'B1.12', 'B1.13'):
+    if carrier_revision in ('B1.10', 'B1.11', 'B1.12', 'B1.13', 'B1.14'):
         geometry_checks['underside_monitor'] = underside_monitor_checks(carrier_offset, meta)
-    if carrier_revision in ('B1.11', 'B1.12', 'B1.13'):
+    if carrier_revision in ('B1.11', 'B1.12', 'B1.13', 'B1.14'):
         geometry_checks['timer_and_options'] = b111_assembly_clearances(carrier_offset, meta)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]

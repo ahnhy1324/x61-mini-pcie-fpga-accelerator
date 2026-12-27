@@ -249,7 +249,7 @@ def prepare(folder, cli, python):
 
 def reconstruct(files):
     """Join connected copper and drilled walls without reading net attributes."""
-    from check_a3_ntc_cam_connectivity import Line, LineString, faults, recover
+    from check_a3_ntc_cam_connectivity import Flash, Line, LineString, faults, recover
 
     def inject(layer, objects, drawn):
         if layer != "F":
@@ -261,7 +261,7 @@ def reconstruct(files):
             if isinstance(x, Line) and {(x.x1, x.y1), (x.x2, x.y2)} == {(93.175, -161.525), (95.4, -159.3)}
         ]
         drawn.pop(cut)
-        pads = [(x.x, x.y) for x in objects if x.attrs.get(".P", ("",))[0] == "R70"]
+        pads = [(x.x, x.y) for x in objects if isinstance(x, Flash) and x.attrs.get(".P", ("",))[0] == "R70"]
         assert len(pads) == 2
         drawn.append(LineString(pads).buffer(0.06))
 

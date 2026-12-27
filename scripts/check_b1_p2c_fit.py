@@ -1,4 +1,4 @@
-"""Read back B1.12 or B1.13 assemblies or test TE 2041262 against the actual P2C J1 flashes."""
+"""Read back B1.12 through B1.14 assemblies or test TE 2041262 against the selected card's J1 flashes."""
 
 import argparse
 import json
@@ -94,10 +94,17 @@ def check(out):
     r = json.loads((out / "mechanics.json").read_bytes())
     xy = r["geometry_checks"]["mini_card_support_alignment"]["translation_xy_mm"]
     rev = r["carrier_revision"]
-    assert rev in ("B1.12", "B1.13")
-    bench = BENCH if rev == "B1.12" else BENCH.with_name("B1.13-MINI-POR.zip")
-    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(P2) as a, zipfile.ZipFile(bench) as b:
-        board, _ = read_step_instances(Path(a.extract("Assembly/P2.step", work)))
+    assert rev in ("B1.12", "B1.13", "B1.14")
+    bench = BENCH if rev == "B1.12" else BENCH.with_name(f"{rev}-MINI-POR.zip")
+    selected = r["input_pcbs"]["card"]
+    member = selected["assembly_step"]
+    path, expected = {
+        "A3 R4.10-P2C": (P2, "Assembly/P2.step"),
+        "A3 R4.10-P2D": (P2.with_name("A3-NTC-RAMP-R4-P2D.zip"), "Assembly/P2D.step"),
+    }[selected["revision"]]
+    assert member == expected and path.name == Path(selected["package"]).name
+    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(path) as a, zipfile.ZipFile(bench) as b:
+        board, _ = read_step_instances(Path(a.extract(member, work)))
         _, parts = read_step_instances(Path(b.extract(f"Assembly/{rev}-assembly.step", work)))
         pads = fingers(a, xy)
     socket = transform(parts["JM1"][1], (-40, 280, 13.1058))

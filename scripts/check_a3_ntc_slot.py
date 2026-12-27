@@ -141,13 +141,20 @@ def ground_budget(board, step):
     for pin in GROUND:
         q = pad("JM1", pin)
         assert q.GetNetname() == "GND"
-        leads = [
-            t
-            for t in tracks
-            if t.Type() == pcb.PCB_TRACE_T and point(q) in [pcb.ToMM(t.GetStart()), pcb.ToMM(t.GetEnd())]
-        ]
-        (track,) = leads
-        (end,) = [pt for pt in (pcb.ToMM(track.GetStart()), pcb.ToMM(track.GetEnd())) if pt != point(q)]
+        # Follow each unbranched F.Cu escape, including 45-degree bends.
+        end, used, squares = point(q), set(), 0.0
+        while end not in vias:
+            leads = [
+                t for t in tracks
+                if t.Type() == pcb.PCB_TRACE_T and t.GetLayer() == pcb.F_Cu
+                and t.m_Uuid.AsString() not in used
+                and end in (pcb.ToMM(t.GetStart()), pcb.ToMM(t.GetEnd()))
+            ]
+            (track,) = leads
+            used.add(track.m_Uuid.AsString())
+            squares += track.GetLength() / track.GetWidth()
+            (end,) = [pt for pt in (pcb.ToMM(track.GetStart()), pcb.ToMM(track.GetEnd())) if pt != end]
+        assert used
         v = vias[end]
         ids = np.flatnonzero(np.linalg.norm(coords - end, axis=1) <= 0.32)
         assert len(ids)
@@ -156,7 +163,7 @@ def ground_budget(board, step):
         voltage = lu.solve(rhs)
         assert np.max(abs(l @ voltage - rhs)) < 1e-7
         plane = voltage[ids].mean() * RHO_B / (2 * 13e-6)
-        escape = RHO_B * track.GetLength() / track.GetWidth() / (0.95 * 30e-6)
+        escape = RHO_B * squares / (0.95 * 30e-6)
         barrel = RHO_B * 0.0016 / barrel_area(v, 20e-6)
         entries[pin] = {
             "plane_mOhm": 1e3 * plane,

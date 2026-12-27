@@ -1,6 +1,29 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-## 현재 조립 · B1.13 + A3 R4.10-P2C
+## 현재 조립 · B1.14 + A3 R4.10-P2D
+
+[화면에서 받침 높이와 두께 조합 선택](../review/index.html#b1-14) · [B1.14 설계와 검증](manufacturing/b1-14-mini-por.md) · [치수와 부품 간격](../review/b1-cem-release-timer/b1-14-assembly/mechanics.json) · [핑거별 좌표 및 30개 조합](../review/b1-cem-release-timer/b1-14-assembly/fit-check.json)
+
+| JH1과 JM1 · P2D 장착 | JH2와 JC1 · CEM 외형 모형 |
+|---|---|
+| ![Mini 조립](../review/b1-cem-release-timer/b1-14-assembly/assembly-mini-oblique.png) | ![CEM 조립](../review/b1-cem-release-timer/b1-14-assembly/assembly-cem-oblique.png) |
+
+지그 133개, 카드 296개의 실장 모델을 각 ZIP의 CPL과 대조했다. Pi 5와 받침대를 포함한 조립 STEP을 새로 생성하고 다시 읽어 [Mini 3,703개](../review/b1-cem-release-timer/b1-14-assembly/mini-check.json)와 [CEM 2,846개](../review/b1-cem-release-timer/b1-14-assembly/cem-check.json) 솔리드를 검사했다. 카드의 최저 부품부터 지그 기판까지 3.065 mm, R120과 JM1 사이 1.368 mm, Ø5 mm 머리·와셔와 U30 사이 0.9462 mm다. CEM 모형은 특정 시판 카드와의 적합성을 보증하지 않는다.
+
+아래의 두께·높이 표를 이번 조립에서도 다시 계산했다. 30개 중 18개 조합에서 52개 겹침 조건을 충족했다. 두께 1.0188 mm와 지지 높이 4.40 mm는 이 조건을 충족했다. 1.10 mm는 다섯 높이에서 모두 실패했다. 강체 모델로 접점의 탄성과 압력을 알 수 없다. 카드를 구부려 체결하지 않는다. 실물 두께·자유 안착·접촉 흔적과 전기적 연결을 확인한다.
+
+저장소에는 조립 미리보기와 검사 기록을 두고, 대용량 통합 STEP은 아래 명령으로 만든다. 기판별 STEP은 각 ZIP에 포함된다. 이전 B1.12 조립 STEP은 이전 조합에만 사용한다.
+
+```powershell
+python scripts/build_bench_mechanics.py --output build/b114-p2d --carrier-pcb hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb --carrier-rfq review/b1-cem-release-timer/B1.14-MINI-POR.zip --card-rfq review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip
+if ($LASTEXITCODE) { throw "assembly" }
+foreach ($task in 'mini','cem','fit','supports') {
+    python scripts/check_b1_p2c_fit.py build/b114-p2d $task
+    if ($LASTEXITCODE) { throw $task }
+}
+```
+
+## 이전 조립 · B1.13 + A3 R4.10-P2C
 
 [통합 검토](../review/index.html#p2-bench) · [Mini 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini.step.zip) · [CEM 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem.step.zip) · [명목 치수](../review/b1-cem-release-timer/b1-13-assembly/mechanics.json) · [핑거와 소켓 교차 검사](../review/b1-cem-release-timer/b1-13-assembly/fit-check.json)
 

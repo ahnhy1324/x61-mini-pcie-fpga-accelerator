@@ -1,0 +1,3283 @@
+{
+  "sheets": 10,
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "nets": 197,
+  "numbered_pads": 662,
+  "fitted": 133,
+  "dnp": [
+    "R30",
+    "R35",
+    "R46"
+  ],
+  "P2D_interface": {
+    "A3_edge_contacts_verified": 52,
+    "B1_socket_and_power_pads_verified": 258,
+    "mini_lane0_and_refclk": {
+      "Host TX+": [
+        "JH1.10",
+        "JM1.33",
+        "J1.33",
+        "U1.Y5"
+      ],
+      "Host TX−": [
+        "JH1.11",
+        "JM1.31",
+        "J1.31",
+        "U1.Y6"
+      ],
+      "Host RX+": [
+        "JH1.7",
+        "JM1.25",
+        "J1.25",
+        "C1",
+        "U1.W4"
+      ],
+      "Host RX−": [
+        "JH1.8",
+        "JM1.23",
+        "J1.23",
+        "C2",
+        "U1.W5"
+      ],
+      "REFCLK+": [
+        "JH1.4",
+        "JM1.13",
+        "J1.13",
+        "C3",
+        "U1.Y11"
+      ],
+      "REFCLK−": [
+        "JH1.5",
+        "JM1.11",
+        "J1.11",
+        "C4",
+        "U1.Y12"
+      ]
+    },
+    "cem_lane0_and_refclk": {
+      "Host TX+": [
+        "JH2.10",
+        "JC1.B14"
+      ],
+      "Host TX−": [
+        "JH2.11",
+        "JC1.B15"
+      ],
+      "Host RX+": [
+        "JH2.7",
+        "JC1.A16"
+      ],
+      "Host RX−": [
+        "JH2.8",
+        "JC1.A17"
+      ],
+      "REFCLK+": [
+        "JH2.4",
+        "JC1.A13"
+      ],
+      "REFCLK−": [
+        "JH2.5",
+        "JC1.A14"
+      ]
+    },
+    "cem_power_contacts": {
+      "C_3V3": [
+        "A9",
+        "A10",
+        "B8"
+      ],
+      "C_12V": [
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "C_AUX": [
+        "B10"
+      ]
+    },
+    "mini_power_contacts": [
+      2,
+      24,
+      39,
+      41,
+      52
+    ],
+    "mini_ground_contacts": [
+      4,
+      9,
+      15,
+      18,
+      21,
+      26,
+      27,
+      29,
+      34,
+      35,
+      37,
+      40,
+      43,
+      50
+    ],
+    "mini_1v5_contacts": [
+      6,
+      28,
+      48
+    ],
+    "A3_unused_1v5_wake_usb_pins": [
+      1,
+      6,
+      28,
+      36,
+      38,
+      48
+    ],
+    "probes": {
+      "mini_PERST_N": [
+        "TP2.1",
+        "JM1.22",
+        "A3 J1.22",
+        "A3 R5.1"
+      ],
+      "cem_PERST_N": [
+        "TP5.1",
+        "JC1.A11"
+      ],
+      "mini_3v3_current": [
+        "TP8.1",
+        "TP9.1"
+      ],
+      "A3_input": [
+        "C134.1",
+        "C134.2"
+      ],
+      "mini_PERST_BIAS": [
+        "A3 R5.2",
+        "A3 U7.4"
+      ],
+      "mini_PERST_1V8_N": [
+        "A3 U7.5",
+        "A3 U1.R1"
+      ]
+    },
+    "B1_Mini_default": "R30 fitted, R32 DNP, both DUT rails required for reset release.",
+    "B1_Mini_3v3_only": "Remove R30, fit 10 kΩ R32. A3 has no load on the three 1.5 V contacts.",
+    "scope": "Live schematic export, quote CPL, and native KiCad pad membership. Signal integrity, timing, insertion and electrical operation require measured hardware.",
+    "B1_Mini_assembled": {
+      "fitted": "R32",
+      "dnp": "R30"
+    },
+    "B1_CEM_AUX_assembled": {
+      "fitted": [
+        "R33",
+        "R47"
+      ],
+      "dnp": [
+        "R35",
+        "R46"
+      ]
+    }
+  },
+  "nodes": {
+    "M_RAILS_OK": [
+      "R27.2",
+      "U23.1",
+      "U6.5"
+    ],
+    "M_RESET_READY": [
+      "R69.2",
+      "R72.1",
+      "U23.6",
+      "U3.3"
+    ],
+    "M_TIMER_SET": [
+      "R69.1",
+      "U23.3"
+    ],
+    "M_TIMER_DIV": [
+      "R70.2",
+      "R71.1",
+      "U23.4"
+    ]
+  },
+  "routing": {
+    "before": {
+      "traces": 2669,
+      "duplicates": 32,
+      "overlap_groups": 41,
+      "off_angle_gt_1nm": 63,
+      "off_angle_gt_10nm": 55,
+      "sharp_joins": 0,
+      "below_100um": 55,
+      "via_count": 350,
+      "widths": {
+        "M_3V3": [
+          0.18,
+          0.2,
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "M_1V5": [
+          0.18,
+          0.2,
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "C_3V3": [
+          0.18,
+          0.2,
+          0.5,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "C_12V": [
+          0.18,
+          0.2,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5
+        ],
+        "C_AUX": [
+          0.18,
+          0.2,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          2.0,
+          2.5
+        ]
+      }
+    },
+    "after": {
+      "traces": 1611,
+      "duplicates": 0,
+      "overlap_groups": 0,
+      "off_angle_gt_1nm": 0,
+      "off_angle_gt_10nm": 0,
+      "sharp_joins": 0,
+      "below_100um": 24,
+      "via_count": 350,
+      "widths": {
+        "M_3V3": [
+          0.18,
+          0.2,
+          0.3,
+          0.5,
+          0.6,
+          1.0,
+          1.2,
+          2.0,
+          2.5
+        ],
+        "M_1V5": [
+          0.18,
+          0.2,
+          0.5,
+          0.6,
+          1.2,
+          1.5
+        ],
+        "C_3V3": [
+          0.18,
+          0.2,
+          0.5,
+          0.6,
+          0.8,
+          1.1,
+          1.2,
+          1.5,
+          1.75
+        ],
+        "C_12V": [
+          0.18,
+          0.2,
+          0.6,
+          0.8,
+          1.0,
+          1.2,
+          1.5,
+          1.8,
+          2.0,
+          2.2
+        ],
+        "C_AUX": [
+          0.18,
+          0.2,
+          0.6,
+          0.8,
+          0.9
+        ]
+      }
+    },
+    "kelvin_gap_mm": {
+      "M_3V3_IN": 0.25,
+      "M_3V3": 0.3071,
+      "M_1V5_IN": 0.5005,
+      "M_1V5": 0.3071,
+      "C_3V3_IN": 0.5005,
+      "C_3V3": 0.5,
+      "C_12V_IN": 0.5005,
+      "C_12V": 0.448,
+      "C_AUX_IN": 0.3005,
+      "C_AUX": 0.2505
+    },
+    "supply_zones": 20
+  },
+  "fabrication": {
+    "ipc": {
+      "records": 1025,
+      "by_type": {
+        "via": 350,
+        "smd_pad": 488,
+        "npth": 10,
+        "through_pad": 177
+      },
+      "unique_net_groups": 197,
+      "via_soldermask_codes_verified_against_gerber": {
+        "S3": 350
+      }
+    },
+    "drills": {
+      "NPTH": 10,
+      "PTH": 527
+    },
+    "channels": {
+      "paths": {
+        "M_HOST_TX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.10",
+              "to": "JM1.33",
+              "track_length_mm": 46.748581,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.748581,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.11",
+              "to": "JM1.31",
+              "track_length_mm": 46.7485818,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.7485818,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 8e-07
+        },
+        "M_HOST_RX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.7",
+              "to": "JM1.25",
+              "track_length_mm": 47.768107,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    81.1,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    79.25,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                },
+                {
+                  "signal_mm": [
+                    83.0,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    83.801043,
+                    138.597488
+                  ],
+                  "center_spacing_mm": 0.943
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.051,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.555975,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.1282272,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.8",
+              "to": "JM1.23",
+              "track_length_mm": 47.768107,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    82.2,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    81.4,
+                    137.6
+                  ],
+                  "center_spacing_mm": 0.9434
+                },
+                {
+                  "signal_mm": [
+                    81.9,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    83.75,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.051,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.555975,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.1282271,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.4",
+              "to": "JM1.13",
+              "track_length_mm": 40.7485801,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.7485801,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.5",
+              "to": "JM1.11",
+              "track_length_mm": 40.7485799,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.7485799,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 2e-07
+        },
+        "C_HOST_TX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.10",
+              "to": "JC1.B14",
+              "track_length_mm": 73.3245032,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    174.6,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    175.919238,
+                    149.919238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.1123711,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5138646,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.11",
+              "to": "JC1.B15",
+              "track_length_mm": 73.3245019,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    175.4,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    176.3,
+                    149.0
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.1123699,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5138647,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.3e-06
+        },
+        "C_HOST_RX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.7",
+              "to": "JC1.A16",
+              "track_length_mm": 49.4293188,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.4293188,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.8",
+              "to": "JC1.A17",
+              "track_length_mm": 49.4293202,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.4293202,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.4e-06
+        },
+        "C_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH2.4",
+              "to": "JC1.A13",
+              "track_length_mm": 43.0654158,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    171.6,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    170.7,
+                    153.3
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.8532838,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5169207,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.5",
+              "to": "JC1.A14",
+              "track_length_mm": 43.0654159,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    172.4,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    171.080761,
+                    154.219238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.212132,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5255,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.8532839,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.5169208,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_USB": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JU1.3",
+              "to": "JM1.38",
+              "track_length_mm": 31.6344719,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.6344719,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1667184,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JU1.2",
+              "to": "JM1.36",
+              "track_length_mm": 31.6344725,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.6344725,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1667182,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 5e-07
+        }
+      },
+      "ffc_ground_paths": {
+        "JH1": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              79.25,
+              152.25
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              80.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              82.25,
+              150.05
+            ]
+          },
+          "12": {
+            "length_mm": 1.1,
+            "via_mm": [
+              83.75,
+              152.25
+            ]
+          }
+        },
+        "JH2": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              171.25,
+              150.05
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              172.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              174.25,
+              152.25
+            ]
+          },
+          "12": {
+            "length_mm": 1.3179899,
+            "via_mm": [
+              175.919238,
+              149.919238
+            ]
+          }
+        }
+      },
+      "cem_direct_ground_barrels": [
+        "A12",
+        "A18",
+        "B16"
+      ],
+      "refclk_windows": [
+        {
+          "signal": "M_CLK_N",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.5375,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "M_CLK_P",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.8625,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_N",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            143.8375
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_P",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            144.1625
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        }
+      ],
+      "launch_exclusions_mm": {
+        "signal_via_radius": 0.8,
+        "signal_pad_radius": 1.6
+      }
+    },
+    "probes_mm": {
+      "U23.1": [
+        96.925,
+        161.25,
+        "M_RAILS_OK"
+      ],
+      "U23.2": [
+        96.925,
+        162.2,
+        "GND"
+      ],
+      "U23.3": [
+        96.925,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "U23.4": [
+        99.2,
+        163.15,
+        "M_TIMER_DIV"
+      ],
+      "U23.5": [
+        99.2,
+        162.2,
+        "M_3V3"
+      ],
+      "U23.6": [
+        99.2,
+        161.25,
+        "M_RESET_READY"
+      ],
+      "C31.1": [
+        101.1,
+        162.2,
+        "M_3V3"
+      ],
+      "C31.2": [
+        102.65,
+        162.2,
+        "GND"
+      ],
+      "R69.1": [
+        94.825,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "R69.2": [
+        93.175,
+        163.15,
+        "M_RESET_READY"
+      ],
+      "R70.1": [
+        101.1,
+        164.025,
+        "M_3V3"
+      ],
+      "R70.2": [
+        101.1,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.1": [
+        102.975,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.2": [
+        104.625,
+        165.675,
+        "GND"
+      ],
+      "R72.1": [
+        98.025,
+        158.3,
+        "M_RESET_READY"
+      ],
+      "R72.2": [
+        96.375,
+        158.3,
+        "GND"
+      ],
+      "R27.1": [
+        101.975,
+        156.18,
+        "M_3V3"
+      ],
+      "R27.2": [
+        103.625,
+        156.18,
+        "M_RAILS_OK"
+      ],
+      "R28.1": [
+        103.6,
+        147.475,
+        "M_3V3"
+      ],
+      "R28.2": [
+        103.6,
+        149.125,
+        "M_SENSE_3V3"
+      ],
+      "TP9.1": [
+        116.0,
+        94.0,
+        "M_3V3"
+      ],
+      "TP2.1": [
+        117.0,
+        106.0,
+        "M_PERST_N"
+      ],
+      "TP1.1": [
+        112.0,
+        106.0,
+        "M_PWR_EN"
+      ],
+      "R18.1": [
+        86.075,
+        142.8,
+        "M_PI_PERST_N"
+      ],
+      "U3.3": [
+        88.2625,
+        149.15,
+        "M_RESET_READY"
+      ],
+      "U3.4": [
+        90.5375,
+        149.15,
+        "M_PERST_N"
+      ],
+      "U6.5": [
+        106.25,
+        156.9,
+        "M_RAILS_OK"
+      ]
+    },
+    "new_top_stencil_openings": 16,
+    "total_front_paste": 424,
+    "reset_and_timer_segments": 29,
+    "gerbers": 11
+  },
+  "labels": {
+    "pcie_interface_bench-CEM 12 V undervoltage comparator": {
+      "labels": 37,
+      "wires": 40,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM fast power loss reset": {
+      "labels": 127,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM main power supervision": {
+      "labels": 26,
+      "wires": 44,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM supply power-good interlock": {
+      "labels": 19,
+      "wires": 41,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-DUT power distribution - shunts and Kelvin measurement": {
+      "labels": 22,
+      "wires": 66,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe path - host to DUT, power and sideband": {
+      "labels": 27,
+      "wires": 121,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe power supervision": {
+      "labels": 35,
+      "wires": 64,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-PCIe lane 0 path - physical x16 socket": {
+      "labels": 29,
+      "wires": 102,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Unused lanes and connector NC _ mechanical parts": {
+      "labels": 3,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench": {
+      "labels": 0,
+      "wires": 0,
+      "wire_hits": 0,
+      "label_hits": 0
+    }
+  },
+  "step": {
+    "count": 133,
+    "laminate": [
+      60.0,
+      -168.0,
+      0.0,
+      210.0,
+      -60.0,
+      1.4942
+    ],
+    "added": {
+      "C31": {
+        "model": "C_0603_1608Metric",
+        "bounds": [
+          101.075,
+          -162.6,
+          1.5792,
+          102.675,
+          -161.8,
+          2.3792
+        ],
+        "nearest_xy_gap_mm": [
+          1.450000000000017,
+          "R70"
+        ]
+      },
+      "R69": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          93.2,
+          -163.55,
+          1.5792,
+          94.8,
+          -162.75,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.8624999999999972,
+          "U23"
+        ]
+      },
+      "R70": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          100.7,
+          -165.65,
+          1.5792,
+          101.5,
+          -164.05,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.3005407529177997,
+          "U23"
+        ]
+      },
+      "R71": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          103.0,
+          -166.075,
+          1.5792,
+          104.6,
+          -165.275,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.5,
+          "R70"
+        ]
+      },
+      "R72": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          96.4,
+          -158.7,
+          1.5792,
+          98.0,
+          -157.9,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          2.0500000000000114,
+          "U23"
+        ]
+      },
+      "U23": {
+        "model": "TSOT-23-6",
+        "bounds": [
+          96.6625,
+          -163.65,
+          1.5792,
+          99.4625,
+          -160.75,
+          2.5292
+        ],
+        "nearest_xy_gap_mm": [
+          1.3005407529177997,
+          "R70"
+        ]
+      }
+    }
+  },
+  "recovered": {
+    "max_ipc_drill_offset_xy_mm": [
+      0.0017,
+      0.00126
+    ],
+    "pads_over_bores": [],
+    "conductors": 197,
+    "unprobed_islands": 0,
+    "islands_per_layer": {
+      "F": 515,
+      "In1": 326,
+      "In2": 325,
+      "B": 409
+    },
+    "plated_drills": 527,
+    "npth": 10,
+    "barrel_contacts": {
+      "4": 527
+    },
+    "opens": 0,
+    "shorts": 0,
+    "ipc_contacts": 1015,
+    "synthetic_open": [
+      "M_RESET_READY"
+    ],
+    "synthetic_short": [
+      [
+        "M_3V3",
+        "M_TIMER_DIV"
+      ]
+    ]
+  },
+  "probes": {
+    "B1.14": {
+      "R72.1": {
+        "net": "M_RESET_READY",
+        "xy_mm": [
+          98.025,
+          158.3
+        ]
+      },
+      "R27.2": {
+        "net": "M_RAILS_OK",
+        "xy_mm": [
+          103.625,
+          156.18
+        ]
+      },
+      "TP8.1": {
+        "net": "M_3V3_IN",
+        "xy_mm": [
+          111.0,
+          94.0
+        ]
+      },
+      "R18.1": {
+        "net": "M_PI_PERST_N",
+        "xy_mm": [
+          86.075,
+          142.8
+        ]
+      },
+      "R69.2": {
+        "net": "M_RESET_READY",
+        "xy_mm": [
+          93.175,
+          163.15
+        ]
+      },
+      "TP2.1": {
+        "net": "M_PERST_N",
+        "xy_mm": [
+          117.0,
+          106.0
+        ]
+      },
+      "TP3.1": {
+        "net": "M_DET_WAKE",
+        "xy_mm": [
+          122.0,
+          106.0
+        ]
+      },
+      "TP9.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          116.0,
+          94.0
+        ]
+      },
+      "R28.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          103.6,
+          147.475
+        ]
+      },
+      "TP1.1": {
+        "net": "M_PWR_EN",
+        "xy_mm": [
+          112.0,
+          106.0
+        ]
+      }
+    },
+    "P2D": {
+      "R4.2": {
+        "net": "GND",
+        "xy_mm": [
+          103.88268,
+          108.778
+        ]
+      },
+      "TP3.1": {
+        "net": "DONE",
+        "xy_mm": [
+          101.65,
+          90.8
+        ]
+      },
+      "TP1.1": {
+        "net": "PROGRAM_N",
+        "xy_mm": [
+          102.55,
+          108.53
+        ]
+      },
+      "TP10.1": {
+        "net": "RAMP_2V5",
+        "xy_mm": [
+          101.65,
+          105.85
+        ]
+      },
+      "U7.4": {
+        "net": "PERST_BIAS",
+        "xy_mm": [
+          104.31,
+          110.05
+        ]
+      },
+      "U7.5": {
+        "net": "PERST_1V8_N",
+        "xy_mm": [
+          102.41,
+          110.05
+        ]
+      },
+      "TP2.1": {
+        "net": "INIT_N",
+        "xy_mm": [
+          101.65,
+          88.65
+        ]
+      },
+      "R5.1": {
+        "net": "PERST_N",
+        "xy_mm": [
+          105.025,
+          106.83
+        ]
+      },
+      "R5.2": {
+        "net": "PERST_BIAS",
+        "xy_mm": [
+          105.025,
+          107.85
+        ]
+      },
+      "R184.1": {
+        "net": "AUX_CT",
+        "xy_mm": [
+          129.019999,
+          86.09
+        ]
+      },
+      "R184.2": {
+        "net": "GND",
+        "xy_mm": [
+          127.999999,
+          86.09
+        ]
+      },
+      "Q1.3": {
+        "net": "CLKREQ_N",
+        "xy_mm": [
+          105.6,
+          115.36
+        ]
+      }
+    }
+  },
+  "revision": "B1.14",
+  "card": "R4.10-P2D",
+  "release": false,
+  "measured": false,
+  "population_changes_vs_B1_13": [],
+  "changed_vs_B1_12": {
+    "U23": [
+      "LTC6995IS6-2",
+      "Package_TO_SOT_SMD:TSOT-23-6",
+      "LTC6995IS6-2#TRMPBF"
+    ],
+    "R69": [
+      "158k 0.1% 25ppm",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RT0603BRD07158KL"
+    ],
+    "R71": [
+      "18k 1%",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RC0603FR-0718KL"
+    ],
+    "R29": [
+      "1.01k 0.1% 25ppm",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RT0603BRD071K01L"
+    ],
+    "C12": [
+      "220pF 50V C0G 5%",
+      "Capacitor_SMD:C_0603_1608Metric",
+      "C0603C221J5GACTU"
+    ]
+  },
+  "extra_DRC_rules": [
+    "footprint_filters_mismatch",
+    "footprint_type_mismatch",
+    "missing_courtyard",
+    "npth_inside_courtyard",
+    "pth_inside_courtyard"
+  ],
+  "CAM_readback": {
+    "unchanged": [
+      "B_Mask",
+      "B_Paste",
+      "B_Silkscreen",
+      "Edge_Cuts",
+      "F_Mask",
+      "F_Paste",
+      "In1_Cu",
+      "In2_Cu"
+    ],
+    "gap_mm": {
+      "M_HOST_TX_F": 0.199999,
+      "M_HOST_RX_F": 0.375,
+      "M_CLK_F": 0.199999,
+      "C_HOST_TX_F": 0.357,
+      "C_HOST_RX_F": 0.15,
+      "C_CLK_F": 0.375,
+      "M_USB_F": 0.15,
+      "M_HOST_RX_B": 0.199999,
+      "C_HOST_TX_B": 0.15,
+      "C_CLK_B": 0.2
+    },
+    "tracks": {
+      "F": 1083,
+      "B": 526
+    },
+    "power_regions": {
+      "F": {
+        "area_mm2": 1593.9652408846162,
+        "missing_mm2": 0.0
+      },
+      "B": {
+        "area_mm2": 130.45057751079054,
+        "missing_mm2": 0.0
+      }
+    }
+  },
+  "supply": {
+    "mesh": {
+      "targets": [
+        [
+          "JM1",
+          "2"
+        ],
+        [
+          "JM1",
+          "24"
+        ],
+        [
+          "JM1",
+          "39"
+        ],
+        [
+          "JM1",
+          "41"
+        ],
+        [
+          "JM1",
+          "52"
+        ],
+        [
+          "R12",
+          "1"
+        ],
+        [
+          "U6",
+          "4"
+        ],
+        [
+          "U3",
+          "5"
+        ],
+        [
+          "U23",
+          "5"
+        ]
+      ],
+      "local_ports_A": [
+        0.002,
+        0.002,
+        0.001,
+        0.001
+      ],
+      "meshes": {
+        "0.08": {
+          "JP1_to_R7_mOhm": 2.065824214237745,
+          "R7_to_JM1_mOhm": [
+            [
+              28.042409298709238,
+              24.24235022968276,
+              18.06992777815296,
+              18.027449972775862,
+              15.582839144029936,
+              0.0,
+              19.923244191587443,
+              19.923244180132944,
+              19.92324419158944
+            ],
+            [
+              24.242350229762696,
+              24.73285780698696,
+              18.069925822100306,
+              18.027448021323057,
+              15.582837457227674,
+              0.0,
+              19.92324203491487,
+              19.923242023468337,
+              19.923242034907762
+            ],
+            [
+              18.069927778218666,
+              18.069925822119426,
+              18.37490253515446,
+              18.247468452793477,
+              15.582832538952712,
+              0.0,
+              18.069922573077864,
+              18.069922562689957,
+              18.069922573080795
+            ],
+            [
+              18.027449972842728,
+              18.027448021341776,
+              18.247468452793463,
+              18.34210236067401,
+              15.582832242358608,
+              0.0,
+              18.027444779937888,
+              18.027444769574398,
+              18.02744477994081
+            ],
+            [
+              15.582839144087483,
+              15.582837457219659,
+              15.582832538952724,
+              15.582832242358624,
+              15.638491939599007,
+              0.0,
+              15.58283465536607,
+              15.582834646407932,
+              15.582834655368607
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              97.49537863569645,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              19.923244191659336,
+              19.92324203493545,
+              18.069922573077804,
+              18.027444779937863,
+              15.582834655365915,
+              0.0,
+              153.20366298646664,
+              74.9539102092962,
+              143.31758365922028
+            ],
+            [
+              19.92324418020601,
+              19.923242023482253,
+              18.069922562689836,
+              18.027444769574288,
+              15.582834646407855,
+              0.0,
+              74.95391020929597,
+              85.22078071713268,
+              74.95391020930823
+            ],
+            [
+              19.92324419166275,
+              19.923242034938937,
+              18.06992257308047,
+              18.027444779940517,
+              15.582834655368186,
+              -0.0,
+              143.3175836592194,
+              74.95391020930849,
+              167.41635792978013
+            ]
+          ],
+          "sense_mOhm": {
+            "R28.1": [
+              19.92324418773839,
+              19.923242031014748,
+              18.06992256952156,
+              18.02744477638988,
+              15.582834652299159,
+              0.0,
+              116.18696438759456,
+              74.95391019454509,
+              116.18696438761357
+            ],
+            "TP9.1": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "max_residual_A": 1.3042865987245023e-07
+        },
+        "0.02": {
+          "JP1_to_R7_mOhm": 2.058208757571359,
+          "R7_to_JM1_mOhm": [
+            [
+              27.913611289562763,
+              24.132275635986662,
+              18.043452545872515,
+              18.002056044947565,
+              15.556895816640962,
+              0.0,
+              19.827848307446363,
+              19.82784829648296,
+              19.82784830755666
+            ],
+            [
+              24.132275635459422,
+              24.520651451190258,
+              18.043448466536926,
+              18.0020519749739,
+              15.556892299483737,
+              0.0,
+              19.82784382469491,
+              19.827843813726194,
+              19.82784382481688
+            ],
+            [
+              18.043452545478726,
+              18.043448466545332,
+              18.341841488930257,
+              18.217930502199962,
+              15.556882976513116,
+              0.0,
+              18.04344152369327,
+              18.04344151371455,
+              18.04344152379152
+            ],
+            [
+              18.002056044553527,
+              18.002051974978297,
+              18.217930502199863,
+              18.318329245971565,
+              15.556882649333778,
+              0.0,
+              18.002045048054995,
+              18.002045038099165,
+              18.002045048153015
+            ],
+            [
+              15.55689581630135,
+              15.556892299483136,
+              15.556882976513181,
+              15.556882649333884,
+              15.610595848028495,
+              0.0,
+              15.556886313421154,
+              15.556886304817596,
+              15.556886313505911
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              97.33851675618392,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              19.827848307013955,
+              19.82784382469711,
+              18.043441523692945,
+              18.00204504805476,
+              15.556886313420945,
+              -0.0,
+              153.5668471720316,
+              75.0627148991647,
+              143.57944911589826
+            ],
+            [
+              19.82784829604838,
+              19.827843813731622,
+              18.043441513714548,
+              18.002045038098892,
+              15.55688630481851,
+              0.0,
+              75.0627148991676,
+              85.39542705450893,
+              75.06271489957547
+            ],
+            [
+              19.827848307122377,
+              19.82784382480498,
+              18.04344152379167,
+              18.00204504815305,
+              15.556886313505899,
+              0.0,
+              143.57944911590084,
+              75.0627148995752,
+              167.7528232805653
+            ]
+          ],
+          "sense_mOhm": {
+            "R28.1": [
+              19.827848303055607,
+              19.827843820738728,
+              18.043441520091037,
+              18.00204504446093,
+              15.556886310315347,
+              0.0,
+              116.34781024182331,
+              75.0627148841806,
+              116.34781024245756
+            ],
+            "TP9.1": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "max_residual_A": 1.85830387522401e-07
+        }
+      },
+      "ground": {
+        "0.25": {
+          "4": {
+            "plane_mOhm": 1.8663064563601044,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.587067375166592
+          },
+          "9": {
+            "plane_mOhm": 1.9275079476391832,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.678869612085212
+          },
+          "15": {
+            "plane_mOhm": 1.8743403316567984,
+            "escape_mOhm": 3.827595115187839,
+            "allowance_mOhm": 6.639105612673037
+          },
+          "18": {
+            "plane_mOhm": 1.8196729354549397,
+            "escape_mOhm": 4.012155010069494,
+            "allowance_mOhm": 6.741664413251903
+          },
+          "21": {
+            "plane_mOhm": 1.9075653471691585,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.648955711380173
+          },
+          "26": {
+            "plane_mOhm": 1.7613660139412444,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.429656711538303
+          },
+          "27": {
+            "plane_mOhm": 1.9045448652459103,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.6444249884953
+          },
+          "29": {
+            "plane_mOhm": 1.844921658525392,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.554990178414524
+          },
+          "34": {
+            "plane_mOhm": 1.737858769478435,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.394395844844087
+          },
+          "35": {
+            "plane_mOhm": 1.8234362032635159,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.52276199552171
+          },
+          "37": {
+            "plane_mOhm": 1.8308911790097555,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.533944459141068
+          },
+          "40": {
+            "plane_mOhm": 1.7279858684408849,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.379586493287762
+          },
+          "43": {
+            "plane_mOhm": 1.8201243605831108,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.517794231501101
+          },
+          "50": {
+            "plane_mOhm": 1.723628037307186,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.373049746587215
+          }
+        },
+        "0.2": {
+          "4": {
+            "plane_mOhm": 1.7823606330213175,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.461148640158413
+          },
+          "9": {
+            "plane_mOhm": 1.8421620656712328,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.550850789133285
+          },
+          "15": {
+            "plane_mOhm": 1.794761006418541,
+            "escape_mOhm": 3.827595115187839,
+            "allowance_mOhm": 6.519736624815651
+          },
+          "18": {
+            "plane_mOhm": 1.712524170725529,
+            "escape_mOhm": 4.012155010069494,
+            "allowance_mOhm": 6.580941266157787
+          },
+          "21": {
+            "plane_mOhm": 1.8264109898819376,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.527224175449343
+          },
+          "26": {
+            "plane_mOhm": 1.6763662077909938,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.302157002312926
+          },
+          "27": {
+            "plane_mOhm": 1.803438080952441,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.492764812055096
+          },
+          "29": {
+            "plane_mOhm": 1.7580554834160194,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.424690915750466
+          },
+          "34": {
+            "plane_mOhm": 1.6532146463067539,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.267429660086567
+          },
+          "35": {
+            "plane_mOhm": 1.7335759573575764,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.3879716266628
+          },
+          "37": {
+            "plane_mOhm": 1.7298389646788639,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.38236613764473
+          },
+          "40": {
+            "plane_mOhm": 1.6410302673177224,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.249153091603018
+          },
+          "43": {
+            "plane_mOhm": 1.7203728973153842,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.368167036599512
+          },
+          "50": {
+            "plane_mOhm": 1.6357244455335,
+            "escape_mOhm": 5.7876076906264355,
+            "allowance_mOhm": 8.241194358926686
+          }
+        }
+      },
+      "metal": {
+        "rho": 1.9950128e-08,
+        "outer_um": 30,
+        "inner_um": 13,
+        "wall_um": 20
+      },
+      "shunt_ohm": 0.010676250000000002,
+      "ground_budget_mOhm": 8.678869612085212
+    },
+    "timing": {
+      "U6_V": [
+        3.060095674395282,
+        3.1183298512099453
+      ],
+      "U6_ms": [
+        1.6685679999999998,
+        3.702864
+      ],
+      "DIV_fraction": [
+        0.14825770762360393,
+        0.15692643464469727
+      ],
+      "U23_delay_ms": [
+        101.05192704500978,
+        114.41050879709158
+      ],
+      "ideal_ms": 103.54688,
+      "tSTART_typ_ms": 1.58,
+      "OUT_50mV_max_ms": 111.92332382324176,
+      "SET_25nA_ms": [
+        100.64316728528186,
+        114.91618710406503
+      ],
+      "ramps": {
+        "aligned": {
+          "ready_ms": [
+            102.72049504500977,
+            118.11337279709159
+          ],
+          "Pi_margin_ms": 61.886627202908414
+        },
+        "10": {
+          "ready_ms": [
+            108.43006248453796,
+            129.6463579180861
+          ],
+          "Pi_margin_ms": 50.353642081913904
+        },
+        "3": {
+          "ready_ms": [
+            121.75238651010369,
+            156.55665653373998
+          ],
+          "Pi_margin_ms": 23.443343466260018
+        },
+        "2": {
+          "ready_ms": [
+            131.26833224265064,
+            175.7782984020642
+          ],
+          "Pi_margin_ms": 4.221701597935805
+        },
+        "1": {
+          "ready_ms": [
+            159.8161694402915,
+            233.4432240070368
+          ],
+          "Pi_margin_ms": -53.443224007036804
+        }
+      }
+    },
+    "contacts": {
+      "local_A": [
+        0.002,
+        0.002,
+        0.001,
+        0.001
+      ],
+      "pins": [
+        "2",
+        "24",
+        "39",
+        "41",
+        "52"
+      ],
+      "contact_mOhm": [
+        0.1,
+        75
+      ],
+      "return_mOhm": 75,
+      "meshes": {
+        "0.08": {
+          "5": {
+            "cases": 32,
+            "J1_mV": 45.58793269565028,
+            "U33_mV": 53.410413819932764,
+            "contact_mA": 455.4286910524571,
+            "J1_residual_mV": 11.507741699631453,
+            "U33_residual_mV": 3.68526057534897
+          },
+          "4": {
+            "cases": 80,
+            "J1_mV": 47.78779108469895,
+            "U33_mV": 56.836917727425934,
+            "contact_mA": 469.490090811987,
+            "J1_residual_mV": 9.307883310582781,
+            "U33_residual_mV": 0.2587566678557991
+          },
+          "3": {
+            "cases": 80,
+            "J1_mV": 51.80916647008189,
+            "U33_mV": 61.3543020902443,
+            "contact_mA": 478.59949165764857,
+            "J1_residual_mV": 5.286507925199842,
+            "U33_residual_mV": -4.25862769496257
+          }
+        },
+        "0.02": {
+          "5": {
+            "cases": 32,
+            "J1_mV": 45.59122174879626,
+            "U33_mV": 53.38360517993891,
+            "contact_mA": 456.58436301938605,
+            "J1_residual_mV": 11.504452646485475,
+            "U33_residual_mV": 3.7120692153428223
+          },
+          "4": {
+            "cases": 80,
+            "J1_mV": 47.786349540449756,
+            "U33_mV": 56.804912730273855,
+            "contact_mA": 471.5280885918897,
+            "J1_residual_mV": 9.309324854831978,
+            "U33_residual_mV": 0.2907616650078779
+          },
+          "3": {
+            "cases": 80,
+            "J1_mV": 51.803475997294306,
+            "U33_mV": 61.30397745982417,
+            "contact_mA": 480.19513057784224,
+            "J1_residual_mV": 5.292198397987427,
+            "U33_residual_mV": -4.208303064542434
+          }
+        }
+      }
+    },
+    "charge_sensitivity": {
+      "rails": {
+        "0.08": {
+          "SLOT_3V3": {
+            "sources": [
+              [
+                "U33",
+                "3"
+              ]
+            ],
+            "targets": [
+              [
+                "J1",
+                "2"
+              ],
+              [
+                "J1",
+                "24"
+              ],
+              [
+                "J1",
+                "39"
+              ],
+              [
+                "J1",
+                "41"
+              ],
+              [
+                "J1",
+                "52"
+              ],
+              [
+                "R134",
+                "1"
+              ],
+              [
+                "C134",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                40.4601231024588,
+                24.287167004654176,
+                19.199154840945308,
+                18.85184382585054,
+                15.207674024559296,
+                3.38120374762556,
+                3.38134896084922
+              ],
+              [
+                24.287167004652098,
+                27.47444072496525,
+                19.199154842604177,
+                18.851843827060655,
+                15.207674025530826,
+                3.381203747841593,
+                3.381348961065224
+              ],
+              [
+                19.19915484095144,
+                19.199154842609882,
+                20.581044372105012,
+                18.849777045943853,
+                15.207674025481156,
+                3.3812037478790207,
+                3.3813489611027556
+              ],
+              [
+                18.8518438258578,
+                18.851843827067412,
+                18.84977704594343,
+                20.212563887907276,
+                15.207674033823723,
+                3.3812037479489394,
+                3.3813489611727356
+              ],
+              [
+                15.207674024567373,
+                15.207674025541706,
+                15.207674025487933,
+                15.207674033830218,
+                17.518909978978307,
+                3.38120375054769,
+                3.3813489637735294
+              ],
+              [
+                3.381203747627166,
+                3.3812037478438106,
+                3.3812037478804795,
+                3.381203747950356,
+                3.3812037505482695,
+                6.903985214003954,
+                3.5589791903223933
+              ],
+              [
+                3.3813489608508887,
+                3.381348961067542,
+                3.3813489611042127,
+                3.3813489611740923,
+                3.3813489637721177,
+                3.5589791903219314,
+                3.561530716424542
+              ]
+            ],
+            "sense_mOhm": {},
+            "vertices": 33084,
+            "residual_A": 4.656612873077393e-10
+          },
+          "SELECTED_3V3": {
+            "sources": [
+              [
+                "U33",
+                "2"
+              ],
+              [
+                "U33",
+                "7"
+              ]
+            ],
+            "targets": [
+              [
+                "U2",
+                "5"
+              ],
+              [
+                "R31",
+                "1"
+              ],
+              [
+                "TP33",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                16.715982970135727,
+                5.518864171914144,
+                4.757466627341502
+              ],
+              [
+                5.51886417191381,
+                348.18957002527003,
+                4.757466899842471
+              ],
+              [
+                4.75746662734148,
+                4.757466899842361,
+                9.347770782679207
+              ]
+            ],
+            "sense_mOhm": {},
+            "vertices": 21566,
+            "residual_A": 2.5970621209125966e-09
+          },
+          "VIN_PROTECTED": {
+            "sources": [
+              [
+                "U2",
+                "6"
+              ]
+            ],
+            "targets": [
+              [
+                "U3",
+                "6"
+              ],
+              [
+                "U4",
+                "6"
+              ],
+              [
+                "U5",
+                "6"
+              ],
+              [
+                "U20",
+                "14"
+              ],
+              [
+                "U43",
+                "4"
+              ],
+              [
+                "U45",
+                "8"
+              ],
+              [
+                "TP7",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                49.51122992315553,
+                41.255577723258725,
+                46.36603707449851,
+                25.884448449780447,
+                10.862193784339954,
+                10.964412574469211,
+                25.884448417821833
+              ],
+              [
+                41.255577723258604,
+                47.359115231837,
+                41.25557782170459,
+                25.884448720861887,
+                10.862193898097047,
+                10.9644126892968,
+                25.884448688902953
+              ],
+              [
+                46.366037074481,
+                41.25557782169,
+                56.25603094130411,
+                25.884448515999225,
+                10.862193812127325,
+                10.96441260251853,
+                25.884448484042498
+              ],
+              [
+                25.884448449781196,
+                25.884448720863006,
+                25.884448516006007,
+                37.575835976237904,
+                10.862194331491278,
+                10.964413126769507,
+                30.131560885422893
+              ],
+              [
+                10.862193784339896,
+                10.862193898097145,
+                10.862193812130608,
+                10.86219433149083,
+                19.21613461486766,
+                11.725655875741014,
+                10.862194336827974
+              ],
+              [
+                10.964412574469119,
+                10.964412689296745,
+                10.964412602521291,
+                10.96441312676896,
+                11.725655875741081,
+                71.7868401068003,
+                10.964413132156416
+              ],
+              [
+                25.88444841782238,
+                25.88444868890424,
+                25.884448484047244,
+                30.131560885422985,
+                10.862194336828459,
+                10.964413132156897,
+                35.27912889347167
+              ]
+            ],
+            "sense_mOhm": {
+              "NT8.1": [
+                25.88444841784163,
+                25.884448688923477,
+                25.884448484066496,
+                30.131560885445396,
+                10.862194336836533,
+                10.964413132165053,
+                35.07682155366823
+              ]
+            },
+            "vertices": 91233,
+            "residual_A": 4.470348358154297e-08
+          }
+        },
+        "0.02": {
+          "SLOT_3V3": {
+            "sources": [
+              [
+                "U33",
+                "3"
+              ]
+            ],
+            "targets": [
+              [
+                "J1",
+                "2"
+              ],
+              [
+                "J1",
+                "24"
+              ],
+              [
+                "J1",
+                "39"
+              ],
+              [
+                "J1",
+                "41"
+              ],
+              [
+                "J1",
+                "52"
+              ],
+              [
+                "R134",
+                "1"
+              ],
+              [
+                "C134",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                40.41109568934312,
+                24.230396796493913,
+                19.174736370734145,
+                18.836474580057516,
+                15.169264502615878,
+                3.3794528939177613,
+                3.3788023303927908
+              ],
+              [
+                24.230396796496244,
+                27.15461977058046,
+                19.174736375557607,
+                18.83647458469621,
+                15.169264506349812,
+                3.3794528947496216,
+                3.3788023312244833
+              ],
+              [
+                19.174736370734635,
+                19.174736375559025,
+                20.345442682432267,
+                18.83635960094622,
+                15.16926450861247,
+                3.379452895253934,
+                3.3788023317286933
+              ],
+              [
+                18.836474580050503,
+                18.836474584674548,
+                18.8363596009264,
+                20.042339940663403,
+                15.169264508507185,
+                3.3794528953097696,
+                3.3788023317865927
+              ],
+              [
+                15.169264502613574,
+                15.169264506347577,
+                15.169264508610341,
+                15.16926450851502,
+                17.398777779795253,
+                3.3794528994184456,
+                3.37880233589248
+              ],
+              [
+                3.379452893918634,
+                3.37945289475049,
+                3.379452895254116,
+                3.37945289531277,
+                3.3794528994193542,
+                6.826109762643886,
+                3.4511085349867154
+              ],
+              [
+                3.378802330393632,
+                3.378802331225329,
+                3.378802331728857,
+                3.3788023317875004,
+                3.378802335893295,
+                3.4511085349866963,
+                3.4562731367677695
+              ]
+            ],
+            "sense_mOhm": {},
+            "vertices": 58034,
+            "residual_A": 6.984919309616089e-10
+          },
+          "SELECTED_3V3": {
+            "sources": [
+              [
+                "U33",
+                "2"
+              ],
+              [
+                "U33",
+                "7"
+              ]
+            ],
+            "targets": [
+              [
+                "U2",
+                "5"
+              ],
+              [
+                "R31",
+                "1"
+              ],
+              [
+                "TP33",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                16.905317638426588,
+                5.687151518981162,
+                4.924153864018298
+              ],
+              [
+                5.687151518981215,
+                350.8541565809707,
+                4.924154600082324
+              ],
+              [
+                4.924153864018499,
+                4.924154600082388,
+                9.545248424902566
+              ]
+            ],
+            "sense_mOhm": {},
+            "vertices": 25614,
+            "residual_A": 2.003616828005761e-09
+          },
+          "VIN_PROTECTED": {
+            "sources": [
+              [
+                "U2",
+                "6"
+              ]
+            ],
+            "targets": [
+              [
+                "U3",
+                "6"
+              ],
+              [
+                "U4",
+                "6"
+              ],
+              [
+                "U5",
+                "6"
+              ],
+              [
+                "U20",
+                "14"
+              ],
+              [
+                "U43",
+                "4"
+              ],
+              [
+                "U45",
+                "8"
+              ],
+              [
+                "TP7",
+                "1"
+              ]
+            ],
+            "transfer_mOhm": [
+              [
+                49.48123181139127,
+                41.30803553805019,
+                46.482647939153324,
+                25.864465621585463,
+                10.668533932420747,
+                10.762772508313885,
+                25.86446531349305
+              ],
+              [
+                41.3080355380503,
+                47.29767902020275,
+                41.308035427573884,
+                25.86446576585573,
+                10.66853399192909,
+                10.762772568347886,
+                25.864465457763266
+              ],
+              [
+                46.48264793915344,
+                41.308035427573515,
+                56.41233953491474,
+                25.864465555649748,
+                10.66853390522359,
+                10.762772480876516,
+                25.864465247557238
+              ],
+              [
+                25.864465621558814,
+                25.864465765828754,
+                25.8644655556228,
+                37.61327169752304,
+                10.668534088400587,
+                10.762772665671434,
+                30.114409504598765
+              ],
+              [
+                10.668533932409849,
+                10.668533991918071,
+                10.668533905212673,
+                10.668534088400696,
+                19.091886086992172,
+                11.51479390488639,
+                10.668533973700027
+              ],
+              [
+                10.762772508302902,
+                10.762772568336748,
+                10.762772480865461,
+                10.762772665671672,
+                11.514793904886368,
+                73.38257486730109,
+                10.762772549957814
+              ],
+              [
+                25.864465313466578,
+                25.86446545773649,
+                25.864465247530564,
+                30.11440950459896,
+                10.66853397369992,
+                10.762772549957743,
+                35.15762000237419
+              ]
+            ],
+            "sense_mOhm": {
+              "NT8.1": [
+                25.86446531348181,
+                25.864465457751724,
+                25.864465247545798,
+                30.114409504616706,
+                10.668533973706205,
+                10.762772549964081,
+                35.05207882121496
+              ]
+            },
+            "vertices": 125703,
+            "residual_A": 4.470348358154297e-08
+          }
+        }
+      },
+      "comparison": {
+        "rails": [
+          1.155,
+          1.89,
+          2.625
+        ],
+        "source_V": 3.361575,
+        "contact_ohm": 0.075,
+        "other_ohm": 0,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 229.88691021419228,
+              "peak_contact_mA": 60.8433450887514,
+              "nt8_V": 3.2575635610579994,
+              "U5_in_V": 3.2541589149945565,
+              "recover_mV": 418.6730934976906,
+              "hold_mV": 487.2097701069365,
+              "min_rise_us": 168.25097298715264
+            },
+            "CORE": {
+              "mA": 467.7589668364255,
+              "peak_contact_mA": 125.35756910464141,
+              "nt8_V": 3.18957990636614,
+              "U5_in_V": 3.1808471689740525,
+              "recover_mV": 350.6894388058313,
+              "hold_mV": 419.22611541507723,
+              "min_rise_us": 544.8823497281409
+            },
+            "U5": {
+              "mA": 393.25988725667247,
+              "peak_contact_mA": 105.15237822499702,
+              "nt8_V": 3.2108716919691083,
+              "U5_in_V": 3.2027330184846505,
+              "recover_mV": 371.9812244087995,
+              "hold_mV": 440.5179010180454,
+              "min_rise_us": 309.15948852198204
+            },
+            "U46": {
+              "mA": 482.0405536768436,
+              "peak_contact_mA": 129.23093492073787,
+              "nt8_V": 3.185498238170474,
+              "U5_in_V": 3.174692999389378,
+              "recover_mV": 346.6077706101652,
+              "hold_mV": 415.14444721941106,
+              "min_rise_us": 1219.0879647969268
+            },
+            "steady": {
+              "mA": 442.9167723180585,
+              "peak_contact_mA": 118.62001899067633,
+              "nt8_V": 3.1966797889224687,
+              "U5_in_V": 3.1870495878139797,
+              "recover_mV": 357.78932136215997,
+              "hold_mV": 426.32599797140585
+            },
+            "overlaps_mA": {
+              "IO+CORE": 567.1327025497704,
+              "CORE+U5": 567.5331428460581,
+              "U5+U46": 581.8834887752771
+            },
+            "core_limit_mA": 334.69303742749617
+          },
+          "0.02": {
+            "IO": {
+              "mA": 229.88764119567398,
+              "peak_contact_mA": 60.80966426454364,
+              "nt8_V": 3.2575493749111097,
+              "U5_in_V": 3.2541276293706876,
+              "recover_mV": 418.658907350801,
+              "hold_mV": 487.19558396004686,
+              "min_rise_us": 168.25219119200477
+            },
+            "CORE": {
+              "mA": 467.764823112667,
+              "peak_contact_mA": 125.29023186129571,
+              "nt8_V": 3.1895491967899576,
+              "U5_in_V": 3.180761022641622,
+              "recover_mV": 350.6587292296489,
+              "hold_mV": 419.19540583889477,
+              "min_rise_us": 544.8999209213072
+            },
+            "U5": {
+              "mA": 393.2661793013401,
+              "peak_contact_mA": 105.09613506129718,
+              "nt8_V": 3.210845573941687,
+              "U5_in_V": 3.2026578344921868,
+              "recover_mV": 371.95510638137824,
+              "hold_mV": 440.49178299062413,
+              "min_rise_us": 309.1780340997503
+            },
+            "U46": {
+              "mA": 482.0518186675456,
+              "peak_contact_mA": 129.1629596917116,
+              "nt8_V": 3.1854650783832903,
+              "U5_in_V": 3.17459514733804,
+              "recover_mV": 346.5746108229815,
+              "hold_mV": 415.1112874322274,
+              "min_rise_us": 1219.3679798045193
+            },
+            "steady": {
+              "mA": 442.925673502783,
+              "peak_contact_mA": 118.55716712360743,
+              "nt8_V": 3.1966497815558768,
+              "U5_in_V": 3.1869617791696463,
+              "recover_mV": 357.759313995568,
+              "hold_mV": 426.2959906048139
+            },
+            "overlaps_mA": {
+              "IO+CORE": 567.1421019920855,
+              "CORE+U5": 567.5454213248719,
+              "U5+U46": 581.9020659544898
+            },
+            "core_limit_mA": 334.67132655205205
+          }
+        },
+        "min_rise_us": {
+          "IO": 169,
+          "CORE": 545,
+          "U5": 310,
+          "U46": 1220
+        },
+        "core_limit_mA": 334.67132655205205,
+        "peak_mA": 482.0518186675456,
+        "R7_upper_mA": 486.48423986688
+      },
+      "reference": "P2C charge windows on P2D / B1.14 copper. R184 timing and actual starts are unmeasured.",
+      "plan_mA": 495.5,
+      "assumed_rise_ms": {
+        "IO": 0.6315789473684211,
+        "CORE": 0.6315789473684211,
+        "U5": 0.6315789473684211,
+        "U46": 1.6361932820383696
+      }
+    },
+    "R28_floor_V": {
+      "0.08": 3.3005989306547385,
+      "0.02": 3.3006492726078522
+    },
+    "U6_headroom_mV": 182.2690794447932
+  },
+  "DC": {
+    "B1.13": {
+      "M_3V3": {
+        "A": 0.5,
+        "pins": [
+          "2",
+          "24",
+          "39",
+          "41",
+          "52"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 3.7566142061282344,
+            "slot_common_mohm": 22.610817776634455,
+            "source_to_slot_mohm": 26.36743198276269,
+            "common_mV": 13.183715991381344,
+            "common_mW": 6.591857995690672,
+            "equal_A_mV": [
+              17.74861733712791,
+              16.739113205164667,
+              15.04555868375522,
+              14.961558166870399,
+              13.183715679054052
+            ],
+            "pickup_mohm": [
+              -1.084599077216808e-11,
+              0.0
+            ],
+            "max_residual_A": 5.504261935129762e-08
+          },
+          "0.02": {
+            "source_mohm": 3.7529924418374816,
+            "slot_common_mohm": 22.40602525312214,
+            "source_to_slot_mohm": 26.159017694959623,
+            "common_mV": 13.079508847479811,
+            "common_mW": 6.539754423739906,
+            "equal_A_mV": [
+              17.652963281718925,
+              16.629475082489986,
+              14.965175724380488,
+              14.881175199062687,
+              13.079508655582876
+            ],
+            "pickup_mohm": [
+              -1.5925483154433095e-11,
+              0.0
+            ],
+            "max_residual_A": 1.9073486328125e-06
+          }
+        }
+      },
+      "M_1V5": {
+        "A": 0.375,
+        "pins": [
+          "6",
+          "28",
+          "48"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 2.8998762046307682,
+            "slot_common_mohm": 27.6365138621119,
+            "source_to_slot_mohm": 30.53639006674267,
+            "common_mV": 11.451146275028501,
+            "common_mW": 4.294179853135688,
+            "equal_A_mV": [
+              15.172152231416744,
+              14.023964251079159,
+              11.451146285606777
+            ],
+            "pickup_mohm": [
+              -8.392397887746483e-12,
+              0.0
+            ],
+            "max_residual_A": 4.470348358154297e-08
+          },
+          "0.02": {
+            "source_mohm": 2.887957125642028,
+            "slot_common_mohm": 27.776133776711802,
+            "source_to_slot_mohm": 30.66409090235383,
+            "common_mV": 11.499034088382686,
+            "common_mW": 4.312137783143507,
+            "equal_A_mV": [
+              15.273791710830082,
+              14.110915371508973,
+              11.499034100044762
+            ],
+            "pickup_mohm": [
+              -1.219557788090242e-11,
+              0.0
+            ],
+            "max_residual_A": 8.940696716308594e-08
+          }
+        }
+      },
+      "C_3V3": {
+        "A": 3,
+        "pins": [
+          "A9",
+          "A10",
+          "B8"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 9.27717204150116,
+            "slot_common_mohm": 24.249227455549075,
+            "source_to_slot_mohm": 33.526399497050235,
+            "common_mV": 100.5791984911507,
+            "common_mW": 301.73759547345213,
+            "equal_A_mV": [
+              156.74200284181802,
+              156.22660035076728,
+              100.5791984828598
+            ],
+            "pickup_mohm": [
+              5.143618864167365e-11,
+              0.0
+            ],
+            "max_residual_A": 1.1175870895385742e-08
+          },
+          "0.02": {
+            "source_mohm": 9.31189279391126,
+            "slot_common_mohm": 24.360175929317347,
+            "source_to_slot_mohm": 33.672068723228605,
+            "common_mV": 101.01620616968582,
+            "common_mW": 303.04861850905746,
+            "equal_A_mV": [
+              156.9926091764344,
+              156.5165786481581,
+              101.01620614836787
+            ],
+            "pickup_mohm": [
+              -1.9486634528220748e-12,
+              0.0
+            ],
+            "max_residual_A": 1.1175870895385742e-08
+          }
+        }
+      },
+      "C_12V": {
+        "A": 2.1,
+        "pins": [
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 4.098282588024265,
+            "slot_common_mohm": 19.657594015201507,
+            "source_to_slot_mohm": 23.755876603225772,
+            "common_mV": 49.887340866774124,
+            "common_mW": 104.76341582022566,
+            "equal_A_mV": [
+              51.118450699640206,
+              50.8735154813288,
+              50.3978171013731,
+              49.885648730091624,
+              50.45186911000772
+            ],
+            "pickup_mohm": [
+              2.2722268511188304e-11,
+              0.0
+            ],
+            "max_residual_A": 2.9802322387695312e-08
+          },
+          "0.02": {
+            "source_mohm": 4.096032274394045,
+            "slot_common_mohm": 19.687639280793032,
+            "source_to_slot_mohm": 23.783671555187077,
+            "common_mV": 49.94571026589286,
+            "common_mW": 104.88599155837501,
+            "equal_A_mV": [
+              51.09239350159904,
+              50.858921005199214,
+              50.414021841205,
+              49.944134707855056,
+              50.468596270052586
+            ],
+            "pickup_mohm": [
+              -8.411049634560186e-13,
+              0.0
+            ],
+            "max_residual_A": 1.9073486328125e-06
+          }
+        }
+      },
+      "C_AUX": {
+        "A": 0.375,
+        "pins": [
+          "B10"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 2.8367303343889576,
+            "slot_common_mohm": 24.395496619875534,
+            "source_to_slot_mohm": 27.23222695426449,
+            "common_mV": 10.212085107849184,
+            "common_mW": 3.829531915443444,
+            "equal_A_mV": [
+              10.212085107849184
+            ],
+            "pickup_mohm": [
+              1.5762502414418122e-11,
+              0.0
+            ],
+            "max_residual_A": 4.656612873077393e-10
+          },
+          "0.02": {
+            "source_mohm": 2.815236453933621,
+            "slot_common_mohm": 24.286165089773032,
+            "source_to_slot_mohm": 27.101401543706654,
+            "common_mV": 10.163025578889995,
+            "common_mW": 3.8111345920837483,
+            "equal_A_mV": [
+              10.163025578889995
+            ],
+            "pickup_mohm": [
+              -5.857536677922326e-13,
+              0.0
+            ],
+            "max_residual_A": 5.820766091346741e-10
+          }
+        }
+      }
+    },
+    "B1.14": {
+      "M_3V3": {
+        "A": 0.5,
+        "pins": [
+          "2",
+          "24",
+          "39",
+          "41",
+          "52"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 2.065824214237745,
+            "slot_common_mohm": 15.637371541291637,
+            "source_to_slot_mohm": 17.703195755529382,
+            "common_mV": 8.851597877764691,
+            "common_mW": 4.4257989388823455,
+            "equal_A_mV": [
+              11.42940974945395,
+              11.098454040858943,
+              9.867417819842746,
+              9.855642212119932,
+              8.829895439340623
+            ],
+            "pickup_mohm": [
+              -2.19824158875781e-13,
+              0.0
+            ],
+            "max_residual_A": 1.2664605009149454e-07
+          },
+          "0.02": {
+            "source_mohm": 2.058208757571359,
+            "slot_common_mohm": 15.609550802280049,
+            "source_to_slot_mohm": 17.667759559851408,
+            "common_mV": 8.833879779925704,
+            "common_mW": 4.416939889962852,
+            "equal_A_mV": [
+              11.393933512086726,
+              11.054636361550106,
+              9.84945997675242,
+              9.838829420489382,
+              8.812919337751685
+            ],
+            "pickup_mohm": [
+              -1.41850975410307e-11,
+              0.0
+            ],
+            "max_residual_A": 1.85830387522401e-07
+          }
+        }
+      },
+      "M_1V5": {
+        "A": 0.375,
+        "pins": [
+          "6",
+          "28",
+          "48"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 1.9615777522661335,
+            "slot_common_mohm": 16.474409298319625,
+            "source_to_slot_mohm": 18.43598705058576,
+            "common_mV": 6.9134951439696595,
+            "common_mW": 2.5925606789886224,
+            "equal_A_mV": [
+              9.125605711813998,
+              8.470730925870864,
+              6.913495025353292
+            ],
+            "pickup_mohm": [
+              -2.349231920106831e-13,
+              0.0
+            ],
+            "max_residual_A": 4.861452751470097e-08
+          },
+          "0.02": {
+            "source_mohm": 1.9516130320555813,
+            "slot_common_mohm": 16.633441045918854,
+            "source_to_slot_mohm": 18.585054077974434,
+            "common_mV": 6.969395279240413,
+            "common_mW": 2.6135232297151547,
+            "equal_A_mV": [
+              9.214444118177648,
+              8.55784621466259,
+              6.969394998827549
+            ],
+            "pickup_mohm": [
+              -1.3461232128975098e-11,
+              0.0
+            ],
+            "max_residual_A": 5.809936531875337e-08
+          }
+        }
+      },
+      "C_3V3": {
+        "A": 3,
+        "pins": [
+          "A9",
+          "A10",
+          "B8"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 3.460202967066411,
+            "slot_common_mohm": 12.564638877973938,
+            "source_to_slot_mohm": 16.02484184504035,
+            "common_mV": 48.07452553512105,
+            "common_mW": 144.22357660536315,
+            "equal_A_mV": [
+              89.47742977361838,
+              88.95210634183184,
+              48.074526317343356
+            ],
+            "pickup_mohm": [
+              -1.2359002710127243e-12,
+              0.0
+            ],
+            "max_residual_A": 2.2351741790771484e-08
+          },
+          "0.02": {
+            "source_mohm": 3.4634821303641323,
+            "slot_common_mohm": 12.540996513053262,
+            "source_to_slot_mohm": 16.004478643417393,
+            "common_mV": 48.01343593025218,
+            "common_mW": 144.04030779075654,
+            "equal_A_mV": [
+              89.36042439529629,
+              88.88613697511948,
+              48.01343572641146
+            ],
+            "pickup_mohm": [
+              -3.6002312242544576e-12,
+              0.0
+            ],
+            "max_residual_A": 2.9802322387695312e-08
+          }
+        }
+      },
+      "C_12V": {
+        "A": 2.1,
+        "pins": [
+          "A2",
+          "A3",
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 3.194001943505256,
+            "slot_common_mohm": 11.054850999003536,
+            "source_to_slot_mohm": 14.248852942508792,
+            "common_mV": 29.922591179268466,
+            "common_mW": 62.83744147646377,
+            "equal_A_mV": [
+              31.052727389396555,
+              30.808960539669847,
+              30.34520980291702,
+              29.921675545129318,
+              30.409476889254652
+            ],
+            "pickup_mohm": [
+              -1.1892709039784677e-12,
+              0.0
+            ],
+            "max_residual_A": 2.9802322387695312e-08
+          },
+          "0.02": {
+            "source_mohm": 3.1848849070265652,
+            "slot_common_mohm": 11.057932084243333,
+            "source_to_slot_mohm": 14.242816991269898,
+            "common_mV": 29.909915681666785,
+            "common_mW": 62.81082293150025,
+            "equal_A_mV": [
+              30.96702526234827,
+              30.73927472504171,
+              30.291848424295928,
+              29.90918576084722,
+              30.37118389240892
+            ],
+            "pickup_mohm": [
+              -3.3066882565435662e-12,
+              0.0
+            ],
+            "max_residual_A": 2.9802322387695312e-08
+          }
+        }
+      },
+      "C_AUX": {
+        "A": 0.375,
+        "pins": [
+          "B10"
+        ],
+        "cases": {
+          "0.08": {
+            "source_mohm": 1.8930023380493748,
+            "slot_common_mohm": 15.339420182789512,
+            "source_to_slot_mohm": 17.232422520838888,
+            "common_mV": 6.462158445314583,
+            "common_mW": 2.4233094169929688,
+            "equal_A_mV": [
+              6.462158445314583
+            ],
+            "pickup_mohm": [
+              -6.552536291337674e-13,
+              0.0
+            ],
+            "max_residual_A": 1.4901161193847656e-08
+          },
+          "0.02": {
+            "source_mohm": 1.8870262936577622,
+            "slot_common_mohm": 15.23133612817235,
+            "source_to_slot_mohm": 17.118362421830113,
+            "common_mV": 6.4193859081862925,
+            "common_mW": 2.4072697155698597,
+            "equal_A_mV": [
+              6.4193859081862925
+            ],
+            "pickup_mohm": [
+              -1.9062529332813938e-12,
+              0.0
+            ],
+            "max_residual_A": 1.585583664365231e-08
+          }
+        }
+      }
+    }
+  },
+  "tip_access": {
+    "B1_14": {
+      "TP8.1": {
+        "net": "M_3V3_IN",
+        "xy_mm": [
+          111.0,
+          94.0
+        ],
+        "nominal_radius_mm": 0.75,
+        "margin_after_90um_mm": 0.66
+      },
+      "TP9.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          116.0,
+          94.0
+        ],
+        "nominal_radius_mm": 0.75,
+        "margin_after_90um_mm": 0.66
+      },
+      "TP2.1": {
+        "net": "M_PERST_N",
+        "xy_mm": [
+          117.0,
+          106.0
+        ],
+        "nominal_radius_mm": 0.75,
+        "margin_after_90um_mm": 0.66
+      }
+    },
+    "P2D": {
+      "C18.1": {
+        "net": "RAW_2V5",
+        "xy_mm": [
+          126.16,
+          82.71
+        ],
+        "nominal_radius_mm": 0.185,
+        "margin_after_90um_mm": 0.095
+      },
+      "R14.2": {
+        "net": "PG_AUX",
+        "xy_mm": [
+          121.7,
+          80.09
+        ],
+        "nominal_radius_mm": 0.14,
+        "margin_after_90um_mm": 0.05
+      },
+      "TP39.1": {
+        "net": "AUX_GATE",
+        "xy_mm": [
+          120.125,
+          82.5
+        ],
+        "nominal_radius_mm": 0.25,
+        "margin_after_90um_mm": 0.16
+      },
+      "TP10.1": {
+        "net": "RAMP_2V5",
+        "xy_mm": [
+          101.65,
+          105.85
+        ],
+        "nominal_radius_mm": 0.5,
+        "margin_after_90um_mm": 0.41
+      },
+      "TP11.1": {
+        "net": "GND",
+        "xy_mm": [
+          101.65,
+          86.5
+        ],
+        "nominal_radius_mm": 0.5,
+        "margin_after_90um_mm": 0.41
+      },
+      "TP15.1": {
+        "net": "USB_CC_OUT2",
+        "xy_mm": [
+          128.18,
+          87.13
+        ],
+        "nominal_radius_mm": 0.25,
+        "margin_after_90um_mm": 0.16
+      }
+    }
+  }
+}
