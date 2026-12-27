@@ -1,4 +1,4 @@
-"""Screen R4.6 PG delay and B1.12 contact network. The ramp model is an extrapolation."""
+"""Screen R4.7 PG delay and B1.12 contact network. The ramp model is an extrapolation."""
 
 import json
 import math

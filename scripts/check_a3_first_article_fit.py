@@ -76,7 +76,7 @@ def native_report(path, fitted):
 def cam_report(archive, holes):
     """Read the separate finished NPTH/PTH draws and the two silk plots."""
     from gerbonara import ExcellonFile, GerberFile
-    from gerbonara.graphic_objects import Arc, Line, Region
+    from gerbonara.graphic_objects import Arc, Flash, Line, Region
     from gerbonara.utils import MM
 
     def member(suffix):
@@ -111,7 +111,11 @@ def cam_report(archive, holes):
                 (xmin, ymin), (xmax, ymax) = obj.bounding_box(MM)
                 if max(xmin-cx, cx-xmax, ymin+cy, -cy-ymax) > 5:
                     continue
-                assert obj.polarity_dark
+                if not obj.polarity_dark:
+                    # KiCad subtracts solder-mask apertures from these silk films.
+                    # Bound ink with all positive strokes, without credit for clipping.
+                    assert isinstance(obj, Flash)
+                    continue
                 if isinstance(obj, Region):
                     # Nearby pin-1 triangles can only lower the distance to
                     # their bounding box. Check that even this bound is clear.
@@ -151,7 +155,10 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     native_path = engineering_package or KI
     with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
         ntc = 'Assembly/A3-NTC-assembly.step' in quote.namelist()
-        if ntc:
+        ramp = 'Assembly/RAMP.step' in quote.namelist()
+        if ramp:
+            assembly_step = 'Assembly/RAMP.step'
+        elif ntc:
             assembly_step = 'Assembly/A3-NTC-assembly.step'
         else:
             assembly_step = ('Assembly/A3-SPI-bias-assembly.step' if engineering_package
@@ -159,8 +166,13 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
         if not engineering_package:
             assert quote.read(assembly_step) == native.read('Review/A3-60R-assembly.step')
         prefix = 'Assembly/A3-NTC' if ntc else 'Assembly/A3'
-        placements = rows(quote.read(prefix + '-CPL-QUOTATION.csv'), 'Ref')
-        bom = rows(quote.read(prefix + '-BOM-QUOTATION.csv'), 'Reference')
+        if ramp:
+            placements = rows(quote.read('Assembly/RAMP-CPL.csv'), 'Ref')
+            bom = rows(quote.read('Assembly/RAMP-BOM.csv'), 'Reference')
+            assert all(r['Quote MPN'] == r['MPN'] and r['MPN'] for r in bom.values())
+        else:
+            placements = rows(quote.read(prefix + '-CPL-QUOTATION.csv'), 'Ref')
+            bom = rows(quote.read(prefix + '-BOM-QUOTATION.csv'), 'Reference')
         assert placements.keys() == bom.keys()
         with TemporaryDirectory() as temp:
             folder = Path(temp)

@@ -43,11 +43,11 @@ Wistron **06216-1 / KS note-3, Rev -1** 공개 회로도의 23·42·73장을 대
 
 CN10과 Q75에는 WWAN 장착 여부에 따라 실장 여부가 달라지는 옵션이 표시돼 있다. 06216-1의 회로상 근거를 확보했으며 사용자 기기의 FRU와 옵션은 아직 미확인이다. 실물 검증은 해당 슬롯의 3.3 V와 PERST#/REFCLK 파형, 알려진 PCIe 카드의 POST·열거, 실제 부하에서 전압 강하 순으로 기록한다. [WWAN 전원 스위치, 73장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)
 
-CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. A3는 39·41을 2·24·52와 연결하므로 삽입 전 M1에서 두 옵션 접점을 각각 확인한다.
+CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으로 묶여 있다. A3는 39·41을 2·24·52와, 37·43을 GND와 연결한다. 삽입 전 M1.1의 독립 패드에서 네 접점 모두의 배선을 확인한다. [52핀 대조표](../review/x61-cn10-m1/Contacts.csv)
 
 ### 무부하 CN10 측정점
 
-M1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 39/41을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P39/P41이 개방인지, 같은 3.3 V 전원에 연결되는지 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
+M1.1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 37/39/41/43을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P37/P43은 GND, P39/P41은 같은 3.3 V 전원 또는 각각 미연결임을 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
 
 ### A3 NTC 초도판의 슬롯 전원
 

@@ -1,4 +1,4 @@
-X61 CN10 passive socket probe M1 - Engineering fabrication review
+X61 CN10 passive socket probe M1.1 - Engineering fabrication review
 Refer to the current Edge.Cuts, X2 Gerbers and both Excellon files in CAM/.
 
 Board: 30.00 x 50.95 mm nominal, 2-layer FR-4, 35 um copper per side.
@@ -17,6 +17,7 @@ Confirm panel plating, bevel and key routing sequence in CAM before fabrication.
 Inspect setback, coating and thickness on both banks before release.
 Clear temporary plating bridges and electrically check all contacts.
 
-Use the XML netlist and probe map in Checks/ for the expected connectivity.
+Keep the ten measurement nets isolated, including pins 37, 39, 41 and 43.
+Use Contacts.csv, the XML netlist and probe map in Checks/ for the expected connectivity.
 STEP shows the square-edge 0.93 mm dielectric core, excluding outer copper,
 mask, plating and bevel. Finished contact thickness is specified above.

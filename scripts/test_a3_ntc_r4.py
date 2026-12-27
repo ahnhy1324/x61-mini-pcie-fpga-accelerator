@@ -133,10 +133,10 @@ class Assembly(unittest.TestCase):
                     z.read(f"Drawings/spi-{side}.png"),
                     R4.with_name(f"A3-NTC-RAMP-R4-spi-{side}.png").read_bytes(),
                 )
-        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "R23", "R25", "R26", "U47"])
+        self.assertEqual(lands["changed_CPL_positions"], ["C172", "C174", "C32", "R120", "R22", "R23", "R25", "R26", "U47"])
         self.assertEqual(lands["PTH_changes"], data["holes"])
         self.assertEqual(data["In2_USB_MAIN_3V3_um"], [298, 298])
-        a, b = data["R4.2"], data["R4.6"]
+        a, b = data["R4.2"], data["R4.7"]
         self.assertEqual((b["vias"], b["segments"]), (14, 82))
         cs = b["nets"]["SPI_CS_N"]
         self.assertEqual(cs["count"], 3)
@@ -209,11 +209,11 @@ class Assembly(unittest.TestCase):
             self.assertEqual(
                 z.read("Drawings/R4-sense.svg"), R4.with_name("A3-NTC-RAMP-R4-sense.svg").read_bytes()
             )
-            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.6")
+            self.assertEqual(json.loads(z.read("Checks/power-check.json"))["revision"], "NTC-RAMP-R4.7")
             for row in csv.DictReader(StringIO(z.read("Assembly/RAMP-CPL.csv").decode())):
                 if row["Ref"] in {"R112", "R113", "R182"}:
                     self.assertEqual(row["Side"], "top")
-        self.assertEqual(report["pcb_revision"], "R4.6")
+        self.assertEqual(report["pcb_revision"], "R4.7")
         self.assertEqual(report["drills"]["count"], 657)
         self.assertEqual(report["planes"]["windows"], 61)
         self.assertEqual(report["planes"]["pcie_refclk"], 18)
@@ -222,7 +222,7 @@ class Assembly(unittest.TestCase):
         self.assertEqual(trace["raw_centerline_without_plane_mm"], 0)
         self.assertLess(trace["trace_length_mm"], 1.0)
         self.assertTrue(all(r["net"].startswith("KELVIN_") for r in report["planes"]["remaining_gaps"]))
-        new = result["R4.6"]
+        new = result["R4.7"]
         self.assertLess(new["routes"]["SENSE"]["X2_mm"], 4)
         self.assertEqual(new["routes"]["SENSE"]["vias"], 1)
         self.assertLess(new["kelvin_mV"], 0.06)

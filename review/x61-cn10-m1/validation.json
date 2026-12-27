@@ -3,8 +3,8 @@
     "front": 26,
     "back": 26
   },
-  "top_probe_pads": 11,
-  "trace_segments": 32,
+  "top_probe_pads": 13,
+  "trace_segments": 42,
   "width_mm": 0.25,
   "trace_directions_deg": [
     0,
@@ -22,7 +22,21 @@
   ],
   "min_contact_tip_setback_before_bevel_mm": 0.15,
   "matching_pin_coordinates_to_A3": 52,
-  "revision": "M1",
+  "physical": {
+    "conductors": 41,
+    "terminal_sites": 65,
+    "barrels": 14,
+    "option_order": [
+      37,
+      39,
+      41,
+      43
+    ],
+    "option_pitch_mm": 3.2,
+    "signal_return_pitch_mm": 2.54,
+    "card_reference": "A3-NTC-RAMP-R4.zip"
+  },
+  "revision": "M1.1",
   "kicad": "9.0.7",
   "independent_cam_reader": "Gerbonara",
   "gerber_layers": 9,
@@ -30,7 +44,7 @@
   "drc": 0,
   "schematic_parity": 0,
   "unconnected": 0,
-  "isolated_nc_contacts": 32,
+  "isolated_nc_contacts": 30,
   "ground_contacts": [
     4,
     9,
@@ -53,7 +67,9 @@
     24,
     39,
     41,
-    52
+    52,
+    37,
+    43
   ],
   "assembly_bom_rows": 0,
   "placement_rows": 0,

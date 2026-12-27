@@ -1,4 +1,4 @@
-"""Check and draw the R4.6 divider from the two actual CAM data sets."""
+"""Check and draw the R4.7 divider from the two actual CAM data sets."""
 
 import io
 import json
@@ -17,18 +17,18 @@ S = "SENSE_SERDES_2V5"
 
 def sense_review(board, root, planes):
     old = "76c9eb3cec44fa2e7719490abd29435d928a47d9:review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
-    assert board.GetTitleBlock().GetRevision() == "A3 NTC RAMP R4.6 evaluation"
+    assert board.GetTitleBlock().GetRevision() == "A3 NTC RAMP R4.7 evaluation"
     with (
         ZipFile(io.BytesIO(subprocess.check_output(["git", "show", old]))) as before,
         ZipFile(root / "review.zip") as after,
     ):
         data = {}
         rows = []
-        for rev, z in (("R4", before), ("R4.6", after)):
+        for rev, z in (("R4", before), ("R4.7", after)):
             p = json.loads(z.read("Checks/power-check.json"))
             src = p["trial_ports"]["SERDES_2V5"]["sense"]
             dc = p["trial_dc"]["fine"]["SERDES_2V5"]
-            g = planes if rev == "R4.6" else json.loads(z.read("Checks/RAMP-checks.json"))["planes"]
+            g = planes if rev == "R4.7" else json.loads(z.read("Checks/RAMP-checks.json"))["planes"]
             gaps = g["remaining_gaps"]
             data[rev] = {
                 "routes": src,
@@ -51,11 +51,11 @@ def sense_review(board, root, planes):
                 )
                 assert abs(length - src[key]["mm"]) < 0.0001, (rev, key, length, src[key])
                 data[rev]["routes"][key]["X2_mm"] = length
-        assert data["R4.6"]["routes"]["SENSE"]["mm"] < 4 and data["R4.6"]["kelvin_mV"] < 0.06
+        assert data["R4.7"]["routes"]["SENSE"]["mm"] < 4 and data["R4.7"]["kelvin_mV"] < 0.06
         assert not any(r["net"] == S for r in planes["remaining_gaps"])
         assert (
-            data["R4.6"]["release_mV"] > 0
-            and data["R4.6"]["sum_projection_mm"] < data["R4"]["sum_projection_mm"]
+            data["R4.7"]["release_mV"] > 0
+            and data["R4.7"]["sum_projection_mm"] < data["R4"]["sum_projection_mm"]
         )
         expected = {"R112": (K, S), "R113": (S, "GND"), "R182": (S, "GND"), "TP31": ("USB_MAIN_FAULT_N",)}
         seen = {}

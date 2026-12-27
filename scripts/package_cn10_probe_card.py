@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import pcbnew as pcb
 
-from build_cn10_probe_card import A3, GROUND, MEASURE, NAME, RETURNS, ROOT, terminal_net
+from build_cn10_probe_card import A3, GROUND, MEASURE, NAME, RETURNS, ROOT, REVISION, terminal_net
 
 sys.path.insert(0, str(ROOT / 'build/fabrication-deps'))
 
@@ -23,6 +23,9 @@ from gerbonara.apertures import CircleAperture, RectangleAperture
 from gerbonara.graphic_objects import Arc, Flash, Line, Region
 from gerbonara.utils import MM
 from resvg_py import svg_to_bytes
+
+sys.path.insert(0, str(ROOT / 'build/routing-deps'))
+from check_cn10_contacts import verify_contacts
 
 
 LAYERS = ['F.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Paste', 'B.Paste',
@@ -209,8 +212,9 @@ def package(source, output, review, cli, step_python):
             (preview / f'M1-{side}-gerber.png').write_bytes(svg_to_bytes(
                 svg_string=svg, height=1000, dpi=96, background='#f6f8f8'))
     facts = verify_cam(board, plots, drills)
+    facts['physical'] = verify_contacts(board, plots, drills, checks)
     facts.update({
-        'revision': 'M1', 'kicad': drc['kicad_version'], 'independent_cam_reader': 'Gerbonara',
+        'revision': REVISION, 'kicad': drc['kicad_version'], 'independent_cam_reader': 'Gerbonara',
         'gerber_layers': len(plots), 'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0,
         'isolated_nc_contacts': check_netlist(board, checks / 'Netlist.xml'),
         'ground_contacts': list(GROUND), 'independent_probe_contacts': [pin for _, pin, *_ in MEASURE],
@@ -248,6 +252,7 @@ def package(source, output, review, cli, step_python):
     for name in ('M1-top.png', 'M1-top-gerber.png', 'M1-bottom-gerber.png', 'M1-schematic.pdf'):
         shutil.copyfile(preview / name, review / name)
     shutil.copyfile(checks / 'Validation.json', review / 'validation.json')
+    shutil.copyfile(checks / 'Contacts.csv', review / 'Contacts.csv')
     print(json.dumps(facts, indent=2))
 
 

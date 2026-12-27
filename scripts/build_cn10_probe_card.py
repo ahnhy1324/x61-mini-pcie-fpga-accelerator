@@ -23,15 +23,19 @@ GROUND = (4, 9, 15, 18, 21, 26, 27, 29, 34, 35, 40, 50)
 # Probe ref, connector pin, physical label, CAD X, CAD Y.
 MEASURE = (
     ('TP1', 2, 'P02 3V3', 103.6, 104),
-    ('TP2', 7, 'P07 CLKREQ', 105.6, 95),
+    ('TP2', 7, 'P07 CLKREQ#', 107.04, 95),
     ('TP3', 6, 'P06 1V5', 106.9, 112.4),
-    ('TP4', 22, 'P22 PERST', 114.8, 102),
+    ('TP4', 22, 'P22 PERST#', 114.8, 99),
     ('TP5', 24, 'P24 3V3', 115.6, 111),
-    ('TP6', 39, 'P39 OPT', 121.6, 98),
-    ('TP7', 41, 'P41 OPT', 123.2, 111),
-    ('TP8', 52, 'P52 3V3', 126.8, 89),
+    ('TP6', 39, 'P39', 120.4, 106),
+    ('TP7', 41, 'P41', 123.6, 106),
+    ('TP8', 52, 'P52 3V3', 126.8, 95),
+    ('TP12', 37, 'P37', 117.2, 106),
+    ('TP13', 43, 'P43', 126.8, 106),
 )
-RETURNS = (('TP9', 104, 86), ('TP10', 115, 87), ('TP11', 124.6, 104))
+RETURNS = (('TP9', 104.5, 95), ('TP10', 112.26, 99), ('TP11', 124.26, 95))
+OPTIONS = (37, 39, 41, 43)
+REVISION = 'M1.1'
 LIB = Path(sys.executable).resolve().parents[1] / 'share/kicad'
 
 
@@ -99,7 +103,7 @@ def build_pcb(folder):
     board.SetCopperLayerCount(2)
     board.GetDesignSettings().SetBoardThickness(pcb.FromMM(1))
     board.GetTitleBlock().SetTitle('X61 CN10 passive socket probe')
-    board.GetTitleBlock().SetRevision('M1')
+    board.GetTitleBlock().SetRevision(REVISION)
     nets = {}
     for name in ['GND', *(terminal_net(pin) for _, pin, *_ in MEASURE)]:
         nets[name] = pcb.NETINFO_ITEM(board, '/' + name)
@@ -154,7 +158,12 @@ def build_pcb(folder):
         tp = footprint(board, LIB / 'footprints/TestPoint.pretty', TEST, 'TestPoint', ref, name, (x, y))
         tp.FindPadByNumber('1').SetNet(nets[name])
         launch_x = pcb.ToMM(pads[pin].GetPosition().x)
-        if pads[pin].IsOnLayer(pcb.B_Cu):
+        if pin in OPTIONS:
+            assert pads[pin].IsOnLayer(pcb.F_Cu)
+            # Keep the same launch and splay the outer contacts at 45 degrees.
+            track(board, nets[name], pcb.F_Cu, .25, (launch_x,119.6),
+                  (launch_x,115.0), (x,115.0-abs(x-launch_x)), (x,y))
+        elif pads[pin].IsOnLayer(pcb.B_Cu):
             landing = (x, y+1.8)
             if launch_x == x:
                 track(board, nets[name], pcb.B_Cu, .25, (x,119.6), landing)
@@ -169,14 +178,14 @@ def build_pcb(folder):
             else:
                 track(board,nets[name],pcb.F_Cu,.25,(launch_x,119.6),
                       (launch_x,y+1.8+abs(x-launch_x)),(x,y+1.8),(x,y))
-        label_x = min(126.9, max(104.0, x))
+        label_x = 125.65 if pin == 52 else min(126.9, max(104.0, x))
         mark(board, caption, label_x, y-1.7)
     for ref, x, y in RETURNS:
         tp = footprint(board, LIB / 'footprints/TestPoint.pretty', TEST, 'TestPoint', ref, 'GND', (x,y))
         tp.FindPadByNumber('1').SetNet(nets['GND'])
         via(board, nets['GND'], (x,y+1.8))
         track(board, nets['GND'], pcb.F_Cu, .25, (x,y+1.8), (x,y))
-        mark(board, 'GND', x, y-1.7)
+        mark(board, 'GND', x-2.55, y)
     for pin in GROUND:
         x = pcb.ToMM(pads[pin].GetPosition().x)
         layer = pcb.F_Cu if pads[pin].IsOnLayer(pcb.F_Cu) else pcb.B_Cu
@@ -203,9 +212,11 @@ def build_pcb(folder):
         polygon.Append(vector(x,y))
     board.Add(plane)
     mark(board, 'X61 CN10', 115, 76, 1.4)
-    mark(board, 'PASSIVE SOCKET PROBE  M1', 115, 79, .93)
+    mark(board, 'PASSIVE PROBE  ' + REVISION, 115, 79, .98)
     mark(board, 'POWER OFF TO INSERT', 115, 81.6)
-    mark(board, 'NO EXTERNAL POWER', 115, 92)
+    mark(board, 'NO EXTERNAL POWER', 115, 84.2)
+    mark(board, 'HIGH Z ONLY', 115, 88.5)
+    mark(board, 'ISOLATED OPTIONS', 122, 102.1, .8)
 
     target = folder / f'{NAME}.kicad_pcb'
     pcb.SaveBoard(str(target), board)
@@ -238,16 +249,21 @@ def schematic(folder):
     lib_sym = 'cn10:Mini_Card_Contacts'
     pins = {i: ((-25.4 if i <= 26 else 25.4), 31.75-2.54*((i-1)%26)) for i in range(1,53)}
     fields = [
-        f'(symbol "{lib_sym}" (pin_names hide) (in_bom no) (on_board yes)',
+        f'(symbol "{lib_sym}" (pin_names (offset 1.27)) (in_bom no) (on_board yes)',
         '(property "Reference" "J" (at 0 36.83 0) (effects (font (size 1.27 1.27))))',
         '(property "Value" "MINI PCIe EDGE" (at 0 34.29 0) (effects (font (size 1.27 1.27))))',
         '(symbol "Mini_Card_Contacts_0_1" (rectangle (start -22.86 34.29) (end 22.86 -34.29)'
         ' (stroke (width 0.254) (type default)) (fill (type background))))',
         '(symbol "Mini_Card_Contacts_1_1"',
     ]
+    names = {p: caption.replace('P%02d ' % p, '') for _,p,caption,*_ in MEASURE}
+    names[24]='3V3 AUX'
+    names.update({p:'GND' for p in GROUND})
+    names.update({p:'OPT_%02d' % p for p in OPTIONS})
     for pin,(x,y) in pins.items():
+        title = names.get(pin, 'P%02d' % pin)
         fields.append(f'(pin passive line (at {x} {y:.2f} {0 if x<0 else 180}) (length 2.54)'
-                      f' (name "P{pin:02d}" (effects (font (size 1 1))))'
+                      f' (name "{title}" (effects (font (size 1 1))))'
                       f' (number "{pin}" (effects (font (size 1 1)))))')
     connector = '\n'.join(fields + [')',')'])
     (folder/'cn10.kicad_sym').write_text(
@@ -257,13 +273,18 @@ def schematic(folder):
     tp = _expression(raw, raw.index('(symbol "TestPoint"'))
     tp = tp.replace('(symbol "TestPoint"', '(symbol "Connector:TestPoint"', 1)
     parts = [f'(kicad_sch (version 20250114) (generator "eeschema") (uuid "{uid("sheet")}")'
-             ' (paper "A4") (title_block (title "X61 CN10 passive socket probe") (rev "M1"))',
+             f' (paper "A4") (title_block (title "X61 CN10 passive socket probe") (rev "{REVISION}"))',
              f'(lib_symbols {connector} {tp})']
 
     def use(ref, lib, value, fp, x, y, pin_numbers):
         data = [
             ('Reference',ref,x+3.81,y-3.81,''), ('Value',value,x+3.81,y-1.27,''),
             ('Footprint',fp,x,y,'(hide yes)')]
+        if ref == 'J1':
+            data[0] = ('Reference',ref,x-7.62,y-39.37,'')
+            data[1] = ('Value',value,x-7.62,y-36.83,'')
+        else:
+            data[1] = ('Value',value,x,y,'(hide yes)')
         prop = ''.join(f'(property "{k}" "{v}" (at {a} {b} 0) (effects (font (size 1 1))'
                        f' (justify left) {hide}))' for k,v,a,b,hide in data)
         terminals = ''.join(f'(pin "{pin}" (uuid "{uid(ref+str(pin))}"))' for pin in pin_numbers)
@@ -288,17 +309,39 @@ def schematic(folder):
             connect(net,(a,b),(a+(-15.24 if x<0 else 6.35),b),f'edge-{pin}')
         else:
             parts.append(f'(no_connect (at {a:.2f} {b:.2f}) (uuid "{uid(f"NC-{pin}")}"))')
-    terminals = [(ref,terminal_net(pin)) for ref,pin,*_ in MEASURE] + [(ref,'GND') for ref,*_ in RETURNS]
-    for k,(ref,net) in enumerate(terminals):
-        a,b = 163.83+50.8*(k//6),54.61+15.24*(k%6)
-        use(ref,'Connector:TestPoint',net,TEST_ID,a,b,[1])
-        connect(net,(a,b),(a,b+5.08),ref)
-    for txt,x,y in (('X61 CN10 passive socket probe',30.48,22.86),
-                    ('Separate supply-contact probes. Ground is the only shared net.',30.48,30.48),
-                    ('REFCLK and PCIe data contacts are open on this card.',30.48,153.67),
-                    ('Use the X61 motherboard clock targets for differential probing.',30.48,161.29)):
-        parts.append(f'(text "{txt}" (at {x} {y} 0) (effects (font (size 1.35 1.35))'
-                     f' (justify left)) (uuid "{uid(txt)}"))')
+    def note(txt, x, y, size=1.27, bold=False):
+        weight = '(bold yes)' if bold else ''
+        parts.append(f'(text "{txt}" (at {x:.2f} {y:.2f} 0) (effects (font (size {size} {size}) {weight})'
+                     f' (justify left)) (uuid "{uid(txt+str(x)+str(y))}"))')
+
+    note('X61   /   CN10   /   PASSIVE SOCKET PROBE',24.13,20.32,2.15,True)
+    note('High-impedance measurements only. Remove power before insertion or removal.',24.13,29.21,1.4)
+    note('01    CARD EDGE',24.13,40.64,1.45,True)
+    for x, title in [(144.78,'02    SUPPLY AND CONTROL'),(196.85,'03    AKITA OPTIONS'),(242.57,'04    RETURN')]:
+        note(title,x,40.64,1.38,True)
+    layout = {ref: (pin, terminal_net(pin)) for ref,pin,*_ in MEASURE}
+    layout.update({ref:(None,'GND') for ref,*_ in RETURNS})
+    groups = [
+        (147.32, [(1,'3V3'),(5,'3V3 AUX'),(8,'3V3'),(3,'1V5'),(2,'CLKREQ#'),(4,'PERST#')]),
+        (199.39, [(12,'Check GND'),(6,'Check 3V3'),(7,'Check 3V3'),(13,'Check GND')]),
+        (245.11, [(9,'GND'),(10,'GND'),(11,'GND')]),
+    ]
+    for x, group in groups:
+        for i,(n,caption) in enumerate(group):
+            ref='TP%d' % n
+            pin,net=layout.pop(ref)
+            y=55.88+15.24*i
+            use(ref,'Connector:TestPoint',net,TEST_ID,x,y,[1])
+            connect(net,(x,y),(x,y+2.54),ref)
+            note(('P%02d  ' % pin if pin else '') + caption, x+12.7, y-3.81,1.22)
+    assert not layout
+    note('MEASUREMENT ONLY',196.85,116.84,1.38,True)
+    note('P37 and P43 are isolated from GND.',196.85,124.46)
+    note('P39 and P41 are isolated from 3V3.',196.85,130.81)
+    note('Check all four before inserting the A3.',196.85,137.16)
+    note('REFCLK and PCIe data contacts are open on this card.',24.13,151.13)
+    note('No external supply. Only the twelve fixed ground fingers share a net.',24.13,158.75)
+    note('See motherboard drawing 06216-1, sheets 23, 42 and 78.',24.13,166.37)
     (folder/f'{NAME}.kicad_sch').write_text('\n'.join(parts+['(embedded_fonts no))','']),
                                             encoding='utf-8',newline='\n')
 

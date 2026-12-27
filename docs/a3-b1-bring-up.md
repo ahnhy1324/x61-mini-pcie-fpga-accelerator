@@ -1,9 +1,9 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-**현재 시험 조합은 [A3 NTC-RAMP R4.6과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.6에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
+**현재 시험 조합은 [A3 NTC-RAMP R4.7과 B1.12](manufacturing/a3-ntc-r4.md)다.** Mini 3.3 V 전용으로 구성한다. 지그의 R30 미실장, R32 10 kΩ과 JP1.3 미연결을 확인한다. 카드의 U46 TPS22997RYZR, U47 TPS3895ADRYR, C172 100 pF, C174 100 nF, R14 10 kΩ, R180 348 kΩ, C167 820 pF를 대조한다. R183과 R184는 R4.7에 없다. USB-C는 X61과 지그에서 분리한 카드 단독 시험에만 쓴다.
 
 1. 기본 C144 220 pF, C173 10 nF와 R173 57.6 kΩ에서 시작한다. C18.1과 TP10은 U46의 입력과 출력이다. U5 PG, C172.1, U46.10과 함께 관측한다. C23·C24 실효용량과 100 ns 부하 제거는 별도 측정한다.
-2. [R4.6 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
+2. [R4.7 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Checks/R4-capture.csv`와 `R4-events.csv`를 사용한다. 지그 R7과 카드 전압은 JP1이 켜지기 전부터 링크 성립까지 기록한다. 카드 TP2는 INIT_N이고 지그 TP2는 Mini PERST#다. [전체 판정 절차](manufacturing/a3-ntc-r4.md#실측-절차와-판정)에 따라 불확도를 포함한 500 mA와 리셋 순서를 확인한다.
 3. [기동 비교용 100 pF와 8.2 nF](../review/index.html#r46-trial)는 별도 시험이다. 기존 JP1 전압 하한에서 501.47 mA이므로 기본 실장과 섞지 않는다. U43이 감시하는 네 레일의 안정 시간과 C18 기동 순서를 확인한다. R173 조정은 따로 진행한다.
 
 ## 이전 기판별 비교 기록

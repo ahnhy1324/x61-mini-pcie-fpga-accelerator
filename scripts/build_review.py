@@ -64,7 +64,33 @@ def check_package_sheets(sheet_index, key, expected_count, native, directory, pd
     return sheets
 
 
+def check_socket_review():
+    folder = REVIEW / 'x61-cn10-m1'
+    fit = read(ROOT / 'docs/data/a3-ntc-r47-fit.json')
+    edge = read(ROOT / 'docs/data/a3-ntc-r47-edge.json')
+    if fit['revision'] != 'A3 NTC ' + edge['new']['revision'] or fit['step_models_compared'] != 294:
+        raise ValueError('Update A3 socket and STEP checks')
+    if fit['nearest_nonfinger_mm']['B_Mask'] != [edge['new']['setback_mm']['R120'], 'R120']:
+        raise ValueError('Check the bottom mask on the current assembly')
+    with zipfile.ZipFile(folder / fit['M1']) as probe:
+        results = json.loads(probe.read('Checks/Validation.json'))
+        if results != read(folder / 'validation.json') or results['revision'] != fit['probe_revision']:
+            raise ValueError('Recheck M1 against the current A3')
+        if results['physical']['conductors'] != 41 or results['physical']['option_order'] != [37, 39, 41, 43]:
+            raise ValueError('Verify all four independent option fingers')
+        for member in probe.namelist():
+            if member.startswith('KiCad/'):
+                path = ROOT / 'hardware/x61_cn10_probe' / member[6:]
+            elif member == 'Checks/Contacts.csv' or member.startswith('Preview/') and not member.endswith('.step'):
+                path = folder / Path(member).name
+            else:
+                continue
+            if path.read_bytes() != probe.read(member):
+                raise ValueError('Refresh M1 source and previews for ' + member)
+
+
 def write_index(data):
+    check_socket_review()
     bench = REVIEW / 'b1-cem-release-timer'
     proof = read(ROOT / 'docs/data/b1-12-mini-delay.json')
     with zipfile.ZipFile(bench / 'B1.12-MINI-DELAY.zip') as delay:
@@ -112,7 +138,7 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4.zip') as r4:
             power = json.loads(r4.read('Checks/power-check.json'))
             cam = json.loads(r4.read('Checks/RAMP-checks.json'))
-            if power['revision'] != 'NTC-RAMP-R4.6' or cam['pcb_revision'] != 'R4.6' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (434,294,0,0):
+            if power['revision'] != 'NTC-RAMP-R4.7' or cam['pcb_revision'] != 'R4.7' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (434,294,0,0):
                 raise ValueError('R4 package does not match the current assembly')
             if json.loads(r4.read('Checks/R4-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
                 raise ValueError('Check R4 with current B1.12')
@@ -123,6 +149,9 @@ def write_index(data):
                                 ('scripts/check_a3_ntc_r4_capture.py','Checks/check_a3_ntc_r4_capture.py')]:
                 if r4.read(member) != (ROOT/path).read_bytes():
                     raise ValueError('Republish R4 for '+path)
+            if (json.loads(r4.read('Checks/R4-edge.json')) != read(ROOT/'docs/data/a3-ntc-r47-edge.json')
+                    or r4.read('Drawings/R4-edge.svg') != (ntc_dir/'A3-NTC-RAMP-R4-edge.svg').read_bytes()):
+                raise ValueError('Refresh connector setback from R4.7 CAM')
             thermal_r4 = json.loads(r4.read('Checks/RAMP-R173.json'))
             if (r4.read('Rework/R173-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-R173.svg').read_bytes()
                     or r4.read('Checks/check_a3_thermal_captures.py') != (ROOT/'scripts/check_a3_thermal_captures.py').read_bytes()
@@ -131,7 +160,7 @@ def write_index(data):
             lands = json.loads(r4.read('Checks/R4-lands.json'))
             phases = json.loads(r4.read('Checks/R4-phases.json'))
             if (lands['Cu'], lands['Mask'], lands['Paste'], cam['drills']['type_vii'], power['timing']['C173_nF']) != (226,226,224,191,10):
-                raise ValueError('Verify R4.6 reflow and population')
+                raise ValueError('Verify R4.7 reflow and population')
             spi = json.loads(r4.read('Checks/R4-spi.json'))
             if r4.read('Drawings/R4-spi.svg') != (ntc_dir/'A3-NTC-RAMP-R4-spi.svg').read_bytes():
                 raise ValueError('Refresh the SPI drawing from the review package')
@@ -140,11 +169,11 @@ def write_index(data):
             precharge = json.loads(r4.read('Checks/R4-C167.json'))
             if ([row['pF'] for row in precharge['trials'] if row['selected']] != [820]
                     or power['startup']['timer']['dvdt_pf'] != 820):
-                raise ValueError('C167 population differs from the R4.6 input timing model')
+                raise ValueError('C167 population differs from the R4.7 input timing model')
             trial = json.loads(r4.read('Checks/R4-timing-trial.json'))
             if (r4.read('Rework/C144-C173-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-timing.svg').read_bytes()
                     or set(trial['cad']['changes']) != {'C144', 'C173'}):
-                raise ValueError('Update the paired R4.6 timing trial and both rework views')
+                raise ValueError('Update the paired R4.7 timing trial and both rework views')
             data['ntcR4'] = {'trial':trial,'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
                              'timing':power['timing'], 'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),

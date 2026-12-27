@@ -49,6 +49,7 @@ PACKAGE_DRAWINGS = {
     'NCU15WF104F6SRC': ((1.05, .55, .55),
                        'https://www.murata.com/-/media/webrenewal/products/thermistor/ntc/ncu/ncu15-s.ashx?cvid=20240402040000000000&la=en#page=6'),
     'TLV1812DSGR': ((2.10, 2.10, .80), 'https://www.ti.com/lit/ds/symlink/tlv1812.pdf#page=48'),
+    'TPS3895ADRYR': ((1.05, 1.50, .60), 'https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33'),
     'TPS3897ADRYR': ((1.05, 1.50, .60), 'https://www.ti.com/lit/ds/symlink/tps3897.pdf#page=32'),
 }
 MOUTH = ('R5', 'R120', 'R22', 'U22')
@@ -111,8 +112,10 @@ def examine(folder, package=SOURCE, fit_path=FIT):
     assert fit['source_rfq'] == package.name
     with ZipFile(package) as a3, ZipFile(M1) as m1:
         step = folder / 'assembly.step'
-        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step'}
+        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step'}
                           & set(a3.namelist()))
+        ramp = assembly_step == 'Assembly/RAMP.step'
+        maxima = json.loads(a3.read('Checks/step-check.json'))['parts'] if ramp else {}
         step.write_bytes(a3.read(assembly_step))
         laminate, models = read_step(step)
         a3_outline = profile(a3.read('CAM/x61_accel-Edge_Cuts.gbr'))
@@ -144,7 +147,8 @@ def examine(folder, package=SOURCE, fit_path=FIT):
             dims, source = (width, depth, .95), MLCC[mpn]
         elif mpn in PACKAGE_DRAWINGS:
             dims, source = PACKAGE_DRAWINGS[mpn]
-            if ref == 'R22':
+            # Use the installed orientation, including rotated supervisors.
+            if (x1-x0 < y1-y0) != (dims[0] < dims[1]) and dims[0] != dims[1]:
                 dims = dims[1], dims[0], dims[2]
         else:
             dims, source = None, None
@@ -158,6 +162,15 @@ def examine(folder, package=SOURCE, fit_path=FIT):
                 z0 = z1 - height
             sources[mpn] = source
             geometry = 'Package drawing dimensions on STEP seating plane'
+        if ramp and mpn in PACKAGE_DRAWINGS:
+            x0, y0, z0 = map(min, (x0, y0, z0), limits[:3])
+            x1, y1, z1 = map(max, (x1, y1, z1), limits[3:])
+            geometry = 'Envelope of STEP and oriented package drawing'
+        if 'max_body_mm' in maxima.get(ref, {}):
+            extra = maxima[ref]['max_body_mm']
+            x0, y0, z0 = map(min, (x0, y0, z0), extra[:3])
+            x1, y1, z1 = map(max, (x1, y1, z1), extra[3:])
+            geometry = 'Envelope including assembly maximum in step-check.json'
         parts[ref] = {'face': prior['side'], 'mpn': mpn, 'basis': geometry,
                       'limits_xyz_mm': [round(v, 6) for v in (x0, y0, z0, x1, y1, z1)]}
     pivot = (bottom+top)/2
@@ -263,9 +276,10 @@ def render(report):
         return f'<text x="{x}" y="{y}" class="{kind}">{escape(message)}</text>'
 
     boxes = []
+    ramp = 'revision' in report
     ntc = any(row['ref'] == 'TH1' for row in report['stations'])
     for side, shift, color in [('Top', 55, '#227d9b'), ('Bottom', 443, '#ad552f')]:
-        boxes.append(label(shift, 140, f'{side} face', 'sub'))
+        boxes.append(label(shift, 140, f'{side} face' + (' · top view' if ramp else ''), 'sub'))
         scale = 10.3
         plate = ' '.join(f'{shift+(x-100)*scale:.2f},{164+(y-70)*scale:.2f}'
                          for x, y in report['board_outline_xy_mm'])
@@ -283,17 +297,25 @@ def render(report):
             height = (row['s1_mm']-row['s0_mm'])*scale
             boxes.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{width:.2f}" height="{height:.2f}" fill="{color}" opacity=".42"/>')
             major = ('U1', 'J3') if side == 'Top' else ('U2', 'U10', 'U19', 'U40', 'U41', 'U22', 'J3', 'TH1', 'U44', 'U45')
+            if ramp:
+                major += ('U46', 'U47')
             if row['ref'] in major:
                 boxes.append(label(round(x+width/2, 1), round(y+height/2+4, 1), row['ref'], 'ref'))
         boxes.append(label(shift, 713, 'Contact edge · s = 0 mm', 'small'))
     boxes.extend([label(825, 140, 'Socket mouth · longitudinal limits', 'sub'),
                   label(825, 169, 'At 0°, from the contact edge. Dimensions in mm.', 'small'),
-                  label(825, 204, 'Ref', 'small'), label(930, 204, 'Body limit', 'small'),
+                  label(825, 204, 'Ref', 'small'), label(930, 204, 'Body', 'small'),
                   label(1050, 204, 'Footprint', 'small')])
+    if ramp:
+        boxes.append(label(1150, 204, 'Mask', 'small'))
     for index, row in enumerate(report['mouth']):
         y = 235+32*index
         boxes.extend([label(825, y, row['ref']), label(930, y, f"{row['inspection_body_start_mm']:.3f}"),
                       label(1050, y, f"{row['footprint_start_mm']:.3f}")])
+        if ramp:
+            boxes.append(label(1150, y, f"{row['cam_setback_mm']['Mask']:.3f}"))
+    if ramp:
+        boxes.append(label(825, 365, 'Bottom F1 5.10 mm · trial depth 5.60 mm', 'small'))
     boxes.extend([label(825, 398, 'Seated inspection depths', 'sub'),
                   label(825, 427, 'From the corresponding laminate face.', 'small'),
                   label(825, 452, '0.20 mm added to modeled projection.', 'small')])
@@ -304,6 +326,8 @@ def render(report):
                       ('U44', 'bottom', 'U44 supervisor, bottom')])
     else:
         items.append(('U10', 'bottom', 'SC-70 group, bottom'))
+    if ramp:
+        items[-2:] = [('U46', 'top', 'U46 load switch, top'), ('U47', 'bottom', 'U47 supervisor, bottom')]
     for index, (ref, face, title) in enumerate(items):
         row = next(r for r in report['stations'] if (r['ref'], r['face']) == (ref, face))
         boxes.append(label(825, 485+30*index, title))
@@ -314,8 +338,8 @@ def render(report):
             '.title{font-size:34px;font-weight:700}.sub{font-size:23px;font-weight:600}'
             '.small{font-size:16px}.ref{font-size:13px;text-anchor:middle;font-weight:600}</style>'
             '<rect width="1220" height="750" fill="#f8fbfc"/>'
-            + label(55, 64, ('A3 NTC' if ntc else 'A3 60 Ω') + ' · WWAN clearance inspection', 'title')
-            + label(55, 96, 'Seated footprint map from STEP geometry and package drawing limits.', 'small')
+            + label(55, 64, report.get('revision', 'A3 NTC' if ntc else 'A3 60 Ω') + ' · WWAN clearance inspection', 'title')
+            + label(55, 96, 'Blue and orange show body limits. Mask values come from Gerber. Check solder fillets on the assembled card.' if ramp else 'Seated footprint map from STEP geometry and package drawing limits.', 'small')
             + ''.join(boxes) + '</svg>\n')
 
 

@@ -57,8 +57,8 @@ def build(root, cli):
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.6 evaluation" in board.read_bytes():
-        expected.update({"C32", "R23", "R25", "R26", "R112", "R113", "R182"})
+    if b"R4.7 evaluation" in board.read_bytes():
+        expected.update({"C32", "R22", "R120", "R23", "R25", "R26", "R112", "R113", "R182"})
     assert moved == expected, moved
     report = {
         "count": len(b[1]),
