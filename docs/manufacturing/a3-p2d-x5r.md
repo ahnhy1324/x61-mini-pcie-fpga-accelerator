@@ -4,6 +4,8 @@
 
 [카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/raw/refs/heads/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [실장 위치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [계산과 실장 대조 결과](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2d-x5r.json) · [지그 준비와 온도 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-14-monitor.md)
 
+**호스트를 분리한 첫 시험**에는 카드 ZIP의 `Checks/Charge`에서 X5R을 선택한다. 지시 오차 방향까지 반영한 TP9·TP8·C18·TP10 하한은 201·561·509·1,362 µs다. 세 구간을 먼저 확인하고 아래의 PG_AUX 동시 기록, 중단·재기동, 호스트 연결 기록도 확인한다. 지그의 R7과 해당 파형에서 판정한 전류 상한은 모두 500 mA 미만이어야 한다. [기구와 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-charge.md)
+
 ## 교체 범위
 
 | 위치 | 품번 | 정격과 공차 | 역할 |

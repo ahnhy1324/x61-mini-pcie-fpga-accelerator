@@ -10,6 +10,10 @@
 
 D.2 표기는 PCB와 거버의 리비전, 18개 회로도 표제란에서 확인한다. D.1에서 변경한 IO0의 In5 경로를 유지하고, D.2에서는 표시·감시 신호 등의 우회를 정리했다. [배선 변경과 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-routing.md)를 참조한다. 배선 수정으로 부품이나 R173 조정법은 달라지지 않는다. B1.14-M에서 수행할 냉기동 및 SPI 계측 절차는 ZIP의 `Checks/SPI/README.md`에 있다.
 
+## 외부 지그에서 첫 전원 인가
+
+카드 ZIP의 `Checks/Charge`에 [측정 위치와 판정 방법](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-charge.md), 투명판 STEP·DXF와 구간별 CSV가 있다. Pi FFC와 USB-C를 분리하고 전류 제한 상태를 기록한다. R7의 지시 오차 방향까지 포함한 순차 기동 예상 상한은 490.92 mA다. 500 mA에 닿으면 중지한다. P2D 냉기동 사전 시험에서 TP10의 10~90% 하한은 1,362 µs다. 별도의 중단·재기동 및 열시험도 필요하다. 이 가이드는 열시험과 노트북 장착 전 제거한다.
+
 ## 전원부 실장 선택
 
 **기본은 X7R과 R173 57.6 kΩ이다.** [X5R 10개 부품 교체와 측정 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-x5r.md)은 같은 8층 기판을 사용하는 B1.14-M 외부 시험안이다. ZIP의 `Assembly/X5R/` 안에 교체 위치, 전용 BOM과 CPL, 변경된 2·5·15쪽과 냉기동·재기동·충전 중첩 판정기가 있다. 아래의 기본판 판정기와 섞지 않는다. 온도 조정만 필요할 때는 전원부를 교체하지 않는다.

@@ -413,7 +413,9 @@ def include(files, root, cli):
         add(files, work, cli)
 
 
-def rebuild(root, cli):
+def rebuild(root, cli, ocp):
+    from check_p2d_charge import include as charge_report
+
     root.mkdir(exist_ok=False, parents=True)
     with ZipFile(CARD) as z:
         files = {k: z.read(k) for k in z.namelist() if not k.startswith(PREFIX)}
@@ -430,6 +432,7 @@ def rebuild(root, cli):
 
     save(root / "layers.zip", files)
     spi_report(files, root, compare(root))
+    charge_report(files, root, ocp)
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None and len(z.namelist()) == len(files)
@@ -444,6 +447,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("folder", type=Path)
     p.add_argument("--cli", type=Path, default=Path("kicad-cli"))
+    p.add_argument("--ocp-python", default="python")
     args = p.parse_args()
     assert args.folder.resolve().is_relative_to(Path("build").resolve())
-    rebuild(args.folder, args.cli)
+    rebuild(args.folder, args.cli, args.ocp_python)

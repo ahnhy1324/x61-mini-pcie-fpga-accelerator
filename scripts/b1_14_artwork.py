@@ -39,7 +39,7 @@ def exposed(z, card):
                 solids[ref] = box(x, y, u, v)
     checks = (
         [
-            ("C18.1", "RAW_2V5", 82.71),
+            ("C18.1", "RAW_2V5", 82.64),
             ("R14.2", "PG_AUX", 80.09),
             ("TP39.1", "AUX_GATE", None),
             ("TP10.1", "RAMP_2V5", None),
@@ -221,7 +221,7 @@ def probe_scene(bench, card):
         s.label(
             left,
             690,
-            f"잔여 반경   {coord[key]['margin_after_90um_mm'] * 1000:.0f} µm"
+            f"공칭 잔여 반경   {coord[key]['margin_after_90um_mm'] * 1000:.0f} µm"
             if iscard
             else "R7 양단 차동 측정",
             21,
@@ -230,7 +230,7 @@ def probe_scene(bench, card):
     s.label(
         42,
         735,
-        "부품 공차와 땜납 형상은 미반영입니다. R14는 실장 전에 가는 측정선을 연결하거나 현미경으로 접촉을 확인합니다.",
+        "C18 길이 1.80 mm와 50 µm 편심을 가정하면 잔여 20 µm입니다. 실제 필렛과 중심은 현미경으로 확인합니다.",
         21,
     )
     return s.save(), {"B1_14": jig, "P2D": points}

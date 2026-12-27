@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D D.2 · 냉기동 전류와 탈착식 측정 가이드](docs/manufacturing/a3-p2d-charge.md)** · [측정점 확대](review/a3-ntc-push-pull/A3-P2D-charge.svg) · [가이드 STEP·DXF와 파형 판정기](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [오차 계산 화면](review/index.html#p2d-charge)
+
+기존 8층 카드와 B1.14-M의 고정홀을 씁니다. 카드 ZIP의 `Checks/Charge`에서 Pi FFC와 USB-C를 분리한 첫 시험 절차를 확인합니다. R7 교정 목표에서 순차 기동 전류의 최대 보고값은 490.92 mA로 예상합니다. 오차 포함 500 mA가 되면 중지합니다. 열시험과 X61 장착 시 가이드를 제거합니다. 실측 전이며 제작을 보류합니다.
+
 **[P2D Artwork D.2 · 표시 신호 배선과 전원면](docs/manufacturing/a3-p2d-routing.md)** · [거버 전후 확대](review/a3-ntc-push-pull/A3-P2D-routing.svg) · [카드 KiCad·회로도·거버·BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [배선 검토 화면](review/index.html#p2d-routing)
 
 8층과 부품 배치를 유지했습니다. PG_BUF는 64.41 → 46.38 mm, DONE_BUF는 60.09 → 50.57 mm로 줄었고 비아 4개를 제거했습니다. 조립 및 제작 검토에는 D.2의 도면·거버·드릴을 함께 사용합니다.
@@ -12,7 +16,7 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 [P2D 전원부 X5R 시험안](docs/manufacturing/a3-p2d-x5r.md) · [교체 위치](review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [실장과 기동 계산](docs/data/a3-p2d-x5r.json) · [기본판과 실장안 비교](review/index.html#p2d-x5r)
 
-같은 8층 기판에서 부품 10개만 바꿉니다. X7R 기본 조립은 유지합니다. B1.14-M에서 시험할 X5R은 카드 ZIP의 `Assembly/X5R/` 전용 BOM·CPL과 판정기를 씁니다. 계산상 순차 기동 486.48 mA, U5와 U46 중첩 642.84 mA입니다. 온도 차단점 조정은 R173 한 개만 교체하는 별도 시험입니다. 실측 전 제작 보류입니다.
+같은 8층 기판에서 부품 10개만 바꿉니다. X7R 기본 조립은 유지합니다. B1.14-M에서 시험할 X5R은 카드 ZIP의 `Assembly/X5R/` 전용 BOM·CPL과 판정기를 씁니다. 중심값 지시 가정에서 순차 기동 486.48 mA, U5와 U46 중첩 642.84 mA입니다. 온도 차단점 조정은 R173 한 개만 교체하는 별도 시험입니다. 실측 전 제작 보류입니다.
 
 **[B1.14-M 4층 지그와 P2D 통합 검토](review/index.html#b1-14)** · [지그 KiCad·거버·드릴·STEP과 시험표](review/b1-cem-release-timer/B1.14-M.zip) · [전원 배선 전후 비교](review/b1-cem-release-timer/B1.14-copper.svg) · [열 보호와 교체 위치](review/b1-cem-release-timer/B1.14-M-thermal.svg) · [감시 전압 측정점](review/b1-cem-release-timer/B1.14-M-probes.svg) · [검증 결과와 시험 순서](docs/manufacturing/b1-14-monitor.md)
 

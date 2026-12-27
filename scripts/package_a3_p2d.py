@@ -255,9 +255,10 @@ def cam_delta(a, b):
     return {"flashes_and_lines": stats, "drills_before": removed, "drills_after": added, "same_edge": True}
 
 
-def publish(root, cli):
+def publish(root, cli, ocp):
     from a3_p2d_drawing import drawing
     from check_a3_p2d_restart import HEADER, decay
+    from check_p2d_charge import include as charge_report
     from check_p2d_spi import compare
     from check_p2d_spi import include as spi_report
     from package_p2d_x5r import include
@@ -323,6 +324,7 @@ def publish(root, cli):
 
     routing_report(files, root)
     spi_report(files, root, compare(root))
+    charge_report(files, root, ocp)
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None
@@ -349,7 +351,7 @@ def build(root, cli, ocp):
     readback(cli, root / "checked.zip", files, root, plated=646)
     save(root / "layers.zip", files)
     cap_screen(root)
-    publish(root, cli)
+    publish(root, cli, ocp)
 
 
 if __name__ == "__main__":

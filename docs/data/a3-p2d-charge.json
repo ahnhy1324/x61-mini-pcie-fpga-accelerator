@@ -1,0 +1,469 @@
+{
+  "artwork": "D.2",
+  "fixture": "B1.14-M",
+  "measured": false,
+  "release": false,
+  "pads": {
+    "card": {
+      "TP11": {
+        "pin": "1",
+        "net": "GND",
+        "xy_mm": [
+          101.65,
+          86.5
+        ],
+        "radius_mm": 0.5
+      },
+      "TP7": {
+        "pin": "1",
+        "net": "VIN_PROTECTED",
+        "xy_mm": [
+          101.65,
+          99.4
+        ],
+        "radius_mm": 0.5
+      },
+      "TP8": {
+        "pin": "1",
+        "net": "CORE_1V1",
+        "xy_mm": [
+          101.65,
+          101.55
+        ],
+        "radius_mm": 0.5
+      },
+      "TP9": {
+        "pin": "1",
+        "net": "IO_1V8",
+        "xy_mm": [
+          101.65,
+          103.7
+        ],
+        "radius_mm": 0.5
+      },
+      "TP10": {
+        "pin": "1",
+        "net": "RAMP_2V5",
+        "xy_mm": [
+          101.65,
+          105.85
+        ],
+        "radius_mm": 0.5
+      },
+      "TP35": {
+        "pin": "1",
+        "net": "INPUT_OK",
+        "xy_mm": [
+          128.35,
+          108.0
+        ],
+        "radius_mm": 0.5
+      },
+      "TP36": {
+        "pin": "1",
+        "net": "IO_OK",
+        "xy_mm": [
+          128.35,
+          110.15
+        ],
+        "radius_mm": 0.5
+      },
+      "TP37": {
+        "pin": "1",
+        "net": "CORE_GROUP_OK",
+        "xy_mm": [
+          128.35,
+          112.3
+        ],
+        "radius_mm": 0.5
+      },
+      "TP39": {
+        "pin": "1",
+        "net": "/filters/AUX_GATE",
+        "xy_mm": [
+          120.125,
+          82.5
+        ],
+        "radius_mm": 0.25
+      },
+      "C18": {
+        "pin": "1",
+        "net": "RAW_2V5",
+        "xy_mm": [
+          126.16,
+          82.64
+        ],
+        "radius_mm": 0.115,
+        "body_end_margin_max_length_mm": 0.16,
+        "body_margin_50um_placement_mm": 0.11
+      },
+      "R14": {
+        "pin": "2",
+        "net": "PG_AUX",
+        "xy_mm": [
+          121.7,
+          80.09
+        ],
+        "radius_mm": 0.14
+      }
+    },
+    "rig": {
+      "TP8.1": {
+        "net": "M_3V3_IN",
+        "xy_mm": [
+          111.0,
+          94.0
+        ],
+        "nominal_radius_mm": 0.75,
+        "margin_after_90um_mm": 0.66
+      },
+      "TP9.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          116.0,
+          94.0
+        ],
+        "nominal_radius_mm": 0.75,
+        "margin_after_90um_mm": 0.66
+      }
+    },
+    "verified": {
+      "IO_OK": "U20.15 U22.2 R117.2 TP36.1",
+      "CORE_EN": "U22.3 U22.4 U3.1 R120.1",
+      "CORE_GROUP_OK": "TP37.1 U43.5 R118.2 U22.5",
+      "AUX_EN": "U22.6 U22.9 U5.1 R121.1",
+      "PG_AUX": "R14.2 U5.2 U47.3",
+      "/filters/AUX_GATE": "U47.4 U46.10 TP39.1",
+      "/filters/AUX_CT": "U46.9 C173.1 R184.1",
+      "/filters/CT_AUX_PG": "U47.5 C172.1"
+    },
+    "card_NPTH_mm": [
+      [
+        102.9,
+        72.9,
+        2.6
+      ],
+      [
+        127.1,
+        72.9,
+        2.6
+      ]
+    ]
+  },
+  "mesh": {
+    "0.08": {
+      "input_A": 0.49104477611940295,
+      "converter_and_other_A": 0.48226977611940297,
+      "U2_out_V": 3.1954581636094415,
+      "min_ports_V": [
+        3.1715805234781085,
+        3.1726191641007917,
+        3.1683277097822033,
+        3.1773364723514157
+      ],
+      "buck_out_mW": 964.7289433037841
+    },
+    "0.02": {
+      "input_A": 0.49104477611940295,
+      "converter_and_other_A": 0.48226977611940297,
+      "U2_out_V": 3.1954180506252365,
+      "min_ports_V": [
+        3.171554869190119,
+        3.1726082887126883,
+        3.1682122054207595,
+        3.1772783060528216
+      ],
+      "buck_out_mW": 964.6920350936415
+    }
+  },
+  "rise_us": {
+    "X7R": {
+      "TP9": 171,
+      "TP8": 561,
+      "C18": 318,
+      "TP10": 1362
+    },
+    "X5R": {
+      "TP9": 201,
+      "TP8": 561,
+      "C18": 509,
+      "TP10": 1362
+    }
+  },
+  "ceiling_mW": 964,
+  "profiles": {
+    "X7R": {
+      "io-core": {
+        "signals": [
+          "TP9",
+          "TP36",
+          "TP8"
+        ],
+        "uF": [
+          38.6,
+          182.4
+        ],
+        "load_mW": 547.0500000000001,
+        "charge_mW": 416.94,
+        "next_fast_mW": 369.8557632,
+        "previous_mA": 24.912294603174598,
+        "previous_V_ms": 0.5378301943690543,
+        "previous_50us_mV": 26.891509718452717,
+        "overlap_R7_mA": 567.142050139319,
+        "estimated_gap_us": 633.7116862688906
+      },
+      "core-raw": {
+        "signals": [
+          "TP8",
+          "TP37",
+          "C18"
+        ],
+        "uF": [
+          182.4,
+          20.0
+        ],
+        "load_mW": 547.7587500000001,
+        "charge_mW": 416.24,
+        "next_fast_mW": 209.475,
+        "previous_mA": 179.01731601731603,
+        "previous_V_ms": 0.8178788195235565,
+        "previous_50us_mV": 40.893940976177824,
+        "overlap_R7_mA": 567.545382511342,
+        "estimated_gap_us": 651.3573225020446
+      },
+      "raw-ramp": {
+        "signals": [
+          "C18",
+          "TP39",
+          "TP10"
+        ],
+        "uF": [
+          20.0,
+          20.6
+        ],
+        "load_mW": 863.91375,
+        "charge_mW": 100.08,
+        "next_fast_mW": 83.28417033361492,
+        "previous_mA": 6.398411301480029,
+        "previous_V_ms": 0.2666004708950012,
+        "previous_50us_mV": 13.33002354475006,
+        "overlap_R7_mA": 581.9020252857331,
+        "estimated_gap_us": 489.5095033551368
+      }
+    },
+    "X5R": {
+      "io-core": {
+        "signals": [
+          "TP9",
+          "TP36",
+          "TP8"
+        ],
+        "uF": [
+          45.3,
+          182.4
+        ],
+        "load_mW": 547.0500000000001,
+        "charge_mW": 416.94,
+        "next_fast_mW": 369.8557632,
+        "previous_mA": 24.912294603174598,
+        "previous_V_ms": 0.4582835651798124,
+        "previous_50us_mV": 22.914178258990617,
+        "overlap_R7_mA": 584.5992125047167,
+        "estimated_gap_us": 608.0821939536498
+      },
+      "core-raw": {
+        "signals": [
+          "TP8",
+          "TP37",
+          "C18"
+        ],
+        "uF": [
+          182.4,
+          32.0
+        ],
+        "load_mW": 547.7587500000001,
+        "charge_mW": 416.24,
+        "next_fast_mW": 335.15999999999997,
+        "previous_mA": 70.19913419913424,
+        "previous_V_ms": 0.3207197286144656,
+        "previous_50us_mV": 16.03598643072328,
+        "overlap_R7_mA": 628.2325946008463,
+        "estimated_gap_us": 651.3573225020446
+      },
+      "raw-ramp": {
+        "signals": [
+          "C18",
+          "TP39",
+          "TP10"
+        ],
+        "uF": [
+          32.0,
+          20.6
+        ],
+        "load_mW": 863.91375,
+        "charge_mW": 100.08,
+        "next_fast_mW": 83.28417033361492,
+        "previous_mA": 6.398411301480029,
+        "previous_V_ms": 0.16662529430937575,
+        "previous_50us_mV": 8.331264715468787,
+        "overlap_R7_mA": 642.8444361556999,
+        "estimated_gap_us": 430.2989770393474
+      }
+    }
+  },
+  "nominal_peak_mA": 482.0517898442869,
+  "R7": {
+    "calibrated": {
+      "error_mohm": 0.05,
+      "differential_uV": 20,
+      "indicated_case_mA": 486.4842108987808,
+      "worst_report_mA": 490.91663195327476,
+      "true_mA_for_comparison": 491.04477611940297
+    },
+    "one_percent_35K": {
+      "error_mohm": 0.12625,
+      "differential_uV": 20,
+      "indicated_case_mA": 490.24108352377453,
+      "worst_report_mA": 498.43037720326225,
+      "true_mA_for_comparison": 483.5822737933588
+    },
+    "one_percent_35K_50uV": {
+      "error_mohm": 0.12625,
+      "differential_uV": 50,
+      "indicated_case_mA": 493.2794428097601,
+      "worst_report_mA": 504.5070957752334,
+      "true_mA_for_comparison": 477.6570793729169
+    }
+  },
+  "locator": {
+    "plate_mm": [
+      100.0,
+      -114.5,
+      0.0,
+      130.0,
+      -70.0,
+      2.0
+    ],
+    "above_card_mm": 3.0,
+    "holes_xy_radius_mm": [
+      [
+        102.9,
+        72.9,
+        1.2
+      ],
+      [
+        127.1,
+        72.9,
+        1.2
+      ],
+      [
+        101.65,
+        86.5,
+        0.6
+      ],
+      [
+        101.65,
+        99.4,
+        0.6
+      ],
+      [
+        101.65,
+        101.55,
+        0.6
+      ],
+      [
+        101.65,
+        103.7,
+        0.6
+      ],
+      [
+        101.65,
+        105.85,
+        0.6
+      ],
+      [
+        128.35,
+        108.0,
+        0.6
+      ],
+      [
+        128.35,
+        110.15,
+        0.6
+      ],
+      [
+        128.35,
+        112.3,
+        0.6
+      ]
+    ],
+    "spacers_OD_ID_height_mm": [
+      4.5,
+      2.4,
+      3.0
+    ],
+    "volume_mm3": 1433.100889,
+    "card_models": 296,
+    "fixture_models": 133,
+    "socket_mm": [
+      100.05,
+      -125.7,
+      -5.963802,
+      129.95,
+      -116.45,
+      1.4862
+    ],
+    "clearance_mm": {
+      "plate_to_components": {
+        "probe": "plate",
+        "obstacle": "U7",
+        "distance_mm": 1.465
+      },
+      "spacers_to_components": {
+        "probe": "1",
+        "obstacle": "U30",
+        "distance_mm": 1.1962
+      },
+      "plate_to_socket": {
+        "probe": "plate",
+        "obstacle": "JM1",
+        "distance_mm": 3.9994
+      },
+      "probe_to_plate": {
+        "probe": "TP35",
+        "obstacle": "plate",
+        "distance_mm": 0.3
+      },
+      "probe_to_components": {
+        "probe": "TP8",
+        "obstacle": "R28",
+        "distance_mm": 1.0348
+      },
+      "through_to_U1": {
+        "probe": "plate",
+        "obstacle": "U1",
+        "distance_mm": 1.504
+      },
+      "through_to_J3": {
+        "probe": "plate",
+        "obstacle": "J3",
+        "distance_mm": 0.58
+      },
+      "access_C18": {
+        "probe": "C18",
+        "obstacle": "plate",
+        "distance_mm": 1.74
+      },
+      "access_R14": {
+        "probe": "R14",
+        "obstacle": "plate",
+        "distance_mm": 0.74
+      },
+      "access_TP39": {
+        "probe": "TP39",
+        "obstacle": "plate",
+        "distance_mm": 2.025
+      }
+    }
+  }
+}
