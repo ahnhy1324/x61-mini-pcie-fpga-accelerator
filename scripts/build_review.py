@@ -208,6 +208,25 @@ def write_index(data):
                     ('Drawings/P2D.svg', ntc_dir/'A3-NTC-RAMP-R4-P2D.svg')):
                 if p2d.read(name)!=path.read_bytes():
                     raise ValueError('Refresh P2D '+name)
+            x5r = read(ROOT/'docs/data/a3-p2d-x5r.json')
+            for name, path in (
+                    ('Checks/results.json', ROOT/'docs/data/a3-p2d-x5r.json'),
+                    ('Checks/curves.json', ROOT/'docs/data/a3-p2d-x5r-curves.json'),
+                    ('README.md', ROOT/'docs/manufacturing/a3-p2d-x5r.md'),
+                    ('Checks/measure_p2d_x5r.py', ROOT/'scripts/measure_p2d_x5r.py'),
+                    ('p2d_x5r.py', ROOT/'scripts/p2d_x5r.py'),
+                    ('locations.svg', ntc_dir/'A3-P2D-X5R.svg')):
+                if p2d.read('Assembly/X5R/'+name)!=path.read_bytes():
+                    raise ValueError('Refresh P2D X5R '+name)
+            cad=x5r['CAD']
+            if (x5r['measured'] or x5r['release'] or len(cad['matching_CAM'])!=17
+                    or cad['matching_nets']!=435 or cad['matching_positions']!=296 or len(cad['lands'])!=10
+                    or any(cad[k] for k in ('erc','drc','extra_drc','unconnected','parity'))
+                    or any(cad['readback'][k] for k in ('opens','shorts','islands'))
+                    or cad['readback']['ipc_contacts']!=2008 or set(cad['readback']['U1'].values())!={381}
+                    or x5r['current']['base']['overlap_mA']!=data['b114']['monitor']['overlap']):
+                raise ValueError('Check X5R assembly, power and timing')
+            data['b114']['x5r'] = {k:x5r[k] for k in ('timing','current','capacitance','rise_limits_us')}
             c = json.loads(p2d.read('Checks/CAM.json'))
             if (restart['revision']!='R4.10-P2D' or restart['measured'] or restart['release']
                     or c['pcb_revision']!=restart['revision'] or c['installed']!=296

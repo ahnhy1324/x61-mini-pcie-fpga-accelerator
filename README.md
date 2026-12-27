@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+[P2D 전원부 X5R 시험안](docs/manufacturing/a3-p2d-x5r.md) · [교체 위치](review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [실장과 기동 계산](docs/data/a3-p2d-x5r.json) · [기본판과 실장안 비교](review/index.html#p2d-x5r)
+
+같은 8층 기판에서 부품 10개만 바꿉니다. X7R 기본 조립은 유지합니다. B1.14-M에서 시험할 X5R은 카드 ZIP의 `Assembly/X5R/` 전용 BOM·CPL과 판정기를 씁니다. 계산상 순차 기동 486.48 mA, U5와 U46 중첩 642.84 mA입니다. 온도 차단점 조정은 R173 한 개만 교체하는 별도 시험입니다. 실측 전 제작 보류입니다.
+
 **[B1.14-M 4층 지그와 P2D 통합 검토](review/index.html#b1-14)** · [지그 KiCad·거버·드릴·STEP과 시험표](review/b1-cem-release-timer/B1.14-M.zip) · [전원 배선 전후 비교](review/b1-cem-release-timer/B1.14-copper.svg) · [열 보호와 교체 위치](review/b1-cem-release-timer/B1.14-M-thermal.svg) · [감시 전압 측정점](review/b1-cem-release-timer/B1.14-M-probes.svg) · [검증 결과와 시험 순서](docs/manufacturing/b1-14-monitor.md)
 
 [B1.14 기판](docs/manufacturing/b1-14-mini-por.md)의 R28·R29만 교체해 지그 전원 감지 범위를 조정합니다. P2D와 지그의 접지 경로까지 포함해 전원 5핀·접지 14핀에서 U33 입력의 계산 여유가 36.58 mV에서 49.89 mV로 늘었습니다. 접촉 불량 시 사용을 중지합니다. 충전이 겹치면 581.9 mA로 500 mA를 넘을 수 있어 실측 전까지 제작을 보류합니다.

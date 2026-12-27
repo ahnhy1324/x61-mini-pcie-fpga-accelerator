@@ -5,6 +5,18 @@ from shape_a3_reset_power import mm, point, replace, track
 from stage_card_serdes_compact_filter import update_schematic
 
 
+def correct_c24_height(t):
+    """Drop the old 0402 height copied into the P2C 0603 symbol."""
+    start = t.index('(property "Reference" "C24"')
+    end = t.index('(pin "1"', start)
+    block = t[start:end]
+    assert '(property "HeightMax" "1.0"' in block
+    lines = [line for line in block.splitlines(keepends=True) if '(property "HeightMax_mm" "0.65"' not in line]
+    block = "".join(lines)
+    assert block.count('(property "HeightMax') == 1
+    return t[:start] + block + t[end:]
+
+
 def filter24(b, folder):
     fp = b.FindFootprintByReference
     old = fp("C24")
@@ -19,7 +31,11 @@ def filter24(b, folder):
     fields = {"Footprint": obj.GetFPIDAsString(), "Value": obj.GetValue()}
     for field in ("MPN", "Manufacturer", "Datasheet", "HeightMax_mm"):
         fields["HeightMax" if field == "HeightMax_mm" else field] = obj.GetFieldByName(field).GetText()
-    update_schematic(folder / "filters.kicad_sch", {"C24": fields})
+    # The inherited 0402 symbol also has an older HeightMax_mm field.
+    # Keep the same single height property as C23 on this sheet.
+    path = folder / "filters.kicad_sch"
+    update_schematic(path, {"C24": fields})
+    path.write_text(correct_c24_height(path.read_text(encoding="utf8")), encoding="utf8", newline="\n")
     for ref, pt in {
         "C78": (113.30, 105.63),
         "C72": (117.24, 105.95),

@@ -151,22 +151,22 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #b1-14 .b114-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:24px;margin:18px 0}
 #b1-14 .b114-grid>div{min-width:0}#b1-14 img{width:100%;height:auto;display:block;border-radius:6px;margin:14px 0;cursor:zoom-in}
 #b1-14 select{max-width:calc(100% - 8px);font:inherit;color:#173852;background:white;border:1px solid #b7cad7;padding:6px;border-radius:5px;margin:4px 4px}
-#b1-14 label{font-size:14px;color:#23485f;display:inline-block}#b1-14 h4{margin:8px 0 12px}
-#b114-rails>div{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;padding:6px 3px;font-size:14px;gap:4px;border-bottom:1px solid #dae3eb;font-variant-numeric:tabular-nums}
-#b114-rails>div>*:not(:first-child){text-align:right}#b114-rails>div b{color:#08695b}
-#b114-fit,#b114-margin,#b114-pi,#b114-peak{background:#edf4f8;border-left:4px solid #217b86;padding:9px 12px;margin:8px 0;font-size:14px}
+#p2d-x5r .b114-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}#b1-14 #p2d-x5r label{display:block;margin:8px 0 0}#p2d-x5r .muted{margin:8px 0}#b1-14 label{font-size:14px;color:#23485f;display:inline-block}#b1-14 h4{margin:8px 0 12px}
+#b114-rails>div,#b114-caps>div{display:grid;grid-template-columns:1.4fr 1fr 1fr .9fr;padding:6px 3px;font-size:14px;gap:4px;border-bottom:1px solid #dae3eb;font-variant-numeric:tabular-nums}
+#b114-rails>div>*:not(:first-child),#b114-caps>div>*:not(:first-child){text-align:right}#b114-rails>div b,#b114-caps>div:not(:first-child) b{color:#08695b}
+#b114-fit,#b114-margin,#b114-pi,#b114-peak,#b114-clock{background:#edf4f8;border-left:4px solid #217b86;padding:9px 12px;margin:8px 0;font-size:14px}
 #b1-14 [data-warn="yes"]{color:#913423;background:#fff2ec;border-color:#ad4633}
-@media(max-width:960px){#b1-14 .b114-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:960px){#b1-14 .b114-grid,#p2d-x5r .b114-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
 </style>
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
 <h2>A3 R4.10-P2D 시험판과 B1.14-M 지그</h2>
-<p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
+<p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2d-x5r">P2D 전원부 실장과 기동 전류</a> · <a href="#p2-x6s">P2C X6S 비교</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. P2D에서 R173을 57.6 kΩ에서 71.5 kΩ으로 바꿔도 거버와 드릴 17개가 일치했습니다. 공칭 차단·복귀는 59.83/49.77°C에서 65.56/55.52°C로 바뀝니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
 <div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#b1-14">P2D 열 보호 측정점</a><a href="#p2-thermal">P2C 열 시험 이력</a><a href="#reset-p2">R4.10-P2C 리셋 시험판과 계산</a><a href="#p2-filter">P2B 조립 변경</a><a href="#p2-gate">P2C 기동 지연과 TP39</a><a href="#p2-slot">X61 재기동</a><a href="#p2-interfaces">체결부와 USB-C</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
@@ -440,11 +440,6 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h4>전원 구리 저항 · mΩ</h4>
 <div id="b114-rails"></div>
 <p class="small muted">60°C 가정, 션트 자체·접점·귀환 제외. 전류와 허용 온도는 실측 전입니다. 1.5 V는 기본 미사용입니다.</p>
-<h4>카드 충전 구간과 지그 입력 전류</h4>
-<label for="b114-charge">기동 조건</label>
-<select id="b114-charge"><option value="normal">순차 충전 · 오차 포함</option><option value="IO+CORE">IO와 CORE 중첩</option><option value="CORE+U5">CORE와 U5 중첩</option><option value="U5+U46" selected>U5와 U46 중첩</option></select>
-<p id="b114-peak" aria-live="polite"></p>
-<p class="small muted">P2C 상승 시간을 적용한 비교입니다. 중첩 수치는 계측 오차를 더하기 전입니다. 시험에서 중첩을 유도하지 마세요.</p>
 <h4>Mini 접점과 받침 높이</h4>
 <label>유효 3.3 V 접점 수 <select id="b114-pins"><option value="5">5개</option><option value="4">4개</option><option value="3">3개</option></select></label>
 <label>접지 접점 수 <select id="b114-gnd"><option value="14">14개</option><option value="2">2개</option><option value="1">1개</option></select></label>
@@ -454,7 +449,34 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p id="b114-fit" aria-live="polite"></p>
 <p class="small muted">기구 검사는 강체 형상의 겹침만 확인합니다. 접촉력과 전기적 접촉은 실물에서 확인합니다. 이 결과로 유효 전원 접점 수를 추정하지 않습니다.</p>
 </div></div>
-<p><strong>제작 보류</strong> · 호스트를 분리한 재기동·열 시험과 Pi를 연결한 냉기동은 별개입니다. 이 조합은 B1.14-M ZIP의 판정기를 씁니다. USB-C는 카드를 뽑고 외부 시험에서만 사용합니다.</p>
+<div id="p2d-x5r" style="scroll-margin-top:96px">
+<h3>P2D 전원부 · 기본판과 X5R 실장안</h3>
+<p>8층 PCB와 296개 실장 위치를 유지합니다. X5R 시험에서는 열 곳을 교체하고 R173은 57.6 kΩ으로 고정합니다. 열 차단점만 바꾸는 작업은 <a href="#b1-14">R173 위치도</a>를 따릅니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip" download>카드 ZIP · Assembly/X5R</a><a href="../docs/manufacturing/a3-p2d-x5r.md">실장과 시험 절차</a><a href="../docs/data/a3-p2d-x5r.json">계산 결과</a><a href="../docs/data/a3-p2d-x5r-curves.json">제조사 곡선 표본</a></div>
+<div class="card-note" id="b114-xfiles" style="display:none"><a href="current/P2D-X5R-2-5-15.pdf">X5R 변경 2·5·15쪽</a><a href="current/P2D-X5R-changes.csv" download>교체표</a><a href="current/P2D-X5R-BOM.csv" download>X5R BOM</a><a href="current/P2D-X5R-CPL.csv" download>X5R CPL</a><a href="current/P2D-X5R-handoff.csv" download>충전 파형</a><a href="current/P2D-X5R-restart.csv" download>재기동</a><a href="current/P2D-X5R-cold.csv" download>냉기동</a></div>
+<div class="b114-grid">
+<div><a href="a3-ntc-push-pull/A3-P2D-X5R.svg" target="_blank"><img src="a3-ntc-push-pull/A3-P2D-X5R.svg" alt="상면 세 구역과 좌우로 뒤집어 본 하면 세 구역의 부품 10개 교체 위치"></a>
+<p class="muted small">변경 부품 패드 20개의 동박·마스크·페이스트 일치. 회로도 18장 ERC와 PCB 추가 DRC 0건. 435개 넷과 CAM 17개 일치. IPC 접점 2,008개 단선·단락 0건. U1 동박·마스크·페이스트 각각 381개 일치.</p>
+<h4>실효 용량 · X5R</h4>
+<label>부품 온도 범위 <select id="b114-degc"><option value="0">0~85°C</option><option value="-25">−25~85°C · 소자 비교</option></select></label>
+<div id="b114-caps" aria-live="polite"></div>
+<p class="muted small">Murata 전형값과 공차를 적용한 계산입니다. 기존 X7R은 같은 조건의 곡선이 없어 직접 비교하지 않았습니다.</p>
+</div>
+<div>
+<h4>충전 중첩과 부팅 시간</h4>
+<label>실장과 충전 가정 <select id="b114-bank"><option value="base">기본 X7R · 1 nF</option><option value="larger_only">X5R 용량만 변경 · 1 nF</option><option value="same_slew">X5R · 820 pF · 동일 기울기</option><option value="same_charge_current" selected>X5R · 820 pF · 동일 충전 전류</option></select></label>
+<label for="b114-charge">기동 조건</label>
+<select id="b114-charge"><option value="normal" selected>순차 충전 · 오차 포함</option><option value="IO+CORE">IO와 CORE 중첩</option><option value="CORE+U5">CORE와 U5 중첩</option><option value="U5+U46">U5와 U46 중첩</option></select>
+<p id="b114-peak" aria-live="polite"></p>
+<p class="small muted">전류는 빠른 상승을 가정합니다. 중첩 수치는 계측 오차를 더하기 전입니다. 시험에서 중첩을 유도하지 마세요.</p>
+<label>U46 지연과 상승 시간 증가 <select id="b114-extra"><option value="0">0%</option><option value="3">3%</option><option value="5">5%</option><option value="10">10%</option></select></label>
+<p id="b114-clock" aria-live="polite"></p>
+<p class="muted small">19.4 MHz x4, 160 KiB, 예비 1 ms 가정. U46은 5 V 자료를 2.56 V에 적용한 예시입니다. TP35의 열 보호 지연과 TP3 DONE을 실측해야 합니다.</p>
+<h4>냉기동 파형의 확인 지점</h4>
+<p id="b114-rise" aria-live="polite"></p>
+<p class="muted small">앞 단계 98%와 다음 단계 5%가 겹치면 중지합니다. X5R에서는 TP39가 올라간 뒤 C18과 TP10을 같은 50 µs 구간에서 확인합니다. R7 전류는 인가 전부터 기록합니다.</p>
+</div></div></div>
+<p><strong>제작 보류</strong> · 호스트를 분리한 재기동·열 시험과 Pi를 연결한 냉기동은 별개입니다. 기본판은 B1.14-M ZIP, X5R은 카드 ZIP의 Assembly/X5R/Checks 전용 판정기를 사용합니다. USB-C는 카드를 뽑고 외부 시험에서만 사용합니다.</p>
 </div>
 <div id="p2-restart" style="scroll-margin-top:96px">
 <h3>P2D · 전원 상승 도중 차단된 뒤의 재기동</h3>
@@ -1257,10 +1279,22 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
    for(const v of new Set(d.cases.map(c=>c[key])))el(field).add(new Option(String(v),v,v===start,v===start));
  }
  function showBench(){
-   const charge=el('charge').value,normal=charge==='normal',current=normal?d.monitor.normal:d.monitor.overlap[charge];
+   const x=d.x5r,key=el('bank').value,tm=x.timing[key],low=el('degc').value;
+   const level=Number(el('extra').value),lag=level*(tm.parts_ms.U46_to_10+tm.parts_ms.U46_from_10)/100;
+   const done=tm.example.example_ms+lag,profile=key==='base'?'기본판':'X5R';
+   const amps=x.current[key==='base'?'base':'trial'];
+   const charge=el('charge').value,normal=charge==='normal',current=normal?amps.R7_upper_mA:amps.overlap_mA[charge];
+   const rise=key==='base'?Object.fromEntries(Object.values(d.monitor.probes).map(p=>[p.pad.split('.')[0],p.screen_us])):x.rise_limits_us;
+   el('rise').textContent='10~90% 상승 하한 · '+Object.entries(rise).map(([pad,t])=>pad+' '+t.toLocaleString('en-US')+' µs').join(' / ');
+   el('clock').dataset.warn=done>=100||!normal?'yes':'no';
+   el('clock').textContent=(normal?'':'중첩 시 기동 중지. 다음은 순차 충전 가정입니다. ')+'TP1 '+(tm.TP1_ms+lag).toFixed(3)+' ms · DONE '+done.toFixed(3)+' ms. 100 ms 기준 '+Math.abs(100-done).toFixed(3)+' ms '+(done>=100?'초과':'여유')+'. 열 판정 뒤 계산 여유 '+tm.guard_us.thermal_to_IO.toFixed(1)+' µs.';
+   el('caps').innerHTML='<div><b>위치</b><b>계산 µF</b><b>목표 µF</b><b>차이 µF</b></div>'+Object.entries({VIN_each:'입력 각',U4:'U4',U5:'U5',C23:'C23',C24:'C24'}).map(([k,label])=>{
+     const q=x.capacitance[k],item=q[low];
+     return '<div><span>'+label+'</span><span>'+item.uF.toFixed(2)+'</span><span>'+q.minimum_uF+'</span><b>+'+item.margin_uF.toFixed(2)+'</b></div>';
+   }).join('');
    el('peak').dataset.warn=current>=500?'yes':'no';
    const pads=normal?'':charge.split('+').map(stage=>d.monitor.probes[stage].pad).join(' → ')+' · ';
-   el('peak').textContent=pads+current.toFixed(1)+' mA · '+(current>=500?'500 mA를 '+(current-500).toFixed(1)+' mA 초과합니다.':'500 mA까지 '+(500-current).toFixed(1)+' mA 남습니다. 실측이 필요합니다.');
+   el('peak').textContent=profile+' · '+pads+current.toFixed(1)+' mA · '+(current>=500?'500 mA를 '+(current-500).toFixed(1)+' mA 초과합니다.':'500 mA까지 '+(500-current).toFixed(1)+' mA 남습니다. 실측이 필요합니다.');
    const n=el('pins').value,gnd=el('gnd').value,choice=el('div').value,part=d.monitor.parts[choice];
    const m=Math.min(...Object.values(d.monitor.residual).map(g=>g[n+'/'+gnd][choice]));
    const good=n==='5'&&gnd==='14',time=part.pi_ms[el('slope').value];
@@ -1272,9 +1306,10 @@ const review=JSON.parse(document.getElementById('reviewData').textContent);
    el('fit').dataset.warn=c.all_52?'no':'yes';
    el('fit').textContent=c.all_52?'52개 모두 해당 핑거 안에서 소켓 모델과 겹칩니다.':'52개 일치 조건을 충족하지 못합니다. 핑거 안에서 확인된 접점은 '+c.single_finger_boxes+'개입니다.';
  }
- for(const k of ['tab','seat','pins','div','gnd','slope','charge'])el(k).onchange=showBench;
+ for(const k of ['tab','seat','pins','div','gnd','slope','charge','bank','extra','degc'])el(k).onchange=showBench;
  showBench();
  if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+   fetch('current/P2D-X5R-2-5-15.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('xfiles').style.display='flex'}).catch(()=>{});
    fetch('current/B1.14-M.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf')el('files').style.display='flex'}).catch(()=>{});
  }
 }

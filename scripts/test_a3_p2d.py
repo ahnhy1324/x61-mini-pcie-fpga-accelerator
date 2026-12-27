@@ -81,7 +81,8 @@ class Restart(unittest.TestCase):
 
             self.assertIsNone(z.testzip())
             served = [item for origin, item in ASSETS.values() if origin == P2D]
-            self.assertEqual(len(served), 27)
+            self.assertEqual(len(served), 34)
+            self.assertEqual(sum(item.startswith("Assembly/X5R/") for item in served), 7)
             self.assertTrue(all(item in z.namelist() for item in served))
             self.assertEqual(sum(item.startswith("Drawings/Layers/") for item in served), 20)
             self.assertEqual(

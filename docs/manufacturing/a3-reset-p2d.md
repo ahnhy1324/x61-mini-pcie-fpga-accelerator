@@ -4,6 +4,12 @@
 
 [카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/raw/refs/heads/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [상면 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.svg) · [검사와 RC 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-reset-p2d.json)
 
+## 전원부 실장 선택
+
+**기본은 X7R과 R173 57.6 kΩ이다.** [X5R 10개 부품 교체와 측정 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-x5r.md)은 같은 8층 기판을 사용하는 B1.14-M 외부 시험안이다. ZIP의 `Assembly/X5R/` 안에 교체 위치, 전용 BOM과 CPL, 변경된 2·5·15쪽과 냉기동·재기동·충전 중첩 판정기가 있다. 아래의 기본판 판정기와 섞지 않는다. 온도 조정만 필요할 때는 전원부를 교체하지 않는다.
+
+C24의 회로도에 남은 구형 0402 높이 0.65 mm를 삭제하고 기본 0603 높이 1.00 mm를 PCB와 대조했다. 기구 검토 여유는 그대로 유지한다.
+
 ## 먼저 볼 자료
 
 ZIP을 한 디렉터리에 풀고 `Hardware/Card/x61_accel.kicad_pro`를 연다. 3D 모델 경로가 유지되도록 `review/3d`도 함께 푼다. 회로도 표제란 18곳, PCB와 15개 거버의 리비전은 R4.10-P2D다. `Drawings/P2D.pdf` 5쪽 하단과 `Drawings/P2D.svg`에서 변경 사항을 확인한다. `Drawings/top.png`와 `bottom.png`는 실장도이며 `Drawings/Layers`에는 CAM 단층 17장, 양면 CAD 대조와 U1 정합도가 있다.

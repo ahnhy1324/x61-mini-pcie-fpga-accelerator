@@ -1,8 +1,22 @@
 # 회로도 검토 — 가속카드 A3 / 벤치 B1
 
-**최신 회로도는 [NTC-RAMP R4.10 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.10으로 표시됩니다. 2쪽 U2.7의 C167 820 pF와 R180 348 kΩ, 5쪽 U47 TPS3895A·C172 100 pF·C174 100 nF와 U46 TPS22997·C173 10 nF, 15쪽 C144 220 pF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
+## 현재 검토할 회로도
 
-지그는 [B1.12 ZIP](../review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `Review/B1.12.pdf` 10장입니다. 검토 서버에서는 두 ZIP의 PDF를 곧바로 열 수 있습니다. [실행 방법](review-guide.md)
+카드와 지그는 다음 두 ZIP에서 연다. [한 화면에서 보기](../review/index.html#b1-14) · [실행 방법](review-guide.md)
+
+| 구분 | 회로도 | 확인할 부분 |
+|---|---|---|
+| [R4.10-P2D 기본판](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) | `Drawings/P2D.pdf` 18장 | 2쪽 C167 560 pF, 5쪽 C172 220 pF와 C173 10 nF·R184 15 MΩ 병렬, 15쪽 C144 100 pF와 C147 1 nF, 18쪽 R173 57.6 kΩ |
+| 같은 PCB의 [X5R 실장 시험](manufacturing/a3-p2d-x5r.md) | 카드 ZIP의 `Assembly/X5R/P2D-X5R-2-5-15.pdf` 3장 | 기본판의 2·5·15쪽만 교체한다. C147은 820 pF다. 시험용 BOM과 CPL을 함께 사용한다. |
+| [B1.14-M 지그](../review/b1-cem-release-timer/B1.14-M.zip) | `Review/B1.14-M.pdf` 10장 | 5쪽 R7, 7쪽 R28 8.20 kΩ과 R29 1.58 kΩ, R69.2에서 U23 출력까지의 연결을 확인한다. |
+
+온도 임계값만 시험할 때는 [R173 교체 조건](manufacturing/a3-reset-p2d.md)을 따른다. X5R 시험과 온도 설정 변경은 분리한다. 이전 회로도의 부품 번호가 같아도 값과 배선은 다를 수 있다.
+
+## R4.10과 B1.12 비교 자료
+
+**이전 기준판 회로도는 [NTC-RAMP R4.10 검토 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)의 `Drawings/RAMP.pdf`입니다.** 18장 모두 표제란에 NTC-RAMP-R4.10으로 표시됩니다. 2쪽 U2.7의 C167 820 pF와 R180 348 kΩ, 5쪽 U47 TPS3895A·C172 100 pF·C174 100 nF와 U46 TPS22997·C173 10 nF, 15쪽 C144 220 pF, 18쪽 R173을 확인합니다. [회로도·실장 변경과 기동 비교](manufacturing/a3-ntc-r4.md)
+
+당시 지그는 [B1.12 ZIP](../review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)의 `Review/B1.12.pdf` 10장입니다. 검토 서버에서는 두 ZIP의 PDF를 곧바로 열 수 있습니다. [실행 방법](review-guide.md)
 
 ## 이전 견적 자료
 

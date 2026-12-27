@@ -5,6 +5,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 from package_b1_p2c import P2
+from shape_a3_reset_filter import correct_c24_height
 from stage_a3_ntc_c24 import check, fill_zones_guarded, generate
 from stage_card_direct_monitor import (
     draw,
@@ -45,6 +46,7 @@ def schematic(folder, r, probe):
                 f'(property "Footprint" "{probe.GetFPIDAsString()}" (at 170.18 243.84',
             )
         if p.stem == "filters":
+            t = correct_c24_height(t)
             sheet = r.GetPath().AsString().rsplit("/", 1)[0]
             assert sheet in t
             t = t.replace("(at 201.93 264.16 0)", "(at 199.39 264.16 0)").replace(

@@ -312,7 +312,9 @@ def inventory(files):
     return nets, parts, pos, bank
 
 
-def schedule(th, thermal, regulators, bank, route_ns):
+def schedule(
+    th, thermal, regulators, bank, route_ns, *, ct2_pf=1000, ct2_tol=0.02, io_scale=1.0, aux_scale=1.0
+):
     u44 = sum(thermal[k] for k in ("open_sensor_fixed_rail_rc_screen_ms", "comparator_por_after_2p4_V_ms"))
     u44 += thermal["u44_ct_charge_screen_ms"][1]
     # U2 Eq 4 and ratio of dVdt currents, deliberately not a guaranteed slew.
@@ -331,7 +333,7 @@ def schedule(th, thermal, regulators, bank, route_ns):
     tr_fast = slope(u5["minimum_dc"] - 0.008, 10000 * 0.94805) / 2
     tr_slow = 2 * slope(u5["maximum_dc"] + 0.008, 10000 * 1.05195)
     td_slow = 2 * 0.404 * 10 * 1.05195
-    ct2early = 1000 * 0.97805 * 1.08 / 375
+    ct2early = ct2_pf * (1 - ct2_tol - 0.00195) * 1.08 / 375
     ct1early = 270 * 0.97805 * 1.08 / 365
     ct34early = 270 * 0.97805 * 1.08 / 375
 
@@ -341,12 +343,12 @@ def schedule(th, thermal, regulators, bank, route_ns):
         return full * (1 - th[rail]["minimum_fall"] / vtop)
 
     vin_tail = (3.3835 - uv["minimum_fall"]) / slow
-    io_tail = tail("IO_1V8", 1.89, GUARD_95_MS / 0.95)
+    io_tail = tail("IO_1V8", 1.89, io_scale * GUARD_95_MS / 0.95)
     core_tail = tail("CORE_1V1", 1.155, GUARD_95_MS / 0.95)
     # U43 starts its RT interval only after CORE and all three bead channels clear.
     # For the last bead channel, test an independently delayed linear ramp of the same duration.
     bead_tail = max(tail(n, 1.155, GUARD_95_MS / 0.95) for n in RAILS["CORE"][1:])
-    pg_tail = GUARD_95_MS * 0.06 / 0.95 + 0.039 * 1.02195 * 1.000425
+    pg_tail = aux_scale * GUARD_95_MS * 0.06 / 0.95 + 0.039 * 1.02195 * 1.000425
     aux_tail = max(tail(n, 2.625, tr_slow / 0.8) for n in ["AUX_2V5", "SERDES_2V5"])
     common = {
         "VIN_to_IO": ct2early - vin_tail,
@@ -380,12 +382,12 @@ def schedule(th, thermal, regulators, bank, route_ns):
             parts = {
                 "U33_and_U2_wait": initial,
                 "VIN_to_NT8": u2_delay,
-                "CT2": u20(1000, 235),
-                "IO": buck,
+                "CT2": u20(ct2_pf, 235, delta + (ct2_tol - 0.02)),
+                "IO": buck + (io_scale - 1) * (buck - 0.25),
                 "CT1": u20(270, 245),
                 "CORE": buck,
                 "RT": rt,
-                "U5": buck,
+                "U5": buck + (aux_scale - 1) * (buck - 0.25),
                 "PG": 0.100,
                 "U47": gate["late_example_ms"],
                 "U46_to_10": td_slow,

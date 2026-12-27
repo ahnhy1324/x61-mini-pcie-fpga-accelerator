@@ -88,6 +88,13 @@ ASSETS.update(
 )
 
 
+for name in ("2-5-15.pdf", "BOM.csv", "CPL.csv", "handoff.csv", "cold.csv", "restart.csv"):
+    file = "P2D-X5R-" + name
+    folder = "Checks/" if name in ("handoff.csv", "cold.csv", "restart.csv") else ""
+    ASSETS["/review/current/" + file] = (P2D, "Assembly/X5R/" + folder + file)
+ASSETS["/review/current/P2D-X5R-changes.csv"] = (P2D, "Assembly/X5R/changes.csv")
+
+
 def tracked_files():
     return set(
         check_output(

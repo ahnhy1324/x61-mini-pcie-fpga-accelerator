@@ -1,5 +1,11 @@
 # 통합 설계 검토 화면 안내
 
+저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [P2D와 B1.14-M](http://127.0.0.1:8765/review/index.html#b1-14)을 연다. [회로도 선택표](schematic-review.md)에서 카드 18장과 지그 10장, [현재 지그의 장착과 계측 절차](manufacturing/b1-14-monitor.md)에서 온도 설정 및 전원 시험을 확인한다.
+
+[전원부 실장 비교](../review/index.html#p2d-x5r)에서 실장과 충전 가정, U46 상승 지연을 선택한다. 500 mA는 지그 시험의 중지 기준이다. X5R 변경 3쪽과 전용 부품표, 측정표는 [카드 ZIP](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip)의 `Assembly/X5R/`에 있다. [실장과 측정 기준](manufacturing/a3-p2d-x5r.md)
+
+## 이전 시험판별 비교
+
 [P2C와 B1.13 동시 검토](../review/index.html#p2-bench)에서 Mini·CEM 조립과 받침 높이, 호스트 시간 예산을 확인한다. [측정표 사용법](manufacturing/b1-13-mini-por.md)에서 카드와 지그의 TP 번호를 구분한다. Mini 리셋 회로 선택란에서 이전 B1.12와 비교한다. 2 mV/ms를 선택하면 U23 변경에 따른 링크 대기 여유 차이가 보인다. B1.13에는 1 mV/ms 조건과 R69.2의 도통 확인점이 추가됐다.
 
 [열 차단과 복귀 위치도](../review/index.html#p2-thermal)에서 상면의 1번 측정점과 2번 모의 신호 단자를 구분한다. [전원을 유지한 시험](manufacturing/a3-reset-p2.md#동작-중-고온-차단과-복귀-시험)에는 7채널 양식을 쓴다.
@@ -8,7 +14,7 @@
 
 **R4.10-P2C 시험판**은 [회로도와 가공 파일](http://127.0.0.1:8765/review/index.html#reset-p2)에서 연다. P2의 18장 PDF, STEP, BOM·CPL, 양면 비교, 볼 정합과 개별 레이어 17장은 모두 P2 ZIP 한 벌에서 읽는다. [P2C 기동 지연과 TP39](../review/index.html#p2-gate), [X61 재기동과 유지 문턱](../review/index.html#p2-slot), [P2B의 C24와 기동 전류](../review/index.html#p2-filter), [체결부와 USB-C 시험점](../review/index.html#p2-interfaces), [배선 전후 비교](../review/index.html#p2-width), [켈빈 감시선과 접지 공백](../review/index.html#p2-monitors), [U4 출력 용량](../review/index.html#p2-io), [지그 기동](../review/index.html#p2-startup)을 함께 본다. R4.10 기준판은 별도다.
 
-저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [로컬 검토 화면](http://127.0.0.1:8765/review/index.html#ntc-r4)을 연다. 최신 카드와 지그의 회로도, R173 위치도, STEP은 각각의 설계 ZIP에서 직접 읽는다. [Q1 전후 거버](../review/index.html#r49-clkreq)에서 슬롯 요청선과 접지 비아를 확인한다. [U47 충전 간격](../review/index.html#r46-pg)에서 U5 상승 시간과 기동 지연을 선택해 R4.5와 비교한다. [X61 삽입부와 M1.1](../review/index.html#cn10-m1)에서 저항과 소켓의 간격을 본다. ‘R4.10 전체 기판’을 펼쳐 양면 CAD 대조, BGA 정합, 거버·드릴 레이어 17개를 선택하고 확대할 수 있다. [R171과 IO1 양면 비교](../review/index.html#r48-io1)에서 이동한 두 비아와 R23 주변 배선을 본다. [SPI 배선과 읽기 시간](../review/index.html#r43-spi)에서 클럭과 읽기 창을 바꾸고 양면 3D로 계측 위치를 확인한다. [입력 전류와 기동 시간](../review/index.html#r43-vin)에서 기본 820 pF, 이전 680 pF와 교체 시험용 1 nF를 비교한다. 바로 아래 [C167 하면 위치도](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-C167.svg)는 실장 STEP과 거버로 그렸다. 열 보호용 R173은 별도 조정 항목이다. 카드 회로도는 ZIP 안의 한 벌을 사용한다. 서버 없이 `review/index.html`을 열어도 비교 화면과 ZIP 다운로드는 사용할 수 있다. [구성 플래시 계산기](../review/index.html#r47-transfer)에서 19.4 MHz와 EBR 수를 바꿔 시간과 읽기 설정 여유를 따로 본다. 실측 클럭 수를 입력해도 전원과 초기화 지연은 계산값이다. 동기화한 파형은 [계측 절차](manufacturing/a3-ntc-r4.md#플래시-파형과-기동-기록의-대조)에 따라 ZIP 내 검사기로 대조한다.
+저장소 루트에서 `python scripts/serve_review.py`를 실행하고 [로컬 검토 화면](http://127.0.0.1:8765/review/index.html#ntc-r4)을 연다. 각 리비전의 회로도, R173 위치도, STEP은 각각의 설계 ZIP에서 직접 읽는다. [Q1 전후 거버](../review/index.html#r49-clkreq)에서 슬롯 요청선과 접지 비아를 확인한다. [U47 충전 간격](../review/index.html#r46-pg)에서 U5 상승 시간과 기동 지연을 선택해 R4.5와 비교한다. [X61 삽입부와 M1.1](../review/index.html#cn10-m1)에서 저항과 소켓의 간격을 본다. ‘R4.10 전체 기판’을 펼쳐 양면 CAD 대조, BGA 정합, 거버·드릴 레이어 17개를 선택하고 확대할 수 있다. [R171과 IO1 양면 비교](../review/index.html#r48-io1)에서 이동한 두 비아와 R23 주변 배선을 본다. [SPI 배선과 읽기 시간](../review/index.html#r43-spi)에서 클럭과 읽기 창을 바꾸고 양면 3D로 계측 위치를 확인한다. [입력 전류와 기동 시간](../review/index.html#r43-vin)에서 기본 820 pF, 이전 680 pF와 교체 시험용 1 nF를 비교한다. 바로 아래 [C167 하면 위치도](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-C167.svg)는 실장 STEP과 거버로 그렸다. 열 보호용 R173은 별도 조정 항목이다. 카드 회로도는 ZIP 안의 한 벌을 사용한다. 서버 없이 `review/index.html`을 열어도 비교 화면과 ZIP 다운로드는 사용할 수 있다. [구성 플래시 계산기](../review/index.html#r47-transfer)에서 19.4 MHz와 EBR 수를 바꿔 시간과 읽기 설정 여유를 따로 본다. 실측 클럭 수를 입력해도 전원과 초기화 지연은 계산값이다. 동기화한 파형은 [계측 절차](manufacturing/a3-ntc-r4.md#플래시-파형과-기동-기록의-대조)에 따라 ZIP 내 검사기로 대조한다.
 
 [네 부품 교체 계산](../review/index.html#r49-four)에서 JP1 전압, R7 계측 오차, 지연 가정을 바꾼다. 전류 상한이 500 mA 미만이어도 C24 시험 후보는 실효용량 기준에 미달한다. [구성 전송량](../review/index.html#r47-transfer)에서 같은 실장 조합을 선택해 비교한다. 직접 입력은 바이트 수가 아닌 클럭 수다. [작업 위치도](../review/a3-ntc-push-pull/A3-NTC-RAMP-R4-four.svg)에서 주황색 C166은 비워 둔다.
 

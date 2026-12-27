@@ -219,9 +219,10 @@ def cam_delta(a, b):
     return {"flashes_and_lines": stats, "drills_before": removed, "drills_after": added, "same_edge": True}
 
 
-def publish(root):
+def publish(root, cli):
     from a3_p2d_drawing import drawing
     from check_a3_p2d_restart import HEADER, decay
+    from package_p2d_x5r import include
 
     layers = root / "layers.zip"
     geo, svg = drawing(P2, layers)
@@ -278,6 +279,7 @@ def publish(root):
     files["Checks/check_a3_p2d_restart.py"] = Path("scripts/check_a3_p2d_restart.py").read_bytes()
     files["Checks/P2D-restart.csv"] = (",".join(HEADER) + "\n").encode()
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2d.md").read_bytes()
+    include(files, root, cli)
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None
@@ -304,7 +306,7 @@ def build(root, cli, ocp):
     readback(cli, root / "checked.zip", files, root, plated=650)
     save(root / "layers.zip", files)
     cap_screen(root)
-    publish(root)
+    publish(root, cli)
 
 
 if __name__ == "__main__":

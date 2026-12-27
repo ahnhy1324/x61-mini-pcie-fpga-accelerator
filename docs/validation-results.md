@@ -1,5 +1,11 @@
 # 검증 결과
 
+## P2D-X5R 실장 시험
+
+[부품 위치와 기동 비교](../review/index.html#p2d-x5r) · [검사표와 근거](manufacturing/a3-p2d-x5r.md) · [전원 해석](data/a3-p2d-x5r.json)
+
+P2C·P2D의 C24 회로도에 중복된 기존 높이 0.65 mm 속성을 삭제하고 기본 1.00 mm, X5R 시험 0.95 mm를 확인했다. P2D 기본·X5R은 435개 넷과 실장 위치 296개, CAM 17개 가공 명령이 일치한다. 변경 패드 20개에서 동박·마스크·페이스트가 일치한다. ERC와 추가 DRC는 각 0건이다. B1.14-M에서 순차 충전 상한은 486.48 mA, U5와 U46 중첩은 오차 전 642.84 mA로 추정한다. 160 KiB 부팅 예시는 U46 지연을 5% 늘리면 100 ms를 초과한다. 실측 전 제작 보류다.
+
 ## B1.14-M 조립안과 R4.10-P2D
 
 [현재 검증 및 시험표](manufacturing/b1-14-monitor.md) · [측정점과 접점 수 비교](../review/index.html#b1-14) · [검증 기록](data/b1-14-monitor.json)
