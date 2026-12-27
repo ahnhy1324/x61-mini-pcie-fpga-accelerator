@@ -1,0 +1,247 @@
+"""Build and read back a single-source P2E engineering package with KiCad 9, OCCT and Gerbonara."""
+
+import io
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+import pcbnew as pcb
+from check_a3_fpga_balls import audit, check_ntc_cam
+from package_a3_ntc_ramp import (
+    PCB,
+    bare_board_test,
+    csv_text,
+    drills,
+    dump,
+    faults,
+    high_speed,
+    read_netlist,
+    recover,
+    routing,
+    rows,
+    save,
+    stencil_geometry,
+)
+from package_a3_reset import extended_drc
+from stage_a3_p2e import CARD, EN, NC, NEW, R31, R185, REV, SEL, SLOT, models, stage
+
+
+def inputs(root, cli):
+    src = root / "Hardware/Card"
+    b = pcb.LoadBoard(str(root / PCB))
+    files = {"Checks/extra-drc.json": extended_drc(root, cli)}
+    with ZipFile(CARD) as z:
+        for k in z.namelist():
+            if k.startswith(("Hardware/Card/", "review/3d/")):
+                files[k] = (root / k).read_bytes()
+        base = root / "base.kicad_pcb"
+        base.write_bytes(z.read(PCB))
+        old = pcb.LoadBoard(str(base))
+        before = {r["Ref"]: r for r in rows(z.read("Assembly/P2D-CPL.csv"))}
+        oldnets, oldparts = read_netlist(io.BytesIO(z.read("Checks/net.xml")))
+        for k in ("Rework/R173-only.csv", "Rework/R173-location.svg"):
+            files[k] = z.read(k)
+    for k in ["net.xml", "drc.json", "erc.json", "logical.ipc"]:
+        files["Checks/" + k] = (src / k).read_bytes()
+    for k in (src / "CAM").iterdir():
+        if k.suffix in {".gbr", ".gbrjob", ".drl"}:
+            files["CAM/" + k.name] = k.read_bytes()
+    files["Drawings/P2E.pdf"] = (src / "A3-NTC-C24-trial.pdf").read_bytes()
+    for side in ["top", "bottom"]:
+        files["Drawings/" + side + ".png"] = (root / (side + ".png")).read_bytes()
+    files["review/3d/vendor/SOT883-envelope.step"] = (
+        root / "review/3d/vendor/SOT883-envelope.step"
+    ).read_bytes()
+    files["Checks/step.json"] = (root / "step.json").read_bytes()
+    files["Assembly/P2E.step"] = (root / "P2.step").read_bytes()
+    erc = json.loads(files["Checks/erc.json"])["sheets"]
+    assert len(erc) == 18 and not any(p["violations"] for p in erc)
+    for name in ["drc", "extra-drc"]:
+        drc = json.loads(files["Checks/" + name + ".json"])
+        assert not any(drc[k] for k in ("violations", "schematic_parity", "unconnected_items"))
+    nets, parts = read_netlist(src / "net.xml")
+    oldnets[SEL].remove(("U2", "1"))
+    oldnets[EN] = {("U2", "1")}
+    del oldnets["unconnected-(J1-+1V5-Pad48)"]
+    oldnets[SLOT] = {("J1", "48")}
+    for ref, pins in NEW.items():
+        for i, net in enumerate(pins, 1):
+            oldnets.setdefault(net, set()).add((ref, str(i)))
+    assert nets == oldnets and len(nets) == 438
+    assert set(parts) == set(oldparts) | set(NEW)
+    assert {r for r in oldparts if oldparts[r] != parts[r]} == {"R31"}
+    assert [parts[r][2] for r in ("R31", "R185", "D6", "C175", "U48")] == [
+        R31,
+        R185,
+        "BAV70M,315",
+        "GRM033R61A104ME15D",
+        "TPS3895ADRYR",
+    ]
+    cpl = {r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")}
+    assert (
+        set(cpl) == set(before) | set(NEW)
+        and len(cpl) == 300
+        and all(cpl[k] == (dict(v, Val="4.7k 1%") if k == "R31" else v) for k, v in before.items())
+    )
+    step = json.loads(files["Checks/step.json"])
+    assert step["parts"].keys() == cpl.keys()
+    bom = []
+    for ref, row in sorted(cpl.items()):
+        f = b.FindFootprintByReference(ref)
+        val, fp, mpn = parts[ref]
+        maker = f.GetFieldByName("Manufacturer").GetText()
+        assert mpn and maker and not f.IsDNP()
+        assert (
+            mpn == f.GetFieldByName("MPN").GetText()
+            and val == f.GetValue() == row["Val"]
+            and fp == f.GetFPIDAsString()
+            and fp.endswith(":" + row["Package"])
+        ), ref
+        bom.append(
+            {"Reference": ref, "Value": val, "Footprint": fp, "MPN": mpn, "Manufacturer": maker, "Qty": 1}
+        )
+    assert not {"R1", "R2"}.intersection(cpl)
+    files["Assembly/P2E-BOM.csv"] = csv_text(bom)
+    files["Assembly/P2E-CPL.csv"] = csv_text([cpl[k] for k in sorted(cpl)])
+    files["Assembly/Excluded.csv"] = csv_text(
+        [
+            {"Ref": k, "Value": parts[k][0], "DNP": b.FindFootprintByReference(k).IsDNP()}
+            for k in sorted(parts.keys() - cpl.keys())
+        ]
+    )
+    assert high_speed(old) == high_speed(b)
+    assert b.GetCopperLayerCount() == 8
+    assert not any(
+        t.GetLayer() not in (pcb.F_Cu, pcb.B_Cu, pcb.In4_Cu) or round(pcb.ToMM(t.GetWidth()), 5) != 0.127
+        for t in b.GetTracks()
+        if t.Type() == pcb.PCB_TRACE_T and t.GetNetname() in (SLOT, EN, NEW["D6"][2])
+    )
+    report = {
+        "pcb_revision": REV,
+        "artwork": "E.1",
+        "installed": len(cpl),
+        "net_count": len(nets),
+        "high_speed_items_unchanged": sum(high_speed(b).values()),
+        "routing": routing(b),
+        "before": routing(old),
+        "gates": {k: sorted(nets[k]) for k in (SEL, SLOT, EN, NC, NEW["D6"][2])},
+        "nearest": {r: step["nearest_same_side"][r] for r in NEW},
+        "erc": 0,
+        "drc": 0,
+        "parity": 0,
+        "unconnected": 0,
+    }
+    assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
+    vip = drills(root, b, files, report, expected_vias=645)
+    files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
+    test = bare_board_test(files)
+    del files["CAM/A3-60R.ipc"]
+    files["CAM/P2E.ipc"] = test["CAM/A3-60R.ipc"]
+    files["Checks/bare-board-test.json"] = test["Checks/A3-bare-board-test.json"]
+    stencil, paste = stencil_geometry(files, vip, list(cpl.values()))
+    files["Checks/stencil.json"] = dump(stencil)
+    for k, v in paste.items():
+        files["Assembly/Stencil-Review/" + k.replace("A3-NTC", "P2E")] = v
+    balls = audit(
+        root / PCB,
+        src / "net.xml",
+        [Path(f"build/a3-ntc-ball-audit/lattice-{n}.csv") for n in (50490, 50488, 52309)],
+    )
+    save(root / "snapshot.zip", files)
+    with ZipFile(root / "snapshot.zip") as z:
+        balls["CAM"] = check_ntc_cam(z, balls["balls"])
+        contacts, copper = recover(z)
+    print(len(contacts), copper["conductors"], copper["barrel_contacts"], faults(contacts), flush=True)
+    assert faults(contacts) == ({}, {}) and not copper["unprobed_islands"]
+    assert copper["barrel_contacts"] == {8: 649} and copper["npth"] == 2 and copper["conductors"] == 431
+    assert all(t[2] for t in copper["pads_over_bores"])
+    report.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=copper)
+    files["Checks/U1.json"] = dump(balls)
+    files["Checks/CAM.json"] = dump(report)
+    save(root / "checked.zip", files)
+    return files
+
+
+def finish(root, files, planes):
+    from draw_p2e import art
+    from measure_p2e import FIELDS
+
+    cam = json.loads(files["Checks/CAM.json"])
+    temp = json.loads((root / "thermal.json").read_bytes())
+    assert temp["matching_nets"] == cam["net_count"] == 438
+    assert temp["matching_positions"] == 300 and len(temp["matching_CAM"]) == 17
+    assert len(json.loads(files["Checks/U1.json"])["balls"]) == 381
+    assert len([k for k in files if k.startswith("Drawings/Layers/")]) == 20
+    assert cam["drills"] == dict(count=651, overlap=165, near=21, type_vii=186)
+    assert planes["pcie_refclk"] == 18 and planes["ground_missing_outside_launch_mm"] == 0
+    d = dict(
+        revision=REV,
+        artwork="E.1",
+        release=False,
+        measured=False,
+        checks={k: v for k, v in cam.items() if k != "copper"},
+        conductors=cam["copper"]["conductors"],
+        thermal=temp,
+        planes=planes,
+        slot_V=[1.425, 1.5, 1.575],
+        sense_max_V=0.505,
+        assumed_return_V=0.03,
+        assumed_diode_V=[0.715, 0.85, 0.9],
+        gate_high_screen_V=0.8 * 2.44,
+        gate_high_required_V=1.223,
+        gate_low_screen_V=0.30,
+        shutdown_max_exclusive_V=0.45,
+        resistor_screen_mA={
+            r: 3.597 / (k * 0.99) for r, k in [("R31", 4.7), ("R15", 10), ("R136", 100), ("R134_R135", 250)]
+        },
+    )
+    files["Checks/E1.json"] = dump(d)
+    files["Drawings/P2E.svg"] = art(files)
+    for name in ["cn10_waveform.py", "measure_p2e.py", "test_p2e.py"]:
+        files["Checks/" + name] = (Path("scripts") / name).read_bytes()
+    files["Checks/P2E-sleep.csv"] = (
+        ",".join(FIELDS) + "\nP2E-E.1" + "," * (len(FIELDS) - 1) + "\n"
+    ).encode()
+    files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
+    files["review/3d/vendor/README.md"] += (
+        b"\nP2E D6 uses a simplified SOT883 clearance envelope. See Nexperia BAV70M Fig. 7.\n"
+    )
+    dst = CARD.parent / "A3-NTC-RAMP-R4-P2E.zip"
+    save(root / "P2E.zip", files)
+    with ZipFile(root / "P2E.zip") as z:
+        assert z.testzip() is None
+        assert [k for k in z.namelist() if k.endswith(".kicad_pcb")] == [PCB]
+        assert [k for k in z.namelist() if k.endswith(".pdf")] == ["Drawings/P2E.pdf"]
+        for name, path in [
+            ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
+            ("Drawings/P2E.svg", CARD.parent / "A3-P2E.svg"),
+            ("Drawings/top.png", CARD.parent / "A3-P2E-top.png"),
+            ("Drawings/bottom.png", CARD.parent / "A3-P2E-bottom.png"),
+            ("Drawings/Layers/U1.png", CARD.parent / "A3-P2E-registration.png"),
+        ]:
+            path.write_bytes(z.read(name))
+    dst.write_bytes((root / "P2E.zip").read_bytes())
+
+
+def build(root, cli, ocp):
+    from check_a3_ntc_aux_vias import planes
+    from check_a3_reset_thermal import audit as thermal
+    from package_a3_ntc_r4 import readback
+
+    root = root.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    path = stage(root, cli)
+    models(root, cli, ocp)
+    thermal(root, cli, 300, net_count=438)
+    files = inputs(root, cli)
+    readback(cli, root / "checked.zip", files, root, plated=649)
+    finish(root, files, planes(root / "base.kicad_pcb", path))
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("root", "cli", "ocp"):
+        parser.add_argument(key, type=Path)
+    build(**vars(parser.parse_args()))

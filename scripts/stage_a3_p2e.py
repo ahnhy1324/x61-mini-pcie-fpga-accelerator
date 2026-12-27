@@ -1,0 +1,485 @@
+"""Hand place and route the P2E switched-slot prototype from the P2D D.2 artwork."""
+
+from pathlib import Path
+from zipfile import ZipFile
+
+import pcbnew as pcb
+from build_b1_14 import CARD
+from stage_a3_ntc_c24 import check, fill_zones_guarded, generate
+from stage_card_direct_monitor import (
+    _expression,
+    draw,
+    mm,
+    note,
+    set_board_field,
+    substitute,
+    symbol,
+    uid,
+    wire,
+)
+
+REV = "R4.10-P2E"
+SEL, G, USB = "SELECTED_3V3", "GND", "USB_MAIN_3V3"
+SLOT, EN, SENSE, NC = "SLOT_1V5", "CARD_RUN", "/source_selection/RUN_SENSE", "unconnected-(U48-CT-Pad5)"
+NEW = {"U48": (SEL, G, SENSE, EN, NC, SEL), "D6": (USB, SLOT, SENSE), "C175": (SEL, G), "R185": (SENSE, G)}
+F, B, I = pcb.F_Cu, pcb.B_Cu, pcb.In4_Cu
+DIODE = "https://assets.nexperia.com/documents/data-sheet/BAV70M.pdf"
+R31 = "RC0402FR-074K7L"
+R185 = "RC0201FR-07100KL"
+
+
+def diode_symbol():
+    body = []
+    for y in [3.81, -3.81]:
+        for pts in [
+            [(-5.08, y), (-1.27, y)],
+            [(-1.27, y + 1.27), (-1.27, y - 1.27), (1.27, y), (-1.27, y + 1.27)],
+            [(1.27, y - 1.27), (1.27, y + 1.27)],
+            [(1.27, y), (3.81, y), (3.81, 0), (5.08, 0)],
+        ]:
+            body.append(
+                "(polyline(pts"
+                + "".join(f"(xy {x:g} {v:g})" for x, v in pts)
+                + ")(stroke(width 0.254)(type default))(fill(type none)))"
+            )
+    for i, (x, y, a, n) in enumerate(
+        [(-7.62, 3.81, 0, "A1"), (-7.62, -3.81, 0, "A2"), (7.62, 0, 180, "K")], 1
+    ):
+        body.append(
+            f'(pin passive line(at {x:g} {y:g} {a})(length 2.54)(name "{n}"(effects(font(size 1 1))))(number "{i}"(effects(font(size 1 1)))))'
+        )
+    return (
+        '(symbol "BAV70M"(in_bom yes)(on_board yes)(pin_names(offset 0.5)(hide yes))'
+        '(property "Reference" "D"(at 0 8.89 0)(effects(font(size 1 1))))'
+        '(property "Value" "BAV70M"(at 0 6.35 0)(effects(font(size 1 1))))'
+        '(property "Footprint" "Package_TO_SOT_SMD:SOT-883"(at 0 0 0)(effects(font(size 1 1))(hide yes)))'
+        '(symbol "BAV70M_1_1"' + "".join(body) + "))"
+    )
+
+
+def append(t, more):
+    return t.rstrip()[:-1] + "\n" + more + "\n)\n"
+
+
+def label(net, x, y, key, angle=180, shape="input"):
+    j = "right" if angle else "left"
+    return f'(global_label "{net}" (shape {shape}) (at {x:g} {y:g} {angle}) (effects (font (size 1 1)) (justify {j})) (uuid "{uid("p2e/" + key)}"))'
+
+
+def sheet(b, folder):
+    lib = folder / "x61_hw.kicad_sym"
+    lib.write_text(append(lib.read_text(encoding="utf8"), diode_symbol()), encoding="utf8", newline="\n")
+    origin = (folder / "filters.kicad_sch").read_text(encoding="utf8")
+    supervisor = _expression(origin, origin.index('(symbol "x61_hw:TPS3895ADRYR"'))
+    foot = b.FindFootprintByReference
+    path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
+    for p in folder.glob("*.kicad_sch"):
+        t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1 - switched slot")
+
+        def remove(prefix):
+            return substitute(t, _expression(t, t.index(prefix)), "")
+
+        if p.stem == "x61_accel":
+            t = remove("(no_connect (at 40.64 88.9)")
+            flag = _expression(t, t.index('(symbol (lib_id "power:PWR_FLAG'))
+            flag = (
+                flag.replace("#FLG8", "#FLG48")
+                .replace("71.12 30.48", "31.75 88.9")
+                .replace("71.12 22.86", "31.75 81.28")
+                .replace("71.12 25.4", "31.75 83.82")
+                .replace("0ec21934-684f-5db7-89dc-da9cc18f47f3", uid("slotflag"))
+                .replace("5d55d606-398a-53dd-9758-f7a2d4039af1", uid("slotflagpin"))
+            )
+            t = append(
+                t,
+                flag
+                + wire(31.75, 88.9, 40.64, 88.9, "slot48")
+                + label(SLOT, 31.75, 88.9, "edge", 180, "output"),
+            )
+        if p.stem == "power":
+            t = remove("(wire (pts (xy 40.64 45.72) (xy 40.64 55.88))")
+            t = remove("(junction (at 40.64 45.72)")
+            t = substitute(t, "(xy 40.64 55.88) (xy 50.8 55.88)", "(xy 49.53 55.88) (xy 50.8 55.88)")
+            t = append(t, label(EN, 49.53, 55.88, "enable"))
+        if p.stem == "debug":
+            old = _expression(t, t.rindex("(symbol (lib_id", 0, t.index('(property "Reference" "R31"')))
+            t = substitute(t, old, old.replace("1k 1%", "4.7k 1%").replace("RC0402FR-071KL", R31))
+        if p.stem == "source_selection":
+            t = substitute(
+                t,
+                "(lib_symbols ",
+                "(lib_symbols "
+                + supervisor
+                + diode_symbol().replace('(symbol "BAV70M"', '(symbol "x61_hw:BAV70M"'),
+            )
+            t = substitute(t, "(at 155 156.21 0)", "(at 20.32 134.62 0)")
+            seq = []
+            for r, l, x, y, rx, ry in [
+                ("U48", "x61_hw:TPS3895ADRYR", 342.9, 161.29, 342.9, 144.78),
+                ("D6", "x61_hw:BAV70M", 259.08, 165.1, 259.08, 154.94),
+                ("R185", "Device:R", 281.94, 172.72, 290.83, 171.45),
+                ("C175", "Device:C", 370.84, 153.67, 384.81, 152.4),
+            ]:
+                f = foot(r)
+                fields = {
+                    q.GetName(): q.GetText()
+                    for q in f.GetFields()
+                    if q.GetName() in ("MPN", "Manufacturer", "Datasheet", "HeightMax_mm", "HeightMax")
+                }
+                seq.append(
+                    symbol(
+                        r,
+                        l,
+                        f.GetValue(),
+                        f.GetFPIDAsString(),
+                        x,
+                        y,
+                        (f"{rx:g} {ry:g} 0", f"{rx:g} {ry + 2.54:g} 0"),
+                        fields,
+                        range(1, len(NEW[r]) + 1),
+                        path,
+                    )
+                )
+            seq.extend(
+                [
+                    label(USB, 246.38, 161.29, "usb"),
+                    label(SLOT, 246.38, 168.91, "slot"),
+                    label(SEL, 320.04, 154.94, "u48v"),
+                    label(G, 320.04, 170.18, "u48g"),
+                    label(EN, 364.49, 165.1, "run", 0, "output"),
+                    label(G, 287.02, 179.07, "pull", 0),
+                    label(SEL, 375.92, 147.32, "cap", 0),
+                    label(G, 375.92, 160.02, "capg", 0),
+                    f'(no_connect (at 359.41 170.18)(uuid "{uid("U48/ct")}"))',
+                    f'(label "RUN_SENSE" (at 298.45 165.1 0)(effects(font(size 1 1))(justify left bottom))(uuid "{uid("rsense")}"))',
+                    note(
+                        "5    Run permission     |     J1.48 in slot or USB main on detached bench",
+                        222.25,
+                        137.16,
+                        "gate_title",
+                    ),
+                    note(
+                        "U48 CT open. Keep 1.5 V present for the whole slot run. Remove USB before insertion.",
+                        256.54,
+                        187.96,
+                        "gate_note",
+                    ),
+                ]
+            )
+            for i, pts in enumerate(
+                [
+                    (246.38, 161.29, 251.46, 161.29),
+                    (246.38, 168.91, 251.46, 168.91),
+                    (266.7, 165.1, 281.94, 165.1),
+                    (281.94, 165.1, 326.39, 165.1),
+                    (281.94, 165.1, 281.94, 168.91),
+                    (281.94, 176.53, 281.94, 179.07),
+                    (281.94, 179.07, 287.02, 179.07),
+                    (320.04, 154.94, 322.58, 154.94),
+                    (322.58, 154.94, 326.39, 154.94),
+                    (322.58, 154.94, 322.58, 160.02),
+                    (322.58, 160.02, 326.39, 160.02),
+                    (320.04, 170.18, 326.39, 170.18),
+                    (359.41, 165.1, 364.49, 165.1),
+                    (370.84, 149.86, 370.84, 147.32),
+                    (370.84, 147.32, 375.92, 147.32),
+                    (370.84, 157.48, 370.84, 160.02),
+                    (370.84, 160.02, 375.92, 160.02),
+                ]
+            ):
+                seq.append(wire(*pts, "p2e-wire" + str(i)))
+            for x, y in [(281.94, 165.1), (322.58, 154.94)]:
+                seq.append(
+                    f'(junction(at {x} {y})(diameter 0)(color 0 0 0 0)(uuid "{uid("p2ej" + str(x))}"))'
+                )
+            t = append(t, "\n".join(seq))
+        p.write_text(t, encoding="utf8", newline="\n")
+
+
+def place(b):
+    foot = b.FindFootprintByReference
+    for net in [SLOT, EN, SENSE, NC]:
+        b.Add(pcb.NETINFO_ITEM(b, net))
+    for ref, num, net in [("J1", "48", SLOT), ("U2", "1", EN)]:
+        for q in foot(ref).Pads():
+            if q.GetNumber() == num:
+                q.SetNet(b.FindNet(net))
+    foot("R31").SetValue("4.7k 1%")
+    set_board_field(foot("R31"), "MPN", R31)
+    path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
+    for r, base, x, y, a in [
+        ("U48", "U47", 126.57, 106.46, 0),
+        ("C175", "C174", 126.56, 105.10, 180),
+        ("R185", "R139", 126.36, 108.45, -90),
+        ("D6", None, 125.14, 107.44, -90),
+    ]:
+        if base:
+            f = foot(base).Duplicate()
+            if f.IsFlipped():
+                f.Flip(f.GetPosition(), pcb.FLIP_DIRECTION_TOP_BOTTOM)
+        else:
+            f = pcb.FootprintLoad(
+                str(
+                    Path(pcb.__file__).resolve().parents[3]
+                    / "share/kicad/footprints/Package_TO_SOT_SMD.pretty"
+                ),
+                "SOT-883",
+            )
+            f.SetFPID(pcb.LIB_ID("Package_TO_SOT_SMD", "SOT-883"))
+            f.SetValue("BAV70M")
+            for k, v in dict(
+                Manufacturer="Nexperia", MPN="BAV70M,315", Datasheet=DIODE, HeightMax_mm="0.55"
+            ).items():
+                set_board_field(f, k, v)
+            m = pcb.FP_3DMODEL()
+            m.m_Filename = "$" + "{KIPRJMOD}/../../review/3d/vendor/SOT883-envelope.step"
+            f.Models().clear()
+            f.Models().push_back(m)
+        if r == "R185":
+            f.SetValue("100k 1%")
+            set_board_field(f, "MPN", R185)
+            set_board_field(
+                f, "Datasheet", "https://yageogroup.com/component-documentation/download/specsheet/" + R185
+            )
+        f.SetReference(r)
+        f.SetPath(pcb.KIID_PATH(path + "/" + uid(r)))
+        f.SetOrientationDegrees(a)
+        f.SetPosition(mm((x, y)))
+        f.Reference().SetVisible(False)
+        f.Value().SetVisible(False)
+        for q in f.Pads():
+            if q.GetNumber():
+                q.SetNet(b.FindNet(NEW[r][int(q.GetNumber()) - 1]))
+        b.Add(f)
+
+
+def route(b):
+    aux = "USB_AUX3V3"
+    cut = {
+        (SEL, B, q)
+        for q in [
+            (127.72, 109.85),
+            (127.75, 109.88),
+            (127.75, 110.35),
+            (128.1375, 109.85),
+            (127.1, 110.47),
+            (128.6625, 109.325),
+        ]
+    } | {(aux, F, q) for q in [(126, 99.885), (125.15, 106.75), (125.15, 112.2)]}
+    js = "USB_JTAG_SELECT"
+    ss = "SLOT_SELECTED"
+    ok = "INPUT_OK"
+    cut |= (
+        {(js, F, q) for q in [(127.65, 114.95), (126.2, 116.4), (124.2, 116.4)]}
+        | {(ss, pcb.In3_Cu, q) for q in [(127.85, 113.15), (127.85, 109.61667)]}
+        | {(ok, I, q) for q in [(127.66, 108.39), (127.9, 108.63), (127.9, 111.5)]}
+    )
+    cut |= {("IO_OK", pcb.In5_Cu, q) for q in [(123.32, 116.43), (125.03, 116.43)]}
+    cut |= {("CFG1", F, q) for q in [(124.45, 101.46), (123.95, 101.96), (122.75, 106.4)]} | {
+        ("AUX_GROUP_OK", F, q) for q in [(125.725, 100.997), (123.815, 106.035)]
+    }
+    for t in list(b.GetTracks()):
+        k = t.GetNetname(), t.GetLayer(), tuple(round(x, 5) for x in pcb.ToMM(t.GetStart()))
+        if k in cut:
+            cut.remove(k)
+            b.Delete(t)
+    assert not cut, cut
+
+    def via(net, point):
+        v = pcb.PCB_VIA(b)
+        v.SetPosition(mm(point))
+        v.SetDrill(pcb.FromMM(0.20))
+        v.SetWidth(pcb.FromMM(0.4))
+        v.SetNet(b.FindNet(net))
+        b.Add(v)
+        return point
+
+    draw(b, "CFG1", F, 0.1016, (124.45, 101.46), (123.32, 102.59), (123.32, 105.83), (122.75, 106.4))
+    draw(
+        b,
+        "AUX_GROUP_OK",
+        F,
+        0.1016,
+        (125.725, 100.997),
+        (125.725, 101.615),
+        (125.36, 101.98),
+        (125.12, 101.98),
+        (123.59, 103.51),
+        (123.59, 105.81),
+        (123.815, 106.035),
+    )
+    draw(
+        b,
+        SEL,
+        B,
+        0.4,
+        (128.6625, 109.325),
+        (128.2775, 108.94),
+        (127.33, 108.94),
+        (127.1, 109.17),
+        (127.1, 111.05),
+    )
+    draw(
+        b,
+        aux,
+        F,
+        0.18,
+        (126, 99.885),
+        (126, 101.73),
+        (125.47, 102.26),
+        (125.23, 102.26),
+        (123.875, 103.615),
+        (123.875, 105.42),
+        (124.10, 105.645),
+        (124.10, 109.01),
+        (125.15, 110.06),
+        (125.15, 112.2),
+    )
+    draw(
+        b,
+        SEL,
+        F,
+        0.15,
+        (127.24, 104.65),
+        (126.87, 105.02),
+        (126.87, 105.85),
+        (126.76, 105.96),
+        (126.295, 105.96),
+    )
+    draw(
+        b,
+        G,
+        F,
+        0.15,
+        (126.27, 106.46),
+        (126.08, 106.46),
+        (125.80, 106.18),
+        (125.80, 105.10),
+        (124.96, 105.10),
+        (124.56, 104.70),
+    )
+    draw(b, G, F, 0.15, (125.8, 105.10), (126.29, 105.10))
+    draw(
+        b,
+        "IO_OK",
+        pcb.In5_Cu,
+        0.125,
+        (123.32, 116.43),
+        (124.18, 116.43),
+        (124.40, 116.65),
+        (125.25, 116.65),
+    )
+    draw(b, G, F, 0.15, (126.36, 108.77), (126.042956, 108.77), (125.779102, 108.506146))
+    draw(b, USB, F, 0.127, (124.9005, 106.25), (125.365, 106.7145), (125.365, 107.09))
+    draw(b, SENSE, F, 0.127, (125.14, 107.79), (125.62, 107.79), (125.62, 107.61), (126.27, 106.96))
+    draw(b, SENSE, F, 0.127, (125.62, 107.79), (126.02, 107.79), (126.36, 108.13))
+    p = via(EN, (127.68, 109.49))
+    draw(b, EN, F, 0.127, (126.87, 106.96), (127.10, 107.19), (127.10, 108.91), p)
+    draw(b, EN, B, 0.127, p, (127.575, 109.595), (127.575, 110.175))
+    draw(
+        b,
+        ss,
+        pcb.In3_Cu,
+        0.125,
+        (127.85, 113.15),
+        (128.14, 112.86),
+        (128.14, 109.32667),
+        (129.3, 108.16667),
+    )
+    draw(b, ok, I, 0.1016, (127.66, 108.39), (128.13, 108.86), (128.13, 111.27), (127.45, 111.95))
+    draw(b, js, F, 0.1016, (127.65, 114.95), (125.97, 116.63), (124.43, 116.63), (123.4, 115.6))
+    a = via(SLOT, (124.74, 116.15))
+    d = via(SLOT, (124.99, 109.045))
+    draw(b, SLOT, B, 0.127, (125.2, 119.6), (125.2, 116.61), a)
+    draw(b, SLOT, I, 0.127, a, (124.74, 112.00), (125.13, 111.61), (125.13, 109.185), d)
+    draw(b, SLOT, F, 0.127, d, (124.99, 108.52), (124.50, 108.03), (124.50, 107.505), (124.915, 107.09))
+    for t in b.GetDrawings():
+        if hasattr(t, "GetText") and t.GetText() in ("SLT", "VOK"):
+            v = t.GetText() == "VOK"
+            t.SetText("V" if v else "S")
+            t.SetTextThickness(pcb.FromMM(0.13))
+            t.SetTextSize(mm((0.58, 0.80)))
+            t.SetPosition(mm((129.41, 108.0) if v else (129.41, 105.85)))
+
+
+def stage(root, cli):
+    assert root.resolve().is_relative_to(Path("build").resolve())
+    with ZipFile(CARD) as z:
+        for k in z.namelist():
+            if k.startswith(("Hardware/Card/", "review/3d/")):
+                z.extract(k, root)
+    path = root / "Hardware/Card/x61_accel.kicad_pcb"
+    pro = path.with_suffix(".kicad_pro")
+    original = pro.read_bytes()
+    b = pcb.LoadBoard(str(path))
+    assert b.GetCopperLayerCount() == 8
+    place(b)
+    sheet(b, path.parent)
+    route(b)
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1 - switched slot")
+    b.BuildConnectivity()
+    fill_zones_guarded(b)
+    pcb.SaveBoard(str(path), b)
+    pro.write_bytes(original)
+    check(path, cli)
+    generate(path, cli)
+    return path
+
+
+def models(root, cli, ocp):
+    import subprocess
+
+    def run(expr):
+        subprocess.run(
+            [
+                ocp,
+                "-c",
+                "import sys;sys.path[:0]=['scripts','build/ocpdeps']; from pathlib import Path;root=Path(sys.argv[1]);"
+                + expr,
+                root,
+            ],
+            check=True,
+        )
+
+    run("from p2e_envelope import write;write(root)")
+    path = root / "Hardware/Card/x61_accel.kicad_pcb"
+    subprocess.run(
+        [
+            cli,
+            "pcb",
+            "export",
+            "step",
+            "--force",
+            "--cut-vias-in-body",
+            "--no-dnp",
+            "--subst-models",
+            "-o",
+            root / "P2.step",
+            path,
+        ],
+        check=True,
+    )
+    run("from check_a3_reset_step import main;main(root,300,('D6','U48','R185','C175'))")
+    for side in ("top", "bottom"):
+        subprocess.run(
+            [
+                cli,
+                "pcb",
+                "render",
+                "--side",
+                side,
+                "--width",
+                "1240",
+                "--height",
+                "1740",
+                "--quality",
+                "high",
+                "--zoom",
+                "0.94",
+                "-o",
+                root / (side + ".png"),
+                path,
+            ],
+            check=True,
+        )

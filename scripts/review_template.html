@@ -166,11 +166,14 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#p2e">E.1 절전·발열</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10-P2D · Artwork D.2과 B1.14-M 지그</h2>
+<h2>A3 R4.10 · E.1 절전 시험판과 B1.14-M 지그</h2>
+<p><a href="#p2e"><strong>E.1 설계 검토</strong></a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1 설계 ZIP</a> · <a href="../docs/manufacturing/a3-p2e.md">슬롯 전원과 온도 조정 절차</a></p>
+<p>8층 · 회로도 18장 · 실장 300개 · 438개 넷입니다. E.1은 슬롯의 1.5 V가 있어야 기동합니다. D.2는 3.3 V만으로 기동하는 비교판입니다.</p>
+<h3>D.2 비교판과 지그 시험</h3>
 <p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2d-x5r">P2D 전원부 실장과 기동 전류</a> · <a href="#p2-x6s">P2C X6S 비교</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. P2D에서 R173을 57.6 kΩ에서 71.5 kΩ으로 바꿔도 거버와 드릴 17개가 일치했습니다. 공칭 차단·복귀는 59.83/49.77°C에서 65.56/55.52°C로 바뀝니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
@@ -303,6 +306,31 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h3 id="r410-perst" style="scroll-margin-top:92px">J1.22 리셋 · 입력 전류와 LOW 판정</h3>
 <p>기존 R5만으로 33 µA가 흘렀고 U7은 0.8 V를 LOW로 보장하지 못했습니다. R4.10에서는 R5를 560 kΩ으로 바꾸고 U7과 C5를 슬롯 전원으로 옮겼습니다. FPGA 쪽 풀업 R4는 1.8 V에 남습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계">부품 사양과 실측 순서</a></p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
+<div id="p2e" style="scroll-margin-top:104px">
+<h3>P2E E.1 · WWAN 절전 전원과 온도 보호</h3>
+<p><b>8층 시험판 · 실측 전 제작 보류</b>　슬롯 3.3 V가 남아도 1.5 V가 사라지면 주전원을 끄도록 변경했습니다. 1.5 V를 공급하지 않는 슬롯에서는 기동하지 않습니다. USB-C는 카드를 분리한 상태에서 사용합니다.</p>
+<div class="slot-form">
+<label>전원 상태<select id="e-source"><option value="slot">슬롯 · 두 전원 유효</option><option value="sleep">슬롯 · 3.3 V만 유지</option><option value="usb">분리 · USB 주전원 유효</option><option value="off">전원 모두 꺼짐</option></select></label>
+<label>J1.48 전압<select id="e-slot"><option>1.425</option><option>1.500</option><option>1.575</option></select></label>
+<label>가정한 D6 전압 강하<select id="e-vf"><option value="0.715">715 mV</option><option value="0.85" selected>850 mV</option><option value="0.9">900 mV</option></select></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small>U2 허가 예상</small><strong id="e-enable"></strong><span id="e-why"></span></div>
+<div><small>U48 상승 문턱까지 여유</small><strong id="e-gap"></strong><span id="e-hint"></span></div>
+<div><small>기본 R173 · 57.6 kΩ</small><strong>59.8 / 49.8 °C</strong><span>TH1 명목 차단 / 복귀</span></div>
+<div><small>비교 R173 · 71.5 kΩ</small><strong>65.6 / 55.5 °C</strong><span>열 여유 확인 후 저항 하나만 교체</span></div>
+</div>
+<p id="e-action" class="muted"></p>
+<div class="card-note"><a href="../docs/manufacturing/a3-p2e.md">회로와 시험 순서</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1 설계 ZIP · 파형 판정기 포함</a><a href="../docs/data/a3-p2e.json">검증 자료</a></div>
+<figure><a href="a3-ntc-push-pull/A3-P2E.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E.svg" width="1240" height="738" style="width:100%;height:auto" alt="D6와 U48, J1.48 내층 경로, U2 입력과 허가 신호를 구분한 거버 확대"></a><figcaption>상면에서 바라본 세 층의 거버입니다. 노란색은 1.5 V 감지, 보라색은 두 입력의 공통 출력, 녹색은 U2 허가입니다. S는 TP34, V는 TP35입니다.</figcaption></figure>
+<details><summary>양면 3D 모델과 U1 패드 381개 거버 대조 보기</summary>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px">
+<figure><a href="a3-ntc-push-pull/A3-P2E-top.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-top.png" alt="E.1 상면"></a><figcaption>상면 · D6는 외형 검사용 단순 모델</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-bottom.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-bottom.png" alt="E.1 하면"></a><figcaption>하면 · R173 좌표 X 128.94 / Y 95.74 mm</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-registration.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-registration.png" alt="E.1 U1 동박과 홀 중첩"></a><figcaption>U1 중심 일치 · 구리, 마스크, 페이스트 각 381개</figcaption></figure>
+</div></details>
+<p class="muted small">ERC·DRC·미연결·회로도 대조 0건. 2,020개 위치에서 단선과 단락이 발견되지 않았습니다. 1초 평균 5 mA 충족 여부와 실제 PERST# 해제 시점은 측정 전입니다.</p>
+</div>
 <div id="reset-p2" style="scroll-margin-top:106px">
 <h3>R4.10-P2C · 리셋 입력 시험판</h3>
 <p>J1.22가 HIGH 하한인 2.0 V일 때 기준판의 U7은 리셋 해제를 보장하기 어렵습니다. P2는 1.8 V 비교기를 쓰고 R4·R5·R183을 U7 옆에 모았습니다. 배선이 바뀌어 새 PCB가 필요합니다. 열 차단점만 조정할 때는 기존 NTC 기판에서 R173을 교체합니다.</p>
@@ -1673,6 +1701,27 @@ presentResetP2();
   presentStartup();
 }
 
+{
+  const d=review.p2e;
+  const el=k=>document.getElementById('e-'+k);
+  function showGate(){
+    const mode=el('source').value, slot=mode==='slot';
+    el('slot').disabled=el('vf').disabled=!slot;
+    const gap=Math.round(1000*(Number(el('slot').value)-Number(el('vf').value)-d.assumed_return_V-d.sense_max_V));
+    const states={
+      slot:[gap>0?'켜짐 예상':'기동 불확실','J1.48 → D6.2','하한 전압과 저온에서 D6.3을 측정합니다. 전압 강하는 민감도 계산용 가정입니다. 전원 인가 후 DONE이 호스트와 카드 양쪽의 PERST# 해제보다 먼저 나와야 합니다.'],
+      sleep:['꺼짐 예상','R185 → GND','D3cold와 깨우기 비활성 여부를 확인합니다. U2.1 전압, VIN_PROTECTED 방전과 CLKREQ# 상태를 확인한 뒤 1초 이동평균에 계측 오차를 더해 5 mA와 비교합니다.'],
+      usb:['켜짐 예상','USB 주전원 → D6.1','카드를 소켓에서 빼고 USB-C를 연결합니다. USB_MAIN_3V3가 생기는지 확인하고 J1.48에 역전압이 있는지 측정합니다.'],
+      off:['무전원','U48 동작 범위 밖','전원과 USB를 모두 분리한 뒤 각 레일의 방전을 확인합니다. 잔류전압을 확인하기 전에는 재작업하지 않습니다.']
+    };
+    const [state,why,action]=states[mode];
+    el('enable').textContent=state;el('why').textContent=why;el('action').textContent=action;
+    el('gap').textContent=slot?(gap>0?'+':'')+gap+' mV':'해당 없음';
+    el('hint').textContent=slot?'문턱 505 mV · 배선 오차 30 mV':'슬롯 기동 조건에서만 계산';
+  }
+  for(const k of ['source','slot','vf'])el(k).addEventListener('change',showGate);
+  showGate();
+}
 {
   const el=k=>document.getElementById('co-'+k);
   const put=(k,v)=>{el(k).textContent=v};

@@ -1,0 +1,423 @@
+{
+ "revision": "R4.10-P2E",
+ "artwork": "E.1",
+ "release": false,
+ "measured": false,
+ "checks": {
+  "pcb_revision": "R4.10-P2E",
+  "artwork": "E.1",
+  "installed": 300,
+  "net_count": 438,
+  "high_speed_items_unchanged": 188,
+  "routing": {
+   "traces": 4470,
+   "unsupported_ends": 0,
+   "below_100um": 179,
+   "below_50um": 65,
+   "sharp_joins": 0,
+   "overlaps": 0
+  },
+  "before": {
+   "traces": 4426,
+   "unsupported_ends": 0,
+   "below_100um": 180,
+   "below_50um": 66,
+   "sharp_joins": 0,
+   "overlaps": 0
+  },
+  "gates": {
+   "SELECTED_3V3": [
+    [
+     "C136",
+     "1"
+    ],
+    [
+     "C168",
+     "1"
+    ],
+    [
+     "C174",
+     "1"
+    ],
+    [
+     "C175",
+     "1"
+    ],
+    [
+     "C19",
+     "1"
+    ],
+    [
+     "R136",
+     "1"
+    ],
+    [
+     "R15",
+     "1"
+    ],
+    [
+     "R31",
+     "1"
+    ],
+    [
+     "TP33",
+     "1"
+    ],
+    [
+     "U2",
+     "5"
+    ],
+    [
+     "U33",
+     "2"
+    ],
+    [
+     "U33",
+     "7"
+    ],
+    [
+     "U47",
+     "1"
+    ],
+    [
+     "U47",
+     "6"
+    ],
+    [
+     "U48",
+     "1"
+    ],
+    [
+     "U48",
+     "6"
+    ]
+   ],
+   "SLOT_1V5": [
+    [
+     "D6",
+     "2"
+    ],
+    [
+     "J1",
+     "48"
+    ]
+   ],
+   "CARD_RUN": [
+    [
+     "U2",
+     "1"
+    ],
+    [
+     "U48",
+     "4"
+    ]
+   ],
+   "unconnected-(U48-CT-Pad5)": [
+    [
+     "U48",
+     "5"
+    ]
+   ],
+   "/source_selection/RUN_SENSE": [
+    [
+     "D6",
+     "3"
+    ],
+    [
+     "R185",
+     "1"
+    ],
+    [
+     "U48",
+     "3"
+    ]
+   ]
+  },
+  "nearest": {
+   "U48": {
+    "ref": "C175",
+    "xy_mm": 0.495
+   },
+   "D6": {
+    "ref": "U48",
+    "xy_mm": 0.62
+   },
+   "C175": {
+    "ref": "U48",
+    "xy_mm": 0.495
+   },
+   "R185": {
+    "ref": "D6",
+    "xy_mm": 0.785875
+   }
+  },
+  "erc": 0,
+  "drc": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "flashes": {
+   "F.Cu": 645,
+   "In1.Cu": 645,
+   "In2.Cu": 645,
+   "In3.Cu": 645,
+   "In4.Cu": 645,
+   "In5.Cu": 645,
+   "In6.Cu": 645,
+   "B.Cu": 645
+  },
+  "drills": {
+   "count": 651,
+   "overlap": 165,
+   "near": 21,
+   "type_vii": 186
+  },
+  "tool": {
+   "32": {
+    "ring_um": 64.0,
+    "gap_um": 232.6572
+   },
+   "40": {
+    "ring_um": 60.0,
+    "gap_um": 228.6572
+   },
+   "50": {
+    "ring_um": 55.0,
+    "gap_um": 223.6572
+   }
+  },
+  "ipc_contacts": 2020,
+  "opens": 0,
+  "shorts": 0
+ },
+ "conductors": 431,
+ "thermal": {
+  "measured": false,
+  "57k6": {
+   "mpn": "RT0402BRD0757K6L",
+   "model": {
+    "input_range_V": [
+     2.667,
+     3.597
+    ],
+    "corners": 131072,
+    "temperatures": {
+     "hot_off": {
+      "nominal_C": 59.82802974802843,
+      "min_C": 57.05904451391052,
+      "max_C": 61.34791710385434
+     },
+     "hot_rearm": {
+      "nominal_C": 49.77027160575648,
+      "min_C": 48.13638081748098,
+      "max_C": 52.17813321432703
+     },
+     "cold_off": {
+      "nominal_C": -19.553120713517643,
+      "min_C": -24.10727034048611,
+      "max_C": -17.881357354644564
+     },
+     "cold_rearm": {
+      "nominal_C": -9.622224705962765,
+      "min_C": -14.333093004795614,
+      "max_C": -8.227682702607524
+     }
+    },
+    "residual_differential_margin_mV": {
+     "room_hot_gate": 425.08469915352657,
+     "room_cold_gate": 1042.5117795329052,
+     "sensor_open": 194.34149677453183,
+     "sensor_short": 386.1690598092157
+    },
+    "bias_short_max_uA": 27.939741583821103,
+    "one_pulldown_both_feedback_currents_V": 0.23615066703720328,
+    "open_sensor_fixed_rail_rc_screen_ms": 0.13411185083993593,
+    "u44_ct_charge_screen_ms": [
+     1.0676050000000001,
+     1.8200488846153844
+    ],
+    "comparator_por_after_2p4_V_ms": 0.2,
+    "supervisor_enable_high_min_V": 1.4,
+    "supervisor_enable_low_max_V": 0.4,
+    "screen_assumptions": {
+     "comparator_offset_and_low_v_uncertainty_V": 0.006,
+     "comparator_output_loss_each_rail_at_12V_datasheet_test_V": 0.25,
+     "parasitic_capacitance_F": 3e-11,
+     "relative_resistor_variations": {
+      "R167": 0.0035,
+      "R172": 0.017,
+      "R173": 0.0035,
+      "R174": 0.0035,
+      "R175": 0.0035,
+      "R176": 0.0035,
+      "R177": 0.0035
+     },
+     "ntc_beta_extrapolation_K": [
+      4207.5,
+      4354.11
+     ]
+    }
+   },
+   "dynamic_allowance_to_75_C": 13.652082896145657
+  },
+  "71k5": {
+   "mpn": "RT0402BRD0771K5L",
+   "model": {
+    "input_range_V": [
+     2.667,
+     3.597
+    ],
+    "corners": 131072,
+    "temperatures": {
+     "hot_off": {
+      "nominal_C": 65.56478113007785,
+      "min_C": 62.50939317350765,
+      "max_C": 67.28332718031709
+     },
+     "hot_rearm": {
+      "nominal_C": 55.51684137432227,
+      "min_C": 53.625626892878756,
+      "max_C": 58.09416092337449
+     },
+     "cold_off": {
+      "nominal_C": -19.553120713517643,
+      "min_C": -24.10727034048611,
+      "max_C": -17.881357354644564
+     },
+     "cold_rearm": {
+      "nominal_C": -9.622224705962765,
+      "min_C": -14.333093004795614,
+      "max_C": -8.227682702607524
+     }
+    },
+    "residual_differential_margin_mV": {
+     "room_hot_gate": 492.71579167332686,
+     "room_cold_gate": 1042.5117795329052,
+     "sensor_open": 194.34149677453183,
+     "sensor_short": 319.22444721775304
+    },
+    "bias_short_max_uA": 27.939741583821103,
+    "one_pulldown_both_feedback_currents_V": 0.23615066703720328,
+    "open_sensor_fixed_rail_rc_screen_ms": 0.13204760813339295,
+    "u44_ct_charge_screen_ms": [
+     1.0676050000000001,
+     1.8200488846153844
+    ],
+    "comparator_por_after_2p4_V_ms": 0.2,
+    "supervisor_enable_high_min_V": 1.4,
+    "supervisor_enable_low_max_V": 0.4,
+    "screen_assumptions": {
+     "comparator_offset_and_low_v_uncertainty_V": 0.006,
+     "comparator_output_loss_each_rail_at_12V_datasheet_test_V": 0.25,
+     "parasitic_capacitance_F": 3e-11,
+     "relative_resistor_variations": {
+      "R167": 0.0035,
+      "R172": 0.017,
+      "R173": 0.0035,
+      "R174": 0.0035,
+      "R175": 0.0035,
+      "R176": 0.0035,
+      "R177": 0.0035
+     },
+     "ntc_beta_extrapolation_K": [
+      4207.5,
+      4354.11
+     ]
+    }
+   },
+   "dynamic_allowance_to_75_C": 7.716672819682913
+  },
+  "erc": 0,
+  "drc": 0,
+  "parity": 0,
+  "unconnected": 0,
+  "matching_CAM": [
+   "x61_accel-B_Cu.gbr",
+   "x61_accel-B_Mask.gbr",
+   "x61_accel-B_Paste.gbr",
+   "x61_accel-B_Silkscreen.gbr",
+   "x61_accel-Edge_Cuts.gbr",
+   "x61_accel-F_Cu.gbr",
+   "x61_accel-F_Mask.gbr",
+   "x61_accel-F_Paste.gbr",
+   "x61_accel-F_Silkscreen.gbr",
+   "x61_accel-In1_Cu.gbr",
+   "x61_accel-In2_Cu.gbr",
+   "x61_accel-In3_Cu.gbr",
+   "x61_accel-In4_Cu.gbr",
+   "x61_accel-In5_Cu.gbr",
+   "x61_accel-In6_Cu.gbr",
+   "x61_accel-NPTH.drl",
+   "x61_accel-PTH.drl"
+  ],
+  "matching_nets": 438,
+  "matching_positions": 300,
+  "rework": {
+   "Ref": "R173",
+   "Val": "71.5k 0.1%",
+   "Package": "R_0402_1005Metric",
+   "PosX": "128.940000",
+   "PosY": "-95.740000",
+   "Rot": "-90.000000",
+   "Side": "bottom"
+  }
+ },
+ "planes": {
+  "contiguous": {
+   "In1.Cu": 1,
+   "In6.Cu": 1
+  },
+  "windows": 61,
+  "pcie_refclk": 18,
+  "ground_missing_outside_launch_mm": 0.0,
+  "centerline_increases": 0,
+  "remaining_gaps": [
+   {
+    "net": "KELVIN_AUX_2V5",
+    "layer": "F.Cu",
+    "mm": 1.3224772
+   },
+   {
+    "net": "KELVIN_RX_1V1",
+    "layer": "F.Cu",
+    "mm": 0.4626
+   },
+   {
+    "net": "KELVIN_SERDES_1V1",
+    "layer": "F.Cu",
+    "mm": 0.8985006
+   },
+   {
+    "net": "KELVIN_TX_1V1",
+    "layer": "F.Cu",
+    "mm": 0.4626
+   }
+  ],
+  "switch_min_mm": 0.3070966,
+  "review_topics": [
+   "VOS_near_switching_inductor",
+   "reference_centerline_gap"
+  ]
+ },
+ "slot_V": [
+  1.425,
+  1.5,
+  1.575
+ ],
+ "sense_max_V": 0.505,
+ "assumed_return_V": 0.03,
+ "assumed_diode_V": [
+  0.715,
+  0.85,
+  0.9
+ ],
+ "gate_high_screen_V": 1.952,
+ "gate_high_required_V": 1.223,
+ "gate_low_screen_V": 0.3,
+ "shutdown_max_exclusive_V": 0.45,
+ "resistor_screen_mA": {
+  "R31": 0.7730496453900708,
+  "R15": 0.36333333333333334,
+  "R136": 0.036333333333333336,
+  "R134_R135": 0.014533333333333334
+ }
+}

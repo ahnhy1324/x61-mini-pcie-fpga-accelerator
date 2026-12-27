@@ -227,6 +227,24 @@ def write_index(data):
         if p2.read('Checks/check_a3_reset_ramps.py')!=(ROOT/'scripts/check_a3_reset_ramps.py').read_bytes():
             raise ValueError('Refresh waveform checker')
         data['resetP2']['x6s'] = x6s
+        e1=read(ROOT/'docs/data/a3-p2e.json')
+        with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2E.zip') as p2e:
+            for key,path in [('Checks/E1.json',ROOT/'docs/data/a3-p2e.json'),
+                             ('README.md', ROOT/'docs/manufacturing/a3-p2e.md'),
+                             ('Drawings/P2E.svg',ntc_dir/'A3-P2E.svg'),
+                             ('Drawings/Layers/U1.png',ntc_dir/'A3-P2E-registration.png'),
+                             *((f'Drawings/{side}.png',ntc_dir/f'A3-P2E-{side}.png') for side in ('top','bottom')),
+                             *((f'Checks/{name}.py',ROOT/f'scripts/{name}.py') for name in ('measure_p2e','test_p2e','cn10_waveform'))]:
+                if p2e.read(key)!=path.read_bytes():
+                    raise ValueError('Update E.1 '+key)
+            cam=json.loads(p2e.read('Checks/CAM.json'))
+            if (e1['release'] or e1['measured'] or cam['artwork']!='E.1' or cam['installed']!=300
+                    or cam['net_count']!=438 or cam['gates']['CARD_RUN']!=[['U2','1'],['U48','4']]
+                    or cam['gates']['SLOT_1V5']!=[['D6','2'],['J1','48']]
+                    or any(cam[k] for k in ('opens','shorts','erc','drc','unconnected','parity'))
+                    or len(e1['thermal']['matching_CAM'])!=17 or e1['planes']['ground_missing_outside_launch_mm']):
+                raise ValueError('Check E.1 slot gate and R173 comparison')
+        data['p2e']={k:e1[k] for k in ('assumed_return_V','sense_max_V')}
         restart = read(ROOT/'docs/data/a3-reset-p2d.json')
         with zipfile.ZipFile(ntc_dir/'A3-NTC-RAMP-R4-P2D.zip') as p2d:
             for name, path in (

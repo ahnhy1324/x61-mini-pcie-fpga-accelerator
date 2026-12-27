@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2E E.1 · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
+
+E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173 기본 57.6 kΩ과 비교용 71.5 kΩ의 거버·드릴 17개가 일치합니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
+
 **[P2D D.2 · CORE 기동 전류와 과도 응답](docs/manufacturing/a3-p2d-core.md)** · [양면 교체 위치](review/a3-ntc-push-pull/A3-P2D-core.svg) · [카드 ZIP과 시험용 BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [전류와 전압 여유 비교](review/index.html#p2d-core)
 
 기본 BOM과 8층 동박을 유지합니다. C25와 R139를 바꾼 외부 시험안은 카드 ZIP의 `Assembly/CORE`에 있습니다. 접점 하한에서 CORE 충전 전류는 계산상 503.41 → 477.84 mA입니다. 순차 기동 중 최대치는 U46의 518.87 mA로 같습니다. 지그의 500 mA 중지 기준과 X61의 슬롯 판정을 구분했습니다. 실측 전이며 제작과 X61 장착은 보류합니다.
