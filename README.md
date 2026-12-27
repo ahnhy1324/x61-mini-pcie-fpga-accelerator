@@ -2,7 +2,9 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**최신 설계는 [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile)의 NTC-RAMP R2와 B1.11입니다.** [가속카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-EVAL.zip)을 풀어 `Hardware/Card/x61_accel.kicad_pro`를 엽니다. 18장 회로도는 `Drawings/RAMP.pdf`에 있습니다. 8층 PCB, 292개 실장품 BOM·CPL·STEP, Gerber와 드릴을 함께 검토할 수 있습니다. [R2의 부품 변경과 시험 조건](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-ramp.md) · [B1.11 지그와 리셋 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-11-mini-startup.md)
+**최신 설계는 [저상형 A3 브랜치](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/tree/a3-u2-low-profile)의 NTC-RAMP R4.6과 B1.12입니다.** [가속카드 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip)을 풀어 `Hardware/Card/x61_accel.kicad_pro`를 엽니다. 회로도 18장은 `Drawings/RAMP.pdf`에 있습니다. 8층 PCB, 실장품 294개의 BOM·CPL·STEP, 거버와 드릴을 함께 검토합니다. [B1.12 지그 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.12-MINI-DELAY.zip)에 4층 PCB와 10장 회로도가 있습니다.
+
+기본 실장에서 C144는 220 pF, C173은 10 nF입니다. [같은 기판의 기동 시간 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-timing.svg)은 외부 지그용입니다. 열 차단 온도는 하면 R173 하나로 따로 조정합니다. [현재 설계 근거와 실측 절차](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md) · [통합 검토 화면 실행 방법](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/review-guide.md)
 
 입력 전류와 PCIe 초기화, X61 열·기구 조건은 실측 전입니다. 최신판 발주는 보류했습니다. 이 페이지 아래의 파일과 수치는 `main`에 보존한 TPS2553 기준판에 해당합니다.
 
