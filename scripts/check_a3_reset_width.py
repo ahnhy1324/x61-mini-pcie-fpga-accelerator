@@ -264,20 +264,35 @@ def cam_views(old, new, b):
 
 
 def verify(board, files, ref):
-    """Exactly the same artwork apart from changes to electrical copper."""
+    """Match unaffected artwork and isolate the four resized U4 filter pad openings."""
     from io import BytesIO
 
+    from check_a3_bare_board_test import aperture_shape
+    from check_a3_ntc_cam_connectivity import Flash
     from check_a3_ntc_rt import commands
     from check_a3_pcie_startup import resistance as ohms
+    from check_a3_reset_startup import table
 
-    for n in ["Assembly/P2-BOM.csv", "Assembly/P2-CPL.csv", "Assembly/Excluded.csv"]:
-        assert files[n] == ref.read(n)
+    assert files["Assembly/Excluded.csv"] == ref.read("Assembly/Excluded.csv")
+    io_pair = {"C8", "C9"}
+    for name, key in [("P2-BOM", "Reference"), ("P2-CPL", "Ref")]:
+        filename = f"Assembly/{name}.csv"
+        a, b = (table(data, key) for data in (ref.read(filename), files[filename]))
+        assert len(a) == 295 and a.keys() == b.keys() and {x for x in b if a[x] != b[x]} == io_pair
+        for r in io_pair:
+            if key == "Ref":
+                assert b[r] == dict(a[r], Val=b["C17"]["Val"], Package=b["C17"]["Package"])
+            else:
+                assert b[r] == dict(b["C17"], Reference=r) and a[r]["MPN"] == "CL10A226MPCNUBE"
 
     def read(raw):
         return read_netlist(BytesIO(raw))
 
     nets, parts = read(files["Checks/net.xml"])
-    assert (nets, parts) == read(ref.read("Checks/net.xml"))
+    previous_nets, previous_parts = read(ref.read("Checks/net.xml"))
+    assert nets == previous_nets and parts.keys() == previous_parts.keys()
+    assert {k for k in parts if parts[k] != previous_parts[k]} == io_pair
+    assert all(parts[k] == parts["C17"] and parts[k][2] == "GRM188Z71A106KA73D" for k in io_pair)
     for ref_id, nom in {"R7": 10000, "R138": 523000, "R10": 10000, "R12": 3090, "R180": 348000}.items():
         assert ohms(parts, ref_id) == nom and (ref_id, "2") in nets["GND"]
     for u, c, cap, r, pf, bottom in [
@@ -290,7 +305,7 @@ def verify(board, files, ref):
         assert any({(c, "1"), (cap, "1"), (r, "1")} <= pins for pins in nets.values())
     assert {("R139", "2"), ("R9", "1")} == nets["/power/CORE_FB_TRIM"]
 
-    def features(raw):
+    def features(raw, length=None, dark=True):
         from dataclasses import replace
 
         # Group by successive polarities. Within each paint or erase operation
@@ -314,18 +329,70 @@ def verify(board, files, ref):
             )
 
         objects = GerberFile.from_string(raw.decode("ascii")).objects
+        if length:
+            centres = {
+                (r, x, y): False for r, x in (("C8", 105.8), ("C9", 107.399999)) for y in (-82.925, -84.475)
+            }
+            rest = []
+            for o in objects:
+                if isinstance(o, Flash) and o.attrs.get(".C", ("",))[0] in io_pair:
+                    pos = (o.attrs[".C"][0], round(o.x, 6), round(o.y, 6))
+                    assert not centres[pos] and o.polarity_dark == dark
+                    centres[pos] = True
+                    bounds = aperture_shape(o).bounds
+                    assert np.allclose(
+                        bounds,
+                        (o.x - 0.475, o.y - length / 2, o.x + 0.475, o.y + length / 2),
+                        rtol=0,
+                        atol=1e-6,
+                    )
+                else:
+                    rest.append(o)
+            assert all(centres.values())
+            objects = rest
         return [
             (dark, Counter(geometry(o) for o in stream))
             for dark, stream in groupby(objects, key=lambda o: o.polarity_dark)
         ]
 
     unchanged = []
+    openings = {}
+    for r in io_pair:
+        for pin in ["1", "2"]:
+            pad = board.FindFootprintByReference(r).FindPadByNumber(pin)
+            assert (pcb.ToMM(pad.GetSize()), pad.GetNetname()) == (
+                (0.8, 0.95),
+                "IO_1V8" if pin == "1" else "GND",
+            )
+    for raw, length in ((ref.read("CAM/x61_accel-F_Cu.gbr"), 0.9), (files["CAM/x61_accel-F_Cu.gbr"], 0.8)):
+        from check_a3_ntc_cam_connectivity import GerberFile
+
+        coords = set()
+        for o in GerberFile.from_string(raw.decode("ascii")).objects:
+            pair = o.attrs.get(".P", ("",)) if isinstance(o, Flash) else ("",)
+            if pair[0] in io_pair:
+                r, pin = pair[:2]
+                x, y = point(board.FindFootprintByReference(r).FindPadByNumber(pin).GetPosition())
+                assert o.polarity_dark and np.allclose(
+                    aperture_shape(o).bounds,
+                    (x - 0.475, -y - length / 2, x + 0.475, -y + length / 2),
+                    atol=1e-6,
+                    rtol=0,
+                )
+                assert (r, pin) not in coords
+                coords.add((r, pin))
+        assert coords == {(r, pin) for r in io_pair for pin in ("1", "2")}
     for k, v in files.items():
         if k.startswith("CAM/") and k.endswith((".drl", ".gbr")) and not k.endswith("_Cu.gbr"):
+            if k.endswith(("-F_Mask.gbr", "-F_Paste.gbr", "-F_Silkscreen.gbr")):
+                positive = not k.endswith("Silkscreen.gbr")
+                assert features(ref.read(k), 0.9, positive) == features(v, 0.8, positive), k
+                openings[k] = {"count": 4, "length_mm": [0.9, 0.8], "positive": positive}
+                continue
             if commands(ref.read(k)) != commands(v):
                 assert k.endswith(".gbr") and features(ref.read(k)) == features(v), k
             unchanged.append(k)
-    assert len(unchanged) == 9
+    assert len(unchanged) == 6 and len(openings) == 3
     project = json.loads(files["Hardware/Card/x61_accel.kicad_pro"])["board"]["design_settings"]
     assert (
         project["rules"]["min_connection"] == 0.1
@@ -340,7 +407,12 @@ def verify(board, files, ref):
             assert g.geom_type == "Polygon" and not g.interiors
             zones[z.GetZoneName()] = round(g.area, 6)
     assert len(zones) == 4
-    return {"unchanged_non_copper_CAM": sorted(unchanged), "pours_mm2": zones, "connection_minimum_mm": 0.1}
+    return {
+        "unchanged_non_copper_CAM": sorted(unchanged),
+        "io_openings": openings,
+        "pours_mm2": zones,
+        "connection_minimum_mm": 0.1,
+    }
 
 
 def check_necks(cli, old):

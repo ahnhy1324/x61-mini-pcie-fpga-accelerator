@@ -103,7 +103,15 @@ def prepare(root, cli):
     assert not any(d[k] for k in ("violations", "schematic_parity", "unconnected_items"))
     nets, parts = read_netlist(src / "net.xml")
     assert len(nets) == 435 and len(parts) == 335
-    assert {k for k in parts if old_parts.get(k) != parts[k]} == {"R4", "R5", "R183", "U7", "TP13"}
+    assert {k for k in parts if old_parts.get(k) != parts[k]} == {
+        "R4",
+        "R5",
+        "R183",
+        "U7",
+        "TP13",
+        "C8",
+        "C9",
+    }
     changed = {"U7", "R4", "R5", "C5", "R183"}
 
     def stable(data):
@@ -124,7 +132,7 @@ def prepare(root, cli):
         assert {pair for pair in nets[n] if pair[0] in changed} == c
     cpl = {r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")}
     assert set(cpl) == set(before) | {"R183"} and len(cpl) == 295
-    assert {k for k in cpl if before.get(k) != cpl[k]} == changed | {"R122"}
+    assert {k for k in cpl if before.get(k) != cpl[k]} == changed | {"R122", "C8", "C9"}
     assert json.loads(files["Checks/step.json"])["parts"].keys() == cpl.keys()
     bom = []
     for ref, row in sorted(cpl.items()):
@@ -246,9 +254,11 @@ def prepare(root, cli):
     files["README.md"] = Path("docs/manufacturing/a3-reset-p2.md").read_bytes()
     assert "u7_max_V" in json.loads(files["Checks/local.json"])["fine"]["cases"][0]
     from check_a3_reset_width import standard_files
+    from package_a3_ntc_r4 import readback
 
     save(root / "P2.zip", files)
     files.update(standard_files(None, root / "P2.zip", cli=cli))
+    readback(cli, root / "P2.zip", files, root, plated=650)
     save(root / "P2.zip", files)
 
 

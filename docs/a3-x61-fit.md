@@ -13,6 +13,11 @@ P2 조립 STEP의 실장품 295개를 PCB와 BOM·CPL에 대조했다. J3이 양
 | 상면 USB-C J3 | 1.665 mm | 1.865 mm |
 | 하면 USB-C J3 | 0.3512 mm | 0.5512 mm |
 | 하면 U22 | 1.285 mm | 1.485 mm |
+| 상면 C8·C9·C17·C18 및 하면 C20·C23·C25·C34 | 1.085 mm | 1.285 mm |
+| 상면 C7·C11·C12·C13·C16 | 1.035 mm | 1.235 mm |
+| 하면 C96 | 0.985 mm | 1.185 mm |
+
+0603 커패시터 14개는 STEP의 공칭 몸체와 제조사 최대 외형을 겹쳐 더 넓은 쪽을 채택했다. [Murata 10 µF](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2)와 [47 µF](https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=2)는 1.80 × 1.00 × 1.00 mm, [삼성 22 µF](https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do)는 1.85 × 1.05 × 0.95 mm, [4.7 µF](https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do)는 1.70 × 0.90 × 0.90 mm다. 각 부품의 회전 방향과 STEP의 실장면 오프셋 0.085 mm를 적용했다. 같은 면 몸체 사이의 XY 간격은 C8과 C9가 0.600 mm, 14개 중 가장 가까운 C17과 C18이 0.520 mm다. 실장 오차, 필렛, PCB 휨은 별도다.
 
 - 지름 5.80 mm 체결 영역 검사에서 오른쪽 상면 OUT1 글자가 원 안으로 1.178 mm 들어갔다. O1으로 줄여 TP14 바로 위에 놓았다. 수정 후 오른쪽 상면 실크의 여유는 0.171 mm다. 양면 거버의 네 체결 위치 모두 원 밖이다. 나사 중심이 최대 0.20 mm 편심된다는 가정에서 보드 외곽까지 원형 지지면 한도는 지름 5.40 mm다. 실제 나사와 와셔의 지름과 편심은 실측한다.
 - 상면과 하면 모두 상면에서 내려다본 좌표다. 간섭 검사용 STEP은 여유 공간을 직육면체로 나타낸다. 실제 조립은 설계 ZIP의 `Assembly/P2.step`에서 확인한다. J3 셸과 기판 자체의 교차 체적은 0 mm³다. 하부 절연재·섀시와의 여유와 삽입 중 간섭은 실물 X61에서 확인해야 한다. X61에 장착한 상태로 USB-C 케이블을 연결하지 않는다.

@@ -449,6 +449,39 @@ def schematic(folder, b):
         file.write_text(s, encoding="utf8", newline="\n")
 
 
+def io_filter(board, folder):
+    """Use the local U5 output combination on U4. Centres, routing and sense tap stay put."""
+    from stage_card_serdes_compact_filter import update_schematic
+
+    pair = {}
+    template = board.FindFootprintByReference("C17")
+    assert template.GetFPIDAsString() == "x61:C_Murata_0603_0p80x0p95"
+    assert template.GetFieldByName("MPN").GetText() == "GRM188Z71A106KA73D"
+    for ref in ("C8", "C9"):
+        fp = board.FindFootprintByReference(ref)
+        assert fp.GetFieldByName("MPN").GetText() == "CL10A226MPCNUBE"
+        assert fp.GetOrientationDegrees() == template.GetOrientationDegrees() == -90
+        assert [m.m_Filename for m in fp.Models()] == [m.m_Filename for m in template.Models()]
+        for i, net in (("1", IO), ("2", "GND")):
+            old = fp.FindPadByNumber(i)
+            target = template.FindPadByNumber(i)
+            assert (
+                old.GetNetname() == net
+                and old.GetPosition() - fp.GetPosition() == target.GetPosition() - template.GetPosition()
+            )
+            assert pcb.ToMM(target.GetSize()) == (0.8, 0.95)
+            old.SetSize(target.GetSize())
+        fp.SetFPID(template.GetFPID())
+        fp.SetLibDescription(template.GetLibDescription())
+        fp.SetValue(template.GetValue())
+        fields = pair[ref] = {"Value": fp.GetValue(), "Footprint": fp.GetFPIDAsString()}
+        for key in ("Manufacturer", "MPN", "HeightMax_mm", "Datasheet"):
+            value = template.GetFieldByName(key).GetText()
+            set_board_field(fp, key, value)
+            fields["HeightMax" if key == "HeightMax_mm" else key] = value
+    update_schematic(folder / "power.kicad_sch", pair)
+
+
 def build(folder, cli, quick=False):
     folder.mkdir(parents=True, exist_ok=True)
     with ZipFile(CARD) as z:
@@ -458,6 +491,7 @@ def build(folder, cli, quick=False):
     p = folder / "Hardware/Card/x61_accel.kicad_pcb"
     b = layout(pcb.LoadBoard(str(p)), p.parent)
     shape_power(b)
+    io_filter(b, p.parent)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:
         schematic(p.parent, b)

@@ -94,7 +94,7 @@ class Startup(unittest.TestCase):
         pre = self.s["precharge"]
         for k, expect in zip(
             ("rig", "slot", "mux", "VIN", "IO", "CORE", "U5", "U46"),
-            (1.4, 2.2, 2.32, 76.72, 62.6, 182.4, 20, 25.6),
+            (1.4, 2.2, 2.32, 76.72, 38.6, 182.4, 20, 25.6),
             strict=True,
         ):
             self.assertAlmostEqual(sum(self.d["banks"][k]["parts"].values()), expect)
@@ -124,6 +124,32 @@ class Startup(unittest.TestCase):
         for mesh in cases["X61_3pin_loss"]["meshes"].values():
             self.assertLess(mesh["U46"]["recover_mV"], 0)
             self.assertGreater(mesh["U46"]["hold_mV"], 0)
+
+    def test_u4_filter(self):
+        data = self.d["io_filter"]
+        comp = data["comparison"]
+        bank = self.d["banks"]["IO"]
+        self.assertEqual(len(bank["parts"]), 35)
+        self.assertEqual(sum(v == 0.1 for v in bank["parts"].values()), 26)
+        for k in ("C8", "C9", "C34"):
+            self.assertEqual(bank["parts"][k], 10)
+            self.assertEqual(
+                self.parts[k], ("10u 10V X7R", "x61:C_Murata_0603_0p80x0p95", "GRM188Z71A106KA73D")
+            )
+            self.assertIn((k, "1"), self.nets["IO_1V8"])
+            self.assertIn((k, "2"), self.nets["GND"])
+        row = comp["fitted"]
+        self.assertEqual(row["rail_uF"], bank["uF"])
+        self.assertAlmostEqual(row["screen_uF"], row["dc_uF"] * 0.90 * 0.85 * 0.95)
+        self.assertAlmostEqual(data["minimum_retained_fraction"] * row["screen_uF"], 10)
+        self.assertAlmostEqual(data["new_extra_20pct_loss_uF"], 0.8 * row["screen_uF"])
+        self.assertLess(data["new_extra_20pct_loss_uF"], 10)
+        self.assertLess(comp["omit_C9"]["screen_uF"], 10)
+        self.assertGreater(row["screen_uF"], 10)
+        self.assertEqual(row["minimum_us"], MIN_US["TP9"])
+        self.assertLess(row["io_mA"], comp["omit_C9"]["io_mA"])
+        self.assertGreater(row["overlap_mA"], 500)
+        self.assertTrue(all(r["R7_upper_mA"] == row["R7_upper_mA"] for r in comp.values()))
 
     def test_templates_blank(self):
         self.assertEqual(

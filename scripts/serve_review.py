@@ -10,7 +10,12 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 CARD = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
 BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
+P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
 ASSETS = {
+    "/review/current/P2.pdf": (P2, "Drawings/P2.pdf"),
+    "/review/current/P2.step": (P2, "Assembly/P2.step"),
+    "/review/current/P2-BOM.csv": (P2, "Assembly/P2-BOM.csv"),
+    "/review/current/P2-CPL.csv": (P2, "Assembly/P2-CPL.csv"),
     "/review/current/A3-R4.pdf": (CARD, "Drawings/RAMP.pdf"),
     "/review/current/B1.12.pdf": (BENCH, "Review/B1.12.pdf"),
     "/review/current/A3-R4.step": (CARD, "Assembly/RAMP.step"),
@@ -42,6 +47,15 @@ ASSETS = {
         ]
     },
 }
+
+
+ASSETS.update(
+    {
+        "/review/current/p2/" + Path(member).name: (P2, member)
+        for archive, member in ASSETS.values()
+        if archive == CARD and member.startswith("Drawings/Layers/")
+    }
+)
 
 
 def tracked_files():

@@ -125,7 +125,7 @@ def write_index(data):
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()
                 or width['line_matches'] != report['routing']['traces'] or len(width['straight'][1]) != 5):
             raise ValueError('Check P2 X2 and trace widths')
-        data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power')}
+        data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power','io_filter')}
         rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):
             raise ValueError('Check the P2 R173 option')

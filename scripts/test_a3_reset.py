@@ -105,6 +105,39 @@ class P2(unittest.TestCase):
         ) as f:
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 296)
+        from math import hypot
+
+        refs = {k for k, (_, _, p) in self.parts.items() if p and p.startswith(("GRM188", "CL10A"))}
+        self.assertEqual(len(refs), 14)
+        near = {}
+        for station in report["stations"]:
+            ref = station["ref"]
+            if ref not in refs:
+                continue
+            mpn = self.parts[ref][2]
+            self.assertIn(mpn, report["package_dimension_sources"])
+            height = 1.085 if mpn.startswith("GRM") else 1.035 if mpn.startswith("CL10A226") else 0.985
+            self.assertAlmostEqual(station["projection_from_laminate_mm"], height)
+            self.assertAlmostEqual(station["inspection_gap_from_laminate_mm"], height + 0.2)
+
+            def gap(other, station=station):
+                return hypot(
+                    *(
+                        max(
+                            0,
+                            station[t + "0_mm"] - other[t + "1_mm"],
+                            other[t + "0_mm"] - station[t + "1_mm"],
+                        )
+                        for t in "xs"
+                    )
+                )
+
+            near[ref] = min(
+                gap(o) for o in report["stations"] if o != station and o["face"] == station["face"]
+            )
+        self.assertEqual(near.keys(), refs)
+        self.assertAlmostEqual(min(near.values()), 0.52, 5)
+        self.assertAlmostEqual(near["C8"], 0.60, 5)
         self.assertEqual({r["ref"] for r in rows}, set(self.data("step")["parts"]))
         self.assertIn(b'(gr_text "O1"', self.z.read("Hardware/Card/x61_accel.kicad_pcb"))
         for row, station in zip(rows, report["stations"], strict=True):
@@ -207,7 +240,14 @@ class P2(unittest.TestCase):
         self.assertEqual(report["line_matches"], 4525)
         self.assertEqual(len(report["previous_connection_errors"]), 6)
         self.assertFalse(self.data("drc")["violations"])
-        self.assertEqual(len(report["unchanged_non_copper_CAM"]), 9)
+        self.assertEqual(len(report["unchanged_non_copper_CAM"]), 6)
+        changes = report["io_openings"]
+        self.assertEqual(len(changes), 3)
+        for layer in ("Mask", "Paste", "Silkscreen"):
+            self.assertEqual(
+                changes["CAM/x61_accel-F_" + layer + ".gbr"],
+                {"count": 4, "length_mm": [0.9, 0.8], "positive": layer != "Silkscreen"},
+            )
         self.assertEqual(len(report["pours_mm2"]), 4)
         for name in report["pours_mm2"]:
             self.assertIn(name.encode(), self.z.read("Hardware/Card/x61_accel.kicad_pcb"))
@@ -231,6 +271,40 @@ class P2(unittest.TestCase):
         self.assertEqual(len(report["references"]["remaining_gaps"]), 7)
         self.assertEqual(self.z.read("Drawings/P2-width.svg"), Path(str(ART) + "-width.svg").read_bytes())
 
+    def test_cam_parser_warnings(self):
+        # Check KiCad's extra macro argument and Excellon header ordering directly in shipped CAM.
+        import re
+        from collections import Counter
+
+        counts = Counter()
+        for path in self.z.namelist():
+            if not path.startswith("CAM/") or not path.endswith((".drl", ".gbr")):
+                continue
+            raw = self.z.read(path).decode("ascii")
+            if path.endswith(".drl"):
+                rows = raw.splitlines()
+                self.assertEqual(rows[rows.index("%") + 1 : rows.index("%") + 4], ["G90", "G05", "T1"])
+                self.assertEqual(rows.count("G90"), 1)
+                self.assertNotIn("G91", raw)
+                self.assertIn("METRIC", rows)
+                features = [sum(s.startswith(prefix) for s in rows) for prefix in ("X", "G00X", "G01X")]
+                self.assertEqual(features, [2, 0, 0] if path.endswith("-NPTH.drl") else [646, 4, 4])
+                counts["drills"] += 1
+                continue
+            self.assertIn("%FSLAX46Y46*%", raw)
+            self.assertIn("%MOMM*%", raw)
+            counts["layers"] += 1
+            definitions = re.findall(r"%ADD\d+RoundRect,([^*]+)\*%", raw)
+            if definitions:
+                macro = re.search(r"%AMRoundRect\*(.*?)\*%", raw, re.DOTALL).group(1)
+                self.assertEqual(set(re.findall(r"\$(\d+)", macro)), set("123456789"))
+                for entry in definitions:
+                    args = entry.split("X")
+                    self.assertEqual(len(args), 10)
+                    self.assertEqual(float(args[9]), 0)
+                    counts["trailing_zero"] += 1
+        self.assertEqual(counts, {"drills": 2, "layers": 15, "trailing_zero": 366})
+
     def test_p2_dc_and_feedback(self):
         d = self.data("P2-width")
         before, after = d["resistance"]
@@ -249,7 +323,7 @@ class P2(unittest.TestCase):
             self.assertAlmostEqual(item["eq5_pF"] * item["R_lower_ohm"], 12e6)
             self.assertLess(abs(item["fitted_pF"] / item["eq5_pF"] - 1), 0.02)
         banks = self.data("P2-startup")["banks"]
-        for label, rail, nom in [("CORE", "CORE_1V1", 47), ("IO", "IO_1V8", 62.6), ("U5", "RAW_2V5", 20)]:
+        for label, rail, nom in [("CORE", "CORE_1V1", 47), ("IO", "IO_1V8", 38.6), ("U5", "RAW_2V5", 20)]:
             self.assertAlmostEqual(
                 sum(v for c, v in banks[label]["parts"].items() if (c, "1") in self.nets[rail]), nom
             )
@@ -293,6 +367,18 @@ class P2(unittest.TestCase):
         self.assertEqual(len([p for p in self.z.namelist() if p.endswith(".pdf")]), 1)
         sheets = [p for p in self.z.namelist() if p.endswith(".kicad_sch")]
         self.assertEqual(len(sheets), 18)
+        from serve_review import ASSETS
+        from serve_review import P2 as archive
+
+        views = [
+            member
+            for path, (origin, member) in ASSETS.items()
+            if origin == archive and path.startswith("/review/current/p2/")
+        ]
+        self.assertEqual(len(views), 20)
+        self.assertCountEqual(views, [k for k in self.z.namelist() if k.startswith("Drawings/Layers/")])
+        for name in views:
+            self.assertTrue(self.z.read(name).startswith(b"\x89PNG\r\n"))
         for path in sheets:
             self.assertIn(b'(rev "R4.10-P2")', self.z.read(path))
         bom = {

@@ -39,6 +39,11 @@ MLCC = {
     'CL21A226MOCLRNC': 'https://media.digikey.com/pdf/Data%20Sheets/Samsung%20PDFs/CL21A226MOCLRNC_Spec.pdf#page=1',
 }
 PACKAGE_DRAWINGS = {
+    # P2 0603 capacitors. Maximum body L, W, T from the applicable family drawings.
+    'GRM188Z71A106KA73D': ((1.80, 1, 1), 'https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2'),
+    'GRM188R60J476ME15D': ((1.80, 1, 1), 'https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=2'),
+    'CL10A226MPCNUBE': ((1.85, 1.05, .95), 'https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do'),
+    'CL10A475KP8NNNC': ((1.70, .90, .90), 'https://product.samsungsem.com/mlcc/CL10A475KP8NNN.do'),
     'RC0402FR-07100KL': ((1.05, .55, .40),
                         'https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL'),
     'RC0402FR-074K7L': ((1.05, .55, .40),

@@ -16,7 +16,7 @@ OUT = RFQ.parent / "A3-NTC-RAMP-R4"
 RIG = Path("review/b1-cem-release-timer/B1.12-MINI-DELAY.zip")
 
 
-def readback(cli, package, files, root):
+def readback(cli, package, files, root, *, plated=652):
     """Use one extracted board and CAM set for both face overlays and per-layer views."""
     import subprocess
 
@@ -40,7 +40,7 @@ def readback(cli, package, files, root):
         stack = LayerStack.from_files(list(folder.iterdir()))
         assert (
             len(stack.graphic_layers) == 15
-            and len(stack.drill_pth.objects) == 652
+            and len(stack.drill_pth.objects) == plated
             and len(stack.drill_npth.objects) == 2
         )
         for side, face in [("top", "F"), ("bottom", "B")]:

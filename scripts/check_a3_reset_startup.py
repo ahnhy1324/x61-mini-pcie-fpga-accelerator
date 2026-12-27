@@ -306,7 +306,7 @@ def inventory(files):
         "U46": ["RAMP_2V5", "AUX_2V5", "SERDES_2V5"],
     }.items():
         collect(k, nets, parts, pos, rs)
-    assert [item["uF"] for item in bank.values()] == [1.4, 2.2, 2.32, 76.72, 62.6, 182.4, 20, 25.6]
+    assert [item["uF"] for item in bank.values()] == [1.4, 2.2, 2.32, 76.72, 38.6, 182.4, 20, 25.6]
     return nets, parts, pos, bank
 
 
@@ -545,6 +545,55 @@ def draw(mesh, bank, rig, regulators, th, plan):
     return {"cases": scenarios, "rise_10_90_ms": intervals, "plan_mA": 1000 * PLAN_A}
 
 
+def io_output(parts, mesh, bank, rig, reg, th, plan, current):
+    """Hold placement and input network fixed and vary only IO capacitance."""
+    from check_card_capacitors import interpolate
+
+    murata = "GRM188Z71A106KA73D"
+    assert all(parts[k] == parts["C17"] and parts[k][2] == murata for k in ("C8", "C9", "C34"))
+    assert parts["L1"][2] == "DFE201610P-R47M=P2"
+    local = sum(bank["IO"]["parts"][k] for k in ("C8", "C9"))
+    other = bank["IO"]["uF"] - local
+    assert local == 20 and abs(other - 18.6) < 1e-7
+    data = Path("docs/data")
+    samsung = json.loads((data / "card-capacitor-characteristics.json").read_bytes())["parts"][
+        "CL10A226MPCNUBE"
+    ]
+    old_curve = next(g["points"] for g in samsung["curves"] if g["kind"] == "DCBias")
+    old_dc = 22 * (1 + interpolate(old_curve, 1.89) / 100)
+    old_screen = (old_dc - 22 * 0.05) * 0.8 * 0.85 * 0.95 * 0.80
+    new_curve = json.loads((data / "a3-ntc-aux-bias.json").read_bytes())["samples_V_uF"][murata]
+    new_dc = 2 * interpolate(new_curve, 1.89)
+    new_screen = new_dc * 0.9 * 0.85 * 0.95
+    rows = {}
+    for key, nominal, dc, screen in (
+        ("old", 44, 2 * old_dc, 2 * old_screen),
+        ("omit_C9", 22, old_dc, old_screen),
+        ("fitted", 20, new_dc, new_screen),
+    ):
+        changed = {**bank, "IO": {"uF": round(other + nominal, 6)}}
+        result = current if key == "fitted" else draw(mesh, changed, rig, reg, th, plan)
+        case = result["cases"]["bench_max_controlled"]
+        runs = case["meshes"].values()
+        rows[key] = {
+            "local_uF": nominal,
+            "rail_uF": changed["IO"]["uF"],
+            "dc_uF": dc,
+            "screen_uF": screen,
+            "io_mA": max(t["IO"]["mA"] for t in runs),
+            "overlap_mA": max(t["overlaps_mA"]["IO+CORE"] for t in runs),
+            "minimum_us": case["min_rise_us"]["IO"],
+            "R7_upper_mA": case["R7_upper_mA"],
+        }
+    return {
+        "comparison": rows,
+        "new_extra_20pct_loss_uF": new_screen * 0.80,
+        "minimum_retained_fraction": 10 / new_screen,
+        "required_local_uF": 10,
+        "scope": "At 1.89 V and 25 C with 0.5 V rms Samsung or 1 V rms Murata bias curves. Different AC conditions and allowances. No measured small-signal C, loop or guaranteed transient response. Old and omit_C9 are calculations only.",
+    }
+
+
 def timer_copper(z):
     """Both timing tracks are on B.Cu. Measure the loading of the unpopulated geometry."""
     import shapely as sh
@@ -624,6 +673,7 @@ def analyze(root, cli, files):
         "capacitors": caps(parts)[1],
         "schedule": plan,
         "power": current,
+        "io_filter": io_output(parts, mesh, bank, rig, reg, th, plan, current),
         "ports": verify_pins(files["Checks/net.xml"]),
         "spi": summary(routes),
         "timing_copper": copper,

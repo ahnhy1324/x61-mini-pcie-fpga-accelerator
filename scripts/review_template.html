@@ -107,6 +107,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #a3-r173,#heat-review{scroll-margin-top:110px}
 #heat-review{padding:4px 16px;line-height:1.6}
 #heat-review h3,#heat-review p{margin:6px 0 12px}
+@media(min-width:791px){#p2-io .slot-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #p2-startup .card-note button{background:#f5fafc;color:#164f6b;line-height:1.45;border:1px solid #99b4c4;padding:6px 11px;border-radius:5px}
 #p2-startup .card-note button:hover{background:#dcedf6}
 #p2-startup .heat-choices .shortage{background:#fff3ed;border-top-color:#b2462a}
@@ -141,7 +142,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div id="ntc-r4" style="scroll-margin-top:92px">
 <h2>A3 NTC-RAMP R4.10 기준판과 B1.12 지그</h2>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. R4.10-P2에서도 두 저항값의 거버와 드릴 17개가 일치했습니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
-<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#reset-p2">R4.10-P2 리셋 시험판과 계산</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
+<div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#reset-p2">R4.10-P2 리셋 시험판과 계산</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
 
 <p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · 배포 설정 ERC·DRC 0건 · 거버 복원 단선과 단락 0건</p>
 <p class="muted small"><a href="../docs/validation-results.md#추가-drc">추가 DRC 경고 2건</a> · J1은 부품 외곽선이 없는 카드 접점입니다. J3는 표면실장 단자와 관통형 실드 탭을 함께 씁니다. <b>실드 탭 4곳은 스텐실에 개구가 없어 별도 납땜과 검사가 필요합니다.</b></p>
@@ -299,6 +300,12 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </details>
 <p>435개 넷과 실장 295개를 확인했습니다. ERC·DRC·미연결·회로도 불일치 각 0건이며 거버에서 복원한 도체 428개에 단선과 단락이 없습니다. 추가 검사에서 J1 외곽선과 J3 실장 유형 경고가 한 건씩 나옵니다. B1.12의 TP2가 연결되는 P2의 측정점은 R5.1입니다. <strong>U7.2는 접지입니다.</strong> 아래 P2 배선 검토와 기동 계산 뒤에 기존 R4.10의 X61 접점 계산이 이어집니다.</p>
 </div>
+<div id="p2-files" class="card-note" style="display:none">
+<a href="current/P2.pdf">P2 회로도 18장</a><a href="current/P2.pdf#page=2">C8·C9 전원 회로</a><a href="current/P2.pdf#page=18">온도 보호</a>
+<a href="current/P2.step" download>P2 조립 STEP</a><a href="current/P2-BOM.csv" download>P2 BOM</a><a href="current/P2-CPL.csv" download>P2 실장 좌표</a></div>
+<details hidden id="p2-readback"><summary>P2 전체 기판 · CAD와 거버 양면 비교, U1 패드, 거버 15장과 드릴 2장</summary>
+<label for="p2-layer">확대할 화면<select id="p2-layer"></select></label><p class="muted small">양면 비교는 실장면을 정면으로 봅니다. 개별 레이어는 모두 위에서 내려다본 방향입니다. 이미지를 누르면 확대됩니다.</p>
+<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto" id="p2-view" alt="P2 가공 데이터"></figure></details>
 <div id="p2-width" style="scroll-margin-top:96px">
 <h3>P2 · 배선 폭과 거버 대조</h3>
 <p>같은 넷의 직선에서 폭이 바뀌는 지점이 83곳에서 5곳으로 줄었습니다. 남은 5곳은 모두 외층의 패드 또는 분기점입니다. 8층 적층과 부품 위치를 유지했습니다.</p>
@@ -307,7 +314,20 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><strong>최소 연결 폭 위반 6 → 0건</strong><span>수정 전후 모두 0.10 mm로 검사 · R30, R101·R115 접지와 In1·In6 경계 수정</span></div>
 </div>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg"><img loading="lazy" width="1310" height="1686" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-width.svg" alt="주황은 수정 전, 민트색은 수정 후입니다. AUX와 VIN, L1과 TX, 벅 피드백, R30과 접지 비아 주변의 거버 비교"></a><figcaption>거버에서 트랙 4,525개의 층·넷·양 끝 좌표·폭이 모두 일치합니다. 고속 신호 188개 트랙·비아는 그대로입니다. <a href="../docs/manufacturing/a3-reset-p2.md#전원-배선과-제조-검사">남긴 다섯 지점과 동박 저항 비교</a></figcaption></figure>
-<p>전원망 11개의 68개 경로를 계산했습니다. U2에서 U3·U4·U5까지의 저항 변화는 각각 +0.222, +0.222, −0.070 mΩ입니다. IO 출력은 공칭 62.6 µF로 TI 표에서 확인한 조합을 넘습니다. 세 레귤레이터 모두 부하를 넣고 뺄 때의 출력과 감시기 동작을 확인해야 합니다.</p>
+<p>전원망 11개의 68개 경로를 계산했습니다. U2에서 U3·U4·U5까지의 저항 변화는 각각 +0.222, +0.222, −0.070 mΩ입니다. 세 레귤레이터 모두 부하를 넣고 뺄 때의 출력과 감시기 동작을 확인해야 합니다.</p>
+</div>
+<div id="p2-io" style="scroll-margin-top:86px">
+<h3>U4 출력단 · C8과 C9</h3>
+<p>두 부품을 각 10 µF로 바꿨습니다. 센스 배선은 C8.1에서 시작합니다. 0603 패드 길이는 0.80 mm, 폭은 0.95 mm, 두 패드 사이는 0.75 mm입니다. 회로도 2장과 BOM에서 확인할 수 있습니다.</p>
+<div class="slot-form">
+<label>조립 조건 비교<select id="p2-io-fit"><option value="fitted">10 + 10 µF · 현재 실장</option><option value="old">22 + 22 µF · 이전 설계</option><option value="omit_C9">22 µF · C9 미실장 가정</option></select></label>
+<label>추가 용량 감소 가정 (%)<input id="p2-io-loss" type="number" value="0" min="0" max="100" step="any" required></label>
+</div>
+<div class="heat-choices" aria-live="polite">
+<div><strong id="p2-io-local"></strong><span id="p2-io-margin"></span><span id="p2-io-bias"></span></div>
+<div><strong id="p2-io-draw"></strong><span id="p2-io-peak"></span><span id="p2-io-both"></span></div>
+</div>
+<p>실효 용량 계산은 1.89 V에서 U4 옆 두 자리만 포함합니다. 전형 곡선의 시험 진폭은 삼성 0.5 Vrms, Murata 1 Vrms입니다. 10 µF 기준을 넘더라도 소신호 실측이 필요합니다. 전류는 별도로 공칭 합계에 20%를 더해 계산합니다. JP1 하한 3.361575 V에서 IO를 약 632 µs 동안 충전한 조건입니다. <a href="../docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정">부품 선정과 실측 방법</a></p>
 </div>
 <div id="p2-startup" style="scroll-margin-top:96px">
 <h3>P2 · 전원 기동과 100 ms 목표</h3>
@@ -1000,6 +1020,20 @@ presentResetP2();
 {
   const $=k=>document.getElementById('p2-'+k), data=review.resetP2.startup;
   const fmt=x=>x.toLocaleString('en-US');
+  function showIo(){
+    const src=data.io_filter, a=src.comparison[$('io-fit').value], loss=$('io-loss');
+    const valid=loss.checkValidity(), local=a.screen_uF*(1-loss.valueAsNumber/100);
+    const gap=local-src.required_local_uF;
+    $('io-local').textContent=valid?'국부 실효 용량 추정 '+local.toFixed(3)+' µF':'0~100% 범위에서 입력하세요';
+    $('io-margin').textContent=valid?'10 µF 기준으로 '+Math.abs(gap).toFixed(3)+' µF '+(gap<0?'부족':'여유'):'';
+    $('io-local').parentElement.dataset.fit=valid&&gap>=0?'yes':'no';
+    $('io-bias').textContent='바이어스 반영 '+a.dc_uF.toFixed(2)+' µF · 설계 여유 차감 후 '+a.screen_uF.toFixed(2)+' µF';
+    $('io-draw').textContent='IO 충전 시 지그 입력 '+a.io_mA.toFixed(2)+' mA';
+    $('io-peak').textContent='IO 전체 공칭 '+a.rail_uF.toFixed(1)+' µF · CORE와 겹치면 '+a.overlap_mA.toFixed(2)+' mA';
+    $('io-both').textContent='분리 기동의 최대 전류는 U46 단계에서 오차 포함 '+a.R7_upper_mA.toFixed(2)+' mA';
+  }
+  for(const id of ['io-fit','io-loss'])$(id).addEventListener('input',showIo);
+  showIo();
   function presentStartup(){
     const source=data.power.cases[$('src').value], pair=$('overlap').value;
     const timing=data.schedule.RT[$('rt').value][$('delay').value], m=$('clock').value,
@@ -1083,6 +1117,16 @@ presentResetP2();
   showLoadedSlot();
 }
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){
+ fetch('current/P2.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
+    document.getElementById('p2-files').style.display='flex';
+    const layer=document.getElementById('p2-layer'),img=document.getElementById('p2-view');
+    for(const opt of document.getElementById('r4-layer').options){
+      layer.add(new Option(opt.textContent,opt.value.replace('current/','current/p2/')));
+    }
+    document.getElementById('p2-readback').hidden=false;
+    const show=()=>{img.src=layer.value;img.alt=img.dataset.zoom='P2 · '+layer.selectedOptions[0].textContent};
+    layer.addEventListener('change',show);show();
+ }}).catch(()=>{});
  fetch('current/A3-R4.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&r.headers.get('Content-Type')==='application/pdf'){
     document.getElementById('review-zip-links').style.display='flex';
     const layer=document.getElementById('r4-layer'), img=document.getElementById('r4-view');

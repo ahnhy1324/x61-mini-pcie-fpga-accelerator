@@ -1,6 +1,8 @@
 # A3 전원 MLCC 선정과 실효 용량 검토
 
-**NTC 초도판**의 레일별 실장 수와 기동 전류는 [현행 BOM·넷리스트 검토](manufacturing/a3-ntc-inrush.md)에서 확인한다. 아래 부품 곡선은 해당 품번에 적용한다. 이전 설계의 커패시터 합계는 별도로 구분한다.
+**R4.10-P2**의 U4 출력은 C8·C9 각 10 µF, 같은 넷 전체 합계 38.6 µF다. [P2 실장표와 측정 조건](manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)을 적용한다. 아래의 C8·C9 각 22 µF는 이전 설계에만 해당한다.
+
+**NTC 초도판**의 레일별 실장 수와 기동 전류는 [당시 BOM·넷리스트 검토](manufacturing/a3-ntc-inrush.md)에서 확인한다. 아래 부품 곡선은 해당 품번에 적용한다. 이전 설계의 커패시터 합계는 별도로 구분한다.
 
 검토일: 2026-09-05. 대상은 `hardware/x61_accel/bom-a2.csv`라는 이름으로 유지되는 **A3** BOM의 전원 커패시터다. 기존의 명목값만 있는 MLCC를 아래 품번으로 구체화하고, USB buck에 입력 두 개와 출력 한 개를 병렬 추가한다. 구현은 [card_capacitor_design.py](../scripts/card_capacitor_design.py)의 `add_to_design()`이다. 회로도·PCB·BOM의 최종 반영 여부와 배치/배선 상태는 [검토 안내](review-guide.md)의 최신 보고서로 확인한다.
 
