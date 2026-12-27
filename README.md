@@ -12,7 +12,9 @@ R4.7에서 R22와 R120을 소켓에서 더 멀리 옮기고 도금홀 한 곳을
 
 기본 실장에서 C144는 220 pF, C173은 10 nF입니다. [같은 기판의 기동 시간 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-timing.svg)은 외부 지그용입니다. 열 차단 온도는 하면 R173 하나로 따로 조정합니다. [현재 설계 근거와 실측 절차](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md) · [통합 검토 화면 실행 방법](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/review-guide.md)
 
-[구성 데이터와 기동 시간 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md#구성-전송량-산정)에서 비압축 프레임과 EBR 56개를 개별 초기화한 전송량을 다시 계산했습니다. 느린 전원, 62 MHz 설정에서 기본 조립은 105.899 ms, 두 부품을 교체한 시험안은 100.563 ms입니다. 이 조건의 40% 읽기 구간은 설정 시간이 부족합니다. [Pi 5와 지그에서 저속 읽기를 시험하는 방법](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md#b112에서-194-mhz로-비압축-기동을-확인하는-방법)은 별도로 정리했습니다.
+**기동 시험은 기본 조립으로 시작합니다.** [네 부품 교체안](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md#b112에서-네-부품을-교체하는-시험)은 19.4 MHz에서 100 ms 직전까지 계산한 전송량을 169,273 B에서 236,149 B로 늘립니다. C24 후보의 실효용량 추정은 2.378 µF로 3 µF 기준에 미달해 보류했습니다. [양면 교체 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-four.svg)의 C166은 비워 둡니다. R173은 기본 57.6 kΩ을 유지합니다.
+
+[구성 데이터와 기동 시간 계산](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md#구성-전송량-산정)에서 비압축 프레임과 EBR 56개를 개별 초기화한 전송량을 다시 계산했습니다. 느린 전원, 62 MHz 설정에 예비 1 ms를 포함하면 기본 조립은 106.899 ms, 두 부품 교체 시험안은 101.563 ms, 네 부품 교체 시험안은 98.281 ms입니다. 이 조건의 40% 읽기 구간은 설정 시간이 부족합니다. [Pi 5와 지그에서 저속 읽기를 시험하는 방법](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-ntc-r4.md#b112에서-194-mhz로-비압축-기동을-확인하는-방법)은 별도로 정리했습니다.
 
 입력 전류와 PCIe 초기화, X61 열·기구 조건은 실측 전입니다. 최신판 발주는 보류했습니다. 이 페이지 아래의 파일과 수치는 `main`에 보존한 TPS2553 기준판에 해당합니다.
 
