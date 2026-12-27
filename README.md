@@ -4,6 +4,8 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 **[A3 R4.10-P2C 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [P2 장착 간격](docs/a3-x61-fit.md) · [열 차단점 계산](review/index.html#a3-r173) · [상면 온도 보호 신호와 하면 R173 위치](review/index.html#p2-thermal)
 
+[고온 차단·복귀 모의](docs/manufacturing/a3-reset-p2.md#동작-중-고온-차단과-복귀-시험) · [신호를 연결할 패드](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg) · Pi 케이블을 분리한 B1.13에서 기본 P2C의 동작 중 차단·복귀를 확인하는 7채널 절차입니다. 실제 온도와 X61 재열거는 별도로 검증합니다.
+
 [P2C 출력 커패시터 시험안](docs/manufacturing/a3-p2c-x6s.md) · [상면 교체 위치](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-x6s.svg) · [전류·기동 시간 비교](review/index.html#p2-x6s) · 기존 기판에 네 자리만 바꿔 비교합니다. 기본 실장표는 그대로이며 두 안 모두 제작 보류입니다.
 
 [P2C 기동 지연과 TP39](review/index.html#p2-gate) · [상면 측정점 확대](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg) · [P2B 입력 전류와 C24 패턴 변경](review/index.html#p2-filter) · [변경 전후 거버 확대도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-filter.svg)

@@ -10,7 +10,7 @@ from check_a3_reset_startup import table
 from check_card_core_monitor_connectivity import read_netlist
 from shapely import box, get_parts, union_all
 
-# Only the first two records below are measured from resistor ends.
+# R177.1 and R178.1 are measured. R172.2 and R178.2 are for passive injection only.
 PROBES = {
     "R177": ("THERM_WARM", "U45", "7"),
     "R178": ("THERM_COOL", "U45", "1"),
@@ -20,6 +20,84 @@ PROBES = {
     "TP11": ("GND", "U45", "4"),
 }
 BACK = {"TH1": ("THERM_NTC", "GND"), "R173": ("VIN_PROTECTED", "THERM_HOT_REF")}
+
+
+def exercise(z):
+    """A dry contact across the NTC through a permanent series resistor. No driven tip."""
+    import math
+    from zipfile import ZipFile
+
+    from package_b1_p2c import BENCH
+
+    nets, parts = read_netlist(io.BytesIO(z.read("Checks/net.xml")))
+    with ZipFile(BENCH.with_name("B1.13-MINI-POR.zip")) as fixture:
+        host, devices = read_netlist(io.BytesIO(fixture.read("Verification/net.xml")))
+    for name, pins in {
+        "THERM_NTC": "R172.2 R167.2 TH1.1 C170.1 U45.3 U45.6",
+        "THERM_COOL": "R172.1 R178.1 U45.1 U44.3",
+        "THERM_WARM": "R177.1 U45.7 U44.1",
+        "GND": "R178.2 TH1.2",
+        "CT_THERMAL_OK": "C171.1 U44.5",
+        "INPUT_OK": "U44.4 TP35.1 U4.1",
+        "PERST_N": "J1.22 R5.1",
+    }.items():
+        assert all(tuple(p.split(".")) in nets[name] for p in pins.split())
+    assert {"R167": "180k", "R172": "464k", "R173": "57.6k", "R174": "10k", "C171": "330p"} == {
+        ref: parts[ref][0].split()[0] for ref in ("R167", "R172", "R173", "R174", "C171")
+    }
+    assert parts["U44"][2] == "TPS3897ADRYR" and parts["U45"][2] == "TLV1812DSGR"
+    assert devices["U3"][2] == "SN74LVC1G11DBVR"
+    for suffix, pins in {
+        "M_PI_PERST_N": "U3.1 R18.1 JH1.16",
+        "M_PWR_EN": "U3.6 R1.1 TP1.1",
+        "M_PERST_N": "U3.4 R19.1 TP2.1 JM1.22",
+        "M_3V3_IN": "R7.1 TP8.1 JP1.2",
+        "M_3V3": "R7.2 TP9.1 JM1.2",
+    }.items():
+        (nodes,) = [v for k, v in host.items() if k.split("/")[-1] == suffix]
+        assert all(tuple(p.split(".")) in nodes for p in pins.split()), suffix
+    assert {(r, "2") for r in ("R18", "R1", "R19")} <= host["GND"]
+    assert {r: devices[r][0].split()[0] for r in ("R18", "R1", "R19")} == {
+        "R18": "10k",
+        "R1": "100k",
+        "R19": "10k",
+    }
+    # Bound both error directions. Shortest hot feedback and smallest bias R
+    # maximize the applied current. Ignore the remaining NTC path during closure.
+    cases = {}
+    for fit, ohms in (("57k6", 57600), ("71k5", 71500)):
+        results = []
+        for vin in (2.667, 3.597):
+
+            def ref(top, bot, leak, vin=vin):
+                return (vin / top + leak) / (1 / top + 1 / bot)
+
+            threshold_lo = ref(ohms * 1.0035, 9965, -1.2e-9) - 0.006
+            threshold_hi = ref(ohms * 0.9965, 10035, 1.2e-9) + 0.006
+            bias = vin / 179370 + vin / 456112 + 12.4e-9
+            ntc_min = 99000 * math.exp(4354.11 * (1 / 303.15 - 1 / 298.15))
+            recovery = (vin / 180630 - 12.4e-9) / (1 / 179370 + 1 / 456112 + 1 / ntc_min)
+            # Include +/-5 mV fixture ground offset for the closed branch.
+            results.append(
+                {
+                    "vin_V": vin,
+                    "max_bias_uA": bias * 1e6,
+                    "force_margin_mV": 1000 * (threshold_lo - bias * 10100 - 0.005),
+                    "rearm_margin_mV": 1000 * (recovery - threshold_hi),
+                }
+            )
+        assert min(min(r["force_margin_mV"], r["rearm_margin_mV"]) for r in results) > 100
+        cases[fit] = results
+    return {
+        "host": "B1.13 without FFC",
+        "pin_a": "R172.2",
+        "pin_b": "R178.2",
+        "shunt_max_ohm": 10100,
+        "leakage_nA": 10,
+        "ground_offset_mV": 5,
+        "max_sensor_C": 30,
+        "cases": cases,
+    }
 
 
 def locate(z):
@@ -36,6 +114,7 @@ def locate(z):
     assert ("U45", "2") in nets["THERM_HOT_REF"]
     assert ("U44", "3") in nets["THERM_COOL"] and ("U44", "1") in nets["THERM_WARM"]
     assert ("U44", "4") in nets["INPUT_OK"]
+    shunt = exercise(z)
     points = {}
     layout = {}
     for layer, side in [("F", "top"), ("B", "bottom")]:
@@ -51,14 +130,17 @@ def locate(z):
             if not isinstance(o, Flash) or ".P" not in o.attrs:
                 continue
             ref, pin, *_ = o.attrs[".P"]
-            if ref not in (PROBES if layer == "F" else BACK):
+            if ref not in (set(PROBES) | {"R172"} if layer == "F" else BACK):
                 continue
             n = net(o)
             if layer == "F":
-                if pin != "1":
+                if pin == "2" and ref in ("R172", "R178"):
+                    assert n == ("THERM_NTC" if ref == "R172" else "GND")
+                elif pin == "1" and ref in PROBES:
+                    target, ic, terminal = PROBES[ref]
+                    assert n == target and (ic, terminal) in nets[n]
+                else:
                     continue
-                target, ic, terminal = PROBES[ref]
-                assert n == target and (ic, terminal) in nets[n]
             else:
                 assert n == BACK[ref][int(pin) - 1]
             assert (ref, pin) in nets[n]
@@ -69,6 +151,13 @@ def locate(z):
             if layer == "F":
                 exposed = opened - union_all([b for b in cases.values() if opened.intersects(b)])
                 assert exposed.area > 0.16, (ref, exposed.area)
+                if pin == "2":
+                    shunt[ref + ".2"] = {
+                        "net": n,
+                        "pad_mm": [o.x, -o.y],
+                        "open_beyond_case_mm2": round(exposed.area, 5),
+                    }
+                    continue
                 points[ref] = {
                     "net": n,
                     "pad_mm": [o.x, -o.y],
@@ -83,10 +172,14 @@ def locate(z):
                 points[ref] = {"center_mm": [pos[0], -pos[1]], "mpn": parts[ref][2]}
         layout[layer] = (apertures, cases, lands)
     assert set(points) == PROBES.keys() | BACK.keys()
+    assert shunt["R172.2"]["pad_mm"] == [126.66, 97.88] and shunt["R178.2"]["pad_mm"] == [129, 98.52]
+    assert shunt["R172.2"]["pad_mm"][1] < -float(cpl["R172"]["PosY"])
+    assert shunt["R178.2"]["pad_mm"][1] > -float(cpl["R178"]["PosY"])
     return {
         "revision": "R4.10-P2C",
         "measured": False,
         "sites": points,
+        "trip_fixture": shunt,
         "scope": "Top probes at pin 1, bottom parts at centroid. Absolute KiCad mm. Nominal mask opening on copper outside XY STEP bounds only. Does not account for solder, probe body or tolerances.",
     }, draw(layout, points, fitted)
 
@@ -94,9 +187,9 @@ def locate(z):
 def draw(layout, points, fitted):
     mint, amber, cyan = "#68e4bf", "#ffbd62", "#83ccff"
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1210" viewBox="0 0 1440 1210">',
         "<title>R4.10-P2C · 열 보호 시험 위치</title>",
-        '<rect width="1440" height="1060" fill="#0c1c2a"/><g font-family="Segoe UI, Malgun Gothic, sans-serif">',
+        '<rect width="1440" height="1210" fill="#0c1c2a"/><g font-family="Segoe UI, Malgun Gothic, sans-serif">',
     ]
 
     def txt(x, y, s, size=22, color="#d5e7f0", weight=500):
@@ -126,8 +219,8 @@ def draw(layout, points, fitted):
         paint(clip, "#05121a")
         for g in apertures:
             paint(g, "#416079")
-        for (r, _), g in lands.items():
-            paint(g, palette[r])
+        for (r, pin), g in lands.items():
+            paint(g, "#ff9b9b" if layer == "F" and pin == "2" else palette[r])
         for g in cases.values():
             paint(g, "#173347", "#678296")
         for r in palette:
@@ -140,7 +233,7 @@ def draw(layout, points, fitted):
             if scale > 30:
                 yy = y - 8 if r == "R178" else y + 23
                 txt(x - 7, yy, "1", 21, "#091622", 700)
-                txt(x - 34, y + (90 if r == "R178" else -67), r, 25, "white", 700)
+                txt(x - 34, y + (-56 if r == "R178" else -67), r, 25, "white", 700)
             else:
                 out.append(
                     f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{9 if r in ("R177", "R178") else 14}" stroke="{palette[r]}" stroke-width="3" fill="none"/>'
@@ -154,6 +247,13 @@ def draw(layout, points, fitted):
                     txt(start, level, r, 21, palette[r], 700)
                 else:
                     txt(x + 19 if x < left + 210 else x - 76, y + 8, r, 21, palette[r], 700)
+
+        if layer == "F" and scale > 30:
+            for r in ("R172", "R178"):
+                x, y = xy(lands[r, "2"].centroid.x, lands[r, "2"].centroid.y)
+                txt(x - 7, y + (-8 if r == "R172" else 23), "2", 21, "#091622", 700)
+                if r == "R172":
+                    txt(x - 34, y + 105, r, 25, "white", 700)
 
     palette = dict.fromkeys(PROBES, cyan)
     palette.update(R177=amber, R178=mint, TH1=mint, R173=amber)
@@ -206,5 +306,20 @@ def draw(layout, points, fitted):
         44,
         1015,
         "상면 확대의 숫자 1은 측정할 단자입니다. 전원을 끄고 연결하세요. R173은 모든 전원을 분리한 뒤에만 교체합니다.",
+    )
+    out.append('<path d="M44 1052H1375" stroke="#4c6578" stroke-width="2"/>')
+    txt(
+        44,
+        1104,
+        "고온 신호 모의   /   B1.13 단독 · 호스트 분리 · 전원을 끄고 시험선 연결",
+        25,
+        "#ff9b9b",
+        650,
+    )
+    txt(
+        44,
+        1158,
+        "R172.2   위  (126.66, 97.88)      ──      10 kΩ + 무전압 접점      ──      R178.2   아래  (129.00, 98.52)",
+        23,
     )
     return ("".join(out) + "</g></svg>").encode("utf8")

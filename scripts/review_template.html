@@ -906,8 +906,15 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div id="p2-thermal" style="scroll-margin-top:96px">
 <h3>P2C · 온도 보호 측정점</h3>
 <p>USB-C를 위로 두면 상면 R177의 아래쪽 단자가 WARM, R178의 위쪽 단자가 COOL입니다. 고온과 센서 단락 시 COOL이, 저온과 단선 시 WARM이 LOW가 됩니다. 어느 경우에도 TP35와 TP9가 켜지면 시험을 중단합니다.</p>
-<figure style="margin:0"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg"><img style="display:block;width:100%;height:auto" loading="lazy" width="1440" height="1060" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg" alt="P2C 상면 R177, R178의 1번 패드와 하면 TH1, R173 위치"></a><figcaption>Gerber X2의 상하면 개구와 STEP 외곽 · 중앙은 상면 우측 가장자리 확대 · 부품 교체 전 모든 전원을 분리하세요.</figcaption></figure>
-<div class="card-note"><a href="../docs/manufacturing/a3-reset-p2.md#온도-보호-신호-측정">5채널 파형 기록과 판정</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip" download>P2C 시험판과 열 시험 양식</a></div>
+<figure style="margin:0"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg"><img style="display:block;width:100%;height:auto" loading="lazy" width="1440" height="1210" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-thermal.svg" alt="P2C 상면 온도 신호 측정 패드, R172와 R178의 2번 모의 접점 및 하면 TH1과 R173 위치"></a><figcaption>Gerber X2의 상하면 개구와 STEP 외곽 · 중앙은 상면 우측 가장자리 확대 · 부품 교체 전 모든 전원을 분리하세요.</figcaption></figure>
+<h4>호스트 없이 고온 차단과 복귀 확인</h4>
+<p>전원을 모두 끈 상태에서 분홍색 두 패드 사이에 10 kΩ과 평소 열린 무전압 접점을 직렬로 달아 둡니다. 지그에서 전원만 공급하고 센서 신호를 한 번 바꿔 봅니다. FPGA를 가열할 필요가 없습니다.</p>
+<div class="heat-choices">
+<div><strong>상면 R172.2 ↔ R178.2</strong><span>왼쪽 위 패드에서 오른쪽 아래 패드로 연결합니다. 초록색 R178.1은 COOL 측정점입니다.</span></div>
+<div><strong>COOL → TP35 → TP9</strong><span>세 신호가 순서대로 한 번 내려갔다가 복귀해야 합니다. 지그 TP2의 리셋은 계속 LOW여야 합니다.</span></div>
+</div>
+<p>기본 P2C와 B1.13 전용입니다. Pi 케이블과 USB-C를 분리합니다. 모의 시험으로 접합 온도나 실제 차단 온도를 알 수는 없습니다.</p>
+<div class="card-note"><a href="../docs/manufacturing/a3-reset-p2.md#온도-보호-신호-측정">기동 억제 5채널</a><a href="../docs/manufacturing/a3-reset-p2.md#동작-중-고온-차단과-복귀-시험">동작 중 차단·복귀 7채널</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip" download>P2C 시험판과 열 시험 양식</a></div>
 </div>
 <figure style="margin:0 auto;max-width:960px"><img style="display:block;width:100%;height:auto;cursor:zoom-in" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg" alt="하면에서 본 R173과 인접한 C151·U45·R174의 마스크 개구와 STEP 부품 외곽" data-zoom="A3 NTC · 하면 R173 교체 위치"><figcaption style="padding:10px">USB-C를 위쪽으로 두고 하면에서 보면 R173은 왼쪽 가장자리의 세로 0402입니다. 57.6 kΩ에서 시작합니다. 접합 온도 여유를 확인한 뒤 71.5 kΩ을 시험합니다.</figcaption></figure>
 <div class="card-note"><a href="../docs/manufacturing/a3-ntc-r4.md">R4.10 온도 조정과 판정 기준</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg">하면 교체 위치도</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 기본 조립과 교체용 자재표 · 열 시험 양식</a></div>

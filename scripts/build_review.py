@@ -217,6 +217,12 @@ def write_index(data):
         data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power','io_filter')}
         if p2.read('Drawings/P2-thermal.svg')!=(ntc_dir/'A3-NTC-RAMP-R4-P2-thermal.svg').read_bytes():
             raise ValueError('Check P2C NTC probe map')
+        from check_p2c_trip import COLS
+        trip = json.loads(p2.read('Checks/P2-thermal-map.json'))['trip_fixture']
+        if (trip['R172.2']['net']!='THERM_NTC' or trip['R178.2']['net']!='GND'
+                or p2.read('Checks/P2-trip.csv').decode().splitlines()!=[','.join(COLS)]
+                or p2.read('Checks/check_p2c_trip.py')!=(ROOT/'scripts/check_p2c_trip.py').read_bytes()):
+            raise ValueError('Check P2C powered inhibit test')
         rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):
             raise ValueError('Check the P2 R173 option')

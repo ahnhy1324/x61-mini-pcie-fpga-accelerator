@@ -277,6 +277,10 @@ def prepare(root, cli):
     files["Checks/P2-boot.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Checks/check_a3_reset_capture.py"] = Path("scripts/check_a3_reset_capture.py").read_bytes()
     files["Checks/P2-input-bias.json"] = Path("docs/data/a3-reset-p2-input-bias.json").read_bytes()
+    from check_p2c_trip import COLS
+
+    files["Checks/P2-trip.csv"] = (",".join(COLS) + "\n").encode()
+    files["Checks/check_p2c_trip.py"] = Path("scripts/check_p2c_trip.py").read_bytes()
     files["Checks/thermal-capture.csv"] = (",".join(NTC_COLUMNS) + "\n").encode()
     files["Checks/thermal-waveform.csv"] = (",".join(NTC_WAVEFORM_COLUMNS) + "\n").encode()
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()
