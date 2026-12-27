@@ -47,7 +47,10 @@ def inspect(
     rail_error_mv,
     edge_error_us,
     current_limit,
+    rise_limits=None,
 ):
+    if rise_limits is None:
+        rise_limits = RISE[profile]
     if (summary["fixture"], summary["artwork"], summary["release"]) != ("B1.14-M", "D.2", False):
         raise ValueError("Use B1.14-M and the D.2 measurement package")
     row = summary["profiles"][profile][group]
@@ -162,7 +165,7 @@ def inspect(
         if start[n] < ts[0] + 100 or stabilised[n] > ts[-1] - 1000:
             review.add(n + " insufficient quiet time")
         rise = early(n, 0.90 * (top - e)) - settled(n, 0.10 * (top + e))
-        if not math.isfinite(rise) or rise < RISE[profile][n] - 1e-8:
+        if not math.isfinite(rise) or rise < rise_limits[n] - 1e-8:
             hold.add(n + " short or missing rise")
         if math.isfinite(rise):
             out["rise_lower_us"][n] = rise
@@ -201,7 +204,7 @@ def inspect(
             )
     out["slope_V_ms"] = fastest
     for n, v in fastest.items():
-        if v > min(10, 800 * MAX_V[n] / RISE[profile][n]):
+        if v > min(10, 800 * MAX_V[n] / rise_limits[n]):
             review.add(n + " local rise above plan")
     if worst < 0 or worst >= row["charge_mW"]:
         review.add("Joint charge unresolved or beyond model")

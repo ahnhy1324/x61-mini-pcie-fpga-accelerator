@@ -27,7 +27,7 @@ from resvg_py import svg_to_bytes
 
 sys.path.insert(0, str(ROOT / 'build/routing-deps'))
 from check_cn10_contacts import CARD, verify_contacts
-from measure_p2d_cn10 import FIELDS
+from measure_p2d_cn10 import FIELDS, SLEEP_FIELDS
 from cn10_waveform import TRACE
 
 
@@ -276,7 +276,7 @@ def package(source, output, review, cli, step_python):
         for ref, x, y in RETURNS:
             rows.writerow([ref, '', 'GND', x, y])
 
-    for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE)]:
+    for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE), ('P2D-sleep', SLEEP_FIELDS)]:
         with (checks / (name + '.csv')).open('w', encoding='utf8', newline='') as stream:
             csv.writer(stream, lineterminator='\n').writerow(header)
     for module in ('measure_p2d_cn10.py', 'cn10_waveform.py'):

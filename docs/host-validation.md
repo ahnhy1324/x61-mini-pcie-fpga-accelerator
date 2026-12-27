@@ -57,6 +57,8 @@ M1.1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 37/39/4
 
 M1.1의 무부하 시험과 기준 카드의 PCIe 열거, B1.14-M 전원 시험 및 실장 간격을 먼저 확인한다. D.2는 U7.1과 U7.2 사이가 IO 전원이다. J1.22의 신호는 R5를 거쳐 U7.4에 도달하며 U7.5가 FPGA 리셋을 구동한다. R4.2는 GND다. M1.1 ZIP의 Checks/P2D-events.csv와 measure_p2d_cn10.py를 함께 사용한다. [공급 조건과 충전 중첩 비교](../review/index.html#p2d-cn10)
 
+D.2의 U2.1과 U2.5는 모두 SELECTED_3V3에 연결된다. PERST#가 내려가도 슬롯 전원이 남을 수 있다. 절전 구간은 M1.1 ZIP의 `Checks/P2D-sleep.csv`와 [D3cold 판정 절차](manufacturing/a3-p2d-cn10.md#절전-중-전원-확인)를 사용한다.
+
 ## 이전 기판의 전원 기록
 
 ### 구형 R4.10 전용 · D.2에 적용 금지

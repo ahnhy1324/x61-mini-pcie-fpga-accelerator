@@ -82,6 +82,12 @@ def assess(row, stream):
             review.append("short current record " + key)
         else:
             win["upper_mA"] = win["mean_mA"] + di
+            # Mini Card Rev 1.2 table 3-9, D0-D2 and D3hot. Keep the FRU stop independent.
+            ceiling = {"100us": 2750, "1s": 1100}[key]
+            win["active_limit_mA"] = ceiling
+            win["margin_mA"] = ceiling - win["upper_mA"]
+            if win["margin_mA"] < -1e-8:
+                errors.append("3.3Vaux active current window exceeded " + key)
     return {
         "source": row["original_trace"],
         "FRU": row["FRU"],
@@ -99,18 +105,93 @@ def assess(row, stream):
     }
 
 
-def main(events):
+# One continuous, stable interval only. The operating system and host rails
+# establish the sleep state independently of the disconnected 1V5 card pins.
+SLEEP_FIELDS = [
+    "revision",
+    "FRU",
+    "original_trace",
+    "trace_csv",
+    "host_D3cold_verified",
+    "host_1V5_absent",
+    "wake_disabled",
+    "aux_state",
+    "slot_limit_mA",
+    "current_error_mA",
+    "voltage_error_mV",
+    "J1_min_V",
+    "J1_max_V",
+]
+
+
+def assess_sleep(row, stream):
+    if list(row) != SLEEP_FIELDS or any(v is None or not v.strip() for v in row.values()):
+        raise ValueError("Use every field in P2D-sleep.csv")
+    if row["revision"] != "P2D-D.2":
+        raise ValueError("D.2 only")
+    for k in SLEEP_FIELDS[4:7]:
+        if row[k] not in ("yes", "no", "unknown"):
+            raise ValueError("Expected yes, no or unknown for " + k)
+    if row["aux_state"] not in ("retained", "off", "unknown"):
+        raise ValueError("Expected retained, off or unknown for aux_state")
+    stop, di, dv, a, b = (finite(row[k]) for k in SLEEP_FIELDS[8:])
+    if stop <= 0 or min(di, dv) < 0 or a > b:
+        raise ValueError("Check stop current, measurement error and voltage bounds")
+    s, dt = read_samples(stream)
+    review, hold = [], []
+    if max(s) + di >= stop:
+        hold.append("sample upper bound reaches specified slot stop level")
+    if min(s) < -di:
+        hold.append("reverse current or probe offset")
+    stable = row["aux_state"] == "retained"
+    if stable:
+        if a - dv / 1000 < 3.003 - 1e-12 or b + dv / 1000 > 3.597 + 1e-12:
+            hold.append("retained J1 voltage out of range")
+    else:
+        review.append("check removal, discharge and backfeed separately")
+    for k in SLEEP_FIELDS[4:7]:
+        if row[k] != "yes":
+            review.append("5 mA test not established for " + k)
+    applies = stable and all(row[k] == "yes" for k in SLEEP_FIELDS[4:7])
+    win = highest(s, dt, 1_000_000_000)
+    if win is None:
+        review.append("short sleep record")
+    else:
+        win["upper_mA"] = win["mean_mA"] + di
+        if applies:
+            win["margin_mA"] = 5.0 - win["upper_mA"]
+            if win["margin_mA"] < -1e-8:
+                hold.append("D3cold no-wake 1 s upper bound exceeds 5 mA")
+    return dict(
+        source=row["original_trace"],
+        FRU=row["FRU"],
+        revision=row["revision"],
+        state="HOLD" if hold else "REVIEW" if review else "WITHIN_SAMPLED_SLEEP_LIMIT",
+        mode="D3cold",
+        release=False,
+        hold=hold,
+        review=review,
+        aux_state=row["aux_state"],
+        no_wake_limit_mA=5.0 if applies else None,
+        max_mA_with_error=max(s) + di,
+        window={"1s": win},
+    )
+
+
+def main(events, sleep=False):
     reports = []
     with events.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        if reader.fieldnames != FIELDS:
-            raise ValueError("Use P2D-events.csv")
+        if reader.fieldnames != (SLEEP_FIELDS if sleep else FIELDS):
+            raise ValueError("Use P2D-sleep.csv" if sleep else "Use P2D-events.csv")
         for row in reader:
+            if not row.get("trace_csv"):
+                raise ValueError("Missing trace CSV")
             path = (events.parent / row["trace_csv"]).resolve()
             if path.parent != events.resolve().parent or path.suffix.lower() != ".csv":
                 raise ValueError("Use a local trace CSV")
             with path.open(encoding="utf-8-sig", newline="") as f2:
-                reports.append(assess(row, f2))
+                reports.append(assess_sleep(row, f2) if sleep else assess(row, f2))
     if not reports:
         raise ValueError("Empty event sheet")
     print(json.dumps(reports, indent=2, allow_nan=False))
@@ -120,4 +201,6 @@ def main(events):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("events", type=Path)
-    raise SystemExit(main(cli.parse_args().events))
+    cli.add_argument("--d3cold", action="store_true", help="Use the no-wake sleep template")
+    args = cli.parse_args()
+    raise SystemExit(main(args.events, args.d3cold))

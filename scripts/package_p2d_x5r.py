@@ -415,6 +415,7 @@ def include(files, root, cli):
 
 def rebuild(root, cli, ocp):
     from check_p2d_charge import include as charge_report
+    from package_p2d_core import include as core_report
 
     root.mkdir(exist_ok=False, parents=True)
     with ZipFile(CARD) as z:
@@ -433,6 +434,7 @@ def rebuild(root, cli, ocp):
     save(root / "layers.zip", files)
     spi_report(files, root, compare(root))
     charge_report(files, root, ocp)
+    core_report(files, root, cli)
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None and len(z.namelist()) == len(files)

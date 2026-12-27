@@ -93,6 +93,9 @@ def check_socket_review():
             if (info['artwork'], info['pcb_revision'], info['installed']) != (
                     proof['artwork'], model['revision'], current['step_models_compared']):
                 raise ValueError('Check D.2 artwork revision')
+        from measure_p2d_cn10 import SLEEP_FIELDS
+        if probe.read('Checks/P2D-sleep.csv').decode().strip().split(',') != SLEEP_FIELDS:
+            raise ValueError('Refresh P2D sleep template')
         for src, entry in [('docs/data/a3-p2d-cn10.json','Checks/P2D-CN10.json'),
                            ('docs/manufacturing/a3-p2d-cn10.md','P2D-CN10.md'),
                            ('docs/manufacturing/x61-cn10-probe.md','MEASUREMENT-AND-FABRICATION.md'),
@@ -256,6 +259,25 @@ def write_index(data):
                     or charge['fixture']!='B1.14-M' or charge['locator']['card_models']!=296):
                 raise ValueError('Check P2D current and measurement fixture')
             data['b114']['charge']=charge
+            for name, path in (
+                    ('README.md', ROOT/'docs/manufacturing/a3-p2d-core.md'),
+                    ('core.json', ROOT/'docs/data/a3-p2d-core.json'),
+                    ('P2D-core.svg', ntc_dir/'A3-P2D-core.svg'),
+                    ('measure_p2d_core.py', ROOT/'scripts/measure_p2d_core.py'),
+                    ('p2d_core_trial.py', ROOT/'scripts/p2d_core_trial.py'),
+                    *((f'Checks/{k}.json', ROOT/f'docs/data/a3-p2d-core-{k}.json')
+                      for k in ('step','ports','curves'))):
+                if p2d.read('Assembly/CORE/'+name)!=path.read_bytes():
+                    raise ValueError('Refresh P2D CORE '+name)
+            trial=read(ROOT/'docs/data/a3-p2d-core.json')
+            volt=read(ROOT/'docs/data/a3-p2d-core-step.json')
+            if (any(v['release'] or v['measured'] or v['artwork']!='D.2' for v in (trial,volt))
+                    or trial['CAD']['nets']!=435 or trial['CAD']['installed']!=296
+                    or len(trial['CAD']['CAM'])!=17
+                    or {r['Reference'] for r in trial['CAD']['changes']}!={'C25','R139'}):
+                raise ValueError('Check CORE KiCad export')
+            data['p2dCore']=dict(current_mA=trial['current_mA'],C173_nF=trial['C173_nF'],
+                                 pwm=volt['pwm'],margins={k:v['margins'] for k,v in volt['sets'].items()})
             x5r = read(ROOT/'docs/data/a3-p2d-x5r.json')
             for name, path in (
                     ('Checks/results.json', ROOT/'docs/data/a3-p2d-x5r.json'),

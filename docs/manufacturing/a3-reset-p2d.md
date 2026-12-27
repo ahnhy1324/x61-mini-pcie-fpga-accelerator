@@ -6,6 +6,8 @@
 
 ## P2D Artwork D.2
 
+[CORE 기동 시험 조립](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-core.md)은 ZIP의 `Assembly/CORE`에 있다. C25와 R139 두 곳만 바꾸고 원본 회로도·거버·기본 실장표는 유지한다. U46에서 정해지는 순차 기동 최대 전류는 그대로다. 시험용 실장표를 기본 BOM과 합치지 않는다.
+
 [IO0 수정 전후와 SPI 판정 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-spi.md) · [내층 확대도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-IO0.svg)
 
 D.2 표기는 PCB와 거버의 리비전, 18개 회로도 표제란에서 확인한다. D.1에서 변경한 IO0의 In5 경로를 유지하고, D.2에서는 표시·감시 신호 등의 우회를 정리했다. [배선 변경과 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-routing.md)를 참조한다. 배선 수정으로 부품이나 R173 조정법은 달라지지 않는다. B1.14-M에서 수행할 냉기동 및 SPI 계측 절차는 ZIP의 `Checks/SPI/README.md`에 있다.

@@ -259,6 +259,7 @@ def publish(root, cli, ocp):
     from a3_p2d_drawing import drawing
     from check_a3_p2d_restart import HEADER, decay
     from check_p2d_charge import include as charge_report
+    from package_p2d_core import include as core_report
     from check_p2d_spi import compare
     from check_p2d_spi import include as spi_report
     from package_p2d_x5r import include
@@ -325,6 +326,7 @@ def publish(root, cli, ocp):
     routing_report(files, root)
     spi_report(files, root, compare(root))
     charge_report(files, root, ocp)
+    core_report(files, root, cli)
     save(root / "P2D.zip", files)
     with ZipFile(root / "P2D.zip") as z:
         assert z.testzip() is None

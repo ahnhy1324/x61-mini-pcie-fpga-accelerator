@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D D.2 · CORE 기동 전류와 과도 응답](docs/manufacturing/a3-p2d-core.md)** · [양면 교체 위치](review/a3-ntc-push-pull/A3-P2D-core.svg) · [카드 ZIP과 시험용 BOM](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [전류와 전압 여유 비교](review/index.html#p2d-core)
+
+기본 BOM과 8층 동박을 유지합니다. C25와 R139를 바꾼 외부 시험안은 카드 ZIP의 `Assembly/CORE`에 있습니다. 접점 하한에서 CORE 충전 전류는 계산상 503.41 → 477.84 mA입니다. 순차 기동 중 최대치는 U46의 518.87 mA로 같습니다. 지그의 500 mA 중지 기준과 X61의 슬롯 판정을 구분했습니다. 실측 전이며 제작과 X61 장착은 보류합니다.
+
 **[P2D D.2 · X61 WWAN 전원과 리셋](docs/manufacturing/a3-p2d-cn10.md)** · [양면 장착도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg) · [공간 검사 STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step) · [M1.1 및 D.2 파형 기록 도구](review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip) · [접점 조건별 비교](review/index.html#p2d-cn10)
 
 D.2는 U7의 1번과 2번 사이에서 전원을 측정하고 5번에서 리셋 출력을 읽습니다. X7R 조립의 순차 기동 계산값은 상류 3.30 V에서 최대 477.80 mA, 카드 접점 하한 3.003 V에서 최대 518.87 mA입니다. X61의 실제 공급 능력과 간섭은 실측 전입니다. 제작과 장착은 보류합니다.

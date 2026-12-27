@@ -31,9 +31,9 @@ from package_a3_ntc_ramp import rows
 from stage_b1_14 import CARD
 
 
-def extract_card(folder):
+def extract_card(folder, card=CARD):
     folder.mkdir(parents=True, exist_ok=True)
-    with ZipFile(CARD) as z:
+    with ZipFile(card) as z:
         path = Path(z.extract(PCB, folder))
         z.extract(PCB.replace("kicad_pcb", "kicad_pro"), folder)
         b = pcbnew.LoadBoard(str(path))
