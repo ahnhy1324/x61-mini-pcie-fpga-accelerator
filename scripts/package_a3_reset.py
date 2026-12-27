@@ -99,13 +99,15 @@ def prepare(root, cli):
     assert len(e) == 18 and not any(s["violations"] for s in e)
     assert not any(d[k] for k in ("violations", "schematic_parity", "unconnected_items"))
     nets, parts = read_netlist(src / "net.xml")
-    assert len(nets) == 435 and len(parts) == 335
+    assert len(nets) == 435 and len(parts) == 336
     assert {k for k in parts if old_parts.get(k) != parts[k]} == {
         "R4",
         "R5",
         "R183",
         "U7",
         "TP13",
+        "TP39",
+        "C172",
         "C8",
         "C9",
         "C7",
@@ -118,7 +120,7 @@ def prepare(root, cli):
         "C143",
         "C146",
     }
-    changed = {"U7", "R4", "R5", "C5", "R183"}
+    changed = {"U7", "R4", "R5", "C5", "R183", "TP39"}
 
     def stable(data):
         return {(r, p): n for n, values in data.items() for r, p in values if r not in changed}
@@ -138,7 +140,8 @@ def prepare(root, cli):
         assert {pair for pair in nets[n] if pair[0] in changed} == c
     cpl = {r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")}
     assert set(cpl) == set(before) | {"R183"} and len(cpl) == 295
-    assert {k for k in cpl if before.get(k) != cpl[k]} == changed | {
+    assert {k for k in cpl if before.get(k) != cpl[k]} == (changed - {"TP39"}) | {
+        "C172",
         "R122",
         "C8",
         "C9",

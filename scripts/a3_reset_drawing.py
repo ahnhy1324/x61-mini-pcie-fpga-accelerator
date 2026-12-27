@@ -124,7 +124,7 @@ def inspect(z, report):
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 822" width="1210" height="822" '
         'font-family="Malgun Gothic, sans-serif"><rect width="1210" height="822" fill="#0c2234"/>'
     )
-    label(32, 44, "A3    /    R4.10-P2B      리셋 신호와 부품 배치", 25, "#ffffff", 700)
+    label(32, 44, "A3    /    R4.10-P2C      리셋 신호와 부품 배치", 25, "#ffffff", 700)
     label(
         32,
         71,

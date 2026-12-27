@@ -76,7 +76,7 @@ NETS = {
     "GND": "U43.3 U43.6 U43.17 R17.1 R19.1 U7.2",
 }
 EXACT = {
-    "/filters/AUX_GATE": "U47.4 U46.10",
+    "/filters/AUX_GATE": "U47.4 U46.10 TP39.1",
     "PG_AUX": "R14.2 U5.2 U47.3",
     "MONITOR_PG_REF": "U43.8 U43.9 U43.10 U43.11 U43.12",
     "CT_CORE_GROUP": "C144.1 U43.7",
@@ -116,7 +116,7 @@ MPNS = {
     "C167": "GRM1555C1H561GA01D",
     "C152": "GRT1555C1H131FA02D",
     "C171": "GRM1555C1H331FA01D",
-    "C172": "GRM0335C1H101GA01D",
+    "C172": "GRM0335C1H221GA01D",
     "C173": "GRM1555C1H103JE01D",
     **dict.fromkeys(("C140", "C143", "C146"), "GRM0335C1E271GA01D"),
 }
@@ -322,7 +322,7 @@ def schedule(th, thermal, regulators, bank, route_ns):
     initial = 1.2 + 1.3 * 0.9 / 0.8 + 0.5
     u2_delay = uv["maximum_release"] / slow
     u5 = regulators["AUX"]
-    gate = gate_limits(regulators["IO"])
+    gate = gate_limits(regulators["IO"], 220)
 
     def slope(v, pf):
         return ((0.1302 * v + 0.0063) * pf + 27.797 * v + 30.54) / 1000
@@ -676,7 +676,7 @@ def analyze(root, cli, files):
     assert [parts[k][0].split()[0] for k in ("C15", "C167", "C172", "C173", "C144", "C152")] == [
         "3.9n",
         "560p",
-        "100p",
+        "220p",
         "10n",
         "100p",
         "130p",
@@ -704,7 +704,7 @@ def analyze(root, cli, files):
     current = draw(mesh, bank, rig, reg, th, plan)
     cad, change = rework(root, cli, files, nets, parts, pos)
     result = {
-        "revision": "R4.10-P2B",
+        "revision": "R4.10-P2C",
         "measured": False,
         "release": False,
         "banks": bank,
@@ -743,7 +743,7 @@ def underside(z, pos):
 
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="722" viewBox="0 0 1170 722">',
-        "<title>A3 R4.10-P2B • C144 / bottom copper / USB edge up</title>",
+        "<title>A3 R4.10-P2C • C144 / bottom copper / USB edge up</title>",
         '<rect width="1170" height="722" fill="#0c1d2c"/>',
         '<rect x="40" y="102" width="752.5" height="580.5" rx="3" fill="#132c40"/>',
     ]

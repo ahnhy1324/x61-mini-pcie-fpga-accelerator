@@ -117,6 +117,21 @@ class P2(unittest.TestCase):
             row = dict(zip(NTC_COLUMNS, values, strict=True))
             self.assertEqual(assess_row(row, NTC_COLUMNS, NTC_PROFILES)["passed"], want)
 
+    def test_thermal_map(self):
+        report = self.data("P2-thermal-map")
+        self.assertFalse(report["measured"])
+        self.assertEqual(report["revision"], self.data("CAM")["pcb_revision"])
+        self.assertEqual(
+            self.z.read("Drawings/P2-thermal.svg"), Path(str(ART) + "-thermal.svg").read_bytes()
+        )
+        for r, pin, n in (("R177", "7", "THERM_WARM"), ("R178", "1", "THERM_COOL")):
+            self.assertTrue({(r, "1"), ("U45", pin)} <= self.nets[n])
+            self.assertEqual(report["sites"][r]["net"], n)
+            self.assertGreater(report["sites"][r]["open_beyond_case_mm2"], 0.19)
+        self.assertEqual(report["sites"]["TH1"]["center_mm"], [114.54, 100.57])
+        self.assertEqual(report["sites"]["R173"]["center_mm"], [128.94, 95.74])
+        self.assertEqual(report["sites"]["R173"]["mpn"], self.parts["R173"][2])
+
     def test_seating_and_screws(self):
         report = json.loads(Path("docs/data/a3-reset-p2-fit.json").read_bytes())
         self.assertEqual(report["revision"], "A3 " + self.data("CAM")["pcb_revision"])
@@ -194,7 +209,7 @@ class P2(unittest.TestCase):
         )
         row = dict.fromkeys(FIELDS, "")
         row.update(
-            revision="R4.10-P2B",
+            revision="R4.10-P2C",
             fixture="B1.12",
             scope_record="synthetic",
             edge_error_us="0.05",
@@ -268,7 +283,7 @@ class P2(unittest.TestCase):
             self.assertNotEqual(project["rule_severities"][rule], "ignore")
         report = self.data("P2-width")
         self.assertEqual(report["routing"][1], self.data("CAM")["routing"])
-        self.assertEqual(report["line_matches"], 4509)
+        self.assertEqual(report["line_matches"], 4511)
         self.assertEqual(len(report["previous_connection_errors"]), 6)
         self.assertEqual(
             sorted(v["width_mm"] for v in report["previous_connection_errors"]),
@@ -371,7 +386,7 @@ class P2(unittest.TestCase):
         self.assertEqual(
             self.z.read("Drawings/P2-monitors.svg"), Path(str(ART) + "-monitors.svg").read_bytes()
         )
-        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -16)
+        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -14)
 
     def test_cam_parser_warnings(self):
         # Check KiCad's extra macro argument and Excellon header ordering directly in shipped CAM.
@@ -432,9 +447,9 @@ class P2(unittest.TestCase):
 
     def test_package(self):
         d = self.data("CAM")
-        self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2B", 435, 295))
+        self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2C", 435, 295))
         self.assertFalse(d["opens"] or d["shorts"] or d["copper"]["unprobed_islands"])
-        self.assertEqual((d["copper"]["conductors"], d["ipc_contacts"]), (428, 2005))
+        self.assertEqual((d["copper"]["conductors"], d["ipc_contacts"]), (428, 2006))
         self.assertEqual(d["drills"]["type_vii"], 186)
         self.assertLess(d["lines"]["PERST_BIAS"], 3.6)
         self.assertLess(d["lines"]["PERST_N"], 20)
@@ -484,7 +499,7 @@ class P2(unittest.TestCase):
         for name in views:
             self.assertTrue(self.z.read(name).startswith(b"\x89PNG\r\n"))
         for path in sheets:
-            self.assertIn(b'(rev "R4.10-P2B")', self.z.read(path))
+            self.assertIn(b'(rev "R4.10-P2C")', self.z.read(path))
         bom = {
             r["Reference"]: r
             for r in csv.DictReader(self.z.read("Assembly/P2-BOM.csv").decode().splitlines())

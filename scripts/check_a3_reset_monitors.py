@@ -15,6 +15,7 @@ from shapely import LineString, Point, Polygon, box, union_all
 
 LAYERS = {"F": ("In1", 0.0994), "B": ("In6", 0.0994), "In4": ("In6", None), "In5": ("In6", 0.1)}
 EXPECTED = {
+    ("F", "AUX_GATE"),
     *(("B", n) for n in ("GND", "SERDES_2V5", "CORE_1V1", "IO_1V8", "TX_1V1")),
     ("F", "USB_CC_HIGH_N"),
     ("F", "USB_VBUS_5V"),
@@ -150,7 +151,7 @@ def drawing(a, b):
     def label(x, y, s, sz=20, color="#cddfea", bold=500):
         out.append(f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{bold}" fill="{color}">{s}</text>')
 
-    label(40, 53, "R4.10-P2B    /    감시선과 접지 동박", 32, "white", 700)
+    label(40, 53, "R4.10-P2C    /    감시선과 접지 동박", 32, "white", 700)
     label(
         40,
         95,

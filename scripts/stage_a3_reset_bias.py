@@ -9,6 +9,7 @@ from zipfile import ZipFile
 import pcbnew as pcb
 from extract_x61_slot import CARD
 from shape_a3_reset_filter import filter24, timers
+from shape_a3_reset_gate import shape_gate
 from shape_a3_reset_interfaces import shape_interfaces
 from shape_a3_reset_monitors import shape_monitors
 from shape_a3_reset_power import edit as shape_power
@@ -30,7 +31,7 @@ PART = "TLV4041R5DBVR"
 SHEET = "https://www.ti.com/lit/ds/symlink/tlv4041.pdf"
 IO, INPUT, SENSE, OUT = "IO_1V8", "PERST_N", "PERST_BIAS", "PERST_1V8_N"
 PG = "/debug/PG_BUF"
-REVISION = "R4.10-P2B"
+REVISION = "R4.10-P2C"
 BOM = {
     "R4": ("100k", "RC0402FR-07100KL"),
     "R5": ("301k", "RC0402FR-07301KL"),
@@ -499,6 +500,7 @@ def build(folder, cli, quick=False):
     shape_interfaces(b, p.parent)
     filter24(b, p.parent)
     timers(b, p.parent)
+    shape_gate(b, p.parent)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:
         schematic(p.parent, b)

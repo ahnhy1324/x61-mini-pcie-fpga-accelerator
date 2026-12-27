@@ -15,13 +15,11 @@ TIMERS = {"C167", "C144", "C140", "C143", "C146"}
 MOVED = {"C24", "C72", "C75", "C78", "C82", "C83", "C161"}
 
 
-def reference():
+def reference(rev="289aa9f"):
     from build_a3_reset import ART
 
     return ZipFile(
-        io.BytesIO(
-            subprocess.check_output(["git", "show", "289aa9f:" + Path(str(ART) + ".zip").as_posix()])
-        )
+        io.BytesIO(subprocess.check_output(["git", "show", rev + ":" + Path(str(ART) + ".zip").as_posix()]))
     )
 
 
@@ -32,7 +30,11 @@ def filter_screen(parts, nets, bank, mesh, rig, reg, th, plan, current):
     with reference() as old:
         legacy = json.loads(old.read("Checks/P2-startup.json"))
         before, previous = read_netlist(io.BytesIO(old.read("Checks/net.xml")))
-    assert before == nets and {k for k in parts if parts[k] != previous[k]} == FILTERS | TIMERS
+    before["/filters/AUX_GATE"].add(("TP39", "1"))
+    assert before == nets and {k for k in parts if parts[k] != previous.get(k)} == FILTERS | TIMERS | {
+        "TP39",
+        "C172",
+    }
     assert all(
         parts[k] == parts["C17"] and (k, "2") in nets["GND"] for k in FILTERS | {"C17", "C18", "C23"}
     )
@@ -208,7 +210,7 @@ def drawing(old, new):
     clip = box(x0, y0, x1, y1)
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1130" viewBox="0 0 1440 1130">',
-        "<title>P2B · 기동 전류와 C24 변경 전후 · Gerber X2</title>",
+        "<title>P2C · 기동 전류와 C24 변경 전후 · Gerber X2</title>",
         '<rect width="1440" height="1130" fill="#0c1c2a"/><g font-family="Segoe UI,Malgun Gothic,sans-serif">',
     ]
 
@@ -219,7 +221,7 @@ def drawing(old, new):
 
     mint = "#65e1c0"
     amber = "#ffc870"
-    txt(48, 56, "R4.10-P2B    /    입력 전류와 2.5 V 필터", 34, "#fff", 700)
+    txt(48, 56, "R4.10-P2C    /    입력 전류와 2.5 V 필터", 34, "#fff", 700)
     txt(
         48,
         99,
@@ -231,7 +233,7 @@ def drawing(old, new):
         txt(
             dx,
             159,
-            ("P2    /    C24   15 µF   0402", "P2B    /    C24   10 µF   0603")[i],
+            ("P2    /    C24   15 µF   0402", "P2C    /    C24   10 µF   0603")[i],
             26,
             (amber, mint)[i],
             650,
@@ -281,7 +283,7 @@ def drawing(old, new):
         21,
     )
     out.append('<path d="M48 657 H1392" stroke="#4d6474"/>')
-    for x, label in [(48, "B1.12  ·  분리 기동 계산"), (716, "이전 P2"), (1056, "현재 P2B")]:
+    for x, label in [(48, "B1.12  ·  분리 기동 계산"), (716, "이전 P2"), (1056, "현재 P2C")]:
         txt(x, 701, label, 24, "#fff", 650)
     for y, label, a, b, unit, places in [
         (
@@ -337,7 +339,7 @@ def drawing(old, new):
     txt(
         48,
         1087,
-        "실측 전   /   비압축 712,082 B의 구성 시간은 169.196 ms입니다. 실제 전송량, 리플, 전류, PERST#와 DONE을 확인하세요.",
+        "실측 전   /   비압축 712,082 B의 구성 시간은 169.833 ms입니다. 실제 전송량, 리플, 전류, PERST#와 DONE을 확인하세요.",
         20,
     )
     return ("".join(out) + "</g></svg>").encode("utf8")

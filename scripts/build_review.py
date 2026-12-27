@@ -106,7 +106,7 @@ def write_index(data):
     ntc_dir = REVIEW / 'a3-ntc-push-pull'
     with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4-P2.zip') as p2:
         report = json.loads(p2.read('Checks/CAM.json'))
-        if (report['pcb_revision'],report['net_count'],report['installed'],report['opens'],report['shorts']) != ('R4.10-P2B',435,295,0,0):
+        if (report['pcb_revision'],report['net_count'],report['installed'],report['opens'],report['shorts']) != ('R4.10-P2C',435,295,0,0):
             raise ValueError('Check the P2 assembly and CAM')
         if p2.read('README.md') != (ROOT/'docs/manufacturing/a3-reset-p2.md').read_bytes():
             raise ValueError('Refresh P2 engineering notes')
@@ -117,10 +117,17 @@ def write_index(data):
         data['resetP2'] = dict(dc=json.loads(p2.read('Checks/reset.json')),
                                minimum={str(n): min(r['u7_min_V'] for r in local if r['io_mA']==n) for n in (100,200)})
         startup = json.loads(p2.read('Checks/P2-startup.json'))
-        if (startup['revision']!='R4.10-P2B' or startup['measured'] or startup['release']
+        if (startup['revision']!='R4.10-P2C' or startup['measured'] or startup['release']
                 or p2.read('Rework/C144-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-C144.svg').read_bytes()
                 or len(startup['trial']['matching_CAM'])!=17):
             raise ValueError('Check P2 startup and C144 rework')
+        gate = json.loads(p2.read('Checks/P2-gate.json'))
+        if (gate['revision']!=startup['revision'] or gate['measured'] or gate['drills_unchanged']!=652
+                or p2.read('Drawings/P2-gate.svg')!=(ntc_dir/'A3-NTC-RAMP-R4-P2-gate.svg').read_bytes()
+                or startup['schedule']['gate']['C172_pF']!=220 or gate['added_pad']!='TP39'
+                or p2.read('Checks/Channels/handoff.csv').strip()!=b'time_us,R7_mV,C18_V,PG_AUX_V,ON_V,TP10_V'):
+            raise ValueError('Check P2C ON access and U47 timing')
+        data['resetP2']['gate'] = gate
         width = json.loads(p2.read('Checks/P2-width.json'))
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()
                 or width['line_matches'] != report['routing']['traces'] or len(width['straight'][1]) != 5):
@@ -140,6 +147,8 @@ def write_index(data):
                 or any(w['after']['outside_mm'] > w['before']['outside_mm'] for w in monitors['windows'])):
             raise ValueError('Check P2 X2 ground and sense projections')
         data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power','io_filter')}
+        if p2.read('Drawings/P2-thermal.svg')!=(ntc_dir/'A3-NTC-RAMP-R4-P2-thermal.svg').read_bytes():
+            raise ValueError('Check P2C NTC probe map')
         rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):
             raise ValueError('Check the P2 R173 option')

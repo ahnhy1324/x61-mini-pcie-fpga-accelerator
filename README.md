@@ -2,11 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**[A3 R4.10-P2B 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [P2 장착 간격](docs/a3-x61-fit.md) · [열 차단점 계산](review/index.html#a3-r173)
+**[A3 R4.10-P2C 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [P2 장착 간격](docs/a3-x61-fit.md) · [열 차단점 계산](review/index.html#a3-r173) · [상면 온도 보호 신호와 하면 R173 위치](review/index.html#p2-thermal)
 
-[P2B 입력 전류와 C24 패턴 변경](review/index.html#p2-filter) · [변경 전후 거버 확대도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-filter.svg)
+[P2C 기동 지연과 TP39](review/index.html#p2-gate) · [상면 측정점 확대](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-gate.svg) · [P2B 입력 전류와 C24 패턴 변경](review/index.html#p2-filter) · [변경 전후 거버 확대도](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-filter.svg)
 
-**P2B에는 새 PCB를 사용합니다.** C24가 0603으로 바뀌었고 C161의 비아까지 186곳을 충전·평탄화·도금합니다. C7·C11·C16 각 10 µF와 C167 560 pF는 한 세트입니다. 이전 22 µF 세 개를 유지하고 C167만 바꾸면 계산상 680.26 mA까지 올라갑니다. 지그 관리 조건의 분리 충전 추정은 R7 측정 오차 포함 487.23 mA입니다. [X61 재기동 계산](review/index.html#p2-slot)에서 저전압·고저항과 세 출력 상한을 가정하면 정지 후 복귀 여유는 +108.60 mV, 분리 충전 중 유지 여유는 +34.85 mV입니다. U5·U46 충전이 겹치면 +1.04 mV로 줄어듭니다.
+**현재 시험판은 P2C입니다.** C172를 220 pF로 바꾸고 U46 ON 신호를 상면 TP39로 연결했습니다. P2B에서는 C172만 교체할 수 있지만 TP39는 없습니다. C24가 0603으로 바뀌었고 C161의 비아까지 186곳을 충전·평탄화·도금합니다. C7·C11·C16 각 10 µF와 C167 560 pF는 한 세트입니다. 이전 22 µF 세 개를 유지하고 C167만 바꾸면 계산상 680.26 mA까지 올라갑니다. 지그 관리 조건의 분리 충전 추정은 R7 측정 오차 포함 487.23 mA입니다. [X61 재기동 계산](review/index.html#p2-slot)에서 저전압·고저항과 세 출력 상한을 가정하면 정지 후 복귀 여유는 +108.60 mV, 분리 충전 중 유지 여유는 +34.85 mV입니다. U5·U46 충전이 겹치면 +1.04 mV로 줄어듭니다.
 
 P2는 리셋 비교기 TLV4041R5DBVR 옆으로 0402 저항 세 개를 옮겼습니다. 감지망은 13.87 mm에서 3.56 mm로 줄었습니다. J1.22 입력 동박은 3.04 pF로 추정합니다. 128개 조합에서 감지점의 LOW 여유는 103.95 mV, HIGH 여유는 86.72 mV입니다. ERC·DRC·미연결·회로도 차이 각 0건입니다. 입력 용량, 전원 전환과 실제 열거는 미확인입니다. P2에는 새 PCB가 필요합니다. **온도 설정만 조정할 때는 R4.10과 P2 각각의 기판에서 R173을 교체할 수 있습니다.** 기본 57.6 kΩ으로 먼저 시험합니다.
 
@@ -14,9 +14,9 @@ P2는 리셋 비교기 TLV4041R5DBVR 옆으로 0402 저항 세 개를 옮겼습�
 
 [P2 체결부와 USB-C 측정점 변경 전후](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-interfaces.svg)에서 TP14의 노출부와 체결 영역 사이 간격을 0.025 mm에서 0.550 mm로 늘렸습니다. [프로브 좌표와 조립 조건](docs/manufacturing/a3-reset-p2.md#체결부와-외부-시험점)을 갱신했습니다. 추가 검사 5가지를 켠 상태에서 DRC 경고도 0건입니다.
 
-P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,509개가 일치합니다. [감시선과 접지 동박](review/index.html#p2-monitors)을 정리해 상면 감시선 아래의 접지 공백 합계를 5.890 mm에서 3.146 mm로 줄였습니다. 네 경로의 공백과 실측 항목은 [전후 도면](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg)과 [검사표](docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박)에 정리했습니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
+P2의 직선 중간 폭 변화는 내층 29곳에서 0곳, 외층 54곳에서 패드·분기 5곳으로 줄었습니다. 최소 연결 폭 0.10 mm를 오류로 설정해 기존 6건을 수정했습니다. 거버와 원본의 트랙 4,511개가 일치합니다. [감시선과 접지 동박](review/index.html#p2-monitors)을 정리해 상면 감시선 아래의 접지 공백 합계를 5.890 mm에서 3.146 mm로 줄였습니다. 네 경로의 공백과 실측 항목은 [전후 도면](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-monitors.svg)과 [검사표](docs/manufacturing/a3-reset-p2.md#감시선과-접지-동박)에 정리했습니다. [U4 출력단 C8·C9](docs/manufacturing/a3-reset-p2.md#u4-출력단-c8c9-선정)를 각 10 µF로 바꾸고 패드와 BOM·CPL을 맞췄습니다. 배치와 방향은 유지했습니다. 실제 동작 조건에서 두 부품의 합계가 10 µF 이상인지 확인해야 합니다.
 
-[P2 전원 기동과 구성 시간](review/index.html#p2-startup)에서 전송량과 전원 중첩을 비교합니다. 추가 지연을 가정한 19.4 MHz, 160 KiB 예는 기본 98.546 ms, [하면 C144 한 개를 68 pF로 바꾼 외부 시험](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-C144.svg)은 98.036 ms입니다. 실제 데이터량은 미확인입니다. [B1.12 초도 기동 조건과 파형 판독](docs/manufacturing/a3-reset-p2.md#b112-초도-기동-전류)에 따라 지그 JP1 전압과 R7 전류를 확인합니다. **제작 보류 상태이며 P2B 기본 BOM은 100 pF입니다.**
+[P2 전원 기동과 구성 시간](review/index.html#p2-startup)에서 전송량과 전원 중첩을 비교합니다. 추가 지연을 가정한 19.4 MHz, 160 KiB 예는 기본 99.183 ms, [하면 C144 한 개를 68 pF로 바꾼 외부 시험](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-C144.svg)은 98.673 ms입니다. 실제 데이터량은 미확인입니다. [B1.12 초도 기동 조건과 파형 판독](docs/manufacturing/a3-reset-p2.md#b112-초도-기동-전류)에 따라 지그 JP1 전압과 R7 전류를 확인합니다. **제작 보류 상태이며 P2C의 기본 C144는 100 pF입니다.**
 
 **기준판은 A3 NTC-RAMP R4.10과 B1.12 지그입니다. 두 카드 모두 제작을 보류합니다.** 카드 8층과 지그 4층을 유지했습니다. FPGA 구성용 SPI 배선 길이는 R4.2의 195.32 mm에서 R4.10의 60.72 mm로 줄었습니다. R4.4부터 CS# 풀업 R23은 하면 플래시 옆에 있습니다. R4.10은 U47과 100 pF C172로 U5의 PG 이후 U46을 지연합니다. R4.7에서 확보한 소켓 입구 간격을 유지했습니다. R4.8에서 R171을 U6 반대편에 놓고 R25와 도금홀 두 곳을 옮겨 [IO1 분기 8.43 mm](review/index.html#r48-io1)를 없앴습니다. R4.9에서 [J1.7의 상시 접지를 Q1으로 교체](review/index.html#r49-clkreq)했습니다. 이 배선 변경에는 새 PCB가 필요합니다. [R4.10 양면 장착 도면과 M1.1](review/index.html#cn10-m1)에서 확인할 수 있습니다. C144 220 pF와 C173 10 nF 조합은 효율 70%, 코어 310 mA에서 입력 492.9 mA로 추정됩니다. 두 단계가 겹치면 코어 300 mA에서도 586.5 mA입니다. EBR 56개를 각각 초기화하는 비압축 조건에서 U2 공칭 기울기와 62 MHz·저속 192클럭을 가정한 기동 예시는 94.30~103.82 ms입니다. U2까지 느려지면 105.899 ms입니다. 별도 조건에서 U2의 초기 충전 전류는 455.6 mA, JP1과 U33의 충전을 더하면 491.3 mA로 추정합니다. [C167 세 조합과 초기화 시간 비교](review/index.html#r43-vin)에서 확인할 수 있습니다. 플래시 읽기 여유, 실제 전류, PERST# 해제 시점은 측정 전입니다. 온도 설정은 기존 기판의 R173 한 개로 조정합니다.
 

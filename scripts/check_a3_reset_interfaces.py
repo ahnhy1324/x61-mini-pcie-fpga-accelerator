@@ -228,7 +228,7 @@ def drawing(a, b, stats):
             label(X + 125, y0 + 40, "체결 영역", 19, "#ffcfc6", 700)
         svg.append("</g>")
 
-    label(40, 58, "R4.10-P2B    /    체결부와 프로브 접근", 34, "white", 700)
+    label(40, 58, "R4.10-P2C    /    체결부와 프로브 접근", 34, "white", 700)
     label(
         40,
         98,

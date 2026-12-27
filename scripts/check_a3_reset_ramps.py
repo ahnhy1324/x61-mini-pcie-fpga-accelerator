@@ -6,7 +6,7 @@ import json
 import math
 from pathlib import Path
 
-# Each acquisition uses a Kelvin differential R7 channel plus three local voltages.
+# Each acquisition uses a Kelvin differential R7 channel plus three or four local voltages.
 # Independently triggered acquisitions never share event timestamps.
 GROUPS = {
     "input": ("JP1", "TP33", "TP7"),
@@ -17,6 +17,7 @@ GROUPS = {
     "rx": ("C26", "TP37", "C18"),
     "tx": ("C27", "TP37", "C18"),
     "gate": ("C18", "PG_AUX", "ON"),
+    "handoff": ("C18", "PG_AUX", "ON", "TP10"),
     "split": ("C18", "ON", "TP10"),
     "analog": ("C25", "C24", "TP1"),
     "aux_pair": ("C23", "C24", "TP38"),
@@ -78,11 +79,11 @@ def inspect(row, stream):
     g = row["group"]
     pf = row["C144_pF"]
     if (
-        (row["revision"], row["fixture"]) != ("R4.10-P2B", "B1.12")
+        (row["revision"], row["fixture"]) != ("R4.10-P2C", "B1.12")
         or pf not in ("100", "68")
         or g not in GROUPS
     ):
-        raise ValueError("Use B1.12, R4.10-P2B and either 100 or 68 pF")
+        raise ValueError("Use B1.12, R4.10-P2C and either 100 or 68 pF")
     r, dr, dm, err, dt = (float(row[k]) for k in META[-5:])
     if not all(math.isfinite(x) and x > 0 for x in (r, dr, dm, err, dt)) or dr >= r:
         raise ValueError("Use positive calibrated values and uncertainties")
@@ -96,7 +97,7 @@ def inspect(row, stream):
     issues = set()
     stop = set()
     for i, raw in enumerate(samples, 2):
-        if len(raw) != 5:
+        if len(raw) != 2 + len(GROUPS[g]):
             raise ValueError(f"Invalid sample columns at {i}")
         t, mv, *v = map(float, raw)
         if not all(map(math.isfinite, [t, mv, *v])) or (ts and t <= ts[-1]):
@@ -204,8 +205,8 @@ def inspect(row, stream):
         if not math.isfinite(gap) or gap <= minimum:
             stop.add(label + " early or unresolved")
 
-    if len(events) == 3:
-        a, b, c = GROUPS[g]
+    if len(events) == len(GROUPS[g]):
+        a, b, c = GROUPS[g][:3]
 
         def start(k):
             return events[k][0]
@@ -235,9 +236,14 @@ def inspect(row, stream):
                 guard("VIN before TP35", cross(a, 2.69386, False), cross(b, 0.4, True), 2816)
             else:
                 guard("IO before TP36", cross(a, 1.72032, False), cross(b, 0.4, True), 781)
-        elif g == "gate":
+        elif g in ("gate", "handoff"):
             guard("C18 before ON", settled(a), cross(c, 0.35, True))
-            guard("PG before ON", cross(b, 0.505, False), cross(c, 0.35, True), 285)
+            guard("PG before ON", cross(b, 0.505, False), cross(c, 0.35, True), 628.067)
+            if cross(c, 0.35, True) - settled(a) < 489.51:
+                issues.add("C18 to ON below cold-start estimate")
+            if g == "handoff":
+                guard("C18 before TP10", settled(a), start("TP10"))
+                guard("ON before TP10", cross(c, 0.8, False), start("TP10"))
         elif g == "split":
             guard("C18 before TP10", settled(a), start(c))
             guard("ON before TP10", cross(b, 0.8, False), start(c))

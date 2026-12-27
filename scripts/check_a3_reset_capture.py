@@ -1,4 +1,4 @@
-"""Screen A3 R4.10-P2B cold-start measurements. Python standard library only."""
+"""Screen A3 R4.10-P2C cold-start measurements. Python standard library only."""
 
 import argparse
 import csv
@@ -48,8 +48,8 @@ def assess(row):
     if set(row) != set(FIELDS) or any(v is None for v in row.values()):
         raise ValueError("Malformed P2 row")
     fixture = row["fixture"]
-    if row["revision"] != "R4.10-P2B" or fixture not in ("B1.12", "X61") or not row["scope_record"].strip():
-        raise ValueError("Specify R4.10-P2B, B1.12 or X61 and the source scope record")
+    if row["revision"] != "R4.10-P2C" or fixture not in ("B1.12", "X61") or not row["scope_record"].strip():
+        raise ValueError("Specify R4.10-P2C, B1.12 or X61 and the source scope record")
     skip = {"CN10_1V5_valid_ms"} if fixture == "B1.12" else {"R7_peak_mA", "current_error_mA"}
     if any(row[k].strip() for k in skip):
         raise ValueError("Wrong fixture fields: " + ", ".join(sorted(skip)))

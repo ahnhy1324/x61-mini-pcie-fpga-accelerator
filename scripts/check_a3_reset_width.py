@@ -135,7 +135,7 @@ def cam_views(old, new, b):
             f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="600" font-family="Segoe UI, Malgun Gothic, sans-serif">{s}</text>'
         )
 
-    label(30, 45, "R4.10-P2B   /   전원 배선 수정 전후", 28, "#ffffff")
+    label(30, 45, "R4.10-P2C   /   전원 배선 수정 전후", 28, "#ffffff")
     label(
         30,
         78,
@@ -540,17 +540,24 @@ def standard_files(baseline, current, report=None, *, cli="kicad-cli"):
         assert changes(board) == [[l, n, tuple(p), a, b] for l, n, p, a, b in report["straight"][1]]
         assert routing(board) == report["routing"][1] == json.loads(files["Checks/CAM.json"])["routing"]
         info, drawing = cam_views(old, new, board)
+        from check_a3_reset_thermal_map import locate
+
+        thermal_map, thermal_svg = locate(new)
         from check_a3_reset_filter import drawing as filter_drawing
         from check_a3_reset_filter import manufacturing, reference
 
         with reference() as prior:
             info.update(verify_prior(board, {n: prior.read(n) for n in prior.namelist()}, old))
-            info["filter_delta"] = manufacturing(prior, new)
+            with reference("7db511b") as p2b:
+                from check_a3_reset_gate import inspect as gate_check
+
+                info["filter_delta"] = manufacturing(prior, p2b)
+                gate, gate_svg = gate_check(p2b, new)
             filter_svg = filter_drawing(prior, new)
         info["previous_connection_errors"] = check_necks(cli, baseline)
         report.update(info)
     report.update(
-        revision="R4.10-P2B",
+        revision="R4.10-P2C",
         measured=False,
         scope="P2 before and after copper edits. Positive copper, single load per port in milliohms at 85 C, ideal terminal spread. No return, inductance, parts or control loop.",
     )
@@ -558,6 +565,10 @@ def standard_files(baseline, current, report=None, *, cli="kicad-cli"):
         "Checks/P2-width.json": (json.dumps(report, indent=1, allow_nan=False) + "\n").encode(),
         "Drawings/P2-width.svg": drawing.encode(),
         "Drawings/P2-filter.svg": filter_svg,
+        "Checks/P2-gate.json": (json.dumps(gate, indent=1, allow_nan=False) + "\n").encode(),
+        "Drawings/P2-gate.svg": gate_svg,
+        "Drawings/P2-thermal.svg": thermal_svg,
+        "Checks/P2-thermal-map.json": (json.dumps(thermal_map, indent=1, allow_nan=False) + "\n").encode(),
     }
 
 

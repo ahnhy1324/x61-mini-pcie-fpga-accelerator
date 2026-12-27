@@ -7,7 +7,7 @@ from pathlib import Path
 from check_b1_12_supply import compare
 
 
-def gate_limits(io):
+def gate_limits(io, pf=100):
     """TPS3895A Tables 7.5/7.6 and Eq 2. Prebias, leakage and parasitics are test limits."""
     pull = 10000
     sense_high = io["minimum_dc"] - 0.008 - pull * 1.023 * (100 + 15) * 1e-9
@@ -15,18 +15,18 @@ def gate_limits(io):
     assert sink < 1 and sense_high > 0.505
     # No credit for tpd(open) at the fast corner. The slow example doubles its typical value.
     ct = 0.02 + 65 * 30e-6
-    early = 100 * (1 - ct) * (1.18 - 0.1) / (360 + 10)
-    late = (100 * (1 + ct) + 10) * 1.299 / (260 - 10) + 0.08
+    early = pf * (1 - ct) * (1.18 - 0.1) / (360 + 10)
+    late = (pf * (1 + ct) + 10) * 1.299 / (260 - 10) + 0.08
     return {
         "part": "TPS3895ADRYR",
-        "C172_pF": 100,
+        "C172_pF": pf,
         "max_off_V": 0.3,
         "min_on_V": 0.8 * 2.25,
         "sense_high_min_V": sense_high,
         "PG_low_rising_margin_mV": 95,
         "peak_PG_sink_mA": sink,
         "early_ms": early,
-        "nominal_ms": 0.440,
+        "nominal_ms": (4 * pf + 40) / 1000,
         "late_example_ms": late,
         "deassert_typ_ms": 0.016,
         "scope": "VCC >= 2.25 V, load <= 0.5 mA. SENSE thresholds rising only. CT initially <= 0.10 V, extra 0..10 pF, +/-10 nA. PG and CT leakage, pull-up rail validity, interrupted ramps and turn-off require scope checks.",

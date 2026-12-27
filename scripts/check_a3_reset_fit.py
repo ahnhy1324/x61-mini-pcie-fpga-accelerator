@@ -29,7 +29,11 @@ def retained_envelopes():
         assert old_bom["C144"]["MPN"] == "GRM1555C1H221FA01D"
         assert prior["C144"] == dict(fresh["C144"], Val=prior["C144"]["Val"])
         # Same GRM1555C1H 0402 case drawing and unchanged centre/rotation.
-        for ref in same.keys() - {"C144"}:
+        # GRM0335C1H in both populations. Preserve the 0201 maximum envelope.
+        assert old_bom["C172"]["MPN"] == "GRM0335C1H101GA01D"
+        assert parts["C172"]["MPN"] == "GRM0335C1H221GA01D"
+        assert prior["C172"] == dict(fresh["C172"], Val=prior["C172"]["Val"])
+        for ref in same.keys() - {"C144", "C172"}:
             assert old_bom[ref]["MPN"] == parts[ref]["MPN"]
             assert prior[ref] == fresh[ref]
         return same
@@ -41,7 +45,7 @@ def build(kicad_python):
         data = folder / "native.json"
         q = analyze(kicad_python, data, engineering_package=P2)
         report = examine(folder, P2, data, unchanged_maxima=retained_envelopes())
-        report["revision"] = "A3 R4.10-P2B"
+        report["revision"] = "A3 R4.10-P2C"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))["revision"]
         assert report["probe_revision"] == "M1.1"
         assert q["fitted"] == report["step_models_compared"] == 295

@@ -23,7 +23,7 @@ class Startup(unittest.TestCase):
         cls.s = cls.d["schedule"]
 
     def test_coupled_startup_parts(self):
-        self.assertEqual(self.d["revision"], "R4.10-P2B")
+        self.assertEqual(self.d["revision"], "R4.10-P2C")
         for r in ("C7", "C11", "C16", "C24"):
             self.assertEqual(self.parts[r], self.parts["C17"])
             self.assertIn((r, "1"), self.nets["SERDES_2V5" if r == "C24" else "VIN_PROTECTED"])
@@ -41,7 +41,7 @@ class Startup(unittest.TestCase):
         self.assertGreater(cap["C24_extra_20pct_loss_uF"], 4)
         self.assertGreater(cap["C167_only_upper_mA"], 680)
         self.assertLess(self.d["power"]["cases"]["bench_max_controlled"]["R7_upper_mA"], 488)
-        self.assertLess(self.s["RT"]["100"]["stress"]["clocks"]["19.4"]["example_ms"], 99)
+        self.assertLess(self.s["RT"]["100"]["stress"]["clocks"]["19.4"]["example_ms"], 99.2)
         self.assertGreater(self.s["RT"]["100"]["stress"]["clocks"]["19.4"]["full_ms"], 169)
         self.assertEqual(self.z.read("Drawings/P2-filter.svg"), Path(str(ART) + "-filter.svg").read_bytes())
         delta = json.loads(self.z.read("Checks/P2-width.json"))["filter_delta"]
@@ -50,6 +50,31 @@ class Startup(unittest.TestCase):
         self.assertEqual(len(delta["pad_bounds_mm"]), 10)
         self.assertEqual(delta["drills_unchanged"], 652)
         self.assertEqual(list(delta["removed_added"].values()).count([0, 0]), 6)
+
+    def test_gate_pad_and_timing(self):
+        r = json.loads(self.z.read("Checks/P2-gate.json"))
+        self.assertEqual(r["revision"], self.d["revision"])
+        self.assertFalse(r["measured"])
+        self.assertEqual(r["added"], {"F_Cu": 3, "F_Mask": 1, "F_Silkscreen": 20})
+        self.assertEqual(r["site_mm"]["TP39"], [120.125, 82.5])
+        self.assertEqual(self.nets["/filters/AUX_GATE"], {("U46", "10"), ("U47", "4"), ("TP39", "1")})
+        self.assertGreater(r["clearance_mm"]["case"], 0.70)
+        self.assertGreater(r["clearance_mm"]["opening"], 0.77)
+        self.assertLess(r["reference_gap_mm"], 0.4)
+        self.assertEqual(self.parts["C172"][2], "GRM0335C1H221GA01D")
+        self.assertEqual(self.z.read("Drawings/P2-gate.svg"), Path(str(ART) + "-gate.svg").read_bytes())
+        self.assertIn(b"TP39,TestPoint", self.z.read("Assembly/Excluded.csv"))
+        for name in ("BOM", "CPL"):
+            self.assertNotIn(b"TP39,", self.z.read(f"Assembly/P2-{name}.csv"))
+        options = r["timing"]["options"]
+        self.assertEqual(options["220"]["limit_B"], 170176)
+        self.assertAlmostEqual(options["220"]["double_ramp_limit_V"], 0.77205, 5)
+        for pf, row in options.items():
+            self.assertAlmostEqual(row["earliest_us"], float(pf) * 0.97805 * 1.08 / 0.370)
+            self.assertAlmostEqual(row["guard_us"], row["earliest_us"] - 138.5572, 3)
+        self.assertGreater(options["220"]["guard_us"], options["100"]["guard_us"] + 342)
+        self.assertGreater(options["220"]["example_ms"], options["100"]["example_ms"] + 0.637)
+        self.assertGreater(options["220"]["full_ms"], 169.8)
 
     def test_trial(self):
         self.assertFalse(self.d["measured"] or self.d["release"])
@@ -114,8 +139,8 @@ class Startup(unittest.TestCase):
                     self.assertEqual(row["read40_ns"] > 0, rate <= 19.4)
         t = self.s["RT"]["68"]
         self.assertAlmostEqual(t["guard_us"]["last_bead_to_U5"], 390.33, 2)
-        self.assertAlmostEqual(t["guard_us"]["U5_to_U46"], 146.93, 2)
-        self.assertAlmostEqual(t["stress"]["clocks"]["19.4"]["example_ms"], 98.036, 3)
+        self.assertAlmostEqual(t["guard_us"]["U5_to_U46"], 489.51, 2)
+        self.assertAlmostEqual(t["stress"]["clocks"]["19.4"]["example_ms"], 98.673496, 3)
         self.assertGreater(t["stress"]["clocks"]["62"]["full_ms"], 105)
 
     def test_current(self):
@@ -209,7 +234,7 @@ class Startup(unittest.TestCase):
             Path("scripts/check_a3_reset_ramps.py").read_bytes(),
         )
         self.assertEqual(self.z.read("Checks/P2-ramps.csv").decode().splitlines(), [",".join(META)])
-        self.assertEqual(len(GROUPS), 13)
+        self.assertEqual(len(GROUPS), 14)
         for g in GROUPS:
             self.assertEqual(
                 self.z.read(f"Checks/Channels/{g}.csv").decode().splitlines(), [",".join(header(g))]
@@ -218,7 +243,7 @@ class Startup(unittest.TestCase):
 
 def meta(group, **change):
     values = [
-        "R4.10-P2B",
+        "R4.10-P2C",
         "B1.12",
         "synthetic",
         "100",
@@ -244,6 +269,9 @@ def wave(group, starts=None, widths=None, edit=None):
         **dict.fromkeys(("TP10", "C18", "C23", "C24"), 2.559),
         **dict.fromkeys(("PG_AUX", "TP1", "INIT_N", "DONE"), 1.854),
     }
+    if group == "handoff":
+        starts = starts or (210, 3000, 4050, 5000)
+        widths = widths or (1150, 20, 20, 2300)
     starts = starts or ((210, 1500, 3000) if group == "input" else (210, 4500, 5500))
     widths = widths or (
         (1000, 1100, 1250) if group == "input" else (1150, 20, 2300 if group == "split" else 1200)
@@ -286,6 +314,17 @@ class Waveforms(unittest.TestCase):
                 self.assertIn(label + " early or unresolved", r["hold"])
         fast = inspect(meta("direct", C144_pF="68"), wave("direct", (210, 2000, 3500)))
         self.assertEqual(fast["result"], "WITHIN_SAMPLED_GROUP")
+
+    def test_handoff(self):
+        for starts, issue in [
+            ((210, 3000, 3570, 5000), "PG before ON"),
+            ((210, 3000, 4050, 4000), "ON before TP10"),
+            ((210, 3000, 4050, 1010), "C18 before TP10"),
+        ]:
+            r = inspect(meta("handoff"), wave("handoff", starts))
+            self.assertIn(issue + " early or unresolved", r["hold"])
+        r = inspect(meta("handoff"), wave("handoff", (210, 750, 1510, 2900)))
+        self.assertIn("C18 to ON below cold-start estimate", r["review"])
 
     def test_shunt_and_instability(self):
         for col, val, label in [
