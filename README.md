@@ -2,6 +2,10 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
+**[P2D 전원부 X5R 실장 시험](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2d-x5r.md)** · [회로도 선택표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/schematic-review.md) · [교체 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2D-X5R.svg) · [카드 설계 ZIP](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip) · [거버와 전원 검증](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2d-x5r.json)
+
+같은 8층 기판의 전원부 10개 부품을 교체해 비교할 수 있습니다. 기본판은 X7R입니다. X5R 시험은 카드 ZIP의 `Assembly/X5R/`에서 변경 3쪽과 전용 BOM·CPL, B1.14-M 측정표를 함께 씁니다. 순차 충전은 486.48 mA, U5와 U46 충전 중첩은 642.84 mA로 추정합니다. 실측 전 제작을 보류합니다.
+
 **[B1.14-M 지그와 P2D 조립·시험 기준](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-14-monitor.md)** · [지그 KiCad·PDF·거버·드릴·STEP과 시험표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.14-M.zip) · [감시 전압 측정점](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.14-M-probes.svg) · [전원 배선 전후 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/b1-cem-release-timer/B1.14-copper.svg) · [Pi 5·카드 조립](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/bench-mechanical-design.md)
 
 [4층 B1.14 기판](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/b1-14-mini-por.md)에서 R28과 R29만 바꿉니다. 전원 5핀과 접지 14핀이 연결된 조건에서 양쪽 보드의 접지 경로까지 반영한 U33 입력의 계산 여유는 36.58 mV에서 49.89 mV로 늘었습니다. 접촉 불량은 시험 중지 조건입니다. 순차 충전에서 486.5 mA, U5와 U46 충전이 겹치면 581.9 mA로 예상합니다. 실제 파형과 열·링크를 확인하기 전까지 제작을 보류합니다.
