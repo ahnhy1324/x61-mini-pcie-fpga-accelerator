@@ -23,12 +23,12 @@ PACKAGES = ROOT / "review/a3-ntc-push-pull"
 LAYERS = ["F", *(f"In{i}" for i in range(1, 7)), "B"]
 
 
-def drill_data(files):
+def drill_data(files, stem="x61_accel"):
     holes = []
     for label in ("PTH", "NPTH"):
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", ".*G90.*header statement found", SyntaxWarning)
-            drill = ExcellonFile.from_string(files.read(f"CAM/x61_accel-{label}.drl").decode("ascii"))
+            drill = ExcellonFile.from_string(files.read(f"CAM/{stem}-{label}.drl").decode("ascii"))
         for ob in drill.objects:
             obj = ob.converted(MM)
             if isinstance(obj, Flash):
@@ -59,8 +59,8 @@ def pieces(g):
                 yield from pieces(item)
 
 
-def recover(files, exercise=False):
-    holes = drill_data(files)
+def recover(files, exercise=False, *, stem="x61_accel", layers=LAYERS, mutate=None):
+    holes = drill_data(files, stem)
     drills = STRtree([h for h, _ in holes])
     centers = STRtree([h.centroid for h, _ in holes])
     # A separate node for each plated barrel. A nonplated bore only removes copper.
@@ -81,16 +81,19 @@ def recover(files, exercise=False):
     touches = defaultdict(set)
     counts = {}
     start = len(holes)
-    for layer in LAYERS:
-        plot = GerberFile.from_string(files.read(f"CAM/x61_accel-{layer}_Cu.gbr").decode("ascii"))
+    for layer in layers:
+        plot = GerberFile.from_string(files.read(f"CAM/{stem}-{layer}_Cu.gbr").decode("ascii"))
         drawn = [shape(o) for o in plot.objects]
+        if mutate is not None:
+            mutate(layer, plot.objects, drawn)
         if exercise and layer == "B":
             # Deliberately remove one link of USB_TDO_1V8, and short the two TCK
             # legs of U16 with synthetic copper. Only mutate in-memory polygons.
             (cut,) = [
                 i
                 for i, o in enumerate(plot.objects)
-                if isinstance(o, Line) and {(o.x1, o.y1), (o.x2, o.y2)} == {(123.96, -88.50), (124.25, -88.79)}
+                if isinstance(o, Line)
+                and {(o.x1, o.y1), (o.x2, o.y2)} == {(123.96, -88.50), (124.25, -88.79)}
             ]
             drawn.pop(cut)
             pads = {
@@ -122,11 +125,15 @@ def recover(files, exercise=False):
     over_drills = []
     identified = set()
     max_error = [0.0, 0.0]
-    filled = {
-        (float(r["CAM X mm"]), float(r["CAM Y mm"]))
-        for r in csv.DictReader(files.read("CAM/A3-via-in-pad.csv").decode("utf-8-sig").splitlines())
-        if r["operation"] == "IPC-4761 Type VII"
-    }
+    filled = (
+        set()
+        if "CAM/A3-via-in-pad.csv" not in files.namelist()
+        else {
+            (float(r["CAM X mm"]), float(r["CAM Y mm"]))
+            for r in csv.DictReader(files.read("CAM/A3-via-in-pad.csv").decode("utf-8-sig").splitlines())
+            if r["operation"] == "IPC-4761 Type VII"
+        }
+    )
 
     def capped(i):
         pos = holes[i][0].centroid
@@ -139,7 +146,7 @@ def recover(files, exercise=False):
         rec = Record(line)
         at = Point(*(v * IPC_UNIT_MM for v in rec.xy))
         if line[:3] == "327":
-            off, tree = faces[{"01": "F", "08": "B"}[line[39:41]]]
+            off, tree = faces[{"01": "F", f"{len(layers):02d}": "B"}[line[39:41]]]
             candidates = [off + int(j) for j in tree.query(at, predicate="intersects")]
             if not candidates:
                 # A via can be under an IPC pad center. Only attribute a center in a
@@ -162,7 +169,9 @@ def recover(files, exercise=False):
             for axis, (a, b) in enumerate(zip(at.coords[0], holes[i][0].centroid.coords[0])):
                 max_error[axis] = max(max_error[axis], abs(a - b))
             assert (
-                abs(int(line[33:37]) * IPC_UNIT_MM - 2 * holes[i][0].centroid.distance(holes[i][0].boundary))
+                abs(
+                    int(line[33:37]) * IPC_UNIT_MM - 2 * holes[i][0].centroid.distance(holes[i][0].boundary)
+                )
                 < 0.002
             )
             assert holes[i][1] == (line[:3] == "317")

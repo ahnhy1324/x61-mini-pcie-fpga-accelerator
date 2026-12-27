@@ -29,14 +29,15 @@ EXTRA = [
 FIELDS = card.FIELDS + ["start_mode"] + EXTRA
 
 
-def assess(row):
+def assess(row, *, fixture="B1.12", delay=DELAY, u6_min=11.3766):
     if (
         set(row) != set(FIELDS)
         or None in row.values()
-        or row["fixture"] != "B1.12"
+        or fixture not in ("B1.12", "B1.13")
+        or row["fixture"] != fixture
         or row["start_mode"] != "cold"
     ):
-        raise ValueError("Use a B1.12 cold-start record with the complete header")
+        raise ValueError(f"Use a {fixture} cold-start record with the complete header")
     out = card.assess({k: row[k] for k in card.FIELDS})
     hold, review = out["hold"], out["review"]
     vals = {k: float(row[k]) for k in EXTRA if row[k].strip()}
@@ -65,14 +66,14 @@ def assess(row):
             float(row[k]) if row[k].strip() else None
             for k in ("J1_22_release_ms", "U7_5_release_ms", "TP3_done_ms")
         ]
-        if None not in (t0, raw) and raw - t0 + e < 11.3766 - 1e-10:
+        if None not in (t0, raw) and raw - t0 + e < u6_min - 1e-10:
             hold.append("U6 released too early after R28.1 crossed 3.003 V")
         if None not in (raw, ready):
             out["timer_ms"] = [ready - raw - e, ready - raw + e]
             a, b = out["timer_ms"]
-            if b < DELAY[0] - 1e-9 or a > DELAY[1] + 1e-9 or a <= 0:
+            if b < delay[0] - 1e-9 or a > delay[1] + 1e-9 or a <= 0:
                 hold.append("U23 bypass or delay outside expected range")
-            elif a < DELAY[0] or b > DELAY[1]:
+            elif a < delay[0] or b > delay[1]:
                 review.append("uncertain U23 timing boundary")
         for src, label in [(rst, "RST_B"), (en, "PWR_EN"), (ready, "U23")]:
             for stamp, probe in ((gate, "U3"), (host, "J1.22")):

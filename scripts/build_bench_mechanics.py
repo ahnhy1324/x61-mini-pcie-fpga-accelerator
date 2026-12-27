@@ -561,10 +561,11 @@ def main():
                         'b1-cem-release-timer': 'B1.11'}.get(Path(CARRIER_PCB).parent.name, 'B1.2')
     if args.carrier_rfq:
         with zipfile.ZipFile(args.carrier_rfq) as source:
-            if 'Assembly/B1.12-assembly.step' in source.namelist():
+            options = [rev for rev in ('B1.12', 'B1.13') if f'Assembly/{rev}-assembly.step' in source.namelist()]
+            if options:
                 assert carrier_revision == 'B1.11' and args.output is not None
-                carrier_revision = 'B1.12'
-                TMP = TMP/'b1-12'
+                carrier_revision, = options
+                TMP = TMP/carrier_revision.lower().replace('.', '-')
     if args.carrier_population and carrier_revision != 'B1.11':
         parser.error('--carrier-population requires a B1.11 --carrier-pcb')
     OUT=(args.output or OUT).resolve()
@@ -608,7 +609,7 @@ def main():
         if thermal_refs:
             exported['card']['revision'] = card_name
             exported['card']['fitted_placement_count'] = len(fitted_card)
-    if carrier_revision == 'B1.12' and card_name == 'A3 R4.10-P2C':
+    if carrier_revision in ('B1.12', 'B1.13') and card_name == 'A3 R4.10-P2C':
         # Selected pair, referenced to the socket model. Check the actual seat before clamping.
         MINI_SUPPORT_MM, MINI_SUPPORT_TOLERANCE_MM = 4.40, .01
     if args.carrier_rfq:
@@ -618,7 +619,7 @@ def main():
         carrier_step = TMP / 'carrier-actual.step'
         with zipfile.ZipFile(args.carrier_rfq) as archive:
             packaged_pcb = archive.read(pcb_member)
-            if args.carrier_population or carrier_revision == 'B1.12':
+            if args.carrier_population or carrier_revision in ('B1.12', 'B1.13'):
                 carrier_path = Path(archive.extract(pcb_member, TMP))
                 option_datum, _ = pcb_metadata(carrier_path)
                 base_datum, _ = pcb_metadata(ROOT / CARRIER_PCB)
@@ -672,9 +673,9 @@ def main():
     source_warning = source_warning_connector_checks(carrier_offset)
     if source_warning:
         geometry_checks['source_warning_connector'] = source_warning
-    if carrier_revision in ('B1.10', 'B1.11', 'B1.12'):
+    if carrier_revision in ('B1.10', 'B1.11', 'B1.12', 'B1.13'):
         geometry_checks['underside_monitor'] = underside_monitor_checks(carrier_offset, meta)
-    if carrier_revision in ('B1.11', 'B1.12'):
+    if carrier_revision in ('B1.11', 'B1.12', 'B1.13'):
         geometry_checks['timer_and_options'] = b111_assembly_clearances(carrier_offset, meta)
     fixed=[('plate',plate),('carrier',carrier),('bracket',upright),('bracket',jaw)]
     hardware=[]

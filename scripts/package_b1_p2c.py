@@ -43,13 +43,15 @@ PROBES = {
     "B1.12": "R28.1 R27.2 R72.1 R18.1 TP1.1 TP2.1 TP3.1 TP8.1 TP9.1",
     "P2C": "R5.1 R5.2 R4.2 U7.4 U7.5 TP1.1 TP2.1 TP3.1 Q1.3 TP10.1",
 }
+CHECKS["B1.13"] = {**CHECKS["B1.12"], "M_RESET_READY": "R72.1 U23.6 U3.3 R69.2"}
+PROBES["B1.13"] = PROBES["B1.12"] + " R69.2"
 FLASH = re.compile(
     r"%TO.P,([^,]+),([^,*]+)(?:,[^*]*)?\*%\s*%TO.N,([^*]+)\*%\s*(?:D\d+\*\s*)?X(-?\d+)Y(-?\d+)D03\*"
 )
 
 
 def verify(a, name):
-    bench = name == "B1.12"
+    bench = name in ("B1.12", "B1.13")
     nets, parts = read_netlist(io.BytesIO(a.read(("Verification" if bench else "Checks") + "/net.xml")))
     csvprefix = "Assembly/" if bench else "Assembly/P2-"
 
@@ -67,6 +69,8 @@ def verify(a, name):
     )
     if bench and "R30" in fitted:
         raise ValueError("Unexpected 1V5")
+    if name == "B1.13":
+        values.update(U23="LTC6995IS6-2", R69="158k", R71="18k", R29="1.01k", C12="220pF")
     for ref, value in values.items():
         if bom.get(ref) != parts[ref][2] or parts[ref][0].split()[0] != value:
             raise ValueError(name + " " + ref)

@@ -1,13 +1,15 @@
 # B1 인터페이스 벤치 기구 설계 M1
 
-## 현재 조립 · B1.12 + A3 R4.10-P2C
+## 현재 조립 · B1.13 + A3 R4.10-P2C
 
-[통합 검토](../review/index.html#p2-bench) · [Mini 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini.step.zip) · [CEM 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem.step.zip) · [명목 치수](../review/b1-cem-release-timer/b1-12-assembly/mechanics.json) · [핑거와 소켓 교차 검사](../review/b1-cem-release-timer/b1-12-assembly/fit-check.json)
+[통합 검토](../review/index.html#p2-bench) · [Mini 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini.step.zip) · [CEM 조립 STEP](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem.step.zip) · [명목 치수](../review/b1-cem-release-timer/b1-13-assembly/mechanics.json) · [핑거와 소켓 교차 검사](../review/b1-cem-release-timer/b1-13-assembly/fit-check.json)
 
 | JH1 + JM1 · Mini | JH2 + JC1 · 일반 PCIe |
 |---|---|
-| ![P2C 장착](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini-oblique.png) | ![Pi를 옮긴 CEM 위치](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem-oblique.png) |
-| [상면](../review/b1-cem-release-timer/b1-12-assembly/assembly-mini-top.png) · [3,702개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/mini-check.json) | [상면](../review/b1-cem-release-timer/b1-12-assembly/assembly-cem-top.png) · [2,846개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/cem-check.json) |
+| ![P2C 장착](../review/b1-cem-release-timer/b1-13-assembly/assembly-mini-oblique.png) | ![Pi를 옮긴 CEM 위치](../review/b1-cem-release-timer/b1-13-assembly/assembly-cem-oblique.png) |
+| [상면](../review/b1-cem-release-timer/b1-13-assembly/assembly-mini-top.png) · [3,702개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/mini-check.json) | [상면](../review/b1-cem-release-timer/b1-13-assembly/assembly-cem-top.png) · [2,846개 솔리드 재검사](../review/b1-cem-release-timer/b1-12-assembly/cem-check.json) |
+
+[B1.13 지그](manufacturing/b1-13-mini-por.md)에서 R69 배선과 U23 등 다섯 품번이 바뀌었다. 지그 STEP의 형상·배치 데이터와 조립 좌표, 기구 간섭 계산을 대조했다. B1.12와 동일해 전체 조립 STEP과 받침 도면은 공용으로 사용한다. 이 모델로 비아나 실크를 검사하지 않는다. 배선 검토에는 B1.13의 Gerber와 PCB를 사용한다.
 
 지그 133개, P2C 295개의 실장 참조를 CPL과 대조했다. 조립 STEP 두 개를 압축에서 다시 풀고 Open CASCADE에서 형상 유효성과 베이스·지그·Pi·카드 위치를 확인했다. Mini 카드 XY 범위는 베이스 기준 27~57 × 148~198.95 mm다. CEM에서는 P2C를 뺀다. 반투명 카드는 공간 예시다. 파란 FFC 경로는 39.0183 mm에 삽입 여유 합계 8 mm를 더했다. 케이블과 CEM 예시 카드는 STEP에서 제외했다. [Pi 5 커넥터 규격](https://datasheets.raspberrypi.com/pcie/pcie-connector-standard.pdf#page=6)에 맞춘 실제 FFC의 접점 방향·굽힘·삽입 깊이를 확인한다.
 
@@ -18,10 +20,13 @@
 | 카드 외곽 돌출 두께 | 받침 4.350 | 4.375 | 4.390 | 4.400 | 4.410 mm |
 |---|---:|---:|---:|---:|---:|
 | 0.9000 mm | 26 | 52 | 52 | 52 | 52 |
+| 0.9500 mm | 26 | 52 | 52 | 52 | 52 |
+| 1.0000 mm | 26 | 26 | 52 | 52 | 52 |
 | 1.0188 mm | 0 | 52 | 52 | 52 | 52 |
+| 1.0400 mm | 26 | 52 | 52 | 52 | 26 |
 | 1.1000 mm | 0 | 26 | 26 | 26 | 26 |
 
-숫자는 분리된 교차부가 대응 핑거에 온전히 들어간 수다. 표에서는 카드 외곽을 동일 두께로 가정해 Z만 바꾸었다. 실제 금도금·마스크의 국소 형상, 베벨, 접점 탄성, 솔더 높이와 PCB 휨은 제외했다. 1.10 mm의 4.40 mm 조건에서는 위쪽에 넓은 겹침이 두 곳 생긴다. 따라서 **1.10 mm 상한에서 장착 호환성은 확인되지 않았다.** 4.39~4.41 mm는 계산용 선별 범위다. 업체 공차 보증에 쓰지 않는다.
+숫자는 분리된 교차부가 대응 핑거에 온전히 들어간 수다. 표에서는 카드 외곽을 동일 두께로 가정해 Z만 바꾸었다. 실제 금도금·마스크의 국소 형상, 베벨, 접점 탄성, 솔더 높이와 PCB 휨은 제외했다. 1.10 mm의 4.40 mm 조건에서는 위쪽에 넓은 겹침이 두 곳 생긴다. 따라서 **1.10 mm 상한에서 장착 호환성은 확인되지 않았다.** 0.95·1.00·1.0188·1.04 mm의 네 표본에서 모두 52개를 만족하는 받침 높이는 표의 4.39 mm와 4.40 mm다. 1.04 mm에서는 4.41 mm로 올리면 26개만 남는다. 이는 조립 전 선별용 계산이다. 업체 공차 보증에 쓰지 않는다.
 
 1. 무전원에서 카드 접점부의 완성 두께를 재고 소켓에 넣는다. 곧게 내렸을 때 H1과 H2 위치에서 카드 하면과 지그 상면 사이 간격을 각각 측정한다. 손으로 누르거나 나사로 당기지 않는다.
 2. [선택 부품 목록](../review/b1-cem-release-timer/b1-12-assembly/supports/options.csv)의 Ø4.5 / Ø2.7 mm PEEK 받침 2개와 접착제 없는 절연 필름을 사용한다. [환형 DXF](../review/b1-cem-release-timer/b1-12-assembly/supports/H1-H2-annulus.dxf) · [받침 STEP](../review/b1-cem-release-timer/b1-12-assembly/supports/insulator.step) · [25 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-25um.step) · [50 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-50um.step) · [75 µm](../review/b1-cem-release-timer/b1-12-assembly/supports/shim-75um.step). 50 µm는 명목 조립용이고 75 µm는 두께가 부족한 받침의 보정용이다. 실제 높이를 재서 좌우 각 최대 한 장만 선택한다. 조립 STEP에서는 합산 높이 한 몸체로 표시한다.
@@ -32,7 +37,7 @@
 재생성 시 저장소 루트에서 다음 명령을 실행한다. KiCad 9, Open CASCADE 및 VTK를 설치한 Python을 사용한다. 기존 ZIP과 카드 자체의 STEP을 입력으로 쓴다.
 
 ```powershell
-python scripts/build_bench_mechanics.py --output build/p2c-m1 --carrier-pcb hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb --carrier-rfq review/b1-cem-release-timer/B1.12-MINI-DELAY.zip --card-rfq review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip
+python scripts/build_bench_mechanics.py --output build/p2c-m1 --carrier-pcb hardware/b1-cem-release-timer/pcie_interface_bench.kicad_pcb --carrier-rfq review/b1-cem-release-timer/B1.13-MINI-POR.zip --card-rfq review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip
 foreach ($task in 'mini','cem','fit','supports') {
     python scripts/check_b1_p2c_fit.py build/p2c-m1 $task
     if ($LASTEXITCODE) { throw $task }

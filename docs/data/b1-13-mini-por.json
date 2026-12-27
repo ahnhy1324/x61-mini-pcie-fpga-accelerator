@@ -1,0 +1,3054 @@
+{
+  "sheets": 10,
+  "erc": 0,
+  "drc": 0,
+  "unconnected": 0,
+  "parity": 0,
+  "nets": 197,
+  "numbered_pads": 662,
+  "fitted": 133,
+  "dnp": [
+    "R30",
+    "R35",
+    "R46"
+  ],
+  "changed": {
+    "U23": [
+      "LTC6995IS6-2",
+      "Package_TO_SOT_SMD:TSOT-23-6",
+      "LTC6995IS6-2#TRMPBF"
+    ],
+    "R69": [
+      "158k 0.1% 25ppm",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RT0603BRD07158KL"
+    ],
+    "R71": [
+      "18k 1%",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RC0603FR-0718KL"
+    ],
+    "R29": [
+      "1.01k 0.1% 25ppm",
+      "Resistor_SMD:R_0603_1608Metric",
+      "RT0603BRD071K01L"
+    ],
+    "C12": [
+      "220pF 50V C0G 5%",
+      "Capacitor_SMD:C_0603_1608Metric",
+      "C0603C221J5GACTU"
+    ]
+  },
+  "P2C_interface": {
+    "A3_edge_contacts_verified": 52,
+    "B1_socket_and_power_pads_verified": 258,
+    "mini_lane0_and_refclk": {
+      "Host TX+": [
+        "JH1.10",
+        "JM1.33",
+        "J1.33",
+        "U1.Y5"
+      ],
+      "Host TX−": [
+        "JH1.11",
+        "JM1.31",
+        "J1.31",
+        "U1.Y6"
+      ],
+      "Host RX+": [
+        "JH1.7",
+        "JM1.25",
+        "J1.25",
+        "C1",
+        "U1.W4"
+      ],
+      "Host RX−": [
+        "JH1.8",
+        "JM1.23",
+        "J1.23",
+        "C2",
+        "U1.W5"
+      ],
+      "REFCLK+": [
+        "JH1.4",
+        "JM1.13",
+        "J1.13",
+        "C3",
+        "U1.Y11"
+      ],
+      "REFCLK−": [
+        "JH1.5",
+        "JM1.11",
+        "J1.11",
+        "C4",
+        "U1.Y12"
+      ]
+    },
+    "cem_lane0_and_refclk": {
+      "Host TX+": [
+        "JH2.10",
+        "JC1.B14"
+      ],
+      "Host TX−": [
+        "JH2.11",
+        "JC1.B15"
+      ],
+      "Host RX+": [
+        "JH2.7",
+        "JC1.A16"
+      ],
+      "Host RX−": [
+        "JH2.8",
+        "JC1.A17"
+      ],
+      "REFCLK+": [
+        "JH2.4",
+        "JC1.A13"
+      ],
+      "REFCLK−": [
+        "JH2.5",
+        "JC1.A14"
+      ]
+    },
+    "cem_power_contacts": {
+      "C_3V3": [
+        "A9",
+        "A10",
+        "B8"
+      ],
+      "C_12V": [
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "C_AUX": [
+        "B10"
+      ]
+    },
+    "mini_power_contacts": [
+      2,
+      24,
+      39,
+      41,
+      52
+    ],
+    "mini_ground_contacts": [
+      4,
+      9,
+      15,
+      18,
+      21,
+      26,
+      27,
+      29,
+      34,
+      35,
+      37,
+      40,
+      43,
+      50
+    ],
+    "mini_1v5_contacts": [
+      6,
+      28,
+      48
+    ],
+    "A3_unused_1v5_wake_usb_pins": [
+      1,
+      6,
+      28,
+      36,
+      38,
+      48
+    ],
+    "probes": {
+      "mini_PERST_N": [
+        "TP2.1",
+        "JM1.22",
+        "A3 J1.22",
+        "A3 R5.1"
+      ],
+      "cem_PERST_N": [
+        "TP5.1",
+        "JC1.A11"
+      ],
+      "mini_3v3_current": [
+        "TP8.1",
+        "TP9.1"
+      ],
+      "A3_input": [
+        "C134.1",
+        "C134.2"
+      ],
+      "mini_PERST_BIAS": [
+        "A3 R5.2",
+        "A3 U7.4"
+      ],
+      "mini_PERST_1V8_N": [
+        "A3 U7.5",
+        "A3 U1.R1"
+      ]
+    },
+    "B1_Mini_default": "R30 fitted, R32 DNP, both DUT rails required for reset release.",
+    "B1_Mini_3v3_only": "Remove R30, fit 10 kΩ R32. A3 has no load on the three 1.5 V contacts.",
+    "scope": "Live schematic export, quote CPL, and native KiCad pad membership. Signal integrity, timing, insertion and electrical operation require measured hardware.",
+    "B1_Mini_assembled": {
+      "fitted": "R32",
+      "dnp": "R30"
+    },
+    "B1_CEM_AUX_assembled": {
+      "fitted": [
+        "R33",
+        "R47"
+      ],
+      "dnp": [
+        "R35",
+        "R46"
+      ]
+    }
+  },
+  "nodes": {
+    "M_RAILS_OK": [
+      "R27.2",
+      "U23.1",
+      "U6.5"
+    ],
+    "M_RESET_READY": [
+      "R69.2",
+      "R72.1",
+      "U23.6",
+      "U3.3"
+    ],
+    "M_TIMER_SET": [
+      "R69.1",
+      "U23.3"
+    ],
+    "M_TIMER_DIV": [
+      "R70.2",
+      "R71.1",
+      "U23.4"
+    ]
+  },
+  "fabrication": {
+    "ipc": {
+      "records": 1025,
+      "by_type": {
+        "via": 350,
+        "smd_pad": 488,
+        "npth": 10,
+        "through_pad": 177
+      },
+      "unique_net_groups": 197,
+      "via_soldermask_codes_verified_against_gerber": {
+        "S3": 350
+      }
+    },
+    "drills": {
+      "NPTH": 10,
+      "PTH": 527
+    },
+    "channels": {
+      "paths": {
+        "M_HOST_TX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.10",
+              "to": "JM1.33",
+              "track_length_mm": 46.6362866,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.6362866,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.11",
+              "to": "JM1.31",
+              "track_length_mm": 46.6362876,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 46.6362876,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-06
+        },
+        "M_HOST_RX": {
+          "netclass": "PCIE100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.7",
+              "to": "JM1.25",
+              "track_length_mm": 47.584452,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    81.1,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    79.25,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                },
+                {
+                  "signal_mm": [
+                    83.0,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    83.801043,
+                    138.597488
+                  ],
+                  "center_spacing_mm": 0.943
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.0522774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.4292258,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.052126,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.8",
+              "to": "JM1.23",
+              "track_length_mm": 47.5844522,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    82.2,
+                    138.1
+                  ],
+                  "ground_mm": [
+                    81.4,
+                    137.6
+                  ],
+                  "center_spacing_mm": 0.9434
+                },
+                {
+                  "signal_mm": [
+                    81.9,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    83.75,
+                    152.25
+                  ],
+                  "center_spacing_mm": 2.1272
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 4.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.0522774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 43.4292259,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.0521259,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH1.4",
+              "to": "JM1.13",
+              "track_length_mm": 40.6362856,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.6362856,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH1.5",
+              "to": "JM1.11",
+              "track_length_mm": 40.6362857,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 40.6362857,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.0,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "C_HOST_TX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.10",
+              "to": "JC1.B14",
+              "track_length_mm": 73.1891916,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    174.6,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    175.919238,
+                    149.919238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.0339654,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4765347,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.11",
+              "to": "JC1.B15",
+              "track_length_mm": 73.1891903,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    175.4,
+                    149.0
+                  ],
+                  "ground_mm": [
+                    176.3,
+                    149.0
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 71.0339641,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4765349,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.3e-06
+        },
+        "C_HOST_RX": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JH2.7",
+              "to": "JC1.A16",
+              "track_length_mm": 49.3789305,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.3789305,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.8",
+              "to": "JC1.A17",
+              "track_length_mm": 49.3789319,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 49.3789319,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.9505,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1.4e-06
+        },
+        "C_CLK": {
+          "netclass": "REFCLK100",
+          "design_width_mm": 0.125,
+          "design_edge_gap_mm": 0.2,
+          "signals": {
+            "P": {
+              "from": "JH2.4",
+              "to": "JC1.A13",
+              "track_length_mm": 42.9328907,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    171.6,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    170.7,
+                    153.3
+                  ],
+                  "center_spacing_mm": 0.9
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.7776645,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4771223,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JH2.5",
+              "to": "JC1.A14",
+              "track_length_mm": 42.9328908,
+              "through_signal_vias": [
+                {
+                  "signal_mm": [
+                    172.4,
+                    153.3
+                  ],
+                  "ground_mm": [
+                    171.080761,
+                    154.219238
+                  ],
+                  "center_spacing_mm": 1.6079
+                }
+              ],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 2.1552262,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 0.5267774,
+                  "outside_launch_gap_mm": 0.0
+                },
+                "B.Cu": {
+                  "length_mm": 40.7776646,
+                  "reference": "In2.Cu",
+                  "raw_centerline_gap_mm": 1.4771223,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 1e-07
+        },
+        "M_USB": {
+          "netclass": "PCIE90",
+          "design_width_mm": 0.143,
+          "design_edge_gap_mm": 0.15,
+          "signals": {
+            "P": {
+              "from": "JU1.3",
+              "to": "JM1.38",
+              "track_length_mm": 31.3808255,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.3808255,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1014076,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            },
+            "N": {
+              "from": "JU1.2",
+              "to": "JM1.36",
+              "track_length_mm": 31.3808261,
+              "through_signal_vias": [],
+              "layers": {
+                "F.Cu": {
+                  "length_mm": 31.3808261,
+                  "reference": "In1.Cu",
+                  "raw_centerline_gap_mm": 1.1014072,
+                  "outside_launch_gap_mm": 0.0
+                }
+              }
+            }
+          },
+          "skew_mm": 5e-07
+        }
+      },
+      "ffc_ground_paths": {
+        "JH1": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              79.25,
+              152.25
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              80.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              82.25,
+              150.05
+            ]
+          },
+          "12": {
+            "length_mm": 1.1,
+            "via_mm": [
+              83.75,
+              152.25
+            ]
+          }
+        },
+        "JH2": {
+          "3": {
+            "length_mm": 1.1,
+            "via_mm": [
+              171.25,
+              150.05
+            ]
+          },
+          "6": {
+            "length_mm": 1.1,
+            "via_mm": [
+              172.75,
+              150.05
+            ]
+          },
+          "9": {
+            "length_mm": 1.1,
+            "via_mm": [
+              174.25,
+              152.25
+            ]
+          },
+          "12": {
+            "length_mm": 1.3179899,
+            "via_mm": [
+              175.919238,
+              149.919238
+            ]
+          }
+        }
+      },
+      "cem_direct_ground_barrels": [
+        "A12",
+        "A18",
+        "B16"
+      ],
+      "refclk_windows": [
+        {
+          "signal": "M_CLK_N",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.5375,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "M_CLK_P",
+          "layer": "F.Cu",
+          "center_mm": [
+            68.8625,
+            143.4
+          ],
+          "aperture_mm": [
+            0.2,
+            0.8
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_N",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            143.8375
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        },
+        {
+          "signal": "C_CLK_P",
+          "layer": "B.Cu",
+          "center_mm": [
+            173.1,
+            144.1625
+          ],
+          "aperture_mm": [
+            0.8,
+            0.2
+          ],
+          "reference_copper_covers_window": true
+        }
+      ],
+      "launch_exclusions_mm": {
+        "signal_via_radius": 0.8,
+        "signal_pad_radius": 1.6
+      }
+    },
+    "probes_mm": {
+      "U23.1": [
+        96.925,
+        161.25,
+        "M_RAILS_OK"
+      ],
+      "U23.2": [
+        96.925,
+        162.2,
+        "GND"
+      ],
+      "U23.3": [
+        96.925,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "U23.4": [
+        99.2,
+        163.15,
+        "M_TIMER_DIV"
+      ],
+      "U23.5": [
+        99.2,
+        162.2,
+        "M_3V3"
+      ],
+      "U23.6": [
+        99.2,
+        161.25,
+        "M_RESET_READY"
+      ],
+      "C31.1": [
+        101.1,
+        162.2,
+        "M_3V3"
+      ],
+      "C31.2": [
+        102.65,
+        162.2,
+        "GND"
+      ],
+      "R69.1": [
+        94.825,
+        163.15,
+        "M_TIMER_SET"
+      ],
+      "R69.2": [
+        93.175,
+        163.15,
+        "M_RESET_READY"
+      ],
+      "R70.1": [
+        101.1,
+        164.025,
+        "M_3V3"
+      ],
+      "R70.2": [
+        101.1,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.1": [
+        102.975,
+        165.675,
+        "M_TIMER_DIV"
+      ],
+      "R71.2": [
+        104.625,
+        165.675,
+        "GND"
+      ],
+      "R72.1": [
+        98.025,
+        158.3,
+        "M_RESET_READY"
+      ],
+      "R72.2": [
+        96.375,
+        158.3,
+        "GND"
+      ],
+      "R27.1": [
+        101.975,
+        156.18,
+        "M_3V3"
+      ],
+      "R27.2": [
+        103.625,
+        156.18,
+        "M_RAILS_OK"
+      ],
+      "R28.1": [
+        103.6,
+        147.475,
+        "M_3V3"
+      ],
+      "R28.2": [
+        103.6,
+        149.125,
+        "M_SENSE_3V3"
+      ],
+      "TP9.1": [
+        116.0,
+        94.0,
+        "M_3V3"
+      ],
+      "TP2.1": [
+        117.0,
+        106.0,
+        "M_PERST_N"
+      ],
+      "TP1.1": [
+        112.0,
+        106.0,
+        "M_PWR_EN"
+      ],
+      "R18.1": [
+        86.075,
+        142.8,
+        "M_PI_PERST_N"
+      ],
+      "U3.3": [
+        88.2625,
+        149.15,
+        "M_RESET_READY"
+      ],
+      "U3.4": [
+        90.5375,
+        149.15,
+        "M_PERST_N"
+      ],
+      "U6.5": [
+        106.25,
+        156.9,
+        "M_RAILS_OK"
+      ]
+    },
+    "new_top_stencil_openings": 16,
+    "total_front_paste": 424,
+    "reset_and_timer_segments": 29,
+    "gerbers": 11
+  },
+  "step": {
+    "count": 133,
+    "laminate": [
+      60.0,
+      -168.0,
+      0.0,
+      210.0,
+      -60.0,
+      1.4942
+    ],
+    "added": {
+      "C31": {
+        "model": "C_0603_1608Metric",
+        "bounds": [
+          101.075,
+          -162.6,
+          1.5792,
+          102.675,
+          -161.8,
+          2.3792
+        ],
+        "nearest_xy_gap_mm": [
+          1.450000000000017,
+          "R70"
+        ]
+      },
+      "R69": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          93.2,
+          -163.55,
+          1.5792,
+          94.8,
+          -162.75,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.8624999999999972,
+          "U23"
+        ]
+      },
+      "R70": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          100.7,
+          -165.65,
+          1.5792,
+          101.5,
+          -164.05,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.3005407529177997,
+          "U23"
+        ]
+      },
+      "R71": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          103.0,
+          -166.075,
+          1.5792,
+          104.6,
+          -165.275,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          1.5,
+          "R70"
+        ]
+      },
+      "R72": {
+        "model": "R_0603_1608Metric",
+        "bounds": [
+          96.4,
+          -158.7,
+          1.5792,
+          98.0,
+          -157.9,
+          2.0292
+        ],
+        "nearest_xy_gap_mm": [
+          2.0500000000000114,
+          "U23"
+        ]
+      },
+      "U23": {
+        "model": "TSOT-23-6",
+        "bounds": [
+          96.6625,
+          -163.65,
+          1.5792,
+          99.4625,
+          -160.75,
+          2.5292
+        ],
+        "nearest_xy_gap_mm": [
+          1.3005407529177997,
+          "R70"
+        ]
+      }
+    }
+  },
+  "probes": {
+    "B1.13": {
+      "R72.1": {
+        "net": "M_RESET_READY",
+        "xy_mm": [
+          98.025,
+          158.3
+        ]
+      },
+      "R27.2": {
+        "net": "M_RAILS_OK",
+        "xy_mm": [
+          103.625,
+          156.18
+        ]
+      },
+      "TP8.1": {
+        "net": "M_3V3_IN",
+        "xy_mm": [
+          111.0,
+          94.0
+        ]
+      },
+      "R18.1": {
+        "net": "M_PI_PERST_N",
+        "xy_mm": [
+          86.075,
+          142.8
+        ]
+      },
+      "R69.2": {
+        "net": "M_RESET_READY",
+        "xy_mm": [
+          93.175,
+          163.15
+        ]
+      },
+      "TP2.1": {
+        "net": "M_PERST_N",
+        "xy_mm": [
+          117.0,
+          106.0
+        ]
+      },
+      "TP3.1": {
+        "net": "M_DET_WAKE",
+        "xy_mm": [
+          122.0,
+          106.0
+        ]
+      },
+      "TP9.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          116.0,
+          94.0
+        ]
+      },
+      "R28.1": {
+        "net": "M_3V3",
+        "xy_mm": [
+          103.6,
+          147.475
+        ]
+      },
+      "TP1.1": {
+        "net": "M_PWR_EN",
+        "xy_mm": [
+          112.0,
+          106.0
+        ]
+      }
+    },
+    "P2C": {
+      "R4.2": {
+        "net": "GND",
+        "xy_mm": [
+          103.88268,
+          108.778
+        ]
+      },
+      "TP3.1": {
+        "net": "DONE",
+        "xy_mm": [
+          101.65,
+          90.8
+        ]
+      },
+      "TP1.1": {
+        "net": "PROGRAM_N",
+        "xy_mm": [
+          102.55,
+          108.53
+        ]
+      },
+      "TP10.1": {
+        "net": "RAMP_2V5",
+        "xy_mm": [
+          101.65,
+          105.85
+        ]
+      },
+      "U7.4": {
+        "net": "PERST_BIAS",
+        "xy_mm": [
+          104.31,
+          110.05
+        ]
+      },
+      "U7.5": {
+        "net": "PERST_1V8_N",
+        "xy_mm": [
+          102.41,
+          110.05
+        ]
+      },
+      "TP2.1": {
+        "net": "INIT_N",
+        "xy_mm": [
+          101.65,
+          88.65
+        ]
+      },
+      "R5.1": {
+        "net": "PERST_N",
+        "xy_mm": [
+          105.025,
+          106.83
+        ]
+      },
+      "R5.2": {
+        "net": "PERST_BIAS",
+        "xy_mm": [
+          105.025,
+          107.85
+        ]
+      },
+      "Q1.3": {
+        "net": "CLKREQ_N",
+        "xy_mm": [
+          105.6,
+          115.36
+        ]
+      }
+    }
+  },
+  "mesh": {
+    "targets": [
+      [
+        "JM1",
+        "2"
+      ],
+      [
+        "JM1",
+        "24"
+      ],
+      [
+        "JM1",
+        "39"
+      ],
+      [
+        "JM1",
+        "41"
+      ],
+      [
+        "JM1",
+        "52"
+      ],
+      [
+        "R12",
+        "1"
+      ],
+      [
+        "U6",
+        "4"
+      ],
+      [
+        "U3",
+        "5"
+      ],
+      [
+        "U23",
+        "5"
+      ]
+    ],
+    "local_ports_A": [
+      0.002,
+      0.002,
+      0.001,
+      0.001
+    ],
+    "meshes": {
+      "0.08": {
+        "JP1_to_R7_mOhm": 3.7566142061282344,
+        "R7_to_JM1_mOhm": [
+          [
+            46.155088302543916,
+            35.546349056297984,
+            27.33542494070035,
+            27.05542319201827,
+            22.61081684907741,
+            0.0,
+            29.635129503423858,
+            29.635129488151524,
+            29.635129503517103
+          ],
+          [
+            35.546349056311115,
+            36.0600470292002,
+            27.33542492426311,
+            27.055423175749418,
+            22.61081683548165,
+            0.0,
+            29.635129485602455,
+            29.635129470332096,
+            29.635129485696513
+          ],
+          [
+            27.335424940705657,
+            27.33542492426816,
+            27.335425281547238,
+            27.055423529373638,
+            22.61081713101634,
+            0.0,
+            27.335424940609585,
+            27.33542492653569,
+            27.335424940701152
+          ],
+          [
+            27.055423192023387,
+            27.055423175754253,
+            27.055423529373662,
+            27.05542357323732,
+            22.61081716767419,
+            0.0,
+            27.055423191928295,
+            27.055423177998556,
+            27.05542319201893
+          ],
+          [
+            22.61081684908531,
+            22.61081683548884,
+            22.610817131016407,
+            22.61081716767425,
+            22.61081777663455,
+            0.0,
+            22.610816849005847,
+            22.610816837364446,
+            22.610816849081584
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            15.655080421770391,
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            29.635129503419282,
+            29.63512948559891,
+            27.335424940608945,
+            27.055423191927762,
+            22.610816849005378,
+            0.0,
+            163.32477509799224,
+            85.07502232380763,
+            153.43869577125682
+          ],
+          [
+            29.635129488161773,
+            29.635129470341372,
+            27.335424926535495,
+            27.055423177998325,
+            22.6108168373643,
+            0.0,
+            85.07502232380965,
+            95.3241843984342,
+            85.07502232409466
+          ],
+          [
+            29.635129503517888,
+            29.63512948569829,
+            27.335424940700236,
+            27.055423192018353,
+            22.610816849080603,
+            -0.0,
+            153.438695771254,
+            85.07502232409287,
+            177.53747004230115
+          ]
+        ],
+        "sense_mOhm": {
+          "R28.1": [
+            29.635129498005558,
+            29.63512948018534,
+            27.335424935615105,
+            27.055423186985234,
+            22.610816844874723,
+            0.0,
+            126.30807649944292,
+            85.07502230826579,
+            126.30807649986575
+          ],
+          "TP9.1": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "max_residual_A": 5.504261935129762e-08
+      },
+      "0.02": {
+        "JP1_to_R7_mOhm": 3.7529924418374816,
+        "R7_to_JM1_mOhm": [
+          [
+            45.93834188529309,
+            35.319919950177216,
+            27.190192916760008,
+            26.91019114949475,
+            22.406024706276753,
+            0.0,
+            29.36368802481,
+            29.363688003773856,
+            29.36368802507596
+          ],
+          [
+            35.31991995021687,
+            35.70345995706263,
+            27.190192893980644,
+            26.91019112694953,
+            22.406024687502743,
+            0.0,
+            29.363688000206437,
+            29.363687979172095,
+            29.363688000476355
+          ],
+          [
+            27.190192916738333,
+            27.190192893957036,
+            27.19019307717062,
+            26.910191308258078,
+            22.40602483849342,
+            0.0,
+            27.190192904946414,
+            27.190192885448816,
+            27.190192905151626
+          ],
+          [
+            26.910191149477896,
+            26.91019112693119,
+            26.910191308258064,
+            26.91019133555274,
+            22.406024861219553,
+            0.0,
+            26.910191137807406,
+            26.910191118510596,
+            26.9101911380105
+          ],
+          [
+            22.406024706289514,
+            22.40602468751664,
+            22.40602483849343,
+            22.406024861219585,
+            22.406025253122174,
+            0.0,
+            22.406024696572416,
+            22.40602468050546,
+            22.40602469674151
+          ],
+          [
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            -0.0,
+            15.470230982093936,
+            -0.0,
+            -0.0,
+            -0.0
+          ],
+          [
+            29.36368802482392,
+            29.363688000221284,
+            27.190192904946844,
+            26.91019113780772,
+            22.406024696572306,
+            -0.0,
+            163.50138673120574,
+            84.99725443051112,
+            153.51398867543185
+          ],
+          [
+            29.363688003767187,
+            29.363687979165732,
+            27.190192885448226,
+            26.91019111850925,
+            22.406024680504235,
+            0.0,
+            84.99725443051028,
+            95.32332445274758,
+            84.99725443114886
+          ],
+          [
+            29.363688025045228,
+            29.36368800044275,
+            27.19019290515174,
+            26.910191138010628,
+            22.40602469674164,
+            0.0,
+            153.5139886754387,
+            84.99725443115224,
+            177.6873628405018
+          ]
+        ],
+        "sense_mOhm": {
+          "R28.1": [
+            29.36368801891559,
+            29.36368799431329,
+            27.190192899475583,
+            26.91019113239355,
+            22.406024692064147,
+            0.0,
+            126.28234979815117,
+            84.99725441340532,
+            126.28234979910278
+          ],
+          "TP9.1": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "max_residual_A": 1.9073486328125e-06
+      }
+    },
+    "ground": {
+      "0.25": {
+        "4": {
+          "plane_mOhm": 1.8663064563601044,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.587067375166592
+        },
+        "9": {
+          "plane_mOhm": 1.9275079476391832,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.678869612085212
+        },
+        "15": {
+          "plane_mOhm": 1.8743403316567984,
+          "escape_mOhm": 3.827595115187839,
+          "allowance_mOhm": 6.639105612673037
+        },
+        "18": {
+          "plane_mOhm": 1.8196729354549397,
+          "escape_mOhm": 3.827595283419912,
+          "allowance_mOhm": 6.5571046866023215
+        },
+        "21": {
+          "plane_mOhm": 1.9075653471691585,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.648955711380173
+        },
+        "26": {
+          "plane_mOhm": 1.7613660139412444,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.429656711538303
+        },
+        "27": {
+          "plane_mOhm": 1.9045448652459103,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.6444249884953
+        },
+        "29": {
+          "plane_mOhm": 1.844921658525392,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.554990178414524
+        },
+        "34": {
+          "plane_mOhm": 1.737858769478435,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.394395844844087
+        },
+        "35": {
+          "plane_mOhm": 1.8234362032635159,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.52276199552171
+        },
+        "37": {
+          "plane_mOhm": 1.8308911790097555,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.533944459141068
+        },
+        "40": {
+          "plane_mOhm": 1.7279858684408849,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.379586493287762
+        },
+        "43": {
+          "plane_mOhm": 1.8201243605831108,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.517794231501101
+        },
+        "50": {
+          "plane_mOhm": 1.723628037307186,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.373049746587215
+        }
+      },
+      "0.2": {
+        "4": {
+          "plane_mOhm": 1.7823606330213175,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.461148640158413
+        },
+        "9": {
+          "plane_mOhm": 1.8421620656712328,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.550850789133285
+        },
+        "15": {
+          "plane_mOhm": 1.794761006418541,
+          "escape_mOhm": 3.827595115187839,
+          "allowance_mOhm": 6.519736624815651
+        },
+        "18": {
+          "plane_mOhm": 1.712524170725529,
+          "escape_mOhm": 3.827595283419912,
+          "allowance_mOhm": 6.396381539508205
+        },
+        "21": {
+          "plane_mOhm": 1.8264109898819376,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.527224175449343
+        },
+        "26": {
+          "plane_mOhm": 1.6763662077909938,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.302157002312926
+        },
+        "27": {
+          "plane_mOhm": 1.803438080952441,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.492764812055096
+        },
+        "29": {
+          "plane_mOhm": 1.7580554834160194,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.424690915750466
+        },
+        "34": {
+          "plane_mOhm": 1.6532146463067539,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.267429660086567
+        },
+        "35": {
+          "plane_mOhm": 1.7335759573575764,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.3879716266628
+        },
+        "37": {
+          "plane_mOhm": 1.7298389646788639,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.38236613764473
+        },
+        "40": {
+          "plane_mOhm": 1.6410302673177224,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.249153091603018
+        },
+        "43": {
+          "plane_mOhm": 1.7203728973153842,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.368167036599512
+        },
+        "50": {
+          "plane_mOhm": 1.6357244455335,
+          "escape_mOhm": 5.7876076906264355,
+          "allowance_mOhm": 8.241194358926686
+        }
+      }
+    },
+    "metal": {
+      "rho": 1.9950128e-08,
+      "outer_um": 30,
+      "inner_um": 13,
+      "wall_um": 20
+    },
+    "shunt_ohm": 0.010676250000000002,
+    "ground_budget_mOhm": 8.678869612085212
+  },
+  "power": {
+    "cases": {
+      "bench_dc": {
+        "rails": [
+          1.1369381739346247,
+          1.8771212527144079,
+          2.5888873253153992
+        ],
+        "source_V": 3.3165,
+        "contact_ohm": 0.075,
+        "other_ohm": 0,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 231.34295317763002,
+              "peak_contact_mA": 65.24613731339042,
+              "nt8_V": 3.2097622858657826,
+              "U5_in_V": 3.206335165728421,
+              "recover_mV": 370.8718183054738,
+              "hold_mV": 439.4084949147197,
+              "min_rise_us": 169.35778246261182
+            },
+            "CORE": {
+              "mA": 466.61881225356,
+              "peak_contact_mA": 133.15498963040247,
+              "nt8_V": 3.1401559084157853,
+              "U5_in_V": 3.1314540477571926,
+              "recover_mV": 301.2654408554765,
+              "hold_mV": 369.8021174647224,
+              "min_rise_us": 540.7843677676283
+            },
+            "U5": {
+              "mA": 393.52647953610676,
+              "peak_contact_mA": 112.05798270623033,
+              "nt8_V": 3.1617802847561585,
+              "U5_in_V": 3.1536547415131317,
+              "recover_mV": 322.8898171958497,
+              "hold_mV": 391.42649380509556,
+              "min_rise_us": 308.0130394315347
+            },
+            "U46": {
+              "mA": 483.4833053511417,
+              "peak_contact_mA": 138.02267293485633,
+              "nt8_V": 3.1351665452005646,
+              "U5_in_V": 3.1243408074091747,
+              "recover_mV": 296.27607764025583,
+              "hold_mV": 364.8127542495017,
+              "min_rise_us": 1250.60812253505
+            },
+            "steady": {
+              "mA": 444.7240695752383,
+              "peak_contact_mA": 126.83540013702702,
+              "nt8_V": 3.146633471437253,
+              "U5_in_V": 3.1369710825912063,
+              "recover_mV": 307.74300387694404,
+              "hold_mV": 376.27968048618993
+            },
+            "overlaps_mA": {
+              "IO+CORE": 566.45941208944,
+              "CORE+U5": 565.4555943709513,
+              "U5+U46": 582.4560087665219
+            },
+            "core_limit_mA": 331.9877339992672
+          },
+          "0.02": {
+            "IO": {
+              "mA": 231.34137408677805,
+              "peak_contact_mA": 65.3074447136717,
+              "nt8_V": 3.2097815798513443,
+              "U5_in_V": 3.2063372745013945,
+              "recover_mV": 370.8911122910355,
+              "hold_mV": 439.42778890028137,
+              "min_rise_us": 169.35374598251656
+            },
+            "CORE": {
+              "mA": 466.6145499016472,
+              "peak_contact_mA": 133.27945511847219,
+              "nt8_V": 3.1401948350590416,
+              "U5_in_V": 3.1314379655204325,
+              "recover_mV": 301.30436749873286,
+              "hold_mV": 369.84104410797875,
+              "min_rise_us": 540.7711405190638
+            },
+            "U5": {
+              "mA": 393.525744584336,
+              "peak_contact_mA": 112.16360534811031,
+              "nt8_V": 3.1618123154534117,
+              "U5_in_V": 3.1536379409312487,
+              "recover_mV": 322.9218478931029,
+              "hold_mV": 391.4585245023488,
+              "min_rise_us": 308.01414110464975
+            },
+            "U46": {
+              "mA": 483.4838168525768,
+              "peak_contact_mA": 138.15310033849593,
+              "nt8_V": 3.135205410280356,
+              "U5_in_V": 3.124315115985183,
+              "recover_mV": 296.31494272004716,
+              "hold_mV": 364.85161932929304,
+              "min_rise_us": 1250.6257537868803
+            },
+            "steady": {
+              "mA": 444.72397702557436,
+              "peak_contact_mA": 126.95512068406012,
+              "nt8_V": 3.146669411637893,
+              "U5_in_V": 3.13694924337885,
+              "recover_mV": 307.7789440775841,
+              "hold_mV": 376.31562068682996
+            },
+            "overlaps_mA": {
+              "IO+CORE": 566.4535453466084,
+              "CORE+U5": 565.4526168112707,
+              "U5+U46": 582.458542076319
+            },
+            "core_limit_mA": 331.9868994760327
+          }
+        },
+        "min_rise_us": {
+          "IO": 170,
+          "CORE": 541,
+          "U5": 309,
+          "U46": 1251
+        },
+        "core_limit_mA": 331.9868994760327,
+        "peak_mA": 483.4838168525768,
+        "R7_upper_mA": 487.9234340226903
+      },
+      "bench_max_low": {
+        "rails": [
+          1.155,
+          1.89,
+          2.625
+        ],
+        "source_V": 3.3165,
+        "contact_ohm": 0.075,
+        "other_ohm": 0,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 233.22716742636808,
+              "peak_contact_mA": 65.78998753097636,
+              "nt8_V": 3.209204841152683,
+              "U5_in_V": 3.2057487553061046,
+              "recover_mV": 370.314373592374,
+              "hold_mV": 438.8510502016199,
+              "min_rise_us": 171.97692916961387
+            },
+            "CORE": {
+              "mA": 475.4136652693907,
+              "peak_contact_mA": 135.6934922075374,
+              "nt8_V": 3.1375539496599436,
+              "U5_in_V": 3.1286755367664285,
+              "recover_mV": 298.66348209963485,
+              "hold_mV": 367.20015870888074,
+              "min_rise_us": 567.4372377688998
+            },
+            "U5": {
+              "mA": 399.47563748600146,
+              "peak_contact_mA": 113.77511803076695,
+              "nt8_V": 3.1600202257633754,
+              "U5_in_V": 3.1517499428894378,
+              "recover_mV": 321.1297582030666,
+              "hold_mV": 389.6664348123125,
+              "min_rise_us": 321.97496053995553
+            },
+            "U46": {
+              "mA": 489.9813982373545,
+              "peak_contact_mA": 139.89825010577908,
+              "nt8_V": 3.13324408322593,
+              "U5_in_V": 3.1222574774321328,
+              "recover_mV": 294.3536156656213,
+              "hold_mV": 362.8902922748672,
+              "min_rise_us": 1438.2480949047022
+            },
+            "steady": {
+              "mA": 450.0826280764328,
+              "peak_contact_mA": 128.382067777808,
+              "nt8_V": 3.1450481411096853,
+              "U5_in_V": 3.135258933367143,
+              "recover_mV": 306.15767354937657,
+              "hold_mV": 374.69435015862246
+            },
+            "overlaps_mA": {
+              "IO+CORE": 576.8343216345013,
+              "CORE+U5": 577.2473569374132,
+              "U5+U46": 591.9121546988072
+            },
+            "core_limit_mA": 319.93299098685384
+          },
+          "0.02": {
+            "IO": {
+              "mA": 233.22555830822535,
+              "peak_contact_mA": 65.85179826805035,
+              "nt8_V": 3.2092242948927314,
+              "U5_in_V": 3.205750887586491,
+              "recover_mV": 370.33382733242263,
+              "hold_mV": 438.8705039416685,
+              "min_rise_us": 171.9728236668743
+            },
+            "CORE": {
+              "mA": 475.4092124532798,
+              "peak_contact_mA": 135.82029256156713,
+              "nt8_V": 3.137593636859503,
+              "U5_in_V": 3.128659061689034,
+              "recover_mV": 298.7031692991944,
+              "hold_mV": 367.2398459084403,
+              "min_rise_us": 567.4231463926843
+            },
+            "U5": {
+              "mA": 399.4749056369217,
+              "peak_contact_mA": 113.88235817900839,
+              "nt8_V": 3.160052731905137,
+              "U5_in_V": 3.15173274103105,
+              "recover_mV": 321.16226434482803,
+              "hold_mV": 389.6989409540739,
+              "min_rise_us": 321.97600842919195
+            },
+            "U46": {
+              "mA": 489.98194657219244,
+              "peak_contact_mA": 140.03045392707935,
+              "nt8_V": 3.133283457728095,
+              "U5_in_V": 3.122231323678544,
+              "recover_mV": 294.39299016778625,
+              "hold_mV": 362.92966677703214,
+              "min_rise_us": 1438.2684036972933
+            },
+            "steady": {
+              "mA": 450.0825437045435,
+              "peak_contact_mA": 128.50324680934486,
+              "nt8_V": 3.145084507963114,
+              "U5_in_V": 3.1352367478767538,
+              "recover_mV": 306.19404040280523,
+              "hold_mV": 374.7307170120511
+            },
+            "overlaps_mA": {
+              "IO+CORE": 576.8282132942874,
+              "CORE+U5": 577.244261278718,
+              "U5+U46": 591.9148295149388
+            },
+            "core_limit_mA": 319.932048371993
+          }
+        },
+        "min_rise_us": {
+          "IO": 172,
+          "CORE": 568,
+          "U5": 322,
+          "U46": 1439
+        },
+        "core_limit_mA": 319.932048371993,
+        "peak_mA": 489.98194657219244,
+        "R7_upper_mA": 494.454217660495
+      },
+      "bench_max_controlled": {
+        "rails": [
+          1.155,
+          1.89,
+          2.625
+        ],
+        "source_V": 3.361575,
+        "contact_ohm": 0.075,
+        "other_ohm": 0,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 230.0463825494729,
+              "peak_contact_mA": 64.87190162405146,
+              "nt8_V": 3.2552215632979427,
+              "U5_in_V": 3.2518144613761404,
+              "recover_mV": 416.33109573763386,
+              "hold_mV": 484.8677723468798,
+              "min_rise_us": 168.61339206807318
+            },
+            "CORE": {
+              "mA": 468.468504087696,
+              "peak_contact_mA": 133.68887547015532,
+              "nt8_V": 3.1846843948414363,
+              "U5_in_V": 3.1759381544174965,
+              "recover_mV": 345.79392728112754,
+              "hold_mV": 414.3306038903734,
+              "min_rise_us": 547.0395646290856
+            },
+            "U5": {
+              "mA": 393.75155211361306,
+              "peak_contact_mA": 112.12294653416626,
+              "nt8_V": 3.2067894051375307,
+              "U5_in_V": 3.1986403214336776,
+              "recover_mV": 367.898937577222,
+              "hold_mV": 436.4356141864679,
+              "min_rise_us": 310.3851325809957
+            },
+            "U46": {
+              "mA": 482.7969242424649,
+              "peak_contact_mA": 137.8245593097467,
+              "nt8_V": 3.1804453311673617,
+              "U5_in_V": 3.1696228172052274,
+              "recover_mV": 341.55486360705294,
+              "hold_mV": 410.0915402162988,
+              "min_rise_us": 1237.8003613324838
+            },
+            "steady": {
+              "mA": 443.54885319557786,
+              "peak_contact_mA": 126.49619153364397,
+              "nt8_V": 3.192056874099466,
+              "U5_in_V": 3.182412647545595,
+              "recover_mV": 353.1664065391574,
+              "hold_mV": 421.70308314840327
+            },
+            "overlaps_mA": {
+              "IO+CORE": 568.2016516498252,
+              "CORE+U5": 568.604139414187,
+              "U5+U46": 583.0138742278963
+            },
+            "core_limit_mA": 333.2287230179645
+          },
+          "0.02": {
+            "IO": {
+              "mA": 230.04484083520674,
+              "peak_contact_mA": 64.93286749567504,
+              "nt8_V": 3.2552407428596632,
+              "U5_in_V": 3.2518165643087404,
+              "recover_mV": 416.35027529935445,
+              "hold_mV": 484.8869519086004,
+              "min_rise_us": 168.6094380565919
+            },
+            "CORE": {
+              "mA": 468.4642510269487,
+              "peak_contact_mA": 133.81384627334697,
+              "nt8_V": 3.184723467306736,
+              "U5_in_V": 3.1759218981829127,
+              "recover_mV": 345.83299974642716,
+              "hold_mV": 414.36967635567305,
+              "min_rise_us": 547.0264072995634
+            },
+            "U5": {
+              "mA": 393.7508508272088,
+              "peak_contact_mA": 112.22864006288279,
+              "nt8_V": 3.206821444357975,
+              "U5_in_V": 3.198623381033999,
+              "recover_mV": 367.93097679766623,
+              "hold_mV": 436.4676534069121,
+              "min_rise_us": 310.3862665244378
+            },
+            "U46": {
+              "mA": 482.7974449794778,
+              "peak_contact_mA": 137.9548028660439,
+              "nt8_V": 3.1804841390182714,
+              "U5_in_V": 3.1695970765707733,
+              "recover_mV": 341.59367145796267,
+              "hold_mV": 410.13034806720856,
+              "min_rise_us": 1237.817859917413
+            },
+            "steady": {
+              "mA": 443.5487703160205,
+              "peak_contact_mA": 126.61559552394394,
+              "nt8_V": 3.192092717798571,
+              "U5_in_V": 3.1823908065700373,
+              "recover_mV": 353.2022502382622,
+              "hold_mV": 421.7389268475081
+            },
+            "overlaps_mA": {
+              "IO+CORE": 568.1958253533697,
+              "CORE+U5": 568.6011852607288,
+              "U5+U46": 583.0164200664954
+            },
+            "core_limit_mA": 333.2278763875365
+          }
+        },
+        "min_rise_us": {
+          "IO": 169,
+          "CORE": 548,
+          "U5": 311,
+          "U46": 1238
+        },
+        "core_limit_mA": 333.2278763875365,
+        "peak_mA": 482.7974449794778,
+        "R7_upper_mA": 487.2336130447013
+      },
+      "X61_3pin_dc": {
+        "rails": [
+          1.1369381739346247,
+          1.8771212527144079,
+          2.5888873253153992
+        ],
+        "source_V": 3.003,
+        "contact_ohm": 0.05,
+        "other_ohm": 0,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 247.50542933530014,
+              "peak_contact_mA": 105.03560614397253,
+              "nt8_V": 2.9198535597512785,
+              "U5_in_V": 2.9160851257106035,
+              "recover_mV": 80.96309219096972,
+              "hold_mV": 149.4997688002156
+            },
+            "CORE": {
+              "mA": 503.0986432664314,
+              "peak_contact_mA": 213.50348187357122,
+              "nt8_V": 2.875121907637263,
+              "U5_in_V": 2.865612443295248,
+              "recover_mV": 36.2314400769544,
+              "hold_mV": 104.7681166862003
+            },
+            "U5": {
+              "mA": 424.0517585483438,
+              "peak_contact_mA": 179.95780381529661,
+              "nt8_V": 2.888955993494174,
+              "U5_in_V": 2.880058833551129,
+              "recover_mV": 50.06552593386544,
+              "hold_mV": 118.60220254311133
+            },
+            "U46": {
+              "mA": 521.2933557486679,
+              "peak_contact_mA": 221.2248989726604,
+              "nt8_V": 2.8719376297839827,
+              "U5_in_V": 2.8601123765143073,
+              "recover_mV": 33.047162223673936,
+              "hold_mV": 101.58383883291984
+            },
+            "steady": {
+              "mA": 479.45696172326757,
+              "peak_contact_mA": 203.4704965050567,
+              "nt8_V": 2.8792594656688664,
+              "U5_in_V": 2.868693930103436,
+              "recover_mV": 40.368998108557605,
+              "hold_mV": 108.9056747178035
+            },
+            "overlaps_mA": {
+              "IO+CORE": 610.4875467481555,
+              "CORE+U5": 609.4336398645651,
+              "U5+U46": 627.6875508213261
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.9537950006688782,
+                "TP7_V": 2.953795000668879,
+                "input_mA": 53.56655327050313,
+                "margin_mV": 114.90453310856941,
+                "source_for_NT8_V": 2.8884575716685505,
+                "U2_in_V": 2.957449252990076,
+                "slot_priority_margin_mV": 220.87501061303794
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.9198535597512785,
+                "TP7_V": 2.9198535597512834,
+                "input_mA": 247.50542933530014,
+                "margin_mV": 149.49976880021555,
+                "source_for_NT8_V": 2.8558220345992593,
+                "U2_in_V": 2.9372556892206343,
+                "slot_priority_margin_mV": 214.2760164512252
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.875121907637263,
+                "TP7_V": 2.875121907637273,
+                "input_mA": 503.0986432664314,
+                "margin_mV": 104.76811668620023,
+                "source_for_NT8_V": 2.901569150900469,
+                "U2_in_V": 2.910642469791485,
+                "slot_priority_margin_mV": 205.57916226317107
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.888955993494174,
+                "TP7_V": 2.888955993494182,
+                "input_mA": 424.0517585483438,
+                "margin_mV": 118.60220254311128,
+                "source_for_NT8_V": 2.8875749281374734,
+                "U2_in_V": 2.9188730955418225,
+                "slot_priority_margin_mV": 208.26882377585275
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8719376297839827,
+                "TP7_V": 2.8719376297839925,
+                "input_mA": 521.2933557486679,
+                "margin_mV": 101.58383883291977,
+                "source_for_NT8_V": 2.904770986922085,
+                "U2_in_V": 2.9087479755351917,
+                "slot_priority_margin_mV": 204.96006616504746
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8792594656688664,
+                "TP7_V": 2.8792594656688757,
+                "input_mA": 479.45696172326757,
+                "margin_mV": 108.90567471780344,
+                "source_for_NT8_V": 2.897398370015435,
+                "U2_in_V": 2.9131041206659556,
+                "slot_priority_margin_mV": 206.3835977721542
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 85.97385749980064,
+              "CORE+U5": 86.1583030360818,
+              "U5+U46": 82.96366398232465
+            }
+          },
+          "0.02": {
+            "IO": {
+              "mA": 247.50688104310453,
+              "peak_contact_mA": 104.97714236578081,
+              "nt8_V": 2.919832528361778,
+              "U5_in_V": 2.9160451480910017,
+              "recover_mV": 80.94206080146911,
+              "hold_mV": 149.47873741071498
+            },
+            "CORE": {
+              "mA": 503.10821718495237,
+              "peak_contact_mA": 213.38745298002738,
+              "nt8_V": 2.8750780359983255,
+              "U5_in_V": 2.8655081848615276,
+              "recover_mV": 36.18756843801669,
+              "hold_mV": 104.72424504726258
+            },
+            "U5": {
+              "mA": 424.06139953300635,
+              "peak_contact_mA": 179.86067184473833,
+              "nt8_V": 2.8889187340638287,
+              "U5_in_V": 2.8799678812080987,
+              "recover_mV": 50.028266503519944,
+              "hold_mV": 118.56494311276585
+            },
+            "U46": {
+              "mA": 521.3102326204687,
+              "peak_contact_mA": 221.10762446643363,
+              "nt8_V": 2.8718909547870695,
+              "U5_in_V": 2.8599948057675535,
+              "recover_mV": 33.0004872267607,
+              "hold_mV": 101.5371638360066
+            },
+            "steady": {
+              "mA": 479.4704855217326,
+              "peak_contact_mA": 203.36178617207398,
+              "nt8_V": 2.879216883562758,
+              "U5_in_V": 2.868587860420063,
+              "recover_mV": 40.3264160024493,
+              "hold_mV": 108.86309261169521
+            },
+            "overlaps_mA": {
+              "IO+CORE": 610.5025700128145,
+              "CORE+U5": 609.4522721691076,
+              "U5+U46": 627.7146375315277
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.9537904542991327,
+                "TP7_V": 2.9537904542991336,
+                "input_mA": 53.56667155855381,
+                "margin_mV": 114.89998673882384,
+                "source_for_NT8_V": 2.888462278945371,
+                "U2_in_V": 2.9574437360736545,
+                "slot_priority_margin_mV": 220.8794969956629
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.919832528361778,
+                "TP7_V": 2.919832528361782,
+                "input_mA": 247.50688104310453,
+                "margin_mV": 149.47873741071493,
+                "source_for_NT8_V": 2.8558438587700943,
+                "U2_in_V": 2.937229906979707,
+                "slot_priority_margin_mV": 214.29671102287395
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8750780359983255,
+                "TP7_V": 2.875078035998333,
+                "input_mA": 503.10821718495237,
+                "margin_mV": 104.72424504726251,
+                "source_for_NT8_V": 2.9016133134020494,
+                "U2_in_V": 2.9105893163632097,
+                "slot_priority_margin_mV": 205.6210016655795
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8889187340638287,
+                "TP7_V": 2.888918734063835,
+                "input_mA": 424.06139953300635,
+                "margin_mV": 118.56494311276577,
+                "source_for_NT8_V": 2.887612850801088,
+                "U2_in_V": 2.9188281383521284,
+                "slot_priority_margin_mV": 208.30403621429826
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8718909547870695,
+                "TP7_V": 2.8718909547870775,
+                "input_mA": 521.3102326204687,
+                "margin_mV": 101.53716383600653,
+                "source_for_NT8_V": 2.9048179509351026,
+                "U2_in_V": 2.9086921727530384,
+                "slot_priority_margin_mV": 205.00318253357054
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.879216883562758,
+                "TP7_V": 2.8792168835627656,
+                "input_mA": 479.4704855217326,
+                "margin_mV": 108.86309261169514,
+                "source_for_NT8_V": 2.8974414307158436,
+                "U2_in_V": 2.913053009009922,
+                "slot_priority_margin_mV": 206.42332176637092
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 85.92003278296419,
+              "CORE+U5": 86.10393470976747,
+              "U5+U46": 82.90628572220989
+            }
+          }
+        }
+      },
+      "X61_3pin_loss": {
+        "rails": [
+          1.1369381739346247,
+          1.8771212527144079,
+          2.5888873253153992
+        ],
+        "source_V": 3.003,
+        "contact_ohm": 0.1,
+        "other_ohm": 0.1,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 250.0291866045481,
+              "peak_contact_mA": 95.96384060008945,
+              "nt8_V": 2.8901407929313874,
+              "U5_in_V": 2.886333490738007,
+              "recover_mV": 51.2503253710786,
+              "hold_mV": 119.7870019803245
+            },
+            "CORE": {
+              "mA": 514.2305162490675,
+              "peak_contact_mA": 197.3670992701998,
+              "nt8_V": 2.812972350732005,
+              "U5_in_V": 2.8032512435738552,
+              "recover_mV": -25.918116828303738,
+              "hold_mV": 42.61855978094215
+            },
+            "U5": {
+              "mA": 431.8030847890329,
+              "peak_contact_mA": 165.7305811455528,
+              "nt8_V": 2.837047925301591,
+              "U5_in_V": 2.8279870060687022,
+              "recover_mV": -1.842542258717762,
+              "hold_mV": 66.69413435052813
+            },
+            "U46": {
+              "mA": 533.3018727251734,
+              "peak_contact_mA": 204.6868871627835,
+              "nt8_V": 2.8074019483202703,
+              "U5_in_V": 2.7953027044539485,
+              "recover_mV": -31.488519240038418,
+              "hold_mV": 37.04815736920747
+            },
+            "steady": {
+              "mA": 489.5069501580387,
+              "peak_contact_mA": 187.87793367459372,
+              "nt8_V": 2.820193661875851,
+              "U5_in_V": 2.809405280018476,
+              "recover_mV": -18.696805684457573,
+              "hold_mV": 49.839870924788315
+            },
+            "overlaps_mA": {
+              "IO+CORE": 627.3251421758462,
+              "CORE+U5": 626.2171514581106,
+              "U5+U46": 645.586848338332
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.947492197691485,
+                "TP7_V": 2.947492197691486,
+                "input_mA": 53.67520440970753,
+                "margin_mV": 108.60173013117614,
+                "source_for_NT8_V": 2.8949692886089897,
+                "U2_in_V": 2.951154266998911,
+                "slot_priority_margin_mV": 214.5876407610583
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8901407929313874,
+                "TP7_V": 2.890140792931392,
+                "input_mA": 250.0291866045481,
+                "margin_mV": 119.78700198032443,
+                "source_for_NT8_V": 2.8863482723012566,
+                "U2_in_V": 2.9077223783731974,
+                "slot_priority_margin_mV": 184.91961388829515
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.812972350732005,
+                "TP7_V": 2.8129723507320152,
+                "input_mA": 514.2305162490675,
+                "margin_mV": 42.61855978094209,
+                "source_for_NT8_V": 2.962697134329937,
+                "U2_in_V": 2.8492832135769373,
+                "slot_priority_margin_mV": 145.00021902756143
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.837047925301591,
+                "TP7_V": 2.8370479253015994,
+                "input_mA": 431.8030847890329,
+                "margin_mV": 66.69413435052806,
+                "source_for_NT8_V": 2.939341717190109,
+                "U2_in_V": 2.8675154846154918,
+                "slot_priority_margin_mV": 157.4545590122862
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8074019483202703,
+                "TP7_V": 2.807401948320281,
+                "input_mA": 533.3018727251734,
+                "margin_mV": 37.048157369207416,
+                "source_for_NT8_V": 2.968040783540345,
+                "U2_in_V": 2.845064786116731,
+                "slot_priority_margin_mV": 142.1186400032477
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.820193661875851,
+                "TP7_V": 2.820193661875861,
+                "input_mA": 489.5069501580387,
+                "margin_mV": 49.83987092478826,
+                "source_for_NT8_V": 2.955736381444149,
+                "U2_in_V": 2.854751863394441,
+                "slot_priority_margin_mV": 148.73581641642053
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 9.585634074078596,
+              "CORE+U5": 9.909258525573849,
+              "U5+U46": 4.251713505789633
+            }
+          },
+          "0.02": {
+            "IO": {
+              "mA": 250.03071562888206,
+              "peak_contact_mA": 95.92762924746663,
+              "nt8_V": 2.890119172920698,
+              "U5_in_V": 2.8862927280983692,
+              "recover_mV": 51.22870536038932,
+              "hold_mV": 119.76538196963523
+            },
+            "CORE": {
+              "mA": 514.2410640105207,
+              "peak_contact_mA": 197.29546431184778,
+              "nt8_V": 2.8129257612047773,
+              "U5_in_V": 2.8031429086219815,
+              "recover_mV": -25.96470635553143,
+              "hold_mV": 42.57197025371446
+            },
+            "U5": {
+              "mA": 431.8135188904963,
+              "peak_contact_mA": 165.67103381672058,
+              "nt8_V": 2.837008337095018,
+              "U5_in_V": 2.8278927230256734,
+              "recover_mV": -1.8821304652906667,
+              "hold_mV": 66.65454614395523
+            },
+            "U46": {
+              "mA": 533.3204867282333,
+              "peak_contact_mA": 204.6155401038038,
+              "nt8_V": 2.8073513899116667,
+              "U5_in_V": 2.795179575445128,
+              "recover_mV": -31.539077648642103,
+              "hold_mV": 36.99759896060379
+            },
+            "steady": {
+              "mA": 489.5217424272247,
+              "peak_contact_mA": 187.81156586310297,
+              "nt8_V": 2.8201479223028354,
+              "U5_in_V": 2.809294690907234,
+              "recover_mV": -18.742545257473363,
+              "hold_mV": 49.79413135177253
+            },
+            "overlaps_mA": {
+              "IO+CORE": 627.3420636888859,
+              "CORE+U5": 626.2381080480576,
+              "U5+U46": 645.6173956515745
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.9474875882533302,
+                "TP7_V": 2.947487588253331,
+                "input_mA": 53.67532438015389,
+                "margin_mV": 108.59712069302141,
+                "source_for_NT8_V": 2.894974042125977,
+                "U2_in_V": 2.9511486850405846,
+                "slot_priority_margin_mV": 214.59208260121576
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.890119172920698,
+                "TP7_V": 2.8901191729207016,
+                "input_mA": 250.03071562888206,
+                "margin_mV": 119.76538196963516,
+                "source_for_NT8_V": 2.886370245111176,
+                "U2_in_V": 2.9076959629509798,
+                "slot_priority_margin_mV": 184.9401541288218
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8129257612047773,
+                "TP7_V": 2.8129257612047853,
+                "input_mA": 514.2410640105207,
+                "margin_mV": 42.5719702537144,
+                "source_for_NT8_V": 2.9627419287571684,
+                "U2_in_V": 2.849227189731089,
+                "slot_priority_margin_mV": 145.04134461788533
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.837008337095018,
+                "TP7_V": 2.8370083370950243,
+                "input_mA": 431.8135188904963,
+                "margin_mV": 66.65454614395516,
+                "source_for_NT8_V": 2.9393805208615955,
+                "U2_in_V": 2.86746810070303,
+                "slot_priority_margin_mV": 157.48885449530857
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8073513899116667,
+                "TP7_V": 2.8073513899116747,
+                "input_mA": 533.3204867282333,
+                "margin_mV": 36.997598960603725,
+                "source_for_NT8_V": 2.9680892410688093,
+                "U2_in_V": 2.8450049840268785,
+                "slot_priority_margin_mV": 142.1601317613277
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8201479223028354,
+                "TP7_V": 2.820147922302843,
+                "input_mA": 489.5217424272247,
+                "margin_mV": 49.794131351772464,
+                "source_for_NT8_V": 2.955780655075796,
+                "U2_in_V": 2.8546974842015977,
+                "slot_priority_margin_mV": 148.7742472431335
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 9.527621757706116,
+              "CORE+U5": 9.850160959720421,
+              "U5+U46": 4.188176430440182
+            }
+          }
+        }
+      },
+      "X61_3pin_max_loss": {
+        "rails": [
+          1.155,
+          1.89,
+          2.625
+        ],
+        "source_V": 3.003,
+        "contact_ohm": 0.1,
+        "other_ohm": 0.1,
+        "meshes": {
+          "0.08": {
+            "IO": {
+              "mA": 252.13286673727987,
+              "peak_contact_mA": 96.77125523704679,
+              "nt8_V": 2.8895263462331857,
+              "U5_in_V": 2.8856867036728784,
+              "recover_mV": 50.63587867287695,
+              "hold_mV": 119.17255528212286
+            },
+            "CORE": {
+              "mA": 524.1705114735936,
+              "peak_contact_mA": 201.1821743430182,
+              "nt8_V": 2.810069055822092,
+              "U5_in_V": 2.800148520219306,
+              "recover_mV": -28.82141173821655,
+              "hold_mV": 39.71526487102934
+            },
+            "U5": {
+              "mA": 438.4995154858219,
+              "peak_contact_mA": 168.300741920393,
+              "nt8_V": 2.835092018284924,
+              "U5_in_V": 2.825868367469247,
+              "recover_mV": -3.7984492753845758,
+              "hold_mV": 64.73822733386132
+            },
+            "U46": {
+              "mA": 540.6527024107543,
+              "peak_contact_mA": 207.50821317597882,
+              "nt8_V": 2.8052549022177824,
+              "U5_in_V": 2.792973835974621,
+              "recover_mV": -33.63556534252637,
+              "hold_mV": 34.901111266719525
+            },
+            "steady": {
+              "mA": 495.55519282929134,
+              "peak_contact_mA": 190.19931304432603,
+              "nt8_V": 2.8184270785109673,
+              "U5_in_V": 2.8074956429977957,
+              "recover_mV": -20.463389049341462,
+              "hold_mV": 48.07328755990443
+            },
+            "overlaps_mA": {
+              "IO+CORE": 639.1177080969339,
+              "CORE+U5": 639.621709358586,
+              "U5+U46": 656.348633204777
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.947492197691485,
+                "TP7_V": 2.947492197691486,
+                "input_mA": 53.67520440970753,
+                "margin_mV": 108.60173013117614,
+                "source_for_NT8_V": 2.8949692886089897,
+                "U2_in_V": 2.951154266998911,
+                "slot_priority_margin_mV": 214.5876407610583
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8895263462331857,
+                "TP7_V": 2.8895263462331906,
+                "input_mA": 252.13286673727987,
+                "margin_mV": 119.17255528212279,
+                "source_for_NT8_V": 2.8869732575956735,
+                "U2_in_V": 2.907257061600868,
+                "slot_priority_margin_mV": 184.60175917502752
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.810069055822092,
+                "TP7_V": 2.810069055822102,
+                "input_mA": 524.1705114735936,
+                "margin_mV": 39.71526487102928,
+                "source_for_NT8_V": 2.965484945545904,
+                "U2_in_V": 2.847084568249218,
+                "slot_priority_margin_mV": 143.49833940108292
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.835092018284924,
+                "TP7_V": 2.8350920182849326,
+                "input_mA": 438.4995154858219,
+                "margin_mV": 64.73822733386126,
+                "source_for_NT8_V": 2.9412548782071095,
+                "U2_in_V": 2.8660342891288413,
+                "slot_priority_margin_mV": 156.44276447854023
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8052549022177824,
+                "TP7_V": 2.805254902217793,
+                "input_mA": 540.6527024107543,
+                "margin_mV": 34.90111126671947,
+                "source_for_NT8_V": 2.97009425831493,
+                "U2_in_V": 2.843438842946941,
+                "slot_priority_margin_mV": 141.00796931446834
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8184270785109673,
+                "TP7_V": 2.8184270785109766,
+                "input_mA": 495.55519282929134,
+                "margin_mV": 48.073287559904365,
+                "source_for_NT8_V": 2.957442749035545,
+                "U2_in_V": 2.853414041776856,
+                "slot_priority_margin_mV": 147.82195959468504
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 6.141234707098219,
+              "CORE+U5": 5.994024895174265,
+              "U5+U46": 1.1083867613699938
+            }
+          },
+          "0.02": {
+            "IO": {
+              "mA": 252.1344180390294,
+              "peak_contact_mA": 96.73474282285291,
+              "nt8_V": 2.8895045418777072,
+              "U5_in_V": 2.8856456036552673,
+              "recover_mV": 50.614074317398455,
+              "hold_mV": 119.15075092664436
+            },
+            "CORE": {
+              "mA": 524.1814700749716,
+              "peak_contact_mA": 201.10923409257853,
+              "nt8_V": 2.8100215059713696,
+              "U5_in_V": 2.8000379102742214,
+              "recover_mV": -28.86896158893919,
+              "hold_mV": 39.6677150203067
+            },
+            "U5": {
+              "mA": 438.5103289096525,
+              "peak_contact_mA": 168.240354578142,
+              "nt8_V": 2.8350517531633064,
+              "U5_in_V": 2.8257724131911477,
+              "recover_mV": -3.8387143970023865,
+              "hold_mV": 64.69796221224351
+            },
+            "U46": {
+              "mA": 540.6718966975601,
+              "peak_contact_mA": 207.4360068940938,
+              "nt8_V": 2.805203552858352,
+              "U5_in_V": 2.7928488048092324,
+              "recover_mV": -33.68691470195667,
+              "hold_mV": 34.84976190728923
+            },
+            "steady": {
+              "mA": 495.5703883863349,
+              "peak_contact_mA": 190.13220981100872,
+              "nt8_V": 2.8183807098156017,
+              "U5_in_V": 2.8073835438611576,
+              "recover_mV": -20.509757744707024,
+              "hold_mV": 48.026918864538864
+            },
+            "overlaps_mA": {
+              "IO+CORE": 639.135307795063,
+              "CORE+U5": 639.6436659568019,
+              "U5+U46": 656.3803643737086
+            },
+            "sequence": {
+              "TP35_low": {
+                "comparison": "release",
+                "required_NT8_V": 2.838890467560309,
+                "NT8_V": 2.9474875882533302,
+                "TP7_V": 2.947487588253331,
+                "input_mA": 53.67532438015389,
+                "margin_mV": 108.59712069302141,
+                "source_for_NT8_V": 2.894974042125977,
+                "U2_in_V": 2.9511486850405846,
+                "slot_priority_margin_mV": 214.59208260121576
+              },
+              "IO": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8895045418777072,
+                "TP7_V": 2.889504541877711,
+                "input_mA": 252.1344180390294,
+                "margin_mV": 119.15075092664429,
+                "source_for_NT8_V": 2.8869954081019396,
+                "U2_in_V": 2.9072304213857296,
+                "slot_priority_margin_mV": 184.62247080474282
+              },
+              "CORE": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8100215059713696,
+                "TP7_V": 2.8100215059713776,
+                "input_mA": 524.1814700749716,
+                "margin_mV": 39.66771502030664,
+                "source_for_NT8_V": 2.965530561748892,
+                "U2_in_V": 2.8470274146221417,
+                "slot_priority_margin_mV": 143.54022866820193
+              },
+              "U5": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8350517531633064,
+                "TP7_V": 2.835051753163313,
+                "input_mA": 438.5103289096525,
+                "margin_mV": 64.69796221224344,
+                "source_for_NT8_V": 2.9412942878203463,
+                "U2_in_V": 2.865986121406212,
+                "slot_priority_margin_mV": 156.47755895400283
+              },
+              "U46": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.805203552858352,
+                "TP7_V": 2.8052035528583605,
+                "input_mA": 540.6718966975601,
+                "margin_mV": 34.849761907289164,
+                "source_for_NT8_V": 2.970143390446901,
+                "U2_in_V": 2.8433781441813695,
+                "slot_priority_margin_mV": 141.049984078621
+              },
+              "steady": {
+                "comparison": "hold",
+                "required_NT8_V": 2.770353790951063,
+                "NT8_V": 2.8183807098156017,
+                "TP7_V": 2.8183807098156093,
+                "input_mA": 495.5703883863349,
+                "margin_mV": 48.0269188645388,
+                "source_for_NT8_V": 2.9574875703547154,
+                "U2_in_V": 2.853358941214781,
+                "slot_priority_margin_mV": 147.8608319495991
+              }
+            },
+            "stress_overlap": {
+              "IO+CORE": 6.08202734635117,
+              "CORE+U5": 5.933501986985567,
+              "U5+U46": 1.0435940401990018
+            }
+          }
+        }
+      }
+    },
+    "rise_10_90_ms": {
+      "IO": 0.6315789473684211,
+      "CORE": 0.6315789473684211,
+      "U5": 0.6315789473684211,
+      "U46": 1.6361932820383696
+    },
+    "plan_mA": 495.5
+  },
+  "labels": {
+    "pcie_interface_bench-CEM 12 V undervoltage comparator": {
+      "labels": 37,
+      "wires": 40,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM fast power loss reset": {
+      "labels": 127,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM main power supervision": {
+      "labels": 26,
+      "wires": 44,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-CEM supply power-good interlock": {
+      "labels": 19,
+      "wires": 41,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-DUT power distribution - shunts and Kelvin measurement": {
+      "labels": 22,
+      "wires": 66,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe path - host to DUT, power and sideband": {
+      "labels": 27,
+      "wires": 121,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Mini PCIe power supervision": {
+      "labels": 35,
+      "wires": 64,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-PCIe lane 0 path - physical x16 socket": {
+      "labels": 29,
+      "wires": 102,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench-Unused lanes and connector NC _ mechanical parts": {
+      "labels": 3,
+      "wires": 136,
+      "wire_hits": 0,
+      "label_hits": 0
+    },
+    "pcie_interface_bench": {
+      "labels": 0,
+      "wires": 0,
+      "wire_hits": 0,
+      "label_hits": 0
+    }
+  },
+  "comparison": {
+    "measured": false,
+    "release": false,
+    "unchanged_CAM": [
+      "B_Mask",
+      "B_Paste",
+      "B_Silkscreen",
+      "Edge_Cuts",
+      "F_Mask",
+      "F_Paste"
+    ],
+    "identical_STEP_geometry": true,
+    "timing": {
+      "U6_V": [
+        3.060095674395282,
+        3.1183298512099453
+      ],
+      "U6_ms": [
+        1.6685679999999998,
+        3.702864
+      ],
+      "DIV_fraction": [
+        0.14825770762360393,
+        0.15692643464469727
+      ],
+      "U23_delay_ms": [
+        101.05192704500978,
+        114.41050879709158
+      ],
+      "ideal_ms": 103.54688,
+      "tSTART_typ_ms": 1.58,
+      "OUT_50mV_max_ms": 111.92332382324176,
+      "SET_25nA_ms": [
+        100.64316728528186,
+        114.91618710406503
+      ],
+      "ramps": {
+        "aligned": {
+          "ready_ms": [
+            102.72049504500977,
+            118.11337279709159
+          ],
+          "Pi_margin_ms": 61.886627202908414,
+          "done_margin_ms": 3.5369994648416707
+        },
+        "10": {
+          "ready_ms": [
+            108.43006248453796,
+            129.6463579180861
+          ],
+          "Pi_margin_ms": 50.353642081913904,
+          "done_margin_ms": 9.246566904369857
+        },
+        "3": {
+          "ready_ms": [
+            121.75238651010369,
+            156.55665653373998
+          ],
+          "Pi_margin_ms": 23.443343466260018,
+          "done_margin_ms": 22.56889092993559
+        },
+        "2": {
+          "ready_ms": [
+            131.26833224265064,
+            175.7782984020642
+          ],
+          "Pi_margin_ms": 4.221701597935805,
+          "done_margin_ms": 32.084836662482545
+        },
+        "1": {
+          "ready_ms": [
+            159.8161694402915,
+            233.4432240070368
+          ],
+          "Pi_margin_ms": -53.443224007036804,
+          "done_margin_ms": 60.632673860123404
+        }
+      }
+    },
+    "offset_ms": 78.07009351831243,
+    "bytes_per_ms": 7760.0,
+    "done_ms": 99.1834955801681,
+    "ramps": {
+      "aligned": {
+        "ready_ms": [
+          102.72049504500977,
+          118.11337279709159
+        ],
+        "Pi_margin_ms": 61.886627202908414,
+        "done_margin_ms": 3.5369994648416707
+      },
+      "10": {
+        "ready_ms": [
+          108.43006248453796,
+          129.6463579180861
+        ],
+        "Pi_margin_ms": 50.353642081913904,
+        "done_margin_ms": 9.246566904369857
+      },
+      "3": {
+        "ready_ms": [
+          121.75238651010369,
+          156.55665653373998
+        ],
+        "Pi_margin_ms": 23.443343466260018,
+        "done_margin_ms": 22.56889092993559
+      },
+      "2": {
+        "ready_ms": [
+          131.26833224265064,
+          175.7782984020642
+        ],
+        "Pi_margin_ms": 4.221701597935805,
+        "done_margin_ms": 32.084836662482545
+      },
+      "1": {
+        "ready_ms": [
+          159.8161694402915,
+          233.4432240070368
+        ],
+        "Pi_margin_ms": -53.443224007036804,
+        "done_margin_ms": 60.632673860123404
+      }
+    },
+    "R28_1_floor_V": {
+      "0.08": 3.2949153798670716,
+      "0.02": 3.295051437787886
+    },
+    "margin_to_U6_mV": 176.5855286571263,
+    "contacts": {
+      "local_A": [
+        0.002,
+        0.002,
+        0.001,
+        0.001
+      ],
+      "pins": [
+        "2",
+        "24",
+        "39",
+        "41",
+        "52"
+      ],
+      "contact_mOhm": [
+        0.1,
+        75
+      ],
+      "return_mOhm": 75,
+      "meshes": {
+        "0.08": {
+          "5": {
+            "cases": 32,
+            "J1_mV": 45.43672312172224,
+            "U33_mV": 53.27928468423681,
+            "contact_mA": 459.39530834200065,
+            "J1_residual_mV": 11.658951273559495,
+            "U33_residual_mV": 3.81638971104492
+          },
+          "4": {
+            "cases": 80,
+            "J1_mV": 47.71198505476607,
+            "U33_mV": 56.965962087795575,
+            "contact_mA": 473.52502567521867,
+            "J1_residual_mV": 9.383689340515666,
+            "U33_residual_mV": 0.1297123074861588
+          },
+          "3": {
+            "cases": 80,
+            "J1_mV": 52.019396703724084,
+            "U33_mV": 61.7725229361453,
+            "contact_mA": 482.0997099780031,
+            "J1_residual_mV": 5.0762776915576495,
+            "U33_residual_mV": -4.676848540863567
+          }
+        },
+        "0.02": {
+          "5": {
+            "cases": 32,
+            "J1_mV": 45.443159094321445,
+            "U33_mV": 53.255377667736155,
+            "contact_mA": 460.5189370434569,
+            "J1_residual_mV": 11.652515300960289,
+            "U33_residual_mV": 3.840296727545578
+          },
+          "4": {
+            "cases": 80,
+            "J1_mV": 47.71544879182464,
+            "U33_mV": 56.94520600599181,
+            "contact_mA": 475.5690525463313,
+            "J1_residual_mV": 9.380225603457092,
+            "U33_residual_mV": 0.15046838928992656
+          },
+          "3": {
+            "cases": 80,
+            "J1_mV": 52.03361904854837,
+            "U33_mV": 61.73781049606355,
+            "contact_mA": 483.4572794834612,
+            "J1_residual_mV": 5.062055346733366,
+            "U33_residual_mV": -4.642136100781819
+          }
+        }
+      }
+    }
+  },
+  "recovered": {
+    "max_ipc_drill_offset_xy_mm": [
+      0.0017,
+      0.00126
+    ],
+    "pads_over_bores": [],
+    "conductors": 197,
+    "unprobed_islands": 0,
+    "islands_per_layer": {
+      "F": 515,
+      "In1": 326,
+      "In2": 325,
+      "B": 409
+    },
+    "plated_drills": 527,
+    "npth": 10,
+    "barrel_contacts": {
+      "4": 527
+    },
+    "opens": 0,
+    "shorts": 0,
+    "ipc_contacts": 1015,
+    "synthetic_open": [
+      "M_RESET_READY"
+    ],
+    "synthetic_short": [
+      [
+        "M_3V3",
+        "M_TIMER_DIV"
+      ]
+    ]
+  }
+}

@@ -137,7 +137,35 @@ def write_index(data):
             result=read(assembly/(mode+'-check.json'))
             if not result['valid'] or result['mode']!=mode:
                 raise ValueError('Reopen '+mode+' STEP')
-        data['p2bench']['fit']=fit['cases']
+        previous = data.pop('p2bench')
+        from package_b1_p2c import verify
+        import check_b1_13
+        with zipfile.ZipFile(bench / 'B1.13-MINI-POR.zip') as por:
+            current = read(ROOT / 'docs/data/b1-13-mini-por.json')
+            if current != json.loads(por.read('Verification/B1.13.json')):
+                raise ValueError('B1.13 report mismatch')
+            if any(current[k] for k in ('erc','drc','unconnected','parity')) or any(
+                    current['recovered'][k] for k in ('opens','shorts','unprobed_islands')):
+                raise ValueError('Check B1.13 and reconstructed copper')
+            if current['probes'] != {'B1.13': verify(por, 'B1.13'), 'P2C': verify(p2, 'P2C')}:
+                raise ValueError('Check B1.13 probe coordinates')
+            if por.read('START-HERE.md') != (ROOT/'docs/manufacturing/b1-13-mini-por.md').read_bytes().split(b'<!-- online -->')[0]:
+                raise ValueError('Refresh the B1.13 startup instructions')
+            if por.read('Verification/B1.13-events.csv').decode().strip().split(',') != check_b1_13.FIELDS:
+                raise ValueError('Check B1.13 measurement columns')
+            for image in ('B1.13-top.png','B1.13-Mini-por.png'):
+                if por.read('Review/'+image) != (bench/image).read_bytes():
+                    raise ValueError('Refresh B1.13 artwork')
+        por_assembly=bench/'b1-13-assembly'
+        por_fit=read(por_assembly/'fit-check.json')
+        por_model=read(por_assembly/'mechanics.json')
+        if (por_model['carrier_revision']!='B1.13' or not current['comparison']['identical_STEP_geometry']
+                or por_model['geometry_checks']!=model['geometry_checks']
+                or por_model['assemblies']!=model['assemblies'] or not por_fit['step']['all_52']
+                or len(por_fit['cases'])!=30 or len(por_fit['step_contacts'])!=52):
+            raise ValueError('Rebuild B1.13 / P2C mechanical checks')
+        data['p2bench'] = {**current['comparison'], 'fit':por_fit['cases'], 'probes':current['probes'],
+                           'previous':previous['ramps']}
         startup = json.loads(p2.read('Checks/P2-startup.json'))
         if (startup['revision']!='R4.10-P2C' or startup['measured'] or startup['release']
                 or p2.read('Rework/C144-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-C144.svg').read_bytes()

@@ -45,13 +45,17 @@ DEST = TIMER_REVIEW / "B1.12-MINI-DELAY.zip"
 DATA = ROOT / "docs/data/b1-12-mini-delay.json"
 
 
-def assembly(folder, base, board, cli):
+def assembly(folder, base, board, cli, *, por=False):
+    updates = {}
+    if por:
+        from package_b1_p2c import P2
+        from stage_b1_13 import PARTS as updates
     erc, drc = [json.loads((folder / key).read_bytes()) for key in ("ERC.json", "DRC.json")]
     assert len(erc["sheets"]) == 10 and not any(sheet["violations"] for sheet in erc["sheets"])
     assert all(not drc[key] for key in ("violations", "unconnected_items", "schematic_parity"))
     nets, parts = read_netlist(folder / "net.xml")
     expected, old = read_netlist(BytesIO(base["Verification/net.xml"]))
-    assert parts == {**old, **PARTS}
+    assert parts == {**old, **PARTS, **updates}
     expected[G].remove(("R27", "1"))
     expected[V].add(("R27", "1"))
     expected[OK].remove(("U3", "3"))
@@ -59,9 +63,13 @@ def assembly(folder, base, board, cli):
     for ref, assignments in PINS.items():
         for i, name in enumerate(assignments, 1):
             expected.setdefault(name, set()).add((ref, str(i)))
+    feedback = {("R69", "2")} if por else set()
+    if por:
+        expected[G].remove(("R69", "2"))
+        expected[RDY].update(feedback)
     assert nets == expected
     assert nets[OK] == {("R27", "2"), ("U6", "5"), ("U23", "1")}
-    assert nets[RDY] == {("U23", "6"), ("U3", "3"), ("R72", "1")}
+    assert nets[RDY] == {("U23", "6"), ("U3", "3"), ("R72", "1")} | feedback
     assert nets[SET] == {("U23", "3"), ("R69", "1")}
     assert nets[DIV] == {("U23", "4"), ("R70", "2"), ("R71", "1")}
     dnp = dnp_refs((folder / "net.xml").read_bytes())
@@ -83,13 +91,14 @@ def assembly(folder, base, board, cli):
     raw = {r["Ref"]: r for r in csv_rows((folder / "CPL.csv").read_bytes())}
     assert set(raw) == fitted == set(old_cpl) | set(PLACE)
     for ref, item in old_cpl.items():
-        if ref == "R28":
-            item["Val"] = PARTS[ref][0]
+        if ref == "R28" or ref in updates:
+            item["Val"] = parts[ref][0]
         assert raw[ref] == item, (raw[ref], item)
     for ref, (pos, rot, _) in PLACE.items():
         row = raw[ref]
         assert (float(row["PosX"]), -float(row["PosY"])) == pos and float(row["Rot"]) == rot
         assert row["Side"] == "top" and row["Val"] == parts[ref][0]
+    for ref in set(PLACE) | updates.keys():
         f = board.FindFootprintByReference(ref)
         assert f.GetFieldByName("MPN").GetText() == parts[ref][2]
     gross = (folder / "BOM.csv").read_bytes()
@@ -102,16 +111,21 @@ def assembly(folder, base, board, cli):
         for ref in row["References"].split(","):
             assert parts[ref.strip()] == (row["Value"], row["Footprint"], row["MPN"])
     card = checked_release(
-        folder.parent / "r2",
+        folder.parent / ("p2c" if por else "r2"),
         cli,
-        RAMP,
+        P2 if por else RAMP,
         "Hardware/Card",
         "x61_accel",
         "Checks/net.xml",
-        "Assembly/RAMP-CPL.csv",
+        "Assembly/P2-CPL.csv" if por else "Assembly/RAMP-CPL.csv",
     )
-    assert card[1]["U46"][2] == "TPS22998RYZR"
-    for pin, net in [("4", "RAW_2V5"), ("6", "RAMP_2V5"), ("9", "GND")]:
+    assert card[1]["U46"][2] == ("TPS22997RYZR" if por else "TPS22998RYZR")
+    u46 = (
+        [("1", "RAW_2V5"), ("6", "RAMP_2V5"), ("5", "GND"), ("10", "/filters/AUX_GATE")]
+        if por
+        else [("4", "RAW_2V5"), ("6", "RAMP_2V5"), ("9", "GND")]
+    )
+    for pin, net in u46:
         assert ("U46", pin) in card[0][net] and card[3]["U46", pin] == net
     ports = end_to_end(card, (nets, parts, dnp, pads, fitted), mini_3v3=True, cem_aux=True)
     checks = {
@@ -124,14 +138,14 @@ def assembly(folder, base, board, cli):
         "numbered_pads": len(pads),
         "fitted": len(fitted),
         "dnp": sorted(dnp),
-        "changed": PARTS,
-        "R2_interface": ports,
+        "changed": updates if por else PARTS,
+        ("P2C_interface" if por else "R2_interface"): ports,
         "nodes": {net: sorted(".".join(k) for k in nets[net]) for net in (OK, RDY, SET, DIV)},
     }
     return files, checks
 
 
-def fabrication(folder, board, base):
+def fabrication(folder, board, base, *, por=False):
     files = {
         "CAM/" + p.name: p.read_bytes()
         for p in (folder / "CAM").iterdir()
@@ -144,7 +158,9 @@ def fabrication(folder, board, base):
     }
     assert len(plots) == 11 and len(files) == 14
     (job,) = [json.loads(v) for k, v in files.items() if k.endswith(".gbrjob")]
-    assert {f["Path"] for f in job["FilesAttributes"]} == {Path(k).name for k in files if k.endswith(".gbr")}
+    assert {f["Path"] for f in job["FilesAttributes"]} == {
+        Path(k).name for k in files if k.endswith(".gbr")
+    }
     holes = {}
     for k, data in files.items():
         if not k.endswith(".drl"):
@@ -159,7 +175,7 @@ def fabrication(folder, board, base):
             assert sorted((p, d) for _, p, d in (now - prior).elements()) == [
                 (p, 0.3)
                 for p in [
-                    (92.1, 163.15),
+                    *([] if por else [(92.1, 163.15)]),
                     (95.325, 158.3),
                     (95.725, 162.2),
                     (96.925, 160.1),
@@ -168,7 +184,7 @@ def fabrication(folder, board, base):
                 ]
             ]
     flags = via_mask_flags(board, plots)
-    ipc = "CAM/B1.12.ipc"
+    ipc = "CAM/B1.13.ipc" if por else "CAM/B1.12.ipc"
     repair_via_masks(folder / "raw.ipc", folder / ipc, flags)
     checks = electrical_test(board, folder / ipc, flags)
     files[ipc] = (folder / ipc).read_bytes()
@@ -190,7 +206,9 @@ def fabrication(folder, board, base):
     ]:
         ref, pin = key = tuple(name.split("."))
         pad = board.FindFootprintByReference(ref).FindPadByNumber(pin)
-        (obj,) = [f for f in plots["F_Cu"].objects if isinstance(f, Flash) and f.attrs.get(".P") == key]
+        (obj,) = [
+            f for f in plots["F_Cu"].objects if isinstance(f, Flash) and f.attrs.get(".P", ())[:2] == key
+        ]
         assert (obj.x, -obj.y) == xy(pad.GetPosition()) and obj.attrs[".N"][0].replace(
             r"\u002C", ","
         ) == pad.GetNetname()
@@ -249,7 +267,7 @@ def fabrication(folder, board, base):
     )
 
 
-def step_models(python, folder, base, cpl):
+def step_models(python, folder, base, cpl, *, revision="B1.12"):
     path = folder.parent / "B1.11-reference.step"
     path.write_bytes(base["Assembly/B1.11-assembly.step"])
     data = {r["Ref"]: [float(r["PosX"]), float(r["PosY"])] for r in csv_rows(cpl)}
@@ -276,7 +294,7 @@ print(json.dumps({'count':len(parts),'laminate':board,'added':extra}))
 """
     info = json.loads(
         subprocess.check_output(
-            [python, "-c", script, path, folder / "B1.12-assembly.step", json.dumps(data)],
+            [python, "-c", script, path, folder / f"{revision}-assembly.step", json.dumps(data)],
             cwd=ROOT / "scripts",
         )
     )
@@ -284,7 +302,7 @@ print(json.dumps({'count':len(parts),'laminate':board,'added':extra}))
     return info
 
 
-def picture(plots, cam):
+def picture(plots, cam, *, por=False):
     """Top view with the two bottom-layer signal runs superimposed."""
     from gerbonara.utils import Tag
     from resvg_py import svg_to_bytes
@@ -304,7 +322,14 @@ def picture(plots, cam):
             f'font-size="{sz}" font-weight="{700 if bold else 400}">{msg}</text>'
         )
 
-    text(26, 38, "B1.12   /   Mini PCIe reset release", white, 27, True)
+    text(
+        26,
+        38,
+        "B1.13   /   Mini PCIe power-on reset" if por else "B1.12   /   Mini PCIe reset release",
+        white,
+        27,
+        True,
+    )
     text(
         26,
         70,
@@ -353,7 +378,7 @@ def picture(plots, cam):
     for i, (ref, name, color) in enumerate(
         [
             ("TP9.1", "3.3 V  /  after R7", vdd),
-            ("R27.2", "U23 IN", raw),
+            ("R27.2", "U23 /RST" if por else "U23 IN", raw),
             ("R72.1", "U23 OUT", ready),
             ("R18.1", "Pi RST_B", "#fff391"),
             ("TP1.1", "Pi PWR_EN", "#bea5fb"),
@@ -364,9 +389,18 @@ def picture(plots, cam):
         text(983, 160 + 65 * i, ref.split(".")[0] if ref.startswith("TP") else ref, color, 17, True)
         text(1055, 160 + 65 * i, name, white, 16)
         text(983, 184 + 65 * i, f"X {x:.3f}     Y {y:.3f}", quiet, 15)
-    text(26, 581, "U6   11.38–25.25 ms", raw, 21, True)
-    text(303, 581, "+    U23   104.62–111.67 ms", ready, 21, True)
-    text(670, 581, "=    115.99–136.92 ms   /   cold start estimate", white, 21, True)
+    text(26, 581, "U6   2.64 ms nominal" if por else "U6   11.38–25.25 ms", raw, 21, True)
+    text(303, 581, "+    U23   103.55 ms ideal" if por else "+    U23   104.62–111.67 ms", ready, 21, True)
+    text(
+        670,
+        581,
+        "=   106.19 ms   /   excludes ramp and OUT offset"
+        if por
+        else "=    115.99–136.92 ms   /   cold start estimate",
+        white,
+        21,
+        True,
+    )
     text(
         26,
         621,
@@ -376,14 +410,16 @@ def picture(plots, cam):
     text(
         26,
         654,
-        "Keep SET, DIV and RT unprobed. Check U23 IN is low at startup. Host signals gate TP2 independently.",
+        "R69.2 returns to OUT. Never ground R69.2. Check TP2 for repeated edges. Keep SET, DIV and RT unprobed."
+        if por
+        else "Keep SET, DIV and RT unprobed. Check U23 IN is low at startup. Host signals gate TP2 independently.",
         quiet,
     )
     return svg_to_bytes(svg_string="".join(parts) + "</svg>", width=1905)
 
 
-def render(folder, cli):
-    target = folder / "B1.12-top.png"
+def render(folder, cli, *, revision="B1.12"):
+    target = folder / f"{revision}-top.png"
     subprocess.run(
         [
             cli,
@@ -432,6 +468,7 @@ def package(folder, cli, python):
     files["Verification/startup-events.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Verification/check_b1_12_events.py"] = (ROOT / "scripts/check_b1_12_events.py").read_bytes()
     from package_b1_p2c import P2, additions
+
     with ZipFile(P2) as card, ZipFile(BytesIO(zip_bytes(files))) as bench:
         files.update(additions(card, bench))
     files["START-HERE.md"] = DOC.read_bytes().split(b"<!-- online -->")[0]

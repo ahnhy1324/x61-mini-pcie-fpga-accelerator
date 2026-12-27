@@ -1,8 +1,8 @@
 # A3 가속카드와 B1 벤치의 초기 검증
 
-**현행 시험 조합은 [A3 R4.10-P2C](manufacturing/a3-reset-p2.md)와 [B1.12](manufacturing/b1-12-mini-delay.md)다.** [소켓 받침](bench-mechanical-design.md)과 [통합 측정표](../review/index.html#p2-bench)를 먼저 본다. P2C는 C144 100 pF, C172 220 pF다. 카드의 J1.22는 R5.1, FPGA 리셋은 U7.5다. R4.2와 U7.2는 모두 접지다. 지그 TP2와 카드 TP2는 각각 PERST#와 INIT_N이다. 아래 다른 판본의 핀 지시를 P2C에 적용하지 않는다.
+**현행 시험 조합은 [A3 R4.10-P2C](manufacturing/a3-reset-p2.md)와 [B1.13](manufacturing/b1-13-mini-por.md)이다.** [소켓 받침](bench-mechanical-design.md)과 [통합 측정표](../review/index.html#p2-bench)를 먼저 본다. P2C는 C144 100 pF, C172 220 pF다. 카드의 J1.22는 R5.1, FPGA 리셋은 U7.5다. R4.2와 U7.2는 모두 접지다. 지그 TP2와 카드 TP2는 각각 PERST#와 INIT_N이다. 아래 다른 판본의 핀 지시를 P2C에 적용하지 않는다.
 
-P2C와 지그의 냉간 기동은 B1.12 ZIP의 Verification/P2C-events.csv를 쓴다. 카드 파형 검사는 P2C ZIP의 Checks/P2-ramps.csv를 쓴다. X61은 P2C ZIP의 Checks/P2-boot.csv에 fixture=X61로 기록한다. USB-C는 슬롯에서 분리한 카드의 외부 시험 전용이다.
+전원을 연결하기 전에 B1.13의 R69.2와 R72.1이 연결되고 GND와 단락되지 않았는지 확인한다. U23은 LTC6995-2다. 냉간 기동은 B1.13 ZIP의 Verification/B1.13-events.csv를 쓰고 R72.1 상승 뒤 250 ms 이상 재전이가 없는지 확인한다. 기존 [B1.12](manufacturing/b1-12-mini-delay.md)는 해당 ZIP의 Verification/P2C-events.csv만 쓴다. 카드 파형 검사는 P2C ZIP의 Checks/P2-ramps.csv를 쓴다. X61은 P2C ZIP의 Checks/P2-boot.csv에 fixture=X61로 기록한다. USB-C는 슬롯에서 분리한 카드의 외부 시험 전용이다.
 
 ## R4.10 기준판 전용 절차
 

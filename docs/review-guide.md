@@ -1,6 +1,6 @@
 # 통합 설계 검토 화면 안내
 
-[P2C와 B1.12 동시 검토](../review/index.html#p2-bench)에서 Mini·CEM 조립과 받침 높이, 호스트 시간 예산을 확인한다. [측정표 사용법](manufacturing/b1-12-mini-delay.md)에서 카드와 지그의 TP 번호를 구분한다.
+[P2C와 B1.13 동시 검토](../review/index.html#p2-bench)에서 Mini·CEM 조립과 받침 높이, 호스트 시간 예산을 확인한다. [측정표 사용법](manufacturing/b1-13-mini-por.md)에서 카드와 지그의 TP 번호를 구분한다. Mini 리셋 회로 선택란에서 이전 B1.12와 비교한다. 2 mV/ms를 선택하면 U23 변경에 따른 링크 대기 여유 차이가 보인다. B1.13에는 1 mV/ms 조건과 R69.2의 도통 확인점이 추가됐다.
 
 **R4.10-P2C 시험판**은 [회로도와 가공 파일](http://127.0.0.1:8765/review/index.html#reset-p2)에서 연다. P2의 18장 PDF, STEP, BOM·CPL, 양면 비교, 볼 정합과 개별 레이어 17장은 모두 P2 ZIP 한 벌에서 읽는다. [P2C 기동 지연과 TP39](../review/index.html#p2-gate), [X61 재기동과 유지 문턱](../review/index.html#p2-slot), [P2B의 C24와 기동 전류](../review/index.html#p2-filter), [체결부와 USB-C 시험점](../review/index.html#p2-interfaces), [배선 전후 비교](../review/index.html#p2-width), [켈빈 감시선과 접지 공백](../review/index.html#p2-monitors), [U4 출력 용량](../review/index.html#p2-io), [지그 기동](../review/index.html#p2-startup)을 함께 본다. R4.10 기준판은 별도다.
 

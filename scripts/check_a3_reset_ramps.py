@@ -1,4 +1,4 @@
-"""P2 cold-start waveforms on B1.12 Mini only. Standard library, one synchronized group at a time."""
+"""P2 cold-start waveforms on B1.12 and B1.13 Mini. Standard library, one synchronized group at a time."""
 
 import argparse
 import csv
@@ -79,11 +79,12 @@ def inspect(row, stream):
     g = row["group"]
     pf = row["C144_pF"]
     if (
-        (row["revision"], row["fixture"]) != ("R4.10-P2C", "B1.12")
+        row["revision"] != "R4.10-P2C"
+        or row["fixture"] not in ("B1.12", "B1.13")
         or pf not in ("100", "68")
         or g not in GROUPS
     ):
-        raise ValueError("Use B1.12, R4.10-P2C and either 100 or 68 pF")
+        raise ValueError("Use B1.12 or B1.13, R4.10-P2C and either 100 or 68 pF")
     r, dr, dm, err, dt = (float(row[k]) for k in META[-5:])
     if not all(math.isfinite(x) and x > 0 for x in (r, dr, dm, err, dt)) or dr >= r:
         raise ValueError("Use positive calibrated values and uncertainties")
@@ -125,6 +126,7 @@ def inspect(row, stream):
     if (0.5 * (r - dr) - dm) / r < 0.4955 - 1e-10:
         issues.add("R7 uncertainty exceeds design comparison")
     report = {
+        "fixture": row["fixture"],
         "group": g,
         "scope_record": row["record"],
         "C144_pF": pf,

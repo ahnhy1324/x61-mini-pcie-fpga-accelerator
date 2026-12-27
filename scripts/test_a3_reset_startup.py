@@ -1,4 +1,4 @@
-"""Regression tests for the P2 archive and synthetic, simultaneous B1.12 waveforms."""
+"""Regression tests for the P2 archive and synthetic, simultaneous B1.12 and B1.13 waveforms."""
 
 import csv
 import io
@@ -290,6 +290,12 @@ def wave(group, starts=None, widths=None, edit=None):
 
 
 class Waveforms(unittest.TestCase):
+    def test_b113(self):
+        for group in GROUPS:
+            result = inspect(meta(group, fixture="B1.13"), wave(group))
+            self.assertEqual(result["fixture"], "B1.13")
+            self.assertEqual(result["result"], "WITHIN_SAMPLED_GROUP")
+
     def test_groups(self):
         for g in GROUPS:
             with self.subTest(group=g):

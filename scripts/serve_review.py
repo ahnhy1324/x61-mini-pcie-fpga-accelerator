@@ -11,7 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 CARD = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
 BENCH = "review/b1-cem-release-timer/B1.12-MINI-DELAY.zip"
 P2 = "review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip"
+POR = "review/b1-cem-release-timer/B1.13-MINI-POR.zip"
 ASSETS = {
+    "/review/current/B1.13.pdf": (POR, "Review/B1.13.pdf"),
+    "/review/current/B1.13.step": (POR, "Assembly/B1.13-assembly.step"),
+    "/review/current/B1.13-BOM.csv": (POR, "Assembly/BOM.csv"),
+    "/review/current/B1.13-CPL.csv": (POR, "Assembly/CPL.csv"),
+    "/review/current/B1.13-events.csv": (POR, "Verification/B1.13-events.csv"),
     "/review/current/P2.pdf": (P2, "Drawings/P2.pdf"),
     "/review/current/P2.step": (P2, "Assembly/P2.step"),
     "/review/current/P2-BOM.csv": (P2, "Assembly/P2-BOM.csv"),

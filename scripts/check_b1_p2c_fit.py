@@ -1,4 +1,4 @@
-"""Read back B1.12 assemblies or test TE 2041262 against the actual P2C J1 flashes."""
+"""Read back B1.12 or B1.13 assemblies or test TE 2041262 against the actual P2C J1 flashes."""
 
 import argparse
 import json
@@ -93,9 +93,12 @@ def fingers(z, xy):
 def check(out):
     r = json.loads((out / "mechanics.json").read_bytes())
     xy = r["geometry_checks"]["mini_card_support_alignment"]["translation_xy_mm"]
-    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(P2) as a, zipfile.ZipFile(BENCH) as b:
+    rev = r["carrier_revision"]
+    assert rev in ("B1.12", "B1.13")
+    bench = BENCH if rev == "B1.12" else BENCH.with_name("B1.13-MINI-POR.zip")
+    with tempfile.TemporaryDirectory() as work, zipfile.ZipFile(P2) as a, zipfile.ZipFile(bench) as b:
         board, _ = read_step_instances(Path(a.extract("Assembly/P2.step", work)))
-        _, parts = read_step_instances(Path(b.extract("Assembly/B1.12-assembly.step", work)))
+        _, parts = read_step_instances(Path(b.extract(f"Assembly/{rev}-assembly.step", work)))
         pads = fingers(a, xy)
     socket = transform(parts["JM1"][1], (-40, 280, 13.1058))
     body = transform(board, (*xy, 0))
@@ -155,7 +158,8 @@ def check(out):
         )
         < 0.0001
     )
-    cases = [simulate(t, h)[0] for t in [0.9, 1.0188, 1.1] for h in [4.35, 4.375, 4.39, 4.40, 4.41]]
+    tabs = [0.9, 1.0188, 1.1] if rev == "B1.12" else [0.9, 0.95, 1.0, 1.0188, 1.04, 1.1]
+    cases = [simulate(t, h)[0] for t in tabs for h in [4.35, 4.375, 4.39, 4.40, 4.41]]
     assert all(c["all_52"] for c in cases if c["tab_mm"] == 1.0188 and c["seat_mm"] >= 4.39)
     return {
         "reference": "Rigid board lower face above carrier STEP dielectric. Actual support seat depends on surface stack, solder, tilt and hardware.",
