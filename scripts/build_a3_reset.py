@@ -23,6 +23,8 @@ def publish(root):
         for name, suffix in (("P2.svg", ".svg"), ("top.png", "-top.png"), ("bottom.png", "-bottom.png")):
             Path(str(ART) + suffix).write_bytes(z.read("Drawings/" + name))
         Path(str(ART) + "-thermal.svg").write_bytes(z.read("Drawings/P2-thermal.svg"))
+        Path(str(ART) + "-x6s.svg").write_bytes(z.read("Assembly/X6S/locations.svg"))
+        Path("docs/data/a3-p2c-x6s.json").write_bytes(z.read("Assembly/X6S/Checks/results.json"))
         Path(str(ART) + "-gate.svg").write_bytes(z.read("Drawings/P2-gate.svg"))
         Path(str(ART) + "-filter.svg").write_bytes(z.read("Drawings/P2-filter.svg"))
         Path(str(ART) + "-interfaces.svg").write_bytes(z.read("Drawings/P2-interfaces.svg"))

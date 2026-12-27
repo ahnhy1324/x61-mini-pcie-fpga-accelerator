@@ -157,7 +157,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
 <h2>A3 R4.10-P2C 시험판과 B1.13 지그</h2>
-<p><a href="#p2-bench"><strong>B1.13 배선과 조립, 리셋 계산</strong></a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.13-MINI-POR.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">카드 설계 ZIP</a></p>
+<p><a href="#p2-bench"><strong>B1.13 배선과 조립, 리셋 계산</strong></a> · <a href="#p2-x6s">출력 용량과 기동 전류</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.13-MINI-POR.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
 <p><b>열 차단 설정만 바꾸면 기존 NTC 기판을 씁니다.</b> 하면 R173 한 개로 조정합니다. R4.10-P2C에서도 두 저항값의 거버와 드릴 17개가 일치했습니다. 발열이 실제로 크면 부하를 줄이고 냉각을 개선합니다. 아래 계산기의 접합 온도 목표 75°C는 이 프로젝트의 설계 기준입니다.</p>
 <div class="card-note"><a href="#a3-r173">열 설정과 재작업 판정</a><a href="#p2-thermal">열 보호 측정점</a><a href="#reset-p2">R4.10-P2C 리셋 시험판과 계산</a><a href="#p2-filter">P2B 조립 변경</a><a href="#p2-gate">P2C 기동 지연과 TP39</a><a href="#p2-slot">X61 재기동</a><a href="#p2-interfaces">체결부와 USB-C</a><a href="#p2-width">P2 배선 폭 전후 비교</a><a href="#p2-monitors">감시선과 접지</a><a href="#p2-io">C8·C9 실효 용량</a><a href="#p2-startup">P2 전원 기동과 100 ms 목표</a></div>
@@ -352,6 +352,29 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h3>P2B · 전원 입력과 C24 조립 변경</h3>
 <p><b>이전 P2와 조립 자료를 섞지 마세요.</b> 입력 C7·C11·C16은 각 10 µF, C167은 560 pF입니다. C24는 0603으로 바꿨습니다. 이 확대도는 P2C의 가공 자료입니다. P2B부터 적용된 C24 패턴과 P2C에서 추가한 TP39를 확인하세요.</p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-filter.svg"><img loading="lazy" width="1440" height="1130" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-filter.svg" alt="하면 C24의 두 비아와 C161 변경 전후를 같은 배율로 대조한 거버 확대도"></a><figcaption>C24와 C82 몸체 간격 0.455 mm · C24 하면 검사 높이 1.285 mm · 충전 도금 186개 · <a href="../docs/manufacturing/a3-reset-p2.md#p2b-조립-변경과-부품-선택">조립표와 실효 용량</a></figcaption></figure>
+</div>
+<div id="p2-x6s" style="scroll-margin-top:96px">
+<h3>P2C · 같은 기판에서 출력 용량과 기동 전류 비교</h3>
+<p>U4와 U5의 출력 커패시터를 두 개씩 교체하는 지그 시험안입니다. <strong>기본 조립은 X7R로 유지합니다.</strong> 아래 계산은 X6S 후보의 특성 곡선과 B1.13 전원망을 사용합니다. 전류는 JP1 하한 3.361575 V에서 계산했습니다.</p>
+<div class="slot-form">
+<label>각 출력의 X6S 조합<select id="x6s-pop"><option value="20">10 + 10 µF · 비교</option><option value="32" selected>10 + 22 µF · 시험안</option><option value="44">22 + 22 µF · 비교</option></select></label>
+<label>부품 온도 범위<select id="x6s-temp"><option value="0">0 ~ 85°C</option><option value="-25">−25 ~ 85°C · 부품만</option></select></label>
+<label>충전 순서<select id="x6s-phase"><option value="">분리 기동</option><option value="IO+CORE">IO와 CORE 중첩</option><option value="CORE+U5">CORE와 U5 중첩</option><option value="U5+U46">U5와 U46 중첩</option></select></label>
+</div>
+<div class="heat-choices" aria-live="polite">
+<div><strong id="x6s-cap"></strong><span id="x6s-loss"></span></div>
+<div><strong id="x6s-current"></strong><span id="x6s-host"></span></div>
+</div>
+<p class="small muted">용량은 두 부품의 온도별 전형값에서 공차와 추가 손실을 차감했습니다. X61의 NT8 여유는 3접점 손실 가정입니다. 지그의 전류 제한을 X61에 적용하지 않습니다.</p>
+<h4>10 + 22 µF 시험안에서 DONE이 늦어지는 경우</h4>
+<div class="heat-choices" id="x6s-boot">
+<div><strong id="x6s-slew"></strong><span id="x6s-fast"></span></div>
+<div><strong id="x6s-charge"></strong><span id="x6s-slow"></span></div>
+</div>
+<p>19.4 MHz Quad, 유효율 80%, 160 KiB 예입니다. 지그가 기다려 주더라도 카드의 100 ms 목표를 넘을 수 있습니다. C173을 8.2 nF로 줄이면 JP1 3.3165 V에서 R7 상한이 501.53 mA로 올라가므로 기존 10 nF를 유지했습니다.</p>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-x6s.svg"><img style="width:100%;height:auto" loading="lazy" width="1320" height="640" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2-x6s.svg" alt="USB-C가 위로 향한 상면에서 C8·C17은 왼쪽 10 µF, C9·C18은 오른쪽 22 µF. 회색 부품은 유지"></a>
+<figcaption>상면 거버 패드와 실장 중심 · 두 그림은 각기 다른 구역입니다. 민트색은 C8·C17, 주황색은 C9·C18입니다. 8개 패드의 구리·마스크·페이스트 형상이 일치합니다.</figcaption></figure>
+<div class="card-note"><a href="current/P2.pdf#page=2">기본 회로도 2쪽</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip">P2C 설계 ZIP · Assembly/X6S에 시험안 포함</a><a href="../docs/manufacturing/a3-p2c-x6s.md">부품과 측정 절차</a><a href="../docs/data/a3-p2c-x6s.json">검사 결과</a></div>
 </div>
 <div id="p2-gate" style="scroll-margin-top:96px">
 <h3>P2C · U5와 U46이 겹쳐 켜지는 조건</h3>
@@ -1209,6 +1232,31 @@ function presentResetP2() {
  refresh();
 }
 presentResetP2();
+{
+  const d=review.resetP2.x6s, el=id=>document.getElementById('x6s-'+id);
+  function showOptions(){
+    const key=el('pop').value, phase=el('phase').value, c=d.options[key], t=el('temp').value;
+    const pair=({'20':'10+10','32':'10+22','44':'22+22'})[key];
+    const [io,u5]=['IO','U5'].map(k=>d.capacitance.rails[k][t][pair]);
+    const worst=Math.min(io,u5), ok=worst>=10;
+    el('cap').textContent='U4 '+io.toFixed(2)+' µF · U5 '+u5.toFixed(2)+' µF';
+    el('loss').textContent='10 µF 하한까지 '+Math.abs(worst-10).toFixed(2)+' µF '+(ok?'여유':'부족');
+    el('cap').parentElement.dataset.fit=ok?'yes':'no';
+    const current=phase?c.overlap_mA[phase]:c.R7_upper_mA;
+    const mv=phase?c.X61_overlap_mV[phase]:Math.min(...Object.values(c.X61_margin_mV));
+    el('current').textContent=(phase?'중첩 · 오차 전 ':'분리 · 오차 포함 ')+current.toFixed(2)+' mA';
+    el('host').textContent=(current>=500?'지그 중단 기준 초과':'지그 500 mA 미만')+' · X61 NT8 '+(mv>=0?'+':'')+mv.toFixed(2)+' mV';
+    el('current').parentElement.dataset.fit=(current<500 && mv>0)?'yes':'no';
+  }
+  for(const k of ['pop','temp','phase'])el(k).addEventListener('change',showOptions);
+  showOptions();
+  for(const [model,id,detail,title] of [['same_slew','slew','fast','기울기 유지'],['same_charge_current','charge','slow','충전 전류 유지']]){
+    const m=d.timing[model];
+    el(id).textContent=title+' · '+m.DONE_ms.toFixed(3)+' ms';
+    el(detail).textContent='100 ms 목표 '+Math.abs(m.remaining_ms).toFixed(3)+' ms '+(m.remaining_ms>0?'여유':'초과')+' · 지그 허용 신호까지 '+m.B113_aligned_ms.toFixed(3)+' ms';
+    el(id).parentElement.dataset.fit=m.remaining_ms>0?'yes':'no';
+  }
+}
 {
   const $=k=>document.getElementById('p2-'+k), data=review.resetP2.startup;
   const fmt=x=>x.toLocaleString('en-US');

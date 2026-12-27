@@ -178,6 +178,24 @@ def write_index(data):
                 or p2.read('Checks/Channels/handoff.csv').strip()!=b'time_us,R7_mV,C18_V,PG_AUX_V,ON_V,TP10_V'):
             raise ValueError('Check P2C ON access and U47 timing')
         data['resetP2']['gate'] = gate
+        x6s = read(ROOT/'docs/data/a3-p2c-x6s.json')
+        if (x6s['population']!='P2C-X6S' or x6s['measured'] or x6s['release']
+                or len(x6s['checks']['unchanged_CAM'])!=17 or x6s['checks']['pads']['flashes_per_layer']!=8
+                or x6s['checks']['placements']!=295 or x6s['checks']['nets']!=435
+                or any(x6s['checks'][k] for k in ('erc','drc','unconnected','parity'))):
+            raise ValueError('Check P2C X6S power and pad review')
+        for name, path in (
+                ('Checks/results.json', ROOT/'docs/data/a3-p2c-x6s.json'),
+                ('Checks/curves.json', ROOT/'docs/data/a3-p2c-x6s-curves.json'),
+                ('README.md', ROOT/'docs/manufacturing/a3-p2c-x6s.md'),
+                ('p2c_x6s.py', ROOT/'scripts/p2c_x6s.py'),
+                ('locations.svg', ntc_dir/'A3-NTC-RAMP-R4-P2-x6s.svg')):
+            if p2.read('Assembly/X6S/'+name)!=path.read_bytes():
+                raise ValueError('Refresh P2C X6S '+name)
+        if p2.read('Checks/check_a3_reset_ramps.py')!=(ROOT/'scripts/check_a3_reset_ramps.py').read_bytes():
+            raise ValueError('Refresh waveform checker')
+        data['resetP2']['x6s'] = x6s
+
         width = json.loads(p2.read('Checks/P2-width.json'))
         if (p2.read('Drawings/P2-width.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-width.svg').read_bytes()
                 or width['line_matches'] != report['routing']['traces'] or len(width['straight'][1]) != 5):

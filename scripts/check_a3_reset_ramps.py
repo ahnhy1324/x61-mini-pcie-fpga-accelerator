@@ -61,6 +61,11 @@ SLOPE = {
 }
 # 10-90% at the locally measured plateau and the pessimistic 3.361575 V corner.
 MIN_US = {"JP1": 500, "TP33": 650, "TP9": 169, "TP8": 548, "C18": 311, "TP10": 1238}
+X6S_META = ["population", *META]
+X6S_MIN_US = dict(MIN_US, TP9=222, C18=497)
+X6S_SLOPE = dict(SLOPE, TP9=0.8 * 1.89 / 0.222, C18=0.8 * 2.625 / 0.497)
+# Round down the limiting U46 incremental current at the controlled B1.13 supply corner.
+JOINT_MA = 41.93
 SENSORS = {
     "direct": ("TP8", 1.057331),
     "serdes": ("C25", 1.051651),
@@ -73,8 +78,13 @@ def header(group):
     return ["time_us", "R7_mV", *(k + "_V" for k in GROUPS[group])]
 
 
-def inspect(row, stream):
-    if set(row) != set(META) or any(not v or not v.strip() for v in row.values()):
+def inspect(row, stream, *, x6s=False):
+    fields, slopes, minima = (X6S_META, X6S_SLOPE, X6S_MIN_US) if x6s else (META, SLOPE, MIN_US)
+    if x6s and (
+        row.get("population") != "P2C-X6S" or row.get("fixture") != "B1.13" or row.get("C144_pF") != "100"
+    ):
+        raise ValueError("Use P2C-X6S only with B1.13 and C144 100 pF")
+    if set(row) != set(fields) or any(not v or not v.strip() for v in row.values()):
         raise ValueError("Incomplete P2 measurement metadata")
     g = row["group"]
     pf = row["C144_pF"]
@@ -126,6 +136,7 @@ def inspect(row, stream):
     if (0.5 * (r - dr) - dm) / r < 0.4955 - 1e-10:
         issues.add("R7 uncertainty exceeds design comparison")
     report = {
+        "population": "P2C-X6S" if x6s else "P2C",
         "fixture": row["fixture"],
         "group": g,
         "scope_record": row["record"],
@@ -174,7 +185,7 @@ def inspect(row, stream):
             if x < high - 0.020 - 2 * err:
                 stop.add(k + " falling or restarted")
             high = max(high, x)
-        if k in SLOPE:
+        if k in slopes:
             left = 0
             steepest = 0
             for j, t in enumerate(ts):
@@ -188,17 +199,46 @@ def inspect(row, stream):
                     break
                 steepest = max(steepest, 1000 * (v[j] - v[left] + 2 * err) / elapsed)
             report["slope_upper_V_ms"][k] = steepest
-            if steepest > SLOPE[k]:
+            if steepest > slopes[k]:
                 issues.add(k + " locally faster than planned")
-        if k in MIN_US or k == "TP7":
+        if k in minima or k == "TP7":
             low, high = (0.318, 2.862) if k == "TP7" else (0.1 * (top + err), 0.9 * (top - err))
             rise = cross(k, high, True) - cross(k, low, False)
             if not math.isfinite(rise):
                 issues.add(k + " missing ramp crossing")
             else:
                 report["rise_min_us"][k] = rise
-                if rise < (310 if k == "TP7" else MIN_US[k]):
+                if rise < (310 if k == "TP7" else minima[k]):
                     issues.add(k + " faster than planned")
+
+    if g in ("handoff", "split"):
+        # Both capacitors charge from U5 once U46 starts to conduct. Over the same
+        # 50 us interval, bound each positive dV independently including probe error.
+        # Do not subtract a dip on RAW_2V5 from the switched rail's rising charge.
+        enabled = cross("ON", 0.35, True)
+        left = 0
+        worst = 0.0
+        when = None
+        for j, t in enumerate(ts):
+            if t < enabled or t - ts[0] < 50:
+                continue
+            while t - ts[left + 1] >= 50:
+                left += 1
+            elapsed = t - ts[left] - 2 * dt
+            if elapsed <= 0:
+                issues.add("Time uncertainty too high to assess joint charge")
+                break
+            charge = sum(
+                cap * max(0, traces[k][j] - traces[k][left] + 2 * err)
+                for k, cap in (("C18", 32 if x6s else 20), ("TP10", 20.6))
+            )
+            current = 1200 * charge / elapsed
+            if current > worst:
+                worst, when = current, [ts[left], t]
+        report["joint_charge_upper_mA"] = worst
+        report["joint_window_us"] = when
+        if when is None or worst > JOINT_MA:
+            issues.add("C18 and TP10 joint charging outside plan")
 
     def guard(label, first, last, minimum=0):
         gap = last - first
@@ -268,18 +308,19 @@ def inspect(row, stream):
     )
 
 
-def run(path):
+def run(path, *, x6s=False):
+    fields = X6S_META if x6s else META
     seen = set()
     records = set()
     checks = []
     with path.open(newline="", encoding="utf-8-sig") as stream:
         rows = csv.DictReader(stream, strict=True)
-        if rows.fieldnames != META:
-            raise ValueError("Use P2-ramps.csv")
+        if rows.fieldnames != fields:
+            raise ValueError("Check the P2-ramps.csv header and --x6s selection")
         for row in rows:
             f = row["waveform"]
             if (
-                set(row) != set(META)
+                set(row) != set(fields)
                 or not f
                 or Path(f).name != f
                 or f in (".", "..")
@@ -292,7 +333,7 @@ def run(path):
             seen.add(f.strip().casefold())
             records.add(row["record"].strip())
             with (path.parent / f).open(newline="", encoding="utf-8-sig") as raw:
-                result = inspect(row, raw)
+                result = inspect(row, raw, x6s=x6s)
             checks.append(dict(result, board=row["board"]))
     if not checks:
         raise ValueError("No waveform data")
@@ -302,8 +343,10 @@ def run(path):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("manifest", type=Path)
+    p.add_argument("--x6s", action="store_true", help="P2C-X6S manifest with explicit population column")
+    args = p.parse_args()
     try:
-        result = run(p.parse_args().manifest)
+        result = run(args.manifest, x6s=args.x6s)
     except (ValueError, OSError, csv.Error, OverflowError) as exc:
         p.error(str(exc))
     print(json.dumps(result, indent=2, allow_nan=False))

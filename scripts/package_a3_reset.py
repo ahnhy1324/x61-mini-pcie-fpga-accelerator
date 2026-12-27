@@ -292,6 +292,9 @@ def prepare(root, cli):
     files.update(monitor_files(root / "P2.zip", json.loads(files["Checks/P2-width.json"])))
     files.update(interface_files(root, cli))
     readback(cli, root / "P2.zip", files, root, plated=650)
+    from check_a3_reset_x6s import add_option
+
+    files.update(add_option(root, cli, files))
     save(root / "P2.zip", files)
 
 

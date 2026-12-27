@@ -358,7 +358,23 @@ def layout(b, folder):
     return b
 
 
+def tidy_power(file):
+    """Keep U8 text off pin 1 and the supply label clear of the heading rule."""
+    sheet = file.read_bytes()
+    for old, new in [
+        (b'"U8" (at 254.0 44.45 0)', b'"U8" (at 266.7 41.91 0)'),
+        (b'"TPS3808G18DRVR" (at 254.0 46.99 0)', b'"TPS3808G18DRVR" (at 266.7 45.72 0)'),
+        (b'(at 254.0 38.1 90) (effects (font (size .85 .85)) (justify left))',
+         b'(at 254.0 38.1 180) (effects (font (size .85 .85)) (justify right))'),
+        (b'"CORE_FB_TRIM" (at 149.86 176.53 180)', b'"CORE_FB_TRIM" (at 149.86 177.8 180)'),
+    ]:
+        assert sheet.count(old) == 1, old
+        sheet = sheet.replace(old, new)
+    file.write_bytes(sheet)
+
+
 def schematic(folder, b):
+    tidy_power(folder / 'power.kicad_sch')
     import re
 
     def update_lib(s, pfx):
