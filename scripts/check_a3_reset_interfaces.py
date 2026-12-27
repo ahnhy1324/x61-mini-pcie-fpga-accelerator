@@ -228,7 +228,7 @@ def drawing(a, b, stats):
             label(X + 125, y0 + 40, "체결 영역", 19, "#ffcfc6", 700)
         svg.append("</g>")
 
-    label(40, 58, "R4.10-P2    /    체결부와 프로브 접근", 34, "white", 700)
+    label(40, 58, "R4.10-P2B    /    체결부와 프로브 접근", 34, "white", 700)
     label(
         40,
         98,
@@ -328,7 +328,10 @@ def interface_files(root, cli):
     )
     with ZipFile(previous) as old, ZipFile(root / "P2.zip") as new:
         stats = inspect(new)
-        stats["copper_removed_added"] = compare(old, new)
+        from check_a3_reset_filter import reference
+
+        with reference() as p2:
+            stats["probe_copper_removed_added"] = compare(old, p2)
         stats["collision_controls"] = test_collisions(root, cli)
         (gap,) = [g.distance(holds[1]) for r, g in mask(old, "F") if r == "TP14"]
         stats["tp14_mm"] = [round(gap, 5), stats["exposed_probe_clearance_mm"]["TP14"]]

@@ -23,7 +23,13 @@ def retained_envelopes():
         dims = json.loads(ref.read("Checks/step-check.json"))["parts"]
         same = {r: d for r, d in dims.items() if "max_body_mm" in d}
         assert len(same) == 6
-        for ref in same:
+        assert parts["C24"]["MPN"] == "GRM188Z71A106KA73D"
+        del same["C24"]  # Use the rotated GRM188 maximum body from the fitted P2B BOM.
+        assert parts["C144"]["MPN"] == "GRM1555C1H101FA01D"
+        assert old_bom["C144"]["MPN"] == "GRM1555C1H221FA01D"
+        assert prior["C144"] == dict(fresh["C144"], Val=prior["C144"]["Val"])
+        # Same GRM1555C1H 0402 case drawing and unchanged centre/rotation.
+        for ref in same.keys() - {"C144"}:
             assert old_bom[ref]["MPN"] == parts[ref]["MPN"]
             assert prior[ref] == fresh[ref]
         return same
@@ -35,7 +41,7 @@ def build(kicad_python):
         data = folder / "native.json"
         q = analyze(kicad_python, data, engineering_package=P2)
         report = examine(folder, P2, data, unchanged_maxima=retained_envelopes())
-        report["revision"] = "A3 R4.10-P2"
+        report["revision"] = "A3 R4.10-P2B"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))["revision"]
         assert report["probe_revision"] == "M1.1"
         assert q["fitted"] == report["step_models_compared"] == 295

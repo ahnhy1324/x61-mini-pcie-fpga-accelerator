@@ -52,14 +52,14 @@ WINDOW = {
 SLOPE = {
     "JP1": 0.8 * 3.3835 / 0.50,
     "TP33": 0.8 * 3.3835 / 0.65,
-    "TP7": 4.363625,
+    "TP7": 8.221447597098383,
     "TP9": 0.8 * 1.89 / 0.169,
     "TP8": 0.8 * 1.155 / 0.548,
     "C18": 0.8 * 2.625 / 0.311,
-    "TP10": 0.8 * 2.625 / 1.539,
+    "TP10": 0.8 * 2.625 / 1.238,
 }
 # 10-90% at the locally measured plateau and the pessimistic 3.361575 V corner.
-MIN_US = {"JP1": 500, "TP33": 650, "TP9": 169, "TP8": 548, "C18": 311, "TP10": 1539}
+MIN_US = {"JP1": 500, "TP33": 650, "TP9": 169, "TP8": 548, "C18": 311, "TP10": 1238}
 SENSORS = {
     "direct": ("TP8", 1.057331),
     "serdes": ("C25", 1.051651),
@@ -78,11 +78,11 @@ def inspect(row, stream):
     g = row["group"]
     pf = row["C144_pF"]
     if (
-        (row["revision"], row["fixture"]) != ("R4.10-P2", "B1.12")
-        or pf not in ("220", "68")
+        (row["revision"], row["fixture"]) != ("R4.10-P2B", "B1.12")
+        or pf not in ("100", "68")
         or g not in GROUPS
     ):
-        raise ValueError("Use B1.12, R4.10-P2 and either 220 or 68 pF")
+        raise ValueError("Use B1.12, R4.10-P2B and either 100 or 68 pF")
     r, dr, dm, err, dt = (float(row[k]) for k in META[-5:])
     if not all(math.isfinite(x) and x > 0 for x in (r, dr, dm, err, dt)) or dr >= r:
         raise ValueError("Use positive calibrated values and uncertainties")
@@ -194,7 +194,7 @@ def inspect(row, stream):
                 issues.add(k + " missing ramp crossing")
             else:
                 report["rise_min_us"][k] = rise
-                if rise < (584 if k == "TP7" else MIN_US[k]):
+                if rise < (310 if k == "TP7" else MIN_US[k]):
                     issues.add(k + " faster than planned")
 
     def guard(label, first, last, minimum=0):
@@ -225,7 +225,7 @@ def inspect(row, stream):
                 a + " to TP37",
                 cross(a, SENSORS[g][1], False),
                 cross(b, 0.4, True),
-                537 if pf == "68" else 1738,
+                537 if pf == "68" else 790,
             )
             guard("TP37 before C18", cross(b, 1.8, False), start(c))
         elif g in ("io", "core"):
@@ -234,7 +234,7 @@ def inspect(row, stream):
             if g == "io":
                 guard("VIN before TP35", cross(a, 2.69386, False), cross(b, 0.4, True), 2816)
             else:
-                guard("IO before TP36", cross(a, 1.72032, False), cross(b, 0.4, True), 955)
+                guard("IO before TP36", cross(a, 1.72032, False), cross(b, 0.4, True), 781)
         elif g == "gate":
             guard("C18 before ON", settled(a), cross(c, 0.35, True))
             guard("PG before ON", cross(b, 0.505, False), cross(c, 0.35, True), 285)

@@ -108,6 +108,15 @@ def prepare(root, cli):
         "TP13",
         "C8",
         "C9",
+        "C7",
+        "C11",
+        "C16",
+        "C24",
+        "C144",
+        "C167",
+        "C140",
+        "C143",
+        "C146",
     }
     changed = {"U7", "R4", "R5", "C5", "R183"}
 
@@ -129,7 +138,26 @@ def prepare(root, cli):
         assert {pair for pair in nets[n] if pair[0] in changed} == c
     cpl = {r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")}
     assert set(cpl) == set(before) | {"R183"} and len(cpl) == 295
-    assert {k for k in cpl if before.get(k) != cpl[k]} == changed | {"R122", "C8", "C9"}
+    assert {k for k in cpl if before.get(k) != cpl[k]} == changed | {
+        "R122",
+        "C8",
+        "C9",
+        "C7",
+        "C11",
+        "C16",
+        "C24",
+        "C144",
+        "C167",
+        "C140",
+        "C143",
+        "C146",
+        "C72",
+        "C75",
+        "C78",
+        "C82",
+        "C83",
+        "C161",
+    }
     assert json.loads(files["Checks/step.json"])["parts"].keys() == cpl.keys()
     bom = []
     for ref, row in sorted(cpl.items()):
@@ -245,6 +273,7 @@ def prepare(root, cli):
 
     files["Checks/P2-boot.csv"] = (",".join(FIELDS) + "\n").encode()
     files["Checks/check_a3_reset_capture.py"] = Path("scripts/check_a3_reset_capture.py").read_bytes()
+    files["Checks/P2-input-bias.json"] = Path("docs/data/a3-reset-p2-input-bias.json").read_bytes()
     files["Checks/thermal-capture.csv"] = (",".join(NTC_COLUMNS) + "\n").encode()
     files["Checks/thermal-waveform.csv"] = (",".join(NTC_WAVEFORM_COLUMNS) + "\n").encode()
     files["Checks/check_a3_thermal_captures.py"] = Path("scripts/check_a3_thermal_captures.py").read_bytes()

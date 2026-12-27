@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 import pcbnew as pcb
 from extract_x61_slot import CARD
+from shape_a3_reset_filter import filter24, timers
 from shape_a3_reset_interfaces import shape_interfaces
 from shape_a3_reset_monitors import shape_monitors
 from shape_a3_reset_power import edit as shape_power
@@ -29,7 +30,7 @@ PART = "TLV4041R5DBVR"
 SHEET = "https://www.ti.com/lit/ds/symlink/tlv4041.pdf"
 IO, INPUT, SENSE, OUT = "IO_1V8", "PERST_N", "PERST_BIAS", "PERST_1V8_N"
 PG = "/debug/PG_BUF"
-REVISION = "R4.10-P2"
+REVISION = "R4.10-P2B"
 BOM = {
     "R4": ("100k", "RC0402FR-07100KL"),
     "R5": ("301k", "RC0402FR-07301KL"),
@@ -452,19 +453,19 @@ def schematic(folder, b):
 
 
 def io_filter(board, folder):
-    """Use the local U5 output combination on U4. Centres, routing and sense tap stay put."""
+    """Reuse the Murata 0603 pads on IO output and all three buck inputs. Centres, routing and sense tap stay put."""
     from stage_card_serdes_compact_filter import update_schematic
 
     pair = {}
     template = board.FindFootprintByReference("C17")
     assert template.GetFPIDAsString() == "x61:C_Murata_0603_0p80x0p95"
     assert template.GetFieldByName("MPN").GetText() == "GRM188Z71A106KA73D"
-    for ref in ("C8", "C9"):
+    for ref in ("C8", "C9", "C7", "C11", "C16"):
         fp = board.FindFootprintByReference(ref)
         assert fp.GetFieldByName("MPN").GetText() == "CL10A226MPCNUBE"
         assert fp.GetOrientationDegrees() == template.GetOrientationDegrees() == -90
         assert [m.m_Filename for m in fp.Models()] == [m.m_Filename for m in template.Models()]
-        for i, net in (("1", IO), ("2", "GND")):
+        for i, net in (("1", IO if ref in ("C8", "C9") else "VIN_PROTECTED"), ("2", "GND")):
             old = fp.FindPadByNumber(i)
             target = template.FindPadByNumber(i)
             assert (
@@ -496,6 +497,8 @@ def build(folder, cli, quick=False):
     shape_monitors(b)
     io_filter(b, p.parent)
     shape_interfaces(b, p.parent)
+    filter24(b, p.parent)
+    timers(b, p.parent)
     b.GetTitleBlock().SetRevision("A3 " + REVISION + " PERST evaluation")
     if not quick:
         schematic(p.parent, b)

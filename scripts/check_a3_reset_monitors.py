@@ -15,6 +15,7 @@ from shapely import LineString, Point, Polygon, box, union_all
 
 LAYERS = {"F": ("In1", 0.0994), "B": ("In6", 0.0994), "In4": ("In6", None), "In5": ("In6", 0.1)}
 EXPECTED = {
+    *(("B", n) for n in ("GND", "SERDES_2V5", "CORE_1V1", "IO_1V8", "TX_1V1")),
     ("F", "USB_CC_HIGH_N"),
     ("F", "USB_VBUS_5V"),
     ("F", "KELVIN_SERDES_1V1"),
@@ -89,10 +90,10 @@ def read(files):
 
 def compare(a, b):
     assert a["pads"] == b["pads"] and sum(a["pads"].values()) == 646 * 8 and a["holes"].equals(b["holes"])
-    assert a["lines"].keys() ^ b["lines"].keys() == {("In6", "GND")}
-    assert {**a["widths"], ("In6", "GND"): {0.15}} == b["widths"]
+    assert a["lines"].keys() ^ b["lines"].keys() == {("In6", "GND"), ("B", "TX_1V1")}
+    assert {**a["widths"], ("In6", "GND"): {0.15}} == {**b["widths"], ("B", "TX_1V1"): {0.15}}
     edits = []
-    for k in sorted(b["lines"]):
+    for k in sorted(a["lines"].keys() | b["lines"].keys()):
         left, right = a["lines"][k], b["lines"][k]
         if Counter(t.wkb for t in left) == Counter(t.wkb for t in right):
             continue
@@ -149,7 +150,7 @@ def drawing(a, b):
     def label(x, y, s, sz=20, color="#cddfea", bold=500):
         out.append(f'<text x="{x}" y="{y}" font-size="{sz}" font-weight="{bold}" fill="{color}">{s}</text>')
 
-    label(40, 53, "R4.10-P2    /    감시선과 접지 동박", 32, "white", 700)
+    label(40, 53, "R4.10-P2B    /    감시선과 접지 동박", 32, "white", 700)
     label(
         40,
         95,
@@ -295,14 +296,16 @@ def monitor_files(current, report):
     previous = io.BytesIO(
         subprocess.check_output(["git", "show", "fd9b5ec:" + Path(str(ART) + ".zip").as_posix()])
     )
-    with ZipFile(previous) as old, ZipFile(current) as now:
+    from check_a3_reset_filter import reference
+
+    with ZipFile(previous) as old, ZipFile(current) as now, reference() as prior:
         for path in [
             "Assembly/P2-BOM.csv",
             "Assembly/P2-CPL.csv",
             "Assembly/Excluded.csv",
             *[n for n in old.namelist() if n.endswith(".kicad_sch")],
         ]:
-            assert old.read(path) == now.read(path), path
+            assert old.read(path) == prior.read(path), path
         a, b = read(old), read(now)
         data = compare(a, b)
     native = {(r["net"], r["layer"]): r["mm"] for r in report["references"]["remaining_gaps"]}

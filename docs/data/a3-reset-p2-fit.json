@@ -175,9 +175,9 @@
   ],
   "package_dimension_sources": {
     "RC0402FR-07100KL": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-07100KL",
+    "GRM188Z71A106KA73D": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2",
     "CL10A226MPCNUBE": "https://product.samsungsem.com/mlcc/CL10A226MPCNUB.do",
     "RC0402FR-074K7L": "https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-074K7L",
-    "GRM188Z71A106KA73D": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188Z71A106KA73-01A.pdf#page=2",
     "LFE5UM-25F-8BG381C": "https://www.latticesemi.com/api/document/download?id=213#page=121",
     "TPS3895ADRYR": "https://www.ti.com/lit/ds/symlink/tps3895.pdf#page=33",
     "GRM188R60J476ME15D": "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R60J476ME15-01A.pdf#page=2",
@@ -514,8 +514,19 @@
       "face": "bottom",
       "x0_mm": 114.985,
       "x1_mm": 115.585,
-      "s0_mm": 13.18,
-      "s1_mm": 13.48,
+      "s0_mm": 12.845,
+      "s1_mm": 13.145,
+      "projection_from_laminate_mm": 0.385,
+      "inspection_gap_from_laminate_mm": 0.585,
+      "basis": "STEP bounds"
+    },
+    {
+      "ref": "C161",
+      "face": "bottom",
+      "x0_mm": 114.2,
+      "x1_mm": 114.5,
+      "s0_mm": 13.105,
+      "s1_mm": 13.705,
       "projection_from_laminate_mm": 0.385,
       "inspection_gap_from_laminate_mm": 0.585,
       "basis": "STEP bounds"
@@ -543,12 +554,12 @@
       "basis": "Envelope of STEP and oriented package drawing"
     },
     {
-      "ref": "C161",
+      "ref": "C82",
       "face": "bottom",
-      "x0_mm": 114.2,
-      "x1_mm": 114.5,
-      "s0_mm": 13.52,
-      "s1_mm": 14.12,
+      "x0_mm": 114.985,
+      "x1_mm": 115.585,
+      "s0_mm": 13.575,
+      "s1_mm": 13.875,
       "projection_from_laminate_mm": 0.385,
       "inspection_gap_from_laminate_mm": 0.585,
       "basis": "STEP bounds"
@@ -576,15 +587,15 @@
       "basis": "STEP bounds"
     },
     {
-      "ref": "C82",
+      "ref": "C24",
       "face": "bottom",
-      "x0_mm": 114.985,
-      "x1_mm": 115.585,
-      "s0_mm": 13.93,
-      "s1_mm": 14.23,
-      "projection_from_laminate_mm": 0.385,
-      "inspection_gap_from_laminate_mm": 0.585,
-      "basis": "STEP bounds"
+      "x0_mm": 114.34,
+      "x1_mm": 116.14,
+      "s0_mm": 14.33,
+      "s1_mm": 15.33,
+      "projection_from_laminate_mm": 1.085,
+      "inspection_gap_from_laminate_mm": 1.285,
+      "basis": "Envelope of STEP and oriented package drawing"
     },
     {
       "ref": "R27",
@@ -600,10 +611,10 @@
     {
       "ref": "C72",
       "face": "bottom",
-      "x0_mm": 116.75,
-      "x1_mm": 117.25,
-      "s0_mm": 14.47,
-      "s1_mm": 15.47,
+      "x0_mm": 116.99,
+      "x1_mm": 117.49,
+      "s0_mm": 14.5,
+      "s1_mm": 15.5,
       "projection_from_laminate_mm": 0.585,
       "inspection_gap_from_laminate_mm": 0.785,
       "basis": "STEP bounds"
@@ -620,17 +631,6 @@
       "basis": "STEP bounds"
     },
     {
-      "ref": "C24",
-      "face": "bottom",
-      "x0_mm": 114.505,
-      "x1_mm": 115.655,
-      "s0_mm": 14.625,
-      "s1_mm": 15.275,
-      "projection_from_laminate_mm": 0.735,
-      "inspection_gap_from_laminate_mm": 0.935,
-      "basis": "Envelope including assembly maximum in step-check.json"
-    },
-    {
       "ref": "C135",
       "face": "bottom",
       "x0_mm": 123.36,
@@ -644,8 +644,8 @@
     {
       "ref": "C78",
       "face": "bottom",
-      "x0_mm": 113.2,
-      "x1_mm": 113.7,
+      "x0_mm": 113.05,
+      "x1_mm": 113.55,
       "s0_mm": 14.82,
       "s1_mm": 15.82,
       "projection_from_laminate_mm": 0.585,
@@ -666,8 +666,8 @@
     {
       "ref": "C75",
       "face": "bottom",
-      "x0_mm": 118.08,
-      "x1_mm": 119.08,
+      "x0_mm": 118.2,
+      "x1_mm": 119.2,
       "s0_mm": 14.9,
       "s1_mm": 15.4,
       "projection_from_laminate_mm": 0.585,
@@ -3152,12 +3152,12 @@
     {
       "ref": "C11",
       "face": "top",
-      "x0_mm": 115.575,
-      "x1_mm": 116.625,
-      "s0_mm": 39.025,
-      "s1_mm": 40.875,
-      "projection_from_laminate_mm": 1.035,
-      "inspection_gap_from_laminate_mm": 1.235,
+      "x0_mm": 115.6,
+      "x1_mm": 116.6,
+      "s0_mm": 39.05,
+      "s1_mm": 40.85,
+      "projection_from_laminate_mm": 1.085,
+      "inspection_gap_from_laminate_mm": 1.285,
       "basis": "Envelope of STEP and oriented package drawing"
     },
     {
@@ -3196,23 +3196,23 @@
     {
       "ref": "C16",
       "face": "top",
-      "x0_mm": 125.075,
-      "x1_mm": 126.125,
-      "s0_mm": 39.525,
-      "s1_mm": 41.375,
-      "projection_from_laminate_mm": 1.035,
-      "inspection_gap_from_laminate_mm": 1.235,
+      "x0_mm": 125.1,
+      "x1_mm": 126.1,
+      "s0_mm": 39.55,
+      "s1_mm": 41.35,
+      "projection_from_laminate_mm": 1.085,
+      "inspection_gap_from_laminate_mm": 1.285,
       "basis": "Envelope of STEP and oriented package drawing"
     },
     {
       "ref": "C7",
       "face": "top",
-      "x0_mm": 106.075,
-      "x1_mm": 107.125,
-      "s0_mm": 39.525,
-      "s1_mm": 41.375,
-      "projection_from_laminate_mm": 1.035,
-      "inspection_gap_from_laminate_mm": 1.235,
+      "x0_mm": 106.1,
+      "x1_mm": 107.1,
+      "s0_mm": 39.55,
+      "s1_mm": 41.35,
+      "projection_from_laminate_mm": 1.085,
+      "inspection_gap_from_laminate_mm": 1.285,
       "basis": "Envelope of STEP and oriented package drawing"
     },
     {
@@ -3669,7 +3669,7 @@
       75.47
     ]
   ],
-  "revision": "A3 R4.10-P2",
+  "revision": "A3 R4.10-P2B",
   "probe_revision": "M1.1",
   "assembly": {
     "source_rfq": "A3-NTC-RAMP-R4-P2.zip",

@@ -139,7 +139,7 @@ class P2(unittest.TestCase):
         from math import hypot
 
         refs = {k for k, (_, _, p) in self.parts.items() if p and p.startswith(("GRM188", "CL10A"))}
-        self.assertEqual(len(refs), 14)
+        self.assertEqual(len(refs), 15)
         near = {}
         for station in report["stations"]:
             ref = station["ref"]
@@ -167,7 +167,7 @@ class P2(unittest.TestCase):
                 gap(o) for o in report["stations"] if o != station and o["face"] == station["face"]
             )
         self.assertEqual(near.keys(), refs)
-        self.assertAlmostEqual(min(near.values()), 0.52, 5)
+        self.assertAlmostEqual(min(near.values()), 0.455, 5)
         self.assertAlmostEqual(near["C8"], 0.60, 5)
         self.assertEqual({r["ref"] for r in rows}, set(self.data("step")["parts"]))
         self.assertIn(b'(gr_text "O1"', self.z.read("Hardware/Card/x61_accel.kicad_pcb"))
@@ -194,7 +194,7 @@ class P2(unittest.TestCase):
         )
         row = dict.fromkeys(FIELDS, "")
         row.update(
-            revision="R4.10-P2",
+            revision="R4.10-P2B",
             fixture="B1.12",
             scope_record="synthetic",
             edge_error_us="0.05",
@@ -268,11 +268,15 @@ class P2(unittest.TestCase):
             self.assertNotEqual(project["rule_severities"][rule], "ignore")
         report = self.data("P2-width")
         self.assertEqual(report["routing"][1], self.data("CAM")["routing"])
-        self.assertEqual(report["line_matches"], 4513)
+        self.assertEqual(report["line_matches"], 4509)
         self.assertEqual(len(report["previous_connection_errors"]), 6)
+        self.assertEqual(
+            sorted(v["width_mm"] for v in report["previous_connection_errors"]),
+            [0.0200, 0.0200, 0.0202, 0.0442, 0.0718, 0.0790],
+        )
         self.assertFalse(self.data("drc")["violations"])
-        self.assertEqual(len(report["unchanged_non_copper_CAM"]), 6)
-        changes = report["io_openings"]
+        self.assertEqual(len(report["prior_unchanged_non_copper_CAM"]), 6)
+        changes = report["prior_io_openings"]
         self.assertEqual(len(changes), 3)
         for layer in ("Mask", "Paste", "Silkscreen"):
             self.assertEqual(
@@ -315,8 +319,8 @@ class P2(unittest.TestCase):
         self.assertEqual(min(row["mask_mm"] for row in stats["mounts"]), 0.235)
         self.assertEqual(min(row["ink_mm"] for row in stats["mounts"]), 0.17857)
         self.assertEqual(stats["probe_ink_to_bore_mm"], {"V5": 0.182, "O1": 0.5883})
-        self.assertEqual(stats["copper_removed_added"]["F"], [5, 6])
-        self.assertEqual(list(stats["copper_removed_added"].values()).count([0, 0]), 7)
+        self.assertEqual(stats["probe_copper_removed_added"]["F"], [5, 6])
+        self.assertEqual(list(stats["probe_copper_removed_added"].values()).count([0, 0]), 7)
         self.assertEqual(
             self.z.read("Drawings/P2-interfaces.svg"), Path(str(ART) + "-interfaces.svg").read_bytes()
         )
@@ -367,7 +371,7 @@ class P2(unittest.TestCase):
         self.assertEqual(
             self.z.read("Drawings/P2-monitors.svg"), Path(str(ART) + "-monitors.svg").read_bytes()
         )
-        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -12)
+        self.assertEqual(sum(s["traces"][1] - s["traces"][0] for s in review["changes"]), -16)
 
     def test_cam_parser_warnings(self):
         # Check KiCad's extra macro argument and Excellon header ordering directly in shipped CAM.
@@ -401,7 +405,7 @@ class P2(unittest.TestCase):
                     self.assertEqual(len(args), 10)
                     self.assertEqual(float(args[9]), 0)
                     counts["trailing_zero"] += 1
-        self.assertEqual(counts, {"drills": 2, "layers": 15, "trailing_zero": 366})
+        self.assertEqual(counts, {"drills": 2, "layers": 15, "trailing_zero": 369})
 
     def test_p2_dc_and_feedback(self):
         d = self.data("P2-width")
@@ -428,10 +432,10 @@ class P2(unittest.TestCase):
 
     def test_package(self):
         d = self.data("CAM")
-        self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2", 435, 295))
+        self.assertEqual((d["pcb_revision"], d["net_count"], d["installed"]), ("R4.10-P2B", 435, 295))
         self.assertFalse(d["opens"] or d["shorts"] or d["copper"]["unprobed_islands"])
         self.assertEqual((d["copper"]["conductors"], d["ipc_contacts"]), (428, 2005))
-        self.assertEqual(d["drills"]["type_vii"], 185)
+        self.assertEqual(d["drills"]["type_vii"], 186)
         self.assertLess(d["lines"]["PERST_BIAS"], 3.6)
         self.assertLess(d["lines"]["PERST_N"], 20)
         self.assertGreater(d["cam_review"]["nearest_top_mm"]["SPI_IO3"], 1.6)
@@ -480,7 +484,7 @@ class P2(unittest.TestCase):
         for name in views:
             self.assertTrue(self.z.read(name).startswith(b"\x89PNG\r\n"))
         for path in sheets:
-            self.assertIn(b'(rev "R4.10-P2")', self.z.read(path))
+            self.assertIn(b'(rev "R4.10-P2B")', self.z.read(path))
         bom = {
             r["Reference"]: r
             for r in csv.DictReader(self.z.read("Assembly/P2-BOM.csv").decode().splitlines())

@@ -22,6 +22,35 @@ class Startup(unittest.TestCase):
         cls.d = json.loads(cls.z.read("Checks/P2-startup.json"))
         cls.s = cls.d["schedule"]
 
+    def test_coupled_startup_parts(self):
+        self.assertEqual(self.d["revision"], "R4.10-P2B")
+        for r in ("C7", "C11", "C16", "C24"):
+            self.assertEqual(self.parts[r], self.parts["C17"])
+            self.assertIn((r, "1"), self.nets["SERDES_2V5" if r == "C24" else "VIN_PROTECTED"])
+        values = {"C140": "270p", "C143": "270p", "C146": "270p", "C144": "100p", "C167": "560p"}
+        self.assertEqual({k: self.parts[k][0].split()[0] for k in values}, values)
+        path = Path("docs/data/a3-reset-p2-input-bias.json")
+        self.assertEqual(self.z.read("Checks/P2-input-bias.json"), path.read_bytes())
+        sample = dict(json.loads(path.read_bytes())["samples_V_uF"][self.parts["C7"][2]])
+        cap = self.d["capacitors"]
+        self.assertAlmostEqual(sample[3.6] * 0.9 * 0.85 * 0.95, cap["VIN_screen_uF"])
+        self.assertAlmostEqual(
+            (sample[2.6] + sample[2.65]) * 0.5 * 0.9 * 0.85 * 0.95, cap["C24_sensitivity_uF"]
+        )
+        self.assertGreater(cap["VIN_screen_uF"] * 0.8, 3)
+        self.assertGreater(cap["C24_extra_20pct_loss_uF"], 4)
+        self.assertGreater(cap["C167_only_upper_mA"], 680)
+        self.assertLess(self.d["power"]["cases"]["bench_max_controlled"]["R7_upper_mA"], 488)
+        self.assertLess(self.s["RT"]["100"]["stress"]["clocks"]["19.4"]["example_ms"], 99)
+        self.assertGreater(self.s["RT"]["100"]["stress"]["clocks"]["19.4"]["full_ms"], 169)
+        self.assertEqual(self.z.read("Drawings/P2-filter.svg"), Path(str(ART) + "-filter.svg").read_bytes())
+        delta = json.loads(self.z.read("Checks/P2-width.json"))["filter_delta"]
+        self.assertEqual(len(delta["changed_parts"]), 9)
+        self.assertEqual(len(delta["moved"]), 7)
+        self.assertEqual(len(delta["pad_bounds_mm"]), 10)
+        self.assertEqual(delta["drills_unchanged"], 652)
+        self.assertEqual(list(delta["removed_added"].values()).count([0, 0]), 6)
+
     def test_trial(self):
         self.assertFalse(self.d["measured"] or self.d["release"])
         trial = self.d["trial"]
@@ -86,15 +115,15 @@ class Startup(unittest.TestCase):
         t = self.s["RT"]["68"]
         self.assertAlmostEqual(t["guard_us"]["last_bead_to_U5"], 390.33, 2)
         self.assertAlmostEqual(t["guard_us"]["U5_to_U46"], 146.93, 2)
-        self.assertAlmostEqual(t["stress"]["clocks"]["19.4"]["example_ms"], 99.758, 3)
-        self.assertGreater(t["stress"]["clocks"]["62"]["full_ms"], 107)
+        self.assertAlmostEqual(t["stress"]["clocks"]["19.4"]["example_ms"], 98.036, 3)
+        self.assertGreater(t["stress"]["clocks"]["62"]["full_ms"], 105)
 
     def test_current(self):
         cases = self.d["power"]["cases"]
         pre = self.s["precharge"]
         for k, expect in zip(
             ("rig", "slot", "mux", "VIN", "IO", "CORE", "U5", "U46"),
-            (1.4, 2.2, 2.32, 76.72, 38.6, 182.4, 20, 25.6),
+            (1.4, 2.2, 2.32, 40.72, 38.6, 182.4, 20, 20.6),
             strict=True,
         ):
             self.assertAlmostEqual(sum(self.d["banks"][k]["parts"].values()), expect)
@@ -103,7 +132,7 @@ class Startup(unittest.TestCase):
             sum(pre[k + "_mA"] for k in ("JP1", "TP33", "VIN", "other")), pre["combined_mA"]
         )
         self.assertAlmostEqual(pre["TP7_max_slope_V_ms"], SLOPE["TP7"], 6)
-        self.assertEqual(pre["TP7_min_us"], 584)
+        self.assertEqual(pre["TP7_min_us"], 310)
         for k in ("bench_dc", "bench_max_low", "bench_max_controlled"):
             case = cases[k]
             peak = max(
@@ -116,7 +145,7 @@ class Startup(unittest.TestCase):
             )
             upper = 1000 * (peak * 0.01 + 0.020) / 9.95
             self.assertAlmostEqual(upper, case["R7_upper_mA"])
-            self.assertEqual(upper >= 500, k == "bench_max_low")
+            self.assertLess(upper, 500)
             for mesh in case["meshes"].values():
                 self.assertTrue(all(v > 500 for v in mesh["overlaps_mA"].values()))
         for k, v in zip(("IO", "CORE", "U5", "U46"), ("TP9", "TP8", "C18", "TP10"), strict=True):
@@ -124,6 +153,29 @@ class Startup(unittest.TestCase):
         for mesh in cases["X61_3pin_loss"]["meshes"].values():
             self.assertLess(mesh["U46"]["recover_mV"], 0)
             self.assertGreater(mesh["U46"]["hold_mV"], 0)
+
+    def test_uvlo_sequence(self):
+        uv = self.d["monitor_V"]["VIN_PROTECTED"]
+        cases = self.d["power"]["cases"]
+        for name in ("X61_3pin_dc", "X61_3pin_loss", "X61_3pin_max_loss"):
+            for mesh in cases[name]["meshes"].values():
+                steps = mesh["sequence"]
+                self.assertEqual(len(steps), 6)
+                for stage, row in steps.items():
+                    off = stage == "TP35_low"
+                    self.assertEqual(row["comparison"], "release" if off else "hold")
+                    trip = uv["maximum_release" if off else "maximum_fall"] + 1e-5
+                    self.assertAlmostEqual(row["required_NT8_V"], trip)
+                    self.assertAlmostEqual(row["margin_mV"], 1e3 * (row["NT8_V"] - trip))
+                    self.assertGreater(row["slot_priority_margin_mV"], 0)
+                    self.assertGreater(row["U2_in_V"], 2.7)
+                    self.assertLess(row["source_for_NT8_V"], 3.003)
+                self.assertGreater(steps["TP35_low"]["margin_mV"], 108)
+                self.assertLess(steps["TP35_low"]["input_mA"], 54)
+                self.assertGreater(steps["U46"]["margin_mV"], 34)
+                if name == "X61_3pin_max_loss":
+                    self.assertLess(mesh["stress_overlap"]["U5+U46"], 1.2)
+                    self.assertGreater(mesh["overlaps_mA"]["U5+U46"], 650)
 
     def test_u4_filter(self):
         data = self.d["io_filter"]
@@ -166,10 +218,10 @@ class Startup(unittest.TestCase):
 
 def meta(group, **change):
     values = [
-        "R4.10-P2",
+        "R4.10-P2B",
         "B1.12",
         "synthetic",
-        "220",
+        "100",
         group,
         group,
         group + ".csv",
@@ -252,11 +304,12 @@ class Waveforms(unittest.TestCase):
             self.assertIn(label, r["hold"])
 
         def kink(t, row):
-            if 500 <= t <= 600:
-                row[2] += 0.003 * min(t - 500, 600 - t)
+            # Brief acceleration with a monotonic recovery. The mean still passes.
+            if 500 <= t <= 700:
+                row[2] += min(0.006 * (t - 500), 0.002 * (700 - t))
 
         r = inspect(meta("io"), wave("io", edit=kink))
-        self.assertGreater(r["rise_min_us"]["TP7"], 584)
+        self.assertGreater(r["rise_min_us"]["TP7"], 310)
         self.assertIn("TP7 locally faster than planned", r["review"])
         self.assertEqual(r["result"], "REVIEW")
         raw = wave("split", widths=(1150, 20, 1500))

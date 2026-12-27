@@ -18,8 +18,7 @@ from a3_config_transfer import FULL_BYTES, RATES, RESERVE_MS, START_MS
 from check_a3_ntc_aux_trim import DIV, LOADS, settings
 from check_a3_ntc_inrush import RAILS, cap_uF
 from check_a3_ntc_r4 import gate_limits
-from check_a3_ntc_ramp import caps
-from check_a3_ntc_rt import BASE, commands
+from check_a3_ntc_rt import commands
 from check_a3_ntc_slot import (
     AUXILIARY,
     DIVIDER,
@@ -29,6 +28,7 @@ from check_a3_ntc_slot import (
     MESHES,
     MUX_IQ,
     OVERHEAD,
+    PR_MIN,
     SENSE_ERROR,
     extract,
     network,
@@ -43,11 +43,13 @@ from check_a3_pcie_startup import (
     require_pins,
     resistance,
 )
+from check_a3_reset_filter import filter_screen
 from check_card_core_monitor_connectivity import read_netlist
 from stage_a3_ntc_c24 import check, generate
 
 RIG = Path("review/b1-cem-release-timer/B1.12-MINI-DELAY.zip")
 CARD = "Hardware/Card/x61_accel.kicad_pcb"
+BASE = "GRM1555C1H101FA01D"
 OPTION = "GRM1555C1H680FA01D"
 TRIAL = 68
 # Require <500 mA upper at R7 after the stated 10 +/-0.05 mohm and +/-20 uV allowances.
@@ -111,12 +113,12 @@ MPNS = {
     **dict.fromkeys(("U3", "U4", "U5"), "TPS62825ADMQR"),
     "C144": BASE,
     "C147": "GRM1555C1H102GA01D",
-    "C167": "GRM1555C1H821GA01D",
+    "C167": "GRM1555C1H561GA01D",
     "C152": "GRT1555C1H131FA02D",
     "C171": "GRM1555C1H331FA01D",
     "C172": "GRM0335C1H101GA01D",
     "C173": "GRM1555C1H103JE01D",
-    **dict.fromkeys(("C140", "C143", "C146"), "GRM0335C1E331GA01D"),
+    **dict.fromkeys(("C140", "C143", "C146"), "GRM0335C1E271GA01D"),
 }
 
 
@@ -138,8 +140,8 @@ def rework(root, cli, files, nets, parts, pos):
             if name == CARD or f.name == "power_sense_analog.kicad_sch":
                 for old, new, count in [
                     (BASE, OPTION, 2),
-                    ("220p C0G 1%", "68p C0G 1%", 1),
-                    ("2543940", "3694012", 1),
+                    ("100p C0G 1%", "68p C0G 1%", 1),
+                    ("3693919", "3694012", 1),
                 ]:
                     assert raw.count(old.encode()) == count
                     raw = raw.replace(old.encode(), new.encode())
@@ -306,7 +308,7 @@ def inventory(files):
         "U46": ["RAMP_2V5", "AUX_2V5", "SERDES_2V5"],
     }.items():
         collect(k, nets, parts, pos, rs)
-    assert [item["uF"] for item in bank.values()] == [1.4, 2.2, 2.32, 76.72, 38.6, 182.4, 20, 25.6]
+    assert [item["uF"] for item in bank.values()] == [1.4, 2.2, 2.32, 40.72, 38.6, 182.4, 20, 20.6]
     return nets, parts, pos, bank
 
 
@@ -314,8 +316,8 @@ def schedule(th, thermal, regulators, bank, route_ns):
     u44 = sum(thermal[k] for k in ("open_sensor_fixed_rail_rc_screen_ms", "comparator_por_after_2p4_V_ms"))
     u44 += thermal["u44_ct_charge_screen_ms"][1]
     # U2 Eq 4 and ratio of dVdt currents, deliberately not a guaranteed slew.
-    fast = 2000 / (820 * 0.97805) * 3.82 / 2.21
-    slow = 2000 / (820 * 1.02195) * 0.81 / 2.21
+    fast = 2000 / (560 * 0.97805) * 3.82 / 2.21
+    slow = 2000 / (560 * 1.02195) * 0.81 / 2.21
     uv = th["VIN_PROTECTED"]
     initial = 1.2 + 1.3 * 0.9 / 0.8 + 0.5
     u2_delay = uv["maximum_release"] / slow
@@ -330,8 +332,8 @@ def schedule(th, thermal, regulators, bank, route_ns):
     tr_slow = 2 * slope(u5["maximum_dc"] + 0.008, 10000 * 1.05195)
     td_slow = 2 * 0.404 * 10 * 1.05195
     ct2early = 1000 * 0.97805 * 1.08 / 375
-    ct1early = 330 * 0.97805 * 1.08 / 365
-    ct34early = 330 * 0.97805 * 1.08 / 375
+    ct1early = 270 * 0.97805 * 1.08 / 365
+    ct34early = 270 * 0.97805 * 1.08 / 375
 
     # Express the tail as the time between the earliest possible voltage crossing
     # and full voltage on that same linear ramp. No credit for next-stage delay.
@@ -380,7 +382,7 @@ def schedule(th, thermal, regulators, bank, route_ns):
                 "VIN_to_NT8": u2_delay,
                 "CT2": u20(1000, 235),
                 "IO": buck,
-                "CT1": u20(330, 245),
+                "CT1": u20(270, 245),
                 "CORE": buck,
                 "RT": rt,
                 "U5": buck,
@@ -388,7 +390,7 @@ def schedule(th, thermal, regulators, bank, route_ns):
                 "U47": gate["late_example_ms"],
                 "U46_to_10": td_slow,
                 "U46_from_10": 1.125 * tr_slow,
-                "CT3_CT4": u20(330, 235),
+                "CT3_CT4": u20(270, 235),
                 "U8": u8,
             }
             tp1 = sum(parts.values())
@@ -492,6 +494,7 @@ def draw(mesh, bank, rig, regulators, th, plan):
         ("bench_max_controlled", [1.155, 1.89, 2.625], 3.361575, 0.075, 0),
         ("X61_3pin_dc", dc, 3.003, 0.05, 0),
         ("X61_3pin_loss", dc, 3.003, 0.1, 0.1),
+        ("X61_3pin_max_loss", [1.155, 1.890, 2.625], 3.003, 0.1, 0.1),
     ]:
         volts = np.array(v)
         bench = name.startswith("bench")
@@ -528,6 +531,43 @@ def draw(mesh, bank, rig, regulators, th, plan):
                 a + "+" + b: 1000 * solve(demand(b, a))["total_A"]
                 for a, b in [("IO", "CORE"), ("CORE", "U5"), ("U5", "U46")]
             }
+            if not bench:
+                # With TP35 LOW, U4 is disabled directly and U22 disables U3 and U5.
+                # Model a fully settled U2 output, keeping the entire 150 mW
+                # allowance and all housekeeping loads. No USB back-feed.
+                off = np.zeros(7)
+                off[:4] = OVERHEAD / 4
+                sequence = {"TP35_low": off, **{k: demand(k) for k in (*intervals, "steady")}}
+                checks = row["sequence"] = {}
+                uv = th["VIN_PROTECTED"]
+                for label, power in sequence.items():
+                    release = label == "TP35_low"
+                    threshold = uv["maximum_release" if release else "maximum_fall"] + SENSE_ERROR
+                    q = solve(power)
+
+                    def required(voltage, state=state, power=power, extra=extra, threshold=threshold):
+                        return state(power, voltage, extra)["NT8_V"] - threshold
+
+                    need = boundary(required, 2.85, 3.15)
+                    checks[label] = {
+                        "comparison": "release" if release else "hold",
+                        "required_NT8_V": threshold,
+                        "NT8_V": q["NT8_V"],
+                        "TP7_V": q["TP7_V"],
+                        "input_mA": 1000 * q["card_A"],
+                        "margin_mV": 1000 * (q["NT8_V"] - threshold),
+                        "source_for_NT8_V": need,
+                        "U2_in_V": q["U2_IN_V"],
+                        "slot_priority_margin_mV": 1000 * (q["PR1_top_V"] - PR_MIN),
+                    }
+                    if not release:
+                        assert abs(checks[label]["margin_mV"] - row[label]["hold_mV"]) < 1e-9
+                    assert abs(required(need)) < 1e-8
+                check = row["stress_overlap"] = {}
+                for spec in row["overlaps_mA"]:
+                    earlier, later = spec.split("+")
+                    both = solve(demand(later, earlier))
+                    check[spec] = 1000 * (both["NT8_V"] - uv["maximum_fall"] - SENSE_ERROR)
             if bench:
                 row["core_limit_mA"] = 1000 * boundary(
                     lambda x: solve(demand("U46", core=x))["total_A"] - PLAN_A, 0.20, 0.45
@@ -635,13 +675,14 @@ def analyze(root, cli, files):
         require_pins(nets, n, pins)
     assert [parts[k][0].split()[0] for k in ("C15", "C167", "C172", "C173", "C144", "C152")] == [
         "3.9n",
-        "820p",
+        "560p",
         "100p",
         "10n",
-        "220p",
+        "100p",
         "130p",
     ]
     require_pins(nets, "/power/FB_U5", "R11.2 R12.1 R180.1 C15.2 U5.3", exact=True)
+    assert "C166" not in pos and parts["C147"][0].startswith("1n ")
     th = thresholds(nets, parts)
     slot, _, _ = settings(348000, 332000)
     reg = slot["base"]["limits"]["regulators_V"]
@@ -663,14 +704,14 @@ def analyze(root, cli, files):
     current = draw(mesh, bank, rig, reg, th, plan)
     cad, change = rework(root, cli, files, nets, parts, pos)
     result = {
-        "revision": "R4.10-P2",
+        "revision": "R4.10-P2B",
         "measured": False,
         "release": False,
         "banks": bank,
         "monitor_V": th,
         "PWM_V": reg,
         "trial": cad,
-        "capacitors": caps(parts)[1],
+        "capacitors": filter_screen(parts, nets, bank, mesh, rig, reg, th, plan, current),
         "schedule": plan,
         "power": current,
         "io_filter": io_output(parts, mesh, bank, rig, reg, th, plan, current),
@@ -702,7 +743,7 @@ def underside(z, pos):
 
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="722" viewBox="0 0 1170 722">',
-        "<title>A3 R4.10-P2 • C144 / bottom copper / USB edge up</title>",
+        "<title>A3 R4.10-P2B • C144 / bottom copper / USB edge up</title>",
         '<rect width="1170" height="722" fill="#0c1d2c"/>',
         '<rect x="40" y="102" width="752.5" height="580.5" rx="3" fill="#132c40"/>',
     ]
@@ -765,7 +806,7 @@ def underside(z, pos):
     out.append(f'<rect x="{x - 36}" y="{y + 42}" width="72" height="27" rx="5" fill="#0c1d2c"/>')
     label(x - 26, y + 62, "C144", 19, "#ffcb67")
     label(830, 137, "C144   /   0402", 25, "#ffcb67")
-    label(830, 173, "기본   220 pF", 21)
+    label(830, 173, "기본   100 pF", 21)
     label(830, 205, BASE, 18, "#b4cddc")
     label(830, 264, "B1.12 시험   68 pF", 21)
     label(830, 296, OPTION, 18, "#b4cddc")

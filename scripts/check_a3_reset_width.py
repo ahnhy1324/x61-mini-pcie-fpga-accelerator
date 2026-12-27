@@ -135,7 +135,7 @@ def cam_views(old, new, b):
             f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" font-weight="600" font-family="Segoe UI, Malgun Gothic, sans-serif">{s}</text>'
         )
 
-    label(30, 45, "R4.10-P2   /   전원 배선 수정 전후", 28, "#ffffff")
+    label(30, 45, "R4.10-P2B   /   전원 배선 수정 전후", 28, "#ffffff")
     label(
         30,
         78,
@@ -263,7 +263,21 @@ def cam_views(old, new, b):
     return {"line_matches": native.total(), "feedback": checks}, "\n".join(out) + "\n"
 
 
-def verify(board, files, ref):
+def geometry(o):
+    from dataclasses import replace
+
+    a = getattr(o, "aperture", None)
+    if a is None:
+        return type(o).__name__, tuple(o.outline), tuple(o.arc_centers)
+    return (
+        type(o).__name__,
+        tuple(getattr(o, key, None) for key in ("x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "clockwise")),
+        repr(replace(a, original_number=None)),
+        type(a).__name__,
+    )
+
+
+def verify_prior(board, files, ref):
     """Match unaffected artwork and isolate the four resized U4 filter pad openings."""
     from io import BytesIO
 
@@ -313,20 +327,6 @@ def verify(board, files, ref):
         from itertools import groupby
 
         from check_a3_ntc_cam_connectivity import GerberFile
-
-        def geometry(o):
-            a = getattr(o, "aperture", None)
-            if a is None:
-                return type(o).__name__, tuple(o.outline), tuple(o.arc_centers)
-            return (
-                type(o).__name__,
-                tuple(
-                    getattr(o, key, None)
-                    for key in ("x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "clockwise")
-                ),
-                repr(replace(a, original_number=None)),
-                type(a).__name__,
-            )
 
         objects = GerberFile.from_string(raw.decode("ascii")).objects
         if length == 0.8 and not k.endswith("-F_Paste.gbr"):
@@ -442,8 +442,8 @@ def verify(board, files, ref):
             zones[z.GetZoneName()] = round(g.area, 6)
     assert len(zones) == 4
     return {
-        "unchanged_non_copper_CAM": sorted(unchanged),
-        "io_openings": openings,
+        "prior_unchanged_non_copper_CAM": sorted(unchanged),
+        "prior_io_openings": openings,
         "pours_mm2": zones,
         "connection_minimum_mm": 0.1,
     }
@@ -471,7 +471,42 @@ def check_necks(cli, old):
         d = json.loads(out.read_bytes())
         assert not d["unconnected_items"]
         assert Counter(i["type"] for i in d["violations"]) == {"connection_width": 6}
-        return [{"kind": v["type"], "items": [i["pos"] for i in v["items"]]} for v in d["violations"]]
+        # KiCad may report different participating objects at a multi-way joint.
+        # Compare the actual violated width, net, layer and location instead.
+        import re
+
+        groups = []
+        for v in d["violations"]:
+            desc = v["description"]
+            minimum, actual = [float(x.replace(",", ".")) for x in re.findall(r"(\d+[.,]\d+) mm", desc)]
+            assert minimum == 0.10 and actual < minimum
+            layer = re.search(r"\((B|In[16])\.Cu\)$", desc).group(1)
+            nets = {re.search(r"\[([^]]+)\]", item["description"]).group(1) for item in v["items"]}
+            assert len(nets) == 1
+            net = nets.pop()
+            points = [(i["pos"]["x"], i["pos"]["y"]) for i in v["items"]]
+            if layer == "B":
+                if net == "JTAG_TDO":
+                    assert all(126.3 < x < 127.1 and 103.7 < y < 104.3 for x, y in points), points
+                    site = "R30.2"
+                else:
+                    assert net == "GND" and all(
+                        103.2 < x < 103.9 and 101.9 < y < 102.8 for x, y in points
+                    ), points
+                    site = "R101/R115"
+            else:
+                site = "GND In1 BGA sense" if layer == "In1" else "GND In6 west"
+                assert net == "GND" and any(site in i["description"] for i in v["items"])
+            groups.append(
+                {"kind": v["type"], "site": site, "layer": layer + ".Cu", "net": net, "width_mm": actual}
+            )
+        assert Counter(g["site"] for g in groups) == {
+            "R30.2": 1,
+            "R101/R115": 1,
+            "GND In1 BGA sense": 2,
+            "GND In6 west": 2,
+        }
+        return sorted(groups, key=lambda g: (g["site"], g["width_mm"]))
 
 
 def standard_files(baseline, current, report=None, *, cli="kicad-cli"):
@@ -505,17 +540,24 @@ def standard_files(baseline, current, report=None, *, cli="kicad-cli"):
         assert changes(board) == [[l, n, tuple(p), a, b] for l, n, p, a, b in report["straight"][1]]
         assert routing(board) == report["routing"][1] == json.loads(files["Checks/CAM.json"])["routing"]
         info, drawing = cam_views(old, new, board)
-        info.update(verify(board, files, old))
+        from check_a3_reset_filter import drawing as filter_drawing
+        from check_a3_reset_filter import manufacturing, reference
+
+        with reference() as prior:
+            info.update(verify_prior(board, {n: prior.read(n) for n in prior.namelist()}, old))
+            info["filter_delta"] = manufacturing(prior, new)
+            filter_svg = filter_drawing(prior, new)
         info["previous_connection_errors"] = check_necks(cli, baseline)
         report.update(info)
     report.update(
-        revision="R4.10-P2",
+        revision="R4.10-P2B",
         measured=False,
         scope="P2 before and after copper edits. Positive copper, single load per port in milliohms at 85 C, ideal terminal spread. No return, inductance, parts or control loop.",
     )
     return {
         "Checks/P2-width.json": (json.dumps(report, indent=1, allow_nan=False) + "\n").encode(),
         "Drawings/P2-width.svg": drawing.encode(),
+        "Drawings/P2-filter.svg": filter_svg,
     }
 
 
