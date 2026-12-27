@@ -147,7 +147,7 @@ class P2(unittest.TestCase):
             cap_error_pF="0.2",
             J1_22_abs_leak_uA="8.5",
             leak_error_uA="0.3",
-            R7_peak_mA="497",
+            R7_peak_mA="496.99",
             current_error_mA="3",
             extra_U7_5_edges="0",
             enumerated="yes",
@@ -172,17 +172,24 @@ class P2(unittest.TestCase):
             {"enumerated": "no"},
             {"extra_U7_5_edges": "1"},
             {"REFCLK_valid_ms": "115.9"},
+            {"R7_peak_mA": "497"},
             {"R7_peak_mA": "497.01"},
             {"R7_peak_mA": "501", "current_error_mA": ""},
             {"CLKREQ_low_ms": "1.10"},
         ]:
             self.assertEqual(assess({**row, **change})["result"], "HOLD", change)
-        for change in [{"TP3_done_ms": "101"}, {"U7_5_release_ms": "116.00005"}, {"cap_error_pF": ""}]:
+        for change in [
+            {"TP3_done_ms": "100.9999"},
+            {"TP3_done_ms": "101"},
+            {"U7_5_release_ms": "116.00005"},
+            {"cap_error_pF": ""},
+        ]:
             self.assertEqual(assess({**row, **change})["result"], "REVIEW")
         for change in [
             {"revision": "R4.10"},
             {"CN10_1V5_valid_ms": "1"},
             {"edge_error_us": "nan"},
+            {"edge_error_us": "0"},
             {"cap_error_pF": "-0.1"},
             {"U7_supply_min_V": "2"},
         ]:

@@ -22,6 +22,7 @@ def publish(root):
         )
         for name, suffix in (("P2.svg", ".svg"), ("top.png", "-top.png"), ("bottom.png", "-bottom.png")):
             Path(str(ART) + suffix).write_bytes(z.read("Drawings/" + name))
+        Path(str(ART) + "-C144.svg").write_bytes(z.read("Rework/C144-location.svg"))
     Path(str(ART) + ".zip").write_bytes(data)
 
 

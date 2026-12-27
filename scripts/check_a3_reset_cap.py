@@ -21,25 +21,27 @@ COUPLED = ("/debug/DONE_BUF", "IO_OK", "VIN_PROTECTED", "PERST_1V8_N", "SPI_IO3"
 GROUPS = TARGETS + COUPLED
 
 
-def geometry(z):
-    view = sh.box(102, -122, 117, -105)
+def geometry(z, *, view=None, groups=GROUPS):
+    if view is None:
+        view = sh.box(102, -122, 117, -105)
     layers = []
     for name in LAYERS:
-        by_net = {k: [] for k in (*GROUPS, "other")}
+        by_net = {k: [] for k in (*groups, "other")}
         for obj in copper_objects(z, name):
             g = shape(obj)
             if g.intersects(view):
                 key = net(obj)
-                by_net[key if key in GROUPS else "other"].append(g.intersection(view))
+                by_net[key if key in groups else "other"].append(g.intersection(view))
         layers.append({k: sh.union_all(v) for k, v in by_net.items()})
-    holes = {k: [] for k in (*GROUPS, "other")}
+    holes = {k: [] for k in (*groups, "other")}
     for g, plated in drill_data(z):
         if not plated or not g.intersects(view):
             continue
         # Solid equipotential cylinder to the outer edge of the plated wall.
-        key = next((k for k in GROUPS if layers[0][k].covers(g.centroid)), "other")
+        key = next((k for k in groups if layers[0][k].covers(g.centroid)), "other")
         holes[key].append(g.buffer(0.020))
-    assert len(holes["PERST_N"]) == 2 and not holes["PERST_BIAS"]
+    if groups == GROUPS:
+        assert len(holes["PERST_N"]) == 2 and not holes["PERST_BIAS"]
     return layers, {k: sh.union_all(v) for k, v in holes.items()}
 
 
@@ -68,7 +70,7 @@ def stack_grid(dx, radius, scale):
     return np.array(z), np.array(eps), ids
 
 
-def solve(geo, key, dx, radius, *, scale=1.0, wall=True):
+def solve(geo, key, dx, radius, *, scale=1.0, wall=True, taps=None):
     layers, holes = geo
     x0, y0, x1, y1 = sh.union_all([row[key] for row in layers]).bounds
     pad = radius + dx * 4
@@ -88,7 +90,8 @@ def solve(geo, key, dx, radius, *, scale=1.0, wall=True):
     other = image(sh.union_all([g for k, g in holes.items() if k != key]))
     live = [image(row[key]) for row in layers]
     ground = [image(sh.union_all([g for k, g in row.items() if k != key])) for row in layers]
-    taps = [k for k in GROUPS if k != key] if key == "PERST_BIAS" else []
+    if taps is None:
+        taps = [k for k in GROUPS if k != key] if key == "PERST_BIAS" else []
     tap_barrels = [image(holes[k]) for k in taps]
     tap_metal = [[image(row[k]) for k in taps] for row in layers]
     currents = [[] for _ in taps]

@@ -116,6 +116,12 @@ def write_index(data):
         local = json.loads(p2.read('Checks/local.json'))['fine']['cases']
         data['resetP2'] = dict(dc=json.loads(p2.read('Checks/reset.json')),
                                minimum={str(n): min(r['u7_min_V'] for r in local if r['io_mA']==n) for n in (100,200)})
+        startup = json.loads(p2.read('Checks/P2-startup.json'))
+        if (startup['revision']!='R4.10-P2' or startup['measured'] or startup['release']
+                or p2.read('Rework/C144-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-P2-C144.svg').read_bytes()
+                or len(startup['trial']['matching_CAM'])!=17):
+            raise ValueError('Check P2 startup and C144 rework')
+        data['resetP2']['startup'] = {k:startup[k] for k in ('schedule','power')}
         rework = json.loads(p2.read('Checks/thermal.json'))
         if len(rework['matching_CAM'])!=17 or (rework['matching_nets'],rework['matching_positions'])!=(435,295):
             raise ValueError('Check the P2 R173 option')

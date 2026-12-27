@@ -58,7 +58,7 @@ def assess(row):
     needed = [k for k in FIELDS[3:-1] if k not in skip]
     v = {k: float(row[k]) for k in needed if row[k].strip()}
     for k, x in v.items():
-        if not math.isfinite(x) or (not k.endswith("_V") and x < 0):
+        if ("error" in k and x <= 0) or not math.isfinite(x) or (not k.endswith("_V") and x < 0):
             raise ValueError("Invalid measurement " + k)
     hold = []
     review = ["missing " + k for k in needed if k not in v]
@@ -83,6 +83,8 @@ def assess(row):
             report[key + "_upper"] = v[key] + v[err]
             if v[key] <= limit < report[key + "_upper"]:
                 hold.append(key + " over limit with uncertainty")
+            elif key == "R7_peak_mA" and report[key + "_upper"] == limit:
+                hold.append("R7 reaches 500 mA including uncertainty")
     for name, (lo, hi) in WINDOWS.items():
         a, b = name + "_min_V", name + "_max_V"
         if a in v and b in v and v[a] > v[b]:
@@ -108,8 +110,8 @@ def assess(row):
                 hold.append("REFCLK lead below 100 us")
         if rail is not None and done is not None:
             report["done_elapsed_max_ms"] = done - rail + e
-            if done - rail + e > 100 + 1e-10:
-                review.append("100 ms design target exceeded")
+            if done - rail + e >= 100 - 1e-10:
+                review.append("No margin to 100 ms design target")
         for stamp, label in [(host, "J1_22"), (card, "U7_5")]:
             if stamp is not None and done is not None:
                 report["DONE_before_" + label + "_min_ms"] = stamp - done - e

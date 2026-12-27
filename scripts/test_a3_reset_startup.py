@@ -1,0 +1,273 @@
+"""Regression tests for the P2 archive and synthetic, simultaneous B1.12 waveforms."""
+
+import csv
+import io
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+from build_a3_reset import ART
+from check_a3_reset_ramps import GROUPS, META, MIN_US, SLOPE, header, inspect, run
+from check_card_core_monitor_connectivity import read_netlist
+
+
+class Startup(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.z = ZipFile(str(ART) + ".zip")
+        cls.addClassCleanup(cls.z.close)
+        cls.nets, cls.parts = read_netlist(io.BytesIO(cls.z.read("Checks/net.xml")))
+        cls.d = json.loads(cls.z.read("Checks/P2-startup.json"))
+        cls.s = cls.d["schedule"]
+
+    def test_trial(self):
+        self.assertFalse(self.d["measured"] or self.d["release"])
+        trial = self.d["trial"]
+        self.assertEqual([trial[k] for k in ("erc", "drc", "parity", "unconnected")], [0] * 4)
+        self.assertEqual((trial["placements"], trial["nets"]), (295, len(self.nets)))
+        cam = [k for k in self.z.namelist() if k.startswith("CAM/") and k.endswith((".drl", ".gbr"))]
+        self.assertEqual(len(cam), 17)
+        self.assertCountEqual(cam, trial["matching_CAM"])
+        (row,) = csv.DictReader(self.z.read("Rework/C144-only.csv").decode().splitlines())
+        self.assertEqual(
+            (row["Ref"], row["Side"], row["Restore"]), ("C144", "bottom", self.parts["C144"][2])
+        )
+        self.assertEqual(row["Remove"], trial["original"])
+        self.assertEqual(row["Restore"], row["Remove"])
+        self.assertEqual(row["Trial"], "GRM1555C1H680FA01D")
+        self.assertEqual(row["Trial"], trial["option"])
+        self.assertEqual(self.z.read("Rework/C144-location.svg"), Path(str(ART) + "-C144.svg").read_bytes())
+        for net, ref, low, high in (
+            ("CT_CORE_GROUP", "C144", 0.79, 0.91),
+            ("/filters/CT_AUX_PG", "C172", 0.2, 0.24),
+        ):
+            self.assertIn((ref, "1"), self.nets[net])
+            self.assertIn((ref, "2"), self.nets["GND"])
+            fields = self.d["timing_copper"][net]
+            self.assertEqual(len(fields), 5)
+            self.assertTrue(all(v["net"] == net and low < v["pF"] < high for v in fields))
+
+    def test_image_and_route_limits(self):
+        spi = self.d["spi"]
+        nets = spi["nets"]
+        self.assertEqual((len(nets), spi["segments"], spi["vias"]), (7, 76, 14))
+        self.assertAlmostEqual(spi["mm"], 60.719, 3)
+        for k, v in nets.items():
+            self.assertEqual(
+                set(v["pads"]),
+                {f"{ref}.{pad}" for ref, pad in self.nets[k if k in self.nets else "/configuration/" + k]},
+            )
+
+        def span(k):
+            return nets[k]["mm"] + 0.95 * nets[k]["count"]
+
+        delay = 0.007 * (span("SPI_CLK_SRC") + span("SPI_CLK") + max(span(f"SPI_IO{i}") for i in range(4)))
+        self.assertAlmostEqual(delay, self.s["read_path_ns"])
+        self.assertEqual(self.s["full_B"], 712082)
+        for pf in ("220", "100", "68"):
+            rt = self.s["RT"][pf]
+            self.assertTrue(all(v > 0 for v in rt["guard_us"].values()))
+            self.assertAlmostEqual(rt["RT_min_ms"], 12 * int(pf) * 0.98805 / 1500)
+            for mode in ("slow", "stress"):
+                entry = rt[mode]
+                self.assertAlmostEqual(sum(entry["parts_ms"].values()), entry["TP1_ms"])
+                fixed = entry["TP1_ms"] + 34.105
+                for nominal, row in entry["clocks"].items():
+                    rate = float(nominal)
+                    throughput = 400 * rate
+                    self.assertAlmostEqual(fixed + 712082 / throughput, row["full_ms"])
+                    self.assertAlmostEqual(fixed + 163840 / throughput, row["example_ms"])
+                    self.assertLess(fixed + row["limit_B"] / throughput, 100)
+                    self.assertGreaterEqual(fixed + (row["limit_B"] + 1) / throughput, 100)
+                    self.assertAlmostEqual(row["read40_ns"], 400 / (1.2 * rate) - 11 - delay)
+                    self.assertEqual(row["read40_ns"] > 0, rate <= 19.4)
+        t = self.s["RT"]["68"]
+        self.assertAlmostEqual(t["guard_us"]["last_bead_to_U5"], 390.33, 2)
+        self.assertAlmostEqual(t["guard_us"]["U5_to_U46"], 146.93, 2)
+        self.assertAlmostEqual(t["stress"]["clocks"]["19.4"]["example_ms"], 99.758, 3)
+        self.assertGreater(t["stress"]["clocks"]["62"]["full_ms"], 107)
+
+    def test_current(self):
+        cases = self.d["power"]["cases"]
+        pre = self.s["precharge"]
+        for k, expect in zip(
+            ("rig", "slot", "mux", "VIN", "IO", "CORE", "U5", "U46"),
+            (1.4, 2.2, 2.32, 76.72, 62.6, 182.4, 20, 25.6),
+            strict=True,
+        ):
+            self.assertAlmostEqual(sum(self.d["banks"][k]["parts"].values()), expect)
+        self.assertIn("C5", self.d["banks"]["IO"]["parts"])
+        self.assertAlmostEqual(
+            sum(pre[k + "_mA"] for k in ("JP1", "TP33", "VIN", "other")), pre["combined_mA"]
+        )
+        self.assertAlmostEqual(pre["TP7_max_slope_V_ms"], SLOPE["TP7"], 6)
+        self.assertEqual(pre["TP7_min_us"], 584)
+        for k in ("bench_dc", "bench_max_low", "bench_max_controlled"):
+            case = cases[k]
+            peak = max(
+                pre["combined_mA"],
+                *(
+                    m[n]["mA"]
+                    for m in case["meshes"].values()
+                    for n in ("IO", "CORE", "U5", "U46", "steady")
+                ),
+            )
+            upper = 1000 * (peak * 0.01 + 0.020) / 9.95
+            self.assertAlmostEqual(upper, case["R7_upper_mA"])
+            self.assertEqual(upper >= 500, k == "bench_max_low")
+            for mesh in case["meshes"].values():
+                self.assertTrue(all(v > 500 for v in mesh["overlaps_mA"].values()))
+        for k, v in zip(("IO", "CORE", "U5", "U46"), ("TP9", "TP8", "C18", "TP10"), strict=True):
+            self.assertEqual(cases["bench_max_controlled"]["min_rise_us"][k], MIN_US[v])
+        for mesh in cases["X61_3pin_loss"]["meshes"].values():
+            self.assertLess(mesh["U46"]["recover_mV"], 0)
+            self.assertGreater(mesh["U46"]["hold_mV"], 0)
+
+    def test_templates_blank(self):
+        self.assertEqual(
+            self.z.read("Checks/check_a3_reset_ramps.py"),
+            Path("scripts/check_a3_reset_ramps.py").read_bytes(),
+        )
+        self.assertEqual(self.z.read("Checks/P2-ramps.csv").decode().splitlines(), [",".join(META)])
+        self.assertEqual(len(GROUPS), 13)
+        for g in GROUPS:
+            self.assertEqual(
+                self.z.read(f"Checks/Channels/{g}.csv").decode().splitlines(), [",".join(header(g))]
+            )
+
+
+def meta(group, **change):
+    values = [
+        "R4.10-P2",
+        "B1.12",
+        "synthetic",
+        "220",
+        group,
+        group,
+        group + ".csv",
+        "10",
+        ".05",
+        ".020",
+        "1",
+        ".05",
+    ]
+    return {**dict(zip(META, values, strict=True)), **change}
+
+
+def wave(group, starts=None, widths=None, edit=None):
+    # Artificial time series for checker tests only. Each group is an independent acquisition.
+    high = {
+        "JP1": 3.37,
+        "TP33": 3.30,
+        "TP9": 1.854,
+        **dict.fromkeys(("TP8", "C25", "C26", "C27"), 1.123),
+        **dict.fromkeys(("TP10", "C18", "C23", "C24"), 2.559),
+        **dict.fromkeys(("PG_AUX", "TP1", "INIT_N", "DONE"), 1.854),
+    }
+    starts = starts or ((210, 1500, 3000) if group == "input" else (210, 4500, 5500))
+    widths = widths or (
+        (1000, 1100, 1250) if group == "input" else (1150, 20, 2300 if group == "split" else 1200)
+    )
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(header(group))
+    ramps = [(high.get(k, 3.18), t0, w) for k, t0, w in zip(GROUPS[group], starts, widths, strict=True)]
+    for t in range(9001):
+        row = [t, 4.8 if t >= 200 else 0, *(v * min(1, max(0, (t - t0) / w)) for v, t0, w in ramps)]
+        if edit:
+            edit(t, row)
+        writer.writerow(row)
+    out.seek(0)
+    return out
+
+
+class Waveforms(unittest.TestCase):
+    def test_groups(self):
+        for g in GROUPS:
+            with self.subTest(group=g):
+                result = inspect(meta(g), wave(g))
+                self.assertEqual(result["result"], "WITHIN_SAMPLED_GROUP", result)
+                self.assertAlmostEqual(result["peak_upper_mA"], 4820 / 9.95)
+                self.assertTrue(result["separation_min_us"])
+                json.dumps(result, allow_nan=False)
+
+    def test_edge_order(self):
+        for g, starts, label in [
+            ("direct", (210, 2000, 3500), "TP8 to TP37"),
+            ("tx", (210, 900, 1080), "C27 before U5"),
+            ("gate", (210, 4500, 4600), "PG before ON"),
+            ("split", (210, 4500, 800), "C18 before TP10"),
+            ("aux_pair", (210, 4500, 4100), "C23 and C24 before TP38"),
+            ("program", (210, 5300, 4500), "ALL_RAILS_OK before PROGRAM"),
+            ("boot", (210, 5300, 4500), "INIT before DONE"),
+        ]:
+            with self.subTest(group=g):
+                r = inspect(meta(g), wave(g, starts))
+                self.assertIn(label + " early or unresolved", r["hold"])
+        fast = inspect(meta("direct", C144_pF="68"), wave("direct", (210, 2000, 3500)))
+        self.assertEqual(fast["result"], "WITHIN_SAMPLED_GROUP")
+
+    def test_shunt_and_instability(self):
+        for col, val, label in [
+            (1, 4.955, "R7 reaches 500 mA with uncertainty"),
+            (1, -0.021, "Reverse R7 current"),
+            (2, 3.4, "JP1 outside supply window"),
+            (3, 2.9, "TP33 falling or restarted"),
+        ]:
+            r = inspect(
+                meta("input"),
+                wave(
+                    "input",
+                    edit=lambda t, v, col=col, val=val: v.__setitem__(col, val) if t == 3001 else None,
+                ),
+            )
+            self.assertIn(label, r["hold"])
+
+        def kink(t, row):
+            if 500 <= t <= 600:
+                row[2] += 0.003 * min(t - 500, 600 - t)
+
+        r = inspect(meta("io"), wave("io", edit=kink))
+        self.assertGreater(r["rise_min_us"]["TP7"], 584)
+        self.assertIn("TP7 locally faster than planned", r["review"])
+        self.assertEqual(r["result"], "REVIEW")
+        raw = wave("split", widths=(1150, 20, 1500))
+        self.assertIn("TP10 faster than planned", inspect(meta("split"), raw)["review"])
+        dead = wave("boot", edit=lambda t, v: v.__setitem__(4, 0))
+        self.assertIn("DONE never settled", inspect(meta("boot"), dead)["hold"])
+
+    def test_inputs(self):
+        for fields in [
+            {"fixture": "X61"},
+            {"C144_pF": "100"},
+            {"rail_error_mV": "nan"},
+            {"R7_error_mohm": "0"},
+            {"R7_mohm": "0.04"},
+        ]:
+            with self.assertRaises(ValueError):
+                inspect(meta("input", **fields), io.StringIO(""))
+        for lines in ("", "0,0,0,0,0\n1,0,0,0,0", "0,0,0,0,0\n0,0,0,0,0", "0,nan,0,0,0"):
+            with self.assertRaises(ValueError):
+                inspect(meta("input"), io.StringIO(",".join(header("input")) + "\n" + lines))
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "index.csv"
+            (out.parent / "io.csv").write_text(wave("io").getvalue(), encoding="utf8", newline="")
+
+            def save(records):
+                with out.open("w", encoding="utf8", newline="") as f:
+                    w = csv.DictWriter(f, fieldnames=META)
+                    w.writeheader()
+                    w.writerows(records)
+                return run(out)
+
+            self.assertEqual(len(save([meta("io")])), 1)
+            for records in (
+                [],
+                [meta("io"), meta("io", record="second", waveform="IO.csv")],
+                [meta("io"), meta("core", record="io")],
+                [meta("io", waveform="../io.csv")],
+            ):
+                with self.assertRaises(ValueError):
+                    save(records)
