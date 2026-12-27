@@ -200,7 +200,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <h3 id="r47-transfer" style="scroll-margin-top:92px">구성 플래시 · 실제로 몇 바이트까지 읽을 수 있나</h3>
 <p>기본 조립은 19.4 MHz에서 계산상 설정 시간이 남지만, 56개 EBR을 따로 초기화하면 가장 작게 압축해도 100 ms를 넘깁니다. 아래에서 초기화량과 읽기 속도를 바꿔 보세요.</p>
 <div class="slot-form">
-<label>실장 조합<select id="aux-xfit"><option value="default">기본 · 220 pF / 10 nF</option><option value="100p_8n2">외부 시험 · 100 pF / 8.2 nF</option></select></label>
+<label>실장 조합<select id="aux-xfit"><option value="default">기본 · 220 pF / 10 nF</option><option value="100p_8n2">외부 시험 · 100 pF / 8.2 nF</option><option value="four">네 부품 · 6.8 nF</option><option value="four_late">네 부품 · 추가 지연</option></select></label>
 <label>고속 데이터 구간<select id="aux-xpayload"><option value="floor">압축 이론 하한</option><option value="plain">비압축 프레임 소계</option><option value="example">160 KiB 예시</option><option value="measured">직접 입력 · 클럭 수</option></select></label>
 <label>공칭 클럭 (MHz)<select id="aux-xmhz"><option>2.4</option><option>4.8</option><option>9.7</option><option selected>19.4</option><option>38.8</option><option>62</option></select></label>
 </div>
@@ -222,6 +222,26 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p>비압축 7,562프레임에 데이터 74 B와 CRC·더미 3 B씩, 따로 초기화한 EBR마다 2,318 B씩 더합니다. 압축 하한은 데이터가 프레임당 10 B로 줄어드는 이론값입니다. 초기화할 EBR 데이터에는 압축을 적용하지 않습니다. 제어 명령과 클럭 전환, 웨이크업의 실제 길이는 미확정입니다.</p>
 <p>U6.2와 R171.2가 비아를 공유합니다. U1.V2에서 U6.2까지 평면 배선은 7.105 mm입니다. R171에서 측정한 파형을 FPGA 수신 파형으로 사용하지 마세요. U6의 EBh 명령·주소·모드·더미 20클럭은 데이터 클럭에서 제외합니다. 네 데이터선의 설정과 유지, TP2 INIT과 TP3 DONE, 지그와 카드의 리셋 시각을 대조합니다. <a href="../docs/manufacturing/a3-ntc-r4.md#플래시-파형과-기동-기록의-대조">계측 절차</a>와 <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip">ZIP</a> 안의 Checks/R4-transfer.csv를 함께 사용하세요.</p>
 </details>
+<section id="r49-four" style="scroll-margin-top:92px">
+<h3>네 부품을 교체할 때 · B1.12 지그 전용</h3>
+<p>기본 조립을 유지합니다. 네 부품을 바꾸면 TP1까지 계산상 8.62 ms를 줄이지만, C24의 실효용량과 전류 여유가 부족합니다. C24를 15 µF로 유지하고 C173을 6.8 nF로 바꾸면 JP1 3.3835 V에서도 501.57 mA가 흐르는 계산입니다. <a href="../docs/manufacturing/a3-ntc-r4.md#c24를-유지할-때의-선택">기본 부품 전류 비교</a></p>
+<div class="slot-form">
+<label>JP1 전압<select id="aux-fsource"><option value="B1.12">3.3165 V · 지그 하한</option><option value="low">3.361575 V · 정밀 전원 하한</option><option value="high">3.378425 V · 정밀 전원 상한</option></select></label>
+<label>R7과 차동 계측 오차<select id="aux-fprobe"><option value="coarse_mA">±0.10 mΩ · ±0.05 mV</option><option value="upper_mA">±0.05 mΩ · ±0.02 mV</option></select></label>
+<label>기동 지연 가정<select id="aux-fcase"><option value="four">네 부품 · C173 6.8 nF</option><option value="four_late">네 부품 · 추가 지연</option></select></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small>오차 포함 전류 상한</small><strong id="aux-fpeak"></strong><span id="aux-fraw"></span></div>
+<div><small>TP1까지</small><strong id="aux-ftp1"></strong><span>기본 44.081 ms</span></div>
+<div><small>19.4 MHz · 100 ms 직전까지</small><strong id="aux-fbytes"></strong><span id="aux-fgap"></span></div>
+<div><small>C24 보수적 추정</small><strong id="aux-fcap" style="color:#a63e20"></strong><span>필요한 실효용량 ≥3 µF</span></div>
+</div>
+<p id="aux-fstatus" class="slot-status slot-warn" aria-live="polite"></p>
+<details id="r49-four-lands"><summary>양면 작업 위치와 원복 값 · C144, C147, C173, C24</summary>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-four.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-four.svg" alt="상면 C173과 하면 C144, C147, C24 교체 위치. C147 아래 C166은 비워 둡니다."></a><figcaption>거버 개구와 조립 좌표를 대조했습니다. 금색 패드 8개만 작업합니다. 주황색 C166은 미실장입니다. C167, C172와 열 차단 저항 R173은 그대로 둡니다.</figcaption></figure>
+<p>기본 조립을 기준으로 한 시험입니다. <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>검토 ZIP</a>의 Rework/R4-four.csv에 교체 전후 품번이 있습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#b112에서-네-부품을-교체하는-시험">계산 근거와 계측 절차</a>에서 열 보호 순서와 용량 조건을 확인하세요.</p>
+</details>
+</section>
 <h3 id="r47-reset" style="scroll-margin-top:92px">B1.12에서 저속 읽기 시험 · Pi 5 리셋</h3>
 <p>카드 기본 부품과 지그 R69를 유지하고 Pi 5의 리셋 대기 시간을 바꿉니다. 이 표는 위 선택과 독립된 시험 조건입니다. 19.4 MHz, 비압축 712,082 B, 예비 1 ms를 포함해 전송까지 169.950 ms로 놓습니다.</p>
 <div class="slot-form">
@@ -934,6 +954,23 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
  };
  for(const name of ['vinc','vinmode','vinadd','vinpor']) e(name).addEventListener('change',updateVIN);
  updateVIN();
+ const updateFour=()=>{
+   const d=review.ntcR4.four, current=d.current.cases[e('fsource').value];
+   const peak=current[e('fprobe').value], timing=d.timing.cases[e('fcase').value];
+   const limit=timing.rows.find(r=>r.MHz===19.4).max_bytes;
+   const gap=limit-d.timing.optimistic_floor_bytes;
+   e('fpeak').textContent=peak.toFixed(2)+' mA';
+   e('fpeak').style.color=peak>=500?'#a63e20':'#115e68';
+   e('fraw').textContent='계산 피크 '+current.peak_mA.toFixed(2)+' mA';
+   e('ftp1').textContent=timing.TP1_ms.toFixed(3)+' ms';
+   e('fbytes').textContent=limit.toLocaleString('en-US')+' B';
+   e('fgap').textContent='압축 하한 대비 +'+gap.toLocaleString('en-US')+' B';
+   e('fcap').textContent=d.pdn.C24.screen_uF.toFixed(3)+' µF';
+   e('fstatus').textContent='보류 · '+(peak>=500?'전류 상한이 500 mA에 도달하거나 초과합니다. ':'500 mA까지 '+(500-peak).toFixed(2)+' mA 남습니다. ')+
+     'C24 용량과 TP35의 열 보호 순서를 실측해야 합니다. 전송량은 EBR 56개, 예비 1 ms 기준입니다. 62 MHz는 읽기 설정 시간이 부족합니다.';
+ };
+ for(const name of ['fsource','fprobe','fcase']) e(name).addEventListener('change',updateFour);
+ updateFour();
  const updateTransfer=()=>{
    const d=review.ntcR4, model=d.transfer, mode=e('xpayload').value, fit=e('xfit').value;
    const mhz=Number(e('xmhz').value), deadline=e('xref').value==='rig'?d.release:100;
@@ -973,7 +1010,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
    });
    e('xstatus').textContent=(overflow?'이 조건에서 기준을 맞추려면 '+bytes(count-r.max_quad_bytes)+' 이상 줄여야 합니다. ':'계산상 시간 범위에 듭니다. ')+
       (r.read40_ns<=0?'읽기 설정 시간이 부족합니다. ':'실제 읽기 에지와 압축 길이를 확인해야 합니다. ')+
-      (fit==='default'?'실측 전 제작 보류입니다.':'외부 시험 조합은 지그 전압 하한에서 501.47 mA로 시험 한도를 넘습니다.');
+      (fit==='default'?'실측 전 제작 보류입니다.':fit.startsWith('four')?'C24 실효용량이 기준에 미달해 보류합니다.':'외부 시험 조합은 지그 전압 하한에서 501.47 mA로 시험 한도를 넘습니다.');
  };
  for(const key of ['xfit','xpayload','xmhz','xref','xebr','xclock']) e(key).addEventListener('input',updateTransfer);
  updateTransfer();

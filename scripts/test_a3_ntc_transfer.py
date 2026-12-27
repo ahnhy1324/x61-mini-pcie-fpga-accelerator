@@ -31,7 +31,8 @@ class Transfer(unittest.TestCase):
             )
             base = json.loads(z.read("Checks/R4-C167.json"))
             trial = json.loads(z.read("Checks/R4-timing-trial.json"))
-            self.assertEqual(model, envelope(spi["budget"], base, trial))
+            four = json.loads(z.read("Checks/R4-four.json"))
+            self.assertEqual(model, envelope(spi["budget"], base, trial, four))
             for file in (
                 "a3_config_transfer.py",
                 "check_a3_ntc_transfer.py",
@@ -43,7 +44,7 @@ class Transfer(unittest.TestCase):
         self.assertEqual(model["frame_subtotal_bytes"], 582274)
         self.assertEqual(model["with_56_ebr_bytes"], 712082)
         self.assertEqual(model["compressed_floor"] + 56 * model["ebr_bytes"], 228114)
-        self.assertEqual(len(model["rows"]), 24)
+        self.assertEqual(len(model["rows"]), 48)
         for r in model["rows"]:
             b = r["max_quad_bytes"]
             ms = 2 / (800 * r["MHz"])
@@ -51,13 +52,12 @@ class Transfer(unittest.TestCase):
             self.assertGreaterEqual(r["fixed_ms"] + (b + 1) * ms, r["deadline_ms"])
             self.assertEqual(r["read40_ns"] > 0, r["MHz"] <= 19.4)
             if r["deadline_ms"] == 100 and r["read40_ns"] > 0:
-                self.assertLess(b, 228114)
                 if r["MHz"] == 19.4:
-                    trial = r["fit"] != "default"
-                    self.assertEqual(b, 210686 if trial else 169273)
-                    self.assertEqual(
-                        r["max_distinct_ebr_optimistic"], 48 if trial else 30
-                    )
+                    table = {"default": (169273, 30), "100p_8n2": (210686, 48),
+                             "four": (236149, 56), "four_late": (230922, 56)}
+                    self.assertEqual((b, r["max_distinct_ebr_optimistic"]), table[r["fit"]])
+                else:
+                    self.assertLess(b, 228114)
 
     def test_pi_delay(self):
         rig = Path("review/b1-cem-release-timer/B1.12-MINI-DELAY.zip")

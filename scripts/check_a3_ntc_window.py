@@ -33,7 +33,7 @@ def csv_rows(raw, field):
     return result
 
 
-def fit(root, files, cli):
+def fit(root, files, cli, changes=PARTS):
     from stage_a3_ntc_c24 import check, generate
 
     with TemporaryDirectory(dir=root) as temp:
@@ -43,10 +43,10 @@ def fit(root, files, cli):
                 continue
             path = Path(temp) / key
             path.parent.mkdir(exist_ok=True, parents=True)
-            for sheet, old, val, url, new, value, link in PARTS.values():
+            for sheet, old, val, url, new, value, link in changes.values():
                 if path.name not in (sheet + ".kicad_sch", "x61_accel.kicad_pcb"):
                     continue
-                for x, y, count in ((old, new, 2), (val, value, 1), (url, link, 1)):
+                for x, y, count in ((old, new, 1 if old == "GRM155R60J156ME15D" else 2), (val, value, 1), (url, link, 1)):
                     assert raw.count(x.encode()) == count
                     raw = raw.replace(x.encode(), y.encode())
             path.write_bytes(raw)
@@ -63,7 +63,11 @@ def fit(root, files, cli):
         assert {("R4", "2"), ("U1", "R1")} <= after["PERST_1V8_N"]
         assert after["CT_CORE_GROUP"] == {("C144", "1"), ("U43", "7")}
         assert after["/filters/AUX_CT"] == {("C173", "1"), ("U46", "9")}
-        assert a.keys() == b.keys() and {r for r in a if a[r] != b[r]} == PARTS.keys()
+        assert after["CT_VIN_MONITOR"] == {("C166","1"), ("C147","1"), ("U20","4")}
+        assert after["SERDES_2V5"] == {
+            ("C24","1"), ("C82","1"), ("C83","1"), ("FB2","2"), ("NT7","1"), ("U1","V10"), ("U1","V11")
+        }
+        assert a.keys() == b.keys() and {r for r in a if a[r] != b[r]} == changes.keys()
         bom = csv_rows(files["Assembly/RAMP-BOM.csv"], "Reference")
         positions = csv_rows(files["Assembly/RAMP-CPL.csv"], "Ref")
         exchange = io.StringIO()
@@ -71,7 +75,7 @@ def fit(root, files, cli):
         writer.writerow(
             ["Use", "Ref", "Side", "CAD_X_mm", "CAD_Y_mm", "Package", "Remove", "Fit", "Value", "Source"]
         )
-        for ref, (_, old, val, _, new, value, code) in PARTS.items():
+        for ref, (_, old, val, _, new, value, code) in changes.items():
             pos = positions[ref]
             assert a[ref] == (val, a[ref][1], old) and old == bom[ref]["MPN"]
             assert pos["Val"] == val and b[ref] == (value, a[ref][1], new)
@@ -88,7 +92,8 @@ def fit(root, files, cli):
                     old,
                     new,
                     value,
-                    f"https://www.digikey.com/en/products/detail/murata-electronics/{new}/{code}",
+                    f"https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/{code}.pdf"
+                    if ref == "C24" else f"https://www.digikey.com/en/products/detail/murata-electronics/{new}/{code}",
                 ]
             )
         assert positions == csv_rows((work / "positions.csv").read_bytes(), "Ref")
@@ -104,7 +109,7 @@ def fit(root, files, cli):
             "nets": len(after),
             "positions": len(positions),
             "matching_CAM": cam,
-            "changes": {r: positions[r] for r in PARTS},
+            "changes": {r: positions[r] for r in changes},
         }, exchange.getvalue().encode()
 
 
@@ -195,7 +200,7 @@ def evaluate(root, files, power, rig, precharge, budget, cli):
     }, swap
 
 
-def locator(files):
+def locator(files, four=False):
     """Draw real mask apertures, with opposite x directions for the two faces."""
     from check_a3_bare_board_test import MM, Flash, aperture_shape, read_gerber
     from shapely.geometry import box
@@ -208,7 +213,7 @@ def locator(files):
         '<g fill="#132d41"><text x="24" y="36" font-size="22" font-weight="700">R4.9 기동 시험   /   교체할 두 부품의 위치</text>',
         '<text x="24" y="63" font-size="16">USB-C가 위쪽입니다. 금색은 교체할 패드, 청록색은 주변 마스크 개구입니다. 좌표는 CAD 상면 기준입니다.</text></g>',
     ]
-    for ref, face, net, title, x, left, neighbors in [
+    tiles = [
         (
             "C144",
             "B",
@@ -227,7 +232,22 @@ def locator(files):
             122,
             {"U46": -1.12, "C18": -1.58, "C17": -1.58, "C15": -1.03, "R34": 0.85},
         ),
-    ]:
+    ]
+    if four:
+        svg[0] = svg[0].replace("526", "963")
+        svg[1] = svg[1].replace("526", "963")
+        svg[2] = svg[2].replace("두 부품의 위치", "네 부품의 위치 · B1.12 전용")
+        tiles += [
+            ("C147", "B", "CT_VIN_MONITOR", "하면   C147    1 nF  →  820 pF", 24, 103.4,
+             {"U20": -.12, "C143": -.60, "C146": -.44}),
+            ("C24", "B", "SERDES_2V5", "하면   C24    15 µF  →  10 µF", 552, 111.1,
+             {"C72": -1.06, "C78": -1., "C69": -.64, "C82": -.05, "FB5": -.14}),
+        ]
+    for ref, face, net, title, x, left, neighbors in tiles:
+        if four:
+            title = title.replace("8.2 nF", "6.8 nF")
+        if four:
+            svg.append('<g transform="translate(0 437)">' if ref in ("C147","C24") else "<g>")
         side = "bottom" if face == "B" else "top"
         cx = float(cpl[ref]["PosX"])
         cy = -float(cpl[ref]["PosY"])
@@ -270,6 +290,8 @@ def locator(files):
                     continue
                 coords = " ".join(f"{a:.2f},{b:.2f}" for a, b in (pt(i, -j) for i, j in poly.exterior.coords))
                 color = "#ffcc58" if name == ref else "#90bfbb"
+                if ref == "C147" and name == "C166":
+                    color = "#fa9477"
                 svg.append(f'<polygon points="{coords}" fill="{color}"/>')
             assert len(shapes) == 2
             layers[suffix] = shapes
@@ -284,10 +306,12 @@ def locator(files):
         gap, which = min((p.distance(q), name) for p in layers["Mask"] for name, q in nearby)
         assert gap > 0 and which
         report[ref] = {"side": side, "pads": pins, "nearest_mask": which, "gap_mm": round(gap, 5)}
-        for name, offset in {**neighbors, ref: -0.59}.items():
+        for name, offset in {**neighbors, ref: -0.46 if ref == "C147" else -0.59}.items():
             pos = cpl[name]
             assert pos["Side"] == side
             a, b = pt(float(pos["PosX"]), -float(pos["PosY"]) + offset)
+            if name == "C82":
+                a -= 65
             color = "#ffcc58" if name == ref else "#f4ffff"
             svg.append(
                 f'<text x="{a:.1f}" y="{b:.1f}" font-size="17" text-anchor="middle" fill="{color}" stroke="#155458" stroke-width="4" paint-order="stroke" font-weight="700">{name}</text>'
@@ -295,4 +319,9 @@ def locator(files):
         svg.append(
             f'<text x="{x}" y="500" fill="#132d41" font-size="16">X {cx:.3f}   Y {cy:.3f} mm     /     최근접 개구 {which}까지 {gap:.3f} mm</text>'
         )
+        if ref == "C147":
+            assert which == "C166" and "C166" not in cpl
+            svg.append('<text x="111" y="387" text-anchor="middle" font-size="16" fill="#ffb69d" stroke="#155458" stroke-width="4" paint-order="stroke" font-weight="bold">C166 미실장 →</text>')
+        if four:
+            svg.append("</g>")
     return report, ("\n".join(svg) + "\n</svg>\n").encode()

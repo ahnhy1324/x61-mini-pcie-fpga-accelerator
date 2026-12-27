@@ -66,6 +66,41 @@ class Assembly(unittest.TestCase):
                     self.assertIn(("U1", row["ball"]), nets[row["net"]])
             self.assertTrue(all(v["matched"] == 381 for v in data["CAM"].values()))
 
+    def test_four_part_bench(self):
+        with ZipFile(R4) as z:
+            d = json.loads(z.read("Checks/R4-four.json"))
+            parts = list(csv.DictReader(StringIO(z.read("Rework/R4-four.csv").decode())))
+            bom = {r["Reference"]:r["MPN"] for r in csv.DictReader(StringIO(z.read("Assembly/RAMP-BOM.csv").decode("utf-8-sig")))}
+            self.assertEqual(z.read("Rework/R4-four.svg"), R4.with_name(R4.stem+"-four.svg").read_bytes())
+        self.assertEqual({r["Ref"] for r in parts}, {"C24", "C144", "C147", "C173"})
+        self.assertEqual(len(parts), 4)
+        for r in parts:
+            self.assertEqual(r["Remove"], bom[r["Ref"]])
+            self.assertNotEqual(r["Fit"], r["Remove"])
+        self.assertEqual(d["pads"]["C147"]["nearest_mask"], "C166")
+        self.assertNotIn("C166", bom)
+        self.assertEqual(len(d["cad"]["matching_CAM"]), 17)
+        self.assertEqual((d["cad"]["positions"], d["cad"]["nets"]), (294,434))
+        self.assertEqual(d["pdn"]["cases"], 5760)
+        self.assertLess(d["pdn"]["C24"]["screen_uF"], 3)
+        self.assertGreater(d["pdn"]["results"]["3"]["AUX_2V5"]["high_margin_mV"], 2.8)
+        self.assertLess(d["timing"]["early_stress_guard_ms"]["750"], 0)
+        self.assertGreater(d["timing"]["early_stress_guard_ms"]["820"], .075)
+        for key in ("four", "four_late"):
+            r = d["timing"]["cases"][key]["rows"][-1]
+            self.assertLess(r["finish_ms"], 100)
+            self.assertLess(r["read40_ns"], 0)
+        c = d["current"]["cases"]
+        self.assertLess(c["low"]["upper_mA"], 497)
+        self.assertGreater(c["low"]["coarse_mA"], 500)
+        self.assertGreater(c["B1.12"]["upper_mA"], 500)
+        self.assertGreater(c["X61_three"]["U46_mA"], 530)
+        keep = d["current"]["C24_15uF"]
+        self.assertAlmostEqual(keep["6.8"]["top"]["U46_mA"], 501.5745, places=3)
+        self.assertLess(keep["10"]["B1.12"]["upper_mA"], 500)
+        self.assertGreater(keep["8.2"]["B1.12"]["upper_mA"], 500)
+        self.assertLess(keep["8.2"]["low"]["upper_mA"], 500)
+
     def test_paired_trial(self):
         from check_a3_ntc_r4_events import FIELDS
 
@@ -401,7 +436,8 @@ class Assembly(unittest.TestCase):
         )
 
         def audit(n=nets, p=parts, d=dnp):
-            inspect_a3(n, p, d, aux_trim=True, aux_ramp=True)
+            model = inspect_a3(n, p, d, aux_trim=True, aux_ramp=True)
+            self.assertAlmostEqual(model["timer_model_ms"]["u43_nominal_estimate_ms"], 220 / 83)
 
         audit()
         self.assertFalse({"R183", "R184"} & set(parts))
@@ -497,6 +533,24 @@ class ColdStart(unittest.TestCase):
             return stream
         return inspect(stream, 10, 0.1, 0.05, trial=trial, jp1_error_mv=error)
 
+    def test_four_capture(self):
+        def read(dr=.05, dv=.02, **args):
+            raw = self.capture(**({"raw":True, "supply":3.37, "width":1400, "c18":8000} | args))
+            return inspect(raw, 10, dr, dv, four=True, jp1_error_mv=2)
+        with self.assertRaises(ValueError):
+            inspect(None, 10, .05, .02, four=True, trial=True, jp1_error_mv=2)
+        with self.assertRaises(ValueError):
+            inspect(None, 10, .05, .02, four=True)
+        r = read()
+        self.assertEqual(r["verdict"], "REVIEW")
+        self.assertEqual(len(r["issues"]), 1, r["issues"])
+        self.assertIn("TP35", r["issues"][0])
+        self.assertEqual(r["ramp"]["input_proxy_min_us"], 2593)
+        self.assertEqual(r["ramp"]["minimum_us"]["U46"], 1093)
+        for kwargs in ({"width":1300}, {"supply":3.355}, {"dr":.1, "dv":.05}):
+            self.assertGreater(len(read(**kwargs)["issues"]), 1)
+        self.assertEqual(read(peak=5.1)["verdict"], "HOLD")
+
     def test_timing_trial(self):
         with self.assertRaises(ValueError):
             self.capture(trial=True)
@@ -521,6 +575,7 @@ class ColdStart(unittest.TestCase):
             return assess(row | mods, self.capture(raw=True))
 
         self.assertIn("R7 waveform ends before LinkUp with uncertainty", check()["issues"])
+        self.assertEqual(check(fit="four", jp1_error_mv="2")["waveform"]["ramp"]["fit"], "four")
         full = self.capture(raw=True, end=159100)
         nominal = assess(row, full)
         self.assertEqual(nominal["status"], "WITHIN_EVENT_SCREEN")

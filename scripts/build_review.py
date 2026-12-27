@@ -178,12 +178,17 @@ def write_index(data):
             if (r4.read('Rework/C144-C173-location.svg') != (ntc_dir/'A3-NTC-RAMP-R4-timing.svg').read_bytes()
                     or set(trial['cad']['changes']) != {'C144', 'C173'}):
                 raise ValueError('Update the paired R4.9 timing trial and both rework views')
+            four = json.loads(r4.read('Checks/R4-four.json'))
+            if (r4.read('Rework/R4-four.svg') != (ntc_dir/'A3-NTC-RAMP-R4-four.svg').read_bytes()
+                    or set(four['cad']['changes']) != {'C144','C147','C173','C24'}
+                    or four['pdn']['C24']['screen_uF'] >= 3 or four['pdn']['cases'] != 5760):
+                raise ValueError('Recheck the four-part bench trial and C24 hold')
             from a3_config_transfer import envelope
             transfer = json.loads(r4.read('Checks/R4-transfer.json'))
-            if {k:v for k,v in transfer.items() if k != 'probe_nets'} != envelope(spi['budget'],precharge,trial):
+            if {k:v for k,v in transfer.items() if k != 'probe_nets'} != envelope(spi['budget'],precharge,trial,four):
                 raise ValueError('Rebuild the R4.9 configuration timing report')
             reset = json.loads(r4.read('Checks/R4-reset.json'))
-            data['ntcR4'] = {'reset':reset, 'transfer':transfer, 'trial':trial,'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
+            data['ntcR4'] = {'four':four, 'reset':reset, 'transfer':transfer, 'trial':trial,'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
                              'timing':power['timing'], 'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],

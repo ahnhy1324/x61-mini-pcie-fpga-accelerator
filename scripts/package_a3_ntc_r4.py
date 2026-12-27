@@ -164,7 +164,13 @@ def publish_r4(root, files, cli):
     from a3_config_transfer import bench_reset, envelope
     from check_a3_ntc_transfer import FIELDS as SPI_FIELDS, verify_pins
 
-    transfer = envelope(spi["budget"], precharge, window)
+    from check_a3_ntc_four import evaluate as evaluate_four
+
+    four, files["Rework/R4-four.csv"], files["Rework/R4-four.svg"] = evaluate_four(
+        root, files, power, ref["mesh"], precharge, spi["budget"], cli
+    )
+    files["Checks/R4-four.json"] = dump(four)
+    transfer = envelope(spi["budget"], precharge, window, four)
     transfer["probe_nets"] = verify_pins(files["Checks/net.xml"])
     with ZipFile(RIG) as rig:
         files["Checks/R4-reset.json"] = dump(bench_reset(
@@ -232,6 +238,7 @@ def publish_r4(root, files, cli):
         b"Extract all, then open Hardware/Card/x61_accel.kicad_pro. See Drawings/RAMP.pdf and docs/manufacturing/a3-ntc-r4.md.\n"
         b"Check R7 from JP1 power-on. C167 820 pF. 680 pF and 1 nF are comparisons only. Read Checks/R4-C167.json.\n"
         b"C144-C173-trial.csv is a paired laboratory rework, never a BOM. Fails at JP1 3.3165 V. See R4-timing-trial.json before use.\n"
+        b"R4-four.csv is an alternative four-part B1.12 experiment on the default assembly. HOLD. See Checks/R4-four.json. Keep C166 open.\n"
         b"See Checks/R4-transfer.json for frame counts. Join R4-events.csv and R4-transfer.csv using check_a3_ntc_transfer.py.\n"
         b"R173 rework only changes the thermal setpoint. RYZ0010A STEP is a maximum envelope.\n"
         b"Computed estimates only. Bench B1.12 Mini 3V3 only. Do not connect bench USB-C power in the laptop.\n"
@@ -260,6 +267,7 @@ def publish_r4(root, files, cli):
         ("-bottom.png", "bottom.png"),
     ]:
         (OUT.parent / (OUT.name + suffix)).write_bytes(files["Drawings/" + member])
+    OUT.with_name(OUT.name + "-four.svg").write_bytes(files["Rework/R4-four.svg"])
     OUT.with_name(OUT.name + "-timing.svg").write_bytes(files["Rework/C144-C173-location.svg"])
     OUT.with_name(OUT.name + "-C167.svg").write_bytes(files["Rework/C167-location.svg"])
     OUT.with_name(OUT.name + "-R173.svg").write_bytes(files["Rework/R173-location.svg"])

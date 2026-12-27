@@ -42,18 +42,20 @@ def assess(row, capture):
         raise ValueError(
             "Provide both the original scope trace name and capture CSV name"
         )
-    if row["fit"] not in ("default", "100p_8n2"):
-        raise ValueError("fit must be default or 100p_8n2")
+    if row["fit"] not in ("default", "100p_8n2", "four"):
+        raise ValueError("fit must be default, 100p_8n2 or four")
     trial = row["fit"] == "100p_8n2"
-    if not trial and row["jp1_error_mv"].strip():
-        raise ValueError("jp1_error_mv is for the paired timing trial only")
+    four = row["fit"] == "four"
+    if not (trial or four) and row["jp1_error_mv"].strip():
+        raise ValueError("jp1_error_mv is for bench trials only")
     raw = inspect(
         capture,
         float(row["r_mohm"]),
         float(row["r_error_mohm"]),
         float(row["mv_error"]),
         trial=trial,
-        jp1_error_mv=float(row["jp1_error_mv"]) if trial else None,
+        four=four,
+        jp1_error_mv=float(row["jp1_error_mv"]) if trial or four else None,
     )
     issues = list(raw["issues"])
     missing = [k for k in FIELDS[6:-1] if not row[k].strip()]

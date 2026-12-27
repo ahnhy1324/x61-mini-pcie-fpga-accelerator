@@ -28,13 +28,16 @@ SCOPE = (
 )
 
 
-def envelope(budget, precharge, trial):
+def envelope(budget, precharge, trial, four=None):
     base = next(t for t in precharge["trials"] if t["selected"])
     tp1 = {
         "default": base["program_ms"],
         "100p_8n2": trial["timing"]["rows"][-1]["TP1_ms"],
     }
     rows = []
+    if four:
+        for key in ("four", "four_late"):
+            tp1[key] = four["timing"]["cases"][key]["TP1_ms"]
     for fit, program in tp1.items():
         for mhz in RATES:
             fast = mhz * 1.2

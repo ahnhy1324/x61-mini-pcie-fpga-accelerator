@@ -492,7 +492,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             'u20_nominal_from_eq8_ct2_ct1_aux_parallel_ms': [
                 .5 + c / .242 for c in (input_cap_nf, downstream_nf, downstream_nf)
             ],
-            'u43_nominal_estimate_ms': 470 / 83,
+            'u43_nominal_estimate_ms': timing_parts['C144']['capacitance_pf'] / 83,
             'tmp303_first_conversion_ms_after_1p4v': [sensor_valid_min, sensor_valid_max],
             'stages_after_input_ok_model_ms': later_stages,
             'aligned_start_analog_comparison_ms': aligned_subtotal,

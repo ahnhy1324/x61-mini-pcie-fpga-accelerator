@@ -24,6 +24,8 @@ MIN_RISE_US = {"IO": 272, "CORE": 529, "U5": 302, "U46": 1429}
 TRIAL_JP1_V = (3.361575, 3.378425)
 TRIAL_RT_US = 790
 TRIAL_RISE_US = 1260
+FOUR_INPUT_US = 2593
+FOUR_RISE_US = 1093
 MIN_INPUT_US = 3162
 MIN_JP1_US = 500
 MIN_TP33_US = 650
@@ -34,16 +36,20 @@ base_checks.NOMINAL = tuple(
 )
 
 
-def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, jp1_error_mv=None):
+def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, four=False, jp1_error_mv=None):
+    if four and trial:
+        raise ValueError("Select one assembly")
+    trial = trial or four
+    input_us = FOUR_INPUT_US if four else MIN_INPUT_US
     if trial:
         if jp1_error_mv is None or not math.isfinite(jp1_error_mv) or jp1_error_mv <= 0:
-            raise ValueError("The two-capacitor trial requires an absolute JP1 voltage error in mV")
+            raise ValueError("A bench trial requires an absolute JP1 voltage error in mV")
     elif jp1_error_mv is not None:
-        raise ValueError("Select --timing-trial only for C144 100 pF and C173 8.2 nF")
+        raise ValueError("Select the matching bench assembly to use --jp1-error-mv")
     rt_us = TRIAL_RT_US if trial else 1738
     minima = dict(MIN_RISE_US)
     if trial:
-        minima["U46"] = TRIAL_RISE_US
+        minima["U46"] = FOUR_RISE_US if four else TRIAL_RISE_US
     jp1_bounds = None
     rows = csv.reader(stream, strict=True)
     if next(rows, None) != COLUMNS:
@@ -52,6 +58,11 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, jp1_error_mv
     writer = csv.writer(base)
     writer.writerow(HEADER)
     issues = set()
+    if four:
+        # CT2 prebias, U44 operation and C24 at bias cannot be inferred from TP7 and C24 waveforms.
+        issues.add("Four-part bench only: verify CT2, U44, TP35 and effective capacitance separately")
+        if (.5 * (r_mohm - r_error_mohm) - mv_error) < .4955 * r_mohm - 1e-12:
+            issues.add("R7 uncertainty exceeds four-part planning allowance")
     start = {}
     high = {}
     first = None
@@ -181,7 +192,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, jp1_error_mv
     if "TP7_start" in start and start["TP7_start"] < start.get("TP33_90", math.inf):
         issues.add("Check TP33 and TP7 charging overlap")
     io10 = result["crossing_10_us"].get("IO")
-    if io10 is None or "TP7" not in start or io10 - start["TP7"] < MIN_INPUT_US:
+    if io10 is None or "TP7" not in start or io10 - start["TP7"] < input_us:
         issues.add("Check TP7 and TP35 for early IO enable")
     # Only a proxy. Check TP37 and all four monitored rails before attributing an early start to U43.
     if "C18_start" in start and ("CORE_pair" not in start or start["C18_start"] - start["CORE_pair"] < rt_us):
@@ -208,7 +219,8 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error, *, trial=False, jp1_error_mv
         "rail_rise_us": rises,
         "minimum_us": minima,
         "RT_proxy_min_us": rt_us,
-        "fit": "100pF / 8.2nF trial" if trial else "220pF / 10nF default",
+        "input_proxy_min_us": input_us,
+        "fit": "four" if four else "100pF / 8.2nF trial" if trial else "220pF / 10nF default",
         "regulated_JP1_bounds_V": jp1_bounds,
         "regulated_JP1_window_V": TRIAL_JP1_V if trial else None,
         "input_10_90_us": {"JP1": jp_us, "TP33": tp33_us},
@@ -226,7 +238,9 @@ if __name__ == "__main__":
     p.add_argument("csv", type=Path)
     for flag in ["--r-mohm", "--r-error-mohm", "--mv-error"]:
         p.add_argument(flag, type=float, required=True)
-    p.add_argument("--timing-trial", action="store_true", help="Both C144 100 pF and C173 8.2 nF fitted")
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--four", action="store_true", help="Bench C144 100p, C147 820p, C173 6.8n, C24 10u")
+    group.add_argument("--timing-trial", action="store_true", help="Both C144 100 pF and C173 8.2 nF fitted")
     p.add_argument(
         "--jp1-error-mv", type=float, help="Absolute source measurement error at JP1 for timing trial"
     )
@@ -239,6 +253,7 @@ if __name__ == "__main__":
                 args.r_error_mohm,
                 args.mv_error,
                 trial=args.timing_trial,
+                four=args.four,
                 jp1_error_mv=args.jp1_error_mv,
             )
         print(json.dumps(result, indent=2, allow_nan=False))

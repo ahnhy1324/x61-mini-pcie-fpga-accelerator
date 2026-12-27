@@ -110,7 +110,7 @@ def rig_check(report, copper, limits):
     return bench
 
 
-def phase_current(files, rig, power, *, ct=None, jp1=None):
+def phase_current(files, rig, power, *, ct=None, jp1=None, c24_uF=None, limit_A=0.5):
     """Non-overlapping linear ramps after VIN. Deliberately separate a release test from a hold test."""
     import io
 
@@ -144,6 +144,10 @@ def phase_current(files, rig, power, *, ct=None, jp1=None):
         for name, ns in groups.items()
     }
     assert banks == {"IO": 62.6, "CORE": 182.4, "U5": 20, "U46": 25.6}
+    if c24_uF is not None:
+        assert c24_uF == 10 and cap_uF(parts["C24"][0]) == 15 and ("C24","1") in nets["SERDES_2V5"]
+        banks["U46"] += c24_uF - 15
+    assert 0 < limit_A <= .5
     timing_case = power["timing"] if ct is None else power["B1_12"]["C173_trials"][ct]
     rise = timing_case["rise_min_corner_model_ms"] / 2
     aux = LOADS.sum() + 2 * DIV + 0.00027
@@ -192,7 +196,7 @@ def phase_current(files, rig, power, *, ct=None, jp1=None):
                     "hold_mV": 1000 * (q["NT8_V"] - threshold["maximum_fall"] - SENSE_ERROR),
                 }
             if bench:
-                if name == "B1.12":
+                if name == "B1.12" and c24_uF is None:
                     ref = power["B1_12"]["per_mesh_mm2"][str(area)]
                     expected = (
                         ref["fast_70_core_310mA"]["total_mA"]
@@ -203,19 +207,28 @@ def phase_current(files, rig, power, *, ct=None, jp1=None):
                     if ct is not None:
                         lo, hi = 3.3165, 3.3835
                         charge = watts("U46", rise)
-                        assert solve(charge, lo)["total_A"] > 0.5 > solve(charge, hi)["total_A"]
-                        for _ in range(36):
-                            mid = (lo + hi) / 2
-                            if solve(charge, mid)["total_A"] >= 0.5:
-                                lo = mid
-                            else:
-                                hi = mid
-                        row["U46"]["JP1_at_500mA_V"] = hi
+                        if solve(charge, hi)["total_A"] >= 0.5:
+                            # Entire supply range fails. Never extrapolate past the specified voltage.
+                            row["U46"]["JP1_at_500mA_V"] = None
+                        elif solve(charge, lo)["total_A"] < 0.5:
+                            row["U46"]["JP1_at_500mA_V"] = None
+                        else:
+                            for _ in range(36):
+                                mid = (lo + hi) / 2
+                                if solve(charge, mid)["total_A"] >= 0.5:
+                                    lo = mid
+                                else:
+                                    hi = mid
+                            row["U46"]["JP1_at_500mA_V"] = hi
+                if c24_uF is not None:
+                    overlap = watts("U46", rise)
+                    overlap[2] += 0.95 * v["AUX"]**2 * banks["U5"] * .0012 / times["U5"] / .70
+                    row["U46"]["with_U5_charge_mA"] = 1000 * solve(overlap, source, extra)["total_A"]
                 for key in groups:
                     lo, hi = 0.05, 4
                     for _ in range(40):
                         mid = (lo + hi) / 2
-                        if solve(watts(key, mid), source, extra)["total_A"] >= 0.5:
+                        if solve(watts(key, mid), source, extra)["total_A"] >= limit_A:
                             lo = mid
                         else:
                             hi = mid
