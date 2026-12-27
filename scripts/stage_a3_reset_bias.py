@@ -275,7 +275,10 @@ def layout(b, folder):
             b.Delete(t)
             continue
         if isinstance(t, pcb.PCB_TEXT) and t.GetText() == "OUT1" and t.GetLayer() == pcb.F_SilkS:
-            t.SetPosition(mm((124.97, 74.0)))
+            # Keep TP14 legible beyond the 5.8 mm right screw inspection circle.
+            t.SetText("O1")
+            t.SetTextAngle(pcb.EDA_ANGLE(0, pcb.DEGREES_T))
+            t.SetPosition(mm((124.395, 75.31)))
             t.SetTextSize(mm((0.55, 0.8)))
             t.SetTextThickness(pcb.FromMM(0.10))
         if isinstance(t, pcb.PCB_TEXT) and t.GetText() == "PRG" and t.GetLayer() == pcb.F_SilkS:

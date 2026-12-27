@@ -107,15 +107,19 @@ def bottom_lip_limit(section, angle, pivot, lip_z):
     return round(min(points), 6) if points else None
 
 
-def examine(folder, package=SOURCE, fit_path=FIT):
+def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
     fit = json.loads(fit_path.read_bytes())
     assert fit['source_rfq'] == package.name
     with ZipFile(package) as a3, ZipFile(M1) as m1:
         step = folder / 'assembly.step'
-        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step'}
+        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step', 'Assembly/P2.step'}
                           & set(a3.namelist()))
-        ramp = assembly_step == 'Assembly/RAMP.step'
-        maxima = json.loads(a3.read('Checks/step-check.json'))['parts'] if ramp else {}
+        ramp = assembly_step in ('Assembly/RAMP.step', 'Assembly/P2.step')
+        if assembly_step == 'Assembly/P2.step':
+            assert unchanged_maxima
+            maxima = unchanged_maxima
+        else:
+            maxima = json.loads(a3.read('Checks/step-check.json'))['parts'] if ramp else {}
         step.write_bytes(a3.read(assembly_step))
         laminate, models = read_step(step)
         a3_outline = profile(a3.read('CAM/x61_accel-Edge_Cuts.gbr'))
@@ -299,6 +303,8 @@ def render(report):
             major = ('U1', 'J3') if side == 'Top' else ('U2', 'U10', 'U19', 'U40', 'U41', 'U22', 'J3', 'TH1', 'U44', 'U45')
             if ramp:
                 major += ('U46', 'U47')
+                if 'P2' in report['revision']:
+                    major += ('U7',)
             if row['ref'] in major:
                 boxes.append(label(round(x+width/2, 1), round(y+height/2+4, 1), row['ref'], 'ref'))
         boxes.append(label(shift, 713, 'Contact edge · s = 0 mm', 'small'))
@@ -328,6 +334,8 @@ def render(report):
         items.append(('U10', 'bottom', 'SC-70 group, bottom'))
     if ramp:
         items[-2:] = [('U46', 'top', 'U46 load switch, top'), ('U47', 'bottom', 'U47 supervisor, bottom')]
+        if 'P2' in report['revision']:
+            items[-1] = ('U7', 'top', 'U7 comparator, top')
     for index, (ref, face, title) in enumerate(items):
         row = next(r for r in report['stations'] if (r['ref'], r['face']) == (ref, face))
         boxes.append(label(825, 485+30*index, title))

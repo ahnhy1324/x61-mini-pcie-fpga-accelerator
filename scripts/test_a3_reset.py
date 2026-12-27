@@ -86,6 +86,33 @@ class P2(unittest.TestCase):
             row = dict(zip(NTC_COLUMNS, values, strict=True))
             self.assertEqual(assess_row(row, NTC_COLUMNS, NTC_PROFILES)["passed"], want)
 
+    def test_seating_and_screws(self):
+        report = json.loads(Path("docs/data/a3-reset-p2-fit.json").read_bytes())
+        self.assertEqual(report["revision"], "A3 " + self.data("CAM")["pcb_revision"])
+        self.assertEqual(report["A3"], ART.name + ".zip")
+        self.assertEqual(report["step_models_compared"], 295)
+        self.assertEqual(report["inspection_STEP_solids_reimported"], 296)
+        self.assertEqual(report["shared_gold_finger_flashes"], 52)
+        self.assertEqual(report["shared_contact_edge_CAM_segments"], 13)
+        self.assertEqual(report["shared_mounting_NPTHs"], 2)
+        self.assertEqual(report["assembly"]["J3_laminate_intersection_mm3"], 0)
+        self.assertEqual(len(report["silk"]), 4)
+        for row in report["silk"]:
+            self.assertGreater(row["ink_margin_to_circle_mm"], 0.15)
+        self.assertIsNone(report["measured_X61_FRU"])
+        with Path("docs/manufacturing/a3-reset-p2-clearance.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 296)
+        self.assertEqual({r["ref"] for r in rows}, set(self.data("step")["parts"]))
+        self.assertIn(b'(gr_text "O1"', self.z.read("Hardware/Card/x61_accel.kicad_pcb"))
+        for row, station in zip(rows, report["stations"], strict=True):
+            for key, value in station.items():
+                self.assertEqual(row[key], str(value))
+        for suffix in ("-clearance.step", "-fit.svg"):
+            self.assertTrue(Path(str(ART) + suffix).is_file())
+
     def test_bench(self):
         ports = self.data("B1.12")
         self.assertEqual(ports["A3_edge_contacts_verified"], 52)

@@ -2,7 +2,7 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**[A3 R4.10-P2 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [열 차단점 계산](review/index.html#a3-r173)
+**[A3 R4.10-P2 리셋 시험판](docs/manufacturing/a3-reset-p2.md)** · [설계 ZIP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2.zip) · [배선과 양면 3D](review/index.html#reset-p2) · [P2 장착 간격](docs/a3-x61-fit.md) · [열 차단점 계산](review/index.html#a3-r173)
 
 P2는 리셋 비교기 TLV4041R5DBVR 옆으로 0402 저항 세 개를 옮겼습니다. 감지망은 13.87 mm에서 3.56 mm로 줄었습니다. J1.22 입력 동박은 3.04 pF로 추정합니다. 128개 조합에서 감지점의 LOW 여유는 103.95 mV, HIGH 여유는 86.72 mV입니다. ERC·DRC·미연결·회로도 차이 각 0건입니다. 입력 용량, 전원 전환과 실제 열거는 미확인입니다. P2에는 새 PCB가 필요합니다. **온도 설정만 조정할 때는 R4.10과 P2 각각의 기판에서 R173을 교체할 수 있습니다.** 기본 57.6 kΩ으로 먼저 시험합니다.
 

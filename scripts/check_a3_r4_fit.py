@@ -24,10 +24,10 @@ BASE = "A3-NTC-RAMP-R4"
 CARD = FOLDER / (BASE + ".zip")
 
 
-def setbacks(report):
+def setbacks(report, card=CARD):
     """Group flashes by reference, not traces running away from the part."""
     tip = report["datum_STEP_laminate_mm"][1]
-    with ZipFile(CARD) as archive:
+    with ZipFile(card) as archive:
         for side, face in [("B", "bottom"), ("F", "top")]:
             rows = {r["ref"]: r for r in report["mouth"] if r["face"] == face}
             for layer in ("Cu", "Mask", "Paste"):

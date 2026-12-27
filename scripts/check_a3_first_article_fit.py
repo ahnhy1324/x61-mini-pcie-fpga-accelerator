@@ -156,7 +156,10 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
         ntc = 'Assembly/A3-NTC-assembly.step' in quote.namelist()
         ramp = 'Assembly/RAMP.step' in quote.namelist()
-        if ramp:
+        p2 = 'Assembly/P2.step' in quote.namelist()
+        if p2:
+            assembly_step = 'Assembly/P2.step'
+        elif ramp:
             assembly_step = 'Assembly/RAMP.step'
         elif ntc:
             assembly_step = 'Assembly/A3-NTC-assembly.step'
@@ -166,7 +169,11 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
         if not engineering_package:
             assert quote.read(assembly_step) == native.read('Review/A3-60R-assembly.step')
         prefix = 'Assembly/A3-NTC' if ntc else 'Assembly/A3'
-        if ramp:
+        if p2:
+            placements = rows(quote.read('Assembly/P2-CPL.csv'), 'Ref')
+            bom = rows(quote.read('Assembly/P2-BOM.csv'), 'Reference')
+            assert all(r['MPN'] for r in bom.values())
+        elif ramp:
             placements = rows(quote.read('Assembly/RAMP-CPL.csv'), 'Ref')
             bom = rows(quote.read('Assembly/RAMP-BOM.csv'), 'Reference')
             assert all(r['Quote MPN'] == r['MPN'] and r['MPN'] for r in bom.values())
@@ -207,7 +214,7 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
         assert side == native_fp['side']
         assert [float(cpl['PosX']), -float(cpl['PosY'])] == native_fp['at']
         x0, y0, z0, x1, y1, z1 = bounds(shape)
-        parts[ref] = {'side': side, 'BOM': bom[ref]['Quote MPN'], 'STEP_model': model,
+        parts[ref] = {'side': side, 'BOM': bom[ref]['MPN' if p2 else 'Quote MPN'], 'STEP_model': model,
                       'body_xy': [x0, -y1, x1, -y0], 'z': [z0, z1], 'at': native_fp['at'],
                       'assembly': native_fp['assembly'], 'courtyard': native_fp['courtyard']}
     seating = {
