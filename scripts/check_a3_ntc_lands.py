@@ -49,7 +49,7 @@ def compare(root, files):
     board = pcb.LoadBoard(str(root / "local/x61_accel.kicad_pcb"))
     nets, parts = read_netlist(io.BytesIO(files["Checks/net.xml"]))
     refs = {r for r, p in parts.items() if (p[2] or "").startswith(("GRM", "GRT", "GJM"))}
-    assert len(refs) == 112
+    assert len(refs) == 113
     from xml.etree import ElementTree
 
     fields = {
@@ -66,14 +66,32 @@ def compare(root, files):
             assert row[key] and row[key] == fields[ref][key] == fp.GetFieldByName(key).GetText(), (ref, key)
     with ZipFile(io.BytesIO(subprocess.check_output(["git", "show", PREV]))) as prev:
         old_pos, new_pos = cpl(prev), cpl(New)
-        assert old_pos.keys() == new_pos.keys() and len(new_pos) == 294
-        moved = {k: v for k, v in new_pos.items() if old_pos[k] != v}
+        assert old_pos.keys() - new_pos.keys() == {"R183", "R184"}
+        assert new_pos.keys() - old_pos.keys() == {"U47", "C174"} and len(new_pos) == 294
+        moved = {k: v for k, v in new_pos.items() if old_pos.get(k) != v}
         assert moved == {
+            "C32": ("119.050000", "-78.660000", "bottom", "-90.000000"),
+            "C172": ("119.840000", "-80.580000", "bottom", "180.000000"),
+            "C174": ("119.840000", "-79.910000", "bottom", "180.000000"),
+            "U47": ("121.170000", "-80.200000", "bottom", "180.000000"),
             "R23": ("112.976000", "-111.190000", "bottom", "90.000000"),
             "R25": ("113.010000", "-112.585000", "top", "180.000000"),
             "R26": ("107.010000", "-110.810000", "bottom", "-90.000000"),
         }, moved
-        assert nets == read_netlist(io.BytesIO(prev.read("Checks/net.xml")))[0]
+        expected = read_netlist(io.BytesIO(prev.read("Checks/net.xml")))[0]
+        for name, pins in {
+            "PG_AUX": {("R183", "1")},
+            "/filters/AUX_GATE": {("R183", "2"), ("R184", "1"), ("C172", "1")},
+            "GND": {("R184", "2")},
+        }.items():
+            assert pins <= expected[name]
+            expected[name] -= pins
+        expected["PG_AUX"].add(("U47", "3"))
+        expected["/filters/AUX_GATE"].add(("U47", "4"))
+        expected["/filters/CT_AUX_PG"] = {("U47", "5"), ("C172", "1")}
+        expected["SELECTED_3V3"].update({("C174", "1"), ("U47", "1"), ("U47", "6")})
+        expected["GND"].update({("C174", "2"), ("U47", "2")})
+        assert nets == expected
         from check_a3_ntc_spi import drill_changes
 
         name = "CAM/x61_accel-NPTH.drl"
@@ -95,14 +113,19 @@ def compare(root, files):
             assert len(result[ref, k]) == (0 if ref == "C166" and k == "Paste" else 2), (ref, k)
         old = sorted(before[ref, "Cu"], key=lambda v: v[1].attrs[".P"][1])
         new = sorted(result[ref, "Cu"], key=lambda v: v[1].attrs[".P"][1])
-        assert len(old) == len(new) == 2
+        assert len(old) == (0 if ref == "C174" else 2) and len(new) == 2
         area_ratio = []
-        for i, ((side, o, poly), (old_side, oo, prior)) in enumerate(zip(new, old, strict=True), 1):
+        for i, (side, o, poly) in enumerate(new, 1):
             pin = str(i)
             p = comp.FindPadByNumber(pin)
             x, y = pcb.ToMM(p.GetPosition())
-            assert side == old_side == face and o.attrs[".P"][:2] == oo.attrs[".P"][:2] == (ref, pin)
-            assert o.attrs[".N"] == oo.attrs[".N"] == (p.GetNetname(),)
+            assert side == face and o.attrs[".P"][:2] == (ref, pin)
+            assert o.attrs[".N"] == (p.GetNetname(),)
+            if old:
+                old_side, oo, _ = old[i - 1]
+                assert old_side == face and oo.attrs[".P"][:2] == (ref, pin)
+                old_net = "/filters/AUX_GATE" if (ref, pin) == ("C172", "1") else p.GetNetname()
+                assert oo.attrs[".N"] == (old_net,)
             assert math.dist((x, -y), (o.x, o.y)) < 0.000002
             extent = [poly.bounds[j + 2] - poly.bounds[j] for j in (0, 1)]
             assert max(abs(u - v) for u, v in zip(extent, dims, strict=True)) < 0.000002, (ref, extent, dims)
@@ -116,8 +139,11 @@ def compare(root, files):
         gap = new[0][2].distance(new[1][2])
         assert abs(gap - a) < 0.000002, (ref, gap, a)
         assert ref == "C166" or min(area_ratio) > 0.66
-        old_shape = old[0][2].bounds
-        old_dims = [round(old_shape[j + 2] - old_shape[j], 5) for j in [axis, 1 - axis]]
+        old_shape = old[0][2].bounds if old else None
+        axis = 1 if ref == "C172" else axis
+        old_dims = (
+            [round(old_shape[j + 2] - old_shape[j], 5) for j in [axis, 1 - axis]] if old else [None, None]
+        )
         rows.append(
             {
                 "ref": ref,
@@ -125,11 +151,11 @@ def compare(root, files):
                 "side": face,
                 "old_b_mm": old_dims[0],
                 "old_c_mm": old_dims[1],
-                "old_gap_mm": round(old[0][2].distance(old[1][2]), 5),
+                "old_gap_mm": round(old[0][2].distance(old[1][2]), 5) if old else None,
                 "gap_mm": a,
                 "b_mm": b,
                 "c_mm": c,
-                "changed": old_dims != [b, c],
+                "changed": bool(old) and old_dims != [b, c],
                 "stencil_count": len(area_ratio),
                 "ratio_at_80um": round(min(area_ratio), 5) if area_ratio else "DNP",
             }
@@ -140,8 +166,9 @@ def compare(root, files):
             a, b = [sorted(result[r, "Cu"], key=lambda v: v[1].attrs[".P"][1])[j][1] for r in (x, y)]
             assert abs(a.y - b.y) < 0.000002 and abs(b.x - a.x - 1.25) < 0.000002
     report = {
-        "revision": "R4.5",
+        "revision": "R4.6",
         "references": len(refs),
+        "added": ["C174"],
         "changed": sum(r["changed"] for r in rows),
         "Cu": 2 * len(rows),
         "Mask": 2 * len(rows),
@@ -172,7 +199,7 @@ def drawing(before, after, rows):
     text(26, 42, "커패시터 패드와 스텐실", 28, 700)
     text(466, 40, "거버 X2   /   같은 배율, 카드 위에서 본 방향", 18)
     text(909, 40, "■  R4.1", 19, 700, "#984400")
-    text(1037, 40, "■  R4.5", 19, 700, "#08786c")
+    text(1037, 40, "■  R4.6", 19, 700, "#08786c")
     text(1162, 40, "⋯  스텐실", 18)
     for i, (refs, label) in enumerate(
         [
@@ -222,7 +249,7 @@ def drawing(before, after, rows):
     text(
         24,
         631,
-        "실장 111개와 미실장 C166의 패드 224개를 확인했습니다. 106개 부품의 패드가 바뀌었고 C166에는 페이스트가 없습니다.",
+        "실장 112개와 미실장 C166의 패드 226개를 확인했습니다. 106개 변경, C174 추가, C166 페이스트 없음.",
         20,
         700,
     )

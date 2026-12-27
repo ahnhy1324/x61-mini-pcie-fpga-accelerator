@@ -40,7 +40,7 @@ def inputs(nets, parts):
     slot = caps(nets, parts, "SLOT_3V3")
     mux = caps(nets, parts, "SELECTED_3V3")
     assert rig == {"C1": 1, **dict.fromkeys(["C6", "C8", "C11", "C31"], 0.1)}
-    assert slot == {"C134": 2.2} and mux == {"C136": 1, "C19": 1, "C168": 0.22}
+    assert slot == {"C134": 2.2} and mux == {"C136": 1, "C19": 1, "C168": 0.22, "C174": 0.1}
     direct = 1.2 * (sum(rig.values()) + sum(slot.values()))
     selected = 1.2 * sum(mux.values())
     return {
@@ -57,7 +57,7 @@ def inputs(nets, parts):
 
 def exposure(nets, parts, power, budget):
     from check_a3_ntc_inrush import cap_uF
-    from check_a3_ntc_slot import AUXILIARY, B1_LOCAL, DIVIDER, LED, MUX_IQ
+    from check_a3_ntc_slot import AUXILIARY, DIVIDER, LED, MUX_IQ
 
     assert nets["/power/U2_DVDT"] == {("C167", "1"), ("U2", "7")}
     assert {("TP7", "1"), ("U2", "6")} <= nets["VIN_PROTECTED"] and ("C167", "2") in nets["GND"]
@@ -69,7 +69,10 @@ def exposure(nets, parts, power, budget):
     }
     load = round(sum(bank.values()), 5)
     assert load == 76.72 and len(bank) == 10
-    reserved = 1000 * (B1_LOCAL + MUX_IQ + DIVIDER + LED + AUXILIARY + 0.05)
+    # The B1.12 host includes U23 and has four local loads, unlike the earlier B1.
+    local = power["B1_12"]["conditions"]["local_mA"]
+    assert local == 6 and parts["U47"][2] == "TPS3895ADRYR"
+    reserved = local + 1000 * (MUX_IQ + DIVIDER + LED + AUXILIARY + 0.05 + 12e-6)
     max_slope = (500 - reserved) / (load * 1.2)
     timer = power["startup"]["timer"]
     reference = timer["NT8_cross_ms"] - timer["U2_begin_ms"]
@@ -133,6 +136,7 @@ def exposure(nets, parts, power, budget):
         "post_rail_ms": post_rail,
         "caps_uF": bank,
         "bank_uF": load,
+        "bench_local_mA": local,
         "reserve_mA": reserved,
         "slope_limit_V_ms": max_slope,
         "min_TP7_10_90_us": math.ceil(0.8 * 3.18 * 1000 / max_slope),
@@ -178,7 +182,7 @@ def verify(root, files, power, budget, cli):
             check(board, cli)
             generate(board, cli)
             other, parts2 = read_netlist(work / "net.xml")
-            assert nets == other and len(nets) == 433
+            assert nets == other and len(nets) == 434
             assert parts2 == {**parts, "C167": (val, parts["C167"][1], mpn)}
             assert len(old) == 294 and cpl((work / "positions.csv").read_bytes()) == {
                 **old,

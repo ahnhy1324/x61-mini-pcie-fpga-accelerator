@@ -286,10 +286,10 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
         adjustable = 'C173' in parts or 'R184' in parts
         population = {'U46': 'TPS22998RYZR', 'C172': 'GRM1555C1H682GE01D', 'R183': 'RC0201FR-074K7L'}
         if adjustable:
-            population.update(U46='TPS22997RYZR', C173='GRM1555C1H103JE01D', R14='RC0402FR-0710KL',
-                              R183='RC0201FR-0733KL', R184='RC0201FR-0768KL')
-            if dnp.intersection(population) or [resistance(parts, r) for r in ('R183','R184')] != [33000,68000]:
-                raise ValueError('Incomplete R4 gate divider')
+            population = dict(U46='TPS22997RYZR', C173='GRM1555C1H103JE01D', R14='RC0402FR-0710KL',
+                              U47='TPS3895ADRYR', C172='GRM0335C1H101GA01D', C174='GRM033R61A104ME15D')
+            if dnp.intersection(population) or {'R183','R184'}.intersection(parts):
+                raise ValueError('Incomplete U47 timer or residual U46 gate divider')
         if resistance(parts, 'R14') != (10000 if adjustable else 100000):
             raise ValueError('Unexpected R14 PG pull-up')
         for ref, mpn in population.items():
@@ -302,10 +302,13 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if parts['C23'][2] != 'GRM188Z71A106KA73D' or 'C23' in dnp:
                 raise ValueError('R4 AUX requires the specified C23 bulk capacitor')
             expected['RAW_2V5'] = 'L3.2 R11.1 C15.1 C17.1 C18.1 U46.1 U46.2 U46.3'
-            expected['/filters/AUX_GATE'] += ' R184.1'
+            expected['/filters/AUX_GATE'] = 'U47.4 U46.10'
+            expected['PG_AUX'] = 'U5.2 R14.2 U47.3'
+            require_pins(nets, '/filters/CT_AUX_PG', 'C172.1 U47.5', exact=True)
+            require_pins(nets, 'SELECTED_3V3', 'U47.1 U47.6 C174.1')
             require_pins(nets, '/filters/AUX_CT', 'C173.1 U46.9', exact=True)
             require_pins(nets, 'unconnected-(U46-PG-Pad4)', 'U46.4', exact=True)
-            require_pins(nets, 'GND', 'C172.2 U46.5 C173.2 R184.2')
+            require_pins(nets, 'GND', 'C172.2 U46.5 C173.2 U47.2 C174.2')
         else:
             require_pins(nets, 'GND', 'C172.2 U46.5 U46.9')
         require_pins(nets, 'IO_1V8', 'R14.1')
@@ -389,7 +392,7 @@ def inspect_a3(nets, parts, dnp, *, require_updated_straps=True, r173_rework=Fal
             if aux_ramp and adjustable and ref == 'C144':
                 mpn, pf = 'GRM1555C1H221FA01D', 220
                 if parts[ref][0] != '220p C0G 1%':
-                    raise ValueError('Check U43 RT population for R4.5')
+                    raise ValueError('Check U43 RT population for R4.6')
             if aux_ramp and ref == 'C147':
                 mpn, pf = 'GRM1555C1H102GA01D', 1000
                 if parts[ref][0] != '1n 50V C0G 2%':

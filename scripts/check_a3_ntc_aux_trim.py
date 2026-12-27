@@ -78,7 +78,7 @@ def split_charge(nets, parts, report, slot, build, *, ramp=False, rise_ms=None):
     """Compare simultaneous charging with separately timed input and output banks."""
     pg = {("U5", "2"), ("R14", "2")}
     if ramp:
-        pg.add(("R183", "1"))
+        pg.add(("U47", "3") if "U47" in parts else ("R183", "1"))
     assert nets["PG_AUX"] == pg and ("R14", "1") in nets["IO_1V8"]
     assert parts["R14"][0] == ("10k 1%" if rise_ms is not None else "100k")
     if rise_ms is not None:

@@ -18,13 +18,13 @@ spec.loader.exec_module(base_checks)
 HEADER = base_checks.HEADER
 screen = base_checks.screen
 
-COLUMNS = [*HEADER, "c18_v", "c172_v", "c25_v", "c24_v", "pg_aux_v", "tp33_v"]
+COLUMNS = [*HEADER, "c18_v", "u46_on_v", "c25_v", "c24_v", "pg_aux_v", "tp33_v", "c172_ct_v"]
 MIN_TP10_US = 1301  # legacy 300 mA comparison
 MIN_RISE_US = {"IO": 272, "CORE": 529, "U5": 302, "U46": 1429}
 MIN_INPUT_US = 3162
 MIN_JP1_US = 500
 MIN_TP33_US = 650
-MIN_PRECHARGE_US = 530  # TP7 0.318 to 2.862 V, 92.064 uF, reserve 57.775 mA
+MIN_PRECHARGE_US = 531  # TP7 0.318 to 2.862 V, 92.064 uF, reserve 58.787 mA
 AUX = 2.558989
 base_checks.NOMINAL = tuple(
     AUX if n == "AUX" else v for n, v in zip(base_checks.RAILS, base_checks.NOMINAL, strict=True)
@@ -49,7 +49,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         if not all(map(math.isfinite, values)):
             raise ValueError(f"Non-finite sample at row {i}")
         writer.writerow(row[: len(HEADER)])
-        t, _, _, tp7, _, core, tp10, program, c18, on, c25, c24, pg, tp33 = values
+        t, _, _, tp7, _, core, tp10, program, c18, on, c25, c24, pg, tp33, ct = values
         if first is None:
             first = t
         if t - first < 100 and max(map(abs, values[8:])) > 0.05:
@@ -59,7 +59,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
             ("C18", c18, 2.625, 2.375),
             ("C25", c25, 1.155, 1.045),
             ("C24", c24, 2.625, 2.375),
-            ("ON", on, 1.95, 0.8),
+            ("ON", on, 3.45, 0.8),
             ("PG", pg, 1.95, 0.8),
         ]:
             if v > top or v < -0.05:
@@ -80,6 +80,8 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
             ("C18_10", c18, 0.1 * AUX),
             ("C18_90", c18, 0.9 * AUX),
             ("C18_98", c18, 0.98 * AUX),
+            ("PG_possible", pg, 0.495),
+            ("CT_threshold", ct, 1.18),
             ("ON_possible", on, 0.35),
             ("ON_high", on, 0.8),
             ("TP10_10", tp10, 0.1 * AUX),
@@ -88,6 +90,14 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         ]:
             if v >= edge:
                 start.setdefault(k, t)
+        if ct < -0.05 or ct > tp33 + 0.3:
+            issues.add("CT outside supply limits")
+        if "PG_possible" not in start and ct > 0.10:
+            issues.add("C172 prebias exceeds timing model")
+        if on > 0.35 and (tp33 < 2.25 or on > tp33 + 0.05):
+            issues.add("U47 output without valid supply")
+        if on > 0.35 and c18 < 0.98 * AUX:
+            issues.add("ON before C18 settles")
         if on > 0.35 and pg <= 0.4:
             issues.add("ON outside guaranteed low while PG low")
         if max(tp10, c24) > 0.05:
@@ -110,6 +120,8 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "C18_90",
         "TP7",
         "C18_98",
+        "PG_possible",
+        "CT_threshold",
         "ON_possible",
         "ON_high",
         "TP10_10",
@@ -118,6 +130,15 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
     }
     for key in required - start.keys():
         issues.add("No crossing at " + key)
+    guard = None
+    if {"PG_possible", "ON_possible", "CT_threshold"} <= start.keys():
+        delay = start["ON_possible"] - start["PG_possible"]
+        if delay < 285 or delay > 664:
+            issues.add("U47 delay outside CT screen")
+        if start["CT_threshold"] > start["ON_possible"]:
+            issues.add("ON before C172 threshold")
+        if "C18_98" in start:
+            guard = start["ON_possible"] - start["C18_98"]
     vin10, vin90 = (result[f"crossing_{edge}_us"].get("TP7") for edge in ("10", "90"))
     vin_us = None if vin10 is None or vin90 is None else vin90 - vin10
     if vin_us is None or vin_us < MIN_PRECHARGE_US:
@@ -154,6 +175,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         result["verdict"] = "REVIEW"
     result["ramp"] = {
         "crossing_us": start,
+        "C18_98_to_ON_us": guard,
         "rise_us": rises.get("U46"),
         "rail_rise_us": rises,
         "minimum_us": MIN_RISE_US,
@@ -162,7 +184,7 @@ def inspect(stream, r_mohm, r_error_mohm, mv_error):
         "precharge_us": vin_us,
         "minimum_precharge_us": MIN_PRECHARGE_US,
         "max_V": high,
-        "scope": "R4.5 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
+        "scope": "R4.6 only. 310 mA CORE. 75 mohm per contact, 70 percent efficiency, +20 percent load capacitance. Check local slope, restart and PCIe timing separately.",
     }
     return result
 

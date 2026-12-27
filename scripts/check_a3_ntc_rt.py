@@ -78,7 +78,7 @@ def verify(root, files, power, cli):
         generate(board, cli)
         before, a = read_netlist(io.BytesIO(files["Checks/net.xml"]))
         after, b = read_netlist(work / "net.xml")
-        assert before == after and len(after) == 433
+        assert before == after and len(after) == 434
         assert after["CT_CORE_GROUP"] == {("C144", "1"), ("U43", "7")}
         assert {("U43", "5"), ("U22", "5"), ("TP37", "1")} <= after["CORE_GROUP_OK"]
         assert a.keys() == b.keys() and {r for r in a if a[r] != b[r]} == {"C144"}

@@ -1,6 +1,5 @@
-"""Screen actual R4 divider and B1.12 contact network. The ramp model is an extrapolation."""
+"""Screen R4.6 PG delay and B1.12 contact network. The ramp model is an extrapolation."""
 
-import itertools
 import json
 import math
 from pathlib import Path
@@ -9,41 +8,28 @@ from check_b1_12_supply import compare
 
 
 def gate_limits(io):
-    rt, ct = 0.023, 0.02195
-    rows = []
-    low = 0
-    sinks = []
-    # Separate the decisions at 350 mV and 800 mV. No claimed switching threshold in between.
-    for a, b, c, e, s, pg, on, rpd in itertools.product(
-        (-1, 1), (-1, 1), (-1, 1), (-1, 1), (-1, 1), (-1, 1), (-1, 1), (250000, 500000, 700000, math.inf)
-    ):
-        v = io["maximum_dc"] + 0.008 if s == 1 else io["minimum_dc"] - 0.008
-        pull = 10000 * (1 + rt * a)
-        series = 33000 * (1 + rt * b)
-        shunt = 68000 * (1 + rt * c)
-        cap = 6.8e-9 * (1 + ct * e)
-        r = 1 / (1 / (pull + series) + 1 / shunt + 1 / rpd)
-        off_r = 1 / (1 / series + 1 / shunt + 1 / rpd)
-        high = r * ((v + pg * 1e-7 * pull) / (pull + series) + on * 1e-6)
-        off = off_r * (0.4 / series + on * 1e-6)
-        assert 0 < off < 0.35 and 0.8 < high
-        earliest = 1e3 * r * cap * math.log((high - off) / (high - 0.35))
-        latest = 1e3 * r * cap * math.log(high / (high - 0.8))
-        fall = 1e3 * off_r * cap * math.log((high - off) / (0.35 - off))
-        rows.append((off, high, earliest, latest, fall))
-        sinks.append(1000 * (v / pull + high / series))
-        low = max(low, 1 / (((v - 0.8 + pg * 1e-7 * pull) / (pull + series) + on * 1e-6) / 0.8 - 1 / shunt))
-    assert max(sinks) < 1
+    """TPS3895A Tables 7.5/7.6 and Eq 2. Prebias, leakage and parasitics are test limits."""
+    pull = 10000
+    sense_high = io["minimum_dc"] - 0.008 - pull * 1.023 * (100 + 15) * 1e-9
+    sink = 1000 * ((io["maximum_dc"] + 0.008) / (pull * 0.977) + 15e-9)
+    assert sink < 1 and sense_high > 0.505
+    # No credit for tpd(open) at the fast corner. The slow example doubles its typical value.
+    ct = 0.02 + 65 * 30e-6
+    early = 100 * (1 - ct) * (1.18 - 0.1) / (360 + 10)
+    late = (100 * (1 + ct) + 10) * 1.299 / (260 - 10) + 0.08
     return {
-        "cases": len(rows),
-        "max_off_V": max(x[0] for x in rows),
-        "min_on_V": min(x[1] for x in rows),
-        "min_Rpd_for_VIH_ohm": low,
-        "peak_PG_sink_mA": max(sinks),
-        "to_350_min_ms": min(x[2] for x in rows),
-        "to_800_max_ms": max(x[3] for x in rows),
-        "to_off_max_ms": max(x[4] for x in rows),
-        "scope": "VOL 0.4 V, PG leakage +/-0.1 uA, ON allowance +/-1 uA. Smart pull-down 250/500/700 kohm or open. No specified minimum. Valid PG and bias required.",
+        "part": "TPS3895ADRYR",
+        "C172_pF": 100,
+        "max_off_V": 0.3,
+        "min_on_V": 0.8 * 2.25,
+        "sense_high_min_V": sense_high,
+        "PG_low_rising_margin_mV": 95,
+        "peak_PG_sink_mA": sink,
+        "early_ms": early,
+        "nominal_ms": 0.440,
+        "late_example_ms": late,
+        "deassert_typ_ms": 0.016,
+        "scope": "VCC >= 2.25 V, load <= 0.5 mA. SENSE thresholds rising only. CT initially <= 0.10 V, extra 0..10 pF, +/-10 nA. PG and CT leakage, pull-up rail validity, interrupted ramps and turn-off require scope checks.",
     }
 
 
@@ -68,20 +54,35 @@ def timing(report, limits, nf, tolerance):
         ("delay_x2", 2 * slow, 2 * 0.404 * nf * hi),
     ]:
         # Fig 7-1: tD ends at 10%, tR describes 10-90%. Extrapolate only 90-100%.
-        total = base + 0.1 + gate["to_800_max_ms"] + td + tr * 0.9 / 0.8
+        total = (
+            base
+            + 0.1
+            + (gate["nominal_ms"] if name == "typ_example" else gate["late_example_ms"])
+            + td
+            + tr * 0.9 / 0.8
+        )
         end[name] = {"rise_ms": tr, "delay_ms": td, "end_example_ms": total, "vs_100ms": 100 - total}
     tail = 1.25 * 1.25 * 0.06 / 0.95
+    # For a linear U5 ramp, C15 advances feedback by up to R11*C15 minus the pole time.
+    tau = 3.9e-6 / (1 / 10000 + 1 / 3090 + 1 / 348000)
+    lead = 0.039 - tau
+    # Bound the entire RC zero with component tolerances, without crediting the pole.
+    allowance = 0.039 * 1.02195 * 1.000425
+    guard = gate["early_ms"] - tail - allowance
+    assert guard > 0.14
     return {
         "C173_nF": nf,
         "tolerance": tolerance,
         "gate": gate,
         "base_ms": base,
         "raw_tail_ms": tail,
-        "min_PG_plus_delay_to_first_output_motion_ms": max(0, tail - gate["to_350_min_ms"]),
+        "feedforward_lead_ms": lead,
+        "feedforward_allowance_ms": allowance,
+        "modeled_guard_ms": guard,
         "QOD_to_10_percent_ms_with_bias": 100 * 25.6 * 1.2 * 0.001 * math.log(10),
         "rise_min_corner_model_ms": fast,
         "completion": end,
-        "scope": "TI TPS22997 equation 1 is for 5 V bias, tabulated up to 4700 pF. Larger values with 2.56 V bias and linear tD scaling from 1000 pF are sensitivities. PG 100 us typical. tD ends at 10%, cannot exclude earlier overlap. No guaranteed PCIe timing.",
+        "scope": "TI TPS22997 equation 1 is for 5 V bias, tabulated up to 4700 pF. Larger values with 2.56 V bias and linear tD scaling from 1000 pF are sensitivities. PG 100 us typical. tD ends at 10%. Overlap screen uses no switch delay or PG delay credit. No guaranteed PCIe timing.",
     }
 
 

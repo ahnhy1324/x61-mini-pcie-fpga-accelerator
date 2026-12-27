@@ -165,8 +165,8 @@ def plot(source, target=OUTPUT, *, r4=False):
                 78.75,
                 3.55,
                 "03   /   PG → ON   ·   B.Cu",
-                "33 kΩ / 68 kΩ  ·  6.8 nF" if r4 else "4.7 kΩ + 6.8 nF  ·  후면 실장",
-                ["R183", "C172"] + (["R184"] if r4 else []),
+                "U47  ·  C172 100 pF  /  C174 100 nF" if r4 else "4.7 kΩ + 6.8 nF  ·  후면 실장",
+                ["C174", "U47", "C172"] if r4 else ["R183", "C172"],
             ),
             (
                 "In2",
@@ -201,7 +201,7 @@ def plot(source, target=OUTPUT, *, r4=False):
                 color = "#f6ba4a"
             elif net in ("PG_AUX", "/filters/AUX_GATE"):
                 color = "#50cd9a"
-            elif net == "/filters/AUX_CT":
+            elif net in ("/filters/AUX_CT", "/filters/CT_AUX_PG"):
                 color = "#cc99ff"
             g = shape(part)
             if ref in centers:
@@ -216,9 +216,9 @@ def plot(source, target=OUTPUT, *, r4=False):
                 path(hole.intersection(window), "#071e2a", "#b5cedb", 0.009)
         svg.append("</g>")
         for ref, pts in centers.items():
-            assert len(pts) == 2, (ref, pts)
-            x = left + 292 * ((pts[0].x + pts[1].x) / 2 - x0) / w
-            y = 94 + 292 * (-(pts[0].y + pts[1].y) / 2 - y0) / w
+            assert len(pts) == (6 if ref == "U47" else 2), (ref, pts)
+            x = left + 292 * (sum(p.x for p in pts) / len(pts) - x0) / w
+            y = 94 + 292 * (-sum(p.y for p in pts) / len(pts) - y0) / w
             svg.append(
                 f'<rect x="{x - 23}" y="{y - 10}" width="46" height="20" rx="3" fill="#092332"/><text x="{x}" y="{y + 5}" font-size="14" font-weight="bold" fill="white" text-anchor="middle">{ref}</text>'
             )

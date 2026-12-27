@@ -71,7 +71,7 @@ def validate(root, cli, python, ramp=False):
     }
     if ramp:
         report["scope"] = (
-            ("NTC-RAMP-R4.5" if r4 else "NTC-RAMP-R2")
+            ("NTC-RAMP-R4.6" if r4 else "NTC-RAMP-R2")
             + ". Timer comparison covers the common supervisor chain only. See power-check.json for the U46 delay."
         )
     with TemporaryDirectory(dir=root) as tmp:
@@ -106,7 +106,7 @@ def validate(root, cli, python, ramp=False):
         for folder, change in [(base, False), (work, True)]:
             xml = (folder / "net.xml").read_bytes()
             nets, parts = read_netlist(BytesIO(xml))
-            assert len(nets) == (433 if r4 else 431 if ramp else 429) and (pins is None or pins == nets)
+            assert len(nets) == (434 if r4 else 431 if ramp else 429) and (pins is None or pins == nets)
             pins = nets
             populations.append(parts)
             audit = inspect_a3(nets, parts, dnp_refs(xml), r173_rework=change, aux_trim=True, aux_ramp=ramp)

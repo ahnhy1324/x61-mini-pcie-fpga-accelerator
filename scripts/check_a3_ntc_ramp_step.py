@@ -53,12 +53,12 @@ def build(root, cli):
     a, b = [measure(folder / (k + ".step")) for k in ("aux", "ramp")]
     extra = {"U46", "R183", "C172"}
     if b"TPS22997RYZR" in board.read_bytes():
-        extra.update({"C173", "R184"})
+        extra = {"U46", "U47", "C172", "C173", "C174"}
     assert len(a[1]) == 289 and b[1].keys() == a[1].keys() | extra and a[0] == b[0]
     moved = {r for r in a[1] if a[1][r][1] != b[1][r][1]}
     expected = {"C17", "C18"}
-    if b"R4.5 evaluation" in board.read_bytes():
-        expected.update({"R23", "R25", "R26", "R112", "R113", "R182"})
+    if b"R4.6 evaluation" in board.read_bytes():
+        expected.update({"C32", "R23", "R25", "R26", "R112", "R113", "R182"})
     assert moved == expected, moved
     report = {
         "count": len(b[1]),
@@ -69,7 +69,7 @@ def build(root, cli):
     # Check part locations and conservative bottom-side body envelopes separately.
     tolerance = {"C24": 0.15, "C147": 0.05}
     if "C173" in extra:
-        tolerance.update(C144=0.05, C172=0.15, C173=0.15)
+        tolerance.update(C144=0.05, C172=0.03, C174=0.03, C173=0.15)
     for ref in sorted(extra | moved | set(tolerance)):
         _, bb = b[1][ref]
 
@@ -83,10 +83,11 @@ def build(root, cli):
             assert (bb[5] < 0) == (ref != "C173")
             t = tolerance[ref]
             x, y = ((bb[j] + bb[j + 3]) / 2 for j in (0, 1))
-            dx, dy = (1 + t) / 2, (0.5 + t) / 2
+            w, h = (0.6, 0.3) if ref in {"C172", "C174"} else (1, 0.5)
+            dx, dy = (w + t) / 2, (h + t) / 2
             if bb[3] - bb[0] < bb[4] - bb[1]:
                 dx, dy = dy, dx
-            zlo, zhi = (bb[5] - 0.5 - t, bb[5]) if bb[5] < 0 else (bb[2], bb[2] + 0.5 + t)
+            zlo, zhi = (bb[5] - h - t, bb[5]) if bb[5] < 0 else (bb[2], bb[2] + 0.5 + t)
             bounds = [x - dx, y - dy, zlo, x + dx, y + dy, zhi]
             tight = min(
                 (gap(z, bounds), k) for k, (_, z) in b[1].items() if k != ref and (bb[2] < 0) == (z[2] < 0)

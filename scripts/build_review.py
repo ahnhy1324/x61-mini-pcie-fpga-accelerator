@@ -112,7 +112,7 @@ def write_index(data):
         with zipfile.ZipFile(ntc_dir / 'A3-NTC-RAMP-R4.zip') as r4:
             power = json.loads(r4.read('Checks/power-check.json'))
             cam = json.loads(r4.read('Checks/RAMP-checks.json'))
-            if power['revision'] != 'NTC-RAMP-R4.5' or cam['pcb_revision'] != 'R4.5' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (433,294,0,0):
+            if power['revision'] != 'NTC-RAMP-R4.6' or cam['pcb_revision'] != 'R4.6' or (cam['net_count'],cam['installed'],cam['opens'],cam['shorts']) != (434,294,0,0):
                 raise ValueError('R4 package does not match the current assembly')
             if json.loads(r4.read('Checks/R4-B1.12.json')) != read(ROOT/'docs/data/b1-12-mini-delay.json')['R2_interface']:
                 raise ValueError('Check R4 with current B1.12')
@@ -130,8 +130,8 @@ def write_index(data):
                 raise ValueError('Rebuild thermal rework files for this card')
             lands = json.loads(r4.read('Checks/R4-lands.json'))
             phases = json.loads(r4.read('Checks/R4-phases.json'))
-            if (lands['Cu'], lands['Mask'], lands['Paste'], cam['drills']['type_vii'], power['timing']['C173_nF']) != (224,224,222,193,10):
-                raise ValueError('Verify R4.5 reflow and population')
+            if (lands['Cu'], lands['Mask'], lands['Paste'], cam['drills']['type_vii'], power['timing']['C173_nF']) != (226,226,224,191,10):
+                raise ValueError('Verify R4.6 reflow and population')
             spi = json.loads(r4.read('Checks/R4-spi.json'))
             if r4.read('Drawings/R4-spi.svg') != (ntc_dir/'A3-NTC-RAMP-R4-spi.svg').read_bytes():
                 raise ValueError('Refresh the SPI drawing from the review package')
@@ -140,9 +140,9 @@ def write_index(data):
             precharge = json.loads(r4.read('Checks/R4-C167.json'))
             if ([row['pF'] for row in precharge['trials'] if row['selected']] != [820]
                     or power['startup']['timer']['dvdt_pf'] != 820):
-                raise ValueError('C167 population differs from the R4.5 input timing model')
+                raise ValueError('C167 population differs from the R4.6 input timing model')
             data['ntcR4'] = {'precharge':precharge, 'spi':spi,'phases':phases,'rt':json.loads(r4.read('Checks/R4-C144.json'))['scenarios'],
-                             'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
+                             'timing':power['timing'], 'times':power['timing']['completion'],'bench':power['B1_12']['per_mesh_mm2']['0.02'],
                              'choices':power['B1_12']['C173_trials'], 'copper':json.loads(r4.read('Checks/R4-copper.json')),
                              'previous':power['B1_12']['previous_fast_70_mA'],
                              'release':power['B1_12']['timing']['from_3p003V_by_ramp_mV_per_ms']['aligned']['ready_ms'][0]}

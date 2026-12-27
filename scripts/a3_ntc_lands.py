@@ -15,12 +15,14 @@ from stage_card_serdes_compact_filter import update_schematic
 # Dimensions from Murata reflow table 2. a = gap, b = land length, c = land width.
 # Common 0402 lands are 0.45 x 0.58 mm with a 0.45 mm gap.
 SMALL = "C_Murata_0201_0p30x0p35"
+AUX = SMALL + "_Aux"
 CHIP = "C_Murata_0402_0p45x0p58"
 WIDE = "C_Murata_0402_0p50x0p62"
 BULK = "C_Murata_0603_0p80x0p95"
 TIMER = CHIP + "_Timer"
 EMPTY = WIDE + "_NoPaste"
 GEOMETRY = {
+    AUX: (0.24, 0.30, 0.35),
     SMALL: (0.24, 0.30, 0.35),
     CHIP: (0.45, 0.45, 0.58),
     TIMER: (0.45, 0.45, 0.58),
@@ -39,7 +41,7 @@ def package(ref, mpn):
         assert mpn == "GRM1555C1H682GE01D"
         return EMPTY
     if mpn.startswith("GRM033"):
-        return SMALL
+        return AUX if ref in {"C172", "C174"} else SMALL
     if mpn.startswith("GRM188"):
         return BULK
     if mpn.startswith(("GRM155", "GRT155", "GJM155")):
@@ -76,6 +78,9 @@ def library(folder):
     sm = sm[: sm.index('(pad ""')] + sm[sm.index('(pad "1"') :]
     sm = sm.replace("0.32 0)", "0.27 0)").replace("(size 0.46 0.4)", "(size 0.3 0.35)")
     save(src, SMALL, sm.replace('(layers "F.Cu" "F.Mask")', '(layers "F.Cu" "F.Mask" "F.Paste")'))
+    # Keep 0.15 mm around the 0.84 x 0.35 mm populated pair of lands.
+    tight = (lib / (SMALL + ".kicad_mod")).read_text(encoding="utf8")
+    save(SMALL, AUX, tight.replace("0.7 0.35)", "0.57 0.325)").replace("-0.7 -0.35)", "-0.57 -0.325)"))
     for name, (a, b, c) in GEOMETRY.items():
         cap = pcb.FootprintLoad(str(lib.resolve()), name)
         assert len(list(cap.Pads())) == 2
@@ -95,15 +100,17 @@ def populate(board, folder, origin):
         picks = {
             r: p["Quote MPN"] for r, p in legacy.items() if p["Quote MPN"].startswith(("GRM", "GRT", "GJM"))
         }
+    from route_a3_ntc_delay import CAPS
     from route_a3_ntc_r4 import VALUES
 
     overrides = {
+        **CAPS,
         "C144": ("220p C0G 1%", RT, "2543940"),
         "C167": ("820p 50V C0G 2%", "GRM1555C1H821GA01D", "2544258"),
         "C173": VALUES["C173"],
     }
     changes = {}
-    for r in sorted(set(picks) | {"C166", "C172", "C173"}):
+    for r in sorted(set(picks) | {"C166", "C172", "C173", "C174"}):
         fp = board.FindFootprintByReference(r)
         if r in overrides:
             val, mpn, key = overrides[r]
@@ -121,7 +128,7 @@ def populate(board, folder, origin):
         a, x, y = GEOMETRY[name]
         for p in list(fp.Pads()):
             if not p.GetNumber():
-                assert name == SMALL and p.IsOnLayer(pcb.B_Paste) and not p.IsOnLayer(pcb.B_Cu)
+                assert name in (SMALL, AUX) and p.IsOnLayer(pcb.B_Paste) and not p.IsOnLayer(pcb.B_Cu)
                 fp.Remove(p)
                 continue
             offset = p.GetPosition() - fp.GetPosition()
@@ -131,7 +138,7 @@ def populate(board, folder, origin):
                 fp.GetPosition() + pcb.VECTOR2I(*[d * ((u > 0) - (u < 0)) for u in (offset.x, offset.y)])
             )
             p.SetSize(pcb.VECTOR2I(pcb.FromMM(x), pcb.FromMM(y)))
-            if name == SMALL:
+            if name in (SMALL, AUX):
                 layers = p.GetLayerSet()
                 layers.AddLayer(pcb.B_Paste if fp.IsFlipped() else pcb.F_Paste)
                 p.SetLayerSet(layers)
@@ -142,7 +149,7 @@ def populate(board, folder, origin):
         for k, v in fields.items():
             set_board_field(fp, k, v)
         changes[r] = {**fields, "Footprint": "x61:" + name, "Value": fp.GetValue()}
-    assert len(changes) == 112
+    assert len(changes) == 113
     # Pin previously quote-only order codes to the actual part instances.
     brands = {
         "RC0402": "YAGEO",

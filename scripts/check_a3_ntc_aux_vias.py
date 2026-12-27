@@ -38,7 +38,10 @@ def planes(before, after, *, local_divider=False):
         old_key = sense, "In4.Cu", "In6.Cu"
         new_key = "KELVIN_SERDES_2V5", "In4.Cu", "In6.Cu"
         removed = {old_key, (sense, "In5.Cu", "In6.Cu")}
-        assert prior.keys() - new.keys() == removed and new.keys() - prior.keys() == {new_key}
+        timer = ("CT_AUX_PG", "B.Cu", "In6.Cu")
+        assert prior.keys() - new.keys() == removed and new.keys() - prior.keys() == {new_key, timer}
+        assert new[timer]["centerline_gap_outside_explicit_launches_mm"] == 0
+        prior[timer] = {"centerline_gap_outside_explicit_launches_mm": 0}
         prior[new_key] = prior.pop(old_key)
         prior.pop((sense, "In5.Cu", "In6.Cu"))
     assert new.keys() == prior.keys()
@@ -55,7 +58,15 @@ def planes(before, after, *, local_divider=False):
     return {
         "contiguous": regions,
         "windows": len(new),
-        **({"replaced_projections": sorted(removed), "added_projection": new_key} if local_divider else {}),
+        **(
+            {
+                "replaced_projections": sorted(removed),
+                "added_projection": new_key,
+                "timer_projection": new[timer],
+            }
+            if local_divider
+            else {}
+        ),
         "pcie_refclk": len(fast),
         "ground_missing_outside_launch_mm": max(r[key] for r in fast),
         "centerline_increases": 0,

@@ -121,15 +121,15 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">최신 A3 R4.5</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">최신 A3 R4.6</a><a href="#b1-delay">최신 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
-<section id="ntc-ramp" aria-label="A3 R4.5와 R2 전원 기동 비교">
+<section id="ntc-ramp" aria-label="A3 R4.6와 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>최신 설계 · A3 NTC-RAMP R4.5와 B1.12</h2>
-<p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 433개 넷 · ERC와 DRC 위반 0건 · 거버 복원 단선과 단락 0건</p>
-<p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 69.09 mm로 줄였습니다. R4.4의 배선과 실장 위치를 유지하고 R4.5에서 입력 돌입 조절용 C167만 820 pF로 변경했습니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
-<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.5 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.5 설계 근거와 계측 절차</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
-<div class="card-note" id="review-zip-links" style="display:none"><a href="current/A3-R4.pdf">R4.5 회로도 18장</a><a href="current/A3-R4.pdf#page=2">U5와 R180</a><a href="current/A3-R4.pdf#page=5">U46과 C23</a><a href="current/A3-R4.pdf#page=15">U20 · U43과 C144</a><a href="current/A3-R4.pdf#page=18">온도 감시</a><a href="current/R173.svg">R173 위치도</a><a href="current/B1.12.pdf">지그 회로도 10장</a><a href="current/A3-R4.step" download>카드 STEP</a><a href="current/B1.12.step" download>지그 STEP</a></div>
+<h2>최신 설계 · A3 NTC-RAMP R4.6와 B1.12</h2>
+<p class="muted small">카드 8층 · 18장 회로도 · 294개 실장 · 434개 넷 · ERC와 DRC 위반 0건 · 거버 복원 단선과 단락 0건</p>
+<p>온도만 조정할 때는 기존 기판의 하면 R173 하나를 교체합니다. 기본값은 차단 59.83°C, 복귀 49.77°C입니다. R4.2 대비 SPI 트랙을 195.32 → 69.09 mm로 줄였습니다. R4.6은 R183·R184를 U47과 C174로 교체해 U5와 U46의 충전을 분리합니다. R4.5와 하면 동박이 달라 새 PCB가 필요합니다. C167은 820 pF입니다. C173 10 nF와 C144 220 pF는 그대로입니다.</p>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.6 KiCad · PDF · STEP · 거버 · 드릴 · BOM · CPL</a><a href="b1-cem-release-timer/B1.12-MINI-DELAY.zip" download>B1.12 지그 ZIP</a><a href="../docs/manufacturing/a3-ntc-r4.md">R4.6 설계 근거와 계측 절차</a><a href="#r46-pg">U5와 U46 충전 간격</a><a href="#r43-vin">입력 돌입과 C167</a><a href="#r43-spi">SPI 배선과 읽기 시간</a><a href="#r42-lands">패드와 스텐실</a><a href="#r41-sense">감시선 전후 비교</a><a href="#a3-r173">온도 조정</a><a href="#r2-head">이전 R2 비교</a></div>
+<div class="card-note" id="review-zip-links" style="display:none"><a href="current/A3-R4.pdf">R4.6 회로도 18장</a><a href="current/A3-R4.pdf#page=2">U5와 R180</a><a href="current/A3-R4.pdf#page=5">U47과 U46 기동 회로</a><a href="current/A3-R4.pdf#page=15">U20 · U43과 C144</a><a href="current/A3-R4.pdf#page=18">온도 감시</a><a href="current/R173.svg">R173 위치도</a><a href="current/B1.12.pdf">지그 회로도 10장</a><a href="current/A3-R4.step" download>카드 STEP</a><a href="current/B1.12.step" download>지그 STEP</a></div>
 <div class="slot-form">
 <label>기동 조건 · 용량 +20%<select id="aux-r4load"><option value="fast_70" selected>빠른 상승 · 70%</option><option value="fast_75">빠른 상승 · 75%</option><option value="fast_70_core_310mA">코어 310 mA · 70%</option><option value="overlap_70">두 충전 중첩 · 70%</option><option value="fast_70_core_240mA">코어 240 mA · 70%</option></select></label>
 <label>U46 응답 가정<select id="aux-r4time"><option value="typ_example">공칭 상승</option><option value="very_slow" selected>느린 쪽 상승 시간 ×2</option><option value="delay_x2">상승 시간과 시작 지연 모두 ×2</option></select></label>
@@ -143,14 +143,30 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <p class="slot-status slot-warn" id="aux-r4state" aria-live="polite"></p>
 <p class="muted small">전류와 기동 시간은 각각 불리한 조건을 따로 검토합니다. 효율과 부하를 바꿔 전류 여유를 보고, 응답 지연을 늘려 시간 여유를 확인하세요. TI의 5 V 식을 2.56 V로 외삽했습니다. 지그에서 TP10과 R7을 함께 측정해야 합니다.</p>
-<h3 id="r43-vin" style="scroll-margin-top:92px">U2가 처음 켜질 때 · 입력 돌입 전류와 C167</h3>
-<p>위의 U46 충전보다 먼저 VIN의 커패시터 10개가 충전됩니다. R4.5의 기본 실장은 820 pF입니다. 같은 기판에서 C167만 바꿔 초기 전류와 기동 시간이 어떻게 달라지는지 비교할 수 있습니다.</p>
+<h3 id="r46-pg" style="scroll-margin-top:92px">U5와 U46 충전 간격 · PG 신호가 올라온 뒤</h3>
+<p>U47이 U5의 PG를 감지하면 C172가 충전됩니다. 이때 U46은 꺼져 있습니다. U47의 타이머가 끝나야 U46이 켜지고 C173이 출력 상승 속도를 정합니다.</p>
 <div class="slot-form">
-<label>U2 기울기 조절<select id="aux-vinc"><option value="820">820 pF · R4.5 기본</option><option value="680">680 pF · R4.4</option><option value="1000">1 nF · 교체 시험</option></select></label>
+<label>U47 켜짐 지연<select id="aux-gatecase"><option value="early_ms">빠른 예 · 잔류 0.10 V</option><option value="nominal_ms">공칭 · 100 pF</option><option value="late_example_ms">느린 예 · 기생 10 pF</option></select></label>
+<label>U5의 0~95% 상승 시간<select id="aux-gateramp"><option value="1.5625">1.5625 ms · 검토 상단</option><option value="0.75">0.75 ms · 빠른 상승</option><option value="4">4 ms · 지연 시험</option></select></label>
+<label>비교할 지연 회로<select id="aux-gateboard"><option value="current">R4.6 · U47</option><option value="old">R4.5 · 분압기, 빠른 예</option></select></label>
+</div>
+<div style="padding:16px 18px;background:#f3f7f8;border-radius:8px;margin:12px 0">
+<div style="display:flex;justify-content:space-between;gap:10px"><b>U5 잔여 충전과 C15 영향</b><strong id="aux-tail"></strong></div>
+<div style="height:11px;background:#dde7eb;margin:8px 0 16px;border-radius:3px"><div id="aux-tailbar" style="height:100%;background:#bf6815;border-radius:3px"></div></div>
+<div style="display:flex;justify-content:space-between;gap:10px"><b>U46 ON까지의 대기</b><strong id="aux-gatedelay"></strong></div>
+<div style="height:11px;background:#dde7eb;margin:8px 0;border-radius:3px"><div id="aux-gatebar" style="height:100%;background:#007871;border-radius:3px"></div></div>
+<small style="display:flex;justify-content:space-between"><span>PG 상승 · 0</span><span>350 µs</span><span>700 µs</span></small>
+</div>
+<p class="slot-status" id="aux-gategap" aria-live="polite"></p>
+<p class="muted small">별도 계산입니다. 94%에서 PG가 풀리는 직선 상승에 R11 × C15 공차 상한을 더했습니다. U5 PG 자체 지연과 U46 출력 응답은 여유에 포함하지 않았습니다. 지그에서 C18, R14.2, C172, U46.10, TP10, R7을 함께 기록합니다. C172는 100 pF여서 프로브 누설과 기생용량에 민감합니다.</p>
+<h3 id="r43-vin" style="scroll-margin-top:92px">U2가 처음 켜질 때 · 입력 돌입 전류와 C167</h3>
+<p>위의 U46 충전보다 먼저 VIN의 커패시터 10개가 충전됩니다. R4.6의 기본 실장은 820 pF입니다. 같은 기판에서 C167만 바꿔 초기 전류와 기동 시간이 어떻게 달라지는지 비교할 수 있습니다.</p>
+<div class="slot-form">
+<label>U2 기울기 조절<select id="aux-vinc"><option value="820">820 pF · R4.6 기본</option><option value="680">680 pF · 비교</option><option value="1000">1 nF · 교체 시험</option></select></label>
 <label>상승 기울기 가정<select id="aux-vinmode"><option value="fast_sensitivity_mA">빠른 쪽 · 3.82 / 2.21 배</option><option value="Eq4_mA_at_Cmin">TI 식 4 · 용량 최소</option></select></label>
 </div>
 <div class="r2-summary" aria-live="polite">
-<div><small>U2 충전 중 R7 추정</small><strong id="aux-vinma"></strong><span>92.064 µF · 기타 57.775 mA</span></div>
+<div><small>U2 충전 중 R7 추정</small><strong id="aux-vinma"></strong><span>92.064 µF · 기타 <span id="aux-vinreserve"></span></span></div>
 <div><small>500 mA 시험 한도까지</small><strong id="aux-vinroom"></strong><span>JP1과 U33 동시 돌입 제외</span></div>
 <div><small>느린 쪽 기동 시간</small><strong id="aux-vinend"></strong><span>62 MHz · 저속 시작 포함</span></div>
 <div><small>B1.12 동시 기동 여유</small><strong id="aux-vinrig"></strong><span>115.99 ms 해제 가정</span></div>
@@ -166,11 +182,11 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><small>100 ms 비교선까지</small><strong id="aux-vinmargin"></strong><span>실제 X61 해제 시점 미확인</span></div>
 </div>
 <p class="slot-status slot-warn" id="aux-vinstatus" aria-live="polite"></p>
-<p class="muted small">JP1 직결 3.60 µF와 U33 출력 2.22 µF에 20%를 더했습니다. 파형 검토 기준은 JP1 500 µs, TP33 650 µs, TP7 530 µs입니다. 전류와 시간은 서로 다른 조건입니다. TI 12 V 핀 전류 비율과 62 MHz 설정을 가정했습니다. POR 2.20 V는 참고치이며 33 ms 초기화가 외부 대기와 겹치는지는 실측 전입니다.</p>
+<p class="muted small">JP1 직결 3.60 µF와 U33 출력 2.32 µF에 20%를 더했습니다. 파형 검토 기준은 JP1 500 µs, TP33 650 µs, TP7 531 µs입니다. 전류와 시간은 서로 다른 조건입니다. TI 12 V 핀 전류 비율과 62 MHz 설정을 가정했습니다. POR 2.20 V는 참고치이며 33 ms 초기화가 외부 대기와 겹치는지는 실측 전입니다.</p>
 <details id="r45-locator"><summary>C167 교체 위치와 주변 간격 · 기판 하면</summary>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-C167.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-C167.svg" alt="기판 하면 U2 아래 R136과 R119 사이에 있는 C167의 두 패드와 STEP 외곽선"></a><figcaption>금색은 C167의 마스크 개구, 외곽선은 공칭 STEP 본체입니다. 이 부품은 전원 상승 기울기를 정합니다. 온도 설정은 <a href="#a3-r173">R173</a>에서 조정합니다.</figcaption></figure>
 </details>
-<h3 id="r43-spi" style="scroll-margin-top:92px">구성 플래시 · R4.2와 R4.5의 배선과 읽기 시간</h3>
+<h3 id="r43-spi" style="scroll-margin-top:92px">구성 플래시 · R4.2와 R4.6의 배선과 읽기 시간</h3>
 <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-spi.svg" alt="SPI 일곱 넷의 실제 거버 비교. 203개 선분이 82개로 줄고 비아는 23개에서 14개로 줄었습니다."></a>
 <div class="ramp-views">
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-spi-top.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-spi-top.png" alt="상면 C2 실크 아래 두 가로 저항 중 아래쪽 R25"></a><figcaption>상면 · C2 실크 아래 가로 저항 두 개 중 위는 R121, 아래는 R25입니다. R25의 왼쪽 패드에서 IO2를 확인합니다.</figcaption></figure>
@@ -214,9 +230,9 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div><small>시작 지연도 ×2</small><strong id="aux-rt-worst"></strong><span>U46 응답 외삽 포함</span></div>
 </div>
 <p class="slot-status slot-warn" id="aux-rt-decision" aria-live="polite"></p>
-<p class="muted small">C144만 470 pF로 되돌린 임시 설계에서 433개 넷, 294개 실장 좌표와 가공 데이터 17개가 같습니다. 시험 전 기본 조립에서 네 레일의 안정 시간과 TP37 해제를 확인하세요. 조기 해제나 충전 중첩이 있으면 이 계산은 성립하지 않습니다.</p>
+<p class="muted small">C144만 470 pF로 되돌린 임시 설계에서 434개 넷, 294개 실장 좌표와 가공 데이터 17개가 같습니다. 시험 전 기본 조립에서 네 레일의 안정 시간과 TP37 해제를 확인하세요. 조기 해제나 충전 중첩이 있으면 이 계산은 성립하지 않습니다.</p>
 </details>
-<details hidden id="r4-readback"><summary>R4.5 전체 기판 · 양면 CAD 대조, BGA 381개 패드, 거버 15장과 드릴 2장</summary>
+<details hidden id="r4-readback"><summary>R4.6 전체 기판 · 양면 CAD 대조, BGA 381개 패드, 거버 15장과 드릴 2장</summary>
 <label for="r4-layer">확대할 화면<select id="r4-layer">
 <option value="current/top.png">상면 · 거버와 KiCad</option>
 <option value="current/bottom.png">하면 · 거버와 KiCad</option>
@@ -239,12 +255,12 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <option value="current/x61_accel-PTH.png">PTH</option>
 <option value="current/x61_accel-NPTH.png">NPTH</option>
 </select></label><p class="muted small">양면 대조는 각 실장면에서 본 방향입니다. 개별 레이어는 모두 상면에서 본 방향입니다. 이미지를 눌러 확대하세요.</p>
-<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto" id="r4-view" alt="R4.5 가공 데이터"></figure></details>
-<h3 id="r42-lands" style="scroll-margin-top:92px">커패시터 패드와 스텐실 · R4.1과 R4.5</h3>
-<p>R4.1과 실장 위치·방향 291개가 같습니다. R4.1 대비 저항 3개와 도금 드릴이 바뀌었습니다. 커패시터 112개 중 106개의 패드를 수정했습니다. PCIe와 REFCLK의 C1~4는 패드 중심을 부품 중심 쪽으로 각각 30 µm 옮기고 차동 쌍 간격은 유지했습니다. 실제 링크와 임피던스는 측정 전입니다.</p>
-<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg" alt="커패시터 4종의 리플로 패드와 스텐실 윤곽. 위는 R4.1, 아래는 R4.5입니다."></a>
-<p class="muted small">조립용 스텐실 물리 개구는 상면 609개, 하면 668개입니다. 조립 BOM의 실장품 294개 모두 회로도 및 PCB에 품번을 기입했습니다. R1, R2, C166은 미실장입니다.</p>
-<h3 id="r41-sense" style="scroll-margin-top:92px">SerDes 2.5 V 감시선 · R4와 R4.5 비교</h3>
+<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto" id="r4-view" alt="R4.6 가공 데이터"></figure></details>
+<h3 id="r42-lands" style="scroll-margin-top:92px">커패시터 패드와 스텐실 · R4.1과 R4.6</h3>
+<p>R4.1과 실장 위치·방향 287개가 같습니다. SPI 저항과 도금 드릴, U47 주변 부품과 패드가 달라졌습니다. 커패시터 113개 중 C174를 추가하고 기존 106개의 패드를 수정했습니다. PCIe와 REFCLK의 C1~4는 패드 중심을 부품 중심 쪽으로 각각 30 µm 옮기고 차동 쌍 간격은 유지했습니다. 실제 링크와 임피던스는 측정 전입니다.</p>
+<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-lands.svg" alt="커패시터 4종의 리플로 패드와 스텐실 윤곽. 위는 R4.1, 아래는 R4.6입니다."></a>
+<p class="muted small">조립용 스텐실 물리 개구는 상면 609개, 하면 672개입니다. 조립 BOM의 실장품 294개 모두 회로도 및 PCB에 품번을 기입했습니다. R1, R2, C166은 미실장입니다.</p>
+<h3 id="r41-sense" style="scroll-margin-top:92px">SerDes 2.5 V 감시선 · R4와 R4.6 비교</h3>
 <p>분압 저항 세 개를 U20 반대편에 모아 감시 입력 배선을 55.64 mm에서 3.51 mm로 줄였습니다. 저항값과 V11의 측정점은 유지했습니다. 그림을 누르면 실물 좌표로 복원한 거버를 확대할 수 있습니다.</p>
 <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-sense.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-sense.svg" alt="왼쪽은 기존 우회 배선과 새 감시 배선, 가운데와 오른쪽은 U20 부근 전면과 후면의 거버입니다. 주황색은 감시 입력이고 청록색은 전압을 따오는 배선입니다."></a>
 <div class="r2-summary">
@@ -259,8 +275,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <p>접지 동박 투영에서 공백이 남은 조합은 12개에서 7개로 줄었습니다. 합계 7.84 mm가 모두 KELVIN에 남아 있습니다. 이 길이로 실제 노이즈를 판정할 수 없습니다. PCIe·REFCLK 18개 조합은 인출부 밖 공백이 0 mm입니다.</p>
 <h3>전원·접지 동박 변경과 부하 제거 시험</h3>
-<p>U46에서 FB1으로 가는 In2.Cu 배선 47개와 구리 영역 4개를 하나의 영역으로 바꿨습니다. R180은 348 kΩ입니다. 접지 비아를 G4 옆에 추가해 C44.2 패드에 연결했습니다. 충전·평탄화 후 도금할 비아는 R23.1·R25.2·U6.2·U22.7을 포함해 193개입니다.</p>
-<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg" alt="윗줄 R3, 아랫줄 R4.5. 주황색은 In2의 2.5 V 전원, 청록색은 FPGA 접지입니다."></a>
+<p>U46에서 FB1으로 가는 In2.Cu 배선 47개와 구리 영역 4개를 하나의 영역으로 바꿨습니다. R180은 348 kΩ입니다. 접지 비아를 G4 옆에 추가해 C44.2 패드에 연결했습니다. 충전·평탄화 후 도금할 비아는 R23.1·R25.2·U6.2·U22.7을 포함해 191개입니다.</p>
+<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-copper.svg" alt="윗줄 R3, 아랫줄 R4.6. 주황색은 In2의 2.5 V 전원, 청록색은 FPGA 접지입니다."></a>
 <div class="slot-form">
 <label>동박 저항 배율<select id="aux-r4cu"><option value="1">85°C · 최소 동박 계산</option><option value="0.8">기준 저항의 80%</option><option value="0.65">기준 저항의 65%</option><option value="0.5" selected>기준 저항의 50%</option></select></label>
 <label>C23과 C24 각각의 실효용량<select id="aux-r4bulk"><option value="3" selected>3 µF</option><option value="4">4 µF</option><option value="5">5 µF</option></select></label>
@@ -268,17 +284,17 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <div class="r2-summary" aria-live="polite">
 <div><small>기존 R3 · AUX 상한 여유</small><strong id="aux-r4old"></strong><span>100 ns 부하 제거</span></div>
-<div><small>R4.5 · AUX 상한 여유</small><strong id="aux-r4new"></strong><span>2.625 V 상한 기준</span></div>
-<div><small>R4.5 · SerDes 상한 여유</small><strong id="aux-r4ser"></strong><span>2.625 V 상한 기준</span></div>
-<div><small>R4.5 · AUX 복귀 여유</small><strong id="aux-r4reset"></strong><span>고온 기준 저항 · 비드 65 mΩ 고정</span></div>
+<div><small>R4.6 · AUX 상한 여유</small><strong id="aux-r4new"></strong><span>2.625 V 상한 기준</span></div>
+<div><small>R4.6 · SerDes 상한 여유</small><strong id="aux-r4ser"></strong><span>2.625 V 상한 기준</span></div>
+<div><small>R4.6 · AUX 복귀 여유</small><strong id="aux-r4reset"></strong><span>고온 기준 저항 · 비드 65 mΩ 고정</span></div>
 </div>
 <p class="slot-status slot-warn" id="aux-r4note" aria-live="polite"></p>
 <p class="muted small">위 선택은 기동 전류 계산과 독립적입니다. 부하 제거 계산에는 비드 15 mΩ·390 nH, 벌크 ESR 4 mΩ과 스위치 0 mΩ을 가정했습니다. 실제 주파수 응답과 제어 루프는 측정해야 합니다. 복귀 여유는 스위치 7 mΩ에서 리플만 바꿔 계산합니다.</p>
 <h3>스위치 U46과 주변 부품</h3>
-<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4.svg" alt="R4.5 동박과 드릴을 확대한 네 구역. 4번 미연결, 9번 CT와 C173, R184 분압과 내층 배선"></a>
+<a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4.svg" alt="R4.6 동박과 드릴을 확대한 네 구역. 4번 미연결, 9번 CT와 C173, U47 지연 회로와 내층 배선"></a>
 <div class="ramp-views">
-<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png" alt="R4.5 상면 U46과 C173"></a><figcaption>상면 · 우측 L3 아래에 U46과 C173을 배치했습니다. U46은 최대 외형으로 모델링했습니다.</figcaption></figure>
-<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png" alt="R4.5 하면 실물 방향"></a><figcaption>하면 · R183과 R184 사이의 모델 간격은 0.53 mm입니다. R173 교체 시 차단과 복귀 온도가 모두 바뀝니다.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-top.png" alt="R4.6 상면 U46과 C173"></a><figcaption>상면 · 우측 L3 아래에 U46과 C173을 배치했습니다. U46은 최대 외형으로 모델링했습니다.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-bottom.png" alt="R4.6 하면 실물 방향"></a><figcaption>하면 · U47과 C172 사이의 모델 간격은 0.53 mm입니다. R173 교체 시 차단과 복귀 온도가 모두 바뀝니다.</figcaption></figure>
 </div>
 </div>
 <h2 id="r2-head" style="scroll-margin-top:90px">이전 설계 · A3 NTC-RAMP R2</h2>
@@ -474,7 +490,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
-<h3>R4.5 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
+<h3>R4.6 열 차단점 검토 · 지그에서 먼저 확인한 뒤 닫힌 X61에서 검증</h3>
 <p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 두 실장안 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
 <div class="heat-choices" id="heat-table"></div>
 <p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 두 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
@@ -492,8 +508,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">정상 TH1 상한은 가장 이른 차단점 미만이어야 합니다. 가장 늦은 차단점에 양의 온도차, 추가 상승과 불확도를 더해 접합 온도 상한을 구합니다. 저항 교체 후에는 열 차단과 복귀, 센서 단선·단락 및 PCIe 재연결을 다시 확인합니다.</p>
 </div>
 <figure style="margin:0 auto;max-width:960px"><img style="display:block;width:100%;height:auto;cursor:zoom-in" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg" alt="하면에서 본 R173과 인접한 C151·U45·R174의 마스크 개구와 STEP 부품 외곽" data-zoom="A3 NTC · 하면 R173 교체 위치"><figcaption style="padding:10px">USB-C를 위쪽으로 두고 하면에서 보면 R173은 왼쪽 가장자리의 세로 0402입니다. 57.6 kΩ에서 시작합니다. 접합 온도 여유를 확인한 뒤 71.5 kΩ을 시험합니다.</figcaption></figure>
-<div class="card-note"><a href="../docs/manufacturing/a3-ntc-r4.md">R4.5 온도 조정과 판정 기준</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg">하면 교체 위치도</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.5 기본 조립과 교체용 자재표 · 열 시험 양식</a></div>
-<p class="muted small">R4.5 ZIP의 Rework/R173-only.csv는 0402 저항 하나의 교체 기록입니다. 온도 상한과 기동 차단 파형은 Checks/R4-temperatures.csv 및 R4-inhibit.csv에 기록하세요. 저항은 전원을 분리하고 카드를 꺼낸 뒤 교체합니다.</p>
+<div class="card-note"><a href="../docs/manufacturing/a3-ntc-r4.md">R4.6 온도 조정과 판정 기준</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-R173.svg">하면 교체 위치도</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.6 기본 조립과 교체용 자재표 · 열 시험 양식</a></div>
+<p class="muted small">R4.6 ZIP의 Rework/R173-only.csv는 0402 저항 하나의 교체 기록입니다. 온도 상한과 기동 차단 파형은 Checks/R4-temperatures.csv 및 R4-inhibit.csv에 기록하세요. 저항은 전원을 분리하고 카드를 꺼낸 뒤 교체합니다.</p>
 </details>
 <details class="summary-card" id="a3-ntc-ftdi">
 <summary class="card-note">외부 USB 시험판의 FT232H 필터 옵션</summary>
@@ -748,7 +764,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
     document.getElementById('review-zip-links').style.display='flex';
     const layer=document.getElementById('r4-layer'), img=document.getElementById('r4-view');
     document.getElementById('r4-readback').hidden=false;
-    const setLayer=()=>{img.src=layer.value;img.alt=img.dataset.zoom='R4.5 · '+layer.selectedOptions[0].textContent};
+    const setLayer=()=>{img.src=layer.value;img.alt=img.dataset.zoom='R4.6 · '+layer.selectedOptions[0].textContent};
     layer.addEventListener('change',setLayer);setLayer();
  }}).catch(()=>{});
 }
@@ -882,6 +898,21 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
  };
  for(const id of ['rt-pf','rt-nf','rt-load'])e(id).addEventListener('change',updateRT);
  updateRT();
+ e('vinreserve').textContent=review.ntcR4.precharge.reserve_mA.toFixed(3)+' mA';
+ const updateGate=()=>{
+   const tm=review.ntcR4.timing, old=e('gateboard').value==='old';
+   e('gatecase').disabled=old;
+   const tail=1000*(Number(e('gateramp').value)*0.06/0.95+tm.feedforward_allowance_ms);
+   const delay=old?10.82:1000*tm.gate[e('gatecase').value], gap=delay-tail;
+   for(const [name,v] of [['tail',tail],['gatedelay',delay]]){
+     e(name).textContent=v.toFixed(2)+' µs';
+     e(name==='tail'?'tailbar':'gatebar').style.width=(100*v/700)+'%';
+   }
+   e('gategap').textContent=gap>0?'계산상 간격 '+gap.toFixed(2)+' µs · 냉간 기동과 짧은 재인가에서 확인해야 합니다.':'대기 시간이 '+(-gap).toFixed(2)+' µs 부족합니다. 충전이 겹치면 지그의 500 mA 한도를 넘을 수 있습니다.';
+   e('gategap').style.borderLeftColor=gap>0?'#007871':'#b63426';
+ };
+ for(const id of ['gatecase','gateramp','gateboard'])e(id).addEventListener('change',updateGate);
+ updateGate();
  const updateR4=()=>{
    const d=review.ntcR4, row=d.bench[e('r4load').value], t=d.times[e('r4time').value].end_example_ms;
    const room=500-row.total_mA, delta=(e('r4ref').value==='rig'?d.release:100)-t;
@@ -904,7 +935,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
      cell.textContent=(n>0?'+':'')+n.toFixed(2)+' mV';
      cell.style.color=n<=0?'#ac2815':'';
    }
-   e('r4note').textContent=(Math.min(aux,ser)<=0?'R4.5에서 전압 상한을 넘습니다. ':'R4.5에서 선택한 조건의 상한 여유는 양수입니다. ')+'초도 시험에서는 C23 실효용량 4 µF 이상을 확인하세요. 별도 960개 조합에서 C23이 3 µF이면 최악 여유가 −0.96 mV입니다.';
+   e('r4note').textContent=(Math.min(aux,ser)<=0?'R4.6에서 전압 상한을 넘습니다. ':'R4.6에서 선택한 조건의 상한 여유는 양수입니다. ')+'초도 시험에서는 C23 실효용량 4 µF 이상을 확인하세요. 별도 960개 조합에서 C23이 3 µF이면 최악 여유가 −0.96 mV입니다.';
  };
  for(const field of ['r4cu','r4bulk','r4noise']) e(field).addEventListener('change',updateCopper);
  updateCopper();

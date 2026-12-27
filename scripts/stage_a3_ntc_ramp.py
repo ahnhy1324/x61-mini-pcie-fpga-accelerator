@@ -278,6 +278,9 @@ def route(b, folder, r4=False):
         route_r4(b)
         improve(b)
         route_sense(b)
+        from route_a3_ntc_delay import fit
+
+        fit(b)
     b.BuildConnectivity()
     fill_zones_guarded(b)
 
@@ -348,7 +351,7 @@ def schematic(folder, b, r4=False):
         raw = f.read_text(encoding="utf8").replace("NTC-AUX-EVAL", "NTC-RAMP-R2")
         raw = fit_r2(raw, f.stem, b)
         if r4:
-            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R4.5")
+            raw = raw.replace("NTC-RAMP-R2", "NTC-RAMP-R4.6")
             if f.stem == "power":
                 raw = update_r14(raw, b)
             elif f.stem == "filters":
@@ -408,12 +411,39 @@ def schematic(folder, b, r4=False):
         left = i in (1, 2, 3, 4, 10)
         sym += f'(pin {ty} line (at {-15.24 if left else 15.24} {-dy * 1.27:g} {0 if left else 180})(length 5.08)(name "{p}" (effects(font(size 1 1))))(number "{i}" (effects(font(size 1 1)))))'
     sym += "))"
+    if r4:
+        from route_a3_ntc_delay import PART as delay
+
+        sym += f'''(symbol "{delay}" (in_bom yes)(on_board yes)(pin_names(offset 0.75))
+        (property "Reference" "U" (at 0 16.51 0)(effects(font(size 1 1))))
+        (property "Value" "{delay}" (at 0 13.97 0)(effects(font(size 1 1))))
+        (property "Footprint" "Package_SON:Texas_USON-6_1x1.45mm_P0.5mm_SMD" (at 0 0 0)(effects(font(size 1 1))(hide yes)))
+        (symbol "{delay}_1_1" (rectangle(start -12.7 11.43)(end 12.7 -11.43)(stroke(width 0.254)(type default))(fill(type background)))'''
+        for i, (pin, ty, dy) in enumerate(
+            [
+                ("ENABLE", "input", -1),
+                ("GND", "power_in", 7),
+                ("SENSE", "input", 3),
+                ("SENSE_OUT", "output", 3),
+                ("CT", "passive", 7),
+                ("VCC", "power_in", -5),
+            ],
+            1,
+        ):
+            left = i not in (4, 5)
+            sym += f'(pin {ty} line (at {-16.51 if left else 16.51} {-dy * 1.27:g} {0 if left else 180})(length 3.81)(name "{pin}" (effects(font(size 1 1))))(number "{i}" (effects(font(size 1 1)))))'
+        sym += "))"
     lib = folder / "x61_hw.kicad_sym"
     lib.write_text(
         lib.read_text(encoding="utf8").rsplit(")", 1)[0] + sym + "\n)\n", encoding="utf8", newline="\n"
     )
     src = src.replace(
-        "(lib_symbols ", "(lib_symbols " + resistor + sym.replace(f'"{part}"', f'"x61_hw:{part}"', 1)
+        "(lib_symbols ",
+        "(lib_symbols "
+        + resistor
+        + sym.replace(f'"{part}"', f'"x61_hw:{part}"', 1).replace(
+            '(symbol "TPS3895ADRYR"', '(symbol "x61_hw:TPS3895ADRYR"'
+        ),
     )
     src = src.replace("20.32 228.6 0", "20.32 203.2 0")
     parent = b.FindFootprintByReference("FB1").GetPath().AsString().rsplit("/", 1)[0]
@@ -468,38 +498,48 @@ def schematic(folder, b, r4=False):
                 + ("(justify left)" if i < 2 else "(hide yes)")
                 + "))"
             )
-        for i in range(1, 11 if ref == "U46" else 3):
+        for i in range(1, 11 if ref == "U46" else 7 if ref == "U47" else 3):
             s += f'(pin "{i}" (uuid "{uid(ref + "/" + str(i))}"))'
         rows.append(s + f'(instances(project "x61_accel"(path "{parent}"(reference "{ref}")(unit 1)))))')
 
     add("(polyline(pts(xy 20.32 210.82)(xy 395 210.82))(stroke(width 0.2)(type default))(fill(type none))")
     note(16, 172, "Auxiliary supply sequencing", 1.45, True)
     symbol("U46", "x61_hw:" + part, 127, 193, 0, 119, 179)
-    symbol("R183", "Device:R", 61, 201, 90, 64, 196)
-    symbol("C172", "Device:C", 79, 209, 0, 83, 208)
-    line((43, 201), (58, 201))
-    label(43, 201, EN)
     if r4:
-        symbol("R184", "Device:R", 65, 209, 0, 69, 208)
+        symbol("U47", "x61_hw:TPS3895ADRYR", 63, 193, 0, 53, 180)
+        symbol("C174", "Device:C", 30, 202, 0, 34, 201)
+        symbol("C172", "Device:C", 78, 209, 0, 82, 208)
         symbol("C173", "Device:C", 155, 209, 0, 159, 208)
-        line((64, 201), (65, 201), (79, 201), (115, 201))
-        line((65, 201), (65, 206))
-        line((65, 212), (65, 216), (79, 216))
-        join(65, 201)
-        join(79, 216)
-    else:
-        line((64, 201), (79, 201), (115, 201))
-    join(79, 201)
-    line((79, 201), (79, 206))
-    if r4:
-        line((79, 212), (79, 216), (146, 216), (155, 216), (155, 212))
+        label(27, 188, "SELECTED_3V3")
+        line((27, 188), (30, 188), (46, 188), (50, 188))
+        line((30, 188), (30, 199))
+        line((46, 188), (46, 192), (50, 192))
+        join(30, 188)
+        join(46, 188)
+        label(46, 196, EN)
+        line((46, 196), (50, 196))
+        line((76, 196), (100, 196), (100, 201), (115, 201))
+        line((76, 200), (78, 200), (78, 206))
+        add(f'(label "CT_AUX_PG" (at {pt(78, 200)} 0)(effects(font(size 1 1))(justify left bottom))')
+        line((30, 205), (30, 216), (46, 216), (78, 216), (146, 216), (155, 216), (155, 212))
+        line((50, 200), (46, 200), (46, 216))
+        line((78, 212), (78, 216))
+        label(27, 216, GND)
+        line((27, 216), (30, 216))
+        for x in (30, 46, 78):
+            join(x, 216)
         line((139, 201), (146, 201), (146, 216))
         join(146, 216)
         line((139, 198), (155, 198), (155, 206))
         add(f'(label "AUX_CT" (at {pt(148, 198)} 0)(effects(font(size 1 1))(justify left bottom))')
-        label(65, 216, GND)
-        join(65, 216)
     else:
+        symbol("R183", "Device:R", 61, 201, 90, 64, 196)
+        symbol("C172", "Device:C", 79, 209, 0, 83, 208)
+        line((43, 201), (58, 201))
+        label(43, 201, EN)
+        line((64, 201), (79, 201), (115, 201))
+        join(79, 201)
+        line((79, 201), (79, 206))
         line((79, 212), (79, 216), (146, 216), (146, 201), (146, 198), (139, 198))
         line((139, 201), (146, 201))
         join(146, 201)
@@ -527,13 +567,15 @@ def schematic(folder, b, r4=False):
     line((139, 192), (146, 192))
     join(146, 189, 192)
     label(158, 189, OUT, 0)
-    add(f'(label "AUX_GATE" (at {pt(96, 201)} 0)(effects(font(size 1 1))(justify left bottom))')
+    add(
+        f'(label "AUX_GATE" (at {pt(102 if r4 else 96, 201)} 0)(effects(font(size 1 1))(justify left bottom))'
+    )
     note(177, 179, "Bench checks   /   U5 and U46", 1.35, True)
     note(177, 185, "Keep C17, C18 and feedback at U5. TP10 now measures the switched side.")
-    note(177, 190, "R14 pulls PG_AUX up to IO_1V8. R183 limits discharge current into U5.")
+    note(177, 190, "R14 pulls PG_AUX up to IO_1V8. Check the U5 open-drain output.")
     if r4:
         note(177, 195, "C173 sets the slew rate. Use a 50 V C0G part. PG pin 4 is unused.")
-        note(177, 205, "R184 sets the OFF level. Verify both PG_AUX and AUX_GATE.")
+        note(177, 205, "U47 delays ON after PG_AUX. Confirm C172 discharges before restart.")
         note(177, 210, "Pin 6 discharges TP10. Check a restart after an interrupted ramp.")
     else:
         note(177, 195, "CT to GND selects the slow ramp. Check turn-on and discharge at TP10.")
@@ -550,7 +592,7 @@ def extract_copper(path, r4=False):
     xml = path.with_name("net.xml").read_bytes()
     ground = " ".join([*ground_rows(xml), "R180.2", "R181.2", "R182.2", "C172.2", "U46.5"])
     if r4:
-        ground += " R184.2 C173.2"
+        ground += " U47.2 C174.2 C173.2"
     meshes = {}
     for label, (area, tol) in MODELS.items():
         print(label, flush=True)
@@ -596,7 +638,7 @@ def stage(folder, cli, r4=False):
     fp = folder / "x61_accel.kicad_pcb"
     board = pcb.LoadBoard(str(fp))
     route(board, folder, r4)
-    board.GetTitleBlock().SetRevision("A3 NTC RAMP R4.5 evaluation" if r4 else "A3 NTC RAMP R2 evaluation")
+    board.GetTitleBlock().SetRevision("A3 NTC RAMP R4.6 evaluation" if r4 else "A3 NTC RAMP R2 evaluation")
     schematic(folder, board, r4)
     if r4:
         from a3_ntc_lands import finish, populate

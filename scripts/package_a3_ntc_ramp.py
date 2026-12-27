@@ -57,7 +57,7 @@ def design(root, files):
     add = {"U46", "C172", "R183"}
     r4 = "C173" in parts
     if r4:
-        add.update({"C173", "R184"})
+        add = {"U46", "U47", "C172", "C173", "C174"}
     assert parts.keys() == old_parts.keys() | add
     changed = {r for r in old_parts if old_parts[r] != parts[r]}
     lands = set()
@@ -73,8 +73,14 @@ def design(root, files):
         for r, row in bom.items():
             if r not in {"C24", "C144", "C147", "C167", "R14"}:
                 assert row["Quote MPN"] == parts[r][2], r
-        assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {"R14", "C24", "C144", "C147", "C167"}
-        for ref in lands | {"C172", "C173"}:
+        assert {r for r in old_parts if parts[r][0] != old_parts[r][0]} == {
+            "R14",
+            "C24",
+            "C144",
+            "C147",
+            "C167",
+        }
+        for ref in lands | {"C172", "C173", "C174"}:
             value, fp, mpn = parts[ref]
             assert fp == "x61:" + land_name(ref, mpn)
             if ref in bom and ref not in ("C24", "C144", "C147", "C167"):
@@ -90,13 +96,17 @@ def design(root, files):
     expected["PG_AUX"].add(("R183", "1"))
     expected["/filters/AUX_GATE"] = {("R183", "2"), ("C172", "1"), ("U46", "10")}
     if r4:
-        expected["/filters/AUX_GATE"].add(("R184", "1"))
+        expected["PG_AUX"].remove(("R183", "1"))
+        expected["PG_AUX"].add(("U47", "3"))
+        expected["/filters/AUX_GATE"] = {("U47", "4"), ("U46", "10")}
+        expected["SELECTED_3V3"].update({("U47", "1"), ("U47", "6"), ("C174", "1")})
+        expected["/filters/CT_AUX_PG"] = {("U47", "5"), ("C172", "1")}
         expected["RAW_2V5"].remove(("U46", "4"))
         expected["unconnected-(U46-PG-Pad4)"] = {("U46", "4")}
         expected["GND"].remove(("U46", "9"))
-        expected["GND"].update({("R184", "2"), ("C173", "2")})
+        expected["GND"].update({("U47", "2"), ("C173", "2"), ("C174", "2")})
         expected["/filters/AUX_CT"] = {("U46", "9"), ("C173", "1")}
-    assert nets == expected and len(nets) == (433 if r4 else 431)
+    assert nets == expected and len(nets) == (434 if r4 else 431)
     positions = {
         r["Ref"]: r for r in rows((src / "positions.csv").read_bytes()) if r["Ref"] not in ("J1", "J2")
     }
@@ -105,7 +115,9 @@ def design(root, files):
         assert parts[ref][0] == positions[ref]["Val"] and parts[ref][1].endswith(
             ":" + positions[ref]["Package"]
         )
-        if ref not in {"C17", "C18"} | ({"R23", "R25", "R26", "R112", "R113", "R182"} if r4 else set()):
+        if ref not in {"C17", "C18"} | (
+            {"C32", "R23", "R25", "R26", "R112", "R113", "R182"} if r4 else set()
+        ):
             assert all(row[k] == positions[ref][k] for k in ("PosX", "PosY", "Rot", "Side")), ref
     assert {r for r in cpl if cpl[r] != positions[r]} == (lands & changed & cpl.keys()) | {
         "C17",
@@ -224,7 +236,7 @@ def drills(root, board, files, stats):
             and p not in centers
         )
         centers[p] = round(x, 6), round(-y, 6)
-    count = 651 if stats["net_count"] == 433 else 659
+    count = 651 if stats["net_count"] == 434 else 659
     assert len(centers) == len(native) == count + 6 and len(via) == count
     table = root / "vias.csv"
     write_all_via_screen_from_centers(board, centers, overlap, table)
@@ -284,7 +296,7 @@ def package(root):
     raw = bare_board_test(files)
     test = json.loads(raw["Checks/A3-bare-board-test.json"])
     print("CAM test groups", test["logical_ipc_net_groups"], test["physical_test_net_groups"], flush=True)
-    expected = (433, 426) if stats["net_count"] == 433 else (431, 424)
+    expected = (434, 427) if stats["net_count"] == 434 else (431, 424)
     assert (test["logical_ipc_net_groups"], test["physical_test_net_groups"]) == expected
     del files["CAM/A3-60R.ipc"]
     files["CAM/RAMP.ipc"] = raw["CAM/A3-60R.ipc"]
@@ -311,17 +323,17 @@ def package(root):
     )
     assert (
         details["npth"] == 2
-        and details["barrel_contacts"] == {8: 655 if expected[0] == 433 else 663}
+        and details["barrel_contacts"] == {8: 655 if expected[0] == 434 else 663}
         and all(s[2] for s in details["pads_over_bores"])
     )
     stats.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=details)
     stats["planes"] = planes(
-        root / "aux.kicad_pcb", root / "local/x61_accel.kicad_pcb", local_divider=stats["net_count"] == 433
+        root / "aux.kicad_pcb", root / "local/x61_accel.kicad_pcb", local_divider=stats["net_count"] == 434
     )
-    if stats["net_count"] == 433:
+    if stats["net_count"] == 434:
         from check_a3_ntc_sense import sense_review
 
-        stats["pcb_revision"] = "R4.5"
+        stats["pcb_revision"] = "R4.6"
         proof, diagram = sense_review(board, root, stats["planes"])
         files["Checks/R4-sense.json"] = dump(proof)
         files["Drawings/R4-sense.svg"] = diagram
@@ -413,7 +425,7 @@ def publish(root, previous=None, cli="kicad-cli"):
     for k in ("net.xml", "power-check.json", "drc.json", "erc.json"):
         assert files["Checks/" + k] == (root / "local" / k).read_bytes()
     assert files[PCB] == (root / "local/x61_accel.kicad_pcb").read_bytes()
-    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.5"
+    r4 = json.loads(files["Checks/power-check.json"])["revision"] == "NTC-RAMP-R4.6"
     compare_artwork(files, reflow=r4)
     if not r4:
         verify_rework(files, previous)
@@ -445,6 +457,35 @@ def publish(root, previous=None, cli="kicad-cli"):
             (x, y, round(w + extra, 6), round(h + extra, 6)) for x, y, w, h in lands
         )
         artwork["U46_F_" + layer + "_centers_sizes"] = len(seen)
+    if r4:
+        # TI DRY0006A uses mask-defined lands. Pin 1 is 50 um longer.
+        for layer, path in [
+            ("Cu", "CAM/x61_accel-B_Cu.gbr"),
+            ("Mask", "CAM/x61_accel-B_Mask.gbr"),
+            ("Paste", "CAM/x61_accel-B_Paste.gbr"),
+            ("Stencil", "Assembly/Stencil-Review/RAMP-B_Paste.gbr"),
+        ]:
+            hits = []
+            for obj in GerberFile.from_string(files[path].decode("ascii")).objects:
+                if not isinstance(obj, Flash) or not obj.attrs:
+                    continue
+                if obj.attrs.get(".P", obj.attrs.get(".C", [""]))[0] != "U47":
+                    continue
+                x0, y0, x1, y1 = shape(obj).bounds
+                hits.append((obj.x, obj.y, round(x1 - x0, 6), round(y1 - y0, 6)))
+            extra = 0.1 if layer == "Cu" else 0
+            assert sorted(hits) == sorted(
+                (x, y, round(w + extra, 6), round(0.2 + extra, 6))
+                for x, y, w in [
+                    (121.445, -79.7, 0.35),
+                    (121.47, -80.2, 0.3),
+                    (121.47, -80.7, 0.3),
+                    (120.87, -80.7, 0.3),
+                    (120.87, -80.2, 0.3),
+                    (120.87, -79.7, 0.3),
+                ]
+            ), (path, hits)
+            artwork["U47_B_" + layer + "_centers_sizes"] = len(hits)
     files["Checks/RAMP-artwork.json"] = dump(artwork)
     if r4:
         from package_a3_ntc_r4 import publish_r4
