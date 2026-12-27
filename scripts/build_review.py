@@ -78,6 +78,28 @@ def check_socket_review():
             raise ValueError('Recheck M1 against the current A3')
         if results['physical']['conductors'] != 41 or results['physical']['option_order'] != [37, 39, 41, 43]:
             raise ValueError('Verify all four independent option fingers')
+        current = read(ROOT / 'docs/data/a3-p2d-fit.json')
+        model = read(ROOT / 'docs/data/a3-p2d-cn10.json')
+        proof = results['physical']
+        if (model['card'] != current['A3'] or current['A3'] != proof['card_reference']
+                or model['artwork'] != 'D.2' or proof['artwork'] != model['artwork']
+                or model['release'] or model['measured'] or current['measured_X61_FRU']
+                or current['step_models_compared'] != 296 or current['inspection_STEP_solids_reimported'] != 297
+                or proof['matching_copper_contacts'] != 52 or proof['matching_mask_contacts'] != 52
+                or proof['paste_contact_flashes'] != 0 or len(model['assemblies']['X7R']['cases']) != 13):
+            raise ValueError('Recheck D.2, the M1.1 contacts and the X61 clearance model')
+        with zipfile.ZipFile(REVIEW / 'a3-ntc-push-pull' / model['card']) as card:
+            info = json.loads(card.read('Checks/CAM.json'))
+            if (info['artwork'], info['pcb_revision'], info['installed']) != (
+                    proof['artwork'], model['revision'], current['step_models_compared']):
+                raise ValueError('Check D.2 artwork revision')
+        for src, entry in [('docs/data/a3-p2d-cn10.json','Checks/P2D-CN10.json'),
+                           ('docs/manufacturing/a3-p2d-cn10.md','P2D-CN10.md'),
+                           ('docs/manufacturing/x61-cn10-probe.md','MEASUREMENT-AND-FABRICATION.md'),
+                           ('scripts/measure_p2d_cn10.py','Checks/measure_p2d_cn10.py'),
+                           ('scripts/cn10_waveform.py','Checks/cn10_waveform.py')]:
+            if probe.read(entry) != (ROOT / src).read_bytes():
+                raise ValueError('Refresh M1.1 package ' + entry)
         for member in probe.namelist():
             if member.startswith('KiCad/'):
                 path = ROOT / 'hardware/x61_cn10_probe' / member[6:]
@@ -89,8 +111,11 @@ def check_socket_review():
                 raise ValueError('Refresh M1 source and previews for ' + member)
 
 
+    return model
+
+
 def write_index(data):
-    check_socket_review()
+    data['p2dCn10'] = check_socket_review()
     bench = REVIEW / 'b1-cem-release-timer'
     from check_b1_14_package import audit as check_latest_fixture
     data['b114'] = check_latest_fixture()

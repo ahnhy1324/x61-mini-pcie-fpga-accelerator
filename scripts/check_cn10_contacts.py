@@ -2,7 +2,7 @@
 
 import csv
 from collections import defaultdict
-from pathlib import Path
+from stage_b1_14 import CARD
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
@@ -11,9 +11,6 @@ from check_a3_ntc_cam_connectivity import pieces, shape
 from gerbonara.utils import MM
 from shapely import Point, union_all
 
-CARD = (
-    Path(__file__).resolve().parents[1] / "review/a3-ntc-push-pull/A3-NTC-RAMP-R4.zip"
-)
 TP = {2: 1, 7: 2, 6: 3, 22: 4, 24: 5, 39: 6, 41: 7, 52: 8, 37: 12, 43: 13}
 GROUND = {4, 9, 15, 18, 21, 26, 27, 29, 34, 35, 40, 50}
 OPTIONS = {37, 39, 41, 43}
@@ -98,7 +95,7 @@ def verify_contacts(board, plots, drills, folder):
             [
                 "CN10",
                 "M1.1 conductor",
-                "A3 R4.10 net",
+                "A3 P2D D.2 net",
                 "Akita option",
                 "FRU",
                 "unpowered check",

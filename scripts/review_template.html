@@ -166,7 +166,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#x61-slot-power">X61 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
@@ -666,8 +666,33 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </details>
 <p class="muted small">전류는 빠른 충전, 시간은 느린 기동을 각각 계산했습니다. CORE군 310 mA와 효율 70%를 가정합니다. 관리 조건의 JP1은 3.370 V ±0.25%입니다. 500 mA는 B1.12 지그의 초도 중단 기준입니다. 68 pF에서도 비드 후단과 U5 사이 390 µs, U5와 U46 사이 147 µs의 계산 여유를 실제 파형으로 확인해야 합니다.</p>
 </div>
+<div id="p2d-cn10" style="scroll-margin-top:92px">
+<h3>P2D D.2 · X61 WWAN 접점과 리셋</h3>
+<p><b>실측 전 · 제작 및 X61 장착 보류</b>　U7 전원은 1번과 2번 사이, 리셋 출력은 5번입니다. R4.2는 접지입니다. M1.1은 무부하에서 옵션 핀 37·39·41·43의 연결을 확인하는 용도입니다.</p>
+<div class="slot-form">
+<label>전원부 조립<select id="d2c-opt"><option>X7R</option><option>X5R</option></select></label>
+<label>기준 전압과 접점<select id="d2c-case"></select></label>
+<label>구간<select id="d2c-stage">
+<option value="IO">IO 충전</option><option value="CORE">CORE 충전</option><option value="U5">U5 충전</option><option selected value="U46">U46 충전</option><option value="steady">충전 후</option>
+<option value="IO+CORE">IO + CORE 중첩</option><option value="CORE+U5">CORE + U5 중첩</option><option value="U5+U46">U5 + U46 중첩</option>
+</select></label>
+</div>
+<div class="r2-summary" aria-live="polite">
+<div><small>최저 카드 접점</small><strong id="d2c-pad"></strong><span id="d2c-host"></span></div>
+<div><small>카드 입력 전류</small><strong id="d2c-current"></strong><span id="d2c-pin"></span></div>
+<div><small>U20 복귀 여유</small><strong id="d2c-uv"></strong><span id="d2c-hold"></span></div>
+<div><small>U7 국부 전원 최저</small><strong id="d2c-io"></strong><span id="d2c-top"></span></div>
+</div>
+<p id="d2c-state" class="slot-status slot-warn" aria-live="polite"></p>
+<div id="d2c-chart" aria-label="접점별 전류 분포"></div>
+<p id="d2c-time"></p>
+<p class="muted small">상류 고정에는 40 mV 예비 강하를 포함합니다. 접점 고정에는 필요한 상류 전압을 역산합니다. 500 mA는 지그 초도 시험 중지선입니다. 계산한 전류에 지그 자체 부하와 계측 오차는 포함되지 않습니다. X61의 허용 전류는 미확인입니다.</p>
+<div class="card-note"><a href="../docs/manufacturing/a3-p2d-cn10.md">D.2 측정 순서와 수치 근거</a><a href="../docs/data/a3-p2d-cn10.json">208개 계산 결과</a><a href="x61-cn10-m1/Contacts.csv">52핀 대조표</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">M1.1과 D.2 파형 기록 도구</a><a href="#cn10-m1">M1.1 양면 거버</a></div>
+<figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-fit.svg" alt="D.2 상면과 하면의 실장 범위, 소켓 삽입부와 USB-C의 높이"></a><figcaption>296개 실장품 · 양면 297곳 검사. R120 마스크 개구는 접점 끝에서 5.795 mm입니다. 소켓 깊이가 5.60 mm라면 남는 거리는 0.195 mm입니다.</figcaption></figure>
+<div class="card-note"><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D-clearance.step">검사 공간 STEP</a><a href="../docs/manufacturing/a3-p2d-clearance.csv">297곳 실측표</a><a href="../docs/data/a3-p2d-fit.json">간섭 검사 수치</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">D.2 KiCad와 조립 STEP</a></div>
+</div>
 <div id="x61-slot-power" style="scroll-margin-top:92px">
-<h3>R4.10 기준판 · X61 카드 접점에서 U7까지</h3>
+<h3>구형 R4.10 전용 · D.2에는 위의 측정 위치를 사용합니다</h3>
 <p>접점에 전압을 지정하면 필요한 공급 전압을 역산합니다. 상류에 지정하면 접촉 손실과 40 mV 예비 강하를 뺍니다. 이 화면의 전류는 가속카드만 계산한 값입니다. B1.12의 R7 500 mA 제한은 지그 초도 시험에만 적용합니다.</p>
 <div class="slot-form">
 <label>공급 조건<select id="cn-case">
@@ -758,8 +783,9 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p>시험안은 ERC·DRC·미연결·회로 차이 0건입니다. 434개 넷, 실장 294개 위치·방향과 거버·드릴 17개의 가공 명령을 대조했습니다. <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4.zip" download>R4.10 검토 ZIP</a>의 Rework에 부품표가 있고 Checks에 R4-capture.csv와 R4-events.csv가 있습니다.</p>
 </details>
 <div id="cn10-m1" style="scroll-margin-top:92px">
-<h3>X61 장착 검사 · R4.10과 계측 카드 M1.1</h3>
-<p>R22와 R120을 소켓에서 멀어지도록 옮겼습니다. 접점 외에 가장 가까운 하면 개구는 R120입니다. Mini Card F1 기준인 5.10 mm에서 <b>0.695 mm</b>가 남습니다. 5.60 mm는 가정값이며 X61 소켓은 실측 전입니다.</p>
+<h3>M1.1 계측 카드와 구형 R4.10 장착 검사</h3>
+<p><a href="#p2d-cn10">현재 D.2의 양면 장착도와 297곳 측정표</a></p>
+<p>구형 R4.10은 R22와 R120을 소켓에서 멀어지도록 옮겼습니다. 접점 외에 가장 가까운 하면 개구는 R120입니다. Mini Card F1 기준인 5.10 mm에서 <b>0.695 mm</b>가 남습니다. 5.60 mm는 가정값이며 X61 소켓은 실측 전입니다.</p>
 <div class="mini-images">
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-edge.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-edge.svg" alt="하면 저항 두 개와 내층 1.8 V 배선 전후의 실제 거버"></a><figcaption>5.60 mm 가정 시 최소 개구 여유 0.030 → 0.195 mm · In5의 해당 구간 15 → 5개 선분</figcaption></figure>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-fit.svg" alt="R4.10 실장 294개와 USB-C 양면 높이, 소켓 삽입부 간격"></a><figcaption>두 면 모두 위에서 본 방향 · 5.60 mm 가정선에 U22 풋프린트가 0.020 mm 걸리며 본체는 0.370 mm 떨어져 있습니다.</figcaption></figure>
@@ -1613,6 +1639,47 @@ presentResetP2();
   $('example').onclick=()=>{$('bytes').value=163840;presentStartup();};
   $('full').onclick=()=>{$('bytes').value=data.schedule.full_B;presentStartup();};
   presentStartup();
+}
+
+{
+  const el=k=>document.getElementById('d2c-'+k);
+  const put=(k,v)=>{el(k).textContent=v};
+  const signed=x=>(x>0?'+':'')+x.toFixed(2)+' mV';
+  const supply=el('case');
+  supply.replaceChildren(...Array.from(document.getElementById('cn-case').children,n=>n.cloneNode(true)));
+  supply.value='three_50';
+  function drawContact(){
+    const fit=review.p2dCn10.assemblies[el('opt').value], c=fit.cases[supply.value], key=el('stage').value;
+    const v=c.stages[key], pins=Object.entries(v.J1_A), peak=Math.max(...Object.values(v.J1_A));
+    put('pad',v.pad_min_V.toFixed(4)+' V');
+    put('host',(c.point==='source'?'상류 고정 ':'상류 역산 ')+v.source_V.toFixed(4)+' V');
+    put('current',(v.card_A*1000).toFixed(2)+' mA');
+    put('pin','접점 하나에 최대 '+(peak*1000).toFixed(2)+' mA');
+    put('uv',signed(v.release_mV)); put('hold','유지 여유 '+signed(v.hold_mV));
+    put('io',v.U7_min_V===null?'상승 중':v.U7_min_V.toFixed(4)+' V');
+    put('top',v.U7_max_V===null?'문턱 판정 보류':'최고 '+v.U7_max_V.toFixed(4)+' V');
+    const notes=[];
+    if(v.pad_min_V<3.003-1e-8||v.pad_max_V>3.597+1e-8)notes.push('접점 전압이 검사 범위를 벗어납니다.');
+    if(v.hold_mV<0)notes.push('U20 유지 여유가 부족합니다.');
+    if(v.release_mV<0)notes.push('U20 복귀 여유가 부족합니다.');
+    if(v.card_A>=.5)notes.push('카드 전류만으로 지그의 500 mA 중지선에 도달합니다.');
+    if(supply.value.endsWith('_open'))notes.push('접점 고장을 가정했습니다.');
+    if(key.includes('+'))notes.push('두 충전 구간이 겹치는 경우입니다.');
+    put('state',notes.join(' ')||'전류와 접점 전압의 계산 범위 안입니다. 실제 조립과 목표 슬롯의 파형을 확인해야 합니다.');
+    const chart=el('chart');chart.replaceChildren();
+    for (const [pin,amps] of pins){
+      const item=document.createElement('div'), track=document.createElement('div'),bar=document.createElement('div');
+      item.style.cssText='display:grid;grid-template-columns:3.5rem minmax(0,1fr) 6rem;gap:10px;align-items:center;margin:5px 0;font-variant-numeric:tabular-nums';
+      track.style.cssText='background:#e7edef;border-radius:5px;overflow:hidden';
+      bar.style.cssText='height:10px;background:'+(amps===peak?'#a65b19':'#116a77')+';width:'+Math.min(100,amps*200)+'%';
+      track.append(bar);item.append('J1.'+pin,track,(amps*1000).toFixed(2)+' mA');chart.append(item);
+    }
+    const limit=c.at_500_mA?.[key];
+    const t=key==='steady'?'충전이 끝난 상태입니다.':'10~90% 상승 가정　'+key.split('+').map(k=>k+' '+fit.rise_ms[k].toFixed(4)+' ms').join(' / ');
+    put('time',t+(limit?.equality_us?'　·　카드만 500 mA가 되는 상승 시간 '+(limit.equality_us/1000).toFixed(4)+' ms':''));
+  }
+  for(const k of ['opt','case','stage'])el(k).addEventListener('change',drawContact);
+  drawContact();
 }
 
 {

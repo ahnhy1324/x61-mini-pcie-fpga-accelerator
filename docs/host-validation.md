@@ -2,6 +2,8 @@
 
 실기기 검증은 아직 실행하지 않았습니다. 현재 작업 PC에서 GitHub/KiCad를 확인한 것과 X61 하드웨어 접근은 구분합니다.
 
+**현재 P2D D.2**  [WWAN 접점·전원과 리셋 검사](manufacturing/a3-p2d-cn10.md) · [D.2 기구 실측표](manufacturing/a3-p2d-clearance.csv) · [M1.1과 D.2 파형 도구](../review/x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip)
+
 ## 기록할 정보
 
 | 항목 | 현재 값 |
@@ -51,7 +53,13 @@ CN10의 39·41번 3.3 V와 37·43번 GND는 42장 그림의 **Akita 옵션**으�
 
 M1.1 수동 계측 카드는 A3에 앞서 전원 2/24/52와 Akita 옵션 37/39/41/43을 각각 확인한다. 7번 CLKREQ#와 22번 PERST#도 따로 노출한다. X61 메인보드의 **TP85(+)/TP87(−)**에서 WWAN REFCLK를 읽는다. **TP115는 PLTRST_FAR#**이므로 소켓 리셋은 M1 P22에서 읽는다. P37/P43은 GND, P39/P41은 같은 3.3 V 전원 또는 각각 미연결임을 확인하고 기준 PCIe Endpoint의 POST·열거를 이어서 확인한다. M1은 무부하 기판이며 공급 여유는 A3 실장 상태에서 기록한다. [M1 계측 절차·자료](manufacturing/x61-cn10-probe.md) · [메인보드 테스트포인트 78장](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=78)
 
-### R4.10을 꽂은 상태의 CN10 측정
+### P2D D.2를 장착할 때
+
+M1.1의 무부하 시험과 기준 카드의 PCIe 열거, B1.14-M 전원 시험 및 실장 간격을 먼저 확인한다. D.2는 U7.1과 U7.2 사이가 IO 전원이다. J1.22의 신호는 R5를 거쳐 U7.4에 도달하며 U7.5가 FPGA 리셋을 구동한다. R4.2는 GND다. M1.1 ZIP의 Checks/P2D-events.csv와 measure_p2d_cn10.py를 함께 사용한다. [공급 조건과 충전 중첩 비교](../review/index.html#p2d-cn10)
+
+## 이전 기판의 전원 기록
+
+### 구형 R4.10 전용 · D.2에 적용 금지
 
 [전원 및 리셋 판정](x61-slot-margin.md)과 [공급 조건 비교](../review/index.html#x61-slot-power)를 사용한다. J1 접점 전압과 U7.5−U7.3 전압을 함께 기록한다. PERST#는 J1.22와 U7.2, 출력 R4.2를 구분한다. R4.10 ZIP의 `Checks/X61-events.csv`에 카드 전원 및 호스트 1.5 V 유효 시각을 각각 기록한다. D3cold에서 3.3 V가 남는지 확인하고, 깨우기 비활성 시 1초 평균 5 mA를 넘으면 절전 승인을 보류한다.
 
@@ -105,7 +113,7 @@ BIOS 패치 및 카드 ID 위장은 이 검증 절차에 포함하지 않습니�
 
 ## 전원/기구 측정
 
-현행 저상형 A3는 U2 등을 저상형 패키지로 조정했다. U2의 높이 1.00 mm와 Mini Card의 하면 한도 1.35 mm를 대조했다. 목표 WWAN 소켓의 몸체 깊이, 체결 높이, 하부 절연 시트·구조물과 삽입 궤적은 X61에서 직접 확인한다. Lenovo HMM은 X61의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개를 명시한다. [현행 저상형 A3와 STEP](a3-u2-low-profile.md) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
+[D.2의 296개 실장품과 297곳 검사 공간](a3-x61-fit.md)을 먼저 확인한다. 초기 저상형 A3는 U2 등을 저상형 패키지로 조정했다. U2의 높이 1.00 mm와 Mini Card의 하면 한도 1.35 mm를 대조했다. 목표 WWAN 소켓의 몸체 깊이, 체결 높이, 하부 절연 시트·구조물과 삽입 궤적은 X61에서 직접 확인한다. Lenovo HMM은 X61의 M2 × 2.5 mm 웨이퍼헤드 나사 두 개를 명시한다. [초기 저상형 A3와 STEP](a3-u2-low-profile.md) · [Lenovo HMM](https://thinkpads.com/support/hmm/hmm_pdf/42x3550_04.pdf#page=83)
 
 소켓 전류 한계는 유지보수 문서만으로 충분하지 않을 수 있습니다. 메인보드 회로/전원부 부품 근거 및 적절한 전류 측정 fixture로 확인합니다. 확인 전 임의 부하를 슬롯에 연결하지 않습니다. 입력 전압 droop, cold boot 돌입전류, 부하 과도전류, shutdown 시 역급전을 측정합니다.
 

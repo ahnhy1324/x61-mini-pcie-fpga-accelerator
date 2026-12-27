@@ -117,10 +117,10 @@ def examine(folder, package=SOURCE, fit_path=FIT, *, unchanged_maxima=None):
     assert fit['source_rfq'] == package.name
     with ZipFile(package) as a3, ZipFile(M1) as m1:
         step = folder / 'assembly.step'
-        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step', 'Assembly/P2.step'}
+        assembly_step, = ({'Assembly/A3-60R-assembly.step', 'Assembly/A3-NTC-assembly.step', 'Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step'}
                           & set(a3.namelist()))
-        ramp = assembly_step in ('Assembly/RAMP.step', 'Assembly/P2.step')
-        if assembly_step == 'Assembly/P2.step':
+        ramp = assembly_step in ('Assembly/RAMP.step', 'Assembly/P2.step', 'Assembly/P2D.step')
+        if assembly_step in ('Assembly/P2.step', 'Assembly/P2D.step'):
             assert unchanged_maxima
             maxima = unchanged_maxima
         else:

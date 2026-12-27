@@ -40,7 +40,7 @@ class ContactFit(unittest.TestCase):
     def test_option_contacts(self):
         with (
             ZipFile(PROBE / self.fit["M1"]) as probe,
-            ZipFile(CARDS / self.fit["A3"]) as card,
+            ZipFile(CARDS / "A3-NTC-RAMP-R4-P2D.zip") as card,
         ):
             checks = json.loads(probe.read("Checks/Validation.json"))
             self.assertEqual(checks["revision"], "M1.1")
@@ -70,7 +70,7 @@ class ContactFit(unittest.TestCase):
                 (probe_group,) = [v for v in pn.values() if pin in v]
                 (net,) = [k for k, v in cn.items() if pin in v]
                 self.assertEqual(
-                    row["A3 R4.10 net"],
+                    row["A3 P2D D.2 net"],
                     "NC" if net.startswith("unconnected-") else net.lstrip("/"),
                 )
                 if row["M1.1 conductor"] == "NC":
@@ -79,7 +79,7 @@ class ContactFit(unittest.TestCase):
                     self.assertEqual(probe_group, {pin, (row["M1.1 conductor"], "1")})
             self.assertEqual(
                 [
-                    (r["CN10"], r["M1.1 conductor"], r["A3 R4.10 net"])
+                    (r["CN10"], r["M1.1 conductor"], r["A3 P2D D.2 net"])
                     for r in rows
                     if r["Akita option"]
                 ],

@@ -14,12 +14,12 @@ from check_a3_x61_insertion import M1, ROOT, examine, render, write_stations, wr
 P2 = FOLDER / "A3-NTC-RAMP-R4-P2.zip"
 
 
-def retained_envelopes():
-    with ZipFile(CARD) as ref, ZipFile(P2) as new:
+def retained_envelopes(card=P2, prefix='P2'):
+    with ZipFile(CARD) as ref, ZipFile(card) as new:
         prior = rows(ref.read("Assembly/RAMP-CPL.csv"), "Ref")
-        fresh = rows(new.read("Assembly/P2-CPL.csv"), "Ref")
+        fresh = rows(new.read(f"Assembly/{prefix}-CPL.csv"), "Ref")
         old_bom = rows(ref.read("Assembly/RAMP-BOM.csv"), "Reference")
-        parts = rows(new.read("Assembly/P2-BOM.csv"), "Reference")
+        parts = rows(new.read(f"Assembly/{prefix}-BOM.csv"), "Reference")
         dims = json.loads(ref.read("Checks/step-check.json"))["parts"]
         same = {r: d for r, d in dims.items() if "max_body_mm" in d}
         assert len(same) == 6
@@ -39,30 +39,36 @@ def retained_envelopes():
         return same
 
 
-def build(kicad_python):
+def build(kicad_python, *, d2=False):
+    prefix = "P2D" if d2 else "P2"
+    path = P2.with_name("A3-NTC-RAMP-R4-P2D.zip") if d2 else P2
+    family = "a3-p2d" if d2 else "a3-reset-p2"
+    if d2:
+        with ZipFile(path) as z:
+            assert json.loads(z.read("Checks/CAM.json"))["artwork"] == "D.2"
     with TemporaryDirectory() as directory, ZipFile(M1) as probe:
         folder = Path(directory)
         data = folder / "native.json"
-        q = analyze(kicad_python, data, engineering_package=P2)
-        report = examine(folder, P2, data, unchanged_maxima=retained_envelopes())
-        report["revision"] = "A3 R4.10-P2C"
+        q = analyze(kicad_python, data, engineering_package=path)
+        report = examine(folder, path, data, unchanged_maxima=retained_envelopes(path, prefix))
+        report["revision"] = "A3 R4.10-P2D · D.2" if d2 else "A3 R4.10-P2C"
         report["probe_revision"] = json.loads(probe.read("Checks/Validation.json"))["revision"]
         assert report["probe_revision"] == "M1.1"
-        assert q["fitted"] == report["step_models_compared"] == 295
+        assert q["fitted"] == report["step_models_compared"] == (296 if d2 else 295)
         assert q["J3_laminate_intersection_mm3"] == 0
         assert all(x == 0 for hole in q["copper_area_in_hold_downs_mm2"] for x in hole.values())
         assert all(r["s0_mm"] >= (5.6 if r["face"] == "bottom" else 4.2) for r in report["stations"])
         report["assembly"] = {k: v for k, v in q.items() if k not in ("parts", "outline", "silk")}
         report["silk"] = [{k: v for k, v in row.items() if k != "plot_segments"} for row in q["silk"]]
         assert min(r["ink_margin_to_circle_mm"] for r in report["silk"]) > 0.15
-        setbacks(report, P2)
+        setbacks(report, path)
         step = folder / "P2-clearance.step"
         write_step(step, report)
-        assert report["inspection_STEP_solids_reimported"] == len(report["stations"]) == 296
-        (FOLDER / (P2.stem + "-clearance.step")).write_bytes(step.read_bytes())
-        (FOLDER / (P2.stem + "-fit.svg")).write_text(render(report), encoding="utf8", newline="\n")
-        write_stations(ROOT / "docs/manufacturing/a3-reset-p2-clearance.csv", report)
-        (ROOT / "docs/data/a3-reset-p2-fit.json").write_text(
+        assert report["inspection_STEP_solids_reimported"] == len(report["stations"]) == (297 if d2 else 296)
+        (FOLDER / (path.stem + "-clearance.step")).write_bytes(step.read_bytes())
+        (FOLDER / (path.stem + "-fit.svg")).write_text(render(report), encoding="utf8", newline="\n")
+        write_stations(ROOT / f"docs/manufacturing/{family}-clearance.csv", report)
+        (ROOT / f"docs/data/{family}-fit.json").write_text(
             json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n"
         )
         print(report["mounts"], report["silk"], report["nearest_nonfinger_mm"])
@@ -72,4 +78,6 @@ def build(kicad_python):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--kicad-python", type=Path, required=True)
-    build(parser.parse_args().kicad_python)
+    parser.add_argument("--d2", action="store_true")
+    args = parser.parse_args()
+    build(args.kicad_python, d2=args.d2)

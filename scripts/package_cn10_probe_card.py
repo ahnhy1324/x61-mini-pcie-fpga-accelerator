@@ -10,11 +10,12 @@ import subprocess
 import sys
 import warnings
 from xml.etree import ElementTree
+from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import pcbnew as pcb
 
-from build_cn10_probe_card import A3, GROUND, MEASURE, NAME, RETURNS, ROOT, REVISION, terminal_net
+from build_cn10_probe_card import GROUND, MEASURE, NAME, RETURNS, ROOT, REVISION, terminal_net
 
 sys.path.insert(0, str(ROOT / 'build/fabrication-deps'))
 
@@ -25,7 +26,9 @@ from gerbonara.utils import MM
 from resvg_py import svg_to_bytes
 
 sys.path.insert(0, str(ROOT / 'build/routing-deps'))
-from check_cn10_contacts import verify_contacts
+from check_cn10_contacts import CARD, verify_contacts
+from measure_p2d_cn10 import FIELDS
+from cn10_waveform import TRACE
 
 
 LAYERS = ['F.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Paste', 'B.Paste',
@@ -61,6 +64,43 @@ def board_contacts(board):
     edge = board.FindFootprintByReference('J1')
     return {int(pad.GetNumber()): (xy(pad.GetPosition()), xy(pad.GetSize()), pad.IsOnLayer(pcb.F_Cu))
             for pad in edge.Pads() if pad.GetNumber()}
+
+
+def compare_d2(probe, archive, board):
+    """Match the two boards, D.2 schematic, X2 copper and mask by pad position."""
+    contacts = board_contacts(board)
+    assert contacts == board_contacts(probe)
+    assert set(contacts) == set(range(1, 53))
+    root = ElementTree.fromstring(archive.read('Checks/net.xml'))
+    nets = {int(p.get('pin')): n.get('name') for n in root.findall('./nets/net')
+            for p in n.findall('./node[@ref="J1"]')}
+    assert nets == {int(p.GetNumber()): p.GetNetname()
+                    for p in board.FindFootprintByReference('J1').Pads() if p.GetNumber()}
+    for face in ('F', 'B'):
+        expected = {(x, y): n for n, ((x, y), size, front) in contacts.items()
+                    if front == (face == 'F') and size == (.6, 2.4)}
+        assert len(expected) == 26 and all(n % 2 == (face == 'F') for n in expected.values())
+        for kind in ('Cu', 'Mask', 'Paste'):
+            layer = GerberFile.from_string(archive.read(f'CAM/x61_accel-{face}_{kind}.gbr').decode())
+            found = set()
+            for obj in layer.objects:
+                if not isinstance(obj, Flash):
+                    continue
+                o = obj.converted(MM)
+                pt = cam_point(o.x, o.y)
+                if pt[1] < 118.4:
+                    continue
+                assert pt in expected and pt not in found and o.polarity_dark
+                assert flash_shape(o) == ('rect', .6, 2.4)
+                found.add(pt)
+                n = expected[pt]
+                if kind == 'Cu':
+                    assert o.attrs['.P'][:2] == ('J1', str(n)) and o.attrs['.N'] == (nets[n],)
+            assert found == (set() if kind == 'Paste' else set(expected))
+    metadata = json.loads(archive.read('Checks/CAM.json'))
+    assert (metadata['pcb_revision'], metadata['artwork']) == ('R4.10-P2D', 'D.2')
+    return {'revision': metadata['pcb_revision'], 'artwork': metadata['artwork'],
+            'matching_copper_contacts': 52, 'matching_mask_contacts': 52, 'paste_contact_flashes': 0}
 
 
 def check_netlist(board, xml_file):
@@ -187,7 +227,9 @@ def package(source, output, review, cli, step_python):
     board = pcb.LoadBoard(str(pcb_path))
     assert board.GetCopperLayerCount() == 2
     assert round(pcb.ToMM(board.GetDesignSettings().GetBoardThickness()), 6) == 1
-    assert board_contacts(board) == board_contacts(pcb.LoadBoard(str(A3 / 'x61_accel.kicad_pcb')))
+    with ZipFile(CARD) as card, TemporaryDirectory() as tmp:
+        card_path = card.extract('Hardware/Card/x61_accel.kicad_pcb', tmp)
+        compared = compare_d2(board, card, pcb.LoadBoard(card_path))
     assert all(f.IsExcludedFromBOM() and f.IsExcludedFromPosFiles() for f in board.GetFootprints())
     erc = json.loads((checks / 'ERC.json').read_bytes())
     drc = json.loads((checks / 'DRC.json').read_bytes())
@@ -213,6 +255,7 @@ def package(source, output, review, cli, step_python):
                 svg_string=svg, height=1000, dpi=96, background='#f6f8f8'))
     facts = verify_cam(board, plots, drills)
     facts['physical'] = verify_contacts(board, plots, drills, checks)
+    facts['physical'].update(compared)
     facts.update({
         'revision': REVISION, 'kicad': drc['kicad_version'], 'independent_cam_reader': 'Gerbonara',
         'gerber_layers': len(plots), 'erc': 0, 'drc': 0, 'schematic_parity': 0, 'unconnected': 0,
@@ -233,6 +276,11 @@ def package(source, output, review, cli, step_python):
         for ref, x, y in RETURNS:
             rows.writerow([ref, '', 'GND', x, y])
 
+    for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE)]:
+        with (checks / (name + '.csv')).open('w', encoding='utf8', newline='') as stream:
+            csv.writer(stream, lineterminator='\n').writerow(header)
+    for module in ('measure_p2d_cn10.py', 'cn10_waveform.py'):
+        shutil.copyfile(Path(__file__).with_name(module), checks / module)
     archive_path = review / 'X61-CN10-M1-ENGINEERING.zip'
     with ZipFile(archive_path, 'w', ZIP_DEFLATED) as archive:
         for file in sorted(inventory):
@@ -245,6 +293,8 @@ def package(source, output, review, cli, step_python):
             if file.is_file() and (file.suffix in ('.kicad_pcb', '.kicad_pro', '.kicad_sch', '.kicad_mod',
                                                    '.kicad_sym', '.md') or file.name in ('fp-lib-table', 'sym-lib-table')):
                 archive.write(file, 'KiCad/' + file.relative_to(source).as_posix())
+        archive.write(ROOT / 'docs/data/a3-p2d-cn10.json', 'Checks/P2D-CN10.json')
+        archive.write(ROOT / 'docs/manufacturing/a3-p2d-cn10.md', 'P2D-CN10.md')
         archive.write(ROOT / 'docs/manufacturing/x61-cn10-probe.md', 'MEASUREMENT-AND-FABRICATION.md')
         archive.write(ROOT / 'docs/manufacturing/x61-cn10-probe-fab.txt', 'FABRICATION.txt')
     with ZipFile(archive_path) as archive:

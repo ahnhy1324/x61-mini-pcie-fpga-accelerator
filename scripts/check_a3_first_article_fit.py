@@ -156,9 +156,10 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
     with ZipFile(quote_path) as quote, ZipFile(native_path) as native:
         ntc = 'Assembly/A3-NTC-assembly.step' in quote.namelist()
         ramp = 'Assembly/RAMP.step' in quote.namelist()
-        p2 = 'Assembly/P2.step' in quote.namelist()
+        series = 'Assembly/P2D' if 'Assembly/P2D.step' in quote.namelist() else 'Assembly/P2'
+        p2 = series + '.step' in quote.namelist()
         if p2:
-            assembly_step = 'Assembly/P2.step'
+            assembly_step = series + '.step'
         elif ramp:
             assembly_step = 'Assembly/RAMP.step'
         elif ntc:
@@ -170,8 +171,8 @@ def analyze(kicad_python, output, alternate_cam=None, engineering_package=None):
             assert quote.read(assembly_step) == native.read('Review/A3-60R-assembly.step')
         prefix = 'Assembly/A3-NTC' if ntc else 'Assembly/A3'
         if p2:
-            placements = rows(quote.read('Assembly/P2-CPL.csv'), 'Ref')
-            bom = rows(quote.read('Assembly/P2-BOM.csv'), 'Reference')
+            placements = rows(quote.read(series + '-CPL.csv'), 'Ref')
+            bom = rows(quote.read(series + '-BOM.csv'), 'Reference')
             assert all(r['MPN'] for r in bom.values())
         elif ramp:
             placements = rows(quote.read('Assembly/RAMP-CPL.csv'), 'Ref')
