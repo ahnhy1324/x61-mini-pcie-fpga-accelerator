@@ -191,13 +191,13 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#p2e">E.1f 절전·발열</a><a href="#e-timers">기동 시간</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#p2e">E.1g 절전·발열</a><a href="#e-timers">기동 시간</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
-<h2>A3 R4.10 · E.1f 절전 시험판과 B1.14-ME 지그</h2>
-<p><a href="#p2e"><strong>E.1f 설계 검토</strong></a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1f 설계 ZIP</a> · <a href="../docs/manufacturing/a3-p2e.md">슬롯 전원과 온도 조정 절차</a></p>
-<p>8층 · 회로도 18장 · 실장 300개 · 438개 넷입니다. E.1f는 슬롯의 1.5 V가 있어야 기동합니다. <a href="#b1-me">B1.14-ME 지그와 실장 변경</a>을 확인하세요. D.2는 3.3 V만으로 기동하는 비교판입니다.</p>
+<h2>A3 R4.10 · E.1g 절전 시험판과 B1.14-ME 지그</h2>
+<p><a href="#p2e"><strong>E.1g 설계 검토</strong></a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1g 설계 ZIP</a> · <a href="../docs/manufacturing/a3-p2e.md">슬롯 전원과 온도 조정 절차</a></p>
+<p>8층 · 회로도 18장 · 실장 300개 · 438개 넷입니다. E.1g는 슬롯의 1.5 V가 있어야 기동합니다. <a href="#b1-me">B1.14-ME 지그와 실장 변경</a>을 확인하세요. D.2는 3.3 V만으로 기동하는 비교판입니다.</p>
 <h3>D.2 비교판과 지그 시험</h3>
 <p><a href="#b1-14"><strong>B1.14-M 조립과 시험</strong></a> · <a href="#p2-bench">B1.13과 P2C 리셋 계산</a> · <a href="#p2-restart">P2D 기동 중단과 방전</a> · <a href="#p2d-x5r">P2D 전원부 실장과 기동 전류</a> · <a href="#p2-x6s">P2C X6S 비교</a> · <a href="#reset-p2">P2C 카드 회로도와 아트웍</a> · <a href="b1-cem-release-timer/B1.14-M.zip">지그 설계 ZIP</a> · <a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2D.zip">카드 설계 ZIP</a></p>
 <p>현재 지그는 R69를 U23 출력에 연결합니다. 이전 B1.12는 접지에 연결되어 있어 부품만 바꿔 쓸 수 없습니다. 기준판 R4.10과 B1.12의 계산은 아래에서 따로 표시합니다.</p>
@@ -332,12 +332,13 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p>기존 R5만으로 33 µA가 흘렀고 U7은 0.8 V를 LOW로 보장하지 못했습니다. R4.10에서는 R5를 560 kΩ으로 바꾸고 U7과 C5를 슬롯 전원으로 옮겼습니다. FPGA 쪽 풀업 R4는 1.8 V에 남습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계">부품 사양과 실측 순서</a></p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
 <div id="p2e" style="scroll-margin-top:104px">
-<h3>P2E E.1f · WWAN 절전 전원과 온도 보호</h3>
-<p>E.1f는 R1·R2의 페이스트 개구 4개를 제거했습니다. 구리와 마스크 패드는 남아 있어 실측 후 손으로 실장할 수 있습니다. 앞면 629개와 뒷면 670개 개구를 확인했습니다. <a href="../docs/manufacturing/a3-p2e-rfq.md">영문 제조 검토서</a> · <a href="../docs/manufacturing/a3-p2e-inner.csv">내층 간격표</a></p><p>회로는 E.1과 같습니다. 8층과 모든 홀 지름을 유지했습니다. E.1d에서 비아 랜드 441곳을 키우고 그중 107곳은 중심을 함께 옮겼습니다. PCIe·REFCLK·USB 차동쌍은 그대로입니다. 거버 77개 구간 중 인출부만 있는 6개를 제외한 71개에서 배선 폭 전체가 기준면 안에 들어옵니다. <a href="environment.html#via-audit">비아 645개 가공 여유</a> · <a href="environment.html#reg-audit">층간 정렬 여유</a> · <a href="environment.html#geometry-title">접지면과 감지선 확대</a> · <a href="../docs/emi-noise-layout.md">기준면과 노이즈 점검</a></p>
+<h3>P2E E.1g · WWAN 절전 전원과 온도 보호</h3>
+<p>E.1g는 8층과 부품 배치를 유지하고 비아 13개를 옮겼습니다. U12.7의 중복 비아와 우회선을 없애고 C132 접지, L2 전원과 VBUS를 정리했습니다. 최소 홀 간격은 공칭 373 µm이고 공구 지름 +50 µm 가정에서 323 µm입니다. <a href="environment.html#p2e-spacing">거버 15곳 확대</a> · <a href="environment.html#via-audit">비아 644개 가공 여유</a> · <a href="../docs/manufacturing/a3-p2e-rfq.md">제조 검토서</a> · <a href="../docs/manufacturing/a3-p2e-inner.csv">내층 간격표</a></p>
+<p>R1·R2는 미실장입니다. 페이스트를 제외하고 동박과 마스크 개구를 유지했습니다. 앞면 629개와 뒷면 670개 페이스트 개구를 확인했습니다. PCIe·REFCLK·USB 차동쌍은 그대로입니다. 거버 77개 구간 중 인출부만 있는 6개를 제외한 71개에서 배선 폭 전체가 기준면 안에 들어옵니다. <a href="environment.html#reg-audit">층간 정렬 여유</a> · <a href="environment.html#geometry-title">접지면과 감지선 확대</a> · <a href="../docs/emi-noise-layout.md">기준면과 노이즈 점검</a></p>
 <figure id="p2e-stencil" style="margin:16px 0;scroll-margin-top:96px"><a href="a3-ntc-push-pull/A3-P2E-stencil.svg"><img style="width:100%;max-width:1060px;height:auto" src="a3-ntc-push-pull/A3-P2E-stencil.svg" alt="왼쪽 앞면 R1과 R2, 오른쪽 뒷면 C166의 여섯 패드에는 페이스트가 없습니다."></a>
 <figcaption class="muted small">구리와 마스크, 페이스트 거버를 위에서 겹쳐 봅니다. 왼쪽 앞면의 R1·R2와 오른쪽 뒷면의 C166은 미실장입니다. 노란색은 노출된 동박, 하늘색은 페이스트입니다. C3·C4와 C147·C140에는 페이스트가 있습니다. 드릴 표시는 생략했습니다.</figcaption></figure>
-<figure style="margin:12px 0"><a href="a3-ntc-push-pull/A3-P2E-planes.svg"><img style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-planes.svg" alt="드릴을 뺀 거버의 이전 배선과 E.1f 비교"></a>
-<figcaption class="muted small">각 쌍의 위는 D.2, 아래는 E.1f입니다. 녹색은 접지면, 노란색은 배선, 분홍색은 기준면을 벗어난 부분입니다. 숫자는 해당 층 전체 경로에서 공백의 중심선 길이와 면적입니다. 접점 경계를 제외한 인접층 64개 구간의 최소 여유는 배선 중심에서 61 µm, 가장자리에서 9.5 µm입니다. 정렬 오차를 25 µm로 가정하면 9곳의 가장자리가 경계에 닿을 수 있습니다.</figcaption></figure>
+<figure style="margin:12px 0"><a href="a3-ntc-push-pull/A3-P2E-planes.svg"><img style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-planes.svg" alt="드릴을 뺀 거버의 이전 배선과 E.1g 비교"></a>
+<figcaption class="muted small">각 쌍의 위는 D.2, 아래는 E.1g입니다. 녹색은 접지면, 노란색은 배선, 분홍색은 기준면을 벗어난 부분입니다. 숫자는 해당 층 전체 경로에서 공백의 중심선 길이와 면적입니다. 접점 경계를 제외한 인접층 64개 구간의 최소 여유는 배선 중심에서 61 µm, 가장자리에서 9.5 µm입니다. 정렬 오차를 25 µm로 가정하면 9곳의 가장자리가 경계에 닿을 수 있습니다.</figcaption></figure>
 <p><b>8층 시험판 · 실측 전 제작 보류</b>　슬롯 3.3 V가 남아도 1.5 V가 사라지면 주전원을 끄도록 변경했습니다. 1.5 V를 공급하지 않는 슬롯에서는 기동하지 않습니다. USB-C는 카드를 분리한 상태에서 사용합니다.</p>
 <div class="slot-form">
 <label>전원 상태<select id="e-source"><option value="slot">슬롯 · 두 전원 유효</option><option value="sleep">슬롯 · 3.3 V만 유지</option><option value="usb">분리 · USB 주전원 유효</option><option value="off">전원 모두 꺼짐</option></select></label>
@@ -380,7 +381,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="muted small">방전은 두 저항 경로만 계산했습니다. 실제 재기동 전에는 모든 레일을 측정합니다. 구성은 19.4 MHz에서 20% 감속한 x4 전송과 163,840 B의 예시입니다. <a href="../docs/manufacturing/a3-p2e-cycle.md">실장·방전·파형 검사</a> · <a href="a3-ntc-push-pull/A3-P2E-pair.svg">두 저항 위치도</a> · <a href="../docs/data/a3-p2e-cycle.json">계산 근거</a></p>
 </div>
 <div id="e-timers">
-<h4>냉기동 시간과 보호 여유 · E.1f</h4>
+<h4>냉기동 시간과 보호 여유 · E.1g</h4>
 <p>기본 실장과 커패시터 교체 시험을 비교합니다. 초도 실장은 C144 100 pF, C147 1 nF입니다. 감지와 리셋 시각은 슬롯 3.3 V가 유효해진 순간부터 잽니다.</p>
 <div class="slot-form">
 <label>D6.3 감지 지연<select id="e-sense-time"><option value="0">0 ms</option><option value="2">2 ms</option><option value="3">3 ms</option><option value="3.25">3.25 ms</option><option value="3.5" selected>3.5 ms</option><option value="4">4 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label>
@@ -396,31 +397,31 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p class="small muted">예상 DONE은 느린 기동, 열 보호와 1.1 V 여유는 빠른 기동을 각각 가정했습니다. 양수여도 파형 확인이 필요합니다. C166은 계속 비워 둡니다. <a href="../docs/manufacturing/a3-p2e-timers.md">계산식과 계측 절차</a> · <a href="a3-ntc-push-pull/A3-P2E-timers.svg">하면 교체도</a> · <a href="../docs/manufacturing/a3-p2e-timers.csv">교체 부품표</a> · <a href="../docs/data/a3-p2e-timers.json">계산과 KiCad 대조</a></p>
 </div>
 <div id="b1-me" style="scroll-margin-top:96px">
-<h4>B1.14-ME · E.1f용 1.5 V 감시 지그</h4>
+<h4>B1.14-ME · E.1g용 1.5 V 감시 지그</h4>
 <p>지그 R32를 먼저 제거하고 R30에 19.1 kΩ을 실장합니다. 기존 4층 PCB를 사용할 수 있습니다. 열거 시험은 지그 TP11의 오차 포함 하한이 1.480 V 이상일 때 진행합니다. 1.425 V에서는 지그가 리셋을 유지할 수 있습니다.</p>
 <div class="card-note"><a href="../docs/manufacturing/b1-14-me.md">지그 전환과 시험 순서</a><a href="b1-cem-release-timer/B1.14-ME.zip">ME 지그 ZIP · 회로도 10쪽과 STEP</a><a href="../docs/data/b1-14-me.json">지그 검증 자료</a></div>
 <figure><a href="b1-cem-release-timer/B1.14-ME.svg"><img src="b1-cem-release-timer/B1.14-ME.svg" style="width:100%;height:auto" alt="M과 ME의 상면 스텐실 개구를 비교한 그림"></a></figure>
 </div>
 <div id="p2e-files" class="card-note" style="display:none">
-<a href="current/P2E.pdf">E.1f 회로도 18장</a><a href="current/P2E.pdf#page=10">10쪽 전원 허가</a><a href="current/P2E.pdf#page=18">18쪽 열 보호</a><a href="current/P2E-R173.svg">R173 교체 위치</a><a href="current/P2E.step" download>조립 STEP</a><a href="current/P2E-BOM.csv" download>BOM</a><a href="current/P2E-CPL.csv" download>실장 좌표</a><a href="current/P2E-start.csv" download>기동 기록표</a><a href="current/P2E-sleep.csv" download>절전 기록표</a></div>
-<details hidden id="p2e-readback"><summary>E.1f 거버와 KiCad 비교 · 양면, U1, 동박 8층, 마스크, 페이스트, 실크, 외곽과 드릴</summary>
+<a href="current/P2E.pdf">E.1g 회로도 18장</a><a href="current/P2E.pdf#page=10">10쪽 전원 허가</a><a href="current/P2E.pdf#page=18">18쪽 열 보호</a><a href="current/P2E-R173.svg">R173 교체 위치</a><a href="current/P2E.step" download>조립 STEP</a><a href="current/P2E-BOM.csv" download>BOM</a><a href="current/P2E-CPL.csv" download>실장 좌표</a><a href="current/P2E-start.csv" download>기동 기록표</a><a href="current/P2E-sleep.csv" download>절전 기록표</a></div>
+<details hidden id="p2e-readback"><summary>E.1g 거버와 KiCad 비교 · 양면, U1, 동박 8층, 마스크, 페이스트, 실크, 외곽과 드릴</summary>
 <label for="p2e-layer">레이어 선택 <select id="p2e-layer" style="max-width:100%"></select></label>
 <p class="muted small">양면 비교는 각 실장면을 정면으로 봅니다. 개별 층은 상면에서 내려다본 방향입니다. 이미지를 누르면 확대됩니다.</p>
-<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto;cursor:zoom-in" id="p2e-view" alt="E.1f 가공 데이터"></figure></details>
-<div class="card-note"><a href="../docs/manufacturing/a3-p2e.md">회로와 시험 순서</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1f 설계 ZIP · 파형 판정기 포함</a><a href="../docs/data/a3-p2e.json">검증 자료</a></div>
+<figure><img style="display:block;width:auto;max-width:100%;max-height:760px;margin:0 auto;cursor:zoom-in" id="p2e-view" alt="E.1g 가공 데이터"></figure></details>
+<div class="card-note"><a href="../docs/manufacturing/a3-p2e.md">회로와 시험 순서</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip">E.1g 설계 ZIP · 파형 판정기 포함</a><a href="../docs/data/a3-p2e.json">검증 자료</a></div>
 <figure><a href="a3-ntc-push-pull/A3-P2E.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E.svg" width="1240" height="738" style="width:100%;height:auto" alt="D6와 U48, J1.48 내층 경로, U2 입력과 허가 신호를 구분한 거버 확대"></a><figcaption>상면에서 바라본 세 층의 거버입니다. 노란색은 1.5 V 감지, 보라색은 두 입력의 공통 출력, 녹색은 U2 허가입니다. S는 TP34, V는 TP35입니다.</figcaption></figure>
 <h4>장착 전과 장착 후의 측정점을 구분하세요</h4>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(298px,100%),1fr));gap:16px;align-items:start">
 <figure><a href="x61-cn10-m1/M1-top-gerber.png"><img loading="lazy" src="x61-cn10-m1/M1-top-gerber.png" style="width:100%;height:278px;object-fit:contain" alt="M1.2 상면 거버. P48과 P52 사이 접지, 위쪽 P28"></a><figcaption><b>1　무부하 · M1.2</b>　오른쪽 세 패드는 48번 1.5 V, GND, 52번 3.3 V 순서입니다. TP14에서 48번을 읽습니다. 6번과 28번은 비교용입니다.</figcaption></figure>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-fit.svg" style="width:100%;height:278px;object-fit:contain" alt="가속카드 양면 301개 실측 구역과 소켓 입구의 여유"></a><figcaption><b>2　무전원 · 기구 검사</b>　하면 소켓 깊이가 5.60 mm라면 R120 마스크까지 0.195 mm가 남습니다. USB-C 셸 아래 검사 공간은 0.5512 mm입니다. 실측 전입니다.</figcaption></figure>
-<figure><a href="a3-ntc-push-pull/A3-P2E-probes.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E-probes.svg" style="width:100%;height:278px;object-fit:contain" alt="E.1f의 R5.1 호스트 리셋과 U7.5 FPGA 리셋, 감지 전원 패드 지도"></a><figcaption><b>3　부하 · E.1f 단독</b>　R5.1에서 호스트 리셋, U7.5에서 FPGA 리셋을 읽습니다. U7.2와 R4.2는 접지입니다. E.1f의 TP14를 M1.2의 TP14와 혼동하지 마세요.</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-probes.svg"><img loading="lazy" src="a3-ntc-push-pull/A3-P2E-probes.svg" style="width:100%;height:278px;object-fit:contain" alt="E.1g의 R5.1 호스트 리셋과 U7.5 FPGA 리셋, 감지 전원 패드 지도"></a><figcaption><b>3　부하 · E.1g 단독</b>　R5.1에서 호스트 리셋, U7.5에서 FPGA 리셋을 읽습니다. U7.2와 R4.2는 접지입니다. E.1g의 TP14를 M1.2의 TP14와 혼동하지 마세요.</figcaption></figure>
 </div>
 <div class="card-note"><a href="x61-cn10-m1/M1-schematic.pdf">M1.2 회로도</a><a href="x61-cn10-m1/Contacts.csv" download>52핀 대조표</a><a href="x61-cn10-m1/X61-CN10-M1-ENGINEERING.zip">계측 카드 KiCad와 CAM</a><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E-clearance.step" download>간섭 검사 STEP</a><a href="../docs/manufacturing/a3-p2e-clearance.csv" download>301곳 실측표</a><a href="../docs/manufacturing/a3-p2e-start.md">전원 투입과 절전 복귀 검사</a></div>
 <details><summary>양면 3D 모델과 U1 패드 381개 거버 대조 보기</summary>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px">
-<figure><a href="a3-ntc-push-pull/A3-P2E-top.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-top.png" alt="E.1f 상면"></a><figcaption>상면 · D6는 외형 검사용 단순 모델</figcaption></figure>
-<figure><a href="a3-ntc-push-pull/A3-P2E-bottom.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-bottom.png" alt="E.1f 하면"></a><figcaption>하면 · R173 좌표 X 128.94 / Y 95.74 mm</figcaption></figure>
-<figure><a href="a3-ntc-push-pull/A3-P2E-registration.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-registration.png" alt="E.1f U1 동박과 홀 중첩"></a><figcaption>U1 중심 일치 · 구리, 마스크, 페이스트 각 381개</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-top.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-top.png" alt="E.1g 상면"></a><figcaption>상면 · D6는 외형 검사용 단순 모델</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-bottom.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-bottom.png" alt="E.1g 하면"></a><figcaption>하면 · R173 좌표 X 128.94 / Y 95.74 mm</figcaption></figure>
+<figure><a href="a3-ntc-push-pull/A3-P2E-registration.png"><img loading="lazy" style="width:100%;height:auto" src="a3-ntc-push-pull/A3-P2E-registration.png" alt="E.1g U1 동박과 홀 중첩"></a><figcaption>U1 중심 일치 · 구리, 마스크, 페이스트 각 381개</figcaption></figure>
 </div></details>
 <p class="muted small">ERC·DRC·미연결·회로도 대조 0건. 2,020개 위치에서 단선과 단락이 발견되지 않았습니다. 1초 평균 5 mA 충족 여부와 실제 PERST# 해제 시점은 측정 전입니다.</p>
 </div>
@@ -1229,8 +1230,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <details class="summary-card" id="a3-r173" open>
 <summary class="card-note">같은 기판에서 열 차단값 변경 · R173 한 개 교체</summary>
 <div id="heat-review">
-<h3>E.1f 열 차단점 검토 · R174가 10 kΩ일 때</h3>
-<p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 동박 전압차와 납땜 오차를 포함한 E.1f 전용 계산입니다. 방전 시험용 두 저항은 <a href="#e-cycle">별도 조건</a>을 적용합니다. 세 설정 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
+<h3>E.1g 열 차단점 검토 · R174가 10 kΩ일 때</h3>
+<p>60°C와 50°C는 하면 센서 TH1에서 정한 차단과 복귀 기준입니다. R173을 바꿔도 FPGA의 발열량은 줄지 않습니다. 동박 전압차와 납땜 오차를 포함한 E.1g 전용 계산입니다. 방전 시험용 두 저항은 <a href="#e-cycle">별도 조건</a>을 적용합니다. 세 설정 모두 정상·차단 시 접합 온도 목표는 75°C 이하입니다.</p>
 <div class="heat-choices" id="heat-table"></div>
 <p class="muted small">각 설정에서 차단점까지의 온도차와 추가 상승이 달라질 수 있습니다. 비교할 조건을 모두 포괄하는 상한을 입력하거나 각 설정을 따로 계산하세요. U1 표면 온도를 접합 온도로 쓰지 마세요.</p>
 <form id="heat-form" autocomplete="off">
@@ -2047,7 +2048,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
      bounds=document.createElement("span"),out=document.createElement("span");
    const [early,late]=row.early_late_trip_limits_c.map(x=>Math.round(100*x));
    const t=row.thresholds_c;
-   title.textContent=(row.R173_ohms===49900?"E.1f 조기 차단 · ":"")+(row.R173_ohms/1000).toFixed(1)+" kΩ · 차단 "+t.hot_off.nominal_C.toFixed(1)+"°C / 복귀 "+t.hot_rearm.nominal_C.toFixed(1)+"°C";
+   title.textContent=(row.R173_ohms===49900?"E.1g 조기 차단 · ":"")+(row.R173_ohms/1000).toFixed(1)+" kΩ · 차단 "+t.hot_off.nominal_C.toFixed(1)+"°C / 복귀 "+t.hot_rearm.nominal_C.toFixed(1)+"°C";
    bounds.textContent="정상 TH1 "+fmt(early)+" 미만 · 차단 시 열 여유 "+fmt(limit-late);
    box.append(title,bounds,out);
    document.getElementById("heat-table").append(box);
@@ -2073,7 +2074,7 @@ if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.host
    });
    note.textContent=junction>limit?"정상 접합 상한이 목표를 넘습니다. 부하와 방열 경로를 먼저 점검하세요.":
     valid[0]?"기본 57.6 kΩ의 수치 조건을 충족합니다. 기본값을 유지해 실측을 이어가세요.":
-    valid[2]?"E.1f 조기 차단안만 수치 조건을 충족합니다. 정상 운전 중 차단과 실제 복귀를 확인하세요.":
+    valid[2]?"E.1g 조기 차단안만 수치 조건을 충족합니다. 정상 운전 중 차단과 실제 복귀를 확인하세요.":
     valid[1]?"71.5 kΩ만 수치 조건을 충족합니다. 교체 전 이 설정의 온도차와 추가 상승에 대한 근거를 확인하세요.":
     "세 설정 모두 여유가 부족합니다. 부하, 센서 위치와 방열 경로를 먼저 확인하세요.";
    if(!valid.some(Boolean))note.dataset.fit="no";

@@ -162,7 +162,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(raw, (ROOT / "docs/data/a3-p2e-planes.json").read_bytes())
         self.assertEqual(diagram, (CARD.parent / "A3-P2E-planes.svg").read_bytes())
         d = json.loads(raw)
-        self.assertEqual(d["layout"], "E.1f")
+        self.assertEqual(d["layout"], "E.1g")
         rows = d["windows"]
         self.assertEqual(len({(r["net"], r["layer"], r["plane"]) for r in rows}), 77)
         self.assertFalse(any(r["CAM_mm"] or r["KiCad_mm"] for r in rows))
@@ -171,7 +171,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(edges, [])
         self.assertEqual(set(d["plane_clearance"]), {"In1", "In6"})
         for plane in d["plane_clearance"].values():
-            self.assertEqual(plane["foreign_vias"], 477)
+            self.assertEqual(plane["foreign_vias"], 476)
             self.assertGreaterEqual(plane["min_land_mm"], 0.125)
             self.assertGreaterEqual(plane["min_hole_mm"], 0.21)
             self.assertAlmostEqual(plane["min_hole_mm"] - 0.02, plane["plus40_diameter_min_hole_mm"])
@@ -188,7 +188,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(cam["high_speed_items_unchanged"], 176)
         with ZipFile(CARD) as z:
             vias = list(csv.DictReader(io.StringIO(z.read("Checks/RAMP-vias.csv").decode())))
-        self.assertEqual(len(vias), 645)
+        self.assertEqual(len(vias), 644)
         gate = [v for v in vias if v["net"] in ("SLOT_1V5", "CARD_RUN")]
         self.assertEqual(len(gate), 3)
         for v in gate:
@@ -256,27 +256,60 @@ class Thermal(unittest.TestCase):
         self.assertEqual(land["changed_traces"], 49)
         self.assertEqual(len(land["trace_nets"]), 16)
         self.assertEqual(info["layout"], cam["layout_revision"])
-        self.assertEqual(info["via_flashes"], 8 * 645)
+        self.assertEqual(info["via_flashes"], 8 * 644)
         data = info["records"]
-        self.assertEqual(len({tuple(v["before_mm"]) for v in data}), 645)
-        self.assertEqual(len({tuple(v["drill_mm"]) for v in data}), 645)
+        self.assertEqual(len({tuple(v["before_mm"]) for v in data}), 644)
+        self.assertEqual(len({tuple(v["drill_mm"]) for v in data}), 644)
         self.assertEqual(sum(r["filled"] for r in data), 186)
-        self.assertEqual(sum(r["prior_min_mm"] < r["min_mm"] for r in data), 441)
+        self.assertEqual(sum(r["prior_min_mm"] < r["min_mm"] for r in data), 440)
         moved = [r for r in data if r["before_mm"] != r["after_mm"]]
-        self.assertEqual(len(moved), 107)
-        self.assertLess(max(math.dist(r["before_mm"], r["after_mm"]) for r in moved), 0.016)
-        self.assertEqual(sum(r["filled"] for r in moved), 27)
+        self.assertEqual(len(moved), 119)
+        self.assertLess(max(math.dist(r["before_mm"], r["after_mm"]) for r in moved), 0.100)
+        self.assertEqual(sum(r["filled"] for r in moved), 31)
         gaps = sorted(
             math.dist(a["drill_mm"], b["drill_mm"]) * 1000 - 500 * (a["hole_mm"] + b["hole_mm"])
             for a, b in combinations(data, 2)
         )
         gap = gaps[0]
+        self.assertAlmostEqual(gap, 373, places=4)
+        change = info["spacing"]
+        self.assertEqual(change, land["spacing"])
+        self.assertEqual(change["reference"], "E.1f")
+        self.assertEqual((change["old_segments"], change["new_segments"]), (78, 60))
+        self.assertEqual(len(change["nets"]), 13)
+        holes = {tuple(r["drill_mm"]): r for r in data}
+        sites = {tuple(r["after_mm"]): r for r in data}
+        self.assertEqual(len({tuple(m["from_mm"]) for m in change["moves"]}), 13)
+        self.assertEqual(len({tuple(m["to_mm"]) for m in change["moves"]}), 13)
+        self.assertEqual(sum(sites[tuple(m["to_mm"])]["filled"] for m in change["moves"]), 4)
+        for m in change["moves"]:
+            site = sites[tuple(m["to_mm"])]
+            self.assertEqual(site["net"], m["net"])
+            self.assertEqual(site["hole_mm"], m["bore_mm"])
+            self.assertLess(math.dist(m["from_mm"], m["to_mm"]), 0.089)
+            self.assertNotIn(tuple(m["from_mm"]), sites)
+            for a, b in zip(site["after_mm"], site["drill_mm"], strict=True):
+                self.assertLessEqual(abs(a - b), 0.000501)
+        self.assertEqual(change["removed"]["after_mm"], [121.395, 84.155])
+        self.assertNotIn((121.395, 84.155), holes)
+        self.assertEqual(holes[121.91, 84.19]["net"], "USB_CC_HIGH_N")
+        self.assertEqual(info["all_pairs"], math.comb(650, 2))
+        other = {tuple(q["kinds"]): q for q in info["non_via_pairs"]}
+        self.assertEqual(sum(q["count"] for q in other.values()) + len(gaps), info["all_pairs"])
+        self.assertAlmostEqual(other["via", "J3"]["minimum_mm"], 0.51359308)
+        self.assertAlmostEqual(other["via", "NPTH"]["minimum_mm"], 1.77514285)
+        for q in other.values():
+            self.assertGreater(q["minimum_mm"], 0.5)
+        with ZipFile(CARD) as z:
+            self.assertEqual(
+                z.read("Drawings/P2E-spacing.svg"), (CARD.parent / "A3-P2E-spacing.svg").read_bytes()
+            )
         self.assertEqual(
             [round(g, 5) for g in gaps if g <= 379.4 + 1e-8], [p["nominal_um"] for p in info["close_pairs"]]
         )
         self.assertEqual(info["closest"], info["close_pairs"][0])
-        expected = {32: [0, 0, 0, 0, 0, 2, 12], 40: [0, 0, 0, 2, 2, 5, 12], 50: [0, 2, 2, 5, 7, 11, 34]}
-        self.assertEqual(info["pairs"], math.comb(645, 2))
+        expected = {32: [0] * 7, 40: [0] * 7, 50: [0] * 6 + [21]}
+        self.assertEqual(info["pairs"], math.comb(644, 2))
         for t in (32, 40, 50):
             self.assertAlmostEqual(gap - t, info["closest"]["tool_gap_um"][str(t)], places=4)
             self.assertGreaterEqual(gap - t, 279.4)
@@ -297,6 +330,26 @@ class Thermal(unittest.TestCase):
             self.assertAlmostEqual(min(rings), cam["tool"][str(t)]["ring_um"], places=4)
             self.assertGreaterEqual(min(rings), 76.2)
 
+    def test_etch_and_track_geometry(self):
+        with ZipFile(CARD) as z:
+            report = z.read("Checks/Etch.json")
+            cam = json.loads(z.read("Checks/CAM.json"))
+        self.assertEqual(report, (ROOT / "docs/data/a3-p2e-etch.json").read_bytes())
+        etch = json.loads(report)
+        self.assertEqual(etch["layout"], cam["layout_revision"])
+        self.assertEqual(etch["narrow_parallel_gaps"], [])
+        self.assertEqual(etch["small_enclosed_voids"], [])
+        self.assertEqual(
+            etch["layer_holes_before_drilling"],
+            {"F": 0, "In1": 225, "In2": 6, "In3": 25, "In4": 77, "In5": 2, "In6": 241, "B": 2},
+        )
+        self.assertEqual(
+            cam["routing"],
+            dict(
+                traces=4461, below_100um=174, below_50um=62, sharp_joins=0, overlaps=0, unsupported_ends=0
+            ),
+        )
+
     def test_native_dnp_and_fabrication_scope(self):
         import re
         from collections import Counter
@@ -314,14 +367,14 @@ class Thermal(unittest.TestCase):
                 z.read("Drawings/P2E-stencil.svg"), (CARD.parent / "A3-P2E-stencil.svg").read_bytes()
             )
             r = rows("Checks/P2E-inner.csv")
-            self.assertEqual(len(r), 645)
-            self.assertEqual(len({(p["CAM X mm"], p["CAM Y mm"]) for p in r}), 645)
-            self.assertEqual(Counter(p["design hole mm"] for p in r), {"0.15": 345, "0.2": 300})
+            self.assertEqual(len(r), 644)
+            self.assertEqual(len({(p["CAM X mm"], p["CAM Y mm"]) for p in r}), 644)
+            self.assertEqual(Counter(p["design hole mm"] for p in r), {"0.15": 344, "0.2": 300})
             self.assertEqual(
                 [sum(float(p[f"gap +{d}um (mm)"]) < 0.2286 for p in r) for d in (0, 32, 40, 50)],
-                [0, 0, 0, 127],
+                [0, 0, 0, 121],
             )
-            self.assertAlmostEqual(min(float(p["gap +0um (mm)"]) for p in r), 0.24989832, places=7)
+            self.assertAlmostEqual(min(float(p["gap +0um (mm)"]) for p in r), 0.25050000, places=7)
             self.assertEqual(
                 Counter(p["CAD hole mm"] for p in rows("CAM/A3-via-in-pad.csv")), {"0.15": 75, "0.2": 111}
             )
@@ -354,10 +407,10 @@ class Thermal(unittest.TestCase):
         self.assertEqual(len(d["results"]), 104)
         # Track the layout-specific regression separately from the 30 mV
         # J1.48 budget. The fine mesh includes the changed In1 ground return.
-        self.assertEqual(d["layout_revision"], "E.1f")
+        self.assertEqual(d["layout_revision"], "E.1g")
         loss, case = d["all_cases"]["sense_drop_mV"]["max"]
         self.assertEqual(case, "low_extra/U5+U46")
-        self.assertAlmostEqual(loss, 1.379912, places=6)
+        self.assertAlmostEqual(loss, 1.379840, places=6)
         trace_uV = d["meshes"]["fine"]["sense_trace_uV"]
         self.assertAlmostEqual(trace_uV, 1.660002, places=6)
         for name, r in d["results"].items():
@@ -380,7 +433,7 @@ class Thermal(unittest.TestCase):
                 else:
                     self.assertLess(r["R7_mA"], 500)
             self.assertAlmostEqual(
-                rows["U46"]["R7_mA"], {"coarse": 481.42653, "fine": 481.44400}[mesh], places=5
+                rows["U46"]["R7_mA"], {"coarse": 481.42655, "fine": 481.44400}[mesh], places=5
             )
             self.assertAlmostEqual(
                 rows["U5+U46"]["tail_at_500mA"], {"coarse": 0.187444, "fine": 0.187250}[mesh], places=6

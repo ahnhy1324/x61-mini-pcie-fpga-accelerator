@@ -148,7 +148,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1f",
+        "layout_revision": "E.1g",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": unchanged,
@@ -163,7 +163,7 @@ def inputs(root, cli):
         "unconnected": 0,
     }
     assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
-    vip = drills(root, b, files, report, expected_vias=645)
+    vip = drills(root, b, files, report, expected_vias=644)
     for stats in report["tool"].values():
         assert stats["ring_um"] >= 76.2 and stats["gap_um"] >= 152.4
     files["Checks/Lands.json"] = (root / "lands.json").read_bytes()
@@ -188,7 +188,7 @@ def inputs(root, cli):
         contacts, copper = recover(z)
     print(len(contacts), copper["conductors"], copper["barrel_contacts"], faults(contacts), flush=True)
     assert faults(contacts) == ({}, {}) and not copper["unprobed_islands"]
-    assert copper["barrel_contacts"] == {8: 649} and copper["npth"] == 2 and copper["conductors"] == 431
+    assert copper["barrel_contacts"] == {8: 648} and copper["npth"] == 2 and copper["conductors"] == 431
     assert all(t[2] for t in copper["pads_over_bores"])
     report.update(ipc_contacts=len(contacts), opens=0, shorts=0, copper=copper)
     files["Checks/U1.json"] = dump(balls)
@@ -258,7 +258,7 @@ def finish(root, files, planes):
     assert temp["matching_positions"] == 300 and len(temp["matching_CAM"]) == 17
     assert len(json.loads(files["Checks/U1.json"])["balls"]) == 381
     assert len([k for k in files if k.startswith("Drawings/Layers/")]) == 20
-    assert cam["drills"] == dict(count=651, overlap=165, near=21, type_vii=186)
+    assert cam["drills"] == dict(count=650, overlap=165, near=21, type_vii=186)
     assert planes["pcie_refclk"] == 18 and planes["ground_missing_outside_launch_mm"] == 0
     d = dict(
         revision=REV,
@@ -303,6 +303,11 @@ def finish(root, files, planes):
     verify_drills(files)
     from check_p2e_inner import inspect as inspect_inner
     inspect_inner(files)
+    from check_p2e_etch import inspect as inspect_etch
+    etch=inspect_etch(files)
+    assert not etch["narrow_parallel_gaps"] and not etch["small_enclosed_voids"]
+    from draw_p2e_spacing import draw as spacing_drawing
+    files["Drawings/P2E-spacing.svg"] = spacing_drawing(files)
     from draw_p2e_stencil import draw as stencil_drawing
     files["Drawings/P2E-stencil.svg"] = stencil_drawing(files)
     files["P2E-rfq.md"] = Path("docs/manufacturing/a3-p2e-rfq.md").read_bytes()
@@ -323,6 +328,8 @@ def finish(root, files, planes):
             ("Checks/Drill-screen.json", Path("docs/data/a3-p2e-drill.json")),
             ("Checks/P2E-inner.csv", Path("docs/manufacturing/a3-p2e-inner.csv")),
             ("Drawings/P2E-planes.svg", CARD.parent / "A3-P2E-planes.svg"),
+            ("Checks/Etch.json", Path("docs/data/a3-p2e-etch.json")),
+            ("Drawings/P2E-spacing.svg", CARD.parent / "A3-P2E-spacing.svg"),
             ("Drawings/P2E-stencil.svg", CARD.parent / "A3-P2E-stencil.svg"),
             ("Rework/PAIR-ONLY.svg", CARD.parent / "A3-P2E-pair.svg"),
             ("Checks/Cycle.json", Path("docs/data/a3-p2e-cycle.json")),
@@ -351,7 +358,7 @@ def build(root, cli, ocp):
     models(root, cli, ocp)
     thermal(root, cli, 300, net_count=438)
     files = inputs(root, cli)
-    readback(cli, root / "checked.zip", files, root, plated=649)
+    readback(cli, root / "checked.zip", files, root, plated=648)
     options(root, files, cli, root / "checked.zip")
     finish(root, files, planes(root / "base.kicad_pcb", path))
 

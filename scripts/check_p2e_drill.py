@@ -11,6 +11,51 @@ from check_a3_ntc_cam_connectivity import LAYERS, Flash, GerberFile, drill_data
 from check_p2e_planes import net
 
 
+def full_web(raw, via_pairs):
+    """Exact centers and slot axes from metric Excellon. Use the routed end radii."""
+    from itertools import combinations_with_replacement
+
+    from shapely import LineString, Point
+
+    groups = {"via": [], "J3": [], "NPTH": []}
+    for hole, pth in raw:
+        x0, y0, x1, y1 = hole.bounds
+        r = round(min(x1 - x0, y1 - y0) / 2, 6)
+        key = "NPTH" if not pth else "J3" if y1 - y0 > 0.35 else "via"
+        x, y = round((x0 + x1) / 2, 6), -round((y0 + y1) / 2, 6)
+        if key == "J3":
+            assert r == 0.25
+            axis = LineString(((x, round(-y1 + r, 6)), (x, round(-y0 - r, 6))))
+        else:
+            assert abs((x1 - x0) - (y1 - y0)) < 1e-6
+            axis = Point(x, y)
+        groups[key].append((axis, r))
+    assert list(map(len, groups.values())) == [644, 4, 2]
+    result = []
+    for a, b in combinations_with_replacement(groups, 2):
+        if a == b == "via":
+            continue
+        rows = []
+        for i, (p, r) in enumerate(groups[a]):
+            for j, (q, s) in enumerate(groups[b]):
+                if a == b and j <= i:
+                    continue
+                rows.append((p.distance(q) - r - s, i, j))
+        gap, i, j = min(rows)
+        assert gap > 0.5
+        result.append(
+            dict(
+                kinds=[a, b],
+                count=len(rows),
+                minimum_mm=round(gap, 8),
+                axes_mm=[list(groups[k][idx][0].coords) for k, idx in ((a, i), (b, j))],
+                tool_diameters_mm=[groups[k][idx][1] * 2 for k, idx in ((a, i), (b, j))],
+            )
+        )
+    assert sum(r["count"] for r in result) + via_pairs == math.comb(650, 2)
+    return result
+
+
 def check(files):
     class Reader:
         def read(self, k):
@@ -18,8 +63,9 @@ def check(files):
 
     lands = json.loads(files["Checks/Lands.json"])
     edits = {tuple(r["after_mm"]): r for r in lands["vias"]}
-    holes = [g for g, pth in drill_data(Reader()) if pth]
-    assert len(holes) == 649
+    raw = drill_data(Reader())
+    holes = [g for g, pth in raw if pth]
+    assert len(holes) == 648
     drill = {}
     for g in holes:
         x, y = g.centroid.coords[0]
@@ -28,7 +74,7 @@ def check(files):
             key = (round(x, 3), round(-y, 3))
             assert key not in drill
             drill[key] = round(x1 - x0, 6)
-    assert len(drill) == 645
+    assert len(drill) == 644
     positions = {}
     for layer in LAYERS:
         obs = GerberFile.from_string(files["CAM/x61_accel-" + layer + "_Cu.gbr"].decode("ascii")).objects
@@ -40,7 +86,7 @@ def check(files):
             item = positions.setdefault(p, dict(net=name, od={}))
             assert name == item["net"] and layer not in item["od"]
             item["od"][layer] = round(o.aperture.diameter, 6)
-    assert len(positions) == 645
+    assert len(positions) == 644
     previous = {}
     current = {}
     data = list(csv.DictReader(io.StringIO(files["Checks/RAMP-vias.csv"].decode())))
@@ -81,8 +127,8 @@ def check(files):
             min_mm=smallest,
             filled=r["Type VII"] == "True",
         )
-    assert not edits and current.keys() == drill.keys() and len(previous) == 645
-    assert groups == dict(moved=107, land_only=334, unchanged=204)
+    assert not edits and current.keys() == drill.keys() and len(previous) == 644
+    assert groups == dict(moved=119, land_only=321, unchanged=204)
 
     # Keep every pair that could cross 11 mil at the largest two perturbations.
     near = []
@@ -99,12 +145,15 @@ def check(files):
             )
     near.sort(key=lambda p: p["nominal_um"])
     pair = near[0]
-    assert pair["tool_gap_um"]["50"] >= 279.4
+    assert pair["tool_gap_um"]["50"] - 25 >= 279.4
     out = dict(
         layout=lands["layout"],
         baseline=lands["baseline"],
+        spacing=lands["spacing"],
+        non_via_pairs=full_web(raw, math.comb(644, 2)),
+        all_pairs=math.comb(650, 2),
         counts=groups,
-        pairs=math.comb(645, 2),
+        pairs=math.comb(644, 2),
         closest=pair,
         close_pairs=near,
         separation_loss_um=[0, 5, 10, 15, 20, 25, 50],

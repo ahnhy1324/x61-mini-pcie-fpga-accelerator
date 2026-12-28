@@ -20,7 +20,7 @@ def draw(files):
     fitted = {r["Ref"]: r for r in rows(files["Assembly/P2E-CPL.csv"])}
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="720" viewBox="0 0 1260 720" font-family="Segoe UI,Arial,sans-serif">',
-        "<title>E.1f • Bottom view of C144, C147 and the unpopulated C166</title>",
+        "<title>E.1g • Bottom view of C144, C147 and the unpopulated C166</title>",
         '<rect width="1260" height="720" fill="#f2f6fa"/>',
     ]
 
@@ -29,7 +29,7 @@ def draw(files):
             f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}" font-weight="{w}" text-anchor="{anchor}">{t}</text>'
         )
 
-    text(33, 47, "E.1f   /   Timing capacitors", 32, 700)
+    text(33, 47, "E.1g   /   Timing capacitors", 32, 700)
     text(
         1227,
         45,

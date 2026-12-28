@@ -1,4 +1,4 @@
-"""Read E.1f X2 geometry and absolute Excellon XY for the inner isolation screen."""
+"""Read E.1g X2 geometry and absolute Excellon XY for the inner isolation screen."""
 
 import csv
 import io
@@ -70,7 +70,7 @@ def inspect(files):
             candidate = (d - row["hole_mm"] / 2, ly, name)
             if best[i] is None or candidate < best[i]:
                 best[i] = candidate
-    assert len(rows) == 645
+    assert len(rows) == 644
     worst = min(b[0] for b in best)
     assert worst >= 0.2286, worst
     stream = io.StringIO()

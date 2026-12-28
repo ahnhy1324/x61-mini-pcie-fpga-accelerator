@@ -39,4 +39,4 @@ E.1 또는 M1.2 ZIP의 `Checks`를 풀고 `P2E-start.csv`에 한 동작당 한 �
 
 보고서의 interval_ms는 감지, 전원 허가, PROGRAM_N, INIT_N, DONE, 가장 이른 리셋 해제 사이의 시간 범위를 보여 준다. target_room_min_ms가 0 이하이면 프로젝트 목표를 재검토한다. 두 리셋 중 하나라도 DONE보다 늦다는 것을 확인할 수 없으면 중지한다.
 
-E.1f 실물의 세부 마커까지 동기화해 얻은 경우에만 P2E-stages.csv를 사용한다. 기본 양식의 열에 profile, C147 잔류 전압과 16개 에지 시각을 추가했다. `python measure_p2e_start.py P2E-stages.csv`로 검사한다. [지연별 계측 위치와 주의사항](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.md)을 참조한다. 이 양식을 M1.2 자체 측정에 사용하지 않는다.
+E.1g 실물의 세부 마커까지 동기화해 얻은 경우에만 P2E-stages.csv를 사용한다. 기본 양식의 열에 profile, C147 잔류 전압과 16개 에지 시각을 추가했다. `python measure_p2e_start.py P2E-stages.csv`로 검사한다. [지연별 계측 위치와 주의사항](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.md)을 참조한다. 이 양식을 M1.2 자체 측정에 사용하지 않는다.
