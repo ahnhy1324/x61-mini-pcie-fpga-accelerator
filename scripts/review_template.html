@@ -107,6 +107,21 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 #a3-r173,#heat-review{scroll-margin-top:110px}
 #heat-review{padding:4px 16px;line-height:1.6}
 #heat-table{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+#e-timers{scroll-margin-top:105px;background:#f3f7fa;border-left:3px solid #336383;padding:14px 16px;margin:14px 0}
+#e-timers p,#e-timers h4{margin:6px 0 10px}
+#e-timers .slot-form{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+#e-timers select{font-variant-numeric:tabular-nums;min-width:0;width:100%}
+#e-timers label{font-weight:600;font-size:14px}
+#e-times{display:grid;gap:6px;font-variant-numeric:tabular-nums}
+#e-times>div{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:6px;align-items:center;border-radius:5px;padding:12px;background:white;font-size:14px}
+#e-times>div:first-child{background:#193e56;color:white;font-weight:600}
+#e-times b{font-size:15px}#e-times small{display:block;font-size:12px;color:#516875}
+#e-times .warn{color:#9a2f1b;font-weight:700}#e-times .nominal{color:#146653;font-weight:700}
+#e-times span[data-title]::before{display:none;content:attr(data-title)}
+#e-times [data-profile="default"]{box-shadow:inset 3px 0 #326d90}
+#e-timers #e-timing-note{font-size:14px;margin:12px 0}
+@media(max-width:930px){#e-times>div:first-child{display:none}#e-times>div{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}#e-times span[data-title]::before{display:block;color:#4f6677;font-size:12px;font-weight:500}}
+@media(max-width:590px){#e-times>div{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}#e-timers .slot-form{grid-template-columns:repeat(2,minmax(0,1fr))}#e-timers label,#e-timers select{font-size:13px}#e-timers{padding:12px}}
 #e-cycle{scroll-margin-top:104px;padding:14px 16px;margin:12px 0;border-left:3px solid #1d746d;background:#f0f7f7}#e-cycle h4,#e-cycle p{margin:6px 0 10px}
 #e-charge{background:#f3f7fa;padding:12px 16px;margin:10px 0;border-left:3px solid #306c88}
 #e-charge h4{margin:0 0 8px}#e-charge p{margin:8px 0}
@@ -176,7 +191,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </head>
 <body>
 <header><div class="bar"><div><div class="eyebrow">HARDWARE DESIGN REVIEW · KICAD</div><h1>X61 · PCIe 설계 검토</h1></div><span class="status">제작 보류 · 검토용 출력</span></div><p>회로도, 실제 거버 아트웍, 3D 모델과 제조 준비 상태를 함께 검토합니다. 저상형 가속카드 A3와 인터페이스 벤치 B1의 검토 자료를 엽니다.</p></header>
-<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#p2e">E.1f 절전·발열</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
+<nav aria-label="검토 항목"><a href="#ntc-r4">A3 R4.10</a><a href="#p2e">E.1f 절전·발열</a><a href="#e-timers">기동 시간</a><a href="#reset-p2">리셋 시험판</a><a href="#b1-14">B1.14-M 지그</a><a href="#p2d-charge">냉기동 전류</a><a href="#p2d-core">CORE 조립 비교</a><a href="#p2d-routing">배선 비교</a><a href="#p2d-spi">IO0와 부팅</a><a href="#p2d-x5r">전원부 실장</a><a href="#p2-bench">B1.13 비교</a><a href="#p2d-cn10">D.2 접점 전원</a><a href="#b1-delay">이전 지그 B1.12</a><a href="#aux-start">기동 비교</a><a href="#a3-ntc-window">NTC 견적판</a><a href="#ntc-slot">슬롯 전원</a><a href="#ntc-inrush">기동 전류</a><a href="#ntc-aux">AUX 비교</a><a href="#a3-r173">온도 설정</a><a href="#current-a3">A3 비교판</a><a href="#b1-11-cem-release">B1.11 리셋</a><a href="#b1-12v-monitor">B1.10 12 V</a><a href="#b1-source-power-good">B1.9 벤치</a><a href="#visual">B1.2 기준판</a><a href="routing.html">A3 배선 이력</a><a href="environment.html">EMI·노이즈·열</a><a href="manufacturing.html">제작 견적</a><a href="#outer-impedance">차동 임피던스</a><a href="#findings">발견 사항</a><a href="#files">검토 파일</a></nav>
 <main>
 <section id="ntc-ramp" aria-label="A3 R4.10과 R2 전원 기동 비교">
 <div id="ntc-r4" style="scroll-margin-top:92px">
@@ -352,7 +367,7 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <div class="slot-form">
 <label>TP7으로 들어오는 전류 가정<select id="e-leak"><option value="0">0 µA</option><option value="1">1 µA</option><option value="3">3 µA</option><option value="10" selected>10 µA</option><option value="20">20 µA</option><option value="30">30 µA</option><option value="35">35 µA</option></select></label>
 <label>차단 후 경과 시간<select id="e-off"><option value="100">0.1초</option><option value="500">0.5초</option><option value="1200" selected>1.2초</option><option value="6000">6초</option><option value="10000">10초</option></select></label>
-<label>냉기동 시 D6.3 유효 시점<select id="e-lag"><option value="0">3.3 V와 동시</option><option value="2">2 ms 후</option><option value="3">3 ms 후</option><option value="3.25">3.25 ms 후</option><option value="3.5">3.5 ms 후</option><option value="5">5 ms 후</option><option value="10">10 ms 후</option></select></label>
+<label>냉기동 시 D6.3 유효 시점<select id="e-lag"><option value="0">3.3 V와 동시</option><option value="2">2 ms 후</option><option value="3">3 ms 후</option><option value="3.25">3.25 ms 후</option><option value="3.5" selected>3.5 ms 후</option><option value="4">4 ms 후</option><option value="5">5 ms 후</option><option value="10">10 ms 후</option></select></label>
 </div>
 <div aria-live="polite">
 <div class="r2-summary">
@@ -363,6 +378,22 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 </div>
 <p id="e-cycle-note"></p></div>
 <p class="muted small">방전은 두 저항 경로만 계산했습니다. 실제 재기동 전에는 모든 레일을 측정합니다. 구성은 19.4 MHz에서 20% 감속한 x4 전송과 163,840 B의 예시입니다. <a href="../docs/manufacturing/a3-p2e-cycle.md">실장·방전·파형 검사</a> · <a href="a3-ntc-push-pull/A3-P2E-pair.svg">두 저항 위치도</a> · <a href="../docs/data/a3-p2e-cycle.json">계산 근거</a></p>
+</div>
+<div id="e-timers">
+<h4>냉기동 시간과 보호 여유 · E.1f</h4>
+<p>기본 실장과 커패시터 교체 시험을 비교합니다. 초도 실장은 C144 100 pF, C147 1 nF입니다. 감지와 리셋 시각은 슬롯 3.3 V가 유효해진 순간부터 잽니다.</p>
+<div class="slot-form">
+<label>D6.3 감지 지연<select id="e-sense-time"><option value="0">0 ms</option><option value="2">2 ms</option><option value="3">3 ms</option><option value="3.25">3.25 ms</option><option value="3.5" selected>3.5 ms</option><option value="4">4 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label>
+<label>구성 데이터 예시<select id="e-payload"><option value="131072">131,072 B</option><option value="161969">161,969 B</option><option value="161970">161,970 B</option><option value="163840" selected>163,840 B</option><option value="168825">168,825 B</option><option value="168826">168,826 B</option><option value="196608">196,608 B</option><option value="712082">712,082 B</option></select></label>
+<label>U46 시간 추가<select id="e-u46"><option value="0">가정값 유지</option><option value="5">+5 %</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>
+<label>C147 잔류 전압<select id="e-residual"><option value="0.1">0.10 V</option><option value="0.15">0.15 V</option><option value="0.2">0.20 V</option><option value="0.25">0.25 V</option><option value="0.3">0.30 V</option><option value="0.35">0.35 V</option></select></label>
+<label>첫 PERST# 해제 (ms)<select id="e-release"><option>90</option><option>98</option><option>99</option><option>99.5</option><option selected>100</option><option>105</option><option>120</option></select></label>
+</div>
+<div aria-live="polite">
+<div id="e-times"></div>
+<p id="e-timing-note"></p>
+</div>
+<p class="small muted">예상 DONE은 느린 기동, 열 보호와 1.1 V 여유는 빠른 기동을 각각 가정했습니다. 양수여도 파형 확인이 필요합니다. C166은 계속 비워 둡니다. <a href="../docs/manufacturing/a3-p2e-timers.md">계산식과 계측 절차</a> · <a href="a3-ntc-push-pull/A3-P2E-timers.svg">하면 교체도</a> · <a href="../docs/manufacturing/a3-p2e-timers.csv">교체 부품표</a> · <a href="../docs/data/a3-p2e-timers.json">계산과 KiCad 대조</a></p>
 </div>
 <div id="b1-me" style="scroll-margin-top:96px">
 <h4>B1.14-ME · E.1f용 1.5 V 감시 지그</h4>
@@ -1787,6 +1818,50 @@ presentResetP2();
   }
   for(const k of ["leak","off","lag"])el(k).addEventListener("change",showCycle);
   showCycle();
+  function showTimers(){
+    const lag=el("sense-time").value, size=Number(el("payload").value);
+    const u46=Number(el("u46").value)/100, residual=el("residual").value;
+    const release=Number(el("release").value), limit=Math.min(release,100);
+    const header=["C144 / C147","예상 DONE","시간 여유","열 보호 여유","1.1 V 여유","최대 용량"];
+    const names={default:"기본",rt68:"C144만",ct910:"C147만",rt68_ct910:"두 부품"};
+    const root=el("times");
+    root.replaceChildren();
+    function line(){const r=document.createElement("div");root.appendChild(r);return r;}
+    const top=line();
+    for(const label of header){
+      const s=document.createElement("span"); s.textContent=label;top.appendChild(s);
+    }
+    for(const [key,label] of Object.entries(names)){
+      const q=d.timers[key], t=q.timing, cold=t.cold[lag];
+      const delta=q.U46_ms*u46, fixed=cold.DONE_ms-t.example_B/t.slow_B_ms+delta;
+      const done=fixed+size/t.slow_B_ms,room=limit-done;
+      const cap=Math.max(0,Math.ceil((limit-fixed)*t.slow_B_ms)-1);
+      const heat=q.thermal_by_residual_us[residual],core=t.guard_us.last_bead_to_U5;
+      const row=line();row.dataset.profile=key;
+      const info=document.createElement("span");row.appendChild(info);
+      const b=document.createElement("b");b.textContent=label;info.appendChild(b);
+      info.dataset.title="C144 / C147";
+      const s=document.createElement("small");s.textContent=q.C144_pF+" / "+q.C147_pF+" pF";info.appendChild(s);
+      function cell(i,v,ok){
+        const c=document.createElement("span");c.dataset.title=header[i];c.textContent=v;
+        if(ok!==undefined)c.className=ok?"nominal":"warn";
+        row.appendChild(c);
+      }
+      cell(1,done.toFixed(Math.abs(room)<.001?6:3)+" ms");
+      cell(2,(room>0?"+":"")+(Math.abs(room)<.001?(room*1000).toFixed(2)+" µs":room.toFixed(3)+" ms"),room>0);
+      cell(3,heat.toFixed(0)+" µs",heat>0);
+      cell(4,core.toFixed(0)+" µs",core>0);
+      cell(5,cap.toLocaleString("en-US")+" B",size<=cap);
+    }
+    el("timing-note").textContent="시간 여유와 최대 용량은 "+(release<100?"첫 PERST# 해제":"프로젝트 목표")+" "+limit+" ms 미만 기준입니다. "+
+      (Number(residual)>.1?"잔류가 0.10 V를 넘습니다. 교체 전 방전과 열 차단 순서를 다시 확인하세요. ":"")+
+      (u46?"U46에 "+(d.timers.default.U46_ms*u46).toFixed(3)+" ms를 더했습니다. ":"")+"19.4 MHz에서 20% 감속한 x4 예시이며 열거 성공은 별도 확인합니다.";
+  }
+  for(const k of ["sense-time","payload","u46","residual","release"])el(k).addEventListener("change",showTimers);
+  el("sense-time").value=el("lag").value;
+  el("lag").addEventListener("change",()=>{el("sense-time").value=el("lag").value;showTimers();});
+  el("sense-time").addEventListener("change",()=>{el("lag").value=el("sense-time").value;showCycle();});
+  showTimers();
   function showCurrent(){
     const k=el("phase").value,r=d.bench[k].R7_mA,c=d.slot_mA[k];
     for(const [name,x] of [["rig",r],["card",c]]){

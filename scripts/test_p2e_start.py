@@ -4,7 +4,7 @@ import unittest
 from itertools import chain
 from unittest.mock import patch
 
-from measure_p2e_start import FIELDS, FLAGS, assess
+from measure_p2e_start import FIELDS, FLAGS, MARKERS, PROFILES, assess
 
 
 def markers(**kw):
@@ -110,6 +110,61 @@ class Startup(unittest.TestCase):
         )
         self.assertEqual(q["state"], "WITHIN_SAMPLED_LIMITS")
         self.assertAlmostEqual(q["bounds"]["DONE_from_reference_max_ms"], 97.002)
+
+    def test_strict_project_target_and_intervals(self):
+        k = dict(J1_22_release_ms=125, U7_5_release_ms=125.01)
+        r = fast(TP3_DONE_ms=100.998, **k)
+        self.assertEqual(r["state"], "REVIEW")
+        self.assertAlmostEqual(r["bounds"]["target_room_min_ms"], 0)
+        self.assertEqual(fast(TP3_DONE_ms=100.9979, **k)["state"], "WITHIN_SAMPLED_LIMITS")
+        self.assertAlmostEqual(r["interval_ms"]["program_to_init"][0], 0.998)
+        self.assertAlmostEqual(r["interval_ms"]["reference_to_sense"][1], 0.222)
+        self.assertIsNone(r["stages"])
+
+    def test_stages(self):
+        v = dict(profile="default", C147_residual_V=0.098)
+        v.update(
+            {
+                k + "_ms": x
+                for k, x in zip(
+                    MARKERS,
+                    [1.6, 2.1, 2.2, 2.22, 2.23, 2.25, 2.4, 2.5, 2.6, 2.7, 2.8, 2.83, 2.65, 2.85, 2.9, 2.91],
+                    strict=True,
+                )
+            }
+        )
+        for key, pf in PROFILES.items():
+            r = fast(**dict(v, profile=key))
+            self.assertEqual(r["state"], "WITHIN_SAMPLED_LIMITS")
+            q = r["stages"]
+            self.assertEqual((q["C144_pF"], q["C147_pF"]), pf)
+            self.assertAlmostEqual(q["interval_ms"]["last_core_to_group"][0], 0.148)
+            self.assertAlmostEqual(q["interval_ms"]["rise_10_to_90"][1], 0.102)
+            self.assertFalse(r["release"])
+        for k, x in [
+            ("TP37_CORE_GROUP_OK_ms", 2.21),
+            ("FB2_SERDES_AUX_start_ms", 2.19),
+            ("TP39_AUX_GATE_ms", 2.4),
+            ("TP5_ALL_RAILS_OK_ms", 2.6),
+            ("FB2_SERDES_AUX_settled_ms", 3.1),
+            ("TP10_90pct_ms", 2.6),
+        ]:
+            with self.subTest(k=k):
+                self.assertEqual(fast(**{**v, k: x})["state"], "HOLD")
+        for k, x in [
+            ("C147_residual_V", 0.099),
+            ("TP37_CORE_GROUP_OK_ms", 2.252),
+            ("C18_RAW_settled_ms", 2.599),
+        ]:
+            self.assertEqual(fast(**{**v, k: x})["state"], "REVIEW")
+        for k, x in [
+            ("profile", "pair"),
+            ("C147_residual_V", "NaN"),
+            ("TP10_10pct_ms", "inf"),
+            ("TP35_INPUT_OK_ms", ""),
+        ]:
+            with self.assertRaises(ValueError):
+                fast(**{**v, k: x})
 
     def test_invalid(self):
         for kw in [

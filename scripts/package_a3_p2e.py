@@ -203,7 +203,7 @@ def add_start_checks(files):
     from draw_p2e_probes import locator
     from measure_p2e_start import FIELDS
 
-    for path in ("measure_p2e_start.py", "test_p2e_start.py", "check_a3_thermal_captures.py"):
+    for path in ("measure_p2e_start.py", "test_p2e_start.py", "test_p2e_card.py", "check_a3_thermal_captures.py"):
         files["Checks/" + path] = Path("scripts", path).read_bytes()
     # Keep the original registration, replacing the D.2 legend with the E.1 rework choices.
     with ZipFile(CARD) as source:
@@ -241,6 +241,8 @@ def options(root, files, cli, card):
     populate(files, cli)
     populate(files, cli, early_trip=True)
     populate(files, cli, bleed_pair=True)
+    from check_p2e_timers import qualify
+    files["Checks/Timer-options.json"] = dump(qualify(files, cli))
     extract(root / "slot-dc", card)
     screen = analyze(root / "slot-dc", files)
     files["Checks/CN10.json"] = (json.dumps(screen, indent=1, allow_nan=False) + "\n").encode()
@@ -290,6 +292,8 @@ def finish(root, files, planes):
     add_start_checks(files)
     from check_p2e_cycle import add_cycle
     add_cycle(files, root / "slot-dc")
+    from check_p2e_timers import attach
+    attach(files, json.loads(files.pop("Checks/Timer-options.json")))
     from audit_card_environment import audit as environment
     from check_p2e_planes import verify
     board=environment(root/PCB,e1=True)
@@ -322,6 +326,9 @@ def finish(root, files, planes):
             ("Drawings/P2E-stencil.svg", CARD.parent / "A3-P2E-stencil.svg"),
             ("Rework/PAIR-ONLY.svg", CARD.parent / "A3-P2E-pair.svg"),
             ("Checks/Cycle.json", Path("docs/data/a3-p2e-cycle.json")),
+            ("Checks/P2E-timers.json", Path("docs/data/a3-p2e-timers.json")),
+            ("Rework/P2E-timers.csv", Path("docs/manufacturing/a3-p2e-timers.csv")),
+            ("Rework/P2E-timers.svg", CARD.parent / "A3-P2E-timers.svg"),
             ("Checks/CN10.json", Path("docs/data/a3-p2e-cn10.json")),
             ("Drawings/P2E-probes.svg", CARD.parent / "A3-P2E-probes.svg"),
             ("Drawings/P2E.svg", CARD.parent / "A3-P2E.svg"),

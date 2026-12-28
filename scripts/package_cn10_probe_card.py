@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / 'build/routing-deps'))
 from check_cn10_contacts import CARD, E1, verify_contacts
 from measure_p2d_cn10 import FIELDS, SLEEP_FIELDS
 from cn10_waveform import TRACE
-from measure_p2e_start import FIELDS as E1_START
+from measure_p2e_start import DETAIL as E1_STAGES, FIELDS as E1_START
 
 
 LAYERS = ['F.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Paste', 'B.Paste',
@@ -282,7 +282,7 @@ def package(source, output, review, cli, step_python):
             rows.writerow([ref, '', 'GND', x, y])
 
     for name, header in [('P2D-events', FIELDS), ('P2D-trace', TRACE), ('P2D-sleep', SLEEP_FIELDS),
-                         ('P2E-start', E1_START), ('P2E-3V3', TRACE), ('P2E-1V5', TRACE)]:
+                         ('P2E-start', E1_START), ('P2E-stages', E1_STAGES), ('P2E-3V3', TRACE), ('P2E-1V5', TRACE)]:
         with (checks / (name + '.csv')).open('w', encoding='utf8', newline='') as stream:
             csv.writer(stream, lineterminator='\n').writerow(header)
     for module in ('measure_p2d_cn10.py', 'cn10_waveform.py', 'measure_p2e_start.py'):

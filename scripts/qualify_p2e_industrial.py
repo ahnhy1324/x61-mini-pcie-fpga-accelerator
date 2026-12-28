@@ -1,4 +1,4 @@
-"""Validate -8I, earlier shutdown or the discharge divider on E.1. Keep a single set of source drawings and CAM."""
+"""Validate E.1 assembly variants including the startup capacitors. Keep a single set of source drawings and CAM."""
 
 import io
 import json
@@ -56,10 +56,21 @@ def exchange(raw, ref, entry):
     return pre + start + fields + token + rest
 
 
-def populate(files, cli, *, early_trip=False, bleed_pair=False):
+# Keep these changes isolated from the temperature, discharge and FPGA options.
+TIMER = {
+    "C144": ("100p C0G 1%", "GRM1555C1H101FA01D", "68p C0G 1%", "GRM1555C1H680FA01D"),
+    "C147": ("1n 50V C0G 2%", "GRM1555C1H102GA01D", "910p 50V C0G 5%", "GRM1555C1H911JA01D"),
+}
+TIMER_LINKS = {"C144": ("3693919", "3694012"), "C147": ("4380474", "702508")}
+TRIALS = {"rt68": ("C144",), "ct910": ("C147",), "rt68_ct910": ("C144", "C147")}
+
+
+def populate(files, cli, *, early_trip=False, bleed_pair=False, timers=None):
     """Check one separate assembly at a time, without publishing duplicate hardware files."""
-    if early_trip and bleed_pair:
-        raise ValueError("R173 belongs to only one assembly")
+    if sum((early_trip, bleed_pair, timers is not None)) > 1 or (
+        timers is not None and timers not in TRIALS
+    ):
+        raise ValueError("Choose one supported bench population")
     changes = (
         PAIR
         if bleed_pair
@@ -67,13 +78,23 @@ def populate(files, cli, *, early_trip=False, bleed_pair=False):
         if early_trip
         else {"U1": (C, C, I, I)}
     )
+    if timers:
+        changes = {ref: TIMER[ref] for ref in TRIALS[timers]}
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         for name, raw in files.items():
             if name.startswith("Hardware/Card/"):
                 target = root / name
                 target.parent.mkdir(parents=True, exist_ok=True)
-                if bleed_pair and target.name in ("x61_accel.kicad_pcb", "thermal_window.kicad_sch"):
+                if timers:
+                    if target.name in ("x61_accel.kicad_pcb", "power_sense_analog.kicad_sch"):
+                        for ref, entry in changes.items():
+                            raw = exchange(raw, ref, entry)
+                            old_id, new_id = TIMER_LINKS[ref]
+                            prefix = (entry[3] + "/").encode()
+                            assert raw.count(prefix + old_id.encode()) == 1
+                            raw = raw.replace(prefix + old_id.encode(), prefix + new_id.encode())
+                elif bleed_pair and target.name in ("x61_accel.kicad_pcb", "thermal_window.kicad_sch"):
                     for ref, entry in changes.items():
                         raw = exchange(raw, ref, entry)
                     if target.suffix == ".kicad_sch":
@@ -152,6 +173,38 @@ def populate(files, cli, *, early_trip=False, bleed_pair=False):
         with ZipFile(root / "plots.zip") as z:
             cams = check_ntc_cam(z, balls["balls"])
             assert cams == before["CAM"]
+        if timers:
+            items = []
+            for ref, (_, remove, val, fit) in changes.items():
+                part = b.FindFootprintByReference(ref)
+                assert pos[ref]["Side"] == "bottom" and part.GetFieldByName("Datasheet").GetText().endswith(
+                    fit + "/" + TIMER_LINKS[ref][1]
+                )
+                items.append(
+                    dict(
+                        Profile=timers,
+                        Reference=ref,
+                        Remove=remove,
+                        Fit=fit,
+                        Value=val,
+                        Side="bottom",
+                        PosX_mm=pos[ref]["PosX"],
+                        PosY_mm=pos[ref]["PosY"],
+                        Usage="Bench only. Start from the default BOM. Restore after trial.",
+                    )
+                )
+            return dict(
+                parts=items,
+                identical_nets=len(nets),
+                fitted=len(pos),
+                balls=balls["ball_count"],
+                same_artwork=paths,
+                erc=0,
+                drc=0,
+                extended_drc=0,
+                unconnected=0,
+                parity=0,
+            )
         if bleed_pair:
             from a3_ntc_thermal_model import analyze
             from check_a3_pcie_startup import NTC_ONLY_NETS

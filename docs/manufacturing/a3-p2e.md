@@ -10,6 +10,25 @@ E.1f는 E.1e의 비아와 8층 배선을 유지하고 R1·R2의 페이스트 개
 
 온도 조정은 R174가 10 kΩ인 기본 회로에서만 시행한다. 1.5 V 소실 후 TP7의 방전이 늦을 때 검토하는 2.87 kΩ / 499 Ω 조합은 별도 시험이다. 한쪽만 교체한 상태에서 전원을 넣지 않는다.
 
+[기동 시간과 보호 여유](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.md) · [C144·C147 하면 교체도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-timers.svg)
+
+기본 BOM에서 C144는 100 pF, C147은 1 nF이고 C166은 미실장이다. 커패시터 대체는 보호 여유와 전류 중첩을 측정하는 지그 시험에 한정한다. 온도 설정과 혼용하지 않는다.
+
+## E.1f 조립 전 대조
+
+**구형 FT232H 시험판의 C172·C173에 대한 4.7 µF 작업표를 이 기판에 적용하지 않는다.** E.1f의 C172는 U47.5에 연결된 220 pF, C173은 U46.9에 연결된 10 nF다. 두 부품 모두 전원 인가 시간을 결정한다. FB20·FB21 뒤에는 C100·C101 100 nF가 실장되고 추가 4.7 µF 자리는 없다. U11 VCCD의 C96과 VREGIN의 C94는 각각 4.7 µF다. USB-C 단독 시험에서 두 필터 후단 리플과 재연결 동작을 확인한다.
+
+| 검토 항목 | 현행 회로와 실장 | 확인할 사항 |
+|---|---|---|
+| U43 DVCC | 3번은 GND, 4번 전원은 VIN_PROTECTED다. 5번 오픈드레인 출력을 R118 100 kΩ이 TP37에서 VIN_PROTECTED로 당긴다. | [ADI 핀 설명](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc2962-2963-2964.pdf#page=8)에 따른 접지 설정을 유지한다. TP37 실제 상승을 확인한다. |
+| REFCLK | R1·R2는 BOM·CPL에서 제외하고 페이스트를 제거했다. J1.13과 .11에서 C3·C4를 거쳐 U1.Y11과 Y12로 간다. | 호스트 파형과 수신단 바이어스·종단을 함께 확인한다. |
+| U15 전원 | U15.13 VCCB와 C110은 U13의 USB_AUX3V3, U11.12·24·46 VCCIO는 U11.39의 USB_FT3V3다. 두 전원은 분리된 상태다. | [TI 전원 순서](https://www.ti.com/lit/ds/symlink/sn74axc4t774.pdf#page=24)는 변환기 자체에 적용된다. [FT232H의 VCCD](https://ftdichip.com/wp-content/uploads/2023/09/DS_FT232H.pdf#page=44) 부하와 U11.15 역급전을 확인하기 전에는 VCCB를 옮기지 않는다. TP13·C96.1·TP19·FT_TDO를 기동·절전·분리 때 관측한다. 전원 두 개를 단락하지 않는다. |
+| JTAG 선택 | J2.3~6의 각 넷은 U16과만 이어진다. FPGA의 TDO는 R59를 거쳐 U16.10에 연결된다. | U16.13의 격리와 TP18 선택, TP19 출력 허가를 확인한다. |
+| USB D−와 전류 광고 | R45.1은 USB_DM_PORT, .2는 U11.6의 USB_DM이다. VBUS는 별도 넷이다. U12.7 OUT1이 U30.1에 연결되고 OUT2는 TP15로 간다. | [TI TUSB320LAI 표 3](https://www.ti.com/lit/ds/symlink/tusb320lai.pdf#page=12)에서 OUT1/OUT2는 접속 기본 H/L, 1.5 A L/H, 3 A L/L이다. OUT1과 TP16의 PWREN#이 모두 LOW일 때 TP30의 주전원 허가를 확인한다. |
+| 입력 제한과 고장 진단 | U2는 TPS259470ARPWR, R13은 3.92 kΩ이다. TPS2553DRVT와 30.1 kΩ은 USB 분기 U31·R131이다. R15는 SELECTED_3V3에서 TP6을 풀업한다. | 두 입력 경로의 제한값을 섞지 않는다. U2가 차단되고 선택 전원이 살아 있을 때 TP6을 측정한다. |
+
+ZIP 전체를 풀고 `Checks`에서 `python test_p2e_card.py`를 실행하면 위 넷과 실장, 18장 ERC, 일반·확장 DRC 및 시간 계산의 경계를 재검사한다. 입력 파일은 같은 ZIP의 `Checks/net.xml`, `Assembly`와 판정 자료다. 실물의 전압과 타이밍은 별도 측정한다.
+
 ## 선택 근거
 
 공개된 X61 06216-1의 [CN10 접점](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=42), [기동 제어](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=72), [전원 스위치](https://www.informaticanapoli.it/download/SCHEMIELETTRICI/IBM-LENOVO/IBM_X61.pdf#page=73)를 대조했다. VCC1R5B는 U55, VCC3WAN은 Q75를 경유한다. 실장 옵션과 절전 제어에 따라 두 전원이 다르게 움직일 수 있다. SATA II BIOS 변경만으로 해당 기기의 전원 순서나 PCIe 열거를 판단할 수 없다.

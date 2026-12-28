@@ -65,6 +65,8 @@ KiCad PCB에서 VIN_PROTECTED, R173.1, R167.1, U45.8, R174.2와 TH1.2의 전위�
 - 같은 조건에서 D6.3이 3.259 ms에 유효해지면 100 ms 경계다. 3.5 ms이면 100.241 ms다. 복귀 때 U33이 유지되고 감지가 즉시 유효하다면 1.5 V 기준 96.741 ms이며 감지 지연은 따로 더한다.
 - 제조사 최대값이나 실제 구성 이미지가 확보된 상태가 아니다. U46 상승은 5 V 식의 외삽이고 100 ms는 프로젝트 목표다. [실제 TP1·DONE·리셋 판정](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-start.md)은 두 리셋 해제보다 DONE이 먼저여야 한다.
 
+[기동 지연과 보호 시간](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.md)에서 C144·C147을 바꿀 때의 차이와 C147 잔류 영향을 비교한다. 계산의 33 ms는 기존 비교용 예산이다. 실제 TP1→TP2는 실측한다.
+
 ## 파형 파일과 판정
 
 ZIP의 Checks 폴더에 있는 `P2E-cycle.csv`의 첫 줄을 유지한다. 시간은 µs, 지그 TP8−TP9 차동 전압은 mV, 나머지는 V다. 같은 주기로 1 µs 이하 간격에서 한 번의 전 과정을 연속 기록한다. 타임스탬프가 맞는 동기 계측기를 사용한다. 다른 기동에서 얻은 파형을 합치지 않는다. 채널이 모자라면 부분 검토로 기록한다.

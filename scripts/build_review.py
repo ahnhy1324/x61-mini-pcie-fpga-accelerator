@@ -93,7 +93,7 @@ def check_socket_review():
             if (info['artwork'], info['pcb_revision'], info['installed']) != (
                     proof['artwork'], model['revision'], current['step_models_compared']):
                 raise ValueError('Check D.2 artwork revision')
-        from measure_p2e_start import FIELDS as START
+        from measure_p2e_start import FIELDS as START, DETAIL as STAGES
         from cn10_waveform import TRACE
         e1_fit = read(ROOT / 'docs/data/a3-p2e-fit.json')
         e1 = proof['P2E']
@@ -107,7 +107,7 @@ def check_socket_review():
                 or set(results['independent_probe_contacts']) != {2, 6, 7, 22, 24, 28, 37, 39, 41, 43, 48, 52}):
             raise ValueError('Recheck E.1 clearance and the passive probe')
         with zipfile.ZipFile(REVIEW / 'a3-ntc-push-pull' / e1_fit['A3']) as card:
-            for name, header in [('start', START), ('3V3', TRACE), ('1V5', TRACE)]:
+            for name, header in [('start', START), ('stages', STAGES), ('3V3', TRACE), ('1V5', TRACE)]:
                 key = f'Checks/P2E-{name}.csv'
                 for package in (probe, card):
                     if package.read(key).decode().splitlines() != [','.join(header)]:
@@ -269,6 +269,10 @@ def write_index(data):
                              ('P2E-start.md', ROOT/'docs/manufacturing/a3-p2e-start.md'),
                              ('P2E-limits.md', ROOT/'docs/manufacturing/a3-p2e-limits.md'),
                              ('Checks/measure_p2e_thermal.py', ROOT/'scripts/measure_p2e_thermal.py'),
+                             ('P2E-timers.md', ROOT/'docs/manufacturing/a3-p2e-timers.md'),
+                             ('Checks/P2E-timers.json', ROOT/'docs/data/a3-p2e-timers.json'),
+                             ('Rework/P2E-timers.csv', ROOT/'docs/manufacturing/a3-p2e-timers.csv'),
+                             ('Rework/P2E-timers.svg', ntc_dir/'A3-P2E-timers.svg'),
                              ('P2E-cycle.md', ROOT/'docs/manufacturing/a3-p2e-cycle.md'),
                              ('Checks/measure_p2e_cycle.py', ROOT/'scripts/measure_p2e_cycle.py'),
                              ('Checks/test_p2e_cycle.py', ROOT/'scripts/test_p2e_cycle.py'),
@@ -278,7 +282,7 @@ def write_index(data):
                              ('Drawings/P2E.svg',ntc_dir/'A3-P2E.svg'),
                              ('Drawings/Layers/U1.png',ntc_dir/'A3-P2E-registration.png'),
                              *((f'Drawings/{side}.png',ntc_dir/f'A3-P2E-{side}.png') for side in ('top','bottom')),
-                             *((f'Checks/{name}.py',ROOT/f'scripts/{name}.py') for name in ('measure_p2e','test_p2e','cn10_waveform','measure_p2e_start','test_p2e_start'))]:
+                             *((f'Checks/{name}.py',ROOT/f'scripts/{name}.py') for name in ('measure_p2e','test_p2e','cn10_waveform','measure_p2e_start','test_p2e_start','test_p2e_card'))]:
                 if p2e.read(key)!=path.read_bytes():
                     raise ValueError('Update E.1 '+key)
             from check_a3_thermal_captures import NTC_COLUMNS, NTC_WAVEFORM_COLUMNS
@@ -328,6 +332,22 @@ def write_index(data):
                 raise ValueError("Check the E.1 paired divider trial")
             e_profiles={"ntc_57k6":"default","ntc_71k5":"late","p2e_49k9":"early","pair_2870_499":"pair"}
             options=cycle["options"]
+            from measure_p2e_start import PROFILES as TIMER_PROFILES
+            timers=json.loads(p2e.read("Checks/P2E-timers.json"))
+            if (timers["release"] or timers["measured"] or timers["profiles"]["default"]["timing"]!=options["default"]["timing"]
+                    or set(timers["qualification"])!=set(TIMER_PROFILES)-{"default"}):
+                raise ValueError("Recheck E.1 timer assumptions")
+            for code, expected in TIMER_PROFILES.items():
+                t=timers["profiles"][code]
+                if (t["C144_pF"],t["C147_pF"]) != expected:
+                    raise ValueError("Timer values differ from the measurement tool")
+                if code == "default":
+                    continue
+                check=timers["qualification"][code]
+                if (check["identical_nets"]!=438 or check["balls"]!=381 or check["fitted"]!=300
+                        or len(check["same_artwork"])!=17 or any(check[k] for k in
+                        ("erc","drc","extended_drc","unconnected","parity"))):
+                    raise ValueError("Recheck E.1 timer assembly "+code)
             for profile,name in e_profiles.items():
                 low,high=map(float, PROFILES[profile])
                 t=options[name]["stress"]["temperatures"]["hot_off"]
@@ -341,6 +361,7 @@ def write_index(data):
             default=dict(rail=options["default"]["rail"]), pair=dict(rail=options["pair"]["rail"]),
             ct=dict(tau_ms=cycle["C173"]["tau_ms"],floor_V=cycle["C173"]["cases_nA"]["5"]["floor_V"]),
             cold=options["default"]["timing"]["cold"])
+        data['p2e']['timers'] = timers['profiles']
         data['p2e']['bench'] = options['default']['mesh']['fine']['bench']
         data['p2e']['slot_mA'] = options['default']['mesh']['fine']['three_50_mA']
         restart = read(ROOT/'docs/data/a3-reset-p2d.json')

@@ -217,6 +217,7 @@ class ContactFit(unittest.TestCase):
             for k in (
                 "Checks/measure_p2e_start.py",
                 "Checks/P2E-start.csv",
+                "Checks/P2E-stages.csv",
                 "P2E-start.md",
             ):
                 self.assertEqual(probe.read(k), card.read(k))

@@ -53,8 +53,85 @@ FIELDS = [
 ]
 
 
+PROFILES = {"default": (100, 1000), "rt68": (68, 1000), "ct910": (100, 910), "rt68_ct910": (68, 910)}
+MARKERS = [
+    "TP35_INPUT_OK",
+    "TP36_IO_OK",
+    "TP8_CORE_settled",
+    "FB3_SERDES_settled",
+    "FB4_RX_settled",
+    "FB5_TX_settled",
+    "TP37_CORE_GROUP_OK",
+    "C18_RAW_settled",
+    "TP39_AUX_GATE",
+    "TP10_10pct",
+    "TP10_90pct",
+    "C23_AUX_settled",
+    "FB2_SERDES_AUX_start",
+    "FB2_SERDES_AUX_settled",
+    "TP38_AUX_GROUP_OK",
+    "TP5_ALL_RAILS_OK",
+]
+DETAIL = FIELDS + ["profile", "C147_residual_V", *(k + "_ms" for k in MARKERS)]
+
+
+def stages(row, x, u, dv, duration, hold, review):
+    # One extended record avoids joining markers from uncorrelated starts.
+    if row["profile"] not in PROFILES:
+        raise ValueError("Unknown P2E timing profile")
+    pf = PROFILES[row["profile"]]
+    residual = finite(row["C147_residual_V"])
+    if residual < -dv or residual > 3.597 + dv:
+        raise ValueError("Invalid CT2 voltage")
+    if residual + dv > 0.1 + 1e-12:
+        review.append("CT2 residual exceeds 100 mV model assumption")
+    times = [finite(row[k + "_ms"]) for k in MARKERS]
+    for k, t in zip(MARKERS, times, strict=True):
+        if t < u or t > duration - u:
+            review.append(k + " outside record")
+    vin, io, core, ser, rx, tx, group, raw, gate, r10, r90, aux, sa_start, sa, okay, all_ok = times
+    last = max(core, ser, rx, tx)
+    out = {}
+    for name, a, b in (
+        ("enable_to_input", x["U2_1_enabled_ms"], vin),
+        ("input_to_IO", vin, io),
+        ("input_to_IO_valid", vin, x["IO_valid_ms"]),
+        ("IO_to_core_group", io, group),
+        ("last_core_to_group", last, group),
+        ("VCCA_to_VCCAUXA", ser, sa_start),
+        ("AUX_GATE_to_VCCAUXA", gate, sa_start),
+        ("VCCAUXA_ramp", sa_start, sa),
+        ("core_group_to_RAW", group, raw),
+        ("RAW_to_gate", raw, gate),
+        ("gate_to_10", gate, r10),
+        ("rise_10_to_90", r10, r90),
+        ("gate_to_aux_group", gate, okay),
+        ("gate_to_last_AUX", gate, max(aux, sa)),
+        ("aux_group_to_program", okay, x["TP1_PROGRAM_N_ms"]),
+        ("last_aux_to_program", max(aux, sa), x["TP1_PROGRAM_N_ms"]),
+        ("all_ok_to_program", all_ok, x["TP1_PROGRAM_N_ms"]),
+    ):
+        out[name] = [b - a - 2 * u, b - a + 2 * u]
+        if b - a < -2 * u - 1e-10:
+            hold.append(name + " reversed")
+        elif b - a <= 2 * u + 1e-10:
+            review.append(name + " unresolved")
+    # Combinational propagation can be below the available time resolution.
+    if all_ok < okay - 2 * u - 1e-10:
+        hold.append("ALL_RAILS_OK before AUX_GROUP_OK")
+    if min(core, ser, rx, tx) < io - 2 * u - 1e-10:
+        hold.append("1V1 before IO_OK")
+    if min(aux, sa) < gate - 2 * u - 1e-10:
+        hold.append("2V5 before AUX_GATE")
+    if min(aux, sa) < r90 - 2 * u - 1e-10:
+        review.append("Confirm AUX settling and 90 percent crossing")
+    return dict(
+        profile=row["profile"], C144_pF=pf[0], C147_pF=pf[1], CT2_upper_V=residual + dv, interval_ms=out
+    )
+
+
 def assess(row, aux, sense):
-    if list(row) != FIELDS or any(not v or not v.strip() for v in row.values()):
+    if list(row) not in (FIELDS, DETAIL) or any(not v or not v.strip() for v in row.values()):
         raise ValueError("Complete P2E-start.csv including both current channels")
     if row["revision"] != "P2E-E.1" or row["cycle"] not in ("cold", "resume"):
         raise ValueError("Expected P2E-E.1 and cold or resume")
@@ -149,8 +226,21 @@ def assess(row, aux, sense):
         review.append("DONE before both rails valid, inspect ramp")
     reference = v3 if row["cycle"] == "cold" else v15
     worst["DONE_from_reference_max_ms"] = done - reference + 2 * u
-    if worst["DONE_from_reference_max_ms"] > 100 + 1e-10:
-        review.append("100 ms design target exceeded")
+    worst["target_room_min_ms"] = 100 - worst["DONE_from_reference_max_ms"]
+    if worst["target_room_min_ms"] <= 1e-10:
+        review.append("DONE not proven strictly below 100 ms")
+    intervals = {
+        k: [b - a - 2 * u, b - a + 2 * u]
+        for k, a, b in (
+            ("reference_to_sense", reference, run),
+            ("sense_to_enable", run, en),
+            ("enable_to_program", en, prg),
+            ("program_to_init", prg, init),
+            ("init_to_done", init, done),
+            ("done_to_first_reset", done, min(host, card)),
+        )
+    }
+    detail = stages(row, x, u, dv, duration, hold, review) if list(row) == DETAIL else None
     return dict(
         revision=row["revision"],
         FRU=row["FRU"],
@@ -159,6 +249,8 @@ def assess(row, aux, sense):
         state="HOLD" if hold else "REVIEW" if review else "WITHIN_SAMPLED_LIMITS",
         release=False,
         bounds=worst,
+        interval_ms=intervals,
+        stages=detail,
         currents=results,
         hold=hold,
         review=review,
@@ -170,9 +262,11 @@ def main(path):
     folder = path.resolve().parent
     with path.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f)
-        if reader.fieldnames != FIELDS:
-            raise ValueError("Use P2E-start.csv")
+        if reader.fieldnames not in (FIELDS, DETAIL):
+            raise ValueError("Use P2E-start.csv or P2E-stages.csv")
         for row in reader:
+            if None in row or any(not r or not r.strip() for r in row.values()):
+                raise ValueError("Incomplete or extra fields")
             paths = [(folder / (row[k + "_csv"] or "")).resolve() for k in LIMITS]
             if any(p.parent != folder or p.suffix.lower() != ".csv" for p in paths) or paths[0].samefile(
                 paths[1]

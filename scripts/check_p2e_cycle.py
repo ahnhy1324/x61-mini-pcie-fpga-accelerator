@@ -113,8 +113,8 @@ def passive(r1, r2, uf):
     )
 
 
-def ready(plan):
-    rt = plan["RT"]["100"]
+def ready(plan, rt_pf=100):
+    rt = plan["RT"][str(rt_pf)]
     s = rt["stress"]
     sel = s["parts_ms"]["U33_and_U2_wait"] - 0.5
     allowance = 2 * (0.05 + 0.02 + 0.04)
