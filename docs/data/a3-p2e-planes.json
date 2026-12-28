@@ -1,8 +1,34 @@
 {
- "layout": "E.1c",
+ "layout": "E.1d",
+ "plane_clearance": {
+  "In1": {
+   "foreign_vias": 477,
+   "area_mm2": 1022.3559,
+   "min_hole_mm": 0.2492,
+   "min_land_mm": 0.131157,
+   "min_hole_net": "IO_1V8",
+   "min_hole_at_mm": [
+    113.82,
+    102.8
+   ],
+   "plus40_diameter_min_hole_mm": 0.2292
+  },
+  "In6": {
+   "foreign_vias": 477,
+   "area_mm2": 1045.3178,
+   "min_hole_mm": 0.250752,
+   "min_land_mm": 0.132979,
+   "min_hole_net": "KELVIN_SERDES_2V5",
+   "min_hole_at_mm": [
+    100.696,
+    98.56
+   ],
+   "plus40_diameter_min_hole_mm": 0.230752
+  }
+ },
  "reference": "P2D D.2 Gerbers",
  "area_method": "Union of each segment at its aperture width, minus launch masks and drilled ground copper. XY in KiCad mm.",
- "edge_windows": 27,
+ "edge_windows": 0,
  "measured": false,
  "excluded": "0.55 mm own via radius, PCIe and REFCLK edge at Y >= 118.05 mm",
  "tx_escape": [
@@ -26,15 +52,109 @@
     0.125
    ],
    "projected_trace_gap_mm2": 0.0,
-   "edge_margin_mm": 0.1026844,
+   "edge_margin_mm": 0.1626845,
    "track_mm": 2.5756349,
-   "gap_to_plane_boundary_mm": 0.1472374,
+   "gap_to_plane_boundary_mm": 0.2072381,
    "focus_mm": [
     109.91,
     106.27
    ]
   }
  ],
+ "additional_details": {
+  "KELVIN_SERDES_2V5": [
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.1016,
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.018570835,
+    "edge_margin_mm": null,
+    "track_mm": 7.4445201,
+    "gap_to_plane_boundary_mm": 0.0015,
+    "focus_mm": [
+     114.6,
+     106.42
+    ]
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.1016,
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.0107,
+    "track_mm": 7.4445201,
+    "gap_to_plane_boundary_mm": 0.0615,
+    "focus_mm": [
+     114.6,
+     106.42
+    ]
+   }
+  ],
+  "CT_U20_1": [
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.017236939,
+    "edge_margin_mm": null,
+    "track_mm": 1.6773506,
+    "gap_to_plane_boundary_mm": 0.0029797,
+    "focus_mm": [
+     107.19,
+     97.03
+    ]
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.1065459,
+    "track_mm": 1.6773506,
+    "gap_to_plane_boundary_mm": 0.1690459,
+    "focus_mm": [
+     107.19,
+     97.03
+    ]
+   }
+  ],
+  "REFCLK_N": [
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.000383774,
+    "edge_margin_mm": null,
+    "track_mm": 10.7086796,
+    "gap_to_plane_boundary_mm": 0.057714,
+    "focus_mm": [
+     111.15,
+     116.39
+    ]
+   },
+   {
+    "centerline_gap_mm": 0.0,
+    "width_mm": [
+     0.125
+    ],
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.011714,
+    "track_mm": 10.7253751,
+    "gap_to_plane_boundary_mm": 0.074214,
+    "focus_mm": [
+     111.15,
+     116.39
+    ]
+   }
+  ]
+ },
  "changes": {
   "AUX_CT": [
    {
@@ -87,9 +207,9 @@
      0.127
     ],
     "projected_trace_gap_mm2": 0.0,
-    "edge_margin_mm": 0.1135,
+    "edge_margin_mm": 0.1735,
     "track_mm": 2.9259293,
-    "gap_to_plane_boundary_mm": 0.1518615,
+    "gap_to_plane_boundary_mm": 0.211876,
     "focus_mm": [
      126.48,
      95.64
@@ -117,9 +237,9 @@
      0.1016
     ],
     "projected_trace_gap_mm2": 0.0,
-    "edge_margin_mm": 0.0345322,
+    "edge_margin_mm": 0.0945324,
     "track_mm": 6.1574116,
-    "gap_to_plane_boundary_mm": 0.0853322,
+    "gap_to_plane_boundary_mm": 0.1453324,
     "focus_mm": [
      128.87,
      97.22
@@ -148,10 +268,10 @@
      0.1016,
      0.125
     ],
-    "projected_trace_gap_mm2": 0.026325301,
-    "edge_margin_mm": null,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.0107,
     "track_mm": 13.9486715,
-    "gap_to_plane_boundary_mm": 0.0015,
+    "gap_to_plane_boundary_mm": 0.0615,
     "focus_mm": [
      114.45,
      100.72
@@ -178,10 +298,10 @@
     "width_mm": [
      0.125
     ],
-    "projected_trace_gap_mm2": 0.018539511,
-    "edge_margin_mm": null,
-    "track_mm": 12.3484785,
-    "gap_to_plane_boundary_mm": 0.022,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.0105,
+    "track_mm": 12.360336,
+    "gap_to_plane_boundary_mm": 0.073,
     "focus_mm": [
      121.4,
      101.775
@@ -209,9 +329,9 @@
      0.125
     ],
     "projected_trace_gap_mm2": 0.0,
-    "edge_margin_mm": 0.009753,
+    "edge_margin_mm": 0.049753,
     "track_mm": 11.8882448,
-    "gap_to_plane_boundary_mm": 0.072253,
+    "gap_to_plane_boundary_mm": 0.112253,
     "focus_mm": [
      123.05,
      101.775
@@ -238,10 +358,10 @@
     "width_mm": [
      0.125
     ],
-    "projected_trace_gap_mm2": 0.050033569,
-    "edge_margin_mm": null,
-    "track_mm": 11.5633728,
-    "gap_to_plane_boundary_mm": 0.0195,
+    "projected_trace_gap_mm2": 0.0,
+    "edge_margin_mm": 0.007,
+    "track_mm": 11.5750886,
+    "gap_to_plane_boundary_mm": 0.0695,
     "focus_mm": [
      106.42,
      102.68
@@ -257,8 +377,16 @@
    "kind": "adjacent_ground",
    "group": "PCIe_data",
    "center_um": 0.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.000612726,
+   "edge_um": 0.0,
+   "edge_at_mm": [
+    115.888389,
+    118.05
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "contact_boundary",
    "covered_length_mm": 10.1344949,
    "at_mm": [
@@ -277,8 +405,16 @@
    "kind": "adjacent_ground",
    "group": "PCIe_data",
    "center_um": 0.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.013673001,
+   "edge_um": 0.0,
+   "edge_at_mm": [
+    118.495888,
+    118.05
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "contact_boundary",
    "covered_length_mm": 11.2190974,
    "at_mm": [
@@ -298,6 +434,14 @@
    "group": "PCIe_data",
    "center_um": 0.0,
    "edge_um": 0.0,
+   "edge_at_mm": [
+    119.262041,
+    118.05
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "contact_boundary",
    "covered_length_mm": 10.1421521,
@@ -317,8 +461,16 @@
    "kind": "adjacent_ground",
    "group": "REFCLK",
    "center_um": 0.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.00916728,
+   "edge_um": 0.0,
+   "edge_at_mm": [
+    107.2625,
+    118.05
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "contact_boundary",
    "covered_length_mm": 7.7051778,
    "at_mm": [
@@ -337,8 +489,16 @@
    "kind": "adjacent_ground",
    "group": "REFCLK",
    "center_um": 0.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.011039021,
+   "edge_um": 0.0,
+   "edge_at_mm": [
+    108.0625,
+    118.05
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "contact_boundary",
    "covered_length_mm": 8.9692154,
    "at_mm": [
@@ -351,43 +511,31 @@
    ]
   },
   {
-   "net": "KELVIN_SERDES_2V5",
-   "layer": "In4",
-   "plane": "In6",
-   "kind": "nonadjacent_ground_projection",
-   "group": "supervisor_sense",
-   "center_um": 1.1363,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.089883789,
-   "status": "interior",
-   "covered_length_mm": 24.3448712,
-   "at_mm": [
-    101.778717,
-    107.156717
-   ],
-   "plane_shift_to_touch_um": [
-    -0.8035,
-    0.8035
-   ]
-  },
-  {
    "net": "KELVIN_AUX_2V5",
    "layer": "F",
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 1.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.026325301,
+   "center_um": 61.5,
+   "edge_um": 10.7,
+   "edge_at_mm": [
+    112.247199,
+    100.0308
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -10.7
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 13.354284,
    "at_mm": [
-    112.252466,
-    100.0
+    112.247199,
+    99.98
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    -1.5
+    -61.5
    ]
   },
   {
@@ -396,38 +544,26 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 1.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.018570835,
+   "center_um": 61.5,
+   "edge_um": 10.7,
+   "edge_at_mm": [
+    114.552801,
+    106.3692
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    10.7
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 6.2997639,
    "at_mm": [
-    114.544901,
+    114.552801,
     106.42
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    1.5
-   ]
-  },
-  {
-   "net": "CT_U20_1",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 2.9797,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.017236939,
-   "status": "interior",
-   "covered_length_mm": 1.6773506,
-   "at_mm": [
-    107.166585,
-    97.016585
-   ],
-   "plane_shift_to_touch_um": [
-    2.107,
-    -2.107
+    61.5
    ]
   },
   {
@@ -436,38 +572,26 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 19.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.050033569,
+   "center_um": 69.5,
+   "edge_um": 7.0,
+   "edge_at_mm": [
+    110.1475,
+    104.57
+   ],
+   "edge_plane_shift_to_touch_um": [
+    7.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 11.006413,
+   "covered_length_mm": 11.0181287,
    "at_mm": [
-    109.749904,
-    104.0
+    110.21,
+    104.50517
    ],
    "plane_shift_to_touch_um": [
-    0.0,
-    19.5
-   ]
-  },
-  {
-   "net": "SENSE_TX_1V1",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 21.7669,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.005794893,
-   "status": "interior",
-   "covered_length_mm": 4.7670563,
-   "at_mm": [
-    123.622139,
-    99.957862
-   ],
-   "plane_shift_to_touch_um": [
-    15.3915,
-    15.3915
+    69.5,
+    0.0
    ]
   },
   {
@@ -476,17 +600,25 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 22.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.005180147,
+   "center_um": 73.0,
+   "edge_um": 10.5,
+   "edge_at_mm": [
+    113.4515,
+    102.752865
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -10.5,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 0.3500716,
+   "covered_length_mm": 0.3484399,
    "at_mm": [
-    113.4,
-    102.747599
+    113.389,
+    102.752865
    ],
    "plane_shift_to_touch_um": [
-    -22.0,
+    -73.0,
     0.0
    ]
   },
@@ -496,278 +628,26 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 22.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.018539511,
+   "center_um": 73.0,
+   "edge_um": 10.5,
+   "edge_at_mm": [
+    118.552866,
+    103.1485
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    10.5
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 11.7984785,
+   "covered_length_mm": 11.810336,
    "at_mm": [
-    118.5476,
-    103.2
+    118.552866,
+    103.211
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    22.0
-   ]
-  },
-  {
-   "net": "FPGA_TX_P",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 24.6922,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.001354566,
-   "status": "interior",
-   "covered_length_mm": 0.1487357,
-   "at_mm": [
-    109.4,
-    107.75
-   ],
-   "plane_shift_to_touch_um": [
-    -23.8509,
-    6.3908
-   ]
-  },
-  {
-   "net": "FPGA_TX_N",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 24.693,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.00135455,
-   "status": "interior",
-   "covered_length_mm": 0.1487357,
-   "at_mm": [
-    110.2,
-    107.75
-   ],
-   "plane_shift_to_touch_um": [
-    23.8517,
-    6.3907
-   ]
-  },
-  {
-   "net": "CT_U8_RESET",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 25.879,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.013975221,
-   "status": "interior",
-   "covered_length_mm": 1.9298759,
-   "at_mm": [
-    103.935083,
-    110.6375
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    -25.879
-   ]
-  },
-  {
-   "net": "SENSE_CORE_1V1",
-   "layer": "In5",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 27.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.007864724,
-   "status": "interior",
-   "covered_length_mm": 4.8884271,
-   "at_mm": [
-    125.765,
-    99.447792
-   ],
-   "plane_shift_to_touch_um": [
-    27.0,
-    0.0
-   ]
-  },
-  {
-   "net": "U2_DVDT",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 34.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.006349416,
-   "status": "interior",
-   "covered_length_mm": 1.6917514,
-   "at_mm": [
-    126.125,
-    112.394637
-   ],
-   "plane_shift_to_touch_um": [
-    -34.5,
-    0.0
-   ]
-  },
-  {
-   "net": "HOST_TX_P",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 37.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.005115995,
-   "status": "interior",
-   "covered_length_mm": 8.7122229,
-   "at_mm": [
-    117.902729,
-    109.5625
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    -37.0
-   ]
-  },
-  {
-   "net": "HOST_RX_N",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 41.8507,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.000609133,
-   "status": "interior",
-   "covered_length_mm": 0.3932869,
-   "at_mm": [
-    115.588909,
-    117.661091
-   ],
-   "plane_shift_to_touch_um": [
-    36.2438,
-    20.9253
-   ]
-  },
-  {
-   "net": "USB_DP_PORT",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "USB2",
-   "center_um": 46.4166,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.004976762,
-   "status": "interior",
-   "covered_length_mm": 2.0000063,
-   "at_mm": [
-    115.3987,
-    79.602199
-   ],
-   "plane_shift_to_touch_um": [
-    -32.8215,
-    32.8215
-   ]
-  },
-  {
-   "net": "KELVIN_VIN_PROTECTED",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 50.053,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.001890846,
-   "status": "interior",
-   "covered_length_mm": 1.2650722,
-   "at_mm": [
-    103.402729,
-    98.589447
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    -50.053
-   ]
-  },
-  {
-   "net": "SENSE_IO_1V8",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 52.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.001511796,
-   "status": "interior",
-   "covered_length_mm": 4.678097,
-   "at_mm": [
-    102.8,
-    99.3524
-   ],
-   "plane_shift_to_touch_um": [
-    52.0,
-    0.0
-   ]
-  },
-  {
-   "net": "SENSE_RX_1V1",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 52.048,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.002191929,
-   "status": "interior",
-   "covered_length_mm": 5.8932799,
-   "at_mm": [
-    121.757283,
-    98.907283
-   ],
-   "plane_shift_to_touch_um": [
-    36.8035,
-    -36.8035
-   ]
-  },
-  {
-   "net": "AUX_GATE",
-   "layer": "In2",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 54.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.001239543,
-   "status": "interior",
-   "covered_length_mm": 8.4304565,
-   "at_mm": [
-    127.952067,
-    81.7
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    54.5
-   ]
-  },
-  {
-   "net": "USB_XI",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "crystal",
-   "center_um": 57.0,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.002054894,
-   "status": "interior",
-   "covered_length_mm": 4.7021484,
-   "at_mm": [
-    112.25,
-    82.64826
-   ],
-   "plane_shift_to_touch_um": [
-    57.0,
-    0.0
+    73.0
    ]
   },
   {
@@ -776,78 +656,26 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "REFCLK",
-   "center_um": 57.714,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.000383774,
+   "center_um": 74.214,
+   "edge_um": 11.714,
+   "edge_at_mm": [
+    111.150003,
+    116.4335
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -11.714
+   ],
+   "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 9.5696075,
+   "covered_length_mm": 9.5830034,
    "at_mm": [
     111.150003,
-    116.3875
+    116.371
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    -57.714
-   ]
-  },
-  {
-   "net": "KELVIN_IO_1V8",
-   "layer": "In4",
-   "plane": "In6",
-   "kind": "nonadjacent_ground_projection",
-   "group": "supervisor_sense",
-   "center_um": 69.5,
-   "edge_um": 7.0,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 10.7382125,
-   "at_mm": [
-    105.497271,
-    99.51
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    69.5
-   ]
-  },
-  {
-   "net": "FB_U3",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "feedback",
-   "center_um": 71.5,
-   "edge_um": 0,
-   "copper_gap_mm2": 0.000412957,
-   "status": "interior",
-   "covered_length_mm": 4.2894827,
-   "at_mm": [
-    113.197536,
-    83.07
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    71.5
-   ]
-  },
-  {
-   "net": "KELVIN_TX_1V1",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 72.253,
-   "edge_um": 9.753,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 11.3327685,
-   "at_mm": [
-    114.953553,
-    104.046447
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    -72.253
+    -74.214
    ]
   },
   {
@@ -858,6 +686,14 @@
    "group": "supervisor_timing",
    "center_um": 74.5,
    "edge_um": 11.0,
+   "edge_at_mm": [
+    129.4885,
+    83.885
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -11.0,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.9009545,
@@ -871,23 +707,479 @@
    ]
   },
   {
-   "net": "THERM_HOT_REF",
+   "net": "KELVIN_SERDES_2V5",
+   "layer": "In4",
+   "plane": "In6",
+   "kind": "nonadjacent_ground_projection",
+   "group": "supervisor_sense",
+   "center_um": 75.5,
+   "edge_um": 13.0,
+   "edge_at_mm": [
+    109.01983,
+    104.6465
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -13.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 24.4503686,
+   "at_mm": [
+    109.01983,
+    104.584
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    -75.5
+   ]
+  },
+  {
+   "net": "CT_U8_RESET",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 76.2077,
+   "edge_um": 13.7077,
+   "edge_at_mm": [
+    103.653176,
+    110.765212
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -9.6928,
+    -9.6928
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.8947287,
+   "at_mm": [
+    103.608982,
+    110.721018
+   ],
+   "plane_shift_to_touch_um": [
+    -53.887,
+    -53.887
+   ]
+  },
+  {
+   "net": "FPGA_TX_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 84.693,
+   "edge_um": 24.8223,
+   "edge_at_mm": [
+    109.4625,
+    107.746077
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -21.4968,
+    12.411
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.1487357,
+   "at_mm": [
+    109.4,
+    107.75
+   ],
+   "plane_shift_to_touch_um": [
+    -81.807,
+    21.9205
+   ]
+  },
+  {
+   "net": "FPGA_TX_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 84.6937,
+   "edge_um": 24.8227,
+   "edge_at_mm": [
+    110.1375,
+    107.746077
+   ],
+   "edge_plane_shift_to_touch_um": [
+    21.4972,
+    12.4112
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.1487357,
+   "at_mm": [
+    110.2,
+    107.75
+   ],
+   "plane_shift_to_touch_um": [
+    81.8079,
+    21.9201
+   ]
+  },
+  {
+   "net": "USB_DP_PORT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "USB2",
+   "center_um": 86.4169,
+   "edge_um": 14.9169,
+   "edge_at_mm": [
+    115.452981,
+    79.555365
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -10.5479,
+    10.5479
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 2.0000063,
+   "at_mm": [
+    115.402423,
+    79.605923
+   ],
+   "plane_shift_to_touch_um": [
+    -61.106,
+    61.106
+   ]
+  },
+  {
+   "net": "SENSE_IO_1V8",
    "layer": "B",
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 85.3322,
-   "edge_um": 34.5322,
+   "center_um": 92.0,
+   "edge_um": 29.5,
+   "edge_at_mm": [
+    102.7375,
+    99.347134
+   ],
+   "edge_plane_shift_to_touch_um": [
+    29.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 6.1574116,
+   "covered_length_mm": 4.678097,
    "at_mm": [
-    128.976818,
-    96.646818
+    102.8,
+    99.347134
    ],
    "plane_shift_to_touch_um": [
-    60.339,
-    -60.339
+    92.0,
+    0.0
+   ]
+  },
+  {
+   "net": "U2_DVDT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 94.5,
+   "edge_um": 31.0,
+   "edge_at_mm": [
+    126.1885,
+    112.402539
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -31.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.6917514,
+   "at_mm": [
+    126.125,
+    112.402539
+   ],
+   "plane_shift_to_touch_um": [
+    -94.5,
+    0.0
+   ]
+  },
+  {
+   "net": "HOST_TX_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 97.0,
+   "edge_um": 34.5,
+   "edge_at_mm": [
+    117.89483,
+    109.625
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -34.5
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 8.7122229,
+   "at_mm": [
+    117.89483,
+    109.5625
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    -97.0
+   ]
+  },
+  {
+   "net": "SENSE_CORE_1V1",
+   "layer": "In5",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 97.0,
+   "edge_um": 34.5,
+   "edge_at_mm": [
+    125.7425,
+    99.443842
+   ],
+   "edge_plane_shift_to_touch_um": [
+    34.5,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 4.9215642,
+   "at_mm": [
+    125.805,
+    99.443842
+   ],
+   "plane_shift_to_touch_um": [
+    97.0,
+    0.0
+   ]
+  },
+  {
+   "net": "HOST_RX_N",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 101.8512,
+   "edge_um": 40.4657,
+   "edge_at_mm": [
+    115.541941,
+    117.619671
+   ],
+   "edge_plane_shift_to_touch_um": [
+    35.0444,
+    20.2326
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.3932869,
+   "at_mm": [
+    115.588909,
+    117.661091
+   ],
+   "plane_shift_to_touch_um": [
+    88.2061,
+    50.9249
+   ]
+  },
+  {
+   "net": "SENSE_TX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 105.4063,
+   "edge_um": 54.6063,
+   "edge_at_mm": [
+    123.633079,
+    99.965078
+   ],
+   "edge_plane_shift_to_touch_um": [
+    38.6125,
+    38.6125
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 4.7670563,
+   "at_mm": [
+    123.669,
+    100.001
+   ],
+   "plane_shift_to_touch_um": [
+    74.5335,
+    74.5335
+   ]
+  },
+  {
+   "net": "KELVIN_VIN_PROTECTED",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 110.053,
+   "edge_um": 47.553,
+   "edge_at_mm": [
+    103.39483,
+    98.651947
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -47.553
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.2650722,
+   "at_mm": [
+    103.39483,
+    98.589447
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    -110.053
+   ]
+  },
+  {
+   "net": "FB_U3",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "feedback",
+   "center_um": 111.5,
+   "edge_um": 36.5,
+   "edge_at_mm": [
+    113.202801,
+    82.995
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    36.5
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 4.2894827,
+   "at_mm": [
+    113.202801,
+    83.07
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    111.5
+   ]
+  },
+  {
+   "net": "SENSE_RX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 112.0481,
+   "edge_um": 49.5481,
+   "edge_at_mm": [
+    121.644108,
+    98.882496
+   ],
+   "edge_plane_shift_to_touch_um": [
+    35.0358,
+    -35.0358
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 5.8932799,
+   "at_mm": [
+    121.688302,
+    98.838302
+   ],
+   "plane_shift_to_touch_um": [
+    79.23,
+    -79.23
+   ]
+  },
+  {
+   "net": "KELVIN_TX_1V1",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 112.253,
+   "edge_um": 49.753,
+   "edge_at_mm": [
+    114.953554,
+    104.108947
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -49.753
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 11.3327685,
+   "at_mm": [
+    114.953553,
+    104.046447
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    -112.253
+   ]
+  },
+  {
+   "net": "AUX_GATE",
+   "layer": "In2",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 114.5,
+   "edge_um": 51.0,
+   "edge_at_mm": [
+    127.855831,
+    81.6365
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    51.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 8.4304565,
+   "at_mm": [
+    127.855831,
+    81.7
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    114.5
+   ]
+  },
+  {
+   "net": "USB_XI",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "crystal",
+   "center_um": 117.0,
+   "edge_um": 42.0,
+   "edge_at_mm": [
+    112.175,
+    82.675
+   ],
+   "edge_plane_shift_to_touch_um": [
+    42.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 4.7021484,
+   "at_mm": [
+    112.25,
+    82.656158
+   ],
+   "plane_shift_to_touch_um": [
+    117.0,
+    0.0
    ]
   },
   {
@@ -896,78 +1188,54 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "PCIe_data",
-   "center_um": 89.5,
-   "edge_um": 27.0,
+   "center_um": 129.5,
+   "edge_um": 67.0,
+   "edge_at_mm": [
+    112.727866,
+    109.175
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    67.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 7.1695638,
    "at_mm": [
-    112.7226,
+    112.727866,
     109.2375
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    89.5
+    129.5
    ]
   },
   {
-   "net": "CARD_RUN",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 89.501,
-   "edge_um": 26.001,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 2.315513,
-   "at_mm": [
-    127.1,
-    107.555362
-   ],
-   "plane_shift_to_touch_um": [
-    89.501,
-    0.0
-   ]
-  },
-  {
-   "net": "USB_DM_PORT",
-   "layer": "B",
+   "net": "KELVIN_IO_1V8",
+   "layer": "In4",
    "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "USB2",
-   "center_um": 99.5,
-   "edge_um": 28.0,
+   "kind": "nonadjacent_ground_projection",
+   "group": "supervisor_sense",
+   "center_um": 129.5,
+   "edge_um": 67.0,
+   "edge_at_mm": [
+    104.49483,
+    99.4475
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    67.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 2.892858,
+   "covered_length_mm": 10.7382125,
    "at_mm": [
-    114.75,
-    77.64727
+    104.49483,
+    99.51
    ],
    "plane_shift_to_touch_um": [
-    -99.5,
-    0.0
-   ]
-  },
-  {
-   "net": "USB_DP_PORT",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "USB2",
-   "center_um": 99.5,
-   "edge_um": 28.0,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 1.8828517,
-   "at_mm": [
-    115.75,
-    77.182729
-   ],
-   "plane_shift_to_touch_um": [
-    99.5,
-    0.0
+    0.0,
+    129.5
    ]
   },
   {
@@ -976,17 +1244,25 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "crystal",
-   "center_um": 101.5,
-   "edge_um": 26.5,
+   "center_um": 141.5,
+   "edge_um": 66.5,
+   "edge_at_mm": [
+    112.825,
+    82.5528
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -66.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 5.6449495,
    "at_mm": [
     112.75,
-    82.547533
+    82.5528
    ],
    "plane_shift_to_touch_um": [
-    -101.5,
+    -141.5,
     0.0
    ]
   },
@@ -996,134 +1272,22 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "USB2",
-   "center_um": 102.0,
-   "edge_um": 30.5,
+   "center_um": 142.0,
+   "edge_um": 70.5,
+   "edge_at_mm": [
+    115.3215,
+    82.602865
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -70.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.8250063,
    "at_mm": [
     115.25,
-    82.597599
-   ],
-   "plane_shift_to_touch_um": [
-    -102.0,
-    0.0
-   ]
-  },
-  {
-   "net": "THERM_COLD_REF",
-   "layer": "In2",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 109.5,
-   "edge_um": 58.7,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 1.0268342,
-   "at_mm": [
-    125.317069,
-    94.78
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    -109.5
-   ]
-  },
-  {
-   "net": "SENSE_AUX_2V5",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 109.8264,
-   "edge_um": 42.0,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 5.3263456,
-   "at_mm": [
-    105.5,
-    98.125
-   ],
-   "plane_shift_to_touch_um": [
-    101.953,
-    -40.834
-   ]
-  },
-  {
-   "net": "FB_U5",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "feedback",
-   "center_um": 119.5,
-   "edge_um": 44.5,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 5.3577922,
-   "at_mm": [
-    121.882931,
-    81.0
-   ],
-   "plane_shift_to_touch_um": [
-    0.0,
-    119.5
-   ]
-  },
-  {
-   "net": "USB_DM_PORT",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "USB2",
-   "center_um": 126.5,
-   "edge_um": 55.0,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 0.22,
-   "at_mm": [
-    114.25,
-    76.524172
-   ],
-   "plane_shift_to_touch_um": [
-    126.5,
-    0.0
-   ]
-  },
-  {
-   "net": "SENSE_VIN_PROTECTED",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 127.0,
-   "edge_um": 64.5,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 4.3563456,
-   "at_mm": [
-    104.45,
-    100.599106
-   ],
-   "plane_shift_to_touch_um": [
-    -127.0,
-    0.0
-   ]
-  },
-  {
-   "net": "CLK_AC_N",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "REFCLK",
-   "center_um": 142.0,
-   "edge_um": 79.5,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 2.9010765,
-   "at_mm": [
-    115.965,
-    108.648261
+    82.602865
    ],
    "plane_shift_to_touch_um": [
     -142.0,
@@ -1131,163 +1295,31 @@
    ]
   },
   {
-   "net": "CT_AUX_PG",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 145.0031,
-   "edge_um": 81.5031,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 0.9174012,
-   "at_mm": [
-    120.11,
-    80.58
-   ],
-   "plane_shift_to_touch_um": [
-    37.529,
-    -140.0625
-   ]
-  },
-  {
-   "net": "REFCLK_P",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "REFCLK",
-   "center_um": 145.9512,
-   "edge_um": 145.4353,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 7.6799794,
-   "at_mm": [
-    116.092824,
-    116.0625
-   ],
-   "plane_shift_to_touch_um": [
-    -133.9674,
-    57.918
-   ]
-  },
-  {
-   "net": "HOST_RX_N",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 147.2368,
-   "edge_um": 145.8673,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 9.8359659,
-   "at_mm": [
-    115.762499,
-    116.354648
-   ],
-   "plane_shift_to_touch_um": [
-    -73.6186,
-    -127.5106
-   ]
-  },
-  {
-   "net": "FPGA_TX_N",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 147.2374,
-   "edge_um": 102.6851,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 1.4319069,
-   "at_mm": [
-    110.1875,
-    108.895352
-   ],
-   "plane_shift_to_touch_um": [
-    -73.6186,
-    127.5114
-   ]
-  },
-  {
-   "net": "FPGA_TX_P",
-   "layer": "F",
-   "plane": "In1",
-   "kind": "adjacent_ground",
-   "group": "PCIe_data",
-   "center_um": 147.2374,
-   "edge_um": 102.6844,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 1.4319069,
-   "at_mm": [
-    109.8625,
-    108.895352
-   ],
-   "plane_shift_to_touch_um": [
-    73.6186,
-    127.5114
-   ]
-  },
-  {
-   "net": "KELVIN_AUX_2V5",
+   "net": "THERM_HOT_REF",
    "layer": "B",
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 147.7193,
-   "edge_um": 145.8679,
+   "center_um": 145.3324,
+   "edge_um": 94.5324,
+   "edge_at_mm": [
+    128.935311,
+    96.677154
+   ],
+   "edge_plane_shift_to_touch_um": [
+    66.8445,
+    -66.8445
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
-   "covered_length_mm": 0.0101386,
+   "covered_length_mm": 6.1574116,
    "at_mm": [
-    106.657169,
-    99.032831
+    128.94,
+    96.61
    ],
    "plane_shift_to_touch_um": [
-    -73.8596,
-    127.9287
-   ]
-  },
-  {
-   "net": "CARD_RUN",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_timing",
-   "center_um": 148.0568,
-   "edge_um": 145.4354,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 0.145227,
-   "at_mm": [
-    127.575,
-    110.029773
-   ],
-   "plane_shift_to_touch_um": [
-    -38.3193,
-    143.0121
-   ]
-  },
-  {
-   "net": "KELVIN_RX_1V1",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 149.4997,
-   "edge_um": 145.9047,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 0.7363961,
-   "at_mm": [
-    121.788909,
-    99.578909
-   ],
-   "plane_shift_to_touch_um": [
-    105.7122,
-    105.7122
+    102.7655,
+    -102.7655
    ]
   },
   {
@@ -1298,6 +1330,14 @@
    "group": "supervisor_timing",
    "center_um": 149.5,
    "edge_um": 86.0,
+   "edge_at_mm": [
+    129.4135,
+    81.875
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -86.0,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.1671172,
@@ -1311,13 +1351,525 @@
    ]
   },
   {
+   "net": "CARD_RUN",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 149.501,
+   "edge_um": 86.001,
+   "edge_at_mm": [
+    127.0365,
+    107.547461
+   ],
+   "edge_plane_shift_to_touch_um": [
+    86.001,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 2.315513,
+   "at_mm": [
+    127.1,
+    107.547461
+   ],
+   "plane_shift_to_touch_um": [
+    149.501,
+    0.0
+   ]
+  },
+  {
+   "net": "SENSE_AUX_2V5",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 150.1696,
+   "edge_um": 87.6736,
+   "edge_at_mm": [
+    105.442258,
+    98.148918
+   ],
+   "edge_plane_shift_to_touch_um": [
+    81.4845,
+    -32.3563
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 5.3263456,
+   "at_mm": [
+    105.5,
+    98.125
+   ],
+   "plane_shift_to_touch_um": [
+    139.227,
+    -56.274
+   ]
+  },
+  {
+   "net": "USB_DM_PORT",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "USB2",
+   "center_um": 159.5,
+   "edge_um": 88.0,
+   "edge_at_mm": [
+    114.8215,
+    77.74483
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -88.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 2.892858,
+   "at_mm": [
+    114.75,
+    77.74483
+   ],
+   "plane_shift_to_touch_um": [
+    -159.5,
+    0.0
+   ]
+  },
+  {
+   "net": "USB_DP_PORT",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "USB2",
+   "center_um": 159.5,
+   "edge_um": 88.0,
+   "edge_at_mm": [
+    114.6785,
+    77.17483
+   ],
+   "edge_plane_shift_to_touch_um": [
+    88.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.8828517,
+   "at_mm": [
+    115.75,
+    77.17483
+   ],
+   "plane_shift_to_touch_um": [
+    159.5,
+    0.0
+   ]
+  },
+  {
+   "net": "USB_DM_PORT",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "USB2",
+   "center_um": 166.5,
+   "edge_um": 95.0,
+   "edge_at_mm": [
+    114.1785,
+    76.47
+   ],
+   "edge_plane_shift_to_touch_um": [
+    95.0,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.22,
+   "at_mm": [
+    114.25,
+    76.518906
+   ],
+   "plane_shift_to_touch_um": [
+    166.5,
+    0.0
+   ]
+  },
+  {
+   "net": "SENSE_VIN_PROTECTED",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 167.0,
+   "edge_um": 104.5,
+   "edge_at_mm": [
+    104.5125,
+    100.506157
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -104.5,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 4.3563456,
+   "at_mm": [
+    104.45,
+    100.593842
+   ],
+   "plane_shift_to_touch_um": [
+    -167.0,
+    0.0
+   ]
+  },
+  {
+   "net": "CT_U20_1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 169.0459,
+   "edge_um": 106.5459,
+   "edge_at_mm": [
+    107.191805,
+    96.980194
+   ],
+   "edge_plane_shift_to_touch_um": [
+    75.3393,
+    -75.3393
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.6773506,
+   "at_mm": [
+    107.235999,
+    96.936
+   ],
+   "plane_shift_to_touch_um": [
+    119.5335,
+    -119.5335
+   ]
+  },
+  {
+   "net": "THERM_COLD_REF",
+   "layer": "In2",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 169.5,
+   "edge_um": 118.7,
+   "edge_at_mm": [
+    125.309171,
+    94.8308
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -118.7
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.0268342,
+   "at_mm": [
+    125.309171,
+    94.78
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    -169.5
+   ]
+  },
+  {
+   "net": "FB_U5",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "feedback",
+   "center_um": 179.5,
+   "edge_um": 104.5,
+   "edge_at_mm": [
+    121.890831,
+    80.925
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    104.5
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 5.3577922,
+   "at_mm": [
+    121.890831,
+    81.0
+   ],
+   "plane_shift_to_touch_um": [
+    0.0,
+    179.5
+   ]
+  },
+  {
+   "net": "CARD_RUN",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 188.0566,
+   "edge_um": 185.7754,
+   "edge_at_mm": [
+    127.60528,
+    110.034265
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -27.2589,
+    183.7647
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.145227,
+   "at_mm": [
+    127.575,
+    110.029773
+   ],
+   "plane_shift_to_touch_um": [
+    -48.6718,
+    181.6489
+   ]
+  },
+  {
+   "net": "CLK_AC_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "REFCLK",
+   "center_um": 202.0,
+   "edge_um": 139.5,
+   "edge_at_mm": [
+    116.0275,
+    108.656157
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -139.5,
+    0.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 2.9010765,
+   "at_mm": [
+    115.965,
+    108.656157
+   ],
+   "plane_shift_to_touch_um": [
+    -202.0,
+    0.0
+   ]
+  },
+  {
+   "net": "CT_AUX_PG",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_timing",
+   "center_um": 205.0186,
+   "edge_um": 141.5254,
+   "edge_at_mm": [
+    120.093359,
+    80.641278
+   ],
+   "edge_plane_shift_to_touch_um": [
+    38.8613,
+    -136.0855
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.9174012,
+   "at_mm": [
+    120.11,
+    80.58
+   ],
+   "plane_shift_to_touch_um": [
+    55.502,
+    -197.363
+   ]
+  },
+  {
+   "net": "REFCLK_P",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "REFCLK",
+   "center_um": 206.3794,
+   "edge_um": 205.9451,
+   "edge_at_mm": [
+    108.437885,
+    116.031753
+   ],
+   "edge_plane_shift_to_touch_um": [
+    165.4167,
+    122.6814
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 7.6593681,
+   "at_mm": [
+    116.086687,
+    116.046
+   ],
+   "plane_shift_to_touch_um": [
+    -196.0173,
+    64.573
+   ]
+  },
+  {
+   "net": "HOST_RX_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 207.2373,
+   "edge_um": 206.3126,
+   "edge_at_mm": [
+    115.799067,
+    116.338452
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -69.5046,
+    -194.2524
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 9.8359659,
+   "at_mm": [
+    115.762499,
+    116.354648
+   ],
+   "plane_shift_to_touch_um": [
+    -103.6173,
+    -179.4736
+   ]
+  },
+  {
+   "net": "FPGA_TX_N",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 207.2381,
+   "edge_um": 162.6852,
+   "edge_at_mm": [
+    110.555806,
+    106.755806
+   ],
+   "edge_plane_shift_to_touch_um": [
+    115.0358,
+    115.0358
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.4319069,
+   "at_mm": [
+    110.1875,
+    108.895352
+   ],
+   "plane_shift_to_touch_um": [
+    -103.6177,
+    179.4743
+   ]
+  },
+  {
+   "net": "FPGA_TX_P",
+   "layer": "F",
+   "plane": "In1",
+   "kind": "adjacent_ground",
+   "group": "PCIe_data",
+   "center_um": 207.2381,
+   "edge_um": 162.6845,
+   "edge_at_mm": [
+    109.844194,
+    106.844194
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -115.0353,
+    -115.0353
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 1.4319069,
+   "at_mm": [
+    109.8625,
+    108.895352
+   ],
+   "plane_shift_to_touch_um": [
+    103.6177,
+    179.4743
+   ]
+  },
+  {
+   "net": "KELVIN_AUX_2V5",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 207.72,
+   "edge_um": 206.3135,
+   "edge_at_mm": [
+    106.680362,
+    99.0438
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -88.2104,
+    186.5052
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.0101386,
+   "at_mm": [
+    106.657169,
+    99.032831
+   ],
+   "plane_shift_to_touch_um": [
+    -103.8586,
+    179.8916
+   ]
+  },
+  {
+   "net": "KELVIN_RX_1V1",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 209.4998,
+   "edge_um": 206.3353,
+   "edge_at_mm": [
+    121.741941,
+    99.620329
+   ],
+   "edge_plane_shift_to_touch_um": [
+    132.8688,
+    157.8611
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 0.7363961,
+   "at_mm": [
+    121.788909,
+    99.578909
+   ],
+   "plane_shift_to_touch_um": [
+    148.1387,
+    148.1387
+   ]
+  },
+  {
    "net": "AUX_GATE",
    "layer": "B",
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 150.5477,
-   "edge_um": 150.4781,
+   "center_um": 211.018,
+   "edge_um": 210.9876,
+   "edge_at_mm": [
+    120.469204,
+    81.014871
+   ],
+   "edge_plane_shift_to_touch_um": [
+    208.7039,
+    -30.9583
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 0.5302764,
@@ -1326,8 +1878,8 @@
     81.011322
    ],
    "plane_shift_to_touch_um": [
-    148.1776,
-    -26.6086
+    208.1776,
+    -34.5066
    ]
   },
   {
@@ -1336,8 +1888,16 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 150.9135,
-   "edge_um": 150.4781,
+   "center_um": 211.4002,
+   "edge_um": 210.9876,
+   "edge_at_mm": [
+    122.479204,
+    80.560129
+   ],
+   "edge_plane_shift_to_touch_um": [
+    208.7039,
+    30.9583
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 0.3930668,
@@ -1346,8 +1906,8 @@
     79.979325
    ],
    "plane_shift_to_touch_um": [
-    -63.0168,
-    -137.1268
+    -86.1768,
+    -193.0378
    ]
   },
   {
@@ -1356,8 +1916,16 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 151.8615,
-   "edge_um": 113.5,
+   "center_um": 211.876,
+   "edge_um": 173.5,
+   "edge_at_mm": [
+    126.7235,
+    95.67
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -173.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.8238991,
@@ -1366,8 +1934,8 @@
     95.486656
    ],
    "plane_shift_to_touch_um": [
-    146.6871,
-    39.304
+    204.0205,
+    57.1585
    ]
   },
   {
@@ -1376,8 +1944,16 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "feedback",
-   "center_um": 152.0437,
-   "edge_um": 150.4781,
+   "center_um": 212.1238,
+   "edge_um": 210.9876,
+   "edge_at_mm": [
+    103.824871,
+    82.544204
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -30.9583,
+    208.7039
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 3.6612408,
@@ -1386,8 +1962,8 @@
     81.452456
    ],
    "plane_shift_to_touch_um": [
-    0.0,
-    -152.0437
+    -5.829,
+    -212.0437
    ]
   },
   {
@@ -1396,8 +1972,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 152.1587,
-   "edge_um": 107.7334,
+   "center_um": 212.1873,
+   "edge_um": 167.734,
+   "edge_at_mm": [
+    126.347944,
+    95.258141
+   ],
+   "edge_plane_shift_to_touch_um": [
+    83.8659,
+    145.2625
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 0.0033111,
@@ -1406,8 +1990,8 @@
     95.347659
    ],
    "plane_shift_to_touch_um": [
-    152.1587,
-    0.0
+    212.1587,
+    3.4877
    ]
   },
   {
@@ -1416,8 +2000,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 153.3073,
-   "edge_um": 130.697,
+   "center_um": 213.3078,
+   "edge_um": 158.8534,
+   "edge_at_mm": [
+    123.5875,
+    99.147223
+   ],
+   "edge_plane_shift_to_touch_um": [
+    154.5,
+    -36.9346
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 0.4827657,
@@ -1426,28 +2018,8 @@
     101.982616
    ],
    "plane_shift_to_touch_um": [
-    -39.6782,
-    148.0837
-   ]
-  },
-  {
-   "net": "THERM_NTC",
-   "layer": "B",
-   "plane": "In6",
-   "kind": "adjacent_ground",
-   "group": "supervisor_sense",
-   "center_um": 154.4996,
-   "edge_um": 138.0,
-   "copper_gap_mm2": 0.0,
-   "status": "interior",
-   "covered_length_mm": 3.8501429,
-   "at_mm": [
-    126.838909,
-    97.461091
-   ],
-   "plane_shift_to_touch_um": [
-    109.2477,
-    -109.2477
+    -55.2076,
+    206.0397
    ]
   },
   {
@@ -1456,8 +2028,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 174.0456,
-   "edge_um": 172.665,
+   "center_um": 214.1304,
+   "edge_um": 213.0048,
+   "edge_at_mm": [
+    104.97484,
+    97.765801
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -31.2543,
+    -210.6993
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 0.1124563,
@@ -1466,8 +2046,36 @@
     97.762456
    ],
    "plane_shift_to_touch_um": [
-    -0.828,
-    -174.0437
+    -6.094,
+    -214.0437
+   ]
+  },
+  {
+   "net": "THERM_NTC",
+   "layer": "B",
+   "plane": "In6",
+   "kind": "adjacent_ground",
+   "group": "supervisor_sense",
+   "center_um": 214.4998,
+   "edge_um": 198.0,
+   "edge_at_mm": [
+    115.752801,
+    100.5565
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    198.0
+   ],
+   "copper_gap_mm2": 0.0,
+   "status": "interior",
+   "covered_length_mm": 3.8501429,
+   "at_mm": [
+    126.838909,
+    97.461091
+   ],
+   "plane_shift_to_touch_um": [
+    151.6742,
+    -151.6742
    ]
   },
   {
@@ -1476,8 +2084,16 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 175.0339,
-   "edge_um": 172.665,
+   "center_um": 215.0339,
+   "edge_um": 213.0048,
+   "edge_at_mm": [
+    104.505801,
+    98.23484
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -210.6993,
+    -31.2543
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.2461121,
@@ -1486,8 +2102,8 @@
     98.205198
    ],
    "plane_shift_to_touch_um": [
-    -169.07,
-    -45.3012
+    -207.707,
+    -55.6538
    ]
   },
   {
@@ -1496,18 +2112,26 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 187.611,
-   "edge_um": 124.111,
+   "center_um": 247.6111,
+   "edge_um": 184.1111,
+   "edge_at_mm": [
+    126.171341,
+    107.851538
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -130.1862,
+    130.1862
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.4600714,
    "at_mm": [
-    126.120855,
-    107.109145
+    126.19356,
+    107.96356
    ],
    "plane_shift_to_touch_um": [
-    -132.661,
-    -132.661
+    -175.0875,
+    175.0875
    ]
   },
   {
@@ -1516,8 +2140,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 247.4248,
-   "edge_um": 184.9287,
+   "center_um": 307.9295,
+   "edge_um": 245.4371,
+   "edge_at_mm": [
+    124.060184,
+    95.478281
+   ],
+   "edge_plane_shift_to_touch_um": [
+    36.0131,
+    242.7806
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 5.6467724,
@@ -1526,8 +2158,8 @@
     95.54
    ],
    "plane_shift_to_touch_um": [
-    37.931,
-    244.5
+    45.829,
+    304.5
    ]
   },
   {
@@ -1536,8 +2168,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 267.0,
-   "edge_um": 216.2,
+   "center_um": 327.0,
+   "edge_um": 276.2,
+   "edge_at_mm": [
+    105.23,
+    104.9408
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    -276.2
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.0489949,
@@ -1547,7 +2187,7 @@
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    -267.0
+    -327.0
    ]
   },
   {
@@ -1556,8 +2196,16 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_sense",
-   "center_um": 365.2669,
-   "edge_um": 301.7669,
+   "center_um": 405.2723,
+   "edge_um": 341.7733,
+   "edge_at_mm": [
+    126.723565,
+    106.811336
+   ],
+   "edge_plane_shift_to_touch_um": [
+    86.432,
+    -330.6637
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.25,
@@ -1566,8 +2214,8 @@
     106.75
    ],
    "plane_shift_to_touch_um": [
-    94.5371,
-    -352.821
+    102.867,
+    -392.0
    ]
   },
   {
@@ -1576,17 +2224,25 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "group": "REFCLK",
-   "center_um": 467.0,
-   "edge_um": 404.5,
+   "center_um": 527.0,
+   "edge_um": 464.5,
+   "edge_at_mm": [
+    115.7025,
+    108.656157
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -464.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.9010765,
    "at_mm": [
     115.64,
-    108.648261
+    108.656157
    ],
    "plane_shift_to_touch_um": [
-    -467.0,
+    -527.0,
     0.0
    ]
   },
@@ -1596,18 +2252,26 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 480.0258,
-   "edge_um": 417.5258,
+   "center_um": 540.0259,
+   "edge_um": 477.5259,
+   "edge_at_mm": [
+    107.457479,
+    94.974133
+   ],
+   "edge_plane_shift_to_touch_um": [
+    337.6618,
+    337.6618
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.9383557,
    "at_mm": [
-    107.496087,
-    95.023912
+    107.501673,
+    95.018327
    ],
    "plane_shift_to_touch_um": [
-    339.4295,
-    339.4295
+    381.856,
+    381.856
    ]
   },
   {
@@ -1616,17 +2280,25 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "USB2",
-   "center_um": 602.0,
-   "edge_um": 530.5,
+   "center_um": 642.0,
+   "edge_um": 570.5,
+   "edge_at_mm": [
+    114.8215,
+    82.602865
+   ],
+   "edge_plane_shift_to_touch_um": [
+    -570.5,
+    0.0
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.8250063,
    "at_mm": [
     114.75,
-    82.597599
+    82.602865
    ],
    "plane_shift_to_touch_um": [
-    -602.0,
+    -642.0,
     0.0
    ]
   },
@@ -1636,18 +2308,26 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 617.0,
-   "edge_um": 554.5,
+   "center_um": 677.028,
+   "edge_um": 614.5309,
+   "edge_at_mm": [
+    106.9,
+    96.3125
+   ],
+   "edge_plane_shift_to_touch_um": [
+    6.158,
+    -614.5
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 2.3687006,
    "at_mm": [
-    106.901739,
+    106.9,
     96.25
    ],
    "plane_shift_to_touch_um": [
-    0.0,
-    -617.0
+    6.158,
+    -677.0
    ]
   },
   {
@@ -1656,18 +2336,26 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "group": "supervisor_timing",
-   "center_um": 982.0,
-   "edge_um": 919.5,
+   "center_um": 1042.0,
+   "edge_um": 979.5,
+   "edge_at_mm": [
+    106.947134,
+    95.6875
+   ],
+   "edge_plane_shift_to_touch_um": [
+    0.0,
+    979.5
+   ],
    "copper_gap_mm2": 0.0,
    "status": "interior",
    "covered_length_mm": 1.6492388,
    "at_mm": [
-    106.955033,
+    106.947134,
     95.75
    ],
    "plane_shift_to_touch_um": [
     0.0,
-    982.0
+    1042.0
    ]
   },
   {
@@ -1775,42 +2463,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.001239543,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       127.98565804719502,
-       81.6365
-      ],
-      [
-       127.952069,
-       81.6455
-      ],
-      [
-       127.952067,
-       81.6455
-      ],
-      [
-       127.847933,
-       81.6455
-      ],
-      [
-       127.847931,
-       81.6455
-      ],
-      [
-       127.81434195280498,
-       81.6365
-      ],
-      [
-       127.98565804719502,
-       81.6365
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.127
    ],
@@ -1935,58 +2589,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.017236939,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       106.93844756241558,
-       96.87683591006387
-      ],
-      [
-       107.001692,
-       96.893782
-      ],
-      [
-       107.001693,
-       96.893782
-      ],
-      [
-       107.001694,
-       96.893783
-      ],
-      [
-       107.001696,
-       96.893784
-      ],
-      [
-       107.008882,
-       96.897933
-      ],
-      [
-       107.091308,
-       96.945522
-      ],
-      [
-       107.164478,
-       97.018692
-      ],
-      [
-       107.216218,
-       97.108308
-      ],
-      [
-       107.23316408993612,
-       97.17155243758442
-      ],
-      [
-       106.93844756241558,
-       96.87683591006387
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2013,74 +2617,12 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.013975221,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       103.7183883476483,
-       110.7
-      ],
-      [
-       103.51340791458989,
-       110.90498043305841
-      ],
-      [
-       103.564204,
-       110.817
-      ],
-      [
-       103.638304,
-       110.7429
-      ],
-      [
-       103.729059,
-       110.690502
-      ],
-      [
-       103.729064,
-       110.6905
-      ],
-      [
-       103.830283,
-       110.663379
-      ],
-      [
-       103.830285,
-       110.663379
-      ],
-      [
-       103.935081,
-       110.663379
-      ],
-      [
-       103.935083,
-       110.663379
-      ],
-      [
-       104.036301,
-       110.6905
-      ],
-      [
-       104.036306,
-       110.690502
-      ],
-      [
-       104.0527568376274,
-       110.7
-      ],
-      [
-       103.7183883476483,
-       110.7
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 1.9298759,
+   "track_mm": 1.8947287,
    "CAM_mm": 0.0
   },
   {
@@ -2103,46 +2645,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.000412957,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       113.31552462980558,
-       82.99499999999999
-      ],
-      [
-       113.302466,
-       82.998499
-      ],
-      [
-       113.302466,
-       82.9985
-      ],
-      [
-       113.197536,
-       82.9985
-      ],
-      [
-       113.197534,
-       82.9985
-      ],
-      [
-       113.197533,
-       82.998499
-      ],
-      [
-       113.18447449904255,
-       82.99499999999999
-      ],
-      [
-       113.31552462980558,
-       82.99499999999999
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125,
     0.15
@@ -2213,38 +2717,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.00135455,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       110.1375,
-       107.74607730856712
-      ],
-      [
-       110.14609057281875,
-       107.74735159966971
-      ],
-      [
-       110.1747681531723,
-       107.74876043885149
-      ],
-      [
-       110.173207,
-       107.754587
-      ],
-      [
-       110.1375,
-       107.81643344455402
-      ],
-      [
-       110.1375,
-       107.74607730856712
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2271,42 +2745,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.001354566,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       109.45390942718126,
-       107.74735159966971
-      ],
-      [
-       109.4625,
-       107.74607730856712
-      ],
-      [
-       109.4625,
-       107.81643361754388
-      ],
-      [
-       109.426795,
-       107.754591
-      ],
-      [
-       109.426791,
-       107.754582
-      ],
-      [
-       109.42523114566306,
-       107.7487604732975
-      ],
-      [
-       109.45390942718126,
-       107.74735159966971
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2333,38 +2773,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.000609133,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       115.54891630629001,
-       117.6248442506505
-      ],
-      [
-       115.54194079411576,
-       117.61967085823593
-      ],
-      [
-       115.57912955639323,
-       117.58248209595847
-      ],
-      [
-       115.573207,
-       117.604586
-      ],
-      [
-       115.55718439659704,
-       117.63233801089346
-      ],
-      [
-       115.54891630629001,
-       117.6248442506505
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2377,64 +2787,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.000612726,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        115.54891630629001,
-        117.8751547493495
-       ],
-       [
-        115.55718439659704,
-        117.86766098910654
-       ],
-       [
-        115.573207,
-        117.895413
-       ],
-       [
-        115.573208,
-        117.895417
-       ],
-       [
-        115.57913012793385,
-        117.91751800473757
-       ],
-       [
-        115.54194051698302,
-        117.88032834729972
-       ],
-       [
-        115.54891630629001,
-        117.8751547493495
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        115.88838854240538,
-        118.05
-       ],
-       [
-        115.882575,
-        118.05
-       ],
-       [
-        115.88716000928974,
-        118.0487714653487
-       ],
-       [
-        115.88838854240538,
-        118.05
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2461,174 +2815,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.013673001,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       118.14905092097823,
-       116.47946229605162
-      ],
-      [
-       118.14811645365421,
-       116.47764304313868
-      ],
-      [
-       118.14724201094243,
-       116.47579418936277
-      ],
-      [
-       118.14642852921804,
-       116.47391771452283
-      ],
-      [
-       118.14567687957766,
-       116.47201562799508
-      ],
-      [
-       118.14498786690656,
-       116.47008996658145
-      ],
-      [
-       118.14436222901674,
-       116.46814279232841
-      ],
-      [
-       118.14380063585693,
-       116.4661761903189
-      ],
-      [
-       118.14330368879517,
-       116.46419226643965
-      ],
-      [
-       118.1428719199748,
-       116.46219314512601
-      ],
-      [
-       118.1425057917447,
-       116.46018096708717
-      ],
-      [
-       118.14220569616414,
-       116.45815788701375
-      ],
-      [
-       118.14197195458298,
-       116.4561260712706
-      ],
-      [
-       118.14180481729758,
-       116.45408769557689
-      ],
-      [
-       118.14170446328274,
-       116.45204494267637
-      ],
-      [
-       118.141671,
-       116.45
-      ],
-      [
-       118.141671,
-       116.15
-      ],
-      [
-       118.14170446328274,
-       116.14795505732364
-      ],
-      [
-       118.14180481729758,
-       116.14591230442312
-      ],
-      [
-       118.14197195458298,
-       116.1438739287294
-      ],
-      [
-       118.14220569616414,
-       116.14184211298625
-      ],
-      [
-       118.1425057917447,
-       116.13981903291284
-      ],
-      [
-       118.1428719199748,
-       116.137806854874
-      ],
-      [
-       118.14330368879517,
-       116.13580773356036
-      ],
-      [
-       118.14380063585693,
-       116.1338238096811
-      ],
-      [
-       118.14436222901674,
-       116.1318572076716
-      ],
-      [
-       118.14498786690656,
-       116.12991003341855
-      ],
-      [
-       118.14567687957766,
-       116.12798437200493
-      ],
-      [
-       118.14642852921804,
-       116.12608228547718
-      ],
-      [
-       118.14724201094243,
-       116.12420581063724
-      ],
-      [
-       118.14811645365421,
-       116.12235695686132
-      ],
-      [
-       118.14905092097823,
-       116.12053770394839
-      ],
-      [
-       118.14960680987966,
-       116.11953742865789
-      ],
-      [
-       118.151129,
-       116.122174
-      ],
-      [
-       118.166218,
-       116.148308
-      ],
-      [
-       118.193,
-       116.248261
-      ],
-      [
-       118.193,
-       116.351739
-      ],
-      [
-       118.166218,
-       116.451692
-      ],
-      [
-       118.14960702361137,
-       116.48046295593434
-      ],
-      [
-       118.14905092097823,
-       116.47946229605162
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2669,42 +2857,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.005115995,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       117.70210127371661,
-       109.625
-      ],
-      [
-       117.797271,
-       109.5995
-      ],
-      [
-       117.797273,
-       109.5995
-      ],
-      [
-       117.902727,
-       109.5995
-      ],
-      [
-       117.902729,
-       109.5995
-      ],
-      [
-       117.99789779190942,
-       109.625
-      ],
-      [
-       117.70210127371661,
-       109.625
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -2717,112 +2871,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.026325301,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        112.80883074760487,
-        100.0508
-       ],
-       [
-        112.846376,
-        100.029123
-       ],
-       [
-        112.846381,
-        100.029121
-       ],
-       [
-        112.9476,
-        100.002
-       ],
-       [
-        112.947602,
-        100.002
-       ],
-       [
-        113.052398,
-        100.002
-       ],
-       [
-        113.0524,
-        100.002
-       ],
-       [
-        113.097796,
-        100.014164
-       ],
-       [
-        113.153618,
-        100.029121
-       ],
-       [
-        113.153623,
-        100.029123
-       ],
-       [
-        113.19116836777829,
-        100.0508
-       ],
-       [
-        112.80883074760487,
-        100.0508
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        112.00782998160506,
-        100.0508
-       ],
-       [
-        112.04618,
-        100.028659
-       ],
-       [
-        112.046189,
-        100.028655
-       ],
-       [
-        112.147534,
-        100.0015
-       ],
-       [
-        112.147536,
-        100.0015
-       ],
-       [
-        112.252464,
-        100.0015
-       ],
-       [
-        112.252466,
-        100.0015
-       ],
-       [
-        112.35381,
-        100.028655
-       ],
-       [
-        112.353819,
-        100.028659
-       ],
-       [
-        112.39216901839495,
-        100.0508
-       ],
-       [
-        112.00782998160506,
-        100.0508
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.1016,
     0.125
@@ -2850,50 +2900,12 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.005180147,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       113.4625,
-       102.80938531765699
-      ],
-      [
-       113.42729967710886,
-       102.80056809577823
-      ],
-      [
-       113.422,
-       102.79978196294066
-      ],
-      [
-       113.422,
-       102.747599
-      ],
-      [
-       113.449121,
-       102.646381
-      ],
-      [
-       113.449123,
-       102.646376
-      ],
-      [
-       113.4625,
-       102.62320661118744
-      ],
-      [
-       113.4625,
-       102.80938531765699
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 0.9266901,
+   "track_mm": 0.9221337,
    "CAM_mm": 0.0
   },
   {
@@ -2916,112 +2928,12 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.018539511,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        118.77679164410854,
-        103.1375
-       ],
-       [
-        118.753622,
-        103.150877
-       ],
-       [
-        118.6524,
-        103.177999
-       ],
-       [
-        118.6524,
-        103.178
-       ],
-       [
-        118.547602,
-        103.178
-       ],
-       [
-        118.5476,
-        103.178
-       ],
-       [
-        118.547599,
-        103.177999
-       ],
-       [
-        118.49699,
-        103.164438
-       ],
-       [
-        118.446381,
-        103.150878
-       ],
-       [
-        118.446379,
-        103.150877
-       ],
-       [
-        118.446378,
-        103.150877
-       ],
-       [
-        118.42320835589146,
-        103.1375
-       ],
-       [
-        118.77679164410854,
-        103.1375
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        113.7244044774939,
-        103.76398348423814
-       ],
-       [
-        113.729121,
-        103.746381
-       ],
-       [
-        113.729123,
-        103.746376
-       ],
-       [
-        113.781521,
-        103.655621
-       ],
-       [
-        113.855621,
-        103.581521
-       ],
-       [
-        113.946376,
-        103.529123
-       ],
-       [
-        113.946381,
-        103.529121
-       ],
-       [
-        113.96398303394791,
-        103.52440464474357
-       ],
-       [
-        113.7244044774939,
-        103.76398348423814
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 12.3484785,
+   "track_mm": 12.360336,
    "CAM_mm": 0.0
   },
   {
@@ -3044,340 +2956,12 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.050033569,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        109.4625,
-        103.7541116523517
-       ],
-       [
-        109.64588834764831,
-        103.9375
-       ],
-       [
-        109.97643184508814,
-        103.9375
-       ],
-       [
-        109.946867,
-        103.954569
-       ],
-       [
-        109.850096,
-        103.980499
-       ],
-       [
-        109.850096,
-        103.9805
-       ],
-       [
-        109.749906,
-        103.9805
-       ],
-       [
-        109.749904,
-        103.9805
-       ],
-       [
-        109.749903,
-        103.980499
-       ],
-       [
-        109.653133,
-        103.954569
-       ],
-       [
-        109.566368,
-        103.904476
-       ],
-       [
-        109.495524,
-        103.833632
-       ],
-       [
-        109.488886,
-        103.822134
-       ],
-       [
-        109.44543,
-        103.746866
-       ],
-       [
-        109.4195,
-        103.650096
-       ],
-       [
-        109.4195,
-        103.549903
-       ],
-       [
-        109.44543,
-        103.453133
-       ],
-       [
-        109.4625,
-        103.42356642283352
-       ],
-       [
-        109.4625,
-        103.7541116523517
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        110.52004792595446,
-        104.8525
-       ],
-       [
-        110.549904,
-        104.8445
-       ],
-       [
-        110.549906,
-        104.8445
-       ],
-       [
-        110.650094,
-        104.8445
-       ],
-       [
-        110.650096,
-        104.8445
-       ],
-       [
-        110.6799517655226,
-        104.8525
-       ],
-       [
-        110.52004792595446,
-        104.8525
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        110.15580582617585,
-        104.60419417382415
-       ],
-       [
-        110.15438349545639,
-        104.60272451887643
-       ],
-       [
-        110.15301001203257,
-        104.60120911344376
-       ],
-       [
-        110.15168684666483,
-        104.59964958026023
-       ],
-       [
-        110.1504154162318,
-        104.59804758931304
-       ],
-       [
-        110.14919708221302,
-        104.59640485605424
-       ],
-       [
-        110.1480331492311,
-        104.59472313956373
-       ],
-       [
-        110.14692486365459,
-        104.59300424066565
-       ],
-       [
-        110.14587341226347,
-        104.59125
-       ],
-       [
-        110.14487992097823,
-        104.58946229605162
-       ],
-       [
-        110.14394545365421,
-        104.58764304313868
-       ],
-       [
-        110.14307101094244,
-        104.58579418936277
-       ],
-       [
-        110.14225752921804,
-        104.58391771452283
-       ],
-       [
-        110.14150587957766,
-        104.58201562799508
-       ],
-       [
-        110.14081686690656,
-        104.58008996658145
-       ],
-       [
-        110.14019122901674,
-        104.5781427923284
-       ],
-       [
-        110.13962963585693,
-        104.5761761903189
-       ],
-       [
-        110.13913268879517,
-        104.57419226643965
-       ],
-       [
-        110.1387009199748,
-        104.57219314512601
-       ],
-       [
-        110.1383347917447,
-        104.57018096708717
-       ],
-       [
-        110.13803469616414,
-        104.56815788701375
-       ],
-       [
-        110.13780095458299,
-        104.5661260712706
-       ],
-       [
-        110.13763381729758,
-        104.56408769557689
-       ],
-       [
-        110.13753346328274,
-        104.56204494267637
-       ],
-       [
-        110.1375,
-        104.56
-       ],
-       [
-        110.1375,
-        104.37356815491187
-       ],
-       [
-        110.154569,
-        104.403133
-       ],
-       [
-        110.175573,
-        104.481521
-       ],
-       [
-        110.180499,
-        104.499903
-       ],
-       [
-        110.1805,
-        104.499904
-       ],
-       [
-        110.1805,
-        104.600096
-       ],
-       [
-        110.180499,
-        104.600096
-       ],
-       [
-        110.17441461890677,
-        104.62280296655507
-       ],
-       [
-        110.15580582617585,
-        104.60419417382415
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        108.02356642283353,
-        103.2625
-       ],
-       [
-        108.053133,
-        103.24543
-       ],
-       [
-        108.149904,
-        103.2195
-       ],
-       [
-        108.149906,
-        103.2195
-       ],
-       [
-        108.250094,
-        103.2195
-       ],
-       [
-        108.250096,
-        103.2195
-       ],
-       [
-        108.346866,
-        103.24543
-       ],
-       [
-        108.346865,
-        103.24543
-       ],
-       [
-        108.37643191793265,
-        103.2625
-       ],
-       [
-        108.02356642283353,
-        103.2625
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        104.76588938987355,
-        100.89750104222524
-       ],
-       [
-        104.708692,
-        100.864478
-       ],
-       [
-        104.635522,
-        100.791308
-       ],
-       [
-        104.615236,
-        100.756172
-       ],
-       [
-        104.60249844865207,
-        100.73411010100376
-       ],
-       [
-        104.76588938987355,
-        100.89750104222524
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 11.5633728,
+   "track_mm": 11.5750886,
    "CAM_mm": 0.0
   },
   {
@@ -3386,112 +2970,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.018570835,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        114.79752676878303,
-        106.3692
-       ],
-       [
-        114.761535,
-        106.38998
-       ],
-       [
-        114.655099,
-        106.418499
-       ],
-       [
-        114.655099,
-        106.4185
-       ],
-       [
-        114.544903,
-        106.4185
-       ],
-       [
-        114.544901,
-        106.4185
-       ],
-       [
-        114.5449,
-        106.418499
-       ],
-       [
-        114.460607,
-        106.395913
-       ],
-       [
-        114.438468,
-        106.389981
-       ],
-       [
-        114.438466,
-        106.38998
-       ],
-       [
-        114.438465,
-        106.38998
-       ],
-       [
-        114.420313,
-        106.3795
-       ],
-       [
-        114.40247297982742,
-        106.3692
-       ],
-       [
-        114.79752676878303,
-        106.3692
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        102.16911329762145,
-        98.0475
-       ],
-       [
-        102.168973,
-        98.047581
-       ],
-       [
-        102.074106,
-        98.073
-       ],
-       [
-        102.074105,
-        98.073
-       ],
-       [
-        101.975895,
-        98.073
-       ],
-       [
-        101.975894,
-        98.073
-       ],
-       [
-        101.881027,
-        98.047581
-       ],
-       [
-        101.88088670237855,
-        98.0475
-       ],
-       [
-        102.16911329762145,
-        98.0475
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.1016,
     0.125
@@ -3505,352 +2985,12 @@
    "plane": "In6",
    "kind": "nonadjacent_ground_projection",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.089883789,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        100.8305,
-        102.50888834764831
-       ],
-       [
-        100.8305,
-        102.83563430963248
-       ],
-       [
-        100.817574,
-        102.813246
-       ],
-       [
-        100.81757,
-        102.813237
-       ],
-       [
-        100.790279,
-        102.711384
-       ],
-       [
-        100.790279,
-        102.605925
-       ],
-       [
-        100.81757,
-        102.504072
-       ],
-       [
-        100.817574,
-        102.504063
-       ],
-       [
-        100.870299,
-        102.412741
-       ],
-       [
-        100.944865,
-        102.338175
-       ],
-       [
-        101.036187,
-        102.28545
-       ],
-       [
-        101.036196,
-        102.285446
-       ],
-       [
-        101.06043773508806,
-        102.27895061256025
-       ],
-       [
-        100.8305,
-        102.50888834764831
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        100.97008149603175,
-        102.99369314838344
-       ],
-       [
-        100.944866,
-        102.979135
-       ],
-       [
-        100.870299,
-        102.904568
-       ],
-       [
-        100.862931,
-        102.891806
-       ],
-       [
-        100.85574099731096,
-        102.87935264966265
-       ],
-       [
-        100.97008149603175,
-        102.99369314838344
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        101.96388834764831,
-        107.2535
-       ],
-       [
-        102.30604112183511,
-        107.2535
-       ],
-       [
-        102.254587,
-        107.283207
-       ],
-       [
-        102.152729,
-        107.310499
-       ],
-       [
-        102.152729,
-        107.3105
-       ],
-       [
-        102.047273,
-        107.3105
-       ],
-       [
-        102.047271,
-        107.3105
-       ],
-       [
-        102.04727,
-        107.310499
-       ],
-       [
-        101.945413,
-        107.283207
-       ],
-       [
-        101.854087,
-        107.23048
-       ],
-       [
-        101.77952,
-        107.155913
-       ],
-       [
-        101.758115,
-        107.118838
-       ],
-       [
-        101.726795,
-        107.064591
-       ],
-       [
-        101.726791,
-        107.064582
-       ],
-       [
-        101.70915651357703,
-        106.99876816592872
-       ],
-       [
-        101.96388834764831,
-        107.2535
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        107.07486415367838,
-        105.0865
-       ],
-       [
-        107.054587,
-        105.098207
-       ],
-       [
-        106.952729,
-        105.125499
-       ],
-       [
-        106.952729,
-        105.1255
-       ],
-       [
-        106.847273,
-        105.1255
-       ],
-       [
-        106.847271,
-        105.1255
-       ],
-       [
-        106.84727,
-        105.125499
-       ],
-       [
-        106.745413,
-        105.098207
-       ],
-       [
-        106.72513584632162,
-        105.0865
-       ],
-       [
-        107.07486415367838,
-        105.0865
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        112.68341267283657,
-        108.3625
-       ],
-       [
-        112.7226,
-        108.352
-       ],
-       [
-        112.722602,
-        108.352
-       ],
-       [
-        112.827398,
-        108.352
-       ],
-       [
-        112.8274,
-        108.352
-       ],
-       [
-        112.86658694000957,
-        108.3625
-       ],
-       [
-        112.68341267283657,
-        108.3625
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        108.81588834764833,
-        104.6465
-       ],
-       [
-        108.59623472646027,
-        104.86615362118806
-       ],
-       [
-        108.601791,
-        104.845417
-       ],
-       [
-        108.601795,
-        104.845408
-       ],
-       [
-        108.65452,
-        104.754086
-       ],
-       [
-        108.729086,
-        104.67952
-       ],
-       [
-        108.820408,
-        104.626795
-       ],
-       [
-        108.820417,
-        104.626791
-       ],
-       [
-        108.922271,
-        104.5995
-       ],
-       [
-        108.922273,
-        104.5995
-       ],
-       [
-        109.027727,
-        104.5995
-       ],
-       [
-        109.027729,
-        104.5995
-       ],
-       [
-        109.12431324687333,
-        104.62537926405133
-       ],
-       [
-        109.145433982822,
-        104.6465
-       ],
-       [
-        108.81588834764833,
-        104.6465
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        105.73187751833454,
-        106.01051082931376
-       ],
-       [
-        105.732072,
-        106.009785
-       ],
-       [
-        105.732074,
-        106.00978
-       ],
-       [
-        105.781836,
-        105.92359
-       ],
-       [
-        105.852219,
-        105.853207
-       ],
-       [
-        105.938409,
-        105.803445
-       ],
-       [
-        105.938414,
-        105.803443
-       ],
-       [
-        105.93913982655026,
-        105.80324852109804
-       ],
-       [
-        105.73187751833454,
-        106.01051082931376
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 25.5001825,
+   "track_mm": 25.6056799,
    "CAM_mm": 0.0
   },
   {
@@ -3887,42 +3027,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.001890846,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       103.2508169771353,
-       98.651947
-      ],
-      [
-       103.297271,
-       98.6395
-      ],
-      [
-       103.297273,
-       98.6395
-      ],
-      [
-       103.402727,
-       98.6395
-      ],
-      [
-       103.402729,
-       98.6395
-      ],
-      [
-       103.44918256678028,
-       98.651947
-      ],
-      [
-       103.2508169771353,
-       98.651947
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -3963,54 +3069,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.00916728,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       117.225,
-       115.3
-      ],
-      [
-       117.225,
-       115.35313252697959
-      ],
-      [
-       117.214295,
-       115.334591
-      ],
-      [
-       117.214291,
-       115.334582
-      ],
-      [
-       117.187,
-       115.232729
-      ],
-      [
-       117.187,
-       115.12727
-      ],
-      [
-       117.214291,
-       115.025417
-      ],
-      [
-       117.214295,
-       115.025408
-      ],
-      [
-       117.225,
-       115.00686647302041
-      ],
-      [
-       117.225,
-       115.3
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -4023,104 +3083,12 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.000383774,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        115.94540492693561,
-        116.45
-       ],
-       [
-        115.947271,
-        116.4495
-       ],
-       [
-        115.947273,
-        116.4495
-       ],
-       [
-        116.052727,
-        116.4495
-       ],
-       [
-        116.052729,
-        116.4495
-       ],
-       [
-        116.05459505474333,
-        116.45
-       ],
-       [
-        115.94540492693561,
-        116.45
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        115.14540492693561,
-        116.45
-       ],
-       [
-        115.147271,
-        116.4495
-       ],
-       [
-        115.147273,
-        116.4495
-       ],
-       [
-        115.252727,
-        116.4495
-       ],
-       [
-        115.252729,
-        116.4495
-       ],
-       [
-        115.25459505474333,
-        116.45
-       ],
-       [
-        115.14540492693561,
-        116.45
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        111.09224060126215,
-        116.45
-       ],
-       [
-        111.149997,
-        116.445214
-       ],
-       [
-        111.150003,
-        116.445214
-       ],
-       [
-        111.20775909200924,
-        116.45
-       ],
-       [
-        111.09224060126215,
-        116.45
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 10.7086796,
+   "track_mm": 10.7253751,
    "CAM_mm": 0.0
   },
   {
@@ -4129,154 +3097,8 @@
    "plane": "In1",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.011039021,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       114.505288,
-       111.6625
-      ],
-      [
-       114.50324305732363,
-       111.66246653671726
-      ],
-      [
-       114.50120030442311,
-       111.66236618270241
-      ],
-      [
-       114.4991619287294,
-       111.66219904541701
-      ],
-      [
-       114.49713011298624,
-       111.66196530383586
-      ],
-      [
-       114.49510703291283,
-       111.6616652082553
-      ],
-      [
-       114.49309485487399,
-       111.6612990800252
-      ],
-      [
-       114.49109573356034,
-       111.66086731120483
-      ],
-      [
-       114.48911180968109,
-       111.66037036414306
-      ],
-      [
-       114.48714520767159,
-       111.65980877098326
-      ],
-      [
-       114.48519803341854,
-       111.65918313309344
-      ],
-      [
-       114.48327237200492,
-       111.65849412042233
-      ],
-      [
-       114.48137028547717,
-       111.65774247078195
-      ],
-      [
-       114.47949381063722,
-       111.65692898905756
-      ],
-      [
-       114.47764495686131,
-       111.65605454634579
-      ],
-      [
-       114.47582570394837,
-       111.65512007902177
-      ],
-      [
-       114.474038,
-       111.65412658773653
-      ],
-      [
-       114.47228375933435,
-       111.65307513634541
-      ],
-      [
-       114.47056486043627,
-       111.6519668507689
-      ],
-      [
-       114.46888314394576,
-       111.65080291778698
-      ],
-      [
-       114.46724041068695,
-       111.6495845837682
-      ],
-      [
-       114.46563841973976,
-       111.64831315333517
-      ],
-      [
-       114.46407888655624,
-       111.64698998796743
-      ],
-      [
-       114.46256348112357,
-       111.64561650454361
-      ],
-      [
-       114.46109382617584,
-       111.64419417382415
-      ],
-      [
-       114.29341621753849,
-       111.4765165651868
-      ],
-      [
-       114.339192,
-       111.488782
-      ],
-      [
-       114.339193,
-       111.488782
-      ],
-      [
-       114.339194,
-       111.488783
-      ],
-      [
-       114.339196,
-       111.488784
-      ],
-      [
-       114.39703,
-       111.522175
-      ],
-      [
-       114.428808,
-       111.540522
-      ],
-      [
-       114.501978,
-       111.613692
-      ],
-      [
-       114.53015740903409,
-       111.6625
-      ],
-      [
-       114.505288,
-       111.6625
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -4294,7 +3116,7 @@
    "width_mm": [
     0.125
    ],
-   "track_mm": 9.4373595,
+   "track_mm": 9.4540508,
    "CAM_mm": 0.0
   },
   {
@@ -4346,58 +3168,12 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.007864724,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       125.7025,
-       99.24124651654215
-      ],
-      [
-       125.713261,
-       99.259885
-      ],
-      [
-       125.713263,
-       99.25989
-      ],
-      [
-       125.737999,
-       99.352207
-      ],
-      [
-       125.738,
-       99.352208
-      ],
-      [
-       125.738,
-       99.447792
-      ],
-      [
-       125.737999,
-       99.447792
-      ],
-      [
-       125.713262,
-       99.540113
-      ],
-      [
-       125.7025,
-       99.55875317133292
-      ],
-      [
-       125.7025,
-       99.24124651654215
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
-   "track_mm": 5.9884271,
+   "track_mm": 6.0215642,
    "CAM_mm": 0.0
   },
   {
@@ -4406,42 +3182,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.001511796,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       102.7375,
-       99.20841579207995
-      ],
-      [
-       102.747999,
-       99.247599
-      ],
-      [
-       102.748,
-       99.2476
-      ],
-      [
-       102.748,
-       99.3524
-      ],
-      [
-       102.747999,
-       99.3524
-      ],
-      [
-       102.7375,
-       99.39158331162893
-      ],
-      [
-       102.7375,
-       99.20841579207995
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -4454,60 +3196,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.002191929,
-   "outside_geometry": {
-    "type": "MultiPolygon",
-    "coordinates": [
-     [
-      [
-       [
-        121.61094003325043,
-        98.84932838089874
-       ],
-       [
-        121.645913,
-        98.86952
-       ],
-       [
-        121.72048,
-        98.944087
-       ],
-       [
-        121.74067161422451,
-        98.97905996187282
-       ],
-       [
-        121.61094003325043,
-        98.84932838089874
-       ]
-      ]
-     ],
-     [
-      [
-       [
-        122.7125,
-        99.30026552901207
-       ],
-       [
-        122.707,
-        99.279739
-       ],
-       [
-        122.707,
-        99.176261
-       ],
-       [
-        122.7125,
-        99.15573447098794
-       ],
-       [
-        122.7125,
-        99.30026552901207
-       ]
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.125
    ],
@@ -4562,42 +3252,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.005794893,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       123.72152040073621,
-       99.78663755029523
-      ],
-      [
-       123.718944,
-       99.796253
-      ],
-      [
-       123.67247,
-       99.876747
-      ],
-      [
-       123.606747,
-       99.94247
-      ],
-      [
-       123.526253,
-       99.988944
-      ],
-      [
-       123.5166376573356,
-       99.99152029369584
-      ],
-      [
-       123.72152040073621,
-       99.78663755029523
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.1016,
     0.125
@@ -4723,50 +3379,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.006349416,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       126.1885,
-       112.61290207880509
-      ],
-      [
-       126.188157,
-       112.612308
-      ],
-      [
-       126.188155,
-       112.612303
-      ],
-      [
-       126.1595,
-       112.505362
-      ],
-      [
-       126.1595,
-       112.394637
-      ],
-      [
-       126.188155,
-       112.287696
-      ],
-      [
-       126.188157,
-       112.287691
-      ],
-      [
-       126.1885,
-       112.2870969148302
-      ],
-      [
-       126.1885,
-       112.61290207880509
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.127
    ],
@@ -4849,38 +3463,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.004976762,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       115.58955265503339,
-       79.69193638532371
-      ],
-      [
-       115.505622,
-       79.643479
-      ],
-      [
-       115.431521,
-       79.569378
-      ],
-      [
-       115.430583,
-       79.567754
-      ],
-      [
-       115.38306228381886,
-       79.48544601410919
-      ],
-      [
-       115.58955265503339,
-       79.69193638532371
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.143
    ],
@@ -4893,170 +3477,8 @@
    "plane": "In6",
    "kind": "adjacent_ground",
    "KiCad_mm": 0.0,
-   "projected_trace_gap_mm2": 0.002054894,
-   "outside_geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       112.2125,
-       82.73995190528383
-      ],
-      [
-       112.21039491120122,
-       82.73869016361449
-      ],
-      [
-       112.20833223252353,
-       82.73736022092268
-      ],
-      [
-       112.20631417273492,
-       82.73596350134437
-      ],
-      [
-       112.20434289282434,
-       82.73450150052184
-      ],
-      [
-       112.20242050368773,
-       82.7329757840022
-      ],
-      [
-       112.2005490638675,
-       82.73138798556091
-      ],
-      [
-       112.19873057734829,
-       82.72973980545234
-      ],
-      [
-       112.196966991411,
-       82.728033008589
-      ],
-      [
-       112.19526019454766,
-       82.72626942265171
-      ],
-      [
-       112.19361201443908,
-       82.7244509361325
-      ],
-      [
-       112.19202421599779,
-       82.72257949631226
-      ],
-      [
-       112.19049849947815,
-       82.72065710717565
-      ],
-      [
-       112.18903649865562,
-       82.71868582726508
-      ],
-      [
-       112.18763977907732,
-       82.71666776747647
-      ],
-      [
-       112.1863098363855,
-       82.71460508879878
-      ],
-      [
-       112.18504809471617,
-       82.71249999999999
-      ],
-      [
-       112.18385590517387,
-       82.71035475526195
-      ],
-      [
-       112.18273454438504,
-       82.70817165176642
-      ],
-      [
-       112.1816852131309,
-       82.70595302723532
-      ],
-      [
-       112.18070903506165,
-       82.70370125742738
-      ],
-      [
-       112.1798070554932,
-       82.70141875359408
-      ],
-      [
-       112.17898024028787,
-       82.69910795989773
-      ],
-      [
-       112.17822947482009,
-       82.69677135079408
-      ],
-      [
-       112.17755556302832,
-       82.69441142838268
-      ],
-      [
-       112.1769592265542,
-       82.69203071972757
-      ],
-      [
-       112.17644110396975,
-       82.68963177415121
-      ],
-      [
-       112.17600175009363,
-       82.68721716050459
-      ],
-      [
-       112.17564163539697,
-       82.6847894644165
-      ],
-      [
-       112.17536114549958,
-       82.68235128552472
-      ],
-      [
-       112.17516058075711,
-       82.67990523469226
-      ],
-      [
-       112.17504015593927,
-       82.67745393121163
-      ],
-      [
-       112.175,
-       82.675
-      ],
-      [
-       112.175,
-       82.58108365910898
-      ],
-      [
-       112.192999,
-       82.648258
-      ],
-      [
-       112.193,
-       82.64826
-      ],
-      [
-       112.193,
-       82.69041
-      ],
-      [
-       112.21382604160443,
-       82.74068883422504
-      ],
-      [
-       112.2125,
-       82.73995190528383
-      ]
-     ]
-    ]
-   },
+   "projected_trace_gap_mm2": 0.0,
+   "outside_geometry": null,
    "width_mm": [
     0.15
    ],

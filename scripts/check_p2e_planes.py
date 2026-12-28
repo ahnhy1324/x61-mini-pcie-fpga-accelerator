@@ -1,4 +1,4 @@
-"""Compare the P2E artwork to drilled Gerbers and draw seven before/after details."""
+"""Compare the P2E artwork to drilled Gerbers and draw before/after details."""
 
 import json
 from collections import defaultdict
@@ -13,7 +13,7 @@ from check_a3_ntc_cam_connectivity import (
     pieces,
     shape,
 )
-from shapely import LineString, Point, box, union_all
+from shapely import LineString, Point, STRtree, box, union_all
 from shapely.affinity import scale
 from shapely.geometry import mapping
 from shapely.ops import nearest_points
@@ -39,7 +39,11 @@ def net(o):
 
 class Plots:
     def __init__(self, z):
-        self.cuts = union_all([g for g, plated in drill_data(z)])
+        holes = drill_data(z)
+        self.cuts = union_all([g for g, _ in holes])
+        plated = [g for g, through in holes if through]
+        drill_index = STRtree(plated)
+        self.clearances = {}
         self.ground = {}
         self.tracks = defaultdict(list)
         self.apertures = defaultdict(list)
@@ -55,6 +59,32 @@ class Plots:
                 annuli = [shape(o) for o in obs if isinstance(o, Flash) and net(o) == "GND"]
                 assert len(annuli) >= 160 and all(g.intersects(a) for a in annuli)
                 self.ground[layer] = g
+                # Match the Gerber flashes to independent PTH data, then measure
+                # from the hole and the land separately to actual return copper.
+                clearances = {}
+                for o in obs:
+                    if (
+                        not isinstance(o, Flash)
+                        or net(o) == "GND"
+                        or dict(o.aperture.attrs or ()).get(".AperFunction") != ("ViaPad",)
+                    ):
+                        continue
+                    xy = Point(o.x, o.y)
+                    idx = drill_index.nearest(xy)
+                    hole = plated[idx]
+                    assert hole.centroid.distance(xy) < 0.0015 and idx not in clearances
+                    clearances[idx] = (hole.distance(g), shape(o).distance(g), net(o), [o.x, -o.y])
+                distance, _, name, xy = min(clearances.values())
+                land = min(q[1] for q in clearances.values())
+                self.clearances[layer] = dict(
+                    foreign_vias=len(clearances),
+                    area_mm2=round(g.area, 4),
+                    min_hole_mm=round(distance, 6),
+                    min_land_mm=round(land, 6),
+                    min_hole_net=name,
+                    min_hole_at_mm=xy,
+                    plus40_diameter_min_hole_mm=round(distance - 0.02, 6),
+                )
             for o in obs:
                 if isinstance(o, Line):
                     self.tracks[net(o), layer].append(LineString([(o.x1, o.y1), (o.x2, o.y2)]))
@@ -121,6 +151,7 @@ def compare(plots, board):
         )
     assert len(rows) == 77
     assert not any(r["CAM_mm"] or r["KiCad_mm"] for r in rows)
+    assert not any(r["projected_trace_gap_mm2"] for r in rows)
     return rows
 
 
@@ -150,6 +181,7 @@ def registration(p, survey, windows):
         boundary = p.ground[plane].boundary
         a, b = nearest_points(inside, boundary)
         copper = p.ribbon(name, layer, edge)
+        u, dest = nearest_points(copper, boundary)
         rows.append(
             dict(
                 net=name,
@@ -158,9 +190,12 @@ def registration(p, survey, windows):
                 kind=window["kind"],
                 group=signal["group"],
                 center_um=round(a.distance(b) * 1000, 4),
-                edge_um=0
-                if window["projected_trace_gap_mm2"]
-                else round(copper.distance(boundary) * 1000, 4),
+                edge_um=round(u.distance(dest) * 1000, 4),
+                edge_at_mm=[round(u.x, 6), round(-u.y, 6)],
+                edge_plane_shift_to_touch_um=[
+                    round((u.x - dest.x) * 1000, 4),
+                    round((dest.y - u.y) * 1000, 4),
+                ],
                 copper_gap_mm2=window["projected_trace_gap_mm2"],
                 status="contact_boundary"
                 if edge and abs(a.y + 118.05) < 1e-7 and a.distance(b) < 1e-7
@@ -176,14 +211,14 @@ def registration(p, survey, windows):
 
 def details(old, new):
     out = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2130" viewBox="0 0 1240 2130" font-family="Segoe UI, sans-serif">',
-        '<rect width="1240" height="2130" fill="#f2f6f7"/>',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2798" viewBox="0 0 1240 2798" font-family="Segoe UI, sans-serif">',
+        '<rect width="1240" height="2798" fill="#f2f6f7"/>',
     ]
 
     def text(x, y, t, size=18, c="#133244"):
         out.append(f'<text x="{x}" y="{y}" fill="{c}" font-weight="600" font-size="{size}">{t}</text>')
 
-    text(28, 41, "E.1c    /    Drilled Gerber reference planes", 28)
+    text(28, 41, "E.1d    /    Drilled Gerber reference planes", 28)
     text(
         28,
         75,
@@ -197,6 +232,9 @@ def details(old, new):
     frames = DETAIL + [
         ("FPGA_TX_P", "F", "In1", 109.91, 106.27),
         ("KELVIN_AUX_2V5", "F", "In1", 112.6, 100.0),
+        ("KELVIN_SERDES_2V5", "F", "In1", 114.6, 106.42),
+        ("CT_U20_1", "B", "In6", 107.19, 97.03),
+        ("REFCLK_N", "B", "In6", 111.15, 116.39),
     ]
     for index, (name, lay, ref, x, y) in enumerate(frames):
         i = index % 3
@@ -205,14 +243,14 @@ def details(old, new):
         text(left, 123 + dy, name + ("  /  via edge" if index == 8 else ""), 20)
         text(left, 151 + dy, f"{lay}.Cu   /   {ref}.Cu     •     X {x:.2f}   Y {y:.2f} mm", 16)
         for j, p in enumerate([old, new]):
-            edge = name == "FPGA_TX_P"
+            edge = name in ("FPGA_TX_P", "REFCLK_N")
             line, gap, inside = p.project(name, lay, ref, edge)
             widths = sorted(p.widths[name, lay])
             copper = p.ribbon(name, lay, edge)
             outside = copper.difference(p.ground[ref])
             area = outside.area
             margin = copper.distance(p.ground[ref].boundary) if area < 1e-9 else None
-            key = "escape" if edge else name
+            key = "escape" if name == "FPGA_TX_P" else name
             if j:
                 assert gap.is_empty and area <= report[key][0]["projected_trace_gap_mm2"] + 1e-9, (
                     name,
@@ -220,7 +258,7 @@ def details(old, new):
                 )
                 if not name.startswith("KELVIN_"):
                     assert margin and margin > 0
-            elif not edge:
+            elif not edge and index < 7:
                 assert gap.length > 0.15
             if index != 8:
                 report.setdefault(key, []).append(
@@ -262,17 +300,17 @@ def details(old, new):
             text(
                 left,
                 top + 254,
-                ("E.1c" if j else "D.2") + f"   /   {gap.length:.3f} mm   /   {area:.4f} mm²",
+                ("E.1d" if j else "D.2") + f"   /   {gap.length:.3f} mm   /   {area:.4f} mm²",
                 17,
             )
     text(
         28,
-        2100,
+        2768,
         "Labels show the full trace outside GND    •    centre length / copper area    •    nominal geometry",
         16,
     )
-    text(1015, 2100, "1 mm", 15)
-    out.append('<path d="M1080 2095h116" stroke="#1d3447" stroke-width="4"/></svg>')
+    text(1015, 2768, "1 mm", 15)
+    out.append('<path d="M1080 2763h116" stroke="#1d3447" stroke-width="4"/></svg>')
     return report, "".join(out).encode()
 
 
@@ -289,13 +327,15 @@ def verify(files, board):
     for k, (a, b) in changes.items():
         assert a["width_mm"] == b["width_mm"]
     result = dict(
-        layout="E.1c",
+        layout="E.1d",
+        plane_clearance=new.clearances,
         reference="P2D D.2 Gerbers",
         area_method="Union of each segment at its aperture width, minus launch masks and drilled ground copper. XY in KiCad mm.",
         edge_windows=sum(r["projected_trace_gap_mm2"] > 0 for r in rows),
         measured=False,
         excluded="0.55 mm own via radius, PCIe and REFCLK edge at Y >= 118.05 mm",
         tx_escape=changes.pop("escape"),
+        additional_details={k: changes.pop(k) for k in ("KELVIN_SERDES_2V5", "CT_U20_1", "REFCLK_N")},
         changes=changes,
         registration=registration(new, board, rows),
         registration_model="Rigid translation of drilled ground. Launch masks stay on the trace. Each track uses its own worst direction. Distances rounded to 0.0001 um. Masked rows have no residual centerline.",

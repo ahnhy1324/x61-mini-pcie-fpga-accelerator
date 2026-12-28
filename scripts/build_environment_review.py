@@ -6,6 +6,8 @@ Refresh audit_card_environment.py and calculate_card_thermal.py first when neede
 from pathlib import Path
 from datetime import datetime, timezone
 import argparse
+import csv
+import io
 import hashlib
 import json
 import math
@@ -155,6 +157,21 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         references = json.loads((ROOT/'docs/data/a3-p2e-planes.json').read_bytes())
         with ZipFile(ROOT / emi['candidate'].split('!/',1)[0]) as packaged_card:
             assert references == json.loads(packaged_card.read("Checks/Reference.json"))
+            vias = list(csv.DictReader(io.StringIO(packaged_card.read("Checks/RAMP-vias.csv").decode())))
+            cam = json.loads(packaged_card.read("Checks/CAM.json"))
+            assert len(vias) == 645 and sum(v["Type VII"] == "True" for v in vias) == 186
+            drill = {}
+            for tool in ("32", "40", "50"):
+                ring = "ring + " + tool + "um"
+                worst = min(vias, key=lambda v: float(v[ring]))
+                minimum = float(worst[ring]) * 1000
+                assert abs(minimum - 20 - cam["tool"][tool]["ring_um"]) < .0001
+                drill[tool] = dict(
+                    minimum=minimum, gap=cam["tool"][tool]["gap_um"],
+                    hole_um=float(worst["design d mm"])*1000, net=worst["net"], x=float(worst["CAD x mm"]), y=float(worst["CAD y mm"]),
+                    losses={str(loss):sum(float(v[ring])*1000-loss < 76.2 for v in vias)
+                            for loss in (0,10,15,20,25,30)})
+            payload["emi"]["via_screen"] = drill
         gaps = {(r['net'],r['layer']+'.Cu') for r in references['windows'] if r['CAM_mm']>0.00001}
         payload['emi']['registration']=references['registration']
         payload['emi']['edge_checks']=sorted(
@@ -167,8 +184,8 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         hits = [x for x in emi['sensitive_reference_plane_windows']
                 if x['centerline_gap_outside_explicit_launches_mm']>0]
         assert len(emi['sensitive_reference_plane_windows'])==77
-        assert not hits and not gaps and references["layout"]=="E.1c"
-        assert len(payload["emi"]["edge_checks"])==references["edge_windows"]==27
+        assert not hits and not gaps and references["layout"]=="E.1d"
+        assert len(payload["emi"]["edge_checks"])==references["edge_windows"]==0
         nearest = emi['switch_to_sensitive_clearance'][0]
         assert (nearest['net1'],nearest['net2'],nearest['pin_gap_mm'],nearest['outside_body_clearance_mm']) == ('SW_U5','PG_AUX',.2,1.5)
         from measure_p2e_thermal import PROFILES

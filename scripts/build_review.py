@@ -98,7 +98,7 @@ def check_socket_review():
         e1_fit = read(ROOT / 'docs/data/a3-p2e-fit.json')
         e1 = proof['P2E']
         if (e1_fit['A3'] != e1['card_reference'] or e1['artwork'] != 'E.1' or e1_fit['measured_X61_FRU']
-                or not e1_fit['revision'].endswith('E.1c')
+                or not e1_fit['revision'].endswith('E.1d')
                 or e1_fit['probe_revision'] != results['revision'] or current['probe_revision'] != results['revision']
                 or e1_fit['step_models_compared'] != 300 or e1_fit['inspection_STEP_solids_reimported'] != 301
                 or e1['matching_copper_contacts'] != 52 or e1['matching_mask_contacts'] != 52
@@ -310,16 +310,16 @@ def write_index(data):
                 raise ValueError("Check the cycle capture header")
             cycle=json.loads(p2e.read("Checks/Cycle.json"))
             reference=json.loads(p2e.read("Checks/Reference.json"))
-            if (any(d["layout_revision"] != "E.1c" for d in (cycle,cam,e1,json.loads(p2e.read("Checks/CN10.json"))))
-                    or reference["layout"]!="E.1c" or len(reference["windows"])!=77 or
+            if (any(d["layout_revision"] != "E.1d" for d in (cycle,cam,e1,json.loads(p2e.read("Checks/CN10.json"))))
+                    or reference["layout"]!="E.1d" or len(reference["windows"])!=77 or
                     len(reference["changes"])!=7 or any(r["CAM_mm"] or r["KiCad_mm"] for r in reference["windows"]) or
-                    reference["edge_windows"]!=sum(bool(r["outside_geometry"]) for r in reference["windows"]) or
+                    reference["edge_windows"]!=0 or reference["edge_windows"]!=sum(bool(r["outside_geometry"]) for r in reference["windows"]) or
                     any(b["projected_trace_gap_mm2"]>=a["projected_trace_gap_mm2"] or b["centerline_gap_mm"]
                         for a,b in reference["changes"].values()) or
                     any(b["projected_trace_gap_mm2"] or not b["edge_margin_mm"]
                         for a,b in [reference["tx_escape"]]+[reference["changes"][k]
                         for k in ("AUX_CT","THERM_COLD_REF","THERM_HOT_REF","KELVIN_TX_1V1")])):
-                raise ValueError("Review the E.1c layout and drilled planes")
+                raise ValueError("Review the E.1d layout and drilled planes")
             pair=json.loads(p2e.read("Checks/R173-R174.json"))
             if (cycle["measured"] or cycle["release"] or cycle["fixture"]!="B1.14-ME" or
                  set(pair["changed"])!={"R173","R174"} or len(pair["same_artwork"])!=17 or

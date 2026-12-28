@@ -75,7 +75,7 @@ def sheet(b, folder):
     path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
-        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1c - switched slot")
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1d - switched slot")
 
         def remove(prefix):
             return substitute(t, _expression(t, t.index(prefix)), "")
@@ -290,7 +290,7 @@ def route(b):
         v = pcb.PCB_VIA(b)
         v.SetPosition(mm(point))
         v.SetDrill(pcb.FromMM(0.20))
-        v.SetWidth(pcb.FromMM(0.4))
+        v.SetWidth(pcb.FromMM(0.44))
         v.SetNet(b.FindNet(net))
         b.Add(v)
         return point
@@ -642,18 +642,231 @@ def kelvin_paths(b):
             t.SetEnd(vec(c))
             b.Add(t)
 
-    # Tie the existing In1 TX escape ground strip into the main pour in
-    # the channel above CFG0. Check the union again after subtracting drills.
-    z = pcb.ZONE(b)
-    z.SetLayer(pcb.In1_Cu)
-    z.SetNet(b.FindNet("GND"))
-    z.SetLocalClearance(150000)
-    z.SetMinThickness(150000)
-    z.SetAssignedPriority(900)
-    z.Outline().NewOutline()
-    for p in [(109.2, 105.49), (111.39, 105.49), (111.39, 106.32), (109.2, 106.32)]:
-        z.Outline().Append(vec(p))
-    b.Add(z)
+
+def reference_margins(b):
+    """E.1d. Keep all via and component positions. Coordinates are in mm."""
+
+    def xy(v):
+        return tuple(round(u / 1e6, 6) for u in v)
+
+    def vec(a):
+        return pcb.VECTOR2I(*(round(v * 1e6) for v in a))
+
+    def change(name, layer, old, new):
+        cut = {frozenset((a, c)): w for a, c, w in old}
+        for t in list(b.GetTracks()):
+            if t.Type() != pcb.PCB_TRACE_T or t.GetLayer() != layer or t.GetNetname() != name:
+                continue
+            key = frozenset((xy(t.GetStart()), xy(t.GetEnd())))
+            if key in cut:
+                assert t.GetWidth() == cut.pop(key)
+                b.Delete(t)
+        assert not cut, (name, cut)
+        for a, c, w in new:
+            dx, dy = [round(abs(u - v) * 1e6) for u, v in zip(a, c)]
+            assert max(dx, dy) > 0 and (dx == 0 or dy == 0 or dx == dy)
+            t = pcb.PCB_TRACK(b)
+            t.SetNet(b.FindNet(name))
+            t.SetLayer(layer)
+            t.SetStart(vec(a))
+            t.SetEnd(vec(c))
+            t.SetWidth(w)
+            b.Add(t)
+
+    def path(width, *points):
+        return [(a, c, width) for a, c in zip(points, points[1:])]
+
+    change(
+        "CT_U20_1",
+        pcb.B_Cu,
+        path(125000, (106.9, 96.75), (107.98, 97.83), (108.13, 97.83)),
+        path(125000, (106.9, 96.75), (107.05, 96.75), (108.13, 97.83)),
+    )
+    change(
+        "KELVIN_AUX_2V5",
+        pcb.F_Cu,
+        [
+            ((108.82, 100), (108.6, 99.78), 125000),
+            ((108.82, 100), (113.96, 100), 101600),
+            ((114.2, 100.24), (113.96, 100), 125000),
+            ((107.05, 99.01), (107.25, 99.21), 125000),
+            ((107.05, 99.01), (106.9, 98.86), 125000),
+        ],
+        [
+            ((108.8, 99.98), (108.6, 99.78), 125000),
+            ((108.8, 99.98), (113.94, 99.98), 101600),
+            ((114.2, 100.24), (113.94, 99.98), 125000),
+            ((106.9, 98.86), (107.25, 99.21), 125000),
+        ],
+    )
+    change(
+        "CT_U8_RESET",
+        pcb.B_Cu,
+        path(
+            125000,
+            (104.4875, 110),
+            (104.4875, 110.37),
+            (104.22, 110.6375),
+            (103.6925, 110.6375),
+            (103.23, 111.1),
+        ),
+        path(
+            125000,
+            (104.4875, 110),
+            (104.4875, 110.31),
+            (104.22, 110.5775),
+            (103.7525, 110.5775),
+            (103.23, 111.1),
+        ),
+    )
+    change(
+        "SENSE_TX_1V1",
+        pcb.B_Cu,
+        path(101600, (124.15, 99.0), (124.15, 99.43), (123.53, 100.05), (123.53, 101.71)),
+        path(101600, (124.15, 99.0), (124.15, 99.52), (123.53, 100.14), (123.53, 101.71)),
+    )
+    change(
+        "SENSE_CORE_1V1",
+        pcb.In5_Cu,
+        path(125000, (125.48, 98.39), (125.765, 98.675), (125.765, 101.015), (125.32, 101.46)),
+        path(125000, (125.48, 98.39), (125.805, 98.715), (125.805, 100.975), (125.32, 101.46)),
+    )
+    change(
+        "KELVIN_RX_1V1",
+        pcb.F_Cu,
+        path(125000, (113.353553, 104.046447), (114.199999, 103.2), (121.3, 103.2), (121.4, 103.1)),
+        path(125000, (113.337553, 104.036447), (114.163, 103.211), (121.289, 103.211), (121.4, 103.10)),
+    )
+    change(
+        "KELVIN_IO_1V8",
+        pcb.F_Cu,
+        path(125000, (113.32, 103.34), (113.4, 103.26), (113.4, 102.446447)),
+        path(125000, (113.32, 103.34), (113.389, 103.271), (113.389, 102.446447)),
+    )
+    change(
+        "KELVIN_SERDES_2V5",
+        pcb.In4_Cu,
+        path(
+            125000,
+            (101.266, 103.378),
+            (101.266, 106.644),
+            (101.938, 107.316),
+            (104.338, 107.316),
+            (106.505, 105.149),
+            (108.225, 105.149),
+        ),
+        path(
+            125000,
+            (101.266, 103.378),
+            (101.266, 106.735),
+            (101.91, 107.379),
+            (104.18, 107.379),
+            (106.41, 105.149),
+            (108.225, 105.149),
+        ),
+    )
+    change(
+        "KELVIN_SERDES_1V1",
+        pcb.F_Cu,
+        path(
+            125000,
+            (104.135, 100.165),
+            (104.135, 100.355),
+            (106.98, 103.2),
+            (109.18, 103.2),
+            (109.4, 103.42),
+            (109.4, 103.78),
+            (109.62, 104.0),
+            (109.98, 104.0),
+            (110.2, 104.22),
+            (110.2, 104.56),
+            (110.43, 104.79),
+            (110.99, 104.79),
+            (111.046447, 104.846447),
+        ),
+        path(
+            125000,
+            (104.135, 100.165),
+            (104.135, 100.355),
+            (106.97, 103.19),
+            (109.17, 103.19),
+            (109.39, 103.41),
+            (109.39, 103.79),
+            (109.61, 104.01),
+            (109.99, 104.01),
+            (110.21, 104.23),
+            (110.21, 104.57),
+            (110.43, 104.79),
+            (110.99, 104.79),
+            (111.046447, 104.846447),
+        ),
+    )
+    # Keep the long parallel pair at 0.325 mm pitch. Change the end
+    # diagonals as a pair to clear the key notch without introducing skew.
+    change(
+        "/REFCLK_N",
+        pcb.B_Cu,
+        path(
+            125000,
+            (107.2, 115.7),
+            (107.4375, 115.9375),
+            (107.4375, 116.134119),
+            (107.690881, 116.3875),
+            (116.4125, 116.3875),
+            (116.675, 116.65),
+            (117.4, 116.65),
+        ),
+        path(
+            125000,
+            (107.2, 115.7),
+            (107.4175, 115.9175),
+            (107.4175, 116.14262),
+            (107.64588, 116.371),
+            (116.4125, 116.371),
+            (116.6915, 116.65),
+            (117.4, 116.65),
+        ),
+    )
+    change(
+        "/REFCLK_P",
+        pcb.B_Cu,
+        path(
+            125000,
+            (108, 115.7),
+            (107.7625, 115.9375),
+            (107.7625, 115.9995),
+            (107.8255, 116.0625),
+            (116.5375, 116.0625),
+            (116.6, 116.0),
+            (116.6, 115.85),
+        ),
+        path(
+            125000,
+            (108, 115.7),
+            (107.7425, 115.9575),
+            (107.7425, 116.008),
+            (107.7805, 116.046),
+            (116.549044, 116.046),
+            (116.6, 115.995044),
+            (116.6, 115.85),
+        ),
+    )
+    # Both continuous planes use 0.140 mm net separation, with 0.150 mm
+    # minimum pour width. Do not modify any keepout or the drill rules.
+    removed = 0
+    retained = set()
+    for z in list(b.Zones()):
+        if z.GetNetname() == "GND" and z.GetLayer() in (pcb.In1_Cu, pcb.In6_Cu):
+            if z.GetIsRuleArea():
+                continue
+            if z.GetAssignedPriority() == 0:
+                assert z.GetMinThickness() == 150000
+                z.SetLocalClearance(140000)
+                retained.add(z.GetLayer())
+            else:
+                b.Delete(z)
+                removed += 1
+    assert removed == 32 and retained == {pcb.In1_Cu, pcb.In6_Cu}
 
 
 def stage(root, cli):
@@ -672,7 +885,8 @@ def stage(root, cli):
     route(b)
     refine_references(b)
     kelvin_paths(b)
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1c - switched slot")
+    reference_margins(b)
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1d - switched slot")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)

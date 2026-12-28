@@ -17,19 +17,19 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>E.1c 열 차단 설정과 X61 측정점, 저장된 PCB 동박과 귀환 경로를 검토합니다. 접합 온도와 EMC는 시제품에서 확인합니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="#a3-ntc-thermal">A3 NTC 초도 열 시험</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
+<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>E.1d 열 차단 설정과 X61 측정점, 저장된 PCB 동박과 귀환 경로를 검토합니다. 접합 온도와 EMC는 시제품에서 확인합니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="#a3-ntc-thermal">A3 NTC 초도 열 시험</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
 <section class="section panel" id="a3-u32-input-loop"><h2>U32 외부 USB 전원 입력 루프</h2><p>입력 루프의 PCB 투영 면적은 2.585 → 2.105 mm²입니다. C132의 접지 귀환선은 0.42 mm로 넓혔고, 네 비아에 수직으로 인출했습니다. <a href="a3-direct-monitor/a3-u32-return-comparison.png">같은 배율의 B.Cu Gerber 전후</a> · <a href="../docs/data/a3-u32-input-loop.json">기하와 검증 수치</a></p></section>
 <main>
 <section class="panel textpanel" id="p2e-thermal" aria-labelledby="p2e-thermal-title">
-<h2 id="p2e-thermal-title">E.1c · X61 WWAN 시험판의 열 보호</h2>
+<h2 id="p2e-thermal-title">E.1d · X61 WWAN 시험판의 열 보호</h2>
 <p><a href="#geometry-title">동박 지도와 기준면 공백 확대</a> · <a href="../docs/emi-noise-layout.md">검토 기록</a> · <a href="index.html#p2e">카드와 지그 검토</a></p>
-<p><strong>실측 전 · 제작 보류</strong>　기본 R173은 57.6 kΩ, R174는 10 kΩ입니다. 동박 전압차와 납땜 오차를 포함해 E.1c에서 사용할 여유를 다시 계산했습니다. 아래의 초도 견적판 표와 구분해 사용하세요.</p>
+<p><strong>실측 전 · 제작 보류</strong>　기본 R173은 57.6 kΩ, R174는 10 kΩ입니다. 동박 전압차와 납땜 오차를 포함해 E.1d에서 사용할 여유를 다시 계산했습니다. 아래의 초도 견적판 표와 구분해 사용하세요.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">R173</th><th scope="col">명목 차단 / 복귀</th><th scope="col">정상 TH1 상한</th><th scope="col">접합 목표 75°C까지 열 여유</th></tr></thead>
 <tbody><tr><td>49.9 kΩ · 조기</td><td>56.1 / 46.0°C</td><td>52.45°C 미만</td><td>16.30°C</td></tr>
 <tr><td>57.6 kΩ · 기본</td><td>59.8 / 49.8°C</td><td>55.90°C 미만</td><td>12.35°C</td></tr>
 <tr><td>71.5 kΩ · 지연</td><td>65.6 / 55.5°C</td><td>61.15°C 미만</td><td>6.15°C</td></tr></tbody></table></div>
 <p>차단 시 접합과 TH1의 온도차, 차단 후 추가 상승과 오차의 합이 열 여유 안에 있어야 합니다. 전원 방전용 2.87 kΩ과 499 Ω 실장은 두 부품을 함께 바꾸는 별도 시험입니다.</p>
-<p><a href="index.html#a3-r173">E.1c 온도 계산</a> · <a href="index.html#e-cycle">재기동 시간과 전류</a> · <a href="../docs/manufacturing/a3-p2e-limits.md">조립과 계측</a></p>
+<p><a href="index.html#a3-r173">E.1d 온도 계산</a> · <a href="index.html#e-cycle">재기동 시간과 전류</a> · <a href="../docs/manufacturing/a3-p2e-limits.md">조립과 계측</a></p>
 </section>
 <section class="panel textpanel" id="a3-ntc-thermal" aria-labelledby="ntc-thermal-title">
 <h2 id="ntc-thermal-title">A3 NTC 초도판의 열 차단과 복귀</h2>
@@ -73,15 +73,33 @@
 <p>별도 8층 시험에서 SERDES AUX 2.5 V 감시선을 연결했습니다. 형상 DRC 0건과 미연결 3건을 확인했습니다. In4 IO 전원 구리 손실 29.166 mm²를 검토 자료에 표시했습니다. <a href="a3-direct-monitor/serdes-aux-routing-trial.png">배선층과 IO 구리 확대</a> · <a href="a3-direct-monitor/A3-SERDES-AUX-routing-trial-REVIEW-ONLY.zip">SERDES AUX 시험 PCB와 증빙</a></p>
 </section>
 <section class="section panel textpanel" aria-labelledby="pdn-title"><h2 id="pdn-title">A3 전원 노이즈와 부하 해제</h2><p><a href="../docs/card-serdes-compact-filter.md">8층 120 Ω 필터의 전압·노이즈 비교</a> · <a href="a3-compact-filter/A3-compact-filter-TX-bypass-review.zip">TX 바이패스 KiCad·3D·CAM</a> · <a href="../docs/card-serdes-filter-qualification.md">필터 후보와 시험 조건</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-filter-release.png">부하 해제 파형 확대</a></p><p>120 Ω 비드와 100 µF 폴리머 감쇠안을 비교했습니다. 새 연결의 저항과 인덕턴스를 넣어 전압 여유를 계산했고, 전면 후보 세 곳의 동박 충돌을 KiCad에서 확인했습니다. <a href="../docs/card-serdes-damper-review.md">전압 여유와 배치 검증</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-damper-placement-conflicts.svg">동박 충돌 확대</a> · <a href="assets/schematic/detail/candidate-polymer-filters.png">감쇠 회로 Sheet 5</a></p><p><a href="../hardware/a3_damper_fixture/README.md">외부 감쇠 시험 PCB와 계측 방법</a> · <a href="a3-damper-fixture/assembly.png">조립 3D</a> · <a href="a3-damper-fixture/a3-damper-fixture-cam.zip">시험 PCB Gerber·드릴·BOM</a></p><p><a href="../docs/card-core-monitor-candidate.md">저전압 감시 회로 검증</a> · <a href="../docs/card-core-monitor-placement.md">8층 배치·켈빈 배선 시험</a> · <a href="a3-monitor-placement/A3-monitor-placement-review.zip">KiCad·3D·CAM 발췌</a> · <a href="a3-monitor-placement/tx-bypass-impedance.png">C161 임피던스</a> · <a href="assets/schematic/detail/candidate-power-sense-main.png">후보 Sheet 14</a> · <a href="assets/schematic/detail/candidate-power-sense-analog.png">후보 Sheet 15</a></p></section>
-<section aria-labelledby="geometry-title"><h2 id="geometry-title">E.1c · PCB 좌표에서 보는 노이즈 경로</h2>
-<p>77개 중 6개는 인출부를 제외하면 검사할 중심선이 없습니다. 나머지 71개의 중심선 공백은 0 mm입니다. 선폭을 반영하면 인접 접지면 26곳과 비인접층 투영 1곳에서 가장자리가 일부 벗어납니다. AUX 감지선의 중심과 접지면 경계 간 최소 거리는 1.5 µm입니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
+<section aria-labelledby="geometry-title"><h2 id="geometry-title">E.1d · PCB 좌표에서 보는 노이즈 경로</h2>
+<p>77개 중 6개는 인출부를 제외하면 검사할 중심선이 없습니다. 나머지 71개의 중심선 공백은 0 mm입니다. 이전의 27개 구간에서 보이던 선폭 가장자리 공백도 해소했습니다. 비인접층 투영 두 곳에서는 중간 층의 영향을 따로 검토해야 합니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
 <p><a href="a3-ntc-push-pull/A3-P2E-planes.svg">배선 전후와 PCIe 송신부 확대</a> · <a href="../docs/data/a3-p2e-planes.json">거버와 KiCad 대조 수치</a> · <a href="../docs/emi-noise-layout.md">변경점과 실물 시험</a></p>
-<h3>배선 가장자리 검토</h3><p class="sectionlead">항목을 선택하면 해당 층의 가장 큰 공백을 확대합니다. 단위는 이 층에서 기준면 밖에 놓인 배선의 총면적입니다. 분홍색은 실제 거버에서 계산한 영역입니다. 작은 영역은 보이도록 테두리를 덧그렸습니다. 신호 비아 주변 반경 0.55 mm와 PCIe·REFCLK의 접점 인출부를 제외했습니다.</p>
+<p class="sectionlead">드릴 가공 후의 거버를 기준으로 계산했습니다.  신호 비아 주변 반경 0.55 mm와 PCIe·REFCLK의 접점 인출부를 제외했습니다.</p>
 <div id="risk-focus" class="controls" style="margin:8px 0 14px;flex-wrap:wrap"></div>
+<article id="via-audit" class="panel" style="margin:14px 0;padding:16px">
+<h3>비아 645개 · 드릴 보정 후 남는 구리 폭</h3>
+<p>슬롯 전원 제어용 비아 3개의 랜드 지름을 0.40 mm에서 0.44 mm로 키웠습니다. 구멍은 0.20 mm로 유지했습니다. <a href="https://www.pcbway.com/advanced-pcb-capabilities.html">PCBWay 공개 사양</a>의 3 mil을 기준으로 비교합니다. 가정한 공구 보정과 추가 손실은 업체 보증치가 아닙니다.</p>
+<div class="controls" style="flex-wrap:wrap">
+<label>공구 지름 증가 <select id="via-tool"><option>32</option><option selected>40</option><option>50</option></select> µm</label>
+<label>추가 반경 손실 <select id="via-loss"><option>0</option><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select> µm</label>
+</div>
+<p aria-live="polite" style="margin:10px 0"><strong id="via-count"></strong></p>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<svg viewBox="0 0 180 152" width="180" height="152" role="img" aria-label="잔여 링과 3 mil 비교. 동심원으로 환산한 단면 투영">
+<circle id="via-body" cx="90" cy="76" r="72" fill="#cf8543"/>
+<circle id="via-limit" cx="90" cy="76" r="70" fill="none" stroke="#132e42" stroke-width="1.5" stroke-dasharray="3 2"/>
+<circle id="via-hole" cx="90" cy="76" r="45" fill="#f5f7f9"/>
+<text id="via-min" x="90" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="#122d40"></text>
+</svg>
+<div style="flex:1;min-width:185px"><p id="via-location"></p>
+<p class="small muted">갈색은 보정 후 가장 좁은 링을 동심원으로 환산한 폭입니다. 점선은 76.2 µm입니다. 드릴 파일의 중심 좌표 차이를 먼저 반영한 뒤 공구 지름 증가량의 절반과 추가 반경 손실을 차감했습니다. 충전 및 도금 대상 186곳은 별도 공정 확인이 필요합니다.</p></div>
+</div></article>
 <article id="reg-audit" class="panel" style="margin:14px 0;padding:16px">
 <h3>층간 정렬 여유</h3>
-<p>인접층 69개 중 5개는 카드 접점 경계에 닿습니다. 나머지 64개에서 접지면을 어느 방향으로든 아래 거리만큼 옮길 때 배선 중심이 경계에 닿을 수 있는 구간을 표시합니다. 구간별 최악 방향은 서로 다릅니다. 제조사 허용치나 불량률을 뜻하지 않습니다.</p>
-<div class="controls" style="flex-wrap:wrap"><label>가정한 이동 거리 <select id="reg-shift"><option>0</option><option>10</option><option selected>25</option><option>50</option><option>75</option></select> µm</label><strong id="reg-count" aria-live="polite"></strong></div>
+<p>인접층 69개 중 5개는 카드 접점 경계에 닿습니다. 나머지 64개에서 각 구간에 가장 불리한 방향으로 접지면이 이동한다고 가정합니다. 설정한 거리 안에서 접지면 경계에 닿을 수 있는 구간을 표시합니다. 모두 동시에 발생한다는 뜻은 아닙니다. 제조사 허용치와 실제 불량률은 별도 확인이 필요합니다.</p>
+<div class="controls" style="flex-wrap:wrap"><label>판정 위치 <select id="reg-metric"><option value="edge">배선 가장자리</option><option value="center">배선 중심</option></select></label><label>가정한 이동 거리 <select id="reg-shift"><option>0</option><option>10</option><option selected>25</option><option>50</option><option>75</option></select> µm</label><strong id="reg-count" aria-live="polite"></strong></div>
 <div id="reg-targets" class="controls" style="flex-wrap:wrap;margin-top:8px"></div><p class="muted small" id="reg-detail"></p>
 <details><summary>집계에서 분리한 13개 구간</summary><div id="reg-skip"></div></details>
 </article>
@@ -176,8 +194,9 @@ const initialView=[...view],show={switching:true,sensitive:true,ground:true,plan
 function pathData(g){if(!g)return'';const line=(a,close)=>a.length?`M${a.map(p=>p.join(',')).join('L')}${close?'Z':''}`:'';switch(g.type){case'Polygon':return g.coordinates.map(r=>line(r,true)).join('');case'MultiPolygon':return g.coordinates.flatMap(p=>p.map(r=>line(r,true))).join('');case'LineString':return line(g.coordinates,false);case'MultiLineString':return g.coordinates.map(r=>line(r,false)).join('');case'GeometryCollection':return g.geometries.map(pathData).join('');default:return'';}}
 function shape(parent,g,attrs){const d=pathData(g);if(!d)return null;const q=create('path',{d,'fill-rule':'evenodd',...attrs});parent.append(q);return q;}
 function activate(q,title,fn){q.classList.add('geometry-hit');q.setAttribute('tabindex','0');q.setAttribute('role','button');q.setAttribute('aria-label',title);q.append(create('title',{},title));q.addEventListener('click',ev=>{ev.stopPropagation();fn()});q.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();fn()}});}
-function choose(kind,index,changeLayer=true){selection={kind,index};const r=kind==='switch'?E.switching_nodes[index]:kind==='ground'?E.local_ground_returns[index]:kind==='sensitive'?O.sensitive_copper[index]:O.component_centers[index];if(changeLayer)layer=kind==='switch'?r.layers[0].layer:r.layer;renderBoard();renderSelection();}
-function highlight(q,selected){if(selected){q.setAttribute('stroke','#093652');q.setAttribute('stroke-width','.13');}}
+let regPoint=null;
+function choose(kind,index,changeLayer=true){regPoint=null;selection={kind,index};const r=kind==='switch'?E.switching_nodes[index]:kind==='ground'?E.local_ground_returns[index]:kind==='sensitive'?O.sensitive_copper[index]:O.component_centers[index];if(changeLayer)layer=kind==='switch'?r.layers[0].layer:r.layer;renderBoard();renderSelection();}
+function highlight(q,selected){if(selected){q.setAttribute('stroke','#093652');q.setAttribute('stroke-width',regPoint?'.004':'.13');}}
 function renderBoard(){
  const selected=selection.kind==='sensitive'?O.sensitive_copper[selection.index]:null;
  for(const b of document.querySelectorAll('#risk-focus button'))b.setAttribute('aria-pressed',String(!!selected&&selected.net===b.dataset.gap&&layer===b.dataset.side));
@@ -187,9 +206,14 @@ if(show.plane&&plane)shape(svg,plane.geometry,{fill:'#dcebe2',stroke:'none'});
 if(show.sensitive)O.sensitive_copper.forEach((r,i)=>{if(r.layer!==layer)return;const q=shape(svg,r.geometry,{fill:colors[r.group]||'#7c8490','fill-opacity':'.82',stroke:'none'});if(q){highlight(q,selection.kind==='sensitive'&&selection.index===i);activate(q,`${r.net}, ${r.track_count}개 track`,()=>choose('sensitive',i,false));}});
 if(show.switching)E.switching_nodes.forEach((r,i)=>r.layers.filter(x=>x.layer===layer).forEach(s=>{const q=shape(svg,s.geometry,{fill:'#df653c',stroke:'#b3401e','stroke-width':'.035'});highlight(q,selection.kind==='switch'&&selection.index===i);activate(q,`${r.net}, ${n(s.copper_area_mm2)} 제곱밀리미터`,()=>choose('switch',i,false));}));
 if(show.ground)E.local_ground_returns.forEach((r,i)=>{if(r.layer!==layer)return;const a=r.pad_mm,p=r.track_path_to_connected_plane_via,g=create('g');if(p){shape(g,{type:'LineString',coordinates:p.points_mm},{fill:'none',stroke:'#228268','stroke-width':Math.max(.15,p.minimum_track_width_mm||.15),'stroke-linecap':'round','stroke-linejoin':'round'});g.append(create('circle',{cx:p.end_mm[0],cy:p.end_mm[1],r:.23,fill:'#fff',stroke:'#228268','stroke-width':'.12'}));}else{g.append(create('path',{d:`M${a[0]-.34},${a[1]-.34}l.68,.68m-.68,0l.68,-.68`,stroke:'#b23e2d','stroke-width':'.15',fill:'none'}));}g.append(create('circle',{cx:a[0],cy:a[1],r:.53,fill:'transparent',stroke:selection.kind==='ground'&&selection.index===i?'#093652':'none','stroke-width':'.09'}));activate(g,`${r.ref}.${r.pin} GND, ${p?n(p.length_mm)+'mm':'경로 미해결'}`,()=>choose('ground',i,false));svg.append(g);});
-O.component_centers.filter(r=>r.layer===layer).forEach(r=>{const i=O.component_centers.indexOf(r),[x,y]=r.position_mm,g=create('g');g.append(create('circle',{cx:x,cy:y,r:.14,fill:'#304e63'}));g.append(create('text',{x:x+.4,y:y-.35,'font-size':'.8',fill:'#233e50','paint-order':'stroke',stroke:'white','stroke-width':'.18'},r.ref));activate(g,`${r.ref} ${r.value}`,()=>choose('component',i,false));svg.append(g)});
+if(!regPoint||regPoint.layer!==layer)O.component_centers.filter(r=>r.layer===layer).forEach(r=>{const i=O.component_centers.indexOf(r),[x,y]=r.position_mm,g=create('g');g.append(create('circle',{cx:x,cy:y,r:.14,fill:'#304e63'}));g.append(create('text',{x:x+.4,y:y-.35,'font-size':'.8',fill:'#233e50','paint-order':'stroke',stroke:'white','stroke-width':'.18'},r.ref));activate(g,`${r.ref} ${r.value}`,()=>choose('component',i,false));svg.append(g)});
 if(show.sensitive&&show.plane&&selection.kind==="sensitive"){
  const target=O.sensitive_copper[selection.index];
+ if(regPoint&&regPoint.layer===layer&&target.net===regPoint.net){
+  const {x,y,dx,dy}=regPoint;
+  svg.append(create('line',{x1:x,y1:y,x2:x-dx/1000,y2:y-dy/1000,stroke:'#dc0045','stroke-width':'.006','pointer-events':'none'}));
+  svg.append(create('circle',{cx:x,cy:y,r:.062,stroke:'#dc0045','stroke-width':'.009',fill:'none','pointer-events':'none',id:'reg-marker'}));
+ }
  const edge=(E.edge_checks||[]).find(r=>r.net===target.net&&r.layer+'.Cu'===layer);
  if(edge)shape(svg,edge.outside_geometry,{fill:"#fc3765",stroke:"#c70049","stroke-width":".018","pointer-events":"none",class:"edge-region"});
  const row=E.sensitive_reference_plane_windows.find(r=>r.signal_layer===layer&&r.net===target.net);
@@ -218,6 +242,20 @@ $('stack-note').textContent=S.note;
 $('layer-controls').innerHTML=S.display_layers.map(name=>`<button data-layer="${esc(name)}" aria-pressed="${name===layer}">${esc(name==='F.Cu'?'F · 앞면':name==='B.Cu'?'B · 뒷면':name.replace('.Cu',''))}</button>`).join('');
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{layer=b.dataset.layer;renderBoard()}));document.querySelectorAll('[data-show]').forEach(c=>c.addEventListener('change',()=>{show[c.dataset.show]=c.checked;renderBoard()}));$('zoom-in').onclick=()=>zoom(.75);$('zoom-out').onclick=()=>zoom(1.333333);$('zoom-reset').onclick=()=>{view=[...initialView];renderBoard()};
 $('zoom-selection').onclick=()=>{let cx,cy;const r=selection.kind==='switch'?E.switching_nodes[selection.index]:selection.kind==='ground'?E.local_ground_returns[selection.index]:selection.kind==='sensitive'?O.sensitive_copper[selection.index]:O.component_centers[selection.index];if(selection.kind==='switch'){const q=r.layers.find(s=>s.layer===layer)||r.layers[0];cx=(q.copper_bounds_mm[0]+q.copper_bounds_mm[2])/2;cy=(q.copper_bounds_mm[1]+q.copper_bounds_mm[3])/2;layer=q.layer;}else if(selection.kind==='ground'){[cx,cy]=r.pad_mm;layer=r.layer;}else if(selection.kind==='component'){[cx,cy]=r.position_mm;layer=r.layer;}else{const all=[];const collect=g=>{if(g.type==='GeometryCollection')g.geometries.forEach(collect);else{const walk=q=>{if(typeof q[0]==='number')all.push(q);else q.forEach(walk)};walk(g.coordinates)}};collect(r.geometry);cx=(Math.min(...all.map(p=>p[0]))+Math.max(...all.map(p=>p[0])))/2;cy=(Math.min(...all.map(p=>p[1]))+Math.max(...all.map(p=>p[1])))/2;layer=r.layer;}const w=12,h=w*initialView[3]/initialView[2];view=[cx-w/2,cy-h/2,w,h];renderBoard();};
+function viaReview(){
+ const tool=Number($('via-tool').value),loss=Number($('via-loss').value),r=E.via_screen[tool];
+ const ring=r.minimum-loss,nfail=r.losses[loss],delta=ring-76.2;
+ $('via-count').textContent='3 mil 미만 '+nfail+' / 645개 · 최소 여유 '+(delta>=0?'+':'')+delta.toFixed(2)+' µm';
+ $('via-count').style.color=nfail?'#992b17':'#174965';
+ $('via-location').textContent='최소 링 위치는 '+r.net+' 비아 X '+r.x.toFixed(4)+' / Y '+r.y.toFixed(4)+' mm입니다. 이 공구에서 전체 비아 홀과 다른 넷 동박 사이의 최소 간격은 추가 손실 적용 전 '+r.gap.toFixed(2)+' µm입니다.';
+ const inner=(r.hole_um+tool)/2,scale=68/(inner+Math.max(ring,76.2));
+ $('via-limit').setAttribute('r',(inner+76.2)*scale);
+ $('via-hole').setAttribute('r',inner*scale);
+ $('via-body').setAttribute('r',(inner+ring)*scale);
+ $('via-min').textContent=ring.toFixed(2)+' µm';
+}
+$('via-audit').hidden=!E.via_screen;
+if(E.via_screen){$('via-loss').onchange=$('via-tool').onchange=viaReview;viaReview();}
 const reg=E.registration||[];
 $('reg-audit').hidden=!reg.length;
 const regFocus=reg.filter(r=>r.status==='interior'&&r.kind==='adjacent_ground');
@@ -228,19 +266,22 @@ for(const [label,rows] of [
  const text=document.createElement('p');text.textContent=label+' · '+rows.map(r=>r.net+' ('+r.layer+')').join(', ');$('reg-skip').append(text);
 }
 function screenRegistration(){
- const radius=Number($('reg-shift').value),risks=regFocus.filter(r=>r.center_um<=radius);
+ if(regPoint){regPoint=null;renderBoard();}
+ const center=$('reg-metric').value==='center',metric=r=>center?r.center_um:r.edge_um;
+ const radius=Number($('reg-shift').value),risks=regFocus.filter(r=>metric(r)<=radius).sort((a,b)=>metric(a)-metric(b));
  $('reg-count').textContent=risks.length+' / '+regFocus.length+'개 구간';
  $('reg-targets').replaceChildren();
- $('reg-detail').textContent=risks.length?'구간을 누르면 접지면 경계와 가장 가까운 배선 중심을 확대합니다.':'선택한 거리 안에 들어오는 내부 구간이 없습니다.';
+ $('reg-detail').textContent=risks.length?'구간을 누르면 선택한 지점을 빨간 원으로 표시합니다. 원 안의 선은 접지면 경계까지의 거리입니다.':'선택한 거리 안에 들어오는 내부 구간이 없습니다.';
  for(const r of risks){
   const b=document.createElement('button');
   b.style.cssText='max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:13px';
-  b.textContent=r.net+' · '+r.layer+' · '+r.center_um.toFixed(2)+' µm';
+  b.textContent=r.net+' · '+r.layer+' · '+metric(r).toFixed(2)+' µm';
   b.onclick=()=>{
    const i=O.sensitive_copper.findIndex(c=>c.net===r.net&&c.layer===r.layer+'.Cu');
    for(const k of ['sensitive','plane']){show[k]=true;document.querySelector('[data-show="'+k+'"]').checked=true;}
    choose('sensitive',i);
-   const [x,y]=r.at_mm,[dx,dy]=r.plane_shift_to_touch_um,w=1.8,h=w*initialView[3]/initialView[2];
+   const [x,y]=center?r.at_mm:r.edge_at_mm,[dx,dy]=center?r.plane_shift_to_touch_um:r.edge_plane_shift_to_touch_um,w=1.4,h=w*initialView[3]/initialView[2];
+   regPoint={layer,net:r.net,x,y,dx,dy};
    view=[x-w/2,y-h/2,w,h];renderBoard();
    $('reg-detail').textContent=r.net+' · X '+x.toFixed(4)+' / Y '+y.toFixed(4)+' mm · '+r.plane+'.Cu 이동 시 ΔX '+dx.toFixed(2)+' / ΔY '+dy.toFixed(2)+' µm에서 접촉';
    for(const btn of $('reg-targets').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn===b));
@@ -248,7 +289,7 @@ function screenRegistration(){
   $('reg-targets').append(b);
  }
 }
-$('reg-shift').onchange=screenRegistration;
+$('reg-shift').onchange=$('reg-metric').onchange=screenRegistration;
 screenRegistration();
 const hotspots=E.sensitive_reference_plane_windows.filter(r=>r.centerline_gap_outside_explicit_launches_mm>.00001);
 function largestOutside(g){
@@ -276,6 +317,7 @@ for(const r of hotspots.concat((E.edge_checks||[]).map(t=>({...t,signal_layer:t.
  };
  $('risk-focus').append(button);
 }
+if(!$('risk-focus').childElementCount)$('risk-focus').remove();
 let drag=null;const svg=$('board');svg.addEventListener('pointerdown',e=>{if(e.target.closest('.geometry-hit'))return;drag={x:e.clientX,y:e.clientY,view:[...view]};svg.setPointerCapture(e.pointerId)});svg.addEventListener('pointermove',e=>{if(!drag)return;const r=svg.getBoundingClientRect(),scale=Math.min(r.width/drag.view[2],r.height/drag.view[3]);view=[drag.view[0]-(e.clientX-drag.x)/scale,drag.view[1]-(e.clientY-drag.y)/scale,drag.view[2],drag.view[3]];svg.setAttribute('viewBox',view.join(' '))});svg.addEventListener('pointerup',()=>drag=null);svg.addEventListener('pointercancel',()=>drag=null);svg.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoom(.75)}else if(e.key==='-'){e.preventDefault();zoom(1.333333)}else if(e.key==='Home'){e.preventDefault();view=[...initialView];renderBoard()}else if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();view[0]+=(e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0)*view[2]/12;view[1]+=(e.key==='ArrowUp'?-1:e.key==='ArrowDown'?1:0)*view[3]/12;renderBoard()}});
 const missingGround=E.local_ground_returns.filter(r=>!r.track_path_to_connected_plane_via),untraced=E.sensitive_nets_without_tracks,unresolvedCcs=E.connector_to_esd_paths.filter(r=>!r.path),gaps=E.sensitive_reference_plane_windows.filter(r=>r.reference_relationship==='adjacent_ground').reduce((s,r)=>s+r.centerline_gap_outside_explicit_launches_mm,0),projectionGaps=E.sensitive_reference_plane_windows.filter(r=>r.reference_relationship==='nonadjacent_ground_projection').reduce((s,r)=>s+r.centerline_gap_outside_explicit_launches_mm,0);
 $('freshness').innerHTML=`<p><strong>${V.sameBoardAtBuild?'표시된 KiCad PCB에서 동박과 귀환 경로를 계산했습니다.':V.candidateFromCurrentPlacement?'현재 PCB 배치에서 생성한 배선 후보의 기하 측정입니다.':'이전 PCB의 구리와 귀환 경로를 측정한 기록입니다.'}</strong> ${V.sameBoardAtBuild?'EMC와 열 성능은 실물 시험에서 확인합니다.':'현행 A3의 검토 ZIP은 아래에서 열 수 있습니다.'}</p><p class="small">풋프린트 ${E.counts.footprints}개(미실장 포함) · 배선 ${E.counts.tracks}개 · 비아 ${E.counts.vias}개 · 이전 기준판 열 계산 rev.${T.calculation_revision}</p>`;

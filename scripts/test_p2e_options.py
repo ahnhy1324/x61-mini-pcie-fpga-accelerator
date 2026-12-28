@@ -49,8 +49,8 @@ class Thermal(unittest.TestCase):
             r = json.loads(z.read("Checks/R173-49k9.json"))
             self.assertEqual(r["model"]["corners"], 131072)
             self.assertEqual(r["changed"], ["R173"])
-            for ohms in (b"49.9",b"57.6",b"71.5"):
-                self.assertIn(ohms,z.read("Rework/R173-location.svg"))
+            for ohms in (b"49.9", b"57.6", b"71.5"):
+                self.assertIn(ohms, z.read("Rework/R173-location.svg"))
             early, late = map(float, PROFILES["p2e_49k9"])
             self.assertGreater(r["model"]["temperatures"]["hot_off"]["min_C"], early)
             self.assertLess(r["model"]["temperatures"]["hot_off"]["max_C"], late)
@@ -162,13 +162,44 @@ class Thermal(unittest.TestCase):
         self.assertEqual(raw, (ROOT / "docs/data/a3-p2e-planes.json").read_bytes())
         self.assertEqual(diagram, (CARD.parent / "A3-P2E-planes.svg").read_bytes())
         d = json.loads(raw)
-        self.assertEqual(d["layout"], "E.1c")
+        self.assertEqual(d["layout"], "E.1d")
         rows = d["windows"]
         self.assertEqual(len({(r["net"], r["layer"], r["plane"]) for r in rows}), 77)
         self.assertFalse(any(r["CAM_mm"] or r["KiCad_mm"] for r in rows))
         edges = [r for r in rows if r["projected_trace_gap_mm2"] > 0]
         self.assertEqual(len(edges), d["edge_windows"])
-        self.assertEqual(sum(r["kind"] == "adjacent_ground" for r in edges), 26)
+        self.assertEqual(edges, [])
+        self.assertEqual(set(d["plane_clearance"]), {"In1", "In6"})
+        for plane in d["plane_clearance"].values():
+            self.assertEqual(plane["foreign_vias"], 477)
+            self.assertGreaterEqual(plane["min_land_mm"], 0.125)
+            self.assertGreaterEqual(plane["min_hole_mm"], 0.21)
+            self.assertAlmostEqual(plane["min_hole_mm"] - 0.02, plane["plus40_diameter_min_hole_mm"])
+        self.assertEqual(set(d["additional_details"]), {"KELVIN_SERDES_2V5", "CT_U20_1", "REFCLK_N"})
+        for a, b in d["additional_details"].values():
+            self.assertGreater(a["projected_trace_gap_mm2"], 0)
+            self.assertEqual(b["projected_trace_gap_mm2"], 0)
+            self.assertGreater(b["edge_margin_mm"], 0.010)
+        with ZipFile(CARD) as z:
+            cam = json.loads(z.read("Checks/CAM.json"))
+        self.assertEqual(cam["refclk"]["changed_segments"], 12)
+        self.assertAlmostEqual(cam["refclk"]["min_back_gap_mm"], 0.20)
+        self.assertLess(cam["refclk"]["skew_mm"], 0.00001)
+        self.assertEqual(cam["high_speed_items_unchanged"], 176)
+        with ZipFile(CARD) as z:
+            vias = list(csv.DictReader(io.StringIO(z.read("Checks/RAMP-vias.csv").decode())))
+        self.assertEqual(len(vias), 645)
+        gate = [v for v in vias if v["net"] in ("SLOT_1V5", "CARD_RUN")]
+        self.assertEqual(len(gate), 3)
+        for v in gate:
+            self.assertAlmostEqual(float(v["minimum inner land mm"]), 0.44)
+            self.assertAlmostEqual(float(v["minimum outer land mm"]), 0.44)
+            self.assertAlmostEqual(float(v["design d mm"]), 0.20)
+        for tool in (32, 40, 50):
+            minimum = min(float(v[f"ring + {tool}um"]) for v in vias) * 1000 - 20
+            self.assertAlmostEqual(minimum, cam["tool"][str(tool)]["ring_um"], delta=0.0001)
+            if tool <= 40:
+                self.assertGreaterEqual(minimum, 76.2)
         for r in rows:
             self.assertEqual(bool(r["outside_geometry"]), r["projected_trace_gap_mm2"] > 0)
         self.assertEqual(len(d["changes"]), 7)
@@ -178,10 +209,11 @@ class Thermal(unittest.TestCase):
             self.assertEqual(a["width_mm"], b["width_mm"])
         aux = d["changes"]["KELVIN_AUX_2V5"][1]
         self.assertEqual(aux["width_mm"], [0.1016, 0.125])
-        self.assertAlmostEqual(aux["gap_to_plane_boundary_mm"], 0.0015)
-        self.assertGreater(aux["projected_trace_gap_mm2"], 0.026)
+        self.assertAlmostEqual(aux["gap_to_plane_boundary_mm"], 0.0615)
+        self.assertAlmostEqual(aux["edge_margin_mm"], 0.0107)
         before, after = d["tx_escape"]
-        self.assertEqual(before, after)
+        self.assertEqual(before["track_mm"], after["track_mm"])
+        self.assertGreater(after["edge_margin_mm"], before["edge_margin_mm"])
         self.assertEqual(after["projected_trace_gap_mm2"], 0)
 
     def test_registration_mask_and_shift(self):
@@ -201,7 +233,16 @@ class Thermal(unittest.TestCase):
         for r in inside:
             self.assertAlmostEqual(math.hypot(*r["plane_shift_to_touch_um"]), r["center_um"], delta=0.0002)
             self.assertLessEqual(r["edge_um"], r["center_um"])
-        self.assertEqual([sum(r["center_um"] <= n for r in inside) for n in (0,10,25,50,75)], [0,3,9,15,24])
+            self.assertEqual(len(r["edge_at_mm"]), 2)
+            self.assertAlmostEqual(
+                math.hypot(*r["edge_plane_shift_to_touch_um"]), r["edge_um"], delta=0.0002
+            )
+        self.assertEqual(
+            [sum(r["center_um"] <= n for r in inside) for n in (0, 10, 25, 50, 75)], [0, 0, 0, 0, 7]
+        )
+        self.assertEqual(
+            [sum(r["edge_um"] <= n for r in inside) for n in (0, 10, 25, 50, 75)], [0, 1, 11, 21, 26]
+        )
 
     def test_charge(self):
         with ZipFile(CARD) as z:
@@ -211,12 +252,12 @@ class Thermal(unittest.TestCase):
         self.assertEqual(len(d["results"]), 104)
         # Track the layout-specific regression separately from the 30 mV
         # J1.48 budget. The fine mesh includes the changed In1 ground return.
-        self.assertEqual(d["layout_revision"], "E.1c")
+        self.assertEqual(d["layout_revision"], "E.1d")
         loss, case = d["all_cases"]["sense_drop_mV"]["max"]
         self.assertEqual(case, "low_extra/U5+U46")
-        self.assertAlmostEqual(loss, 1.415565, places=6)
+        self.assertAlmostEqual(loss, 1.381476, places=6)
         trace_uV = d["meshes"]["fine"]["sense_trace_uV"]
-        self.assertAlmostEqual(trace_uV, 1.673386, places=6)
+        self.assertAlmostEqual(trace_uV, 1.661484, places=6)
         for name, r in d["results"].items():
             with self.subTest(name=name):
                 expected = r["ground_mV"] + trace_uV / 1000

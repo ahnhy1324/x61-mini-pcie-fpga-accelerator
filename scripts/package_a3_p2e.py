@@ -26,6 +26,31 @@ from package_a3_reset import extended_drc
 from stage_a3_p2e import CARD, EN, NC, NEW, R31, R185, REV, SEL, SLOT, models, stage
 
 
+def check_clock_change(old,b):
+    # Only B.Cu REFCLK traces may change. Vias, data lanes, USB and the
+    # AC-coupled clock should still be identical to D.2.
+    from shapely import LineString,union_all
+    before,after=high_speed(old),high_speed(b)
+    names=("/REFCLK_P","/REFCLK_N")
+    for delta in (before-after,after-before):
+        assert sum(delta.values())==12
+        assert all(t[0]=="track" and t[1] in names and t[2]==pcb.B_Cu and t[3]==125000 for t in delta)
+    lengths={}
+    legs=[]
+    for n in names:
+        tracks=[t for t in b.GetTracks() if t.GetNetname()==n and t.Type()==pcb.PCB_TRACE_T]
+        def segment(t):
+            return LineString([pcb.ToMM(t.GetStart()),pcb.ToMM(t.GetEnd())])
+        lengths[n]=sum(segment(t).length for t in tracks)
+        lines=[segment(t)for t in tracks if t.GetLayer()==pcb.B_Cu]
+        assert len(lines)==6
+        legs.append(union_all(lines))
+    gap=legs[0].distance(legs[1])-.125
+    skew=abs(lengths[names[0]]-lengths[names[1]])
+    assert abs(gap-.2)<1e-6 and skew<.001
+    return sum((before & after).values()),dict(lengths_mm=lengths,skew_mm=skew,min_back_gap_mm=gap,changed_segments=12)
+
+
 def inputs(root, cli):
     src = root / "Hardware/Card"
     b = pcb.LoadBoard(str(root / PCB))
@@ -109,7 +134,7 @@ def inputs(root, cli):
             for k in sorted(parts.keys() - cpl.keys())
         ]
     )
-    assert high_speed(old) == high_speed(b)
+    unchanged,clock=check_clock_change(old,b)
     assert b.GetCopperLayerCount() == 8
     assert not any(
         t.GetLayer() not in (pcb.F_Cu, pcb.B_Cu, pcb.In4_Cu) or round(pcb.ToMM(t.GetWidth()), 5) != 0.127
@@ -119,10 +144,11 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1c",
+        "layout_revision": "E.1d",
         "installed": len(cpl),
         "net_count": len(nets),
-        "high_speed_items_unchanged": sum(high_speed(b).values()),
+        "high_speed_items_unchanged": unchanged,
+        "refclk": clock,
         "routing": routing(b),
         "before": routing(old),
         "gates": {k: sorted(nets[k]) for k in (SEL, SLOT, EN, NC, NEW["D6"][2])},
@@ -134,6 +160,9 @@ def inputs(root, cli):
     }
     assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
     vip = drills(root, b, files, report, expected_vias=645)
+    # Check the assumed tool compensation and also report the +50 um case.
+    assert report["tool"]["40"]["ring_um"] >= 76.2
+    assert report["tool"]["40"]["gap_um"] >= 152.4
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     test = bare_board_test(files)
     del files["CAM/A3-60R.ipc"]

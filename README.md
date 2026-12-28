@@ -2,11 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**[P2E E.1c · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
+**[P2E E.1d · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
 
-[E.1c 거버 전후 비교](review/a3-ntc-push-pull/A3-P2E-planes.svg) · [접지면과 감지선 확대](review/environment.html#geometry-title) · [배선 변경과 남은 시험](docs/emi-noise-layout.md)
+[E.1d 거버 전후 비교](review/a3-ntc-push-pull/A3-P2E-planes.svg) · [접지면과 감지선 확대](review/environment.html#geometry-title) · [배선 변경과 남은 시험](docs/emi-noise-layout.md)
 
-E.1c는 E.1의 배선을 다듬은 개정판입니다. 8층을 유지하고 기준면 공백이 있던 7개 구간을 수정했습니다. 거버 77개 구간 중 6개는 인출부만 있고 나머지 71개에서 중심선 공백은 0 mm입니다. 선폭 가장자리까지 보면 27개 구간에 공백이 남습니다. E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
+E.1d는 8층을 유지하고 REFCLK와 감지선 경로, 두 접지면과 비아 랜드 3곳을 수정했습니다. 거버 77개 구간 중 인출부만 있는 6개를 제외한 71개에서 선폭 전체가 기준면 안에 들어옵니다. 접점 경계를 제외한 인접층 64개 구간의 가장자리 여유는 최소 7 µm입니다. [비아 가공 여유](review/environment.html#via-audit)와 [층간 정렬 영향](review/environment.html#reg-audit)을 확인하세요. E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
 
 [E.1 방전과 재기동 검증](docs/manufacturing/a3-p2e-cycle.md) · [시간·전류 비교](review/index.html#e-cycle) · [두 저항 시험 위치도](review/a3-ntc-push-pull/A3-P2E-pair.svg)
 
