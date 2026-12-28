@@ -162,7 +162,17 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
             assert len(vias) == 645 and sum(v["Type VII"] == "True" for v in vias) == 186
             evidence = json.loads(packaged_card.read("Checks/Drill-screen.json"))
             assert evidence == json.loads((ROOT / "docs/data/a3-p2e-drill.json").read_bytes())
-            assert evidence["layout"]=="E.1e" and evidence["via_flashes"]==5160
+            assert evidence["layout"]=="E.1f" and evidence["via_flashes"]==5160
+            inner_bytes = packaged_card.read("Checks/P2E-inner.csv")
+            assert inner_bytes == (ROOT / "docs/manufacturing/a3-p2e-inner.csv").read_bytes()
+            inner = {(float(p["CAM X mm"]), -float(p["CAM Y mm"])): p
+                     for p in csv.DictReader(io.StringIO(inner_bytes.decode()))}
+            assert len(inner) == 645
+            for v in evidence["records"]:
+                p = inner.pop(tuple(v["drill_mm"]))
+                assert p["net"] == v["net"] and float(p["design hole mm"]) == v["hole_mm"]
+                v["inner"] = [p["nearest inner"], p["foreign net"], float(p["gap +0um (mm)"]) * 1000]
+            assert not inner
             payload["emi"]["via_map"]=evidence
             drill = {}
             for tool in ("32", "40", "50"):
@@ -188,7 +198,7 @@ def build(emi_path, thermal_path, live_path, output, *, packaged=None):
         hits = [x for x in emi['sensitive_reference_plane_windows']
                 if x['centerline_gap_outside_explicit_launches_mm']>0]
         assert len(emi['sensitive_reference_plane_windows'])==77
-        assert not hits and not gaps and references["layout"]=="E.1e"
+        assert not hits and not gaps and references["layout"]=="E.1f"
         assert len(payload["emi"]["edge_checks"])==references["edge_windows"]==0
         nearest = emi['switch_to_sensitive_clearance'][0]
         assert (nearest['net1'],nearest['net2'],nearest['pin_gap_mm'],nearest['outside_body_clearance_mm']) == ('SW_U5','PG_AUX',.2,1.5)

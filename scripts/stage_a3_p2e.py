@@ -1,5 +1,6 @@
 """Hand place and route the P2E switched-slot prototype from the P2D D.2 artwork."""
 
+import json
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -75,7 +76,7 @@ def sheet(b, folder):
     path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
-        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1e - switched slot")
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1f - switched slot")
 
         def remove(prefix):
             return substitute(t, _expression(t, t.index(prefix)), "")
@@ -869,6 +870,38 @@ def reference_margins(b):
     assert removed == 32 and retained == {pcb.In1_Cu, pcb.In6_Cu}
 
 
+NO_PASTE = "R_0402_1005Metric_REFCLK_NoPaste"
+
+
+def refclk_dnp(b, folder):
+    """Keep the REFCLK hand-fit option clear of solder on a direct KiCad replot."""
+    src = Path(pcb.__file__).resolve().parents[3] / "share/kicad/footprints/Resistor_SMD.pretty"
+    name = "R_0402_1005Metric"
+    text = (src / (name + ".kicad_mod")).read_text(encoding="utf8")
+    assert text.count('"F.Paste"') == 2
+    text = text.replace(f'"{name}"', f'"{NO_PASTE}"').replace(' "F.Paste"', '')
+    (folder / "x61.pretty" / (NO_PASTE + ".kicad_mod")).write_text(text, encoding="utf8", newline="\n")
+    schematic = folder / "x61_accel.kicad_sch"
+    s = schematic.read_text(encoding="utf8")
+    for ref in ("R1", "R2"):
+        f = b.FindFootprintByReference(ref)
+        assert f.IsDNP() and f.GetFPIDAsString() == "Resistor_SMD:" + name
+        f.SetFPID(pcb.LIB_ID("x61", NO_PASTE))
+        assert len(list(f.Pads())) == 2
+        for pad in f.Pads():
+            assert pad.IsOnLayer(pcb.F_Paste)
+            layers = pad.GetLayerSet()
+            layers.RemoveLayer(pcb.F_Paste)
+            pad.SetLayerSet(layers)
+            assert pad.IsOnLayer(pcb.F_Mask) and pad.IsOnLayer(pcb.F_Cu)
+        at = s.index(f'(property "Reference" "{ref}"')
+        old = f'(property "Footprint" "Resistor_SMD:{name}"'
+        i = s.index(old, at)
+        assert i - at < 500
+        s = s[:i] + f'(property "Footprint" "x61:{NO_PASTE}"' + s[i + len(old):]
+    schematic.write_text(s, encoding="utf8", newline="\n")
+
+
 def stage(root, cli):
     assert root.resolve().is_relative_to(Path("build").resolve())
     with ZipFile(CARD) as z:
@@ -882,14 +915,14 @@ def stage(root, cli):
     assert b.GetCopperLayerCount() == 8
     place(b)
     sheet(b, path.parent)
+    refclk_dnp(b, path.parent)
     route(b)
     refine_references(b)
     kelvin_paths(b)
     reference_margins(b)
-    import json
     from p2e_lands import reinforce
     (root / "lands.json").write_text(json.dumps(reinforce(b),indent=1)+"\n",encoding="utf8")
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1e - switched slot")
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1f - switched slot")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)

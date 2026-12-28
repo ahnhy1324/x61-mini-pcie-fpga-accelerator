@@ -162,7 +162,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(raw, (ROOT / "docs/data/a3-p2e-planes.json").read_bytes())
         self.assertEqual(diagram, (CARD.parent / "A3-P2E-planes.svg").read_bytes())
         d = json.loads(raw)
-        self.assertEqual(d["layout"], "E.1e")
+        self.assertEqual(d["layout"], "E.1f")
         rows = d["windows"]
         self.assertEqual(len({(r["net"], r["layer"], r["plane"]) for r in rows}), 77)
         self.assertFalse(any(r["CAM_mm"] or r["KiCad_mm"] for r in rows))
@@ -297,6 +297,55 @@ class Thermal(unittest.TestCase):
             self.assertAlmostEqual(min(rings), cam["tool"][str(t)]["ring_um"], places=4)
             self.assertGreaterEqual(min(rings), 76.2)
 
+    def test_native_dnp_and_fabrication_scope(self):
+        import re
+        from collections import Counter
+
+        with ZipFile(CARD) as z:
+
+            def rows(key):
+                return list(csv.DictReader(io.StringIO(z.read(key).decode())))
+
+            self.assertEqual(z.read("P2E-rfq.md"), (ROOT / "docs/manufacturing/a3-p2e-rfq.md").read_bytes())
+            self.assertEqual(
+                z.read("Checks/P2E-inner.csv"), (ROOT / "docs/manufacturing/a3-p2e-inner.csv").read_bytes()
+            )
+            self.assertEqual(
+                z.read("Drawings/P2E-stencil.svg"), (CARD.parent / "A3-P2E-stencil.svg").read_bytes()
+            )
+            r = rows("Checks/P2E-inner.csv")
+            self.assertEqual(len(r), 645)
+            self.assertEqual(len({(p["CAM X mm"], p["CAM Y mm"]) for p in r}), 645)
+            self.assertEqual(Counter(p["design hole mm"] for p in r), {"0.15": 345, "0.2": 300})
+            self.assertEqual(
+                [sum(float(p[f"gap +{d}um (mm)"]) < 0.2286 for p in r) for d in (0, 32, 40, 50)],
+                [0, 0, 0, 127],
+            )
+            self.assertAlmostEqual(min(float(p["gap +0um (mm)"]) for p in r), 0.24989832, places=7)
+            self.assertEqual(
+                Counter(p["CAD hole mm"] for p in rows("CAM/A3-via-in-pad.csv")), {"0.15": 75, "0.2": 111}
+            )
+            self.assertEqual(len({p["MPN"] for p in rows("Assembly/P2E-BOM.csv")}), 111)
+            cpl = rows("Assembly/P2E-CPL.csv")
+            self.assertEqual(Counter(p["Side"] for p in cpl), {"top": 88, "bottom": 212})
+            dnp = {p["Ref"] for p in rows("Assembly/Excluded.csv") if p["DNP"] == "True"}
+            self.assertEqual(dnp, {"C166", "R1", "R2"})
+            mod = "R_0402_1005Metric_REFCLK_NoPaste"
+            self.assertNotIn(b"F.Paste", z.read("Hardware/Card/x61.pretty/" + mod + ".kicad_mod"))
+            for ext in ("sch", "pcb"):
+                self.assertEqual(
+                    z.read("Hardware/Card/x61_accel.kicad_" + ext).decode().count("x61:" + mod), 2
+                )
+            for face, side in (("F", "top"), ("B", "bottom")):
+                paste = z.read(f"CAM/x61_accel-{face}_Paste.gbr")
+                self.assertEqual(paste, z.read(f"Assembly/Stencil-Review/P2E-{face}_Paste.gbr"))
+                refs = set(re.findall(r"%TO\.C,([^*]+)\*%", paste.decode()))
+                self.assertFalse(dnp & refs)
+                self.assertEqual(refs, {p["Ref"] for p in cpl if p["Side"] == side})
+                mask = z.read(f"CAM/x61_accel-{face}_Mask.gbr").decode()
+                for name in ["R1", "R2"] if face == "F" else ["C166"]:
+                    self.assertIn(f"%TO.C,{name}*%", mask)
+
     def test_charge(self):
         with ZipFile(CARD) as z:
             data = z.read("Checks/CN10.json")
@@ -305,7 +354,7 @@ class Thermal(unittest.TestCase):
         self.assertEqual(len(d["results"]), 104)
         # Track the layout-specific regression separately from the 30 mV
         # J1.48 budget. The fine mesh includes the changed In1 ground return.
-        self.assertEqual(d["layout_revision"], "E.1e")
+        self.assertEqual(d["layout_revision"], "E.1f")
         loss, case = d["all_cases"]["sense_drop_mV"]["max"]
         self.assertEqual(case, "low_extra/U5+U46")
         self.assertAlmostEqual(loss, 1.379912, places=6)

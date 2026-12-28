@@ -86,7 +86,9 @@ def baseline(files):
         for i, net in enumerate(pins, 1):
             n0.setdefault(net, set()).add((ref, str(i)))
     assert n == n0 and len(n) == 438 and set(p) == set(p0) | set(NEW)
-    assert {ref for ref in p0 if p0[ref] != p[ref]} == {"R31"}
+    assert {ref for ref in p0 if p0[ref] != p[ref]} == {"R31", "R1", "R2"}
+    for ref in ("R1", "R2"):
+        assert p[ref] == (p0[ref][0], "x61:R_0402_1005Metric_REFCLK_NoPaste", p0[ref][2])
     assert evaluate(p, n) == base["reset"]
     assert [p[r][0].split()[0] for r in "R31 R185 R15 R136 R134 R135 R137".split()] == [
         "4.7k",

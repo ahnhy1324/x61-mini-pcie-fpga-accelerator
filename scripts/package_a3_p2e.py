@@ -23,7 +23,7 @@ from package_a3_ntc_ramp import (
     stencil_geometry,
 )
 from package_a3_reset import extended_drc
-from stage_a3_p2e import CARD, EN, NC, NEW, R31, R185, REV, SEL, SLOT, models, stage
+from stage_a3_p2e import CARD, EN, NC, NEW, NO_PASTE, R31, R185, REV, SEL, SLOT, models, stage
 
 
 def check_clock_change(old,b):
@@ -59,6 +59,8 @@ def inputs(root, cli):
         for k in z.namelist():
             if k.startswith(("Hardware/Card/", "review/3d/")):
                 files[k] = (root / k).read_bytes()
+        mod = "Hardware/Card/x61.pretty/" + NO_PASTE + ".kicad_mod"
+        files[mod] = (root / mod).read_bytes()
         base = root / "base.kicad_pcb"
         base.write_bytes(z.read(PCB))
         old = pcb.LoadBoard(str(base))
@@ -94,7 +96,9 @@ def inputs(root, cli):
             oldnets.setdefault(net, set()).add((ref, str(i)))
     assert nets == oldnets and len(nets) == 438
     assert set(parts) == set(oldparts) | set(NEW)
-    assert {r for r in oldparts if oldparts[r] != parts[r]} == {"R31"}
+    assert {r for r in oldparts if oldparts[r] != parts[r]} == {"R31", "R1", "R2"}
+    for ref in ("R1", "R2"):
+        assert parts[ref] == (oldparts[ref][0], "x61:" + NO_PASTE, oldparts[ref][2])
     assert [parts[r][2] for r in ("R31", "R185", "D6", "C175", "U48")] == [
         R31,
         R185,
@@ -144,7 +148,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1e",
+        "layout_revision": "E.1f",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": unchanged,
@@ -171,6 +175,7 @@ def inputs(root, cli):
     stencil, paste = stencil_geometry(files, vip, list(cpl.values()))
     files["Checks/stencil.json"] = dump(stencil)
     for k, v in paste.items():
+        assert v == files["CAM/" + k.replace("A3-NTC", "x61_accel")]
         files["Assembly/Stencil-Review/" + k.replace("A3-NTC", "P2E")] = v
     balls = audit(
         root / PCB,
@@ -292,6 +297,11 @@ def finish(root, files, planes):
     verify(files,board)
     from check_p2e_drill import check as verify_drills
     verify_drills(files)
+    from check_p2e_inner import inspect as inspect_inner
+    inspect_inner(files)
+    from draw_p2e_stencil import draw as stencil_drawing
+    files["Drawings/P2E-stencil.svg"] = stencil_drawing(files)
+    files["P2E-rfq.md"] = Path("docs/manufacturing/a3-p2e-rfq.md").read_bytes()
     Path("docs/data/a3-p2e-emi.json").write_text(json.dumps(board)+"\n",encoding="utf8",newline="\n")
     files["README.md"] = Path("docs/manufacturing/a3-p2e.md").read_bytes()
     files["review/3d/vendor/README.md"] += (
@@ -307,7 +317,9 @@ def finish(root, files, planes):
             ("Checks/E1.json", Path("docs/data/a3-p2e.json")),
             ("Checks/Reference.json", Path("docs/data/a3-p2e-planes.json")),
             ("Checks/Drill-screen.json", Path("docs/data/a3-p2e-drill.json")),
+            ("Checks/P2E-inner.csv", Path("docs/manufacturing/a3-p2e-inner.csv")),
             ("Drawings/P2E-planes.svg", CARD.parent / "A3-P2E-planes.svg"),
+            ("Drawings/P2E-stencil.svg", CARD.parent / "A3-P2E-stencil.svg"),
             ("Rework/PAIR-ONLY.svg", CARD.parent / "A3-P2E-pair.svg"),
             ("Checks/Cycle.json", Path("docs/data/a3-p2e-cycle.json")),
             ("Checks/CN10.json", Path("docs/data/a3-p2e-cn10.json")),

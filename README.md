@@ -2,11 +2,11 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-**[P2E E.1e · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
+**[P2E E.1f · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
 
-[E.1e 거버 전후 비교](review/a3-ntc-push-pull/A3-P2E-planes.svg) · [접지면과 감지선 확대](review/environment.html#geometry-title) · [배선 변경과 남은 시험](docs/emi-noise-layout.md)
+[D.2와 E.1f 거버 비교](review/a3-ntc-push-pull/A3-P2E-planes.svg) · [접지면과 감지선 확대](review/environment.html#geometry-title) · [배선 변경과 남은 시험](docs/emi-noise-layout.md)
 
-E.1e는 8층과 홀 지름, 고속 차동쌍을 유지하고 비아 441곳의 랜드를 넓혔습니다. 그중 107곳은 중심도 옮겼습니다. 공구 지름 +50 µm와 추가 반경 손실 20 µm 가정에서 잔여 링은 최소 76.825 µm입니다. 손실 25 µm에서는 전부 3 mil에 못 미칩니다. 공구 간격은 상대 위치 오차를 반영하기 전 최소 282.14 µm입니다. [비아 가공 여유](review/environment.html#via-audit)와 [층간 정렬 영향](review/environment.html#reg-audit)을 확인하세요. E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
+E.1f는 R1·R2 미실장 패드의 페이스트 개구 4개를 풋프린트에서 제거했습니다. 양면 거버가 조립용 스텐실과 일치합니다. [스텐실 확대도](review/a3-ntc-push-pull/A3-P2E-stencil.svg), [제조 검토서](docs/manufacturing/a3-p2e-rfq.md)와 [내층 간격표](docs/manufacturing/a3-p2e-inner.csv)를 함께 보세요. E.1d 대비 8층과 홀 지름, 고속 차동쌍을 유지하고 비아 441곳의 랜드를 넓혔습니다. 그중 107곳은 중심도 옮겼습니다. 공구 지름 +50 µm와 추가 반경 손실 20 µm 가정에서 잔여 링은 최소 76.825 µm입니다. 손실 25 µm에서는 전부 3 mil에 못 미칩니다. 공구 간격은 상대 위치 오차를 반영하기 전 최소 282.14 µm입니다. [비아 가공 여유](review/environment.html#via-audit)와 [층간 정렬 영향](review/environment.html#reg-audit)을 확인하세요. E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
 
 [E.1 방전과 재기동 검증](docs/manufacturing/a3-p2e-cycle.md) · [시간·전류 비교](review/index.html#e-cycle) · [두 저항 시험 위치도](review/a3-ntc-push-pull/A3-P2E-pair.svg)
 

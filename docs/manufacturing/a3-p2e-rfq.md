@@ -1,0 +1,36 @@
+# X61 Mini PCIe accelerator · P2E E.1f · engineering quotation only
+
+Please review this single 8-layer card for PCB fabrication and two-sided assembly. Quote 5, 10 and 20 boards separately, with tooling, inspection, component overage and delivery to the Republic of Korea itemized. No production, material purchase or panel changes are authorized. Return the proposed stack, panel, CAM exceptions and assembly drawing for review.
+
+## Files and population
+
+- Use the E.1f project and its matching CAM directory. There are 15 Gerber layers, one plated drill file and one nonplated drill file. Use absolute metric coordinates. XY below follows CAM with negative Y. The drill comparison in `Checks/Drill-screen.json` uses positive Y down, as in KiCad.
+- Use `Assembly/P2E-BOM.csv` and `Assembly/P2E-CPL.csv` only. There are 300 placements, 88 top and 212 bottom, with 111 distinct ordering codes. U1 is LFE5UM-25F-8BG381C. Fit R173 at 57.6 kΩ and R174 at 10 kΩ. Exclude R1, R2 and C166. Leave their copper and mask openings for bench rework. J1, J2, the test pads and seven Kelvin bridges are PCB features. The industrial U1 and rework alternatives are separate studies.
+- The assembly stencil pair in `Assembly/Stencil-Review/` matches the two CAM paste layers. Use a single pair. Review 80 µm foil and quote a process for U2 TPS259470ARPWR. See `Checks/stencil.json`. The 12 U2 openings are 0.782 mm from the nearest other opening. Return the proposed step clearance or alternative process, paste volume, joint acceptance criteria and SPI report. Include X-ray of U1 and the bottom-terminated devices.
+
+## Profile, copper and plating
+
+| Item | Request |
+|---|---|
+| Profile | Route on the centerline of `CAM/x61_accel-Edge_Cuts.gbr`. Nominal size is 30.00 × 50.95 mm. The job file reports 30.05 × 51.00 mm including the 0.05 mm stroke. Preserve the USB-C recess and connector key. Two unplated Ø2.60 mm mounting holes are at (102.90, −72.90) and (127.10, −72.90). |
+| Stack | Eight 35 µm copper layers in the design model. Dielectrics from top in µm are 99.4, 100, 120, 100, 120, 100 and 99.4. Copper and dielectric total 1.0188 mm before mask and contact finishes. Modeled mask is 15.2 µm per face outside openings. Provide actual base and finished copper, Dk, pressed thicknesses, hole-wall copper and measured contact thickness. Confirm the finished 0.90–1.10 mm card-edge target. |
+| Edge | Quote selective hard gold ≥30 µin over nickel ≥120 µin on 26 contacts per face, ENIG elsewhere, green mask and white legend. Show plating leads and removal on the panel drawing. Price a 45° ±7° bevel with 0.15 ±0.05 mm run per face. At Y −120.95 mm the contact banks span X 102.15–110.40 and 111.90–127.85 mm. Preserve the 1.50 mm key and its R0.75 root. |
+| Lines | Minimum routed width is 0.1016 mm on both outer and all six inner layers. Review the exact gaps and propose etch allowances. Confirm whether thinner base foil and controlled plating are needed for outer 4 mil features. Report resulting copper thickness for electrical review. |
+| Impedance | Quote TDR coupons on the same panel. PCIe data and REFCLK target 100 Ω differential ±10%, USB 2.0 target 90 Ω differential ±10%. Outer signals reference In1 and In6. Return proposed width, spacing and impedance profiles, including the BGA and connector transitions, before changing copper. |
+| J3 | Four plated shield slots, two 0.50 × 1.80 mm and two 0.50 × 2.05 mm. Confirm finished dimensions, anchor soldering outside the stencil process, inspection and shield continuity. |
+
+## Drill review
+
+| Check | Site or result |
+|---|---|
+| Through vias | 345 nominal Ø0.150 mm and 300 nominal Ø0.200 mm. Report CNC tool sizes and finished bores separately. Do not change any bore, padstack or fill selection without a marked-up exception list. |
+| Capped vias | Follow `CAM/A3-via-in-pad.csv` for 186 IPC-4761 Type VII sites. Of these, 75 are Ø0.150 and 111 are Ø0.200 mm. The schedule includes 165 overlaps and 21 sites near mask openings. Quote nonconductive resin fill, planarization and copper cap on both faces. Verify recess, protrusion, voids and cap thickness. |
+| Isolation | `Checks/P2E-inner.csv` covers all 645 plated vias against foreign copper on six inner layers. Minimum nominal opening to foreign copper is 249.90 µm at SPI_CS_N (112.150, −110.200) and AUX_EN (112.200, −110.720). Confirm the reference for the 8-layer pre-compensation clearance. |
+| Retained ring | See `Checks/RAMP-vias.csv` for per-layer diameters. The smallest nominal outer ring is 122.5 µm. At GND (119.5985, −79.4865), an assumed 50 µm tool diameter increase and 20 µm additional radial loss leave 76.82 µm. At 25 µm loss all 645 fall below 3 mil in this model. Provide the guaranteed retained ring and section measurements for both bore sizes, including capped samples. |
+| Drill web | The nearest two pairs are GND (105.194, −78.980) to (105.706, −78.835) and CORE_1V1 (118.667, −82.154) to (118.964, −82.596). Adding 50 µm to both tool diameters gives gaps of 282.14 and 282.52 µm. A 5 µm reduction in relative center spacing would leave 277.14 and 277.52 µm. Confirm which dimensions the 11 mil rule applies to and the minimum web after drilling. |
+
+The allowances above are sensitivity examples. Please identify the actual compensation, registration and etch limits of the quoted process. Include any required inspection coupons and cross-section charges.
+
+## Assembly and electrical inspection
+
+Inspect all 381 U1 sites with 0.400 mm copper lands and 0.300 mm mask and paste openings. Report finished mask registration and paste transfer. Use `CAM/P2E.ipc` for continuity and isolation. Seven deliberate Kelvin bridges reduce 438 logical nets to 431 physical groups. The data include 1,371 surface contacts, 649 plated features and two nonplated holes. Report accessible coverage and any CAM import warnings, including the G90 header position and rounded rectangle macros. Return front and back plots showing drill alignment, mask, paste and profile before release.

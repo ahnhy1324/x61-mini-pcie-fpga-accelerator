@@ -1,4 +1,4 @@
-"""E.1e land dimensions for the 8-layer P2E switched-slot card."""
+"""E.1f land dimensions for the 8-layer P2E switched-slot card."""
 
 import csv
 import math
@@ -136,7 +136,7 @@ def reinforce(b):
             count += 1
     assert count == 3
     return dict(
-        layout="E.1e",
+        layout="E.1f",
         baseline="E.1d",
         changed_traces=sum((after - before).values()),
         trace_nets=sorted({t[1] for t in (after - before)}),
