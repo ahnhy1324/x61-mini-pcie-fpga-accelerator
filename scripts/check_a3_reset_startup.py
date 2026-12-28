@@ -313,7 +313,8 @@ def inventory(files):
 
 
 def schedule(
-    th, thermal, regulators, bank, route_ns, *, ct2_pf=1000, ct2_tol=0.02, io_scale=1.0, aux_scale=1.0
+    th, thermal, regulators, bank, route_ns, *, ct2_pf=1000, ct2_tol=0.02, io_scale=1.0, aux_scale=1.0,
+    slew_nf=10, slew_tol=0.05,
 ):
     u44 = sum(thermal[k] for k in ("open_sensor_fixed_rail_rc_screen_ms", "comparator_por_after_2p4_V_ms"))
     u44 += thermal["u44_ct_charge_screen_ms"][1]
@@ -330,9 +331,9 @@ def schedule(
         return ((0.1302 * v + 0.0063) * pf + 27.797 * v + 30.54) / 1000
 
     # TPS22997 Eq 1 is a 5 V fit, outside its table here. Show the extrapolation explicitly.
-    tr_fast = slope(u5["minimum_dc"] - 0.008, 10000 * 0.94805) / 2
-    tr_slow = 2 * slope(u5["maximum_dc"] + 0.008, 10000 * 1.05195)
-    td_slow = 2 * 0.404 * 10 * 1.05195
+    tr_fast = slope(u5["minimum_dc"] - 0.008, 1000 * slew_nf * (1 - (slew_tol + 0.00195))) / 2
+    tr_slow = 2 * slope(u5["maximum_dc"] + 0.008, 1000 * slew_nf * (1 + (slew_tol + 0.00195)))
+    td_slow = 2 * 0.404 * slew_nf * (1 + (slew_tol + 0.00195))
     ct2early = ct2_pf * (1 - ct2_tol - 0.00195) * 1.08 / 375
     ct1early = 270 * 0.97805 * 1.08 / 365
     ct34early = 270 * 0.97805 * 1.08 / 375

@@ -2,9 +2,9 @@
 
 ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 처리 시험카드와 독립 PCIe 인터페이스 벤치 프로젝트입니다. 현재 작업 범위는 PCB 하드웨어이며 FPGA 소프트웨어는 개발·실행하지 않습니다.
 
-[E.1h와 B1.14-ME 수량별 예산](docs/manufacturing/p2e-me-budget.md) · [카드와 지그 수량을 따로 선택](review/manufacturing.html#p2e-budget) · 5장씩 $2,669.04–2,773.51입니다. FPGA 소량 공급과 특수 공정비는 미확정입니다.
+[E.1h와 B1.14-ME 수량별 예산](docs/manufacturing/p2e-me-budget.md) · [카드와 지그 수량을 따로 선택](review/manufacturing.html#p2e-budget) · 5장씩 $2,657.13–2,761.00입니다. FPGA 소량 공급과 특수 공정비는 미확정입니다.
 
-[S1 저항 선정과 전압 여유](docs/manufacturing/a3-p2e-resistors.md) · [DigiKey 소량 주문표](docs/manufacturing/p2e-resistors.csv) · 카드 5장분 전원·감시 저항은 $75.48입니다. AUX 부하 제거 시험 전 제작은 보류합니다.
+[S2 전원과 감시 회로 검토](docs/manufacturing/a3-p2e-resistors.md) · [DigiKey 소량 주문표](docs/manufacturing/p2e-resistors.csv) · 카드 5장분 전원·감시 저항은 $61.77입니다. AUX 상한 여유는 3.764 mV, 감지 지연 3.5 ms에서 DONE은 96.874 ms로 계산했습니다. 지그 전류와 노이즈, 리셋 파형의 실측 전 제작은 보류합니다.
 
 **[P2E E.1h · X61 WWAN 절전 전원과 열 차단점](docs/manufacturing/a3-p2e.md)** · [8층 KiCad·벡터 회로도·거버·BOM·STEP](review/a3-ntc-push-pull/A3-NTC-RAMP-R4-P2E.zip) · [전원 배선 확대](review/a3-ntc-push-pull/A3-P2E.svg) · [동작 조건과 양면 3D](review/index.html#p2e)
 

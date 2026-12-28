@@ -4,8 +4,10 @@ import itertools
 import math
 
 
-def evaluate(parts, nodes):
+def evaluate(parts, nodes, *, s2=False):
     expected = {"R5": "301k", "R4": "100k", "R183": "750k", "R6": "20.5k", "R7": "10k", "R138": "523k"}
+    if s2:
+        expected.update(R6="20k", R138="226k")
     for r, want in expected.items():
         assert parts[r][0].split()[0] == want
     assert {("R6", "1"), ("R183", "1"), ("U7", "1")} <= nodes["IO_1V8"]
@@ -14,14 +16,16 @@ def evaluate(parts, nodes):
     # R6 10 ppm and R7 5 ppm with a 100 K excursion, U4 PWM incl 50 nA FB.
     # R138 is the 0201 RC series. Use 1% initial + 200 ppm/K over 100 K,
     # rounded outwards to include their product. R4/R5/R183 are 0402.
-    assert parts["R138"][2] == "RC0201FR-07523KL"
-    trim_low, trim_high = 523 * 0.969, 523 * 1.031
+    assert parts["R138"][2] == ("RC0201FR-07226KL" if s2 else "RC0201FR-07523KL")
+    trim = 226 if s2 else 523
+    trim_low, trim_high = trim * 0.969, trim * 1.031
+    a0, b_tol = (20, 0.002) if s2 else (20.5, 0.0006)
     tune = [
         v * (1 + a / b + a / trim) + a * i
         for v, a, b, trim, i in itertools.product(
             [0.594, 0.606],
-            [20.5 * 0.998, 20.5 * 1.002],
-            [10 * 0.9994, 10 * 1.0006],
+            [a0 * 0.998, a0 * 1.002],
+            [10 * (1 - b_tol), 10 * (1 + b_tol)],
             [trim_low, trim_high],
             [-0.00005, 0.00005],
         )
@@ -60,7 +64,7 @@ def evaluate(parts, nodes):
                 for start, end, th in ((3.6, 0.8, 0.4704), (-0.5, 2.0, 0.510)):
                     ns = z * cap * math.log((sense(start) - sense(end)) / (th - sense(end)))
                     steps.append((cap, "assert" if start > end else "release", ns))
-        bleed = 20.5 * 1.002 + 1 / (1 / (10 * 1.0006) + 1 / trim_high)
+        bleed = a0 * 1.002 + 1 / (1 / (10 * (1 + b_tol)) + 1 / trim_high)
         for sink in (0, bleed):
             for pin in (-0.5, 0.0, 3.3, 3.6):
                 node = ((pin + g) / a + leak / 1000) / (1 / a + 1 / b + 1 / (c + sink))

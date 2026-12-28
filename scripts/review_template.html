@@ -332,8 +332,8 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p>기존 R5만으로 33 µA가 흘렀고 U7은 0.8 V를 LOW로 보장하지 못했습니다. R4.10에서는 R5를 560 kΩ으로 바꾸고 U7과 C5를 슬롯 전원으로 옮겼습니다. FPGA 쪽 풀업 R4는 1.8 V에 남습니다. <a href="../docs/manufacturing/a3-ntc-r4.md#j122-리셋과-입력-한계">부품 사양과 실측 순서</a></p>
 <figure><a href="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg"><img src="a3-ntc-push-pull/A3-NTC-RAMP-R4-perst.svg" alt="상면에서 본 R4.9와 R4.10의 리셋 배선. 입력의 내층 분기가 없어지고 R4가 U7 옆으로 이동했습니다."></a><figcaption>3.3 V 입력 부하 계산 상한 6.57 µA(−40~85°C) · 규격 ±10 µA · 7 pF와 전원 양 끝의 동작은 실측 전입니다. USB 단독 연결은 PCIe 리셋 시험에 사용할 수 없습니다.</figcaption></figure>
 <div id="p2e" style="scroll-margin-top:104px">
-<h3>P2E E.1h · S1 소량 조립</h3>
-<p><strong>전원·감시 저항 28개 중 7개는 0.01% 유지</strong> · 5장분 컷테이프 $75.48. R139는 120 Ω, R180은 390 kΩ, R181·R182는 430 kΩ입니다. 기존 조립값을 섞지 마세요. AUX의 3 µF 저감쇠 조건에서는 상한을 1.33 mV 넘을 수 있습니다. <a href="../docs/manufacturing/a3-p2e-resistors.md">저항별 계산과 실측 조건</a> · <a href="../docs/manufacturing/p2e-resistors.csv" download>DigiKey 구매표</a></p>
+<h3>P2E E.1h · S2 소량 조립</h3>
+<p><strong>0.01% 저항 7개 → 4개</strong> · 저항 28개씩 5장분 $61.77. FB1 60 Ω, FB2 120 Ω, C173 8.2 nF와 S2 저항 8곳을 함께 적용합니다. <a href="../docs/manufacturing/a3-p2e-resistors.md">저항별 계산과 실측 조건</a> · <a href="../docs/manufacturing/p2e-resistors.csv" download>DigiKey 구매표</a></p>
 <p>E.1h는 8층과 부품 배치를 유지하고 비아 644개의 최소 랜드를 넓혔습니다. U2 접지와 SerDes 감지선을 포함해 238개의 위치를 조정했습니다. 공구 지름을 50 µm 키운 뒤 추가 반경 손실 25 µm를 가정하면 최소 링은 77.31 µm입니다. 같은 공구에서 두 홀의 중심이 50 µm 더 가까워지면 최소 홀 간격은 280.24 µm입니다. <a href="environment.html#p2e-spacing">거버 18곳 확대</a> · <a href="manufacturing.html#p2e-budget">수량·포장별 제작비</a> · <a href="environment.html#via-audit">비아 644개 가공 여유</a> · <a href="../docs/manufacturing/a3-p2e-rfq.md">제조 검토서</a> · <a href="../docs/manufacturing/a3-p2e-inner.csv">내층 간격표</a></p>
 <p>R1·R2는 미실장입니다. 페이스트를 제외하고 동박과 마스크 개구를 유지했습니다. 앞면 629개와 뒷면 670개 페이스트 개구를 확인했습니다. PCIe·REFCLK·USB 차동쌍의 경로와 비아 중심은 유지하고 비아 랜드 지름을 0.400에서 0.406 mm로 늘렸습니다. 거버 77개 구간 중 인출부만 있는 5개를 제외한 72개에서 배선 폭 전체가 기준면 안에 들어옵니다. <a href="environment.html#reg-audit">층간 정렬 여유</a> · <a href="environment.html#geometry-title">접지면과 감지선 확대</a> · <a href="../docs/emi-noise-layout.md">기준면과 노이즈 점검</a></p>
 <figure id="p2e-stencil" style="margin:16px 0;scroll-margin-top:96px"><a href="a3-ntc-push-pull/A3-P2E-stencil.svg"><img style="width:100%;max-width:1060px;height:auto" src="a3-ntc-push-pull/A3-P2E-stencil.svg" alt="왼쪽 앞면 R1과 R2, 오른쪽 뒷면 C166의 여섯 패드에는 페이스트가 없습니다."></a>
@@ -381,12 +381,20 @@ main>details[id^="b1-"] .viewer-top{align-items:stretch;flex-direction:column;pa
 <p id="e-cycle-note"></p></div>
 <p class="muted small">방전은 두 저항 경로만 계산했습니다. 실제 재기동 전에는 모든 레일을 측정합니다. 구성은 19.4 MHz에서 20% 감속한 x4 전송과 163,840 B의 예시입니다. <a href="../docs/manufacturing/a3-p2e-cycle.md">실장·방전·파형 검사</a> · <a href="a3-ntc-push-pull/A3-P2E-pair.svg">두 저항 위치도</a> · <a href="../docs/data/a3-p2e-cycle.json">계산 근거</a></p>
 </div>
+<section id="s2-check" style="scroll-margin-top:96px;background:#f1f6f9;padding:16px;border-radius:8px;margin:16px 0">
+<h4>두 AUX 전원의 부하 제거와 기동 전류</h4>
+<div class="slot-form">
+<label>C23·C24 각각의 실효 용량과 동박 저항<select id="e-aux-c"><option value="0.5x_3uF">3 µF · 저항 50%</option><option value="1x_3uF">3 µF · 저항 100%</option><option value="0.5x_4uF">4 µF · 저항 50%</option><option value="0.5x_5uF">5 µF · 저항 50%</option></select></label>
+<label>S2에서 C173만 교체했을 때<select id="e-aux-ct"><option value="6.8">6.8 nF ±2%</option><option value="8.2" selected>8.2 nF ±2% · 실장</option><option value="9.1">9.1 nF ±5%</option><option value="10.0">10 nF ±5%</option></select></label></div>
+<div id="s2-bars" aria-live="polite"></div><p id="e-aux-note" aria-live="polite"></p>
+<p class="small muted">막대는 2.625 V 상한까지 남는 전압입니다. 왼쪽으로 뻗는 주황색은 초과를 뜻합니다. 80·40 mA 부하와 100 ns 에지에 대한 계산입니다. FB1 변경으로 AUX의 2.2 MHz 감쇠가 6.59 dB 줄었습니다. 리플과 지그 R7을 실측해야 합니다. <a href="../docs/data/p2e-s2-checks.json">1,024개 조건의 최악값과 기동 비교</a></p>
+</section>
 <div id="e-timers">
-<h4>냉기동 시간과 보호 여유 · E.1h</h4>
+<h4>냉기동 시간과 보호 여유 · S2 기본 C173 8.2 nF</h4>
 <p>기본 실장과 커패시터 교체 시험을 비교합니다. 초도 실장은 C144 100 pF, C147 1 nF입니다. 감지와 리셋 시각은 슬롯 3.3 V가 유효해진 순간부터 잽니다.</p>
 <div class="slot-form">
 <label>D6.3 감지 지연<select id="e-sense-time"><option value="0">0 ms</option><option value="2">2 ms</option><option value="3">3 ms</option><option value="3.25">3.25 ms</option><option value="3.5" selected>3.5 ms</option><option value="4">4 ms</option><option value="5">5 ms</option><option value="10">10 ms</option></select></label>
-<label>구성 데이터 예시<select id="e-payload"><option value="131072">131,072 B</option><option value="161888">161,888 B</option><option value="161889">161,889 B</option><option value="163840" selected>163,840 B</option><option value="168743">168,743 B</option><option value="168744">168,744 B</option><option value="196608">196,608 B</option><option value="712082">712,082 B</option></select></label>
+<label>구성 데이터 예시<select id="e-payload"><option value="131072">131,072 B</option><option value="163840" selected>163,840 B</option><option value="176457">176,457 B</option><option value="176458">176,458 B</option><option value="188097">188,097 B</option><option value="188098">188,098 B</option><option value="196608">196,608 B</option><option value="712082">712,082 B</option></select></label>
 <label>U46 시간 추가<select id="e-u46"><option value="0">가정값 유지</option><option value="5">+5 %</option><option value="10">+10 %</option><option value="20">+20 %</option></select></label>
 <label>C147 잔류 전압<select id="e-residual"><option value="0.1">0.10 V</option><option value="0.15">0.15 V</option><option value="0.2">0.20 V</option><option value="0.25">0.25 V</option><option value="0.3">0.30 V</option><option value="0.35">0.35 V</option></select></label>
 <label>첫 PERST# 해제 (ms)<select id="e-release"><option>90</option><option>98</option><option>99</option><option>99.5</option><option selected>100</option><option>105</option><option>120</option></select></label>
@@ -1799,6 +1807,29 @@ presentResetP2();
 {
   const d=review.p2e;
   const el=k=>document.getElementById('e-'+k);
+  function showS2(){
+    const root=document.getElementById("s2-bars");
+    root.replaceChildren();
+    for(const variant of ["S1","S2"]){
+      for(const [rail,tag] of [["AUX_2V5","AUX"],["SERDES_2V5","SerDes"]]){
+        const value=d.s2.margin[variant][rail]["upper_"+el("aux-c").value];
+        const row=document.createElement("div");
+        row.style.cssText="display:grid;grid-template-columns:78px minmax(0,1fr) 83px;align-items:center;gap:6px;margin:9px 0;font-size:13px;font-variant-numeric:tabular-nums";
+        const label=document.createElement("span"), track=document.createElement("div"), bar=document.createElement("div"), number=document.createElement("b");
+        label.textContent=variant+" "+tag;
+        track.style.cssText="height:14px;position:relative;background:linear-gradient(90deg,#fff 14.6%,#53677c 14.6%,#53677c 15%,#fff 15%)";
+        const width=Math.abs(value)*5;
+        bar.style.cssText="position:absolute;top:2px;height:10px;left:"+(15-Math.max(-value*5,0))+"%;width:"+width+"%;background:"+(value<0?"#b34820":variant==="S2"?"#11695b":"#7190a6");
+        number.style.textAlign="right";
+        number.textContent=(value>=0?"+":"")+value.toFixed(3)+" mV";
+        track.append(bar);row.append(label,track,number);root.append(row);
+      }
+    }
+    const t=d.s2.timing[el("aux-ct").value];
+    el("aux-note").textContent="D6.3 지연 5 ms에서 DONE "+t.DONE_5_ms.toFixed(3)+" ms · U46이 10% 더 늦으면 "+t.DONE_5_extra10_ms.toFixed(3)+" ms · 지그 전류 표시 상한 "+t.R7_upper_mA.toFixed(2)+" mA. "+(t.R7_upper_mA>=500?"500 mA 정지선 초과":t.DONE_5_extra10_ms>=100?"100 ms 목표 초과":"두 계산 조건 안에 있습니다. 실제 리셋과 전류를 확인하세요.");
+  }
+  for(const k of ["aux-c","aux-ct"])el(k).addEventListener("change",showS2);
+  showS2();
   function showCycle(){
     const q=d.cycle, leak=Number(el("leak").value), ms=Number(el("off").value);
     const reading=(key,mv)=>{

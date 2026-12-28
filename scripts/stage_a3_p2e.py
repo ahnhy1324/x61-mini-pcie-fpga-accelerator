@@ -929,7 +929,7 @@ def stage(root, cli):
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)
     pro.write_bytes(original)
-    from p2e_s1 import apply as fit_resistors
+    from p2e_s2 import apply as fit_resistors
     fit_resistors(path.parent)
     check(path, cli)
     generate(path, cli)

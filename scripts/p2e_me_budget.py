@@ -34,6 +34,9 @@ TI = DK + "texas-instruments/"
 ADI = DK + "analog-devices-inc/"
 # Saved public USD schedule excerpts. Stock and delivery are not guaranteed.
 TIERS = {
+    "GRM1555C1H822GE01D": ([[1, 0.12], [10, 0.065], [50, 0.0446]], DK + "murata-electronics/GRM1555C1H822GE01D/16033819"),
+    "MPZ1608Y600BTD25": ([[1, 0.1], [10, 0.068], [25, 0.0596], [50, 0.0534], [100, 0.0479]], DK + "tdk/MPZ1608Y600BTD25/5040325"),
+    "MPZ1608S121ATDH5": ([[1, 0.1], [10, 0.067], [25, 0.058], [50, 0.052]], DK + "tdk/MPZ1608S121ATDH5/5040314"),
     "TLV4041R5DBVR": ([[1, 1.41], [10, 1.029]], TI + "TLV4041R5DBVR/13174019"),
     "TPS22997RYZR": ([[1, 0.87], [10, 0.62]], TI + "TPS22997RYZR/17748408"),
     "TPS3895ADRYR": (
@@ -128,14 +131,14 @@ def catalog():
     }
     for k, v in (b1["passive_unit_price_allowances_usd"] | RANGES).items():
         allowances[k] = (v, None)
-    from p2e_s1 import EXPECTED
+    from p2e_s2 import EXPECTED
 
     info = json.loads((DATA / "p2e-resistor-sourcing.json").read_bytes())
     assert set(info["parts"]) == set(EXPECTED.values())
     for k, v in info["parts"].items():
         assert k in v["source"] and v["tiers_usd"][0][0] == 1
         assert v["stock_snapshot"] >= max(QUANTITIES) * list(EXPECTED.values()).count(k)
-        offers[k] = (v["tiers_usd"], v["source"], "DigiKey_CT_" + info["reviewed"], 1, 1)
+        offers[k] = (v["tiers_usd"], v["source"], "DigiKey_CT_" + v["reviewed"], 1, 1)
     return offers, anchors, allowances
 
 
@@ -209,7 +212,7 @@ def calculate():
                 prices=prices,
             )
             if board == "E.1h":
-                from p2e_s1 import EXPECTED
+                from p2e_s2 import EXPECTED
 
                 assert all(refs[r] == m for r, m in EXPECTED.items())
                 lot["resistors_usd"] = float(sum(usd(prices[k]["usd"][0]) for k in set(EXPECTED.values())))
@@ -244,7 +247,7 @@ def summary():
             )
             assert sum(len(v["refs"]) for v in lines.values()) == len(refs)
             if board == "E.1h":
-                from p2e_s1 import EXPECTED
+                from p2e_s2 import EXPECTED
 
                 assert all(refs[r] == m for r, m in EXPECTED.items())
                 assert all(
@@ -267,7 +270,7 @@ def summary():
 
 
 def shopping(data):
-    from p2e_s1 import EXPECTED
+    from p2e_s2 import EXPECTED
 
     src = json.loads((DATA / "p2e-resistor-sourcing.json").read_bytes())
     lots = data["boards"]["E.1h"]["lots"]
@@ -280,7 +283,7 @@ def shopping(data):
     w = csv.writer(sheet, lineterminator="\n")
     w.writerow(
         [
-            "E.1h S1 references",
+            "E.1h S2 references",
             "Value",
             "MPN",
             "Package",
@@ -310,7 +313,7 @@ def shopping(data):
                 src["pack"],
                 src["minimum"],
                 q["stock_snapshot"],
-                src["reviewed"],
+                q["reviewed"],
                 len(refs),
             ]
             + [v for line in lines for v in (line["units"], line["unit"], f"{line['usd'][0]:.2f}")]

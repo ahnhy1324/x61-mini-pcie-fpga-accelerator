@@ -147,7 +147,7 @@ class E1Card(unittest.TestCase):
             "C147": "1n",
             "C152": "130p",
             "C172": "220p",
-            "C173": "10n",
+            "C173": "8.2n",
             "R13": "3.92k",
             "R131": "30.1k",
             "R118": "100k",
@@ -157,6 +157,9 @@ class E1Card(unittest.TestCase):
             self.assertEqual(self.bom[r]["Value"].split()[0], v, r)
         for r, mpn in {
             "U2": "TPS259470ARPWR",
+            "FB1": "MPZ1608Y600BTD25",
+            "FB2": "MPZ1608S121ATDH5",
+            "C173": "GRM1555C1H822GE01D",
             "U31": "TPS2553DRVT",
             "U43": "LTC2962HUD#PBF",
             "U15": "SN74AXC4T774RSVR",
@@ -167,11 +170,15 @@ class E1Card(unittest.TestCase):
     def test_trial_limits(self):
         info = json.loads(self.file("Checks/P2E-timers.json"))
         self.assertFalse(info["measured"] or info["release"])
+        for sheet in ("x61_accel", "power", "power_sense_main", "power_sense_analog", "filters"):
+            content = self.file(f"Hardware/Card/{sheet}.kicad_sch")
+            self.assertIn(b"Artwork E.1h / S2", content)
         self.assertEqual(set(info["qualification"]), {"rt68", "ct910", "rt68_ct910"})
         for key, p in info["profiles"].items():
             self.assertGreater(p["thermal_by_residual_us"]["0.1"], 0)
-            self.assertGreater(p["DONE_3p5_U46_extra5_ms"], 100)
-            self.assertGreater(p["timing"]["cold"]["5"]["DONE_ms"], 100)
+            self.assertLess(p["DONE_3p5_U46_extra5_ms"], 100)
+            self.assertLess(p["timing"]["cold"]["5"]["DONE_ms"], 100)
+            self.assertGreater(p["timing"]["cold"]["10"]["DONE_ms"], 100)
             for row in p["timing"]["cold"].values():
                 cap = row["bytes_below_100ms"]
 

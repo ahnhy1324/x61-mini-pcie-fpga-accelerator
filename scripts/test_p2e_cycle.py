@@ -172,7 +172,9 @@ class TestInterrupted(unittest.TestCase):
                 self.assertGreater(v["bench"]["U5+U46"]["R7_mA"], 500)
             timing = q["timing"]
             self.assertGreater(timing["cold"]["0"]["room_ms"], 0)
-            self.assertLess(timing["cold"]["3.5"]["room_ms"], 0)
+            self.assertGreater(timing["cold"]["3.5"]["room_ms"], 3)
+            self.assertGreater(timing["cold"]["5"]["room_ms"], 1.6)
+            self.assertLess(timing["cold"]["10"]["room_ms"], 0)
             self.assertLess(timing["C172_gap_us"]["1"], 0)
         d, p = [model["options"][n]["rail"]["cases_uA"] for n in ("default", "pair")]
         self.assertIsNone(d["3"]["ms_to_100mV"])

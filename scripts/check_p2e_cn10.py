@@ -78,7 +78,7 @@ def baseline(files):
         base, x = model(z)
         n0, p0 = read_netlist(BytesIO(z.read("Checks/net.xml")))
     n, p = read_netlist(BytesIO(files["Checks/net.xml"]))
-    from p2e_s1 import FIT, verify, update_model
+    from p2e_s2 import FIT, FILTER, SLEW, verify, update_model
     from check_a3_reset_startup import schedule
 
     verify(p)
@@ -93,7 +93,7 @@ def baseline(files):
     if therm is None:
         with ZipFile(CARD) as z:
             therm = json.loads(z.read("Checks/thermal.json"))["57k6"]["model"]
-    plan = schedule(x["monitor_V"], therm, x["PWM_V"], x["base_banks"], x["route_ns"])
+    plan = schedule(x["monitor_V"], therm, x["PWM_V"], x["base_banks"], x["route_ns"], **SLEW)
     base["assemblies"]["X7R"]["rise_ms"]["U46"] = plan["U46_fast_ms"]
     n0[SEL].remove(("U2", "1"))
     n0[EN] = {("U2", "1")}
@@ -103,15 +103,17 @@ def baseline(files):
         for i, net in enumerate(pins, 1):
             n0.setdefault(net, set()).add((ref, str(i)))
     assert n == n0 and len(n) == 438 and set(p) == set(p0) | set(NEW)
-    assert {ref for ref in p0 if p0[ref] != p[ref]} == {"R31", "R1", "R2"} | FIT.keys()
+    assert {ref for ref in p0 if p0[ref] != p[ref]} == {"R31", "R1", "R2"} | FIT.keys() | FILTER.keys()
     for ref in ("R1", "R2"):
         assert p[ref] == (p0[ref][0], "x61:R_0402_1005Metric_REFCLK_NoPaste", p0[ref][2])
     # Reuse only the unchanged PERST comparator and bias network. D.2 used
     # different R6 tolerance assumptions and its U4 range does not apply.
-    reset = evaluate(p, n)
+    reset = evaluate(p, n, s2=True)
+    base["io_feedback_ratios"] = (2, 20 / 226)
     for key in ("U4_PWM_V", "overshoot_budget_mV", "ground_and_droop_budget_mV"):
         del reset[key], base["reset"][key]
-    assert reset == base["reset"]
+    assert all(reset[k] == v for k, v in base["reset"].items() if k != "unpowered_resistor_model")
+    base["reset"] = reset
     base["reset"]["U4_PWM_V"] = [base["io_V"][k] for k in ("minimum_dc", "maximum_dc")]
     base["reset"]["overshoot_budget_mV"] = 1000 * (1.89 - base["io_V"]["maximum_dc"])
     base["reset"]["ground_and_droop_budget_mV"] = 1000 * (base["io_V"]["minimum_dc"] - 1.8)
@@ -251,6 +253,7 @@ def analyze(folder, files):
         bench_R7=rigs,
         meshes=copper,
         X7R=x7,
+        reset=report["reset"],
         stress_A=dict(
             LED=Gate.led,
             supervisor=Gate.supervisor,

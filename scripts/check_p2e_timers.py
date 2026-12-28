@@ -39,14 +39,14 @@ def evaluate(files, proof):
     bank["mux"]["uF"] += 0.1
     with ZipFile(CARD) as z:
         _, x = model(z)
-    from p2e_s1 import update_model
+    from p2e_s2 import update_model, SLEW
     update_model(x)
     therm = json.loads(files["Checks/E1.json"])["thermal"]["57k6"]["model"]
     profiles = {}
     for key, refs in {"default": (), **TRIALS, "excluded_820": ()}.items():
         rt = 68 if "C144" in refs else 100
         ct, tol = (820, 0.01) if key == "excluded_820" else (910, 0.05) if "C147" in refs else (1000, 0.02)
-        plan = schedule(x["monitor_V"], therm, x["PWM_V"], bank, x["route_ns"], ct2_pf=ct, ct2_tol=tol)
+        plan = schedule(x["monitor_V"], therm, x["PWM_V"], bank, x["route_ns"], ct2_pf=ct, ct2_tol=tol, **SLEW)
         t = ready(plan, rt)
         t.pop("precharge")
         if key == "default":
@@ -80,7 +80,8 @@ def evaluate(files, proof):
         )
     rejected = profiles.pop("excluded_820")
     assert rejected["thermal_by_residual_us"]["0.15"] < 0
-    assert profiles["rt68_ct910"]["DONE_3p5_U46_extra5_ms"] > 100
+    assert all(p["DONE_3p5_U46_extra5_ms"] < 100 for p in profiles.values())
+    assert profiles["default"]["timing"]["cold"]["5"]["room_ms"] > 1
     return dict(
         artwork="E.1",
         measured=False,

@@ -10,11 +10,11 @@ import numpy as np
 import pcbnew
 from build_b1_14_monitor import DEST as MONITOR
 from check_a3_ntc_slot import STAGES, VIN, solve_sheet
-from check_a3_p2d_restart import decay
 from check_a3_reset_startup import EXACT, NETS, require_pins, schedule
 from check_p2d_cn10 import CASES, MODELS, PCB, model, phases, read_netlist, run_case
 from check_p2e_cn10 import CARD, E1, GROUND, PATHS, Gate, baseline, bench, extract_card
 from measure_p2d_charge import REFERENCE_MA
+from p2e_s2 import SLEW
 
 GND_TH = "R174.2 TH1.2 U45.4 U45.9".split()
 
@@ -67,7 +67,7 @@ def inspect_pins(files):
         U46="TPS22997RYZR",
         U47="TPS3895ADRYR",
         C172="GRM0335C1H221GA01D",
-        C173="GRM1555C1H103JE01D",
+        C173="GRM1555C1H822GE01D",
         R184="RC0402JR-0715ML",
         C144="GRM1555C1H101FA01D",
         C147="GRM1555C1H102GA01D",
@@ -84,6 +84,38 @@ def inspect_pins(files):
         assert {("JP1", "2"), ("R7", "1"), ("TP8", "1")} in bn.values()
         assert any({("JM1", "22"), ("TP2", "1"), ("U3", "4")} <= pins for pins in bn.values())
     return nets
+
+
+def decay(*, slew_nf, slew_tol):
+    """Passive bound with a constant opposing leakage source. No IC discharge credit."""
+    rmin = 15 * 0.95 * (1 - 65 * 0.0002)
+    rmax = 15 * 1.05 * (1 + 65 * 0.0002)
+    cmax = slew_nf * (1 + slew_tol) * (1 + 65 * 0.000030) + 0.010
+    tau_ms = rmax * cmax
+    cases = {}
+    for leak in (0, 1, 5, 10):
+        floor = rmax * leak / 1000
+        t = None if floor >= 0.1 else tau_ms * math.log((15 - floor) / (0.1 - floor))
+        cases[str(leak)] = {
+            "floor_V": floor,
+            "ms_to_100mV": t,
+            "at_ms_mV": {
+                str(ms): 1000 * (floor + (15 - floor) * math.exp(-ms / tau_ms))
+                for ms in (100, 500, 1000, 1200, 1500)
+            },
+        }
+    return {
+        "rmin_Mohm": rmin,
+        "rmax_Mohm": rmax,
+        "cmax_nF": cmax,
+        "tau_ms": tau_ms,
+        "parallel_10M_min_Mohm": 1 / (1 / rmin + 0.1),
+        "max_uA_15V": 15 / rmin,
+        "max_uW_15V": 225 / rmin,
+        "cases_nA": cases,
+        "assumed_target_V": 0.10,
+        "assumed_start_V": 15,
+    }
 
 
 def passive(r1, r2, uf):
@@ -192,7 +224,7 @@ def screen(folder, files):
     report, bank = baseline(files)
     with ZipFile(CARD) as z:
         _, x = model(z)
-    from p2e_s1 import update_model
+    from p2e_s2 import update_model
     update_model(x)
     data = json.loads(files["Checks/CN10.json"])
     assert data["fixture"] == "B1.14-ME"
@@ -215,7 +247,7 @@ def screen(folder, files):
     ]:
         rail = passive(*div, vin)
         power = rail["heat_mW"] / 1000
-        plan = schedule(x["monitor_V"], therm, x["PWM_V"], bank, x["route_ns"])
+        plan = schedule(x["monitor_V"], therm, x["PWM_V"], bank, x["route_ns"], **SLEW)
         timing = ready(plan)
         times = report["assemblies"]["X7R"]["rise_ms"]
         loads = phases(bank, times)
@@ -316,7 +348,8 @@ def screen(folder, files):
         nets=paths,
         vin_uF=vin,
         mux_uF=bank["mux"]["uF"],
-        C173=decay(),
+        C173=decay(**SLEW),
+        slew=SLEW,
         R7_model_mA=REFERENCE_MA,
         options=options,
     )

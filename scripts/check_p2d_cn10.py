@@ -267,7 +267,8 @@ def run_case(mesh, loads, report, case, *, gate=None, thermal=None):
         assert min(current) > -1e-10 and abs(current.sum() - card) < 1e-10
         sense = feed - k @ iv - max(dg[mi] + 5.83 * (dg[mi] - dg[g.idx["R115.2"]])) - SENSE_ERROR
         ref = dg[bucks[1]]
-        offset = ref - dg[u] + 2.05 * (ref - dg[g.idx["R7.2"]]) + (20.5 / 523) * (ref - dg[g.idx["R138.2"]])
+        a, b = report.get("io_feedback_ratios", (2.05, 20.5 / 523))
+        offset = ref - dg[u] + a * (ref - dg[g.idx["R7.2"]]) + b * (ref - dg[g.idx["R138.2"]])
         loss = io_loss(mesh["IO_1V8"], decaps)
         # The IO rail is outside the static comparator model until it has settled.
         regulated = "IO" not in stage

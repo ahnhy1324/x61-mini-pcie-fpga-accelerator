@@ -335,6 +335,10 @@ def write_index(data):
             e_profiles={"ntc_57k6":"default","ntc_71k5":"late","p2e_49k9":"early","pair_2870_499":"pair"}
             options=cycle["options"]
             from measure_p2e_start import PROFILES as TIMER_PROFILES
+            extra = json.loads(p2e.read("Checks/S2-load.json"))
+            cases = json.loads(p2e.read("Checks/S2.json"))["results"]
+            if extra["assembly"] != "S2" or extra["pdn"]["count"] != 1024:
+                raise ValueError("Missing E.1h S2 transient analysis")
             timers=json.loads(p2e.read("Checks/P2E-timers.json"))
             if (timers["release"] or timers["measured"] or timers["profiles"]["default"]["timing"]!=options["default"]["timing"]
                     or set(timers["qualification"])!=set(TIMER_PROFILES)-{"default"}):
@@ -363,6 +367,8 @@ def write_index(data):
             default=dict(rail=options["default"]["rail"]), pair=dict(rail=options["pair"]["rail"]),
             ct=dict(tau_ms=cycle["C173"]["tau_ms"],floor_V=cycle["C173"]["cases_nA"]["5"]["floor_V"]),
             cold=options["default"]["timing"]["cold"])
+        data['p2e']['s2'] = dict(timing=extra["timing"], margin={
+            k:{rail:cases[k]["margin_mV"][rail] for rail in ("AUX_2V5","SERDES_2V5")} for k in ("S1","S2")})
         data['p2e']['timers'] = timers['profiles']
         data['p2e']['bench'] = options['default']['mesh']['fine']['bench']
         data['p2e']['slot_mA'] = options['default']['mesh']['fine']['three_50_mA']

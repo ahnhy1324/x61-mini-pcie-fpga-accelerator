@@ -20,6 +20,7 @@ V10 = 0.00185
 V25 = 0.002825
 KOA = 0.003125
 OLD = dict(
+    io_top=20500, io_trim=523000, fb1=65, fb2=65,
     r9=0.00215,
     r139=64.9,
     r10=0.001,
@@ -81,6 +82,10 @@ NEW = dict(
 )
 
 
+S2 = NEW | dict(r6=V10, io_top=20000, io_trim=226000, r7=V10, r106=V10,
+                r180=309000, r181=332000, fb1=39, fb2=65)
+
+
 def err(e, r):
     return e + (0.01 if e in (V25, V10) else 0.05) / r
 
@@ -89,11 +94,11 @@ def limits(**changes):
     q = OLD | changes
     r = q["r139"]
     r9 = 8660 * (err(V25, 8660) if q["r9"] == V25 else q["r9"]) + r * 0.028 + 0.05
-    io, ei = trimmed_leg(10000, q["r7"] - 0.05 / 10000, 523000)
+    io, ei = trimmed_leg(10000, q["r7"] if q["r7"] in (V10, V25) else q["r7"] - 0.05 / 10000, q["io_trim"])
     aux, ea = trimmed_leg(3090, q["r12"], q["r180"])
     reg = dict(
         CORE=regulator_limits(8660 + r, 10000, 0.004, r9 / (8660 + r), q["r10"]),
-        IO=regulator_limits(20500, io, 0.008, q["r6"], ei),
+        IO=regulator_limits(q["io_top"], io, 0.008, err(q["r6"], q["io_top"]) if q["r6"] == V10 else q["r6"], ei),
         AUX=regulator_limits(10000, aux, 0.008, err(q["r11"], 10000), ea),
     )
     low, el = trimmed_leg(2000, q["r107"], q["r181"])
@@ -141,7 +146,7 @@ def ground(mesh, population):
         points = []
         u, fb, rv = [
             ("U3.4", "R10.2", (8660 + population["r139"]) / 10000),
-            ("U4.4", "R7.2", 2.05),
+            ("U4.4", "R7.2", population["io_top"] / 10000),
             ("U5.4", "R12.2", 10000 / 3090),
         ][0 if i < 4 else 1 if i == 4 else 2]
         ref = pos(u)
@@ -152,7 +157,7 @@ def ground(mesh, population):
             if i >= 4:
                 rs += (
                     f
-                    * (20.5 / 523 if i == 4 else 10000 / population["r180"])
+                    * (population["io_top"] / population["io_trim"] if i == 4 else 10000 / population["r180"])
                     * (ref - pos("R138.2" if i == 4 else "R180.2"))
                 )
             ss = mon + b * [
@@ -209,7 +214,7 @@ def steady(mesh, population):
             upper = (t[0] - t[inds])[:, 1:].max() * 0.1
             spread = max((t[inds] - tap)[:, 1:].max() * 0.1, spread)
         if i >= 5:
-            release = raw_v[i - 5] + (65 + max(tap[inds])) * amps + 0.03
+            release = raw_v[i - 5] + (population["fb1" if i == 5 else "fb2"] + max(tap[inds])) * amps + 0.03
         out[n] = dict(
             release=release + g[n][0],
             detect=spread + g[n][1],
@@ -220,22 +225,29 @@ def steady(mesh, population):
     return out
 
 
-def unload(mesh):
-    from check_a3_ntc_aux_trim import pulse
-
+def aux_mesh(mesh, factor):
     # The positive copper upstream is reduced with U46 input pins shorted.
     raw = np.array(mesh["RAW_2V5"]["mOhm"])
     series = 1 / np.linalg.solve(raw[1:, 1:], np.ones(3)).sum()
+    work = {k: dict(row, mOhm=np.array(row["mOhm"]) * factor) for k, row in mesh.items()}
+    work["RAW_2V5"]["mOhm"] = work["RAMP_2V5"]["mOhm"] + series * factor
+    aux = work["AUX_2V5"]
+    ids = [0, 1, 2, 3, 4, 6, 5, 8, 7]
+    aux["targets"] = [aux["targets"][i] for i in ids]
+    aux["mOhm"] = aux["mOhm"][np.ix_(ids, ids)]
+    assert aux["targets"][-1] == "U1.P15"
+    return work
+
+
+def unload(mesh, mixed=False):
+    from check_a3_ntc_aux_trim import pulse
+
     out = {}
     for factor, cap in [(1, 3), (0.5, 3), (0.5, 4), (0.5, 5)]:
-        work = {k: dict(row, mOhm=np.array(row["mOhm"]) * factor) for k, row in mesh.items()}
-        work["RAW_2V5"]["mOhm"] = work["RAMP_2V5"]["mOhm"] + series * factor
-        aux = work["AUX_2V5"]
-        ids = [0, 1, 2, 3, 4, 6, 5, 8, 7]
-        aux["targets"] = [aux["targets"][i] for i in ids]
-        aux["mOhm"] = aux["mOhm"][np.ix_(ids, ids)]
-        assert aux["targets"][-1] == "U1.P15"
-        out[f"{factor}x_{cap}uF"] = pulse(work, [cap] * 2, [15] * 2, [390] * 2, 0.004, 0.1).tolist()
+        work = aux_mesh(mesh, factor)
+        out[f"{factor}x_{cap}uF"] = pulse(
+            work, [cap] * 2, [13 if mixed else 15, 15], [180 if mixed else 390, 390], 0.004, 0.1
+        ).tolist()
     return out
 
 
@@ -244,8 +256,9 @@ def report(ports, transient=None):
 
     meshes = {l: {k: v[l] for k, v in ports.items()} for l in ["fine", "coarse"]}
     fine = meshes["fine"]
-    screens = {k: steady(m, OLD | NEW) for k, m in meshes.items()}
+    screens = {k: steady(m, OLD | S2) for k, m in meshes.items()}
     auxs = {k: unload(m) for k, m in meshes.items()}
+    mixed = {k: unload(m, True) for k, m in meshes.items()}
     balls = ["uniform"] + fine[RAILS[0]]["targets"][5:]
     if transient is None:
         transient = {
@@ -254,6 +267,7 @@ def report(ports, transient=None):
 
     def evaluate(change):
         v, t = limits(**change)
+        transients = mixed if change.get("fb1") == 39 else auxs
         dc = {k: steady(m, OLD | change) for k, m in meshes.items()}
         results = {}
         for i, k in enumerate(RAILS):
@@ -279,13 +293,22 @@ def report(ports, transient=None):
                 p["upper"] = (1890 if i == 4 else 2625) - reg["maximum_dc"] * 1000 - 8.5 - envelope["upper"]
                 if i >= 5:
                     for mode in auxs["fine"]:
-                        p["upper_" + mode] = p["upper"] - max(a[mode][i - 5][0] for a in auxs.values())
+                        p["upper_" + mode] = p["upper"] - max(a[mode][i - 5][0] for a in transients.values())
         return dict(PWM_V=v, monitor_V=t, margin_mV=results)
 
     cases = {
         "old": {},
         "all_25": ALL25,
         "S1": NEW,
+        "S2": S2,
+        "S2_with_S1_filter": S2 | dict(fb1=65),
+        "S2_with_S1_monitor": S2 | dict(r181=430000),
+        "S2_r7_25": S2 | dict(r7=V25),
+        "S2_r106_25": S2 | dict(r106=V25),
+        "S2_r107_25": S2 | dict(r107=V25),
+        "S2_r11_10": S2 | dict(r11=V10),
+        "S2_r10_10": S2 | dict(r10=V10),
+        "S2_r10_25": S2 | dict(r10=V25),
         "R9_only": dict(r9=V25),
         "R12_only": dict(r12=V25),
         "S1_no_CORE_trim": NEW | dict(r139=64.9),
@@ -297,13 +320,14 @@ def report(ports, transient=None):
         cases["S1_relax_" + ref] = NEW | {ref: V25}
     return dict(
         layout="E.1h",
-        assembly="S1",
+        assembly="S2",
         release=False,
         measured=False,
         parameters=OLD,
         overrides=cases,
         dc_mV=screens,
-        aux_step_mV=auxs,
+        aux_step_mV=mixed,
+        previous_aux_step_mV=auxs,
         core_step_mV=transient,
         results={k: evaluate(v) for k, v in cases.items()},
     )
