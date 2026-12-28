@@ -1,4 +1,4 @@
-"""Read E.1g X2 geometry and absolute Excellon XY for the inner isolation screen."""
+"""Read E.1h X2 geometry and absolute Excellon XY for the inner isolation screen."""
 
 import csv
 import io

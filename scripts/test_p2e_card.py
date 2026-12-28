@@ -1,4 +1,4 @@
-"""Electrical cross-checks on the published E.1g data, or on an unpacked design in Checks."""
+"""Electrical cross-checks on the published E.1h data, or on an unpacked design in Checks."""
 
 import csv
 import io

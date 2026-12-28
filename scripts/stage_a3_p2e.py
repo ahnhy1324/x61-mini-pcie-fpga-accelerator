@@ -76,7 +76,7 @@ def sheet(b, folder):
     path = foot("U33").GetPath().AsString().rsplit("/", 1)[0]
     for p in folder.glob("*.kicad_sch"):
         t = substitute(p.read_text(encoding="utf8"), '(rev "R4.10-P2D")', f'(rev "{REV}")')
-        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1g - switched slot")
+        t = substitute(t, "Artwork D.2 - debug routing", "Artwork E.1h - switched slot")
 
         def remove(prefix):
             return substitute(t, _expression(t, t.index(prefix)), "")
@@ -922,8 +922,9 @@ def stage(root, cli):
     reference_margins(b)
     from p2e_lands import reinforce
     from p2e_spacing import spread
-    (root / "lands.json").write_text(json.dumps(spread(b,reinforce(b)),indent=1)+"\n",encoding="utf8")
-    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1g - switched slot")
+    from p2e_annular import apply
+    (root / "lands.json").write_text(json.dumps(apply(b,spread(b,reinforce(b))),indent=1)+"\n",encoding="utf8")
+    b.GetTitleBlock().SetRevision("A3 " + REV + " Artwork E.1h - switched slot")
     b.BuildConnectivity()
     fill_zones_guarded(b)
     pcb.SaveBoard(str(path), b)

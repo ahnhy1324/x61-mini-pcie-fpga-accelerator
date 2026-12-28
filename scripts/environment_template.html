@@ -21,19 +21,19 @@
 </style>
 </head>
 <body>
-<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>E.1g 열 차단 설정과 X61 측정점, 저장된 PCB 동박과 귀환 경로를 검토합니다. 접합 온도와 EMC는 시제품에서 확인합니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="#a3-ntc-thermal">A3 NTC 초도 열 시험</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
+<header><div class="eyebrow">X61 ACCELERATOR / ENVIRONMENT REVIEW</div><h1>환경·노이즈 설계 검토</h1><p>E.1h 열 차단 설정과 X61 측정점, 저장된 PCB 동박과 귀환 경로를 검토합니다. 접합 온도와 EMC는 시제품에서 확인합니다.</p><nav class="toplinks"><a href="index.html">← CAD·3D·아트웍</a><a href="#a3-ntc-thermal">A3 NTC 초도 열 시험</a><a href="manufacturing.html">기판 제작 견적</a><a href="assembly.html">부품·실장 위치</a><a href="../docs/emi-noise-layout.md">배선 검토 문서</a><a href="../docs/thermal-environment-design.md">열 설계 근거</a></nav></header>
 <section class="section panel" id="a3-u32-input-loop"><h2>U32 외부 USB 전원 입력 루프</h2><p>입력 루프의 PCB 투영 면적은 2.585 → 2.105 mm²입니다. C132의 접지 귀환선은 0.42 mm로 넓혔고, 네 비아에 수직으로 인출했습니다. <a href="a3-direct-monitor/a3-u32-return-comparison.png">같은 배율의 B.Cu Gerber 전후</a> · <a href="../docs/data/a3-u32-input-loop.json">기하와 검증 수치</a></p></section>
 <main>
 <section class="panel textpanel" id="p2e-thermal" aria-labelledby="p2e-thermal-title">
-<h2 id="p2e-thermal-title">E.1g · X61 WWAN 시험판의 열 보호</h2>
+<h2 id="p2e-thermal-title">E.1h · X61 WWAN 시험판의 열 보호</h2>
 <p><a href="#geometry-title">동박 지도와 기준면 공백 확대</a> · <a href="../docs/emi-noise-layout.md">검토 기록</a> · <a href="index.html#p2e">카드와 지그 검토</a></p>
-<p><strong>실측 전 · 제작 보류</strong>　기본 R173은 57.6 kΩ, R174는 10 kΩ입니다. 동박 전압차와 납땜 오차를 포함해 E.1g에서 사용할 여유를 다시 계산했습니다. 아래의 초도 견적판 표와 구분해 사용하세요.</p>
+<p><strong>실측 전 · 제작 보류</strong>　기본 R173은 57.6 kΩ, R174는 10 kΩ입니다. 동박 전압차와 납땜 오차를 포함해 E.1h에서 사용할 여유를 다시 계산했습니다. 아래의 초도 견적판 표와 구분해 사용하세요.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">R173</th><th scope="col">명목 차단 / 복귀</th><th scope="col">정상 TH1 상한</th><th scope="col">접합 목표 75°C까지 열 여유</th></tr></thead>
 <tbody><tr><td>49.9 kΩ · 조기</td><td>56.1 / 46.0°C</td><td>52.45°C 미만</td><td>16.30°C</td></tr>
 <tr><td>57.6 kΩ · 기본</td><td>59.8 / 49.8°C</td><td>55.90°C 미만</td><td>12.35°C</td></tr>
 <tr><td>71.5 kΩ · 지연</td><td>65.6 / 55.5°C</td><td>61.15°C 미만</td><td>6.15°C</td></tr></tbody></table></div>
 <p>차단 시 접합과 TH1의 온도차, 차단 후 추가 상승과 오차의 합이 열 여유 안에 있어야 합니다. 전원 방전용 2.87 kΩ과 499 Ω 실장은 두 부품을 함께 바꾸는 별도 시험입니다.</p>
-<p><a href="index.html#a3-r173">E.1g 온도 계산</a> · <a href="index.html#e-cycle">재기동 시간과 전류</a> · <a href="../docs/manufacturing/a3-p2e-limits.md">조립과 계측</a></p>
+<p><a href="index.html#a3-r173">E.1h 온도 계산</a> · <a href="index.html#e-cycle">재기동 시간과 전류</a> · <a href="../docs/manufacturing/a3-p2e-limits.md">조립과 계측</a></p>
 </section>
 <section class="panel textpanel" id="a3-ntc-thermal" aria-labelledby="ntc-thermal-title">
 <h2 id="ntc-thermal-title">A3 NTC 초도판의 열 차단과 복귀</h2>
@@ -77,17 +77,17 @@
 <p>별도 8층 시험에서 SERDES AUX 2.5 V 감시선을 연결했습니다. 형상 DRC 0건과 미연결 3건을 확인했습니다. In4 IO 전원 구리 손실 29.166 mm²를 검토 자료에 표시했습니다. <a href="a3-direct-monitor/serdes-aux-routing-trial.png">배선층과 IO 구리 확대</a> · <a href="a3-direct-monitor/A3-SERDES-AUX-routing-trial-REVIEW-ONLY.zip">SERDES AUX 시험 PCB와 증빙</a></p>
 </section>
 <section class="section panel textpanel" aria-labelledby="pdn-title"><h2 id="pdn-title">A3 전원 노이즈와 부하 해제</h2><p><a href="../docs/card-serdes-compact-filter.md">8층 120 Ω 필터의 전압·노이즈 비교</a> · <a href="a3-compact-filter/A3-compact-filter-TX-bypass-review.zip">TX 바이패스 KiCad·3D·CAM</a> · <a href="../docs/card-serdes-filter-qualification.md">필터 후보와 시험 조건</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-filter-release.png">부하 해제 파형 확대</a></p><p>120 Ω 비드와 100 µF 폴리머 감쇠안을 비교했습니다. 새 연결의 저항과 인덕턴스를 넣어 전압 여유를 계산했고, 전면 후보 세 곳의 동박 충돌을 KiCad에서 확인했습니다. <a href="../docs/card-serdes-damper-review.md">전압 여유와 배치 검증</a> · <a href="assets/artwork/card/coordinate-overlays/serdes-damper-placement-conflicts.svg">동박 충돌 확대</a> · <a href="assets/schematic/detail/candidate-polymer-filters.png">감쇠 회로 Sheet 5</a></p><p><a href="../hardware/a3_damper_fixture/README.md">외부 감쇠 시험 PCB와 계측 방법</a> · <a href="a3-damper-fixture/assembly.png">조립 3D</a> · <a href="a3-damper-fixture/a3-damper-fixture-cam.zip">시험 PCB Gerber·드릴·BOM</a></p><p><a href="../docs/card-core-monitor-candidate.md">저전압 감시 회로 검증</a> · <a href="../docs/card-core-monitor-placement.md">8층 배치·켈빈 배선 시험</a> · <a href="a3-monitor-placement/A3-monitor-placement-review.zip">KiCad·3D·CAM 발췌</a> · <a href="a3-monitor-placement/tx-bypass-impedance.png">C161 임피던스</a> · <a href="assets/schematic/detail/candidate-power-sense-main.png">후보 Sheet 14</a> · <a href="assets/schematic/detail/candidate-power-sense-analog.png">후보 Sheet 15</a></p></section>
-<section aria-labelledby="geometry-title"><h2 id="geometry-title">E.1g · PCB 좌표에서 보는 노이즈 경로</h2>
-<p>77개 중 6개는 인출부를 제외하면 검사할 중심선이 없습니다. 나머지 71개의 중심선 공백은 0 mm입니다. 이전의 27개 구간에서 보이던 선폭 가장자리 공백도 해소했습니다. 비인접층 투영 두 곳에서는 중간 층의 영향을 따로 검토해야 합니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
+<section aria-labelledby="geometry-title"><h2 id="geometry-title">E.1h · PCB 좌표에서 보는 노이즈 경로</h2>
+<p>77개 중 5개는 인출부를 제외하면 검사할 중심선이 없습니다. 나머지 72개의 중심선 공백은 0 mm입니다. 이전의 27개 구간에서 보이던 선폭 가장자리 공백도 해소했습니다. 비인접층 투영 두 곳에서는 중간 층의 영향을 따로 검토해야 합니다. 층간 정렬과 식각 공차를 포함하지 않은 값입니다.</p>
 <p><a href="a3-ntc-push-pull/A3-P2E-planes.svg">배선 전후와 PCIe 송신부 확대</a> · <a href="../docs/data/a3-p2e-planes.json">거버와 KiCad 대조 수치</a> · <a href="../docs/emi-noise-layout.md">변경점과 실물 시험</a></p>
 <p class="sectionlead">드릴 가공 후의 거버를 기준으로 계산했습니다.  신호 비아 주변 반경 0.55 mm와 PCIe·REFCLK의 접점 인출부를 제외했습니다.</p>
 <div id="risk-focus" class="controls" style="margin:8px 0 14px;flex-wrap:wrap"></div>
 <article id="via-audit" class="panel" style="margin:14px 0;padding:16px">
 <h3>비아 644개 · 드릴 보정 후 남는 구리 폭</h3>
-<p>8개 층의 비아 랜드 5,152개와 드릴 좌표를 대조했습니다. E.1d의 440개 비아에서 랜드를 넓혔으며 홀 지름은 유지했습니다. <a href="https://www.pcbway.com/advanced-pcb-capabilities.html">PCBWay 공개 사양</a>의 3 mil을 기준으로 비교합니다. 가정한 공구 보정과 추가 손실은 업체 보증치가 아닙니다.</p>
+<p>8개 층의 비아 랜드 5,152개와 드릴 좌표를 대조했습니다. E.1g의 644개 비아 모두 최소 랜드를 넓혔습니다. 238개는 위치도 옮겼습니다. 홀 지름은 동일합니다. <a href="https://www.pcbway.com/advanced-pcb-capabilities.html">PCBWay 공개 사양</a>의 3 mil을 기준으로 비교합니다. 가정한 공구 보정과 추가 손실은 업체 보증치가 아닙니다.</p>
 <div class="controls" style="flex-wrap:wrap">
 <label>공구 지름 증가 <select id="via-tool"><option>32</option><option>40</option><option selected>50</option></select> µm</label>
-<label>추가 반경 손실 <select id="via-loss"><option>0</option><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option></select> µm</label>
+<label>추가 반경 손실 <select id="via-loss"><option>0</option><option>10</option><option>15</option><option>20</option><option selected>25</option><option>30</option></select> µm</label>
 </div>
 <p aria-live="polite" style="margin:10px 0"><strong id="via-count"></strong></p>
 <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
@@ -103,7 +103,7 @@
 <div class="via-layout">
 <div>
 <div class="controls" style="flex-wrap:wrap">
-<label>표시할 비아 <select id="via-filter"><option value="all">전체 644개</option><option value="move">위치 변경 119개</option><option value="land">랜드만 변경 321개</option><option value="fill">충전 검토 186개</option><option value="risk">3 mil 미달</option><option value="inner">보정 후 내층 9 mil 미만</option></select></label>
+<label>표시할 비아 <select id="via-filter"><option value="all">전체 644개</option><option value="move">위치 변경 238개</option><option value="land">랜드만 변경 406개</option><option value="fill">충전 검토 186개</option><option value="risk">3 mil 미달</option><option value="inner">보정 후 내층 9 mil 미만</option></select></label>
 <strong id="via-total" aria-live="polite"></strong>
 </div>
 <svg id="via-map" role="group" aria-label="앞면 기준 비아 위치도" viewBox="98.7 69 32.6 52.95" style="display:block;width:100%;max-height:590px;margin:auto"></svg>
@@ -117,7 +117,7 @@
 <div class="controls" style="flex-wrap:wrap;margin:8px 0">
 <button id="via-first">최소 링</button><button id="via-neighbors">최소 홀 간격</button>
 </div>
-<p class="small muted">점 하나가 비아 하나입니다. 진한 청록색은 위치와 랜드 변경, 파란색은 랜드만 변경, 회색은 유지, 빨간색은 선택한 조건에서 3 mil 미달입니다. 보라색 원 두 개는 선택한 비아 쌍입니다. 공칭 홀 간격이 379.4 µm 이하인 21쌍을 좁은 순서로 표시합니다.</p>
+<p class="small muted">점 하나가 비아 하나입니다. 진한 청록색은 위치와 랜드 변경, 파란색은 랜드만 변경, 빨간색은 선택한 조건에서 3 mil 미달입니다. 보라색 원 두 개는 선택한 비아 쌍입니다. 공칭 홀 간격이 385 µm 이하인 49쌍을 좁은 순서로 표시합니다.</p>
 <label style="display:block;margin:14px 0 6px">위치 선택 <select id="via-list" style="display:block;width:100%;max-width:100%;margin-top:5px"></select></label>
 <div id="via-info" aria-live="polite"></div>
 <p class="small muted">위치는 기판 앞면의 KiCad 좌표입니다. 폭은 8개 층 중 최솟값입니다. 내층 간격은 공칭 홀 → 보정 공구 순입니다. PCBWay 8층 9 mil은 보정 전 기준입니다. 보정 후 항목은 비교용입니다. 추가 반경 손실은 링에만 적용합니다. 두 홀에 생긴 상대 거리 감소량은 홀 간격에서 한 번만 뺍니다. 각 쌍별 가정이며 실제 불량률을 뜻하지 않습니다.</p>
@@ -126,17 +126,17 @@
 </div>
 <figure id="p2e-spacing" style="margin:18px 0 0">
 <div class="controls" style="flex-wrap:wrap;margin-bottom:10px"><label>거버 확대 위치 <select id="copper-area" style="max-width:100%">
-<option value="all">전체 15곳</option><option>C132 접지</option><option>L2 코어 전원</option><option>U12 OUT1</option><option>J3 VBUS</option><option>U1 IO 전원</option><option>최소 홀 간격</option><option>C56 접지</option><option>U4와 C7</option><option>C133 접지</option><option>J3 접지</option><option>U11 접지</option><option>U18 접지</option><option>R26 전원</option><option>R100 감지</option><option>U15 TDO</option></select></label>
+<option value="all">전체 18곳</option><option>C132 접지</option><option>L2 코어 전원</option><option>U12 OUT1</option><option>J3 VBUS</option><option>U1 IO 전원</option><option>최소 홀 간격 · GND</option><option>C56 접지</option><option>U4와 C7</option><option>C133 접지</option><option>J3 접지</option><option>U11 접지</option><option>U18 접지</option><option>R26 전원</option><option>R100 감지</option><option>U15 TDO</option><option>U2.8 접지</option><option>SerDes 켈빈 감지</option><option>최소 잔여 링</option></select></label>
 <a href="a3-ntc-push-pull/A3-P2E-spacing.svg">전체 원본 열기</a></div>
-<div id="copper-crop" style="width:100%;max-width:100%;overflow:hidden;margin:0 auto"><a href="a3-ntc-push-pull/A3-P2E-spacing.svg"><img src="a3-ntc-push-pull/A3-P2E-spacing.svg" loading="lazy" width="1320" height="1887" style="display:block;width:100%;height:auto" alt="거버 확대 15곳. C132 접지 귀환, L2와 VBUS 전원, OUT1, U1의 IO 전원과 JTAG의 최소 간격"></a></div>
-<figcaption>주황 점선은 E.1f 홀, 검은 원은 E.1g 드릴입니다. 위에서 내려다본 같은 배율입니다. 양쪽 지름에 각각 50 µm를 더하면 최소 간격은 282.14 µm에서 323.00 µm로 늘어납니다. 두 중심이 추가로 25 µm 접근하면 11 mil 미만인 쌍은 11개에서 0개로 줄어듭니다. 거버에서 검출한 폭 0.1016 mm 미만의 긴 평행 틈 4곳과 작은 폐쇄 공백 12곳을 정리했습니다. <a href="../docs/data/a3-p2e-etch.json">검사 범위와 결과</a> <a href="../docs/emi-noise-layout.md">변경 근거와 실제 제작 전 확인 사항</a></figcaption></figure>
+<div id="copper-crop" style="width:100%;max-width:100%;overflow:hidden;margin:0 auto"><a href="a3-ntc-push-pull/A3-P2E-spacing.svg"><img src="a3-ntc-push-pull/A3-P2E-spacing.svg" loading="lazy" width="1320" height="2226" style="display:block;width:100%;height:auto" alt="거버 확대 18곳. C132 접지 귀환, L2와 VBUS 전원, OUT1, U1의 IO 전원과 접지 비아 간격, U2.8과 SerDes 감지선, 최소 링"></a></div>
+<figcaption>주황 점선은 E.1g 홀, 검은 원은 E.1h 드릴입니다. 위에서 내려다본 같은 배율입니다. 양쪽 지름에 각각 50 µm를 더하면 최소 간격은 323.00 µm에서 330.24 µm로 늘어납니다. 두 중심이 추가로 50 µm 접근하면 11 mil 미만인 쌍은 21개에서 0개로 줄어듭니다. 일부 쌍의 간격은 줄었습니다. 거버에서 평행선 사이의 좁은 틈과 작은 폐쇄 공백을 다시 검사해 두 항목 모두 0건을 확인했습니다. <a href="../docs/data/a3-p2e-etch.json">검사 범위와 결과</a> <a href="../docs/emi-noise-layout.md">변경 근거와 실제 제작 전 확인 사항</a></figcaption></figure>
 </article>
 <article id="reg-audit" class="panel" style="margin:14px 0;padding:16px">
 <h3>층간 정렬 여유</h3>
-<p>인접층 69개 중 5개는 카드 접점 경계에 닿습니다. 나머지 64개에서 각 구간에 가장 불리한 방향으로 접지면이 이동한다고 가정합니다. 설정한 거리 안에서 접지면 경계에 닿을 수 있는 구간을 표시합니다. 모두 동시에 발생한다는 뜻은 아닙니다. 제조사 허용치와 실제 불량률은 별도 확인이 필요합니다.</p>
+<p>인접층 70개 중 5개는 카드 접점 경계에 닿습니다. 나머지 65개에서 각 구간에 가장 불리한 방향으로 접지면이 이동한다고 가정합니다. 설정한 거리 안에서 접지면 경계에 닿을 수 있는 구간을 표시합니다. 모두 동시에 발생한다는 뜻은 아닙니다. 제조사 허용치와 실제 불량률은 별도 확인이 필요합니다.</p>
 <div class="controls" style="flex-wrap:wrap"><label>판정 위치 <select id="reg-metric"><option value="edge">배선 가장자리</option><option value="center">배선 중심</option></select></label><label>가정한 이동 거리 <select id="reg-shift"><option>0</option><option>10</option><option selected>25</option><option>50</option><option>75</option></select> µm</label><strong id="reg-count" aria-live="polite"></strong></div>
 <div id="reg-targets" class="controls" style="flex-wrap:wrap;margin-top:8px"></div><p class="muted small" id="reg-detail"></p>
-<details><summary>집계에서 분리한 13개 구간</summary><div id="reg-skip"></div></details>
+<details><summary>집계에서 분리한 12개 구간</summary><div id="reg-skip"></div></details>
 </article>
 <div class="geometry-grid"><article class="panel"><div class="panelhead"><p class="small muted" id="stack-note"></p><div class="controls" role="group" aria-label="검토 구리층"><span id="layer-controls" class="controls"></span><span class="spacer"></span><button id="zoom-in" aria-label="PCB 확대">＋</button><button id="zoom-out" aria-label="PCB 축소">－</button><button id="zoom-reset">전체</button><button id="zoom-selection">선택 확대</button></div><div class="legend"><label><input type="checkbox" data-show="switching" checked><span class="swatch" style="background:#df653c"></span>SW 구리</label><label><input type="checkbox" data-show="sensitive" checked><span class="swatch" style="background:#7252ad"></span>민감 net</label><label><input type="checkbox" data-show="ground" checked><span class="swatch" style="background:#228268"></span>국부 GND</label><label><input type="checkbox" data-show="plane" checked><span class="swatch" style="background:#d7e8de"></span><span id="plane-label">GND 기준/투영면</span></label></div></div><div class="board-wrap"><svg id="board" viewBox="97 67 36 58" tabindex="0" role="img" aria-label="실제 PCB 환경 검토 지도. 드래그로 이동, 더하기와 빼기로 확대, Home으로 전체 보기."></svg></div><div class="board-note"><p id="layer-note"></p><p>주황 SW · 파랑 USB · 보라 REFCLK/크리스털 · 청록 FB/SENSE/KELVIN · 갈색 CT · 회색 PCIe · 빨간 × 미해결 GND</p><p>도형·표 항목을 선택하면 경로와 좌표가 표시됩니다. 드래그 이동, ＋/－ 확대, Home 전체 보기.</p></div></article>
 <div class="side-stack"><article class="panel selection" id="selection" aria-live="polite"></article><article class="panel"><div class="panelhead"><h3>스위칭 구리 · 입력 루프</h3><p class="small muted">면적 합격 한도는 없습니다. 입력 루프는 소자 내부를 직선으로 가정한 외부 경로 영역입니다.</p></div><div class="tablewrap"><table><thead><tr><th>출력 / 층</th><th>SW 면적</th><th>SW 길이</th><th>입력 루프</th></tr></thead><tbody id="switch-table"></tbody></table></div></article><article class="panel"><div class="panelhead"><h3>접지 귀환의 실제 연결</h3><p class="small muted">출발 pad에서 인접 GND 면에 접촉하는 via까지의 구리 경로.</p></div><div class="tablewrap"><table><thead><tr><th>위치</th><th>경로 길이</th><th>상태</th></tr></thead><tbody id="ground-table"></tbody></table></div></article><article class="panel issuebox"><h3>이 입력에서 남은 확인</h3><ul id="geometry-open"></ul></article></div></div></section>
@@ -323,7 +323,7 @@ function drawViaMap(tool,loss){
   selected=create('circle',{cx,cy,r:.53,stroke:'#da6500',fill:'none','stroke-width':.14,'pointer-events':'none'});
   svg.append(selected);
   const rows=[
-    ['넷',v.net],['E.1d 위치',coords(v.before_mm)+' mm'],['현재 위치',coords(v.after_mm)+' mm'],
+    ['넷',v.net],['E.1g 위치',coords(v.before_mm)+' mm'],['현재 위치',coords(v.after_mm)+' mm'],
     ['중심 이동',delta(v).toFixed(2)+' µm'],['드릴 좌표',coords(v.drill_mm)+' mm'],
     ['설계 홀',v.hole_mm.toFixed(3)+' mm'],['최소 랜드',v.prior_min_mm.toFixed(3)+' → '+v.min_mm.toFixed(3)+' mm'],
     ['잔여 링',ring(v).toFixed(2)+' µm'],
@@ -354,10 +354,10 @@ function drawViaMap(tool,loss){
 function cropCopper(){
  const frame=$('copper-crop'),img=frame.querySelector('img'),i=$('copper-area').selectedIndex-1;
  frame.style.maxWidth=i<0?'100%':'720px';
- frame.style.aspectRatio=i<0?'1320/1887':'408/323';
+ frame.style.aspectRatio=i<0?'1320/2226':'408/323';
  img.style.maxWidth='none';
  img.style.width=i<0?'100%':(1320/408*100)+'%';
- img.style.transform=i<0?'none':'translate('+(-(30+426*(i%3))*100/1320)+'%,'+(-(108+339*Math.floor(i/3))*100/1887)+'%)';
+ img.style.transform=i<0?'none':'translate('+(-(30+426*(i%3))*100/1320)+'%,'+(-(108+339*Math.floor(i/3))*100/2226)+'%)';
 }
 $('copper-area').onchange=cropCopper;
 if(window.innerWidth<650)$('copper-area').selectedIndex=1;
@@ -377,7 +377,7 @@ function viaReview(){
 }
 $('via-audit').hidden=!E.via_screen;
 if(E.via_screen){
- for(const d of E.via_map.separation_loss_um)$('via-approach').add(new Option(String(d),String(d)));
+ for(const d of E.via_map.separation_loss_um)$('via-approach').add(new Option(String(d),String(d),d===50,d===50));
  $('via-approach').onchange=$('via-filter').onchange=$('via-loss').onchange=$('via-tool').onchange=viaReview;viaReview();}
 const reg=E.registration||[];
 $('reg-audit').hidden=!reg.length;

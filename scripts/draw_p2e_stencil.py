@@ -1,4 +1,4 @@
-"""Show which REFCLK and timer lands receive solder using only E.1g Gerbers."""
+"""Show which REFCLK and timer lands receive solder using only E.1h Gerbers."""
 
 from check_a3_ntc_cam_connectivity import Flash, GerberFile, pieces, shape
 from shapely import box, union_all
@@ -7,9 +7,9 @@ from shapely import box, union_all
 def draw(files):
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="590" viewBox="0 0 1060 590" font-family="Arial, sans-serif">',
-        "<title>P2E E.1g · DNP stencil inspection</title>",
+        "<title>P2E E.1h · DNP stencil inspection</title>",
         '<rect width="1060" height="590" fill="#f1f5f7"/>',
-        '<text x="26" y="34" font-size="22" font-weight="bold" fill="#183344">E.1g   /   Stencil and exposed lands</text>',
+        '<text x="26" y="34" font-size="22" font-weight="bold" fill="#183344">E.1h   /   Stencil and exposed lands</text>',
     ]
     palette = [
         ("#30726d", "Copper"),

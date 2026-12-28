@@ -128,13 +128,13 @@ def check(files):
             filled=r["Type VII"] == "True",
         )
     assert not edits and current.keys() == drill.keys() and len(previous) == 644
-    assert groups == dict(moved=119, land_only=321, unchanged=204)
+    assert groups == dict(moved=238, land_only=406)
 
-    # Keep every pair that could cross 11 mil at the largest two perturbations.
+    # Include the closest pairs even when the +50 / 50 um case clears 11 mil.
     near = []
     for a, b in combinations(current, 2):
         gap = 1000 * math.dist(a, b) - 500 * (current[a][0] + current[b][0])
-        if gap <= 279.4 + 50 + 50 + 1e-8:
+        if gap <= 385.0 + 1e-8:
             near.append(
                 dict(
                     positions_mm=[a, b],
@@ -145,7 +145,7 @@ def check(files):
             )
     near.sort(key=lambda p: p["nominal_um"])
     pair = near[0]
-    assert pair["tool_gap_um"]["50"] - 25 >= 279.4
+    assert pair["tool_gap_um"]["50"] - 50 >= 279.4
     out = dict(
         layout=lands["layout"],
         baseline=lands["baseline"],
@@ -158,7 +158,7 @@ def check(files):
         close_pairs=near,
         separation_loss_um=[0, 5, 10, 15, 20, 25, 50],
         via_flashes=sum(len(v["od"]) for v in positions.values()),
-        note="XY KiCad mm. Correct both tool diameters equally. Subtract the relative approach of the two centers once per pair. Listed gaps precede that reduction. All pairs within 379.4 um are included. See Checks/RAMP-vias.csv for per-layer data.",
+        note="XY KiCad mm. Correct both tool diameters equally. Subtract the relative approach of the two centers once per pair. Listed gaps precede that reduction. All pairs within 385 um are included. See Checks/RAMP-vias.csv for per-layer data.",
         records=list(previous.values()),
     )
     files["Checks/Drill-screen.json"] = (json.dumps(out, indent=1, allow_nan=False) + "\n").encode()

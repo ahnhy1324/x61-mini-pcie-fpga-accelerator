@@ -27,10 +27,21 @@ from stage_a3_p2e import CARD, EN, NC, NEW, NO_PASTE, R31, R185, REV, SEL, SLOT,
 
 
 def check_clock_change(old,b):
-    # Only B.Cu REFCLK traces may change. Vias, data lanes, USB and the
-    # AC-coupled clock should still be identical to D.2.
+    # Retain the D.2 high-speed drill map. Enlarge the via lands by 6 um.
+    from collections import Counter
+    def partition(board, width):
+        traces, sites = Counter(), Counter()
+        for k in high_speed(board).elements():
+            if k[0] == 'via':
+                assert k[4:6] == (width,150000), k
+                sites[k[:4]+k[5:]] += 1
+            else:
+                traces[k] += 1
+        return traces,sites
     from shapely import LineString,union_all
-    before,after=high_speed(old),high_speed(b)
+    before,original=partition(old,400000)
+    after,current=partition(b,406000)
+    assert original==current and sum(current.values())==19
     names=("/REFCLK_P","/REFCLK_N")
     for delta in (before-after,after-before):
         assert sum(delta.values())==12
@@ -48,7 +59,7 @@ def check_clock_change(old,b):
     gap=legs[0].distance(legs[1])-.125
     skew=abs(lengths[names[0]]-lengths[names[1]])
     assert abs(gap-.2)<1e-6 and skew<.001
-    return sum((before & after).values()),dict(lengths_mm=lengths,skew_mm=skew,min_back_gap_mm=gap,changed_segments=12)
+    return sum((before & after).values()),dict(lengths_mm=lengths,skew_mm=skew,min_back_gap_mm=gap,changed_segments=12,via_sites=19,via_land_mm=[.400,.406])
 
 
 def inputs(root, cli):
@@ -148,7 +159,7 @@ def inputs(root, cli):
     report = {
         "pcb_revision": REV,
         "artwork": "E.1",
-        "layout_revision": "E.1g",
+        "layout_revision": "E.1h",
         "installed": len(cpl),
         "net_count": len(nets),
         "high_speed_items_unchanged": unchanged,
@@ -165,7 +176,7 @@ def inputs(root, cli):
     assert not any(report["routing"][k] for k in ("overlaps", "sharp_joins", "unsupported_ends"))
     vip = drills(root, b, files, report, expected_vias=644)
     for stats in report["tool"].values():
-        assert stats["ring_um"] >= 76.2 and stats["gap_um"] >= 152.4
+        assert stats["ring_um"] >= 81.2 and stats["gap_um"] >= 152.4
     files["Checks/Lands.json"] = (root / "lands.json").read_bytes()
     files["CAM/A3-60R.ipc"] = files["Checks/logical.ipc"]
     test = bare_board_test(files)
@@ -258,7 +269,7 @@ def finish(root, files, planes):
     assert temp["matching_positions"] == 300 and len(temp["matching_CAM"]) == 17
     assert len(json.loads(files["Checks/U1.json"])["balls"]) == 381
     assert len([k for k in files if k.startswith("Drawings/Layers/")]) == 20
-    assert cam["drills"] == dict(count=650, overlap=165, near=21, type_vii=186)
+    assert cam["drills"] == dict(count=650, overlap=164, near=22, type_vii=186)
     assert planes["pcie_refclk"] == 18 and planes["ground_missing_outside_launch_mm"] == 0
     d = dict(
         revision=REV,

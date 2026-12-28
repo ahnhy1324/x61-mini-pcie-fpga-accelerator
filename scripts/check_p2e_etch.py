@@ -90,7 +90,7 @@ def inspect(files):
                     )
         checked[layer] = count
     result = dict(
-        layout="E.1g",
+        layout="E.1h",
         layer_holes_before_drilling=checked,
         method="Positive X2 copper before drilling, XY KiCad mm. Check individual same-net parallel segments with gap < 0.1016 mm and remaining gap area / width >= 0.15 mm. Check enclosed voids > 1e-8 mm2 that vanish under 0.05079 mm inward offset. Process review still required for open tips, cap plating and etch tolerance.",
         narrow_parallel_gaps=channels,
