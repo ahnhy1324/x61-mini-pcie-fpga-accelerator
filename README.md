@@ -10,6 +10,10 @@ E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에�
 
 E.1f에서 R1·R2 미실장 패드의 페이스트 개구 4개를 풋프린트에서 제거했습니다. KiCad의 양면 페이스트 거버와 조립용 스텐실이 일치합니다. [거버 확대도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-stencil.svg) · [영문 제조 검토서](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-rfq.md) · [비아별 내층 간격표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-inner.csv)
 
+[E.1f 기동 시간과 보호 여유](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.md) · [C144·C147 하면 교체도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-timers.svg) · [교체표](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-timers.csv) · [기동과 리셋 계측 절차](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-start.md)
+
+초도 실장은 C144 100 pF와 C147 1 nF를 유지합니다. 커패시터를 바꾸는 세 조합은 외부 지그의 기동 시험용입니다. 온도 차단점 조정은 별도입니다. E.1f의 C172·C173은 전원 지연 부품이므로 이전 FT232H 시험판의 4.7 µF 실장표를 적용하지 마세요.
+
 E.1d 대비 8층과 홀 지름, 고속 차동쌍을 유지하고 비아 441곳의 랜드를 키웠습니다. 107곳은 중심도 조정했습니다. 공구 지름 +50 µm, 추가 반경 손실 20 µm 가정에서 잔여 링은 최소 76.825 µm입니다. 반경 손실 25 µm에서는 645개 모두 3 mil에 못 미칩니다. 홀 사이 최소 간격은 282.14 µm이며 두 중심이 5 µm 더 가까워지면 GND와 CORE_1V1 두 쌍이 11 mil에 못 미칩니다. [가공 조건별 비아 645개와 홀 간격 검사](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/environment.html#via-audit)에서 확인할 수 있습니다. 제조 공차와 실물 시험은 확인 전입니다. R174가 10 kΩ이면 R173만 바꿔 온도 차단점을 조정합니다. 방전을 앞당기는 2.87 kΩ / 499 Ω 시험은 두 저항을 함께 바꿉니다.
 
 [E.1 열 보호와 기동 전류](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-limits.md) · [접점별 결과](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2e-cn10.json)
