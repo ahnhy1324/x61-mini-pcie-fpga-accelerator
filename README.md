@@ -6,9 +6,9 @@ ThinkPad X61의 Mini PCI Express 포트를 사용하는 FPGA 연산·데이터 �
 
 E.1은 슬롯 1.5 V로 주전원을 제어하는 시험판입니다. 슬롯에서는 J1.48 전원이 필요하며 USB-C는 분리 시험에만 사용합니다. **온도 차단점만 바꾸려면 기판을 다시 제작할 필요가 없습니다.** R173은 기본 57.6 kΩ입니다. 조기 차단용 49.9 kΩ과 지연 차단용 71.5 kΩ을 각각 대조했고 거버·드릴 17개가 일치했습니다. 산업용 U1은 조립 전 선택할 수 있습니다. 실측 전이며 제작과 장착은 보류합니다. 아래 D.2는 1.5 V가 필요 없는 비교판입니다.
 
-[E.1c 배선 수정 전후 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-planes.svg) · [열 보호와 동박 점검](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/emi-noise-layout.md) · [방전과 재기동 검증](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-cycle.md) · [두 저항 시험 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-pair.svg)
+[E.1c 배선 수정 전후 거버 비교](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-planes.svg) · [층간 정렬 여유와 열 보호](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/emi-noise-layout.md) · [방전과 재기동 검증](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-cycle.md) · [두 저항 시험 위치도](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/review/a3-ntc-push-pull/A3-P2E-pair.svg)
 
-E.1c는 E.1의 8층 배선을 수정한 검토판입니다. 온도·기동 지연과 켈빈 감지선 아래의 기준면 공백 일곱 곳을 수정했습니다. 거버와 대조한 77개 구간 모두 중심선 공백은 0 mm입니다. 선폭 가장자리는 27개 구간에서 일부 벗어납니다. AUX 감지선 중심에서 접지면 경계까지 최소 1.5 µm만 남아 제조 공차와 실물 확인이 필요합니다. R174가 10 kΩ이면 R173만 바꿔 온도 차단점을 조정합니다. 방전을 앞당기는 2.87 kΩ / 499 Ω 시험은 두 저항을 함께 바꿉니다.
+E.1c는 E.1의 8층 배선을 수정한 검토판입니다. 온도·기동 지연과 켈빈 감지선 아래의 기준면 공백 일곱 곳을 수정했습니다. 77개 구간 중 인출부만 있는 6개를 분리했습니다. 나머지 71개에서 중심선 공백은 0 mm이며 이 중 5개는 접점 경계와 맞닿습니다. 선폭 가장자리는 27개 구간에서 일부 벗어납니다. AUX 감지선 중심에서 접지면 경계까지 최소 1.5 µm만 남아 제조 공차와 실물 확인이 필요합니다. R174가 10 kΩ이면 R173만 바꿔 온도 차단점을 조정합니다. 방전을 앞당기는 2.87 kΩ / 499 Ω 시험은 두 저항을 함께 바꿉니다.
 
 [E.1 열 보호와 기동 전류](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/manufacturing/a3-p2e-limits.md) · [접점별 결과](https://github.com/ahnhy1324/x61-mini-pcie-fpga-accelerator/blob/a3-u2-low-profile/docs/data/a3-p2e-cn10.json)
 
